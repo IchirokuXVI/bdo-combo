@@ -64,7 +64,7 @@ Beheading follows Smokescreen), so every slot shows the skill's own input.
 
 ## Positions
 
-Layout `ninja-succession:c4` in [`layouts.json`](layouts.json): 17 cooldown slots and 10 quickslots.
+Layout `ninja-succession:c4` in [`layouts.json`](layouts.json): 17 cooldown slots and 11 quickslots.
 The link to `ninja-succession/C4` there holds the step numbers each slot
 serves and the inputs that differ from a skill's usual one.
 

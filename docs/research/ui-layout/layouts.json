@@ -36,11 +36,12 @@
     {"slot": 3, "skill": "SC", "dx": 325, "dy": -75},
     {"slot": 4, "skill": "DD", "dx": 325, "dy": 0},
     {"slot": 5, "skill": "TK", "dx": 325, "dy": 50},
-    {"slot": 6, "skill": "CC", "dx": 250, "dy": 25},
-    {"slot": 7, "skill": "MC", "dx": 200, "dy": -225},
+    {"slot": 6, "skill": "MC", "dx": 200, "dy": -225},
+    {"slot": 7, "skill": "TC", "dx": 250, "dy": -225},
     {"slot": 8, "skill": "NS", "dx": 250, "dy": -125},
     {"slot": 9, "skill": "BJ", "dx": 250, "dy": 75},
-    {"slot": 10, "skill": "FC", "dx": -300, "dy": 25}
+    {"slot": 10, "skill": "FC", "dx": -300, "dy": 25},
+    {"slot": 13, "skill": "CC", "dx": 250, "dy": 25}
    ]
   },
   {
@@ -75,13 +76,14 @@
     {"slot": 3, "skill": "SC", "dx": 325, "dy": -75},
     {"slot": 4, "skill": "DD", "dx": 325, "dy": 0},
     {"slot": 5, "skill": "TK", "dx": 325, "dy": 50},
-    {"slot": 6, "skill": "CC", "dx": 250, "dy": 25},
-    {"slot": 7, "skill": "MC", "dx": 200, "dy": -225},
+    {"slot": 6, "skill": "MC", "dx": 200, "dy": -225},
+    {"slot": 7, "skill": "TC", "dx": 250, "dy": -225},
     {"slot": 8, "skill": "NS", "dx": 250, "dy": -125},
     {"slot": 9, "skill": "BJ", "dx": 250, "dy": 75},
     {"slot": 10, "skill": "M", "dx": -300, "dy": -175},
     {"slot": 11, "skill": "FB", "dx": -500, "dy": -25},
-    {"slot": 12, "skill": "M", "dx": -500, "dy": 75}
+    {"slot": 12, "skill": "M", "dx": -500, "dy": 75},
+    {"slot": 13, "skill": "CC", "dx": 250, "dy": 25}
    ]
   },
   {
@@ -115,11 +117,12 @@
     {"slot": 3, "skill": "SC", "dx": 325, "dy": -75},
     {"slot": 4, "skill": "DD", "dx": 325, "dy": 0},
     {"slot": 5, "skill": "TK", "dx": 325, "dy": 50},
-    {"slot": 6, "skill": "CC", "dx": 250, "dy": 25},
-    {"slot": 7, "skill": "MC", "dx": 200, "dy": -225},
+    {"slot": 6, "skill": "MC", "dx": 200, "dy": -225},
+    {"slot": 7, "skill": "TC", "dx": 250, "dy": -225},
     {"slot": 8, "skill": "NS", "dx": 250, "dy": -125},
     {"slot": 9, "skill": "BJ", "dx": 250, "dy": 75},
-    {"slot": 10, "skill": "BS", "dx": -375, "dy": 125}
+    {"slot": 10, "skill": "BS", "dx": -375, "dy": 125},
+    {"slot": 13, "skill": "CC", "dx": 250, "dy": 25}
    ]
   },
   {
@@ -150,10 +153,11 @@
     {"slot": 3, "skill": "SC", "dx": 325, "dy": -75},
     {"slot": 4, "skill": "DD", "dx": 325, "dy": 0},
     {"slot": 5, "skill": "TK", "dx": 325, "dy": 50},
-    {"slot": 6, "skill": "CC", "dx": 250, "dy": 25},
-    {"slot": 7, "skill": "MC", "dx": 200, "dy": -225},
+    {"slot": 6, "skill": "MC", "dx": 200, "dy": -225},
+    {"slot": 7, "skill": "TC", "dx": 250, "dy": -225},
     {"slot": 8, "skill": "NS", "dx": 250, "dy": -125},
-    {"slot": 9, "skill": "BJ", "dx": 250, "dy": 75}
+    {"slot": 9, "skill": "BJ", "dx": 250, "dy": 75},
+    {"slot": 13, "skill": "CC", "dx": 250, "dy": 25}
    ]
   },
   {
@@ -188,12 +192,13 @@
     {"slot": 3, "skill": "SC", "dx": 325, "dy": -75},
     {"slot": 4, "skill": "DD", "dx": 325, "dy": 0},
     {"slot": 5, "skill": "TK", "dx": 325, "dy": 50},
-    {"slot": 6, "skill": "CC", "dx": 250, "dy": 25},
-    {"slot": 7, "skill": "MC", "dx": 200, "dy": -225},
+    {"slot": 6, "skill": "MC", "dx": 200, "dy": -225},
+    {"slot": 7, "skill": "TC", "dx": 250, "dy": -225},
     {"slot": 8, "skill": "NS", "dx": 250, "dy": -125},
     {"slot": 9, "skill": "BJ", "dx": 250, "dy": 75},
     {"slot": 10, "skill": "M", "dx": -300, "dy": -125},
-    {"slot": 11, "skill": "FC", "dx": -300, "dy": -25}
+    {"slot": 11, "skill": "FC", "dx": -300, "dy": -25},
+    {"slot": 13, "skill": "CC", "dx": 250, "dy": 25}
    ]
   }
  ],

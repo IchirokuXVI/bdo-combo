@@ -32,7 +32,8 @@
   "MC": {"name": "Malicious Cut", "row": null},
   "NS": {"name": "Ninja Step", "row": null},
   "BJ": {"name": "Block Jump", "row": null},
-  "CC": {"name": "Concealment", "row": null}
+  "CC": {"name": "Concealment", "row": null},
+  "TC": {"name": "Target Chase", "row": null}
  },
  "combos": [
   {

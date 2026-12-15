@@ -32,7 +32,7 @@ shows its own input.
 
 ## Positions
 
-Layout `ninja-succession:e1` in [`layouts.json`](layouts.json): 14 cooldown slots and 9 quickslots.
+Layout `ninja-succession:e1` in [`layouts.json`](layouts.json): 14 cooldown slots and 10 quickslots.
 The link to `ninja-succession/E1` there holds the step numbers each slot
 serves and the inputs that differ from a skill's usual one.
 
