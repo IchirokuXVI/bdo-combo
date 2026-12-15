@@ -4,7 +4,7 @@ Checked: 2026-12-15. Region: NA/EU. Patch: live on that date; combo data as
 in `../../../specs/ninja-succession-strings.md` ("C1: first combo", 21
 skills, 9.620 s, one pass). Made by the agent with the rules the user gave
 for layout E of loop L2 ([`ninja-l2.md`](ninja-l2.md)); nothing here is
-decided. Viewer: `../../../scripts/research/ninja-ui-layout.html`, layout
+decided. Viewer: `../../../scripts/research/bdo-layout-manager.html`, tab
 "C1: combo map".
 
 ## Rules carried over from layout E
@@ -45,44 +45,13 @@ the start is the first cell read.
 
 ## Positions
 
-| kind | skill | dx | dy | steps |
-|---|---|---|---|---|
-| cooldown | BH | −450 | −175 | 1 |
-| cooldown | M | −450 | −125 | 2 |
-| cooldown | FB | −450 | −75 | 3 |
-| cooldown | SS | −450 | −25 | 4 |
-| cooldown | HA | −450 | 25 | 5 |
-| cooldown | EM | −450 | 75 | 6, 21 |
-| quickslot 1 | BS | −375 | −175 | 7 |
-| cooldown | FC | −375 | −125 | 8 |
-| cooldown | BM | −375 | −75 | 9 |
-| quickslot 2 | GC | −375 | −25 | 10 |
-| cooldown | SF | −375 | 25 | 11 |
-| quickslot 10 | M | −300 | −175 | 12 |
-| cooldown | ST | −300 | −125 | 13 |
-| cooldown | CT | −300 | −75 | 14 |
-| cooldown | DC | −300 | −25 | 15 |
-| cooldown | MD | −300 | 25 | 16 |
-| cooldown | SM | −300 | 75 | 17 |
-| quickslot 11 | FB | −500 | −25 | 18 |
-| cooldown | RR | −500 | 25 | 19 |
-| quickslot 12 | M | −500 | 75 | 20 |
-| quickslot 7 | MC | 200 | −225 | buff |
-| quickslot 8 | NS | 250 | −125 |  |
-| cooldown | GG | 250 | −75 |  |
-| cooldown | BO | 250 | −25 |  |
-| quickslot 6 | CC | 250 | 25 |  |
-| quickslot 9 | BJ | 250 | 75 |  |
-| cooldown | CS | 325 | −125 |  |
-| quickslot 3 | SC | 325 | −75 |  |
-| quickslot 4 | DD | 325 | 0 |  |
-| quickslot 5 | TK | 325 | 50 |  |
-
-18 cooldown slots and 12 quickslots.
+Layout `ninja-succession:c1` in [`layouts.json`](layouts.json): 18 cooldown slots and 12 quickslots.
+The link to `ninja-succession/C1` there holds the step numbers each slot
+serves and the inputs that differ from a skill's usual one.
 
 ## Slot assignment for the game file
 
-Chosen by the agent (2026-12-15), not tried in game. Each cooldown skill keeps the slot number it has in layout E (`ninja-l2.md`, "Slot assignment for the game file"), so switching between L2 and C1 only moves slots and changes quick slots 10 to 12: CD1 SS, CD2 CS, CD3 ST, CD5 CT, CD6 HA, CD7 MD, CD8 DC, CD9 FC, CD10 BM, CD11 SF, CD12 M, CD13 FB, CD14 EM, CD15 SM, CD16 BH, CD17 RR, CD19 BO, CD20 GG; CD4 and CD18 hidden. Quick slots as in the Positions table. Written by `../../../scripts/research/bdo-layout-manager.src.html` (rows +20%, columns +24%, as layout E).
+Chosen by the agent (2026-12-15), not tried in game. Each cooldown skill keeps the slot number it has in layout E (`ninja-l2.md`, "Slot assignment for the game file"), so switching between L2 and C1 only moves slots and changes quick slots 10 to 12; CD4 and CD18 (Dark Frenzy, not in C1) are hidden. Slot numbers: layout `ninja-succession:c1` in `layouts.json`. Written by `../../../scripts/research/bdo-layout-manager.html`, which reads the layout from `layouts.json` (rows +20%, columns +24%, as layout E).
 
 The input guide is one memo per skill, not per slot. C1 shows Beheading the Dead's own input (`^+E`), L2 its flow input after Fox Claw (`RMB`), so writing one layout changes that memo for the other.
 

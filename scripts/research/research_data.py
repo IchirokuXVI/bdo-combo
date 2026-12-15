@@ -1,0 +1,202 @@
+"""Load the research data files and check them (research code).
+
+What it is for: the one place the Python research scripts read combos,
+strings, loops, layouts and combo-layout links from (decision 0008):
+  docs/research/<class-spec>/combos.json
+  docs/research/ui-layout/layouts.json
+Shapes: specs/research-data-files.md.
+
+Run it on its own to check both files: every sequence uses known skill
+codes, every link names a combo and a layout that exist, and every step
+number of a link is a step of its combo whose skill is the slot's skill.
+It prints each problem and exits with 1 if there is any, 0 if none.
+
+How to run (standard library only), from any folder:
+    python scripts/research/research_data.py
+In a script:
+    import research_data as D
+    D.seq('C1')                      # ['BH1', 'M', ...]; '~' marks kept
+    D.combo('L2')['kind']            # 'loop'
+    D.layout('ninja-succession:l2-e')
+    D.link('ninja-succession/L2', 'ninja-succession:l2-e')
+"""
+import json
+import os
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+RESEARCH = os.path.join(ROOT, 'docs', 'research')
+LAYOUTS = os.path.join(RESEARCH, 'ui-layout', 'layouts.json')
+DEFAULT_CLASS = 'ninja-succession'
+
+_cache = {}
+
+
+def _load(path):
+    if path not in _cache:
+        with open(path, encoding='utf-8') as fh:
+            _cache[path] = json.load(fh)
+    return _cache[path]
+
+
+def combos_file(cls=DEFAULT_CLASS):
+    """The whole combos.json of a class and spec folder."""
+    return _load(os.path.join(RESEARCH, cls, 'combos.json'))
+
+
+def layouts_file():
+    return _load(LAYOUTS)
+
+
+def split_ref(ref, cls=DEFAULT_CLASS):
+    """'ninja-succession/L2' or 'L2' -> ('ninja-succession', 'L2')."""
+    return tuple(ref.split('/', 1)) if '/' in ref else (cls, ref)
+
+
+def combo(ref, cls=DEFAULT_CLASS):
+    """A combo, string or loop entry by id ('C1') or full ref ('ninja-succession/C1')."""
+    cls, cid = split_ref(ref, cls)
+    for c in combos_file(cls)['combos']:
+        if c['id'] == cid:
+            return c
+    raise KeyError(f'no combo {cid!r} in {cls}/combos.json')
+
+
+def combos(kind=None, cls=DEFAULT_CLASS):
+    return [c for c in combos_file(cls)['combos'] if kind is None or c['kind'] == kind]
+
+
+def seq(ref, cls=DEFAULT_CLASS, waits=True):
+    """The combo's skill codes as a list; waits=False drops the '~' marks."""
+    s = combo(ref, cls)['seq'].split()
+    return s if waits else [x.lstrip('~') for x in s]
+
+
+def skills(cls=DEFAULT_CLASS):
+    return combos_file(cls)['skills']
+
+
+def slot_skill(code, cls=DEFAULT_CLASS):
+    """The code a slot holds for this skill: a part of a skill ('of', such as
+    Beheading's first hit) uses the whole skill's slot."""
+    return skills(cls).get(code, {}).get('of', code)
+
+
+def layout(lid):
+    for lay in layouts_file()['layouts']:
+        if lay['id'] == lid:
+            return lay
+    raise KeyError(f'no layout {lid!r} in layouts.json')
+
+
+def links(combo_ref=None, layout_id=None):
+    return [k for k in layouts_file()['links']
+            if (combo_ref is None or k['combo'] == combo_ref) and (layout_id is None or k['layout'] == layout_id)]
+
+
+def link(combo_ref, layout_id):
+    hits = links(combo_ref, layout_id)
+    if len(hits) != 1:
+        raise KeyError(f'{len(hits)} links for {combo_ref} and {layout_id}')
+    return hits[0]
+
+
+def layout_class(lid):
+    return lid.split(':', 1)[0]
+
+
+def problems():
+    """Every problem found in the files, as text lines."""
+    out = []
+    classes = sorted(d for d in os.listdir(RESEARCH)
+                     if os.path.isfile(os.path.join(RESEARCH, d, 'combos.json')))
+    for f in [os.path.join(RESEARCH, c, 'combos.json') for c in classes] + [LAYOUTS]:
+        d = _load(f)
+        for k in ('checked', 'region', 'patch'):
+            if k not in d:
+                out.append(f'{os.path.relpath(f, ROOT)}: no {k!r}')
+    for cls in classes:
+        f = combos_file(cls)
+        known = f['skills']
+        ids = [c['id'] for c in f['combos']]
+        for x in sorted({i for i in ids if ids.count(i) > 1}):
+            out.append(f'{cls}: combo id {x} used twice')
+        for c in f['combos']:
+            where = f"{cls}/{c.get('id')}"
+            for k in ('id', 'kind', 'name', 'seq', 'source'):
+                if k not in c:
+                    out.append(f'{where}: no {k!r}')
+            if c.get('kind') not in ('string', 'combo', 'loop'):
+                out.append(f"{where}: kind {c.get('kind')!r}")
+            codes = c.get('seq', '').split()
+            for x in codes:
+                if x.lstrip('~') not in known:
+                    out.append(f'{where}: unknown skill code {x}')
+            if c.get('kind') != 'loop' and codes and codes[0].startswith('~'):
+                out.append(f'{where}: a wait on the first skill is only for loops')
+            for s in c.get('strings', []):
+                if s not in ids or combo(s, cls)['kind'] != 'string':
+                    out.append(f'{where}: strings lists {s}, which is not a string')
+            ex = c.get('exit')
+            if ex is not None and ex not in known and not ex.startswith('any'):
+                out.append(f'{where}: exit {ex!r} is neither a skill code nor "any ..."')
+            if c.get('adopted', True) not in (True, False):
+                out.append(f'{where}: adopted must be true or false')
+            t = c.get('times')
+            if t is not None and (len(t.get('frames', [])) != len(codes) or 'source' not in t):
+                out.append(f'{where}: times needs one frame count per step and a source')
+    lf = layouts_file()
+    lids = [x['id'] for x in lf['layouts']]
+    for x in sorted({i for i in lids if lids.count(i) > 1}):
+        out.append(f'layouts: id {x} used twice')
+    for lay in lf['layouts']:
+        cls = layout_class(lay['id'])
+        known = skills(cls) if cls in classes else {}
+        if cls not in classes:
+            out.append(f"layout {lay['id']}: no combos.json for {cls}")
+        for kind, lo, hi in (('cd', 0, 19), ('qs', 1, 20)):
+            nums = [s['slot'] for s in lay.get(kind, [])]
+            for n in sorted({n for n in nums if nums.count(n) > 1}):
+                out.append(f"layout {lay['id']}: {kind} slot {n} used twice")
+            for s in lay.get(kind, []):
+                if set(s) != {'slot', 'skill', 'dx', 'dy'}:
+                    out.append(f"layout {lay['id']}: {kind} slot {s.get('slot')} has fields {sorted(s)}")
+                if not lo <= s['slot'] <= hi:
+                    out.append(f"layout {lay['id']}: {kind} slot {s['slot']} outside {lo} to {hi}")
+                if s['skill'] not in known:
+                    out.append(f"layout {lay['id']}: unknown skill code {s['skill']}")
+    pairs = [(k['combo'], k['layout']) for k in lf['links']]
+    for p in sorted({p for p in pairs if pairs.count(p) > 1}):
+        out.append(f'link {p[0]} - {p[1]}: listed twice')
+    for k in lf['links']:
+        where = f"link {k.get('combo')} - {k.get('layout')}"
+        try:
+            c = combo(k['combo'])
+        except (KeyError, FileNotFoundError):
+            out.append(f'{where}: combo does not exist'); continue
+        if k['layout'] not in lids:
+            out.append(f'{where}: layout does not exist'); continue
+        lay = layout(k['layout'])
+        cls = split_ref(k['combo'])[0]
+        codes = [x.lstrip('~') for x in c['seq'].split()]
+        slots = {f"{kind}{s['slot']}": s['skill'] for kind in ('cd', 'qs') for s in lay[kind]}
+        for x in k.get('inputs', {}):
+            if x not in codes:
+                out.append(f'{where}: inputs names {x}, which the combo does not use')
+        for slot, steps in k.get('steps', {}).items():
+            if slot not in slots:
+                out.append(f'{where}: steps name {slot}, which the layout does not have'); continue
+            for n in steps:
+                if not 1 <= n <= len(codes):
+                    out.append(f'{where}: step {n} of {slot} is not a step of the combo')
+                elif slot_skill(codes[n - 1], cls) != slots[slot]:
+                    out.append(f'{where}: step {n} is {codes[n - 1]}, slot {slot} holds {slots[slot]}')
+    return out
+
+
+if __name__ == '__main__':
+    found = problems()
+    for p in found:
+        print(p)
+    print(f'{len(found)} problems' if found else 'No problems found.')
+    sys.exit(1 if found else 0)

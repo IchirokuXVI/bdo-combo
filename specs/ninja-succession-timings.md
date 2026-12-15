@@ -203,6 +203,13 @@ Each of these needs research in game (or new footage):
 
 - Decapitation before Moon Dive: 57 or 45 frames. With 45, combo C1 gains
   about 2%.
+- Whether Decapitation cut short by Moon Dive still lands all five hits.
+  In S20 it landed one hit per target when cut at 20 to 35 frames and two
+  at 54; all five need about 71 to 76 frames (Ghost Greeting after it).
+  The table counts all five at 57. Same question for Moon Dive before
+  Smokescreen: one of two hits at 41 frames in S20, timed here at 38
+  (`../docs/research/ninja-succession/practice-c1-2026-12-15.md`).
+  Deciding this may need damage per variant, not per skill.
 - Whether the first hit of Beheading the Dead lands both of its two hits in
   14 frames. Its damage is counted as 6804% × 2.
 - Whether Evasive Malice really takes 30 frames before skills other than

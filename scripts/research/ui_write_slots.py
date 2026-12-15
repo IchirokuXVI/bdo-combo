@@ -1,18 +1,21 @@
-"""Fill the Succession Ninja's cooldown slots and quickslots for UI layout E (test).
+"""Fill the Succession Ninja's cooldown slots and quickslots for a built-in UI layout (test).
 
 What it is for: research, experiment "slot contents" in
 docs/research/ui-file/edit-experiments.md. Sets which skill is in which cooldown
 slot (`SkillCoolTimeSlot`) and quickslot (`QuickSlotData`) in the Ninja's
 per-character file, to match the positions that ui_write_general.py writes.
-Slot plan: docs/research/ui-layout/ninja-l2.md, "Slot assignment for the game file".
+Which skill is in which slot: the layout in docs/research/ui-layout/layouts.json
+(default ninja-succession:l2-e, layout E). Every slot of the layout is written,
+also those that already hold the skill.
 Skill numbers: BDO Codex ids from docs/research/ninja-succession/skills.md and
 skill-list.md (the Ninja's existing slots use the same numbers).
 
 Also writes the input guide: the memo the game shows under a cooldown slot
 (`SkillCoolTimeMemo`, keyed by skill, format.md). Text = the input pressed inside
-loop L2 (ninja-l2.md, "Input shown on a slot"). Shift is written "^": the Shift
-arrow shows garbled when written as UTF-8 and is saved as "??" when typed in
-game (format.md). ASCII only. Other memos are kept.
+the combo: the link's `inputs` for that combo and layout in layouts.json (default
+combo L2) when it names the skill, otherwise the skill's usual input (USUAL below).
+Shift is written "^": the Shift arrow shows garbled when written as UTF-8 and is
+saved as "??" when typed in game (format.md). ASCII only. Other memos are kept.
 
 Only the named slot lines and the memo block change; every other byte is kept.
 Game must be closed.
@@ -20,6 +23,8 @@ Game must be closed.
 How to run (standard library only):
     python scripts/research/ui_write_slots.py            # dry run
     python scripts/research/ui_write_slots.py --write    # back up, then write
+Options: --layout ID, --combo ID (combo id in combos.json, for the memo text),
+--file PATH, --backup-dir PATH, --keybinds-from PATH.
 """
 import argparse
 import datetime
@@ -30,56 +35,58 @@ import shutil
 import subprocess
 import sys
 
+import research_data as D
+
 DOCS = os.path.join(os.path.expanduser("~"), "Documents")
 DEFAULT_FILE = os.path.join(DOCS, "Black Desert", "UserCache", "942020", "400",
                             "40000000016777253", "gameVariable.xml")  # the Ninja
 DEFAULT_BACKUP = os.path.join(DOCS, "bdo-ui-backup")
 
-# SlotNo -> (code, SkillNo). Only slots that change; 0, 2, 4-7, 19 already hold
-# the right skill, slot 3 (Ninja Step) is not used by layout E and is kept.
+# Skill data (decision 0008 leaves it in the scripts for now).
+# Code -> SkillNo written into a slot: the maximum-rank BDO Codex id (decision 0006).
 COOLDOWN = {
-    1: ("CS", 5321), 8: ("FC", 4720), 9: ("BM", 4704), 10: ("SF", 4715),
-    11: ("M", 4711), 12: ("FB", 4721), 13: ("EM", 4723), 14: ("SM", 4722),
-    15: ("BH", 4719), 16: ("RR", 4724), 17: ("DF", 4725), 18: ("BO", 3129),
+    "SS": 4701, "CS": 5321, "ST": 3111, "CT": 2078, "HA": 6796, "MD": 2756, "DC": 2811,
+    "FC": 4720, "BM": 4704, "SF": 4715, "M": 4711, "FB": 4721, "EM": 4723, "SM": 4722,
+    "BH": 4719, "RR": 4724, "DF": 4725, "BO": 3129, "GG": 3117, "NS": 1684, "BS": 4707,
+    "GC": 4038,
 }
-# In-game quickslot QS1-QS10 -> (code, SkillNo). File Key = QS - 1 (confirmed by the
+# Code -> SkillNo written into a quickslot. File Key = QS - 1 (confirmed by the
 # in-game labels, 2026-12-15). Keybinds (KeyboardKey) and Memo are never written:
 # they are kept from the slot's line, or from --keybinds-from (decision 0007).
 QUICK = {
-    1: ("BS", 4707), 2: ("GC", 4038), 3: ("SC", 3116), 4: ("DD", 3107), 5: ("TK", 3105),
-    6: ("CC", 1701), 7: ("MC", 4691), 8: ("NS", 1684), 9: ("BJ", 700), 10: ("FC", 4720),
+    "BS": 4707, "GC": 4038, "SC": 3116, "DD": 3107, "TK": 3105, "CC": 1701, "MC": 4691,
+    "NS": 1684, "BJ": 700, "FC": 4720, "M": 4711, "FB": 4721, "SF": 4715, "ST": 3111,
 }
-
-
-# Memo key -> input guide text. Inputs as in the viewer (scripts/research/ninja-ui-layout.html,
-# SK and CTXS for L2); flow inputs for BM, BH, DF. Memos are keyed by the game's base
-# skill number, not the rank id used in slots: on exit (2026-12-15 17:16) the game
-# re-keyed 12 memos written under rank ids to these numbers (edit-experiments.md).
+# Code -> memo key. Memos are keyed by the game's base skill number, not the rank id
+# used in slots: on exit (2026-12-15 17:16) the game re-keyed 12 memos written under
+# rank ids to these numbers (edit-experiments.md).
+MEMO_KEY = {
+    "CT": 2078, "FC": 958, "BM": 1654, "SF": 1678, "M": 1675, "FB": 949, "SS": 1662,
+    "HA": 977, "EM": 4723, "ST": 962, "RR": 4724, "DF": 4725, "DC": 2811, "MD": 2756,
+    "SM": 980, "BH": 1698, "GG": 991, "BO": 1685, "CS": 5321,
+}
+# Code -> the skill's usual input (skills.md Table 1, BDO Codex tooltips, 2026-12-14),
+# used for the memo when the link's `inputs` does not name the skill.
+USUAL = {
+    "CT": "F", "FC": "Shift+RMB", "BM": "Shift+C", "SF": "S+Q", "M": "Q", "FB": "W+LMB+RMB",
+    "SS": "A/D+LMB", "HA": "LMB+RMB", "EM": "A/D+Q", "ST": "S+E", "RR": "S+RMB", "DF": "S+C",
+    "DC": "Shift+Z", "MD": "Shift+X", "SM": "Space", "BH": "Shift+E", "GG": "Shift+W+LMB",
+    "BO": "Shift+F", "CS": "S+LMB",
+}
 SH = "^"  # Shift (user, 2026-12-15)
-MEMOS = {
-    2078: "F",                 # Cut Throat (slot id 2078)
-    958: SH + "+RMB",          # Fox Claw (4720)
-    1654: "LMB",               # Black Moonlight (4704)
-    1678: "S+Q",               # Shuriken Flight (4715)
-    1675: "Q",                 # Shuriken Malice (4711)
-    949: "W+LMB+RMB",          # Fatal Blow (4721)
-    1662: "A/D+LMB",           # Shadow Slash (4701)
-    977: "LMB+RMB",            # Heart Aiming (6796)
-    4723: "A/D+Q",             # Evasive Shuriken Malice (4723)
-    962: "S+E",                # Shadow Stomp (3111)
-    4724: "S+RMB",             # Red Rain (4724)
-    4725: "hold S+RMB",        # Dark Frenzy (4725)
-    2811: SH + "+Z",           # Decapitation (2811)
-    2756: SH + "+X",           # Moon Dive (2756)
-    980: "Space",              # Smokescreen (4722)
-    1698: "RMB",               # Beheading the Dead (4719)
-    991: SH + "+W+LMB",        # Ghost Greeting (3117)
-    1685: SH + "+F",           # Boss Slaughter (3129)
-    5321: "S+LMB",             # Crescent Slash (5321)
-}
 
 
-def write_memos(text):
+def memos(layout, inputs):
+    """Memo key -> input guide text for every cooldown slot of the layout."""
+    out = {}
+    for s in layout["cd"]:
+        code = s["skill"]
+        if code in MEMO_KEY:
+            out[MEMO_KEY[code]] = inputs.get(code, USUAL[code]).replace("Shift", SH)
+    return out
+
+
+def write_memos(text, MEMOS):
     """Return text with MEMOS merged into the SkillCoolTimeMemo block, sorted by SkillNo."""
     m = re.search(r'<SkillCoolTimeMemo Version="1"/>\r\n|<SkillCoolTimeMemo Version="1">\r\n'
                   r'((?:\t<SkillCoolTimeMemo [^\r\n]*/>\r\n)*)</SkillCoolTimeMemo>\r\n', text)
@@ -114,7 +121,11 @@ def main():
     ap.add_argument("--backup-dir", default=DEFAULT_BACKUP)
     ap.add_argument("--write", action="store_true")
     ap.add_argument("--keybinds-from", help="copy of the file whose KeyboardKey and Memo to keep")
+    ap.add_argument("--layout", default="ninja-succession:l2-e", help="layout id in layouts.json")
+    ap.add_argument("--combo", default="L2", help="combo id in combos.json whose link gives the memo inputs")
     a = ap.parse_args()
+    layout = D.layout(a.layout)
+    inputs = D.link(D.layout_class(a.layout) + "/" + a.combo, a.layout).get("inputs", {})
     if game_running():
         sys.exit("Refusing: the game is running. Close it first.")
 
@@ -125,12 +136,16 @@ def main():
 
     src = open(a.keybinds_from, "rb").read().decode("ascii") if a.keybinds_from else text
     out, log = text, []
-    for slot, (code, no) in COOLDOWN.items():
+    for s in layout["cd"]:
+        slot, code = s["slot"], s["skill"]
+        no = COOLDOWN[code]
         new = f'<SkillCoolTimeSlot SlotNo="{slot}" SkillNo="{no}"/>'
         out, old = replace_once(out, r'^\t(<SkillCoolTimeSlot SlotNo="%d" SkillNo="\d+"/>)' % slot,
                                 new, f"cooldown SlotNo {slot}")
         log.append((f"CD{slot + 1}", code, old, new))
-    for qs, (code, no) in QUICK.items():
+    for s in layout["qs"]:
+        qs, code = s["slot"], s["skill"]
+        no = QUICK[code]
         key = qs - 1
         keep = re.findall(r'^\t<Quick\w+ Key="%d" [^\r\n]*?(Position="[^"]*" KeyboardKey="\d+"(?: Memo="[^"]*")?)/>'
                           % key, src, re.M)
@@ -140,7 +155,7 @@ def main():
         out, old = replace_once(out, r'^\t(<Quick\w+ Key="%d" [^\r\n]*/>)' % key, new, f"quickslot Key {key}")
         log.append((f"QS{qs}", code, old, new))
 
-    out = write_memos(out)
+    out = write_memos(out, memos(layout, inputs))
     for label, code, old, new in log:
         print(f"{label:10} {code:3}\n  - {old}\n  + {new}")
     import difflib

@@ -5,12 +5,19 @@ using the skill times and link rules of specs/ninja-succession-timings.md
 under decision 0003. Damage per use: docs/research/ninja-succession/skills.md
 Table 2. All frame counts are best frames at 60 fps; counted time = best x M.
 
+Combos, strings and openers are read from
+docs/research/ninja-succession/combos.json (scripts/research/research_data.py);
+openers are the strings whose id starts with OP.
+
 Usage:
-  python ninja_combo_search.py            # the combos in the strings spec + a search per opener
+  python ninja_combo_search.py            # combos C1 to C3 from the file + a search per opener
   python ninja_combo_search.py --weak     # also allow pairs seen only once in footage
   python ninja_combo_search.py --margin 1.05
   python ninja_combo_search.py --seq "BH1 M FB SS HA EM ..."   # time one sequence
   python ninja_combo_search.py --min 9 --max 12   # highest DPS of a combo lasting 9 to 12 s
+  python ninja_combo_search.py --table C1       # a combo's step table, markdown (strings spec)
+  python ninja_combo_search.py --table C1 --frames DC=45   # same, one skill's time replaced
+  python ninja_combo_search.py --strings        # the Openers and Strings tables, markdown
 
 Skill codes: BH1 Beheading first hit, BH Beheading (full), M Malice, EM Evasive
 Malice, HA Heart Aiming, BM Black Moonlight, BS Blade Spin, CT Cut Throat,
@@ -19,6 +26,7 @@ GC Ghost Claw, RR Red Rain, SM Smokescreen, ST Shadow Stomp, SS Shadow Slash,
 DF Dark Frenzy (full, with the explosion; times thin, S13 only).
 """
 import argparse
+import research_data as D
 M=1.04
 DMG={'BH1':38034.36,'M':25658.10,'EM':25658.10,'HA':43803.24,'BM':77930.19,'BS':73899.80,'CT':35384.70,'FB':20481.76,
 'SF':75990.46,'MD':52171.47,'DC':75185.50,'FC':43769.70,'GC':70221.58,'BH':76068.72,'RR':83380.44,'SM':11890.143,
@@ -44,6 +52,11 @@ RR-DF DF-FC DF-CT"""
 # Pairs seen in footage but not timed cleanly (S15 freestyle take, S06 fight at 30 samples/s, S16).
 WEAK="""BM-FC FB-CT CT-ST ST-BS BS-SS SS-SM SM-M M-SF FB-FC FC-M M-BS SM-SS SS-RR RR-FB
 BM-BH BH-BS CT-SS SS-ST ST-SF HA-M CT-M CT-SF CT-GC SS-BM GC-RR BS-CT"""
+# Usual input of each skill, as the strings spec prints it (skills.md Table 1, BDO Codex
+# tooltips, 2026-12-14). Skill data, like DMG and CD above.
+INPUT={'BH1':'Shift + E','BH':'Shift + E','M':'Q','EM':'A/D + Q','HA':'LMB + RMB','BM':'Shift + C','BS':'quick slot',
+'CT':'F','FB':'W + LMB + RMB','SF':'S + Q, then LMB or RMB','MD':'Shift + X','DC':'Shift + Z','FC':'Shift + RMB',
+'GC':'quick slot','RR':'S + RMB','SM':'Space','ST':'S + E','SS':'A/D + LMB','DF':'S + C'}
 def pairset(s): return {tuple(p.split('-')) for p in s.split()}
 # Smokescreen may continue into any skill (user, 2026-12-15).
 PAIRS=pairset(STRONG)|{('SM',x) for x in DMG}
@@ -73,6 +86,68 @@ def show(name,seq):
     tot,T,rows=r
     print(f"{name}: n={len(seq)} best_frames={T} counted={T*M:.1f} time_s={T*M/60:.3f} dmg={tot:.2f} dps={tot/(T*M/60):.0f}  (3%: {tot/(T*1.03/60):.0f}, 5%: {tot/(T*1.05/60):.0f})")
     print('  '+' '.join(f"{s}{f}" for s,_,f,_ in rows))
+def openers():
+    return [(c['id'],D.seq(c['id'])) for c in D.combos('string') if c['id'].startswith('OP')]
+def name(c,short=False):
+    k=D.skills()[c];return k.get('short',k['name']) if short else k['name']
+def fmt(x,nd=2): return f'{x:.{nd}f}'
+def string_rows(c):
+    """Frames of a string's steps: the last one for the string's 'exit' follower."""
+    q=D.seq(c['id']);ex=c.get('exit','any')
+    fr=[t(a,b) for a,b in zip(q,q[1:])]+[t(q[-1],ex) if ex in DMG else GEN[q[-1]]]
+    return q,fr
+def strings_tables():
+    """Markdown tables of the openers and strings, as in specs/ninja-succession-strings.md."""
+    def cds(q):
+        seen=[]
+        for x in q:
+            k=CDKEY.get(x,x)
+            if k not in seen: seen.append(k)
+        return ', '.join(f'{name(k,True)} {CD[k]}' for k in seen)
+    def cols(c):
+        q,fr=string_rows(c);T=sum(fr)*M/60;dmg=sum(DMG[x] for x in q)
+        return q,' + '.join(map(str,fr)),fmt(T,3),fmt(dmg),f'{dmg/T:.0f}'
+    out=['| id | skills | inputs | frames (best) | time_s | damage_pct | dps_pct_s | what it is for | seen in |',
+         '|---|---|---|---|---|---|---|---|---|']
+    for c in D.combos('string'):
+        if not c['id'].startswith('OP'): continue
+        q,fr,T,dmg,dps=cols(c)
+        out.append(f"| {c['id']} | {', '.join(name(x) for x in q)} | {' ; '.join(INPUT[x] for x in q)} | {fr} | {T} | {dmg} | {dps} | {c.get('note','')} | {c['source']} |")
+    out+=['','| id | skills | inputs | frames (best) | exit to | time_s | damage_pct | dps_pct_s | cooldowns started (s) |',
+          '|---|---|---|---|---|---|---|---|---|']
+    for c in D.combos('string'):
+        if c['id'].startswith('OP'): continue
+        q,fr,T,dmg,dps=cols(c);ex=c.get('exit','any')
+        out.append(f"| {c['id']} | {', '.join(name(x) for x in q)} | {' ; '.join(INPUT[x] for x in q)} | {fr} | {name(ex,True) if ex in DMG else ex} | {T} | {dmg} | {dps} | {cds(q)} |")
+    return '\n'.join(out)
+def step_table(seq,frames=None):
+    """Markdown step table of one combo, as the C1 table in the strings spec.
+    frames: {code: best frames} replacing that skill's time wherever it is used."""
+    r=evaluate(seq)
+    if not r: raise SystemExit('combo is not valid under the link rules: '+str(evaluate(seq,True)))
+    tot,T,rows=r
+    if frames:
+        Tn=0;rows2=[]
+        for s,_,f,d in rows:
+            f=frames.get(s,f);rows2.append((s,Tn,f,d));Tn+=f
+        T,rows=Tn,rows2
+    out=['| # | skill | input | start_s | best_frames | counted_frames | damage_pct | skill_dps_pct_s | share |',
+         '|---|---|---|---|---|---|---|---|---|']
+    for i,(s,st,f,d) in enumerate(rows,1):
+        out.append(f'| {i} | {name(s)} | {INPUT[s]} | {fmt(st*M/60,3)} | {f} | {fmt(f*M,1)} | {fmt(d)} | {d/(f*M/60):.0f} | {fmt(d/tot*100)}% |')
+    out.append(f'| | **Total** | | | {T} | {fmt(T*M,1)} | {fmt(tot)} | **{tot/(T*M/60):.0f}** | 100.00% |')
+    out+=['','| quantity | value |','|---|---|',f'| Time | {fmt(T*M/60,3)} s |',
+          f'| Combo DPS at the {round((M-1)*100)}% margin | {tot/(T*M/60):.0f} `%/s` |',
+          f'| At 5% and at 3% | {tot/(T*1.05/60):.0f} to {tot/(T*1.03/60):.0f} `%/s` |']
+    reuse=[];last={}
+    for i,(s,st,f,d) in enumerate(rows,1):
+        k=CDKEY.get(s,s)
+        if k in last: reuse.append((s,i,(st-last[k])*M/60))
+        last[k]=st
+    if reuse:
+        out+=['','Cooldown checks, every reuse:','','| skill | step | time since last use (s) | cooldown (s) | result |','|---|---|---|---|---|']
+        for s,i,g in reuse: out.append(f'| {name(s)} | {i} | {fmt(g,3)} | {CD[s]} | {"ok" if g>=CD[s]-1e-9 else "ON COOLDOWN"} |')
+    return '\n'.join(out)
 def search(opener,window_s,beam=40000,min_s=None):
     # min_s set: return the best DPS among combos lasting at least min_s
     # (up to window_s) instead of the most damage inside window_s.
@@ -119,13 +194,20 @@ if __name__=='__main__':
     ap.add_argument('--seq');ap.add_argument('--beam',type=int,default=60000)
     ap.add_argument('--min',type=float,help='best DPS of a combo lasting at least this many seconds')
     ap.add_argument('--max',type=float,default=12,help='longest combo tried with --min (s)')
+    ap.add_argument('--table',metavar='ID',help='print the step table of a combo in combos.json')
+    ap.add_argument('--frames',action='append',default=[],metavar='CODE=N',help='with --table: best frames of a skill, replacing its time')
+    ap.add_argument('--strings',action='store_true',help='print the Openers and Strings tables')
     a=ap.parse_args()
     M=a.margin
     if a.weak: PAIRS|=pairset(WEAK)
-    if a.seq:
+    if a.strings:
+        print(strings_tables())
+    elif a.table:
+        print(step_table(D.seq(a.table,waits=False),{k:int(v) for k,v in (x.split('=') for x in a.frames)}))
+    elif a.seq:
         show('sequence',a.seq.split())
     elif a.min:
-        ops=[('OP1',['BH1','M']),('OP2',['SS','FB','RR']),('OP3',['FB','SS','M','EM'])]
+        ops=openers()
         ops+=[(f'start {x}',[x]) for x in DMG if x!='BH1']
         res=[]
         for name,op in ops:
@@ -134,13 +216,13 @@ if __name__=='__main__':
         for _,name,seq in sorted(res,reverse=True):
             show(f'best over {a.min} s, {name}',list(seq))
     else:
-        show('C1',"BH1 M FB SS HA EM BS FC BM GC SF M ST CT DC MD SM FB RR M EM".split())
+        show('C1',D.seq('C1'))
         PAIRS.add(('FC','M'))  # C1b uses this one weak pair
-        show('C1b',"BH1 M FB SS HA EM BS FC BM GC SF M ST CT DC MD SM FB RR FC M EM".split())
+        show('C1b',D.seq('C1b'))
         if not a.weak: PAIRS.discard(('FC','M'))
-        show('C2',"SS FB RR SF FC BH BM GC M ST CT DC MD SM FB SS HA EM BS SF".split())
-        show('C3',"FB SS M EM BS FC BH BM GC SF M ST CT DC MD SM FB SS HA EM".split())
-        for name,op in [('OP1',['BH1','M']),('OP2',['SS','FB','RR']),('OP3',['FB','SS','M','EM'])]:
+        show('C2',D.seq('C2'))
+        show('C3',D.seq('C3'))
+        for oname,op in openers():
             for w in (9,10,10.5):
                 tot,seq,T=search(op,w,beam=a.beam)
-                show(f'search {name}, window {w} s',list(seq))
+                show(f'search {oname}, window {w} s',list(seq))

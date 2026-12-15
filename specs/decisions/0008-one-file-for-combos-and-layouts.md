@@ -12,9 +12,9 @@ in different notations, with nothing to keep them in step:
 | Data | Copies |
 |---|---|
 | Strings and openers (OP1, ST03 …) | `specs/ninja-succession-strings.md`; `ninja_combo_search.py` (lines 128, 143); `ninja-combo-builder.html` |
-| Combos and loops (C1 … C4, E1, EL, L1, L2, B1) | `specs/ninja-succession-strings.md` (skill names, string ids and codes); `docs/research/ninja-succession/combos.md`; `ninja_combo_search.py`; `ninja_easy_search.py`; `ninja_loop_search.py`; `ui_layout_timeline.py`; `ninja-combo-builder.html`; `ninja-ui-layout.html` |
+| Combos and loops (C1 … C4, E1, EL, L1, L2, B1) | `specs/ninja-succession-strings.md` (skill names, string ids and codes); `docs/research/ninja-succession/combos.md`; `ninja_combo_search.py`; `ninja_easy_search.py`; `ninja_loop_search.py`; `ui_layout_timeline.py`; `ninja-combo-builder.html` |
 | Combo timelines | `bdo-layout-manager.src.html` (`TL_L2`, `TL_C1`, `TL_C4`, pasted output) |
-| Layout slot positions (L2 layout E, C1, C4) | `docs/research/ui-layout/ninja-l2.md`, `ninja-c1.md`, `ninja-c4.md`; `bdo-layout-manager.src.html` (`BUILTIN`); `ninja-ui-layout.html` (`LAYOUTS`); `ui_write_general.py` (`SLOTS`); `ui_write_slots.py` (`COOLDOWN`, `QUICK`, `MEMOS`) |
+| Layout slot positions (L2 layout E, C1, C4) | `docs/research/ui-layout/ninja-l2.md`, `ninja-c1.md`, `ninja-c4.md`; `bdo-layout-manager.src.html` (`BUILTIN`); `ui_write_general.py` (`SLOTS`); `ui_write_slots.py` (`COOLDOWN`, `QUICK`, `MEMOS`) |
 | Saved layout designs | `Documents/Black Desert/LayoutDesigns/*.json`, format `bdo-layout-design` version 1: raw game entries, a third shape |
 
 The copies have already drifted in notation: C1 is
@@ -63,7 +63,7 @@ copy does not reach the others.
    - Pages that must be one self-contained file (the layout manager, which
      is also a claude.ai artifact) get the data embedded by a build script,
      the way `build_layout_manager.py` already embeds the icons. The combo
-     builder and the UI layout viewer get the same build step.
+     builder gets the same build step.
    - Specs and research files name a combo or layout by its id and link to
      the file. A table of steps may appear in a doc only as the output of a
      script that read the file, and must name that script. Hand-typed
@@ -177,8 +177,8 @@ copy does not reach the others.
 - Every script and page listed under Context must be changed to read the
   files, and the doc tables listed there replaced by ids and links. This is
   one piece of work, best done by a plan.
-- The combo builder and the UI layout viewer need a build step, like the
-  layout manager. Their `.html` files become build output.
+- The combo builder needs a build step, like the layout manager. Its
+  `.html` file becomes build output.
 - The skill data the scripts use (damage, frames, cooldowns, link pairs) is
   still written in `ninja_combo_search.py` and in the pages. It is the same
   problem one level down and is left to a later decision.
@@ -195,5 +195,5 @@ copy does not reach the others.
 
 ## Open questions
 
-- Resolved (project owner, 2026-12-15): `ninja-ui-layout.html` is retired,
-  not rewired. `bdo-layout-manager.html` is the one layout viewer.
+- Resolved (project owner, 2026-12-15): the separate layout viewer page is
+  retired, not rewired. `bdo-layout-manager.html` is the one layout viewer.

@@ -10,13 +10,13 @@ with the rules of C1 and E1 ([`ninja-c1.md`](ninja-c1.md),
 ## Timeline (`computed`)
 
 Start times as `ninja_loop_search.check` places them (4% margin): loop
-12.015 s, 79561 `%/s`, matching the spec. The only wait is 0.020 s before
-the second Fox Claw (step 18). Red Rain (step 19) flows into Dark Frenzy
-(step 1) at the wrap.
+12.015 s, 79561 `%/s`, matching the spec. The loop starts on Fatal Blow
+(W + LMB + RMB) and ends Red Rain (step 18) into Dark Frenzy (step 19),
+which links back to Fatal Blow (user, 2026-12-15). The only wait is 0.020 s
+before the second Fox Claw (step 17).
 
 Spare cooldown (shortest time between two uses round the loop, minus the
-cooldown; method as `ui_layout_timeline.py`, which refuses loops with waits,
-so the same sum was run inline):
+cooldown; `python scripts/research/ui_layout_timeline.py EL`):
 
 | skill | uses | spare_s |
 |---|---|---|
@@ -38,9 +38,9 @@ agent's pick, as in E1):
 
 | column | x from centre | steps | cells, top to bottom | break after |
 |---|---|---|---|---|
-| A | −450 | 1–7 | DF FB SS HA EM M SF | Shuriken Flight (S + Q) into Fox Claw (Shift + RMB) |
-| B | −375 | 8–14 | FC BH BM DC MD SM GC | Ghost Claw (quick slot) into Cut Throat (F) |
-| C | −300 | 15–19 | CT M BS FC RR | Red Rain flows into Dark Frenzy, back to A |
+| A | −450 | 1–6 | FB SS HA EM M SF | Shuriken Flight (S + Q) into Fox Claw (Shift + RMB) |
+| B | −375 | 7–13 | FC BH BM DC MD SM GC | Ghost Claw (quick slot) into Cut Throat (F) |
+| C | −300 | 14–19 | CT M BS FC RR DF | Dark Frenzy into Fatal Blow, back to A |
 
 Malice and Fox Claw are used twice. Both can go on a quickslot, so their
 second use is a quickslot copy in column C (QS10, QS11). No cell is empty
@@ -48,62 +48,26 @@ and there are no side cells.
 
 Inputs on the slots: Beheading shows `RMB` (flow after Fox Claw), as in L2.
 Black Moonlight follows Beheading, so it shows its own input. Dark Frenzy
-shows its own input `S+C`, not the flow `hold S+RMB`: the loop starts on it
-before any Red Rain has been used (user, 2026-12-15). From the second pass
-on, holding S + RMB out of Red Rain also works. The memo is one per skill,
-so writing EL sets Dark Frenzy's memo to `S+C` and writing L2 sets it back
-to `hold S+RMB`.
+always follows Red Rain, so it shows the flow `hold S+RMB`, as in L2.
 
 ## Positions
 
-| kind | skill | dx | dy | steps |
-|---|---|---|---|---|
-| cooldown | DF | −450 | −175 | 1 |
-| cooldown | FB | −450 | −125 | 2 |
-| cooldown | SS | −450 | −75 | 3 |
-| cooldown | HA | −450 | −25 | 4 |
-| cooldown | EM | −450 | 25 | 5 |
-| cooldown | M | −450 | 75 | 6 |
-| cooldown | SF | −450 | 125 | 7 |
-| cooldown | FC | −375 | −175 | 8 |
-| cooldown | BH | −375 | −125 | 9 |
-| cooldown | BM | −375 | −75 | 10 |
-| cooldown | DC | −375 | −25 | 11 |
-| cooldown | MD | −375 | 25 | 12 |
-| cooldown | SM | −375 | 75 | 13 |
-| quickslot 2 | GC | −375 | 125 | 14 |
-| cooldown | CT | −300 | −175 | 15 |
-| quickslot 10 | M | −300 | −125 | 16 |
-| quickslot 1 | BS | −300 | −75 | 17 |
-| quickslot 11 | FC | −300 | −25 | 18 |
-| cooldown | RR | −300 | 25 | 19 |
-| quickslot 7 | MC | 200 | −225 | buff |
-| quickslot 8 | NS | 250 | −125 |  |
-| cooldown | GG | 250 | −75 |  |
-| cooldown | BO | 250 | −25 |  |
-| quickslot 6 | CC | 250 | 25 |  |
-| quickslot 9 | BJ | 250 | 75 |  |
-| cooldown | CS | 325 | −125 |  |
-| quickslot 3 | SC | 325 | −75 |  |
-| quickslot 4 | DD | 325 | 0 |  |
-| quickslot 5 | TK | 325 | 50 |  |
-
-18 cooldown slots and 11 quickslots.
+Layout `ninja-succession:el` in [`layouts.json`](layouts.json): 18 cooldown slots and 11 quickslots.
+The link to `ninja-succession/EL` there holds the step numbers each slot
+serves and the inputs that differ from a skill's usual one.
 
 ## Slot assignment for the game file
 
 Chosen by the agent (2026-12-15), not tried in game. Each cooldown skill
-keeps its slot number from layout E (`ninja-l2.md`): CD1 SS, CD2 CS, CD5
-CT, CD6 HA, CD7 MD, CD8 DC, CD9 FC, CD10 BM, CD11 SF, CD12 M, CD13 FB, CD14
-EM, CD15 SM, CD16 BH, CD17 RR, CD18 DF, CD19 BO, CD20 GG; CD3 (Shadow
-Stomp, not in EL) and CD4 hidden. Quick slots as in the Positions table;
-QS10 and QS11 are the repeats in loop order. Written by
-`../../../scripts/research/bdo-layout-manager.src.html` (rows +20%,
-columns +24%, as E).
+keeps its slot number from layout E (`ninja-l2.md`); CD3 (Shadow Stomp,
+not in EL) and CD4 are hidden. QS10 and QS11 are the repeats in loop order.
+Slot numbers: layout `ninja-succession:el` in `layouts.json`. Written by
+`../../../scripts/research/bdo-layout-manager.html`, which reads the layout
+from `layouts.json` (rows +20%, columns +24%, as E).
 
 ## Open questions
 
-- Whether the jump from the bottom of column C (Red Rain) back to the top
-  of column A (Dark Frenzy) reads in play.
+- Whether the jump from the bottom of column C (Dark Frenzy) back to the
+  top of column A (Fatal Blow) reads in play.
 - Four skills have 0.015 s or no spare: whether a player keeps the loop's
   pace closely enough for them to be ready.

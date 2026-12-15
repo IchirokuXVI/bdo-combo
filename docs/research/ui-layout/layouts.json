@@ -1,0 +1,232 @@
+{
+ "checked": "2026-12-15",
+ "region": "NA/EU",
+ "patch": "live as of 2026-12-15",
+ "layouts": [
+  {
+   "id": "ninja-succession:l2-e",
+   "name": "L2: loop map (E)",
+   "class": "Ninja",
+   "spec": "Succession",
+   "note": "The layout written to the game on 2026-12-15. Reasoning: docs/research/ui-layout/ninja-l2.md, Layout E",
+   "cd": [
+    {"slot": 4, "skill": "CT", "dx": -450, "dy": -275},
+    {"slot": 8, "skill": "FC", "dx": -450, "dy": -225},
+    {"slot": 9, "skill": "BM", "dx": -450, "dy": -175},
+    {"slot": 10, "skill": "SF", "dx": -400, "dy": -175},
+    {"slot": 11, "skill": "M", "dx": -400, "dy": -125},
+    {"slot": 12, "skill": "FB", "dx": -400, "dy": -75},
+    {"slot": 0, "skill": "SS", "dx": -350, "dy": -25},
+    {"slot": 5, "skill": "HA", "dx": -450, "dy": 25},
+    {"slot": 13, "skill": "EM", "dx": -400, "dy": 25},
+    {"slot": 2, "skill": "ST", "dx": -400, "dy": 75},
+    {"slot": 16, "skill": "RR", "dx": -400, "dy": 150},
+    {"slot": 17, "skill": "DF", "dx": -400, "dy": 200},
+    {"slot": 7, "skill": "DC", "dx": -300, "dy": -175},
+    {"slot": 6, "skill": "MD", "dx": -300, "dy": -125},
+    {"slot": 14, "skill": "SM", "dx": -300, "dy": -75},
+    {"slot": 15, "skill": "BH", "dx": -300, "dy": 75},
+    {"slot": 19, "skill": "GG", "dx": 250, "dy": -75},
+    {"slot": 18, "skill": "BO", "dx": 250, "dy": -25},
+    {"slot": 1, "skill": "CS", "dx": 325, "dy": -125}
+   ],
+   "qs": [
+    {"slot": 1, "skill": "BS", "dx": -300, "dy": -225},
+    {"slot": 2, "skill": "GC", "dx": -300, "dy": 125},
+    {"slot": 3, "skill": "SC", "dx": 325, "dy": -75},
+    {"slot": 4, "skill": "DD", "dx": 325, "dy": 0},
+    {"slot": 5, "skill": "TK", "dx": 325, "dy": 50},
+    {"slot": 6, "skill": "CC", "dx": 250, "dy": 25},
+    {"slot": 7, "skill": "MC", "dx": 200, "dy": -225},
+    {"slot": 8, "skill": "NS", "dx": 250, "dy": -125},
+    {"slot": 9, "skill": "BJ", "dx": 250, "dy": 75},
+    {"slot": 10, "skill": "FC", "dx": -300, "dy": 25}
+   ]
+  },
+  {
+   "id": "ninja-succession:c1",
+   "name": "C1: combo map",
+   "class": "Ninja",
+   "spec": "Succession",
+   "note": "Reasoning: docs/research/ui-layout/ninja-c1.md",
+   "cd": [
+    {"slot": 15, "skill": "BH", "dx": -450, "dy": -175},
+    {"slot": 11, "skill": "M", "dx": -450, "dy": -125},
+    {"slot": 12, "skill": "FB", "dx": -450, "dy": -75},
+    {"slot": 0, "skill": "SS", "dx": -450, "dy": -25},
+    {"slot": 5, "skill": "HA", "dx": -450, "dy": 25},
+    {"slot": 13, "skill": "EM", "dx": -450, "dy": 75},
+    {"slot": 8, "skill": "FC", "dx": -375, "dy": -125},
+    {"slot": 9, "skill": "BM", "dx": -375, "dy": -75},
+    {"slot": 10, "skill": "SF", "dx": -375, "dy": 25},
+    {"slot": 2, "skill": "ST", "dx": -300, "dy": -125},
+    {"slot": 4, "skill": "CT", "dx": -300, "dy": -75},
+    {"slot": 7, "skill": "DC", "dx": -300, "dy": -25},
+    {"slot": 6, "skill": "MD", "dx": -300, "dy": 25},
+    {"slot": 14, "skill": "SM", "dx": -300, "dy": 75},
+    {"slot": 16, "skill": "RR", "dx": -500, "dy": 25},
+    {"slot": 19, "skill": "GG", "dx": 250, "dy": -75},
+    {"slot": 18, "skill": "BO", "dx": 250, "dy": -25},
+    {"slot": 1, "skill": "CS", "dx": 325, "dy": -125}
+   ],
+   "qs": [
+    {"slot": 1, "skill": "BS", "dx": -375, "dy": -175},
+    {"slot": 2, "skill": "GC", "dx": -375, "dy": -25},
+    {"slot": 3, "skill": "SC", "dx": 325, "dy": -75},
+    {"slot": 4, "skill": "DD", "dx": 325, "dy": 0},
+    {"slot": 5, "skill": "TK", "dx": 325, "dy": 50},
+    {"slot": 6, "skill": "CC", "dx": 250, "dy": 25},
+    {"slot": 7, "skill": "MC", "dx": 200, "dy": -225},
+    {"slot": 8, "skill": "NS", "dx": 250, "dy": -125},
+    {"slot": 9, "skill": "BJ", "dx": 250, "dy": 75},
+    {"slot": 10, "skill": "M", "dx": -300, "dy": -175},
+    {"slot": 11, "skill": "FB", "dx": -500, "dy": -25},
+    {"slot": 12, "skill": "M", "dx": -500, "dy": 75}
+   ]
+  },
+  {
+   "id": "ninja-succession:c4",
+   "name": "C4: combo map",
+   "class": "Ninja",
+   "spec": "Succession",
+   "note": "Reasoning: docs/research/ui-layout/ninja-c4.md",
+   "cd": [
+    {"slot": 10, "skill": "SF", "dx": -425, "dy": -225},
+    {"slot": 8, "skill": "FC", "dx": -425, "dy": -175},
+    {"slot": 12, "skill": "FB", "dx": -425, "dy": -125},
+    {"slot": 0, "skill": "SS", "dx": -425, "dy": -75},
+    {"slot": 11, "skill": "M", "dx": -475, "dy": -25},
+    {"slot": 5, "skill": "HA", "dx": -375, "dy": -25},
+    {"slot": 13, "skill": "EM", "dx": -425, "dy": 25},
+    {"slot": 2, "skill": "ST", "dx": -425, "dy": 75},
+    {"slot": 4, "skill": "CT", "dx": -425, "dy": 125},
+    {"slot": 7, "skill": "DC", "dx": -300, "dy": -225},
+    {"slot": 6, "skill": "MD", "dx": -300, "dy": -175},
+    {"slot": 14, "skill": "SM", "dx": -300, "dy": -125},
+    {"slot": 15, "skill": "BH", "dx": -300, "dy": -75},
+    {"slot": 9, "skill": "BM", "dx": -300, "dy": -25},
+    {"slot": 19, "skill": "GG", "dx": 250, "dy": -75},
+    {"slot": 18, "skill": "BO", "dx": 250, "dy": -25},
+    {"slot": 1, "skill": "CS", "dx": 325, "dy": -125}
+   ],
+   "qs": [
+    {"slot": 1, "skill": "BS", "dx": -475, "dy": -225},
+    {"slot": 2, "skill": "GC", "dx": -300, "dy": 25},
+    {"slot": 3, "skill": "SC", "dx": 325, "dy": -75},
+    {"slot": 4, "skill": "DD", "dx": 325, "dy": 0},
+    {"slot": 5, "skill": "TK", "dx": 325, "dy": 50},
+    {"slot": 6, "skill": "CC", "dx": 250, "dy": 25},
+    {"slot": 7, "skill": "MC", "dx": 200, "dy": -225},
+    {"slot": 8, "skill": "NS", "dx": 250, "dy": -125},
+    {"slot": 9, "skill": "BJ", "dx": 250, "dy": 75},
+    {"slot": 10, "skill": "BS", "dx": -375, "dy": 125}
+   ]
+  },
+  {
+   "id": "ninja-succession:e1",
+   "name": "E1: easy combo",
+   "class": "Ninja",
+   "spec": "Succession",
+   "note": "Reasoning: docs/research/ui-layout/ninja-e1.md",
+   "cd": [
+    {"slot": 4, "skill": "CT", "dx": -375, "dy": -175},
+    {"slot": 7, "skill": "DC", "dx": -375, "dy": -125},
+    {"slot": 6, "skill": "MD", "dx": -375, "dy": -75},
+    {"slot": 14, "skill": "SM", "dx": -375, "dy": -25},
+    {"slot": 10, "skill": "SF", "dx": -375, "dy": 75},
+    {"slot": 11, "skill": "M", "dx": -375, "dy": 125},
+    {"slot": 12, "skill": "FB", "dx": -300, "dy": -175},
+    {"slot": 16, "skill": "RR", "dx": -300, "dy": -125},
+    {"slot": 8, "skill": "FC", "dx": -300, "dy": -75},
+    {"slot": 15, "skill": "BH", "dx": -300, "dy": -25},
+    {"slot": 9, "skill": "BM", "dx": -300, "dy": 25},
+    {"slot": 19, "skill": "GG", "dx": 250, "dy": -75},
+    {"slot": 18, "skill": "BO", "dx": 250, "dy": -25},
+    {"slot": 1, "skill": "CS", "dx": 325, "dy": -125}
+   ],
+   "qs": [
+    {"slot": 1, "skill": "BS", "dx": -300, "dy": 75},
+    {"slot": 2, "skill": "GC", "dx": -375, "dy": 25},
+    {"slot": 3, "skill": "SC", "dx": 325, "dy": -75},
+    {"slot": 4, "skill": "DD", "dx": 325, "dy": 0},
+    {"slot": 5, "skill": "TK", "dx": 325, "dy": 50},
+    {"slot": 6, "skill": "CC", "dx": 250, "dy": 25},
+    {"slot": 7, "skill": "MC", "dx": 200, "dy": -225},
+    {"slot": 8, "skill": "NS", "dx": 250, "dy": -125},
+    {"slot": 9, "skill": "BJ", "dx": 250, "dy": 75}
+   ]
+  },
+  {
+   "id": "ninja-succession:el",
+   "name": "EL: easy loop",
+   "class": "Ninja",
+   "spec": "Succession",
+   "note": "Reasoning: docs/research/ui-layout/ninja-el.md",
+   "cd": [
+    {"slot": 12, "skill": "FB", "dx": -450, "dy": -175},
+    {"slot": 0, "skill": "SS", "dx": -450, "dy": -125},
+    {"slot": 5, "skill": "HA", "dx": -450, "dy": -75},
+    {"slot": 13, "skill": "EM", "dx": -450, "dy": -25},
+    {"slot": 11, "skill": "M", "dx": -450, "dy": 25},
+    {"slot": 10, "skill": "SF", "dx": -450, "dy": 75},
+    {"slot": 8, "skill": "FC", "dx": -375, "dy": -175},
+    {"slot": 15, "skill": "BH", "dx": -375, "dy": -125},
+    {"slot": 9, "skill": "BM", "dx": -375, "dy": -75},
+    {"slot": 7, "skill": "DC", "dx": -375, "dy": -25},
+    {"slot": 6, "skill": "MD", "dx": -375, "dy": 25},
+    {"slot": 14, "skill": "SM", "dx": -375, "dy": 75},
+    {"slot": 4, "skill": "CT", "dx": -300, "dy": -175},
+    {"slot": 16, "skill": "RR", "dx": -300, "dy": 25},
+    {"slot": 17, "skill": "DF", "dx": -300, "dy": 75},
+    {"slot": 19, "skill": "GG", "dx": 250, "dy": -75},
+    {"slot": 18, "skill": "BO", "dx": 250, "dy": -25},
+    {"slot": 1, "skill": "CS", "dx": 325, "dy": -125}
+   ],
+   "qs": [
+    {"slot": 1, "skill": "BS", "dx": -300, "dy": -75},
+    {"slot": 2, "skill": "GC", "dx": -375, "dy": 125},
+    {"slot": 3, "skill": "SC", "dx": 325, "dy": -75},
+    {"slot": 4, "skill": "DD", "dx": 325, "dy": 0},
+    {"slot": 5, "skill": "TK", "dx": 325, "dy": 50},
+    {"slot": 6, "skill": "CC", "dx": 250, "dy": 25},
+    {"slot": 7, "skill": "MC", "dx": 200, "dy": -225},
+    {"slot": 8, "skill": "NS", "dx": 250, "dy": -125},
+    {"slot": 9, "skill": "BJ", "dx": 250, "dy": 75},
+    {"slot": 10, "skill": "M", "dx": -300, "dy": -125},
+    {"slot": 11, "skill": "FC", "dx": -300, "dy": -25}
+   ]
+  }
+ ],
+ "links": [
+  {
+   "combo": "ninja-succession/L2",
+   "layout": "ninja-succession:l2-e",
+   "inputs": {"BM": "LMB", "BH": "RMB", "DF": "hold S+RMB"},
+   "steps": {"cd4": [1], "cd8": [2], "cd9": [3], "cd10": [4, 19], "cd11": [5, 20], "cd12": [6, 21], "cd0": [7, 15, 22], "cd5": [8], "cd13": [9, 23], "cd2": [10, 24], "cd16": [25], "cd17": [26], "cd7": [12], "cd6": [13], "cd14": [14], "cd15": [17], "qs1": [11], "qs2": [18], "qs10": [16]}
+  },
+  {
+   "combo": "ninja-succession/C1",
+   "layout": "ninja-succession:c1",
+   "inputs": {"BM": "LMB"},
+   "steps": {"cd15": [1], "cd11": [2], "cd12": [3], "cd0": [4], "cd5": [5], "cd13": [6, 21], "cd8": [8], "cd9": [9], "cd10": [11], "cd2": [13], "cd4": [14], "cd7": [15], "cd6": [16], "cd14": [17], "cd16": [19], "qs1": [7], "qs2": [10], "qs10": [12], "qs11": [18], "qs12": [20]}
+  },
+  {
+   "combo": "ninja-succession/C4",
+   "layout": "ninja-succession:c4",
+   "inputs": {},
+   "steps": {"cd10": [2, 16], "cd8": [3, 17], "cd12": [4, 18], "cd0": [5, 19], "cd11": [6], "cd5": [20], "cd13": [7, 21], "cd2": [8, 22], "cd4": [9, 23], "cd7": [10], "cd6": [11], "cd14": [12], "cd15": [13], "cd9": [14], "qs1": [1], "qs2": [15], "qs10": [24]}
+  },
+  {
+   "combo": "ninja-succession/E1",
+   "layout": "ninja-succession:e1",
+   "inputs": {"BH": "RMB"},
+   "steps": {"cd4": [1], "cd7": [2], "cd6": [3], "cd14": [4], "cd10": [6], "cd11": [7], "cd12": [8], "cd16": [9], "cd8": [10], "cd15": [11], "cd9": [12], "qs1": [13], "qs2": [5]}
+  },
+  {
+   "combo": "ninja-succession/EL",
+   "layout": "ninja-succession:el",
+   "inputs": {"BH": "RMB", "DF": "hold S+RMB"},
+   "steps": {"cd12": [1], "cd0": [2], "cd5": [3], "cd13": [4], "cd11": [5], "cd10": [6], "cd8": [7], "cd15": [8], "cd9": [9], "cd7": [10], "cd6": [11], "cd14": [12], "cd4": [14], "cd16": [18], "cd17": [19], "qs1": [16], "qs2": [13], "qs10": [15], "qs11": [17]}
+  }
+ ]
+}
