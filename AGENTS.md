@@ -116,6 +116,27 @@ and not a to-do list.
 - Remove the worktree when its branch is merged or dropped
   (`git worktree remove <path>`).
 
+### Pull request titles
+
+Pull request titles follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/),
+so patch notes can be grouped by type later: `type(scope): summary`, in
+lower case, imperative, no final full stop.
+
+| type | for |
+|---|---|
+| `feat` | a new capability: a tool, a data file, a combo, a layout |
+| `fix` | a wrong result or a bug corrected |
+| `docs` | specs, research text, this file |
+| `refactor` | a change with the same results |
+| `test` | checks only |
+| `chore` | upkeep: build files, config, cleanup |
+
+Scope is the area: `research`, `specs`, `tools`, `agents` (or a class,
+such as `ninja`). Add `!` after the scope when a data shape or decided
+behaviour changes (`feat(research)!: ...`). Example:
+`feat(ninja): start loop EL on fatal blow`. Commit messages may use the
+same form.
+
 ## Boundaries
 
 - Do not create application code until a spec for it is `accepted`. Research
