@@ -103,6 +103,19 @@ and not a to-do list.
 - When two sources disagree, record both and the reason you chose one.
 - Quote sparingly; summarize and link.
 
+## Branches and workspaces
+
+- Each agent works on its own branch, in its own git worktree, never in
+  the main checkout and never on `main`. Name the branch after the work
+  (`research/ninja-el-start`, `spec/dps-method`), and create the worktree
+  outside this folder (for example `git worktree add ../bdo-combo-<branch>
+  -b <branch>`) so it is never committed.
+- One piece of work per branch. Two agents never work on the same branch.
+- Only the user merges into `main`. Push a branch or open a pull request only
+  when the user asks.
+- Remove the worktree when its branch is merged or dropped
+  (`git worktree remove <path>`).
+
 ## Boundaries
 
 - Do not create application code until a spec for it is `accepted`. Research
