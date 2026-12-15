@@ -64,48 +64,19 @@ Beheading follows Smokescreen), so every slot shows the skill's own input.
 
 ## Positions
 
-| kind | skill | dx | dy | steps |
-|---|---|---|---|---|
-| quickslot 1 | BS | −475 | −225 | 1 |
-| cooldown | SF | −425 | −225 | 2, 16 |
-| cooldown | FC | −425 | −175 | 3, 17 |
-| cooldown | FB | −425 | −125 | 4, 18 |
-| cooldown | SS | −425 | −75 | 5, 19 |
-| cooldown | M | −475 | −25 | 6 |
-| cooldown | HA | −375 | −25 | 20 |
-| cooldown | EM | −425 | 25 | 7, 21 |
-| cooldown | ST | −425 | 75 | 8, 22 |
-| cooldown | CT | −425 | 125 | 9, 23 |
-| quickslot 10 | BS | −375 | 125 | 24 |
-| cooldown | DC | −300 | −225 | 10 |
-| cooldown | MD | −300 | −175 | 11 |
-| cooldown | SM | −300 | −125 | 12 |
-| cooldown | BH | −300 | −75 | 13 |
-| cooldown | BM | −300 | −25 | 14 |
-| quickslot 2 | GC | −300 | 25 | 15 |
-| quickslot 7 | MC | 200 | −225 | buff |
-| quickslot 8 | NS | 250 | −125 |  |
-| cooldown | GG | 250 | −75 |  |
-| cooldown | BO | 250 | −25 |  |
-| quickslot 6 | CC | 250 | 25 |  |
-| quickslot 9 | BJ | 250 | 75 |  |
-| cooldown | CS | 325 | −125 |  |
-| quickslot 3 | SC | 325 | −75 |  |
-| quickslot 4 | DD | 325 | 0 |  |
-| quickslot 5 | TK | 325 | 50 |  |
-
-17 cooldown slots and 10 quickslots.
+Layout `ninja-succession:c4` in [`layouts.json`](layouts.json): 17 cooldown slots and 10 quickslots.
+The link to `ninja-succession/C4` there holds the step numbers each slot
+serves and the inputs that differ from a skill's usual one.
 
 ## Slot assignment for the game file
 
 Chosen by the agent (2026-12-15), not tried in game. Each cooldown skill
-keeps its slot number from layout E (`ninja-l2.md`): CD1 SS, CD2 CS, CD3 ST,
-CD5 CT, CD6 HA, CD7 MD, CD8 DC, CD9 FC, CD10 BM, CD11 SF, CD12 M, CD13 FB,
-CD14 EM, CD15 SM, CD16 BH, CD19 BO, CD20 GG; CD4, CD17 (Red Rain) and CD18
-(Dark Frenzy) hidden, since C4 uses neither. Quick slots as in the
-Positions table; QS10 is a second Blade Spin. Written by
-`../../../scripts/research/bdo-layout-manager.src.html` (rows +20%,
-columns +24%, as E).
+keeps its slot number from layout E (`ninja-l2.md`); CD4, CD17 (Red Rain)
+and CD18 (Dark Frenzy) are hidden, since C4 uses neither. QS10 is a second
+Blade Spin. Slot numbers: layout `ninja-succession:c4` in `layouts.json`.
+Written by
+`../../../scripts/research/bdo-layout-manager.html`, which reads the layout
+from `layouts.json` (rows +20%, columns +24%, as E).
 
 The input guide is one memo per skill: C4 writes Beheading's own input
 (`^+E`) and Black Moonlight's (`^+C`), where L2 shows the flow inputs.

@@ -39,10 +39,15 @@ Usage:
                                # waits ramp: none in the first 20%, up to 90 frames at the end
   python ninja_loop_search.py --anneal "..." --front 1  # also reward a strong first ~10 s
   python ninja_loop_search.py --check "M EM ~BS ..."  # check one loop; ~X = wait for X
+  python ninja_loop_search.py --check L2             # a loop by its id in combos.json
   python ninja_loop_search.py --check "..." --rotate  # loop and opening DPS for every start point
+
+--check and --anneal take a sequence or the id of a combo in
+docs/research/ninja-succession/combos.json (L1, L2, EL ...).
 """
 import argparse
 import ninja_combo_search as base
+import research_data as D
 
 DMG, CD, CDKEY, t, ok = base.DMG, base.CD, base.CDKEY, base.t, base.ok
 M = 1.04         # counted time = best frames x M; cooldowns checked with it
@@ -332,6 +337,14 @@ def anneal(start, iters, tmax, maxwait, maxwaits, maxlen, seed=0, temp0=20000.0,
     return best
 
 
+def resolve(arg):
+    """A sequence typed on the command line, or a combo id from combos.json."""
+    q = arg.split()
+    if len(q) == 1 and q[0] in {c['id'] for c in D.combos()}:
+        return D.combo(q[0])['seq']
+    return arg
+
+
 def show(seq):
     r = check(seq, True)
     if not r:
@@ -372,6 +385,8 @@ if __name__ == '__main__':
     ap.add_argument('--rotate', action='store_true', help='with --check: list every starting point of the loop')
     ap.add_argument('--check')
     a = ap.parse_args()
+    a.check = a.check and resolve(a.check)
+    a.anneal = a.anneal and resolve(a.anneal)
     if a.check and a.rotate:
         q = a.check.replace('~', '').split()
         for i in range(len(q)):

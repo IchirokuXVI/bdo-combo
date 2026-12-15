@@ -2,10 +2,13 @@
 <!--
   Succession Ninja combo builder (research tool, throwaway).
   Pick strings or single skills to build a combo; shows combo time and DPS,
-  and greys out anything on cooldown. Data copied from
-  specs/ninja-succession-timings.md, specs/ninja-succession-strings.md and
-  scripts/research/ninja_combo_search.py; loop L1 from scripts/research/ninja_loop_search.py (damage: docs/research/ninja-succession/skills.md Table 2).
-  Run: open this file in a browser. No build, no dependencies besides a Google Font.
+  and greys out anything on cooldown. Strings, openers and ready combos:
+  docs/research/ninja-succession/combos.json, embedded by
+  scripts/research/build_combo_builder.py into ninja-combo-builder.html (this
+  .src.html is the source). Skill data copied from specs/ninja-succession-timings.md
+  and scripts/research/ninja_combo_search.py (damage: docs/research/ninja-succession/skills.md Table 2).
+  Run: python scripts/research/build_combo_builder.py, then open
+  ninja-combo-builder.html in a browser. No dependencies besides a Google Font.
 -->
 <html lang="en">
 <head>
@@ -220,10 +223,10 @@ EM-SS ST-RR CT-BS BM-SF BH-GC BH-M GC-M
 RR-DF DF-FC DF-CT`.split(/\s+/));
 
 const B={}; // blocks: id -> {id, seq, kind}
-const STR=[
-['OP1','BH1 M','Opener: defence debuff'],['OP2','SS FB RR','Opener: buffs, then Red Rain'],['OP3','FB SS M EM','Opener: buffs, fast Malice cancel'],
-['ST01','M EM'],['ST02','SS HA EM'],['ST03','FB SS HA EM'],['ST04','BS FC BM'],['ST05','FC BH'],['ST06','M ST CT'],
-['ST07','CT DC MD SM'],['ST10','FB RR'],['ST11','CT SM'],['ST12','EM ST CT'],['ST13','BS SF'],['ST16','DC MD SM BH','Decapitation flows through Smokescreen into Beheading'],['ST17','RR DF','Red Rain, hold RMB into Dark Frenzy']];
+// docs/research/ninja-succession/combos.json, embedded by build_combo_builder.py
+const DATA=__COMBOS__;
+// strings and openers (kind "string"); an opener's id starts with OP
+const STR=DATA.combos.filter(c=>c.kind==='string').map(c=>[c.id,c.seq,c.id.startsWith('OP')?'Opener: '+c.name:'']);
 for(const [id,s,note] of STR)B[id]={id,seq:s.split(' '),kind:'str',note};
 const SINGLE=Object.keys(SK).filter(c=>GEN[c]!=null&&c!=='BH'&&!MV.has(c));
 for(const c of MOVE)B[c]={id:c,seq:[c],kind:'one'};
@@ -234,21 +237,30 @@ for(const c in SK)B['S:'+c]={id:'S:'+c,seq:[c],kind:'one'};
 const BUF=[['Attack speed +15%',['SS','GC']],['Melee AP +20',['FB','MD']],['DP debuff (damage reduction −20)',['BH','BH1','DC','RR']]];
 const RAW=q=>q.split(' ').map(x=>{const c=x.replace('~','');return (x[0]==='~'?'~':'')+(SINGLE.includes(c)?c:'S:'+c)}).join(' ');
 for(const c of SINGLE)B[c]={id:c,seq:[c],kind:'one'};
-const PRE=[
-['C1','OP1 ST03 ST04 GC SF M ST ST07 ST10 ST01','First combo, Beheading opener. Same order as the community combo B1'],
-['C1b','OP1 ST03 ST04 GC SF M ST ST07 ST10 FC ST01','C1 with Fox Claw after Red Rain: more damage, same rate'],
-['C2','OP2 SF ST05 BM GC M ST ST07 FB ST02 ST13','Best pass found for the Red Rain opener'],
-['C3','OP3 BS ST05 BM GC SF M ST ST07 FB ST02','Best 9 s pass for the buff opener. Uses full Beheading'],
-['C4',RAW('BS SF FC FB SS M EM ST CT DC MD SM BH BM GC SF FC FB SS HA EM ST CT BS'),'Highest DPS found for a combo longer than 9 s. Starts with Blade Spin, no opener string'],
-['E1',RAW('CT DC MD SM GC SF M FB RR FC BH BM BS'),'Easy on the fingers: 13 skills, half the key changes of C1. Neighbours share keys (Shift: Decapitation, Moon Dive; RMB: Fatal Blow, Red Rain, Fox Claw, Beheading)'],
-['B1',RAW('BH1 M FB SS HA EM BS FC BM GC SF M ST CT DC MD SM FB RR M EM'),'Community combo (Elmermol), as played in the video: the player\'s own times, no margin'],
-['L1',RAW('~CT ~SF FC ~GC ~FB M RR ~DC MD SM BH BM ~CT ~SF FC FB ~BS ~SS HA EM ~M ~DF ~RR ~CT ~M FB ~SF ~SS ~FC BH BM ~DF ~M EM ST ~BS'),'Loop of 22 s (also the best loop up to 50 s). First 10 s at about 93,400 DPS, then 0.26 s of short waits late in the loop',1],
-['EL',RAW('DF ~FB SS HA EM ~M ~SF FC BH BM ~DC MD SM GC ~CT ~M ~BS ~FC ~RR'),'Easy loop of 12 s: 19 skills, few key changes, almost no waits (0.02 s)',1],
-['L2',RAW('CT ~FC BM SF M FB SS HA EM ST ~BS ~DC MD SM SS ~FC BH GC SF M FB SS ~EM ST RR DF'),'Short loop of 14 s, no waits. First 10 s at about 90,800 DPS',1]];
+// A combo as blocks: its strings where its 'strings' list names them (in order; a
+// string sharing its first skill with the block before, as ST07 after ST06, turns
+// that block into single skills), every other skill a single block.
+function blocksOf(c){
+  const q=c.seq.split(' '),out=[];let p=0;
+  const one=x=>({id:RAW(x),n:1});
+  for(const sid of c.strings||[]){
+    const s=B[sid].seq,n=s.length,at=i=>i>=0&&s.every((x,j)=>q[i+j]===x);
+    let i=p;while(i<q.length&&!at(i))i++;
+    if(i<q.length){while(p<i)out.push(one(q[p++]));out.push({id:sid,n});p=i+n;continue}
+    const prev=out[out.length-1];
+    if(at(p-1)&&prev&&prev.n>1){out.pop();for(const x of q.slice(p-prev.n,p-1))out.push(one(x));out.push({id:sid,n});p+=n-1;continue}
+    throw new Error(c.id+': string '+sid+' is not in its sequence');
+  }
+  while(p<q.length)out.push(one(q[p++]));
+  return out.map(b=>b.id).join(' ');
+}
+// Ready combos: ours (computed, or set by the user; not those marked "adopted": false) and combos with times measured from a video.
+const PRE=DATA.combos.filter(c=>c.kind!=='string'&&c.adopted!==false&&(/^(computed|user)/.test(c.source)||c.times))
+  .map(c=>[c.id,blocksOf(c),c.name+(c.times?': as played in the video, the player\'s own times, no margin':''),c.kind==='loop'?1:0]);
 
 // Combos timed as played in a video: frames per step at 60 fps, used as they are (no margin, no rules for times).
-// B1: docs/research/ninja-succession/frame-measurements.md, S06; steps 3 and 4 measured as 10-12 and 7-9 (11 and 8 used), last step from the sheet (20).
-const FIX={[RAW('BH1 M FB SS HA EM BS FC BM GC SF M ST CT DC MD SM FB RR M EM')]:[14,18,11,8,11,29,32,30,37,50,41,13,22,20,57,38,14,10,75,8,20]};
+// From each combo's 'times' in combos.json (B1: frame-measurements.md, S06).
+const FIX=Object.fromEntries(DATA.combos.filter(c=>c.times).map(c=>[blocksOf(c),c.times.frames]));
 const $=id=>document.getElementById(id);
 const nm=c=>SK[c][0];
 // a skill cut short by a movement skill: as early as its fastest measured cancel (agent's rule)

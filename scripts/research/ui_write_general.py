@@ -1,19 +1,20 @@
-"""Write UI layout E (loop map, Succession Ninja L2) into the game's general (live) layout.
+"""Write a built-in UI layout into the game's general (live) layout.
 
-What it is for: research. Moves the cooldown slots and quickslots used by layout E
-(docs/research/ui-layout/ninja-l2.md, "Positions (layout E)") in the live `UIData`
-entries of the account file. Presets (`UISettingPreset0/1/2`, `UISettingRevert`)
+What it is for: research. Moves the cooldown slots and quickslots used by one layout
+of docs/research/ui-layout/layouts.json (default: ninja-succession:l2-e, layout E,
+the loop map for Succession Ninja L2) in the live `UIData` entries of the account file. Presets (`UISettingPreset0/1/2`, `UISettingRevert`)
 are never touched. Rules followed: decision 0005 (general replaced, backup first)
 and the write rules of decision 0002 (game closed, keep every other byte).
 Coordinate rule and slot Index mapping: docs/research/ui-file/format.md.
 
-Which skill goes in which slot (contents are per character and set in game):
-see SLOTS below and "Slot assignment for the game file" in ninja-l2.md.
+Which skill goes in which slot (contents are per character): the layout's slots in
+layouts.json; ui_write_slots.py writes them into a character file.
 
 How to run (standard library only), with the game closed:
     python scripts/research/ui_write_general.py            # dry run: print changes
     python scripts/research/ui_write_general.py --write    # back up, then write
-Options: --file PATH (account gamevariable.xml), --backup-dir PATH.
+Options: --layout ID (a layout id in layouts.json), --file PATH (account
+gamevariable.xml), --backup-dir PATH.
 """
 import argparse
 import datetime
@@ -24,6 +25,8 @@ import shutil
 import struct
 import subprocess
 import sys
+
+import research_data as D
 
 DOCS = os.path.join(os.path.expanduser("~"), "Documents")
 BD = os.path.join(DOCS, "Black Desert")
@@ -43,27 +46,17 @@ COL_SPACING = 1.24    # every horizontal offset from the centre x 1.24: touching
 CD_INDEXES = list(range(128, 138)) + list(range(148, 158))
 QS_INDEXES = list(range(91, 111))
 
-# Layout E: (kind, number, skill code, dx, dy). dx, dy = top-left corner from the
-# screen centre (ninja-l2.md, Positions (layout E)).
-# kind "cd": number = SlotNo 0-19 (in game CD1-CD20 = SlotNo + 1, unverified).
-#   SlotNo kept where the Ninja already has the skill (SS 0, ST 2, CT 4, HA 5,
-#   MD 6, DC 7, GG 19); the rest fill empty slots 8-18, and slot 1 (now Block Jump).
-#   Every slot not listed is hidden (IsShow false), as decision 0007 says.
-# kind "qs": number = in-game quickslot 1-10 (QS1 = file Key 0; the labels shown in
-#   game on 2026-12-15 confirmed Key k is QS k + 1). Keybinds are not written.
-SLOTS = [
-    ("cd", 4, "CT", -450, -275), ("cd", 8, "FC", -450, -225), ("cd", 9, "BM", -450, -175),
-    ("cd", 10, "SF", -400, -175), ("cd", 11, "M", -400, -125), ("cd", 12, "FB", -400, -75),
-    ("cd", 0, "SS", -350, -25), ("cd", 5, "HA", -450, 25), ("cd", 13, "EM", -400, 25),
-    ("cd", 2, "ST", -400, 75), ("cd", 16, "RR", -400, 150), ("cd", 17, "DF", -400, 200),
-    ("cd", 7, "DC", -300, -175), ("cd", 6, "MD", -300, -125), ("cd", 14, "SM", -300, -75),
-    ("cd", 15, "BH", -300, 75), ("cd", 19, "GG", 250, -75), ("cd", 18, "BO", 250, -25),
-    ("cd", 1, "CS", 325, -125),
-    ("qs", 1, "BS", -300, -225), ("qs", 2, "GC", -300, 125), ("qs", 3, "SC", 325, -75),
-    ("qs", 4, "DD", 325, 0), ("qs", 5, "TK", 325, 50), ("qs", 6, "CC", 250, 25),
-    ("qs", 7, "MC", 200, -225), ("qs", 8, "NS", 250, -125), ("qs", 9, "BJ", 250, 75),
-    ("qs", 10, "FC", -300, 25),
-]
+
+
+def slots(layout_id):
+    """(kind, number, skill code, dx, dy) for every slot of the layout, cooldown slots first.
+    kind "cd": number = SlotNo 0-19 (in game CD1-CD20 = SlotNo + 1).
+    kind "qs": number = in-game quickslot 1-20 (QS1 = file Key 0; the labels shown in
+    game on 2026-12-15 confirmed Key k is QS k + 1). Keybinds are not written.
+    dx, dy = top-left corner from the screen centre. Every slot not listed is hidden
+    (IsShow false), as decision 0007 says."""
+    lay = D.layout(layout_id)
+    return [(kind, s["slot"], s["skill"], s["dx"], s["dy"]) for kind in ("cd", "qs") for s in lay[kind]]
 
 
 def ui_index(kind, n):
@@ -113,7 +106,9 @@ def main():
     ap.add_argument("--file", default=DEFAULT_FILE)
     ap.add_argument("--backup-dir", default=DEFAULT_BACKUP)
     ap.add_argument("--write", action="store_true")
+    ap.add_argument("--layout", default="ninja-succession:l2-e", help="layout id in layouts.json")
     a = ap.parse_args()
+    SLOTS = slots(a.layout)
 
     W, H, scale = screen()
     if (W, H, scale) != (3440, 1440, 1.0):
@@ -171,7 +166,7 @@ def main():
         return
 
     stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
-    bdir = os.path.join(a.backup_dir, f"layoutE-general-pre-{stamp}")
+    bdir = os.path.join(a.backup_dir, f"{a.layout.replace(':', '-')}-general-pre-{stamp}")
     os.makedirs(bdir)
     bfile = os.path.join(bdir, os.path.basename(a.file))
     shutil.copy2(a.file, bfile)

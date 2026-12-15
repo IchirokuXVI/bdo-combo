@@ -9,10 +9,16 @@ shared chain with branches (user, 2026-12-15: most players do not read a
 layout by timing; show the sequence; then, after D worked better than
 expected, draw the twice-used chain once with Heart Aiming offset to one
 side and Red Rain, Dark Frenzy to the other). Layouts B (by role) and C
-(priority list) were tried and dropped by the user the same day. The viewer
-switches between the three. Nothing here is decided. Viewer:
-`../../../scripts/research/ninja-ui-layout.html` (open in a browser; drag
-slots, press Play to run the loop over the screenshot).
+(priority list) were tried and dropped by the user the same day. Nothing
+here is decided.
+
+Layout E (slots, skills, positions) is in [`layouts.json`](layouts.json) as
+`ninja-succession:l2-e`, linked to combo `ninja-succession/L2`
+([`../ninja-succession/combos.json`](../ninja-succession/combos.json)).
+Layouts A and D were removed from `layouts.json` by the user on 2026-12-15;
+their reasoning stays below. This file keeps the reasoning. Viewer:
+`../../../scripts/research/bdo-layout-manager.html` (open in a browser; E is
+its "L2" tab; drag slots, press Play to run the loop over the screenshot).
 
 ## Inputs
 
@@ -20,8 +26,8 @@ slots, press Play to run the loop over the screenshot).
 |---|---|---|
 | Cooldown slots | 20, at most one per skill, each 50 × 50 px at UI scale 1.00 | user, 2026-12-15; size from `../ui-file/format.md` (`fitted`) |
 | Quickslots | 15, any skill, each 50 × 65 px | user, 2026-12-15; size from `../ui-file/format.md` |
-| Loop | L2: CT ~FC BM SF M FB SS HA EM ST ~BS ~DC MD SM SS ~FC BH GC SF M FB SS ~EM ST RR DF (every wait is 0 frames) | `ninja-succession-strings.md` |
-| Backdrop | `backdrop.png` (or `.jpg`) if present: the user's full-size screenshot. Otherwise `backdrop-3440x1440.webp`: the same screenshot of a 3440 × 1440 screen, shrunk to 2000 × 837 when it was pasted into the chat. The viewer takes the screen size from the image's shape. `backdrop.jpg`: `backdrop.png` (3439 × 1439) saved as JPEG quality 90, embedded in `scripts/research/bdo-layout-manager.html` | user, 2026-12-15 |
+| Loop | L2 in `../ninja-succession/combos.json` (every wait is 0 frames) | `ninja-succession-strings.md` |
+| Backdrop | `backdrop.png` (or `.jpg`) if present: the user's full-size screenshot. Otherwise `backdrop-3440x1440.webp`: the same screenshot of a 3440 × 1440 screen, shrunk to 2000 × 837 when it was pasted into the chat. The layout manager takes the screen size from the image's shape. `backdrop.jpg`: `backdrop.png` (3439 × 1439) saved as JPEG quality 90, embedded in `scripts/research/bdo-layout-manager.html` | user, 2026-12-15 |
 
 ### Input shown on a slot
 
@@ -115,38 +121,10 @@ Cells touch, as in game (50 px apart). The cooldown grid has columns at
 dx −350, −300, 250, 300 and rows at dy −125, −75, −25, 25, 75; quickslots
 sit at dy 125, right under the grid.
 
-| slot | skill | dx | dy |
-|---|---|---|---|
-| cooldown 1 | Fox Claw | -300 | -125 |
-| cooldown 2 | Shuriken Flight | 250 | -125 |
-| cooldown 3 | Shadow Slash | -300 | -75 |
-| cooldown 4 | Evasive Shuriken Malice | 250 | -75 |
-| cooldown 5 | Fatal Blow | -300 | -25 |
-| cooldown 6 | Shadow Stomp | 250 | -25 |
-| cooldown 7 | Decapitation | -300 | 25 |
-| cooldown 8 | Moon Dive | 250 | 25 |
-| cooldown 9 | Ghost Claw | -300 | 75 |
-| cooldown 10 | Shuriken Malice | 250 | 75 |
-| cooldown 11 | Cut Throat | -350 | -125 |
-| cooldown 12 | Black Moonlight | 300 | -125 |
-| cooldown 13 | Heart Aiming | -350 | -75 |
-| cooldown 14 | Blade Spin | 300 | -75 |
-| cooldown 15 | Smokescreen | -350 | -25 |
-| cooldown 16 | Beheading the Dead | 300 | -25 |
-| cooldown 17 | Red Rain | -350 | 25 |
-| cooldown 18 | Dark Frenzy | 300 | 25 |
-| cooldown 19 | Ghost Greeting | -50 | -200 |
-| cooldown 20 | off | | |
-| quickslot 1 | Blade Spin | -300 | 125 |
-| quickslot 2 | Ghost Claw | 250 | 125 |
-| quickslot 3 | Malicious Cut | -425 | -125 |
-| quickslot 4 | Ninja Step | -100 | -200 |
-| quickslot 5 | Block Jump | 0 | -200 |
-| quickslot 6 | Concealment | 50 | -200 |
-| quickslot 7 to 15 | off | | |
-
-Slot numbers here are reading order, not the game's `SlotNo` or quickslot
-`Key`; which skill goes in which game slot is set per character in game.
+Layout A is no longer in [`layouts.json`](layouts.json) (removed by the
+user, 2026-12-15). Its slot numbers reused layout E's for the same skill;
+Blade Spin and Ghost Claw also got a cooldown slot in A (slots 3 and 1, the
+agent's pick: E has none for them).
 
 ## Which skills can go on a quickslot
 
@@ -182,7 +160,7 @@ hovered to change its key (user, 2026-12-15). The icon sits at the top, the
 key number on it; a row placed right below may cover the rest.
 
 Whether the slots keep the same pixel size at other resolutions (so they
-look larger on 1920 × 1080) is not checked; the viewer assumes they do.
+look larger on 1920 × 1080) is not checked; the layout manager assumes they do.
 
 ## Icons
 
@@ -225,19 +203,24 @@ play in full: steps 1–10, 11–15, 16–22, 23–26. Each row is shifted so a
 repeated skill falls in the same column as its first use. Column c is at
 dx = 250 + 50c; row r at dy = −125 + 50r.
 
-| row | first column | steps |
-|---|---|---|
-| 1 | 0 | CT FC BM SF M FB SS HA EM ST |
-| 2 | 2 | BS DC MD SM (SS) |
-| 3 | 0 | FC BH GC SF M FB (SS) |
-| 4 | 8 | (EM) ST RR DF |
+| row | first column | steps of L2 | empty cells (repeats that cannot be quickslotted) |
+|---|---|---|---|
+| 1 | 0 | 1–10 | |
+| 2 | 2 | 11–15 | step 15 (Shadow Slash) |
+| 3 | 0 | 16–22 | step 22 (Shadow Slash) |
+| 4 | 8 | 23–26 | step 23 (Evasive Malice) |
 
 | cell kind | skills |
 |---|---|
-| Cooldown slot, first use | CT FC BM SF M FB SS HA EM ST DC MD SM BH RR DF |
+| Cooldown slot, first use | every step not listed below (16 skills) |
 | Quickslot, keyless | Blade Spin (step 11), Ghost Claw (step 18) |
 | Quickslot copy of a repeat | Fox Claw (16), Shuriken Flight (19), Malice (20), Fatal Blow (21), Shadow Stomp (24) |
-| Empty cell, repeat that cannot be quickslotted (shown in brackets above) | Shadow Slash (15, 22), Evasive Malice (23) |
+| Empty cell, repeat that cannot be quickslotted | Shadow Slash (15, 22), Evasive Malice (23) |
+
+Layout D is no longer in [`layouts.json`](layouts.json) (removed by the
+user, 2026-12-15). Its empty cells were not slots; its link put their steps
+on the skill's cooldown slot. Slot numbers reused layout E's; the quickslot
+copies of repeats took quickslots 11 to 14 in step order (the agent's pick).
 
 Fox Claw's repeat is the only one in a different column (column 0 under
 column 1). With Ghost Greeting, Malicious Cut (175, −125) and the movement
@@ -272,8 +255,8 @@ Rules from the user (2026-12-15, after the first version of E):
   times it is reached (0.57 s spare at its tightest).
 - Skills used only on the 2nd pass go under the chain after a gap.
 
-- (Later the same day) The user rearranged E and pasted the positions; the
-  viewer uses them, snapped to a 25 px grid (moves of 2 to 12 px). The
+- (Later the same day) The user rearranged E and pasted the positions;
+  layout E uses them, snapped to a 25 px grid (moves of 2 to 12 px). The
   user's ranger UI (a vertical loop layout) was shown as a second example.
 - Right of the character: movement (with Boss Slaughter), fillers
   (Crescent Slash, Shadow Clone) and PvP skills (grab, Throwing Kick).
@@ -327,41 +310,12 @@ Icons: `pnw_skill_<codex_id>.webp`, saved as `icons/<code>.webp`.
 Ninja Step and Block Jump at 8 and 9 fit none of the user's three groups; placing
 them between the buff and the repeat is the agent's pick.
 
-### Positions (layout E)
+### Positions and slots (layout E)
 
-| kind | skill | dx | dy | steps |
-|---|---|---|---|---|
-| cooldown | CT | −450 | −275 | 1 |
-| cooldown | FC | −450 | −225 | 2 |
-| cooldown | BM | −450 | −175 | 3 |
-| cooldown | SF | −400 | −175 | 4, 19 |
-| cooldown | M | −400 | −125 | 5, 20 |
-| cooldown | FB | −400 | −75 | 6, 21 |
-| cooldown | SS | −350 | −25 | 7, 15, 22 |
-| cooldown | HA | −450 | 25 | 8 |
-| cooldown | EM | −400 | 25 | 9, 23 |
-| cooldown | ST | −400 | 75 | 10, 24 |
-| quickslot 1 | BS | −300 | −225 | 11 |
-| cooldown | DC | −300 | −175 | 12 |
-| cooldown | MD | −300 | −125 | 13 |
-| cooldown | SM | −300 | −75 | 14 |
-| quickslot 10 | FC | −300 | 25 | 16 |
-| cooldown | BH | −300 | 75 | 17 |
-| quickslot 2 | GC | −300 | 125 | 18 |
-| cooldown | RR | −400 | 150 | 25 |
-| cooldown | DF | −400 | 200 | 26 |
-| quickslot 7 | MC | 200 | −225 | buff |
-| quickslot 8 | NS | 250 | −125 |  |
-| cooldown | GG | 250 | −75 |  |
-| cooldown | BO | 250 | −25 |  |
-| quickslot 6 | CC | 250 | 25 |  |
-| quickslot 9 | BJ | 250 | 75 |  |
-| cooldown | CS | 325 | −125 |  |
-| quickslot 3 | SC | 325 | −75 |  |
-| quickslot 4 | DD | 325 | 0 |  |
-| quickslot 5 | TK | 325 | 50 |  |
-
-19 cooldown slots and 10 quickslots.
+Layout `ninja-succession:l2-e` in [`layouts.json`](layouts.json): 19
+cooldown slots and 10 quickslots. The link to `ninja-succession/L2` there
+holds the step numbers each slot serves and the inputs shown on BM, BH and
+DF.
 
 ### Slot assignment for the game file (layout E)
 
@@ -369,14 +323,21 @@ Positions belong to slot numbers, not skills. Written on 2026-12-15 with the
 game closed: positions to the general (live `UIData`) layout by
 `../../../scripts/research/ui_write_general.py` (presets untouched), slot
 contents to the Ninja's character file by
-`../../../scripts/research/ui_write_slots.py`. Skill numbers are the
-maximum-rank BDO Codex ids (decision 0006). Seen in game on 2026-12-15
-(user screenshot): every icon in its planned place, so `CDn` = `SlotNo` + 1
-and `QSn` = file `Key` n − 1 hold. The keys a player presses are their own
+`../../../scripts/research/ui_write_slots.py`, both reading layout E from
+`layouts.json`. Skill numbers are the maximum-rank BDO Codex ids (decision
+0006), listed in `ui_write_slots.py`. Seen in game on 2026-12-15 (user
+screenshot): every icon in its planned place, so `CDn` = `SlotNo` + 1 and
+`QSn` = file `Key` n − 1 hold. The keys a player presses are their own
 quickslot bindings, which the app keeps (decision 0007); the "key" numbers in
 "Quickslot keys (layout E)" are slot numbers QS1 to QS10. Unused slots are
-hidden (decision 0007). A quickslot's box is 15 px taller than its icon (the
-key label sits on top), so it is placed 15 px higher than its cell.
+hidden (decision 0007), among them CD4 (Ninja Step, kept in the file). A
+quickslot's box is 15 px taller than its icon (the key label sits on top),
+so it is placed 15 px higher than its cell.
+
+Before that write, the Ninja already had Shadow Slash, Shadow Stomp, Cut
+Throat, Heart Aiming, Moon Dive, Decapitation and Ghost Greeting in the
+slots E uses for them; CD2 held Block Jump; CD9 to CD19 and QS1 to QS10
+were empty.
 
 Input guide as written to the game (2026-12-15): the memo under each
 cooldown slot is the input from "Input shown on a slot", with Shift written
@@ -385,40 +346,6 @@ cooldown slot is the input from "Input shown on a slot", with Shift written
 (the user's pick) and columns a 12 px gap (every horizontal offset × 1.24,
 user 2026-12-15), so memos of side-by-side slots do not overlap. Quickslots get no memo: their key
 label already shows the key.
-
-| slot | skill | SkillNo | Index | before the write |
-|---|---|---|---|---|
-| CD1 | Shadow Slash | 4701 | 128 | same |
-| CD2 | Crescent Slash | 5321 | 129 | Block Jump |
-| CD3 | Shadow Stomp | 3111 | 130 | same |
-| CD4 | Ninja Step, not used by E, hidden | 1684 | 131 | same |
-| CD5 | Cut Throat | 2078 | 132 | same |
-| CD6 | Heart Aiming | 6796 | 133 | same |
-| CD7 | Moon Dive | 2756 | 134 | same |
-| CD8 | Decapitation | 2811 | 135 | same |
-| CD9 | Fox Claw | 4720 | 136 | empty |
-| CD10 | Black Moonlight | 4704 | 137 | empty |
-| CD11 | Shuriken Flight | 4715 | 148 | empty |
-| CD12 | Shuriken Malice | 4711 | 149 | empty |
-| CD13 | Fatal Blow | 4721 | 150 | empty |
-| CD14 | Evasive Shuriken Malice | 4723 | 151 | empty |
-| CD15 | Smokescreen | 4722 | 152 | empty |
-| CD16 | Beheading the Dead | 4719 | 153 | empty |
-| CD17 | Red Rain | 4724 | 154 | empty |
-| CD18 | Dark Frenzy | 4725 | 155 | empty |
-| CD19 | Boss Slaughter | 3129 | 156 | empty |
-| CD20 | Ghost Greeting | 3117 | 157 | same |
-| QS1 | Blade Spin | 4707 | 100 | empty |
-| QS2 | Ghost Claw | 4038 | 91 | empty |
-| QS3 | Shadow Clone | 3116 | 92 | empty |
-| QS4 | Death's Descent | 3107 | 93 | empty |
-| QS5 | Throwing Kick | 3105 | 94 | empty |
-| QS6 | Concealment (base skill; 2080 is the Succession upgrade) | 1701 | 95 | empty |
-| QS7 | Malicious Cut | 4691 | 96 | empty |
-| QS8 | Ninja Step | 1684 | 97 | empty |
-| QS9 | Block Jump | 700 | 98 | empty |
-| QS10 | Fox Claw | 4720 | 99 | empty |
-| QS11 to QS20 | not used, hidden | | 101 to 110 | empty |
 
 ## Input-guide spacing
 
@@ -429,15 +356,15 @@ row of cooldown slots touches side by side and the inputs show under it).
 The community method (user; `unverified` beyond that): raise the interface
 scale by 20 to 25%, place the slots, then set the scale back.
 
-The viewer models it with an "Input-guide spacing" setting (off, +20%,
+The layout manager models it with a "Rows" setting (touching, +20%,
 +25%): every vertical offset from the screen centre is multiplied by 1.2
-or 1.25; horizontal offsets and slot sizes stay. At +25% the gap between
-rows is 12.5 px, at +20% 10 px (measured in the viewer). The position
-tables stay at touching spacing.
+or 1.25; slot sizes stay. At +25% the gap between rows is 12.5 px, at +20%
+10 px. A "Columns" setting does the same for horizontal offsets (+24% gives
+a 12 px gap). The positions in `layouts.json` stay at touching spacing.
 
 Not known: about which point the game scales a slot's position when the
 interface scale changes (screen centre, the slot's own corner or centre).
-The viewer assumes the screen centre.
+The layout manager assumes the screen centre.
 
 ## Backdrop
 
@@ -460,7 +387,7 @@ character (Sakura11) is another player and does not limit placement
 - The backdrop's UI scale is taken as 1.00 (the scale in the user's
   `GameOption.txt` on 2026-12-14, `../ui-file/format.md`).
 - Whether the game keeps a centre cluster at the same offset from the
-  centre when the resolution changes; the viewer assumes it does.
+  centre when the resolution changes; the layout manager assumes it does.
 - How far from the character is far enough: 250 px is the agent's pick.
 - Row rather than square for the movement skills, and its height (top
   at 200 px above the centre, clear of the character's name in the

@@ -126,3 +126,9 @@ share  = 35.97% Fox Claw, 64.03% Black Moonlight
 - Which attack speed the sheet's frame counts correspond to, and how frames
   scale with attack speed. Needed before the app can change attack speed.
   Needs research, online and in game.
+- Whether a skill cut short by the next one still deals all its hits. The
+  formula counts all hits of every use; S20 shows Decapitation and Moon Dive
+  losing hits when cut early
+  (`../docs/research/ninja-succession/practice-c1-2026-12-15.md`). The
+  in-game combat analyzer can count hits (one normal hit = tooltip percent
+  × a fixed factor on Scarecrows), so it can settle this per variant.

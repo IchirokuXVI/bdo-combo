@@ -1,0 +1,323 @@
+{
+ "checked": "2026-12-15",
+ "region": "NA/EU",
+ "patch": "live as of 2026-12-15",
+ "skills": {
+  "BH1": {"name": "Beheading the Dead, first hit", "short": "Beheading", "row": null, "of": "BH"},
+  "BH": {"name": "Beheading the Dead", "short": "Beheading", "row": "T16"},
+  "M": {"name": "Shuriken Malice", "short": "Malice", "row": "T18"},
+  "EM": {"name": "Evasive Shuriken Malice", "short": "Evasive Malice", "row": "T17"},
+  "HA": {"name": "Heart Aiming", "row": "T02"},
+  "BM": {"name": "Black Moonlight", "row": "T03"},
+  "BS": {"name": "Blade Spin", "row": "T06"},
+  "CT": {"name": "Cut Throat", "row": "T07"},
+  "FB": {"name": "Fatal Blow", "row": "T09"},
+  "SF": {"name": "Shuriken Flight", "row": "T10"},
+  "MD": {"name": "Moon Dive", "row": "T11"},
+  "DC": {"name": "Decapitation", "row": "T12"},
+  "FC": {"name": "Fox Claw", "row": "T14"},
+  "GC": {"name": "Ghost Claw", "row": "T15"},
+  "RR": {"name": "Red Rain", "row": "T22"},
+  "SM": {"name": "Smokescreen", "row": "T23"},
+  "ST": {"name": "Shadow Stomp", "row": "T27"},
+  "SS": {"name": "Shadow Slash", "row": "T31"},
+  "DF": {"name": "Dark Frenzy", "row": "T32"},
+  "AC": {"name": "Ankle Cutter", "row": "T25"},
+  "CS": {"name": "Crescent Slash", "row": "T33"},
+  "SC": {"name": "Shadow Clone", "row": "T36"},
+  "GG": {"name": "Ghost Greeting", "row": "T37"},
+  "BO": {"name": "Boss Slaughter", "row": null},
+  "DD": {"name": "Death's Descent", "row": null},
+  "TK": {"name": "Throwing Kick", "row": null},
+  "MC": {"name": "Malicious Cut", "row": null},
+  "NS": {"name": "Ninja Step", "row": null},
+  "BJ": {"name": "Block Jump", "row": null},
+  "CC": {"name": "Concealment", "row": null}
+ },
+ "combos": [
+  {
+   "id": "OP1",
+   "kind": "string",
+   "name": "Beheading opener",
+   "seq": "BH1 M",
+   "exit": "FB",
+   "source": "S06, S12",
+   "note": "Defence debuff on the first hit, then add-ons. Puts Beheading on its 10 s cooldown"
+  },
+  {
+   "id": "OP2",
+   "kind": "string",
+   "name": "Buffs, then Red Rain",
+   "seq": "SS FB RR",
+   "exit": "SF",
+   "source": "S12",
+   "note": "Attack speed and AP buffs, then Red Rain. Keeps Malice and Beheading for the burst"
+  },
+  {
+   "id": "OP3",
+   "kind": "string",
+   "name": "Buffs, then the fast Malice cancel",
+   "seq": "FB SS M EM",
+   "exit": "ST",
+   "source": "S13",
+   "note": "Buffs, then the fast Malice cancel"
+  },
+  {
+   "id": "ST01",
+   "kind": "string",
+   "name": "Malice weave",
+   "seq": "M EM",
+   "exit": "ST",
+   "source": "agent, 2026-12-15"
+  },
+  {
+   "id": "ST02",
+   "kind": "string",
+   "name": "Shadow Slash into Heart Aiming",
+   "seq": "SS HA EM",
+   "exit": "ST",
+   "source": "agent, 2026-12-15"
+  },
+  {
+   "id": "ST03",
+   "kind": "string",
+   "name": "Fatal Blow into Heart Aiming",
+   "seq": "FB SS HA EM",
+   "exit": "BS",
+   "source": "agent, 2026-12-15"
+  },
+  {
+   "id": "ST04",
+   "kind": "string",
+   "name": "Blade Spin, Fox Claw into Black Moonlight",
+   "seq": "BS FC BM",
+   "exit": "GC",
+   "source": "agent, 2026-12-15"
+  },
+  {
+   "id": "ST05",
+   "kind": "string",
+   "name": "Fox Claw into Beheading",
+   "seq": "FC BH",
+   "exit": "BM",
+   "source": "agent, 2026-12-15"
+  },
+  {
+   "id": "ST06",
+   "kind": "string",
+   "name": "Malice into Shadow Stomp",
+   "seq": "M ST CT",
+   "exit": "M",
+   "source": "agent, 2026-12-15",
+   "note": "When ST07 follows, the two share Cut Throat: it is used once and takes 20 frames"
+  },
+  {
+   "id": "ST07",
+   "kind": "string",
+   "name": "Reposition chain",
+   "seq": "CT DC MD SM",
+   "exit": "FB",
+   "source": "agent, 2026-12-15",
+   "note": "Each skill cancels the end of the one before, in the order seen in footage; Smokescreen can continue into any skill"
+  },
+  {
+   "id": "ST08",
+   "kind": "string",
+   "name": "Ghost Claw",
+   "seq": "GC",
+   "exit": "any",
+   "source": "agent, 2026-12-15"
+  },
+  {
+   "id": "ST09",
+   "kind": "string",
+   "name": "Shuriken Flight",
+   "seq": "SF",
+   "exit": "any",
+   "source": "agent, 2026-12-15"
+  },
+  {
+   "id": "ST10",
+   "kind": "string",
+   "name": "Fatal Blow, Red Rain",
+   "seq": "FB RR",
+   "exit": "any",
+   "source": "agent, 2026-12-15"
+  },
+  {
+   "id": "ST11",
+   "kind": "string",
+   "name": "Cut Throat, Smokescreen",
+   "seq": "CT SM",
+   "exit": "FB",
+   "source": "agent, 2026-12-15"
+  },
+  {
+   "id": "ST12",
+   "kind": "string",
+   "name": "Evasive Malice into Shadow Stomp",
+   "seq": "EM ST CT",
+   "exit": "M",
+   "source": "agent, 2026-12-15"
+  },
+  {
+   "id": "ST13",
+   "kind": "string",
+   "name": "Blade Spin, Shuriken Flight",
+   "seq": "BS SF",
+   "exit": "any",
+   "source": "agent, 2026-12-15"
+  },
+  {
+   "id": "ST14",
+   "kind": "string",
+   "name": "Fox Claw",
+   "seq": "FC",
+   "exit": "any but a flow",
+   "source": "agent, 2026-12-15"
+  },
+  {
+   "id": "ST15",
+   "kind": "string",
+   "name": "Fatal Blow",
+   "seq": "FB",
+   "exit": "any but Fox Claw",
+   "source": "agent, 2026-12-15"
+  },
+  {
+   "id": "ST16",
+   "kind": "string",
+   "name": "Decapitation into Beheading",
+   "seq": "DC MD SM BH",
+   "exit": "any",
+   "source": "agent, 2026-12-15",
+   "note": "Decapitation flows through Smokescreen into Beheading"
+  },
+  {
+   "id": "ST17",
+   "kind": "string",
+   "name": "Red Rain into Dark Frenzy",
+   "seq": "RR DF",
+   "exit": "any",
+   "source": "agent, 2026-12-15",
+   "note": "Red Rain, then hold RMB into Dark Frenzy (unverified; the usual input for Dark Frenzy is S + C)"
+  },
+  {
+   "id": "C1",
+   "kind": "combo",
+   "name": "First combo, Beheading opener",
+   "strings": ["OP1", "ST03", "ST04", "ST08", "ST09", "ST06", "ST07", "ST10", "ST01"],
+   "seq": "BH1 M FB SS HA EM BS FC BM GC SF M ST CT DC MD SM FB RR M EM",
+   "source": "computed: scripts/research/ninja_combo_search.py",
+   "note": "Same order as the community combo B1"
+  },
+  {
+   "id": "C1b",
+   "kind": "combo",
+   "name": "C1 with Fox Claw after Red Rain",
+   "strings": ["OP1", "ST03", "ST04", "ST08", "ST09", "ST06", "ST07", "ST10", "ST14", "ST01"],
+   "seq": "BH1 M FB SS HA EM BS FC BM GC SF M ST CT DC MD SM FB RR FC M EM",
+   "source": "computed: scripts/research/ninja_combo_search.py",
+   "note": "Leistar's ending (B2). Fox Claw into Malice is a weak pair, allowed for this combo only"
+  },
+  {
+   "id": "C2",
+   "kind": "combo",
+   "name": "Best pass found for the Red Rain opener",
+   "strings": ["OP2", "ST05", "ST07", "ST02", "ST13"],
+   "seq": "SS FB RR SF FC BH BM GC M ST CT DC MD SM FB SS HA EM BS SF",
+   "source": "computed: scripts/research/ninja_combo_search.py"
+  },
+  {
+   "id": "C3",
+   "kind": "combo",
+   "name": "Best 9 s pass for the buff opener",
+   "strings": ["OP3", "ST05", "ST07", "ST02"],
+   "seq": "FB SS M EM BS FC BH BM GC SF M ST CT DC MD SM FB SS HA EM",
+   "source": "computed: scripts/research/ninja_combo_search.py",
+   "note": "Uses the full Beheading, which OP1 gives up"
+  },
+  {
+   "id": "C4",
+   "kind": "combo",
+   "name": "Best pass of at least 9 s, any first skill",
+   "seq": "BS SF FC FB SS M EM ST CT DC MD SM BH BM GC SF FC FB SS HA EM ST CT BS",
+   "source": "computed: scripts/research/ninja_combo_search.py",
+   "note": "Found with --min 9 --max 12, strong pairs only. Starts with Blade Spin, no opener string"
+  },
+  {
+   "id": "E1",
+   "kind": "combo",
+   "name": "Easy combo",
+   "seq": "CT DC MD SM GC SF M FB RR FC BH BM BS",
+   "source": "computed: scripts/research/ninja_easy_search.py",
+   "note": "Easy on the fingers: neighbours share keys (Shift: Decapitation, Moon Dive; RMB: Fatal Blow, Red Rain, Fox Claw, Beheading)"
+  },
+  {
+   "id": "L1",
+   "kind": "loop",
+   "name": "Loop of about 22 s, also the long loop",
+   "seq": "~CT ~SF FC ~GC ~FB M RR ~DC MD SM BH BM ~CT ~SF FC FB ~BS ~SS HA EM ~M ~DF ~RR ~CT ~M FB ~SF ~SS ~FC BH BM ~DF ~M EM ST ~BS",
+   "source": "computed: scripts/research/ninja_loop_search.py",
+   "note": "--anneal --max 41 --tmin 22 --tmax 27 --buffcap 9.5 --front 3 --seed 2; also meets the long-loop ramp (--ramp 0.2 --maxwait 90)"
+  },
+  {
+   "id": "L2",
+   "kind": "loop",
+   "name": "Short loop, no waits",
+   "seq": "CT ~FC BM SF M FB SS HA EM ST ~BS ~DC MD SM SS ~FC BH GC SF M FB SS ~EM ST RR DF",
+   "source": "computed: scripts/research/ninja_loop_search.py",
+   "note": "--anneal --maxwait 0 --tmin 13 --tmax 17 --buffcap 9.5 --seed 1; started at its best point (--check ... --rotate). Every wait is 0 frames"
+  },
+  {
+   "id": "EL",
+   "kind": "loop",
+   "name": "Easy loop",
+   "seq": "~FB SS HA EM ~M ~SF FC BH BM ~DC MD SM GC ~CT ~M ~BS ~FC ~RR DF",
+   "source": "computed: scripts/research/ninja_easy_search.py",
+   "note": "Few key changes, almost no waiting"
+  },
+  {
+   "id": "EL0",
+   "kind": "loop",
+   "name": "Easy-loop search with no weight on key changes",
+   "seq": "~SF ~DF ~RR FC ~M FB ~CT ~GC ~BS ~DC MD SM BH BM ~FC ~M FB SS HA EM",
+   "source": "computed: scripts/research/ninja_easy_search.py",
+   "adopted": false,
+   "note": "Not adopted: its opening is weaker than the other loops'"
+  },
+  {
+   "id": "B1",
+   "kind": "combo",
+   "name": "Elmermol DPS combo",
+   "seq": "BH1 M FB SS HA EM BS FC BM GC SF M ST CT DC MD SM FB RR M EM",
+   "source": "S06",
+   "times": {"frames": [14, 18, 11, 8, 11, 29, 32, 30, 37, 50, 41, 13, 22, 20, 57, 38, 14, 10, 75, 8, 20], "source": "docs/research/ninja-succession/frame-measurements.md (S06)", "note": "As played in the video, no margin. Steps 3 and 4 measured as 10 to 12 and 7 to 9 frames (11 and 8 used); the last step from the sheet (20)"},
+   "note": "Also on S02. Step tables in docs/research/ninja-succession/combos.md"
+  },
+  {
+   "id": "B2",
+   "kind": "combo",
+   "name": "Leistar main damage combo",
+   "seq": "BH1 M SS HA FB EM BS FC BM GC SF M ST CT DC MD SM FB RR FC M EM",
+   "source": "S12",
+   "note": "Union of the source's inputs list and names list, which disagree on steps 11 and 19 (combos.md)"
+  },
+  {
+   "id": "B3",
+   "kind": "loop",
+   "name": "AdoSGames loop combo",
+   "seq": "GC M EM FB ST RR DF CT BS FC BM SF FC BH",
+   "source": "S14",
+   "note": "Written on screen at 6:55. Red Rain is held into Dark Frenzy. The loop goes back to step 2; Ghost Claw is added when its cooldown allows. Not a loop under decision 0003; not timed by the scripts"
+  },
+  {
+   "id": "B4",
+   "kind": "loop",
+   "name": "Recknin low-APM loop",
+   "seq": "MD GC RR DF BS CT SS EM ST SF FC BM BH AC CS",
+   "source": "S16",
+   "note": "Order as measured from the looped run at 9:03; Crescent Slash is a filler. The player may have a +25% attack speed buff. Not timed by the scripts"
+  }
+ ]
+}

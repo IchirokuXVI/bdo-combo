@@ -13,9 +13,12 @@ read-only folder load.
 Build: this .src.html is the source; scripts/research/build_layout_manager.py embeds the
 skill icons (docs/research/ui-layout/icons/, bdocodex.com, 2026-12-15) and the default
 screenshot (docs/research/ui-layout/backdrop.jpg, the full-size backdrop.png as JPEG) into bdo-layout-manager.html.
-Data: file format docs/research/ui-file/format.md; layouts docs/research/ui-layout/ninja-l2.md
-(layout E = L2 loop map), ninja-c1.md, ninja-c4.md, ninja-e1.md and ninja-el.md; timelines scripts/research/ninja-ui-layout.html
-(from ui_layout_timeline.py); memo keys scripts/research/ui_write_slots.py.
+Data: file format docs/research/ui-file/format.md; built-in layouts and their links to combos
+docs/research/ui-layout/layouts.json, combos docs/research/ninja-succession/combos.json, timelines
+computed by ui_layout_timeline.py, all embedded by the build (BUILTIN); reasoning behind each layout
+docs/research/ui-layout/ninja-l2.md (layouts E, A, D), ninja-c1.md, ninja-c4.md, ninja-e1.md, ninja-el.md;
+memo keys scripts/research/ui_write_slots.py. Saved designs: format bdo-layout-design version 2
+(specs/research-data-files.md); version 1 files are read and converted.
 -->
 <html lang="en">
 <head>
@@ -334,58 +337,15 @@ const CLASSES = ['Archer','Berserker','Corsair','Dark Knight','Deadeye','Dosa','
 const LAYOUTS = [{id:'general',name:'General'},{id:'p0',name:'Preset 1'},{id:'p1',name:'Preset 2'},{id:'p2',name:'Preset 3'}];
 const SCREENS = [[1920,1080],[2560,1440],[3840,2160],[2560,1080],[3440,1440],[3840,1600],[5120,1440]];
 
-// Loop and combo timelines (computed, scripts/research/ui_layout_timeline.py, via ninja-ui-layout.html).
-const TL_L2={"loop":true,"loop_s":14.283,"steps":[["CT",0],["FC",0.295],["BM",0.815],["SF",1.421],["M",2.149],["FB",2.461],["SS",2.652],["HA",2.791],["EM",2.981],["ST",3.38],["BS",3.744],["DC",4.316],["MD",5.304],["SM",5.963],["SS",6.223],["FC",6.413],["BH",6.933],["GC",7.835],["SF",8.667],["M",9.395],["FB",9.707],["SS",9.897],["EM",10.088],["ST",10.487],["RR",10.851],["DF",12.047]]};
-// C4: start times from ninja_combo_search.evaluate (specs/ninja-succession-strings.md, "Other combos found").
-const TL_C4={"loop":false,"loop_s":11.024,"steps":[["BS",0],["SF",0.589],["FC",1.317],["FB",1.82],["SS",2.011],["M",2.201],["EM",2.253],["ST",2.652],["CT",3.016],["DC",3.363],["MD",4.351],["SM",5.009],["BH",5.269],["BM",6.171],["GC",6.812],["SF",7.644],["FC",8.372],["FB",8.875],["SS",9.065],["HA",9.204],["EM",9.395],["ST",9.793],["CT",10.157],["BS",10.452]]};
-// E1: start times from ninja_combo_search.evaluate (specs/ninja-succession-strings.md, "Easy on the fingers").
-const TL_E1={"loop":false,"loop_s":8.181,"steps":[["CT",0],["DC",0.347],["MD",1.335],["SM",1.993],["GC",2.253],["SF",3.085],["M",3.813],["FB",4.125],["RR",4.316],["FC",5.547],["BH",6.067],["BM",6.968],["BS",7.609]]};
-// EL: loop, start times as ninja_loop_search.check places them (one 0.02 s wait before step 18), loop 12.015 s.
-const TL_EL={"loop":true,"loop_s":12.015,"steps":[["DF",0],["FB",2.236],["SS",2.427],["HA",2.565],["EM",2.756],["M",3.276],["SF",3.588],["FC",4.316],["BH",4.836],["BM",5.737],["DC",6.379],["MD",7.367],["SM",8.025],["GC",8.285],["CT",9.117],["M",9.412],["BS",9.724],["FC",10.316],["RR",10.819]]};
-const TL_C1={"loop":false,"loop_s":9.620,"steps":[["BH",0],["M",0.243],["FB",0.555],["SS",0.745],["HA",0.884],["EM",1.075],["BS",1.595],["FC",2.167],["BM",2.687],["GC",3.328],["SF",4.16],["M",4.888],["ST",5.113],["CT",5.477],["DC",5.824],["MD",6.812],["SM",7.471],["FB",7.731],["RR",7.921],["M",9.152],["EM",9.204]]};
-// Built-in layouts. cd: [SlotNo 0-19, code, dx, dy, steps]; qs: [in-game QS number 1-20, code, dx, dy, steps].
+// Built-in layouts, embedded by build_layout_manager.py from docs/research/ui-layout/layouts.json
+// (one entry per layout, with its first link to a combo) and the combo's timeline from ui_layout_timeline.py.
+// cd: [SlotNo 0-19, code, dx, dy, steps]; qs: [in-game QS number 1-20, code, dx, dy, steps].
 // dx, dy = top-left corner from the screen centre, px at interface scale 100%, touching spacing.
-// L2 = layout E of docs/research/ui-layout/ninja-l2.md, with the slot numbers written to the game on 2026-12-15.
-// C1 = docs/research/ui-layout/ninja-c1.md, C4 = ninja-c4.md, E1 = ninja-e1.md, EL = ninja-el.md; cooldown slot numbers reuse L2's for the same skill.
-const BUILTIN = [
- {id:'n:l2', name:'L2: loop map', combo:'L2', tl:TL_L2, ctx:{BM:'LMB', BH:'RMB', DF:'hold S+RMB'},
-  cd:[[4,'CT',-450,-275,[1]],[8,'FC',-450,-225,[2]],[9,'BM',-450,-175,[3]],[10,'SF',-400,-175,[4,19]],[11,'M',-400,-125,[5,20]],
-      [12,'FB',-400,-75,[6,21]],[0,'SS',-350,-25,[7,15,22]],[5,'HA',-450,25,[8]],[13,'EM',-400,25,[9,23]],[2,'ST',-400,75,[10,24]],
-      [16,'RR',-400,150,[25]],[17,'DF',-400,200,[26]],[7,'DC',-300,-175,[12]],[6,'MD',-300,-125,[13]],[14,'SM',-300,-75,[14]],
-      [15,'BH',-300,75,[17]],[19,'GG',250,-75],[18,'BO',250,-25],[1,'CS',325,-125]],
-  qs:[[1,'BS',-300,-225,[11]],[2,'GC',-300,125,[18]],[3,'SC',325,-75],[4,'DD',325,0],[5,'TK',325,50],[6,'CC',250,25],
-      [7,'MC',200,-225],[8,'NS',250,-125],[9,'BJ',250,75],[10,'FC',-300,25,[16]]]},
- {id:'n:c1', name:'C1: combo map', combo:'C1', tl:TL_C1, ctx:{BM:'LMB'},
-  cd:[[15,'BH',-450,-175,[1]],[11,'M',-450,-125,[2]],[12,'FB',-450,-75,[3]],[0,'SS',-450,-25,[4]],[5,'HA',-450,25,[5]],
-      [13,'EM',-450,75,[6,21]],[8,'FC',-375,-125,[8]],[9,'BM',-375,-75,[9]],[10,'SF',-375,25,[11]],[2,'ST',-300,-125,[13]],
-      [4,'CT',-300,-75,[14]],[7,'DC',-300,-25,[15]],[6,'MD',-300,25,[16]],[14,'SM',-300,75,[17]],[16,'RR',-500,25,[19]],
-      [19,'GG',250,-75],[18,'BO',250,-25],[1,'CS',325,-125]],
-  qs:[[1,'BS',-375,-175,[7]],[2,'GC',-375,-25,[10]],[3,'SC',325,-75],[4,'DD',325,0],[5,'TK',325,50],[6,'CC',250,25],
-      [7,'MC',200,-225],[8,'NS',250,-125],[9,'BJ',250,75],[10,'M',-300,-175,[12]],[11,'FB',-500,-25,[18]],[12,'M',-500,75,[20]]]},
- {id:'n:c4', name:'C4: combo map', combo:'C4', tl:TL_C4, ctx:{},
-  cd:[[10,'SF',-425,-225,[2,16]],[8,'FC',-425,-175,[3,17]],[12,'FB',-425,-125,[4,18]],[0,'SS',-425,-75,[5,19]],
-      [11,'M',-475,-25,[6]],[5,'HA',-375,-25,[20]],[13,'EM',-425,25,[7,21]],[2,'ST',-425,75,[8,22]],[4,'CT',-425,125,[9,23]],
-      [7,'DC',-300,-225,[10]],[6,'MD',-300,-175,[11]],[14,'SM',-300,-125,[12]],[15,'BH',-300,-75,[13]],[9,'BM',-300,-25,[14]],
-      [19,'GG',250,-75],[18,'BO',250,-25],[1,'CS',325,-125]],
-  qs:[[1,'BS',-475,-225,[1]],[2,'GC',-300,25,[15]],[3,'SC',325,-75],[4,'DD',325,0],[5,'TK',325,50],[6,'CC',250,25],
-      [7,'MC',200,-225],[8,'NS',250,-125],[9,'BJ',250,75],[10,'BS',-375,125,[24]]]},
- {id:'n:e1', name:'E1: easy combo', combo:'E1', tl:TL_E1, ctx:{BH:'RMB'},
-  cd:[[4,'CT',-375,-175,[1]],[7,'DC',-375,-125,[2]],[6,'MD',-375,-75,[3]],[14,'SM',-375,-25,[4]],
-      [10,'SF',-375,75,[6]],[11,'M',-375,125,[7]],
-      [12,'FB',-300,-175,[8]],[16,'RR',-300,-125,[9]],[8,'FC',-300,-75,[10]],[15,'BH',-300,-25,[11]],[9,'BM',-300,25,[12]],
-      [19,'GG',250,-75],[18,'BO',250,-25],[1,'CS',325,-125]],
-  qs:[[1,'BS',-300,75,[13]],[2,'GC',-375,25,[5]],[3,'SC',325,-75],[4,'DD',325,0],[5,'TK',325,50],[6,'CC',250,25],
-      [7,'MC',200,-225],[8,'NS',250,-125],[9,'BJ',250,75]]},
- {id:'n:el', name:'EL: easy loop', combo:'EL', tl:TL_EL, ctx:{BH:'RMB'}, // Dark Frenzy shows S+C: the loop starts on it before any Red Rain (user, 2026-12-15)
-  cd:[[17,'DF',-450,-175,[1]],[12,'FB',-450,-125,[2]],[0,'SS',-450,-75,[3]],[5,'HA',-450,-25,[4]],[13,'EM',-450,25,[5]],
-      [11,'M',-450,75,[6]],[10,'SF',-450,125,[7]],
-      [8,'FC',-375,-175,[8]],[15,'BH',-375,-125,[9]],[9,'BM',-375,-75,[10]],[7,'DC',-375,-25,[11]],[6,'MD',-375,25,[12]],
-      [14,'SM',-375,75,[13]],
-      [4,'CT',-300,-175,[15]],[16,'RR',-300,25,[19]],
-      [19,'GG',250,-75],[18,'BO',250,-25],[1,'CS',325,-125]],
-  qs:[[1,'BS',-300,-75,[17]],[2,'GC',-375,125,[14]],[3,'SC',325,-75],[4,'DD',325,0],[5,'TK',325,50],[6,'CC',250,25],
-      [7,'MC',200,-225],[8,'NS',250,-125],[9,'BJ',250,75],[10,'M',-300,-125,[16]],[11,'FC',-300,-25,[18]]]}
-];
+// tl: {loop, loop_s, steps:[[code, start s]]}; ctx: the link's inputs.
+const BUILTIN = __BUILTIN__;
+// Ids used before 2026-12-15 (positions moved by the user are stored under them): read them under the new ids.
+const OLD_IDS = {'n:l2':'ninja-succession:l2-e', 'n:c1':'ninja-succession:c1', 'n:c4':'ninja-succession:c4',
+  'n:e1':'ninja-succession:e1', 'n:el':'ninja-succession:el'};
 const builtin = id => BUILTIN.find(b => b.id === id) || null;
 const design = id => id && id.startsWith('d:') ? (S.designs || []).find(d => d.file === id.slice(2)) : null;
 const lname = id => { const d = design(id) || builtin(id); return d ? d.name : (LAYOUTS.find(l => l.id === id) || {name:id}).name; };
@@ -399,6 +359,10 @@ for (let s = 0; s < 20; s++) { const i = s < 10 ? 128 + s : 138 + s; SLOT[i] = {
 
 const LS = {get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
             set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }};
+for (const [o, n] of Object.entries(OLD_IDS)) {
+  const v = LS.get('bdo-lm-pos-' + o, null);
+  if (v && LS.get('bdo-lm-pos-' + n, null) == null) LS.set('bdo-lm-pos-' + n, v);
+}
 const S = {layout:'general', cls:'all', zoom:true, hidden:false, slotsOnly:false, memos:true, designs:[], scr:'game',
   rowF:LS.get('bdo-lm-rowF', 1.2), colF:LS.get('bdo-lm-colF', 1.24), playing:false, T:0, speed:.5};
 
@@ -657,7 +621,9 @@ async function loadDesigns() {
         if (h.kind !== 'file' || !n.endsWith('.json')) continue;
         try {
           const d = JSON.parse(await (await h.getFile()).text());
-          if (d && d.format === 'bdo-layout-design' && Array.isArray(d.entries)) S.designs.push(Object.assign(d, {file:n}));
+          if (!d || d.format !== 'bdo-layout-design') continue;
+          const v = d.version === 1 && Array.isArray(d.entries) ? designV2(d, n) : d.version === 2 && Array.isArray(d.other) ? d : null;
+          if (v) S.designs.push(Object.assign(v, {file:n, entries:designEntries(v)}));
         } catch {}
       }
     } catch {}
@@ -665,16 +631,48 @@ async function loadDesigns() {
   S.designs.sort((a, b) => String(a.savedAt).localeCompare(String(b.savedAt)));
   if (S.layout.startsWith('d:') && !design(S.layout)) S.layout = 'general';
 }
+// Saved designs, format bdo-layout-design version 2 (specs/research-data-files.md): a layout entry
+// (cd and qs slots with skill, dx, dy) plus savedAt, from, screen, and other: the game's entries for
+// everything that is not a cooldown slot or quick slot, kept raw. Hidden slots are left out.
+// Version 1 held only the raw entries; it is converted when read (skills unknown: null).
+const CODE_OF = Object.fromEntries(Object.entries(CODE).map(([k, v]) => [v[0], k]));
+function designV2(d, file, ch) {
+  const {width:W, height:H, uiScale:u} = d.screen, cd = [], qs = [], other = [];
+  for (const a of d.entries) {
+    const sl = a.WindowIndex == null ? SLOT[a.Index] : null;
+    if (!sl) { other.push(a); continue; }
+    if (a.IsShow !== 'true') continue;
+    const left = /^Left/.test(a.PendingType) ? +a.PosX : W - +a.PosX, top = /Top$/.test(a.PendingType) ? +a.PosY : H - +a.PosY;
+    const id = !ch ? null : sl.kind === 'cd' ? ch.cd[sl.n] : (ch.qs[sl.n] && ch.qs[sl.n].t === 's' ? ch.qs[sl.n].id : null);
+    const s = {slot:sl.kind === 'cd' ? sl.n : sl.n + 1, skill:id != null && CODE_OF[id] ? CODE_OF[id] : null,
+      dx:(left - W / 2) / u, dy:(top + (sl.kind === 'qs' ? 15 * u : 0) - H / 2) / u};
+    (sl.kind === 'cd' ? cd : qs).push(s);
+  }
+  return {format:'bdo-layout-design', version:2, id:String(file || '').replace(/\.json$/, ''), name:d.name,
+    class:d.cls || d.class || '', spec:d.spec || '', kind:d.kind, savedAt:d.savedAt, from:d.from, screen:d.screen, cd, qs, other};
+}
+// Game entries of a version 2 design, at its own screen: slots by the coordinate rule, touching spacing.
+function designEntries(d) {
+  const {width:W, height:H, uiScale:u} = d.screen, used = {};
+  for (const [kind, list] of [['cd', d.cd], ['qs', d.qs]]) for (const s of list) {
+    const i = IDX[kind][kind === 'cd' ? s.slot : s.slot - 1], w = 50 * u, h = (kind === 'qs' ? 65 : 50) * u;
+    const left = Math.round(W / 2 + s.dx * u), top = Math.round(H / 2 + s.dy * u - (kind === 'qs' ? 15 * u : 0));
+    const cx = left + w / 2, cy = top + h / 2, hz = cx < W / 2 ? 'Left' : 'Right', vt = cy <= H / 2 ? 'Top' : 'Bottom';
+    used[i] = {Index:String(i), IsShow:'true', PendingType:hz + vt, PosX:String(hz === 'Left' ? left : W - left),
+      PosY:String(vt === 'Top' ? top : H - top), RelativePosX:f32(cx / W), RelativePosY:f32(cy / (H + 1))};
+  }
+  return [...d.other, ...[...IDX.cd, ...IDX.qs].map(i => used[i] || {Index:String(i), IsShow:'false'})];
+}
 async function saveDesign() {
   const name = $('#dName').value.trim();
   if (!name) { $('#dName').focus(); throw new Error('Give the layout a name first.'); }
   await ensureWrite();
   const src = S.layout;
-  const d = {format:'bdo-layout-design', version:1, name, cls:$('#dClass').value, spec:$('#dSpec').value,
-    savedAt:new Date().toISOString(), from:`${lname(src)}, account ${S.acc.id}`, kind:src === 'general' ? 'general' : 'preset',
-    screen:{width:S.GW, height:S.GH, uiScale:S.ui}, entries:curLayout(src).map(e => Object.assign({}, e.a))};
-  const dir = await S.bd.h.getDirectoryHandle(DESIGN_DIR, {create:true});
   const file = `${stamp()} ${name.replace(/[^A-Za-z0-9 _-]+/g, '').trim().slice(0, 40) || 'layout'}.json`;
+  const d = designV2({name, cls:$('#dClass').value, spec:$('#dSpec').value,
+    savedAt:new Date().toISOString(), from:`${lname(src)}, account ${S.acc.id}`, kind:src === 'general' ? 'general' : 'preset',
+    screen:{width:S.GW, height:S.GH, uiScale:S.ui}, entries:curLayout(src).map(e => Object.assign({}, e.a))}, file, curChar());
+  const dir = await S.bd.h.getDirectoryHandle(DESIGN_DIR, {create:true});
   const fh = await dir.getFileHandle(file, {create:true});
   const w = await fh.createWritable(); await w.write(JSON.stringify(d, null, 1)); await w.close();
   await loadDesigns();
@@ -840,7 +838,7 @@ function renderActions() {
   if (d || b) {
     $('#writeTitle').textContent = `Put "${(d || b).name}" in the game`;
     $('#writeMeta').textContent = d
-      ? [d.cls || 'Any class', d.spec, `saved ${new Date(d.savedAt).toLocaleString()}`, `from ${d.from}`, `${d.screen.width} × ${d.screen.height}`].join(' · ')
+      ? [d.class || 'Any class', d.spec, `saved ${new Date(d.savedAt).toLocaleString()}`, `from ${d.from}`, `${d.screen.width} × ${d.screen.height}`].join(' · ')
       : `Succession Ninja. Positions go into the game layout you pick, at the game's ${S.GW} × ${S.GH}; rows ${S.rowF > 1 ? '+' + Math.round((S.rowF - 1) * 100) + '%' : 'touching'}, columns ${S.colF > 1 ? '+' + Math.round((S.colF - 1) * 100) + '%' : 'touching'}. Skills and input guide go into the character's file.`;
     const keep = $('#dst').value || 'general';
     $('#dst').innerHTML = LAYOUTS.map(l => `<option value="${l.id}"${l.id === keep ? ' selected' : ''}>${l.name}</option>`).join('');
