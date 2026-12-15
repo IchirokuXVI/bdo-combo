@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<!--
+Research tool: tests the File System Access API on the BDO settings folder.
+What it does: reads Documents\Black Desert (UserCache, FaceTexture, GameOption.txt),
+shows the general layout and Preset 1-3 of the account file, the slot contents of each
+character, keeps layouts of its own (Black Desert\LayoutDesigns), and offers the Succession
+Ninja layouts L2 and EL (loop maps), C1, C4 and E1 (combo maps) to play, drag and write into the game:
+positions into a game layout, skills and input guide into a character file, backups first.
+How to run: open bdo-layout-manager.html in Chrome or Edge, served from localhost
+(python -m http.server 8765 --bind 127.0.0.1 --directory scripts\research).
+Inside a claude.ai artifact frame the folder picker is blocked; the page then offers a
+read-only folder load.
+Build: this .src.html is the source; scripts/research/build_layout_manager.py embeds the
+skill icons (docs/research/ui-layout/icons/, bdocodex.com, 2026-12-15) and the default
+screenshot (docs/research/ui-layout/backdrop.jpg, the full-size backdrop.png as JPEG) into bdo-layout-manager.html.
+Data: file format docs/research/ui-file/format.md; layouts docs/research/ui-layout/ninja-l2.md
+(layout E = L2 loop map), ninja-c1.md, ninja-c4.md, ninja-e1.md and ninja-el.md; timelines scripts/research/ninja-ui-layout.html
+(from ui_layout_timeline.py); memo keys scripts/research/ui_write_slots.py.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BDO layout manager</title>
+<meta name="claude:search" content="A Black Desert Online interface layout manager that opens the game's settings folder in the browser. It shows the general layout and the three Edit UI presets over a game screenshot, plays Succession Ninja skill loops on draggable cooldown and quick slots, and writes a layout, its skills and its input guide into the game with automatic backups. Looks like a dark game screen map beside a roster of character portraits.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f6f4,#0e1215);--panel:light-dark(#fff,#151b1f);--ink:light-dark(#14181b,#e7ebed);--mute:light-dark(#566067,#98a3a9);--line:light-dark(#dadedf,#263037);--band:#0d2d31;--teal:#1f9a9a;--acc:#d7263d;--accink:light-dark(#b81d32,#ff6b7d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,4vw,46px)}
+h2{font-size:24px;margin-bottom:10px}
+code{overflow-wrap:anywhere;font-size:.92em}
+button,select,input{font:inherit;font-size:16px}
+button{min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--teal)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+button.primary:hover{filter:brightness(1.08)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+select{min-height:44px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:0 10px}
+.top{background:var(--band);color:#eaf3f3}
+.top .in{max-width:1400px;margin:0 auto;padding:22px 20px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+.top p{margin:4px 0 0;color:#a9c4c5}
+.top .state{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.top .state button{background:transparent;color:#eaf3f3;border-color:#3d6468}
+.top select{background:#123a3f;color:#eaf3f3;border-color:#3d6468}
+.wrap{max-width:1400px;margin:0 auto;padding:20px}
+.connect{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px}
+.steps{margin:0 0 16px;padding-left:22px}
+.steps li{margin:6px 0}
+.path{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 18px}
+.path code{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.drop{margin-top:16px;border:2px dashed var(--line);border-radius:8px;padding:22px;text-align:center;color:var(--mute)}
+.drop.over{border-color:var(--teal);color:var(--ink)}
+.msg{margin:12px 0 0;min-height:1.5em}
+.msg.err{color:var(--accink)}
+.msg.ok{color:var(--teal)}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+.ghostlabel{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--line);background:var(--panel);cursor:pointer}
+.ghostlabel:hover{border-color:var(--teal)}
+.ghostlabel:focus-within{outline:3px solid var(--teal);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;align-items:start}
+.bar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-bottom:8px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tabs button[aria-selected=true]{background:var(--band);border-color:var(--band);color:#fff}
+.tg{font-size:13px;color:var(--mute);align-self:center;margin:0 2px 0 10px}
+.tg:first-child{margin-left:0}
+.checks{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
+.checks label,.bar label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--teal)}
+.play{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:8px 12px;margin-bottom:8px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.play .clock{font:700 22px "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;min-width:7ch}
+.play button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.screen{position:relative;overflow:hidden;border-radius:8px;background:radial-gradient(ellipse at 50% 45%,#1a2a30,#091013 75%);border:1px solid #1d2b31;height:360px;user-select:none;touch-action:none}
+.screen.hasbg{background:#000}
+.inner{position:absolute;inset:0}
+.bg{position:absolute;pointer-events:none;max-width:none}
+.el{position:absolute;border:1px solid rgba(255,255,255,.16);border-radius:3px;color:rgba(255,255,255,.5);font-size:10px;line-height:1.1;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center}
+.el.chat{border-color:rgba(255,255,255,.32);background:rgba(255,255,255,.04)}
+.el.cd{border-color:#36b9b9;background:#10353a;color:#d9f2f2}
+.el.qs{border-color:#ea5a6e;background:#361219;color:#ffe3e7;overflow:visible}
+.el.off{opacity:.35;border-style:dashed}
+.el .lab{position:absolute;left:2px;top:1px;opacity:.9;text-shadow:0 0 2px #000,0 0 2px #000}
+.el img{width:100%;height:100%;object-fit:cover;display:block}
+/* The game draws a quick slot's key label above its icon. The preview draws it below, where the input guide of a
+   cooldown slot sits, so every slot reads the same way; the icon stays where the game puts it. */
+.el.qs .key{position:absolute;left:-1px;right:-1px;top:100%;display:flex;align-items:center;justify-content:center;background:rgba(54,18,25,.85);border:1px solid #ea5a6e;border-top:0;border-radius:0 0 3px 3px;line-height:1}
+.el.qs .ico{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:2px}
+.el .txt{padding:1px;word-break:break-word}
+.el .sweep{position:absolute;inset:0;background:conic-gradient(rgba(0,0,0,.72) var(--p,0%),transparent 0);pointer-events:none}
+.el .cdn{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;color:#fff;text-shadow:0 0 3px #000;pointer-events:none}
+.el[data-slot]{cursor:grab}
+.el.drag{cursor:grabbing;z-index:5;opacity:.9;outline:2px dashed #fff}
+.el.now{overflow:visible;box-shadow:0 0 0 3px #fff,0 0 14px 4px #36b9b9;z-index:3}
+.el.next{outline:2px dashed #fff;outline-offset:2px}
+.memo{position:absolute;transform:translateX(-50%);white-space:nowrap;color:#fff;font-weight:600;line-height:1;text-shadow:0 0 2px #000,0 0 2px #000,0 0 3px #000;pointer-events:none}
+.screenbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:8px}
+.caption{margin:8px 0 0;color:var(--mute);font-size:14px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin-top:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.seq{display:flex;flex-wrap:wrap;gap:3px;margin:10px 0 0}
+.seq span{padding:2px 6px;border-radius:3px;background:var(--panel);border:1px solid var(--line);font:600 13px "Barlow Condensed",sans-serif}
+.seq span.now{background:var(--teal);border-color:var(--teal);color:#fff}
+section.block{margin-top:26px}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}
+.slot{display:flex;gap:10px;align-items:center;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+.slot b{font-family:"Barlow Condensed",sans-serif;font-size:17px;width:38px;flex:none}
+.slot .pic{width:34px;height:34px;flex:none;border-radius:4px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--mute);overflow:hidden}
+.slot .pic img{width:100%;height:100%}
+.slot .nm{font-size:14px;line-height:1.25}
+.slot.empty{opacity:.55}
+.slot .hid{display:block;font-size:12px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chips button{min-height:36px;padding:0 12px;border-radius:18px;font-size:15px}
+.chips button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.chars{display:flex;flex-direction:column;gap:6px;max-height:520px;overflow:auto;padding-right:4px}
+.char{flex:none;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px;border:1px solid var(--line);border-radius:8px;background:var(--panel);cursor:pointer;text-align:left;min-height:68px;width:100%}
+.char[aria-pressed=true]{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+.char .face{width:52px;height:56px;border-radius:5px;background:var(--bg);overflow:hidden}
+.char .face img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.char .who{font-weight:600;line-height:1.2}
+.char .meta{font-size:13px;color:var(--mute)}
+.edit,.form{display:grid;gap:8px;margin-top:10px}
+.edit input[type=text],.form input[type=text]{min-height:44px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px}
+.form .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.form label,.edit label{display:grid;gap:4px}
+.replace .row{margin-top:10px}
+.replace select{flex:1}
+.confirm{margin-top:12px;padding:12px;border-radius:8px;border:1px solid var(--accink)}
+.backups{display:flex;flex-direction:column;gap:6px}
+.bk{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:6px 6px 6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);font-size:14px}
+.notes{font-size:14px;color:var(--mute)}
+.notes li{margin:4px 0}
+.side>*+*{margin-top:24px}
+@media(max-width:1100px){.grid{grid-template-columns:minmax(0,1fr)}.connect{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){button{transition:border-color .15s,filter .15s}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <div><h1>BDO layout manager</h1><p>Your interface layouts and skill slots, read straight from the game's settings folder.</p></div>
+  <div class="state" id="state"></div>
+</div></header>
+
+<div class="wrap">
+<section class="connect" id="connect">
+  <div class="card">
+    <h2>Open your Black Desert settings folder</h2>
+    <ol class="steps">
+      <li>Click <b>Choose folder</b>. The picker opens in your Documents folder.</li>
+      <li>Click once on <b>Black Desert</b>, then on <b>Select folder</b>.</li>
+      <li>Allow the browser to view and edit files there. The page remembers the folder for next time.</li>
+    </ol>
+    <div class="path"><code id="pathText">%USERPROFILE%\Documents\Black Desert</code><button id="copyPath" type="button">Copy path</button></div>
+    <div class="row">
+      <button class="primary" id="pick" type="button">Choose folder</button>
+      <button id="reconnect" type="button" hidden></button>
+      <label class="ghostlabel">Load read-only<input class="sr" type="file" id="dirInput" webkitdirectory multiple></label>
+    </div>
+    <div class="drop" id="drop">Or drag the Black Desert folder from File Explorer and drop it here.</div>
+    <p class="msg" id="connectMsg" role="status"></p>
+  </div>
+  <div class="card notes">
+    <h2 style="color:var(--ink)">Before you start</h2>
+    <ul>
+      <li>Files are read and written in your browser. Nothing is uploaded anywhere.</li>
+      <li>Writing to the game works only in Chrome or Edge (Brave after turning on brave://flags/#file-system-access-api). Other browsers can load the folder read-only.</li>
+      <li>If you paste the path into the picker's address bar, it jumps straight to the folder.</li>
+      <li>Picking Documents instead of Black Desert also works: the page looks for Black Desert inside it.</li>
+    </ul>
+  </div>
+</section>
+
+<main id="app" hidden>
+<div class="grid">
+  <div>
+    <div class="tabs" role="tablist" aria-label="Layout" id="tabs"></div>
+    <div class="bar">
+      <div class="checks">
+        <label><input type="checkbox" id="zoom" checked> Zoom to skill slots</label>
+        <label><input type="checkbox" id="slotsOnly"> Only skill slots</label>
+        <label><input type="checkbox" id="memos" checked> Input guide</label>
+        <label><input type="checkbox" id="showHidden"> Show hidden</label>
+      </div>
+      <label class="small">Screen <select id="scr"></select></label>
+    </div>
+    <div class="play" id="playBar" hidden>
+      <button type="button" id="play">Play</button>
+      <select id="speed" aria-label="Speed"><option value="0.25">0.25×</option><option value="0.5" selected>0.5×</option><option value="1">1×</option></select>
+      <span class="clock" id="clock">0.00 s</span>
+      <label class="small" title="The input guide shows under each slot: rows move apart from the screen centre">Rows <select id="rowF"><option value="1">touching</option><option value="1.2">+20%</option><option value="1.25">+25%</option></select></label>
+      <label class="small" title="Columns move apart so the input guide of side-by-side slots does not overlap">Columns <select id="colF"><option value="1">touching</option><option value="1.24">+24% (12 px gap)</option></select></label>
+      <button type="button" id="resetPos">Reset positions</button>
+      <span class="small mute">Drag a slot to move it.</span>
+    </div>
+    <div class="screen" id="screen"><div class="inner" id="inner"></div></div>
+    <div class="screenbar">
+      <label class="ghostlabel">Load screenshot<input class="sr" type="file" id="bgInput" accept="image/png,image/jpeg,image/webp,image/bmp"></label>
+      <button type="button" id="bgDefault">Ninja screenshot</button>
+      <button type="button" id="bgClear">No background</button>
+      <label class="small">Taken at <select id="bgAt"></select></label>
+      <span class="small mute" id="bgNote">Paste an image (Ctrl+V) or drop one on the screen to use it.</span>
+    </div>
+    <p class="caption" id="caption"></p>
+    <div class="legend"><span><i style="background:#10353a;border:1px solid #36b9b9"></i>Cooldown slot (CD)</span><span><i style="background:#361219;border:1px solid #ea5a6e"></i>Quick slot (QS)</span><span><i style="border:1px solid #888"></i>Other interface element, by index number</span><span id="playLegend" hidden>White ring: press now. Dashed ring: next.</span></div>
+    <div class="seq" id="seq"></div>
+
+    <section class="block">
+      <h2 id="slotsTitle">Slots</h2>
+      <p class="mute small" id="slotsNote"></p>
+      <h3 class="small mute" style="margin:12px 0 6px">Cooldown slots</h3>
+      <div class="slots" id="cdList"></div>
+      <h3 class="small mute" style="margin:16px 0 6px">Quick slots</h3>
+      <div class="slots" id="qsList"></div>
+    </section>
+  </div>
+
+  <aside class="side">
+    <section>
+      <h2>Characters</h2>
+      <div class="chips" id="chips" aria-label="Filter by class"></div>
+      <div class="chars" id="chars"></div>
+      <div class="card edit" id="editBox" hidden>
+        <label class="small">Name<input type="text" id="editName" maxlength="40" placeholder="Character name"></label>
+        <label class="small">Class<select id="editClass"></select></label>
+        <p class="mute small" style="margin:0">Names and classes are not stored in the game files. They are saved in this browser only.</p>
+      </div>
+    </section>
+
+    <section class="card replace">
+      <div id="saveBox">
+        <h2>Save this layout in the app</h2>
+        <p class="small mute" style="margin:0">Keeps a copy of the game layout you are viewing, so you can put it back into any game slot later. Saved as a file in <code>Black Desert\LayoutDesigns</code>.</p>
+        <div class="form">
+          <label class="small">Name<input type="text" id="dName" maxlength="60" placeholder="For example: Raid layout"></label>
+          <div class="two">
+            <label class="small">Class<select id="dClass"></select></label>
+            <label class="small">Spec<select id="dSpec"><option>Succession</option><option>Awakening</option><option>Ascension</option></select></label>
+          </div>
+          <div class="row"><button class="primary" id="doSave" type="button">Save in the app</button></div>
+        </div>
+      </div>
+      <div id="writeBox" hidden>
+        <h2 id="writeTitle">Put this layout in the game</h2>
+        <p class="small mute" style="margin:0" id="writeMeta"></p>
+        <div class="row"><label class="small" for="dst" style="width:60px">Into</label><select id="dst"></select></div>
+        <div id="charOpts" hidden>
+          <div class="row"><label class="small" for="wChar" style="width:60px">Skills of</label><select id="wChar"></select></div>
+          <div class="checks" style="margin-top:4px">
+            <label><input type="checkbox" id="wSlots" checked> Put the skills in this character's slots</label>
+            <label><input type="checkbox" id="wMemos" checked> Write the input guide</label>
+          </div>
+        </div>
+        <div class="checks" style="margin-top:6px"><label><input type="checkbox" id="closed"> Black Desert is closed</label></div>
+        <div class="row"><button class="primary" id="doReplace" type="button" disabled>Put in the game</button><button id="doDelete" type="button">Delete from the app</button></div>
+        <p class="small mute" style="margin:8px 0 0">Every file is backed up before it is changed. Quick slot key bindings are never changed.</p>
+      </div>
+      <div class="confirm" id="confirm" hidden>
+        <p style="margin:0 0 10px" id="confirmText"></p>
+        <div class="row"><button class="primary" id="confirmYes" type="button"></button><button id="confirmNo" type="button">Cancel</button></div>
+      </div>
+      <p class="msg" id="replaceMsg" role="status"></p>
+    </section>
+
+    <section>
+      <h2>Backups</h2>
+      <p class="small mute" style="margin:0 0 8px">Saved in <code>Black Desert\LayoutBackups</code>. The newest 10 layout backups and the newest 10 character backups are kept. A layout restore puts back only that layout; a character restore puts back the whole character file.</p>
+      <div class="backups" id="backups"></div>
+    </section>
+
+    <section class="notes">
+      <h2 style="color:var(--ink)">Limits</h2>
+      <ul>
+        <li>A web page cannot see whether the game is running. Close it first: the game rewrites these files when it exits and would undo the change.</li>
+        <li>Which in-game preset each saved preset block is has not been checked. The page assumes the file's order: Preset 1, 2, 3.</li>
+        <li>C4, E1 and EL have not been tried in game.</li>
+        <li>L2 and C1 were tried in game only on the general layout, at 3440 × 1440 and interface scale 100%.</li>
+        <li>Only the cooldown slots, quick slots and chat windows have known names. Other elements show their index number.</li>
+        <li>Skill names and icons exist for Ninja only. Other skills and items show their id.</li>
+        <li>The game also keeps a copy of your settings on its server. Its "Redownload Last Saved Settings" option may bring back an older layout.</li>
+      </ul>
+    </section>
+  </aside>
+</div>
+</main>
+</div>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lc = s => s.toLowerCase();
+
+const ICONS = __ICONS__;
+const DEFAULT_BG = '__BG__'; // the user's Ninja screenshot, full size (3439 x 1439)
+
+// Succession Ninja skills by code: [rank id in slot files, name, own input, cooldown s, memo key].
+// Ids and inputs: docs/research/ninja-succession/skills.md (BDO Codex, 2026-12-14/15).
+// Memo key: the base skill number the game keys SkillCoolTimeMemo by (scripts/research/ui_write_slots.py).
+const CODE = {
+  CT:[2078,'Cut Throat','F',7,2078], FC:[4720,'Fox Claw','Shift+RMB',6,958], BM:[4704,'Black Moonlight','Shift+C',10,1654],
+  SF:[4715,'Shuriken Flight','S+Q',7,1678], M:[4711,'Shuriken Malice','Q',4,1675], FB:[4721,'Fatal Blow','W+LMB+RMB',6,949],
+  SS:[4701,'Shadow Slash','A/D+LMB',3,1662], HA:[6796,'Heart Aiming','LMB+RMB',10,977], EM:[4723,'Evasive Malice','A/D+Q',7,4723],
+  ST:[3111,'Shadow Stomp','S+E',6,962], BS:[4707,'Blade Spin','quick slot',10], DC:[2811,'Decapitation','Shift+Z',12,2811],
+  MD:[2756,'Moon Dive','Shift+X',12,2756], SM:[4722,'Smokescreen','Space',10,980], BH:[4719,'Beheading the Dead','Shift+E',10,1698],
+  GC:[4038,'Ghost Claw','quick slot',12], RR:[4724,'Red Rain','S+RMB',8,4724], DF:[4725,'Dark Frenzy','S+C',7,4725],
+  MC:[4691,'Malicious Cut','W+C',180], NS:[1684,'Ninja Step','W+RMB',6], GG:[3117,'Ghost Greeting','Shift+W+LMB',9,991],
+  BJ:[700,'Block Jump','Shift+Q',18], CC:[1701,'Concealment','Space after Smokescreen',20], BO:[3129,'Boss Slaughter','Shift+F',9,1685],
+  CS:[5321,'Crescent Slash','S+LMB',7,5321], SC:[3116,'Shadow Clone','quick slot',10], DD:[3107,"Death's Descent",'E',15],
+  TK:[3105,'Throwing Kick','F',5]
+};
+const SKILLS = {
+  2080:['Concealment','CC'], 3113:['Crescent Slash','CS'],
+  5322:['Ankle Cutter'],3112:['Ankle Cutter'],4039:['Ghost Slash'],3118:['Ground Thrust'],3106:['Floor Sweeping'],
+  945:['Flow: Kick Down'],2812:['Illusion of Restraint'],704:['Ninjutsu: Shackles'],3102:['Wind Slash'],
+  3103:['Kunai Throw'],3104:['Shuriken Throw'],920:['Ghost Step'],6797:['Alert Stance'],921:['Flow: Sky Stepping'],
+  952:['Flow: Fatal Blow Combo'],4729:['Black Spirit: Blade Spin'],4733:['Black Spirit: Beheading the Dead'],
+  3562:['Godslayer: Force Palm']
+};
+const BASE = {};
+for (const [k, v] of Object.entries(CODE)) { SKILLS[v[0]] = [v[1], k]; if (v[4]) BASE[v[0]] = v[4]; }
+const COMMON = new Set([3562]);
+const CLASSES = ['Archer','Berserker','Corsair','Dark Knight','Deadeye','Dosa','Drakania','Guardian','Hashashin','Kunoichi','Lahn','Maegu','Maehwa','Musa','Mystic','Ninja','Nova','Ranger','Sage','Scholar','Seraph','Shai','Sorceress','Striker','Tamer','Valkyrie','Warrior','Witch','Wizard','Woosa','Wukong'];
+const LAYOUTS = [{id:'general',name:'General'},{id:'p0',name:'Preset 1'},{id:'p1',name:'Preset 2'},{id:'p2',name:'Preset 3'}];
+const SCREENS = [[1920,1080],[2560,1440],[3840,2160],[2560,1080],[3440,1440],[3840,1600],[5120,1440]];
+
+// Loop and combo timelines (computed, scripts/research/ui_layout_timeline.py, via ninja-ui-layout.html).
+const TL_L2={"loop":true,"loop_s":14.283,"steps":[["CT",0],["FC",0.295],["BM",0.815],["SF",1.421],["M",2.149],["FB",2.461],["SS",2.652],["HA",2.791],["EM",2.981],["ST",3.38],["BS",3.744],["DC",4.316],["MD",5.304],["SM",5.963],["SS",6.223],["FC",6.413],["BH",6.933],["GC",7.835],["SF",8.667],["M",9.395],["FB",9.707],["SS",9.897],["EM",10.088],["ST",10.487],["RR",10.851],["DF",12.047]]};
+// C4: start times from ninja_combo_search.evaluate (specs/ninja-succession-strings.md, "Other combos found").
+const TL_C4={"loop":false,"loop_s":11.024,"steps":[["BS",0],["SF",0.589],["FC",1.317],["FB",1.82],["SS",2.011],["M",2.201],["EM",2.253],["ST",2.652],["CT",3.016],["DC",3.363],["MD",4.351],["SM",5.009],["BH",5.269],["BM",6.171],["GC",6.812],["SF",7.644],["FC",8.372],["FB",8.875],["SS",9.065],["HA",9.204],["EM",9.395],["ST",9.793],["CT",10.157],["BS",10.452]]};
+// E1: start times from ninja_combo_search.evaluate (specs/ninja-succession-strings.md, "Easy on the fingers").
+const TL_E1={"loop":false,"loop_s":8.181,"steps":[["CT",0],["DC",0.347],["MD",1.335],["SM",1.993],["GC",2.253],["SF",3.085],["M",3.813],["FB",4.125],["RR",4.316],["FC",5.547],["BH",6.067],["BM",6.968],["BS",7.609]]};
+// EL: loop, start times as ninja_loop_search.check places them (one 0.02 s wait before step 18), loop 12.015 s.
+const TL_EL={"loop":true,"loop_s":12.015,"steps":[["DF",0],["FB",2.236],["SS",2.427],["HA",2.565],["EM",2.756],["M",3.276],["SF",3.588],["FC",4.316],["BH",4.836],["BM",5.737],["DC",6.379],["MD",7.367],["SM",8.025],["GC",8.285],["CT",9.117],["M",9.412],["BS",9.724],["FC",10.316],["RR",10.819]]};
+const TL_C1={"loop":false,"loop_s":9.620,"steps":[["BH",0],["M",0.243],["FB",0.555],["SS",0.745],["HA",0.884],["EM",1.075],["BS",1.595],["FC",2.167],["BM",2.687],["GC",3.328],["SF",4.16],["M",4.888],["ST",5.113],["CT",5.477],["DC",5.824],["MD",6.812],["SM",7.471],["FB",7.731],["RR",7.921],["M",9.152],["EM",9.204]]};
+// Built-in layouts. cd: [SlotNo 0-19, code, dx, dy, steps]; qs: [in-game QS number 1-20, code, dx, dy, steps].
+// dx, dy = top-left corner from the screen centre, px at interface scale 100%, touching spacing.
+// L2 = layout E of docs/research/ui-layout/ninja-l2.md, with the slot numbers written to the game on 2026-12-15.
+// C1 = docs/research/ui-layout/ninja-c1.md, C4 = ninja-c4.md, E1 = ninja-e1.md, EL = ninja-el.md; cooldown slot numbers reuse L2's for the same skill.
+const BUILTIN = [
+ {id:'n:l2', name:'L2: loop map', combo:'L2', tl:TL_L2, ctx:{BM:'LMB', BH:'RMB', DF:'hold S+RMB'},
+  cd:[[4,'CT',-450,-275,[1]],[8,'FC',-450,-225,[2]],[9,'BM',-450,-175,[3]],[10,'SF',-400,-175,[4,19]],[11,'M',-400,-125,[5,20]],
+      [12,'FB',-400,-75,[6,21]],[0,'SS',-350,-25,[7,15,22]],[5,'HA',-450,25,[8]],[13,'EM',-400,25,[9,23]],[2,'ST',-400,75,[10,24]],
+      [16,'RR',-400,150,[25]],[17,'DF',-400,200,[26]],[7,'DC',-300,-175,[12]],[6,'MD',-300,-125,[13]],[14,'SM',-300,-75,[14]],
+      [15,'BH',-300,75,[17]],[19,'GG',250,-75],[18,'BO',250,-25],[1,'CS',325,-125]],
+  qs:[[1,'BS',-300,-225,[11]],[2,'GC',-300,125,[18]],[3,'SC',325,-75],[4,'DD',325,0],[5,'TK',325,50],[6,'CC',250,25],
+      [7,'MC',200,-225],[8,'NS',250,-125],[9,'BJ',250,75],[10,'FC',-300,25,[16]]]},
+ {id:'n:c1', name:'C1: combo map', combo:'C1', tl:TL_C1, ctx:{BM:'LMB'},
+  cd:[[15,'BH',-450,-175,[1]],[11,'M',-450,-125,[2]],[12,'FB',-450,-75,[3]],[0,'SS',-450,-25,[4]],[5,'HA',-450,25,[5]],
+      [13,'EM',-450,75,[6,21]],[8,'FC',-375,-125,[8]],[9,'BM',-375,-75,[9]],[10,'SF',-375,25,[11]],[2,'ST',-300,-125,[13]],
+      [4,'CT',-300,-75,[14]],[7,'DC',-300,-25,[15]],[6,'MD',-300,25,[16]],[14,'SM',-300,75,[17]],[16,'RR',-500,25,[19]],
+      [19,'GG',250,-75],[18,'BO',250,-25],[1,'CS',325,-125]],
+  qs:[[1,'BS',-375,-175,[7]],[2,'GC',-375,-25,[10]],[3,'SC',325,-75],[4,'DD',325,0],[5,'TK',325,50],[6,'CC',250,25],
+      [7,'MC',200,-225],[8,'NS',250,-125],[9,'BJ',250,75],[10,'M',-300,-175,[12]],[11,'FB',-500,-25,[18]],[12,'M',-500,75,[20]]]},
+ {id:'n:c4', name:'C4: combo map', combo:'C4', tl:TL_C4, ctx:{},
+  cd:[[10,'SF',-425,-225,[2,16]],[8,'FC',-425,-175,[3,17]],[12,'FB',-425,-125,[4,18]],[0,'SS',-425,-75,[5,19]],
+      [11,'M',-475,-25,[6]],[5,'HA',-375,-25,[20]],[13,'EM',-425,25,[7,21]],[2,'ST',-425,75,[8,22]],[4,'CT',-425,125,[9,23]],
+      [7,'DC',-300,-225,[10]],[6,'MD',-300,-175,[11]],[14,'SM',-300,-125,[12]],[15,'BH',-300,-75,[13]],[9,'BM',-300,-25,[14]],
+      [19,'GG',250,-75],[18,'BO',250,-25],[1,'CS',325,-125]],
+  qs:[[1,'BS',-475,-225,[1]],[2,'GC',-300,25,[15]],[3,'SC',325,-75],[4,'DD',325,0],[5,'TK',325,50],[6,'CC',250,25],
+      [7,'MC',200,-225],[8,'NS',250,-125],[9,'BJ',250,75],[10,'BS',-375,125,[24]]]},
+ {id:'n:e1', name:'E1: easy combo', combo:'E1', tl:TL_E1, ctx:{BH:'RMB'},
+  cd:[[4,'CT',-375,-175,[1]],[7,'DC',-375,-125,[2]],[6,'MD',-375,-75,[3]],[14,'SM',-375,-25,[4]],
+      [10,'SF',-375,75,[6]],[11,'M',-375,125,[7]],
+      [12,'FB',-300,-175,[8]],[16,'RR',-300,-125,[9]],[8,'FC',-300,-75,[10]],[15,'BH',-300,-25,[11]],[9,'BM',-300,25,[12]],
+      [19,'GG',250,-75],[18,'BO',250,-25],[1,'CS',325,-125]],
+  qs:[[1,'BS',-300,75,[13]],[2,'GC',-375,25,[5]],[3,'SC',325,-75],[4,'DD',325,0],[5,'TK',325,50],[6,'CC',250,25],
+      [7,'MC',200,-225],[8,'NS',250,-125],[9,'BJ',250,75]]},
+ {id:'n:el', name:'EL: easy loop', combo:'EL', tl:TL_EL, ctx:{BH:'RMB'}, // Dark Frenzy shows S+C: the loop starts on it before any Red Rain (user, 2026-12-15)
+  cd:[[17,'DF',-450,-175,[1]],[12,'FB',-450,-125,[2]],[0,'SS',-450,-75,[3]],[5,'HA',-450,-25,[4]],[13,'EM',-450,25,[5]],
+      [11,'M',-450,75,[6]],[10,'SF',-450,125,[7]],
+      [8,'FC',-375,-175,[8]],[15,'BH',-375,-125,[9]],[9,'BM',-375,-75,[10]],[7,'DC',-375,-25,[11]],[6,'MD',-375,25,[12]],
+      [14,'SM',-375,75,[13]],
+      [4,'CT',-300,-175,[15]],[16,'RR',-300,25,[19]],
+      [19,'GG',250,-75],[18,'BO',250,-25],[1,'CS',325,-125]],
+  qs:[[1,'BS',-300,-75,[17]],[2,'GC',-375,125,[14]],[3,'SC',325,-75],[4,'DD',325,0],[5,'TK',325,50],[6,'CC',250,25],
+      [7,'MC',200,-225],[8,'NS',250,-125],[9,'BJ',250,75],[10,'M',-300,-125,[16]],[11,'FC',-300,-25,[18]]]}
+];
+const builtin = id => BUILTIN.find(b => b.id === id) || null;
+const design = id => id && id.startsWith('d:') ? (S.designs || []).find(d => d.file === id.slice(2)) : null;
+const lname = id => { const d = design(id) || builtin(id); return d ? d.name : (LAYOUTS.find(l => l.id === id) || {name:id}).name; };
+const BACKUP_DIR = 'LayoutBackups', DESIGN_DIR = 'LayoutDesigns', KEEP = 10;
+const VERSIONS = {UIData:'2', UISettingPreset:'1'};
+
+// Slot index map (docs/research/ui-file/format.md): quick slot Key k -> Index; cooldown SlotNo -> Index.
+const SLOT = {}, IDX = {cd:[], qs:[]};
+for (let k = 0; k < 20; k++) { const i = k === 0 ? 100 : k <= 9 ? 90 + k : k === 10 ? 110 : 90 + k; SLOT[i] = {kind:'qs', n:k}; IDX.qs[k] = i; }
+for (let s = 0; s < 20; s++) { const i = s < 10 ? 128 + s : 138 + s; SLOT[i] = {kind:'cd', n:s}; IDX.cd[s] = i; }
+
+const LS = {get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+            set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }};
+const S = {layout:'general', cls:'all', zoom:true, hidden:false, slotsOnly:false, memos:true, designs:[], scr:'game',
+  rowF:LS.get('bdo-lm-rowF', 1.2), colF:LS.get('bdo-lm-colF', 1.24), playing:false, T:0, speed:.5};
+
+/* ---------- bytes: keep every byte as read ---------- */
+async function readText(file) {
+  const b = new Uint8Array(await file.arrayBuffer()); let s = '';
+  for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode.apply(null, b.subarray(i, i + 8192));
+  return s;
+}
+function toBytes(s) { const b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i) & 255; return b; }
+
+/* ---------- folder adapters ---------- */
+class HDir {
+  constructor(h) { this.h = h; this.name = h.name; this.writable = true; }
+  async list() {
+    const out = [];
+    for await (const [name, h] of this.h.entries())
+      out.push(h.kind === 'directory' ? {name, kind:'dir', dir:new HDir(h)} : {name, kind:'file', handle:h, get:() => h.getFile()});
+    return out;
+  }
+  async find(name, kind) { for (const e of await this.list()) if (lc(e.name) === lc(name) && e.kind === kind) return e; return null; }
+  async dir(name) { const e = await this.find(name, 'dir'); return e && e.dir; }
+  async file(name) { const e = await this.find(name, 'file'); return e && e.get(); }
+  async fileHandle(name) { const e = await this.find(name, 'file'); return e && e.handle; }
+}
+class VDir {
+  constructor(name) { this.name = name; this.dirs = new Map(); this.files = new Map(); this.writable = false; }
+  async list() { return [...[...this.dirs.values()].map(d => ({name:d.name, kind:'dir', dir:d})), ...[...this.files.values()].map(f => ({name:f.name, kind:'file', get:async () => f}))]; }
+  async dir(n) { return this.dirs.get(lc(n)) || null; }
+  async file(n) { return this.files.get(lc(n)) || null; }
+  async fileHandle() { return null; }
+}
+function vtree(files) {
+  const root = new VDir('');
+  for (const f of files) {
+    const parts = (f.webkitRelativePath || f.name).split('/'); let d = root;
+    for (const p of parts.slice(0, -1)) { if (!d.dirs.has(lc(p))) d.dirs.set(lc(p), new VDir(p)); d = d.dirs.get(lc(p)); }
+    d.files.set(lc(f.name), f);
+  }
+  return root.dirs.size === 1 ? [...root.dirs.values()][0] : root;
+}
+async function findBD(d) {
+  if (await d.dir('UserCache')) return d;
+  const bd = await d.dir('Black Desert');
+  if (bd && await bd.dir('UserCache')) return bd;
+  return null;
+}
+
+/* ---------- IndexedDB: folder handle and background image ---------- */
+function idb(mode, fn) {
+  return new Promise((res, rej) => {
+    const r = indexedDB.open('bdo-layout-manager', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('kv');
+    r.onerror = () => rej(r.error);
+    r.onsuccess = () => { const tx = r.result.transaction('kv', mode); const q = fn(tx.objectStore('kv')); tx.oncomplete = () => res(q && q.result); tx.onerror = () => rej(tx.error); };
+  });
+}
+const saveRoot = h => idb('readwrite', s => s.put(h, 'root')).catch(() => {});
+const loadRoot = () => idb('readonly', s => s.get('root')).catch(() => null);
+
+/* ---------- per-browser labels ---------- */
+const getLabels = () => LS.get('bdo-lm-labels', {});
+function setLabel(no, v) { const all = getLabels(); all[no] = Object.assign(all[no] || {}, v); LS.set('bdo-lm-labels', all); }
+
+/* ---------- parsing ---------- */
+function attrs(s) { const a = {}; for (const m of s.matchAll(/(\w+)="([^"]*)"/g)) a[m[1]] = m[2]; return a; }
+const keyOf = a => a.Index + (a.WindowIndex != null ? ':' + a.WindowIndex : '');
+function parseAccount(text) {
+  const eol = text.includes('\r\n') ? '\r\n' : '\n';
+  const lines = text.split(eol);
+  const L = {general:[], p0:[], p1:[], p2:[]}, versions = {};
+  let block = null, order = [];
+  lines.forEach((l, i) => {
+    if (l[0] === '<') {
+      const m = /^<(\w+)(?: Version="(\d+)")?/.exec(l);
+      block = m ? m[1] : null;
+      if (m && m[2] && !(m[1] in versions)) versions[m[1]] = m[2];
+      return;
+    }
+    let m;
+    if (block === 'UIData' && (m = /^\t<UIData (.*?)\/?>$/.exec(l))) L.general.push(entry(i, m[1]));
+    else if (block === 'UISettingPreset' && (m = /^\t<UISettingPreset([012]) (.*?)\/?>$/.exec(l))) L['p' + m[1]].push(entry(i, m[2]));
+    else if (block === 'CharacterOrderList' && (m = /CharacterNo="(\d+)" Order="(\d+)"/.exec(l))) order.push([m[1], +m[2]]);
+  });
+  order.sort((a, b) => a[1] - b[1]);
+  return {eol, lines, L, versions, order:order.map(o => o[0])};
+}
+function entry(li, s) { const a = attrs(s); return {li, a, key:keyOf(a)}; }
+function parseChar(text) {
+  const cd = Array(20).fill(0), qs = Array(20).fill(null), memos = {};
+  for (const m of text.matchAll(/<SkillCoolTimeSlot SlotNo="(\d+)" SkillNo="(\d+)"/g)) if (+m[1] < 20) cd[+m[1]] = +m[2];
+  for (const m of text.matchAll(/<QuickSlot(Skill|Item)Data ([^>]*)>/g)) {
+    const a = attrs(m[2]); if (+a.Key >= 20) continue;
+    qs[+a.Key] = m[1] === 'Skill' ? {t:'s', id:+a.SkillNo} : {t:'i', id:+a.ItemKey};
+  }
+  for (const m of text.matchAll(/<SkillCoolTimeMemo SkillNo="(\d+)" Memo="([^"]*)"/g)) memos[m[1]] = m[2];
+  return {cd, qs, memos};
+}
+function guessClass(ch) {
+  const ids = [...ch.cd, ...ch.qs.filter(q => q && q.t === 's').map(q => q.id)].filter(id => SKILLS[id] && !COMMON.has(id));
+  return new Set(ids).size >= 3 ? 'Ninja' : '';
+}
+
+/* ---------- geometry (format.md, coordinate rule) ---------- */
+function box(a, W = S.W, H = S.H) {
+  if (!a.PendingType || a.PosX == null) return null;
+  const px = +a.PosX, py = +a.PosY;
+  const left = a.PendingType.startsWith('Left') ? px : W - px;
+  const top = a.PendingType.endsWith('Top') ? py : H - py;
+  const sl = SLOT[a.Index]; let w, h, approx = false;
+  if (sl) { w = 50 * S.ui; h = (sl.kind === 'qs' ? 65 : 50) * S.ui; }
+  else if (+a.SizeX > 0 && +a.SizeY > 0) { w = +a.SizeX; h = +a.SizeY; }
+  else {
+    w = 2 * (+a.RelativePosX * W - left); h = 2 * (+a.RelativePosY * (H + 1) - top);
+    if (!(w >= 8 && w <= W && h >= 8 && h <= H)) { w = h = 36; approx = true; }
+  }
+  return {left, top, w, h, approx};
+}
+// float32 value with 10 significant digits, as the game writes RelativePos in the live list
+const f32 = x => { const v = Math.fround(x); return v ? String(Number(v.toPrecision(10))) : '0'; };
+
+/* ---------- built-in layouts: positions, contents, input guide ---------- */
+function slotsOf(b) {
+  const ov = LS.get('bdo-lm-pos-' + b.id, {});
+  const one = kind => ([n, k, dx, dy, steps]) => {
+    const id = kind + ':' + n, o = ov[id];
+    return {id, kind, n:kind === 'cd' ? n : n - 1, k, dx:o ? o[0] : dx, dy:o ? o[1] : dy, steps:steps || []};
+  };
+  return [...b.cd.map(one('cd')), ...b.qs.map(one('qs'))];
+}
+const memoText = (b, k) => (b.ctx[k] || CODE[k][2]).replace(/Shift/g, '^'); // ^ = Shift (user, 2026-12-15)
+// Live-list entries for the 40 slots at screen W x H. Unused slots are hidden (decision 0007).
+// A quick slot's box is 15 px taller than its icon (key label on top), so it sits 15 px higher (ninja-l2.md).
+function builtinEntries(b, W, H) {
+  const used = {}, u = S.ui;
+  for (const s of slotsOf(b)) {
+    const w = 50 * u, h = (s.kind === 'qs' ? 65 : 50) * u;
+    const left = Math.round(W / 2 + s.dx * S.colF * u), top = Math.round(H / 2 + s.dy * S.rowF * u - (s.kind === 'qs' ? 15 * u : 0));
+    const cx = left + w / 2, cy = top + h / 2, hz = cx < W / 2 ? 'Left' : 'Right', vt = cy <= H / 2 ? 'Top' : 'Bottom';
+    used[IDX[s.kind][s.n]] = {Index:String(IDX[s.kind][s.n]), IsShow:'true', PendingType:hz + vt, PosX:String(hz === 'Left' ? left : W - left),
+      PosY:String(vt === 'Top' ? top : H - top), RelativePosX:f32(cx / W), RelativePosY:f32(cy / (H + 1))};
+  }
+  return [...IDX.cd, ...IDX.qs].map(i => used[i] || {Index:String(i), IsShow:'false'});
+}
+
+/* ---------- loading ---------- */
+function readScreenOptions(t) {
+  const g = k => { const m = new RegExp('^' + k + '\\s*=\\s*([\\d.]+)', 'mi').exec(t); return m && +m[1]; };
+  return {w:g('width'), h:g('height'), ui:g('uiScale')};
+}
+async function openDir(d, remember) {
+  msg('#connectMsg', 'Reading the folder…');
+  const bd = await findBD(d);
+  if (!bd) {
+    const hint = lc(d.name) === 'usercache' ? 'You picked UserCache. Pick its parent folder, Black Desert, instead.' : `"${d.name}" has no UserCache folder. Pick Documents\\Black Desert.`;
+    throw new Error(hint);
+  }
+  S.bd = bd; S.writable = bd.writable;
+  S.GW = 1920; S.GH = 1080; S.ui = 1; S.resNote = 'GameOption.txt not found, 1920 × 1080 assumed';
+  const go = await bd.file('GameOption.txt');
+  if (go) {
+    const o = readScreenOptions(await go.text());
+    if (o.w && o.h) { S.GW = o.w; S.GH = o.h; S.resNote = ''; }
+    if (o.ui) S.ui = o.ui;
+  }
+  applyScreen();
+  const uc = await bd.dir('UserCache');
+  S.accounts = [];
+  for (const e of await uc.list()) {
+    if (e.kind !== 'dir' || !/^\d+$/.test(e.name)) continue;
+    const f = await e.dir.file('gamevariable.xml');
+    if (!f) continue;
+    const text = await readText(f);
+    if (!/^<UIData Version="\d+">/m.test(text)) continue;
+    S.accounts.push({id:e.name, dir:e.dir, mtime:f.lastModified, text});
+  }
+  if (!S.accounts.length) throw new Error('No account settings file found in UserCache. Start the game once so it writes one.');
+  S.accounts.sort((a, b) => b.mtime - a.mtime);
+  S.faceDir = await bd.dir('FaceTexture');
+  if (remember && bd instanceof HDir) saveRoot(bd.h); // the Black Desert folder itself, even if Documents was picked
+  await openAccount(S.accounts[0]);
+  msg('#connectMsg', '');
+  $('#connect').hidden = true; $('#app').hidden = false;
+  renderState();
+  renderScreen();
+}
+async function openAccount(acc) {
+  S.acc = acc;
+  acc.P = parseAccount(acc.text);
+  const old = new Map((S.chars || []).map(c => [c.no, c.face]));
+  const chars = new Map();
+  for (const srv of await acc.dir.list()) {
+    if (srv.kind !== 'dir' || !/^\d+$/.test(srv.name)) continue;
+    for (const c of await srv.dir.list()) {
+      if (c.kind !== 'dir' || !/^\d{6,}$/.test(c.name) || chars.has(c.name)) continue;
+      const f = await c.dir.file('gamevariable.xml');
+      if (!f) continue;
+      const ch = Object.assign({no:c.name, dir:c.dir, mtime:f.lastModified}, parseChar(await readText(f)));
+      ch.guess = guessClass(ch);
+      if (old.has(c.name)) ch.face = old.get(c.name);
+      chars.set(c.name, ch);
+    }
+  }
+  const order = acc.P.order.filter(n => chars.has(n));
+  for (const n of chars.keys()) if (!order.includes(n)) order.push(n);
+  S.chars = order.map((n, i) => Object.assign(chars.get(n), {pos:i + 1}));
+  if (!S.chars.find(c => c.no === S.char)) S.char = null;
+  if (!S.char) { const n = ninjas()[0]; S.char = n ? n.no : null; }
+  await loadDesigns();
+  renderAll();
+  loadFaces();
+  listBackups();
+}
+const ninjas = () => S.chars.filter(c => cls(c) === 'Ninja').sort((a, b) => b.mtime - a.mtime);
+async function reloadAccount() {
+  const f = await S.acc.dir.file('gamevariable.xml');
+  S.acc.text = await readText(f); S.acc.mtime = f.lastModified;
+  await openAccount(S.acc);
+}
+async function loadFaces() {
+  if (!S.faceDir) return;
+  for (const ch of S.chars) {
+    if (ch.face !== undefined) continue;
+    ch.face = null;
+    try {
+      const f = await S.faceDir.file(ch.no + '.bmp'); if (!f) continue;
+      const bm = await createImageBitmap(f);
+      const c = document.createElement('canvas'); c.width = 104; c.height = Math.round(104 * bm.height / bm.width);
+      c.getContext('2d').drawImage(bm, 0, 0, c.width, c.height); bm.close();
+      ch.face = c.toDataURL('image/webp', .85);
+      const img = document.querySelector(`[data-face="${ch.no}"]`);
+      if (img) img.innerHTML = `<img alt="" src="${ch.face}">`;
+    } catch {}
+  }
+}
+
+/* ---------- app layouts (designs) ---------- */
+// One JSON file per layout in Black Desert\LayoutDesigns. Entries keep the attributes as the game wrote them.
+function curLayout(id = S.layout) {
+  const d = design(id), b = builtin(id);
+  if (b) return builtinEntries(b, S.GW, S.GH).map(a => ({a, key:keyOf(a)}));
+  return d ? d.entries.map(a => ({a, key:keyOf(a)})) : S.acc.P.L[id] || [];
+}
+// What the screen shows: built-in layouts are drawn at the preview screen size, over the game's general layout.
+function viewLayout() {
+  const b = builtin(S.layout);
+  if (!b) return curLayout();
+  return [...S.acc.P.L.general.filter(e => !SLOT[e.a.Index]), ...builtinEntries(b, S.W, S.H).map(a => ({a, key:keyOf(a)}))];
+}
+async function loadDesigns() {
+  S.designs = [];
+  if (S.writable) {
+    try {
+      const dir = await S.bd.h.getDirectoryHandle(DESIGN_DIR);
+      for await (const [n, h] of dir.entries()) {
+        if (h.kind !== 'file' || !n.endsWith('.json')) continue;
+        try {
+          const d = JSON.parse(await (await h.getFile()).text());
+          if (d && d.format === 'bdo-layout-design' && Array.isArray(d.entries)) S.designs.push(Object.assign(d, {file:n}));
+        } catch {}
+      }
+    } catch {}
+  }
+  S.designs.sort((a, b) => String(a.savedAt).localeCompare(String(b.savedAt)));
+  if (S.layout.startsWith('d:') && !design(S.layout)) S.layout = 'general';
+}
+async function saveDesign() {
+  const name = $('#dName').value.trim();
+  if (!name) { $('#dName').focus(); throw new Error('Give the layout a name first.'); }
+  await ensureWrite();
+  const src = S.layout;
+  const d = {format:'bdo-layout-design', version:1, name, cls:$('#dClass').value, spec:$('#dSpec').value,
+    savedAt:new Date().toISOString(), from:`${lname(src)}, account ${S.acc.id}`, kind:src === 'general' ? 'general' : 'preset',
+    screen:{width:S.GW, height:S.GH, uiScale:S.ui}, entries:curLayout(src).map(e => Object.assign({}, e.a))};
+  const dir = await S.bd.h.getDirectoryHandle(DESIGN_DIR, {create:true});
+  const file = `${stamp()} ${name.replace(/[^A-Za-z0-9 _-]+/g, '').trim().slice(0, 40) || 'layout'}.json`;
+  const fh = await dir.getFileHandle(file, {create:true});
+  const w = await fh.createWritable(); await w.write(JSON.stringify(d, null, 1)); await w.close();
+  await loadDesigns();
+  S.layout = 'd:' + file; $('#dName').value = '';
+  renderAll();
+  return `Saved "${name}" in the app. To use it, pick which game layout it replaces.`;
+}
+
+/* ---------- rendering ---------- */
+const cls = ch => (getLabels()[ch.no] || {}).cls || ch.guess || '';
+const cname = ch => (getLabels()[ch.no] || {}).name || `Character ${ch.pos}`;
+const curChar = () => (S.chars || []).find(c => c.no === S.char) || null;
+function ago(t) {
+  const d = (Date.now() - t) / 864e5;
+  return d < 1 / 24 ? 'played just now' : d < 1 ? `played ${Math.round(d * 24)} h ago` : d < 60 ? `played ${Math.round(d)} d ago` : `played ${new Date(t).toLocaleDateString()}`;
+}
+function skillCell(c) {
+  if (!c) return {html:'', name:'Empty', empty:true};
+  if (c.t === 'i') return {html:`<span class="txt">item ${c.id}</span>`, name:`Item ${c.id}`};
+  const s = SKILLS[c.id];
+  if (s && s[1] && ICONS[s[1]]) return {html:`<img alt="" src="${ICONS[s[1]]}">`, name:`${s[0]} (${c.id})`};
+  if (s) return {html:`<span class="txt">${esc(s[0])}</span>`, name:`${s[0]} (${c.id})`};
+  return {html:`<span class="txt">${c.id}</span>`, name:`Skill ${c.id}`};
+}
+// What sits in a slot, and the input guide text under it.
+function slotInfo(sl) {
+  const b = builtin(S.layout);
+  if (b) {
+    const s = slotsOf(b).find(x => x.kind === sl.kind && x.n === sl.n);
+    if (!s) return {c:null};
+    return {c:{t:'s', id:CODE[s.k][0]}, s, memo:sl.kind === 'cd' && CODE[s.k][4] ? memoText(b, s.k) : ''};
+  }
+  const ch = curChar();
+  if (!ch) return {c:null};
+  if (sl.kind === 'cd') { const id = ch.cd[sl.n]; return {c:id ? {t:'s', id} : null, memo:id ? ch.memos[BASE[id] || id] || '' : ''}; }
+  return {c:ch.qs[sl.n]};
+}
+function renderState() {
+  const acc = S.accounts.length > 1 ? `<select id="acct" aria-label="Account">${S.accounts.map(a => `<option value="${esc(a.id)}"${a === S.acc ? ' selected' : ''}>Account ${esc(a.id)}</option>`).join('')}</select>` : '';
+  $('#state').innerHTML = `<span>${esc(S.bd.name)} folder${S.writable ? '' : ' · read-only'}</span>${acc}<button type="button" id="reload">Reload files</button><button type="button" id="change">Change folder</button>`;
+}
+const tabIds = () => [...LAYOUTS.map(l => l.id), ...S.designs.map(d => 'd:' + d.file), ...BUILTIN.map(b => b.id)];
+function renderTabs() {
+  const tab = (id, name) => `<button type="button" role="tab" aria-selected="${id === S.layout}" tabindex="${id === S.layout ? 0 : -1}" data-lay="${esc(id)}">${esc(name)}</button>`;
+  $('#tabs').innerHTML = '<span class="tg">In the game</span>' + LAYOUTS.map(l => tab(l.id, l.name)).join('')
+    + '<span class="tg">Saved in the app</span>'
+    + (S.designs.length ? S.designs.map(d => tab('d:' + d.file, d.name)).join('') : `<span class="tg" style="margin:0">${S.writable ? 'none yet' : 'needs folder access'}</span>`)
+    + '<span class="tg">Ninja layouts</span>' + BUILTIN.map(b => tab(b.id, b.name)).join('');
+}
+function applyScreen() {
+  if (S.scr === 'game' || !S.scr) { S.W = S.GW; S.H = S.GH; }
+  else [S.W, S.H] = S.scr.split('x').map(Number);
+  const list = [[S.GW, S.GH], ...SCREENS.filter(([w, h]) => !(w === S.GW && h === S.GH))];
+  $('#scr').innerHTML = list.map(([w, h], i) => `<option value="${i ? w + 'x' + h : 'game'}"${(i ? w + 'x' + h : 'game') === (S.scr || 'game') ? ' selected' : ''}>${w} × ${h}${i ? '' : ' (game)'}</option>`).join('');
+}
+function renderScreen() {
+  if (!S.acc) return;
+  const b = builtin(S.layout);
+  const lay = viewLayout();
+  const items = lay.map(e => ({e, b:box(e.a), sl:SLOT[e.a.Index]})).filter(x => x.b);
+  const shown = items.filter(x => x.e.a.IsShow === 'true');
+  const vis = (S.hidden ? items : shown).filter(x => !S.slotsOnly || x.sl);
+  let crop = {x:0, y:0, w:S.W, h:S.H};
+  const slots = vis.filter(x => x.sl);
+  if (S.zoom && slots.length) {
+    const m = 70, x0 = Math.min(...slots.map(x => x.b.left)) - m, y0 = Math.min(...slots.map(x => x.b.top)) - m;
+    const x1 = Math.max(...slots.map(x => x.b.left + x.b.w)) + m, y1 = Math.max(...slots.map(x => x.b.top + x.b.h)) + m;
+    crop = {x:x0, y:y0, w:x1 - x0, h:y1 - y0};
+  }
+  const cw = $('#screen').clientWidth || 800;
+  let s = cw / crop.w;
+  const maxH = Math.max(320, window.innerHeight * .62);
+  if (crop.h * s > maxH) s = maxH / crop.h;
+  const ox = (cw - crop.w * s) / 2;
+  Object.assign(S, {vs:s, vox:ox, vcrop:crop});
+  $('#screen').style.height = Math.round(crop.h * s) + 'px';
+  $('#screen').classList.toggle('hasbg', !!S.bgUrl);
+  let bg = '';
+  if (S.bgUrl) {
+    const [NW, NH] = bgNative();
+    bg = `<img class="bg" alt="" src="${S.bgUrl}" style="left:${ox + (S.W / 2 - NW / 2 - crop.x) * s}px;top:${(S.H / 2 - NH / 2 - crop.y) * s}px;width:${NW * s}px;height:${NH * s}px">`;
+  }
+  const fs = Math.max(8, Math.min(13, 11 * s * S.ui)), memos = [];
+  const html = vis.map(({e, b:bx, sl}) => {
+    const a = e.a, off = a.IsShow !== 'true';
+    const L = ox + (bx.left - crop.x) * s, T = (bx.top - crop.y) * s;
+    const qk = sl && sl.kind === 'qs' ? 15 * S.ui * s : 0; // quick slot: icon box only, key label drawn below it
+    const st = `left:${L}px;top:${T + qk}px;width:${bx.w * s}px;height:${bx.h * s - qk}px`;
+    let k = 'ui', inner = '', tip = `Index ${a.Index}`, data = '';
+    if (sl) {
+      k = sl.kind; const lab = (sl.kind === 'cd' ? 'CD' : 'QS') + (sl.n + 1);
+      const info = slotInfo(sl), c = skillCell(info.c);
+      tip = `${lab} · ${b || curChar() ? c.name : 'no character selected'}`;
+      if (info.s) { data = ` data-slot="${info.s.id}"`; tip += ` · ${CODE[info.s.k][2]}, cooldown ${CODE[info.s.k][3]} s · drag to move`; }
+      const over = info.s ? '<span class="sweep"></span><span class="cdn"></span>' : '';
+      inner = sl.kind === 'qs'
+        ? `<span class="ico" style="font-size:${fs}px">${c.html}${over}</span><span class="key" style="height:${qk}px;font-size:${fs}px">${lab}</span>`
+        : `${c.html}${over}<span class="lab" style="font-size:${fs * .85}px">${lab}</span>`;
+      if (S.memos && info.memo && !off) memos.push(`<div class="memo" style="left:${L + bx.w * s / 2}px;top:${T + bx.h * s + 1}px;font-size:${fs}px">${esc(info.memo)}</div>`);
+    } else if (a.Index === '32') { k = 'chat'; inner = bx.w * s > 40 ? 'Chat' : ''; tip = `Chat window ${(+a.WindowIndex || 0) + 1}`; }
+    else if (bx.w * s > 22 && bx.h * s > 12) inner = a.Index;
+    if (bx.approx) tip += ' · size unknown';
+    if (off) tip += ' · hidden';
+    return `<div class="el ${k}${off ? ' off' : ''}"${data} style="${st}" title="${esc(tip)}">${inner}</div>`;
+  }).join('');
+  $('#inner').innerHTML = bg + html + memos.join('');
+  bgNote();
+  const cd = shown.filter(x => x.sl && x.sl.kind === 'cd').length, qs = shown.filter(x => x.sl && x.sl.kind === 'qs').length;
+  const dz = design(S.layout);
+  $('#caption').textContent = `${b ? b.name : dz ? 'App layout "' + dz.name + '"' : lname(S.layout) + ' layout'} · screen ${S.W} × ${S.H}`
+    + `${S.W !== S.GW || S.H !== S.GH ? ' (preview; the game is set to ' + S.GW + ' × ' + S.GH + ')' : ''}, interface scale ${Math.round(S.ui * 100)}%${S.resNote ? ' (' + S.resNote + ')' : ''}`
+    + ` · ${cd} cooldown slots and ${qs} quick slots visible${b ? ' · other elements from the game\'s General layout' : ''}${S.zoom && slots.length ? ' · zoomed to the slots' : ''}`;
+  renderSeq(); paintPlay();
+}
+function renderSlots() {
+  const b = builtin(S.layout), ch = curChar(), lay = viewLayout();
+  const shownIdx = new Set(lay.filter(e => e.a.IsShow === 'true').map(e => +e.a.Index));
+  $('#slotsTitle').textContent = b ? `Slots of ${b.name}` : ch ? `Slots of ${cname(ch)}` : 'Slots';
+  $('#slotsNote').textContent = b ? 'Which skill goes in each slot when you put this layout in the game. The text after the skill is its input guide.'
+    : ch ? 'Slot contents belong to the character. Positions come from the layout selected above.' : 'Pick a character to see which skills sit in each slot.';
+  const row = (kind, n) => {
+    const info = b || ch ? slotInfo({kind, n}) : {c:null};
+    const c = b || ch ? skillCell(info.c) : {html:'', name:'—', empty:true};
+    const hid = shownIdx.has(IDX[kind][n]) ? '' : '<span class="hid">hidden in this layout</span>';
+    const memo = info.memo ? ` · <b style="width:auto;font-size:14px">${esc(info.memo)}</b>` : '';
+    return `<div class="slot${c.empty ? ' empty' : ''}"><b>${kind === 'cd' ? 'CD' : 'QS'}${n + 1}</b><span class="pic">${c.html}</span><span class="nm">${esc(c.name)}${memo}${hid}</span></div>`;
+  };
+  $('#cdList').innerHTML = Array.from({length:20}, (_, n) => row('cd', n)).join('');
+  $('#qsList').innerHTML = Array.from({length:20}, (_, n) => row('qs', n)).join('');
+}
+function renderRoster() {
+  const present = [...new Set(S.chars.map(cls).filter(Boolean))].sort();
+  const anyUnset = S.chars.some(c => !cls(c));
+  if (S.cls !== 'all' && S.cls !== '' && !present.includes(S.cls)) S.cls = 'all';
+  const chip = (v, t) => `<button type="button" data-cls="${esc(v)}" aria-pressed="${S.cls === v}">${esc(t)}</button>`;
+  $('#chips').innerHTML = chip('all', `All (${S.chars.length})`) + present.map(c => chip(c, `${c} (${S.chars.filter(x => cls(x) === c).length})`)).join('') + (anyUnset ? chip('', 'Class not set') : '');
+  const list = S.chars.filter(c => S.cls === 'all' || cls(c) === S.cls);
+  $('#chars').innerHTML = list.map(c => {
+    const n = c.cd.filter(Boolean).length + c.qs.filter(Boolean).length;
+    return `<button type="button" class="char" data-char="${c.no}" aria-pressed="${c.no === S.char}">
+      <span class="face" data-face="${c.no}">${c.face ? `<img alt="" src="${c.face}">` : ''}</span>
+      <span><span class="who">${esc(cname(c))}</span><br><span class="meta">${esc(cls(c) || 'Class not set')}${c.guess && !(getLabels()[c.no] || {}).cls ? ' (detected)' : ''} · ${ago(c.mtime)} · ${n} slots used</span></span>
+      <span class="meta">#${c.pos}</span></button>`;
+  }).join('') || '<p class="mute small">No character of this class.</p>';
+  const ch = curChar();
+  $('#editBox').hidden = !ch;
+  if (ch) {
+    $('#editName').value = (getLabels()[ch.no] || {}).name || '';
+    $('#editName').placeholder = `Character ${ch.pos}`;
+    $('#editClass').innerHTML = `<option value="">${ch.guess ? 'Detected: ' + ch.guess : 'Not set'}</option>` + CLASSES.map(c => `<option${(getLabels()[ch.no] || {}).cls === c ? ' selected' : ''}>${c}</option>`).join('');
+  }
+}
+function renderActions() {
+  const d = design(S.layout), b = builtin(S.layout);
+  $('#saveBox').hidden = !!(d || b); $('#writeBox').hidden = !(d || b); $('#confirm').hidden = true;
+  $('#charOpts').hidden = !b; $('#doDelete').hidden = !d;
+  $('#playBar').hidden = !b; $('#playLegend').hidden = !b;
+  if (!b && S.playing) togglePlay();
+  if (!$('#dClass').options.length) $('#dClass').innerHTML = '<option value="">Any class</option>' + CLASSES.map(c => `<option>${c}</option>`).join('');
+  const ch = curChar();
+  if (!d && !b && ch && cls(ch) && !$('#dName').value) $('#dClass').value = cls(ch);
+  $('#doSave').disabled = !S.writable;
+  if (d || b) {
+    $('#writeTitle').textContent = `Put "${(d || b).name}" in the game`;
+    $('#writeMeta').textContent = d
+      ? [d.cls || 'Any class', d.spec, `saved ${new Date(d.savedAt).toLocaleString()}`, `from ${d.from}`, `${d.screen.width} × ${d.screen.height}`].join(' · ')
+      : `Succession Ninja. Positions go into the game layout you pick, at the game's ${S.GW} × ${S.GH}; rows ${S.rowF > 1 ? '+' + Math.round((S.rowF - 1) * 100) + '%' : 'touching'}, columns ${S.colF > 1 ? '+' + Math.round((S.colF - 1) * 100) + '%' : 'touching'}. Skills and input guide go into the character's file.`;
+    const keep = $('#dst').value || 'general';
+    $('#dst').innerHTML = LAYOUTS.map(l => `<option value="${l.id}"${l.id === keep ? ' selected' : ''}>${l.name}</option>`).join('');
+  }
+  if (b) {
+    const keepC = $('#wChar').value || (cls(ch || {}) === 'Ninja' ? ch.no : (ninjas()[0] || {}).no);
+    const list = [...ninjas(), ...S.chars.filter(c => cls(c) !== 'Ninja')];
+    $('#wChar').innerHTML = list.map(c => `<option value="${c.no}"${c.no === keepC ? ' selected' : ''}>${esc(cname(c))} · ${esc(cls(c) || 'class not set')}</option>`).join('');
+  }
+  updateReplaceBtn();
+}
+function updateReplaceBtn() {
+  $('#doReplace').disabled = !(S.writable && $('#closed').checked);
+  if (!S.writable) msg('#replaceMsg', 'Loaded read-only. Open the folder with Choose folder, in Chrome or Edge, to save layouts and change the game.', 'err');
+}
+function renderAll() { renderTabs(); renderScreen(); renderSlots(); renderRoster(); renderActions(); }
+function msg(sel, text, kind) { const el = $(sel); el.textContent = text; el.className = 'msg' + (kind ? ' ' + kind : ''); }
+
+/* ---------- play ---------- */
+function renderSeq() {
+  const b = builtin(S.layout);
+  $('#seq').innerHTML = b ? b.tl.steps.map(([k], i) => `<span title="${esc(CODE[k][1])}">${i + 1} ${k}</span>`).join('') : '';
+}
+function paintPlay() {
+  const b = builtin(S.layout); if (!b) return;
+  const TL = b.tl, L = TL.loop_s, t = S.T, u = t % L;
+  let i = 0; while (i + 1 < TL.steps.length && TL.steps[i + 1][1] <= u) i++;
+  const nextStep = (i + 1) % TL.steps.length + 1, on = S.T > 0;
+  const lastUse = k => { let best = -1; const n = Math.floor(t / L);
+    for (const [kk, st] of TL.steps) if (kk === k) for (const m of (TL.loop ? [n - 1, n] : [n])) { const v = st + m * L; if (v <= t && v >= 0 && v > best) best = v; }
+    return best; };
+  const byId = Object.fromEntries(slotsOf(b).map(s => [s.id, s]));
+  for (const el of document.querySelectorAll('#inner [data-slot]')) {
+    const s = byId[el.dataset.slot]; if (!s) continue;
+    const cd = CODE[s.k][3], last = lastUse(s.k), rem = !on || last < 0 ? 0 : Math.max(0, cd - (t - last));
+    const sw = el.querySelector('.sweep'), n = el.querySelector('.cdn');
+    if (sw) sw.style.setProperty('--p', (rem / cd * 100) + '%');
+    if (n) { n.textContent = rem > 0 ? rem.toFixed(1) : ''; n.style.fontSize = Math.max(9, 15 * S.vs) + 'px'; }
+    el.classList.toggle('now', on && s.steps.includes(i + 1));
+    el.classList.toggle('next', on && s.steps.includes(nextStep));
+  }
+  $('#clock').textContent = u.toFixed(2) + ' s';
+  document.querySelectorAll('#seq span').forEach((e, j) => e.classList.toggle('now', on && j === i));
+}
+function frame(now) {
+  if (!S.playing) { S.last = null; return; }
+  if (S.last != null) S.T += (now - S.last) / 1000 * S.speed;
+  S.last = now; paintPlay(); requestAnimationFrame(frame);
+}
+function togglePlay() {
+  S.playing = !S.playing;
+  const b = builtin(S.layout);
+  $('#play').classList.toggle('on', S.playing);
+  $('#play').textContent = S.playing ? 'Pause' : `Play ${b ? b.combo : ''}`;
+  if (S.playing) requestAnimationFrame(frame);
+}
+
+/* ---------- drag slots of the built-in layouts ---------- */
+$('#inner').addEventListener('pointerdown', ev => {
+  const el = ev.target.closest('[data-slot]'), b = builtin(S.layout);
+  if (!el || !b || S.playing) return;
+  ev.preventDefault(); el.setPointerCapture(ev.pointerId); el.classList.add('drag');
+  const x0 = ev.clientX, y0 = ev.clientY, l0 = parseFloat(el.style.left), t0 = parseFloat(el.style.top);
+  const mv = m => { el.style.left = l0 + m.clientX - x0 + 'px'; el.style.top = t0 + m.clientY - y0 + 'px'; };
+  const up = m => {
+    el.removeEventListener('pointermove', mv); el.removeEventListener('pointerup', up); el.classList.remove('drag');
+    const s = slotsOf(b).find(x => x.id === el.dataset.slot), k = S.vs * S.ui;
+    const snap = v => Math.round(v / 5) * 5;
+    const dx = snap(s.dx + (m.clientX - x0) / (k * S.colF)), dy = snap(s.dy + (m.clientY - y0) / (k * S.rowF));
+    const ov = LS.get('bdo-lm-pos-' + b.id, {}); ov[s.id] = [dx, dy]; LS.set('bdo-lm-pos-' + b.id, ov);
+    renderScreen(); renderActions();
+  };
+  el.addEventListener('pointermove', mv); el.addEventListener('pointerup', up);
+});
+
+/* ---------- writing ---------- */
+const fmt = (x, p) => { if (!x) return '0'; let s = String(Number(x.toPrecision(p))); if (s.includes('e')) s = x.toFixed(p + 4).replace(/0+$/, '').replace(/\.$/, ''); return s; };
+function copyLayout(SP, sid, DP, did) {
+  const src = new Map(SP.L[sid].map(e => [e.key, e]));
+  const lines = DP.lines.slice(), live = did === 'general', W = S.GW, H = S.GH;
+  const st = {changed:0, same:0, missing:0, noPos:0};
+  for (const d of DP.L[did]) {
+    const s = src.get(d.key);
+    if (!s) { st.missing++; continue; }
+    const v = {IsShow:s.a.IsShow};
+    const open = s.a.IsUsing != null ? s.a.IsUsing : s.a.IsOpen;
+    if (open != null) { v.IsUsing = open; v.IsOpen = open; }
+    if (s.a.PendingType && s.a.PosX != null && d.a.PendingType && d.a.PosX != null && (sid === 'general') === live) {
+      // same kind of layout (live to live, preset to preset): copy the values as written
+      for (const k of ['PendingType', 'PosX', 'PosY', 'RelativePosX', 'RelativePosY', 'SizeX', 'SizeY']) if (s.a[k] != null) v[k] = s.a[k];
+    } else if (s.a.PendingType && s.a.PosX != null && d.a.PendingType && d.a.PosX != null) {
+      const sx = +s.a.PosX, sy = +s.a.PosY;
+      const left = s.a.PendingType.startsWith('Left') ? sx : W - sx, top = s.a.PendingType.endsWith('Top') ? sy : H - sy;
+      const rx = +s.a.RelativePosX, ry = +s.a.RelativePosY;
+      // Live entries: anchor = screen quadrant of the element centre (format.md). Presets: always LeftTop.
+      const pt = !live ? 'LeftTop' : (rx || ry) ? (rx < .5 ? 'Left' : 'Right') + (ry < .5 ? 'Top' : 'Bottom') : d.a.PendingType;
+      v.PendingType = pt;
+      v.PosX = String(pt.startsWith('Left') ? left : W - left);
+      v.PosY = String(pt.endsWith('Top') ? top : H - top);
+      const p = live ? 10 : 6;
+      v.RelativePosX = fmt(rx, p); v.RelativePosY = fmt(ry, p);
+      if (s.a.SizeX != null && d.a.SizeX != null && +s.a.SizeX >= 0 && +d.a.SizeX >= 0) { v.SizeX = s.a.SizeX; v.SizeY = s.a.SizeY; }
+    } else if (d.a.PendingType && !s.a.PendingType) st.noPos++;
+    let line = lines[d.li]; const before = line;
+    for (const [k, val] of Object.entries(v)) if (k in d.a) line = line.replace(new RegExp('( ' + k + '=")[^"]*"'), '$1' + val + '"');
+    if (line !== before) { lines[d.li] = line; st.changed++; } else st.same++;
+  }
+  return {text:lines.join(DP.eol), st};
+}
+// Character file: slot contents and input guide (as scripts/research/ui_write_slots.py, decision 0007:
+// a quick slot keeps its Position, KeyboardKey and Memo; other memos are kept).
+function editChar(text, b, withSlots, withMemos) {
+  const eol = text.includes('\r\n') ? '\r\n' : '\n', lines = text.split(eol);
+  const one = (re, what) => { const i = lines.findIndex(l => re.test(l)); if (i < 0 || lines.findIndex((l, j) => j > i && re.test(l)) >= 0) throw new Error(`The character file is not in the expected form (${what}). Nothing was written.`); return i; };
+  if (!/^<SkillCoolTimeSlot Version="2">/m.test(text) || !/^<QuickSlotData Version="3">/m.test(text)) throw new Error('The character file has an unknown format version. Nothing was written.');
+  let n = 0;
+  if (withSlots) for (const s of slotsOf(b)) {
+    const id = CODE[s.k][0];
+    if (s.kind === 'cd') {
+      const i = one(new RegExp(`^\\t<SkillCoolTimeSlot SlotNo="${s.n}" SkillNo="\\d+"/>$`), `cooldown slot ${s.n + 1}`);
+      const nl = `\t<SkillCoolTimeSlot SlotNo="${s.n}" SkillNo="${id}"/>`;
+      if (lines[i] !== nl) { lines[i] = nl; n++; }
+    } else {
+      const i = one(new RegExp(`^\\t<Quick\\w+ Key="${s.n}" .*/>$`), `quick slot ${s.n + 1}`), a = attrs(lines[i]);
+      const nl = `\t<QuickSlotSkillData Key="${s.n}" SkillNo="${id}" SkillLevel="1" Position="${a.Position || '0.000000 0.000000'}" KeyboardKey="${a.KeyboardKey || 0}"${a.Memo != null ? ` Memo="${a.Memo}"` : ''}/>`;
+      if (lines[i] !== nl) { lines[i] = nl; n++; }
+    }
+  }
+  if (withMemos) {
+    const start = lines.findIndex(l => /^<SkillCoolTimeMemo Version="1"\/?>$/.test(l));
+    if (start < 0) throw new Error('The character file has no input guide block. Nothing was written.');
+    let end = start; const memos = {};
+    if (!lines[start].endsWith('/>')) {
+      end = lines.indexOf('</SkillCoolTimeMemo>', start);
+      if (end < 0) throw new Error('The input guide block is not closed. Nothing was written.');
+      for (const l of lines.slice(start + 1, end)) { const m = /SkillNo="(\d+)" Memo="([^"]*)"/.exec(l); if (m) memos[m[1]] = m[2]; }
+    }
+    for (const s of slotsOf(b)) if (s.kind === 'cd' && CODE[s.k][4]) memos[CODE[s.k][4]] = memoText(b, s.k);
+    if (Object.values(memos).some(t => /[^\x20-\x7e]/.test(t))) throw new Error('An input guide text is not plain ASCII. Nothing was written.');
+    const block = [`<SkillCoolTimeMemo Version="1">`, ...Object.keys(memos).sort((x, y) => x - y).map(k => `\t<SkillCoolTimeMemo SkillNo="${k}" Memo="${memos[k]}"/>`), '</SkillCoolTimeMemo>'];
+    const old = lines.slice(start, end + 1).join(eol);
+    lines.splice(start, end - start + 1, ...block);
+    if (block.join(eol) !== old) n++;
+  }
+  return {text:lines.join(eol), n};
+}
+async function ensureWrite() {
+  const h = S.bd.h;
+  if (!h || !h.queryPermission) throw new Error('This folder was loaded read-only.');
+  if (await h.queryPermission({mode:'readwrite'}) === 'granted') return;
+  if (await h.requestPermission({mode:'readwrite'}) !== 'granted') throw new Error('The browser did not allow editing files in this folder.');
+}
+function stamp() {
+  const d = new Date(), p = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}-${p(d.getMinutes())}-${p(d.getSeconds())}`;
+}
+const BK_RE = /^(\d{4}-\d\d-\d\d) (\d\d)-(\d\d)-(\d\d) (General|Preset [123]) \(account (\d+)\)\.xml$/;
+const BKC_RE = /^(\d{4}-\d\d-\d\d) (\d\d)-(\d\d)-(\d\d) Character (\d+) \(char (\d+)\)\.xml$/;
+async function writeBackup(text, name, re) {
+  const dir = await S.bd.h.getDirectoryHandle(BACKUP_DIR, {create:true});
+  const fh = await dir.getFileHandle(name, {create:true});
+  const w = await fh.createWritable(); await w.write(toBytes(text)); await w.close();
+  if ((await fh.getFile()).size !== text.length) throw new Error('The backup file did not save completely. Nothing was changed.');
+  const names = [];
+  for await (const [n, h] of dir.entries()) if (h.kind === 'file' && re.test(n)) names.push(n);
+  names.sort();
+  for (const n of names.slice(0, Math.max(0, names.length - KEEP))) await dir.removeEntry(n);
+  return name;
+}
+async function writeVerified(fh, text) {
+  const w = await fh.createWritable(); await w.write(toBytes(text)); await w.close();
+  if (await readText(await fh.getFile()) !== text) throw new Error('A file did not read back as written. Restore it from its backup.');
+}
+// Account file: replace one game layout. Returns a message.
+async function replace(srcParsed, sid, did, what) {
+  await ensureWrite();
+  const fh = await S.acc.dir.fileHandle('gamevariable.xml');
+  const f = await fh.getFile();
+  if (f.lastModified !== S.acc.mtime) {
+    await reloadAccount();
+    throw new Error('The settings file changed after it was loaded, so nothing was written. Is the game running? The page reloaded the file: check the layouts and try again.');
+  }
+  const cur = await readText(f), DP = parseAccount(cur);
+  for (const [b, v] of Object.entries(VERSIONS)) if (DP.versions[b] !== v) throw new Error(`Unknown file format (${b} version ${DP.versions[b]}, expected ${v}). Nothing was written.`);
+  const {text, st} = copyLayout(srcParsed || DP, sid, DP, did);
+  if (!st.changed) return `${lname(did)} already matches ${what}.`;
+  if (text.split(DP.eol).length !== DP.lines.length) throw new Error('Internal check failed (line count changed). Nothing was written.');
+  const bk = await writeBackup(cur, `${stamp()} ${lname(did)} (account ${S.acc.id}).xml`, BK_RE);
+  await writeVerified(fh, text);
+  return `${lname(did)} now matches ${what}: ${st.changed} elements changed${st.missing ? `, ${st.missing} other elements left as they were` : ''}. Backup "${bk}".`;
+}
+async function charHandle(ch, check) {
+  const fh = await ch.dir.fileHandle('gamevariable.xml');
+  const f = await fh.getFile();
+  if (check && f.lastModified !== ch.mtime) throw new Error(`The file of ${cname(ch)} changed after it was loaded, so nothing was written. Is the game running? Click Reload files and try again.`);
+  return {fh, f};
+}
+async function writeBuiltin(b, did, chNo, withSlots, withMemos) {
+  await ensureWrite();
+  const ch = S.chars.find(c => c.no === chNo);
+  const doChar = ch && (withSlots || withMemos);
+  let charText = null, charNew = null;
+  if (doChar) { // check and prepare the character file before anything is written
+    const {f} = await charHandle(ch, true);
+    charText = await readText(f);
+    charNew = editChar(charText, b, withSlots, withMemos);
+  }
+  const out = [await replace({L:{general:curLayout(b.id)}}, 'general', did, `"${b.name}"`)];
+  if (doChar) {
+    const ch2 = S.chars.find(c => c.no === chNo) || ch;
+    const {fh, f} = await charHandle(ch2, false);
+    if (f.lastModified !== ch.mtime) throw new Error(`The layout was written, but the file of ${cname(ch)} changed meanwhile, so its skills were not. Click Reload files and try again.`);
+    if (!charNew.n) out.push(`${cname(ch)} already has these skills${withMemos ? ' and input guide' : ''}.`);
+    else {
+      const bk = await writeBackup(charText, `${stamp()} Character ${ch.pos} (char ${ch.no}).xml`, BKC_RE);
+      await writeVerified(fh, charNew.text);
+      out.push(`${cname(ch)}: ${withSlots ? 'skills put in their slots' : ''}${withSlots && withMemos ? ' and ' : ''}${withMemos ? 'input guide written' : ''}. Backup "${bk}".`);
+    }
+  }
+  await reloadAccount();
+  return 'Done. ' + out.join(' ') + ' Start the game to see it.';
+}
+async function listBackups() {
+  const box = $('#backups');
+  if (!S.writable) { box.innerHTML = '<p class="mute small">Backups need folder access (Choose folder, in Chrome or Edge).</p>'; return; }
+  let names = [];
+  try {
+    const dir = await S.bd.h.getDirectoryHandle(BACKUP_DIR);
+    for await (const [n, h] of dir.entries()) {
+      if (h.kind !== 'file') continue;
+      let m = BK_RE.exec(n);
+      if (m) { names.push({n, when:`${m[1]} ${m[2]}:${m[3]}:${m[4]}`, what:m[5], ok:m[6] === S.acc.id, extra:m[6] !== S.acc.id ? ` · account ${m[6]}` : ''}); continue; }
+      m = BKC_RE.exec(n);
+      if (m) { const ch = S.chars.find(c => c.no === m[6]); names.push({n, when:`${m[1]} ${m[2]}:${m[3]}:${m[4]}`, what:ch ? cname(ch) : `Character ${m[5]}`, ok:!!ch, extra:' · skills'}); }
+    }
+  } catch {}
+  names.sort((a, b) => b.n.localeCompare(a.n));
+  box.innerHTML = names.length ? names.map(x => `<div class="bk"><span>${esc(x.what)} · ${esc(x.when)}${esc(x.extra)}</span><button type="button" data-restore="${esc(x.n)}"${x.ok ? '' : ' disabled'}>Restore</button></div>`).join('')
+    : '<p class="mute small">No backups yet. One is saved each time the page changes a game file.</p>';
+}
+
+/* ---------- confirm flow ---------- */
+let pending = null;
+function ask(text, yes, run) {
+  pending = run; $('#confirmText').textContent = text; $('#confirmYes').textContent = yes; $('#confirm').hidden = false; $('#confirmYes').focus();
+}
+async function runPending() {
+  const run = pending; pending = null; $('#confirm').hidden = true;
+  if (!run) return;
+  msg('#replaceMsg', 'Writing…');
+  try { msg('#replaceMsg', await run(), 'ok'); listBackups(); }
+  catch (e) { msg('#replaceMsg', e.message || String(e), 'err'); }
+}
+
+/* ---------- background screenshot ---------- */
+// The image is taken as the whole screen at its own size ("Taken at"), drawn at 1:1 game pixels and
+// centred: a smaller preview screen crops it, a bigger one shows black around it. Never stretched.
+function bgNative() {
+  const at = $('#bgAt').value;
+  if (at && at !== 'auto') return at.split('x').map(Number);
+  const [w, h] = S.bgSize, exact = SCREENS.find(([a, b]) => a === w && b === h);
+  if (exact) return exact;
+  return SCREENS.reduce((best, x) => Math.abs(x[0] / x[1] - w / h) < Math.abs(best[0] / best[1] - w / h) ? x : best);
+}
+function bgNote() {
+  const n = $('#bgNote');
+  if (!S.bgSize) return n.textContent = 'No background. Paste an image (Ctrl+V) or drop one on the screen.';
+  const [NW, NH] = bgNative();
+  $('#bgAt').innerHTML = `<option value="auto">Auto: ${NW} × ${NH}</option>` + SCREENS.map(([w, h]) => `<option value="${w}x${h}"${$('#bgAt').dataset.v === w + 'x' + h ? ' selected' : ''}>${w} × ${h}</option>`).join('');
+  if ($('#bgAt').dataset.v) $('#bgAt').value = $('#bgAt').dataset.v;
+  n.textContent = `${S.bgDefault ? 'Ninja screenshot' : 'Your screenshot'} (${S.bgSize[0]} × ${S.bgSize[1]} image). Paste (Ctrl+V) or drop another image on the screen.`;
+}
+async function setBg(src, keep) { // src: Blob, 'default' or null
+  if (S.bgUrl && S.bgUrl.startsWith('blob:')) URL.revokeObjectURL(S.bgUrl);
+  S.bgUrl = null; S.bgSize = null; S.bgDefault = src === 'default';
+  if (src) {
+    const url = src === 'default' ? DEFAULT_BG : URL.createObjectURL(src), im = new Image(); im.src = url;
+    try { await im.decode(); S.bgUrl = url; S.bgSize = [im.naturalWidth, im.naturalHeight]; }
+    catch { msg('#replaceMsg', 'That file could not be read as an image.', 'err'); src = null; }
+  }
+  if (keep) idb('readwrite', st => st.put(src instanceof Blob ? src : src || 'none', 'bg')).catch(() => {});
+  $('#bgAt').dataset.v = '';
+  if (S.acc) renderScreen(); else bgNote();
+}
+$('#bgInput').addEventListener('change', e => { const f = e.target.files[0]; if (f) setBg(f, true); e.target.value = ''; });
+$('#bgDefault').addEventListener('click', () => setBg('default', true));
+$('#bgClear').addEventListener('click', () => setBg(null, true));
+$('#bgAt').addEventListener('change', e => { e.target.dataset.v = e.target.value === 'auto' ? '' : e.target.value; renderScreen(); });
+addEventListener('paste', e => {
+  if (e.target.closest && e.target.closest('input[type=text]')) return;
+  for (const it of e.clipboardData.items) if (it.type.startsWith('image/')) { setBg(it.getAsFile(), true); e.preventDefault(); return; }
+});
+$('#screen').addEventListener('dragover', e => e.preventDefault());
+$('#screen').addEventListener('drop', e => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f && f.type.startsWith('image/')) setBg(f, true); });
+idb('readonly', st => st.get('bg')).then(v => setBg(v instanceof Blob ? v : v === 'none' ? null : 'default', false)).catch(() => setBg('default', false));
+
+/* ---------- connect ---------- */
+const FRAMED = (() => { try { return window.self !== window.top; } catch { return true; } })();
+async function pick() {
+  if (!window.showDirectoryPicker) {
+    const brave = navigator.brave ? ' Brave turns it off by default: enable brave://flags/#file-system-access-api and restart Brave.' : '';
+    msg('#connectMsg', 'This browser does not offer the File System Access API, so it cannot open folders for editing.' + brave + ' Otherwise use Chrome or Edge, or Load read-only.', 'err'); return;
+  }
+  let h;
+  try { h = await window.showDirectoryPicker({id:'bdo-settings', mode:'readwrite', startIn:'documents'}); }
+  catch (e) {
+    if (e.name === 'AbortError') return msg('#connectMsg', '');
+    return msg('#connectMsg', FRAMED || e.name === 'SecurityError'
+      ? 'The browser blocked the folder picker because this page runs inside another page (the claude.ai frame). Open the page on its own to edit files, or use Load read-only here.'
+      : e.message, 'err');
+  }
+  try { await openDir(new HDir(h), true); }
+  catch (e) { msg('#connectMsg', e.message, 'err'); }
+}
+async function reconnect(h) {
+  try {
+    if (await h.requestPermission({mode:'readwrite'}) !== 'granted') return msg('#connectMsg', 'The browser did not allow access. Choose the folder again.', 'err');
+    await openDir(new HDir(h), true);
+  } catch (e) { msg('#connectMsg', e.message, 'err'); }
+}
+async function start() {
+  if (FRAMED) msg('#connectMsg', 'This page is shown inside claude.ai, where browsers block the folder picker. Load read-only works here; to write to the game, open the page on its own.');
+  const h = await loadRoot();
+  if (!h || !h.queryPermission) return;
+  try {
+    const p = await h.queryPermission({mode:'readwrite'});
+    if (p === 'granted') return await openDir(new HDir(h), true);
+    const b = $('#reconnect'); b.hidden = false; b.textContent = `Reconnect to ${h.name}`; b.onclick = () => reconnect(h);
+    $('#pick').classList.remove('primary'); b.classList.add('primary');
+  } catch (e) { msg('#connectMsg', e.message, 'err'); }
+}
+
+/* ---------- events ---------- */
+$('#pick').addEventListener('click', pick);
+$('#copyPath').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('#pathText').textContent); $('#copyPath').textContent = 'Copied'; }
+  catch { $('#copyPath').textContent = 'Select and copy it'; }
+  setTimeout(() => $('#copyPath').textContent = 'Copy path', 2000);
+});
+$('#dirInput').addEventListener('change', async e => {
+  const files = [...e.target.files]; if (!files.length) return;
+  try { await openDir(vtree(files)); } catch (err) { msg('#connectMsg', err.message, 'err'); }
+});
+const drop = $('#drop');
+['dragenter', 'dragover'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave', 'drop'].forEach(t => drop.addEventListener(t, () => drop.classList.remove('over')));
+drop.addEventListener('drop', async e => {
+  e.preventDefault();
+  const it = [...e.dataTransfer.items].find(i => i.kind === 'file');
+  if (!it || !it.getAsFileSystemHandle) return msg('#connectMsg', 'This browser cannot open a dropped folder. Use Choose folder or Load read-only.', 'err');
+  try {
+    const h = await it.getAsFileSystemHandle();
+    if (!h || h.kind !== 'directory') return msg('#connectMsg', 'Drop the folder itself, not a file.', 'err');
+    await openDir(new HDir(h), true);
+  } catch (err) { msg('#connectMsg', err.message, 'err'); }
+});
+$('#state').addEventListener('click', async e => {
+  if (e.target.id === 'change') { $('#app').hidden = true; $('#connect').hidden = false; msg('#connectMsg', ''); }
+  if (e.target.id === 'reload') { try { await reloadAccount(); msg('#replaceMsg', 'Files reloaded.', 'ok'); } catch (err) { msg('#replaceMsg', err.message, 'err'); } }
+});
+$('#state').addEventListener('change', e => { if (e.target.id === 'acct') openAccount(S.accounts.find(a => a.id === e.target.value)); });
+const showLayout = id => { if (S.playing) togglePlay(); S.T = 0; S.layout = id; renderTabs(); renderScreen(); renderSlots(); renderActions(); msg('#replaceMsg', ''); };
+$('#tabs').addEventListener('click', e => { const b = e.target.closest('[data-lay]'); if (b) showLayout(b.dataset.lay); });
+$('#tabs').addEventListener('keydown', e => {
+  if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+  const ids = tabIds(), i = ids.indexOf(S.layout), n = ids[(i + (e.key === 'ArrowRight' ? 1 : ids.length - 1)) % ids.length];
+  showLayout(n); [...document.querySelectorAll('[data-lay]')].find(b => b.dataset.lay === n).focus();
+});
+$('#zoom').addEventListener('change', e => { S.zoom = e.target.checked; renderScreen(); });
+$('#slotsOnly').addEventListener('change', e => { S.slotsOnly = e.target.checked; renderScreen(); });
+$('#memos').addEventListener('change', e => { S.memos = e.target.checked; renderScreen(); });
+$('#showHidden').addEventListener('change', e => { S.hidden = e.target.checked; renderScreen(); });
+$('#scr').addEventListener('change', e => { S.scr = e.target.value; applyScreen(); renderScreen(); });
+$('#play').addEventListener('click', togglePlay);
+$('#speed').addEventListener('change', e => { S.speed = +e.target.value; });
+$('#rowF').value = String(S.rowF); $('#colF').value = String(S.colF);
+$('#rowF').addEventListener('change', e => { S.rowF = +e.target.value; LS.set('bdo-lm-rowF', S.rowF); renderScreen(); renderActions(); });
+$('#colF').addEventListener('change', e => { S.colF = +e.target.value; LS.set('bdo-lm-colF', S.colF); renderScreen(); renderActions(); });
+$('#resetPos').addEventListener('click', () => { const b = builtin(S.layout); if (!b) return; LS.set('bdo-lm-pos-' + b.id, {}); renderScreen(); msg('#replaceMsg', `Positions of ${b.name} reset.`, 'ok'); });
+$('#chips').addEventListener('click', e => {
+  const b = e.target.closest('[data-cls]'); if (!b) return;
+  S.cls = b.dataset.cls;
+  const list = S.chars.filter(c => S.cls === 'all' || cls(c) === S.cls);
+  if (list.length && !list.find(c => c.no === S.char)) S.char = list.sort((a, b) => b.mtime - a.mtime)[0].no;
+  renderRoster(); renderScreen(); renderSlots();
+});
+$('#chars').addEventListener('click', e => { const b = e.target.closest('[data-char]'); if (!b) return; S.char = b.dataset.char; renderRoster(); renderScreen(); renderSlots(); renderActions(); });
+$('#editName').addEventListener('change', e => { setLabel(S.char, {name:e.target.value.trim()}); renderRoster(); renderSlots(); renderActions(); });
+$('#editClass').addEventListener('change', e => { setLabel(S.char, {cls:e.target.value}); renderRoster(); renderActions(); });
+$('#dst').addEventListener('change', () => { $('#confirm').hidden = true; });
+$('#closed').addEventListener('change', updateReplaceBtn);
+$('#doReplace').addEventListener('click', () => {
+  const d = design(S.layout), b = builtin(S.layout), did = $('#dst').value;
+  if (b) {
+    const ch = S.chars.find(c => c.no === $('#wChar').value), ws = $('#wSlots').checked, wm = $('#wMemos').checked;
+    const extra = ch && (ws || wm) ? ` and ${[ws && 'the skills', wm && 'the input guide'].filter(Boolean).join(' and ')} of ${cname(ch)}${cls(ch) !== 'Ninja' ? ' (not marked as a Ninja!)' : ''}` : '';
+    return ask(`Replace the game's ${lname(did)} with "${b.name}"${extra}? Each file is backed up first.`, `Replace ${lname(did)}`,
+      () => writeBuiltin(b, did, ch && ch.no, ws, wm));
+  }
+  if (!d) return;
+  if (d.screen.width !== S.GW || d.screen.height !== S.GH)
+    return msg('#replaceMsg', `"${d.name}" was saved at ${d.screen.width} × ${d.screen.height}, but the game is set to ${S.GW} × ${S.GH}. Positions are in pixels, so it would land in the wrong places. Nothing was written.`, 'err');
+  const sid = d.kind === 'general' ? 'general' : 'p0';
+  ask(`Replace the game's ${lname(did)} with "${d.name}"? The settings file is backed up first.`, `Replace ${lname(did)}`,
+      async () => { const m = await replace({L:{[sid]:curLayout()}}, sid, did, `"${d.name}"`); await reloadAccount(); return 'Done. ' + m + ' Start the game to see it.'; });
+});
+$('#doSave').addEventListener('click', async () => {
+  try { msg('#replaceMsg', await saveDesign(), 'ok'); } catch (e) { msg('#replaceMsg', e.message, 'err'); }
+});
+$('#doDelete').addEventListener('click', () => {
+  const d = design(S.layout); if (!d) return;
+  ask(`Delete "${d.name}" from the app? Its file in LayoutDesigns is removed. The game is not changed.`, 'Delete', async () => {
+    await ensureWrite();
+    await (await S.bd.h.getDirectoryHandle(DESIGN_DIR)).removeEntry(d.file);
+    await loadDesigns(); S.layout = 'general'; renderAll();
+    return `Deleted "${d.name}".`;
+  });
+});
+$('#confirmYes').addEventListener('click', runPending);
+$('#confirmNo').addEventListener('click', () => { pending = null; $('#confirm').hidden = true; });
+$('#backups').addEventListener('click', async e => {
+  const btn = e.target.closest('[data-restore]'); if (!btn) return;
+  const n = btn.dataset.restore, m = BK_RE.exec(n), mc = BKC_RE.exec(n);
+  const readBk = async () => readText(await (await (await S.bd.h.getDirectoryHandle(BACKUP_DIR)).getFileHandle(n)).getFile());
+  if (m) {
+    const lay = LAYOUTS.find(l => l.name === m[5]).id;
+    return ask(`Put back ${m[5]} from the backup of ${m[1]} ${m[2]}:${m[3]}? Black Desert must be closed. The current file is backed up first.`, `Restore ${m[5]}`, async () => {
+      const r = await replace(parseAccount(await readBk()), lay, lay, `the backup of ${m[1]} ${m[2]}:${m[3]}`);
+      await reloadAccount(); return 'Done. ' + r;
+    });
+  }
+  const ch = mc && S.chars.find(c => c.no === mc[6]); if (!ch) return;
+  ask(`Put back the whole file of ${cname(ch)} from ${mc[1]} ${mc[2]}:${mc[3]}? This also undoes any other change the game made to that character since then. Black Desert must be closed. The current file is backed up first.`, 'Restore character', async () => {
+    await ensureWrite();
+    const {fh, f} = await charHandle(ch, true), cur = await readText(f), old = await readBk();
+    if (cur === old) return `${cname(ch)} already matches that backup.`;
+    const bk = await writeBackup(cur, `${stamp()} Character ${ch.pos} (char ${ch.no}).xml`, BKC_RE);
+    await writeVerified(fh, old); await reloadAccount();
+    return `Done. ${cname(ch)} restored. Backup "${bk}".`;
+  });
+});
+const ro = new ResizeObserver(() => { if (S.acc && !$('#app').hidden) renderScreen(); });
+ro.observe($('#screen'));
+window.bdoOpenHandle = h => openDir(new HDir(h), false); // used by the local test harness
+start();
+}
+</script>
+</body>
+</html>

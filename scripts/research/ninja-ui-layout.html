@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<!--
+  Succession Ninja UI layout for loop L2 (research tool, throwaway).
+  Shows 20 skill cooldown slots and 15 quickslots over a game screenshot,
+  plays the loop so you can watch where the eye goes, and lets you drag
+  slots and copy their positions.
+  Data: loop L2 from specs/ninja-succession-strings.md; step times and spare
+  cooldown from scripts/research/ui_layout_timeline.py; inputs and cooldowns
+  from specs/ninja-succession-timings.md and docs/research/ninja-succession/skills.md.
+  Layout rules: docs/research/ui-layout/ninja-l2.md.
+  Icons: docs/research/ui-layout/icons/<code>.webp, from bdocodex.com (2026-12-15).
+  Backdrop: docs/research/ui-layout/backdrop.png (or .jpg) if present: the
+  user's full-size screenshot; else backdrop-3440x1440.webp (the same shot
+  shrunk to 2000 x 837 by the chat). The screen size follows the
+  image's shape. Paste (Ctrl+V) or drop another image on the page to replace it.
+  Run: open this file in a browser. No build, no dependencies besides a Google Font.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ninja UI layout: L2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Saira:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f1115;--panel:#181b21;--line:#2a2f38;--ink:#eceef2;--mute:#9aa2ae;--acc:#ff4d5e;
+--t1:#ff4d5e;--t2:#f2b84b;--t3:#8fa3c2;--buff:#6fd3a8;--mv:#c79bff;--fl:#5fb8ff;--pv:#ff8fd0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Saira,system-ui,sans-serif}
+h1,h2{font-family:"Saira Condensed",Saira,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(28px,4vw,40px)}h2{font-size:22px;margin:0 0 8px}
+button,select{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1500px;margin:0 auto;padding:0 16px}
+header{padding:18px 0 12px;border-bottom:1px solid var(--line)}
+header p{margin:4px 0 0;color:var(--mute);max-width:90ch}
+.bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:12px 0}
+.bar button,.bar select{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:5px 12px}
+.bar button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.bar .clock{font:700 22px "Saira Condensed",sans-serif;font-variant-numeric:tabular-nums;min-width:9ch}
+.bar label{display:flex;gap:6px;align-items:center;color:var(--mute)}
+.view{width:100vw;margin-left:calc(50% - 50vw);max-height:88vh;overflow:auto;background:#000}
+.stage{position:relative;margin:0 auto;width:calc(min(100%, (88vh - 4px) * var(--arn, 2.389)) * var(--z,1));aspect-ratio:var(--ar,16/9);background:#000 center/100% 100% no-repeat;border-radius:4px;overflow:hidden;user-select:none;touch-action:none;container-type:inline-size;--u:calc(100cqw/3440)}
+.stage .hint[hidden]{display:none}
+.stage .hint{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);text-align:center;padding:20px}
+.slot{position:absolute;cursor:grab}
+.slot.qs:hover{outline:1px dashed rgba(255,255,255,.5)}
+.slot .ic{position:absolute;left:calc(var(--u)*5);top:calc(var(--u)*5);width:calc(var(--u)*40);height:calc(var(--u)*40);
+ background:#111 center/100% 100% no-repeat;border-radius:2px;overflow:hidden}
+.groups .slot .ic{box-shadow:0 0 0 max(1.5px,calc(var(--u)*2.5)) var(--c)}
+.slot .k{position:absolute;left:calc(var(--u)*6);top:calc(var(--u)*3);z-index:1;font:700 max(6px,calc(var(--u)*12))/1 Saira,sans-serif;color:#fff;text-shadow:0 0 2px #000,0 0 2px #000}
+.slot .cd{position:absolute;inset:0;background:conic-gradient(rgba(0,0,0,.72) var(--p,0%),transparent 0);pointer-events:none}
+.slot .cdn{position:absolute;inset:0;display:grid;place-items:center;font:700 max(6px,calc(var(--u)*15))/1 "Saira Condensed",sans-serif;color:#fff;text-shadow:0 0 3px #000;pointer-events:none}
+.slot .tag{display:none;position:absolute;left:-50%;right:-50%;top:calc(var(--u)*45);text-align:center;font:600 max(5px,calc(var(--u)*10))/1 Saira,sans-serif;color:#fff;text-shadow:0 0 2px #000,0 0 2px #000;white-space:nowrap;pointer-events:none}
+.inputs .slot .tag{display:block}
+.spaced .slot .tag{top:calc(var(--u)*51)}
+.slot.now .ic{box-shadow:0 0 0 max(2px,calc(var(--u)*3)) #fff,0 0 calc(var(--u)*16) calc(var(--u)*5) var(--c)}
+.slot.now{z-index:3}
+.slot.next .ic{outline:max(1.5px,calc(var(--u)*2)) dashed #fff;outline-offset:max(1.5px,calc(var(--u)*2))}
+.slot.drag{cursor:grabbing;z-index:5;opacity:.9}
+.slot.mark{cursor:default}
+.slot.mark .ic{opacity:.35;outline:max(1.5px,calc(var(--u)*2)) dashed var(--c);outline-offset:calc(var(--u)*-1)}
+.groups .slot.mark .ic{box-shadow:none}
+.show-off .slot{display:none}
+[data-lay]:not(.on){display:none}
+.seq{display:flex;flex-wrap:wrap;gap:3px;margin:10px 0}
+.seq span{padding:2px 6px;border-radius:3px;background:var(--panel);border-bottom:3px solid var(--c);font:600 13px "Saira Condensed",sans-serif}
+.seq span.now{background:#fff;color:#000}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin:18px 0 40px}
+@media (max-width:900px){.grid{grid-template-columns:1fr}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:6px 0 0;color:var(--mute);font-size:14px}
+.legend i{display:inline-block;width:12px;height:12px;border:2px solid var(--c);margin-right:6px;vertical-align:-1px}
+ol,ul{margin:0;padding-left:20px}li{margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left;white-space:nowrap}
+th{color:var(--mute);font-weight:500}
+td.n{text-align:right}
+.tw{overflow-x:auto}
+.mute{color:var(--mute)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <h1 id="h1">UI layout for loop L2</h1>
+ <p>Succession Ninja, 26-skill loop of 14.28 s. 18 of the 20 skill cooldown slots (one per skill) and 3 of the 15 quickslots in use, drawn at UI scale 1.00 on the screen size picked below (taken from the screenshot's shape). Press Play to watch the loop: the white ring is the skill to press now, the dashed ring the next one, the dark sweep the cooldown left.</p>
+</div></header>
+<main class="wrap">
+ <div class="bar">
+  <label>Layout <select id="lay"><option value="spare">A: by spare cooldown</option><option value="seq">D: combo sequence</option><option value="loop">E: loop map</option><option value="c1">C1: combo map</option></select></label>
+  <button id="play">Play L2</button>
+  <select id="speed" aria-label="Speed"><option value="0.25">0.25×</option><option value="0.5" selected>0.5×</option><option value="1">1×</option></select>
+  <span class="clock" id="clock">0.00 s</span>
+  <button id="reset">Reset positions</button>
+  <button id="copy">Copy positions (JSON)</button>
+  <label>Zoom <select id="zoom"><option value="1" selected>Fit</option><option value="1.5">1.5×</option><option value="2">2×</option><option value="3">3×</option></select></label>
+  <label>Screen <select id="scr"></select></label>
+  <label><input type="checkbox" id="showslots" checked> Show slots</label>
+  <label><input type="checkbox" id="groups" checked> Group colours</label>
+  <label><input type="checkbox" id="inputs"> Inputs</label>
+  <label title="Vertical only: the input guide shows under each slot. Rows are spread 20 or 25% further apart from the screen centre; columns stay touching">Input-guide spacing <select id="gap"><option value="1">off</option><option value="1.2">+20%</option><option value="1.25">+25%</option></select></label>
+  <span class="mute" id="msg"></span>
+ </div>
+ <div class="view" id="view"><div class="stage" id="stage"><div class="hint" id="hint">Loading the screenshot… or paste (Ctrl+V) or drop an image here.</div></div></div>
+ <div class="legend" data-lay="spare">
+  <span><i style="--c:var(--t1)"></i>Tight: under 0.6 s spare cooldown. Check it before you press</span>
+  <span><i style="--c:var(--t2)"></i>Medium: 1 to 2.3 s spare</span>
+  <span><i style="--c:var(--t3)"></i>Loose: 3 s or more spare, always ready on its turn</span>
+  <span><i style="--c:var(--buff)"></i>Buff (Malicious Cut)</span>
+  <span><i style="--c:var(--mv)"></i>Movement</span>
+  <span>A number on the icon = quickslot key</span>
+ </div>
+ <div class="legend" data-lay="seq">
+  <span><i style="--c:var(--t3)"></i>First use of a skill</span>
+  <span><i style="--c:var(--t2)"></i>Repeat: a quickslot copy</span>
+  <span><i style="--c:var(--t2);border-style:dashed"></i>Repeat that cannot be quickslotted: an empty cell under its column's skill (faded here, nothing in game)</span>
+  <span><i style="--c:var(--buff)"></i>Buff</span>
+  <span><i style="--c:var(--mv)"></i>Movement</span>
+ </div>
+ <div class="legend" data-lay="loop">
+  <span><i style="--c:var(--t1)"></i>Shared chain, played twice per loop</span>
+  <span><i style="--c:var(--t2)"></i>Side (Heart Aiming), 2nd pass only (Red Rain, Dark Frenzy), repeat (Fox Claw quickslot)</span>
+  <span><i style="--c:var(--t3)"></i>Once per loop</span>
+  <span><i style="--c:var(--buff)"></i>Buff</span>
+  <span><i style="--c:var(--mv)"></i>Movement</span>
+  <span><i style="--c:var(--fl)"></i>Filler</span>
+  <span><i style="--c:var(--pv)"></i>PvP</span>
+ </div>
+ <div class="legend" data-lay="c1">
+  <span><i style="--c:var(--t3)"></i>Combo, first use of a skill</span>
+  <span><i style="--c:var(--t2)"></i>Repeat: a quickslot copy</span>
+  <span><i style="--c:var(--t1)"></i>Ending, read last (then Evasive Malice beside it)</span>
+  <span><i style="--c:var(--buff)"></i>Buff</span>
+  <span><i style="--c:var(--mv)"></i>Movement</span>
+  <span><i style="--c:var(--fl)"></i>Filler</span>
+  <span><i style="--c:var(--pv)"></i>PvP</span>
+ </div>
+ <div class="seq" id="seq"></div>
+
+ <div class="grid">
+  <section>
+   <h2>How the slots are placed</h2>
+   <ol data-lay="seq">
+    <li><b>The whole loop, in order, in four rows</b> (split where L2 lets a skill play in full): steps 1 to 10, 11 to 15, 16 to 22, 23 to 26. Read left to right, top to bottom, then back to the top.</li>
+    <li><b>Rows are shifted so a column is one skill.</b> Shuriken Flight, Malice, Fatal Blow, Shadow Slash, Evasive Malice and Shadow Stomp each come back in the same column as their first use, so you see they repeat without reading the icon twice.</li>
+    <li><b>Repeats that can go on a quickslot get a quickslot copy</b> in their cell: Fox Claw, Shuriken Flight, Malice, Fatal Blow, Shadow Stomp. Fox Claw is the only repeat in a different column.</li>
+    <li><b>Repeats that cannot are gaps.</b> Shadow Slash (steps 15, 22) and Evasive Malice (step 23) have no "Can be added to a Quick Slot" line, so their cell is empty in game, under their column's skill. The page shows them faded.</li>
+    <li><b>Blade Spin and Ghost Claw are their quickslot</b> in the sequence. 17 cooldown slots and 11 quickslots are used. The block is 600 px wide, so it reaches 850 px right of the centre: the price of showing every step.</li>
+   </ol>
+   <ol data-lay="loop">
+    <li><b>The user's arrangement</b> (2026-12-15), snapped to a 25 px grid, the left cluster moved 100 px further left. Every block is a column, read top to bottom; the whole combo is left of the character.</li>
+    <li><b>Opener</b> (Cut Throat, Fox Claw, Black Moonlight) steps down into the <b>chain</b>: Black Moonlight sits on the row where Shuriken Flight starts.</li>
+    <li><b>A cell beside a column: when you reach it, cast it if it is ready, else skip it.</b> On the left of a skill, before it; on the right, after it. Heart Aiming is left of Evasive Malice (ready on the 1st pass only).</li>
+    <li><b>Shadow Slash sits between the chain and the middle column</b>, in the row both leave empty: right of the chain it comes after Fatal Blow (steps 7, 22), left of the middle column after Smokescreen (step 15). One cooldown slot, no gap, no copy.</li>
+    <li><b>Middle column</b> after the 1st pass: Blade Spin, Decapitation, Moon Dive, Smokescreen, (Shadow Slash), Fox Claw, Beheading, Ghost Claw. <b>2nd pass only</b>: Red Rain, Dark Frenzy under the chain after a gap.</li>
+    <li><b>Right of the character:</b> Malicious Cut; a movement column (Ninja Step, Ghost Greeting, Boss Slaughter, Concealment, Block Jump); a column with the fillers (Crescent Slash, Shadow Clone), a gap, then PvP (Death's Descent grab, Throwing Kick).</li>
+    <li><b>Quickslot keys:</b> 1 to 6 the skills that need a quickslot (Blade Spin, Ghost Claw, Shadow Clone, Death's Descent, Throwing Kick, then Concealment, which many players have locked and is rarely used in combat); 7 the class buff; 8 and 9 movement shown for its cooldown (Ninja Step, Block Jump); 10 the Fox Claw repeat. 19 cooldown slots, 10 quickslots.</li>
+   </ol>
+   <ol data-lay="c1">
+    <li><b>C1 is one pass, not a loop</b> (21 skills, 9.62 s). Same rules as E: every block a column read top to bottom, 25 px between blocks, the combo left of the character.</li>
+    <li><b>Three columns in order:</b> opener and buffs (Beheading, Malice, Fatal Blow, Shadow Slash, Heart Aiming, Evasive Malice); then Blade Spin, Fox Claw, Black Moonlight, Ghost Claw, Shuriken Flight; then Malice, Shadow Stomp, Cut Throat, Decapitation, Moon Dive, Smokescreen.</li>
+    <li><b>The ending hangs on the left of the first column</b>, level with its lower half: Fatal Blow, Red Rain, Malice. Its last cell sits beside the first column's Evasive Malice, the last skill of the combo (a cell on the right of a skill = after it). So Evasive Malice keeps one cooldown slot for both uses and no cell is empty.</li>
+    <li><b>Repeats that can be quickslotted are copies:</b> Malice (steps 12 and 20) and Fatal Blow (step 18). Blade Spin and Ghost Claw are their quickslot.</li>
+    <li><b>Right side and quickslot keys as in E.</b> Keys 10 to 12 are the repeats, in combo order. 18 cooldown slots, 12 quickslots.</li>
+   </ol>
+   <ol data-lay="spare">
+    <li><b>Closer to the crosshair = tighter cooldown.</b> In L2 three skills come back only 0.04 to 0.12 s before they are pressed again (Shuriken Flight, Evasive Malice, Fox Claw), so pressing early means pressing nothing. They and Shadow Slash sit on the two inner columns, top rows, at the height of the target marker.</li>
+    <li><b>Inner columns, top to bottom: tight, then medium.</b> Outer columns hold the loose skills, which are always ready when their turn comes; you glance there only when the loop is off rhythm.</li>
+    <li><b>Read like text.</b> In every row the left slot comes up in the loop before the right one, and rows run top to bottom in first-use order. Slot numbers in the table follow that reading order.</li>
+    <li><b>Two wings, clear of the character.</b> The four columns start 250 px either side of the screen centre, so the character, its name, the target and the hit effects have room. The farthest slot edge is 350 px from the centre.</li>
+    <li><b>Quickslots only where a key is missing, no bar.</b> Blade Spin and Ghost Claw have no key in L2, so their quickslots sit right under the inner column of each wing, where the eye already is. A quickslot shows its cooldown too.</li>
+    <li><b>Only skills that allow it go on a quickslot.</b> Each one's tooltip says "Can be added to a Quick Slot" (BDO Codex): Blade Spin, Ghost Claw, Malicious Cut, Ninja Step, Block Jump, Concealment. Ghost Greeting's does not, so it takes a cooldown slot.</li>
+    <li><b>Buff beside the skills, with a gap.</b> Malicious Cut (180 s, used before a pull, not in the loop) sits level with the top row, left of the left wing, 25 px apart so it does not read as part of the grid.</li>
+    <li><b>Movement above the character.</b> One row, centred above the name, by cooldown: Ninja Step 6 s, Ghost Greeting 9 s, Block Jump 18 s, Concealment 20 s. Ghost Step (1 s) and Alert Stance (no cooldown) are left out. 9 quickslots and 1 cooldown slot are switched off.</li>
+   </ol>
+  </section>
+  <section>
+   <h2>Not covered yet</h2>
+   <ul>
+    <li>Icons come from BDO Codex (44 px, drawn at 40 px in a 50 px cell, as measured in game). Group colours and inputs are preview aids; the game shows neither.</li>
+    <li>Slot sizes (cooldown slot 50 × 50, quickslot 50 × 65 at UI scale 1.00) come from the settings file research. The screenshot is taken as the whole screen at the picked size.</li>
+    <li>Positions are offsets from the screen centre, so the same layout fits 16:9 and 21:9. Whether the game itself keeps a centre cluster at the same offset when the resolution changes is not checked.</li>
+    <li>Buffs are not marked on the slots: L2 renews every buff within 7.75 s, so the buff icons themselves need no watching.</li>
+   </ul>
+  </section>
+ </div>
+ <h2>Slots</h2>
+ <p class="mute">dx, dy: top-left corner from the screen centre, px at UI scale 1.00. x, y: top-left from the screen's top-left corner on the picked screen size.</p>
+ <div class="tw"><table id="tbl"></table></div>
+ <p class="mute" style="margin-bottom:40px">Spare = shortest time between two uses in the loop minus the cooldown (`computed`, scripts/research/ui_layout_timeline.py).</p>
+</main>
+<script>
+let W=3440,H=1440,GAP=1;const CS=50,QW=50,QH=65;
+const SK={
+ CT:['Cut Throat','F',7],FC:['Fox Claw','Shift+RMB',6],BM:['Black Moonlight','Shift+C',10],SF:['Shuriken Flight','S+Q',7],
+ M:['Shuriken Malice','Q',4],FB:['Fatal Blow','W+LMB+RMB',6],SS:['Shadow Slash','A/D+LMB',3],HA:['Heart Aiming','LMB+RMB',10],
+ EM:['Evasive Malice','A/D+Q',7],ST:['Shadow Stomp','S+E',6],BS:['Blade Spin','quickslot',10],DC:['Decapitation','Shift+Z',12],
+ MD:['Moon Dive','Shift+X',12],SM:['Smokescreen','Space',10],BH:['Beheading the Dead','Shift+E',10],GC:['Ghost Claw','quickslot',12],
+ RR:['Red Rain','S+RMB',8],DF:['Dark Frenzy','S+C',7],MC:['Malicious Cut','W+C',180],
+ NS:['Ninja Step','W+RMB',6],GG:['Ghost Greeting','Shift+W+LMB',9],BJ:['Block Jump','Shift+Q',18],CC:['Concealment','Space after Smokescreen',20],
+ BO:['Boss Slaughter','Shift+F',9],CS:['Crescent Slash','S+LMB',7],SC:['Shadow Clone','quickslot',10],DD:["Death's Descent (grab)",'E',15],TK:['Throwing Kick','F',5]};
+// Input pressed inside L2 when it differs from the skill's own input (a flow from the skill before it).
+// Source: docs/research/ninja-succession/skills.md input column (BDO Codex tooltips, 2026-12-14).
+const CTXS={L2:{BM:['LMB','flow from Fox Claw; Shift+C also works'],BH:['RMB','flow from Fox Claw; Shift+E also works'],DF:['hold S+RMB','flow from Red Rain; S+C also works']},
+ C1:{BM:['LMB','flow from Fox Claw; Shift+C also works']}};
+const comboId=()=>LAYOUTS[layId()].combo||'L2',ctx=k=>CTXS[comboId()][k];
+const inp=k=>ctx(k)?ctx(k)[0]:SK[k][1];
+const MOVE=new Set(['NS','GG','BJ','CC','BO']);
+// from ui_layout_timeline.py --json
+const ICON='../../docs/research/ui-layout/icons/';
+const SHORT={'Shift+RMB':'⇧+RMB','A/D+LMB':'A/D+L','W+LMB+RMB':'W+L+R','LMB+RMB':'L+R','quickslot':'QS','hold S+RMB':'S+R hold','Shift+C':'⇧+C','Shift+Z':'⇧+Z','Shift+X':'⇧+X','Shift+E':'⇧+E','Shift+Q':'⇧+Q','Shift+W+LMB':'⇧+W+L','A/D+Q':'A/D+Q','S+RMB':'S+RMB','Space after Smokescreen':'Space','S+C':'S+C','Shift+F':'⇧+F','S+LMB':'S+LMB'};
+const TL_L2={"loop":true,"loop_s":14.283,"steps":[["CT",0],["FC",0.295],["BM",0.815],["SF",1.421],["M",2.149],["FB",2.461],["SS",2.652],["HA",2.791],["EM",2.981],["ST",3.38],["BS",3.744],["DC",4.316],["MD",5.304],["SM",5.963],["SS",6.223],["FC",6.413],["BH",6.933],["GC",7.835],["SF",8.667],["M",9.395],["FB",9.707],["SS",9.897],["EM",10.088],["ST",10.487],["RR",10.851],["DF",12.047]],
+ "spare":{"CT":7.283,"FC":0.119,"BM":4.283,"SF":0.037,"M":3.037,"FB":1.037,"SS":0.571,"HA":4.283,"EM":0.107,"ST":1.107,"BS":4.283,"DC":2.283,"MD":2.283,"SM":4.283,"BH":4.283,"GC":2.283,"RR":6.283,"DF":7.283}};
+// C1: one pass, not a loop. start_s and total from specs/ninja-succession-strings.md, "C1: first combo".
+const TL_C1={"loop":false,"loop_s":9.620,"steps":[["BH",0],["M",0.243],["FB",0.555],["SS",0.745],["HA",0.884],["EM",1.075],["BS",1.595],["FC",2.167],["BM",2.687],["GC",3.328],["SF",4.16],["M",4.888],["ST",5.113],["CT",5.477],["DC",5.824],["MD",6.812],["SM",7.471],["FB",7.731],["RR",7.921],["M",9.152],["EM",9.204]],"spare":{}};
+let TL=TL_L2;
+// layout A: by spare cooldown. 4 columns (dx of left edge) x 5 rows (dy of top edge), offsets from screen centre
+const COL={Lo:-350,Li:-300,Ri:250,Ro:300},ROW=[-125,-75,-25,25,75];
+const MV={x:-100,y:-200},QROW=125; // movement row (both layouts): left edge and top, centred above the character
+const MOVE_CD=[{k:'GG',dx:MV.x+50,dy:MV.y}],MOVE_QS=[{k:'NS',dx:MV.x,dy:MV.y},{k:'BJ',dx:MV.x+100,dy:MV.y},{k:'CC',dx:MV.x+150,dy:MV.y}];
+// quickslots: only skills whose tooltip says "Can be added to a Quick Slot" (BDO Codex, 2026-12-15)
+const LAYOUTS={
+ spare:{
+  cd:[['FC','Li',0],['SF','Ri',0],['SS','Li',1],['EM','Ri',1],['FB','Li',2],['ST','Ri',2],['DC','Li',3],['MD','Ri',3],['GC','Li',4],['M','Ri',4],
+      ['CT','Lo',0],['BM','Ro',0],['HA','Lo',1],['BS','Ro',1],['SM','Lo',2],['BH','Ro',2],['RR','Lo',3],['DF','Ro',3]].map(([k,c,r])=>({k,dx:COL[c],dy:ROW[r]})).concat(MOVE_CD),
+  qs:[{k:'BS',dx:COL.Li,dy:QROW},{k:'GC',dx:COL.Ri,dy:QROW},{k:'MC',dx:COL.Lo-75,dy:ROW[0]}].concat(MOVE_QS),
+  grp:k=>{if(MOVE.has(k))return'mv';if(k=='MC')return'buff';const s=TL.spare[k];return s<0.6?'t1':s<2.5?'t2':'t3'},
+  name:{t1:'tight',t2:'medium',t3:'loose',buff:'buff',mv:'movement'}},};
+const QSK=new Set(['BS','GC']); // keyless: shown as their quickslot
+// layout D: the combo sequence. Rows = steps 1-10, 11-15, 16-22, 23-26; column c at dx 250 + 50c
+const SEQROWS=[[0,['CT','FC','BM','SF','M','FB','SS','HA','EM','ST']],[2,['BS','DC','MD','SM','SS']],[0,['FC','BH','GC','SF','M','FB','SS']],[8,['EM','ST','RR','DF']]];
+const NOQS=new Set(['SS','EM','HA']); // tooltip has no "Can be added to a Quick Slot"
+(function(){const cd=[],qs=[],marks=[];const seen=new Set();let n=0;
+ SEQROWS.forEach(([c0,ks],r)=>ks.forEach((k,j)=>{n++;const o={k,dx:250+50*(c0+j),dy:-125+50*r,step:n};
+  if(!seen.has(k)){seen.add(k);(QSK.has(k)?qs:cd).push(Object.assign(o,{g:'t3'}))}
+  else if(NOQS.has(k))marks.push(Object.assign(o,{g:'t2'}));
+  else qs.push(Object.assign(o,{g:'t2'}))}));
+ LAYOUTS.seq={cd:cd.concat(MOVE_CD),qs:qs.concat([{k:'MC',dx:175,dy:-125}],MOVE_QS),marks,
+  grp:k=>MOVE.has(k)?'mv':k=='MC'?'buff':'t3',name:{t3:'first use',t2:'repeat',buff:'buff',mv:'movement'}};
+})();
+// layout E: loop map, from the user's own arrangement (pasted 2026-12-15), snapped to a 25 px grid.
+// Combo on the left, every block a column read top to bottom; a cell beside a column = when you reach it, cast it if ready, else skip
+// (left of a skill: before it; right: after it). Opener CT FC BM steps down into the chain SF M FB [SS] [HA] EM ST;
+// SS sits between the chain and the middle column, in the row both leave empty, so it serves steps 7, 15 and 22.
+// Middle column BS DC MD SM [SS] FC BH GC. 2nd pass only (RR DF) under the chain after a gap.
+// Right side: buff, movement column, then a filler + PvP column.
+// Quickslot keys: skills that need a quickslot (loop order, then right side), class buff, movement shown for its
+// cooldown, then copies that only repeat a skill already in a cooldown slot.
+LAYOUTS.loop={
+ cd:[{k:'CT',dx:-450,dy:-275,step:[1]},{k:'FC',dx:-450,dy:-225,step:[2]},{k:'BM',dx:-450,dy:-175,step:[3]},
+     {k:'SF',dx:-400,dy:-175,step:[4,19]},{k:'M',dx:-400,dy:-125,step:[5,20]},{k:'FB',dx:-400,dy:-75,step:[6,21]},
+     {k:'SS',dx:-350,dy:-25,step:[7,15,22]},{k:'HA',dx:-450,dy:25,step:[8],g:'t2'},{k:'EM',dx:-400,dy:25,step:[9,23]},{k:'ST',dx:-400,dy:75,step:[10,24]},
+     {k:'RR',dx:-400,dy:150,step:[25],g:'t2'},{k:'DF',dx:-400,dy:200,step:[26],g:'t2'},
+     {k:'DC',dx:-300,dy:-175,step:[12]},{k:'MD',dx:-300,dy:-125,step:[13]},{k:'SM',dx:-300,dy:-75,step:[14]},{k:'BH',dx:-300,dy:75,step:[17]},
+     {k:'GG',dx:250,dy:-75},{k:'BO',dx:250,dy:-25},{k:'CS',dx:325,dy:-125,g:'fl'}],
+ qs:[{k:'BS',dx:-300,dy:-225,step:[11]},{k:'GC',dx:-300,dy:125,step:[18]},
+     {k:'SC',dx:325,dy:-75,g:'fl'},{k:'DD',dx:325,dy:0,g:'pv'},{k:'TK',dx:325,dy:50,g:'pv'},
+     {k:'CC',dx:250,dy:25},
+     {k:'MC',dx:200,dy:-225},
+     {k:'NS',dx:250,dy:-125},{k:'BJ',dx:250,dy:75},
+     {k:'FC',dx:-300,dy:25,step:[16],g:'t2'}],
+ grp:k=>MOVE.has(k)?'mv':k=='MC'?'buff':['SF','M','FB','SS','EM','ST'].includes(k)?'t1':'t3',
+ name:{t1:'shared chain',t2:'side, 2nd-pass only or repeat',t3:'once per loop',buff:'buff',mv:'movement',fl:'filler',pv:'PvP'}};
+// layout C1: combo C1 (one pass), same rules as E. Columns read top to bottom, 25 px between blocks.
+// A opener + buffs (BH M FB SS HA EM), B (BS FC BM GC SF), C (M ST CT DC MD SM), then the ending D (FB RR M) hangs
+// left of A's lower end: its last cell sits beside A's Evasive Malice, which is cast after it (a cell on the
+// right of a skill = after it), so Evasive Malice's one cooldown slot serves steps 6 and 21.
+// Repeats that can be quickslotted are copies (Malice x2, Fatal Blow). Right side as in E.
+LAYOUTS.c1={combo:'C1',
+ cd:[{k:'BH',dx:-450,dy:-175,step:[1]},{k:'M',dx:-450,dy:-125,step:[2]},{k:'FB',dx:-450,dy:-75,step:[3]},{k:'SS',dx:-450,dy:-25,step:[4]},
+     {k:'HA',dx:-450,dy:25,step:[5]},{k:'EM',dx:-450,dy:75,step:[6,21]},
+     {k:'FC',dx:-375,dy:-125,step:[8]},{k:'BM',dx:-375,dy:-75,step:[9]},{k:'SF',dx:-375,dy:25,step:[11]},
+     {k:'ST',dx:-300,dy:-125,step:[13]},{k:'CT',dx:-300,dy:-75,step:[14]},{k:'DC',dx:-300,dy:-25,step:[15]},{k:'MD',dx:-300,dy:25,step:[16]},{k:'SM',dx:-300,dy:75,step:[17]},
+     {k:'RR',dx:-500,dy:25,step:[19],g:'t1'},
+     {k:'GG',dx:250,dy:-75},{k:'BO',dx:250,dy:-25},{k:'CS',dx:325,dy:-125,g:'fl'}],
+ qs:[{k:'BS',dx:-375,dy:-175,step:[7]},{k:'GC',dx:-375,dy:-25,step:[10]},
+     {k:'SC',dx:325,dy:-75,g:'fl'},{k:'DD',dx:325,dy:0,g:'pv'},{k:'TK',dx:325,dy:50,g:'pv'},
+     {k:'CC',dx:250,dy:25},
+     {k:'MC',dx:200,dy:-225},
+     {k:'NS',dx:250,dy:-125},{k:'BJ',dx:250,dy:75},
+     {k:'M',dx:-300,dy:-175,step:[12],g:'t2'},{k:'FB',dx:-500,dy:-25,step:[18],g:'t1'},{k:'M',dx:-500,dy:75,step:[20],g:'t1'}],
+ grp:k=>MOVE.has(k)?'mv':k=='MC'?'buff':'t3',
+ name:{t3:'first use',t2:'repeat (quickslot copy)',t1:'ending, read last',buff:'buff',mv:'movement',fl:'filler',pv:'PvP'}};
+const layId=()=>document.getElementById('lay').value;
+const tier=k=>LAYOUTS[layId()].grp(k);
+function defaults(){
+ const L=LAYOUTS[layId()],cd=L.cd.slice(),qs=L.qs.slice();
+ while(cd.length<20)cd.push({k:null});while(qs.length<15)qs.push({k:null});
+ const a=cd.map((o,i)=>({id:'cd'+i,kind:'cooldown',no:i,k:o.k,dx:o.k?o.dx:null,dy:o.k?o.dy:null,w:CS,h:CS,step:o.step,g:o.g}));
+ return a.concat(qs.map((o,i)=>({id:'qs'+i,kind:'quickslot',no:i,k:o.k,dx:o.k?o.dx:null,dy:o.k?o.dy:null,w:QW,h:QH,step:o.step,g:o.g})));
+}
+const LS={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v);return true}catch{return false}},del:k=>{try{localStorage.removeItem(k)}catch{}}};
+const posKey=()=>'l2-pos-'+layId()+'-v4';
+document.getElementById('lay').value=['seq','loop','c1'].includes(LS.get('l2-lay'))?LS.get('l2-lay'):'spare';
+let S=JSON.parse(LS.get(posKey())||'null')||defaults();
+const SCREENS=[[1920,1080],[2560,1440],[3840,2160],[2560,1080],[3440,1440]];
+const scr=document.getElementById('scr');scr.innerHTML=SCREENS.map(([w,h])=>`<option value="${w}x${h}">${w} × ${h}</option>`).join('');
+scr.onchange=()=>{const[w,h]=scr.value.split('x').map(Number);setScreen(w,h)};
+const stage=document.getElementById('stage'),hint=document.getElementById('hint'),msg=document.getElementById('msg');
+const els={};
+function build(){
+ stage.querySelectorAll('.slot').forEach(e=>e.remove());
+ for(const s of S){
+  if(!s.k)continue;
+  const e=document.createElement('div');e.className='slot'+(s.kind=='quickslot'?' qs':'');
+  e.style.setProperty('--c',`var(--${s.g||tier(s.k)})`);
+  const key=s.kind=='quickslot'?`<span class="k">${s.no+1}</span>`:'';
+  e.innerHTML=`${key}<div class="ic" style="background-image:url('${ICON}${s.k}.webp')"><div class="cd"></div><span class="cdn"></span></div><span class="tag">${SHORT[inp(s.k)]||inp(s.k)}</span>`;
+  e.title=`${s.kind=='quickslot'?'Quickslot '+(s.no+1):'Cooldown slot '+(s.no+1)}: ${SK[s.k][0]} (${inp(s.k)}${ctx(s.k)?', '+ctx(s.k)[1]:''}), cooldown ${SK[s.k][2]} s`;
+  stage.appendChild(e);els[s.id]=e;place(s);drag(e,s);
+ }
+ (LAYOUTS[layId()].marks||[]).forEach((m,i)=>{const e=document.createElement('div');e.className='slot mark';e.style.setProperty('--c',`var(--${m.g})`);
+  e.innerHTML=`<div class="ic" style="background-image:url('${ICON}${m.k}.webp')"><div class="cd"></div><span class="cdn"></span></div>`;
+  e.title=`Step ${m.step}: ${SK[m.k][0]} again. Empty cell in game (cannot be quickslotted)`;
+  const s={id:'mk'+i,dx:m.dx,dy:m.dy,w:CS,h:CS};stage.appendChild(e);els[s.id]=e;place(s)});
+ table();
+}
+function place(s){const e=els[s.id];if(!e)return;e.style.left=((W/2+s.dx)/W*100)+'%';e.style.top=((H/2+s.dy*GAP)/H*100)+'%';e.style.width=(s.w/W*100)+'%';e.style.height=(s.h/H*100)+'%'}
+function drag(e,s){
+ e.addEventListener('pointerdown',ev=>{
+  ev.preventDefault();e.setPointerCapture(ev.pointerId);e.classList.add('drag');
+  const r=stage.getBoundingClientRect(),k=W/r.width,x0=ev.clientX,y0=ev.clientY,dx0=s.dx,dy0=s.dy;
+  const mv=m=>{s.dx=Math.round((dx0+(m.clientX-x0)*k)/2)*2;s.dy=Math.round((dy0+(m.clientY-y0)*k/GAP)/2)*2;place(s)};
+  const up=()=>{e.classList.remove('drag');e.removeEventListener('pointermove',mv);e.removeEventListener('pointerup',up);save();table()};
+  e.addEventListener('pointermove',mv);e.addEventListener('pointerup',up);
+ });
+}
+function save(){LS.set(posKey(),JSON.stringify(S))}
+function table(){
+ const uses={};TL.steps.forEach(([k],i)=>(uses[k]=uses[k]||[]).push(i+1));
+ let h='<tr><th>slot</th><th>skill</th><th>input</th><th>cooldown s</th><th>steps in L2</th><th>spare s</th><th>group</th><th>dx</th><th>dy</th><th>x</th><th>y</th></tr>';
+ for(const s of S){const k=s.k;
+  h+=`<tr><td>${s.kind=='quickslot'?'quickslot '+(s.no+1):'cooldown '+(s.no+1)}</td><td>${k?SK[k][0]:'off'}</td><td>${k?inp(k)+(ctx(k)?' ('+ctx(k)[1]+')':''):''}</td><td class="n">${k?SK[k][2]:''}</td><td>${k&&uses[k]?uses[k].join(', '):''}</td><td class="n">${k&&TL.spare[k]!=null?TL.spare[k].toFixed(3):''}</td><td>${k?LAYOUTS[layId()].name[s.g||tier(k)]+(s.step?', step '+[].concat(s.step).join(' and '):'')+(LAYOUTS[layId()].label?' '+LAYOUTS[layId()].label(k):''):''}</td>${k?`<td class="n">${s.dx}</td><td class="n">${s.dy}</td><td class="n">${W/2+s.dx}</td><td class="n">${H/2+s.dy}</td>`:'<td></td><td></td><td></td><td></td>'}</tr>`}
+ document.getElementById('tbl').innerHTML=h;
+}
+// sequence strip
+const seq=document.getElementById('seq');
+function drawSeq(){seq.innerHTML=TL.steps.map(([k],i)=>`<span style="--c:var(--${tier(k)})" title="${SK[k][0]}">${i+1} ${k}</span>`).join('')}
+drawSeq();
+// playback
+let playing=false,T=0,last=null;
+let L=TL.loop_s;const clock=document.getElementById('clock');
+function stepAt(t){const u=t%L;let i=0;while(i+1<TL.steps.length&&TL.steps[i+1][1]<=u)i++;return i}
+function lastUse(k,t){let b=-1;const n=Math.floor(t/L);for(const[kk,s]of TL.steps)if(kk==k)for(const m of(TL.loop?[n-1,n]:[n])){const v=s+m*L;if(v<=t&&v>=0&&v>b)b=v}return b}
+function frame(now){
+ if(playing){if(last!=null)T+=(now-last)/1000*+document.getElementById('speed').value;last=now;requestAnimationFrame(frame)}else last=null;
+ render();
+}
+function render(){
+ const i=stepAt(T),cur=TL.steps[i][0],nxt=TL.steps[(i+1)%TL.steps.length][0],stepMode=!!LAYOUTS[layId()].cd.find(o=>o.step);
+ clock.textContent=(T%L).toFixed(2)+' s';
+ seq.querySelectorAll('span').forEach((e,j)=>e.classList.toggle('now',j==i&&T>0));
+ for(const s of S){const e=els[s.id];if(!s.k)continue;
+  const b=lastUse(s.k,T),cd=SK[s.k][2],rem=b<0||!T?0:Math.max(0,cd-(T-b)),inL2=TL.steps.some(x=>x[0]==s.k);
+  e.querySelector('.cd').style.setProperty('--p',(rem/cd*100)+'%');
+  e.querySelector('.cdn').textContent=rem>0?rem.toFixed(1):'';
+  if(stepMode){const st=[].concat(s.step||[]);e.classList.toggle('now',T>0&&st.includes(i+1));e.classList.toggle('next',T>0&&st.includes((i+1)%TL.steps.length+1))}
+  else{e.classList.toggle('now',T>0&&inL2&&s.k==cur);e.classList.toggle('next',T>0&&inL2&&s.k==nxt&&nxt!=cur)}
+ }
+ if(stepMode)(LAYOUTS[layId()].marks||[]).forEach((m,j)=>{const e=els['mk'+j];if(!e)return;e.classList.toggle('now',T>0&&m.step==i+1);e.classList.toggle('next',T>0&&m.step==(i+1)%TL.steps.length+1)});
+}
+document.getElementById('play').onclick=e=>{playing=!playing;e.target.classList.toggle('on',playing);e.target.textContent=playing?'Pause':'Play '+comboId();if(playing)requestAnimationFrame(frame)};
+document.getElementById('reset').onclick=()=>{S=defaults();LS.del(posKey());build();render();msg.textContent='Positions reset.'};
+document.getElementById('copy').onclick=async()=>{const out=S.filter(s=>s.k).map(({kind,no,k,dx,dy,w,h})=>({kind,slot:no+1,skill:k,dx,dy,w,h}));
+ try{await navigator.clipboard.writeText(JSON.stringify(out,null,1));msg.textContent='Copied.'}catch{msg.textContent='Copy blocked by the browser.'}};
+const view=document.getElementById('view'),zoom=document.getElementById('zoom');
+function centre(){view.scrollLeft=(view.scrollWidth-view.clientWidth)/2;view.scrollTop=(view.scrollHeight-view.clientHeight)/2}
+zoom.onchange=()=>{stage.style.setProperty('--z',zoom.value);requestAnimationFrame(centre)};
+document.getElementById('showslots').onchange=e=>stage.classList.toggle('show-off',!e.target.checked);
+{const g=document.getElementById('gap'),ic=document.getElementById('inputs');g.value=['1.2','1.25'].includes(LS.get('l2-gap'))?LS.get('l2-gap'):'1';
+ const setGap=first=>{GAP=+g.value;LS.set('l2-gap',g.value);stage.classList.toggle('spaced',GAP>1);if(GAP>1&&!first){ic.checked=true;ic.onchange&&ic.onchange()}build()};
+ g.onchange=()=>{setGap(false);render()};setTimeout(()=>{setGap(true);render()},0)}
+for(const id of['groups','inputs']){const c=document.getElementById(id);c.onchange=()=>stage.classList.toggle(id,c.checked);stage.classList.toggle(id,c.checked)}
+// backdrop: saved image, else the repo file, else ask for paste or drop
+function setBg(url){stage.style.backgroundImage=`url("${url}")`;hint.hidden=true;const im=new Image();im.onload=()=>{const a=im.naturalWidth/im.naturalHeight,best=SCREENS.reduce((b,x)=>Math.abs(x[0]/x[1]-a)<Math.abs(b[0]/b[1]-a)?x:b);setScreen(best[0],best[1])};im.src=url}
+function setScreen(w,h){W=w;H=h;stage.style.setProperty('--ar',w+'/'+h);stage.style.setProperty('--arn',w/h);stage.style.setProperty('--u',`calc(100cqw/${w})`);scr.value=w+'x'+h;S.forEach(place);table()}
+function fromFile(f){if(!f||!f.type.startsWith('image/'))return;const r=new FileReader();r.onload=()=>{setBg(r.result);msg.textContent=LS.set('l2-bg',r.result)?'Screenshot saved in this browser.':'Screenshot shown; not kept after reload.'};r.readAsDataURL(f)}
+addEventListener('paste',e=>{for(const it of e.clipboardData.items)if(it.type.startsWith('image/'))fromFile(it.getAsFile())});
+stage.addEventListener('dragover',e=>e.preventDefault());
+stage.addEventListener('drop',e=>{e.preventDefault();fromFile(e.dataTransfer.files[0])});
+const saved=LS.get('l2-bg');
+if(saved)setBg(saved);else{// full-size original first (saved by hand), then the copy that came through the chat
+ const BG=['backdrop.png','backdrop.jpg','backdrop-3440x1440.webp'].map(f=>'../../docs/research/ui-layout/'+f);
+ (function next(i){if(i>=BG.length){hint.textContent='No screenshot found. Paste (Ctrl+V) or drop an image here.';return}
+  const im=new Image();im.onload=()=>setBg(im.src);im.onerror=()=>next(i+1);im.src=BG[i]})(0)}
+function setCombo(){const c=comboId();TL=c=='C1'?TL_C1:TL_L2;L=TL.loop_s;T=0;
+ document.getElementById('play').textContent=playing?'Pause':'Play '+c;
+ document.getElementById('h1').textContent=c=='C1'?'UI layout for combo C1':'UI layout for loop L2';document.title='Ninja UI layout: '+c}
+function showLay(){setCombo();document.querySelectorAll('[data-lay]').forEach(e=>e.classList.toggle('on',e.dataset.lay==layId()))}
+document.getElementById('lay').onchange=()=>{LS.set('l2-lay',layId());S=JSON.parse(LS.get(posKey())||'null')||defaults();showLay();drawSeq();build();render()};
+showLay();build();render();
+</script>
+</body>
+</html>
