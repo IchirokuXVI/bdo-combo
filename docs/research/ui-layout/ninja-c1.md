@@ -16,8 +16,9 @@ decided. Viewer: `../../../scripts/research/bdo-layout-manager.html`, tab
   it; on the left, before it.
 - A skill has one cooldown slot. Repeats that can go on a quickslot get a
   quickslot copy.
-- Quickslot keys: skills that need a quickslot, then Concealment (6), the
-  class buff, movement shown for its cooldown, then repeats in combo order.
+- Quickslot keys: skills that need a quickslot, the class buff (6),
+  Target Chase (7), movement shown for its cooldown, repeats in combo order,
+  then Concealment (13).
 - Slots show the input pressed in the combo: Black Moonlight after Fox
   Claw is `LMB` (flow).
 
@@ -45,7 +46,7 @@ the start is the first cell read.
 
 ## Positions
 
-Layout `ninja-succession:c1` in [`layouts.json`](layouts.json): 18 cooldown slots and 12 quickslots.
+Layout `ninja-succession:c1` in [`layouts.json`](layouts.json): 18 cooldown slots and 13 quickslots.
 The link to `ninja-succession/C1` there holds the step numbers each slot
 serves and the inputs that differ from a skill's usual one.
 

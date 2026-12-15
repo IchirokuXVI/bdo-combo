@@ -52,7 +52,7 @@ always follows Red Rain, so it shows the flow `hold S+RMB`, as in L2.
 
 ## Positions
 
-Layout `ninja-succession:el` in [`layouts.json`](layouts.json): 18 cooldown slots and 11 quickslots.
+Layout `ninja-succession:el` in [`layouts.json`](layouts.json): 18 cooldown slots and 12 quickslots.
 The link to `ninja-succession/EL` there holds the step numbers each slot
 serves and the inputs that differ from a skill's usual one.
 

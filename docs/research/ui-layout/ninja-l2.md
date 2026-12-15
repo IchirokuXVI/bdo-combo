@@ -192,6 +192,7 @@ The icon file is named by the page, not always by the skill's codex id:
 | GG | 3117 | pnw_skill_3117 |
 | BJ | 700 | pnw_skill_0700 |
 | CC | 1701 (2080 uses the same icon) | pnw_skill_1701 |
+| TC | 1670 | pnw_skill_1668 |
 
 Address: `https://bdocodex.com/items/new_icon/04_pc_skill/01_pc_skill/13_pnw_skill/<icon file>.webp`.
 The icons are the game's art (Pearl Abyss); kept for this research only.
@@ -272,7 +273,7 @@ Placement (the user's, with the left cluster moved 100 px further left at the us
 | Shadow Slash | −350 | one cell in the row the chain and the middle column leave empty: after FB (steps 7, 22) and before FC in the middle (step 15) |
 | 2nd pass only | −400, 25 px under the chain | RR DF |
 | Middle | −300 | BS DC MD SM (gap) FC BH GC |
-| Buff | 200 | Malicious Cut, up and left of the movement column |
+| Buff | 200 | Malicious Cut, up and left of the movement column; Target Chase right of it, above the movement column (user, 2026-12-15: next to the class buff) |
 | Movement | 250 | NS GG BO CC BJ |
 | Fillers, then PvP | 325 | CS SC, 25 px gap, DD TK |
 
@@ -301,19 +302,31 @@ Icons: `pnw_skill_<codex_id>.webp`, saved as `icons/<code>.webp`.
 | 3 | Shadow Clone | needs a quickslot |
 | 4 | Death's Descent | needs a quickslot |
 | 5 | Throwing Kick | needs a quickslot |
-| 6 | Concealment | needs its own quickslot: many players have it locked; rarely used in combat, so last of the group (user, 2026-12-15) |
-| 7 | Malicious Cut | class buff |
+| 6 | Malicious Cut | class buff; on the user's F4 (user, 2026-12-15) |
+| 7 | Target Chase | no Stamina while sprinting; on the user's F1 (user, 2026-12-15) |
 | 8 | Ninja Step | has a key; on a quickslot to show its cooldown |
 | 9 | Block Jump | same |
 | 10 | Fox Claw | repeat of a skill in a cooldown slot |
+| 13 | Concealment | needs its own quickslot: many players have it locked; rarely used in combat. Moved off 6 for the class buff; 13 is the first quickslot free in every layout (agent's pick, 2026-12-15) |
 
 Ninja Step and Block Jump at 8 and 9 fit none of the user's three groups; placing
 them between the buff and the repeat is the agent's pick.
 
+The user binds quickslots 6 and 7 to F4 and F1
+([`edit-experiments.md`](../ui-file/edit-experiments.md), 2026-12-15).
+The app does not change keybinds ([decision 0007](../../../specs/decisions/0007-slot-contents-and-keybinds.md)),
+so the class buff on F4 and Target Chase on F1 come from the slot each skill is put in.
+
+Target Chase III ([BDO Codex 1670](https://bdocodex.com/us/skill/1670/), read 2026-12-15):
+↓ + Q, cooldown 20 s, MP 30, no Stamina and Sprint speed +20% for 20 s, not
+out of combat, can be added to a quickslot (Ninja: with the shortsword).
+On PC ↓ is S, and S + Q is also Shuriken Flight in Succession, so the
+quickslot is how it is used here; which one S + Q casts is `unverified`.
+
 ### Positions and slots (layout E)
 
 Layout `ninja-succession:l2-e` in [`layouts.json`](layouts.json): 19
-cooldown slots and 10 quickslots. The link to `ninja-succession/L2` there
+cooldown slots and 11 quickslots. The link to `ninja-succession/L2` there
 holds the step numbers each slot serves and the inputs shown on BM, BH and
 DF.
 
@@ -329,7 +342,7 @@ contents to the Ninja's character file by
 screenshot): every icon in its planned place, so `CDn` = `SlotNo` + 1 and
 `QSn` = file `Key` n − 1 hold. The keys a player presses are their own
 quickslot bindings, which the app keeps (decision 0007); the "key" numbers in
-"Quickslot keys (layout E)" are slot numbers QS1 to QS10. Unused slots are
+"Quickslot keys (layout E)" are slot numbers QS1 to QS13. Unused slots are
 hidden (decision 0007), among them CD4 (Ninja Step, kept in the file). A
 quickslot's box is 15 px taller than its icon (the key label sits on top),
 so it is placed 15 px higher than its cell.

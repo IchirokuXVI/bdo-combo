@@ -54,7 +54,7 @@ COOLDOWN = {
 # in-game labels, 2026-12-15). Keybinds (KeyboardKey) and Memo are never written:
 # they are kept from the slot's line, or from --keybinds-from (decision 0007).
 QUICK = {
-    "BS": 4707, "GC": 4038, "SC": 3116, "DD": 3107, "TK": 3105, "CC": 1701, "MC": 4691,
+    "BS": 4707, "GC": 4038, "SC": 3116, "DD": 3107, "TK": 3105, "CC": 1701, "MC": 4691, "TC": 1670,
     "NS": 1684, "BJ": 700, "FC": 4720, "M": 4711, "FB": 4721, "SF": 4715, "ST": 3111,
 }
 # Code -> memo key. Memos are keyed by the game's base skill number, not the rank id
