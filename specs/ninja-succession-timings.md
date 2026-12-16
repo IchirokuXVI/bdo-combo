@@ -211,7 +211,12 @@ Each of these needs research in game (or new footage):
   (`../docs/research/ninja-succession/practice-c1-2026-12-15.md`).
   Deciding this may need damage per variant, not per skill.
 - Whether the first hit of Beheading the Dead lands both of its two hits in
-  14 frames. Its damage is counted as 6804% × 2.
+  14 frames. Its damage is counted as 6804% × 2. In S21 Shuriken Malice
+  started 19 to 21 frames after it and it kept exactly half its hits (2 of
+  4 per target); the earliest Malice there was 12 to 19 frames, at attack
+  speed 4 with no buff
+  (`../docs/research/ninja-succession/practice-beheading-2026-12-15.md`).
+  Still open: whether both hits land at 14.
 - Whether Evasive Malice really takes 30 frames before skills other than
   Shadow Stomp and Shadow Slash, or only before quick slot skills.
 - Times for the skills listed as not usable, above all Dark Frenzy and the

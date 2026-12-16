@@ -125,7 +125,15 @@ share  = 35.97% Fox Claw, 64.03% Black Moonlight
 
 - Which attack speed the sheet's frame counts correspond to, and how frames
   scale with attack speed. Needed before the app can change attack speed.
-  Needs research, online and in game.
+  Needs research, online and in game. Measured for Decapitation and Moon
+  Dive at +15%, +20%, +35% and +45% (S22, S23): frames fall by less than
+  dividing by (1 + attack speed); a part-fixed fit matches within 0.6 frames
+  (`../docs/research/ninja-succession/practice-attack-speed-2026-12-16.md`).
+  S24 adds five skills: how much a buff shortens a skill differs by skill,
+  from about plain division (Fox Claw, Red Rain) to much less (Beheading
+  the Dead) (`../docs/research/ninja-succession/practice-ninja-step-2026-12-16.md`).
+  No published formula was found. The in-game frame rate also changes
+  combo speed (community tests); our footage is all at 60 FPS.
 - Whether a skill cut short by the next one still deals all its hits. The
   formula counts all hits of every use; S20 shows Decapitation and Moon Dive
   losing hits when cut early

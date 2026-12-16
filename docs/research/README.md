@@ -20,6 +20,10 @@ Every file states the date, region and patch it was checked against.
 | [ninja-succession/combos.md](ninja-succession/combos.md) | Combos with total DPS and per-skill breakdown | 2026-12-14 |
 | [ninja-succession/frame-measurements.md](ninja-succession/frame-measurements.md) | Skill timings measured frame by frame from two combo videos, compared with the DPS sheet | 2026-12-14 |
 | [ninja-succession/practice-c1-2026-12-15.md](ninja-succession/practice-c1-2026-12-15.md) | The owner's practice recording (S20): Decapitation and Moon Dive times, hits lost to early cancels, how the combat analyzer computes DPS and per-hit damage | 2026-12-15 |
+| [ninja-succession/practice-beheading-2026-12-15.md](ninja-succession/practice-beheading-2026-12-15.md) | The owner's Beheading recording (S21): Beheading the Dead before Ghost Greeting and Shuriken Malice, hits kept when cut short | 2026-12-15 |
+| [ninja-succession/practice-ghost-greeting-2026-12-16.md](ninja-succession/practice-ghost-greeting-2026-12-16.md) | The owner's recording with an input log (S22): whole-skill times before Ghost Greeting at attack speed 4 | 2026-12-16 |
+| [ninja-succession/practice-attack-speed-2026-12-16.md](ninja-succession/practice-attack-speed-2026-12-16.md) | Decapitation and Moon Dive at four attack speeds (S22, S23), and a fit of frames against attack speed | 2026-12-16 |
+| [ninja-succession/practice-ninja-step-2026-12-16.md](ninja-succession/practice-ninja-step-2026-12-16.md) | The owner's recording with Ninja Step as follow-up (S24): skill times without and with attack speed buffs, how much each skill speeds up | 2026-12-16 |
 | [ninja-succession/freestyle.md](ninja-succession/freestyle.md) | Freestyle footage: two boss fights by different players (skill counts, pairs, cancels, cooldown use, downtime) and timed string demonstrations | 2026-12-15 |
 | [ninja-succession/cancels.md](ninja-succession/cancels.md) | Cancels, fast casts and flows as stated by players, with measured frames where known | 2026-12-14 |
 | [ninja-succession/strings.md](ninja-succession/strings.md) | Skill strings and which ones are compatible | 2026-12-14 |
