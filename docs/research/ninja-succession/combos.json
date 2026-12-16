@@ -1,7 +1,7 @@
 {
- "checked": "2026-12-15",
+ "checked": "2026-12-16",
  "region": "NA/EU",
- "patch": "live as of 2026-12-15",
+ "patch": "live as of 2026-12-16",
  "skills": {
   "BH1": {"name": "Beheading the Dead, first hit", "short": "Beheading", "row": null, "of": "BH"},
   "BH": {"name": "Beheading the Dead", "short": "Beheading", "row": "T16"},
@@ -255,6 +255,15 @@
    "note": "Easy on the fingers: neighbours share keys (Shift: Decapitation, Moon Dive; RMB: Fatal Blow, Red Rain, Fox Claw, Beheading)"
   },
   {
+   "id": "C5",
+   "kind": "combo",
+   "name": "Cancel combo, Beheading opener",
+   "seq": "BH1 M FB SS HA EM ST CT DC MD SM BS FC BM GC SF RR M EM",
+   "strings": ["OP1", "ST03", "ST12", "ST07", "ST04", "ST08", "ST09"],
+   "source": "computed: scripts/research/ninja_combo_search.py",
+   "note": "--min 9 --max 12 --buffs 1.5, with whole-skill times (2026-12-16). Every link is a timed cancel or flow; buffs up by 0.75 s"
+  },
+  {
    "id": "L1",
    "kind": "loop",
    "name": "Loop of about 22 s, also the long loop",
@@ -269,6 +278,14 @@
    "seq": "CT ~FC BM SF M FB SS HA EM ST ~BS ~DC MD SM SS ~FC BH GC SF M FB SS ~EM ST RR DF",
    "source": "computed: scripts/research/ninja_loop_search.py",
    "note": "--anneal --maxwait 0 --tmin 13 --tmax 17 --buffcap 9.5 --seed 1; started at its best point (--check ... --rotate). Every wait is 0 frames"
+  },
+  {
+   "id": "CL",
+   "kind": "loop",
+   "name": "Cancel loop, buff opener",
+   "seq": "~FB SS M EM ST CT BS FC BH GC ~DC MD SM FB SS M RR FC BM SF ~DF",
+   "source": "computed: scripts/research/ninja_loop_search.py",
+   "note": "--anneal L2 --lead \"FB SS M EM\" --fullpen 300 --tmin 12 --tmax 25 --buffcap 9.5 --front 1 --seed 3, with whole-skill times (2026-12-16); steps 14 and 15 then swapped (same time) so Fatal Blow, Shadow Slash, Malice repeats steps 1 to 3. Starts with opener OP3. Every wait is 0 frames; only Dark Frenzy loses time by playing in full"
   },
   {
    "id": "EL",

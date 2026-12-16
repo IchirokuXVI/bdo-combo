@@ -39,7 +39,7 @@ def timeline(cid):
                 a = items[i - 1][0]
                 if w:
                     ready = last[L.K(s)] + L.need[s] if L.K(s) in last else 0
-                    T = max(T + L.GEN[a], ready)
+                    T = max(T + L.full(a), ready)
                 else:
                     T += L.t(a, s)
             last[L.K(s)] = T

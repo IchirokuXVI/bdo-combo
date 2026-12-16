@@ -215,6 +215,10 @@ const GEN={BH1:null,M:18,EM:30,HA:null,BM:37,BS:33,CT:17,FB:11,SF:42,MD:null,DC:
 const OVR={'BH1>M':14,'BH1>EM':14,'M>EM':3,'M>ST':13,'EM>ST':23,'EM>SS':24,'HA>EM':11,'HA>M':17,'BM>SF':35,'BS>SF':34,
 'CT>SM':16,'CT>DC':20,'FB>FC':22,'DC>MD':57,'MD>SM':38,'FC>BM':30,'FC>BH':30,'SS>HA':8,'RR>DF':69,'DF>FC':122};
 const END={EM:24}; // last skill of the combo, cancel mode
+// whole-skill time, nothing cutting it short (+35% attack speed; specs/ninja-succession-timings.md, Whole-skill times).
+// Used where a skill plays in full: at a wait and at the end of a combo.
+const WHOLE={RR:79.6,DF:140.8,FC:53.6,BH:78.8,BS:35.2,BM:57.4,DC:69.7,MD:56.9};
+const FULL=c=>WHOLE[c]??GEN[c];
 const NEED={HA:['SS'],BH:['FC','SM','AS','GG'],BM:['FC','BH','SS','SM','AS','GG'],ST:['M','EM','SF','CT','SM','FB','AS','GS','GG'],CC:['SM'],AS:['SM','EM','CT','BM','BH','BH1','BO']};
 const NOT={FC:['CT','HA','M','EM','GC','DC','MD','CC']};
 const STRONG=new Set(`BH1-M M-FB FB-SS SS-HA HA-EM EM-BS BS-FC FC-BM BM-GC GC-SF SF-M M-ST ST-CT CT-DC DC-MD MD-SM SM-FB FB-RR RR-M M-EM
@@ -294,12 +298,12 @@ function build(ids,o=st){
     const p=steps[i-1];let wait=0,pre=p?p.c:null;
     if(p){
       if(s.w){
-        if(GEN[p.c]==null)bad.push({i,bi:s.bi,why:'Cannot wait after '+nm(p.c)});
-        p.f=GEN[p.c]??tt(p.c,s.c);
+        if(FULL(p.c)==null)bad.push({i,bi:s.bi,why:'Cannot wait after '+nm(p.c)});
+        p.f=FULL(p.c)??tt(p.c,s.c);
         const t0=p.start+p.f;let sh=0;
         for(let j=i;j<flat.length&&flat[j].bi===s.bi;j++){const k=K(flat[j].c);if(k in last)sh=Math.max(sh,last[k]+need(flat[j].c)-(t0+flat[j].off))}
         wait=Math.max(0,sh);pre=null;
-      }else p.f=!s.first?tt(p.c,s.c):((o.cancel||MV.has(s.c))&&ok(p.c,s.c)?tt(p.c,s.c):GEN[p.c]);
+      }else p.f=!s.first?tt(p.c,s.c):((o.cancel||MV.has(s.c))&&ok(p.c,s.c)?tt(p.c,s.c):FULL(p.c));
       if(fx)p.f=fx[i-1]/o.m;
       T=p.start+p.f+wait;
     }
@@ -316,18 +320,18 @@ function build(ids,o=st){
     if(o.loop){
       const req=Math.max(...Object.keys(last).map(k=>last[k]+need(k)-first[k]));
       const cancel=o.cancel&&ok(l.c,f0.c)&&!f0.w;
-      l.f=cancel?tt(l.c,f0.c):GEN[l.c];
+      l.f=cancel?tt(l.c,f0.c):FULL(l.c);
       let pre=l.c;
       if(l.start+l.f<req-1e-9||f0.w){
-        if(o.wait||f0.w){l.f=GEN[l.c];endWait=Math.max(0,req-(l.start+(l.f??0)));pre=null;if(l.f==null){bad.push({i:steps.length-1,bi:l.bi,why:'Cannot wait after '+nm(l.c),wrap:1});l.f=0}}
+        if(o.wait||f0.w){l.f=FULL(l.c);endWait=Math.max(0,req-(l.start+(l.f??0)));pre=null;if(l.f==null){bad.push({i:steps.length-1,bi:l.bi,why:'Cannot wait after '+nm(l.c),wrap:1});l.f=0}}
         else{const s=(req-l.start-l.f)*o.m/60;bad.push({i:0,bi:0,wrap:1,why:'Loop breaks: the start is on cooldown for '+s.toFixed(2)+' s more'});}
       }
       if(o.entry){const r=rule(pre,f0.c);if(r){bad.push({i:0,bi:0,why:'Loop: '+r,wrap:1});f0.why=f0.why||r}}
-    }else l.f=fx?fx[steps.length-1]/o.m:o.cancel?(END[l.c]??GEN[l.c]):GEN[l.c];
+    }else l.f=fx?fx[steps.length-1]/o.m:o.cancel?(WHOLE[l.c]??END[l.c]??GEN[l.c]):FULL(l.c);
     if(l.f==null)l.f=0;
     end=l.start+l.f+endWait;
   }
-  steps.forEach((s,i)=>{s.cut=GEN[s.c]==null||s.f<GEN[s.c];if(fx){s.fx=fx[i];s.cut=false}});
+  steps.forEach((s,i)=>{s.cut=FULL(s.c)==null||s.f<FULL(s.c);if(fx){s.fx=fx[i];s.cut=false}});
   const waits=steps.reduce((a,s)=>a+s.wait,0)+endWait;
   return {steps,T:end,dmg,bad,last,endWait,waits,secs:end*o.m/60,fx:!!fx};
 }
