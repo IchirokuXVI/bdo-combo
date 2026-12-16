@@ -34,7 +34,7 @@ Damage includes the buff damage bonus of ninja_combo_search.py (user,
 steady state: each pass starts with the effects left from the pass before
 (loop_dmg). The opening (front) starts from nothing up. The beam counts the
 bonus from a cold start while it builds a chain and scores a closed loop in
-its steady state.
+its steady state. --nobonus leaves the bonus out.
 
 Usage:
   python ninja_loop_search.py                  # search, max 41 skills
@@ -72,7 +72,11 @@ K = lambda s: CDKEY.get(s, s)
 FILL = {K(s): max([t(s, b) for b in SKILLS if ok(s, b)] + [full(s) or 0]) / need[s] for s in SKILLS}
 
 
-MAXB = 1 + sum(base.BONUS.values())  # every effect up: the most the bonus can add
+
+
+def maxb():
+    """Every effect up: the most the bonus can multiply damage by."""
+    return 1 + sum(base.BONUS.values())
 
 
 def bonus(T, ap):
@@ -164,14 +168,14 @@ def search(maxlen, beam, lam, tmin=0.0, tmax=1e9, maxwait=1e9, maxwaits=99, mu=0
                 req = max(last[k] + need[k] - first[k] for k in last)
                 if ok(a, f):
                     L = T + t(a, f)
-                    if L >= req - 1e-9 and lo <= L <= hi and dmg * MAXB / L > best[0] and buff_ok(seq, buffcap):
+                    if L >= req - 1e-9 and lo <= L <= hi and dmg * maxb() / L > best[0] and buff_ok(seq, buffcap):
                         r = check(seq)
                         if r and r[0] / r[1] > best[0]:
                             best = (r[0] / r[1], seq)
                 if full(a) is not None and f not in NEEDS_PRED and nw < maxwaits:
                     L = max(T + full(a), req)
                     q = ('~' + f,) + seq[1:]
-                    if L - (T + full(a)) <= maxwait and lo <= L <= hi and dmg * MAXB / L > best[0] \
+                    if L - (T + full(a)) <= maxwait and lo <= L <= hi and dmg * maxb() / L > best[0] \
                             and buff_ok(q, buffcap):
                         r = check(q)
                         if r and r[0] / r[1] > best[0]:
@@ -441,7 +445,10 @@ if __name__ == '__main__':
     ap.add_argument('--lead', default='', help='with --anneal: skills kept at the start of the loop (an opener)')
     ap.add_argument('--fullpen', type=float, default=0, help='with --anneal: score penalty (%%/s) per skill played in full')
     ap.add_argument('--margin', type=float, default=1.04, help='counted time = best frames x this (1.016: about +40%% attack speed)')
+    ap.add_argument('--nobonus', action='store_true', help='leave the buff damage bonus out')
     a = ap.parse_args()
+    if a.nobonus:
+        base.nobonus()
     if a.margin != M:
         M = a.margin
         need = {s: CD[s] * 60 / M for s in DMG}

@@ -24,8 +24,11 @@ Usage:
 
 Buff damage bonus (user, 2026-12-16; specs/dps-method.md): while an effect is
 up, every skill that starts gets more damage: attack speed +15% (Shadow Slash,
-Ghost Claw) +7%, DP debuff (Beheading, Decapitation, Red Rain) +5%, melee AP
-+20 (Fatal Blow, Moon Dive) +4%; added together, +16% with all three. An effect
+Ghost Claw), DP debuff (Beheading, Decapitation, Red Rain), melee AP +20
+(Fatal Blow, Moon Dive), each by its value in BONUS below, added together.
+The values are the user's estimates, to be replaced by in-game measurements;
+BONUS is the only place they are written (build_combo_builder.py copies them
+into the combo builder). --nobonus leaves the bonus out (every value 0). An effect
 lasts 10 s from the start of the skill that applies it and helps the skills
 after that one. Times do not change. --have AS,AP,DP sets effects already up
 at the start of the combo (CODE=s: s seconds left, default 10).
@@ -89,6 +92,9 @@ def pairset(s): return {tuple(p.split('-')) for p in s.split()}
 # Smokescreen may continue into any skill (user, 2026-12-15).
 PAIRS=pairset(STRONG)|{('SM',x) for x in DMG}
 BUFF_S=10  # every effect lasts 10 s
+def nobonus():
+    """Leave the buff damage bonus out: every value 0. The buffs are still checked."""
+    for e in BONUS: BONUS[e]=0
 def mult(T,ap):
     """Damage factor of a skill starting at T (best frames): ap = {effect: start of its last application}."""
     return 1+sum(BONUS[e] for e,t0 in ap.items() if (T-t0)*M/60<BUFF_S-1e-9)
@@ -233,7 +239,8 @@ def search(opener,window_s,beam=40000,min_s=None,accept=None):
 
 # Buffs a combo must keep up (user, 2026-12-15; skills.md Table 1), as in ninja_loop_search.
 BUFFS={'attack speed +15%':{'SS','GC'},'melee AP +20':{'FB','MD'},'DP debuff':{'BH','BH1','DC','RR'}}
-# Damage bonus while each is up (user, 2026-12-16), and the codes --have takes.
+# Damage bonus while each is up, and the codes --have takes. Values: the user's
+# estimates (2026-12-16), unverified; to be measured in game, then changed here only.
 BONUS={'attack speed +15%':0.07,'melee AP +20':0.04,'DP debuff':0.05}
 BUFF_KEY={'AS':'attack speed +15%','AP':'melee AP +20','DP':'DP debuff'}
 START={}  # code -> seconds left at the start of the combo (--have)
@@ -261,8 +268,10 @@ if __name__=='__main__':
     ap.add_argument('--strings',action='store_true',help='print the Openers and Strings tables')
     ap.add_argument('--buffs',type=float,metavar='S',help='with --min: every buff applied within S s and renewed every 9.5 s')
     ap.add_argument('--have',default='',metavar='AS,AP,DP',help='effects already up at the start; CODE=s for s seconds left (default 10)')
+    ap.add_argument('--nobonus',action='store_true',help='leave the buff damage bonus out (timings and buff checks unchanged)')
     a=ap.parse_args()
     M=a.margin
+    if a.nobonus: nobonus()
     for x in filter(None,a.have.split(',')):
         k,_,v=x.partition('=');START[k.strip().upper()]=float(v or BUFF_S)
     if a.weak: PAIRS|=pairset(WEAK)

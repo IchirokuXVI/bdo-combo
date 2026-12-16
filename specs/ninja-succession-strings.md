@@ -81,7 +81,10 @@ debuff and the down attack buff are not modelled
 ### Buff damage bonus and the choice of opener
 
 Since 2026-12-16 the three checked effects raise damage while they are up
-(rule and values: `dps-method.md`). An opener has no bonus of its own: it
+(rule and values: `dps-method.md`). The values are the user's estimates,
+not measured, so the figures below show how the search uses buffs, not
+final damage; they change when the values do. `--nobonus` (scripts) or
+"Buff damage bonus" off (combo builder) gives the figures without it. An opener has no bonus of its own: it
 is worth playing because it puts the three effects up early, so the skills
 after it deal up to +16%. The combo builder and the search take the effects
 the player already has at the start (`--have` in `ninja_combo_search.py`);

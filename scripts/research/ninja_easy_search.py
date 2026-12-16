@@ -168,7 +168,10 @@ if __name__ == '__main__':
     ap.add_argument('--seeds', type=int, default=4); ap.add_argument('--maxwait', type=float, default=30)
     ap.add_argument('--maxwaits', type=int, default=2); ap.add_argument('--buffcap', type=float, default=9.5)
     ap.add_argument('--start')
+    ap.add_argument('--nobonus', action='store_true', help='leave the buff damage bonus out')
     a = ap.parse_args()
+    if a.nobonus:
+        base.nobonus()
     if a.rate:
         q = L.resolve(a.rate).split()
         report('as loop' if a.loop else 'as combo', q, a.loop)
