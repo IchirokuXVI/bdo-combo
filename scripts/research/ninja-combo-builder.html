@@ -9,6 +9,10 @@
   and scripts/research/ninja_combo_search.py (damage: docs/research/ninja-succession/skills.md Table 2).
   Run: python scripts/research/build_combo_builder.py, then open
   ninja-combo-builder.html in a browser. No dependencies besides a Google Font.
+  Buff damage bonus (user, 2026-12-16; specs/dps-method.md): while attack speed
+  +15% is up a skill deals +7%, the DP debuff +5%, melee AP +20 +4% (added).
+  Each effect lasts 10 s from the start of the skill that applies it and helps
+  the skills after it. The player can mark effects already up at the start.
 -->
 <html lang="en">
 <head>
@@ -87,6 +91,10 @@ tr.wr td{color:var(--mute);font-style:italic}
 .bf{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
 .bf b{font-weight:600}.bf span{color:var(--mute);font-variant-numeric:tabular-nums}
 .bf.bad b,.bf.bad span{color:var(--acc)}.bf.tight span{color:var(--acc)}
+.have{display:flex;flex-direction:column;gap:6px;margin:0 0 10px;font-size:14px}
+.have label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.have input[type=number]{width:4.5em;font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:2px 6px}
+.bon{color:var(--mute);font-size:12px;margin-left:4px}
 .cds{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px 14px;font-size:13px}
 .cd{display:grid;grid-template-columns:1fr auto;gap:2px 6px}
 .cd i{grid-column:1/-1;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
@@ -161,7 +169,8 @@ footer{color:var(--mute);font-size:13px;padding:0 16px 32px}
     </section>
     <section>
       <h2>Buffs and debuff</h2>
-      <p class="sub">Each lasts 10 s. The longest stretch between two uses should stay under 10 s; loops are built with at most 9.5 s, to leave room for imprecise play.</p>
+      <p class="sub">Each lasts 10 s from the start of the skill that applies it. While one is up, every later skill deals more damage: attack speed +7%, DP debuff +5%, melee AP +4%, so +16% with all three. Timings do not change. The longest stretch between two uses should stay under 10 s; loops are built with at most 9.5 s, to leave room for imprecise play.</p>
+      <div class="have" id="have"></div>
       <div id="bufs"></div>
     </section>
     <section>
@@ -170,7 +179,7 @@ footer{color:var(--mute);font-size:13px;padding:0 16px 32px}
     </section>
   </div>
 </main>
-<footer class="wrap">Damage is expected skill damage % (tooltip × crit, no Black Spirit's Rage), time is best measured frames × margin at 60 fps. Method: specs/dps-method.md. Times and rules: specs/ninja-succession-timings.md (decision 0003). Region NA/EU, PvE, data checked 2026-12-15. All results are estimates.</footer>
+<footer class="wrap">Damage is expected skill damage % (tooltip × crit, no Black Spirit's Rage), plus the buff damage bonus (user's values, 2026-12-16), time is best measured frames × margin at 60 fps. Method: specs/dps-method.md. Times and rules: specs/ninja-succession-timings.md (decision 0003). Region NA/EU, PvE, data checked 2026-12-15. All results are estimates.</footer>
 
 <script>
 {
@@ -238,7 +247,9 @@ for(const c of MOVE)B[c]={id:c,seq:[c],kind:'one'};
 for(const c in SK)B['S:'+c]={id:'S:'+c,seq:[c],kind:'one'};
 // a loop written as skills: '~X' waits before X
 // buffs a combo must keep up, 10 s each (docs/research/ninja-succession/skills.md Table 1)
-const BUF=[['Attack speed +15%',['SS','GC']],['Melee AP +20',['FB','MD']],['DP debuff (damage reduction −20)',['BH','BH1','DC','RR']]];
+// [name, skills that apply it, damage bonus while up (user, 2026-12-16), code]
+const BUF=[['Attack speed +15%',['SS','GC'],0.07,'AS'],['Melee AP +20',['FB','MD'],0.04,'AP'],['DP debuff (damage reduction −20)',['BH','BH1','DC','RR'],0.05,'DP']];
+const BUF_S=10;
 const RAW=q=>q.split(' ').map(x=>{const c=x.replace('~','');return (x[0]==='~'?'~':'')+(SINGLE.includes(c)?c:'S:'+c)}).join(' ');
 for(const c of SINGLE)B[c]={id:c,seq:[c],kind:'one'};
 // A combo as blocks: its strings where its 'strings' list names them (in order; a
@@ -280,7 +291,8 @@ function rule(p,b){
 const ok=(a,b)=>(STRONG.has(a+'-'+b)||a==='SM'||MV.has(b)&&CAN[b].includes(a))&&!rule(a,b)&&tt(a,b)!=null;
 const bid=x=>x.replace('~','');
 
-let st={blocks:[],m:1.04,cancel:false,entry:true,loop:false,wait:false};
+// have: effects already up at the start of a combo, code -> seconds left (0 = not up)
+let st={blocks:[],m:1.04,cancel:false,entry:true,loop:false,wait:false,have:{AS:0,AP:0,DP:0}};
 try{const s=JSON.parse(localStorage.getItem('ninjaCombo.v1'));if(s&&Array.isArray(s.blocks))st={...st,...s,blocks:s.blocks.filter(id=>B[bid(id)])}}catch(e){}
 const save=()=>{try{localStorage.setItem('ninjaCombo.v1',JSON.stringify(st))}catch(e){}};
 
@@ -332,6 +344,17 @@ function build(ids,o=st){
     end=l.start+l.f+endWait;
   }
   steps.forEach((s,i)=>{s.cut=FULL(s.c)==null||s.f<FULL(s.c);if(fx){s.fx=fx[i];s.cut=false}});
+  // Buff damage bonus. ap: code -> start (frames) of the effect's last application.
+  // A combo starts from the effects the player marked; a loop from its own pass before.
+  const ap={};
+  if(o.loop){for(const [,src,,k] of BUF){const ts=steps.filter(s=>src.includes(s.c));if(ts.length)ap[k]=ts[ts.length-1].start-end}}
+  else for(const [,,,k] of BUF){const left=(o.have||{})[k]||0;if(left>0)ap[k]=(left-BUF_S)*60/o.m}
+  dmg=0;
+  for(const s of steps){
+    s.bonus=BUF.reduce((a,[,,b,k])=>a+(k in ap&&(s.start-ap[k])*o.m/60<BUF_S-1e-9?b:0),0);
+    s.d=SK[s.c][2]*(1+s.bonus);dmg+=s.d;
+    for(const [,src,,k] of BUF)if(src.includes(s.c))ap[k]=s.start;
+  }
   const waits=steps.reduce((a,s)=>a+s.wait,0)+endWait;
   return {steps,T:end,dmg,bad,last,endWait,waits,secs:end*o.m/60,fx:!!fx};
 }
@@ -370,6 +393,10 @@ function render(){
   const cur=build(st.blocks);
   const q=$('q').value.trim().toLowerCase();
   $('m').value=String(st.m);for(const k of ['cancel','entry','loop','wait'])$(k).checked=st[k];
+  if(!document.activeElement||!document.activeElement.closest('#have'))
+  $('have').innerHTML=st.loop?'<span class="sub">A loop starts with the effects left from its pass before.</span>':'<span class="sub">Already up at the start of the combo:</span>'+BUF.map(([n,,b,k])=>{const v=st.have[k]||0;
+    return `<label><input type="checkbox" data-hk="${k}" ${v>0?'checked':''}> ${esc(n)} <span class="bon">+${Math.round(b*100)}%</span>
+      <input type="number" data-hs="${k}" min="0.1" max="10" step="0.1" value="${v>0?v:10}" ${v>0?'':'disabled'} aria-label="${esc(n)}: seconds left"> s left</label>`}).join('');
   const dps=cur.secs?cur.dmg/cur.secs:0;
   // Opening: the shortest run of whole skills from the start lasting at least 10 s (for players who stop early)
   let op=null;
@@ -395,14 +422,15 @@ function render(){
   const wrow=f=>f>0?`<tr class="wr"><td></td><td>Wait<small>until the next skill is off cooldown</small></td><td></td><td>${f.toFixed(1)}</td><td>0</td><td class="hide-s"></td></tr>`:'';
   $('steps').innerHTML=cur.steps.length?`<table><thead><tr><th>#</th><th>Skill</th><th>Start s</th><th>Frames</th><th>Damage %</th><th class="hide-s">Share</th></tr></thead><tbody>${
     cur.steps.map((s,i)=>wrow(s.wait)+`<tr class="${s.first&&i?'blk':''} ${badI.has(i)?'bad':''}"><td>${i+1}</td><td>${esc(nm(s.c))}<small>${esc(SK[s.c][1])}${s.why?' · '+esc(s.why):''}</small></td>
-      <td>${s2(s.start*st.m/60)}</td><td>${s.fx?`<span title="As played in the video">${s.fx}</span>`:s.cut?`<span class="cut" title="Cut short by the next skill">${s.f}</span>`:s.f}</td><td>${fmt(s.d)}</td><td class="hide-s">${(s.d/cur.dmg*100).toFixed(1)}%</td></tr>`).join('')
+      <td>${s2(s.start*st.m/60)}</td><td>${s.fx?`<span title="As played in the video">${s.fx}</span>`:s.cut?`<span class="cut" title="Cut short by the next skill">${s.f}</span>`:s.f}</td><td>${fmt(s.d)}${s.bonus?`<span class="bon">+${Math.round(s.bonus*100)}%</span>`:''}</td><td class="hide-s">${(s.d/cur.dmg*100).toFixed(1)}%</td></tr>`).join('')
     +wrow(cur.endWait)}</tbody></table>`:'<div class="empty">Empty. Pick a ready combo, or start with an opener string such as OP1.</div>';
-  $('bufs').innerHTML=cur.steps.length?BUF.map(([n,src])=>{
-    const ts=cur.steps.filter(s=>src.includes(s.c)).map(s=>s.start);
+  $('bufs').innerHTML=cur.steps.length?BUF.map(([n,src,,k])=>{
+    const left=st.loop?0:st.have[k]||0;
+    const ts=(left>0?[(left-BUF_S)*60/st.m]:[]).concat(cur.steps.filter(s=>src.includes(s.c)).map(s=>s.start));
     if(!ts.length)return `<div class="bf bad"><b>${esc(n)}</b><span>never applied</span></div>`;
     const g=[...ts.slice(1).map((t,i)=>t-ts[i]),st.loop?ts[0]+cur.T-ts[ts.length-1]:cur.T-ts[ts.length-1]];
     const mx=Math.max(...g)*st.m/60,bad=mx>10,tight=mx>9.5;
-    const first=st.loop?'':` · first at ${s2(ts[0]*st.m/60)} s`;
+    const first=st.loop?'':left>0?` · up at the start, ${s2(left)} s left`:` · first at ${s2(ts[0]*st.m/60)} s`;
     return `<div class="bf ${bad?'bad':tight?'tight':''}"><b>${esc(n)}</b><span>${bad?'drops: ':''}longest gap ${s2(mx)} s${first}</span></div>`}).join(''):'<span class="sub">Nothing used yet.</span>';
   const used=Object.keys(cur.last);
   $('cdh').textContent=st.loop?'Cooldowns when the loop restarts':'Cooldowns at the end of the combo';
@@ -424,6 +452,12 @@ $('clear').onclick=()=>{st.blocks=[];render()};
 $('m').onchange=e=>{st.m=+e.target.value;render()};
 for(const k of ['cancel','entry','loop','wait'])$(k).onchange=e=>{st[k]=e.target.checked;render()};
 $('q').oninput=render;
+$('have').addEventListener('change',e=>{
+  const k=e.target.dataset.hk||e.target.dataset.hs;if(!k)return;
+  const box=document.querySelector(`[data-hk="${k}"]`),sec=document.querySelector(`[data-hs="${k}"]`);
+  const v=Math.min(BUF_S,Math.max(0.1,+sec.value||BUF_S));
+  st.have={...st.have,[k]:box.checked?v:0};e.target.blur();render();
+});
 $('copy').onclick=async()=>{
   const r=build(st.blocks);
   const txt=['Succession Ninja '+(st.loop?'loop':'combo')+': '+s2(r.secs)+' s, '+fmt(r.dmg)+'%, '+fmt(r.dmg/r.secs)+' DPS (margin '+Math.round((st.m-1)*100)+'%'+(st.cancel?', cancels between picks':'')+(r.waits?', '+s2(r.waits*st.m/60)+' s waiting':'')+')',

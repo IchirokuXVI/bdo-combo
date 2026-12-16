@@ -24,8 +24,10 @@ community combo C1 is kept. The scripts that built them are kept and can
 search again.
 
 `time_s` is `best frames × 1.04 / 60`. Every result is `estimated`: times
-are `measured`, and back attack, add-ons, buffs and debuffs are not
-modelled.
+are `measured`, back attack and add-ons are not modelled, and buffs and
+debuffs count only as the damage bonus of
+[`dps-method.md`](dps-method.md) ("Self-buffs and debuffs"). `damage_pct`
+includes that bonus.
 
 ## Openers
 
@@ -35,12 +37,12 @@ Output of `python scripts/research/ninja_combo_search.py --strings` (first table
 
 | id | skills | inputs | frames (best) | time_s | damage_pct | dps_pct_s | what it is for | seen in |
 |---|---|---|---|---|---|---|---|---|
-| OP1 | Beheading the Dead, first hit, Shuriken Malice | Shift + E ; Q | 14 + 18 | 0.555 | 63692.46 | 114830 | Defence debuff on the first hit, then add-ons. Puts Beheading on its 10 s cooldown | S06, S12 |
-| OP2 | Shadow Slash, Fatal Blow, Red Rain | A/D + LMB ; W + LMB + RMB ; S + RMB | 11 + 11 + 71 | 1.612 | 111337.22 | 69068 | Attack speed and AP buffs, then Red Rain. Keeps Malice and Beheading for the burst | S12 |
-| OP3 | Fatal Blow, Shadow Slash, Shuriken Malice, Evasive Shuriken Malice | W + LMB + RMB ; A/D + LMB ; Q ; A/D + Q | 11 + 11 + 3 + 23 | 0.832 | 79272.98 | 95280 | Buffs, then the fast Malice cancel | S13 |
-| OP4 | Beheading the Dead, first hit, Shuriken Malice, Fatal Blow, Shadow Slash | Shift + E ; Q ; W + LMB + RMB ; A/D + LMB | 14 + 18 + 11 + 8 | 0.884 | 91649.24 | 103676 | The first four skills of the community combo (B1, C1). DP debuff, melee AP and attack speed in 0.75 s | S06, S02 (steps 1 to 4 of B1); user, 2026-12-16 |
-| OP5 | Beheading the Dead, first hit, Shuriken Malice, Fatal Blow, Shadow Slash, Heart Aiming | Shift + E ; Q ; W + LMB + RMB ; A/D + LMB ; LMB + RMB | 14 + 18 + 11 + 8 + 11 | 1.075 | 135452.48 | 126041 | OP4, then Heart Aiming: adds the evasion debuff. Every debuff on the target | S06, S02 (steps 1 to 5 of B1); user, 2026-12-16 |
-| OP6 | Beheading the Dead, first hit, Shuriken Malice, Fatal Blow, Shadow Slash, Heart Aiming, Evasive Shuriken Malice, Blade Spin | Shift + E ; Q ; W + LMB + RMB ; A/D + LMB ; LMB + RMB ; A/D + Q ; quick slot | 14 + 18 + 11 + 8 + 11 + 30 + 33 | 2.167 | 235010.38 | 108466 | OP5, then Evasive Malice into Blade Spin: adds the down attack damage buff. Every buff and debuff of the combo skills; Malicious Cut is cast before the pull | S06, S02 (steps 1 to 7 of B1); user, 2026-12-16 |
+| OP1 | Beheading the Dead, first hit, Shuriken Malice | Shift + E ; Q | 14 + 18 | 0.555 | 64975.37 | 117143 | Defence debuff on the first hit, then add-ons. Puts Beheading on its 10 s cooldown | S06, S12 |
+| OP2 | Shadow Slash, Fatal Blow, Red Rain | A/D + LMB ; W + LMB + RMB ; S + RMB | 11 + 11 + 71 | 1.612 | 121942.79 | 75647 | Attack speed and AP buffs, then Red Rain. Keeps Malice and Beheading for the burst | S12 |
+| OP3 | Fatal Blow, Shadow Slash, Shuriken Malice, Evasive Shuriken Malice | W + LMB + RMB ; A/D + LMB ; Q ; A/D + Q | 11 + 11 + 3 + 23 | 0.832 | 85216.76 | 102424 | Buffs, then the fast Malice cancel | S13 |
+| OP4 | Beheading the Dead, first hit, Shuriken Malice, Fatal Blow, Shadow Slash | Shift + E ; Q ; W + LMB + RMB ; A/D + LMB | 14 + 18 + 11 + 8 | 0.884 | 94628.99 | 107046 | The first four skills of the community combo (B1, C1). DP debuff, melee AP and attack speed in 0.75 s | S06, S02 (steps 1 to 4 of B1); user, 2026-12-16 |
+| OP5 | Beheading the Dead, first hit, Shuriken Malice, Fatal Blow, Shadow Slash, Heart Aiming | Shift + E ; Q ; W + LMB + RMB ; A/D + LMB ; LMB + RMB | 14 + 18 + 11 + 8 + 11 | 1.075 | 145440.75 | 135336 | OP4, then Heart Aiming: adds the evasion debuff. Every debuff on the target | S06, S02 (steps 1 to 5 of B1); user, 2026-12-16 |
+| OP6 | Beheading the Dead, first hit, Shuriken Malice, Fatal Blow, Shadow Slash, Heart Aiming, Evasive Shuriken Malice, Blade Spin | Shift + E ; Q ; W + LMB + RMB ; A/D + LMB ; LMB + RMB ; A/D + Q ; quick slot | 14 + 18 + 11 + 8 + 11 + 30 + 33 | 2.167 | 260927.91 | 120428 | OP5, then Evasive Malice into Blade Spin: adds the down attack damage buff. Every buff and debuff of the combo skills; Malicious Cut is cast before the pull | S06, S02 (steps 1 to 7 of B1); user, 2026-12-16 |
 
 The last frame count of each row assumes the follower used in the combos
 below; it changes with the follower (see the timings spec).
@@ -72,8 +74,36 @@ left out of every opener: it lasts 30 s with a 180 s cooldown, so it is
 cast before the pull, and its time and links are not measured. Ghost
 Greeting's attack speed +5% is left out too: it is a movement skill with
 no measured time (timings spec). Only the DP debuff, melee AP and attack
-speed are checked by the scripts; the other effects are not modelled
+speed carry a damage bonus and are checked by the scripts; the evasion
+debuff and the down attack buff are not modelled
 ([`dps-method.md`](dps-method.md)).
+
+### Buff damage bonus and the choice of opener
+
+Since 2026-12-16 the three checked effects raise damage while they are up
+(rule and values: `dps-method.md`). An opener has no bonus of its own: it
+is worth playing because it puts the three effects up early, so the skills
+after it deal up to +16%. The combo builder and the search take the effects
+the player already has at the start (`--have` in `ninja_combo_search.py`);
+with an effect already up, an opener that only applies the missing ones
+can be better, and with all three up no opener is needed.
+
+Best pass of 9 to 12 s per first string, every effect up within 1.5 s and
+renewed every 9.5 s
+(`python scripts/research/ninja_combo_search.py --min 9 --max 12 --buffs 1.5 --beam 20000 --have <effects>`, 2026-12-16):
+
+| up at the start (10 s left) | best overall | %/s | best with an opener | %/s |
+|---|---|---|---|---|
+| none | OP4 (also OP1, OP5: the same pass) | 104970 | OP4 | 104970 |
+| AP, DP (attack speed missing) | start Shuriken Flight | 107328 | OP3 (applies Fatal Blow, Shadow Slash first) | 105725 |
+| AS, DP (melee AP missing) | start Shuriken Flight | 107781 | OP4 | 105886 |
+| AS, AP (DP debuff missing) | start Shuriken Flight | 106502 | OP4 | 106047 |
+| AS, AP, DP | start Blade Spin | 108815 | OP4 | 106256 |
+
+The pass found for OP4 with nothing up is
+`BH1 M FB SS HA EM ST CT DC MD SM BS FC BM GC SF RR M EM`, 9.083 s,
+0.3% above C1. Without the bonus it was 91600, 0.35% above C1, so the
+bonus does not change which pass wins from an empty start.
 
 ## Strings
 
@@ -137,36 +167,36 @@ are opener OP4 and its first seven OP6.
 
 Output of `python scripts/research/ninja_combo_search.py --table C1`:
 
-| # | skill | input | start_s | best_frames | counted_frames | damage_pct | skill_dps_pct_s | share |
-|---|---|---|---|---|---|---|---|---|
-| 1 | Beheading the Dead, first hit | Shift + E | 0.000 | 14 | 14.6 | 38034.36 | 156735 | 4.33% |
-| 2 | Shuriken Malice | Q | 0.243 | 18 | 18.7 | 25658.10 | 82238 | 2.92% |
-| 3 | Fatal Blow | W + LMB + RMB | 0.555 | 11 | 11.4 | 20481.76 | 107422 | 2.33% |
-| 4 | Shadow Slash | A/D + LMB | 0.745 | 8 | 8.3 | 7475.02 | 53906 | 0.85% |
-| 5 | Heart Aiming | LMB + RMB | 0.884 | 11 | 11.4 | 43803.24 | 229737 | 4.99% |
-| 6 | Evasive Shuriken Malice | A/D + Q | 1.075 | 30 | 31.2 | 25658.10 | 49342 | 2.92% |
-| 7 | Blade Spin | quick slot | 1.595 | 33 | 34.3 | 73899.80 | 129195 | 8.42% |
-| 8 | Fox Claw | Shift + RMB | 2.167 | 30 | 31.2 | 43769.70 | 84172 | 4.98% |
-| 9 | Black Moonlight | Shift + C | 2.687 | 37 | 38.5 | 77930.19 | 121513 | 8.87% |
-| 10 | Ghost Claw | quick slot | 3.328 | 48 | 49.9 | 70221.58 | 84401 | 8.00% |
-| 11 | Shuriken Flight | S + Q, then LMB or RMB | 4.160 | 42 | 43.7 | 75990.46 | 104383 | 8.65% |
-| 12 | Shuriken Malice | Q | 4.888 | 13 | 13.5 | 25658.10 | 113867 | 2.92% |
-| 13 | Shadow Stomp | S + E | 5.113 | 21 | 21.8 | 19723.15 | 54184 | 2.25% |
-| 14 | Cut Throat | F | 5.477 | 20 | 20.8 | 35384.70 | 102071 | 4.03% |
-| 15 | Decapitation | Shift + Z | 5.824 | 57 | 59.3 | 75185.50 | 76099 | 8.56% |
-| 16 | Moon Dive | Shift + X | 6.812 | 38 | 39.5 | 52171.47 | 79208 | 5.94% |
-| 17 | Smokescreen | Space | 7.471 | 15 | 15.6 | 11890.14 | 45731 | 1.35% |
-| 18 | Fatal Blow | W + LMB + RMB | 7.731 | 11 | 11.4 | 20481.76 | 107422 | 2.33% |
-| 19 | Red Rain | S + RMB | 7.921 | 71 | 73.8 | 83380.44 | 67752 | 9.50% |
-| 20 | Shuriken Malice | Q | 9.152 | 3 | 3.1 | 25658.10 | 493425 | 2.92% |
-| 21 | Evasive Shuriken Malice | A/D + Q | 9.204 | 24 | 25.0 | 25658.10 | 61678 | 2.92% |
-| | **Total** | | | 555 | 577.2 | 878113.77 | **91280** | 100.00% |
+| # | skill | input | start_s | best_frames | counted_frames | buff_bonus | damage_pct | skill_dps_pct_s | share |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Beheading the Dead, first hit | Shift + E | 0.000 | 14 | 14.6 | +0% | 38034.36 | 156735 | 3.78% |
+| 2 | Shuriken Malice | Q | 0.243 | 18 | 18.7 | +5% | 26941.01 | 86349 | 2.68% |
+| 3 | Fatal Blow | W + LMB + RMB | 0.555 | 11 | 11.4 | +5% | 21505.85 | 112793 | 2.14% |
+| 4 | Shadow Slash | A/D + LMB | 0.745 | 8 | 8.3 | +9% | 8147.77 | 58758 | 0.81% |
+| 5 | Heart Aiming | LMB + RMB | 0.884 | 11 | 11.4 | +16% | 50811.76 | 266495 | 5.05% |
+| 6 | Evasive Shuriken Malice | A/D + Q | 1.075 | 30 | 31.2 | +16% | 29763.40 | 57237 | 2.96% |
+| 7 | Blade Spin | quick slot | 1.595 | 33 | 34.3 | +16% | 85723.77 | 149867 | 8.51% |
+| 8 | Fox Claw | Shift + RMB | 2.167 | 30 | 31.2 | +16% | 50772.85 | 97640 | 5.04% |
+| 9 | Black Moonlight | Shift + C | 2.687 | 37 | 38.5 | +16% | 90399.02 | 140955 | 8.98% |
+| 10 | Ghost Claw | quick slot | 3.328 | 48 | 49.9 | +16% | 81457.03 | 97905 | 8.09% |
+| 11 | Shuriken Flight | S + Q, then LMB or RMB | 4.160 | 42 | 43.7 | +16% | 88148.93 | 121084 | 8.75% |
+| 12 | Shuriken Malice | Q | 4.888 | 13 | 13.5 | +16% | 29763.40 | 132086 | 2.96% |
+| 13 | Shadow Stomp | S + E | 5.113 | 21 | 21.8 | +16% | 22878.85 | 62854 | 2.27% |
+| 14 | Cut Throat | F | 5.477 | 20 | 20.8 | +16% | 41046.25 | 118403 | 4.08% |
+| 15 | Decapitation | Shift + Z | 5.824 | 57 | 59.3 | +16% | 87215.18 | 88274 | 8.66% |
+| 16 | Moon Dive | Shift + X | 6.812 | 38 | 39.5 | +16% | 60518.91 | 91881 | 6.01% |
+| 17 | Smokescreen | Space | 7.471 | 15 | 15.6 | +16% | 13792.57 | 53048 | 1.37% |
+| 18 | Fatal Blow | W + LMB + RMB | 7.731 | 11 | 11.4 | +16% | 23758.84 | 124609 | 2.36% |
+| 19 | Red Rain | S + RMB | 7.921 | 71 | 73.8 | +16% | 96721.31 | 78593 | 9.61% |
+| 20 | Shuriken Malice | Q | 9.152 | 3 | 3.1 | +16% | 29763.40 | 572373 | 2.96% |
+| 21 | Evasive Shuriken Malice | A/D + Q | 9.204 | 24 | 25.0 | +16% | 29763.40 | 71547 | 2.96% |
+| | **Total** | | | 555 | 577.2 | | 1006927.84 | **104670** | 100.00% |
 
 | quantity | value |
 |---|---|
 | Time | 9.620 s |
-| Combo DPS at the 4% margin | 91280 `%/s` |
-| At 5% and at 3% | 90411 to 92166 `%/s` |
+| Combo DPS at the 4% margin | 104670 `%/s` |
+| At 5% and at 3% | 103673 to 105686 `%/s` |
 
 Cooldown checks, every reuse:
 
@@ -177,18 +207,21 @@ Cooldown checks, every reuse:
 | Shuriken Malice | 20 | 4.264 | 4 | ok |
 | Evasive Shuriken Malice | 21 | 8.129 | 7 | ok |
 
-If Decapitation takes 45 frames (`--table C1 --frames DC=45`): 93297
-`%/s` over 9.412 s.
+If Decapitation takes 45 frames (`--table C1 --frames DC=45`): 106983
+`%/s` over 9.412 s. With all three effects already up at the start
+(`--table C1 --have AS,AP,DP`): 105885 `%/s`.
 
 For comparison, the same 21 steps as measured from one player's footage,
-with no margin, are 94421 `%/s` over 9.300 s
-(`frame-measurements.md`). C1 is lower because of the margin and because
-the measured player's last skill was given the sheet's 20 frames.
+with no margin, are 94421 `%/s` over 9.300 s without the buff bonus
+(`frame-measurements.md`) and 108272 with it (combo builder, entry B1). C1
+is lower because of the margin and because the measured player's last
+skill was given the sheet's 20 frames.
 
 With `weak` pairs also allowed (links seen once, mostly in one freestyle
-take), the search reaches 93418 `%/s` for OP1 over 9.949 s. That is 2%
-above C1 and rests on times that were pooled, not measured for those
-links, so it is not adopted.
+take), the search reaches 106404 `%/s` for OP1 over 9.915 s
+(`python scripts/research/ninja_combo_search.py --weak`, 10 s window).
+That is 1.7% above C1 and rests on times that were pooled, not measured
+for those links, so it is not adopted.
 
 With the whole-skill times of the timings spec (2026-12-16), C1 is
 unchanged: it has no skill played in full but the last, whose whole time

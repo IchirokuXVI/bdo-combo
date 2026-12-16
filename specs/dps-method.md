@@ -72,7 +72,7 @@ and its total damage. Some combos also show the `%/s` of their first 10 s.
 | Critical hits | Expected value, with the constants above |
 | Back, down, air attack | Not modelled, for now (user, 2026-12-15). No multiplier |
 | Add-ons | Damage of add-ons not modelled, for now (user, 2026-12-15). The crit rate constant is the sheet's all-in figure |
-| Self-buffs and debuffs | AP buffs and target defence reductions not modelled, for now (user, 2026-12-15) |
+| Self-buffs and debuffs | Decided by the user (2026-12-16), a simple stand-in, not the game's formula: while an effect is up, every skill that starts gets a damage bonus. Attack speed +15% (Shadow Slash, Ghost Claw) +7%; DP debuff, All Damage Reduction −20 (Beheading the Dead, first hit too, Decapitation, Red Rain) +5%; melee AP +20 (Fatal Blow, Moon Dive) +4%. Bonuses add: +16% with all three. An effect lasts 10 s from the start of the skill that applies it and helps the skills that start after that skill; using it again restarts the 10 s. Times do not change. A combo may start with effects already up (the player says which, and how long is left); a loop starts with those left from its pass before. Openers have no bonus of their own. Other effects (Heart Aiming's evasion debuff, Blade Spin's down attack buff, Malicious Cut) are not modelled. Applied by `ninja_combo_search.py` and the combo builder; `ninja_loop_search.py` does not apply it yet |
 | Area damage | Not modelled (user, 2026-12-15). Almost every skill hits an area; skills are scored as if on one target |
 | AP, monster DP, accuracy | Not modelled. Every hit lands |
 | Targets | One target. Hit and target caps not modelled |
