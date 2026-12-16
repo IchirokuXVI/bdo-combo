@@ -38,6 +38,7 @@ Usage:
   python ninja_loop_search.py --anneal "..." --max 100 --tmin 20 --tmax 50 --maxwait 90 --ramp 0.2
                                # waits ramp: none in the first 20%, up to 90 frames at the end
   python ninja_loop_search.py --anneal "..." --front 1  # also reward a strong first ~10 s
+  python ninja_loop_search.py --anneal L2 --lead "FB SS M EM" --fullpen 300  # keep an opener first, prefer cancels
   python ninja_loop_search.py --check "M EM ~BS ..."  # check one loop; ~X = wait for X
   python ninja_loop_search.py --check L2             # a loop by its id in combos.json
   python ninja_loop_search.py --check "..." --rotate  # loop and opening DPS for every start point
@@ -53,13 +54,14 @@ DMG, CD, CDKEY, t, ok = base.DMG, base.CD, base.CDKEY, base.t, base.ok
 M = 1.04         # counted time = best frames x M; cooldowns checked with it
 SKILLS = [s for s in DMG if s != 'BH1']
 GEN = base.GEN
+full = base.full  # frames of a skill played in full (whole-skill time when measured)
 # a skill that needs a given skill just before it cannot start after a wait
 NEEDS_PRED = set(base.ENTRY) - {'FC'}
 need = {s: CD[s] * 60 / M for s in DMG}  # min best frames between uses
 K = lambda s: CDKEY.get(s, s)
 # share of time a skill can fill when used as often as its cooldown allows,
 # at its longest strong-link time
-FILL = {K(s): max([t(s, b) for b in SKILLS if ok(s, b)] + [GEN[s] or 0]) / need[s] for s in SKILLS}
+FILL = {K(s): max([t(s, b) for b in SKILLS if ok(s, b)] + [full(s) or 0]) / need[s] for s in SKILLS}
 
 
 def parse(seq):
@@ -76,11 +78,11 @@ def check(seq, verbose=False):
         if i:
             a = items[i - 1][0]
             if w:
-                if GEN[a] is None or s in NEEDS_PRED:
+                if full(a) is None or s in NEEDS_PRED:
                     if verbose: print('no wait allowed between', a, s)
                     return None
                 ready = max([last[K(s)] + need[s]] if K(s) in last else [0])
-                T2 = max(T + GEN[a], ready); wait += T2 - (T + GEN[a]); T = T2
+                T2 = max(T + full(a), ready); wait += T2 - (T + full(a)); T = T2
             else:
                 if not ok(a, s):
                     if verbose: print('bad link', a, s)
@@ -95,8 +97,8 @@ def check(seq, verbose=False):
     req = max(last[k] + need[k] - first[k] for k in last)
     if not w and ok(a, f) and T + t(a, f) >= req - 1e-9:
         L = T + t(a, f)
-    elif w and GEN[a] is not None and f not in NEEDS_PRED:
-        L = max(T + GEN[a], req); wait += L - (T + GEN[a])
+    elif w and full(a) is not None and f not in NEEDS_PRED:
+        L = max(T + full(a), req); wait += L - (T + full(a))
     else:
         if verbose: print('loop does not close', a, f)
         return None
@@ -128,9 +130,9 @@ def search(maxlen, beam, lam, tmin=0.0, tmax=1e9, maxwait=1e9, maxwaits=99, mu=0
                     L = T + t(a, f)
                     if L >= req - 1e-9 and lo <= L <= hi and dmg / L > best[0] and buff_ok(seq, buffcap):
                         best = (dmg / L, seq)
-                if GEN[a] is not None and f not in NEEDS_PRED and nw < maxwaits:
-                    L = max(T + GEN[a], req)
-                    if L - (T + GEN[a]) <= maxwait and lo <= L <= hi and dmg / L > best[0] \
+                if full(a) is not None and f not in NEEDS_PRED and nw < maxwaits:
+                    L = max(T + full(a), req)
+                    if L - (T + full(a)) <= maxwait and lo <= L <= hi and dmg / L > best[0] \
                             and buff_ok(('~' + f,) + seq[1:], buffcap):
                         best = (dmg / L, ('~' + f,) + seq[1:])
             if len(seq) == maxlen:
@@ -143,9 +145,9 @@ def search(maxlen, beam, lam, tmin=0.0, tmax=1e9, maxwait=1e9, maxwaits=99, mu=0
                         new.append((seq + (b,), T2, dmg + DMG[b], {**last, k: T2},
                                     first if k in first else {**first, k: T2}, nw))
                         continue
-                if nw < maxwaits and GEN[a] is not None and b not in NEEDS_PRED and k in last:
+                if nw < maxwaits and full(a) is not None and b not in NEEDS_PRED and k in last:
                     ready = last[k] + need[b]
-                    if T + GEN[a] < ready <= T + GEN[a] + maxwait and ready < hi:
+                    if T + full(a) < ready <= T + full(a) + maxwait and ready < hi:
                         new.append((seq + ('~' + b,), ready, dmg + DMG[b], {**last, k: ready}, first, nw + 1))
         if mu:
             def waste(x):
@@ -190,10 +192,10 @@ def auto(seq, maxwait=1e9, ramp=None):
             a = seq[i - 1]
             if ok(a, s) and (k not in last or T + t(a, s) - last[k] >= need[s] - 1e-9):
                 T += t(a, s); out.append(s)
-            elif GEN[a] is not None and s not in NEEDS_PRED:
+            elif full(a) is not None and s not in NEEDS_PRED:
                 ready = last[k] + need[s] if k in last else 0
-                w = max(0.0, ready - (T + GEN[a]))
-                pos.append(T + GEN[a]); T += GEN[a] + w; out.append('~' + s); waits.append(w)
+                w = max(0.0, ready - (T + full(a)))
+                pos.append(T + full(a)); T += full(a) + w; out.append('~' + s); waits.append(w)
             else:
                 return None
         else:
@@ -203,9 +205,9 @@ def auto(seq, maxwait=1e9, ramp=None):
     req = max(last[k] + need[k] - first[k] for k in last)
     if ok(a, f) and T + t(a, f) >= req - 1e-9:
         L = T + t(a, f)
-    elif GEN[a] is not None and f not in NEEDS_PRED:
-        w = max(0.0, req - (T + GEN[a]))
-        pos.append(T + GEN[a]); L = T + GEN[a] + w; out[0] = '~' + f; waits.append(w)
+    elif full(a) is not None and f not in NEEDS_PRED:
+        w = max(0.0, req - (T + full(a)))
+        pos.append(T + full(a)); L = T + full(a) + w; out[0] = '~' + f; waits.append(w)
     else:
         return None
 
@@ -293,11 +295,14 @@ def buff_gaps(seq, starts, L):
     return out
 
 
-def anneal(start, iters, tmax, maxwait, maxwaits, maxlen, seed=0, temp0=20000.0, tmin=0.0, ramp=None, buffcap=None, wfront=0.0, win=10.0):
+def anneal(start, iters, tmax, maxwait, maxwaits, maxlen, seed=0, temp0=20000.0, tmin=0.0, ramp=None, buffcap=None, wfront=0.0, win=10.0,
+           lead=(), fullpen=0.0):
     """Local search from a starting loop. Score = dmg/s + wfront x the DPS
     of the opening (front()), minus penalties for waits longer than maxwait,
     more than maxwaits waits (a wait is > 1 frame) and a loop outside tmin
-    to tmax seconds."""
+    to tmax seconds, and fullpen for each skill played in full before the
+    next one (a '~' link, 0-frame waits included), so cancels are preferred.
+    lead: skills that stay at the start of the loop, unchanged (an opener)."""
     import math, random
     rnd = random.Random(seed)
     hi, lo = tmax * 60 / M, tmin * 60 / M
@@ -310,10 +315,16 @@ def anneal(start, iters, tmax, maxwait, maxwaits, maxlen, seed=0, temp0=20000.0,
         if buffcap is not None:
             excess += 60 * buff_excess(out, starts, L, buffcap)  # 1 s over = 60 frames of excess
         nw = sum(w > 1 for w in waits)
-        pen = 10000 * excess + 15000 * max(0, nw - maxwaits) + 300 * max(0.0, L - hi) + 3000 * max(0.0, lo - L)
+        nfull = sum(x.startswith('~') for x in out)
+        pen = fullpen * nfull + 10000 * excess + 15000 * max(0, nw - maxwaits) + 300 * max(0.0, L - hi) + 3000 * max(0.0, lo - L)
         fr = wfront * front(r, win)[0] if wfront else 0.0
         return dmg / (L * M / 60) + fr - pen, r
 
+    lead = list(lead)
+    if lead:
+        start = start[len(lead):] if list(start[:len(lead)]) == lead else start
+        base_score = score
+        score = lambda tail: base_score(lead + tail)
     cur = list(start); cs, _ = score(cur)
     best = (cs, list(cur))
     for it in range(iters):
@@ -334,7 +345,7 @@ def anneal(start, iters, tmax, maxwait, maxwaits, maxlen, seed=0, temp0=20000.0,
             cur, cs = c, sc
             if sc > best[0]:
                 best = (sc, list(c))
-    return best
+    return (best[0], lead + best[1]) if lead else best
 
 
 def resolve(arg):
@@ -384,7 +395,14 @@ if __name__ == '__main__':
     ap.add_argument('--win', type=float, default=10, help='opening length for --front, seconds')
     ap.add_argument('--rotate', action='store_true', help='with --check: list every starting point of the loop')
     ap.add_argument('--check')
+    ap.add_argument('--lead', default='', help='with --anneal: skills kept at the start of the loop (an opener)')
+    ap.add_argument('--fullpen', type=float, default=0, help='with --anneal: score penalty (%%/s) per skill played in full')
+    ap.add_argument('--margin', type=float, default=1.04, help='counted time = best frames x this (1.016: about +40%% attack speed)')
     a = ap.parse_args()
+    if a.margin != M:
+        M = a.margin
+        need = {s: CD[s] * 60 / M for s in DMG}
+        FILL = {K(s): max([t(s, b) for b in SKILLS if ok(s, b)] + [full(s) or 0]) / need[s] for s in SKILLS}
     a.check = a.check and resolve(a.check)
     a.anneal = a.anneal and resolve(a.anneal)
     if a.check and a.rotate:
@@ -397,7 +415,7 @@ if __name__ == '__main__':
         show(a.check.split())
     elif a.anneal:
         start = a.anneal.replace('~', '').split()
-        sc, seq = anneal(start, a.iters, a.tmax, a.maxwait, a.maxwaits, a.max, a.seed, tmin=a.tmin, ramp=a.ramp, buffcap=a.buffcap, wfront=a.front, win=a.win)
+        sc, seq = anneal(start, a.iters, a.tmax, a.maxwait, a.maxwaits, a.max, a.seed, tmin=a.tmin, ramp=a.ramp, buffcap=a.buffcap, wfront=a.front, win=a.win, lead=a.lead.split(), fullpen=a.fullpen)
         r = auto(seq, a.maxwait, a.ramp)
         print('waits (frames at % of loop):', [f'{w:.1f}@{p / r[1] * 100:.0f}%' for w, p in zip(r[3], r[5]) if w > 1], 'excess', round(r[4], 1))
         show(r[2])

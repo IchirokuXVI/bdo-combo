@@ -1,7 +1,7 @@
 # Succession Ninja: strings, openers and first combos
 
 Status: draft
-Last updated: 2026-12-15
+Last updated: 2026-12-16
 
 The first set of building blocks for Succession Ninja and the first combos
 built from them. Region NA/EU, PvE. All numbers are `computed` with
@@ -147,6 +147,65 @@ with no margin, are 94421 `%/s` over 9.300 s
 (`frame-measurements.md`). C1 is lower because of the margin and because
 the measured player's last skill was given the sheet's 20 frames.
 
+## C5: cancel combo (opener OP1)
+
+Asked for by the user (2026-12-16): a new combo with the latest timings
+at about +35% to +40% attack speed, built from cancelled skills, starting
+with an opener. Entry `C5` in `combos.json`; layout
+`../docs/research/ui-layout/ninja-c5.md`.
+
+Built with the whole-skill times of the timings spec (a skill played in
+full takes its measured whole time) and only `strong` pairs, so every link
+is a timed cancel or flow; the only skills that play in full are Ghost
+Claw and Shuriken Flight, whose cancel times are not known, and the last
+Evasive Malice. Every buff must be up within 1.5 s and renewed every 9.5 s
+(`--buffs 1.5`). Highest DPS of any pass of 9 to 12 s from any opener or
+first skill (`python scripts/research/ninja_combo_search.py --min 9 --max
+12 --buffs 1.5`). Next best: start Fatal Blow or Shadow Slash 90761, OP2
+89760. Strings: OP1, ST03, ST12, ST07 (sharing Cut Throat), ST04, ST08,
+ST09, then Red Rain, Malice, Evasive Malice.
+
+Output of `python scripts/research/ninja_combo_search.py --table C5`:
+
+| # | skill | input | start_s | best_frames | counted_frames | damage_pct | skill_dps_pct_s | share |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Beheading the Dead, first hit | Shift + E | 0.000 | 14 | 14.6 | 38034.36 | 156735 | 4.57% |
+| 2 | Shuriken Malice | Q | 0.243 | 18 | 18.7 | 25658.10 | 82238 | 3.08% |
+| 3 | Fatal Blow | W + LMB + RMB | 0.555 | 11 | 11.4 | 20481.76 | 107422 | 2.46% |
+| 4 | Shadow Slash | A/D + LMB | 0.745 | 8 | 8.3 | 7475.02 | 53906 | 0.90% |
+| 5 | Heart Aiming | LMB + RMB | 0.884 | 11 | 11.4 | 43803.24 | 229737 | 5.26% |
+| 6 | Evasive Shuriken Malice | A/D + Q | 1.075 | 23 | 23.9 | 25658.10 | 64360 | 3.08% |
+| 7 | Shadow Stomp | S + E | 1.473 | 21 | 21.8 | 19723.15 | 54184 | 2.37% |
+| 8 | Cut Throat | F | 1.837 | 20 | 20.8 | 35384.70 | 102071 | 4.25% |
+| 9 | Decapitation | Shift + Z | 2.184 | 57 | 59.3 | 75185.50 | 76099 | 9.04% |
+| 10 | Moon Dive | Shift + X | 3.172 | 38 | 39.5 | 52171.47 | 79208 | 6.27% |
+| 11 | Smokescreen | Space | 3.831 | 15 | 15.6 | 11890.14 | 45731 | 1.43% |
+| 12 | Blade Spin | quick slot | 4.091 | 33 | 34.3 | 73899.80 | 129195 | 8.88% |
+| 13 | Fox Claw | Shift + RMB | 4.663 | 30 | 31.2 | 43769.70 | 84172 | 5.26% |
+| 14 | Black Moonlight | Shift + C | 5.183 | 37 | 38.5 | 77930.19 | 121513 | 9.37% |
+| 15 | Ghost Claw | quick slot | 5.824 | 48 | 49.9 | 70221.58 | 84401 | 8.44% |
+| 16 | Shuriken Flight | S + Q, then LMB or RMB | 6.656 | 42 | 43.7 | 75990.46 | 104383 | 9.13% |
+| 17 | Red Rain | S + RMB | 7.384 | 71 | 73.8 | 83380.44 | 67752 | 10.02% |
+| 18 | Shuriken Malice | Q | 8.615 | 3 | 3.1 | 25658.10 | 493425 | 3.08% |
+| 19 | Evasive Shuriken Malice | A/D + Q | 8.667 | 24 | 25.0 | 25658.10 | 61678 | 3.08% |
+| | **Total** | | | 524 | 545.0 | 831973.91 | **91600** | 100.00% |
+
+| quantity | value |
+|---|---|
+| Time | 9.083 s |
+| Combo DPS at the 4% margin (+35% attack speed) | 91600 `%/s` |
+| At 5% and at 3% | 90728 to 92490 `%/s` |
+| At +40% attack speed (`--margin 1.016`) | 93764 `%/s` over 8.873 s |
+
+Cooldown checks: Malice reused after 8.372 s (4 s cooldown), Evasive Malice
+after 7.592 s (7 s). Both hold at +40%. Buffs: DP debuff at 0.000 s, AP at
+0.555 s, attack speed at 0.745 s; renewed by Decapitation and Moon Dive
+(2.2 to 3.2 s), Ghost Claw (5.8 s) and Red Rain (7.4 s).
+
+Compared with C1 (same opener): +0.35% `%/s`, 0.54 s shorter, and every
+reuse has spare cooldown. C4 (93806 with the whole times, see below) is
+higher but has no opener and applies the DP debuff only at 3.4 s.
+
 ## Other combos found
 
 Entries `C1b`, `C2`, `C3` and `C4` in `combos.json`. Results from
@@ -241,6 +300,67 @@ below), which the combo search does not allow.
 
 Earlier versions: before Dark Frenzy, L1 78293, L2 76631, L3 77979 (38.3 s).
 
+### CL: cancel loop (opener OP3)
+
+Asked for by the user (2026-12-16) with C5: a loop at about +35% to +40%
+attack speed, built from cancelled skills, starting with an opener. Entry
+`CL` in `combos.json`; layout `../docs/research/ui-layout/ninja-cl.md`.
+
+Found with the whole-skill times by
+`python scripts/research/ninja_loop_search.py --anneal L2 --lead "FB SS M EM" --fullpen 300 --tmin 12 --tmax 25 --buffcap 9.5 --front 1 --seed 3`:
+`--lead` keeps opener OP3 at the start of every pass, `--fullpen` takes
+300 `%/s` off the score for each skill played in full, so links that
+cancel win. Then Shadow Slash and Fatal Blow at steps 14 and 15 were
+swapped (both orders are timed pairs of the same total time) so steps 14
+to 16 repeat steps 1 to 3, which the layout uses. Checked with
+`--check CL`. 162 runs over three leading strings (OP3, OP2, and
+Fatal Blow, Shadow Slash, Heart Aiming, Evasive Malice), three start
+loops, penalties of 0 to 1500 and up to five seeds (2026-12-16); the agent
+picked the result.
+
+| id | skills | loop_s | wait_s | full casts | dps_pct_s | opening | damage_pct |
+|---|---|---|---|---|---|---|---|
+| CL | 21 | 12.442 | 0 | 3 | 77141 | 87216 over 10.00 s | 959779.27 |
+| CL at +40% (`--margin 1.016`) | 21 | 12.300 | 0 | 4 | 78028 | | 959779.27 |
+
+The three full casts are 0-frame waits: Ghost Claw before Decapitation and
+Shuriken Flight before Dark Frenzy, which have no faster time with any
+follower, and Dark Frenzy before Fatal Blow (140.8 frames, the only one
+that costs time). At +40% the second Fox Claw comes 0.2 s before its
+cooldown ends, so Red Rain also plays in full (79.6 frames, 0 wait).
+
+Buffs renewed at least every: attack speed 6.22 s, AP 6.22 s, DP debuff
+8.11 s. Spare cooldown is smallest for Fox Claw (0.084 s) and Fatal Blow
+(0.219 s).
+
+Why not higher: the best loop found with any number of full casts was
+79249 `%/s` (12 full casts, 14.39 s, opener "FB SS HA EM", which is not an
+opener in `combos.json`), 2.7% above CL. With OP3 kept at the start, the
+best was 78344 (11 full casts); with OP2, 78101 (10). Of the loops with 3
+or fewer full casts, CL had the highest `%/s`. L2 rechecked below is
+79076 with 5 full casts but does not start with an opener.
+
+### Rechecked with whole-skill times
+
+The combos and loops above were built when a skill played in full took
+its "anything else" time. With the whole-skill times of the timings spec
+(2026-12-16), `python scripts/research/ninja_combo_search.py --seq ...`
+and `ninja_loop_search.py --check <id>` give:
+
+| id | before | with whole times | change | why |
+|---|---|---|---|---|
+| C1, C1b, C2, C3 | 91280, 91071, 88421, 91253 | same | 0 | no full casts; last skill not measured whole |
+| C4 | 94130 | 93806 over 11.062 s | −0.3% | ends on Blade Spin, 35.2 frames in full |
+| E1 | 88254 | 87844 over 8.219 s | −0.5% | ends on Blade Spin |
+| L1 | 79877 | 74296 over 23.774 s | −7.0% | 20 full casts; AP down 0.17 s per loop |
+| L2 | 79287 | 79076 over 14.321 s | −0.3% | 5 full casts, mostly before skills with no whole time |
+| EL | 79561 | 73433 over 13.017 s | −7.7% | 9 full casts, Fox Claw and Dark Frenzy among them |
+| EL0 | 80014 | 71521 over 13.652 s | −10.6% | 10 full casts |
+
+The rows above in this spec keep their earlier figures until those combos
+are searched again with the whole times. Layout notes for L2, EL, C4 and
+E1 (`../docs/research/ui-layout/`) quote the earlier figures too.
+
 ### Buffs kept up
 
 Every loop keeps three 10 s effects up (user, 2026-12-15), counting each
@@ -316,5 +436,8 @@ L1 and L2 rest on a `thin` time.
   footage with a tracker from the current patch was found on 2026-12-15;
   candidates are in `../docs/research/ninja-succession/footage-candidates.md`.
   Needs research.
+- Whether C5 and CL hold at +40% attack speed as the uniform 0.977 factor
+  predicts: cancel times were measured at one attack speed only. Needs
+  research in game.
 - Dark Frenzy rests on two observations (122 and 129 frames, S13). A
   second recording would raise it from `thin`. Needs research.

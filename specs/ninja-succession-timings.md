@@ -1,7 +1,7 @@
 # Succession Ninja: skill times and link rules
 
 Status: draft
-Last updated: 2026-12-15
+Last updated: 2026-12-16
 
 The skill times and the rules for linking skills that strings and combos
 are built from. Region NA/EU, PvE, footage published 2025-12-28 to
@@ -68,6 +68,47 @@ only. `obs` lists clean observations in frames.
 | Dark Frenzy (full, with the explosion) | Fox Claw | 122 | 126.9 | 122 (S13) | 126 | `thin`; one observation |
 | Dark Frenzy (full, with the explosion) | anything else | 129 | 134.2 | 129 (S13, into Cut Throat); 116 to 122 in S13's 30-sample part, not used | 126 | `thin`; one clean observation |
 
+## Whole-skill times
+
+A skill played to its end, with nothing cutting it short. Used wherever a
+skill plays in full: at a wait (decision 0003, point 6, 0-frame waits
+included) and as the last skill of a combo. Cancel and flow times above
+stay as they are; every one of them is shorter than the whole skill, which
+confirms they are cancels. Measured by us in the project owner's practice
+recordings (S23, S24; 2026-12-16, EU, live after the 2026-12-10 patch, 60
+FPS in game), follow-up Ninja Step or Ghost Greeting, which cut nothing
+short. `best_frames` is the second-fastest try (rule 3); `counted_frames`
+is × 1.04 (rule 5).
+
+| skill | best_frames at +35% | tries at +35% | at +45% (best) | counted_frames | evidence |
+|---|---|---|---|---|---|
+| Red Rain | 79.6 | 78.6, 79.6, 79.9 | none | 82.8 | `practice-ninja-step-2026-12-16.md` |
+| Dark Frenzy, after Red Rain | 140.8 | Red Rain into Dark Frenzy 206.7, 209.8, 210.6, 211.4, minus Red Rain's 69 | none | 146.4 | same; `thin` (the 69 is S13) |
+| Fox Claw | 53.6 | 52.9, 53.6, 54.2, 54.4 | 51.2 | 55.7 | same |
+| Beheading the Dead (slow cast, not after Fox Claw) | 78.8 | 78.1, 78.8 | none | 82.0 | same; `thin`. Also used after Fox Claw, whose whole time is not measured |
+| Blade Spin | 35.2 | 34.3, 35.2, 36.1 | 32.8 (one try) | 36.6 | same |
+| Black Moonlight | 57.4 | `computed`: 60.4 with no buff and 55.4 at +45%, straight line | 55.4 | 59.7 | same; used alone, `thin` |
+| Decapitation | 69.7 | 69.6, 69.7, 70.3, 70.8, 70.9 | 66.5 | 72.5 | `practice-attack-speed-2026-12-16.md` |
+| Moon Dive | 56.9 | 56.7, 56.9, 56.9, 57.1 | 54.8 | 59.2 | same |
+
++35% is the listed attack speed of level 5 plus Shadow Slash, the baseline
+of `dps-method.md`; +45% adds the Fatal Blow add-on (+10% for 12 s). The
+owner's values, `unverified` against a tooltip. Other skills have no
+measured whole time and play in full at their "anything else" time above.
+
+With the whole times, Decapitation and Moon Dive may be followed by any
+skill after a full cast (a wait), not only by Moon Dive and Smokescreen.
+
+### +40% attack speed
+
+The user plays at about +35% to +40% (2026-12-16). Halfway between the
++35% and +45% tries, the five skills measured at both are 1.7% to 3.4%
+faster at +40% (mean 2.3%): Fox Claw 52.4, Decapitation 68.1, Moon Dive
+55.9, Blade Spin 34.0, Black Moonlight 56.4. `computed`. Results at +40%
+scale every time by 0.977, the same as a 1.6% margin in place of 4%
+(`--margin 1.016`). Cancel times are not measured at two attack speeds, so
+this assumes they scale like whole skills.
+
 No usable time yet, so not used in strings: Decapitation and Moon Dive with
 any other follower, Dark Frenzy without its explosion, Ankle Cutter,
 Crescent Slash, Ghost Slash, Shadow Clone,
@@ -96,7 +137,7 @@ A skill may follow another only when all of these hold.
 | Entry | Black Moonlight only after Fox Claw, Beheading the Dead, Shadow Slash or Smokescreen | S17, S14 |
 | Entry | Shadow Stomp only after Malice, Evasive Malice, Shuriken Flight, Cut Throat, Smokescreen or Fatal Blow | S17 |
 | Entry | Fox Claw not after Cut Throat, Heart Aiming, Malice, Evasive Malice, Ghost Claw, Decapitation or Moon Dive. After Fatal Blow it is allowed at the slow time above | S17, S15 |
-| Exit | Decapitation must be followed by Moon Dive; Moon Dive by Smokescreen; Heart Aiming by Evasive Malice or Malice; the Beheading first hit by Malice or Evasive Malice | only these are timed |
+| Exit | Without a full cast: Decapitation must be followed by Moon Dive; Moon Dive by Smokescreen; Heart Aiming by Evasive Malice or Malice; the Beheading first hit by Malice or Evasive Malice. Decapitation and Moon Dive may be followed by any skill after a full cast (Whole-skill times) | only these are timed |
 | Seen | The pair must have been seen in footage, first skill directly before the second. `strong` pairs were timed at 60 frames per second in S06, S12, S13 or S14; other seen pairs are `weak` |
 | Cooldown | A skill's cooldown (tooltip, `skills.md` Table 1) starts when the skill starts. It may be used again when `counted` time since that start is at least the cooldown. Checked against every earlier use in the combo, not only the previous string |
 
