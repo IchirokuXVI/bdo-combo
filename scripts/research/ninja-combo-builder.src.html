@@ -346,14 +346,16 @@ function build(ids,o=st){
   steps.forEach((s,i)=>{s.cut=FULL(s.c)==null||s.f<FULL(s.c);if(fx){s.fx=fx[i];s.cut=false}});
   // Buff damage bonus. ap: code -> start (frames) of the effect's last application.
   // A combo starts from the effects the player marked; a loop from its own pass before.
-  const ap={};
+  // s.d0: damage from the player's start (the marked effects), used for a loop's opening.
+  const ap={},ap0={};
+  if(!o.loop)for(const [,,,k] of BUF){const left=(o.have||{})[k]||0;if(left>0)ap0[k]=(left-BUF_S)*60/o.m}
   if(o.loop){for(const [,src,,k] of BUF){const ts=steps.filter(s=>src.includes(s.c));if(ts.length)ap[k]=ts[ts.length-1].start-end}}
-  else for(const [,,,k] of BUF){const left=(o.have||{})[k]||0;if(left>0)ap[k]=(left-BUF_S)*60/o.m}
+  else Object.assign(ap,ap0);
+  const bon=(s,a)=>BUF.reduce((x,[,,b,k])=>x+(k in a&&(s.start-a[k])*o.m/60<BUF_S-1e-9?b:0),0);
   dmg=0;
   for(const s of steps){
-    s.bonus=BUF.reduce((a,[,,b,k])=>a+(k in ap&&(s.start-ap[k])*o.m/60<BUF_S-1e-9?b:0),0);
-    s.d=SK[s.c][2]*(1+s.bonus);dmg+=s.d;
-    for(const [,src,,k] of BUF)if(src.includes(s.c))ap[k]=s.start;
+    s.bonus=bon(s,ap);s.d=SK[s.c][2]*(1+s.bonus);dmg+=s.d;s.d0=SK[s.c][2]*(1+bon(s,ap0));
+    for(const [,src,,k] of BUF)if(src.includes(s.c)){ap[k]=s.start;ap0[k]=s.start}
   }
   const waits=steps.reduce((a,s)=>a+s.wait,0)+endWait;
   return {steps,T:end,dmg,bad,last,endWait,waits,secs:end*o.m/60,fx:!!fx};
@@ -394,13 +396,13 @@ function render(){
   const q=$('q').value.trim().toLowerCase();
   $('m').value=String(st.m);for(const k of ['cancel','entry','loop','wait'])$(k).checked=st[k];
   if(!document.activeElement||!document.activeElement.closest('#have'))
-  $('have').innerHTML=st.loop?'<span class="sub">A loop starts with the effects left from its pass before.</span>':'<span class="sub">Already up at the start of the combo:</span>'+BUF.map(([n,,b,k])=>{const v=st.have[k]||0;
+  $('have').innerHTML=st.loop?'<span class="sub">A loop repeats with the effects left from its pass before; its first 10 s start with none up.</span>':'<span class="sub">Already up at the start of the combo:</span>'+BUF.map(([n,,b,k])=>{const v=st.have[k]||0;
     return `<label><input type="checkbox" data-hk="${k}" ${v>0?'checked':''}> ${esc(n)} <span class="bon">+${Math.round(b*100)}%</span>
       <input type="number" data-hs="${k}" min="0.1" max="10" step="0.1" value="${v>0?v:10}" ${v>0?'':'disabled'} aria-label="${esc(n)}: seconds left"> s left</label>`}).join('');
   const dps=cur.secs?cur.dmg/cur.secs:0;
   // Opening: the shortest run of whole skills from the start lasting at least 10 s (for players who stop early)
   let op=null;
-  if(st.loop&&cur.secs>12){let d=0;for(let i=0;i<cur.steps.length;i++){d+=cur.steps[i].d;const end=i+1<cur.steps.length?cur.steps[i+1].start*st.m/60:cur.secs;if(end>=10){op=[d/end,end];break;}}}
+  if(st.loop&&cur.secs>12){let d=0;for(let i=0;i<cur.steps.length;i++){d+=cur.steps[i].d0;const end=i+1<cur.steps.length?cur.steps[i+1].start*st.m/60:cur.secs;if(end>=10){op=[d/end,end];break;}}}
   $('figs').innerHTML=[['dps',fmt(dps),st.loop?'Loop DPS, % per second':'DPS, % per second'],...(op?[['',fmt(op[0]),'First '+s2(op[1])+' s, DPS']]:[]),['',s2(cur.secs)+' s',st.loop?'Loop time':'Cast time'],['',s2(cur.waits*st.m/60)+' s','Waiting'],['',fmt(cur.dmg)+'%','Damage'],['',cur.steps.length,'Skills']]
     .filter(f=>f[2]!=='Waiting'||cur.waits).map(([c,v,l])=>`<div class="fig ${c}"><b>${v}</b><span>${l}</span></div>`).join('');
   const badI=new Set(cur.bad.map(b=>b.i));
