@@ -57,9 +57,8 @@ and its total damage. Some combos also show the `%/s` of their first 10 s.
 
 - The animation frames of each use, in its variant.
 - A forced wait when the next skill is still on cooldown: wait time is added
-  with zero damage. None of the published combos contains one; loop L1 in
-  `ninja-succession-strings.md` does, briefly (L2 does not, since Dark Frenzy
-  was timed).
+  with zero damage. None of the published combos contains one, nor does
+  C1 in `ninja-succession-strings.md`.
 - Not counted: movement between monster packs, target repositioning, input
   delay.
 

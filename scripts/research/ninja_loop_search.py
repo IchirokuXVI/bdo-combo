@@ -38,13 +38,13 @@ Usage:
   python ninja_loop_search.py --anneal "..." --max 100 --tmin 20 --tmax 50 --maxwait 90 --ramp 0.2
                                # waits ramp: none in the first 20%, up to 90 frames at the end
   python ninja_loop_search.py --anneal "..." --front 1  # also reward a strong first ~10 s
-  python ninja_loop_search.py --anneal L2 --lead "FB SS M EM" --fullpen 300  # keep an opener first, prefer cancels
+  python ninja_loop_search.py --anneal C1 --lead "FB SS M EM" --fullpen 300  # keep an opener first, prefer cancels
   python ninja_loop_search.py --check "M EM ~BS ..."  # check one loop; ~X = wait for X
-  python ninja_loop_search.py --check L2             # a loop by its id in combos.json
+  python ninja_loop_search.py --check C1             # a combo or loop by its id in combos.json
   python ninja_loop_search.py --check "..." --rotate  # loop and opening DPS for every start point
 
 --check and --anneal take a sequence or the id of a combo in
-docs/research/ninja-succession/combos.json (L1, L2, EL ...).
+docs/research/ninja-succession/combos.json (C1, OP6 ...).
 """
 import argparse
 import ninja_combo_search as base
@@ -223,7 +223,7 @@ def front(r, win=10.0):
     """DPS of the opening of a loop, for players who stop early (user,
     2026-12-15). r is auto()'s result. The opening is the shortest run of
     whole skills from the start that lasts at least win seconds; its damage
-    is divided by its time, so it compares with the combos C1 to C3. Timing
+    is divided by its time, so it compares with the combo C1. Timing
     from a cold start is the same as on every pass, so waits inside the
     opening count."""
     dmg_, L, out, waits, excess, pos, starts = r

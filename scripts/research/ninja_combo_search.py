@@ -10,7 +10,7 @@ docs/research/ninja-succession/combos.json (scripts/research/research_data.py);
 openers are the strings whose id starts with OP.
 
 Usage:
-  python ninja_combo_search.py            # combos C1 to C3 from the file + a search per opener
+  python ninja_combo_search.py            # combo C1 from the file + a search per opener
   python ninja_combo_search.py --weak     # also allow pairs seen only once in footage
   python ninja_combo_search.py --margin 1.05
   python ninja_combo_search.py --seq "BH1 M FB SS HA EM ..."   # time one sequence
@@ -250,11 +250,6 @@ if __name__=='__main__':
             show(f'best over {a.min} s, {name}',list(seq))
     else:
         show('C1',D.seq('C1'))
-        PAIRS.add(('FC','M'))  # C1b uses this one weak pair
-        show('C1b',D.seq('C1b'))
-        if not a.weak: PAIRS.discard(('FC','M'))
-        show('C2',D.seq('C2'))
-        show('C3',D.seq('C3'))
         for oname,op in openers():
             for w in (9,10,10.5):
                 tot,seq,T=search(op,w,beam=a.beam)

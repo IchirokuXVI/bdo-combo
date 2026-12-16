@@ -4,7 +4,7 @@ Research tool: tests the File System Access API on the BDO settings folder.
 What it does: reads Documents\Black Desert (UserCache, FaceTexture, GameOption.txt),
 shows the general layout and Preset 1-3 of the account file, the slot contents of each
 character, keeps layouts of its own (Black Desert\LayoutDesigns), and offers the Succession
-Ninja layouts L2 and EL (loop maps), C1, C4 and E1 (combo maps) to play, drag and write into the game:
+Ninja layout C1 (combo map of the community combo) to play, drag and write into the game:
 positions into a game layout, skills and input guide into a character file, backups first.
 How to run: open bdo-layout-manager.html in Chrome or Edge, served from localhost
 (python -m http.server 8765 --bind 127.0.0.1 --directory scripts\research).
@@ -16,7 +16,7 @@ screenshot (docs/research/ui-layout/backdrop.jpg, the full-size backdrop.png as 
 Data: file format docs/research/ui-file/format.md; built-in layouts and their links to combos
 docs/research/ui-layout/layouts.json, combos docs/research/ninja-succession/combos.json, timelines
 computed by ui_layout_timeline.py, all embedded by the build (BUILTIN); reasoning behind each layout
-docs/research/ui-layout/ninja-l2.md (layouts E, A, D), ninja-c1.md, ninja-c4.md, ninja-e1.md, ninja-el.md;
+docs/research/ui-layout/ninja-c1.md;
 memo keys scripts/research/ui_write_slots.py. Saved designs: format bdo-layout-design version 2
 (specs/research-data-files.md); version 1 files are read and converted.
 -->
@@ -286,8 +286,7 @@ section.block{margin-top:26px}
       <ul>
         <li>A web page cannot see whether the game is running. Close it first: the game rewrites these files when it exits and would undo the change.</li>
         <li>Which in-game preset each saved preset block is has not been checked. The page assumes the file's order: Preset 1, 2, 3.</li>
-        <li>C4, E1 and EL have not been tried in game.</li>
-        <li>L2 and C1 were tried in game only on the general layout, at 3440 × 1440 and interface scale 100%.</li>
+        <li>C1 was tried in game only on the general layout, at 3440 × 1440 and interface scale 100%.</li>
         <li>Only the cooldown slots, quick slots and chat windows have known names. Other elements show their index number.</li>
         <li>Skill names and icons exist for Ninja only. Other skills and items show their id.</li>
         <li>The game also keeps a copy of your settings on its server. Its "Redownload Last Saved Settings" option may bring back an older layout.</li>
@@ -495,7 +494,7 @@ function slotsOf(b) {
 }
 const memoText = (b, k) => (b.ctx[k] || CODE[k][2]).replace(/Shift/g, '^'); // ^ = Shift (user, 2026-12-15)
 // Live-list entries for the 40 slots at screen W x H. Unused slots are hidden (decision 0007).
-// A quick slot's box is 15 px taller than its icon (key label on top), so it sits 15 px higher (ninja-l2.md).
+// A quick slot's box is 15 px taller than its icon (key label on top), so it sits 15 px higher (measured 2026-12-15 for the L2 layout, since removed; see git history).
 function builtinEntries(b, W, H) {
   const used = {}, u = S.ui;
   for (const s of slotsOf(b)) {
