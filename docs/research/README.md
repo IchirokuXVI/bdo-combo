@@ -10,6 +10,7 @@ Every file states the date, region and patch it was checked against.
 | [ui-layout/layouts.json](ui-layout/layouts.json) | Data: every built-in UI layout (slots, skills, positions) and the links between layouts and combos. Shape: `specs/research-data-files.md` | 2026-12-16 |
 | [ui-layout/ninja-c1.md](ui-layout/ninja-c1.md) | UI layout for the community combo C1 (one pass) with layout E's rules: blocks, the Evasive Malice trick | 2026-12-15 |
 | [ui-layout/reference-layouts.md](ui-layout/reference-layouts.md) | The user's own Drakania and Ranger UIs as examples: groups, loop order, shared keys, input memos, spacing | 2026-12-15 |
+| [testing/agent-written-tests.md](testing/agent-written-tests.md) | Which tests are worth having when agents write them: studies and established guidance. Not game data | 2026-12-17 |
 | [sources.md](sources.md) | Source list with reliability tier and date checked | 2026-12-15 |
 | [ninja-succession/skills.md](ninja-succession/skills.md) | Skill data: inputs, damage, cooldown, animation time; second sheet compared | 2026-12-15 |
 | [ninja-succession/combos.json](ninja-succession/combos.json) | Data: Succession Ninja skill codes, strings, openers, combos, loops and community combos (orders only, no results). Shape: `specs/research-data-files.md` | 2026-12-16 |
