@@ -29,6 +29,7 @@ the approved screens, starting with Succession Ninja. Application code is in
 | `.storybook/` | Storybook's configuration | Permanent |
 | `scripts/research/` | Code written to do the research: measuring footage, computing and searching combos | Kept while useful; not application code |
 | `.agents/skills/` | Reusable agent skills; `skills-lock.json` records where the installed ones came from | Permanent |
+| `.github/` | GitHub Actions workflows: checks on pull requests, the deploy to GitHub Pages | Permanent |
 
 Specs say what we decided. Research says what we found. A research file never
 decides anything; when a finding forces a choice, the choice goes in `specs/`.
@@ -45,7 +46,9 @@ table above in the same change.
 
 ## Commands
 
-Needs Node 22.12 or newer.
+Needs Node 22.12 or newer. The workflows use the version in `.nvmrc` (26);
+use the same one to match them. The app is served under `/bdo-combo/`, the
+site's path on GitHub Pages, so the dev server's address ends in it too.
 
 | Command | Does |
 |---|---|
@@ -57,6 +60,7 @@ Needs Node 22.12 or newer.
 | `npm run lint` | checks the code with Oxlint |
 | `npm run typecheck` | checks the types |
 | `npm run build` | checks the types and builds the app into `dist/` |
+| `npm run preview` | serves the built `dist/`, as the live site would |
 | `npm run build-storybook` | builds Storybook into `storybook-static/` |
 
 ## Installed skills
@@ -213,10 +217,47 @@ Research code in `scripts/research/` gets no test suite. Verify it with
   outside this folder (for example `git worktree add ../bdo-combo-<branch>
   -b <branch>`) so it is never committed.
 - One piece of work per branch. Two agents never work on the same branch.
-- Only the user merges into `main`. Push a branch or open a pull request only
-  when the user asks.
+- `main` is the development branch and `production` is the live site
+  ([decision 0026](specs/decisions/0026-main-and-production-branches.md)).
+  Work branches start from `main`. An urgent fix that cannot wait for a
+  release starts from `production` instead (decision 0026, point 5).
+- Only the user merges into `main` or `production`. Push a branch or open a
+  pull request only when the user asks.
+- Pull requests into `main` are squashed, so the title becomes the commit.
+  A release (`main` into `production`), or `production` merged back into
+  `main`, uses a merge commit. Release title:
+  `chore(release): <what it publishes>`.
 - Remove the worktree when its branch is merged or dropped
   (`git worktree remove <path>`).
+
+### Checks and deploys
+
+| Workflow | Runs on | Does |
+|---|---|---|
+| `.github/workflows/checks.yml` | pull requests into `main` or `production`, pushes to `main`, each deploy | job `checks`: install, lint, build, story tests, Storybook build, `research_data.py` |
+| `.github/workflows/pr-title.yml` | pull requests into `main` or `production` | job `pr-title`: the title follows the form below |
+| `.github/workflows/deploy.yml` | pushes to `production`, or by hand | runs `checks`, then publishes `dist/` to <https://ichirokuxvi.github.io/bdo-combo/> |
+
+The rulesets require the jobs `checks` and `pr-title` by those names: do
+not rename them, give them a `name:` or a matrix, add path filters, or use
+`[skip ci]`, or pull requests wait for ever. Pin each action to a full
+commit, with its version in a comment.
+
+To try `main` before a release: `npm run build`, then `npm run preview`,
+and open the address it prints (ending in `/bdo-combo/`).
+
+### Undoing a release
+
+1. On a branch from `production`, run `git revert -m 1 <release merge>`.
+   Open a pull request into `production` and merge it. That deploys the
+   version before the release. Title it like `fix(release): revert <what>`:
+   GitHub's own `Revert "..."` title fails the title check.
+2. Merge `production` back into `main`, with a merge commit. From here
+   `main` no longer has the release's changes.
+3. On the branch that fixes the problem, run `git revert <revert commit>`
+   to bring the changes back, add the fix, and merge it into `main`.
+   Merging `main` into `production` again without this step would not
+   bring them back.
 
 ### Pull request titles
 
@@ -233,8 +274,10 @@ lower case, imperative, no final full stop.
 | `test` | checks only |
 | `chore` | upkeep: build files, config, cleanup |
 
-Scope is the area: `research`, `specs`, `tools`, `agents` (or a class,
-such as `ninja`). Add `!` after the scope when a data shape or decided
+Scope is the area and may be left out (`feat: ...`): `research`, `specs`,
+`tools`, `agents`, `release` (or a class, such as `ninja`). The summary
+starts in lower case; names such as C5 or EL keep their capitals after the
+first letter. Add `!` after the scope when a data shape or decided
 behaviour changes (`feat(research)!: ...`). Example:
 `feat(ninja): start loop EL on fatal blow`. Commit messages may use the
 same form.
