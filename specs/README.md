@@ -7,6 +7,9 @@ Rules for writing and maintaining specs are in [`../AGENTS.md`](../AGENTS.md).
 | File | Topic | Status |
 |---|---|---|
 | [product.md](product.md) | What the app is, scope, combo and string model | draft |
+| [app-screens.md](app-screens.md) | The app's screens and dialogs, what is decided and the details from the approved mocks | draft |
+| [design-standard.md](design-standard.md) | Colours, text, sizes, parts and rules every screen follows | draft |
+| [ui-workflow.md](ui-workflow.md) | How a screen is designed, built in Storybook and changed | draft |
 | [glossary.md](glossary.md) | BDO and project terms | draft |
 | [dps-method.md](dps-method.md) | The formula and assumptions used for every DPS number | draft |
 | [ninja-succession-timings.md](ninja-succession-timings.md) | Succession Ninja skill times and link rules used to build combos | draft |
@@ -26,8 +29,23 @@ Research findings are not specs. They live in
 | [0004](decisions/0004-english-and-pc-inputs.md) | English only and PC inputs only, for now | accepted |
 | [0005](decisions/0005-saved-ui-designs.md) | Saved UI designs, and which game layout one replaces | accepted |
 | [0006](decisions/0006-max-level-skills.md) | Assume maximum-rank skills on a level 60+ character | accepted |
-| [0007](decisions/0007-slot-contents-and-keybinds.md) | Unused slots are hidden; quickslot keybinds are never changed | accepted |
+| [0007](decisions/0007-slot-contents-and-keybinds.md) | Unused slots are hidden; quickslot keybinds are never changed | superseded by 0014 |
 | [0008](decisions/0008-one-file-for-combos-and-layouts.md) | One data file each for combos and layouts | accepted |
 | [0009](decisions/0009-combos-and-layouts-many-to-many.md) | Combos and UI layouts are independent and linked many-to-many | accepted |
+| [0010](decisions/0010-local-app-with-shipped-content.md) | The app is local for now and ships with combos and layouts | accepted |
+| [0011](decisions/0011-browse-page-and-cards.md) | The landing page lists combos and layouts | accepted |
+| [0012](decisions/0012-library-save-and-apply.md) | Saved combos and layouts, and applying a layout from them | accepted |
+| [0013](decisions/0013-combo-and-layout-share-a-page.md) | A combo and its layout share one page; the builder has its own | accepted |
+| [0014](decisions/0014-user-can-change-quickslot-keybinds.md) | Unused slots are hidden; only the user changes quickslot keybinds | accepted |
+| [0015](decisions/0015-moving-icons-needs-a-saved-layout.md) | Moving icons needs a saved, unlocked layout | accepted |
+| [0016](decisions/0016-combo-builder-editing.md) | How a combo is edited in the combo builder | accepted |
+| [0017](decisions/0017-screenshots-per-resolution.md) | Screenshots per resolution, 16:9 and 21:9 only | accepted |
+| [0018](decisions/0018-grid-and-spacing.md) | An icon is 4 x 4 grid cells, and the grid stretches with the spacing | accepted |
+| [0019](decisions/0019-one-design-standard.md) | Every screen follows one design standard | accepted |
+| [0020](decisions/0020-building-a-layout-in-place.md) | A layout is built on the combo and layout page | accepted |
+| [0021](decisions/0021-designs-as-web-pages-in-the-repo.md) | The approved design is the target, kept as web pages in the repository | accepted |
+| [0022](decisions/0022-storybook-is-mandatory.md) | The app's interface is built with Storybook | accepted |
+| [0023](decisions/0023-react-for-the-interface.md) | The interface is built with React, TypeScript and Vite | accepted |
+| [0024](decisions/0024-this-repository-is-the-frontend.md) | This repository is the frontend, with no backend for now | accepted |
 
 Template: [decisions/TEMPLATE.md](decisions/TEMPLATE.md)

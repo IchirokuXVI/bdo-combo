@@ -1,6 +1,6 @@
 # 0007: Unused slots are hidden; quickslot keybinds are never changed
 
-Status: accepted
+Status: superseded by 0014
 Date: 2026-12-15
 Decided by: project owner
 

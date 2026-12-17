@@ -8,10 +8,13 @@ file, make it a one-line pointer to this one.
 ## Project
 
 A Black Desert Online (BDO) app for building and optimizing skill combos and,
-later, generating or editing the game UI layout. This repository will become
-the backend of that project. The project name and the technologies are not
-decided. Current phase: research only, starting with Succession Ninja. There
-is no application code yet; the only code is research code in `scripts/research/`.
+later, generating or editing the game UI layout. This repository is
+the frontend, one plain app in React, TypeScript and Vite
+([decision 0023](specs/decisions/0023-react-for-the-interface.md)). There is
+no backend for now
+([decision 0024](specs/decisions/0024-this-repository-is-the-frontend.md)).
+The project name is not decided. Current phase: research and screen design,
+starting with Succession Ninja. There is no application code yet; the only code is research code in `scripts/research/`.
 
 ## Folders
 
@@ -20,6 +23,7 @@ is no application code yet; the only code is research code in `scripts/research/
 | `specs/` | Decisions needed to build the app: scope, rules, formulas, data shapes | Permanent, kept current |
 | `plans/` | Step-by-step instructions for a model to do one piece of work | Disposable |
 | `docs/research/` | Research findings: sourced game data, combos, analysis | Permanent, dated |
+| `docs/design/` | Approved screens as web pages: the target for development | Until the screen is built and accepted |
 | `scripts/research/` | Code written to do the research: measuring footage, computing and searching combos | Kept while useful; not application code |
 | `.agents/skills/` | Reusable agent skills | Permanent |
 
@@ -92,7 +96,7 @@ and not a to-do list.
   region and patch it was checked against. Re-check and re-date a file rather
   than adding a second copy.
 - Write tables with stable column names and one fact per cell, so the data
-  can later be moved into whatever format the backend uses.
+  can later be moved into whatever format the app uses.
 
 - Do not state game numbers from model memory. BDO is patched often and
   memory is out of date. Fetch the source, or mark the value `unverified`.
@@ -102,6 +106,16 @@ and not a to-do list.
   videos, forum posts.
 - When two sources disagree, record both and the reason you chose one.
 - Quote sparingly; summarize and link.
+
+## Interface work
+
+Storybook is mandatory for the app's interface. Before designing, building
+or changing a screen or a component, read
+[`specs/ui-workflow.md`](specs/ui-workflow.md).
+
+Every interactive component has a test in its stories (decided by the user,
+2026-12-17). This is the one exception to the default of no new test; the
+other test rules still apply.
 
 ## Tests: rules
 
