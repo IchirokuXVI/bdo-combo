@@ -103,6 +103,62 @@ and not a to-do list.
 - When two sources disagree, record both and the reason you chose one.
 - Quote sparingly; summarize and link.
 
+## Tests: rules
+
+The default is no new test. Finished work does not need a test; it needs to
+be verified. Reasons and sources:
+[`docs/research/testing/agent-written-tests.md`](docs/research/testing/agent-written-tests.md).
+
+**Add a test only when all four are true:**
+
+1. It protects one of these: a rule, formula, data shape or worked example in
+   a spec; a bug that really happened; logic with several cases that are easy
+   to get wrong; an action that can damage the user's files.
+2. You can name a realistic mistake that would make it fail, and no existing
+   test, type check or validator catches that mistake.
+3. You saw it fail for that reason: run it before the fix, or break the code
+   on purpose, then restore it.
+4. It would still pass after a rewrite that keeps the behaviour.
+
+**Do not write tests for:**
+
+| Not worth a test | Example |
+|---|---|
+| Code with no decisions | getters, constants, plain pass-through, wiring |
+| The language, a library or the framework | that JSON parsing works |
+| How the code works inside | private functions, call order, that a mock was called |
+| A copy of the code | expected value computed with the same formula as the code |
+| Cases that cannot happen | a null the type or an earlier check already rules out |
+| More of the same case | five inputs that take the same path |
+| Coverage | there is no coverage target; never add a test to raise a number |
+| Large snapshots | whole-page or whole-file output nobody will read in a diff |
+
+**When you do write one:**
+
+- One behaviour per test. Do not add unrelated checks to an existing test.
+- Test through the public entry point, at the cheapest level that can catch
+  the mistake. Name the test after the behaviour.
+- Take expected values from a spec, a source or a hand calculation, never by
+  running the code and copying its output.
+- Use real code and real data. Replace only what is slow, random or outside
+  the project (network, clock, the game itself). File tests use a temporary
+  folder, never the user's game files.
+
+**Existing tests:**
+
+- Never weaken, skip or delete a test, or special-case the code, to get a
+  pass. If a test looks wrong, stop and say why.
+- Change a test only when the decided behaviour changed, with the spec, in
+  the same change. Remove tests whose behaviour was removed.
+- If you find a test that breaks these rules, report it; the user decides.
+
+**Reporting:** list each test added with the mistake it catches. If none was
+added, say so in one line and say how you verified the work (command and
+result). One-off checks are welcome, but do not commit them.
+
+Research code in `scripts/research/` gets no test suite. Verify it with
+`research_data.py` and the worked examples in the specs.
+
 ## Branches and workspaces
 
 - Each agent works on its own branch, in its own git worktree, never in
