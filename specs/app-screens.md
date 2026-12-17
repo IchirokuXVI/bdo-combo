@@ -1,0 +1,135 @@
+# App screens
+
+Status: draft
+Last updated: 2026-12-17
+
+What each screen holds. The rules come from decisions
+[0010](decisions/0010-local-app-with-shipped-content.md) to
+[0020](decisions/0020-building-a-layout-in-place.md), the look from
+[design-standard.md](design-standard.md). The owner approved the mocks as the
+target for development on 2026-12-17. They are in
+[`docs/design/`](../docs/design/README.md), which also lists the specs each
+screen needs. Where a mock and a decision disagree, the decision wins.
+
+## Screens
+
+| Screen | Holds | Decision |
+|---|---|---|
+| Browse (landing page) | Cards of combos and layouts; class filter, loops-only filter, order by DPS or duration; save button | 0011, 0012 |
+| Combo and layout page | Layout or placeholder, its controls and menu; Combo tab and Layout tab; quickslot keys; building a layout; opening the combo in the builder | 0013, 0014, 0015, 0020 |
+| Layout on the full screen | The layout and the play controls; the only way to see it on a phone | 0013, 0017 |
+| Library (saved items) | Everything the user saved; filter by class and character; apply layout; create a new layout or combo | 0012 |
+| Combo builder | Build a combo or edit an existing one | 0013, 0016 |
+
+| Dialog | Asks |
+|---|---|
+| Save | Name (optional), character of the item's class (optional) |
+| Apply layout | Which preset to overwrite; whether to overwrite the character's cooldown slots; whether to overwrite its quickslots |
+| Change combo, Change layout | The browse page, filtered to what is assigned; assign, unassign, pick which layout shows on the card |
+| Skill of a slot | Which skill the slot shows; a quickslot lists only skills that can go in one |
+| New layout, from the Library | Class, name (optional), character of that class (optional) |
+| Unlock an unsaved layout | The same as Save, then unlocks it |
+| Import my keybinds | Which character to take the quickslot keys from |
+| Change screenshot | Automatic, another resolution, or the user's own image |
+
+## Spacing and the grid
+
+How the grid keeps working when rows and columns are spaced out
+([decision 0018](decisions/0018-grid-and-spacing.md)); drawn in mock 10.
+
+Spacing `s` is a share of the icon size (50 px): 0% means icons touch, 100%
+leaves a gap of one icon. Rows and columns each have their own `s`.
+
+| Quantity | Formula |
+|---|---|
+| Distance between grid lines | `12.5 × (1 + s)` px |
+| Where an icon is drawn, from the screen centre | `dx × (1 + s) + 25 × s` (the same for `dy` with the rows' `s`) |
+| What is saved when an icon is dropped | `dx`, `dy` with the spacing taken out, rounded to 12.5 px when snap is on |
+
+The grid stretches with the spacing and each icon stays centred in its four
+by four cells, so an icon on the grid at 0% is on the grid at any spacing.
+
+Example, `s` = 20%: lines are 15 px apart; an icon at `dx` = -450 is drawn at
+-540 + 5 = -535, in the four cells from -540 to -480, with 5 px free on each
+side. Every fourth line is drawn stronger.
+
+## Telling slots apart while editing
+
+The owner asked for this on 2026-12-17: the picture and the list of slots are
+too far apart to know which slot is which. Drawn in mocks 30, 31, 33 and 37.
+
+| Part | Does |
+|---|---|
+| Slot names | C1 to C20 for cooldown slots, Q1 to Q20 for quickslots, the same in the picture, the list and every message |
+| Numbers on the picture | every slot shows its name while the layout is unlocked; locked, only quickslots do |
+| Box beside a slot | opens when a slot is dropped, or when a slot is clicked without dragging it. Shows its name and skill, with "Choose skill" and "Remove" |
+| Same slot marked twice | the selected slot is amber in the picture and in the list |
+| Map in the skill window | a small map of the layout with the slot marked, for when the window was opened from the list |
+
+The box opens on the side with room, so it does not cover the group of slots.
+
+## Screenshots to take (proposed)
+
+| Screenshot | Shape | Share of Steam PCs (%) | Why |
+|---|---|---|---|
+| 1920 x 1080 | 16:9 | 51.56 | |
+| 2560 x 1440 | 16:9 | 22.92 | |
+| 3840 x 2160 | 16:9 | 5.13 | |
+| 3440 x 1440 | 21:9 | 3.25 | saved already |
+| 1366 x 768 | 16:9 | 2.17 | small laptops |
+| 2560 x 1080 | 21:9 | 0.67 | the other common 21:9 |
+
+The agent's proposal, not decided yet. These cover 85.70% of Steam PCs (`computed` from
+[screen-resolutions.md](../docs/research/screen-resolutions.md)). 1600 x 900
+(0.66%) and 1280 x 720 (0.21%) are left out. 16:10 screens, such as
+2560 x 1600 (5.66%) and 1920 x 1200 (3.09%), get black bars
+([decision 0017](decisions/0017-screenshots-per-resolution.md)).
+
+## Details that come from the approved mocks
+
+No decision record covers these on its own. They are part of the target and
+can still change.
+
+| Detail | Where |
+|---|---|
+| The saved tab is called "Library" | navigation |
+| DPS order and the loops filter show only when browsing combos | Browse |
+| The combo page shows the skill being pressed and the next one | under the layout |
+| The layout view is cropped to the middle half of the screen, so icons are readable | combo page, full screen |
+| Change combo and Change layout open in a dialog, not a page | combo page |
+| Each step also shows how much the DPS changed from the step before | Combo tab |
+| Overwriting cooldown slots starts off | Apply layout |
+| A saved item can be renamed, moved to another character or removed | Library |
+| The builder checks cooldowns and the 10 s buffs while you build | Combo builder |
+| Buff damage bonus on or off, and buffs already up at the start, taken from the research combo builder (`scripts/research/ninja-combo-builder.html`) | Combo builder |
+| Grey skills do not count for DPS, and a combo with grey skills cannot be saved | Combo builder |
+| The values in [design-standard.md](design-standard.md) | everywhere |
+| The import shows each key before and after; a slot with no key on the character ends up with no key | Import my keybinds |
+| The import lists every character, whatever its class | Import my keybinds |
+| The button is called "Create new", its options "New layout" and "New combo" | Library |
+| A new layout from the Library also asks for the class, because no combo says it | Library |
+| A layout with no combo cannot be played; its Combo tab offers to choose a combo | combo page |
+| "New layout" also sits where a combo needs a layout. It asks the same as Save, then opens an empty layout unlocked | a combo without a layout, Change layout |
+| A new slot takes the lowest free number | Layout tab |
+| A slot is removed from the box beside it, or from the dialog that chooses its skill | Layout, Skill of a slot |
+| A slot with no skill counts as not used, so it is hidden in game | Layout tab |
+| A layout with duplicates can still be saved; the Library says why it cannot be applied | Layout tab, Library |
+| The quickslot choice also writes the keys; without it no key is written | Apply layout |
+
+## Open questions
+
+- The layout view shows the middle half of the screen. At 1920 x 1080 that is
+  960 x 540 px, so an icon with `dx` beyond ±480 falls outside it.
+- Can the app write quickslot keys to the game? Not tried yet.
+- What reads and writes the game's files and notices when the game is
+  running. The app is a plain React and Vite app with no backend for now
+  ([decision 0024](decisions/0024-this-repository-is-the-frontend.md)), and
+  a page in a browser cannot see whether the game is running. Applying a
+  layout waits for this.
+- How sharing works while everything is local. The mocks show a disabled
+  button.
+- Is the screenshot kept per layout or for the whole app? The one saved so
+  far shows other players' names and chat.
+- Smallest and largest spacing the steppers allow, and the step.
+- What is picked when no screenshot has exactly the user's resolution.
+- Is a loop that breaks at its restart shown grey from the first skill?

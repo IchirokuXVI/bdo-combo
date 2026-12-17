@@ -1,0 +1,121 @@
+# Design standard
+
+Status: draft
+Last updated: 2026-12-17
+
+The parts and rules every screen is built from
+([decision 0019](decisions/0019-one-design-standard.md)). Drawn as screen 27 in
+[`docs/design/`](../docs/design/README.md). The owner approved the page header on 2026-12-17; the other
+values came from the agent and were approved with the mocks, as the target
+for development, on 2026-12-17.
+
+## Colours
+
+| Name | Value | Used for |
+|---|---|---|
+| Page | `#121917` | background, fields, text on amber |
+| Panel | `#1C2622` | cards, dialogs, bars |
+| Raised | `#26332D` | anything on top of a panel |
+| Line | `#34443C` | dividers, current item |
+| Border | `#6F8279` | anything that can be pressed, chart bars |
+| Quiet text | `#A9B8B0` | labels, help |
+| Text | `#EEF3EF` | text, fill of a pressed button |
+| Accent | `#F2A93B` | the main action, on, the current skill |
+| Faster | `#7FE0AE` | only the time of a skill made faster by the one before |
+
+Black (`#000000`) only for the bars beside a screenshot and the dark edge
+under the title line. Gradients and shadows use these same colours. Text needs a
+contrast of at least 4.5:1, a border at least 3:1 on page and panel.
+
+## Text
+
+Barlow for text, Barlow Condensed 600 for titles and numbers.
+
+| Size (px) | Used for |
+|---|---|
+| 56 | page title |
+| 40 | main number, page title on a phone |
+| 28 | dialog title, other numbers |
+| 22 | headings, card names, tabs |
+| 18 | small numbers |
+| 16 | text, fields, buttons |
+| 14 | labels, help, notes |
+
+Weights: 400, 500, 600.
+
+## Sizes
+
+| What | Value (px) |
+|---|---|
+| Spacing | 4, 8, 12, 16, 24, 32, 48 |
+| Corner | 2 icons, 4 controls, 6 panels |
+| Height of anything that can be pressed | at least 44; icons inside the layout picture can be smaller |
+| Skill icon in a list | 32 |
+| Skill icon in the combo strip | 44 |
+| Page width | 1320 at most |
+| Small dialog, wide dialog | 520, 1160 |
+
+## Page header
+
+Every page has it; the full screen view does not.
+
+| Part | Look |
+|---|---|
+| Navbar | raised bar, 64 px high, pages in the centre, double line under it; on a phone the pages are in a second row |
+| Current page | light text, amber glow, amber diamond on the line |
+| Page under the pointer | light text, grey diamond (`#A9B8B0`) |
+| Emblem | three diamonds, sides of 36, 50 and 36 px, left of the title |
+| Title line | runs from the emblem to the right edge and ends in a small diamond |
+| Above the line | title, then the page's actions at the right end |
+| Under the line | back link, then the details |
+| Tabs | the same amber glow and diamond under the current tab |
+
+| Page | Emblem shows |
+|---|---|
+| Combo | its first three different skills, the first one in the middle |
+| Browse, Library, builder, design standard | the page's own symbol in the middle, an ornament on each side |
+| Layout with no combo | the layout symbol |
+
+A long title is cut with dots; on a phone it wraps. Nothing but the current
+page and the current tab gets an amber diamond.
+
+## Parts
+
+| Part | Look | Rule |
+|---|---|---|
+| Main button | amber fill | at most one per page or dialog; never repeated in a list |
+| Other button | outline | |
+| Pressed button | light fill | a button that stays on, the chosen side of a switch between two lists |
+| Not available | dashed outline, quiet text | |
+| Minor button | underlined text | |
+| Toggle switch | | on and off |
+| Menu | raised box under its button, one row per option, 44 px high or more | options of one button |
+| Tick box | | only to pick from a list |
+| Choice row | outlined row with a radio button, amber when chosen | dialogs |
+| Message | box with a light outline | what happened in bold, then how to fix it; never colour alone |
+| Slot box | raised box beside the selected slot, 264 px wide | while editing a layout |
+| Popover | light box | details of what the pointer is on |
+
+## Rules
+
+1. The page header comes first (see above), filters in one row under it.
+2. Nothing jumps: a button keeps its place and width when the selection or
+   its own label changes. Text of unknown length goes after the buttons and
+   is cut with dots.
+3. The layout picture comes first, its controls in one bar under it, then
+   the tabs. Slots are called C1 to C20 and Q1 to Q20 everywhere.
+4. Small dialogs ask something: Cancel and the action bottom right. Wide
+   dialogs browse: Close top right.
+5. A button says what it does ("Save combo", not "OK"). Sentence case, no
+   full stop.
+6. A new colour, size or part is added here before it is used on a screen.
+
+## Check before showing a screen
+
+- Every colour, text size, corner and spacing is in the tables above.
+- One main button at most.
+- Everything that can be pressed is at least 44 px high.
+- Selecting the longest and the shortest name moves no button.
+- No sideways scroll at 1440 and at 390 px wide.
+
+All 37 mocks passed the colour, size and main button checks on 2026-12-17 (`computed`).

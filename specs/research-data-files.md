@@ -80,7 +80,7 @@ A list, in this order: strings, combos, loops, community combos.
 | `class`, `spec` | yes | `Ninja`, `Succession` |
 | `note` | no, **added** | free text, usually where the reasoning is written |
 | `cd` | yes | cooldown slots: `{slot, skill, dx, dy}`, `slot` = `SlotNo` 0 to 19 |
-| `qs` | yes | quickslots: `{slot, skill, dx, dy}`, `slot` = in-game quickslot 1 to 20 (QS1 …), not a key ([decision 0007](decisions/0007-slot-contents-and-keybinds.md)) |
+| `qs` | yes | quickslots: `{slot, skill, dx, dy}`, `slot` = in-game quickslot 1 to 20 (QS1 …), not a key ([decision 0014](decisions/0014-user-can-change-quickslot-keybinds.md)) |
 
 `dx`, `dy`: the slot icon's top-left corner from the screen centre, px at
 UI scale 1.00 and touching spacing (`docs/research/ui-file/format.md`).

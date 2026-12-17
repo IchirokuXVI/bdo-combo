@@ -1,0 +1,49 @@
+# Designs
+
+[`screens/`](screens/) holds the approved design of every screen, one web
+page each: the target for development
+([decision 0021](../../specs/decisions/0021-designs-as-web-pages-in-the-repo.md)).
+Where the design and a spec disagree, the spec wins.
+
+## Reading it
+
+- **To look at it:** open a page in a browser. Make the window 1440 px wide,
+  390 for the phone pages (15, 16, 25), or 844 x 390 for page 26.
+- **To build from it:** read the page's HTML. Spacing and layout are in the
+  styles; shared values are in
+  [design-standard.md](../../specs/design-standard.md). Build shared
+  components from it, do not paste its markup
+  ([ui-workflow.md](../../specs/ui-workflow.md)).
+
+The pages are still: buttons do nothing. Read the specs below for what they
+do. The fonts load from Google Fonts, so without internet the text looks
+different. The game pictures are in
+[`docs/research/ui-layout/`](../research/ui-layout/).
+
+## Saving a design
+
+Export each approved screen from Claude Design as one HTML page with no
+scripts, named `NN-what-it-shows.html`, and replace the old one. Pictures
+point to the files already in the repository. Then update the table below.
+
+## Which specs go with which screen
+
+Every screen also needs [app-screens.md](../../specs/app-screens.md),
+[design-standard.md](../../specs/design-standard.md) and decisions 0010 and
+0019. The numbers are the numbers in the file names.
+
+| Area | Screens | Decisions |
+|---|---|---|
+| Browse | 1, 11, 12, 15 | 0011, 0012 |
+| Combo page, Combo tab | 2, 13, 16 | 0013, 0020 |
+| Combo page, Layout tab | 3, 25 | 0013, 0014, 0015 |
+| Building and editing a layout | 19, 29, 30, 31, 33, 36, 37 | 0007, 0014, 0015, 0020 |
+| Grid, spacing and options | 10 | 0018 |
+| Full screen and screenshots | 23, 24, 26 | 0013, 0017 |
+| Library | 4, 14, 32, 34, 35 | 0012, 0020 |
+| Saving and unlocking | 6, 18 | 0012, 0015 |
+| Applying a layout | 7, 8, 32 | 0012, 0014, 0020 |
+| Importing keybinds | 28 | 0014 |
+| Changing the combo or the layout | 9, 17 | 0013 |
+| Combo builder | 5, 20, 21, 22 | 0013, 0016 |
+| Design standard | 27 | 0019 |

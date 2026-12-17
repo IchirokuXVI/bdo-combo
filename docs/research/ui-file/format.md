@@ -152,12 +152,20 @@ when the resolution changes; a preset is a plain snapshot.
 Quickslot entries in the character file (`observed`, 2026-12-15, all
 character files): an empty slot is `QuickEmpty Key Position KeyboardKey Memo`;
 a skill is `QuickSlotSkillData Key SkillNo SkillLevel Position KeyboardKey
-[Memo]`, with `SkillLevel` 1 in all 77 seen. `KeyboardKey` is a Windows key
-code (48 to 57 = digits 0 to 9; 0 = none). The most common binding is
-`Key` k on digit k (`Key` 0 on "0"), but it varies per character. In game
+[Memo]`, with `SkillLevel` 1 in all 77 seen. `KeyboardKey` is not the key
+the player presses; what it means is `unverified`. In game
 (2026-12-15) the labels on the Ninja's quickslots showed the user's own
 bindings and ignored the `KeyboardKey` written in the file, and `Key` 0 was
-QS1. Where the game keeps the real binding is `unverified`.
+QS1.
+
+The real binding is in the same character file, in the `ShortcutKey` block:
+`ShortcutKey_Action_Key InputType="QuickSlotN" Alt IgnoreFuncKey keyCode`,
+with a Windows key code (49 = "1", 112 = F1, 0 = none). Checked 2026-12-16,
+read only, by the agent: the Ninja's backup of 2026-12-15 16:35 holds 1 to 5, F4, F1,
+8, 9, 0 for `QuickSlot1` to `QuickSlot9` and `QuickSlot0`, exactly the labels
+seen in game that day. `QuickSlot0` is the tenth slot. All 28 character files
+have the block (20 quickslot entries each). `QuickSlot10` is read as slot 20,
+`unverified`. Writing a key there has not been tested.
 
 A quickslot is drawn as a key label in the top 15 px of its 50 x 65 box and
 the 50 x 50 icon under it (`observed`, user screenshot, 2026-12-15).

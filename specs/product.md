@@ -1,22 +1,25 @@
 # Product
 
 Status: draft
-Last updated: 2026-12-15
+Last updated: 2026-12-17
 
 ## Purpose
 
 A Black Desert Online app that helps a player build and optimize skill combos
-and, later, the game interface layout.
+and the game interface layout, then save and share them.
 
 ## Repository
 
-This repository will be the backend of the project. Not decided yet: the
-project name, the language, framework, storage and API style. Each will be a
-decision record when chosen.
+This repository is the frontend: one plain app in React, TypeScript and Vite
+([decision 0023](decisions/0023-react-for-the-interface.md)). There is no
+backend for now
+([decision 0024](decisions/0024-this-repository-is-the-frontend.md)). Not
+decided yet: the project name, and what writes the game's files
+([app-screens.md](app-screens.md), open questions).
 
 ## Scope now
 
-- Research only. No application code.
+- Research and screen design. No application code.
 - One class and spec: Succession Ninja.
 - First question to answer: how well can an LLM (a) research BDO combos,
   (b) build a combo, (c) generate or edit a BDO UI file. Work so far covers (a)
@@ -89,19 +92,24 @@ decision record when chosen.
   closed: [decision 0002](decisions/0002-ui-layout-editing.md).
   Decided 2026-12-15.
 - Slot spacing (the gap between rows and columns of a layout) is picked by
-  each user when viewing a layout. It is not stored in the UI design.
-  Decided 2026-12-15.
+  each user when viewing a layout, as a % of the icon size. It is not stored
+  in the UI design. Decided 2026-12-15, the % on 2026-12-16.
 - Every skill is assumed at its maximum rank, on a character of level 60
   or higher: [decision 0006](decisions/0006-max-level-skills.md).
   Decided 2026-12-15.
 - When the app changes cooldown slots or quickslots, unused ones are
-  hidden, and the user's quickslot keybinds are never changed:
-  [decision 0007](decisions/0007-slot-contents-and-keybinds.md). Decided 2026-12-15.
+  hidden. A quickslot's keybind changes only when the user sets it in the
+  app: [decision 0014](decisions/0014-user-can-change-quickslot-keybinds.md).
+  Decided 2026-12-16.
 - Combos and UI layouts (UI designs) are independent: either can exist
   without the other. A combo can have any number of layouts assigned, and
   a layout can be assigned to any number of combos:
   [decision 0009](decisions/0009-combos-and-layouts-many-to-many.md).
   Decided 2026-12-15.
+- The app is local for now, ships with ready-made combos and layouts, and
+  ties each one to one class:
+  [decision 0010](decisions/0010-local-app-with-shipped-content.md). Its screens are
+  in [app-screens.md](app-screens.md). Decided 2026-12-16.
 
 ## Open questions
 

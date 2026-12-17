@@ -16,8 +16,11 @@ Every file states the date, region and patch it was checked against.
 | [ui-layout/ninja-c5.md](ui-layout/ninja-c5.md) | UI layout for the cancel combo C5: C1's opener column, the reposition chain, the burst, the Evasive Malice ending | 2026-12-16 |
 | [ui-layout/ninja-cl.md](ui-layout/ninja-cl.md) | UI layout for the cancel loop CL: the opener cells read twice, spare cooldowns | 2026-12-16 |
 | [ui-layout/reference-layouts.md](ui-layout/reference-layouts.md) | The user's own Drakania and Ranger UIs as examples: groups, loop order, shared keys, input memos, spacing | 2026-12-15 |
+| [screen-resolutions.md](screen-resolutions.md) | Share of Steam PCs per screen resolution, to choose which game screenshots to take | 2026-12-16 |
+| [storybook/agent-workflow.md](storybook/agent-workflow.md) | How agents are told to work with Storybook: steps, rules, order for building a page | 2026-12-17 |
 | [sources.md](sources.md) | Source list with reliability tier and date checked | 2026-12-15 |
 | [ninja-succession/skills.md](ninja-succession/skills.md) | Skill data: inputs, damage, cooldown, animation time; second sheet compared | 2026-12-15 |
+| [ninja-succession/quickslot-skills.md](ninja-succession/quickslot-skills.md) | Which Succession skills can go in a quickslot, from the BDO Codex tooltips | 2026-12-15 |
 | [ninja-succession/combos.json](ninja-succession/combos.json) | Data: Succession Ninja skill codes, strings, openers, combos, loops and community combos (orders only, no results). Shape: `specs/research-data-files.md` | 2026-12-16 |
 | [ninja-succession/combos.md](ninja-succession/combos.md) | Combos with total DPS and per-skill breakdown | 2026-12-14 |
 | [ninja-succession/frame-measurements.md](ninja-succession/frame-measurements.md) | Skill timings measured frame by frame from two combo videos, compared with the DPS sheet | 2026-12-14 |
