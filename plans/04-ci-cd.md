@@ -6,8 +6,8 @@ Written: 2026-12-17. This plan is disposable. Durable results go to
 ## Goal
 
 Carry out [decision 0026](../specs/decisions/0026-main-and-production-branches.md)
-(`accepted`): every pull request is checked before it can merge, and an
-update to `production` puts the site on GitHub Pages at
+(`accepted`) and add checks: every pull request is checked before it can
+merge, and an update to `production` puts the site on GitHub Pages at
 `https://ichirokuxvi.github.io/bdo-combo/`.
 
 When this plan and the decision disagree, the decision wins. Stop and report.
@@ -19,6 +19,10 @@ When this plan and the decision disagree, the decision wins. Stop and report.
 - Steps 6 to 8 change GitHub's settings or publish the site. Ask the owner
   before each one, and do them only after the pull request is merged.
 - Add no packages and no outside service.
+- The decision covers the branches and the host. Squashing into `main`, the
+  optional scope in titles and the ruleset values of step 6 are proposed
+  here. Pull requests were merged with merge commits until now. Confirm them
+  with the owner before step 5 writes them into `AGENTS.md`.
 - Never loosen a check to make it pass. Report the failure.
 - Pin every action to the full commit below, with its version in a comment.
 
@@ -68,8 +72,14 @@ Sources: [Vite, GitHub Pages](https://vite.dev/guide/static-deploy),
 |---|---|
 | Runs on | `pull_request` into `main` or `production`; `push` to `main`; `workflow_call` |
 | Permissions | `contents: read` only |
-| Concurrency | group `checks-${{ github.ref }}`; cancel a running one only when the event is `pull_request` |
-| Job | one, id `checks`, `ubuntu-latest`, 15 minute limit |
+| Concurrency | group `checks-${{ github.event.pull_request.number || github.sha }}`; `cancel-in-progress` only when the event is `pull_request` |
+| Job | one, id `checks`, no `name:`, `ubuntu-latest`, 15 minute limit |
+
+The rulesets require the check by the exact name `checks`. A `name:` or a
+matrix would change it, and pull requests would wait for ever. In a deploy
+run the same job shows as `verify / checks`; that is expected. The group
+uses the commit on `main` so that merging several pull requests in a row
+does not cancel the runs still waiting.
 
 Steps of the job, in order:
 
@@ -84,7 +94,7 @@ Steps of the job, in order:
 9. `python3 scripts/research/research_data.py`
 
 Do not add path filters: a required check that is skipped by one stays
-pending and blocks the merge. Do not cache the browser: Playwright advises
+pending and blocks the merge. `[skip ci]` in a commit message does the same. Do not cache the browser: Playwright advises
 against it. The run on `main` is there because two pull requests can each
 pass and still break together.
 
@@ -94,19 +104,26 @@ A separate file, so that editing a title does not run every check again.
 
 - Runs on `pull_request`, types `opened`, `edited`, `reopened`,
   `synchronize`, into `main` or `production`.
-- `permissions: {}`. One job, id `pr-title`, without a checkout.
+- `permissions: {}`. One job, id `pr-title`, no `name:`, without a checkout.
+- Concurrency group `pr-title-${{ github.event.pull_request.number }}`, with
+  `cancel-in-progress: true`, so the latest title wins.
 - Pass the title through `env`. Never put `${{ ... }}` with the title inside
   the script: a title could then run commands.
-- Bash pattern, which accepts all eight existing titles and refuses
-  `Feat: x`, `feat(ninja) x`, `feat: ends.` and `update stuff`:
+- Bash pattern. Keep it in a variable, set `LC_ALL=C` and test with
+  `[[ $TITLE =~ $re ]]`:
 
 ```text
-^(feat|fix|docs|refactor|test|chore)(\([a-z0-9-]+\))?!?: .*[^.]$
+^(feat|fix|docs|refactor|test|chore)(\([a-z0-9-]+\))?!?: [a-z0-9].*[^. ]$
 ```
 
+- It accepts the nine titles of pull requests 1 to 9. It refuses `Feat: x`,
+  `feat(ninja) x`, `feat: ends.`, `feat: Add a thing`, `update stuff` and
+  GitHub's own `Revert "..."`.
 - On failure, print the expected form and point to `AGENTS.md`.
 
-The scope is optional because pull request 8 was merged without one.
+The scope is optional because pull request 8 was merged without one. Only
+the first letter of the summary is checked for lower case, because titles
+name combos such as C5 and EL.
 
 ### 4. Write `.github/workflows/deploy.yml`
 
@@ -117,8 +134,11 @@ No permissions at the top level (`permissions: {}`).
 | Job | Needs | Permissions | Does |
 |---|---|---|---|
 | `verify` | | `contents: read` | `uses: ./.github/workflows/checks.yml` |
-| `build` | `verify` | `contents: read`, `pages: read` | checkout, Node, `npm ci`, `npm run build`, `configure-pages`, `upload-pages-artifact` with `path: dist` |
+| `build` | `verify` | `contents: read`, `pages: read` | checkout, Node without `cache`, `npm ci`, `npm run build`, `configure-pages`, `upload-pages-artifact` with `path: dist` |
 | `deploy` | `build` | `pages: write`, `id-token: write` | `deploy-pages`, with environment `github-pages` and its `page_url` as the address |
+
+`build` and `deploy` have `if: github.ref == 'refs/heads/production'`,
+because `workflow_dispatch` can be started from any branch.
 
 Only `dist` is published: no Storybook, specs, designs or research files.
 
@@ -127,13 +147,17 @@ Only `dist` is published: no Storybook, specs, designs or research files.
 In `AGENTS.md`:
 
 - Folders: add `.github/`, the GitHub Actions workflows, permanent.
-- Branches: link decision 0026. Work branches start from `main`. Only the
-  user merges into `main` or `production`. Pull requests into `main` are
+- Pull request titles: the scope is optional, and `release` is a scope.
+- Branches: link decision 0026. Work branches start from `main`, except an
+  urgent fix (decision 0026, point 5). Only the user merges into `main` or
+  `production`. Pull requests into `main` are
   squashed, so the title becomes the commit; a release, or `production`
   merged back into `main`, uses a merge commit. Release title:
   `chore(release): <what it publishes>`.
 - Branches: the commands for trying `main` before a release,
   `npm run build` and then `npm run preview`.
+- Branches: the steps of "Undoing a release" below. This plan must not be
+  their only home.
 
 Leave the section between Storybook's markers alone, if the file has them.
 
@@ -142,11 +166,13 @@ Before opening the pull request (when the owner asks for it):
 - run every command of step 2 on a clean copy;
 - run `npm run preview` and open `/bdo-combo/`: the app shows, with no
   failed request;
+- run `npm run storybook`: the stories open;
 - try the title pattern on the examples in step 3.
 
 After opening it, both `checks` and `pr-title` must pass on GitHub. Then
-prove that they can fail, on the same branch: edit the title to a wrong one,
-and push a commit with a type error. Restore both.
+prove that they can fail, on the same branch (ask first, it needs pushes):
+edit the title to a wrong one, and push a commit with a type error. Restore
+both.
 
 ### 6. Protect `main` and set the merge options (ask first)
 
@@ -163,14 +189,18 @@ After the owner merges the pull request:
 - Do not require branches to be up to date. It would force an update of
   every open pull request after each merge, and of `main` at each release.
 - Turn on the `production` ruleset in step 8, after the branch exists: its
-  required checks could otherwise block creating it.
+  rules might otherwise block creating it (not verified).
+- A pull request that is already open gets no checks until it is pushed to
+  or reopened.
 
 ### 7. Turn on GitHub Pages (ask first)
 
 - Settings, Pages: source "GitHub Actions".
-- Environment `github-pages`: allow deployments from `production` only.
-  Check this by reading the setting back. GitHub may have filled in the
-  default branch, `main`, and the deploy would then be refused.
+- Environment `github-pages`: create it if it does not exist yet. Set its
+  deployment branches to "selected branches", with `production` as the only
+  one. Check this by reading the setting back. GitHub may have filled in the
+  default branch, `main`, and the deploy would then be refused. This setting
+  is what stops any other branch from publishing.
 
 ### 8. Make the first release (ask first)
 
@@ -187,11 +217,17 @@ Steps 1 to 7 are useful without it.
 
 ## Undoing a release
 
-Revert the release's merge commit through a pull request into `production`.
-That deploys the version before it. Then fix the problem in `main`. Merging
-`main` again does not bring the reverted changes back by itself: revert the
-revert in the pull request that carries the fix, after merging `production`
-back into `main`.
+1. On a branch from `production`, run `git revert -m 1 <release merge>`.
+   Open a pull request into `production` and merge it. That deploys the
+   version before the release. Title it like
+   `fix(release): revert <what>`: GitHub's own `Revert "..."` title fails
+   the title check.
+2. Merge `production` back into `main`, with a merge commit. From here
+   `main` no longer has the release's changes.
+3. On the branch that fixes the problem, run `git revert <revert commit>`
+   to bring the changes back, add the fix, and merge it into `main`.
+   Merging `main` into `production` again without this step would not
+   bring them back.
 
 ## Out of scope
 

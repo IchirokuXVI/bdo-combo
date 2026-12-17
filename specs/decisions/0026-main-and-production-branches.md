@@ -36,7 +36,9 @@ when to publish.
 - `main` only, deploying with a button or a tag: no branch would show what
   is live, and there would be no release pull request to review.
 
-This is the production branch variant of GitLab Flow.
+This is the production branch variant of
+[GitLab Flow](https://about.gitlab.com/topics/version-control/what-is-gitlab-flow/)
+(read 2026-12-17).
 
 ## Consequences
 
