@@ -4,7 +4,7 @@ For each step: start time, and for each skill how much spare cooldown it
 has (time between two uses minus the cooldown; for a loop across the
 wrap-around). A skill with little spare is one the player must check before
 pressing; a skill with a lot is always ready. Feeds
-docs/research/ui-layout/ninja-l2.md and the timelines that
+docs/research/ui-layout/ninja-c1.md and the timelines that
 build_layout_manager.py embeds in bdo-layout-manager.html.
 
 The combo is read by id from docs/research/ninja-succession/combos.json.
@@ -15,9 +15,9 @@ ninja_combo_search.evaluate times them; their spare cooldown counts only
 reuses inside the pass.
 
 Run from this folder:
-    python ui_layout_timeline.py               (loop L2)
+    python ui_layout_timeline.py               (combo C1)
     python ui_layout_timeline.py C1            (any combo or loop id)
-    python ui_layout_timeline.py L2 --json     (one line)
+    python ui_layout_timeline.py C1 --json     (one line)
 """
 import json
 import sys
@@ -74,7 +74,7 @@ def timeline(cid):
 
 if __name__ == '__main__':
     args = [a for a in sys.argv[1:] if a != '--json']
-    r = timeline(args[0] if args else 'L2')
+    r = timeline(args[0] if args else 'C1')
     if '--json' in sys.argv:
         print(json.dumps(r, separators=(',', ':')))
     else:

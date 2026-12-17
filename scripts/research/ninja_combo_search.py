@@ -10,7 +10,7 @@ docs/research/ninja-succession/combos.json (scripts/research/research_data.py);
 openers are the strings whose id starts with OP.
 
 Usage:
-  python ninja_combo_search.py            # combos C1 to C3 from the file + a search per opener
+  python ninja_combo_search.py            # combo C1 from the file + a search per opener
   python ninja_combo_search.py --weak     # also allow pairs seen only once in footage
   python ninja_combo_search.py --margin 1.05
   python ninja_combo_search.py --seq "BH1 M FB SS HA EM ..."   # time one sequence
@@ -19,6 +19,19 @@ Usage:
   python ninja_combo_search.py --table C1       # a combo's step table, markdown (strings spec)
   python ninja_combo_search.py --table C1 --frames DC=45   # same, one skill's time replaced
   python ninja_combo_search.py --strings        # the Openers and Strings tables, markdown
+  python ninja_combo_search.py --min 9 --max 12 --have AS,AP   # buffs already on at the start (10 s left)
+  python ninja_combo_search.py --table C1 --have DP=4          # the DP debuff on, 4 s left
+
+Buff damage bonus (user, 2026-12-16; specs/dps-method.md): while an effect is
+up, every skill that starts gets more damage: attack speed +15% (Shadow Slash,
+Ghost Claw), DP debuff (Beheading, Decapitation, Red Rain), melee AP +20
+(Fatal Blow, Moon Dive), each by its value in BONUS below, added together.
+The values are the user's estimates, to be replaced by in-game measurements;
+BONUS is the only place they are written (build_combo_builder.py copies them
+into the combo builder). --nobonus leaves the bonus out (every value 0). An effect
+lasts 10 s from the start of the skill that applies it and helps the skills
+after that one. Times do not change. --have AS,AP,DP sets effects already up
+at the start of the combo (CODE=s: s seconds left, default 10).
 
 Skill codes: BH1 Beheading first hit, BH Beheading (full), M Malice, EM Evasive
 Malice, HA Heart Aiming, BM Black Moonlight, BS Blade Spin, CT Cut Throat,
@@ -78,6 +91,21 @@ INPUT={'BH1':'Shift + E','BH':'Shift + E','M':'Q','EM':'A/D + Q','HA':'LMB + RMB
 def pairset(s): return {tuple(p.split('-')) for p in s.split()}
 # Smokescreen may continue into any skill (user, 2026-12-15).
 PAIRS=pairset(STRONG)|{('SM',x) for x in DMG}
+BUFF_S=10  # every effect lasts 10 s
+def nobonus():
+    """Leave the buff damage bonus out: every value 0. The buffs are still checked."""
+    for e in BONUS: BONUS[e]=0
+def mult(T,ap):
+    """Damage factor of a skill starting at T (best frames): ap = {effect: start of its last application}."""
+    return 1+sum(BONUS[e] for e,t0 in ap.items() if (T-t0)*M/60<BUFF_S-1e-9)
+def applies(s,T,ap):
+    """ap after skill s starts at T."""
+    for e,src in BUFFS.items():
+        if s in src: ap[e]=T
+    return ap
+def ap0():
+    """Effects already up at the start (--have), as a start time before 0."""
+    return {BUFF_KEY[k]:(left-BUFF_S)*60/M for k,left in START.items() if left>0}
 def t(a,b):
     if b is None: return WHOLE.get(a,END.get(a,GEN[a]))
     if (a,b) in OVR: return OVR[(a,b)]
@@ -87,7 +115,7 @@ def ok(a,b):
     if b in ENTRY and a not in ENTRY[b]: return False
     return t(a,b) is not None
 def evaluate(seq,verbose=False):
-    T=0;last={};tot=0;rows=[]
+    T=0;last={};tot=0;rows=[];ap=ap0()
     for i,s in enumerate(seq):
         k=CDKEY.get(s,s)
         if k in last and (T-last[k])*M/60 < CD[s]-1e-9: return None if not verbose else ('CD',s,i,(T-last[k])*M/60)
@@ -96,7 +124,8 @@ def evaluate(seq,verbose=False):
         if nxt is not None and not ok(s,nxt): return None if not verbose else ('LINK',s,nxt)
         f=t(s,nxt)
         if f is None: return None if not verbose else ('END',s)
-        rows.append((s,T,f,DMG[s]));T+=f;tot+=DMG[s]
+        d=DMG[s]*mult(T,ap);applies(s,T,ap)
+        rows.append((s,T,f,d));T+=f;tot+=d
     return tot,T,rows
 def show(name,seq):
     r=evaluate(seq,True)
@@ -123,7 +152,9 @@ def strings_tables():
             if k not in seen: seen.append(k)
         return ', '.join(f'{name(k,True)} {CD[k]}' for k in seen)
     def cols(c):
-        q,fr=string_rows(c);T=sum(fr)*M/60;dmg=sum(DMG[x] for x in q)
+        q,fr=string_rows(c);T=sum(fr)*M/60
+        ap=ap0();dmg=0;Tf=0
+        for x,f in zip(q,fr): dmg+=DMG[x]*mult(Tf,ap);applies(x,Tf,ap);Tf+=f
         return q,' + '.join(map(str,fr)),fmt(T,3),fmt(dmg),f'{dmg/T:.0f}'
     out=['| id | skills | inputs | frames (best) | time_s | damage_pct | dps_pct_s | what it is for | seen in |',
          '|---|---|---|---|---|---|---|---|---|']
@@ -149,11 +180,11 @@ def step_table(seq,frames=None):
         for s,_,f,d in rows:
             f=frames.get(s,f);rows2.append((s,Tn,f,d));Tn+=f
         T,rows=Tn,rows2
-    out=['| # | skill | input | start_s | best_frames | counted_frames | damage_pct | skill_dps_pct_s | share |',
-         '|---|---|---|---|---|---|---|---|---|']
+    out=['| # | skill | input | start_s | best_frames | counted_frames | buff_bonus | damage_pct | skill_dps_pct_s | share |',
+         '|---|---|---|---|---|---|---|---|---|---|']
     for i,(s,st,f,d) in enumerate(rows,1):
-        out.append(f'| {i} | {name(s)} | {INPUT[s]} | {fmt(st*M/60,3)} | {f} | {fmt(f*M,1)} | {fmt(d)} | {d/(f*M/60):.0f} | {fmt(d/tot*100)}% |')
-    out.append(f'| | **Total** | | | {T} | {fmt(T*M,1)} | {fmt(tot)} | **{tot/(T*M/60):.0f}** | 100.00% |')
+        out.append(f'| {i} | {name(s)} | {INPUT[s]} | {fmt(st*M/60,3)} | {f} | {fmt(f*M,1)} | +{round((d/DMG[s]-1)*100)}% | {fmt(d)} | {d/(f*M/60):.0f} | {fmt(d/tot*100)}% |')
+    out.append(f'| | **Total** | | | {T} | {fmt(T*M,1)} | | {fmt(tot)} | **{tot/(T*M/60):.0f}** | 100.00% |')
     out+=['','| quantity | value |','|---|---|',f'| Time | {fmt(T*M/60,3)} s |',
           f'| Combo DPS at the {round((M-1)*100)}% margin | {tot/(T*M/60):.0f} `%/s` |',
           f'| At 5% and at 3% | {tot/(T*1.05/60):.0f} to {tot/(T*1.03/60):.0f} `%/s` |']
@@ -174,15 +205,15 @@ def search(opener,window_s,beam=40000,min_s=None,accept=None):
     skills=[s for s in DMG if s!='BH1']
     # initial state: all but last opener skill are committed with times
     def init(seq):
-        T=0;last={};tot=0
+        T=0;last={};tot=0;ap=ap0()
         for i,s in enumerate(seq[:-1]):
-            last[CDKEY.get(s,s)]=T;T+=t(s,seq[i+1]);tot+=DMG[s]
-        s=seq[-1];last[CDKEY.get(s,s)]=T;tot+=DMG[s]
-        return (tuple(seq),T,tot,last)  # T = start of last skill
+            last[CDKEY.get(s,s)]=T;tot+=DMG[s]*mult(T,ap);applies(s,T,ap);T+=t(s,seq[i+1])
+        s=seq[-1];last[CDKEY.get(s,s)]=T;tot+=DMG[s]*mult(T,ap);applies(s,T,ap)
+        return (tuple(seq),T,tot,last,ap)  # T = start of last skill
     states=[init(opener)];best=(0,None)
     while states:
         new=[]
-        for seq,T,tot,last in states:
+        for seq,T,tot,last,ap in states:
             a=seq[-1]
             te=t(a,None)
             if te is not None and T+te<=W and (accept is None or accept(seq)):
@@ -195,12 +226,12 @@ def search(opener,window_s,beam=40000,min_s=None,accept=None):
                 if k in last and (T2-last[k])*M/60<CD[b]: continue
                 if T2>=W: continue
                 l2=dict(last);l2[k]=T2
-                new.append((seq+(b,),T2,tot+DMG[b],l2))
+                new.append((seq+(b,),T2,tot+DMG[b]*mult(T2,ap),l2,applies(b,T2,dict(ap))))
         new.sort(key=lambda x:-(x[2]+(W-x[1])*1500))
         # dedupe by (last skill, frozenset of used, T)
         seen=set();states=[]
         for x in new:
-            key=(x[0][-1],x[1],tuple(sorted(x[3].items())))
+            key=(x[0][-1],x[1],tuple(sorted(x[3].items())),tuple(sorted(x[4].items())))
             if key in seen: continue
             seen.add(key);states.append(x)
             if len(states)>=beam: break
@@ -208,14 +239,20 @@ def search(opener,window_s,beam=40000,min_s=None,accept=None):
 
 # Buffs a combo must keep up (user, 2026-12-15; skills.md Table 1), as in ninja_loop_search.
 BUFFS={'attack speed +15%':{'SS','GC'},'melee AP +20':{'FB','MD'},'DP debuff':{'BH','BH1','DC','RR'}}
+# Damage bonus while each is up, and the codes --have takes. Values: the user's
+# estimates (2026-12-16), unverified; to be measured in game, then changed here only.
+BONUS={'attack speed +15%':0.07,'melee AP +20':0.04,'DP debuff':0.05}
+BUFF_KEY={'AS':'attack speed +15%','AP':'melee AP +20','DP':'DP debuff'}
+START={}  # code -> seconds left at the start of the combo (--have)
 def buffs_ok(seq,first=1.5,cap=9.5):
     """Every buff applied within `first` s of the start and renewed at least every
     `cap` s until the combo ends (counted time, starts of skills)."""
     r=evaluate(list(seq))
     if not r: return False
     _,T,rows=r;end=T*M/60
-    for src in BUFFS.values():
-        ts=[st*M/60 for s,st,_,_ in rows if s in src]
+    pre={BUFF_KEY[k]:left-BUFF_S for k,left in START.items() if left>0}
+    for e,src in BUFFS.items():
+        ts=([pre[e]] if e in pre else [])+[st*M/60 for s,st,_,_ in rows if s in src]
         if not ts or ts[0]>first: return False
         if max([b-a for a,b in zip(ts,ts[1:])]+[end-ts[-1]])>cap: return False
     return True
@@ -230,8 +267,13 @@ if __name__=='__main__':
     ap.add_argument('--frames',action='append',default=[],metavar='CODE=N',help='with --table: best frames of a skill, replacing its time')
     ap.add_argument('--strings',action='store_true',help='print the Openers and Strings tables')
     ap.add_argument('--buffs',type=float,metavar='S',help='with --min: every buff applied within S s and renewed every 9.5 s')
+    ap.add_argument('--have',default='',metavar='AS,AP,DP',help='effects already up at the start; CODE=s for s seconds left (default 10)')
+    ap.add_argument('--nobonus',action='store_true',help='leave the buff damage bonus out (timings and buff checks unchanged)')
     a=ap.parse_args()
     M=a.margin
+    if a.nobonus: nobonus()
+    for x in filter(None,a.have.split(',')):
+        k,_,v=x.partition('=');START[k.strip().upper()]=float(v or BUFF_S)
     if a.weak: PAIRS|=pairset(WEAK)
     if a.strings:
         print(strings_tables())
@@ -250,11 +292,6 @@ if __name__=='__main__':
             show(f'best over {a.min} s, {name}',list(seq))
     else:
         show('C1',D.seq('C1'))
-        PAIRS.add(('FC','M'))  # C1b uses this one weak pair
-        show('C1b',D.seq('C1b'))
-        if not a.weak: PAIRS.discard(('FC','M'))
-        show('C2',D.seq('C2'))
-        show('C3',D.seq('C3'))
         for oname,op in openers():
             for w in (9,10,10.5):
                 tot,seq,T=search(op,w,beam=a.beam)

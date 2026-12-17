@@ -42,7 +42,7 @@ What the user points out (2026-12-15):
   Good for a combo but not required; not a placement rule for now (user,
   2026-12-15).
 - **The shared row is drawn once.** Row 2 is played twice per loop, like
-  the chain in layout E of `ninja-l2.md`.
+  the chain in layout E of loop L2 (removed 2026-12-16; in git history).
 - **Optional keys in brackets.** Drakania has many flows: `(key)` is a key
   that may be left out, since pressing the other button alone also works.
 - **`?` is the Shift arrow.** The user types an arrow; BDO cannot store or

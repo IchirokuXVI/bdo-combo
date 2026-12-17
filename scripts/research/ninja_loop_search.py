@@ -28,6 +28,14 @@ automatically, and keep changes that raise DPS under the wait limits
 (simulated annealing). A wait of 0 frames is a plain link after a skill
 played in full.
 
+Damage includes the buff damage bonus of ninja_combo_search.py (user,
+2026-12-16; specs/dps-method.md): attack speed +7%, DP debuff +5%, melee AP
++4% for the skills that start while each is up. A loop is scored in its
+steady state: each pass starts with the effects left from the pass before
+(loop_dmg). The opening (front) starts from nothing up. The beam counts the
+bonus from a cold start while it builds a chain and scores a closed loop in
+its steady state. --nobonus leaves the bonus out.
+
 Usage:
   python ninja_loop_search.py                  # search, max 41 skills
   python ninja_loop_search.py --max 30 --beam 20000
@@ -38,13 +46,13 @@ Usage:
   python ninja_loop_search.py --anneal "..." --max 100 --tmin 20 --tmax 50 --maxwait 90 --ramp 0.2
                                # waits ramp: none in the first 20%, up to 90 frames at the end
   python ninja_loop_search.py --anneal "..." --front 1  # also reward a strong first ~10 s
-  python ninja_loop_search.py --anneal L2 --lead "FB SS M EM" --fullpen 300  # keep an opener first, prefer cancels
+  python ninja_loop_search.py --anneal C1 --lead "FB SS M EM" --fullpen 300  # keep an opener first, prefer cancels
   python ninja_loop_search.py --check "M EM ~BS ..."  # check one loop; ~X = wait for X
-  python ninja_loop_search.py --check L2             # a loop by its id in combos.json
+  python ninja_loop_search.py --check C1             # a combo or loop by its id in combos.json
   python ninja_loop_search.py --check "..." --rotate  # loop and opening DPS for every start point
 
 --check and --anneal take a sequence or the id of a combo in
-docs/research/ninja-succession/combos.json (L1, L2, EL ...).
+docs/research/ninja-succession/combos.json (C1, OP6 ...).
 """
 import argparse
 import ninja_combo_search as base
@@ -62,6 +70,37 @@ K = lambda s: CDKEY.get(s, s)
 # share of time a skill can fill when used as often as its cooldown allows,
 # at its longest strong-link time
 FILL = {K(s): max([t(s, b) for b in SKILLS if ok(s, b)] + [full(s) or 0]) / need[s] for s in SKILLS}
+
+
+
+
+def maxb():
+    """Every effect up: the most the bonus can multiply damage by."""
+    return 1 + sum(base.BONUS.values())
+
+
+def bonus(T, ap):
+    """Damage factor of a skill starting at T (best frames); ap = {effect: start of its last application}."""
+    return 1 + sum(base.BONUS[e] for e, t0 in ap.items() if (T - t0) * M / 60 < base.BUFF_S - 1e-9)
+
+
+def applies(s, T, ap):
+    for e, src in base.BUFFS.items():
+        if s in src:
+            ap[e] = T
+    return ap
+
+
+def loop_dmg(skills, starts, L):
+    """Damage of one pass in the steady state: the effects up at the start
+    are those applied last in the pass before (start - L)."""
+    ap = {}
+    for s, T in zip(skills, starts):
+        applies(s, T - L, ap)
+    d = 0.0
+    for s, T in zip(skills, starts):
+        d += DMG[s] * bonus(T, ap); applies(s, T, ap)
+    return d
 
 
 def parse(seq):
@@ -102,7 +141,7 @@ def check(seq, verbose=False):
     else:
         if verbose: print('loop does not close', a, f)
         return None
-    return sum(DMG[s] for s, _ in items), L, wait
+    return loop_dmg([s for s, _ in items], starts, L), L, wait
 
 
 def search(maxlen, beam, lam, tmin=0.0, tmax=1e9, maxwait=1e9, maxwaits=99, mu=0.0, buffcap=None):
@@ -118,23 +157,29 @@ def search(maxlen, beam, lam, tmin=0.0, tmax=1e9, maxwait=1e9, maxwaits=99, mu=0
     """
     lo, hi = tmin * 60 / M, tmax * 60 / M
     # state: seq, T (start of last skill), dmg, last{k:start}, first{k:start}, waits
-    states = [((s,), 0, DMG[s], {K(s): 0}, {K(s): 0}, 0) for s in SKILLS]
+    # dmg counts the buff bonus from a cold start; ap = {effect: start of its last use}
+    states = [((s,), 0, DMG[s], {K(s): 0}, {K(s): 0}, 0, applies(s, 0, {})) for s in SKILLS]
     best = (0, None)
     for depth in range(maxlen):
         new = []
-        for seq, T, dmg, last, first, nw in states:
+        for seq, T, dmg, last, first, nw, ap in states:
             a, f = seq[-1].lstrip('~'), seq[0]
             if len(seq) > 1:
                 req = max(last[k] + need[k] - first[k] for k in last)
                 if ok(a, f):
                     L = T + t(a, f)
-                    if L >= req - 1e-9 and lo <= L <= hi and dmg / L > best[0] and buff_ok(seq, buffcap):
-                        best = (dmg / L, seq)
+                    if L >= req - 1e-9 and lo <= L <= hi and dmg * maxb() / L > best[0] and buff_ok(seq, buffcap):
+                        r = check(seq)
+                        if r and r[0] / r[1] > best[0]:
+                            best = (r[0] / r[1], seq)
                 if full(a) is not None and f not in NEEDS_PRED and nw < maxwaits:
                     L = max(T + full(a), req)
-                    if L - (T + full(a)) <= maxwait and lo <= L <= hi and dmg / L > best[0] \
-                            and buff_ok(('~' + f,) + seq[1:], buffcap):
-                        best = (dmg / L, ('~' + f,) + seq[1:])
+                    q = ('~' + f,) + seq[1:]
+                    if L - (T + full(a)) <= maxwait and lo <= L <= hi and dmg * maxb() / L > best[0] \
+                            and buff_ok(q, buffcap):
+                        r = check(q)
+                        if r and r[0] / r[1] > best[0]:
+                            best = (r[0] / r[1], q)
             if len(seq) == maxlen:
                 continue
             for b in SKILLS:
@@ -142,13 +187,14 @@ def search(maxlen, beam, lam, tmin=0.0, tmax=1e9, maxwait=1e9, maxwaits=99, mu=0
                 if ok(a, b):
                     T2 = T + t(a, b)
                     if T2 < hi and (k not in last or T2 - last[k] >= need[b] - 1e-9):
-                        new.append((seq + (b,), T2, dmg + DMG[b], {**last, k: T2},
-                                    first if k in first else {**first, k: T2}, nw))
+                        new.append((seq + (b,), T2, dmg + DMG[b] * bonus(T2, ap), {**last, k: T2},
+                                    first if k in first else {**first, k: T2}, nw, applies(b, T2, dict(ap))))
                         continue
                 if nw < maxwaits and full(a) is not None and b not in NEEDS_PRED and k in last:
                     ready = last[k] + need[b]
                     if T + full(a) < ready <= T + full(a) + maxwait and ready < hi:
-                        new.append((seq + ('~' + b,), ready, dmg + DMG[b], {**last, k: ready}, first, nw + 1))
+                        new.append((seq + ('~' + b,), ready, dmg + DMG[b] * bonus(ready, ap), {**last, k: ready}, first, nw + 1,
+                                    applies(b, ready, dict(ap))))
         if mu:
             def waste(x):
                 T, last = x[1], x[3]
@@ -158,8 +204,9 @@ def search(maxlen, beam, lam, tmin=0.0, tmax=1e9, maxwait=1e9, maxwaits=99, mu=0
             new.sort(key=lambda x: -(x[2] - lam * x[1]))
         seen, states = set(), []
         for x in new:
-            seq, T, _, last, first, nw = x
+            seq, T, _, last, first, nw, ap = x
             key = (seq[0], seq[-1].lstrip('~'), nw,
+                   tuple(sorted((e, round(min(T - v, 600))) for e, v in ap.items())),
                    tuple(sorted((k, round(min(T - v, need[k]))) for k, v in last.items())),
                    tuple(sorted((k, round(min(v, need[k]))) for k, v in first.items())))
             if key in seen:
@@ -216,25 +263,25 @@ def auto(seq, maxwait=1e9, ramp=None):
             return maxwait
         return maxwait * min(1.0, max(0.0, (p / L - ramp) / (1 - ramp)))
     excess = sum(max(0.0, w - cap(p)) for w, p in zip(waits, pos))
-    return sum(DMG[x] for x in seq), L, out, waits, excess, pos, starts
+    return loop_dmg(seq, starts, L), L, out, waits, excess, pos, starts
 
 
 def front(r, win=10.0):
     """DPS of the opening of a loop, for players who stop early (user,
     2026-12-15). r is auto()'s result. The opening is the shortest run of
     whole skills from the start that lasts at least win seconds; its damage
-    is divided by its time, so it compares with the combos C1 to C3. Timing
+    is divided by its time, so it compares with the combo C1. Timing
     from a cold start is the same as on every pass, so waits inside the
     opening count."""
     dmg_, L, out, waits, excess, pos, starts = r
     wf = win * 60 / M
-    d = 0.0
+    d = 0.0; ap = {}
     for i, x in enumerate(out):
-        d += DMG[x.lstrip('~')]
+        d += DMG[x.lstrip('~')] * bonus(starts[i], ap); applies(x.lstrip('~'), starts[i], ap)
         end = starts[i + 1] if i + 1 < len(starts) else L
         if end >= wf:
             return d / (end * M / 60), end * M / 60
-    return dmg_ / (L * M / 60), L * M / 60
+    return d / (L * M / 60), L * M / 60
 
 
 # Buffs and debuffs a loop must keep up (user, 2026-12-15). Sources and
@@ -398,7 +445,10 @@ if __name__ == '__main__':
     ap.add_argument('--lead', default='', help='with --anneal: skills kept at the start of the loop (an opener)')
     ap.add_argument('--fullpen', type=float, default=0, help='with --anneal: score penalty (%%/s) per skill played in full')
     ap.add_argument('--margin', type=float, default=1.04, help='counted time = best frames x this (1.016: about +40%% attack speed)')
+    ap.add_argument('--nobonus', action='store_true', help='leave the buff damage bonus out')
     a = ap.parse_args()
+    if a.nobonus:
+        base.nobonus()
     if a.margin != M:
         M = a.margin
         need = {s: CD[s] * 60 / M for s in DMG}

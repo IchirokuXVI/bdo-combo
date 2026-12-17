@@ -194,8 +194,8 @@ Ghost Step, Alert Stance, Ninja Step, Block Jump, Concealment, Ghost
 Greeting and Boss Slaughter have no measured time. Ghost Greeting (3270%,
 tooltip) and Boss Slaughter (3956%) deal some damage but are treated as
 movement skills and their damage is not counted for now (user, 2026-12-15;
-Boss Slaughter sits in the movement column of the user's layout,
-`../docs/research/ui-layout/ninja-l2.md`); the others deal none (`../docs/research/ninja-succession/skill-list.md`).
+Boss Slaughter sat in the movement column of the user's layout E, whose
+note `ninja-l2.md` was removed on 2026-12-16 and is in git history); the others deal none (`../docs/research/ninja-succession/skill-list.md`).
 They are not part of any string or search. Until they are measured, the
 combo builder uses placeholder times (user, 2026-12-15): Ghost Step 10
 frames, Alert Stance, Ninja Step, Block Jump, Concealment, Ghost

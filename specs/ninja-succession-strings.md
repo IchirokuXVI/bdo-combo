@@ -1,10 +1,10 @@
-# Succession Ninja: strings, openers and first combos
+# Succession Ninja: strings, openers and the community combo
 
 Status: draft
 Last updated: 2026-12-16
 
-The first set of building blocks for Succession Ninja and the first combos
-built from them. Region NA/EU, PvE. All numbers are `computed` with
+The building blocks for Succession Ninja and the community combo C1.
+Region NA/EU, PvE. All numbers are `computed` with
 [`dps-method.md`](dps-method.md) from the times and link rules in
 [`ninja-succession-timings.md`](ninja-succession-timings.md), under
 [decision 0003](decisions/0003-combo-build-rules.md).
@@ -17,9 +17,17 @@ codes, in [`../docs/research/ninja-succession/combos.json`](../docs/research/nin
 spec keeps the rules and the results; tables of steps are output of the
 script named above them.
 
+The combos and loops this spec used to list (C1b, C2 to C5, E1, L1, L2,
+CL, EL, EL0) and their UI layouts were removed (user, 2026-12-16): they
+were built before the timings of 2026-12-16 and are out of date. Only the
+community combo C1 is kept. The scripts that built them are kept and can
+search again.
+
 `time_s` is `best frames × 1.04 / 60`. Every result is `estimated`: times
-are `measured`, and back attack, add-ons, buffs and debuffs are not
-modelled.
+are `measured`, back attack and add-ons are not modelled, and buffs and
+debuffs count only as the damage bonus of
+[`dps-method.md`](dps-method.md) ("Self-buffs and debuffs"). `damage_pct`
+includes that bonus.
 
 ## Openers
 
@@ -29,12 +37,76 @@ Output of `python scripts/research/ninja_combo_search.py --strings` (first table
 
 | id | skills | inputs | frames (best) | time_s | damage_pct | dps_pct_s | what it is for | seen in |
 |---|---|---|---|---|---|---|---|---|
-| OP1 | Beheading the Dead, first hit, Shuriken Malice | Shift + E ; Q | 14 + 18 | 0.555 | 63692.46 | 114830 | Defence debuff on the first hit, then add-ons. Puts Beheading on its 10 s cooldown | S06, S12 |
-| OP2 | Shadow Slash, Fatal Blow, Red Rain | A/D + LMB ; W + LMB + RMB ; S + RMB | 11 + 11 + 71 | 1.612 | 111337.22 | 69068 | Attack speed and AP buffs, then Red Rain. Keeps Malice and Beheading for the burst | S12 |
-| OP3 | Fatal Blow, Shadow Slash, Shuriken Malice, Evasive Shuriken Malice | W + LMB + RMB ; A/D + LMB ; Q ; A/D + Q | 11 + 11 + 3 + 23 | 0.832 | 79272.98 | 95280 | Buffs, then the fast Malice cancel | S13 |
+| OP1 | Beheading the Dead, first hit, Shuriken Malice | Shift + E ; Q | 14 + 18 | 0.555 | 64975.37 | 117143 | Defence debuff on the first hit, then add-ons. Puts Beheading on its 10 s cooldown | S06, S12 |
+| OP2 | Shadow Slash, Fatal Blow, Red Rain | A/D + LMB ; W + LMB + RMB ; S + RMB | 11 + 11 + 71 | 1.612 | 121942.79 | 75647 | Attack speed and AP buffs, then Red Rain. Keeps Malice and Beheading for the burst | S12 |
+| OP3 | Fatal Blow, Shadow Slash, Shuriken Malice, Evasive Shuriken Malice | W + LMB + RMB ; A/D + LMB ; Q ; A/D + Q | 11 + 11 + 3 + 23 | 0.832 | 85216.76 | 102424 | Buffs, then the fast Malice cancel | S13 |
+| OP4 | Beheading the Dead, first hit, Shuriken Malice, Fatal Blow, Shadow Slash | Shift + E ; Q ; W + LMB + RMB ; A/D + LMB | 14 + 18 + 11 + 8 | 0.884 | 94628.99 | 107046 | The first four skills of the community combo (B1, C1). DP debuff, melee AP and attack speed in 0.75 s | S06, S02 (steps 1 to 4 of B1); user, 2026-12-16 |
+| OP5 | Beheading the Dead, first hit, Shuriken Malice, Fatal Blow, Shadow Slash, Heart Aiming | Shift + E ; Q ; W + LMB + RMB ; A/D + LMB ; LMB + RMB | 14 + 18 + 11 + 8 + 11 | 1.075 | 145440.75 | 135336 | OP4, then Heart Aiming: adds the evasion debuff. Every debuff on the target | S06, S02 (steps 1 to 5 of B1); user, 2026-12-16 |
+| OP6 | Beheading the Dead, first hit, Shuriken Malice, Fatal Blow, Shadow Slash, Heart Aiming, Evasive Shuriken Malice, Blade Spin | Shift + E ; Q ; W + LMB + RMB ; A/D + LMB ; LMB + RMB ; A/D + Q ; quick slot | 14 + 18 + 11 + 8 + 11 + 30 + 33 | 2.167 | 260927.91 | 120428 | OP5, then Evasive Malice into Blade Spin: adds the down attack damage buff. Every buff and debuff of the combo skills; Malicious Cut is cast before the pull | S06, S02 (steps 1 to 7 of B1); user, 2026-12-16 |
 
 The last frame count of each row assumes the follower used in the combos
 below; it changes with the follower (see the timings spec).
+
+### Openers that apply every buff and debuff
+
+Asked for by the user (2026-12-16): an opener made of the first four
+skills of the community combo (Shift + E, Q, W + LMB + RMB, A/D + LMB),
+and variants of it that apply every buff and debuff at the start of the
+combo. OP4 is that opener; OP5 and OP6 are the variants. Each is the start
+of C1, so every link in them is a `strong` pair already timed in C1. The
+agent chose the variants: the next skills of C1 that add an effect.
+
+Effects (`../docs/research/ninja-succession/skills.md` Table 1) and when
+each opener applies them, counted from the start of the skill that applies
+it (`python scripts/research/ninja_combo_search.py --table C1`, `start_s`):
+
+| effect | applied by | OP4 | OP5 | OP6 |
+|---|---|---|---|---|
+| DP debuff (All Damage Reduction −20, target) | Beheading the Dead, first hit | 0.000 | 0.000 | 0.000 |
+| Melee AP +20 | Fatal Blow | 0.555 | 0.555 | 0.555 |
+| Attack speed +15% | Shadow Slash | 0.745 | 0.745 | 0.745 |
+| All Evasion −24 (target) | Heart Aiming | no | 0.884 | 0.884 |
+| Down Attack Extra Damage +10% | Blade Spin | no | no | 1.595 |
+| All AP +20, Accuracy +80, Critical Hit Rate +30%, Back / Air / Down Attack +10% (30 s) | Malicious Cut (W + C, 180 s cooldown) | no | no | no |
+
+OP6 applies every effect of the skills used in combos. Malicious Cut is
+left out of every opener: it lasts 30 s with a 180 s cooldown, so it is
+cast before the pull, and its time and links are not measured. Ghost
+Greeting's attack speed +5% is left out too: it is a movement skill with
+no measured time (timings spec). Only the DP debuff, melee AP and attack
+speed carry a damage bonus and are checked by the scripts; the evasion
+debuff and the down attack buff are not modelled
+([`dps-method.md`](dps-method.md)).
+
+### Buff damage bonus and the choice of opener
+
+Since 2026-12-16 the three checked effects raise damage while they are up
+(rule and values: `dps-method.md`). The values are the user's estimates,
+not measured, so the figures below show how the search uses buffs, not
+final damage; they change when the values do. `--nobonus` (scripts) or
+"Buff damage bonus" off (combo builder) gives the figures without it. An opener has no bonus of its own: it
+is worth playing because it puts the three effects up early, so the skills
+after it deal up to +16%. The combo builder and the search take the effects
+the player already has at the start (`--have` in `ninja_combo_search.py`);
+with an effect already up, an opener that only applies the missing ones
+can be better, and with all three up no opener is needed.
+
+Best pass of 9 to 12 s per first string, every effect up within 1.5 s and
+renewed every 9.5 s
+(`python scripts/research/ninja_combo_search.py --min 9 --max 12 --buffs 1.5 --beam 20000 --have <effects>`, 2026-12-16):
+
+| up at the start (10 s left) | best overall | %/s | best with an opener | %/s |
+|---|---|---|---|---|
+| none | OP4 (also OP1, OP5: the same pass) | 104970 | OP4 | 104970 |
+| AP, DP (attack speed missing) | start Shuriken Flight | 107328 | OP3 (applies Fatal Blow, Shadow Slash first) | 105725 |
+| AS, DP (melee AP missing) | start Shuriken Flight | 107781 | OP4 | 105886 |
+| AS, AP (DP debuff missing) | start Shuriken Flight | 106502 | OP4 | 106047 |
+| AS, AP, DP | start Blade Spin | 108815 | OP4 | 106256 |
+
+The pass found for OP4 with nothing up is
+`BH1 M FB SS HA EM ST CT DC MD SM BS FC BM GC SF RR M EM`, 9.083 s,
+0.3% above C1. Without the bonus it was 91600, 0.35% above C1, so the
+bonus does not change which pass wins from an empty start.
 
 ## Strings
 
@@ -82,53 +154,52 @@ used once and takes 20 frames.
 4. Among the allowed passes, take the one with the highest DPS, using
    `strong` pairs only. Openers are also ranked purely by DPS.
 
-C1 to C4 were searched before decision 0003 allowed waits (0 frames
-included) and uses during a cooldown. The search did not try either, so
-these combos may not be the best the rules now allow.
-
 A search over all passes that obey these rules was run for each opener
 (`../scripts/research/ninja_combo_search.py`).
 For OP1 it found nothing better than the community combo B1 retimed with
 this table (within 0.1%), so C1 below keeps B1's order, which two players
 have shown in full.
 
-## C1: first combo (opener OP1)
+## C1: community combo
 
-Entry `C1` in `combos.json`. Strings: OP1, ST03, ST04, ST08, ST09, ST06 + ST07
-(sharing Cut Throat), ST10, ST01.
+The community combo B1 (S06, also on S02), retimed with our times and the
+4% margin. Entry `C1` in `combos.json`; layout
+`../docs/research/ui-layout/ninja-c1.md`. Strings: OP1, ST03, ST04, ST08,
+ST09, ST06 + ST07 (sharing Cut Throat), ST10, ST01. Its first four skills
+are opener OP4 and its first seven OP6.
 
 Output of `python scripts/research/ninja_combo_search.py --table C1`:
 
-| # | skill | input | start_s | best_frames | counted_frames | damage_pct | skill_dps_pct_s | share |
-|---|---|---|---|---|---|---|---|---|
-| 1 | Beheading the Dead, first hit | Shift + E | 0.000 | 14 | 14.6 | 38034.36 | 156735 | 4.33% |
-| 2 | Shuriken Malice | Q | 0.243 | 18 | 18.7 | 25658.10 | 82238 | 2.92% |
-| 3 | Fatal Blow | W + LMB + RMB | 0.555 | 11 | 11.4 | 20481.76 | 107422 | 2.33% |
-| 4 | Shadow Slash | A/D + LMB | 0.745 | 8 | 8.3 | 7475.02 | 53906 | 0.85% |
-| 5 | Heart Aiming | LMB + RMB | 0.884 | 11 | 11.4 | 43803.24 | 229737 | 4.99% |
-| 6 | Evasive Shuriken Malice | A/D + Q | 1.075 | 30 | 31.2 | 25658.10 | 49342 | 2.92% |
-| 7 | Blade Spin | quick slot | 1.595 | 33 | 34.3 | 73899.80 | 129195 | 8.42% |
-| 8 | Fox Claw | Shift + RMB | 2.167 | 30 | 31.2 | 43769.70 | 84172 | 4.98% |
-| 9 | Black Moonlight | Shift + C | 2.687 | 37 | 38.5 | 77930.19 | 121513 | 8.87% |
-| 10 | Ghost Claw | quick slot | 3.328 | 48 | 49.9 | 70221.58 | 84401 | 8.00% |
-| 11 | Shuriken Flight | S + Q, then LMB or RMB | 4.160 | 42 | 43.7 | 75990.46 | 104383 | 8.65% |
-| 12 | Shuriken Malice | Q | 4.888 | 13 | 13.5 | 25658.10 | 113867 | 2.92% |
-| 13 | Shadow Stomp | S + E | 5.113 | 21 | 21.8 | 19723.15 | 54184 | 2.25% |
-| 14 | Cut Throat | F | 5.477 | 20 | 20.8 | 35384.70 | 102071 | 4.03% |
-| 15 | Decapitation | Shift + Z | 5.824 | 57 | 59.3 | 75185.50 | 76099 | 8.56% |
-| 16 | Moon Dive | Shift + X | 6.812 | 38 | 39.5 | 52171.47 | 79208 | 5.94% |
-| 17 | Smokescreen | Space | 7.471 | 15 | 15.6 | 11890.14 | 45731 | 1.35% |
-| 18 | Fatal Blow | W + LMB + RMB | 7.731 | 11 | 11.4 | 20481.76 | 107422 | 2.33% |
-| 19 | Red Rain | S + RMB | 7.921 | 71 | 73.8 | 83380.44 | 67752 | 9.50% |
-| 20 | Shuriken Malice | Q | 9.152 | 3 | 3.1 | 25658.10 | 493425 | 2.92% |
-| 21 | Evasive Shuriken Malice | A/D + Q | 9.204 | 24 | 25.0 | 25658.10 | 61678 | 2.92% |
-| | **Total** | | | 555 | 577.2 | 878113.77 | **91280** | 100.00% |
+| # | skill | input | start_s | best_frames | counted_frames | buff_bonus | damage_pct | skill_dps_pct_s | share |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Beheading the Dead, first hit | Shift + E | 0.000 | 14 | 14.6 | +0% | 38034.36 | 156735 | 3.78% |
+| 2 | Shuriken Malice | Q | 0.243 | 18 | 18.7 | +5% | 26941.01 | 86349 | 2.68% |
+| 3 | Fatal Blow | W + LMB + RMB | 0.555 | 11 | 11.4 | +5% | 21505.85 | 112793 | 2.14% |
+| 4 | Shadow Slash | A/D + LMB | 0.745 | 8 | 8.3 | +9% | 8147.77 | 58758 | 0.81% |
+| 5 | Heart Aiming | LMB + RMB | 0.884 | 11 | 11.4 | +16% | 50811.76 | 266495 | 5.05% |
+| 6 | Evasive Shuriken Malice | A/D + Q | 1.075 | 30 | 31.2 | +16% | 29763.40 | 57237 | 2.96% |
+| 7 | Blade Spin | quick slot | 1.595 | 33 | 34.3 | +16% | 85723.77 | 149867 | 8.51% |
+| 8 | Fox Claw | Shift + RMB | 2.167 | 30 | 31.2 | +16% | 50772.85 | 97640 | 5.04% |
+| 9 | Black Moonlight | Shift + C | 2.687 | 37 | 38.5 | +16% | 90399.02 | 140955 | 8.98% |
+| 10 | Ghost Claw | quick slot | 3.328 | 48 | 49.9 | +16% | 81457.03 | 97905 | 8.09% |
+| 11 | Shuriken Flight | S + Q, then LMB or RMB | 4.160 | 42 | 43.7 | +16% | 88148.93 | 121084 | 8.75% |
+| 12 | Shuriken Malice | Q | 4.888 | 13 | 13.5 | +16% | 29763.40 | 132086 | 2.96% |
+| 13 | Shadow Stomp | S + E | 5.113 | 21 | 21.8 | +16% | 22878.85 | 62854 | 2.27% |
+| 14 | Cut Throat | F | 5.477 | 20 | 20.8 | +16% | 41046.25 | 118403 | 4.08% |
+| 15 | Decapitation | Shift + Z | 5.824 | 57 | 59.3 | +16% | 87215.18 | 88274 | 8.66% |
+| 16 | Moon Dive | Shift + X | 6.812 | 38 | 39.5 | +16% | 60518.91 | 91881 | 6.01% |
+| 17 | Smokescreen | Space | 7.471 | 15 | 15.6 | +16% | 13792.57 | 53048 | 1.37% |
+| 18 | Fatal Blow | W + LMB + RMB | 7.731 | 11 | 11.4 | +16% | 23758.84 | 124609 | 2.36% |
+| 19 | Red Rain | S + RMB | 7.921 | 71 | 73.8 | +16% | 96721.31 | 78593 | 9.61% |
+| 20 | Shuriken Malice | Q | 9.152 | 3 | 3.1 | +16% | 29763.40 | 572373 | 2.96% |
+| 21 | Evasive Shuriken Malice | A/D + Q | 9.204 | 24 | 25.0 | +16% | 29763.40 | 71547 | 2.96% |
+| | **Total** | | | 555 | 577.2 | | 1006927.84 | **104670** | 100.00% |
 
 | quantity | value |
 |---|---|
 | Time | 9.620 s |
-| Combo DPS at the 4% margin | 91280 `%/s` |
-| At 5% and at 3% | 90411 to 92166 `%/s` |
+| Combo DPS at the 4% margin | 104670 `%/s` |
+| At 5% and at 3% | 103673 to 105686 `%/s` |
 
 Cooldown checks, every reuse:
 
@@ -139,231 +210,29 @@ Cooldown checks, every reuse:
 | Shuriken Malice | 20 | 4.264 | 4 | ok |
 | Evasive Shuriken Malice | 21 | 8.129 | 7 | ok |
 
-If Decapitation takes 45 frames (`--table C1 --frames DC=45`): 93297
-`%/s` over 9.412 s.
+If Decapitation takes 45 frames (`--table C1 --frames DC=45`): 106983
+`%/s` over 9.412 s. With all three effects already up at the start
+(`--table C1 --have AS,AP,DP`): 105885 `%/s`.
 
 For comparison, the same 21 steps as measured from one player's footage,
-with no margin, are 94421 `%/s` over 9.300 s
-(`frame-measurements.md`). C1 is lower because of the margin and because
-the measured player's last skill was given the sheet's 20 frames.
-
-## C5: cancel combo (opener OP1)
-
-Asked for by the user (2026-12-16): a new combo with the latest timings
-at about +35% to +40% attack speed, built from cancelled skills, starting
-with an opener. Entry `C5` in `combos.json`; layout
-`../docs/research/ui-layout/ninja-c5.md`.
-
-Built with the whole-skill times of the timings spec (a skill played in
-full takes its measured whole time) and only `strong` pairs, so every link
-is a timed cancel or flow; the only skills that play in full are Ghost
-Claw and Shuriken Flight, whose cancel times are not known, and the last
-Evasive Malice. Every buff must be up within 1.5 s and renewed every 9.5 s
-(`--buffs 1.5`). Highest DPS of any pass of 9 to 12 s from any opener or
-first skill (`python scripts/research/ninja_combo_search.py --min 9 --max
-12 --buffs 1.5`). Next best: start Fatal Blow or Shadow Slash 90761, OP2
-89760. Strings: OP1, ST03, ST12, ST07 (sharing Cut Throat), ST04, ST08,
-ST09, then Red Rain, Malice, Evasive Malice.
-
-Output of `python scripts/research/ninja_combo_search.py --table C5`:
-
-| # | skill | input | start_s | best_frames | counted_frames | damage_pct | skill_dps_pct_s | share |
-|---|---|---|---|---|---|---|---|---|
-| 1 | Beheading the Dead, first hit | Shift + E | 0.000 | 14 | 14.6 | 38034.36 | 156735 | 4.57% |
-| 2 | Shuriken Malice | Q | 0.243 | 18 | 18.7 | 25658.10 | 82238 | 3.08% |
-| 3 | Fatal Blow | W + LMB + RMB | 0.555 | 11 | 11.4 | 20481.76 | 107422 | 2.46% |
-| 4 | Shadow Slash | A/D + LMB | 0.745 | 8 | 8.3 | 7475.02 | 53906 | 0.90% |
-| 5 | Heart Aiming | LMB + RMB | 0.884 | 11 | 11.4 | 43803.24 | 229737 | 5.26% |
-| 6 | Evasive Shuriken Malice | A/D + Q | 1.075 | 23 | 23.9 | 25658.10 | 64360 | 3.08% |
-| 7 | Shadow Stomp | S + E | 1.473 | 21 | 21.8 | 19723.15 | 54184 | 2.37% |
-| 8 | Cut Throat | F | 1.837 | 20 | 20.8 | 35384.70 | 102071 | 4.25% |
-| 9 | Decapitation | Shift + Z | 2.184 | 57 | 59.3 | 75185.50 | 76099 | 9.04% |
-| 10 | Moon Dive | Shift + X | 3.172 | 38 | 39.5 | 52171.47 | 79208 | 6.27% |
-| 11 | Smokescreen | Space | 3.831 | 15 | 15.6 | 11890.14 | 45731 | 1.43% |
-| 12 | Blade Spin | quick slot | 4.091 | 33 | 34.3 | 73899.80 | 129195 | 8.88% |
-| 13 | Fox Claw | Shift + RMB | 4.663 | 30 | 31.2 | 43769.70 | 84172 | 5.26% |
-| 14 | Black Moonlight | Shift + C | 5.183 | 37 | 38.5 | 77930.19 | 121513 | 9.37% |
-| 15 | Ghost Claw | quick slot | 5.824 | 48 | 49.9 | 70221.58 | 84401 | 8.44% |
-| 16 | Shuriken Flight | S + Q, then LMB or RMB | 6.656 | 42 | 43.7 | 75990.46 | 104383 | 9.13% |
-| 17 | Red Rain | S + RMB | 7.384 | 71 | 73.8 | 83380.44 | 67752 | 10.02% |
-| 18 | Shuriken Malice | Q | 8.615 | 3 | 3.1 | 25658.10 | 493425 | 3.08% |
-| 19 | Evasive Shuriken Malice | A/D + Q | 8.667 | 24 | 25.0 | 25658.10 | 61678 | 3.08% |
-| | **Total** | | | 524 | 545.0 | 831973.91 | **91600** | 100.00% |
-
-| quantity | value |
-|---|---|
-| Time | 9.083 s |
-| Combo DPS at the 4% margin (+35% attack speed) | 91600 `%/s` |
-| At 5% and at 3% | 90728 to 92490 `%/s` |
-| At +40% attack speed (`--margin 1.016`) | 93764 `%/s` over 8.873 s |
-
-Cooldown checks: Malice reused after 8.372 s (4 s cooldown), Evasive Malice
-after 7.592 s (7 s). Both hold at +40%. Buffs: DP debuff at 0.000 s, AP at
-0.555 s, attack speed at 0.745 s; renewed by Decapitation and Moon Dive
-(2.2 to 3.2 s), Ghost Claw (5.8 s) and Red Rain (7.4 s).
-
-Compared with C1 (same opener): +0.35% `%/s`, 0.54 s shorter, and every
-reuse has spare cooldown. C4 (93806 with the whole times, see below) is
-higher but has no opener and applies the DP debuff only at 3.4 s.
-
-## Other combos found
-
-Entries `C1b`, `C2`, `C3` and `C4` in `combos.json`. Results from
-`python scripts/research/ninja_combo_search.py` (C1b to C3) and
-`--table C4` (C4):
-
-| id | opener | time_s | damage_pct | dps_pct_s | note |
-|---|---|---|---|---|---|
-| C1b | OP1 | 10.123 | 921883.47 | 91071 | Leistar's ending. More damage, same rate. Fox Claw into Malice is a `weak` pair. Fox Claw reused after 6.985 s |
-| C2 | OP2 | 10.435 | 922639.31 | 88421 | Best pass found for the Red Rain opener |
-| C3 | OP3 | 8.927 | 814584.61 | 91253 | Best 9 s pass for OP3. Uses the full Beheading, which OP1 gives up |
-| C4 | none (starts with Blade Spin) | 11.024 | 1037694.32 | 94130 | `computed`. Highest DPS found for a pass of at least 9 s, any first skill, `strong` pairs only (`--min 9 --max 12`). The best with an opener string: OP3 91703 over 9.204 s, OP1 91698 over 9.897 s. Buff gaps at most 5.75 s, but the DP debuff first lands at 3.36 s |
-
-B1 as played (the community combo, S06; entry `B1`, with its measured
-`times`) is in the combo builder with the
-player's own measured times and no margin: 9.300 s, 94421 `%/s`
-(`../docs/research/ninja-succession/frame-measurements.md`). It is not
-comparable with the rows above, which carry the 4% margin.
+with no margin, are 94421 `%/s` over 9.300 s without the buff bonus
+(`frame-measurements.md`) and 108272 with it (combo builder, entry B1). C1
+is lower because of the margin and because the measured player's last
+skill was given the sheet's 20 frames.
 
 With `weak` pairs also allowed (links seen once, mostly in one freestyle
-take), the search reaches 93418 `%/s` for OP1 over 9.949 s. That is 2%
-above C1 and rests on times that were pooled, not measured for those
-links, so it is not adopted.
+take), the search reaches 106404 `%/s` for OP1 over 9.915 s
+(`python scripts/research/ninja_combo_search.py --weak`, 10 s window).
+That is 1.7% above C1 and rests on times that were pooled, not measured
+for those links, so it is not adopted.
 
-## Easy on the fingers
+With the whole-skill times of the timings spec (2026-12-16), C1 is
+unchanged: it has no skill played in full but the last, whose whole time
+is not measured (`python scripts/research/ninja_combo_search.py --seq ...`).
 
-Asked for by the user (2026-12-15), after the Drakania layout in
-`../docs/research/ui-layout/reference-layouts.md`: a combo and a loop of at
-least about 8 s where neighbouring skills share keys. Measured as **key
-changes**: for each skill, the keys of its input that the skill before it
-did not use; a quick slot skill counts 2; flows count the key pressed (Fox
-Claw into Black Moonlight is LMB, into Beheading RMB; Red Rain into Dark
-Frenzy is holding S + RMB, 0). The metric is the agent's. Found by
-`../scripts/research/ninja_easy_search.py` (local search on DPS - lam × key
-changes per second; combos must apply every buff within 3.5 s). `computed`.
+## Buffs kept up
 
-Entries `E1` and `EL` in `combos.json`. Results from
-`python scripts/research/ninja_easy_search.py --rate E1` and
-`--rate EL --loop`:
-
-| id | kind | skills | time_s | dps_pct_s | key_changes | per_s |
-|---|---|---|---|---|---|---|
-| E1 | combo | 13 | 8.181 | 88254 | 17 | 2.08 |
-| EL | loop | 19 | 12.015 (0.020 waiting) | 79561 (opening 79561 over 12.01 s) | 23 | 1.91 |
-
-For comparison: C1 32 key changes (3.33 per s), C4 37 (3.36), L1 56 per
-loop (2.53), L2 37 per loop (2.59). E1 costs 3.3% of C1's `%/s`; EL is
-within 0.3% of L1 and above L2. EL keeps every buff renewed within 6.88 s.
-EL starts on Fatal Blow and ends Red Rain into Dark Frenzy (user,
-2026-12-15). Started on Dark Frenzy instead, the loop is the same but the
-opening is 80337 over 10.32 s; starting on Fatal Blow applies melee AP,
-attack speed and the DP debuff about 2.2 s sooner, which the `%/s` does
-not count.
-
-The same search with no weight on key changes found a loop above L1 and
-L2 (entry `EL0`, marked `"adopted": false`): 12.203 s, no waiting, 80014
-`%/s`, but its opening is only 78231 (`--rate EL0 --loop`). Not adopted.
-
-## Loops
-
-A loop repeats forever: the last skill links into the first and every
-cooldown is met on every pass, so each pass is the same. Its `%/s` is a
-sustained figure, unlike the burst passes above. Found by
-`../scripts/research/ninja_loop_search.py` (`--check L1`, `--check L2`).
-Both, and EL, are ready combos in the combo builder
-(`../scripts/research/ninja-combo-builder.html`, built from `combos.json`).
-
-Dark Frenzy is available to the loop search since 2026-12-15 (times
-`thin`, one recording; see `ninja-succession-timings.md`). Every loop uses
-it, and two of the three no longer wait.
-
-Loops are also ranked by their opening (user, 2026-12-15): a player who
-stops early should have played a short, strong combo. The opening is the
-shortest run of whole skills from the start that lasts at least 10 s, and
-its `%/s` should be as close as possible to C1 to C3 (about 91000). The
-local search scores loop `%/s` + w × opening `%/s` (`--front w`).
-
-| id | asked for (user, 2026-12-15) | skills | loop_s | wait_s | waits | dps_pct_s | opening | method |
-|---|---|---|---|---|---|---|---|---|
-| L1 | about 25 s, at most 41 skills; also the long loop: up to 50 s, shorter is better, waits only later and growing to at most 90 frames | 36 | 22.113 | 0.256 | 2 above 1 frame: 5 frames at 65%, 10 frames at 99% of the loop | 79877 | 93424 over 10.16 s | `--anneal --max 41 --tmin 22 --tmax 27 --buffcap 9.5 --front 3 --seed 2`; it also meets the long-loop ramp (`--ramp 0.2 --maxwait 90`) |
-| L2 | 13 to 17 s, as short as possible | 26 | 14.283 | 0 | 0 | 79287 | 90817 over 10.09 s | `--anneal --maxwait 0 --tmin 13 --tmax 17 --buffcap 9.5 --seed 1`; started at its best point (`--check ... --rotate`) |
-
-Damage per loop (damage_pct): L1 1766343.60, L2 1132429.24. Times at the
-4% margin.
-
-The former L3 is merged into L1. Searching up to 50 s under the ramp with
-the opening counted returned L1 itself, or L1 played twice (44.156 s, 80005
-`%/s`, 0.2% more for twice the length). The previous L3 (20.401 s, no
-waits, 79556) opened at only 82168. L1's opening beats C1 because loops may
-link two skills that are not a timed pair after a full cast (the wait rule
-below), which the combo search does not allow.
-
-Earlier versions: before Dark Frenzy, L1 78293, L2 76631, L3 77979 (38.3 s).
-
-### CL: cancel loop (opener OP3)
-
-Asked for by the user (2026-12-16) with C5: a loop at about +35% to +40%
-attack speed, built from cancelled skills, starting with an opener. Entry
-`CL` in `combos.json`; layout `../docs/research/ui-layout/ninja-cl.md`.
-
-Found with the whole-skill times by
-`python scripts/research/ninja_loop_search.py --anneal L2 --lead "FB SS M EM" --fullpen 300 --tmin 12 --tmax 25 --buffcap 9.5 --front 1 --seed 3`:
-`--lead` keeps opener OP3 at the start of every pass, `--fullpen` takes
-300 `%/s` off the score for each skill played in full, so links that
-cancel win. Then Shadow Slash and Fatal Blow at steps 14 and 15 were
-swapped (both orders are timed pairs of the same total time) so steps 14
-to 16 repeat steps 1 to 3, which the layout uses. Checked with
-`--check CL`. 162 runs over three leading strings (OP3, OP2, and
-Fatal Blow, Shadow Slash, Heart Aiming, Evasive Malice), three start
-loops, penalties of 0 to 1500 and up to five seeds (2026-12-16); the agent
-picked the result.
-
-| id | skills | loop_s | wait_s | full casts | dps_pct_s | opening | damage_pct |
-|---|---|---|---|---|---|---|---|
-| CL | 21 | 12.442 | 0 | 3 | 77141 | 87216 over 10.00 s | 959779.27 |
-| CL at +40% (`--margin 1.016`) | 21 | 12.300 | 0 | 4 | 78028 | | 959779.27 |
-
-The three full casts are 0-frame waits: Ghost Claw before Decapitation and
-Shuriken Flight before Dark Frenzy, which have no faster time with any
-follower, and Dark Frenzy before Fatal Blow (140.8 frames, the only one
-that costs time). At +40% the second Fox Claw comes 0.2 s before its
-cooldown ends, so Red Rain also plays in full (79.6 frames, 0 wait).
-
-Buffs renewed at least every: attack speed 6.22 s, AP 6.22 s, DP debuff
-8.11 s. Spare cooldown is smallest for Fox Claw (0.084 s) and Fatal Blow
-(0.219 s).
-
-Why not higher: the best loop found with any number of full casts was
-79249 `%/s` (12 full casts, 14.39 s, opener "FB SS HA EM", which is not an
-opener in `combos.json`), 2.7% above CL. With OP3 kept at the start, the
-best was 78344 (11 full casts); with OP2, 78101 (10). Of the loops with 3
-or fewer full casts, CL had the highest `%/s`. L2 rechecked below is
-79076 with 5 full casts but does not start with an opener.
-
-### Rechecked with whole-skill times
-
-The combos and loops above were built when a skill played in full took
-its "anything else" time. With the whole-skill times of the timings spec
-(2026-12-16), `python scripts/research/ninja_combo_search.py --seq ...`
-and `ninja_loop_search.py --check <id>` give:
-
-| id | before | with whole times | change | why |
-|---|---|---|---|---|
-| C1, C1b, C2, C3 | 91280, 91071, 88421, 91253 | same | 0 | no full casts; last skill not measured whole |
-| C4 | 94130 | 93806 over 11.062 s | −0.3% | ends on Blade Spin, 35.2 frames in full |
-| E1 | 88254 | 87844 over 8.219 s | −0.5% | ends on Blade Spin |
-| L1 | 79877 | 74296 over 23.774 s | −7.0% | 20 full casts; AP down 0.17 s per loop |
-| L2 | 79287 | 79076 over 14.321 s | −0.3% | 5 full casts, mostly before skills with no whole time |
-| EL | 79561 | 73433 over 13.017 s | −7.7% | 9 full casts, Fox Claw and Dark Frenzy among them |
-| EL0 | 80014 | 71521 over 13.652 s | −10.6% | 10 full casts |
-
-The rows above in this spec keep their earlier figures until those combos
-are searched again with the whole times. Layout notes for L2, EL, C4 and
-E1 (`../docs/research/ui-layout/`) quote the earlier figures too.
-
-### Buffs kept up
-
-Every loop keeps three 10 s effects up (user, 2026-12-15), counting each
+A combo keeps three 10 s effects up (user, 2026-12-15), counting each
 from the start of the skill that applies it (sources: `../docs/research/ninja-succession/skills.md` Table 1):
 
 | effect | applied by |
@@ -372,60 +241,14 @@ from the start of the skill that applies it (sources: `../docs/research/ninja-su
 | Melee AP +20 | Fatal Blow (not during its cooldown), Moon Dive |
 | DP debuff (All Damage Reduction −20) | Beheading the Dead (first hit too), Decapitation, Red Rain |
 
-Longest time between two uses, around the loop (s, 4% margin):
+In C1 (`start_s` of its step table), the longest time without a renewal,
+to the end of the combo: attack speed 6.29 s, AP 6.26 s, DP debuff 5.82 s.
+All three are up by 0.75 s.
 
-| loop | attack speed | AP | DP debuff |
-|---|---|---|---|
-| L1 | 8.30 | 9.32 | 8.20 |
-| L2 | 7.04 | 7.04 | 7.75 |
-
-C1 to C3 also keep all three up once applied (longest gap 7.07 s).
-
-Loops are searched with at most 9.5 s between uses (`--buffcap 9.5`), so
-half a second of imprecise play does not drop a buff. Accepted by the user
-on 2026-12-15.
-
-### Why the loops wait
-
-Without Dark Frenzy, no loop without waits exists: the cooldowns allow too
-little casting. In a loop under about 24 s, using every skill as often as
-its cooldown allows, each at its longest time, fills less time than the
-loop lasts. Dark Frenzy (129 frames, 7 s cooldown) adds about a third of a
-second of casting per second available, which is enough: L2 has no wait,
-and L1 waits 0.26 s per pass.
-
-Wait rule ([decision 0003](decisions/0003-combo-build-rules.md), point 6): at a wait
-the skill before plays in full, with no cancel, then nothing is cast until
-the next skill is off cooldown. A wait of 0 frames is a plain link after a
-skill played in full, used where two skills are not a timed pair; L1 and
-L2 use many. A skill that needs a
-given skill just before it (Heart Aiming, Beheading the Dead, Black
-Moonlight, Shadow Stomp) does not start after a wait.
-
-The long loop follows the user's rule: no wait in the first 20% of the
-loop, then a cap that rises in a straight line to 90 frames at the end,
-because players drift and reposition more the longer a loop runs. L1 meets
-it.
-
-Longer loops (local search, 2026-12-15, before Dark Frenzy) never removed
-the waits: 111.6 s at 80088 and 331.3 s at 80871 `%/s`, with 4% to 5% of
-the time spent waiting in many short waits from the start; under the
-ramp they did worse (about 75000 at 100 s, about 70000 at 300 s). With Dark
-Frenzy, a 109 s run of the ramp search reached only 72152. The ceiling for
-any loop, every skill cast the moment its cooldown ends, is 97725 `%/s`
-without Dark Frenzy and 110226 with it; the loops reach 72%.
-
-### Orders
-
-Entries `L1` and `L2` in `combos.json`, as skill codes. `~` marks a wait
-before the skill (it may be 0 frames); a `~` on the first skill is the wait
-back to the start.
-
-The loops are about 13% below C1, because a loop cannot spend the 10 s
-and 12 s skills faster than they come back. Every result is `estimated`.
-Dark Frenzy's time comes from one recording made before the 2026-08-06
-attack speed change (`../docs/research/ninja-succession/patches.md`), so
-L1 and L2 rest on a `thin` time.
+Searches (`--buffs` in `ninja_combo_search.py`, `--buffcap 9.5` in
+`ninja_loop_search.py`) allow at most 9.5 s between uses, so half a second
+of imprecise play does not drop a buff. Accepted by the user on
+2026-12-15.
 
 ## Open questions
 
@@ -436,8 +259,8 @@ L1 and L2 rest on a `thin` time.
   footage with a tracker from the current patch was found on 2026-12-15;
   candidates are in `../docs/research/ninja-succession/footage-candidates.md`.
   Needs research.
-- Whether C5 and CL hold at +40% attack speed as the uniform 0.977 factor
-  predicts: cancel times were measured at one attack speed only. Needs
-  research in game.
+- Malicious Cut has no measured time and no timed links, so no opener
+  includes it. Needs a recording.
 - Dark Frenzy rests on two observations (122 and 129 frames, S13). A
-  second recording would raise it from `thin`. Needs research.
+  second recording would raise it from `thin`. Only string ST17 uses it
+  now. Needs research.

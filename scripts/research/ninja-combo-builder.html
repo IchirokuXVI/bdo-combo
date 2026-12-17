@@ -9,6 +9,12 @@
   and scripts/research/ninja_combo_search.py (damage: docs/research/ninja-succession/skills.md Table 2).
   Run: python scripts/research/build_combo_builder.py, then open
   ninja-combo-builder.html in a browser. No dependencies besides a Google Font.
+  Buff damage bonus (user, 2026-12-16; specs/dps-method.md): while attack speed
+  +15%, the DP debuff or melee AP +20 is up, a skill deals more damage (added).
+  Values: BONUS in ninja_combo_search.py, embedded by build_combo_builder.py
+  in place of its marker; the user's estimates, to be measured in game. Each effect lasts
+  10 s from the start of the skill that applies it and helps the skills after
+  it. The player can mark effects already up at the start, or turn the bonus off.
 -->
 <html lang="en">
 <head>
@@ -87,6 +93,10 @@ tr.wr td{color:var(--mute);font-style:italic}
 .bf{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
 .bf b{font-weight:600}.bf span{color:var(--mute);font-variant-numeric:tabular-nums}
 .bf.bad b,.bf.bad span{color:var(--acc)}.bf.tight span{color:var(--acc)}
+.have{display:flex;flex-direction:column;gap:6px;margin:0 0 10px;font-size:14px}
+.have label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.have input[type=number]{width:4.5em;font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:2px 6px}
+.bon{color:var(--mute);font-size:12px;margin-left:4px}
 .cds{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px 14px;font-size:13px}
 .cd{display:grid;grid-template-columns:1fr auto;gap:2px 6px}
 .cd i{grid-column:1/-1;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
@@ -120,6 +130,7 @@ footer{color:var(--mute);font-size:13px;padding:0 16px 32px}
     <label><input type="checkbox" id="entry" checked> Enforce entry rules</label>
     <label><input type="checkbox" id="loop"> Loop</label>
     <label><input type="checkbox" id="wait"> Allow waits</label>
+    <label title="Damage bonus while attack speed, melee AP or the DP debuff is up. Estimated values, not measured"><input type="checkbox" id="bonus" checked> Buff damage bonus</label>
     <input type="search" id="q" placeholder="Filter skills" aria-label="Filter skills and strings">
   </div>
 </div>
@@ -128,7 +139,7 @@ footer{color:var(--mute);font-size:13px;padding:0 16px 32px}
   <div>
     <section>
       <h2>Ready combos</h2>
-      <p class="sub">The combos built in the strings spec. Loading one replaces your combo and turns on "Cancel between picks", which they were timed with. L1 also turns on "Loop" and "Allow waits".</p>
+      <p class="sub">The combos built in the strings spec. Loading one replaces your combo and turns on "Cancel between picks", which they were timed with. A loop also turns on "Loop" and "Allow waits".</p>
       <div class="grid" id="presets"></div>
     </section>
     <section>
@@ -161,7 +172,8 @@ footer{color:var(--mute);font-size:13px;padding:0 16px 32px}
     </section>
     <section>
       <h2>Buffs and debuff</h2>
-      <p class="sub">Each lasts 10 s. The longest stretch between two uses should stay under 10 s; loops are built with at most 9.5 s, to leave room for imprecise play.</p>
+      <p class="sub"><span id="bonustxt"></span> The longest stretch between two uses should stay under 10 s; loops are built with at most 9.5 s, to leave room for imprecise play.</p>
+      <div class="have" id="have"></div>
       <div id="bufs"></div>
     </section>
     <section>
@@ -170,7 +182,7 @@ footer{color:var(--mute);font-size:13px;padding:0 16px 32px}
     </section>
   </div>
 </main>
-<footer class="wrap">Damage is expected skill damage % (tooltip × crit, no Black Spirit's Rage), time is best measured frames × margin at 60 fps. Method: specs/dps-method.md. Times and rules: specs/ninja-succession-timings.md (decision 0003). Region NA/EU, PvE, data checked 2026-12-15. All results are estimates.</footer>
+<footer class="wrap">Damage is expected skill damage % (tooltip × crit, no Black Spirit's Rage), plus the buff damage bonus (user's values, 2026-12-16), time is best measured frames × margin at 60 fps. Method: specs/dps-method.md. Times and rules: specs/ninja-succession-timings.md (decision 0003). Region NA/EU, PvE, data checked 2026-12-15. All results are estimates.</footer>
 
 <script>
 {
@@ -228,7 +240,7 @@ RR-DF DF-FC DF-CT`.split(/\s+/));
 
 const B={}; // blocks: id -> {id, seq, kind}
 // docs/research/ninja-succession/combos.json, embedded by build_combo_builder.py
-const DATA={"checked":"2026-12-15","region":"NA/EU","patch":"live as of 2026-12-15","skills":{"BH1":{"name":"Beheading the Dead, first hit","short":"Beheading","row":null,"of":"BH"},"BH":{"name":"Beheading the Dead","short":"Beheading","row":"T16"},"M":{"name":"Shuriken Malice","short":"Malice","row":"T18"},"EM":{"name":"Evasive Shuriken Malice","short":"Evasive Malice","row":"T17"},"HA":{"name":"Heart Aiming","row":"T02"},"BM":{"name":"Black Moonlight","row":"T03"},"BS":{"name":"Blade Spin","row":"T06"},"CT":{"name":"Cut Throat","row":"T07"},"FB":{"name":"Fatal Blow","row":"T09"},"SF":{"name":"Shuriken Flight","row":"T10"},"MD":{"name":"Moon Dive","row":"T11"},"DC":{"name":"Decapitation","row":"T12"},"FC":{"name":"Fox Claw","row":"T14"},"GC":{"name":"Ghost Claw","row":"T15"},"RR":{"name":"Red Rain","row":"T22"},"SM":{"name":"Smokescreen","row":"T23"},"ST":{"name":"Shadow Stomp","row":"T27"},"SS":{"name":"Shadow Slash","row":"T31"},"DF":{"name":"Dark Frenzy","row":"T32"},"AC":{"name":"Ankle Cutter","row":"T25"},"CS":{"name":"Crescent Slash","row":"T33"},"SC":{"name":"Shadow Clone","row":"T36"},"GG":{"name":"Ghost Greeting","row":"T37"},"BO":{"name":"Boss Slaughter","row":null},"DD":{"name":"Death's Descent","row":null},"TK":{"name":"Throwing Kick","row":null},"MC":{"name":"Malicious Cut","row":null},"NS":{"name":"Ninja Step","row":null},"BJ":{"name":"Block Jump","row":null},"CC":{"name":"Concealment","row":null},"TC":{"name":"Target Chase","row":null}},"combos":[{"id":"OP1","kind":"string","name":"Beheading opener","seq":"BH1 M","exit":"FB","source":"S06, S12","note":"Defence debuff on the first hit, then add-ons. Puts Beheading on its 10 s cooldown"},{"id":"OP2","kind":"string","name":"Buffs, then Red Rain","seq":"SS FB RR","exit":"SF","source":"S12","note":"Attack speed and AP buffs, then Red Rain. Keeps Malice and Beheading for the burst"},{"id":"OP3","kind":"string","name":"Buffs, then the fast Malice cancel","seq":"FB SS M EM","exit":"ST","source":"S13","note":"Buffs, then the fast Malice cancel"},{"id":"ST01","kind":"string","name":"Malice weave","seq":"M EM","exit":"ST","source":"agent, 2026-12-15"},{"id":"ST02","kind":"string","name":"Shadow Slash into Heart Aiming","seq":"SS HA EM","exit":"ST","source":"agent, 2026-12-15"},{"id":"ST03","kind":"string","name":"Fatal Blow into Heart Aiming","seq":"FB SS HA EM","exit":"BS","source":"agent, 2026-12-15"},{"id":"ST04","kind":"string","name":"Blade Spin, Fox Claw into Black Moonlight","seq":"BS FC BM","exit":"GC","source":"agent, 2026-12-15"},{"id":"ST05","kind":"string","name":"Fox Claw into Beheading","seq":"FC BH","exit":"BM","source":"agent, 2026-12-15"},{"id":"ST06","kind":"string","name":"Malice into Shadow Stomp","seq":"M ST CT","exit":"M","source":"agent, 2026-12-15","note":"When ST07 follows, the two share Cut Throat: it is used once and takes 20 frames"},{"id":"ST07","kind":"string","name":"Reposition chain","seq":"CT DC MD SM","exit":"FB","source":"agent, 2026-12-15","note":"Each skill cancels the end of the one before, in the order seen in footage; Smokescreen can continue into any skill"},{"id":"ST08","kind":"string","name":"Ghost Claw","seq":"GC","exit":"any","source":"agent, 2026-12-15"},{"id":"ST09","kind":"string","name":"Shuriken Flight","seq":"SF","exit":"any","source":"agent, 2026-12-15"},{"id":"ST10","kind":"string","name":"Fatal Blow, Red Rain","seq":"FB RR","exit":"any","source":"agent, 2026-12-15"},{"id":"ST11","kind":"string","name":"Cut Throat, Smokescreen","seq":"CT SM","exit":"FB","source":"agent, 2026-12-15"},{"id":"ST12","kind":"string","name":"Evasive Malice into Shadow Stomp","seq":"EM ST CT","exit":"M","source":"agent, 2026-12-15"},{"id":"ST13","kind":"string","name":"Blade Spin, Shuriken Flight","seq":"BS SF","exit":"any","source":"agent, 2026-12-15"},{"id":"ST14","kind":"string","name":"Fox Claw","seq":"FC","exit":"any but a flow","source":"agent, 2026-12-15"},{"id":"ST15","kind":"string","name":"Fatal Blow","seq":"FB","exit":"any but Fox Claw","source":"agent, 2026-12-15"},{"id":"ST16","kind":"string","name":"Decapitation into Beheading","seq":"DC MD SM BH","exit":"any","source":"agent, 2026-12-15","note":"Decapitation flows through Smokescreen into Beheading"},{"id":"ST17","kind":"string","name":"Red Rain into Dark Frenzy","seq":"RR DF","exit":"any","source":"agent, 2026-12-15","note":"Red Rain, then hold RMB into Dark Frenzy (unverified; the usual input for Dark Frenzy is S + C)"},{"id":"C1","kind":"combo","name":"First combo, Beheading opener","strings":["OP1","ST03","ST04","ST08","ST09","ST06","ST07","ST10","ST01"],"seq":"BH1 M FB SS HA EM BS FC BM GC SF M ST CT DC MD SM FB RR M EM","source":"computed: scripts/research/ninja_combo_search.py","note":"Same order as the community combo B1"},{"id":"C1b","kind":"combo","name":"C1 with Fox Claw after Red Rain","strings":["OP1","ST03","ST04","ST08","ST09","ST06","ST07","ST10","ST14","ST01"],"seq":"BH1 M FB SS HA EM BS FC BM GC SF M ST CT DC MD SM FB RR FC M EM","source":"computed: scripts/research/ninja_combo_search.py","note":"Leistar's ending (B2). Fox Claw into Malice is a weak pair, allowed for this combo only"},{"id":"C2","kind":"combo","name":"Best pass found for the Red Rain opener","strings":["OP2","ST05","ST07","ST02","ST13"],"seq":"SS FB RR SF FC BH BM GC M ST CT DC MD SM FB SS HA EM BS SF","source":"computed: scripts/research/ninja_combo_search.py"},{"id":"C3","kind":"combo","name":"Best 9 s pass for the buff opener","strings":["OP3","ST05","ST07","ST02"],"seq":"FB SS M EM BS FC BH BM GC SF M ST CT DC MD SM FB SS HA EM","source":"computed: scripts/research/ninja_combo_search.py","note":"Uses the full Beheading, which OP1 gives up"},{"id":"C4","kind":"combo","name":"Best pass of at least 9 s, any first skill","seq":"BS SF FC FB SS M EM ST CT DC MD SM BH BM GC SF FC FB SS HA EM ST CT BS","source":"computed: scripts/research/ninja_combo_search.py","note":"Found with --min 9 --max 12, strong pairs only. Starts with Blade Spin, no opener string"},{"id":"E1","kind":"combo","name":"Easy combo","seq":"CT DC MD SM GC SF M FB RR FC BH BM BS","source":"computed: scripts/research/ninja_easy_search.py","note":"Easy on the fingers: neighbours share keys (Shift: Decapitation, Moon Dive; RMB: Fatal Blow, Red Rain, Fox Claw, Beheading)"},{"id":"C5","kind":"combo","name":"Cancel combo, Beheading opener","seq":"BH1 M FB SS HA EM ST CT DC MD SM BS FC BM GC SF RR M EM","strings":["OP1","ST03","ST12","ST07","ST04","ST08","ST09"],"source":"computed: scripts/research/ninja_combo_search.py","note":"--min 9 --max 12 --buffs 1.5, with whole-skill times (2026-12-16). Every link is a timed cancel or flow; buffs up by 0.75 s"},{"id":"L1","kind":"loop","name":"Loop of about 22 s, also the long loop","seq":"~CT ~SF FC ~GC ~FB M RR ~DC MD SM BH BM ~CT ~SF FC FB ~BS ~SS HA EM ~M ~DF ~RR ~CT ~M FB ~SF ~SS ~FC BH BM ~DF ~M EM ST ~BS","source":"computed: scripts/research/ninja_loop_search.py","note":"--anneal --max 41 --tmin 22 --tmax 27 --buffcap 9.5 --front 3 --seed 2; also meets the long-loop ramp (--ramp 0.2 --maxwait 90)"},{"id":"L2","kind":"loop","name":"Short loop, no waits","seq":"CT ~FC BM SF M FB SS HA EM ST ~BS ~DC MD SM SS ~FC BH GC SF M FB SS ~EM ST RR DF","source":"computed: scripts/research/ninja_loop_search.py","note":"--anneal --maxwait 0 --tmin 13 --tmax 17 --buffcap 9.5 --seed 1; started at its best point (--check ... --rotate). Every wait is 0 frames"},{"id":"CL","kind":"loop","name":"Cancel loop, buff opener","seq":"~FB SS M EM ST CT BS FC BH GC ~DC MD SM FB SS M RR FC BM SF ~DF","source":"computed: scripts/research/ninja_loop_search.py","note":"--anneal L2 --lead \"FB SS M EM\" --fullpen 300 --tmin 12 --tmax 25 --buffcap 9.5 --front 1 --seed 3, with whole-skill times (2026-12-16); steps 14 and 15 then swapped (same time) so Fatal Blow, Shadow Slash, Malice repeats steps 1 to 3. Starts with opener OP3. Every wait is 0 frames; only Dark Frenzy loses time by playing in full"},{"id":"EL","kind":"loop","name":"Easy loop","seq":"~FB SS HA EM ~M ~SF FC BH BM ~DC MD SM GC ~CT ~M ~BS ~FC ~RR DF","source":"computed: scripts/research/ninja_easy_search.py","note":"Few key changes, almost no waiting"},{"id":"EL0","kind":"loop","name":"Easy-loop search with no weight on key changes","seq":"~SF ~DF ~RR FC ~M FB ~CT ~GC ~BS ~DC MD SM BH BM ~FC ~M FB SS HA EM","source":"computed: scripts/research/ninja_easy_search.py","adopted":false,"note":"Not adopted: its opening is weaker than the other loops'"},{"id":"B1","kind":"combo","name":"Elmermol DPS combo","seq":"BH1 M FB SS HA EM BS FC BM GC SF M ST CT DC MD SM FB RR M EM","source":"S06","times":{"frames":[14,18,11,8,11,29,32,30,37,50,41,13,22,20,57,38,14,10,75,8,20],"source":"docs/research/ninja-succession/frame-measurements.md (S06)","note":"As played in the video, no margin. Steps 3 and 4 measured as 10 to 12 and 7 to 9 frames (11 and 8 used); the last step from the sheet (20)"},"note":"Also on S02. Step tables in docs/research/ninja-succession/combos.md"},{"id":"B2","kind":"combo","name":"Leistar main damage combo","seq":"BH1 M SS HA FB EM BS FC BM GC SF M ST CT DC MD SM FB RR FC M EM","source":"S12","note":"Union of the source's inputs list and names list, which disagree on steps 11 and 19 (combos.md)"},{"id":"B3","kind":"loop","name":"AdoSGames loop combo","seq":"GC M EM FB ST RR DF CT BS FC BM SF FC BH","source":"S14","note":"Written on screen at 6:55. Red Rain is held into Dark Frenzy. The loop goes back to step 2; Ghost Claw is added when its cooldown allows. Not a loop under decision 0003; not timed by the scripts"},{"id":"B4","kind":"loop","name":"Recknin low-APM loop","seq":"MD GC RR DF BS CT SS EM ST SF FC BM BH AC CS","source":"S16","note":"Order as measured from the looped run at 9:03; Crescent Slash is a filler. The player may have a +25% attack speed buff. Not timed by the scripts"}]};
+const DATA={"checked":"2026-12-16","region":"NA/EU","patch":"live as of 2026-12-16","skills":{"BH1":{"name":"Beheading the Dead, first hit","short":"Beheading","row":null,"of":"BH"},"BH":{"name":"Beheading the Dead","short":"Beheading","row":"T16"},"M":{"name":"Shuriken Malice","short":"Malice","row":"T18"},"EM":{"name":"Evasive Shuriken Malice","short":"Evasive Malice","row":"T17"},"HA":{"name":"Heart Aiming","row":"T02"},"BM":{"name":"Black Moonlight","row":"T03"},"BS":{"name":"Blade Spin","row":"T06"},"CT":{"name":"Cut Throat","row":"T07"},"FB":{"name":"Fatal Blow","row":"T09"},"SF":{"name":"Shuriken Flight","row":"T10"},"MD":{"name":"Moon Dive","row":"T11"},"DC":{"name":"Decapitation","row":"T12"},"FC":{"name":"Fox Claw","row":"T14"},"GC":{"name":"Ghost Claw","row":"T15"},"RR":{"name":"Red Rain","row":"T22"},"SM":{"name":"Smokescreen","row":"T23"},"ST":{"name":"Shadow Stomp","row":"T27"},"SS":{"name":"Shadow Slash","row":"T31"},"DF":{"name":"Dark Frenzy","row":"T32"},"AC":{"name":"Ankle Cutter","row":"T25"},"CS":{"name":"Crescent Slash","row":"T33"},"SC":{"name":"Shadow Clone","row":"T36"},"GG":{"name":"Ghost Greeting","row":"T37"},"BO":{"name":"Boss Slaughter","row":null},"DD":{"name":"Death's Descent","row":null},"TK":{"name":"Throwing Kick","row":null},"MC":{"name":"Malicious Cut","row":null},"NS":{"name":"Ninja Step","row":null},"BJ":{"name":"Block Jump","row":null},"CC":{"name":"Concealment","row":null},"TC":{"name":"Target Chase","row":null}},"combos":[{"id":"OP1","kind":"string","name":"Beheading opener","seq":"BH1 M","exit":"FB","source":"S06, S12","note":"Defence debuff on the first hit, then add-ons. Puts Beheading on its 10 s cooldown"},{"id":"OP2","kind":"string","name":"Buffs, then Red Rain","seq":"SS FB RR","exit":"SF","source":"S12","note":"Attack speed and AP buffs, then Red Rain. Keeps Malice and Beheading for the burst"},{"id":"OP3","kind":"string","name":"Buffs, then the fast Malice cancel","seq":"FB SS M EM","exit":"ST","source":"S13","note":"Buffs, then the fast Malice cancel"},{"id":"OP4","kind":"string","name":"Community opener","seq":"BH1 M FB SS","exit":"HA","source":"S06, S02 (steps 1 to 4 of B1); user, 2026-12-16","note":"The first four skills of the community combo (B1, C1). DP debuff, melee AP and attack speed in 0.75 s"},{"id":"OP5","kind":"string","name":"Community opener with Heart Aiming","seq":"BH1 M FB SS HA","exit":"EM","source":"S06, S02 (steps 1 to 5 of B1); user, 2026-12-16","note":"OP4, then Heart Aiming: adds the evasion debuff. Every debuff on the target"},{"id":"OP6","kind":"string","name":"Every buff and debuff","seq":"BH1 M FB SS HA EM BS","exit":"FC","source":"S06, S02 (steps 1 to 7 of B1); user, 2026-12-16","note":"OP5, then Evasive Malice into Blade Spin: adds the down attack damage buff. Every buff and debuff of the combo skills; Malicious Cut is cast before the pull"},{"id":"ST01","kind":"string","name":"Malice weave","seq":"M EM","exit":"ST","source":"agent, 2026-12-15"},{"id":"ST02","kind":"string","name":"Shadow Slash into Heart Aiming","seq":"SS HA EM","exit":"ST","source":"agent, 2026-12-15"},{"id":"ST03","kind":"string","name":"Fatal Blow into Heart Aiming","seq":"FB SS HA EM","exit":"BS","source":"agent, 2026-12-15"},{"id":"ST04","kind":"string","name":"Blade Spin, Fox Claw into Black Moonlight","seq":"BS FC BM","exit":"GC","source":"agent, 2026-12-15"},{"id":"ST05","kind":"string","name":"Fox Claw into Beheading","seq":"FC BH","exit":"BM","source":"agent, 2026-12-15"},{"id":"ST06","kind":"string","name":"Malice into Shadow Stomp","seq":"M ST CT","exit":"M","source":"agent, 2026-12-15","note":"When ST07 follows, the two share Cut Throat: it is used once and takes 20 frames"},{"id":"ST07","kind":"string","name":"Reposition chain","seq":"CT DC MD SM","exit":"FB","source":"agent, 2026-12-15","note":"Each skill cancels the end of the one before, in the order seen in footage; Smokescreen can continue into any skill"},{"id":"ST08","kind":"string","name":"Ghost Claw","seq":"GC","exit":"any","source":"agent, 2026-12-15"},{"id":"ST09","kind":"string","name":"Shuriken Flight","seq":"SF","exit":"any","source":"agent, 2026-12-15"},{"id":"ST10","kind":"string","name":"Fatal Blow, Red Rain","seq":"FB RR","exit":"any","source":"agent, 2026-12-15"},{"id":"ST11","kind":"string","name":"Cut Throat, Smokescreen","seq":"CT SM","exit":"FB","source":"agent, 2026-12-15"},{"id":"ST12","kind":"string","name":"Evasive Malice into Shadow Stomp","seq":"EM ST CT","exit":"M","source":"agent, 2026-12-15"},{"id":"ST13","kind":"string","name":"Blade Spin, Shuriken Flight","seq":"BS SF","exit":"any","source":"agent, 2026-12-15"},{"id":"ST14","kind":"string","name":"Fox Claw","seq":"FC","exit":"any but a flow","source":"agent, 2026-12-15"},{"id":"ST15","kind":"string","name":"Fatal Blow","seq":"FB","exit":"any but Fox Claw","source":"agent, 2026-12-15"},{"id":"ST16","kind":"string","name":"Decapitation into Beheading","seq":"DC MD SM BH","exit":"any","source":"agent, 2026-12-15","note":"Decapitation flows through Smokescreen into Beheading"},{"id":"ST17","kind":"string","name":"Red Rain into Dark Frenzy","seq":"RR DF","exit":"any","source":"agent, 2026-12-15","note":"Red Rain, then hold RMB into Dark Frenzy (unverified; the usual input for Dark Frenzy is S + C)"},{"id":"C1","kind":"combo","name":"Community combo","strings":["OP1","ST03","ST04","ST08","ST09","ST06","ST07","ST10","ST01"],"seq":"BH1 M FB SS HA EM BS FC BM GC SF M ST CT DC MD SM FB RR M EM","source":"computed: scripts/research/ninja_combo_search.py","note":"The community combo B1 (S06, S02), retimed with our times and the 4% margin. Opens with OP6, whose first four skills are OP4"},{"id":"B1","kind":"combo","name":"Elmermol DPS combo","seq":"BH1 M FB SS HA EM BS FC BM GC SF M ST CT DC MD SM FB RR M EM","source":"S06","times":{"frames":[14,18,11,8,11,29,32,30,37,50,41,13,22,20,57,38,14,10,75,8,20],"source":"docs/research/ninja-succession/frame-measurements.md (S06)","note":"As played in the video, no margin. Steps 3 and 4 measured as 10 to 12 and 7 to 9 frames (11 and 8 used); the last step from the sheet (20)"},"note":"Also on S02. Step tables in docs/research/ninja-succession/combos.md"},{"id":"B2","kind":"combo","name":"Leistar main damage combo","seq":"BH1 M SS HA FB EM BS FC BM GC SF M ST CT DC MD SM FB RR FC M EM","source":"S12","note":"Union of the source's inputs list and names list, which disagree on steps 11 and 19 (combos.md)"},{"id":"B3","kind":"loop","name":"AdoSGames loop combo","seq":"GC M EM FB ST RR DF CT BS FC BM SF FC BH","source":"S14","note":"Written on screen at 6:55. Red Rain is held into Dark Frenzy. The loop goes back to step 2; Ghost Claw is added when its cooldown allows. Not a loop under decision 0003; not timed by the scripts"},{"id":"B4","kind":"loop","name":"Recknin low-APM loop","seq":"MD GC RR DF BS CT SS EM ST SF FC BM BH AC CS","source":"S16","note":"Order as measured from the looped run at 9:03; Crescent Slash is a filler. The player may have a +25% attack speed buff. Not timed by the scripts"}]};
 // strings and openers (kind "string"); an opener's id starts with OP
 const STR=DATA.combos.filter(c=>c.kind==='string').map(c=>[c.id,c.seq,c.id.startsWith('OP')?'Opener: '+c.name:'']);
 for(const [id,s,note] of STR)B[id]={id,seq:s.split(' '),kind:'str',note};
@@ -238,7 +250,12 @@ for(const c of MOVE)B[c]={id:c,seq:[c],kind:'one'};
 for(const c in SK)B['S:'+c]={id:'S:'+c,seq:[c],kind:'one'};
 // a loop written as skills: '~X' waits before X
 // buffs a combo must keep up, 10 s each (docs/research/ninja-succession/skills.md Table 1)
-const BUF=[['Attack speed +15%',['SS','GC']],['Melee AP +20',['FB','MD']],['DP debuff (damage reduction −20)',['BH','BH1','DC','RR']]];
+// [name, skills that apply it, damage bonus while up (user, 2026-12-16), code]
+// bonus values: BONUS in ninja_combo_search.py, embedded by build_combo_builder.py (estimates, unverified)
+const BONUS={"AS":0.07,"AP":0.04,"DP":0.05};
+const BUF=[['Attack speed +15%',['SS','GC'],BONUS.AS,'AS'],['Melee AP +20',['FB','MD'],BONUS.AP,'AP'],['DP debuff (damage reduction −20)',['BH','BH1','DC','RR'],BONUS.DP,'DP']];
+const pct=b=>Math.round(b*1000)/10+'%';
+const BUF_S=10;
 const RAW=q=>q.split(' ').map(x=>{const c=x.replace('~','');return (x[0]==='~'?'~':'')+(SINGLE.includes(c)?c:'S:'+c)}).join(' ');
 for(const c of SINGLE)B[c]={id:c,seq:[c],kind:'one'};
 // A combo as blocks: its strings where its 'strings' list names them (in order; a
@@ -280,7 +297,8 @@ function rule(p,b){
 const ok=(a,b)=>(STRONG.has(a+'-'+b)||a==='SM'||MV.has(b)&&CAN[b].includes(a))&&!rule(a,b)&&tt(a,b)!=null;
 const bid=x=>x.replace('~','');
 
-let st={blocks:[],m:1.04,cancel:false,entry:true,loop:false,wait:false};
+// have: effects already up at the start of a combo, code -> seconds left (0 = not up)
+let st={blocks:[],m:1.04,cancel:false,entry:true,loop:false,wait:false,bonus:true,have:{AS:0,AP:0,DP:0}};
 try{const s=JSON.parse(localStorage.getItem('ninjaCombo.v1'));if(s&&Array.isArray(s.blocks))st={...st,...s,blocks:s.blocks.filter(id=>B[bid(id)])}}catch(e){}
 const save=()=>{try{localStorage.setItem('ninjaCombo.v1',JSON.stringify(st))}catch(e){}};
 
@@ -332,6 +350,19 @@ function build(ids,o=st){
     end=l.start+l.f+endWait;
   }
   steps.forEach((s,i)=>{s.cut=FULL(s.c)==null||s.f<FULL(s.c);if(fx){s.fx=fx[i];s.cut=false}});
+  // Buff damage bonus. ap: code -> start (frames) of the effect's last application.
+  // A combo starts from the effects the player marked; a loop from its own pass before.
+  // s.d0: damage from the player's start (the marked effects), used for a loop's opening.
+  const ap={},ap0={};
+  if(!o.loop)for(const [,,,k] of BUF){const left=(o.have||{})[k]||0;if(left>0)ap0[k]=(left-BUF_S)*60/o.m}
+  if(o.loop){for(const [,src,,k] of BUF){const ts=steps.filter(s=>src.includes(s.c));if(ts.length)ap[k]=ts[ts.length-1].start-end}}
+  else Object.assign(ap,ap0);
+  const bon=(s,a)=>o.bonus===false?0:BUF.reduce((x,[,,b,k])=>x+(k in a&&(s.start-a[k])*o.m/60<BUF_S-1e-9?b:0),0);
+  dmg=0;
+  for(const s of steps){
+    s.bonus=bon(s,ap);s.d=SK[s.c][2]*(1+s.bonus);dmg+=s.d;s.d0=SK[s.c][2]*(1+bon(s,ap0));
+    for(const [,src,,k] of BUF)if(src.includes(s.c)){ap[k]=s.start;ap0[k]=s.start}
+  }
   const waits=steps.reduce((a,s)=>a+s.wait,0)+endWait;
   return {steps,T:end,dmg,bad,last,endWait,waits,secs:end*o.m/60,fx:!!fx};
 }
@@ -369,11 +400,18 @@ function card(id,cur,q){
 function render(){
   const cur=build(st.blocks);
   const q=$('q').value.trim().toLowerCase();
-  $('m').value=String(st.m);for(const k of ['cancel','entry','loop','wait'])$(k).checked=st[k];
+  $('m').value=String(st.m);for(const k of ['cancel','entry','loop','wait','bonus'])$(k).checked=st[k];
+  $('bonustxt').textContent='Each lasts 10 s from the start of the skill that applies it. '+(st.bonus
+    ?'While one is up, every later skill deals more damage: '+BUF.map(([n,,b])=>n.split(' (')[0]+' +'+pct(b)).join(', ')+', so +'+pct(BUF.reduce((a,x)=>a+x[2],0))+' with all three (estimates, not measured). Timings do not change.'
+    :'Buff damage bonus off: the effects add no damage.');
+  if(!document.activeElement||!document.activeElement.closest('#have'))
+  $('have').innerHTML=st.loop?'<span class="sub">A loop repeats with the effects left from its pass before; its first 10 s start with none up.</span>':'<span class="sub">Already up at the start of the combo:</span>'+BUF.map(([n,,b,k])=>{const v=st.have[k]||0;
+    return `<label><input type="checkbox" data-hk="${k}" ${v>0?'checked':''}> ${esc(n)} <span class="bon">${st.bonus?'+'+pct(b):''}</span>
+      <input type="number" data-hs="${k}" min="0.1" max="10" step="0.1" value="${v>0?v:10}" ${v>0?'':'disabled'} aria-label="${esc(n)}: seconds left"> s left</label>`}).join('');
   const dps=cur.secs?cur.dmg/cur.secs:0;
   // Opening: the shortest run of whole skills from the start lasting at least 10 s (for players who stop early)
   let op=null;
-  if(st.loop&&cur.secs>12){let d=0;for(let i=0;i<cur.steps.length;i++){d+=cur.steps[i].d;const end=i+1<cur.steps.length?cur.steps[i+1].start*st.m/60:cur.secs;if(end>=10){op=[d/end,end];break;}}}
+  if(st.loop&&cur.secs>12){let d=0;for(let i=0;i<cur.steps.length;i++){d+=cur.steps[i].d0;const end=i+1<cur.steps.length?cur.steps[i+1].start*st.m/60:cur.secs;if(end>=10){op=[d/end,end];break;}}}
   $('figs').innerHTML=[['dps',fmt(dps),st.loop?'Loop DPS, % per second':'DPS, % per second'],...(op?[['',fmt(op[0]),'First '+s2(op[1])+' s, DPS']]:[]),['',s2(cur.secs)+' s',st.loop?'Loop time':'Cast time'],['',s2(cur.waits*st.m/60)+' s','Waiting'],['',fmt(cur.dmg)+'%','Damage'],['',cur.steps.length,'Skills']]
     .filter(f=>f[2]!=='Waiting'||cur.waits).map(([c,v,l])=>`<div class="fig ${c}"><b>${v}</b><span>${l}</span></div>`).join('');
   const badI=new Set(cur.bad.map(b=>b.i));
@@ -395,14 +433,15 @@ function render(){
   const wrow=f=>f>0?`<tr class="wr"><td></td><td>Wait<small>until the next skill is off cooldown</small></td><td></td><td>${f.toFixed(1)}</td><td>0</td><td class="hide-s"></td></tr>`:'';
   $('steps').innerHTML=cur.steps.length?`<table><thead><tr><th>#</th><th>Skill</th><th>Start s</th><th>Frames</th><th>Damage %</th><th class="hide-s">Share</th></tr></thead><tbody>${
     cur.steps.map((s,i)=>wrow(s.wait)+`<tr class="${s.first&&i?'blk':''} ${badI.has(i)?'bad':''}"><td>${i+1}</td><td>${esc(nm(s.c))}<small>${esc(SK[s.c][1])}${s.why?' · '+esc(s.why):''}</small></td>
-      <td>${s2(s.start*st.m/60)}</td><td>${s.fx?`<span title="As played in the video">${s.fx}</span>`:s.cut?`<span class="cut" title="Cut short by the next skill">${s.f}</span>`:s.f}</td><td>${fmt(s.d)}</td><td class="hide-s">${(s.d/cur.dmg*100).toFixed(1)}%</td></tr>`).join('')
+      <td>${s2(s.start*st.m/60)}</td><td>${s.fx?`<span title="As played in the video">${s.fx}</span>`:s.cut?`<span class="cut" title="Cut short by the next skill">${s.f}</span>`:s.f}</td><td>${fmt(s.d)}${s.bonus?`<span class="bon">+${pct(s.bonus)}</span>`:''}</td><td class="hide-s">${(s.d/cur.dmg*100).toFixed(1)}%</td></tr>`).join('')
     +wrow(cur.endWait)}</tbody></table>`:'<div class="empty">Empty. Pick a ready combo, or start with an opener string such as OP1.</div>';
-  $('bufs').innerHTML=cur.steps.length?BUF.map(([n,src])=>{
-    const ts=cur.steps.filter(s=>src.includes(s.c)).map(s=>s.start);
+  $('bufs').innerHTML=cur.steps.length?BUF.map(([n,src,,k])=>{
+    const left=st.loop?0:st.have[k]||0;
+    const ts=(left>0?[(left-BUF_S)*60/st.m]:[]).concat(cur.steps.filter(s=>src.includes(s.c)).map(s=>s.start));
     if(!ts.length)return `<div class="bf bad"><b>${esc(n)}</b><span>never applied</span></div>`;
     const g=[...ts.slice(1).map((t,i)=>t-ts[i]),st.loop?ts[0]+cur.T-ts[ts.length-1]:cur.T-ts[ts.length-1]];
     const mx=Math.max(...g)*st.m/60,bad=mx>10,tight=mx>9.5;
-    const first=st.loop?'':` · first at ${s2(ts[0]*st.m/60)} s`;
+    const first=st.loop?'':left>0?` · up at the start, ${s2(left)} s left`:` · first at ${s2(ts[0]*st.m/60)} s`;
     return `<div class="bf ${bad?'bad':tight?'tight':''}"><b>${esc(n)}</b><span>${bad?'drops: ':''}longest gap ${s2(mx)} s${first}</span></div>`}).join(''):'<span class="sub">Nothing used yet.</span>';
   const used=Object.keys(cur.last);
   $('cdh').textContent=st.loop?'Cooldowns when the loop restarts':'Cooldowns at the end of the combo';
@@ -422,11 +461,17 @@ document.addEventListener('click',e=>{
 $('undo').onclick=()=>{st.blocks.pop();render()};
 $('clear').onclick=()=>{st.blocks=[];render()};
 $('m').onchange=e=>{st.m=+e.target.value;render()};
-for(const k of ['cancel','entry','loop','wait'])$(k).onchange=e=>{st[k]=e.target.checked;render()};
+for(const k of ['cancel','entry','loop','wait','bonus'])$(k).onchange=e=>{st[k]=e.target.checked;render()};
 $('q').oninput=render;
+$('have').addEventListener('change',e=>{
+  const k=e.target.dataset.hk||e.target.dataset.hs;if(!k)return;
+  const box=document.querySelector(`[data-hk="${k}"]`),sec=document.querySelector(`[data-hs="${k}"]`);
+  const v=Math.min(BUF_S,Math.max(0.1,+sec.value||BUF_S));
+  st.have={...st.have,[k]:box.checked?v:0};e.target.blur();render();
+});
 $('copy').onclick=async()=>{
   const r=build(st.blocks);
-  const txt=['Succession Ninja '+(st.loop?'loop':'combo')+': '+s2(r.secs)+' s, '+fmt(r.dmg)+'%, '+fmt(r.dmg/r.secs)+' DPS (margin '+Math.round((st.m-1)*100)+'%'+(st.cancel?', cancels between picks':'')+(r.waits?', '+s2(r.waits*st.m/60)+' s waiting':'')+')',
+  const txt=['Succession Ninja '+(st.loop?'loop':'combo')+': '+s2(r.secs)+' s, '+fmt(r.dmg)+'%, '+fmt(r.dmg/r.secs)+' DPS (margin '+Math.round((st.m-1)*100)+'%'+(st.cancel?', cancels between picks':'')+(st.bonus?'':', no buff damage bonus')+(r.waits?', '+s2(r.waits*st.m/60)+' s waiting':'')+')',
     ...r.steps.map((s,i)=>`${s.wait?'   wait '+s2(s.wait*st.m/60)+' s\n':''}${i+1}. ${nm(s.c)} [${SK[s.c][1]}] ${s.f}f`),...(r.endWait?['   wait '+s2(r.endWait*st.m/60)+' s, then back to 1']:st.loop?['   back to 1']:[])].join('\n');
   try{await navigator.clipboard.writeText(txt);$('copy').textContent='Copied'}catch(err){$('copy').textContent='Copy failed'}
   setTimeout(()=>$('copy').textContent='Copy as text',1500);

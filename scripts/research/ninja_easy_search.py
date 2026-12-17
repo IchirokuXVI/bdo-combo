@@ -16,12 +16,12 @@ lam trades damage for fewer key changes. Combos (single pass) must last at
 least --min seconds and apply every buff in the first 3.5 s; loops must last at least --min seconds and keep every
 buff renewed within --buffcap seconds, waits allowed up to --maxwait frames.
 
-Combos C1 and L2 (the default starts), and any id given to --rate or --start,
+Combo C1 (the default start), and any id given to --rate or --start,
 are read from docs/research/ninja-succession/combos.json.
 
 Usage:
   python ninja_easy_search.py --rate "BH1 M FB ..."            # key changes of a sequence
-  python ninja_easy_search.py --rate EL --loop                 # a combo by its id
+  python ninja_easy_search.py --rate C1                        # a combo by its id
   python ninja_easy_search.py --combo --lam 4000 --min 8
   python ninja_easy_search.py --loop --lam 4000 --min 8 --maxwait 30 --maxwaits 2
 """
@@ -168,13 +168,16 @@ if __name__ == '__main__':
     ap.add_argument('--seeds', type=int, default=4); ap.add_argument('--maxwait', type=float, default=30)
     ap.add_argument('--maxwaits', type=int, default=2); ap.add_argument('--buffcap', type=float, default=9.5)
     ap.add_argument('--start')
+    ap.add_argument('--nobonus', action='store_true', help='leave the buff damage bonus out')
     a = ap.parse_args()
+    if a.nobonus:
+        base.nobonus()
     if a.rate:
         q = L.resolve(a.rate).split()
         report('as loop' if a.loop else 'as combo', q, a.loop)
     else:
         loop = a.loop
-        start = L.resolve(a.start or ('L2' if loop else 'C1')).replace('~', '').split()
+        start = L.resolve(a.start or 'C1').replace('~', '').split()
         res = [anneal(start, loop, a.lam, a.min, a.max, a.iters, s, a.maxwait, a.maxwaits, a.buffcap if loop else None) for s in range(a.seeds)]
         sc, seq = max(res)
         report(f'easiest at lam {a.lam:.0f}', seq, loop)

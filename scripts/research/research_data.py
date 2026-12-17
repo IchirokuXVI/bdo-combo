@@ -16,9 +16,9 @@ How to run (standard library only), from any folder:
 In a script:
     import research_data as D
     D.seq('C1')                      # ['BH1', 'M', ...]; '~' marks kept
-    D.combo('L2')['kind']            # 'loop'
-    D.layout('ninja-succession:l2-e')
-    D.link('ninja-succession/L2', 'ninja-succession:l2-e')
+    D.combo('B3')['kind']            # 'loop'
+    D.layout('ninja-succession:c1')
+    D.link('ninja-succession/C1', 'ninja-succession:c1')
 """
 import json
 import os
@@ -49,7 +49,7 @@ def layouts_file():
 
 
 def split_ref(ref, cls=DEFAULT_CLASS):
-    """'ninja-succession/L2' or 'L2' -> ('ninja-succession', 'L2')."""
+    """'ninja-succession/C1' or 'C1' -> ('ninja-succession', 'C1')."""
     return tuple(ref.split('/', 1)) if '/' in ref else (cls, ref)
 
 
