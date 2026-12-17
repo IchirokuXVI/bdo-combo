@@ -1,6 +1,6 @@
 # Design standard
 
-Status: draft
+Status: accepted
 Last updated: 2026-12-17
 
 The parts and rules every screen is built from

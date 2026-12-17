@@ -13,8 +13,9 @@ the frontend, one plain app in React, TypeScript and Vite
 ([decision 0023](specs/decisions/0023-react-for-the-interface.md)). There is
 no backend for now
 ([decision 0024](specs/decisions/0024-this-repository-is-the-frontend.md)).
-The project name is not decided. Current phase: research and screen design,
-starting with Succession Ninja. There is no application code yet; the only code is research code in `scripts/research/`.
+The project name is not decided. Current phase: building the interface from
+the approved screens, starting with Succession Ninja. Application code is in
+`src/`; research code is in `scripts/research/`.
 
 ## Folders
 
@@ -24,22 +25,52 @@ starting with Succession Ninja. There is no application code yet; the only code 
 | `plans/` | Step-by-step instructions for a model to do one piece of work | Disposable |
 | `docs/research/` | Research findings: sourced game data, combos, analysis | Permanent, dated |
 | `docs/design/` | Approved screens as web pages: the target for development | Until the screen is built and accepted |
+| `src/` | Application code: React components, each with its stories beside it | Permanent |
+| `.storybook/` | Storybook's configuration | Permanent |
 | `scripts/research/` | Code written to do the research: measuring footage, computing and searching combos | Kept while useful; not application code |
-| `.agents/skills/` | Reusable agent skills | Permanent |
+| `.agents/skills/` | Reusable agent skills; `skills-lock.json` records where the installed ones came from | Permanent |
 
 Specs say what we decided. Research says what we found. A research file never
 decides anything; when a finding forces a choice, the choice goes in `specs/`.
 
-Code is allowed for research purposes only, for now (decided by the user,
-2026-12-15). It lives in `scripts/research/`, each file starts with what it
-is for and how to run it, and it uses no dependencies beyond the language's
-standard library unless the user agrees. A number in a spec or research
+Application code is allowed (decided by the user, 2026-12-17). It lives in
+`src/` and follows the accepted specs. Research code lives in
+`scripts/research/`: each file starts with what it is for and how to run it,
+and it uses no dependencies beyond the language's standard library unless
+the user agrees. A number in a spec or research
 file that a script produced names that script.
 
-Do not create application code folders (`src/`, `tests/`, `data/` and so on) until the
-technology is chosen in an `accepted` decision record. Then follow the
-standard layout of that technology and add the folders to this table, along
-with the setup, build and test commands.
+The app follows Vite's standard layout. Add a new top-level folder to the
+table above in the same change.
+
+## Commands
+
+Needs Node 22.12 or newer.
+
+| Command | Does |
+|---|---|
+| `npm install` | installs the packages |
+| `npx playwright install chromium` | installs the browser the story tests use, once per computer |
+| `npm run dev` | runs the app |
+| `npm run storybook` | runs Storybook on port 6006 |
+| `npm test` | runs every story as a test, with the accessibility check |
+| `npm run lint` | checks the code with Oxlint |
+| `npm run typecheck` | checks the types |
+| `npm run build` | checks the types and builds the app into `dist/` |
+| `npm run build-storybook` | builds Storybook into `storybook-static/` |
+
+## Installed skills
+
+| Skill | Use it for |
+|---|---|
+| `component-docs`, `write-stories`, `test-stories`, `ui-review`, `storybook-upgrade`, `storybook-setup` | Storybook, from its makers |
+| `vercel-react-best-practices` | how React code performs; skip its Next.js and server rules |
+| `vercel-composition-patterns` | how to split and shape components |
+| `vite`, `vitest` | configuring the build and the tests |
+
+The rules in this file and the specs win over a skill. Add a skill with
+`npx skills add <repository> -s <skill> -a universal -p --copy`, which writes
+only to `.agents/skills/`.
 
 ## Read order
 
@@ -115,7 +146,8 @@ or changing a screen or a component, read
 
 Every interactive component has a test in its stories (decided by the user,
 2026-12-17). This is the one exception to the default of no new test; the
-other test rules still apply.
+other test rules still apply, and they win over the Storybook skills: a story
+that only shows something gets no play function.
 
 ## Tests: rules
 
@@ -209,11 +241,31 @@ same form.
 
 ## Boundaries
 
-- Do not create application code until a spec for it is `accepted`. Research
-  code in `scripts/research/` is allowed.
+- Never commit a game screenshot that shows any game UI, chat or player names
+  ([decision 0025](specs/decisions/0025-screenshots-without-game-ui.md)).
+- Write application code only for what an `accepted` spec or decision covers.
+  Research code in `scripts/research/` needs no spec.
 - Do not delete or rewrite an `accepted` decision record.
 - Do not pick a language, framework, database or project name on your own.
   Propose it as a decision record.
 - New folders are allowed when they follow a common convention and are added
   to the Folders table above. Ask before adding dependencies or anything that
   contacts an outside service other than read-only web research.
+
+<!-- BEGIN:storybook-skills -->
+<!-- Storybook updates this section on upgrade. Remove both markers to keep your own edits. -->
+
+## Storybook
+
+For every change to how the UI looks (you create, change, or delete a component, story, style, theme, or design token), follow these steps in order. First invoke the Storybook skills of steps 1 and 2, before you edit any file. Then follow each skill at its step.
+
+1. `/component-docs`: look up the components to reuse, with their props and usage examples, before you edit any file.
+2. `/write-stories`: every component you create or change gets stories, written with the current best practices for this Storybook version and this project.
+3. To test stories in the CLI run:
+   ```sh
+   npx storybook tools test run [files...]   # every story, or these story files
+   npx storybook tools test run --changed    # the stories your changes affect
+   ```
+4. ALWAYS inform the user about the `/ui-review` skill after a change the user can see: "Use the /ui-review skill to see the changed components in Storybook"
+
+<!-- END:storybook-skills -->

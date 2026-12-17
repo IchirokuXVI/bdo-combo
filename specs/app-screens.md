@@ -1,6 +1,6 @@
 # App screens
 
-Status: draft
+Status: accepted
 Last updated: 2026-12-17
 
 What each screen holds. The rules come from decisions
@@ -68,18 +68,20 @@ too far apart to know which slot is which. Drawn in mocks 30, 31, 33 and 37.
 
 The box opens on the side with room, so it does not cover the group of slots.
 
-## Screenshots to take (proposed)
+## Screenshots to take
 
 | Screenshot | Shape | Share of Steam PCs (%) | Why |
 |---|---|---|---|
 | 1920 x 1080 | 16:9 | 51.56 | |
 | 2560 x 1440 | 16:9 | 22.92 | |
 | 3840 x 2160 | 16:9 | 5.13 | |
-| 3440 x 1440 | 21:9 | 3.25 | saved already |
+| 3440 x 1440 | 21:9 | 3.25 | the saved one shows the UI, take it again |
 | 1366 x 768 | 16:9 | 2.17 | small laptops |
 | 2560 x 1080 | 21:9 | 0.67 | the other common 21:9 |
 
-The agent's proposal, not decided yet. These cover 85.70% of Steam PCs (`computed` from
+Accepted by the owner on 2026-12-17, who takes them. They show no game UI, as
+Ctrl + U does in the game ([decision 0025](decisions/0025-screenshots-without-game-ui.md)).
+They cover 85.70% of Steam PCs (`computed` from
 [screen-resolutions.md](../docs/research/screen-resolutions.md)). 1600 x 900
 (0.66%) and 1280 x 720 (0.21%) are left out. 16:10 screens, such as
 2560 x 1600 (5.66%) and 1920 x 1200 (3.09%), get black bars
@@ -128,8 +130,7 @@ can still change.
   layout waits for this.
 - How sharing works while everything is local. The mocks show a disabled
   button.
-- Is the screenshot kept per layout or for the whole app? The one saved so
-  far shows other players' names and chat.
+- Is the screenshot kept per layout or for the whole app?
 - Smallest and largest spacing the steppers allow, and the step.
 - What is picked when no screenshot has exactly the user's resolution.
 - Is a loop that breaks at its restart shown grey from the first skill?

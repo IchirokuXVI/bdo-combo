@@ -1,6 +1,6 @@
 # UI workflow
 
-Status: draft
+Status: accepted
 Last updated: 2026-12-17
 
 How a screen is designed, built and changed. The owner decided that designs
@@ -9,8 +9,8 @@ are made in Claude Design and saved as web pages
 that Storybook is mandatory
 ([decision 0022](decisions/0022-storybook-is-mandatory.md)). The interface
 uses React, TypeScript and Vite
-([decision 0023](decisions/0023-react-for-the-interface.md)). The steps and
-rules below are proposed, from
+([decision 0023](decisions/0023-react-for-the-interface.md)). The owner
+accepted the steps and rules below on 2026-12-17. They are based on
 [agent-workflow.md](../docs/research/storybook/agent-workflow.md).
 
 ## Which one is the reference
@@ -29,7 +29,7 @@ change, so there are never two references.
 1. Read [app-screens.md](app-screens.md), [design-standard.md](design-standard.md)
    and the decisions that touch the page. A missing rule is a question for
    the owner, not a guess.
-2. Look up the components that exist, in Storybook once it is there.
+2. Look up the components that exist, in Storybook.
 3. Draw the page in Claude Design with those parts. Draw its other states
    too: empty, error, longest text, phone.
 4. The owner approves. Save the pages in `docs/design/` and update the specs.
@@ -93,10 +93,10 @@ would and checks the result (a "play function"). Decided by the owner on
   colours goes to the owner; the check is never loosened.
 - The report names the stories to look at.
 
-## Open questions
+## Storybook's agent files
 
-- Storybook's installer adds its agent instructions in `.agents/skills/`, but
-  also in `.claude/skills/`, which `AGENTS.md` does not allow. Keep only the
-  first, or allow the second?
-- Storybook adds its own section to `AGENTS.md` and rewrites it on upgrade.
-  Which parts stay?
+| File | Rule |
+|---|---|
+| `.agents/skills/` | kept |
+| `.claude/skills/` | not kept (decided by the owner, 2026-12-17). `.gitignore` leaves out `.claude/`, because an upgrade may write it again |
+| Section in `AGENTS.md` between Storybook's markers | kept as Storybook writes it, so an upgrade can replace it. Our own rules go outside the markers |
