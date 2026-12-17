@@ -1,11 +1,11 @@
-# UI layout for Succession Ninja combo C1
+# UI layout for Succession Ninja combo C1 (community combo)
 
 Checked: 2026-12-15. Region: NA/EU. Patch: live on that date; combo data as
-in `../../../specs/ninja-succession-strings.md` ("C1: first combo", 21
+in `../../../specs/ninja-succession-strings.md` ("C1: community combo", 21
 skills, 9.620 s, one pass). Made by the agent with the rules the user gave
-for layout E of loop L2 ([`ninja-l2.md`](ninja-l2.md)); nothing here is
-decided. Viewer: `../../../scripts/research/bdo-layout-manager.html`, tab
-"C1: combo map".
+for layout E of loop L2 (loop and layout removed 2026-12-16; the note
+`ninja-l2.md` is in git history); nothing here is decided. Viewer: `../../../scripts/research/bdo-layout-manager.html`, tab
+"C1, community combo: combo map".
 
 ## Rules carried over from layout E
 
@@ -52,9 +52,9 @@ serves and the inputs that differ from a skill's usual one.
 
 ## Slot assignment for the game file
 
-Chosen by the agent (2026-12-15), not tried in game. Each cooldown skill keeps the slot number it has in layout E (`ninja-l2.md`, "Slot assignment for the game file"), so switching between L2 and C1 only moves slots and changes quick slots 10 to 12; CD4 and CD18 (Dark Frenzy, not in C1) are hidden. Slot numbers: layout `ninja-succession:c1` in `layouts.json`. Written by `../../../scripts/research/bdo-layout-manager.html`, which reads the layout from `layouts.json` (rows +20%, columns +24%, as layout E).
+Chosen by the agent (2026-12-15), not tried in game. Each cooldown skill kept the slot number it had in layout E of loop L2 (removed 2026-12-16), so the two layouts differed only in positions and quick slots 10 to 12; CD4 and CD18 (Dark Frenzy, not in C1) are hidden. Slot numbers: layout `ninja-succession:c1` in `layouts.json`. Written by `../../../scripts/research/bdo-layout-manager.html`, which reads the layout from `layouts.json` (rows +20%, columns +24%, as layout E).
 
-The input guide is one memo per skill, not per slot. C1 shows Beheading the Dead's own input (`^+E`), L2 its flow input after Fox Claw (`RMB`), so writing one layout changes that memo for the other.
+The input guide is one memo per skill, not per slot. C1 shows Beheading the Dead's own input (`^+E`); a layout whose combo uses the flow after Fox Claw would show `RMB`, so writing one layout changes that memo for the other.
 
 ## Open questions
 

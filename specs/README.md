@@ -13,7 +13,7 @@ Rules for writing and maintaining specs are in [`../AGENTS.md`](../AGENTS.md).
 | [glossary.md](glossary.md) | BDO and project terms | draft |
 | [dps-method.md](dps-method.md) | The formula and assumptions used for every DPS number | draft |
 | [ninja-succession-timings.md](ninja-succession-timings.md) | Succession Ninja skill times and link rules used to build combos | draft |
-| [ninja-succession-strings.md](ninja-succession-strings.md) | Succession Ninja strings, openers and first combos | draft |
+| [ninja-succession-strings.md](ninja-succession-strings.md) | Succession Ninja strings, openers (with the every-buff openers OP4 to OP6) and the community combo C1 | draft |
 | [research-data-files.md](research-data-files.md) | Shape of combos.json, layouts.json and saved layout designs (version 2) | draft |
 
 Research findings are not specs. They live in

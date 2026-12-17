@@ -5,7 +5,7 @@ docs/research/ui-file/edit-experiments.md. Sets which skill is in which cooldown
 slot (`SkillCoolTimeSlot`) and quickslot (`QuickSlotData`) in the Ninja's
 per-character file, to match the positions that ui_write_general.py writes.
 Which skill is in which slot: the layout in docs/research/ui-layout/layouts.json
-(default ninja-succession:l2-e, layout E). Every slot of the layout is written,
+(default ninja-succession:c1). Every slot of the layout is written,
 also those that already hold the skill.
 Skill numbers: BDO Codex ids from docs/research/ninja-succession/skills.md and
 skill-list.md (the Ninja's existing slots use the same numbers).
@@ -13,7 +13,7 @@ skill-list.md (the Ninja's existing slots use the same numbers).
 Also writes the input guide: the memo the game shows under a cooldown slot
 (`SkillCoolTimeMemo`, keyed by skill, format.md). Text = the input pressed inside
 the combo: the link's `inputs` for that combo and layout in layouts.json (default
-combo L2) when it names the skill, otherwise the skill's usual input (USUAL below).
+combo C1) when it names the skill, otherwise the skill's usual input (USUAL below).
 Shift is written "^": the Shift arrow shows garbled when written as UTF-8 and is
 saved as "??" when typed in game (format.md). ASCII only. Other memos are kept.
 
@@ -121,8 +121,8 @@ def main():
     ap.add_argument("--backup-dir", default=DEFAULT_BACKUP)
     ap.add_argument("--write", action="store_true")
     ap.add_argument("--keybinds-from", help="copy of the file whose KeyboardKey and Memo to keep")
-    ap.add_argument("--layout", default="ninja-succession:l2-e", help="layout id in layouts.json")
-    ap.add_argument("--combo", default="L2", help="combo id in combos.json whose link gives the memo inputs")
+    ap.add_argument("--layout", default="ninja-succession:c1", help="layout id in layouts.json")
+    ap.add_argument("--combo", default="C1", help="combo id in combos.json whose link gives the memo inputs")
     a = ap.parse_args()
     layout = D.layout(a.layout)
     inputs = D.link(D.layout_class(a.layout) + "/" + a.combo, a.layout).get("inputs", {})

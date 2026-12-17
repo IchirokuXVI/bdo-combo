@@ -20,6 +20,11 @@ do. The fonts load from Google Fonts, so without internet the text looks
 different. The game pictures are in
 [`docs/research/ui-layout/`](../research/ui-layout/).
 
+The combos, layouts and numbers shown are examples. Some of them (Easy loop,
+Cancel loop and others) are no longer in the data. Real content comes from
+`combos.json` and `layouts.json`
+([research-data-files.md](../../specs/research-data-files.md)).
+
 ## Saving a design
 
 Export each approved screen from Claude Design as one HTML page with no

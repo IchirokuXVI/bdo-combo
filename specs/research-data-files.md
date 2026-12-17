@@ -75,7 +75,7 @@ A list, in this order: strings, combos, loops, community combos.
 
 | field | required | values |
 |---|---|---|
-| `id` | yes | unique; `<class-spec>:<name>`, for example `ninja-succession:l2-e` |
+| `id` | yes | unique; `<class-spec>:<name>`, for example `ninja-succession:c1` |
 | `name` | yes | label shown in the layout manager |
 | `class`, `spec` | yes | `Ninja`, `Succession` |
 | `note` | no, **added** | free text, usually where the reasoning is written |
@@ -93,7 +93,7 @@ One entry per combo and layout pair.
 
 | field | required | values |
 |---|---|---|
-| `combo` | yes | `<class-spec folder>/<combo id>`, for example `ninja-succession/L2` |
+| `combo` | yes | `<class-spec folder>/<combo id>`, for example `ninja-succession/C1` |
 | `layout` | yes | a layout id in the same file |
 | `inputs` | no | skill code → the input shown on its slot in this combo, when it differs from the usual one |
 | `steps` | no | `cd<n>` or `qs<n>` → step numbers of the combo used at that slot; the step's skill must be the slot's skill (or a part `of` it) |

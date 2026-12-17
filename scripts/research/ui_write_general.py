@@ -1,8 +1,8 @@
 """Write a built-in UI layout into the game's general (live) layout.
 
 What it is for: research. Moves the cooldown slots and quickslots used by one layout
-of docs/research/ui-layout/layouts.json (default: ninja-succession:l2-e, layout E,
-the loop map for Succession Ninja L2) in the live `UIData` entries of the account file. Presets (`UISettingPreset0/1/2`, `UISettingRevert`)
+of docs/research/ui-layout/layouts.json (default: ninja-succession:c1,
+the combo map for Succession Ninja C1, the community combo) in the live `UIData` entries of the account file. Presets (`UISettingPreset0/1/2`, `UISettingRevert`)
 are never touched. Rules followed: decision 0005 (general replaced, backup first)
 and the write rules of decision 0002 (game closed, keep every other byte).
 Coordinate rule and slot Index mapping: docs/research/ui-file/format.md.
@@ -106,7 +106,7 @@ def main():
     ap.add_argument("--file", default=DEFAULT_FILE)
     ap.add_argument("--backup-dir", default=DEFAULT_BACKUP)
     ap.add_argument("--write", action="store_true")
-    ap.add_argument("--layout", default="ninja-succession:l2-e", help="layout id in layouts.json")
+    ap.add_argument("--layout", default="ninja-succession:c1", help="layout id in layouts.json")
     a = ap.parse_args()
     SLOTS = slots(a.layout)
 

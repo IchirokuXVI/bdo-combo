@@ -64,6 +64,33 @@
    "note": "Buffs, then the fast Malice cancel"
   },
   {
+   "id": "OP4",
+   "kind": "string",
+   "name": "Community opener",
+   "seq": "BH1 M FB SS",
+   "exit": "HA",
+   "source": "S06, S02 (steps 1 to 4 of B1); user, 2026-12-16",
+   "note": "The first four skills of the community combo (B1, C1). DP debuff, melee AP and attack speed in 0.75 s"
+  },
+  {
+   "id": "OP5",
+   "kind": "string",
+   "name": "Community opener with Heart Aiming",
+   "seq": "BH1 M FB SS HA",
+   "exit": "EM",
+   "source": "S06, S02 (steps 1 to 5 of B1); user, 2026-12-16",
+   "note": "OP4, then Heart Aiming: adds the evasion debuff. Every debuff on the target"
+  },
+  {
+   "id": "OP6",
+   "kind": "string",
+   "name": "Every buff and debuff",
+   "seq": "BH1 M FB SS HA EM BS",
+   "exit": "FC",
+   "source": "S06, S02 (steps 1 to 7 of B1); user, 2026-12-16",
+   "note": "OP5, then Evasive Malice into Blade Spin: adds the down attack damage buff. Every buff and debuff of the combo skills; Malicious Cut is cast before the pull"
+  },
+  {
    "id": "ST01",
    "kind": "string",
    "name": "Malice weave",
@@ -206,103 +233,11 @@
   {
    "id": "C1",
    "kind": "combo",
-   "name": "First combo, Beheading opener",
+   "name": "Community combo",
    "strings": ["OP1", "ST03", "ST04", "ST08", "ST09", "ST06", "ST07", "ST10", "ST01"],
    "seq": "BH1 M FB SS HA EM BS FC BM GC SF M ST CT DC MD SM FB RR M EM",
    "source": "computed: scripts/research/ninja_combo_search.py",
-   "note": "Same order as the community combo B1"
-  },
-  {
-   "id": "C1b",
-   "kind": "combo",
-   "name": "C1 with Fox Claw after Red Rain",
-   "strings": ["OP1", "ST03", "ST04", "ST08", "ST09", "ST06", "ST07", "ST10", "ST14", "ST01"],
-   "seq": "BH1 M FB SS HA EM BS FC BM GC SF M ST CT DC MD SM FB RR FC M EM",
-   "source": "computed: scripts/research/ninja_combo_search.py",
-   "note": "Leistar's ending (B2). Fox Claw into Malice is a weak pair, allowed for this combo only"
-  },
-  {
-   "id": "C2",
-   "kind": "combo",
-   "name": "Best pass found for the Red Rain opener",
-   "strings": ["OP2", "ST05", "ST07", "ST02", "ST13"],
-   "seq": "SS FB RR SF FC BH BM GC M ST CT DC MD SM FB SS HA EM BS SF",
-   "source": "computed: scripts/research/ninja_combo_search.py"
-  },
-  {
-   "id": "C3",
-   "kind": "combo",
-   "name": "Best 9 s pass for the buff opener",
-   "strings": ["OP3", "ST05", "ST07", "ST02"],
-   "seq": "FB SS M EM BS FC BH BM GC SF M ST CT DC MD SM FB SS HA EM",
-   "source": "computed: scripts/research/ninja_combo_search.py",
-   "note": "Uses the full Beheading, which OP1 gives up"
-  },
-  {
-   "id": "C4",
-   "kind": "combo",
-   "name": "Best pass of at least 9 s, any first skill",
-   "seq": "BS SF FC FB SS M EM ST CT DC MD SM BH BM GC SF FC FB SS HA EM ST CT BS",
-   "source": "computed: scripts/research/ninja_combo_search.py",
-   "note": "Found with --min 9 --max 12, strong pairs only. Starts with Blade Spin, no opener string"
-  },
-  {
-   "id": "E1",
-   "kind": "combo",
-   "name": "Easy combo",
-   "seq": "CT DC MD SM GC SF M FB RR FC BH BM BS",
-   "source": "computed: scripts/research/ninja_easy_search.py",
-   "note": "Easy on the fingers: neighbours share keys (Shift: Decapitation, Moon Dive; RMB: Fatal Blow, Red Rain, Fox Claw, Beheading)"
-  },
-  {
-   "id": "C5",
-   "kind": "combo",
-   "name": "Cancel combo, Beheading opener",
-   "seq": "BH1 M FB SS HA EM ST CT DC MD SM BS FC BM GC SF RR M EM",
-   "strings": ["OP1", "ST03", "ST12", "ST07", "ST04", "ST08", "ST09"],
-   "source": "computed: scripts/research/ninja_combo_search.py",
-   "note": "--min 9 --max 12 --buffs 1.5, with whole-skill times (2026-12-16). Every link is a timed cancel or flow; buffs up by 0.75 s"
-  },
-  {
-   "id": "L1",
-   "kind": "loop",
-   "name": "Loop of about 22 s, also the long loop",
-   "seq": "~CT ~SF FC ~GC ~FB M RR ~DC MD SM BH BM ~CT ~SF FC FB ~BS ~SS HA EM ~M ~DF ~RR ~CT ~M FB ~SF ~SS ~FC BH BM ~DF ~M EM ST ~BS",
-   "source": "computed: scripts/research/ninja_loop_search.py",
-   "note": "--anneal --max 41 --tmin 22 --tmax 27 --buffcap 9.5 --front 3 --seed 2; also meets the long-loop ramp (--ramp 0.2 --maxwait 90)"
-  },
-  {
-   "id": "L2",
-   "kind": "loop",
-   "name": "Short loop, no waits",
-   "seq": "CT ~FC BM SF M FB SS HA EM ST ~BS ~DC MD SM SS ~FC BH GC SF M FB SS ~EM ST RR DF",
-   "source": "computed: scripts/research/ninja_loop_search.py",
-   "note": "--anneal --maxwait 0 --tmin 13 --tmax 17 --buffcap 9.5 --seed 1; started at its best point (--check ... --rotate). Every wait is 0 frames"
-  },
-  {
-   "id": "CL",
-   "kind": "loop",
-   "name": "Cancel loop, buff opener",
-   "seq": "~FB SS M EM ST CT BS FC BH GC ~DC MD SM FB SS M RR FC BM SF ~DF",
-   "source": "computed: scripts/research/ninja_loop_search.py",
-   "note": "--anneal L2 --lead \"FB SS M EM\" --fullpen 300 --tmin 12 --tmax 25 --buffcap 9.5 --front 1 --seed 3, with whole-skill times (2026-12-16); steps 14 and 15 then swapped (same time) so Fatal Blow, Shadow Slash, Malice repeats steps 1 to 3. Starts with opener OP3. Every wait is 0 frames; only Dark Frenzy loses time by playing in full"
-  },
-  {
-   "id": "EL",
-   "kind": "loop",
-   "name": "Easy loop",
-   "seq": "~FB SS HA EM ~M ~SF FC BH BM ~DC MD SM GC ~CT ~M ~BS ~FC ~RR DF",
-   "source": "computed: scripts/research/ninja_easy_search.py",
-   "note": "Few key changes, almost no waiting"
-  },
-  {
-   "id": "EL0",
-   "kind": "loop",
-   "name": "Easy-loop search with no weight on key changes",
-   "seq": "~SF ~DF ~RR FC ~M FB ~CT ~GC ~BS ~DC MD SM BH BM ~FC ~M FB SS HA EM",
-   "source": "computed: scripts/research/ninja_easy_search.py",
-   "adopted": false,
-   "note": "Not adopted: its opening is weaker than the other loops'"
+   "note": "The community combo B1 (S06, S02), retimed with our times and the 4% margin. Opens with OP6, whose first four skills are OP4"
   },
   {
    "id": "B1",
