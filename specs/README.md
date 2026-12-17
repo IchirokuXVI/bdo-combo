@@ -7,9 +7,9 @@ Rules for writing and maintaining specs are in [`../AGENTS.md`](../AGENTS.md).
 | File | Topic | Status |
 |---|---|---|
 | [product.md](product.md) | What the app is, scope, combo and string model | draft |
-| [app-screens.md](app-screens.md) | The app's screens and dialogs, what is decided and the details from the approved mocks | draft |
-| [design-standard.md](design-standard.md) | Colours, text, sizes, parts and rules every screen follows | draft |
-| [ui-workflow.md](ui-workflow.md) | How a screen is designed, built in Storybook and changed | draft |
+| [app-screens.md](app-screens.md) | The app's screens and dialogs, what is decided and the details from the approved mocks | accepted |
+| [design-standard.md](design-standard.md) | Colours, text, sizes, parts and rules every screen follows | accepted |
+| [ui-workflow.md](ui-workflow.md) | How a screen is designed, built in Storybook and changed | accepted |
 | [glossary.md](glossary.md) | BDO and project terms | draft |
 | [dps-method.md](dps-method.md) | The formula and assumptions used for every DPS number | draft |
 | [ninja-succession-timings.md](ninja-succession-timings.md) | Succession Ninja skill times and link rules used to build combos | draft |
@@ -47,5 +47,6 @@ Research findings are not specs. They live in
 | [0022](decisions/0022-storybook-is-mandatory.md) | The app's interface is built with Storybook | accepted |
 | [0023](decisions/0023-react-for-the-interface.md) | The interface is built with React, TypeScript and Vite | accepted |
 | [0024](decisions/0024-this-repository-is-the-frontend.md) | This repository is the frontend, with no backend for now | accepted |
+| [0025](decisions/0025-screenshots-without-game-ui.md) | Screenshots in the project show no game UI | accepted |
 
 Template: [decisions/TEMPLATE.md](decisions/TEMPLATE.md)
