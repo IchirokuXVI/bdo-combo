@@ -1,0 +1,16 @@
+// The two buttons share one outline: the line between them is drawn once
+// and the inner corners are square.
+.switch {
+  display: flex;
+
+  > :first-child {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  > :last-child {
+    margin-left: calc(-1 * var(--line-1));
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+  }
+}

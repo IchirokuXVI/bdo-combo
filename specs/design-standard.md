@@ -58,6 +58,8 @@ Weights: 400, 500, 600.
 | Small dialog, wide dialog | 520, 1160 |
 | Line width | 1, 2, 3 |
 | Phone layout | narrower than 768; checked at 390 |
+| Card, narrowest | 340; cards fill the row, one column on a phone |
+| Toggle switch | track 44 x 24, knob 18 |
 
 ## Page header
 
@@ -92,7 +94,10 @@ page and the current tab gets an amber diamond.
 | Pressed button | light fill | a button that stays on, the chosen side of a switch between two lists |
 | Not available | dashed outline, quiet text | |
 | Minor button | underlined text | |
-| Toggle switch | | on and off |
+| Toggle switch | round track and knob, label right of it. Off: quiet outline and knob on the page colour. On: amber track, page-coloured knob on the right | on and off; a switch to assistive tech |
+| Field | label on top (14, weight 500), then an outlined box on the page colour, 44 px high | a list of options to pick one from, such as Class |
+| Switch between two lists | two buttons in one outline; the chosen one is a pressed button | Combos or Layouts on Browse |
+| Card | panel; the layout miniature (16:9), then the name, the class line, the numbers and the card's buttons | one combo or layout in a list |
 | Menu | raised box under its button, one row per option, 44 px high or more | options of one button |
 | Tick box | | only to pick from a list |
 | Choice row | outlined row with a radio button, amber when chosen | dialogs |

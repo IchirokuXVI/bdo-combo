@@ -51,5 +51,6 @@ Research findings are not specs. They live in
 | [0026](decisions/0026-main-and-production-branches.md) | Work merges into main, and production is the live site | accepted |
 | [0027](decisions/0027-combos-and-layouts-without-skill-data.md) | Combos and layouts can be saved without skill data | accepted |
 | [0028](decisions/0028-fonts-and-styling.md) | Fonts are served with the app; components use SCSS modules | accepted |
+| [0029](decisions/0029-react-router-with-hash-addresses.md) | React Router, with hash addresses | proposed |
 
 Template: [decisions/TEMPLATE.md](decisions/TEMPLATE.md)

@@ -102,7 +102,9 @@ One entry per combo and layout pair.
 | `steps` | no | `cd<n>` or `qs<n>` → step numbers of the combo used at that slot; the step's skill must be the slot's skill (or a part `of` it) |
 | `note` | no, **added** | free text |
 
-The layout manager shows each layout with its first link. A layout with no
+The layout manager shows each layout with its first link. A combo's card
+on Browse shows the layout of the combo's first link in `links`
+([decision 0011](decisions/0011-browse-page-and-cards.md), Consequences). A layout with no
 link (the freestyle layout) is allowed: it has no combo, so the page shows
 it without Play.
 

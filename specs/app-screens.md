@@ -1,7 +1,7 @@
 # App screens
 
 Status: accepted
-Last updated: 2026-12-17
+Last updated: 2026-12-18
 
 What each screen holds. The rules come from decisions
 [0010](decisions/0010-local-app-with-shipped-content.md) to
@@ -118,6 +118,12 @@ can still change.
 | A slot with a skill is shown in game when the layout is applied, even if the game had it hidden | Layout tab, Apply layout |
 | A layout with duplicates can still be saved; the Library says why it cannot be applied | Layout tab, Library |
 | The quickslot choice also writes the keys; without it no key is written | Apply layout |
+| Until a screenshot with no game UI is in the repository, a card's miniature draws the icons on a flat background (Raised); the screenshot is swapped in later. Owner, 2026-12-18 | Browse |
+| Until saving exists, Save is shown "not available" and the navbar shows "Library" with no count. Owner, 2026-12-18 | Browse, navigation |
+| A combo or layout card with no DPS or duration shows the number of skills instead ([decision 0027](decisions/0027-combos-and-layouts-without-skill-data.md)) | Browse |
+| A card's class line: "Combo", "Combo with 1 layout", "Combo with N layouts", the same with "Loop"; "Layout for 1 combo", "Layout for N combos", and "Layout" for a layout with no combo | Browse |
+| The Class field lists every class of the game ([classes.md](../docs/research/classes.md)), not only the classes with content | Browse |
+| The Browse filters are kept in the address, so Back and a reload keep them ([decision 0029](decisions/0029-react-router-with-hash-addresses.md)) | Browse |
 
 ## Open questions
 
@@ -135,3 +141,5 @@ can still change.
 - Smallest and largest spacing the steppers allow, and the step.
 - What is picked when no screenshot has exactly the user's resolution.
 - Is a loop that breaks at its restart shown grey from the first skill?
+- Where a combo with no DPS or no duration goes when Browse is ordered by
+  DPS or by duration (first, last, or left out). "Order by" waits for this.

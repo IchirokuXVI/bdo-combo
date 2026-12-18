@@ -1,0 +1,38 @@
+.icon {
+  display: block;
+  box-sizing: border-box;
+  aspect-ratio: 1;
+  border-radius: var(--corner-icon);
+}
+
+.list {
+  width: var(--icon-list);
+}
+
+.strip {
+  width: var(--icon-strip);
+}
+
+.fill {
+  width: 100%;
+}
+
+.code {
+  container-type: inline-size;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: var(--line-1) solid var(--color-border);
+  background: var(--color-panel);
+  color: var(--color-text);
+}
+
+// The code scales with its box, so it fits a 32 px icon and a small one in
+// the miniature alike.
+.codeText {
+  font-family: var(--font-title);
+  font-weight: var(--weight-600);
+  font-size: 40cqi;
+  line-height: 1;
+}
