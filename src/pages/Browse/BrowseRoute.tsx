@@ -7,13 +7,18 @@ import { BrowsePage, type BrowseFilters } from './BrowsePage.tsx'
 const items = browseItems()
 const classes: readonly string[] = CLASSES
 
-/** Reads the filters from the address (`#/?show=layouts&class=Ninja&loops=1`). */
+/**
+ * Reads the filters from the address
+ * (`#/?show=layouts&class=Ninja&loops=1&order=duration&dir=up`).
+ */
 function readFilters(params: URLSearchParams): BrowseFilters {
   const chosen = params.get('class') ?? ''
   return {
     show: params.get('show') === 'layouts' ? 'layouts' : 'combos',
     class: classes.includes(chosen) ? chosen : '',
     loopsOnly: params.get('loops') === '1',
+    order: params.get('order') === 'duration' ? 'duration' : 'dps',
+    direction: params.get('dir') === 'up' ? 'up' : 'down',
   }
 }
 
@@ -23,6 +28,8 @@ function writeFilters(filters: BrowseFilters): URLSearchParams {
   if (filters.show === 'layouts') params.set('show', 'layouts')
   if (filters.class !== '') params.set('class', filters.class)
   if (filters.loopsOnly) params.set('loops', '1')
+  if (filters.order === 'duration') params.set('order', 'duration')
+  if (filters.direction === 'up') params.set('dir', 'up')
   return params
 }
 

@@ -51,11 +51,15 @@
   --height-pressable: 44px;
   --icon-list: 32px;
   --icon-strip: 44px;
+  --icon-control: 16px;
   --width-page: 1320px;
   --width-dialog-small: 520px;
   --width-dialog-wide: 1160px;
   --width-slot-box: 264px;
   --width-card-min: 340px;
+
+  // Layers: an open list sits over the cards
+  --layer-list: 10;
 
   // Toggle switch
   --toggle-width: 44px;

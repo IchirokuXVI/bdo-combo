@@ -184,9 +184,12 @@ combos; their times are the pooled "anything else" values above.
 | Cut Throat | Shadow Stomp, Shadow Slash, Shuriken Malice, Shuriken Flight, Ghost Claw |
 | Red Rain | Fatal Blow |
 
-The table, both pair lists and the search are in
-`../scripts/research/ninja_combo_search.py`; it reproduces every combo
-number in the strings spec.
+The table and both pair lists are in
+`../docs/research/ninja-succession/skills.json` (`frames`, `whole`, `end`,
+`times`, `after`, `pairs`; shape in
+[research-data-files.md](research-data-files.md)). The search is in
+`../scripts/research/ninja_combo_search.py`, which reads that file and
+reproduces every combo number in the strings spec.
 
 ## Movement skills
 

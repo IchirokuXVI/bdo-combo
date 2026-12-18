@@ -5,7 +5,9 @@ import type {
   MiniatureLayout,
   MiniatureSlot,
 } from '../components/LayoutMiniature/LayoutMiniature.tsx'
+import type { CardNumber } from '../components/Card/Card.tsx'
 import type { BrowseItem } from '../pages/Browse/BrowsePage.tsx'
+import { methodData, scoreCombo } from './dpsMethod.ts'
 import { skillIcon } from './icons.ts'
 import { isInView, miniatureView } from './miniatureView.ts'
 import {
@@ -54,6 +56,27 @@ export function skillCount(seq: string): number {
 }
 
 /**
+ * A combo card's numbers (dps-method.md, "What is shown when data is
+ * missing"; mock 1): DPS then duration, duration alone, or the number of
+ * skills when it has neither.
+ */
+export function comboNumbers(figures: {
+  dps?: number
+  duration?: number
+  skills: number
+}): CardNumber[] {
+  const numbers: CardNumber[] = []
+  if (figures.dps !== undefined) {
+    numbers.push({ value: Math.round(figures.dps).toLocaleString('en-US'), label: 'DPS (%/s)' })
+  }
+  if (figures.duration !== undefined) {
+    numbers.push({ value: `${figures.duration.toFixed(2)} s`, label: 'Duration' })
+  }
+  if (numbers.length === 0) numbers.push({ value: String(figures.skills), label: 'Skills' })
+  return numbers
+}
+
+/**
  * Every item Browse lists: combos and loops not set aside (`adopted` is not
  * `false`), then every layout. A combo's card shows the layout of its first
  * link (research-data-files.md, `links`).
@@ -65,8 +88,9 @@ export function browseItems(
   const { layouts, links } = layoutsFile
   const layoutById = new Map(layouts.map((layout) => [layout.id, layout]))
 
-  const combos = sources.flatMap((source) =>
-    source.file.combos
+  const combos = sources.flatMap((source) => {
+    const data = source.skillData && methodData(source.skillData, source.file.skills)
+    return source.file.combos
       .filter(
         (entry) =>
           (entry.kind === 'combo' || entry.kind === 'loop') &&
@@ -76,6 +100,7 @@ export function browseItems(
         const linkId = `${source.folder}/${entry.id}`
         const own = links.filter((link) => link.combo === linkId)
         const shown = own.length > 0 ? layoutById.get(own[0].layout) : undefined
+        const score = data ? scoreCombo(entry, data) : undefined
         return {
           key: `combo:${linkId}`,
           kind: entry.kind === 'loop' ? 'loop' : 'combo',
@@ -85,12 +110,16 @@ export function browseItems(
           links: own.length,
           layoutName: shown?.name,
           miniature: shown ? miniature(shown) : null,
-          // No DPS or duration in the app yet: the number of skills instead
-          // (decision 0027).
-          numbers: [{ value: String(skillCount(entry.seq)), label: 'Skills' }],
+          dps: score?.dps,
+          duration: score?.duration,
+          numbers: comboNumbers({
+            dps: score?.dps,
+            duration: score?.duration,
+            skills: skillCount(entry.seq),
+          }),
         }
-      }),
-  )
+      })
+  })
 
   const layoutItems = layouts.map(
     (layout): BrowseItem => ({

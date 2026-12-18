@@ -1,11 +1,13 @@
-# Research data files: combos.json and layouts.json
+# Research data files: combos.json, skills.json and layouts.json
 
 Status: accepted
 Last updated: 2026-12-18
 
-The shape of the two data files that hold every string, combo, loop,
-layout and combo–layout link, as
-[decision 0008](decisions/0008-one-file-for-combos-and-layouts.md) asks.
+The shape of the data files that hold every string, combo, loop, layout
+and combo–layout link, as
+[decision 0008](decisions/0008-one-file-for-combos-and-layouts.md) asks,
+and the skill data the DPS method reads
+([decision 0031](decisions/0031-dps-in-typescript-and-one-skill-data-file.md)).
 The decision gives the rules and worked examples; this spec is the full,
 current field list, including the fields added when the files were first
 written (marked **added**). Links are many-to-many:
@@ -14,6 +16,7 @@ written (marked **added**). Links are many-to-many:
 | File | Holds |
 |---|---|
 | [`../docs/research/ninja-succession/combos.json`](../docs/research/ninja-succession/combos.json) | Succession Ninja skill codes, strings, openers, combos, loops, community combos |
+| [`../docs/research/ninja-succession/skills.json`](../docs/research/ninja-succession/skills.json) | Succession Ninja skill data: hits, crit bonus, cooldowns, inputs, frames, link pairs, effects |
 | [`../docs/research/ui-layout/layouts.json`](../docs/research/ui-layout/layouts.json) | Built-in UI layouts of every class, and the links between layouts and combos |
 
 Python reads them through
@@ -23,7 +26,10 @@ every problem and exits 1 if there is one. The page builds
 (`build_layout_manager.py`, `build_combo_builder.py`) refuse to run while
 it finds a problem.
 
-## Both files
+The app reads them where they are, through `src/data/researchData.ts`
+and `src/data/skillData.ts`.
+
+## Every file
 
 | field | required | values |
 |---|---|---|
@@ -49,7 +55,9 @@ of that class and spec must be here.
 | `of` | no, **added** | code of the skill this is a part of (`BH1`, Beheading's first hit, is `of` `BH`): it uses that skill's slot and cooldown |
 
 Damage, frames, cooldowns, link pairs and usual inputs are skill data and
-stay in the scripts and pages for now (decision 0008, Consequences).
+are in `skills.json` (below). The research combo builder page keeps its own
+copy of the times until the app's combo builder replaces it (decision 0031,
+Consequences).
 
 ### `combos`
 
@@ -68,6 +76,39 @@ A list, in this order: strings, combos, loops, community combos.
 | `published` | no | figures a source published, each with its source id |
 | `adopted` | no, **added** | `false` for a result that was found and recorded but not taken up; default `true`. Pages do not offer it as a ready combo |
 | `note` | no | free text, no results |
+
+## skills.json
+
+One per class and spec, beside its `combos.json`; a class without one has
+combos with no figures ([decision 0027](decisions/0027-combos-and-layouts-without-skill-data.md)).
+Inputs only: skill damage, counted frames and every combo result are worked
+out from it with [dps-method.md](dps-method.md). All frames are best frames
+at 60 per second, at the attack speed of `dps-method.md`; the margin is not
+in the file. Field list of decision 0031:
+
+| field | required | values |
+|---|---|---|
+| `skills` | yes | skill code (a code of `combos.json`) → its entry, below. A skill with no entry has no damage and no time |
+| `times` | yes | `{skill, next, frames}`: best frames of `skill` before the follower `next` |
+| `pairs` | yes | links seen in footage: `strong` and `weak`, each a list of `"FIRST SECOND"` (`"FC BM"`); `any_after`, the skills any skill may follow (Smokescreen) |
+| `effects` | yes | `{code, name, by, seconds, bonus, bonus_source}`: an effect with a damage bonus, its code (`AS`), the skills that apply it, how long it is up, the bonus (0.07 is +7%) and where the bonus comes from |
+
+An entry of `skills`:
+
+| field | required | values |
+|---|---|---|
+| `hits` | yes | `[percent, count]` for each hit the method counts, PvE; their sum is `base_pct_total` of the skill's row in `skills.md` Table 2 (Fox Claw: attack 2 only; Shadow Slash: 1 hit; Ghost Claw: all three attacks) |
+| `crit_bonus` | yes | the skill's own Critical Hit Rate bonus, 0 to 1. Crescent Slash's bonus is on its extra attacks only; the file counts it on every hit, as the sheet's row T33 does, so its damage matches Table 2 |
+| `cooldown` | yes, except for a part of a skill | seconds, or `null` when unverified (Ankle Cutter, Crescent Slash). A part (`of` in `combos.json`, such as `BH1`) has none and uses its skill's |
+| `input` | yes | the usual input, as specs print it |
+| `frames` | yes | best frames before "anything else", or `null` when the skill has no such time |
+| `whole` | no | best frames of the skill played in full, when measured |
+| `end` | no | best frames as the last skill of a combo, when it differs and no `whole` is measured. Moon Dive's and Decapitation's are kept for reference: their `whole` always wins |
+| `after` | no | the skills it may directly follow; left out when any. `[]`: it only starts a combo (`BH1`) |
+
+`research_data.py` checks that every code is a code of `combos.json`, that
+every skill named in `times`, `pairs`, `after` and `effects` has an entry,
+and that numbers are numbers.
 
 ## layouts.json
 

@@ -4,6 +4,7 @@
 // required here.
 import ninjaSuccessionFile from '../../docs/research/ninja-succession/combos.json'
 import layoutsFile from '../../docs/research/ui-layout/layouts.json'
+import { NINJA_SUCCESSION_SKILLS, type SkillDataFile } from './skillData.ts'
 
 export type ComboKind = 'string' | 'combo' | 'loop'
 
@@ -13,11 +14,21 @@ export type ComboEntry = {
   name: string
   /** Skill codes separated by spaces; `~X` is a wait before X. */
   seq: string
+  /** Source ids, `computed: <script>`, `user, <date>` or `agent, <date>`. */
+  source: string
   /** `false` for a result recorded but not taken up. Default `true`. */
   adopted?: boolean
 }
 
+export type SkillCode = {
+  name: string
+  short?: string
+  /** The skill this is a part of: it uses that skill's slot and cooldown. */
+  of?: string
+}
+
 export type CombosFile = {
+  skills: Readonly<Record<string, SkillCode>>
   combos: readonly ComboEntry[]
 }
 
@@ -60,6 +71,8 @@ export type ComboSource = {
   class: string
   spec: string
   file: CombosFile
+  /** Its skills.json; a class without one has no DPS (decision 0031). */
+  skillData?: SkillDataFile
 }
 
 export const COMBO_SOURCES: readonly ComboSource[] = [
@@ -69,6 +82,7 @@ export const COMBO_SOURCES: readonly ComboSource[] = [
     class: 'Ninja',
     spec: 'Succession',
     file: ninjaSuccessionFile as CombosFile,
+    skillData: NINJA_SUCCESSION_SKILLS,
   },
 ]
 

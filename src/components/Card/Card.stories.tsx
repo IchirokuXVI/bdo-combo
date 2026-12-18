@@ -1,5 +1,5 @@
 import preview from '../../../.storybook/preview'
-import { browseItems } from '../../data/browse.ts'
+import { browseItems, comboNumbers } from '../../data/browse.ts'
 import { Button } from '../Button/Button.tsx'
 import { LayoutMiniature } from '../LayoutMiniature/LayoutMiniature.tsx'
 import { Card } from './Card.tsx'
@@ -67,25 +67,28 @@ export const Layout = meta.story({
   },
 })
 
-/**
- * Made-up story data: the app works out no DPS or duration yet. The numbers
- * are mock 1's for C1, to show the card the DPS plan will fill.
- */
+/** C1's real figures, worked out by the app: 104,670 `%/s` over 9.62 s. */
 export const ComboWithDpsAndDuration = meta.story({
   name: 'Combo with DPS and duration',
+  args: { ...ComboWithLayout.input.args, numbers: c1.numbers },
+})
+
+/**
+ * Times for every step, damage missing (dps-method.md): the duration alone.
+ * Story data: no combo in the data is in this state; the duration is C1's.
+ */
+export const ComboWithDurationOnly = meta.story({
+  name: 'Combo with duration only',
   args: {
     ...ComboWithLayout.input.args,
-    numbers: [
-      { value: '104,670', label: 'DPS (%/s)' },
-      { value: '9.62 s', label: 'Duration' },
-    ],
+    numbers: comboNumbers({ duration: c1.duration, skills: 21 }),
   },
 })
 
-/** No DPS and no timings (decision 0027): the number of skills instead. */
+/** No DPS and no duration (decision 0027): the number of skills instead. */
 export const ComboWithNeither = meta.story({
   name: 'Combo with neither',
-  args: { ...ComboWithLayout.input.args },
+  args: { ...ComboWithLayout.input.args, numbers: b1.numbers },
 })
 
 /** The longest name in the data. */
