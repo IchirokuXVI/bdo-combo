@@ -3,7 +3,7 @@ import { Card, type CardNumber } from '../../components/Card/Card.tsx'
 import { Emblem } from '../../components/Emblem/Emblem.tsx'
 import {
   LayoutMiniature,
-  type MiniatureSlot,
+  type MiniatureLayout,
 } from '../../components/LayoutMiniature/LayoutMiniature.tsx'
 import { ListSwitch } from '../../components/ListSwitch/ListSwitch.tsx'
 import { PageHeader } from '../../components/PageHeader/PageHeader.tsx'
@@ -22,8 +22,8 @@ export type BrowseItem = {
   links: number
   /** The name of the layout the miniature shows. */
   layoutName?: string
-  /** The miniature's slots, or `null` for a combo with no layout. */
-  slots: readonly MiniatureSlot[] | null
+  /** What the miniature shows, or `null` for a combo with no layout. */
+  miniature: MiniatureLayout | null
   numbers: readonly CardNumber[]
 }
 
@@ -133,7 +133,7 @@ export function BrowsePage({ items, classes, filters, onFiltersChange }: BrowseP
                   name={item.name}
                   details={classLine(item)}
                   picture={
-                    <LayoutMiniature slots={item.slots} label={item.layoutName ?? ''} />
+                    <LayoutMiniature layout={item.miniature} label={item.layoutName ?? ''} />
                   }
                   numbers={item.numbers}
                   actions={

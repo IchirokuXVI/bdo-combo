@@ -1,9 +1,13 @@
 // What Browse lists and what each card needs, worked out once here so no
 // component reads the data files (ui-workflow: pages take their data from
 // outside).
-import type { MiniatureSlot } from '../components/LayoutMiniature/LayoutMiniature.tsx'
+import type {
+  MiniatureLayout,
+  MiniatureSlot,
+} from '../components/LayoutMiniature/LayoutMiniature.tsx'
 import type { BrowseItem } from '../pages/Browse/BrowsePage.tsx'
 import { skillIcon } from './icons.ts'
+import { isInView, miniatureView } from './miniatureView.ts'
 import {
   COMBO_SOURCES,
   LAYOUTS,
@@ -12,8 +16,8 @@ import {
   type LayoutsFile,
 } from './researchData.ts'
 
-/** The slots of a layout, as the miniature draws them. */
-export function miniatureSlots(layout: Layout): MiniatureSlot[] {
+/** Every slot of a layout, as the miniature draws them. */
+function allSlots(layout: Layout): MiniatureSlot[] {
   return [
     ...layout.cd.map((slot) => ({
       // Cooldown slots are C1 to C20: SlotNo 0 is C1.
@@ -32,6 +36,16 @@ export function miniatureSlots(layout: Layout): MiniatureSlot[] {
       dy: slot.dy,
     })),
   ]
+}
+
+/**
+ * What a card's miniature shows of a layout: its view (app-screens.md, "The
+ * layout miniature on a card") and the slots whole inside it.
+ */
+export function miniature(layout: Layout): MiniatureLayout {
+  const slots = allSlots(layout)
+  const view = miniatureView(slots)
+  return { view, slots: slots.filter((slot) => isInView(slot, view)) }
 }
 
 /** Steps of a sequence. A wait (`~X`) belongs to its skill, X: not a step. */
@@ -70,7 +84,7 @@ export function browseItems(
           spec: source.spec,
           links: own.length,
           layoutName: shown?.name,
-          slots: shown ? miniatureSlots(shown) : null,
+          miniature: shown ? miniature(shown) : null,
           // No DPS or duration in the app yet: the number of skills instead
           // (decision 0027).
           numbers: [{ value: String(skillCount(entry.seq)), label: 'Skills' }],
@@ -87,7 +101,7 @@ export function browseItems(
       spec: layout.spec,
       links: links.filter((link) => link.layout === layout.id).length,
       layoutName: layout.name,
-      slots: miniatureSlots(layout),
+      miniature: miniature(layout),
       numbers: [
         { value: String(layout.cd.length), label: 'Cooldown slots' },
         { value: String(layout.qs.length), label: 'Quick slots' },

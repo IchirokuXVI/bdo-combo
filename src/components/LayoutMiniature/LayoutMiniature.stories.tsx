@@ -1,6 +1,6 @@
 import preview from '../../../.storybook/preview'
-import { miniatureSlots } from '../../data/browse.ts'
-import { LAYOUTS } from '../../data/researchData.ts'
+import { miniature } from '../../data/browse.ts'
+import { LAYOUTS, type Layout } from '../../data/researchData.ts'
 import { LayoutMiniature } from './LayoutMiniature.tsx'
 
 const c1 = LAYOUTS.layouts.find((layout) => layout.id === 'ninja-succession:c1')!
@@ -16,18 +16,35 @@ const meta = preview.meta({
 
 export const C1Layout = meta.story({
   name: 'C1 layout',
-  args: { slots: miniatureSlots(c1), label: c1.name },
+  args: { layout: miniature(c1), label: c1.name },
 })
 
-/** Some slots of this layout sit outside the middle half of the screen. */
 export const FreestyleLayout = meta.story({
   name: 'Freestyle layout',
-  args: { slots: miniatureSlots(freestyle), label: freestyle.name },
+  args: { layout: miniature(freestyle), label: freestyle.name },
+})
+
+/**
+ * Made-up positions: the C1 layout with two quickslots moved to the screen's
+ * corners. They are left out, and the view stays on the other icons.
+ */
+const farOut: Layout = {
+  ...c1,
+  qs: [
+    ...c1.qs,
+    { slot: 19, skill: 'TK', dx: -900, dy: -500 },
+    { slot: 20, skill: 'DD', dx: 850, dy: 450 },
+  ],
+}
+
+export const TwoIconsFarOut = meta.story({
+  name: 'Two icons far out',
+  args: { layout: miniature(farOut), label: 'C1 layout with two icons in the corners' },
 })
 
 export const NoLayout = meta.story({
   name: 'No layout',
-  args: { slots: null, label: '' },
+  args: { layout: null, label: '' },
 })
 
 /** Ankle Cutter (`AC`) has no icon in the app: its code is drawn. */
@@ -35,9 +52,10 @@ export const SlotWithNoIcon = meta.story({
   name: 'Slot with no icon',
   args: {
     label: 'Two slots',
-    slots: [
-      ...miniatureSlots(c1).slice(0, 1),
-      { name: 'C20', skill: 'AC', dx: -400, dy: -175 },
-    ],
+    layout: miniature({
+      ...c1,
+      cd: [c1.cd[0], { slot: 19, skill: 'AC', dx: -400, dy: -175 }],
+      qs: [],
+    }),
   },
 })

@@ -53,6 +53,28 @@ Example, `s` = 20%: lines are 15 px apart; an icon at `dx` = -450 is drawn at
 -540 + 5 = -535, in the four cells from -540 to -480, with 5 px free on each
 side. Every fourth line is drawn stronger.
 
+## The layout miniature on a card
+
+Decided by the owner on 2026-12-18. Each card zooms to its own layout, so a
+few icons far from the rest do not shrink the others. Computed by
+`src/data/miniatureView.ts`. Sizes are px at UI scale 1.00; an icon is 50.
+
+1. Start from the smallest 16:9 box that holds every icon whole.
+2. Leave out the fewest icons that give a box with at most half the area.
+   Repeat from the new box while that is possible. At most 15% of the
+   icons are left out in all (rounded down).
+3. Add half an icon (25) on each side, then make the box at least 960 x 540
+   (the middle half of a 1920 x 1080 screen), keeping its centre. It is
+   centred on the icons it holds, not on the screen.
+4. Only icons whole inside the view are drawn. The card says nothing about
+   the ones left out; the combo or layout page shows "+N outside".
+
+| Layout | Icons | Step 1 box | Left out | View: corner from the screen centre, size |
+|---|---|---|---|---|
+| C1 (`layouts.json`) | 31, x -500 to 375, y -225 to 125 | 875 x 492 | 0 | -542.5, -320; 960 x 540 (875 + 50 is under 960) |
+| Freestyle (`layouts.json`) | 33, x -550 to 375, y -325 to 200 | 933.3 x 525 (height decides) | 0 | -579.2, -339.1; 983.3 x 553.1 |
+| 40 icons in a 10 x 4 block at x -250 to 250, y -100 to 100, one more at x -900 and one at x 850 | 42 | 1800 wide | 2: the first step leaves out one (1150 wide, 0.41 of the area), the second the other (500 wide, 0.19) | -480, -270; 960 x 540 |
+
 ## Telling slots apart while editing
 
 The owner asked for this on 2026-12-17: the picture and the list of slots are
@@ -128,8 +150,10 @@ can still change.
 
 ## Open questions
 
-- The layout view shows the middle half of the screen. At 1920 x 1080 that is
-  960 x 540 px, so an icon with `dx` beyond ±480 falls outside it.
+- The combo page's layout view shows the middle half of the screen. At
+  1920 x 1080 that is 960 x 540 px, so an icon with `dx` beyond ±480 falls
+  outside it. Cards zoom to their layout instead (see "The layout miniature
+  on a card"); should the combo page do the same?
 - Can the app write quickslot keys to the game? Not tried yet.
 - What reads and writes the game's files and notices when the game is
   running. The app is a plain React and Vite app with no backend for now

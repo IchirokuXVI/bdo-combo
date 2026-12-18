@@ -30,7 +30,7 @@ export const ComboWithLayout = meta.story({
   args: {
     name: c1.name,
     details: 'Ninja, Succession. Combo with 1 layout',
-    picture: <LayoutMiniature slots={c1.slots} label={c1.layoutName ?? ''} />,
+    picture: <LayoutMiniature layout={c1.miniature} label={c1.layoutName ?? ''} />,
     numbers: c1.numbers,
     actions: save(c1.name),
   },
@@ -41,7 +41,7 @@ export const ComboWithNoLayout = meta.story({
   args: {
     name: b1.name,
     details: 'Ninja, Succession. Combo',
-    picture: <LayoutMiniature slots={null} label="" />,
+    picture: <LayoutMiniature layout={null} label="" />,
     numbers: b1.numbers,
     actions: save(b1.name),
   },
@@ -51,7 +51,7 @@ export const Loop = meta.story({
   args: {
     name: b3.name,
     details: 'Ninja, Succession. Loop',
-    picture: <LayoutMiniature slots={null} label="" />,
+    picture: <LayoutMiniature layout={null} label="" />,
     numbers: b3.numbers,
     actions: save(b3.name),
   },
@@ -61,7 +61,7 @@ export const Layout = meta.story({
   args: {
     name: c1Layout.name,
     details: 'Ninja, Succession. Layout for 1 combo',
-    picture: <LayoutMiniature slots={c1Layout.slots} label={c1Layout.name} />,
+    picture: <LayoutMiniature layout={c1Layout.miniature} label={c1Layout.name} />,
     numbers: c1Layout.numbers,
     actions: save(c1Layout.name),
   },
@@ -94,7 +94,7 @@ export const LongestName = meta.story({
   args: {
     name: freestyle.name,
     details: 'Ninja, Succession. Layout',
-    picture: <LayoutMiniature slots={freestyle.slots} label={freestyle.name} />,
+    picture: <LayoutMiniature layout={freestyle.miniature} label={freestyle.name} />,
     numbers: freestyle.numbers,
     actions: save(freestyle.name),
   },

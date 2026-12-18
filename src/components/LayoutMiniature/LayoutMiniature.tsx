@@ -13,38 +13,44 @@ export type MiniatureSlot = {
   dy: number
 }
 
-// The miniature shows the middle half of a 1920 x 1080 screen, as the layout
-// view does (app-screens.md, "Details that come from the approved mocks"), so
-// its view is 960 x 540 px around the screen centre. An icon is 50 px at UI
-// scale 1.00 (app-screens.md, "Spacing and the grid"). A slot outside the
-// view is cut off (app-screens.md, open questions).
-const VIEW_WIDTH = 960
-const VIEW_HEIGHT = 540
+/** The part of the screen shown: top-left corner from the screen centre, and size, in px. 16:9. */
+export type MiniatureView = { x: number; y: number; width: number; height: number }
+
+// An icon is 50 px at UI scale 1.00 (app-screens.md, "Spacing and the grid").
 const ICON = 50
 
-function place(slot: MiniatureSlot): CSSProperties {
+function place(slot: MiniatureSlot, view: MiniatureView): CSSProperties {
   return {
-    left: `${((slot.dx + VIEW_WIDTH / 2) / VIEW_WIDTH) * 100}%`,
-    top: `${((slot.dy + VIEW_HEIGHT / 2) / VIEW_HEIGHT) * 100}%`,
-    width: `${(ICON / VIEW_WIDTH) * 100}%`,
+    left: `${((slot.dx - view.x) / view.width) * 100}%`,
+    top: `${((slot.dy - view.y) / view.height) * 100}%`,
+    width: `${(ICON / view.width) * 100}%`,
   }
 }
 
+export type MiniatureLayout = {
+  slots: readonly MiniatureSlot[]
+  view: MiniatureView
+}
+
 export type LayoutMiniatureProps = {
-  /** The layout's slots, or `null` when the combo has no layout. */
-  slots: readonly MiniatureSlot[] | null
+  /**
+   * The slots to draw and the part of the screen to show, or `null` when the
+   * combo has no layout. Which part is the data's choice (app-screens.md).
+   */
+  layout: MiniatureLayout | null
   /** What the picture shows, for screen readers, such as the layout's name. */
   label: string
 }
 
 /**
- * A small picture of a layout: its icons where they sit on a 16:9 screen,
- * on a flat background until a screenshot with no game UI exists. Says "No
+ * A small picture of a layout: its icons where they sit in a 16:9 part of
+ * the screen, on a flat background until a screenshot with no game UI
+ * exists. Draws the slots and the view it is given. Says "No
  * layout assigned" when there is no layout. Used on cards; the combo page
  * shows the full layout.
  */
-export function LayoutMiniature({ slots, label }: LayoutMiniatureProps) {
-  if (!slots) {
+export function LayoutMiniature({ layout, label }: LayoutMiniatureProps) {
+  if (!layout) {
     return (
       <div className={styles.miniature}>
         <span className={styles.none}>No layout assigned</span>
@@ -53,8 +59,8 @@ export function LayoutMiniature({ slots, label }: LayoutMiniatureProps) {
   }
   return (
     <div className={styles.miniature} role="img" aria-label={label}>
-      {slots.map((slot) => (
-        <span key={slot.name} className={styles.slot} style={place(slot)}>
+      {layout.slots.map((slot) => (
+        <span key={slot.name} className={styles.slot} style={place(slot, layout.view)}>
           <SkillIcon code={slot.skill} src={slot.icon} size="fill" />
         </span>
       ))}
