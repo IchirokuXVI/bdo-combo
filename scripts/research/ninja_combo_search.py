@@ -2,8 +2,13 @@
 
 Times combos and searches for the best single pass after a chosen opener,
 using the skill times and link rules of specs/ninja-succession-timings.md
-under decision 0003. Damage per use: docs/research/ninja-succession/skills.md
-Table 2. All frame counts are best frames at 60 fps; counted time = best x M.
+under decision 0003. All frame counts are best frames at 60 fps; counted
+time = best x M.
+
+Skill data (hits, crit bonus, cooldowns, inputs, frames, link pairs, effects
+and their bonus) is read from docs/research/ninja-succession/skills.json
+(decision 0031, specs/research-data-files.md); damage per use is worked out
+from it with the formula of specs/dps-method.md and equals skills.md Table 2.
 
 Combos, strings and openers are read from
 docs/research/ninja-succession/combos.json (scripts/research/research_data.py);
@@ -27,8 +32,8 @@ up, every skill that starts gets more damage: attack speed +15% (Shadow Slash,
 Ghost Claw), DP debuff (Beheading, Decapitation, Red Rain), melee AP +20
 (Fatal Blow, Moon Dive), each by its value in BONUS below, added together.
 The values are the user's estimates, to be replaced by in-game measurements;
-BONUS is the only place they are written (build_combo_builder.py copies them
-into the combo builder). --nobonus leaves the bonus out (every value 0). An effect
+they are written once, in the effects of skills.json, and read into BONUS
+(build_combo_builder.py copies them into the combo builder). --nobonus leaves the bonus out (every value 0). An effect
 lasts 10 s from the start of the skill that applies it and helps the skills
 after that one. Times do not change. --have AS,AP,DP sets effects already up
 at the start of the combo (CODE=s: s seconds left, default 10).
@@ -47,18 +52,25 @@ specs/ninja-succession-timings.md, "Whole-skill times").
 import argparse
 import research_data as D
 M=1.04
-DMG={'BH1':38034.36,'M':25658.10,'EM':25658.10,'HA':43803.24,'BM':77930.19,'BS':73899.80,'CT':35384.70,'FB':20481.76,
-'SF':75990.46,'MD':52171.47,'DC':75185.50,'FC':43769.70,'GC':70221.58,'BH':76068.72,'RR':83380.44,'SM':11890.143,
-'ST':19723.1476,'SS':7475.0218,'DF':87505.86}
-CD={'BH1':10,'BH':10,'M':4,'EM':7,'HA':10,'BM':10,'BS':10,'CT':7,'FB':6,'SF':7,'MD':12,'DC':12,'FC':6,'GC':12,'RR':8,'SM':10,'ST':6,'SS':3,'DF':7}
-CDKEY={'BH1':'BH'}
+# Skill data: docs/research/ninja-succession/skills.json (decision 0031), read
+# here into the tables the scripts use. The names stay, so ninja_loop_search.py,
+# ninja_easy_search.py and build_combo_builder.py import them as before.
+# Constants of specs/dps-method.md.
+CRIT_DAMAGE=2.795;CRIT_RATE=0.63
+_F=D.skill_data();_S=_F['skills']
+_OF={c:k['of'] for c,k in D.skills().items() if 'of' in k}  # a part of a skill shares its cooldown
+_USE=[c for c,k in _S.items() if k.get('cooldown') is not None or c in _OF]  # skills the search knows
+def damage(k):
+    """Skill damage of one use (dps-method.md), to 4 decimals as skills.md Table 2 gives it."""
+    base=sum(p*n for p,n in k['hits']);p=min(1,k['crit_bonus']+CRIT_RATE)
+    return round(base*(1+(CRIT_DAMAGE-1)*p),4)
+DMG={c:damage(_S[c]) for c in _USE}
+CD={c:_S[_OF.get(c,c)]['cooldown'] for c in _USE}
+CDKEY={c:_OF[c] for c in _USE if c in _OF}
 # generic exit time and overrides by follower; None follower = end of combo
-GEN={'BH1':None,'M':18,'EM':30,'HA':None,'BM':37,'BS':33,'CT':17,'FB':11,'SF':42,'MD':None,'DC':None,'FC':29,'GC':48,'BH':52,'RR':71,'SM':15,'ST':21,'SS':11,'DF':129}
-OVR={('BH1','M'):14,('BH1','EM'):14,('M','EM'):3,('M','ST'):13,('EM','ST'):23,('EM','SS'):24,('HA','EM'):11,('HA','M'):17,
-('BM','SF'):35,('BS','SF'):34,('CT','SM'):16,('CT','DC'):20,('FB','FC'):22,('DC','MD'):57,('MD','SM'):38,('MD','CT'):38,
-('FC','BM'):30,('FC','BH'):30,('SS','HA'):8,
-('RR','DF'):69,('DF','FC'):122}
-END={'EM':24,'MD':59,'DC':95}  # end-of-combo times where GEN is None or differs (MD/DC: reference only)
+GEN={c:_S[c]['frames'] for c in _USE}
+OVR={(x['skill'],x['next']):x['frames'] for x in _F['times']}
+END={c:_S[c]['end'] for c in _USE if 'end' in _S[c]}  # end-of-combo times where GEN is None or differs (MD/DC: reference only)
 # Whole-skill times: the skill played to its end, nothing cutting it short, at
 # level 5 + Shadow Slash (+35% listed attack speed, the baseline of dps-method.md).
 # Second-fastest try (decision 0003); docs/research/ninja-succession/
@@ -67,31 +79,24 @@ END={'EM':24,'MD':59,'DC':95}  # end-of-combo times where GEN is None or differs
 # interpolated between no buff (60.4) and +45% (55.4). Used where the skill plays
 # in full: at a wait (decision 0003, point 6) and at the end of a combo. A skill
 # not listed plays in full in its GEN time, as before.
-WHOLE={'RR':79.6,'DF':140.8,'FC':53.6,'BH':78.8,'BS':35.2,'BM':57.4,'DC':69.7,'MD':56.9}
+WHOLE={c:_S[c]['whole'] for c in _USE if 'whole' in _S[c]}
 def full(a):
     """Frames of a skill played in full (None: no usable time)."""
     return WHOLE.get(a,GEN[a])
 # entry rules: allowed predecessors (None = any)
-ENTRY={'HA':{'SS'},'BH':{'FC','SM'},'BM':{'FC','BH','SS','SM'},'ST':{'M','EM','SF','CT','SM','FB'},
-'FC':{'BS','BM','BH','RR','SS','ST','SM','SF','FB','DF'},'BH1':set()}
+ENTRY={c:set(_S[c]['after']) for c in _USE if 'after' in _S[c]}
 
 # Pairs (first-second) timed at 60 fps in S06, S12, S13 or S14.
-STRONG="""BH1-M M-FB FB-SS SS-HA HA-EM EM-BS BS-FC FC-BM BM-GC GC-SF SF-M M-ST ST-CT CT-DC DC-MD MD-SM SM-FB FB-RR RR-M M-EM
-FB-EM RR-FC FC-FB FB-M SS-FB RR-EM FC-BH BH-BM EM-ST BM-BS BS-SF SF-RR SS-M M-RR RR-SF CT-SM SF-FC
-EM-SS ST-RR CT-BS BM-SF BH-GC BH-M GC-M
-RR-DF DF-FC DF-CT"""
+STRONG=' '.join(p.replace(' ','-') for p in _F['pairs']['strong'])
 # Pairs seen in footage but not timed cleanly (S15 freestyle take, S06 fight at 30 samples/s, S16).
-WEAK="""BM-FC FB-CT CT-ST ST-BS BS-SS SS-SM SM-M M-SF FB-FC FC-M M-BS SM-SS SS-RR RR-FB
-BM-BH BH-BS CT-SS SS-ST ST-SF HA-M CT-M CT-SF CT-GC SS-BM GC-RR BS-CT"""
+WEAK=' '.join(p.replace(' ','-') for p in _F['pairs']['weak'])
 # Usual input of each skill, as the strings spec prints it (skills.md Table 1, BDO Codex
-# tooltips, 2026-12-14). Skill data, like DMG and CD above.
-INPUT={'BH1':'Shift + E','BH':'Shift + E','M':'Q','EM':'A/D + Q','HA':'LMB + RMB','BM':'Shift + C','BS':'quick slot',
-'CT':'F','FB':'W + LMB + RMB','SF':'S + Q, then LMB or RMB','MD':'Shift + X','DC':'Shift + Z','FC':'Shift + RMB',
-'GC':'quick slot','RR':'S + RMB','SM':'Space','ST':'S + E','SS':'A/D + LMB','DF':'S + C'}
+# tooltips, 2026-12-14).
+INPUT={c:k['input'] for c,k in _S.items()}
 def pairset(s): return {tuple(p.split('-')) for p in s.split()}
-# Smokescreen may continue into any skill (user, 2026-12-15).
-PAIRS=pairset(STRONG)|{('SM',x) for x in DMG}
-BUFF_S=10  # every effect lasts 10 s
+# Smokescreen may continue into any skill (user, 2026-12-15): pairs.any_after.
+PAIRS=pairset(STRONG)|{(a,x) for a in _F['pairs']['any_after'] for x in DMG}
+BUFF_S,=sorted({e['seconds'] for e in _F['effects']})  # every effect lasts 10 s
 def nobonus():
     """Leave the buff damage bonus out: every value 0. The buffs are still checked."""
     for e in BONUS: BONUS[e]=0
@@ -238,11 +243,11 @@ def search(opener,window_s,beam=40000,min_s=None,accept=None):
     return best
 
 # Buffs a combo must keep up (user, 2026-12-15; skills.md Table 1), as in ninja_loop_search.
-BUFFS={'attack speed +15%':{'SS','GC'},'melee AP +20':{'FB','MD'},'DP debuff':{'BH','BH1','DC','RR'}}
+BUFFS={e['name']:set(e['by']) for e in _F['effects']}
 # Damage bonus while each is up, and the codes --have takes. Values: the user's
-# estimates (2026-12-16), unverified; to be measured in game, then changed here only.
-BONUS={'attack speed +15%':0.07,'melee AP +20':0.04,'DP debuff':0.05}
-BUFF_KEY={'AS':'attack speed +15%','AP':'melee AP +20','DP':'DP debuff'}
+# estimates (2026-12-16), unverified; to be measured in game, then changed in skills.json only.
+BONUS={e['name']:e['bonus'] for e in _F['effects']}
+BUFF_KEY={e['code']:e['name'] for e in _F['effects']}
 START={}  # code -> seconds left at the start of the combo (--have)
 def buffs_ok(seq,first=1.5,cap=9.5):
     """Every buff applied within `first` s of the start and renewed at least every

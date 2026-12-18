@@ -1,3 +1,4 @@
+import { ArrowDownIcon, ArrowUpIcon } from '@phosphor-icons/react'
 import { Button } from '../../components/Button/Button.tsx'
 import { Card, type CardNumber } from '../../components/Card/Card.tsx'
 import { Emblem } from '../../components/Emblem/Emblem.tsx'
@@ -25,9 +26,18 @@ export type BrowseItem = {
   /** What the miniature shows, or `null` for a combo with no layout. */
   miniature: MiniatureLayout | null
   numbers: readonly CardNumber[]
+  /** A combo's DPS (`%/s`) and duration (s), for the order; none when not worked out. */
+  dps?: number
+  duration?: number
 }
 
 export type BrowseShow = 'combos' | 'layouts'
+
+/** What combos are ordered by. */
+export type BrowseOrder = 'dps' | 'duration'
+
+/** `down`: highest or longest first. `up`: turned round. */
+export type BrowseDirection = 'down' | 'up'
 
 export type BrowseFilters = {
   show: BrowseShow
@@ -35,6 +45,9 @@ export type BrowseFilters = {
   class: string
   /** Only for combos: show loops only. */
   loopsOnly: boolean
+  /** Only for combos. Starts on DPS, highest first. */
+  order: BrowseOrder
+  direction: BrowseDirection
 }
 
 export type BrowsePageProps = {
@@ -49,6 +62,23 @@ const showOptions = [
   { id: 'combos', label: 'Combos' },
   { id: 'layouts', label: 'Layouts' },
 ] as const
+
+const orderNames: Record<BrowseOrder, string> = { dps: 'DPS', duration: 'Duration' }
+
+/** Read after an option's name, since the arrow is only drawn (owner, 2026-12-18). */
+const directionHints: Record<BrowseOrder, Record<BrowseDirection, string>> = {
+  dps: { down: 'highest first', up: 'lowest first' },
+  duration: { down: 'longest first', up: 'shortest first' },
+}
+
+/**
+ * Combos in the chosen order. A combo with no figure counts as 0 (owner,
+ * 2026-12-18); equal figures keep the order of the file.
+ */
+function ordered(items: readonly BrowseItem[], order: BrowseOrder, direction: BrowseDirection) {
+  const sign = direction === 'down' ? -1 : 1
+  return [...items].sort((a, b) => sign * ((a[order] ?? 0) - (b[order] ?? 0)))
+}
 
 function plural(count: number, word: string) {
   return `${count} ${word}${count === 1 ? '' : 's'}`
@@ -80,12 +110,22 @@ function listWords(names: readonly string[]) {
  */
 export function BrowsePage({ items, classes, filters, onFiltersChange }: BrowsePageProps) {
   const combos = filters.show === 'combos'
-  const shown = items.filter(
+  const filtered = items.filter(
     (item) =>
       (combos ? item.kind !== 'layout' : item.kind === 'layout') &&
       (filters.class === '' || item.class === filters.class) &&
       (!combos || !filters.loopsOnly || item.kind === 'loop'),
   )
+  const shown = combos ? ordered(filtered, filters.order, filters.direction) : filtered
+  // Every option starts with the arrow of the order now; choosing the
+  // chosen one again turns it round.
+  const Arrow = filters.direction === 'down' ? ArrowDownIcon : ArrowUpIcon
+  const orderOptions = (Object.keys(orderNames) as BrowseOrder[]).map((order) => ({
+    value: order,
+    label: orderNames[order],
+    icon: <Arrow weight="bold" />,
+    hint: directionHints[order][filters.direction],
+  }))
 
   const withContent = classes.filter((name) =>
     items.some((item) => item.class === name),
@@ -116,6 +156,20 @@ export function BrowsePage({ items, classes, filters, onFiltersChange }: BrowseP
             value={filters.class}
             onChange={(value) => onFiltersChange({ ...filters, class: value })}
           />
+          {combos && (
+            <SelectField
+              label="Order by"
+              options={orderOptions}
+              value={filters.order}
+              onChange={(value) =>
+                onFiltersChange(
+                  value === filters.order
+                    ? { ...filters, direction: filters.direction === 'down' ? 'up' : 'down' }
+                    : { ...filters, order: value as BrowseOrder },
+                )
+              }
+            />
+          )}
           {combos && (
             <Toggle
               label="Loops only"

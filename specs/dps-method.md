@@ -182,9 +182,10 @@ estimates, `unverified`, and will change once measured in game.
 | On or off | It can be left out. Damage is then the plain sum of the skills, and the buffs a combo must keep up are still checked |
 | Not modelled | Heart Aiming's evasion debuff, Blade Spin's down attack buff, Malicious Cut. Openers have no bonus of their own |
 
-The values are written once, in `BONUS` in
-`scripts/research/ninja_combo_search.py`; `ninja_loop_search.py`,
-`ninja_easy_search.py` and the research combo builder take them from there.
+The values are written once, in the `effects` of
+`docs/research/ninja-succession/skills.json`
+([research-data-files.md](research-data-files.md)); the app, the scripts
+and the research combo builder take them from there.
 Off: `--nobonus` in the scripts, "Buff damage bonus" off in the combo
 builder. A combo that has all three effects up for every skill gains
 exactly 16%.
@@ -268,7 +269,7 @@ video (B1's `times`, no margin, research combo builder): 558 frames,
 - How much each buff and debuff really adds to damage. The bonus values
   (Self-buffs and debuffs, above) are the user's estimates. The user will
   measure them in game (2026-12-16) by playing the same combos with and
-  without each effect; the results replace the values in `BONUS`.
+  without each effect; the results replace the values in `skills.json`.
 - Which attack speed the sheet's frame counts correspond to, and how frames
   scale with attack speed. Needed before the app can change attack speed.
   Needs research, online and in game. Measured for Decapitation and Moon

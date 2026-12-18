@@ -54,6 +54,7 @@ Weights: 400, 500, 600.
 | Height of anything that can be pressed | at least 44; icons inside the layout picture can be smaller |
 | Skill icon in a list | 32 |
 | Skill icon in the combo strip | 44 |
+| Icon in a control (field arrow, tick, order arrow) | 16, bold weight of the Phosphor set |
 | Page width | 1320 at most |
 | Small dialog, wide dialog | 520, 1160 |
 | Line width | 1, 2, 3 |
@@ -95,7 +96,7 @@ page and the current tab gets an amber diamond.
 | Not available | dashed outline, quiet text | |
 | Minor button | underlined text | |
 | Toggle switch | round track and knob, label right of it. Off: quiet outline and knob on the page colour. On: amber track, page-coloured knob on the right | on and off; a switch to assistive tech |
-| Field | label on top (14, weight 500), then an outlined box on the page colour, 44 px high | a list of options to pick one from, such as Class |
+| Field | label on top (14, weight 500), then an outlined box on the page colour, 44 px high, with a caret 16 px in from its right edge. It opens a raised list under it, one row per option, 44 px high; the chosen row is weight 500 with a tick at its end, the row under the pointer or keys has the line colour. An option may start with an icon. Choosing the chosen option again is reported too | a list of options to pick one from, such as Class; every list of options in the app uses it, never the browser's own |
 | Switch between two lists | two buttons in one outline; the chosen one is a pressed button | Combos or Layouts on Browse |
 | Card | panel; the layout miniature (16:9), then the name, the class line, the numbers and the card's buttons | one combo or layout in a list |
 | Menu | raised box under its button, one row per option, 44 px high or more | options of one button |

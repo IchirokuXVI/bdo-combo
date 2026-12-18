@@ -19,6 +19,7 @@ Every file states the date, region and patch it was checked against.
 | [ninja-succession/skills.md](ninja-succession/skills.md) | Skill data: inputs, damage, cooldown, animation time; second sheet compared | 2026-12-18 |
 | [ninja-succession/quickslot-skills.md](ninja-succession/quickslot-skills.md) | Which Succession skills can go in a quickslot, from the BDO Codex tooltips | 2026-12-15 |
 | [ninja-succession/combos.json](ninja-succession/combos.json) | Data: Succession Ninja skill codes, strings, openers, combos, loops and community combos (orders only, no results). Shape: `specs/research-data-files.md` | 2026-12-18 |
+| [ninja-succession/skills.json](ninja-succession/skills.json) | Data: Succession Ninja skill data (hits, crit bonus, cooldowns, inputs, frames, link pairs, effects and their bonus), read by the scripts and the app. Shape: `specs/research-data-files.md` | 2026-12-18 |
 | [ninja-succession/combos.md](ninja-succession/combos.md) | Combos with total DPS and per-skill breakdown | 2026-12-14 |
 | [ninja-succession/frame-measurements.md](ninja-succession/frame-measurements.md) | Skill timings measured frame by frame from two combo videos, compared with the DPS sheet | 2026-12-14 |
 | [ninja-succession/practice-c1-2026-12-15.md](ninja-succession/practice-c1-2026-12-15.md) | The owner's practice recording (S20): Decapitation and Moon Dive times, hits lost to early cancels, how the combat analyzer computes DPS and per-hit damage | 2026-12-15 |
