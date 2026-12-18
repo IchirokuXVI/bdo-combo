@@ -1,0 +1,39 @@
+import { expect, fn } from 'storybook/test'
+import { useState } from 'react'
+import preview from '../../../.storybook/preview'
+import { Toggle, type ToggleProps } from './Toggle.tsx'
+
+// Keeps the state, as the page does, so the story shows the result.
+function Controlled(props: ToggleProps) {
+  const [checked, setChecked] = useState(props.checked)
+  return (
+    <Toggle
+      {...props}
+      checked={checked}
+      onChange={(next) => {
+        setChecked(next)
+        props.onChange(next)
+      }}
+    />
+  )
+}
+
+const meta = preview.meta({
+  component: Toggle,
+  render: (args) => <Controlled {...args} />,
+  args: { label: 'Loops only', onChange: fn() },
+})
+
+export const Off = meta.story({
+  args: { checked: false },
+  play: async ({ args, canvas, userEvent }) => {
+    const toggle = canvas.getByRole('switch', { name: 'Loops only' })
+    await userEvent.click(toggle)
+    await expect(args.onChange).toHaveBeenCalledWith(true)
+    await expect(toggle).toBeChecked()
+  },
+})
+
+export const On = meta.story({
+  args: { checked: true },
+})

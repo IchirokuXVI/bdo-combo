@@ -1,0 +1,50 @@
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  min-height: var(--height-pressable);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  font-family: var(--font-text);
+  font-size: var(--text-16);
+  text-align: left;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: var(--line-2) solid var(--color-text);
+    outline-offset: var(--line-2);
+  }
+}
+
+.track {
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  width: var(--toggle-width);
+  height: var(--toggle-height);
+  border: var(--line-1) solid var(--color-quiet-text);
+  border-radius: calc(var(--toggle-height) / 2);
+  background: var(--color-page);
+
+  [aria-checked='true'] > & {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+  }
+}
+
+.knob {
+  position: absolute;
+  top: var(--line-2);
+  left: var(--line-2);
+  width: var(--toggle-knob);
+  height: var(--toggle-knob);
+  border-radius: 50%;
+  background: var(--color-quiet-text);
+
+  [aria-checked='true'] > .track > & {
+    left: calc(var(--toggle-width) - var(--toggle-knob) - var(--line-2) - 2 * var(--line-1));
+    background: var(--color-page);
+  }
+}

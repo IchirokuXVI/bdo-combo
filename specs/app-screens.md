@@ -1,7 +1,7 @@
 # App screens
 
 Status: accepted
-Last updated: 2026-12-17
+Last updated: 2026-12-18
 
 What each screen holds. The rules come from decisions
 [0010](decisions/0010-local-app-with-shipped-content.md) to
@@ -16,7 +16,7 @@ screen needs. Where a mock and a decision disagree, the decision wins.
 | Screen | Holds | Decision |
 |---|---|---|
 | Browse (landing page) | Cards of combos and layouts; class filter, loops-only filter, order by DPS or duration; save button | 0011, 0012 |
-| Combo and layout page | Layout or placeholder, its controls and menu; Combo tab and Layout tab; quickslot keys; building a layout; opening the combo in the builder | 0013, 0014, 0015, 0020 |
+| Combo and layout page | Layout or placeholder, showing every slot and able to zoom and move, its controls and menu; Combo tab and Layout tab; quickslot keys; building a layout; opening the combo in the builder | 0013, 0014, 0015, 0020, 0030 |
 | Layout on the full screen | The layout and the play controls; the only way to see it on a phone | 0013, 0017 |
 | Library (saved items) | Everything the user saved; filter by class and character; apply layout; create a new layout or combo | 0012 |
 | Combo builder | Build a combo or edit an existing one | 0013, 0016 |
@@ -52,6 +52,29 @@ by four cells, so an icon on the grid at 0% is on the grid at any spacing.
 Example, `s` = 20%: lines are 15 px apart; an icon at `dx` = -450 is drawn at
 -540 + 5 = -535, in the four cells from -540 to -480, with 5 px free on each
 side. Every fourth line is drawn stronger.
+
+## The layout miniature on a card
+
+Decided by the owner on 2026-12-18. Each card zooms to its own layout, so a
+few icons far from the rest do not shrink the others. Computed by
+`src/data/miniatureView.ts` and checked by its test. Sizes are px at UI scale 1.00; an icon is 50.
+
+1. Start from the smallest 16:9 box that holds every icon whole.
+2. Leave out the fewest icons that give a box with at most half the area.
+   Repeat from the new box while that is possible. At most 15% of the
+   icons are left out in all (rounded down).
+3. Add half an icon (25) on each side, then make the box at least 960 x 540
+   (the middle half of a 1920 x 1080 screen), keeping its centre. It is
+   centred on the icons it holds, not on the screen.
+4. Only icons whole inside the view are drawn. The card says nothing about
+   the ones left out. The combo and layout page shows every slot
+   ([decision 0030](decisions/0030-layout-page-shows-every-slot.md)).
+
+| Layout | Icons | Step 1 box | Left out | View: corner from the screen centre, size |
+|---|---|---|---|---|
+| C1 (`layouts.json`) | 31, x -500 to 375, y -225 to 125 | 875 x 492 | 0 | -542.5, -320; 960 x 540 (875 + 50 is under 960) |
+| Freestyle (`layouts.json`) | 33, x -550 to 375, y -325 to 200 | 933.3 x 525 (height decides) | 0 | -579.2, -339.1; 983.3 x 553.1 |
+| 40 icons in a 10 x 4 block at x -250 to 250, y -100 to 100, one more at x -900 and one at x 850 | 42 | 1800 wide | 2: the first step leaves out one (1150 wide, 0.41 of the area), the second the other (500 wide, 0.19) | -480, -270; 960 x 540 |
 
 ## Telling slots apart while editing
 
@@ -97,7 +120,6 @@ can still change.
 | The saved tab is called "Library" | navigation |
 | DPS order and the loops filter show only when browsing combos | Browse |
 | The combo page shows the skill being pressed and the next one | under the layout |
-| The layout view is cropped to the middle half of the screen, so icons are readable | combo page, full screen |
 | Change combo and Change layout open in a dialog, not a page | combo page |
 | Each step also shows how much the DPS changed from the step before | Combo tab |
 | Overwriting cooldown slots starts off | Apply layout |
@@ -118,11 +140,16 @@ can still change.
 | A slot with a skill is shown in game when the layout is applied, even if the game had it hidden | Layout tab, Apply layout |
 | A layout with duplicates can still be saved; the Library says why it cannot be applied | Layout tab, Library |
 | The quickslot choice also writes the keys; without it no key is written | Apply layout |
+| Until a screenshot with no game UI is in the repository, a card's miniature draws the icons on a flat background (Raised); the screenshot is swapped in later. Owner, 2026-12-18 | Browse |
+| Until saving exists, Save is shown "not available" and the navbar shows "Library" with no count. Owner, 2026-12-18 | Browse, navigation |
+| A combo or layout card with no DPS or duration shows the number of skills instead ([decision 0027](decisions/0027-combos-and-layouts-without-skill-data.md)) | Browse |
+| A card's class line: "Combo", "Combo with 1 layout", "Combo with N layouts", the same with "Loop"; "Layout for 1 combo", "Layout for N combos", and "Layout" for a layout with no combo | Browse |
+| Ordered by DPS, a combo with no DPS is shown last, as if its DPS were 0. Owner, 2026-12-18 | Browse |
+| The Class field lists every class of the game ([classes.md](../docs/research/classes.md)), not only the classes with content | Browse |
+| The Browse filters are kept in the address, so Back and a reload keep them ([decision 0029](decisions/0029-react-router-with-hash-addresses.md)) | Browse |
 
 ## Open questions
 
-- The layout view shows the middle half of the screen. At 1920 x 1080 that is
-  960 x 540 px, so an icon with `dx` beyond ±480 falls outside it.
 - Can the app write quickslot keys to the game? Not tried yet.
 - What reads and writes the game's files and notices when the game is
   running. The app is a plain React and Vite app with no backend for now
@@ -135,3 +162,4 @@ can still change.
 - Smallest and largest spacing the steppers allow, and the step.
 - What is picked when no screenshot has exactly the user's resolution.
 - Is a loop that breaks at its restart shown grey from the first skill?
+- Where a combo with no duration goes when Browse is ordered by duration.

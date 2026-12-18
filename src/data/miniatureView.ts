@@ -1,0 +1,104 @@
+// Which part of the screen a card's layout miniature shows. The rule and a
+// worked example: specs/app-screens.md, "The layout miniature on a card".
+import type { MiniatureView } from '../components/LayoutMiniature/LayoutMiniature.tsx'
+
+/** A slot's icon: its top-left corner from the screen centre, px at UI scale 1.00. */
+export type IconPosition = { dx: number; dy: number }
+
+
+/** An icon is 50 px at UI scale 1.00 (app-screens.md, "Spacing and the grid"). */
+const ICON = 50
+/** The view is never smaller than the middle half of a 1920 x 1080 screen. */
+const MIN_WIDTH = 960
+const RATIO = 16 / 9
+/** Room left around the icons: half an icon. */
+const MARGIN = ICON / 2
+/** At most this share of the icons may be left out in all... */
+const MAX_LEFT_OUT = 0.15
+/** ...and each step must leave at most this share of the area before it. */
+const MAX_AREA_SHARE = 0.5
+
+/**
+ * Width of the smallest 16:9 box that holds at least `count` icons whole,
+ * found by trying every icon's left edge with every icon's top edge as the
+ * box's corner: the smallest box can always be moved until it touches both.
+ */
+function smallestBox(icons: readonly IconPosition[], count: number) {
+  let best: { x: number; y: number; width: number } | undefined
+  for (const left of icons) {
+    for (const top of icons) {
+      const widths = icons
+        .filter((icon) => icon.dx >= left.dx && icon.dy >= top.dy)
+        .map((icon) =>
+          Math.max(icon.dx + ICON - left.dx, (icon.dy + ICON - top.dy) * RATIO),
+        )
+        .sort((a, b) => a - b)
+      if (widths.length < count) continue
+      const width = widths[count - 1]
+      if (!best || width < best.width) best = { x: left.dx, y: top.dy, width }
+    }
+  }
+  return best!
+}
+
+/**
+ * The view of a layout: the smallest 16:9 box around all icons; then icons
+ * are left out, the fewest that halve the box's area each time, while that
+ * is possible with at most 15% left out in all; then
+ * half an icon of margin, and never smaller than 960 x 540, keeping its
+ * centre. With no icon, the middle of the screen.
+ */
+export function miniatureView(icons: readonly IconPosition[]): MiniatureView {
+  if (icons.length === 0) {
+    return { x: -MIN_WIDTH / 2, y: -MIN_WIDTH / RATIO / 2, width: MIN_WIDTH, height: MIN_WIDTH / RATIO }
+  }
+  // Leave out the fewest icons that halve the area, and again from there,
+  // while each step halves it and at most 15% are left out in all.
+  let box = smallestBox(icons, icons.length)
+  let count = icons.length
+  const fewest = Math.ceil(icons.length * (1 - MAX_LEFT_OUT))
+  for (let halved = true; halved; ) {
+    halved = false
+    for (let fewer = count - 1; fewer >= fewest; fewer--) {
+      const smaller = smallestBox(icons, fewer)
+      if (smaller.width ** 2 <= box.width ** 2 * MAX_AREA_SHARE) {
+        box = smaller
+        count = fewer
+        halved = true
+        break
+      }
+    }
+  }
+
+  // The box found is anchored at its corner; centre it on what it holds.
+  const inside = icons.filter(
+    (icon) =>
+      icon.dx >= box.x &&
+      icon.dy >= box.y &&
+      icon.dx + ICON <= box.x + box.width &&
+      icon.dy + ICON <= box.y + box.width / RATIO,
+  )
+  const left = Math.min(...inside.map((icon) => icon.dx))
+  const right = Math.max(...inside.map((icon) => icon.dx + ICON))
+  const top = Math.min(...inside.map((icon) => icon.dy))
+  const bottom = Math.max(...inside.map((icon) => icon.dy + ICON))
+
+  const width = Math.max(box.width + 2 * MARGIN, MIN_WIDTH)
+  const height = width / RATIO
+  return {
+    x: (left + right) / 2 - width / 2,
+    y: (top + bottom) / 2 - height / 2,
+    width,
+    height,
+  }
+}
+
+/** Whether an icon is whole inside the view. Icons that are not are not drawn. */
+export function isInView(icon: IconPosition, view: MiniatureView): boolean {
+  return (
+    icon.dx >= view.x &&
+    icon.dy >= view.y &&
+    icon.dx + ICON <= view.x + view.width &&
+    icon.dy + ICON <= view.y + view.height
+  )
+}
