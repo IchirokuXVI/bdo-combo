@@ -56,7 +56,7 @@ site's path on GitHub Pages, so the dev server's address ends in it too.
 | `npx playwright install chromium` | installs the browser the story tests use, once per computer |
 | `npm run dev` | runs the app |
 | `npm run storybook` | runs Storybook on port 6006 |
-| `npm test` | runs every story as a test, with the accessibility check |
+| `npm test` | runs the unit tests (`src/**/*.test.ts`) and every story as a test, with the accessibility check |
 | `npm run lint` | checks the code with Oxlint |
 | `npm run typecheck` | checks the types |
 | `npm run build` | checks the types and builds the app into `dist/` |

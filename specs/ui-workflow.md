@@ -95,6 +95,8 @@ would and checks the result (a "play function"). Decided by the owner on
   the user would notice, not how the code works inside.
 - A component that only shows something gets stories and no such test.
 - Pages get one only for what their parts together do.
+- Logic with no screen, such as a rule in `src/data/`, is tested with a
+  unit test beside it (`<name>.test.ts`), when the test rules allow one.
 - The other test rules in [`AGENTS.md`](../AGENTS.md) still apply.
 
 ## Check before showing a change

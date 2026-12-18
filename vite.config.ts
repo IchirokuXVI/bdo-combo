@@ -13,6 +13,15 @@ export default defineConfig({
   test: {
     projects: [
       {
+        // Plain functions with no screen, such as the miniature's zoom rule.
+        extends: true,
+        test: {
+          name: 'unit',
+          include: ['src/**/*.test.ts'],
+          environment: 'node',
+        },
+      },
+      {
         // Runs every story as a test in a real browser.
         extends: true,
         plugins: [

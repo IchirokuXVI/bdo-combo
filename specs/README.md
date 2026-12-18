@@ -52,5 +52,6 @@ Research findings are not specs. They live in
 | [0027](decisions/0027-combos-and-layouts-without-skill-data.md) | Combos and layouts can be saved without skill data | accepted |
 | [0028](decisions/0028-fonts-and-styling.md) | Fonts are served with the app; components use SCSS modules | accepted |
 | [0029](decisions/0029-react-router-with-hash-addresses.md) | React Router, with hash addresses | accepted |
+| [0030](decisions/0030-layout-page-shows-every-slot.md) | The layout view shows every slot, and can be zoomed and moved | accepted |
 
 Template: [decisions/TEMPLATE.md](decisions/TEMPLATE.md)

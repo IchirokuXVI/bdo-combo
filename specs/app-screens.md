@@ -16,7 +16,7 @@ screen needs. Where a mock and a decision disagree, the decision wins.
 | Screen | Holds | Decision |
 |---|---|---|
 | Browse (landing page) | Cards of combos and layouts; class filter, loops-only filter, order by DPS or duration; save button | 0011, 0012 |
-| Combo and layout page | Layout or placeholder, its controls and menu; Combo tab and Layout tab; quickslot keys; building a layout; opening the combo in the builder | 0013, 0014, 0015, 0020 |
+| Combo and layout page | Layout or placeholder, showing every slot and able to zoom and move, its controls and menu; Combo tab and Layout tab; quickslot keys; building a layout; opening the combo in the builder | 0013, 0014, 0015, 0020, 0030 |
 | Layout on the full screen | The layout and the play controls; the only way to see it on a phone | 0013, 0017 |
 | Library (saved items) | Everything the user saved; filter by class and character; apply layout; create a new layout or combo | 0012 |
 | Combo builder | Build a combo or edit an existing one | 0013, 0016 |
@@ -57,7 +57,7 @@ side. Every fourth line is drawn stronger.
 
 Decided by the owner on 2026-12-18. Each card zooms to its own layout, so a
 few icons far from the rest do not shrink the others. Computed by
-`src/data/miniatureView.ts`. Sizes are px at UI scale 1.00; an icon is 50.
+`src/data/miniatureView.ts` and checked by its test. Sizes are px at UI scale 1.00; an icon is 50.
 
 1. Start from the smallest 16:9 box that holds every icon whole.
 2. Leave out the fewest icons that give a box with at most half the area.
@@ -67,7 +67,8 @@ few icons far from the rest do not shrink the others. Computed by
    (the middle half of a 1920 x 1080 screen), keeping its centre. It is
    centred on the icons it holds, not on the screen.
 4. Only icons whole inside the view are drawn. The card says nothing about
-   the ones left out; the combo or layout page shows "+N outside".
+   the ones left out. The combo and layout page shows every slot
+   ([decision 0030](decisions/0030-layout-page-shows-every-slot.md)).
 
 | Layout | Icons | Step 1 box | Left out | View: corner from the screen centre, size |
 |---|---|---|---|---|
@@ -119,7 +120,6 @@ can still change.
 | The saved tab is called "Library" | navigation |
 | DPS order and the loops filter show only when browsing combos | Browse |
 | The combo page shows the skill being pressed and the next one | under the layout |
-| The layout view is cropped to the middle half of the screen, so icons are readable | combo page, full screen |
 | Change combo and Change layout open in a dialog, not a page | combo page |
 | Each step also shows how much the DPS changed from the step before | Combo tab |
 | Overwriting cooldown slots starts off | Apply layout |
@@ -150,10 +150,6 @@ can still change.
 
 ## Open questions
 
-- The combo page's layout view shows the middle half of the screen. At
-  1920 x 1080 that is 960 x 540 px, so an icon with `dx` beyond ±480 falls
-  outside it. Cards zoom to their layout instead (see "The layout miniature
-  on a card"); should the combo page do the same?
 - Can the app write quickslot keys to the game? Not tried yet.
 - What reads and writes the game's files and notices when the game is
   running. The app is a plain React and Vite app with no backend for now
