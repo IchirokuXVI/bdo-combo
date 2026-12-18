@@ -1,7 +1,7 @@
 # Research data files: combos.json and layouts.json
 
 Status: draft
-Last updated: 2026-12-15
+Last updated: 2026-12-18
 
 The shape of the two data files that hold every string, combo, loop,
 layout and combo–layout link, as
@@ -79,6 +79,7 @@ A list, in this order: strings, combos, loops, community combos.
 | `name` | yes | label shown in the layout manager |
 | `class`, `spec` | yes | `Ninja`, `Succession` |
 | `note` | no, **added** | free text, usually where the reasoning is written |
+| `inputs` | no, **added** | for a layout with no link: skill code → the input shown on its slot, when the layout's strings press it with another input than the usual one (Black Moonlight after Fox Claw is `LMB`). A link's own `inputs` are used instead when the layout is shown with a combo |
 | `cd` | yes | cooldown slots: `{slot, skill, dx, dy}`, `slot` = `SlotNo` 0 to 19 |
 | `qs` | yes | quickslots: `{slot, skill, dx, dy}`, `slot` = in-game quickslot 1 to 20 (QS1 …), not a key ([decision 0014](decisions/0014-user-can-change-quickslot-keybinds.md)) |
 
@@ -99,8 +100,9 @@ One entry per combo and layout pair.
 | `steps` | no | `cd<n>` or `qs<n>` → step numbers of the combo used at that slot; the step's skill must be the slot's skill (or a part `of` it) |
 | `note` | no, **added** | free text |
 
-The layout manager shows each layout with its first link; a layout with
-no link is refused by its build for now.
+The layout manager shows each layout with its first link. A layout with no
+link (the freestyle layout) is allowed: it has no combo, so the page shows
+it without Play.
 
 ## Saved designs: `bdo-layout-design` version 2
 

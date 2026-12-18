@@ -165,6 +165,10 @@ def problems():
                     out.append(f"layout {lay['id']}: {kind} slot {s['slot']} outside {lo} to {hi}")
                 if s['skill'] not in known:
                     out.append(f"layout {lay['id']}: unknown skill code {s['skill']}")
+        held = {s['skill'] for kind in ('cd', 'qs') for s in lay.get(kind, [])}
+        for x in lay.get('inputs', {}):
+            if x not in held:
+                out.append(f"layout {lay['id']}: inputs names {x}, which the layout does not hold")
     pairs = [(k['combo'], k['layout']) for k in lf['links']]
     for p in sorted({p for p in pairs if pairs.count(p) > 1}):
         out.append(f'link {p[0]} - {p[1]}: listed twice')
