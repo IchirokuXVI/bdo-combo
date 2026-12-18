@@ -1,7 +1,7 @@
 # Design standard
 
 Status: accepted
-Last updated: 2026-12-17
+Last updated: 2026-12-18
 
 The parts and rules every screen is built from
 ([decision 0019](decisions/0019-one-design-standard.md)). Drawn as screen 27 in
@@ -23,13 +23,15 @@ for development, on 2026-12-17.
 | Accent | `#F2A93B` | the main action, on, the current skill |
 | Faster | `#7FE0AE` | only the time of a skill made faster by the one before |
 
-Black (`#000000`) only for the bars beside a screenshot and the dark edge
-under the title line. Gradients and shadows use these same colours. Text needs a
+Black (`#000000`) only for the bars beside a screenshot, the dark edge
+under the title line, and shadows. Gradients and shadows use these same colours. Text needs a
 contrast of at least 4.5:1, a border at least 3:1 on page and panel.
 
 ## Text
 
-Barlow for text, Barlow Condensed 600 for titles and numbers.
+Barlow for text, Barlow Condensed 600 for titles and numbers. The font
+files are served with the app and never requested from another site
+([decision 0028](decisions/0028-fonts-and-styling.md)).
 
 | Size (px) | Used for |
 |---|---|
@@ -54,6 +56,10 @@ Weights: 400, 500, 600.
 | Skill icon in the combo strip | 44 |
 | Page width | 1320 at most |
 | Small dialog, wide dialog | 520, 1160 |
+| Line width | 1, 2, 3 |
+| Phone layout | narrower than 768; checked at 390 |
+| Card, narrowest | 340; cards fill the row, one column on a phone |
+| Toggle switch | track 44 x 24, knob 18 |
 
 ## Page header
 
@@ -88,7 +94,10 @@ page and the current tab gets an amber diamond.
 | Pressed button | light fill | a button that stays on, the chosen side of a switch between two lists |
 | Not available | dashed outline, quiet text | |
 | Minor button | underlined text | |
-| Toggle switch | | on and off |
+| Toggle switch | round track and knob, label right of it. Off: quiet outline and knob on the page colour. On: amber track, page-coloured knob on the right | on and off; a switch to assistive tech |
+| Field | label on top (14, weight 500), then an outlined box on the page colour, 44 px high | a list of options to pick one from, such as Class |
+| Switch between two lists | two buttons in one outline; the chosen one is a pressed button | Combos or Layouts on Browse |
+| Card | panel; the layout miniature (16:9), then the name, the class line, the numbers and the card's buttons | one combo or layout in a list |
 | Menu | raised box under its button, one row per option, 44 px high or more | options of one button |
 | Tick box | | only to pick from a list |
 | Choice row | outlined row with a radio button, amber when chosen | dialogs |

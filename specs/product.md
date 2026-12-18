@@ -1,7 +1,7 @@
 # Product
 
 Status: draft
-Last updated: 2026-12-17
+Last updated: 2026-12-18
 
 ## Purpose
 
@@ -101,6 +101,11 @@ decided yet: the project name, and what writes the game's files
   hidden. A quickslot's keybind changes only when the user sets it in the
   app: [decision 0014](decisions/0014-user-can-change-quickslot-keybinds.md).
   Decided 2026-12-16.
+- When the app writes a layout to the game, every cooldown slot and
+  quickslot that holds a skill in the layout is shown (`IsShow="true"` on
+  its layout entry), even if the game had it hidden before. Visibility is
+  part of the game's layout, so a slot left hidden would not appear.
+  Decided 2026-12-18.
 - Combos and UI layouts (UI designs) are independent: either can exist
   without the other. A combo can have any number of layouts assigned, and
   a layout can be assigned to any number of combos:
@@ -110,6 +115,12 @@ decided yet: the project name, and what writes the game's files
   ties each one to one class:
   [decision 0010](decisions/0010-local-app-with-shipped-content.md). Its screens are
   in [app-screens.md](app-screens.md). Decided 2026-12-16.
+- A combo or a layout can be saved for any class, even one the app has no
+  skill data for (timings, DPS, names, icons). What is missing is left out
+  and the skill's ID is shown in place of its name or icon. Custom timings
+  and an option to ignore timings come in a later iteration:
+  [decision 0027](decisions/0027-combos-and-layouts-without-skill-data.md).
+  Decided 2026-12-18.
 
 ## Open questions
 

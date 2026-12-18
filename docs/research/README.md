@@ -9,7 +9,9 @@ Every file states the date, region and patch it was checked against.
 | [ui-file/edit-experiments.md](ui-file/edit-experiments.md) | Terms check, backup, and each file-edit experiment with its result | 2026-12-14 |
 | [ui-layout/layouts.json](ui-layout/layouts.json) | Data: every built-in UI layout (slots, skills, positions) and the links between layouts and combos. Shape: `specs/research-data-files.md` | 2026-12-16 |
 | [ui-layout/ninja-c1.md](ui-layout/ninja-c1.md) | UI layout for the community combo C1 (one pass) with layout E's rules: blocks, the Evasive Malice trick | 2026-12-15 |
+| [ui-layout/ninja-freestyle.md](ui-layout/ninja-freestyle.md) | UI layout for Succession Ninja freestyle, with no combo: one row per string, grouped by role (buffs and debuffs, main damage, fillers and reposition), with the evidence for each string and the slot numbers | 2026-12-18 |
 | [ui-layout/reference-layouts.md](ui-layout/reference-layouts.md) | The user's own Drakania and Ranger UIs as examples: groups, loop order, shared keys, input memos, spacing | 2026-12-15 |
+| [classes.md](classes.md) | Every class of the game, from the official site, for the app's Class field | 2026-12-18 |
 | [screen-resolutions.md](screen-resolutions.md) | Share of Steam PCs per screen resolution, to choose which game screenshots to take | 2026-12-16 |
 | [storybook/agent-workflow.md](storybook/agent-workflow.md) | How agents are told to work with Storybook: steps, rules, order for building a page | 2026-12-17 |
 | [testing/agent-written-tests.md](testing/agent-written-tests.md) | Which tests are worth having when agents write them: studies and established guidance. Not game data | 2026-12-17 |

@@ -5,7 +5,8 @@ published as a claude.ai artifact, which loads no files from the repo), so this
 embeds the skill icons (docs/research/ui-layout/icons/*.webp) and the default
 Ninja screenshot as data URIs, and the built-in layouts (BUILTIN): every layout of
 docs/research/ui-layout/layouts.json with its first link, the linked combo from
-combos.json and its timeline computed by ui_layout_timeline.py at build time.
+combos.json and its timeline computed by ui_layout_timeline.py at build time
+(a layout with no link, such as the freestyle one, has no combo and no Play).
 
 The screenshot is docs/research/ui-layout/backdrop.jpg: the user's full-size
 backdrop.png (3439 x 1439) saved as JPEG quality 90 with Windows' built-in
@@ -42,20 +43,21 @@ def builtin():
     out = []
     for lay in D.layouts_file()['layouts']:
         links = D.links(layout_id=lay['id'])
-        if not links:
-            raise SystemExit(f"{lay['id']} has no link to a combo; the page needs one to play")
         if len(links) > 1:
             print(f"{lay['id']}: {len(links)} links, the page shows the first ({links[0]['combo']})")
-        k = links[0]
-        cls, cid = D.split_ref(k['combo'])
-        tl = U.timeline(cid)
-        steps = k.get('steps', {})
+        k = links[0] if links else None
+        steps = k.get('steps', {}) if k else {}
         slot = lambda kind: [[s['slot'], s['skill'], s['dx'], s['dy']] + ([steps[f"{kind}{s['slot']}"]] if f"{kind}{s['slot']}" in steps else [])
                              for s in lay[kind]]
-        out.append({'id': lay['id'], 'name': lay['name'], 'combo': cid, 'ctx': k.get('inputs', {}),
-                    'tl': {'loop': D.combo(cid, cls)['kind'] == 'loop', 'loop_s': tl['loop_s'],
-                           'steps': [[D.slot_skill(st['skill'], cls), st['start_s']] for st in tl['steps']]},
-                    'cd': slot('cd'), 'qs': slot('qs')})
+        entry = {'id': lay['id'], 'name': lay['name'], 'combo': None, 'ctx': lay.get('inputs', {}), 'tl': None,
+                 'cd': slot('cd'), 'qs': slot('qs')}
+        if k:  # a layout with no link has no combo to play: the page shows it without Play
+            cls, cid = D.split_ref(k['combo'])
+            tl = U.timeline(cid)
+            entry.update({'combo': cid, 'ctx': k.get('inputs', {}),
+                          'tl': {'loop': D.combo(cid, cls)['kind'] == 'loop', 'loop_s': tl['loop_s'],
+                                 'steps': [[D.slot_skill(st['skill'], cls), st['start_s']] for st in tl['steps']]}})
+        out.append(entry)
     return out
 
 

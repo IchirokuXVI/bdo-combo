@@ -341,7 +341,7 @@ const SCREENS = [[1920,1080],[2560,1440],[3840,2160],[2560,1080],[3440,1440],[38
 // cd: [SlotNo 0-19, code, dx, dy, steps]; qs: [in-game QS number 1-20, code, dx, dy, steps].
 // dx, dy = top-left corner from the screen centre, px at interface scale 100%, touching spacing.
 // tl: {loop, loop_s, steps:[[code, start s]]}; ctx: the link's inputs.
-const BUILTIN = [{"id":"ninja-succession:c1","name":"C1, community combo: combo map","combo":"C1","ctx":{"BM":"LMB"},"tl":{"loop":false,"loop_s":9.62,"steps":[["BH",0.0],["M",0.243],["FB",0.555],["SS",0.745],["HA",0.884],["EM",1.075],["BS",1.595],["FC",2.167],["BM",2.687],["GC",3.328],["SF",4.16],["M",4.888],["ST",5.113],["CT",5.477],["DC",5.824],["MD",6.812],["SM",7.471],["FB",7.731],["RR",7.921],["M",9.152],["EM",9.204]]},"cd":[[15,"BH",-450,-175,[1]],[11,"M",-450,-125,[2]],[12,"FB",-450,-75,[3]],[0,"SS",-450,-25,[4]],[5,"HA",-450,25,[5]],[13,"EM",-450,75,[6,21]],[8,"FC",-375,-125,[8]],[9,"BM",-375,-75,[9]],[10,"SF",-375,25,[11]],[2,"ST",-300,-125,[13]],[4,"CT",-300,-75,[14]],[7,"DC",-300,-25,[15]],[6,"MD",-300,25,[16]],[14,"SM",-300,75,[17]],[16,"RR",-500,25,[19]],[19,"GG",250,-75],[18,"BO",250,-25],[1,"CS",325,-125]],"qs":[[1,"BS",-375,-175,[7]],[2,"GC",-375,-25,[10]],[3,"SC",325,-75],[4,"DD",325,0],[5,"TK",325,50],[6,"MC",200,-225],[7,"TC",250,-225],[8,"NS",250,-125],[9,"BJ",250,75],[10,"M",-300,-175,[12]],[11,"FB",-500,-25,[18]],[12,"M",-500,75,[20]],[13,"CC",250,25]]}];
+const BUILTIN = [{"id":"ninja-succession:c1","name":"C1, community combo: combo map","combo":"C1","ctx":{"BM":"LMB"},"tl":{"loop":false,"loop_s":9.62,"steps":[["BH",0.0],["M",0.243],["FB",0.555],["SS",0.745],["HA",0.884],["EM",1.075],["BS",1.595],["FC",2.167],["BM",2.687],["GC",3.328],["SF",4.16],["M",4.888],["ST",5.113],["CT",5.477],["DC",5.824],["MD",6.812],["SM",7.471],["FB",7.731],["RR",7.921],["M",9.152],["EM",9.204]]},"cd":[[15,"BH",-450,-175,[1]],[11,"M",-450,-125,[2]],[12,"FB",-450,-75,[3]],[0,"SS",-450,-25,[4]],[5,"HA",-450,25,[5]],[13,"EM",-450,75,[6,21]],[8,"FC",-375,-125,[8]],[9,"BM",-375,-75,[9]],[10,"SF",-375,25,[11]],[2,"ST",-300,-125,[13]],[4,"CT",-300,-75,[14]],[7,"DC",-300,-25,[15]],[6,"MD",-300,25,[16]],[14,"SM",-300,75,[17]],[16,"RR",-500,25,[19]],[19,"GG",250,-75],[18,"BO",250,-25],[1,"CS",325,-125]],"qs":[[1,"BS",-375,-175,[7]],[2,"GC",-375,-25,[10]],[3,"SC",325,-75],[4,"DD",325,0],[5,"TK",325,50],[6,"MC",200,-225],[7,"TC",250,-225],[8,"NS",250,-125],[9,"BJ",250,75],[10,"M",-300,-175,[12]],[11,"FB",-500,-25,[18]],[12,"M",-500,75,[20]],[13,"CC",250,25]]},{"id":"ninja-succession:freestyle","name":"Freestyle: strings in rows, grouped by role","combo":null,"ctx":{"BM":"LMB","DF":"hold S+RMB"},"tl":null,"cd":[[0,"SS",-300,-325],[1,"CS",-300,150],[2,"ST",-500,75],[3,"BS",-350,-50],[4,"CT",-450,75],[5,"HA",-450,-50],[6,"MD",-450,150],[7,"DC",-500,150],[8,"FC",-400,-200],[9,"BM",-350,-200],[10,"SF",-300,-50],[11,"M",-400,-325],[12,"FB",-350,-325],[13,"EM",-400,-50],[14,"SM",-400,150],[15,"BH",-450,-325],[16,"RR",-350,75],[17,"DF",-300,75],[18,"BO",250,-25],[19,"GG",250,-75]],"qs":[[1,"BS",-450,-200],[2,"GC",-300,-200],[3,"SC",325,-125],[4,"DD",325,-50],[5,"TK",325,25],[6,"MC",200,-225],[7,"TC",250,-225],[8,"NS",250,-125],[9,"BJ",250,75],[10,"M",-550,75],[11,"CT",-550,150],[12,"BH",-350,-125],[13,"CC",250,25]]}];
 // Ids used before 2026-12-15 (positions moved by the user are stored under them): read them under the new ids.
 const OLD_IDS = {'n:l2':'ninja-succession:l2-e', 'n:c1':'ninja-succession:c1', 'n:c4':'ninja-succession:c4',
   'n:e1':'ninja-succession:e1', 'n:el':'ninja-succession:el'};
@@ -828,7 +828,7 @@ function renderActions() {
   const d = design(S.layout), b = builtin(S.layout);
   $('#saveBox').hidden = !!(d || b); $('#writeBox').hidden = !(d || b); $('#confirm').hidden = true;
   $('#charOpts').hidden = !b; $('#doDelete').hidden = !d;
-  $('#playBar').hidden = !b; $('#playLegend').hidden = !b;
+  $('#playBar').hidden = !(b && b.tl); $('#playLegend').hidden = !(b && b.tl);
   if (!b && S.playing) togglePlay();
   if (!$('#dClass').options.length) $('#dClass').innerHTML = '<option value="">Any class</option>' + CLASSES.map(c => `<option>${c}</option>`).join('');
   const ch = curChar();
@@ -859,10 +859,10 @@ function msg(sel, text, kind) { const el = $(sel); el.textContent = text; el.cla
 /* ---------- play ---------- */
 function renderSeq() {
   const b = builtin(S.layout);
-  $('#seq').innerHTML = b ? b.tl.steps.map(([k], i) => `<span title="${esc(CODE[k][1])}">${i + 1} ${k}</span>`).join('') : '';
+  $('#seq').innerHTML = b && b.tl ? b.tl.steps.map(([k], i) => `<span title="${esc(CODE[k][1])}">${i + 1} ${k}</span>`).join('') : '';
 }
 function paintPlay() {
-  const b = builtin(S.layout); if (!b) return;
+  const b = builtin(S.layout); if (!b || !b.tl) return;
   const TL = b.tl, L = TL.loop_s, t = S.T, u = t % L;
   let i = 0; while (i + 1 < TL.steps.length && TL.steps[i + 1][1] <= u) i++;
   const nextStep = (i + 1) % TL.steps.length + 1, on = S.T > 0;
@@ -888,8 +888,9 @@ function frame(now) {
   S.last = now; paintPlay(); requestAnimationFrame(frame);
 }
 function togglePlay() {
-  S.playing = !S.playing;
   const b = builtin(S.layout);
+  if (b && !b.tl) return; // a layout with no combo has nothing to play
+  S.playing = !S.playing;
   $('#play').classList.toggle('on', S.playing);
   $('#play').textContent = S.playing ? 'Pause' : `Play ${b ? b.combo : ''}`;
   if (S.playing) requestAnimationFrame(frame);

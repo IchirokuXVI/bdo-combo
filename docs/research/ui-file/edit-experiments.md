@@ -97,6 +97,10 @@ Follow-up, same day:
 | 2026-12-15 17:16:18 | Game exit after the arrow and memo tests | The game wrote the Ninja file back with all 19 memos, the arrow bytes kept as written, but **12 memos re-keyed** to other skill numbers, for example Fox Claw 4720 to 958, Fatal Blow 4721 to 949, Shadow Slash 4701 to 1662. The 7 whose rank id is also their base number kept it. Slot and quickslot `SkillNo` were not changed. So memos are keyed by a base skill number that differs from the rank id used in slots |
 | 2026-12-15 17:16:56 | Column spacing, game closed: every horizontal offset of layout E × 1.24 (12 px between touching columns), user's request. 29 live `UIData` lines. Backup `layoutE-general-pre-20261215-171656` | Not yet confirmed in game |
 | 2026-12-15 17:16:57 | Memos: Shift written `^` (5 lines), keyed by the base numbers the game used. 19 memos, no duplicates, file ASCII again. Backup `slots-ninja-pre-20261215-171657` | Not yet confirmed in game |
+| 2026-12-18 02:26:31 | Freestyle layout positions, game closed: `ui_write_general.py --layout ninja-succession:freestyle`, 34 live `UIData` lines, QS14 (`Index` 103) hidden. Before it, the script mapped QS11 (`Key` 10) to `Index` 100, QS1's, instead of 110 (`format.md`), so the C1 write moved QS1 to QS11's place and left `Index` 110 where it was; fixed to 110. Backup `ninja-succession-freestyle-general-pre-20261218-022631` | Not yet confirmed in game |
+| 2026-12-18 02:26:34 | Freestyle layout slot contents, game closed: `ui_write_slots.py --layout ninja-succession:freestyle`, cooldown slots and quickslots 1 to 13, memos Black Moonlight `LMB`, Beheading the Dead `^+E`. Keybinds kept. Backup `slots-ninja-pre-20261218-022634` | Not yet confirmed in game |
+| 2026-12-18 02:47:17 | **Hide everything**, game closed, EU, by a one-off script (not kept): `IsShow` set to `false` on all 45 live `UIData` entries that were shown and have a position (chat windows 0, 1, 4; 21 slots and quickslots; `Index` 9, 21, 113, 114, 119, 123, 139, 141, 143, 159, 161). The four shown entries without a position (`Index` 3, 86, 87, 138) left as they were. 45 lines, one attribute each; presets byte-identical, CRLF kept. Backup `hide-all-general-pre-20261218-024717` | **Works.** Every one of the 45 was hidden at start; the HP bar stayed. Four of them (`Index` 9, 114, 123, 141) are elements the in-game Edit UI does not let the player hide, though it lets the player show them (user report). The user turned five back on in game (those four and `Index` 139) and took screenshots at 3440 x 1440, 2560 x 1440, 1920 x 1080 and 1600 x 900. On exit (02:59:13) the game wrote those five `true` and the other 40 still `false`, positions unchanged. Details: `format.md`, Visibility |
+| 2026-12-18 03:02:58 | Restore, game closed: the whole account file copied back from the 02:47:17 backup, SHA-256 equal. The file as the game left it kept in `screenshot-layout-pre-restore-20261218-030258`. This also undid what else the game had saved in that session (`OtherPlayerNameTagVisible`, five `PetInfo` lines, one `Time` line) | Not yet confirmed in game |
 | 16:16:09 | Restore, game closed: the 25 live `UIData` entries moved back by 250 px. Pre-write copy in `Documents\bdo-ui-backup\restore-pre-161609\` | All 25 lines byte-identical to the pre-edit original. Not yet confirmed in game |
 
 ## Summary
@@ -109,12 +113,17 @@ Follow-up, same day:
 | Edit, then character select and back | No; the game overwrites the file on leaving the character |
 | Edit, then Setting Archive Upload and Download | No; the game overwrites every settings file |
 | Edit with the game closed, then start it | **Yes** |
+| Hide an element with the game closed (`IsShow="false"`), including one the Edit UI cannot hide | **Yes** |
 
 The game reads the layout from the XML only at start, keeps it in memory,
 and writes memory back over the file on leaving a character, on Setting
 Archive actions, on exit, and at other times not yet pinned down.
 
 Editing slot contents in a character file works (above). Not tested: whether
-"Redownload Last Saved Settings" brings back the pre-edit layout; editing
-values the in-game Edit UI could not produce; other resolutions or UI
-scales; starting on a second PC.
+"Redownload Last Saved Settings" brings back the pre-edit layout; positions
+the in-game Edit UI could not produce; other resolutions or UI scales;
+starting on a second PC.
+
+One value the Edit UI cannot produce is tested: hiding an element the game
+only lets the player show (2026-12-18, above). It works, and the game keeps
+it on exit.
