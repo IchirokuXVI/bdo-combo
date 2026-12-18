@@ -62,8 +62,8 @@ def slots(layout_id):
 def ui_index(kind, n):
     if kind == "cd":  # format.md: Index = 128 + SlotNo (0-9), 138 + SlotNo (10-19)
         return 128 + n if n < 10 else 138 + n
-    key = n - 1       # format.md: Key 0 = Index 100, Key k = 90 + k (1-9)
-    return 100 if key == 0 else 90 + key
+    key = n - 1       # format.md: Key 0 = Index 100, Key 10 = Index 110, Key k = 90 + k otherwise
+    return 100 if key == 0 else 110 if key == 10 else 90 + key
 
 
 def f32(x):
