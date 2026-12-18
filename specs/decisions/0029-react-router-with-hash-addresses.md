@@ -1,8 +1,8 @@
 # 0029: React Router, with hash addresses
 
-Status: proposed
+Status: accepted
 Date: 2026-12-18
-Decided by: project owner (answer of 2026-12-18; waiting for acceptance)
+Decided by: project owner
 
 ## Context
 

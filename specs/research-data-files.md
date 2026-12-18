@@ -1,6 +1,6 @@
 # Research data files: combos.json and layouts.json
 
-Status: draft
+Status: accepted
 Last updated: 2026-12-18
 
 The shape of the two data files that hold every string, combo, loop,
