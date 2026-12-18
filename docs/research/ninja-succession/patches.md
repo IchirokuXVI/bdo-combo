@@ -1,7 +1,8 @@
 # Succession Ninja: patches that affect our data
 
-Checked: 2026-12-15. Region: NA/EU. Source: the official Updates board,
-every "Patch Notes" post from 2025-06-05 to 2026-12-10 (about 75 posts),
+Checked: 2026-12-18 (the 2026-12-17 post; everything older on 2026-12-15).
+Region: NA/EU. Source: the official Updates board,
+every "Patch Notes" post from 2025-06-05 to 2026-12-17 (about 76 posts),
 read for the Ninja section and any all-class combat or stat section.
 Board: https://www.naeu.playblackdesert.com/en-US/News/Notice?boardType=2.
 Post link pattern:
@@ -34,9 +35,11 @@ stale).
 | **2026-10-08** | 10678 | Base stats unified for all classes; class differences moved into a level passive; level cap 75; Ninja HP and WP raised; new common skill Godslayer: Force Palm | **unknown**: the notes never mention attack or casting speed | base stats only |
 | 2026-10-22 | 10726 | PvP minimum AP | no | no |
 | 2026-11-12 | 10812 | Block Jump landing fix; Force Palm Boss Suppress gauge | no | no |
+| 2026-12-17 | 10989 | No Ninja skill change and no all-class combat change (Ninja is named only in quest lists). AP +2 and DP +2 from main quests now come from Olvia Academy quests; Agent only: weapon AP ratios and protections | no | no |
 
 Posts read with no Ninja or all-class combat change are listed in the
-research session's agent report; none after 2026-11-12 touches Ninja.
+research session's agent report; none after 2026-11-12 touches Ninja
+(2026-12-10, post 10931, was read on 2026-12-15; 2026-12-17 on 2026-12-18).
 
 The fan change log (S02) misses 2025-08-28, 2025-08-07, 2025-09-04,
 2026-03-26, 2026-04-30 and 2026-07-09. This settles the "Patch baseline"

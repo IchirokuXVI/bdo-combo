@@ -1,7 +1,7 @@
 {
- "checked": "2026-12-16",
+ "checked": "2026-12-18",
  "region": "NA/EU",
- "patch": "live as of 2026-12-16",
+ "patch": "live as of 2026-12-18",
  "skills": {
   "BH1": {"name": "Beheading the Dead, first hit", "short": "Beheading", "row": null, "of": "BH"},
   "BH": {"name": "Beheading the Dead", "short": "Beheading", "row": "T16"},

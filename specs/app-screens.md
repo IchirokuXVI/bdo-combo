@@ -144,7 +144,9 @@ can still change.
 | Until saving exists, Save is shown "not available" and the navbar shows "Library" with no count. Owner, 2026-12-18 | Browse, navigation |
 | A combo or layout card with no DPS or duration shows the number of skills instead ([decision 0027](decisions/0027-combos-and-layouts-without-skill-data.md)) | Browse |
 | A card's class line: "Combo", "Combo with 1 layout", "Combo with N layouts", the same with "Loop"; "Layout for 1 combo", "Layout for N combos", and "Layout" for a layout with no combo | Browse |
-| Ordered by DPS, a combo with no DPS is shown last, as if its DPS were 0. Owner, 2026-12-18 | Browse |
+| "Order by" offers DPS and Duration. A button beside it turns the order round, so only two of the four orders show at a time. It starts on DPS, highest first. Owner, 2026-12-18 | Browse |
+| A combo with no DPS or no duration is ordered as if that figure were 0: last with the highest first, first when the order is turned round. Owner, 2026-12-18 | Browse |
+| A combo with times and no damage shows its duration and no DPS. A community combo (B1 to B4) has its timings off for now, so it counts as a combo with no times. A combo with damage and no times shows the number of skills on its card; its own page shows its total damage and the share of each skill ([dps-method.md](dps-method.md), "What is shown when data is missing"). Owner, 2026-12-18 | Browse, combo page |
 | The Class field lists every class of the game ([classes.md](../docs/research/classes.md)), not only the classes with content | Browse |
 | The Browse filters are kept in the address, so Back and a reload keep them ([decision 0029](decisions/0029-react-router-with-hash-addresses.md)) | Browse |
 
@@ -162,4 +164,5 @@ can still change.
 - Smallest and largest spacing the steppers allow, and the step.
 - What is picked when no screenshot has exactly the user's resolution.
 - Is a loop that breaks at its restart shown grey from the first skill?
-- Where a combo with no duration goes when Browse is ordered by duration.
+- Combos with the same figure, such as several with none: which comes
+  first. For now they keep the order of the data file.

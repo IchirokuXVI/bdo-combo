@@ -19,7 +19,8 @@ decided yet: the project name, and what writes the game's files
 
 ## Scope now
 
-- Research and screen design. No application code.
+- Research, screen design and the interface, built from the approved
+  screens ([app-screens.md](app-screens.md)). Application code is in `src/`.
 - One class and spec: Succession Ninja.
 - First question to answer: how well can an LLM (a) research BDO combos,
   (b) build a combo, (c) generate or edit a BDO UI file. Work so far covers (a)

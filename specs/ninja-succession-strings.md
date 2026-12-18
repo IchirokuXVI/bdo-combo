@@ -1,7 +1,7 @@
 # Succession Ninja: strings, openers and the community combo
 
 Status: draft
-Last updated: 2026-12-16
+Last updated: 2026-12-18
 
 The building blocks for Succession Ninja and the community combo C1.
 Region NA/EU, PvE. All numbers are `computed` with
@@ -117,22 +117,22 @@ Output of `python scripts/research/ninja_combo_search.py --strings` (second tabl
 | id | skills | inputs | frames (best) | exit to | time_s | damage_pct | dps_pct_s | cooldowns started (s) |
 |---|---|---|---|---|---|---|---|---|
 | ST01 | Shuriken Malice, Evasive Shuriken Malice | Q ; A/D + Q | 3 + 23 | Shadow Stomp | 0.451 | 51316.20 | 113867 | Malice 4, Evasive Malice 7 |
-| ST02 | Shadow Slash, Heart Aiming, Evasive Shuriken Malice | A/D + LMB ; LMB + RMB ; A/D + Q | 8 + 11 + 23 | Shadow Stomp | 0.728 | 76936.36 | 105682 | Shadow Slash 3, Heart Aiming 10, Evasive Malice 7 |
-| ST03 | Fatal Blow, Shadow Slash, Heart Aiming, Evasive Shuriken Malice | W + LMB + RMB ; A/D + LMB ; LMB + RMB ; A/D + Q | 11 + 8 + 11 + 30 | Blade Spin | 1.040 | 97418.12 | 93671 | Fatal Blow 6, Shadow Slash 3, Heart Aiming 10, Evasive Malice 7 |
+| ST02 | Shadow Slash, Heart Aiming, Evasive Shuriken Malice | A/D + LMB ; LMB + RMB ; A/D + Q | 8 + 11 + 23 | Shadow Stomp | 0.728 | 81798.66 | 112361 | Shadow Slash 3, Heart Aiming 10, Evasive Malice 7 |
+| ST03 | Fatal Blow, Shadow Slash, Heart Aiming, Evasive Shuriken Malice | W + LMB + RMB ; A/D + LMB ; LMB + RMB ; A/D + Q | 11 + 8 + 11 + 30 | Blade Spin | 1.040 | 105357.87 | 101306 | Fatal Blow 6, Shadow Slash 3, Heart Aiming 10, Evasive Malice 7 |
 | ST04 | Blade Spin, Fox Claw, Black Moonlight | quick slot ; Shift + RMB ; Shift + C | 33 + 30 + 37 | Ghost Claw | 1.733 | 195599.69 | 112846 | Blade Spin 10, Fox Claw 6, Black Moonlight 10 |
 | ST05 | Fox Claw, Beheading the Dead | Shift + RMB ; Shift + E | 30 + 52 | Black Moonlight | 1.421 | 119838.42 | 84314 | Fox Claw 6, Beheading 10 |
 | ST06 | Shuriken Malice, Shadow Stomp, Cut Throat | Q ; S + E ; F | 13 + 21 + 17 | Malice | 0.884 | 80765.95 | 91364 | Malice 4, Shadow Stomp 6, Cut Throat 7 |
-| ST07 | Cut Throat, Decapitation, Moon Dive, Smokescreen | F ; Shift + Z ; Shift + X ; Space | 20 + 57 + 38 + 15 | Fatal Blow | 2.253 | 174631.81 | 77499 | Cut Throat 7, Decapitation 12, Moon Dive 12, Smokescreen 10 |
+| ST07 | Cut Throat, Decapitation, Moon Dive, Smokescreen | F ; Shift + Z ; Shift + X ; Space | 20 + 57 + 38 + 15 | Fatal Blow | 2.253 | 178310.50 | 79132 | Cut Throat 7, Decapitation 12, Moon Dive 12, Smokescreen 10 |
 | ST08 | Ghost Claw | quick slot | 48 | any | 0.832 | 70221.58 | 84401 | Ghost Claw 12 |
 | ST09 | Shuriken Flight | S + Q, then LMB or RMB | 42 | any | 0.728 | 75990.46 | 104383 | Shuriken Flight 7 |
-| ST10 | Fatal Blow, Red Rain | W + LMB + RMB ; S + RMB | 11 + 71 | any | 1.421 | 103862.20 | 73074 | Fatal Blow 6, Red Rain 8 |
+| ST10 | Fatal Blow, Red Rain | W + LMB + RMB ; S + RMB | 11 + 71 | any | 1.421 | 107197.42 | 75420 | Fatal Blow 6, Red Rain 8 |
 | ST11 | Cut Throat, Smokescreen | F ; Space | 16 + 15 | Fatal Blow | 0.537 | 47274.84 | 87980 | Cut Throat 7, Smokescreen 10 |
 | ST12 | Evasive Shuriken Malice, Shadow Stomp, Cut Throat | A/D + Q ; S + E ; F | 23 + 21 + 17 | Malice | 1.057 | 80765.95 | 76386 | Evasive Malice 7, Shadow Stomp 6, Cut Throat 7 |
 | ST13 | Blade Spin, Shuriken Flight | quick slot ; S + Q, then LMB or RMB | 34 + 42 | any | 1.317 | 149890.26 | 113783 | Blade Spin 10, Shuriken Flight 7 |
 | ST14 | Fox Claw | Shift + RMB | 29 | any but a flow | 0.503 | 43769.70 | 87075 | Fox Claw 6 |
 | ST15 | Fatal Blow | W + LMB + RMB | 11 | any but Fox Claw | 0.191 | 20481.76 | 107422 | Fatal Blow 6 |
-| ST16 | Decapitation, Moon Dive, Smokescreen, Beheading the Dead | Shift + Z ; Shift + X ; Space ; Shift + E | 57 + 38 + 15 + 52 | any | 2.808 | 215315.83 | 76679 | Decapitation 12, Moon Dive 12, Smokescreen 10, Beheading 10 |
-| ST17 | Red Rain, Dark Frenzy | S + RMB ; S + C | 69 + 129 | any | 3.432 | 170886.30 | 49792 | Red Rain 8, Dark Frenzy 7 |
+| ST16 | Decapitation, Moon Dive, Smokescreen, Beheading the Dead | Shift + Z ; Shift + X ; Space ; Shift + E | 57 + 38 + 15 + 52 | any | 2.808 | 225840.70 | 80428 | Decapitation 12, Moon Dive 12, Smokescreen 10, Beheading 10 |
+| ST17 | Red Rain, Dark Frenzy | S + RMB ; S + C | 69 + 129 | any | 3.432 | 175261.59 | 51067 | Red Rain 8, Dark Frenzy 7 |
 
 A string has no cap on its length. In ST07 each skill cancels the end of
 the one before, in the order seen in footage (Decapitation, then Moon

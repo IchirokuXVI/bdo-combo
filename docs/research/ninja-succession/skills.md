@@ -1,7 +1,8 @@
 # Succession Ninja: skill data
 
-Checked: 2026-12-14; Table 3 added 2026-12-15. Region: NA/EU. Mode: PvE.
-Patch: live as of 2026-12-14. Newest Ninja entry in the Class Hub change log
+Checked: 2026-12-14; Table 3 added 2026-12-15; 18 rows of Table 1 checked
+again 2026-12-18. Region: NA/EU. Mode: PvE.
+Patch: live as of 2026-12-18 (Table 1, those 18 rows), 2026-12-14 (the rest). Newest Ninja entry in the Class Hub change log
 is 2026-11-12 (source S02).
 
 Two tables. Table 1 is what the game tooltip says about each skill (source
@@ -20,6 +21,10 @@ sheet). Source ids are in [`../sources.md`](../sources.md). Terms are in
 - Protection: SA super armor, FG forward guard, INV invincible.
 - Every row: source S04, checked 2026-12-14, page
   `https://bdocodex.com/us/skill/<codex_id>/`.
+- Read again on 2026-12-18, after the 2026-12-17 patch: hits, crit bonus,
+  cooldown and timed effects of the 18 skills the combos use (ids 4711, 4723,
+  6796, 4704, 4707, 2078, 4721, 4715, 2756, 2811, 4720, 4038, 4719, 4724,
+  4722, 3111, 4725, 4701). All as below; nothing changed.
 
 | codex_id | skill | input | hits | base_pct_total | crit_bonus_pct | cooldown_s | protection | effects | cost |
 |---|---|---|---|---|---|---|---|---|---|
