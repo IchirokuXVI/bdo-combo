@@ -115,6 +115,7 @@ can still change.
 | A new slot takes the lowest free number | Layout tab |
 | A slot is removed from the box beside it, or from the dialog that chooses its skill | Layout, Skill of a slot |
 | A slot with no skill counts as not used, so it is hidden in game | Layout tab |
+| A slot with a skill is shown in game when the layout is applied, even if the game had it hidden | Layout tab, Apply layout |
 | A layout with duplicates can still be saved; the Library says why it cannot be applied | Layout tab, Library |
 | The quickslot choice also writes the keys; without it no key is written | Apply layout |
 

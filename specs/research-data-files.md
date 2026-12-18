@@ -85,7 +85,9 @@ A list, in this order: strings, combos, loops, community combos.
 `dx`, `dy`: the slot icon's top-left corner from the screen centre, px at
 UI scale 1.00 and touching spacing (`docs/research/ui-file/format.md`).
 A quickslot's box sits 15 px higher than its icon. Slots not listed are
-hidden. A slot holds only these four fields.
+hidden. A listed slot that holds a skill is shown when the layout is
+written to the game, even if the game had it hidden
+([product.md](product.md)). A slot holds only these four fields.
 
 ### `links`
 
