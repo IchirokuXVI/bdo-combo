@@ -1,0 +1,39 @@
+# Checks that a pull request title follows Conventional Commits, as AGENTS.md
+# says. A separate file, so that editing a title does not run every check.
+# Rulesets require the job by its id, `pr-title`: do not give it a `name:`.
+name: pr-title
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+    branches: [main, production]
+
+permissions: {}
+
+concurrency:
+  group: pr-title-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  pr-title:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check the title
+        # The title comes in through env, never inside the script,
+        # so a title cannot run commands.
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          export LC_ALL=C
+          re='^(feat|fix|docs|refactor|test|chore)(\([a-z0-9-]+\))?!?: [a-z0-9].*[^. ]$'
+          if [[ $TITLE =~ $re ]]; then
+            echo "Title is fine: $TITLE"
+          else
+            echo "::error::The title does not follow the expected form: $TITLE"
+            echo "Expected: type(scope): summary, for example 'feat(ninja): start loop EL on fatal blow'."
+            echo "type is one of feat, fix, docs, refactor, test, chore; the scope is optional;"
+            echo "add ! before the colon for a breaking change; the summary starts in lower case"
+            echo "and does not end with a full stop. See 'Pull request titles' in AGENTS.md."
+            exit 1
+          fi

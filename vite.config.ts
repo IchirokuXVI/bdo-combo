@@ -6,6 +6,9 @@ import { playwright } from '@vitest/browser-playwright'
 import { defineConfig } from 'vite'
 
 export default defineConfig({
+  // The site's path on GitHub Pages (https://ichirokuxvi.github.io/bdo-combo/).
+  // It changes if the repository is renamed.
+  base: '/bdo-combo/',
   plugins: [react()],
   test: {
     projects: [
