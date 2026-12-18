@@ -11,8 +11,8 @@ Rules for writing and maintaining specs are in [`../AGENTS.md`](../AGENTS.md).
 | [design-standard.md](design-standard.md) | Colours, text, sizes, parts and rules every screen follows | accepted |
 | [ui-workflow.md](ui-workflow.md) | How a screen is designed, built in Storybook and changed | accepted |
 | [glossary.md](glossary.md) | BDO and project terms | draft |
-| [dps-method.md](dps-method.md) | The formula and assumptions used for every DPS number | draft |
-| [ninja-succession-timings.md](ninja-succession-timings.md) | Succession Ninja skill times and link rules used to build combos | draft |
+| [dps-method.md](dps-method.md) | The formula and assumptions used for every DPS number | accepted |
+| [ninja-succession-timings.md](ninja-succession-timings.md) | Succession Ninja skill times and link rules used to build combos | accepted |
 | [ninja-succession-strings.md](ninja-succession-strings.md) | Succession Ninja strings, openers (with the every-buff openers OP4 to OP6) and the community combo C1 | draft |
 | [research-data-files.md](research-data-files.md) | Shape of combos.json, layouts.json and saved layout designs (version 2) | accepted |
 
@@ -53,5 +53,6 @@ Research findings are not specs. They live in
 | [0028](decisions/0028-fonts-and-styling.md) | Fonts are served with the app; components use SCSS modules | accepted |
 | [0029](decisions/0029-react-router-with-hash-addresses.md) | React Router, with hash addresses | accepted |
 | [0030](decisions/0030-layout-page-shows-every-slot.md) | The layout view shows every slot, and can be zoomed and moved | accepted |
+| [0031](decisions/0031-dps-in-typescript-and-one-skill-data-file.md) | The app computes DPS in TypeScript, from one skill data file | accepted |
 
 Template: [decisions/TEMPLATE.md](decisions/TEMPLATE.md)

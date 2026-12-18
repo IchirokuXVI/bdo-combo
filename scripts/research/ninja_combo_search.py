@@ -73,7 +73,7 @@ def full(a):
     return WHOLE.get(a,GEN[a])
 # entry rules: allowed predecessors (None = any)
 ENTRY={'HA':{'SS'},'BH':{'FC','SM'},'BM':{'FC','BH','SS','SM'},'ST':{'M','EM','SF','CT','SM','FB'},
-'FC':{'BS','BM','BH','RR','SS','ST','SM','SF','FB'},'BH1':set()}
+'FC':{'BS','BM','BH','RR','SS','ST','SM','SF','FB','DF'},'BH1':set()}
 
 # Pairs (first-second) timed at 60 fps in S06, S12, S13 or S14.
 STRONG="""BH1-M M-FB FB-SS SS-HA HA-EM EM-BS BS-FC FC-BM BM-GC GC-SF SF-M M-ST ST-CT CT-DC DC-MD MD-SM SM-FB FB-RR RR-M M-EM
