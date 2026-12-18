@@ -3,6 +3,8 @@
 Checked: 2026-12-14. Region: NA (the file's own `Watermark Service="_NA"`).
 Patch: live client on that date; exact patch number `unverified`.
 Method: read-only inspection of one player's settings files, game running.
+Visibility and five more `Index` rows added 2026-12-18 (the game then showed
+the server `EU_Balenos3`; the file's watermark was not re-read).
 Screen: 3440 x 1440, windowed, UI scale 1.00 (from `GameOption.txt`:
 `width`, `height`, `windowed`, `uiScale`).
 
@@ -84,7 +86,7 @@ Index IsShow [WindowIndex IsUsing|IsOpen IsCombinedToMainPanel] PendingType PosX
 | Attribute | Type | Meaning | Status |
 |---|---|---|---|
 | `Index` | int | Which UI element. Numbers only, no names | observed |
-| `IsShow` | bool | Element visible | unverified |
+| `IsShow` | bool | Element visible. Read at game start for every positioned entry, see [Visibility](#visibility-isshow) | confirmed 2026-12-18 |
 | `WindowIndex` | int 0 to 4 | Only on `Index` 32, five entries. Sub-window number (chat windows, see extras) | unverified |
 | `IsUsing` (live) / `IsOpen` (presets) | bool | Only on `Index` 32 | unverified |
 | `IsCombinedToMainPanel` | bool | Only on `Index` 32 | unverified |
@@ -147,7 +149,35 @@ when the resolution changes; a preset is a plain snapshot.
 | 128 to 137 | Skill cooldown slots, `SlotNo` 0 to 9 (`Index = 128 + SlotNo`), each 50 x 50 | See below; all 20 seen in game on the Ninja, 2026-12-15 | confirmed |
 | 148 to 157 | Skill cooldown slots, `SlotNo` 10 to 19 (`Index = 138 + SlotNo`), each 50 x 50 | See below; all 20 seen in game on the Ninja, 2026-12-15 | confirmed |
 | 91 to 110 | The other set of 20 slots, each 50 x 65, each with `IsPinHold`. Written in the order 100, 91 to 99, 110, 101 to 109 | Quickslots. The user confirmed five quickslots at the positions of `Index` 91, 92, 93, 95, 100; the Kunoichi file has `Key` 0, 1, 2, 3, 5 filled. Fits `Key` 0 = 100, `Key` k = 90 + k for 1 to 9, and by the write order `Key` 10 = 110, `Key` k = 90 + k for 11 to 19 | partly confirmed; per-key mapping fitted on one character |
+| 139 | The row of icons at the left edge under the HP bar: mount, pets, maids and others. At `LeftTop` 0, 139 | Named by the user from the screenshots of 2026-12-18 | confirmed |
+| 9 | Minimap, 320 x 280 at `RightTop` 327, 20 | Carries `Zoom`, `Alpha`, `SizeX`, `SizeY`; the minimap is at that place in the screenshots of 2026-12-18 | fitted |
+| 114 | The row of round icons along the top, right of the HP bar, at `LeftTop` 505, 5 | Position only, same screenshots | unverified |
+| 141 | The menu icons at the top right, left of the minimap, at `RightTop` 827, 0 | Position only, same screenshots | unverified |
+| 123 | Something beside the minimap, at `RightTop` 405, 70 | Shown in the same screenshots; not told apart | unverified |
 | all others | unknown | | unverified |
+
+The HP bar is none of the 85 entries with a position: it stayed on screen
+with all of them hidden (2026-12-18). It is either not in the file or one of
+the four shown entries without a position, `Index` 3, 86, 87, 138
+(`unverified`).
+
+## Visibility (`IsShow`)
+
+Checked 2026-12-18, EU, 3440 x 1440, UI scale 1.00, game closed for the
+write. Method and file state:
+[`edit-experiments.md`](edit-experiments.md), row of 2026-12-18.
+
+| Statement | Evidence | Status |
+|---|---|---|
+| The game reads `IsShow` at start for every entry with a position, not only slots | All 45 shown entries with a position were set to `false`. After the start none was on screen until the user turned some back on (user report; four screenshots show no chat, no quest list, no slots) | confirmed |
+| The file can hide elements that the in-game Edit UI cannot hide | Of the five entries the user turned back on (`Index` 9, 114, 123, 139, 141), the user reports that the game offers no way to hide four of them; only `Index` 139 can be hidden in game. All five were hidden by the file | confirmed by user report |
+| The game lets the user show such an element again | The user turned the four back on in game. On exit the game wrote them `IsShow="true"` with their positions unchanged | observed |
+| The game keeps a file-made `false` it was not asked to change | On that exit the other 40 entries were written back `IsShow="false"` | observed |
+| Entries without a position | `Index` 3, 86, 87, 138 were left `true`. Whether `false` hides anything there is not tested | unverified |
+
+So a tool that writes this file can offer a "hide" for elements the game
+only lets the player show. Which elements the Edit UI cannot hide is known
+for those four only.
 
 Quickslot entries in the character file (`observed`, 2026-12-15, all
 character files): an empty slot is `QuickEmpty Key Position KeyboardKey Memo`;
@@ -259,5 +289,10 @@ Not stored in any file under `Documents\Black Desert` (`observed` 2026-12-15: se
 - What `.bdcp` contains and whether it overrides the XML.
 - Whether any local file holds character names or classes.
 - Which in-game preset slot each `UISettingPresetN` is.
+- Which entry, if any, is the HP bar, and what `Index` 3, 86, 87, 138 are.
+- The full list of elements the Edit UI cannot hide (four known: `Index` 9,
+  114, 123, 141), and what `Index` 114, 123 and 141 are by name.
+- Whether a preset entry's `IsShow="false"` hides such an element when the
+  preset is loaded in game.
 - How the base skill number that keys a memo relates to the rank id (Fox
   Claw 4720 to 958): needed to write memos for skills not yet seen in a file.
