@@ -1,0 +1,63 @@
+// Every value of the design standard (specs/design-standard.md), once.
+// Names follow the standard's tables. Components read these properties and
+// never type a colour, size or spacing themselves (decision 0028).
+:root {
+  // Colours
+  --color-page: #121917;
+  --color-panel: #1c2622;
+  --color-raised: #26332d;
+  --color-line: #34443c;
+  --color-border: #6f8279;
+  --color-quiet-text: #a9b8b0;
+  --color-text: #eef3ef;
+  --color-accent: #f2a93b;
+  --color-faster: #7fe0ae;
+  --color-black: #000000;
+
+  // Text
+  --font-text: 'Barlow', system-ui, sans-serif;
+  --font-title: 'Barlow Condensed', 'Barlow', system-ui, sans-serif;
+  --text-56: 56px;
+  --text-40: 40px;
+  --text-28: 28px;
+  --text-22: 22px;
+  --text-18: 18px;
+  --text-16: 16px;
+  --text-14: 14px;
+  --weight-400: 400;
+  --weight-500: 500;
+  --weight-600: 600;
+
+  // Spacing
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+
+  // Corners
+  --corner-icon: 2px;
+  --corner-control: 4px;
+  --corner-panel: 6px;
+
+  // Lines
+  --line-1: 1px;
+  --line-2: 2px;
+  --line-3: 3px;
+
+  // Sizes
+  --height-pressable: 44px;
+  --icon-list: 32px;
+  --icon-strip: 44px;
+  --width-page: 1320px;
+  --width-dialog-small: 520px;
+  --width-dialog-wide: 1160px;
+  --width-slot-box: 264px;
+
+  // Page header
+  --height-navbar: 64px;
+  --emblem-side: 36px;
+  --emblem-middle: 50px;
+}

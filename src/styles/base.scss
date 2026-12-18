@@ -1,0 +1,12 @@
+@use 'tokens';
+
+body {
+  margin: 0;
+  background: var(--color-page);
+  color: var(--color-text);
+  color-scheme: dark;
+  font-family: var(--font-text);
+  font-weight: var(--weight-400);
+  font-size: var(--text-16);
+  line-height: 1.5;
+}

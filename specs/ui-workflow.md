@@ -1,7 +1,7 @@
 # UI workflow
 
 Status: accepted
-Last updated: 2026-12-17
+Last updated: 2026-12-18
 
 How a screen is designed, built and changed. The owner decided that designs
 are made in Claude Design and saved as web pages
@@ -66,9 +66,22 @@ In the code:
 | Same result every time | fixed data, no randomness, no clock, no network, no game files |
 | Realistic data | real skill and combo names from the research files |
 | Pages take their data from outside | reading files and state stays in one wrapper, so a page can be shown with made-up data |
-| Values from the standard | colours, sizes and spacing come from shared names, never typed into a component |
+| Values from the standard | colours, sizes and spacing come from the custom properties in `src/styles/tokens.scss`, never typed into a component ([decision 0028](decisions/0028-fonts-and-styling.md)) |
+| Phone styles | through the `phone` mixin of `src/styles/_mixins.scss`, never a width of the component's own |
 | Say when to use it | each component has a short description: what for, and what to use instead |
 | Use only what is documented | never invent an option of a component; if one is missing, say so |
+
+## Folders in `src/`
+
+| Folder | Holds |
+|---|---|
+| `src/styles/` | the shared values (`tokens.scss`), the mixins (`_mixins.scss`), the base styles and fonts, and the "Design standard" story |
+| `src/components/<Name>/` | `<Name>.tsx`, `<Name>.module.scss`, `<Name>.stories.tsx` |
+| `src/pages/` | one folder per page, laid out like a component |
+
+Storybook's viewports `desktop` (1440 px) and `phone` (390 px) are the two
+widths of the checks. A page or the header sets `layout: 'fullscreen'` in
+its stories; a smaller part keeps the default.
 
 ## Tests
 

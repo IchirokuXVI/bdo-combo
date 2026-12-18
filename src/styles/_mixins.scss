@@ -1,0 +1,35 @@
+// What a custom property cannot give: the phone width for media queries,
+// and pieces of style shared by several components (decision 0028).
+
+// Phone layout: narrower than 768 px (design standard, "Sizes").
+$phone-max: 767px;
+
+@mixin phone {
+  @media (max-width: $phone-max) {
+    @content;
+  }
+}
+
+// Amber glow under the current page or tab (design standard, "Page header").
+@mixin current-glow {
+  background: radial-gradient(
+    ellipse 50% 85% at 50% 100%,
+    color-mix(in srgb, var(--color-accent) 30%, transparent),
+    transparent
+  );
+}
+
+// Title type: Barlow Condensed 600.
+@mixin title-font($size) {
+  font-family: var(--font-title);
+  font-weight: var(--weight-600);
+  font-size: $size;
+}
+
+// A square turned into a diamond.
+@mixin diamond($size) {
+  flex: none;
+  width: $size;
+  height: $size;
+  transform: rotate(45deg);
+}

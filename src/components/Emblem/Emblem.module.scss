@@ -1,0 +1,92 @@
+@use '../../styles/mixins' as *;
+
+// Three diamonds in a row, the middle one larger and in front. Their
+// centres are half a side plus half a middle apart.
+.emblem {
+  --step: calc((var(--emblem-side) + var(--emblem-middle)) / 2);
+  position: relative;
+  display: block;
+  flex: none;
+  width: calc(3 * var(--emblem-middle));
+  height: calc(var(--space-48) + var(--space-32));
+}
+
+.diamond {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  box-sizing: border-box;
+  overflow: hidden;
+  translate: -50% -50%;
+  rotate: 45deg;
+  background: linear-gradient(135deg, var(--color-line), var(--color-panel));
+  box-shadow:
+    0 0 0 var(--line-3) var(--color-page),
+    0 0 0 calc(var(--line-3) + var(--line-1)) var(--ring),
+    var(--space-4) var(--space-4) var(--space-12) var(--space-4)
+      color-mix(in srgb, var(--color-black) 70%, transparent);
+}
+
+.side {
+  --ring: var(--color-line);
+  z-index: 1;
+  width: var(--emblem-side);
+  height: var(--emblem-side);
+  border: var(--line-1) solid;
+  border-color: var(--color-quiet-text) var(--color-line) var(--color-line)
+    var(--color-quiet-text);
+}
+
+.left {
+  margin-left: calc(-1 * var(--step));
+}
+
+.right {
+  margin-left: var(--step);
+}
+
+.middle {
+  --ring: var(--color-border);
+  z-index: 2;
+  width: var(--emblem-middle);
+  height: var(--emblem-middle);
+  border: var(--line-2) solid;
+  border-color: var(--color-text) var(--color-border) var(--color-border)
+    var(--color-text);
+}
+
+// A skill icon fills the diamond, turned back upright.
+.icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 140%;
+  height: 140%;
+  translate: -50% -50%;
+  rotate: -45deg;
+}
+
+// A page's own symbol, upright in the middle diamond.
+.symbol {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--text-28);
+  height: var(--text-28);
+  translate: -50% -50%;
+  rotate: -45deg;
+  fill: none;
+  stroke: var(--color-text);
+  stroke-width: var(--line-2);
+}
+
+// The ornament in a side diamond, beside a page's symbol.
+.ornament {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--space-8);
+  height: var(--space-8);
+  translate: -50% -50%;
+  background: var(--color-border);
+}
