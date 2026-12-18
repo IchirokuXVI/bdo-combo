@@ -46,8 +46,7 @@ When this plan and a spec disagree, the spec wins. Stop and report.
 
 - One branch and one pull request into `main`. Suggested branch:
   `feat/combo-page`. Suggested title: `feat: add the combo and layout page`.
-- Step 1 needs the owner. Do not start step 3 before the owner has answered
-  it. Step 9 also waits for an approved design (step 1, question 10).
+- Step 9 waits for the owner's answer to the open question of step 1.
 - Before editing any file, invoke the skills `component-docs` and
   `write-stories`, as the Storybook section of `AGENTS.md` says. Reuse
   `Button`, `Navbar`, `PageHeader`, `Emblem`, `Tabs`, `SkillIcon`,
@@ -95,45 +94,34 @@ What the mocks show, as text:
 
 ## Steps
 
-### 1. Ask the owner (before any code)
+### 1. The owner's answers
 
-Ask each question with its suggestion, and write each answer where the
-last column says. Rows added to "Details that come from the approved mocks"
-in `app-screens.md` name the owner and the date, as the Browse rows do.
+The owner answered on 2026-12-18. The answers are in `app-screens.md`
+("Details that come from the approved mocks") and the `about` field in
+`research-data-files.md`, written with this plan. In short:
 
-| # | Question | Suggestion | Goes in |
-|---|---|---|---|
-| 1 | Addresses of the page | `#/combo/ninja-succession/C1` for a combo, `#/layout/ninja-succession:c1` for a layout; `?tab=layout` keeps the tab, so Back and a reload keep it (decision 0029) | `app-screens.md` |
-| 2 | Which layout a combo's page shows, and which combo a layout's page plays | the first link in `links`, as the card does. Picking another is "Change layout" (plan 6) | `app-screens.md` |
-| 3 | Title of a layout's page | the layout's name, with the details "Layout for 1 combo" (the card's class line); a combo's page has the combo's name | `app-screens.md` |
-| 4 | The paragraph under the figures | an optional `about` field in `combos.json`, written by the owner; no paragraph when it is missing. This changes a data shape: `research-data-files.md` and `research_data.py` in the same change | `research-data-files.md` |
-| 5 | Playing a combo with no times (B1 to B4) | the play controls are "not available" and the bar says why ("No timings for this combo yet"); Now and Next show the first two skills | `app-screens.md` |
-| 6 | Quickslot keys, before keys can be set | the key column is left out and "Import my keybinds" is "not available"; keys come with plan 6 or 8 (decision 0014) | `app-screens.md` |
-| 7 | Smallest and largest spacing, and the step (an open question of `app-screens.md`) | 0% to 100%, in steps of 10% | `app-screens.md`, removing the open question |
-| 8 | Play speeds | 0.25x, 0.5x, 1x; starts on 1x | `app-screens.md` |
-| 9 | The options menu while nothing can be edited | View grid works (it changes only what is shown); Snap to grid, Change the screenshot and Remove the screenshot are "not available" | `app-screens.md` |
-| 10 | The zoom and move controls and "+N outside" (decision 0030 says they need a design) | the owner draws them in Claude Design, in the bar under the layout; saved as `docs/design/screens/38-layout-zoom.html` | `docs/design/`, `app-screens.md` |
-| 11 | The background of the layout and full screen until a screenshot with no game UI exists | the same flat background as the cards (Raised), over the whole view | the Browse row in `app-screens.md`, widened to every layout view |
-| 12 | Full screen | a view over the whole window inside the app, closed with Close or Escape; not the browser's full screen mode | `app-screens.md` |
+| Topic | Answer |
+|---|---|
+| Addresses | `#/combo/ninja-succession/C1`, `#/layout/ninja-succession:c1`, `?tab=layout` |
+| Layout of a combo, combo of a layout | the first link |
+| Title of a layout's page | the layout's name, with the card's class line |
+| Paragraph under the figures | the combo's optional `about`; none when missing. No combo has one yet |
+| A combo with no times | play controls "not available", "No timings for this combo yet" |
+| Quickslot keys | no key column; "Import my keybinds" not available |
+| Rows and Columns | 0% to 100%, steps of 5% |
+| Play speeds | 0.25x, 0.5x, 1x; starts on 1x |
+| Options menu | View grid works; the other three are not available |
+| Zoom and move | no controls: drag the background to move, scroll wheel to zoom, two fingers on a phone. Unlocked, a press very near a slot drags the slot (plan 6) |
+| Background | the flat background of the cards, in every layout view |
+| Full screen | a view over the whole window inside the app; Close or Escape |
 
-The mocks also show these details. Write them down as part of the target
-(no question needed, unless the owner objects):
+Also written there from the mocks: the cooldown number on an icon, the
+change in DPS after each step, the Press column, the slot a step lights,
+and a skill with no skill data.
 
-- The number on a used icon is its cooldown's seconds left, rounded up.
-  Worked example from mock 2, at 2.40 s: Beheading the Dead started at
-  0.00 s with a 10 s cooldown, so 7.60 s are left and the icon shows 8;
-  Shuriken Malice started at 0.24 s with 4 s, 1.84 s left, shows 2.
-- The change after each step's "Combo DPS so far" is
-  `so_far(n) / so_far(n − 1) − 1`, one decimal, with its sign; step 1 has
-  none. Mock 2: 117,143 / 156,735 − 1 = −25.3%.
-- The Press column takes the link's `inputs` first, then the layout's
-  `inputs`, then `input` from `skills.json` (`research-data-files.md`);
-  `quick slot` is shown as "Quick slot".
-- The slot a step uses comes from the link's `steps`. With no `steps`, it
-  is the first slot that holds the skill or the skill it is a part of
-  (`of`: `BH1` is in the slot of `BH`).
-- A skill with no entry in `skills.json` shows its name only, with no input
-  or cooldown (decision 0027).
+Still open, needed before step 9: how the user goes back to the view
+that shows every slot (decision 0030, point 2). Suggest a double click on
+the background, and ask. "+N outside" is still shown (point 3).
 
 ### 2. Data for the page
 
@@ -146,9 +134,9 @@ take their data from outside).
   of `app-screens.md` with nothing left out; take the expected boxes by
   hand from the rule.
 - **What the page shows** for a combo or a layout: name, class line, the
-  shown layout and combo (answer 2), each step's skill, icon, press, slot,
-  and the figures from `scoreCombo`, with the change in DPS described
-  under step 1. `researchData.ts` has no type yet for a link's `steps` and
+  shown layout and combo (the first link), each step's skill, icon, press, slot,
+  and the figures from `scoreCombo`, with the change in DPS of
+  `app-screens.md`. `researchData.ts` has no type yet for a link's `steps` and
   `inputs` or a layout's `inputs`: add them, named as in the spec.
 - **Playing.** Given the steps and a time: the current step, the next one,
   and each slot's cooldown seconds left. A step with no slot in the layout
@@ -160,7 +148,7 @@ Unit tests only where the test rules allow. Candidates, each with the
 mistake it catches: the cooldown number (rounding down, or counting from
 the step's end), the change in DPS (comparing with the wrong step), the
 slot of a part skill (`BH1` lighting nothing). Expected values from the
-worked examples above, never from the code's output.
+worked examples in `app-screens.md`, never from the code's output.
 
 ### 3. Parts the design standard does not have yet
 
@@ -178,10 +166,10 @@ Each with its stories and its short description, in
 | Component | Shows | States in stories | Play function |
 |---|---|---|---|
 | `Menu` | the design standard's menu under its button | closed, open, an option not available | yes: opens, Escape closes, the toggle in it turns on |
-| `Stepper` | label, minus, value in %, plus | 0%, a middle value, the largest | yes: plus and minus change the value and stop at the limits |
+| `Stepper` | label, minus, value in %, plus; 0% to 100% in steps of 5% | 0%, 35%, 100% | yes: plus and minus change the value by 5% and stop at the limits |
 | `Popover` | the light box with an icon and lines of text | a skill's damage and time | no |
 | `LayoutView` | every slot at its `dx`, `dy` with the spacing of `app-screens.md`, in the view of decision 0030; slot names on quickslots; the grid when on; the current slot's amber ring; the cooldown sweep and seconds | C1, freestyle, playing at 2.40 s, grid on with 20% spacing, a slot with no icon | no |
-| `PlayBar` | play or pause, position slider, speed, Rows and Columns, Now and Next, Unlock (not available), Full screen, options | stopped, playing, no times (answer 5), no combo | yes: play starts the clock, the slider moves Now and Next |
+| `PlayBar` | play or pause, position slider, speed, Rows and Columns, Now and Next, Unlock (not available), Full screen, options | stopped, playing, no times, no combo | yes: play starts the clock, the slider moves Now and Next |
 | `ComboFigures` | DPS, duration, total damage, skills; the missing ones left out (dps-method, "What is shown when data is missing") | C1, B1 (no times), B3 (loop) | no |
 | `DamageChart` | one bar per step, width its time, height its damage; the play line; a popover on the bar under the pointer or with focus | C1, at 2.40 s | yes: focusing a bar shows its popover |
 | `StepTable` | the columns of mock 2, or of mock 16 on a phone; the current step marked while playing | C1, B1 (damage and shares only), phone | no |
@@ -196,14 +184,14 @@ Each with its stories and its short description, in
 
 `src/pages/Combo/`: the page, its styles and stories.
 
-- Header: `PageHeader` with the title (answer 3), Share (later), Open in
+- Header: `PageHeader` with the title, Share (later), Open in
   combo builder and Save, all "not available"; the back link to Browse,
   keeping Browse's filters; the class line. `Emblem` shows the combo's first
   three different skills, or the layout symbol for a layout with no combo.
 - Computer: the layout (or the placeholder of mock 13, the same size), its
   `PlayBar`, then the tabs. Phone: only the tabs (decision 0013, point 9).
 - Combo tab: `ComboFigures`, Change combo (not available), the paragraph
-  (answer 4), `DamageChart`, `StepTable`. With no combo: the message of
+  (`about`), `DamageChart`, `StepTable`. With no combo: the message of
   mock 36 and Choose a combo (not available).
 - Layout tab: layout name, counts, Change layout (not available), View full
   screen on a phone, then the two `SlotList`s. With no layout: the
@@ -216,13 +204,13 @@ Each with its stories and its short description, in
 ### 6. Full screen
 
 Mocks 23 and 26: the `LayoutView`, Pause, position, Speed, Now and Close,
-over the whole window (answer 12). Opened from Full screen, and from View
+over the whole window. Opened from Full screen, and from View
 full screen on a phone. Close and Escape return to the page with the same
 time and speed. Stories at 1440 and at 844 x 390.
 
 ### 7. The router and Browse
 
-- Routes of answer 1; an address with an unknown combo or layout goes to
+- The addresses of `app-screens.md`; an address with an unknown combo or layout goes to
   Browse.
 - A card on Browse opens its page, with a real link (the mock's "Open …"),
   so it works with the keyboard and in a new tab. Update `Card` and its
@@ -232,23 +220,29 @@ time and speed. Stories at 1440 and at 844 x 390.
 
 ### 8. Specs to update in the same change
 
+The owner's answers are already in the specs. Update them again only for
+what this work finds:
+
 | File | Change |
 |---|---|
-| `app-screens.md` | the answers of step 1 and the details under it; remove the open question on the steppers |
-| `research-data-files.md` | `about` (answer 4), if the owner wants it |
 | `design-standard.md` | the parts of step 3 |
-| `specs/README.md` | nothing, unless a decision record is added |
+| `app-screens.md` | the answer to the open question of step 1, and anything the build shows the mocks did not settle |
+| `research-data-files.md` and `research_data.py` | `about` must be text, if the checker is to check it |
 
-### 9. Zoom and move (after the design of question 10 is approved)
+### 9. Zoom and move
 
-Decision 0030, points 2 to 4: zoom in and out, move the view, go back to
-the view of point 1, and "+N outside" when slots leave the view. Zooming
-never changes a slot's position. Build it in `LayoutView` and the bar, from
-the approved page. A play function checks that zooming in shows "+N
-outside" and that going back shows none.
+Decision 0030, points 2 to 4, with the gestures of `app-screens.md`:
+dragging the background moves the view, the scroll wheel over the layout
+zooms around the pointer, two fingers zoom on a phone (full screen). Going
+back to the view of point 1 as the owner answers (step 1). "+N outside"
+when slots leave the view. Zooming and moving never change a slot's
+position, and the page does not scroll while the wheel zooms the layout.
+The layout is locked on this page, so every drag moves the view; dragging a
+slot comes with plan 6.
 
-If the design is not approved when steps 2 to 8 are done, stop and ask the
-owner whether the pull request goes without it.
+A play function checks that zooming in shows "+N outside" and that going
+back shows none. Check the gestures by hand too: the wheel, a drag, and
+two fingers in the browser's phone emulation.
 
 ### 10. Check and report
 
@@ -283,7 +277,8 @@ owner whether the pull request goes without it.
 
 ## Done when
 
-- [ ] The owner has answered step 1, and the answers are in the specs.
+- [ ] The owner has answered the open question of step 1, and it is in
+      `app-screens.md`.
 - [ ] A card on Browse opens the page; Back returns with the filters.
 - [ ] C1 shows the figures, chart and steps of mock 2, plays on its
       layout, and every slot is in the view.
@@ -291,8 +286,8 @@ owner whether the pull request goes without it.
       the rest (decision 0027, `dps-method.md`).
 - [ ] The Layout tab lists C1 to C20 and Q1 to Q20.
 - [ ] On a phone the page has only the tabs, and full screen works sideways.
-- [ ] Zoom and move work from the approved design, or the owner agreed to
-      leave them out of this pull request.
+- [ ] Zoom and move work with the wheel, a drag and two fingers, and the
+      view goes back to every slot.
 - [ ] Every interactive component has a story that uses it and checks the
       result; the others have none.
 - [ ] Every command of step 10 passes.
