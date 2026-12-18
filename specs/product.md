@@ -101,6 +101,11 @@ decided yet: the project name, and what writes the game's files
   hidden. A quickslot's keybind changes only when the user sets it in the
   app: [decision 0014](decisions/0014-user-can-change-quickslot-keybinds.md).
   Decided 2026-12-16.
+- When the app writes a layout to the game, every cooldown slot and
+  quickslot that holds a skill in the layout is shown (`IsShow="true"` on
+  its layout entry), even if the game had it hidden before. Visibility is
+  part of the game's layout, so a slot left hidden would not appear.
+  Decided 2026-12-18.
 - Combos and UI layouts (UI designs) are independent: either can exist
   without the other. A combo can have any number of layouts assigned, and
   a layout can be assigned to any number of combos:
