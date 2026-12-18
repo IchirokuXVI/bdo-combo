@@ -44,6 +44,51 @@
     {"slot": 12, "skill": "M", "dx": -500, "dy": 75},
     {"slot": 13, "skill": "CC", "dx": 250, "dy": 25}
    ]
+  },
+  {
+   "id": "ninja-succession:freestyle",
+   "name": "Freestyle: strings in rows, grouped by role",
+   "class": "Ninja",
+   "spec": "Succession",
+   "note": "No combo and no link. Each row is one string, read left to right. Reasoning: docs/research/ui-layout/ninja-freestyle.md",
+   "inputs": {"BM": "LMB", "DF": "hold S+RMB"},
+   "cd": [
+    {"slot": 0, "skill": "SS", "dx": -300, "dy": -325},
+    {"slot": 1, "skill": "CS", "dx": -300, "dy": 150},
+    {"slot": 2, "skill": "ST", "dx": -500, "dy": 75},
+    {"slot": 3, "skill": "BS", "dx": -350, "dy": -50},
+    {"slot": 4, "skill": "CT", "dx": -450, "dy": 75},
+    {"slot": 5, "skill": "HA", "dx": -450, "dy": -50},
+    {"slot": 6, "skill": "MD", "dx": -450, "dy": 150},
+    {"slot": 7, "skill": "DC", "dx": -500, "dy": 150},
+    {"slot": 8, "skill": "FC", "dx": -400, "dy": -200},
+    {"slot": 9, "skill": "BM", "dx": -350, "dy": -200},
+    {"slot": 10, "skill": "SF", "dx": -300, "dy": -50},
+    {"slot": 11, "skill": "M", "dx": -400, "dy": -325},
+    {"slot": 12, "skill": "FB", "dx": -350, "dy": -325},
+    {"slot": 13, "skill": "EM", "dx": -400, "dy": -50},
+    {"slot": 14, "skill": "SM", "dx": -400, "dy": 150},
+    {"slot": 15, "skill": "BH", "dx": -450, "dy": -325},
+    {"slot": 16, "skill": "RR", "dx": -350, "dy": 75},
+    {"slot": 17, "skill": "DF", "dx": -300, "dy": 75},
+    {"slot": 18, "skill": "BO", "dx": 250, "dy": -25},
+    {"slot": 19, "skill": "GG", "dx": 250, "dy": -75}
+   ],
+   "qs": [
+    {"slot": 1, "skill": "BS", "dx": -450, "dy": -200},
+    {"slot": 2, "skill": "GC", "dx": -300, "dy": -200},
+    {"slot": 3, "skill": "SC", "dx": 325, "dy": -125},
+    {"slot": 4, "skill": "DD", "dx": 325, "dy": -50},
+    {"slot": 5, "skill": "TK", "dx": 325, "dy": 25},
+    {"slot": 6, "skill": "MC", "dx": 200, "dy": -225},
+    {"slot": 7, "skill": "TC", "dx": 250, "dy": -225},
+    {"slot": 8, "skill": "NS", "dx": 250, "dy": -125},
+    {"slot": 9, "skill": "BJ", "dx": 250, "dy": 75},
+    {"slot": 10, "skill": "M", "dx": -550, "dy": 75},
+    {"slot": 11, "skill": "CT", "dx": -550, "dy": 150},
+    {"slot": 12, "skill": "BH", "dx": -350, "dy": -125},
+    {"slot": 13, "skill": "CC", "dx": 250, "dy": 25}
+   ]
   }
  ],
  "links": [

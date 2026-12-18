@@ -828,7 +828,7 @@ function renderActions() {
   const d = design(S.layout), b = builtin(S.layout);
   $('#saveBox').hidden = !!(d || b); $('#writeBox').hidden = !(d || b); $('#confirm').hidden = true;
   $('#charOpts').hidden = !b; $('#doDelete').hidden = !d;
-  $('#playBar').hidden = !b; $('#playLegend').hidden = !b;
+  $('#playBar').hidden = !(b && b.tl); $('#playLegend').hidden = !(b && b.tl);
   if (!b && S.playing) togglePlay();
   if (!$('#dClass').options.length) $('#dClass').innerHTML = '<option value="">Any class</option>' + CLASSES.map(c => `<option>${c}</option>`).join('');
   const ch = curChar();
@@ -859,10 +859,10 @@ function msg(sel, text, kind) { const el = $(sel); el.textContent = text; el.cla
 /* ---------- play ---------- */
 function renderSeq() {
   const b = builtin(S.layout);
-  $('#seq').innerHTML = b ? b.tl.steps.map(([k], i) => `<span title="${esc(CODE[k][1])}">${i + 1} ${k}</span>`).join('') : '';
+  $('#seq').innerHTML = b && b.tl ? b.tl.steps.map(([k], i) => `<span title="${esc(CODE[k][1])}">${i + 1} ${k}</span>`).join('') : '';
 }
 function paintPlay() {
-  const b = builtin(S.layout); if (!b) return;
+  const b = builtin(S.layout); if (!b || !b.tl) return;
   const TL = b.tl, L = TL.loop_s, t = S.T, u = t % L;
   let i = 0; while (i + 1 < TL.steps.length && TL.steps[i + 1][1] <= u) i++;
   const nextStep = (i + 1) % TL.steps.length + 1, on = S.T > 0;
@@ -888,8 +888,9 @@ function frame(now) {
   S.last = now; paintPlay(); requestAnimationFrame(frame);
 }
 function togglePlay() {
-  S.playing = !S.playing;
   const b = builtin(S.layout);
+  if (b && !b.tl) return; // a layout with no combo has nothing to play
+  S.playing = !S.playing;
   $('#play').classList.toggle('on', S.playing);
   $('#play').textContent = S.playing ? 'Pause' : `Play ${b ? b.combo : ''}`;
   if (S.playing) requestAnimationFrame(frame);

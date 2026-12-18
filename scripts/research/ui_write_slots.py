@@ -13,7 +13,8 @@ skill-list.md (the Ninja's existing slots use the same numbers).
 Also writes the input guide: the memo the game shows under a cooldown slot
 (`SkillCoolTimeMemo`, keyed by skill, format.md). Text = the input pressed inside
 the combo: the link's `inputs` for that combo and layout in layouts.json (default
-combo C1) when it names the skill, otherwise the skill's usual input (USUAL below).
+combo C1; for a layout with no link, the layout's own `inputs`) when it names the
+skill, otherwise the skill's usual input (USUAL below).
 Shift is written "^": the Shift arrow shows garbled when written as UTF-8 and is
 saved as "??" when typed in game (format.md). ASCII only. Other memos are kept.
 
@@ -55,7 +56,7 @@ COOLDOWN = {
 # they are kept from the slot's line, or from --keybinds-from (decision 0007).
 QUICK = {
     "BS": 4707, "GC": 4038, "SC": 3116, "DD": 3107, "TK": 3105, "CC": 1701, "MC": 4691, "TC": 1670,
-    "NS": 1684, "BJ": 700, "FC": 4720, "M": 4711, "FB": 4721, "SF": 4715, "ST": 3111,
+    "NS": 1684, "BJ": 700, "BH": 4719, "CT": 2078, "FC": 4720, "M": 4711, "FB": 4721, "SF": 4715, "ST": 3111,
 }
 # Code -> memo key. Memos are keyed by the game's base skill number, not the rank id
 # used in slots: on exit (2026-12-15 17:16) the game re-keyed 12 memos written under
@@ -125,7 +126,9 @@ def main():
     ap.add_argument("--combo", default="C1", help="combo id in combos.json whose link gives the memo inputs")
     a = ap.parse_args()
     layout = D.layout(a.layout)
-    inputs = D.link(D.layout_class(a.layout) + "/" + a.combo, a.layout).get("inputs", {})
+    # A layout with no link to a combo (the freestyle one) takes the inputs of its own strings.
+    hits = D.links(D.layout_class(a.layout) + "/" + a.combo, a.layout)
+    inputs = hits[0].get("inputs", {}) if hits else layout.get("inputs", {})
     if game_running():
         sys.exit("Refusing: the game is running. Close it first.")
 
