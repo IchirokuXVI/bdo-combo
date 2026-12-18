@@ -49,5 +49,6 @@ Research findings are not specs. They live in
 | [0024](decisions/0024-this-repository-is-the-frontend.md) | This repository is the frontend, with no backend for now | accepted |
 | [0025](decisions/0025-screenshots-without-game-ui.md) | Screenshots in the project show no game UI | accepted |
 | [0026](decisions/0026-main-and-production-branches.md) | Work merges into main, and production is the live site | accepted |
+| [0027](decisions/0027-combos-and-layouts-without-skill-data.md) | Combos and layouts can be saved without skill data | accepted |
 
 Template: [decisions/TEMPLATE.md](decisions/TEMPLATE.md)
