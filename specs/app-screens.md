@@ -158,7 +158,7 @@ can still change.
 | The Rows and Columns steppers go from 0% to 100%, in steps of 5%. Owner, 2026-12-18 | combo page |
 | Play speeds 0.25x, 0.5x and 1x; it starts on 1x. Owner, 2026-12-18 | combo page, full screen |
 | While nothing can be edited, View grid works (it changes only what is shown); Snap to grid, Change the screenshot and Remove the screenshot are "not available". Owner, 2026-12-18 | layout options |
-| Zoom and move have no controls of their own ([decision 0030](decisions/0030-layout-page-shows-every-slot.md)). Dragging the background moves the view; the scroll wheel over the layout zooms; on a phone, the usual two-finger gesture zooms. While the layout is unlocked, a press very near a slot drags the slot instead of the view. Owner, 2026-12-18 | layout view, full screen |
+| Zoom and move have no controls of their own ([decision 0030](decisions/0030-layout-page-shows-every-slot.md)). Dragging the background moves the view; the scroll wheel over the layout zooms; on a phone, the usual two-finger gesture zooms. While the layout is unlocked, a press very near a slot drags the slot instead of the view: a small distance, to prevent misclicks when moving slots; the exact distance is picked when it is built. One button, in the bar under the layout and on the full screen, resets the view to the one that shows every slot. Owner, 2026-12-18 | layout view, full screen |
 | Full screen is a view over the whole window inside the app, closed with Close or Escape, not the browser's full screen mode. Owner, 2026-12-18 | full screen |
 | Until each one is built, Save, Share, Open in combo builder, Unlock, Change combo, Change layout, Choose a combo, Choose a layout and New layout are "not available". Owner, 2026-12-18 | combo page |
 | The number on a used icon is its cooldown's seconds left, rounded up. Mock 2 at 2.40 s: Beheading the Dead started at 0.00 s with a 10 s cooldown, 7.60 s left, shows 8; Shuriken Malice started at 0.24 s with 4 s, 1.84 s left, shows 2 | layout view |
@@ -178,10 +178,6 @@ can still change.
 - How sharing works while everything is local. The mocks show a disabled
   button.
 - Is the screenshot kept per layout or for the whole app?
-- How the user goes back to the view that shows every slot (decision
-  0030, point 2), now that zoom and move have no controls.
-- How near a slot a press must be to drag the slot rather than the view.
-  Needed when layouts can be unlocked.
 - What is picked when no screenshot has exactly the user's resolution.
 - Is a loop that breaks at its restart shown grey from the first skill?
 - Combos with the same figure, such as several with none: which comes

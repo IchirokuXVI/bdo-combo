@@ -46,7 +46,6 @@ When this plan and a spec disagree, the spec wins. Stop and report.
 
 - One branch and one pull request into `main`. Suggested branch:
   `feat/combo-page`. Suggested title: `feat: add the combo and layout page`.
-- Step 9 waits for the owner's answer to the open question of step 1.
 - Before editing any file, invoke the skills `component-docs` and
   `write-stories`, as the Storybook section of `AGENTS.md` says. Reuse
   `Button`, `Navbar`, `PageHeader`, `Emblem`, `Tabs`, `SkillIcon`,
@@ -111,17 +110,13 @@ The owner answered on 2026-12-18. The answers are in `app-screens.md`
 | Rows and Columns | 0% to 100%, steps of 5% |
 | Play speeds | 0.25x, 0.5x, 1x; starts on 1x |
 | Options menu | View grid works; the other three are not available |
-| Zoom and move | no controls: drag the background to move, scroll wheel to zoom, two fingers on a phone. Unlocked, a press very near a slot drags the slot (plan 6) |
+| Zoom and move | no controls: drag the background to move, scroll wheel to zoom, two fingers on a phone. One button resets the view to every slot. Unlocked, a press very near a slot drags the slot (plan 6; a small distance, the agent picks it) |
 | Background | the flat background of the cards, in every layout view |
 | Full screen | a view over the whole window inside the app; Close or Escape |
 
 Also written there from the mocks: the cooldown number on an icon, the
 change in DPS after each step, the Press column, the slot a step lights,
 and a skill with no skill data.
-
-Still open, needed before step 9: how the user goes back to the view
-that shows every slot (decision 0030, point 2). Suggest a double click on
-the background, and ask. "+N outside" is still shown (point 3).
 
 ### 2. Data for the page
 
@@ -169,7 +164,7 @@ Each with its stories and its short description, in
 | `Stepper` | label, minus, value in %, plus; 0% to 100% in steps of 5% | 0%, 35%, 100% | yes: plus and minus change the value by 5% and stop at the limits |
 | `Popover` | the light box with an icon and lines of text | a skill's damage and time | no |
 | `LayoutView` | every slot at its `dx`, `dy` with the spacing of `app-screens.md`, in the view of decision 0030; slot names on quickslots; the grid when on; the current slot's amber ring; the cooldown sweep and seconds | C1, freestyle, playing at 2.40 s, grid on with 20% spacing, a slot with no icon | no |
-| `PlayBar` | play or pause, position slider, speed, Rows and Columns, Now and Next, Unlock (not available), Full screen, options | stopped, playing, no times, no combo | yes: play starts the clock, the slider moves Now and Next |
+| `PlayBar` | play or pause, position slider, speed, Rows and Columns, Now and Next, reset view, Unlock (not available), Full screen, options | stopped, playing, no times, no combo | yes: play starts the clock, the slider moves Now and Next |
 | `ComboFigures` | DPS, duration, total damage, skills; the missing ones left out (dps-method, "What is shown when data is missing") | C1, B1 (no times), B3 (loop) | no |
 | `DamageChart` | one bar per step, width its time, height its damage; the play line; a popover on the bar under the pointer or with focus | C1, at 2.40 s | yes: focusing a bar shows its popover |
 | `StepTable` | the columns of mock 2, or of mock 16 on a phone; the current step marked while playing | C1, B1 (damage and shares only), phone | no |
@@ -203,7 +198,7 @@ Each with its stories and its short description, in
 
 ### 6. Full screen
 
-Mocks 23 and 26: the `LayoutView`, Pause, position, Speed, Now and Close,
+Mocks 23 and 26: the `LayoutView`, Pause, position, Speed, Now, reset view and Close,
 over the whole window. Opened from Full screen, and from View
 full screen on a phone. Close and Escape return to the page with the same
 time and speed. Stories at 1440 and at 844 x 390.
@@ -226,15 +221,16 @@ what this work finds:
 | File | Change |
 |---|---|
 | `design-standard.md` | the parts of step 3 |
-| `app-screens.md` | the answer to the open question of step 1, and anything the build shows the mocks did not settle |
+| `app-screens.md` | anything the build shows the mocks did not settle |
 | `research-data-files.md` and `research_data.py` | `about` must be text, if the checker is to check it |
 
 ### 9. Zoom and move
 
 Decision 0030, points 2 to 4, with the gestures of `app-screens.md`:
 dragging the background moves the view, the scroll wheel over the layout
-zooms around the pointer, two fingers zoom on a phone (full screen). Going
-back to the view of point 1 as the owner answers (step 1). "+N outside"
+zooms around the pointer, two fingers zoom on a phone (full screen). One
+button, in the bar and on the full screen, goes back to the view of
+point 1. "+N outside"
 when slots leave the view. Zooming and moving never change a slot's
 position, and the page does not scroll while the wheel zooms the layout.
 The layout is locked on this page, so every drag moves the view; dragging a
@@ -277,8 +273,6 @@ two fingers in the browser's phone emulation.
 
 ## Done when
 
-- [ ] The owner has answered the open question of step 1, and it is in
-      `app-screens.md`.
 - [ ] A card on Browse opens the page; Back returns with the filters.
 - [ ] C1 shows the figures, chart and steps of mock 2, plays on its
       layout, and every slot is in the view.
@@ -287,7 +281,7 @@ two fingers in the browser's phone emulation.
 - [ ] The Layout tab lists C1 to C20 and Q1 to Q20.
 - [ ] On a phone the page has only the tabs, and full screen works sideways.
 - [ ] Zoom and move work with the wheel, a drag and two fingers, and the
-      view goes back to every slot.
+      reset button goes back to every slot.
 - [ ] Every interactive component has a story that uses it and checks the
       result; the others have none.
 - [ ] Every command of step 10 passes.
