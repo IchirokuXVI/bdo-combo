@@ -1,6 +1,7 @@
-import { useId, useLayoutEffect, useRef, type ReactNode } from 'react'
+import { useId, type ReactNode } from 'react'
 import { Button } from '../Button/Button.tsx'
 import styles from './Dialog.module.scss'
+import { Modal } from './Modal.tsx'
 
 export type DialogProps = {
   /** What it asks, such as "Save combo". */
@@ -21,42 +22,14 @@ export type DialogProps = {
  * A small dialog that asks something, over the dimmed page: a title, its
  * fields, then Cancel and the action (design standard, rule 4). Render it to
  * open it. It keeps the focus inside, and gives it back to the button that
- * opened it. For the layout over the whole window use `FullScreen`.
+ * opened it. To browse a list use a `WideDialog`; for the layout over the whole
+ * window, `FullScreen`.
  */
 export function Dialog({ title, details, children, action, onAction, onClose }: DialogProps) {
-  const dialog = useRef<HTMLDialogElement>(null)
   const titleId = useId()
 
-  // A layout effect: its clean-up runs while the dialog is still in the page.
-  useLayoutEffect(() => {
-    const element = dialog.current!
-    const { overflow } = document.body.style
-    document.body.style.overflow = 'hidden'
-    element.showModal()
-    return () => {
-      document.body.style.overflow = overflow
-      // Closing it, rather than only taking it away, gives the focus back.
-      element.close()
-    }
-  }, [])
-
   return (
-    <dialog
-      ref={dialog}
-      className={styles.dialog}
-      aria-labelledby={titleId}
-      onKeyDown={(event) => {
-        // A part inside that used Escape, such as an open list, keeps it.
-        if (event.key !== 'Escape' || event.defaultPrevented) return
-        event.preventDefault()
-        event.stopPropagation()
-        onClose()
-      }}
-      // The browser closed it itself, such as with Back on a phone.
-      onClose={() => {
-        if (!dialog.current?.open) onClose()
-      }}
-    >
+    <Modal labelledBy={titleId} onClose={onClose}>
       <form
         className={styles.panel}
         onSubmit={(event) => {
@@ -78,6 +51,6 @@ export function Dialog({ title, details, children, action, onAction, onClose }: 
           </Button>
         </div>
       </form>
-    </dialog>
+    </Modal>
   )
 }

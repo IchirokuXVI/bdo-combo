@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { expect, fn } from 'storybook/test'
+import { expect, fn, mocked, waitFor } from 'storybook/test'
 import preview from '../../../.storybook/preview'
 import type { NotSavedReason } from '../../components/NotSavedMessage/NotSavedMessage.tsx'
 import { CLASS_SPECS, CLASSES } from '../../data/classes.ts'
@@ -12,7 +12,10 @@ import {
   type Making,
   type SavedRecord,
 } from '../../data/savedRecords.ts'
-import { LibraryPage, type LibraryPageProps } from './LibraryPage.tsx'
+import { sampleFace } from '../../components/CharacterCard/sampleFace.ts'
+import type { BringBackRefusal } from '../../components/ChangesDialog/ChangesDialog.tsx'
+import type { ChooseResult } from '../../data/gameFolder.ts'
+import { LibraryPage, type LibraryFolder, type LibraryPageProps } from './LibraryPage.tsx'
 
 // The real C1, B3 and freestyle layout, saved one minute apart, and an empty
 // new layout, for made-up characters.
@@ -79,6 +82,31 @@ function Controlled(props: LibraryPageProps) {
 
 const saves = () => fn((): NotSavedReason | undefined => undefined)
 
+const notConnected: LibraryFolder = {
+  state: { kind: 'off' },
+  unused: 0,
+  onCloseDifference: fn(),
+  onChoose: fn(async (): Promise<ChooseResult> => ({ kind: 'connected' })),
+  onConnectAgain: fn(),
+  // Characters 1 to 4 are in the game; the fifth named one is not any more.
+  readCharacters: async () =>
+    ['1', '2', '3', '4'].map((number) => ({ account: '1', number })),
+  readFace: sampleFace,
+  readVersions: async () => [
+    {
+      id: 'one',
+      at: '17 December 2026, 19:02',
+      kind: 'Start of the day',
+      items: 2,
+      snapshot: { records: [], unreadable: 0 },
+    },
+  ],
+}
+const connected: LibraryFolder = {
+  ...notConnected,
+  state: { kind: 'connected', lastCopy: 'today at 14:32' },
+}
+
 const meta = preview.meta({
   component: LibraryPage,
   parameters: { layout: 'fullscreen' },
@@ -95,6 +123,24 @@ const meta = preview.meta({
     onEdit: saves(),
     onRemove: saves(),
     onCreateLayout: saves(),
+    onSaveCharacter: saves(),
+    onRemoveCharacter: saves(),
+    folder: notConnected,
+    backups: {
+      onExport: fn(),
+      onReadFile: fn(async (file: File) =>
+        file.name.startsWith('bdo-combo-data')
+          ? { records: [], unreadable: 0 }
+          : { refused: 'other' as const },
+      ),
+      changesOf: () => ({
+        added: ['Boss opener'],
+        replaced: ['Community combo'],
+        unchanged: ['New layout'],
+        unreadable: 0,
+      }),
+      onBringBack: fn(async (): Promise<BringBackRefusal | undefined> => undefined),
+    },
   },
 })
 
@@ -114,7 +160,7 @@ export const FiltersMatchNothing = meta.story({
 
 export const OneItemNotRead = meta.story({ name: 'One item not read', args: { unreadable: 1 } })
 
-/** No mock: the arrangement of Browse at 390 px (mock 15). */
+/** Mock 50. */
 export const Phone = meta.story({
   globals: { viewport: { value: 'phone' } },
 })
@@ -148,5 +194,76 @@ export const RemoveAnItem = meta.story({
     await userEvent.click(canvas.getByRole('button', { name: 'Remove' }))
     await expect(canvas.queryByRole('link', open)).toBeNull()
     await expect(canvas.getByRole('main')).toHaveFocus()
+  },
+})
+
+/** Mock 41. */
+export const FolderConnected = meta.story({
+  name: 'Folder connected, the two sides had differed',
+  args: {
+    folder: {
+      ...connected,
+      difference: { fromFolder: 2, toFolder: 1, replaced: 1 },
+      unused: 1,
+    },
+  },
+})
+
+/** Connecting explains first, then says when the wrong folder was chosen. */
+export const ConnectTheFolder = meta.story({
+  name: 'Connect the folder',
+  beforeEach: ({ args }) => {
+    mocked(args.folder.onChoose)
+      .mockImplementationOnce(async () => ({ kind: 'cancelled' }))
+      .mockImplementationOnce(async () => ({ kind: 'wrong', name: 'UserCache', inside: true }))
+  },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Connect folder' }))
+    const choose = canvas.getByRole('button', { name: 'Choose folder' })
+    await userEvent.click(choose)
+    await expect(choose).toBeVisible()
+    await userEvent.click(choose)
+    await expect(await canvas.findByRole('alert')).toHaveTextContent('You chose UserCache.')
+    await userEvent.click(canvas.getByRole('button', { name: 'Choose again' }))
+    await waitFor(() => expect(canvas.queryByRole('dialog')).toBeNull())
+  },
+})
+
+/** Removing a character names its items, and Cancel goes back to Characters. */
+export const RemoveACharacter = meta.story({
+  name: 'Remove a character',
+  args: { folder: connected },
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Characters' }))
+    const remove = { name: 'Remove Sample Ninja E' }
+    await userEvent.click(await canvas.findByRole('button', remove))
+    await expect(canvas.getByRole('dialog')).toHaveTextContent(
+      'It is taken off 1 saved item: Freestyle: strings in rows, grouped by role.',
+    )
+    await userEvent.click(canvas.getByRole('button', { name: 'Cancel' }))
+    await userEvent.click(await canvas.findByRole('button', remove))
+    await userEvent.click(canvas.getByRole('button', { name: 'Remove' }))
+    await expect(args.onRemoveCharacter).toHaveBeenCalledOnce()
+    await expect(canvas.getByRole('dialog', { name: 'Characters' })).toBeVisible()
+  },
+})
+
+/** A file of another app is refused; a right one, and a version, ask before they change anything. */
+export const ImportAndRestore = meta.story({
+  name: 'Import and restore',
+  args: { folder: connected },
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Backups' }))
+    const input = () => canvas.getByLabelText('File to import')
+    await userEvent.upload(input(), new File(['{}'], 'other.json'))
+    await expect(await canvas.findByRole('alert')).toHaveTextContent('That file was not imported.')
+    await userEvent.upload(input(), new File(['{}'], 'bdo-combo-data 2026-12-10.json'))
+    await canvas.findByRole('dialog', { name: 'Import this file?' })
+    await userEvent.click(canvas.getByRole('button', { name: 'Cancel' }))
+    await expect(args.backups.onBringBack).not.toHaveBeenCalled()
+    await userEvent.click(await canvas.findByRole('button', { name: /^Restore 17 December/ }))
+    await userEvent.click(canvas.getByRole('button', { name: 'Restore' }))
+    await expect(await canvas.findByRole('dialog', { name: 'Backups' })).toBeVisible()
+    await expect(args.backups.onBringBack).toHaveBeenCalledOnce()
   },
 })

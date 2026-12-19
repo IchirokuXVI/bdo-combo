@@ -62,6 +62,8 @@ Weights: 400, 500, 600.
 | Phone layout | narrower than 768; checked at 390 |
 | Card, narrowest | 340; cards fill the row, one column on a phone |
 | Picture of a card in a row | 240 wide, 16:9 |
+| Face picture | 112 x 144; 88 x 113 on a phone |
+| Button of the folder bar, narrowest | 180 |
 | Toggle switch | track 44 x 24, knob 18 |
 
 ## Page header
@@ -98,7 +100,7 @@ page and the current tab gets an amber diamond.
 | Not available | dashed outline, quiet text | |
 | Minor button | underlined text | |
 | Toggle switch | round track and knob, label right of it. Off: quiet outline and knob on the page colour. On: amber track, page-coloured knob on the right. Not available: dashed track, quiet text | on and off; a switch to assistive tech |
-| Field | label on top (14, weight 500), then an outlined box on the page colour, 44 px high, with a caret 16 px in from its right edge. It opens a raised list under it, one row per option, 44 px high; the chosen row is weight 500 with a tick at its end, the row under the pointer or keys has the line colour. An option may start with an icon. Choosing the chosen option again is reported too | a list of options to pick one from, such as Class; every list of options in the app uses it, never the browser's own |
+| Field | label on top (14, weight 500), then an outlined box on the page colour, 44 px high, with a caret 16 px in from its right edge. It opens a raised list under it, one row per option, 44 px high; the chosen row is weight 500 with a tick at its end, the row under the pointer or keys has the line colour. An option may start with an icon. Choosing the chosen option again is reported too. With nothing chosen yet it says what to do in quiet text ("Choose a class") | a list of options to pick one from, such as Class; every list of options in the app uses it, never the browser's own |
 | Text field | label on top (14, weight 500), then an outlined box on the page colour, 44 px high, then a help line (14, quiet text) | one line of text, such as a name |
 | Switch between lists | two or three buttons in one outline; the chosen one is a pressed button | Combos or Layouts on Browse; All, Combos or Layouts in the Library |
 | Card | panel; the layout miniature (16:9), then the name, the class line, the numbers and the card's buttons | one combo or layout in a list |
@@ -107,6 +109,7 @@ page and the current tab gets an amber diamond.
 | Tick box | 16 px box, amber with a page-coloured tick when on, in an outlined row 44 px high or more, 8 px between rows; the row's outline is amber when ticked | only to pick any number from a list |
 | Choice row | outlined row with a radio button, amber when chosen | dialogs |
 | Dialog | panel with a border-coloured outline, 520 wide, 24 px inside, 48 px from the top (16 on a phone), over the page under 78% black; title (28), a quiet line, the fields 24 px apart, then the buttons. Taller than the window, it scrolls | asks something (rule 4). Cancel and Escape close it, a press outside does not |
+| Wide dialog | the same panel, 1160 wide, with Close at the right of the title and no buttons at the bottom; 16 px inside on a phone | browses something (rule 4), such as Characters |
 | Message | box with a light outline, an icon (16) before the text | what happened in bold, then how to fix it; never colour alone |
 | Slot box | raised box beside the selected slot, 264 px wide | while editing a layout |
 | Popover | light box (text fill, page-coloured text, panel corners), a skill icon then lines of text, the first one weight 600 | details of what the pointer or the keys are on |

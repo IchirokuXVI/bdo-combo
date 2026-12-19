@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router'
 import { Emblem } from './components/Emblem/Emblem.tsx'
 import { Navbar, type NavbarPage } from './components/Navbar/Navbar.tsx'
@@ -5,6 +6,7 @@ import { PageHeader } from './components/PageHeader/PageHeader.tsx'
 import { BrowseRoute } from './pages/Browse/BrowseRoute.tsx'
 import { ComboRoute, SavedRoute } from './pages/Combo/ComboRoute.tsx'
 import { LibraryRoute } from './pages/Library/LibraryRoute.tsx'
+import { startFolder } from './data/gameFolder.ts'
 import { savedItems } from './data/savedItems.ts'
 import { useSaved } from './data/savedStore.ts'
 
@@ -30,6 +32,7 @@ export default function App() {
   const { pathname } = useLocation()
   const navigate = useNavigate()
   const { records } = useSaved()
+  useEffect(() => void startFolder(), [])
   const current = pathname.startsWith('/saved/')
     ? 'library'
     : (pages.find((page) => page.path === pathname)?.id ?? 'browse')

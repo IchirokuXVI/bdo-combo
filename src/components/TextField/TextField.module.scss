@@ -21,6 +21,7 @@
   color: var(--color-text);
   font-family: var(--font-text);
   font-size: var(--text-16);
+  text-overflow: ellipsis;
 
   &:hover {
     border-color: var(--color-quiet-text);

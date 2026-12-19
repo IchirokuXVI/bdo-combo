@@ -28,3 +28,6 @@ storybook-static
 
 # Agent files live in .agents/ and AGENTS.md (see AGENTS.md)
 .claude/
+
+# Screenshots of failed browser tests
+.vitest

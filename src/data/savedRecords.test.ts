@@ -7,7 +7,9 @@ import {
   compareRecords,
   newLayout,
   readRecord,
+  removeCharacter,
   removeItem,
+  saveCharacter,
   saveCombo,
   saveLayout,
   type LiveRecord,
@@ -65,6 +67,28 @@ describe('a change', () => {
     const item = layout(noon)
     const changed = changeItem(item, { ...choices, name: 'Renamed' }, new Date(morning))
     expect(changed.updatedAt).toBe('2026-12-19T12:00:00.001Z')
+  })
+})
+
+describe('a character', () => {
+  const data = { account: '1', number: '1234567', name: 'Sample Ninja A', class: 'Ninja' }
+
+  test('is taken off its items when it is removed, and the items stay', () => {
+    const character = saveCharacter([], data, new Date(morning))
+    const mine = { ...choices, characters: [character.id, 'character-2'] }
+    const item = changeItem(layout(morning), mine, new Date(morning))
+    const changed = removeCharacter([character, item], character.id, new Date(noon))
+    expect(changed).toMatchObject([
+      { id: 'character-1234567', deletedAt: noon },
+      { id: item.id, updatedAt: noon, data: { characters: ['character-2'] } },
+    ])
+  })
+
+  test('can be named again after it was removed, also when the clock went back', () => {
+    const character = saveCharacter([], data, new Date(morning))
+    const removed = removeCharacter([character], character.id, new Date(noon))
+    const again = saveCharacter(removed, data, new Date(morning))
+    expect(compareRecords([again], removed).toFolder).toEqual([again])
   })
 })
 

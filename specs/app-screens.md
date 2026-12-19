@@ -220,8 +220,25 @@ decisions [0032](decisions/0032-saved-items-in-the-browser-and-a-folder.md),
 | A dialog opened from Characters or Backups takes its place, and Cancel goes back to it | Characters, Backups |
 | A phone has no folder bar, and its Backups has only export and import. Characters opens there too, because an imported file can hold some | phone |
 
+Added while building it, 2026-12-19 (agent):
+
+| Detail | Where |
+|---|---|
+| While the app opens and compares the two sides, the bar says "Checking the game's folder", with no button | Library |
+| When the browser has no room for what is in the folder, the bar says so in place of the advice about the disk | Library |
+| A folder that is no longer the game's, because it was moved or deleted, counts as not connected, so another can be chosen | Library |
+| Files in the folder that could not be used are counted in a message under the bar | Library |
+| After Choose folder from Characters or Backups, that dialog opens again | Connect folder |
+| A name is saved when the field is left, with Enter, and when the dialog is closed. A name with no class is not kept when the dialog is closed. An emptied name of a saved character comes back | Characters |
+| While access is needed again or the last copy failed, Characters and Backups offer the bar's button in place of Connect folder | Characters, Backups |
+| An earlier version that can bring nothing back, such as the empty one of the first day, is not listed. One with only links says "only links" | Backups |
+| Combos, layouts and characters are counted as items; links between them are not | Library, Backups |
+| The question over the download tick box is "Keep what is replaced?" | Import, Restore |
+
 ## Open questions
 
+- What happens to a character's items when its class is changed. For now they
+  keep it, also when they are for another class.
 - How a user stops using the game's folder once it is connected. Not drawn.
 - The path to copy when the wrong folder is chosen is
   `%USERPROFILE%\Documents\Black Desert` in mock 40. That the browser's

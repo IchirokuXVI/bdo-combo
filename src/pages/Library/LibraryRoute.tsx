@@ -1,8 +1,33 @@
 import { useEffect, useMemo } from 'react'
 import { useNavigate, useSearchParams } from 'react-router'
+import type { FolderBarState } from '../../components/FolderBar/FolderBar.tsx'
+import {
+  changesOf,
+  earlierVersions,
+  exportEverything,
+  readBackup,
+  restoreBackup,
+} from '../../data/backups.ts'
 import { CLASS_SPECS, CLASSES } from '../../data/classes.ts'
+import { sinceWhen } from '../../data/format.ts'
+import {
+  allowFolder,
+  chooseFolder,
+  closeDifference,
+  gameCharacters,
+  gameFace,
+  retryFolder,
+  useFolder,
+  type FolderState,
+} from '../../data/gameFolder.ts'
 import { keepSearch } from '../../data/lastSearch.ts'
-import { createLayout, editSaved, removeSaved } from '../../data/savedActions.ts'
+import {
+  createLayout,
+  editSaved,
+  nameCharacter,
+  removeSaved,
+  removeSavedCharacter,
+} from '../../data/savedActions.ts'
 import { libraryItems, savedCharacters, type Character } from '../../data/savedItems.ts'
 import { useSaved } from '../../data/savedStore.ts'
 import { LibraryPage, type LibraryFilters } from './LibraryPage.tsx'
@@ -30,14 +55,24 @@ function writeFilters(filters: LibraryFilters): URLSearchParams {
   return params
 }
 
+function barState({ kind, lastCopy, browserRefused }: FolderState): FolderBarState {
+  return {
+    kind,
+    lastCopy: lastCopy && sinceWhen(lastCopy, new Date()),
+    browserRefused,
+  }
+}
+
 /**
  * The Library with the saved items, and its filters kept in the address, as
- * on Browse. The only part that reads either.
+ * on Browse, and the copy in the game's folder. The only part that reads any
+ * of them.
  */
 export function LibraryRoute() {
   const [params, setParams] = useSearchParams()
   const navigate = useNavigate()
   const { records, unreadable } = useSaved()
+  const folder = useFolder()
   const items = useMemo(() => libraryItems(records), [records])
   const characters = useMemo(() => savedCharacters(records), [records])
   const filters = readFilters(params, characters)
@@ -46,13 +81,35 @@ export function LibraryRoute() {
   return (
     <LibraryPage
       items={items}
-      unreadable={unreadable}
+      unreadable={unreadable.length}
       characters={characters}
       classes={classes}
       classSpecs={CLASS_SPECS}
       filters={filters}
       // A filter replaces the address rather than adding a step to Back.
       onFiltersChange={(next) => setParams(writeFilters(next), { replace: true })}
+      folder={{
+        state: barState(folder),
+        difference: folder.difference,
+        unused: folder.unused,
+        onCloseDifference: closeDifference,
+        onChoose: chooseFolder,
+        onConnectAgain: () => void (folder.kind === 'ask' ? allowFolder() : retryFolder()),
+        readCharacters: gameCharacters,
+        readFace: gameFace,
+        readVersions: earlierVersions,
+      }}
+      backups={{
+        onExport: exportEverything,
+        onReadFile: readBackup,
+        changesOf,
+        onBringBack: (backup, { download }) =>
+          restoreBackup(backup, { inFolder: folder.kind === 'connected', download }),
+      }}
+      onSaveCharacter={({ account, number }, values) =>
+        nameCharacter({ account, number, ...values })
+      }
+      onRemoveCharacter={({ id }) => removeSavedCharacter(id)}
       onGoToBrowse={() => navigate('/')}
       onEdit={(item, values) => editSaved(item.recordId, values)}
       onRemove={(item) => removeSaved(item.recordId)}

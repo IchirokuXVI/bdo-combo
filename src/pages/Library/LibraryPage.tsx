@@ -1,8 +1,29 @@
 import { PlusIcon } from '@phosphor-icons/react'
 import { useEffect, useRef, useState } from 'react'
+import {
+  BackupsDialog,
+  type EarlierVersion,
+  type ImportRefusal,
+} from '../../components/BackupsDialog/BackupsDialog.tsx'
 import { Button } from '../../components/Button/Button.tsx'
 import { Card } from '../../components/Card/Card.tsx'
+import type { CharacterValues } from '../../components/CharacterCard/CharacterCard.tsx'
+import {
+  ChangesDialog,
+  type BringBackRefusal,
+  type Changes,
+} from '../../components/ChangesDialog/ChangesDialog.tsx'
+import {
+  CharactersDialog,
+  type ListedCharacter,
+} from '../../components/CharactersDialog/CharactersDialog.tsx'
+import { ConnectFolderDialog } from '../../components/ConnectFolderDialog/ConnectFolderDialog.tsx'
+import {
+  DifferenceMessage,
+  type Difference,
+} from '../../components/DifferenceMessage/DifferenceMessage.tsx'
 import { Emblem } from '../../components/Emblem/Emblem.tsx'
+import { FolderBar, type FolderBarState } from '../../components/FolderBar/FolderBar.tsx'
 import { LayoutMiniature } from '../../components/LayoutMiniature/LayoutMiniature.tsx'
 import { ListSwitch } from '../../components/ListSwitch/ListSwitch.tsx'
 import { Menu } from '../../components/Menu/Menu.tsx'
@@ -12,13 +33,16 @@ import { PageHeader } from '../../components/PageHeader/PageHeader.tsx'
 import { RemoveDialog } from '../../components/RemoveDialog/RemoveDialog.tsx'
 import {
   SaveDialog,
-  type SaveCharacter,
   type SaveClass,
   type SaveValues,
 } from '../../components/SaveDialog/SaveDialog.tsx'
 import { SelectField } from '../../components/SelectField/SelectField.tsx'
 import { StableLabel } from '../../components/StableLabel/StableLabel.tsx'
+import { WrongFolderDialog } from '../../components/WrongFolderDialog/WrongFolderDialog.tsx'
 import { characterLine, classLine } from '../../data/classLine.ts'
+import type { ChooseResult } from '../../data/gameFolder.ts'
+import type { Character } from '../../data/savedItems.ts'
+import type { Snapshot } from '../../data/snapshots.ts'
 import type { BrowseItem } from '../Browse/BrowsePage.tsx'
 import styles from './LibraryPage.module.scss'
 
@@ -42,12 +66,42 @@ export type LibraryFilters = {
   character: string
 }
 
+/** The copy in the game's folder, and what is read from it. */
+export type LibraryFolder = {
+  state: FolderBarState
+  /** What was done when the folder and the browser differed, until it is closed. */
+  difference?: Difference
+  /** How many files in the folder could not be used. */
+  unused: number
+  onCloseDifference: () => void
+  /** Opens the browser's folder window. */
+  onChoose: () => Promise<ChooseResult>
+  /** Asks for access again, or tries the copy again. */
+  onConnectAgain: () => void
+  readCharacters: () => Promise<readonly ListedCharacter[]>
+  readFace: (number: string) => Promise<ImageBitmap | undefined>
+  readVersions: () => Promise<readonly LibraryVersion[]>
+}
+
+export type LibraryVersion = EarlierVersion & { snapshot: Snapshot }
+
+export type LibraryBackups = {
+  onExport: () => void
+  onReadFile: (file: File) => Promise<Snapshot | { refused: ImportRefusal }>
+  changesOf: (backup: Snapshot) => Changes
+  onBringBack: (
+    backup: Snapshot,
+    options: { download: boolean },
+  ) => Promise<BringBackRefusal | undefined>
+}
+
 export type LibraryPageProps = {
   /** Every saved item, the one changed last first. */
   items: readonly LibraryItem[]
   /** How many saved entries could not be read. */
   unreadable: number
-  characters: readonly SaveCharacter[]
+  /** Every character with a name and a class. */
+  characters: readonly Character[]
   /** Every class of the game, for the Class field. */
   classes: readonly string[]
   /** Every class with each of its specs, for a new layout. */
@@ -60,6 +114,13 @@ export type LibraryPageProps = {
   onRemove: (item: LibraryItem) => NotSavedReason | undefined
   /** Creates an empty layout and opens its page. */
   onCreateLayout: (values: SaveValues) => NotSavedReason | undefined
+  onSaveCharacter: (
+    character: ListedCharacter,
+    values: CharacterValues,
+  ) => NotSavedReason | undefined
+  onRemoveCharacter: (character: Character) => NotSavedReason | undefined
+  folder: LibraryFolder
+  backups: LibraryBackups
 }
 
 const showOptions = [
@@ -82,7 +143,79 @@ const itemKind = (item: LibraryItem) => (item.kind === 'layout' ? 'layout' : 'co
 type Open =
   | { dialog: 'edit' | 'remove'; item: LibraryItem }
   | { dialog: 'new layout' }
+  | { dialog: 'characters' }
+  | { dialog: 'remove character'; character: Character }
+  | { dialog: 'backups'; refused?: ImportRefusal }
+  | { dialog: 'restore' | 'import'; details: string; backup: Snapshot; changes: Changes }
+  // These two go back to the dialog they were opened from, if any.
+  | { dialog: 'connect'; back: Open; failed?: boolean }
+  | { dialog: 'wrong folder'; back: Open; name: string; inside: boolean }
   | null
+
+/** Reads something from the folder while a dialog shows it, once the folder is connected. */
+function useFromFolder<T>(kind: FolderBarState['kind'], read: () => Promise<T>) {
+  const [result, setResult] = useState<T | 'reading' | 'failed'>('reading')
+  const readNow = useRef(read)
+  useEffect(() => {
+    if (kind !== 'connected') return
+    let closed = false
+    const show = (value: T | 'failed') => {
+      if (!closed) setResult(() => value)
+    }
+    readNow.current().then(show, () => show('failed'))
+    return () => {
+      closed = true
+    }
+  }, [kind])
+  if (kind === 'checking') return 'reading'
+  return kind === 'connected' ? result : 'no folder'
+}
+
+function ConnectedCharacters({
+  folder,
+  ...props
+}: { folder: LibraryFolder } & Omit<
+  Parameters<typeof CharactersDialog>[0],
+  'listed' | 'readFace'
+>) {
+  const listed = useFromFolder(folder.state.kind, folder.readCharacters)
+  return <CharactersDialog {...props} listed={listed} readFace={folder.readFace} />
+}
+
+function ConnectedBackups({
+  folder,
+  onRestore,
+  ...props
+}: { folder: LibraryFolder; onRestore: (version: LibraryVersion) => void } & Omit<
+  Parameters<typeof BackupsDialog>[0],
+  'versions' | 'onRestore'
+>) {
+  const versions = useFromFolder(folder.state.kind, folder.readVersions)
+  return (
+    <BackupsDialog
+      {...props}
+      versions={versions}
+      onRestore={({ id }) => {
+        if (typeof versions !== 'string') onRestore(versions.find((one) => one.id === id)!)
+      }}
+    />
+  )
+}
+
+const connectLabels: Partial<Record<FolderBarState['kind'], string>> = {
+  off: 'Connect folder',
+  ask: 'Allow access',
+  failed: 'Try again',
+}
+
+/** What removing a character does to its items (mock 45). */
+function takenOff(names: readonly string[]): string {
+  if (names.length === 0) return 'It is on no saved item.'
+  const list = new Intl.ListFormat('en-GB').format(names)
+  return names.length === 1
+    ? `It is taken off 1 saved item: ${list}. It stays in the Library.`
+    : `It is taken off ${names.length} saved items: ${list}. ${names.length === 2 ? 'Both' : 'All'} stay in the Library.`
+}
 
 /** The class a new layout starts on: the one filtered by, or the first with skill data. */
 function startClass(classSpecs: readonly SaveClass[], chosen: string): SaveClass {
@@ -111,9 +244,43 @@ export function LibraryPage({
   onEdit,
   onRemove,
   onCreateLayout,
+  onSaveCharacter,
+  onRemoveCharacter,
+  folder,
+  backups,
 }: LibraryPageProps) {
   const [open, setOpen] = useState<Open>(null)
   const close = () => setOpen(null)
+
+  /** Connect folder explains first; the other two go on at once. */
+  function connect(back: Open) {
+    if (folder.state.kind === 'off') setOpen({ dialog: 'connect', back })
+    else folder.onConnectAgain()
+  }
+  const connectLabel = connectLabels[folder.state.kind]
+  const connectButton = (back: Open) =>
+    connectLabel && (
+      <Button kind="other" onClick={() => connect(back)}>
+        {connectLabel}
+      </Button>
+    )
+
+  async function choose(back: Open) {
+    const result = await folder.onChoose()
+    if (result.kind === 'connected') setOpen(back)
+    else if (result.kind === 'wrong') setOpen({ dialog: 'wrong folder', back, ...result })
+    else if (result.kind === 'failed') setOpen({ dialog: 'connect', back, failed: true })
+  }
+
+  async function readFile(file: File) {
+    const backup = await backups.onReadFile(file)
+    if ('refused' in backup) return setOpen({ dialog: 'backups', refused: backup.refused })
+    const changes = backups.changesOf(backup)
+    setOpen({ dialog: 'import', details: file.name, backup, changes })
+  }
+
+  const itemNames = (id: string) =>
+    items.filter((item) => item.characterIds.includes(id)).map((item) => item.name)
 
   // The button that opened the dialog goes with the removed card, so the
   // focus goes to the list.
@@ -135,29 +302,69 @@ export function LibraryPage({
       <PageHeader
         title="Library"
         emblem={<Emblem symbol="library" />}
-        details="The combos and layouts you saved. They are stored on this PC."
+        details={
+          <>
+            <span className={styles.notPhone}>
+              The combos and layouts you saved. They are stored on this PC.
+            </span>
+            <span className={styles.phoneOnly}>They are stored in this browser.</span>
+          </>
+        }
         actions={
-          <Menu
-            label="Create new"
-            look="main"
-            button={
-              <>
-                <PlusIcon weight="bold" aria-hidden />
-                Create new
-              </>
-            }
-            items={[
-              {
-                kind: 'action',
-                label: 'New layout',
-                onSelect: () => setOpen({ dialog: 'new layout' }),
-              },
-              { kind: 'action', label: 'New combo', unavailable: true },
-            ]}
-          />
+          <div className={styles.actions}>
+            <Button kind="other" onClick={() => setOpen({ dialog: 'characters' })}>
+              Characters
+            </Button>
+            <Button kind="other" onClick={() => setOpen({ dialog: 'backups' })}>
+              Backups
+            </Button>
+            <Menu
+              label="Create new"
+              look="main"
+              button={
+                <>
+                  <PlusIcon weight="bold" aria-hidden />
+                  Create new
+                </>
+              }
+              items={[
+                {
+                  kind: 'action',
+                  label: 'New layout',
+                  onSelect: () => setOpen({ dialog: 'new layout' }),
+                },
+                { kind: 'action', label: 'New combo', unavailable: true },
+              ]}
+            />
+          </div>
         }
       />
       <main ref={main} tabIndex={-1} className={styles.page}>
+        <div className={styles.folder}>
+          <FolderBar
+            state={folder.state}
+            onConnect={() => connect(null)}
+            onExport={backups.onExport}
+          />
+          {folder.difference && (
+            <DifferenceMessage
+              difference={folder.difference}
+              onOpenBackups={() => setOpen({ dialog: 'backups' })}
+              onClose={folder.onCloseDifference}
+            />
+          )}
+          {folder.unused > 0 && (
+            <Message
+              kind="information"
+              title={`${folder.unused} file${folder.unused === 1 ? '' : 's'} in the game's folder could not be used.`}
+            >
+              {folder.unused === 1 ? 'It is left as it is' : 'They are left as they are'}. If a newer
+              version of the app wrote {folder.unused === 1 ? 'it' : 'them'}, reload the page to get
+              that version.
+            </Message>
+          )}
+        </div>
+
         <div className={styles.filters}>
           <ListSwitch
             label="Show"
@@ -307,6 +514,73 @@ export function LibraryPage({
           characters={characters}
           onSave={onCreateLayout}
           onClose={close}
+        />
+      )}
+      {open?.dialog === 'characters' && (
+        <ConnectedCharacters
+          folder={folder}
+          named={characters.map((one) => ({ ...one, items: itemNames(one.id).length }))}
+          classes={classes}
+          connect={connectButton(open)}
+          onSave={onSaveCharacter}
+          onRemove={({ id }) =>
+            setOpen({
+              dialog: 'remove character',
+              character: characters.find((one) => one.id === id)!,
+            })
+          }
+          onClose={close}
+        />
+      )}
+      {open?.dialog === 'remove character' && (
+        <RemoveDialog
+          name={open.character.name}
+          stays={takenOff(itemNames(open.character.id))}
+          onRemove={() => onRemoveCharacter(open.character)}
+          onClose={() => setOpen({ dialog: 'characters' })}
+        />
+      )}
+      {open?.dialog === 'backups' && (
+        <ConnectedBackups
+          folder={folder}
+          refused={open.refused}
+          connect={connectButton({ dialog: 'backups' })}
+          onExport={backups.onExport}
+          onImport={(file) => void readFile(file)}
+          onRestore={({ at, kind, snapshot }) =>
+            setOpen({
+              dialog: 'restore',
+              details: `${at}. ${kind}.`,
+              backup: snapshot,
+              changes: backups.changesOf(snapshot),
+            })
+          }
+          onClose={close}
+        />
+      )}
+      {(open?.dialog === 'restore' || open?.dialog === 'import') && (
+        <ChangesDialog
+          task={open.dialog}
+          details={open.details}
+          changes={open.changes}
+          folder={folder.state.kind === 'connected'}
+          onAgree={(options) => backups.onBringBack(open.backup, options)}
+          onClose={() => setOpen({ dialog: 'backups' })}
+        />
+      )}
+      {open?.dialog === 'connect' && (
+        <ConnectFolderDialog
+          failed={open.failed}
+          onChoose={() => void choose(open.back)}
+          onClose={() => setOpen(open.back)}
+        />
+      )}
+      {open?.dialog === 'wrong folder' && (
+        <WrongFolderDialog
+          chosen={open.name}
+          inside={open.inside}
+          onChooseAgain={() => void choose(open.back)}
+          onClose={() => setOpen(open.back)}
         />
       )}
     </>

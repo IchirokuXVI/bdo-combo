@@ -57,7 +57,7 @@ site's path on GitHub Pages, so the dev server's address ends in it too.
 | `npm run dev` | runs the app |
 | `npm run storybook` | runs Storybook on port 6006 |
 | `npm run storybook:stop` | stops the Storybook servers an agent started from this folder; one that is for the user keeps running |
-| `npm test` | runs the unit tests (`src/**/*.test.ts`) and every story as a test, with the accessibility check |
+| `npm test` | runs the unit tests (`src/**/*.test.ts`), those that need a browser (`src/**/*.browser.test.ts`) and every story as a test, with the accessibility check |
 | `npm run lint` | checks the code with Oxlint |
 | `npm run typecheck` | checks the types |
 | `npm run build` | checks the types and builds the app into `dist/` |

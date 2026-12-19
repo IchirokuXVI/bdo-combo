@@ -1,0 +1,37 @@
+@use '../../styles/mixins' as *;
+
+.list {
+  margin: calc(-1 * var(--space-8)) 0 0;
+  padding: 0;
+  border-bottom: var(--line-1) solid var(--color-line);
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  gap: var(--space-16);
+  padding: var(--space-12) 0;
+  border-top: var(--line-1) solid var(--color-line);
+}
+
+.number {
+  @include title-font(var(--text-28));
+  flex: none;
+  min-width: var(--space-24);
+  line-height: 1.2;
+  text-align: right;
+}
+
+.what {
+  font-weight: var(--weight-500);
+}
+
+.names {
+  overflow-wrap: anywhere;
+  color: var(--color-quiet-text);
+  font-size: var(--text-14);
+}
+
+.note {
+  margin: 0;
+}
