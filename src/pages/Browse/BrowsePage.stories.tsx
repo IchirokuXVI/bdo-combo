@@ -1,13 +1,46 @@
 import { expect, fn } from 'storybook/test'
 import { useState } from 'react'
 import preview from '../../../.storybook/preview'
-import { browseItems } from '../../data/browse.ts'
+import { browseItems, comboNumbers } from '../../data/browse.ts'
+import type { NotSavedReason } from '../../components/NotSavedMessage/NotSavedMessage.tsx'
 import { CLASSES } from '../../data/classes.ts'
-import { BrowsePage, type BrowsePageProps } from './BrowsePage.tsx'
+import {
+  BrowsePage,
+  type BrowseFilters,
+  type BrowseItem,
+  type BrowsePageProps,
+} from './BrowsePage.tsx'
 
-// Keeps the filters, as the app's wrapper does, so a story shows the result.
+const start: BrowseFilters = {
+  show: 'combos',
+  class: '',
+  loopsOnly: false,
+  order: 'dps',
+  direction: 'down',
+}
+
+/**
+ * Story data: the real items, with made-up DPS and durations for B1 to B3.
+ * The real data has figures for C1 only, too few to show an order. B4 keeps
+ * none, so it counts as 0.
+ */
+const madeUp: Record<string, { dps: number; duration: number }> = {
+  'combo:ninja-succession/B1': { dps: 98000, duration: 8.4 },
+  'combo:ninja-succession/B2': { dps: 112000, duration: 11.2 },
+  'combo:ninja-succession/B3': { dps: 87000, duration: 10.1 },
+}
+const withFigures: BrowseItem[] = browseItems().map((item) => {
+  const figures = madeUp[item.key]
+  return figures
+    ? { ...item, ...figures, numbers: comboNumbers({ ...figures, skills: 0 }) }
+    : item
+})
+
+// Keeps the filters and what is saved, as the app's wrapper does, so a story
+// shows the result.
 function Controlled(props: BrowsePageProps) {
   const [filters, setFilters] = useState(props.filters)
+  const [saved, setSaved] = useState(props.saved)
   return (
     <BrowsePage
       {...props}
@@ -15,6 +48,12 @@ function Controlled(props: BrowsePageProps) {
       onFiltersChange={(next) => {
         setFilters(next)
         props.onFiltersChange(next)
+      }}
+      saved={saved}
+      onSave={(item, values) => {
+        const refused = props.onSave(item, values)
+        if (!refused) setSaved(new Set([...saved, item.key]))
+        return refused
       }}
     />
   )
@@ -28,20 +67,25 @@ const meta = preview.meta({
     // The real combos and layouts (combos.json and layouts.json).
     items: browseItems(),
     classes: CLASSES,
-    filters: { show: 'combos', class: '', loopsOnly: false },
+    filters: start,
     onFiltersChange: fn(),
+    saved: new Set<string>(),
+    characters: [],
+    onSave: fn((): NotSavedReason | undefined => undefined),
+    onOpenSaved: fn(),
   },
 })
 
+/** C1 has its DPS and duration and comes first; the community combos show their skills. */
 export const Combos = meta.story()
 
 export const Layouts = meta.story({
-  args: { filters: { show: 'layouts', class: '', loopsOnly: false } },
+  args: { filters: { ...start, show: 'layouts' } },
 })
 
 /** Choosing a class with no content shows the empty state; Clear filters brings the cards back. */
 export const Empty = meta.story({
-  args: { filters: { show: 'combos', class: 'Warrior', loopsOnly: false } },
+  args: { filters: { ...start, class: 'Warrior' } },
 })
 
 export const Phone = meta.story({
@@ -51,10 +95,8 @@ export const Phone = meta.story({
 export const FilterToAnEmptyClassAndBack = meta.story({
   name: 'Filter to an empty class and back',
   play: async ({ canvas, userEvent }) => {
-    await userEvent.selectOptions(
-      canvas.getByRole('combobox', { name: 'Class' }),
-      'Warrior',
-    )
+    await userEvent.click(canvas.getByRole('combobox', { name: 'Class' }))
+    await userEvent.click(canvas.getByRole('option', { name: 'Warrior' }))
     await expect(
       canvas.getByRole('heading', { name: 'No combos for Warrior yet' }),
     ).toBeVisible()
@@ -65,6 +107,51 @@ export const FilterToAnEmptyClassAndBack = meta.story({
     await expect(
       canvas.getByRole('heading', { name: 'Community combo' }),
     ).toBeVisible()
-    await expect(canvas.getByRole('combobox', { name: 'Class' })).toHaveValue('')
+    await userEvent.click(canvas.getByRole('combobox', { name: 'Class' }))
+    await expect(canvas.getByRole('option', { name: 'All classes' })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    )
+  },
+})
+
+/** Story data with made-up figures for B1 to B3 (see `withFigures`). */
+export const OrderByDurationTurnedRound = meta.story({
+  name: 'Order by duration, turned round',
+  args: { items: withFigures },
+  play: async ({ canvas, userEvent }) => {
+    const first = () => canvas.getAllByRole('heading', { level: 2 })[0]
+    const order = canvas.getByRole('combobox', { name: 'Order by' })
+    // DPS, highest first: B2 (112,000) before C1 (104,670).
+    await expect(first()).toHaveTextContent('Leistar main damage combo')
+    await userEvent.click(order)
+    await userEvent.click(canvas.getByRole('option', { name: 'Duration, longest first' }))
+    // Choosing Duration again turns the order round: shortest first. B4
+    // has no duration, so it counts as 0 and comes first.
+    await userEvent.click(order)
+    await userEvent.click(canvas.getByRole('option', { name: 'Duration, longest first' }))
+    await expect(first()).toHaveTextContent('Recknin low-APM loop')
+    await userEvent.click(order)
+    await expect(
+      canvas.getByRole('option', { name: 'Duration, shortest first' }),
+    ).toHaveAttribute('aria-selected', 'true')
+  },
+})
+
+/** Once saved, the button says so, stays where it is and opens the saved one. */
+export const SaveACombo = meta.story({
+  name: 'Save a combo',
+  play: async ({ args, canvas, userEvent }) => {
+    const save = canvas.getByRole('button', { name: 'Save Community combo' })
+    const { width } = save.getBoundingClientRect()
+    await userEvent.click(save)
+    await userEvent.click(canvas.getByRole('button', { name: 'Save to Library' }))
+    const saved = canvas.getByRole('button', {
+      name: 'Saved: open Community combo in the Library',
+    })
+    await expect(saved).toHaveFocus()
+    await expect(saved.getBoundingClientRect().width).toBe(width)
+    await userEvent.click(saved)
+    await expect(args.onOpenSaved).toHaveBeenCalledOnce()
   },
 })

@@ -1,14 +1,19 @@
 """Load the research data files and check them (research code).
 
 What it is for: the one place the Python research scripts read combos,
-strings, loops, layouts and combo-layout links from (decision 0008):
+strings, loops, layouts and combo-layout links from (decision 0008), and
+the skill data (damage, cooldowns, frames, link pairs, effects; decision
+0031):
   docs/research/<class-spec>/combos.json
+  docs/research/<class-spec>/skills.json
   docs/research/ui-layout/layouts.json
 Shapes: specs/research-data-files.md.
 
-Run it on its own to check both files: every sequence uses known skill
-codes, every link names a combo and a layout that exist, and every step
-number of a link is a step of its combo whose skill is the slot's skill.
+Run it on its own to check the files: every sequence uses known skill
+codes, every link names a combo and a layout that exist, every step
+number of a link is a step of its combo whose skill is the slot's skill,
+and every skill of skills.json is a code of combos.json with numbers where
+numbers belong.
 It prints each problem and exits with 1 if there is any, 0 if none.
 
 How to run (standard library only), from any folder:
@@ -19,6 +24,7 @@ In a script:
     D.combo('B3')['kind']            # 'loop'
     D.layout('ninja-succession:c1')
     D.link('ninja-succession/C1', 'ninja-succession:c1')
+    D.skill_data()['skills']['BM']   # {'hits': [[2535, 1], ...], ...}
 """
 import json
 import os
@@ -42,6 +48,11 @@ def _load(path):
 def combos_file(cls=DEFAULT_CLASS):
     """The whole combos.json of a class and spec folder."""
     return _load(os.path.join(RESEARCH, cls, 'combos.json'))
+
+
+def skill_data(cls=DEFAULT_CLASS):
+    """The whole skills.json of a class and spec folder."""
+    return _load(os.path.join(RESEARCH, cls, 'skills.json'))
 
 
 def layouts_file():
@@ -142,9 +153,14 @@ def problems():
                 out.append(f'{where}: exit {ex!r} is neither a skill code nor "any ..."')
             if c.get('adopted', True) not in (True, False):
                 out.append(f'{where}: adopted must be true or false')
+            if 'about' in c and not (isinstance(c['about'], str) and c['about'].strip()):
+                out.append(f'{where}: about must be text')
             t = c.get('times')
             if t is not None and (len(t.get('frames', [])) != len(codes) or 'source' not in t):
                 out.append(f'{where}: times needs one frame count per step and a source')
+    for cls in classes:
+        if os.path.isfile(os.path.join(RESEARCH, cls, 'skills.json')):
+            out += skill_problems(cls)
     lf = layouts_file()
     lids = [x['id'] for x in lf['layouts']]
     for x in sorted({i for i in lids if lids.count(i) > 1}):
@@ -195,6 +211,70 @@ def problems():
                     out.append(f'{where}: step {n} of {slot} is not a step of the combo')
                 elif slot_skill(codes[n - 1], cls) != slots[slot]:
                     out.append(f'{where}: step {n} is {codes[n - 1]}, slot {slot} holds {slots[slot]}')
+    return out
+
+
+
+def _num(x, none_ok=False):
+    return (x is None and none_ok) or (isinstance(x, (int, float)) and not isinstance(x, bool))
+
+
+def skill_problems(cls):
+    """Problems in one skills.json (fields: specs/research-data-files.md)."""
+    out = []
+    f = skill_data(cls)
+    where = f'{cls}/skills.json'
+    known = skills(cls)
+    for k in ('checked', 'region', 'patch', 'skills'):
+        if k not in f:
+            out.append(f'{where}: no {k!r}')
+    data = f.get('skills', {})
+
+    def entry(code, what):
+        if code not in data:
+            out.append(f'{where}: {what} names {code}, which has no entry in skills')
+
+    for code, s in data.items():
+        w = f'{where}: {code}'
+        if code not in known:
+            out.append(f'{w}: not a skill code of combos.json')
+        hits = s.get('hits')
+        if not isinstance(hits, list) or not hits or not all(
+                isinstance(h, list) and len(h) == 2 and _num(h[0]) and _num(h[1]) for h in hits):
+            out.append(f'{w}: hits must be a list of [percent, count]')
+        if not _num(s.get('crit_bonus')) or not 0 <= s['crit_bonus'] <= 1:
+            out.append(f'{w}: crit_bonus must be a number from 0 to 1')
+        if 'cooldown' in s:
+            if not _num(s['cooldown'], True):
+                out.append(f'{w}: cooldown must be a number or null')
+        elif 'of' not in known.get(code, {}):
+            out.append(f'{w}: no cooldown (only a part of a skill, "of", may leave it out)')
+        if not isinstance(s.get('input'), str):
+            out.append(f'{w}: input must be text')
+        if not _num(s.get('frames'), True):
+            out.append(f'{w}: frames must be a number or null')
+        for k in ('whole', 'end'):
+            if k in s and not _num(s[k]):
+                out.append(f'{w}: {k} must be a number')
+        for x in s.get('after', []):
+            entry(x, f'{code} after')
+    for t in f.get('times', []):
+        for k in ('skill', 'next'):
+            entry(t.get(k), 'times')
+        if not _num(t.get('frames')):
+            out.append(f"{where}: times {t.get('skill')} {t.get('next')}: frames must be a number")
+    pairs = f.get('pairs', {})
+    for kind in ('strong', 'weak'):
+        for p in pairs.get(kind, []):
+            for x in p.split():
+                entry(x, f'pairs {kind} {p!r}')
+    for x in pairs.get('any_after', []):
+        entry(x, 'pairs any_after')
+    for e in f.get('effects', []):
+        for x in e.get('by', []):
+            entry(x, f"effect {e.get('code')}")
+        if not _num(e.get('seconds')) or not _num(e.get('bonus')):
+            out.append(f"{where}: effect {e.get('code')}: seconds and bonus must be numbers")
     return out
 
 

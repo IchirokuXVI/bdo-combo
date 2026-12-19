@@ -1,19 +1,32 @@
-import { useSearchParams } from 'react-router'
+import { useEffect, useMemo } from 'react'
+import { useNavigate, useSearchParams } from 'react-router'
 import { browseItems } from '../../data/browse.ts'
 import { CLASSES } from '../../data/classes.ts'
-import { BrowsePage, type BrowseFilters } from './BrowsePage.tsx'
+import { keepSearch } from '../../data/lastSearch.ts'
+import { saveShipped } from '../../data/savedActions.ts'
+import { savedCharacters } from '../../data/savedItems.ts'
+import { savedCopy } from '../../data/savedRecords.ts'
+import { useSaved } from '../../data/savedStore.ts'
+import { BrowsePage, type BrowseFilters, type BrowseItem } from './BrowsePage.tsx'
 
 // The data does not change while the app runs: worked out once.
 const items = browseItems()
 const classes: readonly string[] = CLASSES
 
-/** Reads the filters from the address (`#/?show=layouts&class=Ninja&loops=1`). */
+const recordKind = (item: BrowseItem) => (item.kind === 'layout' ? 'layout' : 'combo')
+
+/**
+ * Reads the filters from the address
+ * (`#/?show=layouts&class=Ninja&loops=1&order=duration&dir=up`).
+ */
 function readFilters(params: URLSearchParams): BrowseFilters {
   const chosen = params.get('class') ?? ''
   return {
     show: params.get('show') === 'layouts' ? 'layouts' : 'combos',
     class: classes.includes(chosen) ? chosen : '',
     loopsOnly: params.get('loops') === '1',
+    order: params.get('order') === 'duration' ? 'duration' : 'dps',
+    direction: params.get('dir') === 'up' ? 'up' : 'down',
   }
 }
 
@@ -23,15 +36,31 @@ function writeFilters(filters: BrowseFilters): URLSearchParams {
   if (filters.show === 'layouts') params.set('show', 'layouts')
   if (filters.class !== '') params.set('class', filters.class)
   if (filters.loopsOnly) params.set('loops', '1')
+  if (filters.order === 'duration') params.set('order', 'duration')
+  if (filters.direction === 'up') params.set('dir', 'up')
   return params
 }
 
 /**
  * Browse with the real data and the filters kept in the address, so Back
- * and a reload keep them (decision 0029). The only part that reads either.
+ * and a reload keep them (decision 0029), and the saved items. The only part
+ * that reads any of them.
  */
 export function BrowseRoute() {
   const [params, setParams] = useSearchParams()
+  const navigate = useNavigate()
+  const { records } = useSaved()
+  const saved = useMemo(
+    () =>
+      new Set(
+        items
+          .filter((item) => savedCopy(records, recordKind(item), item.id))
+          .map((item) => item.key),
+      ),
+    [records],
+  )
+  const search = writeFilters(readFilters(params)).toString()
+  useEffect(() => keepSearch('browse', search), [search])
   return (
     <BrowsePage
       items={items}
@@ -39,6 +68,12 @@ export function BrowseRoute() {
       filters={readFilters(params)}
       // A filter replaces the address rather than adding a step to Back.
       onFiltersChange={(filters) => setParams(writeFilters(filters), { replace: true })}
+      saved={saved}
+      characters={savedCharacters(records)}
+      onSave={(item, values) => saveShipped(recordKind(item), item.id, values)}
+      onOpenSaved={(item) =>
+        navigate(`/saved/${savedCopy(records, recordKind(item), item.id)!.id}`)
+      }
     />
   )
 }

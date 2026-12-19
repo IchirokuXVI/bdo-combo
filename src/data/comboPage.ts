@@ -1,0 +1,350 @@
+// What the combo and layout page shows, worked out once here so no
+// component reads the data files (ui-workflow: pages take their data from
+// outside). The rules: app-screens.md, "Details that come from the approved
+// mocks"; the figures: dps-method.md, through `scoreCombo` only.
+import type { Figures } from '../components/ComboFigures/ComboFigures.tsx'
+import type { SlotPlay, ViewSlot } from '../components/LayoutView/LayoutView.tsx'
+import type { ListSlot } from '../components/SlotList/SlotList.tsx'
+import type { ComboStep } from '../components/StepTable/StepTable.tsx'
+import type { ComboPageData, PageLayout } from '../pages/Combo/ComboPage.tsx'
+import { classLine } from './classLine.ts'
+import { methodData, scoreCombo } from './dpsMethod.ts'
+import { skillIcon } from './icons.ts'
+import {
+  COMBO_SOURCES,
+  LAYOUTS,
+  sourceFor,
+  type ComboEntry,
+  type ComboSource,
+  type Layout,
+  type LayoutsFile,
+  type Link,
+} from './researchData.ts'
+
+/** Seconds compared as `scoreCombo` compares them. */
+const EPSILON = 1e-9
+
+/** The cooldown slots are C1 to C20 (`SlotNo` 0 to 19), the quickslots Q1 to Q20. */
+const SLOTS_OF_EACH_KIND = 20
+
+/** A combo, loop or string and the file it is in. */
+export type FoundCombo = { source: ComboSource; entry: ComboEntry }
+
+/** The combo `<folder>/<id>`, such as `ninja-succession/C1`, of a combos.json. */
+export function findCombo(
+  folder: string,
+  id: string,
+  sources: readonly ComboSource[] = COMBO_SOURCES,
+): FoundCombo | undefined {
+  for (const source of sources) {
+    if (source.folder !== folder) continue
+    const entry = source.file.combos.find(
+      (one) => one.id === id && (one.kind === 'combo' || one.kind === 'loop'),
+    )
+    if (entry) return { source, entry }
+  }
+  return undefined
+}
+
+/** The parts a step, slot or input is looked up with. */
+type Context = {
+  source: ComboSource
+  layout?: Layout
+  /** The link the layout is shown with, if any. */
+  link?: Link
+}
+
+/** The skill a code is a part of (`BH1` is a part of `BH`), or the code itself. */
+function whole(source: ComboSource, code: string): string {
+  return source.file.skills[code]?.of ?? code
+}
+
+function skillName(source: ComboSource, code: string): string {
+  return source.file.skills[code]?.name ?? code
+}
+
+/** A part of a skill has no icon of its own: it shows its skill's. */
+function iconOf(source: ComboSource, code: string): string | undefined {
+  return skillIcon(code) ?? skillIcon(whole(source, code))
+}
+
+/** Seconds, or none when the skill has no entry or its cooldown is unverified. */
+function cooldownOf(source: ComboSource, code: string): number | undefined {
+  return source.skillData?.skills[whole(source, code)]?.cooldown ?? undefined
+}
+
+/**
+ * What a skill is pressed with: the link's `inputs`, then the layout's, then
+ * `input` in skills.json; `quick slot` is written "Quick slot".
+ */
+function inputOf({ source, layout, link }: Context, code: string): string | undefined {
+  const skills = source.skillData?.skills
+  const input =
+    link?.inputs?.[code] ??
+    layout?.inputs?.[code] ??
+    skills?.[code]?.input ??
+    skills?.[whole(source, code)]?.input
+  return input === 'quick slot' ? 'Quick slot' : input
+}
+
+/** `cd15` is C16 (`SlotNo` 15), `qs1` is Q1 (quickslot 1). */
+function slotName(key: string): string | undefined {
+  const match = /^(cd|qs)(\d+)$/.exec(key)
+  if (!match) return undefined
+  const number = Number(match[2])
+  return match[1] === 'cd' ? `C${number + 1}` : `Q${number}`
+}
+
+/** Every slot of a layout, cooldown slots first, in the order of the file. */
+function namedSlots(layout: Layout) {
+  return [
+    ...layout.cd.map((slot) => ({ ...slot, name: `C${slot.slot + 1}` })),
+    ...layout.qs.map((slot) => ({ ...slot, name: `Q${slot.slot}` })),
+  ]
+}
+
+/**
+ * The slot a step lights: the one the link's `steps` gives it; with none,
+ * the first slot that holds the skill or the skill it is a part of. None
+ * when the layout has no such slot.
+ */
+function stepSlot({ source, layout, link }: Context, step: number, code: string) {
+  if (!layout) return undefined
+  const slots = namedSlots(layout)
+  const listed = Object.entries(link?.steps ?? {}).find(([, steps]) => steps.includes(step))
+  if (listed) {
+    const name = slotName(listed[0])
+    return slots.some((slot) => slot.name === name) ? name : undefined
+  }
+  const own = whole(source, code)
+  return slots.find((slot) => slot.skill === code || slot.skill === own)?.name
+}
+
+/** Steps of a sequence; a wait (`~X`) belongs to its skill. */
+function sequence(seq: string): string[] {
+  return seq
+    .split(/\s+/)
+    .filter((step) => step !== '' && step !== '~')
+    .map((step) => step.replace(/^~/, ''))
+}
+
+/**
+ * A combo's steps and figures as its page shows them, played on `layout`
+ * when it has one. Every figure comes from `scoreCombo`.
+ */
+export function comboSteps(
+  combo: FoundCombo,
+  layout?: Layout,
+  link?: Link,
+): { steps: ComboStep[]; figures: Figures } {
+  const { source, entry } = combo
+  const context: Context = { source, layout, link }
+  const data = source.skillData && methodData(source.skillData, source.file.skills)
+  const score = data ? scoreCombo(entry, data) : undefined
+  const codes = sequence(entry.seq)
+
+  const steps = codes.map((code, i): ComboStep => {
+    const result = score?.steps[i]
+    const before = score?.steps[i - 1]?.comboDps
+    const comboDps = result?.comboDps
+    return {
+      number: i + 1,
+      skill: code,
+      name: skillName(source, code),
+      icon: iconOf(source, code),
+      press: inputOf(context, code),
+      slot: stepSlot(context, i + 1, code),
+      cooldown: cooldownOf(source, code),
+      start: result?.start,
+      seconds: result?.seconds,
+      damage: result?.damage,
+      share: result?.share,
+      comboDps,
+      change:
+        comboDps !== undefined && before !== undefined ? comboDps / before - 1 : undefined,
+    }
+  })
+
+  return {
+    steps,
+    figures: {
+      dps: score?.dps,
+      duration: score?.duration,
+      damage: score?.damage,
+      timed: score?.timed ?? false,
+      skills: codes.length,
+    },
+  }
+}
+
+/** One list of slots of the Layout tab: C1 to C20 or Q1 to Q20, used or not. */
+function slotList(context: Context, kind: 'cd' | 'qs'): ListSlot[] {
+  const { source, layout } = context
+  const held = layout?.[kind] ?? []
+  return Array.from({ length: SLOTS_OF_EACH_KIND }, (_, i) => {
+    const number = kind === 'cd' ? i : i + 1
+    const name = kind === 'cd' ? `C${i + 1}` : `Q${i + 1}`
+    const slot = held.find((one) => one.slot === number)
+    if (!slot) return { name }
+    const input = inputOf(context, slot.skill)
+    return {
+      name,
+      skill: {
+        code: slot.skill,
+        name: skillName(source, slot.skill),
+        icon: iconOf(source, slot.skill),
+        // A quickslot is pressed by its own key, not by the skill's input.
+        input: kind === 'qs' && input === 'Quick slot' ? undefined : input,
+        cooldown: cooldownOf(source, slot.skill),
+      },
+    }
+  })
+}
+
+/** A layout as the page shows it, with the inputs of the link it is shown with. */
+function pageLayout(source: ComboSource, layout: Layout, link?: Link): PageLayout {
+  const context: Context = { source, layout, link }
+  const slots: ViewSlot[] = namedSlots(layout).map((slot) => ({
+    name: slot.name,
+    skill: slot.skill,
+    skillName: skillName(source, slot.skill),
+    icon: iconOf(source, slot.skill),
+    dx: slot.dx,
+    dy: slot.dy,
+  }))
+  return {
+    name: layout.name,
+    slots,
+    cooldownSlots: slotList(context, 'cd'),
+    quickSlots: slotList(context, 'qs'),
+  }
+}
+
+/** The first three different skills of a combo, for its emblem; none without three icons. */
+function emblemSkills(steps: readonly ComboStep[]): [string, string, string] | undefined {
+  const icons: string[] = []
+  const seen = new Set<string>()
+  for (const step of steps) {
+    if (seen.has(step.name)) continue
+    seen.add(step.name)
+    if (!step.icon) return undefined
+    icons.push(step.icon)
+    if (icons.length === 3) return [icons[0], icons[1], icons[2]]
+  }
+  return undefined
+}
+
+/**
+ * The page of a combo: its steps and figures, played on the layout of its
+ * first link (app-screens.md), or on none.
+ */
+export function comboPageData(
+  folder: string,
+  id: string,
+  sources: readonly ComboSource[] = COMBO_SOURCES,
+  layoutsFile: LayoutsFile = LAYOUTS,
+): ComboPageData | undefined {
+  const found = findCombo(folder, id, sources)
+  if (!found) return undefined
+  const { source, entry } = found
+  const own = layoutsFile.links.filter((link) => link.combo === `${folder}/${id}`)
+  const link = own[0]
+  const layout = link && layoutsFile.layouts.find((one) => one.id === link.layout)
+  const { steps, figures } = comboSteps(found, layout, link)
+  const skills = emblemSkills(steps)
+  return {
+    title: entry.name,
+    class: source.class,
+    details: classLine({
+      kind: entry.kind === 'loop' ? 'loop' : 'combo',
+      class: source.class,
+      spec: source.spec,
+      links: 0,
+    }),
+    emblem: skills ? { skills } : { symbol: 'builder' },
+    combo: { name: entry.name, about: entry.about, steps, figures },
+    layout: layout ? pageLayout(source, layout, link) : null,
+  }
+}
+
+/**
+ * The page of a layout: the layout, playing the combo of its first link
+ * (app-screens.md), or with no combo.
+ */
+export function layoutPageData(
+  layoutId: string,
+  sources: readonly ComboSource[] = COMBO_SOURCES,
+  layoutsFile: LayoutsFile = LAYOUTS,
+): ComboPageData | undefined {
+  const layout = layoutsFile.layouts.find((one) => one.id === layoutId)
+  if (!layout) return undefined
+  const source = sourceFor(layout.class, layout.spec, sources)
+  const own = layoutsFile.links.filter((link) => link.layout === layoutId)
+  const link = own[0]
+  const [folder, comboId] = link?.combo.split('/') ?? []
+  const found = link && findCombo(folder, comboId, sources)
+  const played = found && comboSteps(found, layout, link)
+  const skills = played && emblemSkills(played.steps)
+  return {
+    title: layout.name,
+    class: layout.class,
+    details: classLine({
+      kind: 'layout',
+      class: layout.class,
+      spec: layout.spec,
+      links: own.length,
+    }),
+    emblem: skills ? { skills } : { symbol: 'layout' },
+    combo:
+      found && played
+        ? { name: found.entry.name, about: found.entry.about, ...played }
+        : null,
+    layout: pageLayout(source, layout, link),
+  }
+}
+
+/** What playing shows at one time. */
+export type PlayState = {
+  /** Index of the step being pressed. */
+  current?: number
+  /** Index of the step after it. */
+  next?: number
+  /** Slot name → what its icon shows. */
+  slots: Readonly<Record<string, SlotPlay>>
+}
+
+/**
+ * The step being pressed at `time`, the next one, and each slot's icon: the
+ * current step's slot is lit; a slot used before shows its cooldown's
+ * seconds left, rounded up, counted from the start of its last use. A combo
+ * with no times stays on its first step. A step with no slot lights nothing.
+ */
+export function playAt(steps: readonly ComboStep[], time: number): PlayState {
+  if (steps.length === 0) return { slots: {} }
+  let current = 0
+  for (const [i, step] of steps.entries()) {
+    if (step.start !== undefined && step.start <= time + EPSILON) current = i
+  }
+  const slots: Record<string, SlotPlay> = {}
+  for (const step of steps.slice(0, current + 1)) {
+    if (!step.slot) continue
+    if (step === steps[current]) {
+      slots[step.slot] = { current: true }
+      continue
+    }
+    const left =
+      step.cooldown !== undefined && step.start !== undefined
+        ? step.cooldown - (time - step.start)
+        : 0
+    if (left > EPSILON) {
+      slots[step.slot] = { seconds: Math.ceil(left - EPSILON), left: left / step.cooldown! }
+    } else {
+      delete slots[step.slot]
+    }
+  }
+  return {
+    current,
+    next: current + 1 < steps.length ? current + 1 : undefined,
+    slots,
+  }
+}

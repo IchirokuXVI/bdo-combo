@@ -1,0 +1,37 @@
+// The worked examples of app-screens.md, "Details that come from the
+// approved mocks". Expected values are the spec's hand calculations.
+import { describe, expect, test } from 'vitest'
+import { comboPageData, comboSteps, findCombo, playAt } from './comboPage.ts'
+import { LAYOUTS } from './researchData.ts'
+
+const c1 = comboPageData('ninja-succession', 'C1')!
+
+describe('the number on a used icon', () => {
+  test("is its cooldown's seconds left, rounded up, from the start of its use", () => {
+    // Mock 2 at 2.40 s. Beheading the Dead (C16) started at 0.00 s with a
+    // 10 s cooldown: 7.60 left shows 8. Shuriken Malice (C12) started at
+    // 0.24 s with 4 s: 1.84 left shows 2 (from its end, 0.55 s, it would be 3).
+    const { slots } = playAt(c1.combo!.steps, 2.4)
+    expect(slots.C16.seconds).toBe(8)
+    expect(slots.C12.seconds).toBe(2)
+  })
+})
+
+describe('the change in DPS after a step', () => {
+  test('compares the DPS so far with the step before', () => {
+    // Mock 2: 117,143 / 156,735 − 1 = −25.3%; step 1 has none.
+    const [first, second] = c1.combo!.steps
+    expect(first.change).toBeUndefined()
+    expect(second.change).toBeCloseTo(117143 / 156735 - 1, 3)
+  })
+})
+
+describe('the slot a step lights', () => {
+  test('with no steps in a link, is the first slot of the skill it is a part of', () => {
+    // C1 played on the freestyle layout, which no link joins to it:
+    // step 1, BH1, is in the slot of BH, C16 (SlotNo 15).
+    const freestyle = LAYOUTS.layouts.find((one) => one.id === 'ninja-succession:freestyle')!
+    const { steps } = comboSteps(findCombo('ninja-succession', 'C1')!, freestyle)
+    expect(steps[0].slot).toBe('C16')
+  })
+})

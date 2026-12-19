@@ -1,5 +1,8 @@
+import type { ReactNode } from 'react'
+import { expect } from 'storybook/test'
 import preview from '../../../.storybook/preview'
-import { browseItems } from '../../data/browse.ts'
+import { characterLine } from '../../data/classLine.ts'
+import { browseItems, comboNumbers } from '../../data/browse.ts'
 import { Button } from '../Button/Button.tsx'
 import { LayoutMiniature } from '../LayoutMiniature/LayoutMiniature.tsx'
 import { Card } from './Card.tsx'
@@ -14,7 +17,7 @@ const c1Layout = item('layout:ninja-succession:c1')
 const freestyle = item('layout:ninja-succession:freestyle')
 
 const save = (name: string) => (
-  <Button kind="unavailable" aria-label={`Save ${name}`}>
+  <Button kind="other" aria-label={`Save ${name}`}>
     Save
   </Button>
 )
@@ -33,6 +36,7 @@ export const ComboWithLayout = meta.story({
     picture: <LayoutMiniature layout={c1.miniature} label={c1.layoutName ?? ''} />,
     numbers: c1.numbers,
     actions: save(c1.name),
+    href: c1.href,
   },
 })
 
@@ -67,25 +71,28 @@ export const Layout = meta.story({
   },
 })
 
-/**
- * Made-up story data: the app works out no DPS or duration yet. The numbers
- * are mock 1's for C1, to show the card the DPS plan will fill.
- */
+/** C1's real figures, worked out by the app: 104,670 `%/s` over 9.62 s. */
 export const ComboWithDpsAndDuration = meta.story({
   name: 'Combo with DPS and duration',
+  args: { ...ComboWithLayout.input.args, numbers: c1.numbers },
+})
+
+/**
+ * Times for every step, damage missing (dps-method.md): the duration alone.
+ * Story data: no combo in the data is in this state; the duration is C1's.
+ */
+export const ComboWithDurationOnly = meta.story({
+  name: 'Combo with duration only',
   args: {
     ...ComboWithLayout.input.args,
-    numbers: [
-      { value: '104,670', label: 'DPS (%/s)' },
-      { value: '9.62 s', label: 'Duration' },
-    ],
+    numbers: comboNumbers({ duration: c1.duration, skills: 21 }),
   },
 })
 
-/** No DPS and no timings (decision 0027): the number of skills instead. */
+/** No DPS and no duration (decision 0027): the number of skills instead. */
 export const ComboWithNeither = meta.story({
   name: 'Combo with neither',
-  args: { ...ComboWithLayout.input.args },
+  args: { ...ComboWithLayout.input.args, numbers: b1.numbers },
 })
 
 /** The longest name in the data. */
@@ -97,5 +104,65 @@ export const LongestName = meta.story({
     picture: <LayoutMiniature layout={freestyle.miniature} label={freestyle.name} />,
     numbers: freestyle.numbers,
     actions: save(freestyle.name),
+  },
+})
+
+/** The picture opens the combo's page; it is a link, so the keys reach it. */
+export const OpensItsPage = meta.story({
+  name: 'Opens its page',
+  args: ComboWithLayout.input.args,
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('link', { name: `Open ${c1.name}` })).toHaveAttribute(
+      'href',
+      c1.href,
+    )
+  },
+})
+
+const ninjas = ['A', 'B', 'C', 'D', 'E'].map((letter) => `Sample Ninja ${letter}`)
+
+const inLibrary = (apply: string) => (
+  <>
+    <Button kind="minor">Edit</Button>
+    <Button kind="minor">Remove</Button>
+    <Button kind="unavailable">{apply}</Button>
+  </>
+)
+
+// The width of the page's list, in place of one card's.
+const wide = { decorators: [(Story: () => ReactNode) => <div style={{ width: '90vw' }}><Story /></div>] }
+
+/** Mock 4: a saved combo in the Library, for two characters. */
+export const SavedForTwoCharacters = meta.story({
+  name: 'Saved, for two characters',
+  ...wide,
+  args: {
+    name: c1.name,
+    details: 'Ninja, Succession. Combo with 1 layout',
+    characters: characterLine(ninjas.slice(0, 2)),
+    picture: <LayoutMiniature layout={c1.miniature} label={c1.layoutName ?? ''} />,
+    actions: inLibrary('Apply layout'),
+    href: c1.href,
+    arrangement: 'row',
+  },
+})
+
+/** More than two characters: the first two and how many more. */
+export const SavedForFiveCharacters = meta.story({
+  name: 'Saved, for five characters',
+  ...wide,
+  args: { ...SavedForTwoCharacters.input.args, characters: characterLine(ninjas) },
+})
+
+export const SavedWithNoLayout = meta.story({
+  name: 'Saved, with no layout',
+  ...wide,
+  args: {
+    ...SavedForTwoCharacters.input.args,
+    name: b1.name,
+    details: 'Ninja, Succession. Combo',
+    characters: characterLine([]),
+    picture: <LayoutMiniature layout={null} label="" />,
+    actions: inLibrary('No layout to apply'),
   },
 })

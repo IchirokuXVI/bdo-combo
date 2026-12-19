@@ -1,7 +1,7 @@
 # Product
 
 Status: draft
-Last updated: 2026-12-18
+Last updated: 2026-12-19
 
 ## Purpose
 
@@ -14,12 +14,12 @@ This repository is the frontend: one plain app in React, TypeScript and Vite
 ([decision 0023](decisions/0023-react-for-the-interface.md)). There is no
 backend for now
 ([decision 0024](decisions/0024-this-repository-is-the-frontend.md)). Not
-decided yet: the project name, and what writes the game's files
-([app-screens.md](app-screens.md), open questions).
+decided yet: the project name.
 
 ## Scope now
 
-- Research and screen design. No application code.
+- Research, screen design and the interface, built from the approved
+  screens ([app-screens.md](app-screens.md)). Application code is in `src/`.
 - One class and spec: Succession Ninja.
 - First question to answer: how well can an LLM (a) research BDO combos,
   (b) build a combo, (c) generate or edit a BDO UI file. Work so far covers (a)
@@ -89,7 +89,10 @@ decided yet: the project name, and what writes the game's files
   Using one replaces the game layout the user picks (general by default,
   or Preset 1 to 3), after a backup: [decision 0005](decisions/0005-saved-ui-designs.md).
   The app writes it into the account's `gamevariable.xml` with the game
-  closed: [decision 0002](decisions/0002-ui-layout-editing.md).
+  closed: [decision 0002](decisions/0002-ui-layout-editing.md). The page does
+  this itself when the user gives it access to the game's folder, or the user
+  puts the changed file in place by hand:
+  [decision 0033](decisions/0033-game-folder-from-the-browser.md).
   Decided 2026-12-15.
 - Slot spacing (the gap between rows and columns of a layout) is picked by
   each user when viewing a layout, as a % of the icon size. It is not stored
@@ -114,7 +117,11 @@ decided yet: the project name, and what writes the game's files
 - The app is local for now, ships with ready-made combos and layouts, and
   ties each one to one class:
   [decision 0010](decisions/0010-local-app-with-shipped-content.md). Its screens are
-  in [app-screens.md](app-screens.md). Decided 2026-12-16.
+  in [app-screens.md](app-screens.md). Decided 2026-12-16. Saved items are in
+  the browser, and copied to a folder when the user allows it; old formats
+  stay readable for ever:
+  [decision 0032](decisions/0032-saved-items-in-the-browser-and-a-folder.md).
+  Decided 2026-12-19.
 - A combo or a layout can be saved for any class, even one the app has no
   skill data for (timings, DPS, names, icons). What is missing is left out
   and the skill's ID is shown in place of its name or icon. Custom timings

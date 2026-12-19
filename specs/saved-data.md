@@ -1,0 +1,215 @@
+# Saved data
+
+Status: draft
+Last updated: 2026-12-19
+
+The shape of everything the user saves, and the rules for reading, changing
+and comparing it. From decisions
+[0032](decisions/0032-saved-items-in-the-browser-and-a-folder.md) and
+[0034](decisions/0034-saved-once-for-several-characters.md). The app follows it
+in `src/data/savedRecords.ts` (records), `src/data/savedStore.ts` (the
+browser's storage), `src/data/snapshots.ts` (files with many records),
+`src/data/dataFolder.ts` (the only code that writes to the disk) and
+`src/data/folderCopy.ts` (keeping the two sides the same).
+
+## Where it is kept
+
+| Place | Name | Holds |
+|---|---|---|
+| local storage | `bdo-combo:item:<record id>` | one record, as JSON |
+| `Documents\Black Desert\bdo-combo-data\` | `items\<record id>.json` | one record |
+| the same folder | `snapshots\<date and time> day.json`, `... replaced.json` | many records, see "Files with many records" |
+| IndexedDB `bdo-combo`, store `remembered` | `folder`, `lastCopy` | the folder the user chose, and when the two sides were last the same; not records |
+| session storage | `bdo-combo:search:browse`, `bdo-combo:search:library` | the last filters of the page, for the back link; not a record |
+
+## A record
+
+| field | required | values |
+|---|---|---|
+| `format` | yes | `bdo-combo-item` |
+| `version` | yes | `1` |
+| `id` | yes | a random UUID; for a character `character-<number>`. Only letters, digits, `-` and `_`, because it is also a file name |
+| `kind` | yes | `combo`, `layout`, `link`, `character` |
+| `updatedAt` | yes | `YYYY-MM-DDTHH:MM:SS.mmmZ` |
+| `data` | yes, except in a removed record | by kind, below |
+| `deletedAt` | only in a removed record | same form as `updatedAt`; the record then has no `data` |
+
+### `data` of a combo or a layout
+
+| field | required | values |
+|---|---|---|
+| `name` | yes | not empty |
+| `class`, `spec` | yes | not empty; they need no data in the app ([decision 0027](decisions/0027-combos-and-layouts-without-skill-data.md)) |
+| `from` | no | the ready-made item it was copied from: `ninja-succession/C1`, `ninja-succession:c1` |
+| `characters` | yes | ids of character records, none or more |
+| `entry` | yes | of a combo: its entry in `combos.json` without `id` and `name`; `kind` is `combo` or `loop`. Of a layout: `cd`, `qs` and the optional `inputs` of `layouts.json`. Fields: [research-data-files.md](research-data-files.md) |
+
+### `data` of a link
+
+| field | required | values |
+|---|---|---|
+| `combo`, `layout` | yes | `{"saved": "<record id>"}` or `{"shipped": "<id in the data files>"}` |
+| `inputs`, `steps` | no | as in `layouts.json` |
+
+### `data` of a character
+
+| field | required | values |
+|---|---|---|
+| `account`, `number` | yes | text, as the game's folders name them |
+| `name`, `class` | yes | typed by the user |
+
+### Examples
+
+```json
+{"format": "bdo-combo-item", "version": 1,
+ "id": "0b6f2c1e-6a53-4a53-9a43-6f0f3f1f7c11", "kind": "combo",
+ "updatedAt": "2026-12-19T10:15:00.000Z",
+ "data": {"name": "My combo", "class": "Ninja", "spec": "Succession",
+  "from": "ninja-succession/C1", "characters": ["character-1234567"],
+  "entry": {"kind": "combo", "seq": "BH1 M FB", "source": "computed: ..."}}}
+```
+
+```json
+{"format": "bdo-combo-item", "version": 1,
+ "id": "5d0c8f1a-2f0b-4c57-8a55-0f6f0c1f2b22", "kind": "layout",
+ "updatedAt": "2026-12-19T10:16:00.000Z",
+ "data": {"name": "New layout", "class": "Ninja", "spec": "Succession",
+  "characters": [],
+  "entry": {"cd": [{"slot": 15, "skill": "BH", "dx": -450, "dy": -200}], "qs": []}}}
+```
+
+```json
+{"format": "bdo-combo-item", "version": 1,
+ "id": "9e7b1d34-7c0e-4b0e-9d1b-3a1f5b6c7d33", "kind": "link",
+ "updatedAt": "2026-12-19T10:15:00.000Z",
+ "data": {"combo": {"saved": "0b6f2c1e-6a53-4a53-9a43-6f0f3f1f7c11"},
+  "layout": {"shipped": "ninja-succession:c1"},
+  "inputs": {"BM": "LMB"}, "steps": {"cd15": [1]}}}
+```
+
+```json
+{"format": "bdo-combo-item", "version": 1,
+ "id": "character-1234567", "kind": "character",
+ "updatedAt": "2026-12-19T10:00:00.000Z",
+ "data": {"account": "7654321", "number": "1234567",
+  "name": "Sample Ninja A", "class": "Ninja"}}
+```
+
+A removed combo:
+
+```json
+{"format": "bdo-combo-item", "version": 1,
+ "id": "0b6f2c1e-6a53-4a53-9a43-6f0f3f1f7c11", "kind": "combo",
+ "updatedAt": "2026-12-19T12:00:00.000Z",
+ "deletedAt": "2026-12-19T12:00:00.000Z"}
+```
+
+## Reading
+
+Every record, wherever it comes from, goes through one check.
+
+| Text | Result |
+|---|---|
+| a valid record of this version | read |
+| an older version | converted first, see "Old formats" |
+| a newer `version` | not read, kept as it is |
+| anything else, or an `id` that is not the one in its name | not read, kept as it is |
+
+The Library says how many could not be read, in the browser and in the folder.
+
+## Changing
+
+| Action | Writes |
+|---|---|
+| Save a ready-made combo | a copy of it, and of each of its links. A link points at the saved copy of its layout when there is one, else at the ready-made layout |
+| Save a ready-made layout | a copy of it. Links of saved combos to the ready-made layout point at the copy from then on. The layout's own links to ready-made combos are not copied |
+| New layout | a layout with empty `cd` and `qs`, and no `from` |
+| Edit | `name`, `characters` |
+| Name a character | a character record, or a later version of the one with its number, also when that was removed |
+| Remove a character | `deletedAt` in place of its `data`, and its items without it |
+| Remove | `deletedAt` in place of `data`, for the item and its links. Nothing else is removed |
+
+- The records of one action are all written, or none is.
+- `updatedAt` is the time of the change, or the old `updatedAt` plus 1 ms when
+  that is later.
+- A link with an end that does not exist is ignored, not removed.
+- Results (DPS, times) are never saved.
+
+## Comparing two sides
+
+Record by record. Content is compared without the order of the fields.
+
+| Case | Result |
+|---|---|
+| only one side has the record | copied to the other |
+| same `updatedAt` and content | nothing |
+| they differ | the later `updatedAt` wins, a removal too; with the same time, the folder's |
+
+Each version that lost is kept in a `replaced` snapshot, written before
+anything else changes.
+
+| When | What is done |
+|---|---|
+| the app opens with access to the folder, the folder is connected, access is given again, or a copy failed before | every record is compared |
+| the user changes something | the browser is written first, then the files of the changed records. Nothing is "replaced": the old version is the user's own. When a file is not the version that was changed, another browser wrote it, and every record is compared |
+
+| A record that could not be read | Result |
+|---|---|
+| `version` is newer, on either side | never written over |
+| damaged, and the other side has the record | its text goes into the `replaced` snapshot, then it is replaced |
+| damaged, and the other side does not | left alone, and counted |
+
+- Copies run one at a time, also over several tabs (the browser's lock
+  `bdo-combo:folder`).
+- Every file is read back after it is written.
+- A failed copy never undoes what the browser saved.
+
+## Files with many records
+
+Snapshots and exported files have the same shape:
+
+| field | required | values |
+|---|---|---|
+| `format` | yes | `bdo-combo-snapshot` |
+| `version` | yes | `1`, of this file's shape; each record has its own |
+| `createdAt` | yes | same form as `updatedAt` |
+| `records` | yes | records, removed ones too |
+| `damaged` | no | the text of entries that could not be read, by id |
+
+| File | Holds | Written |
+|---|---|---|
+| `snapshots\2026-12-19 14-32-05.123 day.json` | every record of the folder | before the first change of a day |
+| `snapshots\2026-12-19 14-32-05.123 replaced.json` | versions that were replaced | before a comparison or an import replaces them |
+| `bdo-combo-data 2026-12-19.json` | every record of the browser | by Export |
+| `bdo-combo-data 2026-12-19 replaced.json` | versions that an import replaces | before an import with no folder, if the user wants it |
+
+Names use the computer's own time. The newest 10 snapshots of each kind are
+kept. Only files with exactly such a name are ever removed.
+
+Importing a file and restoring a snapshot do the same:
+
+| The file has | Result |
+|---|---|
+| a record the browser does not have, or has removed | added |
+| a record with other `data` | replaces the one in the browser |
+| a record with the same `data` | nothing |
+| a removed record, or no record for an item | nothing: the item stays |
+
+What is written gets a new `updatedAt`, later than the version it replaces. A
+file with a newer `version`, its own or a record's, is refused whole. Damaged
+records in it are left out and counted.
+
+## Old formats
+
+From the first release to `production` that can save anything, every format is
+read for ever (decision 0032, point 10). Until then the shape may change with no
+converter. After it, a change to the shape comes with, in the same change:
+
+1. a higher `version`, and a converter from the version before it. Converters
+   run one after another and are never removed;
+2. a sample file of the old version in the repository, and a test that
+   converts it.
+
+Skill codes and the ids of ready-made combos and layouts are in users' files.
+Renaming or removing one counts as a change of shape, and a code is never used
+again for another skill.

@@ -3,6 +3,7 @@
 Status: accepted
 Date: 2026-12-15 (proposed 2026-12-14)
 Decided by: project owner
+Point 2 replaced by [0033](0033-game-folder-from-the-browser.md), 2026-12-19
 
 ## Context
 

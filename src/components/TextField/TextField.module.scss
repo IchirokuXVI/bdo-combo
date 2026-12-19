@@ -1,0 +1,40 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.label {
+  font-size: var(--text-14);
+  font-weight: var(--weight-500);
+}
+
+.box {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--height-pressable);
+  padding: 0 var(--space-12);
+  border: var(--line-1) solid var(--color-border);
+  border-radius: var(--corner-control);
+  background: var(--color-page);
+  color: var(--color-text);
+  font-family: var(--font-text);
+  font-size: var(--text-16);
+  text-overflow: ellipsis;
+
+  &:hover {
+    border-color: var(--color-quiet-text);
+  }
+
+  &:focus-visible {
+    outline: var(--line-2) solid var(--color-text);
+    outline-offset: var(--line-2);
+  }
+}
+
+.help {
+  overflow-wrap: anywhere;
+  color: var(--color-quiet-text);
+  font-size: var(--text-14);
+}

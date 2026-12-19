@@ -1,0 +1,113 @@
+@use '../../styles/mixins' as *;
+
+.bar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  padding: var(--space-12) var(--space-16);
+  background: var(--color-panel);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-12) var(--space-24);
+  min-height: var(--height-pressable);
+}
+
+// The full screen's bar is one row (mocks 23 and 26).
+.fullScreen {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-12) var(--space-24);
+
+  .row {
+    display: contents;
+  }
+}
+
+// Play and Pause keep one width, so nothing moves when it changes.
+.playButton {
+  display: inline-grid;
+  min-width: calc(2 * var(--space-48) + var(--space-8));
+
+  > button {
+    width: 100%;
+  }
+}
+
+.position {
+  display: flex;
+  flex: 1 1 calc(4 * var(--space-48));
+  align-items: center;
+  gap: var(--space-12);
+  min-height: var(--height-pressable);
+}
+
+.slider {
+  flex: 1;
+  min-width: 0;
+  height: var(--space-24);
+  margin: 0;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: var(--line-2) solid var(--color-text);
+    outline-offset: var(--line-2);
+  }
+}
+
+// Wide enough for "10.00 / 10.00 s", so the slider does not move.
+.time {
+  @include title-font(var(--text-18));
+  min-width: calc(2 * var(--space-48) + var(--space-8));
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.message {
+  display: flex;
+  flex: 1 1 calc(4 * var(--space-48));
+  align-items: center;
+  min-height: var(--height-pressable);
+  color: var(--color-quiet-text);
+}
+
+.now,
+.next {
+  display: flex;
+  align-items: center;
+  min-height: var(--height-pressable);
+
+  strong {
+    font-weight: var(--weight-600);
+  }
+}
+
+.quiet {
+  color: var(--color-quiet-text);
+}
+
+.end {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin-left: auto;
+}
+
+.readerOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+// A phone held sideways fits the full screen's bar on one row (mock 26).
+.fullScreen .position {
+  flex-basis: calc(2 * var(--space-48));
+}

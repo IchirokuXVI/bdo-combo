@@ -4,6 +4,7 @@
 // required here.
 import ninjaSuccessionFile from '../../docs/research/ninja-succession/combos.json'
 import layoutsFile from '../../docs/research/ui-layout/layouts.json'
+import { NINJA_SUCCESSION_SKILLS, type SkillDataFile } from './skillData.ts'
 
 export type ComboKind = 'string' | 'combo' | 'loop'
 
@@ -13,11 +14,23 @@ export type ComboEntry = {
   name: string
   /** Skill codes separated by spaces; `~X` is a wait before X. */
   seq: string
+  /** Source ids, `computed: <script>`, `user, <date>` or `agent, <date>`. */
+  source: string
   /** `false` for a result recorded but not taken up. Default `true`. */
   adopted?: boolean
+  /** The paragraph under the figures on the combo's page; none when missing. */
+  about?: string
+}
+
+export type SkillCode = {
+  name: string
+  short?: string
+  /** The skill this is a part of: it uses that skill's slot and cooldown. */
+  of?: string
 }
 
 export type CombosFile = {
+  skills: Readonly<Record<string, SkillCode>>
   combos: readonly ComboEntry[]
 }
 
@@ -35,6 +48,8 @@ export type Layout = {
   name: string
   class: string
   spec: string
+  /** Skill code → the input shown on its slot, for a layout shown with no link. */
+  inputs?: Readonly<Record<string, string>>
   cd: readonly LayoutSlot[]
   qs: readonly LayoutSlot[]
 }
@@ -43,6 +58,10 @@ export type Link = {
   /** `<class-spec folder>/<combo id>`, such as `ninja-succession/C1`. */
   combo: string
   layout: string
+  /** Skill code → the input shown on its slot in this combo, when not the usual one. */
+  inputs?: Readonly<Record<string, string>>
+  /** `cd<n>` or `qs<n>` → the combo's step numbers (from 1) used at that slot. */
+  steps?: Readonly<Record<string, readonly number[]>>
 }
 
 export type LayoutsFile = {
@@ -60,6 +79,8 @@ export type ComboSource = {
   class: string
   spec: string
   file: CombosFile
+  /** Its skills.json; a class without one has no DPS (decision 0031). */
+  skillData?: SkillDataFile
 }
 
 export const COMBO_SOURCES: readonly ComboSource[] = [
@@ -69,7 +90,30 @@ export const COMBO_SOURCES: readonly ComboSource[] = [
     class: 'Ninja',
     spec: 'Succession',
     file: ninjaSuccessionFile as CombosFile,
+    skillData: NINJA_SUCCESSION_SKILLS,
   },
 ]
 
 export const LAYOUTS: LayoutsFile = layoutsFile as LayoutsFile
+
+/** The folder name saved combos go by, where a ready-made one has its file's. */
+export const SAVED_FOLDER = 'saved'
+
+/**
+ * The skills of a class and spec. A class the app has no data for gets a
+ * source with none: its skills are shown by their ID (decision 0027).
+ */
+export function sourceFor(
+  className: string,
+  spec: string,
+  sources: readonly ComboSource[] = COMBO_SOURCES,
+): ComboSource {
+  return (
+    sources.find((source) => source.class === className && source.spec === spec) ?? {
+      folder: '',
+      class: className,
+      spec,
+      file: { skills: {}, combos: [] },
+    }
+  )
+}

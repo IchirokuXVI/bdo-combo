@@ -1,0 +1,46 @@
+@use '../../styles/mixins' as *;
+
+.figures {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-16) var(--space-48);
+  margin: 0;
+
+  @include phone {
+    gap: var(--space-16) var(--space-24);
+  }
+}
+
+// The label is under the number, as in mock 2, and read after it.
+.figure {
+  display: flex;
+  flex-direction: column-reverse;
+
+  // On a phone the main number takes its own row (mock 16).
+  &:first-child {
+    @include phone {
+      flex-basis: 100%;
+    }
+  }
+}
+
+.label {
+  color: var(--color-quiet-text);
+}
+
+.main,
+.value {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.main {
+  @include title-font(var(--text-40));
+  line-height: 1;
+}
+
+.value {
+  @include title-font(var(--text-28));
+  line-height: 1.1;
+}

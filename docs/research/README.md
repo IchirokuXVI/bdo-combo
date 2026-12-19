@@ -15,20 +15,23 @@ Every file states the date, region and patch it was checked against.
 | [screen-resolutions.md](screen-resolutions.md) | Share of Steam PCs per screen resolution, to choose which game screenshots to take | 2026-12-16 |
 | [storybook/agent-workflow.md](storybook/agent-workflow.md) | How agents are told to work with Storybook: steps, rules, order for building a page | 2026-12-17 |
 | [testing/agent-written-tests.md](testing/agent-written-tests.md) | Which tests are worth having when agents write them: studies and established guidance. Not game data | 2026-12-17 |
-| [sources.md](sources.md) | Source list with reliability tier and date checked | 2026-12-15 |
-| [ninja-succession/skills.md](ninja-succession/skills.md) | Skill data: inputs, damage, cooldown, animation time; second sheet compared | 2026-12-15 |
+| [sources.md](sources.md) | Source list with reliability tier and date checked | 2026-12-18 |
+| [ninja-succession/skills.md](ninja-succession/skills.md) | Skill data: inputs, damage, cooldown, animation time; second sheet compared | 2026-12-18 |
 | [ninja-succession/quickslot-skills.md](ninja-succession/quickslot-skills.md) | Which Succession skills can go in a quickslot, from the BDO Codex tooltips | 2026-12-15 |
-| [ninja-succession/combos.json](ninja-succession/combos.json) | Data: Succession Ninja skill codes, strings, openers, combos, loops and community combos (orders only, no results). Shape: `specs/research-data-files.md` | 2026-12-16 |
+| [ninja-succession/combos.json](ninja-succession/combos.json) | Data: Succession Ninja skill codes, strings, openers, combos, loops and community combos (orders only, no results). Shape: `specs/research-data-files.md` | 2026-12-18 |
+| [ninja-succession/skills.json](ninja-succession/skills.json) | Data: Succession Ninja skill data (hits, crit bonus, cooldowns, inputs, frames, link pairs, effects and their bonus), read by the scripts and the app. Shape: `specs/research-data-files.md` | 2026-12-18 |
 | [ninja-succession/combos.md](ninja-succession/combos.md) | Combos with total DPS and per-skill breakdown | 2026-12-14 |
 | [ninja-succession/frame-measurements.md](ninja-succession/frame-measurements.md) | Skill timings measured frame by frame from two combo videos, compared with the DPS sheet | 2026-12-14 |
+| [ninja-succession/footage-leistar-magaia-2026-08-28.md](ninja-succession/footage-leistar-magaia-2026-08-28.md) | Leistar's Magaia Temple combo (S25): order, start frames from the cooldown slots, his cooldown slot grid and quick slot bar | 2026-12-18 |
 | [ninja-succession/practice-c1-2026-12-15.md](ninja-succession/practice-c1-2026-12-15.md) | The owner's practice recording (S20): Decapitation and Moon Dive times, hits lost to early cancels, how the combat analyzer computes DPS and per-hit damage | 2026-12-15 |
 | [ninja-succession/practice-beheading-2026-12-15.md](ninja-succession/practice-beheading-2026-12-15.md) | The owner's Beheading recording (S21): Beheading the Dead before Ghost Greeting and Shuriken Malice, hits kept when cut short | 2026-12-15 |
 | [ninja-succession/practice-ghost-greeting-2026-12-16.md](ninja-succession/practice-ghost-greeting-2026-12-16.md) | The owner's recording with an input log (S22): whole-skill times before Ghost Greeting at attack speed 4 | 2026-12-16 |
 | [ninja-succession/practice-attack-speed-2026-12-16.md](ninja-succession/practice-attack-speed-2026-12-16.md) | Decapitation and Moon Dive at four attack speeds (S22, S23), and a fit of frames against attack speed | 2026-12-16 |
 | [ninja-succession/practice-ninja-step-2026-12-16.md](ninja-succession/practice-ninja-step-2026-12-16.md) | The owner's recording with Ninja Step as follow-up (S24): skill times without and with attack speed buffs, how much each skill speeds up | 2026-12-16 |
+| [ninja-succession/practice-dark-frenzy-2026-12-18.md](ninja-succession/practice-dark-frenzy-2026-12-18.md) | The owner's Dark Frenzy recording (S26): which skills cancel it and at which frame, with and without the Shadow Slash buff | 2026-12-18 |
 | [ninja-succession/freestyle.md](ninja-succession/freestyle.md) | Freestyle footage: two boss fights by different players (skill counts, pairs, cancels, cooldown use, downtime) and timed string demonstrations | 2026-12-15 |
 | [ninja-succession/cancels.md](ninja-succession/cancels.md) | Cancels, fast casts and flows as stated by players, with measured frames where known | 2026-12-14 |
 | [ninja-succession/strings.md](ninja-succession/strings.md) | Skill strings and which ones are compatible | 2026-12-14 |
 | [ninja-succession/skill-list.md](ninja-succession/skill-list.md) | Every Ninja skill usable in Succession against the combos: damaging skills not used and why; movement skills with tooltips and cancels | 2026-12-15 |
-| [ninja-succession/patches.md](ninja-succession/patches.md) | Official patches since 2025-06 that change Ninja damage, cooldowns or timings, and which data each makes stale | 2026-12-15 |
+| [ninja-succession/patches.md](ninja-succession/patches.md) | Official patches since 2025-06 that change Ninja damage, cooldowns or timings, and which data each makes stale | 2026-12-18 |
 | [ninja-succession/footage-candidates.md](ninja-succession/footage-candidates.md) | Videos that could be timed for the filler skills, before and after the 2026-10-08 rework | 2026-12-15 |

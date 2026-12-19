@@ -1,0 +1,151 @@
+@use '../../styles/mixins' as *;
+
+.page {
+  box-sizing: border-box;
+  max-width: var(--width-page);
+  margin: 0 auto;
+  padding: var(--space-24) var(--space-24) var(--space-48);
+
+  @include phone {
+    padding: var(--space-16) var(--space-16) var(--space-48);
+  }
+}
+
+// The layout and its bar (design standard, rule 3). On a phone the page
+// has only the tabs (decision 0013, point 9). It does not clip what is
+// inside it, so the options menu can open over the page below; the view
+// rounds its own top corners and the bar its bottom ones.
+.layout {
+  margin-bottom: var(--space-24);
+  border-radius: var(--corner-panel);
+  background: var(--color-panel);
+
+  @include phone {
+    display: none;
+  }
+
+  > :first-child {
+    border-radius: var(--corner-panel) var(--corner-panel) 0 0;
+  }
+
+  > :last-child {
+    border-radius: 0 0 var(--corner-panel) var(--corner-panel);
+  }
+}
+
+// The layout view's size, with its message in the middle (mock 13).
+.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 9;
+  background: var(--color-raised);
+
+  .message {
+    padding: var(--space-16) var(--space-24);
+    border-radius: var(--corner-panel);
+    background: var(--color-panel);
+  }
+}
+
+.message {
+  text-align: center;
+
+  p {
+    margin: 0 0 var(--space-12);
+  }
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-8);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--height-pressable);
+  color: var(--color-text);
+  font-weight: var(--weight-500);
+  text-decoration: underline;
+  text-underline-offset: var(--line-3);
+
+  &:focus-visible {
+    outline: var(--line-2) solid var(--color-text);
+    outline-offset: var(--line-2);
+  }
+}
+
+.figuresRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-16) var(--space-24);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+.about {
+  max-width: 68ch;
+  margin: 0;
+}
+
+.heading {
+  @include title-font(var(--text-22));
+  margin: 0;
+  line-height: 1.2;
+}
+
+.quiet {
+  margin: var(--space-4) 0 0;
+  color: var(--color-quiet-text);
+}
+
+.panelMessage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-12);
+  padding: var(--space-32) var(--space-24);
+  border-radius: var(--corner-panel);
+  background: var(--color-panel);
+  text-align: center;
+
+  .quiet {
+    margin: 0;
+  }
+}
+
+.layoutHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-12) var(--space-24);
+
+  .buttons {
+    justify-content: flex-start;
+  }
+}
+
+.layoutName {
+  @include title-font(var(--text-28));
+  margin: 0;
+  line-height: 1.1;
+}
+
+// View full screen is the way to the layout on a phone (mock 25).
+.phoneOnly {
+  display: none;
+
+  @include phone {
+    display: contents;
+  }
+}

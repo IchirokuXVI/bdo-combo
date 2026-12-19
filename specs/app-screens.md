@@ -1,13 +1,15 @@
 # App screens
 
 Status: accepted
-Last updated: 2026-12-18
+Last updated: 2026-12-19
 
 What each screen holds. The rules come from decisions
 [0010](decisions/0010-local-app-with-shipped-content.md) to
-[0020](decisions/0020-building-a-layout-in-place.md), the look from
-[design-standard.md](design-standard.md). The owner approved the mocks as the
-target for development on 2026-12-17. They are in
+[0020](decisions/0020-building-a-layout-in-place.md) and
+[0032](decisions/0032-saved-items-in-the-browser-and-a-folder.md) to
+[0034](decisions/0034-saved-once-for-several-characters.md), the look from
+[design-standard.md](design-standard.md). The owner approved mocks 1 to 37 as
+the target for development on 2026-12-17, and 38 to 52 on 2026-12-19. They are in
 [`docs/design/`](../docs/design/README.md), which also lists the specs each
 screen needs. Where a mock and a decision disagree, the decision wins.
 
@@ -18,16 +20,20 @@ screen needs. Where a mock and a decision disagree, the decision wins.
 | Browse (landing page) | Cards of combos and layouts; class filter, loops-only filter, order by DPS or duration; save button | 0011, 0012 |
 | Combo and layout page | Layout or placeholder, showing every slot and able to zoom and move, its controls and menu; Combo tab and Layout tab; quickslot keys; building a layout; opening the combo in the builder | 0013, 0014, 0015, 0020, 0030 |
 | Layout on the full screen | The layout and the play controls; the only way to see it on a phone | 0013, 0017 |
-| Library (saved items) | Everything the user saved; filter by class and character; apply layout; create a new layout or combo | 0012 |
+| Library (saved items) | Everything the user saved; filter by class and character; apply layout; create a new layout or combo; the state of the copy in the game's folder; Characters and Backups | 0012, 0032, 0033, 0034 |
 | Combo builder | Build a combo or edit an existing one | 0013, 0016 |
 
 | Dialog | Asks |
 |---|---|
-| Save | Name (optional), character of the item's class (optional) |
+| Save, Edit | Name (optional), characters of the item's class (none or more, [decision 0034](decisions/0034-saved-once-for-several-characters.md)) |
 | Apply layout | Which preset to overwrite; whether to overwrite the character's cooldown slots; whether to overwrite its quickslots |
 | Change combo, Change layout | The browse page, filtered to what is assigned; assign, unassign, pick which layout shows on the card |
 | Skill of a slot | Which skill the slot shows; a quickslot lists only skills that can go in one |
-| New layout, from the Library | Class, name (optional), character of that class (optional) |
+| New layout, from the Library | Class, name (optional), characters of that class (none or more) |
+| Connect folder | Says what the user gets, what the app writes and where, and what it reads; then opens the browser's folder window |
+| Characters | The name and class of each character in the game's folder |
+| Backups | Export everything, import a file, restore an earlier version |
+| Restore, Import | Whether to go on, with how many items are added, replaced and not changed |
 | Unlock an unsaved layout | The same as Save, then unlocks it |
 | Import my keybinds | Which character to take the quickslot keys from |
 | Change screenshot | Automatic, another resolution, or the user's own image |
@@ -123,7 +129,7 @@ can still change.
 | Change combo and Change layout open in a dialog, not a page | combo page |
 | Each step also shows how much the DPS changed from the step before | Combo tab |
 | Overwriting cooldown slots starts off | Apply layout |
-| A saved item can be renamed, moved to another character or removed | Library |
+| A saved item can be renamed, given to other characters or removed | Library |
 | The builder checks cooldowns and the 10 s buffs while you build | Combo builder |
 | Buff damage bonus on or off, and buffs already up at the start, taken from the research combo builder (`scripts/research/ninja-combo-builder.html`) | Combo builder |
 | Grey skills do not count for DPS, and a combo with grey skills cannot be saved | Combo builder |
@@ -132,6 +138,13 @@ can still change.
 | The import lists every character, whatever its class | Import my keybinds |
 | The button is called "Create new", its options "New layout" and "New combo" | Library |
 | A new layout from the Library also asks for the class, because no combo says it | Library |
+| Its class field offers every class with its specs, as "Ninja, Succession"; the specs of [decision 0005](decisions/0005-saved-ui-designs.md). Owner, 2026-12-19 | New layout |
+| Until layouts can be edited, New layout creates the empty layout and opens its page, with Unlock "not available". New combo is "not available" until the combo builder is built. Owner, 2026-12-19 | Library |
+| Edit opens the Save dialog filled in, titled "Edit combo" or "Edit layout", with the button "Save changes". Owner, 2026-12-19 | Library, page of a saved item |
+| Remove asks first: "Remove <name>?", with what stays ("Its layouts stay in the Library"), Cancel and Remove. Owner, 2026-12-19 | Library |
+| A saved item opens from its picture, at `#/saved/<record id>`: the combo and layout page with the saved content. An unknown id goes to the Library. Owner, 2026-12-19 | Library, combo page |
+| The page of a saved item has Edit in place of Save, and "Back to Library", with the Library's filters, in place of "Back to Browse". Owner, 2026-12-19 | page of a saved item |
+| The Library shows the item changed last first. Its cards show no DPS or duration, as mock 4. Owner, 2026-12-19 | Library |
 | A layout with no combo cannot be played; its Combo tab offers to choose a combo | combo page |
 | "New layout" also sits where a combo needs a layout. It asks the same as Save, then opens an empty layout unlocked | a combo without a layout, Change layout |
 | A new slot takes the lowest free number | Layout tab |
@@ -140,26 +153,102 @@ can still change.
 | A slot with a skill is shown in game when the layout is applied, even if the game had it hidden | Layout tab, Apply layout |
 | A layout with duplicates can still be saved; the Library says why it cannot be applied | Layout tab, Library |
 | The quickslot choice also writes the keys; without it no key is written | Apply layout |
-| Until a screenshot with no game UI is in the repository, a card's miniature draws the icons on a flat background (Raised); the screenshot is swapped in later. Owner, 2026-12-18 | Browse |
-| Until saving exists, Save is shown "not available" and the navbar shows "Library" with no count. Owner, 2026-12-18 | Browse, navigation |
+| Until a screenshot with no game UI is in the repository, a card's miniature and every layout view draw the icons on a flat background (Raised); the screenshot is swapped in later. Owner, 2026-12-18 | Browse, combo page, full screen |
+| The navbar shows the number of saved combos and layouts, "Library (4)", and "Library" when there are none | navigation |
 | A combo or layout card with no DPS or duration shows the number of skills instead ([decision 0027](decisions/0027-combos-and-layouts-without-skill-data.md)) | Browse |
 | A card's class line: "Combo", "Combo with 1 layout", "Combo with N layouts", the same with "Loop"; "Layout for 1 combo", "Layout for N combos", and "Layout" for a layout with no combo | Browse |
-| Ordered by DPS, a combo with no DPS is shown last, as if its DPS were 0. Owner, 2026-12-18 | Browse |
+| "Order by" is one field (the design standard's Field) offering DPS and Duration. Each option starts with an arrow icon for the order now: down for highest or longest first, up for the other way; screen readers hear it in words ("DPS, highest first"). Choosing the option already chosen turns the order round; choosing the other keeps the direction. It starts on DPS, highest first. Owner, 2026-12-18 | Browse |
+| A combo with no DPS or no duration is ordered as if that figure were 0: last with the highest first, first when the order is turned round. Owner, 2026-12-18 | Browse |
+| A combo with times and no damage shows its duration and no DPS. A community combo (B1 to B4) has its timings off for now, so it counts as a combo with no times. A combo with damage and no times shows the number of skills on its card; its own page shows its total damage and the share of each skill ([dps-method.md](dps-method.md), "What is shown when data is missing"). Owner, 2026-12-18 | Browse, combo page |
 | The Class field lists every class of the game ([classes.md](../docs/research/classes.md)), not only the classes with content | Browse |
 | The Browse filters are kept in the address, so Back and a reload keep them ([decision 0029](decisions/0029-react-router-with-hash-addresses.md)) | Browse |
+| The page's addresses: `#/combo/ninja-succession/C1` for a combo, `#/layout/ninja-succession:c1` for a layout; `?tab=layout` keeps the tab, so Back and a reload keep it. An unknown combo or layout goes to Browse. Owner, 2026-12-18 | combo page |
+| A combo's page shows the layout of its first link in `links`, as its card does; a layout's page plays the combo of its first link. Picking another is Change layout or Change combo. Owner, 2026-12-18 | combo page |
+| A layout's page has the layout's name as its title and the card's class line ("Layout for 1 combo"); a combo's page has the combo's name. Owner, 2026-12-18 | combo page |
+| The paragraph under the figures is the combo's `about` ([research-data-files.md](research-data-files.md)); with none, no paragraph. Owner, 2026-12-18 | Combo tab |
+| A combo with no times cannot be played: the play controls are "not available" and the bar says "No timings for this combo yet". Now and Next show the first two skills. Owner, 2026-12-18 | combo page |
+| Until quickslot keys can be set, the quickslot list has no key column and "Import my keybinds" is "not available". Owner, 2026-12-18 | Layout tab |
+| The Rows and Columns steppers go from 0% to 100%, in steps of 5%. Owner, 2026-12-18 | combo page |
+| Play speeds 0.25x, 0.5x and 1x; it starts on 1x. Owner, 2026-12-18 | combo page, full screen |
+| While nothing can be edited, View grid works (it changes only what is shown); Snap to grid, Change the screenshot and Remove the screenshot are "not available". Owner, 2026-12-18 | layout options |
+| Zoom and move have no controls of their own ([decision 0030](decisions/0030-layout-page-shows-every-slot.md)). Dragging the background moves the view; the scroll wheel over the layout zooms; on a phone, the usual two-finger gesture zooms. While the layout is unlocked, a press very near a slot drags the slot instead of the view: a small distance, to prevent misclicks when moving slots; the exact distance is picked when it is built. One button, in the bar under the layout and on the full screen, resets the view to the one that shows every slot. Owner, 2026-12-18 | layout view, full screen |
+| Full screen is a view over the whole window inside the app, closed with Close or Escape, not the browser's full screen mode. Owner, 2026-12-18 | full screen |
+| Until each one is built, Share, Open in combo builder, Unlock, Change combo, Change layout, Choose a combo, Choose a layout and New layout are "not available". Owner, 2026-12-18 | combo page |
+| The number on a used icon is its cooldown's seconds left, rounded up. Mock 2 at 2.40 s: Beheading the Dead started at 0.00 s with a 10 s cooldown, 7.60 s left, shows 8; Shuriken Malice started at 0.24 s with 4 s, 1.84 s left, shows 2 | layout view |
+| The change after each step's "Combo DPS so far" is `so_far(n) / so_far(n − 1) − 1`, one decimal, with its sign; step 1 has none. Mock 2: 117,143 / 156,735 − 1 = −25.3% | Combo tab |
+| The Press column takes the link's `inputs` first, then the layout's `inputs`, then `input` from `skills.json`; `quick slot` is shown as "Quick slot" | Combo tab |
+| The slot a step lights comes from the link's `steps`. With none, it is the first slot that holds the skill or the skill it is a part of (`BH1` is in the slot of `BH`). A step with no slot lights nothing | layout view |
+| A skill with no entry in `skills.json` shows its name only, with no input or cooldown ([decision 0027](decisions/0027-combos-and-layouts-without-skill-data.md)) | Layout tab |
+| A combo's page has the class line with no count of layouts ("Ninja, Succession. Combo"), as mock 2 | combo page |
+| The current step (amber icon, amber bar, marked row) is shown once playing has started: while playing, or after the position moved past 0 s. Now and Next always show. Agent, 2026-12-18, from the build | combo page, full screen |
+| The bar under a combo with no layout has only the play controls; a layout with no combo, only the layout's. Agent, 2026-12-18, from the build | combo page |
+| Speed is the design standard's Field; Rows and Columns are steppers with their label on top, as a field, not beside it as in mock 2. Agent, 2026-12-18, from the build | combo page |
+| The reset button is an icon button, "Show every slot", left of Unlock, and left of Close on the full screen. "+N outside" sits in the layout view's top right corner. A view is at most 7680 px and at least 240 px of the screen wide. Agent, 2026-12-18, from the build | layout view, full screen |
+| The damage chart shows only when every step has a time and damage. With damage and no DPS, the steps table shows each step's share instead of the DPS so far, and the total is labelled "Total damage, without buffs" ([dps-method.md](dps-method.md)). Agent, 2026-12-18, from the build | Combo tab |
+| Back to Browse opens Browse with the filters it had last in this browser tab; a combo's address does not carry them. Agent, 2026-12-18, from the build | combo page |
+| A class has the specs Succession and Awakening, except Archer, Scholar, Deadeye, Wukong and Seraph (Ascension) and Shai (Talent, which decision 0005 does not name), from [classes.md](../docs/research/classes.md). The Class field of New layout starts on the class the Library is filtered by, else on "Ninja, Succession". Agent, 2026-12-19, from the build | New layout |
+| Until the app knows characters, the Save, Edit and New layout dialogs leave the question about characters out, and the Library's Character field offers "All characters" only. Agent, 2026-12-19, from the build | Save, Library |
+| The Library's address is `#/library?show=combos&class=Ninja&character=<id>`, with only what differs from All. Agent, 2026-12-19, from the build | Library |
+| Until applying a layout is built, "Apply layout" is "not available"; a combo with no layout says "No layout to apply" at the same width. Agent, 2026-12-19, from the build | Library |
+| Remove says "Its layouts stay in the Library" ("Its combos" for a layout) when the item is linked to a saved one, else "Nothing else is removed". Agent, 2026-12-19, from the build | Library |
+| A change the browser refuses keeps its dialog open with "Not saved" and why: no room left, storage turned off, or the item removed in another tab. Agent, 2026-12-19, from the build | Save, Edit, New layout, Remove |
+| Saved entries that cannot be read are kept, and the Library says how many: "1 saved item could not be read." Agent, 2026-12-19, from the build | Library |
+| On a phone the Library's cards are arranged as on Browse (mock 15). Agent, 2026-12-19, from the build | Library |
+
+## The game's folder, characters and backups
+
+Approved by the owner on 2026-12-19 with mocks 38 to 52. The rules are in
+decisions [0032](decisions/0032-saved-items-in-the-browser-and-a-folder.md),
+[0033](decisions/0033-game-folder-from-the-browser.md) and
+[0034](decisions/0034-saved-once-for-several-characters.md).
+
+| Detail | Where |
+|---|---|
+| Characters and Backups are buttons in the Library's header, left of Create new, not pages of the navbar | Library |
+| One bar above the filters always shows the state of the folder, with at most one button: Connect folder, Allow access, Try again, Export everything, or none when connected. Its texts are in mock 42 | Library |
+| Connect folder first opens a dialog that explains it. Its Choose folder button opens the browser's folder window | Library, Characters, Backups |
+| A wrong folder opens a dialog that says which folder was chosen and why it is wrong, with a path to copy and Choose again | Connect folder |
+| When the folder and the browser differed, a message under the bar says how many items came from the folder, how many went to it and how many versions were replaced. It stays until closed, and opens Backups | Library |
+| Characters lists every character in the game's order, with its picture, name, class and whether it can be picked. A character is saved once it has both a name and a class, and each change after that as it is made; there is no Save button | Characters |
+| A character gone from the game's files is listed last, with no picture, the number of its saved items and Remove. With the folder connected, only these have Remove | Characters |
+| With no folder, the characters already named are listed with no picture, each with Remove; with none, the dialog offers Connect folder | Characters |
+| Removing a character asks first, and names the items it is taken off | Characters |
+| Snapshots are called "Earlier versions". A `day` snapshot is shown as "Start of the day", a `replaced` one as "Replaced versions", newest first, each with its date, time and number of items | Backups |
+| Restore and Import list the names of the items added, replaced and not changed before doing anything | Backups |
+| Importing with no folder offers to download the replaced versions first; it starts ticked | Import |
+| A file that cannot be imported changes nothing, and a message under the buttons says why | Backups |
+| A dialog opened from Characters or Backups takes its place, and Cancel goes back to it | Characters, Backups |
+| A phone has no folder bar, and its Backups has only export and import. Characters opens there too, because an imported file can hold some | phone |
+
+Added while building it, 2026-12-19 (agent):
+
+| Detail | Where |
+|---|---|
+| While the app opens and compares the two sides, the bar says "Checking the game's folder", with no button | Library |
+| When the browser has no room for what is in the folder, the bar says so in place of the advice about the disk | Library |
+| A folder that is no longer the game's, because it was moved or deleted, counts as not connected, so another can be chosen | Library |
+| Files in the folder that could not be used are counted in a message under the bar | Library |
+| After Choose folder from Characters or Backups, that dialog opens again | Connect folder |
+| A name is saved when the field is left, with Enter, and when the dialog is closed. A name with no class is not kept when the dialog is closed. An emptied name of a saved character comes back | Characters |
+| While access is needed again or the last copy failed, Characters and Backups offer the bar's button in place of Connect folder | Characters, Backups |
+| An earlier version that can bring nothing back, such as the empty one of the first day, is not listed. One with only links says "only links" | Backups |
+| Combos, layouts and characters are counted as items; links between them are not | Library, Backups |
+| The question over the download tick box is "Keep what is replaced?" | Import, Restore |
 
 ## Open questions
 
+- What happens to a character's items when its class is changed. For now they
+  keep it, also when they are for another class.
+- How a user stops using the game's folder once it is connected. Not drawn.
+- The path to copy when the wrong folder is chosen is
+  `%USERPROFILE%\Documents\Black Desert` in mock 40. That the browser's
+  folder window accepts it is `unverified`, and it is wrong when OneDrive has
+  moved Documents.
 - Can the app write quickslot keys to the game? Not tried yet.
-- What reads and writes the game's files and notices when the game is
-  running. The app is a plain React and Vite app with no backend for now
-  ([decision 0024](decisions/0024-this-repository-is-the-frontend.md)), and
-  a page in a browser cannot see whether the game is running. Applying a
-  layout waits for this.
 - How sharing works while everything is local. The mocks show a disabled
   button.
 - Is the screenshot kept per layout or for the whole app?
-- Smallest and largest spacing the steppers allow, and the step.
 - What is picked when no screenshot has exactly the user's resolution.
 - Is a loop that breaks at its restart shown grey from the first skill?
-- Where a combo with no duration goes when Browse is ordered by duration.
+- Combos with the same figure, such as several with none: which comes
+  first. For now they keep the order of the data file.

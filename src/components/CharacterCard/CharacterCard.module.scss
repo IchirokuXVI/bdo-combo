@@ -1,0 +1,51 @@
+@use '../../styles/mixins' as *;
+
+.card {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-16);
+  min-width: 0;
+  padding: var(--space-16);
+  border-radius: var(--corner-panel);
+  background: var(--color-raised);
+}
+
+.picture {
+  flex: none;
+  box-sizing: border-box;
+  width: var(--width-face);
+  height: var(--height-face);
+  border-radius: var(--corner-control);
+  background: var(--color-page);
+
+  @include phone {
+    width: var(--width-face-phone);
+    height: var(--height-face-phone);
+  }
+}
+
+.none {
+  border: var(--line-1) dashed var(--color-border);
+  background: none;
+}
+
+.fields {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.notSaved {
+  flex-basis: 100%;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  color: var(--color-quiet-text);
+  font-size: var(--text-14);
+}

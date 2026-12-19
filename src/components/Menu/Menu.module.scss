@@ -1,0 +1,113 @@
+@use '../../styles/mixins' as *;
+
+.menu {
+  position: relative;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--height-pressable);
+  height: var(--height-pressable);
+  padding: 0;
+  border: var(--line-1) solid var(--color-border);
+  border-radius: var(--corner-control);
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+
+  &[aria-expanded='true'] {
+    background: var(--color-text);
+    color: var(--color-page);
+  }
+
+  &:focus-visible {
+    outline: var(--line-2) solid var(--color-text);
+    outline-offset: var(--line-2);
+  }
+
+  svg {
+    width: var(--icon-control);
+    height: var(--icon-control);
+  }
+}
+
+.main {
+  gap: var(--space-8);
+  width: auto;
+  padding: 0 var(--space-24);
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-page);
+  font-family: var(--font-text);
+  font-size: var(--text-16);
+  font-weight: var(--weight-600);
+
+  // As wide as the place the page gives it.
+  @include phone {
+    width: 100%;
+  }
+}
+
+// Opens under its button, to the left, so it stays inside the bar's edge.
+.box {
+  position: absolute;
+  top: calc(100% + var(--space-4));
+  right: 0;
+  z-index: var(--layer-list);
+  box-sizing: border-box;
+  min-width: var(--width-slot-box);
+  margin: 0;
+  padding: var(--space-4) 0;
+  border-radius: var(--corner-panel);
+  background: var(--color-raised);
+  list-style: none;
+  box-shadow: 0 var(--space-8) var(--space-24) var(--color-black);
+}
+
+// On a phone a page's buttons start at the left edge, so it opens to the right.
+.underMain {
+  @include phone {
+    right: auto;
+    left: 0;
+  }
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  min-height: var(--height-pressable);
+  padding: 0 var(--space-16);
+
+  > * {
+    flex: 1;
+  }
+}
+
+.action {
+  min-height: var(--height-pressable);
+  margin: var(--space-4) 0;
+  padding: 0 var(--space-12);
+  border: var(--line-1) solid transparent;
+  border-radius: var(--corner-control);
+  background: none;
+  color: var(--color-text);
+  font-family: var(--font-text);
+  font-size: var(--text-16);
+  text-align: left;
+  cursor: pointer;
+
+  &:disabled {
+    border-style: dashed;
+    border-color: var(--color-border);
+    color: var(--color-quiet-text);
+    cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    outline: var(--line-2) solid var(--color-text);
+    outline-offset: var(--line-2);
+  }
+}

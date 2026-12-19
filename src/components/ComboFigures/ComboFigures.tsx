@@ -1,0 +1,53 @@
+import { damagePercent, seconds, wholeNumber } from '../../data/format.ts'
+import styles from './ComboFigures.module.scss'
+
+/** A combo's figures from the DPS method; a figure is missing when its data is. */
+export type Figures = {
+  /** `%/s`. */
+  dps?: number
+  /** Seconds. */
+  duration?: number
+  /** Total damage, `%`. */
+  damage?: number
+  /** Whether the damage counts the buffs, which needs every step's time. */
+  timed: boolean
+  /** Steps of the combo. */
+  skills: number
+}
+
+export type ComboFiguresProps = { figures: Figures }
+
+/**
+ * A combo's figures in one row: DPS as the main number, then duration, total
+ * damage and skills. A missing figure is left out, and the first one there
+ * is the main number (dps-method.md, "What is shown when data is missing").
+ * Damage with no times is the plain sum of the skills and says so. Cards
+ * show their figures with `Card`'s numbers.
+ */
+export function ComboFigures({ figures }: ComboFiguresProps) {
+  const shown: { value: string; label: string }[] = []
+  if (figures.dps !== undefined) {
+    shown.push({ value: wholeNumber(figures.dps), label: 'DPS, in skill damage % per second' })
+  }
+  if (figures.duration !== undefined) {
+    shown.push({ value: seconds(figures.duration), label: 'Duration' })
+  }
+  if (figures.damage !== undefined) {
+    shown.push({
+      value: damagePercent(figures.damage),
+      label: figures.timed ? 'Total damage' : 'Total damage, without buffs',
+    })
+  }
+  shown.push({ value: String(figures.skills), label: 'Skills' })
+
+  return (
+    <dl className={styles.figures}>
+      {shown.map((figure, i) => (
+        <div key={figure.label} className={styles.figure}>
+          <dt className={styles.label}>{figure.label}</dt>
+          <dd className={i === 0 ? styles.main : styles.value}>{figure.value}</dd>
+        </div>
+      ))}
+    </dl>
+  )
+}

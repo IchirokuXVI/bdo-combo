@@ -1,7 +1,7 @@
 # Succession Ninja: skill times and link rules
 
-Status: draft
-Last updated: 2026-12-16
+Status: accepted
+Last updated: 2026-12-18
 
 The skill times and the rules for linking skills that strings and combos
 are built from. Region NA/EU, PvE, footage published 2025-12-28 to
@@ -133,10 +133,10 @@ A skill may follow another only when all of these hold.
 | Rule | Detail | Source |
 |---|---|---|
 | Entry | Heart Aiming only after Shadow Slash | tooltip (S04) |
-| Entry | Full Beheading the Dead only after Fox Claw | S17 lists more fast-cast entries; only this one is timed |
+| Entry | Full Beheading the Dead only after Fox Claw or Smokescreen | S17 lists more fast-cast entries; only Fox Claw is timed. After Smokescreen (which continues into any skill; string ST16) it takes the same 52 frames, not measured |
 | Entry | Black Moonlight only after Fox Claw, Beheading the Dead, Shadow Slash or Smokescreen | S17, S14 |
 | Entry | Shadow Stomp only after Malice, Evasive Malice, Shuriken Flight, Cut Throat, Smokescreen or Fatal Blow | S17 |
-| Entry | Fox Claw not after Cut Throat, Heart Aiming, Malice, Evasive Malice, Ghost Claw, Decapitation or Moon Dive. After Fatal Blow it is allowed at the slow time above | S17, S15 |
+| Entry | Fox Claw not after Cut Throat, Heart Aiming, Malice, Evasive Malice, Ghost Claw, Decapitation or Moon Dive. After Fatal Blow and after Dark Frenzy it is allowed as a slow cast, not the fast one, at the times above (22 and 122) | S17, S15; Dark Frenzy: S13 and the user, 2026-12-18 |
 | Exit | Without a full cast: Decapitation must be followed by Moon Dive; Moon Dive by Smokescreen; Heart Aiming by Evasive Malice or Malice; the Beheading first hit by Malice or Evasive Malice. Decapitation and Moon Dive may be followed by any skill after a full cast (Whole-skill times) | only these are timed |
 | Seen | The pair must have been seen in footage, first skill directly before the second. `strong` pairs were timed at 60 frames per second in S06, S12, S13 or S14; other seen pairs are `weak` |
 | Cooldown | A skill's cooldown (tooltip, `skills.md` Table 1) starts when the skill starts. It may be used again when `counted` time since that start is at least the cooldown. Checked against every earlier use in the combo, not only the previous string |
@@ -184,9 +184,12 @@ combos; their times are the pooled "anything else" values above.
 | Cut Throat | Shadow Stomp, Shadow Slash, Shuriken Malice, Shuriken Flight, Ghost Claw |
 | Red Rain | Fatal Blow |
 
-The table, both pair lists and the search are in
-`../scripts/research/ninja_combo_search.py`; it reproduces every combo
-number in the strings spec.
+The table and both pair lists are in
+`../docs/research/ninja-succession/skills.json` (`frames`, `whole`, `end`,
+`times`, `after`, `pairs`; shape in
+[research-data-files.md](research-data-files.md)). The search is in
+`../scripts/research/ninja_combo_search.py`, which reads that file and
+reproduces every combo number in the strings spec.
 
 ## Movement skills
 
@@ -233,6 +236,10 @@ not change Ninja's attack speed (project owner, 2026-12-15), so footage
 from before it stays valid; footage from before 2026-08-06 is still
 affected by that change. Damage values are not
 affected: they date from the 2025-08-28 damage patch.
+
+Checked again on 2026-12-18: the 2026-12-17 patch changes nothing for
+Ninja or for combat in general, and the tooltips of the 18 skills timed
+here (damage, crit bonus, cooldown, effects) are as in `skills.md` Table 1.
 
 A second community sheet (S18, Awakening Ninja, tab 9/7/26) times the
 shared skills 1 to 3 frames apart from S01; it is a reference only, like

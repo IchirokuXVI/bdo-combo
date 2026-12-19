@@ -45,8 +45,10 @@ DEFAULT_BACKUP = os.path.join(DOCS, "bdo-ui-backup")
 
 # Skill data (decision 0008 leaves it in the scripts for now).
 # Code -> SkillNo written into a slot: the maximum-rank BDO Codex id (decision 0006).
+# CS is Absolute: Crescent Slash (3113). Succession: Crescent Slash (5321) only follows it
+# and does not work in a cooldown slot (user, 2026-12-18).
 COOLDOWN = {
-    "SS": 4701, "CS": 5321, "ST": 3111, "CT": 2078, "HA": 6796, "MD": 2756, "DC": 2811,
+    "SS": 4701, "CS": 3113, "ST": 3111, "CT": 2078, "HA": 6796, "MD": 2756, "DC": 2811,
     "FC": 4720, "BM": 4704, "SF": 4715, "M": 4711, "FB": 4721, "EM": 4723, "SM": 4722,
     "BH": 4719, "RR": 4724, "DF": 4725, "BO": 3129, "GG": 3117, "NS": 1684, "BS": 4707,
     "GC": 4038,
@@ -60,11 +62,12 @@ QUICK = {
 }
 # Code -> memo key. Memos are keyed by the game's base skill number, not the rank id
 # used in slots: on exit (2026-12-15 17:16) the game re-keyed 12 memos written under
-# rank ids to these numbers (edit-experiments.md).
+# rank ids to these numbers (edit-experiments.md). CS: the base number of Absolute:
+# Crescent Slash is not known, so its rank id is written and the game re-keys it on exit.
 MEMO_KEY = {
     "CT": 2078, "FC": 958, "BM": 1654, "SF": 1678, "M": 1675, "FB": 949, "SS": 1662,
     "HA": 977, "EM": 4723, "ST": 962, "RR": 4724, "DF": 4725, "DC": 2811, "MD": 2756,
-    "SM": 980, "BH": 1698, "GG": 991, "BO": 1685, "CS": 5321,
+    "SM": 980, "BH": 1698, "GG": 991, "BO": 1685, "CS": 3113,
 }
 # Code -> the skill's usual input (skills.md Table 1, BDO Codex tooltips, 2026-12-14),
 # used for the memo when the link's `inputs` does not name the skill.

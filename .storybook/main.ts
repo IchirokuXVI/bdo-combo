@@ -6,6 +6,8 @@ export default defineMain({
     '@storybook/addon-vitest',
     '@storybook/addon-a11y',
     '@storybook/addon-docs',
+    // Stops a dev server that is no longer needed.
+    './lifetime.ts',
   ],
   framework: '@storybook/react-vite',
   core: { disableTelemetry: true },

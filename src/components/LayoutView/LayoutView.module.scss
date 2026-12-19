@@ -1,0 +1,87 @@
+@use '../../styles/mixins' as *;
+
+// 16:9, on the flat background of the cards until a screenshot with no game
+// UI exists. Every drag moves the view; the browser does not scroll or zoom
+// the page under it.
+.view {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: var(--color-raised);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+
+  &:active {
+    cursor: grabbing;
+  }
+}
+
+.grid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.minor {
+  stroke: var(--color-line);
+  stroke-width: var(--line-1);
+}
+
+.strong {
+  stroke: var(--color-border);
+  stroke-width: var(--line-1);
+}
+
+.slot {
+  position: absolute;
+  box-sizing: border-box;
+  border: var(--line-1) solid var(--color-page);
+  border-radius: var(--corner-icon);
+  background: var(--color-raised);
+}
+
+.current {
+  z-index: 1;
+  box-shadow: 0 0 0 var(--line-3) var(--color-accent);
+}
+
+// The part of the cooldown left is dark, the rest lighter.
+.cooldown {
+  position: absolute;
+  inset: 0;
+  @include title-font(var(--text-14));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: conic-gradient(
+    color-mix(in srgb, var(--color-page) 80%, transparent) var(--left),
+    color-mix(in srgb, var(--color-page) 25%, transparent) 0
+  );
+  color: var(--color-text);
+  line-height: 1;
+}
+
+.name {
+  position: absolute;
+  bottom: calc(-1 * var(--line-1));
+  left: 50%;
+  @include title-font(var(--text-14));
+  padding: 0 var(--space-4);
+  background: var(--color-page);
+  color: var(--color-text);
+  line-height: 1.1;
+  transform: translateX(-50%);
+}
+
+.outside {
+  position: absolute;
+  top: var(--space-8);
+  right: var(--space-8);
+  padding: var(--space-4) var(--space-8);
+  border-radius: var(--corner-control);
+  background: var(--color-panel);
+  color: var(--color-text);
+  font-size: var(--text-14);
+}

@@ -1,13 +1,14 @@
 # Design standard
 
 Status: accepted
-Last updated: 2026-12-18
+Last updated: 2026-12-19
 
 The parts and rules every screen is built from
 ([decision 0019](decisions/0019-one-design-standard.md)). Drawn as screen 27 in
 [`docs/design/`](../docs/design/README.md). The owner approved the page header on 2026-12-17; the other
 values came from the agent and were approved with the mocks, as the target
-for development, on 2026-12-17.
+for development, on 2026-12-17. The folder bar, character card and the lists of
+changes and earlier versions were approved with mocks 38 to 52 on 2026-12-19.
 
 ## Colours
 
@@ -54,11 +55,15 @@ Weights: 400, 500, 600.
 | Height of anything that can be pressed | at least 44; icons inside the layout picture can be smaller |
 | Skill icon in a list | 32 |
 | Skill icon in the combo strip | 44 |
+| Icon in a control (field arrow, tick, order arrow) | 16, bold weight of the Phosphor set |
 | Page width | 1320 at most |
 | Small dialog, wide dialog | 520, 1160 |
 | Line width | 1, 2, 3 |
 | Phone layout | narrower than 768; checked at 390 |
 | Card, narrowest | 340; cards fill the row, one column on a phone |
+| Picture of a card in a row | 240 wide, 16:9 |
+| Face picture | 112 x 144; 88 x 113 on a phone |
+| Button of the folder bar, narrowest | 180 |
 | Toggle switch | track 44 x 24, knob 18 |
 
 ## Page header
@@ -94,16 +99,35 @@ page and the current tab gets an amber diamond.
 | Pressed button | light fill | a button that stays on, the chosen side of a switch between two lists |
 | Not available | dashed outline, quiet text | |
 | Minor button | underlined text | |
-| Toggle switch | round track and knob, label right of it. Off: quiet outline and knob on the page colour. On: amber track, page-coloured knob on the right | on and off; a switch to assistive tech |
-| Field | label on top (14, weight 500), then an outlined box on the page colour, 44 px high | a list of options to pick one from, such as Class |
-| Switch between two lists | two buttons in one outline; the chosen one is a pressed button | Combos or Layouts on Browse |
+| Toggle switch | round track and knob, label right of it. Off: quiet outline and knob on the page colour. On: amber track, page-coloured knob on the right. Not available: dashed track, quiet text | on and off; a switch to assistive tech |
+| Field | label on top (14, weight 500), then an outlined box on the page colour, 44 px high, with a caret 16 px in from its right edge. It opens a raised list under it, one row per option, 44 px high; the chosen row is weight 500 with a tick at its end, the row under the pointer or keys has the line colour. An option may start with an icon. Choosing the chosen option again is reported too. With nothing chosen yet it says what to do in quiet text ("Choose a class") | a list of options to pick one from, such as Class; every list of options in the app uses it, never the browser's own |
+| Text field | label on top (14, weight 500), then an outlined box on the page colour, 44 px high, then a help line (14, quiet text) | one line of text, such as a name |
+| Switch between lists | two or three buttons in one outline; the chosen one is a pressed button | Combos or Layouts on Browse; All, Combos or Layouts in the Library |
 | Card | panel; the layout miniature (16:9), then the name, the class line, the numbers and the card's buttons | one combo or layout in a list |
-| Menu | raised box under its button, one row per option, 44 px high or more | options of one button |
-| Tick box | | only to pick from a list |
+| Card in a row | panel; the miniature at the left (240), then the name, the class line and the characters, then the buttons at the right end; on a phone, a card | the Library |
+| Menu | raised box under its button, one row per option, 44 px high or more; a toggle row uses the toggle switch | options of one button. The button is an icon button, or the page's main button with an icon before its text (Create new) |
+| Tick box | 16 px box, amber with a page-coloured tick when on, in an outlined row 44 px high or more, 8 px between rows; the row's outline is amber when ticked | only to pick any number from a list |
 | Choice row | outlined row with a radio button, amber when chosen | dialogs |
-| Message | box with a light outline | what happened in bold, then how to fix it; never colour alone |
+| Dialog | panel with a border-coloured outline, 520 wide, 24 px inside, 48 px from the top (16 on a phone), over the page under 78% black; title (28), a quiet line, the fields 24 px apart, then the buttons. Taller than the window, it scrolls | asks something (rule 4). Cancel and Escape close it, a press outside does not |
+| Wide dialog | the same panel, 1160 wide, with Close at the right of the title and no buttons at the bottom; 16 px inside on a phone | browses something (rule 4), such as Characters |
+| Message | box with a light outline, an icon (16) before the text | what happened in bold, then how to fix it; never colour alone |
 | Slot box | raised box beside the selected slot, 264 px wide | while editing a layout |
-| Popover | light box | details of what the pointer is on |
+| Popover | light box (text fill, page-coloured text, panel corners), a skill icon then lines of text, the first one weight 600 | details of what the pointer or the keys are on |
+| Stepper | label on top, as a field; then one outlined box: minus, the value (18, title font), plus, each button 44 x 44 | a number changed in fixed steps, such as Rows and Columns spacing |
+| Slider | a track with the amber accent, 44 px high, its value beside it (18, title font) | a position along a time, such as the play position |
+| Figures row | the main number (40, title font) and the other numbers (28), each with its label in quiet text under it | a combo's DPS, duration, total damage and skills |
+| Chart bar | border-coloured bar, its width a time and its height a value, a page-coloured line between bars; the current one amber, the one under the pointer or keys text-coloured; an amber line 2 px wide at the play position | the damage chart of the Combo tab |
+| Table of steps | labels 14 in quiet text over a border-coloured line; rows split by raised lines; numbers right-aligned; the current row has the line colour | the steps of a combo |
+| List of slots | slot name (18, title font), the skill's icon (32), its name and a note line (14, quiet text); a slot not used has a dashed icon and quiet text | the cooldown slots and quickslots of a layout |
+| Layout view | 16:9, raised background; icons with a page-coloured edge and icon corners. Quickslots show their name in a page-coloured tag at the icon's bottom. The current icon has a 3 px amber ring. A used icon has a page-coloured sweep (80% over the part of its cooldown left, 25% over the rest) and its seconds left (14, title font) | the layout on the combo and layout page and on the full screen |
+| Layout placeholder | the layout view's size and background, a panel box in the middle with the message and its buttons | a combo with no layout |
+| Grid | lines in the line colour, every fourth one in the border colour | over the layout view while View grid is on |
+| Slots outside | a raised tag in a corner of the layout view, "+N outside" (14) | when zoom or move leaves slots out of view |
+| Full screen | the layout view centred on black bars over the whole window, its bar of controls under it on the panel colour | the layout on the whole window |
+| Folder bar | panel, 72 px high or more: a folder symbol (32), the state in weight 600, a note line (14, quiet text), and at most one button at its end, at least 180 px wide. A light outline when the user has to do something | the copy in the game's folder, at the top of the Library |
+| Character card | raised box in a wide dialog; the face picture on the left (112 x 144, on a phone 88 x 113, corner 4; a dashed outline with no picture), then the Name and Class fields and a status line (14, quiet text) | one character in Characters |
+| List of changes | rows split by lines; a number (28, title font), what happens in weight 500, then the names (14, quiet text) | what Restore and Import will do |
+| List of earlier versions | rows split by lines, 60 px high; date and time, a note line (14, quiet text), Restore at the end | Backups |
 
 ## Rules
 
@@ -127,4 +151,6 @@ page and the current tab gets an amber diamond.
 - Selecting the longest and the shortest name moves no button.
 - No sideways scroll at 1440 and at 390 px wide.
 
-All 37 mocks passed the colour, size and main button checks on 2026-12-17 (`computed`).
+Mocks 1 to 37 passed the colour, size and main button checks on 2026-12-17.
+Mocks 38 to 52 passed the colour, text size, button height, main button and sideways
+scroll checks on 2026-12-19 (`computed`).

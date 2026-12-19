@@ -16,6 +16,10 @@
   padding: var(--space-16);
 }
 
+.text {
+  min-width: 0;
+}
+
 .name {
   @include title-font(var(--text-22));
   margin: 0;
@@ -29,6 +33,14 @@
   margin: 0;
   color: var(--color-quiet-text);
   font-size: var(--text-14);
+}
+
+.characters {
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--text-14);
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .bottom {
@@ -67,6 +79,57 @@
 
 .actions {
   display: flex;
-  gap: var(--space-12);
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8) var(--space-16);
   margin-left: auto;
+}
+
+.open {
+  position: relative;
+  display: block;
+  color: inherit;
+
+  &:focus-visible {
+    outline: var(--line-2) solid var(--color-text);
+    outline-offset: calc(-1 * var(--line-2));
+  }
+}
+
+.readerOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+// The Library's cards (mock 4); on a phone they are tiles.
+.row {
+  @include not-phone {
+    flex-direction: row;
+
+    > :first-child {
+      flex: none;
+      width: var(--width-card-picture);
+    }
+
+    .body {
+      flex-direction: row;
+      align-items: center;
+      min-width: 0;
+      gap: var(--space-24);
+      padding: var(--space-12) var(--space-16) var(--space-12) var(--space-24);
+    }
+
+    .text {
+      flex: 1;
+    }
+
+    .bottom {
+      flex: none;
+      margin-top: 0;
+    }
+  }
 }
