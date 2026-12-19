@@ -95,3 +95,25 @@ export const COMBO_SOURCES: readonly ComboSource[] = [
 ]
 
 export const LAYOUTS: LayoutsFile = layoutsFile as LayoutsFile
+
+/** The folder name saved combos go by, where a ready-made one has its file's. */
+export const SAVED_FOLDER = 'saved'
+
+/**
+ * The skills of a class and spec. A class the app has no data for gets a
+ * source with none: its skills are shown by their ID (decision 0027).
+ */
+export function sourceFor(
+  className: string,
+  spec: string,
+  sources: readonly ComboSource[] = COMBO_SOURCES,
+): ComboSource {
+  return (
+    sources.find((source) => source.class === className && source.spec === spec) ?? {
+      folder: '',
+      class: className,
+      spec,
+      file: { skills: {}, combos: [] },
+    }
+  )
+}

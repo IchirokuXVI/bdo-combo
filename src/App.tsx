@@ -3,32 +3,41 @@ import { Emblem } from './components/Emblem/Emblem.tsx'
 import { Navbar, type NavbarPage } from './components/Navbar/Navbar.tsx'
 import { PageHeader } from './components/PageHeader/PageHeader.tsx'
 import { BrowseRoute } from './pages/Browse/BrowseRoute.tsx'
-import { ComboRoute } from './pages/Combo/ComboRoute.tsx'
+import { ComboRoute, SavedRoute } from './pages/Combo/ComboRoute.tsx'
+import { LibraryRoute } from './pages/Library/LibraryRoute.tsx'
+import { savedItems } from './data/savedItems.ts'
+import { useSaved } from './data/savedStore.ts'
 
 const base = import.meta.env.BASE_URL
 
-// Hash addresses (decision 0029). Library shows no count until saving exists.
+// Hash addresses (decision 0029).
 const pages = [
   { id: 'browse', label: 'Browse', path: '/' },
   { id: 'library', label: 'Library', path: '/library' },
   { id: 'builder', label: 'Combo builder', path: '/builder' },
 ] as const
 
-const navbarPages: NavbarPage[] = pages.map((page) => ({
-  id: page.id,
-  label: page.label,
-  href: `${base}#${page.path}`,
-}))
+/** The Library shows how many combos and layouts are saved, when there are any. */
+function navbarPages(saved: number): NavbarPage[] {
+  return pages.map((page) => ({
+    id: page.id,
+    label: page.id === 'library' && saved > 0 ? `${page.label} (${saved})` : page.label,
+    href: `${base}#${page.path}`,
+  }))
+}
 
 export default function App() {
   const { pathname } = useLocation()
   const navigate = useNavigate()
-  const current = pages.find((page) => page.path === pathname)?.id ?? 'browse'
+  const { records } = useSaved()
+  const current = pathname.startsWith('/saved/')
+    ? 'library'
+    : (pages.find((page) => page.path === pathname)?.id ?? 'browse')
 
   return (
     <>
       <Navbar
-        pages={navbarPages}
+        pages={navbarPages(savedItems(records).length)}
         current={current}
         onNavigate={(id) => navigate(pages.find((page) => page.id === id)!.path)}
       />
@@ -36,17 +45,9 @@ export default function App() {
         <Route path="/" element={<BrowseRoute />} />
         <Route path="/combo/:folder/:id" element={<ComboRoute kind="combo" />} />
         <Route path="/layout/:id" element={<ComboRoute kind="layout" />} />
-        {/* Only the header until their plans build them (mocks 4 and 5). */}
-        <Route
-          path="/library"
-          element={
-            <PageHeader
-              title="Library"
-              emblem={<Emblem symbol="library" />}
-              details="The combos and layouts you saved. They are stored on this PC."
-            />
-          }
-        />
+        <Route path="/library" element={<LibraryRoute />} />
+        <Route path="/saved/:id" element={<SavedRoute />} />
+        {/* Only the header until its plan builds it (mock 5). */}
         <Route
           path="/builder"
           element={<PageHeader title="Combo builder" emblem={<Emblem symbol="builder" />} />}

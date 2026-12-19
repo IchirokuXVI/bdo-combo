@@ -132,7 +132,9 @@ and not a to-do list.
   than adding a second copy.
 - Write tables with stable column names and one fact per cell, so the data
   can later be moved into whatever format the app uses.
-
+- Skill codes and the ids of ready-made combos and layouts are in users'
+  saved files. Before renaming or removing one, read
+  [`specs/saved-data.md`](specs/saved-data.md), "Old formats".
 - Do not state game numbers from model memory. BDO is patched often and
   memory is out of date. Fetch the source, or mark the value `unverified`.
 - Record the region and patch date a value applies to.

@@ -1,4 +1,5 @@
 import { ArrowDownIcon, ArrowUpIcon } from '@phosphor-icons/react'
+import { useState } from 'react'
 import { Button } from '../../components/Button/Button.tsx'
 import { Card, type CardNumber } from '../../components/Card/Card.tsx'
 import { Emblem } from '../../components/Emblem/Emblem.tsx'
@@ -8,7 +9,14 @@ import {
 } from '../../components/LayoutMiniature/LayoutMiniature.tsx'
 import { ListSwitch } from '../../components/ListSwitch/ListSwitch.tsx'
 import { PageHeader } from '../../components/PageHeader/PageHeader.tsx'
+import type { NotSavedReason } from '../../components/NotSavedMessage/NotSavedMessage.tsx'
+import {
+  SaveDialog,
+  type SaveCharacter,
+  type SaveValues,
+} from '../../components/SaveDialog/SaveDialog.tsx'
 import { SelectField } from '../../components/SelectField/SelectField.tsx'
+import { StableLabel } from '../../components/StableLabel/StableLabel.tsx'
 import { Toggle } from '../../components/Toggle/Toggle.tsx'
 import { classLine } from '../../data/classLine.ts'
 import styles from './BrowsePage.module.scss'
@@ -16,6 +24,8 @@ import styles from './BrowsePage.module.scss'
 /** One combo, loop or layout, with what its card shows. */
 export type BrowseItem = {
   key: string
+  /** Its id in the data files, such as `ninja-succession/C1`; `saved/<record id>` for a saved one. */
+  id: string
   kind: 'combo' | 'loop' | 'layout'
   name: string
   class: string
@@ -59,12 +69,22 @@ export type BrowsePageProps = {
   classes: readonly string[]
   filters: BrowseFilters
   onFiltersChange: (filters: BrowseFilters) => void
+  /** The keys of the items already in the Library. */
+  saved: ReadonlySet<string>
+  /** Every character, for the save dialog. */
+  characters: readonly SaveCharacter[]
+  /** Saves an item to the Library, and returns why it could not. */
+  onSave: (item: BrowseItem, values: SaveValues) => NotSavedReason | undefined
+  /** Opens the saved copy of an item. */
+  onOpenSaved: (item: BrowseItem) => void
 }
 
 const showOptions = [
   { id: 'combos', label: 'Combos' },
   { id: 'layouts', label: 'Layouts' },
 ] as const
+
+const saveLabels = ['Save', 'Saved'] as const
 
 const orderNames: Record<BrowseOrder, string> = { dps: 'DPS', duration: 'Duration' }
 
@@ -91,9 +111,21 @@ function listWords(names: readonly string[]) {
 /**
  * The landing page: every combo and layout the app ships, as cards,
  * filtered by list, class and loops only (mocks 1, 11, 12 and 15). It takes
- * its items and filters from outside and reports changes.
+ * its items and filters from outside and reports changes. Save asks for a name
+ * and characters; on an item already in the Library it says "Saved" and opens
+ * the saved copy (decision 0034).
  */
-export function BrowsePage({ items, classes, filters, onFiltersChange }: BrowsePageProps) {
+export function BrowsePage({
+  items,
+  classes,
+  filters,
+  onFiltersChange,
+  saved,
+  characters,
+  onSave,
+  onOpenSaved,
+}: BrowsePageProps) {
+  const [saving, setSaving] = useState<BrowseItem | null>(null)
   const combos = filters.show === 'combos'
   const filtered = items.filter(
     (item) =>
@@ -177,9 +209,23 @@ export function BrowsePage({ items, classes, filters, onFiltersChange }: BrowseP
                   numbers={item.numbers}
                   href={item.href}
                   actions={
-                    <Button kind="unavailable" aria-label={`Save ${item.name}`}>
-                      Save
-                    </Button>
+                    saved.has(item.key) ? (
+                      <Button
+                        kind="other"
+                        aria-label={`Saved: open ${item.name} in the Library`}
+                        onClick={() => onOpenSaved(item)}
+                      >
+                        <StableLabel options={saveLabels} value="Saved" />
+                      </Button>
+                    ) : (
+                      <Button
+                        kind="other"
+                        aria-label={`Save ${item.name}`}
+                        onClick={() => setSaving(item)}
+                      >
+                        <StableLabel options={saveLabels} value="Save" />
+                      </Button>
+                    )
                   }
                 />
               </li>
@@ -208,6 +254,19 @@ export function BrowsePage({ items, classes, filters, onFiltersChange }: BrowseP
           </div>
         )}
       </main>
+      {saving && (
+        <SaveDialog
+          task={{
+            kind: 'save',
+            item: saving.kind === 'layout' ? 'layout' : 'combo',
+            name: saving.name,
+            class: saving.class,
+          }}
+          characters={characters}
+          onSave={(values) => onSave(saving, values)}
+          onClose={() => setSaving(null)}
+        />
+      )}
     </>
   )
 }

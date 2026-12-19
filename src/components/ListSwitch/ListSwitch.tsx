@@ -6,8 +6,10 @@ export type ListSwitchOption = { id: string; label: string }
 export type ListSwitchProps = {
   /** What the switch chooses, for screen readers, such as "Show". */
   label: string
-  /** The two lists, in order. */
-  options: readonly [ListSwitchOption, ListSwitchOption]
+  /** The two or three lists, in order. */
+  options:
+    | readonly [ListSwitchOption, ListSwitchOption]
+    | readonly [ListSwitchOption, ListSwitchOption, ListSwitchOption]
   /** The id of the chosen list. */
   value: string
   /** Called with the id of the list the user chooses. */
@@ -15,10 +17,10 @@ export type ListSwitchProps = {
 }
 
 /**
- * Two buttons in one outline that choose which of two lists a page shows,
- * such as Combos or Layouts on Browse. The chosen one is a pressed `Button`.
+ * Two or three buttons in one outline that choose which list a page shows,
+ * such as Combos or Layouts on Browse, and All as well in the Library. The chosen one is a pressed `Button`.
  * Use `Tabs` to switch between views of one thing, and a `SelectField` for
- * more than two choices.
+ * more choices.
  */
 export function ListSwitch({ label, options, value, onChange }: ListSwitchProps) {
   return (

@@ -1,5 +1,8 @@
 import { expect, fireEvent, fn } from 'storybook/test'
 import preview from '../../../.storybook/preview'
+import type { NotSavedReason } from '../../components/NotSavedMessage/NotSavedMessage.tsx'
+import { savedPageData } from '../../data/savedItems.ts'
+import { making, newLayout } from '../../data/savedRecords.ts'
 import { comboPageData, layoutPageData } from '../../data/comboPage.ts'
 import { ComboPage } from './ComboPage.tsx'
 
@@ -10,7 +13,17 @@ const c1 = combo('C1')
 const meta = preview.meta({
   component: ComboPage,
   parameters: { layout: 'fullscreen' },
-  args: { ...c1, backHref: '#/', tab: 'combo', onTabChange: fn() },
+  args: {
+    ...c1,
+    back: { href: '#/', label: 'Back to Browse' },
+    saving: {
+      task: { kind: 'save', item: 'combo', name: c1.title, class: 'Ninja' },
+      characters: [],
+      onSave: fn((): NotSavedReason | undefined => undefined),
+    },
+    tab: 'combo',
+    onTabChange: fn(),
+  },
 })
 
 /** Mock 2, stopped: 104,670 %/s, 9.62 s, 1,006,928%, 21 skills; every slot in view. */
@@ -51,6 +64,32 @@ export const PhoneLayoutTab = meta.story({
   name: 'Phone, Layout tab',
   globals: { viewport: { value: 'phone' } },
   args: { tab: 'layout' },
+})
+
+/** A ready-made combo already in the Library: the button opens the saved one. */
+export const AlreadySaved = meta.story({
+  name: 'Already saved',
+  args: { saving: { onOpenSaved: fn() } },
+})
+
+const empty = newLayout(
+  { name: 'New layout', class: 'Warrior', spec: 'Awakening', characters: [] },
+  making(),
+)
+
+/** A new layout of a class with no data in the app: no slots, no combo, no error. */
+export const SavedEmptyLayout = meta.story({
+  name: 'Saved layout with no slots',
+  args: {
+    ...savedPageData([empty], empty.id)!,
+    back: { href: '#/library', label: 'Back to Library' },
+    saving: {
+      task: { kind: 'edit', item: 'layout', name: 'New layout', class: 'Warrior', characters: [] },
+      characters: [],
+      onSave: fn((): NotSavedReason | undefined => undefined),
+    },
+    tab: 'layout',
+  },
 })
 
 /** Moving the position to a step lights its slot and marks its row. */

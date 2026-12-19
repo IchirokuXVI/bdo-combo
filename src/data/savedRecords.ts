@@ -1,0 +1,391 @@
+// The records of everything the user saves: their shape, the one check that
+// reads them, and how they are made, changed, removed and compared. No
+// storage and no component. The rules: specs/saved-data.md.
+import type { ComboEntry, Layout, LayoutSlot, Link } from './researchData.ts'
+
+export const RECORD_FORMAT = 'bdo-combo-item'
+/** The version this app writes. */
+export const RECORD_VERSION = 1
+
+/** What a saved combo and a saved layout both have. */
+type ItemData = {
+  name: string
+  class: string
+  spec: string
+  /** The ready-made item it was copied from. */
+  from?: string
+  /** Ids of character records, none or more (decision 0034). */
+  characters: readonly string[]
+}
+
+export type ComboData = ItemData & { entry: Omit<ComboEntry, 'id' | 'name'> }
+export type LayoutData = ItemData & { entry: Pick<Layout, 'inputs' | 'cd' | 'qs'> }
+
+/** One end of a link: a saved item, or a ready-made one. */
+export type LinkEnd = { saved: string } | { shipped: string }
+
+export type LinkData = {
+  combo: LinkEnd
+  layout: LinkEnd
+  inputs?: Link['inputs']
+  steps?: Link['steps']
+}
+
+export type CharacterData = {
+  /** The account folder and the character's number, as the game names them. */
+  account: string
+  number: string
+  /** Typed by the user. */
+  name: string
+  class: string
+}
+
+type DataOf = {
+  combo: ComboData
+  layout: LayoutData
+  link: LinkData
+  character: CharacterData
+}
+
+export type RecordKind = keyof DataOf
+
+type Head = {
+  format: typeof RECORD_FORMAT
+  version: typeof RECORD_VERSION
+  id: string
+  /** `YYYY-MM-DDTHH:MM:SS.mmmZ`. Always moves forward. */
+  updatedAt: string
+}
+
+export type LiveRecord<K extends RecordKind = RecordKind> = {
+  [Kind in K]: Head & { kind: Kind; data: DataOf[Kind]; deletedAt?: undefined }
+}[K]
+
+/** What is left of a removed item, so that another copy does not bring it back. */
+export type RemovedRecord = Head & { kind: RecordKind; deletedAt: string; data?: undefined }
+
+export type SavedRecord = LiveRecord | RemovedRecord
+
+/** A saved combo or layout. */
+export type SavedItem = LiveRecord<'combo' | 'layout'>
+
+export function isLive<K extends RecordKind>(
+  record: SavedRecord,
+  ...kinds: K[]
+): record is Extract<SavedRecord, { kind: K; deletedAt?: undefined }> {
+  return record.deletedAt === undefined && (kinds as RecordKind[]).includes(record.kind)
+}
+
+// ---------------------------------------------------------------- reading
+
+type Json = { readonly [key: string]: unknown }
+
+/**
+ * From each old version to the next, `1: (record) => version 2`. Never
+ * remove one (specs/saved-data.md, "Old formats").
+ */
+const CONVERTERS: Readonly<Record<number, (record: Json) => Json>> = {}
+
+export type ReadResult =
+  | { ok: true; record: SavedRecord }
+  /** `newer`: written by a newer version of the app. `damaged`: anything else. */
+  | { ok: false; reason: 'newer' | 'damaged' }
+
+const isObject = (value: unknown): value is Json =>
+  typeof value === 'object' && value !== null && !Array.isArray(value)
+const isText = (value: unknown): value is string => typeof value === 'string'
+const isFilled = (value: unknown): value is string => isText(value) && value !== ''
+const isOptional = (value: unknown, check: (value: unknown) => boolean) =>
+  value === undefined || check(value)
+const isListOf = (value: unknown, check: (value: unknown) => boolean) =>
+  Array.isArray(value) && value.every(check)
+const isMapOf = (value: unknown, check: (value: unknown) => boolean) =>
+  isObject(value) && Object.values(value).every(check)
+
+function isTime(value: unknown): value is string {
+  const time = isText(value) ? Date.parse(value) : NaN
+  return !Number.isNaN(time) && new Date(time).toISOString() === value
+}
+
+function isSlot(first: number, last: number) {
+  return (value: unknown): value is LayoutSlot =>
+    isObject(value) &&
+    Number.isInteger(value.slot) &&
+    (value.slot as number) >= first &&
+    (value.slot as number) <= last &&
+    isFilled(value.skill) &&
+    Number.isFinite(value.dx) &&
+    Number.isFinite(value.dy)
+}
+
+const isItem = (data: Json) =>
+  isFilled(data.name) &&
+  isFilled(data.class) &&
+  isFilled(data.spec) &&
+  isOptional(data.from, isFilled) &&
+  isListOf(data.characters, isFilled)
+
+const isLinkEnd = (value: unknown) =>
+  isObject(value) && isFilled(value.saved) !== isFilled(value.shipped)
+
+const DATA_CHECKS: Record<RecordKind, (data: Json) => boolean> = {
+  combo: ({ entry, ...data }) =>
+    isItem(data) &&
+    isObject(entry) &&
+    (entry.kind === 'combo' || entry.kind === 'loop') &&
+    isText(entry.seq) &&
+    isText(entry.source) &&
+    isOptional(entry.about, isText),
+  layout: ({ entry, ...data }) =>
+    isItem(data) &&
+    isObject(entry) &&
+    isOptional(entry.inputs, (inputs) => isMapOf(inputs, isText)) &&
+    isListOf(entry.cd, isSlot(0, 19)) &&
+    isListOf(entry.qs, isSlot(1, 20)),
+  link: (data) =>
+    isLinkEnd(data.combo) &&
+    isLinkEnd(data.layout) &&
+    isOptional(data.inputs, (inputs) => isMapOf(inputs, isText)) &&
+    isOptional(data.steps, (steps) =>
+      isMapOf(steps, (numbers) => isListOf(numbers, Number.isInteger)),
+    ),
+  character: (data) =>
+    isFilled(data.account) && isFilled(data.number) && isFilled(data.name) && isFilled(data.class),
+}
+
+/**
+ * Turns unknown text into a record of the current version, or says why it
+ * cannot. Every way a record comes in goes through here.
+ */
+export function readRecord(text: string): ReadResult {
+  const damaged: ReadResult = { ok: false, reason: 'damaged' }
+  let value: unknown
+  try {
+    value = JSON.parse(text)
+  } catch {
+    return damaged
+  }
+  if (!isObject(value) || value.format !== RECORD_FORMAT) return damaged
+  const version = value.version
+  if (!Number.isInteger(version)) return damaged
+  if ((version as number) > RECORD_VERSION) return { ok: false, reason: 'newer' }
+  for (let from = version as number; from < RECORD_VERSION; from++) {
+    const convert = CONVERTERS[from]
+    if (!convert) return damaged
+    value = convert(value as Json)
+  }
+
+  const record = value as Json
+  if (!isFilled(record.id) || !isTime(record.updatedAt)) return damaged
+  if (!isText(record.kind) || !Object.hasOwn(DATA_CHECKS, record.kind)) return damaged
+  const valid =
+    record.deletedAt !== undefined
+      ? isTime(record.deletedAt) && record.data === undefined
+      : isObject(record.data) && DATA_CHECKS[record.kind as RecordKind](record.data)
+  return valid ? { ok: true, record: value as SavedRecord } : damaged
+}
+
+// ----------------------------------------------------- making and changing
+
+/** What the functions below take from outside: the clock and new ids. */
+export type Making = { now: Date; newId: () => string }
+
+export const making = (): Making => ({ now: new Date(), newId: () => crypto.randomUUID() })
+
+function create<K extends RecordKind>(
+  kind: K,
+  data: DataOf[K],
+  { now, newId }: Making,
+): LiveRecord<K> {
+  return {
+    format: RECORD_FORMAT,
+    version: RECORD_VERSION,
+    id: newId(),
+    kind,
+    updatedAt: now.toISOString(),
+    data,
+  } as LiveRecord<K>
+}
+
+/** The time of a change: now, or the old time plus 1 ms when the clock went back. */
+function later(record: SavedRecord, now: Date): string {
+  return new Date(Math.max(now.getTime(), Date.parse(record.updatedAt) + 1)).toISOString()
+}
+
+/** What the user chooses when saving. */
+export type Choices = { name: string; characters: readonly string[] }
+
+/** The saved copy of a ready-made item, the one changed last when there are several. */
+export function savedCopy(
+  records: readonly SavedRecord[],
+  kind: 'combo' | 'layout',
+  from: string,
+): SavedItem | undefined {
+  return records
+    .filter((record) => isLive(record, kind))
+    .filter((record) => record.data.from === from)
+    .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))[0]
+}
+
+/**
+ * Saves a ready-made combo: a copy of it and of its links. A link points at
+ * the saved copy of its layout when there is one, else at the ready-made one.
+ */
+export function saveCombo(
+  records: readonly SavedRecord[],
+  combo: { from: string; class: string; spec: string; entry: ComboEntry },
+  links: readonly Link[],
+  { name, characters }: Choices,
+  make: Making,
+): SavedRecord[] {
+  const { id: _id, name: _name, ...entry } = combo.entry
+  const saved = create(
+    'combo',
+    { name, class: combo.class, spec: combo.spec, from: combo.from, characters, entry },
+    make,
+  )
+  const copies = links
+    .filter((link) => link.combo === combo.from)
+    .map((link) => {
+      const layout = savedCopy(records, 'layout', link.layout)
+      return create(
+        'link',
+        {
+          combo: { saved: saved.id },
+          layout: layout ? { saved: layout.id } : { shipped: link.layout },
+          ...(link.inputs && { inputs: link.inputs }),
+          ...(link.steps && { steps: link.steps }),
+        },
+        make,
+      )
+    })
+  return [saved, ...copies]
+}
+
+/**
+ * Saves a ready-made layout: a copy of it. The saved combos that were linked
+ * to the ready-made one are linked to the copy from now on.
+ */
+export function saveLayout(
+  records: readonly SavedRecord[],
+  layout: Layout,
+  { name, characters }: Choices,
+  make: Making,
+): SavedRecord[] {
+  const saved = create(
+    'layout',
+    {
+      name,
+      class: layout.class,
+      spec: layout.spec,
+      from: layout.id,
+      characters,
+      entry: {
+        ...(layout.inputs && { inputs: layout.inputs }),
+        cd: layout.cd,
+        qs: layout.qs,
+      },
+    },
+    make,
+  )
+  const moved = records
+    .filter((record) => isLive(record, 'link'))
+    .filter(({ data }) => 'shipped' in data.layout && data.layout.shipped === layout.id)
+    .map((link) => ({
+      ...link,
+      updatedAt: later(link, make.now),
+      data: { ...link.data, layout: { saved: saved.id } },
+    }))
+  return [saved, ...moved]
+}
+
+/** A new layout with no slots and no combo. */
+export function newLayout(
+  { class: className, spec, name, characters }: Choices & { class: string; spec: string },
+  make: Making,
+): LiveRecord<'layout'> {
+  return create(
+    'layout',
+    { name, class: className, spec, characters, entry: { cd: [], qs: [] } },
+    make,
+  )
+}
+
+/** A saved item with another name or other characters. */
+export function changeItem(item: SavedItem, { name, characters }: Choices, now: Date): SavedItem {
+  return {
+    ...item,
+    updatedAt: later(item, now),
+    data: { ...item.data, name, characters },
+  } as SavedItem
+}
+
+/** Removes an item and its links: their records stay, with no data. */
+export function removeItem(
+  records: readonly SavedRecord[],
+  id: string,
+  now: Date,
+): RemovedRecord[] {
+  const isEnd = (end: LinkEnd) => 'saved' in end && end.saved === id
+  return records
+    .filter(
+      (record) =>
+        (record.id === id && record.deletedAt === undefined) ||
+        (isLive(record, 'link') && (isEnd(record.data.combo) || isEnd(record.data.layout))),
+    )
+    .map((record) => {
+      const { format, version, kind } = record
+      const time = later(record, now)
+      return { format, version, id: record.id, kind, updatedAt: time, deletedAt: time }
+    })
+}
+
+// -------------------------------------------------------------- comparing
+
+/** Whether two values read from JSON are the same; the order of fields does not count. */
+function same(a: unknown, b: unknown): boolean {
+  if (Array.isArray(a) && Array.isArray(b)) {
+    return a.length === b.length && a.every((value, i) => same(value, b[i]))
+  }
+  if (isObject(a) && isObject(b)) {
+    const fields = (value: Json) => Object.keys(value).filter((key) => value[key] !== undefined)
+    const keys = fields(a)
+    return keys.length === fields(b).length && keys.every((key) => same(a[key], b[key]))
+  }
+  return a === b
+}
+
+export type Comparison = {
+  /** Records the browser must write. */
+  toBrowser: SavedRecord[]
+  /** Records the folder must write. */
+  toFolder: SavedRecord[]
+  /** The versions that lost: kept in a `replaced` snapshot before anything is written. */
+  replaced: SavedRecord[]
+}
+
+/**
+ * Compares the browser's records with the folder's, one by one: a record on
+ * one side only is copied to the other; of two that differ, the one changed
+ * last wins, a removal too, and the folder's when the time is the same.
+ */
+export function compareRecords(
+  browser: readonly SavedRecord[],
+  folder: readonly SavedRecord[],
+): Comparison {
+  const result: Comparison = { toBrowser: [], toFolder: [], replaced: [] }
+  const inFolder = new Map(folder.map((record) => [record.id, record]))
+  for (const mine of browser) {
+    const theirs = inFolder.get(mine.id)
+    inFolder.delete(mine.id)
+    if (!theirs) {
+      result.toFolder.push(mine)
+    } else if (!same(mine, theirs)) {
+      const browserWins = mine.updatedAt > theirs.updatedAt
+      result[browserWins ? 'toFolder' : 'toBrowser'].push(browserWins ? mine : theirs)
+      result.replaced.push(browserWins ? theirs : mine)
+    }
+  }
+  result.toBrowser.push(...inFolder.values())
+  return result
+}

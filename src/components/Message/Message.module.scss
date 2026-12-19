@@ -1,0 +1,25 @@
+.message {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-12);
+  padding: var(--space-12) var(--space-16);
+  border: var(--line-1) solid var(--color-text);
+  border-radius: var(--corner-control);
+}
+
+.icon {
+  flex: none;
+  width: var(--icon-control);
+  height: var(--icon-control);
+  margin-top: var(--space-4);
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  font-weight: var(--weight-600);
+}
