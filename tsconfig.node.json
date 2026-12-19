@@ -19,5 +19,5 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["vite.config.ts", ".storybook/main.ts", "vitest.shims.d.ts"]
+  "include": ["vite.config.ts", ".storybook/main.ts", ".storybook/lifetime.ts", "vitest.shims.d.ts"]
 }

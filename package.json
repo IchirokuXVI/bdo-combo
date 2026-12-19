@@ -13,7 +13,8 @@
     "typecheck": "tsc -b",
     "lint": "oxlint",
     "test": "vitest run",
-    "storybook": "storybook dev -p 6006 --no-open",
+    "storybook": "storybook dev -p 6006",
+    "storybook:stop": "node .storybook/stop.mjs",
     "build-storybook": "storybook build"
   },
   "dependencies": {

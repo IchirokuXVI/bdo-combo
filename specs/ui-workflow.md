@@ -1,7 +1,7 @@
 # UI workflow
 
 Status: accepted
-Last updated: 2026-12-18
+Last updated: 2026-12-19
 
 How a screen is designed, built and changed. The owner decided that designs
 are made in Claude Design and saved as web pages
@@ -108,6 +108,29 @@ would and checks the result (a "play function"). Decided by the owner on
 - The accessibility check shows no new problem. A problem in the approved
   colours goes to the owner; the check is never loosened.
 - The report names the stories to look at.
+
+## How long a Storybook server runs
+
+A forgotten server costs memory and can cost a lot of CPU, so a server stops
+itself. The owner decided on 2026-12-19 that agents leave none running, and
+that one the owner asks for lives an hour.
+
+| Server | Stops |
+|---|---|
+| Started by the user | 1 hour after it started |
+| Started by an agent | 5 minutes after its last use: a page or file it sent, or a change to a file the stories use |
+| Any, once a review is created on it | 1 hour after the review: it is now for the user |
+
+- On a server that is for the user, a new review or a change to a file the
+  stories use starts the hour again. Only looking at stories does not.
+- An agent does not wait for the 5 minutes: it runs `npm run storybook:stop`
+  when it is done. The limit is for work that fails or is interrupted.
+- The user asks to see stories: the agent starts the server and creates a
+  review on it.
+- Restarting a stopped server takes a few seconds: `npm run storybook`.
+- The rules are in `.storybook/lifetime.ts`, part of Storybook's
+  configuration, so they hold for every way of starting the server.
+  Storybook itself tells whether an agent started it.
 
 ## Storybook's agent files
 
