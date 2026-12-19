@@ -56,6 +56,7 @@ site's path on GitHub Pages, so the dev server's address ends in it too.
 | `npx playwright install chromium` | installs the browser the story tests use, once per computer |
 | `npm run dev` | runs the app |
 | `npm run storybook` | runs Storybook on port 6006 |
+| `npm run storybook:stop` | stops the Storybook servers an agent started from this folder; one that is for the user keeps running |
 | `npm test` | runs the unit tests (`src/**/*.test.ts`) and every story as a test, with the accessibility check |
 | `npm run lint` | checks the code with Oxlint |
 | `npm run typecheck` | checks the types |
@@ -147,6 +148,13 @@ and not a to-do list.
 Storybook is mandatory for the app's interface. Before designing, building
 or changing a screen or a component, read
 [`specs/ui-workflow.md`](specs/ui-workflow.md).
+
+Never leave a Storybook server running after you finish with it: run
+`npm run storybook:stop` before you end your turn, also when the work failed
+or was cut short. The one exception is a server the user is to look at:
+create a review on it, which keeps it for them for an hour. This wins over
+the `ui-review` skill, which says to never stop the server. The details are
+in [`specs/ui-workflow.md`](specs/ui-workflow.md#how-long-a-storybook-server-runs).
 
 Every interactive component has a test in its stories (decided by the user,
 2026-12-17). This is the one exception to the default of no new test; the
