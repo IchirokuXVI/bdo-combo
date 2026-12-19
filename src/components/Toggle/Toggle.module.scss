@@ -16,6 +16,11 @@
     outline: var(--line-2) solid var(--color-text);
     outline-offset: var(--line-2);
   }
+
+  &:disabled {
+    color: var(--color-quiet-text);
+    cursor: not-allowed;
+  }
 }
 
 .track {
@@ -32,6 +37,16 @@
     border-color: var(--color-accent);
     background: var(--color-accent);
   }
+
+  :disabled > & {
+    border-style: dashed;
+    border-color: var(--color-quiet-text);
+    background: var(--color-page);
+  }
+
+  :disabled > .track > & {
+    background: var(--color-quiet-text);
+  }
 }
 
 .knob {
@@ -46,5 +61,9 @@
   [aria-checked='true'] > .track > & {
     left: calc(var(--toggle-width) - var(--toggle-knob) - var(--line-2) - 2 * var(--line-1));
     background: var(--color-page);
+  }
+
+  :disabled > .track > & {
+    background: var(--color-quiet-text);
   }
 }

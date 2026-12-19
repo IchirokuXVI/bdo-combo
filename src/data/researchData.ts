@@ -18,6 +18,8 @@ export type ComboEntry = {
   source: string
   /** `false` for a result recorded but not taken up. Default `true`. */
   adopted?: boolean
+  /** The paragraph under the figures on the combo's page; none when missing. */
+  about?: string
 }
 
 export type SkillCode = {
@@ -46,6 +48,8 @@ export type Layout = {
   name: string
   class: string
   spec: string
+  /** Skill code → the input shown on its slot, for a layout shown with no link. */
+  inputs?: Readonly<Record<string, string>>
   cd: readonly LayoutSlot[]
   qs: readonly LayoutSlot[]
 }
@@ -54,6 +58,10 @@ export type Link = {
   /** `<class-spec folder>/<combo id>`, such as `ninja-succession/C1`. */
   combo: string
   layout: string
+  /** Skill code → the input shown on its slot in this combo, when not the usual one. */
+  inputs?: Readonly<Record<string, string>>
+  /** `cd<n>` or `qs<n>` → the combo's step numbers (from 1) used at that slot. */
+  steps?: Readonly<Record<string, readonly number[]>>
 }
 
 export type LayoutsFile = {

@@ -10,6 +10,7 @@ import { ListSwitch } from '../../components/ListSwitch/ListSwitch.tsx'
 import { PageHeader } from '../../components/PageHeader/PageHeader.tsx'
 import { SelectField } from '../../components/SelectField/SelectField.tsx'
 import { Toggle } from '../../components/Toggle/Toggle.tsx'
+import { classLine } from '../../data/classLine.ts'
 import styles from './BrowsePage.module.scss'
 
 /** One combo, loop or layout, with what its card shows. */
@@ -21,6 +22,8 @@ export type BrowseItem = {
   spec: string
   /** For a combo, how many layouts it has; for a layout, how many combos. */
   links: number
+  /** The address of its page. */
+  href: string
   /** The name of the layout the miniature shows. */
   layoutName?: string
   /** What the miniature shows, or `null` for a combo with no layout. */
@@ -78,24 +81,6 @@ const directionHints: Record<BrowseOrder, Record<BrowseDirection, string>> = {
 function ordered(items: readonly BrowseItem[], order: BrowseOrder, direction: BrowseDirection) {
   const sign = direction === 'down' ? -1 : 1
   return [...items].sort((a, b) => sign * ((a[order] ?? 0) - (b[order] ?? 0)))
-}
-
-function plural(count: number, word: string) {
-  return `${count} ${word}${count === 1 ? '' : 's'}`
-}
-
-/** The class line of a card: "Ninja, Succession. Combo with 1 layout". */
-function classLine(item: BrowseItem): string {
-  const start = `${item.class}, ${item.spec}.`
-  if (item.kind === 'layout') {
-    return item.links > 0
-      ? `${start} Layout for ${plural(item.links, 'combo')}`
-      : `${start} Layout`
-  }
-  const kind = item.kind === 'loop' ? 'Loop' : 'Combo'
-  return item.links > 0
-    ? `${start} ${kind} with ${plural(item.links, 'layout')}`
-    : `${start} ${kind}`
 }
 
 function listWords(names: readonly string[]) {
@@ -190,6 +175,7 @@ export function BrowsePage({ items, classes, filters, onFiltersChange }: BrowseP
                     <LayoutMiniature layout={item.miniature} label={item.layoutName ?? ''} />
                   }
                   numbers={item.numbers}
+                  href={item.href}
                   actions={
                     <Button kind="unavailable" aria-label={`Save ${item.name}`}>
                       Save

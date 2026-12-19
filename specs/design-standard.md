@@ -95,16 +95,27 @@ page and the current tab gets an amber diamond.
 | Pressed button | light fill | a button that stays on, the chosen side of a switch between two lists |
 | Not available | dashed outline, quiet text | |
 | Minor button | underlined text | |
-| Toggle switch | round track and knob, label right of it. Off: quiet outline and knob on the page colour. On: amber track, page-coloured knob on the right | on and off; a switch to assistive tech |
+| Toggle switch | round track and knob, label right of it. Off: quiet outline and knob on the page colour. On: amber track, page-coloured knob on the right. Not available: dashed track, quiet text | on and off; a switch to assistive tech |
 | Field | label on top (14, weight 500), then an outlined box on the page colour, 44 px high, with a caret 16 px in from its right edge. It opens a raised list under it, one row per option, 44 px high; the chosen row is weight 500 with a tick at its end, the row under the pointer or keys has the line colour. An option may start with an icon. Choosing the chosen option again is reported too | a list of options to pick one from, such as Class; every list of options in the app uses it, never the browser's own |
 | Switch between two lists | two buttons in one outline; the chosen one is a pressed button | Combos or Layouts on Browse |
 | Card | panel; the layout miniature (16:9), then the name, the class line, the numbers and the card's buttons | one combo or layout in a list |
-| Menu | raised box under its button, one row per option, 44 px high or more | options of one button |
+| Menu | raised box under its button, one row per option, 44 px high or more; a toggle row uses the toggle switch | options of one button |
 | Tick box | | only to pick from a list |
 | Choice row | outlined row with a radio button, amber when chosen | dialogs |
 | Message | box with a light outline | what happened in bold, then how to fix it; never colour alone |
 | Slot box | raised box beside the selected slot, 264 px wide | while editing a layout |
-| Popover | light box | details of what the pointer is on |
+| Popover | light box (text fill, page-coloured text, panel corners), a skill icon then lines of text, the first one weight 600 | details of what the pointer or the keys are on |
+| Stepper | label on top, as a field; then one outlined box: minus, the value (18, title font), plus, each button 44 x 44 | a number changed in fixed steps, such as Rows and Columns spacing |
+| Slider | a track with the amber accent, 44 px high, its value beside it (18, title font) | a position along a time, such as the play position |
+| Figures row | the main number (40, title font) and the other numbers (28), each with its label in quiet text under it | a combo's DPS, duration, total damage and skills |
+| Chart bar | border-coloured bar, its width a time and its height a value, a page-coloured line between bars; the current one amber, the one under the pointer or keys text-coloured; an amber line 2 px wide at the play position | the damage chart of the Combo tab |
+| Table of steps | labels 14 in quiet text over a border-coloured line; rows split by raised lines; numbers right-aligned; the current row has the line colour | the steps of a combo |
+| List of slots | slot name (18, title font), the skill's icon (32), its name and a note line (14, quiet text); a slot not used has a dashed icon and quiet text | the cooldown slots and quickslots of a layout |
+| Layout view | 16:9, raised background; icons with a page-coloured edge and icon corners. Quickslots show their name in a page-coloured tag at the icon's bottom. The current icon has a 3 px amber ring. A used icon has a page-coloured sweep (80% over the part of its cooldown left, 25% over the rest) and its seconds left (14, title font) | the layout on the combo and layout page and on the full screen |
+| Layout placeholder | the layout view's size and background, a panel box in the middle with the message and its buttons | a combo with no layout |
+| Grid | lines in the line colour, every fourth one in the border colour | over the layout view while View grid is on |
+| Slots outside | a raised tag in a corner of the layout view, "+N outside" (14) | when zoom or move leaves slots out of view |
+| Full screen | the layout view centred on black bars over the whole window, its bar of controls under it on the panel colour | the layout on the whole window |
 
 ## Rules
 

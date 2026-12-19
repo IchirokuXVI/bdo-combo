@@ -1,0 +1,115 @@
+@use '../../styles/mixins' as *;
+
+.scroll {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-variant-numeric: tabular-nums;
+
+  th,
+  td {
+    padding: var(--space-8) var(--space-12);
+    border-bottom: var(--line-1) solid var(--color-raised);
+    text-align: left;
+    vertical-align: middle;
+  }
+
+  thead th {
+    border-bottom-color: var(--color-border);
+    color: var(--color-quiet-text);
+    font-weight: var(--weight-500);
+    font-size: var(--text-14);
+  }
+
+  tbody th {
+    font-weight: var(--weight-500);
+  }
+
+  tr[aria-current='step'] > * {
+    background: var(--color-line);
+  }
+
+  @include phone {
+    th,
+    td {
+      padding: var(--space-8);
+    }
+  }
+}
+
+.table .number {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.skillCell {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.dps {
+  display: flex;
+  justify-content: flex-end;
+  align-items: baseline;
+  gap: var(--space-12);
+
+  @include phone {
+    flex-direction: column-reverse;
+    align-items: flex-end;
+    gap: 0;
+  }
+}
+
+.change {
+  color: var(--color-quiet-text);
+
+  @include phone {
+    font-size: var(--text-14);
+  }
+}
+
+.dpsValue {
+  min-width: calc(var(--space-48) + var(--space-16));
+  font-weight: var(--weight-600);
+}
+
+// Under the skill's name on a phone only; its own column on a computer.
+.pressUnder {
+  display: none;
+  color: var(--color-quiet-text);
+  font-weight: var(--weight-400);
+  font-size: var(--text-14);
+
+  @include phone {
+    display: block;
+  }
+}
+
+.narrow {
+  display: none;
+}
+
+@include phone {
+  .press,
+  .starts {
+    display: none;
+  }
+
+  // With a DPS, the phone shows the time and the DPS so far (mock 16).
+  .withDps .damage {
+    display: none;
+  }
+
+  .wide {
+    display: none;
+  }
+
+  .narrow {
+    display: inline;
+  }
+}

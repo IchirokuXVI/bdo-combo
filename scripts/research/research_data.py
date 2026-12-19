@@ -153,6 +153,8 @@ def problems():
                 out.append(f'{where}: exit {ex!r} is neither a skill code nor "any ..."')
             if c.get('adopted', True) not in (True, False):
                 out.append(f'{where}: adopted must be true or false')
+            if 'about' in c and not (isinstance(c['about'], str) and c['about'].strip()):
+                out.append(f'{where}: about must be text')
             t = c.get('times')
             if t is not None and (len(t.get('frames', [])) != len(codes) or 'source' not in t):
                 out.append(f'{where}: times needs one frame count per step and a source')

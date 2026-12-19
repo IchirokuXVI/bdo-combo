@@ -76,7 +76,7 @@ A list, in this order: strings, combos, loops, community combos.
 | `published` | no | figures a source published, each with its source id |
 | `adopted` | no, **added** | `false` for a result that was found and recorded but not taken up; default `true`. Pages do not offer it as a ready combo |
 | `note` | no | free text, no results |
-| `about` | no | the paragraph shown under the figures on the combo's page, written by the owner; no paragraph when it is missing. Owner, 2026-12-18 |
+| `about` | no | text, not empty: the paragraph shown under the figures on the combo's page, written by the owner; no paragraph when it is missing. Owner, 2026-12-18 |
 
 ## skills.json
 

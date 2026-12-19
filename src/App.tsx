@@ -3,6 +3,7 @@ import { Emblem } from './components/Emblem/Emblem.tsx'
 import { Navbar, type NavbarPage } from './components/Navbar/Navbar.tsx'
 import { PageHeader } from './components/PageHeader/PageHeader.tsx'
 import { BrowseRoute } from './pages/Browse/BrowseRoute.tsx'
+import { ComboRoute } from './pages/Combo/ComboRoute.tsx'
 
 const base = import.meta.env.BASE_URL
 
@@ -33,6 +34,8 @@ export default function App() {
       />
       <Routes>
         <Route path="/" element={<BrowseRoute />} />
+        <Route path="/combo/:folder/:id" element={<ComboRoute kind="combo" />} />
+        <Route path="/layout/:id" element={<ComboRoute kind="layout" />} />
         {/* Only the header until their plans build them (mocks 4 and 5). */}
         <Route
           path="/library"

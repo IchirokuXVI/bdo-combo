@@ -1,0 +1,76 @@
+@use '../../styles/mixins' as *;
+
+.section {
+  margin-top: var(--space-32);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-12) var(--space-24);
+  margin-bottom: var(--space-16);
+}
+
+.title {
+  @include title-font(var(--text-22));
+  margin: 0;
+}
+
+.count {
+  margin: var(--space-4) 0 0;
+  color: var(--color-quiet-text);
+}
+
+// Three columns on a computer, one on a phone (mocks 3 and 25).
+.list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-12) var(--space-24);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include phone {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.slot {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+// Wide enough for C20, so the icons line up.
+.name {
+  @include title-font(var(--text-18));
+  flex: none;
+  min-width: var(--icon-list);
+  text-align: right;
+}
+
+.empty {
+  flex: none;
+  box-sizing: border-box;
+  width: var(--icon-list);
+  height: var(--icon-list);
+  border: var(--line-1) dashed var(--color-border);
+  border-radius: var(--corner-icon);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.note {
+  color: var(--color-quiet-text);
+  font-size: var(--text-14);
+}
+
+.unused {
+  color: var(--color-quiet-text);
+}

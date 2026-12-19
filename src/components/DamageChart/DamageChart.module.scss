@@ -1,0 +1,72 @@
+@use '../../styles/mixins' as *;
+
+.chart {
+  margin: 0;
+  // Room above the tallest bar for the popover.
+  padding-top: var(--space-48);
+}
+
+// The bars, the play line and the popover over them.
+.area {
+  position: relative;
+}
+
+// 112 px high, as mock 2.
+.bars {
+  display: flex;
+  align-items: flex-end;
+  height: calc(2 * var(--space-48) + var(--space-16));
+  border-bottom: var(--line-1) solid var(--color-border);
+}
+
+.bar {
+  flex: none;
+  box-sizing: border-box;
+  border-right: var(--line-1) solid var(--color-page);
+  background: var(--color-border);
+  outline: none;
+
+  &:focus-visible {
+    box-shadow: inset 0 0 0 var(--line-2) var(--color-text);
+  }
+}
+
+.current {
+  background: var(--color-accent);
+}
+
+.pointed {
+  background: var(--color-text);
+}
+
+.position {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--line-2);
+  background: var(--color-accent);
+  pointer-events: none;
+}
+
+.popover {
+  position: absolute;
+  bottom: calc(100% + var(--space-8));
+  z-index: var(--layer-list);
+  pointer-events: none;
+}
+
+.axis {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-12);
+  margin: var(--space-4) 0 0;
+  color: var(--color-quiet-text);
+  font-size: var(--text-14);
+
+  @include phone {
+    // The middle text wraps under the ends on a narrow screen.
+    span:nth-child(2) {
+      text-align: center;
+    }
+  }
+}
