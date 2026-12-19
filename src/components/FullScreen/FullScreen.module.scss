@@ -1,0 +1,24 @@
+.fullScreen {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--layer-list) + 1);
+  display: flex;
+  flex-direction: column;
+  background: var(--color-black);
+  outline: none;
+}
+
+// The bars beside the layout are black (design standard, "Colours").
+.stage {
+  container-type: size;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+
+// 16:9, as large as the window allows.
+.fit {
+  width: min(100cqw, 100cqh * 16 / 9);
+}

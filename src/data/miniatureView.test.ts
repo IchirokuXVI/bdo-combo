@@ -52,3 +52,19 @@ describe('the view of a card miniature', () => {
     expect(miniatureView([...block, ...far(8)]).width).toBeGreaterThan(960)
   })
 })
+
+describe('the view of the combo and layout page', () => {
+  test('leaves no icon out, however far out it is', () => {
+    // Decision 0030, point 1. The 42 icons of the third worked example:
+    // x -900 to 900 and y -100 to 100 give a box 1800 wide (1800 / (16/9)
+    // = 1012.5 high, over the 200 of the icons), 1850 x 1040.625 with half
+    // an icon around it, centred on 0, 0.
+    const icons = [...block, { dx: -900, dy: 0 }, { dx: 850, dy: 0 }]
+    expect(miniatureView(icons, { every: true })).toEqual({
+      x: -925,
+      y: -520.3125,
+      width: 1850,
+      height: 1040.625,
+    })
+  })
+})

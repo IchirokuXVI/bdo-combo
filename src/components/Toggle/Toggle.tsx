@@ -6,6 +6,8 @@ export type ToggleProps = {
   checked: boolean
   /** Called with the new state when the user presses it. */
   onChange: (checked: boolean) => void
+  /** Shown but cannot be pressed yet: dashed track and quiet text. */
+  unavailable?: boolean
 }
 
 /**
@@ -13,12 +15,13 @@ export type ToggleProps = {
  * Loops only on Browse. A switch to assistive tech. Use a pressed `Button`
  * for a button that stays on, and a tick box only to pick from a list.
  */
-export function Toggle({ label, checked, onChange }: ToggleProps) {
+export function Toggle({ label, checked, onChange, unavailable }: ToggleProps) {
   return (
     <button
       type="button"
       role="switch"
       aria-checked={checked}
+      disabled={unavailable}
       className={styles.toggle}
       onClick={() => onChange(!checked)}
     >

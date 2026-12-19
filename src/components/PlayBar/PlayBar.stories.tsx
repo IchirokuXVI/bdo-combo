@@ -1,0 +1,116 @@
+import { useState } from 'react'
+import { expect, fireEvent, fn, waitFor } from 'storybook/test'
+import preview from '../../../.storybook/preview'
+import { comboPageData, playAt } from '../../data/comboPage.ts'
+import type { Spacing } from '../LayoutView/LayoutView.tsx'
+import { PlayBar, type LayoutControls, type PlayControls } from './PlayBar.tsx'
+import { usePlayClock } from './usePlayClock.ts'
+
+// C1's real steps (combos.json, worked out by the app).
+const c1 = comboPageData('ninja-succession', 'C1')!.combo!
+const b1 = comboPageData('ninja-succession', 'B1')!.combo!
+const duration = c1.figures.duration!
+
+/** Now and Next at a time, as the page gives them. */
+function nowAndNext(steps: typeof c1.steps, time: number) {
+  const { current, next } = playAt(steps, time)
+  const now = current !== undefined ? steps[current] : undefined
+  return {
+    now: now && { name: now.name, press: now.press },
+    next: next !== undefined ? { name: steps[next].name } : undefined,
+  }
+}
+
+const play = (time: number, playing = false): PlayControls => ({
+  duration,
+  time,
+  playing,
+  speed: 1,
+  onPlay: fn(),
+  onPause: fn(),
+  onSeek: fn(),
+  onSpeedChange: fn(),
+  ...nowAndNext(c1.steps, time),
+})
+
+const layout: LayoutControls = {
+  spacing: { rows: 0, columns: 0 },
+  onSpacingChange: fn(),
+  grid: false,
+  onGridChange: fn(),
+  onResetView: fn(),
+  onFullScreen: fn(),
+}
+
+const meta = preview.meta({
+  component: PlayBar,
+  args: { play: play(0), layout },
+})
+
+export const Stopped = meta.story()
+
+/** Mock 2 at 2.40 s: Fox Claw, then Black Moonlight. */
+export const Playing = meta.story({ args: { play: play(2.4, true) } })
+
+/** A community combo has its timings off: it cannot be played, and Now and Next show its first two skills. */
+export const NoTimes = meta.story({
+  name: 'No times',
+  args: {
+    play: {
+      ...play(0),
+      duration: undefined,
+      ...nowAndNext(b1.steps, 0),
+    },
+  },
+})
+
+/** The freestyle layout has no combo: the layout's controls only. */
+export const NoCombo = meta.story({ name: 'No combo', args: { play: undefined } })
+
+/** Mock 23's bar: no spacing, Unlock or options, and Close. */
+export const FullScreen = meta.story({
+  name: 'Full screen',
+  args: { play: play(2.4, true), onClose: fn() },
+})
+
+// The page's clock and settings, so pressing play really plays.
+function WithClock() {
+  const clock = usePlayClock(duration)
+  const [spacing, setSpacing] = useState<Spacing>({ rows: 0, columns: 0 })
+  return (
+    <PlayBar
+      play={{
+        duration,
+        time: clock.time,
+        playing: clock.playing,
+        speed: clock.speed,
+        onPlay: clock.play,
+        onPause: clock.pause,
+        onSeek: clock.seek,
+        onSpeedChange: clock.setSpeed,
+        ...nowAndNext(c1.steps, clock.time),
+      }}
+      layout={{ ...layout, spacing, onSpacingChange: setSpacing }}
+    />
+  )
+}
+
+/** The only story with a running clock: it checks that Play moves the position, then stops it. */
+export const PlayAndMove = meta.story({
+  name: 'Play, then move the position',
+  render: () => <WithClock />,
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Play' }))
+    const slider = canvas.getByRole('slider', { name: 'Position in the combo' })
+    await waitFor(() => expect(Number((slider as HTMLInputElement).value)).toBeGreaterThan(0))
+    await userEvent.click(canvas.getByRole('button', { name: 'Pause' }))
+    await expect(canvas.getByRole('button', { name: 'Play' })).toBeVisible()
+
+    // Step 9, Black Moonlight, starts at 2.69 s (mock 2); Ghost Claw follows.
+    fireEvent.change(slider, { target: { value: '2.8' } })
+    await expect(canvas.getByText('Black Moonlight')).toBeVisible()
+    await expect(canvas.getByText('Next').parentElement).toHaveTextContent('Next Ghost Claw')
+    fireEvent.change(slider, { target: { value: '0' } })
+    await expect(canvas.getByText('Next').parentElement).toHaveTextContent('Next Shuriken Malice')
+  },
+})

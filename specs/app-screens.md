@@ -166,6 +166,13 @@ can still change.
 | The Press column takes the link's `inputs` first, then the layout's `inputs`, then `input` from `skills.json`; `quick slot` is shown as "Quick slot" | Combo tab |
 | The slot a step lights comes from the link's `steps`. With none, it is the first slot that holds the skill or the skill it is a part of (`BH1` is in the slot of `BH`). A step with no slot lights nothing | layout view |
 | A skill with no entry in `skills.json` shows its name only, with no input or cooldown ([decision 0027](decisions/0027-combos-and-layouts-without-skill-data.md)) | Layout tab |
+| A combo's page has the class line with no count of layouts ("Ninja, Succession. Combo"), as mock 2 | combo page |
+| The current step (amber icon, amber bar, marked row) is shown once playing has started: while playing, or after the position moved past 0 s. Now and Next always show. Agent, 2026-12-18, from the build | combo page, full screen |
+| The bar under a combo with no layout has only the play controls; a layout with no combo, only the layout's. Agent, 2026-12-18, from the build | combo page |
+| Speed is the design standard's Field; Rows and Columns are steppers with their label on top, as a field, not beside it as in mock 2. Agent, 2026-12-18, from the build | combo page |
+| The reset button is an icon button, "Show every slot", left of Unlock, and left of Close on the full screen. "+N outside" sits in the layout view's top right corner. A view is at most 7680 px and at least 240 px of the screen wide. Agent, 2026-12-18, from the build | layout view, full screen |
+| The damage chart shows only when every step has a time and damage. With damage and no DPS, the steps table shows each step's share instead of the DPS so far, and the total is labelled "Total damage, without buffs" ([dps-method.md](dps-method.md)). Agent, 2026-12-18, from the build | Combo tab |
+| Back to Browse opens Browse with the filters it had last in this browser tab; a combo's address does not carry them. Agent, 2026-12-18, from the build | combo page |
 
 ## Open questions
 

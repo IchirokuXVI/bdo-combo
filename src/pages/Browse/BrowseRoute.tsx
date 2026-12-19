@@ -1,7 +1,9 @@
+import { useEffect } from 'react'
 import { useSearchParams } from 'react-router'
 import { browseItems } from '../../data/browse.ts'
 import { CLASSES } from '../../data/classes.ts'
 import { BrowsePage, type BrowseFilters } from './BrowsePage.tsx'
+import { keepSearch } from './browseSearch.ts'
 
 // The data does not change while the app runs: worked out once.
 const items = browseItems()
@@ -39,6 +41,8 @@ function writeFilters(filters: BrowseFilters): URLSearchParams {
  */
 export function BrowseRoute() {
   const [params, setParams] = useSearchParams()
+  const search = writeFilters(readFilters(params)).toString()
+  useEffect(() => keepSearch(search), [search])
   return (
     <BrowsePage
       items={items}

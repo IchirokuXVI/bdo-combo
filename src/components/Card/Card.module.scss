@@ -70,3 +70,23 @@
   gap: var(--space-12);
   margin-left: auto;
 }
+
+.open {
+  position: relative;
+  display: block;
+  color: inherit;
+
+  &:focus-visible {
+    outline: var(--line-2) solid var(--color-text);
+    outline-offset: calc(-1 * var(--line-2));
+  }
+}
+
+.readerOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

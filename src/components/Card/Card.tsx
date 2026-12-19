@@ -19,17 +19,27 @@ export type CardProps = {
   numbers: readonly CardNumber[]
   /** The card's buttons, right of the numbers, such as Save. */
   actions?: ReactNode
+  /** The page the card opens, from its picture: "Open <name>". */
+  href?: string
 }
 
 /**
  * One combo or layout in a list, as on Browse: its layout miniature, name,
  * class line, numbers and buttons. The numbers come from outside, so combo
- * and layout cards use the same part. It opens nothing yet.
+ * and layout cards use the same part. Its picture is a link to the item's
+ * page, so it opens with the keys and in a new tab too.
  */
-export function Card({ name, details, picture, numbers, actions }: CardProps) {
+export function Card({ name, details, picture, numbers, actions, href }: CardProps) {
   return (
     <article className={styles.card}>
-      {picture}
+      {href ? (
+        <a className={styles.open} href={href}>
+          <span className={styles.readerOnly}>Open {name}</span>
+          <span aria-hidden="true">{picture}</span>
+        </a>
+      ) : (
+        picture
+      )}
       <div className={styles.body}>
         <div>
           <h2 className={styles.name}>{name}</h2>

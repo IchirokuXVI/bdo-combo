@@ -1,0 +1,21 @@
+.popover {
+  display: flex;
+  gap: var(--space-12);
+  align-items: center;
+  width: max-content;
+  padding: var(--space-12) var(--space-16) var(--space-12) var(--space-12);
+  border-radius: var(--corner-panel);
+  background: var(--color-text);
+  color: var(--color-page);
+  box-shadow: 0 var(--space-4) var(--space-16) var(--color-black);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+
+.title {
+  font-weight: var(--weight-600);
+}

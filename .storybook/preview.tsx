@@ -23,6 +23,12 @@ export default definePreview({
           styles: { width: '390px', height: '844px' },
           type: 'mobile',
         },
+        // The full screen view on a phone held sideways (mock 26).
+        phoneSideways: {
+          name: 'Phone held sideways, 844 x 390',
+          styles: { width: '844px', height: '390px' },
+          type: 'mobile',
+        },
       },
     },
   },

@@ -5,7 +5,6 @@ import type { MiniatureView } from '../components/LayoutMiniature/LayoutMiniatur
 /** A slot's icon: its top-left corner from the screen centre, px at UI scale 1.00. */
 export type IconPosition = { dx: number; dy: number }
 
-
 /** An icon is 50 px at UI scale 1.00 (app-screens.md, "Spacing and the grid"). */
 const ICON = 50
 /** The view is never smaller than the middle half of a 1920 x 1080 screen. */
@@ -41,14 +40,25 @@ function smallestBox(icons: readonly IconPosition[], count: number) {
   return best!
 }
 
+export type ViewOptions = {
+  /**
+   * Leave no icon out (step 2 skipped): the view of the combo and layout
+   * page and the full screen, which show every slot (decision 0030).
+   */
+  every?: boolean
+}
+
 /**
  * The view of a layout: the smallest 16:9 box around all icons; then icons
  * are left out, the fewest that halve the box's area each time, while that
- * is possible with at most 15% left out in all; then
+ * is possible with at most 15% left out in all (unless `every`); then
  * half an icon of margin, and never smaller than 960 x 540, keeping its
  * centre. With no icon, the middle of the screen.
  */
-export function miniatureView(icons: readonly IconPosition[]): MiniatureView {
+export function miniatureView(
+  icons: readonly IconPosition[],
+  options: ViewOptions = {},
+): MiniatureView {
   if (icons.length === 0) {
     return { x: -MIN_WIDTH / 2, y: -MIN_WIDTH / RATIO / 2, width: MIN_WIDTH, height: MIN_WIDTH / RATIO }
   }
@@ -57,7 +67,7 @@ export function miniatureView(icons: readonly IconPosition[]): MiniatureView {
   let box = smallestBox(icons, icons.length)
   let count = icons.length
   const fewest = Math.ceil(icons.length * (1 - MAX_LEFT_OUT))
-  for (let halved = true; halved; ) {
+  for (let halved = !options.every; halved; ) {
     halved = false
     for (let fewer = count - 1; fewer >= fewest; fewer--) {
       const smaller = smallestBox(icons, fewer)

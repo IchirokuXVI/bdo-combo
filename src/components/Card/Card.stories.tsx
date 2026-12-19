@@ -1,3 +1,4 @@
+import { expect } from 'storybook/test'
 import preview from '../../../.storybook/preview'
 import { browseItems, comboNumbers } from '../../data/browse.ts'
 import { Button } from '../Button/Button.tsx'
@@ -33,6 +34,7 @@ export const ComboWithLayout = meta.story({
     picture: <LayoutMiniature layout={c1.miniature} label={c1.layoutName ?? ''} />,
     numbers: c1.numbers,
     actions: save(c1.name),
+    href: c1.href,
   },
 })
 
@@ -100,5 +102,17 @@ export const LongestName = meta.story({
     picture: <LayoutMiniature layout={freestyle.miniature} label={freestyle.name} />,
     numbers: freestyle.numbers,
     actions: save(freestyle.name),
+  },
+})
+
+/** The picture opens the combo's page; it is a link, so the keys reach it. */
+export const OpensItsPage = meta.story({
+  name: 'Opens its page',
+  args: ComboWithLayout.input.args,
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('link', { name: `Open ${c1.name}` })).toHaveAttribute(
+      'href',
+      c1.href,
+    )
   },
 })

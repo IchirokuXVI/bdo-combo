@@ -37,3 +37,9 @@ export const Off = meta.story({
 export const On = meta.story({
   args: { checked: true },
 })
+
+/** Snap to grid while nothing on the page can be edited (owner, 2026-12-18). */
+export const NotAvailable = meta.story({
+  name: 'Not available',
+  args: { label: 'Snap to grid', checked: true, unavailable: true },
+})
