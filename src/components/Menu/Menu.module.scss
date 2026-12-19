@@ -1,3 +1,5 @@
+@use '../../styles/mixins' as *;
+
 .menu {
   position: relative;
 }
@@ -32,6 +34,18 @@
   }
 }
 
+.main {
+  gap: var(--space-8);
+  width: auto;
+  padding: 0 var(--space-24);
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-page);
+  font-family: var(--font-text);
+  font-size: var(--text-16);
+  font-weight: var(--weight-600);
+}
+
 // Opens under its button, to the left, so it stays inside the bar's edge.
 .box {
   position: absolute;
@@ -46,6 +60,14 @@
   background: var(--color-raised);
   list-style: none;
   box-shadow: 0 var(--space-8) var(--space-24) var(--color-black);
+}
+
+// On a phone a page's buttons start at the left edge, so it opens to the right.
+.underMain {
+  @include phone {
+    right: auto;
+    left: 0;
+  }
 }
 
 .row {

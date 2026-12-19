@@ -10,6 +10,12 @@ $phone-max: 767px;
   }
 }
 
+@mixin not-phone {
+  @media not (max-width: $phone-max) {
+    @content;
+  }
+}
+
 // Amber glow under the current page or tab (design standard, "Page header").
 @mixin current-glow {
   background: radial-gradient(

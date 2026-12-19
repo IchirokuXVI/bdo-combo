@@ -20,16 +20,21 @@ export type MenuProps = {
   label: string
   /** What the button shows, such as an icon. */
   button: ReactNode
+  /**
+   * `icon`: a square outlined button. `main`: the page's main button, with an
+   * icon and the same text as `label`.
+   */
+  look?: 'icon' | 'main'
   items: readonly MenuItem[]
 }
 
 /**
  * A button that opens a raised box of options under it, such as the layout
- * options. Escape, a press outside or the button again closes it. Options
+ * options, or Create new in the Library. Escape, a press outside or the button again closes it. Options
  * that turn on and off are toggle switches (decision 0013). Use a
  * `SelectField` to pick one value from a list.
  */
-export function Menu({ label, button, items }: MenuProps) {
+export function Menu({ label, button, look = 'icon', items }: MenuProps) {
   const [open, setOpen] = useState(false)
   const id = useId()
   const root = useRef<HTMLDivElement>(null)
@@ -59,7 +64,7 @@ export function Menu({ label, button, items }: MenuProps) {
       <button
         ref={toggle}
         type="button"
-        className={styles.button}
+        className={`${styles.button} ${look === 'main' ? styles.main : ''}`}
         aria-label={label}
         aria-expanded={open}
         aria-controls={open ? id : undefined}
@@ -68,7 +73,7 @@ export function Menu({ label, button, items }: MenuProps) {
         {button}
       </button>
       {open && (
-        <ul id={id} className={styles.box} aria-label={label}>
+        <ul id={id} className={`${styles.box} ${look === 'main' ? styles.underMain : ''}`} aria-label={label}>
           {items.map((item) => (
             <li key={item.label} className={styles.row}>
               {item.kind === 'toggle' ? (

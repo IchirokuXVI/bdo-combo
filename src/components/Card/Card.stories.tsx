@@ -1,5 +1,7 @@
+import type { ReactNode } from 'react'
 import { expect } from 'storybook/test'
 import preview from '../../../.storybook/preview'
+import { characterLine } from '../../data/classLine.ts'
 import { browseItems, comboNumbers } from '../../data/browse.ts'
 import { Button } from '../Button/Button.tsx'
 import { LayoutMiniature } from '../LayoutMiniature/LayoutMiniature.tsx'
@@ -15,7 +17,7 @@ const c1Layout = item('layout:ninja-succession:c1')
 const freestyle = item('layout:ninja-succession:freestyle')
 
 const save = (name: string) => (
-  <Button kind="unavailable" aria-label={`Save ${name}`}>
+  <Button kind="other" aria-label={`Save ${name}`}>
     Save
   </Button>
 )
@@ -114,5 +116,53 @@ export const OpensItsPage = meta.story({
       'href',
       c1.href,
     )
+  },
+})
+
+const ninjas = ['A', 'B', 'C', 'D', 'E'].map((letter) => `Sample Ninja ${letter}`)
+
+const inLibrary = (apply: string) => (
+  <>
+    <Button kind="minor">Edit</Button>
+    <Button kind="minor">Remove</Button>
+    <Button kind="unavailable">{apply}</Button>
+  </>
+)
+
+// The width of the page's list, in place of one card's.
+const wide = { decorators: [(Story: () => ReactNode) => <div style={{ width: '90vw' }}><Story /></div>] }
+
+/** Mock 4: a saved combo in the Library, for two characters. */
+export const SavedForTwoCharacters = meta.story({
+  name: 'Saved, for two characters',
+  ...wide,
+  args: {
+    name: c1.name,
+    details: 'Ninja, Succession. Combo with 1 layout',
+    characters: characterLine(ninjas.slice(0, 2)),
+    picture: <LayoutMiniature layout={c1.miniature} label={c1.layoutName ?? ''} />,
+    actions: inLibrary('Apply layout'),
+    href: c1.href,
+    arrangement: 'row',
+  },
+})
+
+/** More than two characters: the first two and how many more. */
+export const SavedForFiveCharacters = meta.story({
+  name: 'Saved, for five characters',
+  ...wide,
+  args: { ...SavedForTwoCharacters.input.args, characters: characterLine(ninjas) },
+})
+
+export const SavedWithNoLayout = meta.story({
+  name: 'Saved, with no layout',
+  ...wide,
+  args: {
+    ...SavedForTwoCharacters.input.args,
+    name: b1.name,
+    details: 'Ninja, Succession. Combo',
+    characters: characterLine([]),
+    picture: <LayoutMiniature layout={null} label="" />,
+    actions: inLibrary('No layout to apply'),
   },
 })
