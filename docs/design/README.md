@@ -8,7 +8,7 @@ Where the design and a spec disagree, the spec wins.
 ## Reading it
 
 - **To look at it:** open a page in a browser. Make the window 1440 px wide,
-  390 for the phone pages (15, 16, 25), or 844 x 390 for page 26.
+  390 for the phone pages (15, 16, 25, 50, 51, 52), or 844 x 390 for page 26.
 - **To build from it:** read the page's HTML. Spacing and layout are in the
   styles; shared values are in
   [design-standard.md](../../specs/design-standard.md). Build shared
@@ -19,6 +19,10 @@ The pages are still: buttons do nothing. Read the specs below for what they
 do. The fonts load from Google Fonts, so without internet the text looks
 different. The game pictures are in
 [`docs/research/ui-layout/`](../research/ui-layout/).
+
+Screen 42 is not a page of the app: it collects the states of the folder bar
+and the messages. The drawn heads in screen 43 stand for the face pictures of
+the game's folder.
 
 The combos, layouts and numbers shown are examples. Some of them (Easy loop,
 Cancel loop and others) are no longer in the data. Real content comes from
@@ -47,6 +51,10 @@ Every screen also needs [app-screens.md](../../specs/app-screens.md),
 | Full screen and screenshots | 23, 24, 26 | 0013, 0017 |
 | Library | 4, 14, 32, 34, 35 | 0012, 0020 |
 | Saving and unlocking | 6, 18 | 0012, 0015 |
+| Copying to the game's folder | 38, 39, 40, 41, 42 | 0032, 0033 |
+| Characters | 43, 44, 45, 52 | 0033, 0034 |
+| Backups | 46, 47, 48, 49, 51 | 0032 |
+| Library, phone | 50 | 0012, 0034 |
 | Applying a layout | 7, 8, 32 | 0012, 0014, 0020 |
 | Importing keybinds | 28 | 0014 |
 | Changing the combo or the layout | 9, 17 | 0013 |

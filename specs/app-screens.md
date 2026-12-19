@@ -5,9 +5,11 @@ Last updated: 2026-12-19
 
 What each screen holds. The rules come from decisions
 [0010](decisions/0010-local-app-with-shipped-content.md) to
-[0020](decisions/0020-building-a-layout-in-place.md), the look from
-[design-standard.md](design-standard.md). The owner approved the mocks as the
-target for development on 2026-12-17. They are in
+[0020](decisions/0020-building-a-layout-in-place.md) and
+[0032](decisions/0032-saved-items-in-the-browser-and-a-folder.md) to
+[0034](decisions/0034-saved-once-for-several-characters.md), the look from
+[design-standard.md](design-standard.md). The owner approved mocks 1 to 37 as
+the target for development on 2026-12-17, and 38 to 52 on 2026-12-19. They are in
 [`docs/design/`](../docs/design/README.md), which also lists the specs each
 screen needs. Where a mock and a decision disagree, the decision wins.
 
@@ -18,7 +20,7 @@ screen needs. Where a mock and a decision disagree, the decision wins.
 | Browse (landing page) | Cards of combos and layouts; class filter, loops-only filter, order by DPS or duration; save button | 0011, 0012 |
 | Combo and layout page | Layout or placeholder, showing every slot and able to zoom and move, its controls and menu; Combo tab and Layout tab; quickslot keys; building a layout; opening the combo in the builder | 0013, 0014, 0015, 0020, 0030 |
 | Layout on the full screen | The layout and the play controls; the only way to see it on a phone | 0013, 0017 |
-| Library (saved items) | Everything the user saved; filter by class and character; apply layout; create a new layout or combo | 0012 |
+| Library (saved items) | Everything the user saved; filter by class and character; apply layout; create a new layout or combo; the state of the copy in the game's folder; Characters and Backups | 0012, 0032, 0033, 0034 |
 | Combo builder | Build a combo or edit an existing one | 0013, 0016 |
 
 | Dialog | Asks |
@@ -28,6 +30,10 @@ screen needs. Where a mock and a decision disagree, the decision wins.
 | Change combo, Change layout | The browse page, filtered to what is assigned; assign, unassign, pick which layout shows on the card |
 | Skill of a slot | Which skill the slot shows; a quickslot lists only skills that can go in one |
 | New layout, from the Library | Class, name (optional), characters of that class (none or more) |
+| Connect folder | Says what the user gets, what the app writes and where, and what it reads; then opens the browser's folder window |
+| Characters | The name and class of each character in the game's folder |
+| Backups | Export everything, import a file, restore an earlier version |
+| Restore, Import | Whether to go on, with how many items are added, replaced and not changed |
 | Unlock an unsaved layout | The same as Save, then unlocks it |
 | Import my keybinds | Which character to take the quickslot keys from |
 | Change screenshot | Automatic, another resolution, or the user's own image |
@@ -189,8 +195,38 @@ can still change.
 | Saved entries that cannot be read are kept, and the Library says how many: "1 saved item could not be read." Agent, 2026-12-19, from the build | Library |
 | On a phone the Library's cards are arranged as on Browse (mock 15). Agent, 2026-12-19, from the build | Library |
 
+## The game's folder, characters and backups
+
+Approved by the owner on 2026-12-19 with mocks 38 to 52. The rules are in
+decisions [0032](decisions/0032-saved-items-in-the-browser-and-a-folder.md),
+[0033](decisions/0033-game-folder-from-the-browser.md) and
+[0034](decisions/0034-saved-once-for-several-characters.md).
+
+| Detail | Where |
+|---|---|
+| Characters and Backups are buttons in the Library's header, left of Create new, not pages of the navbar | Library |
+| One bar above the filters always shows the state of the folder, with at most one button: Connect folder, Allow access, Try again, Export everything, or none when connected. Its texts are in mock 42 | Library |
+| Connect folder first opens a dialog that explains it. Its Choose folder button opens the browser's folder window | Library, Characters, Backups |
+| A wrong folder opens a dialog that says which folder was chosen and why it is wrong, with a path to copy and Choose again | Connect folder |
+| When the folder and the browser differed, a message under the bar says how many items came from the folder, how many went to it and how many versions were replaced. It stays until closed, and opens Backups | Library |
+| Characters lists every character in the game's order, with its picture, name, class and whether it can be picked. A character is saved once it has both a name and a class, and each change after that as it is made; there is no Save button | Characters |
+| A character gone from the game's files is listed last, with no picture, the number of its saved items and Remove. With the folder connected, only these have Remove | Characters |
+| With no folder, the characters already named are listed with no picture, each with Remove; with none, the dialog offers Connect folder | Characters |
+| Removing a character asks first, and names the items it is taken off | Characters |
+| Snapshots are called "Earlier versions". A `day` snapshot is shown as "Start of the day", a `replaced` one as "Replaced versions", newest first, each with its date, time and number of items | Backups |
+| Restore and Import list the names of the items added, replaced and not changed before doing anything | Backups |
+| Importing with no folder offers to download the replaced versions first; it starts ticked | Import |
+| A file that cannot be imported changes nothing, and a message under the buttons says why | Backups |
+| A dialog opened from Characters or Backups takes its place, and Cancel goes back to it | Characters, Backups |
+| A phone has no folder bar, and its Backups has only export and import. Characters opens there too, because an imported file can hold some | phone |
+
 ## Open questions
 
+- How a user stops using the game's folder once it is connected. Not drawn.
+- The path to copy when the wrong folder is chosen is
+  `%USERPROFILE%\Documents\Black Desert` in mock 40. That the browser's
+  folder window accepts it is `unverified`, and it is wrong when OneDrive has
+  moved Documents.
 - Can the app write quickslot keys to the game? Not tried yet.
 - How sharing works while everything is local. The mocks show a disabled
   button.
