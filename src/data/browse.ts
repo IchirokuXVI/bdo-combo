@@ -13,6 +13,7 @@ import { isInView, miniatureView } from './miniatureView.ts'
 import {
   COMBO_SOURCES,
   LAYOUTS,
+  SAVED_FOLDER,
   type ComboSource,
   type Layout,
   type LayoutsFile,
@@ -48,6 +49,17 @@ export function miniature(layout: Layout): MiniatureLayout {
   const slots = allSlots(layout)
   const view = miniatureView(slots)
   return { view, slots: slots.filter((slot) => isInView(slot, view)) }
+}
+
+/**
+ * The address of an item's page: `#/combo/ninja-succession/C1`,
+ * `#/layout/ninja-succession:c1`, or `#/saved/<record id>` for a saved one.
+ */
+export function itemHref(kind: 'combo' | 'layout', id: string): string {
+  const path = id.startsWith(SAVED_FOLDER)
+    ? `${SAVED_FOLDER}/${id.slice(SAVED_FOLDER.length + 1)}`
+    : `${kind}/${id}`
+  return `${import.meta.env.BASE_URL}#/${path}`
 }
 
 /** Steps of a sequence. A wait (`~X`) belongs to its skill, X: not a step. */
@@ -103,11 +115,12 @@ export function browseItems(
         const score = data ? scoreCombo(entry, data) : undefined
         return {
           key: `combo:${linkId}`,
+          id: linkId,
           kind: entry.kind === 'loop' ? 'loop' : 'combo',
           name: entry.name,
           class: source.class,
           spec: source.spec,
-          href: `${import.meta.env.BASE_URL}#/combo/${source.folder}/${entry.id}`,
+          href: itemHref('combo', linkId),
           links: own.length,
           layoutName: shown?.name,
           miniature: shown ? miniature(shown) : null,
@@ -125,11 +138,12 @@ export function browseItems(
   const layoutItems = layouts.map(
     (layout): BrowseItem => ({
       key: `layout:${layout.id}`,
+      id: layout.id,
       kind: 'layout',
       name: layout.name,
       class: layout.class,
       spec: layout.spec,
-      href: `${import.meta.env.BASE_URL}#/layout/${layout.id}`,
+      href: itemHref('layout', layout.id),
       links: links.filter((link) => link.layout === layout.id).length,
       layoutName: layout.name,
       miniature: miniature(layout),

@@ -13,6 +13,7 @@ import { skillIcon } from './icons.ts'
 import {
   COMBO_SOURCES,
   LAYOUTS,
+  sourceFor,
   type ComboEntry,
   type ComboSource,
   type Layout,
@@ -35,11 +36,14 @@ export function findCombo(
   id: string,
   sources: readonly ComboSource[] = COMBO_SOURCES,
 ): FoundCombo | undefined {
-  const source = sources.find((one) => one.folder === folder)
-  const entry = source?.file.combos.find(
-    (one) => one.id === id && (one.kind === 'combo' || one.kind === 'loop'),
-  )
-  return source && entry ? { source, entry } : undefined
+  for (const source of sources) {
+    if (source.folder !== folder) continue
+    const entry = source.file.combos.find(
+      (one) => one.id === id && (one.kind === 'combo' || one.kind === 'loop'),
+    )
+    if (entry) return { source, entry }
+  }
+  return undefined
 }
 
 /** The parts a step, slot or input is looked up with. */
@@ -230,12 +234,6 @@ function emblemSkills(steps: readonly ComboStep[]): [string, string, string] | u
   return undefined
 }
 
-/** The combos.json of a layout's class and spec, read from its id (`ninja-succession:c1`). */
-function layoutSource(layout: Layout, sources: readonly ComboSource[]) {
-  const folder = layout.id.slice(0, layout.id.indexOf(':'))
-  return sources.find((source) => source.folder === folder)
-}
-
 /**
  * The page of a combo: its steps and figures, played on the layout of its
  * first link (app-screens.md), or on none.
@@ -256,6 +254,7 @@ export function comboPageData(
   const skills = emblemSkills(steps)
   return {
     title: entry.name,
+    class: source.class,
     details: classLine({
       kind: entry.kind === 'loop' ? 'loop' : 'combo',
       class: source.class,
@@ -278,16 +277,17 @@ export function layoutPageData(
   layoutsFile: LayoutsFile = LAYOUTS,
 ): ComboPageData | undefined {
   const layout = layoutsFile.layouts.find((one) => one.id === layoutId)
-  const source = layout && layoutSource(layout, sources)
-  if (!layout || !source) return undefined
+  if (!layout) return undefined
+  const source = sourceFor(layout.class, layout.spec, sources)
   const own = layoutsFile.links.filter((link) => link.layout === layoutId)
   const link = own[0]
-  const comboId = link?.combo.slice(link.combo.indexOf('/') + 1)
-  const found = comboId !== undefined ? findCombo(source.folder, comboId, sources) : undefined
+  const [folder, comboId] = link?.combo.split('/') ?? []
+  const found = link && findCombo(folder, comboId, sources)
   const played = found && comboSteps(found, layout, link)
   const skills = played && emblemSkills(played.steps)
   return {
     title: layout.name,
+    class: layout.class,
     details: classLine({
       kind: 'layout',
       class: layout.class,

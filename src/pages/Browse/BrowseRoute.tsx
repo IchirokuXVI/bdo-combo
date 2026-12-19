@@ -1,13 +1,19 @@
-import { useEffect } from 'react'
-import { useSearchParams } from 'react-router'
+import { useEffect, useMemo } from 'react'
+import { useNavigate, useSearchParams } from 'react-router'
 import { browseItems } from '../../data/browse.ts'
 import { CLASSES } from '../../data/classes.ts'
-import { BrowsePage, type BrowseFilters } from './BrowsePage.tsx'
-import { keepSearch } from './browseSearch.ts'
+import { keepSearch } from '../../data/lastSearch.ts'
+import { saveShipped } from '../../data/savedActions.ts'
+import { savedCharacters } from '../../data/savedItems.ts'
+import { savedCopy } from '../../data/savedRecords.ts'
+import { useSaved } from '../../data/savedStore.ts'
+import { BrowsePage, type BrowseFilters, type BrowseItem } from './BrowsePage.tsx'
 
 // The data does not change while the app runs: worked out once.
 const items = browseItems()
 const classes: readonly string[] = CLASSES
+
+const recordKind = (item: BrowseItem) => (item.kind === 'layout' ? 'layout' : 'combo')
 
 /**
  * Reads the filters from the address
@@ -37,12 +43,24 @@ function writeFilters(filters: BrowseFilters): URLSearchParams {
 
 /**
  * Browse with the real data and the filters kept in the address, so Back
- * and a reload keep them (decision 0029). The only part that reads either.
+ * and a reload keep them (decision 0029), and the saved items. The only part
+ * that reads any of them.
  */
 export function BrowseRoute() {
   const [params, setParams] = useSearchParams()
+  const navigate = useNavigate()
+  const { records } = useSaved()
+  const saved = useMemo(
+    () =>
+      new Set(
+        items
+          .filter((item) => savedCopy(records, recordKind(item), item.id))
+          .map((item) => item.key),
+      ),
+    [records],
+  )
   const search = writeFilters(readFilters(params)).toString()
-  useEffect(() => keepSearch(search), [search])
+  useEffect(() => keepSearch('browse', search), [search])
   return (
     <BrowsePage
       items={items}
@@ -50,6 +68,12 @@ export function BrowseRoute() {
       filters={readFilters(params)}
       // A filter replaces the address rather than adding a step to Back.
       onFiltersChange={(filters) => setParams(writeFilters(filters), { replace: true })}
+      saved={saved}
+      characters={savedCharacters(records)}
+      onSave={(item, values) => saveShipped(recordKind(item), item.id, values)}
+      onOpenSaved={(item) =>
+        navigate(`/saved/${savedCopy(records, recordKind(item), item.id)!.id}`)
+      }
     />
   )
 }

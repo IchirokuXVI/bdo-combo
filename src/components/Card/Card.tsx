@@ -15,23 +15,39 @@ export type CardProps = {
   details: string
   /** A `LayoutMiniature`. */
   picture: ReactNode
+  /** Who uses a saved item: "For Sample Ninja A" or "No character". */
+  characters?: string
   /** The numbers at the bottom, in order. */
-  numbers: readonly CardNumber[]
+  numbers?: readonly CardNumber[]
   /** The card's buttons, right of the numbers, such as Save. */
   actions?: ReactNode
   /** The page the card opens, from its picture: "Open <name>". */
   href?: string
+  /**
+   * `tile`: the picture on top, for a grid of cards. `row`: the picture at the
+   * left and the buttons at the right, as in the Library; on a phone, a tile.
+   */
+  arrangement?: 'tile' | 'row'
 }
 
 /**
- * One combo or layout in a list, as on Browse: its layout miniature, name,
- * class line, numbers and buttons. The numbers come from outside, so combo
+ * One combo or layout in a list, as on Browse and in the Library: its layout
+ * miniature, name, class line, characters, numbers and buttons. The numbers come from outside, so combo
  * and layout cards use the same part. Its picture is a link to the item's
  * page, so it opens with the keys and in a new tab too.
  */
-export function Card({ name, details, picture, numbers, actions, href }: CardProps) {
+export function Card({
+  name,
+  details,
+  picture,
+  characters,
+  numbers = [],
+  actions,
+  href,
+  arrangement = 'tile',
+}: CardProps) {
   return (
-    <article className={styles.card}>
+    <article className={`${styles.card} ${arrangement === 'row' ? styles.row : ''}`}>
       {href ? (
         <a className={styles.open} href={href}>
           <span className={styles.readerOnly}>Open {name}</span>
@@ -41,19 +57,22 @@ export function Card({ name, details, picture, numbers, actions, href }: CardPro
         picture
       )}
       <div className={styles.body}>
-        <div>
+        <div className={styles.text}>
           <h2 className={styles.name}>{name}</h2>
           <p className={styles.details}>{details}</p>
+          {characters && <p className={styles.characters}>{characters}</p>}
         </div>
         <div className={styles.bottom}>
-          <dl className={styles.numbers}>
-            {numbers.map((number) => (
-              <div key={number.label} className={styles.number}>
-                <dt className={styles.numberLabel}>{number.label}</dt>
-                <dd className={styles.numberValue}>{number.value}</dd>
-              </div>
-            ))}
-          </dl>
+          {numbers.length > 0 && (
+            <dl className={styles.numbers}>
+              {numbers.map((number) => (
+                <div key={number.label} className={styles.number}>
+                  <dt className={styles.numberLabel}>{number.label}</dt>
+                  <dd className={styles.numberValue}>{number.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
           {actions && <div className={styles.actions}>{actions}</div>}
         </div>
       </div>

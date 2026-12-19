@@ -2,6 +2,7 @@ import { expect, fn } from 'storybook/test'
 import { useState } from 'react'
 import preview from '../../../.storybook/preview'
 import { browseItems, comboNumbers } from '../../data/browse.ts'
+import type { NotSavedReason } from '../../components/NotSavedMessage/NotSavedMessage.tsx'
 import { CLASSES } from '../../data/classes.ts'
 import {
   BrowsePage,
@@ -35,9 +36,11 @@ const withFigures: BrowseItem[] = browseItems().map((item) => {
     : item
 })
 
-// Keeps the filters, as the app's wrapper does, so a story shows the result.
+// Keeps the filters and what is saved, as the app's wrapper does, so a story
+// shows the result.
 function Controlled(props: BrowsePageProps) {
   const [filters, setFilters] = useState(props.filters)
+  const [saved, setSaved] = useState(props.saved)
   return (
     <BrowsePage
       {...props}
@@ -45,6 +48,12 @@ function Controlled(props: BrowsePageProps) {
       onFiltersChange={(next) => {
         setFilters(next)
         props.onFiltersChange(next)
+      }}
+      saved={saved}
+      onSave={(item, values) => {
+        const refused = props.onSave(item, values)
+        if (!refused) setSaved(new Set([...saved, item.key]))
+        return refused
       }}
     />
   )
@@ -60,6 +69,10 @@ const meta = preview.meta({
     classes: CLASSES,
     filters: start,
     onFiltersChange: fn(),
+    saved: new Set<string>(),
+    characters: [],
+    onSave: fn((): NotSavedReason | undefined => undefined),
+    onOpenSaved: fn(),
   },
 })
 
@@ -122,5 +135,23 @@ export const OrderByDurationTurnedRound = meta.story({
     await expect(
       canvas.getByRole('option', { name: 'Duration, shortest first' }),
     ).toHaveAttribute('aria-selected', 'true')
+  },
+})
+
+/** Once saved, the button says so, stays where it is and opens the saved one. */
+export const SaveACombo = meta.story({
+  name: 'Save a combo',
+  play: async ({ args, canvas, userEvent }) => {
+    const save = canvas.getByRole('button', { name: 'Save Community combo' })
+    const { width } = save.getBoundingClientRect()
+    await userEvent.click(save)
+    await userEvent.click(canvas.getByRole('button', { name: 'Save to Library' }))
+    const saved = canvas.getByRole('button', {
+      name: 'Saved: open Community combo in the Library',
+    })
+    await expect(saved).toHaveFocus()
+    await expect(saved.getBoundingClientRect().width).toBe(width)
+    await userEvent.click(saved)
+    await expect(args.onOpenSaved).toHaveBeenCalledOnce()
   },
 })

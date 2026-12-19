@@ -1,4 +1,4 @@
-import { DotsThreeVerticalIcon } from '@phosphor-icons/react'
+import { DotsThreeVerticalIcon, PlusIcon } from '@phosphor-icons/react'
 import { useState } from 'react'
 import { expect, fn } from 'storybook/test'
 import preview from '../../../.storybook/preview'
@@ -70,5 +70,31 @@ export const TurnOnTheGridAndClose = meta.story({
     await expect(canvas.queryByRole('switch', { name: 'View grid' })).toBeNull()
     await expect(button).toHaveFocus()
     await expect(button).toHaveAttribute('aria-expanded', 'false')
+  },
+})
+
+/** Mock 34: the Library's main button. Choosing an option closes it. */
+export const MainButton = meta.story({
+  name: 'Main button',
+  render: (args) => <Menu {...args} />,
+  args: {
+    label: 'Create new',
+    look: 'main',
+    button: (
+      <>
+        <PlusIcon weight="bold" aria-hidden />
+        Create new
+      </>
+    ),
+    items: [
+      { kind: 'action', label: 'New layout', onSelect: fn() },
+      { kind: 'action', label: 'New combo', unavailable: true },
+    ],
+  },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Create new' }))
+    await expect(canvas.getByRole('button', { name: 'New combo' })).toBeDisabled()
+    await userEvent.click(canvas.getByRole('button', { name: 'New layout' }))
+    await expect(canvas.queryByRole('button', { name: 'New layout' })).toBeNull()
   },
 })

@@ -13,6 +13,13 @@ function plural(count: number, word: string) {
   return `${count} ${word}${count === 1 ? '' : 's'}`
 }
 
+/** "No character", "For A and B", or with more than two "For A, B and 3 more". */
+export function characterLine(names: readonly string[]): string {
+  if (names.length === 0) return 'No character'
+  if (names.length <= 2) return `For ${names.join(' and ')}`
+  return `For ${names[0]}, ${names[1]} and ${names.length - 2} more`
+}
+
 /** "Ninja, Succession. Combo with 1 layout", "Ninja, Succession. Layout for 1 combo". */
 export function classLine(item: ClassLineItem): string {
   const start = `${item.class}, ${item.spec}.`

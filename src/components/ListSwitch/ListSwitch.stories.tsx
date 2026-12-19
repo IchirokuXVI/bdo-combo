@@ -50,3 +50,9 @@ export const LayoutsChosen = meta.story({
   name: 'Layouts chosen',
   args: { value: 'layouts' },
 })
+
+/** The Library's: the one in the middle has no round corner. */
+export const ThreeLists = meta.story({
+  name: 'Three lists',
+  args: { options: [{ id: 'all', label: 'All' }, ...options], value: 'all' },
+})

@@ -78,7 +78,7 @@ In the code:
 | `src/styles/` | the shared values (`tokens.scss`), the mixins (`_mixins.scss`), the base styles and fonts, and the "Design standard" story |
 | `src/components/<Name>/` | `<Name>.tsx`, `<Name>.module.scss`, `<Name>.stories.tsx` |
 | `src/pages/` | one folder per page, laid out like a component |
-| `src/data/` | reads the research data files for the app and works out what the pages show; no component |
+| `src/data/` | reads the research data files and the saved items, and works out what the pages show; no component |
 
 Storybook's viewports `desktop` (1440 px) and `phone` (390 px) are the two
 widths of the checks. A page or the header sets `layout: 'fullscreen'` in

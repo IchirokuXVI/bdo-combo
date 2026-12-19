@@ -13,7 +13,15 @@ import {
 import { PageHeader } from '../../components/PageHeader/PageHeader.tsx'
 import { PlayBar, type LayoutControls, type PlayControls } from '../../components/PlayBar/PlayBar.tsx'
 import { usePlayClock } from '../../components/PlayBar/usePlayClock.ts'
+import type { NotSavedReason } from '../../components/NotSavedMessage/NotSavedMessage.tsx'
+import {
+  SaveDialog,
+  type SaveCharacter,
+  type SaveTask,
+  type SaveValues,
+} from '../../components/SaveDialog/SaveDialog.tsx'
 import { SlotList, type ListSlot } from '../../components/SlotList/SlotList.tsx'
+import { StableLabel } from '../../components/StableLabel/StableLabel.tsx'
 import { StepTable, type ComboStep } from '../../components/StepTable/StepTable.tsx'
 import { Tabs } from '../../components/Tabs/Tabs.tsx'
 import { playAt } from '../../data/comboPage.ts'
@@ -41,6 +49,8 @@ export type PageLayout = {
 /** What the page shows of one combo or layout, from the data. */
 export type ComboPageData = {
   title: string
+  /** The class it is for, such as "Ninja". */
+  class: string
   /** The class line, such as "Ninja, Succession. Combo". */
   details: string
   emblem: EmblemProps
@@ -50,9 +60,23 @@ export type ComboPageData = {
 
 export type ComboPageTab = 'combo' | 'layout'
 
+/** The page's main button. */
+export type PageSaving =
+  /** Save, or Edit on the page of a saved item: opens the dialog. */
+  | {
+      task: Extract<SaveTask, { kind: 'save' | 'edit' }>
+      /** Every character, for the dialog. */
+      characters: readonly SaveCharacter[]
+      /** Saves it, and returns why it could not. */
+      onSave: (values: SaveValues) => NotSavedReason | undefined
+    }
+  /** Saved: a ready-made item already in the Library. Opens the saved one. */
+  | { task?: undefined; onOpenSaved: () => void }
+
 export type ComboPageProps = ComboPageData & {
-  /** Browse, with the filters it had. */
-  backHref: string
+  /** Browse or the Library, with the filters it had. */
+  back: { href: string; label: string }
+  saving: PageSaving
   tab: ComboPageTab
   onTabChange: (tab: ComboPageTab) => void
   /** Seconds into the combo when the page opens. Default 0. */
@@ -72,7 +96,7 @@ function chartSteps(steps: readonly ComboStep[]): ChartStep[] | undefined {
 
 /**
  * The combo and layout page (decision 0013; mocks 2, 3, 13, 16, 25 and 36),
- * read-only: the layout with every slot and its bar of controls, then the
+ * read-only but for saving: the layout with every slot and its bar of controls, then the
  * Combo and Layout tabs. On a phone, only the tabs; the layout opens on the
  * full screen. It takes its data from outside and keeps only what is shown:
  * the play clock, spacing, grid, view and full screen.
@@ -83,7 +107,8 @@ export function ComboPage({
   emblem,
   combo,
   layout,
-  backHref,
+  back,
+  saving,
   tab,
   onTabChange,
   startTime = 0,
@@ -93,6 +118,7 @@ export function ComboPage({
   const [grid, setGrid] = useState(false)
   const [view, setView] = useState<MiniatureView | null>(null)
   const [fullScreen, setFullScreen] = useState(false)
+  const [asking, setAsking] = useState(false)
 
   const steps = combo?.steps ?? []
   // The current step is marked once playing has started.
@@ -223,12 +249,21 @@ export function ComboPage({
           <>
             <Button kind="unavailable">Share (later)</Button>
             <Button kind="unavailable">Open in combo builder</Button>
-            <Button kind="unavailable">Save</Button>
+            <Button
+              kind="main"
+              onClick={saving.task ? () => setAsking(true) : saving.onOpenSaved}
+            >
+              {saving.task?.kind === 'edit' ? (
+                'Edit'
+              ) : (
+                <StableLabel options={['Save', 'Saved']} value={saving.task ? 'Save' : 'Saved'} />
+              )}
+            </Button>
           </>
         }
         back={
-          <a className={styles.back} href={backHref}>
-            Back to Browse
+          <a className={styles.back} href={back.href}>
+            {back.label}
           </a>
         }
         details={details}
@@ -260,6 +295,14 @@ export function ComboPage({
               onClose={() => setFullScreen(false)}
             />
           }
+        />
+      )}
+      {asking && saving.task && (
+        <SaveDialog
+          task={saving.task}
+          characters={saving.characters}
+          onSave={saving.onSave}
+          onClose={() => setAsking(false)}
         />
       )}
     </>
