@@ -1,13 +1,14 @@
 # Design standard
 
 Status: accepted
-Last updated: 2026-12-18
+Last updated: 2026-12-19
 
 The parts and rules every screen is built from
 ([decision 0019](decisions/0019-one-design-standard.md)). Drawn as screen 27 in
 [`docs/design/`](../docs/design/README.md). The owner approved the page header on 2026-12-17; the other
 values came from the agent and were approved with the mocks, as the target
-for development, on 2026-12-17.
+for development, on 2026-12-17. The folder bar, character card and the lists of
+changes and earlier versions were approved with mocks 38 to 52 on 2026-12-19.
 
 ## Colours
 
@@ -103,6 +104,10 @@ page and the current tab gets an amber diamond.
 | Tick box | | only to pick from a list |
 | Choice row | outlined row with a radio button, amber when chosen | dialogs |
 | Message | box with a light outline | what happened in bold, then how to fix it; never colour alone |
+| Folder bar | panel, 72 px high or more: a folder symbol (32), the state in weight 600, a note line (14, quiet text), and at most one button at its end, at least 180 px wide. A light outline when the user has to do something | the copy in the game's folder, at the top of the Library |
+| Character card | raised box in a wide dialog; the face picture on the left (112 x 144, on a phone 88 x 113, corner 4; a dashed outline with no picture), then the Name and Class fields and a status line (14, quiet text) | one character in Characters |
+| List of changes | rows split by lines; a number (28, title font), what happens in weight 500, then the names (14, quiet text) | what Restore and Import will do |
+| List of earlier versions | rows split by lines, 60 px high; date and time, a note line (14, quiet text), Restore at the end | Backups |
 | Slot box | raised box beside the selected slot, 264 px wide | while editing a layout |
 | Popover | light box (text fill, page-coloured text, panel corners), a skill icon then lines of text, the first one weight 600 | details of what the pointer or the keys are on |
 | Stepper | label on top, as a field; then one outlined box: minus, the value (18, title font), plus, each button 44 x 44 | a number changed in fixed steps, such as Rows and Columns spacing |
@@ -139,4 +144,6 @@ page and the current tab gets an amber diamond.
 - Selecting the longest and the shortest name moves no button.
 - No sideways scroll at 1440 and at 390 px wide.
 
-All 37 mocks passed the colour, size and main button checks on 2026-12-17 (`computed`).
+Mocks 1 to 37 passed the colour, size and main button checks on 2026-12-17.
+Mocks 38 to 52 passed the colour, text size, button height, main button and sideways
+scroll checks on 2026-12-19 (`computed`).
