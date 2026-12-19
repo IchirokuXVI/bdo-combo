@@ -7,7 +7,8 @@ The shape of everything the user saves, and the rules for reading, changing
 and comparing it. From decisions
 [0032](decisions/0032-saved-items-in-the-browser-and-a-folder.md) and
 [0034](decisions/0034-saved-once-for-several-characters.md). The app follows it
-in `src/data/savedRecords.ts` (records), `src/data/savedStore.ts` (the
+in `src/data/savedRecords.ts` (records), `src/data/layoutEditing.ts` (changing
+a layout's slots), `src/data/savedStore.ts` (the
 browser's storage), `src/data/snapshots.ts` (files with many records),
 `src/data/dataFolder.ts` (the only code that writes to the disk) and
 `src/data/folderCopy.ts` (keeping the two sides the same).
@@ -42,7 +43,7 @@ browser's storage), `src/data/snapshots.ts` (files with many records),
 | `class`, `spec` | yes | not empty; they need no data in the app ([decision 0027](decisions/0027-combos-and-layouts-without-skill-data.md)) |
 | `from` | no | the ready-made item it was copied from: `ninja-succession/C1`, `ninja-succession:c1` |
 | `characters` | yes | ids of character records, none or more |
-| `entry` | yes | of a combo: its entry in `combos.json` without `id` and `name`; `kind` is `combo` or `loop`. Of a layout: `cd`, `qs` and the optional `inputs` of `layouts.json`. Fields: [research-data-files.md](research-data-files.md) |
+| `entry` | yes | of a combo: its entry in `combos.json` without `id` and `name`; `kind` is `combo` or `loop`. Of a layout: `cd`, `qs` and the optional `inputs` of `layouts.json`, where the `skill` of a slot may also be `null`: no skill chosen yet. Fields: [research-data-files.md](research-data-files.md) |
 
 ### `data` of a link
 
@@ -124,6 +125,8 @@ The Library says how many could not be read, in the browser and in the folder.
 | Save a ready-made combo | a copy of it, and of each of its links. A link points at the saved copy of its layout when there is one, else at the ready-made layout |
 | Save a ready-made layout | a copy of it. Links of saved combos to the ready-made layout point at the copy from then on. The layout's own links to ready-made combos are not copied |
 | New layout | a layout with empty `cd` and `qs`, and no `from` |
+| Unlock a ready-made layout | the same as Save a ready-made layout. On the page of a ready-made combo, also a link from that combo to the copy, with the `inputs` and `steps` of the ready-made link |
+| Save changes of a layout | its `cd` and `qs`, in the record as it is now, so a new name is kept. In its saved links, the `steps` of a slot that is gone or holds another skill are dropped |
 | Edit | `name`, `characters` |
 | Name a character | a character record, or a later version of the one with its number, also when that was removed |
 | Remove a character | `deletedAt` in place of its `data`, and its items without it |

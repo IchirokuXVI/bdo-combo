@@ -42,6 +42,21 @@ export const TwoIconsFarOut = meta.story({
   args: { layout: miniature(farOut), label: 'C1 layout with two icons in the corners' },
 })
 
+/** The map of the skill dialog: C16 marked, C1 with no skill yet. */
+export const MapWithASlotMarked = meta.story({
+  name: 'Map with a slot marked',
+  args: {
+    label: 'Map of the layout, C16 marked',
+    marked: 'C16',
+    layout: {
+      ...miniature(c1),
+      slots: miniature(c1).slots.map((slot) =>
+        slot.name === 'C1' ? { ...slot, skill: undefined } : slot,
+      ),
+    },
+  },
+})
+
 export const NoLayout = meta.story({
   name: 'No layout',
   args: { layout: null, label: '' },

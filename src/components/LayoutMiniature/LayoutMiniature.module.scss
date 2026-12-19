@@ -9,6 +9,19 @@
   position: absolute;
 }
 
+.empty {
+  box-sizing: border-box;
+  aspect-ratio: 1;
+  border: var(--line-1) dashed var(--color-border);
+  border-radius: var(--corner-icon);
+}
+
+.marked {
+  z-index: 1;
+  border-radius: var(--corner-icon);
+  box-shadow: 0 0 0 var(--line-3) var(--color-accent);
+}
+
 .none {
   position: absolute;
   inset: 0;

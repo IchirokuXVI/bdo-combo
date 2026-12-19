@@ -15,6 +15,21 @@
   &:active {
     cursor: grabbing;
   }
+
+  // The view holds the pointer during a drag, so it shows the cursor.
+  &:has(.grip:active) {
+    cursor: move;
+  }
+}
+
+// Around the icon of a slot while editing, 8 px wider on each side on the
+// screen at any zoom: a press on it takes the slot, not the view.
+.grip {
+  position: absolute;
+  box-sizing: content-box;
+  margin: calc(-1 * var(--space-8));
+  padding: var(--space-8);
+  cursor: move;
 }
 
 .grid {
@@ -40,6 +55,45 @@
   border: var(--line-1) solid var(--color-page);
   border-radius: var(--corner-icon);
   background: var(--color-raised);
+}
+
+.editing .slot {
+  position: relative;
+  // Over the grips of the slots beside it.
+  z-index: 1;
+  display: block;
+  width: 100%;
+  padding: 0;
+  cursor: inherit;
+
+  &:focus-visible {
+    outline: var(--line-2) solid var(--color-text);
+    outline-offset: var(--line-3);
+  }
+}
+
+.empty {
+  aspect-ratio: 1;
+  color: var(--color-text);
+}
+
+.plus {
+  position: absolute;
+  top: 15%;
+  left: 35%;
+  width: 30%;
+  height: 30%;
+}
+
+.editing .selected {
+  z-index: 2;
+  box-shadow: 0 0 0 var(--line-3) var(--color-accent);
+}
+
+.box {
+  position: absolute;
+  z-index: 3;
+  cursor: auto;
 }
 
 .current {
@@ -73,6 +127,22 @@
   color: var(--color-text);
   line-height: 1.1;
   transform: translateX(-50%);
+}
+
+// A skill in several cooldown slots (mock 31).
+.times {
+  position: absolute;
+  top: calc(-1 * var(--line-1));
+  right: calc(-1 * var(--line-1));
+  @include title-font(var(--text-14));
+  padding: 0 var(--space-4);
+  background: var(--color-text);
+  color: var(--color-page);
+  line-height: 1.1;
+
+  &::after {
+    content: attr(data-times) 'x';
+  }
 }
 
 .outside {

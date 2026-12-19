@@ -1,10 +1,21 @@
+import { useState } from 'react'
 import { expect, fireEvent, fn } from 'storybook/test'
 import preview from '../../../.storybook/preview'
 import type { NotSavedReason } from '../../components/NotSavedMessage/NotSavedMessage.tsx'
 import { savedPageData } from '../../data/savedItems.ts'
-import { making, newLayout } from '../../data/savedRecords.ts'
+import { setSkill } from '../../data/layoutEditing.ts'
+import { LAYOUTS } from '../../data/researchData.ts'
+import {
+  changeSlots,
+  making,
+  newLayout,
+  saveLayout,
+  type Making,
+  type SavedRecord,
+} from '../../data/savedRecords.ts'
 import { comboPageData, layoutPageData } from '../../data/comboPage.ts'
-import { ComboPage } from './ComboPage.tsx'
+import { ComboPage, type ComboPageProps } from './ComboPage.tsx'
+import { useSavedPage } from './useSavedPage.ts'
 
 // The real combos and layouts (combos.json, layouts.json), worked out by the app.
 const combo = (id: string) => comboPageData('ninja-succession', id)!
@@ -20,6 +31,11 @@ const meta = preview.meta({
       task: { kind: 'save', item: 'combo', name: c1.title, class: 'Ninja' },
       characters: [],
       onSave: fn((): NotSavedReason | undefined => undefined),
+    },
+    editing: {
+      kind: 'ready-made',
+      characters: [],
+      onSaveCopy: fn((): NotSavedReason | undefined => undefined),
     },
     tab: 'combo',
     onTabChange: fn(),
@@ -139,5 +155,141 @@ export const FullScreenAndBack = meta.story({
     await userEvent.keyboard('{Escape}')
     await expect(canvas.queryByRole('dialog')).toBeNull()
     await expect(canvas.getByRole('button', { name: 'Full screen' })).toHaveFocus()
+  },
+})
+
+// A saved copy of C1's layout, played with C1, kept in the story.
+let ids = 0
+const make: Making = { now: new Date('2026-12-19T10:00:00.000Z'), newId: () => `id-${++ids}` }
+const shipped = LAYOUTS.layouts.find((one) => one.id === 'ninja-succession:c1')!
+const link = LAYOUTS.links.find((one) => one.layout === shipped.id)!
+const copy = saveLayout([], shipped, { name: 'My map', characters: [] }, make, link)
+
+function SavedLayout(props: ComboPageProps & { records: readonly SavedRecord[]; full?: boolean }) {
+  const { records: start, full, ...rest } = props
+  const [records, setRecords] = useState(start)
+  const { id } = start[0]
+  const page = useSavedPage(records, id, (layoutId, slots) => {
+    if (full) return 'full'
+    const written = new Map(
+      changeSlots(records, layoutId, slots, make.now).map((record) => [record.id, record]),
+    )
+    setRecords(records.map((record) => written.get(record.id) ?? record))
+    return undefined
+  })!
+  return (
+    <ComboPage
+      {...rest}
+      {...page.data}
+      back={{ href: '#/library', label: 'Back to Library' }}
+      saving={{
+        task: { kind: 'edit', item: 'layout', name: 'My map', class: 'Ninja', characters: [] },
+        characters: [],
+        onSave: fn((): NotSavedReason | undefined => undefined),
+      }}
+      editing={{ kind: 'own', ...page.slots!, startUnlocked: true }}
+    />
+  )
+}
+
+const onLayoutTab = { tab: 'layout' } as const
+
+/** Mocks 19 and 37: a saved layout, unlocked. */
+export const Unlocked = meta.story({
+  args: onLayoutTab,
+  render: (args) => <SavedLayout {...args} records={copy} />,
+})
+
+// Story data: Red Rain in C1 too.
+const twice = [
+  ...changeSlots(copy, copy[0].id, setSkill(shipped, 'C1', 'RR'), make.now),
+  ...copy.slice(1),
+]
+
+/** Mock 31: Red Rain is in two cooldown slots. */
+export const DuplicateSkill = meta.story({
+  name: 'The same skill twice',
+  args: onLayoutTab,
+  render: (args) => <SavedLayout {...args} records={twice} />,
+})
+
+const pointer = (x: number, y: number) => ({ pointerId: 1, button: 0, clientX: x, clientY: y })
+
+/** Adds a quickslot, gives it a skill and saves: the page stays unlocked. */
+export const AddASlotAndSave = meta.story({
+  name: 'Add a slot and save',
+  args: onLayoutTab,
+  render: (args) => <SavedLayout {...args} records={copy} />,
+  play: async ({ canvas, userEvent }) => {
+    const view = canvas.getByRole('group', { name: 'My map' }).getBoundingClientRect()
+    const to = pointer(view.x + view.width / 2, view.y + view.height / 2)
+    const add = canvas.getByRole('button', { name: 'Add a quick slot, 13 of 20 used' })
+
+    // Dropped outside the picture, it is not added.
+    await fireEvent.pointerDown(add, pointer(0, 0))
+    await fireEvent.pointerMove(window, to)
+    await fireEvent.pointerUp(window, pointer(view.x - 5, view.y))
+    await expect(add).toHaveAccessibleName('Add a quick slot, 13 of 20 used')
+
+    await fireEvent.pointerDown(add, pointer(0, 0))
+    await fireEvent.pointerMove(window, to)
+    await fireEvent.pointerUp(window, to)
+    await expect(add).toHaveAccessibleName('Add a quick slot, 14 of 20 used')
+
+    await userEvent.click(canvas.getByRole('button', { name: 'Choose skill' }))
+    await userEvent.click(canvas.getByRole('button', { name: /^Red Rain/ }))
+    await expect(canvas.getByRole('group', { name: /^Slot Q/ })).toHaveTextContent('Red Rain')
+    await userEvent.click(canvas.getByRole('button', { name: 'Save changes' }))
+    await expect(canvas.getByRole('button', { name: 'Saved' })).toBeVisible()
+    await userEvent.click(canvas.getByRole('button', { name: 'Lock' }))
+    await expect(canvas.getByRole('img', { name: /^Q\d+, Red Rain$/ })).toBeVisible()
+    await expect(canvas.getByRole('button', { name: 'Edit' })).toBeVisible()
+  },
+})
+
+/** The browser refused: the changes stay, also after Lock, and the page says why. */
+export const ChangesNotSaved = meta.story({
+  name: 'Changes not saved',
+  args: onLayoutTab,
+  render: (args) => <SavedLayout {...args} records={copy} full />,
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: /^C16 Beheading the Dead/ }))
+    await userEvent.click(canvas.getByRole('button', { name: 'Remove slot' }))
+    await userEvent.click(canvas.getByRole('button', { name: 'Save changes' }))
+    await expect(canvas.getByRole('alert')).toHaveTextContent('Not saved')
+    await userEvent.click(canvas.getByRole('button', { name: 'Lock' }))
+    await expect(canvas.queryByRole('img', { name: /^C16/ })).toBeNull()
+    await expect(canvas.getByRole('button', { name: 'Save changes' })).toBeVisible()
+  },
+})
+
+/** Mock 18: Unlock on a ready-made layout asks to save a copy first. */
+export const UnlockReadyMade = meta.story({
+  name: 'Unlock a ready-made layout',
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Unlock' }))
+    const dialog = canvas.getByRole('dialog', { name: 'Save this layout to edit it' })
+    await userEvent.type(canvas.getByRole('textbox', { name: 'Name (optional)' }), 'My map')
+    await userEvent.click(canvas.getByRole('button', { name: 'Save and unlock' }))
+    await expect(args.editing).toMatchObject({ kind: 'ready-made' })
+    if (args.editing?.kind === 'ready-made') {
+      await expect(args.editing.onSaveCopy).toHaveBeenCalledWith({
+        name: 'My map',
+        characters: [],
+        of: undefined,
+      })
+    }
+    await expect(dialog).not.toBeInTheDocument()
+  },
+})
+
+/** Leaving the page with changes that are not saved. */
+export const Leaving = meta.story({
+  name: 'Discard your changes',
+  args: { leaving: { onStay: fn(), onDiscard: fn() } },
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Discard' }))
+    await expect(args.leaving!.onDiscard).toHaveBeenCalledOnce()
+    await expect(args.leaving!.onStay).not.toHaveBeenCalled()
   },
 })

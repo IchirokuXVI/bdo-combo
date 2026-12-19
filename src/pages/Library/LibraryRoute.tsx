@@ -30,6 +30,7 @@ import {
 } from '../../data/savedActions.ts'
 import { libraryItems, savedCharacters, type Character } from '../../data/savedItems.ts'
 import { useSaved } from '../../data/savedStore.ts'
+import { UNLOCKED } from '../Combo/openState.ts'
 import { LibraryPage, type LibraryFilters } from './LibraryPage.tsx'
 
 const classes: readonly string[] = CLASSES
@@ -116,7 +117,7 @@ export function LibraryRoute() {
       onCreateLayout={({ name, characters: chosen, of }) => {
         const result = createLayout({ name, characters: chosen, ...of! })
         if ('notSaved' in result) return result.notSaved
-        navigate(`/saved/${result.id}?tab=layout`)
+        navigate(`/saved/${result.id}?tab=layout`, { state: UNLOCKED })
         return undefined
       }}
     />

@@ -4,12 +4,14 @@
 // mocks"; the figures: dps-method.md, through `scoreCombo` only.
 import type { Figures } from '../components/ComboFigures/ComboFigures.tsx'
 import type { SlotPlay, ViewSlot } from '../components/LayoutView/LayoutView.tsx'
+import type { SkillChoice } from '../components/SkillDialog/SkillDialog.tsx'
 import type { ListSlot } from '../components/SlotList/SlotList.tsx'
 import type { ComboStep } from '../components/StepTable/StepTable.tsx'
 import type { ComboPageData, PageLayout } from '../pages/Combo/ComboPage.tsx'
 import { classLine } from './classLine.ts'
 import { methodData, scoreCombo } from './dpsMethod.ts'
 import { skillIcon } from './icons.ts'
+import { duplicates, SLOTS_OF_EACH_KIND, slotName, type SlotKind } from './layoutEditing.ts'
 import {
   COMBO_SOURCES,
   LAYOUTS,
@@ -23,9 +25,6 @@ import {
 
 /** Seconds compared as `scoreCombo` compares them. */
 const EPSILON = 1e-9
-
-/** The cooldown slots are C1 to C20 (`SlotNo` 0 to 19), the quickslots Q1 to Q20. */
-const SLOTS_OF_EACH_KIND = 20
 
 /** A combo, loop or string and the file it is in. */
 export type FoundCombo = { source: ComboSource; entry: ComboEntry }
@@ -88,18 +87,16 @@ function inputOf({ source, layout, link }: Context, code: string): string | unde
 }
 
 /** `cd15` is C16 (`SlotNo` 15), `qs1` is Q1 (quickslot 1). */
-function slotName(key: string): string | undefined {
+function stepSlotName(key: string): string | undefined {
   const match = /^(cd|qs)(\d+)$/.exec(key)
-  if (!match) return undefined
-  const number = Number(match[2])
-  return match[1] === 'cd' ? `C${number + 1}` : `Q${number}`
+  return match ? slotName(match[1] as SlotKind, Number(match[2])) : undefined
 }
 
 /** Every slot of a layout, cooldown slots first, in the order of the file. */
 function namedSlots(layout: Layout) {
   return [
-    ...layout.cd.map((slot) => ({ ...slot, name: `C${slot.slot + 1}` })),
-    ...layout.qs.map((slot) => ({ ...slot, name: `Q${slot.slot}` })),
+    ...layout.cd.map((slot) => ({ ...slot, name: slotName('cd', slot.slot) })),
+    ...layout.qs.map((slot) => ({ ...slot, name: slotName('qs', slot.slot) })),
   ]
 }
 
@@ -113,7 +110,7 @@ function stepSlot({ source, layout, link }: Context, step: number, code: string)
   const slots = namedSlots(layout)
   const listed = Object.entries(link?.steps ?? {}).find(([, steps]) => steps.includes(step))
   if (listed) {
-    const name = slotName(listed[0])
+    const name = stepSlotName(listed[0])
     return slots.some((slot) => slot.name === name) ? name : undefined
   }
   const own = whole(source, code)
@@ -178,17 +175,24 @@ export function comboSteps(
 }
 
 /** One list of slots of the Layout tab: C1 to C20 or Q1 to Q20, used or not. */
-function slotList(context: Context, kind: 'cd' | 'qs'): ListSlot[] {
+function slotList(context: Context, kind: SlotKind): ListSlot[] {
   const { source, layout } = context
   const held = layout?.[kind] ?? []
+  const twice = layout && kind === 'cd' ? duplicates(layout) : []
   return Array.from({ length: SLOTS_OF_EACH_KIND }, (_, i) => {
     const number = kind === 'cd' ? i : i + 1
-    const name = kind === 'cd' ? `C${i + 1}` : `Q${i + 1}`
+    const name = slotName(kind, number)
     const slot = held.find((one) => one.slot === number)
     if (!slot) return { name }
+    if (slot.skill === null) return { name, placed: true }
     const input = inputOf(context, slot.skill)
+    const alsoIn = twice
+      .find(({ skill }) => skill === slot.skill)
+      ?.slots.filter((other) => other !== name)
     return {
       name,
+      placed: true,
+      alsoIn,
       skill: {
         code: slot.skill,
         name: skillName(source, slot.skill),
@@ -201,22 +205,43 @@ function slotList(context: Context, kind: 'cd' | 'qs'): ListSlot[] {
   })
 }
 
+/** The skills a slot can show, by name: a part of a skill is not one. */
+function skillChoices(source: ComboSource): SkillChoice[] {
+  return Object.entries(source.file.skills)
+    .filter(([, skill]) => skill.of === undefined)
+    .map(([code, skill]) => ({
+      code,
+      name: skill.name,
+      icon: skillIcon(code),
+      quickslot: skill.quickslot === true,
+    }))
+    .sort((a, b) => a.name.localeCompare(b.name))
+}
+
 /** A layout as the page shows it, with the inputs of the link it is shown with. */
 function pageLayout(source: ComboSource, layout: Layout, link?: Link): PageLayout {
   const context: Context = { source, layout, link }
-  const slots: ViewSlot[] = namedSlots(layout).map((slot) => ({
-    name: slot.name,
-    skill: slot.skill,
-    skillName: skillName(source, slot.skill),
-    icon: iconOf(source, slot.skill),
-    dx: slot.dx,
-    dy: slot.dy,
+  const twice = duplicates(layout)
+  const slots: ViewSlot[] = namedSlots(layout).map(({ name, skill, dx, dy }) => ({
+    name,
+    ...(skill !== null && {
+      skill,
+      skillName: skillName(source, skill),
+      icon: iconOf(source, skill),
+      times: twice.find((one) => one.slots.includes(name))?.slots.length,
+    }),
+    dx,
+    dy,
   }))
   return {
+    id: layout.id,
     name: layout.name,
+    class: layout.class,
     slots,
     cooldownSlots: slotList(context, 'cd'),
     quickSlots: slotList(context, 'qs'),
+    duplicates: twice.map((one) => ({ ...one, name: skillName(source, one.skill) })),
+    skills: skillChoices(source),
   }
 }
 

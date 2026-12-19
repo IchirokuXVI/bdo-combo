@@ -5,7 +5,8 @@ import styles from './LayoutMiniature.module.scss'
 export type MiniatureSlot = {
   /** The slot's name, C1 to C20 or Q1 to Q20. */
   name: string
-  skill: string
+  /** None: a slot with no skill yet. */
+  skill?: string
   /** The skill's icon. Without it the skill's code is drawn. */
   icon?: string
   /** The icon's top-left corner from the screen centre, px at UI scale 1.00. */
@@ -40,6 +41,8 @@ export type LayoutMiniatureProps = {
   layout: MiniatureLayout | null
   /** What the picture shows, for screen readers, such as the layout's name. */
   label: string
+  /** The name of one slot to mark, as on the map of the skill dialog. */
+  marked?: string
 }
 
 /**
@@ -49,7 +52,7 @@ export type LayoutMiniatureProps = {
  * layout assigned" when there is no layout. Used on cards; the combo page
  * shows the full layout.
  */
-export function LayoutMiniature({ layout, label }: LayoutMiniatureProps) {
+export function LayoutMiniature({ layout, label, marked }: LayoutMiniatureProps) {
   if (!layout) {
     return (
       <div className={styles.miniature}>
@@ -60,8 +63,18 @@ export function LayoutMiniature({ layout, label }: LayoutMiniatureProps) {
   return (
     <div className={styles.miniature} role="img" aria-label={label}>
       {layout.slots.map((slot) => (
-        <span key={slot.name} className={styles.slot} style={place(slot, layout.view)}>
-          <SkillIcon code={slot.skill} src={slot.icon} size="fill" />
+        <span
+          key={slot.name}
+          className={[
+            styles.slot,
+            !slot.skill && styles.empty,
+            slot.name === marked && styles.marked,
+          ]
+            .filter(Boolean)
+            .join(' ')}
+          style={place(slot, layout.view)}
+        >
+          {slot.skill && <SkillIcon code={slot.skill} src={slot.icon} size="fill" />}
         </span>
       ))}
     </div>

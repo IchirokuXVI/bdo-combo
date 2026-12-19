@@ -12,6 +12,7 @@ Shapes: specs/research-data-files.md.
 Run it on its own to check the files: every sequence uses known skill
 codes, every link names a combo and a layout that exist, every step
 number of a link is a step of its combo whose skill is the slot's skill,
+every skill says whether it fits a quickslot, quickslots hold only those that do,
 and every skill of skills.json is a code of combos.json with numbers where
 numbers belong.
 It prints each problem and exits with 1 if there is any, 0 if none.
@@ -129,6 +130,12 @@ def problems():
     for cls in classes:
         f = combos_file(cls)
         known = f['skills']
+        for code, s in known.items():
+            if 'of' in s:
+                if 'quickslot' in s:
+                    out.append(f'{cls}: {code} is a part of a skill and must not have quickslot')
+            elif not isinstance(s.get('quickslot'), bool):
+                out.append(f'{cls}: {code}: quickslot must be true or false')
         ids = [c['id'] for c in f['combos']]
         for x in sorted({i for i in ids if ids.count(i) > 1}):
             out.append(f'{cls}: combo id {x} used twice')
@@ -181,6 +188,8 @@ def problems():
                     out.append(f"layout {lay['id']}: {kind} slot {s['slot']} outside {lo} to {hi}")
                 if s['skill'] not in known:
                     out.append(f"layout {lay['id']}: unknown skill code {s['skill']}")
+                elif kind == 'qs' and known[s['skill']].get('quickslot') is not True:
+                    out.append(f"layout {lay['id']}: {s['skill']} in quickslot {s['slot']} does not fit one")
         held = {s['skill'] for kind in ('cd', 'qs') for s in lay.get(kind, [])}
         for x in lay.get('inputs', {}):
             if x not in held:
