@@ -201,7 +201,7 @@ decisions [0032](decisions/0032-saved-items-in-the-browser-and-a-folder.md),
 | Connect folder first opens a dialog that explains it. Its Choose folder button opens the browser's folder window | Library, Characters, Backups |
 | A wrong folder opens a dialog that says which folder was chosen and why it is wrong, with a path to copy and Choose again | Connect folder |
 | When the folder and the browser differed, a message under the bar says how many items came from the folder, how many went to it and how many versions were replaced. It stays until closed, and opens Backups | Library |
-| Characters lists every character in the game's order, with its picture, name, class and whether it can be picked. Changes are saved as they are made; there is no Save button | Characters |
+| Characters lists every character in the game's order, with its picture, name, class and whether it can be picked. A character is saved once it has both a name and a class, and each change after that as it is made; there is no Save button | Characters |
 | A character gone from the game's files is listed last, with no picture, the number of its saved items and Remove. With the folder connected, only these have Remove | Characters |
 | With no folder, the characters already named are listed with no picture, each with Remove; with none, the dialog offers Connect folder | Characters |
 | Removing a character asks first, and names the items it is taken off | Characters |

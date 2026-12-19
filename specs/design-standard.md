@@ -104,10 +104,6 @@ page and the current tab gets an amber diamond.
 | Tick box | | only to pick from a list |
 | Choice row | outlined row with a radio button, amber when chosen | dialogs |
 | Message | box with a light outline | what happened in bold, then how to fix it; never colour alone |
-| Folder bar | panel, 72 px high or more: a folder symbol (32), the state in weight 600, a note line (14, quiet text), and at most one button at its end, at least 180 px wide. A light outline when the user has to do something | the copy in the game's folder, at the top of the Library |
-| Character card | raised box in a wide dialog; the face picture on the left (112 x 144, on a phone 88 x 113, corner 4; a dashed outline with no picture), then the Name and Class fields and a status line (14, quiet text) | one character in Characters |
-| List of changes | rows split by lines; a number (28, title font), what happens in weight 500, then the names (14, quiet text) | what Restore and Import will do |
-| List of earlier versions | rows split by lines, 60 px high; date and time, a note line (14, quiet text), Restore at the end | Backups |
 | Slot box | raised box beside the selected slot, 264 px wide | while editing a layout |
 | Popover | light box (text fill, page-coloured text, panel corners), a skill icon then lines of text, the first one weight 600 | details of what the pointer or the keys are on |
 | Stepper | label on top, as a field; then one outlined box: minus, the value (18, title font), plus, each button 44 x 44 | a number changed in fixed steps, such as Rows and Columns spacing |
@@ -121,6 +117,10 @@ page and the current tab gets an amber diamond.
 | Grid | lines in the line colour, every fourth one in the border colour | over the layout view while View grid is on |
 | Slots outside | a raised tag in a corner of the layout view, "+N outside" (14) | when zoom or move leaves slots out of view |
 | Full screen | the layout view centred on black bars over the whole window, its bar of controls under it on the panel colour | the layout on the whole window |
+| Folder bar | panel, 72 px high or more: a folder symbol (32), the state in weight 600, a note line (14, quiet text), and at most one button at its end, at least 180 px wide. A light outline when the user has to do something | the copy in the game's folder, at the top of the Library |
+| Character card | raised box in a wide dialog; the face picture on the left (112 x 144, on a phone 88 x 113, corner 4; a dashed outline with no picture), then the Name and Class fields and a status line (14, quiet text) | one character in Characters |
+| List of changes | rows split by lines; a number (28, title font), what happens in weight 500, then the names (14, quiet text) | what Restore and Import will do |
+| List of earlier versions | rows split by lines, 60 px high; date and time, a note line (14, quiet text), Restore at the end | Backups |
 
 ## Rules
 
