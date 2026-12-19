@@ -58,5 +58,7 @@ Research findings are not specs. They live in
 | [0032](decisions/0032-saved-items-in-the-browser-and-a-folder.md) | Saved items are kept in the browser and copied to a folder | accepted |
 | [0033](decisions/0033-game-folder-from-the-browser.md) | The app reaches the game's settings folder from the browser | accepted |
 | [0034](decisions/0034-saved-once-for-several-characters.md) | An item is saved once and can be for several characters | accepted |
+| [0035](decisions/0035-arrow-keys-move-a-slot.md) | The arrow keys also move a selected slot | accepted |
+| [0036](decisions/0036-converters-start-when-the-owner-says.md) | Old formats are kept from the day the owner says so | accepted |
 
 Template: [decisions/TEMPLATE.md](decisions/TEMPLATE.md)
