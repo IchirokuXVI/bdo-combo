@@ -1,7 +1,7 @@
 # App screens
 
 Status: accepted
-Last updated: 2026-12-18
+Last updated: 2026-12-19
 
 What each screen holds. The rules come from decisions
 [0010](decisions/0010-local-app-with-shipped-content.md) to
@@ -23,11 +23,11 @@ screen needs. Where a mock and a decision disagree, the decision wins.
 
 | Dialog | Asks |
 |---|---|
-| Save | Name (optional), character of the item's class (optional) |
+| Save, Edit | Name (optional), characters of the item's class (none or more, [decision 0034](decisions/0034-saved-once-for-several-characters.md)) |
 | Apply layout | Which preset to overwrite; whether to overwrite the character's cooldown slots; whether to overwrite its quickslots |
 | Change combo, Change layout | The browse page, filtered to what is assigned; assign, unassign, pick which layout shows on the card |
 | Skill of a slot | Which skill the slot shows; a quickslot lists only skills that can go in one |
-| New layout, from the Library | Class, name (optional), character of that class (optional) |
+| New layout, from the Library | Class, name (optional), characters of that class (none or more) |
 | Unlock an unsaved layout | The same as Save, then unlocks it |
 | Import my keybinds | Which character to take the quickslot keys from |
 | Change screenshot | Automatic, another resolution, or the user's own image |
@@ -123,7 +123,7 @@ can still change.
 | Change combo and Change layout open in a dialog, not a page | combo page |
 | Each step also shows how much the DPS changed from the step before | Combo tab |
 | Overwriting cooldown slots starts off | Apply layout |
-| A saved item can be renamed, moved to another character or removed | Library |
+| A saved item can be renamed, given to other characters or removed | Library |
 | The builder checks cooldowns and the 10 s buffs while you build | Combo builder |
 | Buff damage bonus on or off, and buffs already up at the start, taken from the research combo builder (`scripts/research/ninja-combo-builder.html`) | Combo builder |
 | Grey skills do not count for DPS, and a combo with grey skills cannot be saved | Combo builder |
@@ -132,6 +132,13 @@ can still change.
 | The import lists every character, whatever its class | Import my keybinds |
 | The button is called "Create new", its options "New layout" and "New combo" | Library |
 | A new layout from the Library also asks for the class, because no combo says it | Library |
+| Its class field offers every class with its specs, as "Ninja, Succession"; the specs of [decision 0005](decisions/0005-saved-ui-designs.md). Owner, 2026-12-19 | New layout |
+| Until layouts can be edited, New layout creates the empty layout and opens its page, with Unlock "not available". New combo is "not available" until the combo builder is built. Owner, 2026-12-19 | Library |
+| Edit opens the Save dialog filled in, titled "Edit combo" or "Edit layout", with the button "Save changes". Owner, 2026-12-19 | Library, page of a saved item |
+| Remove asks first: "Remove <name>?", with what stays ("Its layouts stay in the Library"), Cancel and Remove. Owner, 2026-12-19 | Library |
+| A saved item opens from its picture, at `#/saved/<record id>`: the combo and layout page with the saved content. An unknown id goes to the Library. Owner, 2026-12-19 | Library, combo page |
+| The page of a saved item has Edit in place of Save, and "Back to Library", with the Library's filters, in place of "Back to Browse". Owner, 2026-12-19 | page of a saved item |
+| The Library shows the item changed last first. Its cards show no DPS or duration, as mock 4. Owner, 2026-12-19 | Library |
 | A layout with no combo cannot be played; its Combo tab offers to choose a combo | combo page |
 | "New layout" also sits where a combo needs a layout. It asks the same as Save, then opens an empty layout unlocked | a combo without a layout, Change layout |
 | A new slot takes the lowest free number | Layout tab |
@@ -170,11 +177,6 @@ can still change.
 ## Open questions
 
 - Can the app write quickslot keys to the game? Not tried yet.
-- What reads and writes the game's files and notices when the game is
-  running. The app is a plain React and Vite app with no backend for now
-  ([decision 0024](decisions/0024-this-repository-is-the-frontend.md)), and
-  a page in a browser cannot see whether the game is running. Applying a
-  layout waits for this.
 - How sharing works while everything is local. The mocks show a disabled
   button.
 - Is the screenshot kept per layout or for the whole app?
