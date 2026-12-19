@@ -154,6 +154,14 @@ can still change.
 | A layout with duplicates can still be saved; the Library says why it cannot be applied | Layout tab, Library |
 | The quickslot choice also writes the keys; without it no key is written | Apply layout |
 | Until a screenshot with no game UI is in the repository, a card's miniature and every layout view draw the icons on a flat background (Raised); the screenshot is swapped in later. Owner, 2026-12-18 | Browse, combo page, full screen |
+| The screenshot is one choice for the whole app, not one per layout: changing or removing it does so behind every layout. Owner, 2026-12-19 | layout options, Change screenshot |
+| Layout changes are not saved as they are made. Lock keeps unsaved changes, and "Save changes" stays. Leaving the page with unsaved changes asks "Discard your changes?", with Cancel and Discard. Owner, 2026-12-19 | layout editing |
+| Unlocking a ready-made layout on a ready-made combo's page saves a copy linked to that combo and opens the copy's own page, unlocked. On a saved combo's page, the page stays and its link moves to the copy. Owner, 2026-12-19 | Unlock an unsaved layout |
+| The arrow keys move the selected slot, one grid line for each press ([decision 0035](decisions/0035-arrow-keys-move-a-slot.md)) | layout editing |
+| Setting quickslot keys is built together with Import my keybinds, not with layout editing. Owner, 2026-12-19 | Layout tab |
+| The layout options have a switch that shows a text on each skill of the picture: what to press for it, or the user's own note. Owner, 2026-12-19 | layout options, layout view |
+| While the layout is unlocked, the user can choose which input a skill shows, or write any note in its place; it does not have to be a keybind. The text is set for the skill, not the slot: a skill in two slots shows the same text in both. Owner, 2026-12-19 | layout editing |
+| The text of a skill, on the picture and in the list of slots, is the first of these that exists: what the layout sets (its `inputs`), how the skill is pressed in the combo shown (the link's `inputs`), its usual input (`input` in `skills.json`), as if no skill came before it. What the layout sets shows with every combo | layout view, Layout tab |
 | The navbar shows the number of saved combos and layouts, "Library (4)", and "Library" when there are none | navigation |
 | A combo or layout card with no DPS or duration shows the number of skills instead ([decision 0027](decisions/0027-combos-and-layouts-without-skill-data.md)) | Browse |
 | A card's class line: "Combo", "Combo with 1 layout", "Combo with N layouts", the same with "Loop"; "Layout for 1 combo", "Layout for N combos", and "Layout" for a layout with no combo | Browse |
@@ -176,7 +184,7 @@ can still change.
 | Until each one is built, Share, Open in combo builder, Unlock, Change combo, Change layout, Choose a combo, Choose a layout and New layout are "not available". Owner, 2026-12-18 | combo page |
 | The number on a used icon is its cooldown's seconds left, rounded up. Mock 2 at 2.40 s: Beheading the Dead started at 0.00 s with a 10 s cooldown, 7.60 s left, shows 8; Shuriken Malice started at 0.24 s with 4 s, 1.84 s left, shows 2 | layout view |
 | The change after each step's "Combo DPS so far" is `so_far(n) / so_far(n − 1) − 1`, one decimal, with its sign; step 1 has none. Mock 2: 117,143 / 156,735 − 1 = −25.3% | Combo tab |
-| The Press column takes the link's `inputs` first, then the layout's `inputs`, then `input` from `skills.json`; `quick slot` is shown as "Quick slot" | Combo tab |
+| The Press column, and "press" beside Now, take the link's `inputs` first, then `input` from `skills.json`; `quick slot` is shown as "Quick slot". A note set in the layout never shows there | Combo tab, under the layout |
 | The slot a step lights comes from the link's `steps`. With none, it is the first slot that holds the skill or the skill it is a part of (`BH1` is in the slot of `BH`). A step with no slot lights nothing | layout view |
 | A skill with no entry in `skills.json` shows its name only, with no input or cooldown ([decision 0027](decisions/0027-combos-and-layouts-without-skill-data.md)) | Layout tab |
 | A combo's page has the class line with no count of layouts ("Ninja, Succession. Combo"), as mock 2 | combo page |
@@ -247,7 +255,6 @@ Added while building it, 2026-12-19 (agent):
 - Can the app write quickslot keys to the game? Not tried yet.
 - How sharing works while everything is local. The mocks show a disabled
   button.
-- Is the screenshot kept per layout or for the whole app?
 - What is picked when no screenshot has exactly the user's resolution.
 - Is a loop that breaks at its restart shown grey from the first skill?
 - Combos with the same figure, such as several with none: which comes

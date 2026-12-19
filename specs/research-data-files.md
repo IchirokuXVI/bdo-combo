@@ -121,7 +121,7 @@ and that numbers are numbers.
 | `name` | yes | label shown in the layout manager |
 | `class`, `spec` | yes | `Ninja`, `Succession` |
 | `note` | no, **added** | free text, usually where the reasoning is written |
-| `inputs` | no, **added** | for a layout with no link: skill code → the input shown on its slot, when the layout's strings press it with another input than the usual one (Black Moonlight after Fox Claw is `LMB`). A link's own `inputs` are used instead when the layout is shown with a combo |
+| `inputs` | no, **added** | skill code → the text the layout shows for that skill: an input other than the usual one (Black Moonlight after Fox Claw is `LMB`), or any note. It is shown before a link's `inputs` and the usual input ([app-screens.md](app-screens.md)) |
 | `cd` | yes | cooldown slots: `{slot, skill, dx, dy}`, `slot` = `SlotNo` 0 to 19 |
 | `qs` | yes | quickslots: `{slot, skill, dx, dy}`, `slot` = in-game quickslot 1 to 20 (QS1 …), not a key ([decision 0014](decisions/0014-user-can-change-quickslot-keybinds.md)) |
 

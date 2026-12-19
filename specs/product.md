@@ -53,6 +53,9 @@ decided yet: the project name.
   it flows from, the flow input (Dark Frenzy after Red Rain: hold S + RMB,
   not S + C). Picking which input to show per skill may come later.
   Decided 2026-12-15.
+- A layout can show the inputs on its picture. With no combo, each skill
+  shows its usual input, as if no skill came before it. The user can choose
+  another input for a skill, or write a note instead. Decided 2026-12-19.
 - Every combo shows its DPS (total damage / total time), its total damage
   and the DPS of each skill inside it. Some combos also show the DPS of
   their first 10 s. Decided 2026-12-15.
