@@ -201,9 +201,13 @@ records in it are left out and counted.
 
 ## Old formats
 
-From the first release to `production` that can save anything, every format is
-read for ever (decision 0032, point 10). Until then the shape may change with no
-converter. After it, a change to the shape comes with, in the same change:
+**Not started yet** (2026-12-19). Nobody uses the app, so the shape may change
+with no new version, converter or test, also when it is on `production`. The
+rules below start when the owner says so
+([decision 0036](decisions/0036-converters-start-when-the-owner-says.md)).
+
+From then on, every format is read for ever (decision 0032, point 10), and a
+change to the shape comes with, in the same change:
 
 1. a higher `version`, and a converter from the version before it. Converters
    run one after another and are never removed;

@@ -125,9 +125,8 @@ What the mocks show, as text:
 - A slot's `skill` may be `null` in a saved layout: a slot with no skill yet.
   The app's types, its check and `saved-data.md` change together. A ready-made
   layout still needs a skill in every slot.
-- This is a change of shape, and saving has been live since 2026-12-19. It
-  needs the next `version`, a converter, a sample file of version 1 and its
-  test (`saved-data.md`, "Old formats").
+- This is a change of shape. It needs no new version or converter until the
+  owner says so ([decision 0036](../specs/decisions/0036-converters-start-when-the-owner-says.md)).
 - Add `quickslot` (`true` or `false`) to every skill of `combos.json` that is
   not a part of another, from `quickslot-skills.md`. A skill with no "yes"
   there is `false`. Add the field to `research-data-files.md`, and to
@@ -315,7 +314,6 @@ Showing another layout on the card moves the mark and writes both links at once.
 
 | Risk | What the plan does |
 |---|---|
-| The saved format changes twice (steps 1 and 7), and each change needs a converter | while part A is not on `production`, step 7 can use the same new version. Cheapest is to release after part B |
 | A layout shared by several combos changes for all of them | decided (decision 0009) |
 | Two tabs edit the same layout | the last save wins, for the slots only |
 | `LayoutView` already handles wheel, drag and two fingers | the locked behaviour keeps its stories and their tests unchanged |
