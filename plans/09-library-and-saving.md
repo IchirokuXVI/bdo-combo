@@ -28,7 +28,7 @@ Order of the plans (plan 08 has the version before this one):
 | 1 | Foundation (plan 05, merged) | 27, the header |
 | 2 | Browse (plan 06, merged) | 1, 11, 12, 15 |
 | 3 | DPS method in the app (plan 07, merged) | 1, 15 |
-| 4 | Combo and layout page, read-only (plan 08) | 2, 3, 13, 16, 25, 36, 23, 26 |
+| 4 | Combo and layout page, read-only (plan 08, merged) | 2, 3, 13, 16, 25, 36, 23, 26 |
 | 5 | Library and saving (this plan) | 4, 14, 6, 34, 35 |
 | 6 | Building and editing a layout | 10, 18, 19, 29, 30, 31, 33, 37, 9, 17, 24 |
 | 7 | Combo builder | 5, 20, 21, 22 |
@@ -40,7 +40,7 @@ When this plan and a spec disagree, the spec wins. Stop and report.
 
 | Needed | For |
 |---|---|
-| Plan 08 is merged into `main`. This plan changes Browse and the combo page | both parts |
+| Part A is merged into `main` | part B |
 | The owner approved the designs of step 7 | part B |
 
 If one is missing, stop and ask.
@@ -67,8 +67,7 @@ If one is missing, stop and ask.
 
 ## Inputs
 
-Checked on 2026-12-19, on `f43e146` and on plan 08's uncommitted work in its
-worktree. Check the plan 08 rows again once it is merged.
+Checked on 2026-12-19, on `8265ccd`, with plan 08 merged.
 
 | Fact | Value |
 |---|---|
