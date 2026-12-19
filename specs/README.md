@@ -54,5 +54,8 @@ Research findings are not specs. They live in
 | [0029](decisions/0029-react-router-with-hash-addresses.md) | React Router, with hash addresses | accepted |
 | [0030](decisions/0030-layout-page-shows-every-slot.md) | The layout view shows every slot, and can be zoomed and moved | accepted |
 | [0031](decisions/0031-dps-in-typescript-and-one-skill-data-file.md) | The app computes DPS in TypeScript, from one skill data file | accepted |
+| [0032](decisions/0032-saved-items-in-the-browser-and-a-folder.md) | Saved items are kept in the browser and copied to a folder | accepted |
+| [0033](decisions/0033-game-folder-from-the-browser.md) | The app reaches the game's settings folder from the browser | accepted |
+| [0034](decisions/0034-saved-once-for-several-characters.md) | An item is saved once and can be for several characters | accepted |
 
 Template: [decisions/TEMPLATE.md](decisions/TEMPLATE.md)
