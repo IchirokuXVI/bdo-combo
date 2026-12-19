@@ -24,7 +24,7 @@ None is a combo showcase, and none states a skill tracker or key overlay.
 |---|---|---|---|---|---|
 | https://www.youtube.com/watch?v=laIoayA6d-A | 그리폰 (Griffon), KR | 2026-09-12 | 2160p60 | Crescent Slash 2 hits, Ankle Cutter 2 hits, Ghost Claw cut to 2 to 3 hits, Dark Frenzy | 62 s combo with the full order and inputs in the description; no tracker stated |
 | https://www.youtube.com/watch?v=H7YmSTBF2S0 | 그리폰, KR | 2026-08-22 | 2160p60 | Ghost Claw, Crescent Slash, Ankle Cutter, Dark Frenzy | 52 s, same skills in another order |
-| https://www.youtube.com/watch?v=LjldTAspD4I | Leistar | 2026-08-28 | 1440p60 | Ankle Cutter, Crescent Slash, Dark Frenzy as cleanup | Chapter "Combo break-down" at 0:40 |
+| https://www.youtube.com/watch?v=LjldTAspD4I | Leistar | 2026-08-28 | 1440p60 | Ankle Cutter, Crescent Slash, Dark Frenzy as cleanup | Chapter "Combo break-down" at 0:40. Timed 2026-12-18: `footage-leistar-magaia-2026-08-28.md` |
 | https://www.youtube.com/watch?v=KnVFvHstN9I | CaliGGtv (NA) | 2026-08-22 | 1080p, 30 fps | unknown | Only video whose description says a rotation is shown on screen |
 | https://www.youtube.com/watch?v=y2lN9Z9AnKg | 한글좀제대로, KR | 2026-09-25 | 1440p, 30 fps | full combo | Built from the DPS sheet; ranks Ankle Cutter 25th and Crescent Slash 33rd by `%/s`, below Smokescreen |
 

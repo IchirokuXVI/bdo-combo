@@ -1,6 +1,6 @@
 # Which Succession Ninja skills can go in a quickslot
 
-Checked: 2026-12-15, BDO Codex tooltips (source S04 in
+Checked: 2026-12-15 (Crescent Slash row 2026-12-18), BDO Codex tooltips (source S04 in
 [`ninja-succession/`](.)). Moved here on 2026-12-17 from the layout file of
 loop L2, so it does not depend on one combo.
 
@@ -15,7 +15,7 @@ is missing, which does not prove the game refuses it (`unverified`).
 | Block Jump | 700 | yes |
 | Boss Slaughter | 3129 | yes |
 | Concealment | 1701 | yes |
-| Crescent Slash | 5321 | yes |
+| Absolute: Crescent Slash | 3113 | yes |
 | Cut Throat | | yes |
 | Dark Frenzy | | yes |
 | Death's Descent | 3107 | yes |
@@ -38,6 +38,12 @@ is missing, which does not prove the game refuses it (`unverified`).
 | Smokescreen | | yes |
 | Target Chase | 1670 | yes |
 | Throwing Kick | 3105 | yes |
+
+Ankle Cutter and Crescent Slash go in slots as their Absolute versions
+(3112, 3113; BDO Codex, 2026-12-18), not as Succession: Ankle Cutter (5322)
+or Succession: Crescent Slash (5321). The Succession versions run by
+themselves after the Absolute skill and do not work in a cooldown slot
+(user, 2026-12-18).
 
 Succession: Ninjutsu: Concealment (2080) has no such line, but it activates by
 itself with Concealment, so Concealment goes in the quickslot (user,
