@@ -5,26 +5,46 @@ import { DamageChart, type ChartStep } from '../../components/DamageChart/Damage
 import { Emblem, type EmblemProps } from '../../components/Emblem/Emblem.tsx'
 import { FullScreen } from '../../components/FullScreen/FullScreen.tsx'
 import type { MiniatureView } from '../../components/LayoutMiniature/LayoutMiniature.tsx'
+import { Dialog } from '../../components/Dialog/Dialog.tsx'
 import {
   LayoutView,
   type Spacing,
+  type ViewEditing,
   type ViewSlot,
 } from '../../components/LayoutView/LayoutView.tsx'
+import { Message } from '../../components/Message/Message.tsx'
 import { PageHeader } from '../../components/PageHeader/PageHeader.tsx'
 import { PlayBar, type LayoutControls, type PlayControls } from '../../components/PlayBar/PlayBar.tsx'
 import { usePlayClock } from '../../components/PlayBar/usePlayClock.ts'
-import type { NotSavedReason } from '../../components/NotSavedMessage/NotSavedMessage.tsx'
+import {
+  NotSavedMessage,
+  type NotSavedReason,
+} from '../../components/NotSavedMessage/NotSavedMessage.tsx'
 import {
   SaveDialog,
   type SaveCharacter,
   type SaveTask,
   type SaveValues,
 } from '../../components/SaveDialog/SaveDialog.tsx'
+import { SkillDialog, type SkillChoice } from '../../components/SkillDialog/SkillDialog.tsx'
+import { SlotBox } from '../../components/SlotBox/SlotBox.tsx'
 import { SlotList, type ListSlot } from '../../components/SlotList/SlotList.tsx'
 import { StableLabel } from '../../components/StableLabel/StableLabel.tsx'
 import { StepTable, type ComboStep } from '../../components/StepTable/StepTable.tsx'
 import { Tabs } from '../../components/Tabs/Tabs.tsx'
 import { playAt } from '../../data/comboPage.ts'
+import { listed } from '../../data/format.ts'
+import {
+  addSlot,
+  everySlotView,
+  freeSlot,
+  moveSlot,
+  removeSlot,
+  setSkill,
+  slotName,
+  type LayoutSlots,
+  type SlotKind,
+} from '../../data/layoutEditing.ts'
 import styles from './ComboPage.module.scss'
 
 /** The combo shown on the page, with its steps and figures. */
@@ -38,12 +58,19 @@ export type PageCombo = {
 
 /** The layout shown on the page. */
 export type PageLayout = {
+  /** `ninja-succession:c1`, or `saved:<record id>`. */
+  id: string
   name: string
+  class: string
   slots: readonly ViewSlot[]
   /** C1 to C20. */
   cooldownSlots: readonly ListSlot[]
   /** Q1 to Q20. */
   quickSlots: readonly ListSlot[]
+  /** The skills in more than one cooldown slot. */
+  duplicates: readonly { name: string; slots: readonly string[] }[]
+  /** Every skill a slot can show. */
+  skills: readonly SkillChoice[]
 }
 
 /** What the page shows of one combo or layout, from the data. */
@@ -73,10 +100,37 @@ export type PageSaving =
   /** Saved: a ready-made item already in the Library. Opens the saved one. */
   | { task?: undefined; onOpenSaved: () => void }
 
+/** How the layout of the page is edited. */
+export type PageEditing =
+  /** A saved layout: it is unlocked and changed here. */
+  | {
+      kind: 'own'
+      /** Its slots, with the changes not saved yet. */
+      slots: LayoutSlots
+      /** Whether there are changes that are not saved. */
+      changed: boolean
+      onChange: (slots: LayoutSlots) => void
+      /** Saves the changes, and returns why it could not. */
+      onSave: () => NotSavedReason | undefined
+      /** Opens the page unlocked. */
+      startUnlocked?: boolean
+    }
+  /** A ready-made layout never changes: Unlock first saves a copy. */
+  | {
+      kind: 'ready-made'
+      characters: readonly SaveCharacter[]
+      /** Saves the copy, and returns why it could not. */
+      onSaveCopy: (values: SaveValues) => NotSavedReason | undefined
+    }
+
 export type ComboPageProps = ComboPageData & {
   /** Browse or the Library, with the filters it had. */
   back: { href: string; label: string }
   saving: PageSaving
+  /** None with no layout: there is nothing to unlock. */
+  editing?: PageEditing
+  /** The user is leaving the page with unsaved changes: asks first. */
+  leaving?: { onStay: () => void; onDiscard: () => void }
   tab: ComboPageTab
   onTabChange: (tab: ComboPageTab) => void
   /** Seconds into the combo when the page opens. Default 0. */
@@ -96,10 +150,12 @@ function chartSteps(steps: readonly ComboStep[]): ChartStep[] | undefined {
 
 /**
  * The combo and layout page (decision 0013; mocks 2, 3, 13, 16, 25 and 36),
- * read-only but for saving: the layout with every slot and its bar of controls, then the
- * Combo and Layout tabs. On a phone, only the tabs; the layout opens on the
- * full screen. It takes its data from outside and keeps only what is shown:
- * the play clock, spacing, grid, view and full screen.
+ * the layout with every slot and its bar of controls, then the Combo and
+ * Layout tabs. A saved layout can be unlocked and edited in place (decision
+ * 0020; mocks 18, 19, 29 to 31, 33 and 37). On a phone, only the tabs; the
+ * layout opens on the full screen. It takes its data from outside, with the
+ * changes not saved yet, and keeps only what is shown: the play clock,
+ * spacing, grid, view, full screen, lock and selected slot.
  */
 export function ComboPage({
   title,
@@ -109,16 +165,70 @@ export function ComboPage({
   layout,
   back,
   saving,
+  editing,
+  leaving,
   tab,
   onTabChange,
   startTime = 0,
 }: ComboPageProps) {
+  const own = editing?.kind === 'own' ? editing : undefined
   const clock = usePlayClock(combo?.figures.duration, startTime)
   const [spacing, setSpacing] = useState<Spacing>({ rows: 0, columns: 0 })
   const [grid, setGrid] = useState(false)
-  const [view, setView] = useState<MiniatureView | null>(null)
+  // While the layout is unlocked the view is always a fixed one, so it does
+  // not follow the slots as they move.
+  const [view, setView] = useState<MiniatureView | null>(() =>
+    layout && own?.startUnlocked ? everySlotView(layout.slots, spacing) : null,
+  )
   const [fullScreen, setFullScreen] = useState(false)
-  const [asking, setAsking] = useState(false)
+  const [asking, setAsking] = useState<'save' | 'unlock'>()
+  const [wantsUnlocked, setWantsUnlocked] = useState(own?.startUnlocked ?? false)
+  const [snap, setSnap] = useState(true)
+  const [selectedName, setSelectedName] = useState<string>()
+  const [adding, setAdding] = useState<SlotKind>()
+  const [choosing, setChoosing] = useState(false)
+  const [justSaved, setJustSaved] = useState(false)
+  const [notSaved, setNotSaved] = useState<NotSavedReason>()
+
+  const unlocked = wantsUnlocked && layout ? own : undefined
+  const selected = unlocked && layout?.slots.find(({ name }) => name === selectedName)
+  const addingSlot = adding && unlocked && freeSlot(unlocked.slots, adding)
+
+  function change(slots: LayoutSlots) {
+    setJustSaved(false)
+    setNotSaved(undefined)
+    own?.onChange(slots)
+  }
+
+  function showEverySlot() {
+    setView(layout && unlocked ? everySlotView(layout.slots, spacing) : null)
+  }
+
+  function unlock() {
+    if (layout) setView(view ?? everySlotView(layout.slots, spacing))
+    setWantsUnlocked(true)
+  }
+
+  function lock() {
+    setWantsUnlocked(false)
+    setSelectedName(undefined)
+    setAdding(undefined)
+    // "Saved" is for who is still editing.
+    setJustSaved(false)
+  }
+
+  function saveChanges() {
+    if (!own?.changed) return
+    const refused = own.onSave()
+    setNotSaved(refused)
+    setJustSaved(!refused)
+  }
+
+  function removeSelected() {
+    if (unlocked && selected) change(removeSlot(unlocked.slots, selected.name))
+    setSelectedName(undefined)
+    setChoosing(false)
+  }
 
   const steps = combo?.steps ?? []
   // The current step is marked once playing has started.
@@ -151,22 +261,57 @@ export function ComboPage({
         onSpacingChange: setSpacing,
         grid,
         onGridChange: setGrid,
-        onResetView: () => setView(null),
+        snap,
+        onSnapChange: setSnap,
+        onResetView: showEverySlot,
         onFullScreen: () => setFullScreen(true),
+        onUnlockedChange:
+          editing &&
+          ((next) => {
+            if (!next) lock()
+            else if (own) unlock()
+            else setAsking('unlock')
+          }),
+        editing: unlocked && {
+          placed: { cd: unlocked.slots.cd.length, qs: unlocked.slots.qs.length },
+          adding,
+          onAdd: setAdding,
+        },
       }
     : undefined
 
-  const layoutView = layout && (
-    <LayoutView
-      label={layout.name}
-      slots={layout.slots}
-      spacing={spacing}
-      grid={grid}
-      play={playing?.slots}
-      view={view}
-      onViewChange={setView}
-    />
-  )
+  const viewProps = layout && {
+    label: layout.name,
+    slots: layout.slots,
+    spacing,
+    grid,
+    play: playing?.slots,
+    view,
+    onViewChange: setView,
+  }
+
+  const viewEditing: ViewEditing | undefined = unlocked && {
+    snap,
+    selected: selected?.name,
+    onSelect: setSelectedName,
+    onMove: (name, to) => change(moveSlot(unlocked.slots, name, to)),
+    adding: addingSlot !== undefined ? slotName(adding!, addingSlot) : undefined,
+    onAdd: (at) => {
+      if (at && adding && addingSlot !== undefined) {
+        change(addSlot(unlocked.slots, adding, at))
+        setSelectedName(slotName(adding, addingSlot))
+      }
+      setAdding(undefined)
+    },
+    box: selected && (
+      <SlotBox
+        name={selected.name}
+        skillName={selected.skillName}
+        onChooseSkill={() => setChoosing(true)}
+        onRemove={removeSelected}
+      />
+    ),
+  }
 
   const noLayout = (
     <div className={styles.message}>
@@ -210,6 +355,14 @@ export function ComboPage({
 
   const used = (slots: readonly ListSlot[]) => slots.filter((slot) => slot.skill).length
 
+  const listEditing = unlocked && {
+    selected: selected?.name,
+    onPress: (name: string) => {
+      setSelectedName(name)
+      setChoosing(true)
+    },
+  }
+
   const layoutTab = layout ? (
     <>
       <div className={styles.layoutHead}>
@@ -229,16 +382,34 @@ export function ComboPage({
           <Button kind="unavailable">Change layout</Button>
         </span>
       </div>
-      <SlotList title="Cooldown slots" slots={layout.cooldownSlots} />
+      {layout.duplicates.map(({ name, slots }) => (
+        <div key={name} className={styles.duplicate}>
+          <Message
+            kind="problem"
+            title={`${name} is in cooldown slots ${listed(slots)}.`}
+          >
+            You can save this layout, but not apply it.{' '}
+            {slots.length === 2
+              ? 'Choose another skill for one of them, or remove it.'
+              : 'Choose other skills for all but one of them, or remove them.'}
+          </Message>
+        </div>
+      ))}
+      <SlotList title="Cooldown slots" slots={layout.cooldownSlots} editing={listEditing} />
       <SlotList
         title="Quick slots"
         slots={layout.quickSlots}
+        editing={listEditing}
         action={<Button kind="unavailable">Import my keybinds</Button>}
       />
     </>
   ) : (
     <div className={styles.panelMessage}>{noLayout}</div>
   )
+
+  const edit = saving.task?.kind === 'edit'
+  // Saving the layout's changes comes before Edit, also after Lock.
+  const layoutFirst = unlocked !== undefined || own?.changed === true
 
   return (
     <>
@@ -251,10 +422,21 @@ export function ComboPage({
             <Button kind="unavailable">Open in combo builder</Button>
             <Button
               kind="main"
-              onClick={saving.task ? () => setAsking(true) : saving.onOpenSaved}
+              onClick={
+                layoutFirst
+                  ? saveChanges
+                  : saving.task
+                    ? () => setAsking('save')
+                    : saving.onOpenSaved
+              }
             >
-              {saving.task?.kind === 'edit' ? (
-                'Edit'
+              {edit ? (
+                <StableLabel
+                  options={['Edit', 'Save changes', 'Saved']}
+                  value={
+                    !layoutFirst ? 'Edit' : justSaved && !own?.changed ? 'Saved' : 'Save changes'
+                  }
+                />
               ) : (
                 <StableLabel options={['Save', 'Saved']} value={saving.task ? 'Save' : 'Saved'} />
               )}
@@ -269,8 +451,15 @@ export function ComboPage({
         details={details}
       />
       <main className={styles.page}>
+        {notSaved && (
+          <div className={styles.notSaved}>
+            <NotSavedMessage reason={notSaved} />
+          </div>
+        )}
         <div className={styles.layout}>
-          {layoutView ?? <div className={styles.placeholder}>{noLayout}</div>}
+          {viewProps ? <LayoutView {...viewProps} editing={viewEditing} /> : (
+            <div className={styles.placeholder}>{noLayout}</div>
+          )}
           <PlayBar play={playControls} layout={layoutControls} />
         </div>
         <Tabs
@@ -283,11 +472,11 @@ export function ComboPage({
           ]}
         />
       </main>
-      {fullScreen && layout && (
+      {fullScreen && layout && viewProps && (
         <FullScreen
           label={`${layout.name}, full screen`}
           onClose={() => setFullScreen(false)}
-          view={layoutView}
+          view={<LayoutView {...viewProps} />}
           bar={
             <PlayBar
               play={playControls}
@@ -297,12 +486,46 @@ export function ComboPage({
           }
         />
       )}
-      {asking && saving.task && (
+      {choosing && unlocked && layout && selected && (
+        <SkillDialog
+          slot={selected.name}
+          slots={layout.slots}
+          skills={layout.skills}
+          onChoose={(code) => {
+            change(setSkill(unlocked.slots, selected.name, code))
+            setChoosing(false)
+          }}
+          onRemove={removeSelected}
+          onClose={() => setChoosing(false)}
+        />
+      )}
+      {asking === 'unlock' && layout && editing?.kind === 'ready-made' && (
+        <SaveDialog
+          task={{ kind: 'unlock', item: 'layout', name: layout.name, class: layout.class }}
+          characters={editing.characters}
+          onSave={(values) => {
+            const refused = editing.onSaveCopy(values)
+            if (!refused) unlock()
+            return refused
+          }}
+          onClose={() => setAsking(undefined)}
+        />
+      )}
+      {leaving && layout && (
+        <Dialog
+          title="Discard your changes?"
+          details={`The changes to "${layout.name}" are not saved.`}
+          action="Discard"
+          onAction={leaving.onDiscard}
+          onClose={leaving.onStay}
+        />
+      )}
+      {asking === 'save' && saving.task && (
         <SaveDialog
           task={saving.task}
           characters={saving.characters}
           onSave={saving.onSave}
-          onClose={() => setAsking(false)}
+          onClose={() => setAsking(undefined)}
         />
       )}
     </>

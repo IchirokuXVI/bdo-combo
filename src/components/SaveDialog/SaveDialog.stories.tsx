@@ -48,6 +48,15 @@ export const LayoutNoCharacter = meta.story({
   },
 })
 
+/** Mock 18. */
+export const UnlockReadyMadeLayout = meta.story({
+  name: 'Unlock a ready-made layout',
+  args: {
+    task: { kind: 'unlock', item: 'layout', name: 'C1: community combo', class: 'Ninja' },
+    characters: [ninja('A'), witch],
+  },
+})
+
 export const EditTwoOfThreeCharacters = meta.story({
   name: 'Edit, two of three characters',
   args: { task: { kind: 'edit', ...community, characters: ['A', 'B'] }, characters: four },

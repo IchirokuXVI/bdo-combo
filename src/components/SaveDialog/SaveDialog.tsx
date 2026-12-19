@@ -14,6 +14,8 @@ type Item = { item: 'combo' | 'layout'; name: string; class: string }
 export type SaveTask =
   /** A ready-made combo or layout goes to the Library. */
   | (Item & { kind: 'save' })
+  /** A ready-made layout goes to the Library, to be unlocked there (decision 0015). */
+  | (Item & { kind: 'unlock'; item: 'layout' })
   /** A saved one gets another name or other characters; `characters` are the ids of its own now. */
   | (Item & { kind: 'edit'; characters: readonly string[] })
   /** An empty layout of a class the user picks. */
@@ -54,19 +56,23 @@ function textsOf(task: SaveTask) {
     }
   }
   const edit = task.kind === 'edit'
+  const unlock = task.kind === 'unlock'
   return {
-    title: `${edit ? 'Edit' : 'Save'} ${task.item}`,
-    details: task.name,
+    title: unlock ? 'Save this layout to edit it' : `${edit ? 'Edit' : 'Save'} ${task.item}`,
+    details: unlock
+      ? 'Ready-made layouts stay as they are. You edit your own copy.'
+      : task.name,
     oldName: task.name,
     help: `Leave it empty to keep the name "${task.name}".`,
     listed: `Only ${task.class} characters are listed, because this ${task.item} is for ${task.class}.`,
-    action: edit ? 'Save changes' : 'Save to Library',
+    action: unlock ? 'Save and unlock' : edit ? 'Save changes' : 'Save to Library',
   }
 }
 
 /**
  * Asks for the name and the characters of a combo or layout: when it is saved
- * from Browse (mock 6), when a saved one is edited, and for a new layout,
+ * from Browse (mock 6), when a ready-made layout is unlocked (mock 18), when
+ * a saved one is edited, and for a new layout,
  * which also asks for the class (mock 35). With no character of the class the
  * question about characters is left out.
  */

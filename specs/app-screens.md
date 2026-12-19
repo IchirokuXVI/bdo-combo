@@ -95,7 +95,20 @@ too far apart to know which slot is which. Drawn in mocks 30, 31, 33 and 37.
 | Same slot marked twice | the selected slot is amber in the picture and in the list |
 | Map in the skill window | a small map of the layout with the slot marked, for when the window was opened from the list |
 
-The box opens on the side with room, so it does not cover the group of slots.
+The box opens on the side where it covers the fewest slots, whole inside the
+picture.
+
+Also from building it (agent, 2026-12-19):
+
+| Case | What happens |
+|---|---|
+| A press on a slot's icon or within 8 px of it, measured on the screen at any zoom | takes the slot, not the view. The pointer says so before the press: the move pointer there, the hand only where a drag moves the view. Where two slots' margins overlap, the nearest slot is taken. Owner, 2026-12-19 |
+| A press that moves less than 4 px | selects the slot, it does not move it |
+| A press beside every slot | takes the selection away |
+| Escape | puts back the slot being dragged, else takes the selection away |
+| Arrow keys | act while the focus is on the layout or on nothing; on another control they do that control's work |
+| A skill in two or more cooldown slots | a tag on each of its icons says how many ("2x"), its rows in the list say "Also in slot C17", and a message above the list names the skill and the slots |
+| A slot is moved while unlocked | the view stays still; Show every slot fits it again |
 
 ## Screenshots to take
 
@@ -139,7 +152,7 @@ can still change.
 | The button is called "Create new", its options "New layout" and "New combo" | Library |
 | A new layout from the Library also asks for the class, because no combo says it | Library |
 | Its class field offers every class with its specs, as "Ninja, Succession"; the specs of [decision 0005](decisions/0005-saved-ui-designs.md). Owner, 2026-12-19 | New layout |
-| Until layouts can be edited, New layout creates the empty layout and opens its page, with Unlock "not available". New combo is "not available" until the combo builder is built. Owner, 2026-12-19 | Library |
+| New layout creates the empty layout and opens its page unlocked; on a phone, locked, because it has no picture to edit. New combo is "not available" until the combo builder is built. Owner, 2026-12-19 | Library |
 | Edit opens the Save dialog filled in, titled "Edit combo" or "Edit layout", with the button "Save changes". Owner, 2026-12-19 | Library, page of a saved item |
 | Remove asks first: "Remove <name>?", with what stays ("Its layouts stay in the Library"), Cancel and Remove. Owner, 2026-12-19 | Library |
 | A saved item opens from its picture, at `#/saved/<record id>`: the combo and layout page with the saved content. An unknown id goes to the Library. Owner, 2026-12-19 | Library, combo page |
@@ -149,7 +162,7 @@ can still change.
 | "New layout" also sits where a combo needs a layout. It asks the same as Save, then opens an empty layout unlocked | a combo without a layout, Change layout |
 | A new slot takes the lowest free number | Layout tab |
 | A slot is removed from the box beside it, or from the dialog that chooses its skill | Layout, Skill of a slot |
-| A slot with no skill counts as not used, so it is hidden in game | Layout tab |
+| A slot with no skill counts as not used, so it is hidden in game. A card leaves it out of its picture and its count | Layout tab, cards |
 | A slot with a skill is shown in game when the layout is applied, even if the game had it hidden | Layout tab, Apply layout |
 | A layout with duplicates can still be saved; the Library says why it cannot be applied | Layout tab, Library |
 | The quickslot choice also writes the keys; without it no key is written | Apply layout |
@@ -157,6 +170,11 @@ can still change.
 | The screenshot is one choice for the whole app, not one per layout: changing or removing it does so behind every layout. Owner, 2026-12-19 | layout options, Change screenshot |
 | Layout changes are not saved as they are made. Lock keeps unsaved changes, and "Save changes" stays. Leaving the page with unsaved changes asks "Discard your changes?", with Cancel and Discard. Owner, 2026-12-19 | layout editing |
 | Unlocking a ready-made layout on a ready-made combo's page saves a copy linked to that combo and opens the copy's own page, unlocked. On a saved combo's page, the page stays and its link moves to the copy. Owner, 2026-12-19 | Unlock an unsaved layout |
+| Unlocking a ready-made layout always saves a new copy, also when the Library already has one. Agent, 2026-12-19, from the build | Unlock an unsaved layout |
+| While the layout is unlocked, or has unsaved changes, the page's main button is "Save changes" in place of Edit; after saving it says "Saved" until the next change. Agent, 2026-12-19, from the build | layout editing |
+| A layout page opens locked after a reload or Back. Agent, 2026-12-19, from the build | layout editing |
+| Discard is asked for links, the navbar and the browser's Back. On a reload or when the tab is closed the browser asks in its own words. An address typed by hand is not asked about. Agent, 2026-12-19, from the build | layout editing |
+| When the browser refuses to save the changes, a "Not saved" message shows above the layout and the changes stay. Agent, 2026-12-19, from the build | layout editing |
 | The arrow keys move the selected slot, one grid line for each press ([decision 0035](decisions/0035-arrow-keys-move-a-slot.md)) | layout editing |
 | Setting quickslot keys is built together with Import my keybinds, not with layout editing. Owner, 2026-12-19 | Layout tab |
 | The layout options have a switch that shows a text on each skill of the picture: what to press for it, or the user's own note. Owner, 2026-12-19 | layout options, layout view |
@@ -178,10 +196,10 @@ can still change.
 | Until quickslot keys can be set, the quickslot list has no key column and "Import my keybinds" is "not available". Owner, 2026-12-18 | Layout tab |
 | The Rows and Columns steppers go from 0% to 100%, in steps of 5%. Owner, 2026-12-18 | combo page |
 | Play speeds 0.25x, 0.5x and 1x; it starts on 1x. Owner, 2026-12-18 | combo page, full screen |
-| While nothing can be edited, View grid works (it changes only what is shown); Snap to grid, Change the screenshot and Remove the screenshot are "not available". Owner, 2026-12-18 | layout options |
-| Zoom and move have no controls of their own ([decision 0030](decisions/0030-layout-page-shows-every-slot.md)). Dragging the background moves the view; the scroll wheel over the layout zooms; on a phone, the usual two-finger gesture zooms. While the layout is unlocked, a press very near a slot drags the slot instead of the view: a small distance, to prevent misclicks when moving slots; the exact distance is picked when it is built. One button, in the bar under the layout and on the full screen, resets the view to the one that shows every slot. Owner, 2026-12-18 | layout view, full screen |
+| View grid changes only what is shown. Snap to grid starts on and is "not available" while the layout is locked; Change the screenshot and Remove the screenshot are "not available" until they are built. Owner, 2026-12-18 | layout options |
+| Zoom and move have no controls of their own ([decision 0030](decisions/0030-layout-page-shows-every-slot.md)). Dragging the background moves the view; the scroll wheel over the layout zooms; on a phone, the usual two-finger gesture zooms. While the layout is unlocked, a press very near a slot drags the slot instead of the view: 8 px, to prevent misclicks when moving slots. One button, in the bar under the layout and on the full screen, resets the view to the one that shows every slot. Owner, 2026-12-18 | layout view, full screen |
 | Full screen is a view over the whole window inside the app, closed with Close or Escape, not the browser's full screen mode. Owner, 2026-12-18 | full screen |
-| Until each one is built, Share, Open in combo builder, Unlock, Change combo, Change layout, Choose a combo, Choose a layout and New layout are "not available". Owner, 2026-12-18 | combo page |
+| Until each one is built, Share, Open in combo builder, Change combo, Change layout, Choose a combo, Choose a layout and New layout (on a combo with no layout) are "not available". Owner, 2026-12-18 | combo page |
 | The number on a used icon is its cooldown's seconds left, rounded up. Mock 2 at 2.40 s: Beheading the Dead started at 0.00 s with a 10 s cooldown, 7.60 s left, shows 8; Shuriken Malice started at 0.24 s with 4 s, 1.84 s left, shows 2 | layout view |
 | The change after each step's "Combo DPS so far" is `so_far(n) / so_far(n − 1) − 1`, one decimal, with its sign; step 1 has none. Mock 2: 117,143 / 156,735 − 1 = −25.3% | Combo tab |
 | The Press column, and "press" beside Now, take the link's `inputs` first, then `input` from `skills.json`; `quick slot` is shown as "Quick slot". A note set in the layout never shows there | Combo tab, under the layout |

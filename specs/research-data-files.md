@@ -1,7 +1,7 @@
 # Research data files: combos.json, skills.json and layouts.json
 
 Status: accepted
-Last updated: 2026-12-18
+Last updated: 2026-12-19
 
 The shape of the data files that hold every string, combo, loop, layout
 and combo–layout link, as
@@ -53,6 +53,7 @@ of that class and spec must be here.
 | `short` | no, **added** | shorter name used in tables ("Malice"); default `name` |
 | `row` | yes | row id in `docs/research/<class-spec>/skills.md` Table 2 (`T18`), or `null` when the skill has no row |
 | `of` | no, **added** | code of the skill this is a part of (`BH1`, Beheading's first hit, is `of` `BH`): it uses that skill's slot and cooldown |
+| `quickslot` | yes, except for a part of a skill, **added** | `true` or `false`: whether the skill can be used from a quickslot. The app lists only `true` ones for a quickslot |
 
 Damage, frames, cooldowns, link pairs and usual inputs are skill data and
 are in `skills.json` (below). The research combo builder page keeps its own
@@ -124,6 +125,10 @@ and that numbers are numbers.
 | `inputs` | no, **added** | skill code → the text the layout shows for that skill: an input other than the usual one (Black Moonlight after Fox Claw is `LMB`), or any note. It is shown before a link's `inputs` and the usual input ([app-screens.md](app-screens.md)) |
 | `cd` | yes | cooldown slots: `{slot, skill, dx, dy}`, `slot` = `SlotNo` 0 to 19 |
 | `qs` | yes | quickslots: `{slot, skill, dx, dy}`, `slot` = in-game quickslot 1 to 20 (QS1 …), not a key ([decision 0014](decisions/0014-user-can-change-quickslot-keybinds.md)) |
+
+In these files every slot has a skill, and a quickslot only one with
+`quickslot: true`; `research_data.py` checks both. A saved layout may have a slot
+with none ([saved-data.md](saved-data.md)).
 
 `dx`, `dy`: the slot icon's top-left corner from the screen centre, px at
 UI scale 1.00 and touching spacing (`docs/research/ui-file/format.md`).

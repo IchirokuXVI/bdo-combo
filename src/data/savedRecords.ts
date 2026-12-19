@@ -1,6 +1,7 @@
 // The records of everything the user saves: their shape, the one check that
 // reads them, and how they are made, changed, removed and compared. No
 // storage and no component. The rules: specs/saved-data.md.
+import type { LayoutSlots } from './layoutEditing.ts'
 import type { ComboEntry, Layout, LayoutSlot, Link } from './researchData.ts'
 
 export const RECORD_FORMAT = 'bdo-combo-item'
@@ -115,7 +116,7 @@ function isSlot(first: number, last: number) {
     Number.isInteger(value.slot) &&
     (value.slot as number) >= first &&
     (value.slot as number) <= last &&
-    isFilled(value.skill) &&
+    (value.skill === null || isFilled(value.skill)) &&
     Number.isFinite(value.dx) &&
     Number.isFinite(value.dy)
 }
@@ -265,14 +266,17 @@ export function saveCombo(
 }
 
 /**
- * Saves a ready-made layout: a copy of it. The saved combos that were linked
- * to the ready-made one are linked to the copy from now on.
+ * Saves a ready-made layout: a copy of it, first in the list. The saved
+ * combos that were linked to the ready-made one are linked to the copy from
+ * now on. With `link`, the copy is also linked to that ready-made combo, as
+ * when the layout is unlocked on the combo's page.
  */
 export function saveLayout(
   records: readonly SavedRecord[],
   layout: Layout,
   { name, characters }: Choices,
   make: Making,
+  link?: Link,
 ): SavedRecord[] {
   const saved = create(
     'layout',
@@ -298,7 +302,19 @@ export function saveLayout(
       updatedAt: later(link, make.now),
       data: { ...link.data, layout: { saved: saved.id } },
     }))
-  return [saved, ...moved]
+  const own = link && [
+    create(
+      'link',
+      {
+        combo: { shipped: link.combo },
+        layout: { saved: saved.id },
+        ...(link.inputs && { inputs: link.inputs }),
+        ...(link.steps && { steps: link.steps }),
+      },
+      make,
+    ),
+  ]
+  return [saved, ...moved, ...(own ?? [])]
 }
 
 /** A new layout with no slots and no combo. */
@@ -320,6 +336,51 @@ export function changeItem(item: SavedItem, { name, characters }: Choices, now: 
     updatedAt: later(item, now),
     data: { ...item.data, name, characters },
   } as SavedItem
+}
+
+/**
+ * A saved layout with other slots, written into the record as it is now. A
+ * step of a saved link is dropped when its slot is gone or holds another
+ * skill. Nothing when the layout does not exist any more.
+ */
+export function changeSlots(
+  records: readonly SavedRecord[],
+  id: string,
+  { cd, qs }: LayoutSlots,
+  now: Date,
+): SavedRecord[] {
+  const layout = records.filter((record) => isLive(record, 'layout')).find((one) => one.id === id)
+  if (!layout) return []
+  const before = layout.data.entry
+  const changed = {
+    ...layout,
+    updatedAt: later(layout, now),
+    data: { ...layout.data, entry: { ...before, cd, qs } },
+  }
+
+  /** The skills of a layout, by the names a link's `steps` use. */
+  const skills = (slots: LayoutSlots) =>
+    new Map<string, string | null>([
+      ...slots.cd.map(({ slot, skill }) => [`cd${slot}`, skill] as const),
+      ...slots.qs.map(({ slot, skill }) => [`qs${slot}`, skill] as const),
+    ])
+  const was = skills(before)
+  const is = skills({ cd, qs })
+  const links = records
+    .filter((record) => isLive(record, 'link'))
+    .flatMap((link) => {
+      const { steps, ...data } = link.data
+      if (!steps || !('saved' in data.layout) || data.layout.saved !== id) return []
+      const all = Object.entries(steps)
+      const kept = all.filter(([slot]) => is.has(slot) && is.get(slot) === was.get(slot))
+      if (kept.length === all.length) return []
+      return {
+        ...link,
+        updatedAt: later(link, now),
+        data: { ...data, ...(kept.length > 0 && { steps: Object.fromEntries(kept) }) },
+      }
+    })
+  return [changed, ...links]
 }
 
 /** Removes an item and its links: their records stay, with no data. */

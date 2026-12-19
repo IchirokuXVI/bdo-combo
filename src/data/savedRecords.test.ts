@@ -4,6 +4,7 @@ import { describe, expect, test } from 'vitest'
 import { COMBO_SOURCES, LAYOUTS } from './researchData.ts'
 import {
   changeItem,
+  changeSlots,
   compareRecords,
   newLayout,
   readRecord,
@@ -115,7 +116,53 @@ describe('the links of a saved combo', () => {
   })
 })
 
+describe('changing the slots of a saved layout', () => {
+  test('drops the steps of a slot that is gone or holds another skill, and keeps the others', () => {
+    const at = { dx: 0, dy: 0 }
+    const item = layout(morning)
+    const before = {
+      cd: [
+        { slot: 0, skill: 'BH', ...at },
+        { slot: 1, skill: 'M', ...at },
+        { slot: 2, skill: 'FC', ...at },
+      ],
+      qs: [],
+    }
+    const [own] = changeSlots([item], item.id, before, new Date(morning))
+    const link: SavedRecord = {
+      ...item,
+      id: 'link',
+      kind: 'link',
+      data: {
+        combo: { shipped: 'ninja-succession/C1' },
+        layout: { saved: item.id },
+        steps: { cd0: [1], cd1: [2], cd2: [8] },
+      },
+    }
+    // C1 gets another skill, C2 is removed, C3 is only moved.
+    const after = {
+      cd: [
+        { slot: 0, skill: 'RR', ...at },
+        { slot: 2, skill: 'FC', dx: 50, dy: 0 },
+      ],
+      qs: [],
+    }
+    const written = changeSlots([own, link], item.id, after, new Date(noon))
+    expect(written).toMatchObject([{ data: { entry: after } }, { id: 'link', updatedAt: noon }])
+    expect((written[1] as LiveRecord<'link'>).data.steps).toEqual({ cd2: [8] })
+  })
+})
+
 describe('reading a record', () => {
+  test('accepts a slot with no skill yet, and refuses one with an empty skill', () => {
+    const item = layout(morning)
+    const slots = (skill: string | null) => ({ cd: [{ slot: 0, skill, dx: 0, dy: 0 }], qs: [] })
+    const [empty] = changeSlots([item], item.id, slots(null), new Date(noon))
+    const [wrong] = changeSlots([item], item.id, slots(''), new Date(noon))
+    expect(readRecord(JSON.stringify(empty)).ok).toBe(true)
+    expect(readRecord(JSON.stringify(wrong)).ok).toBe(false)
+  })
+
   test('tells one from a newer version of the app from a damaged one', () => {
     const item = layout(morning)
     expect(readRecord(JSON.stringify({ ...item, version: 2 }))).toEqual({

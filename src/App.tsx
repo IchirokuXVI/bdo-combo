@@ -33,6 +33,21 @@ export default function App() {
   const navigate = useNavigate()
   const { records } = useSaved()
   useEffect(() => void startFolder(), [])
+  // Links are plain ones, such as a card's. The router must follow them
+  // itself: it can only ask before a page is left when it did.
+  useEffect(() => {
+    const inApp = `${base}#`
+    function follow(event: MouseEvent) {
+      const modified = event.metaKey || event.ctrlKey || event.shiftKey || event.altKey
+      if (event.defaultPrevented || event.button !== 0 || modified) return
+      const href = (event.target as Element).closest('a')?.getAttribute('href')
+      if (!href?.startsWith(inApp)) return
+      event.preventDefault()
+      navigate(href.slice(inApp.length))
+    }
+    document.addEventListener('click', follow)
+    return () => document.removeEventListener('click', follow)
+  }, [navigate])
   const current = pathname.startsWith('/saved/')
     ? 'library'
     : (pages.find((page) => page.path === pathname)?.id ?? 'browse')

@@ -9,6 +9,7 @@ import type { CardNumber } from '../components/Card/Card.tsx'
 import type { BrowseItem } from '../pages/Browse/BrowsePage.tsx'
 import { methodData, scoreCombo } from './dpsMethod.ts'
 import { skillIcon } from './icons.ts'
+import { slotName } from './layoutEditing.ts'
 import { isInView, miniatureView } from './miniatureView.ts'
 import {
   COMBO_SOURCES,
@@ -16,29 +17,22 @@ import {
   SAVED_FOLDER,
   type ComboSource,
   type Layout,
+  type LayoutSlot,
   type LayoutsFile,
 } from './researchData.ts'
 
-/** Every slot of a layout, as the miniature draws them. */
-function allSlots(layout: Layout): MiniatureSlot[] {
-  return [
-    ...layout.cd.map((slot) => ({
-      // Cooldown slots are C1 to C20: SlotNo 0 is C1.
-      name: `C${slot.slot + 1}`,
-      skill: slot.skill,
-      icon: skillIcon(slot.skill),
-      dx: slot.dx,
-      dy: slot.dy,
-    })),
-    ...layout.qs.map((slot) => ({
-      // Quickslots are Q1 to Q20: quickslot 1 is Q1.
-      name: `Q${slot.slot}`,
-      skill: slot.skill,
-      icon: skillIcon(slot.skill),
-      dx: slot.dx,
-      dy: slot.dy,
-    })),
-  ]
+/**
+ * The slots of a layout that hold a skill, as the miniature draws them. One
+ * with no skill is hidden in game, so a card leaves it out.
+ */
+function usedSlots(layout: Layout): MiniatureSlot[] {
+  return (['cd', 'qs'] as const).flatMap((kind) =>
+    layout[kind].flatMap(({ slot, skill, dx, dy }) =>
+      skill === null
+        ? []
+        : [{ name: slotName(kind, slot), skill, icon: skillIcon(skill), dx, dy }],
+    ),
+  )
 }
 
 /**
@@ -46,7 +40,7 @@ function allSlots(layout: Layout): MiniatureSlot[] {
  * layout miniature on a card") and the slots whole inside it.
  */
 export function miniature(layout: Layout): MiniatureLayout {
-  const slots = allSlots(layout)
+  const slots = usedSlots(layout)
   const view = miniatureView(slots)
   return { view, slots: slots.filter((slot) => isInView(slot, view)) }
 }
@@ -135,6 +129,7 @@ export function browseItems(
       })
   })
 
+  const used = (slots: readonly LayoutSlot[]) => slots.filter(({ skill }) => skill !== null).length
   const layoutItems = layouts.map(
     (layout): BrowseItem => ({
       key: `layout:${layout.id}`,
@@ -148,8 +143,8 @@ export function browseItems(
       layoutName: layout.name,
       miniature: miniature(layout),
       numbers: [
-        { value: String(layout.cd.length), label: 'Cooldown slots' },
-        { value: String(layout.qs.length), label: 'Quick slots' },
+        { value: String(used(layout.cd)), label: 'Cooldown slots' },
+        { value: String(used(layout.qs)), label: 'Quick slots' },
       ],
     }),
   )

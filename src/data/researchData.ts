@@ -27,6 +27,8 @@ export type SkillCode = {
   short?: string
   /** The skill this is a part of: it uses that skill's slot and cooldown. */
   of?: string
+  /** Whether the game lets it go in a quickslot. A part of a skill has none. */
+  quickslot?: boolean
 }
 
 export type CombosFile = {
@@ -37,7 +39,8 @@ export type CombosFile = {
 export type LayoutSlot = {
   /** `SlotNo` 0 to 19 for a cooldown slot, quickslot 1 to 20 for a quickslot. */
   slot: number
-  skill: string
+  /** `null`: no skill yet, only in a saved layout. */
+  skill: string | null
   /** The icon's top-left corner from the screen centre, px at UI scale 1.00. */
   dx: number
   dy: number

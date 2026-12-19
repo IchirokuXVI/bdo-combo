@@ -33,6 +33,14 @@
   }
 }
 
+.notSaved {
+  margin-bottom: var(--space-16);
+}
+
+.duplicate {
+  margin-top: var(--space-24);
+}
+
 // The layout view's size, with its message in the middle (mock 13).
 .placeholder {
   display: flex;

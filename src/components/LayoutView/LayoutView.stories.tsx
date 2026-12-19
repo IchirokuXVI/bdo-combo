@@ -1,9 +1,11 @@
 import { useState } from 'react'
-import { expect, fn } from 'storybook/test'
+import { expect, fireEvent, fn } from 'storybook/test'
 import preview from '../../../.storybook/preview'
 import { comboPageData, layoutPageData, playAt } from '../../data/comboPage.ts'
+import { everySlotView, GRID } from '../../data/layoutEditing.ts'
 import type { MiniatureView } from '../LayoutMiniature/LayoutMiniature.tsx'
-import { LayoutView, type LayoutViewProps } from './LayoutView.tsx'
+import { SlotBox } from '../SlotBox/SlotBox.tsx'
+import { LayoutView, type LayoutViewProps, type ViewSlot } from './LayoutView.tsx'
 
 // The real layouts (layouts.json) and C1 played on its own (combos.json).
 const c1 = comboPageData('ninja-succession', 'C1')!
@@ -88,5 +90,168 @@ export const ZoomIn = meta.story({
     )
     await expect(await canvas.findByText(/^\+\d+ outside$/)).toBeVisible()
     await expect(args.onViewChange).toHaveBeenCalled()
+  },
+})
+
+// Keeps the slots and the selection, as the page does.
+function Editable(props: LayoutViewProps) {
+  const [slots, setSlots] = useState<readonly ViewSlot[]>(props.slots)
+  const [selected, setSelected] = useState(props.editing?.selected)
+  const [view, setView] = useState(props.view)
+  const slot = slots.find(({ name }) => name === selected)
+  return (
+    <LayoutView
+      {...props}
+      slots={slots}
+      view={view}
+      onViewChange={setView}
+      editing={{
+        snap: true,
+        onAdd: fn(),
+        selected,
+        onSelect: setSelected,
+        onMove: (name, to) =>
+          setSlots(slots.map((one) => (one.name === name ? { ...one, ...to } : one))),
+        box: slot && (
+          <SlotBox
+            name={slot.name}
+            skillName={slot.skillName}
+            onChooseSkill={fn()}
+            onRemove={fn()}
+          />
+        ),
+      }}
+    />
+  )
+}
+
+const unlocked = {
+  render: (args: LayoutViewProps) => <Editable {...args} />,
+  args: { view: everySlotView(c1.layout!.slots, { rows: 0, columns: 0 }), grid: true },
+}
+
+/**
+ * Mocks 31 and 37: every slot has its name, the selected one is amber with
+ * its box beside it. Story data: C1 has no skill, Red Rain is in two slots.
+ */
+export const Unlocked = meta.story({
+  ...unlocked,
+  args: {
+    ...unlocked.args,
+    slots: c1.layout!.slots.map(({ skill, skillName, icon, ...slot }) => {
+      if (slot.name === 'C1') return slot
+      const times = skill === 'RR' || slot.name === 'C20' ? 2 : undefined
+      const shown = slot.name === 'C20' ? c1.layout!.slots.find((one) => one.skill === 'RR')! : undefined
+      return {
+        ...slot,
+        skill: shown?.skill ?? skill,
+        skillName: shown?.skillName ?? skillName,
+        icon: shown?.icon ?? icon,
+        times,
+      }
+    }),
+    editing: { snap: true, selected: 'C1', onSelect: fn(), onMove: fn(), onAdd: fn() },
+  },
+})
+
+const c16 = { name: 'C16, Beheading the Dead' }
+const left = (element: HTMLElement) => element.getBoundingClientRect().left
+
+/** A press that does not move selects the slot, and one beside every slot lets it go. */
+export const SelectASlot = meta.story({
+  ...unlocked,
+  name: 'Select a slot',
+  play: async ({ canvas, userEvent }) => {
+    const slot = canvas.getByRole('button', c16)
+    await userEvent.click(slot)
+    await expect(slot).toHaveAttribute('aria-pressed', 'true')
+    await expect(canvas.getByRole('group', { name: 'Slot C16' })).toHaveTextContent(
+      'Beheading the Dead',
+    )
+    const view = canvas.getByRole('group', { name: c1.layout!.name })
+    const { x, y } = view.getBoundingClientRect()
+    const corner = { pointerId: 1, button: 0, clientX: x + 5, clientY: y + 5 }
+    await fireEvent.pointerDown(view, corner)
+    await fireEvent.pointerUp(view, corner)
+    await expect(canvas.queryByRole('group', { name: 'Slot C16' })).toBeNull()
+  },
+})
+
+/** A dragged slot goes to the nearest grid line; Escape puts it back. */
+export const DragASlot = meta.story({
+  ...unlocked,
+  name: 'Drag a slot',
+  play: async ({ canvas, userEvent }) => {
+    const slot = canvas.getByRole('button', c16)
+    const other = canvas.getByRole('button', { name: /^C12/ })
+    const rect = slot.getBoundingClientRect()
+    const start = left(slot)
+    const otherStart = left(other)
+    // One icon is four grid lines wide.
+    const line = rect.width / 4
+    const at = (move: number) => ({
+      pointerId: 1,
+      button: 0,
+      clientX: rect.x + rect.width / 2 + move,
+      clientY: rect.y + rect.height / 2,
+    })
+
+    await fireEvent.pointerDown(slot, at(0))
+    await fireEvent.pointerMove(slot, at(-4.2 * line))
+    await expect(left(slot)).toBeCloseTo(start - 4 * line, 0)
+    await userEvent.keyboard('{Escape}')
+    await expect(left(slot)).toBeCloseTo(start, 0)
+    await fireEvent.pointerUp(slot, at(-4.2 * line))
+    await expect(left(slot)).toBeCloseTo(start, 0)
+
+    await fireEvent.pointerDown(slot, at(0))
+    await fireEvent.pointerMove(slot, at(-4.2 * line))
+    await fireEvent.pointerUp(slot, at(-4.2 * line))
+    await expect(left(slot)).toBeCloseTo(start - 4 * line, 0)
+    // The view stays still.
+    await expect(left(other)).toBeCloseTo(otherStart, 0)
+    await expect(canvas.getByRole('group', { name: 'Slot C16' })).toBeVisible()
+  },
+})
+
+/** A slot is also taken a bit beside its icon, where the pointer already shows it. */
+export const DragBesideTheIcon = meta.story({
+  ...unlocked,
+  name: 'Drag a slot by its edge',
+  play: async ({ canvas }) => {
+    const slot = canvas.getByRole('button', c16)
+    const rect = slot.getBoundingClientRect()
+    const line = rect.width / 4
+    const beside = (px: number) => ({ x: rect.x - px, y: rect.y + rect.height / 2 })
+    const under = (px: number) => document.elementFromPoint(beside(px).x, beside(px).y)!
+
+    await expect(getComputedStyle(under(12)).cursor).toBe('grab')
+    await expect(getComputedStyle(under(6)).cursor).toBe('move')
+    const at = (move: number) => ({
+      pointerId: 1,
+      button: 0,
+      clientX: beside(6).x + move,
+      clientY: beside(6).y,
+    })
+    const edge = under(6)
+    await fireEvent.pointerDown(edge, at(0))
+    await fireEvent.pointerMove(edge, at(-4 * line))
+    await fireEvent.pointerUp(edge, at(-4 * line))
+    await expect(left(slot)).toBeCloseTo(rect.left - 4 * line, 0)
+  },
+})
+
+/** With the keyboard alone: select a slot, then move it one grid line for each press. */
+export const MoveWithTheArrowKeys = meta.story({
+  ...unlocked,
+  name: 'Move with the arrow keys',
+  play: async ({ canvas, userEvent }) => {
+    const slot = canvas.getByRole('button', c16)
+    const line = (slot.getBoundingClientRect().width * GRID) / 50
+    const start = left(slot)
+    slot.focus()
+    await userEvent.keyboard('{Enter}{ArrowLeft}{ArrowLeft}')
+    await expect(left(slot)).toBeCloseTo(start - 2 * line, 0)
+    await expect(slot).toHaveFocus()
   },
 })

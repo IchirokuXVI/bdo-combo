@@ -87,6 +87,32 @@
   }
 }
 
+// Wide enough for "20 of 20", so the buttons keep their width. A finger
+// drags a slot from them and does not scroll the page.
+.add {
+  display: inline-grid;
+  min-width: calc(4 * var(--space-48) + var(--space-32));
+  touch-action: none;
+  user-select: none;
+}
+
+.count {
+  color: var(--color-quiet-text);
+  font-weight: var(--weight-400);
+
+  [aria-pressed='true'] > & {
+    color: inherit;
+  }
+}
+
+.help {
+  align-self: center;
+  margin: 0;
+  color: var(--color-quiet-text);
+  font-size: var(--text-14);
+  line-height: 1.3;
+}
+
 .quiet {
   color: var(--color-quiet-text);
 }

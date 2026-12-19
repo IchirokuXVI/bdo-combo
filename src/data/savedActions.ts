@@ -2,9 +2,11 @@
 // returns why it was not saved, or nothing when it was.
 import { findCombo } from './comboPage.ts'
 import { copyToFolder, keepInFolder } from './gameFolder.ts'
+import type { LayoutSlots } from './layoutEditing.ts'
 import { LAYOUTS } from './researchData.ts'
 import {
   changeItem,
+  changeSlots,
   making,
   newLayout,
   removeCharacter,
@@ -55,6 +57,30 @@ export function saveShipped(
       making(),
     ),
   )
+}
+
+/**
+ * Saves a copy of a ready-made layout to edit; `id` is its record's. With
+ * `combo` (`ninja-succession/C1`), the copy is linked to that ready-made
+ * combo, as the layout is.
+ */
+export function copyLayout(
+  from: string,
+  choices: Choices,
+  combo?: string,
+): { id: string } | { notSaved: NotSaved } {
+  const layout = LAYOUTS.layouts.find((one) => one.id === from)
+  if (!layout) return { notSaved: 'gone' }
+  const link = LAYOUTS.links.find((one) => one.combo === combo && one.layout === from)
+  const written = saveLayout(saved.read().records, layout, choices, making(), link)
+  const notSaved = keep(written)
+  return notSaved ? { notSaved } : { id: written[0].id }
+}
+
+/** Writes the slots of a saved layout. */
+export function saveSlots(id: string, slots: LayoutSlots): NotSaved | undefined {
+  const written = changeSlots(saved.read().records, id, slots, new Date())
+  return written.length > 0 ? keep(written) : 'gone'
 }
 
 /** Creates an empty layout; `id` is its record's. */
