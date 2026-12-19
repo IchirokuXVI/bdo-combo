@@ -7,15 +7,19 @@ The shape of everything the user saves, and the rules for reading, changing
 and comparing it. From decisions
 [0032](decisions/0032-saved-items-in-the-browser-and-a-folder.md) and
 [0034](decisions/0034-saved-once-for-several-characters.md). The app follows it
-in `src/data/savedRecords.ts` (records) and `src/data/savedStore.ts` (the
-browser's storage). The folder, export and snapshots of decision 0032 are not
-built yet.
+in `src/data/savedRecords.ts` (records), `src/data/savedStore.ts` (the
+browser's storage), `src/data/snapshots.ts` (files with many records),
+`src/data/dataFolder.ts` (the only code that writes to the disk) and
+`src/data/folderCopy.ts` (keeping the two sides the same).
 
 ## Where it is kept
 
 | Place | Name | Holds |
 |---|---|---|
 | local storage | `bdo-combo:item:<record id>` | one record, as JSON |
+| `Documents\Black Desert\bdo-combo-data\` | `items\<record id>.json` | one record |
+| the same folder | `snapshots\<date and time> day.json`, `... replaced.json` | many records, see "Files with many records" |
+| IndexedDB `bdo-combo`, store `remembered` | `folder`, `lastCopy` | the folder the user chose, and when the two sides were last the same; not records |
 | session storage | `bdo-combo:search:browse`, `bdo-combo:search:library` | the last filters of the page, for the back link; not a record |
 
 ## A record
@@ -24,7 +28,7 @@ built yet.
 |---|---|---|
 | `format` | yes | `bdo-combo-item` |
 | `version` | yes | `1` |
-| `id` | yes | a random UUID; for a character `character-<number>` |
+| `id` | yes | a random UUID; for a character `character-<number>`. Only letters, digits, `-` and `_`, because it is also a file name |
 | `kind` | yes | `combo`, `layout`, `link`, `character` |
 | `updatedAt` | yes | `YYYY-MM-DDTHH:MM:SS.mmmZ` |
 | `data` | yes, except in a removed record | by kind, below |
@@ -111,7 +115,7 @@ Every record, wherever it comes from, goes through one check.
 | a newer `version` | not read, kept as it is |
 | anything else, or an `id` that is not the one in its name | not read, kept as it is |
 
-The Library says how many could not be read.
+The Library says how many could not be read, in the browser and in the folder.
 
 ## Changing
 
@@ -121,6 +125,8 @@ The Library says how many could not be read.
 | Save a ready-made layout | a copy of it. Links of saved combos to the ready-made layout point at the copy from then on. The layout's own links to ready-made combos are not copied |
 | New layout | a layout with empty `cd` and `qs`, and no `from` |
 | Edit | `name`, `characters` |
+| Name a character | a character record, or a later version of the one with its number, also when that was removed |
+| Remove a character | `deletedAt` in place of its `data`, and its items without it |
 | Remove | `deletedAt` in place of `data`, for the item and its links. Nothing else is removed |
 
 - The records of one action are all written, or none is.
@@ -139,7 +145,59 @@ Record by record. Content is compared without the order of the fields.
 | same `updatedAt` and content | nothing |
 | they differ | the later `updatedAt` wins, a removal too; with the same time, the folder's |
 
-Each version that lost is kept in a `replaced` snapshot.
+Each version that lost is kept in a `replaced` snapshot, written before
+anything else changes.
+
+| When | What is done |
+|---|---|
+| the app opens with access to the folder, the folder is connected, access is given again, or a copy failed before | every record is compared |
+| the user changes something | the browser is written first, then the files of the changed records. Nothing is "replaced": the old version is the user's own. When a file is not the version that was changed, another browser wrote it, and every record is compared |
+
+| A record that could not be read | Result |
+|---|---|
+| `version` is newer, on either side | never written over |
+| damaged, and the other side has the record | its text goes into the `replaced` snapshot, then it is replaced |
+| damaged, and the other side does not | left alone, and counted |
+
+- Copies run one at a time, also over several tabs (the browser's lock
+  `bdo-combo:folder`).
+- Every file is read back after it is written.
+- A failed copy never undoes what the browser saved.
+
+## Files with many records
+
+Snapshots and exported files have the same shape:
+
+| field | required | values |
+|---|---|---|
+| `format` | yes | `bdo-combo-snapshot` |
+| `version` | yes | `1`, of this file's shape; each record has its own |
+| `createdAt` | yes | same form as `updatedAt` |
+| `records` | yes | records, removed ones too |
+| `damaged` | no | the text of entries that could not be read, by id |
+
+| File | Holds | Written |
+|---|---|---|
+| `snapshots\2026-12-19 14-32-05.123 day.json` | every record of the folder | before the first change of a day |
+| `snapshots\2026-12-19 14-32-05.123 replaced.json` | versions that were replaced | before a comparison or an import replaces them |
+| `bdo-combo-data 2026-12-19.json` | every record of the browser | by Export |
+| `bdo-combo-data 2026-12-19 replaced.json` | versions that an import replaces | before an import with no folder, if the user wants it |
+
+Names use the computer's own time. The newest 10 snapshots of each kind are
+kept. Only files with exactly such a name are ever removed.
+
+Importing a file and restoring a snapshot do the same:
+
+| The file has | Result |
+|---|---|
+| a record the browser does not have, or has removed | added |
+| a record with other `data` | replaces the one in the browser |
+| a record with the same `data` | nothing |
+| a removed record, or no record for an item | nothing: the item stays |
+
+What is written gets a new `updatedAt`, later than the version it replaces. A
+file with a newer `version`, its own or a record's, is refused whole. Damaged
+records in it are left out and counted.
 
 ## Old formats
 

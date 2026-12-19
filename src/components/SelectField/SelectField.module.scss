@@ -5,6 +5,25 @@
   max-width: 100%;
 }
 
+.fill {
+  min-width: 0;
+
+  .box,
+  .value {
+    min-width: 0;
+  }
+
+  .combobox,
+  .text {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .value {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .label {
   font-size: var(--text-14);
   font-weight: var(--weight-500);
@@ -55,6 +74,10 @@
   align-items: center;
   gap: var(--space-8);
   white-space: nowrap;
+}
+
+.placeholder {
+  color: var(--color-quiet-text);
 }
 
 .sizer {

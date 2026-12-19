@@ -1,0 +1,28 @@
+.parts {
+  margin: 0;
+  border-bottom: var(--line-1) solid var(--color-line);
+}
+
+.part {
+  padding: var(--space-12) 0;
+  border-top: var(--line-1) solid var(--color-line);
+
+  dt {
+    font-weight: var(--weight-600);
+  }
+
+  dd {
+    margin: 0;
+    color: var(--color-quiet-text);
+  }
+}
+
+.path {
+  display: block;
+  overflow-wrap: anywhere;
+  color: var(--color-text);
+}
+
+.choose {
+  margin: 0;
+}

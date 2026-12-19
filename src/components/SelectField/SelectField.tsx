@@ -22,6 +22,10 @@ export type SelectFieldProps = {
    * the one already chosen (Order by on Browse turns the order round then).
    */
   onChange: (value: string) => void
+  /** Shown in quiet text while `value` is none of the options, such as "Choose a class". */
+  placeholder?: string
+  /** As wide as the place it is in, instead of its longest option. */
+  fill?: boolean
 }
 
 // Letters typed within this time search the options as one word.
@@ -48,7 +52,7 @@ function OptionText({ option }: { option: SelectOption }) {
  * `Toggle` for on and off. Keys as the ARIA select-only combobox: arrows,
  * Home, End, Page Up and Down, Enter, Space, Escape, Tab and typing letters.
  */
-export function SelectField({ label, options, value, onChange }: SelectFieldProps) {
+export function SelectField({ label, options, value, onChange, placeholder, fill }: SelectFieldProps) {
   const id = useId()
   const labelId = `${id}label`
   const listId = `${id}list`
@@ -59,10 +63,9 @@ export function SelectField({ label, options, value, onChange }: SelectFieldProp
   const fieldRef = useRef<HTMLDivElement>(null)
   const typed = useRef({ text: '', at: 0 })
 
-  const chosenIndex = Math.max(
-    0,
-    options.findIndex((option) => option.value === value),
-  )
+  const found = options.findIndex((option) => option.value === value)
+  const empty = found === -1 && placeholder !== undefined
+  const chosenIndex = Math.max(0, found)
   const last = options.length - 1
 
   useEffect(() => {
@@ -142,7 +145,7 @@ export function SelectField({ label, options, value, onChange }: SelectFieldProp
   }
 
   return (
-    <div className={styles.field}>
+    <div className={fill ? `${styles.field} ${styles.fill}` : styles.field}>
       <span id={labelId} className={styles.label} onClick={() => fieldRef.current?.focus()}>
         {label}
       </span>
@@ -164,8 +167,9 @@ export function SelectField({ label, options, value, onChange }: SelectFieldProp
           {/* Every option sits in the same place, so the field is as wide as
               the longest one; only the chosen one shows. */}
           <span className={styles.value}>
+            {empty && <span className={`${styles.text} ${styles.placeholder}`}>{placeholder}</span>}
             {options.map((option, index) =>
-              index === chosenIndex ? (
+              index === chosenIndex && !empty ? (
                 <span key={option.value} className={styles.text}>
                   <OptionText option={option} />
                 </span>
@@ -186,7 +190,7 @@ export function SelectField({ label, options, value, onChange }: SelectFieldProp
                 id={optionId(index)}
                 role="option"
                 aria-label={option.hint ? `${option.label}, ${option.hint}` : undefined}
-                aria-selected={index === chosenIndex}
+                aria-selected={index === chosenIndex && !empty}
                 className={index === active ? `${styles.option} ${styles.active}` : styles.option}
                 // Keeps focus on the field, so it does not close before the click.
                 onMouseDown={(event) => event.preventDefault()}
@@ -194,7 +198,7 @@ export function SelectField({ label, options, value, onChange }: SelectFieldProp
                 onClick={() => choose(index)}
               >
                 <OptionText option={option} />
-                {index === chosenIndex && (
+                {index === chosenIndex && !empty && (
                   <CheckIcon className={styles.check} weight="bold" aria-hidden />
                 )}
               </li>

@@ -7,16 +7,19 @@ import { readRecord, type SavedRecord } from './savedRecords.ts'
 /** All sites under the same address share one storage (decision 0032, point 11). */
 const PREFIX = 'bdo-combo:item:'
 
+/** An entry the check refused, with its text as it is. */
+export type Unreadable = { id: string; reason: 'newer' | 'damaged'; text: string }
+
 export type SavedSnapshot = {
   records: readonly SavedRecord[]
   /** Entries the check refused. They are kept as they are. */
-  unreadable: number
+  unreadable: readonly Unreadable[]
 }
 
 /** `full`: no room left. `off`: the browser keeps nothing for this site. */
 export type WriteRefusal = 'full' | 'off'
 
-const EMPTY: SavedSnapshot = { records: [], unreadable: 0 }
+const EMPTY: SavedSnapshot = { records: [], unreadable: [] }
 
 /**
  * The records in a storage. `storage` is a function because a browser with
@@ -30,13 +33,15 @@ export function savedStore(storage: () => Storage) {
     try {
       const from = storage()
       const records: SavedRecord[] = []
-      let unreadable = 0
+      const unreadable: Unreadable[] = []
       for (let i = 0; i < from.length; i++) {
         const key = from.key(i)
         if (!key?.startsWith(PREFIX)) continue
-        const result = readRecord(from.getItem(key) ?? '')
-        if (result.ok && key === PREFIX + result.record.id) records.push(result.record)
-        else unreadable++
+        const id = key.slice(PREFIX.length)
+        const text = from.getItem(key) ?? ''
+        const result = readRecord(text)
+        if (result.ok && id === result.record.id) records.push(result.record)
+        else unreadable.push({ id, reason: result.ok ? 'damaged' : result.reason, text })
       }
       return { records, unreadable }
     } catch {
@@ -56,6 +61,9 @@ export function savedStore(storage: () => Storage) {
 
   return {
     read: (): SavedSnapshot => (snapshot ??= load()),
+
+    /** What is in the storage now, also when another tab's change was not announced yet. */
+    readAgain: (): SavedSnapshot => (snapshot = load()),
 
     /** Calls `listener` after every change, also one made in another tab. */
     subscribe(listener: () => void) {
@@ -98,6 +106,8 @@ export function savedStore(storage: () => Storage) {
     },
   }
 }
+
+export type SavedStore = ReturnType<typeof savedStore>
 
 /** The app's saved records. */
 export const saved = savedStore(() => window.localStorage)

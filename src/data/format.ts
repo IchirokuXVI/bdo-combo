@@ -29,3 +29,21 @@ export function change(value: number): string {
   const text = `${Math.abs(value * 100).toFixed(1)}%`
   return value < 0 ? `-${text}` : `+${text}`
 }
+
+const time = (at: Date) =>
+  at.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+const day = (at: Date) =>
+  at.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+
+/** `19 December 2026, 14:32`. */
+export function dayAndTime(at: Date): string {
+  return `${day(at)}, ${time(at)}`
+}
+
+/** `today at 14:32`, `yesterday at 21:05` or `on 17 December 2026 at 19:02`. */
+export function sinceWhen(at: Date, now: Date): string {
+  const yesterday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1)
+  if (day(at) === day(now)) return `today at ${time(at)}`
+  if (day(at) === day(yesterday)) return `yesterday at ${time(at)}`
+  return `on ${day(at)} at ${time(at)}`
+}

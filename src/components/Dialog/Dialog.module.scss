@@ -34,6 +34,21 @@
   background: var(--color-panel);
 }
 
+.panel.wide {
+  max-width: var(--width-dialog-wide);
+
+  @include phone {
+    padding: var(--space-16);
+  }
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+}
+
 .title {
   @include title-font(var(--text-28));
   margin: 0;

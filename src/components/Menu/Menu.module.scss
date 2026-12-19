@@ -44,6 +44,11 @@
   font-family: var(--font-text);
   font-size: var(--text-16);
   font-weight: var(--weight-600);
+
+  // As wide as the place the page gives it.
+  @include phone {
+    width: 100%;
+  }
 }
 
 // Opens under its button, to the left, so it stays inside the bar's edge.

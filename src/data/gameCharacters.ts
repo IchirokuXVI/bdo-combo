@@ -1,0 +1,81 @@
+// Reads the characters from the game's settings folder, and nothing else of
+// it. Where they are: docs/research/ui-file/format.md. It never writes.
+
+/** A character as the game's files know it: no name and no class. */
+export type GameCharacter = { account: string; number: string }
+
+/** Windows does not tell `gameVariable.xml` from `gamevariable.xml`; the browser does. */
+async function child(folder: FileSystemDirectoryHandle, name: string) {
+  for await (const [found, handle] of folder.entries()) {
+    if (found.toLowerCase() === name.toLowerCase()) return handle
+  }
+  return undefined
+}
+
+async function childFile(folder: FileSystemDirectoryHandle, name: string) {
+  const handle = await child(folder, name)
+  return handle?.kind === 'file' ? (handle as FileSystemFileHandle).getFile() : undefined
+}
+
+async function childFolder(folder: FileSystemDirectoryHandle, name: string) {
+  const handle = await child(folder, name)
+  return handle?.kind === 'directory' ? (handle as FileSystemDirectoryHandle) : undefined
+}
+
+/** The folders named with a number: accounts, servers and characters. */
+async function numbered(folder: FileSystemDirectoryHandle) {
+  const folders: FileSystemDirectoryHandle[] = []
+  for await (const [name, handle] of folder.entries()) {
+    if (handle.kind === 'directory' && /^\d+$/.test(name)) {
+      folders.push(handle as FileSystemDirectoryHandle)
+    }
+  }
+  return folders
+}
+
+/** The character numbers of an account's file, in the game's order. */
+export function characterOrder(accountFile: string): string[] {
+  const block = /<CharacterOrderList[ >][\s\S]*?<\/CharacterOrderList>/.exec(accountFile)?.[0] ?? ''
+  return [...block.matchAll(/CharacterNo="(\d+)" Order="(\d+)"/g)]
+    .sort((a, b) => Number(a[2]) - Number(b[2]))
+    .map(([, number]) => number)
+}
+
+export const isGameFolder = async (folder: FileSystemDirectoryHandle) =>
+  (await childFolder(folder, 'UserCache')) !== undefined
+
+/** Every character, in the game's order; the account played last comes first. */
+export async function readCharacters(game: FileSystemDirectoryHandle): Promise<GameCharacter[]> {
+  const userCache = await childFolder(game, 'UserCache')
+  const accounts: { played: number; characters: GameCharacter[] }[] = []
+  for (const account of userCache ? await numbered(userCache) : []) {
+    const file = await childFile(account, 'gamevariable.xml')
+    if (!file) continue
+    const found = new Set<string>()
+    for (const server of await numbered(account)) {
+      for (const character of await numbered(server)) {
+        if (await childFile(character, 'gamevariable.xml')) found.add(character.name)
+      }
+    }
+    const ordered = characterOrder(await file.text()).filter((number) => found.has(number))
+    accounts.push({
+      played: file.lastModified,
+      characters: [...new Set([...ordered, ...found])].map((number) => ({
+        account: account.name,
+        number,
+      })),
+    })
+  }
+  return accounts.sort((a, b) => b.played - a.played).flatMap(({ characters }) => characters)
+}
+
+/** A character's face picture, made small: the file is about 2 MB. Nothing when it has none. */
+export async function readFace(
+  game: FileSystemDirectoryHandle,
+  number: string,
+): Promise<ImageBitmap | undefined> {
+  const pictures = await childFolder(game, 'FaceTexture')
+  const file = pictures && (await childFile(pictures, `${number}.bmp`))
+  // Twice the size it is drawn at, for screens with small pixels.
+  return file && createImageBitmap(file, { resizeWidth: 224, resizeQuality: 'high' })
+}

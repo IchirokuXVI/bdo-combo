@@ -95,6 +95,8 @@ const isObject = (value: unknown): value is Json =>
   typeof value === 'object' && value !== null && !Array.isArray(value)
 const isText = (value: unknown): value is string => typeof value === 'string'
 const isFilled = (value: unknown): value is string => isText(value) && value !== ''
+/** An id is also a file name in the folder, so it holds nothing a path could use. */
+const isId = (value: unknown): value is string => isText(value) && /^[\w-]+$/.test(value)
 const isOptional = (value: unknown, check: (value: unknown) => boolean) =>
   value === undefined || check(value)
 const isListOf = (value: unknown, check: (value: unknown) => boolean) =>
@@ -176,7 +178,7 @@ export function readRecord(text: string): ReadResult {
   }
 
   const record = value as Json
-  if (!isFilled(record.id) || !isTime(record.updatedAt)) return damaged
+  if (!isId(record.id) || !isTime(record.updatedAt)) return damaged
   if (!isText(record.kind) || !Object.hasOwn(DATA_CHECKS, record.kind)) return damaged
   const valid =
     record.deletedAt !== undefined
@@ -208,7 +210,7 @@ function create<K extends RecordKind>(
 }
 
 /** The time of a change: now, or the old time plus 1 ms when the clock went back. */
-function later(record: SavedRecord, now: Date): string {
+export function later(record: SavedRecord, now: Date): string {
   return new Date(Math.max(now.getTime(), Date.parse(record.updatedAt) + 1)).toISOString()
 }
 
@@ -340,10 +342,51 @@ export function removeItem(
     })
 }
 
+/**
+ * A character with the name and class the user gave it. Its id comes from its
+ * number, so two browsers make the same record, and one removed before comes
+ * back as a later version of it.
+ */
+export function saveCharacter(
+  records: readonly SavedRecord[],
+  data: CharacterData,
+  now: Date,
+): LiveRecord<'character'> {
+  const id = `character-${data.number}`
+  const before = records.find((record) => record.id === id)
+  const record = create('character', data, { now, newId: () => id })
+  return before ? { ...record, updatedAt: later(before, now) } : record
+}
+
+/** The saved combos and layouts that have a character. */
+export function itemsOf(records: readonly SavedRecord[], characterId: string): SavedItem[] {
+  return records
+    .filter((record) => isLive(record, 'combo', 'layout'))
+    .filter(({ data }) => data.characters.includes(characterId))
+}
+
+/** Removes a character and takes it off its items, which stay (decision 0034, point 6). */
+export function removeCharacter(
+  records: readonly SavedRecord[],
+  id: string,
+  now: Date,
+): SavedRecord[] {
+  return [
+    ...removeItem(records, id, now),
+    ...itemsOf(records, id).map((item) =>
+      changeItem(
+        item,
+        { name: item.data.name, characters: item.data.characters.filter((one) => one !== id) },
+        now,
+      ),
+    ),
+  ]
+}
+
 // -------------------------------------------------------------- comparing
 
 /** Whether two values read from JSON are the same; the order of fields does not count. */
-function same(a: unknown, b: unknown): boolean {
+export function same(a: unknown, b: unknown): boolean {
   if (Array.isArray(a) && Array.isArray(b)) {
     return a.length === b.length && a.every((value, i) => same(value, b[i]))
   }
