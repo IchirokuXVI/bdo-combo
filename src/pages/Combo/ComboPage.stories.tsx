@@ -55,6 +55,7 @@ const meta = preview.meta({
       current: 'automatic',
       onUse: fn(async (): Promise<ScreenshotRefusal | undefined> => undefined),
     },
+    keyboard: { choice: 'qwerty', onChange: fn() },
     tab: 'combo',
     onTabChange: fn(),
   },
@@ -63,7 +64,7 @@ const meta = preview.meta({
 /** Mock 2, stopped: 104,670 %/s, 9.62 s, 1,006,928%, 21 skills; every slot in view. */
 export const C1ComboTab = meta.story({ name: 'C1, Combo tab' })
 
-/** Mock 3: C1 to C20 and Q1 to Q20, with no key column yet. */
+/** Mock 3: C1 to C20 and Q1 to Q20. A ready-made layout has no keys. */
 export const C1LayoutTab = meta.story({ name: 'C1, Layout tab', args: { tab: 'layout' } })
 
 /** Mock 2 at 2.40 s: Fox Claw lit, its row marked, the cooldowns of the skills before. */
@@ -322,6 +323,42 @@ export const ChangeASkillsText = meta.story({
     await expect(canvas.getByRole('button', { name: 'C10, Black Moonlight, LMB' })).toBeVisible()
     await userEvent.click(canvas.getByRole('button', { name: 'Save changes' }))
     await expect(canvas.getByRole('button', { name: 'Saved' })).toBeVisible()
+  },
+})
+
+/**
+ * Q7 gets 8 from the list and Q8 gets ALT + 8 from its box: two keys. Then 8
+ * goes to Q8, and Q7 is left with none. Show skill inputs adds no text to them.
+ */
+export const SetTheKeys = meta.story({
+  name: 'Set the keys of quick slots',
+  args: onLayoutTab,
+  render: (args) => <SavedLayout {...args} records={copy} />,
+  play: async ({ canvas, userEvent }) => {
+    const press = (name: string | RegExp) =>
+      userEvent.click(canvas.getByRole('button', { name }))
+    const pressSwitch = (name: string) => userEvent.click(canvas.getByRole('switch', { name }))
+    await press('Set key of Q7')
+    await press('8')
+    await press('Use key')
+    await expect(canvas.getByRole('button', { name: 'Q7, Target Chase, 8' })).toBeVisible()
+
+    await press('Q8, Ninja Step')
+    await press('Set key')
+    await pressSwitch('Use ALT combination')
+    await press('ALT + 8')
+    await press('Use key')
+    await press('Save changes')
+    await press('Layout options')
+    await pressSwitch('Show skill inputs')
+    await expect(canvas.getByRole('button', { name: 'Q7, Target Chase, 8' })).toBeVisible()
+    await expect(canvas.getByRole('button', { name: 'Q8, Ninja Step, ALT + 8' })).toBeVisible()
+
+    await press('ALT + 8, change the key of Q8')
+    await pressSwitch('Use ALT combination')
+    await press('Use key')
+    await expect(canvas.getByRole('button', { name: 'Q8, Ninja Step, 8' })).toBeVisible()
+    await expect(canvas.getByRole('button', { name: 'Q7, Target Chase' })).toBeVisible()
   },
 })
 

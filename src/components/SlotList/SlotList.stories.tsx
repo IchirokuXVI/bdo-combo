@@ -1,6 +1,5 @@
 import { expect, fn } from 'storybook/test'
 import preview from '../../../.storybook/preview'
-import { Button } from '../Button/Button.tsx'
 import { comboPageData } from '../../data/comboPage.ts'
 import { layoutPageData } from '../../data/comboPage.ts'
 import { setSkill } from '../../data/layoutEditing.ts'
@@ -9,6 +8,17 @@ import { SlotList } from './SlotList.tsx'
 
 // C1's layout, with the inputs of its link (layouts.json, skills.json).
 const layout = comboPageData('ninja-succession', 'C1')!.layout!
+
+const hotkeys: Readonly<Record<string, string>> = {
+  Q1: '1',
+  Q2: '2',
+  Q3: '3',
+  Q6: 'F4',
+  Q7: '8',
+  Q8: 'ALT + 8',
+  Q12: 'ALT + F12',
+}
+const quickSlots = layout.quickSlots.map((slot) => ({ ...slot, hotkey: hotkeys[slot.name] }))
 
 const meta = preview.meta({
   component: SlotList,
@@ -20,14 +30,27 @@ export const CooldownSlotsOfC1 = meta.story({ name: 'Cooldown slots of C1' })
 
 /**
  * 13 of 20 used. Shadow Clone and the other skills with no skill data show
- * their name only (decision 0027). No key column until keys can be set.
+ * their name only (decision 0027). Story data: seven of them have a key (mock 54).
  */
 export const QuickSlotsOfC1 = meta.story({
   name: 'Quick slots of C1',
+  args: { title: 'Quick slots', slots: quickSlots },
+})
+
+/** Mock 54: the key is a button of its own; a slot that is not on the layout has none. */
+export const QuickSlotsUnlocked = meta.story({
+  name: 'Quick slots, unlocked',
   args: {
     title: 'Quick slots',
-    slots: layout.quickSlots,
-    action: <Button kind="unavailable">Import my keybinds</Button>,
+    slots: quickSlots,
+    editing: { selected: 'Q8', onPress: fn(), onPressKey: fn() },
+  },
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'ALT + 8, change the key of Q8' }))
+    await expect(args.editing!.onPressKey).toHaveBeenLastCalledWith('Q8')
+    await userEvent.click(canvas.getByRole('button', { name: 'Set key of Q11' }))
+    await expect(args.editing!.onPressKey).toHaveBeenLastCalledWith('Q11')
+    await expect(args.editing!.onPress).not.toHaveBeenCalled()
   },
 })
 
@@ -50,7 +73,7 @@ const changed = layoutPageData(c1.id, COMBO_SOURCES, {
 export const Unlocked = meta.story({
   args: {
     slots: changed.cooldownSlots,
-    editing: { selected: 'C2', onPress: fn() },
+    editing: { selected: 'C2', onPress: fn(), onPressKey: fn() },
   },
   play: async ({ args, canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: /^C1 Red Rain Also in slot C/ }))
@@ -62,5 +85,5 @@ export const Unlocked = meta.story({
 
 export const Phone = meta.story({
   globals: { viewport: { value: 'phone' } },
-  args: { title: 'Quick slots', slots: layout.quickSlots },
+  args: { title: 'Quick slots', slots: quickSlots },
 })

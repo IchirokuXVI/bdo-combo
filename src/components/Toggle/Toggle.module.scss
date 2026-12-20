@@ -67,3 +67,14 @@
     background: var(--color-quiet-text);
   }
 }
+
+.text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.help {
+  color: var(--color-quiet-text);
+  font-size: var(--text-14);
+}

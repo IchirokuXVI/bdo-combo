@@ -39,7 +39,9 @@ function OptionText({ option }: { option: SelectOption }) {
           {option.icon}
         </span>
       )}
-      <span>{option.label}</span>
+      <span className={styles.name} data-label={option.label}>
+        {option.label}
+      </span>
       {option.hint && <span className={styles.readerOnly}>, {option.hint}</span>}
     </>
   )
@@ -198,9 +200,8 @@ export function SelectField({ label, options, value, onChange, placeholder, fill
                 onClick={() => choose(index)}
               >
                 <OptionText option={option} />
-                {index === chosenIndex && !empty && (
-                  <CheckIcon className={styles.check} weight="bold" aria-hidden />
-                )}
+                {/* In every row, so the list is as wide whichever is chosen. */}
+                <CheckIcon className={styles.check} weight="bold" aria-hidden />
               </li>
             ))}
           </ul>

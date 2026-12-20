@@ -1,5 +1,6 @@
 import { PlusIcon } from '@phosphor-icons/react'
 import {
+  Fragment,
   useEffect,
   useLayoutEffect,
   useRef,
@@ -33,8 +34,10 @@ export type ViewSlot = {
   icon?: string
   /** In how many cooldown slots the skill is, when in more than one. */
   times?: number
-  /** What to press for the skill, or the user's note. */
+  /** What to press for the skill of a cooldown slot, or the user's note. */
   text?: string
+  /** The key of a quick slot, "ALT + 8". */
+  hotkey?: string
   /** The icon's top-left corner from the screen centre, px at UI scale 1.00, touching spacing. */
   dx: number
   dy: number
@@ -103,7 +106,7 @@ const LINE_PX = 16
 const DRAG_PX = 4
 /** The slot box: its width (design standard), its height with a skill, and the room around it. */
 const BOX = { width: 264, height: 184, gap: 12, edge: 8 }
-/** On icons smaller than this on the screen, no text is drawn (app-screens.md). */
+/** On icons smaller than this on the screen, no text and no key is drawn (app-screens.md). */
 const MIN_TEXT_ICON_PX = 44
 /** The game's text size under a slot, px at UI scale 1.00 (format.md, "Input guide"). */
 const TEXT = 14
@@ -191,7 +194,8 @@ function lines(from: number, to: number, gap: number, minor: boolean) {
 function slotLabel(slot: ViewSlot, texts: boolean, play?: SlotPlay) {
   const text = texts && slot.text ? `, ${slot.text}` : ''
   const twice = slot.times ? `, in ${slot.times} cooldown slots` : ''
-  const name = `${slot.name}, ${slot.skillName ?? 'no skill yet'}${text}${twice}`
+  const hotkey = slot.hotkey ? `, ${slot.hotkey}` : ''
+  const name = `${slot.name}, ${slot.skillName ?? 'no skill yet'}${hotkey}${text}${twice}`
   if (play?.current) return `${name}, pressed now`
   if (play?.seconds !== undefined) return `${name}, ${play.seconds} s of cooldown left`
   return name
@@ -204,9 +208,10 @@ function slotLabel(slot: ViewSlot, texts: boolean, play?: SlotPlay) {
  * two fingers zoom it, and it says how many slots are left outside. While a
  * combo plays, the current slot has an amber ring and used slots their
  * cooldown. With `texts`, each skill's text is one whole line under its icon,
- * as in the game, also where it covers other icons. Quickslots show their name. With `editing`, every slot shows its
- * name and can be dragged, selected with a press, and moved with the arrow
- * keys. Use `LayoutMiniature` on a card.
+ * as in the game, also where it covers other icons. A quick slot shows its key
+ * at the top of its icon, over the texts. With `editing`, every slot with no
+ * key to show has its name, and each can be dragged, selected with a press,
+ * and moved with the arrow keys. Use `LayoutMiniature` on a card.
  */
 export function LayoutView({
   label,
@@ -493,7 +498,7 @@ export function LayoutView({
   }
 
   const scale = width > 0 ? width / shown.width : 0
-  const textsFit = texts && ICON * scale >= MIN_TEXT_ICON_PX
+  const wordsFit = ICON * scale >= MIN_TEXT_ICON_PX
   const columnGap = GRID * (1 + spacing.columns / 100)
   const rowGap = GRID * (1 + spacing.rows / 100)
 
@@ -582,7 +587,7 @@ export function LayoutView({
                 {state.seconds}
               </span>
             )}
-            {(editing || slot.name.startsWith('Q')) && (
+            {editing && !(slot.hotkey && wordsFit) && (
               <span aria-hidden="true" className={styles.name}>
                 {slot.name}
               </span>
@@ -615,7 +620,8 @@ export function LayoutView({
         )
       })}
       {/* After every slot: a text covers the icon under its own. The labels say them. */}
-      {textsFit &&
+      {texts &&
+        wordsFit &&
         drawn.map(
           (slot) =>
             slot.text &&
@@ -627,6 +633,29 @@ export function LayoutView({
                 style={{ ...place({ ...slot, dy: slot.dy + ICON }), fontSize: TEXT * scale }}
               >
                 {slot.text}
+              </span>
+            ),
+        )}
+      {/* Over the texts, so a key can always be read. */}
+      {wordsFit &&
+        drawn.map(
+          (slot) =>
+            slot.hotkey && (
+              <span
+                key={`${slot.name}hotkey`}
+                aria-hidden="true"
+                className={styles.hotkey}
+                style={place(slot)}
+              >
+                <span>
+                  {/* Too wide for its icon, it breaks after the "+" only. */}
+                  {slot.hotkey.split(/(?<=\+) /).map((part, i) => (
+                    <Fragment key={part}>
+                      {i > 0 && ' '}
+                      <span className={styles.part}>{part}</span>
+                    </Fragment>
+                  ))}
+                </span>
               </span>
             ),
         )}

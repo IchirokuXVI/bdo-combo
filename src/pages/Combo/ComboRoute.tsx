@@ -16,6 +16,7 @@ import { itemPath } from '../../data/browse.ts'
 import { savedCopy } from '../../data/savedRecords.ts'
 import { chooseScreenshot, useScreenshot } from '../../data/screenshot.ts'
 import { useSaved } from '../../data/savedStore.ts'
+import { useKeyboard } from '../../data/userKeyboard.ts'
 import type { NotSavedReason } from '../../components/NotSavedMessage/NotSavedMessage.tsx'
 import { ComboPage, type ComboPageProps, type ComboPageTab } from './ComboPage.tsx'
 import { UNLOCKED, type OpenState } from './openState.ts'
@@ -29,15 +30,19 @@ const onPhone = () => window.matchMedia('(max-width: 767px)').matches
 
 /** The page with its tab kept in the address, as `?tab=layout`. */
 function PageWithTab(
-  props: Omit<ComboPageProps, 'back' | 'tab' | 'onTabChange' | 'screenshot'> & { from: 'browse' | 'library' },
+  props: Omit<ComboPageProps, 'back' | 'tab' | 'onTabChange' | 'screenshot' | 'keyboard'> & {
+    from: 'browse' | 'library'
+  },
 ) {
   const { from, ...page } = props
   const { choice, picture } = useScreenshot()
+  const keyboard = useKeyboard()
   const [params, setParams] = useSearchParams()
   const tab: ComboPageTab = params.get('tab') === 'layout' ? 'layout' : 'combo'
   return (
     <ComboPage
       {...page}
+      keyboard={keyboard}
       back={
         from === 'browse'
           ? { href: `${base}#/${lastSearch('browse')}`, label: 'Back to Browse' }

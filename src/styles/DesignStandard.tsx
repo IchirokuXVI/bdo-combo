@@ -13,6 +13,7 @@ const COLOURS = [
   ['text', 'Text', 'Text, fill of a pressed button'],
   ['accent', 'Accent', 'The main action, on, the current skill'],
   ['faster', 'Faster', 'Only the time of a skill made faster by the one before'],
+  ['in-use', 'In use', 'Only a key in use in the key picker'],
   ['black', 'Black', 'Bars beside a screenshot, the edge under the title line, shadows'],
 ] as const
 

@@ -21,6 +21,7 @@ browser's storage), `src/data/snapshots.ts` (files with many records),
 | `Documents\Black Desert\bdo-combo-data\` | `items\<record id>.json` | one record |
 | the same folder | `snapshots\<date and time> day.json`, `... replaced.json` | many records, see "Files with many records" |
 | local storage | `bdo-combo:screenshot` | the picture behind every layout: `none`, `own <image id>`, or no entry for Automatic; not a record |
+| local storage | `bdo-combo:keyboard` | the keyboard drawn to set the key of a quick slot: `qwerty`, `azerty`, `qwertz`, or no entry for Automatic; not a record |
 | IndexedDB `bdo-combo`, store `remembered` | `screenshot <image id>` | the user's image, its smaller copy and its size; not a record, so neither export nor the folder has it |
 | the same store | `folder`, `lastCopy` | the folder the user chose, and when the two sides were last the same; not records |
 | session storage | `bdo-combo:search:browse`, `bdo-combo:search:library` | the last filters of the page, for the back link; not a record |
@@ -45,7 +46,7 @@ browser's storage), `src/data/snapshots.ts` (files with many records),
 | `class`, `spec` | yes | not empty; they need no data in the app ([decision 0027](decisions/0027-combos-and-layouts-without-skill-data.md)) |
 | `from` | no | the ready-made item it was copied from: `ninja-succession/C1`, `ninja-succession:c1` |
 | `characters` | yes | ids of character records, none or more |
-| `entry` | yes | of a combo: its entry in `combos.json` without `id` and `name`; `kind` is `combo` or `loop`. Of a layout: `cd`, `qs` and the optional `inputs` of `layouts.json`, where the `skill` of a slot may also be `null`: no skill chosen yet. Fields: [research-data-files.md](research-data-files.md) |
+| `entry` | yes | of a combo: its entry in `combos.json` without `id` and `name`; `kind` is `combo` or `loop`. Of a layout: `cd`, `qs` and the optional `inputs` of `layouts.json`, where the `skill` of a slot may also be `null`: no skill chosen yet, and the optional `keys`, see "The keys of quick slots". Other fields: [research-data-files.md](research-data-files.md) |
 
 ### `data` of a link
 
@@ -90,7 +91,9 @@ The browser keeps records in no order, so the order is worked out
  "updatedAt": "2026-12-19T10:16:00.000Z",
  "data": {"name": "New layout", "class": "Ninja", "spec": "Succession",
   "characters": [],
-  "entry": {"cd": [{"slot": 15, "skill": "BH", "dx": -450, "dy": -200}], "qs": []}}}
+  "entry": {"cd": [{"slot": 15, "skill": "BH", "dx": -450, "dy": -200}],
+   "qs": [{"slot": 7, "skill": "TC", "dx": 250, "dy": -225}],
+   "keys": {"7": {"keyCode": 56, "alt": true}}}}}
 ```
 
 ```json
@@ -119,6 +122,24 @@ A removed combo:
  "deletedAt": "2026-12-19T12:00:00.000Z"}
 ```
 
+## The keys of quick slots
+
+`keys` of a layout's `entry`: quick slot number, 1 to 20 → its key
+([decision 0037](decisions/0037-quick-slot-keys.md)).
+
+| Field | Required | Values |
+|---|---|---|
+| `keyCode` | yes | the game's code, a Windows key code ([format.md](../docs/research/ui-file/format.md)): F1 to F12 are 112 to 123, 0 to 9 are 48 to 57, A to Z are 65 to 90, Tab 9, left Shift 16, Space 32, `/` 191 |
+| `alt` | no | `true`: together with ALT. Not with F4, Tab, Space or left Shift, which Windows uses itself |
+
+- A quick slot with no key has no entry, and `keys` is left out when no slot
+  has one.
+- Two quick slots never have the same `keyCode` and `alt`. 8 and ALT + 8 are
+  two keys.
+- The key belongs to the slot: it stays when the skill changes, and goes when
+  the slot is removed.
+- A record that breaks one of these counts as one that cannot be read.
+
 ## Reading
 
 Every record, wherever it comes from, goes through one check.
@@ -143,7 +164,7 @@ The Library says how many could not be read, in the browser and in the folder.
 | Unassign | `deletedAt` in place of the link's `data` |
 | Show on card | `card` on the chosen link, and the link that had it without it |
 | Unlock a ready-made layout | the same as Save a ready-made layout. On the page of a combo, also a link from that combo to the copy when it has none, with the `inputs` and `steps` of the ready-made link if there is one |
-| Save changes of a layout | its `cd`, `qs` and `inputs` (left out when no text is set), in the record as it is now, so a new name is kept. In its saved links, the `steps` of a slot that is gone or holds another skill are dropped |
+| Save changes of a layout | its `cd`, `qs`, `inputs` (left out when no text is set) and `keys` (left out when no key is set), in the record as it is now, so a new name is kept. In its saved links, the `steps` of a slot that is gone or holds another skill are dropped |
 | Edit | `name`, `characters` |
 | Name a character | a character record, or a later version of the one with its number, also when that was removed |
 | Remove a character | `deletedAt` in place of its `data`, and its items without it |

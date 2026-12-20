@@ -10,16 +10,23 @@ export type PopoverProps = {
   lines: readonly string[]
   /** For `aria-describedby` on what it describes. */
   id?: string
+  /** The lines are whole sentences: they wrap at the width of its place, with space between. */
+  sentences?: boolean
 }
 
 /**
  * The light box with the details of what the pointer or the keys are on,
- * such as a bar of the damage chart. Its parent places it. Use a `Menu`
- * for options to choose from.
+ * such as a bar of the damage chart. Its parent places it. To explain a
+ * setting use an `InfoPoint`, which has one. Use a `Menu` for options to
+ * choose from.
  */
-export function Popover({ icon, title, lines, id }: PopoverProps) {
+export function Popover({ icon, title, lines, id, sentences }: PopoverProps) {
   return (
-    <div id={id} role="tooltip" className={styles.popover}>
+    <div
+      id={id}
+      role="tooltip"
+      className={`${styles.popover} ${sentences ? styles.sentences : ''}`}
+    >
       {icon}
       <div className={styles.text}>
         <strong className={styles.title}>{title}</strong>

@@ -1,0 +1,83 @@
+@use '../../styles/mixins' as *;
+
+.keyboard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.row {
+  display: flex;
+  gap: var(--space-4);
+}
+
+// A key two keys wide also takes the space between them, so the columns line up.
+.key,
+.gap {
+  flex: var(--units) 1 calc((var(--units) - 1) * var(--space-4));
+  min-width: 0;
+}
+
+// The gaps of the top row are less than a key wide: their spaces are enough.
+.gap {
+  flex-basis: 0;
+}
+
+.key {
+  @include title-font(var(--text-18));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: var(--space-48);
+  padding: 0;
+  border: var(--line-1) solid var(--color-border);
+  border-radius: var(--corner-control);
+  background: var(--color-page);
+  color: var(--color-text);
+  line-height: 1.1;
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--color-text);
+  }
+
+  &:disabled {
+    border: var(--line-1) dashed var(--color-line);
+    background: none;
+    color: var(--color-quiet-text);
+    cursor: not-allowed;
+  }
+
+  &[aria-pressed='true'] {
+    box-shadow: 0 0 0 var(--line-3) var(--color-accent);
+  }
+
+  &:focus-visible {
+    z-index: 1;
+    outline: var(--line-2) solid var(--color-text);
+    outline-offset: var(--line-3);
+  }
+}
+
+.inUse {
+  border-color: var(--color-in-use);
+  background: color-mix(in srgb, var(--color-in-use) 42%, var(--color-panel));
+}
+
+.user {
+  font-family: var(--font-text);
+  font-weight: var(--weight-500);
+  font-size: var(--text-14);
+}
+
+// Under its key, over the ones below; they can still be pressed.
+.popover {
+  position: absolute;
+  z-index: 2;
+  margin-top: var(--space-8);
+  pointer-events: none;
+}

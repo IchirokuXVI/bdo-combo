@@ -50,6 +50,18 @@ export const TallerThanTheScreen = meta.story({
   },
 })
 
+/** Mock 55: a question that needs the room, with nothing chosen yet. */
+export const Wide = meta.story({
+  args: {
+    title: 'Key for Q11',
+    details: 'Quick slot with Fatal Blow. Choose the key that triggers it.',
+    action: 'Use key',
+    actionUnavailable: true,
+    otherAction: <Button kind="other">Not set</Button>,
+    wide: true,
+  },
+})
+
 export const Phone = meta.story({
   globals: { viewport: { value: 'phone' } },
 })

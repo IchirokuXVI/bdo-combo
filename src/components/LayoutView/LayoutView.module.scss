@@ -171,6 +171,31 @@
   transform: translateY(0.18em);
 }
 
+// The key of a quick slot, at the top of its icon as in the game (mock 54).
+// Never wider than the icon, so it does not cover the slot beside it.
+.hotkey {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+
+  > span {
+    @include title-font(var(--text-14));
+    box-sizing: border-box;
+    max-width: 100%;
+    padding: 0 var(--space-4);
+    background: var(--color-page);
+    color: var(--color-text);
+    line-height: 1.1;
+    text-align: center;
+  }
+}
+
+.part {
+  white-space: nowrap;
+}
+
 .outside {
   position: absolute;
   z-index: 3;

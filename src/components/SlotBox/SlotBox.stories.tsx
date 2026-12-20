@@ -4,7 +4,7 @@ import { SlotBox } from './SlotBox.tsx'
 
 const meta = preview.meta({
   component: SlotBox,
-  args: { name: 'C1', onChangeText: fn(), onChooseSkill: fn(), onRemove: fn() },
+  args: { name: 'C1', onChangeText: fn(), onChangeKey: fn(), onChooseSkill: fn(), onRemove: fn() },
 })
 
 /** Mock 37: a slot just dropped. Both buttons work; there is no text to change yet. */
@@ -19,10 +19,21 @@ export const NoSkillYet = meta.story({
   },
 })
 
-/** One of the longest names. */
+/** One of the longest names. Mock 54: a quick slot has its key in place of the text. */
 export const QuickSlotWithSkill = meta.story({
   name: 'Quick slot with a skill',
-  args: { name: 'Q10', skillName: 'Beheading the Dead' },
+  args: { name: 'Q10', skillName: 'Beheading the Dead', hotkey: 'ALT + F12' },
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'ALT + F12, change the key' }))
+    await expect(args.onChangeKey).toHaveBeenCalledOnce()
+    await expect(args.onChangeText).not.toHaveBeenCalled()
+  },
+})
+
+/** The key is the slot's, so it can be set before the skill. */
+export const QuickSlotWithNoKey = meta.story({
+  name: 'Quick slot with no key',
+  args: { name: 'Q14' },
 })
 
 /** Mock 53: the text of the skill is a button with a pencil; both open its dialog. */

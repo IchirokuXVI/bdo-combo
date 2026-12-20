@@ -18,7 +18,7 @@ screen needs. Where a mock and a decision disagree, the decision wins.
 | Screen | Holds | Decision |
 |---|---|---|
 | Browse (landing page) | Cards of combos and layouts; class filter, loops-only filter, order by DPS or duration; save button | 0011, 0012 |
-| Combo and layout page | Layout or placeholder, showing every slot and able to zoom and move, its controls and menu; Combo tab and Layout tab; quickslot keys; building a layout; opening the combo in the builder | 0013, 0014, 0015, 0020, 0030 |
+| Combo and layout page | Layout or placeholder, showing every slot and able to zoom and move, its controls and menu; Combo tab and Layout tab; quickslot keys; building a layout; opening the combo in the builder | 0013, 0014, 0015, 0020, 0030, 0037 |
 | Layout on the full screen | The layout and the play controls; the only way to see it on a phone | 0013, 0017 |
 | Library (saved items) | Everything the user saved; filter by class and character; apply layout; create a new layout or combo; the state of the copy in the game's folder; Characters and Backups | 0012, 0032, 0033, 0034 |
 | Combo builder | Build a combo or edit an existing one | 0013, 0016 |
@@ -29,6 +29,7 @@ screen needs. Where a mock and a decision disagree, the decision wins.
 | Apply layout | Which preset to overwrite; whether to overwrite the character's cooldown slots; whether to overwrite its quickslots |
 | Change combo, Change layout | The browse page, filtered to what is assigned; assign, unassign, pick which layout shows on the card |
 | Skill of a slot | Which skill the slot shows; a quickslot lists only skills that can go in one |
+| Key of a quick slot | Which key triggers it, or none; see "Quick slot keys" |
 | New layout, from the Library | Class, name (optional), characters of that class (none or more) |
 | Connect folder | Says what the user gets, what the app writes and where, and what it reads; then opens the browser's folder window |
 | Characters | The name and class of each character in the game's folder |
@@ -90,8 +91,8 @@ too far apart to know which slot is which. Drawn in mocks 30, 31, 33 and 37.
 | Part | Does |
 |---|---|
 | Slot names | C1 to C20 for cooldown slots, Q1 to Q20 for quickslots, the same in the picture, the list and every message |
-| Numbers on the picture | every slot shows its name while the layout is unlocked; locked, only quickslots do |
-| Box beside a slot | opens when a slot is dropped, or when a slot is clicked without dragging it. Shows its name and skill, with "Choose skill" and "Remove" |
+| Numbers on the picture | every slot shows its name while the layout is unlocked, except a quick slot that shows its key; locked, no slot does |
+| Box beside a slot | opens when a slot is dropped, or when a slot is clicked without dragging it. Shows its name, its skill, the text of its skill or the key of a quick slot, with "Choose skill" and "Remove" |
 | Same slot marked twice | the selected slot is amber in the picture and in the list |
 | Map in the skill window | a small map of the layout with the slot marked, for when the window was opened from the list |
 
@@ -176,18 +177,17 @@ can still change.
 | Discard is asked for links, the navbar and the browser's Back. On a reload or when the tab is closed the browser asks in its own words. An address typed by hand is not asked about. Agent, 2026-12-19, from the build | layout editing |
 | When the browser refuses to save the changes, a "Not saved" message shows above the layout and the changes stay. Agent, 2026-12-19, from the build | layout editing |
 | The arrow keys move the selected slot, one grid line for each press ([decision 0035](decisions/0035-arrow-keys-move-a-slot.md)) | layout editing |
-| Setting quickslot keys is built together with Import my keybinds, not with layout editing. Owner, 2026-12-19 | Layout tab |
 | The layout options have a switch that shows a text on each skill of the picture: what to press for it, or the user's own note. Owner, 2026-12-19 | layout options, layout view |
-| While the layout is unlocked, the user can choose which input a skill shows, or write any note in its place; it does not have to be a keybind. The text is set for the skill, not the slot: a skill in two slots shows the same text in both. Owner, 2026-12-19 | layout editing |
-| The text of a skill, on the picture and in the list of slots, is the first of these that exists: what the layout sets (its `inputs`), how the skill is pressed in the combo shown (the link's `inputs`), its usual input (`input` in `skills.json`), as if no skill came before it. What the layout sets shows with every combo | layout view, Layout tab |
+| While the layout is unlocked, the user can choose which input a skill shows, or write any note in its place; it does not have to be a keybind. The text is set for the skill, not the slot: a skill in two cooldown slots shows the same text in both. Owner, 2026-12-19 | layout editing |
+| The text of a skill in a cooldown slot, on the picture and in the list of slots, is the first of these that exists: what the layout sets (its `inputs`), how the skill is pressed in the combo shown (the link's `inputs`), its usual input (`input` in `skills.json`), as if no skill came before it. What the layout sets shows with every combo | layout view, Layout tab |
 | The switch is "Show skill inputs", under View grid, and on the full screen's bar left of "Show every slot". Off at the start, works while locked, not saved. Owner, 2026-12-20, mock 53 | layout options, full screen |
 | The texts look as close to the game's as they can: one line centred under the icon, in the game's size and place (`docs/research/ui-file/format.md`, "Input guide"), growing and shrinking with the picture. A text is never cut or wrapped; it may cover other icons, names and texts, as in the game. Owner, 2026-12-20 | layout view |
 | A slot's name is at the bottom centre of its icon, with the texts on or off: the text starts under it, so its own text never covers it. Owner asked for the top or the bottom, 2026-12-20; bottom centre: agent | layout view |
 | On an icon smaller than 44 px on the screen no text is drawn; screen readers hear it at any size while the switch is on. While a skill is on cooldown its seconds show in place of its text. Owner, 2026-12-20, mock 53 | layout view |
-| In the box beside a slot, the text of its skill is a button with a pencil; pressing either opens "Text for <skill>": Default, every other input the app's files give the skill, or My own note, at most 50 characters (agent; the game's own limit is not known). An empty note is the default. Owner, 2026-12-20 | layout editing |
+| In the box beside a cooldown slot, the text of its skill is a button with a pencil; pressing either opens "Text for <skill>": Default, every other input the app's files give the skill, or My own note, at most 50 characters (agent; the game's own limit is not known). An empty note is the default. Owner, 2026-12-20 | layout editing |
 | The box has the same size for every slot: a text too long for the button is cut there with dots. Owner, 2026-12-20 | layout editing |
 | A skill with no text has "No text" on that button; for a slot with no skill the button is not available. Using a text turns the switch on, so the user sees it. Agent, 2026-12-20, from the build | layout editing |
-| A quickslot whose text would be the default "Quick slot" shows its name only. The text of a skill is dropped when its last slot is removed or gets another skill. The cards never show texts | layout view, layout editing, cards |
+| A quick slot shows its key and never a text ([decision 0037](decisions/0037-quick-slot-keys.md)). A text set for a skill that is now only in quick slots is kept, and shows again in a cooldown slot. The text of a skill is dropped when its last slot is removed or gets another skill. The cards never show texts | layout view, layout editing, cards |
 | The navbar shows the number of saved combos and layouts, "Library (4)", and "Library" when there are none | navigation |
 | A combo or layout card with no DPS or duration shows the number of skills instead ([decision 0027](decisions/0027-combos-and-layouts-without-skill-data.md)) | Browse |
 | A card's class line: "Combo", "Combo with 1 layout", "Combo with N layouts", the same with "Loop"; "Layout for 1 combo", "Layout for N combos", and "Layout" for a layout with no combo | Browse |
@@ -201,7 +201,6 @@ can still change.
 | A layout's page has the layout's name as its title and the card's class line ("Layout for 1 combo"); a combo's page has the combo's name. Owner, 2026-12-18 | combo page |
 | The paragraph under the figures is the combo's `about` ([research-data-files.md](research-data-files.md)); with none, no paragraph. Owner, 2026-12-18 | Combo tab |
 | A combo with no times cannot be played: the play controls are "not available" and the bar says "No timings for this combo yet". Now and Next show the first two skills. Owner, 2026-12-18 | combo page |
-| Until quickslot keys can be set, the quickslot list has no key column and "Import my keybinds" is "not available". Owner, 2026-12-18 | Layout tab |
 | The Rows and Columns steppers go from 0% to 100%, in steps of 5%. Owner, 2026-12-18 | combo page |
 | Play speeds 0.25x, 0.5x and 1x; it starts on 1x. Owner, 2026-12-18 | combo page, full screen |
 | View grid changes only what is shown. Snap to grid starts on and is "not available" while the layout is locked; Remove the screenshot is "not available" while there is none. Owner, 2026-12-18 | layout options |
@@ -228,6 +227,41 @@ can still change.
 | A change the browser refuses keeps its dialog open with "Not saved" and why: no room left, storage turned off, or the item removed in another tab. Agent, 2026-12-19, from the build | Save, Edit, New layout, Remove |
 | Saved entries that cannot be read are kept, and the Library says how many: "1 saved item could not be read." Agent, 2026-12-19, from the build | Library |
 | On a phone the Library's cards are arranged as on Browse (mock 15). Agent, 2026-12-19, from the build | Library |
+
+## Quick slot keys
+
+Approved by the owner on 2026-12-20 with mocks 54 to 57. The rules are in
+[decision 0037](decisions/0037-quick-slot-keys.md); what is saved, in
+[saved-data.md](saved-data.md), "The keys of quick slots".
+
+| Detail | Where |
+|---|---|
+| The key is at the top of the quick slot's icon, also on cooldown and on the full screen: "8", "ALT + 8", "Shift" for left Shift. It is above the texts of the slots over it | layout view |
+| On an icon smaller than 44 px on the screen no key is drawn; unlocked, the slot's name takes its place. Screen readers hear the key at any size: "Q8, Ninja Step, ALT + 8" | layout view |
+| With no key: the slot's name while the layout is unlocked, nothing while it is locked | layout view |
+| The list of quick slots has a column with the keys. Unlocked, the key of each slot on the layout is a button, "Set key" with none | Layout tab |
+| Import my keybinds is not built yet, and its place has nothing | Layout tab |
+| The cards never show keys | cards |
+| The window "Key for Q11" opens from the list, and from the box beside the slot, also when the slot has no skill | layout editing |
+
+The window draws the keyboard of the game's "Set Hotkey" window:
+
+| Detail | Rule |
+|---|---|
+| Keys that can be set | F1 to F12, 0 to 9, A to Z, Tab, left Shift, Space and `/`. The others are drawn and cannot be pressed |
+| With "Use ALT combination" on | not F4, Tab, Space or left Shift. The option starts on when the slot has a key with ALT, else off |
+| Under "Use ALT combination" | "Not officially supported by the game", then an info icon. It opens with the pointer, the focus or a tap, and says that the game does not let you set such a key, that its quick slot does not show ALT, and that the game removes ALT + 8 when 8 is set for another quick slot there. Escape closes it and not the window. Owner, 2026-12-20 |
+| In use | red, with the slot that has it. With ALT on, only the keys used with ALT are red, and the other way round |
+| Letters | those of the user's keyboard: what the browser tells (Chrome, Edge), else QWERTY. "Keyboard" offers Automatic, QWERTY, AZERTY and QWERTZ, kept in this browser. The game's code follows the letter, not the place: on AZERTY the key beside Tab is A, 65 |
+| Number row | 1 to 0 on every keyboard |
+| `/` | only on a keyboard where the key left of right Shift types it. Its code on others is `unverified` |
+| Choosing | a press on a drawn key, or Tab, the arrow keys and Space. Pressing the real key chooses nothing, so Tab, Space and Escape keep their job |
+| Under the keyboard | one box always says what is chosen and what it changes, such as "8 is the key of Q7, Target Chase. If you use it here, Q7 is left with no key." |
+| Not set | takes the key away; available when the slot has one |
+| Use key | available once something else is chosen. It changes the layout; Save changes saves it, as every change to a layout |
+
+Select character (mocks 55 to 57) is not built yet. Until then only the keys
+of the layout's other quick slots are red.
 
 ## Change combo and Change layout
 
@@ -323,7 +357,6 @@ Added while building it, 2026-12-19 (agent):
   `%USERPROFILE%\Documents\Black Desert` in mock 40. That the browser's
   folder window accepts it is `unverified`, and it is wrong when OneDrive has
   moved Documents.
-- Can the app write quickslot keys to the game? Not tried yet.
 - How sharing works while everything is local. The mocks show a disabled
   button.
 - Is a loop that breaks at its restart shown grey from the first skill?

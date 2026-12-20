@@ -8,7 +8,8 @@ The parts and rules every screen is built from
 [`docs/design/`](../docs/design/README.md). The owner approved the page header on 2026-12-17; the other
 values came from the agent and were approved with the mocks, as the target
 for development, on 2026-12-17. The folder bar, character card and the lists of
-changes and earlier versions were approved with mocks 38 to 52 on 2026-12-19.
+changes and earlier versions were approved with mocks 38 to 52 on 2026-12-19,
+and the parts for quick slot keys with mocks 54 to 57 on 2026-12-20.
 
 ## Colours
 
@@ -23,6 +24,7 @@ changes and earlier versions were approved with mocks 38 to 52 on 2026-12-19.
 | Text | `#EEF3EF` | text, fill of a pressed button |
 | Accent | `#F2A93B` | the main action, on, the current skill |
 | Faster | `#7FE0AE` | only the time of a skill made faster by the one before |
+| In use | `#F2554B` | only a key in use on the drawn keyboard: its outline, and 42% of it over the panel colour as its fill. Contrast of the outline on the panel 4.6:1, of text on the fill 7.7:1 (`computed`) |
 
 Black (`#000000`) only for the bars beside a screenshot, the dark edge
 under the title line, and shadows. Gradients and shadows use these same colours. Text needs a
@@ -99,8 +101,8 @@ page and the current tab gets an amber diamond.
 | Pressed button | light fill | a button that stays on, the chosen side of a switch between two lists |
 | Not available | dashed outline, quiet text | |
 | Minor button | underlined text | |
-| Toggle switch | round track and knob, label right of it. Off: quiet outline and knob on the page colour. On: amber track, page-coloured knob on the right. Not available: dashed track, quiet text | on and off; a switch to assistive tech |
-| Field | label on top (14, weight 500), then an outlined box on the page colour, 44 px high, with a caret 16 px in from its right edge. It opens a raised list under it, one row per option, 44 px high; the chosen row is weight 500 with a tick at its end, the row under the pointer or keys has the line colour. An option may start with an icon. Choosing the chosen option again is reported too. With nothing chosen yet it says what to do in quiet text ("Choose a class") | a list of options to pick one from, such as Class; every list of options in the app uses it, never the browser's own |
+| Toggle switch | round track and knob, label right of it. Off: quiet outline and knob on the page colour. On: amber track, page-coloured knob on the right. Not available: dashed track, quiet text. A setting that needs a warning has a help line (14, quiet text) under its label | on and off; a switch to assistive tech |
+| Field | label on top (14, weight 500), then an outlined box on the page colour, 44 px high, with a caret 16 px in from its right edge. It opens a raised list under it, one row per option, 44 px high; the chosen row is weight 500 with a tick at its end, and the list keeps its width whichever is chosen, the row under the pointer or keys has the line colour. An option may start with an icon. Choosing the chosen option again is reported too. With nothing chosen yet it says what to do in quiet text ("Choose a class") | a list of options to pick one from, such as Class; every list of options in the app uses it, never the browser's own |
 | Text field | label on top (14, weight 500), then an outlined box on the page colour, 44 px high, then a help line (14, quiet text) | one line of text, such as a name |
 | Switch between lists | two or three buttons in one outline; the chosen one is a pressed button | Combos or Layouts on Browse; All, Combos or Layouts in the Library |
 | Card | panel; the layout miniature (16:9), then the name, the class line, the numbers and the card's buttons | one combo or layout in a list |
@@ -109,21 +111,23 @@ page and the current tab gets an amber diamond.
 | Menu | raised box under its button, one row per option, 44 px high or more; a toggle row uses the toggle switch | options of one button. The button is an icon button, or the page's main button with an icon before its text (Create new) |
 | Tick box | 16 px box, amber with a page-coloured tick when on, in an outlined row 44 px high or more, 8 px between rows; the row's outline is amber when ticked | only to pick any number from a list |
 | Choice row | outlined row 44 px high or more with a 16 px radio button, 8 px between rows; the label, then a help line (14, quiet text). Amber outline when chosen; dashed with quiet text when not available | one of a few options that need explaining, in a dialog, such as Change screenshot |
-| Dialog | panel with a border-coloured outline, 520 wide, 24 px inside, 48 px from the top (16 on a phone), over the page under 78% black; title (28), a quiet line, the fields 24 px apart, then the buttons. Taller than the window, it scrolls | asks something (rule 4). Cancel and Escape close it, a press outside does not |
+| Dialog | panel with a border-coloured outline, 520 wide, 24 px inside, 48 px from the top (16 on a phone), over the page under 78% black; title (28), a quiet line, the fields 24 px apart, then the buttons. Taller than the window, it scrolls. 1160 wide for a question that needs the room. The action is not available while there is nothing to do, at the same width; one more choice can be at the left of the bottom row | asks something (rule 4). Cancel and Escape close it, a press outside does not |
 | Wide dialog | the same panel, 1160 wide, with Close at the right of the title and no buttons at the bottom; 16 px inside on a phone | browses something (rule 4), such as Characters |
 | Message | box with a light outline, an icon (16) before the text | what happened in bold, then how to fix it; never colour alone |
-| Slot box | raised box beside the selected slot, 264 px wide: the slot's name (title font), its kind and skill; the skill's text as an outlined button over the whole width, cut with dots, with a pencil (16) at its end (not available, "No text", for a slot with no skill); then Choose skill and Remove. Always the same size | while editing a layout |
+| Slot box | raised box beside the selected slot, 264 px wide: the slot's name (title font), its kind and skill; the skill's text as an outlined button over the whole width, cut with dots, with a pencil (16) at its end (not available, "No text", for a slot with no skill). A quick slot has its key there, "ALT + 8" or "Set key", also with no skill; then Choose skill and Remove. Always the same size | while editing a layout |
 | Add button | an other button with a plus icon, the kind of slot and its count in quiet text ("18 of 20"); pressed while a slot is dragged from it, not available at 20 | dragged onto the layout, while editing it |
 | Skill window | a wide dialog with a search field, a map of the layout (240 wide) with the slot in amber, Remove slot, then the skills in columns, each an outlined row with its icon, name and the slots it is in; the skill of this slot has an amber outline | choosing the skill of a slot |
-| Popover | light box (text fill, page-coloured text, panel corners), a skill icon then lines of text, the first one weight 600 | details of what the pointer or the keys are on |
+| Drawn keyboard | six rows as wide as 15 keys, keys 48 px high and 4 px apart, 18 in the title font. Free: page colour, border-coloured outline. In use: In use colours, with the slot that has it under the key (14). Cannot be set: dashed line-coloured outline, quiet text. The chosen key has a 3 px amber outline. A key in use opens a popover. A legend under it; then a box as tall for every text, with an icon (16), what is chosen in bold and what it changes, its outline light when another slot loses its key | setting the key of a quick slot |
+| Popover | light box (text fill, page-coloured text, panel corners), a skill icon if it is about a skill, then lines of text, the first one weight 600 | details of what the pointer or the keys are on |
+| Info icon | icon (16, quiet text, light under the pointer) in a 44 px square right of a setting, with no outline. It opens a popover under the setting, 400 px wide or as wide as a phone allows, its sentences 8 px apart | details of a setting that are too long for its help line |
 | Stepper | label on top, as a field; then one outlined box: minus, the value (18, title font), plus, each button 44 x 44 | a number changed in fixed steps, such as Rows and Columns spacing |
 | Slider | a track with the amber accent, 44 px high, its value beside it (18, title font) | a position along a time, such as the play position |
 | Figures row | the main number (40, title font) and the other numbers (28), each with its label in quiet text under it | a combo's DPS, duration, total damage and skills |
 | Chart bar | border-coloured bar, its width a time and its height a value, a page-coloured line between bars; the current one amber, the one under the pointer or keys text-coloured; an amber line 2 px wide at the play position | the damage chart of the Combo tab |
 | Table of steps | labels 14 in quiet text over a border-coloured line; rows split by raised lines; numbers right-aligned; the current row has the line colour | the steps of a combo |
-| List of slots | slot name (18, title font), the skill's icon (32), its name and a note line (14, quiet text); a slot not used has a dashed icon and quiet text. While editing, each placed slot is an outlined row that can be pressed; the selected one is amber, one whose skill is in another cooldown slot has a light outline 2 px wide | the cooldown slots and quickslots of a layout |
+| List of slots | slot name (18, title font), the skill's icon (32), its name and a note line (14, quiet text); a slot not used has a dashed icon and quiet text. While editing, each placed slot is an outlined row that can be pressed; the selected one is amber, one whose skill is in another cooldown slot has a light outline 2 px wide. A quick slot has its key at the right of its row, in a column as wide as "ALT + F12" (112); while editing it is a button of its own, "Set key" with none | the cooldown slots and quickslots of a layout |
 | Screenshot | centred on the screen centre behind the icons and the grid, black past its edge; with none, the raised background | every layout view and miniature |
-| Layout view | 16:9, raised background; icons with a page-coloured edge and icon corners. Quickslots show their name in a page-coloured tag at the icon's bottom. The current icon has a 3 px amber ring. A used icon has a page-coloured sweep (80% over the part of its cooldown left, 25% over the rest) and its seconds left (14, title font). While editing, every slot shows its name; the selected one has the 3 px amber ring; a slot with no skill shows a plus; a skill in several cooldown slots has a light tag at the top right, "2x". With the skill inputs shown, each text is one whole line centred under its icon, above every icon, in the text colour (text font, weight 500) with a page-coloured outline. Its size is 28% of the icon's and its middle 19% of the icon under the icon's bottom edge, as in the game; this is the one text whose size follows a zoom | the layout on the combo and layout page and on the full screen |
+| Layout view | 16:9, raised background; icons with a page-coloured edge and icon corners. A quick slot shows its key in a page-coloured tag at the top of its icon (14, title font), above every text and never wider than the icon: a longer key goes on two lines after "ALT +". The current icon has a 3 px amber ring. A used icon has a page-coloured sweep (80% over the part of its cooldown left, 25% over the rest) and its seconds left (14, title font). While editing, every slot that shows no key has its name in the same tag at the icon's bottom; the selected one has the 3 px amber ring; a slot with no skill shows a plus; a skill in several cooldown slots has a light tag at the top right, "2x". With the skill inputs shown, each text is one whole line centred under its icon, above every icon, in the text colour (text font, weight 500) with a page-coloured outline. Its size is 28% of the icon's and its middle 19% of the icon under the icon's bottom edge, as in the game; this is the one text whose size follows a zoom | the layout on the combo and layout page and on the full screen |
 | Layout placeholder | the layout view's size and background, a panel box in the middle with the message and its buttons | a combo with no layout |
 | Grid | lines in the line colour, every fourth one in the border colour | over the layout view while View grid is on |
 | Slots outside | a raised tag in a corner of the layout view, "+N outside" (14) | when zoom or move leaves slots out of view |
@@ -142,7 +146,8 @@ page and the current tab gets an amber diamond.
 3. The layout picture comes first, its controls in one bar under it, then
    the tabs. Slots are called C1 to C20 and Q1 to Q20 everywhere.
 4. Small dialogs ask something: Cancel and the action bottom right. Wide
-   dialogs browse: Close top right.
+   dialogs browse: Close top right. A question that needs the room, such as
+   the drawn keyboard, is a wide dialog with the bottom row of a small one.
 5. A button says what it does ("Save combo", not "OK"). Sentence case, no
    full stop.
 6. A new colour, size or part is added here before it is used on a screen.
@@ -157,4 +162,5 @@ page and the current tab gets an amber diamond.
 
 Mocks 1 to 37 passed the colour, size and main button checks on 2026-12-17.
 Mocks 38 to 52 passed the colour, text size, button height, main button and sideways
-scroll checks on 2026-12-19 (`computed`).
+scroll checks on 2026-12-19 (`computed`). Mocks 54 to 57 passed them at 1440 px on
+2026-12-20 (`computed`); at 390 px they are not used, a layout is not edited there.

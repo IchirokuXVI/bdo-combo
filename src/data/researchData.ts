@@ -4,6 +4,7 @@
 // required here.
 import ninjaSuccessionFile from '../../docs/research/ninja-succession/combos.json'
 import layoutsFile from '../../docs/research/ui-layout/layouts.json'
+import type { SlotKeys } from './quickSlotKeys.ts'
 import { NINJA_SUCCESSION_SKILLS, type SkillDataFile } from './skillData.ts'
 
 export type ComboKind = 'string' | 'combo' | 'loop'
@@ -53,6 +54,8 @@ export type Layout = {
   spec: string
   /** Skill code → the input shown on its slot, for a layout shown with no link. */
   inputs?: Readonly<Record<string, string>>
+  /** Quick slot number → its key. Only a saved layout has them. */
+  keys?: SlotKeys
   cd: readonly LayoutSlot[]
   qs: readonly LayoutSlot[]
 }
