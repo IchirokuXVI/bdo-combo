@@ -18,8 +18,9 @@ const layoutOf = (records: readonly SavedRecord[], id: string) =>
   records.filter((record) => isLive(record, 'layout')).find((record) => record.id === id)
 
 /** What editing changes of a saved layout. */
-const slotsOf = ({ cd, qs, inputs }: LayoutSlots): LayoutSlots => ({
+const slotsOf = ({ cd, qs, inputs, keys }: LayoutSlots): LayoutSlots => ({
   ...(inputs && { inputs }),
+  ...(keys && { keys }),
   cd,
   qs,
 })

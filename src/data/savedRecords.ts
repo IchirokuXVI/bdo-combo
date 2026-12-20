@@ -2,6 +2,7 @@
 // reads them, and how they are made, changed, removed and compared. No
 // storage and no component. The rules: specs/saved-data.md.
 import type { LayoutSlots } from './layoutEditing.ts'
+import { canBeSet, sameKey, type SlotKey } from './quickSlotKeys.ts'
 import type { ComboEntry, Layout, LayoutSlot, Link } from './researchData.ts'
 
 export const RECORD_FORMAT = 'bdo-combo-item'
@@ -20,7 +21,7 @@ type ItemData = {
 }
 
 export type ComboData = ItemData & { entry: Omit<ComboEntry, 'id' | 'name'> }
-export type LayoutData = ItemData & { entry: Pick<Layout, 'inputs' | 'cd' | 'qs'> }
+export type LayoutData = ItemData & { entry: Pick<Layout, 'inputs' | 'keys' | 'cd' | 'qs'> }
 
 /** One end of a link: a saved item, or a ready-made one. */
 export type LinkEnd = { saved: string } | { shipped: string }
@@ -123,6 +124,22 @@ function isSlot(first: number, last: number) {
     Number.isFinite(value.dy)
 }
 
+const isKey = (value: unknown) =>
+  isObject(value) &&
+  Number.isInteger(value.keyCode) &&
+  isOptional(value.alt, (alt) => alt === true) &&
+  canBeSet(value as SlotKey)
+
+/** Quick slot numbers 1 to 20, each with a key of its own. */
+function isKeys(value: unknown) {
+  if (!isMapOf(value, isKey)) return false
+  const keys = Object.entries(value as Record<string, SlotKey>)
+  return keys.every(
+    ([slot, key], i) =>
+      /^([1-9]|1\d|20)$/.test(slot) && !keys.slice(0, i).some(([, other]) => sameKey(key, other)),
+  )
+}
+
 const isItem = (data: Json) =>
   isFilled(data.name) &&
   isFilled(data.class) &&
@@ -145,6 +162,7 @@ const DATA_CHECKS: Record<RecordKind, (data: Json) => boolean> = {
     isItem(data) &&
     isObject(entry) &&
     isOptional(entry.inputs, (inputs) => isMapOf(inputs, isText)) &&
+    isOptional(entry.keys, isKeys) &&
     isListOf(entry.cd, isSlot(0, 19)) &&
     isListOf(entry.qs, isSlot(1, 20)),
   link: (data) =>
@@ -293,6 +311,7 @@ export function saveLayout(
       characters,
       entry: {
         ...(layout.inputs && { inputs: layout.inputs }),
+        ...(layout.keys && { keys: layout.keys }),
         cd: layout.cd,
         qs: layout.qs,
       },
@@ -344,23 +363,26 @@ export function changeItem(item: SavedItem, { name, characters }: Choices, now: 
 }
 
 /**
- * A saved layout with other slots and texts, written into the record as it is now. A
- * step of a saved link is dropped when its slot is gone or holds another
- * skill. Nothing when the layout does not exist any more.
+ * A saved layout with other slots, texts and keys, written into the record as
+ * it is now. A step of a saved link is dropped when its slot is gone or holds
+ * another skill. Nothing when the layout does not exist any more.
  */
 export function changeSlots(
   records: readonly SavedRecord[],
   id: string,
-  { cd, qs, inputs }: LayoutSlots,
+  { cd, qs, inputs, keys }: LayoutSlots,
   now: Date,
 ): SavedRecord[] {
   const layout = records.filter((record) => isLive(record, 'layout')).find((one) => one.id === id)
   if (!layout) return []
-  const { inputs: _, ...before } = layout.data.entry
+  const { inputs: _inputs, keys: _keys, ...before } = layout.data.entry
   const changed = {
     ...layout,
     updatedAt: later(layout, now),
-    data: { ...layout.data, entry: { ...before, ...(inputs && { inputs }), cd, qs } },
+    data: {
+      ...layout.data,
+      entry: { ...before, ...(inputs && { inputs }), ...(keys && { keys }), cd, qs },
+    },
   }
 
   /** The skills of a layout, by the names a link's `steps` use. */

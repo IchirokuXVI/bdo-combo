@@ -13,7 +13,8 @@ import { classLine } from './classLine.ts'
 import { methodData, scoreCombo } from './dpsMethod.ts'
 import { skillIcon } from './icons.ts'
 import { cardLink, ownLinks } from './links.ts'
-import { duplicates, kindOf, SLOTS_OF_EACH_KIND, slotName, type SlotKind } from './layoutEditing.ts'
+import { duplicates, SLOTS_OF_EACH_KIND, slotName, type SlotKind } from './layoutEditing.ts'
+import { keyLabel } from './quickSlotKeys.ts'
 import {
   COMBO_SOURCES,
   LAYOUTS,
@@ -88,15 +89,16 @@ function pressOf({ source, link }: Context, code: string): string | undefined {
   )
 }
 
-/**
- * The text of a skill in a slot: what the layout sets, else how it is pressed.
- * A quickslot is pressed by its own key, so "Quick slot" is none there.
- */
-function slotText(context: Context, kind: SlotKind, code: string): SkillText {
+/** The text of a skill in a cooldown slot: what the layout sets, else how it is pressed. */
+function slotText(context: Context, code: string): SkillText {
   const set = written(context.layout?.inputs?.[code])
-  const press = pressOf(context, code)
-  const usual = kind === 'qs' && press === 'Quick slot' ? undefined : press
-  return { set, default: usual, known: knownInputs(context.source, code) }
+  return { set, default: pressOf(context, code), known: knownInputs(context.source, code) }
+}
+
+/** The key of a quick slot, "ALT + 8"; none when it has none. */
+function hotkeyOf(layout: Layout, slot: number): string | undefined {
+  const key = layout.keys?.[slot]
+  return key && keyLabel(key)
 }
 
 /** Every input the app's files give a skill: its usual one, then those of layouts and links. */
@@ -209,21 +211,24 @@ function slotList(context: Context, kind: SlotKind): ListSlot[] {
     const number = kind === 'cd' ? i : i + 1
     const name = slotName(kind, number)
     const slot = held.find((one) => one.slot === number)
-    if (!slot) return { name }
-    if (slot.skill === null) return { name, placed: true }
-    const { set, default: usual } = slotText(context, kind, slot.skill)
+    if (!slot || !layout) return { name }
+    const hotkey = kind === 'qs' ? hotkeyOf(layout, number) : undefined
+    if (slot.skill === null) return { name, placed: true, hotkey }
+    // A quick slot has its key, and no text.
+    const text = kind === 'cd' ? slotText(context, slot.skill) : undefined
     const alsoIn = twice
       .find(({ skill }) => skill === slot.skill)
       ?.slots.filter((other) => other !== name)
     return {
       name,
       placed: true,
+      hotkey,
       alsoIn,
       skill: {
         code: slot.skill,
         name: skillName(source, slot.skill),
         icon: iconOf(source, slot.skill),
-        input: set ?? usual,
+        input: text?.set ?? text?.default,
         cooldown: cooldownOf(source, slot.skill),
       },
     }
@@ -248,17 +253,21 @@ function pageLayout(source: ComboSource, layout: Layout, link?: Link): PageLayou
   const context: Context = { source, layout, link }
   const twice = duplicates(layout)
   const texts: Record<string, SkillText> = {}
-  for (const { name, skill } of namedSlots(layout)) {
-    if (skill !== null) texts[name] = slotText(context, kindOf(name), skill)
+  for (const { slot, skill } of layout.cd) {
+    if (skill !== null) texts[slotName('cd', slot)] = slotText(context, skill)
   }
+  const hotkeys = new Map(
+    layout.qs.map(({ slot }) => [slotName('qs', slot), hotkeyOf(layout, slot)]),
+  )
   const slots: ViewSlot[] = namedSlots(layout).map(({ name, skill, dx, dy }) => ({
     name,
+    hotkey: hotkeys.get(name),
     ...(skill !== null && {
       skill,
       skillName: skillName(source, skill),
       icon: iconOf(source, skill),
       times: twice.find((one) => one.slots.includes(name))?.slots.length,
-      text: texts[name].set ?? texts[name].default,
+      text: texts[name]?.set ?? texts[name]?.default,
     }),
     dx,
     dy,

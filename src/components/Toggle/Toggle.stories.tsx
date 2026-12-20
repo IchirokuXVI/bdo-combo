@@ -38,6 +38,16 @@ export const On = meta.story({
   args: { checked: true },
 })
 
+/** Mock 55: a setting that needs a warning. */
+export const WithHelp = meta.story({
+  name: 'With a line of help',
+  args: {
+    label: 'Use ALT combination',
+    help: 'Not officially supported by the game',
+    checked: false,
+  },
+})
+
 /** Snap to grid while nothing on the page can be edited (owner, 2026-12-18). */
 export const NotAvailable = meta.story({
   name: 'Not available',

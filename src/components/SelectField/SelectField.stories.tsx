@@ -1,8 +1,9 @@
 import { ArrowDownIcon } from '@phosphor-icons/react'
+import { useState } from 'react'
 import { expect, fn } from 'storybook/test'
 import preview from '../../../.storybook/preview'
 import { CLASSES } from '../../data/classes.ts'
-import { SelectField } from './SelectField.tsx'
+import { SelectField, type SelectFieldProps } from './SelectField.tsx'
 
 const allClasses = [
   { value: '', label: 'All classes' },
@@ -33,6 +34,41 @@ export const OneClass = meta.story({
 export const LongestClassName = meta.story({
   name: 'Longest class name',
   args: { value: 'Dark Knight' },
+})
+
+// Keeps the choice, as a page does.
+function WithChoice(props: SelectFieldProps) {
+  const [value, setValue] = useState(props.value)
+  return <SelectField {...props} value={value} onChange={setValue} />
+}
+
+/** The tick and the heavier text of the chosen option have their room in every row. */
+export const SameSizeForEveryOption = meta.story({
+  name: 'Same size for every option',
+  args: {
+    label: 'Keyboard',
+    options: [
+      { value: 'automatic', label: 'Automatic (not found, QWERTY)' },
+      { value: 'qwerty', label: 'QWERTY' },
+    ],
+    value: 'automatic',
+  },
+  // In a row, as on the pages: as wide as it needs.
+  render: (args) => (
+    <div style={{ display: 'flex' }}>
+      <WithChoice {...args} />
+    </div>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    const field = canvas.getByRole('combobox', { name: 'Keyboard' })
+    const widths = () =>
+      [field, canvas.getByRole('listbox')].map((part) => part.getBoundingClientRect().width)
+    await userEvent.click(field)
+    const withTheLongest = widths()
+    await userEvent.click(canvas.getByRole('option', { name: 'QWERTY' }))
+    await userEvent.click(field)
+    await expect(widths()).toEqual(withTheLongest)
+  },
 })
 
 /** Open: the list starts on the chosen option, which is ticked. */

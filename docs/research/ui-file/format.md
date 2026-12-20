@@ -195,7 +195,22 @@ read only, by the agent: the Ninja's backup of 2026-12-15 16:35 holds 1 to 5, F4
 8, 9, 0 for `QuickSlot1` to `QuickSlot9` and `QuickSlot0`, exactly the labels
 seen in game that day. `QuickSlot0` is the tenth slot. All 28 character files
 have the block (20 quickslot entries each). `QuickSlot10` is read as slot 20,
-`unverified`. Writing a key there has not been tested.
+`unverified`.
+
+A keyboard line has four attributes: `InputType`, `Alt`, `IgnoreFuncKey`,
+`keyCode`. Nothing for Shift or Ctrl. `Alt="true"` makes the key work only
+together with ALT. `IgnoreFuncKey` is `false` everywhere seen; its meaning is
+`unverified`. Writing a key there works and the game keeps it, also with ALT
+([`edit-experiments.md`](edit-experiments.md), "Quickslot keys").
+
+The game's "Set Hotkey" window (read from the owner's screenshots of the
+Kunoichi and the Ninja, EU, 2026-12-20, not published) accepts F1 to F12, 1 to
+0, the 26 letters, Tab, left Shift, Space and `/`. Grey, not accepted: Esc,
+`~`, `-`, `+`, Backspace, `[`, `]`, `\`, Caps Lock, `;`, `"`, Enter, `,`, `.`,
+right Shift, both Ctrl, both Windows and both Alt. A grey key can still have
+an action: Enter opens the chat. A key in use is red there, a free one white,
+and on both characters that matched the `ShortcutKey` block. The window shows
+8 in red when only ALT + 8 is used.
 
 A quickslot is drawn as a key label in the top 15 px of its 50 x 65 box and
 the 50 x 50 icon under it (`observed`, user screenshot, 2026-12-15).

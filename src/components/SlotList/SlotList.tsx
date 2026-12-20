@@ -1,5 +1,7 @@
-import { useId, type ReactNode } from 'react'
+import { useId } from 'react'
 import { listed } from '../../data/format.ts'
+import { kindOf } from '../../data/layoutEditing.ts'
+import { Button } from '../Button/Button.tsx'
 import { SkillIcon } from '../SkillIcon/SkillIcon.tsx'
 import styles from './SlotList.module.scss'
 
@@ -9,13 +11,15 @@ export type ListSlot = {
   name: string
   /** It is on the layout. Without a skill it is still hidden in game. */
   placed?: boolean
+  /** The key of a quick slot, "ALT + 8". */
+  hotkey?: string
   /** The other cooldown slots with the same skill. */
   alsoIn?: readonly string[]
   skill?: {
     code: string
     name: string
     icon?: string
-    /** What it is pressed with; none on a quickslot, pressed by its own key. */
+    /** What it is pressed with; none on a quick slot, which has its key. */
     input?: string
     /** Seconds; none when unknown. */
     cooldown?: number
@@ -26,13 +30,13 @@ export type SlotListProps = {
   /** "Cooldown slots" or "Quick slots". */
   title: string
   slots: readonly ListSlot[]
-  /** Buttons right of the title, such as "Import my keybinds". */
-  action?: ReactNode
   /** While the layout is unlocked: pressing a slot on the layout chooses its skill. */
   editing?: {
     /** The name of the selected slot. */
     selected?: string
     onPress: (name: string) => void
+    /** The key of a quick slot was pressed: opens a `KeyDialog`. */
+    onPressKey: (name: string) => void
   }
 }
 
@@ -57,10 +61,11 @@ function text(slot: ListSlot, editing: boolean) {
 /**
  * One kind of slot of a layout, all twenty of them: the skill in each, with
  * its input and cooldown, or "Not used" for a slot the game hides (mock 3).
- * Slots are named as in the layout picture. With `editing`, the slots on the
- * layout are buttons (mock 37).
+ * Slots are named as in the layout picture. Quick slots have their key at the
+ * right (mock 54). With `editing`, the slots on the layout and their keys are
+ * buttons (mock 37).
  */
-export function SlotList({ title, slots, action, editing }: SlotListProps) {
+export function SlotList({ title, slots, editing }: SlotListProps) {
   const id = useId()
   const used = slots.filter((slot) => slot.skill).length
   return (
@@ -72,7 +77,6 @@ export function SlotList({ title, slots, action, editing }: SlotListProps) {
             {used} of {slots.length} used.{editing && ' Press a slot to choose its skill.'}
           </p>
         </div>
-        {action}
       </div>
       <ul className={styles.list}>
         {slots.map((slot) => {
@@ -106,6 +110,25 @@ export function SlotList({ title, slots, action, editing }: SlotListProps) {
                 </button>
               ) : (
                 <span className={styles.content}>{content}</span>
+              )}
+              {kindOf(slot.name) === 'qs' && (
+                <span className={styles.hotkey}>
+                  {editing && slot.placed ? (
+                    <Button
+                      kind="other"
+                      aria-label={
+                        slot.hotkey
+                          ? `${slot.hotkey}, change the key of ${slot.name}`
+                          : `Set key of ${slot.name}`
+                      }
+                      onClick={() => editing.onPressKey(slot.name)}
+                    >
+                      {slot.hotkey ?? 'Set key'}
+                    </Button>
+                  ) : (
+                    slot.hotkey
+                  )}
+                </span>
               )}
             </li>
           )

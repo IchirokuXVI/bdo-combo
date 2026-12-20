@@ -84,6 +84,29 @@ export const SkillInputsZoomedOut = meta.story({
   },
 })
 
+// Story data: keys on C1's quick slots, with the longest ones; Q11 has none.
+const hotkeys: Readonly<Record<string, string>> = {
+  Q1: '1',
+  Q2: '2',
+  Q3: '3',
+  Q6: 'F4',
+  Q7: '8',
+  Q8: 'ALT + 8',
+  Q10: 'Space',
+  Q12: 'ALT + F12',
+  Q13: 'ALT + F11',
+}
+const withKeys = c1.layout!.slots.map((slot) => ({ ...slot, hotkey: hotkeys[slot.name] }))
+
+/**
+ * Mock 54: a quick slot shows its key at the top of its icon and no text, also
+ * on cooldown; one with no key shows nothing. The keys are over the texts.
+ */
+export const QuickSlotKeys = meta.story({
+  name: 'Quick slot keys',
+  args: { slots: withKeys, texts: true, play: playAt(c1.combo!.steps, 2.4).slots },
+})
+
 /** Mock 10: the grid, with 20% between rows and between columns. */
 export const GridWith20PercentSpacing = meta.story({
   name: 'Grid with 20% spacing',
@@ -145,7 +168,9 @@ function Editable(props: LayoutViewProps) {
             name={slot.name}
             skillName={slot.skillName}
             text={slot.text}
+            hotkey={slot.hotkey}
             onChangeText={fn()}
+            onChangeKey={fn()}
             onChooseSkill={fn()}
             onRemove={fn()}
           />
@@ -181,6 +206,17 @@ export const Unlocked = meta.story({
       }
     }),
     editing: { snap: true, selected: 'C1', onSelect: fn(), onMove: fn(), onAdd: fn() },
+  },
+})
+
+/** Mock 54: Q11 has no key, so it shows its name. */
+export const UnlockedWithKeys = meta.story({
+  ...unlocked,
+  name: 'Unlocked, with keys',
+  args: {
+    ...unlocked.args,
+    slots: withKeys,
+    editing: { snap: true, selected: 'Q8', onSelect: fn(), onMove: fn(), onAdd: fn() },
   },
 })
 

@@ -1,0 +1,50 @@
+.place {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  max-width: 100%;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--height-pressable);
+  height: var(--height-pressable);
+  padding: 0;
+  border: 0;
+  border-radius: var(--corner-control);
+  background: none;
+  color: var(--color-quiet-text);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--color-text);
+  }
+
+  &:focus-visible {
+    outline: var(--line-2) solid var(--color-text);
+    // Inside, clear of the text beside it.
+    outline-offset: calc(-1 * var(--line-2));
+    color: var(--color-text);
+  }
+}
+
+.icon {
+  width: var(--icon-control);
+  height: var(--icon-control);
+}
+
+// Under the setting and its icon. The space above it is part of it, so the
+// pointer can move onto it without closing it.
+.details {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: var(--layer-list);
+  box-sizing: border-box;
+  width: var(--width-details);
+  max-width: calc(100vw - 2 * var(--space-32) - 2 * var(--line-1));
+  padding-top: var(--space-4);
+}

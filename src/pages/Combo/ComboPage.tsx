@@ -5,6 +5,7 @@ import { ComboFigures, type Figures } from '../../components/ComboFigures/ComboF
 import { DamageChart, type ChartStep } from '../../components/DamageChart/DamageChart.tsx'
 import { Emblem, type EmblemProps } from '../../components/Emblem/Emblem.tsx'
 import { FullScreen } from '../../components/FullScreen/FullScreen.tsx'
+import { KeyDialog, type KeyboardSetting } from '../../components/KeyDialog/KeyDialog.tsx'
 import type { MiniatureView } from '../../components/LayoutMiniature/LayoutMiniature.tsx'
 import { Dialog } from '../../components/Dialog/Dialog.tsx'
 import {
@@ -46,9 +47,11 @@ import {
   freeSlot,
   moveSlot,
   removeSlot,
+  setKey,
   setSkill,
   setText,
   slotName,
+  slotNumber,
   type LayoutSlots,
   type SlotKind,
 } from '../../data/layoutEditing.ts'
@@ -72,7 +75,7 @@ export type PageLayout = {
   name: string
   class: string
   slots: readonly ViewSlot[]
-  /** Slot name → the text its skill shows, and the others it could. */
+  /** Name of a cooldown slot → the text its skill shows, and the others it could. */
   texts: Readonly<Record<string, SkillText>>
   /** C1 to C20. */
   cooldownSlots: readonly ListSlot[]
@@ -167,6 +170,8 @@ export type ComboPageProps = ComboPageData & {
     /** None when there is no picture to remove. */
     onRemove?: () => void
   }
+  /** The keyboard drawn to set the key of a quick slot: one choice for the whole app. */
+  keyboard: KeyboardSetting
   /** The user is leaving the layout with unsaved changes: asks first. */
   leaving?: {
     onStay: () => void
@@ -212,6 +217,7 @@ export function ComboPage({
   editing,
   change: pageChange,
   screenshot,
+  keyboard,
   leaving,
   tab,
   onTabChange,
@@ -237,6 +243,7 @@ export function ComboPage({
   const [adding, setAdding] = useState<SlotKind>()
   const [choosing, setChoosing] = useState(false)
   const [writing, setWriting] = useState(false)
+  const [settingKey, setSettingKey] = useState(false)
   const [justSaved, setJustSaved] = useState(false)
   const [notSaved, setNotSaved] = useState<NotSavedReason>()
 
@@ -384,7 +391,9 @@ export function ComboPage({
         name={selected.name}
         skillName={selected.skillName}
         text={selected.text}
+        hotkey={selected.hotkey}
         onChangeText={() => setWriting(true)}
+        onChangeKey={() => setSettingKey(true)}
         onChooseSkill={() => setChoosing(true)}
         onRemove={removeSelected}
       />
@@ -447,6 +456,10 @@ export function ComboPage({
       setSelectedName(name)
       setChoosing(true)
     },
+    onPressKey: (name: string) => {
+      setSelectedName(name)
+      setSettingKey(true)
+    },
   }
 
   const layoutTab = layout ? (
@@ -484,12 +497,7 @@ export function ComboPage({
         </div>
       ))}
       <SlotList title="Cooldown slots" slots={layout.cooldownSlots} editing={listEditing} />
-      <SlotList
-        title="Quick slots"
-        slots={layout.quickSlots}
-        editing={listEditing}
-        action={<Button kind="unavailable">Import my keybinds</Button>}
-      />
+      <SlotList title="Quick slots" slots={layout.quickSlots} editing={listEditing} />
     </>
   ) : (
     <div className={styles.panelMessage}>{noLayout}</div>
@@ -599,6 +607,21 @@ export function ComboPage({
             setWriting(false)
           }}
           onClose={() => setWriting(false)}
+        />
+      )}
+      {settingKey && unlocked && layout && selected && (
+        <KeyDialog
+          slot={slotNumber(selected.name)}
+          keys={unlocked.slots.keys ?? {}}
+          skillNames={Object.fromEntries(
+            layout.quickSlots.map(({ name, skill }) => [slotNumber(name), skill?.name]),
+          )}
+          keyboard={keyboard}
+          onUse={(key) => {
+            change(setKey(unlocked.slots, selected.name, key))
+            setSettingKey(false)
+          }}
+          onClose={() => setSettingKey(false)}
         />
       )}
       {asking === 'unlock' && layout && editing?.kind === 'ready-made' && (

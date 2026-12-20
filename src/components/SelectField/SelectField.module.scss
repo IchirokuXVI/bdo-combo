@@ -131,6 +131,16 @@
   &[aria-selected='true'] {
     font-weight: var(--weight-500);
   }
+
+  // Each name has the room of its heavier text, for when it is the chosen one.
+  .name::after {
+    content: attr(data-label);
+    display: block;
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    font-weight: var(--weight-500);
+  }
 }
 
 .active {
@@ -139,7 +149,10 @@
 
 .check {
   margin-left: auto;
-  padding-left: var(--space-12);
+
+  .option:not([aria-selected='true']) > & {
+    visibility: hidden;
+  }
 }
 
 .readerOnly {

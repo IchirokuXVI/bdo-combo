@@ -16,6 +16,15 @@
   line-height: 1.3;
 }
 
+.sentences {
+  width: auto;
+  padding-left: var(--space-16);
+
+  > .text {
+    gap: var(--space-8);
+  }
+}
+
 .title {
   font-weight: var(--weight-600);
 }

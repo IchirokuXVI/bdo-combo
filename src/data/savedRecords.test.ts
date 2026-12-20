@@ -1,6 +1,7 @@
 // The rules of specs/saved-data.md. Expected results are read from its
 // tables, never from the code's output.
 import { describe, expect, test } from 'vitest'
+import type { SlotKeys } from './quickSlotKeys.ts'
 import { COMBO_SOURCES, LAYOUTS } from './researchData.ts'
 import {
   assign,
@@ -194,6 +195,20 @@ describe('reading a record', () => {
     const [wrong] = changeSlots([item], item.id, slots(''), new Date(noon))
     expect(readRecord(JSON.stringify(empty)).ok).toBe(true)
     expect(readRecord(JSON.stringify(wrong)).ok).toBe(false)
+  })
+
+  test('accepts keys of quick slots, and refuses one the game does not offer or used twice', () => {
+    const item = layout(morning)
+    const reads = (keys: SlotKeys) => {
+      const [changed] = changeSlots([item], item.id, { cd: [], qs: [], keys }, new Date(noon))
+      return readRecord(JSON.stringify(changed)).ok
+    }
+    const eight = { keyCode: 56 }
+    expect(reads({ 7: eight, 20: { ...eight, alt: true } })).toBe(true)
+    expect(reads({ 7: eight, 8: eight })).toBe(false)
+    // 27 is Escape; 115 is F4, which closes the window with ALT.
+    expect(reads({ 7: { keyCode: 27 } })).toBe(false)
+    expect(reads({ 7: { keyCode: 115, alt: true } })).toBe(false)
   })
 
   test('tells one from a newer version of the app from a damaged one', () => {

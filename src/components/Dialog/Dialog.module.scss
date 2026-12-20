@@ -76,3 +76,13 @@
   gap: var(--space-8);
   margin-top: var(--space-24);
 }
+
+.otherAction {
+  margin-right: auto;
+}
+
+// As wide as the main button it becomes, so Cancel stays where it is.
+.unavailableAction > button {
+  padding: 0 var(--space-24);
+  font-weight: var(--weight-600);
+}

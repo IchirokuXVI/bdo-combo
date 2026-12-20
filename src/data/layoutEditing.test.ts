@@ -1,7 +1,7 @@
 // The worked example of app-screens.md, "Spacing and the grid", and the rules
 // of decision 0020.
 import { describe, expect, test } from 'vitest'
-import { drawnAt, duplicates, removeSlot, savedAt, setSkill } from './layoutEditing.ts'
+import { drawnAt, duplicates, removeSlot, savedAt, setKey, setSkill } from './layoutEditing.ts'
 
 describe('the position of a slot', () => {
   test('is saved with the spacing taken out', () => {
@@ -51,5 +51,16 @@ describe('the text of a skill', () => {
     const one = removeSlot(slots, 'C1')
     expect(one.inputs).toEqual({ RR: 'After Fox Claw', BS: 'Q' })
     expect(setSkill(one, 'C2', 'M').inputs).toEqual({ BS: 'Q' })
+  })
+})
+
+describe('the key of a quick slot', () => {
+  test('stays when its skill changes, and goes away with the slot', () => {
+    // saved-data.md: the key belongs to the slot, not to its skill.
+    const at = { dx: 0, dy: 0 }
+    const slots = { cd: [], qs: [{ slot: 7, skill: 'BS', ...at }] }
+    const set = setKey(slots, 'Q7', { keyCode: 56 })
+    expect(setSkill(set, 'Q7', 'M').keys).toEqual({ 7: { keyCode: 56 } })
+    expect(removeSlot(set, 'Q7').keys).toBeUndefined()
   })
 })

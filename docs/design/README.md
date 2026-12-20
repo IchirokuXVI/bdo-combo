@@ -50,6 +50,7 @@ Every screen also needs [app-screens.md](../../specs/app-screens.md),
 | Building and editing a layout | 19, 29, 30, 31, 33, 36, 37 | 0007, 0014, 0015, 0020 |
 | Grid, spacing and options | 10 | 0018 |
 | Skill inputs and notes | 53 | 0009, 0015 |
+| Quick slot keys | 54, 55, 56, 57 | 0014, 0037 |
 | Full screen and screenshots | 23, 24, 26 | 0013, 0017 |
 | Library | 4, 14, 32, 34, 35 | 0012, 0020 |
 | Saving and unlocking | 6, 18 | 0012, 0015 |

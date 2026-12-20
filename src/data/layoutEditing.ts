@@ -5,10 +5,11 @@
 // decisions 0018, 0020 and 0035.
 import type { MiniatureView } from '../components/LayoutMiniature/LayoutMiniature.tsx'
 import { miniatureView, type IconPosition } from './miniatureView.ts'
+import { withKey, type SlotKey } from './quickSlotKeys.ts'
 import type { Layout, LayoutSlot } from './researchData.ts'
 
-/** The slots of a layout and the texts of its skills: the part of it that editing changes. */
-export type LayoutSlots = Pick<Layout, 'cd' | 'qs' | 'inputs'>
+/** The slots of a layout, the texts of its skills and its keys: the part of it that editing changes. */
+export type LayoutSlots = Pick<Layout, 'cd' | 'qs' | 'inputs' | 'keys'>
 
 /** A cooldown slot or a quickslot. */
 export type SlotKind = 'cd' | 'qs'
@@ -31,6 +32,11 @@ const FIRST: Record<SlotKind, number> = { cd: 0, qs: 1 }
 /** C1 to C20 for `SlotNo` 0 to 19, Q1 to Q20 for quickslot 1 to 20. */
 export function slotName(kind: SlotKind, slot: number): string {
   return kind === 'cd' ? `C${slot + 1}` : `Q${slot}`
+}
+
+/** Q7 is quick slot 7, C7 is `SlotNo` 6. */
+export function slotNumber(name: string): number {
+  return Number(name.slice(1)) - (kindOf(name) === 'cd' ? 1 : 0)
 }
 
 export function kindOf(name: string): SlotKind {
@@ -103,15 +109,29 @@ export function moveSlot(slots: LayoutSlots, name: string, { dx, dy }: IconPosit
 }
 
 export function removeSlot(slots: LayoutSlots, name: string): LayoutSlots {
-  return withUsedTexts(changeSlot(slots, name, () => []))
+  const left = withUsedTexts(changeSlot(slots, name, () => []))
+  return kindOf(name) === 'qs' ? setKey(left, name, undefined) : left
 }
 
 export function setSkill(slots: LayoutSlots, name: string, skill: string): LayoutSlots {
   return withUsedTexts(changeSlot(slots, name, (slot) => [{ ...slot, skill }]))
 }
 
-function withTexts({ cd, qs }: LayoutSlots, texts: readonly (readonly [string, string])[]): LayoutSlots {
-  return { ...(texts.length > 0 && { inputs: Object.fromEntries(texts) }), cd, qs }
+/**
+ * Sets the key of a quick slot, or none. The key is the slot's, not its
+ * skill's. Another slot that had it is left with none (decision 0037).
+ */
+export function setKey(slots: LayoutSlots, name: string, key: SlotKey | undefined): LayoutSlots {
+  const { keys: before = {}, ...others } = slots
+  const keys = withKey(before, slotNumber(name), key)
+  return { ...others, ...(Object.keys(keys).length > 0 && { keys }) }
+}
+
+function withTexts(
+  { inputs: _before, ...others }: LayoutSlots,
+  texts: readonly (readonly [string, string])[],
+): LayoutSlots {
+  return { ...others, ...(texts.length > 0 && { inputs: Object.fromEntries(texts) }) }
 }
 
 /** Without the texts of skills that are in no slot any more. */
