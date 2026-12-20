@@ -21,7 +21,8 @@ different. The game pictures are in
 [`docs/research/ui-layout/`](../research/ui-layout/).
 
 Screen 42 is not a page of the app: it collects the states of the folder bar
-and the messages. The drawn heads in screen 43 stand for the face pictures of
+and the messages. Nor is screen 53: it collects where the texts of the skills
+are shown and chosen. The drawn heads in screen 43 stand for the face pictures of
 the game's folder.
 
 The combos, layouts and numbers shown are examples. Some of them (Easy loop,
@@ -48,6 +49,7 @@ Every screen also needs [app-screens.md](../../specs/app-screens.md),
 | Combo page, Layout tab | 3, 25 | 0013, 0014, 0015 |
 | Building and editing a layout | 19, 29, 30, 31, 33, 36, 37 | 0007, 0014, 0015, 0020 |
 | Grid, spacing and options | 10 | 0018 |
+| Skill inputs and notes | 53 | 0009, 0015 |
 | Full screen and screenshots | 23, 24, 26 | 0013, 0017 |
 | Library | 4, 14, 32, 34, 35 | 0012, 0020 |
 | Saving and unlocking | 6, 18 | 0012, 0015 |

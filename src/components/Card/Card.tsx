@@ -28,6 +28,8 @@ export type CardProps = {
    * left and the buttons at the right, as in the Library; on a phone, a tile.
    */
   arrangement?: 'tile' | 'row'
+  /** The one on the page now, in a list to change it: an amber outline. */
+  current?: boolean
 }
 
 /**
@@ -45,9 +47,18 @@ export function Card({
   actions,
   href,
   arrangement = 'tile',
+  current = false,
 }: CardProps) {
   return (
-    <article className={`${styles.card} ${arrangement === 'row' ? styles.row : ''}`}>
+    <article
+      className={[
+        styles.card,
+        arrangement === 'row' && styles.row,
+        current && styles.current,
+      ]
+        .filter(Boolean)
+        .join(' ')}
+    >
       {href ? (
         <a className={styles.open} href={href}>
           <span className={styles.readerOnly}>Open {name}</span>

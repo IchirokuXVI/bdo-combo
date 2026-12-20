@@ -7,8 +7,8 @@ import type { MiniatureView } from '../components/LayoutMiniature/LayoutMiniatur
 import { miniatureView, type IconPosition } from './miniatureView.ts'
 import type { Layout, LayoutSlot } from './researchData.ts'
 
-/** The slots of a layout: the part of it that editing changes. */
-export type LayoutSlots = Pick<Layout, 'cd' | 'qs'>
+/** The slots of a layout and the texts of its skills: the part of it that editing changes. */
+export type LayoutSlots = Pick<Layout, 'cd' | 'qs' | 'inputs'>
 
 /** A cooldown slot or a quickslot. */
 export type SlotKind = 'cd' | 'qs'
@@ -22,6 +22,8 @@ export const ICON = 50
 export const GRID = 12.5
 /** A layout has at most this many of each kind. */
 export const SLOTS_OF_EACH_KIND = 20
+/** The longest note a skill can have (app-screens.md). The game's own limit is not known. */
+export const LONGEST_NOTE = 50
 
 /** The number of the first slot of each kind: `SlotNo` 0, quickslot 1. */
 const FIRST: Record<SlotKind, number> = { cd: 0, qs: 1 }
@@ -101,11 +103,30 @@ export function moveSlot(slots: LayoutSlots, name: string, { dx, dy }: IconPosit
 }
 
 export function removeSlot(slots: LayoutSlots, name: string): LayoutSlots {
-  return changeSlot(slots, name, () => [])
+  return withUsedTexts(changeSlot(slots, name, () => []))
 }
 
 export function setSkill(slots: LayoutSlots, name: string, skill: string): LayoutSlots {
-  return changeSlot(slots, name, (slot) => [{ ...slot, skill }])
+  return withUsedTexts(changeSlot(slots, name, (slot) => [{ ...slot, skill }]))
+}
+
+function withTexts({ cd, qs }: LayoutSlots, texts: readonly (readonly [string, string])[]): LayoutSlots {
+  return { ...(texts.length > 0 && { inputs: Object.fromEntries(texts) }), cd, qs }
+}
+
+/** Without the texts of skills that are in no slot any more. */
+function withUsedTexts(slots: LayoutSlots): LayoutSlots {
+  const used = new Set([...slots.cd, ...slots.qs].map(({ skill }) => skill))
+  return withTexts(
+    slots,
+    Object.entries(slots.inputs ?? {}).filter(([skill]) => used.has(skill)),
+  )
+}
+
+/** Sets the text of a skill in every slot that has it; with none, back to the default. */
+export function setText(slots: LayoutSlots, skill: string, text: string | undefined): LayoutSlots {
+  const others = Object.entries(slots.inputs ?? {}).filter(([code]) => code !== skill)
+  return withTexts(slots, text ? [...others, [skill, text]] : others)
 }
 
 // --------------------------------------------------------------- duplicates

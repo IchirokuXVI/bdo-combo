@@ -35,3 +35,19 @@ describe('the slot a step lights', () => {
     expect(steps[0].slot).toBe('C16')
   })
 })
+
+describe('the text of a skill', () => {
+  test('in the list is the note of the layout; what to press never is', () => {
+    // app-screens.md: the link of C1 sets BM to LMB, the layout here a note.
+    const layouts = LAYOUTS.layouts.map((one) =>
+      one.id === 'ninja-succession:c1' ? { ...one, inputs: { BM: 'After Fox Claw' } } : one,
+    )
+    const { combo, layout } = comboPageData('ninja-succession', 'C1', undefined, {
+      ...LAYOUTS,
+      layouts,
+    })!
+    const inList = layout!.cooldownSlots.find(({ skill }) => skill?.code === 'BM')
+    expect(inList!.skill!.input).toBe('After Fox Claw')
+    expect(combo!.steps.find(({ skill }) => skill === 'BM')!.press).toBe('LMB')
+  })
+})

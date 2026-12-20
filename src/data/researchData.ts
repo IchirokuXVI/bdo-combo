@@ -65,6 +65,8 @@ export type Link = {
   inputs?: Readonly<Record<string, string>>
   /** `cd<n>` or `qs<n>` → the combo's step numbers (from 1) used at that slot. */
   steps?: Readonly<Record<string, readonly number[]>>
+  /** Only in a saved link: its layout is the one on the combo's card. */
+  card?: true
 }
 
 export type LayoutsFile = {

@@ -18,6 +18,7 @@ import {
 } from '../../data/layoutEditing.ts'
 import { isInView, type IconPosition } from '../../data/miniatureView.ts'
 import type { MiniatureView } from '../LayoutMiniature/LayoutMiniature.tsx'
+import { Screenshot } from '../Screenshot/Screenshot.tsx'
 import { SkillIcon } from '../SkillIcon/SkillIcon.tsx'
 import styles from './LayoutView.module.scss'
 
@@ -32,6 +33,8 @@ export type ViewSlot = {
   icon?: string
   /** In how many cooldown slots the skill is, when in more than one. */
   times?: number
+  /** What to press for the skill, or the user's note. */
+  text?: string
   /** The icon's top-left corner from the screen centre, px at UI scale 1.00, touching spacing. */
   dx: number
   dy: number
@@ -72,6 +75,8 @@ export type LayoutViewProps = {
   spacing?: Spacing
   /** The grid of decision 0018 over the layout. */
   grid?: boolean
+  /** The text of each skill under its icon, at the size the game gives it. */
+  texts?: boolean
   /** Slot name → what its icon shows while playing. */
   play?: Readonly<Record<string, SlotPlay>>
   /** The part of the screen shown, or `null` for the view that shows every slot. */
@@ -96,8 +101,12 @@ const LINE_PX = 16
 
 /** A press that moves less than this is not a drag (app-screens.md). Pixels on the screen. */
 const DRAG_PX = 4
-/** The slot box: its width (design standard), its height, and the room around it. */
-const BOX = { width: 264, height: 128, gap: 12, edge: 8 }
+/** The slot box: its width (design standard), its height with a skill, and the room around it. */
+const BOX = { width: 264, height: 184, gap: 12, edge: 8 }
+/** On icons smaller than this on the screen, no text is drawn (app-screens.md). */
+const MIN_TEXT_ICON_PX = 44
+/** The game's text size under a slot, px at UI scale 1.00 (format.md, "Input guide"). */
+const TEXT = 14
 
 const ARROWS: Readonly<Record<string, readonly [x: number, y: number]>> = {
   ArrowLeft: [-1, 0],
@@ -179,21 +188,23 @@ function lines(from: number, to: number, gap: number, minor: boolean) {
   return result
 }
 
-function slotLabel(slot: ViewSlot, play?: SlotPlay) {
+function slotLabel(slot: ViewSlot, texts: boolean, play?: SlotPlay) {
+  const text = texts && slot.text ? `, ${slot.text}` : ''
   const twice = slot.times ? `, in ${slot.times} cooldown slots` : ''
-  const name = `${slot.name}, ${slot.skillName ?? 'no skill yet'}${twice}`
+  const name = `${slot.name}, ${slot.skillName ?? 'no skill yet'}${text}${twice}`
   if (play?.current) return `${name}, pressed now`
   if (play?.seconds !== undefined) return `${name}, ${play.seconds} s of cooldown left`
   return name
 }
 
 /**
- * A layout with every slot where it sits on the screen, on a flat
- * background until a screenshot with no game UI exists. It opens showing
+ * A layout with every slot where it sits on the screen, on the app's
+ * screenshot or a flat background. It opens showing
  * every slot (decision 0030); dragging moves the view, the scroll wheel or
  * two fingers zoom it, and it says how many slots are left outside. While a
  * combo plays, the current slot has an amber ring and used slots their
- * cooldown. Quickslots show their name. With `editing`, every slot shows its
+ * cooldown. With `texts`, each skill's text is one whole line under its icon,
+ * as in the game, also where it covers other icons. Quickslots show their name. With `editing`, every slot shows its
  * name and can be dragged, selected with a press, and moved with the arrow
  * keys. Use `LayoutMiniature` on a card.
  */
@@ -202,6 +213,7 @@ export function LayoutView({
   slots,
   spacing = { rows: 0, columns: 0 },
   grid = false,
+  texts = false,
   play = {},
   view,
   onViewChange,
@@ -481,6 +493,7 @@ export function LayoutView({
   }
 
   const scale = width > 0 ? width / shown.width : 0
+  const textsFit = texts && ICON * scale >= MIN_TEXT_ICON_PX
   const columnGap = GRID * (1 + spacing.columns / 100)
   const rowGap = GRID * (1 + spacing.rows / 100)
 
@@ -504,6 +517,7 @@ export function LayoutView({
       onPointerUp={onPointerUp}
       onPointerCancel={onPointerUp}
     >
+      <Screenshot view={shown} />
       {grid && scale > 0 && (
         <svg
           aria-hidden="true"
@@ -542,7 +556,7 @@ export function LayoutView({
       {drawn.map((slot) => {
         const state = play[slot.name]
         const shared = {
-          'aria-label': slotLabel(slot, state),
+          'aria-label': slotLabel(slot, texts, state),
           className: [
             styles.slot,
             !slot.skill && styles.empty,
@@ -600,6 +614,22 @@ export function LayoutView({
           </span>
         )
       })}
+      {/* After every slot: a text covers the icon under its own. The labels say them. */}
+      {textsFit &&
+        drawn.map(
+          (slot) =>
+            slot.text &&
+            play[slot.name]?.seconds === undefined && (
+              <span
+                key={`${slot.name}text`}
+                aria-hidden="true"
+                className={styles.text}
+                style={{ ...place({ ...slot, dy: slot.dy + ICON }), fontSize: TEXT * scale }}
+              >
+                {slot.text}
+              </span>
+            ),
+        )}
       {boxed && editing?.box && scale > 0 && (
         <div
           className={styles.box}

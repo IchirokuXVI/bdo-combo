@@ -39,6 +39,23 @@
   white-space: nowrap;
 }
 
+.input {
+  display: grid;
+  // Never wider than the box, however long the text.
+  grid-template-columns: minmax(0, 1fr);
+  margin-bottom: var(--space-12);
+}
+
+// One line; the pencil stays at the end.
+.inputText {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  line-height: 1.25;
+  text-align: left;
+  text-overflow: ellipsis;
+}
+
 .buttons {
   display: flex;
   gap: var(--space-8);

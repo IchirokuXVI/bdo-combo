@@ -20,6 +20,8 @@ export type SaveTask =
   | (Item & { kind: 'edit'; characters: readonly string[] })
   /** An empty layout of a class the user picks. */
   | { kind: 'new layout'; classes: readonly SaveClass[]; start: SaveClass }
+  /** An empty layout on the page of a combo, which says the class; no `combo` when the page has none. */
+  | { kind: 'new layout here'; combo?: string; class: string }
 
 export type SaveValues = {
   /** Never empty: the name it had when the user leaves the field empty. */
@@ -55,6 +57,18 @@ function textsOf(task: SaveTask) {
       action: 'Create layout',
     }
   }
+  if (task.kind === 'new layout here') {
+    return {
+      title: 'New layout',
+      details: task.combo
+        ? `Starts empty, assigned to the combo "${task.combo}".`
+        : 'Starts empty, with no combo assigned.',
+      oldName: 'New layout',
+      help: 'Leave it empty to call it "New layout".',
+      listed: `Only ${task.class} characters are listed, because this layout is for ${task.class}.`,
+      action: 'Create layout',
+    }
+  }
   const edit = task.kind === 'edit'
   const unlock = task.kind === 'unlock'
   return {
@@ -73,7 +87,7 @@ function textsOf(task: SaveTask) {
  * Asks for the name and the characters of a combo or layout: when it is saved
  * from Browse (mock 6), when a ready-made layout is unlocked (mock 18), when
  * a saved one is edited, and for a new layout,
- * which also asks for the class (mock 35). With no character of the class the
+ * which also asks for the class (mock 35) unless a combo says it. With no character of the class the
  * question about characters is left out.
  */
 export function SaveDialog({ task, characters, onSave, onClose }: SaveDialogProps) {

@@ -1,7 +1,7 @@
-import { ArrowDownIcon, ArrowUpIcon } from '@phosphor-icons/react'
 import { useState } from 'react'
 import { Button } from '../../components/Button/Button.tsx'
 import { Card, type CardNumber } from '../../components/Card/Card.tsx'
+import { ComboFilters } from '../../components/ComboFilters/ComboFilters.tsx'
 import { Emblem } from '../../components/Emblem/Emblem.tsx'
 import {
   LayoutMiniature,
@@ -17,8 +17,8 @@ import {
 } from '../../components/SaveDialog/SaveDialog.tsx'
 import { SelectField } from '../../components/SelectField/SelectField.tsx'
 import { StableLabel } from '../../components/StableLabel/StableLabel.tsx'
-import { Toggle } from '../../components/Toggle/Toggle.tsx'
 import { classLine } from '../../data/classLine.ts'
+import { filteredCombos, type ComboFilterValues } from '../../data/comboOrder.ts'
 import styles from './BrowsePage.module.scss'
 
 /** One combo, loop or layout, with what its card shows. */
@@ -46,21 +46,11 @@ export type BrowseItem = {
 
 export type BrowseShow = 'combos' | 'layouts'
 
-/** What combos are ordered by. */
-export type BrowseOrder = 'dps' | 'duration'
-
-/** `down`: highest or longest first. `up`: turned round. */
-export type BrowseDirection = 'down' | 'up'
-
-export type BrowseFilters = {
+/** Order and loops only are for combos. */
+export type BrowseFilters = ComboFilterValues & {
   show: BrowseShow
   /** A class name, or `''` for all classes. */
   class: string
-  /** Only for combos: show loops only. */
-  loopsOnly: boolean
-  /** Only for combos. Starts on DPS, highest first. */
-  order: BrowseOrder
-  direction: BrowseDirection
 }
 
 export type BrowsePageProps = {
@@ -85,23 +75,6 @@ const showOptions = [
 ] as const
 
 const saveLabels = ['Save', 'Saved'] as const
-
-const orderNames: Record<BrowseOrder, string> = { dps: 'DPS', duration: 'Duration' }
-
-/** Read after an option's name, since the arrow is only drawn (owner, 2026-12-18). */
-const directionHints: Record<BrowseOrder, Record<BrowseDirection, string>> = {
-  dps: { down: 'highest first', up: 'lowest first' },
-  duration: { down: 'longest first', up: 'shortest first' },
-}
-
-/**
- * Combos in the chosen order. A combo with no figure counts as 0 (owner,
- * 2026-12-18); equal figures keep the order of the file.
- */
-function ordered(items: readonly BrowseItem[], order: BrowseOrder, direction: BrowseDirection) {
-  const sign = direction === 'down' ? -1 : 1
-  return [...items].sort((a, b) => sign * ((a[order] ?? 0) - (b[order] ?? 0)))
-}
 
 function listWords(names: readonly string[]) {
   if (names.length <= 1) return names.join('')
@@ -130,19 +103,9 @@ export function BrowsePage({
   const filtered = items.filter(
     (item) =>
       (combos ? item.kind !== 'layout' : item.kind === 'layout') &&
-      (filters.class === '' || item.class === filters.class) &&
-      (!combos || !filters.loopsOnly || item.kind === 'loop'),
+      (filters.class === '' || item.class === filters.class),
   )
-  const shown = combos ? ordered(filtered, filters.order, filters.direction) : filtered
-  // Every option starts with the arrow of the order now; choosing the
-  // chosen one again turns it round.
-  const Arrow = filters.direction === 'down' ? ArrowDownIcon : ArrowUpIcon
-  const orderOptions = (Object.keys(orderNames) as BrowseOrder[]).map((order) => ({
-    value: order,
-    label: orderNames[order],
-    icon: <Arrow weight="bold" />,
-    hint: directionHints[order][filters.direction],
-  }))
+  const shown = combos ? filteredCombos(filtered, filters) : filtered
 
   const withContent = classes.filter((name) =>
     items.some((item) => item.class === name),
@@ -174,24 +137,9 @@ export function BrowsePage({
             onChange={(value) => onFiltersChange({ ...filters, class: value })}
           />
           {combos && (
-            <SelectField
-              label="Order by"
-              options={orderOptions}
-              value={filters.order}
-              onChange={(value) =>
-                onFiltersChange(
-                  value === filters.order
-                    ? { ...filters, direction: filters.direction === 'down' ? 'up' : 'down' }
-                    : { ...filters, order: value as BrowseOrder },
-                )
-              }
-            />
-          )}
-          {combos && (
-            <Toggle
-              label="Loops only"
-              checked={filters.loopsOnly}
-              onChange={(loopsOnly) => onFiltersChange({ ...filters, loopsOnly })}
+            <ComboFilters
+              value={filters}
+              onChange={(next) => onFiltersChange({ ...filters, ...next })}
             />
           )}
         </div>

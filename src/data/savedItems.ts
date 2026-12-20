@@ -13,6 +13,7 @@ import {
   type LayoutsFile,
   type Link,
 } from './researchData.ts'
+import { isSavedId } from './links.ts'
 import {
   isLive,
   type CharacterData,
@@ -25,6 +26,10 @@ import {
 const comboId = (end: LinkEnd) => ('saved' in end ? `${SAVED_FOLDER}/${end.saved}` : end.shipped)
 /** A saved layout is `saved:<record id>`, as `ninja-succession:c1` is a ready-made one. */
 const layoutId = (end: LinkEnd) => ('saved' in end ? `${SAVED_FOLDER}:${end.saved}` : end.shipped)
+
+/** The end of a link for an id, the other way round: `saved/<record id>`, `ninja-succession:c1`. */
+export const linkEnd = (id: string): LinkEnd =>
+  isSavedId(id) ? { saved: id.slice(SAVED_FOLDER.length + 1) } : { shipped: id }
 
 /** Every saved combo and layout, the one changed last first. */
 export function savedItems(records: readonly SavedRecord[]): SavedItem[] {
@@ -83,6 +88,8 @@ function savedFiles(records: readonly SavedRecord[]) {
   ])
   const links = records
     .filter((record) => isLive(record, 'link'))
+    // The browser keeps them in no order: this one is the same everywhere.
+    .sort((a, b) => (a.id < b.id ? -1 : 1))
     .map(({ data }): Link => ({
       ...data,
       combo: comboId(data.combo),
@@ -92,6 +99,16 @@ function savedFiles(records: readonly SavedRecord[]) {
 
   const layoutsFile: LayoutsFile = { layouts, links }
   return { savedSources, sources, layoutsFile }
+}
+
+/**
+ * Every combo, layout and link there is, ready-made and saved, for a page
+ * that shows any two of them together.
+ */
+export function everyFile(records: readonly SavedRecord[]) {
+  const { sources, layoutsFile } = savedFiles(records)
+  const links = [...LAYOUTS.links, ...layoutsFile.links]
+  return { sources, layoutsFile: { ...layoutsFile, links } }
 }
 
 /** What the Library lists, the item changed last first. */
@@ -119,12 +136,16 @@ export function libraryItems(records: readonly SavedRecord[]): LibraryItem[] {
   })
 }
 
-/** The page of a saved combo or layout, or none when there is no such item. */
-export function savedPageData(records: readonly SavedRecord[], id: string) {
+/**
+ * The page of a saved combo or layout, or none when there is no such item.
+ * `shown` is the id of the layout or the combo shown with it, when it is not
+ * the one it starts with.
+ */
+export function savedPageData(records: readonly SavedRecord[], id: string, shown?: string) {
   const item = savedItems(records).find((one) => one.id === id)
   if (!item) return undefined
-  const { sources, layoutsFile } = savedFiles(records)
+  const { sources, layoutsFile } = everyFile(records)
   return item.kind === 'combo'
-    ? comboPageData(SAVED_FOLDER, id, sources, layoutsFile)
-    : layoutPageData(layoutId({ saved: id }), sources, layoutsFile)
+    ? comboPageData(SAVED_FOLDER, id, sources, layoutsFile, shown)
+    : layoutPageData(layoutId({ saved: id }), sources, layoutsFile, shown)
 }

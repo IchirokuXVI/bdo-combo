@@ -8,6 +8,10 @@
   background: var(--color-panel);
 }
 
+.current {
+  outline: var(--line-2) solid var(--color-accent);
+}
+
 .body {
   flex: 1;
   display: flex;

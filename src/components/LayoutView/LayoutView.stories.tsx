@@ -56,6 +56,34 @@ export const PlayingAt240 = meta.story({
   args: { play: playAt(c1.combo!.steps, 2.4).slots },
 })
 
+/**
+ * Mock 53: the text of each skill on one line under its icon, as in the game.
+ * The ones on cooldown show their seconds. Story data: a long note on Fatal
+ * Blow, shown whole over the icons beside it.
+ */
+export const SkillInputs = meta.story({
+  name: 'Skill inputs',
+  args: {
+    texts: true,
+    play: playAt(c1.combo!.steps, 2.4).slots,
+    slots: c1.layout!.slots.map((slot) =>
+      slot.skill === 'FB' ? { ...slot, text: 'After Crescent Slash only and then Fatal Blow' } : slot,
+    ),
+  },
+})
+
+/** Icons smaller than 44 px on the screen: no text is drawn, and the labels still say it. */
+export const SkillInputsZoomedOut = meta.story({
+  name: 'Skill inputs, zoomed out',
+  args: { texts: true, view: { x: -1280, y: -720, width: 2560, height: 1440 } },
+  play: async ({ canvas }) => {
+    await expect(canvas.queryByText('Shift + E')).toBeNull()
+    await expect(
+      canvas.getByRole('img', { name: 'C16, Beheading the Dead, Shift + E' }),
+    ).toBeVisible()
+  },
+})
+
 /** Mock 10: the grid, with 20% between rows and between columns. */
 export const GridWith20PercentSpacing = meta.story({
   name: 'Grid with 20% spacing',
@@ -116,6 +144,8 @@ function Editable(props: LayoutViewProps) {
           <SlotBox
             name={slot.name}
             skillName={slot.skillName}
+            text={slot.text}
+            onChangeText={fn()}
             onChooseSkill={fn()}
             onRemove={fn()}
           />
@@ -151,6 +181,21 @@ export const Unlocked = meta.story({
       }
     }),
     editing: { snap: true, selected: 'C1', onSelect: fn(), onMove: fn(), onAdd: fn() },
+  },
+})
+
+/** The names stay at the bottom of the icons, above the texts. */
+export const UnlockedWithSkillInputs = meta.story({
+  ...unlocked,
+  name: 'Unlocked, with skill inputs',
+  args: {
+    ...unlocked.args,
+    grid: false,
+    texts: true,
+    slots: c1.layout!.slots.map((slot) =>
+      slot.name === 'C12' || slot.name === 'C17' ? { ...slot, times: 2 } : slot,
+    ),
+    editing: { snap: true, selected: 'C16', onSelect: fn(), onMove: fn(), onAdd: fn() },
   },
 })
 

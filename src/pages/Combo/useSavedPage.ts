@@ -17,6 +17,13 @@ type Draft = {
 const layoutOf = (records: readonly SavedRecord[], id: string) =>
   records.filter((record) => isLive(record, 'layout')).find((record) => record.id === id)
 
+/** What editing changes of a saved layout. */
+const slotsOf = ({ cd, qs, inputs }: LayoutSlots): LayoutSlots => ({
+  ...(inputs && { inputs }),
+  cd,
+  qs,
+})
+
 /** The records as they would be with the changes saved, in the same order. */
 function withDraft(records: readonly SavedRecord[], { id, slots }: Draft) {
   const changed = new Map(
@@ -30,7 +37,8 @@ function withDraft(records: readonly SavedRecord[], { id, slots }: Draft) {
  * The page of a saved combo or layout, with the changes to its layout that
  * are not saved yet: the picture, the list and the combo played on it all
  * show them. None when there is no such item. `save` writes the slots of a
- * layout and returns why it could not; the changes stay then.
+ * layout and returns why it could not; the changes stay then. `partner` is the
+ * id of the layout or combo shown with it, when not the one it starts with.
  */
 export function useSavedPage(
   records: readonly SavedRecord[],
@@ -39,6 +47,7 @@ export function useSavedPage(
     layoutId: string,
     slots: LayoutSlots,
   ) => ReturnType<Extract<PageEditing, { kind: 'own' }>['onSave']>,
+  partner?: string,
 ) {
   const [draft, setDraft] = useState<Draft>()
 
@@ -48,20 +57,20 @@ export function useSavedPage(
   const base = there ? records : draft.records
   const shown = draft ? withDraft(base, draft) : base
   const item = savedItems(shown).find((one) => one.id === id)
-  const data = savedPageData(shown, id)
+  const data = savedPageData(shown, id, partner)
   if (!item || !data) return undefined
 
   const prefix = `${SAVED_FOLDER}:`
   const layoutId = data.layout?.id.startsWith(prefix) && data.layout.id.slice(prefix.length)
   const layout = layoutId ? layoutOf(shown, layoutId) : undefined
   const slots = layout && {
-    slots: { cd: layout.data.entry.cd, qs: layout.data.entry.qs },
+    slots: slotsOf(layout.data.entry),
     changed: draft !== undefined,
-    onChange: ({ cd, qs }: LayoutSlots) => {
+    onChange: (slots: LayoutSlots) => {
       const saved = layoutOf(base, layout.id)!.data.entry
       // Back to what is saved: nothing to save.
-      const back = there && same({ cd, qs }, { cd: saved.cd, qs: saved.qs })
-      setDraft(back ? undefined : { id: layout.id, slots: { cd, qs }, records: base })
+      const back = there && same(slotsOf(slots), slotsOf(saved))
+      setDraft(back ? undefined : { id: layout.id, slots: slotsOf(slots), records: base })
     },
     onSave: () => {
       if (!draft) return undefined
@@ -69,6 +78,7 @@ export function useSavedPage(
       if (!refused) setDraft(undefined)
       return refused
     },
+    onDiscard: () => setDraft(undefined),
   }
   return { item, data, slots }
 }

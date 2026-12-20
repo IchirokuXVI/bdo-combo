@@ -30,6 +30,8 @@ export type LinkData = {
   layout: LinkEnd
   inputs?: Link['inputs']
   steps?: Link['steps']
+  /** The combo's card shows this layout. On at most one link of a combo. */
+  card?: true
 }
 
 export type CharacterData = {
@@ -151,7 +153,8 @@ const DATA_CHECKS: Record<RecordKind, (data: Json) => boolean> = {
     isOptional(data.inputs, (inputs) => isMapOf(inputs, isText)) &&
     isOptional(data.steps, (steps) =>
       isMapOf(steps, (numbers) => isListOf(numbers, Number.isInteger)),
-    ),
+    ) &&
+    isOptional(data.card, (card) => card === true),
   character: (data) =>
     isFilled(data.account) && isFilled(data.number) && isFilled(data.name) && isFilled(data.class),
 }
@@ -233,6 +236,7 @@ export function savedCopy(
 /**
  * Saves a ready-made combo: a copy of it and of its links. A link points at
  * the saved copy of its layout when there is one, else at the ready-made one.
+ * Of several, the first is marked: its layout is the one on the card.
  */
 export function saveCombo(
   records: readonly SavedRecord[],
@@ -249,7 +253,7 @@ export function saveCombo(
   )
   const copies = links
     .filter((link) => link.combo === combo.from)
-    .map((link) => {
+    .map((link, i, own) => {
       const layout = savedCopy(records, 'layout', link.layout)
       return create(
         'link',
@@ -258,6 +262,7 @@ export function saveCombo(
           layout: layout ? { saved: layout.id } : { shipped: link.layout },
           ...(link.inputs && { inputs: link.inputs }),
           ...(link.steps && { steps: link.steps }),
+          ...(i === 0 && own.length > 1 && { card: true }),
         },
         make,
       )
@@ -339,23 +344,23 @@ export function changeItem(item: SavedItem, { name, characters }: Choices, now: 
 }
 
 /**
- * A saved layout with other slots, written into the record as it is now. A
+ * A saved layout with other slots and texts, written into the record as it is now. A
  * step of a saved link is dropped when its slot is gone or holds another
  * skill. Nothing when the layout does not exist any more.
  */
 export function changeSlots(
   records: readonly SavedRecord[],
   id: string,
-  { cd, qs }: LayoutSlots,
+  { cd, qs, inputs }: LayoutSlots,
   now: Date,
 ): SavedRecord[] {
   const layout = records.filter((record) => isLive(record, 'layout')).find((one) => one.id === id)
   if (!layout) return []
-  const before = layout.data.entry
+  const { inputs: _, ...before } = layout.data.entry
   const changed = {
     ...layout,
     updatedAt: later(layout, now),
-    data: { ...layout.data, entry: { ...before, cd, qs } },
+    data: { ...layout.data, entry: { ...before, ...(inputs && { inputs }), cd, qs } },
   }
 
   /** The skills of a layout, by the names a link's `steps` use. */
@@ -383,6 +388,79 @@ export function changeSlots(
   return [changed, ...links]
 }
 
+const sameEnd = (a: LinkEnd, b: LinkEnd) =>
+  'saved' in a ? 'saved' in b && a.saved === b.saved : 'shipped' in b && a.shipped === b.shipped
+
+/** The links of a combo, in the order of their ids: the same in every browser. */
+function linksOf(records: readonly SavedRecord[], combo: LinkEnd): LiveRecord<'link'>[] {
+  return records
+    .filter((record) => isLive(record, 'link'))
+    .filter(({ data }) => sameEnd(data.combo, combo))
+    .sort((a, b) => (a.id < b.id ? -1 : 1))
+}
+
+/** A link with the mark of the combo's card, or without it. */
+function mark(link: LiveRecord<'link'>, on: boolean, now: Date): LiveRecord<'link'> {
+  const { card: _card, ...data } = link.data
+  return { ...link, updatedAt: later(link, now), data: on ? { ...data, card: true } : data }
+}
+
+/**
+ * Assigns a layout to a combo: a link between them. Nothing when there is one.
+ * The card of a saved combo keeps the layout it shows, so that one is marked
+ * when none is yet.
+ */
+export function assign(
+  records: readonly SavedRecord[],
+  combo: LinkEnd,
+  layout: LinkEnd,
+  make: Making,
+): SavedRecord[] {
+  const own = linksOf(records, combo)
+  if (own.some(({ data }) => sameEnd(data.layout, layout))) return []
+  const first = 'saved' in combo && own.length === 0
+  const link = create('link', { combo, layout, ...(first && { card: true }) }, make)
+  const unmarked = 'saved' in combo && !own.some(({ data }) => data.card)
+  return unmarked && own.length > 0 ? [link, mark(own[0], true, make.now)] : [link]
+}
+
+/** Takes a layout off a combo: their link is removed, and both stay. */
+export function unassign(
+  records: readonly SavedRecord[],
+  combo: LinkEnd,
+  layout: LinkEnd,
+  now: Date,
+): RemovedRecord[] {
+  return linksOf(records, combo)
+    .filter(({ data }) => sameEnd(data.layout, layout))
+    .map((link) => removed(link, now))
+}
+
+/**
+ * Shows another of its layouts on a combo's card: the mark moves, so every
+ * link it changes is written at once. Nothing when the layout is not assigned.
+ */
+export function showOnCard(
+  records: readonly SavedRecord[],
+  combo: LinkEnd,
+  layout: LinkEnd,
+  now: Date,
+): SavedRecord[] {
+  const own = linksOf(records, combo)
+  const chosen = own.find(({ data }) => sameEnd(data.layout, layout))
+  if (!chosen) return []
+  return own
+    .filter((link) => (link === chosen) !== (link.data.card === true))
+    .map((link) => mark(link, link === chosen, now))
+}
+
+/** What stays of a removed record. */
+function removed(record: SavedRecord, now: Date): RemovedRecord {
+  const { format, version, id, kind } = record
+  const time = later(record, now)
+  return { format, version, id, kind, updatedAt: time, deletedAt: time }
+}
+
 /** Removes an item and its links: their records stay, with no data. */
 export function removeItem(
   records: readonly SavedRecord[],
@@ -396,11 +474,7 @@ export function removeItem(
         (record.id === id && record.deletedAt === undefined) ||
         (isLive(record, 'link') && (isEnd(record.data.combo) || isEnd(record.data.layout))),
     )
-    .map((record) => {
-      const { format, version, kind } = record
-      const time = later(record, now)
-      return { format, version, id: record.id, kind, updatedAt: time, deletedAt: time }
-    })
+    .map((record) => removed(record, now))
 }
 
 /**

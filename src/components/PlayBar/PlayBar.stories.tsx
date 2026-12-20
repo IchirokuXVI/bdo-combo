@@ -38,11 +38,14 @@ const layout: LayoutControls = {
   onSpacingChange: fn(),
   grid: false,
   onGridChange: fn(),
+  texts: false,
+  onTextsChange: fn(),
   snap: true,
   onSnapChange: fn(),
   onResetView: fn(),
   onFullScreen: fn(),
   onUnlockedChange: fn(),
+  onChangeScreenshot: fn(),
 }
 
 const editing: BarEditing = { placed: { cd: 18, qs: 13 }, onAdd: fn() }
@@ -72,10 +75,14 @@ export const NoTimes = meta.story({
 /** The freestyle layout has no combo: the layout's controls only. */
 export const NoCombo = meta.story({ name: 'No combo', args: { play: undefined } })
 
-/** Mock 23's bar: no spacing, Unlock or options, and Close. */
+/** Mock 23's bar: no spacing, Unlock or options, and Close. Mock 53: the skill inputs. */
 export const FullScreen = meta.story({
   name: 'Full screen',
   args: { play: play(2.4, true), onClose: fn() },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('switch', { name: 'Show skill inputs' }))
+    await expect(layout.onTextsChange).toHaveBeenCalledWith(true)
+  },
 })
 
 /** Mock 19: the buttons that add slots take the place of Now and Next. */

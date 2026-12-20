@@ -166,8 +166,8 @@ can still change.
 | A slot with a skill is shown in game when the layout is applied, even if the game had it hidden | Layout tab, Apply layout |
 | A layout with duplicates can still be saved; the Library says why it cannot be applied | Layout tab, Library |
 | The quickslot choice also writes the keys; without it no key is written | Apply layout |
-| Until a screenshot with no game UI is in the repository, a card's miniature and every layout view draw the icons on a flat background (Raised); the screenshot is swapped in later. Owner, 2026-12-18 | Browse, combo page, full screen |
-| The screenshot is one choice for the whole app, not one per layout: changing or removing it does so behind every layout. Owner, 2026-12-19 | layout options, Change screenshot |
+| Until a screenshot with no game UI is in the repository, a card's miniature and every layout view draw the icons on a flat background (Raised), unless the user chose an own image ("The screenshot" below). Owner, 2026-12-18 | Browse, combo page, full screen |
+| The screenshot is one choice for the whole app, not one per layout: changing or removing it does so behind every layout, also on the cards. Owner, 2026-12-19 | layout options, Change screenshot |
 | Layout changes are not saved as they are made. Lock keeps unsaved changes, and "Save changes" stays. Leaving the page with unsaved changes asks "Discard your changes?", with Cancel and Discard. Owner, 2026-12-19 | layout editing |
 | Unlocking a ready-made layout on a ready-made combo's page saves a copy linked to that combo and opens the copy's own page, unlocked. On a saved combo's page, the page stays and its link moves to the copy. Owner, 2026-12-19 | Unlock an unsaved layout |
 | Unlocking a ready-made layout always saves a new copy, also when the Library already has one. Agent, 2026-12-19, from the build | Unlock an unsaved layout |
@@ -180,6 +180,14 @@ can still change.
 | The layout options have a switch that shows a text on each skill of the picture: what to press for it, or the user's own note. Owner, 2026-12-19 | layout options, layout view |
 | While the layout is unlocked, the user can choose which input a skill shows, or write any note in its place; it does not have to be a keybind. The text is set for the skill, not the slot: a skill in two slots shows the same text in both. Owner, 2026-12-19 | layout editing |
 | The text of a skill, on the picture and in the list of slots, is the first of these that exists: what the layout sets (its `inputs`), how the skill is pressed in the combo shown (the link's `inputs`), its usual input (`input` in `skills.json`), as if no skill came before it. What the layout sets shows with every combo | layout view, Layout tab |
+| The switch is "Show skill inputs", under View grid, and on the full screen's bar left of "Show every slot". Off at the start, works while locked, not saved. Owner, 2026-12-20, mock 53 | layout options, full screen |
+| The texts look as close to the game's as they can: one line centred under the icon, in the game's size and place (`docs/research/ui-file/format.md`, "Input guide"), growing and shrinking with the picture. A text is never cut or wrapped; it may cover other icons, names and texts, as in the game. Owner, 2026-12-20 | layout view |
+| A slot's name is at the bottom centre of its icon, with the texts on or off: the text starts under it, so its own text never covers it. Owner asked for the top or the bottom, 2026-12-20; bottom centre: agent | layout view |
+| On an icon smaller than 44 px on the screen no text is drawn; screen readers hear it at any size while the switch is on. While a skill is on cooldown its seconds show in place of its text. Owner, 2026-12-20, mock 53 | layout view |
+| In the box beside a slot, the text of its skill is a button with a pencil; pressing either opens "Text for <skill>": Default, every other input the app's files give the skill, or My own note, at most 50 characters (agent; the game's own limit is not known). An empty note is the default. Owner, 2026-12-20 | layout editing |
+| The box has the same size for every slot: a text too long for the button is cut there with dots. Owner, 2026-12-20 | layout editing |
+| A skill with no text has "No text" on that button; for a slot with no skill the button is not available. Using a text turns the switch on, so the user sees it. Agent, 2026-12-20, from the build | layout editing |
+| A quickslot whose text would be the default "Quick slot" shows its name only. The text of a skill is dropped when its last slot is removed or gets another skill. The cards never show texts | layout view, layout editing, cards |
 | The navbar shows the number of saved combos and layouts, "Library (4)", and "Library" when there are none | navigation |
 | A combo or layout card with no DPS or duration shows the number of skills instead ([decision 0027](decisions/0027-combos-and-layouts-without-skill-data.md)) | Browse |
 | A card's class line: "Combo", "Combo with 1 layout", "Combo with N layouts", the same with "Loop"; "Layout for 1 combo", "Layout for N combos", and "Layout" for a layout with no combo | Browse |
@@ -189,17 +197,17 @@ can still change.
 | The Class field lists every class of the game ([classes.md](../docs/research/classes.md)), not only the classes with content | Browse |
 | The Browse filters are kept in the address, so Back and a reload keep them ([decision 0029](decisions/0029-react-router-with-hash-addresses.md)) | Browse |
 | The page's addresses: `#/combo/ninja-succession/C1` for a combo, `#/layout/ninja-succession:c1` for a layout; `?tab=layout` keeps the tab, so Back and a reload keep it. An unknown combo or layout goes to Browse. Owner, 2026-12-18 | combo page |
-| A combo's page shows the layout of its first link in `links`, as its card does; a layout's page plays the combo of its first link. Picking another is Change layout or Change combo. Owner, 2026-12-18 | combo page |
+| A combo's page starts with the layout on its card, a layout's page with the combo of its first link ([saved-data.md](saved-data.md), "Which link comes first"; in `layouts.json`, the order of the file). Picking another is Change layout or Change combo. Owner, 2026-12-18 | combo page |
 | A layout's page has the layout's name as its title and the card's class line ("Layout for 1 combo"); a combo's page has the combo's name. Owner, 2026-12-18 | combo page |
 | The paragraph under the figures is the combo's `about` ([research-data-files.md](research-data-files.md)); with none, no paragraph. Owner, 2026-12-18 | Combo tab |
 | A combo with no times cannot be played: the play controls are "not available" and the bar says "No timings for this combo yet". Now and Next show the first two skills. Owner, 2026-12-18 | combo page |
 | Until quickslot keys can be set, the quickslot list has no key column and "Import my keybinds" is "not available". Owner, 2026-12-18 | Layout tab |
 | The Rows and Columns steppers go from 0% to 100%, in steps of 5%. Owner, 2026-12-18 | combo page |
 | Play speeds 0.25x, 0.5x and 1x; it starts on 1x. Owner, 2026-12-18 | combo page, full screen |
-| View grid changes only what is shown. Snap to grid starts on and is "not available" while the layout is locked; Change the screenshot and Remove the screenshot are "not available" until they are built. Owner, 2026-12-18 | layout options |
+| View grid changes only what is shown. Snap to grid starts on and is "not available" while the layout is locked; Remove the screenshot is "not available" while there is none. Owner, 2026-12-18 | layout options |
 | Zoom and move have no controls of their own ([decision 0030](decisions/0030-layout-page-shows-every-slot.md)). Dragging the background moves the view; the scroll wheel over the layout zooms; on a phone, the usual two-finger gesture zooms. While the layout is unlocked, a press very near a slot drags the slot instead of the view: 8 px, to prevent misclicks when moving slots. One button, in the bar under the layout and on the full screen, resets the view to the one that shows every slot. Owner, 2026-12-18 | layout view, full screen |
 | Full screen is a view over the whole window inside the app, closed with Close or Escape, not the browser's full screen mode. Owner, 2026-12-18 | full screen |
-| Until each one is built, Share, Open in combo builder, Change combo, Change layout, Choose a combo, Choose a layout and New layout (on a combo with no layout) are "not available". Owner, 2026-12-18 | combo page |
+| Until each one is built, Share and Open in combo builder are "not available". Owner, 2026-12-18 | combo page |
 | The number on a used icon is its cooldown's seconds left, rounded up. Mock 2 at 2.40 s: Beheading the Dead started at 0.00 s with a 10 s cooldown, 7.60 s left, shows 8; Shuriken Malice started at 0.24 s with 4 s, 1.84 s left, shows 2 | layout view |
 | The change after each step's "Combo DPS so far" is `so_far(n) / so_far(n − 1) − 1`, one decimal, with its sign; step 1 has none. Mock 2: 117,143 / 156,735 − 1 = −25.3% | Combo tab |
 | The Press column, and "press" beside Now, take the link's `inputs` first, then `input` from `skills.json`; `quick slot` is shown as "Quick slot". A note set in the layout never shows there | Combo tab, under the layout |
@@ -220,6 +228,51 @@ can still change.
 | A change the browser refuses keeps its dialog open with "Not saved" and why: no room left, storage turned off, or the item removed in another tab. Agent, 2026-12-19, from the build | Save, Edit, New layout, Remove |
 | Saved entries that cannot be read are kept, and the Library says how many: "1 saved item could not be read." Agent, 2026-12-19, from the build | Library |
 | On a phone the Library's cards are arranged as on Browse (mock 15). Agent, 2026-12-19, from the build | Library |
+
+## Change combo and Change layout
+
+Mocks 9 and 17. Choose a combo and Choose a layout open the same dialogs.
+
+| Detail | Decided by |
+|---|---|
+| Change layout lists the layouts for the combo on the page, Change combo the combos for its layout: those assigned, or every one of the class and spec, ready-made and saved | mocks |
+| On the page of a ready-made item they can only be used: "Use this layout" and "Use this combo" change what that visit shows and save nothing. Unassign and Show on card need a saved item | owner, 2026-12-19 |
+| On the page of a saved item, using one that is not assigned also assigns it. There is no Assign button | owner, 2026-12-19 |
+| Use is kept in the address and Show on card in the saved link. They are separate: using an assigned layout does not change the card | plan of 2026-12-19 |
+| Unassign removes the link only. Both items stay ([decision 0009](decisions/0009-combos-and-layouts-many-to-many.md)) | owner |
+| What is shown with the page's item is in its address: `?layout=<layout id>` on a combo's page, `?combo=<combo id>` on a layout's. One that does not exist or is of another class is ignored | agent, 2026-12-19, from the build |
+| Choosing another combo on a combo's page opens that combo's page with the same layout; the same for a layout on a layout's page. So the title always names the page's item | agent, 2026-12-19, from the build |
+| What is assigned also needs the other side to be saved: on a saved combo's page with a ready-made layout, Change combo can only use | agent, 2026-12-19, from the build |
+| The dialog opens on the assigned ones, or on all when none is. Saved items come first, and their cards say "In your Library" | agent, 2026-12-19, from the build |
+| Unassigning the one on the page takes it off the page, which shows what it starts with | agent, 2026-12-19, from the build |
+| Unsaved changes to the layout: "Discard your changes?" comes before another layout is shown, a new one created or the one on the page unassigned. Another combo on a layout's own page keeps them | plan of 2026-12-19; agent, from the build |
+| New layout is assigned to the combo on the page. A saved combo's page stays and shows it, unlocked; from any other page the new layout's own page opens | agent, 2026-12-19, from the build |
+| Unlock on a ready-made combo's page that shows a saved layout opens the layout's own page, unlocked | agent, 2026-12-19, from the build |
+| On a phone the filters wrap as on Browse (mock 15); the cards are one column | agent, 2026-12-19, from the build |
+
+## The screenshot
+
+One choice for the whole app, kept in this browser. Mock 24.
+
+| Choice | Shows |
+|---|---|
+| Automatic, at the start | the best screenshot of the app for the user's screen; with none in the app, the flat background |
+| Pick another resolution | one of the app's screenshots; "not available" while there is none |
+| My own image | the user's file, in its own resolution |
+| Removed | the flat background |
+
+- The picture is centred on the screen centre and zooms and moves with the
+  icons: 1 px of it is 1 px of the layout at UI scale 1.00. Past its edge the
+  view is black.
+- Cards draw a smaller copy: half as wide, made when the image is chosen.
+- A file that is not a picture, or that the browser has no room for, changes
+  nothing, and the dialog says why. Choosing anything else removes the own
+  image from the browser.
+- Automatic, when no screenshot has the user's resolution (owner, 2026-12-19;
+  not built, there are no screenshots yet): the nearest shape first (16:9 or
+  21:9), then the smallest that is at least as big as the screen, else the
+  biggest. It is scaled to the user's screen, which is `screen.width` and
+  `screen.height` times `devicePixelRatio`.
 
 ## The game's folder, characters and backups
 
@@ -273,7 +326,6 @@ Added while building it, 2026-12-19 (agent):
 - Can the app write quickslot keys to the game? Not tried yet.
 - How sharing works while everything is local. The mocks show a disabled
   button.
-- What is picked when no screenshot has exactly the user's resolution.
 - Is a loop that breaks at its restart shown grey from the first skill?
 - Combos with the same figure, such as several with none: which comes
   first. For now they keep the order of the data file.

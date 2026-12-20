@@ -2,6 +2,9 @@ import { useState } from 'react'
 import { expect, fireEvent, fn } from 'storybook/test'
 import preview from '../../../.storybook/preview'
 import type { NotSavedReason } from '../../components/NotSavedMessage/NotSavedMessage.tsx'
+import { sampleScreenshot } from '../../components/Screenshot/sampleScreenshot.ts'
+import { ScreenshotContext } from '../../components/Screenshot/screenshotContext.ts'
+import type { ScreenshotRefusal } from '../../components/ScreenshotDialog/ScreenshotDialog.tsx'
 import { savedPageData } from '../../data/savedItems.ts'
 import { setSkill } from '../../data/layoutEditing.ts'
 import { LAYOUTS } from '../../data/researchData.ts'
@@ -13,6 +16,7 @@ import {
   type Making,
   type SavedRecord,
 } from '../../data/savedRecords.ts'
+import { changeItems } from '../../data/changeLists.ts'
 import { comboPageData, layoutPageData } from '../../data/comboPage.ts'
 import { ComboPage, type ComboPageProps } from './ComboPage.tsx'
 import { useSavedPage } from './useSavedPage.ts'
@@ -20,6 +24,10 @@ import { useSavedPage } from './useSavedPage.ts'
 // The real combos and layouts (combos.json, layouts.json), worked out by the app.
 const combo = (id: string) => comboPageData('ninja-succession', id)!
 const c1 = combo('C1')
+
+// What Change combo and Change layout list, with nothing saved.
+const onPage = { combo: c1.combo!.id, layout: c1.layout!.id }
+const saves = () => fn((): NotSavedReason | undefined => undefined)
 
 const meta = preview.meta({
   component: ComboPage,
@@ -36,6 +44,16 @@ const meta = preview.meta({
       kind: 'ready-made',
       characters: [],
       onSaveCopy: fn((): NotSavedReason | undefined => undefined),
+    },
+    change: {
+      combo: { items: () => changeItems([], 'combo', onPage), onUse: saves() },
+      layout: { items: () => changeItems([], 'layout', onPage), onUse: saves() },
+      characters: [],
+      onNewLayout: saves(),
+    },
+    screenshot: {
+      current: 'automatic',
+      onUse: fn(async (): Promise<ScreenshotRefusal | undefined> => undefined),
     },
     tab: 'combo',
     onTabChange: fn(),
@@ -263,6 +281,50 @@ export const ChangesNotSaved = meta.story({
   },
 })
 
+/** Mock 53: the inputs over the icons; C1's link gives Black Moonlight another one. */
+export const ShowSkillInputs = meta.story({
+  name: 'Show the skill inputs',
+  play: async ({ canvas, userEvent }) => {
+    const options = canvas.getByRole('button', { name: 'Layout options' })
+    await userEvent.click(options)
+    await userEvent.click(canvas.getByRole('switch', { name: 'Show skill inputs' }))
+    await userEvent.click(options)
+    await expect(canvas.getByRole('img', { name: 'C10, Black Moonlight, LMB' })).toBeVisible()
+  },
+})
+
+/** A known input, then a note, then back to the default. */
+export const ChangeASkillsText = meta.story({
+  name: "Change a skill's text",
+  args: onLayoutTab,
+  render: (args) => <SavedLayout {...args} records={copy} />,
+  play: async ({ canvas, userEvent }) => {
+    const confirm = () => userEvent.click(canvas.getByRole('button', { name: 'Use text' }))
+    await userEvent.click(canvas.getByRole('button', { name: /^C10, Black Moonlight/ }))
+    await userEvent.click(canvas.getByRole('button', { name: 'LMB, change the text' }))
+    await userEvent.click(canvas.getByRole('radio', { name: /^Shift \+ C/ }))
+    await confirm()
+    await expect(
+      canvas.getByRole('button', { name: 'C10, Black Moonlight, Shift + C' }),
+    ).toBeVisible()
+
+    await userEvent.click(canvas.getByRole('button', { name: 'Shift + C, change the text' }))
+    await userEvent.type(canvas.getByRole('textbox', { name: 'Note' }), 'After Fox Claw')
+    await confirm()
+    await expect(
+      canvas.getByRole('button', { name: 'C10, Black Moonlight, After Fox Claw' }),
+    ).toBeVisible()
+    await userEvent.click(canvas.getByRole('button', { name: 'Save changes' }))
+
+    await userEvent.click(canvas.getByRole('button', { name: 'After Fox Claw, change the text' }))
+    await userEvent.clear(canvas.getByRole('textbox', { name: 'Note' }))
+    await confirm()
+    await expect(canvas.getByRole('button', { name: 'C10, Black Moonlight, LMB' })).toBeVisible()
+    await userEvent.click(canvas.getByRole('button', { name: 'Save changes' }))
+    await expect(canvas.getByRole('button', { name: 'Saved' })).toBeVisible()
+  },
+})
+
 /** Mock 18: Unlock on a ready-made layout asks to save a copy first. */
 export const UnlockReadyMade = meta.story({
   name: 'Unlock a ready-made layout',
@@ -280,6 +342,46 @@ export const UnlockReadyMade = meta.story({
       })
     }
     await expect(dialog).not.toBeInTheDocument()
+  },
+})
+
+/** Using another layout closes the list; New layout from it goes back to it on Cancel. */
+export const ChangeTheLayout = meta.story({
+  name: 'Change the layout',
+  args: onLayoutTab,
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Change layout' }))
+    await userEvent.click(canvas.getByRole('button', { name: 'New layout' }))
+    await userEvent.click(canvas.getByRole('button', { name: 'Cancel' }))
+    await expect(canvas.getByRole('dialog', { name: 'Change layout' })).toBeVisible()
+    await userEvent.click(canvas.getByRole('button', { name: 'All Ninja layouts' }))
+    await userEvent.click(canvas.getByRole('button', { name: /^Use this layout: Freestyle/ }))
+    await expect(args.change.layout.onUse).toHaveBeenCalledWith(
+      expect.objectContaining({ id: 'ninja-succession:freestyle' }),
+    )
+    await expect(canvas.queryByRole('dialog')).toBeNull()
+  },
+})
+
+/** An own image behind the layout. Story data: a drawn picture, the cross at its centre. */
+export const OwnScreenshot = meta.story({
+  name: 'Own screenshot',
+  args: { screenshot: { current: 'own', onUse: fn(), onRemove: fn() } },
+  decorators: [
+    (Story) => (
+      <ScreenshotContext value={sampleScreenshot(2560, 1440)}>
+        <Story />
+      </ScreenshotContext>
+    ),
+  ],
+  play: async ({ args, canvas, userEvent }) => {
+    const options = canvas.getByRole('button', { name: 'Layout options' })
+    await userEvent.click(options)
+    await userEvent.click(canvas.getByRole('button', { name: 'Change the screenshot' }))
+    await userEvent.click(canvas.getByRole('button', { name: 'Cancel' }))
+    await userEvent.click(options)
+    await userEvent.click(canvas.getByRole('button', { name: 'Remove the screenshot' }))
+    await expect(args.screenshot.onRemove).toHaveBeenCalledOnce()
   },
 })
 

@@ -3,6 +3,7 @@
 import { describe, expect, test } from 'vitest'
 import { COMBO_SOURCES, LAYOUTS } from './researchData.ts'
 import {
+  assign,
   changeItem,
   changeSlots,
   compareRecords,
@@ -13,6 +14,8 @@ import {
   saveCharacter,
   saveCombo,
   saveLayout,
+  showOnCard,
+  unassign,
   type LiveRecord,
   type Making,
   type SavedRecord,
@@ -113,6 +116,36 @@ describe('the links of a saved combo', () => {
     expect(comboFirst.find(isLink)!.data.layout).toEqual({ shipped: 'ninja-succession:c1' })
     const then = saveLayout(comboFirst, c1Layout, choices, at(noon))
     expect(then.find(isLink)!.data.layout).toEqual({ saved: then[0].id })
+  })
+})
+
+describe('the layout on the card of a saved combo', () => {
+  const combo = { saved: 'mine' }
+  const [first, second] = [{ shipped: 'ninja-succession:c1' }, { shipped: 'ninja-succession:freestyle' }]
+  const withId = (id: string): Making => ({ now: new Date(morning), newId: () => id })
+  const written = (records: readonly SavedRecord[], changed: readonly SavedRecord[]) => [
+    ...new Map([...records, ...changed].map((record) => [record.id, record])).values(),
+  ]
+  const marked = (records: readonly SavedRecord[]) =>
+    records
+      .filter((record): record is LiveRecord<'link'> => record.kind === 'link' && !record.deletedAt)
+      .filter(({ data }) => data.card)
+      .map(({ data }) => data.layout)
+
+  test('stays when another layout is assigned, whatever its id', () => {
+    const { card: _, ...data } = (assign([], combo, first, withId('b'))[0] as LiveRecord<'link'>).data
+    // A link from before the mark existed: the lowest id shows.
+    const old = { ...assign([], combo, first, withId('b'))[0], data } as SavedRecord
+    expect(marked(written([old], assign([old], combo, second, withId('a'))))).toEqual([first])
+  })
+
+  test('is one at a time when the user shows another', () => {
+    const one = assign([], combo, first, withId('a'))
+    const two = written(one, assign(one, combo, second, withId('b')))
+    const after = written(two, showOnCard(two, combo, second, new Date(noon)))
+    expect(marked(after)).toEqual([second])
+    const [gone] = unassign(after, combo, second, new Date(noon))
+    expect(gone).toMatchObject({ id: 'b', kind: 'link', deletedAt: '2026-12-19T12:00:00.001Z' })
   })
 })
 

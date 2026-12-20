@@ -7,8 +7,8 @@ The shape of everything the user saves, and the rules for reading, changing
 and comparing it. From decisions
 [0032](decisions/0032-saved-items-in-the-browser-and-a-folder.md) and
 [0034](decisions/0034-saved-once-for-several-characters.md). The app follows it
-in `src/data/savedRecords.ts` (records), `src/data/layoutEditing.ts` (changing
-a layout's slots), `src/data/savedStore.ts` (the
+in `src/data/savedRecords.ts` (records), `src/data/links.ts` (which
+link comes first), `src/data/layoutEditing.ts` (changing a layout's slots and texts), `src/data/savedStore.ts` (the
 browser's storage), `src/data/snapshots.ts` (files with many records),
 `src/data/dataFolder.ts` (the only code that writes to the disk) and
 `src/data/folderCopy.ts` (keeping the two sides the same).
@@ -20,7 +20,9 @@ browser's storage), `src/data/snapshots.ts` (files with many records),
 | local storage | `bdo-combo:item:<record id>` | one record, as JSON |
 | `Documents\Black Desert\bdo-combo-data\` | `items\<record id>.json` | one record |
 | the same folder | `snapshots\<date and time> day.json`, `... replaced.json` | many records, see "Files with many records" |
-| IndexedDB `bdo-combo`, store `remembered` | `folder`, `lastCopy` | the folder the user chose, and when the two sides were last the same; not records |
+| local storage | `bdo-combo:screenshot` | the picture behind every layout: `none`, `own <image id>`, or no entry for Automatic; not a record |
+| IndexedDB `bdo-combo`, store `remembered` | `screenshot <image id>` | the user's image, its smaller copy and its size; not a record, so neither export nor the folder has it |
+| the same store | `folder`, `lastCopy` | the folder the user chose, and when the two sides were last the same; not records |
 | session storage | `bdo-combo:search:browse`, `bdo-combo:search:library` | the last filters of the page, for the back link; not a record |
 
 ## A record
@@ -51,6 +53,18 @@ browser's storage), `src/data/snapshots.ts` (files with many records),
 |---|---|---|
 | `combo`, `layout` | yes | `{"saved": "<record id>"}` or `{"shipped": "<id in the data files>"}` |
 | `inputs`, `steps` | no | as in `layouts.json` |
+| `card` | no | `true`: the combo's card shows this layout. On at most one link of a combo |
+
+#### Which link comes first
+
+The browser keeps records in no order, so the order is worked out
+(`src/data/links.ts`, `src/data/savedItems.ts`):
+
+| For | The link |
+|---|---|
+| the layout on a saved combo's card and page | the one with `card`; with none, or with two after a comparison, the lowest record id among them |
+| the combo on a saved layout's page | the lowest record id |
+| a ready-made combo or layout | the first in `layouts.json`. What the user linked to it never changes its card or its page's start |
 
 ### `data` of a character
 
@@ -122,11 +136,14 @@ The Library says how many could not be read, in the browser and in the folder.
 
 | Action | Writes |
 |---|---|
-| Save a ready-made combo | a copy of it, and of each of its links. A link points at the saved copy of its layout when there is one, else at the ready-made layout |
+| Save a ready-made combo | a copy of it, and of each of its links; of several, the first gets `card`. A link points at the saved copy of its layout when there is one, else at the ready-made layout |
 | Save a ready-made layout | a copy of it. Links of saved combos to the ready-made layout point at the copy from then on. The layout's own links to ready-made combos are not copied |
-| New layout | a layout with empty `cd` and `qs`, and no `from` |
-| Unlock a ready-made layout | the same as Save a ready-made layout. On the page of a ready-made combo, also a link from that combo to the copy, with the `inputs` and `steps` of the ready-made link |
-| Save changes of a layout | its `cd` and `qs`, in the record as it is now, so a new name is kept. In its saved links, the `steps` of a slot that is gone or holds another skill are dropped |
+| New layout | a layout with empty `cd` and `qs`, and no `from`. On the page of a combo, also a link from that combo |
+| Use an item that is not assigned, on a saved item's page | a link between the two, with no `inputs` or `steps`. The first link of a saved combo gets `card`. When it has links and none has `card`, the one shown gets it, so the card does not change |
+| Unassign | `deletedAt` in place of the link's `data` |
+| Show on card | `card` on the chosen link, and the link that had it without it |
+| Unlock a ready-made layout | the same as Save a ready-made layout. On the page of a combo, also a link from that combo to the copy when it has none, with the `inputs` and `steps` of the ready-made link if there is one |
+| Save changes of a layout | its `cd`, `qs` and `inputs` (left out when no text is set), in the record as it is now, so a new name is kept. In its saved links, the `steps` of a slot that is gone or holds another skill are dropped |
 | Edit | `name`, `characters` |
 | Name a character | a character record, or a later version of the one with its number, also when that was removed |
 | Remove a character | `deletedAt` in place of its `data`, and its items without it |
