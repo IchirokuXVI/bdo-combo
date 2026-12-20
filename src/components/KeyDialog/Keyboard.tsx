@@ -9,8 +9,11 @@ export type KeyState = {
   name: string
   /** It cannot be set. */
   unavailable?: boolean
-  /** The quick slot that has it, and the name of its skill. */
-  usedBy?: { slot: string; skillName?: string }
+  /**
+   * What has it. `mark` is drawn on the key, such as "Q7"; with none, a dot.
+   * `by` says each user in words: "Q7, Target Chase", "Sample Ninja A: jumps".
+   */
+  usedBy?: { mark?: string; by: readonly string[] }
   chosen?: boolean
 }
 
@@ -21,8 +24,6 @@ export type KeyboardProps = {
 }
 
 const wide = (units: number) => ({ '--units': units }) as CSSProperties
-const userOf = ({ slot, skillName }: NonNullable<KeyState['usedBy']>) =>
-  skillName ? `${slot}, ${skillName}` : slot
 
 /**
  * The drawn keyboard of the `KeyDialog`. One Tab stop; the arrow keys go from
@@ -113,7 +114,7 @@ export function Keyboard({ rows, stateOf, onPress }: KeyboardProps) {
                 disabled={unavailable}
                 tabIndex={one.code === tabStop?.code ? 0 : -1}
                 // It has what can be read on the key, "8 Q7", in that order.
-                aria-label={usedBy ? `${name}, ${userOf(usedBy)}, in use` : name}
+                aria-label={usedBy ? `${name}, ${usedBy.by.join(', ')}, in use` : name}
                 aria-pressed={unavailable ? undefined : chosen === true}
                 className={`${styles.key} ${usedBy ? styles.inUse : ''}`}
                 style={wide(one.width)}
@@ -127,7 +128,7 @@ export function Keyboard({ rows, stateOf, onPress }: KeyboardProps) {
                 onBlur={() => setPointed(undefined)}
               >
                 {one.label}{usedBy && ' '}
-                {usedBy && <span className={styles.user}>{usedBy.slot}</span>}
+                {usedBy && <span className={styles.user}>{usedBy.mark ?? '\u25CF'}</span>}
               </button>
             )
           })}
@@ -135,7 +136,7 @@ export function Keyboard({ rows, stateOf, onPress }: KeyboardProps) {
       ))}
       {pointed && pointedState?.usedBy && (
         <div className={styles.popover} style={pointed.place}>
-          <Popover title={`${pointedState.name} is in use`} lines={[userOf(pointedState.usedBy)]} />
+          <Popover title={`${pointedState.name} is in use`} lines={pointedState.usedBy.by} />
         </div>
       )}
     </div>

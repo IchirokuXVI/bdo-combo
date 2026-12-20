@@ -1,8 +1,21 @@
 import { useState } from 'react'
 import { expect, fn } from 'storybook/test'
 import preview from '../../../.storybook/preview'
+import { characterGroups } from '../../data/characterGroups.ts'
 import { drawnKeyboard } from '../../data/keyboard.ts'
-import { KeyDialog, type KeyDialogProps } from './KeyDialog.tsx'
+import { Button } from '../Button/Button.tsx'
+import { sampleFace } from '../CharacterCard/sampleFace.ts'
+import { KeyDialog, type CharacterChoice, type KeyDialogProps } from './KeyDialog.tsx'
+import { SAMPLE_NUMBER, sampleCharacters, sampleKeys } from './sampleCharacters.ts'
+
+// The folder is connected and no character is selected yet.
+const character: CharacterChoice = {
+  groups: characterGroups(sampleCharacters, { class: 'Ninja', spec: 'Succession' }),
+  chosen: '',
+  onChoose: fn(),
+  readFace: sampleFace,
+}
+const sampleNinjaA: CharacterChoice = { ...character, chosen: SAMPLE_NUMBER, keys: sampleKeys }
 
 // Quick slots of C1's layout (layouts.json). Story data: their keys.
 const meta = preview.meta({
@@ -30,6 +43,7 @@ const meta = preview.meta({
       12: 'Shuriken Malice',
     },
     keyboard: { choice: 'qwerty', onChange: fn() },
+    character,
     onUse: fn(),
     onClose: fn(),
   },
@@ -143,4 +157,74 @@ export const ChooseTheKeyboard = meta.story({
     await expect(canvas.getByRole('button', { name: 'ö' })).toBeDisabled()
     await expect(canvas.queryByRole('button', { name: '/' })).toBeNull()
   },
+})
+
+/** Mock 56: the keys Sample Ninja A uses for something else are red too, with a dot. */
+export const CharacterSelected = meta.story({
+  name: 'A character selected',
+  args: { character: sampleNinjaA },
+})
+
+/**
+ * Mock 57: the layout's class first, its spec first in it, then "No known
+ * class" and "Other classes". A character with no name shows its number.
+ */
+export const SelectACharacter = meta.story({
+  name: 'Select a character',
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('combobox', { name: 'Select character' }))
+    const names = canvas.getAllByRole('option').map((option) => option.getAttribute('aria-label'))
+    await expect(names.slice(1, 5)).toEqual([
+      'Sample Ninja A, Ninja, Succession',
+      'Sample Ninja B, Ninja',
+      'Number 1234567, Ninja/Kunoichi',
+      'Sample Ninja C, Ninja, Awakening',
+    ])
+    await expect(canvas.getByRole('group', { name: 'No known class' })).toBeVisible()
+    await userEvent.click(canvas.getByRole('option', { name: 'Sample Witch, Witch, Awakening' }))
+    await expect(args.character.onChoose).toHaveBeenCalledExactlyOnceWith('1000007')
+  },
+})
+
+/** Mock 56: a key only the character uses can be chosen; the dialog says what it does there. */
+export const ChooseAKeyOfTheCharacter = meta.story({
+  name: 'Choose a key the character uses',
+  args: { character: sampleNinjaA },
+  play: async ({ args, canvas, userEvent }) => {
+    const status = canvas.getByRole('status')
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'I, Sample Ninja A: opens the inventory, in use' }),
+    )
+    await expect(status).toHaveTextContent('I is in use on Sample Ninja A: opens the inventory')
+    // F9 is used only together with ALT, and F2 by an action with no words.
+    await expect(canvas.getByRole('button', { name: 'F9' })).toBeVisible()
+    await expect(
+      canvas.getByRole('button', { name: 'F2, Sample Ninja A: another action, in use' }),
+    ).toBeVisible()
+    await userEvent.click(canvas.getByRole('button', { name: 'Use key' }))
+    await expect(args.onUse).toHaveBeenCalledExactlyOnceWith({ keyCode: 73 })
+  },
+})
+
+/** Mock 56: only "No character" can be chosen, and the folder can be connected from here. */
+export const FolderNotConnected = meta.story({
+  name: 'Folder not connected',
+  args: {
+    character: {
+      ...character,
+      groups: 'no folder',
+      connect: <Button kind="other">Connect folder</Button>,
+    },
+  },
+})
+
+export const CharactersNotRead = meta.story({
+  name: 'Characters could not be read',
+  args: { character: { ...character, groups: 'failed' } },
+})
+
+/** Its file is gone, or of a version of the game the app does not know. */
+export const KeysNotRead = meta.story({
+  name: 'Keys could not be read',
+  args: { character: { ...sampleNinjaA, keys: 'failed' } },
 })

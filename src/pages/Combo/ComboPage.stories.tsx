@@ -18,7 +18,14 @@ import {
 } from '../../data/savedRecords.ts'
 import { changeItems } from '../../data/changeLists.ts'
 import { comboPageData, layoutPageData } from '../../data/comboPage.ts'
+import { sampleFace } from '../../components/CharacterCard/sampleFace.ts'
+import {
+  SAMPLE_NUMBER,
+  sampleCharacters,
+  sampleKeys,
+} from '../../components/KeyDialog/sampleCharacters.ts'
 import { ComboPage, type ComboPageProps } from './ComboPage.tsx'
+import type { PageKeyCharacters } from './ConnectedKeyDialog.tsx'
 import { useSavedPage } from './useSavedPage.ts'
 
 // The real combos and layouts (combos.json, layouts.json), worked out by the app.
@@ -28,6 +35,24 @@ const c1 = combo('C1')
 // What Change combo and Change layout list, with nothing saved.
 const onPage = { combo: c1.combo!.id, layout: c1.layout!.id }
 const saves = () => fn((): NotSavedReason | undefined => undefined)
+
+// The game's folder as the key picker reads it. Made up: mock 57.
+const noFolder: PageKeyCharacters = {
+  folder: 'off',
+  onChooseFolder: fn(async () => ({ kind: 'cancelled' as const })),
+  onConnectAgain: fn(),
+  readCharacters: async () => sampleCharacters,
+  readKeys: async ({ number }) => {
+    if (number !== SAMPLE_NUMBER) throw new Error('Story data has the keys of one character')
+    return sampleKeys
+  },
+  readFace: sampleFace,
+  named: sampleCharacters.flatMap(({ account, number, name, classes }) =>
+    name && classes.length === 1 ? [{ account, number, name, class: classes[0] }] : [],
+  ),
+  chosen: '',
+  onChoose: fn(),
+}
 
 const meta = preview.meta({
   component: ComboPage,
@@ -56,6 +81,7 @@ const meta = preview.meta({
       onUse: fn(async (): Promise<ScreenshotRefusal | undefined> => undefined),
     },
     keyboard: { choice: 'qwerty', onChange: fn() },
+    keyCharacters: noFolder,
     tab: 'combo',
     onTabChange: fn(),
   },
@@ -430,5 +456,51 @@ export const Leaving = meta.story({
     await userEvent.click(canvas.getByRole('button', { name: 'Discard' }))
     await expect(args.leaving!.onDiscard).toHaveBeenCalledOnce()
     await expect(args.leaving!.onStay).not.toHaveBeenCalled()
+  },
+})
+
+// Keeps the selected character, as the route does in the browser.
+function WithKeyCharacter(props: ComboPageProps & { records: readonly SavedRecord[] }) {
+  const [chosen, setChosen] = useState(props.keyCharacters.chosen)
+  return (
+    <SavedLayout {...props} keyCharacters={{ ...props.keyCharacters, chosen, onChoose: setChosen }} />
+  )
+}
+
+/**
+ * The folder is connected: the key picker lists its characters, the Ninjas
+ * first, and marks the keys the selected one uses once they are read.
+ */
+export const KeysOfACharacter = meta.story({
+  name: 'Keys of a character',
+  args: { ...onLayoutTab, keyCharacters: { ...noFolder, folder: 'connected' } },
+  render: (args) => <WithKeyCharacter {...args} records={copy} />,
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Set key of Q7' }))
+    await expect(canvas.getByRole('button', { name: 'W' })).toBeVisible()
+    await userEvent.click(canvas.getByRole('combobox', { name: 'Select character' }))
+    await userEvent.click(await canvas.findByRole('option', { name: 'Sample Ninja A, Ninja' }))
+    await expect(
+      await canvas.findByRole('button', { name: 'W, Sample Ninja A: moves forward, in use' }),
+    ).toBeVisible()
+    await userEvent.click(canvas.getByRole('combobox', { name: 'Select character' }))
+    await userEvent.click(canvas.getByRole('option', { name: 'No character' }))
+    await expect(canvas.getByRole('button', { name: 'W' })).toBeVisible()
+  },
+})
+
+/** Not connected: Connect folder explains first, and Cancel comes back to the key. */
+export const ConnectFromTheKeyPicker = meta.story({
+  name: 'Connect the folder from the key picker',
+  args: onLayoutTab,
+  render: (args) => <SavedLayout {...args} records={copy} />,
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Set key of Q7' }))
+    await userEvent.click(canvas.getByRole('button', { name: 'Connect folder' }))
+    await expect(
+      canvas.getByRole('dialog', { name: "Keep a copy in the game's folder" }),
+    ).toBeVisible()
+    await userEvent.click(canvas.getByRole('button', { name: 'Cancel' }))
+    await expect(canvas.getByRole('dialog', { name: 'Key for Q7' })).toBeVisible()
   },
 })

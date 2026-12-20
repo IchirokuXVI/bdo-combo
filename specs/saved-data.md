@@ -1,7 +1,7 @@
 # Saved data
 
 Status: draft
-Last updated: 2026-12-19
+Last updated: 2026-12-20
 
 The shape of everything the user saves, and the rules for reading, changing
 and comparing it. From decisions
@@ -21,6 +21,7 @@ browser's storage), `src/data/snapshots.ts` (files with many records),
 | `Documents\Black Desert\bdo-combo-data\` | `items\<record id>.json` | one record |
 | the same folder | `snapshots\<date and time> day.json`, `... replaced.json` | many records, see "Files with many records" |
 | local storage | `bdo-combo:screenshot` | the picture behind every layout: `none`, `own <image id>`, or no entry for Automatic; not a record |
+| local storage | `bdo-combo:key-character` | the character whose keys the key picker shows: its number, or no entry for "No character"; not a record |
 | local storage | `bdo-combo:keyboard` | the keyboard drawn to set the key of a quick slot: `qwerty`, `azerty`, `qwertz`, or no entry for Automatic; not a record |
 | IndexedDB `bdo-combo`, store `remembered` | `screenshot <image id>` | the user's image, its smaller copy and its size; not a record, so neither export nor the folder has it |
 | the same store | `folder`, `lastCopy` | the folder the user chose, and when the two sides were last the same; not records |

@@ -8,6 +8,16 @@ import {
   useSearchParams,
 } from 'react-router'
 import { comboPageData, layoutPageData } from '../../data/comboPage.ts'
+import {
+  allowFolder,
+  chooseFolder,
+  gameCharacters,
+  gameFace,
+  gameKeys,
+  retryFolder,
+  useFolder,
+} from '../../data/gameFolder.ts'
+import { useKeyCharacter } from '../../data/keyCharacter.ts'
 import { lastSearch } from '../../data/lastSearch.ts'
 import { copyLayout, editSaved, saveShipped, saveSlots } from '../../data/savedActions.ts'
 import { everyFile, savedCharacters } from '../../data/savedItems.ts'
@@ -30,19 +40,35 @@ const onPhone = () => window.matchMedia('(max-width: 767px)').matches
 
 /** The page with its tab kept in the address, as `?tab=layout`. */
 function PageWithTab(
-  props: Omit<ComboPageProps, 'back' | 'tab' | 'onTabChange' | 'screenshot' | 'keyboard'> & {
+  props: Omit<
+    ComboPageProps,
+    'back' | 'tab' | 'onTabChange' | 'screenshot' | 'keyboard' | 'keyCharacters'
+  > & {
     from: 'browse' | 'library'
   },
 ) {
   const { from, ...page } = props
   const { choice, picture } = useScreenshot()
   const keyboard = useKeyboard()
+  const folder = useFolder()
+  const keyCharacter = useKeyCharacter()
+  const { records } = useSaved()
   const [params, setParams] = useSearchParams()
   const tab: ComboPageTab = params.get('tab') === 'layout' ? 'layout' : 'combo'
   return (
     <ComboPage
       {...page}
       keyboard={keyboard}
+      keyCharacters={{
+        ...keyCharacter,
+        folder: folder.kind,
+        onChooseFolder: chooseFolder,
+        onConnectAgain: () => void (folder.kind === 'ask' ? allowFolder() : retryFolder()),
+        readCharacters: gameCharacters,
+        readKeys: gameKeys,
+        readFace: gameFace,
+        named: savedCharacters(records),
+      }}
       back={
         from === 'browse'
           ? { href: `${base}#/${lastSearch('browse')}`, label: 'Back to Browse' }

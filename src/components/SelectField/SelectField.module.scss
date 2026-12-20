@@ -147,8 +147,38 @@
   background: var(--color-line);
 }
 
+.group {
+  margin-top: var(--space-4);
+  border-top: var(--line-1) solid var(--color-line);
+
+  // The line is between two groups, or under the options before the first.
+  &:first-child {
+    margin-top: 0;
+    border-top: 0;
+  }
+}
+
+.groupTitle {
+  padding: var(--space-12) var(--space-12) var(--space-4);
+  color: var(--color-quiet-text);
+  font-size: var(--text-14);
+  font-weight: var(--weight-500);
+  white-space: nowrap;
+}
+
+.detail {
+  margin-left: auto;
+  padding-left: var(--space-16);
+  color: var(--color-quiet-text);
+  font-size: var(--text-14);
+}
+
 .check {
   margin-left: auto;
+
+  .detail + & {
+    margin-left: 0;
+  }
 
   .option:not([aria-selected='true']) > & {
     visibility: hidden;

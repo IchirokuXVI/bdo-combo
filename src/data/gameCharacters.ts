@@ -1,5 +1,6 @@
 // Reads the characters from the game's settings folder, and nothing else of
 // it. Where they are: docs/research/ui-file/format.md. It never writes.
+import type { CharacterKey } from './quickSlotKeys.ts'
 
 /** A character as the game's files know it: no name and no class. */
 export type GameCharacter = { account: string; number: string }
@@ -78,4 +79,45 @@ export async function readFace(
   const file = pictures && (await childFile(pictures, `${number}.bmp`))
   // Twice the size it is drawn at, for screens with small pixels.
   return file && createImageBitmap(file, { resizeWidth: 224, resizeQuality: 'high' })
+}
+
+/** The only form of the `ShortcutKey` block the app knows (format.md). */
+const KEYS_VERSION = '15'
+
+/**
+ * The keyboard keys a character's file gives to anything but its quick slots,
+ * whose keys a layout replaces. Nothing when the file has no such block, or
+ * one of another version: that is "could not be read", not "no keys in use".
+ */
+export function characterKeys(characterFile: string): CharacterKey[] | undefined {
+  const block = /<ShortcutKey Version="(\d+)">([\s\S]*?)<\/ShortcutKey>/.exec(characterFile)
+  if (block?.[1] !== KEYS_VERSION) return undefined
+  const keys: CharacterKey[] = []
+  // `_Pad` lines are the controller's.
+  for (const [, attributes] of block[2].matchAll(/<ShortcutKey_(?:Action|UI)_Key\s([^>]*)>/g)) {
+    const value = (name: string) => new RegExp(`\\b${name}="([^"]*)"`).exec(attributes)?.[1]
+    const action = value('InputType')
+    const keyCode = Number(value('keyCode'))
+    if (!action || !keyCode || /^QuickSlot\d+$/.test(action)) continue
+    keys.push({ keyCode, ...(value('Alt') === 'true' && { alt: true as const }), action })
+  }
+  return keys
+}
+
+/** The keys one character uses. Throws when its file is not there or cannot be read. */
+export async function readKeys(
+  game: FileSystemDirectoryHandle,
+  { account, number }: GameCharacter,
+): Promise<CharacterKey[]> {
+  const userCache = await childFolder(game, 'UserCache')
+  const accountFolder = userCache && (await childFolder(userCache, account))
+  for (const server of accountFolder ? await numbered(accountFolder) : []) {
+    const character = await childFolder(server, number)
+    const file = character && (await childFile(character, 'gamevariable.xml'))
+    if (!file) continue
+    const keys = characterKeys(await file.text())
+    if (keys) return keys
+    break
+  }
+  throw new Error(`The keys of character ${number} could not be read`)
 }

@@ -40,6 +40,7 @@ import { SelectField } from '../../components/SelectField/SelectField.tsx'
 import { StableLabel } from '../../components/StableLabel/StableLabel.tsx'
 import { WrongFolderDialog } from '../../components/WrongFolderDialog/WrongFolderDialog.tsx'
 import { characterLine, classLine } from '../../data/classLine.ts'
+import { useFromFolder } from '../../data/fromFolder.ts'
 import type { ChooseResult } from '../../data/gameFolder.ts'
 import type { Character } from '../../data/savedItems.ts'
 import type { Snapshot } from '../../data/snapshots.ts'
@@ -151,25 +152,6 @@ type Open =
   | { dialog: 'connect'; back: Open; failed?: boolean }
   | { dialog: 'wrong folder'; back: Open; name: string; inside: boolean }
   | null
-
-/** Reads something from the folder while a dialog shows it, once the folder is connected. */
-function useFromFolder<T>(kind: FolderBarState['kind'], read: () => Promise<T>) {
-  const [result, setResult] = useState<T | 'reading' | 'failed'>('reading')
-  const readNow = useRef(read)
-  useEffect(() => {
-    if (kind !== 'connected') return
-    let closed = false
-    const show = (value: T | 'failed') => {
-      if (!closed) setResult(() => value)
-    }
-    readNow.current().then(show, () => show('failed'))
-    return () => {
-      closed = true
-    }
-  }, [kind])
-  if (kind === 'checking') return 'reading'
-  return kind === 'connected' ? result : 'no folder'
-}
 
 function ConnectedCharacters({
   folder,

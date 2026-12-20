@@ -212,6 +212,32 @@ an action: Enter opens the chat. A key in use is red there, a free one white,
 and on both characters that matched the `ShortcutKey` block. The window shows
 8 in red when only ALT + 8 is used.
 
+### The other keys of a character
+
+`observed`, 2026-12-20, EU, read only, on the 28 character files; counted
+with one-off commands, not kept.
+
+| Fact | Value |
+|---|---|
+| Block | `<ShortcutKey Version="15">` in 26 files; `Version="14"` in 2 files, both last written 2026-12-14 |
+| Keyboard lines | `ShortcutKey_Action_Key` (64 in a version 15 file, 60 in version 14) and `ShortcutKey_UI_Key` (54, and 52), all with `InputType`, `Alt`, `IgnoreFuncKey`, `keyCode` |
+| Controller lines | `ShortcutKey_Action_Pad`, `ShortcutKey_UI_Pad`, `ShortcutKey_Action_Pad_Func1`, `ShortcutKey_Action_Pad_Func2`; no `keyCode` |
+| `keyCode` 1 and 2 | on `Attack1` and `Attack2`: the mouse buttons, not keyboard keys |
+| `Alt="true"` | on no line of the 28 files |
+| Names (`InputType`) | movement and combat (`MoveFront`, `Jump`, `Dash`, `Kick`, `GrabOrGuard`, `WeaponInOut`), the camera, `QuickSlot0` to `QuickSlot19`, windows (`Inventory`, `Skill`, `WorldMap`, `Guild`, `Mail`, `Pet`), and names that do not say what they do (`Complicated0` to `Complicated3`, `KBAction1` to `KBAction3`, `Removed51` to `Removed54`) |
+
+What each name does in game is `unverified`: the app's words for them
+(`src/data/gameActions.ts`) are read from the name alone.
+
+The Ninja's file, its own quick slot keys left out, gives the same keys as
+the game's "Set Hotkey" window showed in red and white on 2026-12-20 (computed
+with `characterKeys` of `src/data/gameCharacters.ts` on a copy of the file):
+
+| Colour | Keys |
+|---|---|
+| Red | F2, F3, F5 to F9, every letter, Tab, left Shift, Space |
+| White | F1, F4, F10 to F12, 0 to 9, `/` |
+
 A quickslot is drawn as a key label in the top 15 px of its 50 x 65 box and
 the 50 x 50 icon under it (`observed`, user screenshot, 2026-12-15).
 
@@ -304,6 +330,8 @@ Not stored in any file under `Documents\Black Desert` (`observed` 2026-12-15: se
 - Whether the game reads `Pos*`, `RelativePos*`, or both.
 - What `.bdcp` contains and whether it overrides the XML.
 - Whether any local file holds character names or classes.
+- Whether a `ShortcutKey` block of version 14 means the same as one of
+  version 15. Its lines have the same attributes; the app reads only 15.
 - Which in-game preset slot each `UISettingPresetN` is.
 - Which entry, if any, is the HP bar, and what `Index` 3, 86, 87, 138 are.
 - The full list of elements the Edit UI cannot hide (four known: `Index` 9,
