@@ -61,5 +61,6 @@ Research findings are not specs. They live in
 | [0035](decisions/0035-arrow-keys-move-a-slot.md) | The arrow keys also move a selected slot | accepted |
 | [0036](decisions/0036-converters-start-when-the-owner-says.md) | Old formats are kept from the day the owner says so | accepted |
 | [0037](decisions/0037-quick-slot-keys.md) | A quick slot shows only its key, set on a drawn keyboard | accepted |
+| [0038](decisions/0038-class-and-spec-of-a-character.md) | The app finds the class and spec of a character, and a name is optional | accepted |
 
 Template: [decisions/TEMPLATE.md](decisions/TEMPLATE.md)
