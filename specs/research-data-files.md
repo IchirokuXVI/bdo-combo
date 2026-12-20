@@ -1,7 +1,7 @@
-# Research data files: combos.json, skills.json and layouts.json
+# Research data files: combos.json, skills.json, layouts.json and skill-classes.json
 
 Status: accepted
-Last updated: 2026-12-19
+Last updated: 2026-12-20
 
 The shape of the data files that hold every string, combo, loop, layout
 and combo–layout link, as
@@ -18,6 +18,7 @@ written (marked **added**). Links are many-to-many:
 | [`../docs/research/ninja-succession/combos.json`](../docs/research/ninja-succession/combos.json) | Succession Ninja skill codes, strings, openers, combos, loops, community combos |
 | [`../docs/research/ninja-succession/skills.json`](../docs/research/ninja-succession/skills.json) | Succession Ninja skill data: hits, crit bonus, cooldowns, inputs, frames, link pairs, effects |
 | [`../docs/research/ui-layout/layouts.json`](../docs/research/ui-layout/layouts.json) | Built-in UI layouts of every class, and the links between layouts and combos |
+| [`../docs/research/skill-classes.json`](../docs/research/skill-classes.json) | The classes and spec of each skill number of the game, to tell a character's class from the skills in its file |
 
 Python reads them through
 [`../scripts/research/research_data.py`](../scripts/research/research_data.py),
@@ -154,6 +155,44 @@ on Browse shows the layout of the combo's first link in `links`
 ([decision 0011](decisions/0011-browse-page-and-cards.md), Consequences). A layout with no
 link (the freestyle layout) is allowed: it has no combo, so the page shows
 it without Play.
+
+## skill-classes.json
+
+Written by
+[`../scripts/research/skill_classes.py`](../scripts/research/skill_classes.py),
+never by hand; `research_data.py` does not read it. How it was read, and
+its gaps:
+[`../docs/research/skill-classes.md`](../docs/research/skill-classes.md).
+
+| field | required | values |
+|---|---|---|
+| `source` | yes | source ids from `docs/research/sources.md` |
+| `classes` | yes | the classes whose skills were read, with the names and in the order of `docs/research/classes.md` |
+| `unread` | yes | the classes of `classes.md` that could not be read; none of their skills is in the file |
+| `pages` | yes | how many skills of the file had their own page read. `Awakening` is known only for those |
+| `skills` | yes | a list, by `no` ascending, of the entries below |
+
+An entry of `skills`:
+
+| field | required | values |
+|---|---|---|
+| `no` | yes | the skill number (`SkillNo` in the game's files); unique. Each rank of a skill has its own |
+| `name` | yes | the skill's name in the source, rank included |
+| `classes` | yes | one or more names of `classes`, in that order: every class that has the skill |
+| `spec` | no | `Succession` or `Awakening`. Left out: neither, or not known |
+
+A skill of every class (evasion, the Black Spirit's Rage transfer) is not in
+the file. A skill of several classes is. A number that is not in the file
+says nothing about a character.
+
+Worked example:
+
+| `no` | `name` | `classes` | `spec` |
+|---|---|---|---|
+| 700 | Ninjutsu: Block Jump | Kunoichi, Ninja | |
+| 4707 | Prime: Blade Spin III | Ninja | Succession |
+| 3107 | Absolute: Death's Descent | Kunoichi, Ninja | |
+| 2124 | Sah Spree of Sonan IV | Kunoichi | Awakening |
 
 ## Saved designs: `bdo-layout-design` version 2
 

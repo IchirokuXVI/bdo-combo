@@ -1,6 +1,6 @@
 # Sources
 
-Checked: 2026-12-14, extended 2026-12-15; S04 and S19 checked again 2026-12-18. Region: NA/EU. Patch: live as of 2026-12-18.
+Checked: 2026-12-14, extended 2026-12-15; S04 and S19 checked again 2026-12-18; S27 added 2026-12-20. Region: NA/EU. Patch: live as of 2026-12-18.
 
 Tiers: A official, B skill database, C community sheet with a stated method,
 D written guide, E video, F forum post.
@@ -31,6 +31,7 @@ D written guide, E video, F forum post.
 | S24 | Practice recording of single skills followed by held Ninja Step, at attack speed 5 without buffs, with Shadow Slash, with the Z buff and with Shadow Slash plus the Fatal Blow add-on; with key overlay, skill tracker and a millisecond input log | The project owner | Recorded 2026-12-16, EU, live patch | E | Not published (owner's local files, 2026-12-16 13-56-54.mp4 and inputs-3.csv) | Skill times before Ninja Step for Red Rain, Fox Claw, Beheading the Dead and other skills, and how each buff shortens them; see `ninja-succession/practice-ninja-step-2026-12-16.md` |
 | S25 | "BDO / Succession Ninja / Magaia Temple / EDANIA 2 PVE combo guide" | Leistar | Published 2026-08-28 | E | https://www.youtube.com/watch?v=LjldTAspD4I | Combo order (description and a captioned breakdown), start frames of 19 skills from the cooldown slots and quick slots, the cooldown slot grid and the quick slot bar; see `ninja-succession/footage-leistar-magaia-2026-08-28.md` |
 | S26 | Practice recording of Dark Frenzy and the skills that cancel it, with and without the Shadow Slash buff, at Scarecrows, with key overlay and cooldown slots; tries marked with Throwing Kick | The project owner | Recorded 2026-12-18, EU, live patch | E | Not published (owner's local file, 2026-12-18 20-14-14.mp4); its input log was lost | When each skill cancels Dark Frenzy; see `ninja-succession/practice-dark-frenzy-2026-12-18.md` |
+| S27 | BDO Codex, `us` locale, skill list per class | BDO Codex | Read 2026-12-20, once, by `scripts/research/codex_skill_lists.py` | B | https://bdocodex.com/query.php?a=skills&type=ninja&l=us (pattern) | Every skill number of all 32 classes with its name, level and class; see `skill-classes.md` |
 
 ## Could not be opened or read
 
