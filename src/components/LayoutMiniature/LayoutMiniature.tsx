@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react'
+import { Screenshot } from '../Screenshot/Screenshot.tsx'
 import { SkillIcon } from '../SkillIcon/SkillIcon.tsx'
 import styles from './LayoutMiniature.module.scss'
 
@@ -47,8 +48,7 @@ export type LayoutMiniatureProps = {
 
 /**
  * A small picture of a layout: its icons where they sit in a 16:9 part of
- * the screen, on a flat background until a screenshot with no game UI
- * exists. Draws the slots and the view it is given. Says "No
+ * the screen, on the app's screenshot or a flat background. Draws the slots and the view it is given. Says "No
  * layout assigned" when there is no layout. Used on cards; the combo page
  * shows the full layout.
  */
@@ -62,6 +62,7 @@ export function LayoutMiniature({ layout, label, marked }: LayoutMiniatureProps)
   }
   return (
     <div className={styles.miniature} role="img" aria-label={label}>
+      <Screenshot view={layout.view} small />
       {layout.slots.map((slot) => (
         <span
           key={slot.name}

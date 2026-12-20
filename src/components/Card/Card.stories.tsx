@@ -71,6 +71,17 @@ export const Layout = meta.story({
   },
 })
 
+/** Mock 9: the combo on the page now, in Change combo. */
+export const OnScreenNow = meta.story({
+  name: 'On screen now',
+  args: {
+    ...ComboWithLayout.input.args,
+    href: undefined,
+    current: true,
+    actions: <Button kind="unavailable">On screen now</Button>,
+  },
+})
+
 /** C1's real figures, worked out by the app: 104,670 `%/s` over 9.62 s. */
 export const ComboWithDpsAndDuration = meta.story({
   name: 'Combo with DPS and duration',

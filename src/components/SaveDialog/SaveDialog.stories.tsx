@@ -57,6 +57,15 @@ export const UnlockReadyMadeLayout = meta.story({
   },
 })
 
+/** New layout on the page of a combo, which says the class. */
+export const NewLayoutForACombo = meta.story({
+  name: 'New layout for a combo',
+  args: {
+    task: { kind: 'new layout here', combo: 'Community combo', class: 'Ninja' },
+    characters: [ninja('A'), witch],
+  },
+})
+
 export const EditTwoOfThreeCharacters = meta.story({
   name: 'Edit, two of three characters',
   args: { task: { kind: 'edit', ...community, characters: ['A', 'B'] }, characters: four },

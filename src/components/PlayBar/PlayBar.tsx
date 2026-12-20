@@ -17,6 +17,7 @@ import { Menu } from '../Menu/Menu.tsx'
 import { SelectField } from '../SelectField/SelectField.tsx'
 import { StableLabel } from '../StableLabel/StableLabel.tsx'
 import { Stepper } from '../Stepper/Stepper.tsx'
+import { Toggle } from '../Toggle/Toggle.tsx'
 import { SPEEDS } from './usePlayClock.ts'
 import styles from './PlayBar.module.scss'
 
@@ -42,6 +43,9 @@ export type LayoutControls = {
   onSpacingChange: (spacing: Spacing) => void
   grid: boolean
   onGridChange: (grid: boolean) => void
+  /** Whether the picture shows the text of each skill. Also on the full screen. */
+  texts: boolean
+  onTextsChange: (texts: boolean) => void
   /** Back to the view that shows every slot. */
   onResetView: () => void
   onFullScreen: () => void
@@ -52,6 +56,9 @@ export type LayoutControls = {
   onUnlockedChange?: (unlocked: boolean) => void
   /** While the layout is unlocked. */
   editing?: BarEditing
+  onChangeScreenshot: () => void
+  /** None: there is no screenshot to remove. */
+  onRemoveScreenshot?: () => void
 }
 
 export type BarEditing = {
@@ -70,7 +77,7 @@ export type PlayBarProps = {
   layout?: LayoutControls
   /**
    * The full screen's bar (mocks 23 and 26): play, position, speed, now,
-   * reset view and Close; no spacing, Unlock or options.
+   * Show skill inputs, reset view and Close; no spacing, Unlock or options.
    */
   onClose?: () => void
 }
@@ -240,6 +247,13 @@ export function PlayBar({ play, layout, onClose }: PlayBarProps) {
         {!play && !editing && spacing}
         {editing && <AddSlots {...editing} />}
         <span className={styles.end}>
+          {layout && fullScreen && (
+            <Toggle
+              label="Show skill inputs"
+              checked={layout.texts}
+              onChange={layout.onTextsChange}
+            />
+          )}
           {resetView}
           {fullScreen ? (
             <Button kind="other" onClick={onClose}>
@@ -279,14 +293,29 @@ export function PlayBar({ play, layout, onClose }: PlayBarProps) {
                     },
                     {
                       kind: 'toggle',
+                      label: 'Show skill inputs',
+                      checked: layout.texts,
+                      onChange: layout.onTextsChange,
+                    },
+                    {
+                      kind: 'toggle',
                       label: 'Snap to grid',
                       checked: layout.snap,
                       onChange: layout.onSnapChange,
                       // It changes only how slots are dropped.
                       unavailable: !editing,
                     },
-                    { kind: 'action', label: 'Change the screenshot', unavailable: true },
-                    { kind: 'action', label: 'Remove the screenshot', unavailable: true },
+                    {
+                      kind: 'action',
+                      label: 'Change the screenshot',
+                      onSelect: layout.onChangeScreenshot,
+                    },
+                    {
+                      kind: 'action',
+                      label: 'Remove the screenshot',
+                      onSelect: layout.onRemoveScreenshot,
+                      unavailable: !layout.onRemoveScreenshot,
+                    },
                   ]}
                 />
               </>

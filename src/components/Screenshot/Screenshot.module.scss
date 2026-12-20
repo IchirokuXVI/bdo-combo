@@ -1,0 +1,12 @@
+.screenshot {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--color-black);
+  pointer-events: none;
+}
+
+.picture {
+  position: absolute;
+  max-width: none;
+}

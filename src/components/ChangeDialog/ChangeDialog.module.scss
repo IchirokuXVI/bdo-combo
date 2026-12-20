@@ -1,0 +1,59 @@
+@use '../../styles/mixins' as *;
+
+.details {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--color-quiet-text);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-12) var(--space-24);
+  margin: var(--space-16) 0 var(--space-24);
+}
+
+.end {
+  margin-left: auto;
+
+  @include phone {
+    margin-left: 0;
+  }
+}
+
+.refused {
+  margin-bottom: var(--space-16);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--width-card-min)), 1fr));
+  gap: var(--space-24);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// On a panel, a card is raised (mocks 9 and 17).
+.item {
+  display: flex;
+  flex-direction: column;
+
+  > * {
+    flex: 1;
+    background: var(--color-raised);
+  }
+}
+
+// In the place of Show on card, which is as wide.
+.onCard {
+  font-weight: var(--weight-500);
+  line-height: 1;
+}
+
+.none {
+  margin: 0;
+  padding: var(--space-48) var(--space-24);
+  text-align: center;
+}

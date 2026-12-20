@@ -1,5 +1,6 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Button } from '../../components/Button/Button.tsx'
+import { ChangeDialog, type ChangeItem } from '../../components/ChangeDialog/ChangeDialog.tsx'
 import { ComboFigures, type Figures } from '../../components/ComboFigures/ComboFigures.tsx'
 import { DamageChart, type ChartStep } from '../../components/DamageChart/DamageChart.tsx'
 import { Emblem, type EmblemProps } from '../../components/Emblem/Emblem.tsx'
@@ -26,7 +27,12 @@ import {
   type SaveTask,
   type SaveValues,
 } from '../../components/SaveDialog/SaveDialog.tsx'
+import {
+  ScreenshotDialog,
+  type ScreenshotDialogProps,
+} from '../../components/ScreenshotDialog/ScreenshotDialog.tsx'
 import { SkillDialog, type SkillChoice } from '../../components/SkillDialog/SkillDialog.tsx'
+import { SkillTextDialog, type SkillText } from '../../components/SkillTextDialog/SkillTextDialog.tsx'
 import { SlotBox } from '../../components/SlotBox/SlotBox.tsx'
 import { SlotList, type ListSlot } from '../../components/SlotList/SlotList.tsx'
 import { StableLabel } from '../../components/StableLabel/StableLabel.tsx'
@@ -41,6 +47,7 @@ import {
   moveSlot,
   removeSlot,
   setSkill,
+  setText,
   slotName,
   type LayoutSlots,
   type SlotKind,
@@ -49,6 +56,8 @@ import styles from './ComboPage.module.scss'
 
 /** The combo shown on the page, with its steps and figures. */
 export type PageCombo = {
+  /** `ninja-succession/C1`, or `saved/<record id>`. */
+  id: string
   name: string
   /** The paragraph under the figures; none when the combo has none. */
   about?: string
@@ -63,6 +72,8 @@ export type PageLayout = {
   name: string
   class: string
   slots: readonly ViewSlot[]
+  /** Slot name → the text its skill shows, and the others it could. */
+  texts: Readonly<Record<string, SkillText>>
   /** C1 to C20. */
   cooldownSlots: readonly ListSlot[]
   /** Q1 to Q20. */
@@ -78,6 +89,7 @@ export type ComboPageData = {
   title: string
   /** The class it is for, such as "Ninja". */
   class: string
+  spec: string
   /** The class line, such as "Ninja, Succession. Combo". */
   details: string
   emblem: EmblemProps
@@ -122,6 +134,26 @@ export type PageEditing =
       /** Saves the copy, and returns why it could not. */
       onSaveCopy: (values: SaveValues) => NotSavedReason | undefined
     }
+  /** A saved layout on the page of a ready-made combo: Unlock opens its own page. */
+  | { kind: 'elsewhere'; onOpen: () => void }
+
+/** The combos, or the layouts, that can be shown on the page. */
+export type PageChangeList = {
+  /** Worked out when the dialog is open. */
+  items: () => readonly ChangeItem[]
+  /** Each of these returns why it could not be saved. */
+  onUse: (item: ChangeItem) => NotSavedReason | undefined
+  onUnassign?: (item: ChangeItem) => NotSavedReason | undefined
+}
+
+/** Change combo, Change layout and New layout. */
+export type PageChange = {
+  combo: PageChangeList
+  layout: PageChangeList & { onShowOnCard?: PageChangeList['onUse'] }
+  /** Every character, for a new layout. */
+  characters: readonly SaveCharacter[]
+  onNewLayout: (values: SaveValues) => NotSavedReason | undefined
+}
 
 export type ComboPageProps = ComboPageData & {
   /** Browse or the Library, with the filters it had. */
@@ -129,8 +161,19 @@ export type ComboPageProps = ComboPageData & {
   saving: PageSaving
   /** None with no layout: there is nothing to unlock. */
   editing?: PageEditing
-  /** The user is leaving the page with unsaved changes: asks first. */
-  leaving?: { onStay: () => void; onDiscard: () => void }
+  change: PageChange
+  /** The picture behind every layout: one choice for the whole app. */
+  screenshot: Pick<ScreenshotDialogProps, 'current' | 'onUse'> & {
+    /** None when there is no picture to remove. */
+    onRemove?: () => void
+  }
+  /** The user is leaving the layout with unsaved changes: asks first. */
+  leaving?: {
+    onStay: () => void
+    onDiscard: () => void
+    /** Why what comes after it could not be saved: nothing was discarded. */
+    refused?: NotSavedReason
+  }
   tab: ComboPageTab
   onTabChange: (tab: ComboPageTab) => void
   /** Seconds into the combo when the page opens. Default 0. */
@@ -155,10 +198,11 @@ function chartSteps(steps: readonly ComboStep[]): ChartStep[] | undefined {
  * 0020; mocks 18, 19, 29 to 31, 33 and 37). On a phone, only the tabs; the
  * layout opens on the full screen. It takes its data from outside, with the
  * changes not saved yet, and keeps only what is shown: the play clock,
- * spacing, grid, view, full screen, lock and selected slot.
+ * spacing, grid, skill inputs, view, full screen, lock and selected slot.
  */
 export function ComboPage({
   title,
+  class: className,
   details,
   emblem,
   combo,
@@ -166,6 +210,8 @@ export function ComboPage({
   back,
   saving,
   editing,
+  change: pageChange,
+  screenshot,
   leaving,
   tab,
   onTabChange,
@@ -175,20 +221,32 @@ export function ComboPage({
   const clock = usePlayClock(combo?.figures.duration, startTime)
   const [spacing, setSpacing] = useState<Spacing>({ rows: 0, columns: 0 })
   const [grid, setGrid] = useState(false)
+  const [texts, setTexts] = useState(false)
   // While the layout is unlocked the view is always a fixed one, so it does
   // not follow the slots as they move.
   const [view, setView] = useState<MiniatureView | null>(() =>
     layout && own?.startUnlocked ? everySlotView(layout.slots, spacing) : null,
   )
   const [fullScreen, setFullScreen] = useState(false)
-  const [asking, setAsking] = useState<'save' | 'unlock'>()
+  const [asking, setAsking] = useState<'save' | 'unlock' | 'combo' | 'layout' | 'new layout' | 'screenshot'>()
+  // New layout was opened from Change layout: Cancel goes back there.
+  const fromList = useRef(false)
   const [wantsUnlocked, setWantsUnlocked] = useState(own?.startUnlocked ?? false)
   const [snap, setSnap] = useState(true)
   const [selectedName, setSelectedName] = useState<string>()
   const [adding, setAdding] = useState<SlotKind>()
   const [choosing, setChoosing] = useState(false)
+  const [writing, setWriting] = useState(false)
   const [justSaved, setJustSaved] = useState(false)
   const [notSaved, setNotSaved] = useState<NotSavedReason>()
+
+  // Another combo starts from its beginning, stopped.
+  const [clockOf, setClockOf] = useState(combo?.id)
+  if (combo?.id !== clockOf) {
+    setClockOf(combo?.id)
+    clock.pause()
+    clock.seek(0)
+  }
 
   const unlocked = wantsUnlocked && layout ? own : undefined
   const selected = unlocked && layout?.slots.find(({ name }) => name === selectedName)
@@ -224,10 +282,22 @@ export function ComboPage({
     setJustSaved(!refused)
   }
 
+  function askNewLayout(opensList: boolean) {
+    fromList.current = opensList
+    setAsking('new layout')
+  }
+
   function removeSelected() {
     if (unlocked && selected) change(removeSlot(unlocked.slots, selected.name))
     setSelectedName(undefined)
     setChoosing(false)
+  }
+
+  /** The dialog goes away once the page shows the item. */
+  const closing = (use: PageChangeList['onUse']) => (item: ChangeItem) => {
+    const refused = use(item)
+    if (!refused) setAsking(undefined)
+    return refused
   }
 
   const steps = combo?.steps ?? []
@@ -261,15 +331,20 @@ export function ComboPage({
         onSpacingChange: setSpacing,
         grid,
         onGridChange: setGrid,
+        texts,
+        onTextsChange: setTexts,
         snap,
         onSnapChange: setSnap,
         onResetView: showEverySlot,
         onFullScreen: () => setFullScreen(true),
+        onChangeScreenshot: () => setAsking('screenshot'),
+        onRemoveScreenshot: screenshot.onRemove,
         onUnlockedChange:
           editing &&
           ((next) => {
             if (!next) lock()
             else if (own) unlock()
+            else if (editing.kind === 'elsewhere') editing.onOpen()
             else setAsking('unlock')
           }),
         editing: unlocked && {
@@ -285,6 +360,7 @@ export function ComboPage({
     slots: layout.slots,
     spacing,
     grid,
+    texts,
     play: playing?.slots,
     view,
     onViewChange: setView,
@@ -307,6 +383,8 @@ export function ComboPage({
       <SlotBox
         name={selected.name}
         skillName={selected.skillName}
+        text={selected.text}
+        onChangeText={() => setWriting(true)}
         onChooseSkill={() => setChoosing(true)}
         onRemove={removeSelected}
       />
@@ -317,8 +395,12 @@ export function ComboPage({
     <div className={styles.message}>
       <p>This combo has no layout yet.</p>
       <div className={styles.buttons}>
-        <Button kind="unavailable">Choose a layout</Button>
-        <Button kind="unavailable">New layout</Button>
+        <Button kind="other" onClick={() => setAsking('layout')}>
+          Choose a layout
+        </Button>
+        <Button kind="other" onClick={() => askNewLayout(false)}>
+          New layout
+        </Button>
       </div>
     </div>
   )
@@ -327,7 +409,9 @@ export function ComboPage({
     <div className={styles.stack}>
       <div className={styles.figuresRow}>
         <ComboFigures figures={combo.figures} />
-        <Button kind="unavailable">Change combo</Button>
+        <Button kind="other" onClick={() => setAsking('combo')}>
+          Change combo
+        </Button>
       </div>
       {combo.about && <p className={styles.about}>{combo.about}</p>}
       {chartSteps(combo.steps) && combo.figures.duration !== undefined && (
@@ -349,7 +433,9 @@ export function ComboPage({
     <div className={styles.panelMessage}>
       <h2 className={styles.heading}>This layout has no combo yet</h2>
       <p className={styles.quiet}>Assign one to play it on the layout. A layout also works without one.</p>
-      <Button kind="unavailable">Choose a combo</Button>
+      <Button kind="other" onClick={() => setAsking('combo')}>
+        Choose a combo
+      </Button>
     </div>
   )
 
@@ -379,7 +465,9 @@ export function ComboPage({
               View full screen
             </Button>
           </span>
-          <Button kind="unavailable">Change layout</Button>
+          <Button kind="other" onClick={() => setAsking('layout')}>
+            Change layout
+          </Button>
         </span>
       </div>
       {layout.duplicates.map(({ name, slots }) => (
@@ -499,6 +587,20 @@ export function ComboPage({
           onClose={() => setChoosing(false)}
         />
       )}
+      {writing && unlocked && layout && selected?.skill && (
+        <SkillTextDialog
+          skill={selected.skillName ?? selected.skill}
+          layout={layout.name}
+          text={layout.texts[selected.name]}
+          onUse={(text) => {
+            change(setText(unlocked.slots, selected.skill!, text))
+            // So the user sees what they chose.
+            setTexts(true)
+            setWriting(false)
+          }}
+          onClose={() => setWriting(false)}
+        />
+      )}
       {asking === 'unlock' && layout && editing?.kind === 'ready-made' && (
         <SaveDialog
           task={{ kind: 'unlock', item: 'layout', name: layout.name, class: layout.class }}
@@ -511,6 +613,60 @@ export function ComboPage({
           onClose={() => setAsking(undefined)}
         />
       )}
+      {asking === 'combo' && (
+        <ChangeDialog
+          kind="combo"
+          of={layout?.name}
+          class={className}
+          items={pageChange.combo.items()}
+          onUse={closing(pageChange.combo.onUse)}
+          onUnassign={pageChange.combo.onUnassign}
+          onClose={() => setAsking(undefined)}
+        />
+      )}
+      {asking === 'layout' && (
+        <ChangeDialog
+          kind="layout"
+          of={combo?.name}
+          class={className}
+          items={pageChange.layout.items()}
+          onUse={closing(pageChange.layout.onUse)}
+          onUnassign={
+            pageChange.layout.onUnassign &&
+            ((item) => {
+              const refused = pageChange.layout.onUnassign!(item)
+              // Another layout takes its place, locked and with every slot in view.
+              if (!refused && item.onScreen) {
+                lock()
+                setView(null)
+              }
+              return refused
+            })
+          }
+          onShowOnCard={pageChange.layout.onShowOnCard}
+          onNewLayout={() => askNewLayout(true)}
+          onClose={() => setAsking(undefined)}
+        />
+      )}
+      {asking === 'screenshot' && (
+        <ScreenshotDialog
+          current={screenshot.current}
+          onUse={screenshot.onUse}
+          onClose={() => setAsking(undefined)}
+        />
+      )}
+      {asking === 'new layout' && (
+        <SaveDialog
+          task={{ kind: 'new layout here', combo: combo?.name, class: className }}
+          characters={pageChange.characters}
+          onSave={(values) => {
+            const refused = pageChange.onNewLayout(values)
+            if (!refused) fromList.current = false
+            return refused
+          }}
+          onClose={() => setAsking(fromList.current ? 'layout' : undefined)}
+        />
+      )}
       {leaving && layout && (
         <Dialog
           title="Discard your changes?"
@@ -518,7 +674,9 @@ export function ComboPage({
           action="Discard"
           onAction={leaving.onDiscard}
           onClose={leaving.onStay}
-        />
+        >
+          {leaving.refused && <NotSavedMessage reason={leaving.refused} />}
+        </Dialog>
       )}
       {asking === 'save' && saving.task && (
         <SaveDialog

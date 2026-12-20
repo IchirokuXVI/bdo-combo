@@ -1,7 +1,6 @@
 @use '../../styles/mixins' as *;
 
-// 16:9, on the flat background of the cards until a screenshot with no game
-// UI exists. Every drag moves the view; the browser does not scroll or zoom
+// 16:9, on a flat background when the app has no screenshot. Every drag moves the view; the browser does not scroll or zoom
 // the page under it.
 .view {
   position: relative;
@@ -145,8 +144,36 @@
   }
 }
 
+// As the game's cooldown slots: one line centred under the icon, over whatever
+// is there, light with a dark outline. Its size comes with the zoom, so its
+// place and outline are shares of it.
+.text {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  color: var(--color-text);
+  font-weight: var(--weight-500);
+  line-height: 1;
+  white-space: nowrap;
+  text-shadow:
+    0 0 0.14em var(--color-page),
+    0.07em 0 var(--color-page),
+    -0.07em 0 var(--color-page),
+    0 0.07em var(--color-page),
+    0 -0.07em var(--color-page),
+    0.07em 0.07em var(--color-page),
+    -0.07em 0.07em var(--color-page),
+    0.07em -0.07em var(--color-page),
+    -0.07em -0.07em var(--color-page);
+  pointer-events: none;
+  // Its middle is 9.5 px under the slot where the text is 14 px.
+  transform: translateY(0.18em);
+}
+
 .outside {
   position: absolute;
+  z-index: 3;
   top: var(--space-8);
   right: var(--space-8);
   padding: var(--space-4) var(--space-8);

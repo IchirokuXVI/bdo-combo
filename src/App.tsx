@@ -6,6 +6,8 @@ import { PageHeader } from './components/PageHeader/PageHeader.tsx'
 import { BrowseRoute } from './pages/Browse/BrowseRoute.tsx'
 import { ComboRoute, SavedRoute } from './pages/Combo/ComboRoute.tsx'
 import { LibraryRoute } from './pages/Library/LibraryRoute.tsx'
+import { ScreenshotContext } from './components/Screenshot/screenshotContext.ts'
+import { startScreenshot, useScreenshot } from './data/screenshot.ts'
 import { startFolder } from './data/gameFolder.ts'
 import { savedItems } from './data/savedItems.ts'
 import { useSaved } from './data/savedStore.ts'
@@ -32,7 +34,11 @@ export default function App() {
   const { pathname } = useLocation()
   const navigate = useNavigate()
   const { records } = useSaved()
-  useEffect(() => void startFolder(), [])
+  const { picture } = useScreenshot()
+  useEffect(() => {
+    void startFolder()
+    startScreenshot()
+  }, [])
   // Links are plain ones, such as a card's. The router must follow them
   // itself: it can only ask before a page is left when it did.
   useEffect(() => {
@@ -53,7 +59,7 @@ export default function App() {
     : (pages.find((page) => page.path === pathname)?.id ?? 'browse')
 
   return (
-    <>
+    <ScreenshotContext value={picture}>
       <Navbar
         pages={navbarPages(savedItems(records).length)}
         current={current}
@@ -72,6 +78,6 @@ export default function App() {
         />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
-    </>
+    </ScreenshotContext>
   )
 }

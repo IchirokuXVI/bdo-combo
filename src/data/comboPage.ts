@@ -4,6 +4,7 @@
 // mocks"; the figures: dps-method.md, through `scoreCombo` only.
 import type { Figures } from '../components/ComboFigures/ComboFigures.tsx'
 import type { SlotPlay, ViewSlot } from '../components/LayoutView/LayoutView.tsx'
+import type { SkillText } from '../components/SkillTextDialog/SkillTextDialog.tsx'
 import type { SkillChoice } from '../components/SkillDialog/SkillDialog.tsx'
 import type { ListSlot } from '../components/SlotList/SlotList.tsx'
 import type { ComboStep } from '../components/StepTable/StepTable.tsx'
@@ -11,7 +12,8 @@ import type { ComboPageData, PageLayout } from '../pages/Combo/ComboPage.tsx'
 import { classLine } from './classLine.ts'
 import { methodData, scoreCombo } from './dpsMethod.ts'
 import { skillIcon } from './icons.ts'
-import { duplicates, SLOTS_OF_EACH_KIND, slotName, type SlotKind } from './layoutEditing.ts'
+import { cardLink, ownLinks } from './links.ts'
+import { duplicates, kindOf, SLOTS_OF_EACH_KIND, slotName, type SlotKind } from './layoutEditing.ts'
 import {
   COMBO_SOURCES,
   LAYOUTS,
@@ -72,18 +74,42 @@ function cooldownOf(source: ComboSource, code: string): number | undefined {
   return source.skillData?.skills[whole(source, code)]?.cooldown ?? undefined
 }
 
+/** `quick slot` is written "Quick slot". */
+const written = (input: string | undefined) => (input === 'quick slot' ? 'Quick slot' : input)
+
 /**
- * What a skill is pressed with: the link's `inputs`, then the layout's, then
- * `input` in skills.json; `quick slot` is written "Quick slot".
+ * What a step of the combo is pressed with: the link's `inputs`, then `input`
+ * in skills.json. Never the layout's, which can be any note.
  */
-function inputOf({ source, layout, link }: Context, code: string): string | undefined {
+function pressOf({ source, link }: Context, code: string): string | undefined {
   const skills = source.skillData?.skills
-  const input =
-    link?.inputs?.[code] ??
-    layout?.inputs?.[code] ??
-    skills?.[code]?.input ??
-    skills?.[whole(source, code)]?.input
-  return input === 'quick slot' ? 'Quick slot' : input
+  return written(
+    link?.inputs?.[code] ?? skills?.[code]?.input ?? skills?.[whole(source, code)]?.input,
+  )
+}
+
+/**
+ * The text of a skill in a slot: what the layout sets, else how it is pressed.
+ * A quickslot is pressed by its own key, so "Quick slot" is none there.
+ */
+function slotText(context: Context, kind: SlotKind, code: string): SkillText {
+  const set = written(context.layout?.inputs?.[code])
+  const press = pressOf(context, code)
+  const usual = kind === 'qs' && press === 'Quick slot' ? undefined : press
+  return { set, default: usual, known: knownInputs(context.source, code) }
+}
+
+/** Every input the app's files give a skill: its usual one, then those of layouts and links. */
+function knownInputs(source: ComboSource, code: string): string[] {
+  const layouts = LAYOUTS.layouts.filter(
+    (one) => one.class === source.class && one.spec === source.spec,
+  )
+  const links = LAYOUTS.links.filter((one) => one.combo.startsWith(`${source.folder}/`))
+  const all = [
+    source.skillData?.skills[code]?.input,
+    ...[...layouts, ...links].map((one) => one.inputs?.[code]),
+  ].map(written)
+  return [...new Set(all)].filter((input) => input !== undefined)
 }
 
 /** `cd15` is C16 (`SlotNo` 15), `qs1` is Q1 (quickslot 1). */
@@ -149,7 +175,7 @@ export function comboSteps(
       skill: code,
       name: skillName(source, code),
       icon: iconOf(source, code),
-      press: inputOf(context, code),
+      press: pressOf(context, code),
       slot: stepSlot(context, i + 1, code),
       cooldown: cooldownOf(source, code),
       start: result?.start,
@@ -185,7 +211,7 @@ function slotList(context: Context, kind: SlotKind): ListSlot[] {
     const slot = held.find((one) => one.slot === number)
     if (!slot) return { name }
     if (slot.skill === null) return { name, placed: true }
-    const input = inputOf(context, slot.skill)
+    const { set, default: usual } = slotText(context, kind, slot.skill)
     const alsoIn = twice
       .find(({ skill }) => skill === slot.skill)
       ?.slots.filter((other) => other !== name)
@@ -197,8 +223,7 @@ function slotList(context: Context, kind: SlotKind): ListSlot[] {
         code: slot.skill,
         name: skillName(source, slot.skill),
         icon: iconOf(source, slot.skill),
-        // A quickslot is pressed by its own key, not by the skill's input.
-        input: kind === 'qs' && input === 'Quick slot' ? undefined : input,
+        input: set ?? usual,
         cooldown: cooldownOf(source, slot.skill),
       },
     }
@@ -222,6 +247,10 @@ function skillChoices(source: ComboSource): SkillChoice[] {
 function pageLayout(source: ComboSource, layout: Layout, link?: Link): PageLayout {
   const context: Context = { source, layout, link }
   const twice = duplicates(layout)
+  const texts: Record<string, SkillText> = {}
+  for (const { name, skill } of namedSlots(layout)) {
+    if (skill !== null) texts[name] = slotText(context, kindOf(name), skill)
+  }
   const slots: ViewSlot[] = namedSlots(layout).map(({ name, skill, dx, dy }) => ({
     name,
     ...(skill !== null && {
@@ -229,6 +258,7 @@ function pageLayout(source: ComboSource, layout: Layout, link?: Link): PageLayou
       skillName: skillName(source, skill),
       icon: iconOf(source, skill),
       times: twice.find((one) => one.slots.includes(name))?.slots.length,
+      text: texts[name].set ?? texts[name].default,
     }),
     dx,
     dy,
@@ -238,6 +268,7 @@ function pageLayout(source: ComboSource, layout: Layout, link?: Link): PageLayou
     name: layout.name,
     class: layout.class,
     slots,
+    texts,
     cooldownSlots: slotList(context, 'cd'),
     quickSlots: slotList(context, 'qs'),
     duplicates: twice.map((one) => ({ ...one, name: skillName(source, one.skill) })),
@@ -260,26 +291,34 @@ function emblemSkills(steps: readonly ComboStep[]): [string, string, string] | u
 }
 
 /**
- * The page of a combo: its steps and figures, played on the layout of its
- * first link (app-screens.md), or on none.
+ * The page of a combo: its steps and figures, played on the layout its card
+ * shows (app-screens.md), or on none. `shown` is the id of another layout to
+ * play it on, assigned or not; one that does not fit is ignored.
  */
 export function comboPageData(
   folder: string,
   id: string,
   sources: readonly ComboSource[] = COMBO_SOURCES,
   layoutsFile: LayoutsFile = LAYOUTS,
+  shown?: string,
 ): ComboPageData | undefined {
   const found = findCombo(folder, id, sources)
   if (!found) return undefined
   const { source, entry } = found
-  const own = layoutsFile.links.filter((link) => link.combo === `${folder}/${id}`)
-  const link = own[0]
-  const layout = link && layoutsFile.layouts.find((one) => one.id === link.layout)
+  const comboId = `${folder}/${id}`
+  const chosen = layoutsFile.layouts.find(
+    (one) => one.id === shown && one.class === source.class && one.spec === source.spec,
+  )
+  const link = chosen
+    ? linkBetween(layoutsFile.links, comboId, chosen.id)
+    : cardLink(ownLinks(layoutsFile.links, 'combo', comboId))
+  const layout = chosen ?? layoutsFile.layouts.find((one) => one.id === link?.layout)
   const { steps, figures } = comboSteps(found, layout, link)
   const skills = emblemSkills(steps)
   return {
     title: entry.name,
     class: source.class,
+    spec: source.spec,
     details: classLine({
       kind: entry.kind === 'loop' ? 'loop' : 'combo',
       class: source.class,
@@ -287,32 +326,45 @@ export function comboPageData(
       links: 0,
     }),
     emblem: skills ? { skills } : { symbol: 'builder' },
-    combo: { name: entry.name, about: entry.about, steps, figures },
+    combo: { id: comboId, name: entry.name, about: entry.about, steps, figures },
     layout: layout ? pageLayout(source, layout, link) : null,
   }
 }
 
+/** The link that joins a combo and a layout, if any: its inputs and steps count. */
+const linkBetween = (links: readonly Link[], combo: string, layout: string) =>
+  links.find((link) => link.combo === combo && link.layout === layout)
+
 /**
  * The page of a layout: the layout, playing the combo of its first link
- * (app-screens.md), or with no combo.
+ * (app-screens.md), or with no combo. `shown` is the id of another combo to
+ * play, assigned or not; one that does not fit is ignored.
  */
 export function layoutPageData(
   layoutId: string,
   sources: readonly ComboSource[] = COMBO_SOURCES,
   layoutsFile: LayoutsFile = LAYOUTS,
+  shown?: string,
 ): ComboPageData | undefined {
   const layout = layoutsFile.layouts.find((one) => one.id === layoutId)
   if (!layout) return undefined
   const source = sourceFor(layout.class, layout.spec, sources)
-  const own = layoutsFile.links.filter((link) => link.layout === layoutId)
-  const link = own[0]
-  const [folder, comboId] = link?.combo.split('/') ?? []
-  const found = link && findCombo(folder, comboId, sources)
+  const own = ownLinks(layoutsFile.links, 'layout', layoutId)
+  const comboOf = (id: string | undefined) => {
+    const [folder, comboId] = id?.split('/') ?? []
+    const one = findCombo(folder, comboId, sources)
+    const fits = one?.source.class === layout.class && one.source.spec === layout.spec
+    return fits ? one : undefined
+  }
+  const chosen = comboOf(shown)
+  const link = chosen ? linkBetween(layoutsFile.links, shown!, layoutId) : own[0]
+  const found = chosen ?? comboOf(link?.combo)
   const played = found && comboSteps(found, layout, link)
   const skills = played && emblemSkills(played.steps)
   return {
     title: layout.name,
     class: layout.class,
+    spec: layout.spec,
     details: classLine({
       kind: 'layout',
       class: layout.class,
@@ -322,7 +374,12 @@ export function layoutPageData(
     emblem: skills ? { skills } : { symbol: 'layout' },
     combo:
       found && played
-        ? { name: found.entry.name, about: found.entry.about, ...played }
+        ? {
+            id: `${found.source.folder}/${found.entry.id}`,
+            name: found.entry.name,
+            about: found.entry.about,
+            ...played,
+          }
         : null,
     layout: pageLayout(source, layout, link),
   }

@@ -122,6 +122,10 @@
   flex-wrap: wrap;
   gap: var(--space-8);
   margin-left: auto;
+
+  > [role='switch'] {
+    margin-right: var(--space-16);
+  }
 }
 
 .readerOnly {

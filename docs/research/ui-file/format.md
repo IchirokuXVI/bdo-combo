@@ -243,6 +243,7 @@ and 120%.
 | Slot labels | Cooldown slots labelled `CD1` to `CD20`; quickslots `QS1` to `QS19` and up (some shown `[Off]`) |
 | Other named elements | Skill Cooldown, Skill Guide ("Only displayed in combat areas"), Display Current Key Input, Skill Log, Kill Notification, Buff List, Quick Slot, Item Drop Log, Rare Item Drop Log |
 | Input guide | In play, a text shows under each cooldown slot (for example `S+F`). It is the player's own memo, see `SkillCoolTimeMemo` below |
+| Look of the input guide | Measured by eye on two frames of the owner's recordings of 2026-12-15 19:33 and 2026-12-18 20:03 (not published), EU, 3440 x 1440, where touching slots of 50 px are 62 px apart (columns +24%), so UI scale 1.00. One line, never wrapped or cut, centred on the slot, white with a thin dark outline. Capitals 10 px high, so letters of about 14 px; their middle is about 34 px under the middle of the slot, 9.5 px under its bottom edge. `W+LMB+RMB` is about 90 px wide and goes past the slot on both sides; in the second frame `S+RMB` and `hold S+RMB` overlap. No text under a quickslot: it has only its key, in light blue, at the top centre above the icon |
 
 So the game offers four layouts to write to: the live one ("general") and
 Preset 1 to 3. Which `UISettingPresetN` block is which in-game preset is
