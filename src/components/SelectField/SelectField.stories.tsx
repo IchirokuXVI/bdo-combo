@@ -122,3 +122,37 @@ export const ChooseTheSameAgain = meta.story({
     await expect(args.onChange).toHaveBeenCalledWith('dps')
   },
 })
+
+/**
+ * Groups with a title, as Select character. The arrow keys go from option to
+ * option and skip the titles. An option can have a detail at its right.
+ */
+export const Groups = meta.story({
+  args: {
+    label: 'Select character',
+    options: [
+      { value: '', label: 'No character' },
+      {
+        group: 'Ninja',
+        options: [
+          { value: 'a', label: 'Sample Ninja A', detail: 'Ninja, Succession' },
+          { value: 'b', label: 'Sample Ninja B', detail: 'Ninja' },
+        ],
+      },
+      { group: 'No known class', options: [{ value: 'd', label: 'Number 2345678' }] },
+      {
+        group: 'Other classes',
+        options: [{ value: 'w', label: 'Sample Witch', detail: 'Witch, Awakening' }],
+      },
+    ],
+    value: 'b',
+  },
+  play: async ({ args, canvas, userEvent }) => {
+    canvas.getByRole('combobox', { name: 'Select character' }).focus()
+    await userEvent.keyboard('{ArrowDown}')
+    await expect(canvas.getByRole('group', { name: 'Other classes' })).toBeVisible()
+    // From Sample Ninja B, past the title "No known class".
+    await userEvent.keyboard('{ArrowDown}{ArrowDown}{Enter}')
+    await expect(args.onChange).toHaveBeenCalledExactlyOnceWith('w')
+  },
+})

@@ -1,7 +1,7 @@
 # App screens
 
 Status: accepted
-Last updated: 2026-12-19
+Last updated: 2026-12-20
 
 What each screen holds. The rules come from decisions
 [0010](decisions/0010-local-app-with-shipped-content.md) to
@@ -260,8 +260,26 @@ The window draws the keyboard of the game's "Set Hotkey" window:
 | Not set | takes the key away; available when the slot has one |
 | Use key | available once something else is chosen. It changes the layout; Save changes saves it, as every change to a layout |
 
-Select character (mocks 55 to 57) is not built yet. Until then only the keys
-of the layout's other quick slots are red.
+Select character, in the same window (mocks 55 to 57; decision 0037, point 5):
+
+| Detail | Rule |
+|---|---|
+| Starts on | "No character": red means only the keys of the layout's other quick slots. The last character selected is kept in this browser, and used again while the folder has it |
+| Lists | every character of the game's folder, read when the window opens, with its face picture, its name or "Number 1234567" with none, and its class when known |
+| Groups | the layout's class, under its name; "No known class"; "Other classes". Inside each, the game's order; in the first, the layout's spec, then no known spec, then the other spec. An empty group is not shown. The titles cannot be chosen and the arrow keys skip them |
+| Class and spec | the class the user set in Characters. The spec, and a character of two classes ("Ninja/Kunoichi", in the group of both), come with finding the class from the skills; the groups already take them |
+| Keys in use by the character | every keyboard key its file gives to something else than a quick slot, read when it is selected. Its own quick slot keys are left out: the layout's replace them. Controller lines are ignored |
+| On the keyboard | red, with a dot in place of a slot's name. The pointer, the focus and screen readers get the character and what the key does there: "I, Sample Ninja A: opens the inventory, in use" |
+| What a key does | in words for the actions the app knows, "another action" for the rest; never the name in the file. Several on one key: "moves forward and another action", "jumps and 2 more actions" |
+| With ALT | a key the character uses with ALT is red only with "Use ALT combination" on, and the other way round |
+| Pressed | it can be chosen. The box says "I is in use on Sample Ninja A: opens the inventory. If you use it here, it will do something else on that character." A key of another quick slot says that first |
+| Folder not connected | only "No character", with the button of the folder beside it: Connect folder, Allow access or Try again. Connect folder explains first, as in the Library, and comes back to the window. None in a browser that cannot open folders |
+| Characters not read | only "No character", and "Your characters could not be read." |
+| Keys not read | the file is gone, has no `ShortcutKey` block, or one of another version than 15: "The keys of Sample Ninja A could not be read.", and only the layout's keys are red. Never shown as "no keys in use" |
+| Nothing is written | the app only reads the game's files here |
+
+Agent, 2026-12-20, from the build: the texts of the last four rows, the dot,
+"another action" and how several actions are said.
 
 ## Change combo and Change layout
 

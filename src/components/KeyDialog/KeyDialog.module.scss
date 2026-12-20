@@ -5,6 +5,12 @@
   gap: var(--space-16) var(--space-24);
 }
 
+// The face of a character in the list of Select character.
+.face {
+  display: flex;
+  flex: none;
+}
+
 .legend {
   display: flex;
   flex-wrap: wrap;

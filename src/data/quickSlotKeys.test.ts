@@ -2,7 +2,7 @@
 // 56 is 8, 65 is A, 81 is Q.
 import { describe, expect, test } from 'vitest'
 import { drawnKeyboard } from './keyboard.ts'
-import { slotWithKey, withKey } from './quickSlotKeys.ts'
+import { keyUse, slotWithKey, withKey } from './quickSlotKeys.ts'
 
 describe('the key of a quick slot', () => {
   test('8 and ALT + 8 are two keys; the same key is taken from the other slot', () => {
@@ -13,6 +13,14 @@ describe('the key of a quick slot', () => {
     expect(slotWithKey(both, eight, 8)).toBe(7)
     expect(slotWithKey(both, altEight, 8)).toBeUndefined()
     expect(withKey(both, 8, eight)).toEqual({ 8: eight })
+  })
+})
+
+describe('the keys a character uses', () => {
+  test('a key it uses with ALT is in use only with ALT', () => {
+    const help = [{ keyCode: 120, alt: true, action: 'Help' }] as const
+    expect(keyUse({}, { keyCode: 120 }, 7, help)).toBeUndefined()
+    expect(keyUse({}, { keyCode: 120, alt: true }, 7, help)).toEqual({ actions: ['Help'] })
   })
 })
 

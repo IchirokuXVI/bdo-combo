@@ -29,6 +29,18 @@
   background: none;
 }
 
+// In a row of a list, on a phone too.
+.small {
+  width: var(--width-face-list);
+  height: var(--height-face-list);
+  border-radius: var(--corner-icon);
+
+  @include phone {
+    width: var(--width-face-list);
+    height: var(--height-face-list);
+  }
+}
+
 .fields {
   display: flex;
   flex: 1;

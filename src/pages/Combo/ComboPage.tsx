@@ -5,7 +5,7 @@ import { ComboFigures, type Figures } from '../../components/ComboFigures/ComboF
 import { DamageChart, type ChartStep } from '../../components/DamageChart/DamageChart.tsx'
 import { Emblem, type EmblemProps } from '../../components/Emblem/Emblem.tsx'
 import { FullScreen } from '../../components/FullScreen/FullScreen.tsx'
-import { KeyDialog, type KeyboardSetting } from '../../components/KeyDialog/KeyDialog.tsx'
+import type { KeyboardSetting } from '../../components/KeyDialog/KeyDialog.tsx'
 import type { MiniatureView } from '../../components/LayoutMiniature/LayoutMiniature.tsx'
 import { Dialog } from '../../components/Dialog/Dialog.tsx'
 import {
@@ -55,6 +55,7 @@ import {
   type LayoutSlots,
   type SlotKind,
 } from '../../data/layoutEditing.ts'
+import { ConnectedKeyDialog, type PageKeyCharacters } from './ConnectedKeyDialog.tsx'
 import styles from './ComboPage.module.scss'
 
 /** The combo shown on the page, with its steps and figures. */
@@ -172,6 +173,8 @@ export type ComboPageProps = ComboPageData & {
   }
   /** The keyboard drawn to set the key of a quick slot: one choice for the whole app. */
   keyboard: KeyboardSetting
+  /** The characters of the game's folder: the key picker shows the keys one of them uses. */
+  keyCharacters: PageKeyCharacters
   /** The user is leaving the layout with unsaved changes: asks first. */
   leaving?: {
     onStay: () => void
@@ -208,6 +211,7 @@ function chartSteps(steps: readonly ComboStep[]): ChartStep[] | undefined {
 export function ComboPage({
   title,
   class: className,
+  spec,
   details,
   emblem,
   combo,
@@ -218,6 +222,7 @@ export function ComboPage({
   change: pageChange,
   screenshot,
   keyboard,
+  keyCharacters,
   leaving,
   tab,
   onTabChange,
@@ -610,7 +615,9 @@ export function ComboPage({
         />
       )}
       {settingKey && unlocked && layout && selected && (
-        <KeyDialog
+        <ConnectedKeyDialog
+          characters={keyCharacters}
+          layout={{ class: className, spec }}
           slot={slotNumber(selected.name)}
           keys={unlocked.slots.keys ?? {}}
           skillNames={Object.fromEntries(

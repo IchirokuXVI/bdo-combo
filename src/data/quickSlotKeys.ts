@@ -6,6 +6,9 @@
 /** A key as the game's file has it: a Windows key code, alone or with ALT. */
 export type SlotKey = { keyCode: number; alt?: true }
 
+/** A key a character uses for something else than a quick slot, with its name in the game's file. */
+export type CharacterKey = SlotKey & { action: string }
+
 /** Quick slot number, 1 to 20 → its key. A slot with no key has no entry. */
 export type SlotKeys = Readonly<Record<string, SlotKey>>
 
@@ -65,4 +68,19 @@ export function slotWithKey(keys: SlotKeys, key: SlotKey, except: number): numbe
     ([number, one]) => number !== String(except) && sameKey(one, key),
   )
   return found && Number(found[0])
+}
+
+/** What uses a key: another quick slot of the layout, and the actions of the character. */
+export type KeyUse = { slot?: number; actions: readonly string[] }
+
+/** What a key would be taken from, if the slot `except` got it; nothing when it is free. */
+export function keyUse(
+  keys: SlotKeys,
+  key: SlotKey,
+  except: number,
+  characterKeys: readonly CharacterKey[] = [],
+): KeyUse | undefined {
+  const slot = slotWithKey(keys, key, except)
+  const actions = characterKeys.filter((one) => sameKey(one, key)).map(({ action }) => action)
+  return slot === undefined && actions.length === 0 ? undefined : { slot, actions }
 }

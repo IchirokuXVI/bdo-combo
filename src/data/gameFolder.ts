@@ -10,7 +10,13 @@ import {
   type Change,
   type Matched,
 } from './folderCopy.ts'
-import { isGameFolder, readCharacters, readFace, type GameCharacter } from './gameCharacters.ts'
+import {
+  isGameFolder,
+  readCharacters,
+  readFace,
+  readKeys,
+  type GameCharacter,
+} from './gameCharacters.ts'
 import { recall, remember } from './remembered.ts'
 import type { SavedRecord } from './savedRecords.ts'
 import { saved } from './savedStore.ts'
@@ -182,6 +188,7 @@ export async function keepInFolder(records: readonly SavedRecord[]): Promise<boo
 
 export const gameCharacters = (): Promise<GameCharacter[]> => readCharacters(game!)
 export const gameFace = (number: string) => readFace(game!, number)
+export const gameKeys = (character: GameCharacter) => readKeys(game!, character)
 export const keptSnapshots = async (): Promise<KeptSnapshot[]> => (await openData()).readSnapshots()
 
 /** The state of the folder, drawn again whenever it changes. */

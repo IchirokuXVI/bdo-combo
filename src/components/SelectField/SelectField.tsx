@@ -9,12 +9,20 @@ export type SelectOption = {
   icon?: ReactNode
   /** Read after the label by screen readers only, such as "highest first". */
   hint?: string
+  /** A picture before the label in the list only, such as a character's face. */
+  picture?: ReactNode
+  /** Quiet text at the right of its row in the list only, such as "Ninja, Succession". */
+  detail?: string
 }
+
+/** Options under a title that cannot be chosen, such as "Other classes". */
+export type SelectGroup = { group: string; options: readonly SelectOption[] }
 
 export type SelectFieldProps = {
   /** The field's name, shown above it, such as "Class". */
   label: string
-  options: readonly SelectOption[]
+  /** Options, and groups of them. Each value is there once. */
+  options: readonly (SelectOption | SelectGroup)[]
   /** The value of the chosen option. */
   value: string
   /**
@@ -50,15 +58,26 @@ function OptionText({ option }: { option: SelectOption }) {
 /**
  * A labelled field with a list of options, one of them chosen, such as the
  * Class filter on Browse. Its width follows the longest option, so choosing
- * another one moves nothing. Use a `ListSwitch` for two lists, and a
- * `Toggle` for on and off. Keys as the ARIA select-only combobox: arrows,
- * Home, End, Page Up and Down, Enter, Space, Escape, Tab and typing letters.
+ * another one moves nothing. Options can be in groups with a title, which
+ * the keys skip. Use a `ListSwitch` for two lists, and a `Toggle` for on and
+ * off. Keys as the ARIA select-only combobox: arrows, Home, End, Page Up and
+ * Down, Enter, Space, Escape, Tab and typing letters.
  */
-export function SelectField({ label, options, value, onChange, placeholder, fill }: SelectFieldProps) {
+export function SelectField({
+  label,
+  options: entries,
+  value,
+  onChange,
+  placeholder,
+  fill,
+}: SelectFieldProps) {
+  // The titles of groups are not options: the keys and the indexes skip them.
+  const options = entries.flatMap((entry) => ('group' in entry ? entry.options : [entry]))
   const id = useId()
   const labelId = `${id}label`
   const listId = `${id}list`
   const optionId = (index: number) => `${id}option${index}`
+  const groupId = (index: number) => `${id}group${index}`
 
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState(0)
@@ -146,6 +165,31 @@ export function SelectField({ label, options, value, onChange, placeholder, fill
     }
   }
 
+  function row(option: SelectOption, Tag: 'li' | 'div') {
+    const index = options.indexOf(option)
+    const said = [option.label, option.detail, option.hint].filter(Boolean)
+    return (
+      <Tag
+        key={option.value}
+        id={optionId(index)}
+        role="option"
+        aria-label={said.length > 1 ? said.join(', ') : undefined}
+        aria-selected={index === chosenIndex && !empty}
+        className={index === active ? `${styles.option} ${styles.active}` : styles.option}
+        // Keeps focus on the field, so it does not close before the click.
+        onMouseDown={(event) => event.preventDefault()}
+        onMouseMove={() => setActive(index)}
+        onClick={() => choose(index)}
+      >
+        {option.picture}
+        <OptionText option={option} />
+        {option.detail && <span className={styles.detail}>{option.detail}</span>}
+        {/* In every row, so the list is as wide whichever is chosen. */}
+        <CheckIcon className={styles.check} weight="bold" aria-hidden />
+      </Tag>
+    )
+  }
+
   return (
     <div className={fill ? `${styles.field} ${styles.fill}` : styles.field}>
       <span id={labelId} className={styles.label} onClick={() => fieldRef.current?.focus()}>
@@ -186,24 +230,23 @@ export function SelectField({ label, options, value, onChange, placeholder, fill
         </div>
         {open && (
           <ul id={listId} role="listbox" aria-labelledby={labelId} className={styles.list}>
-            {options.map((option, index) => (
-              <li
-                key={option.value}
-                id={optionId(index)}
-                role="option"
-                aria-label={option.hint ? `${option.label}, ${option.hint}` : undefined}
-                aria-selected={index === chosenIndex && !empty}
-                className={index === active ? `${styles.option} ${styles.active}` : styles.option}
-                // Keeps focus on the field, so it does not close before the click.
-                onMouseDown={(event) => event.preventDefault()}
-                onMouseMove={() => setActive(index)}
-                onClick={() => choose(index)}
-              >
-                <OptionText option={option} />
-                {/* In every row, so the list is as wide whichever is chosen. */}
-                <CheckIcon className={styles.check} weight="bold" aria-hidden />
-              </li>
-            ))}
+            {entries.map((entry, at) =>
+              'group' in entry ? (
+                <li
+                  key={`group ${entry.group}`}
+                  role="group"
+                  aria-labelledby={groupId(at)}
+                  className={styles.group}
+                >
+                  <div id={groupId(at)} role="presentation" className={styles.groupTitle}>
+                    {entry.group}
+                  </div>
+                  {entry.options.map((option) => row(option, 'div'))}
+                </li>
+              ) : (
+                row(entry, 'li')
+              ),
+            )}
           </ul>
         )}
       </div>
