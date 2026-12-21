@@ -72,7 +72,7 @@ A list, in this order: strings, combos, loops, community combos.
 | `id` | yes | unique in the file. An opener is a string whose id starts with `OP` |
 | `kind` | yes | `string`, `combo`, `loop` |
 | `name` | yes | short label for people |
-| `seq` | yes | skill codes separated by spaces; `~X` = a wait before X (may be 0 frames), on the first skill = the wait back to the start; waits only in loops |
+| `seq` | yes | skill codes separated by spaces; `~X` = a wait before X (may be 0 frames), on the first skill = the wait back to the start. In `combos.json`, waits only in loops. In a combo the user saves ([saved-data.md](saved-data.md)), a wait may stand before any step, and a step may be a skill number of `skill-classes.json`, written as text, for a class with no `combos.json` ([decision 0039](decisions/0039-how-the-combo-builder-checks-a-combo.md)); codes and numbers are not mixed in one combo |
 | `strings` | no | string ids in order, display only. A combo may name only some of its strings; skills between them are single skills. When a string shares its first skill with the one before (ST06 + ST07 share Cut Throat), the skill is played once |
 | `exit` | no, **added**, strings only | the follower the last skill's time is given for: a skill code, or text starting with `any` (`any`, `any but a flow`) for the skill's full time |
 | `source` | yes | source ids from `docs/research/sources.md`, comma-separated (`S06, S12`); `computed: <script>`; `user, <date>`; or **added** `agent, <date>` for a choice the agent made that the user has not confirmed |

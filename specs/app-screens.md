@@ -8,7 +8,8 @@ What each screen holds. The rules come from decisions
 [0020](decisions/0020-building-a-layout-in-place.md) and
 [0032](decisions/0032-saved-items-in-the-browser-and-a-folder.md) to
 [0034](decisions/0034-saved-once-for-several-characters.md) and
-[0038](decisions/0038-class-and-spec-of-a-character.md), the look from
+[0038](decisions/0038-class-and-spec-of-a-character.md) and
+[0039](decisions/0039-how-the-combo-builder-checks-a-combo.md), the look from
 [design-standard.md](design-standard.md). The owner approved mocks 1 to 37 as
 the target for development on 2026-12-17, and 38 to 52 on 2026-12-19. They are in
 [`docs/design/`](../docs/design/README.md), which also lists the specs each
@@ -22,7 +23,7 @@ screen needs. Where a mock and a decision disagree, the decision wins.
 | Combo and layout page | Layout or placeholder, showing every slot and able to zoom and move, its controls and menu; Combo tab and Layout tab; quickslot keys; building a layout; opening the combo in the builder | 0013, 0014, 0015, 0020, 0030, 0037 |
 | Layout on the full screen | The layout and the play controls; the only way to see it on a phone | 0013, 0017 |
 | Library (saved items) | Everything the user saved; filter by class and character; apply layout; create a new layout or combo; the state of the copy in the game's folder; Characters and Backups | 0012, 0032, 0033, 0034 |
-| Combo builder | Build a combo or edit an existing one | 0013, 0016 |
+| Combo builder | Build a combo or edit an existing one, for any class | 0013, 0016, 0039 |
 
 | Dialog | Asks |
 |---|---|
@@ -229,6 +230,126 @@ can still change.
 | Saved entries that cannot be read are kept, and the Library says how many: "1 saved item could not be read." Agent, 2026-12-19, from the build | Library |
 | On a phone the Library's cards are arranged as on Browse (mock 15). Agent, 2026-12-19, from the build | Library |
 
+## Combo builder
+
+Decided by the owner, 2026-12-21
+([decision 0039](decisions/0039-how-the-combo-builder-checks-a-combo.md)),
+with [decision 0016](decisions/0016-combo-builder-editing.md). Mocks 5 and
+20 to 22. Where a combo breaks, and what a step with no data counts:
+[dps-method.md](dps-method.md), "Where a combo breaks" and "What is shown
+when data is missing".
+
+### The class
+
+| Rule | Detail |
+|---|---|
+| Class field | every class with its specs, as "Ninja, Succession", the same as in New layout. It starts on "Ninja, Succession". A combo opened from its page sets it |
+| Changing the class | empties the combo, after "Replace the combo you are building?" when it has changes that are not saved |
+| A class with no `skills.json` | the same page, with less on it: the number of skills only, no Checks, no Buffs, no "Allow waits". Loop still works: it only says what kind of combo it is |
+
+### Changing a combo
+
+The combo being built is a list of steps, each a skill and whether a wait
+comes before it. A string is added as its skills; it is not kept as a string.
+
+| Change | Result |
+|---|---|
+| Add a string or a skill | at the end |
+| Earlier, Later, or a drop | the skill moves one place, or to where it is dropped. A wait before it does not move with it |
+| Remove a skill | the wait before it goes too |
+| Remove a wait | only that wait |
+| Turn "Allow waits" off | every wait goes |
+
+After each change except "Remove a wait", with "Allow waits" on: a wait is
+written before every step that a wait fixes, from the first step to the
+last, and a wait of 0 s that no longer fixes anything is taken away. After
+"Remove a wait" nothing is added, so the combo turns grey there until the
+next change.
+
+The messages under the combo are those of mocks 21 and 22. Only the first
+break is named.
+
+### The lists
+
+| List | Holds |
+|---|---|
+| Strings | every entry of the class's `combos.json` with `kind` `string`, in the file's order. No list for a class without the file |
+| Single skills | every skill of the class and spec (below). One with no time says "No timings" in place of its time, and can always be added |
+
+A row has its icons, its name, one line under it, and its time. The line is
+the reason it cannot be added ("Shadow Slash: ready in 2.5 s", "Fox Claw
+cannot follow Shuriken Malice", "Only works as the first skill"); with waits
+on, a skill on cooldown says "Adds a wait of 0.9 s" and can be added. Else
+"4 skills" for a string, or the input for a skill, with "Faster after
+Shuriken Malice" when it is. A string is refused for the first of its skills
+that breaks. Rows that cannot be added stay in their place. Search matches
+the name of a string and the names of its skills.
+
+| Row | Time shown | Example |
+|---|---|---|
+| A single skill | its "anything else" time; with none, the shortest time it has before any follower | Shuriken Flight 42 frames, 0.73 s. Heart Aiming 11, 0.19 s |
+| A single skill that cuts the last skill of the combo short | its time, less what the last skill loses; the usual time is shown struck through | Evasive Malice after Malice: 30 − (18 − 3) = 15 frames, 0.26 s, usual 0.52 s |
+| A string | the times of its skills joined, the last one at its "anything else" time | Reposition chain: 20 + 57 + 38 + 15 = 130 frames, 2.25 s |
+
+Every time is frames × 1.04 / 60 (`computed`, dps-method.md).
+
+### Which skills a class and spec has
+
+| The class has | Skills | A step is saved as |
+|---|---|---|
+| a `combos.json` (Succession Ninja) | every skill code of the file, in its order: the skills with a time, then the others | its code |
+| none | from `skill-classes.json`, one row for each skill, below. By name, with no icon | its skill number, as text ([decision 0027](decisions/0027-combos-and-layouts-without-skill-data.md), point 3) |
+
+A skill is one name without its rank number and without `Prime:`,
+`Succession:` or `Absolute:` in front. Its row is the first version that
+exists, at its highest rank
+([decision 0006](decisions/0006-max-level-skills.md)):
+
+| The combo's spec | Main weapon skills | Awakening skills |
+|---|---|---|
+| Succession | Prime (`Prime:` or `Succession:`), else Absolute, else base | not listed |
+| Awakening | Absolute, else base. Never Prime | the highest rank |
+| Ascension, Talent | as Awakening | none exist |
+
+Skills whose name starts with `Black Spirit:` are left out. A Prime with no
+base is a skill of its own, for Succession only. A combo holds only codes or
+only numbers, never both. Worked example, Ninja: Black Moonlight is 4703
+(Prime: Black Moonlight II) for Succession and 3121 (Absolute: Black
+Moonlight) for Awakening; Ninja Step is 1684 for both.
+
+### Loops and buffs
+
+| Rule | Detail |
+|---|---|
+| Loop on | the last skill must be allowed before the first, and every cooldown met on every pass. With waits allowed, a wait back to the start is written on the first step |
+| A loop that breaks at its restart | no skill turns grey. Checks says "Problem: loop" with the reason; the figures are those of one pass; it cannot be saved while Loop is on |
+| "Already up when the combo starts" | "not available" while Loop is on |
+| "Buff damage bonus", "Already up" | kept with the combo being built, not saved with the combo. Cards and pages show the bonus on and nothing up |
+
+Checks has one row for each effect of `skills.json`: the longest time
+between two skills that apply it, counting the time from the start with the
+seconds left, and for a loop the time round the restart.
+
+| State | When | Words |
+|---|---|---|
+| OK | at most the effect's `seconds` | "Longest time without renewing it: 4.4 s. It lasts 10 s." |
+| Problem | longer | the same line; the row says "Problem" |
+| Problem | never applied, and not up at the start | "Never applied." |
+
+A buff that drops does not turn skills grey and does not stop Save. Checks
+also counts the links not seen in footage ("2 links were not seen in
+footage. Their times are estimates.") and the skills with no timings.
+
+### Keeping and opening
+
+| Rule | Detail |
+|---|---|
+| The combo being built | kept in this browser ([saved-data.md](saved-data.md)). Leaving the page never asks "Discard your changes?" |
+| "Start from" | "Empty combo" only. It asks "Replace the combo you are building?" first when the combo has changes that are not saved |
+| Another combo | opened from its page with "Open in combo builder" |
+| "New combo", in the Library | opens the builder with an empty combo, after the same question. Its class is the one the Library is filtered by, else "Ninja, Succession" |
+| Phone | one column: the combo, then the lists, then Checks and Buffs. Skills move with Earlier and Later; there is no dragging |
+
 ## Quick slot keys
 
 Approved by the owner on 2026-12-20 with mocks 54 to 57. The rules are in
@@ -416,6 +537,5 @@ or spec the user picks is saved also when it is the one found.
   moved Documents.
 - How sharing works while everything is local. The mocks show a disabled
   button.
-- Is a loop that breaks at its restart shown grey from the first skill?
 - Combos with the same figure, such as several with none: which comes
   first. For now they keep the order of the data file.
