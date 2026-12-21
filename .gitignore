@@ -31,3 +31,6 @@ storybook-static
 
 # Screenshots of failed browser tests
 .vitest
+
+# Files downloaded by research scripts, kept on this computer only
+.cache
