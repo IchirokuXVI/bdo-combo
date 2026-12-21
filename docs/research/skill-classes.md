@@ -67,6 +67,72 @@ limits is taken as not Awakening without a page (`unverified`).
 | Awakening | 1,122: 33 (Lahn, Maegu) to 54 (Drakania) in each of the 26 classes with an Awakening, none of several classes, none in the six classes without one |
 | Neither | 5,422, of which 556 `Absolute:` |
 
+## Versions of a skill
+
+Added 2026-12-21 for the combo builder, from the same lists (nothing read
+again). The rules are the owner's (2026-12-21, `app-screens.md`, "Which
+skills a class and spec has"); `skill_classes.py` writes them to the table
+as `top` and `base` (`research-data-files.md`).
+
+| Field | Rule | Example |
+|---|---|---|
+| `top` | on a lower rank: the highest rank of the same skill (same name without the rank number, same classes). The highest rank has the largest numeral | 4702 and 4703, Prime: Black Moonlight I and II, have `top` 4704, Prime: Black Moonlight III |
+| `base` | on the highest rank of a `Prime:`, `Succession:` or `Absolute:` skill: the highest ranks of the skills it is a version of. A base has none of those prefixes nor `Black Spirit:`, shares a class, and its name without the rank is the version's name without prefix and rank, or ends with `: ` and that name | 3121 Absolute: Black Moonlight and 4704 have `base` [1658], Ninjutsu: Black Moonlight V |
+
+| Count | Value |
+|---|---|
+| Lower ranks (`top`) | 3,948 |
+| Highest ranks | 3,602, of which 1,076 versions |
+| Versions with a base | 930; 158 of them with two or more (one for each class, or a base of each spec) |
+| Versions whose base is an Awakening skill | 49: 47 `Prime:`, 2 `Absolute:` (Warrior's Prime: Solar Flare, whose base Solar Flare IV is Awakening by its page) |
+
+Versions with no base, by class (`Prime:` or `Succession:` / `Absolute:`),
+of the versions each class has. With no base, the builder lists such a
+skill as one of its own, and its base, if any, as another:
+
+| Class | Versions | No base: Prime | No base: Absolute |
+|---|---|---|---|
+| Warrior | 41 | 3 | 0 |
+| Ranger | 34 | 4 | 1 |
+| Sorceress | 42 | 4 | 0 |
+| Berserker | 37 | 3 | 0 |
+| Tamer | 41 | 3 | 2 |
+| Musa | 40 | 3 | 0 |
+| Maehwa | 40 | 3 | 0 |
+| Valkyrie | 45 | 6 | 1 |
+| Kunoichi | 43 | 4 | 0 |
+| Ninja | 46 | 9 | 2 |
+| Wizard | 49 | 23 | 0 |
+| Witch | 52 | 24 | 0 |
+| Striker | 49 | 4 | 0 |
+| Mystic | 43 | 3 | 0 |
+| Lahn | 42 | 4 | 0 |
+| Archer | 18 | 0 | 0 |
+| Dark Knight | 40 | 4 | 0 |
+| Shai | 0 | 0 | 0 |
+| Guardian | 38 | 4 | 0 |
+| Hashashin | 38 | 4 | 0 |
+| Nova | 46 | 6 | 0 |
+| Sage | 31 | 3 | 0 |
+| Corsair | 42 | 4 | 0 |
+| Drakania | 40 | 7 | 0 |
+| Woosa | 38 | 6 | 0 |
+| Maegu | 35 | 5 | 0 |
+| Scholar | 14 | 0 | 0 |
+| Dosa | 37 | 5 | 0 |
+| Deadeye | 16 | 0 | 0 |
+| Wukong | 1 | 0 | 0 |
+| Seraph | 19 | 0 | 0 |
+| Agent | 36 | 6 | 0 |
+
+Most Primes with no base are skills with no earlier version, such as the
+`Succession:` skill of each class and Prime: Red Rain. Ninja's two
+Absolutes with no base are Absolute: Shuriken Malice and Absolute: Shuriken
+Flight, whose bases are named another way; each is listed twice. Wizard and
+Witch have many: their Primes have names such as Prime: Blizzard: Domain,
+which match no base by this rule. No list of exceptions is kept (owner,
+2026-12-21: ask first).
+
 ## Check against the owner's character files
 
 Read only, 2026-12-20, 28 character files. Only the skill numbers in

@@ -72,7 +72,7 @@ A list, in this order: strings, combos, loops, community combos.
 | `id` | yes | unique in the file. An opener is a string whose id starts with `OP` |
 | `kind` | yes | `string`, `combo`, `loop` |
 | `name` | yes | short label for people |
-| `seq` | yes | skill codes separated by spaces; `~X` = a wait before X (may be 0 frames), on the first skill = the wait back to the start; waits only in loops |
+| `seq` | yes | skill codes separated by spaces; `~X` = a wait before X (may be 0 frames), on the first skill = the wait back to the start. In `combos.json`, waits only in loops. In a combo the user saves ([saved-data.md](saved-data.md)), a wait may stand before any step, and a step may be a skill number of `skill-classes.json`, written as text, for a class with no `combos.json` ([decision 0039](decisions/0039-how-the-combo-builder-checks-a-combo.md)); codes and numbers are not mixed in one combo |
 | `strings` | no | string ids in order, display only. A combo may name only some of its strings; skills between them are single skills. When a string shares its first skill with the one before (ST06 + ST07 share Cut Throat), the skill is played once |
 | `exit` | no, **added**, strings only | the follower the last skill's time is given for: a skill code, or text starting with `any` (`any`, `any but a flow`) for the skill's full time |
 | `source` | yes | source ids from `docs/research/sources.md`, comma-separated (`S06, S12`); `computed: <script>`; `user, <date>`; or **added** `agent, <date>` for a choice the agent made that the user has not confirmed |
@@ -110,9 +110,11 @@ An entry of `skills`:
 | `whole` | no | best frames of the skill played in full, when measured |
 | `end` | no | best frames as the last skill of a combo, when it differs and no `whole` is measured. Moon Dive's and Decapitation's are kept for reference: their `whole` always wins |
 | `after` | no | the skills it may directly follow; left out when any. `[]`: it only starts a combo (`BH1`) |
+| `after_wait` | no, **added** | `true` when the skill may start after a wait though it has `after`: its `after` lists the skills it may follow, not one it needs just before it (Fox Claw). Left out: a skill with `after` does not start after a wait ([decision 0003](decisions/0003-combo-build-rules.md), point 6) |
 
 `research_data.py` checks that every code is a code of `combos.json`, that
 every skill named in `times`, `pairs`, `after` and `effects` has an entry,
+that `after_wait` is `true` and only beside `after`,
 and that numbers are numbers.
 
 ## layouts.json
@@ -182,6 +184,8 @@ An entry of `skills`:
 | `name` | yes | the skill's name in the source, rank included |
 | `classes` | yes | one or more names of `classes`, in that order: every class that has the skill |
 | `spec` | no | `Succession` or `Awakening`. Left out: neither, or not known |
+| `top` | no | on a lower rank of a skill: the `no` of its highest rank (same name without the rank number, same classes). Left out on the highest rank |
+| `base` | no | on the highest rank of a `Prime:`, `Succession:` or `Absolute:` skill: the `no` of the highest ranks of the skills it is a version of, ascending. Left out when none is found: it is a skill of its own. How they are found: [skill-classes.md](../docs/research/skill-classes.md), "Versions of a skill" |
 
 A skill of every class (evasion, the Black Spirit's Rage transfer) is not in
 the file. A skill of several classes is. A number that is not in the file
@@ -195,6 +199,16 @@ Worked example:
 | 4707 | Prime: Blade Spin III | Ninja | Succession |
 | 3107 | Absolute: Death's Descent | Kunoichi, Ninja | |
 | 2124 | Sah Spree of Sonan IV | Kunoichi | Awakening |
+
+With the versions of a skill:
+
+| `no` | `name` | `top` | `base` |
+|---|---|---|---|
+| 1654 | Ninjutsu: Black Moonlight I | 1658 | |
+| 1658 | Ninjutsu: Black Moonlight V | | |
+| 3121 | Absolute: Black Moonlight | | [1658] |
+| 4703 | Prime: Black Moonlight II | 4704 | |
+| 4704 | Prime: Black Moonlight III | | [1658] |
 
 ## Saved designs: `bdo-layout-design` version 2
 

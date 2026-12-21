@@ -24,6 +24,21 @@ How it decides (docs/research/skill-classes.md has the evidence):
                 the rank number, same classes) are Awakening too. Known
                 only for skills with a page kept for one of their ranks.
     neither     everything else, "Absolute:" included
+Versions of a skill, for the combo builder (specs/app-screens.md, "Which
+skills a class and spec has"):
+    top         on a lower rank: the number of the highest rank of the
+                skill (same name without the rank number, same classes).
+                The highest rank is the one with the largest number
+                after the name (I, II, ... X).
+    base        on the highest rank of a "Prime:", "Succession:" or
+                "Absolute:" skill: the highest ranks of the skills it is a
+                version of. A base is a skill with none of those prefixes
+                (nor "Black Spirit:") that shares a class, and whose name
+                without the rank is the version's name without prefix and
+                rank, or ends with ": " and that name ("Ninjutsu: Black
+                Moonlight" is the base of "Absolute: Black Moonlight").
+                Left out when none is found: the version is then a skill
+                of its own. The counts per class are printed.
 
 Run, from any folder (standard library only):
     python scripts/research/skill_classes.py
@@ -72,6 +87,56 @@ CANDIDATE_LEVEL = 56
 SKILL_SECTIONS = ('SkillCoolTimeSlot', 'QuickSlotSkillData', 'SkillCommandLock',
                   'BlackSpiritSkillBlock')
 RANK = re.compile(r'\s+[IVX]+$')
+VERSION_NAMES = SUCCESSION_NAMES + ('Absolute:',)
+NOT_BASE_NAMES = VERSION_NAMES + ('Black Spirit:',)
+ROMAN = {'I': 1, 'V': 5, 'X': 10}
+
+
+def rank_number(name):
+    """The rank after a skill's name (III is 3), 0 with none."""
+    m = RANK.search(name)
+    if not m:
+        return 0
+    letters = [ROMAN[c] for c in m.group(0).strip()]
+    return sum(-v if i + 1 < len(letters) and v < letters[i + 1] else v
+               for i, v in enumerate(letters))
+
+
+def versions(kept):
+    """({lower rank: highest rank}, {version: [bases]}, {class: [versions with no base]})."""
+    groups = {}
+    for n, s in kept.items():
+        groups.setdefault((RANK.sub('', s['name']), tuple(s['classes'])), []).append(n)
+    top = {}
+    highest = []
+    for numbers in groups.values():
+        best = max(numbers, key=lambda n: (rank_number(kept[n]['name']), n))
+        highest.append(best)
+        for n in numbers:
+            if n != best:
+                top[n] = best
+    bases_by_name = {}
+    for n in highest:
+        name = RANK.sub('', kept[n]['name'])
+        if not name.startswith(NOT_BASE_NAMES):
+            bases_by_name.setdefault(name, []).append(n)
+    base, unmatched = {}, {}
+    for n in sorted(highest):
+        name = RANK.sub('', kept[n]['name'])
+        prefix = next((p for p in VERSION_NAMES if name.startswith(p)), None)
+        if prefix is None:
+            continue
+        plain = name[len(prefix):].strip()
+        found = sorted(b for key, numbers in bases_by_name.items()
+                       if key == plain or key.endswith(': ' + plain)
+                       for b in numbers
+                       if set(kept[b]['classes']) & set(kept[n]['classes']))
+        if found:
+            base[n] = found
+        else:
+            for cls in kept[n]['classes']:
+                unmatched.setdefault(cls, []).append(n)
+    return top, base, unmatched
 
 
 def classes_md():
@@ -286,6 +351,16 @@ def main():
             shown = ', '.join(f'{n} {skills[n]["name"]}' for n in notes[key][:12])
             print(f'  {len(notes[key])} {label}: {shown}{" ..." if len(notes[key]) > 12 else ""}')
 
+    top, base, unmatched = versions(kept)
+    print(f'{len(top)} lower ranks; {len(base)} versions with a base; with none, per class '
+          f'(Prime or Succession / Absolute):')
+    for cls in order:
+        numbers = unmatched.get(cls, [])
+        if numbers:
+            prime = sum(1 for n in numbers if kept[n]['name'].startswith(SUCCESSION_NAMES))
+            shown = ', '.join(f'{n} {kept[n]["name"]}' for n in numbers[:6])
+            print(f'  {cls}: {prime} / {len(numbers) - prime}: {shown}{" ..." if len(numbers) > 6 else ""}')
+
     if not args.no_write:
         lines = []
         for n in sorted(kept):
@@ -293,6 +368,10 @@ def main():
             entry = {'no': n, 'name': s['name'], 'classes': s['classes']}
             if s['spec']:
                 entry['spec'] = s['spec']
+            if n in top:
+                entry['top'] = top[n]
+            if n in base:
+                entry['base'] = base[n]
             lines.append('  ' + json.dumps(entry, ensure_ascii=False))
         head = {
             'checked': checked,

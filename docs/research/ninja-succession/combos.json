@@ -33,7 +33,9 @@
   "NS": {"name": "Ninja Step", "row": null, "quickslot": true},
   "BJ": {"name": "Block Jump", "row": null, "quickslot": true},
   "CC": {"name": "Concealment", "row": null, "quickslot": true},
-  "TC": {"name": "Target Chase", "row": null, "quickslot": true}
+  "TC": {"name": "Target Chase", "row": null, "quickslot": true},
+  "GS": {"name": "Ghost Step", "row": null, "quickslot": false},
+  "AS": {"name": "Alert Stance", "row": null, "quickslot": false}
  },
  "combos": [
   {
