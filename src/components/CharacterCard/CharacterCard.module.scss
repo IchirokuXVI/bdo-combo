@@ -1,9 +1,12 @@
 @use '../../styles/mixins' as *;
 
+// The picture beside the name, then Class and Spec: side by side under the
+// name, and on a phone under the picture, one over the other (mocks 58, 59).
 .card {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-16);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: start;
+  gap: var(--space-8) var(--space-16);
   min-width: 0;
   padding: var(--space-16);
   border-radius: var(--corner-panel);
@@ -17,8 +20,10 @@
   height: var(--height-face);
   border-radius: var(--corner-control);
   background: var(--color-page);
+  grid-row: span 2;
 
   @include phone {
+    grid-row: auto;
     width: var(--width-face-phone);
     height: var(--height-face-phone);
   }
@@ -41,16 +46,41 @@
   }
 }
 
-.fields {
+.top {
   display: flex;
-  flex: 1;
   flex-direction: column;
-  gap: var(--space-8);
+  gap: var(--space-4);
   min-width: 0;
 }
 
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-8);
+  min-width: 0;
+
+  @include phone {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+// Where the class and spec came from.
+.note {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--color-quiet-text);
+  font-size: var(--text-14);
+  line-height: 1.4;
+}
+
+// The class is missing: the one thing the user has to do.
+.missing {
+  color: var(--color-text);
+}
+
 .notSaved {
-  flex-basis: 100%;
+  grid-column: 1 / -1;
 }
 
 .status {

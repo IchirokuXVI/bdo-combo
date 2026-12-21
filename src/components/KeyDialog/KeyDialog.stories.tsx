@@ -177,7 +177,7 @@ export const SelectACharacter = meta.story({
     await expect(names.slice(1, 5)).toEqual([
       'Sample Ninja A, Ninja, Succession',
       'Sample Ninja B, Ninja',
-      'Number 1234567, Ninja/Kunoichi',
+      'Number 1234567, Ninja or Kunoichi',
       'Sample Ninja C, Ninja, Awakening',
     ])
     await expect(canvas.getByRole('group', { name: 'No known class' })).toBeVisible()

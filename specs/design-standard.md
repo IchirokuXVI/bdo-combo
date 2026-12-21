@@ -1,7 +1,7 @@
 # Design standard
 
 Status: accepted
-Last updated: 2026-12-20
+Last updated: 2026-12-21
 
 The parts and rules every screen is built from
 ([decision 0019](decisions/0019-one-design-standard.md)). Drawn as screen 27 in
@@ -63,6 +63,7 @@ Weights: 400, 500, 600.
 | Line width | 1, 2, 3 |
 | Phone layout | narrower than 768; checked at 390 |
 | Card, narrowest | 340; cards fill the row, one column on a phone |
+| Character card, narrowest | 480: two per row in a wide dialog, one column on a phone |
 | Picture of a card in a row | 240 wide, 16:9 |
 | Face picture | 112 x 144; 88 x 113 on a phone; 28 x 36 in a row of a list |
 | Button of the folder bar, narrowest | 180 |
@@ -102,7 +103,7 @@ page and the current tab gets an amber diamond.
 | Not available | dashed outline, quiet text | |
 | Minor button | underlined text | |
 | Toggle switch | round track and knob, label right of it. Off: quiet outline and knob on the page colour. On: amber track, page-coloured knob on the right. Not available: dashed track, quiet text. A setting that needs a warning has a help line (14, quiet text) under its label | on and off; a switch to assistive tech |
-| Field | label on top (14, weight 500), then an outlined box on the page colour, 44 px high, with a caret 16 px in from its right edge. It opens a raised list under it, one row per option, 44 px high; the chosen row is weight 500 with a tick at its end, and the list keeps its width whichever is chosen, the row under the pointer or keys has the line colour. An option may start with an icon. Options can be in groups: each has a title (14, weight 500, quiet text) that cannot be chosen, with a line above it; in the list a row can start with a picture and end with a detail (14, quiet text), such as a face and "Ninja, Succession". Choosing the chosen option again is reported too. With nothing chosen yet it says what to do in quiet text ("Choose a class") | a list of options to pick one from, such as Class; every list of options in the app uses it, never the browser's own |
+| Field | label on top (14, weight 500), then an outlined box on the page colour, 44 px high, with a caret 16 px in from its right edge. It opens a raised list under it, one row per option, 44 px high; the chosen row is weight 500 with a tick at its end, and the list keeps its width whichever is chosen, the row under the pointer or keys has the line colour. An option may start with an icon. Options can be in groups: each has a title (14, weight 500, quiet text) that cannot be chosen, with a line above it; in the list a row can start with a picture and end with a detail (14, quiet text), such as a face and "Ninja, Succession". Choosing the chosen option again is reported too. With nothing chosen yet it says what to do in quiet text ("Choose a class"). Not available: dashed outline, quiet text, no caret, and it does not open; it shows its one value, or what to do first ("Choose a class first") | a list of options to pick one from, such as Class; every list of options in the app uses it, never the browser's own |
 | Text field | label on top (14, weight 500), then an outlined box on the page colour, 44 px high, then a help line (14, quiet text) | one line of text, such as a name |
 | Switch between lists | two or three buttons in one outline; the chosen one is a pressed button | Combos or Layouts on Browse; All, Combos or Layouts in the Library |
 | Card | panel; the layout miniature (16:9), then the name, the class line, the numbers and the card's buttons | one combo or layout in a list |
@@ -133,7 +134,7 @@ page and the current tab gets an amber diamond.
 | Slots outside | a raised tag in a corner of the layout view, "+N outside" (14) | when zoom or move leaves slots out of view |
 | Full screen | the layout view centred on black bars over the whole window, its bar of controls under it on the panel colour | the layout on the whole window |
 | Folder bar | panel, 72 px high or more: a folder symbol (32), the state in weight 600, a note line (14, quiet text), and at most one button at its end, at least 180 px wide. A light outline when the user has to do something | the copy in the game's folder, at the top of the Library |
-| Character card | raised box in a wide dialog; the face picture on the left (112 x 144, on a phone 88 x 113, corner 4; a dashed outline with no picture), then the Name and Class fields and a status line (14, quiet text) | one character in Characters |
+| Character card | raised box in a wide dialog; the face picture on the left (112 x 144, on a phone 88 x 113, corner 4; a dashed outline with no picture), then the Name field, and Class and Spec side by side (on a phone under the picture, one over the other); under them a line (14, quiet text; text colour when the class is missing) | one character in Characters |
 | List of changes | rows split by lines; a number (28, title font), what happens in weight 500, then the names (14, quiet text) | what Restore and Import will do |
 | List of earlier versions | rows split by lines, 60 px high; date and time, a note line (14, quiet text), Restore at the end | Backups |
 

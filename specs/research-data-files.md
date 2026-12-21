@@ -1,7 +1,7 @@
 # Research data files: combos.json, skills.json, layouts.json and skill-classes.json
 
 Status: accepted
-Last updated: 2026-12-20
+Last updated: 2026-12-21
 
 The shape of the data files that hold every string, combo, loop, layout
 and combo–layout link, as
@@ -28,7 +28,9 @@ every problem and exits 1 if there is one. The page builds
 it finds a problem.
 
 The app reads them where they are, through `src/data/researchData.ts`
-and `src/data/skillData.ts`.
+and `src/data/skillData.ts`. It fetches `skill-classes.json` only when it
+reads the characters of the game's folder, through
+`src/data/characterClass.ts`, and uses `no`, `classes` and `spec` of it.
 
 ## Every file
 

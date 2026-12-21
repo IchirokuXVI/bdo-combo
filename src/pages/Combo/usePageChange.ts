@@ -10,7 +10,8 @@ import {
   showLayoutOnCard,
   unassignLayout,
 } from '../../data/savedActions.ts'
-import { savedCharacters } from '../../data/savedItems.ts'
+import { useCharacters } from '../../data/foundCharacters.ts'
+import { pickable } from '../../data/knownCharacters.ts'
 import type { SavedRecord } from '../../data/savedRecords.ts'
 import type { ComboPageData, PageChange } from './ComboPage.tsx'
 import { UNLOCKED, type OpenState } from './openState.ts'
@@ -50,6 +51,7 @@ export function usePageChange(
 ): PageChange | undefined {
   const navigate = useNavigate()
   const [params] = useSearchParams()
+  const characters = useCharacters(records)
   if (!data) return undefined
 
   const { class: className, spec } = data
@@ -101,7 +103,7 @@ export function usePageChange(
       ...layout,
       onShowOnCard: canAssign ? ({ id }) => showLayoutOnCard(...pair(id)) : undefined,
     },
-    characters: savedCharacters(records),
+    characters: pickable(characters),
     onNewLayout: ({ name, characters }) => {
       let id = ''
       return leave({

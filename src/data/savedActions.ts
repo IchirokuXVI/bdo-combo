@@ -1,13 +1,16 @@
 // What the user does with saved items, written to the browser. Each action
 // returns why it was not saved, or nothing when it was.
 import { findCombo } from './comboPage.ts'
+import { lastFound } from './foundCharacters.ts'
 import { copyToFolder, keepInFolder } from './gameFolder.ts'
+import { characterId } from './knownCharacters.ts'
 import type { LayoutSlots } from './layoutEditing.ts'
 import { LAYOUTS } from './researchData.ts'
 import {
   assign,
   changeItem,
   changeSlots,
+  isLive,
   making,
   newLayout,
   removeCharacter,
@@ -36,6 +39,17 @@ function keep(records: readonly SavedRecord[]): WriteRefusal | undefined {
   return refused
 }
 
+/**
+ * Records for the chosen characters that have none yet: those the app found
+ * and the user never changed. An item names its characters by record.
+ */
+function firstPicked(records: readonly SavedRecord[], ids: readonly string[]): SavedRecord[] {
+  const saved = new Set(records.filter((record) => isLive(record, 'character')).map(({ id }) => id))
+  return lastFound()
+    .filter(({ number }) => ids.includes(characterId(number)) && !saved.has(characterId(number)))
+    .map(({ account, number }) => saveCharacter(records, { account, number }, new Date()))
+}
+
 /** Saves a ready-made combo (`ninja-succession/C1`) or layout (`ninja-succession:c1`). */
 export function saveShipped(
   kind: 'combo' | 'layout',
@@ -45,21 +59,27 @@ export function saveShipped(
   const { records } = saved.read()
   if (kind === 'layout') {
     const layout = LAYOUTS.layouts.find((one) => one.id === from)
-    return layout ? keep(saveLayout(records, layout, choices, making())) : 'gone'
+    return layout
+      ? keep([
+          ...saveLayout(records, layout, choices, making()),
+          ...firstPicked(records, choices.characters),
+        ])
+      : 'gone'
   }
   const [folder, id] = from.split('/')
   const found = findCombo(folder, id)
   if (!found) return 'gone'
   const { source, entry } = found
-  return keep(
-    saveCombo(
+  return keep([
+    ...saveCombo(
       records,
       { from, class: source.class, spec: source.spec, entry },
       LAYOUTS.links,
       choices,
       making(),
     ),
-  )
+    ...firstPicked(records, choices.characters),
+  ])
 }
 
 /**
@@ -84,7 +104,7 @@ export function copyLayout(
     const now = [...records.filter(({ id }) => !changed.has(id)), ...written]
     written.push(...assign(now, linkEnd(combo), copy, make))
   }
-  const notSaved = keep(written)
+  const notSaved = keep([...written, ...firstPicked(records, choices.characters)])
   return notSaved ? { notSaved } : { id: copy.saved }
 }
 
@@ -119,19 +139,23 @@ export function createLayout(
   const record = newLayout(choices, make)
   const { records } = saved.read()
   const links = combo ? assign(records, linkEnd(combo), { saved: record.id }, make) : []
-  const notSaved = keep([record, ...links])
+  const notSaved = keep([record, ...links, ...firstPicked(records, choices.characters)])
   return notSaved ? { notSaved } : { id: record.id }
 }
 
 export function editSaved(id: string, choices: Choices): NotSaved | undefined {
-  const item = savedItems(saved.read().records).find((one) => one.id === id)
-  return item ? keep([changeItem(item, choices, new Date())]) : 'gone'
+  const { records } = saved.read()
+  const item = savedItems(records).find((one) => one.id === id)
+  return item
+    ? keep([changeItem(item, choices, new Date()), ...firstPicked(records, choices.characters)])
+    : 'gone'
 }
 
 export function removeSaved(id: string): NotSaved | undefined {
   return keep(removeItem(saved.read().records, id, new Date()))
 }
 
+/** Keeps what the user set for a character: its name, class and spec, each one or none. */
 export function nameCharacter(data: CharacterData): NotSaved | undefined {
   return keep([saveCharacter(saved.read().records, data, new Date())])
 }

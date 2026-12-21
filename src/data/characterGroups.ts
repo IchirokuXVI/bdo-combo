@@ -7,7 +7,11 @@ export type KnownCharacter = {
   number: string
   /** Typed by the user in Characters; the game's files have none. */
   name?: string
-  /** None when not known. Two when its skills fit both, such as Ninja and Kunoichi. */
+  /**
+   * What the user set in Characters, else what its skills tell (decision
+   * 0038). None when not known. Two when its skills fit both, such as Ninja
+   * and Kunoichi, and the user chose neither.
+   */
   classes: readonly string[]
   spec?: string
 }
@@ -17,9 +21,9 @@ export type CharacterGroup = { label: string; characters: readonly KnownCharacte
 /** Its name, or "Number 1234567" while it has none. */
 export const characterLabel = ({ name, number }: KnownCharacter) => name ?? `Number ${number}`
 
-/** "Ninja, Succession", "Ninja", "Ninja/Kunoichi", or nothing. */
-export function classText({ classes, spec }: KnownCharacter): string {
-  const names = classes.join('/')
+/** "Ninja, Succession", "Ninja", "Kunoichi or Ninja", or nothing. */
+export function classText({ classes, spec }: Pick<KnownCharacter, 'classes' | 'spec'>): string {
+  const names = classes.join(' or ')
   return spec && names ? `${names}, ${spec}` : names
 }
 

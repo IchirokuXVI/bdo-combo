@@ -1,13 +1,14 @@
 # App screens
 
 Status: accepted
-Last updated: 2026-12-20
+Last updated: 2026-12-21
 
 What each screen holds. The rules come from decisions
 [0010](decisions/0010-local-app-with-shipped-content.md) to
 [0020](decisions/0020-building-a-layout-in-place.md) and
 [0032](decisions/0032-saved-items-in-the-browser-and-a-folder.md) to
-[0034](decisions/0034-saved-once-for-several-characters.md), the look from
+[0034](decisions/0034-saved-once-for-several-characters.md) and
+[0038](decisions/0038-class-and-spec-of-a-character.md), the look from
 [design-standard.md](design-standard.md). The owner approved mocks 1 to 37 as
 the target for development on 2026-12-17, and 38 to 52 on 2026-12-19. They are in
 [`docs/design/`](../docs/design/README.md), which also lists the specs each
@@ -32,7 +33,7 @@ screen needs. Where a mock and a decision disagree, the decision wins.
 | Key of a quick slot | Which key triggers it, or none; see "Quick slot keys" |
 | New layout, from the Library | Class, name (optional), characters of that class (none or more) |
 | Connect folder | Says what the user gets, what the app writes and where, and what it reads; then opens the browser's folder window |
-| Characters | The name and class of each character in the game's folder |
+| Characters | The class and spec of each character in the game's folder, found by the app or chosen by the user, and an optional name |
 | Backups | Export everything, import a file, restore an earlier version |
 | Restore, Import | Whether to go on, with how many items are added, replaced and not changed |
 | Unlock an unsaved layout | The same as Save, then unlocks it |
@@ -265,9 +266,9 @@ Select character, in the same window (mocks 55 to 57; decision 0037, point 5):
 | Detail | Rule |
 |---|---|
 | Starts on | "No character": red means only the keys of the layout's other quick slots. The last character selected is kept in this browser, and used again while the folder has it |
-| Lists | every character of the game's folder, read when the window opens, with its face picture, its name or "Number 1234567" with none, and its class when known |
+| Lists | every character of the game's folder, read when the window opens, with its face picture, its name or "Number 1234567" with none, and its class and spec when known |
 | Groups | the layout's class, under its name; "No known class"; "Other classes". Inside each, the game's order; in the first, the layout's spec, then no known spec, then the other spec. An empty group is not shown. The titles cannot be chosen and the arrow keys skip them |
-| Class and spec | the class the user set in Characters. The spec, and a character of two classes ("Ninja/Kunoichi", in the group of both), come with finding the class from the skills; the groups already take them |
+| Class and spec | those that count for the character ([saved-data.md](saved-data.md), "What the app finds"): the user's, else those found from its skills. A character whose skills fit two classes, and for which the user chose neither, is "Kunoichi or Ninja" and in the group of both |
 | Keys in use by the character | every keyboard key its file gives to something else than a quick slot, read when it is selected. Its own quick slot keys are left out: the layout's replace them. Controller lines are ignored |
 | On the keyboard | red, with a dot in place of a slot's name. The pointer, the focus and screen readers get the character and what the key does there: "I, Sample Ninja A: opens the inventory, in use" |
 | What a key does | in words for the actions the app knows, "another action" for the rest; never the name in the file. Several on one key: "moves forward and another action", "jumps and 2 more actions" |
@@ -340,7 +341,7 @@ decisions [0032](decisions/0032-saved-items-in-the-browser-and-a-folder.md),
 | Connect folder first opens a dialog that explains it. Its Choose folder button opens the browser's folder window | Library, Characters, Backups |
 | A wrong folder opens a dialog that says which folder was chosen and why it is wrong, with a path to copy and Choose again | Connect folder |
 | When the folder and the browser differed, a message under the bar says how many items came from the folder, how many went to it and how many versions were replaced. It stays until closed, and opens Backups | Library |
-| Characters lists every character in the game's order, with its picture, name, class and whether it can be picked. A character is saved once it has both a name and a class, and each change after that as it is made; there is no Save button | Characters |
+| Characters lists every character in the game's order, with its picture. Each change is saved as it is made; there is no Save button. The rest is in "Characters" below | Characters |
 | A character gone from the game's files is listed last, with no picture, the number of its saved items and Remove. With the folder connected, only these have Remove | Characters |
 | With no folder, the characters already named are listed with no picture, each with Remove; with none, the dialog offers Connect folder | Characters |
 | Removing a character asks first, and names the items it is taken off | Characters |
@@ -360,11 +361,49 @@ Added while building it, 2026-12-19 (agent):
 | A folder that is no longer the game's, because it was moved or deleted, counts as not connected, so another can be chosen | Library |
 | Files in the folder that could not be used are counted in a message under the bar | Library |
 | After Choose folder from Characters or Backups, that dialog opens again | Connect folder |
-| A name is saved when the field is left, with Enter, and when the dialog is closed. A name with no class is not kept when the dialog is closed. An emptied name of a saved character comes back | Characters |
+| A name is saved when the field is left, with Enter, and when the dialog is closed, with or without a class. A name can be emptied again | Characters |
 | While access is needed again or the last copy failed, Characters and Backups offer the bar's button in place of Connect folder | Characters, Backups |
 | An earlier version that can bring nothing back, such as the empty one of the first day, is not listed. One with only links says "only links" | Backups |
 | Combos, layouts and characters are counted as items; links between them are not | Library, Backups |
 | The question over the download tick box is "Keep what is replaced?" | Import, Restore |
+
+## Characters
+
+Approved by the owner on 2026-12-20 with mocks 58 and 59. The rules are in
+[decision 0038](decisions/0038-class-and-spec-of-a-character.md); which
+class and spec count, in [saved-data.md](saved-data.md), "What the app
+finds".
+
+| Detail | Rule |
+|---|---|
+| A card | the face picture, "Name (optional)", then Class and Spec side by side; on a phone under the picture, one over the other. Two cards per row, one on a phone |
+| Class | every class of the game. It shows the class that counts; with two or more found and none chosen, "Kunoichi or Ninja" in quiet text; with none, "Choose a class" |
+| Spec | Succession and Awakening, or "Choose a spec" with none. Not available with the one spec of a class that has one ("Ascension"), and with "Choose a class first" while the character has no class |
+| Choosing a class | takes away the spec the user chose before |
+| What is saved | only what the user set. A class or spec the app found is shown and not saved |
+| The line under the fields | says where the values came from, in quiet text; in the text colour when the class is missing. The texts are in the table below. No line when the app found nothing and the user chose the class |
+| Count | "6 of 8 can be picked": the characters of the folder with one class, named or not |
+| Card's name for screen readers, and in Remove | the name; else the class and spec; else "Character 4" by its place, or "Number 1234567" when it is no longer in the game |
+| No folder | nothing is found: the cards show what the user set |
+| The Library's Character filter | the characters with a record, by name, else by class and spec |
+| Save, Edit, New layout | list the characters with one class, of the item's class, named or not, also one the user never changed |
+
+| Class | Spec | Line |
+|---|---|---|
+| found | found | Class and spec found from its skills. |
+| found | not found | Class found from its skills. They do not tell the spec. |
+| found | chosen, none found | Class found from its skills. You chose the spec. |
+| found | chosen, another found | You chose the spec. Its skills say Succession. |
+| found, with one spec | | Class found from its skills. Archer has one spec. |
+| chosen, another found | | You chose the class. Its skills say Ninja, Succession. |
+| chosen, two or more found | | You chose the class. Its skills fit Kunoichi and Ninja. |
+| two or more found | | Its skills fit Kunoichi and Ninja. Choose one, so it can be picked. |
+| none | | Choose a class, so it can be picked. |
+
+Agent, 2026-12-21, from the build: the lines with "You chose the class" and
+"Class found from its skills. You chose the spec.", which mock 58 does not
+draw; classes are named in the game's order, so "Kunoichi or Ninja"; a class
+or spec the user picks is saved also when it is the one found.
 
 ## Open questions
 

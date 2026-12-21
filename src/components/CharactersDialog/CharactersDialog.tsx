@@ -1,4 +1,7 @@
 import type { ReactNode } from 'react'
+import type { FoundClass } from '../../data/characterClass.ts'
+import { classText } from '../../data/characterGroups.ts'
+import { canBePicked, knownClass } from '../../data/knownCharacters.ts'
 import { CharacterCard, type CharacterValues } from '../CharacterCard/CharacterCard.tsx'
 import { Message } from '../Message/Message.tsx'
 import type { NotSavedReason } from '../NotSavedMessage/NotSavedMessage.tsx'
@@ -8,7 +11,10 @@ import styles from './CharactersDialog.module.scss'
 /** A character of the game's folder: the account and the number it is known by there. */
 export type ListedCharacter = { account: string; number: string }
 
-/** One the user gave a name and a class, with how many saved items it is on. */
+/** One of the folder, with the class and spec the app found from its skills. */
+export type FoundCharacter = ListedCharacter & FoundClass
+
+/** One with a record: what the user set for it, and how many saved items it is on. */
 export type NamedCharacter = ListedCharacter & CharacterValues & { id: string; items: number }
 
 export type CharactersDialogProps = {
@@ -16,7 +22,7 @@ export type CharactersDialogProps = {
    * The characters in the game's folder, in its order. `reading`, `failed`,
    * or `no folder` when it is not connected.
    */
-  listed: readonly ListedCharacter[] | 'reading' | 'failed' | 'no folder'
+  listed: readonly FoundCharacter[] | 'reading' | 'failed' | 'no folder'
   named: readonly NamedCharacter[]
   /** Every class of the game. */
   classes: readonly string[]
@@ -32,7 +38,7 @@ export type CharactersDialogProps = {
 function NoFolderText({ some, connect }: { some: boolean; connect: ReactNode }) {
   const onPc = some
     ? "Connect the game's folder to see their pictures and your other characters."
-    : "The app finds your characters in the game's folder. Connect it to see their pictures, then give a name and a class to the ones you use."
+    : "The app finds your characters in the game's folder, and the class of each from the skills in its slots. Connect it to see them."
   return (
     <>
       {!some && <h3 className={styles.heading}>No characters yet</h3>}
@@ -53,9 +59,11 @@ function NoFolderText({ some, connect }: { some: boolean; connect: ReactNode }) 
 }
 
 /**
- * Characters (mocks 43, 44 and 52): gives a name and a class to the
- * characters of the game's folder, so they can be picked when saving. Those
- * no longer in the game, or all when no folder is connected, can be removed.
+ * Characters (mocks 58, 59, 44): the characters of the game's folder, each
+ * with the class and spec the app found from its skills, which the user can
+ * change, and an optional name. One with a class can be picked when saving
+ * (decision 0038). Those no longer in the game, or all when no folder is
+ * connected, can be removed.
  */
 export function CharactersDialog({
   listed,
@@ -70,14 +78,15 @@ export function CharactersDialog({
   const inGame = typeof listed === 'string' ? [] : listed
   const numbers = new Set(inGame.map(({ number }) => number))
   const others = named.filter(({ number }) => !numbers.has(number))
-  const pickable = named.length - others.length
+  const savedOf = ({ number }: ListedCharacter) => named.find((one) => one.number === number)
+  const pickable = inGame.filter((one) => canBePicked(knownClass(savedOf(one), one))).length
 
   const otherCards = (
     <div className={styles.cards}>
       {others.map((character) => (
         <CharacterCard
           key={character.id}
-          label={character.name}
+          label={classText(knownClass(character)) || `Number ${character.number}`}
           saved={character}
           classes={classes}
           onSave={(values) => onSave(character, values)}
@@ -106,8 +115,9 @@ export function CharactersDialog({
       {typeof listed !== 'string' && (
         <>
           <p className={styles.text}>
-            Give a name and a class to the characters you use. Then you can pick them when you save
-            a combo or a layout. The game's files hold only their pictures.
+            A character with a class can be picked when you save a combo or a layout. The app finds
+            the class and spec from the skills in its slots, where they tell it, and you can change
+            both. A name is only needed to tell two characters of the same class apart.
           </p>
           <p className={styles.count}>
             {inGame.length === 0
@@ -119,7 +129,8 @@ export function CharactersDialog({
               <CharacterCard
                 key={character.number}
                 label={`Character ${index + 1}`}
-                saved={named.find(({ number }) => number === character.number)}
+                saved={savedOf(character)}
+                found={character}
                 classes={classes}
                 readFace={() => readFace(character.number)}
                 onSave={(values) => onSave(character, values)}

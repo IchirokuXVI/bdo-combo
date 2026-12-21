@@ -8,6 +8,7 @@ import { ComboRoute, SavedRoute } from './pages/Combo/ComboRoute.tsx'
 import { LibraryRoute } from './pages/Library/LibraryRoute.tsx'
 import { ScreenshotContext } from './components/Screenshot/screenshotContext.ts'
 import { startScreenshot, useScreenshot } from './data/screenshot.ts'
+import { startFound } from './data/foundCharacters.ts'
 import { startFolder } from './data/gameFolder.ts'
 import { savedItems } from './data/savedItems.ts'
 import { useSaved } from './data/savedStore.ts'
@@ -36,6 +37,7 @@ export default function App() {
   const { records } = useSaved()
   const { picture } = useScreenshot()
   useEffect(() => {
+    void startFound()
     void startFolder()
     startScreenshot()
   }, [])

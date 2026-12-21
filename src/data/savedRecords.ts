@@ -39,9 +39,13 @@ export type CharacterData = {
   /** The account folder and the character's number, as the game names them. */
   account: string
   number: string
-  /** Typed by the user. */
-  name: string
-  class: string
+  /**
+   * What the user set, each one or none (decision 0038): the name is optional,
+   * and the class and spec the app finds are not kept here.
+   */
+  name?: string
+  class?: string
+  spec?: string
 }
 
 type DataOf = {
@@ -174,7 +178,11 @@ const DATA_CHECKS: Record<RecordKind, (data: Json) => boolean> = {
     ) &&
     isOptional(data.card, (card) => card === true),
   character: (data) =>
-    isFilled(data.account) && isFilled(data.number) && isFilled(data.name) && isFilled(data.class),
+    isFilled(data.account) &&
+    isFilled(data.number) &&
+    isOptional(data.name, isFilled) &&
+    isOptional(data.class, isFilled) &&
+    isOptional(data.spec, isFilled),
 }
 
 /**
@@ -500,7 +508,7 @@ export function removeItem(
 }
 
 /**
- * A character with the name and class the user gave it. Its id comes from its
+ * A character with what the user set for it. Its id comes from its
  * number, so two browsers make the same record, and one removed before comes
  * back as a later version of it.
  */

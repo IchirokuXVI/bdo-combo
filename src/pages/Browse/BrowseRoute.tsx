@@ -4,7 +4,8 @@ import { browseItems } from '../../data/browse.ts'
 import { CLASSES } from '../../data/classes.ts'
 import { keepSearch } from '../../data/lastSearch.ts'
 import { saveShipped } from '../../data/savedActions.ts'
-import { savedCharacters } from '../../data/savedItems.ts'
+import { useCharacters } from '../../data/foundCharacters.ts'
+import { pickable } from '../../data/knownCharacters.ts'
 import { savedCopy } from '../../data/savedRecords.ts'
 import { useSaved } from '../../data/savedStore.ts'
 import { BrowsePage, type BrowseFilters, type BrowseItem } from './BrowsePage.tsx'
@@ -50,6 +51,7 @@ export function BrowseRoute() {
   const [params, setParams] = useSearchParams()
   const navigate = useNavigate()
   const { records } = useSaved()
+  const characters = useCharacters(records)
   const saved = useMemo(
     () =>
       new Set(
@@ -69,7 +71,7 @@ export function BrowseRoute() {
       // A filter replaces the address rather than adding a step to Back.
       onFiltersChange={(filters) => setParams(writeFilters(filters), { replace: true })}
       saved={saved}
-      characters={savedCharacters(records)}
+      characters={pickable(characters)}
       onSave={(item, values) => saveShipped(recordKind(item), item.id, values)}
       onOpenSaved={(item) =>
         navigate(`/saved/${savedCopy(records, recordKind(item), item.id)!.id}`)

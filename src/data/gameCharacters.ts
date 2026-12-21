@@ -1,9 +1,13 @@
 // Reads the characters from the game's settings folder, and nothing else of
 // it. Where they are: docs/research/ui-file/format.md. It never writes.
+import { placedSkills } from './characterClass.ts'
 import type { CharacterKey } from './quickSlotKeys.ts'
 
 /** A character as the game's files know it: no name and no class. */
 export type GameCharacter = { account: string; number: string }
+
+/** With the skill numbers placed in its file, which tell its class (decision 0038). */
+export type ReadCharacter = GameCharacter & { skills: readonly number[] }
 
 /** Windows does not tell `gameVariable.xml` from `gamevariable.xml`; the browser does. */
 async function child(folder: FileSystemDirectoryHandle, name: string) {
@@ -46,24 +50,28 @@ export const isGameFolder = async (folder: FileSystemDirectoryHandle) =>
   (await childFolder(folder, 'UserCache')) !== undefined
 
 /** Every character, in the game's order; the account played last comes first. */
-export async function readCharacters(game: FileSystemDirectoryHandle): Promise<GameCharacter[]> {
+export async function readCharacters(game: FileSystemDirectoryHandle): Promise<ReadCharacter[]> {
   const userCache = await childFolder(game, 'UserCache')
-  const accounts: { played: number; characters: GameCharacter[] }[] = []
+  const accounts: { played: number; characters: ReadCharacter[] }[] = []
   for (const account of userCache ? await numbered(userCache) : []) {
     const file = await childFile(account, 'gamevariable.xml')
     if (!file) continue
-    const found = new Set<string>()
+    const found = new Map<string, number[]>()
     for (const server of await numbered(account)) {
       for (const character of await numbered(server)) {
-        if (await childFile(character, 'gamevariable.xml')) found.add(character.name)
+        const own = await childFile(character, 'gamevariable.xml')
+        if (!own) continue
+        const skills = placedSkills(await own.text())
+        found.set(character.name, [...(found.get(character.name) ?? []), ...skills])
       }
     }
     const ordered = characterOrder(await file.text()).filter((number) => found.has(number))
     accounts.push({
       played: file.lastModified,
-      characters: [...new Set([...ordered, ...found])].map((number) => ({
+      characters: [...new Set([...ordered, ...found.keys()])].map((number) => ({
         account: account.name,
         number,
+        skills: found.get(number)!,
       })),
     })
   }

@@ -1,12 +1,13 @@
 # Saved data
 
 Status: draft
-Last updated: 2026-12-20
+Last updated: 2026-12-21
 
 The shape of everything the user saves, and the rules for reading, changing
 and comparing it. From decisions
-[0032](decisions/0032-saved-items-in-the-browser-and-a-folder.md) and
-[0034](decisions/0034-saved-once-for-several-characters.md). The app follows it
+[0032](decisions/0032-saved-items-in-the-browser-and-a-folder.md),
+[0034](decisions/0034-saved-once-for-several-characters.md) and
+[0038](decisions/0038-class-and-spec-of-a-character.md). The app follows it
 in `src/data/savedRecords.ts` (records), `src/data/links.ts` (which
 link comes first), `src/data/layoutEditing.ts` (changing a layout's slots and texts), `src/data/savedStore.ts` (the
 browser's storage), `src/data/snapshots.ts` (files with many records),
@@ -25,6 +26,7 @@ browser's storage), `src/data/snapshots.ts` (files with many records),
 | local storage | `bdo-combo:keyboard` | the keyboard drawn to set the key of a quick slot: `qwerty`, `azerty`, `qwertz`, or no entry for Automatic; not a record |
 | IndexedDB `bdo-combo`, store `remembered` | `screenshot <image id>` | the user's image, its smaller copy and its size; not a record, so neither export nor the folder has it |
 | the same store | `folder`, `lastCopy` | the folder the user chose, and when the two sides were last the same; not records |
+| the same store | `characters` | the characters of the game's folder when it was read last, in the game's order, each with the class and spec the app found; see "What the app finds". Not records, so neither export nor the folder has them |
 | session storage | `bdo-combo:search:browse`, `bdo-combo:search:library` | the last filters of the page, for the back link; not a record |
 
 ## A record
@@ -73,7 +75,52 @@ The browser keeps records in no order, so the order is worked out
 | field | required | values |
 |---|---|---|
 | `account`, `number` | yes | text, as the game's folders name them |
-| `name`, `class` | yes | typed by the user |
+| `name` | no | typed by the user; not empty |
+| `class` | no | chosen by the user; not empty |
+| `spec` | no | chosen by the user; not empty |
+
+The record holds only what the user set
+([decision 0038](decisions/0038-class-and-spec-of-a-character.md)). What the
+app finds is never written into it. A character gets a record when the user
+sets its name, class or spec, or picks it for a combo or a layout: an item
+names its characters by record. A record can so have none of the three.
+
+### What the app finds
+
+Worked out again each time the app reads the characters of the game's
+folder: when the folder is connected or compared, and when Characters or the
+key picker opens. `src/data/characterClass.ts` has the rule,
+`src/data/knownCharacters.ts` which class and spec count.
+
+| Step | Rule |
+|---|---|
+| Skill numbers of a character | every `SkillNo` in `SkillCoolTimeSlot`, `QuickSlotSkillData`, `SkillCommandLock` and `BlackSpiritSkillBlock` of its file, 0 left out. Never `SkillCoolTimeMemo` |
+| Known skills | those in [`skill-classes.json`](../docs/research/skill-classes.json); the others say nothing |
+| Class found | the classes every known skill has: one, two or more, or none |
+| Spec found | only with one class: the one spec of a class that has one; else `Succession` or `Awakening` when the known skills have only that kind; else none |
+
+Which class and spec count for a character:
+
+| | Counts |
+|---|---|
+| Class | the user's; else the one found; with two or more found, none until the user chooses |
+| Spec, class with one spec | that spec, whatever the record says |
+| Spec, other classes | the user's when the class has it; else the one found, when the class that counts is the class found |
+
+Worked example, with 700 (Ninja and Kunoichi) and 4707 (Prime: Blade Spin
+III, Ninja):
+
+| Placed | Record | Class | Spec |
+|---|---|---|---|
+| 700, 4707 | none | Ninja | Succession |
+| 700 | none | not chosen: "Kunoichi or Ninja" | none |
+| 700 | `class` Ninja | Ninja | none |
+| 700, 4707 | `spec` Awakening | Ninja | Awakening |
+| 700, 4707 | `class` Kunoichi | Kunoichi | none: the spec found is the Ninja's |
+
+A character with one class can be picked for a combo or a layout, named or
+not. Where it is shown with no name, its class and spec stand for it
+("Kunoichi, Awakening"); with no class either, "Number 1234567".
 
 ### Examples
 
@@ -111,8 +158,10 @@ The browser keeps records in no order, so the order is worked out
  "id": "character-1234567", "kind": "character",
  "updatedAt": "2026-12-19T10:00:00.000Z",
  "data": {"account": "7654321", "number": "1234567",
-  "name": "Sample Ninja A", "class": "Ninja"}}
+  "name": "Sample Ninja A", "spec": "Awakening"}}
 ```
+
+Here the user typed a name and chose the spec; the class is the one found.
 
 A removed combo:
 
@@ -167,7 +216,8 @@ The Library says how many could not be read, in the browser and in the folder.
 | Unlock a ready-made layout | the same as Save a ready-made layout. On the page of a combo, also a link from that combo to the copy when it has none, with the `inputs` and `steps` of the ready-made link if there is one |
 | Save changes of a layout | its `cd`, `qs`, `inputs` (left out when no text is set) and `keys` (left out when no key is set), in the record as it is now, so a new name is kept. In its saved links, the `steps` of a slot that is gone or holds another skill are dropped |
 | Edit | `name`, `characters` |
-| Name a character | a character record, or a later version of the one with its number, also when that was removed |
+| Save, Edit or New layout with a character that has no record | also a record of that character, with `account` and `number` only |
+| Set the name, class or spec of a character | a character record with what the user set now, or a later version of the one with its number, also when that was removed. Choosing a class takes the spec chosen before away |
 | Remove a character | `deletedAt` in place of its `data`, and its items without it |
 | Remove | `deletedAt` in place of `data`, for the item and its links. Nothing else is removed |
 
