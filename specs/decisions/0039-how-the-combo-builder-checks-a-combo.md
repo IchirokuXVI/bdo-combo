@@ -1,6 +1,6 @@
 # 0039: How the combo builder checks, keeps and scores a combo
 
-Status: proposed
+Status: accepted
 Date: 2026-12-21
 Decided by: project owner (answers of 2026-12-21 to the questions of the
 plan for the combo builder; this record written by the agent)
