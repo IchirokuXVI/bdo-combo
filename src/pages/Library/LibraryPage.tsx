@@ -15,6 +15,7 @@ import {
 } from '../../components/ChangesDialog/ChangesDialog.tsx'
 import {
   CharactersDialog,
+  type FoundCharacter,
   type ListedCharacter,
 } from '../../components/CharactersDialog/CharactersDialog.tsx'
 import { ConnectFolderDialog } from '../../components/ConnectFolderDialog/ConnectFolderDialog.tsx'
@@ -42,7 +43,7 @@ import { WrongFolderDialog } from '../../components/WrongFolderDialog/WrongFolde
 import { characterLine, classLine } from '../../data/classLine.ts'
 import { useFromFolder } from '../../data/fromFolder.ts'
 import type { ChooseResult } from '../../data/gameFolder.ts'
-import type { Character } from '../../data/savedItems.ts'
+import { nameOrClass, pickable, type Character } from '../../data/knownCharacters.ts'
 import type { Snapshot } from '../../data/snapshots.ts'
 import type { BrowseItem } from '../Browse/BrowsePage.tsx'
 import styles from './LibraryPage.module.scss'
@@ -79,7 +80,7 @@ export type LibraryFolder = {
   onChoose: () => Promise<ChooseResult>
   /** Asks for access again, or tries the copy again. */
   onConnectAgain: () => void
-  readCharacters: () => Promise<readonly ListedCharacter[]>
+  readCharacters: () => Promise<readonly FoundCharacter[]>
   readFace: (number: string) => Promise<ImageBitmap | undefined>
   readVersions: () => Promise<readonly LibraryVersion[]>
 }
@@ -101,7 +102,10 @@ export type LibraryPageProps = {
   items: readonly LibraryItem[]
   /** How many saved entries could not be read. */
   unreadable: number
-  /** Every character with a name and a class. */
+  /**
+   * Every character the app knows: those of the folder read last and those
+   * with a record, each with the class and spec that count for it.
+   */
   characters: readonly Character[]
   /** Every class of the game, for the Class field. */
   classes: readonly string[]
@@ -367,7 +371,9 @@ export function LibraryPage({
             label="Character"
             options={[
               { value: '', label: 'All characters' },
-              ...characters.map(({ id, name }) => ({ value: id, label: name })),
+              ...characters
+                .filter(({ saved }) => saved)
+                .map((one) => ({ value: one.id, label: nameOrClass(one) })),
             ]}
             value={filters.character}
             onChange={(value) => onFiltersChange({ ...filters, character: value })}
@@ -463,7 +469,7 @@ export function LibraryPage({
             class: open.item.class,
             characters: open.item.characterIds,
           }}
-          characters={characters}
+          characters={pickable(characters)}
           onSave={(values) => onEdit(open.item, values)}
           onClose={close}
         />
@@ -493,7 +499,7 @@ export function LibraryPage({
             classes: classSpecs,
             start: startClass(classSpecs, filters.class),
           }}
-          characters={characters}
+          characters={pickable(characters)}
           onSave={onCreateLayout}
           onClose={close}
         />
@@ -501,7 +507,16 @@ export function LibraryPage({
       {open?.dialog === 'characters' && (
         <ConnectedCharacters
           folder={folder}
-          named={characters.map((one) => ({ ...one, items: itemNames(one.id).length }))}
+          named={characters
+            .filter(({ saved }) => saved)
+            .map(({ id, account, number, name, set }) => ({
+              id,
+              account,
+              number,
+              name,
+              ...set,
+              items: itemNames(id).length,
+            }))}
           classes={classes}
           connect={connectButton(open)}
           onSave={onSaveCharacter}
@@ -516,7 +531,7 @@ export function LibraryPage({
       )}
       {open?.dialog === 'remove character' && (
         <RemoveDialog
-          name={open.character.name}
+          name={nameOrClass(open.character)}
           stays={takenOff(itemNames(open.character.id))}
           onRemove={() => onRemoveCharacter(open.character)}
           onClose={() => setOpen({ dialog: 'characters' })}

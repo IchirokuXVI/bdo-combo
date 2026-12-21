@@ -318,7 +318,7 @@ memos is not tested. A Shift arrow cannot be stored; the text would need
 
 ## Character names and classes
 
-Not stored in any file under `Documents\Black Desert` (`observed` 2026-12-15: searched the account file, the lobby file, the per-server file and a character file for names or a class field). The account file's `CharacterOrderList` gives the roster order as `CharacterNo` and `Order`. A tool can tell a character by its face portrait (`FaceTexture`), its file date, or the skills in its slots: a character with three or more Succession Ninja skill ids in its slots was a Ninja in all cases seen (2 characters).
+Not stored in any file under `Documents\Black Desert` (`observed` 2026-12-15: searched the account file, the lobby file, the per-server file and a character file for names or a class field). The account file's `CharacterOrderList` gives the roster order as `CharacterNo` and `Order`. A tool can tell a character by its face portrait (`FaceTexture`), its file date, or the skills in its slots. The class and spec are worked out from those skills: on 28 character files, the right class for all 25 with a skill placed ([skill-classes.md](../skill-classes.md), 2026-12-20).
 
 ## Open questions
 
@@ -329,7 +329,9 @@ Not stored in any file under `Documents\Black Desert` (`observed` 2026-12-15: se
 - Meaning of `IsPinHold`, `IsCombinedToMainPanel`, `DynamicPanelScale`.
 - Whether the game reads `Pos*`, `RelativePos*`, or both.
 - What `.bdcp` contains and whether it overrides the XML.
-- Whether any local file holds character names or classes.
+- Whether any local file holds character names. None holds the class
+  either, but the skills placed in a character's file tell it for most
+  characters: [skill-classes.md](../skill-classes.md).
 - Whether a `ShortcutKey` block of version 14 means the same as one of
   version 15. Its lines have the same attributes; the app reads only 15.
 - Which in-game preset slot each `UISettingPresetN` is.

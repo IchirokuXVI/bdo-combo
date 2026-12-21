@@ -17,10 +17,12 @@ import {
   retryFolder,
   useFolder,
 } from '../../data/gameFolder.ts'
+import { useCharacters } from '../../data/foundCharacters.ts'
 import { useKeyCharacter } from '../../data/keyCharacter.ts'
+import { pickable } from '../../data/knownCharacters.ts'
 import { lastSearch } from '../../data/lastSearch.ts'
 import { copyLayout, editSaved, saveShipped, saveSlots } from '../../data/savedActions.ts'
-import { everyFile, savedCharacters } from '../../data/savedItems.ts'
+import { everyFile } from '../../data/savedItems.ts'
 import { isSavedId } from '../../data/links.ts'
 import { itemPath } from '../../data/browse.ts'
 import { savedCopy } from '../../data/savedRecords.ts'
@@ -53,6 +55,7 @@ function PageWithTab(
   const folder = useFolder()
   const keyCharacter = useKeyCharacter()
   const { records } = useSaved()
+  const known = useCharacters(records)
   const [params, setParams] = useSearchParams()
   const tab: ComboPageTab = params.get('tab') === 'layout' ? 'layout' : 'combo'
   return (
@@ -67,7 +70,7 @@ function PageWithTab(
         readCharacters: gameCharacters,
         readKeys: gameKeys,
         readFace: gameFace,
-        named: savedCharacters(records),
+        known,
       }}
       back={
         from === 'browse'
@@ -104,6 +107,7 @@ function PageWithTab(
 export function ComboRoute({ kind }: { kind: 'combo' | 'layout' }) {
   const { folder = '', id = '' } = useParams()
   const { records } = useSaved()
+  const known = useCharacters(records)
   const navigate = useNavigate()
   const [params] = useSearchParams()
   const { sources, layoutsFile } = everyFile(records)
@@ -136,7 +140,7 @@ export function ComboRoute({ kind }: { kind: 'combo' | 'layout' }) {
           ? { onOpenSaved: () => navigate(`/saved/${copy.id}`) }
           : {
               task: { kind: 'save', item: kind, name: data.title, class: data.class },
-              characters: savedCharacters(records),
+              characters: pickable(known),
               onSave: (values) => saveShipped(kind, from, values),
             }
       }
@@ -150,7 +154,7 @@ export function ComboRoute({ kind }: { kind: 'combo' | 'layout' }) {
               }
             : {
                 kind: 'ready-made',
-                characters: savedCharacters(records),
+                characters: pickable(known),
                 onSaveCopy: (values) => {
                   const result = copyLayout(layout.id, values, kind === 'combo' ? from : undefined)
                   if ('notSaved' in result) return result.notSaved
@@ -177,6 +181,7 @@ export function SavedRoute() {
 
 function SavedPage({ id }: { id: string }) {
   const { records } = useSaved()
+  const known = useCharacters(records)
   const navigate = useNavigate()
   const { pathname, search, state } = useLocation()
   const [startUnlocked] = useState(() => (state as OpenState)?.unlocked === true && !onPhone())
@@ -233,7 +238,7 @@ function SavedPage({ id }: { id: string }) {
       from="library"
       saving={{
         task: { kind: 'edit', item: item.kind, name, class: item.data.class, characters },
-        characters: savedCharacters(records),
+        characters: pickable(known),
         onSave: (values) => editSaved(id, values),
       }}
       editing={
@@ -242,7 +247,7 @@ function SavedPage({ id }: { id: string }) {
           : layout
             ? {
                 kind: 'ready-made',
-                characters: savedCharacters(records),
+                characters: pickable(known),
                 // The page stays: its link now points at the copy.
                 onSaveCopy: (values) => {
                   const result = copyLayout(layout.id, values, onPage.id)

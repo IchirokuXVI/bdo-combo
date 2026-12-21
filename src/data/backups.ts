@@ -27,7 +27,13 @@ export function exportEverything() {
 
 export const readBackup = async (file: File) => readSnapshot(await file.text())
 
-const names = (records: Snapshot['records']) => namedRecords(records).map(({ data }) => data.name)
+// A character with no name goes by its class, as elsewhere (decision 0038).
+const names = (records: Snapshot['records']) =>
+  namedRecords(records).map(({ kind, data }) =>
+    kind === 'character'
+      ? (data.name ?? ([data.class, data.spec].filter(Boolean).join(', ') || `Number ${data.number}`))
+      : data.name,
+  )
 
 /** What bringing a backup back would do, by name. Links have none and are not listed. */
 export function changesOf({ records, unreadable }: Snapshot) {

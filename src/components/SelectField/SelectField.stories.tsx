@@ -97,6 +97,27 @@ export const ChooseWithTheKeys = meta.story({
   },
 })
 
+/** Not available until something else is chosen: it says what, and does not open. */
+export const NotAvailable = meta.story({
+  name: 'Not available',
+  args: { label: 'Spec', options: [], value: '', placeholder: 'Choose a class first', disabled: true },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByText('Choose a class first'))
+    await expect(canvas.queryByRole('listbox')).toBeNull()
+  },
+})
+
+/** One value that cannot change, such as the only spec of Archer. */
+export const NotAvailableWithAValue = meta.story({
+  name: 'Not available, with a value',
+  args: {
+    label: 'Spec',
+    options: [{ value: 'Ascension', label: 'Ascension' }],
+    value: 'Ascension',
+    disabled: true,
+  },
+})
+
 /**
  * Choosing the option already chosen is reported too, as Order by on Browse
  * does to turn the order round. Options may start with an icon.

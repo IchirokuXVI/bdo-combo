@@ -15,7 +15,7 @@ Rules for writing and maintaining specs are in [`../AGENTS.md`](../AGENTS.md).
 | [ninja-succession-timings.md](ninja-succession-timings.md) | Succession Ninja skill times and link rules used to build combos | accepted |
 | [ninja-succession-strings.md](ninja-succession-strings.md) | Succession Ninja strings, openers (with the every-buff openers OP4 to OP6) and the community combo C1 | draft |
 | [research-data-files.md](research-data-files.md) | Shape of combos.json, skills.json, layouts.json, skill-classes.json and saved layout designs (version 2) | accepted |
-| [saved-data.md](saved-data.md) | Shape of saved combos, layouts, links and characters, and the rules to read, change and compare them | draft |
+| [saved-data.md](saved-data.md) | Shape of saved combos, layouts, links and characters, how the class and spec of a character are found, and the rules to read, change and compare them | draft |
 
 Research findings are not specs. They live in
 [`../docs/research/`](../docs/research/README.md).
@@ -61,5 +61,6 @@ Research findings are not specs. They live in
 | [0035](decisions/0035-arrow-keys-move-a-slot.md) | The arrow keys also move a selected slot | accepted |
 | [0036](decisions/0036-converters-start-when-the-owner-says.md) | Old formats are kept from the day the owner says so | accepted |
 | [0037](decisions/0037-quick-slot-keys.md) | A quick slot shows only its key, set on a drawn keyboard | accepted |
+| [0038](decisions/0038-class-and-spec-of-a-character.md) | The app finds the class and spec of a character, and a name is optional | accepted |
 
 Template: [decisions/TEMPLATE.md](decisions/TEMPLATE.md)

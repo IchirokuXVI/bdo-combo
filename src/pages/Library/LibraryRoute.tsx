@@ -9,6 +9,7 @@ import {
   restoreBackup,
 } from '../../data/backups.ts'
 import { CLASS_SPECS, CLASSES } from '../../data/classes.ts'
+import { useCharacters } from '../../data/foundCharacters.ts'
 import { sinceWhen } from '../../data/format.ts'
 import {
   allowFolder,
@@ -20,6 +21,7 @@ import {
   useFolder,
   type FolderState,
 } from '../../data/gameFolder.ts'
+import type { Character } from '../../data/knownCharacters.ts'
 import { keepSearch } from '../../data/lastSearch.ts'
 import {
   createLayout,
@@ -28,7 +30,7 @@ import {
   removeSaved,
   removeSavedCharacter,
 } from '../../data/savedActions.ts'
-import { libraryItems, savedCharacters, type Character } from '../../data/savedItems.ts'
+import { libraryItems } from '../../data/savedItems.ts'
 import { useSaved } from '../../data/savedStore.ts'
 import { UNLOCKED } from '../Combo/openState.ts'
 import { LibraryPage, type LibraryFilters } from './LibraryPage.tsx'
@@ -43,7 +45,7 @@ function readFilters(params: URLSearchParams, characters: readonly Character[]):
   return {
     show: show === 'combos' || show === 'layouts' ? show : 'all',
     class: classes.includes(chosen) ? chosen : '',
-    character: characters.some(({ id }) => id === character) ? character : '',
+    character: characters.some(({ id, saved }) => saved && id === character) ? character : '',
   }
 }
 
@@ -74,8 +76,8 @@ export function LibraryRoute() {
   const navigate = useNavigate()
   const { records, unreadable } = useSaved()
   const folder = useFolder()
-  const items = useMemo(() => libraryItems(records), [records])
-  const characters = useMemo(() => savedCharacters(records), [records])
+  const characters = useCharacters(records)
+  const items = useMemo(() => libraryItems(records, characters), [records, characters])
   const filters = readFilters(params, characters)
   const search = writeFilters(filters).toString()
   useEffect(() => keepSearch('library', search), [search])

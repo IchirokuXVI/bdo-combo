@@ -14,9 +14,9 @@ import {
   type Link,
 } from './researchData.ts'
 import { isSavedId } from './links.ts'
+import { nameOrClass, type Character } from './knownCharacters.ts'
 import {
   isLive,
-  type CharacterData,
   type LinkEnd,
   type SavedItem,
   type SavedRecord,
@@ -36,15 +36,6 @@ export function savedItems(records: readonly SavedRecord[]): SavedItem[] {
   return records
     .filter((record) => isLive(record, 'combo', 'layout'))
     .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
-}
-
-export type Character = CharacterData & { id: string }
-
-export function savedCharacters(records: readonly SavedRecord[]): Character[] {
-  return records
-    .filter((record) => isLive(record, 'character'))
-    .map((record) => ({ id: record.id, ...record.data }))
-    .sort((a, b) => a.name.localeCompare(b.name))
 }
 
 /**
@@ -111,8 +102,14 @@ export function everyFile(records: readonly SavedRecord[]) {
   return { sources, layoutsFile: { ...layoutsFile, links } }
 }
 
-/** What the Library lists, the item changed last first. */
-export function libraryItems(records: readonly SavedRecord[]): LibraryItem[] {
+/**
+ * What the Library lists, the item changed last first. `characters` are
+ * those the app knows: a card says who an item is for.
+ */
+export function libraryItems(
+  records: readonly SavedRecord[],
+  characters: readonly Character[],
+): LibraryItem[] {
   const { savedSources, layoutsFile } = savedFiles(records)
   const linked = records
     .filter((record) => isLive(record, 'link'))
@@ -122,7 +119,7 @@ export function libraryItems(records: readonly SavedRecord[]): LibraryItem[] {
   const cards = new Map(
     browseItems(savedSources, layoutsFile).map((item) => [item.key, item]),
   )
-  const names = new Map(savedCharacters(records).map(({ id, name }) => [id, name]))
+  const names = new Map(characters.map((one) => [one.id, nameOrClass(one)]))
   return savedItems(records).map(({ id, kind, data }) => {
     const key =
       kind === 'combo' ? `combo:${comboId({ saved: id })}` : `layout:${layoutId({ saved: id })}`

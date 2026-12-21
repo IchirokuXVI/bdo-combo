@@ -62,6 +62,17 @@
   }
 }
 
+// Not available (design standard): dashed outline, quiet text.
+.disabled {
+  border-style: dashed;
+  color: var(--color-quiet-text);
+  cursor: default;
+
+  &:hover {
+    border-color: var(--color-border);
+  }
+}
+
 // The options on top of each other: the field takes the longest one's width.
 .value {
   display: inline-grid;

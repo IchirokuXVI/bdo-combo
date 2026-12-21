@@ -34,6 +34,11 @@ export type SelectFieldProps = {
   placeholder?: string
   /** As wide as the place it is in, instead of its longest option. */
   fill?: boolean
+  /**
+   * Not available: it shows its value, or the placeholder saying why, and
+   * cannot be opened. Such as Spec while no class is chosen.
+   */
+  disabled?: boolean
 }
 
 // Letters typed within this time search the options as one word.
@@ -61,7 +66,8 @@ function OptionText({ option }: { option: SelectOption }) {
  * another one moves nothing. Options can be in groups with a title, which
  * the keys skip. Use a `ListSwitch` for two lists, and a `Toggle` for on and
  * off. Keys as the ARIA select-only combobox: arrows, Home, End, Page Up and
- * Down, Enter, Space, Escape, Tab and typing letters.
+ * Down, Enter, Space, Escape, Tab and typing letters. `disabled` is for a
+ * field with nothing to choose yet, or with one value that cannot change.
  */
 export function SelectField({
   label,
@@ -70,6 +76,7 @@ export function SelectField({
   onChange,
   placeholder,
   fill,
+  disabled,
 }: SelectFieldProps) {
   // The titles of groups are not options: the keys and the indexes skip them.
   const options = entries.flatMap((entry) => ('group' in entry ? entry.options : [entry]))
@@ -192,22 +199,27 @@ export function SelectField({
 
   return (
     <div className={fill ? `${styles.field} ${styles.fill}` : styles.field}>
-      <span id={labelId} className={styles.label} onClick={() => fieldRef.current?.focus()}>
+      <span
+        id={labelId}
+        className={styles.label}
+        onClick={disabled ? undefined : () => fieldRef.current?.focus()}
+      >
         {label}
       </span>
       <div className={styles.box}>
         <div
           ref={fieldRef}
           role="combobox"
-          tabIndex={0}
-          className={styles.combobox}
+          tabIndex={disabled ? -1 : 0}
+          className={disabled ? `${styles.combobox} ${styles.disabled}` : styles.combobox}
+          aria-disabled={disabled || undefined}
           aria-labelledby={labelId}
           aria-haspopup="listbox"
           aria-expanded={open}
           aria-controls={open ? listId : undefined}
           aria-activedescendant={open ? optionId(active) : undefined}
-          onClick={() => (open ? setOpen(false) : show())}
-          onKeyDown={onKeyDown}
+          onClick={disabled ? undefined : () => (open ? setOpen(false) : show())}
+          onKeyDown={disabled ? undefined : onKeyDown}
           onBlur={() => setOpen(false)}
         >
           {/* Every option sits in the same place, so the field is as wide as
@@ -226,7 +238,7 @@ export function SelectField({
               ),
             )}
           </span>
-          <CaretDownIcon className={styles.caret} weight="bold" aria-hidden />
+          {!disabled && <CaretDownIcon className={styles.caret} weight="bold" aria-hidden />}
         </div>
         {open && (
           <ul id={listId} role="listbox" aria-labelledby={labelId} className={styles.list}>

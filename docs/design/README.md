@@ -8,7 +8,7 @@ Where the design and a spec disagree, the spec wins.
 ## Reading it
 
 - **To look at it:** open a page in a browser. Make the window 1440 px wide,
-  390 for the phone pages (15, 16, 25, 50, 51, 52), or 844 x 390 for page 26.
+  390 for the phone pages (15, 16, 25, 50, 51, 52, 59), or 844 x 390 for page 26.
 - **To build from it:** read the page's HTML. Spacing and layout are in the
   styles; shared values are in
   [design-standard.md](../../specs/design-standard.md). Build shared
@@ -22,8 +22,10 @@ different. The game pictures are in
 
 Screen 42 is not a page of the app: it collects the states of the folder bar
 and the messages. Nor is screen 53: it collects where the texts of the skills
-are shown and chosen. The drawn heads in screen 43 stand for the face pictures of
-the game's folder.
+are shown and chosen. The drawn heads in screens 43 and 58 stand for the face pictures of
+the game's folder. Screen 58 is screen 43 with one card per state of the
+class and spec the app finds; its card replaces the card of screen 43. Screen 59 is the same card on a
+phone, which replaces the card of screen 52.
 
 The combos, layouts and numbers shown are examples. Some of them (Easy loop,
 Cancel loop and others) are no longer in the data. Real content comes from
@@ -55,7 +57,7 @@ Every screen also needs [app-screens.md](../../specs/app-screens.md),
 | Library | 4, 14, 32, 34, 35 | 0012, 0020 |
 | Saving and unlocking | 6, 18 | 0012, 0015 |
 | Copying to the game's folder | 38, 39, 40, 41, 42 | 0032, 0033 |
-| Characters | 43, 44, 45, 52 | 0033, 0034 |
+| Characters | 43, 44, 45, 52, 58, 59 | 0033, 0034, 0038 |
 | Backups | 46, 47, 48, 49, 51 | 0032 |
 | Library, phone | 50 | 0012, 0034 |
 | Applying a layout | 7, 8, 32 | 0012, 0014, 0020 |

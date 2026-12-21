@@ -47,9 +47,7 @@ const noFolder: PageKeyCharacters = {
     return sampleKeys
   },
   readFace: sampleFace,
-  named: sampleCharacters.flatMap(({ account, number, name, classes }) =>
-    name && classes.length === 1 ? [{ account, number, name, class: classes[0] }] : [],
-  ),
+  known: sampleCharacters,
   chosen: '',
   onChoose: fn(),
 }
@@ -479,7 +477,7 @@ export const KeysOfACharacter = meta.story({
     await userEvent.click(canvas.getByRole('button', { name: 'Set key of Q7' }))
     await expect(canvas.getByRole('button', { name: 'W' })).toBeVisible()
     await userEvent.click(canvas.getByRole('combobox', { name: 'Select character' }))
-    await userEvent.click(await canvas.findByRole('option', { name: 'Sample Ninja A, Ninja' }))
+    await userEvent.click(await canvas.findByRole('option', { name: 'Sample Ninja A, Ninja, Succession' }))
     await expect(
       await canvas.findByRole('button', { name: 'W, Sample Ninja A: moves forward, in use' }),
     ).toBeVisible()

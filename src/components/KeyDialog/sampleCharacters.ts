@@ -1,6 +1,6 @@
 // For stories only: the made-up characters of mock 57, in the order the game
-// would list them, and keys one of them could use. Plan 12 brings the spec and
-// "Ninja/Kunoichi"; they are here so the groups are drawn with them.
+// would list them, and keys one of them could use. One has no known class and
+// one fits two, "Ninja or Kunoichi" (decision 0038).
 import type { KnownCharacter } from '../../data/characterGroups.ts'
 import type { CharacterKey } from '../../data/quickSlotKeys.ts'
 

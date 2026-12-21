@@ -4,7 +4,8 @@ import preview from '../../../.storybook/preview'
 import type { NotSavedReason } from '../../components/NotSavedMessage/NotSavedMessage.tsx'
 import { CLASS_SPECS, CLASSES } from '../../data/classes.ts'
 import { COMBO_SOURCES, LAYOUTS } from '../../data/researchData.ts'
-import { libraryItems, savedCharacters } from '../../data/savedItems.ts'
+import { knownCharacters } from '../../data/knownCharacters.ts'
+import { libraryItems } from '../../data/savedItems.ts'
 import {
   newLayout,
   saveCombo,
@@ -80,6 +81,15 @@ function Controlled(props: LibraryPageProps) {
   )
 }
 
+// What the skills of the four in the game tell: the user set the class of
+// each, and for the first the skills agree.
+const found = [
+  { account: '1', number: '1', classes: ['Ninja'], spec: 'Succession' },
+  { account: '1', number: '2', classes: ['Ninja'] },
+  { account: '1', number: '3', classes: ['Kunoichi', 'Ninja'] },
+  { account: '1', number: '4', classes: [] },
+]
+
 const saves = () => fn((): NotSavedReason | undefined => undefined)
 
 const notConnected: LibraryFolder = {
@@ -89,8 +99,7 @@ const notConnected: LibraryFolder = {
   onChoose: fn(async (): Promise<ChooseResult> => ({ kind: 'connected' })),
   onConnectAgain: fn(),
   // Characters 1 to 4 are in the game; the fifth named one is not any more.
-  readCharacters: async () =>
-    ['1', '2', '3', '4'].map((number) => ({ account: '1', number })),
+  readCharacters: async () => found,
   readFace: sampleFace,
   readVersions: async () => [
     {
@@ -107,14 +116,16 @@ const connected: LibraryFolder = {
   state: { kind: 'connected', lastCopy: 'today at 14:32' },
 }
 
+const characters = knownCharacters(records, found)
+
 const meta = preview.meta({
   component: LibraryPage,
   parameters: { layout: 'fullscreen' },
   render: (args) => <Controlled {...args} />,
   args: {
-    items: libraryItems(records),
+    items: libraryItems(records, characters),
     unreadable: 0,
-    characters: savedCharacters(records),
+    characters,
     classes: CLASSES,
     classSpecs: CLASS_SPECS,
     filters: { show: 'all', class: '', character: '' },

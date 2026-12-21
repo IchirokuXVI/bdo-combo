@@ -4,6 +4,7 @@ import { ConnectFolderDialog } from '../../components/ConnectFolderDialog/Connec
 import { KeyDialog, type KeyDialogProps } from '../../components/KeyDialog/KeyDialog.tsx'
 import { WrongFolderDialog } from '../../components/WrongFolderDialog/WrongFolderDialog.tsx'
 import { characterGroups, type KnownCharacter } from '../../data/characterGroups.ts'
+import type { FoundClass } from '../../data/characterClass.ts'
 import { useFromFolder } from '../../data/fromFolder.ts'
 import type { ChooseResult, FolderState } from '../../data/gameFolder.ts'
 import type { CharacterKey } from '../../data/quickSlotKeys.ts'
@@ -18,13 +19,16 @@ export type PageKeyCharacters = {
   onChooseFolder: () => Promise<ChooseResult>
   /** Asks for access again, or tries the copy again. */
   onConnectAgain: () => void
-  /** Every character of the folder, in the game's order. */
-  readCharacters: () => Promise<readonly Listed[]>
+  /** Every character of the folder, in the game's order, with what its skills tell. */
+  readCharacters: () => Promise<readonly (Listed & FoundClass)[]>
   /** The keys one character uses for anything but its quick slots. */
   readKeys: (character: Listed) => Promise<readonly CharacterKey[]>
   readFace: (number: string) => Promise<ImageBitmap | undefined>
-  /** Those the user gave a name and a class, in Characters. */
-  named: readonly (Listed & { name: string; class: string })[]
+  /**
+   * Every character the app knows, with the name the user gave it and the
+   * class and spec that count: the user's, else those found (decision 0038).
+   */
+  known: readonly KnownCharacter[]
   /** The number of the one selected last, kept in this browser; `''` for none. */
   chosen: string
   onChoose: (number: string) => void
@@ -84,12 +88,13 @@ export function ConnectedKeyDialog({
   const known: readonly KnownCharacter[] =
     typeof listed === 'string'
       ? []
-      : listed.map(({ account, number }) => {
-          const named = characters.named.find(
-            (one) => one.account === account && one.number === number,
-          )
-          return { account, number, name: named?.name, classes: named ? [named.class] : [] }
-        })
+      : listed.map(
+          (one) =>
+            // Until the page has what was just read, what its skills tell.
+            characters.known.find(
+              ({ account, number }) => account === one.account && number === one.number,
+            ) ?? one,
+        )
   const selected = known.find(({ number }) => number === characters.chosen)
   const keys = useKeys(selected, characters.readKeys)
 

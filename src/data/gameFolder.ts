@@ -10,6 +10,8 @@ import {
   type Change,
   type Matched,
 } from './folderCopy.ts'
+import { findClass, loadSkillClasses } from './characterClass.ts'
+import { keepFound } from './foundCharacters.ts'
 import {
   isGameFolder,
   readCharacters,
@@ -17,6 +19,7 @@ import {
   readKeys,
   type GameCharacter,
 } from './gameCharacters.ts'
+import type { FoundCharacter } from './knownCharacters.ts'
 import { recall, remember } from './remembered.ts'
 import type { SavedRecord } from './savedRecords.ts'
 import { saved } from './savedStore.ts'
@@ -104,8 +107,11 @@ async function attempt(copy: (folder: DataFolder) => Promise<Matched | undefined
 /** Compares the two sides. A folder that is no longer the game's counts as not connected. */
 async function compare() {
   const found = await isGameFolder(game!).catch(() => false)
-  if (found) await attempt((folder) => matchSides(saved, folder))
-  else change({ kind: (await isAllowed(game!).catch(() => false)) ? 'off' : 'ask' })
+  if (found) {
+    await attempt((folder) => matchSides(saved, folder))
+    // So a character can be picked before Characters was ever opened.
+    void gameCharacters().catch(() => {})
+  } else change({ kind: (await isAllowed(game!).catch(() => false)) ? 'off' : 'ask' })
 }
 
 let last: Promise<void> = Promise.resolve()
@@ -186,7 +192,20 @@ export async function keepInFolder(records: readonly SavedRecord[]): Promise<boo
   }
 }
 
-export const gameCharacters = (): Promise<GameCharacter[]> => readCharacters(game!)
+/**
+ * Every character of the folder, with the class and spec its placed skills
+ * tell (decision 0038). Worked out again at each read, and kept as the last
+ * result.
+ */
+export async function gameCharacters(): Promise<FoundCharacter[]> {
+  const [characters, table] = await Promise.all([readCharacters(game!), loadSkillClasses()])
+  const found = characters.map(({ skills, ...character }) => ({
+    ...character,
+    ...findClass(skills, table),
+  }))
+  keepFound(found)
+  return found
+}
 export const gameFace = (number: string) => readFace(game!, number)
 export const gameKeys = (character: GameCharacter) => readKeys(game!, character)
 export const keptSnapshots = async (): Promise<KeptSnapshot[]> => (await openData()).readSnapshots()
