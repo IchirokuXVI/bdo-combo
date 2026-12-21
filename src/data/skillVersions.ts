@@ -1,0 +1,98 @@
+// The skills of a class with no research, from skill-classes.json: one row
+// for each skill, in the version its spec uses (app-screens.md, "Which
+// skills a class and spec has"). Which rank is the highest, and which base
+// a Prime or Absolute belongs to, is in the table (`top`, `base`): this
+// file does not work it out from names.
+//
+// The table is large: it is loaded only when it is needed.
+
+/** An entry of `skills` in skill-classes.json (research-data-files.md). */
+export type SkillTableEntry = {
+  no: number
+  name: string
+  classes: readonly string[]
+  spec?: 'Succession' | 'Awakening'
+  /** On a lower rank: the number of the highest rank. */
+  top?: number
+  /** On the highest rank of a Prime or Absolute: its bases. */
+  base?: readonly number[]
+}
+
+export type SkillTable = { skills: readonly SkillTableEntry[] }
+
+let loading: Promise<SkillTable> | undefined
+
+/** The table, fetched the first time it is needed and not with every page. */
+export function loadSkillTable(): Promise<SkillTable> {
+  loading ??= import('../../docs/research/skill-classes.json').then(
+    ({ default: file }) => file as unknown as SkillTable,
+  )
+  return loading
+}
+
+const PRIME = ['Prime:', 'Succession:']
+const ABSOLUTE = 'Absolute:'
+
+const isPrime = (entry: SkillTableEntry) => PRIME.some((prefix) => entry.name.startsWith(prefix))
+const isAbsolute = (entry: SkillTableEntry) => entry.name.startsWith(ABSOLUTE)
+
+/** The name without its version's prefix, to put the rows in order. */
+function plainName(entry: SkillTableEntry): string {
+  return entry.name.replace(/^(Prime:|Succession:|Absolute:)\s*/, '')
+}
+
+/**
+ * The skills a class and spec has, one for each skill: for Succession the
+ * Prime, else the Absolute, else the base; for any other spec the
+ * Absolute, else the base, never a Prime. Awakening skills only for a spec
+ * other than Succession. A version with no base of this class is a skill
+ * of its own (a Prime for Succession only).
+ */
+export function classSkills(
+  table: SkillTable,
+  className: string,
+  spec: string,
+): SkillTableEntry[] {
+  const succession = spec === 'Succession'
+  const own = table.skills.filter(
+    (entry) =>
+      entry.classes.includes(className) &&
+      entry.top === undefined &&
+      !entry.name.startsWith('Black Spirit:'),
+  )
+  const versions = own.filter((entry) => isPrime(entry) || isAbsolute(entry))
+  const bases = own.filter((entry) => !isPrime(entry) && !isAbsolute(entry))
+  const baseNumbers = new Set(bases.map((entry) => entry.no))
+  const versionsOf = new Map<number, SkillTableEntry[]>()
+  const alone: SkillTableEntry[] = []
+  for (const version of versions) {
+    const of = (version.base ?? []).filter((no) => baseNumbers.has(no))
+    if (of.length === 0) alone.push(version)
+    for (const no of of) versionsOf.set(no, [...(versionsOf.get(no) ?? []), version])
+  }
+
+  const rows: SkillTableEntry[] = []
+  const used = new Set<number>()
+  const add = (entry: SkillTableEntry | undefined) => {
+    if (entry && !used.has(entry.no)) {
+      used.add(entry.no)
+      rows.push(entry)
+    }
+  }
+  for (const base of bases) {
+    const mine = (versionsOf.get(base.no) ?? []).filter((entry) => !used.has(entry.no))
+    const prime = mine.find(isPrime)
+    const absolute = mine.find(isAbsolute)
+    const awakening = base.spec === 'Awakening'
+    if (succession) {
+      if (prime) add(prime)
+      else if (!awakening) add(absolute ?? base)
+    } else {
+      add(awakening ? base : (absolute ?? base))
+    }
+  }
+  for (const version of alone) {
+    if (isAbsolute(version) || succession) add(version)
+  }
+  return rows.sort((a, b) => plainName(a).localeCompare(plainName(b)) || a.no - b.no)
+}

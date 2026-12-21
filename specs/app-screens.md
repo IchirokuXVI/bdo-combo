@@ -313,9 +313,12 @@ exists, at its highest rank
 
 Skills whose name starts with `Black Spirit:` are left out. A Prime with no
 base is a skill of its own, for Succession only. A combo holds only codes or
-only numbers, never both. Worked example, Ninja: Black Moonlight is 4703
-(Prime: Black Moonlight II) for Succession and 3121 (Absolute: Black
-Moonlight) for Awakening; Ninja Step is 1684 for both.
+only numbers, never both. A version whose base is an Awakening skill
+(Warrior's Prime: Solar Flare) is listed for Succession, and its base for
+Awakening. Worked example, Ninja, from `skill-classes.json` read on
+2026-12-20: Black Moonlight is 4704 (Prime: Black Moonlight III) for
+Succession and 3121 (Absolute: Black Moonlight) for Awakening; Ninja Step is
+1684 for both.
 
 ### Loops and buffs
 

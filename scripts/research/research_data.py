@@ -267,6 +267,8 @@ def skill_problems(cls):
                 out.append(f'{w}: {k} must be a number')
         for x in s.get('after', []):
             entry(x, f'{code} after')
+        if 'after_wait' in s and (s['after_wait'] is not True or 'after' not in s):
+            out.append(f'{w}: after_wait must be true, and only with after')
     for t in f.get('times', []):
         for k in ('skill', 'next'):
             entry(t.get(k), 'times')

@@ -20,6 +20,8 @@ export type SkillEntry = {
   end?: number
   /** The skills it may directly follow; left out when any. */
   after?: readonly string[]
+  /** `true`: it may start after a wait though it has `after` (Fox Claw). */
+  after_wait?: true
 }
 
 /** Best frames of `skill` before the named follower `next`. */

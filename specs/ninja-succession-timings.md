@@ -1,7 +1,7 @@
 # Succession Ninja: skill times and link rules
 
 Status: accepted
-Last updated: 2026-12-18
+Last updated: 2026-12-21
 
 The skill times and the rules for linking skills that strings and combos
 are built from. Region NA/EU, PvE, footage published 2025-12-28 to
@@ -206,7 +206,10 @@ link rule: they are left out of the times and the DPS
 point 7; `dps-method.md`, "What is shown when data is missing"). The rules
 below are not applied until then. The research combo builder
 (`scripts/research/`) still uses the placeholder times of 2026-12-15: Ghost
-Step 10 frames, the others 0.
+Step 10 frames, the others 0. Their codes in `combos.json`: `GS` Ghost Step,
+`AS` Alert Stance, `NS`, `BJ`, `CC`, `GG`, `BO`. Whether Ghost Step and Alert
+Stance can go in a quickslot is `unverified`; `combos.json` says no, so the
+app does not offer them for one.
 
 Inputs: Ninja Step is W + RMB; Alert Stance is LMB or RMB after
 Smokescreen, Evasive Malice, Cut Throat, Black Moonlight, Beheading or Boss Slaughter, and

@@ -90,6 +90,14 @@ and its total damage. Some combos also show the `%/s` of their first 10 s.
   "Already up at the start" is not used for a loop. A loop that breaks at
   its restart has the figures of one pass, as a combo that does not loop,
   and is shown as a problem.
+
+  Worked example, `computed` 2026-12-21, the same figures from the app and
+  from `python scripts/research/ninja_loop_search.py --check "<seq>"`:
+  `~M FB SS HA EM BS FC BM GC SF M ST CT DC MD SM FB RR M EM`, a wait back
+  to the start of 5.648 s,
+  15.129 s, 955630.90 with the bonus, 63164 `%/s`. In its steady state
+  attack speed goes 12.55 s without being renewed, the DP debuff 13.03 s.
+  With a second wait, before Decapitation: 15.077 s, 63382 `%/s`.
 - A combo that does not loop: one pass from the first skill to the end of
   the last. A combo continues past its first pass only if it loops
   ([decision 0003](decisions/0003-combo-build-rules.md)).
@@ -168,7 +176,7 @@ step, in this order; steps with no time are skipped, as above.
 | Check | Fails when | Words |
 |---|---|---|
 | First skill | a skill with `after: []` is not the first | "Only works as the first skill" |
-| Entry | the skill has `after` and the skill before is not in it. A part counts as its skill (`BH1` as `BH`) where the list names the skill | "Fox Claw cannot follow Shuriken Malice" |
+| Entry | the skill has `after` and the skill before is not in it, or a wait comes before it. A part counts as its skill (`BH1` as `BH`) where the list names the skill | "Fox Claw cannot follow Shuriken Malice"; after a wait, "Black Moonlight cannot start after a wait" |
 | Exit | the skill before has no time before this one: no `times` entry for the pair and no `frames` | "Red Rain cannot follow Decapitation" |
 | After a wait | the skill before has neither `whole` nor `frames`, so it cannot play in full | "Cannot wait after Heart Aiming" |
 | Last skill | the last skill has no time when nothing follows it: no `whole`, `end` or `frames` | "Heart Aiming cannot be the last skill" |
@@ -180,7 +188,10 @@ step, in this order; steps with no time are skipped, as above.
   ends there: the last counted skill plays in full.
 - A wait fixes a cooldown, and the exit check when the skill before has a
   `whole` time (a full cast, then a wait of 0 s). It never fixes an entry
-  rule (decision 0003, point 6).
+  rule: a skill with `after` does not start after a wait (decision 0003,
+  point 6), unless it has `after_wait` (Fox Claw, whose `after` lists the
+  skills it may follow, not one it needs). The first skill of a combo has no
+  skill before it, so its `after` is not checked.
 - A wait lasts from the end of the skill before, played in full, until the
   next skill is ready.
 - A pair that is not in `pairs.strong`, and whose first skill is not in

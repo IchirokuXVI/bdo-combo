@@ -34,14 +34,14 @@ describe('the DPS method', () => {
     expect(Math.round(result.dps!)).toBe(105885)
   })
 
-  test('a step with no time leaves damage, and no duration or DPS', () => {
-    // Heart Aiming has a time only before Malice or Evasive Malice.
-    // Damage by hand, skills.md Table 2: 43803.24 + 20481.76.
-    const result = scoreCombo(own('HA FB'), data)
-    expect(result.damage).toBeCloseTo(64285.0, 2)
-    expect(result.duration).toBeUndefined()
-    expect(result.dps).toBeUndefined()
-    expect(result.gaps).toContainEqual({ kind: 'no-time', step: 1 })
+  test('a combo that ends in Heart Aiming counts the skills before it', () => {
+    // Heart Aiming has a time only before Malice or Evasive Malice, so it
+    // cannot play in full: it is not counted, and Shadow Slash ends the
+    // combo in full, 11 frames.
+    const result = scoreCombo(own('SS HA'), data)
+    expect(result.counted).toBe(1)
+    expect(result.break).toEqual({ step: 2, kind: 'last', skill: 'HA' })
+    expect(result.duration).toBeCloseTo((11 * 1.04) / 60, 9)
   })
 
   test('a community combo has its timings off: plain damage, no duration or DPS', () => {
@@ -62,5 +62,89 @@ describe('the DPS method', () => {
     const steps = scoreCombo(own('RR FC'), data, { effectsUp: { AS: 1.2 } }).steps
     expect(steps[0].bonus).toBeCloseTo(0.07, 9)
     expect(steps[1].bonus).toBeCloseTo(0.05, 9)
+  })
+
+  // dps-method.md, "Where a combo breaks": the worked examples. Melee AP +20
+  // is up at the start with 6 s left.
+  const apUp = { effectsUp: { AP: 6 } }
+
+  test('a combo with every skill counted', () => {
+    const result = scoreCombo(own('SS FB RR SF FC BH BM GC SS M'), data, apUp)
+    expect(result.counted).toBe(10)
+    expect(Math.round(result.damage!)).toBe(560513)
+    expect(result.duration).toBeCloseTo((331 * 1.04) / 60, 9)
+    expect(Math.round(result.dps!)).toBe(97696)
+  })
+
+  test('a combo broken at step 4 counts 3 skills, the last in full', () => {
+    const result = scoreCombo(own('SS FB RR SS SF FC BH BM GC M'), data, apUp)
+    expect(result.counted).toBe(3)
+    expect(result.break).toMatchObject({ step: 4, kind: 'cooldown', skill: 'SS' })
+    expect(result.break!.ready).toBeCloseTo(3 - (93 * 1.04) / 60, 9)
+    expect(result.duration).toBeCloseTo(1.761, 3)
+    expect(Math.round(result.damage!)).toBe(123061)
+    expect(Math.round(result.dps!)).toBe(69879)
+    expect(result.steps.map((step) => step.state)).toEqual([
+      ...Array(3).fill('counted'),
+      ...Array(7).fill('not-counted'),
+    ])
+  })
+
+  test('a wait lasts from the end of the skill before, played in full', () => {
+    const result = scoreCombo(own('SS FB RR ~SS SF FC BH BM GC M'), data, apUp)
+    expect(result.break).toBeUndefined()
+    expect(result.steps[3].wait).toBeCloseTo(1.239, 3)
+    expect(Math.round(result.damage!)).toBe(560513)
+    expect(result.duration).toBeCloseTo(7.125, 3)
+    expect(Math.round(result.dps!)).toBe(78665)
+  })
+
+  test('Black Moonlight does not start after a wait', () => {
+    // Fox Claw may come before it, but not with a wait between them.
+    const result = scoreCombo(own('FC ~BM'), data)
+    expect(result.break).toEqual({ step: 2, kind: 'entry-wait', skill: 'BM' })
+  })
+
+  test('a skill with no time is left out of every check and every time', () => {
+    // Ninja Step has no data: Malice is cut short by Evasive Malice (3
+    // frames), and Fox Claw still cannot follow Malice.
+    const withStep = scoreCombo(own('M NS EM'), data)
+    expect(withStep.duration).toBeCloseTo(scoreCombo(own('M EM'), data).duration!, 9)
+    expect(withStep.untimed).toBe(1)
+    expect(withStep.steps[1].state).toBe('no-timings')
+    expect(scoreCombo(own('M NS FC'), data).break).toEqual({
+      step: 3,
+      kind: 'entry',
+      skill: 'FC',
+      before: 'M',
+    })
+  })
+
+  test('a skill with damage and no time adds no damage', () => {
+    // Ankle Cutter has hits and no time.
+    const withIt = scoreCombo(own('SS FB AC RR'), data)
+    const without = scoreCombo(own('SS FB RR'), data)
+    expect(withIt.damage).toBeCloseTo(without.damage!, 6)
+    expect(withIt.dps).toBeCloseTo(without.dps!, 6)
+  })
+
+  test('a loop whose first skill is on cooldown at the restart is a problem', () => {
+    // One pass of Shadow Slash then Fatal Blow works; it restarts after
+    // 22 frames, inside Fatal Blow's 6 s cooldown.
+    const result = scoreCombo({ seq: 'SS FB', kind: 'loop', source: 'user, 2026-12-21' }, data)
+    expect(result.break).toBeUndefined()
+    expect(result.loopProblem).toMatchObject({ step: 1, kind: 'cooldown' })
+  })
+
+  test('a loop is scored in its steady state, with the wait back to the start', () => {
+    // dps-method.md, Window: the same figures as
+    // `python scripts/research/ninja_loop_search.py --check "<seq>"`.
+    const seq = '~M FB SS HA EM BS FC BM GC SF M ST CT DC MD SM FB RR M EM'
+    const result = scoreCombo({ seq, kind: 'loop', source: 'user, 2026-12-21' }, data)
+    expect(result.loopProblem).toBeUndefined()
+    expect(result.steps[0].wait).toBeCloseTo(5.648, 3)
+    expect(result.duration).toBeCloseTo(15.129, 3)
+    expect(result.damage).toBeCloseTo(955630.9, 1)
+    expect(Math.round(result.dps!)).toBe(63164)
   })
 })
