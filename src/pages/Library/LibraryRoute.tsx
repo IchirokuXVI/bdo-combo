@@ -34,7 +34,13 @@ import {
   removeSaved,
   removeSavedCharacter,
 } from '../../data/savedActions.ts'
-import { cardsNameSkillNumbers, layoutToApply, libraryItems } from '../../data/savedItems.ts'
+import {
+  cardsNameSkillNumbers,
+  layoutToApply,
+  libraryItems,
+  numberClasses,
+} from '../../data/savedItems.ts'
+import { useSkillInfo } from '../../data/skillInfo.ts'
 import { useSkillTable } from '../../data/skillVersions.ts'
 import { useSaved } from '../../data/savedStore.ts'
 import { useOpenBuilder } from '../Builder/useOpenBuilder.ts'
@@ -85,9 +91,12 @@ export function LibraryRoute() {
   const characters = useCharacters(records)
   // The table of every skill is large: only a card that names a skill number needs it.
   const { table } = useSkillTable(cardsNameSkillNumbers(records))
+  // The icons of a card of such a class are in its tooltip data.
+  const info = useSkillInfo(numberClasses(records))
   const items = useMemo(
-    () => libraryItems(records, characters, table),
-    [records, characters, table],
+    // `info` changes when tooltip data arrives: the items are worked out again with it.
+    () => (info >= 0 ? libraryItems(records, characters, table) : []),
+    [records, characters, table, info],
   )
   const filters = readFilters(params, characters)
   const builder = useOpenBuilder(records)

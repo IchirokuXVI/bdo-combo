@@ -258,6 +258,30 @@ export const AClassWithNoData = meta.story({
   },
 })
 
+/**
+ * Ninja Awakening has no timings, and its tooltips are read: each skill has
+ * its icon and its input, and the selected one says what its tooltip says.
+ */
+export const AClassWithTooltipData = meta.story({
+  name: 'A class with tooltip data',
+  args: {
+    initial: {
+      ...emptyBuilder({ class: 'Ninja', spec: 'Awakening' }),
+      steps: fromSeq('2095 2094 2100'),
+    },
+  },
+  play: async ({ canvas, userEvent }) => {
+    const list = await canvas.findByRole('list', { name: 'Skills' })
+    // The input of the tooltip, where a skill with timings has its own.
+    await expect((await within(list).findAllByText('Shift + RMB'))[0]).toBeVisible()
+    await userEvent.click(await canvas.findByRole('button', { name: /^1\. Flash Bondage/ }))
+    const bar = canvas.getByRole('toolbar', { name: 'Selected skill' })
+    await expect(bar).toHaveTextContent('Cooldown 20 s. Attack damage 1794% x2.')
+    await expect(bar).toHaveTextContent('Invincible while concealed after Grapple')
+    await expect(canvas.queryByRole('heading', { name: 'Checks' })).toBeNull()
+  },
+})
+
 /** Mock 67: the longest skill name of the table, Wizard. */
 export const LongestName = meta.story({
   name: 'Longest skill name',

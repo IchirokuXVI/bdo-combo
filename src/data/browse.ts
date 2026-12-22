@@ -9,6 +9,7 @@ import type { CardNumber } from '../components/Card/Card.tsx'
 import type { BrowseItem } from '../pages/Browse/BrowsePage.tsx'
 import { methodData, scoreCombo } from './dpsMethod.ts'
 import { skillIcon } from './icons.ts'
+import { loadedSkillInfo } from './skillInfo.ts'
 import { slotName } from './layoutEditing.ts'
 import { cardLink, isSavedId, ownLinks } from './links.ts'
 import { isInView, miniatureView } from './miniatureView.ts'
@@ -27,11 +28,13 @@ import {
  * with no skill is hidden in game, so a card leaves it out.
  */
 function usedSlots(layout: Layout): MiniatureSlot[] {
+  // A skill number has its icon in its class's tooltip data, once fetched.
+  const known = loadedSkillInfo(layout.class)
   return (['cd', 'qs'] as const).flatMap((kind) =>
     layout[kind].flatMap(({ slot, skill, dx, dy }) =>
       skill === null
         ? []
-        : [{ name: slotName(kind, slot), skill, icon: skillIcon(skill), dx, dy }],
+        : [{ name: slotName(kind, slot), skill, icon: skillIcon(skill) ?? known?.[skill]?.iconUrl, dx, dy }],
     ),
   )
 }

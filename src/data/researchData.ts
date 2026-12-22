@@ -6,6 +6,7 @@ import ninjaSuccessionFile from '../../docs/research/ninja-succession/combos.jso
 import layoutsFile from '../../docs/research/ui-layout/layouts.json'
 import type { SlotKeys } from './quickSlotKeys.ts'
 import { NINJA_SUCCESSION_SKILLS, type SkillDataFile } from './skillData.ts'
+import { loadedSkillInfo, type ClassInfo } from './skillInfo.ts'
 
 export type ComboKind = 'string' | 'combo' | 'loop'
 
@@ -107,6 +108,12 @@ export type ComboSource = {
    * a layout can be given. From skill-classes.json, once it is loaded.
    */
   listed?: readonly { no: number; name: string }[]
+  /**
+   * Skill number → what its tooltip says, for a class with no combos.json:
+   * icon, cooldown, input, damage lines, effects and protections. From the
+   * class's skill-tooltips.json files, once they are fetched.
+   */
+  info?: ClassInfo
 }
 
 /**
@@ -138,7 +145,8 @@ export const SAVED_FOLDER = 'saved'
 
 /**
  * The skills of a class and spec. A class the app has no data for gets a
- * source with none: its skills are shown by their ID (decision 0027).
+ * source with none: its skills are shown by their ID (decision 0027), and
+ * with what their tooltips say once that is fetched (`useSkillInfo`).
  */
 export function sourceFor(
   className: string,
@@ -151,6 +159,7 @@ export function sourceFor(
       class: className,
       spec,
       file: { skills: {}, combos: [] },
+      info: loadedSkillInfo(className),
     }
   )
 }

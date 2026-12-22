@@ -55,6 +55,7 @@ import {
 } from '../../data/comboBuilder.ts'
 import { methodData, type MethodOptions } from '../../data/dpsMethod.ts'
 import { sourceFor, type ComboSource } from '../../data/researchData.ts'
+import { useSkillInfo } from '../../data/skillInfo.ts'
 import { classSkills, loadSkillTable, type SkillTable } from '../../data/skillVersions.ts'
 import styles from './BuilderPage.module.scss'
 
@@ -102,6 +103,7 @@ export type BuilderPageProps = {
 const classValue = (of: ClassSpec) => `${of.class}|${of.spec}`
 const className = (of: ClassSpec) => `${of.class}, ${of.spec}`
 const NO_STEPS: readonly BuildStep[] = []
+const NO_CLASSES: readonly string[] = []
 const CLASS_OPTIONS = CLASS_SPECS.map((of) => ({ value: classValue(of), label: className(of) }))
 
 /** What screen readers hear of a Save that is not available (decision 0040, point 6). */
@@ -145,6 +147,8 @@ export function BuilderPage({
 
   const source = sourceFor(kept.class, kept.spec, sources)
   const researched = source.folder !== ''
+  // A class without research: what its tooltips say, once it is fetched.
+  useSkillInfo(researched ? NO_CLASSES : [kept.class])
   const data = useMemo(
     () => (source.skillData ? methodData(source.skillData, source.file.skills) : undefined),
     [source.skillData, source.file.skills],
@@ -172,7 +176,13 @@ export function BuilderPage({
     if (!tableSkills) return undefined
     // Every skill of the table: an opened combo may hold one the lists leave out.
     const names = new Map(table?.skills.map((entry) => [String(entry.no), entry.name]))
-    return { source, nameOf: (code) => names.get(code) ?? code, iconOf: () => undefined }
+    const info = source.info
+    return {
+      source,
+      nameOf: (code) => names.get(code) ?? code,
+      iconOf: (code) => info?.[code]?.iconUrl,
+      infoOf: (code) => info?.[code],
+    }
   }, [researched, source, data, table, tableSkills])
 
   const strings: readonly Entry[] = useMemo(

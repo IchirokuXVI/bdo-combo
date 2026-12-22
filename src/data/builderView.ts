@@ -15,6 +15,7 @@ import type { ComboResult, MethodData, MethodOptions } from './dpsMethod.ts'
 import { noTimings } from './format.ts'
 import { skillIcon } from './icons.ts'
 import type { ComboSource } from './researchData.ts'
+import type { SkillInfo } from './skillInfo.ts'
 
 /** How the builder names and draws the skills of one class and spec. */
 export type BuilderSkills = {
@@ -23,6 +24,8 @@ export type BuilderSkills = {
   data?: MethodData
   nameOf: (code: string) => string
   iconOf: (code: string) => string | undefined
+  /** What the tooltip says of a skill, for a class with no skills.json. */
+  infoOf?: (code: string) => SkillInfo | undefined
 }
 
 /** `"7.1"`, the one-decimal seconds of the builder's texts. */
@@ -50,6 +53,29 @@ export function stripSteps(
   })
 }
 
+/** "30 s" and "1.5 s": a tooltip's cooldown. */
+const cooldownText = (seconds: number) => `${seconds} s`
+
+/**
+ * What the tooltip says of a skill, in one line, each part as the tooltip
+ * prints it and ended with a full stop when it has no end of its own: its cooldown, its damage lines, its protections, its effects
+ * and its PvP lines (research-data-files.md, "skill-tooltips.json"). None
+ * for a skill with no tooltip data.
+ */
+export function tooltipFacts(info: SkillInfo | undefined): string | undefined {
+  if (!info) return undefined
+  const parts = [
+    info.cooldown !== undefined ? `Cooldown ${cooldownText(info.cooldown)}` : undefined,
+    ...(info.damage ?? []).map(({ text }) => text),
+    ...(info.protections ?? []).map(({ text }) => text),
+    ...(info.effects ?? []),
+    ...(info.pvp ?? []),
+  ].filter((part) => part !== undefined)
+  // A line that ends a sentence itself, or opens a list, keeps its own end.
+  const ended = parts.map((part) => (/[.:!?]$/.test(part) ? part : `${part}.`))
+  return ended.length > 0 ? ended.join(' ') : undefined
+}
+
 /**
  * The text of the selected step in `SelectedSkillBar`: "Takes 0.64 s, cut
  * short by Ghost Claw (0.99 s in full)", or why it has no time. A grey step
@@ -65,7 +91,11 @@ export function stepText(
   building?: { steps: readonly BuildStep[]; loop: boolean },
 ): string {
   const scored = result?.steps[index]
-  if (!result || !skills.data) return 'No timings for this class yet. It adds no time and no damage.'
+  if (!result || !skills.data) {
+    const facts = building && tooltipFacts(skills.infoOf?.(building.steps[index]?.skill))
+    const none = 'No timings for this class yet. It adds no time and no damage.'
+    return facts ? `${none} ${facts}` : none
+  }
   if (scored?.state === 'no-timings') return 'No timings. It adds no time and no damage.'
   const seconds = scored?.state === 'not-counted' ? scored.wouldTake : scored?.seconds
   if (scored === undefined || seconds === undefined) return 'Not counted.'
@@ -103,7 +133,9 @@ export function pickListRows(
   return picks.map((pick) => {
     const icons = pick.skills.map((code) => ({ code, src: skills.iconOf(code) }))
     if (!skills.data) {
-      return { id: pick.id, name: pick.name, icons, available: true }
+      // No time to show: the tooltip's input, as for a skill with timings.
+      const input = pick.kind === 'skill' ? skills.infoOf?.(pick.id)?.input : undefined
+      return { id: pick.id, name: pick.name, icons, line: input && written(input), available: true }
     }
     const row = pickRow(building, pick, skills.data, options)
     let line: string | undefined
