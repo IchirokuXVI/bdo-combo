@@ -347,7 +347,7 @@ skill with no time is not one of them.
 | Search | "Search strings and skills"; "Search skills" for a class with no strings. A list with no match says "None has that name." |
 | Changing the class | "Replace the combo you are building?", "Changing the class to Kunoichi, Awakening empties it. Undo cannot bring it back.", Cancel and Change class |
 | The combo's icons | in columns of one icon's width, spread with the space between them; a short last row lines up with the rows above; a wait is an item of its own |
-| A loop's wait back to the start | drawn after the last skill, before "Back to 1"; saved as `~` on the first skill, or on the first skill with a time when the combo starts with skills that have none |
+| A loop's wait back to the start | drawn after the last skill, before "Back to 1": in the interface it goes at the end (owner, 2026-12-22). Where the code and the saved `seq` keep it is free, the owner said the same day; they keep it as `~` on the first skill, as `combos.json` does, or on the first skill with a time when the combo starts with skills that have none. Decision 0040, point 8, says "on the first skill"; the two differ only for such a combo |
 | Side column | Buffs, then Checks under it |
 
 ### The lists
@@ -712,6 +712,9 @@ or spec the user picks is saved also when it is the one found.
 - The combo builder says which combo it holds in a line under the title
   ("Changing "Test combo"."). No mock draws a combo opened in the builder.
   The other option: no line.
+- The first skill of a loop, selected, says "Waits 6.3 s for the restart"
+  (mock 61), though the wait is drawn at the end of the combo. For now left
+  as drawn. The other option: the last skill says it.
 - Turning Loop on or off counts as a change that is not saved, for a combo
   opened from another. The other option: only the steps and their waits
   count.
@@ -743,8 +746,9 @@ or spec the user picks is saved also when it is the one found.
     for the Library when a card names such a skill (row 8). The other
     option reads it with every page.
   - A class that later gets its `combos.json`: its saved layouts and combos
-    hold numbers, and the class then has codes. Default: nothing is
-    converted yet ([saved-data.md](saved-data.md), "Open questions").
+    hold numbers, and the class then has codes. They must be converted, or
+    still open, before that research ships (owner, 2026-12-22;
+    [saved-data.md](saved-data.md), "Old formats"). Not built yet.
   - No mock draws the window for such a class. Default: mocks 30 and 33,
     with the number in place of the icon. The other option: a drawing first.
 

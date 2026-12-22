@@ -91,7 +91,10 @@ still has it (`front` of `scripts/research/ninja_loop_search.py`).
   combo breaks", and every cooldown must be met on every pass. A wait back
   to the start stands on the first skill (`~`), as in `combos.json`. When
   the first skill has no time, it stands on the first skill that has one:
-  a step with no time counts as not in the combo.
+  a step with no time counts as not in the combo. That is where the data
+  and the code keep it, which the owner left free on 2026-12-22; the
+  interface draws the wait at the end of the combo
+  ([app-screens.md](app-screens.md), "Changing a combo").
   "Already up at the start" is not used for a loop. A loop that breaks at
   its restart has the figures of one pass, as a combo that does not loop,
   and is shown as a problem.

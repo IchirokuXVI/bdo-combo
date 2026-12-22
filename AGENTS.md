@@ -136,6 +136,9 @@ and not a to-do list.
 - Skill codes and the ids of ready-made combos and layouts are in users'
   saved files. Before renaming or removing one, read
   [`specs/saved-data.md`](specs/saved-data.md), "Old formats".
+- Before a class gets its first `combos.json`, read the same section,
+  "Skill numbers in place of codes": saved layouts and combos of that class
+  hold skill numbers, and must be converted or still open.
 - Do not state game numbers from model memory. BDO is patched often and
   memory is out of date. Fetch the source, or mark the value `unverified`.
 - Record the region and patch date a value applies to.

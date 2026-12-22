@@ -149,6 +149,11 @@ with none, and the `skill` of its slots may be a skill number of
 ([saved-data.md](saved-data.md)); codes and numbers are not mixed in one
 layout.
 
+A new `combos.json` for a class that had none must not break the combos and
+layouts users saved with skill numbers. Before it ships, such items are
+converted to its codes or still open as they are (owner, 2026-12-22;
+[saved-data.md](saved-data.md), "Old formats"). Not built yet.
+
 `dx`, `dy`: the slot icon's top-left corner from the screen centre, px at
 UI scale 1.00 and touching spacing (`docs/research/ui-file/format.md`).
 A quickslot's box sits 15 px higher than its icon. Slots not listed are

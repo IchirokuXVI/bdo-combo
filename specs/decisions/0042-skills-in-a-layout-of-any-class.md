@@ -51,11 +51,10 @@ Each row is one default. None is binding until the owner accepts this record.
 - A quick slot of such a layout can hold a skill the game does not allow
   there. What the game does with such a line is not known
   ([applying-a-layout.md](../applying-a-layout.md), "Unverified").
-- Open question: when a class gets its `combos.json`, its saved layouts and
-  combos hold numbers while the class then has codes. No spec says what
-  happens to them. Default taken: nothing is converted yet. The other option:
-  a converter from numbers to codes, under the rules of
-  [saved-data.md](../saved-data.md), "Old formats", once those start.
+- When a class gets its `combos.json`, its saved layouts and combos hold
+  numbers while the class then has codes. The owner said on 2026-12-22 that
+  this must be addressed when a class is researched, so layouts do not
+  break: [saved-data.md](../saved-data.md), "Old formats". Not built yet.
 - [app-screens.md](../app-screens.md),
   [saved-data.md](../saved-data.md) and
   [research-data-files.md](../research-data-files.md) carry the rules.

@@ -328,13 +328,25 @@ Skill codes and the ids of ready-made combos and layouts are in users' files.
 Renaming or removing one counts as a change of shape, and a code is never used
 again for another skill.
 
+Skill numbers in place of codes (owner, 2026-12-22: "We will need to address
+the skill number to code when researching classes, so layouts don't break").
+A class with no `combos.json` saves skill numbers in its combos and layouts
+(`proposed`
+[decision 0042](decisions/0042-skills-in-a-layout-of-any-class.md)). Before
+the research of such a class ships, that is before its `combos.json` is on
+`main`, one of these must be true for every saved combo and layout of the
+class that holds numbers:
+
+| Way | Needs |
+|---|---|
+| converted | each number becomes the code of its skill, by the `no` and `quick_no` of the new `combos.json`. A number with no code stays a number |
+| still opens | the app shows, edits and applies an item that holds numbers in a class that has codes, also one that mixes both |
+
+This holds also while the rules above have not started. Not built yet: no
+class with saved numbers has got its `combos.json`.
+
 ## Open questions
 
-- A class with no `combos.json` saves skill numbers in its combos and
-  layouts (`proposed`
-  [decision 0042](decisions/0042-skills-in-a-layout-of-any-class.md)). When
-  such a class later gets its `combos.json`, the class has codes and the
-  saved items still hold numbers. Default taken: nothing is converted yet,
-  and no rule says how such an item is then shown or edited. The other
-  option: a converter from numbers to codes, as "Old formats" describes,
-  once those rules start.
+- Which of the two ways of "Old formats", "Skill numbers in place of
+  codes", is built: the converter, or items with numbers that still open.
+  To decide when the first class with saved numbers is researched.
