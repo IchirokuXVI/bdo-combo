@@ -1,7 +1,7 @@
 # Glossary
 
 Status: draft
-Last updated: 2026-12-18
+Last updated: 2026-12-22
 
 Terms as this project uses them. Game terms follow in-game tooltips; where a
 community term differs, both are given.
@@ -27,7 +27,7 @@ community term differs, both are given.
 | `%/s` | Skill damage percent per second. See [`dps-method.md`](dps-method.md) |
 | Variant | One specific way of using a skill: normal, cancelled by a named skill, or entered through a flow. Each variant has its own time |
 | Combo | An ordered list of skill uses. Its DPS is total damage over total time |
-| String | A short fixed sequence of skills that recurs across combos or that a guide treats as a unit |
+| String | A short fixed sequence of at least two skills that recurs across combos or that a guide treats as a unit |
 | Compatible | String B is compatible after string A when every skill B needs is usable when A ends |
 | Freestyle | A long combo built by chaining strings by priority instead of following a fixed list |
 | UI layout | A saved arrangement of the game interface; specs also call it a UI design. Independent of combos; a combo can have several layouts and a layout can serve several combos. See [decision 0009](decisions/0009-combos-and-layouts-many-to-many.md) |
