@@ -58,6 +58,7 @@ import { characterLine, classLine } from '../../data/classLine.ts'
 import { useFromFolder } from '../../data/fromFolder.ts'
 import type { Applied, ChooseResult, GameRead } from '../../data/gameFolder.ts'
 import type { Spacing } from '../../data/layoutEditing.ts'
+import { characterGroups, characterLabel, classText } from '../../data/characterGroups.ts'
 import { nameOrClass, pickable, type Character } from '../../data/knownCharacters.ts'
 import type { Snapshot } from '../../data/snapshots.ts'
 import type { BrowseItem } from '../Browse/BrowsePage.tsx'
@@ -263,8 +264,8 @@ function ConnectedApply({
   item: LibraryItem
   folder: LibraryFolder
   applying: LibraryApplying
-  /** Every character that can be picked, with the number of its account. */
-  characters: readonly { id: string; name: string; class: string; account: string }[]
+  /** Every character the app knows. */
+  characters: readonly Character[]
   onApplied: (message: AppliedMessage) => void
   onClose: () => void
 }) {
@@ -275,12 +276,27 @@ function ConnectedApply({
     screen: applying.startScreen(),
   }))
   if (!item.apply) return null
-  // The item's own characters first, then the others of its class (decision 0034).
-  const ofClass = characters.filter((one) => one.class === item.class)
-  const own = (one: { id: string }) => item.characterIds.includes(one.id)
-  const listed = [...ofClass.filter(own), ...ofClass.filter((one) => !own(one))]
+  // Every character, grouped as in the key picker, whoever the item is for
+  // (owner, 2026-12-22). One is chosen for the user only when it alone has,
+  // for sure, the class and spec of the layout.
+  const groups = characterGroups(characters, item).map(({ label, characters: inGroup }) => ({
+    label,
+    characters: inGroup.map((one) => {
+      const { id, account } = characters.find(({ number }) => number === one.number)!
+      return {
+        id,
+        account,
+        name: characterLabel(one),
+        detail: classText(one) || undefined,
+        exact:
+          one.classes.length === 1 && one.classes[0] === item.class && one.spec === item.spec,
+      }
+    }),
+  }))
   // The accounts of the item's own characters first; none is chosen for the user.
-  const first = listed.filter(own).map((one) => one.account)
+  const first = characters
+    .filter(({ id }) => item.characterIds.includes(id))
+    .map((one) => one.account)
   const ordered = (accounts: readonly string[]) => [
     ...accounts.filter((number) => first.includes(number)),
     ...accounts.filter((number) => !first.includes(number)),
@@ -305,7 +321,7 @@ function ConnectedApply({
                 typeof game === 'string'
                   ? game
                   : { screen: game.screen, accounts: ordered(game.accounts) },
-              characters: listed,
+              groups,
               onApply: (values) => applying.onApply(item, values),
             }
       }
@@ -653,10 +669,7 @@ export function LibraryPage({
           item={open.item}
           folder={folder}
           applying={applying}
-          characters={pickable(characters).map((one) => ({
-            ...one,
-            account: characters.find(({ id }) => id === one.id)!.account,
-          }))}
+          characters={characters}
           onApplied={(message) => {
             setApplied(message)
             close()
