@@ -67,6 +67,8 @@ export type PageCombo = {
   about?: string
   steps: readonly ComboStep[]
   figures: Figures
+  /** "2 skills have no timings. They add no time and no damage.", when some steps have none. */
+  untimed?: string
 }
 
 /** The layout shown on the page. */
@@ -150,6 +152,14 @@ export type PageChangeList = {
   onUnassign?: (item: ChangeItem) => NotSavedReason | undefined
 }
 
+/** "Open in combo builder", for the combo on the page. */
+export type PageBuilder = {
+  /** Whether the builder holds a combo with changes that are not saved: the page asks first. */
+  unsaved: () => boolean
+  /** Opens the builder with the combo on the page. */
+  onOpen: () => void
+}
+
 /** Change combo, Change layout and New layout. */
 export type PageChange = {
   combo: PageChangeList
@@ -166,6 +176,7 @@ export type ComboPageProps = ComboPageData & {
   /** None with no layout: there is nothing to unlock. */
   editing?: PageEditing
   change: PageChange
+  builder: PageBuilder
   /** The picture behind every layout: one choice for the whole app. */
   screenshot: Pick<ScreenshotDialogProps, 'current' | 'onUse'> & {
     /** None when there is no picture to remove. */
@@ -220,6 +231,7 @@ export function ComboPage({
   saving,
   editing,
   change: pageChange,
+  builder,
   screenshot,
   keyboard,
   keyCharacters,
@@ -239,7 +251,9 @@ export function ComboPage({
     layout && own?.startUnlocked ? everySlotView(layout.slots, spacing) : null,
   )
   const [fullScreen, setFullScreen] = useState(false)
-  const [asking, setAsking] = useState<'save' | 'unlock' | 'combo' | 'layout' | 'new layout' | 'screenshot'>()
+  const [asking, setAsking] = useState<
+    'save' | 'unlock' | 'combo' | 'layout' | 'new layout' | 'screenshot' | 'builder'
+  >()
   // New layout was opened from Change layout: Cancel goes back there.
   const fromList = useRef(false)
   const [wantsUnlocked, setWantsUnlocked] = useState(own?.startUnlocked ?? false)
@@ -427,6 +441,7 @@ export function ComboPage({
           Change combo
         </Button>
       </div>
+      {combo.untimed && <p className={styles.about}>{combo.untimed}</p>}
       {combo.about && <p className={styles.about}>{combo.about}</p>}
       {chartSteps(combo.steps) && combo.figures.duration !== undefined && (
         <section aria-labelledby="damage-chart">
@@ -520,7 +535,14 @@ export function ComboPage({
         actions={
           <>
             <Button kind="unavailable">Share (later)</Button>
-            <Button kind="unavailable">Open in combo builder</Button>
+            {combo && (
+              <Button
+                kind="other"
+                onClick={() => (builder.unsaved() ? setAsking('builder') : builder.onOpen())}
+              >
+                Open in combo builder
+              </Button>
+            )}
             <Button
               kind="main"
               onClick={
@@ -707,6 +729,18 @@ export function ComboPage({
         >
           {leaving.refused && <NotSavedMessage reason={leaving.refused} />}
         </Dialog>
+      )}
+      {asking === 'builder' && combo && (
+        <Dialog
+          title="Replace the combo you are building?"
+          details={`The combo in the combo builder has changes that are not saved. Opening "${combo.name}" replaces it.`}
+          action="Replace"
+          onAction={() => {
+            setAsking(undefined)
+            builder.onOpen()
+          }}
+          onClose={() => setAsking(undefined)}
+        />
       )}
       {asking === 'save' && saving.task && (
         <SaveDialog

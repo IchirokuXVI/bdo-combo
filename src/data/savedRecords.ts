@@ -247,7 +247,12 @@ export function later(record: SavedRecord, now: Date): string {
 /** What the user chooses when saving. */
 export type Choices = { name: string; characters: readonly string[] }
 
-/** The saved copy of a ready-made item, the one changed last when there are several. */
+/**
+ * The saved copy of a ready-made item, the one changed last when there are
+ * several. A combo saved from the combo builder (its `source` starts with
+ * `user,`) is never one, though it keeps `from`: it is the user's own combo,
+ * and the ready-made one can still be saved.
+ */
 export function savedCopy(
   records: readonly SavedRecord[],
   kind: 'combo' | 'layout',
@@ -256,6 +261,7 @@ export function savedCopy(
   return records
     .filter((record) => isLive(record, kind))
     .filter((record) => record.data.from === from)
+    .filter((record) => !(record.kind === 'combo' && record.data.entry.source.startsWith('user,')))
     .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))[0]
 }
 
@@ -347,6 +353,96 @@ export function saveLayout(
     ),
   ]
   return [saved, ...moved, ...(own ?? [])]
+}
+
+/** A combo as the combo builder holds it. */
+export type BuiltCombo = {
+  /** Skill codes or numbers separated by spaces; `~X` is a wait before X. */
+  seq: string
+  loop: boolean
+}
+
+/** The `entry` of a combo saved from the builder: the user's own, so its timings are on. */
+const builtEntry = ({ seq, loop }: BuiltCombo, now: Date): ComboData['entry'] => ({
+  kind: loop ? 'loop' : 'combo',
+  seq,
+  source: `user, ${now.toISOString().slice(0, 10)}`,
+})
+
+/**
+ * A combo built in the combo builder, saved for the first time. `from` is
+ * the ready-made combo it was opened from, if any; its links are not copied.
+ */
+export function saveBuilt(
+  combo: BuiltCombo & { class: string; spec: string; from?: string },
+  { name, characters }: Choices,
+  make: Making,
+): LiveRecord<'combo'> {
+  return create(
+    'combo',
+    {
+      name,
+      class: combo.class,
+      spec: combo.spec,
+      ...(combo.from !== undefined && { from: combo.from }),
+      characters,
+      entry: builtEntry(combo, make.now),
+    },
+    make,
+  )
+}
+
+/**
+ * A saved combo with the steps of the combo builder, written into the record
+ * as it is now, so its name and characters are kept. In its saved links, a
+ * step is dropped from a slot's `steps` when it no longer holds the skill it
+ * held: the slot would light for another skill. Nothing when the combo does
+ * not exist any more.
+ */
+export function changeBuilt(
+  records: readonly SavedRecord[],
+  id: string,
+  combo: BuiltCombo,
+  now: Date,
+): SavedRecord[] {
+  const saved = records.filter((record) => isLive(record, 'combo')).find((one) => one.id === id)
+  if (!saved) return []
+  const changed = {
+    ...saved,
+    updatedAt: later(saved, now),
+    data: { ...saved.data, entry: builtEntry(combo, now) },
+  }
+
+  const skillsOf = (seq: string) =>
+    seq
+      .split(/\s+/)
+      .filter((step) => step !== '' && step !== '~')
+      .map((step) => step.replace(/^~/, ''))
+  const was = skillsOf(saved.data.entry.seq)
+  const is = skillsOf(combo.seq)
+  /** Step numbers count from 1. */
+  const same = (step: number) => is[step - 1] !== undefined && is[step - 1] === was[step - 1]
+  const links = records
+    .filter((record) => isLive(record, 'link'))
+    .flatMap((link) => {
+      const { steps, ...data } = link.data
+      if (!steps || !('saved' in data.combo) || data.combo.saved !== id) return []
+      const all = Object.entries(steps)
+      const kept = all
+        .map(([slot, numbers]) => [slot, numbers.filter(same)] as const)
+        .filter(([, numbers]) => numbers.length > 0)
+      const dropped = all.some(([slot, numbers]) => {
+        const left = kept.find(([name]) => name === slot)?.[1]
+        return left?.length !== numbers.length
+      })
+      if (!dropped) return []
+      return {
+        ...link,
+        updatedAt: later(link, now),
+        data: { ...data, ...(kept.length > 0 && { steps: Object.fromEntries(kept) }) },
+      }
+    })
+  return [changed, ...links]
 }
 
 /** A new layout with no slots and no combo. */

@@ -12,6 +12,7 @@ import {
   type Pick,
 } from './comboBuilder.ts'
 import type { ComboResult, MethodData, MethodOptions } from './dpsMethod.ts'
+import { noTimings } from './format.ts'
 import { skillIcon } from './icons.ts'
 import type { ComboSource } from './researchData.ts'
 
@@ -52,12 +53,16 @@ export function stripSteps(
 /**
  * The text of the selected step in `SelectedSkillBar`: "Takes 0.64 s, cut
  * short by Ghost Claw (0.99 s in full)", or why it has no time. A grey step
- * says the time it would take where it stands (mock 21).
+ * says the time it would take where it stands (mock 21). The last skill of
+ * a loop that starts again is cut short by the loop's first skill. A skill
+ * before a wait plays in full, so nothing cuts it short. Every time is the
+ * scorer's.
  */
 export function stepText(
   index: number,
   result: ComboResult | undefined,
   skills: BuilderSkills,
+  building?: { steps: readonly BuildStep[]; loop: boolean },
 ): string {
   const scored = result?.steps[index]
   if (!result || !skills.data) return 'No timings for this class yet. It adds no time and no damage.'
@@ -65,9 +70,16 @@ export function stepText(
   const seconds = scored?.state === 'not-counted' ? scored.wouldTake : scored?.seconds
   if (scored === undefined || seconds === undefined) return 'Not counted.'
   const text = `Takes ${seconds.toFixed(2)} s`
-  const next = result.steps.slice(index + 1).find((later) => later.state !== 'no-timings')
-  if (scored.full === undefined || !next || seconds >= scored.full - 1e-9) return text
-  return `${text}, cut short by ${skills.nameOf(next.skill)} (${scored.full.toFixed(2)} s in full)`
+  const timed = (at: number) => result.steps[at].state !== 'no-timings'
+  let next = result.steps.findIndex((_, at) => at > index && timed(at))
+  // After the last skill of a working loop comes its first skill again.
+  if (next < 0 && building?.loop && !result.break && !result.loopProblem) {
+    next = result.steps.findIndex((_, at) => timed(at))
+  }
+  const cut = next >= 0 && !building?.steps[next]?.wait
+  if (scored.full === undefined || !cut || seconds >= scored.full - 1e-9) return text
+  const by = skills.nameOf(result.steps[next].skill)
+  return `${text}, cut short by ${by} (${scored.full.toFixed(2)} s in full)`
 }
 
 /**
@@ -189,10 +201,7 @@ export function builderChecks(
   if (result.untimed > 0) {
     checks.push({
       title: 'Skills with no timings',
-      text:
-        result.untimed === 1
-          ? '1 skill has no timings. It adds no time and no damage.'
-          : `${result.untimed} skills have no timings. They add no time and no damage.`,
+      text: noTimings(result.untimed),
     })
   }
   return checks

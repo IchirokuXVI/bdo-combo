@@ -6,7 +6,7 @@ import { fromSeq, placeWaits } from '../../data/comboBuilder.ts'
 import { methodData } from '../../data/dpsMethod.ts'
 import type { CombosFile } from '../../data/researchData.ts'
 import { NINJA_SUCCESSION_SKILLS } from '../../data/skillData.ts'
-import { BuilderPage } from './BuilderPage.tsx'
+import { BuilderPage, type BuilderSaving } from './BuilderPage.tsx'
 
 const data = methodData(NINJA_SUCCESSION_SKILLS, (combosFile as CombosFile).skills)
 
@@ -26,10 +26,31 @@ function row(list: HTMLElement, name: string) {
   return within(list).getByText(name, { exact: true }).closest('button')!
 }
 
+/** The combos a story's builder can be opened from: a saved one and the ready-made C1. */
+const SAVED = 'saved/test-combo'
+const C1 = 'ninja-succession/C1'
+const opened: BuilderSaving['opened'] = (from) =>
+  from === SAVED
+    ? { name: 'Test combo', saved: true }
+    : from === C1
+      ? { name: 'Highest DPS, single pass', saved: false }
+      : undefined
+type Saved = ReturnType<BuilderSaving['onSave']>
+
 const meta = preview.meta({
   component: BuilderPage,
   parameters: { layout: 'fullscreen' },
-  args: { initial: emptyBuilder(), onKeep: fn() },
+  args: {
+    initial: emptyBuilder(),
+    onKeep: fn(),
+    saving: {
+      characters: [],
+      opened,
+      // With nothing saved, any step is a change that is not saved.
+      unsaved: (built) => built.steps.length > 0,
+      onSave: fn((): Saved => ({ from: SAVED })),
+    },
+  },
 })
 
 /** Mock 60: nothing added yet; Undo, Reset combo and Save combo are not available. */
@@ -176,10 +197,15 @@ export const LoopStartingUntimed = meta.story({
   },
 })
 
-/** Mock 62: a loop that cannot start again; no skill turns grey. */
+/** Mock 62: a loop that cannot start again; no skill turns grey, and it cannot be saved. */
 export const LoopThatCannotRestart = meta.story({
   name: 'Loop that cannot restart',
   args: { initial: ninja('BM GC SS FB RR SF FC BH M', { loop: true }) },
+  play: async ({ canvas }) => {
+    const save = canvas.getByRole('button', { name: 'Save combo' })
+    await expect(save).toBeDisabled()
+    await expect(save).toHaveAccessibleDescription('The loop cannot start again.')
+  },
 })
 
 /** Mock 63: waits on, a wait of 1.2 s before step 4. */
@@ -275,5 +301,160 @@ export const DragASkillThatIsNotSelected = meta.story({
     await userEvent.pointer([{ coords: centre(remove) }, { keys: '[/MouseLeft]', coords: centre(remove) }])
     await expect(canvas.getByRole('status')).toHaveTextContent('Shadow Slash removed')
     await expect(canvas.getByRole('button', { name: /^9\. Shuriken Malice/ })).toBeVisible()
+  },
+})
+
+/**
+ * A new combo is saved under a name. The button then says "Saved" and
+ * cannot be pressed, and the builder holds the saved combo.
+ */
+export const SaveANewCombo = meta.story({
+  name: 'Save a new combo',
+  args: { initial: ninja(MOCK_5) },
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Save combo' }))
+    const dialog = within(canvas.getByRole('dialog', { name: 'Save combo' }))
+    await userEvent.click(dialog.getByRole('button', { name: 'Save to Library' }))
+    await expect(args.saving.onSave).toHaveBeenCalledWith(
+      expect.objectContaining({ steps: fromSeq(MOCK_5), loop: false }),
+      { name: 'New combo', characters: [], of: undefined },
+    )
+    await expect(canvas.queryByRole('dialog')).toBeNull()
+    await expect(canvas.getByRole('button', { name: 'Saved' })).toBeDisabled()
+    await expect(canvas.getByRole('status')).toHaveTextContent('Saved')
+    await expect(canvas.getByText('Changing "Test combo".')).toBeVisible()
+  },
+})
+
+/**
+ * A saved combo opened in the builder: with no change there is nothing to
+ * save, so the button says "Saved". After a change, "Save changes" writes it
+ * and asks nothing.
+ */
+export const SaveChangesOfASavedCombo = meta.story({
+  name: 'Save changes of a saved combo',
+  args: {
+    initial: { ...ninja(MOCK_5), from: SAVED },
+    saving: {
+      characters: [],
+      opened,
+      unsaved: (built) => built.steps.length !== 10,
+      onSave: fn((): Saved => ({ from: SAVED })),
+    },
+  },
+  play: async ({ args, canvas, userEvent }) => {
+    await expect(canvas.getByRole('button', { name: 'Saved' })).toBeDisabled()
+    await userEvent.click(canvas.getByRole('button', { name: /^10\. Shuriken Malice/ }))
+    await userEvent.click(canvas.getByRole('button', { name: 'Remove' }))
+    await userEvent.click(canvas.getByRole('button', { name: 'Save changes' }))
+    await expect(args.saving.onSave).toHaveBeenCalledWith(
+      expect.objectContaining({ from: SAVED, steps: fromSeq(MOCK_5).slice(0, 9) }),
+      undefined,
+    )
+    await expect(canvas.queryByRole('dialog')).toBeNull()
+    await expect(canvas.getByRole('button', { name: 'Saved' })).toBeDisabled()
+  },
+})
+
+/** Reset combo leaves nothing to lose: another class is chosen without a question. */
+export const EmptyComboNeverAsks = meta.story({
+  name: 'An empty combo is replaced without a question',
+  args: {
+    initial: { ...ninja(MOCK_5), from: SAVED },
+    saving: { characters: [], opened, unsaved: () => true, onSave: fn((): Saved => ({ from: SAVED })) },
+  },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Reset combo' }))
+    const field = canvas.getByRole('combobox', { name: 'Class' })
+    await userEvent.click(field)
+    await userEvent.click(canvas.getByRole('option', { name: 'Kunoichi, Awakening' }))
+    await expect(canvas.queryByRole('dialog')).toBeNull()
+    await expect(field).toHaveTextContent('Kunoichi, Awakening')
+  },
+})
+
+/** A ready-made combo opened in the builder is saved as a new one, under its own name. */
+export const OpenedFromAReadyMadeCombo = meta.story({
+  name: 'Opened from a ready-made combo',
+  args: { initial: { ...ninja(MOCK_5), from: C1 } },
+  play: async ({ args, canvas, userEvent }) => {
+    await expect(canvas.getByText('Started from "Highest DPS, single pass".')).toBeVisible()
+    await userEvent.click(canvas.getByRole('button', { name: 'Save combo' }))
+    const dialog = within(canvas.getByRole('dialog', { name: 'Save combo' }))
+    await userEvent.click(dialog.getByRole('button', { name: 'Save to Library' }))
+    await expect(args.saving.onSave).toHaveBeenCalledWith(
+      expect.objectContaining({ from: C1 }),
+      expect.objectContaining({ name: 'Highest DPS, single pass' }),
+    )
+  },
+})
+
+/** A combo with grey skills cannot be saved; with its waits written it can. */
+export const NotSavedWhileSkillsAreGrey = meta.story({
+  name: 'Save is not available while skills are grey',
+  args: { initial: ninja('SS FB RR SS SF FC BH BM GC M') },
+  play: async ({ canvas, userEvent }) => {
+    const save = canvas.getByRole('button', { name: 'Save combo' })
+    await expect(save).toBeDisabled()
+    await expect(save).toHaveAccessibleDescription('Some skills are not counted.')
+    await userEvent.click(canvas.getByRole('switch', { name: 'Allow waits' }))
+    await expect(canvas.getByRole('button', { name: 'Save combo' })).toBeEnabled()
+  },
+})
+
+/** The browser refused "Save changes": the page says so, and the button stays. */
+export const ChangesNotSaved = meta.story({
+  name: 'Changes not saved',
+  args: {
+    initial: { ...ninja(MOCK_5), from: SAVED },
+    saving: {
+      characters: [],
+      opened,
+      unsaved: () => true,
+      onSave: fn((): Saved => ({ notSaved: 'full' })),
+    },
+  },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Save changes' }))
+    await expect(canvas.getByRole('alert')).toHaveTextContent('Not saved')
+    await expect(canvas.getByRole('button', { name: 'Save changes' })).toBeEnabled()
+  },
+})
+
+/** A saved combo with no change is replaced without a question. */
+export const ChangeTheClassWithNothingToLose = meta.story({
+  name: 'Change the class with nothing to lose',
+  args: {
+    initial: { ...ninja(MOCK_5), from: SAVED },
+    saving: { characters: [], opened, unsaved: () => false, onSave: fn((): Saved => ({ from: SAVED })) },
+  },
+  play: async ({ canvas, userEvent }) => {
+    const field = canvas.getByRole('combobox', { name: 'Class' })
+    await userEvent.click(field)
+    await userEvent.click(canvas.getByRole('option', { name: 'Kunoichi, Awakening' }))
+    await expect(canvas.queryByRole('dialog')).toBeNull()
+    await expect(field).toHaveTextContent('Kunoichi, Awakening')
+    await expect(canvas.getByText('No skills yet')).toBeVisible()
+  },
+})
+
+/**
+ * A saved combo with steps the files do not know, opened in the builder:
+ * each shows what is saved, and can be moved or removed.
+ */
+export const OpenedWithUnknownSteps = meta.story({
+  name: 'Opened with steps the files do not know',
+  args: {
+    initial: {
+      ...emptyBuilder({ class: 'Kunoichi', spec: 'Awakening' }),
+      steps: fromSeq('2142 99999999 old-code'),
+      from: SAVED,
+    },
+  },
+  play: async ({ canvas, userEvent }) => {
+    await expect(await canvas.findByRole('list', { name: 'Skills' })).toBeVisible()
+    await userEvent.click(canvas.getByRole('button', { name: /^2\. 99999999/ }))
+    await userEvent.click(canvas.getByRole('button', { name: 'Remove' }))
+    await expect(canvas.getByRole('button', { name: /^2\. old-code/ })).toBeVisible()
   },
 })

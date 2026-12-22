@@ -1,5 +1,6 @@
 // What the user does with saved items, written to the browser. Each action
 // returns why it was not saved, or nothing when it was.
+import { builtRecords, savedFrom, type Built } from './builtCombo.ts'
 import { findCombo } from './comboPage.ts'
 import { lastFound } from './foundCharacters.ts'
 import { copyToFolder, keepInFolder } from './gameFolder.ts'
@@ -28,8 +29,11 @@ import { bringIn } from './snapshots.ts'
 import { linkEnd, savedItems } from './savedItems.ts'
 import { saved, type WriteRefusal } from './savedStore.ts'
 
-/** `gone`: the item was removed meanwhile, such as in another tab. */
-export type NotSaved = WriteRefusal | 'gone'
+/**
+ * `gone`: the item was removed meanwhile, such as in another tab. `broken`:
+ * a combo that is empty, has grey skills or is a loop that cannot restart.
+ */
+export type NotSaved = WriteRefusal | 'gone' | 'broken'
 
 /** Writes to the browser first, then to the game's folder when it is connected. */
 function keep(records: readonly SavedRecord[]): WriteRefusal | undefined {
@@ -141,6 +145,22 @@ export function createLayout(
   const links = combo ? assign(records, linkEnd(combo), { saved: record.id }, make) : []
   const notSaved = keep([record, ...links, ...firstPicked(records, choices.characters)])
   return notSaved ? { notSaved } : { id: record.id }
+}
+
+/**
+ * Saves the combo of the combo builder: into the saved combo it was opened
+ * from, or as a new one with the name and characters of `choices`. `from` is
+ * what the builder is opened from afterwards: the saved combo.
+ */
+export function saveBuiltCombo(
+  built: Built,
+  choices?: Choices,
+): { from: string } | { notSaved: NotSaved } {
+  const { records } = saved.read()
+  const result = builtRecords(records, built, choices, making())
+  if ('refused' in result) return { notSaved: result.refused === 'gone' ? 'gone' : 'broken' }
+  const notSaved = keep([...result.write, ...firstPicked(records, choices?.characters ?? [])])
+  return notSaved ? { notSaved } : { from: savedFrom(result.id) }
 }
 
 export function editSaved(id: string, choices: Choices): NotSaved | undefined {

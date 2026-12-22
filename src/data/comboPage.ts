@@ -12,6 +12,7 @@ import type { ComboPageData, PageLayout } from '../pages/Combo/ComboPage.tsx'
 import { classLine } from './classLine.ts'
 import { methodData, scoreCombo } from './dpsMethod.ts'
 import { skillIcon } from './icons.ts'
+import { noTimings } from './format.ts'
 import { cardLink, ownLinks } from './links.ts'
 import { duplicates, SLOTS_OF_EACH_KIND, slotName, type SlotKind } from './layoutEditing.ts'
 import { keyLabel } from './quickSlotKeys.ts'
@@ -61,8 +62,9 @@ function whole(source: ComboSource, code: string): string {
   return source.file.skills[code]?.of ?? code
 }
 
+/** A skill's name; with none in the files, what is saved: its number or code (decision 0027). */
 function skillName(source: ComboSource, code: string): string {
-  return source.file.skills[code]?.name ?? code
+  return source.file.skills[code]?.name ?? source.names?.[code] ?? code
 }
 
 /** A part of a skill has no icon of its own: it shows its skill's. */
@@ -161,7 +163,7 @@ export function comboSteps(
   combo: FoundCombo,
   layout?: Layout,
   link?: Link,
-): { steps: ComboStep[]; figures: Figures } {
+): { steps: ComboStep[]; figures: Figures; untimed?: string } {
   const { source, entry } = combo
   const context: Context = { source, layout, link }
   const data = source.skillData && methodData(source.skillData, source.file.skills)
@@ -199,6 +201,11 @@ export function comboSteps(
       timed: score?.timed ?? false,
       skills: codes.length,
     },
+    // Some steps have a time and some have none: the page says how many are left out.
+    untimed:
+      score && score.untimed > 0 && score.untimed < codes.length
+        ? noTimings(score.untimed)
+        : undefined,
   }
 }
 
@@ -322,7 +329,7 @@ export function comboPageData(
     ? linkBetween(layoutsFile.links, comboId, chosen.id)
     : cardLink(ownLinks(layoutsFile.links, 'combo', comboId))
   const layout = chosen ?? layoutsFile.layouts.find((one) => one.id === link?.layout)
-  const { steps, figures } = comboSteps(found, layout, link)
+  const { steps, figures, untimed } = comboSteps(found, layout, link)
   const skills = emblemSkills(steps)
   return {
     title: entry.name,
@@ -335,7 +342,7 @@ export function comboPageData(
       links: 0,
     }),
     emblem: skills ? { skills } : { symbol: 'builder' },
-    combo: { id: comboId, name: entry.name, about: entry.about, steps, figures },
+    combo: { id: comboId, name: entry.name, about: entry.about, steps, figures, untimed },
     layout: layout ? pageLayout(source, layout, link) : null,
   }
 }

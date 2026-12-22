@@ -32,6 +32,7 @@ import {
 } from '../../data/savedActions.ts'
 import { libraryItems } from '../../data/savedItems.ts'
 import { useSaved } from '../../data/savedStore.ts'
+import { useOpenBuilder } from '../Builder/useOpenBuilder.ts'
 import { UNLOCKED } from '../Combo/openState.ts'
 import { LibraryPage, type LibraryFilters } from './LibraryPage.tsx'
 
@@ -79,6 +80,7 @@ export function LibraryRoute() {
   const characters = useCharacters(records)
   const items = useMemo(() => libraryItems(records, characters), [records, characters])
   const filters = readFilters(params, characters)
+  const builder = useOpenBuilder(records)
   const search = writeFilters(filters).toString()
   useEffect(() => keepSearch('library', search), [search])
   return (
@@ -116,6 +118,10 @@ export function LibraryRoute() {
       onGoToBrowse={() => navigate('/')}
       onEdit={(item, values) => editSaved(item.recordId, values)}
       onRemove={(item) => removeSaved(item.recordId)}
+      newCombo={{
+        unsaved: builder.unsaved,
+        onOpen: (of) => builder.open({ ...of, seq: '', loop: false }),
+      }}
       onCreateLayout={({ name, characters: chosen, of }) => {
         const result = createLayout({ name, characters: chosen, ...of! })
         if ('notSaved' in result) return result.notSaved

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { expect, fireEvent, fn } from 'storybook/test'
+import { expect, fireEvent, fn, within } from 'storybook/test'
 import preview from '../../../.storybook/preview'
 import type { NotSavedReason } from '../../components/NotSavedMessage/NotSavedMessage.tsx'
 import { sampleScreenshot } from '../../components/Screenshot/sampleScreenshot.ts'
@@ -12,6 +12,7 @@ import {
   changeSlots,
   making,
   newLayout,
+  saveBuilt,
   saveLayout,
   type Making,
   type SavedRecord,
@@ -68,6 +69,7 @@ const meta = preview.meta({
       characters: [],
       onSaveCopy: fn((): NotSavedReason | undefined => undefined),
     },
+    builder: { unsaved: () => false, onOpen: fn() },
     change: {
       combo: { items: () => changeItems([], 'combo', onPage), onUse: saves() },
       layout: { items: () => changeItems([], 'layout', onPage), onUse: saves() },
@@ -103,13 +105,46 @@ export const B1NoLayoutNoTimes = meta.story({
   args: { ...combo('B1') },
 })
 
-/** A loop: damage and shares only, loops are not scored yet. */
+/** A community loop: its timings are off, so damage and shares only. */
 export const B3Loop = meta.story({ name: 'B3, loop', args: { ...combo('B3') } })
 
-/** Mock 36, locked: a layout with no combo has no Play. */
+/** Mock 36, locked: a layout with no combo has no Play, and nothing to open in the builder. */
 export const FreestyleLayout = meta.story({
   name: 'Freestyle layout, no combo',
   args: { ...layoutPageData('ninja-succession:freestyle')!, tab: 'combo' },
+  play: async ({ canvas }) => {
+    await expect(canvas.queryByRole('button', { name: 'Open in combo builder' })).toBeNull()
+  },
+})
+
+/** The builder holds nothing to lose: the combo opens there at once. */
+export const OpenInComboBuilder = meta.story({
+  name: 'Open in combo builder',
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Open in combo builder' }))
+    await expect(canvas.queryByRole('dialog')).toBeNull()
+    await expect(args.builder.onOpen).toHaveBeenCalledOnce()
+  },
+})
+
+/** The builder holds changes that are not saved: the page asks before it replaces them. */
+export const OpenInComboBuilderAsksFirst = meta.story({
+  name: 'Open in combo builder, asks first',
+  args: { builder: { unsaved: () => true, onOpen: fn() } },
+  play: async ({ args, canvas, userEvent }) => {
+    const open = canvas.getByRole('button', { name: 'Open in combo builder' })
+    await userEvent.click(open)
+    const title = 'Replace the combo you are building?'
+    await userEvent.click(
+      within(canvas.getByRole('dialog', { name: title })).getByRole('button', { name: 'Cancel' }),
+    )
+    await expect(args.builder.onOpen).not.toHaveBeenCalled()
+    await userEvent.click(open)
+    await userEvent.click(
+      within(canvas.getByRole('dialog', { name: title })).getByRole('button', { name: 'Replace' }),
+    )
+    await expect(args.builder.onOpen).toHaveBeenCalledOnce()
+  },
 })
 
 /** Mock 16: only the tabs. */
@@ -149,6 +184,41 @@ export const SavedEmptyLayout = meta.story({
     },
     tab: 'layout',
   },
+})
+
+/** A combo saved from the combo builder, as its page shows it: the user's own, so its timings are on. */
+function built(seq: string, loop = false): Partial<ComboPageProps> {
+  const record = saveBuilt(
+    { seq, loop, class: 'Ninja', spec: 'Succession' },
+    { name: 'Test combo', characters: [] },
+    { now: new Date('2026-12-22T10:00:00.000Z'), newId: () => 'test-combo' },
+  )
+  return {
+    ...savedPageData([record], record.id)!,
+    back: { href: '#/library', label: 'Back to Library' },
+    saving: {
+      task: { kind: 'edit', item: 'combo', name: 'Test combo', class: 'Ninja', characters: [] },
+      characters: [],
+      onSave: fn((): NotSavedReason | undefined => undefined),
+    },
+    editing: undefined,
+  }
+}
+
+/**
+ * A combo saved from the builder with two skills that have no timings: the
+ * figures are those of the others, and a line says how many are left out
+ * (decision 0039, point 7).
+ */
+export const SavedComboWithUntimedSkills = meta.story({
+  name: 'Saved combo, skills with no timings',
+  args: built('SS FB RR SF NS FC BH BM GC SS M AC'),
+})
+
+/** A loop saved from the builder is scored: one pass in its steady state, with its wait back to the start. */
+export const SavedLoop = meta.story({
+  name: 'Saved loop',
+  args: built('~M FB SS HA EM BS FC BM GC SF M ST CT DC MD SM FB RR M EM', true),
 })
 
 /** Moving the position to a step lights its slot and marks its row. */

@@ -71,6 +71,12 @@ export const EditTwoOfThreeCharacters = meta.story({
   args: { task: { kind: 'edit', ...community, characters: ['A', 'B'] }, characters: four },
 })
 
+/** A combo built in the combo builder has no name yet. */
+export const NewCombo = meta.story({
+  name: 'New combo',
+  args: { task: { kind: 'new combo', class: 'Ninja' }, characters: [ninja('A'), witch] },
+})
+
 /** Mock 35. */
 export const NewLayout = meta.story({
   name: 'New layout',

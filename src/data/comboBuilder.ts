@@ -56,6 +56,26 @@ export function scoreBuilding(
   )
 }
 
+/** Why a combo cannot be saved (app-screens.md, "Save combo not available"). */
+export type SaveProblem = 'empty' | 'grey' | 'loop'
+
+/**
+ * Why the combo being built cannot be saved: it is empty, it has grey
+ * skills, or it is a loop that cannot start again. None when it can. A
+ * class with no skill data has no checks, so only an empty combo is refused.
+ */
+export function saveProblem(
+  steps: readonly BuildStep[],
+  loop: boolean,
+  data: MethodData | undefined,
+): SaveProblem | undefined {
+  if (steps.length === 0) return 'empty'
+  if (!data) return undefined
+  const result = scoreBuilding(steps, loop, data)
+  if (result.break) return 'grey'
+  return loop && result.loopProblem ? 'loop' : undefined
+}
+
 /** Whether `b` breaks later than `a`, or not at all. */
 function later(a: ComboResult, b: ComboResult): boolean {
   if (!b.break) return a.break !== undefined

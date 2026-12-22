@@ -89,6 +89,11 @@ export type ComboSource = {
   file: CombosFile
   /** Its skills.json; a class without one has no DPS (decision 0031). */
   skillData?: SkillDataFile
+  /**
+   * Skill number → name, for the saved combos of a class with no
+   * combos.json: from skill-classes.json, once that table is loaded.
+   */
+  names?: Readonly<Record<string, string>>
 }
 
 export const COMBO_SOURCES: readonly ComboSource[] = [

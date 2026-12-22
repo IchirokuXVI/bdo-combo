@@ -15,6 +15,7 @@ import {
 } from './researchData.ts'
 import { isSavedId } from './links.ts'
 import { nameOrClass, type Character } from './knownCharacters.ts'
+import { skillNames, type SkillTable } from './skillVersions.ts'
 import {
   isLive,
   type LinkEnd,
@@ -43,7 +44,7 @@ export function savedItems(records: readonly SavedRecord[]): SavedItem[] {
  * ready-made items they can be linked to. A link with an end that does not
  * exist, such as a ready-made layout no longer in the app, is left out.
  */
-function savedFiles(records: readonly SavedRecord[]) {
+function savedFiles(records: readonly SavedRecord[], table?: SkillTable) {
   const combos = records.filter((record) => isLive(record, 'combo'))
   const bySpec = new Map<string, ComboSource>()
   for (const { id, data } of combos) {
@@ -57,7 +58,12 @@ function savedFiles(records: readonly SavedRecord[]) {
       file: { skills: own.file.skills, combos: [...(source?.file.combos ?? []), entry] },
     })
   }
-  const savedSources = [...bySpec.values()]
+  // A class with no combos.json saves skill numbers: their names are in the table.
+  const savedSources = [...bySpec.values()].map((source) =>
+    table && Object.keys(source.file.skills).length === 0
+      ? { ...source, names: skillNames(table, source.file.combos.map(({ seq }) => seq)) }
+      : source,
+  )
   const sources = [...savedSources, ...COMBO_SOURCES]
 
   const layouts = [
@@ -94,10 +100,11 @@ function savedFiles(records: readonly SavedRecord[]) {
 
 /**
  * Every combo, layout and link there is, ready-made and saved, for a page
- * that shows any two of them together.
+ * that shows any two of them together. With `table`, the skill numbers of
+ * saved combos have their names.
  */
-export function everyFile(records: readonly SavedRecord[]) {
-  const { sources, layoutsFile } = savedFiles(records)
+export function everyFile(records: readonly SavedRecord[], table?: SkillTable) {
+  const { sources, layoutsFile } = savedFiles(records, table)
   const links = [...LAYOUTS.links, ...layoutsFile.links]
   return { sources, layoutsFile: { ...layoutsFile, links } }
 }
@@ -136,13 +143,28 @@ export function libraryItems(
 /**
  * The page of a saved combo or layout, or none when there is no such item.
  * `shown` is the id of the layout or the combo shown with it, when it is not
- * the one it starts with.
+ * the one it starts with. `table` names the skills of a class with no
+ * research; before it is loaded they show their numbers.
  */
-export function savedPageData(records: readonly SavedRecord[], id: string, shown?: string) {
+export function savedPageData(
+  records: readonly SavedRecord[],
+  id: string,
+  shown?: string,
+  table?: SkillTable,
+) {
   const item = savedItems(records).find((one) => one.id === id)
   if (!item) return undefined
-  const { sources, layoutsFile } = everyFile(records)
+  const { sources, layoutsFile } = everyFile(records, table)
   return item.kind === 'combo'
     ? comboPageData(SAVED_FOLDER, id, sources, layoutsFile, shown)
     : layoutPageData(layoutId({ saved: id }), sources, layoutsFile, shown)
+}
+
+/**
+ * Whether the page of a saved item shows skill numbers, so it needs the
+ * table of every skill: an item of a class with no combos.json.
+ */
+export function showsSkillNumbers(records: readonly SavedRecord[], id: string): boolean {
+  const item = savedItems(records).find((one) => one.id === id)
+  return item !== undefined && sourceFor(item.data.class, item.data.spec).folder === ''
 }
