@@ -115,7 +115,8 @@ export function ImportKeysDialog({ slots, skills, from, onImport, onClose }: Imp
       title="Import my keybinds"
       details="Uses the quick slot keys you set in the game."
       action="Import keybinds"
-      actionUnavailable={!changes}
+      // With no quick slot there is nothing to import, whatever keys the layout holds.
+      actionUnavailable={none || !changes}
       onAction={() => keys && onImport(keys)}
       onClose={onClose}
     >

@@ -39,7 +39,7 @@ keybinds"), which only reads.
 | `src/data/skillNumbers.ts` | the number the game's files know a skill by |
 | `src/data/importKeys.ts` | Import my keybinds: the keys of a character's file or the reason it is refused, and the layout with those keys. It writes no file |
 
-The four modules of the rules take no folder and write no file. Each
+The five modules of the rules take no folder and write no file. Each
 function that changes a file gives the new text, or the reason it refuses.
 
 A game file is written only by `applyToGame`, which only the Apply layout

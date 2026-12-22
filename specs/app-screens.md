@@ -480,9 +480,10 @@ are in `src/data/importKeys.ts`.
 | Title and line | "Import my keybinds", then "Uses the quick slot keys you set in the game." |
 | With the folder connected | the field "Character" lists every character of the game's folder, whatever its class, in the groups and the order of Select character ("Quick slot keys") |
 | Chosen at the start | the character the key picker showed last, while the folder has it; else the first of the list. The choice made here is not kept |
-| In every other state of the folder, and on a phone | "The game's folder is not connected. Choose the settings file of a character, and the app reads its quick slot keys from it.", then the button "Choose the character's gameVariable.xml" with the chosen file's name and size, and where the file is. The file is read in the browser (0041, row 15) |
-| Connecting from here | under the file button, "Or pick a character by its name:" with Connect folder, Allow access or Try again, as in the key picker. None in a browser that cannot open folders |
-| The table | "Keys of the quick slots on this layout": one row for each quick slot on the layout, with or without a skill, by its number: the slot's name, its skill's icon, its key now, an arrow, its key after. Two columns, one on a phone. "No key" for none |
+| In every other state of the folder | "The game's folder is not connected. Choose the settings file of a character, and the app reads its quick slot keys from it.", then the button "Choose the character's gameVariable.xml" with the chosen file's name and size, and where the file is. The file is read in the browser (0041, row 15) |
+| Connecting from here | under the file button, "Or pick a character by its name:" with Connect folder, Allow access or Try again, as in the key picker. None in a browser that cannot open folders. Connect folder explains first, over this dialog: after Cancel the chosen file and its table are still there |
+| On a phone | not reached: a phone has no Unlock, so the button never shows. The one-column dialog of mock 75 shows only when a wide window with the layout unlocked is made narrower than 768 px |
+| The table | "Keys of the quick slots on this layout": one row for each quick slot on the layout, with or without a skill, by its number: the slot's name, its skill's icon, its key now, an arrow, its key after. Two columns, one in a window as narrow as a phone. "No key" for none |
 | A slot | takes the key the character has on that quick slot. With none on the character it ends with no key, also when the layout had one |
 | A quick slot that is not on the layout | gets no key |
 | A key a quick slot cannot have | left out: the slot ends with no key. Such a key is one the picker cannot set ("Quick slot keys"): a key that is not on the drawn keyboard, or F4, Tab, Space or left Shift with ALT |
@@ -495,7 +496,7 @@ are in `src/data/importKeys.ts`.
 | The keys of a character cannot be read | "The keys of Sample Ninja A could not be read." with the reason: "The ShortcutKey block is of version 14. The app knows only version 15." (0041, row 17), "The file has no ShortcutKey block.", or "Its settings file is not in the game's folder any more." |
 | A picked file cannot be used | "This file cannot be used." with the same reasons, or "The file could not be read. Choose it again." |
 | The characters cannot be read | "Your characters could not be read." with "Check that the game's folder is still there, then open this window again."; with none in the folder, "The game's folder has no character." |
-| A layout with no quick slot | "This layout has no quick slot yet. Add one to the layout first: the import sets the keys of the quick slots that are on it." |
+| A layout with no quick slot | "This layout has no quick slot yet. Add one to the layout first: the import sets the keys of the quick slots that are on it." Import keybinds is "not available", whatever keys the record holds |
 | Nothing is written | the app only reads the game's files here. A game file changes only when a layout is applied ("Applying a layout") |
 
 Worked example. The layout has quick slots 1, 2, 3 and 7, with 7 on quick
@@ -710,6 +711,11 @@ or spec the user picks is saved also when it is the one found.
   - A character with a settings file under more than one server folder.
     Default: the first one found is read, as the key picker does (row 33).
     The other option refuses, as a write does.
+  - Which characters the import lists. Decision 0037, point 5, lets a
+    character with no name or no known class be picked in the key picker
+    only. Default: the import lists the same characters as the key picker
+    (row 34). The other option lists only characters with a name and a
+    class.
 - What happens to a character's items when its class is changed. For now they
   keep it, also when they are for another class.
 - How a user stops using the game's folder once it is connected. Not drawn.

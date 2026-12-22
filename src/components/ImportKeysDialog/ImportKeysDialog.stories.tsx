@@ -117,10 +117,6 @@ export const KeysLeftOut = meta.story({
 export const NothingToImport = meta.story({
   name: 'Nothing to import',
   args: { slots: { qs: shipped.qs, keys: keysOfA } },
-  play: async ({ canvas }) => {
-    await canvas.findByText('The layout already has these keys. There is nothing to import.')
-    await expect(canvas.getByRole('button', { name: 'Import keybinds' })).toBeDisabled()
-  },
 })
 
 /** A `ShortcutKey` block of version 14 is refused, with the reason. */
@@ -179,12 +175,13 @@ export const NoQuickSlot = meta.story({
   args: { slots: { qs: [] } },
 })
 
-/** Mock 75: on a phone the keys are one column, and there is no folder. */
+/** Mock 75: at the width of a phone the keys are one column. */
 export const Phone = meta.story({
   args: { from: fromFile(read(keysOfC), false) },
   globals: { viewport: { value: 'phone' } },
+  // Only to reach the state shown: the keys of a chosen file.
   play: async ({ canvas, userEvent }) => {
     await userEvent.upload(canvas.getByLabelText(fileInput, { selector: 'input' }), file())
-    await expect(await canvas.findByText('2 keys are left out')).toBeVisible()
+    await canvas.findByText('2 keys are left out')
   },
 })

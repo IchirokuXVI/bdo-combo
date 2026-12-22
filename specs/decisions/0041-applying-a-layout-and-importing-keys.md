@@ -57,13 +57,14 @@ Each row is one default. None is binding until the owner accepts this record.
 | 31 | The character Import my keybinds starts on | The one the key picker showed last, while the folder has it; else the first of the list. The choice made in the import is not kept |
 | 32 | Connecting the folder from Import my keybinds | Offered under the file button, as in the key picker: Connect folder, Allow access or Try again |
 | 33 | Import my keybinds, a character with a settings file under more than one server folder | The first file found is read, as the key picker does |
+| 34 | Which characters Import my keybinds lists. Point 5 of [decision 0037](0037-quick-slot-keys.md) lets a character with no name or no known class be picked in the key picker only | The same list as the key picker: every character of the folder, those with no name or no known class too, in the same groups |
 
 Rows 1 to 19 were chosen when the work was planned, and rows 20 and 21 while
 the rules of the files were built. Rows 22 to 27 were chosen while the dialog
 and the write were built. Rows 18 and 20 were changed in review on
 2026-12-22: the first version emptied such slots, which lost the user's
 skills and items. Rows 28 to 33 were chosen while Import my keybinds was
-built.
+built, and row 34 in its review.
 
 ## Alternatives considered
 
@@ -102,6 +103,7 @@ built.
 | 31 | No character chosen at the start: one more step each time, and the table shows what would change before anything does |
 | 32 | Only the file button: the user would have to close the dialog and go to the Library to connect |
 | 33 | Refuse, as a write does (row 23): reading changes nothing, and the key picker already reads the first one |
+| 34 | Only characters with a name and a class, as point 3 of [decision 0033](0033-game-folder-from-the-browser.md) says for every other list: a user who has not opened Characters yet could import from none. The import only reads the keys, and needs neither |
 
 ## Consequences
 

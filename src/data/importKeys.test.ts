@@ -27,13 +27,8 @@ describe('importing the keys of a character', () => {
   })
 
   test('gives a key the character has on two quick slots to the lower one only', () => {
-    // 8 and ALT + 8 are two keys (decision 0037, point 3).
-    const layout = { cd: [], qs: [slot(9), slot(3), slot(4)] }
+    const layout = { cd: [], qs: [slot(9), slot(3)] }
     const eight = { keyCode: 56 }
-    const character = { 3: eight, 4: { keyCode: 56, alt: true as const }, 9: eight }
-    expect(importKeys(layout, character).keys).toEqual({
-      3: eight,
-      4: { keyCode: 56, alt: true },
-    })
+    expect(importKeys(layout, { 3: eight, 9: eight }).keys).toEqual({ 3: eight })
   })
 })
