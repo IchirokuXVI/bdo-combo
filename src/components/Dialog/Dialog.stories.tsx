@@ -84,3 +84,15 @@ export const OpenAndClose = meta.story({
     await expect(opener).toHaveFocus()
   },
 })
+
+/** Its work is done: no action is left, and the one button says "Close". */
+export const DoneWithClose = meta.story({
+  name: 'Done, with Close',
+  args: {
+    title: 'Apply layout',
+    details: 'C1: community combo',
+    children: <span>The changed files are ready.</span>,
+    action: undefined,
+    cancel: 'Close',
+  },
+})

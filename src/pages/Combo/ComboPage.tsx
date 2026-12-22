@@ -197,6 +197,8 @@ export type ComboPageProps = ComboPageData & {
   onTabChange: (tab: ComboPageTab) => void
   /** Seconds into the combo when the page opens. Default 0. */
   startTime?: number
+  /** Told the Rows and Columns spacing whenever it changes: Apply layout starts on it. */
+  onSpacingChange?: (spacing: Spacing) => void
 }
 
 function plural(count: number, word: string) {
@@ -239,10 +241,15 @@ export function ComboPage({
   tab,
   onTabChange,
   startTime = 0,
+  onSpacingChange,
 }: ComboPageProps) {
   const own = editing?.kind === 'own' ? editing : undefined
   const clock = usePlayClock(combo?.figures.duration, startTime)
-  const [spacing, setSpacing] = useState<Spacing>({ rows: 0, columns: 0 })
+  const [spacing, keepSpacing] = useState<Spacing>({ rows: 0, columns: 0 })
+  const setSpacing = (next: Spacing) => {
+    keepSpacing(next)
+    onSpacingChange?.(next)
+  }
   const [grid, setGrid] = useState(false)
   const [texts, setTexts] = useState(false)
   // While the layout is unlocked the view is always a fixed one, so it does

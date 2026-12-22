@@ -12,7 +12,7 @@ in `src/data/savedRecords.ts` (records), `src/data/links.ts` (which
 link comes first), `src/data/layoutEditing.ts` (changing a layout's slots and texts),
 `src/data/builtCombo.ts` (saving the combo of the combo builder), `src/data/savedStore.ts` (the
 browser's storage), `src/data/snapshots.ts` (files with many records),
-`src/data/dataFolder.ts` (the only code that writes to the disk) and
+`src/data/dataFolder.ts` (the only code that writes records to the disk) and
 `src/data/folderCopy.ts` (keeping the two sides the same).
 
 ## Where it is kept
@@ -22,7 +22,7 @@ browser's storage), `src/data/snapshots.ts` (files with many records),
 | local storage | `bdo-combo:item:<record id>` | one record, as JSON |
 | `Documents\Black Desert\bdo-combo-data\` | `items\<record id>.json` | one record |
 | the same folder | `snapshots\<date and time> day.json`, `... replaced.json` | many records, see "Files with many records" |
-| the same folder | `game-backups\<date and time>\` | the copy of each game file the app makes before it writes it; not records. The folder is from `proposed` [decision 0041](decisions/0041-applying-a-layout-and-importing-keys.md), row 8: [applying-a-layout.md](applying-a-layout.md), "The copy before a write" |
+| the same folder | `game-backups\<date and time>\`, such as `2026-12-22 21-14-05` | the copy of each game file the app makes before it writes it, as `account <number> gamevariable.xml` and `character <number> gameVariable.xml`; not records. The newest 10 folders are kept, the one of the last write always among them. Written by `src/data/gameWrite.ts`. The folder is from `proposed` [decision 0041](decisions/0041-applying-a-layout-and-importing-keys.md), row 8: [applying-a-layout.md](applying-a-layout.md), "The copy before a write" |
 | local storage | `bdo-combo:screenshot` | the picture behind every layout: `none`, `own <image id>`, or no entry for Automatic; not a record |
 | local storage | `bdo-combo:key-character` | the character whose keys the key picker shows: its number, or no entry for "No character"; not a record |
 | local storage | `bdo-combo:keyboard` | the keyboard drawn to set the key of a quick slot: `qwerty`, `azerty`, `qwertz`, or no entry for Automatic; not a record |
@@ -31,6 +31,7 @@ browser's storage), `src/data/snapshots.ts` (files with many records),
 | the same store | `characters` | the characters of the game's folder when it was read last, in the game's order, each with the class and spec the app found; see "What the app finds". Not records, so neither export nor the folder has them |
 | local storage | `bdo-combo:builder` | the combo being built: class and spec, the steps as a `seq` with its `~`, Loop, Allow waits, Buff damage bonus, the effects up with their seconds left as typed, and `from`: the id of the combo it was opened from (`ninja-succession/C1`, `saved/<record id>`), and after it is saved the id of its record. Not a record, so neither export nor the folder has it. An entry that cannot be read starts an empty combo; one that names a skill the files do not have keeps its class with no steps, unless it has a `from`: a combo opened from another keeps every step ([app-screens.md](app-screens.md), "Saving and opening"). Undo is not kept ([decision 0040](decisions/0040-undo-and-reset-in-the-combo-builder.md)) |
 | session storage | `bdo-combo:search:browse`, `bdo-combo:search:library` | the last filters of the page, for the back link; not a record |
+| session storage | `bdo-combo:spacing` | the Rows and Columns spacing the layout view had last in this tab, as `{"rows": 20, "columns": 20}`; Apply layout starts on it. Not a record |
 
 ## A record
 

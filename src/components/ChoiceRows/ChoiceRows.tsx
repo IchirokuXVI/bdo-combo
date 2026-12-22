@@ -13,6 +13,10 @@ export type Choice = {
 export type ChoiceRowsProps = {
   /** What is chosen, for screen readers, such as "Screenshot". */
   label: string
+  /** Shows the label above the rows, as the question they answer. */
+  shown?: boolean
+  /** The rows side by side where there is room, for short labels such as "Preset 1". */
+  beside?: boolean
   options: readonly Choice[]
   /** The id of the chosen option. */
   value: string
@@ -24,10 +28,14 @@ export type ChoiceRowsProps = {
  * options need explaining (design standard, "Choice row"). Use a
  * `SelectField` for a list of plain names, and `TickRows` to pick any number.
  */
-export function ChoiceRows({ label, options, value, onChange }: ChoiceRowsProps) {
+export function ChoiceRows({ label, shown, beside, options, value, onChange }: ChoiceRowsProps) {
   const id = useId()
-  return (
-    <div role="radiogroup" aria-label={label} className={styles.rows}>
+  const rows = (
+    <div
+      role="radiogroup"
+      aria-label={label}
+      className={beside ? `${styles.rows} ${styles.beside}` : styles.rows}
+    >
       {options.map((option) => (
         <label
           key={option.id}
@@ -47,6 +55,15 @@ export function ChoiceRows({ label, options, value, onChange }: ChoiceRowsProps)
           </span>
         </label>
       ))}
+    </div>
+  )
+  if (!shown) return rows
+  return (
+    <div className={styles.group}>
+      <span className={styles.question} aria-hidden="true">
+        {label}
+      </span>
+      {rows}
     </div>
   )
 }

@@ -1,7 +1,7 @@
 # Design standard
 
 Status: accepted
-Last updated: 2026-12-21
+Last updated: 2026-12-22
 
 The parts and rules every screen is built from
 ([decision 0019](decisions/0019-one-design-standard.md)). Drawn as screen 27 in
@@ -110,11 +110,11 @@ page and the current tab gets an amber diamond.
 | Switch between lists | two or three buttons in one outline; the chosen one is a pressed button | Combos or Layouts on Browse; All, Combos or Layouts in the Library |
 | Card | panel; the layout miniature (16:9), then the name, the class line, the numbers and the card's buttons | one combo or layout in a list |
 | Card on screen now | a card with an amber outline, 2 px; its button says "On screen now" and is not available | Change combo, Change layout |
-| Card in a row | panel; the miniature at the left (240), then the name, the class line and the characters, then the buttons at the right end; on a phone, a card | the Library |
+| Card in a row | panel; the miniature at the left (240), then the name, the class line and the characters, then the buttons at the right end; on a phone, a card. A card can have one more line (14) under the characters: why something cannot be done with it in weight 600, then how to fix it (approved mock 32) | the Library |
 | Menu | raised box under its button, one row per option, 44 px high or more; a toggle row uses the toggle switch | options of one button. The button is an icon button, or the page's main button with an icon before its text (Create new) |
 | Tick box | 16 px box, amber with a page-coloured tick when on, in an outlined row 44 px high or more, 8 px between rows; the row's outline is amber when ticked | only to pick any number from a list |
-| Choice row | outlined row 44 px high or more with a 16 px radio button, 8 px between rows; the label, then a help line (14, quiet text). Amber outline when chosen; dashed with quiet text when not available | one of a few options that need explaining, in a dialog, such as Change screenshot |
-| Dialog | panel with a border-coloured outline, 520 wide, 24 px inside, 48 px from the top (16 on a phone), over the page under 78% black; title (28), a quiet line, the fields 24 px apart, then the buttons. Taller than the window, it scrolls. 1160 wide for a question that needs the room. The action is not available while there is nothing to do, at the same width; one more choice can be at the left of the bottom row | asks something (rule 4). Cancel and Escape close it, a press outside does not |
+| Choice row | outlined row 44 px high or more with a 16 px radio button, 8 px between rows; the label, then a help line (14, quiet text). Amber outline when chosen; dashed with quiet text when not available. The question can show above the rows (weight 500), and rows with short labels can be two a row, each at least 188 px wide (mock 69; agent, 2026-12-22, not approved yet) | one of a few options that need explaining, in a dialog, such as Change screenshot |
+| Dialog | panel with a border-coloured outline, 520 wide, 24 px inside, 48 px from the top (16 on a phone), over the page under 78% black; title (28), a quiet line, the fields 24 px apart, then the buttons. Taller than the window, it scrolls. 1160 wide for a question that needs the room. The action is not available while there is nothing to do, at the same width; one more choice can be at the left of the bottom row. Once its work is done and nothing is left to ask, it has one button, Close (mock 70; agent, 2026-12-22, not approved yet) | asks something (rule 4). Cancel and Escape close it, a press outside does not |
 | Wide dialog | the same panel, 1160 wide, with Close at the right of the title and no buttons at the bottom; 16 px inside on a phone | browses something (rule 4), such as Characters |
 | Message | box with a light outline, an icon (16) before the text | what happened in bold, then how to fix it; never colour alone |
 | Slot box | raised box beside the selected slot, 264 px wide: the slot's name (title font), its kind and skill; the skill's text as an outlined button over the whole width, cut with dots, with a pencil (16) at its end (not available, "No text", for a slot with no skill). A quick slot has its key there, "ALT + 8" or "Set key", also with no skill; then Choose skill and Remove. Always the same size | while editing a layout |

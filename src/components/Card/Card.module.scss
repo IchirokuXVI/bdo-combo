@@ -47,6 +47,15 @@
   text-overflow: ellipsis;
 }
 
+.problem {
+  margin: var(--space-4) 0 0;
+  font-size: var(--text-14);
+
+  strong {
+    font-weight: var(--weight-600);
+  }
+}
+
 .bottom {
   display: flex;
   flex-wrap: wrap;

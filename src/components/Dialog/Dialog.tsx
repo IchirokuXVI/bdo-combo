@@ -10,16 +10,21 @@ export type DialogProps = {
   details?: ReactNode
   /** Fields and messages. */
   children?: ReactNode
-  /** What the main button does: "Save to Library", not "OK". */
-  action: string
+  /**
+   * What the main button does: "Save to Library", not "OK". None for a dialog
+   * whose work is done and that can only be closed: then give `cancel`.
+   */
+  action?: string
   /** There is nothing to do yet: the main button cannot be pressed. */
   actionUnavailable?: boolean
   /** A `Button` at the left of the bottom row, such as "Not set". */
   otherAction?: ReactNode
+  /** What the other button says, when "Cancel" would be wrong: "Close" once the action is done. */
+  cancel?: string
   /** As wide as a `WideDialog`, for a question that needs the room, such as a keyboard. */
   wide?: boolean
   /** Called by the main button, and by Enter in a text field. */
-  onAction: () => void
+  onAction?: () => void
   /** Called by Cancel and Escape. Take the dialog away then. */
   onClose: () => void
 }
@@ -38,6 +43,7 @@ export function Dialog({
   action,
   actionUnavailable,
   otherAction,
+  cancel = 'Cancel',
   wide,
   onAction,
   onClose,
@@ -50,7 +56,7 @@ export function Dialog({
         className={wide ? `${styles.panel} ${styles.wide}` : styles.panel}
         onSubmit={(event) => {
           event.preventDefault()
-          if (!actionUnavailable) onAction()
+          if (action && !actionUnavailable) onAction?.()
         }}
       >
         <h2 id={titleId} className={styles.title}>
@@ -61,17 +67,18 @@ export function Dialog({
         <div className={styles.buttons}>
           {otherAction && <span className={styles.otherAction}>{otherAction}</span>}
           <Button kind="other" onClick={onClose}>
-            Cancel
+            {cancel}
           </Button>
-          {actionUnavailable ? (
-            <span className={styles.unavailableAction}>
-              <Button kind="unavailable">{action}</Button>
-            </span>
-          ) : (
-            <Button kind="main" type="submit">
-              {action}
-            </Button>
-          )}
+          {action &&
+            (actionUnavailable ? (
+              <span className={styles.unavailableAction}>
+                <Button kind="unavailable">{action}</Button>
+              </span>
+            ) : (
+              <Button kind="main" type="submit">
+                {action}
+              </Button>
+            ))}
         </div>
       </form>
     </Modal>

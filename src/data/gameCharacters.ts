@@ -1,5 +1,5 @@
-// Reads the characters from the game's settings folder, and nothing else of
-// it. Where they are: docs/research/ui-file/format.md. It never writes.
+// Reads the characters from the game's settings folder, and finds its files.
+// Where they are: docs/research/ui-file/format.md. It never writes.
 import { placedSkills } from './characterClass.ts'
 import { shortcutLines } from './characterFile.ts'
 import type { CharacterKey } from './quickSlotKeys.ts'
@@ -11,25 +11,25 @@ export type GameCharacter = { account: string; number: string }
 export type ReadCharacter = GameCharacter & { skills: readonly number[] }
 
 /** Windows does not tell `gameVariable.xml` from `gamevariable.xml`; the browser does. */
-async function child(folder: FileSystemDirectoryHandle, name: string) {
+export async function child(folder: FileSystemDirectoryHandle, name: string) {
   for await (const [found, handle] of folder.entries()) {
     if (found.toLowerCase() === name.toLowerCase()) return handle
   }
   return undefined
 }
 
-async function childFile(folder: FileSystemDirectoryHandle, name: string) {
+export async function childFile(folder: FileSystemDirectoryHandle, name: string) {
   const handle = await child(folder, name)
   return handle?.kind === 'file' ? (handle as FileSystemFileHandle).getFile() : undefined
 }
 
-async function childFolder(folder: FileSystemDirectoryHandle, name: string) {
+export async function childFolder(folder: FileSystemDirectoryHandle, name: string) {
   const handle = await child(folder, name)
   return handle?.kind === 'directory' ? (handle as FileSystemDirectoryHandle) : undefined
 }
 
 /** The folders named with a number: accounts, servers and characters. */
-async function numbered(folder: FileSystemDirectoryHandle) {
+export async function numbered(folder: FileSystemDirectoryHandle) {
   const folders: FileSystemDirectoryHandle[] = []
   for await (const [name, handle] of folder.entries()) {
     if (handle.kind === 'directory' && /^\d+$/.test(name)) {
@@ -117,4 +117,42 @@ export async function readKeys(
     break
   }
   throw new Error(`The keys of character ${number} could not be read`)
+}
+
+/** The settings file of each account, by the account's number. */
+export async function accountFiles(
+  game: FileSystemDirectoryHandle,
+): Promise<Map<string, FileSystemFileHandle>> {
+  const userCache = await childFolder(game, 'UserCache')
+  const files = new Map<string, FileSystemFileHandle>()
+  for (const account of userCache ? await numbered(userCache) : []) {
+    const handle = await child(account, 'gamevariable.xml')
+    if (handle?.kind === 'file') files.set(account.name, handle as FileSystemFileHandle)
+  }
+  return files
+}
+
+/**
+ * The settings files of one character: one, in the folder of its server.
+ * None when the folder no longer has the character, and more than one when
+ * it is under several servers.
+ */
+export async function characterFiles(
+  game: FileSystemDirectoryHandle,
+  { account, number }: GameCharacter,
+): Promise<FileSystemFileHandle[]> {
+  const userCache = await childFolder(game, 'UserCache')
+  const accountFolder = userCache && (await childFolder(userCache, account))
+  const files: FileSystemFileHandle[] = []
+  for (const server of accountFolder ? await numbered(accountFolder) : []) {
+    const character = await childFolder(server, number)
+    const handle = character && (await child(character, 'gamevariable.xml'))
+    if (handle?.kind === 'file') files.push(handle as FileSystemFileHandle)
+  }
+  return files
+}
+
+/** The text of `GameOption.txt`, which has the size of the game's screen; nothing with no such file. */
+export async function gameOption(game: FileSystemDirectoryHandle): Promise<string | undefined> {
+  return (await childFile(game, 'GameOption.txt'))?.text()
 }

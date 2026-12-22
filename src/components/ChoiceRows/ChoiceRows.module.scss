@@ -1,7 +1,23 @@
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.question {
+  font-weight: var(--weight-500);
+}
+
 .rows {
   display: flex;
   flex-direction: column;
   gap: var(--space-8);
+}
+
+// Two a row in a small dialog, one a row on a phone (mock 69).
+.beside {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(calc(var(--space-48) * 4 - var(--space-4)), 1fr));
 }
 
 .row {

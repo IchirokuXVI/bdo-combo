@@ -28,12 +28,12 @@ screen needs. Where a mock and a decision disagree, the decision wins.
 | Dialog | Asks |
 |---|---|
 | Save, Edit | Name (optional), characters of the item's class (none or more, [decision 0034](decisions/0034-saved-once-for-several-characters.md)) |
-| Apply layout | Which preset to overwrite; whether to overwrite the character's cooldown slots; whether to overwrite its quickslots |
+| Apply layout | Which of the game's layouts to overwrite, with which spacing and on which screen; whether to overwrite the cooldown slots of a character; whether to overwrite its quickslots and their keys; that the game is closed. See "Applying a layout" |
 | Change combo, Change layout | The browse page, filtered to what is assigned; assign, unassign, pick which layout shows on the card |
 | Skill of a slot | Which skill the slot shows; a quickslot lists only skills that can go in one |
 | Key of a quick slot | Which key triggers it, or none; see "Quick slot keys" |
 | New layout, from the Library | Class, name (optional), characters of that class (none or more) |
-| Connect folder | Says what the user gets, what the app writes and where, and what it reads; then opens the browser's folder window |
+| Connect folder | Says what the user gets, what the app writes and where (a game file only when a layout is applied, after a copy), and what it reads; then opens the browser's folder window |
 | Characters | The class and spec of each character in the game's folder, found by the app or chosen by the user, and an optional name |
 | Backups | Export everything, import a file, restore an earlier version |
 | Restore, Import | Whether to go on, with how many items are added, replaced and not changed |
@@ -227,7 +227,7 @@ can still change.
 | A class has the specs Succession and Awakening, except Archer, Scholar, Deadeye, Wukong and Seraph (Ascension) and Shai (Talent, which decision 0005 does not name), from [classes.md](../docs/research/classes.md). The Class field of New layout starts on the class the Library is filtered by, else on "Ninja, Succession". Agent, 2026-12-19, from the build | New layout |
 | With no character of the item's class to pick, the Save, Edit and New layout dialogs leave the question about characters out. With no character that has a record, the Library's Character field offers "All characters" only ("Characters" below). Agent, 2026-12-19, from the build | Save, Library |
 | The Library's address is `#/library?show=combos&class=Ninja&character=<id>`, with only what differs from All. Agent, 2026-12-19, from the build | Library |
-| Until applying a layout is built, "Apply layout" is "not available"; a combo with no layout says "No layout to apply" at the same width. Agent, 2026-12-19, from the build | Library |
+| "Apply layout" opens the Apply layout dialog for the item's layout; for a combo, the layout on its card. A combo with no layout says "No layout to apply" at the same width, "not available". The rest is in "Applying a layout" below | Library |
 | Remove says "Its layouts stay in the Library" ("Its combos" for a layout) when the item is linked to a saved one, else "Nothing else is removed". Agent, 2026-12-19, from the build | Library |
 | A change the browser refuses keeps its dialog open with "Not saved" and why: no room left, storage turned off, or the item removed in another tab. Agent, 2026-12-19, from the build | Save, Edit, New layout, Remove |
 | Saved entries that cannot be read are kept, and the Library says how many: "1 saved item could not be read." Agent, 2026-12-19, from the build | Library |
@@ -548,6 +548,48 @@ Added while building it, 2026-12-19 (agent):
 | An earlier version that can bring nothing back, such as the empty one of the first day, is not listed. One with only links says "only links" | Backups |
 | Combos, layouts and characters are counted as items; links between them are not | Library, Backups |
 | The question over the download tick box is "Keep what is replaced?" | Import, Restore |
+
+## Applying a layout
+
+Built by an agent on 2026-12-22 while the owner was away, from the accepted
+decisions [0002](decisions/0002-ui-layout-editing.md),
+[0005](decisions/0005-saved-ui-designs.md),
+[0012](decisions/0012-library-save-and-apply.md),
+[0014](decisions/0014-user-can-change-quickslot-keybinds.md),
+[0033](decisions/0033-game-folder-from-the-browser.md) and
+[0034](decisions/0034-saved-once-for-several-characters.md), and from
+[decision 0041](decisions/0041-applying-a-layout-and-importing-keys.md),
+which is `proposed`. Mocks 69 to 72 draw it; the owner has not approved them
+yet. What is written into which file, and the write itself, are in
+[applying-a-layout.md](applying-a-layout.md).
+
+| Detail | Rule |
+|---|---|
+| Where | the Library only: the button of a card. Not from Browse or the combo and layout page |
+| A layout with the same skill in two cooldown slots | its card says "Red Rain is in two cooldown slots." in weight 600, then "Open it to fix this, then you can apply it.", and its button is "not available" (mock 32; decision 0012, point 6). With several such skills: "Red Rain and Fox Claw are each in two or more cooldown slots." |
+| With the folder connected | the app writes the files |
+| In every other state of the folder, and on a phone | by hand: the same dialog, with file buttons in place of the folder |
+| Title and line | "Apply layout", then the layout's name; from a combo, `<layout>, from "<combo>"` |
+| Which game layout | "Which game layout should it overwrite?": General (in use), Preset 1, Preset 2, Preset 3, two a row. General at the start (decision 0005). With a preset, a quiet line: "Writing a preset was not tried in the game yet." |
+| Spacing | Rows and Columns steppers, 0% to 100% in steps of 5%. They start on what the layout view had last in this browser tab, else 0%. The places are written with that spacing |
+| Screen, with the folder | read from `GameOption.txt` when the dialog opens and shown as text: "3440 x 1440, interface scale 100%". While it is read: "Reading it from the game's folder", and Apply layout is "not available" |
+| Screen, by hand, or when the folder's file has no size | three fields: Width (px), Height (px), Interface scale (%). They start on the browser's own screen (`screen.width` and `height` times `devicePixelRatio`) and 100. Anything but whole numbers above 0 (the scale may have decimals) shows "Type whole numbers above 0." and the action is "not available" |
+| Another screen than 3440 x 1440 at 100% | a quiet line: "Only 3440 x 1440 at 100% was tried in the game." |
+| The two choices | toggles, both off at the start: "Also overwrite the cooldown slots on my character", "Also overwrite the quick slots and their keys" |
+| A skill of those slots has no number | that choice is "not available", with the reason under it: "The app does not know the game's number of Ghost Step." |
+| Character, with the folder | a field, shown only while a choice is on. It lists the item's own characters first, then the other characters of the layout's class that can be picked (decision 0034). The first of the list is chosen at the start. With none, both choices are "not available": "Name a character of this class first, in Characters." |
+| Character, by hand | the file the user picks is the character |
+| Account, with the folder | the character's account, when a character is chosen. Else the only account of the folder. With more than one account and no character, a field "Account" lists the account numbers, those of the item's own characters first, with "Choose an account" and nothing chosen at the start; Apply layout is "not available" until one is chosen. The app never guesses an account |
+| The folder could not be read when the dialog opened | "The game's folder could not be read." with "Close this and try again. If it keeps failing, connect the folder again." Apply layout is "not available" |
+| "Is the game closed?", with the folder | one tick box, "Black Desert is closed", not ticked at the start, with "If the game is open, it writes its own layout over this one when it closes." Apply layout is "not available" until it is ticked (decision 0033, point 4) |
+| Files, by hand | "Choose your gamevariable.xml", and while a choice is on, "Choose the character's gameVariable.xml". Each shows the chosen file's name and size, and where to find it. A file the app cannot write into, or one not named gamevariable.xml (in any case), shows "This file cannot be used." with the reason. "Prepare the files" is "not available" while a file is missing, refused or still being checked |
+| The summary | one quiet paragraph that says exactly what is written, such as: "This writes the places of the 31 slots the layout uses to Preset 1, and hides the other 9. On Sample Ninja A it puts a skill in 18 cooldown slots and 13 quick slots, and sets the key of 3 quick slots. Every other slot and key of the character stays as it is. A copy of each file is kept first, in bdo-combo-data\game-backups." A slot the layout does not use is only hidden; its place is not written. With several accounts it says "to Preset 1 of account 1000001", or "of the account you choose" until one is chosen. A layout with no skill: "This hides all 40 slots in General: the layout has a skill in none of them." By hand it says "In the character's file" and ends "Nothing on your disk changes until you put the downloaded files in place." |
+| A picked file that can no longer be read, by hand | "The file could not be read." with "Choose it again." |
+| The buttons | Cancel, and "Apply layout" with the folder or "Prepare the files" by hand |
+| Applied | the dialog closes, and a message above the Library's cards says "Applied to Preset 1 of account 1000001, and to Sample Ninja A." then "Start the game to see it. The files as they were are in bdo-combo-data\game-backups\2026-12-22 21-14-05." The account's number is always in it. It stays until closed, or until Apply layout is pressed again |
+| The files already hold all of it | the same message, with "The game's files already hold this layout in General of account 1000001." and "Nothing was written." |
+| Not applied | the dialog stays, with a message under the summary, and the tick box is not ticked any more: each write is confirmed anew (decision 0033, point 4). What happened, in weight 600: "Nothing was written." with the reason of the check that refused; "The file changed since it was read." with "Nothing was written. Close the game and try again."; "The copy could not be made." with "Nothing was written. Try again."; "The character's file could not be written." with "It is as it was.", which file was written and the folder of the copies; "The account's file was written, but the app could not check it." with "It may not hold what was meant.", and which copy to put back where before the game is started |
+| The files are ready, by hand | "Prepare the files" downloads nothing. The dialog then shows "The changed files are ready. Nothing on your disk has changed yet." and the steps: close Black Desert; keep a copy of your own files; then one step for each file, with its own button, "Download the account's gamevariable.xml" and "Download the character's gameVariable.xml", each followed by where that file goes and by what to do when the browser gave the download another name, such as one with "(1)"; start the game (decision 0033, point 5). The files are told apart by their button and their folder, never by "(1)". No sentence says a download happened: the app cannot know. The one button at the bottom is "Close". No script is ever downloaded |
 
 ## Characters
 

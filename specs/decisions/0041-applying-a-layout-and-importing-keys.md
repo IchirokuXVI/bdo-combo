@@ -31,12 +31,12 @@ Each row is one default. None is binding until the owner accepts this record.
 | 5 | Only 3440 x 1440 at scale 1.00 was tried in the game | Every screen is allowed. Another screen or scale shows one quiet line: "Only 3440 x 1440 at 100% was tried in the game." |
 | 6 | Presets | General, Preset 1, 2 and 3 are offered, with `UISettingPreset0` as Preset 1. With a preset chosen, one quiet line: "Writing a preset was not tried in the game yet." |
 | 7 | "The game is closed" (decision 0033, point 4) | A tick box, "Black Desert is closed", not ticked at the start. Apply layout is "not available" until it is ticked. Under it: "If the game is open, it writes its own layout over this one when it closes." |
-| 8 | The copy before a write (decision 0002, point 4) | `bdo-combo-data\game-backups\<date and time>\`, with each game file about to be written, under its own name with `account` or the character's number in front. Read back and compared before the game file is written. The newest 10 folders are kept. This adds to point 2 of decision 0033, which names only saved items and snapshots inside `bdo-combo-data`; it does not rewrite it |
+| 8 | The copy before a write (decision 0002, point 4) | `bdo-combo-data\game-backups\<date and time>\`, with each game file about to be written, under its own name with `account` or `character` and its number in front. Read back and compared before the game file is written. The newest 10 folders are kept, the one of the write always among them. This adds to point 2 of decision 0033, which names only saved items and snapshots inside `bdo-combo-data`; it does not rewrite it |
 | 9 | Putting a copy back | Not built. The message after applying names the folder of the copy |
 | 10 | The input guide (`SkillCoolTimeMemo`) | Not written |
 | 11 | Which keys are written (decision 0014, point 4) | Only those of the layout's `keys`, and only with "Also overwrite the quick slots and their keys". A quick slot of the layout with no key keeps the key the character has. Another quick slot of the character that has the same key keeps it too |
 | 12 | Quick slots 11 to 20 | Written and read as [format.md](../../docs/research/ui-file/format.md) fits them; marked `unverified` |
-| 13 | The character | One is picked ([decision 0034](0034-saved-once-for-several-characters.md)): the item's own characters first, then the other characters of the layout's class that can be picked. Asked only when an "Also overwrite" choice is ticked. With none to pick, those choices are "not available": "Name a character of this class first, in Characters." By hand, the file the user picks is the character |
+| 13 | The character | One is picked ([decision 0034](0034-saved-once-for-several-characters.md)): the item's own characters first, then the other characters of the layout's class that can be picked. The first of that list is chosen at the start. Asked only when an "Also overwrite" choice is ticked. With none to pick, those choices are "not available": "Name a character of this class first, in Characters." By hand, the file the user picks is the character |
 | 14 | By hand | The same dialog. In place of the folder: "Choose your gamevariable.xml", and with an "Also overwrite" choice, "Choose the character's gameVariable.xml". The app checks each file and says what is wrong. "Download" gives each changed file under its own name, then the steps of decision 0033, point 5, with where each file goes |
 | 15 | Import my keybinds without the folder | "Choose the character's gameVariable.xml": the app reads the keys from the file and writes nothing |
 | 16 | Import my keybinds while the layout is locked | The button shows only while the layout is unlocked. The import changes the layout; Save changes saves it |
@@ -45,9 +45,16 @@ Each row is one default. None is binding until the owner accepts this record.
 | 19 | What Connect folder says | Changed to say that a game file is written only when the user applies a layout, after a copy |
 | 20 | A slot of the character that the layout does not use, with a contents choice ticked | Kept as it is, a skill or an item. Only the slots the layout gives a skill are written. The positions hide the others |
 | 21 | Ankle Cutter, Ghost Step and Alert Stance | No number in `combos.json`. The research has a BDO Codex id for each (3112, 920, 6797), but none was ever written into a slot, and `ui_write_slots.py` has none |
+| 22 | The account whose layout is written | With a character chosen, that character's account. Else the only account of the folder. With more than one account and no character, the dialog asks: a field lists the account numbers, those of the item's own characters first, with nothing chosen, and Apply layout is "not available" until one is chosen. The account's number is in the summary when there is more than one, in the message after applying, and in the name of the copy (`<account> gamevariable.xml`). Changed in review on 2026-12-22: the first version wrote the account played last |
+| 23 | A character with a settings file under more than one server folder | Refused: "This character has 2 files in the game's folder. The app writes only when there is one." |
+| 24 | By hand, the tick box of row 7 | None: the app writes nothing by hand. The steps start with "Close Black Desert." Each changed file is downloaded from its own button, in the step that says where it goes |
+| 25 | When the files are read | The account files when the dialog opens, the character's when Apply layout is pressed. A write refuses when a file's bytes or time of change differ from what was read |
+| 26 | `GameOption.txt` is missing or has no size | The dialog asks for the screen with the three fields of row 4 |
+| 27 | Where the result shows | Applied: the dialog closes and a message above the Library's cards says what was applied and where the copies are. Not applied: a message in the dialog, which stays open |
 
 Rows 1 to 19 were chosen when the work was planned, and rows 20 and 21 while
-the rules of the files were built. Rows 18 and 20 were changed in review on
+the rules of the files were built. Rows 22 to 27 were chosen while the dialog
+and the write were built. Rows 18 and 20 were changed in review on
 2026-12-22: the first version emptied such slots, which lost the user's
 skills and items.
 
@@ -76,6 +83,12 @@ skills and items.
 | 19 | Leave it: the text would say something the app no longer does |
 | 20 | Empty it (`SkillNo="0"`, `QuickEmpty`): a potion in a quick slot the layout does not use would be gone. Decision 0014, point 1, only hides such a slot, decision 0002, point 5, changes only what a write means to change, and both research tools write only the layout's own slots |
 | 21 | Take the BDO Codex ids: the other numbers are Codex ids too, but each of those was seen in a slot or written into one |
+| 22 | The account whose file changed last, which is the one played last: a guess the user never sees, into the wrong account's layouts when it is wrong |
+| 23 | Write each of the files: the app would change a file it cannot tell the use of |
+| 24 | The same tick box before Download: the download changes nothing by itself |
+| 25 | Read everything when Apply layout is pressed: the check would only cover a moment. Or compare the bytes only: a file the game wrote again with the same bytes would pass |
+| 26 | Not available without the size: the layout could not be applied with the folder connected |
+| 27 | A message in the dialog with a Close button: the dialog would stay over the page after its work is done |
 
 ## Consequences
 

@@ -177,3 +177,17 @@ export const SavedWithNoLayout = meta.story({
     actions: inLibrary('No layout to apply'),
   },
 })
+
+/** Mock 32: a layout with a skill in two cooldown slots says why it cannot be applied. */
+export const SavedCannotBeApplied = meta.story({
+  name: 'Saved, cannot be applied',
+  ...wide,
+  args: {
+    ...SavedForTwoCharacters.input.args,
+    problem: {
+      what: 'Red Rain is in two cooldown slots.',
+      fix: 'Open it to fix this, then you can apply it.',
+    },
+    actions: inLibrary('Apply layout'),
+  },
+})

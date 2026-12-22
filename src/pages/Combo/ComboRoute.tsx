@@ -33,6 +33,7 @@ import { useSaved } from '../../data/savedStore.ts'
 import { useKeyboard } from '../../data/userKeyboard.ts'
 import type { NotSavedReason } from '../../components/NotSavedMessage/NotSavedMessage.tsx'
 import { useOpenBuilder } from '../Builder/useOpenBuilder.ts'
+import { keepSpacing } from '../../data/lastSpacing.ts'
 import { ComboPage, type ComboPageProps, type ComboPageTab } from './ComboPage.tsx'
 import { UNLOCKED, type OpenState } from './openState.ts'
 import { runStep, usePageChange, type ChangeStep } from './usePageChange.ts'
@@ -66,6 +67,7 @@ function PageWithTab(
   return (
     <ComboPage
       {...page}
+      onSpacingChange={keepSpacing}
       builder={{
         unsaved: builder.unsaved,
         onOpen: () => {

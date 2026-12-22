@@ -23,18 +23,27 @@ never tried in the game is listed under "Unverified".
 ## What is built
 
 The rules of the files, as functions that take the text of a file and give
-the new text. The app has no screen that uses them yet, and writes no game
-file.
+the new text; the write; and the Apply layout dialog of the Library
+([app-screens.md](app-screens.md), "Applying a layout"). Importing keys is
+not built yet.
 
 | Module | Does |
 |---|---|
+| `src/data/applyLayout.ts` | the new text of each file from the user's choices; what the dialog can offer; by hand, checking a picked file and downloading the changed ones |
+| `src/data/gameWrite.ts` | the only code that writes a game file: the copy, the write, reading back |
+| `src/data/gameFolder.ts` | `readGame` and `applyToGame`: finds the files in the connected folder and runs the write. The folder's handle never leaves this module |
 | `src/data/gameFileText.ts` | a file as text with one character for each byte; finding a block and an entry; changing one attribute |
 | `src/data/accountFile.ts` | reading the screen, checking the account file, writing positions |
 | `src/data/characterFile.ts` | checking a character's file, writing its cooldown slots, quick slots and keys, reading its keys |
 | `src/data/skillNumbers.ts` | the number the game's files know a skill by |
 
-No function takes a folder or writes a file. Each one that changes a file
-gives the new text, or the reason it refuses.
+The four modules of the rules take no folder and write no file. Each
+function that changes a file gives the new text, or the reason it refuses.
+
+A game file is written only by `applyToGame`, which only the Apply layout
+button of the dialog calls, after the tick box "Black Desert is closed" and
+after the copy is read back. Nothing else in the game's folder is written
+outside `bdo-combo-data`.
 
 ## What is written where
 
@@ -91,7 +100,7 @@ and refuses with the reason.
 | the same slot twice in the layout | "The layout has Q3 twice." |
 | a skill with `quickslot: false` in a quick slot | "Heart Aiming cannot go in a quick slot." A skill number of a class with no data has no such field and is allowed |
 | two quick slots with the same key in `keys` (8 and ALT + 8 are two keys) | "Q3 and Q5 have the same key." |
-| a key for a quick slot outside 1 to 20 | "The layout has a key for a quick slot (number 21) the game does not have." |
+| a key for a quick slot outside 1 to 20, or one not written as a plain number ("01") | "The layout has a key for a quick slot (number 21) the game does not have." |
 | the width or height is not a whole number above 0, or the scale is not above 0 | "The size of the screen is not known." |
 | a key the game does not let a quick slot have | "Q7 has a key the game does not accept." |
 
@@ -248,7 +257,39 @@ window does not offer is given as it is: what uses the keys decides.
 `shortcutLines(text)` is the one reader of the block. `characterKeys` of
 `src/data/gameCharacters.ts`, for the key picker, uses it too.
 
-## The copy before a write
+## The write
+
+With the folder connected. `readGame`, `applyToGame` in `gameFolder.ts`, and
+`writeGameFiles` in `gameWrite.ts`.
+
+| Step | What happens | When it goes wrong |
+|---|---|---|
+| 1 | When the dialog opens: every account's `gamevariable.xml` is read and kept, as bytes with its time of change, and the screen is read from `GameOption.txt` | no size in the file: the dialog asks for the screen. The folder cannot be read: the dialog says so and nothing can be applied |
+| 2 | When Apply layout is pressed: the character's file is read, if a choice asks for it | no such file, or the character has a file under more than one server folder: refused, nothing written |
+| 3 | Every new text is worked out with the functions above | one refuses: nothing is written, and the reason shows |
+| 4 | Each file is read again and compared with step 1 or 2, bytes and time of change. A file with nothing to change is compared too | it differs: "The file changed since it was read." Nothing is written |
+| 5 | The copies are written and read back (below) | "The copy could not be made." Nothing is written, and the folder of that copy is removed |
+| 6 | Each game file is written, the account's first, then read back and compared | the write stops. The message names the file, says whether it was not written ("It is as it was.") or was written and could not be read back as meant ("written, but the app could not check it"), says which file was written before it, and names the folder of the copies |
+| 7 | The oldest folders of copies are removed, so that 10 are left. The copy of this write is never removed, whatever its name sorts as: the computer's clock may have been set back | they stay; the write still counts |
+
+- Which account: the character's. With no character, the only account of
+  the folder. With several accounts and no character, the one the user
+  chose in the dialog; the app never guesses (0041, row 22). `applyToGame`
+  refuses with "Choose an account first." when none is given.
+- The account's number is in the summary when the folder has more than one,
+  in the message after applying, and in the name of the account file's copy.
+- One write runs at a time, in every tab of the browser (a lock), and the
+  folder of its copies is always a new one. So a copy that fails only ever
+  removes a folder that this write made.
+- A file whose new text is the same as its old one is not written and gets
+  no copy. With nothing to write at all, the dialog says the files already
+  hold the layout.
+- After each press of Apply layout, whatever came of it, the files are read
+  anew for the next one.
+- A browser writes a file through a temporary one and puts it in place when
+  it is complete, so a write that fails part way leaves the old file.
+
+### The copy before a write
 
 The app copies each game file before it writes it (decision 0002, point 4).
 Where the copy goes is from 0041, row 8, which adds to decision 0033,
@@ -256,14 +297,45 @@ point 2:
 
 | Rule | Value |
 |---|---|
-| Where | `bdo-combo-data\game-backups\<date and time>\` |
-| What | each game file about to be written, with `account` or the character's number in front of its own name |
+| Where | `bdo-combo-data\game-backups\<date and time>\`, such as `2026-12-22 21-14-05`, in the computer's own time. A second later when that folder is there |
+| What | each game file about to be written, as it was read in step 1 or 2, with what it is and its number in front of its own name: `account 1000001 gamevariable.xml`, `character 2000001 gameVariable.xml` |
 | When | before the game file is written; read back and compared first |
-| Kept | the newest 10 folders |
+| Kept | the newest 10 folders, the one of this write always among them. Any folder inside `game-backups` named as a date and time counts as a copy, and can be removed with the oldest; a folder with another name is never removed |
+
+The app has no way to put a copy back (0041, row 9). The message after
+applying names the folder; the user copies the file back by hand, under its
+own name, without what is in front. The message for a file that was written
+and could not be checked says which copy goes back where.
+
+## By hand
+
+Without the folder (decision 0033, point 5). `checkPicked` and
+`changePicked` in `applyLayout.ts`.
+
+| Step | What happens |
+|---|---|
+| 1 | The user picks their own `gamevariable.xml`, and the character's `gameVariable.xml` when a choice asks for it. Each is read in the browser, as bytes |
+| 2 | A picked file must be named `gamevariable.xml`, in any case: the download and the steps use its name, so `gamevariable (1).xml` is refused with "Choose the file named gamevariable.xml. This one is named gamevariable (1).xml." The other option, always the game's own name whatever was picked, would hide that the user may have picked a wrong file |
+| 3 | A picked file is checked at once: the account's for its two blocks, the character's for the blocks its choices write (`ShortcutKey` only when the layout has keys). A file that fails cannot be used |
+| 4 | "Prepare the files" works out the new texts with the same functions as the write. One that refuses shows the reason, and no file can be downloaded. A picked file that can no longer be read: "The file could not be read. Choose it again." |
+| 5 | Nothing is downloaded yet. The dialog shows the steps: close the game, keep a copy of your own files, then one step for each file, then start the game |
+| 6 | Each file has its own button in its own step, named for what it is. Pressing it downloads that changed text, as bytes, under the picked file's own name. The step says where that file goes, and to give the download its right name first when the browser gave it another, such as one with "(1)" |
+
+Nothing is written to the disk by the app, and no script is downloaded. The
+two files have the same name but for one capital letter, and an older
+download can have the name already, so a browser can add "(1)" to either.
+That is why each file has its own button and its own step: the user tells
+them apart by the button and the folder, never by "(1)". The app says
+nothing about a download having happened: a browser can block one, and a
+page cannot know. `changePicked` works the texts out and downloads nothing;
+`checkPicked` results that come back out of order are dropped.
 
 ## Unverified
 
-None of this was tried in the game. The app has written no game file yet.
+None of this was tried in the game. The app has written only made-up files:
+in its tests, on the browser's private folder, and by hand once on the same
+kind of folder (2026-12-22). The owner tries it on a copy of the game's
+folder first.
 
 | What | Known |
 |---|---|
@@ -273,6 +345,7 @@ None of this was tried in the game. The app has written no game file yet.
 | Quick slots 11 to 20: `Index` 110 and 101 to 109, `QuickSlot10` to `QuickSlot19` | fitted by the order of the lines; not confirmed in game |
 | A quick slot that holds something else than a skill, and gets a skill from the layout | only `QuickEmpty` and `QuickSlotSkillData` are in `format.md`. The app keeps `Position`, `KeyboardKey` and `Memo` of any `Quick…` line, and refuses a line without the first two |
 | The numbers of Ankle Cutter, Ghost Step and Alert Stance | not in `combos.json`: [quickslot-skills.md](../docs/research/ninja-succession/quickslot-skills.md), "The number written into a slot" |
+| A tab that dies in the middle of a write | Chromium writes through a temporary file beside the target, `gamevariable.xml.crswap`, and can leave it there. Whether the game minds such a file in its folder is not known. The game file itself is then as it was |
 | Whether the game reads `Pos*`, `RelativePos*` or both | open in `format.md`; the app writes both, in step |
 
 ## Open questions
@@ -282,6 +355,24 @@ Each has the default taken, from
 which the owner has not accepted.
 
 - Is all of decision 0041 accepted? Default: built on as written.
+- Are mocks 69 to 72 approved? Default: built from as drawn.
+- Which character is chosen at the start. Default: the first of the list,
+  which is the item's own first character when it has one (row 13). The
+  other option chooses none, so the user always picks.
+- Which account is chosen at the start, with several accounts and no
+  character. Default: none; the accounts of the item's own characters are
+  only listed first (row 22). The other option preselects that account.
+- A character with a settings file under more than one server folder.
+  Default: refused, nothing is written (row 23). The other option writes
+  each of them.
+- A layout with no skill in any slot can be applied: it hides all 40 slots.
+  Default: allowed, and the summary says "the 0 with a skill are shown, the
+  other 40 hidden". The other option makes its button "not available".
+- By hand there is no tick box: the steps say to close the game first
+  (row 24). The other option asks for the tick before Download too.
+- The time of a file is compared as well as its bytes, so a file the game
+  wrote again with the same bytes is refused. The other option compares
+  only the bytes.
 - Does the game read a preset written with the game closed, and is
   `UISettingPreset0` Preset 1? Default: presets are offered, with a line that
   says it was not tried (row 6).
@@ -293,6 +384,13 @@ which the owner has not accepted.
   It is hidden, but a quick slot's key can still fire it. Default: kept
   (rows 18 and 20). The other option empties it, and loses what the user had
   there.
+- The same skill in two cooldown slots of the character. Slots the layout
+  does not use keep what the character has. So when the layout puts a skill
+  in C1 and the character already had it in C6, which is now hidden, the
+  character's file ends with that skill in both. What the game does with
+  that is not known. Default: left as it is. The other option empties only a
+  slot the layout does not list when it holds a skill the layout places
+  elsewhere.
 - Putting a copy of a game file back. Default: the app has no way to; the
   user copies the file back by hand (row 9).
 - The input guide (`SkillCoolTimeMemo`). Default: not written (row 10).

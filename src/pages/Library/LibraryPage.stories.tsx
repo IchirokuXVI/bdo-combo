@@ -15,7 +15,7 @@ import {
 } from '../../data/savedRecords.ts'
 import { sampleFace } from '../../components/CharacterCard/sampleFace.ts'
 import type { BringBackRefusal } from '../../components/ChangesDialog/ChangesDialog.tsx'
-import type { ChooseResult } from '../../data/gameFolder.ts'
+import type { Applied, ChooseResult } from '../../data/gameFolder.ts'
 import { LibraryPage, type LibraryFolder, type LibraryPageProps } from './LibraryPage.tsx'
 
 // The real C1, B3 and freestyle layout, saved one minute apart, and an empty
@@ -51,6 +51,10 @@ const combo = (id: string, characters: string[]) => {
 }
 const freestyle = LAYOUTS.layouts.find((one) => one.id === 'ninja-succession:freestyle')!
 const all = people.map(({ id }) => id)
+// The freestyle layout with the skill of its first cooldown slot in a second one.
+const freeSlot = [...Array(20).keys()].find((n) => !freestyle.cd.some(({ slot }) => slot === n))!
+const twice = { ...freestyle, cd: [...freestyle.cd, { ...freestyle.cd[0], slot: freeSlot, dx: 0, dy: 0 }] }
+const withDuplicate = saveLayout([], twice, { name: 'Layout with a skill twice', characters: [] }, next())
 const records: SavedRecord[] = [
   ...people,
   newLayout({ name: 'New layout', class: 'Warrior', spec: 'Awakening', characters: [] }, next()),
@@ -153,6 +157,23 @@ const meta = preview.meta({
       }),
       onBringBack: fn(async (): Promise<BringBackRefusal | undefined> => undefined),
     },
+    applying: {
+      startSpacing: () => ({ rows: 0, columns: 0 }),
+      startScreen: () => ({ width: 2560, height: 1440, uiScale: 1 }),
+      readGame: async () => ({
+        screen: { width: 3440, height: 1440, uiScale: 1 },
+        accounts: ['1'],
+      }),
+      onApply: fn(
+        async (): Promise<Applied> => ({
+          kind: 'applied',
+          account: '1',
+          copy: 'bdo-combo-data\\game-backups\\2026-12-22 21-14-05',
+        }),
+      ),
+      onCheck: fn(async (): Promise<string | undefined> => undefined),
+      onChange: fn(async () => ({ files: [] })),
+    },
   },
 })
 
@@ -206,6 +227,52 @@ export const RemoveAnItem = meta.story({
     await userEvent.click(canvas.getByRole('button', { name: 'Remove' }))
     await expect(canvas.queryByRole('link', open)).toBeNull()
     await expect(canvas.getByRole('main')).toHaveFocus()
+  },
+})
+
+/** Mock 32: a layout with a skill in two cooldown slots says why, and cannot be applied. */
+export const LayoutThatCannotBeApplied = meta.story({
+  name: 'A layout that cannot be applied',
+  args: { items: libraryItems([...records, ...withDuplicate], characters) },
+  play: async ({ canvas }) => {
+    const card = within(
+      canvas.getByRole('heading', { name: 'Layout with a skill twice' }).closest('article')!,
+    )
+    await expect(card.getByText(/is in two cooldown slots\.$/)).toBeVisible()
+    await expect(card.getByRole('button', { name: 'Apply layout' })).toBeDisabled()
+  },
+})
+
+/** With the folder the app writes the files, and the page says what was applied and where the copy is. */
+export const ApplyALayout = meta.story({
+  name: 'Apply a layout',
+  args: { folder: connected },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(
+      canvas.getByRole('button', { name: `Apply layout of ${freestyle.name}` }),
+    )
+    const dialog = within(await canvas.findByRole('dialog', { name: 'Apply layout' }))
+    await dialog.findByText('3440 x 1440, interface scale 100%')
+    await userEvent.click(dialog.getByRole('switch', { name: /cooldown slots/ }))
+    await userEvent.click(dialog.getByRole('checkbox', { name: 'Black Desert is closed' }))
+    await userEvent.click(dialog.getByRole('button', { name: 'Apply layout' }))
+    await waitFor(() => expect(canvas.queryByRole('dialog')).toBeNull())
+    await expect(
+      canvas.getByText('Applied to General of account 1, and to Sample Ninja A.'),
+    ).toBeVisible()
+  },
+})
+
+/** Without the folder the same button asks for the user's own file. */
+export const ApplyByHand = meta.story({
+  name: 'Apply a layout by hand',
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(
+      canvas.getByRole('button', { name: `Apply layout of ${freestyle.name}` }),
+    )
+    const dialog = within(await canvas.findByRole('dialog', { name: 'Apply layout' }))
+    await expect(dialog.getByRole('button', { name: 'Choose your gamevariable.xml' })).toBeVisible()
+    await expect(dialog.queryByRole('checkbox', { name: 'Black Desert is closed' })).toBeNull()
   },
 })
 
