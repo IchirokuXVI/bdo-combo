@@ -12,6 +12,12 @@ export type PageHeaderProps = {
   back?: ReactNode
   /** One line of text under the title line, such as help or what the page holds. */
   details?: ReactNode
+  /**
+   * Fields under the title line, such as the combo builder's Class. On a
+   * phone they share one panel with the actions: the fields, then the
+   * actions in two columns, the last one across both (mock 68).
+   */
+  fields?: ReactNode
 }
 
 /**
@@ -20,13 +26,27 @@ export type PageHeaderProps = {
  * it. It knows no page; each page passes its own parts. The full screen view
  * has no header.
  */
-export function PageHeader({ title, emblem, actions, back, details }: PageHeaderProps) {
+export function PageHeader({
+  title,
+  emblem,
+  actions,
+  back,
+  details,
+  fields,
+}: PageHeaderProps) {
   return (
     <div className={styles.band}>
       <div className={styles.header}>
         <div className={styles.emblem}>{emblem}</div>
         <h1 className={styles.title}>{title}</h1>
-        {actions && <div className={styles.actions}>{actions}</div>}
+        {fields ? (
+          <div className={styles.panel}>
+            <div className={styles.fields}>{fields}</div>
+            {actions && <div className={`${styles.actions} ${styles.panelActions}`}>{actions}</div>}
+          </div>
+        ) : (
+          actions && <div className={styles.actions}>{actions}</div>
+        )}
         <div aria-hidden="true" className={styles.line} />
         {(back || details) && (
           <div className={styles.under}>

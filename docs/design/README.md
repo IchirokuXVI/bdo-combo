@@ -8,7 +8,7 @@ Where the design and a spec disagree, the spec wins.
 ## Reading it
 
 - **To look at it:** open a page in a browser. Make the window 1440 px wide,
-  390 for the phone pages (15, 16, 25, 50, 51, 52, 59), or 844 x 390 for page 26.
+  390 for the phone pages (15, 16, 25, 50, 51, 52, 59, 68), or 844 x 390 for page 26.
 - **To build from it:** read the page's HTML. Spacing and layout are in the
   styles; shared values are in
   [design-standard.md](../../specs/design-standard.md). Build shared
@@ -25,7 +25,11 @@ and the messages. Nor is screen 53: it collects where the texts of the skills
 are shown and chosen. The drawn heads in screens 43 and 58 stand for the face pictures of
 the game's folder. Screen 58 is screen 43 with one card per state of the
 class and spec the app finds; its card replaces the card of screen 43. Screen 59 is the same card on a
-phone, which replaces the card of screen 52.
+phone, which replaces the card of screen 52. Screens 60 to 68 are later
+states of the combo builder; where they differ from 5 and 20 to 22 (the
+header, the order of Buffs and Checks, how the combo's icons are laid out),
+60 to 68 win. In 65 Ninja Step and Ankle Cutter are drawn with their codes;
+the app shows the icon where it has one.
 
 The combos, layouts and numbers shown are examples. Some of them (Easy loop,
 Cancel loop and others) are no longer in the data. Real content comes from
@@ -63,5 +67,5 @@ Every screen also needs [app-screens.md](../../specs/app-screens.md),
 | Applying a layout | 7, 8, 32 | 0012, 0014, 0020 |
 | Importing keybinds | 28 | 0014 |
 | Changing the combo or the layout | 9, 17 | 0013 |
-| Combo builder | 5, 20, 21, 22 | 0013, 0016 |
+| Combo builder | 5, 20, 21, 22, 60 to 68 | 0013, 0016, 0039, 0040 |
 | Design standard | 27 | 0019 |

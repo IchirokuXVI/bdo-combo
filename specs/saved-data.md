@@ -27,6 +27,7 @@ browser's storage), `src/data/snapshots.ts` (files with many records),
 | IndexedDB `bdo-combo`, store `remembered` | `screenshot <image id>` | the user's image, its smaller copy and its size; not a record, so neither export nor the folder has it |
 | the same store | `folder`, `lastCopy` | the folder the user chose, and when the two sides were last the same; not records |
 | the same store | `characters` | the characters of the game's folder when it was read last, in the game's order, each with the class and spec the app found; see "What the app finds". Not records, so neither export nor the folder has them |
+| local storage | `bdo-combo:builder` | the combo being built: class and spec, the steps as a `seq` with its `~`, Loop, Allow waits, Buff damage bonus, the effects up with their seconds left as typed, and the id of the combo it was opened from. Not a record, so neither export nor the folder has it. An entry that cannot be read starts an empty combo; one that names a skill the files do not have keeps its class with no steps. Undo is not kept ([decision 0040](decisions/0040-undo-and-reset-in-the-combo-builder.md)) |
 | session storage | `bdo-combo:search:browse`, `bdo-combo:search:library` | the last filters of the page, for the back link; not a record |
 
 ## A record

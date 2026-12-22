@@ -1,0 +1,119 @@
+@use '../../styles/mixins' as *;
+
+// On a phone the emblem is smaller, so "Combo builder" fits beside it on one line (mock 68).
+.emblem {
+  display: block;
+
+  @include phone {
+    zoom: 0.62;
+  }
+}
+
+.page {
+  box-sizing: border-box;
+  max-width: var(--width-page);
+  margin: 0 auto;
+  padding: var(--space-24) var(--space-24) var(--space-48);
+
+  @include phone {
+    padding: var(--space-16) var(--space-16) var(--space-48);
+  }
+}
+
+// The combo: figures and switches, the bar of the selected skill, the steps.
+.combo {
+  margin-bottom: var(--space-24);
+  padding: var(--space-24);
+  border-radius: var(--corner-panel);
+  background: var(--color-panel);
+
+  @include phone {
+    padding: var(--space-16);
+  }
+
+  > [role='toolbar'] {
+    margin: var(--space-16) 0 var(--space-24);
+  }
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-12) var(--space-48);
+}
+
+.switches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-24);
+  margin-left: auto;
+
+  @include phone {
+    width: 100%;
+    margin-left: 0;
+  }
+}
+
+.message {
+  margin: var(--space-16) 0 0;
+  padding: var(--space-12) var(--space-16);
+  border-left: var(--line-3) solid var(--color-border);
+  border-radius: var(--corner-control);
+  background: var(--color-raised);
+}
+
+.problem {
+  border-left-color: var(--color-in-use);
+}
+
+// The lists, then Buffs and Checks; one column on a phone.
+.columns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-32);
+}
+
+.lists {
+  flex: 999 1 var(--width-builder-lists);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.side {
+  flex: 1 1 var(--width-builder-side);
+  min-width: 0;
+
+  > h2:first-child {
+    margin-top: 0;
+  }
+
+  > fieldset {
+    margin-top: var(--space-16);
+  }
+}
+
+.search {
+  max-width: var(--width-search-field);
+}
+
+.heading {
+  @include title-font(var(--text-22));
+  margin: var(--space-24) 0 var(--space-12);
+  line-height: 1.2;
+}
+
+.loading,
+.none {
+  color: var(--color-quiet-text);
+}
+
+.readerOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

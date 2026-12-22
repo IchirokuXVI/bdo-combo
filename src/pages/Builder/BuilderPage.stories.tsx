@@ -1,0 +1,219 @@
+import { expect, fn, within } from 'storybook/test'
+import preview from '../../../.storybook/preview'
+import combosFile from '../../../docs/research/ninja-succession/combos.json'
+import { emptyBuilder, type KeptBuilder } from '../../data/builderKept.ts'
+import { fromSeq, placeWaits } from '../../data/comboBuilder.ts'
+import { methodData } from '../../data/dpsMethod.ts'
+import type { CombosFile } from '../../data/researchData.ts'
+import { NINJA_SUCCESSION_SKILLS } from '../../data/skillData.ts'
+import { BuilderPage } from './BuilderPage.tsx'
+
+const data = methodData(NINJA_SUCCESSION_SKILLS, (combosFile as CombosFile).skills)
+
+/** Mock 5 and the first worked example of plan 13: Melee AP +20 up for 6 s. */
+const MOCK_5 = 'SS FB RR SF FC BH BM GC SS M'
+const AP_UP = { AP: { up: true, seconds: '6' } }
+
+/** A kept Ninja combo, with its waits written as the builder writes them. */
+function ninja(seq: string, { loop = false, waits = false } = {}): KeptBuilder {
+  let steps = fromSeq(seq)
+  if (waits) steps = placeWaits(steps, loop, data, loop ? {} : { effectsUp: { AP: 6 } })
+  return { ...emptyBuilder(), steps, loop, waits, effectsUp: AP_UP }
+}
+
+/** The row of a string or a skill, by its name. */
+function row(list: HTMLElement, name: string) {
+  return within(list).getByText(name, { exact: true }).closest('button')!
+}
+
+const meta = preview.meta({
+  component: BuilderPage,
+  parameters: { layout: 'fullscreen' },
+  args: { initial: emptyBuilder(), onKeep: fn() },
+})
+
+/** Mock 60: nothing added yet; Undo, Reset combo and Save combo are not available. */
+export const Empty = meta.story({
+  play: async ({ args, canvas, userEvent }) => {
+    await expect(canvas.getByRole('button', { name: 'Undo' })).toBeDisabled()
+    await expect(canvas.getByRole('button', { name: 'Reset combo' })).toBeDisabled()
+    const save = canvas.getByRole('button', { name: 'Save combo' })
+    await expect(save).toBeDisabled()
+    await expect(save).toHaveAccessibleDescription('Add a skill first.')
+    await expect(canvas.getByText('No skills yet')).toBeVisible()
+
+    await userEvent.click(row(canvas.getByRole('list', { name: 'Single skills' }), 'Fatal Blow'))
+    await expect(canvas.getByRole('button', { name: /^1\. Fatal Blow/ })).toBeVisible()
+    await expect(canvas.getByRole('status')).toHaveTextContent('Fatal Blow added')
+    await expect(args.onKeep).toHaveBeenLastCalledWith(
+      expect.objectContaining({ steps: [{ skill: 'FB', wait: false }] }),
+    )
+
+    await userEvent.click(canvas.getByRole('button', { name: 'Undo' }))
+    await expect(canvas.getByText('No skills yet')).toBeVisible()
+    await expect(canvas.getByRole('button', { name: 'Undo' })).toBeDisabled()
+  },
+})
+
+/**
+ * Plan 13, check of part B: mock 5 built by pressing rows, with Melee AP +20
+ * up for 6 s; the second Shadow Slash moved to step 4 (mock 21); then waits
+ * allowed (mock 63). The figures are the worked examples of dps-method.md.
+ */
+export const BuildTheWorkedExample = meta.story({
+  name: 'Build the worked example',
+  args: { initial: { ...emptyBuilder(), effectsUp: AP_UP } },
+  play: async ({ canvas, userEvent }) => {
+    const singles = canvas.getByRole('list', { name: 'Single skills' })
+    for (const name of [
+      'Shadow Slash',
+      'Fatal Blow',
+      'Red Rain',
+      'Shuriken Flight',
+      'Fox Claw',
+      'Beheading the Dead',
+      'Black Moonlight',
+      'Ghost Claw',
+      'Shadow Slash',
+      'Shuriken Malice',
+    ]) {
+      await userEvent.click(row(singles, name))
+    }
+    await expect(canvas.getByText('97,696')).toBeVisible()
+    await expect(canvas.getByText('5.74 s')).toBeVisible()
+    await expect(canvas.getByText('560,513%')).toBeVisible()
+
+    await userEvent.click(canvas.getByRole('button', { name: /^9\. Shadow Slash/ }))
+    for (let i = 0; i < 5; i++) {
+      await userEvent.click(canvas.getByRole('button', { name: 'Earlier' }))
+    }
+    await expect(canvas.getByText('69,879')).toBeVisible()
+    await expect(canvas.getByText('1.76 s')).toBeVisible()
+    await expect(canvas.getByText('3 of 10')).toBeVisible()
+    await expect(canvas.getByText('The combo breaks at step 4.')).toBeVisible()
+
+    await userEvent.click(canvas.getByRole('switch', { name: 'Allow waits' }))
+    await expect(canvas.getByText('1.2 s')).toBeVisible()
+    await expect(canvas.getByText('78,665')).toBeVisible()
+    await expect(canvas.getByText('7.13 s')).toBeVisible()
+    await expect(canvas.getByText('A wait was added before step 4.')).toBeVisible()
+
+    await userEvent.click(canvas.getByRole('button', { name: 'Undo' }))
+    await expect(canvas.getByText('69,879')).toBeVisible()
+    await expect(canvas.getByRole('switch', { name: 'Allow waits' })).not.toBeChecked()
+  },
+})
+
+/** Mock 5: the combo kept from an earlier visit. */
+export const Combo = meta.story({ args: { initial: ninja(MOCK_5) } })
+
+/** Reset combo empties the combo; Undo brings it back, and is then not available. */
+export const ResetAndUndo = meta.story({
+  name: 'Reset combo, then Undo',
+  args: { initial: ninja(MOCK_5) },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Reset combo' }))
+    await expect(canvas.getByText('No skills yet')).toBeVisible()
+    await expect(canvas.getByRole('button', { name: 'Reset combo' })).toBeDisabled()
+
+    await userEvent.click(canvas.getByRole('button', { name: 'Undo' }))
+    await expect(canvas.getByRole('button', { name: /^10\. Shuriken Malice/ })).toBeVisible()
+    await expect(canvas.getByText('97,696')).toBeVisible()
+    await expect(canvas.getByRole('button', { name: 'Undo' })).toBeDisabled()
+  },
+})
+
+/** Changing the class asks first, then empties the combo and what Undo remembers. */
+export const ChangeTheClass = meta.story({
+  name: 'Change the class',
+  args: { initial: ninja(MOCK_5) },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: /^3\. Red Rain/ }))
+    await userEvent.click(canvas.getByRole('button', { name: 'Remove' }))
+    const field = canvas.getByRole('combobox', { name: 'Class' })
+    await userEvent.click(field)
+    await userEvent.click(canvas.getByRole('option', { name: 'Kunoichi, Awakening' }))
+    const dialog = canvas.getByRole('dialog', { name: 'Replace the combo you are building?' })
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }))
+    await expect(field).toHaveTextContent('Ninja, Succession')
+    await expect(canvas.getByRole('button', { name: /^9\. Shuriken Malice/ })).toBeVisible()
+
+    await userEvent.click(field)
+    await userEvent.click(canvas.getByRole('option', { name: 'Kunoichi, Awakening' }))
+    await userEvent.click(canvas.getByRole('button', { name: 'Change class' }))
+    await expect(field).toHaveTextContent('Kunoichi, Awakening')
+    await expect(canvas.getByText('No skills yet')).toBeVisible()
+    await expect(canvas.getByRole('button', { name: 'Undo' })).toBeDisabled()
+    await expect(await canvas.findByRole('list', { name: 'Skills' })).toBeVisible()
+  },
+})
+
+/** Mock 61: a loop with a wait back to the start, drawn after the last skill. */
+export const LoopWithAWait = meta.story({
+  name: 'Loop with a wait',
+  args: { initial: ninja(MOCK_5, { loop: true, waits: true }) },
+})
+
+/** Mock 62: a loop that cannot start again; no skill turns grey. */
+export const LoopThatCannotRestart = meta.story({
+  name: 'Loop that cannot restart',
+  args: { initial: ninja('BM GC SS FB RR SF FC BH M', { loop: true }) },
+})
+
+/** Mock 63: waits on, a wait of 1.2 s before step 4. */
+export const WaitsOn = meta.story({
+  name: 'Waits on',
+  args: { initial: ninja('SS FB RR SS SF FC BH BM GC M', { waits: true }) },
+})
+
+/** Mock 64: forty skills wrap in columns. */
+export const FortySkills = meta.story({
+  name: '40 skills',
+  args: {
+    initial: ninja(
+      'BH1 M FB SS HA EM BS FC BM GC SF M ST CT DC MD SM FB RR M EM SS FB RR SF FC BH BM GC SS M FB SS M EM BS SF GC CT SM',
+      { waits: true },
+    ),
+  },
+})
+
+/** Mock 65: Ninja Step and Ankle Cutter have no timings and change no figure. */
+export const SkillsWithNoTimings = meta.story({
+  name: 'Skills with no timings',
+  args: { initial: ninja('SS FB RR SF NS FC BH BM GC SS M AC') },
+})
+
+/** Mock 66: Kunoichi has no research: skills by name, only "Skills". */
+export const AClassWithNoData = meta.story({
+  name: 'A class with no data',
+  args: {
+    initial: {
+      ...emptyBuilder({ class: 'Kunoichi', spec: 'Awakening' }),
+      steps: fromSeq('2142 3110 2128 2127 2120'),
+      loop: true,
+    },
+  },
+  play: async ({ canvas }) => {
+    await expect(await canvas.findByRole('list', { name: 'Skills' })).toBeVisible()
+    await expect(canvas.queryByRole('heading', { name: 'Strings' })).toBeNull()
+    await expect(canvas.queryByRole('switch', { name: 'Allow waits' })).toBeNull()
+    await expect(canvas.queryByRole('heading', { name: 'Checks' })).toBeNull()
+  },
+})
+
+/** Mock 67: the longest skill name of the table, Wizard. */
+export const LongestName = meta.story({
+  name: 'Longest skill name',
+  args: {
+    initial: {
+      ...emptyBuilder({ class: 'Wizard', spec: 'Succession' }),
+      steps: fromSeq('5312'),
+    },
+  },
+})
+
+/** Mock 68: one column on a phone. */
+export const Phone = meta.story({
+  globals: { viewport: { value: 'phone' } },
+  args: { initial: ninja(MOCK_5) },
+})

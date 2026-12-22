@@ -2,6 +2,7 @@
 
 Status: accepted
 Date: 2026-12-21
+Point 5 replaced by [0040](0040-undo-and-reset-in-the-combo-builder.md), 2026-12-21
 Decided by: project owner (answers of 2026-12-21 to the questions of the
 plan for the combo builder; this record written by the agent)
 

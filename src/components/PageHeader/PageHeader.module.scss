@@ -16,6 +16,7 @@
   grid-template-areas:
     'emblem title actions'
     'emblem line line'
+    'emblem fields fields'
     'emblem under under';
   column-gap: var(--space-16);
   box-sizing: border-box;
@@ -75,6 +76,52 @@
     flex-wrap: wrap;
     min-height: 0;
     margin: 0 0 var(--space-4);
+  }
+}
+
+// Fields and actions: two places of the grid on a computer, one panel on a phone.
+.panel {
+  display: contents;
+
+  @include phone {
+    grid-area: actions;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+    margin: var(--space-12) 0 var(--space-8);
+    padding: var(--space-12);
+    border: var(--line-1) solid var(--color-line);
+    border-radius: var(--corner-panel);
+    background: linear-gradient(180deg, var(--color-raised), var(--color-panel));
+  }
+}
+
+.fields {
+  grid-area: fields;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding-top: var(--space-12);
+
+  @include phone {
+    display: block;
+    padding-top: 0;
+  }
+}
+
+.panelActions {
+  @include phone {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin: 0;
+
+    > * {
+      width: 100%;
+    }
+
+    > :last-child {
+      grid-column: 1 / -1;
+    }
   }
 }
 

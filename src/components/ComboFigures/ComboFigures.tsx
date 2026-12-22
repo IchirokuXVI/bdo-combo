@@ -13,14 +13,19 @@ export type Figures = {
   timed: boolean
   /** Steps of the combo. */
   skills: number
+  /**
+   * Steps counted for the figures, when the combo breaks before its end:
+   * the grey steps of the combo builder are not counted (mock 21).
+   */
+  counted?: number
 }
 
 export type ComboFiguresProps = { figures: Figures }
 
 /**
  * A combo's figures in one row: DPS as the main number, then duration, total
- * damage and skills. A missing figure is left out, and the first one there
- * is the main number (dps-method.md, "What is shown when data is missing").
+ * damage and skills, or "3 of 10" skills counted when the combo breaks.
+ * A missing figure is left out, and the first one there is the main number (dps-method.md, "What is shown when data is missing").
  * Damage with no times is the plain sum of the skills and says so. Cards
  * show their figures with `Card`'s numbers.
  */
@@ -38,7 +43,11 @@ export function ComboFigures({ figures }: ComboFiguresProps) {
       label: figures.timed ? 'Total damage' : 'Total damage, without buffs',
     })
   }
-  shown.push({ value: String(figures.skills), label: 'Skills' })
+  if (figures.counted !== undefined && figures.counted < figures.skills) {
+    shown.push({ value: `${figures.counted} of ${figures.skills}`, label: 'Skills counted' })
+  } else {
+    shown.push({ value: String(figures.skills), label: 'Skills' })
+  }
 
   return (
     <dl className={styles.figures}>
