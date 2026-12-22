@@ -33,7 +33,7 @@ the app shows the icon where it has one.
 
 Screens 69 to 72 are Apply layout as it is built. They were drawn while the
 owner was away, from [decision 0041](../../specs/decisions/0041-applying-a-layout-and-importing-keys.md),
-which is `proposed`. The owner approved them on 2026-12-22, 69 with changes
+which the owner accepted on 2026-12-22. The owner approved them the same day, 69 with changes
 to its texts: no line about what was not tried in the game, no "Also" in
 front of the two choices, and a longer line under "Is the game closed?".
 The pages here have those changes, and 70 to 72 have them where they repeat
@@ -50,7 +50,7 @@ Library.
 
 Screens 73 to 75 are Import my keybinds as it is built, where screen 28
 does not draw it. They were drawn while the owner was away, from the same
-`proposed` decision; the owner approved them on 2026-12-22. Screen 28 is
+decision; the owner approved them on 2026-12-22. Screen 28 is
 approved and stays the target for the dialog with a character chosen; in the
 built dialog the table's title is "Keys of the quick slots on this layout",
 which the owner approved on 2026-12-22 in place of screen 28's wording.
@@ -94,8 +94,8 @@ Every screen also needs [app-screens.md](../../specs/app-screens.md),
 | Characters | 43, 44, 45, 52, 58, 59 | 0033, 0034, 0038 |
 | Backups | 46, 47, 48, 49, 51 | 0032 |
 | Library, phone | 50 | 0012, 0034 |
-| Applying a layout | 7, 8, 32, 69, 70, 71, 72 | 0012, 0014, 0020, 0033, 0041 (`proposed`) |
-| Importing keybinds | 28, 73, 74, 75 | 0014, 0037, 0041 (`proposed`) |
+| Applying a layout | 7, 8, 32, 69, 70, 71, 72 | 0012, 0014, 0020, 0033, 0041 |
+| Importing keybinds | 28, 73, 74, 75 | 0014, 0037, 0041 |
 | Changing the combo or the layout | 9, 17 | 0013 |
 | Combo builder | 5, 20, 21, 22, 60 to 68 | 0013, 0016, 0039, 0040 |
 | Design standard | 27 | 0019 |

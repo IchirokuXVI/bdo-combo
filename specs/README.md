@@ -65,7 +65,7 @@ Research findings are not specs. They live in
 | [0038](decisions/0038-class-and-spec-of-a-character.md) | The app finds the class and spec of a character, and a name is optional | accepted |
 | [0039](decisions/0039-how-the-combo-builder-checks-a-combo.md) | How the combo builder checks, keeps and scores a combo | accepted |
 | [0040](decisions/0040-undo-and-reset-in-the-combo-builder.md) | Undo and Reset combo in the combo builder, in place of "Start from" | accepted |
-| [0041](decisions/0041-applying-a-layout-and-importing-keys.md) | How a layout is applied to the game, and how keys are imported | proposed |
-| [0042](decisions/0042-skills-in-a-layout-of-any-class.md) | Skills in a layout of a class with no research | proposed |
+| [0041](decisions/0041-applying-a-layout-and-importing-keys.md) | How a layout is applied to the game, and how keys are imported | accepted |
+| [0042](decisions/0042-skills-in-a-layout-of-any-class.md) | Skills in a layout of a class with no research | accepted |
 
 Template: [decisions/TEMPLATE.md](decisions/TEMPLATE.md)

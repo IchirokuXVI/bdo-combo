@@ -115,11 +115,10 @@ Also from building it (agent, 2026-12-19):
 
 ## Skills in a layout of a class with no research
 
-Built by an agent on 2026-12-22 while the owner was away, from
-[decision 0027](decisions/0027-combos-and-layouts-without-skill-data.md),
-point 1, which is accepted, and from
-[decision 0042](decisions/0042-skills-in-a-layout-of-any-class.md), which is
-`proposed`. A class with no research is one with no `combos.json`, such as
+From [decision 0027](decisions/0027-combos-and-layouts-without-skill-data.md),
+point 1, and
+[decision 0042](decisions/0042-skills-in-a-layout-of-any-class.md), which
+the owner accepted on 2026-12-22. A class with no research is one with no `combos.json`, such as
 "Kunoichi, Awakening" or "Ninja, Awakening". The window is the one of mocks
 30 and 33; no mock draws it for such a class.
 
@@ -498,12 +497,12 @@ Agent, 2026-12-20, from the build: the texts of the last four rows, the dot,
 
 ## Import my keybinds
 
-Built by an agent on 2026-12-22 while the owner was away, from decisions
-[0014](decisions/0014-user-can-change-quickslot-keybinds.md), point 3, and
-[0037](decisions/0037-quick-slot-keys.md), which are accepted, and from
-[decision 0041](decisions/0041-applying-a-layout-and-importing-keys.md),
-rows 15 to 17 and 28 to 34, which is `proposed`. Mock 28 is approved. Mocks
-73 to 75 draw what it lacks; the owner has not approved them yet. The rules
+From decisions
+[0014](decisions/0014-user-can-change-quickslot-keybinds.md), point 3,
+[0037](decisions/0037-quick-slot-keys.md) and
+[0041](decisions/0041-applying-a-layout-and-importing-keys.md),
+rows 15 to 17 and 28 to 34. Mock 28 is approved. Mocks
+73 to 75 draw what it lacks; the owner approved them on 2026-12-22. The rules
 are in `src/data/importKeys.ts`.
 
 | Detail | Rule |
@@ -625,16 +624,16 @@ Added while building it, 2026-12-19 (agent):
 
 ## Applying a layout
 
-Built by an agent on 2026-12-22 while the owner was away, from the accepted
-decisions [0002](decisions/0002-ui-layout-editing.md),
+From decisions [0002](decisions/0002-ui-layout-editing.md),
 [0005](decisions/0005-saved-ui-designs.md),
 [0012](decisions/0012-library-save-and-apply.md),
 [0014](decisions/0014-user-can-change-quickslot-keybinds.md),
-[0033](decisions/0033-game-folder-from-the-browser.md) and
-[0034](decisions/0034-saved-once-for-several-characters.md), and from
-[decision 0041](decisions/0041-applying-a-layout-and-importing-keys.md),
-which is `proposed`. Mocks 69 to 72 draw it; the owner approved them on
-2026-12-22, 69 with changes to its texts, which this table has. What is written into which file, and the write itself, are in
+[0033](decisions/0033-game-folder-from-the-browser.md),
+[0034](decisions/0034-saved-once-for-several-characters.md) and
+[0041](decisions/0041-applying-a-layout-and-importing-keys.md), which the
+owner accepted on 2026-12-22. Mocks 69 to 72 draw it; the owner approved
+them the same day, 69 with changes to its texts, which this table has. What
+is written into which file, and the write itself, are in
 [applying-a-layout.md](applying-a-layout.md).
 
 | Detail | Rule |
@@ -729,8 +728,9 @@ or spec the user picks is saved also when it is the one found.
   left so; the saved combo itself is not changed.
 
 - Skills in a layout of a class with no research, from
-  [decision 0042](decisions/0042-skills-in-a-layout-of-any-class.md), which
-  the owner has not accepted. Each has the default taken:
+  [decision 0042](decisions/0042-skills-in-a-layout-of-any-class.md). The
+  owner accepted it on 2026-12-22 without speaking of these; each has the
+  default taken:
   - Which skills the window lists. Default: one row for each skill, as the
     combo builder (row 1). The other option: every rank of every skill.
   - What the slot saves. Default: the skill number, as text (row 2). The
@@ -749,8 +749,9 @@ or spec the user picks is saved also when it is the one found.
     with the number in place of the icon. The other option: a drawing first.
 
 - Import my keybinds, from
-  [decision 0041](decisions/0041-applying-a-layout-and-importing-keys.md),
-  which the owner has not accepted. Each has the default taken:
+  [decision 0041](decisions/0041-applying-a-layout-and-importing-keys.md).
+  The owner accepted it on 2026-12-22 without speaking of these; each has
+  the default taken:
   - Which quick slots the import covers. Default: every quick slot on the
     layout, with or without a skill (row 28). The other option: only those
     with a skill.

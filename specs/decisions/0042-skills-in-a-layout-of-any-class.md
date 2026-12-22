@@ -1,9 +1,10 @@
 # 0042: Skills in a layout of a class with no research
 
-Status: proposed
+Status: accepted
 Date: 2026-12-22
-Decided by: not decided yet. Written by an agent while the owner was away;
-the owner accepts it, or changes it, row by row.
+Decided by: project owner, 2026-12-22 (written by an agent while the owner
+was away; the owner then answered some rows, which say so, and accepted the
+record)
 
 ## Context
 
@@ -18,7 +19,8 @@ each choice below was taken as a default.
 
 ## Decision
 
-Each row is one default. None is binding until the owner accepts this record.
+Each row was taken as a default while the work was done. The owner accepted
+the record on 2026-12-22.
 
 | No. | Topic | Default |
 |---|---|---|
@@ -46,8 +48,7 @@ Each row is one default. None is binding until the owner accepts this record.
 - Decision 0020 stays accepted. This record does not supersede it and does
   not change its text. Row 3 is an exception to its point 3, for the classes
   with no `combos.json` only; it changes nothing for Succession Ninja. The
-  owner agreed to that exception on 2026-12-22. The record stays `proposed`
-  until the owner accepts it.
+  owner agreed to that exception on 2026-12-22.
 - A quick slot of such a layout can hold a skill the game does not allow
   there. What the game does with such a line is not known
   ([applying-a-layout.md](../applying-a-layout.md), "Unverified").

@@ -1,11 +1,10 @@
 # 0041: How a layout is applied to the game, and how keys are imported
 
-Status: proposed
+Status: accepted
 Date: 2026-12-22
-Decided by: not decided yet. Written by an agent while the owner was away;
-the owner accepts it, or changes it, row by row. The owner answered some
-rows on 2026-12-22; each says so. The record stays `proposed` until the
-owner accepts it.
+Decided by: project owner, 2026-12-22 (written by an agent while the owner
+was away; the owner then answered some rows, which say so, and accepted the
+record)
 
 ## Context
 
@@ -22,7 +21,9 @@ owner to judge. The rules built on them are in
 
 ## Decision
 
-Each row is one default. None is binding until the owner accepts this record.
+Each row was taken as a default while the work was done. The owner accepted
+the record on 2026-12-22, with the rows that say "decided by the owner"
+changed as the owner asked.
 
 | No. | Topic | Default |
 |---|---|---|

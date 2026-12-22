@@ -9,12 +9,11 @@ slot keys of a character are read. From decisions
 [0005](decisions/0005-saved-ui-designs.md),
 [0012](decisions/0012-library-save-and-apply.md),
 [0014](decisions/0014-user-can-change-quickslot-keybinds.md),
-[0033](decisions/0033-game-folder-from-the-browser.md) and
-[0037](decisions/0037-quick-slot-keys.md), which are accepted, and from
-[0041](decisions/0041-applying-a-layout-and-importing-keys.md), which is
-`proposed`: the owner was away when this was written. Each rule that comes
-only from 0041 says so. The owner answered some of its rows on 2026-12-22;
-those say "owner, 2026-12-22".
+[0033](decisions/0033-game-folder-from-the-browser.md),
+[0037](decisions/0037-quick-slot-keys.md) and
+[0041](decisions/0041-applying-a-layout-and-importing-keys.md), which the
+owner accepted on 2026-12-22. Each rule that comes only from 0041 says so.
+The rows the owner answered in person say "owner, 2026-12-22".
 
 Every fact about the game's files is from
 [format.md](../docs/research/ui-file/format.md) and
@@ -386,7 +385,7 @@ The dialog does not say the first and third rows any more (owner,
 | A screen other than 3440 × 1440, or a scale other than 1.00 | the rule was fitted on one screen and one scale. How the scale changes a box is taken from the research layout manager |
 | Quick slots 11 to 20: `Index` 110 and 101 to 109, `QuickSlot10` to `QuickSlot19` | fitted by the order of the lines; not confirmed in game |
 | A quick slot that holds something else than a skill, and gets a skill from the layout | only `QuickEmpty` and `QuickSlotSkillData` are in `format.md`. The app keeps `Position`, `KeyboardKey` and `Memo` of any `Quick…` line, and refuses a line without the first two |
-| A skill number of a class with no research, in a quick slot | the app does not know which skills of such a class the game allows there, and lets the user choose any (`proposed` [decision 0042](decisions/0042-skills-in-a-layout-of-any-class.md), row 3). What the game does with a skill it does not allow there is not known |
+| A skill number of a class with no research, in a quick slot | the app does not know which skills of such a class the game allows there, and lets the user choose any ([decision 0042](decisions/0042-skills-in-a-layout-of-any-class.md), row 3). What the game does with a skill it does not allow there is not known |
 | The numbers of Ankle Cutter, Ghost Step and Alert Stance | not in `combos.json`: [quickslot-skills.md](../docs/research/ninja-succession/quickslot-skills.md), "The number written into a slot" |
 | A tab that dies in the middle of a write | Chromium writes through a temporary file beside the target, `gamevariable.xml.crswap`, and can leave it there. Whether the game minds such a file in its folder is not known. The game file itself is then as it was |
 | Whether the game reads `Pos*`, `RelativePos*` or both | open in `format.md`; the app writes both, in step |
@@ -394,15 +393,18 @@ The dialog does not say the first and third rows any more (owner,
 ## Open questions
 
 Each has the default taken, from
-[decision 0041](decisions/0041-applying-a-layout-and-importing-keys.md),
-which the owner has not accepted.
+[decision 0041](decisions/0041-applying-a-layout-and-importing-keys.md).
+The owner accepted that record on 2026-12-22 without speaking of most of
+these.
 
-- Is all of decision 0041 accepted? Default: built on as written.
-- The note of an emptied cooldown slot is deleted only where the game keeps
-  it under the slot's own skill number. The other option: add the base
-  numbers the research has for 19 Succession Ninja skills (`MEMO_KEY` of
+- Notes are only partly deleted. The note of an emptied cooldown slot is
+  deleted only where the game keeps it under the slot's own skill number;
+  one kept under a base number is not found and stays in the file. The
+  owner, 2026-12-22: "No problem for now, record it so we don't forget
+  about it". The way to fix it: add the base numbers the research has for
+  19 Succession Ninja skills (`MEMO_KEY` of
   `scripts/research/ui_write_slots.py`) to `combos.json` as a field, and
-  delete those notes too.
+  delete those notes too. A class with no such numbers keeps the limit.
 - With "Overwrite the cooldown slots" off, a cooldown slot the layout does
   not use is only hidden and keeps its skill: the character's file is not
   written then. The other option empties such slots on every apply, which
