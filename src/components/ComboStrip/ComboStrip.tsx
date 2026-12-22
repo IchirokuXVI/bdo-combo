@@ -3,6 +3,7 @@ import {
   useEffect,
   useRef,
   useState,
+  type MouseEvent as ReactMouseEvent,
   type PointerEvent as ReactPointerEvent,
   type RefObject,
 } from 'react'
@@ -31,7 +32,10 @@ export type StripDrag = 'none' | 'moving' | 'over-remove'
 
 export type ComboStripProps = {
   steps: readonly StripStep[]
-  /** A loop: "Back to 1" after the last step, and its wait drawn there. */
+  /**
+   * A loop: "Back to 1" after the last step, and its wait back to the start
+   * drawn there. That wait is the one of the first step with a time.
+   */
   loop: boolean
   /** The selected step, from 0. */
   selected?: number
@@ -44,7 +48,8 @@ export type ComboStripProps = {
   onRemoveWait: (index: number) => void
   /** Where a dragged step can be dropped to remove it: the bar's Remove. */
   removeTarget?: RefObject<HTMLElement | null>
-  onDragChange?: (drag: StripDrag) => void
+  /** What a drag is doing now, and the step that is dragged, from 0. */
+  onDragChange?: (drag: StripDrag, from?: number) => void
 }
 
 /** A press that moves less than this selects; more starts a drag (plan 13, step 7). */
@@ -94,7 +99,8 @@ export function ComboStrip({
   const stepRefs = useRef(new Map<number, HTMLButtonElement>())
   const [drag, setDrag] = useState<Drag>()
   const dragRef = useRef<Drag>(undefined)
-  // The click that ends a drag does not select.
+  // The click that ends a drag does not select. Only that click: the flag
+  // goes with the next press and right after the drop.
   const dragged = useRef(false)
   // Takes the window's listeners of a drag away.
   const detach = useRef<() => void>(undefined)
@@ -106,7 +112,7 @@ export function ComboStrip({
     setDrag(next)
     const state = (d?: Drag): StripDrag =>
       !d?.moving ? 'none' : d.overRemove ? 'over-remove' : 'moving'
-    if (state(before) !== state(next)) onDragChange?.(state(next))
+    if (state(before) !== state(next)) onDragChange?.(state(next), next?.moving ? next.from : undefined)
   }
 
   // Where a step lands: before the first step on the pointer's row whose
@@ -149,12 +155,14 @@ export function ComboStrip({
     }
   }
 
-  const end = (d: Drag, drop: boolean) => {
+  const end = (d: Drag, drop: boolean, released = true) => {
     detach.current?.()
     detach.current = undefined
     update(undefined)
     if (!d.moving) return
     dragged.current = true
+    // The click of this release comes before the timer; a later one selects.
+    if (released) setTimeout(() => (dragged.current = false))
     if (!drop) return
     if (d.overRemove) onRemove(d.from)
     else {
@@ -164,9 +172,9 @@ export function ComboStrip({
   }
 
   const press = (index: number) => (event: ReactPointerEvent<HTMLButtonElement>) => {
+    dragged.current = false
     // No dragging on a touch screen (decision 0039, point 6).
     if (event.pointerType === 'touch' || event.button !== 0) return
-    dragged.current = false
     detach.current?.()
     const pointerId = event.pointerId
     update({
@@ -192,7 +200,8 @@ export function ComboStrip({
       const d = dragRef.current
       if (pressed.key !== 'Escape' || !d?.moving) return
       pressed.preventDefault()
-      end(d, false)
+      // The button is still down: the click of its release must not select.
+      end(d, false, false)
     }
     window.addEventListener('pointermove', move)
     window.addEventListener('pointerup', up)
@@ -206,12 +215,11 @@ export function ComboStrip({
     }
   }
 
-  const select = (index: number) => () => {
-    if (dragged.current) {
-      dragged.current = false
-      return
-    }
-    onSelect(index)
+  const select = (index: number) => (event: ReactMouseEvent) => {
+    // A click from the keyboard (`detail` 0) never ends a drag.
+    const endsDrag = dragged.current && event.detail !== 0
+    dragged.current = false
+    if (!endsDrag) onSelect(index)
   }
 
   if (steps.length === 0) {
@@ -224,7 +232,10 @@ export function ComboStrip({
   }
 
   const moving = drag?.moving ? drag : undefined
-  const restartWait = loop ? steps[0]?.wait : undefined
+  // A loop's wait back to the start stands on its first step with a time
+  // and is drawn after the last skill (decision 0040, point 8).
+  const restartAt = loop ? steps.findIndex((step) => step.state !== 'no-timings') : -1
+  const restartWait = restartAt >= 0 ? steps[restartAt].wait : undefined
 
   return (
     <ol ref={listRef} className={styles.strip}>
@@ -238,7 +249,7 @@ export function ComboStrip({
         const label = `${i + 1}. ${step.name}${grey ? ', not counted' : ''}${
           untimed ? ', no timings' : ''
         }`
-        const showWait = step.wait !== undefined && !(loop && i === 0)
+        const showWait = step.wait !== undefined && i !== restartAt
         return [
           showWait && (
             <li key={`wait-${i}`} className={styles.wait}>
@@ -292,7 +303,7 @@ export function ComboStrip({
             type="button"
             className={styles.waitRemove}
             aria-label="Remove the wait before the loop starts again"
-            onClick={() => onRemoveWait(0)}
+            onClick={() => onRemoveWait(restartAt)}
           >
             <XIcon weight="bold" aria-hidden />
           </button>

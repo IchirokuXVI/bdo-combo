@@ -98,7 +98,7 @@ export type StepResult = {
   skill: string
   /** With timings on. */
   state?: StepState
-  /** Seconds waited before this step (at a loop's first step: the wait back to the start). */
+  /** Seconds waited before this step (at a loop's first step with a time: the wait back to the start). */
   wait?: number
   /** `start_s`. Counted steps only. */
   start?: number
@@ -106,6 +106,16 @@ export type StepResult = {
   countedFrames?: number
   /** `time_s`. */
   seconds?: number
+  /**
+   * Seconds the use takes played in full, as the last skill of a combo
+   * ("Which time a use takes"). Steps with a time that have one.
+   */
+  full?: number
+  /**
+   * Seconds a step that is not counted would take where it stands: before
+   * the next step with a time, or in full. None when it has no such time.
+   */
+  wouldTake?: number
   /** The buff bonus (0.16 is +16%). When the damage is timed. */
   bonus?: number
   damage?: number
@@ -465,9 +475,23 @@ export function scoreCombo(
   let sofar = 0
   const steps = sequence.map((step, i): StepResult => {
     const n = byIndex.get(i)
+    const atEnd = timed.has(i) ? framesAtEnd(skills[step.skill] as SkillEntry) : undefined
+    const full = atEnd === undefined ? undefined : toSeconds(atEnd)
     if (n === undefined) {
-      const state: StepState = !timed.has(i) ? 'no-timings' : 'not-counted'
-      return { skill: step.skill, state }
+      if (!timed.has(i)) return { skill: step.skill, state: 'no-timings' }
+      const next = sequence.slice(i + 1).find((later) => hasTime(skillData, later.skill))
+      const taken =
+        next === undefined
+          ? atEnd
+          : next.wait
+            ? framesInFull(skills[step.skill] as SkillEntry)
+            : framesBefore(skillData, step.skill, next.skill)
+      return {
+        skill: step.skill,
+        state: 'not-counted',
+        full,
+        wouldTake: taken === undefined ? undefined : toSeconds(taken),
+      }
     }
     const w = counted[n]
     const frames = w.frames as number
@@ -480,6 +504,7 @@ export function scoreCombo(
       bestFrames: frames,
       countedFrames: frames * margin,
       seconds,
+      full,
       bonus: bonuses[n],
       damage: damages[n],
       share: damage ? damages[n] / damage : undefined,

@@ -1,7 +1,7 @@
 # App screens
 
 Status: accepted
-Last updated: 2026-12-21
+Last updated: 2026-12-22
 
 What each screen holds. The rules come from decisions
 [0010](decisions/0010-local-app-with-shipped-content.md) to
@@ -247,6 +247,7 @@ when data is missing".
 | Class field | every class with its specs, as "Ninja, Succession", the same as in New layout. It starts on "Ninja, Succession". A combo opened from its page sets it |
 | Changing the class | empties the combo, after "Replace the combo you are building?" when it has changes that are not saved |
 | A class with no `skills.json` | the same page, with less on it: the number of skills only, no Checks, no Buffs, no "Allow waits". Loop still works: it only says what kind of combo it is |
+| A combo of a class with a `skills.json`, with skills and a time for none of them | the same: the number of skills only, no Checks, no Buffs, no "Allow waits" (decision 0039, point 7). They come back with the first skill that has a time. The empty combo shows them, as mock 60 draws it |
 
 ### Changing a combo
 
@@ -271,10 +272,36 @@ next change.
 
 The messages under the combo are those of mocks 21 and 63. Only the first
 break is named. After a wait is written: "A wait was added before step 4.
-The skill you picked was still on cooldown for 1.2 seconds." A wait written
-on step 1 is the wait back to the start of a loop: "A wait was added before
-the loop starts again.", with the same second sentence; the selected first
-skill then says "Takes 0.19 s. Waits 6.3 s for the restart" (mock 61).
+The skill you picked was still on cooldown for 1.2 seconds." A loop's wait
+back to the start is written on its first skill that has a time (step 1,
+unless the combo starts with skills with no timings): "A wait was added
+before the loop starts again.", with the same second sentence; that skill,
+selected, then says "Takes 0.19 s. Waits 6.3 s for the restart" (mock 61).
+
+What the bar says of the selected skill. Every time comes from the DPS
+method:
+
+| The skill | Text |
+|---|---|
+| counted | "Takes 0.64 s", and when the next skill cuts it short, "Takes 0.64 s, cut short by Ghost Claw (0.99 s in full)". "In full" is its time as the last skill of a combo (dps-method.md, "Which time a use takes") |
+| grey | the same, with the time it would take where it stands: "Takes 0.19 s" (mock 21). "Not counted." when it has no such time, as a skill that cannot be the last one |
+| no time | "No timings. It adds no time and no damage." |
+| of a class with no `skills.json` | "No timings for this class yet. It adds no time and no damage." |
+| holds a loop's wait back to the start | ". Waits 6.3 s for the restart" after its text |
+
+While a skill is dragged, the bar shows that skill, selected or not, and
+Remove reads "Drop here to remove" (mock 20).
+
+The first row of Checks, "timing":
+
+| The combo | Text |
+|---|---|
+| does not break | "Every skill is ready when you use it.", or with a wait in it "Every skill is ready when you use it, with the waits shown." |
+| breaks on a cooldown | "Shadow Slash is used again before it is ready." (mock 21) |
+| breaks on another check | the words of the break (dps-method.md, "Where a combo breaks") with a full stop: "Fox Claw cannot follow Shuriken Malice." |
+
+"3 of 10 Skills counted" takes the steps counted from the DPS method: a
+skill with no time is not one of them.
 
 | Part | Detail |
 |---|---|
@@ -283,7 +310,7 @@ skill then says "Takes 0.19 s. Waits 6.3 s for the restart" (mock 61).
 | Search | "Search strings and skills"; "Search skills" for a class with no strings. A list with no match says "None has that name." |
 | Changing the class | "Replace the combo you are building?", "Changing the class to Kunoichi, Awakening empties it. Undo cannot bring it back.", Cancel and Change class |
 | The combo's icons | in columns of one icon's width, spread with the space between them; a short last row lines up with the rows above; a wait is an item of its own |
-| A loop's wait back to the start | drawn after the last skill, before "Back to 1"; saved as `~` on the first skill |
+| A loop's wait back to the start | drawn after the last skill, before "Back to 1"; saved as `~` on the first skill, or on the first skill with a time when the combo starts with skills that have none |
 | Side column | Buffs, then Checks under it |
 
 ### The lists
@@ -341,7 +368,7 @@ Succession and 3121 (Absolute: Black Moonlight) for Awakening; Ninja Step is
 
 | Rule | Detail |
 |---|---|
-| Loop on | the last skill must be allowed before the first, and every cooldown met on every pass. With waits allowed, a wait back to the start is written on the first step |
+| Loop on | the last skill must be allowed before the first, and every cooldown met on every pass. With waits allowed, a wait back to the start is written on the first step that has a time |
 | A loop that breaks at its restart | no skill turns grey. Checks says "Problem: loop" with the reason; the figures are those of one pass; it cannot be saved while Loop is on |
 | "Already up when the combo starts" | "not available" while Loop is on |
 | "Buff damage bonus", "Already up" | kept with the combo being built, not saved with the combo. Cards and pages show the bonus on and nothing up |

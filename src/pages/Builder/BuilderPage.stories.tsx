@@ -154,6 +154,28 @@ export const LoopWithAWait = meta.story({
   args: { initial: ninja(MOCK_5, { loop: true, waits: true }) },
 })
 
+/**
+ * A loop whose first skill has no timings: the wait back to the start is
+ * written on Shadow Slash, drawn after the last skill and named as the
+ * restart's (decision 0040, point 8).
+ */
+export const LoopStartingUntimed = meta.story({
+  name: 'Loop that starts with a skill with no timings',
+  args: { initial: { ...ninja(`NS ${MOCK_5}`, { loop: true }), waits: true } },
+  play: async ({ canvas, userEvent }) => {
+    // Any change writes the waits: Ninja Step moved later and back.
+    await userEvent.click(canvas.getByRole('button', { name: /^1\. Ninja Step/ }))
+    await userEvent.click(canvas.getByRole('button', { name: 'Later' }))
+    await userEvent.click(canvas.getByRole('button', { name: 'Earlier' }))
+    await expect(canvas.getByText('A wait was added before the loop starts again.')).toBeVisible()
+    await expect(
+      canvas.getByRole('button', { name: 'Remove the wait before the loop starts again' }),
+    ).toBeVisible()
+    await userEvent.click(canvas.getByRole('button', { name: /^2\. Shadow Slash/ }))
+    await expect(canvas.getByText(/^Takes 0\.19 s\. Waits \d+\.\d s for the restart$/)).toBeVisible()
+  },
+})
+
 /** Mock 62: a loop that cannot start again; no skill turns grey. */
 export const LoopThatCannotRestart = meta.story({
   name: 'Loop that cannot restart',
@@ -181,6 +203,15 @@ export const FortySkills = meta.story({
 export const SkillsWithNoTimings = meta.story({
   name: 'Skills with no timings',
   args: { initial: ninja('SS FB RR SF NS FC BH BM GC SS M AC') },
+})
+
+/**
+ * Only skills with no timings: the number of skills, and no Checks, no
+ * Buffs and no "Allow waits" (decision 0039, point 7).
+ */
+export const OnlySkillsWithNoTimings = meta.story({
+  name: 'Only skills with no timings',
+  args: { initial: ninja('NS AC') },
 })
 
 /** Mock 66: Kunoichi has no research: skills by name, only "Skills". */
@@ -216,4 +247,33 @@ export const LongestName = meta.story({
 export const Phone = meta.story({
   globals: { viewport: { value: 'phone' } },
   args: { initial: ninja(MOCK_5) },
+})
+
+/**
+ * Mock 20, with nothing selected: while a skill is dragged the bar shows it
+ * and Remove reads "Drop here to remove"; dropped there, it is removed.
+ */
+export const DragASkillThatIsNotSelected = meta.story({
+  name: 'Drag a skill that is not selected',
+  args: { initial: ninja(MOCK_5) },
+  play: async ({ canvas, userEvent }) => {
+    const centre = (element: Element) => {
+      const rect = element.getBoundingClientRect()
+      return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }
+    }
+    const bar = within(canvas.getByRole('toolbar', { name: 'Selected skill' }))
+    await expect(bar.getByText('No skill selected')).toBeVisible()
+    const dragged = canvas.getByRole('button', { name: /^9\. Shadow Slash/ })
+    const to = centre(canvas.getByRole('button', { name: /^4\. Shuriken Flight/ }))
+    await userEvent.pointer([
+      { keys: '[MouseLeft>]', target: dragged, coords: centre(dragged) },
+      { coords: to },
+    ])
+    await expect(bar.getByText('9. Shadow Slash')).toBeVisible()
+    const remove = bar.getByRole('button', { name: 'Drop here to remove' })
+    await expect(remove).toBeEnabled()
+    await userEvent.pointer([{ coords: centre(remove) }, { keys: '[/MouseLeft]', coords: centre(remove) }])
+    await expect(canvas.getByRole('status')).toHaveTextContent('Shadow Slash removed')
+    await expect(canvas.getByRole('button', { name: /^9\. Shuriken Malice/ })).toBeVisible()
+  },
 })
