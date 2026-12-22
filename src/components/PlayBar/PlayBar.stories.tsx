@@ -3,7 +3,7 @@ import { expect, fireEvent, fn, waitFor } from 'storybook/test'
 import preview from '../../../.storybook/preview'
 import { comboPageData, playAt } from '../../data/comboPage.ts'
 import type { Spacing } from '../LayoutView/LayoutView.tsx'
-import { PlayBar, type LayoutControls, type PlayControls } from './PlayBar.tsx'
+import { PlayBar, type BarEditing, type LayoutControls, type PlayControls } from './PlayBar.tsx'
 import { usePlayClock } from './usePlayClock.ts'
 
 // C1's real steps (combos.json, worked out by the app).
@@ -38,9 +38,17 @@ const layout: LayoutControls = {
   onSpacingChange: fn(),
   grid: false,
   onGridChange: fn(),
+  texts: false,
+  onTextsChange: fn(),
+  snap: true,
+  onSnapChange: fn(),
   onResetView: fn(),
   onFullScreen: fn(),
+  onUnlockedChange: fn(),
+  onChangeScreenshot: fn(),
 }
+
+const editing: BarEditing = { placed: { cd: 18, qs: 13 }, onAdd: fn() }
 
 const meta = preview.meta({
   component: PlayBar,
@@ -67,10 +75,65 @@ export const NoTimes = meta.story({
 /** The freestyle layout has no combo: the layout's controls only. */
 export const NoCombo = meta.story({ name: 'No combo', args: { play: undefined } })
 
-/** Mock 23's bar: no spacing, Unlock or options, and Close. */
+/** Mock 23's bar: no spacing, Unlock or options, and Close. Mock 53: the skill inputs. */
 export const FullScreen = meta.story({
   name: 'Full screen',
   args: { play: play(2.4, true), onClose: fn() },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('switch', { name: 'Show skill inputs' }))
+    await expect(layout.onTextsChange).toHaveBeenCalledWith(true)
+  },
+})
+
+/** Mock 19: the buttons that add slots take the place of Now and Next. */
+export const Unlocked = meta.story({ args: { layout: { ...layout, editing } } })
+
+/** Mock 29: a cooldown slot is being dragged from its button. */
+export const AddingASlot = meta.story({
+  name: 'Adding a slot',
+  args: { layout: { ...layout, editing: { ...editing, adding: 'cd' } } },
+})
+
+/** Every cooldown slot is on the layout, and it has no combo. */
+export const NoSlotLeft = meta.story({
+  name: 'No cooldown slot left',
+  args: {
+    play: undefined,
+    layout: { ...layout, editing: { ...editing, placed: { cd: 20, qs: 13 } } },
+  },
+})
+
+// Locks and unlocks, as the page does.
+function WithLock() {
+  const [unlocked, setUnlocked] = useState(false)
+  return (
+    <PlayBar
+      play={play(0)}
+      layout={{
+        ...layout,
+        onUnlockedChange: setUnlocked,
+        editing: unlocked ? editing : undefined,
+      }}
+    />
+  )
+}
+
+/** Snap to grid can be changed only while the layout is unlocked. */
+export const UnlockAndLock = meta.story({
+  name: 'Unlock and lock',
+  render: () => <WithLock />,
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Unlock' }))
+    await expect(
+      canvas.getByRole('button', { name: 'Add a cooldown slot, 18 of 20 used' }),
+    ).toBeVisible()
+    await userEvent.click(canvas.getByRole('button', { name: 'Layout options' }))
+    await expect(canvas.getByRole('switch', { name: 'Snap to grid' })).toBeEnabled()
+    await userEvent.click(canvas.getByRole('button', { name: 'Lock' }))
+    await expect(canvas.queryByRole('button', { name: /^Add a cooldown slot/ })).toBeNull()
+    await userEvent.click(canvas.getByRole('button', { name: 'Layout options' }))
+    await expect(canvas.getByRole('switch', { name: 'Snap to grid' })).toBeDisabled()
+  },
 })
 
 // The page's clock and settings, so pressing play really plays.

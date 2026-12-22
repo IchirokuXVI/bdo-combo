@@ -1,8 +1,18 @@
+@use '../../styles/mixins' as *;
+
 .field {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
   max-width: 100%;
+}
+
+.beside {
+  @include not-phone {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-8);
+  }
 }
 
 .fill {
@@ -59,6 +69,17 @@
   &:focus-visible {
     outline: var(--line-2) solid var(--color-text);
     outline-offset: var(--line-2);
+  }
+}
+
+// Not available (design standard): dashed outline, quiet text.
+.disabled {
+  border-style: dashed;
+  color: var(--color-quiet-text);
+  cursor: default;
+
+  &:hover {
+    border-color: var(--color-border);
   }
 }
 
@@ -131,15 +152,58 @@
   &[aria-selected='true'] {
     font-weight: var(--weight-500);
   }
+
+  // Each name has the room of its heavier text, for when it is the chosen one.
+  .name::after {
+    content: attr(data-label);
+    display: block;
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    font-weight: var(--weight-500);
+  }
 }
 
 .active {
   background: var(--color-line);
 }
 
+.group {
+  margin-top: var(--space-4);
+  border-top: var(--line-1) solid var(--color-line);
+
+  // The line is between two groups, or under the options before the first.
+  &:first-child {
+    margin-top: 0;
+    border-top: 0;
+  }
+}
+
+.groupTitle {
+  padding: var(--space-12) var(--space-12) var(--space-4);
+  color: var(--color-quiet-text);
+  font-size: var(--text-14);
+  font-weight: var(--weight-500);
+  white-space: nowrap;
+}
+
+.detail {
+  margin-left: auto;
+  padding-left: var(--space-16);
+  color: var(--color-quiet-text);
+  font-size: var(--text-14);
+}
+
 .check {
   margin-left: auto;
-  padding-left: var(--space-12);
+
+  .detail + & {
+    margin-left: 0;
+  }
+
+  .option:not([aria-selected='true']) > & {
+    visibility: hidden;
+  }
 }
 
 .readerOnly {

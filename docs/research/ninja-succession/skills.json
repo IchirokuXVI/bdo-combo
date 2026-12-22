@@ -14,7 +14,7 @@
   "SF": {"hits": [[7930, 2], [5664, 2]], "crit_bonus": 0.5, "cooldown": 7, "input": "S + Q, then LMB or RMB", "frames": 42},
   "MD": {"hits": [[9333, 2]], "crit_bonus": 0.5, "cooldown": 12, "input": "Shift + X", "frames": null, "whole": 56.9, "end": 59},
   "DC": {"hits": [[5380, 2], [5380, 3]], "crit_bonus": 1, "cooldown": 12, "input": "Shift + Z", "frames": null, "whole": 69.7, "end": 95},
-  "FC": {"hits": [[3915, 4]], "crit_bonus": 0.5, "cooldown": 6, "input": "Shift + RMB", "frames": 29, "whole": 53.6, "after": ["BM", "BS", "FB", "SF", "BH", "RR", "SM", "ST", "SS", "DF"]},
+  "FC": {"hits": [[3915, 4]], "crit_bonus": 0.5, "cooldown": 6, "input": "Shift + RMB", "frames": 29, "whole": 53.6, "after": ["BM", "BS", "FB", "SF", "BH", "RR", "SM", "ST", "SS", "DF"], "after_wait": true},
   "GC": {"hits": [[3140, 2], [4711, 4]], "crit_bonus": 0.75, "cooldown": 12, "input": "quick slot", "frames": 48},
   "BH": {"hits": [[6804, 2], [6804, 2]], "crit_bonus": 1, "cooldown": 10, "input": "Shift + E", "frames": 52, "whole": 78.8, "after": ["FC", "SM"]},
   "RR": {"hits": [[2275, 1], [5689, 4], [4801, 1]], "crit_bonus": 1, "cooldown": 8, "input": "S + RMB", "frames": 71, "whole": 79.6},

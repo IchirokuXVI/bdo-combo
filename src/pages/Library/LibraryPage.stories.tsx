@@ -1,10 +1,11 @@
 import { useState } from 'react'
-import { expect, fn, mocked, waitFor } from 'storybook/test'
+import { expect, fn, mocked, waitFor, within } from 'storybook/test'
 import preview from '../../../.storybook/preview'
 import type { NotSavedReason } from '../../components/NotSavedMessage/NotSavedMessage.tsx'
 import { CLASS_SPECS, CLASSES } from '../../data/classes.ts'
 import { COMBO_SOURCES, LAYOUTS } from '../../data/researchData.ts'
-import { libraryItems, savedCharacters } from '../../data/savedItems.ts'
+import { knownCharacters } from '../../data/knownCharacters.ts'
+import { libraryItems } from '../../data/savedItems.ts'
 import {
   newLayout,
   saveCombo,
@@ -14,7 +15,7 @@ import {
 } from '../../data/savedRecords.ts'
 import { sampleFace } from '../../components/CharacterCard/sampleFace.ts'
 import type { BringBackRefusal } from '../../components/ChangesDialog/ChangesDialog.tsx'
-import type { ChooseResult } from '../../data/gameFolder.ts'
+import type { Applied, ChooseResult } from '../../data/gameFolder.ts'
 import { LibraryPage, type LibraryFolder, type LibraryPageProps } from './LibraryPage.tsx'
 
 // The real C1, B3 and freestyle layout, saved one minute apart, and an empty
@@ -50,6 +51,10 @@ const combo = (id: string, characters: string[]) => {
 }
 const freestyle = LAYOUTS.layouts.find((one) => one.id === 'ninja-succession:freestyle')!
 const all = people.map(({ id }) => id)
+// The freestyle layout with the skill of its first cooldown slot in a second one.
+const freeSlot = [...Array(20).keys()].find((n) => !freestyle.cd.some(({ slot }) => slot === n))!
+const twice = { ...freestyle, cd: [...freestyle.cd, { ...freestyle.cd[0], slot: freeSlot, dx: 0, dy: 0 }] }
+const withDuplicate = saveLayout([], twice, { name: 'Layout with a skill twice', characters: [] }, next())
 const records: SavedRecord[] = [
   ...people,
   newLayout({ name: 'New layout', class: 'Warrior', spec: 'Awakening', characters: [] }, next()),
@@ -80,6 +85,15 @@ function Controlled(props: LibraryPageProps) {
   )
 }
 
+// What the skills of the four in the game tell: the user set the class of
+// each, and for the first the skills agree.
+const found = [
+  { account: '1', number: '1', classes: ['Ninja'], spec: 'Succession' },
+  { account: '1', number: '2', classes: ['Ninja'] },
+  { account: '1', number: '3', classes: ['Kunoichi', 'Ninja'] },
+  { account: '1', number: '4', classes: [] },
+]
+
 const saves = () => fn((): NotSavedReason | undefined => undefined)
 
 const notConnected: LibraryFolder = {
@@ -89,8 +103,7 @@ const notConnected: LibraryFolder = {
   onChoose: fn(async (): Promise<ChooseResult> => ({ kind: 'connected' })),
   onConnectAgain: fn(),
   // Characters 1 to 4 are in the game; the fifth named one is not any more.
-  readCharacters: async () =>
-    ['1', '2', '3', '4'].map((number) => ({ account: '1', number })),
+  readCharacters: async () => found,
   readFace: sampleFace,
   readVersions: async () => [
     {
@@ -107,14 +120,16 @@ const connected: LibraryFolder = {
   state: { kind: 'connected', lastCopy: 'today at 14:32' },
 }
 
+const characters = knownCharacters(records, found)
+
 const meta = preview.meta({
   component: LibraryPage,
   parameters: { layout: 'fullscreen' },
   render: (args) => <Controlled {...args} />,
   args: {
-    items: libraryItems(records),
+    items: libraryItems(records, characters),
     unreadable: 0,
-    characters: savedCharacters(records),
+    characters,
     classes: CLASSES,
     classSpecs: CLASS_SPECS,
     filters: { show: 'all', class: '', character: '' },
@@ -123,6 +138,7 @@ const meta = preview.meta({
     onEdit: saves(),
     onRemove: saves(),
     onCreateLayout: saves(),
+    newCombo: { unsaved: () => false, onOpen: fn() },
     onSaveCharacter: saves(),
     onRemoveCharacter: saves(),
     folder: notConnected,
@@ -140,6 +156,23 @@ const meta = preview.meta({
         unreadable: 0,
       }),
       onBringBack: fn(async (): Promise<BringBackRefusal | undefined> => undefined),
+    },
+    applying: {
+      startSpacing: () => ({ rows: 0, columns: 0 }),
+      startScreen: () => ({ width: 2560, height: 1440, uiScale: 1 }),
+      readGame: async () => ({
+        screen: { width: 3440, height: 1440, uiScale: 1 },
+        accounts: ['1'],
+      }),
+      onApply: fn(
+        async (): Promise<Applied> => ({
+          kind: 'applied',
+          account: '1',
+          copy: 'bdo-combo-data\\game-backups\\2026-12-22 21-14-05',
+        }),
+      ),
+      onCheck: fn(async (): Promise<string | undefined> => undefined),
+      onChange: fn(async () => ({ files: [] })),
     },
   },
 })
@@ -194,6 +227,55 @@ export const RemoveAnItem = meta.story({
     await userEvent.click(canvas.getByRole('button', { name: 'Remove' }))
     await expect(canvas.queryByRole('link', open)).toBeNull()
     await expect(canvas.getByRole('main')).toHaveFocus()
+  },
+})
+
+/** Mock 32: a layout with a skill in two cooldown slots says why, and cannot be applied. */
+export const LayoutThatCannotBeApplied = meta.story({
+  name: 'A layout that cannot be applied',
+  args: { items: libraryItems([...records, ...withDuplicate], characters) },
+  play: async ({ canvas }) => {
+    const card = within(
+      canvas.getByRole('heading', { name: 'Layout with a skill twice' }).closest('article')!,
+    )
+    await expect(card.getByText(/is in two cooldown slots\.$/)).toBeVisible()
+    await expect(card.getByRole('button', { name: 'Apply layout' })).toBeDisabled()
+  },
+})
+
+/** With the folder the app writes the files, and the page says what was applied and where the copy is. */
+export const ApplyALayout = meta.story({
+  name: 'Apply a layout',
+  args: { folder: connected },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(
+      canvas.getByRole('button', { name: `Apply layout of ${freestyle.name}` }),
+    )
+    const dialog = within(await canvas.findByRole('dialog', { name: 'Apply layout' }))
+    await dialog.findByText('3440 x 1440, interface scale 100%')
+    await userEvent.click(dialog.getByRole('switch', { name: /cooldown slots/ }))
+    // Five Ninjas with no known spec: none is chosen for the user.
+    await userEvent.click(dialog.getByRole('combobox', { name: 'Character' }))
+    await userEvent.click(dialog.getByRole('option', { name: /Sample Ninja A/ }))
+    await userEvent.click(dialog.getByRole('checkbox', { name: 'Black Desert is closed' }))
+    await userEvent.click(dialog.getByRole('button', { name: 'Apply layout' }))
+    await waitFor(() => expect(canvas.queryByRole('dialog')).toBeNull())
+    await expect(
+      canvas.getByText('Applied to General of account 1, and to Sample Ninja A.'),
+    ).toBeVisible()
+  },
+})
+
+/** Without the folder the same button asks for the user's own file. */
+export const ApplyByHand = meta.story({
+  name: 'Apply a layout by hand',
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(
+      canvas.getByRole('button', { name: `Apply layout of ${freestyle.name}` }),
+    )
+    const dialog = within(await canvas.findByRole('dialog', { name: 'Apply layout' }))
+    await expect(dialog.getByRole('button', { name: 'Choose your gamevariable.xml' })).toBeVisible()
+    await expect(dialog.queryByRole('checkbox', { name: 'Black Desert is closed' })).toBeNull()
   },
 })
 
@@ -265,5 +347,36 @@ export const ImportAndRestore = meta.story({
     await userEvent.click(canvas.getByRole('button', { name: 'Restore' }))
     await expect(await canvas.findByRole('dialog', { name: 'Backups' })).toBeVisible()
     await expect(args.backups.onBringBack).toHaveBeenCalledOnce()
+  },
+})
+
+/** New combo opens the builder with an empty combo of the class the Library is filtered by. */
+export const NewCombo = meta.story({
+  name: 'New combo',
+  args: { filters: { show: 'all', class: 'Kunoichi', character: '' } },
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Create new' }))
+    await userEvent.click(canvas.getByRole('button', { name: 'New combo' }))
+    await expect(canvas.queryByRole('dialog')).toBeNull()
+    await expect(args.newCombo.onOpen).toHaveBeenCalledWith({
+      class: 'Kunoichi',
+      spec: 'Succession',
+    })
+  },
+})
+
+/** The builder holds changes that are not saved: New combo asks before it replaces them. */
+export const NewComboAsksFirst = meta.story({
+  name: 'New combo, asks first',
+  args: { newCombo: { unsaved: () => true, onOpen: fn() } },
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Create new' }))
+    await userEvent.click(canvas.getByRole('button', { name: 'New combo' }))
+    const dialog = within(
+      canvas.getByRole('dialog', { name: 'Replace the combo you are building?' }),
+    )
+    await expect(args.newCombo.onOpen).not.toHaveBeenCalled()
+    await userEvent.click(dialog.getByRole('button', { name: 'New combo' }))
+    await expect(args.newCombo.onOpen).toHaveBeenCalledWith({ class: 'Ninja', spec: 'Succession' })
   },
 })

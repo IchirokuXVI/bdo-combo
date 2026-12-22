@@ -195,7 +195,48 @@ read only, by the agent: the Ninja's backup of 2026-12-15 16:35 holds 1 to 5, F4
 8, 9, 0 for `QuickSlot1` to `QuickSlot9` and `QuickSlot0`, exactly the labels
 seen in game that day. `QuickSlot0` is the tenth slot. All 28 character files
 have the block (20 quickslot entries each). `QuickSlot10` is read as slot 20,
-`unverified`. Writing a key there has not been tested.
+`unverified`.
+
+A keyboard line has four attributes: `InputType`, `Alt`, `IgnoreFuncKey`,
+`keyCode`. Nothing for Shift or Ctrl. `Alt="true"` makes the key work only
+together with ALT. `IgnoreFuncKey` is `false` everywhere seen; its meaning is
+`unverified`. Writing a key there works and the game keeps it, also with ALT
+([`edit-experiments.md`](edit-experiments.md), "Quickslot keys").
+
+The game's "Set Hotkey" window (read from the owner's screenshots of the
+Kunoichi and the Ninja, EU, 2026-12-20, not published) accepts F1 to F12, 1 to
+0, the 26 letters, Tab, left Shift, Space and `/`. Grey, not accepted: Esc,
+`~`, `-`, `+`, Backspace, `[`, `]`, `\`, Caps Lock, `;`, `"`, Enter, `,`, `.`,
+right Shift, both Ctrl, both Windows and both Alt. A grey key can still have
+an action: Enter opens the chat. A key in use is red there, a free one white,
+and on both characters that matched the `ShortcutKey` block. The window shows
+8 in red when only ALT + 8 is used.
+
+### The other keys of a character
+
+`observed`, 2026-12-20, EU, read only, on the 28 character files; counted
+with one-off commands, not kept.
+
+| Fact | Value |
+|---|---|
+| Block | `<ShortcutKey Version="15">` in 26 files; `Version="14"` in 2 files, both last written 2026-12-14 |
+| Keyboard lines | `ShortcutKey_Action_Key` (64 in a version 15 file, 60 in version 14) and `ShortcutKey_UI_Key` (54, and 52), all with `InputType`, `Alt`, `IgnoreFuncKey`, `keyCode` |
+| Controller lines | `ShortcutKey_Action_Pad`, `ShortcutKey_UI_Pad`, `ShortcutKey_Action_Pad_Func1`, `ShortcutKey_Action_Pad_Func2`; no `keyCode` |
+| `keyCode` 1 and 2 | on `Attack1` and `Attack2`: the mouse buttons, not keyboard keys |
+| `Alt="true"` | on no line of the 28 files |
+| Names (`InputType`) | movement and combat (`MoveFront`, `Jump`, `Dash`, `Kick`, `GrabOrGuard`, `WeaponInOut`), the camera, `QuickSlot0` to `QuickSlot19`, windows (`Inventory`, `Skill`, `WorldMap`, `Guild`, `Mail`, `Pet`), and names that do not say what they do (`Complicated0` to `Complicated3`, `KBAction1` to `KBAction3`, `Removed51` to `Removed54`) |
+
+What each name does in game is `unverified`: the app's words for them
+(`src/data/gameActions.ts`) are read from the name alone.
+
+The Ninja's file, its own quick slot keys left out, gives the same keys as
+the game's "Set Hotkey" window showed in red and white on 2026-12-20 (computed
+with `characterKeys` of `src/data/gameCharacters.ts` on a copy of the file):
+
+| Colour | Keys |
+|---|---|
+| Red | F2, F3, F5 to F9, every letter, Tab, left Shift, Space |
+| White | F1, F4, F10 to F12, 0 to 9, `/` |
 
 A quickslot is drawn as a key label in the top 15 px of its 50 x 65 box and
 the 50 x 50 icon under it (`observed`, user screenshot, 2026-12-15).
@@ -243,6 +284,7 @@ and 120%.
 | Slot labels | Cooldown slots labelled `CD1` to `CD20`; quickslots `QS1` to `QS19` and up (some shown `[Off]`) |
 | Other named elements | Skill Cooldown, Skill Guide ("Only displayed in combat areas"), Display Current Key Input, Skill Log, Kill Notification, Buff List, Quick Slot, Item Drop Log, Rare Item Drop Log |
 | Input guide | In play, a text shows under each cooldown slot (for example `S+F`). It is the player's own memo, see `SkillCoolTimeMemo` below |
+| Look of the input guide | Measured by eye on two frames of the owner's recordings of 2026-12-15 19:33 and 2026-12-18 20:03 (not published), EU, 3440 x 1440, where touching slots of 50 px are 62 px apart (columns +24%), so UI scale 1.00. One line, never wrapped or cut, centred on the slot, white with a thin dark outline. Capitals 10 px high, so letters of about 14 px; their middle is about 34 px under the middle of the slot, 9.5 px under its bottom edge. `W+LMB+RMB` is about 90 px wide and goes past the slot on both sides; in the second frame `S+RMB` and `hold S+RMB` overlap. No text under a quickslot: it has only its key, in light blue, at the top centre above the icon |
 
 So the game offers four layouts to write to: the live one ("general") and
 Preset 1 to 3. Which `UISettingPresetN` block is which in-game preset is
@@ -276,7 +318,7 @@ memos is not tested. A Shift arrow cannot be stored; the text would need
 
 ## Character names and classes
 
-Not stored in any file under `Documents\Black Desert` (`observed` 2026-12-15: searched the account file, the lobby file, the per-server file and a character file for names or a class field). The account file's `CharacterOrderList` gives the roster order as `CharacterNo` and `Order`. A tool can tell a character by its face portrait (`FaceTexture`), its file date, or the skills in its slots: a character with three or more Succession Ninja skill ids in its slots was a Ninja in all cases seen (2 characters).
+Not stored in any file under `Documents\Black Desert` (`observed` 2026-12-15: searched the account file, the lobby file, the per-server file and a character file for names or a class field). The account file's `CharacterOrderList` gives the roster order as `CharacterNo` and `Order`. A tool can tell a character by its face portrait (`FaceTexture`), its file date, or the skills in its slots. The class and spec are worked out from those skills: on 28 character files, the right class for all 25 with a skill placed ([skill-classes.md](../skill-classes.md), 2026-12-20).
 
 ## Open questions
 
@@ -287,7 +329,11 @@ Not stored in any file under `Documents\Black Desert` (`observed` 2026-12-15: se
 - Meaning of `IsPinHold`, `IsCombinedToMainPanel`, `DynamicPanelScale`.
 - Whether the game reads `Pos*`, `RelativePos*`, or both.
 - What `.bdcp` contains and whether it overrides the XML.
-- Whether any local file holds character names or classes.
+- Whether any local file holds character names. None holds the class
+  either, but the skills placed in a character's file tell it for most
+  characters: [skill-classes.md](../skill-classes.md).
+- Whether a `ShortcutKey` block of version 14 means the same as one of
+  version 15. Its lines have the same attributes; the app reads only 15.
 - Which in-game preset slot each `UISettingPresetN` is.
 - Which entry, if any, is the HP bar, and what `Index` 3, 86, 87, 138 are.
 - The full list of elements the Edit UI cannot hide (four known: `Index` 9,

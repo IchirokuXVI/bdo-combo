@@ -3,16 +3,21 @@ import {
   CornersOutIcon,
   DotsThreeVerticalIcon,
   LockSimpleIcon,
+  LockSimpleOpenIcon,
   PauseIcon,
   PlayIcon,
+  PlusIcon,
 } from '@phosphor-icons/react'
 import { useId } from 'react'
 import { seconds } from '../../data/format.ts'
+import { SLOTS_OF_EACH_KIND, type SlotKind } from '../../data/layoutEditing.ts'
 import { Button } from '../Button/Button.tsx'
 import type { Spacing } from '../LayoutView/LayoutView.tsx'
 import { Menu } from '../Menu/Menu.tsx'
 import { SelectField } from '../SelectField/SelectField.tsx'
+import { StableLabel } from '../StableLabel/StableLabel.tsx'
 import { Stepper } from '../Stepper/Stepper.tsx'
+import { Toggle } from '../Toggle/Toggle.tsx'
 import { SPEEDS } from './usePlayClock.ts'
 import styles from './PlayBar.module.scss'
 
@@ -38,9 +43,31 @@ export type LayoutControls = {
   onSpacingChange: (spacing: Spacing) => void
   grid: boolean
   onGridChange: (grid: boolean) => void
+  /** Whether the picture shows the text of each skill. Also on the full screen. */
+  texts: boolean
+  onTextsChange: (texts: boolean) => void
   /** Back to the view that shows every slot. */
   onResetView: () => void
   onFullScreen: () => void
+  /** Whether moved and new slots go on the grid. It can be changed while unlocked. */
+  snap: boolean
+  onSnapChange: (snap: boolean) => void
+  /** Unlocks or locks it. None: "not available". */
+  onUnlockedChange?: (unlocked: boolean) => void
+  /** While the layout is unlocked. */
+  editing?: BarEditing
+  onChangeScreenshot: () => void
+  /** None: there is no screenshot to remove. */
+  onRemoveScreenshot?: () => void
+}
+
+export type BarEditing = {
+  /** How many slots of each kind are on the layout. */
+  placed: Readonly<Record<SlotKind, number>>
+  /** The kind being dragged onto the layout now. */
+  adding?: SlotKind
+  /** The user pressed the button of a kind, to drag a new slot from it. */
+  onAdd: (kind: SlotKind) => void
 }
 
 export type PlayBarProps = {
@@ -50,9 +77,57 @@ export type PlayBarProps = {
   layout?: LayoutControls
   /**
    * The full screen's bar (mocks 23 and 26): play, position, speed, now,
-   * reset view and Close; no spacing, Unlock or options.
+   * Show skill inputs, reset view and Close; no spacing, Unlock or options.
    */
   onClose?: () => void
+}
+
+const ADD: readonly { kind: SlotKind; label: string; name: string }[] = [
+  { kind: 'cd', label: 'Cooldown slot', name: 'Add a cooldown slot' },
+  { kind: 'qs', label: 'Quick slot', name: 'Add a quick slot' },
+]
+
+/** The buttons a new slot is dragged from (mocks 19 and 29). */
+function AddSlots({ placed, adding, onAdd }: BarEditing) {
+  return (
+    <>
+      {ADD.map(({ kind, label, name }) => {
+        const count = `${placed[kind]} of ${SLOTS_OF_EACH_KIND}`
+        const content = (
+          <>
+            <PlusIcon weight="bold" />
+            {label}{' '}
+            <span className={styles.count}>{count}</span>
+          </>
+        )
+        return (
+          <span key={kind} className={styles.add}>
+            {placed[kind] < SLOTS_OF_EACH_KIND ? (
+              <Button
+                kind="other"
+                pressed={adding === kind}
+                aria-label={`${name}, ${count} used`}
+                onPointerDown={(event) => {
+                  if (event.button === 0) onAdd(kind)
+                }}
+              >
+                {content}
+              </Button>
+            ) : (
+              <Button kind="unavailable" aria-label={`${name}, ${count} used`}>
+                {content}
+              </Button>
+            )}
+          </span>
+        )
+      })}
+      <p className={styles.help}>
+        Drag a new slot onto the layout.
+        <br />
+        Drag an icon to move it.
+      </p>
+    </>
+  )
 }
 
 function speedLabel(speed: number) {
@@ -62,14 +137,33 @@ function speedLabel(speed: number) {
 /**
  * The one bar of controls under the layout (design standard, rule 3): play
  * or pause, position, speed, Rows and Columns spacing, the skill being
- * pressed and the next one, reset view, Unlock (not available yet), Full
- * screen and the layout options. Given `onClose`, the full screen's bar.
+ * pressed and the next one, reset view, Unlock or Lock, Full screen and the
+ * layout options. While the layout is unlocked, the buttons that add slots
+ * are in place of the skills. Given `onClose`, the full screen's bar.
  * It keeps no state: the page owns the clock and the layout's settings.
  */
 export function PlayBar({ play, layout, onClose }: PlayBarProps) {
   const sliderId = useId()
   const fullScreen = onClose !== undefined
   const playable = play?.duration !== undefined
+  const editing = fullScreen ? undefined : layout?.editing
+
+  const spacing = layout && !fullScreen && (
+    <>
+      <Stepper
+        label="Rows"
+        what="space between rows"
+        value={layout.spacing.rows}
+        onChange={(rows) => layout.onSpacingChange({ ...layout.spacing, rows })}
+      />
+      <Stepper
+        label="Columns"
+        what="space between columns"
+        value={layout.spacing.columns}
+        onChange={(columns) => layout.onSpacingChange({ ...layout.spacing, columns })}
+      />
+    </>
+  )
 
   const resetView = layout && (
     <Button kind="other" aria-label="Show every slot" title="Show every slot" onClick={layout.onResetView}>
@@ -130,26 +224,12 @@ export function PlayBar({ play, layout, onClose }: PlayBarProps) {
               onChange={(value) => play.onSpeedChange(Number(value))}
             />
           )}
-          {layout && !fullScreen && (
-            <>
-              <Stepper
-                label="Rows"
-                what="space between rows"
-                value={layout.spacing.rows}
-                onChange={(rows) => layout.onSpacingChange({ ...layout.spacing, rows })}
-              />
-              <Stepper
-                label="Columns"
-                what="space between columns"
-                value={layout.spacing.columns}
-                onChange={(columns) => layout.onSpacingChange({ ...layout.spacing, columns })}
-              />
-            </>
-          )}
+          {spacing}
         </div>
       )}
+      {!play && editing && <div className={styles.row}>{spacing}</div>}
       <div className={styles.row}>
-        {play?.now && (
+        {play?.now && !editing && (
           <span className={styles.now} aria-live={play.playing ? 'off' : 'polite'}>
             <span>
               <span className={styles.quiet}>Now</span> <strong>{play.now.name}</strong>
@@ -157,30 +237,23 @@ export function PlayBar({ play, layout, onClose }: PlayBarProps) {
             </span>
           </span>
         )}
-        {play?.next && !fullScreen && (
+        {play?.next && !fullScreen && !editing && (
           <span className={styles.next}>
             <span>
               <span className={styles.quiet}>Next</span> {play.next.name}
             </span>
           </span>
         )}
-        {!play && layout && (
-          <>
-            <Stepper
-              label="Rows"
-              what="space between rows"
-              value={layout.spacing.rows}
-              onChange={(rows) => layout.onSpacingChange({ ...layout.spacing, rows })}
-            />
-            <Stepper
-              label="Columns"
-              what="space between columns"
-              value={layout.spacing.columns}
-              onChange={(columns) => layout.onSpacingChange({ ...layout.spacing, columns })}
-            />
-          </>
-        )}
+        {!play && !editing && spacing}
+        {editing && <AddSlots {...editing} />}
         <span className={styles.end}>
+          {layout && fullScreen && (
+            <Toggle
+              label="Show skill inputs"
+              checked={layout.texts}
+              onChange={layout.onTextsChange}
+            />
+          )}
           {resetView}
           {fullScreen ? (
             <Button kind="other" onClick={onClose}>
@@ -189,10 +262,21 @@ export function PlayBar({ play, layout, onClose }: PlayBarProps) {
           ) : (
             layout && (
               <>
-                <Button kind="unavailable">
-                  <LockSimpleIcon weight="bold" />
-                  Unlock
-                </Button>
+                {layout.onUnlockedChange ? (
+                  <Button
+                    kind="other"
+                    pressed={editing !== undefined}
+                    onClick={() => layout.onUnlockedChange?.(!editing)}
+                  >
+                    {editing ? <LockSimpleOpenIcon weight="bold" /> : <LockSimpleIcon weight="bold" />}
+                    <StableLabel options={['Unlock', 'Lock']} value={editing ? 'Lock' : 'Unlock'} />
+                  </Button>
+                ) : (
+                  <Button kind="unavailable">
+                    <LockSimpleIcon weight="bold" />
+                    Unlock
+                  </Button>
+                )}
                 <Button kind="other" onClick={layout.onFullScreen}>
                   <CornersOutIcon weight="bold" />
                   Full screen
@@ -207,9 +291,31 @@ export function PlayBar({ play, layout, onClose }: PlayBarProps) {
                       checked: layout.grid,
                       onChange: layout.onGridChange,
                     },
-                    { kind: 'toggle', label: 'Snap to grid', checked: true, unavailable: true },
-                    { kind: 'action', label: 'Change the screenshot', unavailable: true },
-                    { kind: 'action', label: 'Remove the screenshot', unavailable: true },
+                    {
+                      kind: 'toggle',
+                      label: 'Show skill inputs',
+                      checked: layout.texts,
+                      onChange: layout.onTextsChange,
+                    },
+                    {
+                      kind: 'toggle',
+                      label: 'Snap to grid',
+                      checked: layout.snap,
+                      onChange: layout.onSnapChange,
+                      // It changes only how slots are dropped.
+                      unavailable: !editing,
+                    },
+                    {
+                      kind: 'action',
+                      label: 'Change the screenshot',
+                      onSelect: layout.onChangeScreenshot,
+                    },
+                    {
+                      kind: 'action',
+                      label: 'Remove the screenshot',
+                      onSelect: layout.onRemoveScreenshot,
+                      unavailable: !layout.onRemoveScreenshot,
+                    },
                   ]}
                 />
               </>

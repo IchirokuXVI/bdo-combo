@@ -9,6 +9,9 @@ import type { CardNumber } from '../components/Card/Card.tsx'
 import type { BrowseItem } from '../pages/Browse/BrowsePage.tsx'
 import { methodData, scoreCombo } from './dpsMethod.ts'
 import { skillIcon } from './icons.ts'
+import { loadedSkillInfo } from './skillInfo.ts'
+import { slotName } from './layoutEditing.ts'
+import { cardLink, isSavedId, ownLinks } from './links.ts'
 import { isInView, miniatureView } from './miniatureView.ts'
 import {
   COMBO_SOURCES,
@@ -16,29 +19,24 @@ import {
   SAVED_FOLDER,
   type ComboSource,
   type Layout,
+  type LayoutSlot,
   type LayoutsFile,
 } from './researchData.ts'
 
-/** Every slot of a layout, as the miniature draws them. */
-function allSlots(layout: Layout): MiniatureSlot[] {
-  return [
-    ...layout.cd.map((slot) => ({
-      // Cooldown slots are C1 to C20: SlotNo 0 is C1.
-      name: `C${slot.slot + 1}`,
-      skill: slot.skill,
-      icon: skillIcon(slot.skill),
-      dx: slot.dx,
-      dy: slot.dy,
-    })),
-    ...layout.qs.map((slot) => ({
-      // Quickslots are Q1 to Q20: quickslot 1 is Q1.
-      name: `Q${slot.slot}`,
-      skill: slot.skill,
-      icon: skillIcon(slot.skill),
-      dx: slot.dx,
-      dy: slot.dy,
-    })),
-  ]
+/**
+ * The slots of a layout that hold a skill, as the miniature draws them. One
+ * with no skill is hidden in game, so a card leaves it out.
+ */
+function usedSlots(layout: Layout): MiniatureSlot[] {
+  // A skill number has its icon in its class's tooltip data, once fetched.
+  const known = loadedSkillInfo(layout.class)
+  return (['cd', 'qs'] as const).flatMap((kind) =>
+    layout[kind].flatMap(({ slot, skill, dx, dy }) =>
+      skill === null
+        ? []
+        : [{ name: slotName(kind, slot), skill, icon: skillIcon(skill) ?? known?.[skill]?.iconUrl, dx, dy }],
+    ),
+  )
 }
 
 /**
@@ -46,7 +44,7 @@ function allSlots(layout: Layout): MiniatureSlot[] {
  * layout miniature on a card") and the slots whole inside it.
  */
 export function miniature(layout: Layout): MiniatureLayout {
-  const slots = allSlots(layout)
+  const slots = usedSlots(layout)
   const view = miniatureView(slots)
   return { view, slots: slots.filter((slot) => isInView(slot, view)) }
 }
@@ -56,10 +54,14 @@ export function miniature(layout: Layout): MiniatureLayout {
  * `#/layout/ninja-succession:c1`, or `#/saved/<record id>` for a saved one.
  */
 export function itemHref(kind: 'combo' | 'layout', id: string): string {
-  const path = id.startsWith(SAVED_FOLDER)
-    ? `${SAVED_FOLDER}/${id.slice(SAVED_FOLDER.length + 1)}`
-    : `${kind}/${id}`
-  return `${import.meta.env.BASE_URL}#/${path}`
+  return `${import.meta.env.BASE_URL}#${itemPath(kind, id)}`
+}
+
+/** The same address inside the app, `/combo/ninja-succession/C1`. */
+export function itemPath(kind: 'combo' | 'layout', id: string): string {
+  return isSavedId(id)
+    ? `/${SAVED_FOLDER}/${id.slice(SAVED_FOLDER.length + 1)}`
+    : `/${kind}/${id}`
 }
 
 /** Steps of a sequence. A wait (`~X`) belongs to its skill, X: not a step. */
@@ -90,8 +92,8 @@ export function comboNumbers(figures: {
 
 /**
  * Every item Browse lists: combos and loops not set aside (`adopted` is not
- * `false`), then every layout. A combo's card shows the layout of its first
- * link (research-data-files.md, `links`).
+ * `false`), then every layout. A combo's card shows the layout of its marked
+ * link, else of its first one (saved-data.md, "Which link comes first").
  */
 export function browseItems(
   sources: readonly ComboSource[] = COMBO_SOURCES,
@@ -110,8 +112,8 @@ export function browseItems(
       )
       .map((entry): BrowseItem => {
         const linkId = `${source.folder}/${entry.id}`
-        const own = links.filter((link) => link.combo === linkId)
-        const shown = own.length > 0 ? layoutById.get(own[0].layout) : undefined
+        const own = ownLinks(links, 'combo', linkId)
+        const shown = layoutById.get(cardLink(own)?.layout ?? '')
         const score = data ? scoreCombo(entry, data) : undefined
         return {
           key: `combo:${linkId}`,
@@ -135,6 +137,7 @@ export function browseItems(
       })
   })
 
+  const used = (slots: readonly LayoutSlot[]) => slots.filter(({ skill }) => skill !== null).length
   const layoutItems = layouts.map(
     (layout): BrowseItem => ({
       key: `layout:${layout.id}`,
@@ -144,12 +147,12 @@ export function browseItems(
       class: layout.class,
       spec: layout.spec,
       href: itemHref('layout', layout.id),
-      links: links.filter((link) => link.layout === layout.id).length,
+      links: ownLinks(links, 'layout', layout.id).length,
       layoutName: layout.name,
       miniature: miniature(layout),
       numbers: [
-        { value: String(layout.cd.length), label: 'Cooldown slots' },
-        { value: String(layout.qs.length), label: 'Quick slots' },
+        { value: String(used(layout.cd)), label: 'Cooldown slots' },
+        { value: String(used(layout.qs)), label: 'Quick slots' },
       ],
     }),
   )

@@ -1,0 +1,66 @@
+@use '../../styles/mixins' as *;
+
+.box {
+  box-sizing: border-box;
+  width: var(--width-slot-box);
+  padding: var(--space-12);
+  border: var(--line-1) solid var(--color-border);
+  border-radius: var(--corner-panel);
+  background: var(--color-raised);
+  box-shadow: 0 var(--space-8) var(--space-24)
+    color-mix(in srgb, var(--color-black) 70%, transparent);
+  color: var(--color-text);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  margin-bottom: var(--space-12);
+}
+
+.name {
+  @include title-font(var(--text-22));
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+// One line, so the box keeps its height.
+.skill {
+  overflow: hidden;
+  color: var(--color-quiet-text);
+  font-size: var(--text-14);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.input {
+  display: grid;
+  // Never wider than the box, however long the text.
+  grid-template-columns: minmax(0, 1fr);
+  margin-bottom: var(--space-12);
+}
+
+// One line; the pencil stays at the end.
+.inputText {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  line-height: 1.25;
+  text-align: left;
+  text-overflow: ellipsis;
+}
+
+.buttons {
+  display: flex;
+  gap: var(--space-8);
+
+  > :first-child {
+    flex: 1;
+  }
+}

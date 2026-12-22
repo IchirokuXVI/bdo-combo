@@ -4,7 +4,9 @@
 // required here.
 import ninjaSuccessionFile from '../../docs/research/ninja-succession/combos.json'
 import layoutsFile from '../../docs/research/ui-layout/layouts.json'
+import type { SlotKeys } from './quickSlotKeys.ts'
 import { NINJA_SUCCESSION_SKILLS, type SkillDataFile } from './skillData.ts'
+import { loadedSkillInfo, type ClassInfo } from './skillInfo.ts'
 
 export type ComboKind = 'string' | 'combo' | 'loop'
 
@@ -27,6 +29,15 @@ export type SkillCode = {
   short?: string
   /** The skill this is a part of: it uses that skill's slot and cooldown. */
   of?: string
+  /** Whether the game lets it go in a quickslot. A part of a skill has none. */
+  quickslot?: boolean
+  /**
+   * The number the game's files know the skill by (`SkillNo`), written when a
+   * layout is applied. None: the app cannot put the skill in a slot.
+   */
+  no?: number
+  /** The number written in a quickslot, when it is not `no`. */
+  quick_no?: number
 }
 
 export type CombosFile = {
@@ -37,7 +48,8 @@ export type CombosFile = {
 export type LayoutSlot = {
   /** `SlotNo` 0 to 19 for a cooldown slot, quickslot 1 to 20 for a quickslot. */
   slot: number
-  skill: string
+  /** `null`: no skill yet, only in a saved layout. */
+  skill: string | null
   /** The icon's top-left corner from the screen centre, px at UI scale 1.00. */
   dx: number
   dy: number
@@ -50,6 +62,8 @@ export type Layout = {
   spec: string
   /** Skill code → the input shown on its slot, for a layout shown with no link. */
   inputs?: Readonly<Record<string, string>>
+  /** Quick slot number → its key. Only a saved layout has them. */
+  keys?: SlotKeys
   cd: readonly LayoutSlot[]
   qs: readonly LayoutSlot[]
 }
@@ -62,6 +76,8 @@ export type Link = {
   inputs?: Readonly<Record<string, string>>
   /** `cd<n>` or `qs<n>` → the combo's step numbers (from 1) used at that slot. */
   steps?: Readonly<Record<string, readonly number[]>>
+  /** Only in a saved link: its layout is the one on the combo's card. */
+  card?: true
 }
 
 export type LayoutsFile = {
@@ -81,6 +97,34 @@ export type ComboSource = {
   file: CombosFile
   /** Its skills.json; a class without one has no DPS (decision 0031). */
   skillData?: SkillDataFile
+  /**
+   * Skill number → name, for the saved combos and layouts of a class with
+   * no combos.json: from skill-classes.json, once that table is loaded.
+   */
+  names?: Readonly<Record<string, string>>
+  /**
+   * The skills of a class with no combos.json, one for each skill
+   * (app-screens.md, "Which skills a class and spec has"): what a slot of
+   * a layout can be given. From skill-classes.json, once it is loaded.
+   */
+  listed?: readonly { no: number; name: string }[]
+  /**
+   * Skill number → what its tooltip says, for a class with no combos.json:
+   * icon, cooldown, input, damage lines, effects and protections. From the
+   * class's skill-tooltips.json files, once they are fetched.
+   */
+  info?: ClassInfo
+}
+
+/**
+ * A skill's name, wherever the app shows one. With none in the files, what
+ * is saved: its number or code (decision 0027).
+ */
+export function skillName(
+  source: Pick<ComboSource, 'names'> & { file: Pick<CombosFile, 'skills'> },
+  code: string,
+): string {
+  return source.file.skills[code]?.name ?? source.names?.[code] ?? code
 }
 
 export const COMBO_SOURCES: readonly ComboSource[] = [
@@ -101,7 +145,8 @@ export const SAVED_FOLDER = 'saved'
 
 /**
  * The skills of a class and spec. A class the app has no data for gets a
- * source with none: its skills are shown by their ID (decision 0027).
+ * source with none: its skills are shown by their ID (decision 0027), and
+ * with what their tooltips say once that is fetched (`useSkillInfo`).
  */
 export function sourceFor(
   className: string,
@@ -114,6 +159,7 @@ export function sourceFor(
       class: className,
       spec,
       file: { skills: {}, combos: [] },
+      info: loadedSkillInfo(className),
     }
   )
 }

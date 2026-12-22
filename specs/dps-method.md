@@ -1,7 +1,7 @@
 # DPS method
 
 Status: accepted
-Last updated: 2026-12-18
+Last updated: 2026-12-22
 
 The one formula and assumption set behind every DPS number in this project.
 Damage follows the convention of the community DPS sheets (Quiw's
@@ -80,9 +80,32 @@ builder can play them as they are, with no margin; nothing else uses them.
 ## Window
 
 Every combo shows two figures (user, 2026-12-15): its `%/s` over the window
-and its total damage. Some combos also show the `%/s` of their first 10 s.
+and its total damage. The app does not show the `%/s` of a combo's first
+10 s (owner, 2026-12-22): the combo's page already draws its damage over
+time. Nothing in `src/` works that figure out. The research loop search
+still has it (`front` of `scripts/research/ninja_loop_search.py`).
 
-- A combo that loops: one full cycle.
+- A combo that loops: one full cycle, in its steady state (decision 0039).
+  Each pass starts with the effects and cooldowns left from the pass before.
+  The last skill must be allowed before the first by the checks of "Where a
+  combo breaks", and every cooldown must be met on every pass. A wait back
+  to the start stands on the first skill (`~`), as in `combos.json`. When
+  the first skill has no time, it stands on the first skill that has one:
+  a step with no time counts as not in the combo. That is where the data
+  and the code keep it, which the owner left free on 2026-12-22; the
+  interface draws the wait at the end of the combo
+  ([app-screens.md](app-screens.md), "Changing a combo").
+  "Already up at the start" is not used for a loop. A loop that breaks at
+  its restart has the figures of one pass, as a combo that does not loop,
+  and is shown as a problem.
+
+  Worked example, `computed` 2026-12-21, the same figures from the app and
+  from `python scripts/research/ninja_loop_search.py --check "<seq>"`:
+  `~M FB SS HA EM BS FC BM GC SF M ST CT DC MD SM FB RR M EM`, a wait back
+  to the start of 5.648 s,
+  15.129 s, 955630.90 with the bonus, 63164 `%/s`. In its steady state
+  attack speed goes 12.55 s without being renewed, the DP debuff 13.03 s.
+  With a second wait, before Decapitation: 15.077 s, 63382 `%/s`.
 - A combo that does not loop: one pass from the first skill to the end of
   the last. A combo continues past its first pass only if it loops
   ([decision 0003](decisions/0003-combo-build-rules.md)).
@@ -99,23 +122,36 @@ and its total damage. Some combos also show the `%/s` of their first 10 s.
 
 ## What is shown when data is missing
 
-Decided by the user (2026-12-18), following
+Decided by the owner (2026-12-21,
+[decision 0039](decisions/0039-how-the-combo-builder-checks-a-combo.md),
+point 7), following
 [decision 0027](decisions/0027-combos-and-layouts-without-skill-data.md).
-Damage and time are worked out separately, and each needs its data for
-every step of the combo. One step without it leaves that quantity out for
-the whole combo.
+What a step has no data for is left out for that step only. A skill has a
+time when `skills.json` gives it one before some follower, in full, or at the
+end; it has damage when it has `hits`.
 
-| The combo has | Shown | Not shown |
+| The step has | Time and rules | Damage |
 |---|---|---|
-| damage and time for every step | DPS, duration, total damage, share and DPS of each skill | |
-| time for every step, damage missing | duration, start and length of each skill | DPS, damage, shares |
-| damage for every step, time missing | total damage and the share of each skill, on the combo's own page | DPS, duration, start times. On a card: the number of skills |
-| neither | the skills | everything else |
+| a time and damage | as any skill | counted |
+| a time, no damage | as any skill | adds none |
+| no time, whatever else it has | never a break and never grey. It takes 0 s and has no cooldown. Every check and every time is worked out as if it were not in the combo: in `M NS EM`, Malice is cut short by Evasive Malice, 3 frames | adds none, also when it has `hits`: damage with no time would raise the DPS |
+| a time, no cooldown (`null`) | its cooldown is never a break | counted |
 
-Without times nobody can tell which effects are up when a skill starts, or
-whether a use falls inside its own cooldown. So damage with no times is the
-plain sum of `skill_damage`, with no buff bonus and every use counted as
-off cooldown, and it is labelled as such.
+| The combo has | Shown |
+|---|---|
+| a time for every step | the figures |
+| a time for some steps | the figures of those steps, "Skills" counting every step, and one line in Checks, on the combo's page and under the figures of its card: "2 skills have no timings. They add no time and no damage." |
+| a time for no step, or a class with no `skills.json` | the number of skills only |
+
+The rules the timings spec gives for movement skills (which skills each cuts
+short, the entries they open) are not applied until they are measured.
+
+Without timings on (below) nobody can tell which effects are up when a skill
+starts, or whether a use falls inside its own cooldown. So the damage of a
+combo with its timings off is the plain sum of `skill_damage` of every step,
+with no buff bonus and every use counted as off cooldown, and it is labelled
+as such. Such a combo shows its total damage and the share of each skill on
+its own page, and the number of skills on a card.
 
 Timings are on only for a combo of our own: one whose `source` in
 `combos.json` starts with `computed` or `user`. A combo taken from a
@@ -139,6 +175,47 @@ plain sum of `skills.md` Table 2):
 
 A missing figure counts as 0 when combos are put in order (user,
 2026-12-18).
+
+## Where a combo breaks
+
+Decided by the owner (2026-12-21, decision 0039). A combo is checked step by
+step, in this order; steps with no time are skipped, as above.
+
+| Check | Fails when | Words |
+|---|---|---|
+| First skill | a skill with `after: []` is not the first | "Only works as the first skill" |
+| Entry | the skill has `after` and the skill before is not in it, or a wait comes before it. A part counts as its skill (`BH1` as `BH`) where the list names the skill | "Fox Claw cannot follow Shuriken Malice"; after a wait, "Black Moonlight cannot start after a wait" |
+| Exit | the skill before has no time before this one: no `times` entry for the pair and no `frames` | "Red Rain cannot follow Decapitation" |
+| After a wait | the skill before has neither `whole` nor `frames`, so it cannot play in full | "Cannot wait after Heart Aiming" |
+| Last skill | the last skill has no time when nothing follows it: no `whole`, `end` or `frames` | "Heart Aiming cannot be the last skill" |
+| Cooldown | the skill, or the skill it is a part of, started less than its cooldown ago, in counted seconds | "Shadow Slash: ready in 1.4 s" |
+
+- The first step that fails is the break. That step and every step after it
+  have no start, deal nothing and apply no effect.
+- The figures are those of the steps before the break, scored as a combo that
+  ends there: the last counted skill plays in full.
+- A wait fixes a cooldown, and the exit check when the skill before has a
+  `whole` time (a full cast, then a wait of 0 s). It never fixes an entry
+  rule: a skill with `after` does not start after a wait (decision 0003,
+  point 6), unless it has `after_wait` (Fox Claw, whose `after` lists the
+  skills it may follow, not one it needs). The first skill of a combo has no
+  skill before it, so its `after` is not checked.
+- A wait lasts from the end of the skill before, played in full, until the
+  next skill is ready.
+- A pair that is not in `pairs.strong`, and whose first skill is not in
+  `pairs.any_after`, is "not seen in footage": it takes the "anything else"
+  time, and the combo builder counts such pairs.
+- A use inside its own cooldown is a break. The reduced damage of a use
+  during its cooldown (decision 0003, point 7) is not applied yet.
+
+Worked examples, `computed` by hand from `skills.json` on 2026-12-20. Melee
+AP +20 is up at the start with 6 s left; margin 1.04.
+
+| Combo | Counted | Damage | Duration | `%/s` |
+|---|---|---|---|---|
+| `SS FB RR SF FC BH BM GC SS M` | 10 | 560513 | 5.737 s (331 frames) | 97696 |
+| `SS FB RR SS SF FC BH BM GC M` | 3 of 10: Shadow Slash is ready in 1.39 s at step 4 (3 s − 93 × 1.04 / 60) | 123061 | 1.761 s: Red Rain is now the last skill and plays in full, 79.6 frames | 69879 |
+| `SS FB RR ~SS SF FC BH BM GC M` | 10, with a wait of 1.239 s (3 s − 1.761 s) | 560513 | 7.125 s | 78665 |
 
 ## Assumptions
 
@@ -178,7 +255,7 @@ estimates, `unverified`, and will change once measured in game.
 | Adding | Bonuses add: +16% with all three |
 | Times | Do not change |
 | Already up at the start | A combo may start with effects up: the player says which, and how long each has left |
-| Loops | A loop is scored in its steady state, each pass starting with the effects left from the pass before. Its opening (first 10 s, for players who stop early) starts with none up |
+| Loops | A loop is scored in its steady state, each pass starting with the effects left from the pass before. Its opening (first 10 s, for players who stop early) starts with none up; that figure is in the research loop search only, and the app does not show it (owner, 2026-12-22) |
 | On or off | It can be left out. Damage is then the plain sum of the skills, and the buffs a combo must keep up are still checked |
 | Not modelled | Heart Aiming's evasion debuff, Blade Spin's down attack buff, Malicious Cut. Openers have no bonus of their own |
 

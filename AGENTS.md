@@ -136,6 +136,9 @@ and not a to-do list.
 - Skill codes and the ids of ready-made combos and layouts are in users'
   saved files. Before renaming or removing one, read
   [`specs/saved-data.md`](specs/saved-data.md), "Old formats".
+- Before a class gets its first `combos.json`, read the same section,
+  "Skill numbers in place of codes": saved layouts and combos of that class
+  hold skill numbers, and must be converted or still open.
 - Do not state game numbers from model memory. BDO is patched often and
   memory is out of date. Fetch the source, or mark the value `unverified`.
 - Record the region and patch date a value applies to.
@@ -294,8 +297,10 @@ same form.
 
 ## Boundaries
 
-- Never commit a game screenshot that shows any game UI, chat or player names
-  ([decision 0025](specs/decisions/0025-screenshots-without-game-ui.md)).
+- Never commit a game screenshot that shows the chat, another player's name,
+  a guild name, or game UI that can be hidden. UI that cannot be hidden, NPC names, the
+  owner's own names and those of the owner's family characters may show
+  ([decision 0043](specs/decisions/0043-what-a-screenshot-may-show.md)).
 - Write application code only for what an `accepted` spec or decision covers.
   Research code in `scripts/research/` needs no spec.
 - Do not delete or rewrite an `accepted` decision record.

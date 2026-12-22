@@ -47,3 +47,19 @@ export function sinceWhen(at: Date, now: Date): string {
   if (day(at) === day(yesterday)) return `yesterday at ${time(at)}`
   return `on ${day(at)} at ${time(at)}`
 }
+
+/** "C1", "C1 and C17", "C1, C17 and C18". */
+export function listed(names: readonly string[]): string {
+  if (names.length < 2) return names.join('')
+  return `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`
+}
+
+/**
+ * "2 skills have no timings. They add no time and no damage." (dps-method.md,
+ * "What is shown when data is missing").
+ */
+export function noTimings(skills: number): string {
+  return skills === 1
+    ? '1 skill has no timings. It adds no time and no damage.'
+    : `${skills} skills have no timings. They add no time and no damage.`
+}

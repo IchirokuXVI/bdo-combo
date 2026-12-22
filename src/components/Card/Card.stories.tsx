@@ -71,6 +71,17 @@ export const Layout = meta.story({
   },
 })
 
+/** Mock 9: the combo on the page now, in Change combo. */
+export const OnScreenNow = meta.story({
+  name: 'On screen now',
+  args: {
+    ...ComboWithLayout.input.args,
+    href: undefined,
+    current: true,
+    actions: <Button kind="unavailable">On screen now</Button>,
+  },
+})
+
 /** C1's real figures, worked out by the app: 104,670 `%/s` over 9.62 s. */
 export const ComboWithDpsAndDuration = meta.story({
   name: 'Combo with DPS and duration',
@@ -164,5 +175,19 @@ export const SavedWithNoLayout = meta.story({
     characters: characterLine([]),
     picture: <LayoutMiniature layout={null} label="" />,
     actions: inLibrary('No layout to apply'),
+  },
+})
+
+/** Mock 32: a layout with a skill in two cooldown slots says why it cannot be applied. */
+export const SavedCannotBeApplied = meta.story({
+  name: 'Saved, cannot be applied',
+  ...wide,
+  args: {
+    ...SavedForTwoCharacters.input.args,
+    problem: {
+      what: 'Red Rain is in two cooldown slots.',
+      fix: 'Open it to fix this, then you can apply it.',
+    },
+    actions: inLibrary('Apply layout'),
   },
 })

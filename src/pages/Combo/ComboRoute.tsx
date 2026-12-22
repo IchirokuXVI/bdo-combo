@@ -1,31 +1,134 @@
-import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router'
+import { useEffect, useRef, useState } from 'react'
+import {
+  Navigate,
+  useBlocker,
+  useLocation,
+  useNavigate,
+  useParams,
+  useSearchParams,
+} from 'react-router'
+import { comboOpening } from '../../data/builtCombo.ts'
 import { comboPageData, layoutPageData } from '../../data/comboPage.ts'
+import {
+  allowFolder,
+  chooseFolder,
+  gameCharacters,
+  gameFace,
+  gameKeys,
+  gameSlotKeys,
+  retryFolder,
+  useFolder,
+} from '../../data/gameFolder.ts'
+import { useCharacters } from '../../data/foundCharacters.ts'
+import { fileKeys } from '../../data/importKeys.ts'
+import { useKeyCharacter } from '../../data/keyCharacter.ts'
+import { pickable } from '../../data/knownCharacters.ts'
 import { lastSearch } from '../../data/lastSearch.ts'
-import { editSaved, saveShipped } from '../../data/savedActions.ts'
-import { savedCharacters, savedItems, savedPageData } from '../../data/savedItems.ts'
-import { savedCopy, type SavedItem } from '../../data/savedRecords.ts'
+import { copyLayout, editSaved, saveShipped, saveSlots } from '../../data/savedActions.ts'
+import { everyFile, numberClasses, showsSkillNumbers } from '../../data/savedItems.ts'
+import { useSkillInfo } from '../../data/skillInfo.ts'
+import { useSkillTable } from '../../data/skillVersions.ts'
+import { isSavedId } from '../../data/links.ts'
+import { itemPath } from '../../data/browse.ts'
+import { savedCopy } from '../../data/savedRecords.ts'
+import {
+  APP_SCREENSHOTS,
+  bestScreenshot,
+  shapeOf,
+  sizeText,
+  userScreen,
+} from '../../data/appScreenshots.ts'
+import { chooseScreenshot, useScreenshot } from '../../data/screenshot.ts'
 import { useSaved } from '../../data/savedStore.ts'
-import { ComboPage, type ComboPageData, type ComboPageTab, type PageSaving } from './ComboPage.tsx'
+import { useKeyboard } from '../../data/userKeyboard.ts'
+import type { NotSavedReason } from '../../components/NotSavedMessage/NotSavedMessage.tsx'
+import { useOpenBuilder } from '../Builder/useOpenBuilder.ts'
+import { keepSpacing } from '../../data/lastSpacing.ts'
+import { ComboPage, type ComboPageProps, type ComboPageTab } from './ComboPage.tsx'
+import { UNLOCKED, type OpenState } from './openState.ts'
+import { runStep, usePageChange, type ChangeStep } from './usePageChange.ts'
+import { useSavedPage } from './useSavedPage.ts'
 
 const base = import.meta.env.BASE_URL
 
+/** The phone layout has no picture to edit, and no Lock. */
+const onPhone = () => window.matchMedia('(max-width: 767px)').matches
+
+const screenshotOptions = APP_SCREENSHOTS.map((one) => ({ id: one.id, label: sizeText(one) }))
+/** What Automatic uses on this screen: "3440 x 1440, 21:9". None while the app has no screenshot. */
+function automaticText(): string | undefined {
+  const best = bestScreenshot(APP_SCREENSHOTS, userScreen())
+  return best && `${sizeText(best)}, ${shapeOf(best)}`
+}
+
 /** The page with its tab kept in the address, as `?tab=layout`. */
-function PageWithTab(props: ComboPageData & { from: 'browse' | 'library'; saving: PageSaving }) {
+function PageWithTab(
+  props: Omit<
+    ComboPageProps,
+    'back' | 'tab' | 'onTabChange' | 'screenshot' | 'keyboard' | 'keyCharacters' | 'builder'
+  > & {
+    from: 'browse' | 'library'
+  },
+) {
   const { from, ...page } = props
+  const { choice, resolution, picture } = useScreenshot()
+  const keyboard = useKeyboard()
+  const folder = useFolder()
+  const keyCharacter = useKeyCharacter()
+  const { records } = useSaved()
+  const known = useCharacters(records)
+  const builder = useOpenBuilder(records)
   const [params, setParams] = useSearchParams()
   const tab: ComboPageTab = params.get('tab') === 'layout' ? 'layout' : 'combo'
+  const comboId = page.combo?.id
   return (
     <ComboPage
       {...page}
+      onSpacingChange={keepSpacing}
+      builder={{
+        unsaved: builder.unsaved,
+        onOpen: () => {
+          const opening = comboId && comboOpening(comboId, records)
+          if (opening) builder.open(opening)
+        },
+      }}
+      keyboard={keyboard}
+      keyCharacters={{
+        ...keyCharacter,
+        folder: folder.kind,
+        onChooseFolder: chooseFolder,
+        onConnectAgain: () => void (folder.kind === 'ask' ? allowFolder() : retryFolder()),
+        readCharacters: gameCharacters,
+        readKeys: gameKeys,
+        readSlotKeys: gameSlotKeys,
+        readFileKeys: async (file) => fileKeys(await file.text()),
+        readFace: gameFace,
+        known,
+      }}
       back={
         from === 'browse'
           ? { href: `${base}#/${lastSearch('browse')}`, label: 'Back to Browse' }
           : { href: `${base}#/library${lastSearch('library')}`, label: 'Back to Library' }
       }
+      screenshot={{
+        current: choice,
+        screenshots: screenshotOptions,
+        automatic: automaticText(),
+        resolution,
+        onUse: chooseScreenshot,
+        onRemove: picture && (() => void chooseScreenshot('none')),
+      }}
       tab={tab}
       // The tab replaces the address rather than adding a step to Back.
       onTabChange={(next) =>
-        setParams(next === 'layout' ? { tab: 'layout' } : {}, { replace: true })
+        setParams(
+          (now) => {
+            if (next === 'layout') now.set('tab', 'layout')
+            else now.delete('tab')
+            return now
+          },
+          { replace: true },
+        )
       }
     />
   )
@@ -33,31 +136,68 @@ function PageWithTab(props: ComboPageData & { from: 'browse' | 'library'; saving
 
 /**
  * The combo and layout page of a ready-made item, for
- * `#/combo/<folder>/<id>` or `#/layout/<layout id>` (app-screens.md). An
- * unknown combo or layout goes to Browse.
+ * `#/combo/<folder>/<id>` or `#/layout/<layout id>` (app-screens.md), with
+ * the layout or combo shown with it as `?layout=` or `?combo=`. An unknown
+ * combo or layout goes to Browse.
  */
 export function ComboRoute({ kind }: { kind: 'combo' | 'layout' }) {
   const { folder = '', id = '' } = useParams()
   const { records } = useSaved()
+  const known = useCharacters(records)
   const navigate = useNavigate()
-  const data = kind === 'combo' ? comboPageData(folder, id) : layoutPageData(id)
-  if (!data) return <Navigate to="/" replace />
+  const [params] = useSearchParams()
+  const { sources, layoutsFile } = everyFile(records)
+  const shown = params.get(kind === 'combo' ? 'layout' : 'combo') ?? undefined
+  const data =
+    kind === 'combo'
+      ? comboPageData(folder, id, sources, layoutsFile, shown)
+      : layoutPageData(id, sources, layoutsFile, shown)
   const from = kind === 'combo' ? `${folder}/${id}` : id
+  const change = usePageChange({ kind, id: from }, data, records)
+  // A saved item has its own page.
+  if (!data || !change || isSavedId(from)) return <Navigate to="/" replace />
   const copy = savedCopy(records, kind, from)
+  /** Opens a saved layout's own page, unlocked, on the same tab. */
+  function openLayout(layoutId: string, also: Record<string, string>) {
+    const tab = params.get('tab')
+    const search = new URLSearchParams({ ...(tab && { tab }), ...also })
+    navigate(`${itemPath('layout', layoutId)}?${search}`, { state: UNLOCKED })
+  }
+  const { layout } = data
   return (
     <PageWithTab
       // A new combo or layout starts again: stopped, every slot in view.
-      key={`${kind}:${from}`}
+      key={`${kind}:${from}:${shown}`}
       {...data}
+      change={change}
       from="browse"
       saving={
         copy
           ? { onOpenSaved: () => navigate(`/saved/${copy.id}`) }
           : {
               task: { kind: 'save', item: kind, name: data.title, class: data.class },
-              characters: savedCharacters(records),
+              characters: pickable(known),
               onSave: (values) => saveShipped(kind, from, values),
             }
+      }
+      editing={
+        !layout
+          ? undefined
+          : isSavedId(layout.id)
+            ? {
+                kind: 'elsewhere',
+                onOpen: () => openLayout(layout.id, { combo: from }),
+              }
+            : {
+                kind: 'ready-made',
+                characters: pickable(known),
+                onSaveCopy: (values) => {
+                  const result = copyLayout(layout.id, values, kind === 'combo' ? from : undefined)
+                  if ('notSaved' in result) return result.notSaved
+                  openLayout(`saved:${result.id}`, kind === 'layout' && shown ? { combo: shown } : {})
+                  return undefined
+                },
+              }
       }
     />
   )
@@ -69,21 +209,123 @@ export function ComboRoute({ kind }: { kind: 'combo' | 'layout' }) {
  */
 export function SavedRoute() {
   const { id = '' } = useParams()
+  const [params] = useSearchParams()
+  // Another item or another layout starts again, with no changes. Another
+  // combo does not: the layout and its changes stay.
+  return <SavedPage key={`${id}:${params.get('layout')}`} id={id} />
+}
+
+function SavedPage({ id }: { id: string }) {
   const { records } = useSaved()
-  const item: SavedItem | undefined = savedItems(records).find((one) => one.id === id)
-  const data = savedPageData(records, id)
-  if (!item || !data) return <Navigate to="/library" replace />
+  const known = useCharacters(records)
+  const navigate = useNavigate()
+  const { pathname, search, state } = useLocation()
+  const [startUnlocked] = useState(() => (state as OpenState)?.unlocked === true && !onPhone())
+  // Once only: a reload, or Back to this page, opens it locked.
+  useEffect(() => {
+    if (state) navigate({ pathname, search }, { replace: true, state: null })
+  }, [navigate, pathname, search, state])
+
+  const params = new URLSearchParams(search)
+  const partner = params.get('layout') ?? params.get('combo') ?? undefined
+  // The table of every skill is large: only a class with no research needs it.
+  const numbers = showsSkillNumbers(records, id)
+  const { table, onReadAgain } = useSkillTable(numbers)
+  // What the tooltips say of those skills: icons, inputs, cooldowns.
+  useSkillInfo(numberClasses(records, id))
+  const page = useSavedPage(records, id, saveSlots, partner, table)
+  const changed = page?.slots?.changed ?? false
+  // The user said Discard, and the page still has to show it.
+  const discarded = useRef(false)
+  useEffect(() => {
+    if (!changed) discarded.current = false
+  }, [changed])
+  const layoutIn = (address: { search: string }) =>
+    new URLSearchParams(address.search).get('layout')
+  const blocker = useBlocker(
+    ({ currentLocation, nextLocation }) =>
+      changed &&
+      !discarded.current &&
+      (currentLocation.pathname !== nextLocation.pathname ||
+        layoutIn(currentLocation) !== layoutIn(nextLocation)),
+  )
+  // What to do once the changes are discarded.
+  const [next, setNext] = useState<ChangeStep & { refused?: NotSavedReason }>()
+  const onPage =
+    page?.item.kind === 'layout'
+      ? ({ kind: 'layout', id: `saved:${id}` } as const)
+      : ({ kind: 'combo', id: `saved/${id}` } as const)
+  const change = usePageChange(onPage, page?.data, records, (step) => {
+    if (!changed) return runStep(step)
+    setNext(step)
+    return undefined
+  })
+  // Closing the tab or reloading: the browser asks in its own words.
+  useEffect(() => {
+    if (!changed) return
+    const ask = (event: BeforeUnloadEvent) => event.preventDefault()
+    window.addEventListener('beforeunload', ask)
+    return () => window.removeEventListener('beforeunload', ask)
+  }, [changed])
+
+  if (!page || !change) return <Navigate to="/library" replace />
+  const { item, slots } = page
+  // Until the table is read, the skills a slot can be given are not known.
+  const data =
+    numbers && !table && page.data.layout
+      ? { ...page.data, layout: { ...page.data.layout, skills: undefined, onReadSkills: onReadAgain } }
+      : page.data
+  const { layout } = data
   const { name, characters } = item.data
   return (
     <PageWithTab
-      key={id}
       {...data}
+      change={change}
       from="library"
       saving={{
         task: { kind: 'edit', item: item.kind, name, class: item.data.class, characters },
-        characters: savedCharacters(records),
+        characters: pickable(known),
         onSave: (values) => editSaved(id, values),
       }}
+      editing={
+        slots
+          ? { kind: 'own', ...slots, startUnlocked }
+          : layout
+            ? {
+                kind: 'ready-made',
+                characters: pickable(known),
+                // The page stays: its link now points at the copy.
+                onSaveCopy: (values) => {
+                  const result = copyLayout(layout.id, values, onPage.id)
+                  if ('notSaved' in result) return result.notSaved
+                  if (params.has('layout')) {
+                    params.set('layout', `saved:${result.id}`)
+                    navigate({ pathname, search: `?${params}` }, { replace: true, state: UNLOCKED })
+                  }
+                  return undefined
+                },
+              }
+            : undefined
+      }
+      leaving={
+        blocker.state === 'blocked'
+          ? { onStay: blocker.reset, onDiscard: blocker.proceed }
+          : next
+            ? {
+                refused: next.refused,
+                onStay: () => setNext(undefined),
+                onDiscard: () => {
+                  // Saved first: when that fails, the changes stay.
+                  const refused = next.write?.()
+                  if (refused) return setNext({ ...next, refused })
+                  discarded.current = true
+                  slots?.onDiscard()
+                  setNext(undefined)
+                  next.go?.()
+                },
+              }
+            : undefined
+      }
     />
   )
 }

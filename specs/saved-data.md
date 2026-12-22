@@ -1,15 +1,18 @@
 # Saved data
 
 Status: draft
-Last updated: 2026-12-19
+Last updated: 2026-12-22
 
 The shape of everything the user saves, and the rules for reading, changing
 and comparing it. From decisions
-[0032](decisions/0032-saved-items-in-the-browser-and-a-folder.md) and
-[0034](decisions/0034-saved-once-for-several-characters.md). The app follows it
-in `src/data/savedRecords.ts` (records), `src/data/savedStore.ts` (the
+[0032](decisions/0032-saved-items-in-the-browser-and-a-folder.md),
+[0034](decisions/0034-saved-once-for-several-characters.md) and
+[0038](decisions/0038-class-and-spec-of-a-character.md). The app follows it
+in `src/data/savedRecords.ts` (records), `src/data/links.ts` (which
+link comes first), `src/data/layoutEditing.ts` (changing a layout's slots and texts),
+`src/data/builtCombo.ts` (saving the combo of the combo builder), `src/data/savedStore.ts` (the
 browser's storage), `src/data/snapshots.ts` (files with many records),
-`src/data/dataFolder.ts` (the only code that writes to the disk) and
+`src/data/dataFolder.ts` (the only code that writes records to the disk) and
 `src/data/folderCopy.ts` (keeping the two sides the same).
 
 ## Where it is kept
@@ -19,8 +22,16 @@ browser's storage), `src/data/snapshots.ts` (files with many records),
 | local storage | `bdo-combo:item:<record id>` | one record, as JSON |
 | `Documents\Black Desert\bdo-combo-data\` | `items\<record id>.json` | one record |
 | the same folder | `snapshots\<date and time> day.json`, `... replaced.json` | many records, see "Files with many records" |
-| IndexedDB `bdo-combo`, store `remembered` | `folder`, `lastCopy` | the folder the user chose, and when the two sides were last the same; not records |
+| the same folder | `game-backups\<date and time>\`, such as `2026-12-22 21-14-05` | the copy of each game file the app makes before it writes it, as `account <number> gamevariable.xml` and `character <number> gameVariable.xml`; not records. The newest 10 folders are kept, the one of the last write always among them. Written by `src/data/gameWrite.ts`. The folder is from [decision 0041](decisions/0041-applying-a-layout-and-importing-keys.md), row 8: [applying-a-layout.md](applying-a-layout.md), "The copy before a write" |
+| local storage | `bdo-combo:screenshot` | the picture behind every layout: `none`, `own <image id>`, `app <resolution>` for one of the app's screenshots (`app 2560x1440`), or no entry for Automatic; not a record |
+| local storage | `bdo-combo:key-character` | the character whose keys the key picker shows: its number, or no entry for "No character"; not a record. Import my keybinds starts on it and does not change it |
+| local storage | `bdo-combo:keyboard` | the keyboard drawn to set the key of a quick slot: `qwerty`, `azerty`, `qwertz`, or no entry for Automatic; not a record |
+| IndexedDB `bdo-combo`, store `remembered` | `screenshot <image id>` | the user's image, its smaller copy and its size; not a record, so neither export nor the folder has it |
+| the same store | `folder`, `lastCopy` | the folder the user chose, and when the two sides were last the same; not records |
+| the same store | `characters` | the characters of the game's folder when it was read last, in the game's order, each with the class and spec the app found; see "What the app finds". Not records, so neither export nor the folder has them |
+| local storage | `bdo-combo:builder` | the combo being built: class and spec, the steps as a `seq` with its `~`, Loop, Allow waits, Buff damage bonus, the effects up with their seconds left as typed, and `from`: the id of the combo it was opened from (`ninja-succession/C1`, `saved/<record id>`), and after it is saved the id of its record. Not a record, so neither export nor the folder has it. An entry that cannot be read starts an empty combo; one that names a skill the files do not have keeps its class with no steps, unless it has a `from`: a combo opened from another keeps every step ([app-screens.md](app-screens.md), "Saving and opening"). Undo is not kept ([decision 0040](decisions/0040-undo-and-reset-in-the-combo-builder.md)) |
 | session storage | `bdo-combo:search:browse`, `bdo-combo:search:library` | the last filters of the page, for the back link; not a record |
+| session storage | `bdo-combo:spacing` | the Rows and Columns spacing the layout view had last in this tab, as `{"rows": 20, "columns": 20}`; Apply layout starts on it. Not a record |
 
 ## A record
 
@@ -40,9 +51,9 @@ browser's storage), `src/data/snapshots.ts` (files with many records),
 |---|---|---|
 | `name` | yes | not empty |
 | `class`, `spec` | yes | not empty; they need no data in the app ([decision 0027](decisions/0027-combos-and-layouts-without-skill-data.md)) |
-| `from` | no | the ready-made item it was copied from: `ninja-succession/C1`, `ninja-succession:c1` |
+| `from` | no | the ready-made item it was copied from: `ninja-succession/C1`, `ninja-succession:c1`. Also on a combo saved from the combo builder that was opened from a ready-made one; see "The saved copy of a ready-made item" |
 | `characters` | yes | ids of character records, none or more |
-| `entry` | yes | of a combo: its entry in `combos.json` without `id` and `name`; `kind` is `combo` or `loop`. Of a layout: `cd`, `qs` and the optional `inputs` of `layouts.json`. Fields: [research-data-files.md](research-data-files.md) |
+| `entry` | yes | of a combo: its entry in `combos.json` without `id` and `name`; `kind` is `combo` or `loop`. One saved from the combo builder has only `kind`, `seq` and `source`; in its `seq` a wait (`~`) may stand before any step, and a step may be a skill number. Of a layout: `cd`, `qs` and the optional `inputs` of `layouts.json`, where the `skill` of a slot may also be `null`: no skill chosen yet, or a skill number of `skill-classes.json`, written as text (`"3121"`), for a class with no `combos.json` ([decision 0042](decisions/0042-skills-in-a-layout-of-any-class.md)); a layout holds only codes or only numbers, never both; and the optional `keys`, see "The keys of quick slots". Other fields: [research-data-files.md](research-data-files.md) |
 
 ### `data` of a link
 
@@ -50,13 +61,70 @@ browser's storage), `src/data/snapshots.ts` (files with many records),
 |---|---|---|
 | `combo`, `layout` | yes | `{"saved": "<record id>"}` or `{"shipped": "<id in the data files>"}` |
 | `inputs`, `steps` | no | as in `layouts.json` |
+| `card` | no | `true`: the combo's card shows this layout. On at most one link of a combo |
+
+#### Which link comes first
+
+The browser keeps records in no order, so the order is worked out
+(`src/data/links.ts`, `src/data/savedItems.ts`):
+
+| For | The link |
+|---|---|
+| the layout on a saved combo's card and page | the one with `card`; with none, or with two after a comparison, the lowest record id among them |
+| the combo on a saved layout's page | the lowest record id |
+| a ready-made combo or layout | the first in `layouts.json`. What the user linked to it never changes its card or its page's start |
 
 ### `data` of a character
 
 | field | required | values |
 |---|---|---|
 | `account`, `number` | yes | text, as the game's folders name them |
-| `name`, `class` | yes | typed by the user |
+| `name` | no | typed by the user; not empty |
+| `class` | no | chosen by the user; not empty |
+| `spec` | no | chosen by the user; not empty |
+
+The record holds only what the user set
+([decision 0038](decisions/0038-class-and-spec-of-a-character.md)). What the
+app finds is never written into it. A character gets a record when the user
+sets its name, class or spec, or picks it for a combo or a layout: an item
+names its characters by record. A record can so have none of the three.
+
+### What the app finds
+
+Worked out again each time the app reads the characters of the game's
+folder: when the folder is connected or compared, and when Characters or the
+key picker opens. `src/data/characterClass.ts` has the rule,
+`src/data/knownCharacters.ts` which class and spec count.
+
+| Step | Rule |
+|---|---|
+| Skill numbers of a character | every `SkillNo` in `SkillCoolTimeSlot`, `QuickSlotSkillData`, `SkillCommandLock` and `BlackSpiritSkillBlock` of its file, 0 left out. Never `SkillCoolTimeMemo` |
+| Known skills | those in [`skill-classes.json`](../docs/research/skill-classes.json); the others say nothing |
+| Class found | the classes every known skill has: one, two or more, or none |
+| Spec found | only with one class: the one spec of a class that has one; else `Succession` or `Awakening` when the known skills have only that kind; else none |
+
+Which class and spec count for a character:
+
+| | Counts |
+|---|---|
+| Class | the user's; else the one found; with two or more found, none until the user chooses |
+| Spec, class with one spec | that spec, whatever the record says |
+| Spec, other classes | the user's when the class has it; else the one found, when the class that counts is the class found |
+
+Worked example, with 700 (Ninja and Kunoichi) and 4707 (Prime: Blade Spin
+III, Ninja):
+
+| Placed | Record | Class | Spec |
+|---|---|---|---|
+| 700, 4707 | none | Ninja | Succession |
+| 700 | none | not chosen: "Kunoichi or Ninja" | none |
+| 700 | `class` Ninja | Ninja | none |
+| 700, 4707 | `spec` Awakening | Ninja | Awakening |
+| 700, 4707 | `class` Kunoichi | Kunoichi | none: the spec found is the Ninja's |
+
+A character with one class can be picked for a combo or a layout, named or
+not. Where it is shown with no name, its class and spec stand for it
+("Kunoichi, Awakening"); with no class either, "Number 1234567".
 
 ### Examples
 
@@ -75,7 +143,9 @@ browser's storage), `src/data/snapshots.ts` (files with many records),
  "updatedAt": "2026-12-19T10:16:00.000Z",
  "data": {"name": "New layout", "class": "Ninja", "spec": "Succession",
   "characters": [],
-  "entry": {"cd": [{"slot": 15, "skill": "BH", "dx": -450, "dy": -200}], "qs": []}}}
+  "entry": {"cd": [{"slot": 15, "skill": "BH", "dx": -450, "dy": -200}],
+   "qs": [{"slot": 7, "skill": "TC", "dx": 250, "dy": -225}],
+   "keys": {"7": {"keyCode": 56, "alt": true}}}}}
 ```
 
 ```json
@@ -92,8 +162,10 @@ browser's storage), `src/data/snapshots.ts` (files with many records),
  "id": "character-1234567", "kind": "character",
  "updatedAt": "2026-12-19T10:00:00.000Z",
  "data": {"account": "7654321", "number": "1234567",
-  "name": "Sample Ninja A", "class": "Ninja"}}
+  "name": "Sample Ninja A", "spec": "Awakening"}}
 ```
+
+Here the user typed a name and chose the spec; the class is the one found.
 
 A removed combo:
 
@@ -103,6 +175,36 @@ A removed combo:
  "updatedAt": "2026-12-19T12:00:00.000Z",
  "deletedAt": "2026-12-19T12:00:00.000Z"}
 ```
+
+### The saved copy of a ready-made item
+
+A ready-made item is saved once
+([decision 0034](decisions/0034-saved-once-for-several-characters.md), point
+2): when it has a saved copy, its button says "Saved" and opens the copy.
+
+| Record | Is the saved copy of the item in its `from` |
+|---|---|
+| saved from Browse or the item's page | yes; of several, the one changed last |
+| a combo saved from the combo builder: its `entry.source` starts with `user,` | never. It is the user's own combo, and the ready-made one can still be saved, with its layouts |
+| a saved copy changed in the combo builder with Save changes | no longer: its `source` is then `user, <date>` |
+
+## The keys of quick slots
+
+`keys` of a layout's `entry`: quick slot number, 1 to 20 → its key
+([decision 0037](decisions/0037-quick-slot-keys.md)).
+
+| Field | Required | Values |
+|---|---|---|
+| `keyCode` | yes | the game's code, a Windows key code ([format.md](../docs/research/ui-file/format.md)): F1 to F12 are 112 to 123, 0 to 9 are 48 to 57, A to Z are 65 to 90, Tab 9, left Shift 16, Space 32, `/` 191 |
+| `alt` | no | `true`: together with ALT. Not with F4, Tab, Space or left Shift, which Windows uses itself |
+
+- A quick slot with no key has no entry, and `keys` is left out when no slot
+  has one.
+- Two quick slots never have the same `keyCode` and `alt`. 8 and ALT + 8 are
+  two keys.
+- The key belongs to the slot: it stays when the skill changes, and goes when
+  the slot is removed.
+- A record that breaks one of these counts as one that cannot be read.
 
 ## Reading
 
@@ -121,11 +223,19 @@ The Library says how many could not be read, in the browser and in the folder.
 
 | Action | Writes |
 |---|---|
-| Save a ready-made combo | a copy of it, and of each of its links. A link points at the saved copy of its layout when there is one, else at the ready-made layout |
+| Save a ready-made combo | a copy of it, and of each of its links; of several, the first gets `card`. A link points at the saved copy of its layout when there is one, else at the ready-made layout |
 | Save a ready-made layout | a copy of it. Links of saved combos to the ready-made layout point at the copy from then on. The layout's own links to ready-made combos are not copied |
-| New layout | a layout with empty `cd` and `qs`, and no `from` |
+| New layout | a layout with empty `cd` and `qs`, and no `from`. On the page of a combo, also a link from that combo |
+| Use an item that is not assigned, on a saved item's page | a link between the two, with no `inputs` or `steps`. The first link of a saved combo gets `card`. When it has links and none has `card`, the one shown gets it, so the card does not change |
+| Unassign | `deletedAt` in place of the link's `data` |
+| Show on card | `card` on the chosen link, and the link that had it without it |
+| Unlock a ready-made layout | the same as Save a ready-made layout. On the page of a combo, also a link from that combo to the copy when it has none, with the `inputs` and `steps` of the ready-made link if there is one |
+| Save changes of a layout | its `cd`, `qs`, `inputs` (left out when no text is set) and `keys` (left out when no key is set), in the record as it is now, so a new name is kept. In its saved links, the `steps` of a slot that is gone or holds another skill are dropped |
+| Save combo, in the combo builder | a combo with the builder's class and spec, the name and characters of the dialog, and as `entry` only: `kind` (`combo`, or `loop` with Loop on), `seq` with its `~`, and `source` `user, <date>`, so its timings are on. No `strings`. Opened from a ready-made combo, it keeps that one as `from`, but is not its saved copy ("The saved copy of a ready-made item"); the ready-made combo's links are not copied. Refused, by the function that saves and not only by the button, when the combo is empty, has grey skills, or is a loop that cannot start again |
+| Save changes, of a saved combo opened in the combo builder | nothing while the combo has no change. Else the same `entry`, in the record as it is now, so its name, its characters and its `from` are kept. In its saved links, a step is dropped from a slot's `steps` when it no longer holds the skill it held; a slot left with no step is dropped, and `steps` is left out when none is left |
 | Edit | `name`, `characters` |
-| Name a character | a character record, or a later version of the one with its number, also when that was removed |
+| Save, Edit or New layout with a character that has no record | also a record of that character, with `account` and `number` only |
+| Set the name, class or spec of a character | a character record with what the user set now, or a later version of the one with its number, also when that was removed. Choosing a class takes the spec chosen before away |
 | Remove a character | `deletedAt` in place of its `data`, and its items without it |
 | Remove | `deletedAt` in place of `data`, for the item and its links. Nothing else is removed |
 
@@ -201,9 +311,13 @@ records in it are left out and counted.
 
 ## Old formats
 
-From the first release to `production` that can save anything, every format is
-read for ever (decision 0032, point 10). Until then the shape may change with no
-converter. After it, a change to the shape comes with, in the same change:
+**Not started yet** (2026-12-19). Nobody uses the app, so the shape may change
+with no new version, converter or test, also when it is on `production`. The
+rules below start when the owner says so
+([decision 0036](decisions/0036-converters-start-when-the-owner-says.md)).
+
+From then on, every format is read for ever (decision 0032, point 10), and a
+change to the shape comes with, in the same change:
 
 1. a higher `version`, and a converter from the version before it. Converters
    run one after another and are never removed;
@@ -213,3 +327,25 @@ converter. After it, a change to the shape comes with, in the same change:
 Skill codes and the ids of ready-made combos and layouts are in users' files.
 Renaming or removing one counts as a change of shape, and a code is never used
 again for another skill.
+
+Skill numbers in place of codes (owner, 2026-12-22: "We will need to address
+the skill number to code when researching classes, so layouts don't break").
+A class with no `combos.json` saves skill numbers in its combos and layouts
+([decision 0042](decisions/0042-skills-in-a-layout-of-any-class.md)). Before
+the research of such a class ships, that is before its `combos.json` is on
+`main`, one of these must be true for every saved combo and layout of the
+class that holds numbers:
+
+| Way | Needs |
+|---|---|
+| converted | each number becomes the code of its skill, by the `no` and `quick_no` of the new `combos.json`. A number with no code stays a number |
+| still opens | the app shows, edits and applies an item that holds numbers in a class that has codes, also one that mixes both |
+
+This holds also while the rules above have not started. Not built yet: no
+class with saved numbers has got its `combos.json`.
+
+## Open questions
+
+- Which of the two ways of "Old formats", "Skill numbers in place of
+  codes", is built: the converter, or items with numbers that still open.
+  To decide when the first class with saved numbers is researched.

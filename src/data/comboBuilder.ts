@@ -1,0 +1,315 @@
+// The rules of the combo builder (app-screens.md, "Combo builder"; decisions
+// 0016 and 0039): how a combo is changed, where waits are written, and what
+// each row of the lists says. Plain functions over the data files, no
+// screen. Every figure and every check comes from `scoreCombo`.
+import {
+  FRAME_RATE,
+  MARGIN,
+  framesBefore,
+  hasTime,
+  scoreCombo,
+  type ComboBreak,
+  type ComboResult,
+  type MethodData,
+  type MethodOptions,
+} from './dpsMethod.ts'
+import type { CombosFile } from './researchData.ts'
+
+/** Seconds compared as `scoreCombo` compares them. */
+const EPSILON = 1e-9
+
+/** One step of the combo being built: a skill, and whether a wait comes before it. */
+export type BuildStep = { skill: string; wait: boolean }
+
+/** The combo being built, as far as the rules need it. */
+export type Building = {
+  steps: readonly BuildStep[]
+  loop: boolean
+  /** "Allow waits". */
+  waits: boolean
+}
+
+/** The steps as a `seq`: `~X` is a wait before X. */
+export function toSeq(steps: readonly BuildStep[]): string {
+  return steps.map(({ skill, wait }) => (wait ? `~${skill}` : skill)).join(' ')
+}
+
+/** The steps of a `seq`. */
+export function fromSeq(seq: string): BuildStep[] {
+  return seq
+    .split(/\s+/)
+    .filter((step) => step !== '' && step !== '~')
+    .map((step) => ({ skill: step.replace(/^~/, ''), wait: step.startsWith('~') }))
+}
+
+/** The figures of the combo being built. Timings are on: it is the user's own. */
+export function scoreBuilding(
+  steps: readonly BuildStep[],
+  loop: boolean,
+  data: MethodData,
+  options: MethodOptions = {},
+): ComboResult {
+  return scoreCombo(
+    { seq: toSeq(steps), kind: loop ? 'loop' : 'combo', source: 'user' },
+    data,
+    { ...options, timings: true },
+  )
+}
+
+/** Why a combo cannot be saved (app-screens.md, "Save combo not available"). */
+export type SaveProblem = 'empty' | 'grey' | 'loop'
+
+/**
+ * Why the combo being built cannot be saved: it is empty, it has grey
+ * skills, or it is a loop that cannot start again. None when it can. A
+ * class with no skill data has no checks, so only an empty combo is refused.
+ */
+export function saveProblem(
+  steps: readonly BuildStep[],
+  loop: boolean,
+  data: MethodData | undefined,
+): SaveProblem | undefined {
+  if (steps.length === 0) return 'empty'
+  if (!data) return undefined
+  const result = scoreBuilding(steps, loop, data)
+  if (result.break) return 'grey'
+  return loop && result.loopProblem ? 'loop' : undefined
+}
+
+/** Whether `b` breaks later than `a`, or not at all. */
+function later(a: ComboResult, b: ComboResult): boolean {
+  if (!b.break) return a.break !== undefined
+  return a.break !== undefined && b.break.step > a.break.step
+}
+
+/** Whether `b` is at least as good as `a`: it breaks no earlier, and a loop that restarts still does. */
+function noWorse(a: ComboResult, b: ComboResult): boolean {
+  if (b.break && (!a.break || b.break.step < a.break.step)) return false
+  return !(b.loopProblem && !a.loopProblem)
+}
+
+/**
+ * With "Allow waits" on, after each change but "Remove a wait": a wait
+ * before every step a wait fixes, from the first step to the last, and a
+ * wait of 0 s that fixes nothing taken away.
+ */
+export function placeWaits(
+  steps: readonly BuildStep[],
+  loop: boolean,
+  data: MethodData,
+  options: MethodOptions = {},
+): BuildStep[] {
+  let current = steps.map((step) => ({ ...step }))
+  let result = scoreBuilding(current, loop, data, options)
+  for (;;) {
+    const at = result.break && result.break.step - 1
+    if (at === undefined || current[at].wait) break
+    const tried = current.map((step, i) => (i === at ? { ...step, wait: true } : step))
+    const triedResult = scoreBuilding(tried, loop, data, options)
+    if (!later(result, triedResult)) break
+    current = tried
+    result = triedResult
+  }
+  if (loop && !result.break && result.loopProblem) {
+    const at = result.loopProblem.step - 1
+    if (!current[at].wait) {
+      const tried = current.map((step, i) => (i === at ? { ...step, wait: true } : step))
+      const triedResult = scoreBuilding(tried, loop, data, options)
+      if (!triedResult.loopProblem && !triedResult.break) {
+        current = tried
+        result = triedResult
+      }
+    }
+  }
+  for (let i = 0; i < current.length; i++) {
+    if (!current[i].wait || (result.steps[i].wait ?? 0) > EPSILON) continue
+    const tried = current.map((step, n) => (n === i ? { ...step, wait: false } : step))
+    const triedResult = scoreBuilding(tried, loop, data, options)
+    if (noWorse(result, triedResult)) {
+      current = tried
+      result = triedResult
+    }
+  }
+  return current
+}
+
+/** Add skills at the end. */
+export function addSkills(steps: readonly BuildStep[], skills: readonly string[]): BuildStep[] {
+  return [...steps, ...skills.map((skill) => ({ skill, wait: false }))]
+}
+
+/**
+ * Move the skill at `from` to `to` (Earlier, Later, or a drop). A wait
+ * stays where it was: it belongs to the place, not to the skill.
+ */
+export function moveSkill(steps: readonly BuildStep[], from: number, to: number): BuildStep[] {
+  const skills = steps.map(({ skill }) => skill)
+  const [moved] = skills.splice(from, 1)
+  skills.splice(to, 0, moved)
+  return steps.map(({ wait }, i) => ({ skill: skills[i], wait }))
+}
+
+/** Remove a skill; the wait before it goes too. */
+export function removeSkill(steps: readonly BuildStep[], at: number): BuildStep[] {
+  return steps.filter((_, i) => i !== at)
+}
+
+/** Remove only the wait before a step. */
+export function removeWait(steps: readonly BuildStep[], at: number): BuildStep[] {
+  return steps.map((step, i) => (i === at ? { ...step, wait: false } : step))
+}
+
+/** Turn "Allow waits" off: every wait goes. */
+export function withoutWaits(steps: readonly BuildStep[]): BuildStep[] {
+  return steps.map(({ skill }) => ({ skill, wait: false }))
+}
+
+/** A string or a single skill of the lists. */
+export type Pick = {
+  /** The string's id, or the skill code. */
+  id: string
+  kind: 'string' | 'skill'
+  name: string
+  skills: readonly string[]
+}
+
+/** What a row of the lists says (app-screens.md, "The lists"). */
+export type PickRow = Pick & {
+  /** Why it cannot be added; none when it can. */
+  reason?: ComboBreak
+  /** Seconds of waits it would add, with waits on; none when it adds none. */
+  wait?: number
+  /** Its time, seconds; none: "No timings". */
+  seconds?: number
+  /** Its usual time when the last skill of the combo makes it faster. */
+  usual?: number
+  /** The last skill of the combo, when it makes this one faster. */
+  fasterAfter?: string
+}
+
+/** The strings of a class's combos.json, in the file's order. */
+export function stringPicks(file: CombosFile): Pick[] {
+  return file.combos
+    .filter(({ kind }) => kind === 'string')
+    .map(({ id, name, seq }) => ({ id, kind: 'string', name, skills: fromSeq(seq).map(({ skill }) => skill) }))
+}
+
+/** Every skill code of a class's combos.json: the ones with a time, then the others. */
+export function skillPicks(file: CombosFile, data: MethodData | undefined): Pick[] {
+  const picks = Object.entries(file.skills).map(
+    ([code, skill]): Pick => ({ id: code, kind: 'skill', name: skill.name, skills: [code] }),
+  )
+  const timed = (pick: Pick) => data !== undefined && hasTime(data.skillData, pick.id)
+  return [...picks.filter(timed), ...picks.filter((pick) => !timed(pick))]
+}
+
+/** The time of a single skill in the lists, best frames. */
+function skillFrames(data: MethodData, skill: string): number | undefined {
+  const entry = data.skillData.skills[skill]
+  if (!entry || !hasTime(data.skillData, skill)) return undefined
+  if (entry.frames != null) return entry.frames
+  const pairs = data.skillData.times.filter((pair) => pair.skill === skill).map((pair) => pair.frames)
+  return pairs.length > 0 ? Math.min(...pairs) : (entry.whole ?? entry.end)
+}
+
+/**
+ * The time of a string: its skills joined, the last one at its "anything
+ * else" time (decision 0016, point 5). Best frames.
+ */
+function stringFrames(data: MethodData, skills: readonly string[]): number | undefined {
+  let total = 0
+  for (const [i, skill] of skills.entries()) {
+    const next = skills[i + 1]
+    const frames =
+      next === undefined ? skillFrames(data, skill) : framesBefore(data.skillData, skill, next)
+    if (frames === undefined) return undefined
+    total += frames
+  }
+  return total
+}
+
+/**
+ * The row of a string or a skill: whether it can be added now, why not,
+ * the wait it would add, its time and its usual time. It tries the combo
+ * with the row added and reads where it breaks.
+ */
+export function pickRow(
+  building: Building,
+  pick: Pick,
+  data: MethodData,
+  options: MethodOptions = {},
+): PickRow {
+  const margin = options.margin ?? MARGIN
+  const toSeconds = (frames: number) => (frames * margin) / FRAME_RATE
+  const row: PickRow = { ...pick }
+
+  const before = building.steps.length
+  let steps = addSkills(building.steps, pick.skills)
+  if (building.waits) steps = placeWaits(steps, building.loop, data, options)
+  const result = scoreBuilding(steps, building.loop, data, options)
+  const broken = result.break
+  // A last skill that cannot end a combo is grey only until a skill follows.
+  if (broken && broken.step > before && !(broken.kind === 'last' && broken.step === steps.length)) {
+    row.reason = broken
+  } else if (building.waits) {
+    const added = result.steps.slice(before).reduce((sum, step, i) => {
+      return steps[before + i].wait ? sum + (step.wait ?? 0) : sum
+    }, 0)
+    if (steps.slice(before).some(({ wait }) => wait)) row.wait = added
+  }
+
+  if (pick.kind === 'string') {
+    const frames = stringFrames(data, pick.skills)
+    if (frames !== undefined) row.seconds = toSeconds(frames)
+    return row
+  }
+  const frames = skillFrames(data, pick.id)
+  if (frames === undefined) return row
+  row.seconds = toSeconds(frames)
+
+  // A skill that cuts the last skill of the combo short: its time, less
+  // what the last skill loses.
+  const now = scoreBuilding(building.steps, false, data, options)
+  if (now.break) return row
+  const last = [...now.steps].reverse().find(({ state }) => state === 'counted')
+  if (!last) return row
+  const lastEntry = data.skillData.skills[last.skill]
+  const pair = data.skillData.times.find((t) => t.skill === last.skill && t.next === pick.id)
+  if (!lastEntry || lastEntry.frames == null || !pair || pair.frames >= lastEntry.frames) return row
+  const shorter = Math.max(0, frames - (lastEntry.frames - pair.frames))
+  row.usual = row.seconds
+  row.seconds = toSeconds(shorter)
+  row.fasterAfter = last.skill
+  return row
+}
+
+/** The words of a break (dps-method.md, "Where a combo breaks"). */
+export function breakText(broken: ComboBreak, nameOf: (code: string) => string): string {
+  const name = nameOf(broken.skill)
+  switch (broken.kind) {
+    case 'first':
+      return 'Only works as the first skill'
+    case 'entry':
+    case 'exit':
+      return `${name} cannot follow ${nameOf(broken.before ?? '')}`
+    case 'entry-wait':
+      return `${name} cannot start after a wait`
+    case 'wait':
+      return `Cannot wait after ${nameOf(broken.before ?? '')}`
+    case 'last':
+      return `${name} cannot be the last skill`
+    case 'cooldown':
+      return `${name}: ready in ${(broken.ready ?? 0).toFixed(1)} s`
+  }
+}
+
+/** Whether a row matches the search: the name of a string, or of one of its skills. */
+export function matchesSearch(
+  pick: Pick,
+  query: string,
+  nameOf: (code: string) => string,
+): boolean {
+  const words = query.trim().toLowerCase()
+  if (words === '') return true
+  return [pick.name, ...pick.skills.map(nameOf)].some((name) => name.toLowerCase().includes(words))
+}

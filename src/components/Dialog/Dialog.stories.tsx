@@ -50,6 +50,18 @@ export const TallerThanTheScreen = meta.story({
   },
 })
 
+/** Mock 55: a question that needs the room, with nothing chosen yet. */
+export const Wide = meta.story({
+  args: {
+    title: 'Key for Q11',
+    details: 'Quick slot with Fatal Blow. Choose the key that triggers it.',
+    action: 'Use key',
+    actionUnavailable: true,
+    otherAction: <Button kind="other">Not set</Button>,
+    wide: true,
+  },
+})
+
 export const Phone = meta.story({
   globals: { viewport: { value: 'phone' } },
 })
@@ -70,5 +82,17 @@ export const OpenAndClose = meta.story({
     await userEvent.click(canvas.getByRole('button', { name: 'Cancel' }))
     await expect(canvas.queryByRole('dialog')).toBeNull()
     await expect(opener).toHaveFocus()
+  },
+})
+
+/** Its work is done: no action is left, and the one button says "Close". */
+export const DoneWithClose = meta.story({
+  name: 'Done, with Close',
+  args: {
+    title: 'Apply layout',
+    details: 'C1: community combo',
+    children: <span>The changed files are ready.</span>,
+    action: undefined,
+    cancel: 'Close',
   },
 })

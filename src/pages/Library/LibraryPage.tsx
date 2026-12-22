@@ -1,6 +1,12 @@
 import { PlusIcon } from '@phosphor-icons/react'
 import { useEffect, useRef, useState } from 'react'
 import {
+  ApplyDialog,
+  type AppliedMessage,
+  type ApplyValues,
+  type PickedFiles,
+} from '../../components/ApplyDialog/ApplyDialog.tsx'
+import {
   BackupsDialog,
   type EarlierVersion,
   type ImportRefusal,
@@ -15,8 +21,10 @@ import {
 } from '../../components/ChangesDialog/ChangesDialog.tsx'
 import {
   CharactersDialog,
+  type FoundCharacter,
   type ListedCharacter,
 } from '../../components/CharactersDialog/CharactersDialog.tsx'
+import { Dialog } from '../../components/Dialog/Dialog.tsx'
 import { ConnectFolderDialog } from '../../components/ConnectFolderDialog/ConnectFolderDialog.tsx'
 import {
   DifferenceMessage,
@@ -39,9 +47,19 @@ import {
 import { SelectField } from '../../components/SelectField/SelectField.tsx'
 import { StableLabel } from '../../components/StableLabel/StableLabel.tsx'
 import { WrongFolderDialog } from '../../components/WrongFolderDialog/WrongFolderDialog.tsx'
+import type { Screen } from '../../data/accountFile.ts'
+import type {
+  ApplyChoices,
+  ApplyFacts,
+  ChangedFile,
+  PickedKind,
+} from '../../data/applyLayout.ts'
 import { characterLine, classLine } from '../../data/classLine.ts'
-import type { ChooseResult } from '../../data/gameFolder.ts'
-import type { Character } from '../../data/savedItems.ts'
+import { useFromFolder } from '../../data/fromFolder.ts'
+import type { Applied, ChooseResult, GameRead } from '../../data/gameFolder.ts'
+import type { Spacing } from '../../data/layoutEditing.ts'
+import { characterGroups, characterLabel, classText } from '../../data/characterGroups.ts'
+import { nameOrClass, pickable, type Character } from '../../data/knownCharacters.ts'
 import type { Snapshot } from '../../data/snapshots.ts'
 import type { BrowseItem } from '../Browse/BrowsePage.tsx'
 import styles from './LibraryPage.module.scss'
@@ -54,6 +72,16 @@ export type LibraryItem = BrowseItem & {
   characterIds: readonly string[]
   /** The names of its characters, for the card. */
   characterNames: readonly string[]
+  /** The layout Apply layout applies: its own, or the one on a combo's card. None with no layout. */
+  apply?: {
+    /** The layout's name. */
+    layout: string
+    /** The combo's name, when the layout is the one on a combo's card. */
+    from?: string
+    facts: ApplyFacts
+    /** Why it cannot be applied: a skill in two cooldown slots (decision 0012, point 6). */
+    cannot?: string
+  }
 }
 
 export type LibraryShow = 'all' | 'combos' | 'layouts'
@@ -78,7 +106,7 @@ export type LibraryFolder = {
   onChoose: () => Promise<ChooseResult>
   /** Asks for access again, or tries the copy again. */
   onConnectAgain: () => void
-  readCharacters: () => Promise<readonly ListedCharacter[]>
+  readCharacters: () => Promise<readonly FoundCharacter[]>
   readFace: (number: string) => Promise<ImageBitmap | undefined>
   readVersions: () => Promise<readonly LibraryVersion[]>
 }
@@ -95,12 +123,40 @@ export type LibraryBackups = {
   ) => Promise<BringBackRefusal | undefined>
 }
 
+/** Applying a layout to the game: by the app with the folder, by hand without (decision 0033). */
+export type LibraryApplying = {
+  /** The Rows and Columns spacing the layout view had last. */
+  startSpacing: () => Spacing
+  /** The screen the dialog's fields start on, when the game's files do not say it. */
+  startScreen: () => Screen
+  /** The game's screen and the accounts of its folder, read when the dialog opens. */
+  readGame: () => Promise<GameRead>
+  /** Writes the game's files. The only thing in the app that does. */
+  onApply: (item: LibraryItem, values: ApplyValues) => Promise<Applied>
+  /** What is wrong with a file the user picked, or nothing. */
+  onCheck: (
+    item: LibraryItem,
+    kind: PickedKind,
+    file: File,
+    choices: Pick<ApplyChoices, 'cooldown' | 'quick'>,
+  ) => Promise<string | undefined>
+  /** Puts the layout into copies of the user's own files; each is downloaded from its own button. */
+  onChange: (
+    item: LibraryItem,
+    values: ApplyChoices,
+    files: PickedFiles,
+  ) => Promise<{ files: readonly ChangedFile[] } | { refused: string }>
+}
+
 export type LibraryPageProps = {
   /** Every saved item, the one changed last first. */
   items: readonly LibraryItem[]
   /** How many saved entries could not be read. */
   unreadable: number
-  /** Every character with a name and a class. */
+  /**
+   * Every character the app knows: those of the folder read last and those
+   * with a record, each with the class and spec that count for it.
+   */
   characters: readonly Character[]
   /** Every class of the game, for the Class field. */
   classes: readonly string[]
@@ -114,6 +170,13 @@ export type LibraryPageProps = {
   onRemove: (item: LibraryItem) => NotSavedReason | undefined
   /** Creates an empty layout and opens its page. */
   onCreateLayout: (values: SaveValues) => NotSavedReason | undefined
+  /** "New combo": the combo builder with an empty combo. */
+  newCombo: {
+    /** Whether the builder holds a combo with changes that are not saved: the page asks first. */
+    unsaved: () => boolean
+    /** Opens the builder with an empty combo of this class and spec. */
+    onOpen: (of: SaveClass) => void
+  }
   onSaveCharacter: (
     character: ListedCharacter,
     values: CharacterValues,
@@ -121,6 +184,7 @@ export type LibraryPageProps = {
   onRemoveCharacter: (character: Character) => NotSavedReason | undefined
   folder: LibraryFolder
   backups: LibraryBackups
+  applying: LibraryApplying
 }
 
 const showOptions = [
@@ -141,8 +205,9 @@ const itemKind = (item: LibraryItem) => (item.kind === 'layout' ? 'layout' : 'co
 
 /** What is open over the page. */
 type Open =
-  | { dialog: 'edit' | 'remove'; item: LibraryItem }
+  | { dialog: 'edit' | 'remove' | 'apply'; item: LibraryItem }
   | { dialog: 'new layout' }
+  | { dialog: 'new combo' }
   | { dialog: 'characters' }
   | { dialog: 'remove character'; character: Character }
   | { dialog: 'backups'; refused?: ImportRefusal }
@@ -151,25 +216,6 @@ type Open =
   | { dialog: 'connect'; back: Open; failed?: boolean }
   | { dialog: 'wrong folder'; back: Open; name: string; inside: boolean }
   | null
-
-/** Reads something from the folder while a dialog shows it, once the folder is connected. */
-function useFromFolder<T>(kind: FolderBarState['kind'], read: () => Promise<T>) {
-  const [result, setResult] = useState<T | 'reading' | 'failed'>('reading')
-  const readNow = useRef(read)
-  useEffect(() => {
-    if (kind !== 'connected') return
-    let closed = false
-    const show = (value: T | 'failed') => {
-      if (!closed) setResult(() => value)
-    }
-    readNow.current().then(show, () => show('failed'))
-    return () => {
-      closed = true
-    }
-  }, [kind])
-  if (kind === 'checking') return 'reading'
-  return kind === 'connected' ? result : 'no folder'
-}
 
 function ConnectedCharacters({
   folder,
@@ -202,6 +248,89 @@ function ConnectedBackups({
   )
 }
 
+/**
+ * Apply layout with the folder's state: the app writes while the folder is
+ * connected, and reads the game's screen from it when the dialog opens.
+ * Otherwise the user does it by hand.
+ */
+function ConnectedApply({
+  item,
+  folder,
+  applying,
+  characters,
+  onApplied,
+  onClose,
+}: {
+  item: LibraryItem
+  folder: LibraryFolder
+  applying: LibraryApplying
+  /** Every character the app knows. */
+  characters: readonly Character[]
+  onApplied: (message: AppliedMessage) => void
+  onClose: () => void
+}) {
+  const game = useFromFolder(folder.state.kind, applying.readGame)
+  // Fixed while the dialog is open: what the page and the browser's screen had when it opened.
+  const [start] = useState(() => ({
+    spacing: applying.startSpacing(),
+    screen: applying.startScreen(),
+  }))
+  if (!item.apply) return null
+  // Every character, grouped as in the key picker, whoever the item is for
+  // (owner, 2026-12-22). One is chosen for the user only when it alone has,
+  // for sure, the class and spec of the layout.
+  const groups = characterGroups(characters, item).map(({ label, characters: inGroup }) => ({
+    label,
+    characters: inGroup.map((one) => {
+      const { id, account } = characters.find(({ number }) => number === one.number)!
+      return {
+        id,
+        account,
+        name: characterLabel(one),
+        detail: classText(one) || undefined,
+        exact:
+          one.classes.length === 1 && one.classes[0] === item.class && one.spec === item.spec,
+      }
+    }),
+  }))
+  // The accounts of the item's own characters first; none is chosen for the user.
+  const first = characters
+    .filter(({ id }) => item.characterIds.includes(id))
+    .map((one) => one.account)
+  const ordered = (accounts: readonly string[]) => [
+    ...accounts.filter((number) => first.includes(number)),
+    ...accounts.filter((number) => !first.includes(number)),
+  ]
+  return (
+    <ApplyDialog
+      layout={item.apply.layout}
+      from={item.apply.from}
+      facts={item.apply.facts}
+      startSpacing={start.spacing}
+      startScreen={start.screen}
+      way={
+        game === 'no folder'
+          ? {
+              by: 'hand',
+              onCheck: (kind, file, choices) => applying.onCheck(item, kind, file, choices),
+              onChange: (values, files) => applying.onChange(item, values, files),
+            }
+          : {
+              by: 'folder',
+              game:
+                typeof game === 'string'
+                  ? game
+                  : { screen: game.screen, accounts: ordered(game.accounts) },
+              groups,
+              onApply: (values) => applying.onApply(item, values),
+            }
+      }
+      onApplied={onApplied}
+      onClose={onClose}
+    />
+  )
+}
+
 const connectLabels: Partial<Record<FolderBarState['kind'], string>> = {
   off: 'Connect folder',
   ask: 'Allow access',
@@ -228,8 +357,8 @@ function startClass(classSpecs: readonly SaveClass[], chosen: string): SaveClass
 
 /**
  * Everything the user saved, as cards in rows, filtered by list, class and
- * character (mocks 4, 14 and 34). Each can be opened, edited and removed, and
- * an empty layout created. It takes its items and filters from outside and
+ * character (mocks 4, 14, 32 and 34). Each can be opened, edited and removed,
+ * its layout applied to the game, and an empty layout created. It takes its items and filters from outside and
  * reports changes.
  */
 export function LibraryPage({
@@ -244,12 +373,15 @@ export function LibraryPage({
   onEdit,
   onRemove,
   onCreateLayout,
+  newCombo,
   onSaveCharacter,
   onRemoveCharacter,
   folder,
   backups,
+  applying,
 }: LibraryPageProps) {
   const [open, setOpen] = useState<Open>(null)
+  const [applied, setApplied] = useState<AppliedMessage>()
   const close = () => setOpen(null)
 
   /** Connect folder explains first; the other two go on at once. */
@@ -333,7 +465,14 @@ export function LibraryPage({
                   label: 'New layout',
                   onSelect: () => setOpen({ dialog: 'new layout' }),
                 },
-                { kind: 'action', label: 'New combo', unavailable: true },
+                {
+                  kind: 'action',
+                  label: 'New combo',
+                  onSelect: () =>
+                    newCombo.unsaved()
+                      ? setOpen({ dialog: 'new combo' })
+                      : newCombo.onOpen(startClass(classSpecs, filters.class)),
+                },
               ]}
             />
           </div>
@@ -385,7 +524,9 @@ export function LibraryPage({
             label="Character"
             options={[
               { value: '', label: 'All characters' },
-              ...characters.map(({ id, name }) => ({ value: id, label: name })),
+              ...characters
+                .filter(({ saved }) => saved)
+                .map((one) => ({ value: one.id, label: nameOrClass(one) })),
             ]}
             value={filters.character}
             onChange={(value) => onFiltersChange({ ...filters, character: value })}
@@ -404,6 +545,22 @@ export function LibraryPage({
           </div>
         )}
 
+        {applied && (
+          <div className={styles.message}>
+            <Message
+              kind="information"
+              title={applied.title}
+              action={
+                <Button kind="minor" onClick={() => setApplied(undefined)}>
+                  Close
+                </Button>
+              }
+            >
+              {applied.text}
+            </Message>
+          </div>
+        )}
+
         {shown.length > 0 && (
           <ul className={styles.cards}>
             {shown.map((item) => (
@@ -413,6 +570,14 @@ export function LibraryPage({
                   name={item.name}
                   details={classLine(item)}
                   characters={characterLine(item.characterNames)}
+                  problem={
+                    item.apply?.cannot
+                      ? {
+                          what: item.apply.cannot,
+                          fix: 'Open it to fix this, then you can apply it.',
+                        }
+                      : undefined
+                  }
                   picture={
                     <LayoutMiniature layout={item.miniature} label={item.layoutName ?? ''} />
                   }
@@ -433,12 +598,25 @@ export function LibraryPage({
                       >
                         Remove
                       </Button>
-                      <Button kind="unavailable">
-                        <StableLabel
-                          options={applyLabels}
-                          value={item.miniature ? 'Apply layout' : 'No layout to apply'}
-                        />
-                      </Button>
+                      {item.apply && !item.apply.cannot ? (
+                        <Button
+                          kind="other"
+                          aria-label={`Apply layout of ${item.name}`}
+                          onClick={() => {
+                            setApplied(undefined)
+                            setOpen({ dialog: 'apply', item })
+                          }}
+                        >
+                          <StableLabel options={applyLabels} value="Apply layout" />
+                        </Button>
+                      ) : (
+                        <Button kind="unavailable">
+                          <StableLabel
+                            options={applyLabels}
+                            value={item.apply ? 'Apply layout' : 'No layout to apply'}
+                          />
+                        </Button>
+                      )}
                     </>
                   }
                 />
@@ -481,8 +659,21 @@ export function LibraryPage({
             class: open.item.class,
             characters: open.item.characterIds,
           }}
-          characters={characters}
+          characters={pickable(characters)}
           onSave={(values) => onEdit(open.item, values)}
+          onClose={close}
+        />
+      )}
+      {open?.dialog === 'apply' && (
+        <ConnectedApply
+          item={open.item}
+          folder={folder}
+          applying={applying}
+          characters={characters}
+          onApplied={(message) => {
+            setApplied(message)
+            close()
+          }}
           onClose={close}
         />
       )}
@@ -511,15 +702,36 @@ export function LibraryPage({
             classes: classSpecs,
             start: startClass(classSpecs, filters.class),
           }}
-          characters={characters}
+          characters={pickable(characters)}
           onSave={onCreateLayout}
+          onClose={close}
+        />
+      )}
+      {open?.dialog === 'new combo' && (
+        <Dialog
+          title="Replace the combo you are building?"
+          details="The combo in the combo builder has changes that are not saved. A new combo replaces it."
+          action="New combo"
+          onAction={() => {
+            close()
+            newCombo.onOpen(startClass(classSpecs, filters.class))
+          }}
           onClose={close}
         />
       )}
       {open?.dialog === 'characters' && (
         <ConnectedCharacters
           folder={folder}
-          named={characters.map((one) => ({ ...one, items: itemNames(one.id).length }))}
+          named={characters
+            .filter(({ saved }) => saved)
+            .map(({ id, account, number, name, set }) => ({
+              id,
+              account,
+              number,
+              name,
+              ...set,
+              items: itemNames(id).length,
+            }))}
           classes={classes}
           connect={connectButton(open)}
           onSave={onSaveCharacter}
@@ -534,7 +746,7 @@ export function LibraryPage({
       )}
       {open?.dialog === 'remove character' && (
         <RemoveDialog
-          name={open.character.name}
+          name={nameOrClass(open.character)}
           stays={takenOff(itemNames(open.character.id))}
           onRemove={() => onRemoveCharacter(open.character)}
           onClose={() => setOpen({ dialog: 'characters' })}

@@ -13,4 +13,11 @@
     border-top-left-radius: 0;
     border-bottom-left-radius: 0;
   }
+
+  // With no room for both, such as on a phone, the longest label wraps.
+  > button {
+    min-width: 0;
+    line-height: 1.2;
+    white-space: normal;
+  }
 }

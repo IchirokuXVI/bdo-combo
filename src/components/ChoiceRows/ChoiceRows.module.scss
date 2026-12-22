@@ -1,0 +1,74 @@
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.question {
+  font-weight: var(--weight-500);
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+// Two a row in a small dialog, one a row on a phone (mock 69).
+.beside {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(calc(var(--space-48) * 4 - var(--space-4)), 1fr));
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  box-sizing: border-box;
+  min-height: var(--height-pressable);
+  padding: var(--space-12) var(--space-16);
+  border: var(--line-1) solid var(--color-border);
+  border-radius: var(--corner-control);
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--color-quiet-text);
+  }
+
+  &:has(:checked) {
+    border-color: var(--color-accent);
+  }
+
+  &:has(:focus-visible) {
+    outline: var(--line-2) solid var(--color-text);
+    outline-offset: var(--line-2);
+  }
+}
+
+.unavailable {
+  border-style: dashed;
+  color: var(--color-quiet-text);
+  cursor: not-allowed;
+}
+
+.radio {
+  flex: none;
+  width: var(--icon-control);
+  height: var(--icon-control);
+  margin: 0;
+  outline: none;
+  accent-color: var(--color-accent);
+  cursor: inherit;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.help {
+  color: var(--color-quiet-text);
+  font-size: var(--text-14);
+}

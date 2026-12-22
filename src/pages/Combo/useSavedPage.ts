@@ -1,0 +1,88 @@
+import { useState } from 'react'
+import type { LayoutSlots } from '../../data/layoutEditing.ts'
+import { SAVED_FOLDER } from '../../data/researchData.ts'
+import { savedItems, savedPageData } from '../../data/savedItems.ts'
+import { changeSlots, isLive, same, type SavedRecord } from '../../data/savedRecords.ts'
+import type { SkillTable } from '../../data/skillVersions.ts'
+import type { PageEditing } from './ComboPage.tsx'
+
+/** Changes to a saved layout that are not saved yet. */
+type Draft = {
+  /** The layout's record. */
+  id: string
+  slots: LayoutSlots
+  /** The records when it was last changed, for when an item is removed in another tab. */
+  records: readonly SavedRecord[]
+}
+
+const layoutOf = (records: readonly SavedRecord[], id: string) =>
+  records.filter((record) => isLive(record, 'layout')).find((record) => record.id === id)
+
+/** What editing changes of a saved layout. */
+const slotsOf = ({ cd, qs, inputs, keys }: LayoutSlots): LayoutSlots => ({
+  ...(inputs && { inputs }),
+  ...(keys && { keys }),
+  cd,
+  qs,
+})
+
+/** The records as they would be with the changes saved, in the same order. */
+function withDraft(records: readonly SavedRecord[], { id, slots }: Draft) {
+  const changed = new Map(
+    // The time is not shown, so any will do.
+    changeSlots(records, id, slots, new Date(0)).map((record) => [record.id, record]),
+  )
+  return records.map((record) => changed.get(record.id) ?? record)
+}
+
+/**
+ * The page of a saved combo or layout, with the changes to its layout that
+ * are not saved yet: the picture, the list and the combo played on it all
+ * show them. None when there is no such item. `save` writes the slots of a
+ * layout and returns why it could not; the changes stay then. `partner` is the
+ * id of the layout or combo shown with it, when not the one it starts with.
+ * `table` names the skills of a class with no research.
+ */
+export function useSavedPage(
+  records: readonly SavedRecord[],
+  id: string,
+  save: (
+    layoutId: string,
+    slots: LayoutSlots,
+  ) => ReturnType<Extract<PageEditing, { kind: 'own' }>['onSave']>,
+  partner?: string,
+  table?: SkillTable,
+) {
+  const [draft, setDraft] = useState<Draft>()
+
+  // What was removed in another tab stays on the page while it has changes.
+  const there =
+    !draft || (layoutOf(records, draft.id) && savedItems(records).some((one) => one.id === id))
+  const base = there ? records : draft.records
+  const shown = draft ? withDraft(base, draft) : base
+  const item = savedItems(shown).find((one) => one.id === id)
+  const data = savedPageData(shown, id, partner, table)
+  if (!item || !data) return undefined
+
+  const prefix = `${SAVED_FOLDER}:`
+  const layoutId = data.layout?.id.startsWith(prefix) && data.layout.id.slice(prefix.length)
+  const layout = layoutId ? layoutOf(shown, layoutId) : undefined
+  const slots = layout && {
+    slots: slotsOf(layout.data.entry),
+    changed: draft !== undefined,
+    onChange: (slots: LayoutSlots) => {
+      const saved = layoutOf(base, layout.id)!.data.entry
+      // Back to what is saved: nothing to save.
+      const back = there && same(slotsOf(slots), slotsOf(saved))
+      setDraft(back ? undefined : { id: layout.id, slots: slotsOf(slots), records: base })
+    },
+    onSave: () => {
+      if (!draft) return undefined
+      const refused = save(draft.id, draft.slots)
+      if (!refused) setDraft(undefined)
+      return refused
+    },
+    onDiscard: () => setDraft(undefined),
+  }
+  return { item, data, slots }
+}

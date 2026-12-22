@@ -1,0 +1,84 @@
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-16) var(--space-24);
+}
+
+// The face of a character in the list of Select character.
+.face {
+  display: flex;
+  flex: none;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8) var(--space-24);
+  margin: var(--space-12) 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-quiet-text);
+  font-size: var(--text-14);
+
+  > li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+  }
+
+  > li::before {
+    content: '';
+    box-sizing: border-box;
+    width: var(--space-24);
+    height: var(--space-16);
+    border: var(--line-1) solid var(--color-border);
+    border-radius: var(--corner-control);
+    background: var(--color-page);
+  }
+
+  > .inUse::before {
+    border-color: var(--color-in-use);
+    background: color-mix(in srgb, var(--color-in-use) 42%, var(--color-panel));
+  }
+
+  > .unavailable::before {
+    border: var(--line-1) dashed var(--color-line);
+    background: none;
+  }
+}
+
+// Always there and always as tall, so nothing moves when a key is chosen.
+.status {
+  display: flex;
+  gap: var(--space-12);
+  box-sizing: border-box;
+  min-height: calc(2 * var(--space-32) + var(--space-4));
+  padding: var(--space-12) var(--space-16);
+  border: var(--line-1) solid var(--color-line);
+  border-radius: var(--corner-control);
+  line-height: 1.35;
+}
+
+.warns {
+  border-color: var(--color-text);
+}
+
+.icon {
+  flex: none;
+  width: var(--icon-control);
+  height: var(--icon-control);
+  margin-top: var(--space-4);
+}
+
+.title {
+  font-weight: var(--weight-600);
+}
+
+.line {
+  color: var(--color-quiet-text);
+
+  .warns & {
+    color: var(--color-text);
+  }
+}

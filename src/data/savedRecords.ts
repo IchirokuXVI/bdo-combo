@@ -1,6 +1,8 @@
 // The records of everything the user saves: their shape, the one check that
 // reads them, and how they are made, changed, removed and compared. No
 // storage and no component. The rules: specs/saved-data.md.
+import type { LayoutSlots } from './layoutEditing.ts'
+import { canBeSet, sameKey, type SlotKey } from './quickSlotKeys.ts'
 import type { ComboEntry, Layout, LayoutSlot, Link } from './researchData.ts'
 
 export const RECORD_FORMAT = 'bdo-combo-item'
@@ -19,7 +21,7 @@ type ItemData = {
 }
 
 export type ComboData = ItemData & { entry: Omit<ComboEntry, 'id' | 'name'> }
-export type LayoutData = ItemData & { entry: Pick<Layout, 'inputs' | 'cd' | 'qs'> }
+export type LayoutData = ItemData & { entry: Pick<Layout, 'inputs' | 'keys' | 'cd' | 'qs'> }
 
 /** One end of a link: a saved item, or a ready-made one. */
 export type LinkEnd = { saved: string } | { shipped: string }
@@ -29,15 +31,21 @@ export type LinkData = {
   layout: LinkEnd
   inputs?: Link['inputs']
   steps?: Link['steps']
+  /** The combo's card shows this layout. On at most one link of a combo. */
+  card?: true
 }
 
 export type CharacterData = {
   /** The account folder and the character's number, as the game names them. */
   account: string
   number: string
-  /** Typed by the user. */
-  name: string
-  class: string
+  /**
+   * What the user set, each one or none (decision 0038): the name is optional,
+   * and the class and spec the app finds are not kept here.
+   */
+  name?: string
+  class?: string
+  spec?: string
 }
 
 type DataOf = {
@@ -115,9 +123,25 @@ function isSlot(first: number, last: number) {
     Number.isInteger(value.slot) &&
     (value.slot as number) >= first &&
     (value.slot as number) <= last &&
-    isFilled(value.skill) &&
+    (value.skill === null || isFilled(value.skill)) &&
     Number.isFinite(value.dx) &&
     Number.isFinite(value.dy)
+}
+
+const isKey = (value: unknown) =>
+  isObject(value) &&
+  Number.isInteger(value.keyCode) &&
+  isOptional(value.alt, (alt) => alt === true) &&
+  canBeSet(value as SlotKey)
+
+/** Quick slot numbers 1 to 20, each with a key of its own. */
+function isKeys(value: unknown) {
+  if (!isMapOf(value, isKey)) return false
+  const keys = Object.entries(value as Record<string, SlotKey>)
+  return keys.every(
+    ([slot, key], i) =>
+      /^([1-9]|1\d|20)$/.test(slot) && !keys.slice(0, i).some(([, other]) => sameKey(key, other)),
+  )
 }
 
 const isItem = (data: Json) =>
@@ -142,6 +166,7 @@ const DATA_CHECKS: Record<RecordKind, (data: Json) => boolean> = {
     isItem(data) &&
     isObject(entry) &&
     isOptional(entry.inputs, (inputs) => isMapOf(inputs, isText)) &&
+    isOptional(entry.keys, isKeys) &&
     isListOf(entry.cd, isSlot(0, 19)) &&
     isListOf(entry.qs, isSlot(1, 20)),
   link: (data) =>
@@ -150,9 +175,14 @@ const DATA_CHECKS: Record<RecordKind, (data: Json) => boolean> = {
     isOptional(data.inputs, (inputs) => isMapOf(inputs, isText)) &&
     isOptional(data.steps, (steps) =>
       isMapOf(steps, (numbers) => isListOf(numbers, Number.isInteger)),
-    ),
+    ) &&
+    isOptional(data.card, (card) => card === true),
   character: (data) =>
-    isFilled(data.account) && isFilled(data.number) && isFilled(data.name) && isFilled(data.class),
+    isFilled(data.account) &&
+    isFilled(data.number) &&
+    isOptional(data.name, isFilled) &&
+    isOptional(data.class, isFilled) &&
+    isOptional(data.spec, isFilled),
 }
 
 /**
@@ -217,7 +247,12 @@ export function later(record: SavedRecord, now: Date): string {
 /** What the user chooses when saving. */
 export type Choices = { name: string; characters: readonly string[] }
 
-/** The saved copy of a ready-made item, the one changed last when there are several. */
+/**
+ * The saved copy of a ready-made item, the one changed last when there are
+ * several. A combo saved from the combo builder (its `source` starts with
+ * `user,`) is never one, though it keeps `from`: it is the user's own combo,
+ * and the ready-made one can still be saved.
+ */
 export function savedCopy(
   records: readonly SavedRecord[],
   kind: 'combo' | 'layout',
@@ -226,12 +261,14 @@ export function savedCopy(
   return records
     .filter((record) => isLive(record, kind))
     .filter((record) => record.data.from === from)
+    .filter((record) => !(record.kind === 'combo' && record.data.entry.source.startsWith('user,')))
     .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))[0]
 }
 
 /**
  * Saves a ready-made combo: a copy of it and of its links. A link points at
  * the saved copy of its layout when there is one, else at the ready-made one.
+ * Of several, the first is marked: its layout is the one on the card.
  */
 export function saveCombo(
   records: readonly SavedRecord[],
@@ -248,7 +285,7 @@ export function saveCombo(
   )
   const copies = links
     .filter((link) => link.combo === combo.from)
-    .map((link) => {
+    .map((link, i, own) => {
       const layout = savedCopy(records, 'layout', link.layout)
       return create(
         'link',
@@ -257,6 +294,7 @@ export function saveCombo(
           layout: layout ? { saved: layout.id } : { shipped: link.layout },
           ...(link.inputs && { inputs: link.inputs }),
           ...(link.steps && { steps: link.steps }),
+          ...(i === 0 && own.length > 1 && { card: true }),
         },
         make,
       )
@@ -265,14 +303,17 @@ export function saveCombo(
 }
 
 /**
- * Saves a ready-made layout: a copy of it. The saved combos that were linked
- * to the ready-made one are linked to the copy from now on.
+ * Saves a ready-made layout: a copy of it, first in the list. The saved
+ * combos that were linked to the ready-made one are linked to the copy from
+ * now on. With `link`, the copy is also linked to that ready-made combo, as
+ * when the layout is unlocked on the combo's page.
  */
 export function saveLayout(
   records: readonly SavedRecord[],
   layout: Layout,
   { name, characters }: Choices,
   make: Making,
+  link?: Link,
 ): SavedRecord[] {
   const saved = create(
     'layout',
@@ -284,6 +325,7 @@ export function saveLayout(
       characters,
       entry: {
         ...(layout.inputs && { inputs: layout.inputs }),
+        ...(layout.keys && { keys: layout.keys }),
         cd: layout.cd,
         qs: layout.qs,
       },
@@ -298,7 +340,109 @@ export function saveLayout(
       updatedAt: later(link, make.now),
       data: { ...link.data, layout: { saved: saved.id } },
     }))
-  return [saved, ...moved]
+  const own = link && [
+    create(
+      'link',
+      {
+        combo: { shipped: link.combo },
+        layout: { saved: saved.id },
+        ...(link.inputs && { inputs: link.inputs }),
+        ...(link.steps && { steps: link.steps }),
+      },
+      make,
+    ),
+  ]
+  return [saved, ...moved, ...(own ?? [])]
+}
+
+/** A combo as the combo builder holds it. */
+export type BuiltCombo = {
+  /** Skill codes or numbers separated by spaces; `~X` is a wait before X. */
+  seq: string
+  loop: boolean
+}
+
+/** The `entry` of a combo saved from the builder: the user's own, so its timings are on. */
+const builtEntry = ({ seq, loop }: BuiltCombo, now: Date): ComboData['entry'] => ({
+  kind: loop ? 'loop' : 'combo',
+  seq,
+  source: `user, ${now.toISOString().slice(0, 10)}`,
+})
+
+/**
+ * A combo built in the combo builder, saved for the first time. `from` is
+ * the ready-made combo it was opened from, if any; its links are not copied.
+ */
+export function saveBuilt(
+  combo: BuiltCombo & { class: string; spec: string; from?: string },
+  { name, characters }: Choices,
+  make: Making,
+): LiveRecord<'combo'> {
+  return create(
+    'combo',
+    {
+      name,
+      class: combo.class,
+      spec: combo.spec,
+      ...(combo.from !== undefined && { from: combo.from }),
+      characters,
+      entry: builtEntry(combo, make.now),
+    },
+    make,
+  )
+}
+
+/**
+ * A saved combo with the steps of the combo builder, written into the record
+ * as it is now, so its name and characters are kept. In its saved links, a
+ * step is dropped from a slot's `steps` when it no longer holds the skill it
+ * held: the slot would light for another skill. Nothing when the combo does
+ * not exist any more.
+ */
+export function changeBuilt(
+  records: readonly SavedRecord[],
+  id: string,
+  combo: BuiltCombo,
+  now: Date,
+): SavedRecord[] {
+  const saved = records.filter((record) => isLive(record, 'combo')).find((one) => one.id === id)
+  if (!saved) return []
+  const changed = {
+    ...saved,
+    updatedAt: later(saved, now),
+    data: { ...saved.data, entry: builtEntry(combo, now) },
+  }
+
+  const skillsOf = (seq: string) =>
+    seq
+      .split(/\s+/)
+      .filter((step) => step !== '' && step !== '~')
+      .map((step) => step.replace(/^~/, ''))
+  const was = skillsOf(saved.data.entry.seq)
+  const is = skillsOf(combo.seq)
+  /** Step numbers count from 1. */
+  const same = (step: number) => is[step - 1] !== undefined && is[step - 1] === was[step - 1]
+  const links = records
+    .filter((record) => isLive(record, 'link'))
+    .flatMap((link) => {
+      const { steps, ...data } = link.data
+      if (!steps || !('saved' in data.combo) || data.combo.saved !== id) return []
+      const all = Object.entries(steps)
+      const kept = all
+        .map(([slot, numbers]) => [slot, numbers.filter(same)] as const)
+        .filter(([, numbers]) => numbers.length > 0)
+      const dropped = all.some(([slot, numbers]) => {
+        const left = kept.find(([name]) => name === slot)?.[1]
+        return left?.length !== numbers.length
+      })
+      if (!dropped) return []
+      return {
+        ...link,
+        updatedAt: later(link, now),
+        data: { ...data, ...(kept.length > 0 && { steps: Object.fromEntries(kept) }) },
+      }
+    })
+  return [changed, ...links]
 }
 
 /** A new layout with no slots and no combo. */
@@ -322,6 +466,127 @@ export function changeItem(item: SavedItem, { name, characters }: Choices, now: 
   } as SavedItem
 }
 
+/**
+ * A saved layout with other slots, texts and keys, written into the record as
+ * it is now. A step of a saved link is dropped when its slot is gone or holds
+ * another skill. Nothing when the layout does not exist any more.
+ */
+export function changeSlots(
+  records: readonly SavedRecord[],
+  id: string,
+  { cd, qs, inputs, keys }: LayoutSlots,
+  now: Date,
+): SavedRecord[] {
+  const layout = records.filter((record) => isLive(record, 'layout')).find((one) => one.id === id)
+  if (!layout) return []
+  const { inputs: _inputs, keys: _keys, ...before } = layout.data.entry
+  const changed = {
+    ...layout,
+    updatedAt: later(layout, now),
+    data: {
+      ...layout.data,
+      entry: { ...before, ...(inputs && { inputs }), ...(keys && { keys }), cd, qs },
+    },
+  }
+
+  /** The skills of a layout, by the names a link's `steps` use. */
+  const skills = (slots: LayoutSlots) =>
+    new Map<string, string | null>([
+      ...slots.cd.map(({ slot, skill }) => [`cd${slot}`, skill] as const),
+      ...slots.qs.map(({ slot, skill }) => [`qs${slot}`, skill] as const),
+    ])
+  const was = skills(before)
+  const is = skills({ cd, qs })
+  const links = records
+    .filter((record) => isLive(record, 'link'))
+    .flatMap((link) => {
+      const { steps, ...data } = link.data
+      if (!steps || !('saved' in data.layout) || data.layout.saved !== id) return []
+      const all = Object.entries(steps)
+      const kept = all.filter(([slot]) => is.has(slot) && is.get(slot) === was.get(slot))
+      if (kept.length === all.length) return []
+      return {
+        ...link,
+        updatedAt: later(link, now),
+        data: { ...data, ...(kept.length > 0 && { steps: Object.fromEntries(kept) }) },
+      }
+    })
+  return [changed, ...links]
+}
+
+const sameEnd = (a: LinkEnd, b: LinkEnd) =>
+  'saved' in a ? 'saved' in b && a.saved === b.saved : 'shipped' in b && a.shipped === b.shipped
+
+/** The links of a combo, in the order of their ids: the same in every browser. */
+function linksOf(records: readonly SavedRecord[], combo: LinkEnd): LiveRecord<'link'>[] {
+  return records
+    .filter((record) => isLive(record, 'link'))
+    .filter(({ data }) => sameEnd(data.combo, combo))
+    .sort((a, b) => (a.id < b.id ? -1 : 1))
+}
+
+/** A link with the mark of the combo's card, or without it. */
+function mark(link: LiveRecord<'link'>, on: boolean, now: Date): LiveRecord<'link'> {
+  const { card: _card, ...data } = link.data
+  return { ...link, updatedAt: later(link, now), data: on ? { ...data, card: true } : data }
+}
+
+/**
+ * Assigns a layout to a combo: a link between them. Nothing when there is one.
+ * The card of a saved combo keeps the layout it shows, so that one is marked
+ * when none is yet.
+ */
+export function assign(
+  records: readonly SavedRecord[],
+  combo: LinkEnd,
+  layout: LinkEnd,
+  make: Making,
+): SavedRecord[] {
+  const own = linksOf(records, combo)
+  if (own.some(({ data }) => sameEnd(data.layout, layout))) return []
+  const first = 'saved' in combo && own.length === 0
+  const link = create('link', { combo, layout, ...(first && { card: true }) }, make)
+  const unmarked = 'saved' in combo && !own.some(({ data }) => data.card)
+  return unmarked && own.length > 0 ? [link, mark(own[0], true, make.now)] : [link]
+}
+
+/** Takes a layout off a combo: their link is removed, and both stay. */
+export function unassign(
+  records: readonly SavedRecord[],
+  combo: LinkEnd,
+  layout: LinkEnd,
+  now: Date,
+): RemovedRecord[] {
+  return linksOf(records, combo)
+    .filter(({ data }) => sameEnd(data.layout, layout))
+    .map((link) => removed(link, now))
+}
+
+/**
+ * Shows another of its layouts on a combo's card: the mark moves, so every
+ * link it changes is written at once. Nothing when the layout is not assigned.
+ */
+export function showOnCard(
+  records: readonly SavedRecord[],
+  combo: LinkEnd,
+  layout: LinkEnd,
+  now: Date,
+): SavedRecord[] {
+  const own = linksOf(records, combo)
+  const chosen = own.find(({ data }) => sameEnd(data.layout, layout))
+  if (!chosen) return []
+  return own
+    .filter((link) => (link === chosen) !== (link.data.card === true))
+    .map((link) => mark(link, link === chosen, now))
+}
+
+/** What stays of a removed record. */
+function removed(record: SavedRecord, now: Date): RemovedRecord {
+  const { format, version, id, kind } = record
+  const time = later(record, now)
+  return { format, version, id, kind, updatedAt: time, deletedAt: time }
+}
+
 /** Removes an item and its links: their records stay, with no data. */
 export function removeItem(
   records: readonly SavedRecord[],
@@ -335,15 +600,11 @@ export function removeItem(
         (record.id === id && record.deletedAt === undefined) ||
         (isLive(record, 'link') && (isEnd(record.data.combo) || isEnd(record.data.layout))),
     )
-    .map((record) => {
-      const { format, version, kind } = record
-      const time = later(record, now)
-      return { format, version, id: record.id, kind, updatedAt: time, deletedAt: time }
-    })
+    .map((record) => removed(record, now))
 }
 
 /**
- * A character with the name and class the user gave it. Its id comes from its
+ * A character with what the user set for it. Its id comes from its
  * number, so two browsers make the same record, and one removed before comes
  * back as a later version of it.
  */

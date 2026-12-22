@@ -1,13 +1,15 @@
 # App screens
 
 Status: accepted
-Last updated: 2026-12-19
+Last updated: 2026-12-22
 
 What each screen holds. The rules come from decisions
 [0010](decisions/0010-local-app-with-shipped-content.md) to
 [0020](decisions/0020-building-a-layout-in-place.md) and
 [0032](decisions/0032-saved-items-in-the-browser-and-a-folder.md) to
-[0034](decisions/0034-saved-once-for-several-characters.md), the look from
+[0034](decisions/0034-saved-once-for-several-characters.md) and
+[0038](decisions/0038-class-and-spec-of-a-character.md) and
+[0039](decisions/0039-how-the-combo-builder-checks-a-combo.md), the look from
 [design-standard.md](design-standard.md). The owner approved mocks 1 to 37 as
 the target for development on 2026-12-17, and 38 to 52 on 2026-12-19. They are in
 [`docs/design/`](../docs/design/README.md), which also lists the specs each
@@ -18,24 +20,25 @@ screen needs. Where a mock and a decision disagree, the decision wins.
 | Screen | Holds | Decision |
 |---|---|---|
 | Browse (landing page) | Cards of combos and layouts; class filter, loops-only filter, order by DPS or duration; save button | 0011, 0012 |
-| Combo and layout page | Layout or placeholder, showing every slot and able to zoom and move, its controls and menu; Combo tab and Layout tab; quickslot keys; building a layout; opening the combo in the builder | 0013, 0014, 0015, 0020, 0030 |
+| Combo and layout page | Layout or placeholder, showing every slot and able to zoom and move, its controls and menu; Combo tab and Layout tab; quickslot keys; building a layout; opening the combo in the builder | 0013, 0014, 0015, 0020, 0030, 0037 |
 | Layout on the full screen | The layout and the play controls; the only way to see it on a phone | 0013, 0017 |
 | Library (saved items) | Everything the user saved; filter by class and character; apply layout; create a new layout or combo; the state of the copy in the game's folder; Characters and Backups | 0012, 0032, 0033, 0034 |
-| Combo builder | Build a combo or edit an existing one | 0013, 0016 |
+| Combo builder | Build a combo or edit an existing one, for any class | 0013, 0016, 0039, 0040 |
 
 | Dialog | Asks |
 |---|---|
 | Save, Edit | Name (optional), characters of the item's class (none or more, [decision 0034](decisions/0034-saved-once-for-several-characters.md)) |
-| Apply layout | Which preset to overwrite; whether to overwrite the character's cooldown slots; whether to overwrite its quickslots |
+| Apply layout | Which of the game's layouts to overwrite, with which spacing and on which screen; whether to overwrite the cooldown slots of a character; whether to overwrite its quickslots and their keys; that the game is closed. See "Applying a layout" |
 | Change combo, Change layout | The browse page, filtered to what is assigned; assign, unassign, pick which layout shows on the card |
-| Skill of a slot | Which skill the slot shows; a quickslot lists only skills that can go in one |
+| Skill of a slot | Which skill the slot shows; a quickslot lists only skills that can go in one. For a class with no research: "Skills in a layout of a class with no research" |
+| Key of a quick slot | Which key triggers it, or none; see "Quick slot keys" |
 | New layout, from the Library | Class, name (optional), characters of that class (none or more) |
-| Connect folder | Says what the user gets, what the app writes and where, and what it reads; then opens the browser's folder window |
-| Characters | The name and class of each character in the game's folder |
+| Connect folder | Says what the user gets, what the app writes and where (a game file only when a layout is applied, after a copy), and what it reads; then opens the browser's folder window |
+| Characters | The class and spec of each character in the game's folder, found by the app or chosen by the user, and an optional name |
 | Backups | Export everything, import a file, restore an earlier version |
 | Restore, Import | Whether to go on, with how many items are added, replaced and not changed |
 | Unlock an unsaved layout | The same as Save, then unlocks it |
-| Import my keybinds | Which character to take the quickslot keys from |
+| Import my keybinds | Which character to take the quickslot keys from, or without the game's folder, which settings file. See "Import my keybinds" |
 | Change screenshot | Automatic, another resolution, or the user's own image |
 
 ## Spacing and the grid
@@ -90,31 +93,93 @@ too far apart to know which slot is which. Drawn in mocks 30, 31, 33 and 37.
 | Part | Does |
 |---|---|
 | Slot names | C1 to C20 for cooldown slots, Q1 to Q20 for quickslots, the same in the picture, the list and every message |
-| Numbers on the picture | every slot shows its name while the layout is unlocked; locked, only quickslots do |
-| Box beside a slot | opens when a slot is dropped, or when a slot is clicked without dragging it. Shows its name and skill, with "Choose skill" and "Remove" |
+| Numbers on the picture | every slot shows its name while the layout is unlocked, except a quick slot that shows its key; locked, no slot does |
+| Box beside a slot | opens when a slot is dropped, or when a slot is clicked without dragging it. Shows its name, its skill, the text of its skill or the key of a quick slot, with "Choose skill" and "Remove" |
 | Same slot marked twice | the selected slot is amber in the picture and in the list |
 | Map in the skill window | a small map of the layout with the slot marked, for when the window was opened from the list |
 
-The box opens on the side with room, so it does not cover the group of slots.
+The box opens on the side where it covers the fewest slots, whole inside the
+picture.
+
+Also from building it (agent, 2026-12-19):
+
+| Case | What happens |
+|---|---|
+| A press on a slot's icon or within 8 px of it, measured on the screen at any zoom | takes the slot, not the view. The pointer says so before the press: the move pointer there, the hand only where a drag moves the view. Where two slots' margins overlap, the nearest slot is taken. Owner, 2026-12-19 |
+| A press that moves less than 4 px | selects the slot, it does not move it |
+| A press beside every slot | takes the selection away |
+| Escape | puts back the slot being dragged, else takes the selection away |
+| Arrow keys | act while the focus is on the layout or on nothing; on another control they do that control's work |
+| A skill in two or more cooldown slots | a tag on each of its icons says how many ("2x"), its rows in the list say "Also in slot C17", and a message above the list names the skill and the slots |
+| A slot is moved while unlocked | the view stays still; Show every slot fits it again |
+
+## Skills in a layout of a class with no research
+
+From [decision 0027](decisions/0027-combos-and-layouts-without-skill-data.md),
+point 1, and
+[decision 0042](decisions/0042-skills-in-a-layout-of-any-class.md), which
+the owner accepted on 2026-12-22. A class with no research is one with no `combos.json`, such as
+"Kunoichi, Awakening" or "Ninja, Awakening". The window is the one of mocks
+30 and 33; no mock draws it for such a class.
+
+| Detail | Rule |
+|---|---|
+| Which skills the window lists | those the combo builder lists for the class and spec ("Which skills a class and spec has"): one row for each skill of `skill-classes.json`, in the builder's order |
+| A row | the skill's name, with its icon, and the slots it is already in. A skill with no tooltip data ([research-data-files.md](research-data-files.md), "skill-tooltips.json") has its number where the icon would be. The search matches the name |
+| What the slot saves | the skill number, as text ([saved-data.md](saved-data.md)). A layout holds only codes or only numbers, never both |
+| A quick slot | only the skills whose tooltip says they can go in a quick slot, with "Only skills that work from a quick slot are listed." (`proposed` [decision 0044](decisions/0044-tooltip-data-for-every-class.md), point 10). A skill with no tooltip data is listed too, and the line then says "Choose the skill this slot shows. The app does not know which of these the game allows in a quick slot." So it is until the tooltips are read, and for a class with none |
+| A class with no skill in the table | "No skills for this class yet.", and no line about quick slots |
+| Until the table is read | "Reading the skills of this class", with no search field and no line about quick slots |
+| The table could not be read | in place of the list: "The skills of this class could not be read." with "Check your connection, then try again. If it keeps failing, reload the page." and the button "Try again", which reads it again; while it does, "Reading the skills of this class". The slots keep showing their numbers. A read that failed is not kept, so opening the page again also tries again |
+| What a slot shows | the name from `skill-classes.json`, wherever a skill's name shows: the list of slots, the box beside a slot, every message, the windows of a slot and what screen readers hear of the picture. With no name in the table, the number. The picture, the cards and the full screen draw the skill's icon, and the number where a skill has none. The input and the cooldown are the tooltip's (`skill-tooltips.json`: `input`, `cooldown`), shown where a skill with research shows its own; none for a skill with no tooltip data |
+| What screen readers hear of a slot with no icon | the code or number that is drawn, after the slot's name: "C1, 2124, Sah Spree of Sonan IV", and "C19, BO, Boss Slaughter" for a skill with research whose icon is missing. On a button the name so holds what is drawn on it. Not said again when the number is all there is: "C1, 2124". The same in the list of slots, where such a skill has its number as its name and an empty box beside it, so the number is there once |
+| The same skill in two cooldown slots | found by the number: "Sah Spree of Sonan IV is in cooldown slots C1 and C2." The Library's card names it too |
+| Step of a combo and slot of a layout | a step lights the first slot that holds the same number |
+| Applying such a layout | the number is written as it is ([applying-a-layout.md](applying-a-layout.md), "The number of a skill") |
+| When the table is read | for the page of a saved item of such a class, and for the Library when it has a layout of such a class with the same skill in two cooldown slots. Never with every page |
+
+Worked example, from `skill-classes.json` read on 2026-12-20. In a layout of
+"Ninja, Awakening", searching "black moonlight" finds one row, "Absolute:
+Black Moonlight", and choosing it saves `"3121"` in the slot. In a layout of
+"Ninja, Succession" the same search finds "Black Moonlight" and saves `BM`:
+that class has a `combos.json`.
 
 ## Screenshots to take
 
-| Screenshot | Shape | Share of Steam PCs (%) | Why |
-|---|---|---|---|
-| 1920 x 1080 | 16:9 | 51.56 | |
-| 2560 x 1440 | 16:9 | 22.92 | |
-| 3840 x 2160 | 16:9 | 5.13 | |
-| 3440 x 1440 | 21:9 | 3.25 | the saved one shows the UI, take it again |
-| 1366 x 768 | 16:9 | 2.17 | small laptops |
-| 2560 x 1080 | 21:9 | 0.67 | the other common 21:9 |
+| Screenshot | Shape | Share of Steam PCs (%) | In the app | Why |
+|---|---|---|---|---|
+| 1920 x 1080 | 16:9 | 51.56 | yes, to take again | the guild name over the owner's character is blurred in it (owner, 2026-12-22) |
+| 2560 x 1440 | 16:9 | 22.92 | yes, to take again | the guild name over the owner's character and a guild member's name are blurred in it (owner, 2026-12-22) |
+| 3840 x 2160 | 16:9 | 5.13 | still to take | until then it gets 2560 x 1440, made bigger |
+| 3440 x 1440 | 21:9 | 3.25 | yes, to take again | the guild name over the owner's character is blurred in it (owner, 2026-12-22) |
+| 1366 x 768 | 16:9 | 2.17 | still to take | small laptops; until then it gets 1600 x 900, made smaller |
+| 2560 x 1080 | 21:9 | 0.67 | still to take | the other common 21:9; until then it gets 3440 x 1440, made smaller |
+| 1600 x 900 | 16:9 | 0.66 | yes, to take again | not in the list of 2026-12-17; the owner took it with the others. The guild name over the owner's character and a guild member's name are blurred in it (owner, 2026-12-22) |
 
-Accepted by the owner on 2026-12-17, who takes them. They show no game UI, as
-Ctrl + U does in the game ([decision 0025](decisions/0025-screenshots-without-game-ui.md)).
-They cover 85.70% of Steam PCs (`computed` from
-[screen-resolutions.md](../docs/research/screen-resolutions.md)). 1600 x 900
-(0.66%) and 1280 x 720 (0.21%) are left out. 16:10 screens, such as
+The list was accepted by the owner on 2026-12-17, who takes them. The owner
+took four on 2026-12-18 (EU, Heidel), and they are in the app since
+2026-12-22. What they may show is in
+[decision 0043](decisions/0043-what-a-screenshot-may-show.md): the game UI
+that cannot be hidden, NPC names, the owner's own names and those of the
+owner's family characters; no chat, no other player's name and no guild
+name. The six of the first list cover 85.70% of Steam PCs
+(`computed` from
+[screen-resolutions.md](../docs/research/screen-resolutions.md)); the four
+in the app have the resolution of 78.39% (`computed`, the sum of their
+shares above). 1280 x 720 (0.21%) is left out. 16:10 screens, such as
 2560 x 1600 (5.66%) and 1920 x 1200 (3.09%), get black bars
 ([decision 0017](decisions/0017-screenshots-per-resolution.md)).
+
+| File | Is |
+|---|---|
+| `docs/research/ui-layout/screenshots/<width>x<height>.webp` | the screenshot, WebP of quality 60, made from the owner's PNG with ImageMagick. The PNGs are not in the repository |
+| `…/<width>x<height>-small.webp` | the copy for the cards, half as wide, quality 80 |
+
+`src/data/appScreenshots.ts` finds them by their names: a new pair of files
+is a new screenshot of the app, with no other change. In 2560 x 1440 and
+1600 x 900 the name of a guild member beside an NPC is blurred, and in all
+four the guild name over the owner's character (decision 0043); the owner
+takes all four again.
 
 ## Details that come from the approved mocks
 
@@ -139,7 +204,7 @@ can still change.
 | The button is called "Create new", its options "New layout" and "New combo" | Library |
 | A new layout from the Library also asks for the class, because no combo says it | Library |
 | Its class field offers every class with its specs, as "Ninja, Succession"; the specs of [decision 0005](decisions/0005-saved-ui-designs.md). Owner, 2026-12-19 | New layout |
-| Until layouts can be edited, New layout creates the empty layout and opens its page, with Unlock "not available". New combo is "not available" until the combo builder is built. Owner, 2026-12-19 | Library |
+| New layout creates the empty layout and opens its page unlocked; on a phone, locked, because it has no picture to edit. New combo opens the combo builder with an empty combo ("Combo builder", "Saving and opening"). Owner, 2026-12-19 | Library |
 | Edit opens the Save dialog filled in, titled "Edit combo" or "Edit layout", with the button "Save changes". Owner, 2026-12-19 | Library, page of a saved item |
 | Remove asks first: "Remove <name>?", with what stays ("Its layouts stay in the Library"), Cancel and Remove. Owner, 2026-12-19 | Library |
 | A saved item opens from its picture, at `#/saved/<record id>`: the combo and layout page with the saved content. An unknown id goes to the Library. Owner, 2026-12-19 | Library, combo page |
@@ -149,11 +214,31 @@ can still change.
 | "New layout" also sits where a combo needs a layout. It asks the same as Save, then opens an empty layout unlocked | a combo without a layout, Change layout |
 | A new slot takes the lowest free number | Layout tab |
 | A slot is removed from the box beside it, or from the dialog that chooses its skill | Layout, Skill of a slot |
-| A slot with no skill counts as not used, so it is hidden in game | Layout tab |
+| A slot with no skill counts as not used, so it is hidden in game. A card leaves it out of its picture and its count | Layout tab, cards |
 | A slot with a skill is shown in game when the layout is applied, even if the game had it hidden | Layout tab, Apply layout |
 | A layout with duplicates can still be saved; the Library says why it cannot be applied | Layout tab, Library |
 | The quickslot choice also writes the keys; without it no key is written | Apply layout |
-| Until a screenshot with no game UI is in the repository, a card's miniature and every layout view draw the icons on a flat background (Raised); the screenshot is swapped in later. Owner, 2026-12-18 | Browse, combo page, full screen |
+| A card's miniature and every layout view draw the icons on the screenshot of "The screenshot" below. They draw them on a flat background (Raised) when the user removed the screenshot, and until the choice is read when the app starts. Owner, 2026-12-18, for the flat background; the app has screenshots since 2026-12-22 | Browse, combo page, full screen |
+| The screenshot is one choice for the whole app, not one per layout: changing or removing it does so behind every layout, also on the cards. Owner, 2026-12-19 | layout options, Change screenshot |
+| Layout changes are not saved as they are made. Lock keeps unsaved changes, and "Save changes" stays. Leaving the page with unsaved changes asks "Discard your changes?", with Cancel and Discard. Owner, 2026-12-19 | layout editing |
+| Unlocking a ready-made layout on a ready-made combo's page saves a copy linked to that combo and opens the copy's own page, unlocked. On a saved combo's page, the page stays and its link moves to the copy. Owner, 2026-12-19 | Unlock an unsaved layout |
+| Unlocking a ready-made layout always saves a new copy, also when the Library already has one. Agent, 2026-12-19, from the build | Unlock an unsaved layout |
+| While the layout is unlocked, or has unsaved changes, the page's main button is "Save changes" in place of Edit; after saving it says "Saved" until the next change. Agent, 2026-12-19, from the build | layout editing |
+| A layout page opens locked after a reload or Back. Agent, 2026-12-19, from the build | layout editing |
+| Discard is asked for links, the navbar and the browser's Back. On a reload or when the tab is closed the browser asks in its own words. An address typed by hand is not asked about. Agent, 2026-12-19, from the build | layout editing |
+| When the browser refuses to save the changes, a "Not saved" message shows above the layout and the changes stay. Agent, 2026-12-19, from the build | layout editing |
+| The arrow keys move the selected slot, one grid line for each press ([decision 0035](decisions/0035-arrow-keys-move-a-slot.md)) | layout editing |
+| The layout options have a switch that shows a text on each skill of the picture: what to press for it, or the user's own note. Owner, 2026-12-19 | layout options, layout view |
+| While the layout is unlocked, the user can choose which input a skill shows, or write any note in its place; it does not have to be a keybind. The text is set for the skill, not the slot: a skill in two cooldown slots shows the same text in both. Owner, 2026-12-19 | layout editing |
+| The text of a skill in a cooldown slot, on the picture and in the list of slots, is the first of these that exists: what the layout sets (its `inputs`), how the skill is pressed in the combo shown (the link's `inputs`), its usual input (`input` in `skills.json`), as if no skill came before it. What the layout sets shows with every combo | layout view, Layout tab |
+| The switch is "Show skill inputs", under View grid, and on the full screen's bar left of "Show every slot". Off at the start, works while locked, not saved. Owner, 2026-12-20, mock 53 | layout options, full screen |
+| The texts look as close to the game's as they can: one line centred under the icon, in the game's size and place (`docs/research/ui-file/format.md`, "Input guide"), growing and shrinking with the picture. A text is never cut or wrapped; it may cover other icons, names and texts, as in the game. Owner, 2026-12-20 | layout view |
+| A slot's name is at the bottom centre of its icon, with the texts on or off: the text starts under it, so its own text never covers it. Owner asked for the top or the bottom, 2026-12-20; bottom centre: agent | layout view |
+| On an icon smaller than 44 px on the screen no text is drawn; screen readers hear it at any size while the switch is on. While a skill is on cooldown its seconds show in place of its text. Owner, 2026-12-20, mock 53 | layout view |
+| In the box beside a cooldown slot, the text of its skill is a button with a pencil; pressing either opens "Text for <skill>": Default, every other input the app's files give the skill, or My own note, at most 50 characters (agent; the game's own limit is not known). An empty note is the default. Owner, 2026-12-20 | layout editing |
+| The box has the same size for every slot: a text too long for the button is cut there with dots. Owner, 2026-12-20 | layout editing |
+| A skill with no text has "No text" on that button; for a slot with no skill the button is not available. Using a text turns the switch on, so the user sees it. Agent, 2026-12-20, from the build | layout editing |
+| A quick slot shows its key and never a text ([decision 0037](decisions/0037-quick-slot-keys.md)). A text set for a skill that is now only in quick slots is kept, and shows again in a cooldown slot. The text of a skill is dropped when its last slot is removed or gets another skill. The cards never show texts | layout view, layout editing, cards |
 | The navbar shows the number of saved combos and layouts, "Library (4)", and "Library" when there are none | navigation |
 | A combo or layout card with no DPS or duration shows the number of skills instead ([decision 0027](decisions/0027-combos-and-layouts-without-skill-data.md)) | Browse |
 | A card's class line: "Combo", "Combo with 1 layout", "Combo with N layouts", the same with "Loop"; "Layout for 1 combo", "Layout for N combos", and "Layout" for a layout with no combo | Browse |
@@ -163,20 +248,22 @@ can still change.
 | The Class field lists every class of the game ([classes.md](../docs/research/classes.md)), not only the classes with content | Browse |
 | The Browse filters are kept in the address, so Back and a reload keep them ([decision 0029](decisions/0029-react-router-with-hash-addresses.md)) | Browse |
 | The page's addresses: `#/combo/ninja-succession/C1` for a combo, `#/layout/ninja-succession:c1` for a layout; `?tab=layout` keeps the tab, so Back and a reload keep it. An unknown combo or layout goes to Browse. Owner, 2026-12-18 | combo page |
-| A combo's page shows the layout of its first link in `links`, as its card does; a layout's page plays the combo of its first link. Picking another is Change layout or Change combo. Owner, 2026-12-18 | combo page |
+| A combo's page starts with the layout on its card, a layout's page with the combo of its first link ([saved-data.md](saved-data.md), "Which link comes first"; in `layouts.json`, the order of the file). Picking another is Change layout or Change combo. Owner, 2026-12-18 | combo page |
 | A layout's page has the layout's name as its title and the card's class line ("Layout for 1 combo"); a combo's page has the combo's name. Owner, 2026-12-18 | combo page |
 | The paragraph under the figures is the combo's `about` ([research-data-files.md](research-data-files.md)); with none, no paragraph. Owner, 2026-12-18 | Combo tab |
 | A combo with no times cannot be played: the play controls are "not available" and the bar says "No timings for this combo yet". Now and Next show the first two skills. Owner, 2026-12-18 | combo page |
-| Until quickslot keys can be set, the quickslot list has no key column and "Import my keybinds" is "not available". Owner, 2026-12-18 | Layout tab |
 | The Rows and Columns steppers go from 0% to 100%, in steps of 5%. Owner, 2026-12-18 | combo page |
 | Play speeds 0.25x, 0.5x and 1x; it starts on 1x. Owner, 2026-12-18 | combo page, full screen |
-| While nothing can be edited, View grid works (it changes only what is shown); Snap to grid, Change the screenshot and Remove the screenshot are "not available". Owner, 2026-12-18 | layout options |
-| Zoom and move have no controls of their own ([decision 0030](decisions/0030-layout-page-shows-every-slot.md)). Dragging the background moves the view; the scroll wheel over the layout zooms; on a phone, the usual two-finger gesture zooms. While the layout is unlocked, a press very near a slot drags the slot instead of the view: a small distance, to prevent misclicks when moving slots; the exact distance is picked when it is built. One button, in the bar under the layout and on the full screen, resets the view to the one that shows every slot. Owner, 2026-12-18 | layout view, full screen |
+| View grid changes only what is shown. Snap to grid starts on and is "not available" while the layout is locked; Remove the screenshot is "not available" while there is none. Owner, 2026-12-18 | layout options |
+| Zoom and move have no controls of their own ([decision 0030](decisions/0030-layout-page-shows-every-slot.md)). Dragging the background moves the view; the scroll wheel over the layout zooms; on a phone, the usual two-finger gesture zooms. While the layout is unlocked, a press very near a slot drags the slot instead of the view: 8 px, to prevent misclicks when moving slots. One button, in the bar under the layout and on the full screen, resets the view to the one that shows every slot. Owner, 2026-12-18 | layout view, full screen |
 | Full screen is a view over the whole window inside the app, closed with Close or Escape, not the browser's full screen mode. Owner, 2026-12-18 | full screen |
-| Until each one is built, Share, Open in combo builder, Unlock, Change combo, Change layout, Choose a combo, Choose a layout and New layout are "not available". Owner, 2026-12-18 | combo page |
+| Share is "not available" until it is built. Owner, 2026-12-18. "Open in combo builder" shows where the page has a combo, on a combo's page and on a layout's: a layout with no combo has no such button, as mock 36 | combo page |
+| A combo with a time for some of its skills says so under its figures: "2 skills have no timings. They add no time and no damage." ([dps-method.md](dps-method.md), "What is shown when data is missing") | Combo tab |
+| A combo or a layout of skill numbers (a class with no research) shows each skill by its name in `skill-classes.json`, which is loaded only when it is needed ("Skills in a layout of a class with no research", "When the table is read"). Until it is loaded, and for a number it does not have, the number shows ([decision 0027](decisions/0027-combos-and-layouts-without-skill-data.md)). The rest is in "Skills in a layout of a class with no research" | page of a saved item |
+| A loop saved from the combo builder is scored as any loop of our own ([dps-method.md](dps-method.md), "Window"), so its page, and its card in Change combo, show its DPS and duration. B3 and B4 keep their timings off | combo page, Change combo |
 | The number on a used icon is its cooldown's seconds left, rounded up. Mock 2 at 2.40 s: Beheading the Dead started at 0.00 s with a 10 s cooldown, 7.60 s left, shows 8; Shuriken Malice started at 0.24 s with 4 s, 1.84 s left, shows 2 | layout view |
 | The change after each step's "Combo DPS so far" is `so_far(n) / so_far(n − 1) − 1`, one decimal, with its sign; step 1 has none. Mock 2: 117,143 / 156,735 − 1 = −25.3% | Combo tab |
-| The Press column takes the link's `inputs` first, then the layout's `inputs`, then `input` from `skills.json`; `quick slot` is shown as "Quick slot" | Combo tab |
+| The Press column, and "press" beside Now, take the link's `inputs` first, then `input` from `skills.json`; `quick slot` is shown as "Quick slot". A note set in the layout never shows there | Combo tab, under the layout |
 | The slot a step lights comes from the link's `steps`. With none, it is the first slot that holds the skill or the skill it is a part of (`BH1` is in the slot of `BH`). A step with no slot lights nothing | layout view |
 | A skill with no entry in `skills.json` shows its name only, with no input or cooldown ([decision 0027](decisions/0027-combos-and-layouts-without-skill-data.md)) | Layout tab |
 | A combo's page has the class line with no count of layouts ("Ninja, Succession. Combo"), as mock 2 | combo page |
@@ -187,13 +274,347 @@ can still change.
 | The damage chart shows only when every step has a time and damage. With damage and no DPS, the steps table shows each step's share instead of the DPS so far, and the total is labelled "Total damage, without buffs" ([dps-method.md](dps-method.md)). Agent, 2026-12-18, from the build | Combo tab |
 | Back to Browse opens Browse with the filters it had last in this browser tab; a combo's address does not carry them. Agent, 2026-12-18, from the build | combo page |
 | A class has the specs Succession and Awakening, except Archer, Scholar, Deadeye, Wukong and Seraph (Ascension) and Shai (Talent, which decision 0005 does not name), from [classes.md](../docs/research/classes.md). The Class field of New layout starts on the class the Library is filtered by, else on "Ninja, Succession". Agent, 2026-12-19, from the build | New layout |
-| Until the app knows characters, the Save, Edit and New layout dialogs leave the question about characters out, and the Library's Character field offers "All characters" only. Agent, 2026-12-19, from the build | Save, Library |
+| With no character of the item's class to pick, the Save, Edit and New layout dialogs leave the question about characters out. With no character that has a record, the Library's Character field offers "All characters" only ("Characters" below). Agent, 2026-12-19, from the build | Save, Library |
 | The Library's address is `#/library?show=combos&class=Ninja&character=<id>`, with only what differs from All. Agent, 2026-12-19, from the build | Library |
-| Until applying a layout is built, "Apply layout" is "not available"; a combo with no layout says "No layout to apply" at the same width. Agent, 2026-12-19, from the build | Library |
+| "Apply layout" opens the Apply layout dialog for the item's layout; for a combo, the layout on its card. A combo with no layout says "No layout to apply" at the same width, "not available". The rest is in "Applying a layout" below | Library |
 | Remove says "Its layouts stay in the Library" ("Its combos" for a layout) when the item is linked to a saved one, else "Nothing else is removed". Agent, 2026-12-19, from the build | Library |
 | A change the browser refuses keeps its dialog open with "Not saved" and why: no room left, storage turned off, or the item removed in another tab. Agent, 2026-12-19, from the build | Save, Edit, New layout, Remove |
 | Saved entries that cannot be read are kept, and the Library says how many: "1 saved item could not be read." Agent, 2026-12-19, from the build | Library |
 | On a phone the Library's cards are arranged as on Browse (mock 15). Agent, 2026-12-19, from the build | Library |
+
+## Combo builder
+
+Decided by the owner, 2026-12-21
+([decision 0039](decisions/0039-how-the-combo-builder-checks-a-combo.md)),
+with [decision 0016](decisions/0016-combo-builder-editing.md) and
+[decision 0040](decisions/0040-undo-and-reset-in-the-combo-builder.md).
+Mocks 5, 20 to 22 and 60 to 68; where they differ, 60 to 68 win. Where a combo breaks, and what a step with no data counts:
+[dps-method.md](dps-method.md), "Where a combo breaks" and "What is shown
+when data is missing".
+
+### The class
+
+| Rule | Detail |
+|---|---|
+| Class field | every class with its specs, as "Ninja, Succession", the same as in New layout. It starts on "Ninja, Succession". A combo opened from its page sets it |
+| Changing the class | empties the combo, after "Replace the combo you are building?" when it has changes that are not saved |
+| A class with no `skills.json` | the same page, with less on it: the number of skills only, no Checks, no Buffs, no "Allow waits". Loop still works: it only says what kind of combo it is |
+| A combo of a class with a `skills.json`, with skills and a time for none of them | the same: the number of skills only, no Checks, no Buffs, no "Allow waits" (decision 0039, point 7). They come back with the first skill that has a time. The empty combo shows them, as mock 60 draws it |
+
+### Changing a combo
+
+The combo being built is a list of steps, each a skill and whether a wait
+comes before it. A string is added as its skills; it is not kept as a string.
+
+| Change | Result |
+|---|---|
+| Add a string or a skill | at the end |
+| Earlier, Later, or a drop | the skill moves one place, or to where it is dropped. A wait before it does not move with it |
+| Remove a skill | the wait before it goes too |
+| Remove a wait | only that wait |
+| Turn "Allow waits" off | every wait goes |
+| Reset combo | every step and every wait goes; class, Loop, Allow waits, the buffs and the combo it was opened from stay: the user is still changing that combo. No question: Undo takes it back. "Not available" while the combo is empty |
+| Undo | takes back the last change of this table, or turning Loop or Allow waits on or off, one per press. "Not available" when nothing is left to take back. No Redo. Kept while the page is open, not after a reload; a class change empties it |
+
+After each change except "Remove a wait", with "Allow waits" on: a wait is
+written before every step that a wait fixes, from the first step to the
+last, and a wait of 0 s that no longer fixes anything is taken away. After
+"Remove a wait" nothing is added, so the combo turns grey there until the
+next change.
+
+The messages under the combo are those of mocks 21 and 63. Only the first
+break is named. After a wait is written: "A wait was added before step 4.
+The skill you picked was still on cooldown for 1.2 seconds." A loop's wait
+back to the start is written on its first skill that has a time (step 1,
+unless the combo starts with skills with no timings): "A wait was added
+before the loop starts again.", with the same second sentence; that skill,
+selected, then says "Takes 0.19 s. Waits 6.3 s for the restart" (mock 61).
+The first skill says it though the strip draws the wait at the end: the
+owner agreed on 2026-12-22.
+
+What the bar says of the selected skill. Every time comes from the DPS
+method:
+
+| The skill | Text |
+|---|---|
+| counted | "Takes 0.64 s", and when the next skill cuts it short, "Takes 0.64 s, cut short by Ghost Claw (0.99 s in full)". "In full" is its time as the last skill of a combo (dps-method.md, "Which time a use takes") |
+| the last one of a loop that starts again | cut short by the loop's first skill, in the same words. Shuriken Malice at the end of a loop that Evasive Shuriken Malice starts: "Takes 0.05 s, cut short by Evasive Shuriken Malice (0.31 s in full)" (3 frames in place of 18, `computed`). Not when a wait back to the start comes first: it then plays in full. Not when the loop cannot start again: it is then scored as one pass |
+| before a wait | never "cut short": it plays in full before the wait |
+| grey | the same, with the time it would take where it stands: "Takes 0.19 s" (mock 21). "Not counted." when it has no such time, as a skill that cannot be the last one |
+| no time | "No timings. It adds no time and no damage." |
+| of a class with no `skills.json` | "No timings for this class yet. It adds no time and no damage." Then, when the skill has tooltip data, what its tooltip says, each part as printed, ended with a full stop when it has no end of its own: "Cooldown 20 s.", its damage lines, its protections, its effects, its PvP lines (`proposed` [decision 0044](decisions/0044-tooltip-data-for-every-class.md), point 9). Flash Bondage of Ninja Awakening (S04, read 2026-12-21): "… Cooldown 20 s. Attack damage 1794% x2. Invincible while concealed after Grapple …" |
+| holds a loop's wait back to the start | ". Waits 6.3 s for the restart" after its text |
+
+While a skill is dragged, the bar shows that skill, selected or not, and
+Remove reads "Drop here to remove" (mock 20).
+
+The first row of Checks, "timing":
+
+| The combo | Text |
+|---|---|
+| does not break | "Every skill is ready when you use it.", or with a wait in it "Every skill is ready when you use it, with the waits shown." |
+| breaks on a cooldown | "Shadow Slash is used again before it is ready." (mock 21) |
+| breaks on another check | the words of the break (dps-method.md, "Where a combo breaks") with a full stop: "Fox Claw cannot follow Shuriken Malice." |
+
+"3 of 10 Skills counted" takes the steps counted from the DPS method: a
+skill with no time is not one of them.
+
+| Part | Detail |
+|---|---|
+| Header | Undo, Reset combo, Save combo; the Class field under the title, its label beside it. On a phone one panel: Class, then Undo and Reset combo side by side, then Save combo; the emblem is smaller, so the title stays on one line (mock 68) |
+| Save combo "not available" | while the combo is empty, has grey skills, or is a loop that cannot start again. No reason on the screen; screen readers hear it as the button's description: "Add a skill first.", "Some skills are not counted.", "The loop cannot start again." |
+| Search | "Search strings and skills"; "Search skills" for a class with no strings. A list with no match says "None has that name." |
+| Changing the class | "Replace the combo you are building?", "Changing the class to Kunoichi, Awakening empties it. Undo cannot bring it back.", Cancel and Change class |
+| The combo's icons | in columns of one icon's width, spread with the space between them; a short last row lines up with the rows above; a wait is an item of its own |
+| A loop's wait back to the start | drawn after the last skill, before "Back to 1": in the interface it goes at the end (owner, 2026-12-22). Where the code and the saved `seq` keep it is free, the owner said the same day; they keep it as `~` on the first skill, as `combos.json` does, or on the first skill with a time when the combo starts with skills that have none. Decision 0040, point 8, says "on the first skill"; the two differ only for such a combo |
+| Side column | Buffs, then Checks under it |
+
+### The lists
+
+| List | Holds |
+|---|---|
+| Strings | every entry of the class's `combos.json` with `kind` `string`, in the file's order. No list for a class without the file |
+| Single skills | every skill of the class and spec (below). One with no time says "No timings" in place of its time, and can always be added |
+
+A row has its icons, its name, one line under it, and its time. The line is
+the reason it cannot be added ("Shadow Slash: ready in 2.5 s", "Fox Claw
+cannot follow Shuriken Malice", "Only works as the first skill"); with waits
+on, a skill on cooldown says "Adds a wait of 0.9 s" and can be added. Else
+"4 skills" for a string, or the input for a skill, with "Faster after
+Shuriken Malice" when it is. A string is refused for the first of its skills
+that breaks. Rows that cannot be added stay in their place. Search matches
+the name of a string and the names of its skills.
+
+| Row | Time shown | Example |
+|---|---|---|
+| A single skill | its "anything else" time; with none, the shortest time it has before any follower | Shuriken Flight 42 frames, 0.73 s. Heart Aiming 11, 0.19 s |
+| A single skill that cuts the last skill of the combo short | its time, less what the last skill loses; the usual time is shown struck through | Evasive Malice after Malice: 30 − (18 − 3) = 15 frames, 0.26 s, usual 0.52 s |
+| A string | the times of its skills joined, the last one at its "anything else" time | Reposition chain: 20 + 57 + 38 + 15 = 130 frames, 2.25 s |
+
+Every time is frames × 1.04 / 60 (`computed`, dps-method.md).
+
+### Which skills a class and spec has
+
+| The class has | Skills | A step is saved as |
+|---|---|---|
+| a `combos.json` (Succession Ninja) | every skill code of the file, in its order: the skills with a time, then the others | its code |
+| none | from `skill-classes.json`, one row for each skill, below. By name, with the icon and the input of its tooltip when the class has a `skill-tooltips.json` ([research-data-files.md](research-data-files.md)); with no icon otherwise | its skill number, as text ([decision 0027](decisions/0027-combos-and-layouts-without-skill-data.md), point 3) |
+
+A skill is one name without its rank number and without `Prime:`,
+`Succession:` or `Absolute:` in front. Its row is the first version that
+exists, at its highest rank
+([decision 0006](decisions/0006-max-level-skills.md)):
+
+| The combo's spec | Main weapon skills | Awakening skills |
+|---|---|---|
+| Succession | Prime (`Prime:` or `Succession:`), else Absolute, else base | not listed |
+| Awakening | Absolute, else base. Never Prime | the highest rank |
+| Ascension, Talent | as Awakening | none exist |
+
+Skills whose name starts with `Black Spirit:` are left out. A Prime with no
+base is a skill of its own, for Succession only. A combo holds only codes or
+only numbers, never both. A version whose base is an Awakening skill
+(Warrior's Prime: Solar Flare) is listed for Succession, and its base for
+Awakening. Worked example, Ninja, from `skill-classes.json` read on
+2026-12-20: Black Moonlight is 4704 (Prime: Black Moonlight III) for
+Succession and 3121 (Absolute: Black Moonlight) for Awakening; Ninja Step is
+1684 for both.
+
+### Loops and buffs
+
+| Rule | Detail |
+|---|---|
+| Loop on | the last skill must be allowed before the first, and every cooldown met on every pass. With waits allowed, a wait back to the start is written on the first step that has a time |
+| A loop that breaks at its restart | no skill turns grey. Checks says "Problem: loop" with the reason; the figures are those of one pass; it cannot be saved while Loop is on |
+| "Already up when the combo starts" | "not available" while Loop is on |
+| "Buff damage bonus", "Already up" | kept with the combo being built, not saved with the combo. Cards and pages show the bonus on and nothing up |
+
+Checks has one row for each effect of `skills.json`: the longest time
+between two skills that apply it, counting the time from the start with the
+seconds left, and for a loop the time round the restart.
+
+| State | When | Words |
+|---|---|---|
+| OK | at most the effect's `seconds` | "Longest time without renewing it: 4.4 s. It lasts 10 s." |
+| Problem | longer | the same line; the row says "Problem" |
+| Problem | never applied, and not up at the start | "Never applied." |
+
+A buff that drops does not turn skills grey and does not stop Save. Checks
+also counts the links not seen in footage ("2 links were not seen in
+footage. Their times are estimates.") and the skills with no timings.
+
+### Saving and opening
+
+What is written: [saved-data.md](saved-data.md), "Changing".
+
+| Rule | Detail |
+|---|---|
+| The combo being built | kept in this browser ([saved-data.md](saved-data.md)). Leaving the page never asks "Discard your changes?" |
+| Save combo | opens the Save dialog: "Name (optional)" and the characters of the class. For a new combo its line under the title is "It goes to your Library. You can change it again later.". A new combo left with no name is called "New combo"; one opened from a ready-made combo keeps that combo's name unless another is typed. It is saved to the Library as a new combo; the ready-made one never changes |
+| Save changes | the button of a saved combo opened in the builder, and of a combo once it is saved. It asks nothing: the saved combo keeps its name and characters. Edit, on the combo's page or in the Library, changes those |
+| Nothing to save | a saved combo with no change, as right after saving: the button says "Saved" and is "not available", until the next change to the steps, the waits or Loop. Nothing is written, so the saved combo keeps what the builder does not hold, such as its paragraph and its source |
+| Not saved | the browser refused: the dialog stays open with "Not saved" and why; after "Save changes" the message is above the combo. When the function that saves refuses the combo itself: "Not saved", "This combo cannot be saved as it is now: it is empty, has skills that are not counted, or is a loop that cannot start again." |
+| The line under the title | "Changing "Test combo"." for a saved combo, "Started from "Highest DPS, single pass"." for a ready-made one, nothing for a new combo |
+| Changes that are not saved | the steps, with their waits, or Loop differ from the combo it was opened from. Opened from none, or from a combo that is no longer there: it has a step |
+| "Replace the combo you are building?" | asked before the combo is replaced, only when it has changes that are not saved: changing the class, "Open in combo builder", "New combo". Cancel keeps it. An empty combo never asks, also after Reset combo of an opened one |
+| "Open in combo builder", on a combo's page | opens the builder with that combo, ready-made or saved: its class, steps, waits and Loop. It is the only way to start from another combo. Saving one opened from a ready-made combo leaves the ready-made one as it was: it still offers Save ([saved-data.md](saved-data.md), "The saved copy of a ready-made item"). "Allow waits" is on when the combo has a wait; "Buff damage bonus" stays as it was; no effect is up at the start. One our times cannot follow, such as B2, opens with its grey part. The question says "The combo in the combo builder has changes that are not saved. Opening "Community combo" replaces it.", with Cancel and Replace |
+| "New combo", in the Library | opens the builder with an empty combo. Its class is the one the Library is filtered by, with its first spec, else "Ninja, Succession". The question says "A new combo replaces it." in place of the second sentence, with Cancel and New combo |
+| A step the files do not know | a combo with such a step opens all the same. The step shows what is saved, its code or its number, counts as a skill with no timings, and can be moved or removed |
+| Phone | one column: the combo, then the lists, then Buffs and Checks. Skills move with Earlier and Later; there is no dragging |
+
+## Quick slot keys
+
+Approved by the owner on 2026-12-20 with mocks 54 to 57. The rules are in
+[decision 0037](decisions/0037-quick-slot-keys.md); what is saved, in
+[saved-data.md](saved-data.md), "The keys of quick slots".
+
+| Detail | Where |
+|---|---|
+| The key is at the top of the quick slot's icon, also on cooldown and on the full screen: "8", "ALT + 8", "Shift" for left Shift. It is above the texts of the slots over it | layout view |
+| On an icon smaller than 44 px on the screen no key is drawn; unlocked, the slot's name takes its place. Screen readers hear the key at any size: "Q8, Ninja Step, ALT + 8" | layout view |
+| With no key: the slot's name while the layout is unlocked, nothing while it is locked | layout view |
+| The list of quick slots has a column with the keys. Unlocked, the key of each slot on the layout is a button, "Set key" with none | Layout tab |
+| Unlocked, the list of quick slots has the button "Import my keybinds" right of its title, or under it where there is no room. See "Import my keybinds" | Layout tab |
+| The cards never show keys | cards |
+| The window "Key for Q11" opens from the list, and from the box beside the slot, also when the slot has no skill | layout editing |
+
+The window draws the keyboard of the game's "Set Hotkey" window:
+
+| Detail | Rule |
+|---|---|
+| Keys that can be set | F1 to F12, 0 to 9, A to Z, Tab, left Shift, Space and `/`. The others are drawn and cannot be pressed |
+| With "Use ALT combination" on | not F4, Tab, Space or left Shift. The option starts on when the slot has a key with ALT, else off |
+| Under "Use ALT combination" | "Not officially supported by the game", then an info icon. It opens with the pointer, the focus or a tap, and says that the game does not let you set such a key, that its quick slot does not show ALT, and that the game removes ALT + 8 when 8 is set for another quick slot there. Escape closes it and not the window. Owner, 2026-12-20 |
+| In use | red, with the slot that has it. With ALT on, only the keys used with ALT are red, and the other way round |
+| Letters | those of the user's keyboard: what the browser tells (Chrome, Edge), else QWERTY. "Keyboard" offers Automatic, QWERTY, AZERTY and QWERTZ, kept in this browser. The game's code follows the letter, not the place: on AZERTY the key beside Tab is A, 65 |
+| Number row | 1 to 0 on every keyboard |
+| `/` | only on a keyboard where the key left of right Shift types it. Its code on others is `unverified` |
+| Choosing | a press on a drawn key, or Tab, the arrow keys and Space. Pressing the real key chooses nothing, so Tab, Space and Escape keep their job |
+| Under the keyboard | one box always says what is chosen and what it changes, such as "8 is the key of Q7, Target Chase. If you use it here, Q7 is left with no key." |
+| Not set | takes the key away; available when the slot has one |
+| Use key | available once something else is chosen. It changes the layout; Save changes saves it, as every change to a layout |
+
+Select character, in the same window (mocks 55 to 57; decision 0037, point 5):
+
+| Detail | Rule |
+|---|---|
+| Starts on | "No character": red means only the keys of the layout's other quick slots. The last character selected is kept in this browser, and used again while the folder has it |
+| Lists | every character of the game's folder, read when the window opens, with its face picture, its name or "Number 1234567" with none, and its class and spec when known |
+| Groups | the layout's class, under its name; "No known class"; "Other classes". Inside each, the game's order; in the first, the layout's spec, then no known spec, then the other spec. An empty group is not shown. The titles cannot be chosen and the arrow keys skip them |
+| Class and spec | those that count for the character ([saved-data.md](saved-data.md), "What the app finds"): the user's, else those found from its skills. A character whose skills fit two classes, and for which the user chose neither, is "Kunoichi or Ninja" and in the group of both |
+| Keys in use by the character | every keyboard key its file gives to something else than a quick slot, read when it is selected. Its own quick slot keys are left out: the layout's replace them. Controller lines are ignored |
+| On the keyboard | red, with a dot in place of a slot's name. The pointer, the focus and screen readers get the character and what the key does there: "I, Sample Ninja A: opens the inventory, in use" |
+| What a key does | in words for the actions the app knows, "another action" for the rest; never the name in the file. Several on one key: "moves forward and another action", "jumps and 2 more actions" |
+| With ALT | a key the character uses with ALT is red only with "Use ALT combination" on, and the other way round |
+| Pressed | it can be chosen. The box says "I is in use on Sample Ninja A: opens the inventory. If you use it here, it will do something else on that character." A key of another quick slot says that first |
+| Folder not connected | only "No character", with the button of the folder beside it: Connect folder, Allow access or Try again. Connect folder explains first, as in the Library, and comes back to the window. None in a browser that cannot open folders |
+| Characters not read | only "No character", and "Your characters could not be read." |
+| Keys not read | the file is gone, has no `ShortcutKey` block, or one of another version than 15: "The keys of Sample Ninja A could not be read.", and only the layout's keys are red. Never shown as "no keys in use" |
+| Nothing is written | the app only reads the game's files here |
+
+Agent, 2026-12-20, from the build: the texts of the last four rows, the dot,
+"another action" and how several actions are said.
+
+## Import my keybinds
+
+From decisions
+[0014](decisions/0014-user-can-change-quickslot-keybinds.md), point 3,
+[0037](decisions/0037-quick-slot-keys.md) and
+[0041](decisions/0041-applying-a-layout-and-importing-keys.md),
+rows 15 to 17 and 28 to 34. Mock 28 is approved. Mocks
+73 to 75 draw what it lacks; the owner approved them on 2026-12-22. The rules
+are in `src/data/importKeys.ts`.
+
+| Detail | Rule |
+|---|---|
+| Where | the Layout tab, right of the title "Quick slots": the button "Import my keybinds". Only while the layout is unlocked, as the keys can only change then (0041, row 16) |
+| Title and line | "Import my keybinds", then "Uses the quick slot keys you set in the game." |
+| With the folder connected | the field "Character" lists every character of the game's folder, whatever its class, in the groups and the order of Select character ("Quick slot keys") |
+| Chosen at the start | the character the key picker showed last, while the folder has it; else the first of the list. The choice made here is not kept |
+| In every other state of the folder | "The game's folder is not connected. Choose the settings file of a character, and the app reads its quick slot keys from it.", then the button "Choose the character's gameVariable.xml" with the chosen file's name and size, and where the file is. The file is read in the browser (0041, row 15) |
+| Connecting from here | under the file button, "Or pick a character by its name:" with Connect folder, Allow access or Try again, as in the key picker. None in a browser that cannot open folders. Connect folder explains first, in place of this dialog; after Cancel the dialog is back with the chosen file and its table still there ("One dialog at a time") |
+| On a phone | not reached: a phone has no Unlock, so the button never shows. The one-column dialog of mock 75 shows only when a wide window with the layout unlocked is made narrower than 768 px |
+| The table | "Keys of the quick slots on this layout": one row for each quick slot on the layout, with or without a skill, by its number: the slot's name, its skill's icon, its key now, an arrow, its key after. Two columns, one in a window as narrow as a phone. "No key" for none |
+| A slot | takes the key the character has on that quick slot. With none on the character it ends with no key, also when the layout had one |
+| A quick slot that is not on the layout | gets no key |
+| A key a quick slot cannot have | left out: the slot ends with no key. Such a key is one the picker cannot set ("Quick slot keys"): a key that is not on the drawn keyboard, or F4, Tab, Space or left Shift with ALT |
+| The same key on two quick slots of the character | the lower slot takes it, and the higher one ends with no key: two slots of a layout never have the same key. 8 and ALT + 8 are two keys |
+| Keys left out | a message under the table, "1 key is left out" or "2 keys are left out", with one line for each: "Q2: The key with code 192 cannot be the key of a quick slot here.", "Q2: ALT + Tab cannot be the key of a quick slot here.", "Q3: 1 is also the key of Q1 on this character. Q1 keeps it." |
+| Under the table | "Only the keys of this layout change. Your game files stay as they are." |
+| Import keybinds | replaces every key of the layout with those of the table, and closes the dialog. It changes the layout as any edit: Save changes saves it, and leaving asks first |
+| Nothing would change | "The layout already has these keys. There is nothing to import.", and Import keybinds is "not available" |
+| Until the keys are read | Import keybinds is "not available". While they are read: "Reading the keys of Sample Ninja A", or "Reading the file" |
+| The keys of a character cannot be read | "The keys of Sample Ninja A could not be read." with the reason: "The ShortcutKey block is of version 14. The app knows only version 15." (0041, row 17), "The file has no ShortcutKey block.", or "Its settings file is not in the game's folder any more." |
+| A picked file cannot be used | "This file cannot be used." with the same reasons, or "The file could not be read. Choose it again." |
+| The characters cannot be read | "Your characters could not be read." with "Check that the game's folder is still there, then open this window again."; with none in the folder, "The game's folder has no character." |
+| A layout with no quick slot | "This layout has no quick slot yet. Add one to the layout first: the import sets the keys of the quick slots that are on it." Import keybinds is "not available", whatever keys the record holds |
+| Nothing is written | the app only reads the game's files here. A game file changes only when a layout is applied ("Applying a layout") |
+
+Worked example. The layout has quick slots 1, 2, 3 and 7, with 7 on quick
+slot 7. The character has 1 on quick slot 1, the key with code 192 on 2, 1
+on 3, nothing on 7, and F5 on 8. After the import the layout's `keys` is
+`{"1": {"keyCode": 49}}`: quick slot 2 has a key no quick slot can have,
+3 has the key of 1, 7 has none on the character, and 8 is not on the layout.
+
+## Change combo and Change layout
+
+Mocks 9 and 17. Choose a combo and Choose a layout open the same dialogs.
+
+| Detail | Decided by |
+|---|---|
+| Change layout lists the layouts for the combo on the page, Change combo the combos for its layout: those assigned, or every one of the class and spec, ready-made and saved | mocks |
+| On the page of a ready-made item they can only be used: "Use this layout" and "Use this combo" change what that visit shows and save nothing. Unassign and Show on card need a saved item | owner, 2026-12-19 |
+| On the page of a saved item, using one that is not assigned also assigns it. There is no Assign button | owner, 2026-12-19 |
+| Use is kept in the address and Show on card in the saved link. They are separate: using an assigned layout does not change the card | plan of 2026-12-19 |
+| Unassign removes the link only. Both items stay ([decision 0009](decisions/0009-combos-and-layouts-many-to-many.md)) | owner |
+| What is shown with the page's item is in its address: `?layout=<layout id>` on a combo's page, `?combo=<combo id>` on a layout's. One that does not exist or is of another class is ignored | agent, 2026-12-19, from the build |
+| Choosing another combo on a combo's page opens that combo's page with the same layout; the same for a layout on a layout's page. So the title always names the page's item | agent, 2026-12-19, from the build |
+| What is assigned also needs the other side to be saved: on a saved combo's page with a ready-made layout, Change combo can only use | agent, 2026-12-19, from the build |
+| The dialog opens on the assigned ones, or on all when none is. Saved items come first, and their cards say "In your Library" | agent, 2026-12-19, from the build |
+| Unassigning the one on the page takes it off the page, which shows what it starts with | agent, 2026-12-19, from the build |
+| Unsaved changes to the layout: "Discard your changes?" comes before another layout is shown, a new one created or the one on the page unassigned. Another combo on a layout's own page keeps them | plan of 2026-12-19; agent, from the build |
+| New layout is assigned to the combo on the page. A saved combo's page stays and shows it, unlocked; from any other page the new layout's own page opens | agent, 2026-12-19, from the build |
+| Unlock on a ready-made combo's page that shows a saved layout opens the layout's own page, unlocked | agent, 2026-12-19, from the build |
+| On a phone the filters wrap as on Browse (mock 15); the cards are one column | agent, 2026-12-19, from the build |
+
+## The screenshot
+
+One choice for the whole app, kept in this browser. Mock 24.
+
+| Choice | Shows |
+|---|---|
+| Automatic, at the start | the best screenshot of the app for the user's screen, and the row says which: "The best fit for your screen. Now 3440 x 1440, 21:9."; with none in the app, the flat background |
+| Pick another resolution | one of the app's screenshots, chosen in a field "Resolution" under the rows, the biggest first; it is shown in its own resolution. With none chosen, "Use screenshot" says "No resolution chosen". "not available" while the app has none |
+| My own image | the user's file, in its own resolution |
+| Removed | the flat background |
+
+- The picture is centred on the screen centre and zooms and moves with the
+  icons: 1 px of it is 1 px of the layout at UI scale 1.00. Past its edge the
+  view is black.
+- Cards draw a smaller copy: half as wide, made when the image is chosen.
+- A file that is not a picture, or that the browser has no room for, changes
+  nothing, and the dialog says why. Choosing anything else removes the own
+  image from the browser.
+- Automatic, when no screenshot has the user's resolution (owner,
+  2026-12-19): the nearest shape first (16:9 or 21:9), then the smallest
+  that is at least as big as the screen, else the biggest. It is scaled to
+  the user's screen, which is `screen.width` and `screen.height` times
+  `devicePixelRatio`. Agent, 2026-12-22, from the build: a screen is the
+  shape its width / height is nearer to, so under 2.056 it is 16:9; and the
+  picture is scaled whole, by the smaller of screen width / picture width
+  and screen height / picture height, so a screen of another shape has
+  black bars (decision 0017, point 3).
+
+| Screen | Screenshot | Drawn as |
+|---|---|---|
+| 1920 x 1080 | 1920 x 1080 | 1920 x 1080 |
+| 1366 x 768 | 1600 x 900 | 1365 x 768 |
+| 3840 x 2160 | 2560 x 1440 | 3840 x 2160 |
+| 2560 x 1080 | 3440 x 1440 | 2560 x 1072 |
+| 1920 x 1200 (16:10) | 2560 x 1440 | 1920 x 1080 |
+
+- The screen is read when the app starts and when the choice changes. A
+  window moved to another screen keeps its picture until then.
 
 ## The game's folder, characters and backups
 
@@ -209,7 +630,7 @@ decisions [0032](decisions/0032-saved-items-in-the-browser-and-a-folder.md),
 | Connect folder first opens a dialog that explains it. Its Choose folder button opens the browser's folder window | Library, Characters, Backups |
 | A wrong folder opens a dialog that says which folder was chosen and why it is wrong, with a path to copy and Choose again | Connect folder |
 | When the folder and the browser differed, a message under the bar says how many items came from the folder, how many went to it and how many versions were replaced. It stays until closed, and opens Backups | Library |
-| Characters lists every character in the game's order, with its picture, name, class and whether it can be picked. A character is saved once it has both a name and a class, and each change after that as it is made; there is no Save button | Characters |
+| Characters lists every character in the game's order, with its picture. Each change is saved as it is made; there is no Save button. The rest is in "Characters" below | Characters |
 | A character gone from the game's files is listed last, with no picture, the number of its saved items and Remove. With the folder connected, only these have Remove | Characters |
 | With no folder, the characters already named are listed with no picture, each with Remove; with none, the dialog offers Connect folder | Characters |
 | Removing a character asks first, and names the items it is taken off | Characters |
@@ -229,14 +650,160 @@ Added while building it, 2026-12-19 (agent):
 | A folder that is no longer the game's, because it was moved or deleted, counts as not connected, so another can be chosen | Library |
 | Files in the folder that could not be used are counted in a message under the bar | Library |
 | After Choose folder from Characters or Backups, that dialog opens again | Connect folder |
-| A name is saved when the field is left, with Enter, and when the dialog is closed. A name with no class is not kept when the dialog is closed. An emptied name of a saved character comes back | Characters |
+| One dialog at a time (owner, 2026-12-22): no dialog ever shows on top of another. A dialog that offers Connect folder (Characters, Backups, the key picker, Import my keybinds) is replaced by the dialog that explains it; Cancel, and Choose folder once it worked, bring the first dialog back; Import my keybinds comes back with its chosen file and table. A wrong folder replaces it the same way. The same holds wherever a dialog opens another | every dialog |
+| A name is saved when the field is left, with Enter, and when the dialog is closed, with or without a class. A name can be emptied again | Characters |
 | While access is needed again or the last copy failed, Characters and Backups offer the bar's button in place of Connect folder | Characters, Backups |
 | An earlier version that can bring nothing back, such as the empty one of the first day, is not listed. One with only links says "only links" | Backups |
 | Combos, layouts and characters are counted as items; links between them are not | Library, Backups |
 | The question over the download tick box is "Keep what is replaced?" | Import, Restore |
 
+## Applying a layout
+
+From decisions [0002](decisions/0002-ui-layout-editing.md),
+[0005](decisions/0005-saved-ui-designs.md),
+[0012](decisions/0012-library-save-and-apply.md),
+[0014](decisions/0014-user-can-change-quickslot-keybinds.md),
+[0033](decisions/0033-game-folder-from-the-browser.md),
+[0034](decisions/0034-saved-once-for-several-characters.md) and
+[0041](decisions/0041-applying-a-layout-and-importing-keys.md), which the
+owner accepted on 2026-12-22. Mocks 69 to 72 draw it; the owner approved
+them the same day, 69 with changes to its texts, which this table has. What
+is written into which file, and the write itself, are in
+[applying-a-layout.md](applying-a-layout.md).
+
+| Detail | Rule |
+|---|---|
+| Where | the Library only: the button of a card. Not from Browse or the combo and layout page |
+| A layout with the same skill in two cooldown slots | its card says "Red Rain is in two cooldown slots." in weight 600, then "Open it to fix this, then you can apply it.", and its button is "not available" (mock 32; decision 0012, point 6). With several such skills: "Red Rain and Fox Claw are each in two or more cooldown slots." |
+| With the folder connected | the app writes the files |
+| In every other state of the folder, and on a phone | by hand: the same dialog, with file buttons in place of the folder |
+| Title and line | "Apply layout", then the layout's name; from a combo, `<layout>, from "<combo>"` |
+| Which game layout | "Which game layout should it overwrite?": General (in use), Preset 1, Preset 2, Preset 3, two a row. General at the start (decision 0005). Nothing is said about a preset not having been tried in the game (owner, 2026-12-22) |
+| Spacing | Rows and Columns steppers, 0% to 100% in steps of 5%. They start on what the layout view had last in this browser tab, else 0%. The places are written with that spacing |
+| Screen, with the folder | read from `GameOption.txt` when the dialog opens and shown as text: "3440 x 1440, interface scale 100%". While it is read: "Reading it from the game's folder", and Apply layout is "not available" |
+| Screen, by hand, or when the folder's file has no size | three fields: Width (px), Height (px), Interface scale (%). They start on the browser's own screen (`screen.width` and `height` times `devicePixelRatio`) and 100. Anything but whole numbers above 0 (the scale may have decimals) shows "Type whole numbers above 0." and the action is "not available" |
+| Another screen than 3440 x 1440 at 100% | nothing is said (owner, 2026-12-22) |
+| The two choices | toggles, both off at the start: "Overwrite the cooldown slots on my character", "Overwrite the quick slots and their keys" (owner, 2026-12-22: no "Also" in front) |
+| A skill of those slots has no number | that choice is "not available", with the reason under it: "The app does not know the game's number of Ghost Step." |
+| Character, with the folder | a field, shown only while a choice is on. It lists every character, in the groups of the key picker ("Quick slot keys"), whoever the item is for. None is chosen at the start, and the field says "Choose a character", unless exactly one character has, for sure, the class and the spec of the layout (owner, 2026-12-22: "Class and spec"): that one is chosen, also when the characters are read after the dialog opened. Apply layout is "not available" until one is chosen (owner, 2026-12-22). With no character at all, both choices are "not available": "The game's folder has no character yet." |
+| Character, by hand | the file the user picks is the character |
+| Account, with the folder | the character's account, when a character is chosen. Else the only account of the folder. With more than one account and no character, a field "Account" lists the account numbers, those of the item's own characters first, with "Choose an account" and nothing chosen at the start; Apply layout is "not available" until one is chosen. The app never guesses an account |
+| The folder could not be read when the dialog opened | "The game's folder could not be read." with "Close this and try again. If it keeps failing, connect the folder again." Apply layout is "not available" |
+| "Is the game closed?", with the folder | one tick box, "Black Desert is closed", not ticked at the start, with "The game must be closed. While it is open, the new layout does not show, and the game writes its own settings over this change when it closes." (owner, 2026-12-22). Apply layout is "not available" until it is ticked (decision 0033, point 4) |
+| Files, by hand | "Choose your gamevariable.xml", and while a choice is on, "Choose the character's gameVariable.xml". Each shows the chosen file's name and size, and where to find it. A file the app cannot write into, or one not named gamevariable.xml (in any case), shows "This file cannot be used." with the reason. "Prepare the files" is "not available" while a file is missing, refused or still being checked |
+| The summary | one quiet paragraph that says exactly what is written, such as: "This writes the places of the 31 slots the layout uses to Preset 1, and hides the other 9. On Sample Ninja A it puts a skill in 18 cooldown slots and 13 quick slots, and sets the key of 3 quick slots. It empties the other 2 cooldown slots, and deletes the notes it can find for them. Every other quick slot and key of the character stays as it is. A copy of each file is kept first, in bdo-combo-data\game-backups." The sentence "It empties" shows only with the cooldown slots on and fewer than 20 of them in the layout (owner, 2026-12-22: such slots are emptied). The last sentence about the character is, with only the cooldown slots on, "The quick slots and keys of the character stay as they are.", and with only the quick slots on, "Every other slot and key of the character stays as it is." A slot the layout does not use is hidden; its place is not written. With several accounts it says "to Preset 1 of account 1000001", or "of the account you choose" until one is chosen. A layout with no skill: "This hides all 40 slots in General: the layout has a skill in none of them." By hand it says "In the character's file" and ends "Nothing on your disk changes until you put the downloaded files in place." |
+| A picked file that can no longer be read, by hand | "The file could not be read." with "Choose it again." |
+| The buttons | Cancel, and "Apply layout" with the folder or "Prepare the files" by hand |
+| Applied | the dialog closes, and a message above the Library's cards says "Applied to Preset 1 of account 1000001, and to Sample Ninja A." then "Start the game to see it. The files as they were are in bdo-combo-data\game-backups\2026-12-22 21-14-05." The account's number is always in it. It stays until closed, or until Apply layout is pressed again |
+| The files already hold all of it | the same message, with "The game's files already hold this layout in General of account 1000001." and "Nothing was written." |
+| Not applied | the dialog stays, with a message under the summary, and the tick box is not ticked any more: each write is confirmed anew (decision 0033, point 4). What happened, in weight 600: "Nothing was written." with the reason of the check that refused; "The file changed since it was read." with "Nothing was written. Close the game and try again."; "The copy could not be made." with "Nothing was written. Try again."; "The character's file could not be written." with "It is as it was.", which file was written and the folder of the copies; "The account's file was written, but the app could not check it." with "It may not hold what was meant.", and which copy to put back where before the game is started |
+| The files are ready, by hand | "Prepare the files" downloads nothing. The dialog then shows "The changed files are ready. Nothing on your disk has changed yet." and the steps: close Black Desert; keep a copy of your own files; then one step for each file, with its own button, "Download the account's gamevariable.xml" and "Download the character's gameVariable.xml", each followed by where that file goes and by what to do when the browser gave the download another name, such as one with "(1)"; start the game (decision 0033, point 5). The files are told apart by their button and their folder, never by "(1)". No sentence says a download happened: the app cannot know. The one button at the bottom is "Close". No script is ever downloaded |
+
+## Characters
+
+Approved by the owner on 2026-12-20 with mocks 58 and 59. The rules are in
+[decision 0038](decisions/0038-class-and-spec-of-a-character.md); which
+class and spec count, in [saved-data.md](saved-data.md), "What the app
+finds".
+
+| Detail | Rule |
+|---|---|
+| A card | the face picture, "Name (optional)", then Class and Spec side by side; on a phone under the picture, one over the other. Two cards per row, one on a phone |
+| Class | every class of the game. It shows the class that counts; with two or more found and none chosen, "Kunoichi or Ninja" in quiet text; with none, "Choose a class" |
+| Spec | Succession and Awakening, or "Choose a spec" with none. Not available with the one spec of a class that has one ("Ascension"), and with "Choose a class first" while the character has no class |
+| Choosing a class | takes away the spec the user chose before |
+| What is saved | only what the user set. A class or spec the app found is shown and not saved |
+| The line under the fields | says where the values came from, in quiet text; in the text colour when the class is missing. The texts are in the table below. No line when the app found nothing and the user chose the class |
+| Count | "6 of 8 can be picked": the characters of the folder with one class, named or not |
+| Card's name for screen readers, and in Remove | the name; else the class and spec; else "Character 4" by its place, or "Number 1234567" when it is no longer in the game |
+| No folder | nothing is found: the cards show what the user set |
+| The Library's Character filter | the characters with a record, by name, else by class and spec |
+| Save, Edit, New layout | list the characters with one class, of the item's class, named or not, also one the user never changed |
+
+| Class | Spec | Line |
+|---|---|---|
+| found | found | Class and spec found from its skills. |
+| found | not found | Class found from its skills. They do not tell the spec. |
+| found | chosen, none found | Class found from its skills. You chose the spec. |
+| found | chosen, another found | You chose the spec. Its skills say Succession. |
+| found, with one spec | | Class found from its skills. Archer has one spec. |
+| chosen, another found | | You chose the class. Its skills say Ninja, Succession. |
+| chosen, two or more found | | You chose the class. Its skills fit Kunoichi and Ninja. |
+| two or more found | | Its skills fit Kunoichi and Ninja. Choose one, so it can be picked. |
+| none | | Choose a class, so it can be picked. |
+
+Agent, 2026-12-21, from the build: the lines with "You chose the class" and
+"Class found from its skills. You chose the spec.", which mock 58 does not
+draw; classes are named in the game's order, so "Kunoichi or Ninja"; a class
+or spec the user picks is saved also when it is the one found.
+
 ## Open questions
 
+- A ready-made combo opened in the builder and saved: are its layouts
+  assigned to the copy? For now no link is copied, because the steps may
+  differ; Save on the ready-made combo's own page copies them. The other
+  option: copy each link, without the steps that changed.
+- The combo builder says which combo it holds in a line under the title
+  ("Changing "Test combo"."). No mock draws a combo opened in the builder.
+  The other option: no line.
+- Turning Loop on or off counts as a change that is not saved, for a combo
+  opened from another. The other option: only the steps and their waits
+  count.
+- The line "2 skills have no timings. They add no time and no damage."
+  under the figures of a card (decision 0039, point 7) is not built. The
+  one card that can show figures of such a combo is a saved combo's card in
+  Change combo. A card has no place for a line under its figures, so it
+  needs a drawing first. The line is on the combo's page.
+- A saved combo of a class or spec that is not in the app's list of classes
+  (such as one from an imported file) opens in the combo builder, but the
+  builder does not keep it over a reload: it starts empty again. For now
+  left so; the saved combo itself is not changed.
+
+- Skills in a layout of a class with no research, from
+  [decision 0042](decisions/0042-skills-in-a-layout-of-any-class.md). The
+  owner accepted it on 2026-12-22 without speaking of these; each has the
+  default taken:
+  - Which skills the window lists. Default: one row for each skill, as the
+    combo builder (row 1). The other option: every rank of every skill.
+  - What the slot saves. Default: the skill number, as text (row 2). The
+    other option: the name.
+  - Step of a combo and slot of a layout. Default: a step lights the slot
+    that holds the same number (row 6). The other option matches by name, so
+    another rank lights it too.
+  - When the table is read. Default: only for the page of such an item, and
+    for the Library when a card names such a skill (row 8). The other
+    option reads it with every page.
+  - A class that later gets its `combos.json`: its saved layouts and combos
+    hold numbers, and the class then has codes. They must be converted, or
+    still open, before that research ships (owner, 2026-12-22;
+    [saved-data.md](saved-data.md), "Old formats"). Not built yet.
+  - No mock draws the window for such a class. Default: mocks 30 and 33,
+    with the number in place of the icon. The other option: a drawing first.
+
+- Import my keybinds, from
+  [decision 0041](decisions/0041-applying-a-layout-and-importing-keys.md).
+  The owner accepted it on 2026-12-22 without speaking of these; each has
+  the default taken:
+  - Which quick slots the import covers. Default: every quick slot on the
+    layout, with or without a skill (row 28). The other option: only those
+    with a skill.
+  - A key that is left out. Default: the slot ends with no key (row 29). The
+    other option keeps the key the layout had.
+  - The same key on two quick slots of the character. Default: the lower
+    slot takes it (row 30). The other option gives it to neither.
+  - The character chosen at the start. Default: the one the key picker
+    showed last, else the first of the list (row 31). The other option
+    chooses none.
+  - Connect folder is offered in the dialog when the folder is not connected
+    (row 32). The other option: only the file button.
+  - A character with a settings file under more than one server folder.
+    Default: the first one found is read, as the key picker does (row 33).
+    The other option refuses, as a write does.
+  - Which characters the import lists. Decision 0037, point 5, lets a
+    character with no name or no known class be picked in the key picker
+    only. Default: the import lists the same characters as the key picker
+    (row 34). The other option lists only characters with a name and a
+    class.
 - What happens to a character's items when its class is changed. For now they
   keep it, also when they are for another class.
 - How a user stops using the game's folder once it is connected. Not drawn.
@@ -244,11 +811,7 @@ Added while building it, 2026-12-19 (agent):
   `%USERPROFILE%\Documents\Black Desert` in mock 40. That the browser's
   folder window accepts it is `unverified`, and it is wrong when OneDrive has
   moved Documents.
-- Can the app write quickslot keys to the game? Not tried yet.
 - How sharing works while everything is local. The mocks show a disabled
   button.
-- Is the screenshot kept per layout or for the whole app?
-- What is picked when no screenshot has exactly the user's resolution.
-- Is a loop that breaks at its restart shown grey from the first skill?
 - Combos with the same figure, such as several with none: which comes
   first. For now they keep the order of the data file.

@@ -12,6 +12,7 @@
   --color-text: #eef3ef;
   --color-accent: #f2a93b;
   --color-faster: #7fe0ae;
+  --color-in-use: #f2554b;
   --color-black: #000000;
 
   // Text
@@ -56,13 +57,28 @@
   --width-dialog-small: 520px;
   --width-dialog-wide: 1160px;
   --width-slot-box: 264px;
+  --width-details: 400px;
   --width-card-min: 340px;
+  --width-character-card: 480px;
   --width-card-picture: 240px;
   --width-folder-button: 180px;
   --width-face: 112px;
   --height-face: 144px;
   --width-face-phone: 88px;
   --height-face-phone: 113px;
+  --width-face-list: 28px;
+  --height-face-list: 36px;
+
+  // Combo builder (mocks 5 and 60 to 68)
+  --width-move-button: 128px;
+  --width-remove-button: 200px;
+  --width-strip-step: 60px;
+  --width-drop-mark: 4px;
+  --width-pick-row: 270px;
+  --width-seconds-field: 60px;
+  --width-search-field: 420px;
+  --width-builder-lists: 560px;
+  --width-builder-side: 300px;
 
   // Layers: an open list sits over the cards
   --layer-list: 10;

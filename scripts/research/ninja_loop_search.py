@@ -64,7 +64,7 @@ SKILLS = [s for s in DMG if s != 'BH1']
 GEN = base.GEN
 full = base.full  # frames of a skill played in full (whole-skill time when measured)
 # a skill that needs a given skill just before it cannot start after a wait
-NEEDS_PRED = set(base.ENTRY) - {'FC'}
+NEEDS_PRED = {s for s in base.ENTRY if not base._S[s].get('after_wait')}
 need = {s: CD[s] * 60 / M for s in DMG}  # min best frames between uses
 K = lambda s: CDKEY.get(s, s)
 # share of time a skill can fill when used as often as its cooldown allows,

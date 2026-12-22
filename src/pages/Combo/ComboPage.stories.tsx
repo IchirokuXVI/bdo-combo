@@ -1,14 +1,69 @@
-import { expect, fireEvent, fn } from 'storybook/test'
+import { useState } from 'react'
+import { expect, fireEvent, fn, within } from 'storybook/test'
 import preview from '../../../.storybook/preview'
 import type { NotSavedReason } from '../../components/NotSavedMessage/NotSavedMessage.tsx'
+import { sampleScreenshot } from '../../components/Screenshot/sampleScreenshot.ts'
+import { ScreenshotContext } from '../../components/Screenshot/screenshotContext.ts'
+import type { ScreenshotRefusal } from '../../components/ScreenshotDialog/ScreenshotDialog.tsx'
 import { savedPageData } from '../../data/savedItems.ts'
-import { making, newLayout } from '../../data/savedRecords.ts'
+import { setSkill } from '../../data/layoutEditing.ts'
+import type { SlotKeys } from '../../data/quickSlotKeys.ts'
+import { LAYOUTS } from '../../data/researchData.ts'
+import {
+  changeSlots,
+  making,
+  newLayout,
+  saveBuilt,
+  saveLayout,
+  type Making,
+  type SavedRecord,
+} from '../../data/savedRecords.ts'
+import { changeItems } from '../../data/changeLists.ts'
+import { loadSkillTable, type SkillTable } from '../../data/skillVersions.ts'
 import { comboPageData, layoutPageData } from '../../data/comboPage.ts'
-import { ComboPage } from './ComboPage.tsx'
+import { sampleFace } from '../../components/CharacterCard/sampleFace.ts'
+import {
+  SAMPLE_NUMBER,
+  sampleCharacters,
+  sampleKeys,
+} from '../../components/KeyDialog/sampleCharacters.ts'
+import { ComboPage, type ComboPageProps } from './ComboPage.tsx'
+import type { PageKeyCharacters } from './ConnectedKeyDialog.tsx'
+import { useSavedPage } from './useSavedPage.ts'
 
 // The real combos and layouts (combos.json, layouts.json), worked out by the app.
 const combo = (id: string) => comboPageData('ninja-succession', id)!
 const c1 = combo('C1')
+
+// What Change combo and Change layout list, with nothing saved.
+const onPage = { combo: c1.combo!.id, layout: c1.layout!.id }
+const saves = () => fn((): NotSavedReason | undefined => undefined)
+
+const sampleSlotKeys: SlotKeys = {
+  1: { keyCode: 49 },
+  2: { keyCode: 50 },
+  3: { keyCode: 51 },
+  6: { keyCode: 112 },
+}
+
+// The game's folder as the key picker reads it. Made up: mock 57.
+const noFolder: PageKeyCharacters = {
+  folder: 'off',
+  onChooseFolder: fn(async () => ({ kind: 'cancelled' as const })),
+  onConnectAgain: fn(),
+  readCharacters: async () => sampleCharacters,
+  readKeys: async ({ number }) => {
+    if (number !== SAMPLE_NUMBER) throw new Error('Story data has the keys of one character')
+    return sampleKeys
+  },
+  // Story data: Sample Ninja A has 1 to 3 on Q1 to Q3 and F1 on Q6; no other quick slot has a key.
+  readSlotKeys: async () => ({ keys: sampleSlotKeys }),
+  readFileKeys: async () => ({ keys: sampleSlotKeys }),
+  readFace: sampleFace,
+  known: sampleCharacters,
+  chosen: '',
+  onChoose: fn(),
+}
 
 const meta = preview.meta({
   component: ComboPage,
@@ -21,6 +76,25 @@ const meta = preview.meta({
       characters: [],
       onSave: fn((): NotSavedReason | undefined => undefined),
     },
+    editing: {
+      kind: 'ready-made',
+      characters: [],
+      onSaveCopy: fn((): NotSavedReason | undefined => undefined),
+    },
+    builder: { unsaved: () => false, onOpen: fn() },
+    change: {
+      combo: { items: () => changeItems([], 'combo', onPage), onUse: saves() },
+      layout: { items: () => changeItems([], 'layout', onPage), onUse: saves() },
+      characters: [],
+      onNewLayout: saves(),
+    },
+    screenshot: {
+      current: 'automatic',
+      screenshots: [],
+      onUse: fn(async (): Promise<ScreenshotRefusal | undefined> => undefined),
+    },
+    keyboard: { choice: 'qwerty', onChange: fn() },
+    keyCharacters: noFolder,
     tab: 'combo',
     onTabChange: fn(),
   },
@@ -29,7 +103,7 @@ const meta = preview.meta({
 /** Mock 2, stopped: 104,670 %/s, 9.62 s, 1,006,928%, 21 skills; every slot in view. */
 export const C1ComboTab = meta.story({ name: 'C1, Combo tab' })
 
-/** Mock 3: C1 to C20 and Q1 to Q20, with no key column yet. */
+/** Mock 3: C1 to C20 and Q1 to Q20. A ready-made layout has no keys. */
 export const C1LayoutTab = meta.story({ name: 'C1, Layout tab', args: { tab: 'layout' } })
 
 /** Mock 2 at 2.40 s: Fox Claw lit, its row marked, the cooldowns of the skills before. */
@@ -44,13 +118,46 @@ export const B1NoLayoutNoTimes = meta.story({
   args: { ...combo('B1') },
 })
 
-/** A loop: damage and shares only, loops are not scored yet. */
+/** A community loop: its timings are off, so damage and shares only. */
 export const B3Loop = meta.story({ name: 'B3, loop', args: { ...combo('B3') } })
 
-/** Mock 36, locked: a layout with no combo has no Play. */
+/** Mock 36, locked: a layout with no combo has no Play, and nothing to open in the builder. */
 export const FreestyleLayout = meta.story({
   name: 'Freestyle layout, no combo',
   args: { ...layoutPageData('ninja-succession:freestyle')!, tab: 'combo' },
+  play: async ({ canvas }) => {
+    await expect(canvas.queryByRole('button', { name: 'Open in combo builder' })).toBeNull()
+  },
+})
+
+/** The builder holds nothing to lose: the combo opens there at once. */
+export const OpenInComboBuilder = meta.story({
+  name: 'Open in combo builder',
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Open in combo builder' }))
+    await expect(canvas.queryByRole('dialog')).toBeNull()
+    await expect(args.builder.onOpen).toHaveBeenCalledOnce()
+  },
+})
+
+/** The builder holds changes that are not saved: the page asks before it replaces them. */
+export const OpenInComboBuilderAsksFirst = meta.story({
+  name: 'Open in combo builder, asks first',
+  args: { builder: { unsaved: () => true, onOpen: fn() } },
+  play: async ({ args, canvas, userEvent }) => {
+    const open = canvas.getByRole('button', { name: 'Open in combo builder' })
+    await userEvent.click(open)
+    const title = 'Replace the combo you are building?'
+    await userEvent.click(
+      within(canvas.getByRole('dialog', { name: title })).getByRole('button', { name: 'Cancel' }),
+    )
+    await expect(args.builder.onOpen).not.toHaveBeenCalled()
+    await userEvent.click(open)
+    await userEvent.click(
+      within(canvas.getByRole('dialog', { name: title })).getByRole('button', { name: 'Replace' }),
+    )
+    await expect(args.builder.onOpen).toHaveBeenCalledOnce()
+  },
 })
 
 /** Mock 16: only the tabs. */
@@ -90,6 +197,41 @@ export const SavedEmptyLayout = meta.story({
     },
     tab: 'layout',
   },
+})
+
+/** A combo saved from the combo builder, as its page shows it: the user's own, so its timings are on. */
+function built(seq: string, loop = false): Partial<ComboPageProps> {
+  const record = saveBuilt(
+    { seq, loop, class: 'Ninja', spec: 'Succession' },
+    { name: 'Test combo', characters: [] },
+    { now: new Date('2026-12-22T10:00:00.000Z'), newId: () => 'test-combo' },
+  )
+  return {
+    ...savedPageData([record], record.id)!,
+    back: { href: '#/library', label: 'Back to Library' },
+    saving: {
+      task: { kind: 'edit', item: 'combo', name: 'Test combo', class: 'Ninja', characters: [] },
+      characters: [],
+      onSave: fn((): NotSavedReason | undefined => undefined),
+    },
+    editing: undefined,
+  }
+}
+
+/**
+ * A combo saved from the builder with two skills that have no timings: the
+ * figures are those of the others, and a line says how many are left out
+ * (decision 0039, point 7).
+ */
+export const SavedComboWithUntimedSkills = meta.story({
+  name: 'Saved combo, skills with no timings',
+  args: built('SS FB RR SF NS FC BH BM GC SS M AC'),
+})
+
+/** A loop saved from the builder is scored: one pass in its steady state, with its wait back to the start. */
+export const SavedLoop = meta.story({
+  name: 'Saved loop',
+  args: built('~M FB SS HA EM BS FC BM GC SF M ST CT DC MD SM FB RR M EM', true),
 })
 
 /** Moving the position to a step lights its slot and marks its row. */
@@ -139,5 +281,419 @@ export const FullScreenAndBack = meta.story({
     await userEvent.keyboard('{Escape}')
     await expect(canvas.queryByRole('dialog')).toBeNull()
     await expect(canvas.getByRole('button', { name: 'Full screen' })).toHaveFocus()
+  },
+})
+
+// A saved copy of C1's layout, played with C1, kept in the story.
+let ids = 0
+const make: Making = { now: new Date('2026-12-19T10:00:00.000Z'), newId: () => `id-${++ids}` }
+const shipped = LAYOUTS.layouts.find((one) => one.id === 'ninja-succession:c1')!
+const link = LAYOUTS.links.find((one) => one.layout === shipped.id)!
+const copy = saveLayout([], shipped, { name: 'My map', characters: [] }, make, link)
+
+function SavedLayout(
+  props: ComboPageProps & {
+    records: readonly SavedRecord[]
+    full?: boolean
+    /** The table of every skill, for a layout of a class with no research. */
+    table?: SkillTable
+  },
+) {
+  const { records: start, full, table, ...rest } = props
+  const [records, setRecords] = useState(start)
+  const { id } = start[0]
+  const page = useSavedPage(
+    records,
+    id,
+    (layoutId, slots) => {
+      if (full) return 'full'
+      const written = new Map(
+        changeSlots(records, layoutId, slots, make.now).map((record) => [record.id, record]),
+      )
+      setRecords(records.map((record) => written.get(record.id) ?? record))
+      return undefined
+    },
+    undefined,
+    table,
+  )!
+  const { name } = page.item.data
+  return (
+    <ComboPage
+      {...rest}
+      {...page.data}
+      back={{ href: '#/library', label: 'Back to Library' }}
+      saving={{
+        task: { kind: 'edit', item: 'layout', name, class: page.data.class, characters: [] },
+        characters: [],
+        onSave: fn((): NotSavedReason | undefined => undefined),
+      }}
+      editing={{ kind: 'own', ...page.slots!, startUnlocked: true }}
+    />
+  )
+}
+
+const onLayoutTab = { tab: 'layout' } as const
+
+/** Mocks 19 and 37: a saved layout, unlocked. */
+export const Unlocked = meta.story({
+  args: onLayoutTab,
+  render: (args) => <SavedLayout {...args} records={copy} />,
+})
+
+// Story data: Red Rain in C1 too.
+const twice = [
+  ...changeSlots(copy, copy[0].id, setSkill(shipped, 'C1', 'RR'), make.now),
+  ...copy.slice(1),
+]
+
+/** Mock 31: Red Rain is in two cooldown slots. */
+export const DuplicateSkill = meta.story({
+  name: 'The same skill twice',
+  args: onLayoutTab,
+  render: (args) => <SavedLayout {...args} records={twice} />,
+})
+
+// A layout of Kunoichi, Awakening, a class the app has no research for: its
+// slots hold skill numbers of skill-classes.json. 2124 is Sah Spree of Sonan
+// IV, 3121 Absolute: Black Moonlight (research-data-files.md), 2128 Halo.
+const kunoichi = newLayout(
+  { name: 'Kunoichi map', class: 'Kunoichi', spec: 'Awakening', characters: [] },
+  make,
+)
+const numbered = (second: string) =>
+  changeSlots(
+    [kunoichi],
+    kunoichi.id,
+    {
+      cd: [
+        { slot: 0, skill: '2124', dx: -150, dy: -25 },
+        { slot: 1, skill: second, dx: -75, dy: -25 },
+      ],
+      qs: [{ slot: 1, skill: '2128', dx: 25, dy: -25 }],
+    },
+    make.now,
+  )
+const withTable = [async () => ({ table: await loadSkillTable() })]
+
+/**
+ * A layout of a class with no research: each slot shows its skill's number
+ * where an icon would be, and its name everywhere a name is shown. No input
+ * and no cooldown in the list.
+ */
+export const NoResearchLayout = meta.story({
+  name: 'Layout of a class with no research',
+  args: onLayoutTab,
+  loaders: withTable,
+  render: (args, { loaded }) => (
+    <SavedLayout {...args} records={numbered('3121')} table={loaded.table} />
+  ),
+})
+
+/** The same skill number in two cooldown slots: the message names the skill. */
+export const NoResearchDuplicate = meta.story({
+  name: 'Class with no research, the same skill twice',
+  args: onLayoutTab,
+  loaders: withTable,
+  render: (args, { loaded }) => (
+    <SavedLayout {...args} records={numbered('2124')} table={loaded.table} />
+  ),
+})
+
+const pointer = (x: number, y: number) => ({ pointerId: 1, button: 0, clientX: x, clientY: y })
+
+/** Adds a quickslot, gives it a skill and saves: the page stays unlocked. */
+export const AddASlotAndSave = meta.story({
+  name: 'Add a slot and save',
+  args: onLayoutTab,
+  render: (args) => <SavedLayout {...args} records={copy} />,
+  play: async ({ canvas, userEvent }) => {
+    const view = canvas.getByRole('group', { name: 'My map' }).getBoundingClientRect()
+    const to = pointer(view.x + view.width / 2, view.y + view.height / 2)
+    const add = canvas.getByRole('button', { name: 'Add a quick slot, 13 of 20 used' })
+
+    // Dropped outside the picture, it is not added.
+    await fireEvent.pointerDown(add, pointer(0, 0))
+    await fireEvent.pointerMove(window, to)
+    await fireEvent.pointerUp(window, pointer(view.x - 5, view.y))
+    await expect(add).toHaveAccessibleName('Add a quick slot, 13 of 20 used')
+
+    await fireEvent.pointerDown(add, pointer(0, 0))
+    await fireEvent.pointerMove(window, to)
+    await fireEvent.pointerUp(window, to)
+    await expect(add).toHaveAccessibleName('Add a quick slot, 14 of 20 used')
+
+    await userEvent.click(canvas.getByRole('button', { name: 'Choose skill' }))
+    await userEvent.click(canvas.getByRole('button', { name: /^Red Rain/ }))
+    await expect(canvas.getByRole('group', { name: /^Slot Q/ })).toHaveTextContent('Red Rain')
+    await userEvent.click(canvas.getByRole('button', { name: 'Save changes' }))
+    await expect(canvas.getByRole('button', { name: 'Saved' })).toBeVisible()
+    await userEvent.click(canvas.getByRole('button', { name: 'Lock' }))
+    await expect(canvas.getByRole('img', { name: /^Q\d+, Red Rain$/ })).toBeVisible()
+    await expect(canvas.getByRole('button', { name: 'Edit' })).toBeVisible()
+  },
+})
+
+/** The browser refused: the changes stay, also after Lock, and the page says why. */
+export const ChangesNotSaved = meta.story({
+  name: 'Changes not saved',
+  args: onLayoutTab,
+  render: (args) => <SavedLayout {...args} records={copy} full />,
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: /^C16 Beheading the Dead/ }))
+    await userEvent.click(canvas.getByRole('button', { name: 'Remove slot' }))
+    await userEvent.click(canvas.getByRole('button', { name: 'Save changes' }))
+    await expect(canvas.getByRole('alert')).toHaveTextContent('Not saved')
+    await userEvent.click(canvas.getByRole('button', { name: 'Lock' }))
+    await expect(canvas.queryByRole('img', { name: /^C16/ })).toBeNull()
+    await expect(canvas.getByRole('button', { name: 'Save changes' })).toBeVisible()
+  },
+})
+
+/** Mock 53: the inputs over the icons; C1's link gives Black Moonlight another one. */
+export const ShowSkillInputs = meta.story({
+  name: 'Show the skill inputs',
+  play: async ({ canvas, userEvent }) => {
+    const options = canvas.getByRole('button', { name: 'Layout options' })
+    await userEvent.click(options)
+    await userEvent.click(canvas.getByRole('switch', { name: 'Show skill inputs' }))
+    await userEvent.click(options)
+    await expect(canvas.getByRole('img', { name: 'C10, Black Moonlight, LMB' })).toBeVisible()
+  },
+})
+
+/** A known input, then a note, then back to the default. */
+export const ChangeASkillsText = meta.story({
+  name: "Change a skill's text",
+  args: onLayoutTab,
+  render: (args) => <SavedLayout {...args} records={copy} />,
+  play: async ({ canvas, userEvent }) => {
+    const confirm = () => userEvent.click(canvas.getByRole('button', { name: 'Use text' }))
+    await userEvent.click(canvas.getByRole('button', { name: /^C10, Black Moonlight/ }))
+    await userEvent.click(canvas.getByRole('button', { name: 'LMB, change the text' }))
+    await userEvent.click(canvas.getByRole('radio', { name: /^Shift \+ C/ }))
+    await confirm()
+    await expect(
+      canvas.getByRole('button', { name: 'C10, Black Moonlight, Shift + C' }),
+    ).toBeVisible()
+
+    await userEvent.click(canvas.getByRole('button', { name: 'Shift + C, change the text' }))
+    await userEvent.type(canvas.getByRole('textbox', { name: 'Note' }), 'After Fox Claw')
+    await confirm()
+    await expect(
+      canvas.getByRole('button', { name: 'C10, Black Moonlight, After Fox Claw' }),
+    ).toBeVisible()
+    await userEvent.click(canvas.getByRole('button', { name: 'Save changes' }))
+
+    await userEvent.click(canvas.getByRole('button', { name: 'After Fox Claw, change the text' }))
+    await userEvent.clear(canvas.getByRole('textbox', { name: 'Note' }))
+    await confirm()
+    await expect(canvas.getByRole('button', { name: 'C10, Black Moonlight, LMB' })).toBeVisible()
+    await userEvent.click(canvas.getByRole('button', { name: 'Save changes' }))
+    await expect(canvas.getByRole('button', { name: 'Saved' })).toBeVisible()
+  },
+})
+
+/**
+ * Q7 gets 8 from the list and Q8 gets ALT + 8 from its box: two keys. Then 8
+ * goes to Q8, and Q7 is left with none. Show skill inputs adds no text to them.
+ */
+export const SetTheKeys = meta.story({
+  name: 'Set the keys of quick slots',
+  args: onLayoutTab,
+  render: (args) => <SavedLayout {...args} records={copy} />,
+  play: async ({ canvas, userEvent }) => {
+    const press = (name: string | RegExp) =>
+      userEvent.click(canvas.getByRole('button', { name }))
+    const pressSwitch = (name: string) => userEvent.click(canvas.getByRole('switch', { name }))
+    await press('Set key of Q7')
+    await press('8')
+    await press('Use key')
+    await expect(canvas.getByRole('button', { name: 'Q7, Target Chase, 8' })).toBeVisible()
+
+    await press('Q8, Ninja Step')
+    await press('Set key')
+    await pressSwitch('Use ALT combination')
+    await press('ALT + 8')
+    await press('Use key')
+    await press('Save changes')
+    await press('Layout options')
+    await pressSwitch('Show skill inputs')
+    await expect(canvas.getByRole('button', { name: 'Q7, Target Chase, 8' })).toBeVisible()
+    await expect(canvas.getByRole('button', { name: 'Q8, Ninja Step, ALT + 8' })).toBeVisible()
+
+    await press('ALT + 8, change the key of Q8')
+    await pressSwitch('Use ALT combination')
+    await press('Use key')
+    await expect(canvas.getByRole('button', { name: 'Q8, Ninja Step, 8' })).toBeVisible()
+    await expect(canvas.getByRole('button', { name: 'Q7, Target Chase' })).toBeVisible()
+  },
+})
+
+/** Mock 18: Unlock on a ready-made layout asks to save a copy first. */
+export const UnlockReadyMade = meta.story({
+  name: 'Unlock a ready-made layout',
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Unlock' }))
+    const dialog = canvas.getByRole('dialog', { name: 'Save this layout to edit it' })
+    await userEvent.type(canvas.getByRole('textbox', { name: 'Name (optional)' }), 'My map')
+    await userEvent.click(canvas.getByRole('button', { name: 'Save and unlock' }))
+    await expect(args.editing).toMatchObject({ kind: 'ready-made' })
+    if (args.editing?.kind === 'ready-made') {
+      await expect(args.editing.onSaveCopy).toHaveBeenCalledWith({
+        name: 'My map',
+        characters: [],
+        of: undefined,
+      })
+    }
+    await expect(dialog).not.toBeInTheDocument()
+  },
+})
+
+/** Using another layout closes the list; New layout from it goes back to it on Cancel. */
+export const ChangeTheLayout = meta.story({
+  name: 'Change the layout',
+  args: onLayoutTab,
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Change layout' }))
+    await userEvent.click(canvas.getByRole('button', { name: 'New layout' }))
+    await userEvent.click(canvas.getByRole('button', { name: 'Cancel' }))
+    await expect(canvas.getByRole('dialog', { name: 'Change layout' })).toBeVisible()
+    await userEvent.click(canvas.getByRole('button', { name: 'All Ninja layouts' }))
+    await userEvent.click(canvas.getByRole('button', { name: /^Use this layout: Freestyle/ }))
+    await expect(args.change.layout.onUse).toHaveBeenCalledWith(
+      expect.objectContaining({ id: 'ninja-succession:freestyle' }),
+    )
+    await expect(canvas.queryByRole('dialog')).toBeNull()
+  },
+})
+
+/** An own image behind the layout. Story data: a drawn picture, the cross at its centre. */
+export const OwnScreenshot = meta.story({
+  name: 'Own screenshot',
+  args: { screenshot: { current: 'own', screenshots: [], onUse: fn(), onRemove: fn() } },
+  decorators: [
+    (Story) => (
+      <ScreenshotContext value={sampleScreenshot(2560, 1440)}>
+        <Story />
+      </ScreenshotContext>
+    ),
+  ],
+  play: async ({ args, canvas, userEvent }) => {
+    const options = canvas.getByRole('button', { name: 'Layout options' })
+    await userEvent.click(options)
+    await userEvent.click(canvas.getByRole('button', { name: 'Change the screenshot' }))
+    await userEvent.click(canvas.getByRole('button', { name: 'Cancel' }))
+    await userEvent.click(options)
+    await userEvent.click(canvas.getByRole('button', { name: 'Remove the screenshot' }))
+    await expect(args.screenshot.onRemove).toHaveBeenCalledOnce()
+  },
+})
+
+/** Leaving the page with changes that are not saved. */
+export const Leaving = meta.story({
+  name: 'Discard your changes',
+  args: { leaving: { onStay: fn(), onDiscard: fn() } },
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Discard' }))
+    await expect(args.leaving!.onDiscard).toHaveBeenCalledOnce()
+    await expect(args.leaving!.onStay).not.toHaveBeenCalled()
+  },
+})
+
+// Keeps the selected character, as the route does in the browser.
+function WithKeyCharacter(props: ComboPageProps & { records: readonly SavedRecord[] }) {
+  const [chosen, setChosen] = useState(props.keyCharacters.chosen)
+  return (
+    <SavedLayout {...props} keyCharacters={{ ...props.keyCharacters, chosen, onChoose: setChosen }} />
+  )
+}
+
+/**
+ * The folder is connected: the key picker lists its characters, the Ninjas
+ * first, and marks the keys the selected one uses once they are read.
+ */
+export const KeysOfACharacter = meta.story({
+  name: 'Keys of a character',
+  args: { ...onLayoutTab, keyCharacters: { ...noFolder, folder: 'connected' } },
+  render: (args) => <WithKeyCharacter {...args} records={copy} />,
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Set key of Q7' }))
+    await expect(canvas.getByRole('button', { name: 'W' })).toBeVisible()
+    await userEvent.click(canvas.getByRole('combobox', { name: 'Select character' }))
+    await userEvent.click(await canvas.findByRole('option', { name: 'Sample Ninja A, Ninja, Succession' }))
+    await expect(
+      await canvas.findByRole('button', { name: 'W, Sample Ninja A: moves forward, in use' }),
+    ).toBeVisible()
+    await userEvent.click(canvas.getByRole('combobox', { name: 'Select character' }))
+    await userEvent.click(canvas.getByRole('option', { name: 'No character' }))
+    await expect(canvas.getByRole('button', { name: 'W' })).toBeVisible()
+  },
+})
+
+/** Not connected: Connect folder explains first, and Cancel comes back to the key. */
+export const ConnectFromTheKeyPicker = meta.story({
+  name: 'Connect the folder from the key picker',
+  args: onLayoutTab,
+  render: (args) => <SavedLayout {...args} records={copy} />,
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Set key of Q7' }))
+    await userEvent.click(canvas.getByRole('button', { name: 'Connect folder' }))
+    await expect(
+      canvas.getByRole('dialog', { name: "Keep a copy in the game's folder" }),
+    ).toBeVisible()
+    await userEvent.click(canvas.getByRole('button', { name: 'Cancel' }))
+    await expect(canvas.getByRole('dialog', { name: 'Key for Q7' })).toBeVisible()
+  },
+})
+
+/**
+ * Import my keybinds (mock 28): Q7 has a key set by hand, and the character
+ * has none there. After the import the list shows the keys of the character,
+ * Q7 has none, and the change can be saved as any other.
+ */
+export const ImportKeybinds = meta.story({
+  name: 'Import my keybinds',
+  args: { ...onLayoutTab, keyCharacters: { ...noFolder, folder: 'connected', chosen: SAMPLE_NUMBER } },
+  render: (args) => <SavedLayout {...args} records={copy} />,
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Set key of Q7' }))
+    await userEvent.click(canvas.getByRole('button', { name: '8' }))
+    await userEvent.click(canvas.getByRole('button', { name: 'Use key' }))
+    await expect(canvas.getByRole('button', { name: '8, change the key of Q7' })).toBeVisible()
+
+    await userEvent.click(canvas.getByRole('button', { name: 'Import my keybinds' }))
+    await userEvent.click(await canvas.findByRole('button', { name: 'Import keybinds' }))
+    await expect(canvas.queryByRole('dialog')).toBeNull()
+    await expect(canvas.getByRole('button', { name: 'F1, change the key of Q6' })).toBeVisible()
+    await expect(canvas.getByRole('button', { name: '1, change the key of Q1' })).toBeVisible()
+    await expect(canvas.getByRole('button', { name: 'Set key of Q7' })).toBeVisible()
+    await expect(canvas.getByRole('button', { name: 'Save changes' })).toBeEnabled()
+  },
+})
+
+/**
+ * Not connected: the user chose a file, then looked at Connect folder and
+ * cancelled. The file and its keys are still there.
+ */
+export const ImportKeepsTheFile = meta.story({
+  name: 'Import my keybinds keeps the file when Connect folder is cancelled',
+  args: onLayoutTab,
+  render: (args) => <SavedLayout {...args} records={copy} />,
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Import my keybinds' }))
+    await userEvent.upload(
+      canvas.getByLabelText("Choose the character's gameVariable.xml", { selector: 'input' }),
+      new File(['<ShortcutKey Version="15"/>'], 'gameVariable.xml'),
+    )
+    await canvas.findByText('gameVariable.xml, 1 KB')
+    await userEvent.click(canvas.getByRole('button', { name: 'Connect folder' }))
+    await userEvent.click(
+      within(canvas.getByRole('dialog', { name: "Keep a copy in the game's folder" })).getByRole(
+        'button',
+        { name: 'Cancel' },
+      ),
+    )
+    await expect(canvas.getByText('gameVariable.xml, 1 KB')).toBeVisible()
+    await expect(canvas.getByRole('button', { name: 'Import keybinds' })).toBeEnabled()
   },
 })

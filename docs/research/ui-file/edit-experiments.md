@@ -103,6 +103,23 @@ Follow-up, same day:
 | 2026-12-18 03:02:58 | Restore, game closed: the whole account file copied back from the 02:47:17 backup, SHA-256 equal. The file as the game left it kept in `screenshot-layout-pre-restore-20261218-030258`. This also undid what else the game had saved in that session (`OtherPlayerNameTagVisible`, five `PetInfo` lines, one `Time` line) | Not yet confirmed in game |
 | 16:16:09 | Restore, game closed: the 25 live `UIData` entries moved back by 250 px. Pre-write copy in `Documents\bdo-ui-backup\restore-pre-161609\` | All 25 lines byte-identical to the pre-edit original. Not yet confirmed in game |
 
+## Quickslot keys
+
+Tested 2026-12-20, EU, on the owner's Ninja, game closed for each write, by
+one-off scripts (not kept). The original keys were put back. Written to
+`ShortcutKey_Action_Key` in the character file ([`format.md`](format.md)).
+
+| Written | In game | After a normal exit |
+|---|---|---|
+| `QuickSlot8`, `Alt="true"`, `keyCode="56"` (8) | ALT + 8 fires it, 8 alone does not. Label: "8" | kept |
+| `QuickSlot7`, an added `Shift="true"`, `keyCode="55"` (7) | fires with 7, with or without Shift. Label: "7" | `Shift` removed, key kept |
+| `QuickSlot7` on 8 and `QuickSlot8` on ALT + 8 | each fires its own skill | both kept |
+
+Reported by the owner, 2026-12-20: with a quickslot on ALT + 8, setting 8 for
+another quickslot in the game's own window removes the ALT + 8, as if 8 were
+already assigned. That fits the window showing 8 in red then
+([`format.md`](format.md)).
+
 ## Summary
 
 | Route | Works? |
@@ -114,6 +131,8 @@ Follow-up, same day:
 | Edit, then Setting Archive Upload and Download | No; the game overwrites every settings file |
 | Edit with the game closed, then start it | **Yes** |
 | Hide an element with the game closed (`IsShow="false"`), including one the Edit UI cannot hide | **Yes** |
+| Set a quickslot's key with the game closed, with or without ALT | **Yes** |
+| Set a quickslot's key with Shift | No; the game removes it and the key works alone |
 
 The game reads the layout from the XML only at start, keeps it in memory,
 and writes memory back over the file on leaving a character, on Setting

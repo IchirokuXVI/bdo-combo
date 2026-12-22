@@ -51,8 +51,13 @@ const meta = preview.meta({
           onSpacingChange: fn(),
           grid: false,
           onGridChange: fn(),
+          texts: false,
+          onTextsChange: fn(),
+          snap: true,
+          onSnapChange: fn(),
           onResetView: fn(),
           onFullScreen: fn(),
+          onChangeScreenshot: fn(),
         }}
         onClose={onClose}
       />

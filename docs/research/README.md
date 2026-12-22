@@ -12,12 +12,16 @@ Every file states the date, region and patch it was checked against.
 | [ui-layout/ninja-freestyle.md](ui-layout/ninja-freestyle.md) | UI layout for Succession Ninja freestyle, with no combo: one row per string, grouped by role (buffs and debuffs, main damage, fillers and reposition), with the evidence for each string and the slot numbers | 2026-12-18 |
 | [ui-layout/reference-layouts.md](ui-layout/reference-layouts.md) | The user's own Drakania and Ranger UIs as examples: groups, loop order, shared keys, input memos, spacing | 2026-12-15 |
 | [classes.md](classes.md) | Every class of the game, from the official site, for the app's Class field | 2026-12-18 |
+| [skill-classes.md](skill-classes.md) | Which classes each skill number belongs to and whether it is Succession or Awakening, from the BDO Codex class lists: how it was read, counts, gaps | 2026-12-20 |
+| [skill-classes.json](skill-classes.json) | Data: every skill number that is not of every class, with its classes and spec. Shape: `specs/research-data-files.md` | 2026-12-20 |
+| [class-data-review.md](class-data-review.md) | What the app lacks for each class and spec next to Succession Ninja, what BDO Codex gives for it, and the order the classes are built in | 2026-12-22 |
+| `<class-spec>/skill-tooltips.json` | Data: what the tooltip of each skill of one class and spec says (name, icon, cooldown, input, damage lines, effects, protections), from the BDO Codex skill pages. One file for each class and spec read so far; the list is in class-data-review.md. Shape: `specs/research-data-files.md` | 2026-12-21 |
 | [screen-resolutions.md](screen-resolutions.md) | Share of Steam PCs per screen resolution, to choose which game screenshots to take | 2026-12-16 |
 | [storybook/agent-workflow.md](storybook/agent-workflow.md) | How agents are told to work with Storybook: steps, rules, order for building a page | 2026-12-17 |
 | [testing/agent-written-tests.md](testing/agent-written-tests.md) | Which tests are worth having when agents write them: studies and established guidance. Not game data | 2026-12-17 |
-| [sources.md](sources.md) | Source list with reliability tier and date checked | 2026-12-18 |
+| [sources.md](sources.md) | Source list with reliability tier and date checked | 2026-12-20 |
 | [ninja-succession/skills.md](ninja-succession/skills.md) | Skill data: inputs, damage, cooldown, animation time; second sheet compared | 2026-12-18 |
-| [ninja-succession/quickslot-skills.md](ninja-succession/quickslot-skills.md) | Which Succession skills can go in a quickslot, from the BDO Codex tooltips | 2026-12-15 |
+| [ninja-succession/quickslot-skills.md](ninja-succession/quickslot-skills.md) | Which Succession skills can go in a quickslot, from the BDO Codex tooltips; the number the game's files know each skill by, and where the sources disagree | 2026-12-15 |
 | [ninja-succession/combos.json](ninja-succession/combos.json) | Data: Succession Ninja skill codes, strings, openers, combos, loops and community combos (orders only, no results). Shape: `specs/research-data-files.md` | 2026-12-18 |
 | [ninja-succession/skills.json](ninja-succession/skills.json) | Data: Succession Ninja skill data (hits, crit bonus, cooldowns, inputs, frames, link pairs, effects and their bonus), read by the scripts and the app. Shape: `specs/research-data-files.md` | 2026-12-18 |
 | [ninja-succession/combos.md](ninja-succession/combos.md) | Combos with total DPS and per-skill breakdown | 2026-12-14 |

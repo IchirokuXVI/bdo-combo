@@ -14,10 +14,16 @@ type Item = { item: 'combo' | 'layout'; name: string; class: string }
 export type SaveTask =
   /** A ready-made combo or layout goes to the Library. */
   | (Item & { kind: 'save' })
+  /** A ready-made layout goes to the Library, to be unlocked there (decision 0015). */
+  | (Item & { kind: 'unlock'; item: 'layout' })
   /** A saved one gets another name or other characters; `characters` are the ids of its own now. */
   | (Item & { kind: 'edit'; characters: readonly string[] })
+  /** A combo built in the combo builder, saved for the first time: it has no name yet. */
+  | { kind: 'new combo'; class: string }
   /** An empty layout of a class the user picks. */
   | { kind: 'new layout'; classes: readonly SaveClass[]; start: SaveClass }
+  /** An empty layout on the page of a combo, which says the class; no `combo` when the page has none. */
+  | { kind: 'new layout here'; combo?: string; class: string }
 
 export type SaveValues = {
   /** Never empty: the name it had when the user leaves the field empty. */
@@ -53,21 +59,47 @@ function textsOf(task: SaveTask) {
       action: 'Create layout',
     }
   }
+  if (task.kind === 'new combo') {
+    return {
+      title: 'Save combo',
+      details: 'It goes to your Library. You can change it again later.',
+      oldName: 'New combo',
+      help: 'Leave it empty to call it "New combo".',
+      listed: `Only ${task.class} characters are listed, because this combo is for ${task.class}.`,
+      action: 'Save to Library',
+    }
+  }
+  if (task.kind === 'new layout here') {
+    return {
+      title: 'New layout',
+      details: task.combo
+        ? `Starts empty, assigned to the combo "${task.combo}".`
+        : 'Starts empty, with no combo assigned.',
+      oldName: 'New layout',
+      help: 'Leave it empty to call it "New layout".',
+      listed: `Only ${task.class} characters are listed, because this layout is for ${task.class}.`,
+      action: 'Create layout',
+    }
+  }
   const edit = task.kind === 'edit'
+  const unlock = task.kind === 'unlock'
   return {
-    title: `${edit ? 'Edit' : 'Save'} ${task.item}`,
-    details: task.name,
+    title: unlock ? 'Save this layout to edit it' : `${edit ? 'Edit' : 'Save'} ${task.item}`,
+    details: unlock
+      ? 'Ready-made layouts stay as they are. You edit your own copy.'
+      : task.name,
     oldName: task.name,
     help: `Leave it empty to keep the name "${task.name}".`,
     listed: `Only ${task.class} characters are listed, because this ${task.item} is for ${task.class}.`,
-    action: edit ? 'Save changes' : 'Save to Library',
+    action: unlock ? 'Save and unlock' : edit ? 'Save changes' : 'Save to Library',
   }
 }
 
 /**
  * Asks for the name and the characters of a combo or layout: when it is saved
- * from Browse (mock 6), when a saved one is edited, and for a new layout,
- * which also asks for the class (mock 35). With no character of the class the
+ * from Browse (mock 6), when a ready-made layout is unlocked (mock 18), when
+ * a saved one is edited, when the combo builder saves a new combo, and for a new layout,
+ * which also asks for the class (mock 35) unless a combo says it. With no character of the class the
  * question about characters is left out.
  */
 export function SaveDialog({ task, characters, onSave, onClose }: SaveDialogProps) {

@@ -48,9 +48,33 @@ export const LayoutNoCharacter = meta.story({
   },
 })
 
+/** Mock 18. */
+export const UnlockReadyMadeLayout = meta.story({
+  name: 'Unlock a ready-made layout',
+  args: {
+    task: { kind: 'unlock', item: 'layout', name: 'C1: community combo', class: 'Ninja' },
+    characters: [ninja('A'), witch],
+  },
+})
+
+/** New layout on the page of a combo, which says the class. */
+export const NewLayoutForACombo = meta.story({
+  name: 'New layout for a combo',
+  args: {
+    task: { kind: 'new layout here', combo: 'Community combo', class: 'Ninja' },
+    characters: [ninja('A'), witch],
+  },
+})
+
 export const EditTwoOfThreeCharacters = meta.story({
   name: 'Edit, two of three characters',
   args: { task: { kind: 'edit', ...community, characters: ['A', 'B'] }, characters: four },
+})
+
+/** A combo built in the combo builder has no name yet. */
+export const NewCombo = meta.story({
+  name: 'New combo',
+  args: { task: { kind: 'new combo', class: 'Ninja' }, characters: [ninja('A'), witch] },
 })
 
 /** Mock 35. */

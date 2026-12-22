@@ -27,9 +27,22 @@ function run<T>(
   })
 }
 
+/** Throws when the browser does not keep it, such as `QuotaExceededError`. */
+export async function rememberOrFail(name: string, value: unknown): Promise<void> {
+  await run('readwrite', (store) => store.put(value, name))
+}
+
+export async function forget(name: string): Promise<void> {
+  try {
+    await run('readwrite', (store) => store.delete(name))
+  } catch {
+    // It only takes up room.
+  }
+}
+
 export async function remember(name: string, value: unknown): Promise<void> {
   try {
-    await run('readwrite', (store) => store.put(value, name))
+    await rememberOrFail(name, value)
   } catch {
     // Storage turned off: the folder works until the page is closed.
   }

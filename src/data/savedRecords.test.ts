@@ -1,17 +1,24 @@
 // The rules of specs/saved-data.md. Expected results are read from its
 // tables, never from the code's output.
 import { describe, expect, test } from 'vitest'
+import type { SlotKeys } from './quickSlotKeys.ts'
 import { COMBO_SOURCES, LAYOUTS } from './researchData.ts'
 import {
+  assign,
   changeItem,
+  changeSlots,
   compareRecords,
   newLayout,
   readRecord,
   removeCharacter,
   removeItem,
+  saveBuilt,
   saveCharacter,
   saveCombo,
+  savedCopy,
   saveLayout,
+  showOnCard,
+  unassign,
   type LiveRecord,
   type Making,
   type SavedRecord,
@@ -115,7 +122,97 @@ describe('the links of a saved combo', () => {
   })
 })
 
+describe('the layout on the card of a saved combo', () => {
+  const combo = { saved: 'mine' }
+  const [first, second] = [{ shipped: 'ninja-succession:c1' }, { shipped: 'ninja-succession:freestyle' }]
+  const withId = (id: string): Making => ({ now: new Date(morning), newId: () => id })
+  const written = (records: readonly SavedRecord[], changed: readonly SavedRecord[]) => [
+    ...new Map([...records, ...changed].map((record) => [record.id, record])).values(),
+  ]
+  const marked = (records: readonly SavedRecord[]) =>
+    records
+      .filter((record): record is LiveRecord<'link'> => record.kind === 'link' && !record.deletedAt)
+      .filter(({ data }) => data.card)
+      .map(({ data }) => data.layout)
+
+  test('stays when another layout is assigned, whatever its id', () => {
+    const { card: _, ...data } = (assign([], combo, first, withId('b'))[0] as LiveRecord<'link'>).data
+    // A link from before the mark existed: the lowest id shows.
+    const old = { ...assign([], combo, first, withId('b'))[0], data } as SavedRecord
+    expect(marked(written([old], assign([old], combo, second, withId('a'))))).toEqual([first])
+  })
+
+  test('is one at a time when the user shows another', () => {
+    const one = assign([], combo, first, withId('a'))
+    const two = written(one, assign(one, combo, second, withId('b')))
+    const after = written(two, showOnCard(two, combo, second, new Date(noon)))
+    expect(marked(after)).toEqual([second])
+    const [gone] = unassign(after, combo, second, new Date(noon))
+    expect(gone).toMatchObject({ id: 'b', kind: 'link', deletedAt: '2026-12-19T12:00:00.001Z' })
+  })
+})
+
+describe('changing the slots of a saved layout', () => {
+  test('drops the steps of a slot that is gone or holds another skill, and keeps the others', () => {
+    const at = { dx: 0, dy: 0 }
+    const item = layout(morning)
+    const before = {
+      cd: [
+        { slot: 0, skill: 'BH', ...at },
+        { slot: 1, skill: 'M', ...at },
+        { slot: 2, skill: 'FC', ...at },
+      ],
+      qs: [],
+    }
+    const [own] = changeSlots([item], item.id, before, new Date(morning))
+    const link: SavedRecord = {
+      ...item,
+      id: 'link',
+      kind: 'link',
+      data: {
+        combo: { shipped: 'ninja-succession/C1' },
+        layout: { saved: item.id },
+        steps: { cd0: [1], cd1: [2], cd2: [8] },
+      },
+    }
+    // C1 gets another skill, C2 is removed, C3 is only moved.
+    const after = {
+      cd: [
+        { slot: 0, skill: 'RR', ...at },
+        { slot: 2, skill: 'FC', dx: 50, dy: 0 },
+      ],
+      qs: [],
+    }
+    const written = changeSlots([own, link], item.id, after, new Date(noon))
+    expect(written).toMatchObject([{ data: { entry: after } }, { id: 'link', updatedAt: noon }])
+    expect((written[1] as LiveRecord<'link'>).data.steps).toEqual({ cd2: [8] })
+  })
+})
+
 describe('reading a record', () => {
+  test('accepts a slot with no skill yet, and refuses one with an empty skill', () => {
+    const item = layout(morning)
+    const slots = (skill: string | null) => ({ cd: [{ slot: 0, skill, dx: 0, dy: 0 }], qs: [] })
+    const [empty] = changeSlots([item], item.id, slots(null), new Date(noon))
+    const [wrong] = changeSlots([item], item.id, slots(''), new Date(noon))
+    expect(readRecord(JSON.stringify(empty)).ok).toBe(true)
+    expect(readRecord(JSON.stringify(wrong)).ok).toBe(false)
+  })
+
+  test('accepts keys of quick slots, and refuses one the game does not offer or used twice', () => {
+    const item = layout(morning)
+    const reads = (keys: SlotKeys) => {
+      const [changed] = changeSlots([item], item.id, { cd: [], qs: [], keys }, new Date(noon))
+      return readRecord(JSON.stringify(changed)).ok
+    }
+    const eight = { keyCode: 56 }
+    expect(reads({ 7: eight, 20: { ...eight, alt: true } })).toBe(true)
+    expect(reads({ 7: eight, 8: eight })).toBe(false)
+    // 27 is Escape; 115 is F4, which closes the window with ALT.
+    expect(reads({ 7: { keyCode: 27 } })).toBe(false)
+    expect(reads({ 7: { keyCode: 115, alt: true } })).toBe(false)
+  })
+
   test('tells one from a newer version of the app from a damaged one', () => {
     const item = layout(morning)
     expect(readRecord(JSON.stringify({ ...item, version: 2 }))).toEqual({
@@ -145,5 +242,19 @@ describe('reading a record', () => {
     for (const record of records) {
       expect(readRecord(JSON.stringify(record))).toEqual({ ok: true, record })
     }
+  })
+})
+
+describe('the saved copy of a ready-made combo', () => {
+  test('is never a combo saved from the combo builder, which keeps `from`', () => {
+    // C1 opened in the builder, cut down and saved: C1 itself is still not saved.
+    const built = saveBuilt(
+      { seq: 'BH1 M FB', loop: false, class: 'Ninja', spec: 'Succession', from: c1.from },
+      { name: 'My short', characters: [] },
+      at(morning),
+    )
+    expect(savedCopy([built], 'combo', c1.from)).toBeUndefined()
+    const [copy] = saveCombo([built], c1, LAYOUTS.links, choices, at(noon))
+    expect(savedCopy([built, copy], 'combo', c1.from)?.id).toBe(copy.id)
   })
 })

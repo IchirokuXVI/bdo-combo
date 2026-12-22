@@ -14,8 +14,9 @@ Rules for writing and maintaining specs are in [`../AGENTS.md`](../AGENTS.md).
 | [dps-method.md](dps-method.md) | The formula and assumptions used for every DPS number | accepted |
 | [ninja-succession-timings.md](ninja-succession-timings.md) | Succession Ninja skill times and link rules used to build combos | accepted |
 | [ninja-succession-strings.md](ninja-succession-strings.md) | Succession Ninja strings, openers (with the every-buff openers OP4 to OP6) and the community combo C1 | draft |
-| [research-data-files.md](research-data-files.md) | Shape of combos.json, skills.json, layouts.json and saved layout designs (version 2) | accepted |
-| [saved-data.md](saved-data.md) | Shape of saved combos, layouts, links and characters, and the rules to read, change and compare them | draft |
+| [research-data-files.md](research-data-files.md) | Shape of combos.json, skills.json, layouts.json, skill-classes.json, skill-tooltips.json (`proposed`, decision 0044) and saved layout designs (version 2) | accepted |
+| [applying-a-layout.md](applying-a-layout.md) | How a layout is put into the game's settings files and how a character's quick slot keys are read: what is written where, the checks, what is unverified | draft |
+| [saved-data.md](saved-data.md) | Shape of saved combos, layouts, links and characters, how the class and spec of a character are found, and the rules to read, change and compare them | draft |
 
 Research findings are not specs. They live in
 [`../docs/research/`](../docs/research/README.md).
@@ -48,7 +49,7 @@ Research findings are not specs. They live in
 | [0022](decisions/0022-storybook-is-mandatory.md) | The app's interface is built with Storybook | accepted |
 | [0023](decisions/0023-react-for-the-interface.md) | The interface is built with React, TypeScript and Vite | accepted |
 | [0024](decisions/0024-this-repository-is-the-frontend.md) | This repository is the frontend, with no backend for now | accepted |
-| [0025](decisions/0025-screenshots-without-game-ui.md) | Screenshots in the project show no game UI | accepted |
+| [0025](decisions/0025-screenshots-without-game-ui.md) | Screenshots in the project show no game UI | superseded by 0043 |
 | [0026](decisions/0026-main-and-production-branches.md) | Work merges into main, and production is the live site | accepted |
 | [0027](decisions/0027-combos-and-layouts-without-skill-data.md) | Combos and layouts can be saved without skill data | accepted |
 | [0028](decisions/0028-fonts-and-styling.md) | Fonts are served with the app; components use SCSS modules | accepted |
@@ -58,5 +59,15 @@ Research findings are not specs. They live in
 | [0032](decisions/0032-saved-items-in-the-browser-and-a-folder.md) | Saved items are kept in the browser and copied to a folder | accepted |
 | [0033](decisions/0033-game-folder-from-the-browser.md) | The app reaches the game's settings folder from the browser | accepted |
 | [0034](decisions/0034-saved-once-for-several-characters.md) | An item is saved once and can be for several characters | accepted |
+| [0035](decisions/0035-arrow-keys-move-a-slot.md) | The arrow keys also move a selected slot | accepted |
+| [0036](decisions/0036-converters-start-when-the-owner-says.md) | Old formats are kept from the day the owner says so | accepted |
+| [0037](decisions/0037-quick-slot-keys.md) | A quick slot shows only its key, set on a drawn keyboard | accepted |
+| [0038](decisions/0038-class-and-spec-of-a-character.md) | The app finds the class and spec of a character, and a name is optional | accepted |
+| [0039](decisions/0039-how-the-combo-builder-checks-a-combo.md) | How the combo builder checks, keeps and scores a combo | accepted |
+| [0040](decisions/0040-undo-and-reset-in-the-combo-builder.md) | Undo and Reset combo in the combo builder, in place of "Start from" | accepted |
+| [0041](decisions/0041-applying-a-layout-and-importing-keys.md) | How a layout is applied to the game, and how keys are imported | accepted |
+| [0042](decisions/0042-skills-in-a-layout-of-any-class.md) | Skills in a layout of a class with no research | accepted |
+| [0043](decisions/0043-what-a-screenshot-may-show.md) | What a screenshot in the project may show | accepted |
+| [0044](decisions/0044-tooltip-data-for-every-class.md) | Tooltip data and icons for every class, by skill number | proposed |
 
 Template: [decisions/TEMPLATE.md](decisions/TEMPLATE.md)

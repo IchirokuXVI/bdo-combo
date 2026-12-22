@@ -48,10 +48,14 @@ const ONE_SPEC: Readonly<Record<string, string>> = {
   Shai: 'Talent',
 }
 
+/** The spec of a class that has only one, such as Ascension for Archer. */
+export const oneSpec = (name: string): string | undefined => ONE_SPEC[name]
+
+/** The specs a class has. */
+export const specsOf = (name: string): readonly string[] =>
+  ONE_SPEC[name] ? [ONE_SPEC[name]] : ['Succession', 'Awakening']
+
 /** Every class with each of its specs, in the order of `CLASSES`. */
 export const CLASS_SPECS: readonly ClassSpec[] = CLASSES.flatMap((name) =>
-  (ONE_SPEC[name] ? [ONE_SPEC[name]] : ['Succession', 'Awakening']).map((spec) => ({
-    class: name,
-    spec,
-  })),
+  specsOf(name).map((spec) => ({ class: name, spec })),
 )

@@ -1,7 +1,7 @@
 # Succession Ninja: skill times and link rules
 
 Status: accepted
-Last updated: 2026-12-18
+Last updated: 2026-12-21
 
 The skill times and the rules for linking skills that strings and combos
 are built from. Region NA/EU, PvE, footage published 2025-12-28 to
@@ -200,9 +200,15 @@ movement skills and their damage is not counted for now (user, 2026-12-15;
 Boss Slaughter sat in the movement column of the user's layout E, whose
 note `ninja-l2.md` was removed on 2026-12-16 and is in git history); the others deal none (`../docs/research/ninja-succession/skill-list.md`).
 They are not part of any string or search. Until they are measured, the
-combo builder uses placeholder times (user, 2026-12-15): Ghost Step 10
-frames, Alert Stance, Ninja Step, Block Jump, Concealment, Ghost
-Greeting and Boss Slaughter 0 frames.
+combo builder lets them be placed anywhere, with no time, no damage and no
+link rule: they are left out of the times and the DPS
+([decision 0039](decisions/0039-how-the-combo-builder-checks-a-combo.md),
+point 7; `dps-method.md`, "What is shown when data is missing"). The rules
+below are not applied until then. The research combo builder
+(`scripts/research/`) still uses the placeholder times of 2026-12-15: Ghost
+Step 10 frames, the others 0. Their codes in `combos.json`: `GS` Ghost Step,
+`AS` Alert Stance, `NS`, `BJ`, `CC`, `GG`, `BO`. Ghost Step and Alert Stance
+cannot go in a quickslot (user, 2026-12-21).
 
 Inputs: Ninja Step is W + RMB; Alert Stance is LMB or RMB after
 Smokescreen, Evasive Malice, Cut Throat, Black Moonlight, Beheading or Boss Slaughter, and
