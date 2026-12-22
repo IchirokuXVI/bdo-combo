@@ -23,7 +23,7 @@ export type CardProps = {
   numbers?: readonly CardNumber[]
   /** The card's buttons, right of the numbers, such as Save. */
   actions?: ReactNode
-  /** The page the card opens, from its picture: "Open <name>". */
+  /** The page the card opens, from its picture ("Open <name>") and its name. */
   href?: string
   /**
    * `tile`: the picture on top, for a grid of cards. `row`: the picture at the
@@ -37,8 +37,8 @@ export type CardProps = {
 /**
  * One combo or layout in a list, as on Browse and in the Library: its layout
  * miniature, name, class line, characters, numbers and buttons. The numbers come from outside, so combo
- * and layout cards use the same part. Its picture is a link to the item's
- * page, so it opens with the keys and in a new tab too.
+ * and layout cards use the same part. Its picture and its name are links to
+ * the item's page, so it opens with the keys and in a new tab too.
  */
 export function Card({
   name,
@@ -72,7 +72,15 @@ export function Card({
       )}
       <div className={styles.body}>
         <div className={styles.text}>
-          <h2 className={styles.name}>{name}</h2>
+          <h2 className={styles.name}>
+            {href ? (
+              <a className={styles.nameLink} href={href}>
+                {name}
+              </a>
+            ) : (
+              name
+            )}
+          </h2>
           <p className={styles.details}>{details}</p>
           {characters && <p className={styles.characters}>{characters}</p>}
           {problem && (
