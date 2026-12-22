@@ -63,7 +63,7 @@ CARD_ENDS = (CARD, '<div class="addon_info', '<video', '<script')
 ROW = re.compile(r'<tr><td>(.*?)</td><td>(.*?)</td></tr>', re.S)
 # The attack may start with a count ("0 and 1 times charged attack"), never
 # with a percent or a sign ("71.76% damage in PvP only", "-5% damage ...").
-DAMAGE = re.compile(r'^(?:- )?(?P<attack>(?!\d[\d.,]*%)[^%+\-].*?) damage (?P<percent>\d[\d.,]*%)'
+DAMAGE = re.compile(r'^(?:- )?(?P<attack>(?!\d[\d.,]*%)[^%+\-].*?) [Dd]amage (?P<percent>\d[\d.,]*%)'
                     r'(?: (?P<hits>x?\d+))?(?P<rest>.*)$')
 APPLIES = re.compile(r'^(?:(?P<to>.+?) )?[Aa]pplies (?P<tail>.+)$')
 POSSESSIVE = re.compile(r"^(.+?)(?:'s|')(?= )")
