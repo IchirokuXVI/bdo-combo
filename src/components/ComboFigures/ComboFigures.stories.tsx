@@ -1,5 +1,10 @@
 import preview from '../../../.storybook/preview'
+import combosFile from '../../../docs/research/ninja-succession/combos.json'
+import { fromSeq, scoreBuilding } from '../../data/comboBuilder.ts'
 import { comboPageData } from '../../data/comboPage.ts'
+import { methodData } from '../../data/dpsMethod.ts'
+import type { CombosFile } from '../../data/researchData.ts'
+import { NINJA_SUCCESSION_SKILLS } from '../../data/skillData.ts'
 import { ComboFigures } from './ComboFigures.tsx'
 
 // The real figures, worked out by the app (dps-method.md).
@@ -20,6 +25,29 @@ export const B1NoTimes = meta.story({
 export const B3Loop = meta.story({
   name: 'B3, loop',
   args: { figures: figures('B3') },
+})
+
+// Mock 21: the second Shadow Slash is still on cooldown at step 4, waits off.
+const broken = scoreBuilding(
+  fromSeq('SS FB RR SS SF FC BH BM GC M'),
+  false,
+  methodData(NINJA_SUCCESSION_SKILLS, (combosFile as CombosFile).skills),
+  { effectsUp: { AP: 6 } },
+)
+
+/** Mock 21: broken at step 4, 69,879 over 1.76 s, "3 of 10" skills counted. */
+export const Broken = meta.story({
+  name: 'Broken, in the combo builder',
+  args: {
+    figures: {
+      dps: broken.dps,
+      duration: broken.duration,
+      damage: broken.damage,
+      timed: true,
+      skills: broken.steps.length,
+      counted: broken.counted,
+    },
+  },
 })
 
 export const Phone = meta.story({

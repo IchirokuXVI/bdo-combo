@@ -1,0 +1,231 @@
+// What the combo builder's parts show, from the rules of comboBuilder.ts and
+// the figures of scoreCombo (app-screens.md, "Combo builder"; decisions 0039
+// and 0040). No formula here: every time and every check comes from those.
+import type { Check } from '../components/CheckList/CheckList.tsx'
+import type { StripStep } from '../components/ComboStrip/ComboStrip.tsx'
+import type { PickListRow } from '../components/PickList/PickList.tsx'
+import {
+  breakText,
+  pickRow,
+  type BuildStep,
+  type Building,
+  type Pick,
+} from './comboBuilder.ts'
+import { FRAME_RATE, MARGIN, type ComboResult, type MethodData, type MethodOptions } from './dpsMethod.ts'
+import { skillIcon } from './icons.ts'
+import type { ComboSource } from './researchData.ts'
+
+/** How the builder names and draws the skills of one class and spec. */
+export type BuilderSkills = {
+  source: ComboSource
+  /** The skill data, for a class that has a skills.json. */
+  data?: MethodData
+  nameOf: (code: string) => string
+  iconOf: (code: string) => string | undefined
+}
+
+/** `"7.1"`, the one-decimal seconds of the builder's texts. */
+const tenths = (value: number) => value.toFixed(1)
+
+/** "quick slot" is written "Quick slot", as on the combo page. */
+const written = (input: string) => (input === 'quick slot' ? 'Quick slot' : input)
+
+/** The steps as `ComboStrip` shows them. `result` is none for a class with no data. */
+export function stripSteps(
+  steps: readonly BuildStep[],
+  result: ComboResult | undefined,
+  skills: BuilderSkills,
+): StripStep[] {
+  return steps.map((step, i) => {
+    const scored = result?.steps[i]
+    return {
+      code: step.skill,
+      name: skills.nameOf(step.skill),
+      icon: skills.iconOf(step.skill),
+      start: scored?.state === 'counted' ? scored.start : undefined,
+      state: result ? scored?.state : undefined,
+      wait: step.wait ? (scored?.wait ?? 0) : undefined,
+    }
+  })
+}
+
+/**
+ * The text of the selected step in `SelectedSkillBar`: "Takes 0.64 s, cut
+ * short by Ghost Claw (0.99 s in full)", or why it has no time.
+ */
+export function stepText(
+  index: number,
+  result: ComboResult | undefined,
+  skills: BuilderSkills,
+  options: MethodOptions = {},
+): string {
+  const scored = result?.steps[index]
+  if (!result || !skills.data) return 'No timings for this class yet. It adds no time and no damage.'
+  if (scored?.state === 'no-timings') return 'No timings. It adds no time and no damage.'
+  if (scored?.state === 'not-counted' || scored?.seconds === undefined) {
+    return 'Not counted: the combo breaks before it.'
+  }
+  const text = `Takes ${scored.seconds.toFixed(2)} s`
+  const entry = skills.data.skillData.skills[scored.skill]
+  const inFull = entry?.whole ?? entry?.end
+  const next = result.steps
+    .slice(index + 1)
+    .find((later) => later.state === 'counted')
+  if (inFull === undefined || !next) return text
+  const full = (inFull * (options.margin ?? MARGIN)) / FRAME_RATE
+  if (scored.seconds >= full - 1e-9) return text
+  return `${text}, cut short by ${skills.nameOf(next.skill)} (${full.toFixed(2)} s in full)`
+}
+
+/** The rows of the lists, as `PickList` shows them (app-screens.md, "The lists"). */
+export function pickListRows(
+  building: Building,
+  picks: readonly Pick[],
+  skills: BuilderSkills,
+  options: MethodOptions = {},
+): PickListRow[] {
+  return picks.map((pick) => {
+    const icons = pick.skills.map((code) => ({ code, src: skills.iconOf(code) }))
+    if (!skills.data) {
+      return { id: pick.id, name: pick.name, icons, available: true }
+    }
+    const row = pickRow(building, pick, skills.data, options)
+    let line: string | undefined
+    if (row.reason) line = breakText(row.reason, skills.nameOf)
+    else if (row.wait !== undefined) line = `Adds a wait of ${tenths(row.wait)} s`
+    else if (pick.kind === 'string') line = `${pick.skills.length} skills`
+    else {
+      const input = skills.data.skillData.skills[pick.id]?.input
+      line = input && written(input)
+      if (row.fasterAfter) {
+        const faster = `Faster after ${skills.nameOf(row.fasterAfter)}`
+        line = line ? `${line}. ${faster}` : faster
+      }
+    }
+    return {
+      id: pick.id,
+      name: pick.name,
+      icons,
+      line,
+      seconds: row.seconds,
+      usual: row.usual,
+      available: row.reason === undefined,
+    }
+  })
+}
+
+/** "Melee AP +20" from "melee AP +20" in skills.json. */
+export function effectName(name: string): string {
+  return name.charAt(0).toUpperCase() + name.slice(1)
+}
+
+/** The rows of Checks (app-screens.md, "Loops and buffs"). */
+export function builderChecks(
+  result: ComboResult,
+  steps: readonly BuildStep[],
+  loop: boolean,
+  skills: BuilderSkills,
+): Check[] {
+  if (steps.length === 0) {
+    return [{ title: 'Nothing to check yet', text: 'Add a skill to see its timing and buffs.' }]
+  }
+  const checks: Check[] = []
+  if (result.break) {
+    checks.push({
+      state: 'problem',
+      title: 'timing',
+      text: `${breakText(result.break, skills.nameOf)}. The grey skills are not counted.`,
+    })
+  } else {
+    const waits = steps.some(({ wait }) => wait)
+    checks.push({
+      state: 'ok',
+      title: 'timing',
+      text: waits
+        ? 'Every skill is ready when you use it, with the waits shown.'
+        : 'Every skill is ready when you use it.',
+    })
+  }
+  if (loop) {
+    checks.push(
+      result.loopProblem
+        ? {
+            state: 'problem',
+            title: 'loop',
+            text: `It cannot start again: ${breakText(result.loopProblem, skills.nameOf)}. The figures are those of one pass.`,
+          }
+        : { state: 'ok', title: 'loop', text: 'It can start again from step 1.' },
+    )
+  }
+  const effects = skills.data?.skillData.effects ?? []
+  for (const check of result.effects) {
+    const effect = effects.find(({ code }) => code === check.code)
+    if (!effect) continue
+    checks.push({
+      state: check.ok ? 'ok' : 'problem',
+      title: effectName(effect.name),
+      text:
+        check.longest === undefined
+          ? 'Never applied.'
+          : `Longest time without renewing it: ${tenths(check.longest)} s. It lasts ${effect.seconds} s.`,
+    })
+  }
+  if (result.unseen > 0) {
+    checks.push({
+      title: 'Estimated links',
+      text:
+        result.unseen === 1
+          ? '1 link was not seen in footage. Its time is an estimate.'
+          : `${result.unseen} links were not seen in footage. Their times are estimates.`,
+    })
+  }
+  if (result.untimed > 0) {
+    checks.push({
+      title: 'Skills with no timings',
+      text:
+        result.untimed === 1
+          ? '1 skill has no timings. It adds no time and no damage.'
+          : `${result.untimed} skills have no timings. They add no time and no damage.`,
+    })
+  }
+  return checks
+}
+
+/** The message under the combo where it breaks (mock 21); none when it does not. */
+export function breakMessage(
+  result: ComboResult,
+  waits: boolean,
+  skills: BuilderSkills,
+): { title: string; text: string } | undefined {
+  const broken = result.break
+  if (!broken) return undefined
+  const fix =
+    broken.kind === 'cooldown' && !waits
+      ? ' Move it later, or turn on "Allow waits".'
+      : broken.kind === 'cooldown'
+        ? ' Move it later.'
+        : ''
+  return {
+    title: `The combo breaks at step ${broken.step}.`,
+    text: `${breakText(broken, skills.nameOf)}.${fix} The grey skills are not counted.`,
+  }
+}
+
+/** The message after the builder wrote a wait (mock 63, decision 0040). */
+export function waitMessage(step: number, seconds: number): { title: string; text: string } {
+  return {
+    title: `A wait was added before step ${step}.`,
+    text: `The skill you picked was still on cooldown for ${tenths(seconds)} seconds.`,
+  }
+}
+
+/** The skills of a class with a combos.json, named and drawn from it. */
+export function researchedSkills(source: ComboSource, data?: MethodData): BuilderSkills {
+  const whole = (code: string) => source.file.skills[code]?.of ?? code
+  return {
+    source,
+    data,
+    nameOf: (code) => source.file.skills[code]?.name ?? code,
+    iconOf: (code) => skillIcon(code) ?? skillIcon(whole(code)),
+  }
+}

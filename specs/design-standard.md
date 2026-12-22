@@ -68,6 +68,8 @@ Weights: 400, 500, 600.
 | Face picture | 112 x 144; 88 x 113 on a phone; 28 x 36 in a row of a list |
 | Button of the folder bar, narrowest | 180 |
 | Toggle switch | track 44 x 24, knob 18 |
+| Combo builder | a step of the combo 60 wide, the drop mark 4; Earlier and Later 128, Remove 200; a row of the lists 270 at narrowest; the lists 560 and the side column 300 before they share a row; the search field 420 at most |
+| Seconds field beside a tick box | 60 |
 
 ## Page header
 

@@ -1,9 +1,8 @@
 import { useEffect } from 'react'
 import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router'
-import { Emblem } from './components/Emblem/Emblem.tsx'
 import { Navbar, type NavbarPage } from './components/Navbar/Navbar.tsx'
-import { PageHeader } from './components/PageHeader/PageHeader.tsx'
 import { BrowseRoute } from './pages/Browse/BrowseRoute.tsx'
+import { BuilderRoute } from './pages/Builder/BuilderRoute.tsx'
 import { ComboRoute, SavedRoute } from './pages/Combo/ComboRoute.tsx'
 import { LibraryRoute } from './pages/Library/LibraryRoute.tsx'
 import { ScreenshotContext } from './components/Screenshot/screenshotContext.ts'
@@ -73,11 +72,7 @@ export default function App() {
         <Route path="/layout/:id" element={<ComboRoute kind="layout" />} />
         <Route path="/library" element={<LibraryRoute />} />
         <Route path="/saved/:id" element={<SavedRoute />} />
-        {/* Only the header until its plan builds it (mock 5). */}
-        <Route
-          path="/builder"
-          element={<PageHeader title="Combo builder" emblem={<Emblem symbol="builder" />} />}
-        />
+        <Route path="/builder" element={<BuilderRoute />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </ScreenshotContext>

@@ -23,7 +23,7 @@ screen needs. Where a mock and a decision disagree, the decision wins.
 | Combo and layout page | Layout or placeholder, showing every slot and able to zoom and move, its controls and menu; Combo tab and Layout tab; quickslot keys; building a layout; opening the combo in the builder | 0013, 0014, 0015, 0020, 0030, 0037 |
 | Layout on the full screen | The layout and the play controls; the only way to see it on a phone | 0013, 0017 |
 | Library (saved items) | Everything the user saved; filter by class and character; apply layout; create a new layout or combo; the state of the copy in the game's folder; Characters and Backups | 0012, 0032, 0033, 0034 |
-| Combo builder | Build a combo or edit an existing one, for any class | 0013, 0016, 0039 |
+| Combo builder | Build a combo or edit an existing one, for any class | 0013, 0016, 0039, 0040 |
 
 | Dialog | Asks |
 |---|---|
@@ -234,8 +234,9 @@ can still change.
 
 Decided by the owner, 2026-12-21
 ([decision 0039](decisions/0039-how-the-combo-builder-checks-a-combo.md)),
-with [decision 0016](decisions/0016-combo-builder-editing.md). Mocks 5 and
-20 to 22. Where a combo breaks, and what a step with no data counts:
+with [decision 0016](decisions/0016-combo-builder-editing.md) and
+[decision 0040](decisions/0040-undo-and-reset-in-the-combo-builder.md).
+Mocks 5, 20 to 22 and 60 to 68; where they differ, 60 to 68 win. Where a combo breaks, and what a step with no data counts:
 [dps-method.md](dps-method.md), "Where a combo breaks" and "What is shown
 when data is missing".
 
@@ -259,6 +260,8 @@ comes before it. A string is added as its skills; it is not kept as a string.
 | Remove a skill | the wait before it goes too |
 | Remove a wait | only that wait |
 | Turn "Allow waits" off | every wait goes |
+| Reset combo | every step and every wait goes; class, Loop, Allow waits and the buffs stay. No question: Undo takes it back. "Not available" while the combo is empty |
+| Undo | takes back the last change of this table, or turning Loop or Allow waits on or off, one per press. "Not available" when nothing is left to take back. No Redo. Kept while the page is open, not after a reload; a class change empties it |
 
 After each change except "Remove a wait", with "Allow waits" on: a wait is
 written before every step that a wait fixes, from the first step to the
@@ -266,8 +269,22 @@ last, and a wait of 0 s that no longer fixes anything is taken away. After
 "Remove a wait" nothing is added, so the combo turns grey there until the
 next change.
 
-The messages under the combo are those of mocks 21 and 22. Only the first
-break is named.
+The messages under the combo are those of mocks 21 and 63. Only the first
+break is named. After a wait is written: "A wait was added before step 4.
+The skill you picked was still on cooldown for 1.2 seconds." A wait written
+on step 1 is the wait back to the start of a loop: "A wait was added before
+the loop starts again.", with the same second sentence; the selected first
+skill then says "Takes 0.19 s. Waits 6.3 s for the restart" (mock 61).
+
+| Part | Detail |
+|---|---|
+| Header | Undo, Reset combo, Save combo; the Class field under the title, its label beside it. On a phone one panel: Class, then Undo and Reset combo side by side, then Save combo; the emblem is smaller, so the title stays on one line (mock 68) |
+| Save combo "not available" | no reason on the screen; screen readers hear it as the button's description: "Add a skill first.", "Some skills are not counted.", "The loop cannot start again.", and until saving is built "Saving comes in a later version." |
+| Search | "Search strings and skills"; "Search skills" for a class with no strings. A list with no match says "None has that name." |
+| Changing the class | "Replace the combo you are building?", "Changing the class to Kunoichi, Awakening empties it. Undo cannot bring it back.", Cancel and Change class |
+| The combo's icons | in columns of one icon's width, spread with the space between them; a short last row lines up with the rows above; a wait is an item of its own |
+| A loop's wait back to the start | drawn after the last skill, before "Back to 1"; saved as `~` on the first skill |
+| Side column | Buffs, then Checks under it |
 
 ### The lists
 
@@ -348,10 +365,9 @@ footage. Their times are estimates.") and the skills with no timings.
 | Rule | Detail |
 |---|---|
 | The combo being built | kept in this browser ([saved-data.md](saved-data.md)). Leaving the page never asks "Discard your changes?" |
-| "Start from" | "Empty combo" only. It asks "Replace the combo you are building?" first when the combo has changes that are not saved |
 | Another combo | opened from its page with "Open in combo builder" |
 | "New combo", in the Library | opens the builder with an empty combo, after the same question. Its class is the one the Library is filtered by, else "Ninja, Succession" |
-| Phone | one column: the combo, then the lists, then Checks and Buffs. Skills move with Earlier and Later; there is no dragging |
+| Phone | one column: the combo, then the lists, then Buffs and Checks. Skills move with Earlier and Later; there is no dragging |
 
 ## Quick slot keys
 

@@ -36,6 +36,12 @@ export const LongestClassName = meta.story({
   args: { value: 'Dark Knight' },
 })
 
+/** Mocks 60 to 67: the combo builder's Class, its label left of the box. */
+export const LabelBeside = meta.story({
+  name: 'Label beside',
+  args: { value: 'Ninja', beside: true },
+})
+
 // Keeps the choice, as a page does.
 function WithChoice(props: SelectFieldProps) {
   const [value, setValue] = useState(props.value)

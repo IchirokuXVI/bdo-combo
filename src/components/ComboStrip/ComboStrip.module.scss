@@ -1,0 +1,175 @@
+@use '../../styles/mixins' as *;
+
+// Columns of one step's width, spread over the row; a short last row lines
+// up with the rows above (decision 0040, point 10).
+.strip {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, var(--width-strip-step));
+  justify-content: space-between;
+  gap: var(--space-12) var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  box-sizing: border-box;
+  width: var(--width-strip-step);
+  padding: var(--space-4);
+  border: var(--line-2) solid var(--color-raised);
+  border-radius: var(--corner-control);
+  background: var(--color-raised);
+  color: var(--color-text);
+  touch-action: manipulation;
+  cursor: grab;
+
+  &[aria-pressed='true'] {
+    border-color: var(--color-accent);
+    background: var(--color-line);
+  }
+
+  &:focus-visible {
+    outline: var(--line-2) solid var(--color-text);
+    outline-offset: var(--line-2);
+  }
+}
+
+// From the break on: grey, and not counted (mock 21).
+.grey {
+  opacity: 0.45;
+
+  img {
+    filter: grayscale(1);
+  }
+}
+
+// A step with no time of its own (mock 65).
+.untimed {
+  border-style: dashed;
+  border-color: var(--color-border);
+}
+
+// The step being dragged stays in its place, faded (mock 20).
+.lifted {
+  opacity: 0.35;
+  border-style: dashed;
+  border-color: var(--color-quiet-text);
+}
+
+.start {
+  @include title-font(var(--text-14));
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  white-space: pre;
+}
+
+.noTime {
+  @include title-font(var(--text-14));
+  color: var(--color-quiet-text);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.wait,
+.back {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  width: var(--width-strip-step);
+  border: var(--line-2) dashed var(--color-border);
+  border-radius: var(--corner-control);
+  font-size: var(--text-14);
+  line-height: 1.15;
+  text-align: center;
+}
+
+.wait {
+  justify-content: space-between;
+  padding-top: var(--space-4);
+}
+
+.waitSeconds {
+  display: block;
+  font-weight: var(--weight-600);
+}
+
+.waitRemove {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: var(--height-pressable);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: var(--line-2) solid var(--color-text);
+    outline-offset: calc(var(--line-2) * -1);
+  }
+}
+
+.back {
+  justify-content: center;
+  gap: var(--space-4);
+}
+
+// Where the dragged step will land (mock 20).
+.mark {
+  position: absolute;
+  width: var(--width-drop-mark);
+  border-radius: var(--corner-icon);
+  background: var(--color-accent);
+  pointer-events: none;
+}
+
+.ghost {
+  position: absolute;
+  z-index: var(--layer-list);
+  box-sizing: border-box;
+  padding: var(--space-4);
+  border: var(--line-2) solid var(--color-accent);
+  border-radius: var(--corner-control);
+  background: var(--color-line);
+  box-shadow: 0 var(--space-8) var(--space-24) var(--color-black);
+  pointer-events: none;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-24);
+  border: var(--line-2) dashed var(--color-line);
+  border-radius: var(--corner-control);
+  text-align: center;
+}
+
+.emptyTitle {
+  font-weight: var(--weight-600);
+}
+
+.quiet {
+  color: var(--color-quiet-text);
+}
+
+.readerOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

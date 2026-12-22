@@ -1,8 +1,18 @@
+@use '../../styles/mixins' as *;
+
 .field {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
   max-width: 100%;
+}
+
+.beside {
+  @include not-phone {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-8);
+  }
 }
 
 .fill {

@@ -34,6 +34,8 @@ export type SelectFieldProps = {
   placeholder?: string
   /** As wide as the place it is in, instead of its longest option. */
   fill?: boolean
+  /** The label left of the box, as the combo builder's Class; above it on a phone. */
+  beside?: boolean
   /**
    * Not available: it shows its value, or the placeholder saying why, and
    * cannot be opened. Such as Spec while no class is chosen.
@@ -76,6 +78,7 @@ export function SelectField({
   onChange,
   placeholder,
   fill,
+  beside,
   disabled,
 }: SelectFieldProps) {
   // The titles of groups are not options: the keys and the indexes skip them.
@@ -198,7 +201,11 @@ export function SelectField({
   }
 
   return (
-    <div className={fill ? `${styles.field} ${styles.fill}` : styles.field}>
+    <div
+      className={[styles.field, fill && styles.fill, beside && styles.beside]
+        .filter(Boolean)
+        .join(' ')}
+    >
       <span
         id={labelId}
         className={styles.label}
