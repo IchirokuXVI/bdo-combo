@@ -42,8 +42,8 @@ I will retake the screenshots when I have some time".
 
 ## Alternatives considered
 
-- Keep decision 0025, no UI at all: such a picture cannot be taken while the
-  game is played, and a user's own screen always has that UI.
+- Keep decision 0025, no UI at all: users always have that UI on their
+  screen, so a picture with it shows the layout as the user will see it.
 
 ## Consequences
 
@@ -54,8 +54,10 @@ I will retake the screenshots when I have some time".
   two of them, 2560 x 1440 and 1600 x 900, the name of a guild member
   beside an NPC. The owner takes all four again.
 - The three copies of the first screenshot in `docs/research/ui-layout/`
-  (`backdrop.png`, `backdrop.jpg`, `backdrop-3440x1440.webp`) show the chat
-  and other players' names, so they do not follow this rule either. The
-  owner decides what happens to them; the app does not use them.
+  (`backdrop.png`, `backdrop.jpg`, `backdrop-3440x1440.webp`) showed the
+  chat and other players' names. They were removed on 2026-12-22, on the
+  owner's word ("Remove it"). The mocks and the research layout manager,
+  which had one embedded, now use the 3440 x 1440 screenshot of the app.
+  The old files are still in the repository's history.
 - A screenshot that research needs to show more of the UI is described in
   text, not saved here.
