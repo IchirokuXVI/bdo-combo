@@ -5,6 +5,7 @@ import { oneSpec, specsOf } from '../../data/classes.ts'
 import { knownClass, type SetClass } from '../../data/knownCharacters.ts'
 import { Button } from '../Button/Button.tsx'
 import { NotSavedMessage, type NotSavedReason } from '../NotSavedMessage/NotSavedMessage.tsx'
+import { ClassIcon } from '../ClassIcon/ClassIcon.tsx'
 import { SelectField } from '../SelectField/SelectField.tsx'
 import { TextField } from '../TextField/TextField.tsx'
 import styles from './CharacterCard.module.scss'
@@ -161,7 +162,13 @@ export function CharacterCard({
           label="Class"
           fill
           placeholder={known.classes.length > 1 ? known.classes.join(' or ') : 'Choose a class'}
-          options={classes.map((one) => ({ value: one, label: one }))}
+          search="Search classes"
+          pictures
+          options={classes.map((one) => ({
+            value: one,
+            label: one,
+            picture: <ClassIcon class={one} />,
+          }))}
           value={only ?? ''}
           // The spec chosen before was of the other class.
           onChange={(value) => choose({ class: value })}

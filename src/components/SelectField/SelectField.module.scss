@@ -122,22 +122,115 @@
   }
 }
 
-.list {
+// The raised box under the field: the search field, if any, then the list.
+.popup {
   position: absolute;
   top: calc(100% + var(--space-4));
   left: 0;
   z-index: var(--layer-list);
   box-sizing: border-box;
   min-width: 100%;
+  border: var(--line-1) solid var(--color-border);
+  border-radius: var(--corner-control);
+  background: var(--color-raised);
+}
+
+.list {
   max-height: calc(var(--height-pressable) * 8);
   margin: 0;
   padding: var(--space-4) 0;
   overflow-y: auto;
-  border: var(--line-1) solid var(--color-border);
-  border-radius: var(--corner-control);
-  background: var(--color-raised);
   list-style: none;
   scrollbar-color: var(--color-border) transparent;
+}
+
+// Nothing matches the search: the list keeps only its width.
+.noRows {
+  padding: 0;
+}
+
+// With a search the scrollbar comes and goes as the user types: its room stays.
+.search ~ .list {
+  scrollbar-gutter: stable;
+}
+
+.search {
+  padding: var(--space-8);
+  border-bottom: var(--line-1) solid var(--color-line);
+}
+
+.searchBox {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  box-sizing: border-box;
+  min-height: var(--height-pressable);
+  padding: 0 var(--space-12);
+  border: var(--line-1) solid var(--color-border);
+  border-radius: var(--corner-control);
+  background: var(--color-page);
+  cursor: text;
+
+  &:focus-within {
+    outline: var(--line-2) solid var(--color-text);
+    outline-offset: var(--line-2);
+  }
+}
+
+.glass {
+  flex: none;
+  width: var(--icon-control);
+  height: var(--icon-control);
+  color: var(--color-quiet-text);
+}
+
+// As narrow as the list lets it be: it never makes the list wider.
+.searchInput {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+
+  &::placeholder {
+    opacity: 1;
+    color: var(--color-quiet-text);
+  }
+}
+
+.none {
+  margin: 0;
+  padding: var(--space-16) var(--space-12);
+  color: var(--color-quiet-text);
+  white-space: nowrap;
+}
+
+// The room of an option's icon in a list of icons, also where it has none.
+.rowPicture {
+  flex: none;
+  width: var(--icon-option);
+  height: var(--icon-option);
+}
+
+.fieldPicture {
+  flex: none;
+  width: var(--icon-field);
+  height: var(--icon-field);
+}
+
+// Left out by the search: no height, and still as wide.
+.option.out,
+.group.out {
+  height: 0;
+  min-height: 0;
+  margin: 0;
+  border: 0;
+  overflow: hidden;
+  visibility: hidden;
 }
 
 .option {
