@@ -2,6 +2,7 @@
 // Where they are: docs/research/ui-file/format.md. It never writes.
 import { placedSkills } from './characterClass.ts'
 import { shortcutLines } from './characterFile.ts'
+import { fileKeys, type KeysRead } from './importKeys.ts'
 import type { CharacterKey } from './quickSlotKeys.ts'
 
 /** A character as the game's files know it: no name and no class. */
@@ -101,22 +102,43 @@ export function characterKeys(characterFile: string): CharacterKey[] | undefined
     .map(({ action, keyCode, alt }) => ({ keyCode, ...(alt && { alt: true as const }), action }))
 }
 
-/** The keys one character uses. Throws when its file is not there or cannot be read. */
-export async function readKeys(
+/** The text of a character's settings file; nothing when the folder has no such file. */
+async function characterText(
   game: FileSystemDirectoryHandle,
   { account, number }: GameCharacter,
-): Promise<CharacterKey[]> {
+): Promise<string | undefined> {
   const userCache = await childFolder(game, 'UserCache')
   const accountFolder = userCache && (await childFolder(userCache, account))
   for (const server of accountFolder ? await numbered(accountFolder) : []) {
     const character = await childFolder(server, number)
     const file = character && (await childFile(character, 'gamevariable.xml'))
-    if (!file) continue
-    const keys = characterKeys(await file.text())
-    if (keys) return keys
-    break
+    if (file) return file.text()
   }
-  throw new Error(`The keys of character ${number} could not be read`)
+  return undefined
+}
+
+/** The keys one character uses. Throws when its file is not there or cannot be read. */
+export async function readKeys(
+  game: FileSystemDirectoryHandle,
+  character: GameCharacter,
+): Promise<CharacterKey[]> {
+  const text = await characterText(game, character)
+  const keys = text === undefined ? undefined : characterKeys(text)
+  if (keys) return keys
+  throw new Error(`The keys of character ${character.number} could not be read`)
+}
+
+/**
+ * The keys of one character's quick slots, for Import my keybinds, or why
+ * its file cannot be used. Throws when the file is not there.
+ */
+export async function readSlotKeys(
+  game: FileSystemDirectoryHandle,
+  character: GameCharacter,
+): Promise<KeysRead> {
+  const text = await characterText(game, character)
+  if (text === undefined) throw new Error(`Character ${character.number} has no settings file`)
+  return fileKeys(text)
 }
 
 /** The settings file of each account, by the account's number. */

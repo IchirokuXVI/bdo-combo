@@ -15,10 +15,12 @@ import {
   gameCharacters,
   gameFace,
   gameKeys,
+  gameSlotKeys,
   retryFolder,
   useFolder,
 } from '../../data/gameFolder.ts'
 import { useCharacters } from '../../data/foundCharacters.ts'
+import { fileKeys } from '../../data/importKeys.ts'
 import { useKeyCharacter } from '../../data/keyCharacter.ts'
 import { pickable } from '../../data/knownCharacters.ts'
 import { lastSearch } from '../../data/lastSearch.ts'
@@ -83,6 +85,8 @@ function PageWithTab(
         onConnectAgain: () => void (folder.kind === 'ask' ? allowFolder() : retryFolder()),
         readCharacters: gameCharacters,
         readKeys: gameKeys,
+        readSlotKeys: gameSlotKeys,
+        readFileKeys: async (file) => fileKeys(await file.text()),
         readFace: gameFace,
         known,
       }}

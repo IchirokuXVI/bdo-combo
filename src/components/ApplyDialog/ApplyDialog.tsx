@@ -11,6 +11,7 @@ import type { Spacing } from '../../data/layoutEditing.ts'
 import { Button } from '../Button/Button.tsx'
 import { ChoiceRows } from '../ChoiceRows/ChoiceRows.tsx'
 import { Dialog } from '../Dialog/Dialog.tsx'
+import { FileButton } from '../FileButton/FileButton.tsx'
 import { Message } from '../Message/Message.tsx'
 import { SelectField } from '../SelectField/SelectField.tsx'
 import { Stepper } from '../Stepper/Stepper.tsx'
@@ -134,53 +135,6 @@ function summary(
     )
   }
   return [...sentences, end].join(' ')
-}
-
-function FileButton({
-  label,
-  where,
-  picked,
-  onPick,
-}: {
-  label: string
-  where: string
-  picked?: Picked
-  onPick: (file: File) => void
-}) {
-  const input = useRef<HTMLInputElement>(null)
-  return (
-    <div className={styles.part}>
-      <div className={styles.chosen}>
-        <Button kind="other" onClick={() => input.current!.click()}>
-          {label}
-        </Button>
-        <input
-          ref={input}
-          type="file"
-          accept=".xml,text/xml"
-          hidden
-          aria-label={label}
-          onChange={(event) => {
-            const file = event.target.files?.[0]
-            // Empty again, so the same file can be chosen twice.
-            event.target.value = ''
-            if (file) onPick(file)
-          }}
-        />
-        {picked && (
-          <span className={styles.fileName}>
-            {picked.file.name}, {Math.max(1, Math.round(picked.file.size / 1024))} KB
-          </span>
-        )}
-      </div>
-      <p className={styles.note}>{where}</p>
-      {picked?.problem && (
-        <Message kind="problem" title="This file cannot be used.">
-          {picked.problem}
-        </Message>
-      )}
-    </div>
-  )
 }
 
 /**
@@ -538,7 +492,8 @@ export function ApplyDialog({
         <FileButton
           label="Choose your gamevariable.xml"
           where="It is in Documents\Black Desert\UserCache, in the folder named with your account number."
-          picked={picked.account}
+          chosen={picked.account?.file}
+          problem={picked.account?.problem}
           onPick={(file) => void pick('account', file)}
         />
       )}
@@ -546,7 +501,8 @@ export function ApplyDialog({
         <FileButton
           label="Choose the character's gameVariable.xml"
           where="It is two folders further in: a folder with a number, then the folder with the number of the character."
-          picked={picked.character}
+          chosen={picked.character?.file}
+          problem={picked.character?.problem}
           onPick={(file) => void pick('character', file)}
         />
       )}

@@ -1,0 +1,112 @@
+@use '../../styles/mixins' as *;
+
+.text {
+  margin: 0;
+}
+
+.note {
+  margin: 0;
+  color: var(--color-quiet-text);
+  font-size: var(--text-14);
+}
+
+// The face of a character in the list of Character.
+.face {
+  display: flex;
+  flex: none;
+}
+
+.connect {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8) var(--space-16);
+}
+
+.heading {
+  margin: 0 0 var(--space-4);
+  font-weight: var(--weight-500);
+  font-size: var(--text-16);
+}
+
+// Two columns in a small dialog, one on a phone (mocks 28 and 75).
+.rows {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 var(--space-24);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include phone {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: var(--space-48);
+  border-top: var(--line-1) solid var(--color-line);
+}
+
+// Wide enough for Q20, so the icons line up.
+.name {
+  @include title-font(var(--text-18));
+  flex: none;
+  width: calc(var(--icon-list) + var(--space-8));
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.empty {
+  flex: none;
+  box-sizing: border-box;
+  width: var(--icon-list);
+  height: var(--icon-list);
+  border: var(--line-1) dashed var(--color-border);
+  border-radius: var(--corner-icon);
+}
+
+// The two keys share what is left, so the arrows line up. "ALT + F12" wraps.
+.now,
+.after {
+  flex: 1 1 0;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.now {
+  color: var(--color-quiet-text);
+  text-align: right;
+}
+
+.after {
+  font-weight: var(--weight-600);
+}
+
+.arrow {
+  flex: none;
+  width: var(--icon-control);
+  height: var(--icon-control);
+  color: var(--color-quiet-text);
+}
+
+.leftOut {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.readerOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

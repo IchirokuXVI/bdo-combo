@@ -7,6 +7,7 @@ import { ScreenshotContext } from '../../components/Screenshot/screenshotContext
 import type { ScreenshotRefusal } from '../../components/ScreenshotDialog/ScreenshotDialog.tsx'
 import { savedPageData } from '../../data/savedItems.ts'
 import { setSkill } from '../../data/layoutEditing.ts'
+import type { SlotKeys } from '../../data/quickSlotKeys.ts'
 import { LAYOUTS } from '../../data/researchData.ts'
 import {
   changeSlots,
@@ -37,6 +38,13 @@ const c1 = combo('C1')
 const onPage = { combo: c1.combo!.id, layout: c1.layout!.id }
 const saves = () => fn((): NotSavedReason | undefined => undefined)
 
+const sampleSlotKeys: SlotKeys = {
+  1: { keyCode: 49 },
+  2: { keyCode: 50 },
+  3: { keyCode: 51 },
+  6: { keyCode: 112 },
+}
+
 // The game's folder as the key picker reads it. Made up: mock 57.
 const noFolder: PageKeyCharacters = {
   folder: 'off',
@@ -47,6 +55,9 @@ const noFolder: PageKeyCharacters = {
     if (number !== SAMPLE_NUMBER) throw new Error('Story data has the keys of one character')
     return sampleKeys
   },
+  // Story data: Sample Ninja A has 1 to 3 on Q1 to Q3 and F1 on Q6; no other quick slot has a key.
+  readSlotKeys: async () => ({ keys: sampleSlotKeys }),
+  readFileKeys: async () => ({ keys: sampleSlotKeys }),
   readFace: sampleFace,
   known: sampleCharacters,
   chosen: '',
@@ -570,5 +581,30 @@ export const ConnectFromTheKeyPicker = meta.story({
     ).toBeVisible()
     await userEvent.click(canvas.getByRole('button', { name: 'Cancel' }))
     await expect(canvas.getByRole('dialog', { name: 'Key for Q7' })).toBeVisible()
+  },
+})
+
+/**
+ * Import my keybinds (mock 28): Q7 has a key set by hand, and the character
+ * has none there. After the import the list shows the keys of the character,
+ * Q7 has none, and the change can be saved as any other.
+ */
+export const ImportKeybinds = meta.story({
+  name: 'Import my keybinds',
+  args: { ...onLayoutTab, keyCharacters: { ...noFolder, folder: 'connected', chosen: SAMPLE_NUMBER } },
+  render: (args) => <SavedLayout {...args} records={copy} />,
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Set key of Q7' }))
+    await userEvent.click(canvas.getByRole('button', { name: '8' }))
+    await userEvent.click(canvas.getByRole('button', { name: 'Use key' }))
+    await expect(canvas.getByRole('button', { name: '8, change the key of Q7' })).toBeVisible()
+
+    await userEvent.click(canvas.getByRole('button', { name: 'Import my keybinds' }))
+    await userEvent.click(await canvas.findByRole('button', { name: 'Import keybinds' }))
+    await expect(canvas.queryByRole('dialog')).toBeNull()
+    await expect(canvas.getByRole('button', { name: 'F1, change the key of Q6' })).toBeVisible()
+    await expect(canvas.getByRole('button', { name: '1, change the key of Q1' })).toBeVisible()
+    await expect(canvas.getByRole('button', { name: 'Set key of Q7' })).toBeVisible()
+    await expect(canvas.getByRole('button', { name: 'Save changes' })).toBeEnabled()
   },
 })

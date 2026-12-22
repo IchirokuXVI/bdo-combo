@@ -1,28 +1,25 @@
 import { useEffect, useRef, useState } from 'react'
-import { Button } from '../../components/Button/Button.tsx'
-import { ConnectFolderDialog } from '../../components/ConnectFolderDialog/ConnectFolderDialog.tsx'
 import { KeyDialog, type KeyDialogProps } from '../../components/KeyDialog/KeyDialog.tsx'
-import { WrongFolderDialog } from '../../components/WrongFolderDialog/WrongFolderDialog.tsx'
 import { characterGroups, type KnownCharacter } from '../../data/characterGroups.ts'
 import type { FoundClass } from '../../data/characterClass.ts'
-import { useFromFolder } from '../../data/fromFolder.ts'
-import type { ChooseResult, FolderState } from '../../data/gameFolder.ts'
+import type { KeysRead } from '../../data/importKeys.ts'
 import type { CharacterKey } from '../../data/quickSlotKeys.ts'
+import { useConnectFolder, type PageFolder } from './useConnectFolder.tsx'
+import { useFolderCharacters } from './useFolderCharacters.ts'
 
 /** A character of the game's folder: the account and the number it is known by there. */
 type Listed = { account: string; number: string }
 
-/** The characters of the game's folder, for the keys in use of the key picker. */
-export type PageKeyCharacters = {
-  folder: FolderState['kind']
-  /** Opens the browser's folder window. */
-  onChooseFolder: () => Promise<ChooseResult>
-  /** Asks for access again, or tries the copy again. */
-  onConnectAgain: () => void
+/** The characters of the game's folder, for the key picker and Import my keybinds. */
+export type PageKeyCharacters = PageFolder & {
   /** Every character of the folder, in the game's order, with what its skills tell. */
   readCharacters: () => Promise<readonly (Listed & FoundClass)[]>
   /** The keys one character uses for anything but its quick slots. */
   readKeys: (character: Listed) => Promise<readonly CharacterKey[]>
+  /** The keys of one character's quick slots, or why its file cannot be used. */
+  readSlotKeys: (character: Listed) => Promise<KeysRead>
+  /** The same, from a settings file the user picked. Read in the browser. */
+  readFileKeys: (file: File) => Promise<KeysRead>
   readFace: (number: string) => Promise<ImageBitmap | undefined>
   /**
    * Every character the app knows, with the name the user gave it and the
@@ -33,14 +30,6 @@ export type PageKeyCharacters = {
   chosen: string
   onChoose: (number: string) => void
 }
-
-const connectLabels: Partial<Record<FolderState['kind'], string>> = {
-  off: 'Connect folder',
-  ask: 'Allow access',
-  failed: 'Try again',
-}
-
-type Connecting = { failed?: boolean } | { wrong: string; inside: boolean }
 
 /** The keys of the selected character, read again when another one is selected. */
 function useKeys(
@@ -83,68 +72,22 @@ export function ConnectedKeyDialog({
   /** The class and spec of the layout: its characters come first. */
   layout: { class: string; spec: string }
 }) {
-  const listed = useFromFolder(characters.folder, characters.readCharacters)
-  const [connecting, setConnecting] = useState<Connecting>()
-  const known: readonly KnownCharacter[] =
-    typeof listed === 'string'
-      ? []
-      : listed.map(
-          (one) =>
-            // Until the page has what was just read, what its skills tell.
-            characters.known.find(
-              ({ account, number }) => account === one.account && number === one.number,
-            ) ?? one,
-        )
+  const { listed, known } = useFolderCharacters(characters)
+  const connect = useConnectFolder(characters)
   const selected = known.find(({ number }) => number === characters.chosen)
   const keys = useKeys(selected, characters.readKeys)
 
-  async function choose() {
-    const result = await characters.onChooseFolder()
-    if (result.kind === 'connected') setConnecting(undefined)
-    else if (result.kind === 'wrong') setConnecting({ wrong: result.name, inside: result.inside })
-    else if (result.kind === 'failed') setConnecting({ failed: true })
-  }
-
-  if (connecting && 'wrong' in connecting) {
-    return (
-      <WrongFolderDialog
-        chosen={connecting.wrong}
-        inside={connecting.inside}
-        onChooseAgain={() => void choose()}
-        onClose={() => setConnecting(undefined)}
-      />
-    )
-  }
-  if (connecting) {
-    return (
-      <ConnectFolderDialog
-        failed={connecting.failed}
-        onChoose={() => void choose()}
-        onClose={() => setConnecting(undefined)}
-      />
-    )
-  }
-  const connectLabel = connectLabels[characters.folder]
+  if (connect.dialog) return connect.dialog
   return (
     <KeyDialog
       {...dialog}
       character={{
-        groups: typeof listed === 'string' ? listed : characterGroups(known, layout),
+        groups: listed === 'read' ? characterGroups(known, layout) : listed,
         chosen: characters.chosen,
         onChoose: characters.onChoose,
         keys,
         readFace: characters.readFace,
-        connect: connectLabel && (
-          <Button
-            kind="other"
-            // Connect folder explains first; the other two go on at once.
-            onClick={() =>
-              characters.folder === 'off' ? setConnecting({}) : characters.onConnectAgain()
-            }
-          >
-            {connectLabel}
-          </Button>
-        ),
+        connect: connect.button,
       }}
     />
   )

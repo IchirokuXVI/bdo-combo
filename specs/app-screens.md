@@ -38,7 +38,7 @@ screen needs. Where a mock and a decision disagree, the decision wins.
 | Backups | Export everything, import a file, restore an earlier version |
 | Restore, Import | Whether to go on, with how many items are added, replaced and not changed |
 | Unlock an unsaved layout | The same as Save, then unlocks it |
-| Import my keybinds | Which character to take the quickslot keys from |
+| Import my keybinds | Which character to take the quickslot keys from, or without the game's folder, which settings file. See "Import my keybinds" |
 | Change screenshot | Automatic, another resolution, or the user's own image |
 
 ## Spacing and the grid
@@ -423,7 +423,7 @@ Approved by the owner on 2026-12-20 with mocks 54 to 57. The rules are in
 | On an icon smaller than 44 px on the screen no key is drawn; unlocked, the slot's name takes its place. Screen readers hear the key at any size: "Q8, Ninja Step, ALT + 8" | layout view |
 | With no key: the slot's name while the layout is unlocked, nothing while it is locked | layout view |
 | The list of quick slots has a column with the keys. Unlocked, the key of each slot on the layout is a button, "Set key" with none | Layout tab |
-| Import my keybinds is not built yet, and its place has nothing | Layout tab |
+| Unlocked, the list of quick slots has the button "Import my keybinds" right of its title, or under it where there is no room. See "Import my keybinds" | Layout tab |
 | The cards never show keys | cards |
 | The window "Key for Q11" opens from the list, and from the box beside the slot, also when the slot has no skill | layout editing |
 
@@ -463,6 +463,46 @@ Select character, in the same window (mocks 55 to 57; decision 0037, point 5):
 
 Agent, 2026-12-20, from the build: the texts of the last four rows, the dot,
 "another action" and how several actions are said.
+
+## Import my keybinds
+
+Built by an agent on 2026-12-22 while the owner was away, from decisions
+[0014](decisions/0014-user-can-change-quickslot-keybinds.md), point 3, and
+[0037](decisions/0037-quick-slot-keys.md), which are accepted, and from
+[decision 0041](decisions/0041-applying-a-layout-and-importing-keys.md),
+rows 15 to 17 and 28 to 33, which is `proposed`. Mock 28 is approved. Mocks
+73 to 75 draw what it lacks; the owner has not approved them yet. The rules
+are in `src/data/importKeys.ts`.
+
+| Detail | Rule |
+|---|---|
+| Where | the Layout tab, right of the title "Quick slots": the button "Import my keybinds". Only while the layout is unlocked, as the keys can only change then (0041, row 16) |
+| Title and line | "Import my keybinds", then "Uses the quick slot keys you set in the game." |
+| With the folder connected | the field "Character" lists every character of the game's folder, whatever its class, in the groups and the order of Select character ("Quick slot keys") |
+| Chosen at the start | the character the key picker showed last, while the folder has it; else the first of the list. The choice made here is not kept |
+| In every other state of the folder, and on a phone | "The game's folder is not connected. Choose the settings file of a character, and the app reads its quick slot keys from it.", then the button "Choose the character's gameVariable.xml" with the chosen file's name and size, and where the file is. The file is read in the browser (0041, row 15) |
+| Connecting from here | under the file button, "Or pick a character by its name:" with Connect folder, Allow access or Try again, as in the key picker. None in a browser that cannot open folders |
+| The table | "Keys of the quick slots on this layout": one row for each quick slot on the layout, with or without a skill, by its number: the slot's name, its skill's icon, its key now, an arrow, its key after. Two columns, one on a phone. "No key" for none |
+| A slot | takes the key the character has on that quick slot. With none on the character it ends with no key, also when the layout had one |
+| A quick slot that is not on the layout | gets no key |
+| A key a quick slot cannot have | left out: the slot ends with no key. Such a key is one the picker cannot set ("Quick slot keys"): a key that is not on the drawn keyboard, or F4, Tab, Space or left Shift with ALT |
+| The same key on two quick slots of the character | the lower slot takes it, and the higher one ends with no key: two slots of a layout never have the same key. 8 and ALT + 8 are two keys |
+| Keys left out | a message under the table, "1 key is left out" or "2 keys are left out", with one line for each: "Q2: The key with code 192 cannot be the key of a quick slot here.", "Q2: ALT + Tab cannot be the key of a quick slot here.", "Q3: 1 is also the key of Q1 on this character. Q1 keeps it." |
+| Under the table | "Only the keys of this layout change. Your game files stay as they are." |
+| Import keybinds | replaces every key of the layout with those of the table, and closes the dialog. It changes the layout as any edit: Save changes saves it, and leaving asks first |
+| Nothing would change | "The layout already has these keys. There is nothing to import.", and Import keybinds is "not available" |
+| Until the keys are read | Import keybinds is "not available". While they are read: "Reading the keys of Sample Ninja A", or "Reading the file" |
+| The keys of a character cannot be read | "The keys of Sample Ninja A could not be read." with the reason: "The ShortcutKey block is of version 14. The app knows only version 15." (0041, row 17), "The file has no ShortcutKey block.", or "Its settings file is not in the game's folder any more." |
+| A picked file cannot be used | "This file cannot be used." with the same reasons, or "The file could not be read. Choose it again." |
+| The characters cannot be read | "Your characters could not be read." with "Check that the game's folder is still there, then open this window again."; with none in the folder, "The game's folder has no character." |
+| A layout with no quick slot | "This layout has no quick slot yet. Add one to the layout first: the import sets the keys of the quick slots that are on it." |
+| Nothing is written | the app only reads the game's files here. A game file changes only when a layout is applied ("Applying a layout") |
+
+Worked example. The layout has quick slots 1, 2, 3 and 7, with 7 on quick
+slot 7. The character has 1 on quick slot 1, the key with code 192 on 2, 1
+on 3, nothing on 7, and F5 on 8. After the import the layout's `keys` is
+`{"1": {"keyCode": 49}}`: quick slot 2 has a key no quick slot can have,
+3 has the key of 1, 7 has none on the character, and 8 is not on the layout.
 
 ## Change combo and Change layout
 
@@ -651,6 +691,25 @@ or spec the user picks is saved also when it is the one found.
   builder does not keep it over a reload: it starts empty again. For now
   left so; the saved combo itself is not changed.
 
+- Import my keybinds, from
+  [decision 0041](decisions/0041-applying-a-layout-and-importing-keys.md),
+  which the owner has not accepted. Each has the default taken:
+  - Are mocks 73 to 75 approved? Default: built from as drawn.
+  - Which quick slots the import covers. Default: every quick slot on the
+    layout, with or without a skill (row 28). The other option: only those
+    with a skill.
+  - A key that is left out. Default: the slot ends with no key (row 29). The
+    other option keeps the key the layout had.
+  - The same key on two quick slots of the character. Default: the lower
+    slot takes it (row 30). The other option gives it to neither.
+  - The character chosen at the start. Default: the one the key picker
+    showed last, else the first of the list (row 31). The other option
+    chooses none.
+  - Connect folder is offered in the dialog when the folder is not connected
+    (row 32). The other option: only the file button.
+  - A character with a settings file under more than one server folder.
+    Default: the first one found is read, as the key picker does (row 33).
+    The other option refuses, as a write does.
 - What happens to a character's items when its class is changed. For now they
   keep it, also when they are for another class.
 - How a user stops using the game's folder once it is connected. Not drawn.

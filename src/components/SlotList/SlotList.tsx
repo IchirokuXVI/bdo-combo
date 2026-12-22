@@ -1,4 +1,4 @@
-import { useId } from 'react'
+import { useId, type ReactNode } from 'react'
 import { listed } from '../../data/format.ts'
 import { kindOf } from '../../data/layoutEditing.ts'
 import { Button } from '../Button/Button.tsx'
@@ -38,6 +38,8 @@ export type SlotListProps = {
     /** The key of a quick slot was pressed: opens a `KeyDialog`. */
     onPressKey: (name: string) => void
   }
+  /** A `Button` at the right of the title, for the whole list: "Import my keybinds". */
+  action?: ReactNode
 }
 
 /**
@@ -63,9 +65,9 @@ function text(slot: ListSlot, editing: boolean) {
  * its input and cooldown, or "Not used" for a slot the game hides (mock 3).
  * Slots are named as in the layout picture. Quick slots have their key at the
  * right (mock 54). With `editing`, the slots on the layout and their keys are
- * buttons (mock 37).
+ * buttons (mock 37). `action` is a button for the whole list (mock 28).
  */
-export function SlotList({ title, slots, editing }: SlotListProps) {
+export function SlotList({ title, slots, editing, action }: SlotListProps) {
   const id = useId()
   const used = slots.filter((slot) => slot.skill).length
   return (
@@ -77,6 +79,7 @@ export function SlotList({ title, slots, editing }: SlotListProps) {
             {used} of {slots.length} used.{editing && ' Press a slot to choose its skill.'}
           </p>
         </div>
+        {action}
       </div>
       <ul className={styles.list}>
         {slots.map((slot) => {

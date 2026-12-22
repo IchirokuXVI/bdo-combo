@@ -30,6 +30,7 @@ import {
   readCharacters,
   readFace,
   readKeys,
+  readSlotKeys,
   type GameCharacter,
 } from './gameCharacters.ts'
 import type { FoundCharacter } from './knownCharacters.ts'
@@ -221,6 +222,8 @@ export async function gameCharacters(): Promise<FoundCharacter[]> {
 }
 export const gameFace = (number: string) => readFace(game!, number)
 export const gameKeys = (character: GameCharacter) => readKeys(game!, character)
+/** The quick slot keys of one character, for Import my keybinds. It reads and never writes. */
+export const gameSlotKeys = (character: GameCharacter) => readSlotKeys(game!, character)
 export const keptSnapshots = async (): Promise<KeptSnapshot[]> => (await openData()).readSnapshots()
 
 // ------------------------------------------------------ applying a layout

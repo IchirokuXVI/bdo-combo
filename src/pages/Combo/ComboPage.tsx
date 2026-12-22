@@ -36,6 +36,7 @@ import { SkillDialog, type SkillChoice } from '../../components/SkillDialog/Skil
 import { SkillTextDialog, type SkillText } from '../../components/SkillTextDialog/SkillTextDialog.tsx'
 import { SlotBox } from '../../components/SlotBox/SlotBox.tsx'
 import { SlotList, type ListSlot } from '../../components/SlotList/SlotList.tsx'
+import { importKeys } from '../../data/importKeys.ts'
 import { StableLabel } from '../../components/StableLabel/StableLabel.tsx'
 import { StepTable, type ComboStep } from '../../components/StepTable/StepTable.tsx'
 import { Tabs } from '../../components/Tabs/Tabs.tsx'
@@ -55,6 +56,7 @@ import {
   type LayoutSlots,
   type SlotKind,
 } from '../../data/layoutEditing.ts'
+import { ConnectedImportDialog } from './ConnectedImportDialog.tsx'
 import { ConnectedKeyDialog, type PageKeyCharacters } from './ConnectedKeyDialog.tsx'
 import styles from './ComboPage.module.scss'
 
@@ -270,6 +272,7 @@ export function ComboPage({
   const [choosing, setChoosing] = useState(false)
   const [writing, setWriting] = useState(false)
   const [settingKey, setSettingKey] = useState(false)
+  const [importing, setImporting] = useState(false)
   const [justSaved, setJustSaved] = useState(false)
   const [notSaved, setNotSaved] = useState<NotSavedReason>()
 
@@ -524,7 +527,19 @@ export function ComboPage({
         </div>
       ))}
       <SlotList title="Cooldown slots" slots={layout.cooldownSlots} editing={listEditing} />
-      <SlotList title="Quick slots" slots={layout.quickSlots} editing={listEditing} />
+      <SlotList
+        title="Quick slots"
+        slots={layout.quickSlots}
+        editing={listEditing}
+        // The keys can only change while the layout is unlocked (decision 0037).
+        action={
+          unlocked && (
+            <Button kind="other" onClick={() => setImporting(true)}>
+              Import my keybinds
+            </Button>
+          )
+        }
+      />
     </>
   ) : (
     <div className={styles.panelMessage}>{noLayout}</div>
@@ -658,6 +673,21 @@ export function ComboPage({
             setSettingKey(false)
           }}
           onClose={() => setSettingKey(false)}
+        />
+      )}
+      {importing && unlocked && layout && (
+        <ConnectedImportDialog
+          characters={keyCharacters}
+          layout={{ class: className, spec }}
+          slots={unlocked.slots}
+          skills={Object.fromEntries(
+            layout.quickSlots.map(({ name, skill }) => [slotNumber(name), skill]),
+          )}
+          onImport={(keys) => {
+            change(importKeys(unlocked.slots, keys))
+            setImporting(false)
+          }}
+          onClose={() => setImporting(false)}
         />
       )}
       {asking === 'unlock' && layout && editing?.kind === 'ready-made' && (

@@ -8,7 +8,7 @@ Where the design and a spec disagree, the spec wins.
 ## Reading it
 
 - **To look at it:** open a page in a browser. Make the window 1440 px wide,
-  390 for the phone pages (15, 16, 25, 50, 51, 52, 59, 68, 72), or 844 x 390 for page 26.
+  390 for the phone pages (15, 16, 25, 50, 51, 52, 59, 68, 72, 75), or 844 x 390 for page 26.
 - **To build from it:** read the page's HTML. Spacing and layout are in the
   styles; shared values are in
   [design-standard.md](../../specs/design-standard.md). Build shared
@@ -44,6 +44,15 @@ each. Screen 71 is not a page
 of the app: it collects the states of the dialog and the message in the
 Library.
 
+Screens 73 to 75 are Import my keybinds as it is built, where screen 28
+does not draw it. They were drawn while the owner was away, from the same
+`proposed` decision: the owner has not approved them yet. Screen 28 is
+approved and stays the target for the dialog with a character chosen; in the
+built dialog the table's title is "Keys of the quick slots on this layout".
+Screen 73 is the dialog with no folder, after the user chose a file. Screen
+74 is not a page of the app: it collects the other states of the dialog.
+Screen 75 is the dialog on a phone, which has no folder.
+
 The combos, layouts and numbers shown are examples. Some of them (Easy loop,
 Cancel loop and others) are no longer in the data. Real content comes from
 `combos.json` and `layouts.json`
@@ -78,7 +87,7 @@ Every screen also needs [app-screens.md](../../specs/app-screens.md),
 | Backups | 46, 47, 48, 49, 51 | 0032 |
 | Library, phone | 50 | 0012, 0034 |
 | Applying a layout | 7, 8, 32, 69, 70, 71, 72 | 0012, 0014, 0020, 0033, 0041 (`proposed`) |
-| Importing keybinds | 28 | 0014 |
+| Importing keybinds | 28, 73, 74, 75 | 0014, 0037, 0041 (`proposed`) |
 | Changing the combo or the layout | 9, 17 | 0013 |
 | Combo builder | 5, 20, 21, 22, 60 to 68 | 0013, 0016, 0039, 0040 |
 | Design standard | 27 | 0019 |
