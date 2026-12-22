@@ -57,8 +57,9 @@ decided yet: the project name.
   shows its usual input, as if no skill came before it. The user can choose
   another input for a skill, or write a note instead. Decided 2026-12-19.
 - Every combo shows its DPS (total damage / total time), its total damage
-  and the DPS of each skill inside it. Some combos also show the DPS of
-  their first 10 s. Decided 2026-12-15.
+  and the DPS of each skill inside it. Decided 2026-12-15. The DPS of a
+  combo's first 10 s is not shown: the page already draws the damage over
+  time. Decided 2026-12-22.
 - A skill's timing is stored per variant (the skill with what comes before
   and after it); variants mostly change the time, sometimes the damage or
   buffs. A skill may be used during its cooldown at its reduced damage:

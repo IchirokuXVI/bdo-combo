@@ -31,6 +31,13 @@ import { useSkillTable } from '../../data/skillVersions.ts'
 import { isSavedId } from '../../data/links.ts'
 import { itemPath } from '../../data/browse.ts'
 import { savedCopy } from '../../data/savedRecords.ts'
+import {
+  APP_SCREENSHOTS,
+  bestScreenshot,
+  shapeOf,
+  sizeText,
+  userScreen,
+} from '../../data/appScreenshots.ts'
 import { chooseScreenshot, useScreenshot } from '../../data/screenshot.ts'
 import { useSaved } from '../../data/savedStore.ts'
 import { useKeyboard } from '../../data/userKeyboard.ts'
@@ -47,6 +54,13 @@ const base = import.meta.env.BASE_URL
 /** The phone layout has no picture to edit, and no Lock. */
 const onPhone = () => window.matchMedia('(max-width: 767px)').matches
 
+const screenshotOptions = APP_SCREENSHOTS.map((one) => ({ id: one.id, label: sizeText(one) }))
+/** What Automatic uses on this screen: "3440 x 1440, 21:9". None while the app has no screenshot. */
+function automaticText(): string | undefined {
+  const best = bestScreenshot(APP_SCREENSHOTS, userScreen())
+  return best && `${sizeText(best)}, ${shapeOf(best)}`
+}
+
 /** The page with its tab kept in the address, as `?tab=layout`. */
 function PageWithTab(
   props: Omit<
@@ -57,7 +71,7 @@ function PageWithTab(
   },
 ) {
   const { from, ...page } = props
-  const { choice, picture } = useScreenshot()
+  const { choice, resolution, picture } = useScreenshot()
   const keyboard = useKeyboard()
   const folder = useFolder()
   const keyCharacter = useKeyCharacter()
@@ -98,6 +112,9 @@ function PageWithTab(
       }
       screenshot={{
         current: choice,
+        screenshots: screenshotOptions,
+        automatic: automaticText(),
+        resolution,
         onUse: chooseScreenshot,
         onRemove: picture && (() => void chooseScreenshot('none')),
       }}

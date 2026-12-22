@@ -115,11 +115,10 @@ Also from building it (agent, 2026-12-19):
 
 ## Skills in a layout of a class with no research
 
-Built by an agent on 2026-12-22 while the owner was away, from
-[decision 0027](decisions/0027-combos-and-layouts-without-skill-data.md),
-point 1, which is accepted, and from
-[decision 0042](decisions/0042-skills-in-a-layout-of-any-class.md), which is
-`proposed`. A class with no research is one with no `combos.json`, such as
+From [decision 0027](decisions/0027-combos-and-layouts-without-skill-data.md),
+point 1, and
+[decision 0042](decisions/0042-skills-in-a-layout-of-any-class.md), which
+the owner accepted on 2026-12-22. A class with no research is one with no `combos.json`, such as
 "Kunoichi, Awakening" or "Ninja, Awakening". The window is the one of mocks
 30 and 33; no mock draws it for such a class.
 
@@ -147,22 +146,39 @@ that class has a `combos.json`.
 
 ## Screenshots to take
 
-| Screenshot | Shape | Share of Steam PCs (%) | Why |
-|---|---|---|---|
-| 1920 x 1080 | 16:9 | 51.56 | |
-| 2560 x 1440 | 16:9 | 22.92 | |
-| 3840 x 2160 | 16:9 | 5.13 | |
-| 3440 x 1440 | 21:9 | 3.25 | the saved one shows the UI, take it again |
-| 1366 x 768 | 16:9 | 2.17 | small laptops |
-| 2560 x 1080 | 21:9 | 0.67 | the other common 21:9 |
+| Screenshot | Shape | Share of Steam PCs (%) | In the app | Why |
+|---|---|---|---|---|
+| 1920 x 1080 | 16:9 | 51.56 | yes | |
+| 2560 x 1440 | 16:9 | 22.92 | yes, to take again | a guild member's name is blurred in it (owner, 2026-12-22) |
+| 3840 x 2160 | 16:9 | 5.13 | still to take | until then it gets 2560 x 1440, made bigger |
+| 3440 x 1440 | 21:9 | 3.25 | yes | |
+| 1366 x 768 | 16:9 | 2.17 | still to take | small laptops; until then it gets 1600 x 900, made smaller |
+| 2560 x 1080 | 21:9 | 0.67 | still to take | the other common 21:9; until then it gets 3440 x 1440, made smaller |
+| 1600 x 900 | 16:9 | 0.66 | yes, to take again | not in the list of 2026-12-17; the owner took it with the others. A guild member's name is blurred in it (owner, 2026-12-22) |
 
-Accepted by the owner on 2026-12-17, who takes them. They show no game UI, as
-Ctrl + U does in the game ([decision 0025](decisions/0025-screenshots-without-game-ui.md)).
-They cover 85.70% of Steam PCs (`computed` from
-[screen-resolutions.md](../docs/research/screen-resolutions.md)). 1600 x 900
-(0.66%) and 1280 x 720 (0.21%) are left out. 16:10 screens, such as
+The list was accepted by the owner on 2026-12-17, who takes them. The owner
+took four on 2026-12-18 (EU, Heidel), and they are in the app since
+2026-12-22. What they may show is in
+[decision 0045](decisions/0045-what-a-screenshot-may-show.md): the game UI
+that cannot be hidden, NPC names, the owner's own names, those of the
+owner's family characters and the owner's guild name over the owner's own
+character; no chat and no other player's name. The six of the first list cover 85.70% of Steam PCs
+(`computed` from
+[screen-resolutions.md](../docs/research/screen-resolutions.md)); the four
+in the app have the resolution of 78.39% (`computed`, the sum of their
+shares above). 1280 x 720 (0.21%) is left out. 16:10 screens, such as
 2560 x 1600 (5.66%) and 1920 x 1200 (3.09%), get black bars
 ([decision 0017](decisions/0017-screenshots-per-resolution.md)).
+
+| File | Is |
+|---|---|
+| `docs/research/ui-layout/screenshots/<width>x<height>.webp` | the screenshot, WebP of quality 60, made from the owner's PNG with ImageMagick. The PNGs are not in the repository |
+| `…/<width>x<height>-small.webp` | the copy for the cards, half as wide, quality 80 |
+
+`src/data/appScreenshots.ts` finds them by their names: a new pair of files
+is a new screenshot of the app, with no other change. In 2560 x 1440 and
+1600 x 900 the name of a guild member beside an NPC is blurred (decision
+0045); the owner takes those two again.
 
 ## Details that come from the approved mocks
 
@@ -201,7 +217,7 @@ can still change.
 | A slot with a skill is shown in game when the layout is applied, even if the game had it hidden | Layout tab, Apply layout |
 | A layout with duplicates can still be saved; the Library says why it cannot be applied | Layout tab, Library |
 | The quickslot choice also writes the keys; without it no key is written | Apply layout |
-| Until a screenshot with no game UI is in the repository, a card's miniature and every layout view draw the icons on a flat background (Raised), unless the user chose an own image ("The screenshot" below). Owner, 2026-12-18 | Browse, combo page, full screen |
+| A card's miniature and every layout view draw the icons on the screenshot of "The screenshot" below. They draw them on a flat background (Raised) when the user removed the screenshot, and until the choice is read when the app starts. Owner, 2026-12-18, for the flat background; the app has screenshots since 2026-12-22 | Browse, combo page, full screen |
 | The screenshot is one choice for the whole app, not one per layout: changing or removing it does so behind every layout, also on the cards. Owner, 2026-12-19 | layout options, Change screenshot |
 | Layout changes are not saved as they are made. Lock keeps unsaved changes, and "Save changes" stays. Leaving the page with unsaved changes asks "Discard your changes?", with Cancel and Discard. Owner, 2026-12-19 | layout editing |
 | Unlocking a ready-made layout on a ready-made combo's page saves a copy linked to that combo and opens the copy's own page, unlocked. On a saved combo's page, the page stays and its link moves to the copy. Owner, 2026-12-19 | Unlock an unsaved layout |
@@ -312,6 +328,8 @@ back to the start is written on its first skill that has a time (step 1,
 unless the combo starts with skills with no timings): "A wait was added
 before the loop starts again.", with the same second sentence; that skill,
 selected, then says "Takes 0.19 s. Waits 6.3 s for the restart" (mock 61).
+The first skill says it though the strip draws the wait at the end: the
+owner agreed on 2026-12-22.
 
 What the bar says of the selected skill. Every time comes from the DPS
 method:
@@ -347,7 +365,7 @@ skill with no time is not one of them.
 | Search | "Search strings and skills"; "Search skills" for a class with no strings. A list with no match says "None has that name." |
 | Changing the class | "Replace the combo you are building?", "Changing the class to Kunoichi, Awakening empties it. Undo cannot bring it back.", Cancel and Change class |
 | The combo's icons | in columns of one icon's width, spread with the space between them; a short last row lines up with the rows above; a wait is an item of its own |
-| A loop's wait back to the start | drawn after the last skill, before "Back to 1"; saved as `~` on the first skill, or on the first skill with a time when the combo starts with skills that have none |
+| A loop's wait back to the start | drawn after the last skill, before "Back to 1": in the interface it goes at the end (owner, 2026-12-22). Where the code and the saved `seq` keep it is free, the owner said the same day; they keep it as `~` on the first skill, as `combos.json` does, or on the first skill with a time when the combo starts with skills that have none. Decision 0040, point 8, says "on the first skill"; the two differ only for such a combo |
 | Side column | Buffs, then Checks under it |
 
 ### The lists
@@ -498,12 +516,12 @@ Agent, 2026-12-20, from the build: the texts of the last four rows, the dot,
 
 ## Import my keybinds
 
-Built by an agent on 2026-12-22 while the owner was away, from decisions
-[0014](decisions/0014-user-can-change-quickslot-keybinds.md), point 3, and
-[0037](decisions/0037-quick-slot-keys.md), which are accepted, and from
-[decision 0041](decisions/0041-applying-a-layout-and-importing-keys.md),
-rows 15 to 17 and 28 to 34, which is `proposed`. Mock 28 is approved. Mocks
-73 to 75 draw what it lacks; the owner has not approved them yet. The rules
+From decisions
+[0014](decisions/0014-user-can-change-quickslot-keybinds.md), point 3,
+[0037](decisions/0037-quick-slot-keys.md) and
+[0041](decisions/0041-applying-a-layout-and-importing-keys.md),
+rows 15 to 17 and 28 to 34. Mock 28 is approved. Mocks
+73 to 75 draw what it lacks; the owner approved them on 2026-12-22. The rules
 are in `src/data/importKeys.ts`.
 
 | Detail | Rule |
@@ -513,7 +531,7 @@ are in `src/data/importKeys.ts`.
 | With the folder connected | the field "Character" lists every character of the game's folder, whatever its class, in the groups and the order of Select character ("Quick slot keys") |
 | Chosen at the start | the character the key picker showed last, while the folder has it; else the first of the list. The choice made here is not kept |
 | In every other state of the folder | "The game's folder is not connected. Choose the settings file of a character, and the app reads its quick slot keys from it.", then the button "Choose the character's gameVariable.xml" with the chosen file's name and size, and where the file is. The file is read in the browser (0041, row 15) |
-| Connecting from here | under the file button, "Or pick a character by its name:" with Connect folder, Allow access or Try again, as in the key picker. None in a browser that cannot open folders. Connect folder explains first, over this dialog: after Cancel the chosen file and its table are still there |
+| Connecting from here | under the file button, "Or pick a character by its name:" with Connect folder, Allow access or Try again, as in the key picker. None in a browser that cannot open folders. Connect folder explains first, in place of this dialog; after Cancel the dialog is back with the chosen file and its table still there ("One dialog at a time") |
 | On a phone | not reached: a phone has no Unlock, so the button never shows. The one-column dialog of mock 75 shows only when a wide window with the layout unlocked is made narrower than 768 px |
 | The table | "Keys of the quick slots on this layout": one row for each quick slot on the layout, with or without a skill, by its number: the slot's name, its skill's icon, its key now, an arrow, its key after. Two columns, one in a window as narrow as a phone. "No key" for none |
 | A slot | takes the key the character has on that quick slot. With none on the character it ends with no key, also when the layout had one |
@@ -564,8 +582,8 @@ One choice for the whole app, kept in this browser. Mock 24.
 
 | Choice | Shows |
 |---|---|
-| Automatic, at the start | the best screenshot of the app for the user's screen; with none in the app, the flat background |
-| Pick another resolution | one of the app's screenshots; "not available" while there is none |
+| Automatic, at the start | the best screenshot of the app for the user's screen, and the row says which: "The best fit for your screen. Now 3440 x 1440, 21:9."; with none in the app, the flat background |
+| Pick another resolution | one of the app's screenshots, chosen in a field "Resolution" under the rows, the biggest first; it is shown in its own resolution. With none chosen, "Use screenshot" says "No resolution chosen". "not available" while the app has none |
 | My own image | the user's file, in its own resolution |
 | Removed | the flat background |
 
@@ -576,11 +594,26 @@ One choice for the whole app, kept in this browser. Mock 24.
 - A file that is not a picture, or that the browser has no room for, changes
   nothing, and the dialog says why. Choosing anything else removes the own
   image from the browser.
-- Automatic, when no screenshot has the user's resolution (owner, 2026-12-19;
-  not built, there are no screenshots yet): the nearest shape first (16:9 or
-  21:9), then the smallest that is at least as big as the screen, else the
-  biggest. It is scaled to the user's screen, which is `screen.width` and
-  `screen.height` times `devicePixelRatio`.
+- Automatic, when no screenshot has the user's resolution (owner,
+  2026-12-19): the nearest shape first (16:9 or 21:9), then the smallest
+  that is at least as big as the screen, else the biggest. It is scaled to
+  the user's screen, which is `screen.width` and `screen.height` times
+  `devicePixelRatio`. Agent, 2026-12-22, from the build: a screen is the
+  shape its width / height is nearer to, so under 2.056 it is 16:9; and the
+  picture is scaled whole, by the smaller of screen width / picture width
+  and screen height / picture height, so a screen of another shape has
+  black bars (decision 0017, point 3).
+
+| Screen | Screenshot | Drawn as |
+|---|---|---|
+| 1920 x 1080 | 1920 x 1080 | 1920 x 1080 |
+| 1366 x 768 | 1600 x 900 | 1365 x 768 |
+| 3840 x 2160 | 2560 x 1440 | 3840 x 2160 |
+| 2560 x 1080 | 3440 x 1440 | 2560 x 1072 |
+| 1920 x 1200 (16:10) | 2560 x 1440 | 1920 x 1080 |
+
+- The screen is read when the app starts and when the choice changes. A
+  window moved to another screen keeps its picture until then.
 
 ## The game's folder, characters and backups
 
@@ -616,6 +649,7 @@ Added while building it, 2026-12-19 (agent):
 | A folder that is no longer the game's, because it was moved or deleted, counts as not connected, so another can be chosen | Library |
 | Files in the folder that could not be used are counted in a message under the bar | Library |
 | After Choose folder from Characters or Backups, that dialog opens again | Connect folder |
+| One dialog at a time (owner, 2026-12-22): no dialog ever shows on top of another. A dialog that offers Connect folder (Characters, Backups, the key picker, Import my keybinds) is replaced by the dialog that explains it; Cancel, and Choose folder once it worked, bring the first dialog back; Import my keybinds comes back with its chosen file and table. A wrong folder replaces it the same way. The same holds wherever a dialog opens another | every dialog |
 | A name is saved when the field is left, with Enter, and when the dialog is closed, with or without a class. A name can be emptied again | Characters |
 | While access is needed again or the last copy failed, Characters and Backups offer the bar's button in place of Connect folder | Characters, Backups |
 | An earlier version that can bring nothing back, such as the empty one of the first day, is not listed. One with only links says "only links" | Backups |
@@ -624,16 +658,16 @@ Added while building it, 2026-12-19 (agent):
 
 ## Applying a layout
 
-Built by an agent on 2026-12-22 while the owner was away, from the accepted
-decisions [0002](decisions/0002-ui-layout-editing.md),
+From decisions [0002](decisions/0002-ui-layout-editing.md),
 [0005](decisions/0005-saved-ui-designs.md),
 [0012](decisions/0012-library-save-and-apply.md),
 [0014](decisions/0014-user-can-change-quickslot-keybinds.md),
-[0033](decisions/0033-game-folder-from-the-browser.md) and
-[0034](decisions/0034-saved-once-for-several-characters.md), and from
-[decision 0041](decisions/0041-applying-a-layout-and-importing-keys.md),
-which is `proposed`. Mocks 69 to 72 draw it; the owner has not approved them
-yet. What is written into which file, and the write itself, are in
+[0033](decisions/0033-game-folder-from-the-browser.md),
+[0034](decisions/0034-saved-once-for-several-characters.md) and
+[0041](decisions/0041-applying-a-layout-and-importing-keys.md), which the
+owner accepted on 2026-12-22. Mocks 69 to 72 draw it; the owner approved
+them the same day, 69 with changes to its texts, which this table has. What
+is written into which file, and the write itself, are in
 [applying-a-layout.md](applying-a-layout.md).
 
 | Detail | Rule |
@@ -643,20 +677,20 @@ yet. What is written into which file, and the write itself, are in
 | With the folder connected | the app writes the files |
 | In every other state of the folder, and on a phone | by hand: the same dialog, with file buttons in place of the folder |
 | Title and line | "Apply layout", then the layout's name; from a combo, `<layout>, from "<combo>"` |
-| Which game layout | "Which game layout should it overwrite?": General (in use), Preset 1, Preset 2, Preset 3, two a row. General at the start (decision 0005). With a preset, a quiet line: "Writing a preset was not tried in the game yet." |
+| Which game layout | "Which game layout should it overwrite?": General (in use), Preset 1, Preset 2, Preset 3, two a row. General at the start (decision 0005). Nothing is said about a preset not having been tried in the game (owner, 2026-12-22) |
 | Spacing | Rows and Columns steppers, 0% to 100% in steps of 5%. They start on what the layout view had last in this browser tab, else 0%. The places are written with that spacing |
 | Screen, with the folder | read from `GameOption.txt` when the dialog opens and shown as text: "3440 x 1440, interface scale 100%". While it is read: "Reading it from the game's folder", and Apply layout is "not available" |
 | Screen, by hand, or when the folder's file has no size | three fields: Width (px), Height (px), Interface scale (%). They start on the browser's own screen (`screen.width` and `height` times `devicePixelRatio`) and 100. Anything but whole numbers above 0 (the scale may have decimals) shows "Type whole numbers above 0." and the action is "not available" |
-| Another screen than 3440 x 1440 at 100% | a quiet line: "Only 3440 x 1440 at 100% was tried in the game." |
-| The two choices | toggles, both off at the start: "Also overwrite the cooldown slots on my character", "Also overwrite the quick slots and their keys" |
+| Another screen than 3440 x 1440 at 100% | nothing is said (owner, 2026-12-22) |
+| The two choices | toggles, both off at the start: "Overwrite the cooldown slots on my character", "Overwrite the quick slots and their keys" (owner, 2026-12-22: no "Also" in front) |
 | A skill of those slots has no number | that choice is "not available", with the reason under it: "The app does not know the game's number of Ghost Step." |
-| Character, with the folder | a field, shown only while a choice is on. It lists the item's own characters first, then the other characters of the layout's class that can be picked (decision 0034). The first of the list is chosen at the start. With none, both choices are "not available": "Name a character of this class first, in Characters." |
+| Character, with the folder | a field, shown only while a choice is on. It lists every character, in the groups of the key picker ("Quick slot keys"), whoever the item is for. None is chosen at the start, and the field says "Choose a character", unless exactly one character has, for sure, the class and the spec of the layout (owner, 2026-12-22: "Class and spec"): that one is chosen, also when the characters are read after the dialog opened. Apply layout is "not available" until one is chosen (owner, 2026-12-22). With no character at all, both choices are "not available": "The game's folder has no character yet." |
 | Character, by hand | the file the user picks is the character |
 | Account, with the folder | the character's account, when a character is chosen. Else the only account of the folder. With more than one account and no character, a field "Account" lists the account numbers, those of the item's own characters first, with "Choose an account" and nothing chosen at the start; Apply layout is "not available" until one is chosen. The app never guesses an account |
 | The folder could not be read when the dialog opened | "The game's folder could not be read." with "Close this and try again. If it keeps failing, connect the folder again." Apply layout is "not available" |
-| "Is the game closed?", with the folder | one tick box, "Black Desert is closed", not ticked at the start, with "If the game is open, it writes its own layout over this one when it closes." Apply layout is "not available" until it is ticked (decision 0033, point 4) |
+| "Is the game closed?", with the folder | one tick box, "Black Desert is closed", not ticked at the start, with "The game must be closed. While it is open, the new layout does not show, and the game writes its own settings over this change when it closes." (owner, 2026-12-22). Apply layout is "not available" until it is ticked (decision 0033, point 4) |
 | Files, by hand | "Choose your gamevariable.xml", and while a choice is on, "Choose the character's gameVariable.xml". Each shows the chosen file's name and size, and where to find it. A file the app cannot write into, or one not named gamevariable.xml (in any case), shows "This file cannot be used." with the reason. "Prepare the files" is "not available" while a file is missing, refused or still being checked |
-| The summary | one quiet paragraph that says exactly what is written, such as: "This writes the places of the 31 slots the layout uses to Preset 1, and hides the other 9. On Sample Ninja A it puts a skill in 18 cooldown slots and 13 quick slots, and sets the key of 3 quick slots. Every other slot and key of the character stays as it is. A copy of each file is kept first, in bdo-combo-data\game-backups." A slot the layout does not use is only hidden; its place is not written. With several accounts it says "to Preset 1 of account 1000001", or "of the account you choose" until one is chosen. A layout with no skill: "This hides all 40 slots in General: the layout has a skill in none of them." By hand it says "In the character's file" and ends "Nothing on your disk changes until you put the downloaded files in place." |
+| The summary | one quiet paragraph that says exactly what is written, such as: "This writes the places of the 31 slots the layout uses to Preset 1, and hides the other 9. On Sample Ninja A it puts a skill in 18 cooldown slots and 13 quick slots, and sets the key of 3 quick slots. It empties the other 2 cooldown slots, and deletes the notes it can find for them. Every other quick slot and key of the character stays as it is. A copy of each file is kept first, in bdo-combo-data\game-backups." The sentence "It empties" shows only with the cooldown slots on and fewer than 20 of them in the layout (owner, 2026-12-22: such slots are emptied). The last sentence about the character is, with only the cooldown slots on, "The quick slots and keys of the character stay as they are.", and with only the quick slots on, "Every other slot and key of the character stays as it is." A slot the layout does not use is hidden; its place is not written. With several accounts it says "to Preset 1 of account 1000001", or "of the account you choose" until one is chosen. A layout with no skill: "This hides all 40 slots in General: the layout has a skill in none of them." By hand it says "In the character's file" and ends "Nothing on your disk changes until you put the downloaded files in place." |
 | A picked file that can no longer be read, by hand | "The file could not be read." with "Choose it again." |
 | The buttons | Cancel, and "Apply layout" with the folder or "Prepare the files" by hand |
 | Applied | the dialog closes, and a message above the Library's cards says "Applied to Preset 1 of account 1000001, and to Sample Ninja A." then "Start the game to see it. The files as they were are in bdo-combo-data\game-backups\2026-12-22 21-14-05." The account's number is always in it. It stays until closed, or until Apply layout is pressed again |
@@ -725,16 +759,13 @@ or spec the user picks is saved also when it is the one found.
   left so; the saved combo itself is not changed.
 
 - Skills in a layout of a class with no research, from
-  [decision 0042](decisions/0042-skills-in-a-layout-of-any-class.md), which
-  the owner has not accepted. Each has the default taken:
+  [decision 0042](decisions/0042-skills-in-a-layout-of-any-class.md). The
+  owner accepted it on 2026-12-22 without speaking of these; each has the
+  default taken:
   - Which skills the window lists. Default: one row for each skill, as the
     combo builder (row 1). The other option: every rank of every skill.
   - What the slot saves. Default: the skill number, as text (row 2). The
     other option: the name.
-  - A quick slot. The app does not know which skills of such a class the
-    game allows in one. Default: every skill is listed, and the window says
-    so (row 3). The other option lists none, as decision 0020, point 3, read
-    by the letter.
   - Step of a combo and slot of a layout. Default: a step lights the slot
     that holds the same number (row 6). The other option matches by name, so
     another rank lights it too.
@@ -742,15 +773,16 @@ or spec the user picks is saved also when it is the one found.
     for the Library when a card names such a skill (row 8). The other
     option reads it with every page.
   - A class that later gets its `combos.json`: its saved layouts and combos
-    hold numbers, and the class then has codes. Default: nothing is
-    converted yet ([saved-data.md](saved-data.md), "Open questions").
+    hold numbers, and the class then has codes. They must be converted, or
+    still open, before that research ships (owner, 2026-12-22;
+    [saved-data.md](saved-data.md), "Old formats"). Not built yet.
   - No mock draws the window for such a class. Default: mocks 30 and 33,
     with the number in place of the icon. The other option: a drawing first.
 
 - Import my keybinds, from
-  [decision 0041](decisions/0041-applying-a-layout-and-importing-keys.md),
-  which the owner has not accepted. Each has the default taken:
-  - Are mocks 73 to 75 approved? Default: built from as drawn.
+  [decision 0041](decisions/0041-applying-a-layout-and-importing-keys.md).
+  The owner accepted it on 2026-12-22 without speaking of these; each has
+  the default taken:
   - Which quick slots the import covers. Default: every quick slot on the
     layout, with or without a skill (row 28). The other option: only those
     with a skill.

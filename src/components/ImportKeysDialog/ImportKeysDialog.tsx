@@ -36,7 +36,17 @@ export type ImportFrom =
       onRead: (file: File) => Promise<KeysRead>
       /** The button that connects the folder, when this browser can. */
       connect?: ReactNode
+      /**
+       * What this dialog had when it was open last, so that it comes back as
+       * it was: Connect folder takes its place, and Cancel there brings it
+       * back (one dialog at a time). Keep what `onKeep` gives.
+       */
+      kept?: ImportKept
+      onKeep?: (kept: ImportKept) => void
     }
+
+/** The file the user chose, and what was read from it. */
+export type ImportKept = { file?: File; read?: Read }
 
 export type ImportKeysDialogProps = {
   /** The quick slots on the layout, with the keys the layout has now. */
@@ -66,8 +76,9 @@ export function ImportKeysDialog({ slots, skills, from, onImport, onClose }: Imp
   const groups = folder && typeof from.groups === 'object' ? from.groups : []
   const everyone = groups.flatMap((group) => group.characters)
   const [picked, setPicked] = useState<string>()
-  const [file, setFile] = useState<File>()
-  const [read, setRead] = useState<Read>()
+  const start = from.by === 'file' ? from.kept : undefined
+  const [file, setFile] = useState(start?.file)
+  const [read, setRead] = useState(start?.read)
 
   const number = picked ?? (folder ? from.start : undefined)
   const character = everyone.find((one) => one.number === number) ?? everyone.at(0)
@@ -79,6 +90,10 @@ export function ImportKeysDialog({ slots, skills, from, onImport, onClose }: Imp
     fromNow.current = from
     everyoneNow.current = everyone
   })
+  useEffect(() => {
+    const way = fromNow.current
+    if (way.by === 'file') way.onKeep?.({ file, read })
+  }, [file, read])
   useEffect(() => {
     if (source === undefined) return
     let closed = false
