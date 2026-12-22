@@ -1,8 +1,8 @@
 import type { ScreenshotPicture } from './screenshotContext.ts'
 
 /**
- * A drawn picture for the stories, not a screenshot: the repository has none
- * without the game's UI yet (decision 0025). The cross is the screen centre.
+ * A drawn picture for the stories, not a screenshot, so that a story does
+ * not depend on the user's screen. The cross is the screen centre.
  */
 export function sampleScreenshot(width: number, height: number): ScreenshotPicture {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">

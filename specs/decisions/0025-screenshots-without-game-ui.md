@@ -1,6 +1,6 @@
 # 0025: Screenshots in the project show no game UI
 
-Status: accepted
+Status: superseded by 0043
 Date: 2026-12-17
 Decided by: project owner
 
