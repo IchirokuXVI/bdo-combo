@@ -327,3 +327,14 @@ change to the shape comes with, in the same change:
 Skill codes and the ids of ready-made combos and layouts are in users' files.
 Renaming or removing one counts as a change of shape, and a code is never used
 again for another skill.
+
+## Open questions
+
+- A class with no `combos.json` saves skill numbers in its combos and
+  layouts (`proposed`
+  [decision 0042](decisions/0042-skills-in-a-layout-of-any-class.md)). When
+  such a class later gets its `combos.json`, the class has codes and the
+  saved items still hold numbers. Default taken: nothing is converted yet,
+  and no rule says how such an item is then shown or edited. The other
+  option: a converter from numbers to codes, as "Old formats" describes,
+  once those rules start.

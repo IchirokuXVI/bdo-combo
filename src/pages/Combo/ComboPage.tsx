@@ -90,6 +90,8 @@ export type PageLayout = {
   duplicates: readonly { name: string; slots: readonly string[] }[]
   /** Every skill a slot can show. None while they are still being read. */
   skills?: readonly SkillChoice[]
+  /** Given when the skills could not be read: reads them again. */
+  onReadSkills?: () => void
 }
 
 /** What the page shows of one combo or layout, from the data. */
@@ -636,6 +638,7 @@ export function ComboPage({
           slot={selected.name}
           slots={layout.slots}
           skills={layout.skills}
+          onReadAgain={layout.onReadSkills}
           onChoose={(code) => {
             change(setSkill(unlocked.slots, selected.name, code))
             setChoosing(false)

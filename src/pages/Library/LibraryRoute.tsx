@@ -84,7 +84,7 @@ export function LibraryRoute() {
   const folder = useFolder()
   const characters = useCharacters(records)
   // The table of every skill is large: only a card that names a skill number needs it.
-  const table = useSkillTable(cardsNameSkillNumbers(records))
+  const { table } = useSkillTable(cardsNameSkillNumbers(records))
   const items = useMemo(
     () => libraryItems(records, characters, table),
     [records, characters, table],

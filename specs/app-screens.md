@@ -129,10 +129,11 @@ point 1, which is accepted, and from
 | A row | the skill's name, with its number where a skill with research has its icon, and the slots it is already in. The search matches the name |
 | What the slot saves | the skill number, as text ([saved-data.md](saved-data.md)). A layout holds only codes or only numbers, never both |
 | A quick slot | every skill is listed. The line under the title says "Choose the skill this slot shows. The app does not know which of these the game allows in a quick slot." |
-| A class with no skill in the table | "No skills for this class yet." |
-| Until the table is read | "Reading the skills of this class", and no search field |
+| A class with no skill in the table | "No skills for this class yet.", and no line about quick slots |
+| Until the table is read | "Reading the skills of this class", with no search field and no line about quick slots |
+| The table could not be read | in place of the list: "The skills of this class could not be read." with "Check your connection, then try again. If it keeps failing, reload the page." and the button "Try again", which reads it again; while it does, "Reading the skills of this class". The slots keep showing their numbers. A read that failed is not kept, so opening the page again also tries again |
 | What a slot shows | the name from `skill-classes.json`, wherever a skill's name shows: the list of slots, the box beside a slot, every message, the windows of a slot and what screen readers hear of the picture. With no name in the table, the number. The picture, the cards and the full screen draw the number where an icon would be. No input and no cooldown |
-| What screen readers hear of a slot with no icon | the code or number that is drawn, after the slot's name: "C1, 2124, Sah Spree of Sonan IV", and "C19, BO, Boss Slaughter" for a skill with research whose icon is missing. On a button the name so holds what is drawn on it. Not said again when the number is all there is: "C1, 2124" |
+| What screen readers hear of a slot with no icon | the code or number that is drawn, after the slot's name: "C1, 2124, Sah Spree of Sonan IV", and "C19, BO, Boss Slaughter" for a skill with research whose icon is missing. On a button the name so holds what is drawn on it. Not said again when the number is all there is: "C1, 2124". The same in the list of slots, where such a skill has its number as its name and an empty box beside it, so the number is there once |
 | The same skill in two cooldown slots | found by the number: "Sah Spree of Sonan IV is in cooldown slots C1 and C2." The Library's card names it too |
 | Step of a combo and slot of a layout | a step lights the first slot that holds the same number |
 | Applying such a layout | the number is written as it is ([applying-a-layout.md](applying-a-layout.md), "The number of a skill") |
@@ -241,7 +242,7 @@ can still change.
 | Full screen is a view over the whole window inside the app, closed with Close or Escape, not the browser's full screen mode. Owner, 2026-12-18 | full screen |
 | Share is "not available" until it is built. Owner, 2026-12-18. "Open in combo builder" shows where the page has a combo, on a combo's page and on a layout's: a layout with no combo has no such button, as mock 36 | combo page |
 | A combo with a time for some of its skills says so under its figures: "2 skills have no timings. They add no time and no damage." ([dps-method.md](dps-method.md), "What is shown when data is missing") | Combo tab |
-| A combo or a layout of skill numbers (a class with no research) shows each skill by its name in `skill-classes.json`, which is loaded only for the page of a saved item of such a class. Until it is loaded, and for a number it does not have, the number shows ([decision 0027](decisions/0027-combos-and-layouts-without-skill-data.md)). The rest is in "Skills in a layout of a class with no research" | page of a saved item |
+| A combo or a layout of skill numbers (a class with no research) shows each skill by its name in `skill-classes.json`, which is loaded only when it is needed ("Skills in a layout of a class with no research", "When the table is read"). Until it is loaded, and for a number it does not have, the number shows ([decision 0027](decisions/0027-combos-and-layouts-without-skill-data.md)). The rest is in "Skills in a layout of a class with no research" | page of a saved item |
 | A loop saved from the combo builder is scored as any loop of our own ([dps-method.md](dps-method.md), "Window"), so its page, and its card in Change combo, show its DPS and duration. B3 and B4 keep their timings off | combo page, Change combo |
 | The number on a used icon is its cooldown's seconds left, rounded up. Mock 2 at 2.40 s: Beheading the Dead started at 0.00 s with a 10 s cooldown, 7.60 s left, shows 8; Shuriken Malice started at 0.24 s with 4 s, 1.84 s left, shows 2 | layout view |
 | The change after each step's "Combo DPS so far" is `so_far(n) / so_far(n − 1) − 1`, one decimal, with its sign; step 1 has none. Mock 2: 117,143 / 156,735 − 1 = −25.3% | Combo tab |
@@ -501,7 +502,7 @@ Built by an agent on 2026-12-22 while the owner was away, from decisions
 [0014](decisions/0014-user-can-change-quickslot-keybinds.md), point 3, and
 [0037](decisions/0037-quick-slot-keys.md), which are accepted, and from
 [decision 0041](decisions/0041-applying-a-layout-and-importing-keys.md),
-rows 15 to 17 and 28 to 33, which is `proposed`. Mock 28 is approved. Mocks
+rows 15 to 17 and 28 to 34, which is `proposed`. Mock 28 is approved. Mocks
 73 to 75 draw what it lacks; the owner has not approved them yet. The rules
 are in `src/data/importKeys.ts`.
 
@@ -740,6 +741,9 @@ or spec the user picks is saved also when it is the one found.
   - When the table is read. Default: only for the page of such an item, and
     for the Library when a card names such a skill (row 8). The other
     option reads it with every page.
+  - A class that later gets its `combos.json`: its saved layouts and combos
+    hold numbers, and the class then has codes. Default: nothing is
+    converted yet ([saved-data.md](saved-data.md), "Open questions").
   - No mock draws the window for such a class. Default: mocks 30 and 33,
     with the number in place of the icon. The other option: a drawing first.
 

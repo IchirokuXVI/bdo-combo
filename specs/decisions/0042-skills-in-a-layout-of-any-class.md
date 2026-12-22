@@ -43,14 +43,19 @@ Each row is one default. None is binding until the owner accepts this record.
 
 ## Consequences
 
-- Row 3 loosens decision 0020, point 3, for the classes with no
-  `combos.json` only. It changes nothing for Succession Ninja.
+- Decision 0020 stays accepted. This record does not supersede it and does
+  not change its text. Row 3 is an exception to its point 3, for the classes
+  with no `combos.json` only; it changes nothing for Succession Ninja. The
+  owner must accept or reject that exception. Rejected, a quick slot of such
+  a class lists no skill.
 - A quick slot of such a layout can hold a skill the game does not allow
   there. What the game does with such a line is not known
   ([applying-a-layout.md](../applying-a-layout.md), "Unverified").
-- When a class gets its `combos.json`, its saved layouts hold numbers and the
-  new list has codes. [saved-data.md](../saved-data.md), "Old formats", covers
-  that change.
+- Open question: when a class gets its `combos.json`, its saved layouts and
+  combos hold numbers while the class then has codes. No spec says what
+  happens to them. Default taken: nothing is converted yet. The other option:
+  a converter from numbers to codes, under the rules of
+  [saved-data.md](../saved-data.md), "Old formats", once those start.
 - [app-screens.md](../app-screens.md),
   [saved-data.md](../saved-data.md) and
   [research-data-files.md](../research-data-files.md) carry the rules.

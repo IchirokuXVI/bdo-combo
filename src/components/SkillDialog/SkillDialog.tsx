@@ -3,6 +3,7 @@ import { listed } from '../../data/format.ts'
 import { kindOf } from '../../data/layoutEditing.ts'
 import { miniatureView } from '../../data/miniatureView.ts'
 import { Button } from '../Button/Button.tsx'
+import { Message } from '../Message/Message.tsx'
 import { LayoutMiniature, type MiniatureSlot } from '../LayoutMiniature/LayoutMiniature.tsx'
 import { SkillIcon } from '../SkillIcon/SkillIcon.tsx'
 import { TextField } from '../TextField/TextField.tsx'
@@ -27,9 +28,11 @@ export type SkillDialogProps = {
   slots: readonly MiniatureSlot[]
   /**
    * Every skill of the class. A quickslot lists only those that fit one.
-   * Left out while they are still being read.
+   * Left out while they are still being read, and when that failed.
    */
   skills?: readonly SkillChoice[]
+  /** Given when the skills could not be read: the window says so, and "Try again" reads them again. */
+  onReadAgain?: () => void
   onChoose: (code: string) => void
   /** Takes the slot off the layout. */
   onRemove: () => void
@@ -54,12 +57,14 @@ function whereIs(code: string, slot: string, slots: readonly MiniatureSlot[]) {
  * (mocks 30 and 33): a search, a map with the slot marked, and every skill
  * that fits the slot, with the slots it is already in. For a class the app
  * has no research for, it lists every skill by name and says that it does
- * not know which of them fit a quick slot.
+ * not know which of them fit a quick slot. While those skills are read it
+ * says so, and when that failed it offers to try again.
  */
 export function SkillDialog({
   slot,
   slots,
   skills,
+  onReadAgain,
   onChoose,
   onRemove,
   onClose,
@@ -86,6 +91,7 @@ export function SkillDialog({
           <p className={styles.details}>
             Choose the skill this slot shows.
             {quick &&
+              fitting.length > 0 &&
               (notKnown
                 ? ' The app does not know which of these the game allows in a quick slot.'
                 : ' Only skills that work from a quick slot are listed.')}
@@ -129,6 +135,18 @@ export function SkillDialog({
               )
             })}
           </ul>
+        ) : skills === undefined && onReadAgain ? (
+          <Message
+            kind="problem"
+            title="The skills of this class could not be read."
+            action={
+              <Button kind="other" onClick={onReadAgain}>
+                Try again
+              </Button>
+            }
+          >
+            Check your connection, then try again. If it keeps failing, reload the page.
+          </Message>
         ) : (
           <p className={styles.none} role="status">
             {skills === undefined

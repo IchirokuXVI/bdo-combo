@@ -212,7 +212,7 @@ function SavedPage({ id }: { id: string }) {
   const partner = params.get('layout') ?? params.get('combo') ?? undefined
   // The table of every skill is large: only a class with no research needs it.
   const numbers = showsSkillNumbers(records, id)
-  const table = useSkillTable(numbers)
+  const { table, onReadAgain } = useSkillTable(numbers)
   const page = useSavedPage(records, id, saveSlots, partner, table)
   const changed = page?.slots?.changed ?? false
   // The user said Discard, and the page still has to show it.
@@ -253,7 +253,7 @@ function SavedPage({ id }: { id: string }) {
   // Until the table is read, the skills a slot can be given are not known.
   const data =
     numbers && !table && page.data.layout
-      ? { ...page.data, layout: { ...page.data.layout, skills: undefined } }
+      ? { ...page.data, layout: { ...page.data.layout, skills: undefined, onReadSkills: onReadAgain } }
       : page.data
   const { layout } = data
   const { name, characters } = item.data

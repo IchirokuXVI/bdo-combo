@@ -77,6 +77,18 @@ export const ReadingSkills = meta.story({
   args: { skills: undefined, slots: [{ name: 'C1', dx: -25, dy: -25 }] },
 })
 
+/** The same for a quick slot: the line about quick slots waits for the skills. */
+export const ReadingSkillsQuickSlot = meta.story({
+  name: 'Quick slot, skills still being read',
+  args: { slot: 'Q1', skills: undefined, slots: [{ name: 'Q1', dx: -25, dy: -25 }] },
+})
+
+/** The table of every skill could not be read, as with no connection. */
+export const SkillsNotRead = meta.story({
+  name: 'Skills could not be read',
+  args: { skills: undefined, onReadAgain: fn(), slots: [{ name: 'C1', dx: -25, dy: -25 }] },
+})
+
 export const Phone = meta.story({ globals: { viewport: { value: 'phone' } } })
 
 /** A search that finds nothing says so, and the dialog keeps its size. */
