@@ -24,7 +24,7 @@ Each row is one default. None is binding until the owner accepts this record.
 |---|---|---|
 | 1 | Which skills the window lists | Those the combo builder lists for the class and spec: one row for each skill of [`skill-classes.json`](../../docs/research/skill-classes.json), in the version and rank of the spec ([app-screens.md](../app-screens.md), "Which skills a class and spec has"), by name |
 | 2 | What the slot saves | The skill number, as text (decision 0027, point 3), as a step of a combo of such a class |
-| 3 | A quick slot | Every skill of row 1 is listed, and the window says "The app does not know which of these the game allows in a quick slot." |
+| 3 | A quick slot | Every skill of row 1 is listed, and the window says "The app does not know which of these the game allows in a quick slot." Decided by the owner, 2026-12-22: "That's fine, you will be able to pick any skill" |
 | 4 | What a slot shows | The name from `skill-classes.json`; with none, the number. The number stands where an icon would be. No input and no cooldown |
 | 5 | The same skill in two cooldown slots | Found by the number, as for a code |
 | 6 | Step of a combo and slot of a layout | A step lights the slot that holds the same number |
@@ -46,8 +46,8 @@ Each row is one default. None is binding until the owner accepts this record.
 - Decision 0020 stays accepted. This record does not supersede it and does
   not change its text. Row 3 is an exception to its point 3, for the classes
   with no `combos.json` only; it changes nothing for Succession Ninja. The
-  owner must accept or reject that exception. Rejected, a quick slot of such
-  a class lists no skill.
+  owner agreed to that exception on 2026-12-22. The record stays `proposed`
+  until the owner accepts it.
 - A quick slot of such a layout can hold a skill the game does not allow
   there. What the game does with such a line is not known
   ([applying-a-layout.md](../applying-a-layout.md), "Unverified").

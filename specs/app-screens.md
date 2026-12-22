@@ -633,8 +633,8 @@ decisions [0002](decisions/0002-ui-layout-editing.md),
 [0033](decisions/0033-game-folder-from-the-browser.md) and
 [0034](decisions/0034-saved-once-for-several-characters.md), and from
 [decision 0041](decisions/0041-applying-a-layout-and-importing-keys.md),
-which is `proposed`. Mocks 69 to 72 draw it; the owner has not approved them
-yet. What is written into which file, and the write itself, are in
+which is `proposed`. Mocks 69 to 72 draw it; the owner approved them on
+2026-12-22, 69 with changes to its texts, which this table has. What is written into which file, and the write itself, are in
 [applying-a-layout.md](applying-a-layout.md).
 
 | Detail | Rule |
@@ -644,20 +644,20 @@ yet. What is written into which file, and the write itself, are in
 | With the folder connected | the app writes the files |
 | In every other state of the folder, and on a phone | by hand: the same dialog, with file buttons in place of the folder |
 | Title and line | "Apply layout", then the layout's name; from a combo, `<layout>, from "<combo>"` |
-| Which game layout | "Which game layout should it overwrite?": General (in use), Preset 1, Preset 2, Preset 3, two a row. General at the start (decision 0005). With a preset, a quiet line: "Writing a preset was not tried in the game yet." |
+| Which game layout | "Which game layout should it overwrite?": General (in use), Preset 1, Preset 2, Preset 3, two a row. General at the start (decision 0005). Nothing is said about a preset not having been tried in the game (owner, 2026-12-22) |
 | Spacing | Rows and Columns steppers, 0% to 100% in steps of 5%. They start on what the layout view had last in this browser tab, else 0%. The places are written with that spacing |
 | Screen, with the folder | read from `GameOption.txt` when the dialog opens and shown as text: "3440 x 1440, interface scale 100%". While it is read: "Reading it from the game's folder", and Apply layout is "not available" |
 | Screen, by hand, or when the folder's file has no size | three fields: Width (px), Height (px), Interface scale (%). They start on the browser's own screen (`screen.width` and `height` times `devicePixelRatio`) and 100. Anything but whole numbers above 0 (the scale may have decimals) shows "Type whole numbers above 0." and the action is "not available" |
-| Another screen than 3440 x 1440 at 100% | a quiet line: "Only 3440 x 1440 at 100% was tried in the game." |
-| The two choices | toggles, both off at the start: "Also overwrite the cooldown slots on my character", "Also overwrite the quick slots and their keys" |
+| Another screen than 3440 x 1440 at 100% | nothing is said (owner, 2026-12-22) |
+| The two choices | toggles, both off at the start: "Overwrite the cooldown slots on my character", "Overwrite the quick slots and their keys" (owner, 2026-12-22: no "Also" in front) |
 | A skill of those slots has no number | that choice is "not available", with the reason under it: "The app does not know the game's number of Ghost Step." |
 | Character, with the folder | a field, shown only while a choice is on. It lists every character, in the groups of the key picker ("Quick slot keys"), whoever the item is for. None is chosen at the start, and the field says "Choose a character", unless exactly one character has, for sure, the class and the spec of the layout: that one is chosen. Apply layout is "not available" until one is chosen (owner, 2026-12-22). With no character at all, both choices are "not available": "The game's folder has no character yet." |
 | Character, by hand | the file the user picks is the character |
 | Account, with the folder | the character's account, when a character is chosen. Else the only account of the folder. With more than one account and no character, a field "Account" lists the account numbers, those of the item's own characters first, with "Choose an account" and nothing chosen at the start; Apply layout is "not available" until one is chosen. The app never guesses an account |
 | The folder could not be read when the dialog opened | "The game's folder could not be read." with "Close this and try again. If it keeps failing, connect the folder again." Apply layout is "not available" |
-| "Is the game closed?", with the folder | one tick box, "Black Desert is closed", not ticked at the start, with "If the game is open, it writes its own layout over this one when it closes." Apply layout is "not available" until it is ticked (decision 0033, point 4) |
+| "Is the game closed?", with the folder | one tick box, "Black Desert is closed", not ticked at the start, with "The game must be closed. While it is open, the new layout does not show, and the game writes its own settings over this change when it closes." (owner, 2026-12-22). Apply layout is "not available" until it is ticked (decision 0033, point 4) |
 | Files, by hand | "Choose your gamevariable.xml", and while a choice is on, "Choose the character's gameVariable.xml". Each shows the chosen file's name and size, and where to find it. A file the app cannot write into, or one not named gamevariable.xml (in any case), shows "This file cannot be used." with the reason. "Prepare the files" is "not available" while a file is missing, refused or still being checked |
-| The summary | one quiet paragraph that says exactly what is written, such as: "This writes the places of the 31 slots the layout uses to Preset 1, and hides the other 9. On Sample Ninja A it puts a skill in 18 cooldown slots and 13 quick slots, and sets the key of 3 quick slots. Every other slot and key of the character stays as it is. A copy of each file is kept first, in bdo-combo-data\game-backups." A slot the layout does not use is only hidden; its place is not written. With several accounts it says "to Preset 1 of account 1000001", or "of the account you choose" until one is chosen. A layout with no skill: "This hides all 40 slots in General: the layout has a skill in none of them." By hand it says "In the character's file" and ends "Nothing on your disk changes until you put the downloaded files in place." |
+| The summary | one quiet paragraph that says exactly what is written, such as: "This writes the places of the 31 slots the layout uses to Preset 1, and hides the other 9. On Sample Ninja A it puts a skill in 18 cooldown slots and 13 quick slots, and sets the key of 3 quick slots. It empties the other 2 cooldown slots, and deletes the notes it can find for them. Every other quick slot and key of the character stays as it is. A copy of each file is kept first, in bdo-combo-data\game-backups." The sentence "It empties" shows only with the cooldown slots on and fewer than 20 of them in the layout (owner, 2026-12-22: such slots are emptied). The last sentence about the character is, with only the cooldown slots on, "The quick slots and keys of the character stay as they are.", and with only the quick slots on, "Every other slot and key of the character stays as it is." A slot the layout does not use is hidden; its place is not written. With several accounts it says "to Preset 1 of account 1000001", or "of the account you choose" until one is chosen. A layout with no skill: "This hides all 40 slots in General: the layout has a skill in none of them." By hand it says "In the character's file" and ends "Nothing on your disk changes until you put the downloaded files in place." |
 | A picked file that can no longer be read, by hand | "The file could not be read." with "Choose it again." |
 | The buttons | Cancel, and "Apply layout" with the folder or "Prepare the files" by hand |
 | Applied | the dialog closes, and a message above the Library's cards says "Applied to Preset 1 of account 1000001, and to Sample Ninja A." then "Start the game to see it. The files as they were are in bdo-combo-data\game-backups\2026-12-22 21-14-05." The account's number is always in it. It stays until closed, or until Apply layout is pressed again |
@@ -735,10 +735,6 @@ or spec the user picks is saved also when it is the one found.
     combo builder (row 1). The other option: every rank of every skill.
   - What the slot saves. Default: the skill number, as text (row 2). The
     other option: the name.
-  - A quick slot. The app does not know which skills of such a class the
-    game allows in one. Default: every skill is listed, and the window says
-    so (row 3). The other option lists none, as decision 0020, point 3, read
-    by the letter.
   - Step of a combo and slot of a layout. Default: a step lights the slot
     that holds the same number (row 6). The other option matches by name, so
     another rank lights it too.
@@ -755,7 +751,6 @@ or spec the user picks is saved also when it is the one found.
 - Import my keybinds, from
   [decision 0041](decisions/0041-applying-a-layout-and-importing-keys.md),
   which the owner has not accepted. Each has the default taken:
-  - Are mocks 73 to 75 approved? Default: built from as drawn.
   - Which quick slots the import covers. Default: every quick slot on the
     layout, with or without a skill (row 28). The other option: only those
     with a skill.
