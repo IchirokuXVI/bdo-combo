@@ -1,4 +1,4 @@
-# Research data files: combos.json, skills.json, layouts.json and skill-classes.json
+# Research data files: combos.json, skills.json, layouts.json, skill-classes.json and skill-tooltips.json
 
 Status: accepted
 Last updated: 2026-12-22
@@ -19,6 +19,7 @@ written (marked **added**). Links are many-to-many:
 | [`../docs/research/ninja-succession/skills.json`](../docs/research/ninja-succession/skills.json) | Succession Ninja skill data: hits, crit bonus, cooldowns, inputs, frames, link pairs, effects |
 | [`../docs/research/ui-layout/layouts.json`](../docs/research/ui-layout/layouts.json) | Built-in UI layouts of every class, and the links between layouts and combos |
 | [`../docs/research/skill-classes.json`](../docs/research/skill-classes.json) | The classes and spec of each skill number of the game, to tell a character's class from the skills in its file |
+| `../docs/research/<class-spec>/skill-tooltips.json` | What the tooltip of each skill of one class and spec says, by skill number: name, icon, cooldown, input, damage lines, effects, protections (`proposed` [decision 0043](decisions/0043-tooltip-data-for-every-class.md)) |
 
 Python reads them through
 [`../scripts/research/research_data.py`](../scripts/research/research_data.py),
@@ -223,6 +224,80 @@ With the versions of a skill:
 | 3121 | Absolute: Black Moonlight | | [1658] |
 | 4703 | Prime: Black Moonlight II | 4704 | |
 | 4704 | Prime: Black Moonlight III | | [1658] |
+
+## skill-tooltips.json
+
+From `proposed`
+[decision 0043](decisions/0043-tooltip-data-for-every-class.md): not
+binding until the owner accepts it. One file for each class and spec that
+has been read, in `docs/research/<class-spec>/` (`ninja-awakening`,
+`dark-knight-succession`). Written by
+[`../scripts/research/class_skill_data.py`](../scripts/research/class_skill_data.py)
+from the kept BDO Codex pages, never by hand; `--check` compares the files
+with the pages again, and `research_data.py` checks their shape. Which
+classes are read, and what is missing:
+[`../docs/research/class-data-review.md`](../docs/research/class-data-review.md).
+
+The file has no animation time. A class with this file and no `skills.json`
+has no times, no checks and no DPS
+([decision 0027](decisions/0027-combos-and-layouts-without-skill-data.md)).
+
+Head: `checked` (the date the pages were read), `region`, `patch`,
+`source` (`S04`), `class`, `spec`, and `no_page` (only when a skill's page
+was not kept: the numbers left out).
+
+**Which skills.** The highest rank of each skill of the class in
+`skill-classes.json` (no `top`), without `Black Spirit:` versions. A
+Succession file leaves out the skills with `spec: Awakening`; an Awakening
+file leaves out the names that start with `Prime:` or `Succession:`. A
+class with one spec has them all.
+
+`skills`: skill number, as text → an entry. Every value is what the page
+prints; a field the page does not give is left out.
+
+| Field | Required | Meaning |
+|---|---|---|
+| `name` | yes | as the tooltip prints it, with its rank (`Smokescreen V`) |
+| `ranks` | no | the numbers of the lower ranks of the same skill; they show this entry |
+| `icon` | no | the icon's file name without `.webp`, in `docs/research/ui-layout/icons/skills/`, as BDO Codex names it (`pnw_skill_2095`). Ranks and versions that share a picture share the file |
+| `cooldown` | no | seconds (`1m 30s` → 90) |
+| `command` | no | the tooltip's key command, line by line, word for word |
+| `input` | no, only with `command` | the usual input, by the rule below |
+| `quickslot` | yes | `true` when a command line starts with "Can be added to a Quick Slot" or "Can be used via a Quick Slot" |
+| `damage` | no | one entry for each damage line that prints a percent: `text` (the line), `attack` (what the line calls it: `Attack`, `Last attack`, `Extra attack`), `percent`, `hits` (from `x3`), `rest` (what follows the hits, such as `max 3 hits`). A damage line with no percent stays in `effects` |
+| `crit_bonus` | no, only with `damage` | 0.5 for a line "Critical Hit Rate +50%", also with "(PvE only)". A conditional line ("… on jump attacks") gives none. The line stays in `effects` |
+| `effects` | no | every other line of the tooltip's effects, in order: buffs, debuffs, crowd control, target counts, resource recovery |
+| `protections` | no | `{text, kinds}` for each line that starts with `Super Armor`, `Forward Guard` or `Invincible` (after `- `): `kinds` are `super armor`, `forward guard`, `invincible`, in the line's order. A line that names one in passing ("Damage Reduction +35% during Super Armor.") stays in `effects` |
+| `pvp` | no | the PvP lines ("71.76% damage in PvP only") |
+
+**The input rule.** `input` is the first line of `command` that names a
+key and does not start with "Can be". A line that ends with " or" is
+joined with the next one. The key words are written as the specs print
+them: `SHIFT` → `Shift`, `SPACE` → `Space`, `TAB` → `Tab`, `CTRL` → `Ctrl`,
+`ALT` → `Alt`, `↑` → `W`, `↓` → `S`, `←` → `A`, `→` → `D`; everything else
+is kept ("Hold S + RMB during Beastly Wind Slash"). With no such line,
+`quick slot` when `quickslot` is true, else no `input`. Worked examples
+(S04, read 2026-12-21):
+
+| Skill | `command` | `input` |
+|---|---|---|
+| 2810 Ninjutsu: Heart Snatch | `SHIFT + Z`, `Can be added to a Quick Slot` | `Shift + Z` |
+| 921 (Kunoichi) | `← + SPACE or`, `→ + SPACE`, … | `A + Space or D + Space` |
+| 984 Smokescreen V | `Can be added to a Quick Slot`, `Can be used with SPACE during other skills, but unavailable for certain skills`, … | `quick slot` |
+
+**Another skill's lines.** After a line "Adds the following effect(s) to
+… upon learning this skill:" or "Applies the following to …:", the rest
+of the tooltip describes that other skill: every line stays in `effects`,
+and none is a damage line or a protection of this skill (6070 Core: Wheel
+of Wrath: "Forward Guard during the skill (Nullified during cooldown)").
+
+The app reads these files through `src/data/skillInfo.ts`, and the icons
+through `src/data/skillIconUrls.ts`. It fetches the files of a class (all
+its specs, so a skill of the other spec is found) and the list of icon
+addresses only when a page shows a skill of a class with no `combos.json`:
+the combo builder, the page of a saved combo or layout, and the Library.
+The Succession Ninja file is written like the others and not read by the
+app, which knows that spec's skills by their codes.
 
 ## Saved designs: `bdo-layout-design` version 2
 

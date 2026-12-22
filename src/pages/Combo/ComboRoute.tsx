@@ -25,7 +25,8 @@ import { useKeyCharacter } from '../../data/keyCharacter.ts'
 import { pickable } from '../../data/knownCharacters.ts'
 import { lastSearch } from '../../data/lastSearch.ts'
 import { copyLayout, editSaved, saveShipped, saveSlots } from '../../data/savedActions.ts'
-import { everyFile, showsSkillNumbers } from '../../data/savedItems.ts'
+import { everyFile, numberClasses, showsSkillNumbers } from '../../data/savedItems.ts'
+import { useSkillInfo } from '../../data/skillInfo.ts'
 import { useSkillTable } from '../../data/skillVersions.ts'
 import { isSavedId } from '../../data/links.ts'
 import { itemPath } from '../../data/browse.ts'
@@ -213,6 +214,8 @@ function SavedPage({ id }: { id: string }) {
   // The table of every skill is large: only a class with no research needs it.
   const numbers = showsSkillNumbers(records, id)
   const { table, onReadAgain } = useSkillTable(numbers)
+  // What the tooltips say of those skills: icons, inputs, cooldowns.
+  useSkillInfo(numberClasses(records, id))
   const page = useSavedPage(records, id, saveSlots, partner, table)
   const changed = page?.slots?.changed ?? false
   // The user said Discard, and the page still has to show it.

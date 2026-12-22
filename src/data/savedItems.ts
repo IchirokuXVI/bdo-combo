@@ -235,6 +235,20 @@ export function cardsNameSkillNumbers(records: readonly SavedRecord[]): boolean 
 }
 
 /**
+ * The classes with no combos.json among the saved combos and layouts, or
+ * that of the one item `id`: the classes whose tooltip data a page needs
+ * (`useSkillInfo`).
+ */
+export function numberClasses(records: readonly SavedRecord[], id?: string): string[] {
+  const classes = savedItems(records)
+    .filter((item) => id === undefined || item.id === id)
+    .map((item) => item.data)
+    .filter((data) => !isResearched(sourceFor(data.class, data.spec)))
+    .map((data) => data.class)
+  return [...new Set(classes)].sort()
+}
+
+/**
  * Whether the page of a saved item shows skill numbers, so it needs the
  * table of every skill: an item of a class with no combos.json.
  */

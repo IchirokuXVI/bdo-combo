@@ -65,12 +65,14 @@ function whole(source: ComboSource, code: string): string {
 
 /** A part of a skill has no icon of its own: it shows its skill's. */
 function iconOf(source: ComboSource, code: string): string | undefined {
-  return skillIcon(code) ?? skillIcon(whole(source, code))
+  return source.info?.[code]?.iconUrl ?? skillIcon(code) ?? skillIcon(whole(source, code))
 }
 
-/** Seconds, or none when the skill has no entry or its cooldown is unverified. */
+/** Seconds, or none when the skill has no entry or its cooldown is unverified. A class with no skills.json has its tooltip's. */
 function cooldownOf(source: ComboSource, code: string): number | undefined {
-  return source.skillData?.skills[whole(source, code)]?.cooldown ?? undefined
+  return (
+    source.skillData?.skills[whole(source, code)]?.cooldown ?? source.info?.[code]?.cooldown
+  )
 }
 
 /** `quick slot` is written "Quick slot". */
@@ -78,12 +80,15 @@ const written = (input: string | undefined) => (input === 'quick slot' ? 'Quick 
 
 /**
  * What a step of the combo is pressed with: the link's `inputs`, then `input`
- * in skills.json. Never the layout's, which can be any note.
+ * in skills.json, then the tooltip's. Never the layout's, which can be any note.
  */
 function pressOf({ source, link }: Context, code: string): string | undefined {
   const skills = source.skillData?.skills
   return written(
-    link?.inputs?.[code] ?? skills?.[code]?.input ?? skills?.[whole(source, code)]?.input,
+    link?.inputs?.[code] ??
+      skills?.[code]?.input ??
+      skills?.[whole(source, code)]?.input ??
+      source.info?.[code]?.input,
   )
 }
 
@@ -106,7 +111,7 @@ function knownInputs(source: ComboSource, code: string): string[] {
   )
   const links = LAYOUTS.links.filter((one) => one.combo.startsWith(`${source.folder}/`))
   const all = [
-    source.skillData?.skills[code]?.input,
+    source.skillData?.skills[code]?.input ?? source.info?.[code]?.input,
     ...[...layouts, ...links].map((one) => one.inputs?.[code]),
   ].map(written)
   return [...new Set(all)].filter((input) => input !== undefined)
@@ -241,11 +246,17 @@ function slotList(context: Context, kind: SlotKind): ListSlot[] {
 /**
  * The skills a slot can show, by name: a part of a skill is not one. A
  * class with no combos.json has those of the table of every skill, saved
- * by their number as text (decision 0027, point 3); the app does not know
- * which of them fit a quick slot.
+ * by their number as text (decision 0027, point 3). Which of them fit a
+ * quick slot, and their icons, come from their tooltips; a skill with no
+ * tooltip data is listed, since the app does not know.
  */
 function skillChoices(source: ComboSource): SkillChoice[] {
-  if (source.listed) return source.listed.map(({ no, name }) => ({ code: String(no), name }))
+  if (source.listed) {
+    return source.listed.map(({ no, name }) => {
+      const known = source.info?.[String(no)]
+      return { code: String(no), name, icon: known?.iconUrl, quickslot: known?.quickslot }
+    })
+  }
   return Object.entries(source.file.skills)
     .filter(([, skill]) => skill.of === undefined)
     .map(([code, skill]) => ({

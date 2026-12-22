@@ -14,6 +14,8 @@ Every file states the date, region and patch it was checked against.
 | [classes.md](classes.md) | Every class of the game, from the official site, for the app's Class field | 2026-12-18 |
 | [skill-classes.md](skill-classes.md) | Which classes each skill number belongs to and whether it is Succession or Awakening, from the BDO Codex class lists: how it was read, counts, gaps | 2026-12-20 |
 | [skill-classes.json](skill-classes.json) | Data: every skill number that is not of every class, with its classes and spec. Shape: `specs/research-data-files.md` | 2026-12-20 |
+| [class-data-review.md](class-data-review.md) | What the app lacks for each class and spec next to Succession Ninja, what BDO Codex gives for it, and the order the classes are built in | 2026-12-22 |
+| `<class-spec>/skill-tooltips.json` | Data: what the tooltip of each skill of one class and spec says (name, icon, cooldown, input, damage lines, effects, protections), from the BDO Codex skill pages. One file for each class and spec read so far; the list is in class-data-review.md. Shape: `specs/research-data-files.md` | 2026-12-21 |
 | [screen-resolutions.md](screen-resolutions.md) | Share of Steam PCs per screen resolution, to choose which game screenshots to take | 2026-12-16 |
 | [storybook/agent-workflow.md](storybook/agent-workflow.md) | How agents are told to work with Storybook: steps, rules, order for building a page | 2026-12-17 |
 | [testing/agent-written-tests.md](testing/agent-written-tests.md) | Which tests are worth having when agents write them: studies and established guidance. Not game data | 2026-12-17 |

@@ -7,6 +7,9 @@ the skill data (damage, cooldowns, frames, link pairs, effects; decision
   docs/research/<class-spec>/combos.json
   docs/research/<class-spec>/skills.json
   docs/research/ui-layout/layouts.json
+It also checks the tooltip data of every class, which the scripts here do
+not read (class_skill_data.py writes it):
+  docs/research/<class-spec>/skill-tooltips.json
 Shapes: specs/research-data-files.md.
 
 Run it on its own to check the files: every sequence uses known skill
@@ -15,7 +18,9 @@ number of a link is a step of its combo whose skill is the slot's skill,
 every skill says whether it fits a quickslot, quickslots hold only those that do,
 every skill a layout holds has the number the game's files know it by,
 and every skill of skills.json is a code of combos.json with numbers where
-numbers belong.
+numbers belong. Of each skill-tooltips.json: its head, its folder's name,
+each field's kind, each icon's file being a picture, and each skill number being one that
+skill-classes.json gives to the class.
 It prints each problem and exits with 1 if there is any, 0 if none.
 
 How to run (standard library only), from any folder:
@@ -239,6 +244,92 @@ def problems():
                     out.append(f'{where}: step {n} of {slot} is not a step of the combo')
                 elif slot_skill(codes[n - 1], cls) != slots[slot]:
                     out.append(f'{where}: step {n} is {codes[n - 1]}, slot {slot} holds {slots[slot]}')
+    out += tooltip_problems()
+    return out
+
+
+TOOLTIPS = 'skill-tooltips.json'
+SKILL_ICONS = os.path.join(RESEARCH, 'ui-layout', 'icons', 'skills')
+PROTECTION_KINDS = ('super armor', 'forward guard', 'invincible')
+
+
+def _texts(x):
+    return isinstance(x, list) and x and all(isinstance(t, str) and t for t in x)
+
+
+_pictures = {}
+
+
+def _picture(path):
+    """Whether the file is there and starts as a WebP or PNG picture does: the
+    site has answered an icon's address with a web page before."""
+    if path not in _pictures:
+        try:
+            with open(path, 'rb') as fh:
+                head = fh.read(8)
+        except OSError:
+            head = b''
+        _pictures[path] = head[:4] == b'RIFF' or head == b'\x89PNG\r\n\x1a\n'
+    return _pictures[path]
+
+
+def tooltip_problems():
+    """Problems in every skill-tooltips.json (fields: specs/research-data-files.md)."""
+    out = []
+    folders = sorted(d for d in os.listdir(RESEARCH)
+                     if os.path.isfile(os.path.join(RESEARCH, d, TOOLTIPS)))
+    if not folders:
+        return out
+    table = _load(os.path.join(RESEARCH, 'skill-classes.json'))['skills']
+    of_class = {}
+    for row in table:
+        for c in row['classes']:
+            of_class.setdefault(c, set()).add(row['no'])
+    for folder in folders:
+        where = f'{folder}/{TOOLTIPS}'
+        f = _load(os.path.join(RESEARCH, folder, TOOLTIPS))
+        missing = [k for k in ('checked', 'region', 'patch', 'source', 'class', 'spec', 'skills') if k not in f]
+        if missing:
+            out.append(f'{where}: no {missing}'); continue
+        if (f['class'] + '-' + f['spec']).lower().replace(' ', '-') != folder:
+            out.append(f"{where}: class {f['class']!r} and spec {f['spec']!r} are not the folder's")
+        numbers = of_class.get(f['class'], set())
+        for no, s in f['skills'].items():
+            w = f'{where}: {no}'
+            if not no.isdigit() or int(no) not in numbers:
+                out.append(f"{w}: not a skill number of {f['class']} in skill-classes.json")
+            if not isinstance(s.get('name'), str) or not s['name']:
+                out.append(f'{w}: no name')
+            if not isinstance(s.get('quickslot'), bool):
+                out.append(f'{w}: quickslot must be true or false')
+            if 'icon' in s and not _picture(os.path.join(SKILL_ICONS, str(s['icon']) + '.webp')):
+                out.append(f"{w}: icon {s['icon']} has no file, or its file is not a picture")
+            if 'cooldown' in s and not (_num(s['cooldown']) and s['cooldown'] > 0):
+                out.append(f'{w}: cooldown must be seconds above 0')
+            if 'crit_bonus' in s and not _num(s['crit_bonus']):
+                out.append(f'{w}: crit_bonus must be a number')
+            if 'crit_bonus' in s and 'damage' not in s:
+                out.append(f'{w}: crit_bonus without a damage line')
+            if 'input' in s and (not isinstance(s['input'], str) or not s['input'] or 'command' not in s):
+                out.append(f'{w}: input must be text, and only with command')
+            for k in ('command', 'effects', 'pvp'):
+                if k in s and not _texts(s[k]):
+                    out.append(f'{w}: {k} must be a list of lines')
+            if 'ranks' in s and not (isinstance(s['ranks'], list) and all(n in numbers for n in s['ranks'])):
+                out.append(f"{w}: ranks must be skill numbers of {f['class']}")
+            for d in s.get('damage', []):
+                if not (isinstance(d.get('text'), str) and isinstance(d.get('attack'), str) and _num(d.get('percent'))):
+                    out.append(f'{w}: a damage line needs text, attack and a percent')
+                elif 'hits' in d and not (isinstance(d['hits'], int) and d['hits'] > 0):
+                    out.append(f"{w}: hits of {d['text']!r} must be a whole number above 0")
+                elif '%g%%' % d['percent'] not in d['text'].replace(',', ''):
+                    out.append(f"{w}: {d['text']!r} does not print {d['percent']}%")
+            for pr in s.get('protections', []):
+                kinds = pr.get('kinds')
+                if not isinstance(pr.get('text'), str) or not kinds or any(k not in PROTECTION_KINDS for k in kinds):
+                    out.append(f'{w}: a protection needs text and kinds of {PROTECTION_KINDS}')
+                elif any(k not in pr['text'].lower() for k in kinds):
+                    out.append(f"{w}: {pr['text']!r} does not name {kinds}")
     return out
 
 
