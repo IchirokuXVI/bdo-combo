@@ -1,6 +1,11 @@
-import { useRef, useState, type ReactNode } from 'react'
+import { useRef, useState } from 'react'
 import { gameLayoutName, type GameLayout, type Screen } from '../../data/accountFile.ts'
-import type { ApplyChoices, ApplyFacts, PickedKind } from '../../data/applyLayout.ts'
+import type {
+  ApplyChoices,
+  ApplyFacts,
+  ChangedFile,
+  PickedKind,
+} from '../../data/applyLayout.ts'
 import type { Applied } from '../../data/gameFolder.ts'
 import type { Spacing } from '../../data/layoutEditing.ts'
 import { Button } from '../Button/Button.tsx'
@@ -14,10 +19,14 @@ import { TickRows } from '../TickRows/TickRows.tsx'
 import { Toggle } from '../Toggle/Toggle.tsx'
 import styles from './ApplyDialog.module.scss'
 
-export type ApplyCharacter = { id: string; name: string }
+export type ApplyCharacter = { id: string; name: string; /** The number of its account. */ account: string }
 
-/** What the user chose; `character` is the id of the one whose slots are written. */
-export type ApplyValues = ApplyChoices & { character?: string }
+/**
+ * What the user chose. `character` is the id of the one whose slots are
+ * written. `account` is the number of the account whose layout is written,
+ * when no character says it and the folder has more than one.
+ */
+export type ApplyValues = ApplyChoices & { character?: string; account?: string }
 
 /** The user's own files, picked to be changed by hand. */
 export type PickedFiles = { account: File; character?: File }
@@ -30,10 +39,12 @@ export type ApplyWay =
   | {
       by: 'folder'
       /**
-       * The game's screen, from its own files. `reading`: not known yet.
-       * `unknown`: the files do not say, so the dialog asks.
+       * What the game's folder says: the screen, or none when its files do
+       * not say it, so the dialog asks; and the numbers of its accounts, in
+       * the order to list them. `reading`: not known yet. `failed`: the
+       * folder could not be read.
        */
-      screen: Screen | 'reading' | 'unknown'
+      game: { screen?: Screen; accounts: readonly string[] } | 'reading' | 'failed'
       /** Those whose slots can be written: the item's own first, then others of the class. */
       characters: readonly ApplyCharacter[]
       onApply: (values: ApplyValues) => Promise<Applied>
@@ -47,10 +58,11 @@ export type ApplyWay =
         file: File,
         choices: Pick<ApplyChoices, 'cooldown' | 'quick'>,
       ) => Promise<string | undefined>
-      onDownload: (
+      /** Puts the layout into copies of the picked files, in the browser. It downloads nothing. */
+      onChange: (
         values: ApplyChoices,
         files: PickedFiles,
-      ) => Promise<{ downloaded: readonly string[] } | { refused: string }>
+      ) => Promise<{ files: readonly ChangedFile[] } | { refused: string }>
     }
 
 export type ApplyDialogProps = {
@@ -79,7 +91,7 @@ const count = (n: number, one: string) => `${n} ${one}${n === 1 ? '' : 's'}`
 
 const upper = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
 
-type Picked = { file: File; problem?: string }
+type Picked = { file: File; problem?: string; checking?: boolean }
 
 type Problem = { title: string; text: string }
 
@@ -95,13 +107,19 @@ function typedScreen(width: string, height: string, scale: string): Screen | und
 /** Exactly what will be written, in sentences. */
 function summary(
   facts: ApplyFacts,
-  { target, cooldown, quick }: Pick<ApplyChoices, 'target' | 'cooldown' | 'quick'>,
+  { cooldown, quick }: Pick<ApplyChoices, 'cooldown' | 'quick'>,
+  /** "General", or "General of account 1000001". */
+  where: string,
   who: string,
   end: string,
 ): string {
+  const hidden = 40 - facts.shown
+  // A slot the layout does not use is only hidden: its place stays as it was.
   const sentences = [
-    `This writes the places of all 40 slots to ${gameLayoutName(target)}: ` +
-      `the ${facts.shown} with a skill are shown, the other ${40 - facts.shown} hidden.`,
+    facts.shown === 0
+      ? `This hides all 40 slots in ${where}: the layout has a skill in none of them.`
+      : `This writes the places of the ${count(facts.shown, 'slot')} the layout uses to ${where}` +
+        (hidden > 0 ? `, and hides the other ${hidden}.` : '.'),
   ]
   if (cooldown || quick) {
     const slots = [
@@ -170,8 +188,9 @@ function FileButton({
  * with which spacing and on which screen, and whether to also write the
  * cooldown slots, the quick slots and their keys of one character. With the
  * game's folder the app writes the files, only after the user ticks that the
- * game is closed. Without it the user picks their own files, downloads the
- * changed ones and follows the steps shown. It says exactly what is written.
+ * game is closed, and asks again after an attempt that wrote nothing. Without
+ * it the user picks their own files, and downloads each changed one from its
+ * own button, beside where that file goes. It says exactly what is written.
  */
 export function ApplyDialog({
   layout,
@@ -185,25 +204,32 @@ export function ApplyDialog({
 }: ApplyDialogProps) {
   const folder = way.by === 'folder'
   const characters = folder ? way.characters : []
+  const game = folder && typeof way.game === 'object' ? way.game : undefined
+  const reading = folder && way.game === 'reading'
+  const unread = folder && way.game === 'failed'
+  const accounts = game?.accounts ?? []
+  const several = accounts.length > 1
 
   const [target, setTarget] = useState<GameLayout>('general')
   const [spacing, setSpacing] = useState(startSpacing)
   const [cooldown, setCooldown] = useState(false)
   const [quick, setQuick] = useState(false)
   const [character, setCharacter] = useState(characters[0]?.id ?? '')
+  const [account, setAccount] = useState('')
   const [closed, setClosed] = useState(false)
   const [width, setWidth] = useState(String(startScreen.width))
   const [height, setHeight] = useState(String(startScreen.height))
   const [scale, setScale] = useState(String(Math.round(startScreen.uiScale * 100)))
-  const [account, setAccount] = useState<Picked>()
-  const [own, setOwn] = useState<Picked>()
+  const [picked, setPicked] = useState<Partial<Record<PickedKind, Picked>>>({})
   const [busy, setBusy] = useState(false)
   const [problem, setProblem] = useState<Problem>()
-  const [downloaded, setDownloaded] = useState<readonly string[]>()
+  const [changed, setChanged] = useState<readonly ChangedFile[]>()
+  // The number of the last check of each file: an older one that ends later is not shown.
+  const checks = useRef({ account: 0, character: 0 })
 
-  const known = folder && typeof way.screen === 'object' ? way.screen : undefined
-  const reading = folder && way.screen === 'reading'
-  const screen = known ?? (reading ? undefined : typedScreen(width, height, scale))
+  const known = game?.screen
+  const asks = !folder || (game !== undefined && !known)
+  const screen = known ?? (asks ? typedScreen(width, height, scale) : undefined)
   const notTried =
     screen !== undefined &&
     (screen.width !== TRIED.width ||
@@ -218,14 +244,19 @@ export function ApplyDialog({
   const noCooldown = facts.noCooldown ?? noCharacter
   const noQuick = facts.noQuick ?? noCharacter
   const contents = cooldown || quick
-  const chosen = characters.find((one) => one.id === character)
+  const chosen = contents ? characters.find((one) => one.id === character) : undefined
+  // Whose layout is written: the character's account, else the one chosen, else the only one.
+  const writes = chosen?.account ?? (several ? account || undefined : accounts[0])
 
   async function pick(kind: PickedKind, file: File, choices = { cooldown, quick }) {
     if (way.by !== 'hand') return
-    const set = kind === 'account' ? setAccount : setOwn
-    set({ file })
-    const wrong = await way.onCheck(kind, file, choices).catch(() => 'The file could not be read.')
-    set({ file, problem: wrong })
+    const check = ++checks.current[kind]
+    const show = (next: Picked) => setPicked((before) => ({ ...before, [kind]: next }))
+    show({ file, checking: true })
+    const wrong = await way
+      .onCheck(kind, file, choices)
+      .catch(() => 'The file could not be read. Choose it again.')
+    if (check === checks.current[kind]) show({ file, problem: wrong })
   }
 
   /** Another choice needs other parts of the character's file. */
@@ -233,32 +264,38 @@ export function ApplyDialog({
     setCooldown(next.cooldown)
     setQuick(next.quick)
     setProblem(undefined)
-    if (own) void pick('character', own.file, next)
+    if (picked.character) void pick('character', picked.character.file, next)
   }
 
-  const filesReady =
-    account !== undefined &&
-    !account.problem &&
-    (!contents || (own !== undefined && !own.problem))
-  const ready = folder
-    ? closed && screen !== undefined && (!contents || chosen !== undefined)
-    : screen !== undefined && filesReady
+  const usable = (one?: Picked) => one !== undefined && !one.problem && !one.checking
+  const ready =
+    screen !== undefined &&
+    (folder
+      ? closed && game !== undefined && (contents ? chosen !== undefined : writes !== undefined)
+      : usable(picked.account) && (!contents || usable(picked.character)))
 
   async function apply(to: Extract<ApplyWay, { by: 'folder' }>, choices: ApplyChoices) {
-    const who = contents ? chosen : undefined
-    const result = await to.onApply({ ...choices, character: who?.id })
-    const where = gameLayoutName(target)
+    const result = await to.onApply({
+      ...choices,
+      character: chosen?.id,
+      account: chosen ? undefined : writes,
+    })
+    const where = (number: string) => `${gameLayoutName(target)} of account ${number}`
     if (result.kind === 'applied') {
-      onApplied({
-        title: `Applied to ${where}${who ? `, and to ${who.name}` : ''}.`,
+      return onApplied({
+        title: `Applied to ${where(result.account)}${chosen ? `, and to ${chosen.name}` : ''}.`,
         text: `Start the game to see it. The files as they were are in ${result.copy}.`,
       })
-    } else if (result.kind === 'same') {
-      onApplied({
-        title: `The game's files already hold this layout in ${where}.`,
+    }
+    if (result.kind === 'same') {
+      return onApplied({
+        title: `The game's files already hold this layout in ${where(result.account)}.`,
         text: 'Nothing was written.',
       })
-    } else if (result.kind === 'refused') {
+    }
+    // Nothing was applied: the next write is confirmed anew (decision 0033, point 4).
+    setClosed(false)
+    if (result.kind === 'refused') {
       setProblem({ title: 'Nothing was written.', text: result.text })
     } else if (result.kind === 'changed') {
       setProblem({
@@ -268,14 +305,22 @@ export function ApplyDialog({
     } else if (result.kind === 'no copy') {
       setProblem({ title: 'The copy could not be made.', text: 'Nothing was written. Try again.' })
     } else {
-      const written =
+      const before =
         result.written.length > 0
           ? `${upper(result.written.join(' and '))} was written.`
-          : 'No game file was changed.'
-      setProblem({
-        title: `${upper(result.failed)} could not be written.`,
-        text: `${written} The files as they were are in ${result.copy}.`,
-      })
+          : 'No other game file was changed.'
+      const copies = `The files as they were are in ${result.copy}.`
+      setProblem(
+        result.unchecked
+          ? {
+              title: `${upper(result.failed)} was written, but the app could not check it.`,
+              text: `It may not hold what was meant. ${before} Put the copy back before you start the game, or look at the file. ${copies}`,
+            }
+          : {
+              title: `${upper(result.failed)} could not be written.`,
+              text: `It is as it was. ${before} ${copies}`,
+            },
+      )
     }
   }
 
@@ -286,15 +331,22 @@ export function ApplyDialog({
     setProblem(undefined)
     try {
       if (way.by === 'folder') await apply(way, choices)
-      else if (account) {
-        const result = await way.onDownload(choices, {
-          account: account.file,
-          character: contents ? own?.file : undefined,
+      else if (picked.account) {
+        const result = await way.onChange(choices, {
+          account: picked.account.file,
+          character: contents ? picked.character?.file : undefined,
         })
         if ('refused' in result) {
-          setProblem({ title: 'Nothing was downloaded.', text: result.refused })
-        } else setDownloaded(result.downloaded)
+          setProblem({ title: 'The files were not changed.', text: result.refused })
+        } else setChanged(result.files)
       }
+    } catch {
+      setClosed(false)
+      setProblem(
+        folder
+          ? { title: 'Not applied.', text: "The game's folder could not be read. Try again." }
+          : { title: 'The file could not be read.', text: 'Choose it again.' },
+      )
     } finally {
       setBusy(false)
     }
@@ -302,45 +354,45 @@ export function ApplyDialog({
 
   const details = from ? `${layout}, from "${from}"` : layout
 
-  if (downloaded) {
-    const [first, second] = downloaded
-    const steps: ReactNode[] = [
-      'Close Black Desert.',
-      `Keep a copy of your own ${second ? 'two files' : 'file'} somewhere else.`,
-      <>
-        Put the downloaded <strong>{first}</strong> in place of your own, in the folder you took it
-        from: Documents\Black Desert\UserCache, then your account number.
-      </>,
-      ...(second
-        ? [
-            <>
-              Put the downloaded <strong>{second}</strong> in place of the character's, in the
-              folder of that character. If the browser added "(1)" to its name, take that out.
-            </>,
-          ]
-        : []),
-      'Start the game.',
-    ]
+  if (changed) {
+    const own = changed.find(({ kind }) => kind === 'account')
+    const theirs = changed.find(({ kind }) => kind === 'character')
     return (
-      <Dialog
-        title="Apply layout"
-        details={details}
-        action="Download"
-        actionUnavailable={busy}
-        cancel="Close"
-        onAction={() => void act()}
-        onClose={onClose}
-      >
-        <Message
-          kind="information"
-          title={second ? '2 files were downloaded.' : '1 file was downloaded.'}
-        >
-          {downloaded.join(' and ')}. Now put {second ? 'them' : 'it'} in place:
-        </Message>
+      <Dialog title="Apply layout" details={details} cancel="Close" onClose={onClose}>
+        <p className={styles.text}>
+          {theirs ? 'The changed files are' : 'The changed file is'} ready. Nothing on your disk
+          has changed yet.
+        </p>
         <ol className={styles.steps}>
-          {steps.map((step, i) => (
-            <li key={i}>{step}</li>
-          ))}
+          <li>Close Black Desert.</li>
+          <li>Keep a copy of your own {theirs ? 'two files' : 'file'} somewhere else.</li>
+          {own && (
+            <li>
+              <Button kind="other" onClick={own.onDownload}>
+                Download the account's {own.name}
+              </Button>
+              <span>
+                Put it in place of your own <strong>{own.name}</strong>, in the folder named with
+                your account number: Documents\Black Desert\UserCache, then that number. If the
+                browser gave the download another name, such as one with "(1)", give it the name{' '}
+                {own.name} first.
+              </span>
+            </li>
+          )}
+          {theirs && (
+            <li>
+              <Button kind="other" onClick={theirs.onDownload}>
+                Download the character's {theirs.name}
+              </Button>
+              <span>
+                Put it in place of the character's <strong>{theirs.name}</strong>, in the folder
+                named with the number of that character, two folders further in. Never in the
+                folder of the account. If the browser gave the download another name, give it the
+                name {theirs.name} first.
+              </span>
+            </li>
+          )}
+          <li>Start the game.</li>
         </ol>
       </Dialog>
     )
@@ -349,12 +401,13 @@ export function ApplyDialog({
   const notTriedNote = notTried && (
     <p className={styles.note}>Only 3440 x 1440 at 100% was tried in the game.</p>
   )
+  const whichAccount = !several ? '' : ` of ${writes ? `account ${writes}` : 'the account you choose'}`
 
   return (
     <Dialog
       title="Apply layout"
       details={details}
-      action={folder ? 'Apply layout' : 'Download'}
+      action={folder ? 'Apply layout' : 'Prepare the files'}
       actionUnavailable={!ready || busy}
       onAction={() => void act()}
       onClose={onClose}
@@ -364,6 +417,16 @@ export function ApplyDialog({
           The game's folder is not connected. The app changes a copy of your own files, and you put
           them in place.
         </p>
+      )}
+      {game && accounts.length === 0 && (
+        <Message kind="problem" title="The game's folder has no account with a settings file.">
+          Start the game once, close it, then try again.
+        </Message>
+      )}
+      {unread && (
+        <Message kind="problem" title="The game's folder could not be read.">
+          Close this and try again. If it keeps failing, connect the folder again.
+        </Message>
       )}
 
       <div className={styles.part}>
@@ -398,17 +461,7 @@ export function ApplyDialog({
         />
       </div>
 
-      {known || reading ? (
-        <div className={styles.screen}>
-          <span className={styles.label}>Screen of the game</span>
-          <span>
-            {known
-              ? `${known.width} x ${known.height}, interface scale ${Math.round(known.uiScale * 100)}%`
-              : "Reading it from the game's folder"}
-          </span>
-          {notTriedNote}
-        </div>
-      ) : (
+      {asks ? (
         <fieldset className={styles.part}>
           <legend className={styles.question}>Screen of the game</legend>
           <div className={styles.fields}>
@@ -424,6 +477,18 @@ export function ApplyDialog({
           {!screen && <p className={styles.note}>Type whole numbers above 0.</p>}
           {notTriedNote}
         </fieldset>
+      ) : (
+        <div className={styles.screen}>
+          <span className={styles.label}>Screen of the game</span>
+          <span>
+            {known
+              ? `${known.width} x ${known.height}, interface scale ${Math.round(known.uiScale * 100)}%`
+              : reading
+                ? "Reading it from the game's folder"
+                : 'Not known'}
+          </span>
+          {notTriedNote}
+        </div>
       )}
 
       <div className={styles.part}>
@@ -452,12 +517,28 @@ export function ApplyDialog({
           onChange={setCharacter}
         />
       )}
+      {folder && several && !contents && (
+        <div className={styles.part}>
+          <SelectField
+            label="Account"
+            fill
+            placeholder="Choose an account"
+            options={accounts.map((number) => ({ value: number, label: number }))}
+            value={account}
+            onChange={setAccount}
+          />
+          <p className={styles.note}>
+            The game's folder has {accounts.length} accounts. Each has its own layouts. The number
+            is the name of its folder in UserCache.
+          </p>
+        </div>
+      )}
 
       {!folder && (
         <FileButton
           label="Choose your gamevariable.xml"
           where="It is in Documents\Black Desert\UserCache, in the folder named with your account number."
-          picked={account}
+          picked={picked.account}
           onPick={(file) => void pick('account', file)}
         />
       )}
@@ -465,7 +546,7 @@ export function ApplyDialog({
         <FileButton
           label="Choose the character's gameVariable.xml"
           where="It is two folders further in: a folder with a number, then the folder with the number of the character."
-          picked={own}
+          picked={picked.character}
           onPick={(file) => void pick('character', file)}
         />
       )}
@@ -483,7 +564,8 @@ export function ApplyDialog({
       <p className={styles.note}>
         {summary(
           facts,
-          { target, cooldown, quick },
+          { cooldown, quick },
+          `${gameLayoutName(target)}${whichAccount}`,
           folder ? `On ${chosen?.name ?? 'the character'}` : "In the character's file",
           folder
             ? 'A copy of each file is kept first, in bdo-combo-data\\game-backups.'

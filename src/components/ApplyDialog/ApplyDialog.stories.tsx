@@ -5,31 +5,51 @@ import type { Applied } from '../../data/gameFolder.ts'
 import { COMBO_SOURCES, LAYOUTS } from '../../data/researchData.ts'
 import { ApplyDialog, type ApplyWay } from './ApplyDialog.tsx'
 
-// The real C1 layout and its skills; the characters, files and folders are made up.
+// The real C1 layout and its skills; the characters, accounts, files and folders are made up.
 const layout = LAYOUTS.layouts.find((one) => one.id === 'ninja-succession:c1')!
 const facts = applyFacts({
-  layout: { ...layout, keys: { 1: { keyCode: 49 }, 2: { keyCode: 50 }, 3: { keyCode: 56, alt: true } } },
+  layout: {
+    ...layout,
+    keys: { 1: { keyCode: 49 }, 2: { keyCode: 50 }, 3: { keyCode: 56, alt: true } },
+  },
   skills: COMBO_SOURCES[0].file.skills,
 })
-const ninjas = ['A', 'B'].map((letter) => ({ id: letter, name: `Sample Ninja ${letter}` }))
+const ninjas = ['A', 'B'].map((letter) => ({
+  id: letter,
+  name: `Sample Ninja ${letter}`,
+  account: '1000001',
+}))
 const COPY = 'bdo-combo-data\\game-backups\\2026-12-22 21-14-05'
+const game = { screen: { width: 3440, height: 1440, uiScale: 1 }, accounts: ['1000001'] }
 
-const withFolder = (way: Partial<Extract<ApplyWay, { by: 'folder' }>> = {}): ApplyWay => ({
+type Folder = Extract<ApplyWay, { by: 'folder' }>
+type Hand = Extract<ApplyWay, { by: 'hand' }>
+
+const withFolder = (way: Partial<Folder> = {}): ApplyWay => ({
   by: 'folder',
-  screen: { width: 3440, height: 1440, uiScale: 1 },
+  game,
   characters: ninjas,
-  onApply: fn(async (): Promise<Applied> => ({ kind: 'applied', copy: COPY })),
+  onApply: fn(async (): Promise<Applied> => ({ kind: 'applied', account: '1000001', copy: COPY })),
   ...way,
 })
-const byHand = (way: Partial<Extract<ApplyWay, { by: 'hand' }>> = {}): ApplyWay => ({
+const failing = (result: Applied) => withFolder({ onApply: fn(async () => result) })
+const downloads = { account: fn(), character: fn() }
+const byHand = (way: Partial<Hand> = {}): ApplyWay => ({
   by: 'hand',
   onCheck: fn(async (): Promise<string | undefined> => undefined),
-  onDownload: fn(async (_, files) => ({
-    downloaded: [files.account.name, ...(files.character ? [files.character.name] : [])],
+  onChange: fn(async (_, files) => ({
+    files: [
+      { kind: 'account' as const, name: files.account.name, onDownload: downloads.account },
+      ...(files.character
+        ? [{ kind: 'character' as const, name: files.character.name, onDownload: downloads.character }]
+        : []),
+    ],
   })),
   ...way,
 })
 const file = (name: string) => new File(['<UIData Version="2"/>'], name)
+const closed = { name: 'Black Desert is closed' }
+const apply = { name: 'Apply layout' }
 
 const meta = preview.meta({
   component: ApplyDialog,
@@ -44,6 +64,10 @@ const meta = preview.meta({
     onApplied: fn(),
     onClose: fn(),
   },
+  beforeEach: () => {
+    downloads.account.mockClear()
+    downloads.character.mockClear()
+  },
 })
 
 /** Mock 69 as it opens: General, nothing of the character, the tick box not ticked. */
@@ -53,11 +77,11 @@ export const WithTheFolder = meta.story({ name: 'With the folder' })
 export const NotAvailableUntilTheGameIsClosed = meta.story({
   name: 'Not available until the game is closed',
   play: async ({ args, canvas, userEvent }) => {
-    const way = args.way as Extract<ApplyWay, { by: 'folder' }>
-    await expect(canvas.getByRole('button', { name: 'Apply layout' })).toBeDisabled()
+    const way = args.way as Folder
+    await expect(canvas.getByRole('button', apply)).toBeDisabled()
     await expect(way.onApply).not.toHaveBeenCalled()
-    await userEvent.click(canvas.getByRole('checkbox', { name: 'Black Desert is closed' }))
-    await userEvent.click(canvas.getByRole('button', { name: 'Apply layout' }))
+    await userEvent.click(canvas.getByRole('checkbox', closed))
+    await userEvent.click(canvas.getByRole('button', apply))
     await expect(way.onApply).toHaveBeenCalledExactlyOnceWith({
       target: 'general',
       spacing: { rows: 0, columns: 0 },
@@ -65,40 +89,66 @@ export const NotAvailableUntilTheGameIsClosed = meta.story({
       cooldown: false,
       quick: false,
       character: undefined,
+      account: '1000001',
     })
     await expect(args.onApplied).toHaveBeenCalledExactlyOnceWith({
-      title: 'Applied to General.',
+      title: 'Applied to General of account 1000001.',
       text: `Start the game to see it. The files as they were are in ${COPY}.`,
     })
   },
 })
 
-/** A choice about the character asks which one, and the summary names what is written. */
-export const AlsoTheCharacter = meta.story({
-  name: 'Also the slots and keys of a character',
+/** Mock 69: the summary says exactly what the choices write, and to whom. */
+export const SummarySaysWhatIsWritten = meta.story({
+  name: 'The summary says what is written',
   args: {
-    way: withFolder({ screen: { width: 2560, height: 1440, uiScale: 1 } }),
+    way: withFolder({ game: { ...game, screen: { width: 2560, height: 1440, uiScale: 1 } } }),
     startSpacing: { rows: 20, columns: 20 },
   },
-  play: async ({ args, canvas, userEvent }) => {
-    const way = args.way as Extract<ApplyWay, { by: 'folder' }>
-    await expect(canvas.queryByRole('combobox', { name: 'Character' })).toBeNull()
+  play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('radio', { name: 'Preset 1' }))
     await userEvent.click(canvas.getByRole('switch', { name: /cooldown slots/ }))
     await userEvent.click(canvas.getByRole('switch', { name: /quick slots/ }))
-    await userEvent.click(canvas.getByRole('combobox', { name: 'Character' }))
-    await userEvent.click(canvas.getByRole('option', { name: 'Sample Ninja B' }))
-    await expect(
-      canvas.getByText(/^This writes the places of all 40 slots to Preset 1/),
-    ).toHaveTextContent(
-      `On Sample Ninja B it puts a skill in ${facts.cooldownSlots} cooldown slots and ` +
+    await expect(canvas.getByText(/^This writes the places/)).toHaveTextContent(
+      `This writes the places of the ${facts.shown} slots the layout uses to Preset 1, ` +
+        `and hides the other ${40 - facts.shown}. ` +
+        `On Sample Ninja A it puts a skill in ${facts.cooldownSlots} cooldown slots and ` +
         `${facts.quickSlots} quick slots, and sets the key of 3 quick slots. ` +
         'Every other slot and key of the character stays as it is.',
     )
-    await userEvent.click(canvas.getByRole('checkbox', { name: 'Black Desert is closed' }))
-    await userEvent.click(canvas.getByRole('button', { name: 'Apply layout' }))
-    await expect(way.onApply).toHaveBeenCalledExactlyOnceWith(
-      expect.objectContaining({ target: 'preset1', cooldown: true, quick: true, character: 'B' }),
+  },
+})
+
+/** A choice about the character asks which one, and that one's slots are written. */
+export const AnotherCharacter = meta.story({
+  name: 'Another character',
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('switch', { name: /cooldown slots/ }))
+    await userEvent.click(canvas.getByRole('combobox', { name: 'Character' }))
+    await userEvent.click(canvas.getByRole('option', { name: 'Sample Ninja B' }))
+    await userEvent.click(canvas.getByRole('checkbox', closed))
+    await userEvent.click(canvas.getByRole('button', apply))
+    await expect((args.way as Folder).onApply).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ cooldown: true, character: 'B', account: undefined }),
+    )
+  },
+})
+
+/** Mock 71: with two accounts and no character, the app does not guess: the user chooses. */
+export const TwoAccounts = meta.story({
+  name: 'Two accounts',
+  args: { way: withFolder({ game: { ...game, accounts: ['1000001', '1000002'] } }) },
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('checkbox', closed))
+    await expect(canvas.getByRole('button', apply)).toBeDisabled()
+    await userEvent.click(canvas.getByRole('combobox', { name: 'Account' }))
+    await userEvent.click(canvas.getByRole('option', { name: '1000002' }))
+    await expect(canvas.getByText(/^This writes the places/)).toHaveTextContent(
+      'to General of account 1000002',
+    )
+    await userEvent.click(canvas.getByRole('button', apply))
+    await expect((args.way as Folder).onApply).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ account: '1000002', character: undefined }),
     )
   },
 })
@@ -120,10 +170,10 @@ export const SkillWithNoNumber = meta.story({
 /** Mock 71: the game wrote its file after the dialog opened. Nothing is written. */
 export const FileChanged = meta.story({
   name: 'The file changed since it was read',
-  args: { way: withFolder({ onApply: fn(async (): Promise<Applied> => ({ kind: 'changed' })) }) },
+  args: { way: failing({ kind: 'changed' }) },
   play: async ({ args, canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole('checkbox', { name: 'Black Desert is closed' }))
-    await userEvent.click(canvas.getByRole('button', { name: 'Apply layout' }))
+    await userEvent.click(canvas.getByRole('checkbox', closed))
+    await userEvent.click(canvas.getByRole('button', apply))
     await expect(await canvas.findByRole('alert')).toHaveTextContent(
       'The file changed since it was read.Nothing was written. Close the game and try again.',
     )
@@ -131,26 +181,57 @@ export const FileChanged = meta.story({
   },
 })
 
+/** After an attempt that wrote nothing, the user confirms again that the game is closed. */
+export const AsksAgainAfterAFailedAttempt = meta.story({
+  name: 'Asks again after a failed attempt',
+  args: { way: failing({ kind: 'changed' }) },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('checkbox', closed))
+    await userEvent.click(canvas.getByRole('button', apply))
+    await canvas.findByRole('alert')
+    await expect(canvas.getByRole('checkbox', closed)).not.toBeChecked()
+    await expect(canvas.getByRole('button', apply)).toBeDisabled()
+  },
+})
+
 /** Mock 71: the second file could not be written. The message says which one was, and where the copy is. */
 export const WriteFailed = meta.story({
   name: 'The write failed part way',
   args: {
-    way: withFolder({
-      onApply: fn(
-        async (): Promise<Applied> => ({
-          kind: 'failed',
-          failed: "the character's file",
-          written: ["the account's file"],
-          copy: COPY,
-        }),
-      ),
+    way: failing({
+      kind: 'failed',
+      failed: "the character's file",
+      unchecked: false,
+      written: ["the account's file"],
+      copy: COPY,
     }),
   },
   play: async ({ canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole('checkbox', { name: 'Black Desert is closed' }))
-    await userEvent.click(canvas.getByRole('button', { name: 'Apply layout' }))
+    await userEvent.click(canvas.getByRole('checkbox', closed))
+    await userEvent.click(canvas.getByRole('button', apply))
     await expect(await canvas.findByRole('alert')).toHaveTextContent(
-      `The character's file could not be written.The account's file was written. The files as they were are in ${COPY}.`,
+      `The character's file could not be written.It is as it was. The account's file was written. The files as they were are in ${COPY}.`,
+    )
+  },
+})
+
+/** A file was put in place and could not be read back: the message does not say it is as it was. */
+export const WrittenButNotChecked = meta.story({
+  name: 'Written, but not checked',
+  args: {
+    way: failing({
+      kind: 'failed',
+      failed: "the account's file",
+      unchecked: true,
+      written: [],
+      copy: COPY,
+    }),
+  },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('checkbox', closed))
+    await userEvent.click(canvas.getByRole('button', apply))
+    await expect(await canvas.findByRole('alert')).toHaveTextContent(
+      "The account's file was written, but the app could not check it.",
     )
   },
 })
@@ -158,36 +239,66 @@ export const WriteFailed = meta.story({
 /** The game's folder has no size for the screen: the dialog asks, as by hand. */
 export const ScreenNotInTheFolder = meta.story({
   name: 'The screen is not in the folder',
-  args: { way: withFolder({ screen: 'unknown' }) },
+  args: { way: withFolder({ game: { accounts: ['1000001'] } }) },
 })
 
-/** Mock 70: no folder. The user picks their own file, downloads the changed one and gets the steps. */
+/** The folder could not be read when the dialog opened: it says so, and nothing can be applied. */
+export const FolderNotRead = meta.story({
+  name: 'The folder could not be read',
+  args: { way: withFolder({ game: 'failed' }) },
+})
+
+/** Mock 70: no folder. The user picks their own file; nothing is downloaded until its own button is pressed. */
 export const ByHand = meta.story({
   name: 'By hand',
   args: { way: byHand() },
-  play: async ({ args, canvas, userEvent }) => {
-    const way = args.way as Extract<ApplyWay, { by: 'hand' }>
-    await expect(canvas.getByRole('button', { name: 'Download' })).toBeDisabled()
+  play: async ({ canvas, userEvent }) => {
+    await expect(canvas.getByRole('button', { name: 'Prepare the files' })).toBeDisabled()
     await userEvent.upload(
       canvas.getByLabelText('Choose your gamevariable.xml', { selector: 'input' }),
       file('gamevariable.xml'),
     )
     await canvas.findByText('gamevariable.xml, 1 KB')
-    await userEvent.click(canvas.getByRole('button', { name: 'Download' }))
-    await expect(await canvas.findByRole('status')).toHaveTextContent('1 file was downloaded.')
-    await expect(canvas.getByRole('list')).toHaveTextContent('Close Black Desert.')
-    await expect(way.onDownload).toHaveBeenCalledOnce()
-    await expect(canvas.getByRole('button', { name: 'Close' })).toBeVisible()
+    await userEvent.click(canvas.getByRole('button', { name: 'Prepare the files' }))
+    const download = await canvas.findByRole('button', {
+      name: "Download the account's gamevariable.xml",
+    })
+    await expect(downloads.account).not.toHaveBeenCalled()
+    await userEvent.click(download)
+    await expect(downloads.account).toHaveBeenCalledOnce()
   },
 })
 
-/** Mock 70: a file that is not the character's is refused where it was picked, and nothing can be downloaded. */
+/** Mock 70: each of the two files has its own button, beside where that file goes. */
+export const ByHandTwoFiles = meta.story({
+  name: 'By hand, two files',
+  args: { way: byHand() },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('switch', { name: /cooldown slots/ }))
+    await userEvent.upload(
+      canvas.getByLabelText('Choose your gamevariable.xml', { selector: 'input' }),
+      file('gamevariable.xml'),
+    )
+    await userEvent.upload(
+      canvas.getByLabelText("Choose the character's gameVariable.xml", { selector: 'input' }),
+      file('gameVariable.xml'),
+    )
+    await canvas.findByText('gameVariable.xml, 1 KB')
+    await userEvent.click(canvas.getByRole('button', { name: 'Prepare the files' }))
+    await userEvent.click(
+      await canvas.findByRole('button', { name: "Download the character's gameVariable.xml" }),
+    )
+    await expect(downloads.character).toHaveBeenCalledOnce()
+    await expect(downloads.account).not.toHaveBeenCalled()
+  },
+})
+
+/** Mock 70: a file that is not the character's is refused where it was picked, and nothing can be prepared. */
 export const ByHandFileRefused = meta.story({
   name: 'By hand, a file that cannot be used',
   args: { way: byHand() },
   beforeEach: ({ args }) => {
-    const way = args.way as Extract<ApplyWay, { by: 'hand' }>
-    mocked(way.onCheck).mockImplementation(async (kind) =>
+    mocked((args.way as Hand).onCheck).mockImplementation(async (kind) =>
       kind === 'character' ? 'The file has no SkillCoolTimeSlot block.' : undefined,
     )
   },
@@ -204,7 +315,30 @@ export const ByHandFileRefused = meta.story({
     await expect(await canvas.findByRole('alert')).toHaveTextContent(
       'This file cannot be used.The file has no SkillCoolTimeSlot block.',
     )
-    await expect(canvas.getByRole('button', { name: 'Download' })).toBeDisabled()
+    await expect(canvas.getByRole('button', { name: 'Prepare the files' })).toBeDisabled()
+  },
+})
+
+/** A picked file that can no longer be read says so, in place of doing nothing. */
+export const ByHandFileGone = meta.story({
+  name: 'By hand, a file that can no longer be read',
+  args: {
+    way: byHand({
+      onChange: fn(async () => {
+        throw new DOMException('The file changed on the disk', 'NotReadableError')
+      }),
+    }),
+  },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.upload(
+      canvas.getByLabelText('Choose your gamevariable.xml', { selector: 'input' }),
+      file('gamevariable.xml'),
+    )
+    await canvas.findByText('gamevariable.xml, 1 KB')
+    await userEvent.click(canvas.getByRole('button', { name: 'Prepare the files' }))
+    await expect(await canvas.findByRole('alert')).toHaveTextContent(
+      'The file could not be read.Choose it again.',
+    )
   },
 })
 

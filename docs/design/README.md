@@ -38,7 +38,9 @@ screen 8: a page cannot see whether the game runs, so a tick box asks
 ([decision 0033](../../specs/decisions/0033-game-folder-from-the-browser.md)).
 Screen 8 stays in the folder until the owner approves 69. Where 69 differs
 from 7 (General chosen at the start, the two choices off, the spacing, the
-screen, the tick box, the longer summary), 69 wins. Screen 71 is not a page
+screen, the tick box, the longer summary), 69 wins. Screen 70 shows the
+dialog by hand twice: the choices, and the files ready with a button for
+each. Screen 71 is not a page
 of the app: it collects the states of the dialog and the message in the
 Library.
 

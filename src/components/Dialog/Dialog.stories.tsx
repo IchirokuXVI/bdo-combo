@@ -85,14 +85,14 @@ export const OpenAndClose = meta.story({
   },
 })
 
-/** After the action is done, the other button closes: "Close", not "Cancel". */
+/** Its work is done: no action is left, and the one button says "Close". */
 export const DoneWithClose = meta.story({
   name: 'Done, with Close',
   args: {
     title: 'Apply layout',
     details: 'C1: community combo',
-    children: <span>2 files were downloaded.</span>,
-    action: 'Download',
+    children: <span>The changed files are ready.</span>,
+    action: undefined,
     cancel: 'Close',
   },
 })

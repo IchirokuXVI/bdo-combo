@@ -245,29 +245,42 @@ async function readAccounts() {
   return read
 }
 
+/** What the Apply layout dialog needs of the game's folder. */
+export type GameRead = {
+  /** The game's screen from `GameOption.txt`; none when it has no size. */
+  screen?: Screen
+  /** The numbers of the accounts that have a settings file, the one played last first. */
+  accounts: readonly string[]
+}
+
 /**
  * Called when the Apply layout dialog opens: reads the account files, to
- * compare them before a write, and gives the game's screen from
- * `GameOption.txt`, or nothing when it has no size.
+ * compare them before a write, and the game's screen.
  */
-export async function readGame(): Promise<Screen | undefined> {
+export async function readGame(): Promise<GameRead> {
   accountsRead = undefined
   accountsRead = await readAccounts()
   const option = await gameOption(game!)
-  return option === undefined ? undefined : readScreen(option)
+  return {
+    screen: option === undefined ? undefined : readScreen(option),
+    // The game writes the account's file when it closes.
+    accounts: [...accountsRead].sort(([, a], [, b]) => b.modified - a.modified).map(([number]) => number),
+  }
 }
 
 export type ApplyRequest = ApplyLayout & {
   choices: ApplyChoices
   /** Whose slots and keys are written, when a choice asks for them. */
   character?: GameCharacter
+  /** Whose layout is written, when no character says it and the folder has several accounts. */
+  account?: string
 }
 
 export type Applied =
-  /** `copy`: the folder of the copies, as `copyPath` gives it. */
-  | { kind: 'applied'; copy: string }
+  /** `account`: whose files were written. `copy`: the folder of the copies, as `copyPath` gives it. */
+  | { kind: 'applied'; account: string; copy: string }
   /** The files already hold all of it. Nothing was written. */
-  | { kind: 'same' }
+  | { kind: 'same'; account: string }
   /** A check refused, with the reason. Nothing was written. */
   | { kind: 'refused'; text: string }
   | Exclude<WriteResult, { kind: 'written' }>
@@ -277,14 +290,28 @@ const isAsRead = async (file: ReadGameFile) => {
   return again.text === file.text && again.modified === file.modified
 }
 
-async function apply({ layout, skills, choices, character }: ApplyRequest): Promise<Applied> {
+async function apply(request: ApplyRequest): Promise<Applied> {
+  const { layout, skills, choices, character } = request
   const accounts = accountsRead ?? (await readAccounts())
-  // With no character, the account played last: its file changed last.
-  const account = character
-    ? accounts.get(character.account)
-    : [...accounts.values()].sort((a, b) => b.modified - a.modified)[0]
+  // The character's account; else the one the user chose; else the only one.
+  // The app never guesses between several (decision 0041, row 22).
+  const number =
+    character?.account ?? request.account ?? (accounts.size === 1 ? [...accounts.keys()][0] : undefined)
+  if (number === undefined) {
+    return {
+      kind: 'refused',
+      text:
+        accounts.size === 0
+          ? "The game's folder has no account with a settings file."
+          : 'Choose an account first.',
+    }
+  }
+  const account = accounts.get(number)
   if (!account) {
-    return { kind: 'refused', text: "The account's file was not found in the game's folder." }
+    return {
+      kind: 'refused',
+      text: `The file of account ${number} was not found in the game's folder.`,
+    }
   }
 
   let own: ReadGameFile | undefined
@@ -312,7 +339,7 @@ async function apply({ layout, skills, choices, character }: ApplyRequest): Prom
     changes.push({
       file: account,
       text: texts.account,
-      copyName: `account ${account.handle.name}`,
+      copyName: `${number} ${account.handle.name}`,
       what: "the account's file",
     })
   }
@@ -325,7 +352,7 @@ async function apply({ layout, skills, choices, character }: ApplyRequest): Prom
     })
   }
   if (changes.length === 0) {
-    return (await isAsRead(account)) ? { kind: 'same' } : { kind: 'changed' }
+    return (await isAsRead(account)) ? { kind: 'same', account: number } : { kind: 'changed' }
   }
   // A file with nothing to write is compared too: all of it was worked out from what was read.
   if (changes.length === 1 && own && !(await isAsRead(changes[0].file === own ? account : own))) {
@@ -335,7 +362,9 @@ async function apply({ layout, skills, choices, character }: ApplyRequest): Prom
   const data = await game!.getDirectoryHandle(DATA_FOLDER, { create: true })
   const backups = await data.getDirectoryHandle(BACKUPS_FOLDER, { create: true })
   const result = await writeGameFiles(changes, backups, new Date())
-  if (result.kind === 'written') return { kind: 'applied', copy: copyPath(result.copy) }
+  if (result.kind === 'written') {
+    return { kind: 'applied', account: number, copy: copyPath(result.copy) }
+  }
   return result.kind === 'failed' ? { ...result, copy: copyPath(result.copy) } : result
 }
 

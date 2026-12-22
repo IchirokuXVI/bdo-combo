@@ -48,10 +48,15 @@ import { SelectField } from '../../components/SelectField/SelectField.tsx'
 import { StableLabel } from '../../components/StableLabel/StableLabel.tsx'
 import { WrongFolderDialog } from '../../components/WrongFolderDialog/WrongFolderDialog.tsx'
 import type { Screen } from '../../data/accountFile.ts'
-import type { ApplyChoices, ApplyFacts, PickedKind } from '../../data/applyLayout.ts'
+import type {
+  ApplyChoices,
+  ApplyFacts,
+  ChangedFile,
+  PickedKind,
+} from '../../data/applyLayout.ts'
 import { characterLine, classLine } from '../../data/classLine.ts'
 import { useFromFolder } from '../../data/fromFolder.ts'
-import type { Applied, ChooseResult } from '../../data/gameFolder.ts'
+import type { Applied, ChooseResult, GameRead } from '../../data/gameFolder.ts'
 import type { Spacing } from '../../data/layoutEditing.ts'
 import { nameOrClass, pickable, type Character } from '../../data/knownCharacters.ts'
 import type { Snapshot } from '../../data/snapshots.ts'
@@ -123,8 +128,8 @@ export type LibraryApplying = {
   startSpacing: () => Spacing
   /** The screen the dialog's fields start on, when the game's files do not say it. */
   startScreen: () => Screen
-  /** The game's screen from its folder, or nothing when its files do not say it. */
-  readScreen: () => Promise<Screen | undefined>
+  /** The game's screen and the accounts of its folder, read when the dialog opens. */
+  readGame: () => Promise<GameRead>
   /** Writes the game's files. The only thing in the app that does. */
   onApply: (item: LibraryItem, values: ApplyValues) => Promise<Applied>
   /** What is wrong with a file the user picked, or nothing. */
@@ -134,12 +139,12 @@ export type LibraryApplying = {
     file: File,
     choices: Pick<ApplyChoices, 'cooldown' | 'quick'>,
   ) => Promise<string | undefined>
-  /** Downloads the user's own files with the layout in them. */
-  onDownload: (
+  /** Puts the layout into copies of the user's own files; each is downloaded from its own button. */
+  onChange: (
     item: LibraryItem,
     values: ApplyChoices,
     files: PickedFiles,
-  ) => Promise<{ downloaded: readonly string[] } | { refused: string }>
+  ) => Promise<{ files: readonly ChangedFile[] } | { refused: string }>
 }
 
 export type LibraryPageProps = {
@@ -258,12 +263,12 @@ function ConnectedApply({
   item: LibraryItem
   folder: LibraryFolder
   applying: LibraryApplying
-  /** Every character that can be picked. */
-  characters: readonly { id: string; name: string; class: string }[]
+  /** Every character that can be picked, with the number of its account. */
+  characters: readonly { id: string; name: string; class: string; account: string }[]
   onApplied: (message: AppliedMessage) => void
   onClose: () => void
 }) {
-  const screen = useFromFolder(folder.state.kind, applying.readScreen)
+  const game = useFromFolder(folder.state.kind, applying.readGame)
   // Fixed while the dialog is open: what the page and the browser's screen had when it opened.
   const [start] = useState(() => ({
     spacing: applying.startSpacing(),
@@ -273,6 +278,13 @@ function ConnectedApply({
   // The item's own characters first, then the others of its class (decision 0034).
   const ofClass = characters.filter((one) => one.class === item.class)
   const own = (one: { id: string }) => item.characterIds.includes(one.id)
+  const listed = [...ofClass.filter(own), ...ofClass.filter((one) => !own(one))]
+  // The accounts of the item's own characters first; none is chosen for the user.
+  const first = listed.filter(own).map((one) => one.account)
+  const ordered = (accounts: readonly string[]) => [
+    ...accounts.filter((number) => first.includes(number)),
+    ...accounts.filter((number) => !first.includes(number)),
+  ]
   return (
     <ApplyDialog
       layout={item.apply.layout}
@@ -281,16 +293,19 @@ function ConnectedApply({
       startSpacing={start.spacing}
       startScreen={start.screen}
       way={
-        screen === 'no folder'
+        game === 'no folder'
           ? {
               by: 'hand',
               onCheck: (kind, file, choices) => applying.onCheck(item, kind, file, choices),
-              onDownload: (values, files) => applying.onDownload(item, values, files),
+              onChange: (values, files) => applying.onChange(item, values, files),
             }
           : {
               by: 'folder',
-              screen: screen === 'reading' ? 'reading' : (screen === 'failed' ? undefined : screen) ?? 'unknown',
-              characters: [...ofClass.filter(own), ...ofClass.filter((one) => !own(one))],
+              game:
+                typeof game === 'string'
+                  ? game
+                  : { screen: game.screen, accounts: ordered(game.accounts) },
+              characters: listed,
               onApply: (values) => applying.onApply(item, values),
             }
       }
@@ -638,7 +653,10 @@ export function LibraryPage({
           item={open.item}
           folder={folder}
           applying={applying}
-          characters={pickable(characters)}
+          characters={pickable(characters).map((one) => ({
+            ...one,
+            account: characters.find(({ id }) => id === one.id)!.account,
+          }))}
           onApplied={(message) => {
             setApplied(message)
             close()

@@ -21,7 +21,7 @@ export type FileChange = {
   file: ReadGameFile
   /** The new text, one character for each byte. */
   text: string
-  /** `account gamevariable.xml`, or the character's number and the file's own name. */
+  /** The account's or the character's number, then the file's own name: `1000001 gamevariable.xml`. */
   copyName: string
   /** What the file is, for a message: "the account's file". */
   what: string
@@ -34,8 +34,12 @@ export type WriteResult =
   | { kind: 'changed' }
   /** The copies could not be made. No game file was written. */
   | { kind: 'no copy' }
-  /** A game file could not be written. `written`: those written before it. */
-  | { kind: 'failed'; failed: string; written: readonly string[]; copy: string }
+  /**
+   * A game file could not be written, or was written and could not be read
+   * back as it was meant (`unchecked`). `written`: those written and checked
+   * before it.
+   */
+  | { kind: 'failed'; failed: string; unchecked: boolean; written: readonly string[]; copy: string }
 
 /** The newest folders of copies kept (decision 0041, row 8). */
 const KEPT = 10
@@ -48,6 +52,15 @@ const two = (value: number) => String(value).padStart(2, '0')
 const copyName = (at: Date) =>
   `${dayName(at)} ${two(at.getHours())}-${two(at.getMinutes())}-${two(at.getSeconds())}`
 
+/** The file was put in place, and reading it back failed or gave something else. */
+class Unchecked extends Error {}
+
+/**
+ * Writes a file and reads it back. Throws `Unchecked` when the write went
+ * through and the file is not known to hold what was meant; anything else
+ * thrown means the file is as it was: the browser puts a file in place only
+ * when all of it is written.
+ */
 async function write(handle: FileSystemFileHandle, text: string) {
   const bytes = toBytes(text)
   const stream = await handle.createWritable()
@@ -58,8 +71,8 @@ async function write(handle: FileSystemFileHandle, text: string) {
     await stream.abort().catch(() => {})
     throw error
   }
-  // Read back: a file that is not what was meant must not count as written.
-  if ((await readGameFile(handle)).text !== text) throw new Error(`${handle.name} was not written`)
+  const back = await readGameFile(handle).catch(() => undefined)
+  if (back?.text !== text) throw new Unchecked(`${handle.name} could not be checked`)
 }
 
 async function copyFolders(backups: FileSystemDirectoryHandle): Promise<string[]> {
@@ -82,8 +95,9 @@ async function newCopyFolder(backups: FileSystemDirectoryHandle, now: Date) {
 /**
  * Writes game files, each after a copy of what it held. Nothing is written
  * when a file changed since it was read, or when a copy could not be made
- * and read back. Only the app's own folders of copies are ever removed, the
- * oldest first, and only after a write that went well.
+ * and read back. Only folders named as a date and time are ever removed, the
+ * oldest first, only after a write that went well, and never the copy of
+ * that write.
  */
 export async function writeGameFiles(
   changes: readonly FileChange[],
@@ -95,7 +109,7 @@ export async function writeGameFiles(
     if (again?.text !== file.text || again.modified !== file.modified) return { kind: 'changed' }
   }
 
-  let copy: string
+  let copy: string | undefined
   try {
     const { name, folder } = await newCopyFolder(backups, now)
     copy = name
@@ -103,6 +117,8 @@ export async function writeGameFiles(
       await write(await folder.getFileHandle(as, { create: true }), file.text)
     }
   } catch {
+    // A copy that is not whole is not kept: it would count among the newest 10.
+    if (copy) await backups.removeEntry(copy, { recursive: true }).catch(() => {})
     return { kind: 'no copy' }
   }
 
@@ -110,16 +126,20 @@ export async function writeGameFiles(
   for (const { file, text, what } of changes) {
     try {
       await write(file.handle, text)
-    } catch {
-      return { kind: 'failed', failed: what, written, copy }
+    } catch (error) {
+      return { kind: 'failed', failed: what, unchecked: error instanceof Unchecked, written, copy }
     }
     written.push(what)
   }
 
   // Not being able to remove an old copy is no reason to call the write failed.
   try {
-    const old = (await copyFolders(backups)).slice(0, -KEPT)
-    for (const name of old) await backups.removeEntry(name, { recursive: true })
+    // The copy of this write always stays, whatever its name sorts as: the
+    // computer's clock may have been set back.
+    const others = (await copyFolders(backups)).filter((name) => name !== copy)
+    for (const name of others.slice(0, Math.max(0, others.length - (KEPT - 1)))) {
+      await backups.removeEntry(name, { recursive: true })
+    }
   } catch {
     // The old copies stay.
   }

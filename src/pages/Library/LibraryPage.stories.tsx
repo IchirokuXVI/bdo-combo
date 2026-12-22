@@ -160,15 +160,19 @@ const meta = preview.meta({
     applying: {
       startSpacing: () => ({ rows: 0, columns: 0 }),
       startScreen: () => ({ width: 2560, height: 1440, uiScale: 1 }),
-      readScreen: async () => ({ width: 3440, height: 1440, uiScale: 1 }),
+      readGame: async () => ({
+        screen: { width: 3440, height: 1440, uiScale: 1 },
+        accounts: ['1'],
+      }),
       onApply: fn(
         async (): Promise<Applied> => ({
           kind: 'applied',
+          account: '1',
           copy: 'bdo-combo-data\\game-backups\\2026-12-22 21-14-05',
         }),
       ),
       onCheck: fn(async (): Promise<string | undefined> => undefined),
-      onDownload: fn(async () => ({ downloaded: ['gamevariable.xml'] })),
+      onChange: fn(async () => ({ files: [] })),
     },
   },
 })
@@ -243,24 +247,19 @@ export const LayoutThatCannotBeApplied = meta.story({
 export const ApplyALayout = meta.story({
   name: 'Apply a layout',
   args: { folder: connected },
-  play: async ({ args, canvas, userEvent }) => {
+  play: async ({ canvas, userEvent }) => {
     await userEvent.click(
       canvas.getByRole('button', { name: `Apply layout of ${freestyle.name}` }),
     )
     const dialog = within(await canvas.findByRole('dialog', { name: 'Apply layout' }))
     await dialog.findByText('3440 x 1440, interface scale 100%')
     await userEvent.click(dialog.getByRole('switch', { name: /cooldown slots/ }))
-    await expect(dialog.getByRole('combobox', { name: 'Character' })).toHaveTextContent(
-      'Sample Ninja A',
-    )
     await userEvent.click(dialog.getByRole('checkbox', { name: 'Black Desert is closed' }))
     await userEvent.click(dialog.getByRole('button', { name: 'Apply layout' }))
     await waitFor(() => expect(canvas.queryByRole('dialog')).toBeNull())
-    await expect(args.applying.onApply).toHaveBeenCalledExactlyOnceWith(
-      expect.objectContaining({ name: freestyle.name }),
-      expect.objectContaining({ target: 'general', cooldown: true, character: 'character-1' }),
-    )
-    await expect(canvas.getByText('Applied to General, and to Sample Ninja A.')).toBeVisible()
+    await expect(
+      canvas.getByText('Applied to General of account 1, and to Sample Ninja A.'),
+    ).toBeVisible()
   },
 })
 

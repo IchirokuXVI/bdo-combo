@@ -38,7 +38,7 @@ async function names(folder: FileSystemDirectoryHandle) {
 const change = async (handle: FileSystemFileHandle) => ({
   file: await readGameFile(handle),
   text: text(AFTER),
-  copyName: 'account gamevariable.xml',
+  copyName: '1000001 gamevariable.xml',
   what: "the account's file",
 })
 const night = new Date(2026, 11, 22, 21, 14, 5)
@@ -57,7 +57,7 @@ test('the copy holds the bytes the file had before the write', async () => {
   const result = await writeGameFiles([await change(handle)], backups, night)
   expect(result).toEqual({ kind: 'written', copy: '2026-12-22 21-14-05' })
   const copy = await backups.getDirectoryHandle('2026-12-22 21-14-05')
-  expect(await bytesOf(copy, 'account gamevariable.xml')).toEqual(BEFORE)
+  expect(await bytesOf(copy, '1000001 gamevariable.xml')).toEqual(BEFORE)
   expect(await bytesOf(root, 'gamevariable.xml')).toEqual(AFTER)
 })
 
@@ -68,4 +68,12 @@ test('only the oldest copies are removed, and no other folder', async () => {
   const handle = await put(root, 'gamevariable.xml', BEFORE)
   await writeGameFiles([await change(handle)], backups, night)
   expect(await names(backups)).toEqual([...old.slice(1), '2026-12-22 21-14-05', mine].sort())
+})
+
+test('the copy of this write stays when the clock was set back and older names sort after it', async () => {
+  const later = Array.from({ length: 10 }, (_, i) => `2027-01-1${i} 10-00-00`)
+  for (const name of later) await backups.getDirectoryHandle(name, { create: true })
+  const handle = await put(root, 'gamevariable.xml', BEFORE)
+  await writeGameFiles([await change(handle)], backups, night)
+  expect(await names(backups)).toEqual(['2026-12-22 21-14-05', ...later.slice(1)])
 })

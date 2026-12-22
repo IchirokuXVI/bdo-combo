@@ -8,7 +8,7 @@ import {
   readBackup,
   restoreBackup,
 } from '../../data/backups.ts'
-import { checkPicked, downloadChanged } from '../../data/applyLayout.ts'
+import { changePicked, checkPicked } from '../../data/applyLayout.ts'
 import { CLASS_SPECS, CLASSES } from '../../data/classes.ts'
 import { useCharacters } from '../../data/foundCharacters.ts'
 import { sinceWhen } from '../../data/format.ts'
@@ -123,8 +123,8 @@ export function LibraryRoute() {
           height: Math.round(window.screen.height * window.devicePixelRatio),
           uiScale: 1,
         }),
-        readScreen: readGame,
-        onApply: async (item, { character, ...choices }) => {
+        readGame,
+        onApply: async (item, { character, account, ...choices }) => {
           const layout = layoutToApply(records, item.recordId)
           if (!layout) return { kind: 'refused', text: 'This item has no layout any more.' }
           const who = characters.find(({ id }) => id === character)
@@ -132,16 +132,17 @@ export function LibraryRoute() {
             ...layout,
             choices,
             character: who && { account: who.account, number: who.number },
+            account,
           })
         },
         onCheck: async (item, kind, file, choices) => {
           const layout = layoutToApply(records, item.recordId)
           return layout ? checkPicked(kind, file, layout, choices) : undefined
         },
-        onDownload: async (item, choices, files) => {
+        onChange: async (item, choices, files) => {
           const layout = layoutToApply(records, item.recordId)
           if (!layout) return { refused: 'This item has no layout any more.' }
-          return downloadChanged(layout, choices, files)
+          return changePicked(layout, choices, files)
         },
       }}
       onSaveCharacter={({ account, number }, values) =>

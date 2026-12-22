@@ -142,6 +142,7 @@ export async function checkPicked(
   return checkCharacterFile(text).find(({ block }) => needed.has(block))?.text
 }
 
+/** Downloads a changed file, as bytes, under the name of the file it replaces. Never a script. */
 function download(name: string, text: string) {
   const bytes = toBytes(text)
   const url = URL.createObjectURL(
@@ -155,26 +156,32 @@ function download(name: string, text: string) {
   setTimeout(() => URL.revokeObjectURL(url), 60_000)
 }
 
+/** One of the user's files with the layout in it. Pressing its button downloads it. */
+export type ChangedFile = { kind: PickedKind; name: string; onDownload: () => void }
+
 /**
- * Changes the user's own files in the browser and downloads each one, as
- * bytes, under its own name. Nothing is downloaded when a part refuses. No
- * script is ever downloaded.
+ * Changes copies of the user's own files in the browser. Nothing is
+ * downloaded here: each file is downloaded when the user presses its own
+ * button, so the two can never be taken for each other. Refused when a part
+ * refuses.
  */
-export async function downloadChanged(
+export async function changePicked(
   what: ApplyLayout,
   choices: ApplyChoices,
   files: { account: File; character?: File },
-): Promise<{ downloaded: string[] } | { refused: string }> {
+): Promise<{ files: ChangedFile[] } | { refused: string }> {
   const changed = newTexts(what, choices, {
     account: await fileText(files.account),
     character: files.character && (await fileText(files.character)),
   })
   if ('refused' in changed) return changed
-  const downloaded = [files.account.name]
-  download(files.account.name, changed.account)
-  if (changed.character !== undefined && files.character) {
-    download(files.character.name, changed.character)
-    downloaded.push(files.character.name)
+  const { account, character } = changed
+  const ready: ChangedFile[] = [
+    { kind: 'account', name: files.account.name, onDownload: () => download(files.account.name, account) },
+  ]
+  if (character !== undefined && files.character) {
+    const { name } = files.character
+    ready.push({ kind: 'character', name, onDownload: () => download(name, character) })
   }
-  return { downloaded }
+  return { files: ready }
 }
