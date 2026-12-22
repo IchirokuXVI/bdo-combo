@@ -211,8 +211,9 @@ function slotLabel(slot: ViewSlot, texts: boolean, play?: SlotPlay) {
  * every slot (decision 0030); dragging moves the view, the scroll wheel or
  * two fingers zoom it, and it says how many slots are left outside. While a
  * combo plays, the current slot has an amber ring and used slots their
- * cooldown. With `texts`, each skill's text is one whole line under its icon,
- * as in the game, also where it covers other icons. A quick slot shows its key
+ * cooldown. An icon is drawn at 40 px in the middle of its 50 px slot, as in
+ * the game. With `texts`, each skill's text is one whole line under its icon,
+ * as in the game, under the icons of the slots it reaches. A quick slot shows its key
  * at the top of its icon, over the texts. Texts and keys are drawn at every
  * zoom, however small (decision 0046). With `editing`, every slot with no
  * key to show has its name, and each can be dragged, selected with a press,
@@ -563,6 +564,23 @@ export function LayoutView({
           )}
         </svg>
       )}
+      {/* Before every slot: an icon covers the text of another slot, as in the game. The labels say them. */}
+      {texts &&
+        scale > 0 &&
+        drawn.map(
+          (slot) =>
+            slot.text &&
+            play[slot.name]?.seconds === undefined && (
+              <span
+                key={`${slot.name}text`}
+                aria-hidden="true"
+                className={styles.text}
+                style={{ ...place({ ...slot, dy: slot.dy + ICON }), fontSize: TEXT * scale }}
+              >
+                {slot.text}
+              </span>
+            ),
+        )}
       {drawn.map((slot) => {
         const state = play[slot.name]
         const shared = {
@@ -590,7 +608,10 @@ export function LayoutView({
               </>
             )}
             {slot.skill ? (
-              <SkillIcon code={slot.skill} src={slot.icon} size="fill" />
+              // The game draws the icon at 40 px in the middle of its 50 px slot.
+              <span className={styles.art}>
+                <SkillIcon code={slot.skill} src={slot.icon} size="fill" />
+              </span>
             ) : (
               editing && <PlusIcon aria-hidden weight="bold" className={styles.plus} />
             )}
@@ -630,23 +651,6 @@ export function LayoutView({
           </span>
         )
       })}
-      {/* After every slot: a text covers the icon under its own. The labels say them. */}
-      {texts &&
-        scale > 0 &&
-        drawn.map(
-          (slot) =>
-            slot.text &&
-            play[slot.name]?.seconds === undefined && (
-              <span
-                key={`${slot.name}text`}
-                aria-hidden="true"
-                className={styles.text}
-                style={{ ...place({ ...slot, dy: slot.dy + ICON }), fontSize: TEXT * scale }}
-              >
-                {slot.text}
-              </span>
-            ),
-        )}
       {/* Over the texts, so a key can always be read. */}
       {scale > 0 &&
         drawn.map(

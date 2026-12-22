@@ -46,8 +46,13 @@ screen needs. Where a mock and a decision disagree, the decision wins.
 How the grid keeps working when rows and columns are spaced out
 ([decision 0018](decisions/0018-grid-and-spacing.md)); drawn in mock 10.
 
-Spacing `s` is a share of the icon size (50 px): 0% means icons touch, 100%
-leaves a gap of one icon. Rows and columns each have their own `s`.
+Spacing `s` is a share of the slot size (50 px): 0% means slots touch, 100%
+leaves a gap of one slot. Rows and columns each have their own `s`. "Icon" in
+the formulas below is the slot. The picture of a skill is drawn smaller, 40 px
+in the middle of its slot, as the game draws it
+(`docs/research/ui-file/format.md`, "Input guide"); so at 0% the pictures are
+10 px apart. The layout view, the full screen and the cards' miniatures draw
+it so. Unlocked, the edge of each slot is drawn too. Owner, 2026-12-22.
 
 | Quantity | Formula |
 |---|---|
@@ -231,8 +236,8 @@ can still change.
 | While the layout is unlocked, the user can choose which input a skill shows, or write any note in its place; it does not have to be a keybind. The text is set for the skill, not the slot: a skill in two cooldown slots shows the same text in both. Owner, 2026-12-19 | layout editing |
 | The text of a skill in a cooldown slot, on the picture and in the list of slots, is the first of these that exists: what the layout sets (its `inputs`), how the skill is pressed in the combo shown (the link's `inputs`), its usual input (`input` in `skills.json`), as if no skill came before it. What the layout sets shows with every combo | layout view, Layout tab |
 | The switch is "Show skill inputs", under View grid, and on the full screen's bar left of "Show the whole screen". Off at the start, works while locked, not saved. Turning it on sets Rows to 25% when it is lower; turning it off puts Rows back, unless the user changed Rows in between. "Use text" in "Text for <skill>" turns it on the same way ([decision 0046](decisions/0046-whole-screen-view-and-texts-at-every-zoom.md), point 6). Owner, 2026-12-20, mock 53, and 2026-12-22 | layout options, full screen |
-| The texts look as close to the game's as they can: one line centred under the icon, in the game's size and place (`docs/research/ui-file/format.md`, "Input guide"), growing and shrinking with the picture. A text is never cut or wrapped; it may cover other icons, names and texts, as in the game. Owner, 2026-12-20 | layout view |
-| A slot's name is at the bottom centre of its icon, with the texts on or off: the text starts under it, so its own text never covers it. Owner asked for the top or the bottom, 2026-12-20; bottom centre: agent | layout view |
+| The texts look as close to the game's as they can: one line centred under the icon, in the game's size and place (`docs/research/ui-file/format.md`, "Input guide"), growing and shrinking with the picture. A text is never cut or wrapped; it may cover other texts, and it is under the icons and names of the slots it reaches, as in the game: there the icons of a row cover the texts of the row above. With rows at 25% a text is clear of the next icon; at 20% they touch. Owner, 2026-12-20 and 2026-12-22 | layout view |
+| A slot's name is at the bottom centre of its slot, with the texts on or off: the text starts under it, so its own text never covers it. Owner asked for the top or the bottom, 2026-12-20; bottom centre: agent | layout view |
 | A text is drawn at every zoom, with no smallest size: it shrinks with the picture ([decision 0046](decisions/0046-whole-screen-view-and-texts-at-every-zoom.md), point 5). Screen readers hear it while the switch is on. While a skill is on cooldown its seconds show in place of its text. Owner, 2026-12-20, mock 53, and 2026-12-22 | layout view |
 | In the box beside a cooldown slot, the text of its skill is a button with a pencil; pressing either opens "Text for <skill>": Default, every other input the app's files give the skill, or My own note, at most 50 characters (agent; the game's own limit is not known). An empty note is the default. Owner, 2026-12-20 | layout editing |
 | The box has the same size for every slot: a text too long for the button is cut there with dots. Owner, 2026-12-20 | layout editing |

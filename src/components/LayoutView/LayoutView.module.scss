@@ -48,9 +48,22 @@
   stroke-width: var(--line-1);
 }
 
+// The 50 px slot. Only its icon is drawn, as in the game; unlocked, also its
+// edge, so the user sees what the grid lines up.
 .slot {
   position: absolute;
   box-sizing: border-box;
+  // No border: the icon's size is a share of the whole slot.
+  border: 0;
+  border-radius: var(--corner-icon);
+}
+
+// The icon: 40 px in the middle of the 50 px slot (format.md, "Input guide").
+.art {
+  display: block;
+  box-sizing: border-box;
+  width: 80%;
+  margin: 10%;
   border: var(--line-1) solid var(--color-page);
   border-radius: var(--corner-icon);
   background: var(--color-raised);
@@ -63,6 +76,8 @@
   display: block;
   width: 100%;
   padding: 0;
+  background: none;
+  box-shadow: inset 0 0 0 var(--line-1) var(--color-page);
   cursor: inherit;
 
   &:focus-visible {
@@ -71,8 +86,11 @@
   }
 }
 
-.empty {
+.empty,
+.editing .empty {
   aspect-ratio: 1;
+  background: var(--color-raised);
+  box-shadow: inset 0 0 0 var(--line-1) var(--color-page);
   color: var(--color-text);
 }
 
@@ -86,7 +104,9 @@
 
 .editing .selected {
   z-index: 2;
-  box-shadow: 0 0 0 var(--line-3) var(--color-accent);
+  box-shadow:
+    inset 0 0 0 var(--line-1) var(--color-page),
+    0 0 0 var(--line-3) var(--color-accent);
 }
 
 .box {
@@ -97,13 +117,17 @@
 
 .current {
   z-index: 1;
-  box-shadow: 0 0 0 var(--line-3) var(--color-accent);
+
+  .art {
+    box-shadow: 0 0 0 var(--line-3) var(--color-accent);
+  }
 }
 
 // The part of the cooldown left is dark, the rest lighter.
 .cooldown {
   position: absolute;
-  inset: 0;
+  // Over the icon, not the whole slot.
+  inset: 10%;
   @include title-font(var(--text-14));
   display: flex;
   align-items: center;
@@ -146,12 +170,12 @@
   }
 }
 
-// As the game's cooldown slots: one line centred under the icon, over whatever
-// is there, light with a dark outline. Its size comes with the zoom, so its
-// place and outline are shares of it.
+// As the game's cooldown slots: one line centred under the slot, light with a
+// dark outline, and under the icons of the slots it reaches: it is drawn
+// before them. Its size comes with the zoom, so its place and outline are
+// shares of it.
 .text {
   position: absolute;
-  z-index: 2;
   display: flex;
   justify-content: center;
   color: var(--color-text);

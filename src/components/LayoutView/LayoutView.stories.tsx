@@ -59,7 +59,7 @@ export const PlayingAt240 = meta.story({
 /**
  * Mock 53: the text of each skill on one line under its icon, as in the game.
  * The ones on cooldown show their seconds. Story data: a long note on Fatal
- * Blow, shown whole over the icons beside it.
+ * Blow, shown whole, under the icons beside it.
  */
 export const SkillInputs = meta.story({
   name: 'Skill inputs',
