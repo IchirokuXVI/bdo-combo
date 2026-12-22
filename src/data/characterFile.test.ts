@@ -29,9 +29,21 @@ const EMPTY_WITH_MEMO =
 const ITEM =
   '\t<QuickSlotItemData Key="4" ItemKey="518" Position="0.000000 0.000000" KeyboardKey="0" Memo=""/>'
 
-const SKILLS = { XX: { name: 'Made-up skill', quickslot: true, no: 222 } }
+const SKILLS = {
+  XX: { name: 'Made-up skill', quickslot: true, no: 222 },
+  YY: { name: 'Another made-up skill', quickslot: true, no: 333 },
+}
 
-const characterFile = (keys: readonly string[] = KEYS) =>
+const note = (skill: number, text: string) => `\t<SkillCoolTimeMemo SkillNo="${skill}" Memo="${text}"/>`
+// The character has skill 333 in C6, with a note, and a note for a skill in no slot.
+const NOTES = [
+  '<SkillCoolTimeMemo Version="1">',
+  note(333, 'S+F'),
+  note(444, 'Q'),
+  '</SkillCoolTimeMemo>',
+]
+
+const characterFile = (keys: readonly string[] = KEYS, notes: readonly string[] = NOTES) =>
   [
     '<SkillCoolTimeSlot Version="2">',
     ...Array.from(
@@ -39,6 +51,7 @@ const characterFile = (keys: readonly string[] = KEYS) =>
       (_, slot) => `\t<SkillCoolTimeSlot SlotNo="${slot}" SkillNo="${slot === 5 ? 333 : 0}"/>`,
     ),
     '</SkillCoolTimeSlot>',
+    ...notes,
     '<QuickSlotData Version="3">',
     ...Array.from({ length: 20 }, (_, slot) => {
       if (slot === 2) return EMPTY_WITH_MEMO
@@ -72,15 +85,45 @@ test('a quick slot the layout does not use keeps what the character has in it', 
   expect('text' in result && result.text.split('\r\n')).toContain(ITEM)
 })
 
-test('a cooldown slot the layout does not use keeps its skill', () => {
+const notesOf = (result: ReturnType<typeof applyCooldownSlots>) =>
+  'text' in result && result.text.split('\r\n').filter((line) => line.includes('SkillCoolTimeMemo'))
+
+test('a cooldown slot the layout gives no skill is emptied', () => {
   const result = applyCooldownSlots(
     characterFile(),
     { cd: [{ slot: 0, skill: 'XX', dx: 0, dy: 0 }] },
     SKILLS,
   )
   expect('text' in result && result.text.split('\r\n')).toContain(
-    '\t<SkillCoolTimeSlot SlotNo="5" SkillNo="333"/>',
+    '\t<SkillCoolTimeSlot SlotNo="5" SkillNo="0"/>',
   )
+})
+
+test('only the note of an emptied cooldown slot is deleted', () => {
+  const result = applyCooldownSlots(
+    characterFile(),
+    { cd: [{ slot: 0, skill: 'XX', dx: 0, dy: 0 }] },
+    SKILLS,
+  )
+  expect(notesOf(result)).toEqual([NOTES[0], note(444, 'Q'), NOTES[3]])
+})
+
+test('the note of a skill the layout moves to another cooldown slot stays', () => {
+  const result = applyCooldownSlots(
+    characterFile(),
+    { cd: [{ slot: 0, skill: 'YY', dx: 0, dy: 0 }] },
+    SKILLS,
+  )
+  expect(notesOf(result)).toEqual(NOTES)
+})
+
+test('a block whose last note is deleted is written as an empty block', () => {
+  const result = applyCooldownSlots(
+    characterFile(KEYS, [NOTES[0], note(333, 'S+F'), NOTES[3]]),
+    { cd: [{ slot: 0, skill: 'XX', dx: 0, dy: 0 }] },
+    SKILLS,
+  )
+  expect(notesOf(result)).toEqual(['<SkillCoolTimeMemo Version="1"/>'])
 })
 
 test('only the key line of a slot of the layout changes', () => {

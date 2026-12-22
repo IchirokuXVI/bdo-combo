@@ -22,8 +22,8 @@ browser's storage), `src/data/snapshots.ts` (files with many records),
 | local storage | `bdo-combo:item:<record id>` | one record, as JSON |
 | `Documents\Black Desert\bdo-combo-data\` | `items\<record id>.json` | one record |
 | the same folder | `snapshots\<date and time> day.json`, `... replaced.json` | many records, see "Files with many records" |
-| the same folder | `game-backups\<date and time>\`, such as `2026-12-22 21-14-05` | the copy of each game file the app makes before it writes it, as `account <number> gamevariable.xml` and `character <number> gameVariable.xml`; not records. The newest 10 folders are kept, the one of the last write always among them. Written by `src/data/gameWrite.ts`. The folder is from `proposed` [decision 0041](decisions/0041-applying-a-layout-and-importing-keys.md), row 8: [applying-a-layout.md](applying-a-layout.md), "The copy before a write" |
-| local storage | `bdo-combo:screenshot` | the picture behind every layout: `none`, `own <image id>`, or no entry for Automatic; not a record |
+| the same folder | `game-backups\<date and time>\`, such as `2026-12-22 21-14-05` | the copy of each game file the app makes before it writes it, as `account <number> gamevariable.xml` and `character <number> gameVariable.xml`; not records. The newest 10 folders are kept, the one of the last write always among them. Written by `src/data/gameWrite.ts`. The folder is from [decision 0041](decisions/0041-applying-a-layout-and-importing-keys.md), row 8: [applying-a-layout.md](applying-a-layout.md), "The copy before a write" |
+| local storage | `bdo-combo:screenshot` | the picture behind every layout: `none`, `own <image id>`, `app <resolution>` for one of the app's screenshots (`app 2560x1440`), or no entry for Automatic; not a record |
 | local storage | `bdo-combo:key-character` | the character whose keys the key picker shows: its number, or no entry for "No character"; not a record. Import my keybinds starts on it and does not change it |
 | local storage | `bdo-combo:keyboard` | the keyboard drawn to set the key of a quick slot: `qwerty`, `azerty`, `qwertz`, or no entry for Automatic; not a record |
 | IndexedDB `bdo-combo`, store `remembered` | `screenshot <image id>` | the user's image, its smaller copy and its size; not a record, so neither export nor the folder has it |
@@ -53,7 +53,7 @@ browser's storage), `src/data/snapshots.ts` (files with many records),
 | `class`, `spec` | yes | not empty; they need no data in the app ([decision 0027](decisions/0027-combos-and-layouts-without-skill-data.md)) |
 | `from` | no | the ready-made item it was copied from: `ninja-succession/C1`, `ninja-succession:c1`. Also on a combo saved from the combo builder that was opened from a ready-made one; see "The saved copy of a ready-made item" |
 | `characters` | yes | ids of character records, none or more |
-| `entry` | yes | of a combo: its entry in `combos.json` without `id` and `name`; `kind` is `combo` or `loop`. One saved from the combo builder has only `kind`, `seq` and `source`; in its `seq` a wait (`~`) may stand before any step, and a step may be a skill number. Of a layout: `cd`, `qs` and the optional `inputs` of `layouts.json`, where the `skill` of a slot may also be `null`: no skill chosen yet, or a skill number of `skill-classes.json`, written as text (`"3121"`), for a class with no `combos.json` (`proposed` [decision 0042](decisions/0042-skills-in-a-layout-of-any-class.md)); a layout holds only codes or only numbers, never both; and the optional `keys`, see "The keys of quick slots". Other fields: [research-data-files.md](research-data-files.md) |
+| `entry` | yes | of a combo: its entry in `combos.json` without `id` and `name`; `kind` is `combo` or `loop`. One saved from the combo builder has only `kind`, `seq` and `source`; in its `seq` a wait (`~`) may stand before any step, and a step may be a skill number. Of a layout: `cd`, `qs` and the optional `inputs` of `layouts.json`, where the `skill` of a slot may also be `null`: no skill chosen yet, or a skill number of `skill-classes.json`, written as text (`"3121"`), for a class with no `combos.json` ([decision 0042](decisions/0042-skills-in-a-layout-of-any-class.md)); a layout holds only codes or only numbers, never both; and the optional `keys`, see "The keys of quick slots". Other fields: [research-data-files.md](research-data-files.md) |
 
 ### `data` of a link
 
@@ -328,13 +328,24 @@ Skill codes and the ids of ready-made combos and layouts are in users' files.
 Renaming or removing one counts as a change of shape, and a code is never used
 again for another skill.
 
+Skill numbers in place of codes (owner, 2026-12-22: "We will need to address
+the skill number to code when researching classes, so layouts don't break").
+A class with no `combos.json` saves skill numbers in its combos and layouts
+([decision 0042](decisions/0042-skills-in-a-layout-of-any-class.md)). Before
+the research of such a class ships, that is before its `combos.json` is on
+`main`, one of these must be true for every saved combo and layout of the
+class that holds numbers:
+
+| Way | Needs |
+|---|---|
+| converted | each number becomes the code of its skill, by the `no` and `quick_no` of the new `combos.json`. A number with no code stays a number |
+| still opens | the app shows, edits and applies an item that holds numbers in a class that has codes, also one that mixes both |
+
+This holds also while the rules above have not started. Not built yet: no
+class with saved numbers has got its `combos.json`.
+
 ## Open questions
 
-- A class with no `combos.json` saves skill numbers in its combos and
-  layouts (`proposed`
-  [decision 0042](decisions/0042-skills-in-a-layout-of-any-class.md)). When
-  such a class later gets its `combos.json`, the class has codes and the
-  saved items still hold numbers. Default taken: nothing is converted yet,
-  and no rule says how such an item is then shown or edited. The other
-  option: a converter from numbers to codes, as "Old formats" describes,
-  once those rules start.
+- Which of the two ways of "Old formats", "Skill numbers in place of
+  codes", is built: the converter, or items with numbers that still open.
+  To decide when the first class with saved numbers is researched.

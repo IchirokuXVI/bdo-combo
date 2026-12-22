@@ -8,10 +8,19 @@ import type {
   ScreenshotChoice,
   ScreenshotRefusal,
 } from '../components/ScreenshotDialog/ScreenshotDialog.tsx'
+import {
+  APP_SCREENSHOTS,
+  bestScreenshot,
+  fittedSize,
+  userScreen,
+  type AppScreenshot,
+  type ScreenSize,
+} from './appScreenshots.ts'
 import { forget, recall, rememberOrFail } from './remembered.ts'
 
-/** Local storage: `none`, `own <image id>`, or no entry for Automatic. */
+/** Local storage: `none`, `own <image id>`, `app <resolution>`, or no entry for Automatic. */
 const KEY = 'bdo-combo:screenshot'
+const appId = (choice: string | null) => /^app (\d+x\d+)$/.exec(choice ?? '')?.[1]
 /** IndexedDB: `screenshot <image id>`. */
 const imageName = (id: string) => `screenshot ${id}`
 const ownId = (choice: string | null) => /^own (.+)$/.exec(choice ?? '')?.[1]
@@ -21,7 +30,25 @@ const SMALL = 0.5
 
 type OwnImage = { full: Blob; small: Blob; width: number; height: number }
 
-export type ScreenshotState = { choice: ScreenshotChoice; picture?: ScreenshotPicture }
+export type ScreenshotState = {
+  choice: ScreenshotChoice
+  /** The resolution picked, with `other`: `3440x1440`. */
+  resolution?: string
+  picture?: ScreenshotPicture
+}
+
+const pictureOf = ({ url, smallUrl }: AppScreenshot, size: ScreenSize): ScreenshotPicture => ({
+  url,
+  smallUrl,
+  ...size,
+})
+
+/** The app's best screenshot for the user's screen, scaled to it; none while the app has none. */
+function automaticPicture(): ScreenshotPicture | undefined {
+  const screen = userScreen()
+  const best = bestScreenshot(APP_SCREENSHOTS, screen)
+  return best && pictureOf(best, fittedSize(best, screen))
+}
 
 let state: ScreenshotState = { choice: 'automatic' }
 const listeners = new Set<() => void>()
@@ -32,7 +59,8 @@ function change(next: ScreenshotState) {
   const old = state.picture
   state = next
   for (const listener of listeners) listener()
-  if (old && old.url !== next.picture?.url) {
+  // Only the user's own image is the browser's to give back.
+  if (old?.url.startsWith('blob:') && old.url !== next.picture?.url) {
     URL.revokeObjectURL(old.url)
     URL.revokeObjectURL(old.smallUrl)
   }
@@ -53,9 +81,14 @@ async function load() {
   const image = id ? await recall<OwnImage>(imageName(id)) : undefined
   if (read !== reads) return
   if (!image) {
-    // An image the browser lost counts as Automatic.
-    change({ choice: choice === 'none' ? 'none' : 'automatic' })
-    return
+    if (choice === 'none') return change({ choice: 'none' })
+    // Picked by its resolution: shown in its own, 1 px for 1 px.
+    const picked = APP_SCREENSHOTS.find((one) => one.id === appId(choice))
+    if (picked) {
+      return change({ choice: 'other', resolution: picked.id, picture: pictureOf(picked, picked) })
+    }
+    // An image the browser lost, or a screenshot the app no longer has, counts as Automatic.
+    return change({ choice: 'automatic', picture: automaticPicture() })
   }
   const { full, small, width, height } = image
   change({
@@ -104,9 +137,12 @@ async function readImage(file: File): Promise<OwnImage | undefined> {
 const refusalOf = (error: unknown): ScreenshotRefusal =>
   (error as Error | null)?.name === 'QuotaExceededError' ? 'full' : 'off'
 
-/** Uses a choice, or the user's image. Returns why it could not: then nothing has changed. */
+/**
+ * Uses a choice, one of the app's screenshots by its resolution, or the
+ * user's image. Returns why it could not: then nothing has changed.
+ */
 export async function chooseScreenshot(
-  use: 'automatic' | 'none' | File,
+  use: 'automatic' | 'none' | { resolution: string } | File,
 ): Promise<ScreenshotRefusal | undefined> {
   const before = ownId(readChoice())
   let id: string | undefined
@@ -119,6 +155,8 @@ export async function chooseScreenshot(
       localStorage.setItem(KEY, `own ${id}`)
     } else if (use === 'none') {
       localStorage.setItem(KEY, 'none')
+    } else if (typeof use === 'object') {
+      localStorage.setItem(KEY, `app ${use.resolution}`)
     } else {
       localStorage.removeItem(KEY)
     }

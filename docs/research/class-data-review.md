@@ -229,18 +229,6 @@ follows the rules and can still mislead:
   the text to tell them apart. "Super Armor -> Invincible -> Super Armor"
   (Hashashin 5492, Sage 6333, Corsair 6647) gives the kinds `super armor`
   and `invincible`; the order is only in `text`.
-- **A quick-slot skill whose `input` is a key line.** Scholar 8054 Gravity
-  Press IV can go in a quick slot and has no key of its own, but its
-  tooltip has the line "LMB to attack while concealed", which becomes its
-  `input`. A passive with a key line (Maegu 7312) has an `input` too.
-- **A second block of a tooltip**, such as a summoned creature or a charm
-  that explodes, goes into the same lists (Maegu 7247, 7242, Dosa 8776,
-  8781, 8729): two damage entries both called `Attack`, and two PvP lines
-  with the same words, told apart only by their order.
-- **A PvP line that is no percent of damage** is in `pvp` as well:
-  "Damage -20% per each additional target hit from target 2 onward"
-  (Maegu 7191, Dosa 8789).
-- **A passive can have `damage`** for what it summons (Woosa 7692, 7662).
 - **Protections of a passive** ("Forward Guard applied while switching.",
   Berserker 5451) are listed like those of a skill that is pressed.
 
