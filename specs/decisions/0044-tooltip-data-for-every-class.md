@@ -1,4 +1,4 @@
-# 0043: Tooltip data and icons for every class, by skill number
+# 0044: Tooltip data and icons for every class, by skill number
 
 Status: proposed
 Date: 2026-12-22
