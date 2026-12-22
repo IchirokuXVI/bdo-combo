@@ -221,6 +221,14 @@ follows the rules and can still mislead:
   with "(Not in Use)", `Test` (Witch 386), a name only in Korean (Nova
   5986), and 16 entries whose only effect is `UNKNOWN`. They are kept as
   the pages give them, because the builder lists them too.
+- **A quick-slot line that does not start with "Can be"**: Guardian 5108
+  says "Only available via a Quick Slot after learning Gate Crasher"; its
+  `quickslot` is false and its `input` is the key line "S + F".
+- **Several PvP lines or protections in one entry.** A skill with a PvP
+  line for each attack (Corsair 6518) has them all in `pvp`, with only
+  the text to tell them apart. "Super Armor -> Invincible -> Super Armor"
+  (Hashashin 5492, Sage 6333, Corsair 6647) gives the kinds `super armor`
+  and `invincible`; the order is only in `text`.
 - **Protections of a passive** ("Forward Guard applied while switching.",
   Berserker 5451) are listed like those of a skill that is pressed.
 
