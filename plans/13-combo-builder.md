@@ -30,7 +30,7 @@ Order of the plans (plan 10 has the version before this one):
 |---|---|---|
 | 1 to 6 | Foundation to layout editing (plans 05 to 10, merged) | |
 | 7 | Quick slot keys (plan 11, merged) | 54 to 57 |
-| 8 | The class of each character (plan 12: research merged, the app part not yet) | 58, 59 |
+| 8 | The class of each character (plan 12, merged) | 58, 59 |
 | 9 | Combo builder (this plan) | 5, 20, 21, 22 |
 | 10 | Applying a layout, by the app or by hand; importing keybinds | 7, 8, 28, 32 |
 
