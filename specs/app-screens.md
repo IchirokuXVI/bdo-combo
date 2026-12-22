@@ -148,21 +148,21 @@ that class has a `combos.json`.
 
 | Screenshot | Shape | Share of Steam PCs (%) | In the app | Why |
 |---|---|---|---|---|
-| 1920 x 1080 | 16:9 | 51.56 | yes, to take again | the guild name over the owner's character is blurred in it (owner, 2026-12-22) |
-| 2560 x 1440 | 16:9 | 22.92 | yes, to take again | the guild name over the owner's character and a guild member's name are blurred in it (owner, 2026-12-22) |
+| 1920 x 1080 | 16:9 | 51.56 | yes | |
+| 2560 x 1440 | 16:9 | 22.92 | yes, to take again | a guild member's name is blurred in it (owner, 2026-12-22) |
 | 3840 x 2160 | 16:9 | 5.13 | still to take | until then it gets 2560 x 1440, made bigger |
-| 3440 x 1440 | 21:9 | 3.25 | yes, to take again | the guild name over the owner's character is blurred in it (owner, 2026-12-22) |
+| 3440 x 1440 | 21:9 | 3.25 | yes | |
 | 1366 x 768 | 16:9 | 2.17 | still to take | small laptops; until then it gets 1600 x 900, made smaller |
 | 2560 x 1080 | 21:9 | 0.67 | still to take | the other common 21:9; until then it gets 3440 x 1440, made smaller |
-| 1600 x 900 | 16:9 | 0.66 | yes, to take again | not in the list of 2026-12-17; the owner took it with the others. The guild name over the owner's character and a guild member's name are blurred in it (owner, 2026-12-22) |
+| 1600 x 900 | 16:9 | 0.66 | yes, to take again | not in the list of 2026-12-17; the owner took it with the others. A guild member's name is blurred in it (owner, 2026-12-22) |
 
 The list was accepted by the owner on 2026-12-17, who takes them. The owner
 took four on 2026-12-18 (EU, Heidel), and they are in the app since
 2026-12-22. What they may show is in
-[decision 0043](decisions/0043-what-a-screenshot-may-show.md): the game UI
-that cannot be hidden, NPC names, the owner's own names and those of the
-owner's family characters; no chat, no other player's name and no guild
-name. The six of the first list cover 85.70% of Steam PCs
+[decision 0045](decisions/0045-what-a-screenshot-may-show.md): the game UI
+that cannot be hidden, NPC names, the owner's own names, those of the
+owner's family characters and the owner's guild name over the owner's own
+character; no chat and no other player's name. The six of the first list cover 85.70% of Steam PCs
 (`computed` from
 [screen-resolutions.md](../docs/research/screen-resolutions.md)); the four
 in the app have the resolution of 78.39% (`computed`, the sum of their
@@ -177,9 +177,8 @@ shares above). 1280 x 720 (0.21%) is left out. 16:10 screens, such as
 
 `src/data/appScreenshots.ts` finds them by their names: a new pair of files
 is a new screenshot of the app, with no other change. In 2560 x 1440 and
-1600 x 900 the name of a guild member beside an NPC is blurred, and in all
-four the guild name over the owner's character (decision 0043); the owner
-takes all four again.
+1600 x 900 the name of a guild member beside an NPC is blurred (decision
+0045); the owner takes those two again.
 
 ## Details that come from the approved mocks
 

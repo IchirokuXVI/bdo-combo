@@ -1,6 +1,6 @@
 # 0043: What a screenshot in the project may show
 
-Status: accepted
+Status: superseded by 0045
 Date: 2026-12-22
 Decided by: project owner (this record written by the agent)
 

@@ -297,10 +297,12 @@ same form.
 
 ## Boundaries
 
-- Never commit a game screenshot that shows the chat, another player's name,
-  a guild name, or game UI that can be hidden. UI that cannot be hidden, NPC names, the
-  owner's own names and those of the owner's family characters may show
-  ([decision 0043](specs/decisions/0043-what-a-screenshot-may-show.md)).
+- Never commit a game screenshot that shows the chat, another player's name
+  (a member of the owner's guild too), or game UI that can be hidden. UI that
+  cannot be hidden, NPC names, the owner's own names, those of the owner's
+  family characters and the owner's guild name over the owner's own character
+  may show
+  ([decision 0045](specs/decisions/0045-what-a-screenshot-may-show.md)).
 - Write application code only for what an `accepted` spec or decision covers.
   Research code in `scripts/research/` needs no spec.
 - Do not delete or rewrite an `accepted` decision record.
