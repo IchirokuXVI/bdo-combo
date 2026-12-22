@@ -155,7 +155,7 @@ can still change.
 | The button is called "Create new", its options "New layout" and "New combo" | Library |
 | A new layout from the Library also asks for the class, because no combo says it | Library |
 | Its class field offers every class with its specs, as "Ninja, Succession"; the specs of [decision 0005](decisions/0005-saved-ui-designs.md). Owner, 2026-12-19 | New layout |
-| New layout creates the empty layout and opens its page unlocked; on a phone, locked, because it has no picture to edit. New combo is "not available" until the combo builder is built. Owner, 2026-12-19 | Library |
+| New layout creates the empty layout and opens its page unlocked; on a phone, locked, because it has no picture to edit. New combo opens the combo builder with an empty combo ("Combo builder", "Saving and opening"). Owner, 2026-12-19 | Library |
 | Edit opens the Save dialog filled in, titled "Edit combo" or "Edit layout", with the button "Save changes". Owner, 2026-12-19 | Library, page of a saved item |
 | Remove asks first: "Remove <name>?", with what stays ("Its layouts stay in the Library"), Cancel and Remove. Owner, 2026-12-19 | Library |
 | A saved item opens from its picture, at `#/saved/<record id>`: the combo and layout page with the saved content. An unknown id goes to the Library. Owner, 2026-12-19 | Library, combo page |
@@ -208,7 +208,10 @@ can still change.
 | View grid changes only what is shown. Snap to grid starts on and is "not available" while the layout is locked; Remove the screenshot is "not available" while there is none. Owner, 2026-12-18 | layout options |
 | Zoom and move have no controls of their own ([decision 0030](decisions/0030-layout-page-shows-every-slot.md)). Dragging the background moves the view; the scroll wheel over the layout zooms; on a phone, the usual two-finger gesture zooms. While the layout is unlocked, a press very near a slot drags the slot instead of the view: 8 px, to prevent misclicks when moving slots. One button, in the bar under the layout and on the full screen, resets the view to the one that shows every slot. Owner, 2026-12-18 | layout view, full screen |
 | Full screen is a view over the whole window inside the app, closed with Close or Escape, not the browser's full screen mode. Owner, 2026-12-18 | full screen |
-| Until each one is built, Share and Open in combo builder are "not available". Owner, 2026-12-18 | combo page |
+| Share is "not available" until it is built. Owner, 2026-12-18. "Open in combo builder" shows where the page has a combo, on a combo's page and on a layout's: a layout with no combo has no such button, as mock 36 | combo page |
+| A combo with a time for some of its skills says so under its figures: "2 skills have no timings. They add no time and no damage." ([dps-method.md](dps-method.md), "What is shown when data is missing") | Combo tab |
+| A combo of skill numbers (a class with no research) shows each skill by its name in `skill-classes.json`, which is loaded only for the page of a saved item of such a class. Until it is loaded, and for a number it does not have, the number shows ([decision 0027](decisions/0027-combos-and-layouts-without-skill-data.md)) | page of a saved item |
+| A loop saved from the combo builder is scored as any loop of our own ([dps-method.md](dps-method.md), "Window"), so its page, and its card in Change combo, show its DPS and duration. B3 and B4 keep their timings off | combo page, Change combo |
 | The number on a used icon is its cooldown's seconds left, rounded up. Mock 2 at 2.40 s: Beheading the Dead started at 0.00 s with a 10 s cooldown, 7.60 s left, shows 8; Shuriken Malice started at 0.24 s with 4 s, 1.84 s left, shows 2 | layout view |
 | The change after each step's "Combo DPS so far" is `so_far(n) / so_far(n − 1) − 1`, one decimal, with its sign; step 1 has none. Mock 2: 117,143 / 156,735 − 1 = −25.3% | Combo tab |
 | The Press column, and "press" beside Now, take the link's `inputs` first, then `input` from `skills.json`; `quick slot` is shown as "Quick slot". A note set in the layout never shows there | Combo tab, under the layout |
@@ -222,7 +225,7 @@ can still change.
 | The damage chart shows only when every step has a time and damage. With damage and no DPS, the steps table shows each step's share instead of the DPS so far, and the total is labelled "Total damage, without buffs" ([dps-method.md](dps-method.md)). Agent, 2026-12-18, from the build | Combo tab |
 | Back to Browse opens Browse with the filters it had last in this browser tab; a combo's address does not carry them. Agent, 2026-12-18, from the build | combo page |
 | A class has the specs Succession and Awakening, except Archer, Scholar, Deadeye, Wukong and Seraph (Ascension) and Shai (Talent, which decision 0005 does not name), from [classes.md](../docs/research/classes.md). The Class field of New layout starts on the class the Library is filtered by, else on "Ninja, Succession". Agent, 2026-12-19, from the build | New layout |
-| Until the app knows characters, the Save, Edit and New layout dialogs leave the question about characters out, and the Library's Character field offers "All characters" only. Agent, 2026-12-19, from the build | Save, Library |
+| With no character of the item's class to pick, the Save, Edit and New layout dialogs leave the question about characters out. With no character that has a record, the Library's Character field offers "All characters" only ("Characters" below). Agent, 2026-12-19, from the build | Save, Library |
 | The Library's address is `#/library?show=combos&class=Ninja&character=<id>`, with only what differs from All. Agent, 2026-12-19, from the build | Library |
 | Until applying a layout is built, "Apply layout" is "not available"; a combo with no layout says "No layout to apply" at the same width. Agent, 2026-12-19, from the build | Library |
 | Remove says "Its layouts stay in the Library" ("Its combos" for a layout) when the item is linked to a saved one, else "Nothing else is removed". Agent, 2026-12-19, from the build | Library |
@@ -284,6 +287,8 @@ method:
 | The skill | Text |
 |---|---|
 | counted | "Takes 0.64 s", and when the next skill cuts it short, "Takes 0.64 s, cut short by Ghost Claw (0.99 s in full)". "In full" is its time as the last skill of a combo (dps-method.md, "Which time a use takes") |
+| the last one of a loop that starts again | cut short by the loop's first skill, in the same words. Shuriken Malice at the end of a loop that Evasive Shuriken Malice starts: "Takes 0.05 s, cut short by Evasive Shuriken Malice (0.31 s in full)" (3 frames in place of 18, `computed`). Not when a wait back to the start comes first: it then plays in full. Not when the loop cannot start again: it is then scored as one pass |
+| before a wait | never "cut short": it plays in full before the wait |
 | grey | the same, with the time it would take where it stands: "Takes 0.19 s" (mock 21). "Not counted." when it has no such time, as a skill that cannot be the last one |
 | no time | "No timings. It adds no time and no damage." |
 | of a class with no `skills.json` | "No timings for this class yet. It adds no time and no damage." |
@@ -306,7 +311,7 @@ skill with no time is not one of them.
 | Part | Detail |
 |---|---|
 | Header | Undo, Reset combo, Save combo; the Class field under the title, its label beside it. On a phone one panel: Class, then Undo and Reset combo side by side, then Save combo; the emblem is smaller, so the title stays on one line (mock 68) |
-| Save combo "not available" | no reason on the screen; screen readers hear it as the button's description: "Add a skill first.", "Some skills are not counted.", "The loop cannot start again.", and until saving is built "Saving comes in a later version." |
+| Save combo "not available" | while the combo is empty, has grey skills, or is a loop that cannot start again. No reason on the screen; screen readers hear it as the button's description: "Add a skill first.", "Some skills are not counted.", "The loop cannot start again." |
 | Search | "Search strings and skills"; "Search skills" for a class with no strings. A list with no match says "None has that name." |
 | Changing the class | "Replace the combo you are building?", "Changing the class to Kunoichi, Awakening empties it. Undo cannot bring it back.", Cancel and Change class |
 | The combo's icons | in columns of one icon's width, spread with the space between them; a short last row lines up with the rows above; a wait is an item of its own |
@@ -387,13 +392,23 @@ A buff that drops does not turn skills grey and does not stop Save. Checks
 also counts the links not seen in footage ("2 links were not seen in
 footage. Their times are estimates.") and the skills with no timings.
 
-### Keeping and opening
+### Saving and opening
+
+What is written: [saved-data.md](saved-data.md), "Changing".
 
 | Rule | Detail |
 |---|---|
 | The combo being built | kept in this browser ([saved-data.md](saved-data.md)). Leaving the page never asks "Discard your changes?" |
-| Another combo | opened from its page with "Open in combo builder" |
-| "New combo", in the Library | opens the builder with an empty combo, after the same question. Its class is the one the Library is filtered by, else "Ninja, Succession" |
+| Save combo | opens the Save dialog: "Name (optional)" and the characters of the class. A new combo left with no name is called "New combo"; one opened from a ready-made combo keeps that combo's name unless another is typed. It is saved to the Library as a new combo; the ready-made one never changes |
+| Save changes | the button of a saved combo opened in the builder, and of a combo once it is saved. It asks nothing: the saved combo keeps its name and characters. Edit, on the combo's page or in the Library, changes those |
+| After saving | the builder keeps the combo, and the button says "Saved" until the next change to the steps, the waits or Loop |
+| Not saved | the browser refused: the dialog stays open with "Not saved" and why; after "Save changes" the message is above the combo |
+| The line under the title | "Changing "Test combo"." for a saved combo, "Started from "Highest DPS, single pass"." for a ready-made one, nothing for a new combo |
+| Changes that are not saved | the steps, with their waits, or Loop differ from the combo it was opened from. Opened from none, or from a combo that is no longer there: it has a step |
+| "Replace the combo you are building?" | asked before the combo is replaced, only when it has changes that are not saved: changing the class, "Open in combo builder", "New combo". Cancel keeps it |
+| "Open in combo builder", on a combo's page | opens the builder with that combo, ready-made or saved: its class, steps, waits and Loop. It is the only way to start from another combo. "Allow waits" is on when the combo has a wait; "Buff damage bonus" stays as it was; no effect is up at the start. One our times cannot follow, such as B2, opens with its grey part. The question says "The combo in the combo builder has changes that are not saved. Opening "Community combo" replaces it.", with Cancel and Replace |
+| "New combo", in the Library | opens the builder with an empty combo. Its class is the one the Library is filtered by, with its first spec, else "Ninja, Succession". The question says "A new combo replaces it." in place of the second sentence, with Cancel and New combo |
+| A step the files do not know | a combo with such a step opens all the same. The step shows what is saved, its code or its number, counts as a skill with no timings, and can be moved or removed |
 | Phone | one column: the combo, then the lists, then Buffs and Checks. Skills move with Earlier and Later; there is no dragging |
 
 ## Quick slot keys
@@ -573,6 +588,20 @@ draw; classes are named in the game's order, so "Kunoichi or Ninja"; a class
 or spec the user picks is saved also when it is the one found.
 
 ## Open questions
+
+- A ready-made combo opened in the builder and saved: are its layouts
+  assigned to the copy? For now no link is copied, because the steps may
+  differ; Save on the ready-made combo's own page copies them. The other
+  option: copy each link, without the steps that changed.
+- The combo builder says which combo it holds in a line under the title
+  ("Changing "Test combo"."). No mock draws a combo opened in the builder.
+  The other option: no line.
+- Turning Loop on or off counts as a change that is not saved, for a combo
+  opened from another. Plan 13 named only the steps.
+- The line "2 skills have no timings." under the figures of a card
+  (decision 0039, point 7) is not built: the Library's cards show no
+  figures, and no ready-made combo has such a skill. It is on the combo's
+  page.
 
 - What happens to a character's items when its class is changed. For now they
   keep it, also when they are for another class.

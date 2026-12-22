@@ -29,8 +29,13 @@ it finds a problem.
 
 The app reads them where they are, through `src/data/researchData.ts`
 and `src/data/skillData.ts`. It fetches `skill-classes.json` only when it
-reads the characters of the game's folder, through
-`src/data/characterClass.ts`, and uses `no`, `classes` and `spec` of it.
+needs it, never with every page:
+
+| When | Through | Uses |
+|---|---|---|
+| it reads the characters of the game's folder | `src/data/characterClass.ts` | `no`, `classes`, `spec` |
+| the combo builder has a class with no `combos.json` | `src/data/skillVersions.ts` | every field |
+| the page of a saved combo or layout of such a class is shown | `src/data/skillVersions.ts` | `no`, `name` |
 
 ## Every file
 

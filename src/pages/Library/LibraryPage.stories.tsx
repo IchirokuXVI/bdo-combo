@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { expect, fn, mocked, waitFor } from 'storybook/test'
+import { expect, fn, mocked, waitFor, within } from 'storybook/test'
 import preview from '../../../.storybook/preview'
 import type { NotSavedReason } from '../../components/NotSavedMessage/NotSavedMessage.tsx'
 import { CLASS_SPECS, CLASSES } from '../../data/classes.ts'
@@ -134,6 +134,7 @@ const meta = preview.meta({
     onEdit: saves(),
     onRemove: saves(),
     onCreateLayout: saves(),
+    newCombo: { unsaved: () => false, onOpen: fn() },
     onSaveCharacter: saves(),
     onRemoveCharacter: saves(),
     folder: notConnected,
@@ -276,5 +277,36 @@ export const ImportAndRestore = meta.story({
     await userEvent.click(canvas.getByRole('button', { name: 'Restore' }))
     await expect(await canvas.findByRole('dialog', { name: 'Backups' })).toBeVisible()
     await expect(args.backups.onBringBack).toHaveBeenCalledOnce()
+  },
+})
+
+/** New combo opens the builder with an empty combo of the class the Library is filtered by. */
+export const NewCombo = meta.story({
+  name: 'New combo',
+  args: { filters: { show: 'all', class: 'Kunoichi', character: '' } },
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Create new' }))
+    await userEvent.click(canvas.getByRole('button', { name: 'New combo' }))
+    await expect(canvas.queryByRole('dialog')).toBeNull()
+    await expect(args.newCombo.onOpen).toHaveBeenCalledWith({
+      class: 'Kunoichi',
+      spec: 'Succession',
+    })
+  },
+})
+
+/** The builder holds changes that are not saved: New combo asks before it replaces them. */
+export const NewComboAsksFirst = meta.story({
+  name: 'New combo, asks first',
+  args: { newCombo: { unsaved: () => true, onOpen: fn() } },
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Create new' }))
+    await userEvent.click(canvas.getByRole('button', { name: 'New combo' }))
+    const dialog = within(
+      canvas.getByRole('dialog', { name: 'Replace the combo you are building?' }),
+    )
+    await expect(args.newCombo.onOpen).not.toHaveBeenCalled()
+    await userEvent.click(dialog.getByRole('button', { name: 'New combo' }))
+    await expect(args.newCombo.onOpen).toHaveBeenCalledWith({ class: 'Ninja', spec: 'Succession' })
   },
 })

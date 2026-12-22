@@ -3,6 +3,7 @@ import type { LayoutSlots } from '../../data/layoutEditing.ts'
 import { SAVED_FOLDER } from '../../data/researchData.ts'
 import { savedItems, savedPageData } from '../../data/savedItems.ts'
 import { changeSlots, isLive, same, type SavedRecord } from '../../data/savedRecords.ts'
+import type { SkillTable } from '../../data/skillVersions.ts'
 import type { PageEditing } from './ComboPage.tsx'
 
 /** Changes to a saved layout that are not saved yet. */
@@ -40,6 +41,7 @@ function withDraft(records: readonly SavedRecord[], { id, slots }: Draft) {
  * show them. None when there is no such item. `save` writes the slots of a
  * layout and returns why it could not; the changes stay then. `partner` is the
  * id of the layout or combo shown with it, when not the one it starts with.
+ * `table` names the skills of a class with no research.
  */
 export function useSavedPage(
   records: readonly SavedRecord[],
@@ -49,6 +51,7 @@ export function useSavedPage(
     slots: LayoutSlots,
   ) => ReturnType<Extract<PageEditing, { kind: 'own' }>['onSave']>,
   partner?: string,
+  table?: SkillTable,
 ) {
   const [draft, setDraft] = useState<Draft>()
 
@@ -58,7 +61,7 @@ export function useSavedPage(
   const base = there ? records : draft.records
   const shown = draft ? withDraft(base, draft) : base
   const item = savedItems(shown).find((one) => one.id === id)
-  const data = savedPageData(shown, id, partner)
+  const data = savedPageData(shown, id, partner, table)
   if (!item || !data) return undefined
 
   const prefix = `${SAVED_FOLDER}:`

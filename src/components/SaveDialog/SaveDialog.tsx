@@ -18,6 +18,8 @@ export type SaveTask =
   | (Item & { kind: 'unlock'; item: 'layout' })
   /** A saved one gets another name or other characters; `characters` are the ids of its own now. */
   | (Item & { kind: 'edit'; characters: readonly string[] })
+  /** A combo built in the combo builder, saved for the first time: it has no name yet. */
+  | { kind: 'new combo'; class: string }
   /** An empty layout of a class the user picks. */
   | { kind: 'new layout'; classes: readonly SaveClass[]; start: SaveClass }
   /** An empty layout on the page of a combo, which says the class; no `combo` when the page has none. */
@@ -57,6 +59,16 @@ function textsOf(task: SaveTask) {
       action: 'Create layout',
     }
   }
+  if (task.kind === 'new combo') {
+    return {
+      title: 'Save combo',
+      details: 'It goes to your Library. You can change it again later.',
+      oldName: 'New combo',
+      help: 'Leave it empty to call it "New combo".',
+      listed: `Only ${task.class} characters are listed, because this combo is for ${task.class}.`,
+      action: 'Save to Library',
+    }
+  }
   if (task.kind === 'new layout here') {
     return {
       title: 'New layout',
@@ -86,7 +98,7 @@ function textsOf(task: SaveTask) {
 /**
  * Asks for the name and the characters of a combo or layout: when it is saved
  * from Browse (mock 6), when a ready-made layout is unlocked (mock 18), when
- * a saved one is edited, and for a new layout,
+ * a saved one is edited, when the combo builder saves a new combo, and for a new layout,
  * which also asks for the class (mock 35) unless a combo says it. With no character of the class the
  * question about characters is left out.
  */

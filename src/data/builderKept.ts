@@ -21,9 +21,23 @@ export type KeptBuilder = ClassSpec & {
   bonus: boolean
   /** By effect code. */
   effectsUp: Readonly<Record<string, KeptEffect>>
-  /** The id of the combo it was opened from; none for one started empty. */
+  /**
+   * The id of the combo it was opened from, `ninja-succession/C1` or
+   * `saved/<record id>`; after it is saved, the id of its record. None for
+   * one started empty.
+   */
   from?: string
 }
+
+/**
+ * A combo to open in the builder: "Open in combo builder" on a combo's
+ * page, or "New combo" with no steps and no `from`. It goes with the
+ * navigation to `#/builder`, so nothing is replaced when the user stays.
+ */
+export type BuilderOpening = ClassSpec & { seq: string; loop: boolean; from?: string }
+
+/** What the navigation to `#/builder` carries. */
+export type BuilderState = { open?: BuilderOpening } | null
 
 /** The class the builder starts on. */
 export const FIRST_CLASS: ClassSpec = { class: 'Ninja', spec: 'Succession' }
@@ -62,9 +76,27 @@ function knownSteps(steps: readonly BuildStep[], of: ClassSpec): boolean {
 }
 
 /**
+ * The builder with another combo opened in it. Every step is kept, also one
+ * the files do not know. "Allow waits" is on when the combo has a wait;
+ * "Buff damage bonus" stays as it was.
+ */
+export function openedBuilder(opening: BuilderOpening, now: KeptBuilder): KeptBuilder {
+  const steps = fromSeq(opening.seq)
+  return {
+    ...emptyBuilder({ class: opening.class, spec: opening.spec }),
+    steps,
+    loop: opening.loop,
+    waits: steps.some(({ wait }) => wait),
+    bonus: now.bonus,
+    ...(opening.from !== undefined && { from: opening.from }),
+  }
+}
+
+/**
  * The kept combo. An entry that cannot be read starts an empty combo; one
  * that names a skill the files no longer have keeps its class and settings
- * with no steps.
+ * with no steps, unless it was opened from a combo: that one keeps every
+ * step, as it was opened.
  */
 export function readBuilder(): KeptBuilder {
   let stored: unknown
@@ -79,7 +111,7 @@ export function readBuilder(): KeptBuilder {
   const steps = fromSeq(stored.seq)
   return {
     ...of,
-    steps: knownSteps(steps, of) ? steps : [],
+    steps: typeof stored.from === 'string' || knownSteps(steps, of) ? steps : [],
     loop: stored.loop === true,
     waits: stored.waits === true,
     bonus: stored.bonus !== false,

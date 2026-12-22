@@ -18,6 +18,7 @@ import {
   type FoundCharacter,
   type ListedCharacter,
 } from '../../components/CharactersDialog/CharactersDialog.tsx'
+import { Dialog } from '../../components/Dialog/Dialog.tsx'
 import { ConnectFolderDialog } from '../../components/ConnectFolderDialog/ConnectFolderDialog.tsx'
 import {
   DifferenceMessage,
@@ -119,6 +120,13 @@ export type LibraryPageProps = {
   onRemove: (item: LibraryItem) => NotSavedReason | undefined
   /** Creates an empty layout and opens its page. */
   onCreateLayout: (values: SaveValues) => NotSavedReason | undefined
+  /** "New combo": the combo builder with an empty combo. */
+  newCombo: {
+    /** Whether the builder holds a combo with changes that are not saved: the page asks first. */
+    unsaved: () => boolean
+    /** Opens the builder with an empty combo of this class and spec. */
+    onOpen: (of: SaveClass) => void
+  }
   onSaveCharacter: (
     character: ListedCharacter,
     values: CharacterValues,
@@ -148,6 +156,7 @@ const itemKind = (item: LibraryItem) => (item.kind === 'layout' ? 'layout' : 'co
 type Open =
   | { dialog: 'edit' | 'remove'; item: LibraryItem }
   | { dialog: 'new layout' }
+  | { dialog: 'new combo' }
   | { dialog: 'characters' }
   | { dialog: 'remove character'; character: Character }
   | { dialog: 'backups'; refused?: ImportRefusal }
@@ -230,6 +239,7 @@ export function LibraryPage({
   onEdit,
   onRemove,
   onCreateLayout,
+  newCombo,
   onSaveCharacter,
   onRemoveCharacter,
   folder,
@@ -319,7 +329,14 @@ export function LibraryPage({
                   label: 'New layout',
                   onSelect: () => setOpen({ dialog: 'new layout' }),
                 },
-                { kind: 'action', label: 'New combo', unavailable: true },
+                {
+                  kind: 'action',
+                  label: 'New combo',
+                  onSelect: () =>
+                    newCombo.unsaved()
+                      ? setOpen({ dialog: 'new combo' })
+                      : newCombo.onOpen(startClass(classSpecs, filters.class)),
+                },
               ]}
             />
           </div>
@@ -501,6 +518,18 @@ export function LibraryPage({
           }}
           characters={pickable(characters)}
           onSave={onCreateLayout}
+          onClose={close}
+        />
+      )}
+      {open?.dialog === 'new combo' && (
+        <Dialog
+          title="Replace the combo you are building?"
+          details="The combo in the combo builder has changes that are not saved. A new combo replaces it."
+          action="New combo"
+          onAction={() => {
+            close()
+            newCombo.onOpen(startClass(classSpecs, filters.class))
+          }}
           onClose={close}
         />
       )}

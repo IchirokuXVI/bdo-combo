@@ -6,6 +6,8 @@
 //
 // The table is large: it is loaded only when it is needed.
 
+import { useEffect, useState } from 'react'
+
 /** An entry of `skills` in skill-classes.json (research-data-files.md). */
 export type SkillTableEntry = {
   no: number
@@ -28,6 +30,35 @@ export function loadSkillTable(): Promise<SkillTable> {
     ({ default: file }) => file as unknown as SkillTable,
   )
   return loading
+}
+
+/**
+ * The table once it is loaded, and nothing before. It is fetched only when
+ * `needed`: a page that shows a combo of skill numbers.
+ */
+export function useSkillTable(needed: boolean): SkillTable | undefined {
+  const [table, setTable] = useState<SkillTable>()
+  useEffect(() => {
+    if (!needed || table) return
+    let gone = false
+    void loadSkillTable().then((loaded) => {
+      if (!gone) setTable(loaded)
+    })
+    return () => {
+      gone = true
+    }
+  }, [needed, table])
+  return table
+}
+
+/** The names of the skill numbers in `seqs`, by number as text; one the table lacks has none. */
+export function skillNames(table: SkillTable, seqs: readonly string[]): Record<string, string> {
+  const wanted = new Set(seqs.flatMap((seq) => seq.split(/\s+/).map((step) => step.replace(/^~/, ''))))
+  const names: Record<string, string> = {}
+  for (const { no, name } of table.skills) {
+    if (wanted.has(String(no))) names[String(no)] = name
+  }
+  return names
 }
 
 const PRIME = ['Prime:', 'Succession:']

@@ -7,6 +7,7 @@ import {
   useParams,
   useSearchParams,
 } from 'react-router'
+import { comboOpening } from '../../data/builtCombo.ts'
 import { comboPageData, layoutPageData } from '../../data/comboPage.ts'
 import {
   allowFolder,
@@ -22,7 +23,8 @@ import { useKeyCharacter } from '../../data/keyCharacter.ts'
 import { pickable } from '../../data/knownCharacters.ts'
 import { lastSearch } from '../../data/lastSearch.ts'
 import { copyLayout, editSaved, saveShipped, saveSlots } from '../../data/savedActions.ts'
-import { everyFile } from '../../data/savedItems.ts'
+import { everyFile, showsSkillNumbers } from '../../data/savedItems.ts'
+import { useSkillTable } from '../../data/skillVersions.ts'
 import { isSavedId } from '../../data/links.ts'
 import { itemPath } from '../../data/browse.ts'
 import { savedCopy } from '../../data/savedRecords.ts'
@@ -30,6 +32,7 @@ import { chooseScreenshot, useScreenshot } from '../../data/screenshot.ts'
 import { useSaved } from '../../data/savedStore.ts'
 import { useKeyboard } from '../../data/userKeyboard.ts'
 import type { NotSavedReason } from '../../components/NotSavedMessage/NotSavedMessage.tsx'
+import { useOpenBuilder } from '../Builder/useOpenBuilder.ts'
 import { ComboPage, type ComboPageProps, type ComboPageTab } from './ComboPage.tsx'
 import { UNLOCKED, type OpenState } from './openState.ts'
 import { runStep, usePageChange, type ChangeStep } from './usePageChange.ts'
@@ -44,7 +47,7 @@ const onPhone = () => window.matchMedia('(max-width: 767px)').matches
 function PageWithTab(
   props: Omit<
     ComboPageProps,
-    'back' | 'tab' | 'onTabChange' | 'screenshot' | 'keyboard' | 'keyCharacters'
+    'back' | 'tab' | 'onTabChange' | 'screenshot' | 'keyboard' | 'keyCharacters' | 'builder'
   > & {
     from: 'browse' | 'library'
   },
@@ -56,11 +59,20 @@ function PageWithTab(
   const keyCharacter = useKeyCharacter()
   const { records } = useSaved()
   const known = useCharacters(records)
+  const builder = useOpenBuilder(records)
   const [params, setParams] = useSearchParams()
   const tab: ComboPageTab = params.get('tab') === 'layout' ? 'layout' : 'combo'
+  const comboId = page.combo?.id
   return (
     <ComboPage
       {...page}
+      builder={{
+        unsaved: builder.unsaved,
+        onOpen: () => {
+          const opening = comboId && comboOpening(comboId, records)
+          if (opening) builder.open(opening)
+        },
+      }}
       keyboard={keyboard}
       keyCharacters={{
         ...keyCharacter,
@@ -192,7 +204,9 @@ function SavedPage({ id }: { id: string }) {
 
   const params = new URLSearchParams(search)
   const partner = params.get('layout') ?? params.get('combo') ?? undefined
-  const page = useSavedPage(records, id, saveSlots, partner)
+  // The table of every skill is large: only a class with no research needs it.
+  const table = useSkillTable(showsSkillNumbers(records, id))
+  const page = useSavedPage(records, id, saveSlots, partner, table)
   const changed = page?.slots?.changed ?? false
   // The user said Discard, and the page still has to show it.
   const discarded = useRef(false)

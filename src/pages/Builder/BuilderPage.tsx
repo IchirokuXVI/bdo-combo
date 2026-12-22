@@ -7,10 +7,20 @@ import { ComboStrip, type StripDrag } from '../../components/ComboStrip/ComboStr
 import { Dialog } from '../../components/Dialog/Dialog.tsx'
 import { EffectsUp, type EffectUp } from '../../components/EffectsUp/EffectsUp.tsx'
 import { Emblem } from '../../components/Emblem/Emblem.tsx'
+import {
+  NotSavedMessage,
+  type NotSavedReason,
+} from '../../components/NotSavedMessage/NotSavedMessage.tsx'
 import { PageHeader } from '../../components/PageHeader/PageHeader.tsx'
 import { PickList } from '../../components/PickList/PickList.tsx'
+import {
+  SaveDialog,
+  type SaveCharacter,
+  type SaveValues,
+} from '../../components/SaveDialog/SaveDialog.tsx'
 import { SelectField } from '../../components/SelectField/SelectField.tsx'
 import { SelectedSkillBar } from '../../components/SelectedSkillBar/SelectedSkillBar.tsx'
+import { StableLabel } from '../../components/StableLabel/StableLabel.tsx'
 import { TextField } from '../../components/TextField/TextField.tsx'
 import { Toggle } from '../../components/Toggle/Toggle.tsx'
 import { emptyBuilder, type KeptBuilder } from '../../data/builderKept.ts'
@@ -34,12 +44,14 @@ import {
   placeWaits,
   removeSkill,
   removeWait,
+  saveProblem,
   scoreBuilding,
   skillPicks,
   stringPicks,
   withoutWaits,
   type BuildStep,
   type Pick as Entry,
+  type SaveProblem,
 } from '../../data/comboBuilder.ts'
 import { methodData, type MethodOptions } from '../../data/dpsMethod.ts'
 import { sourceFor, type ComboSource } from '../../data/researchData.ts'
@@ -49,11 +61,35 @@ import styles from './BuilderPage.module.scss'
 /** What Undo brings back (decision 0040, point 3). */
 type Snapshot = Pick<KeptBuilder, 'steps' | 'loop' | 'waits'>
 
+/** Saving the combo, and the combo it was opened from. */
+export type BuilderSaving = {
+  /** Every character, for the dialog of a new combo. */
+  characters: readonly SaveCharacter[]
+  /**
+   * The combo `from` names, when it is still there. A saved one gets "Save
+   * changes"; any other combo is saved as a new one, under a ready-made
+   * one's name unless the user types another.
+   */
+  opened: (from: string | undefined) => { name: string; saved: boolean } | undefined
+  /** Whether the combo has changes that are not saved: replacing it asks first. */
+  unsaved: (built: KeptBuilder) => boolean
+  /**
+   * Saves the combo, with the name and characters of a new one. Returns the
+   * id of the saved combo, which the builder is opened from afterwards, or
+   * why it could not be saved.
+   */
+  onSave: (
+    built: KeptBuilder,
+    values?: SaveValues,
+  ) => { from: string } | { notSaved: NotSavedReason }
+}
+
 export type BuilderPageProps = {
-  /** The combo as it was kept in this browser, or an empty one. */
+  /** The combo as it was kept in this browser, opened from a page, or an empty one. */
   initial: KeptBuilder
   /** Called after every change, to keep the combo in this browser. */
   onKeep: (kept: KeptBuilder) => void
+  saving: BuilderSaving
   /** Where the classes with research are. */
   sources?: readonly ComboSource[]
   /** The table of every skill, for a class without research. */
@@ -65,18 +101,27 @@ const className = (of: ClassSpec) => `${of.class}, ${of.spec}`
 const NO_STEPS: readonly BuildStep[] = []
 const CLASS_OPTIONS = CLASS_SPECS.map((of) => ({ value: classValue(of), label: className(of) }))
 
+/** What screen readers hear of a Save that is not available (decision 0040, point 6). */
+const SAVE_REASONS: Record<SaveProblem, string> = {
+  empty: 'Add a skill first.',
+  grey: 'Some skills are not counted.',
+  loop: 'The loop cannot start again.',
+}
+const SAVE_LABELS = ['Save combo', 'Save changes', 'Saved']
+
 /** "+7% damage" from a bonus of 0.07. */
 const bonusText = (bonus: number) => `+${Math.round(bonus * 100)}% damage`
 
 /**
  * The combo builder (decisions 0016, 0039 and 0040; mocks 5, 20 to 22 and
  * 60 to 68): the combo with its figures and its checks, the strings and
- * skills that can be added, Undo and Reset combo. Every figure and every
- * rule comes from `comboBuilder.ts`; this page only keeps the state.
+ * skills that can be added, Undo, Reset combo and Save. Every figure and
+ * every rule comes from `comboBuilder.ts`; this page only keeps the state.
  */
 export function BuilderPage({
   initial,
   onKeep,
+  saving,
   sources,
   loadTable = loadSkillTable,
 }: BuilderPageProps) {
@@ -89,6 +134,9 @@ export function BuilderPage({
   const [search, setSearch] = useState('')
   const [drag, setDrag] = useState<{ state: StripDrag; from?: number }>({ state: 'none' })
   const [table, setTable] = useState<SkillTable>()
+  const [justSaved, setJustSaved] = useState(false)
+  const [naming, setNaming] = useState(false)
+  const [notSaved, setNotSaved] = useState<NotSavedReason>()
   const removeRef = useRef<HTMLSpanElement>(null)
   const saveReasonId = useId()
 
@@ -119,9 +167,10 @@ export function BuilderPage({
   const skills: BuilderSkills | undefined = useMemo(() => {
     if (researched) return researchedSkills(source, data)
     if (!tableSkills) return undefined
-    const names = new Map(tableSkills.map((entry) => [String(entry.no), entry.name]))
+    // Every skill of the table: an opened combo may hold one the lists leave out.
+    const names = new Map(table?.skills.map((entry) => [String(entry.no), entry.name]))
     return { source, nameOf: (code) => names.get(code) ?? code, iconOf: () => undefined }
-  }, [researched, source, data, tableSkills])
+  }, [researched, source, data, table, tableSkills])
 
   const strings: readonly Entry[] = useMemo(
     () => (researched ? stringPicks(source.file) : []),
@@ -137,12 +186,13 @@ export function BuilderPage({
     }))
   }, [researched, source.file, data, tableSkills])
 
-  // A kept step the table does not have starts an empty combo.
+  // A kept step the table does not have starts an empty combo. One opened
+  // from a combo keeps every step: it shows what is saved.
   const unknown = useMemo(() => {
-    if (!tableSkills) return false
+    if (!tableSkills || kept.from !== undefined) return false
     const known = new Set(tableSkills.map((entry) => String(entry.no)))
     return kept.steps.some(({ skill }) => !known.has(skill))
-  }, [tableSkills, kept.steps])
+  }, [tableSkills, kept.steps, kept.from])
   const steps = unknown ? NO_STEPS : kept.steps
 
   useEffect(() => onKeep({ ...kept, steps }), [kept, steps, onKeep])
@@ -173,6 +223,8 @@ export function BuilderPage({
     setHistory((now) => [...now, { steps, loop: kept.loop, waits: kept.waits }])
     setKept((now) => ({ ...now, ...next, steps: placed }))
     setSelected(select)
+    setJustSaved(false)
+    setNotSaved(undefined)
     // The first wait the builder wrote for this change (mock 63).
     const at = placed.findIndex((step, i) => step.wait && !next.steps[i]?.wait)
     if (at >= 0 && data) {
@@ -222,13 +274,35 @@ export function BuilderPage({
     setKept((now) => ({ ...now, ...last }))
     setSelected(undefined)
     setNotice(undefined)
+    setJustSaved(false)
+    setNotSaved(undefined)
     setStatus('Last change taken back')
+  }
+
+  const opened = saving.opened(kept.from)
+  const changes = opened?.saved === true
+
+  /** Saves the combo; the builder then holds the saved one. Returns why it could not. */
+  function save(values?: SaveValues): NotSavedReason | undefined {
+    const result = saving.onSave({ ...kept, steps }, values)
+    if ('notSaved' in result) return result.notSaved
+    setKept((now) => ({ ...now, from: result.from }))
+    setJustSaved(true)
+    setStatus('Saved')
+    return undefined
+  }
+
+  /** "Save changes" asks nothing: the saved combo keeps its name and characters. */
+  function pressSave() {
+    if (justSaved) return
+    if (changes) setNotSaved(save())
+    else setNaming(true)
   }
 
   function chooseClass(value: string) {
     const of = CLASS_SPECS.find((one) => classValue(one) === value)
     if (!of || classValue(of) === classValue(kept)) return
-    if (steps.length > 0) setAsking(of)
+    if (saving.unsaved({ ...kept, steps })) setAsking(of)
     else switchClass(of)
   }
 
@@ -238,6 +312,8 @@ export function BuilderPage({
     setHistory([])
     setSelected(undefined)
     setNotice(undefined)
+    setJustSaved(false)
+    setNotSaved(undefined)
     setSearch('')
     setStatus(`Class changed to ${className(of)}`)
   }
@@ -269,14 +345,13 @@ export function BuilderPage({
   const stringRows = rowsOf(strings)
   const singleRows = singles ? rowsOf(singles) : []
 
-  const saveReason =
-    steps.length === 0
-      ? 'Add a skill first.'
-      : result?.break
-        ? 'Some skills are not counted.'
-        : kept.loop && result?.loopProblem
-          ? 'The loop cannot start again.'
-          : 'Saving comes in a later version.'
+  const problem = saveProblem(steps, kept.loop, data)
+  const saveLabel = (
+    <StableLabel
+      options={SAVE_LABELS}
+      value={justSaved ? 'Saved' : changes ? 'Save changes' : 'Save combo'}
+    />
+  )
 
   const effects: EffectUp[] = (data?.skillData.effects ?? []).map((effect) => {
     const up = kept.effectsUp[effect.code]
@@ -295,7 +370,7 @@ export function BuilderPage({
   // The wait back to the start of a loop is drawn at the end but kept on
   // the loop's first step with a time (mock 61).
   const shownText = (at: number) => {
-    const text = stepText(at, result, skills!)
+    const text = stepText(at, result, skills!, building)
     const restart = at === restartStep(result, kept.loop) ? result?.steps[at]?.wait : undefined
     return restart ? `${text}. Waits ${restart.toFixed(1)} s for the restart` : text
   }
@@ -339,9 +414,15 @@ export function BuilderPage({
                 Reset combo
               </Button>
             )}
-            <Button kind="unavailable" aria-describedby={saveReasonId}>
-              Save combo
-            </Button>
+            {problem ? (
+              <Button kind="unavailable" aria-describedby={saveReasonId}>
+                {saveLabel}
+              </Button>
+            ) : (
+              <Button kind="main" onClick={pressSave}>
+                {saveLabel}
+              </Button>
+            )}
           </>
         }
         fields={
@@ -354,8 +435,16 @@ export function BuilderPage({
             onChange={chooseClass}
           />
         }
+        details={
+          opened && (changes ? `Changing "${opened.name}".` : `Started from "${opened.name}".`)
+        }
       />
       <main className={styles.page}>
+        {notSaved && (
+          <div className={styles.notSaved}>
+            <NotSavedMessage reason={notSaved} />
+          </div>
+        )}
         <section aria-label="Your combo" className={styles.combo}>
           <div className={styles.top}>
             <ComboFigures figures={figures} />
@@ -479,9 +568,11 @@ export function BuilderPage({
             </aside>
           )}
         </div>
-        <span id={saveReasonId} className={styles.readerOnly}>
-          {saveReason}
-        </span>
+        {problem && (
+          <span id={saveReasonId} className={styles.readerOnly}>
+            {SAVE_REASONS[problem]}
+          </span>
+        )}
         <p role="status" className={styles.readerOnly}>
           {status}
         </p>
@@ -496,6 +587,18 @@ export function BuilderPage({
             setAsking(undefined)
           }}
           onClose={() => setAsking(undefined)}
+        />
+      )}
+      {naming && (
+        <SaveDialog
+          task={
+            opened
+              ? { kind: 'save', item: 'combo', name: opened.name, class: kept.class }
+              : { kind: 'new combo', class: kept.class }
+          }
+          characters={saving.characters}
+          onSave={save}
+          onClose={() => setNaming(false)}
         />
       )}
     </>
