@@ -77,6 +77,8 @@ PROTECTION_LINE = re.compile(r'^(?:- )?(?:Super Armor|Forward Guard|Invincible)\
 # A line after which the tooltip describes another skill ("Adds the following
 # effect(s) to Wheel of Wrath III upon learning this skill:"). What follows
 # is not this skill's own damage or protection, so it stays in `effects`.
+# The heading of a block of a tooltip: "<Marni Rounds>", "<Heuklang Effect>".
+HEADING = re.compile(r'^<([^<>]+)>$')
 OTHER_SKILL = re.compile(r'^(?:Adds the following effect\(s\) to|Applies the following to) .+:$')
 
 
@@ -149,23 +151,30 @@ def entry_of(tip, ranks, icon):
     damage = {d['text']: d for d in tip.get('damage', [])}
     pvp = set(tip.get('pvp', []))
     other = False
+    block = None
     for line in tip.get('lines', []):
-        if other or OTHER_SKILL.match(line):
+        heading = HEADING.match(line)
+        if heading:
+            block = heading.group(1)
+            e.setdefault('effects', []).append(line)
+        elif other or OTHER_SKILL.match(line):
             other = True
             e.setdefault('effects', []).append(line)
         elif line in damage:
             d = damage[line]
             row = {'text': line, 'attack': d['attack'], 'percent': number(d['percent'].rstrip('%'))}
-            hits = re.fullmatch(r'x?(\d+)', d.get('hits', ''))
+            hits = re.fullmatch(r'x? ?(\d+)', d.get('hits', ''))
             if hits:
                 row['hits'] = int(hits.group(1))
             if d.get('rest'):
                 row['rest'] = d['rest']
+            if block:
+                row['block'] = block
             e.setdefault('damage', []).append(row)
         elif line in pvp:
             e.setdefault('pvp', []).append(line)
         elif protection(line):
-            e.setdefault('protections', []).append(protection(line))
+            e.setdefault('protections', []).append(dict(protection(line), block=block) if block else protection(line))
         else:
             crit = CRIT.match(line)
             if crit and 'crit_bonus' not in e:

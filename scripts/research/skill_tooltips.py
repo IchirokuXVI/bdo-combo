@@ -60,11 +60,16 @@ from codex_skill_lists import ICON_ADDRESS  # noqa: E402
 
 CARD = '<div class="card item_info'
 CARD_ENDS = (CARD, '<div class="addon_info', '<video', '<script')
+# The tags of the pages, by name: a tooltip prints the heading of a block in
+# angle brackets too ("<Marni Rounds>", "<Heuklang Effect>"), and that is text.
+TAG = re.compile(r'</?(?:a|b|body|br|button|div|em|font|footer|form|h5|head|hr|html|i|img|input|label|li|link'
+                 r'|meta|nav|ol|p|script|small|source|span|strong|table|td|textarea|title|tr|u|ul|video)'
+                 r'(?![A-Za-z0-9])[^>]*>')
 ROW = re.compile(r'<tr><td>(.*?)</td><td>(.*?)</td></tr>', re.S)
 # The attack may start with a count ("0 and 1 times charged attack"), never
 # with a percent or a sign ("71.76% damage in PvP only", "-5% damage ...").
 DAMAGE = re.compile(r'^(?:- )?(?P<attack>(?!\d[\d.,]*%)[^%+\-].*?) [Dd]amage (?P<percent>\d[\d.,]*%)'
-                    r'(?: (?P<hits>x?\d+))?(?P<rest>.*)$')
+                    r'(?: (?P<hits>x ?\d+|\d+))?(?P<rest>.*)$')
 APPLIES = re.compile(r'^(?:(?P<to>.+?) )?[Aa]pplies (?P<tail>.+)$')
 POSSESSIVE = re.compile(r"^(.+?)(?:'s|')(?= )")
 LEVEL_OF = re.compile(r"^(.+?)(?= level's )")
@@ -81,7 +86,7 @@ FIELDS = ('name', 'classes', 'page_class', 'level', 'required_points', 'icon',
 def plain(fragment):
     """The text of a piece of html: tags removed, entities unescaped, runs of
     white space (they come from removed tags) made one space, trimmed."""
-    return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', fragment))).strip()
+    return re.sub(r'\s+', ' ', html.unescape(TAG.sub('', fragment))).strip()
 
 
 def lines_of(fragment):
