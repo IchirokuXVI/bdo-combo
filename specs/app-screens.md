@@ -46,8 +46,13 @@ screen needs. Where a mock and a decision disagree, the decision wins.
 How the grid keeps working when rows and columns are spaced out
 ([decision 0018](decisions/0018-grid-and-spacing.md)); drawn in mock 10.
 
-Spacing `s` is a share of the icon size (50 px): 0% means icons touch, 100%
-leaves a gap of one icon. Rows and columns each have their own `s`.
+Spacing `s` is a share of the slot size (50 px): 0% means slots touch, 100%
+leaves a gap of one slot. Rows and columns each have their own `s`. "Icon" in
+the formulas below is the slot. The picture of a skill is drawn smaller, 40 px
+in the middle of its slot, as the game draws it
+(`docs/research/ui-file/format.md`, "Input guide"); so at 0% the pictures are
+10 px apart. The layout view, the full screen and the cards' miniatures draw
+it so. Unlocked, the edge of each slot is drawn too. Owner, 2026-12-22.
 
 | Quantity | Formula |
 |---|---|
@@ -230,10 +235,10 @@ can still change.
 | The layout options have a switch that shows a text on each skill of the picture: what to press for it, or the user's own note. Owner, 2026-12-19 | layout options, layout view |
 | While the layout is unlocked, the user can choose which input a skill shows, or write any note in its place; it does not have to be a keybind. The text is set for the skill, not the slot: a skill in two cooldown slots shows the same text in both. Owner, 2026-12-19 | layout editing |
 | The text of a skill in a cooldown slot, on the picture and in the list of slots, is the first of these that exists: what the layout sets (its `inputs`), how the skill is pressed in the combo shown (the link's `inputs`), its usual input (`input` in `skills.json`), as if no skill came before it. What the layout sets shows with every combo | layout view, Layout tab |
-| The switch is "Show skill inputs", under View grid, and on the full screen's bar left of "Show every slot". Off at the start, works while locked, not saved. Owner, 2026-12-20, mock 53 | layout options, full screen |
-| The texts look as close to the game's as they can: one line centred under the icon, in the game's size and place (`docs/research/ui-file/format.md`, "Input guide"), growing and shrinking with the picture. A text is never cut or wrapped; it may cover other icons, names and texts, as in the game. Owner, 2026-12-20 | layout view |
-| A slot's name is at the bottom centre of its icon, with the texts on or off: the text starts under it, so its own text never covers it. Owner asked for the top or the bottom, 2026-12-20; bottom centre: agent | layout view |
-| On an icon smaller than 44 px on the screen no text is drawn; screen readers hear it at any size while the switch is on. While a skill is on cooldown its seconds show in place of its text. Owner, 2026-12-20, mock 53 | layout view |
+| The switch is "Show skill inputs", under View grid, and on the full screen's bar left of "Show the whole screen". Off at the start, works while locked, not saved. Turning it on sets Rows to 25% when it is lower; turning it off puts Rows back, unless the user changed Rows in between. "Use text" in "Text for <skill>" turns it on the same way ([decision 0046](decisions/0046-whole-screen-view-and-texts-at-every-zoom.md), point 6). Owner, 2026-12-20, mock 53, and 2026-12-22 | layout options, full screen |
+| The texts look as close to the game's as they can: one line centred under the icon, in the game's size and place (`docs/research/ui-file/format.md`, "Input guide"), growing and shrinking with the picture. A text is never cut or wrapped; it may cover other texts, and it is under the icons and names of the slots it reaches, as in the game: there the icons of a row cover the texts of the row above. With rows at 25% a text is clear of the next icon; at 20% they touch. Owner, 2026-12-20 and 2026-12-22 | layout view |
+| A slot's name is at the bottom centre of its slot, with the texts on or off: the text starts under it, so its own text never covers it. Owner asked for the top or the bottom, 2026-12-20; bottom centre: agent | layout view |
+| A text is drawn at every zoom, with no smallest size: it shrinks with the picture ([decision 0046](decisions/0046-whole-screen-view-and-texts-at-every-zoom.md), point 5). Screen readers hear it while the switch is on. While a skill is on cooldown its seconds show in place of its text. Owner, 2026-12-20, mock 53, and 2026-12-22 | layout view |
 | In the box beside a cooldown slot, the text of its skill is a button with a pencil; pressing either opens "Text for <skill>": Default, every other input the app's files give the skill, or My own note, at most 50 characters (agent; the game's own limit is not known). An empty note is the default. Owner, 2026-12-20 | layout editing |
 | The box has the same size for every slot: a text too long for the button is cut there with dots. Owner, 2026-12-20 | layout editing |
 | A skill with no text has "No text" on that button; for a slot with no skill the button is not available. Using a text turns the switch on, so the user sees it. Agent, 2026-12-20, from the build | layout editing |
@@ -255,7 +260,7 @@ can still change.
 | The Rows and Columns steppers go from 0% to 100%, in steps of 5%. Owner, 2026-12-18 | combo page |
 | Play speeds 0.25x, 0.5x and 1x; it starts on 1x. Owner, 2026-12-18 | combo page, full screen |
 | View grid changes only what is shown. Snap to grid starts on and is "not available" while the layout is locked; Remove the screenshot is "not available" while there is none. Owner, 2026-12-18 | layout options |
-| Zoom and move have no controls of their own ([decision 0030](decisions/0030-layout-page-shows-every-slot.md)). Dragging the background moves the view; the scroll wheel over the layout zooms; on a phone, the usual two-finger gesture zooms. While the layout is unlocked, a press very near a slot drags the slot instead of the view: 8 px, to prevent misclicks when moving slots. One button, in the bar under the layout and on the full screen, resets the view to the one that shows every slot. Owner, 2026-12-18 | layout view, full screen |
+| Zoom and move have two buttons and no other control ([decision 0030](decisions/0030-layout-page-shows-every-slot.md), [decision 0046](decisions/0046-whole-screen-view-and-texts-at-every-zoom.md)). Dragging the background moves the view; the scroll wheel over the layout zooms; on a phone, the usual two-finger gesture zooms. While the layout is unlocked, a press very near a slot drags the slot instead of the view: 8 px, to prevent misclicks when moving slots. Two buttons, in the bar under the layout and on the full screen: "Show the whole screen" shows the whole screenshot, centred (with no screenshot, the user's screen), and "Show every slot" the smallest view with every slot. The page opens showing every slot. The full screen opens on the whole screen on a computer, and showing every slot on a phone, also held sideways; it has its own view, set each time it opens, so zooming there does not change the page's view. Owner, 2026-12-18 and 2026-12-22 | layout view, full screen |
 | Full screen is a view over the whole window inside the app, closed with Close or Escape, not the browser's full screen mode. Owner, 2026-12-18 | full screen |
 | Share is "not available" until it is built. Owner, 2026-12-18. "Open in combo builder" shows where the page has a combo, on a combo's page and on a layout's: a layout with no combo has no such button, as mock 36 | combo page |
 | A combo with a time for some of its skills says so under its figures: "2 skills have no timings. They add no time and no damage." ([dps-method.md](dps-method.md), "What is shown when data is missing") | Combo tab |
@@ -270,7 +275,7 @@ can still change.
 | The current step (amber icon, amber bar, marked row) is shown once playing has started: while playing, or after the position moved past 0 s. Now and Next always show. Agent, 2026-12-18, from the build | combo page, full screen |
 | The bar under a combo with no layout has only the play controls; a layout with no combo, only the layout's. Agent, 2026-12-18, from the build | combo page |
 | Speed is the design standard's Field; Rows and Columns are steppers with their label on top, as a field, not beside it as in mock 2. Agent, 2026-12-18, from the build | combo page |
-| The reset button is an icon button, "Show every slot", left of Unlock, and left of Close on the full screen. "+N outside" sits in the layout view's top right corner. A view is at most 7680 px and at least 240 px of the screen wide. Agent, 2026-12-18, from the build | layout view, full screen |
+| The view buttons are icon buttons, "Show the whole screen" (arrows out) then "Show every slot" (arrows in), left of Unlock, and left of Close on the full screen. "+N outside" sits in the layout view's top right corner. A view is at most 7680 px and at least 240 px of the screen wide. Agent, 2026-12-18, from the build | layout view, full screen |
 | The damage chart shows only when every step has a time and damage. With damage and no DPS, the steps table shows each step's share instead of the DPS so far, and the total is labelled "Total damage, without buffs" ([dps-method.md](dps-method.md)). Agent, 2026-12-18, from the build | Combo tab |
 | Back to Browse opens Browse with the filters it had last in this browser tab; a combo's address does not carry them. Agent, 2026-12-18, from the build | combo page |
 | A class has the specs Succession and Awakening, except Archer, Scholar, Deadeye, Wukong and Seraph (Ascension) and Shai (Talent, which decision 0005 does not name), from [classes.md](../docs/research/classes.md). The Class field of New layout starts on the class the Library is filtered by, else on "Ninja, Succession". Agent, 2026-12-19, from the build | New layout |
@@ -471,7 +476,7 @@ Approved by the owner on 2026-12-20 with mocks 54 to 57. The rules are in
 | Detail | Where |
 |---|---|
 | The key is at the top of the quick slot's icon, also on cooldown and on the full screen: "8", "ALT + 8", "Shift" for left Shift. It is above the texts of the slots over it | layout view |
-| On an icon smaller than 44 px on the screen no key is drawn; unlocked, the slot's name takes its place. Screen readers hear the key at any size: "Q8, Ninja Step, ALT + 8" | layout view |
+| A key is drawn at every zoom: 14 px on an icon of 44 px or more on the screen, and smaller with the icon under that ([decision 0046](decisions/0046-whole-screen-view-and-texts-at-every-zoom.md), point 5). Unlocked, a quick slot with a key shows the key and not its name. Screen readers hear the key: "Q8, Ninja Step, ALT + 8" | layout view |
 | With no key: the slot's name while the layout is unlocked, nothing while it is locked | layout view |
 | The list of quick slots has a column with the keys. Unlocked, the key of each slot on the layout is a button, "Set key" with none | Layout tab |
 | Unlocked, the list of quick slots has the button "Import my keybinds" right of its title, or under it where there is no room. See "Import my keybinds" | Layout tab |

@@ -43,6 +43,7 @@ const layout: LayoutControls = {
   snap: true,
   onSnapChange: fn(),
   onResetView: fn(),
+  onShowWholeScreen: fn(),
   onFullScreen: fn(),
   onUnlockedChange: fn(),
   onChangeScreenshot: fn(),
@@ -56,6 +57,18 @@ const meta = preview.meta({
 })
 
 export const Stopped = meta.story()
+
+/** The two view buttons, left of Unlock: the whole screen, then every slot (decision 0046, point 2). */
+export const ViewButtons = meta.story({
+  name: 'View buttons',
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Show the whole screen' }))
+    await expect(layout.onShowWholeScreen).toHaveBeenCalledOnce()
+    await expect(layout.onResetView).not.toHaveBeenCalled()
+    await userEvent.click(canvas.getByRole('button', { name: 'Show every slot' }))
+    await expect(layout.onResetView).toHaveBeenCalledOnce()
+  },
+})
 
 /** Mock 2 at 2.40 s: Fox Claw, then Black Moonlight. */
 export const Playing = meta.story({ args: { play: play(2.4, true) } })

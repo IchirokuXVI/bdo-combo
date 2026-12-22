@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useContext, useRef, useState } from 'react'
 import { Button } from '../../components/Button/Button.tsx'
 import { ChangeDialog, type ChangeItem } from '../../components/ChangeDialog/ChangeDialog.tsx'
 import { ComboFigures, type Figures } from '../../components/ComboFigures/ComboFigures.tsx'
@@ -32,6 +32,7 @@ import {
   ScreenshotDialog,
   type ScreenshotDialogProps,
 } from '../../components/ScreenshotDialog/ScreenshotDialog.tsx'
+import { ScreenshotContext } from '../../components/Screenshot/screenshotContext.ts'
 import { SkillDialog, type SkillChoice } from '../../components/SkillDialog/SkillDialog.tsx'
 import { SkillTextDialog, type SkillText } from '../../components/SkillTextDialog/SkillTextDialog.tsx'
 import { SlotBox } from '../../components/SlotBox/SlotBox.tsx'
@@ -40,6 +41,7 @@ import { importKeys } from '../../data/importKeys.ts'
 import { StableLabel } from '../../components/StableLabel/StableLabel.tsx'
 import { StepTable, type ComboStep } from '../../components/StepTable/StepTable.tsx'
 import { Tabs } from '../../components/Tabs/Tabs.tsx'
+import { userScreen } from '../../data/appScreenshots.ts'
 import { playAt } from '../../data/comboPage.ts'
 import { listed } from '../../data/format.ts'
 import {
@@ -55,6 +57,7 @@ import {
   slotNumber,
   type LayoutSlots,
   type SlotKind,
+  wholeScreenView,
 } from '../../data/layoutEditing.ts'
 import { ConnectedImportDialog } from './ConnectedImportDialog.tsx'
 import { ConnectedKeyDialog, type PageKeyCharacters } from './ConnectedKeyDialog.tsx'
@@ -208,6 +211,16 @@ export type ComboPageProps = ComboPageData & {
   onSpacingChange?: (spacing: Spacing) => void
 }
 
+/** With "Show skill inputs" on, Rows is at least this, % (decision 0046, point 6). */
+const TEXT_ROWS = 25
+
+/** A phone, also held sideways: its full screen opens showing every slot (decision 0046, point 3). */
+const onPhone = () =>
+  window.matchMedia('(max-width: 767px), (pointer: coarse) and (max-height: 767px)').matches
+
+const sameView = (a: MiniatureView, b: MiniatureView) =>
+  a.x === b.x && a.y === b.y && a.width === b.width && a.height === b.height
+
 // One width for the button of both tabs, so it does not move between them.
 const CHANGE_LABELS = ['Change combo', 'Change layout'] as const
 
@@ -229,7 +242,8 @@ function chartSteps(steps: readonly ComboStep[]): ChartStep[] | undefined {
  * 0020; mocks 18, 19, 29 to 31, 33 and 37). On a phone, only the tabs; the
  * layout opens on the full screen. It takes its data from outside, with the
  * changes not saved yet, and keeps only what is shown: the play clock,
- * spacing, grid, skill inputs, view, full screen, lock and selected slot.
+ * spacing, grid, skill inputs, view, full screen and its own view, lock and
+ * selected slot.
  */
 export function ComboPage({
   title,
@@ -267,7 +281,14 @@ export function ComboPage({
   const [view, setView] = useState<MiniatureView | null>(() =>
     layout && own?.startUnlocked ? everySlotView(layout.slots, spacing) : null,
   )
-  const [fullScreen, setFullScreen] = useState(false)
+  // None: closed. The full screen has its own view, set each time it opens
+  // (decision 0046, points 3 and 4); `null` in it shows every slot.
+  const [fullScreen, setFullScreen] = useState<{ view: MiniatureView | null }>()
+  const picture = useContext(ScreenshotContext)
+  const wholeScreen = () => wholeScreenView(picture ?? userScreen())
+  const openFullScreen = () => setFullScreen({ view: onPhone() ? null : wholeScreen() })
+  // What Rows was before the texts made room, until the user changes Rows.
+  const [rowsBefore, setRowsBefore] = useState<number>()
   const [asking, setAsking] = useState<
     'save' | 'unlock' | 'combo' | 'layout' | 'new layout' | 'screenshot' | 'builder'
   >()
@@ -304,6 +325,27 @@ export function ComboPage({
 
   function showEverySlot() {
     setView(layout && unlocked ? everySlotView(layout.slots, spacing) : null)
+  }
+
+  /** Shows or hides the texts; shown, they get room between the rows (decision 0046, point 6). */
+  function showTexts(next: boolean) {
+    setTexts(next)
+    if (next === texts) return
+    let rows = spacing.rows
+    if (next) {
+      setRowsBefore(rows < TEXT_ROWS ? rows : undefined)
+      rows = Math.max(rows, TEXT_ROWS)
+    } else {
+      rows = rowsBefore ?? rows
+      setRowsBefore(undefined)
+    }
+    if (rows === spacing.rows) return
+    const spaced = { ...spacing, rows }
+    // Unlocked, the view is a fixed one: fitted again when it was the fitted one.
+    if (layout && view && sameView(view, everySlotView(layout.slots, spacing))) {
+      setView(everySlotView(layout.slots, spaced))
+    }
+    setSpacing(spaced)
   }
 
   function unlock() {
@@ -372,15 +414,20 @@ export function ComboPage({
   const layoutControls: LayoutControls | undefined = layout
     ? {
         spacing,
-        onSpacingChange: setSpacing,
+        onSpacingChange: (next) => {
+          // Rows the user set stay when the texts are hidden.
+          if (next.rows !== spacing.rows) setRowsBefore(undefined)
+          setSpacing(next)
+        },
         grid,
         onGridChange: setGrid,
         texts,
-        onTextsChange: setTexts,
+        onTextsChange: showTexts,
         snap,
         onSnapChange: setSnap,
         onResetView: showEverySlot,
-        onFullScreen: () => setFullScreen(true),
+        onShowWholeScreen: () => setView(wholeScreen()),
+        onFullScreen: openFullScreen,
         onChangeScreenshot: () => setAsking('screenshot'),
         onRemoveScreenshot: screenshot.onRemove,
         onUnlockedChange:
@@ -512,7 +559,7 @@ export function ComboPage({
         </div>
         <span className={styles.buttons}>
           <span className={styles.phoneOnly}>
-            <Button kind="other" onClick={() => setFullScreen(true)}>
+            <Button kind="other" onClick={openFullScreen}>
               View full screen
             </Button>
           </span>
@@ -628,13 +675,25 @@ export function ComboPage({
       {fullScreen && layout && viewProps && (
         <FullScreen
           label={`${layout.name}, full screen`}
-          onClose={() => setFullScreen(false)}
-          view={<LayoutView {...viewProps} />}
+          onClose={() => setFullScreen(undefined)}
+          view={
+            <LayoutView
+              {...viewProps}
+              view={fullScreen.view}
+              onViewChange={(next) => setFullScreen({ view: next })}
+            />
+          }
           bar={
             <PlayBar
               play={playControls}
-              layout={layoutControls}
-              onClose={() => setFullScreen(false)}
+              layout={
+                layoutControls && {
+                  ...layoutControls,
+                  onResetView: () => setFullScreen({ view: null }),
+                  onShowWholeScreen: () => setFullScreen({ view: wholeScreen() }),
+                }
+              }
+              onClose={() => setFullScreen(undefined)}
             />
           }
         />
@@ -661,7 +720,7 @@ export function ComboPage({
           onUse={(text) => {
             change(setText(unlocked.slots, selected.skill!, text))
             // So the user sees what they chose.
-            setTexts(true)
+            showTexts(true)
             setWriting(false)
           }}
           onClose={() => setWriting(false)}

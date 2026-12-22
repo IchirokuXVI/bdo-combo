@@ -94,6 +94,17 @@ export function everySlotView(slots: readonly IconPosition[], spacing: Spacing):
   )
 }
 
+/**
+ * The view that shows the whole screen, centred on its centre (decision 0046,
+ * point 1): 16:9 as every view, so a screen of another shape has bars above
+ * and below it.
+ */
+export function wholeScreenView(screen: { width: number; height: number }): MiniatureView {
+  const width = Math.max(screen.width, (screen.height * 16) / 9)
+  const height = (width * 9) / 16
+  return { x: -width / 2, y: -height / 2, width, height }
+}
+
 // ------------------------------------------------------------------ changes
 
 /** The lowest free number of a kind, or none when all 20 are used. */

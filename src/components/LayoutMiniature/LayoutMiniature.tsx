@@ -18,7 +18,7 @@ export type MiniatureSlot = {
 /** The part of the screen shown: top-left corner from the screen centre, and size, in px. 16:9. */
 export type MiniatureView = { x: number; y: number; width: number; height: number }
 
-// An icon is 50 px at UI scale 1.00 (app-screens.md, "Spacing and the grid").
+// A slot is 50 px at UI scale 1.00 (app-screens.md, "Spacing and the grid").
 const ICON = 50
 
 function place(slot: MiniatureSlot, view: MiniatureView): CSSProperties {
@@ -75,7 +75,12 @@ export function LayoutMiniature({ layout, label, marked }: LayoutMiniatureProps)
             .join(' ')}
           style={place(slot, layout.view)}
         >
-          {slot.skill && <SkillIcon code={slot.skill} src={slot.icon} size="fill" />}
+          {slot.skill && (
+            // The game draws the icon at 40 px in the middle of its 50 px slot.
+            <span className={styles.art}>
+              <SkillIcon code={slot.skill} src={slot.icon} size="fill" />
+            </span>
+          )}
         </span>
       ))}
     </div>
