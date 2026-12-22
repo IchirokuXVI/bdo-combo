@@ -4,10 +4,17 @@ import { ChoiceRows } from '../ChoiceRows/ChoiceRows.tsx'
 import { Dialog } from '../Dialog/Dialog.tsx'
 import { Message } from '../Message/Message.tsx'
 import { NotSavedMessage } from '../NotSavedMessage/NotSavedMessage.tsx'
+import { SelectField } from '../SelectField/SelectField.tsx'
 import styles from './ScreenshotDialog.module.scss'
 
-/** `automatic`: the app's best one. `own`: the user's image. `none`: removed. */
-export type ScreenshotChoice = 'automatic' | 'own' | 'none'
+/**
+ * `automatic`: the app's best one. `other`: one of the app's, picked by its
+ * resolution. `own`: the user's image. `none`: removed.
+ */
+export type ScreenshotChoice = 'automatic' | 'other' | 'own' | 'none'
+
+/** One of the app's screenshots: its resolution as an id (`3440x1440`) and as text. */
+export type ScreenshotOption = { id: string; label: string }
 
 /** `not a picture`: the browser cannot open it. `full`, `off`: the browser did not keep it. */
 export type ScreenshotRefusal = 'not a picture' | 'full' | 'off'
@@ -15,20 +22,38 @@ export type ScreenshotRefusal = 'not a picture' | 'full' | 'off'
 export type ScreenshotDialogProps = {
   /** What is used now. */
   current: ScreenshotChoice
-  /** Uses the app's own choice, or a file. Resolves to why it could not. */
-  onUse: (use: 'automatic' | File) => Promise<ScreenshotRefusal | undefined>
+  /** The screenshots the app comes with. None: another resolution cannot be picked. */
+  screenshots: readonly ScreenshotOption[]
+  /** What Automatic uses on this screen, such as "3440 x 1440, 21:9". */
+  automatic?: string
+  /** The id of the one picked now, with `other`. */
+  resolution?: string
+  /** Uses the app's own choice, one of its screenshots, or a file. Resolves to why it could not. */
+  onUse: (
+    use: 'automatic' | { resolution: string } | File,
+  ) => Promise<ScreenshotRefusal | undefined>
   onClose: () => void
 }
 
 /**
- * Change screenshot (mock 24): what is behind every layout, the app's choice
- * or the user's own image. The app comes with no screenshot yet, so another
- * resolution cannot be picked.
+ * Change screenshot (mock 24): what is behind every layout: the app's choice
+ * for the user's screen, another of the app's screenshots, or the user's own
+ * image.
  */
-export function ScreenshotDialog({ current, onUse, onClose }: ScreenshotDialogProps) {
-  const [choice, setChoice] = useState(current === 'own' ? 'own' : 'automatic')
+export function ScreenshotDialog({
+  current,
+  screenshots,
+  automatic,
+  resolution,
+  onUse,
+  onClose,
+}: ScreenshotDialogProps) {
+  const [choice, setChoice] = useState<'automatic' | 'other' | 'own'>(
+    current === 'own' || (current === 'other' && screenshots.length > 0) ? current : 'automatic',
+  )
+  const [picked, setPicked] = useState(resolution ?? '')
   const [file, setFile] = useState<File>()
-  const [refused, setRefused] = useState<ScreenshotRefusal | 'no image'>()
+  const [refused, setRefused] = useState<ScreenshotRefusal | 'no image' | 'no resolution'>()
   const input = useRef<HTMLInputElement>(null)
 
   async function use() {
@@ -38,7 +63,13 @@ export function ScreenshotDialog({ current, onUse, onClose }: ScreenshotDialogPr
       else setRefused('no image')
       return
     }
-    const reason = await onUse(choice === 'own' ? file! : 'automatic')
+    if (choice === 'other' && !screenshots.some(({ id }) => id === picked)) {
+      setRefused('no resolution')
+      return
+    }
+    const reason = await onUse(
+      choice === 'own' ? file! : choice === 'other' ? { resolution: picked } : 'automatic',
+    )
     setRefused(reason)
     if (!reason) onClose()
   }
@@ -57,22 +88,40 @@ export function ScreenshotDialog({ current, onUse, onClose }: ScreenshotDialogPr
           {
             id: 'automatic',
             label: 'Automatic',
-            help: 'The best fit for your screen. A plain background until the app has screenshots.',
+            help: automatic
+              ? `The best fit for your screen. Now ${automatic}.`
+              : 'The best fit for your screen. A plain background until the app has screenshots.',
           },
           {
             id: 'other',
             label: 'Pick another resolution',
-            help: 'The app has no screenshots yet.',
-            unavailable: true,
+            help:
+              screenshots.length > 0
+                ? 'Choose from the screenshots that come with the app.'
+                : 'The app has no screenshots yet.',
+            unavailable: screenshots.length === 0,
           },
           { id: 'own', label: 'My own image', help: 'Your image keeps its own resolution.' },
         ]}
         value={choice}
         onChange={(id) => {
-          setChoice(id === 'own' ? 'own' : 'automatic')
+          setChoice(id === 'own' || id === 'other' ? id : 'automatic')
           setRefused(undefined)
         }}
       />
+      {choice === 'other' && (
+        <SelectField
+          label="Resolution"
+          fill
+          placeholder="Choose a resolution"
+          options={screenshots.map(({ id, label }) => ({ value: id, label }))}
+          value={picked}
+          onChange={(id) => {
+            setPicked(id)
+            setRefused(undefined)
+          }}
+        />
+      )}
       <div className={styles.file}>
         <Button kind="other" onClick={() => input.current!.click()}>
           Choose an image
@@ -101,6 +150,11 @@ export function ScreenshotDialog({ current, onUse, onClose }: ScreenshotDialogPr
         Take it at the resolution you play in. Made for 16:9 and 21:9 screens; other shapes get
         black bars.
       </p>
+      {refused === 'no resolution' && (
+        <Message kind="problem" title="No resolution chosen">
+          Choose a resolution first.
+        </Message>
+      )}
       {refused === 'no image' && (
         <Message kind="problem" title="No image chosen">
           Choose an image first.

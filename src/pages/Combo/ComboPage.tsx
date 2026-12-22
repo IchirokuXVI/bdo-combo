@@ -182,7 +182,10 @@ export type ComboPageProps = ComboPageData & {
   change: PageChange
   builder: PageBuilder
   /** The picture behind every layout: one choice for the whole app. */
-  screenshot: Pick<ScreenshotDialogProps, 'current' | 'onUse'> & {
+  screenshot: Pick<
+    ScreenshotDialogProps,
+    'current' | 'screenshots' | 'automatic' | 'resolution' | 'onUse'
+  > & {
     /** None when there is no picture to remove. */
     onRemove?: () => void
   }
@@ -743,6 +746,9 @@ export function ComboPage({
       {asking === 'screenshot' && (
         <ScreenshotDialog
           current={screenshot.current}
+          screenshots={screenshot.screenshots}
+          automatic={screenshot.automatic}
+          resolution={screenshot.resolution}
           onUse={screenshot.onUse}
           onClose={() => setAsking(undefined)}
         />

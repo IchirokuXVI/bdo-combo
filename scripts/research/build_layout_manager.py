@@ -8,10 +8,10 @@ docs/research/ui-layout/layouts.json with its first link, the linked combo from
 combos.json and its timeline computed by ui_layout_timeline.py at build time
 (a layout with no link, such as the freestyle one, has no combo and no Play).
 
-The screenshot is docs/research/ui-layout/backdrop.jpg: the user's full-size
-backdrop.png (3439 x 1439) saved as JPEG quality 90 with Windows' built-in
-System.Drawing (PowerShell: Image.FromFile, then Save with the JPEG encoder and
-an EncoderParameter Quality = 90), 1.4 MB instead of 9.5 MB.
+The screenshot is docs/research/ui-layout/screenshots/3440x1440.webp, the one
+the app ships for that resolution (specs/app-screens.md, "Screenshots to take").
+The first screenshot, backdrop.jpg, was removed on 2026-12-22: it showed the
+chat and other players' names (decision 0043).
 
 How to run (standard library only), from the repository root:
     python scripts/research/build_layout_manager.py
@@ -29,7 +29,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 SRC = os.path.join(ROOT, "scripts", "research", "bdo-layout-manager.src.html")
 OUT = os.path.join(ROOT, "scripts", "research", "bdo-layout-manager.html")
 ICONS = os.path.join(ROOT, "docs", "research", "ui-layout", "icons")
-BG = os.path.join(ROOT, "docs", "research", "ui-layout", "backdrop.jpg")
+BG = os.path.join(ROOT, "docs", "research", "ui-layout", "screenshots", "3440x1440.webp")
 
 
 def data_uri(path):
