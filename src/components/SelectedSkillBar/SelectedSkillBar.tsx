@@ -4,7 +4,10 @@ import { Button } from '../Button/Button.tsx'
 import styles from './SelectedSkillBar.module.scss'
 
 export type SelectedSkillBarProps = {
-  /** The selected step, such as "7. Black Moonlight"; none when nothing is selected. */
+  /**
+   * The selected step, such as "7. Black Moonlight", or the dragged one while
+   * a skill is dragged; none when there is neither.
+   */
   title?: string
   /** How long it takes, such as "Takes 0.64 s, cut short by Ghost Claw (0.99 s in full)". */
   text?: string

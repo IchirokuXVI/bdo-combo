@@ -126,24 +126,32 @@ export const Phone = meta.story({
   args: { selected: 6 },
 })
 
-/** The strip with the bar, as the page places them, so a drag can reach Remove (mock 20). */
+/**
+ * The strip with the bar, as the page places them, so a drag can reach
+ * Remove (mock 20). The bar shows the dragged skill, else the selected one.
+ */
 function WithBar(props: ComboStripProps) {
   const removeRef = useRef<HTMLSpanElement>(null)
-  const [drag, setDrag] = useState<StripDrag>('none')
+  const [drag, setDrag] = useState<{ state: StripDrag; from?: number }>({ state: 'none' })
+  const shown = drag.from ?? props.selected
   return (
     <div style={{ display: 'grid', gap: 'var(--space-24)' }}>
       <SelectedSkillBar
-        title="9. Shadow Slash"
-        text="Takes 0.19 s"
+        title={shown === undefined ? undefined : `${shown + 1}. ${props.steps[shown].name}`}
+        text={shown === undefined ? undefined : 'Takes 0.19 s'}
         canEarlier
         canLater
         onEarlier={fn()}
         onLater={fn()}
         onRemove={fn()}
-        drop={drag === 'none' ? undefined : drag === 'over-remove' ? 'over' : 'ready'}
+        drop={drag.state === 'none' ? undefined : drag.state === 'over-remove' ? 'over' : 'ready'}
         removeRef={removeRef}
       />
-      <ComboStrip {...props} removeTarget={removeRef} onDragChange={setDrag} />
+      <ComboStrip
+        {...props}
+        removeTarget={removeRef}
+        onDragChange={(state, from) => setDrag({ state, from })}
+      />
     </div>
   )
 }
@@ -206,5 +214,72 @@ export const DragCancelled = meta.story({
     await userEvent.pointer({ keys: '[/MouseLeft]', coords: to })
     await expect(args.onMove).not.toHaveBeenCalled()
     await expect(canvas.getByRole('button', { name: 'Remove' })).toBeVisible()
+  },
+})
+
+/**
+ * Mock 20, with nothing selected: the bar shows the dragged skill, and
+ * Remove is where it can be dropped.
+ */
+export const DraggingUnselected = meta.story({
+  name: 'Dragging a skill that is not selected',
+  render: (args) => <WithBar {...args} />,
+  play: async ({ args, canvas, userEvent }) => {
+    await expect(canvas.getByRole('button', { name: 'Remove' })).toBeDisabled()
+    const dragged = canvas.getByRole('button', { name: /^9\. Shadow Slash/ })
+    const to = centre(canvas.getByRole('button', { name: /^4\. Shuriken Flight/ }))
+    await userEvent.pointer([
+      { keys: '[MouseLeft>]', target: dragged, coords: centre(dragged) },
+      { coords: to },
+    ])
+    await expect(canvas.getByRole('toolbar', { name: 'Selected skill' })).toHaveTextContent(
+      '9. Shadow Slash',
+    )
+    const remove = canvas.getByRole('button', { name: 'Drop here to remove' })
+    await expect(remove).toBeEnabled()
+    await userEvent.pointer([{ coords: centre(remove) }, { keys: '[/MouseLeft]', coords: centre(remove) }])
+    await expect(args.onRemove).toHaveBeenCalledWith(8)
+  },
+})
+
+/** After a drop, the keyboard selects at the first press. */
+export const KeyboardAfterADrop = meta.story({
+  name: 'Keyboard after a drop',
+  render: (args) => <WithBar {...args} />,
+  args: { selected: 8 },
+  play: async ({ args, canvas, userEvent }) => {
+    const dragged = canvas.getByRole('button', { name: /^9\. Shadow Slash/ })
+    const to = centre(canvas.getByRole('button', { name: /^4\. Shuriken Flight/ }))
+    await userEvent.pointer([
+      { keys: '[MouseLeft>]', target: dragged, coords: centre(dragged) },
+      { coords: { x: to.x - 20, y: to.y } },
+      // Released between two skills, as a browser does it: the click goes
+      // to the list, not to a skill.
+      { keys: '[/MouseLeft]', target: canvas.getByRole('list'), coords: { x: to.x - 20, y: to.y } },
+    ])
+    await expect(args.onMove).toHaveBeenCalledWith(8, 3)
+    canvas.getByRole('button', { name: /^3\. Red Rain/ }).focus()
+    await userEvent.keyboard('{Enter}')
+    await expect(args.onSelect).toHaveBeenCalledWith(2)
+  },
+})
+
+/**
+ * A loop whose first skill has no timings: the wait back to the start is
+ * that of Shadow Slash, and it is still drawn after the last skill.
+ */
+export const LoopStartingUntimed = meta.story({
+  name: 'Loop that starts with a skill with no timings',
+  args: {
+    steps: steps(`NS ${MOCK_5}`, { loop: true, waits: true }),
+    loop: true,
+    selected: 1,
+  },
+  play: async ({ args, canvas, userEvent }) => {
+    await expect(canvas.queryByRole('button', { name: /^Remove the wait before step/ })).toBeNull()
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'Remove the wait before the loop starts again' }),
+    )
+    await expect(args.onRemoveWait).toHaveBeenCalledWith(1)
   },
 })

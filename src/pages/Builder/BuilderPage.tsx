@@ -20,6 +20,7 @@ import {
   effectName,
   pickListRows,
   researchedSkills,
+  restartStep,
   stepText,
   stripSteps,
   waitMessage,
@@ -86,7 +87,7 @@ export function BuilderPage({
   const [status, setStatus] = useState('')
   const [asking, setAsking] = useState<ClassSpec>()
   const [search, setSearch] = useState('')
-  const [drag, setDrag] = useState<StripDrag>('none')
+  const [drag, setDrag] = useState<{ state: StripDrag; from?: number }>({ state: 'none' })
   const [table, setTable] = useState<SkillTable>()
   const removeRef = useRef<HTMLSpanElement>(null)
   const saveReasonId = useId()
@@ -177,9 +178,11 @@ export function BuilderPage({
     if (at >= 0 && data) {
       const scored = scoreBuilding(placed, next.loop, data, optionsFor(next.loop))
       const written = waitMessage(at + 1, scored.steps[at].wait ?? 0)
-      // Before step 1 is only ever the wait back to the start of a loop.
+      // On a loop's first step with a time it is the wait back to the start.
       const message =
-        at === 0 ? { ...written, title: 'A wait was added before the loop starts again.' } : written
+        at === restartStep(scored, next.loop)
+          ? { ...written, title: 'A wait was added before the loop starts again.' }
+          : written
       setNotice(message)
       setStatus(`${said}. ${message.title}`)
     } else {
@@ -246,7 +249,7 @@ export function BuilderPage({
         damage: result.damage,
         timed: result.timed,
         skills: steps.length,
-        counted: result.break ? result.break.step - 1 : undefined,
+        counted: result.break ? result.counted : undefined,
       }
     : { timed: false, skills: steps.length }
 
@@ -286,13 +289,19 @@ export function BuilderPage({
     }
   })
 
-  const selectedStep = selected !== undefined ? steps[selected] : undefined
-  // The wait back to the start of a loop is drawn at the end but kept on step 1 (mock 61).
-  const selectedText = (at: number) => {
-    const text = stepText(at, result, skills!, options)
-    const restart = kept.loop && at === 0 ? result?.steps[0]?.wait : undefined
+  // While a skill is dragged the bar shows that skill, selected or not (mock 20).
+  const shownAt = drag.state !== 'none' && drag.from !== undefined ? drag.from : selected
+  const shownStep = shownAt !== undefined ? steps[shownAt] : undefined
+  // The wait back to the start of a loop is drawn at the end but kept on
+  // the loop's first step with a time (mock 61).
+  const shownText = (at: number) => {
+    const text = stepText(at, result, skills!)
+    const restart = at === restartStep(result, kept.loop) ? result?.steps[at]?.wait : undefined
     return restart ? `${text}. Waits ${restart.toFixed(1)} s for the restart` : text
   }
+  // A combo with a time for no step shows the number of skills only
+  // (decision 0039, point 7). The empty combo is drawn as mock 60.
+  const timed = data !== undefined && (steps.length === 0 || (result?.untimed ?? 0) < steps.length)
 
   return (
     <>
@@ -356,7 +365,7 @@ export function BuilderPage({
                 checked={kept.loop}
                 onChange={(loop) => change(snapshot({ loop }), loop ? 'Loop on' : 'Loop off', selected)}
               />
-              {data && (
+              {timed && (
                 <Toggle
                   label="Allow waits"
                   checked={kept.waits}
@@ -373,17 +382,19 @@ export function BuilderPage({
           </div>
           <SelectedSkillBar
             title={
-              selectedStep && selected !== undefined
-                ? `${selected + 1}. ${nameOf(selectedStep.skill)}`
+              shownStep && shownAt !== undefined
+                ? `${shownAt + 1}. ${nameOf(shownStep.skill)}`
                 : undefined
             }
-            text={selected !== undefined && skills ? selectedText(selected) : undefined}
-            canEarlier={selected !== undefined && selected > 0}
-            canLater={selected !== undefined && selected < steps.length - 1}
+            text={shownStep && shownAt !== undefined && skills ? shownText(shownAt) : undefined}
+            canEarlier={shownAt !== undefined && shownAt > 0}
+            canLater={shownAt !== undefined && shownAt < steps.length - 1}
             onEarlier={() => selected !== undefined && move(selected, selected - 1)}
             onLater={() => selected !== undefined && move(selected, selected + 1)}
             onRemove={() => selected !== undefined && remove(selected)}
-            drop={drag === 'none' ? undefined : drag === 'over-remove' ? 'over' : 'ready'}
+            drop={
+              drag.state === 'none' ? undefined : drag.state === 'over-remove' ? 'over' : 'ready'
+            }
             removeRef={removeRef}
           />
           <ComboStrip
@@ -402,7 +413,7 @@ export function BuilderPage({
               )
             }
             removeTarget={removeRef}
-            onDragChange={setDrag}
+            onDragChange={(state, from) => setDrag({ state, from })}
           />
           {shown && (
             <p className={message ? `${styles.message} ${styles.problem}` : styles.message}>
@@ -438,7 +449,7 @@ export function BuilderPage({
               </>
             )}
           </div>
-          {data && (
+          {timed && (
             <aside aria-label="Buffs and checks" className={styles.side}>
               <h2 className={styles.heading}>Buffs</h2>
               <Toggle

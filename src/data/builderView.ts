@@ -11,7 +11,7 @@ import {
   type Building,
   type Pick,
 } from './comboBuilder.ts'
-import { FRAME_RATE, MARGIN, type ComboResult, type MethodData, type MethodOptions } from './dpsMethod.ts'
+import type { ComboResult, MethodData, MethodOptions } from './dpsMethod.ts'
 import { skillIcon } from './icons.ts'
 import type { ComboSource } from './researchData.ts'
 
@@ -51,30 +51,34 @@ export function stripSteps(
 
 /**
  * The text of the selected step in `SelectedSkillBar`: "Takes 0.64 s, cut
- * short by Ghost Claw (0.99 s in full)", or why it has no time.
+ * short by Ghost Claw (0.99 s in full)", or why it has no time. A grey step
+ * says the time it would take where it stands (mock 21).
  */
 export function stepText(
   index: number,
   result: ComboResult | undefined,
   skills: BuilderSkills,
-  options: MethodOptions = {},
 ): string {
   const scored = result?.steps[index]
   if (!result || !skills.data) return 'No timings for this class yet. It adds no time and no damage.'
   if (scored?.state === 'no-timings') return 'No timings. It adds no time and no damage.'
-  if (scored?.state === 'not-counted' || scored?.seconds === undefined) {
-    return 'Not counted: the combo breaks before it.'
-  }
-  const text = `Takes ${scored.seconds.toFixed(2)} s`
-  const entry = skills.data.skillData.skills[scored.skill]
-  const inFull = entry?.whole ?? entry?.end
-  const next = result.steps
-    .slice(index + 1)
-    .find((later) => later.state === 'counted')
-  if (inFull === undefined || !next) return text
-  const full = (inFull * (options.margin ?? MARGIN)) / FRAME_RATE
-  if (scored.seconds >= full - 1e-9) return text
-  return `${text}, cut short by ${skills.nameOf(next.skill)} (${full.toFixed(2)} s in full)`
+  const seconds = scored?.state === 'not-counted' ? scored.wouldTake : scored?.seconds
+  if (scored === undefined || seconds === undefined) return 'Not counted.'
+  const text = `Takes ${seconds.toFixed(2)} s`
+  const next = result.steps.slice(index + 1).find((later) => later.state !== 'no-timings')
+  if (scored.full === undefined || !next || seconds >= scored.full - 1e-9) return text
+  return `${text}, cut short by ${skills.nameOf(next.skill)} (${scored.full.toFixed(2)} s in full)`
+}
+
+/**
+ * The step that holds a loop's wait back to the start, from 0: the first
+ * with a time (dps-method.md, "Window"). None when the combo is no loop or
+ * no step has a time.
+ */
+export function restartStep(result: ComboResult | undefined, loop: boolean): number | undefined {
+  if (!loop || !result) return undefined
+  const at = result.steps.findIndex((step) => step.state !== 'no-timings')
+  return at < 0 ? undefined : at
 }
 
 /** The rows of the lists, as `PickList` shows them (app-screens.md, "The lists"). */
@@ -134,7 +138,10 @@ export function builderChecks(
     checks.push({
       state: 'problem',
       title: 'timing',
-      text: `${breakText(result.break, skills.nameOf)}. The grey skills are not counted.`,
+      text:
+        result.break.kind === 'cooldown'
+          ? `${skills.nameOf(result.break.skill)} is used again before it is ready.`
+          : `${breakText(result.break, skills.nameOf)}.`,
     })
   } else {
     const waits = steps.some(({ wait }) => wait)

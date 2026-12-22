@@ -1,7 +1,7 @@
 # DPS method
 
 Status: accepted
-Last updated: 2026-12-21
+Last updated: 2026-12-22
 
 The one formula and assumption set behind every DPS number in this project.
 Damage follows the convention of the community DPS sheets (Quiw's
@@ -86,7 +86,9 @@ and its total damage. Some combos also show the `%/s` of their first 10 s.
   Each pass starts with the effects and cooldowns left from the pass before.
   The last skill must be allowed before the first by the checks of "Where a
   combo breaks", and every cooldown must be met on every pass. A wait back
-  to the start stands on the first skill (`~`), as in `combos.json`.
+  to the start stands on the first skill (`~`), as in `combos.json`. When
+  the first skill has no time, it stands on the first skill that has one:
+  a step with no time counts as not in the combo.
   "Already up at the start" is not used for a loop. A loop that breaks at
   its restart has the figures of one pass, as a combo that does not loop,
   and is shown as a problem.
