@@ -26,14 +26,20 @@ import type { Layout, LayoutSlot } from './researchData.ts'
 import { noNumberText, slotSkillNumber, type Skills } from './skillNumbers.ts'
 
 /** The blocks of a character's file the app writes into, with the only version it knows. */
-const VERSIONS = { SkillCoolTimeSlot: '2', QuickSlotData: '3', ShortcutKey: '15' }
+const VERSIONS = {
+  SkillCoolTimeSlot: '2',
+  SkillCoolTimeMemo: '1',
+  QuickSlotData: '3',
+  ShortcutKey: '15',
+}
 
 type BlockName = keyof typeof VERSIONS
 
 /**
  * What stops the app from writing into this character's file, by block. A
- * write needs only its own block: the cooldown slots `SkillCoolTimeSlot`, the
- * quick slots `QuickSlotData`, the keys `ShortcutKey`.
+ * write needs only its own blocks: the cooldown slots `SkillCoolTimeSlot` and
+ * `SkillCoolTimeMemo` (their notes), the quick slots `QuickSlotData`, the keys
+ * `ShortcutKey`.
  */
 export function checkCharacterFile(text: string): FileProblem[] {
   return blockProblems(splitLines(text), VERSIONS)
@@ -169,10 +175,35 @@ function numbers(
 }
 
 /**
- * The character's file with the layout's skills in its cooldown slots. Only
- * the slots the layout gives a skill are written. Every other slot keeps
- * what the character has: the positions hide it (decision 0014, point 1),
- * and a write changes only what it means to change (decision 0002, point 5).
+ * The lines without the notes (`SkillCoolTimeMemo`) of these skill numbers.
+ * A note is found only where the game keeps it under the same number as the
+ * slot's: for most skills it is kept under another, base number, which the
+ * app does not know (format.md), and such a note stays. A block left with no
+ * note is written as the game writes an empty one.
+ */
+function withoutNotes(lines: string[], at: Block, numbers: ReadonlySet<number>): string[] {
+  const gone = new Set(
+    [...numbers].flatMap((number) => entryLines(lines, at, `SkillCoolTimeMemo SkillNo="${number}"`)),
+  )
+  if (gone.size === 0) return lines
+  // Every entry of the block is going: the two lines of the block become one.
+  if (gone.size === at.last - at.first - 1) {
+    const end = lines[at.first].endsWith('\r') ? '\r' : ''
+    return [
+      ...lines.slice(0, at.first),
+      `<SkillCoolTimeMemo Version="${at.version}"/>${end}`,
+      ...lines.slice(at.last + 1),
+    ]
+  }
+  return lines.filter((_, i) => !gone.has(i))
+}
+
+/**
+ * The character's file with the layout's skills in its cooldown slots, and
+ * every other cooldown slot empty (`SkillNo="0"`), its note deleted: the
+ * positions hide such a slot (decision 0014, point 1), and the owner decided
+ * on 2026-12-22 that it is emptied too. The note of a skill the layout still
+ * has in a slot stays: the game keeps a note for the skill, not the slot.
  */
 export function applyCooldownSlots(text: string, layout: Pick<Layout, 'cd'>, skills: Skills): Changed {
   if (duplicates({ cd: layout.cd, qs: [] }).length > 0) {
@@ -180,18 +211,30 @@ export function applyCooldownSlots(text: string, layout: Pick<Layout, 'cd'>, ski
   }
   const wanted = numbers(layout.cd, 'cd', skills)
   if ('refused' in wanted) return wanted
-  const block = oneBlock(text, 'SkillCoolTimeSlot')
-  if ('refused' in block) return block
-  const { lines, at } = block
-  for (const [slot, number] of wanted.bySlot) {
+  const lines = splitLines(text)
+  const [problem] = blockProblems(lines, {
+    SkillCoolTimeSlot: VERSIONS.SkillCoolTimeSlot,
+    SkillCoolTimeMemo: VERSIONS.SkillCoolTimeMemo,
+  })
+  if (problem) return { refused: problem.text }
+  const at = findBlocks(lines, 'SkillCoolTimeSlot')[0]
+  /** The skills taken out of a slot the layout gives no skill. */
+  const emptied = new Set<number>()
+  for (let slot = 0; slot < SLOTS_OF_EACH_KIND; slot++) {
     const name = slotName('cd', slot)
     const found = entryLines(lines, at, `SkillCoolTimeSlot SlotNo="${slot}"`)
     if (found.length !== 1) return { refused: notOnce(found.length, name, `SlotNo ${slot}`) }
+    const old = Number(attribute(lines[found[0]], 'SkillNo'))
+    const number = wanted.bySlot.get(slot) ?? 0
     const line = withAttribute(lines[found[0]], 'SkillNo', String(number))
     if (!line) return { refused: `The line of ${name} (SlotNo ${slot}) has no SkillNo.` }
     lines[found[0]] = line
+    if (number === 0 && old > 0) emptied.add(old)
   }
-  return { text: joinLines(lines) }
+  for (const number of wanted.bySlot.values()) emptied.delete(number)
+  return {
+    text: joinLines(withoutNotes(lines, findBlocks(lines, 'SkillCoolTimeMemo')[0], emptied)),
+  }
 }
 
 /**

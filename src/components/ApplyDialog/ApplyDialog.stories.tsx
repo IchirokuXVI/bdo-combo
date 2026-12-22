@@ -114,7 +114,8 @@ export const SummarySaysWhatIsWritten = meta.story({
         `and hides the other ${40 - facts.shown}. ` +
         `On Sample Ninja A it puts a skill in ${facts.cooldownSlots} cooldown slots and ` +
         `${facts.quickSlots} quick slots, and sets the key of 3 quick slots. ` +
-        'Every other slot and key of the character stays as it is.',
+        `It empties the other ${20 - facts.cooldownSlots} cooldown slots, and deletes the notes it can find for them. ` +
+        'Every other quick slot and key of the character stays as it is.',
     )
   },
 })
