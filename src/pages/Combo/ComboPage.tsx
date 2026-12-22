@@ -221,6 +221,9 @@ const onPhone = () =>
 const sameView = (a: MiniatureView, b: MiniatureView) =>
   a.x === b.x && a.y === b.y && a.width === b.width && a.height === b.height
 
+// One width for the button of both tabs, so it does not move between them.
+const CHANGE_LABELS = ['Change combo', 'Change layout'] as const
+
 function plural(count: number, word: string) {
   return `${count} ${word}${count === 1 ? '' : 's'}`
 }
@@ -500,7 +503,7 @@ export function ComboPage({
       <div className={styles.figuresRow}>
         <ComboFigures figures={combo.figures} />
         <Button kind="other" onClick={() => setAsking('combo')}>
-          Change combo
+          <StableLabel options={CHANGE_LABELS} value="Change combo" />
         </Button>
       </div>
       {combo.untimed && <p className={styles.about}>{combo.untimed}</p>}
@@ -561,7 +564,7 @@ export function ComboPage({
             </Button>
           </span>
           <Button kind="other" onClick={() => setAsking('layout')}>
-            Change layout
+            <StableLabel options={CHANGE_LABELS} value="Change layout" />
           </Button>
         </span>
       </div>

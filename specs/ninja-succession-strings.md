@@ -1,7 +1,7 @@
 # Succession Ninja: strings, openers and the community combo
 
 Status: draft
-Last updated: 2026-12-18
+Last updated: 2026-12-22
 
 The building blocks for Succession Ninja and the community combo C1.
 Region NA/EU, PvE. All numbers are `computed` with
@@ -123,18 +123,16 @@ Output of `python scripts/research/ninja_combo_search.py --strings` (second tabl
 | ST05 | Fox Claw, Beheading the Dead | Shift + RMB ; Shift + E | 30 + 52 | Black Moonlight | 1.421 | 119838.42 | 84314 | Fox Claw 6, Beheading 10 |
 | ST06 | Shuriken Malice, Shadow Stomp, Cut Throat | Q ; S + E ; F | 13 + 21 + 17 | Malice | 0.884 | 80765.95 | 91364 | Malice 4, Shadow Stomp 6, Cut Throat 7 |
 | ST07 | Cut Throat, Decapitation, Moon Dive, Smokescreen | F ; Shift + Z ; Shift + X ; Space | 20 + 57 + 38 + 15 | Fatal Blow | 2.253 | 178310.50 | 79132 | Cut Throat 7, Decapitation 12, Moon Dive 12, Smokescreen 10 |
-| ST08 | Ghost Claw | quick slot | 48 | any | 0.832 | 70221.58 | 84401 | Ghost Claw 12 |
-| ST09 | Shuriken Flight | S + Q, then LMB or RMB | 42 | any | 0.728 | 75990.46 | 104383 | Shuriken Flight 7 |
 | ST10 | Fatal Blow, Red Rain | W + LMB + RMB ; S + RMB | 11 + 71 | any | 1.421 | 107197.42 | 75420 | Fatal Blow 6, Red Rain 8 |
 | ST11 | Cut Throat, Smokescreen | F ; Space | 16 + 15 | Fatal Blow | 0.537 | 47274.84 | 87980 | Cut Throat 7, Smokescreen 10 |
 | ST12 | Evasive Shuriken Malice, Shadow Stomp, Cut Throat | A/D + Q ; S + E ; F | 23 + 21 + 17 | Malice | 1.057 | 80765.95 | 76386 | Evasive Malice 7, Shadow Stomp 6, Cut Throat 7 |
 | ST13 | Blade Spin, Shuriken Flight | quick slot ; S + Q, then LMB or RMB | 34 + 42 | any | 1.317 | 149890.26 | 113783 | Blade Spin 10, Shuriken Flight 7 |
-| ST14 | Fox Claw | Shift + RMB | 29 | any but a flow | 0.503 | 43769.70 | 87075 | Fox Claw 6 |
-| ST15 | Fatal Blow | W + LMB + RMB | 11 | any but Fox Claw | 0.191 | 20481.76 | 107422 | Fatal Blow 6 |
 | ST16 | Decapitation, Moon Dive, Smokescreen, Beheading the Dead | Shift + Z ; Shift + X ; Space ; Shift + E | 57 + 38 + 15 + 52 | any | 2.808 | 225840.70 | 80428 | Decapitation 12, Moon Dive 12, Smokescreen 10, Beheading 10 |
 | ST17 | Red Rain, Dark Frenzy | S + RMB ; S + C | 69 + 129 | any | 3.432 | 175261.59 | 51067 | Red Rain 8, Dark Frenzy 7 |
 
-A string has no cap on its length. In ST07 each skill cancels the end of
+A string has at least two skills and no cap on its length (owner,
+2026-12-22): a skill on its own is a single skill, not a string. The ids
+ST08, ST09, ST14 and ST15 are not used: do not give them to a new string. In ST07 each skill cancels the end of
 the one before, in the order seen in footage (Decapitation, then Moon
 Dive, then Smokescreen; the reverse order of the two has not been seen),
 and Smokescreen can continue into any skill. Allowing that in the search
@@ -164,8 +162,9 @@ have shown in full.
 
 The community combo B1 (S06, also on S02), retimed with our times and the
 4% margin. Entry `C1` in `combos.json`; layout
-`../docs/research/ui-layout/ninja-c1.md`. Strings: OP1, ST03, ST04, ST08,
-ST09, ST06 + ST07 (sharing Cut Throat), ST10, ST01. Its first four skills
+`../docs/research/ui-layout/ninja-c1.md`. Strings: OP1, ST03, ST04, then
+Ghost Claw and Shuriken Flight as single skills, ST06 + ST07 (sharing Cut
+Throat), ST10, ST01. Its first four skills
 are opener OP4 and its first seven OP6.
 
 Output of `python scripts/research/ninja_combo_search.py --table C1`:

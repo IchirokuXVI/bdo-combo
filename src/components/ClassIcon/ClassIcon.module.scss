@@ -1,0 +1,9 @@
+// A light line inside its edge, so a dark symbol stays apart from the list.
+.icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--corner-icon);
+  outline: var(--line-1) solid color-mix(in srgb, var(--color-text) 25%, transparent);
+  outline-offset: calc(-1 * var(--line-1));
+}

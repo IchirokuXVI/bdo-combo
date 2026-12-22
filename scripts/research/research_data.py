@@ -13,7 +13,7 @@ not read (class_skill_data.py writes it):
 Shapes: specs/research-data-files.md.
 
 Run it on its own to check the files: every sequence uses known skill
-codes, every link names a combo and a layout that exist, every step
+codes, every string has at least 2 skills, every link names a combo and a layout that exist, every step
 number of a link is a step of its combo whose skill is the slot's skill,
 every skill says whether it fits a quickslot, quickslots hold only those that do,
 every skill a layout holds has the number the game's files know it by,
@@ -174,6 +174,8 @@ def problems():
                     out.append(f'{where}: unknown skill code {x}')
             if c.get('kind') != 'loop' and codes and codes[0].startswith('~'):
                 out.append(f'{where}: a wait on the first skill is only for loops')
+            if c.get('kind') == 'string' and len(codes) < 2:
+                out.append(f'{where}: a string needs at least 2 skills, seq has {len(codes)}')
             for s in c.get('strings', []):
                 if s not in ids or combo(s, cls)['kind'] != 'string':
                     out.append(f'{where}: strings lists {s}, which is not a string')

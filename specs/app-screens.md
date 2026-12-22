@@ -211,7 +211,7 @@ can still change.
 | New layout creates the empty layout and opens its page unlocked; on a phone, locked, because it has no picture to edit. New combo opens the combo builder with an empty combo ("Combo builder", "Saving and opening"). Owner, 2026-12-19 | Library |
 | Edit opens the Save dialog filled in, titled "Edit combo" or "Edit layout", with the button "Save changes". Owner, 2026-12-19 | Library, page of a saved item |
 | Remove asks first: "Remove <name>?", with what stays ("Its layouts stay in the Library"), Cancel and Remove. Owner, 2026-12-19 | Library |
-| A saved item opens from its picture, at `#/saved/<record id>`: the combo and layout page with the saved content. An unknown id goes to the Library. Owner, 2026-12-19 | Library, combo page |
+| A saved item opens from its picture or its name, at `#/saved/<record id>`: the combo and layout page with the saved content. An unknown id goes to the Library. Owner, 2026-12-19 | Library, combo page |
 | The page of a saved item has Edit in place of Save, and "Back to Library", with the Library's filters, in place of "Back to Browse". Owner, 2026-12-19 | page of a saved item |
 | The Library shows the item changed last first. Its cards show no DPS or duration, as mock 4. Owner, 2026-12-19 | Library |
 | A layout with no combo cannot be played; its Combo tab offers to choose a combo | combo page |
@@ -250,6 +250,7 @@ can still change.
 | A combo with no DPS or no duration is ordered as if that figure were 0: last with the highest first, first when the order is turned round. Owner, 2026-12-18 | Browse |
 | A combo with times and no damage shows its duration and no DPS. A community combo (B1 to B4) has its timings off for now, so it counts as a combo with no times. A combo with damage and no times shows the number of skills on its card; its own page shows its total damage and the share of each skill ([dps-method.md](dps-method.md), "What is shown when data is missing"). Owner, 2026-12-18 | Browse, combo page |
 | The Class field lists every class of the game ([classes.md](../docs/research/classes.md)), not only the classes with content | Browse |
+| Every Class field has the search field of the design standard's Field ("Search classes") and the class's icon before each name ([classes.md](../docs/research/classes.md), "Class icons"); "All classes" has no icon and stays first. Owner, 2026-12-22, mocks 76 and 77 | Browse, Library, Characters, New layout, combo builder |
 | The Browse filters are kept in the address, so Back and a reload keep them ([decision 0029](decisions/0029-react-router-with-hash-addresses.md)) | Browse |
 | The page's addresses: `#/combo/ninja-succession/C1` for a combo, `#/layout/ninja-succession:c1` for a layout; `?tab=layout` keeps the tab, so Back and a reload keep it. An unknown combo or layout goes to Browse. Owner, 2026-12-18 | combo page |
 | A combo's page starts with the layout on its card, a layout's page with the combo of its first link ([saved-data.md](saved-data.md), "Which link comes first"; in `layouts.json`, the order of the file). Picking another is Change layout or Change combo. Owner, 2026-12-18 | combo page |
@@ -370,7 +371,7 @@ skill with no time is not one of them.
 | Search | "Search strings and skills"; "Search skills" for a class with no strings. A list with no match says "None has that name." |
 | Changing the class | "Replace the combo you are building?", "Changing the class to Kunoichi, Awakening empties it. Undo cannot bring it back.", Cancel and Change class |
 | The combo's icons | in columns of one icon's width, spread with the space between them; a short last row lines up with the rows above; a wait is an item of its own |
-| A loop's wait back to the start | drawn after the last skill, before "Back to 1": in the interface it goes at the end (owner, 2026-12-22). Where the code and the saved `seq` keep it is free, the owner said the same day; they keep it as `~` on the first skill, as `combos.json` does, or on the first skill with a time when the combo starts with skills that have none. Decision 0040, point 8, says "on the first skill"; the two differ only for such a combo |
+| A loop's wait back to the start | drawn after the last skill, before "Repeat": in the interface it goes at the end (owner, 2026-12-22). Where the code and the saved `seq` keep it is free, the owner said the same day; they keep it as `~` on the first skill, as `combos.json` does, or on the first skill with a time when the combo starts with skills that have none. Decision 0040, point 8, says "on the first skill"; the two differ only for such a combo |
 | Side column | Buffs, then Checks under it |
 
 ### The lists

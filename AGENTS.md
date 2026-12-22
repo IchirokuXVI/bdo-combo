@@ -13,7 +13,7 @@ the frontend, one plain app in React, TypeScript and Vite
 ([decision 0023](specs/decisions/0023-react-for-the-interface.md)). There is
 no backend for now
 ([decision 0024](specs/decisions/0024-this-repository-is-the-frontend.md)).
-The project name is not decided. Current phase: building the interface from
+The app is called "BDO Combo", a temporary name that may change. Current phase: building the interface from
 the approved screens, starting with Succession Ninja. Application code is in
 `src/`; research code is in `scripts/research/`.
 

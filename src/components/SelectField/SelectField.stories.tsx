@@ -2,7 +2,8 @@ import { ArrowDownIcon } from '@phosphor-icons/react'
 import { useState } from 'react'
 import { expect, fn } from 'storybook/test'
 import preview from '../../../.storybook/preview'
-import { CLASSES } from '../../data/classes.ts'
+import { CLASS_SPECS, CLASSES } from '../../data/classes.ts'
+import { ClassIcon } from '../ClassIcon/ClassIcon.tsx'
 import { SelectField, type SelectFieldProps } from './SelectField.tsx'
 
 const allClasses = [
@@ -181,5 +182,123 @@ export const Groups = meta.story({
     // From Sample Ninja B, past the title "No known class".
     await userEvent.keyboard('{ArrowDown}{ArrowDown}{Enter}')
     await expect(args.onChange).toHaveBeenCalledExactlyOnceWith('w')
+  },
+})
+
+// The combo builder's list: every class with each of its specs, 58 options.
+const classSpecs = CLASS_SPECS.map((of) => ({
+  value: `${of.class}, ${of.spec}`,
+  label: `${of.class}, ${of.spec}`,
+  picture: <ClassIcon class={of.class} />,
+}))
+const searched = {
+  options: classSpecs,
+  value: 'Ninja, Succession',
+  search: 'Search classes',
+  pictures: true,
+}
+type Canvas = { getByRole: (role: string, options: { name: string }) => HTMLElement }
+type Acting = { canvas: Canvas; userEvent: { click: (element: Element) => Promise<void> } }
+
+/** Opens the list with the pointer, and gives its search field. */
+async function openList({ canvas, userEvent }: Acting) {
+  await userEvent.click(canvas.getByRole('combobox', { name: 'Class' }))
+  return canvas.getByRole('textbox', { name: 'Search classes' })
+}
+
+/** Mock 77, panel 1: the chosen class's icon is in the field, 24 px. */
+export const ClassIcons = meta.story({ name: 'Class icons', args: searched })
+
+/**
+ * Mock 77, panels 2 and 6: the search field has the focus, the list starts on
+ * the chosen class, and the arrow keys move the mark from the search field.
+ */
+export const SearchOpen = meta.story({
+  name: 'Search, just opened',
+  args: searched,
+  play: async (context) => {
+    const { args, canvas, userEvent } = context
+    const search = await openList(context)
+    await expect(search).toHaveFocus()
+    await expect(canvas.getByRole('option', { name: 'Ninja, Succession' })).toBeVisible()
+    await userEvent.keyboard('{ArrowDown}{Enter}')
+    await expect(args.onChange).toHaveBeenCalledExactlyOnceWith('Ninja, Awakening')
+    await expect(canvas.getByRole('combobox', { name: 'Class' })).toHaveFocus()
+  },
+})
+
+/** Mock 77, panel 3: letters anywhere in the name, capitals or not; Enter chooses the first left. */
+export const SearchAClass = meta.story({
+  name: 'Search, typing a class',
+  args: searched,
+  play: async (context) => {
+    const { args, canvas, userEvent } = context
+    await openList(context)
+    await userEvent.keyboard('KNI')
+    await expect(canvas.getAllByRole('option').map((one) => one.textContent)).toEqual([
+      'Dark Knight, Succession',
+      'Dark Knight, Awakening',
+    ])
+    await userEvent.keyboard('{Enter}')
+    await expect(args.onChange).toHaveBeenCalledExactlyOnceWith('Dark Knight, Succession')
+  },
+})
+
+/** Mock 77, panel 4: "awak" lists every class with an Awakening. */
+export const SearchASpec = meta.story({
+  name: 'Search, typing a spec',
+  args: searched,
+  play: async (context) => {
+    await openList(context)
+    await context.userEvent.keyboard('awak')
+    await expect(context.canvas.getAllByRole('option')).toHaveLength(
+      CLASS_SPECS.filter((of) => of.spec === 'Awakening').length,
+    )
+  },
+})
+
+/** Mock 77, panel 5: nothing has those letters; Escape closes the list and keeps the class. */
+export const SearchNoMatch = meta.story({
+  name: 'Search, no match',
+  args: searched,
+  play: async (context) => {
+    const { args, canvas, userEvent } = context
+    await openList(context)
+    await userEvent.keyboard('dragon')
+    await expect(canvas.getByText('None has that name.')).toBeVisible()
+    await userEvent.keyboard('{Enter}{Escape}')
+    await expect(canvas.queryByRole('listbox')).toBeNull()
+    await expect(args.onChange).not.toHaveBeenCalled()
+  },
+})
+
+/** Mock 77, panel 7: a class only, as on Browse. "All classes" has no icon and keeps the room of one. */
+export const SearchClassOnly = meta.story({
+  name: 'Search, class only',
+  args: {
+    value: '',
+    search: 'Search classes',
+    pictures: true,
+    options: [
+      { value: '', label: 'All classes' },
+      ...CLASSES.map((name) => ({ value: name, label: name, picture: <ClassIcon class={name} /> })),
+    ],
+  },
+  play: async (context) => {
+    await openList(context)
+  },
+})
+
+/** A letter typed on the closed field opens the list and starts the search. */
+export const SearchFromTheField = meta.story({
+  name: 'Search, typed on the closed field',
+  args: searched,
+  play: async ({ canvas, userEvent }) => {
+    canvas.getByRole('combobox', { name: 'Class' }).focus()
+    await userEvent.keyboard('shai')
+    await expect(canvas.getByRole('textbox', { name: 'Search classes' })).toHaveValue('shai')
+    await expect(canvas.getAllByRole('option').map((one) => one.textContent)).toEqual([
+      'Shai, Talent',
+    ])
   },
 })
