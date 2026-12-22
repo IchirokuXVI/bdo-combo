@@ -12,8 +12,10 @@ import {
   readRecord,
   removeCharacter,
   removeItem,
+  saveBuilt,
   saveCharacter,
   saveCombo,
+  savedCopy,
   saveLayout,
   showOnCard,
   unassign,
@@ -240,5 +242,19 @@ describe('reading a record', () => {
     for (const record of records) {
       expect(readRecord(JSON.stringify(record))).toEqual({ ok: true, record })
     }
+  })
+})
+
+describe('the saved copy of a ready-made combo', () => {
+  test('is never a combo saved from the combo builder, which keeps `from`', () => {
+    // C1 opened in the builder, cut down and saved: C1 itself is still not saved.
+    const built = saveBuilt(
+      { seq: 'BH1 M FB', loop: false, class: 'Ninja', spec: 'Succession', from: c1.from },
+      { name: 'My short', characters: [] },
+      at(morning),
+    )
+    expect(savedCopy([built], 'combo', c1.from)).toBeUndefined()
+    const [copy] = saveCombo([built], c1, LAYOUTS.links, choices, at(noon))
+    expect(savedCopy([built, copy], 'combo', c1.from)?.id).toBe(copy.id)
   })
 })

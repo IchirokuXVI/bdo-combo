@@ -71,7 +71,10 @@ export type BuilderSaving = {
    * one's name unless the user types another.
    */
   opened: (from: string | undefined) => { name: string; saved: boolean } | undefined
-  /** Whether the combo has changes that are not saved: replacing it asks first. */
+  /**
+   * Whether the combo differs from the one it was opened from. With steps,
+   * replacing it asks first; a saved combo with no change has nothing to save.
+   */
   unsaved: (built: KeptBuilder) => boolean
   /**
    * Saves the combo, with the name and characters of a new one. Returns the
@@ -294,7 +297,6 @@ export function BuilderPage({
 
   /** "Save changes" asks nothing: the saved combo keeps its name and characters. */
   function pressSave() {
-    if (justSaved) return
     if (changes) setNotSaved(save())
     else setNaming(true)
   }
@@ -302,7 +304,8 @@ export function BuilderPage({
   function chooseClass(value: string) {
     const of = CLASS_SPECS.find((one) => classValue(one) === value)
     if (!of || classValue(of) === classValue(kept)) return
-    if (saving.unsaved({ ...kept, steps })) setAsking(of)
+    // An empty combo never asks: nothing would be lost.
+    if (steps.length > 0 && saving.unsaved({ ...kept, steps })) setAsking(of)
     else switchClass(of)
   }
 
@@ -346,10 +349,14 @@ export function BuilderPage({
   const singleRows = singles ? rowsOf(singles) : []
 
   const problem = saveProblem(steps, kept.loop, data)
+  // Nothing to save: just saved, or a saved combo with no change. Nothing is
+  // written then, so its record keeps what the builder does not hold.
+  const nothingToSave =
+    !problem && (justSaved || (changes && !saving.unsaved({ ...kept, steps })))
   const saveLabel = (
     <StableLabel
       options={SAVE_LABELS}
-      value={justSaved ? 'Saved' : changes ? 'Save changes' : 'Save combo'}
+      value={nothingToSave ? 'Saved' : changes ? 'Save changes' : 'Save combo'}
     />
   )
 
@@ -418,6 +425,8 @@ export function BuilderPage({
               <Button kind="unavailable" aria-describedby={saveReasonId}>
                 {saveLabel}
               </Button>
+            ) : nothingToSave ? (
+              <Button kind="unavailable">{saveLabel}</Button>
             ) : (
               <Button kind="main" onClick={pressSave}>
                 {saveLabel}

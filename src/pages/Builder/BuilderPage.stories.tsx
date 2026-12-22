@@ -305,8 +305,8 @@ export const DragASkillThatIsNotSelected = meta.story({
 })
 
 /**
- * A new combo is saved under a name: the button says "Saved" until the next
- * change, and from then on "Save changes", which asks nothing.
+ * A new combo is saved under a name. The button then says "Saved" and
+ * cannot be pressed, and the builder holds the saved combo.
  */
 export const SaveANewCombo = meta.story({
   name: 'Save a new combo',
@@ -320,19 +320,56 @@ export const SaveANewCombo = meta.story({
       { name: 'New combo', characters: [], of: undefined },
     )
     await expect(canvas.queryByRole('dialog')).toBeNull()
-    await expect(canvas.getByRole('button', { name: 'Saved' })).toBeVisible()
+    await expect(canvas.getByRole('button', { name: 'Saved' })).toBeDisabled()
     await expect(canvas.getByRole('status')).toHaveTextContent('Saved')
     await expect(canvas.getByText('Changing "Test combo".')).toBeVisible()
+  },
+})
 
+/**
+ * A saved combo opened in the builder: with no change there is nothing to
+ * save, so the button says "Saved". After a change, "Save changes" writes it
+ * and asks nothing.
+ */
+export const SaveChangesOfASavedCombo = meta.story({
+  name: 'Save changes of a saved combo',
+  args: {
+    initial: { ...ninja(MOCK_5), from: SAVED },
+    saving: {
+      characters: [],
+      opened,
+      unsaved: (built) => built.steps.length !== 10,
+      onSave: fn((): Saved => ({ from: SAVED })),
+    },
+  },
+  play: async ({ args, canvas, userEvent }) => {
+    await expect(canvas.getByRole('button', { name: 'Saved' })).toBeDisabled()
     await userEvent.click(canvas.getByRole('button', { name: /^10\. Shuriken Malice/ }))
     await userEvent.click(canvas.getByRole('button', { name: 'Remove' }))
     await userEvent.click(canvas.getByRole('button', { name: 'Save changes' }))
-    await expect(args.saving.onSave).toHaveBeenLastCalledWith(
+    await expect(args.saving.onSave).toHaveBeenCalledWith(
       expect.objectContaining({ from: SAVED, steps: fromSeq(MOCK_5).slice(0, 9) }),
       undefined,
     )
     await expect(canvas.queryByRole('dialog')).toBeNull()
-    await expect(canvas.getByRole('button', { name: 'Saved' })).toBeVisible()
+    await expect(canvas.getByRole('button', { name: 'Saved' })).toBeDisabled()
+  },
+})
+
+/** Reset combo leaves nothing to lose: another class is chosen without a question. */
+export const EmptyComboNeverAsks = meta.story({
+  name: 'An empty combo is replaced without a question',
+  args: {
+    initial: { ...ninja(MOCK_5), from: SAVED },
+    saving: { characters: [], opened, unsaved: () => true, onSave: fn((): Saved => ({ from: SAVED })) },
+  },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Reset combo' }))
+    const field = canvas.getByRole('combobox', { name: 'Class' })
+    await userEvent.click(field)
+    await userEvent.click(canvas.getByRole('option', { name: 'Kunoichi, Awakening' }))
+    await expect(canvas.queryByRole('dialog')).toBeNull()
+    await expect(field).toHaveTextContent('Kunoichi, Awakening')
   },
 })
 

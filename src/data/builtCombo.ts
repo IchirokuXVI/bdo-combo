@@ -97,6 +97,19 @@ export function hasUnsavedChanges(
   return toSeq(built.steps) !== toSeq(fromSeq(opened.seq)) || built.loop !== opened.loop
 }
 
+/**
+ * Whether replacing the combo being built asks "Replace the combo you are
+ * building?" first: it has changes that are not saved. An empty combo never
+ * asks, also after Reset combo of an opened one: nothing would be lost.
+ */
+export function asksBeforeReplacing(
+  built: Pick<Built, 'steps' | 'loop' | 'from'>,
+  records: readonly SavedRecord[],
+  sources: readonly ComboSource[] = COMBO_SOURCES,
+): boolean {
+  return built.steps.length > 0 && hasUnsavedChanges(built, records, sources)
+}
+
 /** Why the combo being built cannot be saved, by the skill data of its class. */
 export function builtProblem(
   built: Pick<Built, 'class' | 'spec' | 'steps' | 'loop'>,

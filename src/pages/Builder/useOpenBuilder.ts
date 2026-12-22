@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router'
 import { readBuilder, type BuilderOpening, type BuilderState } from '../../data/builderKept.ts'
-import { hasUnsavedChanges } from '../../data/builtCombo.ts'
+import { asksBeforeReplacing } from '../../data/builtCombo.ts'
 import type { SavedRecord } from '../../data/savedRecords.ts'
 
 /**
@@ -12,8 +12,8 @@ import type { SavedRecord } from '../../data/savedRecords.ts'
 export function useOpenBuilder(records: readonly SavedRecord[]) {
   const navigate = useNavigate()
   return {
-    /** Whether the builder holds a combo with changes that are not saved, read when asked. */
-    unsaved: () => hasUnsavedChanges(readBuilder(), records),
+    /** Whether the builder holds a combo with changes that are not saved, read when asked. An empty one never does. */
+    unsaved: () => asksBeforeReplacing(readBuilder(), records),
     open: (opening: BuilderOpening) => {
       const state: BuilderState = { open: opening }
       navigate('/builder', { state })

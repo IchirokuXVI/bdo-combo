@@ -49,7 +49,7 @@ browser's storage), `src/data/snapshots.ts` (files with many records),
 |---|---|---|
 | `name` | yes | not empty |
 | `class`, `spec` | yes | not empty; they need no data in the app ([decision 0027](decisions/0027-combos-and-layouts-without-skill-data.md)) |
-| `from` | no | the ready-made item it was copied from: `ninja-succession/C1`, `ninja-succession:c1` |
+| `from` | no | the ready-made item it was copied from: `ninja-succession/C1`, `ninja-succession:c1`. Also on a combo saved from the combo builder that was opened from a ready-made one; see "The saved copy of a ready-made item" |
 | `characters` | yes | ids of character records, none or more |
 | `entry` | yes | of a combo: its entry in `combos.json` without `id` and `name`; `kind` is `combo` or `loop`. One saved from the combo builder has only `kind`, `seq` and `source`; in its `seq` a wait (`~`) may stand before any step, and a step may be a skill number. Of a layout: `cd`, `qs` and the optional `inputs` of `layouts.json`, where the `skill` of a slot may also be `null`: no skill chosen yet, and the optional `keys`, see "The keys of quick slots". Other fields: [research-data-files.md](research-data-files.md) |
 
@@ -174,6 +174,18 @@ A removed combo:
  "deletedAt": "2026-12-19T12:00:00.000Z"}
 ```
 
+### The saved copy of a ready-made item
+
+A ready-made item is saved once
+([decision 0034](decisions/0034-saved-once-for-several-characters.md), point
+2): when it has a saved copy, its button says "Saved" and opens the copy.
+
+| Record | Is the saved copy of the item in its `from` |
+|---|---|
+| saved from Browse or the item's page | yes; of several, the one changed last |
+| a combo saved from the combo builder: its `entry.source` starts with `user,` | never. It is the user's own combo, and the ready-made one can still be saved, with its layouts |
+| a saved copy changed in the combo builder with Save changes | no longer: its `source` is then `user, <date>` |
+
 ## The keys of quick slots
 
 `keys` of a layout's `entry`: quick slot number, 1 to 20 → its key
@@ -217,8 +229,8 @@ The Library says how many could not be read, in the browser and in the folder.
 | Show on card | `card` on the chosen link, and the link that had it without it |
 | Unlock a ready-made layout | the same as Save a ready-made layout. On the page of a combo, also a link from that combo to the copy when it has none, with the `inputs` and `steps` of the ready-made link if there is one |
 | Save changes of a layout | its `cd`, `qs`, `inputs` (left out when no text is set) and `keys` (left out when no key is set), in the record as it is now, so a new name is kept. In its saved links, the `steps` of a slot that is gone or holds another skill are dropped |
-| Save combo, in the combo builder | a combo with the builder's class and spec, the name and characters of the dialog, and as `entry` only: `kind` (`combo`, or `loop` with Loop on), `seq` with its `~`, and `source` `user, <date>`, so its timings are on. No `strings`. Opened from a ready-made combo, it keeps that one as `from`; the ready-made combo's links are not copied. Refused, by the function that saves and not only by the button, when the combo is empty, has grey skills, or is a loop that cannot start again |
-| Save changes, of a saved combo opened in the combo builder | the same `entry`, in the record as it is now, so its name, its characters and its `from` are kept. In its saved links, a step is dropped from a slot's `steps` when it no longer holds the skill it held; a slot left with no step is dropped, and `steps` is left out when none is left |
+| Save combo, in the combo builder | a combo with the builder's class and spec, the name and characters of the dialog, and as `entry` only: `kind` (`combo`, or `loop` with Loop on), `seq` with its `~`, and `source` `user, <date>`, so its timings are on. No `strings`. Opened from a ready-made combo, it keeps that one as `from`, but is not its saved copy ("The saved copy of a ready-made item"); the ready-made combo's links are not copied. Refused, by the function that saves and not only by the button, when the combo is empty, has grey skills, or is a loop that cannot start again |
+| Save changes, of a saved combo opened in the combo builder | nothing while the combo has no change. Else the same `entry`, in the record as it is now, so its name, its characters and its `from` are kept. In its saved links, a step is dropped from a slot's `steps` when it no longer holds the skill it held; a slot left with no step is dropped, and `steps` is left out when none is left |
 | Edit | `name`, `characters` |
 | Save, Edit or New layout with a character that has no record | also a record of that character, with `account` and `number` only |
 | Set the name, class or spec of a character | a character record with what the user set now, or a later version of the one with its number, also when that was removed. Choosing a class takes the spec chosen before away |
