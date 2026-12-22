@@ -102,6 +102,8 @@ and refuses with the reason.
 | a slot's box would not be whole on the screen | "Q3 would not be whole on the screen." (decision 0002, point 7) |
 | the same skill in two cooldown slots | "The layout has the same skill in two cooldown slots." (decision 0012, point 6) |
 | a skill with no number | "The app does not know the game's number of Ghost Step." |
+| with the cooldown slots: one of the 20 `SkillCoolTimeSlot` lines, `SlotNo` 0 to 19, is missing or is there twice, also one the layout does not use | "The file has no line for C7 (SlotNo 6)." |
+| with the cooldown slots: such a line has no `SkillNo` | "The line of C7 (SlotNo 6) has no SkillNo." |
 | a slot number the game does not have: a cooldown slot outside 0 to 19, a quick slot outside 1 to 20 | "The layout has a quick slot (number 21) the game does not have." |
 | the same slot twice in the layout | "The layout has Q3 twice." |
 | a skill with `quickslot: false` in a quick slot | "Heart Aiming cannot go in a quick slot." A skill number of a class with no data has no such field and is allowed |
@@ -380,6 +382,7 @@ The dialog does not say the first and third rows any more (owner,
 | A cooldown slot that holds a skill, written `SkillNo="0"` | `SkillNo="0"` is how the files show an empty slot (`format.md`, observed). Writing it over a skill was never tried: both research tools write only the layout's own slots |
 | A note (`SkillCoolTimeMemo` line) removed from the file | not tried. The research only added notes and changed them (`edit-experiments.md`, 2026-12-15) |
 | A block whose notes are all removed, written `<SkillCoolTimeMemo Version="1"/>` | that form is observed on characters with no note; writing it was not tried |
+| A note is matched by its number only | when an emptied slot holds another number of a skill the layout still has in a slot, such as another rank, and a note is kept under that number, that note is deleted though the skill is still placed. Whether the game ever has two numbers of one skill this way is not known |
 | The note of an emptied slot whose skill has another base number | not found, so not deleted. How to find the base number without the game is not known (`format.md`) |
 | `UISettingPreset0`, `1`, `2` as Preset 1, 2, 3 | fitted by the order only (`format.md`) |
 | A screen other than 3440 × 1440, or a scale other than 1.00 | the rule was fitted on one screen and one scale. How the scale changes a box is taken from the research layout manager |
@@ -435,6 +438,9 @@ these.
   not known. Default: both are kept (row 11).
 - Putting a copy of a game file back. Default: the app has no way to; the
   user copies the file back by hand (row 9).
-- The input guide (`SkillCoolTimeMemo`). Default: not written (row 10).
+- The input guide (`SkillCoolTimeMemo`). Default: no note is written or
+  changed; one is only deleted, for an emptied cooldown slot (rows 10 and
+  20). The other option writes the layout's own texts as notes, which needs
+  the base numbers.
 - A `ShortcutKey` block of version 14. Default: refused (row 17).
 - The terms of service (decision 0002) are still not settled.

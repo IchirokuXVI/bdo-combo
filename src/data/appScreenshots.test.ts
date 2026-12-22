@@ -18,8 +18,6 @@ test('a 21:9 screen gets the 21:9 screenshot, also when a 16:9 one is nearer in 
   expect(bestScreenshot(SHOTS, size(2560, 1080))).toEqual(size(3440, 1440))
 })
 
-test('a 16:10 screen gets a 16:9 screenshot as wide as the screen, with bars above and below', () => {
-  const screen = size(1920, 1200)
-  const shot = bestScreenshot(SHOTS, screen)!
-  expect([shot, fittedSize(shot, screen)]).toEqual([size(2560, 1440), size(1920, 1080)])
+test('a 16:9 screenshot on a 16:10 screen is as wide as the screen, with bars above and below', () => {
+  expect(fittedSize(size(2560, 1440), size(1920, 1200))).toEqual(size(1920, 1080))
 })

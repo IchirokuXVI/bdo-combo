@@ -149,19 +149,19 @@ that class has a `combos.json`.
 | Screenshot | Shape | Share of Steam PCs (%) | In the app | Why |
 |---|---|---|---|---|
 | 1920 x 1080 | 16:9 | 51.56 | yes | |
-| 2560 x 1440 | 16:9 | 22.92 | yes | |
+| 2560 x 1440 | 16:9 | 22.92 | yes, to take again | a guild member's name is blurred in it (owner, 2026-12-22) |
 | 3840 x 2160 | 16:9 | 5.13 | still to take | until then it gets 2560 x 1440, made bigger |
 | 3440 x 1440 | 21:9 | 3.25 | yes | |
 | 1366 x 768 | 16:9 | 2.17 | still to take | small laptops; until then it gets 1600 x 900, made smaller |
 | 2560 x 1080 | 21:9 | 0.67 | still to take | the other common 21:9; until then it gets 3440 x 1440, made smaller |
-| 1600 x 900 | 16:9 | 0.66 | yes | not in the list of 2026-12-17; the owner took it with the others |
+| 1600 x 900 | 16:9 | 0.66 | yes, to take again | not in the list of 2026-12-17; the owner took it with the others. A guild member's name is blurred in it (owner, 2026-12-22) |
 
 The list was accepted by the owner on 2026-12-17, who takes them. The owner
 took four on 2026-12-18 (EU, Heidel), and they are in the app since
 2026-12-22. What they may show is in
 [decision 0043](decisions/0043-what-a-screenshot-may-show.md): the game UI
-that cannot be hidden, NPC names and the owner's own names; no chat and no
-other player's name. The six of the first list cover 85.70% of Steam PCs
+that cannot be hidden, NPC names, the owner's own names and those of the
+owner's family characters; no chat and no other player's name. The six of the first list cover 85.70% of Steam PCs
 (`computed` from
 [screen-resolutions.md](../docs/research/screen-resolutions.md)); the four
 in the app have the resolution of 78.39% (`computed`, the sum of their
@@ -176,7 +176,8 @@ shares above). 1280 x 720 (0.21%) is left out. 16:10 screens, such as
 
 `src/data/appScreenshots.ts` finds them by their names: a new pair of files
 is a new screenshot of the app, with no other change. In 2560 x 1440 and
-1600 x 900 a small blue name beside an NPC is blurred (decision 0043).
+1600 x 900 the name of a guild member beside an NPC is blurred (decision
+0043); the owner takes those two again.
 
 ## Details that come from the approved mocks
 
@@ -215,7 +216,7 @@ can still change.
 | A slot with a skill is shown in game when the layout is applied, even if the game had it hidden | Layout tab, Apply layout |
 | A layout with duplicates can still be saved; the Library says why it cannot be applied | Layout tab, Library |
 | The quickslot choice also writes the keys; without it no key is written | Apply layout |
-| Until a screenshot with no game UI is in the repository, a card's miniature and every layout view draw the icons on a flat background (Raised), unless the user chose an own image ("The screenshot" below). Owner, 2026-12-18 | Browse, combo page, full screen |
+| A card's miniature and every layout view draw the icons on the screenshot of "The screenshot" below. They draw them on a flat background (Raised) when the user removed the screenshot, and until the choice is read when the app starts. Owner, 2026-12-18, for the flat background; the app has screenshots since 2026-12-22 | Browse, combo page, full screen |
 | The screenshot is one choice for the whole app, not one per layout: changing or removing it does so behind every layout, also on the cards. Owner, 2026-12-19 | layout options, Change screenshot |
 | Layout changes are not saved as they are made. Lock keeps unsaved changes, and "Save changes" stays. Leaving the page with unsaved changes asks "Discard your changes?", with Cancel and Discard. Owner, 2026-12-19 | layout editing |
 | Unlocking a ready-made layout on a ready-made combo's page saves a copy linked to that combo and opens the copy's own page, unlocked. On a saved combo's page, the page stays and its link moves to the copy. Owner, 2026-12-19 | Unlock an unsaved layout |
@@ -680,7 +681,7 @@ is written into which file, and the write itself, are in
 | Another screen than 3440 x 1440 at 100% | nothing is said (owner, 2026-12-22) |
 | The two choices | toggles, both off at the start: "Overwrite the cooldown slots on my character", "Overwrite the quick slots and their keys" (owner, 2026-12-22: no "Also" in front) |
 | A skill of those slots has no number | that choice is "not available", with the reason under it: "The app does not know the game's number of Ghost Step." |
-| Character, with the folder | a field, shown only while a choice is on. It lists every character, in the groups of the key picker ("Quick slot keys"), whoever the item is for. None is chosen at the start, and the field says "Choose a character", unless exactly one character has, for sure, the class and the spec of the layout: that one is chosen. Apply layout is "not available" until one is chosen (owner, 2026-12-22). With no character at all, both choices are "not available": "The game's folder has no character yet." |
+| Character, with the folder | a field, shown only while a choice is on. It lists every character, in the groups of the key picker ("Quick slot keys"), whoever the item is for. None is chosen at the start, and the field says "Choose a character", unless exactly one character has, for sure, the class and the spec of the layout: that one is chosen, also when the characters are read after the dialog opened. Apply layout is "not available" until one is chosen (owner, 2026-12-22). With no character at all, both choices are "not available": "The game's folder has no character yet." |
 | Character, by hand | the file the user picks is the character |
 | Account, with the folder | the character's account, when a character is chosen. Else the only account of the folder. With more than one account and no character, a field "Account" lists the account numbers, those of the item's own characters first, with "Choose an account" and nothing chosen at the start; Apply layout is "not available" until one is chosen. The app never guesses an account |
 | The folder could not be read when the dialog opened | "The game's folder could not be read." with "Close this and try again. If it keeps failing, connect the folder again." Apply layout is "not available" |
@@ -744,6 +745,10 @@ or spec the user picks is saved also when it is the one found.
 - The first skill of a loop, selected, says "Waits 6.3 s for the restart"
   (mock 61), though the wait is drawn at the end of the combo. For now left
   as drawn. The other option: the last skill says it.
+- The character chosen for the user in Apply layout must have the class and
+  the spec of the layout. The owner said "only one character of the exact
+  class". Default: class and spec, so a Succession layout does not choose an
+  Awakening character. The other option: the class alone.
 - Turning Loop on or off counts as a change that is not saved, for a combo
   opened from another. The other option: only the steps and their waits
   count.

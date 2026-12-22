@@ -194,7 +194,10 @@ export function ApplyDialog({
   const [spacing, setSpacing] = useState(startSpacing)
   const [cooldown, setCooldown] = useState(false)
   const [quick, setQuick] = useState(false)
-  const [character, setCharacter] = useState(exact.length === 1 ? exact[0].id : '')
+  // Not chosen by the user yet: the one that alone fits, also when the
+  // characters are read after the dialog opened.
+  const [userPick, setCharacter] = useState<string>()
+  const character = userPick ?? (exact.length === 1 ? exact[0].id : '')
   const [account, setAccount] = useState('')
   const [closed, setClosed] = useState(false)
   const [width, setWidth] = useState(String(startScreen.width))
