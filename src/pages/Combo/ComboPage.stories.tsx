@@ -90,6 +90,7 @@ const meta = preview.meta({
     },
     screenshot: {
       current: 'automatic',
+      screenshots: [],
       onUse: fn(async (): Promise<ScreenshotRefusal | undefined> => undefined),
     },
     keyboard: { choice: 'qwerty', onChange: fn() },
@@ -569,7 +570,7 @@ export const ChangeTheLayout = meta.story({
 /** An own image behind the layout. Story data: a drawn picture, the cross at its centre. */
 export const OwnScreenshot = meta.story({
   name: 'Own screenshot',
-  args: { screenshot: { current: 'own', onUse: fn(), onRemove: fn() } },
+  args: { screenshot: { current: 'own', screenshots: [], onUse: fn(), onRemove: fn() } },
   decorators: [
     (Story) => (
       <ScreenshotContext value={sampleScreenshot(2560, 1440)}>

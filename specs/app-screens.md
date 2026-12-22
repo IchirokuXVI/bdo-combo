@@ -146,22 +146,37 @@ that class has a `combos.json`.
 
 ## Screenshots to take
 
-| Screenshot | Shape | Share of Steam PCs (%) | Why |
-|---|---|---|---|
-| 1920 x 1080 | 16:9 | 51.56 | |
-| 2560 x 1440 | 16:9 | 22.92 | |
-| 3840 x 2160 | 16:9 | 5.13 | |
-| 3440 x 1440 | 21:9 | 3.25 | the saved one shows the UI, take it again |
-| 1366 x 768 | 16:9 | 2.17 | small laptops |
-| 2560 x 1080 | 21:9 | 0.67 | the other common 21:9 |
+| Screenshot | Shape | Share of Steam PCs (%) | In the app | Why |
+|---|---|---|---|---|
+| 1920 x 1080 | 16:9 | 51.56 | yes | |
+| 2560 x 1440 | 16:9 | 22.92 | yes | |
+| 3840 x 2160 | 16:9 | 5.13 | still to take | until then it gets 2560 x 1440, made bigger |
+| 3440 x 1440 | 21:9 | 3.25 | yes | |
+| 1366 x 768 | 16:9 | 2.17 | still to take | small laptops; until then it gets 1600 x 900, made smaller |
+| 2560 x 1080 | 21:9 | 0.67 | still to take | the other common 21:9; until then it gets 3440 x 1440, made smaller |
+| 1600 x 900 | 16:9 | 0.66 | yes | not in the list of 2026-12-17; the owner took it with the others |
 
-Accepted by the owner on 2026-12-17, who takes them. They show no game UI, as
-Ctrl + U does in the game ([decision 0025](decisions/0025-screenshots-without-game-ui.md)).
-They cover 85.70% of Steam PCs (`computed` from
-[screen-resolutions.md](../docs/research/screen-resolutions.md)). 1600 x 900
-(0.66%) and 1280 x 720 (0.21%) are left out. 16:10 screens, such as
+The list was accepted by the owner on 2026-12-17, who takes them. The owner
+took four on 2026-12-18 (EU, Heidel), and they are in the app since
+2026-12-22. What they may show is in
+[decision 0043](decisions/0043-what-a-screenshot-may-show.md): the game UI
+that cannot be hidden, NPC names and the owner's own names; no chat and no
+other player's name. The six of the first list cover 85.70% of Steam PCs
+(`computed` from
+[screen-resolutions.md](../docs/research/screen-resolutions.md)); the four
+in the app have the resolution of 78.39% (`computed`, the sum of their
+shares above). 1280 x 720 (0.21%) is left out. 16:10 screens, such as
 2560 x 1600 (5.66%) and 1920 x 1200 (3.09%), get black bars
 ([decision 0017](decisions/0017-screenshots-per-resolution.md)).
+
+| File | Is |
+|---|---|
+| `docs/research/ui-layout/screenshots/<width>x<height>.webp` | the screenshot, WebP of quality 60, made from the owner's PNG with ImageMagick. The PNGs are not in the repository |
+| `…/<width>x<height>-small.webp` | the copy for the cards, half as wide, quality 80 |
+
+`src/data/appScreenshots.ts` finds them by their names: a new pair of files
+is a new screenshot of the app, with no other change. In 2560 x 1440 and
+1600 x 900 a small blue name beside an NPC is blurred (decision 0043).
 
 ## Details that come from the approved mocks
 
@@ -563,8 +578,8 @@ One choice for the whole app, kept in this browser. Mock 24.
 
 | Choice | Shows |
 |---|---|
-| Automatic, at the start | the best screenshot of the app for the user's screen; with none in the app, the flat background |
-| Pick another resolution | one of the app's screenshots; "not available" while there is none |
+| Automatic, at the start | the best screenshot of the app for the user's screen, and the row says which: "The best fit for your screen. Now 3440 x 1440, 21:9."; with none in the app, the flat background |
+| Pick another resolution | one of the app's screenshots, chosen in a field "Resolution" under the rows, the biggest first; it is shown in its own resolution. With none chosen, "Use screenshot" says "No resolution chosen". "not available" while the app has none |
 | My own image | the user's file, in its own resolution |
 | Removed | the flat background |
 
@@ -575,11 +590,26 @@ One choice for the whole app, kept in this browser. Mock 24.
 - A file that is not a picture, or that the browser has no room for, changes
   nothing, and the dialog says why. Choosing anything else removes the own
   image from the browser.
-- Automatic, when no screenshot has the user's resolution (owner, 2026-12-19;
-  not built, there are no screenshots yet): the nearest shape first (16:9 or
-  21:9), then the smallest that is at least as big as the screen, else the
-  biggest. It is scaled to the user's screen, which is `screen.width` and
-  `screen.height` times `devicePixelRatio`.
+- Automatic, when no screenshot has the user's resolution (owner,
+  2026-12-19): the nearest shape first (16:9 or 21:9), then the smallest
+  that is at least as big as the screen, else the biggest. It is scaled to
+  the user's screen, which is `screen.width` and `screen.height` times
+  `devicePixelRatio`. Agent, 2026-12-22, from the build: a screen is the
+  shape its width / height is nearer to, so under 2.056 it is 16:9; and the
+  picture is scaled whole, by the smaller of screen width / picture width
+  and screen height / picture height, so a screen of another shape has
+  black bars (decision 0017, point 3).
+
+| Screen | Screenshot | Drawn as |
+|---|---|---|
+| 1920 x 1080 | 1920 x 1080 | 1920 x 1080 |
+| 1366 x 768 | 1600 x 900 | 1365 x 768 |
+| 3840 x 2160 | 2560 x 1440 | 3840 x 2160 |
+| 2560 x 1080 | 3440 x 1440 | 2560 x 1072 |
+| 1920 x 1200 (16:10) | 2560 x 1440 | 1920 x 1080 |
+
+- The screen is read when the app starts and when the choice changes. A
+  window moved to another screen keeps its picture until then.
 
 ## The game's folder, characters and backups
 

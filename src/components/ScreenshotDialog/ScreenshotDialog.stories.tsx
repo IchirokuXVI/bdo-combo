@@ -7,13 +7,41 @@ const meta = preview.meta({
   parameters: { layout: 'fullscreen' },
   args: {
     current: 'automatic',
+    // The resolutions the app has screenshots of.
+    screenshots: ['3440 x 1440', '2560 x 1440', '1920 x 1080', '1600 x 900'].map((label) => ({
+      id: label.replaceAll(' ', ''),
+      label,
+    })),
+    automatic: '3440 x 1440, 21:9',
     onUse: fn(async (): Promise<ScreenshotRefusal | undefined> => undefined),
     onClose: fn(),
   },
 })
 
-/** Mock 24, while the app has no screenshot of its own. */
+/** Mock 24. */
 export const Automatic = meta.story()
+
+/** No screenshot comes with the app: another resolution cannot be picked. */
+export const NoScreenshots = meta.story({
+  name: 'The app has no screenshots',
+  args: { screenshots: [], automatic: undefined },
+})
+
+/** Another resolution is picked from the app's screenshots; none picked says so. */
+export const PickAnotherResolution = meta.story({
+  name: 'Pick another resolution',
+  play: async ({ args, canvas, userEvent }) => {
+    const use = canvas.getByRole('button', { name: 'Use screenshot' })
+    await userEvent.click(canvas.getByRole('radio', { name: /^Pick another resolution/ }))
+    await userEvent.click(use)
+    await expect(canvas.getByRole('alert')).toHaveTextContent('No resolution chosen')
+    await userEvent.click(canvas.getByRole('combobox', { name: 'Resolution' }))
+    await userEvent.click(canvas.getByRole('option', { name: '1920 x 1080' }))
+    await userEvent.click(use)
+    await expect(args.onUse).toHaveBeenCalledExactlyOnceWith({ resolution: '1920x1080' })
+    await expect(args.onClose).toHaveBeenCalledOnce()
+  },
+})
 
 export const OwnImage = meta.story({ name: 'Own image', args: { current: 'own' } })
 
