@@ -127,7 +127,7 @@ const fileText = async (file: File) => fromBytes(new Uint8Array(await file.array
 /**
  * What is wrong with a file the user picked, or nothing. A character's file
  * is checked for the blocks its choices write; with no choice ticked yet, for
- * the two blocks of the slots.
+ * the blocks of the slots.
  */
 export async function checkPicked(
   kind: PickedKind,
@@ -144,7 +144,7 @@ export async function checkPicked(
   if (kind === 'account') return checkAccountFile(text)[0]?.text
   const both = !choices.cooldown && !choices.quick
   const needed = new Set([
-    ...(choices.cooldown || both ? ['SkillCoolTimeSlot'] : []),
+    ...(choices.cooldown || both ? ['SkillCoolTimeSlot', 'SkillCoolTimeMemo'] : []),
     ...(choices.quick || both ? ['QuickSlotData'] : []),
     ...(choices.quick && Object.keys(layout.keys ?? {}).length > 0 ? ['ShortcutKey'] : []),
   ])
