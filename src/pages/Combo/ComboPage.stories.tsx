@@ -780,6 +780,6 @@ export const ImportKeepsTheFile = meta.story({
       ),
     )
     await expect(canvas.getByText('gameVariable.xml, 1 KB')).toBeVisible()
-    await expect(canvas.getByRole('button', { name: 'Import keybinds' })).toBeEnabled()
+    await waitFor(() => expect(canvas.getByRole('button', { name: 'Import keybinds' })).toBeEnabled())
   },
 })

@@ -1,4 +1,4 @@
-import { expect, fn } from 'storybook/test'
+import { expect, fn, waitFor } from 'storybook/test'
 import preview from '../../../.storybook/preview'
 import { characterGroups } from '../../data/characterGroups.ts'
 import { comboPageData } from '../../data/comboPage.ts'
@@ -151,7 +151,9 @@ export const FromAFile = meta.story({
     await expect(canvas.getByRole('button', { name: 'Import keybinds' })).toBeDisabled()
     await userEvent.upload(canvas.getByLabelText(fileInput, { selector: 'input' }), file())
     await canvas.findByText('gameVariable.xml, 1 KB')
-    await userEvent.click(await canvas.findByRole('button', { name: 'Import keybinds' }))
+    // The button is there from the start, but cannot be pressed until the file is read.
+    await waitFor(() => expect(canvas.getByRole('button', { name: 'Import keybinds' })).toBeEnabled())
+    await userEvent.click(canvas.getByRole('button', { name: 'Import keybinds' }))
     await expect(args.onImport).toHaveBeenCalledWith(keysOfA)
   },
 })
