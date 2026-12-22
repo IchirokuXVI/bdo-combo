@@ -13,6 +13,7 @@ Run it on its own to check the files: every sequence uses known skill
 codes, every link names a combo and a layout that exist, every step
 number of a link is a step of its combo whose skill is the slot's skill,
 every skill says whether it fits a quickslot, quickslots hold only those that do,
+every skill a layout holds has the number the game's files know it by,
 and every skill of skills.json is a code of combos.json with numbers where
 numbers belong.
 It prints each problem and exits with 1 if there is any, 0 if none.
@@ -24,6 +25,7 @@ In a script:
     D.seq('C1')                      # ['BH1', 'M', ...]; '~' marks kept
     D.combo('B3')['kind']            # 'loop'
     D.layout('ninja-succession:c1')
+    D.slot_no('BS', 'qs')            # 4707, the SkillNo written into a slot
     D.link('ninja-succession/C1', 'ninja-succession:c1')
     D.skill_data()['skills']['BM']   # {'hits': [[2535, 1], ...], ...}
 """
@@ -94,6 +96,14 @@ def slot_skill(code, cls=DEFAULT_CLASS):
     return skills(cls).get(code, {}).get('of', code)
 
 
+def slot_no(code, kind='cd', cls=DEFAULT_CLASS):
+    """The SkillNo the game's files hold for this skill in a cooldown slot
+    ('cd') or a quickslot ('qs'): 'no', or 'quick_no' for a quickslot when
+    the skill has one. KeyError when the skill has no number."""
+    s = skills(cls)[code]
+    return s['quick_no'] if kind == 'qs' and 'quick_no' in s else s['no']
+
+
 def layout(lid):
     for lay in layouts_file()['layouts']:
         if lay['id'] == lid:
@@ -136,6 +146,13 @@ def problems():
                     out.append(f'{cls}: {code} is a part of a skill and must not have quickslot')
             elif not isinstance(s.get('quickslot'), bool):
                 out.append(f'{cls}: {code}: quickslot must be true or false')
+            for k in ('no', 'quick_no'):
+                if k in s and 'of' in s:
+                    out.append(f'{cls}: {code} is a part of a skill and must not have {k}')
+                elif k in s and (not isinstance(s[k], int) or isinstance(s[k], bool) or s[k] < 1):
+                    out.append(f'{cls}: {code}: {k} must be a whole number above 0')
+            if 'quick_no' in s and (s.get('quickslot') is not True or s.get('no') in (None, s['quick_no'])):
+                out.append(f'{cls}: {code}: quick_no is only for a quickslot skill whose no differs')
         ids = [c['id'] for c in f['combos']]
         for x in sorted({i for i in ids if ids.count(i) > 1}):
             out.append(f'{cls}: combo id {x} used twice')
@@ -190,6 +207,8 @@ def problems():
                     out.append(f"layout {lay['id']}: unknown skill code {s['skill']}")
                 elif kind == 'qs' and known[s['skill']].get('quickslot') is not True:
                     out.append(f"layout {lay['id']}: {s['skill']} in quickslot {s['slot']} does not fit one")
+                if s['skill'] in known and 'no' not in known[s['skill']]:
+                    out.append(f"layout {lay['id']}: {s['skill']} has no skill number (no)")
         held = {s['skill'] for kind in ('cd', 'qs') for s in lay.get(kind, [])}
         for x in lay.get('inputs', {}):
             if x not in held:

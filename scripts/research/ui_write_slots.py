@@ -7,8 +7,9 @@ per-character file, to match the positions that ui_write_general.py writes.
 Which skill is in which slot: the layout in docs/research/ui-layout/layouts.json
 (default ninja-succession:c1). Every slot of the layout is written,
 also those that already hold the skill.
-Skill numbers: BDO Codex ids from docs/research/ninja-succession/skills.md and
-skill-list.md (the Ninja's existing slots use the same numbers).
+Skill numbers: `no` of each skill in docs/research/ninja-succession/combos.json,
+BDO Codex ids from skills.md and skill-list.md (the Ninja's existing slots use
+the same numbers).
 
 Also writes the input guide: the memo the game shows under a cooldown slot
 (`SkillCoolTimeMemo`, keyed by skill, format.md). Text = the input pressed inside
@@ -43,23 +44,14 @@ DEFAULT_FILE = os.path.join(DOCS, "Black Desert", "UserCache", "942020", "400",
                             "40000000016777253", "gameVariable.xml")  # the Ninja
 DEFAULT_BACKUP = os.path.join(DOCS, "bdo-ui-backup")
 
-# Skill data (decision 0008 leaves it in the scripts for now).
-# Code -> SkillNo written into a slot: the maximum-rank BDO Codex id (decision 0006).
-# CS is Absolute: Crescent Slash (3113). Succession: Crescent Slash (5321) only follows it
-# and does not work in a cooldown slot (user, 2026-12-18).
-COOLDOWN = {
-    "SS": 4701, "CS": 3113, "ST": 3111, "CT": 2078, "HA": 6796, "MD": 2756, "DC": 2811,
-    "FC": 4720, "BM": 4704, "SF": 4715, "M": 4711, "FB": 4721, "EM": 4723, "SM": 4722,
-    "BH": 4719, "RR": 4724, "DF": 4725, "BO": 3129, "GG": 3117, "NS": 1684, "BS": 4707,
-    "GC": 4038,
-}
-# Code -> SkillNo written into a quickslot. File Key = QS - 1 (confirmed by the
-# in-game labels, 2026-12-15). Keybinds (KeyboardKey) and Memo are never written:
-# they are kept from the slot's line, or from --keybinds-from (decision 0007).
-QUICK = {
-    "BS": 4707, "GC": 4038, "SC": 3116, "DD": 3107, "TK": 3105, "CC": 1701, "MC": 4691, "TC": 1670,
-    "NS": 1684, "BJ": 700, "BH": 4719, "CT": 2078, "FC": 4720, "M": 4711, "FB": 4721, "SF": 4715, "ST": 3111,
-}
+# Code -> SkillNo written into a slot: `no` of the skill in combos.json
+# (specs/research-data-files.md), read with D.slot_no. It is the maximum-rank
+# BDO Codex id (decision 0006). CS is Absolute: Crescent Slash (3113).
+# Succession: Crescent Slash (5321) only follows it and does not work in a
+# cooldown slot (user, 2026-12-18).
+# In a quickslot, file Key = QS - 1 (confirmed by the in-game labels,
+# 2026-12-15). Keybinds (KeyboardKey) and Memo are never written: they are
+# kept from the slot's line, or from --keybinds-from (decision 0007).
 # Code -> memo key. Memos are keyed by the game's base skill number, not the rank id
 # used in slots: on exit (2026-12-15 17:16) the game re-keyed 12 memos written under
 # rank ids to these numbers (edit-experiments.md). CS: the base number of Absolute:
@@ -144,14 +136,14 @@ def main():
     out, log = text, []
     for s in layout["cd"]:
         slot, code = s["slot"], s["skill"]
-        no = COOLDOWN[code]
+        no = D.slot_no(code, 'cd', D.layout_class(a.layout))
         new = f'<SkillCoolTimeSlot SlotNo="{slot}" SkillNo="{no}"/>'
         out, old = replace_once(out, r'^\t(<SkillCoolTimeSlot SlotNo="%d" SkillNo="\d+"/>)' % slot,
                                 new, f"cooldown SlotNo {slot}")
         log.append((f"CD{slot + 1}", code, old, new))
     for s in layout["qs"]:
         qs, code = s["slot"], s["skill"]
-        no = QUICK[code]
+        no = D.slot_no(code, 'qs', D.layout_class(a.layout))
         key = qs - 1
         keep = re.findall(r'^\t<Quick\w+ Key="%d" [^\r\n]*?(Position="[^"]*" KeyboardKey="\d+"(?: Memo="[^"]*")?)/>'
                           % key, src, re.M)

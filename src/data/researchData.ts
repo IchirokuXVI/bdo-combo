@@ -30,6 +30,13 @@ export type SkillCode = {
   of?: string
   /** Whether the game lets it go in a quickslot. A part of a skill has none. */
   quickslot?: boolean
+  /**
+   * The number the game's files know the skill by (`SkillNo`), written when a
+   * layout is applied. None: the app cannot put the skill in a slot.
+   */
+  no?: number
+  /** The number written in a quickslot, when it is not `no`. */
+  quick_no?: number
 }
 
 export type CombosFile = {
