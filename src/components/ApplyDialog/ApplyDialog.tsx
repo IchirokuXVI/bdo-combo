@@ -7,7 +7,7 @@ import type {
   PickedKind,
 } from '../../data/applyLayout.ts'
 import type { Applied } from '../../data/gameFolder.ts'
-import type { Spacing } from '../../data/layoutEditing.ts'
+import { SLOTS_OF_EACH_KIND, type Spacing } from '../../data/layoutEditing.ts'
 import { Button } from '../Button/Button.tsx'
 import { ChoiceRows } from '../ChoiceRows/ChoiceRows.tsx'
 import { Dialog } from '../Dialog/Dialog.tsx'
@@ -20,7 +20,19 @@ import { TickRows } from '../TickRows/TickRows.tsx'
 import { Toggle } from '../Toggle/Toggle.tsx'
 import styles from './ApplyDialog.module.scss'
 
-export type ApplyCharacter = { id: string; name: string; /** The number of its account. */ account: string }
+export type ApplyCharacter = {
+  id: string
+  name: string
+  /** Its class and spec, as far as they are known, such as "Ninja, Succession". */
+  detail?: string
+  /** The number of its account. */
+  account: string
+  /** Whether it has, for sure, the class and the spec of the layout. */
+  exact?: boolean
+}
+
+/** Characters under a title, as the other fields that select a character group them. */
+export type ApplyGroup = { label: string; characters: readonly ApplyCharacter[] }
 
 /**
  * What the user chose. `character` is the id of the one whose slots are
@@ -46,8 +58,11 @@ export type ApplyWay =
        * folder could not be read.
        */
       game: { screen?: Screen; accounts: readonly string[] } | 'reading' | 'failed'
-      /** Those whose slots can be written: the item's own first, then others of the class. */
-      characters: readonly ApplyCharacter[]
+      /**
+       * Every character, in the groups of the key picker. None is chosen at
+       * the start, unless exactly one is `exact` (owner, 2026-12-22).
+       */
+      groups: readonly ApplyGroup[]
       onApply: (values: ApplyValues) => Promise<Applied>
     }
   /** No folder: the user picks their own files and downloads the changed ones. */
@@ -84,9 +99,6 @@ export type ApplyDialogProps = {
 }
 
 const targets: readonly GameLayout[] = ['general', 'preset1', 'preset2', 'preset3']
-
-/** The one screen and scale a write was tried on in the game. */
-const TRIED: Screen = { width: 3440, height: 1440, uiScale: 1 }
 
 const count = (n: number, one: string) => `${n} ${one}${n === 1 ? '' : 's'}`
 
@@ -129,9 +141,20 @@ function summary(
     ].join(' and ')
     const keys =
       quick && facts.keys > 0 ? `, and sets the key of ${count(facts.keys, 'quick slot')}` : ''
+    sentences.push(`${who} it puts a skill in ${slots}${keys}.`)
+    // The cooldown slots the layout gives no skill (owner, 2026-12-22).
+    const emptied = SLOTS_OF_EACH_KIND - facts.cooldownSlots
+    if (cooldown && emptied > 0) {
+      sentences.push(
+        `It empties the other ${count(emptied, 'cooldown slot')}, and deletes the notes it can find for ${emptied === 1 ? 'it' : 'them'}.`,
+      )
+    }
     sentences.push(
-      `${who} it puts a skill in ${slots}${keys}.`,
-      `Every other slot${quick ? ' and key' : ''} of the character stays as it is.`,
+      !cooldown
+        ? 'Every other slot and key of the character stays as it is.'
+        : quick
+          ? 'Every other quick slot and key of the character stays as it is.'
+          : 'The quick slots and keys of the character stay as they are.',
     )
   }
   return [...sentences, end].join(' ')
@@ -140,7 +163,8 @@ function summary(
 /**
  * Apply layout (mocks 69 to 72): which of the game's layouts to overwrite,
  * with which spacing and on which screen, and whether to also write the
- * cooldown slots, the quick slots and their keys of one character. With the
+ * cooldown slots, the quick slots and their keys of one character. The
+ * cooldown slots the layout gives no skill are then emptied. With the
  * game's folder the app writes the files, only after the user ticks that the
  * game is closed, and asks again after an attempt that wrote nothing. Without
  * it the user picks their own files, and downloads each changed one from its
@@ -157,7 +181,9 @@ export function ApplyDialog({
   onClose,
 }: ApplyDialogProps) {
   const folder = way.by === 'folder'
-  const characters = folder ? way.characters : []
+  const groups = folder ? way.groups : []
+  const characters = groups.flatMap((group) => group.characters)
+  const exact = characters.filter((one) => one.exact)
   const game = folder && typeof way.game === 'object' ? way.game : undefined
   const reading = folder && way.game === 'reading'
   const unread = folder && way.game === 'failed'
@@ -168,7 +194,10 @@ export function ApplyDialog({
   const [spacing, setSpacing] = useState(startSpacing)
   const [cooldown, setCooldown] = useState(false)
   const [quick, setQuick] = useState(false)
-  const [character, setCharacter] = useState(characters[0]?.id ?? '')
+  // Not chosen by the user yet: the one that alone fits, also when the
+  // characters are read after the dialog opened.
+  const [userPick, setCharacter] = useState<string>()
+  const character = userPick ?? (exact.length === 1 ? exact[0].id : '')
   const [account, setAccount] = useState('')
   const [closed, setClosed] = useState(false)
   const [width, setWidth] = useState(String(startScreen.width))
@@ -184,16 +213,11 @@ export function ApplyDialog({
   const known = game?.screen
   const asks = !folder || (game !== undefined && !known)
   const screen = known ?? (asks ? typedScreen(width, height, scale) : undefined)
-  const notTried =
-    screen !== undefined &&
-    (screen.width !== TRIED.width ||
-      screen.height !== TRIED.height ||
-      screen.uiScale !== TRIED.uiScale)
 
   // With the folder a character is needed; by hand, the picked file is the character.
   const noCharacter =
     folder && characters.length === 0
-      ? 'Name a character of this class first, in Characters.'
+      ? "The game's folder has no character yet."
       : undefined
   const noCooldown = facts.noCooldown ?? noCharacter
   const noQuick = facts.noQuick ?? noCharacter
@@ -354,9 +378,6 @@ export function ApplyDialog({
     )
   }
 
-  const notTriedNote = notTried && (
-    <p className={styles.note}>Only 3440 x 1440 at 100% was tried in the game.</p>
-  )
   const whichAccount = !several ? '' : ` of ${writes ? `account ${writes}` : 'the account you choose'}`
 
   return (
@@ -385,22 +406,17 @@ export function ApplyDialog({
         </Message>
       )}
 
-      <div className={styles.part}>
-        <ChoiceRows
-          label="Which game layout should it overwrite?"
-          shown
-          beside
-          options={targets.map((id) => ({
-            id,
-            label: id === 'general' ? 'General (in use)' : gameLayoutName(id),
-          }))}
-          value={target}
-          onChange={(id) => setTarget(id as GameLayout)}
-        />
-        {target !== 'general' && (
-          <p className={styles.note}>Writing a preset was not tried in the game yet.</p>
-        )}
-      </div>
+      <ChoiceRows
+        label="Which game layout should it overwrite?"
+        shown
+        beside
+        options={targets.map((id) => ({
+          id,
+          label: id === 'general' ? 'General (in use)' : gameLayoutName(id),
+        }))}
+        value={target}
+        onChange={(id) => setTarget(id as GameLayout)}
+      />
 
       <div className={styles.spacing}>
         <Stepper
@@ -431,7 +447,6 @@ export function ApplyDialog({
             </p>
           )}
           {!screen && <p className={styles.note}>Type whole numbers above 0.</p>}
-          {notTriedNote}
         </fieldset>
       ) : (
         <div className={styles.screen}>
@@ -443,20 +458,19 @@ export function ApplyDialog({
                 ? "Reading it from the game's folder"
                 : 'Not known'}
           </span>
-          {notTriedNote}
         </div>
       )}
 
       <div className={styles.part}>
         <Toggle
-          label="Also overwrite the cooldown slots on my character"
+          label="Overwrite the cooldown slots on my character"
           help={noCooldown}
           checked={cooldown && !noCooldown}
           unavailable={noCooldown !== undefined}
           onChange={(on) => choose({ cooldown: on, quick })}
         />
         <Toggle
-          label="Also overwrite the quick slots and their keys"
+          label="Overwrite the quick slots and their keys"
           help={noQuick}
           checked={quick && !noQuick}
           unavailable={noQuick !== undefined}
@@ -468,7 +482,15 @@ export function ApplyDialog({
         <SelectField
           label="Character"
           fill
-          options={characters.map((one) => ({ value: one.id, label: one.name }))}
+          placeholder="Choose a character"
+          options={groups.map((group) => ({
+            group: group.label,
+            options: group.characters.map((one) => ({
+              value: one.id,
+              label: one.name,
+              detail: one.detail,
+            })),
+          }))}
           value={character}
           onChange={setCharacter}
         />
@@ -515,7 +537,7 @@ export function ApplyDialog({
           options={[{ id: 'closed', label: 'Black Desert is closed' }]}
           ticked={closed ? ['closed'] : []}
           onChange={(ticked) => setClosed(ticked.includes('closed'))}
-          help="If the game is open, it writes its own layout over this one when it closes."
+          help="The game must be closed. While it is open, the new layout does not show, and the game writes its own settings over this change when it closes."
         />
       )}
 
