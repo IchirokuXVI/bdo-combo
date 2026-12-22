@@ -193,6 +193,37 @@ branch for each, 20 more).
 
 ## Gaps this work does not close
 
+Found by comparing 30 to 40 skills of each class with their pages by hand
+(agents, 2026-12-22): every field matched, apart from the damage lines of
+five Ranger skills and one Musa skill, which the scripts now read. What
+follows the rules and can still mislead:
+
+- **`input` is the first key line of the tooltip**, which for some skills
+  is a follow-up and not how the skill starts: Scars of Dusk (Warrior 385,
+  2848) "W before attacking to perform quick attacks", Nocturne (Dark
+  Knight 2305, 3092) "W to move behind the enemy and attack", Maehwa 6782
+  "Hold Shift + LMB to continue the skill". The other lines are in
+  `command`. Which line is the usual input cannot be told without the game.
+- **Several damage lines of one attack.** A tooltip that prints the same
+  attack for different conditions (Striker 2495, 4042, 5358), two versions
+  of a skill (Musa 1451, Ranger 1895), or a summoned creature's block
+  (Tamer's Heuklang) gives every line; adding them up counts twice. A line
+  that names another skill's damage ("Flow: Spinning Shield's damage
+  2979%", Valkyrie 3204) is a damage entry with no hits.
+- **`crit_bonus` only from an unconditional line.** 148 skills have a
+  critical hit line with a condition or a note ("(Nullified during
+  cooldown)", "for attack 2 hits", "Extra attack Critical Hit Rate
+  +100%") and no `crit_bonus`; the line is in `effects`.
+- **`command` holds every line of the tooltip's command block**, also the
+  ones that are no key press ("Black Spirit's Rage -25%", "No collision
+  while moving").
+- **Skills the site lists and the game does not use**: 22 names start
+  with "(Not in Use)", `Test` (Witch 386), a name only in Korean (Nova
+  5986), and 16 entries whose only effect is `UNKNOWN`. They are kept as
+  the pages give them, because the builder lists them too.
+- **Protections of a passive** ("Forward Guard applied while switching.",
+  Berserker 5451) are listed like those of a skill that is pressed.
+
 - **Timings, cancels, combos, layouts**: need footage or the game. A class
   shows no time and no DPS until it has them (decision 0027).
 - **Lower ranks**: only the highest rank of a skill has its data; a lower
