@@ -95,6 +95,38 @@ export const Unlocked = meta.story({
   },
 })
 
+/**
+ * Story data: no skill has its icon. The code is drawn, and the button's
+ * name says it before the skill's name. A skill number of a class with no
+ * research is drawn the same way.
+ */
+export const UnlockedWithNoIcons = meta.story({
+  name: 'Unlocked, skills with no icon',
+  args: {
+    slots: changed.cooldownSlots.map((slot) =>
+      slot.skill ? { ...slot, skill: { ...slot.skill, icon: undefined } } : slot,
+    ),
+    editing: { onPress: fn(), onPressKey: fn() },
+  },
+})
+
+/**
+ * Story data: Red Rain has no name and no icon, as a skill number the table
+ * of every skill does not have. Its code stands as its name, once: the box is
+ * empty, and the button is "C1 RR Also in slot C17".
+ */
+export const UnlockedWithNoName = meta.story({
+  name: 'Unlocked, a skill with no name',
+  args: {
+    slots: changed.cooldownSlots.map((slot) =>
+      slot.skill?.code === 'RR'
+        ? { ...slot, skill: { ...slot.skill, name: 'RR', icon: undefined } }
+        : slot,
+    ),
+    editing: { onPress: fn(), onPressKey: fn() },
+  },
+})
+
 export const Phone = meta.story({
   globals: { viewport: { value: 'phone' } },
   args: { title: 'Quick slots', slots: quickSlots },

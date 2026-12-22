@@ -16,7 +16,7 @@ import {
 } from './characterFile.ts'
 import { fromBytes, toBytes } from './gameFileText.ts'
 import { duplicates, type Spacing } from './layoutEditing.ts'
-import type { Layout } from './researchData.ts'
+import { skillName, type ComboSource, type Layout } from './researchData.ts'
 import { noNumberText, skillsWithNoNumber, type Skills } from './skillNumbers.ts'
 
 /** What the user chose in the dialog. */
@@ -101,11 +101,15 @@ export function applyFacts({ layout, skills }: ApplyLayout): ApplyFacts {
 /**
  * Why a layout cannot be applied at all: a skill in two or more cooldown
  * slots (decision 0012, point 6), as the Library's card says it (mock 32).
+ * `numbers` names the skill numbers of a class with no combos.json.
  */
-export function cannotApply({ layout, skills }: ApplyLayout): string | undefined {
+export function cannotApply(
+  { layout, skills }: ApplyLayout,
+  numbers?: ComboSource['names'],
+): string | undefined {
   const twice = duplicates({ cd: layout.cd, qs: layout.qs })
   if (twice.length === 0) return undefined
-  const names = twice.map(({ skill }) => skills[skill]?.name ?? skill)
+  const names = twice.map(({ skill }) => skillName({ file: { skills }, names: numbers }, skill))
   const [{ slots }] = twice
   if (names.length === 1) {
     return `${names[0]} is in ${slots.length === 2 ? 'two' : slots.length} cooldown slots.`

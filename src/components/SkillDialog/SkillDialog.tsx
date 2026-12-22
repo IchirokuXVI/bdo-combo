@@ -3,6 +3,7 @@ import { listed } from '../../data/format.ts'
 import { kindOf } from '../../data/layoutEditing.ts'
 import { miniatureView } from '../../data/miniatureView.ts'
 import { Button } from '../Button/Button.tsx'
+import { Message } from '../Message/Message.tsx'
 import { LayoutMiniature, type MiniatureSlot } from '../LayoutMiniature/LayoutMiniature.tsx'
 import { SkillIcon } from '../SkillIcon/SkillIcon.tsx'
 import { TextField } from '../TextField/TextField.tsx'
@@ -11,11 +12,13 @@ import styles from './SkillDialog.module.scss'
 
 /** A skill a slot can show. */
 export type SkillChoice = {
+  /** What the slot saves: the skill's code, or its number as text for a class with no research. */
   code: string
   name: string
+  /** Without it the code is drawn in its place. */
   icon?: string
-  /** Whether the game lets it go in a quickslot. */
-  quickslot: boolean
+  /** Whether the game lets it go in a quickslot. Left out: the app does not know, and lists it. */
+  quickslot?: boolean
 }
 
 export type SkillDialogProps = {
@@ -23,8 +26,13 @@ export type SkillDialogProps = {
   slot: string
   /** Every slot of the layout, for the map and for where each skill is. */
   slots: readonly MiniatureSlot[]
-  /** Every skill of the class. A quickslot lists only those that fit one. */
-  skills: readonly SkillChoice[]
+  /**
+   * Every skill of the class. A quickslot lists only those that fit one.
+   * Left out while they are still being read, and when that failed.
+   */
+  skills?: readonly SkillChoice[]
+  /** Given when the skills could not be read: the window says so, and "Try again" reads them again. */
+  onReadAgain?: () => void
   onChoose: (code: string) => void
   /** Takes the slot off the layout. */
   onRemove: () => void
@@ -47,19 +55,24 @@ function whereIs(code: string, slot: string, slots: readonly MiniatureSlot[]) {
 /**
  * Chooses the skill of one slot of an unlocked layout, or takes the slot away
  * (mocks 30 and 33): a search, a map with the slot marked, and every skill
- * that fits the slot, with the slots it is already in.
+ * that fits the slot, with the slots it is already in. For a class the app
+ * has no research for, it lists every skill by name and says that it does
+ * not know which of them fit a quick slot. While those skills are read it
+ * says so, and when that failed it offers to try again.
  */
 export function SkillDialog({
   slot,
   slots,
   skills,
+  onReadAgain,
   onChoose,
   onRemove,
   onClose,
 }: SkillDialogProps) {
   const [search, setSearch] = useState('')
   const quick = kindOf(slot) === 'qs'
-  const fitting = skills.filter((skill) => !quick || skill.quickslot)
+  const fitting = (skills ?? []).filter((skill) => !quick || skill.quickslot !== false)
+  const notKnown = quick && fitting.some((skill) => skill.quickslot === undefined)
   const wanted = search.trim().toLowerCase()
   const found = fitting.filter(({ name }) => name.toLowerCase().includes(wanted))
 
@@ -77,7 +90,11 @@ export function SkillDialog({
         <div className={styles.search}>
           <p className={styles.details}>
             Choose the skill this slot shows.
-            {quick && ' Only skills that work from a quick slot are listed.'}
+            {quick &&
+              fitting.length > 0 &&
+              (notKnown
+                ? ' The app does not know which of these the game allows in a quick slot.'
+                : ' Only skills that work from a quick slot are listed.')}
           </p>
           {fitting.length > 0 && (
             <TextField label="Search skills" value={search} onChange={setSearch} />
@@ -118,11 +135,25 @@ export function SkillDialog({
               )
             })}
           </ul>
+        ) : skills === undefined && onReadAgain ? (
+          <Message
+            kind="problem"
+            title="The skills of this class could not be read."
+            action={
+              <Button kind="other" onClick={onReadAgain}>
+                Try again
+              </Button>
+            }
+          >
+            Check your connection, then try again. If it keeps failing, reload the page.
+          </Message>
         ) : (
           <p className={styles.none} role="status">
-            {fitting.length === 0
-              ? 'No skills for this class yet.'
-              : `No skill has "${search.trim()}" in its name.`}
+            {skills === undefined
+              ? 'Reading the skills of this class'
+              : fitting.length === 0
+                ? 'No skills for this class yet.'
+                : `No skill has "${search.trim()}" in its name.`}
           </p>
         )}
       </div>

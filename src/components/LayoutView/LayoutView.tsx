@@ -195,7 +195,10 @@ function slotLabel(slot: ViewSlot, texts: boolean, play?: SlotPlay) {
   const text = texts && slot.text ? `, ${slot.text}` : ''
   const twice = slot.times ? `, in ${slot.times} cooldown slots` : ''
   const hotkey = slot.hotkey ? `, ${slot.hotkey}` : ''
-  const name = `${slot.name}, ${slot.skillName ?? 'no skill yet'}${hotkey}${text}${twice}`
+  // A skill with no icon has its code or number drawn: the label says what
+  // is drawn, right after the slot's name, as the two are read on the icon.
+  const drawn = slot.skill && !slot.icon && slot.skill !== slot.skillName ? `, ${slot.skill}` : ''
+  const name = `${slot.name}${drawn}, ${slot.skillName ?? 'no skill yet'}${hotkey}${text}${twice}`
   if (play?.current) return `${name}, pressed now`
   if (play?.seconds !== undefined) return `${name}, ${play.seconds} s of cooldown left`
   return name
@@ -573,6 +576,17 @@ export function LayoutView({
         }
         const content = (
           <>
+            {/*
+              Before the icon and apart from it, as in the label: "C1, 2124, …"
+              for a skill with no icon. The space is not drawn.
+            */}
+            {editing && !(slot.hotkey && wordsFit) && (
+              <>
+                <span aria-hidden="true" className={styles.name}>
+                  {slot.name}
+                </span>{' '}
+              </>
+            )}
             {slot.skill ? (
               <SkillIcon code={slot.skill} src={slot.icon} size="fill" />
             ) : (
@@ -585,11 +599,6 @@ export function LayoutView({
                 style={{ '--left': `${(state.left ?? 0) * 100}%` } as CSSProperties}
               >
                 {state.seconds}
-              </span>
-            )}
-            {editing && !(slot.hotkey && wordsFit) && (
-              <span aria-hidden="true" className={styles.name}>
-                {slot.name}
               </span>
             )}
             {/* The label says it in words. */}

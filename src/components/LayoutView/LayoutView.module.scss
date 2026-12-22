@@ -118,6 +118,8 @@
 
 .name {
   position: absolute;
+  // Over the cooldown, which is drawn after it.
+  z-index: 1;
   bottom: calc(-1 * var(--line-1));
   left: 50%;
   @include title-font(var(--text-14));

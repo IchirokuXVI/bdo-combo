@@ -97,10 +97,27 @@ export type ComboSource = {
   /** Its skills.json; a class without one has no DPS (decision 0031). */
   skillData?: SkillDataFile
   /**
-   * Skill number → name, for the saved combos of a class with no
-   * combos.json: from skill-classes.json, once that table is loaded.
+   * Skill number → name, for the saved combos and layouts of a class with
+   * no combos.json: from skill-classes.json, once that table is loaded.
    */
   names?: Readonly<Record<string, string>>
+  /**
+   * The skills of a class with no combos.json, one for each skill
+   * (app-screens.md, "Which skills a class and spec has"): what a slot of
+   * a layout can be given. From skill-classes.json, once it is loaded.
+   */
+  listed?: readonly { no: number; name: string }[]
+}
+
+/**
+ * A skill's name, wherever the app shows one. With none in the files, what
+ * is saved: its number or code (decision 0027).
+ */
+export function skillName(
+  source: Pick<ComboSource, 'names'> & { file: Pick<CombosFile, 'skills'> },
+  code: string,
+): string {
+  return source.file.skills[code]?.name ?? source.names?.[code] ?? code
 }
 
 export const COMBO_SOURCES: readonly ComboSource[] = [

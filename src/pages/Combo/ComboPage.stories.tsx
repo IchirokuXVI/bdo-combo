@@ -19,6 +19,7 @@ import {
   type SavedRecord,
 } from '../../data/savedRecords.ts'
 import { changeItems } from '../../data/changeLists.ts'
+import { loadSkillTable, type SkillTable } from '../../data/skillVersions.ts'
 import { comboPageData, layoutPageData } from '../../data/comboPage.ts'
 import { sampleFace } from '../../components/CharacterCard/sampleFace.ts'
 import {
@@ -289,25 +290,39 @@ const shipped = LAYOUTS.layouts.find((one) => one.id === 'ninja-succession:c1')!
 const link = LAYOUTS.links.find((one) => one.layout === shipped.id)!
 const copy = saveLayout([], shipped, { name: 'My map', characters: [] }, make, link)
 
-function SavedLayout(props: ComboPageProps & { records: readonly SavedRecord[]; full?: boolean }) {
-  const { records: start, full, ...rest } = props
+function SavedLayout(
+  props: ComboPageProps & {
+    records: readonly SavedRecord[]
+    full?: boolean
+    /** The table of every skill, for a layout of a class with no research. */
+    table?: SkillTable
+  },
+) {
+  const { records: start, full, table, ...rest } = props
   const [records, setRecords] = useState(start)
   const { id } = start[0]
-  const page = useSavedPage(records, id, (layoutId, slots) => {
-    if (full) return 'full'
-    const written = new Map(
-      changeSlots(records, layoutId, slots, make.now).map((record) => [record.id, record]),
-    )
-    setRecords(records.map((record) => written.get(record.id) ?? record))
-    return undefined
-  })!
+  const page = useSavedPage(
+    records,
+    id,
+    (layoutId, slots) => {
+      if (full) return 'full'
+      const written = new Map(
+        changeSlots(records, layoutId, slots, make.now).map((record) => [record.id, record]),
+      )
+      setRecords(records.map((record) => written.get(record.id) ?? record))
+      return undefined
+    },
+    undefined,
+    table,
+  )!
+  const { name } = page.item.data
   return (
     <ComboPage
       {...rest}
       {...page.data}
       back={{ href: '#/library', label: 'Back to Library' }}
       saving={{
-        task: { kind: 'edit', item: 'layout', name: 'My map', class: 'Ninja', characters: [] },
+        task: { kind: 'edit', item: 'layout', name, class: page.data.class, characters: [] },
         characters: [],
         onSave: fn((): NotSavedReason | undefined => undefined),
       }}
@@ -335,6 +350,52 @@ export const DuplicateSkill = meta.story({
   name: 'The same skill twice',
   args: onLayoutTab,
   render: (args) => <SavedLayout {...args} records={twice} />,
+})
+
+// A layout of Kunoichi, Awakening, a class the app has no research for: its
+// slots hold skill numbers of skill-classes.json. 2124 is Sah Spree of Sonan
+// IV, 3121 Absolute: Black Moonlight (research-data-files.md), 2128 Halo.
+const kunoichi = newLayout(
+  { name: 'Kunoichi map', class: 'Kunoichi', spec: 'Awakening', characters: [] },
+  make,
+)
+const numbered = (second: string) =>
+  changeSlots(
+    [kunoichi],
+    kunoichi.id,
+    {
+      cd: [
+        { slot: 0, skill: '2124', dx: -150, dy: -25 },
+        { slot: 1, skill: second, dx: -75, dy: -25 },
+      ],
+      qs: [{ slot: 1, skill: '2128', dx: 25, dy: -25 }],
+    },
+    make.now,
+  )
+const withTable = [async () => ({ table: await loadSkillTable() })]
+
+/**
+ * A layout of a class with no research: each slot shows its skill's number
+ * where an icon would be, and its name everywhere a name is shown. No input
+ * and no cooldown in the list.
+ */
+export const NoResearchLayout = meta.story({
+  name: 'Layout of a class with no research',
+  args: onLayoutTab,
+  loaders: withTable,
+  render: (args, { loaded }) => (
+    <SavedLayout {...args} records={numbered('3121')} table={loaded.table} />
+  ),
+})
+
+/** The same skill number in two cooldown slots: the message names the skill. */
+export const NoResearchDuplicate = meta.story({
+  name: 'Class with no research, the same skill twice',
+  args: onLayoutTab,
+  loaders: withTable,
+  render: (args, { loaded }) => (
+    <SavedLayout {...args} records={numbered('2124')} table={loaded.table} />
+  ),
 })
 
 const pointer = (x: number, y: number) => ({ pointerId: 1, button: 0, clientX: x, clientY: y })

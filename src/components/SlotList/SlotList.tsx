@@ -83,15 +83,23 @@ export function SlotList({ title, slots, editing, action }: SlotListProps) {
       </div>
       <ul className={styles.list}>
         {slots.map((slot) => {
+          // A skill with no name of its own shows its code or number as its
+          // name: the box beside it stays empty, so it is not there twice.
+          const named = slot.skill !== undefined && slot.skill.name !== slot.skill.code
+          // With no icon the code or number is drawn in the box: the button's name says it too.
+          const drawn = named && !slot.skill?.icon
           const content = (
             <>
               {slot.skill ? (
-                <SkillIcon code={slot.skill.code} src={slot.skill.icon} size="list" />
+                // Apart from the skill's name. The space is not drawn.
+                <>
+                  <SkillIcon code={named ? slot.skill.code : ''} src={slot.skill.icon} size="list" />{' '}
+                </>
               ) : (
                 <span aria-hidden="true" className={styles.empty} />
               )}
               <span id={`${id}${slot.name}text`} className={styles.text}>
-                <span>{text(slot, editing !== undefined)}</span>
+                <span>{text(slot, editing !== undefined)}</span>{' '}
                 <span className={styles.note}>{note(slot)}</span>
               </span>
             </>
@@ -106,7 +114,15 @@ export function SlotList({ title, slots, editing, action }: SlotListProps) {
                   type="button"
                   className={`${styles.choose} ${slot.alsoIn ? styles.twice : ''}`}
                   aria-current={slot.name === editing.selected || undefined}
-                  aria-labelledby={`${id}${slot.name} ${id}${slot.name}text`}
+                  // The drawn code is decoration to a screen reader, so the name is
+                  // written out with it: "C1 2124 Sah Spree of Sonan IV Also in slot C2".
+                  {...(drawn
+                    ? {
+                        'aria-label': [slot.name, slot.skill?.code, text(slot, true), note(slot)]
+                          .filter(Boolean)
+                          .join(' '),
+                      }
+                    : { 'aria-labelledby': `${id}${slot.name} ${id}${slot.name}text` })}
                   onClick={() => editing.onPress(slot.name)}
                 >
                   {content}
