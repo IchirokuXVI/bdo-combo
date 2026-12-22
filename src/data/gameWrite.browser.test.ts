@@ -38,7 +38,8 @@ async function names(folder: FileSystemDirectoryHandle) {
 const change = async (handle: FileSystemFileHandle) => ({
   file: await readGameFile(handle),
   text: text(AFTER),
-  copyName: '1000001 gamevariable.xml',
+  copyName: 'account 1000001 gamevariable.xml',
+  home: 'UserCache\\1000001',
   what: "the account's file",
 })
 const night = new Date(2026, 11, 22, 21, 14, 5)
@@ -57,7 +58,7 @@ test('the copy holds the bytes the file had before the write', async () => {
   const result = await writeGameFiles([await change(handle)], backups, night)
   expect(result).toEqual({ kind: 'written', copy: '2026-12-22 21-14-05' })
   const copy = await backups.getDirectoryHandle('2026-12-22 21-14-05')
-  expect(await bytesOf(copy, '1000001 gamevariable.xml')).toEqual(BEFORE)
+  expect(await bytesOf(copy, 'account 1000001 gamevariable.xml')).toEqual(BEFORE)
   expect(await bytesOf(root, 'gamevariable.xml')).toEqual(AFTER)
 })
 

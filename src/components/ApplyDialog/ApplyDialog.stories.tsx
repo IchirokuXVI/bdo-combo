@@ -204,6 +204,8 @@ export const WriteFailed = meta.story({
       unchecked: false,
       written: ["the account's file"],
       copy: COPY,
+      copyName: 'character 2000001 gameVariable.xml',
+      home: 'the folder of character 2000001, inside UserCache\\1000001',
     }),
   },
   play: async ({ canvas, userEvent }) => {
@@ -225,13 +227,17 @@ export const WrittenButNotChecked = meta.story({
       unchecked: true,
       written: [],
       copy: COPY,
+      copyName: 'account 1000001 gamevariable.xml',
+      home: 'UserCache\\1000001',
     }),
   },
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('checkbox', closed))
     await userEvent.click(canvas.getByRole('button', apply))
     await expect(await canvas.findByRole('alert')).toHaveTextContent(
-      "The account's file was written, but the app could not check it.",
+      "The account's file was written, but the app could not check it." +
+        'It may not hold what was meant. No other game file was changed. Before you start the game, put the copy back: ' +
+        `"account 1000001 gamevariable.xml" from ${COPY}, as "gamevariable.xml" in UserCache\\1000001.`,
     )
   },
 })

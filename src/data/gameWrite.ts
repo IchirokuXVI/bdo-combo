@@ -21,8 +21,10 @@ export type FileChange = {
   file: ReadGameFile
   /** The new text, one character for each byte. */
   text: string
-  /** The account's or the character's number, then the file's own name: `1000001 gamevariable.xml`. */
+  /** What it is, its number, then the file's own name: `account 1000001 gamevariable.xml`. */
   copyName: string
+  /** Where the file is, for putting its copy back: `UserCache\1000001`. */
+  home: string
   /** What the file is, for a message: "the account's file". */
   what: string
 }
@@ -39,7 +41,16 @@ export type WriteResult =
    * back as it was meant (`unchecked`). `written`: those written and checked
    * before it.
    */
-  | { kind: 'failed'; failed: string; unchecked: boolean; written: readonly string[]; copy: string }
+  | {
+      kind: 'failed'
+      failed: string
+      unchecked: boolean
+      written: readonly string[]
+      copy: string
+      /** The copy of the file that failed, and where that file is, to put it back. */
+      copyName: string
+      home: string
+    }
 
 /** The newest folders of copies kept (decision 0041, row 8). */
 const KEPT = 10
@@ -92,6 +103,10 @@ async function newCopyFolder(backups: FileSystemDirectoryHandle, now: Date) {
   return { name, folder: await backups.getDirectoryHandle(name, { create: true }) }
 }
 
+/** One write at a time, in every tab: each gets a folder of copies of its own. */
+const locked = <T>(work: () => Promise<T>): Promise<T> =>
+  navigator.locks.request('bdo-combo:game-backups', work) as Promise<T>
+
 /**
  * Writes game files, each after a copy of what it held. Nothing is written
  * when a file changed since it was read, or when a copy could not be made
@@ -99,7 +114,17 @@ async function newCopyFolder(backups: FileSystemDirectoryHandle, now: Date) {
  * oldest first, only after a write that went well, and never the copy of
  * that write.
  */
-export async function writeGameFiles(
+export function writeGameFiles(
+  changes: readonly FileChange[],
+  backups: FileSystemDirectoryHandle,
+  now: Date,
+): Promise<WriteResult> {
+  // Under the lock the folder of the copies is always a new one, so a copy
+  // that fails only ever removes a folder this write made.
+  return locked(() => writeFiles(changes, backups, now))
+}
+
+async function writeFiles(
   changes: readonly FileChange[],
   backups: FileSystemDirectoryHandle,
   now: Date,
@@ -123,11 +148,12 @@ export async function writeGameFiles(
   }
 
   const written: string[] = []
-  for (const { file, text, what } of changes) {
+  for (const { file, text, what, copyName: as, home } of changes) {
     try {
       await write(file.handle, text)
     } catch (error) {
-      return { kind: 'failed', failed: what, unchecked: error instanceof Unchecked, written, copy }
+      const unchecked = error instanceof Unchecked
+      return { kind: 'failed', failed: what, unchecked, written, copy, copyName: as, home }
     }
     written.push(what)
   }
