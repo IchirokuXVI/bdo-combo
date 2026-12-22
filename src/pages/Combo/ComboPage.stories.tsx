@@ -669,3 +669,30 @@ export const ImportKeybinds = meta.story({
     await expect(canvas.getByRole('button', { name: 'Save changes' })).toBeEnabled()
   },
 })
+
+/**
+ * Not connected: the user chose a file, then looked at Connect folder and
+ * cancelled. The file and its keys are still there.
+ */
+export const ImportKeepsTheFile = meta.story({
+  name: 'Import my keybinds keeps the file over Connect folder',
+  args: onLayoutTab,
+  render: (args) => <SavedLayout {...args} records={copy} />,
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Import my keybinds' }))
+    await userEvent.upload(
+      canvas.getByLabelText("Choose the character's gameVariable.xml", { selector: 'input' }),
+      new File(['<ShortcutKey Version="15"/>'], 'gameVariable.xml'),
+    )
+    await canvas.findByText('gameVariable.xml, 1 KB')
+    await userEvent.click(canvas.getByRole('button', { name: 'Connect folder' }))
+    await userEvent.click(
+      within(canvas.getByRole('dialog', { name: "Keep a copy in the game's folder" })).getByRole(
+        'button',
+        { name: 'Cancel' },
+      ),
+    )
+    await expect(canvas.getByText('gameVariable.xml, 1 KB')).toBeVisible()
+    await expect(canvas.getByRole('button', { name: 'Import keybinds' })).toBeEnabled()
+  },
+})

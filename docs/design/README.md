@@ -51,7 +51,10 @@ approved and stays the target for the dialog with a character chosen; in the
 built dialog the table's title is "Keys of the quick slots on this layout".
 Screen 73 is the dialog with no folder, after the user chose a file. Screen
 74 is not a page of the app: it collects the other states of the dialog.
-Screen 75 is the dialog on a phone, which has no folder.
+Screen 75 is the dialog at the width of a phone. A phone cannot reach it:
+it has no Unlock, and the button shows only while the layout is unlocked.
+It shows when a wide window with the layout unlocked is made narrower than
+768 px.
 
 The combos, layouts and numbers shown are examples. Some of them (Easy loop,
 Cancel loop and others) are no longer in the data. Real content comes from
