@@ -103,8 +103,9 @@ export function applyKeys(text: string, keys: SlotKeys | undefined): Changed {
   if ('refused' in block) return block
   const { lines, at } = block
   for (const [number, key] of wanted) {
-    const slot = Number(number)
-    if (!Number.isInteger(slot) || slot < 1 || slot > SLOTS_OF_EACH_KIND) {
+    // Only the plain numbers 1 to 20: "01" is not a second name for slot 1.
+    const slot = /^([1-9]|1\d|20)$/.test(number) ? Number(number) : undefined
+    if (slot === undefined) {
       return { refused: `The layout has a key for a quick slot (number ${number}) the game does not have.` }
     }
     const name = slotName('qs', slot)
@@ -114,7 +115,7 @@ export function applyKeys(text: string, keys: SlotKeys | undefined): Changed {
       return { refused: `${names[0]} and ${names[1]} have the same key.` }
     }
     if (!canBeSet(key)) return { refused: `${name} has a key the game does not accept.` }
-    const type = inputType(Number(number))
+    const type = inputType(slot)
     const found = entryLines(lines, at, `ShortcutKey_Action_Key InputType="${type}"`)
     if (found.length !== 1) return { refused: notOnce(found.length, `the key of ${name}`, type) }
     const withAlt = withAttribute(lines[found[0]], 'Alt', key.alt ? 'true' : 'false')

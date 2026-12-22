@@ -36,6 +36,23 @@ const meta = preview.meta({
 /** The second one is not available. */
 export const OneChosen = meta.story({ name: 'One chosen' })
 
+/** Mock 69: the question shows, and short options share a row. */
+export const QuestionShownSideBySide = meta.story({
+  name: 'Question shown, side by side',
+  args: {
+    label: 'Which game layout should it overwrite?',
+    shown: true,
+    beside: true,
+    options: [
+      { id: 'general', label: 'General (in use)' },
+      { id: 'preset1', label: 'Preset 1' },
+      { id: 'preset2', label: 'Preset 2' },
+      { id: 'preset3', label: 'Preset 3' },
+    ],
+    value: 'general',
+  },
+})
+
 export const ChooseAnother = meta.story({
   name: 'Choose another',
   play: async ({ args, canvas, userEvent }) => {

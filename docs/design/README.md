@@ -8,7 +8,7 @@ Where the design and a spec disagree, the spec wins.
 ## Reading it
 
 - **To look at it:** open a page in a browser. Make the window 1440 px wide,
-  390 for the phone pages (15, 16, 25, 50, 51, 52, 59, 68), or 844 x 390 for page 26.
+  390 for the phone pages (15, 16, 25, 50, 51, 52, 59, 68, 72), or 844 x 390 for page 26.
 - **To build from it:** read the page's HTML. Spacing and layout are in the
   styles; shared values are in
   [design-standard.md](../../specs/design-standard.md). Build shared
@@ -30,6 +30,17 @@ states of the combo builder; where they differ from 5 and 20 to 22 (the
 header, the order of Buffs and Checks, how the combo's icons are laid out),
 60 to 68 win. In 65 Ninja Step and Ankle Cutter are drawn with their codes;
 the app shows the icon where it has one.
+
+Screens 69 to 72 are Apply layout as it is built. They were drawn while the
+owner was away, from [decision 0041](../../specs/decisions/0041-applying-a-layout-and-importing-keys.md),
+which is `proposed`: the owner has not approved them yet. Screen 69 replaces
+screen 8: a page cannot see whether the game runs, so a tick box asks
+([decision 0033](../../specs/decisions/0033-game-folder-from-the-browser.md)).
+Screen 8 stays in the folder until the owner approves 69. Where 69 differs
+from 7 (General chosen at the start, the two choices off, the spacing, the
+screen, the tick box, the longer summary), 69 wins. Screen 71 is not a page
+of the app: it collects the states of the dialog and the message in the
+Library.
 
 The combos, layouts and numbers shown are examples. Some of them (Easy loop,
 Cancel loop and others) are no longer in the data. Real content comes from
@@ -64,7 +75,7 @@ Every screen also needs [app-screens.md](../../specs/app-screens.md),
 | Characters | 43, 44, 45, 52, 58, 59 | 0033, 0034, 0038 |
 | Backups | 46, 47, 48, 49, 51 | 0032 |
 | Library, phone | 50 | 0012, 0034 |
-| Applying a layout | 7, 8, 32 | 0012, 0014, 0020 |
+| Applying a layout | 7, 8, 32, 69, 70, 71, 72 | 0012, 0014, 0020, 0033, 0041 (`proposed`) |
 | Importing keybinds | 28 | 0014 |
 | Changing the combo or the layout | 9, 17 | 0013 |
 | Combo builder | 5, 20, 21, 22, 60 to 68 | 0013, 0016, 0039, 0040 |

@@ -16,6 +16,8 @@ export type DialogProps = {
   actionUnavailable?: boolean
   /** A `Button` at the left of the bottom row, such as "Not set". */
   otherAction?: ReactNode
+  /** What the other button says, when "Cancel" would be wrong: "Close" once the action is done. */
+  cancel?: string
   /** As wide as a `WideDialog`, for a question that needs the room, such as a keyboard. */
   wide?: boolean
   /** Called by the main button, and by Enter in a text field. */
@@ -38,6 +40,7 @@ export function Dialog({
   action,
   actionUnavailable,
   otherAction,
+  cancel = 'Cancel',
   wide,
   onAction,
   onClose,
@@ -61,7 +64,7 @@ export function Dialog({
         <div className={styles.buttons}>
           {otherAction && <span className={styles.otherAction}>{otherAction}</span>}
           <Button kind="other" onClick={onClose}>
-            Cancel
+            {cancel}
           </Button>
           {actionUnavailable ? (
             <span className={styles.unavailableAction}>

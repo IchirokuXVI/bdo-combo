@@ -84,3 +84,15 @@ export const OpenAndClose = meta.story({
     await expect(opener).toHaveFocus()
   },
 })
+
+/** After the action is done, the other button closes: "Close", not "Cancel". */
+export const DoneWithClose = meta.story({
+  name: 'Done, with Close',
+  args: {
+    title: 'Apply layout',
+    details: 'C1: community combo',
+    children: <span>2 files were downloaded.</span>,
+    action: 'Download',
+    cancel: 'Close',
+  },
+})

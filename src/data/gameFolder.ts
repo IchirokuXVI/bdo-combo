@@ -1,6 +1,7 @@
 // The connection to the game's settings folder (decision 0033): choosing it,
 // remembering it, and its state, which the Library shows. The copying itself
-// is in `folderCopy.ts`.
+// is in `folderCopy.ts`, and the writing of a game file in `gameWrite.ts`. The
+// folder's handle never leaves this module.
 import { useSyncExternalStore } from 'react'
 import { dataFolder, type DataFolder, type KeptSnapshot } from './dataFolder.ts'
 import {
@@ -12,7 +13,19 @@ import {
 } from './folderCopy.ts'
 import { findClass, loadSkillClasses } from './characterClass.ts'
 import { keepFound } from './foundCharacters.ts'
+import { readScreen, type Screen } from './accountFile.ts'
+import { newTexts, type ApplyChoices, type ApplyLayout } from './applyLayout.ts'
 import {
+  readGameFile,
+  writeGameFiles,
+  type FileChange,
+  type ReadGameFile,
+  type WriteResult,
+} from './gameWrite.ts'
+import {
+  accountFiles,
+  characterFiles,
+  gameOption,
   isGameFolder,
   readCharacters,
   readFace,
@@ -209,6 +222,138 @@ export async function gameCharacters(): Promise<FoundCharacter[]> {
 export const gameFace = (number: string) => readFace(game!, number)
 export const gameKeys = (character: GameCharacter) => readKeys(game!, character)
 export const keptSnapshots = async (): Promise<KeptSnapshot[]> => (await openData()).readSnapshots()
+
+// ------------------------------------------------------ applying a layout
+
+const BACKUPS_FOLDER = 'game-backups'
+
+/** Where the copies of the game's files are, as a message names it. */
+export const copyPath = (copy: string) => `${DATA_FOLDER}\\${BACKUPS_FOLDER}\\${copy}`
+
+/**
+ * The account files as they were when the Apply layout dialog opened. A
+ * write refuses when one changed since then: the game writes its account
+ * file when it closes (decision 0033, point 4).
+ */
+let accountsRead: Map<string, ReadGameFile> | undefined
+
+async function readAccounts() {
+  const read = new Map<string, ReadGameFile>()
+  for (const [account, handle] of await accountFiles(game!)) {
+    read.set(account, await readGameFile(handle))
+  }
+  return read
+}
+
+/**
+ * Called when the Apply layout dialog opens: reads the account files, to
+ * compare them before a write, and gives the game's screen from
+ * `GameOption.txt`, or nothing when it has no size.
+ */
+export async function readGame(): Promise<Screen | undefined> {
+  accountsRead = undefined
+  accountsRead = await readAccounts()
+  const option = await gameOption(game!)
+  return option === undefined ? undefined : readScreen(option)
+}
+
+export type ApplyRequest = ApplyLayout & {
+  choices: ApplyChoices
+  /** Whose slots and keys are written, when a choice asks for them. */
+  character?: GameCharacter
+}
+
+export type Applied =
+  /** `copy`: the folder of the copies, as `copyPath` gives it. */
+  | { kind: 'applied'; copy: string }
+  /** The files already hold all of it. Nothing was written. */
+  | { kind: 'same' }
+  /** A check refused, with the reason. Nothing was written. */
+  | { kind: 'refused'; text: string }
+  | Exclude<WriteResult, { kind: 'written' }>
+
+const isAsRead = async (file: ReadGameFile) => {
+  const again = await readGameFile(file.handle)
+  return again.text === file.text && again.modified === file.modified
+}
+
+async function apply({ layout, skills, choices, character }: ApplyRequest): Promise<Applied> {
+  const accounts = accountsRead ?? (await readAccounts())
+  // With no character, the account played last: its file changed last.
+  const account = character
+    ? accounts.get(character.account)
+    : [...accounts.values()].sort((a, b) => b.modified - a.modified)[0]
+  if (!account) {
+    return { kind: 'refused', text: "The account's file was not found in the game's folder." }
+  }
+
+  let own: ReadGameFile | undefined
+  if (choices.cooldown || choices.quick) {
+    if (!character) return { kind: 'refused', text: 'Choose a character first.' }
+    const found = await characterFiles(game!, character)
+    if (found.length !== 1) {
+      const text =
+        found.length === 0
+          ? "The file of this character was not found in the game's folder."
+          : `This character has ${found.length} files in the game's folder. The app writes only when there is one.`
+      return { kind: 'refused', text }
+    }
+    own = await readGameFile(found[0])
+  }
+
+  const texts = newTexts({ layout, skills }, choices, {
+    account: account.text,
+    character: own?.text,
+  })
+  if ('refused' in texts) return { kind: 'refused', text: texts.refused }
+
+  const changes: FileChange[] = []
+  if (texts.account !== account.text) {
+    changes.push({
+      file: account,
+      text: texts.account,
+      copyName: `account ${account.handle.name}`,
+      what: "the account's file",
+    })
+  }
+  if (own && character && texts.character !== undefined && texts.character !== own.text) {
+    changes.push({
+      file: own,
+      text: texts.character,
+      copyName: `${character.number} ${own.handle.name}`,
+      what: "the character's file",
+    })
+  }
+  if (changes.length === 0) {
+    return (await isAsRead(account)) ? { kind: 'same' } : { kind: 'changed' }
+  }
+  // A file with nothing to write is compared too: all of it was worked out from what was read.
+  if (changes.length === 1 && own && !(await isAsRead(changes[0].file === own ? account : own))) {
+    return { kind: 'changed' }
+  }
+
+  const data = await game!.getDirectoryHandle(DATA_FOLDER, { create: true })
+  const backups = await data.getDirectoryHandle(BACKUPS_FOLDER, { create: true })
+  const result = await writeGameFiles(changes, backups, new Date())
+  if (result.kind === 'written') return { kind: 'applied', copy: copyPath(result.copy) }
+  return result.kind === 'failed' ? { ...result, copy: copyPath(result.copy) } : result
+}
+
+/**
+ * Writes a layout into the game's files: read, work out, read again and
+ * refuse if a file changed, copy, write (specs/applying-a-layout.md, "The
+ * write"). Called only by the Apply layout action. After it, the files are
+ * read anew for the next write.
+ */
+export async function applyToGame(request: ApplyRequest): Promise<Applied> {
+  try {
+    return await apply(request)
+  } catch {
+    return { kind: 'refused', text: "The game's folder could not be read. Nothing was written." }
+  } finally {
+    accountsRead = undefined
+  }
+}
 
 /** The state of the folder, drawn again whenever it changes. */
 export function useFolder(): FolderState {

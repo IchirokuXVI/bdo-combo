@@ -17,6 +17,8 @@ export type CardProps = {
   picture: ReactNode
   /** Who uses a saved item: "For Sample Ninja A" or "No character". */
   characters?: string
+  /** Why something cannot be done with it, then how to fix it (mock 32). */
+  problem?: { what: string; fix: string }
   /** The numbers at the bottom, in order. */
   numbers?: readonly CardNumber[]
   /** The card's buttons, right of the numbers, such as Save. */
@@ -43,6 +45,7 @@ export function Card({
   details,
   picture,
   characters,
+  problem,
   numbers = [],
   actions,
   href,
@@ -72,6 +75,11 @@ export function Card({
           <h2 className={styles.name}>{name}</h2>
           <p className={styles.details}>{details}</p>
           {characters && <p className={styles.characters}>{characters}</p>}
+          {problem && (
+            <p className={styles.problem}>
+              <strong>{problem.what}</strong> {problem.fix}
+            </p>
+          )}
         </div>
         <div className={styles.bottom}>
           {numbers.length > 0 && (

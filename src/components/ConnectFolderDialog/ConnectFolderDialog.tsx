@@ -34,8 +34,10 @@ export function ConnectFolderDialog({ failed, onChoose, onClose }: ConnectFolder
         <div className={styles.part}>
           <dt>What the app writes</dt>
           <dd>
-            Your saved items and backups, only in a new folder of its own:
+            Your saved items and backups, in a new folder of its own:
             <span className={styles.path}>Documents\Black Desert\bdo-combo-data</span>
+            A game file only when you apply a layout, after it kept a copy of that file there.
+            Nothing else.
           </dd>
         </div>
         <div className={styles.part}>

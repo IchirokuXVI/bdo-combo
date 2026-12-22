@@ -13,7 +13,8 @@ import {
   type LayoutsFile,
   type Link,
 } from './researchData.ts'
-import { isSavedId } from './links.ts'
+import { applyFacts, cannotApply, type ApplyLayout } from './applyLayout.ts'
+import { cardLink, isSavedId, ownLinks } from './links.ts'
 import { nameOrClass, type Character } from './knownCharacters.ts'
 import { skillNames, type SkillTable } from './skillVersions.ts'
 import {
@@ -109,6 +110,28 @@ export function everyFile(records: readonly SavedRecord[], table?: SkillTable) {
   return { sources, layoutsFile: { ...layoutsFile, links } }
 }
 
+/** The layout a saved item applies: its own, or the one on a combo's card. */
+function layoutOf(
+  { id, kind }: SavedItem,
+  { layouts, links }: LayoutsFile,
+): ApplyLayout | undefined {
+  const layoutIs =
+    kind === 'layout'
+      ? layoutId({ saved: id })
+      : cardLink(ownLinks(links, 'combo', comboId({ saved: id })))?.layout
+  const layout = layouts.find((one) => one.id === layoutIs)
+  return layout && { layout, skills: sourceFor(layout.class, layout.spec).file.skills }
+}
+
+/** What Apply layout writes for a saved item, or nothing when it has no layout. */
+export function layoutToApply(
+  records: readonly SavedRecord[],
+  recordId: string,
+): ApplyLayout | undefined {
+  const item = savedItems(records).find((one) => one.id === recordId)
+  return item && layoutOf(item, savedFiles(records).layoutsFile)
+}
+
 /**
  * What the Library lists, the item changed last first. `characters` are
  * those the app knows: a card says who an item is for.
@@ -127,12 +150,20 @@ export function libraryItems(
     browseItems(savedSources, layoutsFile).map((item) => [item.key, item]),
   )
   const names = new Map(characters.map((one) => [one.id, nameOrClass(one)]))
-  return savedItems(records).map(({ id, kind, data }) => {
+  return savedItems(records).map((item) => {
+    const { id, kind, data } = item
     const key =
       kind === 'combo' ? `combo:${comboId({ saved: id })}` : `layout:${layoutId({ saved: id })}`
+    const applied = layoutOf(item, layoutsFile)
     return {
       ...cards.get(key)!,
       recordId: id,
+      apply: applied && {
+        layout: applied.layout.name,
+        ...(kind === 'combo' && { from: data.name }),
+        facts: applyFacts(applied),
+        cannot: cannotApply(applied),
+      },
       linkedSaved: linked.includes(id),
       characterIds: data.characters,
       characterNames: data.characters.flatMap((character) => names.get(character) ?? []),

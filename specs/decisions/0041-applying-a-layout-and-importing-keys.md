@@ -45,9 +45,16 @@ Each row is one default. None is binding until the owner accepts this record.
 | 19 | What Connect folder says | Changed to say that a game file is written only when the user applies a layout, after a copy |
 | 20 | A slot of the character that the layout does not use, with a contents choice ticked | Kept as it is, a skill or an item. Only the slots the layout gives a skill are written. The positions hide the others |
 | 21 | Ankle Cutter, Ghost Step and Alert Stance | No number in `combos.json`. The research has a BDO Codex id for each (3112, 920, 6797), but none was ever written into a slot, and `ui_write_slots.py` has none |
+| 22 | The account whose layout is written, when no character is chosen | The account whose `gamevariable.xml` changed last: the one played last. With a character, that character's account |
+| 23 | A character with a settings file under more than one server folder | Refused: "This character has 2 files in the game's folder. The app writes only when there is one." |
+| 24 | By hand, the tick box of row 7 | None: the app writes nothing by hand. The steps after the download start with "Close Black Desert." |
+| 25 | When the files are read | The account files when the dialog opens, the character's when Apply layout is pressed. A write refuses when a file's bytes or time of change differ from what was read |
+| 26 | `GameOption.txt` is missing or has no size | The dialog asks for the screen with the three fields of row 4 |
+| 27 | Where the result shows | Applied: the dialog closes and a message above the Library's cards says what was applied and where the copies are. Not applied: a message in the dialog, which stays open |
 
 Rows 1 to 19 were chosen when the work was planned, and rows 20 and 21 while
-the rules of the files were built. Rows 18 and 20 were changed in review on
+the rules of the files were built. Rows 22 to 27 were chosen while the dialog
+and the write were built. Rows 18 and 20 were changed in review on
 2026-12-22: the first version emptied such slots, which lost the user's
 skills and items.
 
@@ -76,6 +83,12 @@ skills and items.
 | 19 | Leave it: the text would say something the app no longer does |
 | 20 | Empty it (`SkillNo="0"`, `QuickEmpty`): a potion in a quick slot the layout does not use would be gone. Decision 0014, point 1, only hides such a slot, decision 0002, point 5, changes only what a write means to change, and both research tools write only the layout's own slots |
 | 21 | Take the BDO Codex ids: the other numbers are Codex ids too, but each of those was seen in a slot or written into one |
+| 22 | Ask for the account in the dialog: one more field for the few players with two accounts on one PC |
+| 23 | Write each of the files: the app would change a file it cannot tell the use of |
+| 24 | The same tick box before Download: the download changes nothing by itself |
+| 25 | Read everything when Apply layout is pressed: the check would only cover a moment. Or compare the bytes only: a file the game wrote again with the same bytes would pass |
+| 26 | Not available without the size: the layout could not be applied with the folder connected |
+| 27 | A message in the dialog with a Close button: the dialog would stay over the page after its work is done |
 
 ## Consequences
 
