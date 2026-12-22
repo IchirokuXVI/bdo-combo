@@ -211,7 +211,7 @@ happens to its contents was decided by the owner on 2026-12-22 (0041, rows
 | Slot the layout gives no skill | With its choice on | With its choice off |
 |---|---|---|
 | quick slot | kept exactly as the character has it: a skill, or an item such as a potion | kept |
-| cooldown slot | emptied: `SkillNo="0"`, the form of an empty slot in `format.md`. The note of the skill it held is deleted | kept: the character's file is not written |
+| cooldown slot | emptied: `SkillNo="0"`, the form of an empty slot in `format.md`. The note of the skill it held is deleted | kept, and only hidden: the character's file is not written (owner, 2026-12-22) |
 
 - The note of a cooldown slot is the text the game shows under it. The game
   keeps it for the skill, not the slot (`format.md`, "Input guide text"). So
@@ -408,10 +408,6 @@ these.
   19 Succession Ninja skills (`MEMO_KEY` of
   `scripts/research/ui_write_slots.py`) to `combos.json` as a field, and
   delete those notes too. A class with no such numbers keeps the limit.
-- With "Overwrite the cooldown slots" off, a cooldown slot the layout does
-  not use is only hidden and keeps its skill: the character's file is not
-  written then. The other option empties such slots on every apply, which
-  needs a character for every apply.
 - A cooldown slot the layout gives another skill keeps the note of the
   skill it held before. The other option deletes that note too.
 - The open questions of Import my keybinds are in

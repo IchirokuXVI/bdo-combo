@@ -298,7 +298,7 @@ same form.
 ## Boundaries
 
 - Never commit a game screenshot that shows the chat, another player's name,
-  or game UI that can be hidden. UI that cannot be hidden, NPC names, the
+  a guild name, or game UI that can be hidden. UI that cannot be hidden, NPC names, the
   owner's own names and those of the owner's family characters may show
   ([decision 0043](specs/decisions/0043-what-a-screenshot-may-show.md)).
 - Write application code only for what an `accepted` spec or decision covers.
