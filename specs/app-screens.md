@@ -513,7 +513,7 @@ are in `src/data/importKeys.ts`.
 | With the folder connected | the field "Character" lists every character of the game's folder, whatever its class, in the groups and the order of Select character ("Quick slot keys") |
 | Chosen at the start | the character the key picker showed last, while the folder has it; else the first of the list. The choice made here is not kept |
 | In every other state of the folder | "The game's folder is not connected. Choose the settings file of a character, and the app reads its quick slot keys from it.", then the button "Choose the character's gameVariable.xml" with the chosen file's name and size, and where the file is. The file is read in the browser (0041, row 15) |
-| Connecting from here | under the file button, "Or pick a character by its name:" with Connect folder, Allow access or Try again, as in the key picker. None in a browser that cannot open folders. Connect folder explains first, over this dialog: after Cancel the chosen file and its table are still there |
+| Connecting from here | under the file button, "Or pick a character by its name:" with Connect folder, Allow access or Try again, as in the key picker. None in a browser that cannot open folders. Connect folder explains first, in place of this dialog; after Cancel the dialog is back with the chosen file and its table still there ("One dialog at a time") |
 | On a phone | not reached: a phone has no Unlock, so the button never shows. The one-column dialog of mock 75 shows only when a wide window with the layout unlocked is made narrower than 768 px |
 | The table | "Keys of the quick slots on this layout": one row for each quick slot on the layout, with or without a skill, by its number: the slot's name, its skill's icon, its key now, an arrow, its key after. Two columns, one in a window as narrow as a phone. "No key" for none |
 | A slot | takes the key the character has on that quick slot. With none on the character it ends with no key, also when the layout had one |
@@ -616,6 +616,7 @@ Added while building it, 2026-12-19 (agent):
 | A folder that is no longer the game's, because it was moved or deleted, counts as not connected, so another can be chosen | Library |
 | Files in the folder that could not be used are counted in a message under the bar | Library |
 | After Choose folder from Characters or Backups, that dialog opens again | Connect folder |
+| One dialog at a time (owner, 2026-12-22): no dialog ever shows on top of another. A dialog that offers Connect folder (Characters, Backups, the key picker, Import my keybinds) is replaced by the dialog that explains it; Cancel, and Choose folder once it worked, bring the first dialog back; Import my keybinds comes back with its chosen file and table. A wrong folder replaces it the same way. The same holds wherever a dialog opens another | every dialog |
 | A name is saved when the field is left, with Enter, and when the dialog is closed, with or without a class. A name can be emptied again | Characters |
 | While access is needed again or the last copy failed, Characters and Backups offer the bar's button in place of Connect folder | Characters, Backups |
 | An earlier version that can bring nothing back, such as the empty one of the first day, is not listed. One with only links says "only links" | Backups |

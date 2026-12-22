@@ -675,7 +675,7 @@ export const ImportKeybinds = meta.story({
  * cancelled. The file and its keys are still there.
  */
 export const ImportKeepsTheFile = meta.story({
-  name: 'Import my keybinds keeps the file over Connect folder',
+  name: 'Import my keybinds keeps the file when Connect folder is cancelled',
   args: onLayoutTab,
   render: (args) => <SavedLayout {...args} records={copy} />,
   play: async ({ canvas, userEvent }) => {
