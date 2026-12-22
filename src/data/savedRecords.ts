@@ -247,7 +247,12 @@ export function later(record: SavedRecord, now: Date): string {
 /** What the user chooses when saving. */
 export type Choices = { name: string; characters: readonly string[] }
 
-/** The saved copy of a ready-made item, the one changed last when there are several. */
+/**
+ * The saved copy of a ready-made item, the one changed last when there are
+ * several. A combo saved from the combo builder (its `source` starts with
+ * `user,`) is never one, though it keeps `from`: it is the user's own combo,
+ * and the ready-made one can still be saved.
+ */
 export function savedCopy(
   records: readonly SavedRecord[],
   kind: 'combo' | 'layout',
@@ -256,6 +261,7 @@ export function savedCopy(
   return records
     .filter((record) => isLive(record, kind))
     .filter((record) => record.data.from === from)
+    .filter((record) => !(record.kind === 'combo' && record.data.entry.source.startsWith('user,')))
     .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))[0]
 }
 

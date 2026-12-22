@@ -264,7 +264,7 @@ comes before it. A string is added as its skills; it is not kept as a string.
 | Remove a skill | the wait before it goes too |
 | Remove a wait | only that wait |
 | Turn "Allow waits" off | every wait goes |
-| Reset combo | every step and every wait goes; class, Loop, Allow waits and the buffs stay. No question: Undo takes it back. "Not available" while the combo is empty |
+| Reset combo | every step and every wait goes; class, Loop, Allow waits, the buffs and the combo it was opened from stay: the user is still changing that combo. No question: Undo takes it back. "Not available" while the combo is empty |
 | Undo | takes back the last change of this table, or turning Loop or Allow waits on or off, one per press. "Not available" when nothing is left to take back. No Redo. Kept while the page is open, not after a reload; a class change empties it |
 
 After each change except "Remove a wait", with "Allow waits" on: a wait is
@@ -399,14 +399,14 @@ What is written: [saved-data.md](saved-data.md), "Changing".
 | Rule | Detail |
 |---|---|
 | The combo being built | kept in this browser ([saved-data.md](saved-data.md)). Leaving the page never asks "Discard your changes?" |
-| Save combo | opens the Save dialog: "Name (optional)" and the characters of the class. A new combo left with no name is called "New combo"; one opened from a ready-made combo keeps that combo's name unless another is typed. It is saved to the Library as a new combo; the ready-made one never changes |
+| Save combo | opens the Save dialog: "Name (optional)" and the characters of the class. For a new combo its line under the title is "It goes to your Library. You can change it again later.". A new combo left with no name is called "New combo"; one opened from a ready-made combo keeps that combo's name unless another is typed. It is saved to the Library as a new combo; the ready-made one never changes |
 | Save changes | the button of a saved combo opened in the builder, and of a combo once it is saved. It asks nothing: the saved combo keeps its name and characters. Edit, on the combo's page or in the Library, changes those |
-| After saving | the builder keeps the combo, and the button says "Saved" until the next change to the steps, the waits or Loop |
-| Not saved | the browser refused: the dialog stays open with "Not saved" and why; after "Save changes" the message is above the combo |
+| Nothing to save | a saved combo with no change, as right after saving: the button says "Saved" and is "not available", until the next change to the steps, the waits or Loop. Nothing is written, so the saved combo keeps what the builder does not hold, such as its paragraph and its source |
+| Not saved | the browser refused: the dialog stays open with "Not saved" and why; after "Save changes" the message is above the combo. When the function that saves refuses the combo itself: "Not saved", "This combo cannot be saved as it is now: it is empty, has skills that are not counted, or is a loop that cannot start again." |
 | The line under the title | "Changing "Test combo"." for a saved combo, "Started from "Highest DPS, single pass"." for a ready-made one, nothing for a new combo |
 | Changes that are not saved | the steps, with their waits, or Loop differ from the combo it was opened from. Opened from none, or from a combo that is no longer there: it has a step |
-| "Replace the combo you are building?" | asked before the combo is replaced, only when it has changes that are not saved: changing the class, "Open in combo builder", "New combo". Cancel keeps it |
-| "Open in combo builder", on a combo's page | opens the builder with that combo, ready-made or saved: its class, steps, waits and Loop. It is the only way to start from another combo. "Allow waits" is on when the combo has a wait; "Buff damage bonus" stays as it was; no effect is up at the start. One our times cannot follow, such as B2, opens with its grey part. The question says "The combo in the combo builder has changes that are not saved. Opening "Community combo" replaces it.", with Cancel and Replace |
+| "Replace the combo you are building?" | asked before the combo is replaced, only when it has changes that are not saved: changing the class, "Open in combo builder", "New combo". Cancel keeps it. An empty combo never asks, also after Reset combo of an opened one |
+| "Open in combo builder", on a combo's page | opens the builder with that combo, ready-made or saved: its class, steps, waits and Loop. It is the only way to start from another combo. Saving one opened from a ready-made combo leaves the ready-made one as it was: it still offers Save ([saved-data.md](saved-data.md), "The saved copy of a ready-made item"). "Allow waits" is on when the combo has a wait; "Buff damage bonus" stays as it was; no effect is up at the start. One our times cannot follow, such as B2, opens with its grey part. The question says "The combo in the combo builder has changes that are not saved. Opening "Community combo" replaces it.", with Cancel and Replace |
 | "New combo", in the Library | opens the builder with an empty combo. Its class is the one the Library is filtered by, with its first spec, else "Ninja, Succession". The question says "A new combo replaces it." in place of the second sentence, with Cancel and New combo |
 | A step the files do not know | a combo with such a step opens all the same. The step shows what is saved, its code or its number, counts as a skill with no timings, and can be moved or removed |
 | Phone | one column: the combo, then the lists, then Buffs and Checks. Skills move with Earlier and Later; there is no dragging |
@@ -597,11 +597,17 @@ or spec the user picks is saved also when it is the one found.
   ("Changing "Test combo"."). No mock draws a combo opened in the builder.
   The other option: no line.
 - Turning Loop on or off counts as a change that is not saved, for a combo
-  opened from another. Plan 13 named only the steps.
-- The line "2 skills have no timings." under the figures of a card
-  (decision 0039, point 7) is not built: the Library's cards show no
-  figures, and no ready-made combo has such a skill. It is on the combo's
-  page.
+  opened from another. The other option: only the steps and their waits
+  count.
+- The line "2 skills have no timings. They add no time and no damage."
+  under the figures of a card (decision 0039, point 7) is not built. The
+  one card that can show figures of such a combo is a saved combo's card in
+  Change combo. A card has no place for a line under its figures, so it
+  needs a drawing first. The line is on the combo's page.
+- A saved combo of a class or spec that is not in the app's list of classes
+  (such as one from an imported file) opens in the combo builder, but the
+  builder does not keep it over a reload: it starts empty again. For now
+  left so; the saved combo itself is not changed.
 
 - What happens to a character's items when its class is changed. For now they
   keep it, also when they are for another class.
