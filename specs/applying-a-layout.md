@@ -24,8 +24,9 @@ never tried in the game is listed under "Unverified".
 
 The rules of the files, as functions that take the text of a file and give
 the new text; the write; and the Apply layout dialog of the Library
-([app-screens.md](app-screens.md), "Applying a layout"). Importing keys is
-not built yet.
+([app-screens.md](app-screens.md), "Applying a layout"); and Import my
+keybinds on the Layout tab ([app-screens.md](app-screens.md), "Import my
+keybinds"), which only reads.
 
 | Module | Does |
 |---|---|
@@ -36,8 +37,9 @@ not built yet.
 | `src/data/accountFile.ts` | reading the screen, checking the account file, writing positions |
 | `src/data/characterFile.ts` | checking a character's file, writing its cooldown slots, quick slots and keys, reading its keys |
 | `src/data/skillNumbers.ts` | the number the game's files know a skill by |
+| `src/data/importKeys.ts` | Import my keybinds: the keys of a character's file or the reason it is refused, and the layout with those keys. It writes no file |
 
-The four modules of the rules take no folder and write no file. Each
+The five modules of the rules take no folder and write no file. Each
 function that changes a file gives the new text, or the reason it refuses.
 
 A game file is written only by `applyToGame`, which only the Apply layout
@@ -254,6 +256,13 @@ shape of `keys`. A slot with `keyCode` 0 has no entry. It gives nothing when
 the file has no `ShortcutKey` block of version 15. A key the game's own
 window does not offer is given as it is: what uses the keys decides.
 
+`fileKeys(text)` of `src/data/importKeys.ts` gives the same keys, or the
+reason the file is refused: no `ShortcutKey` block, or one of another version
+than 15 (0041, row 17). Import my keybinds uses it for a character of the
+folder (`gameSlotKeys` of `gameFolder.ts`) and for a file the user picked.
+What the import does with the keys is in [app-screens.md](app-screens.md),
+"Import my keybinds".
+
 `shortcutLines(text)` is the one reader of the block. `characterKeys` of
 `src/data/gameCharacters.ts`, for the key picker, uses it too.
 
@@ -355,7 +364,9 @@ Each has the default taken, from
 which the owner has not accepted.
 
 - Is all of decision 0041 accepted? Default: built on as written.
-- Are mocks 69 to 72 approved? Default: built from as drawn.
+- Are mocks 69 to 75 approved? Default: built from as drawn. The open
+  questions of Import my keybinds are in [app-screens.md](app-screens.md),
+  "Open questions".
 - Which character is chosen at the start. Default: the first of the list,
   which is the item's own first character when it has one (row 13). The
   other option chooses none, so the user always picks.

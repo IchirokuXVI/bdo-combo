@@ -51,12 +51,20 @@ Each row is one default. None is binding until the owner accepts this record.
 | 25 | When the files are read | The account files when the dialog opens, the character's when Apply layout is pressed. A write refuses when a file's bytes or time of change differ from what was read |
 | 26 | `GameOption.txt` is missing or has no size | The dialog asks for the screen with the three fields of row 4 |
 | 27 | Where the result shows | Applied: the dialog closes and a message above the Library's cards says what was applied and where the copies are. Not applied: a message in the dialog, which stays open |
+| 28 | Which quick slots Import my keybinds covers | Every quick slot on the layout, with or without a skill. A quick slot that is not on the layout gets no key |
+| 29 | A key the import leaves out: one a quick slot cannot have in the app, as the key picker refuses it | The slot ends with no key, and the dialog says which key was left out and why |
+| 30 | The same key on two quick slots of the character, which row 11 can cause | The lower slot takes it. The higher one ends with no key, and the dialog says so |
+| 31 | The character Import my keybinds starts on | The one the key picker showed last, while the folder has it; else the first of the list. The choice made in the import is not kept |
+| 32 | Connecting the folder from Import my keybinds | Offered under the file button, as in the key picker: Connect folder, Allow access or Try again |
+| 33 | Import my keybinds, a character with a settings file under more than one server folder | The first file found is read, as the key picker does |
+| 34 | Which characters Import my keybinds lists. Point 5 of [decision 0037](0037-quick-slot-keys.md) lets a character with no name or no known class be picked in the key picker only | The same list as the key picker: every character of the folder, those with no name or no known class too, in the same groups |
 
 Rows 1 to 19 were chosen when the work was planned, and rows 20 and 21 while
 the rules of the files were built. Rows 22 to 27 were chosen while the dialog
 and the write were built. Rows 18 and 20 were changed in review on
 2026-12-22: the first version emptied such slots, which lost the user's
-skills and items.
+skills and items. Rows 28 to 33 were chosen while Import my keybinds was
+built, and row 34 in its review.
 
 ## Alternatives considered
 
@@ -89,6 +97,13 @@ skills and items.
 | 25 | Read everything when Apply layout is pressed: the check would only cover a moment. Or compare the bytes only: a file the game wrote again with the same bytes would pass |
 | 26 | Not available without the size: the layout could not be applied with the folder connected |
 | 27 | A message in the dialog with a Close button: the dialog would stay over the page after its work is done |
+| 28 | Only the quick slots with a skill: the key picker sets a key on a slot with no skill yet, so the import would treat the two kinds of slot differently |
+| 29 | Keep the key the layout had: the table would show a key the character does not have there, in an import that replaces the keys |
+| 30 | Give the key to neither slot: the user would lose a key they do use. Or to the higher slot: no reason to prefer it |
+| 31 | No character chosen at the start: one more step each time, and the table shows what would change before anything does |
+| 32 | Only the file button: the user would have to close the dialog and go to the Library to connect |
+| 33 | Refuse, as a write does (row 23): reading changes nothing, and the key picker already reads the first one |
+| 34 | Only characters with a name and a class, as point 3 of [decision 0033](0033-game-folder-from-the-browser.md) says for every other list: a user who has not opened Characters yet could import from none. The import only reads the keys, and needs neither |
 
 ## Consequences
 

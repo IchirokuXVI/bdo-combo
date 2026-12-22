@@ -4,6 +4,7 @@ import { comboPageData } from '../../data/comboPage.ts'
 import { layoutPageData } from '../../data/comboPage.ts'
 import { setSkill } from '../../data/layoutEditing.ts'
 import { COMBO_SOURCES, LAYOUTS } from '../../data/researchData.ts'
+import { Button } from '../Button/Button.tsx'
 import { SlotList } from './SlotList.tsx'
 
 // C1's layout, with the inputs of its link (layouts.json, skills.json).
@@ -51,6 +52,17 @@ export const QuickSlotsUnlocked = meta.story({
     await userEvent.click(canvas.getByRole('button', { name: 'Set key of Q11' }))
     await expect(args.editing!.onPressKey).toHaveBeenLastCalledWith('Q11')
     await expect(args.editing!.onPress).not.toHaveBeenCalled()
+  },
+})
+
+/** Mock 28: a button for the whole list, right of its title; under it on a phone. */
+export const WithAnAction = meta.story({
+  name: 'With a button for the whole list',
+  args: {
+    title: 'Quick slots',
+    slots: quickSlots,
+    editing: { onPress: fn(), onPressKey: fn() },
+    action: <Button kind="other">Import my keybinds</Button>,
   },
 })
 
