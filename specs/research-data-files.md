@@ -19,7 +19,7 @@ written (marked **added**). Links are many-to-many:
 | [`../docs/research/ninja-succession/skills.json`](../docs/research/ninja-succession/skills.json) | Succession Ninja skill data: hits, crit bonus, cooldowns, inputs, frames, link pairs, effects |
 | [`../docs/research/ui-layout/layouts.json`](../docs/research/ui-layout/layouts.json) | Built-in UI layouts of every class, and the links between layouts and combos |
 | [`../docs/research/skill-classes.json`](../docs/research/skill-classes.json) | The classes and spec of each skill number of the game, to tell a character's class from the skills in its file |
-| `../docs/research/<class-spec>/skill-tooltips.json` | What the tooltip of each skill of one class and spec says, by skill number: name, icon, cooldown, input, damage lines, effects, protections (`proposed` [decision 0043](decisions/0043-tooltip-data-for-every-class.md)) |
+| `../docs/research/<class-spec>/skill-tooltips.json` | What the tooltip of each skill of one class and spec says, by skill number: name, icon, cooldown, input, damage lines, effects, protections (`proposed` [decision 0044](decisions/0044-tooltip-data-for-every-class.md)) |
 
 Python reads them through
 [`../scripts/research/research_data.py`](../scripts/research/research_data.py),
@@ -228,7 +228,7 @@ With the versions of a skill:
 ## skill-tooltips.json
 
 From `proposed`
-[decision 0043](decisions/0043-tooltip-data-for-every-class.md): not
+[decision 0044](decisions/0044-tooltip-data-for-every-class.md): not
 binding until the owner accepts it. One file for each class and spec that
 has been read, in `docs/research/<class-spec>/` (`ninja-awakening`,
 `dark-knight-succession`). Written by

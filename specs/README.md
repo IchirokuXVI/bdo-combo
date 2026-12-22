@@ -14,7 +14,7 @@ Rules for writing and maintaining specs are in [`../AGENTS.md`](../AGENTS.md).
 | [dps-method.md](dps-method.md) | The formula and assumptions used for every DPS number | accepted |
 | [ninja-succession-timings.md](ninja-succession-timings.md) | Succession Ninja skill times and link rules used to build combos | accepted |
 | [ninja-succession-strings.md](ninja-succession-strings.md) | Succession Ninja strings, openers (with the every-buff openers OP4 to OP6) and the community combo C1 | draft |
-| [research-data-files.md](research-data-files.md) | Shape of combos.json, skills.json, layouts.json, skill-classes.json, skill-tooltips.json (`proposed`, decision 0043) and saved layout designs (version 2) | accepted |
+| [research-data-files.md](research-data-files.md) | Shape of combos.json, skills.json, layouts.json, skill-classes.json, skill-tooltips.json (`proposed`, decision 0044) and saved layout designs (version 2) | accepted |
 | [applying-a-layout.md](applying-a-layout.md) | How a layout is put into the game's settings files and how a character's quick slot keys are read: what is written where, the checks, what is unverified | draft |
 | [saved-data.md](saved-data.md) | Shape of saved combos, layouts, links and characters, how the class and spec of a character are found, and the rules to read, change and compare them | draft |
 
@@ -67,6 +67,6 @@ Research findings are not specs. They live in
 | [0040](decisions/0040-undo-and-reset-in-the-combo-builder.md) | Undo and Reset combo in the combo builder, in place of "Start from" | accepted |
 | [0041](decisions/0041-applying-a-layout-and-importing-keys.md) | How a layout is applied to the game, and how keys are imported | proposed |
 | [0042](decisions/0042-skills-in-a-layout-of-any-class.md) | Skills in a layout of a class with no research | proposed |
-| [0043](decisions/0043-tooltip-data-for-every-class.md) | Tooltip data and icons for every class, by skill number | proposed |
+| [0044](decisions/0044-tooltip-data-for-every-class.md) | Tooltip data and icons for every class, by skill number | proposed |
 
 Template: [decisions/TEMPLATE.md](decisions/TEMPLATE.md)
