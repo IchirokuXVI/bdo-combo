@@ -75,7 +75,7 @@ export const Wait = meta.story({
 export const Loop = meta.story({
   args: { steps: steps(MOCK_5, { loop: true, waits: true }), loop: true, selected: 0 },
   play: async ({ args, canvas, userEvent }) => {
-    await expect(canvas.getByText('Back to 1')).toBeVisible()
+    await expect(canvas.getByText('Repeat')).toBeVisible()
     await userEvent.click(
       canvas.getByRole('button', { name: 'Remove the wait before the loop starts again' }),
     )

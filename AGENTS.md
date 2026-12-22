@@ -13,7 +13,7 @@ the frontend, one plain app in React, TypeScript and Vite
 ([decision 0023](specs/decisions/0023-react-for-the-interface.md)). There is
 no backend for now
 ([decision 0024](specs/decisions/0024-this-repository-is-the-frontend.md)).
-The project name is not decided. Current phase: building the interface from
+The app is called "BDO Combo", a temporary name that may change. Current phase: building the interface from
 the approved screens, starting with Succession Ninja. Application code is in
 `src/`; research code is in `scripts/research/`.
 
@@ -297,10 +297,12 @@ same form.
 
 ## Boundaries
 
-- Never commit a game screenshot that shows the chat, another player's name,
-  a guild name, or game UI that can be hidden. UI that cannot be hidden, NPC names, the
-  owner's own names and those of the owner's family characters may show
-  ([decision 0043](specs/decisions/0043-what-a-screenshot-may-show.md)).
+- Never commit a game screenshot that shows the chat, another player's name
+  (a member of the owner's guild too), or game UI that can be hidden. UI that
+  cannot be hidden, NPC names, the owner's own names, those of the owner's
+  family characters and the owner's guild name over the owner's own character
+  may show
+  ([decision 0045](specs/decisions/0045-what-a-screenshot-may-show.md)).
 - Write application code only for what an `accepted` spec or decision covers.
   Research code in `scripts/research/` needs no spec.
 - Do not delete or rewrite an `accepted` decision record.

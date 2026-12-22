@@ -1,4 +1,4 @@
-import { CaretDownIcon, CheckIcon } from '@phosphor-icons/react'
+import { CaretDownIcon, CheckIcon, MagnifyingGlassIcon } from '@phosphor-icons/react'
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import styles from './SelectField.module.scss'
 
@@ -9,7 +9,10 @@ export type SelectOption = {
   icon?: ReactNode
   /** Read after the label by screen readers only, such as "highest first". */
   hint?: string
-  /** A picture before the label in the list only, such as a character's face. */
+  /**
+   * A picture before the label in the list, such as a character's face. It
+   * has its own size, unless the field has `pictures`.
+   */
   picture?: ReactNode
   /** Quiet text at the right of its row in the list only, such as "Ninja, Succession". */
   detail?: string
@@ -41,14 +44,40 @@ export type SelectFieldProps = {
    * cannot be opened. Such as Spec while no class is chosen.
    */
   disabled?: boolean
+  /**
+   * For a list with many options: a search field at the top of the list, and
+   * what it says it searches, such as "Search classes". Typing leaves the
+   * options with those letters anywhere in their label.
+   */
+  search?: string
+  /**
+   * The options' `picture`s are icons, such as a `ClassIcon`: 28 px in the
+   * list, where a row with none keeps the room, and the chosen one's shows in
+   * the field too, 24 px.
+   */
+  pictures?: boolean
 }
 
 // Letters typed within this time search the options as one word.
 const TYPE_AHEAD_MS = 500
 
-function OptionText({ option }: { option: SelectOption }) {
+/** How many options a key moves the mark by; Home and End reach the ends. */
+const MOVES: Readonly<Record<string, number>> = {
+  ArrowDown: 1,
+  ArrowUp: -1,
+  PageDown: 10,
+  PageUp: -10,
+  Home: -Infinity,
+  End: Infinity,
+}
+
+/** Whether the search field waits for a press before it takes the focus: a touch screen's keyboard covers the list. */
+const onTouch = () => window.matchMedia('(pointer: coarse)').matches
+
+function OptionText({ option, picture }: { option: SelectOption; picture?: boolean }) {
   return (
     <>
+      {picture && option.picture && <span className={styles.fieldPicture}>{option.picture}</span>}
       {option.icon && (
         <span className={styles.icon} aria-hidden>
           {option.icon}
@@ -70,6 +99,9 @@ function OptionText({ option }: { option: SelectOption }) {
  * off. Keys as the ARIA select-only combobox: arrows, Home, End, Page Up and
  * Down, Enter, Space, Escape, Tab and typing letters. `disabled` is for a
  * field with nothing to choose yet, or with one value that cannot change.
+ * With `search` (mocks 76 and 77) the list has a search field at its top,
+ * which has the focus while the list is open: letters go into it, the arrow
+ * keys move the mark, Enter chooses, and Escape or Tab keep the choice.
  */
 export function SelectField({
   label,
@@ -80,6 +112,8 @@ export function SelectField({
   fill,
   beside,
   disabled,
+  search,
+  pictures,
 }: SelectFieldProps) {
   // The titles of groups are not options: the keys and the indexes skip them.
   const options = entries.flatMap((entry) => ('group' in entry ? entry.options : [entry]))
@@ -91,7 +125,9 @@ export function SelectField({
 
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState(0)
+  const [query, setQuery] = useState('')
   const fieldRef = useRef<HTMLDivElement>(null)
+  const searchRef = useRef<HTMLInputElement>(null)
   const typed = useRef({ text: '', at: 0 })
 
   const found = options.findIndex((option) => option.value === value)
@@ -99,22 +135,57 @@ export function SelectField({
   const chosenIndex = Math.max(0, found)
   const last = options.length - 1
 
+  /** The indexes of the options with those letters in their label: all of them for no letters. */
+  const matches = (text: string) => {
+    const wanted = text.trim().toLowerCase()
+    return options.flatMap((option, index) =>
+      option.label.toLowerCase().includes(wanted) ? [index] : [],
+    )
+  }
+  // What the list shows; the keys move among these.
+  const shown = matches(search === undefined ? '' : query)
+
   useEffect(() => {
     if (open) document.getElementById(`${id}option${active}`)?.scrollIntoView({ block: 'nearest' })
-  }, [open, active, id])
+  }, [open, active, id, query])
+
+  const searching = open && search !== undefined
+  useEffect(() => {
+    if (searching && !onTouch()) searchRef.current?.focus()
+  }, [searching])
 
   function show(index = chosenIndex) {
+    setQuery('')
     setActive(index)
     setOpen(true)
   }
 
-  function choose(index: number) {
+  /** The search field's text changes: the first option left is marked. */
+  function find(text: string) {
+    setQuery(text)
+    setActive(matches(text)[0] ?? active)
+  }
+
+  function close() {
+    // The focus goes back from the search field to the field.
+    if (document.activeElement === searchRef.current) fieldRef.current?.focus()
     setOpen(false)
+  }
+
+  function choose(index: number) {
+    close()
     onChange(options[index].value)
   }
 
+  /** The shown option `by` places from the marked one, or the first or last. */
+  function move(by: number) {
+    const at = shown.indexOf(active)
+    const to = Math.min(shown.length - 1, Math.max(0, (at === -1 ? 0 : at) + by))
+    if (shown.length > 0) setActive(shown[to])
+  }
+
   /** The next option whose label starts with what was typed, or none. */
-  function search(key: string, from: number): number | undefined {
+  function typeAhead(key: string, from: number): number | undefined {
     const now = Date.now()
     const text = now - typed.current.at < TYPE_AHEAD_MS ? typed.current.text + key : key
     typed.current = { text, at: now }
@@ -143,41 +214,73 @@ export function SelectField({
       if (event.key in opensAt) {
         event.preventDefault()
         show(opensAt[event.key])
+      } else if (letter && search !== undefined) {
+        // The letter starts the search.
+        event.preventDefault()
+        show()
+        find(event.key)
       } else if (letter) {
         event.preventDefault()
-        show(search(event.key, chosenIndex) ?? chosenIndex)
+        show(typeAhead(event.key, chosenIndex) ?? chosenIndex)
       }
       return
     }
-    const movesTo: Record<string, number> = {
-      ArrowDown: Math.min(last, active + 1),
-      ArrowUp: Math.max(0, active - 1),
-      Home: 0,
-      End: last,
-      PageDown: Math.min(last, active + 10),
-      PageUp: Math.max(0, active - 10),
-    }
-    if (event.key in movesTo) {
+    if (event.key in MOVES) {
       event.preventDefault()
-      setActive(movesTo[event.key])
+      move(MOVES[event.key])
     } else if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault()
-      choose(active)
+      if (shown.includes(active)) choose(active)
     } else if (event.key === 'Escape') {
       event.preventDefault()
-      setOpen(false)
+      close()
     } else if (event.key === 'Tab') {
       // Keeps the option moved to, then lets focus move on.
       choose(active)
+    } else if (letter && search !== undefined) {
+      // On a touch screen with keys the field kept the focus.
+      event.preventDefault()
+      searchRef.current?.focus()
+      find(query + event.key)
     } else if (letter) {
       event.preventDefault()
-      setActive(search(event.key, active) ?? active)
+      setActive(typeAhead(event.key, active) ?? active)
     }
+  }
+
+  function onSearchKeyDown(event: KeyboardEvent) {
+    // Home and End move in the text.
+    if (event.key in MOVES && event.key !== 'Home' && event.key !== 'End') {
+      event.preventDefault()
+      move(MOVES[event.key])
+    } else if (event.key === 'Enter') {
+      event.preventDefault()
+      if (shown.includes(active)) choose(active)
+    } else if (event.key === 'Escape') {
+      event.preventDefault()
+      close()
+    }
+    // Tab moves on: the list closes when the focus leaves, and the choice stays.
   }
 
   function row(option: SelectOption, Tag: 'li' | 'div') {
     const index = options.indexOf(option)
     const said = [option.label, option.detail, option.hint].filter(Boolean)
+    const content = (
+      <>
+        {pictures ? <span className={styles.rowPicture}>{option.picture}</span> : option.picture}
+        <OptionText option={option} />
+      </>
+    )
+    // An option the search left out keeps its width in the list, so the list
+    // is as wide whatever is typed.
+    if (!shown.includes(index)) {
+      return (
+        <Tag key={option.value} aria-hidden className={`${styles.option} ${styles.out}`}>
+          {content}
+        </Tag>
+      )
+    }
     return (
       <Tag
         key={option.value}
@@ -186,13 +289,12 @@ export function SelectField({
         aria-label={said.length > 1 ? said.join(', ') : undefined}
         aria-selected={index === chosenIndex && !empty}
         className={index === active ? `${styles.option} ${styles.active}` : styles.option}
-        // Keeps focus on the field, so it does not close before the click.
+        // Keeps focus where it is, so the list does not close before the click.
         onMouseDown={(event) => event.preventDefault()}
         onMouseMove={() => setActive(index)}
         onClick={() => choose(index)}
       >
-        {option.picture}
-        <OptionText option={option} />
+        {content}
         {option.detail && <span className={styles.detail}>{option.detail}</span>}
         {/* In every row, so the list is as wide whichever is chosen. */}
         <CheckIcon className={styles.check} weight="bold" aria-hidden />
@@ -213,7 +315,13 @@ export function SelectField({
       >
         {label}
       </span>
-      <div className={styles.box}>
+      <div
+        className={styles.box}
+        // The list closes when the focus leaves the field and its search field.
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false)
+        }}
+      >
         <div
           ref={fieldRef}
           role="combobox"
@@ -227,7 +335,6 @@ export function SelectField({
           aria-activedescendant={open ? optionId(active) : undefined}
           onClick={disabled ? undefined : () => (open ? setOpen(false) : show())}
           onKeyDown={disabled ? undefined : onKeyDown}
-          onBlur={() => setOpen(false)}
         >
           {/* Every option sits in the same place, so the field is as wide as
               the longest one; only the chosen one shows. */}
@@ -236,11 +343,11 @@ export function SelectField({
             {options.map((option, index) =>
               index === chosenIndex && !empty ? (
                 <span key={option.value} className={styles.text}>
-                  <OptionText option={option} />
+                  <OptionText option={option} picture={pictures} />
                 </span>
               ) : (
                 <span key={option.value} className={`${styles.text} ${styles.sizer}`} aria-hidden>
-                  <OptionText option={option} />
+                  <OptionText option={option} picture={pictures} />
                 </span>
               ),
             )}
@@ -248,25 +355,62 @@ export function SelectField({
           {!disabled && <CaretDownIcon className={styles.caret} weight="bold" aria-hidden />}
         </div>
         {open && (
-          <ul id={listId} role="listbox" aria-labelledby={labelId} className={styles.list}>
-            {entries.map((entry, at) =>
-              'group' in entry ? (
-                <li
-                  key={`group ${entry.group}`}
-                  role="group"
-                  aria-labelledby={groupId(at)}
-                  className={styles.group}
-                >
-                  <div id={groupId(at)} role="presentation" className={styles.groupTitle}>
-                    {entry.group}
-                  </div>
-                  {entry.options.map((option) => row(option, 'div'))}
-                </li>
-              ) : (
-                row(entry, 'li')
-              ),
+          <div className={styles.popup}>
+            {search !== undefined && (
+              <div className={styles.search}>
+                <label className={styles.searchBox}>
+                  <MagnifyingGlassIcon className={styles.glass} weight="bold" aria-hidden />
+                  <input
+                    ref={searchRef}
+                    className={styles.searchInput}
+                    type="text"
+                    aria-label={search}
+                    placeholder={search}
+                    aria-controls={listId}
+                    aria-activedescendant={shown.includes(active) ? optionId(active) : undefined}
+                    autoComplete="off"
+                    spellCheck={false}
+                    value={query}
+                    onChange={(event) => find(event.target.value)}
+                    onKeyDown={onSearchKeyDown}
+                  />
+                </label>
+              </div>
             )}
-          </ul>
+            {shown.length === 0 && (
+              <p role="status" className={styles.none}>
+                None has that name.
+              </p>
+            )}
+            <ul
+              id={listId}
+              role="listbox"
+              aria-labelledby={labelId}
+              className={shown.length === 0 ? `${styles.list} ${styles.noRows}` : styles.list}
+            >
+              {entries.map((entry, at) =>
+                'group' in entry ? (
+                  <li
+                    key={`group ${entry.group}`}
+                    role="group"
+                    aria-labelledby={groupId(at)}
+                    className={
+                      entry.options.some((option) => shown.includes(options.indexOf(option)))
+                        ? styles.group
+                        : `${styles.group} ${styles.out}`
+                    }
+                  >
+                    <div id={groupId(at)} role="presentation" className={styles.groupTitle}>
+                      {entry.group}
+                    </div>
+                    {entry.options.map((option) => row(option, 'div'))}
+                  </li>
+                ) : (
+                  row(entry, 'li')
+                ),
+              )}
+            </ul>
+          </div>
         )}
       </div>
     </div>

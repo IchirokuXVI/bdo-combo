@@ -9,6 +9,13 @@
   position: absolute;
 }
 
+// 40 px in the middle of the 50 px slot, as in the layout view.
+.art {
+  display: block;
+  width: 80%;
+  margin: 10%;
+}
+
 .empty {
   box-sizing: border-box;
   aspect-ratio: 1;

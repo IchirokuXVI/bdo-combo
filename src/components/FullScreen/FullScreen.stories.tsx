@@ -56,6 +56,7 @@ const meta = preview.meta({
           snap: true,
           onSnapChange: fn(),
           onResetView: fn(),
+          onShowWholeScreen: fn(),
           onFullScreen: fn(),
           onChangeScreenshot: fn(),
         }}

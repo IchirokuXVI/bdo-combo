@@ -67,7 +67,9 @@ Research findings are not specs. They live in
 | [0040](decisions/0040-undo-and-reset-in-the-combo-builder.md) | Undo and Reset combo in the combo builder, in place of "Start from" | accepted |
 | [0041](decisions/0041-applying-a-layout-and-importing-keys.md) | How a layout is applied to the game, and how keys are imported | accepted |
 | [0042](decisions/0042-skills-in-a-layout-of-any-class.md) | Skills in a layout of a class with no research | accepted |
-| [0043](decisions/0043-what-a-screenshot-may-show.md) | What a screenshot in the project may show | accepted |
+| [0043](decisions/0043-what-a-screenshot-may-show.md) | What a screenshot in the project may show, with no guild name | superseded by 0045 |
 | [0044](decisions/0044-tooltip-data-for-every-class.md) | Tooltip data and icons for every class, by skill number | proposed |
+| [0045](decisions/0045-what-a-screenshot-may-show.md) | What a screenshot in the project may show | accepted |
+| [0046](decisions/0046-whole-screen-view-and-texts-at-every-zoom.md) | The whole screen view, and texts and keys at every zoom | accepted |
 
 Template: [decisions/TEMPLATE.md](decisions/TEMPLATE.md)

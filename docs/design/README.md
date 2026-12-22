@@ -61,6 +61,11 @@ it has no Unlock, and the button shows only while the layout is unlocked.
 It shows when a wide window with the layout unlocked is made narrower than
 768 px.
 
+Screens 76 and 77 are the class list with its search field and class icons,
+approved by the owner on 2026-12-22. Screen 76 is screen 67 with the Class
+field open. Screen 77 is not a page of the app: it collects the states of the
+field. They draw 16 of the 32 class icons; the app has all of them.
+
 The combos, layouts and numbers shown are examples. Some of them (Easy loop,
 Cancel loop and others) are no longer in the data. Real content comes from
 `combos.json` and `layouts.json`
@@ -97,5 +102,6 @@ Every screen also needs [app-screens.md](../../specs/app-screens.md),
 | Applying a layout | 7, 8, 32, 69, 70, 71, 72 | 0012, 0014, 0020, 0033, 0041 |
 | Importing keybinds | 28, 73, 74, 75 | 0014, 0037, 0041 |
 | Changing the combo or the layout | 9, 17 | 0013 |
-| Combo builder | 5, 20, 21, 22, 60 to 68 | 0013, 0016, 0039, 0040 |
+| Combo builder | 5, 20, 21, 22, 60 to 68, 76 | 0013, 0016, 0039, 0040 |
+| Class list | 76, 77 | 0005 |
 | Design standard | 27 | 0019 |

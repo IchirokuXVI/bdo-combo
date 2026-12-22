@@ -1,7 +1,7 @@
 // The screenshots the app comes with, bundled by Vite from where the
 // research keeps them, and which one fits a screen (decision 0017;
 // app-screens.md, "The screenshot"). What a screenshot may show: decision
-// 0043. No component.
+// 0045. No component.
 const files = import.meta.glob<string>(
   '../../docs/research/ui-layout/screenshots/*.webp',
   { eager: true, import: 'default', query: '?url' },

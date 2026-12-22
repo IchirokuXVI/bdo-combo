@@ -1,5 +1,6 @@
 import {
   ArrowsInIcon,
+  ArrowsOutIcon,
   CornersOutIcon,
   DotsThreeVerticalIcon,
   LockSimpleIcon,
@@ -48,6 +49,8 @@ export type LayoutControls = {
   onTextsChange: (texts: boolean) => void
   /** Back to the view that shows every slot. */
   onResetView: () => void
+  /** To the view that shows the whole screen (decision 0046). */
+  onShowWholeScreen: () => void
   onFullScreen: () => void
   /** Whether moved and new slots go on the grid. It can be changed while unlocked. */
   snap: boolean
@@ -77,7 +80,8 @@ export type PlayBarProps = {
   layout?: LayoutControls
   /**
    * The full screen's bar (mocks 23 and 26): play, position, speed, now,
-   * Show skill inputs, reset view and Close; no spacing, Unlock or options.
+   * Show skill inputs, the two view buttons and Close; no spacing, Unlock or
+   * options.
    */
   onClose?: () => void
 }
@@ -137,8 +141,8 @@ function speedLabel(speed: number) {
 /**
  * The one bar of controls under the layout (design standard, rule 3): play
  * or pause, position, speed, Rows and Columns spacing, the skill being
- * pressed and the next one, reset view, Unlock or Lock, Full screen and the
- * layout options. While the layout is unlocked, the buttons that add slots
+ * pressed and the next one, Show the whole screen and Show every slot,
+ * Unlock or Lock, Full screen and the layout options. While the layout is unlocked, the buttons that add slots
  * are in place of the skills. Given `onClose`, the full screen's bar.
  * It keeps no state: the page owns the clock and the layout's settings.
  */
@@ -165,10 +169,20 @@ export function PlayBar({ play, layout, onClose }: PlayBarProps) {
     </>
   )
 
-  const resetView = layout && (
-    <Button kind="other" aria-label="Show every slot" title="Show every slot" onClick={layout.onResetView}>
-      <ArrowsInIcon weight="bold" />
-    </Button>
+  const viewButtons = layout && (
+    <>
+      <Button
+        kind="other"
+        aria-label="Show the whole screen"
+        title="Show the whole screen"
+        onClick={layout.onShowWholeScreen}
+      >
+        <ArrowsOutIcon weight="bold" />
+      </Button>
+      <Button kind="other" aria-label="Show every slot" title="Show every slot" onClick={layout.onResetView}>
+        <ArrowsInIcon weight="bold" />
+      </Button>
+    </>
   )
 
   return (
@@ -254,7 +268,7 @@ export function PlayBar({ play, layout, onClose }: PlayBarProps) {
               onChange={layout.onTextsChange}
             />
           )}
-          {resetView}
+          {viewButtons}
           {fullScreen ? (
             <Button kind="other" onClick={onClose}>
               Close

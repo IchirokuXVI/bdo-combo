@@ -59,7 +59,7 @@ String damage per second with our timings (`computed`, strings table of
 | ST04 | Blade Spin, Fox Claw, Black Moonlight | 112846 | main |
 | ST02 | Shadow Slash, Heart Aiming, Evasive Malice | 105682 | main, without its Shadow Slash |
 | ST06 | Malice, Shadow Stomp, Cut Throat | 91364 | fillers |
-| ST08 | Ghost Claw | 84401 | main |
+| none (single skill) | Ghost Claw | 84401 | main |
 | ST05 | Fox Claw, Beheading the Dead | 84314 | main |
 | ST07 | Cut Throat, Decapitation, Moon Dive, Smokescreen | 77499 | fillers |
 | ST10 | Fatal Blow, Red Rain | 73074 | not used |

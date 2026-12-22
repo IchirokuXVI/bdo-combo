@@ -11,7 +11,7 @@ combos.json and its timeline computed by ui_layout_timeline.py at build time
 The screenshot is docs/research/ui-layout/screenshots/3440x1440.webp, the one
 the app ships for that resolution (specs/app-screens.md, "Screenshots to take").
 The first screenshot, backdrop.jpg, was removed on 2026-12-22: it showed the
-chat and other players' names (decision 0043).
+chat and other players' names (decision 0045).
 
 How to run (standard library only), from the repository root:
     python scripts/research/build_layout_manager.py

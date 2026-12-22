@@ -46,8 +46,13 @@ screen needs. Where a mock and a decision disagree, the decision wins.
 How the grid keeps working when rows and columns are spaced out
 ([decision 0018](decisions/0018-grid-and-spacing.md)); drawn in mock 10.
 
-Spacing `s` is a share of the icon size (50 px): 0% means icons touch, 100%
-leaves a gap of one icon. Rows and columns each have their own `s`.
+Spacing `s` is a share of the slot size (50 px): 0% means slots touch, 100%
+leaves a gap of one slot. Rows and columns each have their own `s`. "Icon" in
+the formulas below is the slot. The picture of a skill is drawn smaller, 40 px
+in the middle of its slot, as the game draws it
+(`docs/research/ui-file/format.md`, "Input guide"); so at 0% the pictures are
+10 px apart. The layout view, the full screen and the cards' miniatures draw
+it so. Unlocked, the edge of each slot is drawn too. Owner, 2026-12-22.
 
 | Quantity | Formula |
 |---|---|
@@ -148,21 +153,21 @@ that class has a `combos.json`.
 
 | Screenshot | Shape | Share of Steam PCs (%) | In the app | Why |
 |---|---|---|---|---|
-| 1920 x 1080 | 16:9 | 51.56 | yes, to take again | the guild name over the owner's character is blurred in it (owner, 2026-12-22) |
-| 2560 x 1440 | 16:9 | 22.92 | yes, to take again | the guild name over the owner's character and a guild member's name are blurred in it (owner, 2026-12-22) |
+| 1920 x 1080 | 16:9 | 51.56 | yes | |
+| 2560 x 1440 | 16:9 | 22.92 | yes, to take again | a guild member's name is blurred in it (owner, 2026-12-22) |
 | 3840 x 2160 | 16:9 | 5.13 | still to take | until then it gets 2560 x 1440, made bigger |
-| 3440 x 1440 | 21:9 | 3.25 | yes, to take again | the guild name over the owner's character is blurred in it (owner, 2026-12-22) |
+| 3440 x 1440 | 21:9 | 3.25 | yes | |
 | 1366 x 768 | 16:9 | 2.17 | still to take | small laptops; until then it gets 1600 x 900, made smaller |
 | 2560 x 1080 | 21:9 | 0.67 | still to take | the other common 21:9; until then it gets 3440 x 1440, made smaller |
-| 1600 x 900 | 16:9 | 0.66 | yes, to take again | not in the list of 2026-12-17; the owner took it with the others. The guild name over the owner's character and a guild member's name are blurred in it (owner, 2026-12-22) |
+| 1600 x 900 | 16:9 | 0.66 | yes, to take again | not in the list of 2026-12-17; the owner took it with the others. A guild member's name is blurred in it (owner, 2026-12-22) |
 
 The list was accepted by the owner on 2026-12-17, who takes them. The owner
 took four on 2026-12-18 (EU, Heidel), and they are in the app since
 2026-12-22. What they may show is in
-[decision 0043](decisions/0043-what-a-screenshot-may-show.md): the game UI
-that cannot be hidden, NPC names, the owner's own names and those of the
-owner's family characters; no chat, no other player's name and no guild
-name. The six of the first list cover 85.70% of Steam PCs
+[decision 0045](decisions/0045-what-a-screenshot-may-show.md): the game UI
+that cannot be hidden, NPC names, the owner's own names, those of the
+owner's family characters and the owner's guild name over the owner's own
+character; no chat and no other player's name. The six of the first list cover 85.70% of Steam PCs
 (`computed` from
 [screen-resolutions.md](../docs/research/screen-resolutions.md)); the four
 in the app have the resolution of 78.39% (`computed`, the sum of their
@@ -177,9 +182,8 @@ shares above). 1280 x 720 (0.21%) is left out. 16:10 screens, such as
 
 `src/data/appScreenshots.ts` finds them by their names: a new pair of files
 is a new screenshot of the app, with no other change. In 2560 x 1440 and
-1600 x 900 the name of a guild member beside an NPC is blurred, and in all
-four the guild name over the owner's character (decision 0043); the owner
-takes all four again.
+1600 x 900 the name of a guild member beside an NPC is blurred (decision
+0045); the owner takes those two again.
 
 ## Details that come from the approved mocks
 
@@ -207,7 +211,7 @@ can still change.
 | New layout creates the empty layout and opens its page unlocked; on a phone, locked, because it has no picture to edit. New combo opens the combo builder with an empty combo ("Combo builder", "Saving and opening"). Owner, 2026-12-19 | Library |
 | Edit opens the Save dialog filled in, titled "Edit combo" or "Edit layout", with the button "Save changes". Owner, 2026-12-19 | Library, page of a saved item |
 | Remove asks first: "Remove <name>?", with what stays ("Its layouts stay in the Library"), Cancel and Remove. Owner, 2026-12-19 | Library |
-| A saved item opens from its picture, at `#/saved/<record id>`: the combo and layout page with the saved content. An unknown id goes to the Library. Owner, 2026-12-19 | Library, combo page |
+| A saved item opens from its picture or its name, at `#/saved/<record id>`: the combo and layout page with the saved content. An unknown id goes to the Library. Owner, 2026-12-19 | Library, combo page |
 | The page of a saved item has Edit in place of Save, and "Back to Library", with the Library's filters, in place of "Back to Browse". Owner, 2026-12-19 | page of a saved item |
 | The Library shows the item changed last first. Its cards show no DPS or duration, as mock 4. Owner, 2026-12-19 | Library |
 | A layout with no combo cannot be played; its Combo tab offers to choose a combo | combo page |
@@ -231,10 +235,10 @@ can still change.
 | The layout options have a switch that shows a text on each skill of the picture: what to press for it, or the user's own note. Owner, 2026-12-19 | layout options, layout view |
 | While the layout is unlocked, the user can choose which input a skill shows, or write any note in its place; it does not have to be a keybind. The text is set for the skill, not the slot: a skill in two cooldown slots shows the same text in both. Owner, 2026-12-19 | layout editing |
 | The text of a skill in a cooldown slot, on the picture and in the list of slots, is the first of these that exists: what the layout sets (its `inputs`), how the skill is pressed in the combo shown (the link's `inputs`), its usual input (`input` in `skills.json`), as if no skill came before it. What the layout sets shows with every combo | layout view, Layout tab |
-| The switch is "Show skill inputs", under View grid, and on the full screen's bar left of "Show every slot". Off at the start, works while locked, not saved. Owner, 2026-12-20, mock 53 | layout options, full screen |
-| The texts look as close to the game's as they can: one line centred under the icon, in the game's size and place (`docs/research/ui-file/format.md`, "Input guide"), growing and shrinking with the picture. A text is never cut or wrapped; it may cover other icons, names and texts, as in the game. Owner, 2026-12-20 | layout view |
-| A slot's name is at the bottom centre of its icon, with the texts on or off: the text starts under it, so its own text never covers it. Owner asked for the top or the bottom, 2026-12-20; bottom centre: agent | layout view |
-| On an icon smaller than 44 px on the screen no text is drawn; screen readers hear it at any size while the switch is on. While a skill is on cooldown its seconds show in place of its text. Owner, 2026-12-20, mock 53 | layout view |
+| The switch is "Show skill inputs", under View grid, and on the full screen's bar left of "Show the whole screen". Off at the start, works while locked, not saved. Turning it on sets Rows to 25% when it is lower; turning it off puts Rows back, unless the user changed Rows in between. "Use text" in "Text for <skill>" turns it on the same way ([decision 0046](decisions/0046-whole-screen-view-and-texts-at-every-zoom.md), point 6). Owner, 2026-12-20, mock 53, and 2026-12-22 | layout options, full screen |
+| The texts look as close to the game's as they can: one line centred under the icon, in the game's size and place (`docs/research/ui-file/format.md`, "Input guide"), growing and shrinking with the picture. A text is never cut or wrapped; it may cover other texts, and it is under the icons and names of the slots it reaches, as in the game: there the icons of a row cover the texts of the row above. With rows at 25% a text is clear of the next icon; at 20% they touch. Owner, 2026-12-20 and 2026-12-22 | layout view |
+| A slot's name is at the bottom centre of its slot, with the texts on or off: the text starts under it, so its own text never covers it. Owner asked for the top or the bottom, 2026-12-20; bottom centre: agent | layout view |
+| A text is drawn at every zoom, with no smallest size: it shrinks with the picture ([decision 0046](decisions/0046-whole-screen-view-and-texts-at-every-zoom.md), point 5). Screen readers hear it while the switch is on. While a skill is on cooldown its seconds show in place of its text. Owner, 2026-12-20, mock 53, and 2026-12-22 | layout view |
 | In the box beside a cooldown slot, the text of its skill is a button with a pencil; pressing either opens "Text for <skill>": Default, every other input the app's files give the skill, or My own note, at most 50 characters (agent; the game's own limit is not known). An empty note is the default. Owner, 2026-12-20 | layout editing |
 | The box has the same size for every slot: a text too long for the button is cut there with dots. Owner, 2026-12-20 | layout editing |
 | A skill with no text has "No text" on that button; for a slot with no skill the button is not available. Using a text turns the switch on, so the user sees it. Agent, 2026-12-20, from the build | layout editing |
@@ -246,6 +250,7 @@ can still change.
 | A combo with no DPS or no duration is ordered as if that figure were 0: last with the highest first, first when the order is turned round. Owner, 2026-12-18 | Browse |
 | A combo with times and no damage shows its duration and no DPS. A community combo (B1 to B4) has its timings off for now, so it counts as a combo with no times. A combo with damage and no times shows the number of skills on its card; its own page shows its total damage and the share of each skill ([dps-method.md](dps-method.md), "What is shown when data is missing"). Owner, 2026-12-18 | Browse, combo page |
 | The Class field lists every class of the game ([classes.md](../docs/research/classes.md)), not only the classes with content | Browse |
+| Every Class field has the search field of the design standard's Field ("Search classes") and the class's icon before each name ([classes.md](../docs/research/classes.md), "Class icons"); "All classes" has no icon and stays first. Owner, 2026-12-22, mocks 76 and 77 | Browse, Library, Characters, New layout, combo builder |
 | The Browse filters are kept in the address, so Back and a reload keep them ([decision 0029](decisions/0029-react-router-with-hash-addresses.md)) | Browse |
 | The page's addresses: `#/combo/ninja-succession/C1` for a combo, `#/layout/ninja-succession:c1` for a layout; `?tab=layout` keeps the tab, so Back and a reload keep it. An unknown combo or layout goes to Browse. Owner, 2026-12-18 | combo page |
 | A combo's page starts with the layout on its card, a layout's page with the combo of its first link ([saved-data.md](saved-data.md), "Which link comes first"; in `layouts.json`, the order of the file). Picking another is Change layout or Change combo. Owner, 2026-12-18 | combo page |
@@ -255,7 +260,7 @@ can still change.
 | The Rows and Columns steppers go from 0% to 100%, in steps of 5%. Owner, 2026-12-18 | combo page |
 | Play speeds 0.25x, 0.5x and 1x; it starts on 1x. Owner, 2026-12-18 | combo page, full screen |
 | View grid changes only what is shown. Snap to grid starts on and is "not available" while the layout is locked; Remove the screenshot is "not available" while there is none. Owner, 2026-12-18 | layout options |
-| Zoom and move have no controls of their own ([decision 0030](decisions/0030-layout-page-shows-every-slot.md)). Dragging the background moves the view; the scroll wheel over the layout zooms; on a phone, the usual two-finger gesture zooms. While the layout is unlocked, a press very near a slot drags the slot instead of the view: 8 px, to prevent misclicks when moving slots. One button, in the bar under the layout and on the full screen, resets the view to the one that shows every slot. Owner, 2026-12-18 | layout view, full screen |
+| Zoom and move have two buttons and no other control ([decision 0030](decisions/0030-layout-page-shows-every-slot.md), [decision 0046](decisions/0046-whole-screen-view-and-texts-at-every-zoom.md)). Dragging the background moves the view; the scroll wheel over the layout zooms; on a phone, the usual two-finger gesture zooms. While the layout is unlocked, a press very near a slot drags the slot instead of the view: 8 px, to prevent misclicks when moving slots. Two buttons, in the bar under the layout and on the full screen: "Show the whole screen" shows the whole screenshot, centred (with no screenshot, the user's screen), and "Show every slot" the smallest view with every slot. The page opens showing every slot. The full screen opens on the whole screen on a computer, and showing every slot on a phone, also held sideways; it has its own view, set each time it opens, so zooming there does not change the page's view. Owner, 2026-12-18 and 2026-12-22 | layout view, full screen |
 | Full screen is a view over the whole window inside the app, closed with Close or Escape, not the browser's full screen mode. Owner, 2026-12-18 | full screen |
 | Share is "not available" until it is built. Owner, 2026-12-18. "Open in combo builder" shows where the page has a combo, on a combo's page and on a layout's: a layout with no combo has no such button, as mock 36 | combo page |
 | A combo with a time for some of its skills says so under its figures: "2 skills have no timings. They add no time and no damage." ([dps-method.md](dps-method.md), "What is shown when data is missing") | Combo tab |
@@ -270,7 +275,7 @@ can still change.
 | The current step (amber icon, amber bar, marked row) is shown once playing has started: while playing, or after the position moved past 0 s. Now and Next always show. Agent, 2026-12-18, from the build | combo page, full screen |
 | The bar under a combo with no layout has only the play controls; a layout with no combo, only the layout's. Agent, 2026-12-18, from the build | combo page |
 | Speed is the design standard's Field; Rows and Columns are steppers with their label on top, as a field, not beside it as in mock 2. Agent, 2026-12-18, from the build | combo page |
-| The reset button is an icon button, "Show every slot", left of Unlock, and left of Close on the full screen. "+N outside" sits in the layout view's top right corner. A view is at most 7680 px and at least 240 px of the screen wide. Agent, 2026-12-18, from the build | layout view, full screen |
+| The view buttons are icon buttons, "Show the whole screen" (arrows out) then "Show every slot" (arrows in), left of Unlock, and left of Close on the full screen. "+N outside" sits in the layout view's top right corner. A view is at most 7680 px and at least 240 px of the screen wide. Agent, 2026-12-18, from the build | layout view, full screen |
 | The damage chart shows only when every step has a time and damage. With damage and no DPS, the steps table shows each step's share instead of the DPS so far, and the total is labelled "Total damage, without buffs" ([dps-method.md](dps-method.md)). Agent, 2026-12-18, from the build | Combo tab |
 | Back to Browse opens Browse with the filters it had last in this browser tab; a combo's address does not carry them. Agent, 2026-12-18, from the build | combo page |
 | A class has the specs Succession and Awakening, except Archer, Scholar, Deadeye, Wukong and Seraph (Ascension) and Shai (Talent, which decision 0005 does not name), from [classes.md](../docs/research/classes.md). The Class field of New layout starts on the class the Library is filtered by, else on "Ninja, Succession". Agent, 2026-12-19, from the build | New layout |
@@ -366,7 +371,7 @@ skill with no time is not one of them.
 | Search | "Search strings and skills"; "Search skills" for a class with no strings. A list with no match says "None has that name." |
 | Changing the class | "Replace the combo you are building?", "Changing the class to Kunoichi, Awakening empties it. Undo cannot bring it back.", Cancel and Change class |
 | The combo's icons | in columns of one icon's width, spread with the space between them; a short last row lines up with the rows above; a wait is an item of its own |
-| A loop's wait back to the start | drawn after the last skill, before "Back to 1": in the interface it goes at the end (owner, 2026-12-22). Where the code and the saved `seq` keep it is free, the owner said the same day; they keep it as `~` on the first skill, as `combos.json` does, or on the first skill with a time when the combo starts with skills that have none. Decision 0040, point 8, says "on the first skill"; the two differ only for such a combo |
+| A loop's wait back to the start | drawn after the last skill, before "Repeat": in the interface it goes at the end (owner, 2026-12-22). Where the code and the saved `seq` keep it is free, the owner said the same day; they keep it as `~` on the first skill, as `combos.json` does, or on the first skill with a time when the combo starts with skills that have none. Decision 0040, point 8, says "on the first skill"; the two differ only for such a combo |
 | Side column | Buffs, then Checks under it |
 
 ### The lists
@@ -471,7 +476,7 @@ Approved by the owner on 2026-12-20 with mocks 54 to 57. The rules are in
 | Detail | Where |
 |---|---|
 | The key is at the top of the quick slot's icon, also on cooldown and on the full screen: "8", "ALT + 8", "Shift" for left Shift. It is above the texts of the slots over it | layout view |
-| On an icon smaller than 44 px on the screen no key is drawn; unlocked, the slot's name takes its place. Screen readers hear the key at any size: "Q8, Ninja Step, ALT + 8" | layout view |
+| A key is drawn at every zoom: 14 px on an icon of 44 px or more on the screen, and smaller with the icon under that ([decision 0046](decisions/0046-whole-screen-view-and-texts-at-every-zoom.md), point 5). Unlocked, a quick slot with a key shows the key and not its name. Screen readers hear the key: "Q8, Ninja Step, ALT + 8" | layout view |
 | With no key: the slot's name while the layout is unlocked, nothing while it is locked | layout view |
 | The list of quick slots has a column with the keys. Unlocked, the key of each slot on the layout is a button, "Set key" with none | Layout tab |
 | Unlocked, the list of quick slots has the button "Import my keybinds" right of its title, or under it where there is no room. See "Import my keybinds" | Layout tab |
