@@ -1,5 +1,17 @@
 @use 'tokens';
 
+// The room of the page's scrollbar is always kept, so a page does not move
+// sideways when the scrollbar comes or goes, or when a dialog stops the
+// page from scrolling. The full screen view covers the window, so it takes
+// that room back.
+html {
+  scrollbar-gutter: stable;
+
+  &:has([aria-modal='true']) {
+    scrollbar-gutter: auto;
+  }
+}
+
 body {
   margin: 0;
   background: var(--color-page);

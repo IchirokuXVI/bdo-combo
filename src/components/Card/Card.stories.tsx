@@ -118,7 +118,7 @@ export const LongestName = meta.story({
   },
 })
 
-/** The picture opens the combo's page; it is a link, so the keys reach it. */
+/** The picture and the name open the combo's page; they are links, so the keys reach them. */
 export const OpensItsPage = meta.story({
   name: 'Opens its page',
   args: ComboWithLayout.input.args,
@@ -127,6 +127,7 @@ export const OpensItsPage = meta.story({
       'href',
       c1.href,
     )
+    await expect(canvas.getByRole('link', { name: c1.name })).toHaveAttribute('href', c1.href)
   },
 })
 
