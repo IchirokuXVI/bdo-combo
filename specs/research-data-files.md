@@ -269,11 +269,11 @@ prints; a field the page does not give is left out.
 | `command` | no | the tooltip's key command, line by line, word for word |
 | `input` | no, only with `command` | the usual input, by the rule below |
 | `quickslot` | yes | `true` when a command line starts with "Can be added to a Quick Slot" or "Can be used via a Quick Slot" |
-| `damage` | no | one entry for each damage line that prints a percent: `text` (the line), `attack` (what the line calls it: `Attack`, `Last attack`, `Extra attack`), `percent`, `hits` (from `x3`), `rest` (what follows the hits, such as `max 3 hits`). A damage line with no percent stays in `effects` |
+| `damage` | no | one entry for each damage line that prints a percent: `text` (the line), `attack` (what the line calls it: `Attack`, `Last attack`, `Extra attack`), `percent`, `hits` (from `x3`), `rest` (what follows the hits, such as `max 3 hits`). The name of the attack may start with a count ("0 and 1 times charged attack damage 456% 1, max 7 hits", skill 1100). A damage line with no percent stays in `effects` |
 | `crit_bonus` | no, only with `damage` | 0.5 for a line "Critical Hit Rate +50%", also with "(PvE only)". A conditional line ("… on jump attacks") gives none. The line stays in `effects` |
 | `effects` | no | every other line of the tooltip's effects, in order: buffs, debuffs, crowd control, target counts, resource recovery |
 | `protections` | no | `{text, kinds}` for each line that starts with `Super Armor`, `Forward Guard` or `Invincible` (after `- `): `kinds` are `super armor`, `forward guard`, `invincible`, in the line's order. A line that names one in passing ("Damage Reduction +35% during Super Armor.") stays in `effects` |
-| `pvp` | no | the PvP lines ("71.76% damage in PvP only") |
+| `pvp` | no | the lines that name both PvP and damage ("71.76% damage in PvP only"). Another line about PvP ("Knockback on hits (PvP only)") stays in `effects` |
 
 **The input rule.** `input` is the first line of `command` that names a
 key and does not start with "Can be". A line that ends with " or" is
