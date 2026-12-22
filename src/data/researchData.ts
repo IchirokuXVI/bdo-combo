@@ -121,10 +121,10 @@ export type ComboSource = {
  * is saved: its number or code (decision 0027).
  */
 export function skillName(
-  source: Pick<ComboSource, 'names' | 'info'> & { file: Pick<CombosFile, 'skills'> },
+  source: Pick<ComboSource, 'names'> & { file: Pick<CombosFile, 'skills'> },
   code: string,
 ): string {
-  return source.file.skills[code]?.name ?? source.names?.[code] ?? source.info?.[code]?.name ?? code
+  return source.file.skills[code]?.name ?? source.names?.[code] ?? code
 }
 
 export const COMBO_SOURCES: readonly ComboSource[] = [

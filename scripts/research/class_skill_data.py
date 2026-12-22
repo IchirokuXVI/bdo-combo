@@ -177,20 +177,26 @@ def entry_of(tip, ranks, icon):
 
 
 def page_dates(lists):
-    """number -> the date its page was read: page-dates.json, else the
-    file's own date."""
+    """number -> the date its page was read, from page-dates.json. A page
+    the file does not name yet gets its file's own date, which is written
+    into page-dates.json at once: a later copy of the folder changes the
+    files' dates and must not change when a page was read."""
     path = os.path.join(lists, 'page-dates.json')
     kept = {}
     if os.path.isfile(path):
         with open(path, encoding='utf-8') as fh:
             kept = {int(k): v for k, v in json.load(fh).items()}
-
-    def date(n):
-        if n in kept:
-            return kept[n]
-        stamp = os.path.getmtime(os.path.join(lists, 'skill-%d.html' % n))
-        return datetime.date.fromtimestamp(stamp).isoformat()
-    return date
+    added = False
+    for name in os.listdir(lists):
+        m = re.fullmatch(r'skill-(\d+)\.html', name)
+        if m and int(m.group(1)) not in kept and kept_as(os.path.join(lists, name), 'page'):
+            stamp = os.path.getmtime(os.path.join(lists, name))
+            kept[int(m.group(1))] = datetime.date.fromtimestamp(stamp).isoformat()
+            added = True
+    if added:
+        with open(path, 'w', encoding='utf-8', newline='\n') as fh:
+            json.dump({str(n): kept[n] for n in sorted(kept)}, fh, indent=0)
+    return kept.__getitem__
 
 
 def class_rows(table, cls):

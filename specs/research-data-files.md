@@ -282,7 +282,7 @@ is kept ("Hold S + RMB during Beastly Wind Slash"). With no such line,
 | Skill | `command` | `input` |
 |---|---|---|
 | 2810 Ninjutsu: Heart Snatch | `SHIFT + Z`, `Can be added to a Quick Slot` | `Shift + Z` |
-| 921 (Kunoichi) | `← + SPACE or`, `→ + SPACE`, … | `A + Space or D + Space` |
+| 921 Flow: Sky Stepping (Ninja and Kunoichi) | `Can be used with your sah chakram`, `← + SPACE or`, `→ + SPACE`, … | `A + Space or D + Space` |
 | 984 Smokescreen V | `Can be added to a Quick Slot`, `Can be used with SPACE during other skills, but unavailable for certain skills`, … | `quick slot` |
 
 **Another skill's lines.** After a line "Adds the following effect(s) to
@@ -296,7 +296,9 @@ through `src/data/skillIconUrls.ts`. It fetches the files of a class (all
 its specs, so a skill of the other spec is found) and the list of icon
 addresses only when a page shows a skill of a class with no `combos.json`:
 the combo builder, the page of a saved combo or layout, and the Library.
-The Succession Ninja file is written like the others and not read by the
+A fetch that failed is tried again by the next page that needs the class;
+until then the skills show what they show with no tooltip data, and no
+message says so. The Succession Ninja file is written like the others and not read by the
 app, which knows that spec's skills by their codes.
 
 ## Saved designs: `bdo-layout-design` version 2

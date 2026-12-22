@@ -322,7 +322,7 @@ def tooltip_problems():
                     out.append(f'{w}: a damage line needs text, attack and a percent')
                 elif 'hits' in d and not (isinstance(d['hits'], int) and d['hits'] > 0):
                     out.append(f"{w}: hits of {d['text']!r} must be a whole number above 0")
-                elif '%g%%' % d['percent'] not in d['text'].replace(',', ''):
+                elif repr(d['percent']) + '%' not in d['text'].replace(',', ''):
                     out.append(f"{w}: {d['text']!r} does not print {d['percent']}%")
             for pr in s.get('protections', []):
                 kinds = pr.get('kinds')

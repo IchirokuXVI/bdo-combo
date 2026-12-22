@@ -101,8 +101,8 @@ let version = 0
 
 /**
  * Fetches the files of a class, once. A fetch that failed is not kept: the
- * next call fetches again. Until then the class shows what it showed
- * without the data.
+ * next page that needs the class fetches again. Until then the class shows
+ * what it showed without the data, and nothing says that it failed.
  */
 export function loadSkillInfo(className: string): Promise<void> {
   if (loaded.has(className)) return Promise.resolve()

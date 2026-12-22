@@ -48,9 +48,9 @@ from BDO Codex. Timings need footage and are not part of it.
    skill:" or "Applies the following to …:" describe another skill: they
    stay in `effects`, and are no damage and no protection of this skill.
 7. **Icons.** One picture per skill, the file BDO Codex serves (WebP, about
-   1.4 kB), unchanged, in `docs/research/ui-layout/icons/skills/`, named as
+   1.4 kB each in the first 173, measured 2026-12-22), unchanged, in `docs/research/ui-layout/icons/skills/`, named as
    on the site (`pnw_skill_4702.webp`); the ranks and versions that share a
-   picture share the file. About 3,000 files, 4 to 5 MB, for all classes.
+   picture share the file. An estimate for all classes, from the first two: about 3,000 files, 4 to 5 MB.
    The coded icons of Succession Ninja stay where they are.
 8. **Loading.** The app fetches a class's files and the list of icon
    addresses only when a skill of that class is shown; the pictures are
@@ -89,7 +89,9 @@ from BDO Codex. Timings need footage and are not part of it.
 - One file per class, for both specs: fewer files and no skill twice, but
   the research folders are per class and spec, and a later `combos.json`
   and `skills.json` go there.
-- Every rank of every skill: about 7,500 pages to read in place of 3,600,
+- Every rank of every skill: about 7,500 pages to read in place of about
+  3,600 (the rows of `skill-classes.json` with and without `top`, an
+  estimate),
   for data decision 0006 says the app does not use.
 - One picture sheet per class: fewer requests, but a build step and a
   format of our own; Ninja's icons are single files.

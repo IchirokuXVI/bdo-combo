@@ -58,7 +58,7 @@ const cooldownText = (seconds: number) => `${seconds} s`
 
 /**
  * What the tooltip says of a skill, in one line, each part as the tooltip
- * prints it: its cooldown, its damage lines, its protections, its effects
+ * prints it and ended with a full stop when it has no end of its own: its cooldown, its damage lines, its protections, its effects
  * and its PvP lines (research-data-files.md, "skill-tooltips.json"). None
  * for a skill with no tooltip data.
  */
@@ -71,7 +71,9 @@ export function tooltipFacts(info: SkillInfo | undefined): string | undefined {
     ...(info.effects ?? []),
     ...(info.pvp ?? []),
   ].filter((part) => part !== undefined)
-  return parts.length > 0 ? `${parts.join('. ')}.` : undefined
+  // A line that ends a sentence itself, or opens a list, keeps its own end.
+  const ended = parts.map((part) => (/[.:!?]$/.test(part) ? part : `${part}.`))
+  return ended.length > 0 ? ended.join(' ') : undefined
 }
 
 /**
