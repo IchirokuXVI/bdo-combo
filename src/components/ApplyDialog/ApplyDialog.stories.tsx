@@ -14,11 +14,21 @@ const facts = applyFacts({
   },
   skills: COMBO_SOURCES[0].file.skills,
 })
+// Only A has, for sure, the class and spec of the layout: B's spec is not known.
 const ninjas = ['A', 'B'].map((letter) => ({
   id: letter,
   name: `Sample Ninja ${letter}`,
+  detail: letter === 'A' ? 'Ninja, Succession' : 'Ninja',
   account: '1000001',
+  exact: letter === 'A',
 }))
+const groups = [
+  { label: 'Ninja', characters: ninjas },
+  {
+    label: 'Other classes',
+    characters: [{ id: 'K', name: 'Sample Kunoichi', detail: 'Kunoichi, Awakening', account: '1000001' }],
+  },
+]
 const COPY = 'bdo-combo-data\\game-backups\\2026-12-22 21-14-05'
 const game = { screen: { width: 3440, height: 1440, uiScale: 1 }, accounts: ['1000001'] }
 
@@ -28,7 +38,7 @@ type Hand = Extract<ApplyWay, { by: 'hand' }>
 const withFolder = (way: Partial<Folder> = {}): ApplyWay => ({
   by: 'folder',
   game,
-  characters: ninjas,
+  groups,
   onApply: fn(async (): Promise<Applied> => ({ kind: 'applied', account: '1000001', copy: COPY })),
   ...way,
 })
@@ -126,7 +136,7 @@ export const AnotherCharacter = meta.story({
   play: async ({ args, canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('switch', { name: /cooldown slots/ }))
     await userEvent.click(canvas.getByRole('combobox', { name: 'Character' }))
-    await userEvent.click(canvas.getByRole('option', { name: 'Sample Ninja B' }))
+    await userEvent.click(canvas.getByRole('option', { name: /Sample Ninja B/ }))
     await userEvent.click(canvas.getByRole('checkbox', closed))
     await userEvent.click(canvas.getByRole('button', apply))
     await expect((args.way as Folder).onApply).toHaveBeenCalledExactlyOnceWith(
@@ -154,10 +164,37 @@ export const TwoAccounts = meta.story({
   },
 })
 
-/** Mock 71: with no character of the class, only the places can be applied. */
+/**
+ * Two characters have the layout's class and spec, so none is chosen for the
+ * user (owner, 2026-12-22), and nothing is applied until one is.
+ */
+export const NoCharacterChosenAtTheStart = meta.story({
+  name: 'No character chosen at the start',
+  args: {
+    way: withFolder({
+      groups: [{ label: 'Ninja', characters: ninjas.map((one) => ({ ...one, exact: true })) }],
+    }),
+  },
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('switch', { name: /cooldown slots/ }))
+    await userEvent.click(canvas.getByRole('checkbox', closed))
+    await expect(canvas.getByRole('combobox', { name: 'Character' })).toHaveTextContent(
+      'Choose a character',
+    )
+    await expect(canvas.getByRole('button', apply)).toBeDisabled()
+    await userEvent.click(canvas.getByRole('combobox', { name: 'Character' }))
+    await userEvent.click(canvas.getByRole('option', { name: /Sample Ninja B/ }))
+    await userEvent.click(canvas.getByRole('button', apply))
+    await expect((args.way as Folder).onApply).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ character: 'B' }),
+    )
+  },
+})
+
+/** Mock 71: with no character at all, only the places can be applied. */
 export const NoCharacterToPick = meta.story({
   name: 'No character to pick',
-  args: { way: withFolder({ characters: [] }) },
+  args: { way: withFolder({ groups: [] }) },
 })
 
 /** Mock 71: the app has no number for a skill of the quick slots. */

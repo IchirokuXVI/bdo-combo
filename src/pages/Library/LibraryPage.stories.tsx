@@ -254,6 +254,9 @@ export const ApplyALayout = meta.story({
     const dialog = within(await canvas.findByRole('dialog', { name: 'Apply layout' }))
     await dialog.findByText('3440 x 1440, interface scale 100%')
     await userEvent.click(dialog.getByRole('switch', { name: /cooldown slots/ }))
+    // Five Ninjas with no known spec: none is chosen for the user.
+    await userEvent.click(dialog.getByRole('combobox', { name: 'Character' }))
+    await userEvent.click(dialog.getByRole('option', { name: /Sample Ninja A/ }))
     await userEvent.click(dialog.getByRole('checkbox', { name: 'Black Desert is closed' }))
     await userEvent.click(dialog.getByRole('button', { name: 'Apply layout' }))
     await waitFor(() => expect(canvas.queryByRole('dialog')).toBeNull())

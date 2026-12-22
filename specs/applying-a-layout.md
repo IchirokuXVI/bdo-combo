@@ -411,9 +411,6 @@ which the owner has not accepted.
   skill it held before. The other option deletes that note too.
 - The open questions of Import my keybinds are in
   [app-screens.md](app-screens.md), "Open questions".
-- Which character is chosen at the start. Default: the first of the list,
-  which is the item's own first character when it has one (row 13). The
-  other option chooses none, so the user always picks.
 - Which account is chosen at the start, with several accounts and no
   character. Default: none; the accounts of the item's own characters are
   only listed first (row 22). The other option preselects that account.

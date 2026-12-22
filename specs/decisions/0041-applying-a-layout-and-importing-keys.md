@@ -36,7 +36,7 @@ Each row is one default. None is binding until the owner accepts this record.
 | 10 | The input guide (`SkillCoolTimeMemo`) | Not written |
 | 11 | Which keys are written (decision 0014, point 4) | Only those of the layout's `keys`, and only with "Also overwrite the quick slots and their keys". A quick slot of the layout with no key keeps the key the character has. Another quick slot of the character that has the same key keeps it too |
 | 12 | Quick slots 11 to 20 | Written and read as [format.md](../../docs/research/ui-file/format.md) fits them; marked `unverified` |
-| 13 | The character | One is picked ([decision 0034](0034-saved-once-for-several-characters.md)): the item's own characters first, then the other characters of the layout's class that can be picked. The first of that list is chosen at the start. Asked only when an "Also overwrite" choice is ticked. With none to pick, those choices are "not available": "Name a character of this class first, in Characters." By hand, the file the user picks is the character |
+| 13 | The character | Decided by the owner, 2026-12-22. One is picked ([decision 0034](0034-saved-once-for-several-characters.md)) from every character, listed as the other fields that select a character list them (the groups of the key picker), also when the layout is assigned to one or several characters. None is chosen at the start, unless there is a single valid one: exactly one character that has, for sure, the class and spec of the layout. A character whose class the app is not sure of is never chosen for the user. Asked only when a contents choice is on. With no character at all, those choices are "not available". By hand, the file the user picks is the character |
 | 14 | By hand | The same dialog. In place of the folder: "Choose your gamevariable.xml", and with an "Also overwrite" choice, "Choose the character's gameVariable.xml". The app checks each file and says what is wrong. "Download" gives each changed file under its own name, then the steps of decision 0033, point 5, with where each file goes |
 | 15 | Import my keybinds without the folder | "Choose the character's gameVariable.xml": the app reads the keys from the file and writes nothing |
 | 16 | Import my keybinds while the layout is locked | The button shows only while the layout is unlocked. The import changes the layout; Save changes saves it |
@@ -82,7 +82,7 @@ built, and row 34 in its review.
 | 10 | Write it for the skills whose base number is known: the number that keys a memo is not known for most skills (`format.md`) |
 | 11 | Take the key off the other quick slot: decision 0014, point 4, says every other quick slot keeps its key. Then the game has one key on two quick slots |
 | 12 | Refuse a key on quick slots 11 to 20: a layout with more than 10 quick slots could not get its keys |
-| 13 | Every character, whatever its class: skills of another class would go into its slots |
+| 13 | Only the characters of the layout's class, the item's own first and the first one chosen at the start (the first version): the owner chose to list all, and to choose none for the user unless one alone fits |
 | 14 | A page of its own: a second place to keep the same choices |
 | 15 | Not available without the folder: Firefox and Safari users could never import |
 | 16 | Unlock on import: a ready-made layout would be copied without the user asking |

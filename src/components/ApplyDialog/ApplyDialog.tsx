@@ -20,7 +20,19 @@ import { TickRows } from '../TickRows/TickRows.tsx'
 import { Toggle } from '../Toggle/Toggle.tsx'
 import styles from './ApplyDialog.module.scss'
 
-export type ApplyCharacter = { id: string; name: string; /** The number of its account. */ account: string }
+export type ApplyCharacter = {
+  id: string
+  name: string
+  /** Its class and spec, as far as they are known, such as "Ninja, Succession". */
+  detail?: string
+  /** The number of its account. */
+  account: string
+  /** Whether it has, for sure, the class and the spec of the layout. */
+  exact?: boolean
+}
+
+/** Characters under a title, as the other fields that select a character group them. */
+export type ApplyGroup = { label: string; characters: readonly ApplyCharacter[] }
 
 /**
  * What the user chose. `character` is the id of the one whose slots are
@@ -46,8 +58,11 @@ export type ApplyWay =
        * folder could not be read.
        */
       game: { screen?: Screen; accounts: readonly string[] } | 'reading' | 'failed'
-      /** Those whose slots can be written: the item's own first, then others of the class. */
-      characters: readonly ApplyCharacter[]
+      /**
+       * Every character, in the groups of the key picker. None is chosen at
+       * the start, unless exactly one is `exact` (owner, 2026-12-22).
+       */
+      groups: readonly ApplyGroup[]
       onApply: (values: ApplyValues) => Promise<Applied>
     }
   /** No folder: the user picks their own files and downloads the changed ones. */
@@ -166,7 +181,9 @@ export function ApplyDialog({
   onClose,
 }: ApplyDialogProps) {
   const folder = way.by === 'folder'
-  const characters = folder ? way.characters : []
+  const groups = folder ? way.groups : []
+  const characters = groups.flatMap((group) => group.characters)
+  const exact = characters.filter((one) => one.exact)
   const game = folder && typeof way.game === 'object' ? way.game : undefined
   const reading = folder && way.game === 'reading'
   const unread = folder && way.game === 'failed'
@@ -177,7 +194,7 @@ export function ApplyDialog({
   const [spacing, setSpacing] = useState(startSpacing)
   const [cooldown, setCooldown] = useState(false)
   const [quick, setQuick] = useState(false)
-  const [character, setCharacter] = useState(characters[0]?.id ?? '')
+  const [character, setCharacter] = useState(exact.length === 1 ? exact[0].id : '')
   const [account, setAccount] = useState('')
   const [closed, setClosed] = useState(false)
   const [width, setWidth] = useState(String(startScreen.width))
@@ -197,7 +214,7 @@ export function ApplyDialog({
   // With the folder a character is needed; by hand, the picked file is the character.
   const noCharacter =
     folder && characters.length === 0
-      ? 'Name a character of this class first, in Characters.'
+      ? "The game's folder has no character yet."
       : undefined
   const noCooldown = facts.noCooldown ?? noCharacter
   const noQuick = facts.noQuick ?? noCharacter
@@ -462,7 +479,15 @@ export function ApplyDialog({
         <SelectField
           label="Character"
           fill
-          options={characters.map((one) => ({ value: one.id, label: one.name }))}
+          placeholder="Choose a character"
+          options={groups.map((group) => ({
+            group: group.label,
+            options: group.characters.map((one) => ({
+              value: one.id,
+              label: one.name,
+              detail: one.detail,
+            })),
+          }))}
           value={character}
           onChange={setCharacter}
         />
