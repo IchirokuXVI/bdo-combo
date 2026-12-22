@@ -33,10 +33,14 @@ the app shows the icon where it has one.
 
 Screens 69 to 72 are Apply layout as it is built. They were drawn while the
 owner was away, from [decision 0041](../../specs/decisions/0041-applying-a-layout-and-importing-keys.md),
-which is `proposed`: the owner has not approved them yet. Screen 69 replaces
+which is `proposed`. The owner approved them on 2026-12-22, 69 with changes
+to its texts: no line about what was not tried in the game, no "Also" in
+front of the two choices, and a longer line under "Is the game closed?".
+The pages here have those changes, and 70 to 72 have them where they repeat
+the same texts. Screen 69 replaces
 screen 8: a page cannot see whether the game runs, so a tick box asks
 ([decision 0033](../../specs/decisions/0033-game-folder-from-the-browser.md)).
-Screen 8 stays in the folder until the owner approves 69. Where 69 differs
+Screen 8 is still in the folder; it is no longer a target. Where 69 differs
 from 7 (General chosen at the start, the two choices off, the spacing, the
 screen, the tick box, the longer summary), 69 wins. Screen 70 shows the
 dialog by hand twice: the choices, and the files ready with a button for
@@ -46,9 +50,10 @@ Library.
 
 Screens 73 to 75 are Import my keybinds as it is built, where screen 28
 does not draw it. They were drawn while the owner was away, from the same
-`proposed` decision: the owner has not approved them yet. Screen 28 is
+`proposed` decision; the owner approved them on 2026-12-22. Screen 28 is
 approved and stays the target for the dialog with a character chosen; in the
-built dialog the table's title is "Keys of the quick slots on this layout".
+built dialog the table's title is "Keys of the quick slots on this layout",
+which the owner approved on 2026-12-22 in place of screen 28's wording.
 Screen 73 is the dialog with no folder, after the user chose a file. Screen
 74 is not a page of the app: it collects the other states of the dialog.
 Screen 75 is the dialog at the width of a phone. A phone cannot reach it:

@@ -80,7 +80,10 @@ builder can play them as they are, with no margin; nothing else uses them.
 ## Window
 
 Every combo shows two figures (user, 2026-12-15): its `%/s` over the window
-and its total damage. Some combos also show the `%/s` of their first 10 s.
+and its total damage. The app does not show the `%/s` of a combo's first
+10 s (owner, 2026-12-22): the combo's page already draws its damage over
+time. Nothing in `src/` works that figure out. The research loop search
+still has it (`front` of `scripts/research/ninja_loop_search.py`).
 
 - A combo that loops: one full cycle, in its steady state (decision 0039).
   Each pass starts with the effects and cooldowns left from the pass before.
@@ -249,7 +252,7 @@ estimates, `unverified`, and will change once measured in game.
 | Adding | Bonuses add: +16% with all three |
 | Times | Do not change |
 | Already up at the start | A combo may start with effects up: the player says which, and how long each has left |
-| Loops | A loop is scored in its steady state, each pass starting with the effects left from the pass before. Its opening (first 10 s, for players who stop early) starts with none up |
+| Loops | A loop is scored in its steady state, each pass starting with the effects left from the pass before. Its opening (first 10 s, for players who stop early) starts with none up; that figure is in the research loop search only, and the app does not show it (owner, 2026-12-22) |
 | On or off | It can be left out. Damage is then the plain sum of the skills, and the buffs a combo must keep up are still checked |
 | Not modelled | Heart Aiming's evasion debuff, Blade Spin's down attack buff, Malicious Cut. Openers have no bonus of their own |
 
