@@ -15,6 +15,7 @@ Rules for writing and maintaining specs are in [`../AGENTS.md`](../AGENTS.md).
 | [ninja-succession-timings.md](ninja-succession-timings.md) | Succession Ninja skill times and link rules used to build combos | accepted |
 | [ninja-succession-strings.md](ninja-succession-strings.md) | Succession Ninja strings, openers (with the every-buff openers OP4 to OP6) and the community combo C1 | draft |
 | [research-data-files.md](research-data-files.md) | Shape of combos.json, skills.json, layouts.json, skill-classes.json and saved layout designs (version 2) | accepted |
+| [applying-a-layout.md](applying-a-layout.md) | How a layout is put into the game's settings files and how a character's quick slot keys are read: what is written where, the checks, what is unverified | draft |
 | [saved-data.md](saved-data.md) | Shape of saved combos, layouts, links and characters, how the class and spec of a character are found, and the rules to read, change and compare them | draft |
 
 Research findings are not specs. They live in
@@ -64,5 +65,6 @@ Research findings are not specs. They live in
 | [0038](decisions/0038-class-and-spec-of-a-character.md) | The app finds the class and spec of a character, and a name is optional | accepted |
 | [0039](decisions/0039-how-the-combo-builder-checks-a-combo.md) | How the combo builder checks, keeps and scores a combo | accepted |
 | [0040](decisions/0040-undo-and-reset-in-the-combo-builder.md) | Undo and Reset combo in the combo builder, in place of "Start from" | accepted |
+| [0041](decisions/0041-applying-a-layout-and-importing-keys.md) | How a layout is applied to the game, and how keys are imported | proposed |
 
 Template: [decisions/TEMPLATE.md](decisions/TEMPLATE.md)

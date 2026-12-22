@@ -28,7 +28,10 @@ every problem and exits 1 if there is one. The page builds
 it finds a problem.
 
 The app reads them where they are, through `src/data/researchData.ts`
-and `src/data/skillData.ts`. It fetches `skill-classes.json` only when it
+and `src/data/skillData.ts`. `src/data/skillNumbers.ts` gives the `no` of a
+skill to the code that writes a layout into the game's files
+([applying-a-layout.md](applying-a-layout.md)): the numbers are typed
+nowhere in `src/`. It fetches `skill-classes.json` only when it
 needs it, never with every page:
 
 | When | Through | Uses |
@@ -62,6 +65,8 @@ of that class and spec must be here.
 | `row` | yes | row id in `docs/research/<class-spec>/skills.md` Table 2 (`T18`), or `null` when the skill has no row |
 | `of` | no, **added** | code of the skill this is a part of (`BH1`, Beheading's first hit, is `of` `BH`): it uses that skill's slot and cooldown |
 | `quickslot` | yes, except for a part of a skill, **added** | `true` or `false`: whether the skill can be used from a quickslot. The app lists only `true` ones for a quickslot |
+| `no` | no, never on a part of a skill, **added**, from `proposed` [decision 0041](decisions/0041-applying-a-layout-and-importing-keys.md), row 1 | the number the game's files know the skill by (`SkillNo`), a whole number above 0: what is written in a cooldown slot or a quickslot that holds the skill. Left out when no number was ever written into a slot: the app then cannot put the skill in a slot. Every skill a layout of `layouts.json` holds has one. Sources: [quickslot-skills.md](../docs/research/ninja-succession/quickslot-skills.md), "The number written into a slot" |
+| `quick_no` | no, **added**, from the same `proposed` decision | the number written in a quickslot, only when it is not `no`, and only on a skill with `quickslot: true`. No skill has one today |
 
 Damage, frames, cooldowns, link pairs and usual inputs are skill data and
 are in `skills.json` (below). The research combo builder page keeps its own
@@ -136,8 +141,8 @@ and that numbers are numbers.
 | `cd` | yes | cooldown slots: `{slot, skill, dx, dy}`, `slot` = `SlotNo` 0 to 19 |
 | `qs` | yes | quickslots: `{slot, skill, dx, dy}`, `slot` = in-game quickslot 1 to 20 (QS1 …), not a key ([decision 0014](decisions/0014-user-can-change-quickslot-keybinds.md)). These layouts have no keys; a saved one can ([saved-data.md](saved-data.md), "The keys of quick slots") |
 
-In these files every slot has a skill, and a quickslot only one with
-`quickslot: true`; `research_data.py` checks both. A saved layout may have a slot
+In these files every slot has a skill with a `no`, and a quickslot only one with
+`quickslot: true`; `research_data.py` checks all three. A saved layout may have a slot
 with none ([saved-data.md](saved-data.md)).
 
 `dx`, `dy`: the slot icon's top-left corner from the screen centre, px at

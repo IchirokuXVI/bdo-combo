@@ -1,0 +1,92 @@
+# 0041: How a layout is applied to the game, and how keys are imported
+
+Status: proposed
+Date: 2026-12-22
+Decided by: not decided yet. Written by an agent while the owner was away;
+the owner accepts it, or changes it, row by row.
+
+## Context
+
+Decisions [0002](0002-ui-layout-editing.md), [0005](0005-saved-ui-designs.md),
+[0012](0012-library-save-and-apply.md),
+[0014](0014-user-can-change-quickslot-keybinds.md),
+[0033](0033-game-folder-from-the-browser.md) and
+[0037](0037-quick-slot-keys.md) say that the app applies a layout and imports
+keys. They leave open the choices below. The work was planned and started
+while the owner was away, so nobody answered questions. Each choice was taken
+as a default, and this record holds them, with the other option, for the
+owner to judge. The rules built on them are in
+[applying-a-layout.md](../applying-a-layout.md).
+
+## Decision
+
+Each row is one default. None is binding until the owner accepts this record.
+
+| No. | Topic | Default |
+|---|---|---|
+| 1 | The game's number of a skill | A field of `combos.json`, `skills`: `no`, the number written in a cooldown slot, and `quick_no`, the one written in a quick slot when it differs. Taken from `scripts/research/ui_write_slots.py`. `research_data.py` checks that every skill a ready-made layout uses has one. A step that is a skill number already ([decision 0027](0027-combos-and-layouts-without-skill-data.md)) is written as it is |
+| 2 | A slot whose skill has no number | The two "Also overwrite" choices are "not available", with the reason under them: "The app does not know the game's number of Ghost Step." Positions can still be applied |
+| 3 | The spacing that is written | The dialog has Rows and Columns steppers, 0% to 100% in steps of 5%. They start on what the layout view of the page had last in this tab, else 0%. Positions are written with that spacing |
+| 4 | The screen | With the folder: `width`, `height` and `uiScale` of `GameOption.txt`, shown as text. By hand: three fields, which start on the browser's screen (`screen.width` and `height` times `devicePixelRatio`) and 100% |
+| 5 | Only 3440 x 1440 at scale 1.00 was tried in the game | Every screen is allowed. Another screen or scale shows one quiet line: "Only 3440 x 1440 at 100% was tried in the game." |
+| 6 | Presets | General, Preset 1, 2 and 3 are offered, with `UISettingPreset0` as Preset 1. With a preset chosen, one quiet line: "Writing a preset was not tried in the game yet." |
+| 7 | "The game is closed" (decision 0033, point 4) | A tick box, "Black Desert is closed", not ticked at the start. Apply layout is "not available" until it is ticked. Under it: "If the game is open, it writes its own layout over this one when it closes." |
+| 8 | The copy before a write (decision 0002, point 4) | `bdo-combo-data\game-backups\<date and time>\`, with each game file about to be written, under its own name with `account` or the character's number in front. Read back and compared before the game file is written. The newest 10 folders are kept. This adds to point 2 of decision 0033, which names only saved items and snapshots inside `bdo-combo-data`; it does not rewrite it |
+| 9 | Putting a copy back | Not built. The message after applying names the folder of the copy |
+| 10 | The input guide (`SkillCoolTimeMemo`) | Not written |
+| 11 | Which keys are written (decision 0014, point 4) | Only those of the layout's `keys`, and only with "Also overwrite the quick slots and their keys". A quick slot of the layout with no key keeps the key the character has. Another quick slot of the character that has the same key keeps it too |
+| 12 | Quick slots 11 to 20 | Written and read as [format.md](../../docs/research/ui-file/format.md) fits them; marked `unverified` |
+| 13 | The character | One is picked ([decision 0034](0034-saved-once-for-several-characters.md)): the item's own characters first, then the other characters of the layout's class that can be picked. Asked only when an "Also overwrite" choice is ticked. With none to pick, those choices are "not available": "Name a character of this class first, in Characters." By hand, the file the user picks is the character |
+| 14 | By hand | The same dialog. In place of the folder: "Choose your gamevariable.xml", and with an "Also overwrite" choice, "Choose the character's gameVariable.xml". The app checks each file and says what is wrong. "Download" gives each changed file under its own name, then the steps of decision 0033, point 5, with where each file goes |
+| 15 | Import my keybinds without the folder | "Choose the character's gameVariable.xml": the app reads the keys from the file and writes nothing |
+| 16 | Import my keybinds while the layout is locked | The button shows only while the layout is unlocked. The import changes the layout; Save changes saves it |
+| 17 | A `ShortcutKey` block of version 14 | Refused, for writing keys and for the import, as the key picker refuses it today |
+| 18 | A layout with a slot that has no skill | The slot is hidden (`IsShow="false"`). With a contents choice it keeps what the character has in it |
+| 19 | What Connect folder says | Changed to say that a game file is written only when the user applies a layout, after a copy |
+| 20 | A slot of the character that the layout does not use, with a contents choice ticked | Kept as it is, a skill or an item. Only the slots the layout gives a skill are written. The positions hide the others |
+| 21 | Ankle Cutter, Ghost Step and Alert Stance | No number in `combos.json`. The research has a BDO Codex id for each (3112, 920, 6797), but none was ever written into a slot, and `ui_write_slots.py` has none |
+
+Rows 1 to 19 were chosen when the work was planned, and rows 20 and 21 while
+the rules of the files were built. Rows 18 and 20 were changed in review on
+2026-12-22: the first version emptied such slots, which lost the user's
+skills and items.
+
+## Alternatives considered
+
+| No. | Other option, and why it is not the default |
+|---|---|
+| 1 | A table in `src/`: breaks "no skill number typed into `src/`" |
+| 2 | Skip that slot and say nothing: the user would find a wrong slot in the game |
+| 3 | Always 0%: the icons then touch in the game, whatever spacing the user saw in the app. Or save the spacing with the layout: a change of the saved shape |
+| 4 | Ask for `GameOption.txt` as a third file: one more file for three numbers |
+| 5 | Refuse every other screen: almost nobody could apply a layout |
+| 6 | Offer only General until a preset is tried: the user could not keep the layout in use (decision 0005) |
+| 7 | A second dialog that asks: one more step for each apply |
+| 8 | `Black Desert\LayoutBackups`, as the research layout manager: a second folder of the app in the game's folder |
+| 9 | A list in Backups, with Restore: more to build before anything can be applied |
+| 10 | Write it for the skills whose base number is known: the number that keys a memo is not known for most skills (`format.md`) |
+| 11 | Take the key off the other quick slot: decision 0014, point 4, says every other quick slot keeps its key. Then the game has one key on two quick slots |
+| 12 | Refuse a key on quick slots 11 to 20: a layout with more than 10 quick slots could not get its keys |
+| 13 | Every character, whatever its class: skills of another class would go into its slots |
+| 14 | A page of its own: a second place to keep the same choices |
+| 15 | Not available without the folder: Firefox and Safari users could never import |
+| 16 | Unlock on import: a ready-made layout would be copied without the user asking |
+| 17 | Treat it as version 15: its lines look the same, but nothing was tried on it |
+| 18 | Empty it on the character: no accepted record asks for it, and the slot is hidden either way |
+| 19 | Leave it: the text would say something the app no longer does |
+| 20 | Empty it (`SkillNo="0"`, `QuickEmpty`): a potion in a quick slot the layout does not use would be gone. Decision 0014, point 1, only hides such a slot, decision 0002, point 5, changes only what a write means to change, and both research tools write only the layout's own slots |
+| 21 | Take the BDO Codex ids: the other numbers are Codex ids too, but each of those was seen in a slot or written into one |
+
+## Consequences
+
+- Nothing here was tried in the game. The owner tries it on a copy of the
+  game's folder first.
+- A slot the layout does not use keeps its skill or item (rows 18 and 20).
+  It is hidden, but the key of such a quick slot can still fire it.
+- After a write the character can have one key on two quick slots (row 11).
+- [saved-data.md](../saved-data.md), "Where it is kept", gets the folder of
+  row 8. [research-data-files.md](../research-data-files.md) gets the fields
+  of row 1.
+- When the owner accepts or changes a row, `applying-a-layout.md` and the
+  code that follows it change in the same piece of work.
+- Mock 8 is drawn again with the tick box of row 7 (decision 0033).

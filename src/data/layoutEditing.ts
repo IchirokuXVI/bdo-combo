@@ -43,6 +43,26 @@ export function kindOf(name: string): SlotKind {
   return name.startsWith('C') ? 'cd' : 'qs'
 }
 
+/**
+ * What stops slots of one kind from being written into the game's files: a
+ * number the game does not have, or the same slot twice. Nothing when they
+ * can be.
+ */
+export function slotsProblem(slots: readonly LayoutSlot[], kind: SlotKind): string | undefined {
+  const seen = new Set<number>()
+  for (const { slot } of slots) {
+    const inRange =
+      Number.isInteger(slot) && slot >= FIRST[kind] && slot < FIRST[kind] + SLOTS_OF_EACH_KIND
+    if (!inRange) {
+      const what = kind === 'cd' ? `cooldown slot (SlotNo ${slot})` : `quick slot (number ${slot})`
+      return `The layout has a ${what} the game does not have.`
+    }
+    if (seen.has(slot)) return `The layout has ${slotName(kind, slot)} twice.`
+    seen.add(slot)
+  }
+  return undefined
+}
+
 // --------------------------------------------------------------- positions
 
 /** Where an icon is drawn, from the screen centre, with spacing. */
