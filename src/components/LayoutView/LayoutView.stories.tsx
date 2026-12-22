@@ -209,6 +209,23 @@ export const Unlocked = meta.story({
   },
 })
 
+/**
+ * Story data: Boss Slaughter's icon taken away. Its code is drawn, and the
+ * button's name says it after the slot's name: "C19, BO, Boss Slaughter". A
+ * skill number of a class with no research is drawn the same way.
+ */
+export const UnlockedSlotWithNoIcon = meta.story({
+  ...unlocked,
+  name: 'Unlocked, a slot with no icon',
+  args: {
+    ...unlocked.args,
+    slots: c1.layout!.slots.map((slot) =>
+      slot.skill === 'BO' ? { ...slot, icon: undefined } : slot,
+    ),
+    editing: { snap: true, onSelect: fn(), onMove: fn(), onAdd: fn() },
+  },
+})
+
 /** Mock 54: Q11 has no key, so it shows its name. */
 export const UnlockedWithKeys = meta.story({
   ...unlocked,

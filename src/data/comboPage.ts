@@ -19,6 +19,7 @@ import { keyLabel } from './quickSlotKeys.ts'
 import {
   COMBO_SOURCES,
   LAYOUTS,
+  skillName,
   sourceFor,
   type ComboEntry,
   type ComboSource,
@@ -60,11 +61,6 @@ type Context = {
 /** The skill a code is a part of (`BH1` is a part of `BH`), or the code itself. */
 function whole(source: ComboSource, code: string): string {
   return source.file.skills[code]?.of ?? code
-}
-
-/** A skill's name; with none in the files, what is saved: its number or code (decision 0027). */
-function skillName(source: ComboSource, code: string): string {
-  return source.file.skills[code]?.name ?? source.names?.[code] ?? code
 }
 
 /** A part of a skill has no icon of its own: it shows its skill's. */
@@ -242,8 +238,14 @@ function slotList(context: Context, kind: SlotKind): ListSlot[] {
   })
 }
 
-/** The skills a slot can show, by name: a part of a skill is not one. */
+/**
+ * The skills a slot can show, by name: a part of a skill is not one. A
+ * class with no combos.json has those of the table of every skill, saved
+ * by their number as text (decision 0027, point 3); the app does not know
+ * which of them fit a quick slot.
+ */
 function skillChoices(source: ComboSource): SkillChoice[] {
+  if (source.listed) return source.listed.map(({ no, name }) => ({ code: String(no), name }))
   return Object.entries(source.file.skills)
     .filter(([, skill]) => skill.of === undefined)
     .map(([code, skill]) => ({

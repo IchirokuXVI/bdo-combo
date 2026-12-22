@@ -86,7 +86,13 @@ export function SlotList({ title, slots, editing, action }: SlotListProps) {
           const content = (
             <>
               {slot.skill ? (
-                <SkillIcon code={slot.skill.code} src={slot.skill.icon} size="list" />
+                // With no icon the skill's code or number is drawn: the button's
+                // name says it too, apart from the skill's name. The space is not drawn.
+                <>
+                  <span id={`${id}${slot.name}icon`} aria-hidden="true" className={styles.icon}>
+                    <SkillIcon code={slot.skill.code} src={slot.skill.icon} size="list" />
+                  </span>{' '}
+                </>
               ) : (
                 <span aria-hidden="true" className={styles.empty} />
               )}
@@ -106,7 +112,11 @@ export function SlotList({ title, slots, editing, action }: SlotListProps) {
                   type="button"
                   className={`${styles.choose} ${slot.alsoIn ? styles.twice : ''}`}
                   aria-current={slot.name === editing.selected || undefined}
-                  aria-labelledby={`${id}${slot.name} ${id}${slot.name}text`}
+                  aria-labelledby={
+                    slot.skill && !slot.skill.icon
+                      ? `${id}${slot.name} ${id}${slot.name}icon ${id}${slot.name}text`
+                      : `${id}${slot.name} ${id}${slot.name}text`
+                  }
                   onClick={() => editing.onPress(slot.name)}
                 >
                   {content}

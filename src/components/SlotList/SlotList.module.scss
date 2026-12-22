@@ -134,3 +134,8 @@
 .unused {
   color: var(--color-quiet-text);
 }
+
+// Only there to be named: the icon is laid out as if it stood alone.
+.icon {
+  display: contents;
+}

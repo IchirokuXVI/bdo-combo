@@ -34,7 +34,8 @@ import {
   removeSaved,
   removeSavedCharacter,
 } from '../../data/savedActions.ts'
-import { layoutToApply, libraryItems } from '../../data/savedItems.ts'
+import { cardsNameSkillNumbers, layoutToApply, libraryItems } from '../../data/savedItems.ts'
+import { useSkillTable } from '../../data/skillVersions.ts'
 import { useSaved } from '../../data/savedStore.ts'
 import { useOpenBuilder } from '../Builder/useOpenBuilder.ts'
 import { UNLOCKED } from '../Combo/openState.ts'
@@ -82,7 +83,12 @@ export function LibraryRoute() {
   const { records, unreadable } = useSaved()
   const folder = useFolder()
   const characters = useCharacters(records)
-  const items = useMemo(() => libraryItems(records, characters), [records, characters])
+  // The table of every skill is large: only a card that names a skill number needs it.
+  const table = useSkillTable(cardsNameSkillNumbers(records))
+  const items = useMemo(
+    () => libraryItems(records, characters, table),
+    [records, characters, table],
+  )
   const filters = readFilters(params, characters)
   const builder = useOpenBuilder(records)
   const search = writeFilters(filters).toString()

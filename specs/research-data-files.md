@@ -38,7 +38,8 @@ needs it, never with every page:
 |---|---|---|
 | it reads the characters of the game's folder | `src/data/characterClass.ts` | `no`, `classes`, `spec` |
 | the combo builder has a class with no `combos.json` | `src/data/skillVersions.ts` | every field |
-| the page of a saved combo or layout of such a class is shown | `src/data/skillVersions.ts` | `no`, `name` |
+| the page of a saved combo or layout of such a class is shown | `src/data/skillVersions.ts` | every field: the names of its skills, and the skills a slot of the layout can be given ([app-screens.md](app-screens.md), "Skills in a layout of a class with no research") |
+| the Library has a layout of such a class with the same skill in two cooldown slots | `src/data/skillVersions.ts` | `no`, `name`, for the card's message |
 
 ## Every file
 
@@ -138,12 +139,15 @@ and that numbers are numbers.
 | `class`, `spec` | yes | `Ninja`, `Succession` |
 | `note` | no, **added** | free text, usually where the reasoning is written |
 | `inputs` | no, **added** | skill code → the text the layout shows for that skill: an input other than the usual one (Black Moonlight after Fox Claw is `LMB`), or any note. It is shown before a link's `inputs` and the usual input ([app-screens.md](app-screens.md)) |
-| `cd` | yes | cooldown slots: `{slot, skill, dx, dy}`, `slot` = `SlotNo` 0 to 19 |
+| `cd` | yes | cooldown slots: `{slot, skill, dx, dy}`, `slot` = `SlotNo` 0 to 19, `skill` = a skill code of the class's `combos.json` |
 | `qs` | yes | quickslots: `{slot, skill, dx, dy}`, `slot` = in-game quickslot 1 to 20 (QS1 …), not a key ([decision 0014](decisions/0014-user-can-change-quickslot-keybinds.md)). These layouts have no keys; a saved one can ([saved-data.md](saved-data.md), "The keys of quick slots") |
 
 In these files every slot has a skill with a `no`, and a quickslot only one with
 `quickslot: true`; `research_data.py` checks all three. A saved layout may have a slot
-with none ([saved-data.md](saved-data.md)).
+with none, and the `skill` of its slots may be a skill number of
+`skill-classes.json`, written as text, for a class with no `combos.json`
+([saved-data.md](saved-data.md)); codes and numbers are not mixed in one
+layout.
 
 `dx`, `dy`: the slot icon's top-left corner from the screen centre, px at
 UI scale 1.00 and touching spacing (`docs/research/ui-file/format.md`).

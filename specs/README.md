@@ -66,5 +66,6 @@ Research findings are not specs. They live in
 | [0039](decisions/0039-how-the-combo-builder-checks-a-combo.md) | How the combo builder checks, keeps and scores a combo | accepted |
 | [0040](decisions/0040-undo-and-reset-in-the-combo-builder.md) | Undo and Reset combo in the combo builder, in place of "Start from" | accepted |
 | [0041](decisions/0041-applying-a-layout-and-importing-keys.md) | How a layout is applied to the game, and how keys are imported | proposed |
+| [0042](decisions/0042-skills-in-a-layout-of-any-class.md) | Skills in a layout of a class with no research | proposed |
 
 Template: [decisions/TEMPLATE.md](decisions/TEMPLATE.md)

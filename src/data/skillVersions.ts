@@ -51,6 +51,14 @@ export function useSkillTable(needed: boolean): SkillTable | undefined {
   return table
 }
 
+/** The steps of a layout's slots, written as a combo's `seq`, for `skillNames`. */
+export function slotSeq(layout: {
+  cd: readonly { skill: string | null }[]
+  qs: readonly { skill: string | null }[]
+}): string {
+  return [...layout.cd, ...layout.qs].flatMap(({ skill }) => skill ?? []).join(' ')
+}
+
 /** The names of the skill numbers in `seqs`, by number as text; one the table lacks has none. */
 export function skillNames(table: SkillTable, seqs: readonly string[]): Record<string, string> {
   const wanted = new Set(seqs.flatMap((seq) => seq.split(/\s+/).map((step) => step.replace(/^~/, ''))))
@@ -83,7 +91,19 @@ export function classSkills(
   table: SkillTable,
   className: string,
   spec: string,
-): SkillTableEntry[] {
+): readonly SkillTableEntry[] {
+  // Worked out once for a table, class and spec: a page asks again each time it is drawn.
+  const ofTable = worked.get(table) ?? new Map<string, readonly SkillTableEntry[]>()
+  worked.set(table, ofTable)
+  const key = `${className}\n${spec}`
+  const rows = ofTable.get(key) ?? workOut(table, className, spec)
+  ofTable.set(key, rows)
+  return rows
+}
+
+const worked = new WeakMap<SkillTable, Map<string, readonly SkillTableEntry[]>>()
+
+function workOut(table: SkillTable, className: string, spec: string): SkillTableEntry[] {
   const succession = spec === 'Succession'
   const own = table.skills.filter(
     (entry) =>

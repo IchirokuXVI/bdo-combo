@@ -88,8 +88,8 @@ export type PageLayout = {
   quickSlots: readonly ListSlot[]
   /** The skills in more than one cooldown slot. */
   duplicates: readonly { name: string; slots: readonly string[] }[]
-  /** Every skill a slot can show. */
-  skills: readonly SkillChoice[]
+  /** Every skill a slot can show. None while they are still being read. */
+  skills?: readonly SkillChoice[]
 }
 
 /** What the page shows of one combo or layout, from the data. */

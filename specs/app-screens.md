@@ -30,7 +30,7 @@ screen needs. Where a mock and a decision disagree, the decision wins.
 | Save, Edit | Name (optional), characters of the item's class (none or more, [decision 0034](decisions/0034-saved-once-for-several-characters.md)) |
 | Apply layout | Which of the game's layouts to overwrite, with which spacing and on which screen; whether to overwrite the cooldown slots of a character; whether to overwrite its quickslots and their keys; that the game is closed. See "Applying a layout" |
 | Change combo, Change layout | The browse page, filtered to what is assigned; assign, unassign, pick which layout shows on the card |
-| Skill of a slot | Which skill the slot shows; a quickslot lists only skills that can go in one |
+| Skill of a slot | Which skill the slot shows; a quickslot lists only skills that can go in one. For a class with no research: "Skills in a layout of a class with no research" |
 | Key of a quick slot | Which key triggers it, or none; see "Quick slot keys" |
 | New layout, from the Library | Class, name (optional), characters of that class (none or more) |
 | Connect folder | Says what the user gets, what the app writes and where (a game file only when a layout is applied, after a copy), and what it reads; then opens the browser's folder window |
@@ -112,6 +112,37 @@ Also from building it (agent, 2026-12-19):
 | Arrow keys | act while the focus is on the layout or on nothing; on another control they do that control's work |
 | A skill in two or more cooldown slots | a tag on each of its icons says how many ("2x"), its rows in the list say "Also in slot C17", and a message above the list names the skill and the slots |
 | A slot is moved while unlocked | the view stays still; Show every slot fits it again |
+
+## Skills in a layout of a class with no research
+
+Built by an agent on 2026-12-22 while the owner was away, from
+[decision 0027](decisions/0027-combos-and-layouts-without-skill-data.md),
+point 1, which is accepted, and from
+[decision 0042](decisions/0042-skills-in-a-layout-of-any-class.md), which is
+`proposed`. A class with no research is one with no `combos.json`, such as
+"Kunoichi, Awakening" or "Ninja, Awakening". The window is the one of mocks
+30 and 33; no mock draws it for such a class.
+
+| Detail | Rule |
+|---|---|
+| Which skills the window lists | those the combo builder lists for the class and spec ("Which skills a class and spec has"): one row for each skill of `skill-classes.json`, in the builder's order |
+| A row | the skill's name, with its number where a skill with research has its icon, and the slots it is already in. The search matches the name |
+| What the slot saves | the skill number, as text ([saved-data.md](saved-data.md)). A layout holds only codes or only numbers, never both |
+| A quick slot | every skill is listed. The line under the title says "Choose the skill this slot shows. The app does not know which of these the game allows in a quick slot." |
+| A class with no skill in the table | "No skills for this class yet." |
+| Until the table is read | "Reading the skills of this class", and no search field |
+| What a slot shows | the name from `skill-classes.json`, wherever a skill's name shows: the list of slots, the box beside a slot, every message, the windows of a slot and what screen readers hear of the picture. With no name in the table, the number. The picture, the cards and the full screen draw the number where an icon would be. No input and no cooldown |
+| What screen readers hear of a slot with no icon | the code or number that is drawn, after the slot's name: "C1, 2124, Sah Spree of Sonan IV", and "C19, BO, Boss Slaughter" for a skill with research whose icon is missing. On a button the name so holds what is drawn on it. Not said again when the number is all there is: "C1, 2124" |
+| The same skill in two cooldown slots | found by the number: "Sah Spree of Sonan IV is in cooldown slots C1 and C2." The Library's card names it too |
+| Step of a combo and slot of a layout | a step lights the first slot that holds the same number |
+| Applying such a layout | the number is written as it is ([applying-a-layout.md](applying-a-layout.md), "The number of a skill") |
+| When the table is read | for the page of a saved item of such a class, and for the Library when it has a layout of such a class with the same skill in two cooldown slots. Never with every page |
+
+Worked example, from `skill-classes.json` read on 2026-12-20. In a layout of
+"Ninja, Awakening", searching "black moonlight" finds one row, "Absolute:
+Black Moonlight", and choosing it saves `"3121"` in the slot. In a layout of
+"Ninja, Succession" the same search finds "Black Moonlight" and saves `BM`:
+that class has a `combos.json`.
 
 ## Screenshots to take
 
@@ -210,7 +241,7 @@ can still change.
 | Full screen is a view over the whole window inside the app, closed with Close or Escape, not the browser's full screen mode. Owner, 2026-12-18 | full screen |
 | Share is "not available" until it is built. Owner, 2026-12-18. "Open in combo builder" shows where the page has a combo, on a combo's page and on a layout's: a layout with no combo has no such button, as mock 36 | combo page |
 | A combo with a time for some of its skills says so under its figures: "2 skills have no timings. They add no time and no damage." ([dps-method.md](dps-method.md), "What is shown when data is missing") | Combo tab |
-| A combo of skill numbers (a class with no research) shows each skill by its name in `skill-classes.json`, which is loaded only for the page of a saved item of such a class. Until it is loaded, and for a number it does not have, the number shows ([decision 0027](decisions/0027-combos-and-layouts-without-skill-data.md)) | page of a saved item |
+| A combo or a layout of skill numbers (a class with no research) shows each skill by its name in `skill-classes.json`, which is loaded only for the page of a saved item of such a class. Until it is loaded, and for a number it does not have, the number shows ([decision 0027](decisions/0027-combos-and-layouts-without-skill-data.md)). The rest is in "Skills in a layout of a class with no research" | page of a saved item |
 | A loop saved from the combo builder is scored as any loop of our own ([dps-method.md](dps-method.md), "Window"), so its page, and its card in Change combo, show its DPS and duration. B3 and B4 keep their timings off | combo page, Change combo |
 | The number on a used icon is its cooldown's seconds left, rounded up. Mock 2 at 2.40 s: Beheading the Dead started at 0.00 s with a 10 s cooldown, 7.60 s left, shows 8; Shuriken Malice started at 0.24 s with 4 s, 1.84 s left, shows 2 | layout view |
 | The change after each step's "Combo DPS so far" is `so_far(n) / so_far(n − 1) − 1`, one decimal, with its sign; step 1 has none. Mock 2: 117,143 / 156,735 − 1 = −25.3% | Combo tab |
@@ -690,6 +721,26 @@ or spec the user picks is saved also when it is the one found.
   (such as one from an imported file) opens in the combo builder, but the
   builder does not keep it over a reload: it starts empty again. For now
   left so; the saved combo itself is not changed.
+
+- Skills in a layout of a class with no research, from
+  [decision 0042](decisions/0042-skills-in-a-layout-of-any-class.md), which
+  the owner has not accepted. Each has the default taken:
+  - Which skills the window lists. Default: one row for each skill, as the
+    combo builder (row 1). The other option: every rank of every skill.
+  - What the slot saves. Default: the skill number, as text (row 2). The
+    other option: the name.
+  - A quick slot. The app does not know which skills of such a class the
+    game allows in one. Default: every skill is listed, and the window says
+    so (row 3). The other option lists none, as decision 0020, point 3, read
+    by the letter.
+  - Step of a combo and slot of a layout. Default: a step lights the slot
+    that holds the same number (row 6). The other option matches by name, so
+    another rank lights it too.
+  - When the table is read. Default: only for the page of such an item, and
+    for the Library when a card names such a skill (row 8). The other
+    option reads it with every page.
+  - No mock draws the window for such a class. Default: mocks 30 and 33,
+    with the number in place of the icon. The other option: a drawing first.
 
 - Import my keybinds, from
   [decision 0041](decisions/0041-applying-a-layout-and-importing-keys.md),

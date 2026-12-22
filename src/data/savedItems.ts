@@ -14,9 +14,10 @@ import {
   type Link,
 } from './researchData.ts'
 import { applyFacts, cannotApply, type ApplyLayout } from './applyLayout.ts'
+import { duplicates } from './layoutEditing.ts'
 import { cardLink, isSavedId, ownLinks } from './links.ts'
 import { nameOrClass, type Character } from './knownCharacters.ts'
-import { skillNames, type SkillTable } from './skillVersions.ts'
+import { classSkills, skillNames, slotSeq, type SkillTable } from './skillVersions.ts'
 import {
   isLive,
   type LinkEnd,
@@ -33,6 +34,9 @@ const layoutId = (end: LinkEnd) => ('saved' in end ? `${SAVED_FOLDER}:${end.save
 export const linkEnd = (id: string): LinkEnd =>
   isSavedId(id) ? { saved: id.slice(SAVED_FOLDER.length + 1) } : { shipped: id }
 
+/** Whether a class and spec has a combos.json: its skills have codes, not numbers. */
+const isResearched = (source: ComboSource) => Object.keys(source.file.skills).length > 0
+
 /** Every saved combo and layout, the one changed last first. */
 export function savedItems(records: readonly SavedRecord[]): SavedItem[] {
   return records
@@ -47,6 +51,7 @@ export function savedItems(records: readonly SavedRecord[]): SavedItem[] {
  */
 function savedFiles(records: readonly SavedRecord[], table?: SkillTable) {
   const combos = records.filter((record) => isLive(record, 'combo'))
+  const savedLayouts = records.filter((record) => isLive(record, 'layout'))
   const bySpec = new Map<string, ComboSource>()
   for (const { id, data } of combos) {
     const key = `${data.class}, ${data.spec}`
@@ -59,18 +64,37 @@ function savedFiles(records: readonly SavedRecord[], table?: SkillTable) {
       file: { skills: own.file.skills, combos: [...(source?.file.combos ?? []), entry] },
     })
   }
-  // A class with no combos.json saves skill numbers: their names are in the table.
-  const savedSources = [...bySpec.values()].map((source) =>
-    table && Object.keys(source.file.skills).length === 0
-      ? { ...source, names: skillNames(table, source.file.combos.map(({ seq }) => seq)) }
-      : source,
-  )
+  if (table) {
+    // A layout of a class with no combos.json and no saved combo: its
+    // skills are in the table too.
+    for (const { data } of savedLayouts) {
+      const key = `${data.class}, ${data.spec}`
+      const own = sourceFor(data.class, data.spec)
+      if (!bySpec.has(key) && !isResearched(own)) bySpec.set(key, { ...own, folder: SAVED_FOLDER })
+    }
+  }
+  // A class with no combos.json saves skill numbers: their names, and the
+  // skills a slot can be given, are in the table.
+  const savedSources = [...bySpec.values()].map((source) => {
+    if (!table || isResearched(source)) return source
+    const ofClass = savedLayouts.filter(
+      ({ data }) => data.class === source.class && data.spec === source.spec,
+    )
+    const seqs = [
+      ...source.file.combos.map(({ seq }) => seq),
+      ...ofClass.map(({ data }) => slotSeq(data.entry)),
+    ]
+    return {
+      ...source,
+      names: skillNames(table, seqs),
+      listed: classSkills(table, source.class, source.spec),
+    }
+  })
   const sources = [...savedSources, ...COMBO_SOURCES]
 
   const layouts = [
     ...LAYOUTS.layouts,
-    ...records
-      .filter((record) => isLive(record, 'layout'))
+    ...savedLayouts
       .map(({ id, data }) => ({
         ...data.entry,
         id: layoutId({ saved: id }),
@@ -134,13 +158,15 @@ export function layoutToApply(
 
 /**
  * What the Library lists, the item changed last first. `characters` are
- * those the app knows: a card says who an item is for.
+ * those the app knows: a card says who an item is for. `table` names the
+ * skills of a class with no research, where a card names one.
  */
 export function libraryItems(
   records: readonly SavedRecord[],
   characters: readonly Character[],
+  table?: SkillTable,
 ): LibraryItem[] {
-  const { savedSources, layoutsFile } = savedFiles(records)
+  const { savedSources, layoutsFile } = savedFiles(records, table)
   const linked = records
     .filter((record) => isLive(record, 'link'))
     .flatMap(({ data }) =>
@@ -162,7 +188,10 @@ export function libraryItems(
         layout: applied.layout.name,
         ...(kind === 'combo' && { from: data.name }),
         facts: applyFacts(applied),
-        cannot: cannotApply(applied),
+        cannot: cannotApply(
+          applied,
+          sourceFor(applied.layout.class, applied.layout.spec, savedSources).names,
+        ),
       },
       linkedSaved: linked.includes(id),
       characterIds: data.characters,
@@ -192,10 +221,24 @@ export function savedPageData(
 }
 
 /**
+ * Whether a card of the Library names a skill number, so it needs the table
+ * of every skill: a layout of a class with no combos.json that has the same
+ * skill in two cooldown slots.
+ */
+export function cardsNameSkillNumbers(records: readonly SavedRecord[]): boolean {
+  return records
+    .filter((record) => isLive(record, 'layout'))
+    .some(
+      ({ data }) =>
+        !isResearched(sourceFor(data.class, data.spec)) && duplicates(data.entry).length > 0,
+    )
+}
+
+/**
  * Whether the page of a saved item shows skill numbers, so it needs the
  * table of every skill: an item of a class with no combos.json.
  */
 export function showsSkillNumbers(records: readonly SavedRecord[], id: string): boolean {
   const item = savedItems(records).find((one) => one.id === id)
-  return item !== undefined && sourceFor(item.data.class, item.data.spec).folder === ''
+  return item !== undefined && !isResearched(sourceFor(item.data.class, item.data.spec))
 }

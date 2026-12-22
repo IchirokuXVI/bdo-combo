@@ -95,6 +95,21 @@ export const Unlocked = meta.story({
   },
 })
 
+/**
+ * Story data: no skill has its icon. The code is drawn, and the button's
+ * name says it before the skill's name. A skill number of a class with no
+ * research is drawn the same way.
+ */
+export const UnlockedWithNoIcons = meta.story({
+  name: 'Unlocked, skills with no icon',
+  args: {
+    slots: changed.cooldownSlots.map((slot) =>
+      slot.skill ? { ...slot, skill: { ...slot.skill, icon: undefined } } : slot,
+    ),
+    editing: { onPress: fn(), onPressKey: fn() },
+  },
+})
+
 export const Phone = meta.story({
   globals: { viewport: { value: 'phone' } },
   args: { title: 'Quick slots', slots: quickSlots },
