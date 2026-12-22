@@ -272,8 +272,10 @@ export const AClassWithTooltipData = meta.story({
   },
   play: async ({ canvas, userEvent }) => {
     const list = await canvas.findByRole('list', { name: 'Skills' })
-    // The input of the tooltip, where a skill with timings has its own.
-    await expect((await within(list).findAllByText('Shift + RMB'))[0]).toBeVisible()
+    // The input of the tooltip, where a skill with timings has its own. The
+    // wait is long because the test's server sends each icon's address as a
+    // request of its own, and there are thousands.
+    await expect((await within(list).findAllByText('Shift + RMB', undefined, { timeout: 20000 }))[0]).toBeVisible()
     await userEvent.click(await canvas.findByRole('button', { name: /^1\. Flash Bondage/ }))
     const bar = canvas.getByRole('toolbar', { name: 'Selected skill' })
     await expect(bar).toHaveTextContent('Cooldown 20 s. Attack damage 1794% x2.')
