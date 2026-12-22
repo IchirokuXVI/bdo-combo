@@ -49,7 +49,7 @@ Research findings are not specs. They live in
 | [0022](decisions/0022-storybook-is-mandatory.md) | The app's interface is built with Storybook | accepted |
 | [0023](decisions/0023-react-for-the-interface.md) | The interface is built with React, TypeScript and Vite | accepted |
 | [0024](decisions/0024-this-repository-is-the-frontend.md) | This repository is the frontend, with no backend for now | accepted |
-| [0025](decisions/0025-screenshots-without-game-ui.md) | Screenshots in the project show no game UI | accepted |
+| [0025](decisions/0025-screenshots-without-game-ui.md) | Screenshots in the project show no game UI | superseded by 0043 |
 | [0026](decisions/0026-main-and-production-branches.md) | Work merges into main, and production is the live site | accepted |
 | [0027](decisions/0027-combos-and-layouts-without-skill-data.md) | Combos and layouts can be saved without skill data | accepted |
 | [0028](decisions/0028-fonts-and-styling.md) | Fonts are served with the app; components use SCSS modules | accepted |
@@ -67,5 +67,6 @@ Research findings are not specs. They live in
 | [0040](decisions/0040-undo-and-reset-in-the-combo-builder.md) | Undo and Reset combo in the combo builder, in place of "Start from" | accepted |
 | [0041](decisions/0041-applying-a-layout-and-importing-keys.md) | How a layout is applied to the game, and how keys are imported | accepted |
 | [0042](decisions/0042-skills-in-a-layout-of-any-class.md) | Skills in a layout of a class with no research | accepted |
+| [0043](decisions/0043-what-a-screenshot-may-show.md) | What a screenshot in the project may show | accepted |
 
 Template: [decisions/TEMPLATE.md](decisions/TEMPLATE.md)
