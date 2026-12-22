@@ -106,8 +106,9 @@ const LINE_PX = 16
 const DRAG_PX = 4
 /** The slot box: its width (design standard), its height with a skill, and the room around it. */
 const BOX = { width: 264, height: 184, gap: 12, edge: 8 }
-/** On icons smaller than this on the screen, no text and no key is drawn (app-screens.md). */
-const MIN_TEXT_ICON_PX = 44
+/** A key is 14 px on an icon this big on the screen or bigger, and shrinks with a smaller one (decision 0046). */
+const KEY_ICON_PX = 44
+const KEY_TEXT_PX = 14
 /** The game's text size under a slot, px at UI scale 1.00 (format.md, "Input guide"). */
 const TEXT = 14
 
@@ -212,7 +213,8 @@ function slotLabel(slot: ViewSlot, texts: boolean, play?: SlotPlay) {
  * combo plays, the current slot has an amber ring and used slots their
  * cooldown. With `texts`, each skill's text is one whole line under its icon,
  * as in the game, also where it covers other icons. A quick slot shows its key
- * at the top of its icon, over the texts. With `editing`, every slot with no
+ * at the top of its icon, over the texts. Texts and keys are drawn at every
+ * zoom, however small (decision 0046). With `editing`, every slot with no
  * key to show has its name, and each can be dragged, selected with a press,
  * and moved with the arrow keys. Use `LayoutMiniature` on a card.
  */
@@ -501,7 +503,7 @@ export function LayoutView({
   }
 
   const scale = width > 0 ? width / shown.width : 0
-  const wordsFit = ICON * scale >= MIN_TEXT_ICON_PX
+  const keySize = Math.min(KEY_TEXT_PX, (KEY_TEXT_PX * ICON * scale) / KEY_ICON_PX)
   const columnGap = GRID * (1 + spacing.columns / 100)
   const rowGap = GRID * (1 + spacing.rows / 100)
 
@@ -580,7 +582,7 @@ export function LayoutView({
               Before the icon and apart from it, as in the label: "C1, 2124, …"
               for a skill with no icon. The space is not drawn.
             */}
-            {editing && !(slot.hotkey && wordsFit) && (
+            {editing && !slot.hotkey && (
               <>
                 <span aria-hidden="true" className={styles.name}>
                   {slot.name}
@@ -630,7 +632,7 @@ export function LayoutView({
       })}
       {/* After every slot: a text covers the icon under its own. The labels say them. */}
       {texts &&
-        wordsFit &&
+        scale > 0 &&
         drawn.map(
           (slot) =>
             slot.text &&
@@ -646,7 +648,7 @@ export function LayoutView({
             ),
         )}
       {/* Over the texts, so a key can always be read. */}
-      {wordsFit &&
+      {scale > 0 &&
         drawn.map(
           (slot) =>
             slot.hotkey && (
@@ -656,7 +658,7 @@ export function LayoutView({
                 className={styles.hotkey}
                 style={place(slot)}
               >
-                <span>
+                <span style={{ fontSize: keySize }}>
                   {/* Too wide for its icon, it breaks after the "+" only. */}
                   {slot.hotkey.split(/(?<=\+) /).map((part, i) => (
                     <Fragment key={part}>

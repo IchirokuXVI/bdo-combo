@@ -284,6 +284,65 @@ export const FullScreenAndBack = meta.story({
   },
 })
 
+// A screenshot, so the whole screen is the same on every computer.
+const onScreenshot = [
+  (Story: () => React.ReactNode) => (
+    <ScreenshotContext value={sampleScreenshot(2560, 1440)}>
+      <Story />
+    </ScreenshotContext>
+  ),
+]
+
+/**
+ * The full screen has its own view (decision 0046, points 3 and 4): the page
+ * is zoomed in, the full screen opens on the whole screen, and the page is
+ * still zoomed in after it.
+ */
+export const FullScreenOwnView = meta.story({
+  name: 'Full screen, its own view',
+  decorators: onScreenshot,
+  play: async ({ canvas, userEvent }) => {
+    const view = canvas.getByRole('group', { name: c1.layout!.name })
+    const rect = view.getBoundingClientRect()
+    view.dispatchEvent(
+      new WheelEvent('wheel', {
+        deltaY: -800,
+        clientX: rect.left + rect.width * 0.3,
+        clientY: rect.top + rect.height * 0.5,
+        bubbles: true,
+        cancelable: true,
+      }),
+    )
+    await expect(await canvas.findByText(/^\+\d+ outside$/)).toBeVisible()
+    await userEvent.click(canvas.getByRole('button', { name: 'Full screen' }))
+    const dialog = within(canvas.getByRole('dialog', { name: `${c1.layout!.name}, full screen` }))
+    await expect(dialog.queryByText(/outside$/)).toBeNull()
+    // 50 px of 2560 on a view 1440 px wide or less.
+    const icon = dialog.getAllByRole('img', { name: /^C\d+, / })[0].getBoundingClientRect()
+    const whole = dialog.getByRole('group', { name: c1.layout!.name }).getBoundingClientRect()
+    await expect(icon.width / whole.width).toBeCloseTo(50 / 2560, 3)
+    await userEvent.keyboard('{Escape}')
+    await expect(canvas.getByText(/^\+\d+ outside$/)).toBeVisible()
+  },
+})
+
+/** The whole screen on the page, then every slot again (decision 0046, points 1 and 2). */
+export const ShowTheWholeScreen = meta.story({
+  name: 'Show the whole screen',
+  decorators: onScreenshot,
+  play: async ({ canvas, userEvent }) => {
+    const share = () => {
+      const view = canvas.getByRole('group', { name: c1.layout!.name }).getBoundingClientRect()
+      const icon = canvas.getAllByRole('img', { name: /^C\d+, / })[0].getBoundingClientRect()
+      return icon.width / view.width
+    }
+    await userEvent.click(canvas.getByRole('button', { name: 'Show the whole screen' }))
+    await expect(share()).toBeCloseTo(50 / 2560, 3)
+    await userEvent.click(canvas.getByRole('button', { name: 'Show every slot' }))
+    await expect(share()).toBeGreaterThan(50 / 2560 + 0.001)
+  },
+})
+
 // A saved copy of C1's layout, played with C1, kept in the story.
 let ids = 0
 const make: Making = { now: new Date('2026-12-19T10:00:00.000Z'), newId: () => `id-${++ids}` }
@@ -458,6 +517,31 @@ export const ShowSkillInputs = meta.story({
     await userEvent.click(canvas.getByRole('switch', { name: 'Show skill inputs' }))
     await userEvent.click(options)
     await expect(canvas.getByRole('img', { name: 'C10, Black Moonlight, LMB' })).toBeVisible()
+  },
+})
+
+/**
+ * Decision 0046, point 6: the inputs set Rows to 25% and hiding them puts 0%
+ * back; Rows the user changed in between stay.
+ */
+export const SkillInputsMakeRoom = meta.story({
+  name: 'Skill inputs make room between rows',
+  play: async ({ canvas, userEvent }) => {
+    const rows = within(canvas.getByRole('group', { name: 'Rows' }))
+    const inputs = async () => {
+      const options = canvas.getByRole('button', { name: 'Layout options' })
+      await userEvent.click(options)
+      await userEvent.click(canvas.getByRole('switch', { name: 'Show skill inputs' }))
+      await userEvent.click(options)
+    }
+    await inputs()
+    await expect(rows.getByRole('status')).toHaveTextContent('25%')
+    await inputs()
+    await expect(rows.getByRole('status')).toHaveTextContent('0%')
+    await inputs()
+    await userEvent.click(rows.getByRole('button', { name: 'More space between rows' }))
+    await inputs()
+    await expect(rows.getByRole('status')).toHaveTextContent('30%')
   },
 })
 

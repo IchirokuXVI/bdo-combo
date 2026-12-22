@@ -1,6 +1,6 @@
 # 0046: The whole screen view, and texts and keys at every zoom
 
-Status: proposed
+Status: accepted
 Date: 2026-12-22
 Decided by: project owner
 
