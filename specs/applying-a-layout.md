@@ -278,6 +278,9 @@ With the folder connected. `readGame`, `applyToGame` in `gameFolder.ts`, and
   refuses with "Choose an account first." when none is given.
 - The account's number is in the summary when the folder has more than one,
   in the message after applying, and in the name of the account file's copy.
+- One write runs at a time, in every tab of the browser (a lock), and the
+  folder of its copies is always a new one. So a copy that fails only ever
+  removes a folder that this write made.
 - A file whose new text is the same as its old one is not written and gets
   no copy. With nothing to write at all, the dialog says the files already
   hold the layout.
@@ -295,13 +298,14 @@ point 2:
 | Rule | Value |
 |---|---|
 | Where | `bdo-combo-data\game-backups\<date and time>\`, such as `2026-12-22 21-14-05`, in the computer's own time. A second later when that folder is there |
-| What | each game file about to be written, as it was read in step 1 or 2, with the number of the account or of the character in front of its own name: `1000001 gamevariable.xml`, `2000001 gameVariable.xml` |
+| What | each game file about to be written, as it was read in step 1 or 2, with what it is and its number in front of its own name: `account 1000001 gamevariable.xml`, `character 2000001 gameVariable.xml` |
 | When | before the game file is written; read back and compared first |
 | Kept | the newest 10 folders, the one of this write always among them. Any folder inside `game-backups` named as a date and time counts as a copy, and can be removed with the oldest; a folder with another name is never removed |
 
 The app has no way to put a copy back (0041, row 9). The message after
 applying names the folder; the user copies the file back by hand, under its
-own name, without the number in front.
+own name, without what is in front. The message for a file that was written
+and could not be checked says which copy goes back where.
 
 ## By hand
 
@@ -311,10 +315,11 @@ Without the folder (decision 0033, point 5). `checkPicked` and
 | Step | What happens |
 |---|---|
 | 1 | The user picks their own `gamevariable.xml`, and the character's `gameVariable.xml` when a choice asks for it. Each is read in the browser, as bytes |
-| 2 | A picked file is checked at once: the account's for its two blocks, the character's for the blocks its choices write (`ShortcutKey` only when the layout has keys). A file that fails cannot be used |
-| 3 | "Prepare the files" works out the new texts with the same functions as the write. One that refuses shows the reason, and no file can be downloaded. A picked file that can no longer be read: "The file could not be read. Choose it again." |
-| 4 | Nothing is downloaded yet. The dialog shows the steps: close the game, keep a copy of your own files, then one step for each file, then start the game |
-| 5 | Each file has its own button in its own step, named for what it is. Pressing it downloads that changed text, as bytes, under the picked file's own name. The step says where that file goes, and to give the download its right name first when the browser gave it another, such as one with "(1)" |
+| 2 | A picked file must be named `gamevariable.xml`, in any case: the download and the steps use its name, so `gamevariable (1).xml` is refused with "Choose the file named gamevariable.xml. This one is named gamevariable (1).xml." The other option, always the game's own name whatever was picked, would hide that the user may have picked a wrong file |
+| 3 | A picked file is checked at once: the account's for its two blocks, the character's for the blocks its choices write (`ShortcutKey` only when the layout has keys). A file that fails cannot be used |
+| 4 | "Prepare the files" works out the new texts with the same functions as the write. One that refuses shows the reason, and no file can be downloaded. A picked file that can no longer be read: "The file could not be read. Choose it again." |
+| 5 | Nothing is downloaded yet. The dialog shows the steps: close the game, keep a copy of your own files, then one step for each file, then start the game |
+| 6 | Each file has its own button in its own step, named for what it is. Pressing it downloads that changed text, as bytes, under the picked file's own name. The step says where that file goes, and to give the download its right name first when the browser gave it another, such as one with "(1)" |
 
 Nothing is written to the disk by the app, and no script is downloaded. The
 two files have the same name but for one capital letter, and an older

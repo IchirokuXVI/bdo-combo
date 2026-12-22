@@ -339,7 +339,8 @@ async function apply(request: ApplyRequest): Promise<Applied> {
     changes.push({
       file: account,
       text: texts.account,
-      copyName: `${number} ${account.handle.name}`,
+      copyName: `account ${number} ${account.handle.name}`,
+      home: `UserCache\\${number}`,
       what: "the account's file",
     })
   }
@@ -347,7 +348,8 @@ async function apply(request: ApplyRequest): Promise<Applied> {
     changes.push({
       file: own,
       text: texts.character,
-      copyName: `${character.number} ${own.handle.name}`,
+      copyName: `character ${character.number} ${own.handle.name}`,
+      home: `the folder of character ${character.number}, inside UserCache\\${character.account}`,
       what: "the character's file",
     })
   }

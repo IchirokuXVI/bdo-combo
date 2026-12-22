@@ -131,6 +131,11 @@ export async function checkPicked(
   { layout }: ApplyLayout,
   choices: Pick<ApplyChoices, 'cooldown' | 'quick'>,
 ): Promise<string | undefined> {
+  // The download and the steps use the picked file's name, so it has to be
+  // the game's own: `gamevariable (1).xml` would be put in place under that name.
+  if (file.name.toLowerCase() !== 'gamevariable.xml') {
+    return `Choose the file named ${kind === 'account' ? 'gamevariable.xml' : 'gameVariable.xml'}. This one is named ${file.name}.`
+  }
   const text = await fileText(file)
   if (kind === 'account') return checkAccountFile(text)[0]?.text
   const both = !choices.cooldown && !choices.quick

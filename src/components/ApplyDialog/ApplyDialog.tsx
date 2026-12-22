@@ -314,7 +314,9 @@ export function ApplyDialog({
         result.unchecked
           ? {
               title: `${upper(result.failed)} was written, but the app could not check it.`,
-              text: `It may not hold what was meant. ${before} Put the copy back before you start the game, or look at the file. ${copies}`,
+              text:
+                `It may not hold what was meant. ${before} Before you start the game, put the copy back: ` +
+                `"${result.copyName}" from ${result.copy}, as "${result.copyName.split(' ').slice(2).join(' ')}" in ${result.home}.`,
             }
           : {
               title: `${upper(result.failed)} could not be written.`,
