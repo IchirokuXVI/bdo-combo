@@ -14,8 +14,14 @@ import {
   type Changed,
   type FileProblem,
 } from './gameFileText.ts'
-import { duplicates, SLOTS_OF_EACH_KIND, slotName, type SlotKind } from './layoutEditing.ts'
-import { canBeSet, type SlotKey, type SlotKeys } from './quickSlotKeys.ts'
+import {
+  duplicates,
+  SLOTS_OF_EACH_KIND,
+  slotName,
+  slotsProblem,
+  type SlotKind,
+} from './layoutEditing.ts'
+import { canBeSet, sameKey, type SlotKey, type SlotKeys } from './quickSlotKeys.ts'
 import type { Layout, LayoutSlot } from './researchData.ts'
 import { noNumberText, slotSkillNumber, type Skills } from './skillNumbers.ts'
 
@@ -87,7 +93,8 @@ export function readQuickSlotKeys(characterFile: string): SlotKeys | undefined {
 
 /**
  * The character's file with the keys of a layout's quick slots. Only the
- * lines of the slots in `keys` change (decision 0014, point 4).
+ * lines of the slots in `keys` change (decision 0014, point 4). Two slots
+ * with the same key are refused: a layout never has them (decision 0037).
  */
 export function applyKeys(text: string, keys: SlotKeys | undefined): Changed {
   const wanted = Object.entries(keys ?? {})
@@ -96,7 +103,16 @@ export function applyKeys(text: string, keys: SlotKeys | undefined): Changed {
   if ('refused' in block) return block
   const { lines, at } = block
   for (const [number, key] of wanted) {
-    const name = slotName('qs', Number(number))
+    const slot = Number(number)
+    if (!Number.isInteger(slot) || slot < 1 || slot > SLOTS_OF_EACH_KIND) {
+      return { refused: `The layout has a key for a quick slot (number ${number}) the game does not have.` }
+    }
+    const name = slotName('qs', slot)
+    const other = wanted.find(([one, its]) => one !== number && sameKey(its, key))
+    if (other) {
+      const names = [slot, Number(other[0])].sort((a, b) => a - b).map((one) => slotName('qs', one))
+      return { refused: `${names[0]} and ${names[1]} have the same key.` }
+    }
     if (!canBeSet(key)) return { refused: `${name} has a key the game does not accept.` }
     const type = inputType(Number(number))
     const found = entryLines(lines, at, `ShortcutKey_Action_Key InputType="${type}"`)
@@ -126,17 +142,24 @@ function oneBlock(
 }
 
 /**
- * The number each slot of a kind gets: 0 for a slot the layout does not use
- * or that has no skill yet. Refused when a skill has no number.
+ * The number of each slot the layout gives a skill. A slot with no skill
+ * yet is not in it. Refused when the slots cannot be written, or a skill
+ * has no number.
  */
 function numbers(
   slots: readonly LayoutSlot[],
   kind: SlotKind,
   skills: Skills,
 ): { bySlot: Map<number, number> } | { refused: string } {
+  const problem = slotsProblem(slots, kind)
+  if (problem) return { refused: problem }
   const bySlot = new Map<number, number>()
   for (const { slot, skill } of slots) {
     if (skill === null) continue
+    // A skill number of a class with no data has no such field, and is allowed.
+    if (kind === 'qs' && skills[skill]?.quickslot === false) {
+      return { refused: `${skills[skill].name} cannot go in a quick slot.` }
+    }
     const number = slotSkillNumber(skill, kind, skills)
     if (number === undefined) return { refused: noNumberText(skill, skills) }
     bySlot.set(slot, number)
@@ -145,9 +168,10 @@ function numbers(
 }
 
 /**
- * The character's file with the layout's skills in the 20 cooldown slots. A
- * slot the layout does not use, or one with no skill yet, is emptied
- * (`SkillNo` 0).
+ * The character's file with the layout's skills in its cooldown slots. Only
+ * the slots the layout gives a skill are written. Every other slot keeps
+ * what the character has: the positions hide it (decision 0014, point 1),
+ * and a write changes only what it means to change (decision 0002, point 5).
  */
 export function applyCooldownSlots(text: string, layout: Pick<Layout, 'cd'>, skills: Skills): Changed {
   if (duplicates({ cd: layout.cd, qs: [] }).length > 0) {
@@ -158,11 +182,11 @@ export function applyCooldownSlots(text: string, layout: Pick<Layout, 'cd'>, ski
   const block = oneBlock(text, 'SkillCoolTimeSlot')
   if ('refused' in block) return block
   const { lines, at } = block
-  for (let slot = 0; slot < SLOTS_OF_EACH_KIND; slot++) {
+  for (const [slot, number] of wanted.bySlot) {
     const name = slotName('cd', slot)
     const found = entryLines(lines, at, `SkillCoolTimeSlot SlotNo="${slot}"`)
     if (found.length !== 1) return { refused: notOnce(found.length, name, `SlotNo ${slot}`) }
-    const line = withAttribute(lines[found[0]], 'SkillNo', String(wanted.bySlot.get(slot) ?? 0))
+    const line = withAttribute(lines[found[0]], 'SkillNo', String(number))
     if (!line) return { refused: `The line of ${name} (SlotNo ${slot}) has no SkillNo.` }
     lines[found[0]] = line
   }
@@ -170,10 +194,11 @@ export function applyCooldownSlots(text: string, layout: Pick<Layout, 'cd'>, ski
 }
 
 /**
- * The character's file with the layout's skills in the 20 quick slots. A
- * slot the layout does not use, or one with no skill yet, is emptied. Each
- * line keeps its `Position`, `KeyboardKey` and `Memo`: `KeyboardKey` is not
- * the key the player presses (format.md), and the memo is the user's own.
+ * The character's file with the layout's skills in its quick slots. Only the
+ * slots the layout gives a skill are written; every other slot keeps what
+ * the character has, an item too. A written line keeps its `Position`,
+ * `KeyboardKey` and `Memo`: `KeyboardKey` is not the key the player presses
+ * (format.md), and the memo is the user's own.
  */
 export function applyQuickSlots(text: string, layout: Pick<Layout, 'qs'>, skills: Skills): Changed {
   const wanted = numbers(layout.qs, 'qs', skills)
@@ -181,31 +206,25 @@ export function applyQuickSlots(text: string, layout: Pick<Layout, 'qs'>, skills
   const block = oneBlock(text, 'QuickSlotData')
   if ('refused' in block) return block
   const { lines, at } = block
-  for (let slot = 1; slot <= SLOTS_OF_EACH_KIND; slot++) {
+  for (const [slot, number] of wanted.bySlot) {
     const name = slotName('qs', slot)
     const key = slot - 1
     // `QuickEmpty`, `QuickSlotSkillData`, or what else the game puts in a quick slot.
-    const found = entryLines(lines, at, 'Quick').filter((i) =>
-      /^\t<Quick\w+ Key="(\d+)"/.exec(lines[i])?.[1] === String(key),
+    const found = entryLines(lines, at, 'Quick').filter(
+      (i) => /^\t<Quick\w+ Key="(\d+)"/.exec(lines[i])?.[1] === String(key),
     )
     if (found.length !== 1) return { refused: notOnce(found.length, name, `Key ${key}`) }
     const old = lines[found[0]]
-    const number = wanted.bySlot.get(slot)
-    // Already empty: the line stays as the game wrote it.
-    if (number === undefined && old.startsWith('\t<QuickEmpty ')) continue
     const position = attribute(old, 'Position')
     const keyboardKey = attribute(old, 'KeyboardKey')
     const memo = attribute(old, 'Memo')
     if (position === undefined || keyboardKey === undefined) {
       return { refused: `The line of ${name} (Key ${key}) is not in a form the app knows.` }
     }
-    const kept = `Position="${position}" KeyboardKey="${keyboardKey}"`
     const entry =
-      number === undefined
-        ? // An empty slot always has a memo in the game's files.
-          `<QuickEmpty Key="${key}" ${kept} Memo="${memo ?? ''}"/>`
-        : `<QuickSlotSkillData Key="${key}" SkillNo="${number}" SkillLevel="1" ${kept}` +
-          `${memo === undefined ? '' : ` Memo="${memo}"`}/>`
+      `<QuickSlotSkillData Key="${key}" SkillNo="${number}" SkillLevel="1"` +
+      ` Position="${position}" KeyboardKey="${keyboardKey}"` +
+      `${memo === undefined ? '' : ` Memo="${memo}"`}/>`
     lines[found[0]] = `\t${entry}${old.endsWith('\r') ? '\r' : ''}`
   }
   return { text: joinLines(lines) }

@@ -22,11 +22,9 @@ never tried in the game is listed under "Unverified".
 
 ## What is built
 
-| Part | State |
-|---|---|
-| The rules of the files: text in, text out | built, in `src/data/` (below) |
-| Reading and writing the files in the game's folder, and the copy | not built |
-| The dialog, the download by hand, Import my keybinds | not built |
+The rules of the files, as functions that take the text of a file and give
+the new text. The app has no screen that uses them yet, and writes no game
+file.
 
 | Module | Does |
 |---|---|
@@ -43,8 +41,8 @@ gives the new text, or the reason it refuses.
 | Choice of the user | File | What changes |
 |---|---|---|
 | always | `UserCache\<account>\gamevariable.xml` | the 40 slot entries of General or of one preset |
-| Also overwrite the cooldown slots | the character's `gameVariable.xml` | the 20 `SkillCoolTimeSlot` lines |
-| Also overwrite the quick slots and their keys | the same file | the 20 lines of `QuickSlotData`, and the `ShortcutKey_Action_Key` line of each quick slot that has a key in the layout |
+| Also overwrite the cooldown slots | the character's `gameVariable.xml` | the `SkillCoolTimeSlot` line of each cooldown slot the layout gives a skill |
+| Also overwrite the quick slots and their keys | the same file | the `QuickSlotData` line of each quick slot the layout gives a skill, and the `ShortcutKey_Action_Key` line of each quick slot that has a key in the layout |
 
 Nothing else is written: not `SkillCoolTimeMemo` (the input guide), not the
 `.bdcp` pack, not `GameOption.txt` (0041, row 10; decision 0002, point 3).
@@ -89,6 +87,11 @@ and refuses with the reason.
 | a slot's box would not be whole on the screen | "Q3 would not be whole on the screen." (decision 0002, point 7) |
 | the same skill in two cooldown slots | "The layout has the same skill in two cooldown slots." (decision 0012, point 6) |
 | a skill with no number | "The app does not know the game's number of Ghost Step." |
+| a slot number the game does not have: a cooldown slot outside 0 to 19, a quick slot outside 1 to 20 | "The layout has a quick slot (number 21) the game does not have." |
+| the same slot twice in the layout | "The layout has Q3 twice." |
+| a skill with `quickslot: false` in a quick slot | "Heart Aiming cannot go in a quick slot." A skill number of a class with no data has no such field and is allowed |
+| two quick slots with the same key in `keys` (8 and ALT + 8 are two keys) | "Q3 and Q5 have the same key." |
+| a key for a quick slot outside 1 to 20 | "The layout has a key for a quick slot (number 21) the game does not have." |
 | the width or height is not a whole number above 0, or the scale is not above 0 | "The size of the screen is not known." |
 | a key the game does not let a quick slot have | "Q7 has a key the game does not accept." |
 
@@ -119,7 +122,7 @@ When a write refuses, it gives no text, so nothing of that file is written.
 | Slot | Written |
 |---|---|
 | has a skill in the layout | `IsShow="true"`, `PendingType`, `PosX`, `PosY`, `RelativePosX`, `RelativePosY` |
-| has no skill yet, or is not in the layout | `IsShow="false"` only; its place stays as it was (decision 0014, point 1; 0041, row 18) |
+| has no skill yet, or is not in the layout | `IsShow="false"` only; its place stays as it was (decision 0014, point 1) |
 
 ### Where a slot is
 
@@ -179,17 +182,22 @@ In `characterFile.ts`. `skills` is the `skills` of the layout's `combos.json`.
 
 | Function | Line | Written |
 |---|---|---|
-| `applyCooldownSlots(text, layout, skills)` | each `SkillCoolTimeSlot SlotNo="n"`, n 0 to 19 | `SkillNo`: the skill's number; 0 for a slot that has no skill yet or is not in the layout |
-| `applyQuickSlots(text, layout, skills)` | each `Quick… Key="k"`, k 0 to 19; quick slot n is `Key` n − 1 | with a skill: `QuickSlotSkillData Key SkillNo SkillLevel="1" Position KeyboardKey [Memo]`. With none: `QuickEmpty Key Position KeyboardKey Memo` |
+| `applyCooldownSlots(text, layout, skills)` | `SkillCoolTimeSlot SlotNo="n"` of each cooldown slot the layout gives a skill | `SkillNo`: the skill's number |
+| `applyQuickSlots(text, layout, skills)` | `Quick… Key="k"` of each quick slot the layout gives a skill; quick slot n is `Key` n − 1 | `QuickSlotSkillData Key SkillNo SkillLevel="1" Position KeyboardKey [Memo]` |
 
-- `Position`, `KeyboardKey` and `Memo` of a quick slot's line stay as they
-  were. `KeyboardKey` is not the key the player presses (`format.md`).
-- A line that gets a skill has a `Memo` only when it had one. A line that is
-  emptied always has one, as every empty slot of the game's files: `Memo=""`
-  when it had none.
-- A line that is `QuickEmpty` already, and stays empty, is not touched.
-- Emptying the slots the layout does not use is from 0041, row 20. It takes
-  away what the character had there, an item of a quick slot too.
+- Only the slots the layout gives a skill are written. A slot the layout
+  does not have, and one it has with no skill yet, keeps what the character
+  has in it: a skill, or an item of a quick slot. The positions hide such a
+  slot (decision 0014, point 1), and a write changes only what it means to
+  change (decision 0002, point 5; 0041, rows 18 and 20).
+- `Position`, `KeyboardKey` and `Memo` of a written quick slot's line stay as
+  they were. `KeyboardKey` is not the key the player presses (`format.md`).
+  The line has a `Memo` only when it had one.
+
+Worked example: the layout has a skill in Q3 only, and the character has an
+item in Q5 (`QuickSlotItemData Key="4" …`) and skill 333 in C6. After both
+writes the line of `Key="4"` and the line `SlotNo="5" SkillNo="333"` are the
+same bytes as before.
 
 ### The number of a skill
 
@@ -242,7 +250,9 @@ window does not offer is given as it is: what uses the keys decides.
 
 ## The copy before a write
 
-Not built. From 0041, row 8, which adds to decision 0033, point 2:
+The app copies each game file before it writes it (decision 0002, point 4).
+Where the copy goes is from 0041, row 8, which adds to decision 0033,
+point 2:
 
 | Rule | Value |
 |---|---|
@@ -250,16 +260,6 @@ Not built. From 0041, row 8, which adds to decision 0033, point 2:
 | What | each game file about to be written, with `account` or the character's number in front of its own name |
 | When | before the game file is written; read back and compared first |
 | Kept | the newest 10 folders |
-
-Putting a copy back is not built (0041, row 9).
-
-## By hand
-
-Not built. From decision 0033, point 5, and 0041, rows 4, 14 and 15. The user
-picks their own `gamevariable.xml`, and the character's `gameVariable.xml`
-for the slots or the keys. The same functions change the text, and the app
-gives each changed file to download under its own name. The screen is typed:
-width, height and scale.
 
 ## Unverified
 
@@ -271,8 +271,7 @@ None of this was tried in the game. The app has written no game file yet.
 | `UISettingPreset0`, `1`, `2` as Preset 1, 2, 3 | fitted by the order only (`format.md`) |
 | A screen other than 3440 × 1440, or a scale other than 1.00 | the rule was fitted on one screen and one scale. How the scale changes a box is taken from the research layout manager |
 | Quick slots 11 to 20: `Index` 110 and 101 to 109, `QuickSlot10` to `QuickSlot19` | fitted by the order of the lines; not confirmed in game |
-| Emptying a cooldown slot (`SkillNo="0"`) or a quick slot (`QuickEmpty`) | both forms are what the game writes for an empty slot; the app writing them was not tried |
-| A quick slot that holds something else than a skill | only `QuickEmpty` and `QuickSlotSkillData` are in `format.md`. The app keeps `Position`, `KeyboardKey` and `Memo` of any `Quick…` line, and refuses a line without the first two |
+| A quick slot that holds something else than a skill, and gets a skill from the layout | only `QuickEmpty` and `QuickSlotSkillData` are in `format.md`. The app keeps `Position`, `KeyboardKey` and `Memo` of any `Quick…` line, and refuses a line without the first two |
 | The numbers of Ankle Cutter, Ghost Step and Alert Stance | not in `combos.json`: [quickslot-skills.md](../docs/research/ninja-succession/quickslot-skills.md), "The number written into a slot" |
 | Whether the game reads `Pos*`, `RelativePos*` or both | open in `format.md`; the app writes both, in step |
 
@@ -290,10 +289,12 @@ which the owner has not accepted.
   character has on quick slot 5, and quick slot 5 has no key in the layout,
   both lines have the key after the write. Which one the game then fires is
   not known. Default: both are kept (row 11).
-- Emptying the slots the layout does not use takes items out of the
-  character's quick slots. Default: emptied (row 20). The other option leaves
-  what the character has in a slot the layout does not use.
-- Putting a copy of a game file back. Default: not built (row 9).
+- A slot the layout does not use keeps its skill or item on the character.
+  It is hidden, but a quick slot's key can still fire it. Default: kept
+  (rows 18 and 20). The other option empties it, and loses what the user had
+  there.
+- Putting a copy of a game file back. Default: the app has no way to; the
+  user copies the file back by hand (row 9).
 - The input guide (`SkillCoolTimeMemo`). Default: not written (row 10).
 - A `ShortcutKey` block of version 14. Default: refused (row 17).
 - The terms of service (decision 0002) are still not settled.

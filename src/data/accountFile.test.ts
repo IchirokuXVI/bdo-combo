@@ -100,15 +100,20 @@ test('every line that is not a slot of the chosen layout keeps its bytes', () =>
   )
 })
 
-test('quick slot 1 is Index 100 and quick slot 11 is Index 110, 15 px above their icons', () => {
-  const text = applied(
-    accountFile(),
-    { cd: [], qs: [at(-500, 100, 1), at(200, -300, 11)] },
-    to('preset1'),
-  )
-  // 1720 - 500 and 720 + 100 - 15; 1720 + 200 and 720 - 300 - 15.
-  expect(entry(text, 'UISettingPreset0', 100)).toContain('PosX="1220" PosY="805"')
-  expect(entry(text, 'UISettingPreset0', 110)).toContain('PosX="1920" PosY="405"')
+test('quick slot 1 is Index 100', () => {
+  const text = applied(accountFile(), { cd: [], qs: [at(-500, 100, 1)] }, to('preset1'))
+  expect(entry(text, 'UISettingPreset0', 100)).toContain('IsShow="true" PendingType="LeftTop" PosX="1220"')
+})
+
+test('quick slot 11 is Index 110', () => {
+  const text = applied(accountFile(), { cd: [], qs: [at(200, -300, 11)] }, to('preset1'))
+  expect(entry(text, 'UISettingPreset0', 110)).toContain('IsShow="true" PendingType="LeftTop" PosX="1920"')
+})
+
+test("a quick slot's box is 15 px above its icon", () => {
+  const text = applied(accountFile(), { cd: [], qs: [at(-500, 100, 2)] }, to('preset1'))
+  // 720 + 100 - 15.
+  expect(entry(text, 'UISettingPreset0', 91)).toContain('PosY="805"')
 })
 
 test('positions are written with the spacing', () => {

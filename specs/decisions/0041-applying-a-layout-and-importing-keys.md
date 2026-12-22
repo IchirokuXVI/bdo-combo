@@ -41,14 +41,15 @@ Each row is one default. None is binding until the owner accepts this record.
 | 15 | Import my keybinds without the folder | "Choose the character's gameVariable.xml": the app reads the keys from the file and writes nothing |
 | 16 | Import my keybinds while the layout is locked | The button shows only while the layout is unlocked. The import changes the layout; Save changes saves it |
 | 17 | A `ShortcutKey` block of version 14 | Refused, for writing keys and for the import, as the key picker refuses it today |
-| 18 | A layout with a slot that has no skill | The slot is hidden (`IsShow="false"`) and, with the contents choice, emptied on the character |
+| 18 | A layout with a slot that has no skill | The slot is hidden (`IsShow="false"`). With a contents choice it keeps what the character has in it |
 | 19 | What Connect folder says | Changed to say that a game file is written only when the user applies a layout, after a copy |
-| 20 | A slot of the character that the layout does not use, with a contents choice ticked | Emptied: `SkillNo="0"` in a cooldown slot, `QuickEmpty` in a quick slot. An item in such a quick slot goes too |
-| 21 | The `Memo` of a quick slot that is emptied and had none | `Memo=""`, as every empty quick slot of the game's files has one |
-| 22 | Ankle Cutter, Ghost Step and Alert Stance | No number in `combos.json`. The research has a BDO Codex id for each (3112, 920, 6797), but none was ever written into a slot, and `ui_write_slots.py` has none |
+| 20 | A slot of the character that the layout does not use, with a contents choice ticked | Kept as it is, a skill or an item. Only the slots the layout gives a skill are written. The positions hide the others |
+| 21 | Ankle Cutter, Ghost Step and Alert Stance | No number in `combos.json`. The research has a BDO Codex id for each (3112, 920, 6797), but none was ever written into a slot, and `ui_write_slots.py` has none |
 
-Rows 1 to 19 were chosen when the work was planned. Rows 20 to 22 were
-chosen while the rules of the files were built.
+Rows 1 to 19 were chosen when the work was planned, and rows 20 and 21 while
+the rules of the files were built. Rows 18 and 20 were changed in review on
+2026-12-22: the first version emptied such slots, which lost the user's
+skills and items.
 
 ## Alternatives considered
 
@@ -71,19 +72,17 @@ chosen while the rules of the files were built.
 | 15 | Not available without the folder: Firefox and Safari users could never import |
 | 16 | Unlock on import: a ready-made layout would be copied without the user asking |
 | 17 | Treat it as version 15: its lines look the same, but nothing was tried on it |
-| 18 | Leave what the character has: the slot would show a skill the layout does not have |
+| 18 | Empty it on the character: no accepted record asks for it, and the slot is hidden either way |
 | 19 | Leave it: the text would say something the app no longer does |
-| 20 | Leave what the character has in a slot the layout does not use: the research scripts did this. The slot is hidden either way, but a key can still fire a quick slot |
-| 21 | Leave `Memo` out: a form no file was seen to have |
-| 22 | Take the BDO Codex ids: the other numbers are Codex ids too, but each of those was seen in a slot or written into one |
+| 20 | Empty it (`SkillNo="0"`, `QuickEmpty`): a potion in a quick slot the layout does not use would be gone. Decision 0014, point 1, only hides such a slot, decision 0002, point 5, changes only what a write means to change, and both research tools write only the layout's own slots |
+| 21 | Take the BDO Codex ids: the other numbers are Codex ids too, but each of those was seen in a slot or written into one |
 
 ## Consequences
 
 - Nothing here was tried in the game. The owner tries it on a copy of the
   game's folder first.
-- A user with skills or items in slots the layout does not use loses them
-  from those slots when a contents choice is ticked (row 20). The dialog must
-  say so, or the row must change.
+- A slot the layout does not use keeps its skill or item (rows 18 and 20).
+  It is hidden, but the key of such a quick slot can still fire it.
 - After a write the character can have one key on two quick slots (row 11).
 - [saved-data.md](../saved-data.md), "Where it is kept", gets the folder of
   row 8. [research-data-files.md](../research-data-files.md) gets the fields

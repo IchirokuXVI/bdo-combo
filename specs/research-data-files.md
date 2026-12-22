@@ -65,8 +65,8 @@ of that class and spec must be here.
 | `row` | yes | row id in `docs/research/<class-spec>/skills.md` Table 2 (`T18`), or `null` when the skill has no row |
 | `of` | no, **added** | code of the skill this is a part of (`BH1`, Beheading's first hit, is `of` `BH`): it uses that skill's slot and cooldown |
 | `quickslot` | yes, except for a part of a skill, **added** | `true` or `false`: whether the skill can be used from a quickslot. The app lists only `true` ones for a quickslot |
-| `no` | no, never on a part of a skill, **added** | the number the game's files know the skill by (`SkillNo`), a whole number above 0: what is written in a cooldown slot or a quickslot that holds the skill. Left out when no number was ever written into a slot: the app then cannot put the skill in a slot. Every skill a layout of `layouts.json` holds has one. Sources: [quickslot-skills.md](../docs/research/ninja-succession/quickslot-skills.md), "The number written into a slot" |
-| `quick_no` | no, **added** | the number written in a quickslot, only when it is not `no`, and only on a skill with `quickslot: true`. No skill has one today |
+| `no` | no, never on a part of a skill, **added**, from `proposed` [decision 0041](decisions/0041-applying-a-layout-and-importing-keys.md), row 1 | the number the game's files know the skill by (`SkillNo`), a whole number above 0: what is written in a cooldown slot or a quickslot that holds the skill. Left out when no number was ever written into a slot: the app then cannot put the skill in a slot. Every skill a layout of `layouts.json` holds has one. Sources: [quickslot-skills.md](../docs/research/ninja-succession/quickslot-skills.md), "The number written into a slot" |
+| `quick_no` | no, **added**, from the same `proposed` decision | the number written in a quickslot, only when it is not `no`, and only on a skill with `quickslot: true`. No skill has one today |
 
 Damage, frames, cooldowns, link pairs and usual inputs are skill data and
 are in `skills.json` (below). The research combo builder page keeps its own

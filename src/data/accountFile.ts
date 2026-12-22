@@ -19,6 +19,7 @@ import {
   ICON,
   SLOTS_OF_EACH_KIND,
   slotName,
+  slotsProblem,
   type SlotKind,
   type Spacing,
 } from './layoutEditing.ts'
@@ -136,6 +137,8 @@ export function applyPositions(text: string, layout: Pick<Layout, 'cd' | 'qs'>, 
   if (!isSize(width) || !isSize(height) || !(uiScale > 0) || !Number.isFinite(uiScale)) {
     return { refused: 'The size of the screen is not known.' }
   }
+  const problem = slotsProblem(layout.cd, 'cd') ?? slotsProblem(layout.qs, 'qs')
+  if (problem) return { refused: problem }
   if (duplicates({ cd: layout.cd, qs: layout.qs }).length > 0) {
     return { refused: 'The layout has the same skill in two cooldown slots.' }
   }

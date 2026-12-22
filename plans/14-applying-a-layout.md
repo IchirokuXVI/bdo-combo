@@ -75,7 +75,7 @@ Each is a choice no accepted spec makes. Step 1 writes them down as
 | 15 | Import my keybinds without the folder | "Choose the character's gameVariable.xml": the app reads the keys from the file and writes nothing | Not available without the folder |
 | 16 | Import my keybinds while the layout is locked | The button shows only while the layout is unlocked, as the keys can only change then (decision 0037). The import changes the layout; Save changes saves it | Unlock on import |
 | 17 | A `ShortcutKey` block of version 14 | Refused for writing and for the import, as the key picker refuses it today | Treat it as 15 |
-| 18 | A layout with a slot that has no skill | The slot is hidden (`IsShow="false"`) and, with the contents choice, emptied on the character | Leave what the character has |
+| 18 | A layout with a slot that has no skill | The slot is hidden (`IsShow="false"`). With the contents choice it keeps what the character has, as every slot the layout does not use (changed in review, 2026-12-22) | Empty it on the character: loses the user's skills and items |
 | 19 | What Connect folder says. Today: the app writes "only in a new folder of its own" | Changed to say that a game file is written only when the user applies a layout, after a copy | Leave it |
 
 ## Rules for this work
@@ -162,8 +162,8 @@ Pure functions in `src/data/`, text in and text out. They take no folder.
 | Function | Does |
 |---|---|
 | check the character file | finds `SkillCoolTimeSlot` (2), `QuickSlotData` (3) and `ShortcutKey` (15) |
-| apply cooldown slots | each of the 20 `SkillCoolTimeSlot` lines gets the layout's skill number, 0 for a slot not used |
-| apply quick slots | each `Key` line becomes `QuickSlotSkillData` with the number and `SkillLevel` 1, or `QuickEmpty`; `Position`, `KeyboardKey` and `Memo` stay as they were |
+| apply cooldown slots | the `SkillCoolTimeSlot` line of each slot the layout gives a skill gets its number; every other line stays |
+| apply quick slots | the `Key` line of each slot the layout gives a skill becomes `QuickSlotSkillData` with the number and `SkillLevel` 1; `Position`, `KeyboardKey` and `Memo` stay as they were. Every other line stays, an item too |
 | apply keys | for each entry of the layout's `keys`: `Alt` and `keyCode` of that slot's `ShortcutKey_Action_Key` line. No other line changes (row 11) |
 | read quick slot keys | the key of each quick slot 1 to 20 from the `ShortcutKey` block, or none; for the import |
 
