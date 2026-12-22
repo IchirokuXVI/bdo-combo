@@ -12,7 +12,7 @@ Inside a claude.ai artifact frame the folder picker is blocked; the page then of
 read-only folder load.
 Build: this .src.html is the source; scripts/research/build_layout_manager.py embeds the
 skill icons (docs/research/ui-layout/icons/, bdocodex.com, 2026-12-15) and the default
-screenshot (docs/research/ui-layout/backdrop.jpg, the full-size backdrop.png as JPEG) into bdo-layout-manager.html.
+screenshot (docs/research/ui-layout/screenshots/3440x1440.webp) into bdo-layout-manager.html.
 Data: file format docs/research/ui-file/format.md; built-in layouts and their links to combos
 docs/research/ui-layout/layouts.json, combos docs/research/ninja-succession/combos.json, timelines
 computed by ui_layout_timeline.py, all embedded by the build (BUILTIN); reasoning behind each layout
@@ -304,7 +304,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const lc = s => s.toLowerCase();
 
 const ICONS = __ICONS__;
-const DEFAULT_BG = '__BG__'; // the user's Ninja screenshot, full size (3439 x 1439)
+const DEFAULT_BG = '__BG__'; // the app's screenshot, full size (3440 x 1440)
 
 // Succession Ninja skills by code: [rank id in slot files, name, own input, cooldown s, memo key].
 // Ids and inputs: docs/research/ninja-succession/skills.md (BDO Codex, 2026-12-14/15).
