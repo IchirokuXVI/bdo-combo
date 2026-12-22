@@ -66,7 +66,7 @@ Checked on 2026-12-18, on `ff4b168`.
 | `combos.json` | 5 entries Browse lists: C1, B1, B2 (`combo`), B3, B4 (`loop`); every other entry is a `string`. All Succession Ninja |
 | `layouts.json` | 2 layouts: `ninja-succession:c1` (18 cooldown slots, 13 quickslots), `ninja-succession:freestyle` (20, 13); 1 link: C1 to `ninja-succession:c1` |
 | Icons | 29 `.webp` files in `docs/research/ui-layout/icons/`, named by skill code |
-| Screenshot | the only one in the repo, `backdrop-3440x1440.webp`, shows game UI, so the app must not use it ([decision 0025](../specs/decisions/0025-screenshots-without-game-ui.md)) |
+| Screenshot | the only one in the repo when this was planned showed game UI, so the app must not use it; it was removed on 2026-12-22 ([decision 0025](../specs/decisions/0025-screenshots-without-game-ui.md)) |
 | Specs | `research-data-files.md` is `draft`; application code needs an accepted spec |
 
 What the mocks show, as text:
