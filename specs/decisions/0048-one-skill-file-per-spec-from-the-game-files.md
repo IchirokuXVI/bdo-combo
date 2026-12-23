@@ -1,8 +1,8 @@
 # 0048: Skill data from the game's files is stored as pieces, not as fixed times
 
-Status: proposed
+Status: accepted
 Date: 2026-12-23
-Decided by: (waiting for the project owner)
+Decided by: project owner
 
 ## Context
 

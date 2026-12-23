@@ -78,14 +78,9 @@ Numbers fitted on the old recordings only, then tested on the new one.
 
 ### What you need to decide
 
-1. **Record Kunoichi Succession.** Most useful: Tendon Cutter into Shadow Clone,
-   and Wheel of Wrath into Ankle Cutter and into Crescent Slash, five tries each,
-   with your attack speed noted. These are her three pairs that are faster in the
-   video than the files allow. Full list: "What to record" in
-   `docs/research/game-files/kunoichi.md`.
-2. **Accept or change decisions 0048 and 0049** (data shape, and times and
-   links from the files). Both are only `proposed`; nothing about Ninja holds
-   0049 back any more.
+1. **Record Kunoichi Succession**, the short list of four chains: "What to
+   record" in `docs/research/game-files/kunoichi.md`.
+2. Decisions 0048 and 0049: accepted by you on 2026-12-23.
 3. **Other classes now, or after Kunoichi?** Your rule says after. The
    parts that need no times (skills, cooldowns, damage, keys, effects, hits)
    could start now: the script takes any class.
@@ -103,7 +98,7 @@ three that are too fast. Then the other classes, one by one.
 | B: cancels, with a table of 18 by 18 Ninja skills | `cancels.md` | `game_files_cancels.py`, `game_files_fast_casts.py` (22 of 22 fast and slow casts of a guide) |
 | C: damage, effects, costs, keys | `effects.md` | `game_files_tooltips.py`, `game_files_hits.py` |
 | D: footage | `check-ninja.md`, `../ninja-succession/practice-game-files-2026-12-23.md` | `game_files_footage.py`, `video_pairs.py` |
-| E: proposed specs | decisions 0048, 0049 | none, for you |
+| E: specs | decisions 0048, 0049 | accepted by the owner, 2026-12-23 |
 | F: Kunoichi | `kunoichi.md`, `kunoichi.json`, `ninja.json` | `game_files_class.py`, `game_files_skill_lists.py`, `game_files_footage_kunoichi.py` |
 
 The documents are in `docs/research/game-files/`, the scripts in

@@ -1,7 +1,7 @@
 # Succession Ninja: skill times and link rules
 
 Status: accepted
-Last updated: 2026-12-21
+Last updated: 2026-12-23
 
 The skill times and the rules for linking skills that strings and combos
 are built from. Region NA/EU, PvE, footage published 2025-12-28 to
@@ -14,7 +14,11 @@ Strings and combos built from this table:
 Evidence is in `../docs/research/ninja-succession/`:
 `frame-measurements.md` (S06, S12), `freestyle.md` (S12, S13, S15),
 `combos.md` (S14, S16), `cancels.md` (S17). Source ids:
-`../docs/research/sources.md`. Every frame count is `measured` by us.
+`../docs/research/sources.md`. Every frame count is `measured` by us, from footage; none comes from the
+game's files yet. Links and times may
+([decision 0049](decisions/0049-times-and-links-from-the-game-files.md)): this
+class passed its check with the owner's recordings, not with the videos S06
+and S12. A time taken from the files will be marked as such here.
 
 ## How a time is chosen
 

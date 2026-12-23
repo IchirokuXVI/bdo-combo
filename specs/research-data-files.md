@@ -1,7 +1,7 @@
 # Research data files: combos.json, skills.json, layouts.json, skill-classes.json and skill-tooltips.json
 
 Status: accepted
-Last updated: 2026-12-22
+Last updated: 2026-12-23
 
 The shape of the data files that hold every string, combo, loop, layout
 and combo–layout link, as
@@ -316,6 +316,26 @@ A fetch that failed is tried again by the next page that needs the class;
 until then the skills show what they show with no tooltip data, and no
 message says so. The Succession Ninja file is written like the others and not read by the
 app, which knows that spec's skills by their codes.
+
+## game-skills.json
+
+Decided, no file exists yet
+([decision 0048](decisions/0048-one-skill-file-per-spec-from-the-game-files.md)).
+One per class and spec, beside its `skills.json`, with our own numbers read
+from the game's files. The decision has the reasons and an example.
+
+| part | fields |
+|---|---|
+| file | the client version; only skills a combo can use |
+| skill | number, name, cooldown, costs, damage lines, buffs, debuffs, crowd control, protections, one or more starts |
+| start | which one (slow cast, fast cast, dash) and its pieces in order |
+| piece | `start`, `end` and speed changes in file frames, its speed, whether attack speed changes it, its hits, its ways out |
+| hit | `frame`, `line` (which damage line), `buffs` (on monsters), `pvp` |
+| way out | `from`, `to` frame, `skill`, `start` (which start of it), `keys`, `needs`, and `unsure` for a condition we cannot name |
+
+A value the files do not give is `null`. Exact field names of the skill level
+are fixed when the first file is written. Times from it follow
+[decision 0049](decisions/0049-times-and-links-from-the-game-files.md).
 
 ## Saved designs: `bdo-layout-design` version 2
 

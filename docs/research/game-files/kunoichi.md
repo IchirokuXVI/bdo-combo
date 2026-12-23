@@ -167,6 +167,21 @@ PvE, one skill pair at a time, five tries each, 60 frames per second or more,
 the keys on screen, no food, elixir or crystal with attack speed, and a note
 of every attack speed source worn.
 
+**The short list, enough for now** (Succession, agreed 2026-12-23):
+
+| chain | tries | why |
+|---|---|---|
+| Shadow Explosion, Wheel of Wrath, Ankle Cutter | 5 | Wheel into Ankle Cutter is too fast in the video; the first pair gives the attack speed |
+| Wheel of Wrath, Crescent Slash | 5 | too fast in the video |
+| Tendon Cutter (W let go), Shadow Clone | 5 | too fast in the video |
+| Wheel of Wrath, Ankle Cutter, hitting nothing | 3 | its hit at frame 14 freezes for 0.10 s, on the same frame as a slow-down. At +50%: 50 frames if the slow-down acts, 42 if it is lost, 46 to 48 in the video |
+
+Not used before a try: Shadow Slash or Ghost Greeting (10 s, +5% attack
+speed), Prime: Ninjutsu Commence (30 s, +20%), Crimson Eclipse (20 s, +10%),
+Heart Snatch and Flash Slash.
+
+The full list:
+
 1. Every pair of the tables above.
 2. Succession: Tendon Cutter into Shadow Clone, with W released and with W held.
 3. Succession: Wheel of Wrath into Ankle Cutter and into Crescent Slash, with

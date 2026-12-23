@@ -72,7 +72,7 @@ Research findings are not specs. They live in
 | [0045](decisions/0045-what-a-screenshot-may-show.md) | What a screenshot in the project may show | accepted |
 | [0046](decisions/0046-whole-screen-view-and-texts-at-every-zoom.md) | The whole screen view, and texts and keys at every zoom | accepted |
 | [0047](decisions/0047-reading-the-game-files.md) | Skill data is read from the game's own files | accepted |
-| [0048](decisions/0048-one-skill-file-per-spec-from-the-game-files.md) | Skill data from the game's files is stored as pieces, not as fixed times | proposed |
-| [0049](decisions/0049-times-and-links-from-the-game-files.md) | Times and links may come from the game's files | proposed |
+| [0048](decisions/0048-one-skill-file-per-spec-from-the-game-files.md) | Skill data from the game's files is stored as pieces, not as fixed times | accepted |
+| [0049](decisions/0049-times-and-links-from-the-game-files.md) | Times and links may come from the game's files | accepted |
 
 Template: [decisions/TEMPLATE.md](decisions/TEMPLATE.md)

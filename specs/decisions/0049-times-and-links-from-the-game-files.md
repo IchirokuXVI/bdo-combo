@@ -1,8 +1,8 @@
 # 0049: Times and links may come from the game's files
 
-Status: proposed
+Status: accepted
 Date: 2026-12-23
-Decided by: (waiting for the project owner)
+Decided by: project owner
 
 ## Context
 
