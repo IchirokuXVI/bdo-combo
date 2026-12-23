@@ -71,5 +71,6 @@ Research findings are not specs. They live in
 | [0044](decisions/0044-tooltip-data-for-every-class.md) | Tooltip data and icons for every class, by skill number | proposed |
 | [0045](decisions/0045-what-a-screenshot-may-show.md) | What a screenshot in the project may show | accepted |
 | [0046](decisions/0046-whole-screen-view-and-texts-at-every-zoom.md) | The whole screen view, and texts and keys at every zoom | accepted |
+| [0047](decisions/0047-reading-the-game-files.md) | Skill data is read from the game's own files | accepted |
 
 Template: [decisions/TEMPLATE.md](decisions/TEMPLATE.md)
