@@ -8,14 +8,16 @@ Where the design and a spec disagree, the spec wins.
 ## Reading it
 
 - **To look at it:** open a page in a browser. Make the window 1440 px wide,
-  390 for the phone pages (15, 16, 25, 50, 51, 52, 59, 68, 72, 75), or 844 x 390 for page 26.
+  390 for the phone pages (15, 16, 25, 50, 51, 52, 59, 68, 72, 75), 844 x 390 for page 26,
+  or 1920 for pages 78 to 82.
 - **To build from it:** read the page's HTML. Spacing and layout are in the
   styles; shared values are in
   [design-standard.md](../../specs/design-standard.md). Build shared
   components from it, do not paste its markup
   ([ui-workflow.md](../../specs/ui-workflow.md)).
 
-The pages are still: buttons do nothing. Read the specs below for what they
+The pages are still: buttons do nothing, except a few in 78 to 84 that open
+another of these pages. Read the specs below for what they
 do. The fonts load from Google Fonts, so without internet the text looks
 different. The game pictures are in
 [`docs/research/ui-layout/`](../research/ui-layout/).
@@ -66,6 +68,15 @@ approved by the owner on 2026-12-22. Screen 76 is screen 67 with the Class
 field open. Screen 77 is not a page of the app: it collects the states of the
 field. They draw 16 of the 32 class icons; the app has all of them.
 
+Screens 78 to 86 are the layouts saved in the game, shown in the Library, and
+the full screen button of every layout card, approved by the owner on
+2026-12-23. Not built yet. Screens 78 to 81 replace screens 41 and 38 for what
+is under the folder bar; the bar itself does not change. Screen 85 is screen
+11 with the full screen button, and replaces it. Screen 82 has no play
+controls, because it shows a layout with no combo. Screen 86 is not a page of
+the app: it collects the states. The character names, notes and keys are
+examples. A phone cannot reach the game's folder, so it has no such section.
+
 The combos, layouts and numbers shown are examples. Some of them (Easy loop,
 Cancel loop and others) are no longer in the data. Real content comes from
 `combos.json` and `layouts.json`
@@ -85,19 +96,20 @@ Every screen also needs [app-screens.md](../../specs/app-screens.md),
 
 | Area | Screens | Decisions |
 |---|---|---|
-| Browse | 1, 11, 12, 15 | 0011, 0012 |
+| Browse | 1, 11, 12, 15, 85 | 0011, 0012, 0054 |
 | Combo page, Combo tab | 2, 13, 16 | 0013, 0020 |
 | Combo page, Layout tab | 3, 25 | 0013, 0014, 0015 |
 | Building and editing a layout | 19, 29, 30, 31, 33, 36, 37 | 0007, 0014, 0015, 0020 |
 | Grid, spacing and options | 10 | 0018 |
 | Skill inputs and notes | 53 | 0009, 0015 |
 | Quick slot keys | 54, 55, 56, 57 | 0014, 0037 |
-| Full screen and screenshots | 23, 24, 26 | 0013, 0017 |
+| Full screen and screenshots | 23, 24, 26, 82 | 0013, 0017, 0054 |
 | Library | 4, 14, 32, 34, 35 | 0012, 0020 |
 | Saving and unlocking | 6, 18 | 0012, 0015 |
 | Copying to the game's folder | 38, 39, 40, 41, 42 | 0032, 0033 |
 | Characters | 43, 44, 45, 52, 58, 59 | 0033, 0034, 0038 |
 | Backups | 46, 47, 48, 49, 51 | 0032 |
+| Layouts from the game | 78, 79, 80, 81, 82, 83, 84, 86 | 0012, 0033, 0054 |
 | Library, phone | 50 | 0012, 0034 |
 | Applying a layout | 7, 8, 32, 69, 70, 71, 72 | 0012, 0014, 0020, 0033, 0041 |
 | Importing keybinds | 28, 73, 74, 75 | 0014, 0037, 0041 |
