@@ -14,7 +14,7 @@ unless a row says otherwise. Allowed by
 | Are the skill tables read right? | yes, for cooldowns: 238 compared with BDO Codex and our own Ninja data, none differs |
 | Can the action files be read? | yes, to the last byte, after one correction (below) |
 | Are Ninja's and Kunoichi's actions there? | yes: 23,849 and 23,740, all with a name |
-| Are start, end and speed found? | **no**, see "Not found yet" |
+| Are start, end and speed found? | yes, see [`timing.md`](timing.md) |
 
 ## Program
 
@@ -82,18 +82,13 @@ skill tables and both class files).
 The program prints a warning that it cannot delete `paz_browser_icons.cache`
 in the game folder. It looks for an old file of its own there; harmless.
 
-## Not found yet: start, end and speed
+## The rest of the setup
 
-One quick look, 2026-12-23, with a throwaway script. All 636 different action
-names of Frame Atlas's Ninja file (S28) exist in the shared file, 492 of them
-once. So known answers exist for every piece.
+`game_files_read.py` reads the shared action file and the class files once
+and keeps the parsed result in a cache folder;
+`game_files_tables.py` does the same for skills, buffs, keys and names. The
+other `game_files_*.py` scripts work from those caches. Each file starts with
+its command. Run them in the same container, with the cache mounted.
 
-| Tried | Best match |
-|---|---|
-| every position of an Element's 247-byte parameter block as a plain decimal number, also divided by 30 or 60 or inverted, and the first two values of its float item lists | start 19 of 319, end 8 of 273, speed 19 of 514: chance level |
-
-So they are not plain numbers there. Not tried: values that are coded, the
-Action rows of the class files, and positions that depend on another field.
-
-A lead for hits: the 7-byte base of each event starts with a number such as
-1.0, 12.0 or 20.0, which looks like the frame it happens at. `unverified`.
+What was found is in [`timing.md`](timing.md), [`cancels.md`](cancels.md),
+[`effects.md`](effects.md) and [`check-ninja.md`](check-ninja.md).
