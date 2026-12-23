@@ -29,6 +29,7 @@ was tested with footage of Ninja and Kunoichi only.
 | [Witch Succession](witch-succession.md) | 79 | 52 | 47 | 52 | 3210 | 204 |
 | [Dark Knight Succession](dark-knight-succession.md) | 57 | 37 | 37 | 36 | 1367 | 50 |
 | [Woosa Awakening](woosa-awakening.md) | 65 | 42 | 42 | 42 | 2730 | 62 |
+| [Musa Awakening](musa-awakening.md) | 78 | 59 | 59 | 59 | 2523 | 118 |
 
 "Unsure": every way from that start into the other skill needs a condition that
 could not be judged, such as a buff, or a skill left unlearned. In 43 of the 47 specs
