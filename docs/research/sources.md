@@ -1,6 +1,6 @@
 # Sources
 
-Checked: 2026-12-14, extended 2026-12-15; S04 and S19 checked again 2026-12-18; S27 added 2026-12-20; S04 extended to the other classes 2026-12-22. Region: NA/EU. Patch: live as of 2026-12-18.
+Checked: 2026-12-14, extended 2026-12-15; S04 and S19 checked again 2026-12-18; S27 added 2026-12-20; S04 extended to the other classes and S28 to S33 added 2026-12-22; S34 and S35 added 2026-12-23. Region: NA/EU. Patch: live as of 2026-12-18.
 
 Tiers: A official, B skill database, C community sheet with a stated method,
 D written guide, E video, F forum post.
@@ -32,6 +32,14 @@ D written guide, E video, F forum post.
 | S25 | "BDO / Succession Ninja / Magaia Temple / EDANIA 2 PVE combo guide" | Leistar | Published 2026-08-28 | E | https://www.youtube.com/watch?v=LjldTAspD4I | Combo order (description and a captioned breakdown), start frames of 19 skills from the cooldown slots and quick slots, the cooldown slot grid and the quick slot bar; see `ninja-succession/footage-leistar-magaia-2026-08-28.md` |
 | S26 | Practice recording of Dark Frenzy and the skills that cancel it, with and without the Shadow Slash buff, at Scarecrows, with key overlay and cooldown slots; tries marked with Throwing Kick | The project owner | Recorded 2026-12-18, EU, live patch | E | Not published (owner's local file, 2026-12-18 20-14-14.mp4); its input log was lost | When each skill cancels Dark Frenzy; see `ninja-succession/practice-dark-frenzy-2026-12-18.md` |
 | S27 | BDO Codex, `us` locale, skill list per class | BDO Codex | Read 2026-12-20, once, by `scripts/research/codex_skill_lists.py` | B | https://bdocodex.com/query.php?a=skills&type=ninja&l=us (pattern) | Every skill number of all 32 classes with its name, level and class; see `skill-classes.md` |
+| S28 | Frame Atlas | Not named | Build 8896044, 2026-09-13, client 3444; read 2026-12-22 | B | https://atlas.marni.ac/ | Every class: the pieces of each skill, their frames and speeds, cancel windows, hit frames, starts used after other skills, and a timing engine with an attack speed slider. Reads the game's `.paac` action files; no author or licence stated. See `skill-animations.md` |
+| S29 | bdo-meta (GitHub) | Random1495701 | Change log to 2026-07-05; partly read 2026-12-22 | B | https://github.com/Random1495701/bdo-meta | Lengths of animation files in milliseconds. Not skill times: start, end and speed of the pieces are missing. No licence seen |
+| S30 | Patch notes of 2022-05-31, mirror | Altar of Gaming | 2022-05-31; read 2026-12-16 and 2026-12-22 | D | https://bdo.altarofgaming.com/patch/31-05-2022/ | Attack speed per level: 5, 9, 12, 15, 20% |
+| S31 | Cap on attack, casting and movement speed: test server notes 2021-12-13 (mirror), console notes 2021-05-27 and 2022-01-10 | Pearl Abyss; Black Desert Foundry | Read 2026-12-22 | A for the console notes, D for the mirror | https://www.blackdesertfoundry.com/global-lab-updates-13th-decemeber-2021/ ; https://blackdesert.pearlabyss.com/Console/en-US/News/Notice/Detail?_boardNo=9848 ; https://blackdesert.pearlabyss.com/Console/en-us/News/Notice/Detail?_boardNo=10279 | Increases add up to at most +150%, decreases to -50% |
+| S32 | Official NA/EU patch notes, 2026-04-30 | Pearl Abyss | Read 2026-12-22 | A | https://www.naeu.playblackdesert.com/en-US/News/Detail?groupContentNo=10022 | Maehwa's Frostfeint lost its higher execution speed after certain skills |
+| S33 | Frame rate and attack speed tests, Inven | 자몽이42 | 2024-04-16, 2024-06-13, 2024-11-18; read 2026-12-22, comments not read | F, with a stated method | https://www.inven.co.kr/board/black/3584/53554 ; https://www.inven.co.kr/board/black/3584/53954 ; https://www.inven.co.kr/board/black/3584/55430 | Combo times at 60 to 500 FPS, before and after the 2024-06 hit count patch |
+| S34 | BDO PAZ Browser (GitHub), `actionchart_paac.md` | iSayZes | Document last changed 2026-12-09, client 3537; read 2026-12-23 | B | https://github.com/iSayZes/BDO-PAZ-Browser/blob/HEAD/docs/file-formats/other/actionchart_paac.md | How the game's action files are built, and which fields are still unknown. MIT licence for the code; the game data stays Pearl Abyss's |
+| S35 | Black Desert Operational Policy, NA/EU | Pearl Abyss | Effective date unclear: the page lists 2026-09-03 and 2025-04-30; read 2026-12-23, its last part only as a summary | A | https://www.naeu.playblackdesert.com/Policy/policy/index/?policyNo=77 | Extracting undisclosed information is listed under permanent restriction |
 
 ## Could not be opened or read
 
