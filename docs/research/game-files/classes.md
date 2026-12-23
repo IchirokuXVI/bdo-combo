@@ -59,6 +59,7 @@ was tested with footage of Ninja and Kunoichi only.
 | [Striker Succession](striker-succession.md) | 62 | 36 | 36 | 36 | 2095 | 155 |
 | [Mystic Succession](mystic-succession.md) | 63 | 41 | 40 | 41 | 2816 | 103 |
 | [Maehwa Awakening](maehwa-awakening.md) | 84 | 61 | 61 | 61 | 2469 | 158 |
+| [Corsair Awakening](corsair-awakening.md) | 68 | 50 | 50 | 50 | 2769 | 163 |
 
 "Unsure": every way from that start into the other skill needs a condition that
 could not be judged, such as a buff, or a skill left unlearned. In 43 of the 47 specs
