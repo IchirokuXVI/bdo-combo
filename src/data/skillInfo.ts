@@ -19,12 +19,14 @@ export type DamageLine = {
   hits?: number
   /** What the line says after the hits, such as "max 3 hits". */
   rest?: string
+  /** The heading the line stands under, such as "Marni Rounds". */
+  block?: string
 }
 
 export type ProtectionKind = 'super armor' | 'forward guard' | 'invincible'
 
 /** A line of a tooltip that states a protection. */
-export type Protection = { text: string; kinds: readonly ProtectionKind[] }
+export type Protection = { text: string; kinds: readonly ProtectionKind[]; block?: string }
 
 /** An entry of `skills` in a skill-tooltips.json. */
 export type SkillInfo = {

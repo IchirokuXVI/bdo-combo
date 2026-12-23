@@ -270,10 +270,10 @@ prints; a field the page does not give is left out.
 | `command` | no | the tooltip's key command, line by line, word for word |
 | `input` | no, only with `command` | the usual input, by the rule below |
 | `quickslot` | yes | `true` when a command line starts with "Can be added to a Quick Slot" or "Can be used via a Quick Slot" |
-| `damage` | no | one entry for each damage line that prints a percent: `text` (the line), `attack` (what the line calls it: `Attack`, `Last attack`, `Extra attack`), `percent`, `hits` (from `x3`), `rest` (what follows the hits, such as `max 3 hits`). "Damage" with a capital counts too ("Dash attack Damage 1514% x1", skill 1999). The name of the attack may start with a count ("0 and 1 times charged attack damage 456% 1, max 7 hits", skill 1100). A damage line with no percent stays in `effects` |
+| `damage` | no | one entry for each damage line that prints a percent: `text` (the line), `attack` (what the line calls it: `Attack`, `Last attack`, `Extra attack`), `percent`, `hits` (from `x3`; "x 2" with a space counts, skill 9800), `rest` (what follows the hits, such as `max 3 hits`), `block` (the heading the line stands under, when it has one; see below). "Damage" with a capital counts too ("Dash attack Damage 1514% x1", skill 1999). The name of the attack may start with a count ("0 and 1 times charged attack damage 456% 1, max 7 hits", skill 1100). A damage line with no percent stays in `effects` |
 | `crit_bonus` | no, only with `damage` | 0.5 for a line "Critical Hit Rate +50%", also with "(PvE only)". A conditional line ("… on jump attacks") gives none. The line stays in `effects` |
 | `effects` | no | every other line of the tooltip's effects, in order: buffs, debuffs, crowd control, target counts, resource recovery |
-| `protections` | no | `{text, kinds}` for each line that starts with `Super Armor`, `Forward Guard` or `Invincible` (after `- `): `kinds` are `super armor`, `forward guard`, `invincible`, in the line's order. A line that names one in passing ("Damage Reduction +35% during Super Armor.") stays in `effects` |
+| `protections` | no | `{text, kinds}` for each line that starts with `Super Armor`, `Forward Guard` or `Invincible` (after `- `): `kinds` are `super armor`, `forward guard`, `invincible`, in the line's order, and `block` as for a damage line. A line that names one in passing ("Damage Reduction +35% during Super Armor.") stays in `effects` |
 | `pvp` | no | the lines that name both PvP and damage ("71.76% damage in PvP only"). Another line about PvP ("Knockback on hits (PvP only)") stays in `effects` |
 
 **The input rule.** `input` is the first line of `command` that names a
@@ -290,6 +290,16 @@ is kept ("Hold S + RMB during Beastly Wind Slash"). With no such line,
 | 2810 Ninjutsu: Heart Snatch | `SHIFT + Z`, `Can be added to a Quick Slot` | `Shift + Z` |
 | 921 Flow: Sky Stepping (Ninja and Kunoichi) | `Can be used with your sah chakram`, `← + SPACE or`, `→ + SPACE`, … | `A + Space or D + Space` |
 | 984 Smokescreen V | `Can be added to a Quick Slot`, `Can be used with SPACE during other skills, but unavailable for certain skills`, … | `quick slot` |
+
+**Blocks.** A tooltip may print a heading in angle brackets before a part
+of its lines: "<Regular Ammo>" and "<Marni Rounds>" (Deadeye 8936),
+"<Heuklang Effect>" (Tamer), "<Iron Tiger Effect>" (Dosa 8776). The
+heading is a line of `effects`, as printed, and every damage line and
+protection after it, up to the next heading, has `block` with the
+heading's words without the brackets. Lines before the first heading have
+no `block`. Example, Dosa 8776 Sundering Sweep (S04, read 2026-12-22):
+damage `Attack` with no block, then `Attack` with `block` "Iron Tiger
+Effect". A PvP line has no such mark: it is told by its order.
 
 **Another skill's lines.** After a line "Adds the following effect(s) to
 … upon learning this skill:" or "Applies the following to …:", the rest

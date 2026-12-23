@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { expect, fireEvent, fn, within } from 'storybook/test'
+import { expect, fireEvent, fn, waitFor, within } from 'storybook/test'
 import preview from '../../../.storybook/preview'
 import type { NotSavedReason } from '../../components/NotSavedMessage/NotSavedMessage.tsx'
 import { sampleScreenshot } from '../../components/Screenshot/sampleScreenshot.ts'
@@ -746,7 +746,9 @@ export const ImportKeybinds = meta.story({
     await expect(canvas.getByRole('button', { name: '8, change the key of Q7' })).toBeVisible()
 
     await userEvent.click(canvas.getByRole('button', { name: 'Import my keybinds' }))
-    await userEvent.click(await canvas.findByRole('button', { name: 'Import keybinds' }))
+    // The button is there from the start, but cannot be pressed until the keys are read.
+    await waitFor(() => expect(canvas.getByRole('button', { name: 'Import keybinds' })).toBeEnabled())
+    await userEvent.click(canvas.getByRole('button', { name: 'Import keybinds' }))
     await expect(canvas.queryByRole('dialog')).toBeNull()
     await expect(canvas.getByRole('button', { name: 'F1, change the key of Q6' })).toBeVisible()
     await expect(canvas.getByRole('button', { name: '1, change the key of Q1' })).toBeVisible()
@@ -778,6 +780,6 @@ export const ImportKeepsTheFile = meta.story({
       ),
     )
     await expect(canvas.getByText('gameVariable.xml, 1 KB')).toBeVisible()
-    await expect(canvas.getByRole('button', { name: 'Import keybinds' })).toBeEnabled()
+    await waitFor(() => expect(canvas.getByRole('button', { name: 'Import keybinds' })).toBeEnabled())
   },
 })
