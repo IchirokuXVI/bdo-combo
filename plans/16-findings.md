@@ -1,8 +1,8 @@
 # Plan 16: findings and morning report
 
 Client 3554, EU install. Updated: 2026-12-23. Ninja and Kunoichi are done as far
-as they can be without more footage. The other classes have started, on branch
-`research/game-files-classes`.
+as they can be without more footage. All the other classes are done too, on the
+branches `research/game-files-classes`, `-2` and `-3`.
 
 ## Report
 
@@ -21,10 +21,17 @@ has filmed them for this.
 - **The time rule had a small mistake, now corrected:** after a short speed
   change, a lasting one comes back. That explains the last 5 odd Ninja pieces.
   No time of Ninja, Kunoichi or Agent moved by more than 0.01 second.
-- **Not solved:** five skills launch more attacks at once than the tooltip
-  promises hits: four of Witch (5 to 7 for 2 hits) and Maegu's Fan of Flames (5
-  for 1 to 3). The files do not say how many can reach one
-  enemy.
+- **Wukong's stronger skill versions** are stored apart from the skill they
+  belong to. The data has both.
+- **Not solved: 39 entries in 22 of the 54 specs** where the number of attacks in the
+  files is not the tooltip's number of hits. Mostly a skill launches several attacks
+  at once and the files do not say how many can reach one enemy (Witch, Wizard,
+  Ranger, Archer, Deadeye). In a few the tooltip has a damage line with no attack in
+  the files (Berserker's Rock Smash, Sorceress's Flow: Cry of Darkness). Each is named,
+  with what was found, in its spec's page.
+- **How they were checked:** the same script compared each spec with our tooltips,
+  hits and stored times. I looked by hand at what it could not explain, not at
+  every skill. Nobody has compared these times with the game.
 - **A small time finding:** the game counts in steps of 1/100 second. That may
   be the "half a frame per piece" your recordings showed. Not proven.
 
@@ -140,7 +147,6 @@ Numbers fitted on the old recordings only, then tested on the new one.
 | Corsair Succession | 34 | 34 | 34 | no |
 | Musa Succession | 46 | 45 | 46 | no |
 | Hashashin Succession | 29 | 29 | 29 | no |
-| 0 specs of the other classes | not started | | | |
 
 ### What is missing
 
@@ -148,14 +154,14 @@ Numbers fitted on the old recordings only, then tested on the new one.
   miss are Blade Spin.
 - Four pairs are slower than the files in both Ninja videos (`check-ninja.md`).
   Three of them need a recording from you.
-- 5 skills that launch more attacks than the tooltip counts
-  (`witch-awakening.md`, `maegu-succession.md`).
+- 39 entries of the other classes whose number of hits is `unverified`: the rows
+  marked "unexplained" in each spec's page.
 - Kunoichi's Hidden Dagger Jutsu, in both specs: 3 attacks at once for the
   tooltip's 2.
-- One condition I could not name is on 13 to 26% of the ways into skills. It
+- One condition I could not name is on 0 to 28% of the ways into skills, by class. It
   is found on rolls, dashes and evades. Cuts that hang on it are marked, and each
-  spec's page counts them: from none for Agent and Witch to 466 of 3,508 pairs
-  for Drakania.
+  spec's page counts them: from none for Scholar and Shai to 2,898 of 5,460 pairs
+  for Seraph, all unknown conditions together.
 - Damage during cooldown: the files hold a weaker version of the attack, but not
   how much weaker.
 - Kunoichi was compared with Frame Atlas only for her two problem skills: same
@@ -167,18 +173,25 @@ Numbers fitted on the old recordings only, then tested on the new one.
 
 1. Nothing about Ninja and Kunoichi Succession. Both Awakenings have no footage.
 2. Decisions 0048 and 0049: accepted by you on 2026-12-23.
-3. The other classes: approved on 2026-12-23, in the order under "Next step".
+3. The other classes: approved on 2026-12-23, and done. Three pull requests, to be
+   merged in order. Which class to film first, if any, is yours to choose.
 
 ## Next step
 
-The other classes, in a session of its own, with the game closed. One commit per
-class and spec, each checked before the next. The owner's order:
+Nothing is left that can go on without the owner. What would help most:
+
+1. Footage of one other class, to test its estimated times.
+2. After the update of 2026-12-31: read the files again (`tables.pickle` and the
+   action files, with the game closed), build every spec, and compare. All data
+   here is client 3554.
+
+The order the specs were done in:
 
 | Pull request | Specs, in order |
 |---|---|
 | first | Agent Awakening |
 | second | Agent Succession, Witch Awakening, Guardian Awakening, Maegu Succession, Drakania Awakening, Seraph (Ascension) |
-| later, when the session finds it useful or the owner asks | the rest by popularity, below |
+| third | the rest by popularity, below |
 
 Popularity: <https://garmoth.com/grind-tracker/class-popularity>, read 2026-12-23,
 last 4 weeks. Of the 57 rows, without Ninja, Kunoichi and the specs above; Agent
@@ -192,9 +205,6 @@ Wizard A, Striker A, Drakania S, Maegu A, Berserker A, Wukong, Dosa S, Scholar,
 Maehwa S, Hashashin A, Valkyrie A, Archer, Warrior S, Striker S, Mystic S,
 Maehwa A, Corsair A, Sage S, Valkyrie S, Tamer A, Tamer S, Ranger S, Corsair S,
 Musa S, Hashashin S.
-
-Now: every spec is done. For each spec: build and check it, explain every
-difference in `differences.json`, commit, then update this file.
 
 ## Done
 
