@@ -17,6 +17,7 @@ text      {(type, id1, id2, id3, id4): English text}: 5 buffs, 10 skills, 13 ski
 """
 
 import pickle
+import re
 import struct
 import sys
 from pathlib import Path
@@ -29,6 +30,7 @@ from _dbss.buff.parser import parse_buff_records  # noqa: E402
 from _dbss.skillawakeningability.parser import parse_skillawakeningability_records  # noqa: E402
 from _dbss.skillcommand.parser import parse_skillcommand_records  # noqa: E402
 from _dbss.skilltype.parser import parse_skilltype_records  # noqa: E402
+from _common.string_hash import key_hash  # noqa: E402
 from loc_handler import _parse_all_loc_records  # noqa: E402
 
 read = lambda name: (files / name).read_bytes()  # noqa: E731
@@ -83,6 +85,20 @@ out["buffs"] = {b["buff_id"]: b for b in parse_buff_records(read("buff.dbss"), r
 out["types"] = {t.skill_no: (t.kind, t.awakening_type, t.icon_path, t.name_kr) for t in parse_skilltype_records(read("skilltype.dbss"), read("skilltypeoffset.dbss"))}
 out["commands"] = parse_skillcommand_records(read("skillcommand.dbss"))
 out["addons"] = parse_skillawakeningability_records(read("skillawakeningability.dbss"))
-out["text"] = {r[1:6]: r[6] for r in _parse_all_loc_records(read("languagedata_en.loc")) if r[1] in (5, 10, 13)}
+records = _parse_all_loc_records(read("languagedata_en.loc"))
+out["text"] = {r[1:6]: r[6] for r in records if r[1] in (5, 10, 13)}
+# The key line of a skill: text type 55, by the hash of the name in skilltype.dbss.
+keys = {r[2]: r[6] for r in records if r[1] == 55 and r[5] == 0}
+out["keys"] = {r.skill_no: keys[key_hash(r.pattern_control)] for r in parse_skilltype_records(read("skilltype.dbss"), read("skilltypeoffset.dbss"))
+               if r.pattern_control and key_hash(r.pattern_control) in keys}
+# The tooltip line behind each function of a skill's script: text type 46, by
+# the hash of the function's name.
+lines = {}
+for r in records:
+    if r[1] == 46:
+        lines.setdefault(r[2], r[6])
+names = {n for s in out["skills"].values() for n in re.findall(r"(\w+)\(", s["script"] or "")}
+out["lines"] = {n: lines[key_hash(n)] for n in names if key_hash(n) in lines}
+print(f"{len(out['lines'])} of {len(names)} script functions have a tooltip line")
 (cache / "tables.pickle").write_bytes(pickle.dumps(out, 5))
 print({k: len(v) for k, v in out.items()})

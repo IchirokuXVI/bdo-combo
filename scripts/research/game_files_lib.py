@@ -8,6 +8,7 @@ and cancels.md. Client 3554.
 import collections
 import functools
 import pickle
+import re
 import struct
 from pathlib import Path
 
@@ -376,12 +377,48 @@ def next_skill(chart, pieces, skill, first_piece=None, class_no=None, speed=0.0,
     return best
 
 
+def ready(sets):
+    """True when an event needs nothing, or only that its skill is off cooldown."""
+    return not gated(sets) or any(not s[0] and s[1] and all(c[0] == 18 for c in s[1]) for s in sets)
+
+
 def landing(piece):
-    """The attacks of a piece that hit an enemy whatever the condition, in order."""
-    return [h for h in hits(piece) if h["flags"] & 512 and h["line"] != 255 and h["frame"] >= piece.start and not gated(h["sets"])
-            or h["flags"] == 16 and h["line"] != 255 and h["frame"] >= piece.start and not gated(h["sets"])]
+    """The attacks of a piece that land while the skill is off cooldown, in order.
+
+    Flag 512 = hits enemies, 16 = one enemy only; line 255 = a buff, no damage.
+    """
+    return [h for h in hits(piece) if (h["flags"] & 512 or h["flags"] == 16) and h["line"] != 255
+            and h["frame"] >= piece.start and ready(h["sets"])]
 
 
 def landed_before(pieces, index, frame):
     count = sum(1 for p in pieces[:index] for h in landing(p) if h["frame"] <= last_frame(p))
     return count + (sum(1 for h in landing(pieces[index]) if h["frame"] < frame) if index < len(pieces) else 0)
+
+
+def plain(text):
+    """Game text without its colour codes and icons."""
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]*>", "", text or "")).strip()
+
+
+def script_calls(script):
+    """A skill's script as lines of (function, arguments)."""
+    return [[(n, [a.strip() for a in args.split(",") if a.strip()]) for n, args in re.findall(r"(\w+)\(([^)]*)\)", line)]
+            for line in (script or "").split("\n") if line.strip()]
+
+
+def tooltip(script, lines):
+    """The tooltip lines of a script, in the game's own words. Unknown functions stay as code."""
+    out = []
+    for calls in script_calls(script):
+        words = []
+        for name, args in calls:
+            text = lines.get(name)
+            if text is None:
+                words.append(f"[{name}({','.join(args)})]")
+                continue
+            for i, a in enumerate(args):
+                text = text.replace("{p%d}" % i, a)
+            words.append(text)
+        out += [plain(x) for x in " ".join(words).split("\n") if plain(x)]
+    return out
