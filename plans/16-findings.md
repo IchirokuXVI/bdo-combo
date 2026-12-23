@@ -1,7 +1,7 @@
 # Plan 16: findings and morning report
 
-Client 3554, EU install. Updated: 2026-12-23, midday. All steps that can be done
-without you are done. Branch `research/game-files`, nothing pushed.
+Client 3554, EU install. Updated: 2026-12-23, afternoon, with your new Ninja recording. The next step
+needs nothing from you, but the limit is still not passed. Branch `research/game-files`, nothing pushed.
 
 ## Report
 
@@ -30,23 +30,21 @@ The plan's limit is 90% of pairs within 2 frames or 5%.
 
 | Footage | Within the limit |
 |---|---|
-| Your Ninja recordings, attack speed as you stated it | 18 of 28 (64%) |
-| The same, with one missing bonus of about +12 points fitted | 23 of 28 (82%) |
-| Two Ninja video combos, pair by pair | 13 of 36 |
-| One Kunoichi Succession video | 8 of 19 |
+| Your Ninja recordings, old and new, exactly as the files say | 29 of 49 (59%) |
+| The same, with one slow-down of Blade Spin left out by hand | 43 of 49 (88%) |
+| Two Ninja video combos, pair by pair (not redone) | 13 of 36 |
+| One Kunoichi Succession video (not redone) | 8 of 19 |
 
-- Your Ninja is faster than stated, by about the same amount in every skill
-  but one. 3 points are the Succession passive. The rest I could not find.
-  It is not the level: your tooltip confirms +15% and +20% for 4 and 5.
-- Part of it may be that bonuses multiply in place of adding up. That fits
-  slightly better (22 of 28 with nothing fitted but the frames per piece), but
-  the old recordings cannot prove it.
-- **Blade Spin into Fox Claw** is about 10 frames faster in the game than in
-  the files, in all your recordings and both videos.
-- **Tendon Cutter into Shadow Clone** (Kunoichi) is about 10 frames faster in
-  the game too.
-- Many video pairs are longer than the files. That can be a late key press,
-  but I can't prove it.
+Numbers fitted on the old recordings only, then tested on the new one.
+
+- **The rule for times works.** Red Rain and Moon Dive are predicted within
+  1.4 frames at all three attack speeds.
+- **Blade Spin:** a slow-down stored in the files does not happen in the game.
+  I don't know why, and other skills may have the same.
+- **Shuriken Flight into Malice** comes 8 file frames later than the files
+  allow. I don't know why.
+- The level seems to multiply with the other bonuses, which leaves about 5
+  points of attack speed unexplained in place of 9. Not proven.
 
 ### Coverage per class
 
@@ -70,10 +68,8 @@ The plan's limit is 90% of pairs within 2 frames or 5%.
 
 ### What you need to decide
 
-1. **Record Ninja** at attack speed level 5, crystals out: seven pairs, five
-   tries each, once without buffs and once with Shadow Slash. The list is at
-   "What to record" in `docs/research/game-files/check-ninja.md`. This is what
-   unblocks the rest.
+1. **Tell me two buff names:** the swirl and the white sword icon next to your
+   food buff. One may be the missing attack speed.
 2. **Kunoichi:** the list is at the end of the text in
    `docs/research/game-files/kunoichi.md`.
 3. **Accept or change decisions 0048 and 0049** (data shape, and times and
@@ -84,8 +80,11 @@ The plan's limit is 90% of pairs within 2 frames or 5%.
 
 ## Next step
 
-None without you. After the recording: run `game_files_footage.py` with the
-new numbers. If the limit is passed, continue with the other classes.
+1. Count the Ninja pieces with a slow-down like Blade Spin's before a way out,
+   and check which of them the footage we have can test.
+2. Redo the two video combos and Kunoichi's video without such slow-downs.
+3. If the limit is then passed without exceptions made by hand, continue with
+   the other classes.
 
 ## Done
 
@@ -94,7 +93,7 @@ new numbers. If the limit is passed, continue with the other classes.
 | A: times | `timing.md` | `game_files_timing_check.py` |
 | B: cancels, with a table of 18 by 18 Ninja skills | `cancels.md` | `game_files_cancels.py`, `game_files_fast_casts.py` (22 of 22 fast and slow casts of a guide) |
 | C: damage, effects, costs, keys | `effects.md` | `game_files_tooltips.py`, `game_files_hits.py` |
-| D: footage | `check-ninja.md` | `game_files_footage.py` |
+| D: footage | `check-ninja.md`, `../ninja-succession/practice-game-files-2026-12-23.md` | `game_files_footage.py`, `video_pairs.py` |
 | E: proposed specs | decisions 0048, 0049 | none, for you |
 | F: Kunoichi | `kunoichi.md`, `kunoichi.json`, `ninja.json` | `game_files_class.py`, `game_files_skill_lists.py`, `game_files_footage_kunoichi.py` |
 

@@ -58,6 +58,9 @@ English text file.
 
 ## Open questions
 
+- Why the slow-down in Blade Spin's last piece (frames 25 to 30) does not act in
+  play, and which other pieces have the same
+  ([`check-ninja.md`](check-ninja.md)).
 - Whether the level, the passives and the buffs add up or multiply
   ([`check-ninja.md`](check-ninja.md), "Adding or multiplying").
 - 9 pieces whose stored length differs from the rule.

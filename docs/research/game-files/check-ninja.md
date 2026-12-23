@@ -8,6 +8,9 @@ Limit set by the plan: within 2 frames or 5% for at least 90% of the pairs.
 
 ## Result: the limit is not passed
 
+First comparison, older footage only. The newest result is in "The recording
+of 2026-12-23" below.
+
 | compared | within 2 frames or 5% |
 |---|---|
 | 9 measured skills or stretches at up to 4 attack speeds, as the owner states the speed | 18 of 28 (64%) |
@@ -65,33 +68,45 @@ Two ways of multiplying do slightly better than adding, but the differences
 are too small, and four rules tried on the same 24 values cannot choose one.
 The limit is still not passed with Blade Spin.
 
-## What to record
+## The recording of 2026-12-23
 
-The owner's level cannot go below 4 and is 5 with food (owner, 2026-12-23).
-That is fine: level 5 is a known +20%. The crystals are out, so the known
-total is level 20, Shining Blade 10, Shadow of Darkness 3.
+Made to settle the two questions above
+([`practice-game-files-2026-12-23.md`](../ninja-succession/practice-game-files-2026-12-23.md),
+S36). Every number is fitted on the older recordings without Blade Spin and
+then used on the new one, with 2 points less for the crystals taken out.
+"Level × rest" = (100 + level) × (100 + passives + buffs).
 
-Setup as in S24: 60 FPS in game, input log, key overlay and skill icons
-visible, Shift + F after each good try, the follow-up held early.
+| within 2 frames or 5% | bonuses added | level × rest |
+|---|---|---|
+| older recordings, as the files say | 24 of 28 | 23 of 28 |
+| new recording, as the files say | 6 of 21 | 6 of 21 |
+| both | 30 of 49 (61%) | 29 of 49 (59%) |
+| older, Blade Spin's slow-down left out | 26 of 28 | 25 of 28 |
+| new, the same | 16 of 21 | 18 of 21 |
+| both, the same | 42 of 49 (86%) | 43 of 49 (88%) |
 
-Two parts:
+**Still not passed.** But the reasons are now few and known:
 
-- **A, no buff.** Nothing from Shadow Slash, Ghost Claw or Ghost Greeting in
-  the last 11 s, or from Fatal Blow in the last 13 s. No Z buff.
-- **B, Shadow Slash** used just before each try, and nothing else.
+- **The time rule holds.** Red Rain (one piece) and Moon Dive (three pieces)
+  are predicted within 1.4 frames in all three conditions.
+- **Blade Spin: one speed change does not act.** The files halve the speed of
+  its last piece from frame 25 to 30. Without that change, all four
+  follow-ups fit in 10 (added) or 12 (level × rest) of 12 values. The ways out at frame 28 (Malice,
+  Moon Dive) and 32 (Fox Claw, Red Rain) are real: Malice comes 3 to 6 frames
+  earlier. Nothing in the record sets it apart from changes that do act in
+  other skills, so **the reason is unknown** and it stays an exception made by
+  hand. Other skills may have such a change too.
+- **Shuriken Flight into Malice comes at frame 40, not 32.** The files allow
+  it from 32 when Q is held and S is not. That was so in every try, yet it
+  came at 44.9, 38.8 and 36.3; frame 40 gives 44.4, 39.5 and 36.8. The 41 and
+  42 frames in the videos were therefore not a late press. Evasive Malice
+  does use frame 32. Unknown why.
+- **Level × rest** fits a little better than adding, on old and new data. It
+  leaves about 5 points unexplained in place of about 9. Not proven.
 
-| # | first skill | follow-up | tries in A and in B | what it shows |
-|---|---|---|---|---|
-| 1 | Red Rain (tap RMB) | Ninja Step | 5 | the real attack speed: one single piece |
-| 2 | Moon Dive | Ninja Step | 5 | the same, with three pieces |
-| 3 | Blade Spin | Fox Claw | 5 | the pair that does not fit |
-| 4 | Blade Spin | Red Rain | 5 | the files give the same moment as Fox Claw |
-| 5 | Blade Spin | Shuriken Malice | 5 | the files give about 9 frames **earlier** than Fox Claw |
-| 6 | Blade Spin | Moon Dive | 5 | the same as Malice |
-| 7 | Shuriken Flight | Malice, held early | 5 | whether the 41 frames in the videos were a late press |
+## What would settle the rest
 
-If rows 3 to 6 all take the same time, the way out or the slow-down at frame
-25 is read wrong. If 5 and 6 are faster, only the speed is wrong.
-
-Also write down the names of the food, the guild and other buffs, and the
-gear worn: an attack speed bonus on one of them can be looked up in the files.
+1. The names of the two long buffs on the owner's screen (swirl, white
+   sword). The files hold 30 and 120 minute buffs with +5% attack speed.
+2. Whether other skills have a slow-down that does not act: pairs that leave
+   a piece just after a slow-down, at one attack speed.

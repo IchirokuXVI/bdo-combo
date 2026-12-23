@@ -1,6 +1,6 @@
 # Sources
 
-Checked: 2026-12-14, extended 2026-12-15; S04 and S19 checked again 2026-12-18; S27 added 2026-12-20; S04 extended to the other classes and S28 to S33 added 2026-12-22; S34 and S35 added 2026-12-23. Region: NA/EU. Patch: live as of 2026-12-18.
+Checked: 2026-12-14, extended 2026-12-15; S04 and S19 checked again 2026-12-18; S27 added 2026-12-20; S04 extended to the other classes and S28 to S33 added 2026-12-22; S34 to S36 added 2026-12-23. Region: NA/EU. Patch: live as of 2026-12-18.
 
 Tiers: A official, B skill database, C community sheet with a stated method,
 D written guide, E video, F forum post.
@@ -40,6 +40,7 @@ D written guide, E video, F forum post.
 | S33 | Frame rate and attack speed tests, Inven | 자몽이42 | 2024-04-16, 2024-06-13, 2024-11-18; read 2026-12-22, comments not read | F, with a stated method | https://www.inven.co.kr/board/black/3584/53554 ; https://www.inven.co.kr/board/black/3584/53954 ; https://www.inven.co.kr/board/black/3584/55430 | Combo times at 60 to 500 FPS, before and after the 2024-06 hit count patch |
 | S34 | BDO PAZ Browser (GitHub), `actionchart_paac.md` | iSayZes | Document last changed 2026-12-09, client 3537; read 2026-12-23 | B | https://github.com/iSayZes/BDO-PAZ-Browser/blob/HEAD/docs/file-formats/other/actionchart_paac.md | How the game's action files are built, and which fields are still unknown. MIT licence for the code; the game data stays Pearl Abyss's |
 | S35 | Black Desert Operational Policy, NA/EU | Pearl Abyss | Effective date unclear: the page lists 2026-09-03 and 2025-04-30; read 2026-12-23, its last part only as a summary | A | https://www.naeu.playblackdesert.com/Policy/policy/index/?policyNo=77 | Extracting undisclosed information is listed under permanent restriction |
+| S36 | Practice recording of seven Succession Ninja pairs without buffs, with Shadow Slash, and with Shadow Slash and Fatal Blow; key overlay, cooldown slots and input log | The project owner | Recorded 2026-12-23, EU, client 3554 | E | Not published (owner's local files, 2026-12-23 12-24-51.mp4 and inputs-2026-12-23.csv) | Tests the times read from the game's files; see `ninja-succession/practice-game-files-2026-12-23.md` |
 
 ## Could not be opened or read
 

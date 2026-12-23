@@ -99,6 +99,57 @@ for rule, total in RULES.items():
     wait = min((error(compare(known, w / 4)), w / 4) for w in range(0, 7))[1]
     print(f"  {rule}: held-out skills {within(out)}; with Blade Spin {within(out + compare(['Blade Spin'], wait))}")
 
+# The recording of 2026-12-23 (video_pairs.py): no crystals, level 5; medians
+# without buffs, with Shadow Slash, and with Shadow Slash and Fatal Blow.
+_SPIN, _FLIGHT = PRACTICE["Blade Spin"][0], "BT_UP_Skill_Jump_TKnifeThrow_Lv4"
+NEW = {
+    "Red Rain > Ninja Step": (PRACTICE["Red Rain"][0], (90.3, 80.2, 75.8)),
+    "Moon Dive > Ninja Step": (PRACTICE["Moon Dive"][0], (65.0, 58.7, 55.0)),
+    "Blade Spin > Fox Claw": (_SPIN, (42.2, 36.1, 34.3)),
+    "Blade Spin > Red Rain": (_SPIN, (42.7, 36.2, 34.6)),
+    "Blade Spin > Malice": ([_SPIN[0], (_SPIN[1][0], 28)], (36.7, 33.4, 31.5)),
+    "Blade Spin > Moon Dive": ([_SPIN[0], (_SPIN[1][0], 28)], (39.1, 33.3, 30.7)),
+    "Shuriken Flight > Malice": ([(_FLIGHT, 32)], (44.9, 38.8, 36.3)),
+}
+
+
+class WithoutSlowDown:
+    """The last piece of Blade Spin without its speed changes at frames 25 and 30."""
+
+    def __init__(self, piece):
+        self.start, self.speed, self.speed_kind = piece.start, piece.speed, piece.speed_kind
+        self.kept = [e for e in piece.events() if e[2] != 0x19]
+
+    def events(self):
+        return self.kept
+
+
+FAST_SPIN = WithoutSlowDown(chart.by_name[_SPIN[1][0]][0])
+
+
+def length(pieces, percent, wait, exception):
+    return sum(time_to(FAST_SPIN if exception and n == _SPIN[1][0] else chart.by_name[n][0], f, percent / 100) + wait for n, f in pieces)
+
+
+print("\n1b. The recording of 2026-12-23, predicted from the older ones (fitted without Blade Spin)")
+ADDED = lambda level, rest, buffs: level + rest + buffs  # noqa: E731
+TIMES = lambda level, rest, buffs: (100 + level) * (100 + rest + buffs) / 100 - 100  # noqa: E731
+for rule, total in (("all added", ADDED), ("level times the rest", TIMES)):
+    def old(skills, rest, wait, exception=False):
+        return [(s, p, m, length(PRACTICE[s][0], total(PARTS[p][0], rest, PARTS[p][1]), wait, exception)) for s in skills for p, m in PRACTICE[s][1].items()]
+    _, rest, wait = min((error(old(known, r, w / 4)), r, w / 4) for r in range(10, 31) for w in range(0, 9))
+    print(f"{rule}: passives and unknown +{rest}% with the crystals (+2%), {wait} frames per piece")
+    for exception in (False, True):
+        new = [(s, b, m, length(q, total(20, rest - 2, b), wait, exception)) for s, (q, ms) in NEW.items() for b, m in zip((0, 15, 25), ms)]
+        print("  Blade Spin's slow-down", "left out:" if exception else "as in the files:")
+        print("    older recordings", within(old(PRACTICE, rest, wait, exception)))
+        print("    new recording   ", within(new))
+        print("    both            ", within(old(PRACTICE, rest, wait, exception) + new))
+    for s, b, m, t in new:
+        print(f"      {s}, buffs +{b}%: {t:.1f} for {m}")
+    late = [(s, b, m, length([(_FLIGHT, 40)], total(20, rest - 2, b), wait, True)) for s in ("Shuriken Flight > Malice, frame 40",) for b, m in zip((0, 15, 25), NEW["Shuriken Flight > Malice"][1])]
+    print("      Shuriken Flight > Malice at frame 40:", ", ".join(f"{t:.1f} for {m}" for *_, m, t in late))
+
 SKILLS = {
     "Beheading, first hit": 4719, "Shuriken Malice": 4711, "Evasive Malice": 4723, "Heart Aiming": 6796, "Black Moonlight": 4704,
     "Cut Throat": 2078, "Fatal Blow": 4721, "Shuriken Flight": 4715, "Moon Dive": 2756, "Decapitation": 2811, "Fox Claw": 4720,

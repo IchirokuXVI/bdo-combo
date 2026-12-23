@@ -8,8 +8,8 @@ Decided by: (waiting for the project owner)
 
 Decision [0003](0003-combo-build-rules.md) asks that every time and link was
 seen in footage. The files give both for every skill, but they do not match
-footage well enough yet: 23 of 28 measured skills are within 2 frames or 5%,
-after adding a missing attack speed of about 12 points; the limit is 90%
+footage well enough yet: 29 of 49 measured times are within 2 frames or 5%, and
+43 of 49 when one slow-down of Blade Spin is left out by hand; the limit is 90%
 ([`check-ninja.md`](../../docs/research/game-files/check-ninja.md)).
 
 ## Decision
