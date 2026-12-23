@@ -3,7 +3,7 @@
 Status: accepted
 Date: 2026-12-23
 Decided by: project owner (written by an agent; the owner approved the design,
-mocks 78 to 86, and accepted this record the same day)
+mocks 78 to 87, and accepted this record the same day)
 
 ## Context
 
@@ -31,9 +31,10 @@ in the design the owner approved.
 | 8 | Notes | The notes the user set in the game show with the skills, on the big preview and the full screen. There is no switch for them, and no row spacing is added. A slot with no note shows none | owner |
 | 9 | Already in the app | A layout counts as in the app when its slots are in the same places as those of a ready-made or saved layout, also at another row or column spacing. Other skills do not make it another layout; the app says how many slots differ. How near the places must be: at most 2 px, in [app-screens.md](../app-screens.md), "When two layouts are the same" | owner asked for the check; the rule: agent, approved; the 2 px: agent, the owner left it to the agent ("it should be pretty close") |
 | 10 | What the user can do then | "Open it" opens the layout of the app. "Save" stays, except when the Library has it with the same skills: then there is nothing to save. The Save dialog repeats the warning, with "Open it instead" | owner; the exception: agent |
-| 11 | What is saved | The places with the character's skills, notes and keys, or only the places. An item in a quick slot, such as a potion, is left out | agent |
+| 11 | What is saved | The places with the character's skills, notes and keys, or only the places. An item in a quick slot, such as a potion, is left out. With only the places, the user chooses the class (mock 87). The copy keeps the gaps the layout has in the game | agent; the class and the gaps: agent, approved by the owner |
 | 12 | Full screen on cards | Every layout card, on Browse and in the Library, has a full screen button beside its other buttons, not on the picture, where it would cover slots. Combo cards have none | owner; the place, and combo cards: agent |
 | 13 | How that full screen opens | For a layout from the game: showing every slot. This is an exception to the rule that the full screen opens on the whole screen on a computer: at that size a note is about 8 px high on a 1920 x 1080 screen | agent, approved |
+| 14 | Spacing | A layout saved from the game remembers the spacing its slots have, found from its two nearest slots. Rows and Columns start on it, nothing moves until the user changes them, and lowering them takes the gaps away. The data shape changes freely, with no converter, because nobody uses the app yet ([decision 0036](0036-converters-start-when-the-owner-says.md)) | owner; how it is found: agent |
 
 ## Alternatives considered
 
@@ -44,6 +45,8 @@ in the design the owner approved.
 - Count a layout as the same only when the skills match too: the skills belong
   to the character, so the same layout would be new for every character.
 - The full screen button on the picture: it covered a slot.
+- Spacing below 0%, to take gaps away: the number that undoes a spacing is
+  another one (-20% for +25%), and is often not a step of 5%.
 
 ## Not decided here
 

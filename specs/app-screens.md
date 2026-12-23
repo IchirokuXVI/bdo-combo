@@ -665,7 +665,7 @@ Added while building it, 2026-12-19 (agent):
 
 ## Layouts from the game
 
-Approved by the owner on 2026-12-23 with mocks 78 to 86. The rules are in
+Approved by the owner on 2026-12-23 with mocks 78 to 87. The rules are in
 [decision 0054](decisions/0054-layouts-from-the-game-in-the-library.md).
 Not built yet.
 
@@ -681,6 +681,8 @@ Not built yet.
 | The preview and the small previews are the card's miniature. The big one also draws the notes, in the place and size of the texts of the layout view | Library |
 | The full screen has no play controls: the name, "Show the skills of", the two view buttons and Close. Pointing at a slot shows its skill, slot and key | full screen |
 | The Save dialog asks "What should be saved?": "The places, and the skills of <character>" or "Only the places". It is not asked when the layout is a ready-made one | Save |
+| "Only the places" shows a Class field under it, as in New layout (mock 87). It starts on the class and spec of the character chosen, else on the class the Library is filtered by, else on "Choose a class", and Save to Library is "not available" until one is chosen. The characters listed follow it. Owner, 2026-12-23 | Save |
+| The copy looks as the layout does in the game: the gaps between its slots are kept, also those of a spacing it was applied with, and the app remembers them as its spacing ("The spacing a saved layout remembers"). Owner, 2026-12-23 | Save |
 | An item in a quick slot shows as an empty tile named "Item" | Library, full screen |
 | While the files are read, when they cannot be read, and after saving: the texts of mock 86 | Library |
 
@@ -711,6 +713,35 @@ then the one with the fewest slots that hold other skills.
 | -175, -125, -75 | -212, -150, -87 | yes, rows at 25% (-212.5, -150, -87.5) |
 | -175, -125, -75 | -175, -125, -72 | no: the last is 3 px off at 0%, and no other spacing fits |
 
+### The spacing a saved layout remembers
+
+Owner, 2026-12-23: so that the gaps of a layout saved from the game can be
+taken away again. The details are the agent's. Only a layout saved from the
+game has it; it is `spacing` in its data ([saved-data.md](saved-data.md)).
+
+1. **Finding it, for rows:** take every two slots that overlap by more than
+   2 px from side to side, and the smallest distance `D` down between two of
+   them. The spacing is `D / 50 - 1`, to the nearest 5%, never under 0% or
+   over 100%. With no two such slots it is 0%. Columns are the same, with
+   down and across changed over. A quick slot counts by its icon.
+2. **Saving:** the places are saved with that spacing taken out, and the
+   spacing beside them, so drawing the layout with it gives the places it had
+   in the game.
+3. **Showing:** Rows and Columns start on it on the layout's page. Its cards,
+   its full screen from a card and Apply layout use it too. At 0% the two
+   nearest slots touch.
+4. **Changing Rows or Columns** changes only the view, as for every layout:
+   the remembered spacing stays.
+
+Spacing below 0% was not chosen: the same number does not undo itself. +25% is
+undone by -20%, and -25% makes the slots overlap by 3 px.
+
+| In the game, `dy` of one column | `D` | Rows | Saved `dy` |
+|---|---|---|---|
+| -212, -150, -87 | 62 | 24%, so 25% | -174.6, -125, -74.6 |
+| -175, -125, -75 | 50 | 0% | the same |
+| -175, -125, 40 | 50 | 0%: two slots touch, so nothing can be taken away | the same |
+
 ## Applying a layout
 
 From decisions [0002](decisions/0002-ui-layout-editing.md),
@@ -734,7 +765,7 @@ is written into which file, and the write itself, are in
 | In every other state of the folder, and on a phone | by hand: the same dialog, with file buttons in place of the folder |
 | Title and line | "Apply layout", then the layout's name; from a combo, `<layout>, from "<combo>"` |
 | Which game layout | "Which game layout should it overwrite?": General (in use), Preset 1, Preset 2, Preset 3, two a row. General at the start (decision 0005). Nothing is said about a preset not having been tried in the game (owner, 2026-12-22) |
-| Spacing | Rows and Columns steppers, 0% to 100% in steps of 5%. They start on what the layout view had last in this browser tab, else 0%; on the combo and layout page, on what its picture has. The places are written with that spacing |
+| Spacing | Rows and Columns steppers, 0% to 100% in steps of 5%. They start on the spacing the layout remembers ("The spacing a saved layout remembers"), else on what the layout view had last in this browser tab, else 0%; on the combo and layout page, on what its picture has. The places are written with that spacing |
 | Screen, with the folder | read from `GameOption.txt` when the dialog opens and shown as text: "3440 x 1440, interface scale 100%". While it is read: "Reading it from the game's folder", and Apply layout is "not available" |
 | Screen, by hand, or when the folder's file has no size | three fields: Width (px), Height (px), Interface scale (%). They start on the browser's own screen (`screen.width` and `height` times `devicePixelRatio`) and 100. Anything but whole numbers above 0 (the scale may have decimals) shows "Type whole numbers above 0." and the action is "not available" |
 | Another screen than 3440 x 1440 at 100% | nothing is said (owner, 2026-12-22) |
@@ -865,16 +896,6 @@ or spec the user picks is saved also when it is the one found.
     `UISettingPreset0` is Preset 1: `unverified`
     ([format.md](../docs/research/ui-file/format.md)). Check both in the game
     before building.
-  - Saved with "Only the places": the class it is saved under. Proposed, the
-    owner has not answered: a Class field under that choice, as in New layout.
-    It starts on the class and spec of the character chosen, else on the class
-    the Library is filtered by, else on "Choose a class", and Save to Library
-    is "not available" until one is chosen. The characters listed follow it.
-  - A layout applied with spacing, such as rows at 25%, then saved from the
-    game: are its places saved as they are in the game (the gaps are part of
-    the layout), or with the spacing taken out (the app's own places, with the
-    spacing set again in the view)? Proposed: as they are, because the app
-    does not save a spacing with a layout. The owner has not answered.
   - A combo card whose picture shows a layout has no full screen button.
     The other option: the same button there.
 - What happens to a character's items when its class is changed. For now they

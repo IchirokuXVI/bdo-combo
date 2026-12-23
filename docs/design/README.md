@@ -68,14 +68,14 @@ approved by the owner on 2026-12-22. Screen 76 is screen 67 with the Class
 field open. Screen 77 is not a page of the app: it collects the states of the
 field. They draw 16 of the 32 class icons; the app has all of them.
 
-Screens 78 to 86 are the layouts saved in the game, shown in the Library, and
+Screens 78 to 87 are the layouts saved in the game, shown in the Library, and
 the full screen button of every layout card, approved by the owner on
 2026-12-23. Not built yet. Screens 78 to 81 replace screens 41 and 38 for what
 is under the folder bar; the bar itself does not change. Screen 85 is screen
 11 with the full screen button, and replaces it. Screen 82 has no play
 controls, because it shows a layout with no combo. Screen 86 is not a page of
-the app: it collects the states. The character names, notes and keys are
-examples. A phone cannot reach the game's folder, so it has no such section.
+the app: it collects the states. Screen 87 is screen 84 with "Only the places"
+chosen. The character names, notes and keys are examples. A phone cannot reach the game's folder, so it has no such section.
 
 The combos, layouts and numbers shown are examples. Some of them (Easy loop,
 Cancel loop and others) are no longer in the data. Real content comes from
@@ -109,7 +109,7 @@ Every screen also needs [app-screens.md](../../specs/app-screens.md),
 | Copying to the game's folder | 38, 39, 40, 41, 42 | 0032, 0033 |
 | Characters | 43, 44, 45, 52, 58, 59 | 0033, 0034, 0038 |
 | Backups | 46, 47, 48, 49, 51 | 0032 |
-| Layouts from the game | 78, 79, 80, 81, 82, 83, 84, 86 | 0012, 0033, 0054 |
+| Layouts from the game | 78, 79, 80, 81, 82, 83, 84, 86, 87 | 0012, 0033, 0054 |
 | Library, phone | 50 | 0012, 0034 |
 | Applying a layout | 7, 8, 32, 69, 70, 71, 72 | 0012, 0014, 0020, 0033, 0041 |
 | Importing keybinds | 28, 73, 74, 75 | 0014, 0037, 0041 |
