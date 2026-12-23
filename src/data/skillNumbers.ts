@@ -18,6 +18,15 @@ export function slotSkillNumber(skill: string, kind: SlotKind, skills: Skills): 
   return (kind === 'qs' ? known?.quick_no : undefined) ?? known?.no
 }
 
+/**
+ * The number the input guide text of a skill is kept under (`note_no`).
+ * Where the app does not know it, the number of the slot: the game shows a
+ * text written so, and moves it to its own number when it closes.
+ */
+export function noteNumber(skill: string, skills: Skills): number | undefined {
+  return skills[skill]?.note_no ?? slotSkillNumber(skill, 'cd', skills)
+}
+
 /** The skills of these slots that have no number, each once: such a slot cannot be written. */
 export function skillsWithNoNumber(
   slots: readonly LayoutSlot[],

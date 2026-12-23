@@ -142,6 +142,11 @@ function summary(
     const keys =
       quick && facts.keys > 0 ? `, and sets the key of ${count(facts.keys, 'quick slot')}` : ''
     sentences.push(`${who} it puts a skill in ${slots}${keys}.`)
+    if (cooldown && facts.texts > 0) {
+      sentences.push(
+        `It writes the input guide text of ${count(facts.texts, 'skill')} the layout sets one for.`,
+      )
+    }
     // The cooldown slots the layout gives no skill (owner, 2026-12-22).
     const emptied = SLOTS_OF_EACH_KIND - facts.cooldownSlots
     if (cooldown && emptied > 0) {
@@ -266,10 +271,22 @@ export function ApplyDialog({
       })
     }
     if (result.kind === 'same') {
-      return onApplied({
-        title: `The game's files already hold this layout in ${where(result.account)}.`,
-        text: 'Nothing was written.',
-      })
+      // Only what was compared may be called the same.
+      const left = [
+        ...(cooldown ? [] : ['the cooldown slots and their input guide']),
+        ...(quick ? [] : ['the quick slots and their keys']),
+      ]
+      return onApplied(
+        left.length === 0
+          ? {
+              title: `The game's files already hold this layout in ${where(result.account)}.`,
+              text: 'Nothing was written.',
+            }
+          : {
+              title: `Nothing was written: what you chose to apply is already in ${where(result.account)}.`,
+              text: `Not compared: ${left.join(', and ')}. To apply them too, turn on their "Overwrite" choice.`,
+            },
+      )
     }
     // Nothing was applied: the next write is confirmed anew (decision 0033, point 4).
     setClosed(false)
