@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Dialog } from '../Dialog/Dialog.tsx'
 import { NotSavedMessage, type NotSavedReason } from '../NotSavedMessage/NotSavedMessage.tsx'
+import { ClassIcon } from '../ClassIcon/ClassIcon.tsx'
 import { SelectField } from '../SelectField/SelectField.tsx'
 import { TextField } from '../TextField/TextField.tsx'
 import { TickRows } from '../TickRows/TickRows.tsx'
@@ -132,7 +133,13 @@ export function SaveDialog({ task, characters, onSave, onClose }: SaveDialogProp
       {creating && of && (
         <SelectField
           label="Class"
-          options={task.classes.map((one) => ({ value: className(one), label: className(one) }))}
+          search="Search classes"
+          pictures
+          options={task.classes.map((one) => ({
+            value: className(one),
+            label: className(one),
+            picture: <ClassIcon class={one.class} />,
+          }))}
           value={className(of)}
           onChange={(value) => {
             const next = task.classes.find((one) => className(one) === value)!

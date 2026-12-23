@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Button } from '../../components/Button/Button.tsx'
+import { ClassIcon } from '../../components/ClassIcon/ClassIcon.tsx'
 import { Card, type CardNumber } from '../../components/Card/Card.tsx'
 import { ComboFilters } from '../../components/ComboFilters/ComboFilters.tsx'
 import { Emblem } from '../../components/Emblem/Emblem.tsx'
@@ -129,9 +130,15 @@ export function BrowsePage({
           />
           <SelectField
             label="Class"
+            search="Search classes"
+            pictures
             options={[
               { value: '', label: 'All classes' },
-              ...classes.map((name) => ({ value: name, label: name })),
+              ...classes.map((name) => ({
+                value: name,
+                label: name,
+                picture: <ClassIcon class={name} />,
+              })),
             ]}
             value={filters.class}
             onChange={(value) => onFiltersChange({ ...filters, class: value })}

@@ -12,6 +12,7 @@ import {
   type ImportRefusal,
 } from '../../components/BackupsDialog/BackupsDialog.tsx'
 import { Button } from '../../components/Button/Button.tsx'
+import { ClassIcon } from '../../components/ClassIcon/ClassIcon.tsx'
 import { Card } from '../../components/Card/Card.tsx'
 import type { CharacterValues } from '../../components/CharacterCard/CharacterCard.tsx'
 import {
@@ -513,9 +514,15 @@ export function LibraryPage({
           />
           <SelectField
             label="Class"
+            search="Search classes"
+            pictures
             options={[
               { value: '', label: 'All classes' },
-              ...classes.map((name) => ({ value: name, label: name })),
+              ...classes.map((name) => ({
+                value: name,
+                label: name,
+                picture: <ClassIcon class={name} />,
+              })),
             ]}
             value={filters.class}
             onChange={(value) => onFiltersChange({ ...filters, class: value })}

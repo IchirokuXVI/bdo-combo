@@ -151,22 +151,6 @@
    "note": "Each skill cancels the end of the one before, in the order seen in footage; Smokescreen can continue into any skill"
   },
   {
-   "id": "ST08",
-   "kind": "string",
-   "name": "Ghost Claw",
-   "seq": "GC",
-   "exit": "any",
-   "source": "agent, 2026-12-15"
-  },
-  {
-   "id": "ST09",
-   "kind": "string",
-   "name": "Shuriken Flight",
-   "seq": "SF",
-   "exit": "any",
-   "source": "agent, 2026-12-15"
-  },
-  {
    "id": "ST10",
    "kind": "string",
    "name": "Fatal Blow, Red Rain",
@@ -199,22 +183,6 @@
    "source": "agent, 2026-12-15"
   },
   {
-   "id": "ST14",
-   "kind": "string",
-   "name": "Fox Claw",
-   "seq": "FC",
-   "exit": "any but a flow",
-   "source": "agent, 2026-12-15"
-  },
-  {
-   "id": "ST15",
-   "kind": "string",
-   "name": "Fatal Blow",
-   "seq": "FB",
-   "exit": "any but Fox Claw",
-   "source": "agent, 2026-12-15"
-  },
-  {
    "id": "ST16",
    "kind": "string",
    "name": "Decapitation into Beheading",
@@ -236,7 +204,7 @@
    "id": "C1",
    "kind": "combo",
    "name": "Community combo",
-   "strings": ["OP1", "ST03", "ST04", "ST08", "ST09", "ST06", "ST07", "ST10", "ST01"],
+   "strings": ["OP1", "ST03", "ST04", "ST06", "ST07", "ST10", "ST01"],
    "seq": "BH1 M FB SS HA EM BS FC BM GC SF M ST CT DC MD SM FB RR M EM",
    "source": "computed: scripts/research/ninja_combo_search.py",
    "note": "The community combo B1 (S06, S02), retimed with our times and the 4% margin. Opens with OP6, whose first four skills are OP4"

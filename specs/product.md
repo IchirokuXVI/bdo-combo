@@ -13,8 +13,9 @@ and the game interface layout, then save and share them.
 This repository is the frontend: one plain app in React, TypeScript and Vite
 ([decision 0023](decisions/0023-react-for-the-interface.md)). There is no
 backend for now
-([decision 0024](decisions/0024-this-repository-is-the-frontend.md)). Not
-decided yet: the project name.
+([decision 0024](decisions/0024-this-repository-is-the-frontend.md)). The
+app is called "BDO Combo": a temporary name, subject to change (owner,
+2026-12-22).
 
 ## Scope now
 

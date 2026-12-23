@@ -33,6 +33,22 @@
   text-overflow: ellipsis;
 }
 
+.nameLink {
+  color: inherit;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: var(--space-4);
+  }
+
+  // Inside the name's box, which cuts what goes past it.
+  &:focus-visible {
+    outline: var(--line-2) solid var(--color-text);
+    outline-offset: calc(-1 * var(--line-2));
+  }
+}
+
 .details {
   margin: 0;
   color: var(--color-quiet-text);

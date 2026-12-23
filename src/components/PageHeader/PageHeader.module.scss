@@ -18,6 +18,9 @@
     'emblem line line'
     'emblem fields fields'
     'emblem under under';
+  // The title's row is as high with no actions as with them, so the line
+  // stays level with the emblem on every page.
+  grid-template-rows: minmax(calc(var(--space-48) + var(--space-24)), auto);
   column-gap: var(--space-16);
   box-sizing: border-box;
   max-width: var(--width-page);
@@ -31,6 +34,7 @@
       'line line'
       'under under'
       'actions actions';
+    grid-template-rows: none;
     column-gap: var(--space-12);
   }
 }
@@ -69,12 +73,10 @@
   display: flex;
   align-items: center;
   gap: var(--space-8);
-  min-height: calc(var(--space-48) + var(--space-24));
   margin-left: var(--space-8);
 
   @include phone {
     flex-wrap: wrap;
-    min-height: 0;
     margin: 0 0 var(--space-4);
   }
 }

@@ -33,7 +33,7 @@ export type StripDrag = 'none' | 'moving' | 'over-remove'
 export type ComboStripProps = {
   steps: readonly StripStep[]
   /**
-   * A loop: "Back to 1" after the last step, and its wait back to the start
+   * A loop: "Repeat" after the last step, and its wait back to the start
    * drawn there. That wait is the one of the first step with a time.
    */
   loop: boolean
@@ -78,7 +78,7 @@ const MARK_AFTER = 2
 
 /**
  * The combo of the combo builder: a button for each skill with its start,
- * grey from the break on, the waits between them, and "Back to 1" for a loop
+ * grey from the break on, the waits between them, and "Repeat" for a loop
  * (mocks 5, 20 to 22 and 60 to 68). Pressing a skill selects it; dragging it
  * with a mouse or pen moves it, and dropping it on the bar's Remove removes
  * it. Escape puts it back. Earlier, Later and Remove of `SelectedSkillBar`
@@ -312,7 +312,7 @@ export function ComboStrip({
       {loop && (
         <li className={styles.back}>
           <ArrowCounterClockwiseIcon weight="bold" aria-hidden />
-          Back to 1
+          Repeat
         </li>
       )}
       {moving?.mark && <li aria-hidden className={styles.mark} style={moving.mark} />}

@@ -59,7 +59,7 @@ export const PlayingAt240 = meta.story({
 /**
  * Mock 53: the text of each skill on one line under its icon, as in the game.
  * The ones on cooldown show their seconds. Story data: a long note on Fatal
- * Blow, shown whole over the icons beside it.
+ * Blow, shown whole, under the icons beside it.
  */
 export const SkillInputs = meta.story({
   name: 'Skill inputs',
@@ -72,15 +72,15 @@ export const SkillInputs = meta.story({
   },
 })
 
-/** Icons smaller than 44 px on the screen: no text is drawn, and the labels still say it. */
+/**
+ * The whole of a 2560 x 1440 screen: the texts are drawn at every zoom,
+ * however small (decision 0046, point 5).
+ */
 export const SkillInputsZoomedOut = meta.story({
   name: 'Skill inputs, zoomed out',
   args: { texts: true, view: { x: -1280, y: -720, width: 2560, height: 1440 } },
   play: async ({ canvas }) => {
-    await expect(canvas.queryByText('Shift + E')).toBeNull()
-    await expect(
-      canvas.getByRole('img', { name: 'C16, Beheading the Dead, Shift + E' }),
-    ).toBeVisible()
+    await expect(canvas.getByText('Shift + E')).toBeVisible()
   },
 })
 
@@ -105,6 +105,18 @@ const withKeys = c1.layout!.slots.map((slot) => ({ ...slot, hotkey: hotkeys[slot
 export const QuickSlotKeys = meta.story({
   name: 'Quick slot keys',
   args: { slots: withKeys, texts: true, play: playAt(c1.combo!.steps, 2.4).slots },
+})
+
+/**
+ * The whole of a 2560 x 1440 screen: on an icon under 44 px a key shrinks
+ * with it, and is still drawn (decision 0046, point 5).
+ */
+export const QuickSlotKeysZoomedOut = meta.story({
+  name: 'Quick slot keys, zoomed out',
+  args: { slots: withKeys, view: { x: -1280, y: -720, width: 2560, height: 1440 } },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByText('Space')).toBeVisible()
+  },
 })
 
 /** Mock 10: the grid, with 20% between rows and between columns. */
