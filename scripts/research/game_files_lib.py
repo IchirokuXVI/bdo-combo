@@ -618,7 +618,7 @@ def landing(piece, own=None, state=None):
     counted; without it every attack is. Flag 512 = hits enemies, 16 = one enemy only; line 255 =
     no damage line: an attack only if one of its buffs is damage. Attacks with flag 16 have a twin
     with flag 0x80300080 for other targets; where a third set, with flag 512, has the same line,
-    only that one counts. `state` = the game's variables before the piece.
+    only those with flag 16 count. `state` = the game's variables before the piece.
     """
     found = hits(piece)
     if own is not None and asks_variables(piece):
@@ -631,7 +631,7 @@ def landing(piece, own=None, state=None):
         found = [{**h, "sets": []} for h in found]
     of = lambda flag: {(h["skill"], h["line"]) for h in found if h["flags"] == flag}  # noqa: E731
     thrice = of(16) & of(0x80300080) & of(512)
-    return [h for h in found if not (h["flags"] == 16 and (h["skill"], h["line"]) in thrice) and (h["flags"] & 512 or h["flags"] == 16) and (h["line"] != 255 or buff_damage(h)) and h["frame"] >= piece.start
+    return [h for h in found if not (h["flags"] & 512 and (h["skill"], h["line"]) in thrice) and (h["flags"] & 512 or h["flags"] == 16) and (h["line"] != 255 or buff_damage(h)) and h["frame"] >= piece.start
             and (ready(h["sets"]) if own is None else is_own(h["skill"], own) and open_for(h["sets"], own))]
 
 

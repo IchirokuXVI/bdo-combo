@@ -390,7 +390,7 @@ for spec, numbers in specs.items():
             path = tuple(chart.by_name[p][0] for p in path)
             path += tuple(p for p in route(chart, path[-1].name)[1:] if p not in path)
             held[n] = path, cuts_of(n, path)
-    fill_starts()
+            fill_starts()  # these ways may lead to starts not seen before
     result["specs"][spec] = data
     by = collections.defaultdict(set)
     for n in active:

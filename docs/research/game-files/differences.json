@@ -8,5 +8,10 @@
   "notes": [
    "Four skills throw or drop 5 to 7 attacks where the tooltip promises 2 hits: Sage's Thunder, Residual Lightning, Multiple Magic Arrows, Lightning Arrows. The magic arrows start at different places. How many can reach one enemy is not found in the files, so their number of hits is `unverified`."
   ]
+ },
+ "maegu-succession": {
+  "notes": [
+   "Prime: Fan of Flames has 5 attacks at one moment, with different reach and position; the tooltip promises 1 hit, 3 at most. How many of them can reach one enemy is not found in the files: `unverified`."
+  ]
  }
 }

@@ -64,13 +64,16 @@ attack" of that skill's tooltip. Those percentages have no line number.
 ## Attacks for one kind of target
 
 An attack event's flags say whom it is for: 512 for enemies around, 16 and
-0x80300080 for others, whose difference is not known. In nine class files,
-291 lines of a piece have attacks with both 16 and 0x80300080, always as many of
-one as of the other (every rank counted); 28 have 16 alone: Decapitation (Ninja),
-Brimbolt Strike (Drakania), Lightning Blast (Witch), Tearing Shot and Roaring
-Arrow (Ranger). Each set alone holds the hits of the tooltip in most
-skills, so a pair counts once. Barrage of Lightning (Witch) has a third set,
-with 512; there only that one counts.
+0x80300080 for others, whose difference is not known. Over the files of all 32
+classes, 939 lines of a piece have as many attacks with 16 as with 0x80300080,
+every rank counted; 97 have more with 16, nearly all with none of the other. A
+pair is the same hit for two kinds of target, so it counts once.
+
+Eight skills have a third set, with 512, on the same line. The pair then holds
+the hits of the tooltip and the third set often does not: Petal Play has 2 pairs
+and 4 more attacks for "x2", Fire: Blaze 2 and 4 or 5. So the third set is left
+out. Archer's Piercing Light has pieces with 1 pair and 1 more for "x2" and may
+be an exception.
 
 ## Attacks that ask for a variable
 
