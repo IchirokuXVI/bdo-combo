@@ -6,10 +6,10 @@ as they can be without more footage. The other classes have started, on branch
 
 ## Report
 
-**Other classes: started. Every class's file is found, and both Agent specs,
-Witch Awakening and Guardian Awakening are done.** All hits of Agent's and
-Guardian's skills with damage agree with the tooltips, and 34 of Witch's 38. Every
-other difference with our saved tooltips is explained. Their times are estimates: nobody
+**Other classes: started. Every class's file is found, and Agent (both),
+Witch Awakening, Guardian Awakening and Maegu Succession are done.** All hits of
+Agent's and Guardian's skills with damage agree with the tooltips, 34 of Witch's
+38, and 28 of Maegu's 29. Every other difference with our saved tooltips is explained. Their times are estimates: nobody
 has filmed them for this.
 
 - **The game can stay open.** All files needed for all classes are copied out.
@@ -21,8 +21,9 @@ has filmed them for this.
 - **The time rule had a small mistake, now corrected:** after a short speed
   change, a lasting one comes back. That explains the last 5 odd Ninja pieces.
   No time of Ninja, Kunoichi or Agent moved by more than 0.01 second.
-- **Not solved:** four Witch lightning and arrow skills launch 5 to 7 attacks,
-  while the tooltip promises 2 hits. The files do not say how many can reach one
+- **Not solved:** five skills launch more attacks at once than the tooltip
+  promises hits: four of Witch (5 to 7 for 2 hits) and Maegu's Fan of Flames (5
+  for 1 to 3). The files do not say how many can reach one
   enemy.
 - **A small time finding:** the game counts in steps of 1/100 second. That may
   be the "half a frame per piece" your recordings showed. Not proven.
@@ -89,7 +90,8 @@ Numbers fitted on the old recordings only, then tested on the new one.
 | Agent Succession | 26 | 26 | 26 | no |
 | Witch Awakening | 38 | 34 | 38 | no |
 | Guardian Awakening | 48 | 48 | 48 | no |
-| 50 specs of the other classes | not started | | | |
+| Maegu Succession | 29 | 28 | 29 | no |
+| 49 specs of the other classes | not started | | | |
 
 ### What is missing
 
@@ -97,8 +99,8 @@ Numbers fitted on the old recordings only, then tested on the new one.
   miss are Blade Spin.
 - Four pairs are slower than the files in both Ninja videos (`check-ninja.md`).
   Three of them need a recording from you.
-- 4 Witch skills that launch more attacks than the tooltip counts
-  (`witch-awakening.md`).
+- 5 skills that launch more attacks than the tooltip counts
+  (`witch-awakening.md`, `maegu-succession.md`).
 - 8 Ninja and Kunoichi skills whose hits do not match the tooltip; most have a
   likely reason.
 - One condition I could not name is on 13 to 26% of the ways into skills. It
@@ -141,7 +143,7 @@ Maehwa S, Hashashin A, Valkyrie A, Archer, Warrior S, Striker S, Mystic S,
 Maehwa A, Corsair A, Sage S, Valkyrie S, Tamer A, Tamer S, Ranger S, Corsair S,
 Musa S, Hashashin S.
 
-Now: Maegu Succession. For each spec: build and check it, explain every
+Now: Drakania Awakening. For each spec: build and check it, explain every
 difference in `differences.json`, commit, then update this file.
 
 ## Done
