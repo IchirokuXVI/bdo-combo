@@ -12,7 +12,8 @@ Our numbers come from
 [`sources.md`](../sources.md).
 
 Labels: **official**, **tested** (measured in the game, method known),
-**repeated** (stated without a test), **disputed**, **assumption** (ours),
+**repeated** (stated without a test), **disputed**, **owner** (what the project owner knows from
+playing, told 2026-12-23, S58), **assumption** (ours),
 **unknown**.
 
 ## Summary
@@ -27,8 +28,9 @@ Labels: **official**, **tested** (measured in the game, method known),
 - **Critical damage +10%** is about **+3.6%** on a skill that always crits.
 - **Critical rate** is worth nothing on a skill that already reaches 100%, and
   about **+25%** for +30% on a skill with no bonus of its own.
-- **Back, down or air damage +10%** is about **+5 to 6%**, only on the hits
-  that are of that kind.
+- **Back attack damage +10%** is about **+5.4%** with 80% of the hits from
+  behind. **Down and air damage** add almost nothing in PvE: those hits hardly
+  ever happen outside a few zones, mainly Star's End.
 - AP and monster DP add up with each other. That group, critical hits and
   back/down/air multiply.
 - The largest unknown is not a multiplier. It is **whether the player is over
@@ -70,7 +72,7 @@ and back, down and air (depend on the hit).
 | AP minus reduction | 1 AP = 1 point before the skill's percent | tested | S41 and S42: lowest and highest hit at each AP, 23 zones and Turos. S43 has the same model | S47 leaves the reduction out. Its author calls the threshold an assumption, and the measurements contradict it (below) |
 | Hidden AP | Not a separate kind. Displayed, bracket, buff and gear AP all count the same | tested | S41 | older guides that weigh it differently, which S41 tested and rejected |
 | AP brackets | Displayed AP decides two bonuses: bonus AP, and extra AP against monsters (+8 for each AP from 310, **+16 from 401**) | official | S50 (2025), S51 (2026-08-13) | nobody |
-| Do AP buffs move the bracket? | Before 2025: no, a buff is plain AP | tested, old | S41 | **unknown** since the overhaul; test 1 |
+| Do AP buffs move the bracket? | No: the displayed AP stays, the total rises | tested before 2025; owner for today | S41, S58 | nobody |
 | Extra AP against monsters | Plain AP, counts under the cap | tested; official that the caps are for total AP | S41, S50 | nobody |
 | Extra AP against species | Since 2025-07-24 it applies in full; before, a random part was lost | official | S49. The older test (S41) found 70% to 100% of it; the note says "up to 20%" was lost | the loss was 15% on average by the test; it no longer matters |
 | Is species AP capped? | Announced for the overhaul: yes | disputed | Announced (S52), used by S46 and S54 | S55 still says it ignores the cap, which was right before 2025 (S41). We follow the announcement |
@@ -168,19 +170,30 @@ Rate over 100% is lost. Of the 3705 skills with damage in our tooltip files
 
 **Back, down and air**, with +10% already on the gear:
 
-| Buff | Every hit is of that kind | Half the hits are |
+| Buff | On a hit of that kind | With 80% back hits |
 |---|---|---|
-| Back or down +5% | +3.1% | +1.9% |
-| Back or down +10% | +6.2% | +3.8% |
-| Back or down +15% | +9.4% | +5.8% |
-| Air +5% | +2.4% | +1.6% |
-| Air +10% | +4.8% | +3.2% |
-| Air +15% | +7.1% | +4.8% |
-| All special attack +2%, always critical | | +1.5% |
+| Back +5% | +3.1% | +2.7% |
+| Back +10% | +6.2% | +5.4% |
+| Back +15% | +9.4% | +8.1% |
+| Down +5% | +3.1% | - |
+| Down +10% | +6.2% | - |
+| Down +15% | +9.4% | - |
+| Air +5% | +2.4% | - |
+| Air +10% | +4.8% | - |
+| Air +15% | +7.1% | - |
+| All special attack +2%, always critical | | +1.8% |
 
-How often they apply in PvE is **unknown**: nobody we found has counted. The
-rules are known (S41): back needs a standing target hit from behind; down and
-air need the skill to say so and the target to be down or in the air.
+How often they apply in PvE:
+
+- **Back: very common** (owner). No measured share was found, in English or
+  Korean (searched 2026-12-23). The only number is the **80%** that the
+  calculator of S47 starts with, its author's choice. S59 says that in most
+  zones you can keep landing them by positioning. We use 80%.
+- **Down and air: almost never** (owner), except in a few zones, mainly
+  Star's End, where the monsters are knocked down after certain steps. We use
+  0%, and show the gain "on such a hit" for those zones.
+- The rules (S41): back needs a standing target hit from behind; down and air
+  need the skill to say so and the target to be down or in the air.
 
 ### Default for a user who enters nothing
 
@@ -192,8 +205,8 @@ A median player in the zone recommended for them (Hermesia):
 | Monster DP -20 | +8% |
 | Critical damage +10% | +3.0% to +3.6%, by the skill's own rate |
 | Critical rate +30% | +25%, +8% or 0%, by the skill's own rate |
-| Back +10% | +3.8% (assumes half the hits) |
-| Down or air +10% | +6.2% or +4.8% on a hit that is one, 0% on others |
+| Back +10% | +5.4% (assumes 80% of the hits) |
+| Down or air +10% | 0%; in a zone where they happen, +6.2% or +4.8% on such a hit |
 
 ## How they combine
 
@@ -205,23 +218,23 @@ A median player in the zone recommended for them (Hermesia):
 | Critical damage +10% and +15%, both from skills | Only the higher applies | official (S49) |
 | Back damage from a skill and from an add-on | Both apply | official (S49) |
 | All special attack with one kind | Both apply | official (S49) |
-| Monster DP: two skills with the same "All DP" debuff | Do not stack | tested, old (S42) |
-| Monster DP: a skill's and an add-on's | Stack | tested, old (S42); **disputed** by S55. Test 4 |
+| Monster DP: two skills with the same "All DP" debuff | Do not stack | tested, old (S42); owner for today |
+| Monster DP: a skill's and an add-on's | Stack | tested, old (S42); owner for today. S55 says they do not; we follow the test and the owner |
 | Monster DP: "all" and "magic" or "melee" | Stack | tested, old (S42) |
 | The same add-on effect on two skills | Only renews the time | official (S53) |
 
 **Worked example.** Median player, 2220 AP, Hermesia (reduction 1975, cap
-2250), a skill that always crits, target down:
+2250), a skill that always crits, 80% of the hits from behind:
 
 ```
 AP +20 and monster DP -20     (2240 - 1955) / (2220 - 1975) = 285 / 245 = 1.163
 critical damage +20%          2.995 / 2.795                             = 1.072
-down attack damage +10%       1.70 / 1.60                               = 1.063
-all of them                   1.163 x 1.072 x 1.063                     = 1.324
+back attack damage +10%       (1 + 0.8 x 0.7) / (1 + 0.8 x 0.6)         = 1.054
+all of them                   1.163 x 1.072 x 1.054                     = 1.314
 ```
 
-So +32%. Adding the four single gains gives +30%; treating AP and DP as two
-multipliers gives +33%.
+So +31%. Adding the four single gains gives +29%; treating AP and DP as two
+multipliers gives +32%.
 
 **Attack speed** is not in this formula. It changes how many hits fit in a
 second, so it would multiply with everything here. Our times already get
@@ -286,7 +299,8 @@ the default.
 | Critical rate | 63% | **Assumption**: S01, one community sheet; no median found |
 | Critical damage | 279.5% | **Assumption**: S01 and S03; no median found |
 | Own back, down, air damage | +10% | **Assumption** |
-| Back hits | half | **Assumption** |
+| Back hits | 80% | **Assumption**: the starting value of S47; the owner says they are very common |
+| Down and air hits | 0%, except in zones such as Star's End | Owner |
 
 What the medians are: AP and DP as shown on the character, from **76,067
 logged grinding sessions** over four full weeks on Garmoth. Sessions are
@@ -298,15 +312,19 @@ unknown.
 
 - Any public in-game test of the formula since 2025-07-24.
 - The least damage: 5% or 2%.
-- Whether AP buffs move the displayed AP and its bracket. If they did, AP +20
-  would bring up to 320 more AP against monsters, and every AP value here
-  would be wrong.
 - What accuracy is worth in PvE.
-- How often hits are back, down or air attacks in real play.
+- The exact share of back hits, and of down hits at Star's End.
 - Medians for critical rate, critical damage and total AP.
 - Whether typed and general monster DP debuffs still stack since 2025.
 
 ## Tests to record in the game
+
+**Answered by the owner on 2026-12-23, no recording needed:** 1 (AP buffs do
+not move the displayed AP), 3 (over the cap AP +20 still adds a little, but
+next to nothing), 4 (monster DP from a skill and from an add-on stack, from two
+skills they do not), 7 (hard to test; the official 1.5 and 2.0 are kept) and
+most of 10. Their rows stay out of the table; the numbers of the others are
+unchanged.
 
 Damage numbers or the combat analyzer on, chat and other names hidden. Use one
 skill with a single hit and one monster type for all, and write down total AP,
@@ -314,18 +332,15 @@ zone and active buffs. A roll moves a hit by a few AP, so 20 hits are enough.
 
 | # | Question | Do this | Tries | Expected |
 |---|---|---|---|---|
-| 1 | Do AP buffs move the bracket? | Open the stats window; note displayed and total AP before and during an AP +20 skill | 1 | Total +20, displayed unchanged |
 | 2 | AP under the cap | A zone where total AP is 30 to 100 under the cap; normal hits from the front, without and with AP +20 | 20 each | +20 / (AP - reduction), about +8% |
-| 3 | AP over the cap | Same, in a zone at least 50 AP below yours | 20 each | under +0.5% |
-| 4 | Monster DP -20 and stacking | Same zone as 2: no debuff, a skill's -20, an add-on's -20, both | 20 each | about +8%, +8%, +16% if they stack |
 | 5 | Critical damage | Normal and critical hits, without and with a critical damage buff | 20 each | critical / normal = 2 + your bonus |
 | 6 | Do critical and back multiply? | Normal, critical, back, critical and back, on a standing target | 10 each | the last = the two factors multiplied |
-| 7 | Down and air | A skill with Down Attack and one with Air Attack, target up, then down or in the air | 10 each | 1.5 or 2.0 plus your bonus |
 | 8 | Least damage | A monster whose reduction is over your total AP | 10 | 5% or 2% of AP x skill percent |
 | 9 | Accuracy | A hard zone, without and with accuracy +60; count misses or weak hits | 200 each | unknown |
-| 10 | How often back, down, air | Normal grinding, one class, three runs of two minutes | 3 | a share for the default |
+| 10 | Exact share of back hits | Normal grinding, one class, three runs of two minutes with back attack text or the combat analyzer visible | 3 | about 80% |
 
-Do 1, 2 and 4 first: they decide the largest values.
+Do 2 first: it is the one check of AP after the 2025 overhaul, and monster DP
+uses the same subtraction. Then 10. The others change little.
 
 ## Not read
 

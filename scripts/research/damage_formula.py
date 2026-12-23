@@ -35,7 +35,7 @@ FLOOR = 0.05  # least damage, as a share of AP: tested before July 2025
 CRIT_RATE = 0.63
 CRIT_DAMAGE = 2.795
 BACK_OWN = 0.10
-BACK_SHARE = 0.5
+BACK_SHARE = 0.8
 
 
 def net_ap(ap, dr, cap, over, shred=0, floor=FLOOR):
@@ -198,14 +198,15 @@ def tables():
                  / crit_factor(own=o) - 1 for o in owns]
         print(f"| {label} | " + " | ".join(show(c) for c in cells) + " |")
 
-    print("\n| Buff | on every such hit | on half the hits |\n|---|---|---|")
-    for label, base in (("Back or down", 1.5), ("Air", 2.0)):
+    print("\n| Buff | on every such hit | on 80% of the hits |\n|---|---|---|")
+    for label, base in (("Back", 1.5), ("Down", 1.5), ("Air", 2.0)):
         for extra in (0.05, 0.10, 0.15):
             cells = [special_factor(s, BACK_OWN + extra, base)
-                     / special_factor(s, BACK_OWN, base) - 1 for s in (1, 0.5)]
-            print(f"| {label} +{extra:.0%} | " + " | ".join(map(show, cells)) + " |")
+                     / special_factor(s, BACK_OWN, base) - 1 for s in (1, BACK_SHARE)]
+            print(f"| {label} +{extra:.0%} | " + " | ".join(
+                [show(cells[0]), show(cells[1]) if label == "Back" else "-"]) + " |")
     both = (crit_factor(1, CRIT_DAMAGE + .02) / crit_factor(1)
-            * special_factor(.5, BACK_OWN + .02) / special_factor(.5) - 1)
+            * special_factor(extra=BACK_OWN + .02) / special_factor() - 1)
     print(f"| All special attack +2%, every hit critical | | {show(both)} |")
 
 
@@ -238,8 +239,8 @@ def example():
               net_ap(ap + 20, dr, cap, over, 20) / net_ap(ap, dr, cap, over)),
              ("critical damage +20%, always critical",
               crit_factor(1, CRIT_DAMAGE + .2) / crit_factor(1)),
-             ("down attack +10%, target always down",
-              special_factor(1, BACK_OWN + .1) / special_factor(1))]
+             ("back attack +10%, 80% of hits from behind",
+              special_factor(extra=BACK_OWN + .1) / special_factor())]
     total = 1
     for label, factor in parts:
         total *= factor

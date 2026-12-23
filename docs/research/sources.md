@@ -1,6 +1,6 @@
 # Sources
 
-Checked: 2026-12-14, extended 2026-12-15; S04 and S19 checked again 2026-12-18; S27 added 2026-12-20; S04 extended to the other classes and S28 to S33 added 2026-12-22; S34 to S57 added 2026-12-23. Region: NA/EU. Patch: live as of 2026-12-18.
+Checked: 2026-12-14, extended 2026-12-15; S04 and S19 checked again 2026-12-18; S27 added 2026-12-20; S04 extended to the other classes and S28 to S33 added 2026-12-22; S34 to S59 added 2026-12-23. Region: NA/EU. Patch: live as of 2026-12-18.
 
 Tiers: A official, B skill database, C community sheet with a stated method,
 D written guide, E video, F forum post.
@@ -51,7 +51,7 @@ D written guide, E video, F forum post.
 | S44 | Class popularity page, "Average player gear" | Garmoth.com | Read 2026-12-23; 76,067 sessions, four full weeks | C | https://garmoth.com/grind-tracker/class-popularity | Median displayed AP 405 and DP 480 of logged grinding sessions |
 | S45 | "PvP damage formula reversed" | Reddit post, translated on Inven | Inven translation 2025-09-24 | F | https://www.reddit.com/r/blackdesertonline/comments/1ews78o/pvp_damage_formula_reversed_pvp_damage_calculator/ ; https://www.inven.co.kr/board/black/3584/58116 | PvP only: the same shape, with other multipliers |
 | S46 | PvE damage calculator and add-on planner | Garmoth.com | Page code read 2026-12-23 | C | https://garmoth.com/ | Its formula, and the reduction, cap and over-cap share of 105 zones |
-| S47 | PvE calculator | bdocombohub.su | Page code read 2026-12-23 | C | https://bdocombohub.su/en/pve-calculator | Its formula: no monster reduction subtracted; zone thresholds equal to S46 |
+| S47 | PvE calculator | bdocombohub.su | Page code read 2026-12-23 | C | https://bdocombohub.su/en/pve-calculator | Its formula: no monster reduction subtracted; zone thresholds equal to S46; starts with 80% back attacks |
 | S48 | Official game guide (Korean): special attacks | Pearl Abyss | Edited 2025-10-15 | A | https://www.kr.playblackdesert.com/ko-KR/Wiki?wikiNo=76 | Base multipliers: critical 200%, back and down 150%, air and counter 200%, speed 150% |
 | S49 | NA/EU patch notes, combat system overhaul | Pearl Abyss | 2025-07-24, updated 2025-09-05 | A | https://www.naeu.playblackdesert.com/en-US/News/Detail?groupContentNo=8883&countryType=en-US | Stacking of special attack damage, species AP applied in full, 5% over the cap, accuracy rate removed, monster DP debuffs evened out |
 | S50 | GM notes on the damage formula, and the Global Lab cap table | Pearl Abyss | 2025-07-17 and 2025-07-18 | A | https://www.naeu.playblackdesert.com/en-US/News/Detail?groupContentNo=8810 ; https://blackdesert.pearlabyss.com/GlobalLab/en-US/News/Notice/Detail?_boardNo=7957 | Extra AP against monsters per displayed AP, 46 zone caps, percent debuffs made flat, monster AP add-ons removed |
@@ -61,6 +61,8 @@ D written guide, E video, F forum post.
 | S54 | Gear planner notes on AP caps | bdolifespot.com | Dated December 2026 | D | https://bdolifespot.com/en/gear-planner/ | Repeats the formula, no test; species AP under the cap |
 | S55 | "Best grind spots 2026" | FullBoosts | 2026-10-20, updated 2026-10-28 | D | https://fullboosts.com/blog/black-desert-online/articles/black-desert-online-best-grind-spots-2026 | Repeats the formula, no test; says species AP ignores the cap and debuffs from add-ons do not stack |
 | S56 | List of skill add-ons | Garmoth.com | Read 2026-12-23 | C | https://garmoth.com/skill-addon-planner/user | The 60 add-ons with values and times; none gives AP |
+| S58 | Answers about damage from playing the game | The project owner | Told 2026-12-23, EU, live patch | F | none | AP buffs leave the displayed AP alone; AP over the cap adds next to nothing; which monster DP debuffs stack; back attacks are very common, down and air almost never except mainly at Star's End. Experience, no recording |
+| S59 | "Updated Best Reforge Stones To Use in Black Desert Guide" | mmom.com | 2026-09-02 | D | https://www.mmom.com/black-desert-news/detail_updated-best-reforge-stones-to-use-in-black-desert-guide.html | Says back attacks can be kept up by positioning in most zones; no number, no test |
 
 ## Could not be opened or read
 

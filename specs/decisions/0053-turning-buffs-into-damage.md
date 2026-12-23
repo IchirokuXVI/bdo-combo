@@ -53,8 +53,10 @@ the zone's AP cap.
      those between), in a straight line between two pairs. Outside 350 to 420
      there is no conversion: ask for the total. The result is an estimate.
    - Other defaults: critical rate 63%, critical damage 279.5%, own back, down
-     and air damage +10%, half the hits from behind. These are assumptions,
+     and air damage +10%, 80% of the hits from behind. These are assumptions,
      not medians.
+   - Down and air hits: 0%, since they almost never happen in PvE. In a zone
+     where they do (mainly Star's End) show the gain "on such a hit".
    - Each result says which it is: "your stats" (total AP and zone entered),
      "partly estimated" (anything less, or a converted AP) or "typical player"
      (nothing entered), and shows the values assumed.
@@ -81,6 +83,8 @@ the zone's AP cap.
 - `specs/dps-method.md` needs its effect bonuses replaced, and zone values
   need a data file that is re-checked when the game changes caps.
 - A result depends on the player and the zone, so both must be shown with it.
-- AP and monster DP values rest on tests older than the overhaul. Tests 1, 2
-  and 4 of the research file should be recorded before this is accepted.
-- The share of back, down and air hits is a guess until test 10 is done.
+- The size of AP and monster DP gains rests on tests older than the overhaul.
+  Test 2 of the research file would confirm it. How they stack, and that AP
+  buffs do not move the displayed AP, is confirmed by the project owner.
+- The 80% of back hits is another calculator's starting value, not a
+  measurement, until test 10 is done.
