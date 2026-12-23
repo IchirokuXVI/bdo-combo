@@ -6,13 +6,13 @@ as they can be without more footage. The other classes have started, on branch
 
 ## Report
 
-**Other classes: started. Every class's file is found, and Agent Awakening is
-done.** All hits of its 38 skills with damage agree with the tooltips, and every
-difference with our saved tooltips is explained. Its times are estimates: nobody
-has filmed it for this.
+**Other classes: started. Every class's file is found, and both Agent specs are
+done.** All hits of their skills with damage agree with the tooltips, and every
+difference with our saved tooltips is explained. Their times are estimates: nobody
+has filmed them for this.
 
 - **The game can stay open.** All files needed for all classes are copied out.
-- **What I learned on the way** also fixed Ninja and Kunoichi: 154 of their 161
+- **What I learned on the way** also fixed Ninja and Kunoichi: 157 of their 165
   skills with damage now have their hits explained, before 142. No cut of theirs
   was lost.
 - **Force Palm, the unexplained skill every class has, is solved:** its hits are
@@ -29,7 +29,7 @@ has filmed it for this.
 | Which skills a class has, all ranks, for **all 32 classes** | very | 6,964 agree with our own list, none disagrees |
 | Names, cooldowns, keys, tooltip lines | very | Ninja: 98 of 98 names and cooldowns; Kunoichi: all 194 |
 | Which skill can follow which, from what frame, by which key | good | 4,898 of 4,908 frame windows equal Frame Atlas; the game itself was not tested |
-| Number and moment of hits | good | explained for 154 of 161 skills with damage of Ninja and Kunoichi |
+| Number and moment of hits | good | explained for 157 of 165 skills with damage of Ninja and Kunoichi |
 | Buffs and debuffs | good | Ninja: 32 of 35 numbers equal the tooltip, the other 3 explained |
 | Real time of a skill in play, Ninja Succession | good | 48 or 49 of 53 of your recorded times (91 to 92%) |
 | Real time of a skill in play, Kunoichi Succession | good | 16 of 16 recorded times, but only three first skills |
@@ -74,12 +74,13 @@ Numbers fitted on the old recordings only, then tested on the new one.
 
 | | Skills with damage | Hits explained | Ways out found | Tested with footage |
 |---|---|---|---|---|
-| Ninja Succession | 35 | 35 | 34 | yes, passed with your recordings, not with the videos |
+| Ninja Succession | 37 | 36 | 36 | yes, passed with your recordings, not with the videos |
 | Ninja Awakening | 47 | 45 | 46 | no |
-| Kunoichi Succession | 32 | 29 | 31 | yes, passed with your recordings, not with the video |
+| Kunoichi Succession | 34 | 31 | 33 | yes, passed with your recordings, not with the video |
 | Kunoichi Awakening | 47 | 45 | 46 | no |
 | Agent Awakening | 38 | 38 | 38 | no |
-| 53 specs of the other classes | not started | | | |
+| Agent Succession | 27 | 27 | 27 | no |
+| 52 specs of the other classes | not started | | | |
 
 ### What is missing
 
@@ -87,7 +88,7 @@ Numbers fitted on the old recordings only, then tested on the new one.
   miss are Blade Spin.
 - Four pairs are slower than the files in both Ninja videos (`check-ninja.md`).
   Three of them need a recording from you.
-- 7 Ninja and Kunoichi skills whose hits do not match the tooltip; most have a
+- 8 Ninja and Kunoichi skills whose hits do not match the tooltip; most have a
   likely reason.
 - 13% of the ways into Agent's skills have a condition I could not name (nearly
   all the same one). It is not needed for any cut in the data.
@@ -128,7 +129,7 @@ Maehwa S, Hashashin A, Valkyrie A, Archer, Warrior S, Striker S, Mystic S,
 Maehwa A, Corsair A, Sage S, Valkyrie S, Tamer A, Tamer S, Ranger S, Corsair S,
 Musa S, Hashashin S.
 
-Now: Agent Succession. For each spec: build and check it, explain every
+Now: Witch Awakening. For each spec: build and check it, explain every
 difference in `differences.json`, commit, then update this file.
 
 ## Done
@@ -168,7 +169,7 @@ The documents are in `docs/research/game-files/`, the scripts in
 | Program used in containers | the copy of an earlier session, same commit as in `access.md`; no network, game folder read only |
 | Ninja fails the limit | finish Kunoichi, do not start other classes |
 | Frame Atlas for Kunoichi | only the problem skills, read on its page; footage decides anyway |
-| Elvia skills | Awakening only, as in the skill window; our lists also give them to Succession, `unverified` |
+| Awakening skills in Succession | those that cost no skill points, such as Elvia skills: `classes.md` |
 | Data files | own numbers and names, without the piece names of the game |
 | Branch base of the other classes | `main`: PR 77 was merged on the way |
 | Who plays | every skill of the spec learned at its last rank, no core, no buff on, nothing on cooldown, on foot |

@@ -1,0 +1,111 @@
+# Agent Succession from the game's files
+
+Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` by
+[`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
+[`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
+[`agent-succession.json`](agent-succession.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
+
+**All times are `estimated`** (decision [0049](../../../specs/decisions/0049-times-from-the-game-files.md)): there is no footage of this spec.
+
+## Coverage
+
+| | |
+|---|---|
+| active skills | 42 |
+| with damage | 27 |
+| hits explained | 27 |
+| hits not explained | 0 |
+| with ways into other skills | 27 |
+| starts | 57 |
+| pairs "start of A into B" with a way in | 1136 |
+| of them only with a condition that could not be judged | 1 |
+
+## Checks
+
+| check | result |
+|---|---|
+| skills and ranks in the class's windows, against [`skill-classes.json`](../skill-classes.json) | 193 the same class, 0 another class, 45 not in ours |
+| names, against [`skill-tooltips.json`](../agent-succession/skill-tooltips.json) (S04, 2026-12-22) | 72 of 72 |
+| cooldowns | 72 of 72 |
+| tooltip lines | 504 the same; 0 only in the game, 6 only in ours |
+| key lines | 117 the same; 0 only in the game, 0 only in ours |
+| skills with damage | 25 in both; 2 only here, 29 only in ours |
+| hits against the tooltip | 12 same; 9 same, with every max used; 3 same, with a key held or pressed; 1 same, line by line; 1 within the tooltip's max; 1 within the tooltip's max, by its summon |
+| the time rule against the lengths stored in the class's file | 3898 of 3904 directly, 6 more when counted in steps of 1/100 s; 21 with slow motion left out |
+| ways into a skill, on foot, with a condition that has no name | 13352 of 101123: kind 21 12992, word 216 360 |
+
+## Differences
+
+| skill | name | what | values | reason |
+|---|---|---|---|---|
+| 9871 | Absolute: Firearms Mastery | damage only in ours | | replaced here by 9870 Firearms Mastery X |
+| 9874 | Mozambique Drill III | damage only in ours | | replaced here by 7988 Prime: Mozambique Drill |
+| 9875 | Absolute: Mozambique Drill | damage only in ours | | replaced here by 7988 Prime: Mozambique Drill |
+| 9878 | Concealed Weapon III | damage only in ours | | replaced here by 7986 Prime: Concealed Weapon |
+| 9879 | Absolute: Concealed Weapon | damage only in ours | | replaced here by 7986 Prime: Concealed Weapon |
+| 9883 | Run 'N Gun III | damage only in ours | | replaced here by 7987 Prime: Run 'N Gun |
+| 9884 | Absolute: Run 'N Gun | damage only in ours | | replaced here by 7987 Prime: Run 'N Gun |
+| 9887 | Reaper's Barrage III | damage only in ours | | replaced here by 7984 Prime: Reaper's Barrage III |
+| 9888 | Absolute: Reaper's Barrage | damage only in ours | | replaced here by 7984 Prime: Reaper's Barrage III |
+| 9891 | Absolute: Spin Kick | damage only in ours | | replaced here by 9890 Spin Kick II |
+| 9897 | Suppressive Shot III | damage only in ours | | replaced here by 7985 Prime: Suppressive Shot |
+| 9898 | Absolute: Suppressive Shot | damage only in ours | | replaced here by 7985 Prime: Suppressive Shot |
+| 9902 | Absolute: Bulletstorm | damage only in ours | | replaced here by 7971 Prime: Bulletstorm IV |
+| 9905 | Last Words III | damage only in ours | | replaced here by 7967 Prime: Last Words IV |
+| 9906 | Absolute: Last Words | damage only in ours | | replaced here by 7967 Prime: Last Words IV |
+| 9909 | Absolute: Pistol Whip | damage only in ours | | replaced here by 9908 Pistol Whip II |
+| 9912 | Reaper's Mercy III | damage only in ours | | replaced here by 7991 Prime: Reaper's Mercy |
+| 9913 | Absolute: Reaper's Mercy | damage only in ours | | replaced here by 7991 Prime: Reaper's Mercy |
+| 9919 | Death Comes Spinnin' III | damage only in ours | | replaced here by 7989 Prime: Death Comes Spinnin' |
+| 9920 | Absolute: Death Comes Spinnin' | damage only in ours | | replaced here by 7989 Prime: Death Comes Spinnin' |
+| 9924 | Absolute: Mayhem | damage only in ours | | replaced here by 9923 Mayhem III |
+| 9927 | Death Ring III | damage only in ours | | replaced here by 7975 Prime: Death Ring IV |
+| 9928 | Absolute: Death Ring | damage only in ours | | replaced here by 7975 Prime: Death Ring IV |
+| 9931 | Absolute: Evasive Detonation | damage only in ours | | replaced here by 9930 Evasive Detonation II |
+| 9934 | Scatterin' Hell III | damage only in ours | | replaced here by 7978 Prime: Scatterin' Hell III |
+| 9935 | Absolute: Scatterin' Hell | damage only in ours | | replaced here by 7978 Prime: Scatterin' Hell III |
+| 9941 | Demolition Operation III | damage only in ours | | replaced here by 7981 Prime: Demolition Operation III |
+| 9942 | Absolute: Demolition Operation | damage only in ours | | replaced here by 7981 Prime: Demolition Operation III |
+| 9985 | Prime: Hexround Reaper | damage only in ours | | a passive: its summon does this damage during other skills, where it is counted |
+| 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
+| 9137 | Wraith Scythe Mastery V | damage only here | | in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out |
+
+Left out of the table: 6 lines that differ by a heading line, which our script removes.
+
+Conditions that could not be judged, by the pairs that need them: `IsArousalCheck == 1` 1.
+
+Leaps, taken to land on level ground: 7981 Prime: Demolition Operation III, 7989 Prime: Death Comes Spinnin', 9923 Mayhem III.
+
+## Skills with damage
+
+Frames: all pieces of a start played to the end, 60 per second, no attack speed bonus.
+
+| skill | name | cooldown | damage | hits | frames of each start |
+|---|---|---|---|---|---|
+| 3559 | Godslayer: Force Palm | 120 | 16889% x1, 16889% x2 | same | 437 |
+| 7967 | Prime: Last Words IV | 8 | 10920% x1, 10920% x2 | same, with every max used | 202, 176 |
+| 7971 | Prime: Bulletstorm IV | 8 | 5001% x1 | same, with every max used | 292, 283, 277 |
+| 7975 | Prime: Death Ring IV | 8 | 5049% x1 | same, with every max used | 277, 208, 268 |
+| 7978 | Prime: Scatterin' Hell III | 8 | 8402% x3 | same | 262 |
+| 7981 | Prime: Demolition Operation III | 8 | 7506% x2 | same | 184, 171 |
+| 7984 | Prime: Reaper's Barrage III | 7 | 3120% x1, 3120% x1, 3120% x1, 3120% x1, 10048% x2, 1818% x1, 4545% x1 | same, with a key held or pressed | 182, 182, 182 |
+| 7985 | Prime: Suppressive Shot | 7 | 8030% x2, 4545% x1 | same, line by line | 296 |
+| 7986 | Prime: Concealed Weapon | 7 | 3185% x1 | same, with every max used | 179, 179, 179 |
+| 7987 | Prime: Run 'N Gun | 3 | 4208% x1, 1818% x1 | same | 104, 131 |
+| 7988 | Prime: Mozambique Drill | 7 | 2538% x1, 10152% x2, 2836% x1, 4545% x1 | within the tooltip's max | 189, 189 |
+| 7989 | Prime: Death Comes Spinnin' | 7 | 4020% x1 | same, with every max used | 167, 146 |
+| 7990 | Prime: Obsidian Powder | 8 | 5020% x1, 12687% x2 | same | 212, 192 |
+| 7991 | Prime: Reaper's Mercy | 15 | 6380% x2 | same | 224, 160 |
+| 9137 | Wraith Scythe Mastery V | 0 | 1872% x1, 1872% x1, 1872% x1, 1872% x1, 1872% x1, 1872% x1, 1872% x2, 1872% x1, 1872% x1, 1872% x1, 1872% x2 | same, with a key held or pressed | 145, 162 |
+| 9164 | Grim Reaper's Judgment | 8 | 16312% x2 | same | 327, 309, 250 |
+| 9171 | Death's Clutches | 7 | 5108% x1, 8808% x2 | same | 224, 247, 240, 217 |
+| 9870 | Firearms Mastery X | 0 | 3036% x1 | same | 99 |
+| 9890 | Spin Kick II | 4 | 2026% x1 | same, with every max used | 92 |
+| 9901 | Bulletstorm III | 9 | 2200% x1 | same, with every max used | 292, 283, 277 |
+| 9908 | Pistol Whip II | 3 | 1711% x1 | same, with every max used | 127, 119 |
+| 9923 | Mayhem III | 8 | 2610% x1 | same, with every max used | 257, 247, 253 |
+| 9930 | Evasive Detonation II | 5 | 3339% x1 | same | 133 |
+| 9967 | Prime: Hexround: Engage | 10 | 1818% x1 | within the tooltip's max, by its summon | 98, 32 |
+| 9970 | Sin | 7 | 3430% x1, 5030% x2 | same, with a key held or pressed | 198, 200 |
+| 9971 | Penance | 8 | 3020% x1, 6206% x2 | same | 199 |
+| 9991 | Nantusa | 8 | 5048% x1 | same | 115, 86, 122 |

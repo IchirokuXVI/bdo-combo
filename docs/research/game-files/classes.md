@@ -15,6 +15,7 @@ was tested with footage of Ninja and Kunoichi only.
 | spec | active skills | with damage | hits explained | with ways into other skills | pairs with a way in | of them unsure |
 |---|---|---|---|---|---|---|
 | [Agent Awakening](agent-awakening.md) | 56 | 38 | 38 | 38 | 2431 | 80 |
+| [Agent Succession](agent-succession.md) | 42 | 27 | 27 | 27 | 1136 | 1 |
 
 "Unsure": every way from that start into the other skill needs a condition that
 could not be judged, such as a buff, or a skill left unlearned.
