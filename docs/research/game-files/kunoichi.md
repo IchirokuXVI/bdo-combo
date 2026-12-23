@@ -1,65 +1,187 @@
-# Kunoichi from the game's files alone
+# Kunoichi from the game's files
 
 Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client.
 `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py); data
-in [`kunoichi.json`](kunoichi.json). **Written before any other research on
-Kunoichi was opened** (decision
+in [`kunoichi.json`](kunoichi.json). Every value
+comes from the game's files. The first version was committed before any other
+research on Kunoichi was opened (decision
 [0047](../../../specs/decisions/0047-reading-the-game-files.md), point 7).
 Where things are in the files: [`timing.md`](timing.md),
 [`cancels.md`](cancels.md), [`effects.md`](effects.md).
 
-No footage has tested these times. For Ninja the same reading was not good
-enough yet ([`check-ninja.md`](check-ninja.md)), so read them as estimates.
+**The times are estimates.** They did not pass the test with footage, for
+Kunoichi (below) or for Ninja ([`check-ninja.md`](check-ninja.md)).
 
 ## How her skills were found
 
-Nothing is listed by hand. A skill is hers when a way out in her action file
-uses it, or when its first piece is there and it can only start from a quick
-slot. Only the highest rank counts. A skill that needs the passive
-Succession: Lament of Silence is Succession; one that needs an awakening skill,
-or is called Absolute, is Awakening; the others belong to both unless a newer
-version replaces them.
+Nothing is listed by hand. `ui_skillgroup_combat.bss`,
+`ui_skillgroup_awakening.bss` and `skillgroup.bss` hold the skill window of
+every class: each skill with its ranks in order. `skillfusionslotlist.bss`
+holds the enhanced skills a class can choose. Only the last rank counts. A
+skill that needs the passive Succession: Lament of Silence is Succession; one
+of the awakening window, or called Absolute, is Awakening; the others belong
+to both unless a newer version replaces them.
+
+The first version of this file, committed before the comparison (`ec19dd8`),
+took the skills from the action file alone and wrongly gave her seven Ninja
+skills in Succession and seven in Awakening. The comparison showed the error;
+the fix, the skill windows, is again from the game's files. It holds for every
+class:
+[`game_files_skill_lists.py`](../../../scripts/research/game_files_skill_lists.py)
+finds 6,964 pairs of skill and class the same as in
+[`skill-classes.json`](../skill-classes.json) and none in conflict, over 32
+classes.
 
 ## Coverage
 
-| | Succession | Awakening |
-|---|---|---|
-| active skills found | 51 | 70 |
-| of them with damage | 38 | 53 |
-| hits in the action file as in the tooltip | 34 | 49 |
-| not explained | 4 | 4 |
-| with a time and ways out | 37 | 52 |
-| starts found (slow, fast, other) | 51 | 72 |
-| pairs "start of A into B" with a way in | 1369 | 2036 |
+| | Kunoichi Succession | Kunoichi Awakening | Ninja Succession | Ninja Awakening |
+|---|---|---|---|---|
+| active skills | 52 | 69 | 54 | 69 |
+| with damage | 32 | 47 | 35 | 47 |
+| hits explained | 27 | 42 | 32 | 41 |
+| hits not explained | 5 | 5 | 3 | 6 |
+| with ways into other skills | 31 | 46 | 34 | 46 |
+| starts (slow, fast, other) | 47 | 66 | 49 | 73 |
+| pairs "start of A into B" with a way in | 1110 | 1575 | 1340 | 1685 |
 
-The hits that are "the same" in other ways than a plain count: skills that go
-on when a key is held or pressed again; skills whose tooltip says "max n
-hits"; and two skills whose hits belong to a shadow she summons. Those
-shadows have action files of their own: `kunoichicut_normal` holds the 9 hits of
-Sinew Cut and `kunoichialter_normal` the 2 of Assassin's Trail. The link is by
-that count, not by a reference in the files. Attack speed does not change
-either shadow.
+Ninja's numbers are the same script's, in [`ninja.json`](ninja.json).
+
+"Explained" is more than a plain equal count: skills that go on when a key is
+held or pressed again; skills whose tooltip says "max n hits"; and two skills
+whose hits belong to a shadow she summons. Those shadows have action files of
+their own: `kunoichicut_normal` holds the 9 hits of Sinew Cut and
+`kunoichialter_normal` the 2 of Assassin's Trail. That link is by the count,
+not by a reference in the files.
 
 Not explained:
 
 | skill | files | tooltip | likely reason, `unverified` |
 |---|---|---|---|
-| Wind Slash, Sah Chakram Training | basic attack chains | adds up every variant | the tooltip lists attacks that never happen in one use |
-| Hidden Dagger Jutsu | 3 attacks on the same frame | x2 | three blades side by side, two can hit |
-| Prime: Danse Macabre, Prime: Wheel of Wrath | half the hits in each of two modes | normal and Ninjutsu Release added up | the two modes exclude each other |
-| Flow: Pinwheel Fury | no damaging attack found | x8 | unknown |
+| Wind Slash, Sah Chakram Training | 1 or 3, and 1 | 8 and 3 | the tooltip adds up attacks that never happen in one use |
+| Hidden Dagger Jutsu | 3 on one frame | 2 | three blades side by side, two can hit |
+| Prime: Danse Macabre, Prime: Wheel of Wrath | half in each of two modes | both modes added up | normal and Ninjutsu Release exclude each other |
+| Flow: Pinwheel Fury | 0 | 8 | unknown |
+| Godslayer: Force Palm (every class) | 0 | 3 | unknown |
+| Ninja: Shuriken Throw | 0 | 1 | unknown |
+| Ninja: Wind Slash, Sura Katana Training | 1 | 7 and 8 | as Wind Slash above |
+| Ninja: Sudden Decapitation, Corrupt Sword Dance | up to 6, and 12 | 14 and 11 | branches not followed right |
+
+## Against our other research
+
+Opened only after `ec19dd8`.
+
+| compared with | result |
+|---|---|
+| tooltips, Succession (`skill-tooltips.json`, S04) | 95 of 95 names and cooldowns, 210 of 210 key lines, 681 lines the same; 2 differ only by an "x" the website dropped |
+| tooltips, Awakening | 99 of 99 names and cooldowns, 219 of 219 key lines, 675 the same; 4 differ by the "x", 2 heading lines only in ours |
+| skills with damage | all of hers are in ours, except Godslayer: Force Palm, which ours lack |
+| only in ours | lower versions, the two "Succession: ..." versions of other skills, and Elvia: Melting Moon in Succession |
+| Frame Atlas | not compared: our copy is Ninja's only |
+| the time rule against the lengths stored in her file | 4,464 of 4,468; 68 with slow motion left out |
+
+Elvia: Melting Moon is in the awakening window and plays an awakening piece,
+but nothing in its row forbids Succession. Which specs can use it is `unverified`.
+
+### Footage of Succession
+
+One run of a video (S32 of the Kunoichi research, not merged yet), measured
+there frame by frame. By
+[`game_files_footage_kunoichi.py`](../../../scripts/research/game_files_footage_kunoichi.py),
+which carries a copy of the start frames. The attack speed in the video is unknown, so one total is fitted, always
+without the link it is tested on: +52% to +60%.
+
+**8 of 19 links are within 2 frames or 5%.** A skill's wanted attacks all land.
+
+| link | measured | files | |
+|---|---|---|---|
+| Crescent Slash, Fox Claw | 17 to 28 | 27.8 | same |
+| Fox Claw, Fatal Blow | 19, 20 | 20.4 | same |
+| Ankle Cutter, Shackles | 23 to 26 | 26.2 | same |
+| Shackles, Shadow Explosion | 24, 25 | 26.7 | same |
+| Shadow Explosion, Wheel of Wrath | 75 to 78 | 74.3 | same |
+| Shadow Clone, Shadow Stomp | 27 to 29 | 29.5 | same |
+| Hidden Dagger Jutsu, Smokescreen | 19, 20 | 21.1 | same |
+| Smokescreen, Flash Slash | 13 | 13.9 | same |
+| Fatal Blow, Wheel of Wrath | 35 to 37 | 23.5 | later in the video |
+| Shadow Stomp, Wheel of Wrath | 39 to 43 | 25.1 | later in the video |
+| Wheel of Wrath, Tendon Cutter | 31, 36 | 28.2 | later in the video |
+| Wheel of Wrath, Hidden Dagger Jutsu | 37 | 28.2 | later in the video |
+| Flash Slash, Crescent Slash | 88 | 82.5 | later in the video |
+| Fox Claw on cooldown into three skills | 35 to 41 | 14.4 to 20.1 | later in the video |
+| Wheel of Wrath, Ankle Cutter | 46 to 48 | 50.9 | **earlier in the video** |
+| Wheel of Wrath, Crescent Slash | 46 | 50.9 | **earlier in the video** |
+| Tendon Cutter, Shadow Clone | 55, 56 | 65.3 | **earlier in the video** |
+
+- **Later** can be the player pressing late. For the first two something
+  supports the files: the community sheet that research uses has 25 frames
+  for both skills. It is not proof.
+- **Earlier** cannot be. The two after Wheel of Wrath are 3 to 5 frames
+  short; the start of Wheel was measured from its rune indicator with a fixed
+  12 frames taken off, so its error is shared by both.
+- **Tendon Cutter is not explained.** The files have no way out of it before
+  its last piece ends, also with W held (63.5 frames).
+
+So her differences are not all explained, and she does not pass the plan's
+limit either.
+
+## Predictions to test
+
+With +50% attack speed in total and one frame for each piece, from
+the action file. Written before any recording exists.
+
+| spec | skill | next | frames | attacks landed |
+|---|---|---|---|---|
+| Succession | Prime: Crescent Slash | Prime: Fox Claw | 28 | 2 |
+| Succession | Prime: Fox Claw | Prime: Fatal Blow | 30 | 4 |
+| Succession | Prime: Fatal Blow | Prime: Wheel of Wrath | 24 | 2 |
+| Succession | Prime: Wheel of Wrath | Prime: Ankle Cutter | 52 | 4 |
+| Succession | Prime: Ankle Cutter | Prime: Shackles | 27 | 2 |
+| Succession | Prime: Shackles | Prime: Shadow Explosion | 55 | 2 |
+| Succession | Prime: Shadow Explosion | Prime: Wheel of Wrath | 79 | 3 |
+| Succession | Prime: Tendon Cutter | Prime: Shadow Clone | 76 | 12 |
+| Succession | Prime: Shadow Clone | Prime: Shadow Stomp | 30 | 2 |
+| Succession | Prime: Shadow Stomp | Prime: Wheel of Wrath | 72 | 2 |
+| Awakening | Half Moon Slash | Halo | 29 | 2 |
+| Awakening | Halo | Lunatic Discus | 21 | 2 |
+| Awakening | Lunatic Discus | Chain Crash: Sah Chakram | 42 | 2 |
+| Awakening | Chain Crash: Sah Chakram | Sah Spree of Sonan | 77 | 4 |
+| Awakening | Sah Spree of Sonan | Moon Storm | 43 | 4 |
+| Awakening | Moon Storm | Lethal Spin Spree | 27 | 2 |
+| Awakening | Lunar Dash | Wheel of Wrath | 3 | 0 |
+| Awakening | Wheel of Wrath | Lunar Dash | 34 | 2 |
+| Awakening | Lethal Spin Spree | Lunar Dash | 103 | 8 |
+| Awakening | Delighted Blast | Wheel of Wrath | 33 | 2 |
+
+The first skill is started from standing still, the slow start. Lunar Dash
+shows 0 attacks because its attacks are in a later piece that follows only
+when it hits something: the 3 frames are its earliest way out, not a time to
+plan with.
+
+## What to record
+
+PvE, one skill pair at a time, five tries each, 60 frames per second or more,
+the keys on screen, no food, elixir or crystal with attack speed, and a note
+of every attack speed source worn.
+
+1. Every pair of the tables above.
+2. Succession: Tendon Cutter into Shadow Clone, with W released and with W held.
+3. Succession: Wheel of Wrath into Ankle Cutter and into Crescent Slash, with
+   the runes ready and without.
+4. Both specs: Hidden Dagger Jutsu, Wheel of Wrath and Flow: Pinwheel Fury on
+   one dummy with damage numbers on, to count the hits.
+5. The Elvia skill in Succession: can it be used at all?
 
 ## Succession: skills with damage
 
-Frames at 60 per second with no attack speed bonus, each start played
-to its end, with nothing cutting it.
+Frames at 60 per second with no attack speed bonus, each start played to its
+end, with nothing cutting it.
 
 | no | skill | cooldown | damage | hits check | full time of each start |
 |---|---|---|---|---|---|
 | 699 | Ground Thrust IV | 10 | 1419% x2 | same, with a key held or pressed | 28 |
 | 932 | Wind Slash X | 0 | 2230% x1, 2230% x1, 2230% x1, 2230% x2, 2230% x1, 2230% x1, 2230% x1 | not explained | 120, 142 |
-| 935 | Kunai Throw III | 0 | 588% x1 | same | 85, 85, 60 |
+| 935 | Kunai Throw III | 0 | 588% x1 | same | 85, 85, 76, 60 |
 | 939 | Shuriken Throw III | 0 | 674% x1 | same | 117, 75, 75 |
 | 942 | Throwing Kick II | 5 | 635% x1, 635% x2 | same, with a key held or pressed | 79 |
 | 944 | Floor Sweeping II | 5 | 880% x1 | same | 67 |
@@ -69,21 +191,16 @@ to its end, with nothing cutting it.
 | 998 | Ghost Greeting III | 9 | 1079% x2 | same | 112 |
 | 1628 | Tragic Blade III | 10 | 595% x2, 1533% x2 | same | 158 |
 | 1658 | Ninjutsu: Black Moonlight V | 22 | 4116% x2 | same | 136 |
-| 1677 | Shuriken: Malice III | 4 | 1057% x2 | same | 30 |
-| 1680 | Shuriken: Flight III | 8 | 744% x2, 1523% x2 | same | 127 |
-| 1681 | Ninjutsu: Blade Spin | 15 | 1992% x2, 1046% x3 | same | 116 |
-| 1687 | Boss Slaughter III | 10 | 740% x2 | same | 109 |
-| 1700 | Beheading the Dead III | 20 | 2135% x2 | same, with a key held or pressed | 220 |
-| 2078 | Covert: Cut Throat | 7 | 6330% x2 | same | 93 |
+| 1666 | Shadow Slash V | 0 | 1428% x1 | same | 64 |
 | 2079 | Hidden Dagger Jutsu | 15 | 5028% x2 | not explained | 159, 126 |
 | 2754 | Ninjutsu: Sinew Cut | 30 | 839% x6, 1133% x3 | same, by its summon (kunoichicut_normal) | 111 |
 | 2809 | Assassin's Trail | 20 | 1982% x2 | same, by its summon (kunoichialter_normal) | 85 |
 | 2810 | Ninjutsu: Heart Snatch | 30 | 3112% x2 | same | 63 |
+| 3559 | Godslayer: Force Palm | 120 | 16889% x1, 16889% x2 | not explained | 502 |
 | 4030 | Shackle Target | 30 | 1988% x2 | same | 110 |
 | 4031 | Ninjutsu: Ankle Splitter | 15 | 1560% x2, 3120% x2 | same | 143 |
-| 4038 | Ghost Claw | 12 | 3140% x2, 4711% x2 | same | 258 |
 | 4640 | Prime: Fox Claw III | 7 | 2460% x2, 4920% x2 | same | 111, 97 |
-| 4643 | Prime: Fatal Blow III | 6 | 4565% x2 | same | 116 |
+| 4643 | Prime: Fatal Blow III | 6 | 4565% x2 | same | 116, 107 |
 | 4646 | Prime: Tendon Cutter III | 9 | 2627% x2, 1840% x2, 1840% x2 | same, with a key held or pressed | 102, 87 |
 | 4650 | Prime: Shadow Stomp IV | 6 | 8740% x2 | same | 136, 67 |
 | 4654 | Prime: Shadow Clone IV | 8 | 7842% x2 | same | 92 |
@@ -94,17 +211,15 @@ to its end, with nothing cutting it.
 | 4662 | Prime: Shadow Explosion | 8 | 7030% x3 | same | 137 |
 | 4663 | Prime: Danse Macabre | 11 | 5152% x2, 7484% x2 | not explained | 301, 301 |
 | 4664 | Prime: Wheel of Wrath | 7 | 3368% x2, 3368% x2, 4032% x2, 10478% x2 | not explained | 141 |
-| 6132 | Elvia: Melting Moon | 15 | 4699% x5 | same | 202 |
 
 ## Awakening: skills with damage
 
-Frames at 60 per second with no attack speed bonus, each start played
-to its end, with nothing cutting it.
+Frames at 60 per second with no attack speed bonus, each start played to its
+end, with nothing cutting it.
 
 | no | skill | cooldown | damage | hits check | full time of each start |
 |---|---|---|---|---|---|
 | 945 | Flow: Kick Down | 10 | 953% x1 | same | 95 |
-| 2078 | Covert: Cut Throat | 7 | 6330% x2 | same | 93 |
 | 2079 | Hidden Dagger Jutsu | 15 | 5028% x2 | not explained | 126, 159 |
 | 2124 | Sah Spree of Sonan IV | 6 | 3865% x2, 3865% x2, 6626% x2 | same, with a key held or pressed | 276, 262 |
 | 2127 | Wheel of Wrath III | 7 | 5022% x2 | same | 106 |
@@ -145,14 +260,9 @@ to its end, with nothing cutting it.
 | 3120 | Absolute: Tragic Blade | 10 | 893% x2, 2300% x2 | same | 158 |
 | 3121 | Absolute: Black Moonlight | 12 | 4746% x2 | same | 136 |
 | 3123 | Absolute: Shadow Slash | 0 | 1648% x1 | same | 64 |
-| 3124 | Absolute: Shuriken Malice | 4 | 2010% x2 | same | 30 |
-| 3125 | Absolute: Shuriken Flight | 8 | 812% x2, 2100% x2 | same | 127 |
-| 3126 | Absolute: Beheading the Dead | 18 | 2880% x2 | same | 220 |
 | 3127 | Absolute: Tendon Cutter | 9 | 1431% x2, 1134% x2 | same, with a key held or pressed | 91, 103 |
-| 3128 | Absolute: Blade Spin | 13 | 2912% x2, 1240% x3 | same | 116 |
-| 3129 | Absolute: Boss Slaughter | 9 | 1978% x2 | same | 109 |
+| 3559 | Godslayer: Force Palm | 120 | 16889% x1, 16889% x2 | not explained | 502 |
 | 4030 | Shackle Target | 30 | 1988% x2 | same | 110 |
 | 4031 | Ninjutsu: Ankle Splitter | 15 | 1560% x2, 3120% x2 | same | 143 |
-| 4038 | Ghost Claw | 12 | 3140% x2, 4711% x2 | same | 258 |
 | 6132 | Elvia: Melting Moon | 15 | 4699% x5 | same | 202 |
 | 6453 | Moon Storm | 8 | 9919% x2 | same | 243, 239 |

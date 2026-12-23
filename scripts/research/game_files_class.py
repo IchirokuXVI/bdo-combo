@@ -4,10 +4,10 @@
 
 Example: kunoichi: ninjawomenaction_noweaponmain_w 25 4629 kunoichi.json kunoichicut_normal=2754 kunoichialter_normal=2809
 
-Skills are found, not listed by hand: every skill that a way out of the class
-file uses, or whose first piece is in the file, at its highest rank. A skill
-that needs the succession passive belongs to Succession; one that needs an
-Absolute or awakening weapon belongs to Awakening; the rest to both unless a
+Skills are found, not listed by hand: the class's skill window, each skill at
+its last rank, and the enhanced skills it can choose. A skill that needs the
+succession passive belongs to Succession; one of the awakening window, or
+called Absolute, to Awakening; the rest to both unless a
 later version replaces it. The output holds our own numbers: costs, damage
 lines, effects, the pieces of every start, hits, and for every other skill the
 piece and frame it can first be cut at. Values that do not depend on attack
@@ -31,7 +31,6 @@ chart = Chart(cache, file_name)
 S, LINES = tables["skills"], tables["lines"]
 name_of = lambda n: plain(tables["text"].get((10, n, 0, 0, 0)))  # noqa: E731
 base = lambda n: re.sub(r" [IVX]+$", "", name_of(n))  # noqa: E731
-icon = lambda n: ((tables["types"].get(n) or (0, 0, ""))[2] or "").lower()  # noqa: E731
 
 # 1. Which skills: the ways out that use them, by class condition.
 uses, starts, seen = collections.defaultdict(collections.Counter), collections.defaultdict(collections.Counter), set()
@@ -47,12 +46,11 @@ for piece in chart.pieces:
                     uses[n][wanted[0] if wanted else None] += 1
                     if not wanted or wanted[0] == CLASS:
                         starts[n][t[0]] += 1
-hit_skills = {h["skill"] for p in chart.pieces for h in landing(p)}
-icons = collections.Counter(icon(n).rsplit("/", 2)[-2] for n in uses if "01_pc_skill" in icon(n) and uses[n][CLASS])
-FOLDER = icons.most_common(1)[0][0]
-quick_only = {n for (n, rank), s in S.items() if rank == 1 and n not in uses and s["action"] in chart.by_name and FOLDER in icon(n) and n in hit_skills}
-skills = {n for n in set(uses) | quick_only if (n, 1) in S and FOLDER in icon(n) and name_of(n) and not name_of(n).startswith("Black Spirit")
-          and (n in quick_only or uses[n][CLASS] or uses[n][None])}
+# The class's own skill window says which skills it has; the last rank is the one in use.
+WINDOW = {ranks[-1]: part for part in ("combat", "awakening", "enhanced") for _, ranks in tables["windows"][CLASS, part]}
+uses, starts = dict(uses), dict(starts)  # so that a look-up adds nothing
+quick_only = {n for n in WINDOW if (n, 1) in S and n not in uses and S[n, 1]["action"] in chart.by_name}
+skills = {n for n in WINDOW if (n, 1) in S and (n in quick_only or n in uses and (uses[n][CLASS] or uses[n][None]))}
 
 
 def ancestors(n, depth=0):
@@ -64,10 +62,8 @@ def ancestors(n, depth=0):
     return out
 
 
-key_to_no = {s["key"]: n for (n, rank), s in S.items() if rank == 1}
-top_rank = lambda n: not any(k in key_to_no and base(key_to_no[k]) == base(n) for k in S[n, 1]["next"])  # noqa: E731
 # Passives that change another skill's hits (such as Kunai: Paralysis): only their last rank is learned.
-LEARNED.update(n for (n, rank), s in S.items() if rank == 1 and FOLDER in icon(n) and not s["action"] and n not in uses and top_rank(n))
+LEARNED.update(n for n in WINDOW if (n, 1) in S and not S[n, 1]["action"] and n not in uses)
 SUMMONS = {}  # skill -> (file, attacks): summoned things of this class, matched by their number of attacks
 for extra in sys.argv[6:]:
     name, number = extra.split("=")
@@ -83,10 +79,8 @@ for n in skills:
         elif base(n) == base(old):
             replaced_by[old].add(n)
 specs = {"succession": [], "awakening": []}
-AWAKENING = {n for n in skills if any("awakening:" in name_of(m).lower() for m in needs[n] | {n})}
-OTHER_CLASS = {n for n in skills if any(re.search(r"^succession:", name_of(m), re.I) and m != PASSIVE for m in needs[n])
-               or (uses[n] and not uses[n][CLASS] and sum(v for k, v in uses[n].items() if k not in (None, CLASS)) > 0 and uses[n][None] == 0)}
-for n in sorted(skills - OTHER_CLASS):
+AWAKENING = {n for n in skills if WINDOW[n] == "awakening"}
+for n in sorted(skills):
     newer = replaced_by[n]
     prime = PASSIVE in needs[n] or name_of(n).startswith("Prime:")
     absolute = name_of(n).startswith("Absolute:")
@@ -100,7 +94,7 @@ def first_piece(n):
     action = S[n, 1]["action"]
     if action in chart.by_name:
         return action
-    return starts[n].most_common(1)[0][0] if starts[n] else None
+    return starts[n].most_common(1)[0][0] if n in starts else None
 
 
 def branches(piece):

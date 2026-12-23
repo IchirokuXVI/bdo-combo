@@ -13,7 +13,8 @@ buffs     {buff id: dict}, as the program names them
 types     {skill no: (kind, awakening type, exclusive skills)} of skilltype.dbss
 commands  [dict] of skillcommand.dbss, with skill_no
 addons    [dict] of skillawakeningability.dbss
-text      {(type, id1, id2, id3, id4): English text}: 5 buffs, 10 skills, 13 skill ranks
+windows   {(class number, "combat", "awakening" or "enhanced"): [(tab name, [skill no of each rank])]}
+text      {(type, id1, id2, id3, id4): English text}: 5 buffs, 10 skills, 13 skill ranks, 21 classes
 """
 
 import pickle
@@ -26,6 +27,9 @@ parser_dir, files, cache = (Path(a) for a in sys.argv[1:4])
 sys.path[:0] = [str(parser_dir), str(parser_dir / "handlers")]
 
 from _common.pabr_offset import parse_pabr_u32_offset_rows  # noqa: E402
+from _bss.skillgroup.parser import parse_skillgroup_records  # noqa: E402
+from _bss.skillfusionslotlist.parser import parse_skillfusionslotlist  # noqa: E402
+from _bss.ui_skillgroup.parser import parse_ui_skillgroup  # noqa: E402
 from _dbss.buff.parser import parse_buff_records  # noqa: E402
 from _dbss.skillawakeningability.parser import parse_skillawakeningability_records  # noqa: E402
 from _dbss.skillcommand.parser import parse_skillcommand_records  # noqa: E402
@@ -86,7 +90,7 @@ out["types"] = {t.skill_no: (t.kind, t.awakening_type, t.icon_path, t.name_kr) f
 out["commands"] = parse_skillcommand_records(read("skillcommand.dbss"))
 out["addons"] = parse_skillawakeningability_records(read("skillawakeningability.dbss"))
 records = _parse_all_loc_records(read("languagedata_en.loc"))
-out["text"] = {r[1:6]: r[6] for r in records if r[1] in (5, 10, 13)}
+out["text"] = {r[1:6]: r[6] for r in records if r[1] in (5, 10, 13, 21)}
 # The key line of a skill: text type 55, by the hash of the name in skilltype.dbss.
 keys = {r[2]: r[6] for r in records if r[1] == 55 and r[5] == 0}
 out["keys"] = {r.skill_no: keys[key_hash(r.pattern_control)] for r in parse_skilltype_records(read("skilltype.dbss"), read("skilltypeoffset.dbss"))
@@ -99,6 +103,18 @@ for r in records:
         lines.setdefault(r[2], r[6])
 names = {n for s in out["skills"].values() for n in re.findall(r"(\w+)\(", s["script"] or "")}
 out["lines"] = {n: lines[key_hash(n)] for n in names if key_hash(n) in lines}
+# The skill window: which skills a class has, each with its ranks in order.
+ranks = {g.group_no: [k >> 16 for k in g.skill_keys if k] for g in parse_skillgroup_records(read("skillgroup.bss"))}
+out["windows"] = {}
+for part in ("combat", "awakening"):
+    window = parse_ui_skillgroup(read(f"ui_skillgroup_{part}.bss"))
+    for grid in window.grids:
+        tabs = {t.subgroup: t.key for t in window.tabs[grid.class_type]}
+        out["windows"][grid.class_type, part] = [(tabs.get(c.subgroup), ranks[c.group_no]) for c in grid.cells if c.group_no in ranks]
+# The enhanced skills a class chooses from (Ghost Claw and so on) have a table of their own.
+for row in parse_skillfusionslotlist(read("skillfusionslotlist.bss")):
+    if (row["class_type"], "combat") in out["windows"]:
+        out["windows"].setdefault((row["class_type"], "enhanced"), []).extend((None, [k >> 16]) for k in row["skill_fusion_keys"])
 print(f"{len(out['lines'])} of {len(names)} script functions have a tooltip line")
 (cache / "tables.pickle").write_bytes(pickle.dumps(out, 5))
 print({k: len(v) for k, v in out.items()})

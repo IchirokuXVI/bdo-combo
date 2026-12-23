@@ -57,3 +57,22 @@ Shining Blade +10%. Our notes count only the second.
 - What an attack speed level gives in percent ([`timing.md`](timing.md)).
 - S04 takes its data from the same files, so agreeing with it proves that we
   read them correctly.
+
+## Which skills a class has
+
+| file | holds |
+|---|---|
+| `ui_skillgroup_combat.bss`, `ui_skillgroup_awakening.bss` | the skill window of each of the 32 classes: a grid of skill groups, sorted into tabs |
+| `skillgroup.bss` | the skill numbers of each group, one per rank, in order |
+| `skillfusionslotlist.bss` | the enhanced skills of each class, two for each of three slots |
+| `skillclasstypelist.bss` | useless for this: every row allows every class |
+
+Checked for all classes with
+[`game_files_skill_lists.py`](../../../scripts/research/game_files_skill_lists.py):
+6,964 pairs of skill and class agree with
+[`skill-classes.json`](../skill-classes.json), none disagrees. 1,440 more are
+the 45 or so skills every class has, which our file leaves out.
+
+A piece name such as `BT_WAIT` can be in several packages of one class file
+(on foot, on a horse, with a rifle). The one on foot is in the package
+`..._weaponmain_...`.

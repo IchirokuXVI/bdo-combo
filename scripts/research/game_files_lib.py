@@ -40,6 +40,10 @@ class Chart:
                 self.pieces.append(piece)
                 self.by_hash[action["action_hash"]].append(piece)
                 self.by_name[piece.name].append(piece)
+        # A name such as BT_WAIT is in several packages (on foot, on a horse,
+        # with a rifle): the first one here is the one on foot with the class weapon.
+        for same in self.by_name.values():
+            same.sort(key=lambda piece: "_weaponmain_" not in piece.package)
 
 
 class Piece:
