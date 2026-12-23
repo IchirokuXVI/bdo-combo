@@ -45,12 +45,21 @@ The rule is `time_to` in
 | check | result | script |
 |---|---|---|
 | start, end, speed and speed kind against Frame Atlas (S28, client 3444) | 636 of 636 pieces agree on all four | `game_files_timing_check.py` |
-| the rule against the length the game itself stores with a piece | 4,568 of 4,577 within 0.75 file frame; 82 with slow motion left out | `game_files_timing_check.py` |
+| the rule against the length the game itself stores with a piece | 4,568 of 4,577 within 0.75 file frame, 4 more when counted in steps (below); 82 with slow motion left out | `game_files_timing_check.py` |
 | the rule against S28's own timing at two attack speeds | 9,213 of 9,342 points within 0.15 frame; the rest are in 10 pieces with slow motion or overlapping speed changes | one-off, not kept |
 | footage | see [`check-ninja.md`](check-ninja.md) | `game_files_footage.py` |
 
 S28 reads the same files, so agreeing with it shows the files are read
 correctly, not that the game plays them that way. Only footage shows that.
+
+**The stored lengths are counted in steps of 1/100 second.** Counting the rule
+that way, with a speed change acting from the next step on, gives the stored
+length to 0.02 frame for 3,937 of Ninja's 4,577 pieces, 3,852 of Kunoichi's
+4,468 and 3,362 of Agent's 3,904; all but 4 of Agent's others are one step off. It explains every
+piece of Kunoichi and Agent that differs from the plain rule, and 4 of Ninja's
+9. Each piece then lasts up to one step (0.6 of a display frame) longer than
+the plain rule says. That could be the half frame per piece seen in the
+recordings below: `unverified`.
 
 ## Attack speed levels
 
@@ -75,4 +84,4 @@ piece costs about half a display frame more than its own time.
 
 - Whether other skills lose a speed change to a hit's freeze as Blade Spin does:
   the files say so for 6 of Ninja's 139 pieces and 5 of Kunoichi's 163.
-- 9 pieces whose stored length differs from the rule.
+- 5 of Ninja's pieces whose stored length differs from the rule, also in steps.
