@@ -106,6 +106,23 @@ function drawnText({ set, default: usual, known }: SkillText): string | undefine
   return input && shortInput(input)
 }
 
+/**
+ * The texts a layout sets, as the picture draws them: what Apply layout
+ * writes into the game's input guide (decision 0052).
+ */
+export function drawnInputs(layout: Layout): Layout['inputs'] {
+  const context = { source: sourceFor(layout.class, layout.spec), layout }
+  return (
+    layout.inputs &&
+    Object.fromEntries(
+      Object.entries(layout.inputs).map(([code, text]) => [
+        code,
+        drawnText(slotText(context, code)) ?? text,
+      ]),
+    )
+  )
+}
+
 /** The key of a quick slot, "ALT + 8"; none when it has none. */
 function hotkeyOf(layout: Layout, slot: number): string | undefined {
   const key = layout.keys?.[slot]
@@ -117,7 +134,8 @@ function knownInputs(source: ComboSource, code: string): string[] {
   const layouts = LAYOUTS.layouts.filter(
     (one) => one.class === source.class && one.spec === source.spec,
   )
-  const links = LAYOUTS.links.filter((one) => one.combo.startsWith(`${source.folder}/`))
+  // By their layout: the folder of a saved combo's source is not that of the data.
+  const links = LAYOUTS.links.filter((one) => layouts.some(({ id }) => id === one.layout))
   const all = [
     source.skillData?.skills[code]?.input ?? source.info?.[code]?.input,
     ...[...layouts, ...links].map((one) => one.inputs?.[code]),
