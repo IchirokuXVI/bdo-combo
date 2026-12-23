@@ -61,7 +61,7 @@ D written guide, E video, F forum post.
 | S54 | Gear planner notes on AP caps | bdolifespot.com | Dated December 2026 | D | https://bdolifespot.com/en/gear-planner/ | Repeats the formula, no test; species AP under the cap |
 | S55 | "Best grind spots 2026" | FullBoosts | 2026-10-20, updated 2026-10-28 | D | https://fullboosts.com/blog/black-desert-online/articles/black-desert-online-best-grind-spots-2026 | Repeats the formula, no test; says species AP ignores the cap and debuffs from add-ons do not stack |
 | S56 | List of skill add-ons | Garmoth.com | Read 2026-12-23 | C | https://garmoth.com/skill-addon-planner/user | The 60 add-ons with values and times; none gives AP |
-| S58 | Answers about damage from playing the game | The project owner | Told 2026-12-23, EU, live patch | F | none | AP buffs leave the displayed AP alone; AP over the cap adds next to nothing; which monster DP debuffs stack; back attacks are very common, down and air almost never except mainly at Star's End. Experience, no recording |
+| S58 | Answers about damage from playing the game | The project owner | Told 2026-12-23, EU, live patch | F | none | AP buffs leave the displayed AP alone; AP over the cap adds next to nothing; which monster DP debuffs stack; back attacks are very common, down and air almost never except mainly at Star's End. 75% back hits chosen as the default. Experience, no recording |
 | S59 | "Updated Best Reforge Stones To Use in Black Desert Guide" | mmom.com | 2026-09-02 | D | https://www.mmom.com/black-desert-news/detail_updated-best-reforge-stones-to-use-in-black-desert-guide.html | Says back attacks can be kept up by positioning in most zones; no number, no test |
 
 ## Could not be opened or read

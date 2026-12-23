@@ -1,8 +1,8 @@
 # 0053: Turning buffs into damage
 
-Status: proposed
+Status: accepted
 Date: 2026-12-23
-Decided by: not decided
+Decided by: project owner
 
 ## Context
 
@@ -53,7 +53,7 @@ the zone's AP cap.
      those between), in a straight line between two pairs. Outside 350 to 420
      there is no conversion: ask for the total. The result is an estimate.
    - Other defaults: critical rate 63%, critical damage 279.5%, own back, down
-     and air damage +10%, 80% of the hits from behind. These are assumptions,
+     and air damage +10%, 75% of the hits from behind. These are assumptions,
      not medians.
    - Down and air hits: 0%, since they almost never happen in PvE. In a zone
      where they do (mainly Star's End) show the gain "on such a hit".
@@ -83,8 +83,10 @@ the zone's AP cap.
 - `specs/dps-method.md` needs its effect bonuses replaced, and zone values
   need a data file that is re-checked when the game changes caps.
 - A result depends on the player and the zone, so both must be shown with it.
-- The size of AP and monster DP gains rests on tests older than the overhaul.
-  Test 2 of the research file would confirm it. How they stack, and that AP
-  buffs do not move the displayed AP, is confirmed by the project owner.
-- The 80% of back hits is another calculator's starting value, not a
-  measurement, until test 10 is done.
+- The size of AP and monster DP gains rests on tests older than the July 2025
+  overhaul. The owner accepts that and plans no recording. How they stack,
+  and that AP buffs do not move the displayed AP, is confirmed by the owner.
+- The 75% of back hits is the owner's choice, not a measurement. It differs by
+  class and zone, so the user can change it under "advanced".
+- The game gets a large update on 2026-12-31. The defaults and the zone values
+  are checked again after it; the research file lists what to check.

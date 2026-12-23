@@ -4,7 +4,9 @@ Checked: 2026-12-23. Region: NA/EU, with official notes from the Global Lab,
 Asia and Korea where named. Patch: live as of 2026-12-22; the damage system
 is the one of 2025-07-24, with the AP values of 2026-08-13.
 
-Findings, not decisions. The choice they lead to is proposed in
+**Re-check after the large update of 2026-12-31** (see the end).
+
+Findings, not decisions. The choice they led to is
 [decision 0053](../../../specs/decisions/0053-turning-buffs-into-damage.md).
 Our numbers come from
 [`damage_formula.py`](../../../scripts/research/damage_formula.py) (`check`,
@@ -28,7 +30,7 @@ playing, told 2026-12-23, S58), **assumption** (ours),
 - **Critical damage +10%** is about **+3.6%** on a skill that always crits.
 - **Critical rate** is worth nothing on a skill that already reaches 100%, and
   about **+25%** for +30% on a skill with no bonus of its own.
-- **Back attack damage +10%** is about **+5.4%** with 80% of the hits from
+- **Back attack damage +10%** is about **+5.2%** with 75% of the hits from
   behind. **Down and air damage** add almost nothing in PvE: those hits hardly
   ever happen outside a few zones, mainly Star's End.
 - AP and monster DP add up with each other. That group, critical hits and
@@ -170,11 +172,11 @@ Rate over 100% is lost. Of the 3705 skills with damage in our tooltip files
 
 **Back, down and air**, with +10% already on the gear:
 
-| Buff | On a hit of that kind | With 80% back hits |
+| Buff | On a hit of that kind | With 75% back hits |
 |---|---|---|
-| Back +5% | +3.1% | +2.7% |
-| Back +10% | +6.2% | +5.4% |
-| Back +15% | +9.4% | +8.1% |
+| Back +5% | +3.1% | +2.6% |
+| Back +10% | +6.2% | +5.2% |
+| Back +15% | +9.4% | +7.8% |
 | Down +5% | +3.1% | - |
 | Down +10% | +6.2% | - |
 | Down +15% | +9.4% | - |
@@ -188,7 +190,9 @@ How often they apply in PvE:
 - **Back: very common** (owner). No measured share was found, in English or
   Korean (searched 2026-12-23). The only number is the **80%** that the
   calculator of S47 starts with, its author's choice. S59 says that in most
-  zones you can keep landing them by positioning. We use 80%.
+  zones you can keep landing them by positioning. The owner chose
+  **75%**, and finds it a bit high. It depends on the class and the zone: not
+  all are as easy to hit from behind.
 - **Down and air: almost never** (owner), except in a few zones, mainly
   Star's End, where the monsters are knocked down after certain steps. We use
   0%, and show the gain "on such a hit" for those zones.
@@ -205,7 +209,7 @@ A median player in the zone recommended for them (Hermesia):
 | Monster DP -20 | +8% |
 | Critical damage +10% | +3.0% to +3.6%, by the skill's own rate |
 | Critical rate +30% | +25%, +8% or 0%, by the skill's own rate |
-| Back +10% | +5.4% (assumes 80% of the hits) |
+| Back +10% | +5.2% (assumes 75% of the hits) |
 | Down or air +10% | 0%; in a zone where they happen, +6.2% or +4.8% on such a hit |
 
 ## How they combine
@@ -224,13 +228,13 @@ A median player in the zone recommended for them (Hermesia):
 | The same add-on effect on two skills | Only renews the time | official (S53) |
 
 **Worked example.** Median player, 2220 AP, Hermesia (reduction 1975, cap
-2250), a skill that always crits, 80% of the hits from behind:
+2250), a skill that always crits, 75% of the hits from behind:
 
 ```
 AP +20 and monster DP -20     (2240 - 1955) / (2220 - 1975) = 285 / 245 = 1.163
 critical damage +20%          2.995 / 2.795                             = 1.072
-back attack damage +10%       (1 + 0.8 x 0.7) / (1 + 0.8 x 0.6)         = 1.054
-all of them                   1.163 x 1.072 x 1.054                     = 1.314
+back attack damage +10%       (1 + 0.75 x 0.7) / (1 + 0.75 x 0.6)       = 1.052
+all of them                   1.163 x 1.072 x 1.052                     = 1.311
 ```
 
 So +31%. Adding the four single gains gives +29%; treating AP and DP as two
@@ -299,7 +303,7 @@ the default.
 | Critical rate | 63% | **Assumption**: S01, one community sheet; no median found |
 | Critical damage | 279.5% | **Assumption**: S01 and S03; no median found |
 | Own back, down, air damage | +10% | **Assumption** |
-| Back hits | 80% | **Assumption**: the starting value of S47; the owner says they are very common |
+| Back hits | 75% | **Assumption**, chosen by the owner on 2026-12-23; S47 starts with 80% |
 | Down and air hits | 0%, except in zones such as Star's End | Owner |
 
 What the medians are: AP and DP as shown on the character, from **76,067
@@ -319,6 +323,10 @@ unknown.
 
 ## Tests to record in the game
 
+**None is planned.** The owner decided on 2026-12-23 to use the current values
+and not record: it takes long and is not needed. Test 2 may be done after the
+update of 2026-12-31. The list stays for anyone who wants to do it.
+
 **Answered by the owner on 2026-12-23, no recording needed:** 1 (AP buffs do
 not move the displayed AP), 3 (over the cap AP +20 still adds a little, but
 next to nothing), 4 (monster DP from a skill and from an add-on stack, from two
@@ -337,10 +345,21 @@ zone and active buffs. A roll moves a hit by a few AP, so 20 hits are enough.
 | 6 | Do critical and back multiply? | Normal, critical, back, critical and back, on a standing target | 10 each | the last = the two factors multiplied |
 | 8 | Least damage | A monster whose reduction is over your total AP | 10 | 5% or 2% of AP x skill percent |
 | 9 | Accuracy | A hard zone, without and with accuracy +60; count misses or weak hits | 200 each | unknown |
-| 10 | Exact share of back hits | Normal grinding, one class, three runs of two minutes with back attack text or the combat analyzer visible | 3 | about 80% |
+| 10 | Exact share of back hits | Normal grinding, one class, three runs of two minutes with back attack text or the combat analyzer visible | 3 | unknown; differs by class and zone |
 
 Do 2 first: it is the one check of AP after the 2025 overhaul, and monster DP
 uses the same subtraction. Then 10. The others change little.
+
+## After the update of 2026-12-31
+
+Check these again in the patch notes and the calculators, and date this file
+anew:
+
+- monster reduction, AP cap and recommended AP of each zone, and new zones;
+- the bonus AP and extra AP tables;
+- the 5% over the cap, and the multipliers of critical, back, down and air;
+- the values of skill buffs, debuffs and add-ons;
+- the medians on Garmoth, once players have settled.
 
 ## Not read
 

@@ -35,7 +35,7 @@ FLOOR = 0.05  # least damage, as a share of AP: tested before July 2025
 CRIT_RATE = 0.63
 CRIT_DAMAGE = 2.795
 BACK_OWN = 0.10
-BACK_SHARE = 0.8
+BACK_SHARE = 0.75
 
 
 def net_ap(ap, dr, cap, over, shred=0, floor=FLOOR):
@@ -198,7 +198,7 @@ def tables():
                  / crit_factor(own=o) - 1 for o in owns]
         print(f"| {label} | " + " | ".join(show(c) for c in cells) + " |")
 
-    print("\n| Buff | on every such hit | on 80% of the hits |\n|---|---|---|")
+    print("\n| Buff | on every such hit | on 75% of the hits |\n|---|---|---|")
     for label, base in (("Back", 1.5), ("Down", 1.5), ("Air", 2.0)):
         for extra in (0.05, 0.10, 0.15):
             cells = [special_factor(s, BACK_OWN + extra, base)
@@ -239,7 +239,7 @@ def example():
               net_ap(ap + 20, dr, cap, over, 20) / net_ap(ap, dr, cap, over)),
              ("critical damage +20%, always critical",
               crit_factor(1, CRIT_DAMAGE + .2) / crit_factor(1)),
-             ("back attack +10%, 80% of hits from behind",
+             ("back attack +10%, 75% of hits from behind",
               special_factor(extra=BACK_OWN + .1) / special_factor())]
     total = 1
     for label, factor in parts:
