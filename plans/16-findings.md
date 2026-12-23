@@ -1,14 +1,14 @@
 # Plan 16: findings and morning report
 
-Client 3554, EU install. Updated: 2026-12-23, afternoon, with both of your new Ninja recordings and Frame Atlas compared. All steps
+Client 3554, EU install. Updated: 2026-12-23, afternoon, with your new Ninja recordings, Frame Atlas and your first Kunoichi recording compared. All steps
 that can be done without you are done. Branch `research/game-files`, nothing pushed.
 
 ## Report
 
 **Start, end and speed are found, and the files can be read. Your Ninja
 recordings now pass the limit, and your last one confirmed the rule behind it.
-Kunoichi's differences are not explained yet, so I have not started other
-classes.**
+Kunoichi's Wheel of Wrath now fits too. One pair of hers is still unexplained
+(Tendon Cutter into Shadow Clone), so I have not started other classes.**
 
 ### What works
 
@@ -36,7 +36,8 @@ The plan's limit is 90% of pairs within 2 frames or 5%.
 | Your Ninja recordings, old and new, exactly as the files say | 32 or 33 of 49 (65 to 67%) |
 | The same plus Blade Spin hitting nothing, with the pause rule below | 48 or 49 of 53 (91 to 92%) |
 | Two Ninja video combos, pair by pair, with the pause rule | 14 of 36 |
-| One Kunoichi Succession video | 8 of 19 |
+| One Kunoichi Succession video | 8 of 19 (10 with no extra frame per piece) |
+| Your first Kunoichi recording | all 4 times fit, with a total of +15%, or +25% with the add-on; 5 points of it are unexplained |
 
 Numbers fitted on the old recordings only, then tested on the new one.
 
@@ -60,7 +61,7 @@ Numbers fitted on the old recordings only, then tested on the new one.
 |---|---|---|---|---|
 | Ninja Succession | 35 | 32 | 34 | yes, passed with your recordings, not with the videos |
 | Ninja Awakening | 47 | 41 | 46 | no |
-| Kunoichi Succession | 32 | 27 | 31 | one video, limit not passed |
+| Kunoichi Succession | 32 | 27 | 31 | one video, limit not passed; 3 pairs of your recording fit |
 | Kunoichi Awakening | 47 | 42 | 46 | no |
 | The other 30 classes | not started | | | |
 
@@ -71,8 +72,8 @@ Numbers fitted on the old recordings only, then tested on the new one.
 - 19 skills whose hits do not match the tooltip; most have a likely reason.
 - About 22% of the ways out of Ninja have a condition I could not name.
 - Kunoichi was compared with Frame Atlas only for her two problem skills: same
-  data, so her gaps stay (Tendon Cutter into Shadow Clone, and the two exits of
-  Wheel of Wrath).
+  data. Your recording explains Wheel of Wrath; Tendon Cutter into Shadow Clone
+  stays open.
 - Damage per hit against a monster, and what the server decides, are not in
   the files.
 
@@ -87,8 +88,8 @@ Numbers fitted on the old recordings only, then tested on the new one.
 
 ## Next step
 
-None without you. After a Kunoichi recording: measure her pairs and explain the
-three that are too fast. Then the other classes, one by one.
+None without you. After the rest of the Kunoichi recording: measure Tendon Cutter
+into Shadow Clone (`video_pairs_kunoichi.py`, its two slots still to be added). Then the other classes, one by one.
 
 ## Done
 

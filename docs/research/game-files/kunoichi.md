@@ -125,6 +125,32 @@ without the link it is tested on: +52% to +60%.
   long, and 10 of 19 links are within the limit in place of 8. Ninja's
   recordings do not decide whether that extra frame is real.
 
+### The owner's recording
+
+S38, [`../kunoichi-succession/practice-game-files-2026-12-23.md`](../kunoichi-succession/practice-game-files-2026-12-23.md),
+at attack speed level 0. By [`game_files_practice_kunoichi.py`](../../../scripts/research/game_files_practice_kunoichi.py).
+"Needed" is the attack speed total that gives exactly the measured time.
+
+| pair | measured | files at +10% | at +15% | at +25% | needed, 0 to 0.5 extra frames per piece |
+|---|---|---|---|---|---|
+| Shadow Explosion, Wheel of Wrath | 102.0 | 106.5 | 101.9 | 93.8 | 14.9 to 15.5% |
+| Wheel of Wrath, Ankle Cutter | 64 | 66.2 | 63.3 | 58.3 | 13.8 to 16.5% |
+| Wheel of Wrath, Crescent Slash | 64 (one try) | 66.2 | 63.3 | 58.3 | 13.8 to 16.5% |
+| the same with the +10% add-on running | 58.5 | 66.2 | 63.3 | 58.3 | 24.5 to 27.8% |
+
+- **Wheel of Wrath plays as the files say.** Two different skills need the same
+  total. Its slow-down, on the same frame as its hit, is not lost: without it
+  Wheel would need an attack speed of -5 to -3%.
+- **So its two pairs in the video were mostly a question of the fitted speed.** With no
+  extra frame per piece and +50%, the files give 48.5 for both (video: 46 to 48
+  and 46): the first is within the limit, the second 0.5 frames outside it.
+- **About 5 points of attack speed are unexplained.** Shining Blade gives 10,
+  the level is 0. Ninja has a similar gap (2 to 5 points).
+- The add-on adds what it says, 10 to 11 points. Two tries cannot tell adding from
+  multiplying.
+
+Tendon Cutter into Shadow Clone is the one pair still too fast.
+
 So her differences are not all explained, and she does not pass the plan's
 limit either.
 
@@ -171,10 +197,10 @@ of every attack speed source worn.
 
 | chain | tries | why |
 |---|---|---|
-| Shadow Explosion, Wheel of Wrath, Ankle Cutter | 5 | Wheel into Ankle Cutter is too fast in the video; the first pair gives the attack speed |
-| Wheel of Wrath, Crescent Slash | 5 | too fast in the video |
+| Shadow Explosion, Wheel of Wrath, Ankle Cutter | done, 9 | Wheel into Ankle Cutter is too fast in the video; the first pair gives the attack speed |
+| Wheel of Wrath, Crescent Slash | 1 clean; optional | too fast in the video. Leaves Wheel at the same frame as Ankle Cutter |
 | Tendon Cutter (W let go), Shadow Clone | 5 | too fast in the video |
-| Wheel of Wrath, Ankle Cutter, hitting nothing | 3 | its hit at frame 14 freezes for 0.10 s, on the same frame as a slow-down. At +50%: 50 frames if the slow-down acts, 42 if it is lost, 46 to 48 in the video |
+| Wheel of Wrath, Ankle Cutter, hitting nothing | optional | the slow-down acts also when it hits (S38), so the same 64 frames are expected. Written before S38: its hit at frame 14 freezes for 0.10 s, on the same frame as a slow-down. At +50%: 50 frames if the slow-down acts, 42 if it is lost, 46 to 48 in the video |
 
 Not used before a try: Shadow Slash or Ghost Greeting (10 s, +5% attack
 speed), Prime: Ninjutsu Commence (30 s, +20%), Crimson Eclipse (20 s, +10%),
