@@ -55,6 +55,7 @@ was tested with footage of Ninja and Kunoichi only.
 | [Hashashin Awakening](hashashin-awakening.md) | 63 | 42 | 42 | 42 | 2238 | 42 |
 | [Valkyrie Awakening](valkyrie-awakening.md) | 78 | 50 | 50 | 50 | 2169 | 55 |
 | [Archer Ascension](archer-ascension.md) | 68 | 49 | 48 | 48 | 2624 | 41 |
+| [Warrior Succession](warrior-succession.md) | 61 | 37 | 36 | 37 | 1931 | 62 |
 
 "Unsure": every way from that start into the other skill needs a condition that
 could not be judged, such as a buff, or a skill left unlearned. In 43 of the 47 specs
