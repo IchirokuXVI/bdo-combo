@@ -91,6 +91,18 @@ for. Seraph's two forms work so: buffs 4568 (Sacramentum) and 4558 (Purgatum),
 on to be off, is marked. Whether a buff of a few seconds ran out before the
 second skill starts is not looked at: `unverified`.
 
+## Ways to a skill instead of a piece
+
+Some ways out name `SKILL_n` where others name a piece. No piece has such a
+name. In all 32 classes n is the number of the skill the way uses, or 89 (Rage
+Absorption) for the class's own version of it, so the target is read as the
+piece that skill's record starts with. With that, every such way of a skill with
+damage leads to a piece of the class's file, Force Palm's aside: its 89 has no
+piece in 4 classes. There the start of Force Palm itself is taken: in all 707 ways of
+9 classes that do resolve, n's piece is also the start of the skill the way uses. Without it, Pendulum Kick (Lahn), Rising Storm and Dragon Bite
+(Musa), Ground Smash (Warrior), Glaring Slash (Valkyrie) and several Sorceress
+skills would lose ways in, most of them all.
+
 ## A condition without a name
 
 Condition kind 21, always with the values 1, 0, 0, has no name in the files. In

@@ -60,6 +60,22 @@ class Chart:
         self.main = max(self.data["packages"], key=lambda package: len(package[1]))[0]
         for same in self.by_name.values():
             same.sort(key=lambda piece: piece.package != self.main)
+        self.by_name, self.to_skill = dict(self.by_name), {}
+
+    def transition(self, i):
+        """A way out by its number. A target called SKILL_n is no piece: n is the skill used, and the target is the
+        piece its record starts with (TABLES has it), or, where the file lacks that piece, the record of the skill
+        that the way itself uses."""
+        t = self.shared["conditions"][i]
+        if not str(t[0]).startswith("SKILL_") or t[0] in self.by_name or not TABLES:
+            return t
+        if i not in self.to_skill:
+            number = t[0].removeprefix("SKILL_")
+            action = TABLES["skills"].get((int(number), 1), {}).get("action") if number.isdigit() else None
+            used = {TABLES["skills"].get((u32(c, 4), 1), {}).get("action") for s in t[2] for c in s[1] if c[0] == 25}
+            action = action if action in self.by_name or len(used) != 1 else used.pop()
+            self.to_skill[i] = (action, *t[1:]) if action in self.by_name else t
+        return self.to_skill[i]
 
 
 def switched_off(transition, groups):
@@ -90,7 +106,6 @@ class Piece:
         return list(self._functions())
 
     def _functions(self):
-        shared = self.chart.shared
         records = {}
         for r in self.element["records"]:
             records.setdefault(r[0], []).append(r)
@@ -100,11 +115,11 @@ class Piece:
             conditions, rows, name = self.branches[row[0]]
             own = records.get(name)
             r = own.pop(0) if own else (name, "", ([], []), b"")
-            targets = [(i, shared["conditions"][i]) for i in conditions]
+            targets = [(i, self.chart.transition(i)) for i in conditions]
             yield name, r[1], r[2], [t for t in targets if not switched_off(t[1], r[3])], [u32(x) for x in rows]
 
     def own_transitions(self):
-        return [(i, self.chart.shared["conditions"][i]) for i in self.action["transition_indexes"]]
+        return [(i, self.chart.transition(i)) for i in self.action["transition_indexes"]]
 
     @functools.cache
     def events(self):
@@ -397,7 +412,7 @@ def hits(piece):
         out.append({
             "frame": at, "type": kind, "skill": struct.unpack_from("<H", last, 6)[0], "line": last[32],
             "flags": u32(first), "stop": hit_stop(fields), "slots": [b for b in last[10:20] if b != 0xFF],
-            "pvp": [b for b in last[21:31] if b != 0xFF], "sets": sets, "function": function,
+            "pvp": [b for b in last[21:31] if b != 0xFF], "sets": sets, "asks": sets, "function": function,
         })
     return out
 
@@ -486,8 +501,8 @@ LEARNED = set()  # passives at their highest rank: a script may fill it
 # Who plays. "knows": every skill number the character has learned, None = not
 # asked; "fixed": the skills that decide the spec; "class": the class number;
 # "cores": skill cores, of which a player picks one, so none counts as learned;
-# "buffed": are the buffs a condition asks for on?
-PLAYER = {"knows": None, "fixed": set(), "cores": set(), "class": None, "buffed": False, "variables": {}, "begins": {}}
+# "buffed": are the buffs a condition asks for on? "any": does every condition count as met, but the own cooldown?
+PLAYER = {"knows": None, "fixed": set(), "cores": set(), "class": None, "buffed": False, "variables": {}, "begins": {}, "has": set()}
 
 
 def other_choice(condition):
@@ -593,12 +608,14 @@ def _met(condition, own):
     """Is one condition of an event true? Kinds that are not known count as not met."""
     kind = condition[0]
     op, value = unpack(condition)[1:3]
+    if PLAYER.get("any"):
+        return not (kind == 20 and is_own(op, own))
     if kind in (17, 18, 19, 20):
         number = op  # these four hold the skill number first
         if kind == 18:
             return is_own(number, own) or number in LEARNED
         if kind == 20:
-            return not is_own(number, own)
+            return not is_own(number, own) and number not in LEARNED
         if PLAYER["knows"] is None:
             return kind == 17
         return (number in PLAYER["knows"]) == (kind == 17)
@@ -617,9 +634,11 @@ def open_for(sets, own):
 
     True when one condition set holds. A condition of another kind makes the
     set count as not met. PLAYER says who the character is; without it every
-    skill counts as learned.
+    skill counts as learned. Another skill asked for beside the own one, such as
+    the power it spends, is off cooldown too when the character has it at that rank (PLAYER["has"]).
     """
-    return not gated(sets) or any(not s[0] and s[1] and all(_met(c, own) for c in s[1]) for s in sets)
+    with_own = lambda s: any(c[0] == 18 and is_own(unpack(c)[1], own) for c in s[1])  # noqa: E731
+    return not gated(sets) or any(not s[0] and s[1] and all(_met(c, own) or c[0] == 18 and unpack(c)[1] in PLAYER["has"] and with_own(s) for c in s[1]) for s in sets)
 
 
 TABLES = {}  # "skills" and "buffs" of tables.pickle: a script fills it, for damage that is stored as a buff
@@ -651,11 +670,17 @@ def states(pieces, own):
     return out
 
 
+def is_attack(h):
+    """Is an attack event one that hits an enemy? 0x80300080 is the twin of 16 and does not count."""
+    return bool(h["flags"] & 0x212) and h["flags"] != 0x80300080
+
+
 def landing(piece, own=None, state=None):
     """The attacks of a piece that land while the skill is off cooldown, in order.
 
     With `own` only the attacks of that skill number (or set of numbers) are
-    counted; without it every attack is. Flag 512 = hits enemies, 16 = one enemy only; line 255 =
+    counted; without it every attack is. Flag 512 = hits enemies, 16 = one enemy only (0x90 too),
+    2 = the enemy held in a grab; line 255 =
     no damage line: an attack only if one of its buffs is damage. Attacks with flag 16 have a twin
     with flag 0x80300080 for other targets; where a third set, with flag 512, has the same line,
     only those with flag 16 count. `state` = the game's variables before the piece.
@@ -671,7 +696,7 @@ def landing(piece, own=None, state=None):
         found = [{**h, "sets": []} for h in found]
     of = lambda flag: {(h["skill"], h["line"]) for h in found if h["flags"] == flag}  # noqa: E731
     thrice = of(16) & of(0x80300080) & of(512)
-    return [h for h in found if not (h["flags"] & 512 and (h["skill"], h["line"]) in thrice) and (h["flags"] & 512 or h["flags"] == 16) and (h["line"] != 255 or buff_damage(h)) and h["frame"] >= piece.start
+    return [h for h in found if not (h["flags"] & 512 and (h["skill"], h["line"]) in thrice) and is_attack(h) and (h["line"] != 255 or buff_damage(h)) and h["frame"] >= piece.start
             and (ready(h["sets"]) if own is None else is_own(h["skill"], own) and open_for(h["sets"], own))]
 
 
@@ -688,7 +713,7 @@ def plain(text):
 
 def script_calls(script):
     """A skill's script as lines of (function, arguments)."""
-    return [[(n, [a.strip() for a in args.split(",") if a.strip()]) for n, args in re.findall(r"(\w+)\(([^)]*)\)", line)]
+    return [[(n, [a.strip() for a in args.split(",") if a.strip()]) for n, args in re.findall(r"([^\s();]+)\(([^)]*)\)", line)]
             for line in (script or "").split("\n") if line.strip()]
 
 

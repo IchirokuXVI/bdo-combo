@@ -3,7 +3,7 @@
     python game_files_class.py <cache folder> <class number> <output .json> [spec]
 
 Kunoichi, both specs: 25 kunoichi.json. Agent Awakening only: 35 agent-awakening.json awakening.
-A spec is succession or awakening; a class without Prime skills has one, called ascension.
+A spec is succession or awakening; a class without Prime skills has one, called ascension (Shai: talent).
 The cache needs the class's action file and those of its summons (game_files_read.py) and tables.pickle.
 
 Skills are found, not listed by hand: the class's skill window, each skill at
@@ -37,7 +37,7 @@ import sys
 from pathlib import Path
 
 import game_files_lib
-from game_files_lib import (CLASS_FILES, LEARNED, PLAYER, Chart, asks_variables, buff_damage, buffs_on, change_variables, doubts, gated, goes_on, hits, is_own, is_wait, landing, last_frame, next_skill, open_for, own_next, plain, route, states,
+from game_files_lib import (CLASS_FILES, LEARNED, PLAYER, Chart, asks_variables, buff_damage, buffs_on, change_variables, doubts, gated, goes_on, hits, is_attack, is_own, is_wait, landing, last_frame, next_skill, open_for, own_next, plain, route, states,
                             terms, time_to, tooltip, u32, unpack, used_skill, ways_out)
 
 cache, CLASS, target = Path(sys.argv[1]), int(sys.argv[2]), Path(sys.argv[3])
@@ -123,11 +123,30 @@ def numbers_of(n):
     """The numbers a skill hits under: its own, and helpers that no skill window shows,
     with the same name or with a damage buff of one of its tooltip's percentages."""
     found, helpers, percents = first_piece(n), set(), {float(x[0]) for x in damage_lines(n)}
-    pieces = [p for _, other, _ in summons_of(n) for p in other.pieces] + (route(chart, found) if found else [])
+    mine = route(chart, found) if found else []
+    pieces = [p for _, other, _ in summons_of(n) for p in other.pieces] + mine
     for h in (h for piece in pieces for h in hits(piece)):
-        if h["skill"] not in IN_WINDOWS and (h["skill"], 1) in S and (name_of(h["skill"]) == name_of(n) or percents & set(buff_damage(h))):
+        if h["skill"] != n and h["skill"] not in IN_WINDOWS and (h["skill"], 1) in S and (name_of(h["skill"]) == name_of(n) or percents & set(buff_damage(h))):
             helpers.add(h["skill"])
-    return frozenset({n} | helpers)
+    if any(h["skill"] in helpers for p in mine for h in hits(p)):
+        return frozenset({n} | helpers)
+    return frozenset({n} | helpers | {borrowed(n)} - {None})
+
+
+@functools.cache
+def borrowed(n):
+    """The other skill whose number all attacks of a skill have, or None. Nova's Accel skills hit so: the pieces are
+    theirs, the attacks have the number of the skill they are a version of."""
+    attacks = lambda p: [h for h in hits(p) if is_attack(h) and h["line"] != 255]  # noqa: E731
+    if not damage_lines(n) or any(h["skill"] == n for p in on_foot for h in attacks(p)):
+        return None
+    summoned = [h for _, other, _ in summons_of(n) for p in other.pieces for h in hits(p)]
+    if any(h["skill"] == n for h in summoned) or {float(x[0]) for x in damage_lines(n)} <= {p for h in summoned for p in buff_damage(h)}:
+        return None
+    found = collections.Counter(h["skill"] for p in pieces_of(n) for h in attacks(p) if (h["skill"], 1) in S and h["skill"] not in CALLED)
+    if any(m not in IN_WINDOWS and (name_of(m) == name_of(n) or set(damage_lines(m)) & set(damage_lines(n))) for m in found):
+        return None  # helper numbers
+    return max(found, key=lambda m: (m in WINDOW, found[m], m), default=None)
 
 
 @functools.cache
@@ -138,12 +157,21 @@ def lines_of(n):
     return [p for p in percents if f"{float(p):g}" not in by_buff] or percents
 
 
+def version_of(h):
+    """The skill whose damage a hit does in place of its own, or None. Wukong's skills have a stronger version that
+    starts nothing itself: the hit has a line more than the tooltip has, and asks for the version."""
+    if h["line"] == 255 or (h["skill"], 1) not in S or not lines_of(h["skill"]) or h["line"] <= len(lines_of(h["skill"])):
+        return None
+    asked = {unpack(c)[1] for s in h["asks"] for c in s[1] if c[0] == 18} - {h["skill"]}
+    return next((m for m in asked if (m, 1) in S and m in IN_WINDOWS and not S[m, 1]["action"] and lines_of(m)), None)
+
+
 def percent_of(h, n):
     """The tooltip percentage a hit does, or None. Lines above the number of percentages repeat
     them, for the cooldown or another version of the skill."""
     if h["line"] == 255:
         return next((x[0] for x in damage_lines(n) if float(x[0]) in buff_damage(h)), None)
-    lines = lines_of(n)
+    lines = lines_of(version_of(h) or n)
     return lines[(h["line"] - 1) % len(lines)] if lines else None
 
 
@@ -157,7 +185,7 @@ def summons_of(n):
     """[(character number, its chart, its AI states)]: buffs of type 18 call a character. They are the
     skill's own, or those another skill, such as a passive, gives during its pieces."""
     out, buffs = {}, list(S[n, 1]["buffs"])
-    for piece in route(chart, first_piece(n)) if first_piece(n) else []:
+    for piece in pieces_of(n):
         for h in hits(piece):
             if h["flags"] == 1 and h["skill"] != n and (h["skill"], 1) in S and open_for(h["sets"], h["skill"]):
                 kept = S[h["skill"], 1]["buffs"]
@@ -172,6 +200,7 @@ def summons_of(n):
 
 
 CALLED = {n for n in CALLED if any(re.search(r"damage [\d.]+%", x) for x in tooltip(S[n, 1]["script"], LINES)) and any(tables["buffs"].get(b, {}).get("effect_type") == 18 for b in S[n, 1]["buffs"])}
+CALLED -= {unpack(c)[1] for p in on_foot for h in hits(p) if is_attack(h) for s in h["sets"] for c in s[1] if c[0] == 18 and unpack(c)[1] != h["skill"]}  # see version_of
 skills |= CALLED
 needs = {n: ancestors(n) for n in skills}
 replaced_by = collections.defaultdict(set)  # skill -> later versions of it
@@ -182,7 +211,8 @@ for n in skills:
             replaced_by[old].add(n)
         elif base(n) == base(old):
             replaced_by[old].add(n)
-specs = {"succession": [], "awakening": []} if PASSIVE else {"ascension": []}
+SOLE = "talent" if CLASS == 17 else "ascension"  # the one spec of a class without Prime skills, as our folders call it
+specs = {"succession": [], "awakening": []} if PASSIVE else {SOLE: []}
 AWAKENING = {n for n in skills if WINDOW[n] == "awakening"}
 # Skills of the awakening window that cost no skill points are given, also to Succession.
 FREE = {n for n in AWAKENING if not S[n, 1]["points"] and not name_of(n).startswith("Core: ")}
@@ -190,13 +220,13 @@ for n in sorted(skills):
     newer = replaced_by[n]
     if not PASSIVE:
         if not newer:
-            specs["ascension"].append(n)
+            specs[SOLE].append(n)
         continue
     prime = PASSIVE in needs[n] or name_of(n).startswith(("Prime:", "Succession:"))
     absolute = name_of(n).startswith("Absolute:")
     if n in FREE:
         specs["succession"].append(n)
-    elif n not in AWAKENING and not absolute and not any(PASSIVE in needs[m] or not name_of(m).startswith("Absolute:") for m in newer):
+    elif n not in AWAKENING and not absolute and not any(name_of(m).startswith("Awakening: ") for m in needs[n]) and not any(PASSIVE in needs[m] or not name_of(m).startswith("Absolute:") for m in newer):
         specs["succession"].append(n)
     if not prime and not any(not (PASSIVE in needs[m]) for m in newer):
         specs["awakening"].append(n)
@@ -209,7 +239,7 @@ def first_piece(n):
     rows = [name for name, _ in starts.get(n, collections.Counter()).most_common()]
     # Pieces on a horse, or with another weapon, are in other packages of the file.
     rows.sort(key=lambda name: name not in chart.by_name or chart.by_name[name][0].package != chart.main)
-    rows = [name for name in [S[n, 1]["action"], *rows] if name in chart.by_name] or rows
+    rows = [name for name in [S[n, 1]["action"], *rows] if name in chart.by_name]
     attack = lambda h: h["skill"] == n and h["flags"] & 512 and (h["line"] != 255 or buff_damage(h))  # noqa: E731
     return next((name for name in rows if any(attack(h) for p in route(chart, name) for h in hits(p))), rows[0] if rows else None)
 
@@ -225,6 +255,29 @@ def branches(piece):
     return sorted(set(out))
 
 
+def onward(piece, again=frozenset()):
+    """The pieces that may come next inside the skill: the one that follows by itself, and those of `branches`.
+    `again` = numbers whose ways count too: a skill in several presses uses its own number for each."""
+    main = goes_on(piece)
+    out = [main] if main and main in chart.by_name and not is_wait(main) and not re.search("Party|WALL|STANCE", main) else []
+    out += [x for x in branches(piece) if not re.search("Party|JUMP|WALL|STANCE", x)]
+    if again:
+        rows = ways_out(piece)[0]
+        out += sorted({row[2] for m in again for row in rows.get(m, ()) if row[2] in chart.by_name and row[2] not in out})
+    # Running, sliding, whistling: ways out of every skill, no part of it.
+    return [x for x in out if not re.search("(^|_)(RUN|SLIP|WHISTLE|HEAD_DOWN|RIDE_ON|BACKPACK)(_|$)", x) or any(is_attack(h) for h in hits(chart.by_name[x][0]))]
+
+
+@functools.cache
+def pieces_of(n):
+    """The pieces of a skill, with those only a key, a hold or a hit leads to."""
+    found = route(chart, first_piece(n)) if first_piece(n) else []
+    for piece in found:
+        if len(found) < 60 and not is_wait(piece.name):
+            found += [p for name in onward(piece) if (p := chart.by_name[name][0]) not in found]
+    return found
+
+
 def piece_data(p, own, state=None):
     changes = []
     for _, at, kind, sets, fields, _ in p.events():
@@ -238,7 +291,7 @@ def piece_data(p, own, state=None):
                for _, at, kind, sets, fields, _ in p.events() if kind == 0xA6 and not gated(sets)]
     if shorter:
         out["cooldowns_cut"] = shorter
-    found = [{"frame": h["frame"], "line": h["line"], **({"percent": buff_damage(h)} if h["line"] == 255 else {}), "buffs": h["slots"], "pvp": h["pvp"]} for h in landing(p, own, state)]
+    found = [{"frame": h["frame"], "line": h["line"], **({"percent": buff_damage(h)} if h["line"] == 255 else {"percent": [float(percent_of(h, h["skill"]))], "version": m} if (m := version_of(h)) else {}), "buffs": h["slots"], "pvp": h["pvp"]} for h in landing(p, own, state)]
     if found:
         out["hits"] = found
     if goes_on(p) != own_next(p):
@@ -256,14 +309,18 @@ def damage_lines(n):
     for x in tooltip(S[n, 1]["script"], LINES):
         m = re.search(r"([\d.]+)% ?x ?(\d+)(?:.*?max (\d+) hits)?|damage ([\d.]+)% (\d+)(?:, max (\d+) hits)?", x)
         if m:
+            ways = int(aimed[1]) if (aimed := re.search(r"max (\d+) directions", x)) else 1
             m = m.groups() if m[1] else m.groups()[3:]
             named = re.search(r"\battacks ([\d, and&]+?) ?damage", x, re.I)
-            out.append((m[0], int(m[1]), int(m[1]) * int(m[2] or 1), len(re.findall(r"\d+", named[1])) if named else 1))
+            out.append((m[0], int(m[1]), int(m[1]) * int(m[2] or 1) * ways, len(re.findall(r"\d+", named[1])) if named else 1))
     return out
 
 
 tooltip_hits = lambda n: sum(hit * times for _, hit, _, times in damage_lines(n))  # noqa: E731
 tooltip_most = lambda n: sum(most for _, _, most, _ in damage_lines(n))  # noqa: E731
+
+
+AGAIN = []  # not empty: `reachable` also goes on by the ways that use the skill anew
 
 
 def reachable(name, own, by_line=None):
@@ -279,8 +336,8 @@ def reachable(name, own, by_line=None):
         state = change_variables(state, piece, own)
         PLAYER["variables"] = {}
         if len(path) < 9:
-            for after in [goes_on(piece), *branches(piece)]:
-                if after and after in chart.by_name and after not in path and not is_wait(after) and not re.search("Party|JUMP|WALL|STANCE", after):
+            for after in onward(piece, own if AGAIN else frozenset()):
+                if after not in path:
                     waiting.append((after, path, total, state))
     return best
 
@@ -338,13 +395,16 @@ for spec, numbers in specs.items():
     # Known: the ranks of both windows, without what belongs to the other spec.
     ranks = {n: ranks[-1] for part in ("combat", "awakening", "enhanced") for _, ranks in tables["windows"].get((CLASS, part), []) for n in ranks}
     of_succession = lambda n: n == PASSIVE or PASSIVE in ancestors(n)  # noqa: E731
-    PLAYER["knows"] = {n for n, last in ranks.items() if spec == "ascension" or (spec == "succession") == of_succession(n) or not (
+    PLAYER["knows"] = {n for n, last in ranks.items() if spec == SOLE or (spec == "succession") == of_succession(n) or not (
         of_succession(n) or WINDOW.get(last) == "awakening" and last not in FREE or name_of(n).startswith("Absolute:"))}
     # The skill that starts each spec is in no window: "Succession: ..." (PASSIVE) or "Awakening: ...".
     PLAYER["cores"] = {n for n in ranks if name_of(n).startswith("Core: ")}
     PLAYER["knows"] -= PLAYER["cores"]
     PLAYER["fixed"] = ({PASSIVE} | ancestors(PASSIVE) if PASSIVE else set()) | SPEC_SKILLS
     PLAYER["knows"] |= {PASSIVE} | ancestors(PASSIVE) if spec == "succession" else SPEC_SKILLS
+    # Has: the highest ranks, without those an "Absolute: ..." of the same name replaces.
+    absolute = {name_of(n)[10:] for n in PLAYER["knows"] if name_of(n).startswith("Absolute: ")}
+    PLAYER["has"] = {n for n in PLAYER["knows"] & set(RANKS) if re.sub(" [IVX]+$", "", name_of(n)) not in absolute}
     numbers_of.cache_clear()
     states.cache_clear()
     asks_variables.cache_clear()
@@ -434,6 +494,7 @@ for spec, numbers in specs.items():
             result["called"][spec][n] = {"name": name_of(n), "cooldown": S[n, 1]["cooldown_ms"] / 1000, "damage": [[float(x[0]), x[1]] for x in damage_lines(n)],
                                          "called_by": sorted(by[n]), "hits_found": seen, "hits_check": {"sum": "same", "max": "within the tooltip's max", "alone": "each tooltip line alone", "no": "NOT EXPLAINED"}[verdict]}
             print("   called", n, name_of(n), damage_lines(n), "by", [name_of(m) for m in sorted(by[n])], verdict, seen)
+    stronger = set()
     tally = collections.Counter()
     if begins:
         print("begins with", {name_of(n): v for n, v in begins.items() if n in active})
@@ -451,13 +512,30 @@ for spec, numbers in specs.items():
             PLAYER["buffed"] = False
             buffed = again[0] != "no"
             verdict, seen, by_summon = again if buffed else (verdict, seen, by_summon)
+        # Then in any piece that hits under its number, and last as if every condition of an attack were met: a tooltip
+        # may list two versions of the skill, of which this character has one.
+        elsewhere, versions = False, False
+        if verdict == "no":
+            others = [*data[n]["starts"], *(x for x in starts.get(n, ()) if x in chart.by_name)]
+            others += [p.name for p in on_foot if not re.search("^BT_Move_|MOVIE|Party", p.name, re.I) and any(h["skill"] in own and is_attack(h) for h in hits(p))]
+            AGAIN.append(n)
+            again = by_line(n, dict.fromkeys(others))
+            elsewhere = again[0] != "no"
+            if not elsewhere:
+                PLAYER["any"] = True
+                again = by_line(n, dict.fromkeys(others))
+                PLAYER["any"] = False
+                versions = again[0] != "no"
+            AGAIN.clear()
+            if elsewhere or versions or not any(seen.values()):
+                verdict, seen, by_summon = again
         if least in found.values():
             how = "same"
         elif least in ways or most in ways:
             how = "same, with a key held or pressed" if least in ways else "same, with every max used"
         elif verdict != "no":
             how = {"sum": "same, line by line", "max": "within the tooltip's max", "alone": "each tooltip line alone"}[verdict]
-            how += (", by its summon" if by_summon else "") + (", with a buff on" if buffed else "")
+            how += (", by its summon" if by_summon else "") + (", with a buff on" if buffed else ", over all its pieces" if elsewhere else ", over all its versions" if versions else "")
         else:
             how = "NOT EXPLAINED" if any(seen.values()) else "NO ATTACK FOUND"
         if n in held:
@@ -469,8 +547,17 @@ for spec, numbers in specs.items():
         if "NO" in how:
             data[n]["hits_found"] = seen
         data[n]["hits_check"] = how
+        if borrowed(n) in own:
+            data[n]["hits_under"] = borrowed(n)
+        # Its stronger versions: how often each of their percentages is met in one piece.
+        for m in sorted({m for p in on_foot for h in hits(p) if h["skill"] == n and is_attack(h) and (m := version_of(h))}):
+            pieces = [collections.Counter(percent_of(h, n) for h in hits(p) if h["skill"] == n and is_attack(h) and version_of(h) == m) for p in on_foot]
+            seen = {percent: sorted({c[percent] for c in pieces} - {0}) for percent in dict.fromkeys(x[0] for x in damage_lines(m))}
+            stronger.add(m)
+            data[n].setdefault("versions", {})[m] = {"name": name_of(m), "cooldown": S[m, 1]["cooldown_ms"] / 1000, "damage": [[float(x[0]), x[1]] for x in damage_lines(m)], "hits_found": seen}
         tally[how] += 1
         print("  ", n, name_of(n), "| tooltip", least, "| found", {k[3:]: (found[k], full[k]) for k in list(found)[:4]}, "|", how, seen if "NO" in how or "alone" in how else "")
+    result["called"][spec] = {m: d for m, d in result["called"][spec].items() if m not in stronger}
     print(f"{spec}: {dict(tally)} of {len(damaging)}")
 
 

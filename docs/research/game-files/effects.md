@@ -39,6 +39,12 @@ An attack event holds a skill number and a line number.
 | more than there are percentages | the same percentages again: with `COOLTIME_DAM` in the script, the weaker version during cooldown; else another version of the skill |
 | 255 | no line. It does damage only if one of its buffs is of type 45; else it only gives a buff |
 
+Wukong is the exception to the second row. 25 of his skills have a stronger version
+in the second skill window (Stretch III, 9521, has Stretch!, 9619) that starts no
+piece of its own. Those attacks have the number of the first skill, a line above its
+percentages, and ask for the version to be usable; the version's tooltip has another
+damage. So their damage is read from the version's tooltip. No other class has this.
+
 Counted over every skill any attack of the 33 class files uses (client 3554,
 one-off): the highest line equals the number of different percentages for
 1,722 of 2,289 skills, is higher for 511 and lower for 56. Of the 268 higher
@@ -74,6 +80,13 @@ the hits of the tooltip and the third set often does not: Petal Play has 2 pairs
 and 4 more attacks for "x2", Fire: Blaze 2 and 4 or 5. So the third set is left
 out. Archer's Piercing Light has pieces with 1 pair and 1 more for "x2" and may
 be an exception.
+
+A flag with 2 is read as an attack on the enemy held in a grab. 50 attack events of
+all 32 classes have it, and all but one are of grab skills: Seize (Sage),
+Chokeslam (Guardian), Undertaker, Rock Smash, Smack Down and Corpse Storm
+(Berserker), Massive Suppression (Striker) and Binding Knee Strike (Mystic); the
+other is a normal attack of Striker. 0x90, on 24 events of Maehwa's Blooming
+skills, is counted as 16.
 
 ## Attacks that ask for a variable
 

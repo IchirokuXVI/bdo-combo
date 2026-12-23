@@ -18,13 +18,13 @@ import sys
 from pathlib import Path
 
 import game_files_lib
-from game_files_lib import CLASS_FILES, Chart, plain, ways_out
+from game_files_lib import CLASS_FILES, Chart, hits, is_attack, plain, ways_out
 from game_files_timing_check import stored_lengths
 from game_files_tooltips import compare, key
 
 cache, repo, spec_name = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3]
 folder = repo / "docs/research/game-files"
-data = json.loads((folder / f"{spec_name}.json").read_text("utf-8"))
+data = json.loads((Path(sys.argv[5]) if len(sys.argv) > 5 else folder / f"{spec_name}.json").read_text("utf-8"))
 spec, skills = next(iter(data["specs"].items()))
 called = data.get("called", {}).get(spec, {})
 tables = pickle.loads((cache / "tables.pickle").read_bytes())
@@ -32,6 +32,9 @@ number = next(c for c, name in ((c, tables["text"].get((21, c, 0, 0, 0))) for c 
 known = json.loads((folder / "differences.json").read_text("utf-8")) if (folder / "differences.json").exists() else {}
 name_of = lambda n: plain(tables["text"].get((10, int(n), 0, 0, 0)))  # noqa: E731
 AWAKENING = {n for _, ranks in tables["windows"].get((number, "awakening"), []) for n in ranks}
+listed = {n for part in ("combat", "awakening", "enhanced") for _, ranks in tables["windows"].get((number, part), []) for n in ranks}
+chart = Chart(cache, data["file"])
+main = [p for p in chart.pieces if p.package == chart.main]
 damaging = {n: d for n, d in skills.items() if d["tooltip_hits"]}
 
 
@@ -41,13 +44,26 @@ def reason(n, what, text=""):
         return "in the awakening window and costs skill points; the files do not say whether Succession can have it"
     if what == "damage only here" and spec == "succession" and int(n) in AWAKENING:
         return "in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out"
-    twins = [m for m in skills if m != n and re.sub(" [IVX]+$", "", name_of(m)) == re.sub(" [IVX]+$", "", name_of(n))]
+    twins = [m for m in {**skills, **ours} if n and m != n and re.sub(" [IVX]+$", "", name_of(m)) == re.sub(" [IVX]+$", "", name_of(n))]
     if what == "damage only here" and any(m in ours for m in twins):
         return f"one of two skills of this name; ours has only {', '.join(m for m in twins if m in ours)}"
     if what == "damage only in ours" and n in called:
         return "no key starts it: " + ", ".join(name_of(m) for m in called[n]["called_by"]) + " " + ("does" if len(called[n]["called_by"]) == 1 else "do") + "; in the data under `called`, hits " + called[n]["hits_check"].lower()
     if what == "damage only in ours" and "damage_without_hits" in skills.get(n, {}):
         return "its tooltip line gives no number of hits; in the data as `damage_without_hits`"
+    if what == "damage only in ours" and f"{n} {what}" not in known.get(spec_name, {}):
+        versions = [(m, v) for m, d in skills.items() for k, v in d.get("versions", {}).items() if k == n]
+        if versions:
+            m, v = versions[0]
+            return f"the stronger version of {m} {name_of(m)}, in the data under its `versions`; hits found: " + ", ".join(f"{p}%: {' or '.join(map(str, x)) or 'none'}" for p, x in v["hits_found"].items())
+        row, own = tables["skills"][int(n), 1], sum(h["skill"] == int(n) and is_attack(h) for p in main for h in hits(p))
+        earlier = [str(m) for m, _ in row["needs"] if str(m) in damaging]
+        if spec == "succession" and name_of(n).startswith("Absolute: "):
+            return "an Absolute skill, which the data leaves out of Succession; it has the version before, " + ", ".join(f"{m} {name_of(m)}" for m in earlier) if earlier else "**unexplained**"
+        if int(n) not in listed:
+            return "in no skill window of the game, and no key starts it; " + (f"{own} attacks of other skills' pieces have its number" if own else "no attack in the class's file has its number")
+        if not row["action"] and n not in skills or not skills.get(n, {}).get("starts"):
+            return "no way in the class's file starts it; " + (f"{own} attacks of other skills' pieces have its number" if own else "no attack there has its number, so only its tooltip is known")
     if what == "only in ours" and re.fullmatch("UNKNOWN", text):
         return "the skill is not in use, and its text in the game is the word UNKNOWN"
     return known.get(spec_name, {}).get(f"{n} {what}") or known.get("every class", {}).get(f"{n} {what}") or "**unexplained**"
@@ -71,7 +87,6 @@ for n, name, what, text in notes:
 
 # 2. Skill lists.
 classes = {s["no"]: s for s in json.loads((repo / "docs/research/skill-classes.json").read_text("utf-8"))["skills"]}
-listed = {n for part in ("combat", "awakening", "enhanced") for _, ranks in tables["windows"].get((number, part), []) for n in ranks}
 agree = {n for n in listed if n in classes and data["class"] in classes[n]["classes"]}
 other = {n for n in listed if n in classes} - agree
 in_ours = {n for n, s in ours.items() if any(d.get("percent") for d in s.get("damage", []))}
@@ -80,12 +95,10 @@ missing_there = [n for n in damaging if n not in ours]
 later = {}
 for n in missing_here:  # an earlier rank or version that this spec replaces
     same = [m for m in skills if re.sub(r"^(Prime|Absolute|Ascension|Core|Succession|Elvia): | [IVX]+$", "", name_of(m)) == re.sub(r"^(Prime|Absolute|Ascension|Core|Succession|Elvia): | [IVX]+$", "", name_of(n)) and m != n]
-    later[n] = same[0] if same else None
+    later[n] = same[0] if same and not any(n in d.get("versions", {}) for d in skills.values()) else None
 
 # 3. The time rule, and what the ways out hang on.
-chart = Chart(cache, data["file"])
 lengths, differ = stored_lengths(chart)
-main = [p for p in chart.pieces if p.package == chart.main]
 unnamed, ways = collections.Counter(), 0
 for p in main:
     for row in ways_out(p)[1]:
@@ -169,7 +182,7 @@ rows += [f"| {n} | {name_of(n)} | damage only here | | " + reason(n, "damage onl
 rows += [f"| {n} | {d['name']} | hits | tooltip " + ", ".join(f"{p:g}% x{h}" for p, h in d["damage"]) + "; found " + "; ".join(f"{p}%: {', '.join(map(str, v)) or 'none'}" for p, v in d.get("hits_found", {}).items()) + f" | {reason(n, 'hits')} |"
          for n, d in damaging.items() if d["hits_check"].startswith("NO")]
 if differ:
-    rows += [f"| | {len(differ)} pieces | time rule | largest: {max(abs(a - b) for _, a, b in differ):.1f} of 30 per second | {reason('', 'time rule')} |"]
+    rows += [f"| | {len(differ)} pieces | time rule | largest: {max(abs(a - b) for _, a, b in differ):.1f} of 30 per second | {'of the party skill or a film: no skill with damage uses them' if all(re.search('Party|MOVIE', name) for name, _, _ in differ) else reason('', 'time rule')} |"]
 out += (["| skill | name | what | values | reason |", "|---|---|---|---|---|", *rows, ""] if rows else ["None.", ""])
 if spaced:
     out += ["Left out of the table: " + "; ".join(f"{v} lines that differ by {k}" for k, v in spaced.items() if v) + ".", ""]

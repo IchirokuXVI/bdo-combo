@@ -38,6 +38,8 @@ could not be judged, such as a buff, or a skill left unlearned.
 | `early`, `after_hits` | the first way out, and the first after every attack landed |
 | `summons` | attacks of what the skill calls, with the time since it appeared |
 | `hits_check` | how the attacks compare with the tooltip: below |
+| `version` of a hit, `versions` | Wukong only: a stronger version of the skill, with its own tooltip, does this hit's damage ([`effects.md`](effects.md), "Which damage an attack does") |
+| `hits_under` | the other skill whose number, and so whose damage, all attacks of this one carry in the files |
 
 | hits check | meaning |
 |---|---|
@@ -49,12 +51,20 @@ could not be judged, such as a buff, or a skill left unlearned.
 | each tooltip line alone | several lines share a percentage; each count is found, their sum is not |
 | by its summon | the attacks are those of a summoned character |
 | with a buff on | only with a buff the attack asks for |
+| over all its pieces | the count is found, but in a piece the starts listed here do not lead to, such as a start used in another stance or after another skill |
+| over all its versions | the tooltip lists two versions of an attack, and one of them asks for something this player does not have. The weakest of the matches: every condition is taken as met |
 
 **Awakening skills in Succession.** The files do not say which skills of the
 awakening window Succession keeps. 52 of them cost no skill points, counted
 over the 26 classes with two specs, and 49 of those are in our saved Succession
 tooltips; of the 643 that cost points, 19 are. So the data gives the free ones
 to both specs, and leaves the 19 out of Succession, `unverified`.
+
+**Other skills left out of Succession.** Every "Absolute: ..." skill, for every
+class: the data has the version before it, or the Prime one. Our saved Succession
+tooltips list nearly all of them (522 of 523), beside the older versions, so they do
+not settle it either: `unverified`. Also left out are skills in no window that need the
+awakening weapon, such as Nova's Accel skills.
 
 The player taken: every skill of the spec learned at its last rank, no core,
 every skill off cooldown, no buff on, on foot. A variable the game keeps counts as
@@ -123,6 +133,7 @@ differs, in all four specs:
 | Succession has 3 (Ninja) and 4 (Kunoichi) skills more | awakening skills that cost no points: above |
 | Shackles lasts 0.01 s longer | a lasting speed change comes back after a short one: [`timing.md`](timing.md) |
 | 29 skills have `continues_cuts` | the ways out of a skill that is held or pressed on |
+| Wind Slash, Wheel of Wrath, Sura Katana Training and Sudden Decapitation explained (6 more of 165 skills, now 163), Sah Chakram Training's `continues` one piece longer | a skill's hits are also looked for over all pieces with its number, and running or sliding away is no longer taken as part of a skill |
 | Death's Descent goes on to its landing | leaps are followed to the ground |
 
 The checks with footage and the older scripts give the same output, line for

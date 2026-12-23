@@ -27,5 +27,130 @@
    "Four skills of the two forms are in no skill window, but keys start them and our saved tooltips have them: Mark of Purification and Judgment of Justice, each for both forms.",
    "Hand of Elion's tooltip promises damage added to Grave Sundering. No event gives it, so how it is applied is `unverified`."
   ]
+ },
+ "dosa-awakening": {
+  "8769 damage only in ours": "a passive; its damage (1945%) is done by what it summons at an Elemental Circle, when another elemental skill sets it off. No key starts it",
+  "8830 damage only here": "in the awakening window, but without a name in the game; our list leaves it out",
+  "notes": [
+   "Absolute: Winter Squall's own attacks are as many as the tooltip says. Its fog warriors do the 1336%, in series of 1, 3 or 7 attacks; the tooltip says 2.",
+   "8830 stands in the awakening window without any name; the game's text has none. Its 4 attacks agree with its tooltip."
+  ]
+ },
+ "berserker-awakening": {
+  "notes": [
+   "Flow: Scatter Shot fires 15 pieces of shrapnel at once where the tooltip promises 1 hit, 3 at most. How many can reach one enemy is not found in the files, so their number of hits is `unverified`.",
+   "Absolute: Rock Smash: no attack in the class's file has the second damage line (560%, the dash). The dash has 5 attacks, with the first line."
+  ]
+ },
+ "berserker-succession": {
+  "notes": [
+   "Rock Smash: no attack in the class's file has the second damage line (170%, the dash). The dash has 5 attacks, with the first line."
+  ]
+ },
+ "guardian-succession": {
+  "notes": [
+   "Prime: Black Blood Circle: the line numbers seem the other way round. The attacks repeated while the key is held have line 2 and the 3 last ones line 1, while the tooltip gives the repeated attack first (1216%, 14 at most) and then 11056% x3. The data keeps the file's numbers, so the percentages of this skill are `unverified`."
+  ]
+ },
+ "witch-succession": {
+  "notes": [
+   "Sage's Thunder, Residual Lightning, Lightning Arrows and Prime: Bolide of Destruction launch 4 to 7 attacks where the tooltip promises 2 or 3 hits. How many can reach one enemy is not found in the files, so their number of hits is `unverified`.",
+   "Prime: Blizzard: Storm: the 3223% of the tooltip (x6, 3 times) has no attack in the class's file."
+  ]
+ },
+ "wizard-awakening": {
+  "notes": [
+   "Residual Lightning and Multiple Magic Arrows launch 5 and 7 attacks where the tooltip promises 2 hits. How many can reach one enemy is not found in the files, so their number of hits is `unverified`.",
+   "Bolide of Destruction: the 846% x3 is Marg's, done only while Marg or Arne is summoned. It is not among the attacks of the skill's own pieces."
+  ]
+ },
+ "wizard-succession": {
+  "notes": [
+   "Residual Lightning and Prime: Bolide of Destruction launch 5 and 4 attacks where the tooltip promises 2 and 3 hits. How many can reach one enemy is not found in the files, so their number of hits is `unverified`."
+  ]
+ },
+ "musa-succession": {
+  "notes": [
+   "Dragon Claw: its record starts with a piece that is not in the class's file. Only its Tiger Blade form (1878% x2) is found."
+  ]
+ },
+ "mystic-awakening": {
+  "notes": [
+   "Absolute: Triple Flying Kick: the tooltip gives attack 3 a lower damage (1594%), but the attack in the file has the same line as attacks 1 and 2."
+  ]
+ },
+ "mystic-succession": {
+  "notes": [
+   "Triple Flying Kick: the tooltip gives attack 3 a lower damage (1235%), but the attack in the file has the same line as attacks 1 and 2."
+  ]
+ },
+ "nova-awakening": {
+  "5986 name": "the skill is not in use: the game has no English name for it, and its text is the word UNKNOWN",
+  "notes": [
+   "The Accel skills hit with the number of the skill they are a version of, one line further: `hits_under` in the data."
+  ]
+ },
+ "nova-succession": {
+  "5986 name": "the skill is not in use: the game has no English name for it, and its text is the word UNKNOWN"
+ },
+ "ranger-awakening": {
+  "notes": [
+   "Ultimate: Charging Wind fires 20 arrows for 1 hit, 10 at most, and Absolute: Descending Current 19 for 3. How many can reach one enemy is not found in the files, so their number of hits is `unverified`."
+  ]
+ },
+ "ranger-succession": {
+  "notes": [
+   "Ultimate: Charging Wind and Prime: Extreme Charging Wind fire 20 and 22 arrows for 1 hit, 10 or 11 at most. How many can reach one enemy is not found in the files, so their number of hits is `unverified`."
+  ]
+ },
+ "sage-succession": {
+  "notes": [
+   "Prime: Atomagia has 10 attacks within 5 frames where the tooltip promises 1 hit. How many can reach one enemy is not found in the files, so their number of hits is `unverified`."
+  ]
+ },
+ "sorceress-awakening": {
+  "notes": [
+   "Flow: Cry of Darkness makes the summoned Blades of Darkness explode (1398% x2 for each). Those attacks are not found: neither in the class's file nor under a summon."
+  ]
+ },
+ "archer-ascension": {
+  "notes": [
+   "Absolute: Covering Fire has 10 attacks where the tooltip promises 2 hits. How many can reach one enemy is not found in the files, so their number of hits is `unverified`."
+  ]
+ },
+ "deadeye-ascension": {
+  "notes": [
+   "Skills have a form with Regular Ammo and one with Marni Rounds, each with its own damage and pieces. The data has both among the starts.",
+   "With Regular Ammo four skills fire 2 shots at once for each hit of the tooltip: Gunslinger's Entrance, Hell's Spread, Evasive Fire and Rainin' Bullets. How many can reach one enemy is not found in the files, so their number of hits is `unverified`."
+  ]
+ },
+ "tamer-awakening": {
+  "notes": [
+   "Heuklang: Lightning of Earth: the file has 3 attacks both for the plain Heuklang and for the Prime one; the tooltip gives the plain one 2."
+  ],
+  "2555 only in the game": "the website repeats the name of the second line: the damage and hits are equal",
+  "2555 only in ours": "the website repeats the name of the second line: the damage and hits are equal"
+ },
+ "tamer-succession": {
+  "notes": [
+   "Heuklang: Lightning of Earth: the file has 3 attacks both for the plain Heuklang and for the Prime one; the tooltip gives the plain one 2."
+  ]
+ },
+ "warrior-awakening": {
+  "notes": [
+   "Absolute: Ground Roar has 2 attacks at one moment for the tooltip's 1 hit. How many can reach one enemy is not found in the files, so their number of hits is `unverified`.",
+   "Absolute: Counter: the Energy Counter has 1 attack in the file (1652%), 2 in the tooltip; the Spin Counter 2 in the file, 1 in the tooltip."
+  ]
+ },
+ "warrior-succession": {
+  "notes": [
+   "Ground Roar has 2 attacks at one moment for the tooltip's 1 hit. How many can reach one enemy is not found in the files, so their number of hits is `unverified`."
+  ]
+ },
+ "wukong-ascension": {
+  "notes": [
+   "25 skills have a stronger version in the second skill window, which starts nothing itself: the data has it under `versions`, and its hits are marked `version`.",
+   "Buddha's Finger's version has 1 attack in a piece; the tooltip's 2 come in two pieces."
+  ]
  }
 }

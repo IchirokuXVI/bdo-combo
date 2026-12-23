@@ -39,8 +39,8 @@ classes.
 |---|---|---|---|---|
 | active skills | 56 | 69 | 57 | 69 |
 | with damage | 34 | 47 | 37 | 47 |
-| hits explained | 31 | 45 | 36 | 45 |
-| hits not explained | 3 | 2 | 1 | 2 |
+| hits explained | 33 | 46 | 37 | 47 |
+| hits not explained | 1 | 1 | 0 | 0 |
 | with ways into other skills | 33 | 46 | 36 | 46 |
 | starts (slow, fast, other) | 46 | 63 | 48 | 78 |
 | pairs "start of A into B" with a way in | 1099 | 1554 | 1327 | 1818 |
@@ -57,15 +57,16 @@ their own: `kunoichicut_normal` holds the 9 hits of Sinew Cut and
 `kunoichialter_normal` the 2 of Assassin's Trail. The skill's own buffs name
 them ([`effects.md`](effects.md), "Summons").
 
+Wind Slash, Prime: Wheel of Wrath, and Ninja's Sura Katana Training and Sudden
+Decapitation were not explained at first. Each count of their tooltips is found when
+every piece that hits under their number is looked at, and the ways that use the
+skill again are followed ("over all its pieces" in [`classes.md`](classes.md)).
+
 Not explained:
 
 | skill | files | tooltip | likely reason, `unverified` |
 |---|---|---|---|
-| Wind Slash | 1 or 3 | 8 | the tooltip adds up attacks that never happen in one use |
 | Hidden Dagger Jutsu | 3 on one frame | 2 | three blades side by side, two can hit |
-| Prime: Wheel of Wrath | 2 or 4 of 3368%, 2 of 4032%, none of 10478% | 4, 2 and 2 | normal and Ninjutsu Release exclude each other; the last attack is in a piece that is not reached |
-| Ninja: Sura Katana Training | 1 | 2 and 6 | as Wind Slash above |
-| Ninja: Sudden Decapitation | up to 8 of 6103%, none of 4450% | 8 and 6 | branches not followed right |
 
 ## Against our other research
 
@@ -256,7 +257,7 @@ end, with nothing cutting it.
 | no | skill | cooldown | damage | hits check | full time of each start |
 |---|---|---|---|---|---|
 | 699 | Ground Thrust IV | 10 | 1419% x2 | same, with a key held or pressed | 28 |
-| 932 | Wind Slash X | 0 | 2230% x1, 2230% x1, 2230% x1, 2230% x2, 2230% x1, 2230% x1, 2230% x1 | not explained | 120, 142 |
+| 932 | Wind Slash X | 0 | 2230% x1, 2230% x1, 2230% x1, 2230% x2, 2230% x1, 2230% x1, 2230% x1 | same, line by line, over all its pieces | 120, 142 |
 | 935 | Kunai Throw III | 0 | 588% x1 | same | 85, 85, 76, 60 |
 | 939 | Shuriken Throw III | 0 | 674% x1 | same | 117, 75, 75 |
 | 942 | Throwing Kick II | 5 | 635% x1, 635% x2 | same, with a key held or pressed | 79 |
@@ -269,7 +270,7 @@ end, with nothing cutting it.
 | 1658 | Ninjutsu: Black Moonlight V | 22 | 4116% x2 | same | 136 |
 | 1666 | Shadow Slash V | 0 | 1428% x1 | same | 64 |
 | 2079 | Hidden Dagger Jutsu | 15 | 5028% x2 | not explained | 159, 126 |
-| 2139 | Sah Chakram Training V | 0 | 2040% x1, 2040% x1, 2040% x1 | each tooltip line alone | 282 |
+| 2139 | Sah Chakram Training V | 0 | 2040% x1, 2040% x1, 2040% x1 | same, with a key held or pressed | 282 |
 | 2754 | Ninjutsu: Sinew Cut | 30 | 839% x6, 1133% x3 | same, line by line, by its summon | 111 |
 | 2809 | Assassin's Trail | 20 | 1982% x2 | same, line by line, by its summon | 85 |
 | 2810 | Ninjutsu: Heart Snatch | 30 | 3112% x2 | same | 63 |
@@ -287,7 +288,7 @@ end, with nothing cutting it.
 | 4661 | Prime: Ankle Cutter | 7 | 2781% x2 | same | 112, 112 |
 | 4662 | Prime: Shadow Explosion | 8 | 7030% x3 | same | 137 |
 | 4663 | Prime: Danse Macabre | 11 | 5152% x2, 7484% x2 | same, line by line | 301, 301 |
-| 4664 | Prime: Wheel of Wrath | 7 | 3368% x2, 3368% x2, 4032% x2, 10478% x2 | not explained | 141 |
+| 4664 | Prime: Wheel of Wrath | 7 | 3368% x2, 3368% x2, 4032% x2, 10478% x2 | same, line by line, over all its pieces | 141 |
 | 6132 | Elvia: Melting Moon | 15 | 4699% x5 | same | 202 |
 
 ## Awakening: skills with damage
@@ -302,7 +303,7 @@ end, with nothing cutting it.
 | 2124 | Sah Spree of Sonan IV | 6 | 3865% x2, 3865% x2, 6626% x2 | same, with a key held or pressed | 276, 262 |
 | 2127 | Wheel of Wrath III | 7 | 5022% x2 | same | 106 |
 | 2128 | Halo | 7 | 4585% x2 | same | 197 |
-| 2139 | Sah Chakram Training V | 0 | 2040% x1, 2040% x1, 2040% x1 | each tooltip line alone | 282 |
+| 2139 | Sah Chakram Training V | 0 | 2040% x1, 2040% x1, 2040% x1 | same, with a key held or pressed | 282 |
 | 2142 | Lunar Dash III | 4 | 2900% x1, 2900% x2 | same, with a key held or pressed | 264, 260, 2 |
 | 2143 | Flow: Chakram Rise | 5 | 6306% x2 | same | 145 |
 | 2144 | Danse Macabre | 6 | 2124% x2, 2124% x2 | same | 169 |
@@ -317,7 +318,7 @@ end, with nothing cutting it.
 | 2754 | Ninjutsu: Sinew Cut | 30 | 839% x6, 1133% x3 | same, line by line, by its summon | 111 |
 | 2809 | Assassin's Trail | 20 | 1982% x2 | same, line by line, by its summon | 85 |
 | 2810 | Ninjutsu: Heart Snatch | 30 | 3112% x2 | same | 63 |
-| 3101 | Absolute: Wind Slash | 0 | 2374% x1, 2374% x1, 2374% x1, 2374% x2, 2374% x1, 2374% x1, 2374% x1 | not explained | 140, 119 |
+| 3101 | Absolute: Wind Slash | 0 | 2374% x1, 2374% x1, 2374% x1, 2374% x2, 2374% x1, 2374% x1, 2374% x1 | same, line by line, over all its pieces | 140, 119 |
 | 3103 | Absolute: Kunai Throw | 0 | 662% x1 | same | 50, 85, 50, 76 |
 | 3104 | Absolute: Shuriken Throw | 0 | 822% x1 | same | 117, 75, 75 |
 | 3105 | Absolute: Throwing Kick | 5 | 1080% x1, 1080% x2 | same, with a key held or pressed | 79 |
