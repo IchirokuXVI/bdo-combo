@@ -500,7 +500,7 @@ def doubts(pieces, rest):
     """The conditions of a way out that hang on something the files do not settle, as text.
 
     Taken as true: keys, costs, skills off cooldown, passives and class (looked
-    up in PLAYER), content that is open, no buff on. A variable counts as 0,
+    up in PLAYER), content that is open, no buff on but those of the route. A variable counts as 0,
     or as what every way into the first skill asks for (PLAYER["begins"]),
     unless a piece of the route sets it.
     """
@@ -510,13 +510,33 @@ def doubts(pieces, rest):
         if kind in (17, 19) and PLAYER["knows"] is not None and not _met(c, None):
             out.append(f"{KINDS[kind]}({first})")
             continue
-        if kind in (0, 11, 12, 13, 17, 18, 19, 24, 25, 27, 31, 35, 116, 127, 128):
+        if kind in (0, 11, 12, 13, 17, 18, 19, 24, 25, 27, 35, 116, 127, 128):
+            continue
+        if kind in (30, 31) and PLAYER["knows"] is not None:
+            on, off = buffs_on(tuple(pieces), tuple(PLAYER["begins"].items()))
+            if (first in on) if kind == 30 else (first not in on or first in off):
+                continue
+        elif kind == 31:
             continue
         if kind == 5:
             if op < 6 and any(COMPARE[op](x, value) for x in {PLAYER["begins"].get(VARIABLES.get(first), 0)} | set_variables(tuple(pieces)).get(VARIABLES.get(first), set())):
                 continue
         out.append(describe(([], [c])))
     return out
+
+
+@functools.cache
+def buffs_on(pieces, begins):
+    """Buffs the player may have at the end of a route: those he starts with and those its pieces give, and of these
+    the ones a later event may take away."""
+    on, off = {k[1] for k, _ in begins if k[0] == "buff"}, set()
+    for h in (h for piece in pieces for h in hits(piece) if h["flags"] == 1 and h["frame"] >= piece.start):
+        for given_now, number in given(h) if open_for(h["sets"], h["skill"]) else ():
+            group = TABLES["buffs"][number]["group"] if given_now else number
+            off |= {b for b in on if group and b != number and TABLES["buffs"][b]["group"] == group}
+            if given_now:
+                on.add(number)
+    return on, off
 
 
 @functools.cache
@@ -535,15 +555,34 @@ def is_own(number, own):
     return number in own if isinstance(own, (set, frozenset)) else number == own
 
 
+def given(h):
+    """What an event on the player himself does to his buffs: [(True, buff number)] given, [(False, group)] taken away."""
+    if h["flags"] != 1 or not TABLES:
+        return []
+    kept = TABLES["skills"].get((h["skill"], 1), {}).get("buffs", [])
+    buffs = [(kept[b], TABLES["buffs"].get(kept[b])) for b in h["slots"] if b < len(kept)]
+    return [(True, number) if b["effect_type"] != 16 else (False, b["param_1"]) for number, b in buffs if b]
+
+
 def change_variables(state, piece, own, until=None):
-    """The game's variables after a piece, or up to a frame of it: {name: value}. Event 0x1C holds the name, a
-    number and what to do with it: 0 set, 1 add, 2 take away. One the state does not hold is 0."""
+    """The game's variables and the player's buffs after a piece, or up to a frame of it: {name: value} and
+    {("buff", number): 1}. Event 0x1C holds the name of a variable, a number and what to do with it: 0 set,
+    1 add, 2 take away. One the state does not hold is 0. A buff replaces others of its group; how long it
+    lasts is not looked at."""
     state = dict(state)
     for _, at, kind, sets, fields, _ in piece.events():
         PLAYER["variables"] = state
         if kind == 0x1C and at >= piece.start and (until is None or at <= until) and open_for(sets, own):
             number, how = u32(fields[1]), fields[1][4]
             state[fields[0]] = number if not how else state.get(fields[0], 0) + (number if how == 1 else -number)
+    for h in hits(piece):
+        if h["flags"] == 1 and h["frame"] >= piece.start and (until is None or h["frame"] <= until):
+            PLAYER["variables"] = state
+            for on, number in given(h) if open_for(h["sets"], h["skill"]) else ():
+                group = TABLES["buffs"][number]["group"] if on else number
+                state = {k: v for k, v in state.items() if k[0] != "buff" or not group or TABLES["buffs"][k[1]]["group"] != group}
+                if on:
+                    state["buff", number] = 1
     return state
 
 
@@ -566,7 +605,7 @@ def _met(condition, own):
     if kind == 35 and PLAYER["class"] is not None:
         return {0: value == PLAYER["class"], 1: value != PLAYER["class"]}.get(op, False)
     if PLAYER["knows"] is not None and kind in (30, 31):
-        return PLAYER["buffed"] == (kind == 30)
+        return (PLAYER["buffed"] or ("buff", op) in PLAYER["variables"]) == (kind == 30)
     if PLAYER["knows"] is not None and kind == 5 and value < 6:
         op, value = value, unpack(condition)[3]
         return COMPARE[op](PLAYER["variables"].get(VARIABLES.get(unpack(condition)[1]), 0), value)
@@ -597,7 +636,7 @@ def buff_damage(h):
 
 @functools.cache
 def asks_variables(piece):
-    return PLAYER["knows"] is not None and any(c[0] == 5 for h in hits(piece) for s in h["sets"] for c in s[1])
+    return PLAYER["knows"] is not None and any(c[0] in (5, 30, 31) for h in hits(piece) for s in h["sets"] for c in s[1])
 
 
 @functools.cache

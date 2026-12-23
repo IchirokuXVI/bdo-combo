@@ -37,7 +37,7 @@ import sys
 from pathlib import Path
 
 import game_files_lib
-from game_files_lib import (CLASS_FILES, LEARNED, PLAYER, Chart, asks_variables, buff_damage, change_variables, doubts, gated, goes_on, hits, is_own, is_wait, landing, last_frame, next_skill, open_for, own_next, plain, route, states,
+from game_files_lib import (CLASS_FILES, LEARNED, PLAYER, Chart, asks_variables, buff_damage, buffs_on, change_variables, doubts, gated, goes_on, hits, is_own, is_wait, landing, last_frame, next_skill, open_for, own_next, plain, route, states,
                             terms, time_to, tooltip, u32, unpack, used_skill, ways_out)
 
 cache, CLASS, target = Path(sys.argv[1]), int(sys.argv[2]), Path(sys.argv[3])
@@ -54,7 +54,7 @@ name_of = lambda n: plain(tables["text"].get((10, n, 0, 0, 0)))  # noqa: E731
 base = lambda n: re.sub(r" [IVX]+$", "", name_of(n))  # noqa: E731
 
 # 1. Which skills: the ways out that use them, by class condition.
-begins = {}  # {skill: {variable: value}} that every way into it asks for: Drakania's form, for one
+begins = {}  # {skill: {variable or buff: value}} that every way into it asks for: the form of Drakania or Seraph
 uses, starts, seen = collections.defaultdict(collections.Counter), collections.defaultdict(collections.Counter), set()
 for piece in chart.pieces:
     for records in [piece.own_transitions()] + [f[3] for f in piece.functions()]:
@@ -65,6 +65,7 @@ for piece in chart.pieces:
             for s in t[2]:
                 wanted = [v for op, v, _ in terms(s, 35) if op == 0]
                 values = {(game_files_lib.VARIABLES.get(unpack(c)[1]), unpack(c)[3]) for c in s[1] if c[0] == 5 and unpack(c)[2] == 0 and unpack(c)[3]}
+                values |= {(("buff", unpack(c)[1]), 1) for c in s[1] if c[0] == 30}
                 for n in used_skill(s):
                     if piece.package == chart.main and CLASS in (wanted or [CLASS]):
                         begins[n] = begins[n] & values if n in begins else values
@@ -74,6 +75,7 @@ for piece in chart.pieces:
 # The class's own skill window says which skills it has; the last rank is the one in use.
 WINDOW = {ranks[-1]: part for part in ("combat", "awakening", "enhanced") for _, ranks in tables["windows"][CLASS, part]}
 RANKS = {ranks[-1]: ranks for part in ("combat", "awakening", "enhanced") for _, ranks in tables["windows"][CLASS, part]}
+IN_WINDOWS = {n for rows in tables["windows"].values() for _, ranks in rows for n in ranks}
 # A basic attack is not "used" by its ways in, they only lead to a piece that hits under its number.
 basic = {n for n in WINDOW if (n, 1) in S and n not in uses and S[n, 1]["action"] not in chart.by_name}
 on_foot = [piece for piece in chart.pieces if piece.package == chart.main]
@@ -86,6 +88,12 @@ for piece in on_foot if game_files_lib.BASIC else ():
             if n not in game_files_lib.BASIC.get(piece.name, ()):
                 uses[n][CLASS] += 1
                 starts[n][row[2]] += 1
+# A few skills with damage are in no window, such as those of Seraph's two forms. Those the rage bar replaces, and
+# the other numbers of Force Palm, are no skills of their own. (After the basic attacks: ways_out keeps its results.)
+for n in list(uses):
+    if n not in IN_WINDOWS and (n, 1) in S and uses[n][CLASS] + uses[n][None] and not re.match("Black Spirit|Godslayer|$", name_of(n)):
+        if any(n in ways_out(p)[0] for p in chart.pieces if p.package == chart.main) and any(re.search(r"damage [\d.]+%", x) for x in tooltip(S[n, 1]["script"], LINES)):
+            WINDOW[n], RANKS[n] = "none", [n]
 uses, starts = dict(uses), dict(starts)  # so that a look-up adds nothing
 begins = {n: dict(v) for n, v in begins.items() if v}
 quick_only = {n for n in WINDOW if (n, 1) in S and n not in uses and S[n, 1]["action"] in chart.by_name}
@@ -108,7 +116,6 @@ LEARNED.update(n for n in WINDOW if (n, 1) in S and not S[n, 1]["action"] and n 
 asked = [c for piece in chart.pieces for row in ways_out(piece)[1] for c in row[3][1]]
 asked += [c for piece in chart.pieces for event in piece.events() for one in event[3] for c in one[1]]
 SPEC_SKILLS = {n for n in {u32(c, 4) for c in asked if c[0] in (17, 19)} if name_of(n).startswith("Awakening:")}
-IN_WINDOWS = {n for rows in tables["windows"].values() for _, ranks in rows for n in ranks}
 
 
 @functools.cache
@@ -185,7 +192,7 @@ for n in sorted(skills):
         if not newer:
             specs["ascension"].append(n)
         continue
-    prime = PASSIVE in needs[n] or name_of(n).startswith("Prime:")
+    prime = PASSIVE in needs[n] or name_of(n).startswith(("Prime:", "Succession:"))
     absolute = name_of(n).startswith("Absolute:")
     if n in FREE:
         specs["succession"].append(n)
@@ -341,6 +348,7 @@ for spec, numbers in specs.items():
     numbers_of.cache_clear()
     states.cache_clear()
     asks_variables.cache_clear()
+    buffs_on.cache_clear()
     active = [n for n in numbers if first_piece(n) and n not in CALLED]
     damaging = [n for n in active if tooltip_hits(n)]
     data = {}

@@ -80,6 +80,17 @@ other early cancels): see the pause rule in the same file.
 | SS | 9* | 5/7 | 5/7 | 9 | 9* | 18 | 5/7 | 9 | 18 | 5/7 | 18 | 9* | 18 | 18 | 5/7* | 18 |  | 18 |
 | DF | 142 | 45/133 | 45/133 | - | 142 | 142 | 45/133 | 142 | 142 | 45/133 | 142 | 137* | 142 | 142 | 45/133* | 142 | 142 |  |
 
+## Buffs the player gives himself
+
+A way can ask for a buff to be on (kind 30) or off (kind 31). An attack event
+with flag 1 gives the player a buff of a skill; one of type 16 takes a group of
+buffs away, and a new buff takes the place of another of its group. The data
+follows them along the pieces of the first skill, from what every way into it asks
+for. Seraph's two forms work so: buffs 4568 (Sacramentum) and 4558 (Purgatum),
+60 seconds each. A way that needs a buff not known to be on, or one known to be
+on to be off, is marked. Whether a buff of a few seconds ran out before the
+second skill starts is not looked at: `unverified`.
+
 ## A condition without a name
 
 Condition kind 21, always with the values 1, 0, 0, has no name in the files. In

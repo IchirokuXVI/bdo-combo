@@ -19,5 +19,13 @@
    "The awakening window has two parts, for the two forms Hexeblood and Dragonblood. Seven skills exist in both under one name, with other damage. The data has both; our saved tooltips have one of each.",
    "The variable `WhatForm` holds the form: 0 Hexeblood, 1 Dragonblood (the seven skills whose every way in asks for 1 are the Dragonblood ones of our tooltips, and pieces that change to the dragon set it to 1). Those seven start with 1, all others with 0. A way that needs the other form is kept and marked."
   ]
+ },
+ "seraph-ascension": {
+  "9838 damage only in ours": "a passive that no piece uses: only its tooltip is in the files",
+  "notes": [
+   "The two forms are buffs of 60 s: 4568 (given by Sacramentum) and 4558 (given by Purgatum). A skill whose every way in asks for one of them starts with it on: 9 with Sacramentum, 11 with Purgatum. A way that needs a form the skill does not start with, or needs it off, is kept and marked.",
+   "Four skills of the two forms are in no skill window, but keys start them and our saved tooltips have them: Mark of Purification and Judgment of Justice, each for both forms.",
+   "Hand of Elion's tooltip promises damage added to Grave Sundering. No event gives it, so how it is applied is `unverified`."
+  ]
  }
 }
