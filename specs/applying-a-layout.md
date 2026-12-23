@@ -1,7 +1,7 @@
 # Applying a layout
 
 Status: draft
-Last updated: 2026-12-22
+Last updated: 2026-12-23
 
 How a saved layout is put into the game's settings files, and how the quick
 slot keys of a character are read. From decisions
@@ -12,7 +12,9 @@ slot keys of a character are read. From decisions
 [0033](decisions/0033-game-folder-from-the-browser.md),
 [0037](decisions/0037-quick-slot-keys.md) and
 [0041](decisions/0041-applying-a-layout-and-importing-keys.md), which the
-owner accepted on 2026-12-22. Each rule that comes only from 0041 says so.
+owner accepted on 2026-12-22, and from
+[0050](decisions/0050-apply-writes-the-input-guide.md).
+Each rule that comes only from 0041 says so.
 The rows the owner answered in person say "owner, 2026-12-22".
 
 Every fact about the game's files is from
@@ -52,11 +54,10 @@ outside `bdo-combo-data`.
 | Choice of the user | File | What changes |
 |---|---|---|
 | always | `UserCache\<account>\gamevariable.xml` | the 40 slot entries of General or of one preset |
-| Overwrite the cooldown slots | the character's `gameVariable.xml` | the `SkillCoolTimeSlot` line of all 20 cooldown slots: the layout's skill, or empty for a slot the layout gives none; and the note (`SkillCoolTimeMemo` line) of an emptied slot's skill is deleted (owner, 2026-12-22) |
+| Overwrite the cooldown slots | the character's `gameVariable.xml` | the `SkillCoolTimeSlot` line of all 20 cooldown slots: the layout's skill, or empty for a slot the layout gives none; and the note (`SkillCoolTimeMemo` line) of an emptied slot's skill is deleted (owner, 2026-12-22); and the note of each skill the layout sets a text for (0050) |
 | Overwrite the quick slots and their keys | the same file | the `QuickSlotData` line of each quick slot the layout gives a skill, and the `ShortcutKey_Action_Key` line of each quick slot that has a key in the layout |
 
-Nothing else is written: no note is written or changed, only deleted as
-above (0041, row 10); not the `.bdcp` pack, not `GameOption.txt` (decision
+Nothing else is written: not the `.bdcp` pack, not `GameOption.txt` (decision
 0002, point 3).
 
 | The user picks | Block | Entries |
@@ -74,9 +75,8 @@ above (0041, row 10); not the `.bdcp` pack, not `GameOption.txt` (decision
 - A change replaces the value of an attribute in its line, or one whole line
   of a quick slot. Every other byte stays: CRLF, tabs, the order of the
   attributes, the lines of every other block.
-- No entry is added. The only lines removed are the notes of emptied
-  cooldown slots ("The skills of the slots"); every other write keeps the
-  number of lines.
+- The only entries added or removed are notes of cooldown slots ("The
+  skills of the slots"); every other write keeps the number of lines.
 
 ## Checks before a write
 
@@ -104,6 +104,8 @@ and refuses with the reason.
 | a skill with no number | "The app does not know the game's number of Ghost Step." |
 | with the cooldown slots: one of the 20 `SkillCoolTimeSlot` lines, `SlotNo` 0 to 19, is missing or is there twice, also one the layout does not use | "The file has no line for C7 (SlotNo 6)." |
 | with the cooldown slots: such a line has no `SkillNo` | "The line of C7 (SlotNo 6) has no SkillNo." |
+| with the cooldown slots: a text of the layout with a character outside plain ASCII, or `"`, `&`, `<`, `>`. The choice is then "not available" with this reason | "The text of Fox Claw has a character the app cannot write into the game: ⇧" |
+| with the cooldown slots: two notes under the number of a text | "The file has 2 notes for one skill (SkillNo 958)." |
 | a slot number the game does not have: a cooldown slot outside 0 to 19, a quick slot outside 1 to 20 | "The layout has a quick slot (number 21) the game does not have." |
 | the same slot twice in the layout | "The layout has Q3 twice." |
 | a skill with `quickslot: false` in a quick slot | "Heart Aiming cannot go in a quick slot." A skill number of a class with no data has no such field and is allowed |
@@ -201,6 +203,7 @@ In `characterFile.ts`. `skills` is the `skills` of the layout's `combos.json`.
 |---|---|---|
 | `applyCooldownSlots(text, layout, skills)` | `SkillCoolTimeSlot SlotNo="n"` of all 20 cooldown slots | `SkillNo`: the skill's number, or `0` for a slot the layout gives no skill |
 | the same | `SkillCoolTimeMemo SkillNo="s"` of a skill taken out of an emptied slot | the line is removed |
+| the same | `SkillCoolTimeMemo SkillNo="n"` of each skill in a cooldown slot with a text in the layout's `inputs` | `Memo`: that text, as it is. A line that is not there is added, in the order of `SkillNo` |
 | `applyQuickSlots(text, layout, skills)` | `Quick… Key="k"` of each quick slot the layout gives a skill; quick slot n is `Key` n − 1 | `QuickSlotSkillData Key SkillNo SkillLevel="1" Position KeyboardKey [Memo]` |
 
 A slot the layout gives no skill is one the layout does not have, or has
@@ -221,6 +224,12 @@ happens to its contents was decided by the owner on 2026-12-22 (0041, rows
   held. The game keeps most notes under another, base number
   (`format.md`), which the app does not know; such a note stays in the
   file. It shows nowhere while its skill is in no slot.
+- A text is written under the skill's `note_no` of `combos.json`, else its
+  `no` ([research-data-files.md](research-data-files.md)). A text written
+  under the number of the slot shows in the game, which moves it to the base
+  number when it closes (`edit-experiments.md`, 2026-12-15 16:46 and 17:16).
+- A skill whose text the layout does not set (the app shows its default)
+  keeps the note the character has.
 - When the last note is deleted, the block becomes
   `<SkillCoolTimeMemo Version="1"/>`, as the game writes a block with no
   note (`format.md`).
@@ -318,8 +327,9 @@ With the folder connected. `readGame`, `applyToGame` in `gameFolder.ts`, and
   folder of its copies is always a new one. So a copy that fails only ever
   removes a folder that this write made.
 - A file whose new text is the same as its old one is not written and gets
-  no copy. With nothing to write at all, the dialog says the files already
-  hold the layout.
+  no copy. With nothing to write at all, the dialog says so, and with a
+  choice off it also says what was not compared
+  ([app-screens.md](app-screens.md), "Applying a layout").
 - After each press of Apply layout, whatever came of it, the files are read
   anew for the next one.
 - A browser writes a file through a temporary one and puts it in place when
@@ -384,6 +394,7 @@ The dialog does not say the first and third rows any more (owner,
 | A block whose notes are all removed, written `<SkillCoolTimeMemo Version="1"/>` | that form is observed on characters with no note; writing it was not tried |
 | A note is matched by its number only | when an emptied slot holds another number of a skill the layout still has in a slot, such as another rank, and a note is kept under that number, that note is deleted though the skill is still placed. Whether the game ever has two numbers of one skill this way is not known |
 | The note of an emptied slot whose skill has another base number | not found, so not deleted. How to find the base number without the game is not known (`format.md`) |
+| A new text for a skill whose base number is not known (no `note_no`, and the game uses another number than `no`), when the character already has a note for it | both notes are in the file until the game closes. Which one the game shows and keeps is not known. After the game moved the note, applying the same layout writes it again |
 | `UISettingPreset0`, `1`, `2` as Preset 1, 2, 3 | fitted by the order only (`format.md`) |
 | A screen other than 3440 × 1440, or a scale other than 1.00 | the rule was fitted on one screen and one scale. How the scale changes a box is taken from the research layout manager |
 | Quick slots 11 to 20: `Index` 110 and 101 to 109, `QuickSlot10` to `QuickSlot19` | fitted by the order of the lines; not confirmed in game |
@@ -404,10 +415,8 @@ these.
   deleted only where the game keeps it under the slot's own skill number;
   one kept under a base number is not found and stays in the file. The
   owner, 2026-12-22: "No problem for now, record it so we don't forget
-  about it". The way to fix it: add the base numbers the research has for
-  19 Succession Ninja skills (`MEMO_KEY` of
-  `scripts/research/ui_write_slots.py`) to `combos.json` as a field, and
-  delete those notes too. A class with no such numbers keeps the limit.
+  about it". The way to fix it: `combos.json` now has the base numbers
+  (`note_no`); delete the notes under them too. A class with no such numbers keeps the limit.
 - A cooldown slot the layout gives another skill keeps the note of the
   skill it held before. The other option deletes that note too.
 - The open questions of Import my keybinds are in
@@ -434,9 +443,8 @@ these.
   not known. Default: both are kept (row 11).
 - Putting a copy of a game file back. Default: the app has no way to; the
   user copies the file back by hand (row 9).
-- The input guide (`SkillCoolTimeMemo`). Default: no note is written or
-  changed; one is only deleted, for an emptied cooldown slot (rows 10 and
-  20). The other option writes the layout's own texts as notes, which needs
-  the base numbers.
+- The input guide: only texts the layout itself sets are written
+  ([0050](decisions/0050-apply-writes-the-input-guide.md)). The other option
+  also writes the defaults the app shows.
 - A `ShortcutKey` block of version 14. Default: refused (row 17).
 - The terms of service (decision 0002) are still not settled.

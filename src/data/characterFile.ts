@@ -23,7 +23,7 @@ import {
 } from './layoutEditing.ts'
 import { canBeSet, sameKey, type SlotKey, type SlotKeys } from './quickSlotKeys.ts'
 import type { Layout, LayoutSlot } from './researchData.ts'
-import { noNumberText, slotSkillNumber, type Skills } from './skillNumbers.ts'
+import { noNumberText, noteNumber, slotSkillNumber, type Skills } from './skillNumbers.ts'
 
 /** The blocks of a character's file the app writes into, with the only version it knows. */
 const VERSIONS = {
@@ -198,19 +198,87 @@ function withoutNotes(lines: string[], at: Block, numbers: ReadonlySet<number>):
   return lines.filter((_, i) => !gone.has(i))
 }
 
+/** The input guide texts the layout itself sets for the skills of its cooldown slots. */
+export function layoutNotes({
+  cd,
+  inputs,
+}: Pick<Layout, 'cd' | 'inputs'>): { skill: string; text: string }[] {
+  return cd.flatMap(({ skill }) => {
+    const text = skill === null ? undefined : inputs?.[skill]
+    return skill !== null && text ? [{ skill, text }] : []
+  })
+}
+
+/**
+ * Why a text of the layout cannot be written: only plain ASCII shows right
+ * in the game (format.md), and `"`, `&`, `<` and `>` belong to the file's form.
+ */
+export function noteProblem(
+  layout: Pick<Layout, 'cd' | 'inputs'>,
+  skills: Skills,
+): string | undefined {
+  for (const { skill, text } of layoutNotes(layout)) {
+    const wrong = [...text].find((one) => !/^[ -~]$/.test(one) || '"&<>'.includes(one))
+    if (wrong) {
+      return `The text of ${skills[skill]?.name ?? skill} has a character the app cannot write into the game: ${wrong}`
+    }
+  }
+  return undefined
+}
+
+/** The lines with these notes, by skill number. Every other note stays; the block stays sorted. */
+function withNotes(
+  lines: readonly string[],
+  notes: ReadonlyMap<number, string>,
+): { lines: string[] } | { refused: string } {
+  const out = [...lines]
+  if (notes.size === 0) return { lines: out }
+  const start = findBlocks(out, 'SkillCoolTimeMemo')[0]
+  const end = out[start.first].endsWith('\r') ? '\r' : ''
+  if (start.first === start.last) {
+    const block = `<SkillCoolTimeMemo Version="${start.version}">${end}`
+    out.splice(start.first, 1, block, `</SkillCoolTimeMemo>${end}`)
+  }
+  for (const [number, text] of notes) {
+    const at = findBlocks(out, 'SkillCoolTimeMemo')[0]
+    const line = `\t<SkillCoolTimeMemo SkillNo="${number}" Memo="${text}"/>${end}`
+    const found = entryLines(out, at, `SkillCoolTimeMemo SkillNo="${number}"`)
+    if (found.length > 1) {
+      return { refused: `The file has ${found.length} notes for one skill (SkillNo ${number}).` }
+    }
+    if (found.length === 1) {
+      out[found[0]] = line
+      continue
+    }
+    const after = entryLines(out, at, 'SkillCoolTimeMemo SkillNo="').find(
+      (i) => Number(attribute(out[i], 'SkillNo')) > number,
+    )
+    out.splice(after ?? at.last, 0, line)
+  }
+  return { lines: out }
+}
+
 /**
  * The character's file with the layout's skills in its cooldown slots, and
  * every other cooldown slot empty (`SkillNo="0"`), its note deleted: the
  * positions hide such a slot (decision 0014, point 1), and the owner decided
  * on 2026-12-22 that it is emptied too. The note of a skill the layout still
  * has in a slot stays: the game keeps a note for the skill, not the slot.
+ * The texts the layout sets are then written as notes, the game's input guide
+ * (decision 0050); a skill with no text of its own keeps its note.
  */
-export function applyCooldownSlots(text: string, layout: Pick<Layout, 'cd'>, skills: Skills): Changed {
+export function applyCooldownSlots(
+  text: string,
+  layout: Pick<Layout, 'cd' | 'inputs'>,
+  skills: Skills,
+): Changed {
   if (duplicates({ cd: layout.cd, qs: [] }).length > 0) {
     return { refused: 'The layout has the same skill in two cooldown slots.' }
   }
   const wanted = numbers(layout.cd, 'cd', skills)
   if ('refused' in wanted) return wanted
+  const badText = noteProblem(layout, skills)
+  if (badText) return { refused: badText }
   const lines = splitLines(text)
   const [problem] = blockProblems(lines, {
     SkillCoolTimeSlot: VERSIONS.SkillCoolTimeSlot,
@@ -232,9 +300,14 @@ export function applyCooldownSlots(text: string, layout: Pick<Layout, 'cd'>, ski
     if (number === 0 && old > 0) emptied.add(old)
   }
   for (const number of wanted.bySlot.values()) emptied.delete(number)
-  return {
-    text: joinLines(withoutNotes(lines, findBlocks(lines, 'SkillCoolTimeMemo')[0], emptied)),
+  const notes = new Map<number, string>()
+  for (const { skill, text: note } of layoutNotes(layout)) {
+    const number = noteNumber(skill, skills)
+    if (number !== undefined) notes.set(number, note)
   }
+  const kept = withoutNotes(lines, findBlocks(lines, 'SkillCoolTimeMemo')[0], emptied)
+  const written = withNotes(kept, notes)
+  return 'refused' in written ? written : { text: joinLines(written.lines) }
 }
 
 /**
