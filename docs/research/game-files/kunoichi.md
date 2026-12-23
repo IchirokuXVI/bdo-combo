@@ -20,7 +20,7 @@ Nothing is listed by hand. `ui_skillgroup_combat.bss`,
 every class: each skill with its ranks in order. `skillfusionslotlist.bss`
 holds the enhanced skills a class can choose. Only the last rank counts. A
 skill that needs the passive Succession: Lament of Silence is Succession; one
-of the awakening window, or called Absolute, is Awakening; the others belong
+of the awakening window that costs skill points, or called Absolute, is Awakening; the others belong
 to both unless a newer version replaces them.
 
 The first version of this file, committed before the comparison (`ec19dd8`),
@@ -37,14 +37,14 @@ classes.
 
 | | Kunoichi Succession | Kunoichi Awakening | Ninja Succession | Ninja Awakening |
 |---|---|---|---|---|
-| active skills | 52 | 69 | 54 | 69 |
-| with damage | 32 | 47 | 35 | 47 |
-| hits explained | 29 | 45 | 35 | 45 |
-| hits not explained | 3 | 2 | 0 | 2 |
-| with ways into other skills | 31 | 46 | 34 | 46 |
-| starts (slow, fast, other) | 44 | 63 | 46 | 78 |
-| pairs "start of A into B" with a way in | 1085 | 1554 | 1309 | 1818 |
-| of them only with a condition that could not be judged | 42 | 60 | 44 | 73 |
+| active skills | 56 | 69 | 57 | 69 |
+| with damage | 34 | 47 | 37 | 47 |
+| hits explained | 31 | 45 | 36 | 45 |
+| hits not explained | 3 | 2 | 1 | 2 |
+| with ways into other skills | 33 | 46 | 36 | 46 |
+| starts (slow, fast, other) | 46 | 63 | 48 | 78 |
+| pairs "start of A into B" with a way in | 1099 | 1554 | 1327 | 1818 |
+| of them only with a condition that could not be judged | 43 | 60 | 45 | 73 |
 
 Ninja's numbers are the same script's, in [`ninja.json`](ninja.json). Both were
 built again when the script learned the other classes; what changed is in
@@ -80,8 +80,9 @@ Opened only after `ec19dd8`.
 | Frame Atlas (S28) | 7 pieces of Tendon Cutter and Wheel of Wrath: same frames, speeds and times, so the same gaps. The rest was not compared |
 | the time rule against the lengths stored in her file | 4,464 of 4,468; 68 with slow motion left out |
 
-Elvia: Melting Moon is in the awakening window and plays an awakening piece,
-but nothing in its row forbids Succession. Which specs can use it is `unverified`.
+Elvia: Melting Moon is in the awakening window and plays an awakening piece. It
+costs no skill points, so the data gives it to both specs
+([`classes.md`](classes.md), "Awakening skills in Succession").
 
 ### Footage of Succession
 
@@ -268,6 +269,7 @@ end, with nothing cutting it.
 | 1658 | Ninjutsu: Black Moonlight V | 22 | 4116% x2 | same | 136 |
 | 1666 | Shadow Slash V | 0 | 1428% x1 | same | 64 |
 | 2079 | Hidden Dagger Jutsu | 15 | 5028% x2 | not explained | 159, 126 |
+| 2139 | Sah Chakram Training V | 0 | 2040% x1, 2040% x1, 2040% x1 | each tooltip line alone | 282 |
 | 2754 | Ninjutsu: Sinew Cut | 30 | 839% x6, 1133% x3 | same, line by line, by its summon | 111 |
 | 2809 | Assassin's Trail | 20 | 1982% x2 | same, line by line, by its summon | 85 |
 | 2810 | Ninjutsu: Heart Snatch | 30 | 3112% x2 | same | 63 |
@@ -286,6 +288,7 @@ end, with nothing cutting it.
 | 4662 | Prime: Shadow Explosion | 8 | 7030% x3 | same | 137 |
 | 4663 | Prime: Danse Macabre | 11 | 5152% x2, 7484% x2 | same, line by line | 301, 301 |
 | 4664 | Prime: Wheel of Wrath | 7 | 3368% x2, 3368% x2, 4032% x2, 10478% x2 | not explained | 141 |
+| 6132 | Elvia: Melting Moon | 15 | 4699% x5 | same | 202 |
 
 ## Awakening: skills with damage
 

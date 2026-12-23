@@ -8,9 +8,9 @@ The cache needs the class's action file and those of its summons (game_files_rea
 
 Skills are found, not listed by hand: the class's skill window, each skill at
 its last rank, and the enhanced skills it can choose. A skill that needs the
-succession passive belongs to Succession; one of the awakening window, or
-called Absolute, to Awakening; the rest to both unless a
-later version replaces it. The output holds our own numbers: costs, damage
+succession passive belongs to Succession; one of the awakening window that
+costs skill points, or called Absolute, to Awakening; the rest to both unless
+a later version replaces it. The output holds our own numbers: costs, damage
 lines, effects, the pieces of every start, hits, and for every other skill the
 piece and frame it can first be cut at. Values that do not depend on attack
 speed are stored; times are worked out from them.
@@ -31,7 +31,7 @@ import sys
 from pathlib import Path
 
 import game_files_lib
-from game_files_lib import (CLASS_FILES, LEARNED, PLAYER, Chart, buff_damage, doubts, gated, goes_on, hits, is_own, is_wait, landing, last_frame, next_skill, own_next, plain, route,
+from game_files_lib import (CLASS_FILES, LEARNED, PLAYER, Chart, buff_damage, doubts, gated, goes_on, hits, is_own, is_wait, landing, last_frame, next_skill, open_for, own_next, plain, route,
                             terms, time_to, tooltip, u32, used_skill, ways_out)
 
 cache, CLASS, target = Path(sys.argv[1]), int(sys.argv[2]), Path(sys.argv[3])
@@ -109,12 +109,21 @@ def numbers_of(n):
     return frozenset({n} | helpers)
 
 
-def line_of(h, n):
-    """The damage line of a hit; for damage stored as a buff, the place of its percentage in the tooltip, 0 = not there."""
-    if h["line"] != 255:
-        return h["line"]
-    percents = [float(x) for x in dict.fromkeys(x[0] for x in damage_lines(n))]
-    return next((percents.index(p) + 1 for p in buff_damage(h) if p in percents), 0)
+@functools.cache
+def lines_of(n):
+    """The percentages the line numbers of a skill's attacks count: without those that only its summons' damage buffs have."""
+    percents = list(dict.fromkeys(x[0] for x in damage_lines(n)))
+    by_buff = {f"{p:g}" for _, other, _ in summons_of(n) for piece in other.pieces for h in hits(piece) if h["skill"] in numbers_of(n) for p in buff_damage(h)}
+    return [p for p in percents if f"{float(p):g}" not in by_buff] or percents
+
+
+def percent_of(h, n):
+    """The tooltip percentage a hit does, or None. Lines above the number of percentages repeat
+    them, for the cooldown or another version of the skill."""
+    if h["line"] == 255:
+        return next((x[0] for x in damage_lines(n) if float(x[0]) in buff_damage(h)), None)
+    lines = lines_of(n)
+    return lines[(h["line"] - 1) % len(lines)] if lines else None
 
 
 @functools.cache
@@ -122,10 +131,17 @@ def summon_chart(name):
     return Chart(cache, name) if (cache / f"{name}.pickle").exists() else None
 
 
+@functools.cache
 def summons_of(n):
-    """[(character number, its chart, its AI states)]: buffs of type 18 call a character."""
-    out = {}
-    for b in S[n, 1]["buffs"]:
+    """[(character number, its chart, its AI states)]: buffs of type 18 call a character. They are the
+    skill's own, or those another skill, such as a passive, gives during its pieces."""
+    out, buffs = {}, list(S[n, 1]["buffs"])
+    for piece in route(chart, first_piece(n)) if first_piece(n) else []:
+        for h in hits(piece):
+            if h["flags"] == 1 and h["skill"] != n and (h["skill"], 1) in S and open_for(h["sets"], h["skill"]):
+                kept = S[h["skill"], 1]["buffs"]
+                buffs += [kept[i] for i in h["slots"] if i < len(kept)]
+    for b in buffs:
         buff = tables["buffs"].get(b)
         if buff and buff["effect_type"] == 18 and buff["param_1"] in tables["summons"]:
             name, ai = tables["summons"][buff["param_1"]]
@@ -144,6 +160,8 @@ for n in skills:
             replaced_by[old].add(n)
 specs = {"succession": [], "awakening": []} if PASSIVE else {"ascension": []}
 AWAKENING = {n for n in skills if WINDOW[n] == "awakening"}
+# Skills of the awakening window that cost no skill points are given, also to Succession.
+FREE = {n for n in AWAKENING if not S[n, 1]["points"] and not name_of(n).startswith("Core: ")}
 for n in sorted(skills):
     newer = replaced_by[n]
     if not PASSIVE:
@@ -152,7 +170,9 @@ for n in sorted(skills):
         continue
     prime = PASSIVE in needs[n] or name_of(n).startswith("Prime:")
     absolute = name_of(n).startswith("Absolute:")
-    if not n in AWAKENING and not absolute and not any(PASSIVE in needs[m] or not name_of(m).startswith("Absolute:") for m in newer):
+    if n in FREE:
+        specs["succession"].append(n)
+    elif n not in AWAKENING and not absolute and not any(PASSIVE in needs[m] or not name_of(m).startswith("Absolute:") for m in newer):
         specs["succession"].append(n)
     if not prime and not any(not (PASSIVE in needs[m]) for m in newer):
         specs["awakening"].append(n)
@@ -210,10 +230,11 @@ def damage_lines(n):
     """[(percent, hits, most hits, times the line counts)] of the tooltip."""
     out = []
     for x in tooltip(S[n, 1]["script"], LINES):
-        m = re.search(r"([\d.]+)% ?x ?(\d+)(?:.*?max (\d+) hits)?", x)
+        m = re.search(r"([\d.]+)% ?x ?(\d+)(?:.*?max (\d+) hits)?|damage ([\d.]+)% (\d+)(?:, max (\d+) hits)?", x)
         if m:
+            m = m.groups() if m[1] else m.groups()[3:]
             named = re.search(r"\battacks ([\d, and&]+?) ?damage", x, re.I)
-            out.append((m[1], int(m[2]), int(m[2]) * int(m[3] or 1), len(re.findall(r"\d+", named[1])) if named else 1))
+            out.append((m[0], int(m[1]), int(m[1]) * int(m[2] or 1), len(re.findall(r"\d+", named[1])) if named else 1))
     return out
 
 
@@ -223,14 +244,14 @@ tooltip_most = lambda n: sum(most for _, _, most, _ in damage_lines(n))  # noqa:
 
 def reachable(name, own, by_line=None):
     """{number of hits: pieces} over every way to go on inside the skill by key, hold or hit.
-    With `by_line`, the skill's number, the number is a tuple of (damage line, hits)."""
+    With `by_line`, the skill's number, the number is a tuple of (percentage, hits)."""
     best, waiting, steps = {}, [(name, (), ())], 0
     while waiting and steps < 3000:
         name, path, total = waiting.pop()
         steps += 1
         piece = chart.by_name[name][0]
-        total, path = total + tuple(line_of(h, by_line) if by_line else 1 for h in landing(piece, own) if h["frame"] <= last_frame(piece)), (*path, name)
-        best.setdefault(tuple(sorted(collections.Counter(total).items())) if by_line else len(total), path)
+        total, path = total + tuple(percent_of(h, by_line) if by_line else 1 for h in landing(piece, own) if h["frame"] <= last_frame(piece)), (*path, name)
+        best.setdefault(tuple(sorted(collections.Counter(total).items(), key=str)) if by_line else len(total), path)
         if len(path) < 9:
             for after in [goes_on(piece), *branches(piece)]:
                 if after and after in chart.by_name and after not in path and not is_wait(after) and not re.search("Party|JUMP|WALL|STANCE", after):
@@ -239,11 +260,11 @@ def reachable(name, own, by_line=None):
 
 
 def summon_ways(n):
-    """What the skill's summons can land, as tuples of (damage line, hits): along their AI script, and all of it at once."""
+    """What the skill's summons can land, as tuples of (percentage, hits): along their AI script, and all of it at once."""
     own, out = numbers_of(n), set()
-    count = lambda lines: tuple(sorted(collections.Counter(lines).items()))  # noqa: E731
+    count = lambda lines: tuple(sorted(collections.Counter(lines).items(), key=str))  # noqa: E731
     for _, other, states in summons_of(n):
-        lines = {p.name: tuple(line_of(h, n) for h in landing(p, own) if h["frame"] <= last_frame(p)) for p in other.pieces}
+        lines = {p.name: tuple(percent_of(h, n) for h in landing(p, own) if h["frame"] <= last_frame(p)) for p in other.pieces}
         out |= {count(sum(lines.values(), ()))} | {count(v) for v in lines.values()}
         waiting, steps = [(state, (), ()) for state in list(states)[:1]], 0
         while waiting and steps < 3000:
@@ -265,11 +286,10 @@ def by_line(n, starts):
     percents = list(dict.fromkeys(x[0] for x in lines))
     from_class = {w for k in starts for w in reachable(k, own, n)}
     from_summon = summon_ways(n)
-    ways = from_class | from_summon | {tuple(sorted((collections.Counter(dict(a)) + collections.Counter(dict(b))).items())) for a in from_class for b in from_summon}
+    ways = from_class | from_summon | {tuple(sorted((collections.Counter(dict(a)) + collections.Counter(dict(b))).items(), key=str)) for a in from_class for b in from_summon}
     verdict, seen = "sum", {}
-    for i, percent in enumerate(percents):
-        # Lines above the number of percentages repeat them, for the cooldown or another version of the skill.
-        found = {sum(v for line, v in w if line and (line - 1) % len(percents) == i) for w in ways} - {0}
+    for percent in percents:
+        found = {dict(w).get(percent, 0) for w in ways} - {0}
         seen[percent] = sorted(found)
         same = [x for x in lines if x[0] == percent]
         least, most = sum(x[1] * x[3] for x in same), sum(x[2] * x[3] for x in same)
@@ -293,7 +313,7 @@ for spec, numbers in specs.items():
     ranks = {n: ranks[-1] for part in ("combat", "awakening", "enhanced") for _, ranks in tables["windows"].get((CLASS, part), []) for n in ranks}
     of_succession = lambda n: n == PASSIVE or PASSIVE in ancestors(n)  # noqa: E731
     PLAYER["knows"] = {n for n, last in ranks.items() if spec == "ascension" or (spec == "succession") == of_succession(n) or not (
-        of_succession(n) or WINDOW.get(last) == "awakening" or name_of(n).startswith("Absolute:"))}
+        of_succession(n) or WINDOW.get(last) == "awakening" and last not in FREE or name_of(n).startswith("Absolute:"))}
     # The skill that starts each spec is in no window: "Succession: ..." (PASSIVE) or "Awakening: ...".
     PLAYER["cores"] = {n for n in ranks if name_of(n).startswith("Core: ")}
     PLAYER["knows"] -= PLAYER["cores"]
@@ -308,7 +328,7 @@ for spec, numbers in specs.items():
         kept = [tables["buffs"][b] for b in s["buffs"] if b]
         data[n] = {
             "name": name_of(n), "cooldown": s["cooldown_ms"] / 1000, "mp": s["mp"], "stamina": s["stamina"], "hp": s["hp"],
-            "damage": [[float(m[1]), int(m[2])] for x in tooltip(s["script"], LINES) if (m := re.search(r"([\d.]+)% ?x ?(\d+)", x))],
+            "damage": [[float(x[0]), x[1]] for x in damage_lines(n)],
             "crit": sum(int(m[1]) for x in tooltip(s["script"], LINES) if (m := re.match(r"Critical Hit Rate \+(\d+)%", x))),
             "tooltip_hits": tooltip_hits(n), "quick_slot_only": n in quick_only,
             "buffs": [{"type": b["effect_type"], "params": [b[f"param_{i}"] for i in range(1, 5)], "ms": b["duration_ms"], "group": b["group"], "level": b["level"]} for b in kept],

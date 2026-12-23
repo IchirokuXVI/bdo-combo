@@ -57,6 +57,10 @@ character's action file (in `pc_summon/`) and its AI script, which says in
 which order it acts. The attacks are in that action file. 228 characters have an
 action file in that folder; the scripts of 121 were read.
 
+Another skill can call it: Agent's passive Prime: Hexround Reaper gives such a
+buff during Mozambique Drill, and its summon does the "Split attack" and "Focused
+attack" of that skill's tooltip. Those percentages have no line number.
+
 ## Skill cores
 
 The awakening window holds a class's cores ("Core: Wraith Round"): four to

@@ -1,5 +1,8 @@
 {
  "every class": {
   "3559 damage only here": "every class has this skill; our saved tooltips leave it out"
+ },
+ "agent-succession": {
+  "9985 damage only in ours": "a passive: its summon does this damage during other skills, where it is counted"
  }
 }

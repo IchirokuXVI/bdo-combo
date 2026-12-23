@@ -44,6 +44,12 @@ could not be judged, such as a buff, or a skill left unlearned.
 | by its summon | the attacks are those of a summoned character |
 | with a buff on | only with a buff the attack asks for |
 
+**Awakening skills in Succession.** The files do not say which skills of the
+awakening window Succession keeps. 52 of them cost no skill points, counted
+over the 26 classes with two specs, and 49 of those are in our saved Succession
+tooltips; of the 643 that cost points, 19 are. So the data gives the free ones
+to both specs, and leaves the 19 out of Succession, `unverified`.
+
 The player taken: every skill of the spec learned at its last rank, no core,
 every skill off cooldown, no buff on, on foot. A variable the game keeps counts as
 0 unless a piece on the way sets it.
@@ -107,6 +113,7 @@ differs, in all four specs:
 | 402 ways are marked unsure | they were there before, without the mark |
 | 206 ways lead to another start of the same skill at the same time | starts on a horse, of an earlier rank or of the other spec are no longer taken |
 | a few starts fewer, or more (18 skills) | the same |
+| Succession has 3 (Ninja) and 4 (Kunoichi) skills more | awakening skills that cost no points: above |
 | Death's Descent goes on to its landing | leaps are followed to the ground |
 
 The checks with footage and the older scripts give the same output, line for
