@@ -27,6 +27,7 @@ was tested with footage of Ninja and Kunoichi only.
 | [Guardian Succession](guardian-succession.md) | 51 | 34 | 33 | 34 | 1559 | 239 |
 | [Lahn Succession](lahn-succession.md) | 55 | 36 | 36 | 36 | 1390 | 103 |
 | [Witch Succession](witch-succession.md) | 79 | 52 | 47 | 52 | 3210 | 204 |
+| [Dark Knight Succession](dark-knight-succession.md) | 57 | 37 | 37 | 36 | 1367 | 50 |
 
 "Unsure": every way from that start into the other skill needs a condition that
 could not be judged, such as a buff, or a skill left unlearned. In 43 of the 47 specs
