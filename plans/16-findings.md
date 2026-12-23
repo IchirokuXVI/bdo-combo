@@ -6,8 +6,8 @@ as they can be without more footage. The other classes have started, on branch
 
 ## Report
 
-**Other classes: 17 of 54 specs are done.** The number of hits agrees with the
-tooltip, or is explained, for 687 of their 700 skills with damage. The table
+**Other classes: 18 of 54 specs are done.** The number of hits agrees with the
+tooltip, or is explained, for 736 of their 749 skills with damage. The table
 "Coverage per class" has each spec, and every other difference with our saved
 tooltips has a reason in the spec's own page. Their times are estimates: nobody
 has filmed them for this.
@@ -103,7 +103,8 @@ Numbers fitted on the old recordings only, then tested on the new one.
 | Woosa Awakening | 42 | 42 | 42 | no |
 | Musa Awakening | 59 | 59 | 59 | no |
 | Lahn Awakening | 51 | 51 | 51 | no |
-| 37 specs of the other classes | not started | | | |
+| Nova Awakening | 49 | 49 | 49 | no |
+| 36 specs of the other classes | not started | | | |
 
 ### What is missing
 
@@ -156,7 +157,7 @@ Maehwa S, Hashashin A, Valkyrie A, Archer, Warrior S, Striker S, Mystic S,
 Maehwa A, Corsair A, Sage S, Valkyrie S, Tamer A, Tamer S, Ranger S, Corsair S,
 Musa S, Hashashin S.
 
-Now: Nova Awakening. For each spec: build and check it, explain every
+Now: Sage Awakening. For each spec: build and check it, explain every
 difference in `differences.json`, commit, then update this file.
 
 ## Done
