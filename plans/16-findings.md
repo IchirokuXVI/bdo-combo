@@ -39,7 +39,7 @@ The plan's limit is 90% of pairs within 2 frames or 5%.
 Numbers fitted on the old recordings only, then tested on the new one.
 
 - **The rule for times works.** Red Rain and Moon Dive are predicted within
-  1.4 frames at all three attack speeds.
+  1.6 frames at all three attack speeds.
 - **Frame Atlas has the same data as we do, and the same two problems.** In the
   problem skills all 15 pieces and 21 times are equal. It did give the clues
   for both.
