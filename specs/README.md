@@ -77,5 +77,6 @@ Research findings are not specs. They live in
 | [0050](decisions/0050-apply-writes-the-input-guide.md) | Applying a layout writes its input guide texts | accepted |
 | [0051](decisions/0051-full-screen-fills-the-window-and-short-inputs.md) | The full screen fills the window, and inputs on a layout are short | accepted |
 | [0052](decisions/0052-apply-writes-short-inputs.md) | Applying a layout writes inputs short, as the picture draws them | accepted |
+| [0053](decisions/0053-turning-buffs-into-damage.md) | A buff becomes a damage gain through the community PvE formula; the user may enter total AP and zone | accepted |
 
 Template: [decisions/TEMPLATE.md](decisions/TEMPLATE.md)
