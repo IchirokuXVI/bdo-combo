@@ -29,8 +29,8 @@ class Chart:
 
     def __init__(self, cache, name):
         cache = Path(cache)
-        self.shared = pickle.loads((cache / "shared.pickle").read_bytes())
         self.data = pickle.loads((cache / f"{name}.pickle").read_bytes())
+        self.shared = self.data.get("own") or pickle.loads((cache / "shared.pickle").read_bytes())
         self.pieces = []
         self.by_hash = collections.defaultdict(list)
         self.by_name = collections.defaultdict(list)
@@ -45,7 +45,7 @@ class Chart:
 class Piece:
     def __init__(self, chart, package, action, tables):
         self.chart, self.package, self.action, self.branches = chart, package, action, tables[2]
-        e = self.element = chart.shared["groups"][action["element_group_key"]][action["element_index"]]
+        e = self.element = action.get("element") or chart.shared["groups"][action["element_group_key"]][action["element_index"]]
         p = self.params = e["params"]
         self.name = e["name"]
         self.animation = e["animation"]
@@ -350,21 +350,21 @@ def time_at(pieces, index, frame, speed=0.0, per_piece=0.0):
     return done + time_to(pieces[index], frame, speed) + per_piece
 
 
-def next_skill(chart, pieces, skill, first_piece=None, class_no=None, speed=0.0, per_piece=0.0, wanted=None):
+def next_skill(chart, pieces, skill, first_piece=None, class_no=None, speed=0.0, per_piece=0.0, wanted=None, own=None):
     """The earliest way from a route into a skill.
 
     `wanted` attacks land first (None = all). A skill used from a quick slot
     has no transition of its own: give its first piece in `first_piece`.
     Returns (time in 60ths, piece index, frame, target piece, attacks landed) or None.
     """
-    total = landed_before(pieces, len(pieces), 0)
+    total = landed_before(pieces, len(pieces), 0, own)
     wanted = total if wanted is None else min(wanted, total)
     best = None
     for index, a, b, target, rest, _ in follow_ups(chart, pieces, None if first_piece else skill, class_no, bool(first_piece)):
         end = last_frame(pieces[index])
         frame = end if 1 in rest[0] else a
-        need = [h["frame"] for h in landing(pieces[index])]
-        missing = wanted - landed_before(pieces, index, 0)
+        need = [h["frame"] for h in landing(pieces[index], own)]
+        missing = wanted - landed_before(pieces, index, 0, own)
         if missing > len(need):
             continue
         if missing > 0:
@@ -373,7 +373,7 @@ def next_skill(chart, pieces, skill, first_piece=None, class_no=None, speed=0.0,
             continue
         time = time_at(pieces, index, frame, speed, per_piece)
         if best is None or time < best[0] - 1e-9:
-            best = (time, index, frame, first_piece or target, landed_before(pieces, index, frame))
+            best = (time, index, frame, first_piece or target, landed_before(pieces, index, frame, own))
     return best
 
 
@@ -382,18 +382,41 @@ def ready(sets):
     return not gated(sets) or any(not s[0] and s[1] and all(c[0] == 18 for c in s[1]) for s in sets)
 
 
-def landing(piece):
+LEARNED = set()  # passives at their highest rank: a script may fill it
+
+
+def open_for(sets, own):
+    """Is an event played for a character who uses skill `own`, off cooldown, with every passive learned?
+
+    True when one condition set holds. A condition of another kind makes the
+    set count as not met.
+    """
+    def met(kind, op, value):
+        return {17: True, 18: value == own or value in LEARNED, 19: False, 20: value != own}.get(kind, False)
+
+    return not gated(sets) or any(not s[0] and s[1] and all(met(c[0], *_first(c)) for c in s[1]) for s in sets)
+
+
+def _first(condition):
+    kind = condition[0]
+    a, b, _ = unpack(condition)[1:]
+    return (b, a) if kind in (17, 18, 19, 20) else (a, b)
+
+
+def landing(piece, own=None):
     """The attacks of a piece that land while the skill is off cooldown, in order.
 
-    Flag 512 = hits enemies, 16 = one enemy only; line 255 = a buff, no damage.
+    With `own` only the attacks of that skill number are counted; without it
+    every attack is. Flag 512 = hits enemies, 16 = one enemy only; line 255 =
+    a buff, no damage.
     """
-    return [h for h in hits(piece) if (h["flags"] & 512 or h["flags"] == 16) and h["line"] != 255
-            and h["frame"] >= piece.start and ready(h["sets"])]
+    return [h for h in hits(piece) if (h["flags"] & 512 or h["flags"] == 16) and h["line"] != 255 and h["frame"] >= piece.start
+            and (ready(h["sets"]) if own is None else h["skill"] == own and open_for(h["sets"], own))]
 
 
-def landed_before(pieces, index, frame):
-    count = sum(1 for p in pieces[:index] for h in landing(p) if h["frame"] <= last_frame(p))
-    return count + (sum(1 for h in landing(pieces[index]) if h["frame"] < frame) if index < len(pieces) else 0)
+def landed_before(pieces, index, frame, own=None):
+    count = sum(1 for p in pieces[:index] for h in landing(p, own) if h["frame"] <= last_frame(p))
+    return count + (sum(1 for h in landing(pieces[index], own) if h["frame"] < frame) if index < len(pieces) else 0)
 
 
 def plain(text):

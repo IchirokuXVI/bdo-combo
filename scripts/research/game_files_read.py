@@ -29,6 +29,8 @@ sys.path[:0] = [str(parser_dir), str(parser_dir / "handlers")]
 
 import _paac.events as ev  # noqa: E402
 import _paac.packages as packages  # noqa: E402
+import _paac.parser as parser  # noqa: E402
+import _paac.sections as sections  # noqa: E402
 from _paac.layouts import LAYOUT_5  # noqa: E402
 from _paac.parser import parse_chart  # noqa: E402
 from _paac.reader import ChartReader  # noqa: E402
@@ -123,11 +125,26 @@ def read_class(name):
             branches.append((index, [r.raw(10) for _ in range(r.count())], r.string()))
         tables.append((keys, pairs, branches))
 
+    # The charts of summoned things hold their own conditions, events and
+    # elements; keep them whole too.
+    own = {"conditions": [], "events": []}
+
+    def keep_condition(r):
+        own["conditions"].append(condition_record(r))
+        return {}
+
+    def keep_events(r, _):
+        own["events"] = [event(r) for _ in range(r.short_count())]
+        return len(own["events"])
+
     packages._skip_package_tables = keep
+    packages.read_element = lambda r, _: element(r)
+    sections.read_condition_record = keep_condition
+    parser.skip_events = keep_events
     data = (files / name).read_bytes()
     chart = parse_chart(data, name)
     return {"packages": [(p.package_path, p.actions) for p in chart.packages], "tables": tables[-len(chart.packages):],
-            "strings": chart.strings}
+            "strings": chart.strings, "own": own if own["events"] else None}
 
 
 for what in sys.argv[4:]:
