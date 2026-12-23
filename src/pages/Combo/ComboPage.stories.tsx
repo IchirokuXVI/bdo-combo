@@ -69,7 +69,7 @@ const noFolder: PageKeyCharacters = {
 // The game's folder as Apply layout reads it. Made up, as in the Library's stories.
 const apply: PageApply = {
   // C1's layout: 18 cooldown slots and 13 quick slots.
-  facts: { shown: 31, cooldownSlots: 18, quickSlots: 13, keys: 0 },
+  facts: { shown: 31, cooldownSlots: 18, quickSlots: 13, keys: 0, texts: 0 },
   cannot: false,
   characterIds: [],
   characters: [],
