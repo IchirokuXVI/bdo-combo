@@ -151,13 +151,15 @@ def problems():
                     out.append(f'{cls}: {code} is a part of a skill and must not have quickslot')
             elif not isinstance(s.get('quickslot'), bool):
                 out.append(f'{cls}: {code}: quickslot must be true or false')
-            for k in ('no', 'quick_no'):
+            for k in ('no', 'quick_no', 'note_no'):
                 if k in s and 'of' in s:
                     out.append(f'{cls}: {code} is a part of a skill and must not have {k}')
                 elif k in s and (not isinstance(s[k], int) or isinstance(s[k], bool) or s[k] < 1):
                     out.append(f'{cls}: {code}: {k} must be a whole number above 0')
             if 'quick_no' in s and (s.get('quickslot') is not True or s.get('no') in (None, s['quick_no'])):
                 out.append(f'{cls}: {code}: quick_no is only for a quickslot skill whose no differs')
+            if 'note_no' in s and s.get('no') in (None, s['note_no']):
+                out.append(f'{cls}: {code}: note_no is only for a skill whose no differs')
         ids = [c['id'] for c in f['combos']]
         for x in sorted({i for i in ids if ids.count(i) > 1}):
             out.append(f'{cls}: combo id {x} used twice')

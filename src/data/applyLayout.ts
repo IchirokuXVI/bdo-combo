@@ -13,6 +13,8 @@ import {
   applyKeys,
   applyQuickSlots,
   checkCharacterFile,
+  layoutNotes,
+  noteProblem,
 } from './characterFile.ts'
 import { fromBytes, toBytes } from './gameFileText.ts'
 import { duplicates, type Spacing } from './layoutEditing.ts'
@@ -24,7 +26,7 @@ export type ApplyChoices = {
   target: GameLayout
   spacing: Spacing
   screen: Screen
-  /** Also the skills of the cooldown slots of a character. */
+  /** Also the skills of the cooldown slots of a character, and the layout's own texts for them. */
   cooldown: boolean
   /** Also the skills of its quick slots, and their keys. */
   quick: boolean
@@ -74,7 +76,9 @@ export type ApplyFacts = {
   quickSlots: number
   /** Quick slots with a key in the layout. */
   keys: number
-  /** Why the cooldown slots cannot be written: a skill with no number. */
+  /** Cooldown slots with a text the layout sets. */
+  texts: number
+  /** Why the cooldown slots cannot be written: a skill with no number, or a text the game cannot hold. */
   noCooldown?: string
   /** The same for the quick slots. */
   noQuick?: string
@@ -93,7 +97,8 @@ export function applyFacts({ layout, skills }: ApplyLayout): ApplyFacts {
     cooldownSlots,
     quickSlots,
     keys: Object.keys(layout.keys ?? {}).length,
-    noCooldown: reason('cd'),
+    texts: layoutNotes(layout).length,
+    noCooldown: reason('cd') ?? noteProblem(layout, skills),
     noQuick: reason('qs'),
   }
 }

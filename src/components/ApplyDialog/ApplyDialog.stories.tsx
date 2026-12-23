@@ -219,6 +219,22 @@ export const FileChanged = meta.story({
   },
 })
 
+/** With a choice off, the message says what was not compared, and never that the whole layout is there. */
+export const PlacesAlreadyThere = meta.story({
+  name: 'The places are already there',
+  args: { way: failing({ kind: 'same', account: '1000001' }) },
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('checkbox', closed))
+    await userEvent.click(canvas.getByRole('button', apply))
+    await expect(args.onApplied).toHaveBeenCalledExactlyOnceWith({
+      title: 'Nothing was written: what you chose to apply is already in General of account 1000001.',
+      text:
+        'Not compared: the cooldown slots and their input guide, and the quick slots and their keys. ' +
+        'To apply them too, turn on their "Overwrite" choice.',
+    })
+  },
+})
+
 /** After an attempt that wrote nothing, the user confirms again that the game is closed. */
 export const AsksAgainAfterAFailedAttempt = meta.story({
   name: 'Asks again after a failed attempt',
