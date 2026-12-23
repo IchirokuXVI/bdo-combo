@@ -319,6 +319,10 @@ def tooltip_problems():
                     out.append(f'{w}: {k} must be a list of lines')
             if 'ranks' in s and not (isinstance(s['ranks'], list) and all(n in numbers for n in s['ranks'])):
                 out.append(f"{w}: ranks must be skill numbers of {f['class']}")
+            headings = {e[1:-1] for e in s.get('effects', []) if isinstance(e, str) and e[:1] == '<' and e[-1:] == '>'}
+            for d in s.get('damage', []) + s.get('protections', []):
+                if 'block' in d and d['block'] not in headings:
+                    out.append(f"{w}: block {d['block']!r} is no heading among the effects")
             for d in s.get('damage', []):
                 if not (isinstance(d.get('text'), str) and isinstance(d.get('attack'), str) and _num(d.get('percent'))):
                     out.append(f'{w}: a damage line needs text, attack and a percent')

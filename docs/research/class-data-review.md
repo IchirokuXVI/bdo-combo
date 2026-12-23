@@ -135,6 +135,13 @@ those. A Succession file leaves out Awakening skills, an Awakening file
 classes: 2,152 of the highest ranks, one request each, 10 s apart, about
 6 hours; their icons about as many again.
 
+The table is the state before this work. **State at its end, 2026-12-22**
+(`computed`, `class_skill_data.py --missing`): every page and every icon
+of the table is read, 4,322 skill pages in all, and no class lacks one.
+The 58 files `skill-tooltips.json` hold 5,243 entries, each with its icon
+file. Every class now has every column but the last: timings, combos and
+layouts.
+
 ### Answers of the site that were not what was asked
 
 Found on 2026-12-22 by looking at the app: the site sometimes answers any
@@ -155,6 +162,13 @@ download is then tried again 20 minutes later, never worked around.
 `class_skill_data.py` treats a kept file that is not one as not kept, and
 `research_data.py` reports an icon whose file is not a picture. The 217
 icons and 35 pages were read again on 2026-12-22.
+
+Later the same day the site answered so three more times, for skill pages
+of Agent (9879, 9880, 9883); none was kept, and the pages were read 20
+minutes later. One such answer is still in the folder under an icon's
+name, `pnw_skill_1629.webp`, from the first download: no skill of the
+table uses that icon, so it was not read again and is not in the
+repository.
 
 Nine icons are PNG pictures under a `.webp` name, as the site serves them.
 They are kept as they are: a browser draws them.
@@ -193,9 +207,10 @@ branch for each, 20 more).
 
 ## Gaps this work does not close
 
-Found by comparing 30 to 40 skills of each class with their pages by hand
+Found by comparing 20 to 40 skills of each class with their pages by hand
 (agents, 2026-12-22): every field matched, apart from the damage lines of
-five Ranger skills and one Musa skill, which the scripts now read. What
+five Ranger skills, one Musa skill and one Seraph skill (hits printed as
+"x 2"), and the block headings below, which the scripts now read. What
 follows the rules and can still mislead:
 
 - **`input` is the first key line of the tooltip**, which for some skills
@@ -233,10 +248,26 @@ follows the rules and can still mislead:
   Press IV can go in a quick slot and has no key of its own, but its
   tooltip has the line "LMB to attack while concealed", which becomes its
   `input`. A passive with a key line (Maegu 7312) has an `input` too.
-- **A second block of a tooltip**, such as a summoned creature or a charm
-  that explodes, goes into the same lists (Maegu 7247, 7242, Dosa 8776,
-  8781, 8729): two damage entries both called `Attack`, and two PvP lines
-  with the same words, told apart only by their order.
+- **A second block of a tooltip**, such as a summoned creature, a charm
+  that explodes or another kind of ammunition, goes into the same lists
+  (Maegu 7247, Dosa 8776, Deadeye 8936, Tamer's Heuklang). Its heading
+  ("<Iron Tiger Effect>") is a line of `effects`, and its damage lines
+  and protections name it in `block`; two PvP lines with the same words
+  are told apart only by their order, and `crit_bonus` is read from the
+  first unconditional line, whichever block it is in. Until the last
+  comparison (2026-12-22) the scripts dropped these headings as if they
+  were tags of the page, in 294 entries of 47 files; they are read now.
+- **Wukong's skills under Fighting Buddha.** The empowered version has
+  the same name as the skill, so `skill-classes.json` lists the pressed
+  skill as its lower rank (9518 under 9603 Strike 'Em!, 12 such): the
+  entry is the empowered tooltip, with no cooldown and for 9603 no
+  `input`. Seraph's `Sacra:` and `Purga:` versions print no cooldown
+  either.
+- **Lines that change another skill, in other words than the rule's.**
+  "Changes Crossing Slash, Sacra: Crossing Slash as follows." (Seraph
+  9854) and "The skill effects change as follows with your wraith scythe
+  awakened:" (Agent 9141) are followed by a protection line, which is
+  read as the skill's own.
 - **A PvP line that is no percent of damage** is in `pvp` as well:
   "Damage -20% per each additional target hit from target 2 onward"
   (Maegu 7191, Dosa 8789).
