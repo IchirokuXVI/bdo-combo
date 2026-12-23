@@ -6,10 +6,10 @@ as they can be without more footage. The other classes have started, on branch
 
 ## Report
 
-**Other classes: started. Every class's file is found, and both Agent specs
-and Witch Awakening are done.** All hits of Agent's skills with damage agree with
-the tooltips, and 34 of Witch's 38. Every other difference with our saved tooltips
-is explained. Their times are estimates: nobody
+**Other classes: started. Every class's file is found, and both Agent specs,
+Witch Awakening and Guardian Awakening are done.** All hits of Agent's and
+Guardian's skills with damage agree with the tooltips, and 34 of Witch's 38. Every
+other difference with our saved tooltips is explained. Their times are estimates: nobody
 has filmed them for this.
 
 - **The game can stay open.** All files needed for all classes are copied out.
@@ -86,9 +86,10 @@ Numbers fitted on the old recordings only, then tested on the new one.
 | Kunoichi Succession | 34 | 31 | 33 | yes, passed with your recordings, not with the video |
 | Kunoichi Awakening | 47 | 45 | 46 | no |
 | Agent Awakening | 38 | 38 | 38 | no |
-| Agent Succession | 27 | 27 | 27 | no |
+| Agent Succession | 26 | 26 | 26 | no |
 | Witch Awakening | 38 | 34 | 38 | no |
-| 51 specs of the other classes | not started | | | |
+| Guardian Awakening | 48 | 48 | 48 | no |
+| 50 specs of the other classes | not started | | | |
 
 ### What is missing
 
@@ -100,8 +101,9 @@ Numbers fitted on the old recordings only, then tested on the new one.
   (`witch-awakening.md`).
 - 8 Ninja and Kunoichi skills whose hits do not match the tooltip; most have a
   likely reason.
-- 13% of the ways into Agent's skills have a condition I could not name (nearly
-  all the same one). It is not needed for any cut in the data.
+- One condition I could not name is on 13 to 26% of the ways into skills. It
+  is found on rolls, dashes and evades. Cuts that hang on it are marked: none for
+  Agent and Witch, 288 of 2,505 pairs for Guardian (Juggernaut, Infernal Nemesis).
 - Damage during cooldown: the files hold a weaker version of the attack, but not
   how much weaker.
 - Kunoichi was compared with Frame Atlas only for her two problem skills: same
@@ -139,7 +141,7 @@ Maehwa S, Hashashin A, Valkyrie A, Archer, Warrior S, Striker S, Mystic S,
 Maehwa A, Corsair A, Sage S, Valkyrie S, Tamer A, Tamer S, Ranger S, Corsair S,
 Musa S, Hashashin S.
 
-Now: Guardian Awakening. For each spec: build and check it, explain every
+Now: Maegu Succession. For each spec: build and check it, explain every
 difference in `differences.json`, commit, then update this file.
 
 ## Done
