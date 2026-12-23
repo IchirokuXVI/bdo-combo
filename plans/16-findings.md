@@ -7,8 +7,8 @@ as they can be without more footage. The other classes have started, on branch
 ## Report
 
 **Other classes: started. Every class's file is found, and Agent (both),
-Witch Awakening, Guardian Awakening and Maegu Succession are done.** All hits of
-Agent's and Guardian's skills with damage agree with the tooltips, 34 of Witch's
+Witch Awakening, Guardian Awakening, Maegu Succession and Drakania Awakening are
+done.** All hits of Agent's, Guardian's and Drakania's skills with damage agree with the tooltips, 34 of Witch's
 38, and 28 of Maegu's 29. Every other difference with our saved tooltips is explained. Their times are estimates: nobody
 has filmed them for this.
 
@@ -91,7 +91,8 @@ Numbers fitted on the old recordings only, then tested on the new one.
 | Witch Awakening | 38 | 34 | 38 | no |
 | Guardian Awakening | 48 | 48 | 48 | no |
 | Maegu Succession | 29 | 28 | 29 | no |
-| 49 specs of the other classes | not started | | | |
+| Drakania Awakening | 51 | 51 | 51 | no |
+| 48 specs of the other classes | not started | | | |
 
 ### What is missing
 
@@ -105,7 +106,8 @@ Numbers fitted on the old recordings only, then tested on the new one.
   likely reason.
 - One condition I could not name is on 13 to 26% of the ways into skills. It
   is found on rolls, dashes and evades. Cuts that hang on it are marked: none for
-  Agent and Witch, 288 of 2,505 pairs for Guardian (Juggernaut, Infernal Nemesis).
+  Agent and Witch, 288 of 2,505 pairs for Guardian (Juggernaut, Infernal Nemesis),
+  466 of 3,508 for Drakania.
 - Damage during cooldown: the files hold a weaker version of the attack, but not
   how much weaker.
 - Kunoichi was compared with Frame Atlas only for her two problem skills: same
@@ -143,7 +145,7 @@ Maehwa S, Hashashin A, Valkyrie A, Archer, Warrior S, Striker S, Mystic S,
 Maehwa A, Corsair A, Sage S, Valkyrie S, Tamer A, Tamer S, Ranger S, Corsair S,
 Musa S, Hashashin S.
 
-Now: Drakania Awakening. For each spec: build and check it, explain every
+Now: Seraph (Ascension). For each spec: build and check it, explain every
 difference in `differences.json`, commit, then update this file.
 
 ## Done
