@@ -24,6 +24,7 @@ was tested with footage of Ninja and Kunoichi only.
 | [Dosa Awakening](dosa-awakening.md) | 65 | 41 | 40 | 41 | 1910 | 375 |
 | [Woosa Succession](woosa-succession.md) | 50 | 30 | 30 | 30 | 1835 | 66 |
 | [Berserker Succession](berserker-succession.md) | 53 | 40 | 39 | 40 | 2021 | 58 |
+| [Guardian Succession](guardian-succession.md) | 51 | 34 | 33 | 34 | 1559 | 239 |
 
 "Unsure": every way from that start into the other skill needs a condition that
 could not be judged, such as a buff, or a skill left unlearned. In 43 of the 47 specs
