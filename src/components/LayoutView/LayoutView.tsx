@@ -1,6 +1,7 @@
 import { PlusIcon } from '@phosphor-icons/react'
 import {
   Fragment,
+  useContext,
   useEffect,
   useLayoutEffect,
   useRef,
@@ -9,17 +10,21 @@ import {
   type PointerEvent,
   type ReactNode,
 } from 'react'
+import { userScreen } from '../../data/appScreenshots.ts'
 import {
   drawnAt,
   everySlotView,
+  fitView,
   GRID,
   ICON,
   savedAt,
   type Spacing,
+  wholeScreenView,
 } from '../../data/layoutEditing.ts'
-import { isInView, type IconPosition } from '../../data/miniatureView.ts'
+import { isInView, RATIO, type IconPosition } from '../../data/miniatureView.ts'
 import type { MiniatureView } from '../LayoutMiniature/LayoutMiniature.tsx'
 import { Screenshot } from '../Screenshot/Screenshot.tsx'
+import { ScreenshotContext } from '../Screenshot/screenshotContext.ts'
 import { SkillIcon } from '../SkillIcon/SkillIcon.tsx'
 import styles from './LayoutView.module.scss'
 
@@ -70,6 +75,9 @@ export type ViewEditing = {
   box?: ReactNode
 }
 
+/** What a layout view shows: a part of the screen, every slot (`null`) or the whole screen. */
+export type LayoutViewView = MiniatureView | 'whole screen' | null
+
 export type LayoutViewProps = {
   /** The layout's name, for screen readers. */
   label: string
@@ -82,8 +90,10 @@ export type LayoutViewProps = {
   texts?: boolean
   /** Slot name → what its icon shows while playing. */
   play?: Readonly<Record<string, SlotPlay>>
-  /** The part of the screen shown, or `null` for the view that shows every slot. */
-  view: MiniatureView | null
+  /** The part of the screen shown, `null` for every slot, or the whole screen (decision 0046). */
+  view: LayoutViewView
+  /** Takes the size of the box it is in, whatever its shape, in place of 16:9: on the full screen. */
+  fill?: boolean
   /** Called while the user zooms or moves the view. */
   onViewChange: (view: MiniatureView) => void
   /** While the layout is unlocked. Give it a `view` then: with `null` it follows the slots. */
@@ -111,6 +121,8 @@ const KEY_ICON_PX = 44
 const KEY_TEXT_PX = 14
 /** The game's text size under a slot, px at UI scale 1.00 (format.md, "Input guide"). */
 const TEXT = 14
+/** The size of a slot's name, px at UI scale 1.00: it keeps its share of the icon at every zoom. */
+const NAME = 12
 
 const ARROWS: Readonly<Record<string, readonly [x: number, y: number]>> = {
   ArrowLeft: [-1, 0],
@@ -215,7 +227,8 @@ function slotLabel(slot: ViewSlot, texts: boolean, play?: SlotPlay) {
  * the game. With `texts`, each skill's text is one whole line under its icon,
  * as in the game, under the icons of the slots it reaches. A quick slot shows its key
  * at the top of its icon, over the texts. Texts and keys are drawn at every
- * zoom, however small (decision 0046). With `editing`, every slot with no
+ * zoom, however small (decision 0046). It is 16:9, or with `fill` as large as
+ * the box it is in. With `editing`, every slot with no
  * key to show has its name, and each can be dragged, selected with a press,
  * and moved with the arrow keys. Use `LayoutMiniature` on a card.
  */
@@ -227,6 +240,7 @@ export function LayoutView({
   texts = false,
   play = {},
   view,
+  fill = false,
   onViewChange,
   editing,
 }: LayoutViewProps) {
@@ -237,12 +251,22 @@ export function LayoutView({
   )
   if (held && held.name === editing?.adding) placed.push({ name: held.name, ...held.at })
   const drawn = placed.map((slot) => ({ ...slot, ...drawnAt(slot, spacing) }))
-  const shown = view ?? everySlotView(slots, spacing)
+  const box = useRef<HTMLDivElement>(null)
+  const [size, setSize] = useState({ width: 0, height: 0 })
+  const { width } = size
+  const picture = useContext(ScreenshotContext)
+  const ratio = fill && size.height > 0 ? width / size.height : RATIO
+  const shown =
+    view === null
+      ? everySlotView(slots, spacing, ratio)
+      : view === 'whole screen'
+        ? wholeScreenView(picture ?? userScreen(), ratio)
+        : fill
+          ? fitView(view, ratio)
+          : view
   const marked = held?.name ?? editing?.selected
   const outside = drawn.filter((slot) => !isInView(slot, shown)).length
 
-  const box = useRef<HTMLDivElement>(null)
-  const [width, setWidth] = useState(0)
   // The view as last sent, so moves between two renders add up.
   const current = useRef(shown)
   const pointers = useRef(new Map<number, { x: number; y: number }>())
@@ -272,12 +296,17 @@ export function LayoutView({
   }
 
   // Measured before it is first shown; the observer follows later changes.
-  useLayoutEffect(() => setWidth(box.current!.getBoundingClientRect().width), [])
+  useLayoutEffect(() => {
+    const rect = box.current!.getBoundingClientRect()
+    setSize({ width: rect.width, height: rect.height })
+  }, [])
 
   useEffect(() => {
     const element = box.current
     if (!element) return
-    const observer = new ResizeObserver(([entry]) => setWidth(entry.contentRect.width))
+    const observer = new ResizeObserver(([{ contentRect }]) =>
+      setSize({ width: contentRect.width, height: contentRect.height }),
+    )
     observer.observe(element)
     // The wheel zooms the layout, not the page: the listener must not be passive.
     function onWheel(event: WheelEvent) {
@@ -522,7 +551,9 @@ export function LayoutView({
       ref={box}
       role="group"
       aria-label={label}
-      className={`${styles.view} ${editing ? styles.editing : ''}`}
+      className={[styles.view, fill && styles.fill, editing && styles.editing]
+        .filter(Boolean)
+        .join(' ')}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}
@@ -602,7 +633,7 @@ export function LayoutView({
             */}
             {editing && !slot.hotkey && (
               <>
-                <span aria-hidden="true" className={styles.name}>
+                <span aria-hidden="true" className={styles.name} style={{ fontSize: NAME * scale }}>
                   {slot.name}
                 </span>{' '}
               </>
@@ -625,7 +656,13 @@ export function LayoutView({
               </span>
             )}
             {/* The label says it in words. */}
-            {slot.times && <span className={styles.times} data-times={slot.times} />}
+            {slot.times && (
+              <span
+                className={styles.times}
+                style={{ fontSize: NAME * scale }}
+                data-times={slot.times}
+              />
+            )}
           </>
         )
         return editing ? (

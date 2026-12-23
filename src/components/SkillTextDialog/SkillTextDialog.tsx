@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { shortInput } from '../../data/inputText.ts'
 import { LONGEST_NOTE } from '../../data/layoutEditing.ts'
 import { ChoiceRows } from '../ChoiceRows/ChoiceRows.tsx'
 import { Dialog } from '../Dialog/Dialog.tsx'
@@ -32,7 +33,8 @@ const input = (text: string) => `input ${text}`
 /**
  * Chooses the text a skill shows on an unlocked layout: the default, another
  * input the app knows for it, or the user's own note. An empty note is the
- * default. The `SlotBox` opens it.
+ * default. Inputs are written short, as the layout draws them; `onUse` gets
+ * the long form. The `SlotBox` opens it.
  */
 export function SkillTextDialog({ skill, layout, text, onUse, onClose }: SkillTextDialogProps) {
   const { set } = text
@@ -63,9 +65,9 @@ export function SkillTextDialog({ skill, layout, text, onUse, onClose }: SkillTe
           {
             id: DEFAULT,
             label: 'Default',
-            help: `${text.default ? `Now ${text.default}` : 'No text now'}. Follows the combo on the page.`,
+            help: `${text.default ? `Now ${shortInput(text.default)}` : 'No text now'}. Follows the combo on the page.`,
           },
-          ...inputs.map((one) => ({ id: input(one), label: one, help: 'With every combo.' })),
+          ...inputs.map((one) => ({ id: input(one), label: shortInput(one), help: 'With every combo.' })),
           { id: NOTE, label: 'My own note' },
         ]}
         value={choice}

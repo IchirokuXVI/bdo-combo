@@ -31,6 +31,12 @@
   cursor: move;
 }
 
+// On the full screen: as large as its box, of any shape.
+.fill {
+  height: 100%;
+  aspect-ratio: auto;
+}
+
 .grid {
   position: absolute;
   inset: 0;
@@ -140,6 +146,7 @@
   line-height: 1;
 }
 
+// Its size comes with the zoom, and its padding is a share of it.
 .name {
   position: absolute;
   // Over the cooldown, which is drawn after it.
@@ -147,7 +154,7 @@
   bottom: calc(-1 * var(--line-1));
   left: 50%;
   @include title-font(var(--text-14));
-  padding: 0 var(--space-4);
+  padding: 0 0.29em;
   background: var(--color-page);
   color: var(--color-text);
   line-height: 1.1;
@@ -160,7 +167,7 @@
   top: calc(-1 * var(--line-1));
   right: calc(-1 * var(--line-1));
   @include title-font(var(--text-14));
-  padding: 0 var(--space-4);
+  padding: 0 0.29em;
   background: var(--color-text);
   color: var(--color-page);
   line-height: 1.1;

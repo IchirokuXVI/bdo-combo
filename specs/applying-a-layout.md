@@ -25,7 +25,8 @@ never tried in the game is listed under "Unverified".
 ## What is built
 
 The rules of the files, as functions that take the text of a file and give
-the new text; the write; and the Apply layout dialog of the Library
+the new text; the write; and the Apply layout dialog of the Library and of
+the combo and layout page
 ([app-screens.md](app-screens.md), "Applying a layout"); and Import my
 keybinds on the Layout tab ([app-screens.md](app-screens.md), "Import my
 keybinds"), which only reads.
@@ -33,6 +34,7 @@ keybinds"), which only reads.
 | Module | Does |
 |---|---|
 | `src/data/applyLayout.ts` | the new text of each file from the user's choices; what the dialog can offer; by hand, checking a picked file and downloading the changed ones |
+| `src/data/applying.ts` | what both places that apply a layout give the dialog: the write, or the changed copies |
 | `src/data/gameWrite.ts` | the only code that writes a game file: the copy, the write, reading back |
 | `src/data/gameFolder.ts` | `readGame` and `applyToGame`: finds the files in the connected folder and runs the write. The folder's handle never leaves this module |
 | `src/data/gameFileText.ts` | a file as text with one character for each byte; finding a block and an entry; changing one attribute |

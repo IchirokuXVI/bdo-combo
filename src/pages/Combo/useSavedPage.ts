@@ -84,5 +84,6 @@ export function useSavedPage(
     },
     onDiscard: () => setDraft(undefined),
   }
-  return { item, data, slots }
+  // `records` with those changes: Apply layout writes what the page shows.
+  return { item, data, slots, records: shown }
 }

@@ -1,4 +1,10 @@
-import { useContext, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
+import type { AppliedMessage } from '../../components/ApplyDialog/ApplyDialog.tsx'
+import {
+  ConnectedApply,
+  type Applying,
+  type ConnectedApplyProps,
+} from '../../components/ApplyDialog/ConnectedApply.tsx'
 import { Button } from '../../components/Button/Button.tsx'
 import { ChangeDialog, type ChangeItem } from '../../components/ChangeDialog/ChangeDialog.tsx'
 import { ComboFigures, type Figures } from '../../components/ComboFigures/ComboFigures.tsx'
@@ -10,6 +16,7 @@ import type { MiniatureView } from '../../components/LayoutMiniature/LayoutMinia
 import { Dialog } from '../../components/Dialog/Dialog.tsx'
 import {
   LayoutView,
+  type LayoutViewView,
   type Spacing,
   type ViewEditing,
   type ViewSlot,
@@ -32,7 +39,6 @@ import {
   ScreenshotDialog,
   type ScreenshotDialogProps,
 } from '../../components/ScreenshotDialog/ScreenshotDialog.tsx'
-import { ScreenshotContext } from '../../components/Screenshot/screenshotContext.ts'
 import { SkillDialog, type SkillChoice } from '../../components/SkillDialog/SkillDialog.tsx'
 import { SkillTextDialog, type SkillText } from '../../components/SkillTextDialog/SkillTextDialog.tsx'
 import { SlotBox } from '../../components/SlotBox/SlotBox.tsx'
@@ -41,8 +47,8 @@ import { importKeys } from '../../data/importKeys.ts'
 import { StableLabel } from '../../components/StableLabel/StableLabel.tsx'
 import { StepTable, type ComboStep } from '../../components/StepTable/StepTable.tsx'
 import { Tabs } from '../../components/Tabs/Tabs.tsx'
-import { userScreen } from '../../data/appScreenshots.ts'
 import { playAt } from '../../data/comboPage.ts'
+import type { ApplyFacts } from '../../data/applyLayout.ts'
 import { listed } from '../../data/format.ts'
 import {
   addSlot,
@@ -57,7 +63,6 @@ import {
   slotNumber,
   type LayoutSlots,
   type SlotKind,
-  wholeScreenView,
 } from '../../data/layoutEditing.ts'
 import { ConnectedImportDialog } from './ConnectedImportDialog.tsx'
 import { ConnectedKeyDialog, type PageKeyCharacters } from './ConnectedKeyDialog.tsx'
@@ -167,6 +172,16 @@ export type PageBuilder = {
   onOpen: () => void
 }
 
+/** Apply layout, for the layout on the page, with its changes that are not saved yet. */
+export type PageApply = Omit<Applying, 'startSpacing'> &
+  Pick<ConnectedApplyProps, 'characters' | 'folder'> & {
+    facts: ApplyFacts
+    /** A skill is in two cooldown slots: it cannot be applied (decision 0012, point 6). */
+    cannot: boolean
+    /** The characters the saved item is for; none for a ready-made one. */
+    characterIds: readonly string[]
+  }
+
 /** Change combo, Change layout and New layout. */
 export type PageChange = {
   combo: PageChangeList
@@ -182,6 +197,8 @@ export type ComboPageProps = ComboPageData & {
   saving: PageSaving
   /** None with no layout: there is nothing to unlock. */
   editing?: PageEditing
+  /** None with no layout: there is nothing to apply. */
+  apply?: PageApply
   change: PageChange
   builder: PageBuilder
   /** The picture behind every layout: one choice for the whole app. */
@@ -256,6 +273,7 @@ export function ComboPage({
   back,
   saving,
   editing,
+  apply,
   change: pageChange,
   builder,
   screenshot,
@@ -278,20 +296,19 @@ export function ComboPage({
   const [texts, setTexts] = useState(false)
   // While the layout is unlocked the view is always a fixed one, so it does
   // not follow the slots as they move.
-  const [view, setView] = useState<MiniatureView | null>(() =>
+  const [view, setView] = useState<LayoutViewView>(() =>
     layout && own?.startUnlocked ? everySlotView(layout.slots, spacing) : null,
   )
   // None: closed. The full screen has its own view, set each time it opens
   // (decision 0046, points 3 and 4); `null` in it shows every slot.
-  const [fullScreen, setFullScreen] = useState<{ view: MiniatureView | null }>()
-  const picture = useContext(ScreenshotContext)
-  const wholeScreen = () => wholeScreenView(picture ?? userScreen())
-  const openFullScreen = () => setFullScreen({ view: onPhone() ? null : wholeScreen() })
+  const [fullScreen, setFullScreen] = useState<{ view: LayoutViewView }>()
+  const openFullScreen = () => setFullScreen({ view: onPhone() ? null : 'whole screen' })
   // What Rows was before the texts made room, until the user changes Rows.
   const [rowsBefore, setRowsBefore] = useState<number>()
   const [asking, setAsking] = useState<
-    'save' | 'unlock' | 'combo' | 'layout' | 'new layout' | 'screenshot' | 'builder'
+    'save' | 'unlock' | 'combo' | 'layout' | 'new layout' | 'screenshot' | 'builder' | 'apply'
   >()
+  const [applied, setApplied] = useState<AppliedMessage>()
   // New layout was opened from Change layout: Cancel goes back there.
   const fromList = useRef(false)
   const [wantsUnlocked, setWantsUnlocked] = useState(own?.startUnlocked ?? false)
@@ -342,7 +359,7 @@ export function ComboPage({
     if (rows === spacing.rows) return
     const spaced = { ...spacing, rows }
     // Unlocked, the view is a fixed one: fitted again when it was the fitted one.
-    if (layout && view && sameView(view, everySlotView(layout.slots, spacing))) {
+    if (layout && view && view !== 'whole screen' && sameView(view, everySlotView(layout.slots, spacing))) {
       setView(everySlotView(layout.slots, spaced))
     }
     setSpacing(spaced)
@@ -426,7 +443,7 @@ export function ComboPage({
         snap,
         onSnapChange: setSnap,
         onResetView: showEverySlot,
-        onShowWholeScreen: () => setView(wholeScreen()),
+        onShowWholeScreen: () => setView('whole screen'),
         onFullScreen: openFullScreen,
         onChangeScreenshot: () => setAsking('screenshot'),
         onRemoveScreenshot: screenshot.onRemove,
@@ -620,6 +637,21 @@ export function ComboPage({
                 Open in combo builder
               </Button>
             )}
+            {layout &&
+              apply &&
+              (apply.cannot ? (
+                <Button kind="unavailable">Apply layout</Button>
+              ) : (
+                <Button
+                  kind="other"
+                  onClick={() => {
+                    setApplied(undefined)
+                    setAsking('apply')
+                  }}
+                >
+                  Apply layout
+                </Button>
+              ))}
             <Button
               kind="main"
               onClick={
@@ -656,6 +688,21 @@ export function ComboPage({
             <NotSavedMessage reason={notSaved} />
           </div>
         )}
+        {applied && (
+          <div className={styles.notSaved}>
+            <Message
+              kind="information"
+              title={applied.title}
+              action={
+                <Button kind="minor" onClick={() => setApplied(undefined)}>
+                  Close
+                </Button>
+              }
+            >
+              {applied.text}
+            </Message>
+          </div>
+        )}
         <div className={styles.layout}>
           {viewProps ? <LayoutView {...viewProps} editing={viewEditing} /> : (
             <div className={styles.placeholder}>{noLayout}</div>
@@ -680,6 +727,7 @@ export function ComboPage({
             <LayoutView
               {...viewProps}
               view={fullScreen.view}
+              fill
               onViewChange={(next) => setFullScreen({ view: next })}
             />
           }
@@ -690,7 +738,7 @@ export function ComboPage({
                 layoutControls && {
                   ...layoutControls,
                   onResetView: () => setFullScreen({ view: null }),
-                  onShowWholeScreen: () => setFullScreen({ view: wholeScreen() }),
+                  onShowWholeScreen: () => setFullScreen({ view: 'whole screen' }),
                 }
               }
               onClose={() => setFullScreen(undefined)}
@@ -766,6 +814,20 @@ export function ComboPage({
             const refused = editing.onSaveCopy(values)
             if (!refused) unlock()
             return refused
+          }}
+          onClose={() => setAsking(undefined)}
+        />
+      )}
+      {asking === 'apply' && layout && apply && (
+        <ConnectedApply
+          target={{ layout: layout.name, facts: apply.facts }}
+          item={{ class: className, spec, characterIds: apply.characterIds }}
+          folder={apply.folder}
+          applying={{ ...apply, startSpacing: () => spacing }}
+          characters={apply.characters}
+          onApplied={(message) => {
+            setApplied(message)
+            setAsking(undefined)
           }}
           onClose={() => setAsking(undefined)}
         />

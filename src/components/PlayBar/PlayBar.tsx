@@ -126,9 +126,7 @@ function AddSlots({ placed, adding, onAdd }: BarEditing) {
         )
       })}
       <p className={styles.help}>
-        Drag a new slot onto the layout.
-        <br />
-        Drag an icon to move it.
+        <span>Drag a new slot onto the layout.</span> <span>Drag an icon to move it.</span>
       </p>
     </>
   )
@@ -143,7 +141,8 @@ function speedLabel(speed: number) {
  * or pause, position, speed, Rows and Columns spacing, the skill being
  * pressed and the next one, Show the whole screen and Show every slot,
  * Unlock or Lock, Full screen and the layout options. While the layout is unlocked, the buttons that add slots
- * are in place of the skills. Given `onClose`, the full screen's bar.
+ * are in place of the skills, and the buttons at the end stay where they are.
+ * Given `onClose`, the full screen's bar.
  * It keeps no state: the page owns the clock and the layout's settings.
  */
 export function PlayBar({ play, layout, onClose }: PlayBarProps) {
@@ -241,25 +240,30 @@ export function PlayBar({ play, layout, onClose }: PlayBarProps) {
           {spacing}
         </div>
       )}
-      {!play && editing && <div className={styles.row}>{spacing}</div>}
-      <div className={styles.row}>
-        {play?.now && !editing && (
-          <span className={styles.now} aria-live={play.playing ? 'off' : 'polite'}>
-            <span>
-              <span className={styles.quiet}>Now</span> <strong>{play.now.name}</strong>
-              {play.now.press && `, press ${play.now.press}`}
+      <div className={`${styles.row} ${play ? styles.withSkills : ''}`}>
+        <div className={styles.start}>
+          {play?.now && !editing && (
+            <span className={styles.now} aria-live={play.playing ? 'off' : 'polite'}>
+              <span>
+                <span className={styles.quiet}>Now</span> <strong>{play.now.name}</strong>
+                {play.now.press && `, press ${play.now.press}`}
+              </span>
             </span>
-          </span>
-        )}
-        {play?.next && !fullScreen && !editing && (
-          <span className={styles.next}>
-            <span>
-              <span className={styles.quiet}>Next</span> {play.next.name}
+          )}
+          {play?.next && !fullScreen && !editing && (
+            <span className={styles.next}>
+              <span>
+                <span className={styles.quiet}>Next</span> {play.next.name}
+              </span>
             </span>
-          </span>
-        )}
-        {!play && !editing && spacing}
-        {editing && <AddSlots {...editing} />}
+          )}
+          {!play && spacing}
+          {editing && (
+            <div className={styles.adding}>
+              <AddSlots {...editing} />
+            </div>
+          )}
+        </div>
         <span className={styles.end}>
           {layout && fullScreen && (
             <Toggle
