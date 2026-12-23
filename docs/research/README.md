@@ -20,7 +20,7 @@ Every file states the date, region and patch it was checked against.
 | [game-files/timing.md](game-files/timing.md) | Where start, end and speed are stored, and the rule that turns them into a time | 2026-12-23 |
 | [game-files/cancels.md](game-files/cancels.md) | How the files say which skill can cut which, with a table for Succession Ninja | 2026-12-23 |
 | [game-files/effects.md](game-files/effects.md) | Where damage, effects, buffs, costs, cooldowns and keys are stored, checked on all 98 Ninja skills | 2026-12-23 |
-| [game-files/check-ninja.md](game-files/check-ninja.md) | Times from the files against footage of Succession Ninja; the limit is not passed | 2026-12-23 |
+| [game-files/check-ninja.md](game-files/check-ninja.md) | Times from the files against footage of Succession Ninja: the owner's recordings pass the limit (48 of 53), two videos do not | 2026-12-23 |
 | [game-files/kunoichi.md](game-files/kunoichi.md) | Kunoichi, both specs, from the game's files: skills, times, hits, coverage, the comparison with our other research and with footage, what to record. Data: `kunoichi.json`, `ninja.json` beside it | 2026-12-23 |
 | [skill-animations.md](skill-animations.md) | How skill animations are timed, for every class: length, cancel windows, attack speed, faster starts in strings, frame rate, and where to find each skill's times and where they come from | 2026-12-23 |
 | [screen-resolutions.md](screen-resolutions.md) | Share of Steam PCs per screen resolution, to choose which game screenshots to take | 2026-12-16 |

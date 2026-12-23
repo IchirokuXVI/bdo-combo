@@ -189,24 +189,26 @@ COMBOS = {
             ("Decapitation", 45), ("Moon Dive", None), ("Smokescreen", None), ("Red Rain", 71), ("Fox Claw", 29), ("Fatal Blow", 13),
             ("Shuriken Malice", 9), ("Evasive Malice", None)],
 }
-print("\n2. The two video combos (attack speed of the baseline +47%, and +57% with the Fatal Blow add-on)")
+# +47%: level 5, Shining Blade, crystals (+2%), Shadow Slash. +57%: and the Fatal Blow add-on. The last two
+# rows add Shadow of Darkness (+3%) and Vell's Heart (+5%, or +10% for the Shining one), nothing fitted.
+print("\n2. The two video combos (+47%, and +57% with the Fatal Blow add-on)")
 for name, steps in COMBOS.items():
-    for percent in (47, 57):
+    for percent, extra, wait in ((47, BONUS, WAIT), (57, BONUS, WAIT), (57, 8, 0.5), (57, 13, 0.5)):
         piece, found = "BT_UP_Skill_Counter_Stand_Lv4", []
         for (skill, measured), (after, _) in zip(steps, steps[1:]):
-            speed = (percent + BONUS) / 100
+            speed = (percent + extra) / 100
             pieces = route(chart, piece)
             # All attacks land first, except where the combo cuts the skill on purpose.
             wanted = 2 if skill.startswith("Beheading") else 0 if (skill, after) == ("Shuriken Malice", "Evasive Malice") else None
-            way = next_skill(chart, pieces, SKILLS[after], QUICK_SLOT.get(after), NINJA, speed, WAIT, wanted)
+            way = next_skill(chart, pieces, SKILLS[after], QUICK_SLOT.get(after), NINJA, speed, wait, wanted)
             if way is None:
                 print(f"  {name}: no way found from {skill} into {after}")
                 piece = QUICK_SLOT.get(after)
                 continue
             if measured:
-                found.append((skill, after, measured, time_at(pieces, way[1], way[2], speed, WAIT, lands=True)))
+                found.append((skill, after, measured, time_at(pieces, way[1], way[2], speed, wait, lands=True)))
             piece = way[3]
-        print(f"{name} at +{percent}%: {sum(t for *_, t in found):.0f} frames for {sum(f[2] for f in found)} measured; {within(found)}")
+        print(f"{name} at +{percent}% and {extra} more, {wait} extra frames per piece: {sum(t for *_, t in found):.0f} frames for {sum(f[2] for f in found)} measured; {within(found)}")
         if percent == 57:
             for skill, after, m, t in found:
                 if abs(t - m) > max(2, 0.05 * m):

@@ -221,9 +221,45 @@ All 53 times, with the pause rule; part 1d of `game_files_footage.py`:
 **The bonuses add up**, and no attack speed is missing. The sections above were
 written before this was known: their "missing" points are this item.
 
+**The five that still miss are all Blade Spin**, by 2 to 3 frames: four are
+faster in the game than in the files, one (into Moon Dive, no buff) slower. So
+attack speed alone cannot explain them, and the pause rule may not be exact.
+The recordings of 2026-12-23 alone are at 22 of 25 (88%).
+
+## The two videos with a Shining Vell's Heart
+
+2026-12-23. The players of S06 and S12 have end-game gear, and the owner says a
+Shining Vell's Heart gives +10% (`unverified`). Assumed for both: level 5 (20),
+Shining Blade 10, Shadow of Darkness 3, crystals 2, Shadow Slash 15 and the
+Fatal Blow add-on 10, all active the whole time; 0.5 extra frames per piece.
+Part 2 of `game_files_footage.py`; the last column is a one-off run over totals
+from +50% to +90%.
+
+| video | Vell's Heart +5 (+65% in all) | Shining, +10 (+70% in all) | best at any total |
+|---|---|---|---|
+| S06 | 10 of 20 | 11 of 20 | 12 of 20 |
+| S12 | 4 of 16 | **11 of 16** | 12 of 16, from about +71% |
+
+It fits S12 much better and S06 hardly. Neither passes at any attack speed.
+Four pairs are slower than the files in **both** videos, by almost the same
+amount, and more attack speed only widens that:
+
+| pair | files at +70% | S06, S12 |
+|---|---|---|
+| Evasive Malice, Blade Spin | 22.9 | 29, 30 |
+| Shuriken Malice, Evasive Malice | 3.1 | 8, 9 |
+| Black Moonlight, Ghost Claw | 33.4 | 37, 37 |
+| Shuriken Flight, Shuriken Malice | 36.4 | 41, 42 |
+
+Late presses, or a delay we do not read: not known. Blade Spin and Ghost Claw
+are assumed to be cast from the quick slot. The last pair fits in the owner's
+own recording, so there late presses are likely. To settle the first three: a
+recording with the input log, 5 tries each, the follow-up pressed early.
+
 ## What is still open
 
-- The two videos: 14 of 36. Their attack speed, buffs and key presses are not
-  known, so they cannot say which side is wrong.
+- The two videos: 22 of 36 at best with a Shining Vell's Heart. Their gear,
+  buffs and key presses are not known.
+- Blade Spin: right to about 3 frames only.
 - The extra time per piece: 0 to 0.75 frames fit equally often, 0.5 fits closest.
 - Awakening has no footage.

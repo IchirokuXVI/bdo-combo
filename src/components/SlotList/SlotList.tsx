@@ -43,7 +43,7 @@ export type SlotListProps = {
 }
 
 /**
- * "Shift + E, 10 s cooldown"; a skill with no skill data shows its name only.
+ * "SFT+E, 10 s cooldown"; a skill with no skill data shows its name only.
  * A skill that is in another cooldown slot too says where.
  */
 function note({ skill, alsoIn = [] }: ListSlot) {

@@ -74,5 +74,8 @@ Research findings are not specs. They live in
 | [0047](decisions/0047-reading-the-game-files.md) | Skill data is read from the game's own files | accepted |
 | [0048](decisions/0048-one-skill-file-per-spec-from-the-game-files.md) | Skill data from the game's files is stored as pieces, not as fixed times | accepted |
 | [0049](decisions/0049-times-and-links-from-the-game-files.md) | Times and links may come from the game's files | accepted |
+| [0050](decisions/0050-apply-writes-the-input-guide.md) | Applying a layout writes its input guide texts | accepted |
+| [0051](decisions/0051-full-screen-fills-the-window-and-short-inputs.md) | The full screen fills the window, and inputs on a layout are short | accepted |
+| [0052](decisions/0052-apply-writes-short-inputs.md) | Applying a layout writes inputs short, as the picture draws them | accepted |
 
 Template: [decisions/TEMPLATE.md](decisions/TEMPLATE.md)

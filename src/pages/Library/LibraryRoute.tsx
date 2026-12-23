@@ -8,13 +8,12 @@ import {
   readBackup,
   restoreBackup,
 } from '../../data/backups.ts'
-import { changePicked, checkPicked } from '../../data/applyLayout.ts'
+import { applyingOf, startScreen } from '../../data/applying.ts'
 import { CLASS_SPECS, CLASSES } from '../../data/classes.ts'
 import { useCharacters } from '../../data/foundCharacters.ts'
 import { sinceWhen } from '../../data/format.ts'
 import {
   allowFolder,
-  applyToGame,
   chooseFolder,
   closeDifference,
   gameCharacters,
@@ -45,7 +44,7 @@ import { useSkillTable } from '../../data/skillVersions.ts'
 import { useSaved } from '../../data/savedStore.ts'
 import { useOpenBuilder } from '../Builder/useOpenBuilder.ts'
 import { UNLOCKED } from '../Combo/openState.ts'
-import { LibraryPage, type LibraryFilters } from './LibraryPage.tsx'
+import { LibraryPage, type LibraryFilters, type LibraryItem } from './LibraryPage.tsx'
 
 const classes: readonly string[] = CLASSES
 
@@ -100,6 +99,8 @@ export function LibraryRoute() {
   )
   const filters = readFilters(params, characters)
   const builder = useOpenBuilder(records)
+  const applying = ({ recordId }: LibraryItem) =>
+    applyingOf(layoutToApply(records, recordId), characters)
   const search = writeFilters(filters).toString()
   useEffect(() => keepSearch('library', search), [search])
   return (
@@ -132,33 +133,11 @@ export function LibraryRoute() {
       }}
       applying={{
         startSpacing: lastSpacing,
-        // The browser's own screen, in the screen's pixels (decision 0041, row 4).
-        startScreen: () => ({
-          width: Math.round(window.screen.width * window.devicePixelRatio),
-          height: Math.round(window.screen.height * window.devicePixelRatio),
-          uiScale: 1,
-        }),
+        startScreen,
         readGame,
-        onApply: async (item, { character, account, ...choices }) => {
-          const layout = layoutToApply(records, item.recordId)
-          if (!layout) return { kind: 'refused', text: 'This item has no layout any more.' }
-          const who = characters.find(({ id }) => id === character)
-          return applyToGame({
-            ...layout,
-            choices,
-            character: who && { account: who.account, number: who.number },
-            account,
-          })
-        },
-        onCheck: async (item, kind, file, choices) => {
-          const layout = layoutToApply(records, item.recordId)
-          return layout ? checkPicked(kind, file, layout, choices) : undefined
-        },
-        onChange: async (item, choices, files) => {
-          const layout = layoutToApply(records, item.recordId)
-          if (!layout) return { refused: 'This item has no layout any more.' }
-          return changePicked(layout, choices, files)
-        },
+        onApply: (item, ...args) => applying(item).onApply(...args),
+        onCheck: (item, ...args) => applying(item).onCheck(...args),
+        onChange: (item, ...args) => applying(item).onChange(...args),
       }}
       onSaveCharacter={({ account, number }, values) =>
         nameCharacter({ account, number, ...values })

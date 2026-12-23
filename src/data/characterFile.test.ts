@@ -126,6 +126,31 @@ test('a block whose last note is deleted is written as an empty block', () => {
   expect(notesOf(result)).toEqual(['<SkillCoolTimeMemo Version="1"/>'])
 })
 
+// Skill 222 goes in a slot; the game keeps its note under 111.
+const WITH_NOTE_NO = { XX: { ...SKILLS.XX, note_no: 111 } }
+const withText = (text: string) => ({
+  cd: [{ slot: 5, skill: 'XX', dx: 0, dy: 0 }],
+  inputs: { XX: text },
+})
+
+test('the text of the layout replaces the note the game keeps under the base number', () => {
+  const notes = [NOTES[0], note(111, 'old'), note(444, 'Q'), NOTES[3]]
+  const result = applyCooldownSlots(characterFile(KEYS, notes), withText('SFT+RMB'), WITH_NOTE_NO)
+  expect(notesOf(result)).toEqual([NOTES[0], note(111, 'SFT+RMB'), note(444, 'Q'), NOTES[3]])
+})
+
+test('a text is written for a character with no note yet', () => {
+  const empty = ['<SkillCoolTimeMemo Version="1"/>']
+  const result = applyCooldownSlots(characterFile(KEYS, empty), withText('1'), SKILLS)
+  expect(notesOf(result)).toEqual([NOTES[0], note(222, '1'), NOTES[3]])
+})
+
+test('a text the game cannot show is refused', () => {
+  expect(applyCooldownSlots(characterFile(), withText('\u21e7+E'), SKILLS)).toEqual({
+    refused: 'The text of Made-up skill has a character the app cannot write into the game: \u21e7',
+  })
+})
+
 test('only the key line of a slot of the layout changes', () => {
   expect(applyKeys(characterFile(), { 8: { keyCode: 56 } })).toEqual({
     text: characterFile().replace(key('QuickSlot8', 0), key('QuickSlot8', 56)),

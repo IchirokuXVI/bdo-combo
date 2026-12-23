@@ -69,6 +69,7 @@ of that class and spec must be here.
 | `quickslot` | yes, except for a part of a skill, **added** | `true` or `false`: whether the skill can be used from a quickslot. The app lists only `true` ones for a quickslot |
 | `no` | no, never on a part of a skill, **added**, from [decision 0041](decisions/0041-applying-a-layout-and-importing-keys.md), row 1 | the number the game's files know the skill by (`SkillNo`), a whole number above 0: what is written in a cooldown slot or a quickslot that holds the skill. Left out when no number was ever written into a slot: the app then cannot put the skill in a slot. Every skill a layout of `layouts.json` holds has one. Sources: [quickslot-skills.md](../docs/research/ninja-succession/quickslot-skills.md), "The number written into a slot" |
 | `quick_no` | no, **added**, from the same decision | the number written in a quickslot, only when it is not `no`, and only on a skill with `quickslot: true`. No skill has one today |
+| `note_no` | no, **added**, from [decision 0050](decisions/0050-apply-writes-the-input-guide.md) | the base number the game keeps the skill's input guide text under (`SkillCoolTimeMemo`), only when it is known and is not `no`. Sources: [edit-experiments.md](../docs/research/ui-file/edit-experiments.md), 2026-12-15 17:16 and 2026-12-23. Not known for Blade Spin |
 
 Damage, frames, cooldowns, link pairs and usual inputs are skill data and
 are in `skills.json` (below). The research combo builder page keeps its own

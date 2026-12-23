@@ -1,7 +1,7 @@
 # Plan 16: findings and morning report
 
-Client 3554, EU install. Updated: 2026-12-23, afternoon, with your new Ninja recordings, Frame Atlas and your three Kunoichi recordings compared. All steps
-that can be done without you are done. Branch `research/game-files`, nothing pushed.
+Client 3554, EU install. Updated: 2026-12-23, evening, with your new Ninja recordings, Frame Atlas and your three Kunoichi recordings compared. Ninja and Kunoichi
+are done as far as they can be without more footage. Branch `research/game-files`.
 
 ## Report
 
@@ -36,7 +36,8 @@ The plan's limit is 90% of pairs within 2 frames or 5%.
 |---|---|
 | Your Ninja recordings, old and new, exactly as the files say | 32 or 33 of 49 (65 to 67%) |
 | The same plus Blade Spin hitting nothing, with the pause rule below | 48 or 49 of 53 (91 to 92%) |
-| Two Ninja video combos, pair by pair, with the pause rule | 14 of 36 |
+| Two Ninja video combos, with the pause rule and Vell's Heart (+5%) | 14 of 36 |
+| The same, if both players wear a Shining Vell's Heart (+10%) | 22 of 36 |
 | One Kunoichi Succession video | 8 of 19 (10 with no extra frame per piece) |
 | Your three Kunoichi recordings, with the attack speed you wore and nothing fitted | 16 of 16 |
 | All your Ninja recordings, the same way | 48 of 53 (91%) |
@@ -71,6 +72,10 @@ Numbers fitted on the old recordings only, then tested on the new one.
 
 ### What is missing
 
+- Blade Spin is right to about 3 frames only: all five Ninja times that still
+  miss are Blade Spin.
+- Four pairs are slower than the files in both Ninja videos (`check-ninja.md`).
+  Three of them need a recording from you.
 - 19 skills whose hits do not match the tooltip; most have a likely reason.
 - About 22% of the ways out of Ninja have a condition I could not name.
 - Kunoichi was compared with Frame Atlas only for her two problem skills: same
@@ -82,13 +87,44 @@ Numbers fitted on the old recordings only, then tested on the new one.
 
 1. Nothing about Ninja and Kunoichi Succession. Both Awakenings have no footage.
 2. Decisions 0048 and 0049: accepted by you on 2026-12-23.
-3. Close the game when you are done, so that the other classes can be read.
+3. The other classes: approved on 2026-12-23, in the order under "Next step".
 
 ## Next step
 
-The other classes, one by one, with the game closed; each checked and committed
-before the next. At 16:27 on 2026-12-23 the game was still running, so their files
-could not be read yet.
+The other classes, in a session of its own, with the game closed. One commit per
+class and spec, each checked before the next. The owner's order:
+
+| Pull request | Specs, in order |
+|---|---|
+| first | Agent Awakening |
+| second | Agent Succession, Witch Awakening, Guardian Awakening, Maegu Succession, Drakania Awakening, Seraph (Ascension) |
+| later | the rest by popularity, below |
+
+Popularity: <https://garmoth.com/grind-tracker/class-popularity>, read 2026-12-23,
+last 4 weeks. Of the 57 rows, without Ninja, Kunoichi and the specs above; Agent
+Awakening is not listed there. A = Awakening, S = Succession; a class without
+either letter has one spec only.
+
+Dosa A, Woosa S, Berserker S, Guardian S, Lahn S, Witch S, Dark Knight S,
+Woosa A, Musa A, Lahn A, Nova A, Sage A, Wizard S, Mystic A, Ranger A,
+Sorceress A, Dark Knight A, Sorceress S, Warrior A, Shai, Nova S, Deadeye,
+Wizard A, Striker A, Drakania S, Maegu A, Berserker A, Wukong, Dosa S, Scholar,
+Maehwa S, Hashashin A, Valkyrie A, Archer, Warrior S, Striker S, Mystic S,
+Maehwa A, Corsair A, Sage S, Valkyrie S, Tamer A, Tamer S, Ranger S, Corsair S,
+Musa S, Hashashin S.
+
+What is already known for it, from the tables (no action file of another class
+has been read):
+
+- `tables.pickle` covers all 32 classes. Agent is class number 35, and its
+  Succession passive is 9969.
+- Prime skills of a class share one needed skill, its Succession passive: 25
+  other classes have one. Archer, Deadeye, Scholar, Seraph, Shai and Wukong have
+  no Prime skills.
+- Which action file belongs to which class is not known yet. The names are in
+  the program's list of the archives.
+- `game_files_class.py` writes both specs into one file; it needs an option to
+  write one.
 
 ## Done
 

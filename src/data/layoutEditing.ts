@@ -4,7 +4,7 @@
 // component. The rules: specs/app-screens.md, "Spacing and the grid",
 // decisions 0018, 0020 and 0035.
 import type { MiniatureView } from '../components/LayoutMiniature/LayoutMiniature.tsx'
-import { miniatureView, type IconPosition } from './miniatureView.ts'
+import { miniatureView, RATIO, type IconPosition } from './miniatureView.ts'
 import { withKey, type SlotKey } from './quickSlotKeys.ts'
 import type { Layout, LayoutSlot } from './researchData.ts'
 
@@ -87,22 +87,41 @@ export function savedAt(drawn: IconPosition, spacing: Spacing, snap: boolean): I
 }
 
 /** The view that shows every slot (decision 0030, point 1). */
-export function everySlotView(slots: readonly IconPosition[], spacing: Spacing): MiniatureView {
+export function everySlotView(
+  slots: readonly IconPosition[],
+  spacing: Spacing,
+  ratio = RATIO,
+): MiniatureView {
   return miniatureView(
     slots.map((slot) => drawnAt(slot, spacing)),
-    { every: true },
+    { every: true, ratio },
   )
 }
 
 /**
- * The view that shows the whole screen, centred on its centre (decision 0046,
- * point 1): 16:9 as every view, so a screen of another shape has bars above
- * and below it.
+ * A view of this shape, as small as can be, that shows all of another one and
+ * has the same centre.
  */
-export function wholeScreenView(screen: { width: number; height: number }): MiniatureView {
-  const width = Math.max(screen.width, (screen.height * 16) / 9)
-  const height = (width * 9) / 16
-  return { x: -width / 2, y: -height / 2, width, height }
+export function fitView(view: MiniatureView, ratio: number): MiniatureView {
+  const width = Math.max(view.width, view.height * ratio)
+  const height = width / ratio
+  return {
+    x: view.x + (view.width - width) / 2,
+    y: view.y + (view.height - height) / 2,
+    width,
+    height,
+  }
+}
+
+/**
+ * The view that shows the whole screen, centred on its centre (decision 0046,
+ * point 1). A screen of another shape than the view has bars beside it.
+ */
+export function wholeScreenView(
+  { width, height }: { width: number; height: number },
+  ratio = RATIO,
+): MiniatureView {
+  return fitView({ x: -width / 2, y: -height / 2, width, height }, ratio)
 }
 
 // ------------------------------------------------------------------ changes

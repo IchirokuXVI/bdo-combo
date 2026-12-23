@@ -1,11 +1,11 @@
 import { PlusIcon } from '@phosphor-icons/react'
 import { useEffect, useRef, useState } from 'react'
+import type { AppliedMessage } from '../../components/ApplyDialog/ApplyDialog.tsx'
 import {
-  ApplyDialog,
-  type AppliedMessage,
-  type ApplyValues,
-  type PickedFiles,
-} from '../../components/ApplyDialog/ApplyDialog.tsx'
+  ConnectedApply,
+  type Applying,
+  type ApplyTarget,
+} from '../../components/ApplyDialog/ConnectedApply.tsx'
 import {
   BackupsDialog,
   type EarlierVersion,
@@ -48,18 +48,9 @@ import {
 import { SelectField } from '../../components/SelectField/SelectField.tsx'
 import { StableLabel } from '../../components/StableLabel/StableLabel.tsx'
 import { WrongFolderDialog } from '../../components/WrongFolderDialog/WrongFolderDialog.tsx'
-import type { Screen } from '../../data/accountFile.ts'
-import type {
-  ApplyChoices,
-  ApplyFacts,
-  ChangedFile,
-  PickedKind,
-} from '../../data/applyLayout.ts'
 import { characterLine, classLine } from '../../data/classLine.ts'
 import { useFromFolder } from '../../data/fromFolder.ts'
-import type { Applied, ChooseResult, GameRead } from '../../data/gameFolder.ts'
-import type { Spacing } from '../../data/layoutEditing.ts'
-import { characterGroups, characterLabel, classText } from '../../data/characterGroups.ts'
+import type { ChooseResult } from '../../data/gameFolder.ts'
 import { nameOrClass, pickable, type Character } from '../../data/knownCharacters.ts'
 import type { Snapshot } from '../../data/snapshots.ts'
 import type { BrowseItem } from '../Browse/BrowsePage.tsx'
@@ -74,15 +65,7 @@ export type LibraryItem = BrowseItem & {
   /** The names of its characters, for the card. */
   characterNames: readonly string[]
   /** The layout Apply layout applies: its own, or the one on a combo's card. None with no layout. */
-  apply?: {
-    /** The layout's name. */
-    layout: string
-    /** The combo's name, when the layout is the one on a combo's card. */
-    from?: string
-    facts: ApplyFacts
-    /** Why it cannot be applied: a skill in two cooldown slots (decision 0012, point 6). */
-    cannot?: string
-  }
+  apply?: ApplyTarget
 }
 
 export type LibraryShow = 'all' | 'combos' | 'layouts'
@@ -124,29 +107,12 @@ export type LibraryBackups = {
   ) => Promise<BringBackRefusal | undefined>
 }
 
-/** Applying a layout to the game: by the app with the folder, by hand without (decision 0033). */
-export type LibraryApplying = {
-  /** The Rows and Columns spacing the layout view had last. */
-  startSpacing: () => Spacing
-  /** The screen the dialog's fields start on, when the game's files do not say it. */
-  startScreen: () => Screen
-  /** The game's screen and the accounts of its folder, read when the dialog opens. */
-  readGame: () => Promise<GameRead>
-  /** Writes the game's files. The only thing in the app that does. */
-  onApply: (item: LibraryItem, values: ApplyValues) => Promise<Applied>
-  /** What is wrong with a file the user picked, or nothing. */
-  onCheck: (
+/** Applying the layout of an item: `Applying`, told which item. */
+export type LibraryApplying = Pick<Applying, 'startSpacing' | 'startScreen' | 'readGame'> & {
+  [Does in 'onApply' | 'onCheck' | 'onChange']: (
     item: LibraryItem,
-    kind: PickedKind,
-    file: File,
-    choices: Pick<ApplyChoices, 'cooldown' | 'quick'>,
-  ) => Promise<string | undefined>
-  /** Puts the layout into copies of the user's own files; each is downloaded from its own button. */
-  onChange: (
-    item: LibraryItem,
-    values: ApplyChoices,
-    files: PickedFiles,
-  ) => Promise<{ files: readonly ChangedFile[] } | { refused: string }>
+    ...args: Parameters<Applying[Does]>
+  ) => ReturnType<Applying[Does]>
 }
 
 export type LibraryPageProps = {
@@ -245,89 +211,6 @@ function ConnectedBackups({
       onRestore={({ id }) => {
         if (typeof versions !== 'string') onRestore(versions.find((one) => one.id === id)!)
       }}
-    />
-  )
-}
-
-/**
- * Apply layout with the folder's state: the app writes while the folder is
- * connected, and reads the game's screen from it when the dialog opens.
- * Otherwise the user does it by hand.
- */
-function ConnectedApply({
-  item,
-  folder,
-  applying,
-  characters,
-  onApplied,
-  onClose,
-}: {
-  item: LibraryItem
-  folder: LibraryFolder
-  applying: LibraryApplying
-  /** Every character the app knows. */
-  characters: readonly Character[]
-  onApplied: (message: AppliedMessage) => void
-  onClose: () => void
-}) {
-  const game = useFromFolder(folder.state.kind, applying.readGame)
-  // Fixed while the dialog is open: what the page and the browser's screen had when it opened.
-  const [start] = useState(() => ({
-    spacing: applying.startSpacing(),
-    screen: applying.startScreen(),
-  }))
-  if (!item.apply) return null
-  // Every character, grouped as in the key picker, whoever the item is for
-  // (owner, 2026-12-22). One is chosen for the user only when it alone has,
-  // for sure, the class and spec of the layout.
-  const groups = characterGroups(characters, item).map(({ label, characters: inGroup }) => ({
-    label,
-    characters: inGroup.map((one) => {
-      const { id, account } = characters.find(({ number }) => number === one.number)!
-      return {
-        id,
-        account,
-        name: characterLabel(one),
-        detail: classText(one) || undefined,
-        exact:
-          one.classes.length === 1 && one.classes[0] === item.class && one.spec === item.spec,
-      }
-    }),
-  }))
-  // The accounts of the item's own characters first; none is chosen for the user.
-  const first = characters
-    .filter(({ id }) => item.characterIds.includes(id))
-    .map((one) => one.account)
-  const ordered = (accounts: readonly string[]) => [
-    ...accounts.filter((number) => first.includes(number)),
-    ...accounts.filter((number) => !first.includes(number)),
-  ]
-  return (
-    <ApplyDialog
-      layout={item.apply.layout}
-      from={item.apply.from}
-      facts={item.apply.facts}
-      startSpacing={start.spacing}
-      startScreen={start.screen}
-      way={
-        game === 'no folder'
-          ? {
-              by: 'hand',
-              onCheck: (kind, file, choices) => applying.onCheck(item, kind, file, choices),
-              onChange: (values, files) => applying.onChange(item, values, files),
-            }
-          : {
-              by: 'folder',
-              game:
-                typeof game === 'string'
-                  ? game
-                  : { screen: game.screen, accounts: ordered(game.accounts) },
-              groups,
-              onApply: (values) => applying.onApply(item, values),
-            }
-      }
-      onApplied={onApplied}
-      onClose={onClose}
     />
   )
 }
@@ -671,11 +554,17 @@ export function LibraryPage({
           onClose={close}
         />
       )}
-      {open?.dialog === 'apply' && (
+      {open?.dialog === 'apply' && open.item.apply && (
         <ConnectedApply
+          target={open.item.apply}
           item={open.item}
-          folder={folder}
-          applying={applying}
+          folder={folder.state.kind}
+          applying={{
+            ...applying,
+            onApply: (...args) => applying.onApply(open.item, ...args),
+            onCheck: (...args) => applying.onCheck(open.item, ...args),
+            onChange: (...args) => applying.onChange(open.item, ...args),
+          }}
           characters={characters}
           onApplied={(message) => {
             setApplied(message)

@@ -13,6 +13,7 @@ import { classLine } from './classLine.ts'
 import { methodData, scoreCombo } from './dpsMethod.ts'
 import { skillIcon } from './icons.ts'
 import { noTimings } from './format.ts'
+import { shortInput } from './inputText.ts'
 import { cardLink, ownLinks } from './links.ts'
 import { duplicates, SLOTS_OF_EACH_KIND, slotName, type SlotKind } from './layoutEditing.ts'
 import { keyLabel } from './quickSlotKeys.ts'
@@ -98,6 +99,30 @@ function slotText(context: Context, code: string): SkillText {
   return { set, default: pressOf(context, code), known: knownInputs(context.source, code) }
 }
 
+/** The text a layout draws: an input short (decision 0051), the user's own note as it is. */
+function drawnText({ set, default: usual, known }: SkillText): string | undefined {
+  if (set !== undefined && !known.includes(set)) return set
+  const input = set ?? usual
+  return input && shortInput(input)
+}
+
+/**
+ * The texts a layout sets, as the picture draws them: what Apply layout
+ * writes into the game's input guide (decision 0052).
+ */
+export function drawnInputs(layout: Layout): Layout['inputs'] {
+  const context = { source: sourceFor(layout.class, layout.spec), layout }
+  return (
+    layout.inputs &&
+    Object.fromEntries(
+      Object.entries(layout.inputs).map(([code, text]) => [
+        code,
+        drawnText(slotText(context, code)) ?? text,
+      ]),
+    )
+  )
+}
+
 /** The key of a quick slot, "ALT + 8"; none when it has none. */
 function hotkeyOf(layout: Layout, slot: number): string | undefined {
   const key = layout.keys?.[slot]
@@ -109,7 +134,8 @@ function knownInputs(source: ComboSource, code: string): string[] {
   const layouts = LAYOUTS.layouts.filter(
     (one) => one.class === source.class && one.spec === source.spec,
   )
-  const links = LAYOUTS.links.filter((one) => one.combo.startsWith(`${source.folder}/`))
+  // By their layout: the folder of a saved combo's source is not that of the data.
+  const links = LAYOUTS.links.filter((one) => layouts.some(({ id }) => id === one.layout))
   const all = [
     source.skillData?.skills[code]?.input ?? source.info?.[code]?.input,
     ...[...layouts, ...links].map((one) => one.inputs?.[code]),
@@ -236,7 +262,7 @@ function slotList(context: Context, kind: SlotKind): ListSlot[] {
         code: slot.skill,
         name: skillName(source, slot.skill),
         icon: iconOf(source, slot.skill),
-        input: text?.set ?? text?.default,
+        input: text && drawnText(text),
         cooldown: cooldownOf(source, slot.skill),
       },
     }
@@ -287,7 +313,7 @@ function pageLayout(source: ComboSource, layout: Layout, link?: Link): PageLayou
       skillName: skillName(source, skill),
       icon: iconOf(source, skill),
       times: twice.find((one) => one.slots.includes(name))?.slots.length,
-      text: texts[name]?.set ?? texts[name]?.default,
+      text: texts[name] && drawnText(texts[name]),
     }),
     dx,
     dy,
