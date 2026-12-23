@@ -104,9 +104,30 @@ then used on the new one, with 2 points less for the crystals taken out.
 - **Level × rest** fits a little better than adding, on old and new data. It
   leaves about 5 points unexplained in place of about 9. Not proven.
 
+## Looking for the reason
+
+Client 3554, 2026-12-23. None of these explains the two pairs.
+Counts without Shuriken Flight and without Blade Spin's slow-down; part 1c of
+`game_files_footage.py`, the rest one-off checks.
+
+| idea | result |
+|---|---|
+| lasting speed changes never act | no: without them Decapitation is 3 to 7 frames too long, as the files say it is within 2 |
+| another piece is played for Blade Spin | no: skill 4707 has one first piece on foot, and one piece after it |
+| the record of the slow-down is special | no: the same fields as 2,800 others |
+| the extra frame counts per skill, not per piece | a little worse: 41 of 46 in place of 43 (level × rest), 40 in place of 42 (added) |
+| no extra frame at all | 42 of 46 when bonuses are added, 38 of 46 with level × rest: not decided. The missing attack speed is 9 points (added, extra frame), 4 (level × rest, extra frame, or added, none) or 0 (level × rest, none, which fits worst) |
+
+Ninja's pieces hold 39 lasting slow-downs to under 75% of the speed before.
+In Succession only one has the shape of Blade Spin's (speed halved, a way out
+2 or 3 frames later): **Fatal Blow used in place**, frame 26, way out at 28. No
+footage we have measures it alone. In the videos, leaving out Blade Spin's
+slow-down brings it from 9 or 10 frames off to 3 or 4; the number of pairs
+within the limit stays 13 of 36.
+
 ## What would settle the rest
 
-1. The names of the two long buffs on the owner's screen (swirl, white
-   sword). The files hold 30 and 120 minute buffs with +5% attack speed.
-2. Whether other skills have a slow-down that does not act: pairs that leave
-   a piece just after a slow-down, at one attack speed.
+1. Fatal Blow in place into three skills, five tries each, no buffs. If its
+   slow-down does not act either, there is a rule to find.
+2. Shuriken Flight into Malice with Q let go and pressed again at about 30
+   frames. In one try with taps Malice came at 50 frames, not earlier.

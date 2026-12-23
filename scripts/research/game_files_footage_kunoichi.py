@@ -1,6 +1,6 @@
 """Compare Succession Kunoichi's times read from the game's files with footage.
 
-    python game_files_footage_kunoichi.py <cache folder>
+    python game_files_footage_kunoichi.py <cache folder> [frames per piece, default 1]
 
 The cache comes from game_files_read.py (class file ninjawomenaction_noweaponmain_w).
 The run is 0:26 to 0:57 of the video by Merag (published 2026-04-13), measured
@@ -31,7 +31,7 @@ for (a, i), (b, j) in zip(RUN, RUN[1:]):
     if b != "?":
         links[a, b].append(j - i)
 
-PER_PIECE = 1  # as for Ninja: a new piece starts on a game frame
+PER_PIECE = float(sys.argv[2]) if len(sys.argv) > 2 else 1  # as for Ninja: a new piece starts on a game frame
 FIRST = "BT_UP_Skill_UpperSwing_Lv1"  # the run starts with the slow Crescent Slash
 ON_COOLDOWN = "BT_UP_Skill_XSwing_C_Cool_Lv3_W"  # Fox Claw on cooldown
 

@@ -13,7 +13,7 @@ the follow-up's cooldown slot is dark. What they say about the game's files:
 |---|---|
 | File | The owner's recording `2026-12-23 12-24-51.mp4`, 27:37 long, 3440x1440 at 60 frames per second, and `inputs-2026-12-23.csv`. Not published |
 | Sync | One fixed distance between log and video for the whole recording; the key overlay follows the log within 1 frame |
-| Character | Attack speed level 5 with food; no crystals (owner). Two more long buffs show on screen, a swirl and a white sword; their names are not known |
+| Character | Attack speed level 5 with food; no crystals (owner). Two more long buffs show on screen, a swirl and a white sword: probably damage or critical hit buffs, not attack speed (owner). The owner knows of no attack speed buff besides Shadow Slash (+15%) and the Fatal Blow add-on (+10%) |
 | Marking | Throwing Kick, but the tries were found from the log |
 | Buffs | Shadow Slash and Fatal Blow from the log. Checked by eye on 12 tries only |
 

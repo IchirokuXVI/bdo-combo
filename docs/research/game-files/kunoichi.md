@@ -120,7 +120,10 @@ without the link it is tested on: +52% to +60%.
   short; the start of Wheel was measured from its rune indicator with a fixed
   12 frames taken off, so its error is shared by both.
 - **Tendon Cutter is not explained.** The files have no way out of it before
-  its last piece ends, also with W held (63.5 frames).
+  its last piece ends, also with W held (63.5 frames). It is made of seven
+  short pieces: without the extra frame for each piece it gives 58.0, 3 too
+  long, and 10 of 19 links are within the limit in place of 8. Ninja's
+  recordings do not decide whether that extra frame is real.
 
 So her differences are not all explained, and she does not pass the plan's
 limit either.

@@ -150,6 +150,18 @@ for rule, total in (("all added", ADDED), ("level times the rest", TIMES)):
     late = [(s, b, m, length([(_FLIGHT, 40)], total(20, rest - 2, b), wait, True)) for s in ("Shuriken Flight > Malice, frame 40",) for b, m in zip((0, 15, 25), NEW["Shuriken Flight > Malice"][1])]
     print("      Shuriken Flight > Malice at frame 40:", ", ".join(f"{t:.1f} for {m}" for *_, m, t in late))
 
+print("\n1c. Is the extra time per piece or per skill? Both recordings, Blade Spin's slow-down and Shuriken Flight left out")
+CASES = [(s, q, *PARTS[p], 0, m) for s, (q, ms) in PRACTICE.items() for p, m in ms.items()]
+CASES += [(s, q, 20, b, 2, m) for s, (q, ms) in NEW.items() if "Flight" not in s for b, m in zip((0, 15, 25), ms)]
+QUARTERS = [i / 4 for i in range(9)]
+for rule, total in (("all added", ADDED), ("level times the rest", TIMES)):
+    for label, per_piece, per_skill in (("per piece", QUARTERS, [0]), ("per skill", [0], QUARTERS), ("none", [0], [0])):
+        def cases(skills, rest, piece, skill):
+            return [(s, b, m, length(q, total(level, rest - crystals, b), piece, True) + skill) for s, q, level, b, crystals, m in CASES if s in skills]
+        names = {c[0] for c in CASES}
+        best = min((error(cases(names, r, w, k)), r, w, k) for r in range(13, 31) for w in per_piece for k in per_skill)
+        print(f"  {rule}, extra {label}: {best[2] or best[3]} frames, passives and unknown +{best[1]}%: {within(cases(names, *best[1:]))}")
+
 SKILLS = {
     "Beheading, first hit": 4719, "Shuriken Malice": 4711, "Evasive Malice": 4723, "Heart Aiming": 6796, "Black Moonlight": 4704,
     "Cut Throat": 2078, "Fatal Blow": 4721, "Shuriken Flight": 4715, "Moon Dive": 2756, "Decapitation": 2811, "Fox Claw": 4720,

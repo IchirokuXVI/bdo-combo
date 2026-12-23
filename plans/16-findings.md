@@ -1,7 +1,7 @@
 # Plan 16: findings and morning report
 
-Client 3554, EU install. Updated: 2026-12-23, afternoon, with your new Ninja recording. The next step
-needs nothing from you, but the limit is still not passed. Branch `research/game-files`, nothing pushed.
+Client 3554, EU install. Updated: 2026-12-23, afternoon, with your new Ninja recording. All steps
+that can be done without you are done. Branch `research/game-files`, nothing pushed.
 
 ## Report
 
@@ -32,8 +32,8 @@ The plan's limit is 90% of pairs within 2 frames or 5%.
 |---|---|
 | Your Ninja recordings, old and new, exactly as the files say | 29 of 49 (59%) |
 | The same, with one slow-down of Blade Spin left out by hand | 43 of 49 (88%) |
-| Two Ninja video combos, pair by pair (not redone) | 13 of 36 |
-| One Kunoichi Succession video (not redone) | 8 of 19 |
+| Two Ninja video combos, pair by pair, with or without that slow-down | 13 of 36 |
+| One Kunoichi Succession video | 8 of 19 |
 
 Numbers fitted on the old recordings only, then tested on the new one.
 
@@ -43,8 +43,11 @@ Numbers fitted on the old recordings only, then tested on the new one.
   I don't know why, and other skills may have the same.
 - **Shuriken Flight into Malice** comes 8 file frames later than the files
   allow. I don't know why.
-- The level seems to multiply with the other bonuses, which leaves about 5
-  points of attack speed unexplained in place of 9. Not proven.
+- **Other skills with such a slow-down:** in Succession only Fatal Blow used in
+  place. No footage tests it yet. Five ideas for the reason were tried, none
+  works (`check-ninja.md`, "Looking for the reason").
+- **0 to 9 points of attack speed are unexplained**, depending on how the
+  bonuses combine; the readings that fit best leave 4 or 9. You know of no other attack speed buff.
 
 ### Coverage per class
 
@@ -68,8 +71,9 @@ Numbers fitted on the old recordings only, then tested on the new one.
 
 ### What you need to decide
 
-1. **Tell me two buff names:** the swirl and the white sword icon next to your
-   food buff. One may be the missing attack speed.
+1. **One short recording:** Fatal Blow in place into three skills, and Shuriken
+   Flight into Malice with Q pressed again. See "What would settle the rest" in
+   `docs/research/game-files/check-ninja.md`.
 2. **Kunoichi:** the list is at the end of the text in
    `docs/research/game-files/kunoichi.md`.
 3. **Accept or change decisions 0048 and 0049** (data shape, and times and
@@ -80,11 +84,10 @@ Numbers fitted on the old recordings only, then tested on the new one.
 
 ## Next step
 
-1. Count the Ninja pieces with a slow-down like Blade Spin's before a way out,
-   and check which of them the footage we have can test.
-2. Redo the two video combos and Kunoichi's video without such slow-downs.
-3. If the limit is then passed without exceptions made by hand, continue with
-   the other classes.
+None without you. After the short recording: measure it with
+`video_pairs.py`, look for one rule for the slow-downs, and check the limit
+again. If it is passed without exceptions made by hand, continue with the
+other classes.
 
 ## Done
 
