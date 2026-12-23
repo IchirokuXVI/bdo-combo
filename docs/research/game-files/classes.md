@@ -43,6 +43,7 @@ was tested with footage of Ninja and Kunoichi only.
 | [Shai Talent](shai-talent.md) | 48 | 20 | 20 | 20 | 502 | 0 |
 | [Nova Succession](nova-succession.md) | 59 | 36 | 36 | 36 | 2478 | 74 |
 | [Deadeye Ascension](deadeye-ascension.md) | 49 | 34 | 30 | 34 | 2169 | 280 |
+| [Wizard Awakening](wizard-awakening.md) | 67 | 40 | 37 | 40 | 864 | 61 |
 
 "Unsure": every way from that start into the other skill needs a condition that
 could not be judged, such as a buff, or a skill left unlearned. In 43 of the 47 specs
