@@ -52,7 +52,7 @@ The plan's limit is 90% of pairs within 2 frames or 5%.
 | Ninja Awakening | 47 | 41 | 46 | no |
 | Kunoichi Succession | 32 | 27 | 31 | one video, limit not passed |
 | Kunoichi Awakening | 47 | 42 | 46 | no |
-| Other 28 classes and the rest | not started | | | |
+| The other 30 classes | not started | | | |
 
 ### What is missing
 
