@@ -38,6 +38,7 @@ was tested with footage of Ninja and Kunoichi only.
 | [Ranger Awakening](ranger-awakening.md) | 71 | 48 | 46 | 48 | 1637 | 151 |
 | [Sorceress Awakening](sorceress-awakening.md) | 71 | 48 | 47 | 48 | 1607 | 82 |
 | [Dark Knight Awakening](dark-knight-awakening.md) | 75 | 51 | 51 | 50 | 1829 | 42 |
+| [Sorceress Succession](sorceress-succession.md) | 55 | 38 | 38 | 38 | 1493 | 53 |
 
 "Unsure": every way from that start into the other skill needs a condition that
 could not be judged, such as a buff, or a skill left unlearned. In 43 of the 47 specs
