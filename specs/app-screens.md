@@ -715,9 +715,16 @@ then the one with the fewest slots that hold other skills.
 
 ### The spacing a saved layout remembers
 
-Owner, 2026-12-23: so that the gaps of a layout saved from the game can be
-taken away again. The details are the agent's. Only a layout saved from the
-game has it; it is `spacing` in its data ([saved-data.md](saved-data.md)).
+Owner, 2026-12-23: so that the gaps of a layout can be taken away again, and
+the app works the spacing out when it was not saved. The details are the
+agent's. It is `spacing` in the layout's data
+([saved-data.md](saved-data.md)).
+
+| Layout | Its spacing |
+|---|---|
+| read from the game | worked out as in point 1: the game's files never say it. Saved with the layout, also when it is 0% |
+| in the app, with `spacing` | the one saved |
+| in the app, with no `spacing` | worked out as in point 1 when it is opened or drawn, and kept until the page is left, so moving a slot does not change it. Save changes saves it with the layout, with the places as in point 2, so no slot moves. When both are 0%, Rows and Columns start as they did before (the last ones of this browser tab, else 0%) |
 
 1. **Finding it, for rows:** take every two slots that overlap by more than
    2 px from side to side, and the smallest distance `D` down between two of
@@ -765,7 +772,7 @@ is written into which file, and the write itself, are in
 | In every other state of the folder, and on a phone | by hand: the same dialog, with file buttons in place of the folder |
 | Title and line | "Apply layout", then the layout's name; from a combo, `<layout>, from "<combo>"` |
 | Which game layout | "Which game layout should it overwrite?": General (in use), Preset 1, Preset 2, Preset 3, two a row. General at the start (decision 0005). Nothing is said about a preset not having been tried in the game (owner, 2026-12-22) |
-| Spacing | Rows and Columns steppers, 0% to 100% in steps of 5%. They start on the spacing the layout remembers ("The spacing a saved layout remembers"), else on what the layout view had last in this browser tab, else 0%; on the combo and layout page, on what its picture has. The places are written with that spacing |
+| Spacing | Rows and Columns steppers, 0% to 100% in steps of 5%. They start on the spacing of the layout, saved or worked out ("The spacing a saved layout remembers"), else on what the layout view had last in this browser tab, else 0%; on the combo and layout page, on what its picture has. The places are written with that spacing |
 | Screen, with the folder | read from `GameOption.txt` when the dialog opens and shown as text: "3440 x 1440, interface scale 100%". While it is read: "Reading it from the game's folder", and Apply layout is "not available" |
 | Screen, by hand, or when the folder's file has no size | three fields: Width (px), Height (px), Interface scale (%). They start on the browser's own screen (`screen.width` and `height` times `devicePixelRatio`) and 100. Anything but whole numbers above 0 (the scale may have decimals) shows "Type whole numbers above 0." and the action is "not available" |
 | Another screen than 3440 x 1440 at 100% | nothing is said (owner, 2026-12-22) |
