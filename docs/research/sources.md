@@ -1,6 +1,6 @@
 # Sources
 
-Checked: 2026-12-14, extended 2026-12-15; S04 and S19 checked again 2026-12-18; S27 added 2026-12-20; S04 extended to the other classes and S28 to S33 added 2026-12-22; S34 to S38 added 2026-12-23. Region: NA/EU. Patch: live as of 2026-12-18.
+Checked: 2026-12-14, extended 2026-12-15; S04 and S19 checked again 2026-12-18; S27 added 2026-12-20; S04 extended to the other classes and S28 to S33 added 2026-12-22; S34 to S39 added 2026-12-23. Region: NA/EU. Patch: live as of 2026-12-18.
 
 Tiers: A official, B skill database, C community sheet with a stated method,
 D written guide, E video, F forum post.
@@ -43,6 +43,7 @@ D written guide, E video, F forum post.
 | S36 | Practice recording of seven Succession Ninja pairs without buffs, with Shadow Slash, and with Shadow Slash and Fatal Blow; key overlay, cooldown slots and input log | The project owner | Recorded 2026-12-23, EU, client 3554 | E | Not published (owner's local files, 2026-12-23 12-24-51.mp4 and inputs-2026-12-23.csv) | Tests the times read from the game's files; see `ninja-succession/practice-game-files-2026-12-23.md` |
 | S37 | Practice recording of Blade Spin hitting nothing, into Fox Claw and Shuriken Malice; same screen and input log as S36 | The project owner | Recorded 2026-12-23, EU, client 3554 | E | Not published (owner's local file, 2026-12-23 14-10-16.mp4) | Shows that Blade Spin is slower when it misses; the same document |
 | S38 | Practice recording of Succession Kunoichi at attack speed level 0: Shadow Explosion, Wheel of Wrath, Ankle Cutter and Crescent Slash; key overlay, cooldown slots and input log | The project owner | Recorded 2026-12-23, EU, client 3554 | E | Not published (owner's local file, 2026-12-23 15-50-58.mp4) | Tests the times read from the game's files; see `kunoichi-succession/practice-game-files-2026-12-23.md` |
+| S39 | Second practice recording of Succession Kunoichi: the pairs of S38, Tendon Cutter into Shadow Clone, and Wheel of Wrath cancelled by Smokescreen or Tendon Cutter, at three attack speeds | The project owner | Recorded 2026-12-23, EU, client 3554 | E | Not published (owner's local file, 2026-12-23 16-01-59.mp4) | The same document |
 
 ## Could not be opened or read
 

@@ -202,9 +202,28 @@ the times of a combo depend on whether its attacks connect.
 Still only shown with Blade Spin: no other measured skill has a lost change
 worth more than 2 frames.
 
+## The missing attack speed: Vell's Heart
+
+2026-12-23: the owner wears Vell's Heart, +5% attack speed, on both
+characters. With it every bonus is known (level, Shining Blade 10, Shadow of
+Darkness 3, Vell's Heart 5, crystals, buffs) and none has to be fitted. That
+they wore it in the older recordings (S22 to S24) is assumed.
+All 53 times, with the pause rule; part 1d of `game_files_footage.py`:
+
+| extra frames per piece | bonuses added | level × rest |
+|---|---|---|
+| 0 | 48 of 53, rms 1.7 | 26, rms 3.4 |
+| 0.25 | 48, rms 1.4 | 33, rms 2.9 |
+| **0.5** | **48 (91%), rms 1.3** | 41, rms 2.4 |
+| 0.75 | 48, rms 1.5 | 46, rms 2.0 |
+| 1 | 43, rms 1.9 | 48, rms 1.7 |
+
+**The bonuses add up**, and no attack speed is missing. The sections above were
+written before this was known: their "missing" points are this item.
+
 ## What is still open
 
 - The two videos: 14 of 36. Their attack speed, buffs and key presses are not
   known, so they cannot say which side is wrong.
-- Adding or multiplying the bonuses, and 2 to 5 points of attack speed.
+- The extra time per piece: 0 to 0.75 frames fit equally often, 0.5 fits closest.
 - Awakening has no footage.

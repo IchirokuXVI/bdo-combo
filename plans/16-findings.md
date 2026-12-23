@@ -1,14 +1,14 @@
 # Plan 16: findings and morning report
 
-Client 3554, EU install. Updated: 2026-12-23, afternoon, with your new Ninja recordings, Frame Atlas and your first Kunoichi recording compared. All steps
+Client 3554, EU install. Updated: 2026-12-23, afternoon, with your new Ninja recordings, Frame Atlas and both of your Kunoichi recordings compared. All steps
 that can be done without you are done. Branch `research/game-files`, nothing pushed.
 
 ## Report
 
 **Start, end and speed are found, and the files can be read. Your Ninja
 recordings now pass the limit, and your last one confirmed the rule behind it.
-Kunoichi's Wheel of Wrath now fits too. One pair of hers is still unexplained
-(Tendon Cutter into Shadow Clone), so I have not started other classes.**
+Kunoichi's recordings pass too, and Vell's Heart was the missing attack
+speed. Your condition for the other classes is met; they are not started yet.**
 
 ### What works
 
@@ -22,7 +22,8 @@ Kunoichi's Wheel of Wrath now fits too. One pair of hers is still unexplained
 | Number and moment of hits | good | explained for 142 of 161 skills with damage |
 | Buffs and debuffs | good | Ninja: 32 of 35 numbers equal the tooltip, the other 3 explained |
 | Real time of a skill in play, Ninja Succession | good | 48 or 49 of 53 of your recorded times (91 to 92%) |
-| **Real time, all others** | **not enough** | no recordings with a known attack speed |
+| Real time of a skill in play, Kunoichi Succession | good | 12 of 12 recorded times, but only four first skills |
+| **Real time, both Awakenings** | **not enough** | no recordings |
 
 Agreeing with Frame Atlas only shows that I read the files right: it reads the
 same files. Only footage shows that the game plays them so.
@@ -37,7 +38,8 @@ The plan's limit is 90% of pairs within 2 frames or 5%.
 | The same plus Blade Spin hitting nothing, with the pause rule below | 48 or 49 of 53 (91 to 92%) |
 | Two Ninja video combos, pair by pair, with the pause rule | 14 of 36 |
 | One Kunoichi Succession video | 8 of 19 (10 with no extra frame per piece) |
-| Your first Kunoichi recording | all 4 times fit, with a total of +15%, or +25% with the add-on; 5 points of it are unexplained |
+| Your two Kunoichi recordings, with the attack speed you wore and nothing fitted | 12 of 12 |
+| All your Ninja recordings, the same way | 48 of 53 (91%) |
 
 Numbers fitted on the old recordings only, then tested on the new one.
 
@@ -52,8 +54,10 @@ Numbers fitted on the old recordings only, then tested on the new one.
   hit and is lost. When it hits nothing there is no pause, and it takes longer:
   I predicted about 50 to 51 and 42 frames, your recording gives 51.4 and 42.4.
   So a combo's time can depend on whether the skill connects.
-- **0 to 5 points of attack speed are unexplained**, depending on how the
-  bonuses combine. You know of no other attack speed buff.
+- **No attack speed is missing any more.** Vell's Heart (+5%) was it, and
+  attack speed bonuses add up.
+- **The attack speed you asked me to find:** 12 to 16 points more than without
+  crystals, most likely +15% (level 4).
 
 ### Coverage per class
 
@@ -61,35 +65,31 @@ Numbers fitted on the old recordings only, then tested on the new one.
 |---|---|---|---|---|
 | Ninja Succession | 35 | 32 | 34 | yes, passed with your recordings, not with the videos |
 | Ninja Awakening | 47 | 41 | 46 | no |
-| Kunoichi Succession | 32 | 27 | 31 | one video, limit not passed; 3 pairs of your recording fit |
+| Kunoichi Succession | 32 | 27 | 31 | yes, passed with your recordings, not with the video |
 | Kunoichi Awakening | 47 | 42 | 46 | no |
 | The other 30 classes | not started | | | |
 
 ### What is missing
 
-- The exact attack speed of a character. What each level is worth is now known
-  from your tooltip, but not how level, passives and buffs combine.
 - 19 skills whose hits do not match the tooltip; most have a likely reason.
 - About 22% of the ways out of Ninja have a condition I could not name.
 - Kunoichi was compared with Frame Atlas only for her two problem skills: same
-  data. Your recording explains Wheel of Wrath; Tendon Cutter into Shadow Clone
-  stays open.
+  data. Your recordings explain both.
 - Damage per hit against a monster, and what the server decides, are not in
   the files.
 
 ### What you need to decide
 
-1. **Record Kunoichi Succession**, the short list of four chains: "What to
-   record" in `docs/research/game-files/kunoichi.md`.
+1. **Kunoichi without Vell's Heart** (you offered): the expected times are
+   already written in `docs/research/game-files/kunoichi.md`.
 2. Decisions 0048 and 0049: accepted by you on 2026-12-23.
-3. **Other classes now, or after Kunoichi?** Your rule says after. The
-   parts that need no times (skills, cooldowns, damage, keys, effects, hits)
-   could start now: the script takes any class.
+3. Close the game when you are done, so that the other classes can be read.
 
 ## Next step
 
-None without you. After the rest of the Kunoichi recording: measure Tendon Cutter
-into Shadow Clone (`video_pairs_kunoichi.py`, its two slots still to be added). Then the other classes, one by one.
+Measure Kunoichi without Vell's Heart against the times written before it
+(`video_pairs_kunoichi.py`). Then the other classes, one by one, with the game
+closed; each checked and committed before the next.
 
 ## Done
 

@@ -165,6 +165,13 @@ for rule, total in (("all added", ADDED), ("level times the rest", TIMES)):
         best = min((error(cases(names, r, w, k)), r, w, k) for r in range(13, 31) for w in per_piece for k in per_skill)
         print(f"  {rule}, extra {label}: {best[2] or best[3]} frames, passives and unknown +{best[1]}%: {within(cases(names, *best[1:]))}")
 
+print("\n1d. Only the bonuses the owner names, none fitted: level, Shining Blade +10%, Shadow of Darkness +3%, Vell's Heart +5%, crystals, buffs")
+for rule, total in (("all added", ADDED), ("level times the rest", TIMES)):
+    for piece in (0, 0.25, 0.5, 0.75, 1):
+        found = [(s, b, m, length(q, total(level, 20 - crystals, b), piece, True)) for s, q, level, b, crystals, m in CASES]
+        found += [(s, b, m, length(q, total(20, 18, b), piece, False)) for s, (q, ms) in MISSES.items() for b, m in zip((0, 15), ms)]
+        print(f"  {rule}, {piece} extra frames per piece: {within(found)}")
+
 SKILLS = {
     "Beheading, first hit": 4719, "Shuriken Malice": 4711, "Evasive Malice": 4723, "Heart Aiming": 6796, "Black Moonlight": 4704,
     "Cut Throat": 2078, "Fatal Blow": 4721, "Shuriken Flight": 4715, "Moon Dive": 2756, "Decapitation": 2811, "Fox Claw": 4720,

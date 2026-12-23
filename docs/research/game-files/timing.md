@@ -63,10 +63,16 @@ Source: the in-game tooltip of Attack Speed, a screenshot by the owner on
 limit (5), and the percentages were not found in the tables read or in the
 English text file.
 
+## How bonuses combine
+
+The level, passives, items, crystals and buffs **add up** (`computed`): with only
+the bonuses the owner names, 48 of 53 Ninja times and 12 of 12 Kunoichi times
+are within 2 frames or 5%; with the level multiplied, 26 to 48 of the Ninja
+ones ([`check-ninja.md`](check-ninja.md), "The missing attack speed"). Each
+piece costs about half a display frame more than its own time.
+
 ## Open questions
 
 - Whether other skills lose a speed change to a hit's freeze as Blade Spin does:
   the files say so for 6 of Ninja's 139 pieces and 5 of Kunoichi's 163.
-- Whether the level, the passives and the buffs add up or multiply
-  ([`check-ninja.md`](check-ninja.md), "Adding or multiplying").
 - 9 pieces whose stored length differs from the rule.
