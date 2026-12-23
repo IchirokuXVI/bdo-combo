@@ -1,6 +1,6 @@
 # Sources
 
-Checked: 2026-12-14, extended 2026-12-15; S04 and S19 checked again 2026-12-18; S27 added 2026-12-20; S04 extended to the other classes and S28 to S33 added 2026-12-22; S34 to S40 added 2026-12-23. Region: NA/EU. Patch: live as of 2026-12-18.
+Checked: 2026-12-14, extended 2026-12-15; S04 and S19 checked again 2026-12-18; S27 added 2026-12-20; S04 extended to the other classes and S28 to S33 added 2026-12-22; S34 to S57 added 2026-12-23. Region: NA/EU. Patch: live as of 2026-12-18.
 
 Tiers: A official, B skill database, C community sheet with a stated method,
 D written guide, E video, F forum post.
@@ -45,6 +45,22 @@ D written guide, E video, F forum post.
 | S38 | Practice recording of Succession Kunoichi at attack speed level 0: Shadow Explosion, Wheel of Wrath, Ankle Cutter and Crescent Slash; key overlay, cooldown slots and input log | The project owner | Recorded 2026-12-23, EU, client 3554 | E | Not published (owner's local file, 2026-12-23 15-50-58.mp4) | Tests the times read from the game's files; see `kunoichi-succession/practice-game-files-2026-12-23.md` |
 | S39 | Second practice recording of Succession Kunoichi: the pairs of S38, Tendon Cutter into Shadow Clone, and Wheel of Wrath cancelled by Smokescreen or Tendon Cutter, at three attack speeds | The project owner | Recorded 2026-12-23, EU, client 3554 | E | Not published (owner's local file, 2026-12-23 16-01-59.mp4) | The same document |
 | S40 | Third practice recording of Succession Kunoichi: the pairs of S38 and S39 without Vell's Heart | The project owner | Recorded 2026-12-23, EU, client 3554 | E | Not published (owner's local file, 2026-12-23 16-22-22.mp4) | The same document; its times were predicted beforehand |
+| S41 | "BDO PvE Damage" (Google Doc), with its two raw data sheets and measurements on GitHub | Project Ynix: Honua_Mea, Phelsong, Mayitra, BigandShiny, Sundering | Tests June 2022 to early 2023, Global Lab; before the 2025 overhaul | C | https://docs.google.com/document/d/1ikkAhwMTdrz1Z7PMuzRBjyGttrk20eFdMTstMTOunqo ; https://docs.google.com/spreadsheets/d/1AgWE7Z5hEislvjtFkJJRDp60cnZvYGFQRLZqe-7WXLQ/edit ; https://github.com/honuamea/bdo_grindspot_data (MIT) | The PvE damage formula and how each part was tested; damage ranges per AP in 24 zones; critical damage at nine bonuses. Copies on Scribd are the same document |
+| S42 | "Class buffs" and spot sheets of the same project | Project Ynix | Same | C | https://docs.google.com/spreadsheets/d/1d8VIJkmWczw4ym_If4khX8pgwWz9LdLkoFWadraLwLw/edit ; https://docs.google.com/spreadsheets/d/1mTPUGVLvp-yaZPSQMHEQ9kOY5DV-NlKsyvAvqtOktPM/edit | Which monster DP debuffs stack; damage reduction and cap of older zones |
+| S43 | AP cap sheet behind the Black Desert Foundry page "Monster AP Caps" | ACN; page by Tansie | Page 2023-01-15, updated 2023-05-17; before the overhaul | C | https://docs.google.com/spreadsheets/d/1ujBurqMysnnXlUQ8LTM2VWsf143M5YRYWKIrLsAWsDA ; https://www.blackdesertfoundry.com/monster-ap-caps/ | The same model from a second author: 5% under the reduction, full up to the cap, a share over it |
+| S44 | Class popularity page, "Average player gear" | Garmoth.com | Read 2026-12-23; 76,067 sessions, four full weeks | C | https://garmoth.com/grind-tracker/class-popularity | Median displayed AP 405 and DP 480 of logged grinding sessions |
+| S45 | "PvP damage formula reversed" | Reddit post, translated on Inven | Inven translation 2025-09-24 | F | https://www.reddit.com/r/blackdesertonline/comments/1ews78o/pvp_damage_formula_reversed_pvp_damage_calculator/ ; https://www.inven.co.kr/board/black/3584/58116 | PvP only: the same shape, with other multipliers |
+| S46 | PvE damage calculator and add-on planner | Garmoth.com | Page code read 2026-12-23 | C | https://garmoth.com/ | Its formula, and the reduction, cap and over-cap share of 105 zones |
+| S47 | PvE calculator | bdocombohub.su | Page code read 2026-12-23 | C | https://bdocombohub.su/en/pve-calculator | Its formula: no monster reduction subtracted; zone thresholds equal to S46 |
+| S48 | Official game guide (Korean): special attacks | Pearl Abyss | Edited 2025-10-15 | A | https://www.kr.playblackdesert.com/ko-KR/Wiki?wikiNo=76 | Base multipliers: critical 200%, back and down 150%, air and counter 200%, speed 150% |
+| S49 | NA/EU patch notes, combat system overhaul | Pearl Abyss | 2025-07-24, updated 2025-09-05 | A | https://www.naeu.playblackdesert.com/en-US/News/Detail?groupContentNo=8883&countryType=en-US | Stacking of special attack damage, species AP applied in full, 5% over the cap, accuracy rate removed, monster DP debuffs evened out |
+| S50 | GM notes on the damage formula, and the Global Lab cap table | Pearl Abyss | 2025-07-17 and 2025-07-18 | A | https://www.naeu.playblackdesert.com/en-US/News/Detail?groupContentNo=8810 ; https://blackdesert.pearlabyss.com/GlobalLab/en-US/News/Notice/Detail?_boardNo=7957 | Extra AP against monsters per displayed AP, 46 zone caps, percent debuffs made flat, monster AP add-ons removed |
+| S51 | NA/EU patch notes, Inner Edania | Pearl Abyss | 2026-08-13 | A | https://www.naeu.playblackdesert.com/en-US/News/Detail?groupContentNo=10451&countryType=en-US | Bonus AP table from 395 AP, +16 from 401, recommended displayed and total AP per zone |
+| S52 | Heidel Ball 2025 notes; Edania monster zones guide | Black Desert Foundry | 2025; 2026-06-10, updated 2026-08-12 | D | https://www.blackdesertfoundry.com/heidel-ball-2025-notes-english/ ; https://www.blackdesertfoundry.com/edania-monster-zones-guide/ | Species AP to count under the cap; recommended displayed and total AP of the outer Edania zones |
+| S53 | Official game guide (Korean): skill add-ons | Pearl Abyss | Edited 2024-10-23, before the overhaul | A | https://www.kr.playblackdesert.com/ko-KR/Wiki?wikiNo=67 | Six add-ons with two effects each; the same effect on two skills only renews |
+| S54 | Gear planner notes on AP caps | bdolifespot.com | Dated December 2026 | D | https://bdolifespot.com/en/gear-planner/ | Repeats the formula, no test; species AP under the cap |
+| S55 | "Best grind spots 2026" | FullBoosts | 2026-10-20, updated 2026-10-28 | D | https://fullboosts.com/blog/black-desert-online/articles/black-desert-online-best-grind-spots-2026 | Repeats the formula, no test; says species AP ignores the cap and debuffs from add-ons do not stack |
+| S56 | List of skill add-ons | Garmoth.com | Read 2026-12-23 | C | https://garmoth.com/skill-addon-planner/user | The 60 add-ons with values and times; none gives AP |
 
 ## Could not be opened or read
 
@@ -54,6 +70,7 @@ D written guide, E video, F forum post.
 | S09 | Cell notes in S03 ("General assumptions - how to pick a reasonably fair combo") | S03 | Notes are not included in the export | The summary sheet's stated assumptions were not read |
 | S10 | Exact start of Decapitation in the footage of S06 and S12; Shadow Slash and Heart Aiming in S12 | S06, S12 | No tracker icon and no visible key press; only the animation could be read | Decapitation's time is a range of about 9 frames; S12's Shadow Slash and Heart Aiming are a reading of the effects, `unverified`. See `ninja-succession/frame-measurements.md` |
 | S11 | Ninja class Discord pins; Korean Inven Ninja board | none | Not attempted: Discord needs an account; Inven was not searched | Possible further combos are missing |
+| S57 | Class Discord servers, for damage tests after July 2025 | none | Not attempted: Discord needs an account (2026-12-23) | No public test of the damage formula after the 2025 overhaul was found |
 
 ## Opened and not used
 
