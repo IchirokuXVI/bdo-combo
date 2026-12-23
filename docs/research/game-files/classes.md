@@ -41,6 +41,7 @@ was tested with footage of Ninja and Kunoichi only.
 | [Sorceress Succession](sorceress-succession.md) | 55 | 38 | 38 | 38 | 1493 | 53 |
 | [Warrior Awakening](warrior-awakening.md) | 77 | 47 | 45 | 47 | 1995 | 51 |
 | [Shai Talent](shai-talent.md) | 48 | 20 | 20 | 20 | 502 | 0 |
+| [Nova Succession](nova-succession.md) | 59 | 36 | 36 | 36 | 2478 | 74 |
 
 "Unsure": every way from that start into the other skill needs a condition that
 could not be judged, such as a buff, or a skill left unlearned. In 43 of the 47 specs
