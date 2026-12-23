@@ -36,6 +36,7 @@ was tested with footage of Ninja and Kunoichi only.
 | [Wizard Succession](wizard-succession.md) | 79 | 52 | 50 | 52 | 2914 | 189 |
 | [Mystic Awakening](mystic-awakening.md) | 80 | 55 | 54 | 55 | 4373 | 212 |
 | [Ranger Awakening](ranger-awakening.md) | 71 | 48 | 46 | 48 | 1637 | 151 |
+| [Sorceress Awakening](sorceress-awakening.md) | 71 | 48 | 47 | 48 | 1607 | 82 |
 
 "Unsure": every way from that start into the other skill needs a condition that
 could not be judged, such as a buff, or a skill left unlearned. In 43 of the 47 specs
