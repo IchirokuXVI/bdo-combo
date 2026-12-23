@@ -64,6 +64,7 @@ was tested with footage of Ninja and Kunoichi only.
 | [Valkyrie Succession](valkyrie-succession.md) | 65 | 37 | 37 | 37 | 1839 | 63 |
 | [Tamer Awakening](tamer-awakening.md) | 80 | 56 | 55 | 56 | 1891 | 211 |
 | [Tamer Succession](tamer-succession.md) | 65 | 42 | 41 | 42 | 1170 | 162 |
+| [Ranger Succession](ranger-succession.md) | 54 | 36 | 34 | 36 | 1155 | 128 |
 
 "Unsure": every way from that start into the other skill needs a condition that
 could not be judged, such as a buff, or a skill left unlearned. In 43 of the 47 specs
