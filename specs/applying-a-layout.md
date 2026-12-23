@@ -13,7 +13,8 @@ slot keys of a character are read. From decisions
 [0037](decisions/0037-quick-slot-keys.md) and
 [0041](decisions/0041-applying-a-layout-and-importing-keys.md), which the
 owner accepted on 2026-12-22, and from
-[0050](decisions/0050-apply-writes-the-input-guide.md).
+[0050](decisions/0050-apply-writes-the-input-guide.md) and
+[0052](decisions/0052-apply-writes-short-inputs.md).
 Each rule that comes only from 0041 says so.
 The rows the owner answered in person say "owner, 2026-12-22".
 
@@ -205,7 +206,7 @@ In `characterFile.ts`. `skills` is the `skills` of the layout's `combos.json`.
 |---|---|---|
 | `applyCooldownSlots(text, layout, skills)` | `SkillCoolTimeSlot SlotNo="n"` of all 20 cooldown slots | `SkillNo`: the skill's number, or `0` for a slot the layout gives no skill |
 | the same | `SkillCoolTimeMemo SkillNo="s"` of a skill taken out of an emptied slot | the line is removed |
-| the same | `SkillCoolTimeMemo SkillNo="n"` of each skill in a cooldown slot with a text in the layout's `inputs` | `Memo`: that text, as it is. A line that is not there is added, in the order of `SkillNo` |
+| the same | `SkillCoolTimeMemo SkillNo="n"` of each skill in a cooldown slot with a text in the layout's `inputs` | `Memo`: that text, as it is given. A line that is not there is added, in the order of `SkillNo` |
 | `applyQuickSlots(text, layout, skills)` | `Quick… Key="k"` of each quick slot the layout gives a skill; quick slot n is `Key` n − 1 | `QuickSlotSkillData Key SkillNo SkillLevel="1" Position KeyboardKey [Memo]` |
 
 A slot the layout gives no skill is one the layout does not have, or has
@@ -226,6 +227,10 @@ happens to its contents was decided by the owner on 2026-12-22 (0041, rows
   held. The game keeps most notes under another, base number
   (`format.md`), which the app does not know; such a note stays in the
   file. It shows nowhere while its skill is in no slot.
+- A text is written as the picture draws it: "SFT+E" for the input
+  "Shift + E", and the user's own note as it was written
+  ([0052](decisions/0052-apply-writes-short-inputs.md)). `layoutById` in `savedItems.ts`
+  gives the layout with those texts; `applyCooldownSlots` changes none.
 - A text is written under the skill's `note_no` of `combos.json`, else its
   `no` ([research-data-files.md](research-data-files.md)). A text written
   under the number of the slot shows in the game, which moves it to the base

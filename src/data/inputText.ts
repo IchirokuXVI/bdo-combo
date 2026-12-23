@@ -1,5 +1,5 @@
-// How an input is written on a layout: short, as the input guide of the game
-// needs it. Saved items and the research files keep the long form ("Shift +
+// How an input is written on a layout, and in the game's input guide when the
+// layout is applied (decision 0052): short. Saved items and the research files keep the long form ("Shift +
 // C"), so the short one can change with no change to them.
 
 /** What Shift is called on a layout. The owner may still change it (decision 0051). */
