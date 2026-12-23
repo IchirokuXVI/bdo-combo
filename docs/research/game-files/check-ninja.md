@@ -6,10 +6,13 @@ Checked: 2026-12-23. Client 3554, EU install. The footage is from
 [`game_files_footage.py`](../../../scripts/research/game_files_footage.py).
 Limit set by the plan: within 2 frames or 5% for at least 90% of the pairs.
 
-## Result: the limit is not passed
+## Result
 
-First comparison, older footage only. The newest result is in "The recording
-of 2026-12-23" below.
+**Newest: the owner's recordings pass (44 to 46 of 49), with a rule found from
+the same recordings; the videos do not (14 of 36).** See "Frame Atlas, and the
+two reasons found" at the end. What follows is in the order it was found.
+
+First comparison, older footage only:
 
 | compared | within 2 frames or 5% |
 |---|---|
@@ -106,6 +109,8 @@ then used on the new one, with 2 points less for the crystals taken out.
 
 ## Looking for the reason
 
+Both reasons were found later the same day: see the next section.
+
 Client 3554, 2026-12-23. None of these explains the two pairs.
 Counts without Shuriken Flight and without Blade Spin's slow-down; part 1c of
 `game_files_footage.py`, the rest one-off checks.
@@ -120,14 +125,68 @@ Counts without Shuriken Flight and without Blade Spin's slow-down; part 1c of
 
 Ninja's pieces hold 39 lasting slow-downs to under 75% of the speed before.
 In Succession only one has the shape of Blade Spin's (speed halved, a way out
-2 or 3 frames later): **Fatal Blow used in place**, frame 26, way out at 28. No
-footage we have measures it alone. In the videos, leaving out Blade Spin's
+2 or 3 frames later): Fatal Blow used in place, frame 26. Corrected: its way out
+at 28 is for one skill Succession does not use here; all others leave at 25,
+before the slow-down, so it cannot test this. In the videos, leaving out Blade Spin's
 slow-down brings it from 9 or 10 frames off to 3 or 4; the number of pairs
 within the limit stays 13 of 36.
 
+## Frame Atlas, and the two reasons found
+
+Checked 2026-12-23 against <https://atlas.marni.ac/> (S28), its build of
+2026-09-13 for client 3444, Ninja and Kunoichi.
+
+**It has the same data and the same gaps.** Compared at +42% attack speed: 15
+pieces of the problem skills (8 of Ninja, 7 of Kunoichi: Blade Spin, Shuriken
+Flight, Fatal Blow, Beheading, Fox Claw, Red Rain, Wheel of Wrath, Tendon
+Cutter). Start, end, speed and speed changes are the same in all 15, and so are
+all 21 times. Its page also makes Blade Spin too slow, and has no earlier way
+out for Tendon Cutter or Wheel of Wrath. It gave two clues:
+
+**1. Shuriken Flight into Malice: solved.** Frame Atlas lists a "disabled group"
+for some ways out. We did not read that field. In Shuriken Flight it closes the
+way at frame 32 for Malice and not for Evasive Malice, so Malice leaves at 40,
+as measured. Now read ([`cancels.md`](cancels.md)).
+
+**2. Blade Spin: a rule that fits, not proven.** Frame Atlas shows that some hits
+freeze the attacker. Blade Spin's hit at frame 23 freezes for 0.10 s, and the
+slow-down comes at frame 25, 0.04 s later. The rule tried: **a lasting speed
+change that comes while a hit's freeze runs is lost.** It needs no exception
+made by hand.
+
+| within 2 frames or 5% | bonuses added | level × rest |
+|---|---|---|
+| all as in the files, Shuriken Flight corrected | 33 of 49 (67%) | 32 of 49 (65%) |
+| with the rule, fitted on the older recordings without Blade Spin | **44 of 49 (90%)** | **45 of 49 (92%)** |
+| the same, fitted on both recordings | 46 of 49 (94%) | 45 of 49 (92%) |
+
+- The new recording alone: 18 and 20 of 21.
+- Of the 139 pieces of Ninja's attack skills it changes 6 in the files. In
+  Succession: Blade Spin (5 to 8 frames), Red Rain (2) and Smokescreen (2).
+  Kunoichi: 5 of 163, none in the footage we have.
+- Less attack speed is missing: with the 3 points of the passive and Shining
+  Blade's 10 taken off, about 5 points (added) or 2 (level × rest) are left.
+- **Why it is not proven:** it was found by looking at Blade Spin, and only
+  Blade Spin shows it clearly. Applying it to short speed changes as well is
+  neither better nor worse at the exact hit frame, and worse with the freeze
+  one display frame later, as Frame Atlas draws it (38 of 49).
+- The two Ninja videos: 14 of 36, in place of 13. Blade Spin into Fox Claw is
+  still 3 to 4 frames long there.
+
+Counts: `game_files_footage.py`; the comparison with Frame Atlas and the list
+of pieces were one-off checks.
+
 ## What would settle the rest
 
-1. Fatal Blow in place into three skills, five tries each, no buffs. If its
-   slow-down does not act either, there is a rule to find.
-2. Shuriken Flight into Malice with Q let go and pressed again at about 30
-   frames. In one try with taps Malice came at 50 frames, not earlier.
+**Blade Spin without a target.** With no hit there is no freeze, so the
+slow-down should act. Level 5, no buffs:
+
+| Blade Spin into | hits (measured) | rule: when it misses |
+|---|---|---|
+| Fox Claw or Red Rain | 42.2, 42.7 | about 50 to 51 |
+| Shuriken Malice | 36.7 | about 42 |
+
+If the times stay the same without a target, the rule is wrong. Five tries of
+each, beside the scarecrow. The two tests asked for before are no longer
+needed: Fatal Blow in place leaves before its slow-down, and Shuriken Flight is
+solved.

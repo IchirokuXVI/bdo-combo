@@ -1,12 +1,13 @@
 # Plan 16: findings and morning report
 
-Client 3554, EU install. Updated: 2026-12-23, afternoon, with your new Ninja recording. All steps
+Client 3554, EU install. Updated: 2026-12-23, afternoon, with your new Ninja recording and Frame Atlas compared. All steps
 that can be done without you are done. Branch `research/game-files`, nothing pushed.
 
 ## Report
 
-**Start, end and speed are found, and the files can be read. The times are
-not proven good enough by footage, so I stopped after Ninja and Kunoichi.**
+**Start, end and speed are found, and the files can be read. Your Ninja
+recordings now pass the limit, with one rule that still needs a test. The
+videos don't pass, so I stopped after Ninja and Kunoichi.**
 
 ### What works
 
@@ -30,24 +31,25 @@ The plan's limit is 90% of pairs within 2 frames or 5%.
 
 | Footage | Within the limit |
 |---|---|
-| Your Ninja recordings, old and new, exactly as the files say | 29 of 49 (59%) |
-| The same, with one slow-down of Blade Spin left out by hand | 43 of 49 (88%) |
-| Two Ninja video combos, pair by pair, with or without that slow-down | 13 of 36 |
+| Your Ninja recordings, old and new, exactly as the files say | 32 or 33 of 49 (65 to 67%) |
+| The same, with the pause rule below | 44 to 46 of 49 (90 to 94%) |
+| Two Ninja video combos, pair by pair, with the pause rule | 14 of 36 |
 | One Kunoichi Succession video | 8 of 19 |
 
 Numbers fitted on the old recordings only, then tested on the new one.
 
 - **The rule for times works.** Red Rain and Moon Dive are predicted within
   1.4 frames at all three attack speeds.
-- **Blade Spin:** a slow-down stored in the files does not happen in the game.
-  I don't know why, and other skills may have the same.
-- **Shuriken Flight into Malice** comes 8 file frames later than the files
-  allow. I don't know why.
-- **Other skills with such a slow-down:** in Succession only Fatal Blow used in
-  place. No footage tests it yet. Five ideas for the reason were tried, none
-  works (`check-ninja.md`, "Looking for the reason").
-- **0 to 9 points of attack speed are unexplained**, depending on how the
-  bonuses combine; the readings that fit best leave 4 or 9. You know of no other attack speed buff.
+- **Frame Atlas has the same data as we do, and the same two problems.** In the
+  problem skills all 15 pieces and 21 times are equal. It did give the clues
+  for both.
+- **Shuriken Flight into Malice: solved.** The files switch Malice off at the
+  early exit; I had not read that field.
+- **Blade Spin: a rule that fits, not proven.** Its slow-down comes during the
+  short pause of its own hit, and seems to be lost because of that. I found the
+  rule by looking at Blade Spin, so it needs a test of its own.
+- **0 to 5 points of attack speed are unexplained**, depending on how the
+  bonuses combine. You know of no other attack speed buff.
 
 ### Coverage per class
 
@@ -65,14 +67,18 @@ Numbers fitted on the old recordings only, then tested on the new one.
   from your tooltip, but not how level, passives and buffs combine.
 - 19 skills whose hits do not match the tooltip; most have a likely reason.
 - About 22% of the ways out of Ninja have a condition I could not name.
-- Kunoichi was not compared with Frame Atlas: we only have its Ninja data.
+- Kunoichi was compared with Frame Atlas only for her two problem skills: same
+  data, so her gaps stay (Tendon Cutter into Shadow Clone, and the two exits of
+  Wheel of Wrath).
 - Damage per hit against a monster, and what the server decides, are not in
   the files.
 
 ### What you need to decide
 
-1. **One short recording:** Fatal Blow in place into three skills, and Shuriken
-   Flight into Malice with Q pressed again. See "What would settle the rest" in
+1. **One short recording, changed:** Blade Spin **hitting nothing**, into Fox
+   Claw and into Malice, 5 tries each, no buffs. If the rule is right, they come
+   about 8 and 5 frames later than when it hits. The Fatal Blow and Shuriken
+   Flight tests are no longer needed. See "What would settle the rest" in
    `docs/research/game-files/check-ninja.md`.
 2. **Kunoichi:** the list is at the end of the text in
    `docs/research/game-files/kunoichi.md`.
@@ -84,10 +90,9 @@ Numbers fitted on the old recordings only, then tested on the new one.
 
 ## Next step
 
-None without you. After the short recording: measure it with
-`video_pairs.py`, look for one rule for the slow-downs, and check the limit
-again. If it is passed without exceptions made by hand, continue with the
-other classes.
+None without you. After the short recording: measure it with `video_pairs.py`
+and compare with the predictions in `check-ninja.md`. If the rule holds, the
+videos and Kunoichi's three pairs are what is left before other classes.
 
 ## Done
 
@@ -109,7 +114,7 @@ The documents are in `docs/research/game-files/`, the scripts in
 |---|---|
 | Kunoichi's skill list from the action file alone | wrong: 7 Ninja skills in each spec. Found by the comparison, fixed with the skill window files |
 | Piece names used in more than one package | a wrong waiting pose was read (`BT_WAIT` of a rifle). Fixed; the Ninja footage results did not change |
-| Explaining Blade Spin | leaving out its slow-down fits, but nothing in the files says so, so it is not used |
+| Explaining Blade Spin | five ideas failed (`check-ninja.md`). The pause rule fits and is used in the footage check, marked as not proven |
 | Finding the percent of attack speed levels | not in the tables read; taken from the in-game tooltip |
 
 ## Defaults chosen
@@ -119,6 +124,6 @@ The documents are in `docs/research/game-files/`, the scripts in
 | Branch base | `plan/game-files-research` (PR 71 was not merged), with `main` merged in for `skill-animations.md` |
 | Program used in containers | the copy of an earlier session, same commit as in `access.md`; no network, game folder read only |
 | Ninja fails the limit | finish Kunoichi, do not start other classes |
-| Frame Atlas for Kunoichi | not downloaded; footage decides anyway |
+| Frame Atlas for Kunoichi | only the problem skills, read on its page; footage decides anyway |
 | Elvia skills | Awakening only, as in the skill window; our lists also give them to Succession, `unverified` |
 | Data files | own numbers and names, without the piece names of the game |

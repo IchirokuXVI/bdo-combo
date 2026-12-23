@@ -21,6 +21,14 @@ class. Quick slot skills go through a slot number, not a skill number. Some
 pieces also have ways out of their own; "hit connected" is one: the dash of
 Fatal Blow (W + LMB + RMB) jumps to its strike as soon as it hits.
 
+**Switched-off groups.** A piece can close part of a group: it lists numbers
+next to the group's frame, and every skill with one of those numbers is not
+offered there. Malice has number 2, Evasive Malice 3. So Shuriken Flight (list:
+2) lets Malice out only at frame 40, with the later group, though Evasive
+Malice leaves at 32. Blade Spin (list: 1 and 3) does the reverse. Found through
+Frame Atlas, which names these lists; read from our own files since 2026-12-23
+(`switched_off` in `game_files_lib.py`).
+
 A piece without a later way out plays to its end, then the waiting pose lets
 any skill start.
 
@@ -29,6 +37,7 @@ any skill start.
 | check | result | script |
 |---|---|---|
 | frame windows against S28 | 4,898 of 4,908 | `game_files_check.py` |
+| switched-off groups against S28 | the lists of 4,358 of 4,358 ways out are the same, 200 of them not empty; of 1,401 skill targets they close, S28 lists none | one-off, not kept |
 | fast casts against the lists of guide S17 | 22 of 22 statements agree, for Shadow Stomp, Black Moonlight, Beheading and Fox Claw | `game_files_fast_casts.py` |
 | Heart Aiming | no way in from 15 of the 17 other skills; only Shadow Slash and Cut Throat | the same |
 | Ninja's combat ways out with every condition named | 8,907 of 11,348 (78%). The most common unnamed one is on jumps and dashes | one-off, not kept |
@@ -47,20 +56,21 @@ and FC are the slow casts, FB is the standing one.
 
 These are the files' times as they are. Footage at the same stated attack
 speed is a few frames shorter ([`check-ninja.md`](check-ninja.md)), and
-Blade Spin's row is about 10 frames too long.
+Blade Spin's row is about 8 frames too long when it hits (5 into Malice and the
+other early cancels): see the pause rule in the same file.
 
 | from \ into | BH | M | EM | HA | BM | BS | CT | FB | SF | MD | DC | FC | GC | RR | SM | ST | SS | DF |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | BH |  | 19/74 | 19/74 | - | 82* | 82 | 19/74 | 82 | 82 | 19/74 | 82 | 82* | 82 | 82 | 19/74* | 82 | 82 | 82 |
-| M | 20 |  | 0/2 | - | 20 | 20 | 0/2 | 20 | 20 | 0/2 | 20 | 20 | 20 | 20 | 0/2* | 15* | 20 | 20 |
+| M | 20 |  | 3 | - | 20 | 20 | 0/2 | 20 | 20 | 0/2 | 20 | 20 | 20 | 20 | 0/2* | 15* | 20 | 20 |
 | EM | 31 | 26 |  | - | 31 | 31 | 26 | 31 | 31 | 26 | 31 | 26 | 31 | 31 | 26* | 22* | 31 | 31 |
-| HA | 27 | 0/8 | 0/8 |  | 27 | 27 | 0/8 | 14 | 27 | 0/8 | 27 | 27 | 27 | 27 | 0/8* | 14* | 27 | 27 |
+| HA | 27 | 0/8 | 0/8 |  | 27 | 27 | 0/8 | 14 | 27 | 0/8 | 27 | 27 | 27 | 27 | - | 14* | 27 | 27 |
 | BM | 58 | 33 | 33 | - |  | 58 | 33 | 58 | 58 | 33 | 58 | 56* | 58 | 58 | 33* | 58 | 58 | 58 |
-| BS | 46 | 38 | 38 | - | 46 |  | 38 | 46 | 46 | 38 | 46 | 46* | 46 | 46 | 38* | 46 | 46 | 46 |
+| BS | 46 | 38 | 46 | - | 46 |  | 38 | 46 | 46 | 38 | 46 | 46* | 46 | 46 | 38* | 46 | 46 | 46 |
 | CT | 22 | 20 | 20 | 20 | 22 | 22 |  | 22 | 22 | 20 | 22 | 22 | 22 | 22 | 20* | 20* | 22 | 22 |
 | FB | 27 | 27 | 27 | - | 27 | 27 | 27 |  | 27 | 27 | 27 | 27 | 27 | 27 | 27* | 27* | 27 | 27 |
-| SF | 42 | 32 | 32 | - | 42 | 42 | 32 | 42 |  | 32 | 42 | 30 | 42 | 42 | 32* | 32* | 42 | 42 |
-| MD | 50* | 12/37 | 12/37 | - | 50* | 59 | 12/37 | 59 | 59 |  | 59 | 59 | 59 | 59 | 12/37* | 59 | 59 | 59 |
+| SF | 42 | 42 | 32 | - | 42 | 42 | 32 | 42 |  | 32 | 42 | 30 | 42 | 42 | 32* | 32* | 42 | 42 |
+| MD | 50* | 59 | 12/37 | - | 50* | 59 | 12/37 | 59 | 59 |  | 59 | 59 | 59 | 59 | 12/37* | 59 | 59 | 59 |
 | DC | 72* | 0/52 | 0/52 | - | 72* | 72 | 0/52 | 72 | 72 | 0/52 |  | 72 | 72 | 72 | 0/52* | 72 | 72 | 72 |
 | FC | 55* | 52 | 52 | - | 55* | 55 | 52 | 55 | 55 | 52 | 55 |  | 55 | 55 | 52* | 55 | 55 | 55 |
 | GC | 38/55 | 38/55 | 38/55 | - | 38/55 | 38/55 | 38/55 | 38/55 | 38/55 | 38/55 | 38/55 | 38/55 |  | 38/55 | - | 38/55 | 38/55 | 38/55 |

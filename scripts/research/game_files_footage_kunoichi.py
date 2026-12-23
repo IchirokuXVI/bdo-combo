@@ -66,7 +66,7 @@ for label, wanted in (("all attacks land", None), ("as early as the files allow"
     ways = play(wanted)
     print(f"\n{label}; no way found: {sorted(k for k, v in ways.items() if None in v)}")
     keys = [k for k in links if ways[k] and None not in ways[k]]
-    table = {p: {k: [time_at(w[0], w[1], w[2], p / 100, PER_PIECE) for w in ways[k]] for k in keys} for p in SPEEDS}
+    table = {p: {k: [time_at(w[0], w[1], w[2], p / 100, PER_PIECE, lands=True) for w in ways[k]] for k in keys} for p in SPEEDS}
     measured = {k: statistics.median(links[k]) for k in keys}
     cost = lambda ks, p: sum(abs(table[p][k][0] - measured[k]) for k in ks)  # noqa: E731
     best = min(SPEEDS, key=lambda p: cost(keys, p))

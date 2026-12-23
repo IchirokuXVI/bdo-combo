@@ -28,7 +28,13 @@ Three events change the speed during a piece:
 |---|---|
 | `0x19` | speed change: new speed and seconds. It replaces the piece's speed. 0 seconds = until the next change. Its length shrinks with attack speed |
 | `0x2B` | slow motion: seconds and rate, multiplied with the speed, in real time |
-| hit freeze | attacks of type 1 store a freeze time for the attacker. Adding it makes every footage comparison worse, so it does **not** lengthen a skill |
+| hit freeze | attacks of type 1 store a freeze time for the attacker. Adding it makes every footage comparison worse, so it does **not** lengthen a skill. It may cancel a speed change: see below |
+
+**Proposed addition, `computed` from footage and not in the files:** a lasting
+speed change (0 seconds) that comes while the freeze of a hit runs is lost. It
+explains Blade Spin and needs no other exception
+([`check-ninja.md`](check-ninja.md), "Frame Atlas, and the two reasons found").
+`time_to(..., lands=True)` uses it.
 
 The rule is `time_to` in
 [`game_files_lib.py`](../../../scripts/research/game_files_lib.py).
@@ -58,9 +64,8 @@ English text file.
 
 ## Open questions
 
-- Why the slow-down in Blade Spin's last piece (frames 25 to 30) does not act in
-  play, and which other pieces have the same
-  ([`check-ninja.md`](check-ninja.md)).
+- Whether a speed change during a hit's freeze is really lost. To test: Blade
+  Spin without a target ([`check-ninja.md`](check-ninja.md)).
 - Whether the level, the passives and the buffs add up or multiply
   ([`check-ninja.md`](check-ninja.md), "Adding or multiplying").
 - 9 pieces whose stored length differs from the rule.

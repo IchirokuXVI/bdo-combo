@@ -77,7 +77,7 @@ Opened only after `ec19dd8`.
 | tooltips, Awakening | 99 of 99 names and cooldowns, 219 of 219 key lines, 675 the same; 4 differ by the "x", 2 heading lines only in ours |
 | skills with damage | all of hers are in ours, except Godslayer: Force Palm, which ours lack |
 | only in ours | lower versions, the two "Succession: ..." versions of other skills, and Elvia: Melting Moon in Succession |
-| Frame Atlas | not compared: our copy is Ninja's only |
+| Frame Atlas (S28) | 7 pieces of Tendon Cutter and Wheel of Wrath: same frames, speeds and times, so the same gaps. The rest was not compared |
 | the time rule against the lengths stored in her file | 4,464 of 4,468; 68 with slow motion left out |
 
 Elvia: Melting Moon is in the awakening window and plays an awakening piece,

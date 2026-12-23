@@ -11,9 +11,10 @@ S06 and S12, pair by pair, with the exits found in the files. Times are
 frames at 60 per second.
 """
 
+import functools
 import sys
 
-from game_files_lib import Chart, last_frame, next_skill, route, time_to
+from game_files_lib import Chart, last_frame, next_skill, route, time_at, time_to
 
 NINJA = 26
 chart = Chart(sys.argv[1], "ninjawomenaction_noweaponmain_m")
@@ -109,50 +110,38 @@ NEW = {
     "Blade Spin > Red Rain": (_SPIN, (42.7, 36.2, 34.6)),
     "Blade Spin > Malice": ([_SPIN[0], (_SPIN[1][0], 28)], (36.7, 33.4, 31.5)),
     "Blade Spin > Moon Dive": ([_SPIN[0], (_SPIN[1][0], 28)], (39.1, 33.3, 30.7)),
-    "Shuriken Flight > Malice": ([(_FLIGHT, 32)], (44.9, 38.8, 36.3)),
+    # 40, not 32: the early way out at 32 has Malice's group switched off (cancels.md)
+    "Shuriken Flight > Malice": ([(_FLIGHT, 40)], (44.9, 38.8, 36.3)),
 }
 
-
-class WithoutSlowDown:
-    """The last piece of Blade Spin without its speed changes at frames 25 and 30."""
-
-    def __init__(self, piece):
-        self.start, self.speed, self.speed_kind = piece.start, piece.speed, piece.speed_kind
-        self.kept = [e for e in piece.events() if e[2] != 0x19]
-
-    def events(self):
-        return self.kept
+@functools.cache
+def piece_time(name, frame, percent, lands):
+    return time_to(chart.by_name[name][0], frame, percent / 100, lands=lands)
 
 
-FAST_SPIN = WithoutSlowDown(chart.by_name[_SPIN[1][0]][0])
-
-
-def length(pieces, percent, wait, exception):
-    return sum(time_to(FAST_SPIN if exception and n == _SPIN[1][0] else chart.by_name[n][0], f, percent / 100) + wait for n, f in pieces)
+def length(pieces, percent, wait, lands):
+    return sum(piece_time(n, f, round(percent, 2), lands) + wait for n, f in pieces)
 
 
 print("\n1b. The recording of 2026-12-23, predicted from the older ones (fitted without Blade Spin)")
 ADDED = lambda level, rest, buffs: level + rest + buffs  # noqa: E731
 TIMES = lambda level, rest, buffs: (100 + level) * (100 + rest + buffs) / 100 - 100  # noqa: E731
 for rule, total in (("all added", ADDED), ("level times the rest", TIMES)):
-    def old(skills, rest, wait, exception=False):
-        return [(s, p, m, length(PRACTICE[s][0], total(PARTS[p][0], rest, PARTS[p][1]), wait, exception)) for s in skills for p, m in PRACTICE[s][1].items()]
-    _, rest, wait = min((error(old(known, r, w / 4)), r, w / 4) for r in range(10, 31) for w in range(0, 9))
-    print(f"{rule}: passives and unknown +{rest}% with the crystals (+2%), {wait} frames per piece")
-    for exception in (False, True):
-        new = [(s, b, m, length(q, total(20, rest - 2, b), wait, exception)) for s, (q, ms) in NEW.items() for b, m in zip((0, 15, 25), ms)]
-        print("  Blade Spin's slow-down", "left out:" if exception else "as in the files:")
-        print("    older recordings", within(old(PRACTICE, rest, wait, exception)))
+    def old(skills, rest, wait, lands):
+        return [(s, p, m, length(PRACTICE[s][0], total(PARTS[p][0], rest, PARTS[p][1]), wait, lands)) for s in skills for p, m in PRACTICE[s][1].items()]
+    for lands in (False, True):
+        _, rest, wait = min((error(old(known, r, w / 4, lands)), r, w / 4) for r in range(10, 31) for w in range(0, 9))
+        new = [(s, b, m, length(q, total(20, rest - 2, b), wait, lands)) for s, (q, ms) in NEW.items() for b, m in zip((0, 15, 25), ms)]
+        print(f"{rule}, speed changes", "during a hit's pause lost:" if lands else "all as in the files:", f"passives and unknown +{rest}% with the crystals (+2%), {wait} frames per piece")
+        print("    older recordings", within(old(PRACTICE, rest, wait, lands)))
         print("    new recording   ", within(new))
-        print("    both            ", within(old(PRACTICE, rest, wait, exception) + new))
+        print("    both            ", within(old(PRACTICE, rest, wait, lands) + new))
     for s, b, m, t in new:
         print(f"      {s}, buffs +{b}%: {t:.1f} for {m}")
-    late = [(s, b, m, length([(_FLIGHT, 40)], total(20, rest - 2, b), wait, True)) for s in ("Shuriken Flight > Malice, frame 40",) for b, m in zip((0, 15, 25), NEW["Shuriken Flight > Malice"][1])]
-    print("      Shuriken Flight > Malice at frame 40:", ", ".join(f"{t:.1f} for {m}" for *_, m, t in late))
 
-print("\n1c. Is the extra time per piece or per skill? Both recordings, Blade Spin's slow-down and Shuriken Flight left out")
+print("\n1c. Is the extra time per piece or per skill? Both recordings, speed changes during a hit's pause lost")
 CASES = [(s, q, *PARTS[p], 0, m) for s, (q, ms) in PRACTICE.items() for p, m in ms.items()]
-CASES += [(s, q, 20, b, 2, m) for s, (q, ms) in NEW.items() if "Flight" not in s for b, m in zip((0, 15, 25), ms)]
+CASES += [(s, q, 20, b, 2, m) for s, (q, ms) in NEW.items() for b, m in zip((0, 15, 25), ms)]
 QUARTERS = [i / 4 for i in range(9)]
 for rule, total in (("all added", ADDED), ("level times the rest", TIMES)):
     for label, per_piece, per_skill in (("per piece", QUARTERS, [0]), ("per skill", [0], QUARTERS), ("none", [0], [0])):
@@ -194,7 +183,7 @@ for name, steps in COMBOS.items():
                 piece = QUICK_SLOT.get(after)
                 continue
             if measured:
-                found.append((skill, after, measured, way[0]))
+                found.append((skill, after, measured, time_at(pieces, way[1], way[2], speed, WAIT, lands=True)))
             piece = way[3]
         print(f"{name} at +{percent}%: {sum(t for *_, t in found):.0f} frames for {sum(f[2] for f in found)} measured; {within(found)}")
         if percent == 57:

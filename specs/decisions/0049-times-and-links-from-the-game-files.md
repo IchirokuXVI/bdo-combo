@@ -8,8 +8,9 @@ Decided by: (waiting for the project owner)
 
 Decision [0003](0003-combo-build-rules.md) asks that every time and link was
 seen in footage. The files give both for every skill, but they do not match
-footage well enough yet: 29 of 49 measured times are within 2 frames or 5%, and
-43 of 49 when one slow-down of Blade Spin is left out by hand; the limit is 90%
+footage well enough yet: 32 or 33 of 49 measured times are within 2 frames or
+5%; the limit is 90%. With one rule that is not in the files and not yet
+confirmed (a speed change during a hit's freeze is lost) it is 44 to 46 of 49
 ([`check-ninja.md`](../../docs/research/game-files/check-ninja.md)).
 
 ## Decision
@@ -29,7 +30,7 @@ footage well enough yet: 29 of 49 measured times are within 2 frames or 5%, and
 
 ## Alternatives considered
 
-- Replace footage everywhere now: Blade Spin would be about 10 frames wrong.
+- Replace footage everywhere now: Blade Spin would be 5 to 8 frames wrong.
 - Keep footage only: classes other than Ninja stay without times.
 
 ## Consequences

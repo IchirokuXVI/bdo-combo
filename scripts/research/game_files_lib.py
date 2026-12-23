@@ -46,6 +46,13 @@ class Chart:
             same.sort(key=lambda piece: "_weaponmain_" not in piece.package)
 
 
+def switched_off(transition, groups):
+    """A way out lists group numbers in its last field; a target whose own group
+    (byte 12 of the transition's last field) is in that list is not offered."""
+    last = transition[-1]
+    return isinstance(last, bytes) and len(last) > 12 and last[12] != 0 and last[12] in groups
+
+
 class Piece:
     def __init__(self, chart, package, action, tables):
         self.chart, self.package, self.action, self.branches = chart, package, action, tables[2]
@@ -77,7 +84,8 @@ class Piece:
             conditions, rows, name = self.branches[row[0]]
             own = records.get(name)
             r = own.pop(0) if own else (name, "", ([], []), b"")
-            yield name, r[1], r[2], [(i, shared["conditions"][i]) for i in conditions], [u32(x) for x in rows]
+            targets = [(i, shared["conditions"][i]) for i in conditions]
+            yield name, r[1], r[2], [t for t in targets if not switched_off(t[1], r[3])], [u32(x) for x in rows]
 
     def own_transitions(self):
         return [(i, self.chart.shared["conditions"][i]) for i in self.action["transition_indexes"]]
@@ -132,7 +140,20 @@ def hit_stop(fields):
 
 
 @functools.cache
-def time_to(piece, frame, speed=0.0, stops=False):
+def lost_changes(piece, speed):
+    """Frames of the lasting speed changes reached while the pause of a hit runs."""
+    pauses = [(h["frame"], h["stop"][0] / 1000) for h in hits(piece) if h["stop"][0] and ready(h["sets"]) and h["frame"] >= piece.start]
+    lost = set()
+    for _, at, kind, sets, fields, _ in piece.events():
+        if kind == 0x19 and not gated(sets) and at > piece.start and not f32(fields[1]):
+            after = [((time_to(piece, at, speed) - time_to(piece, a, speed)) / 60, long) for a, long in pauses if a < at]
+            if any(gap < long for gap, long in after):
+                lost.add(at)
+    return lost
+
+
+@functools.cache
+def time_to(piece, frame, speed=0.0, stops=False, lands=False):
     """Time in 60ths of a second from a piece's start to a file frame.
 
     `speed` is the attack speed bonus (0.32 = +32%). A speed change (event
@@ -141,12 +162,15 @@ def time_to(piece, frame, speed=0.0, stops=False):
     seconds, rate) multiplies it, in real time. A change placed before the
     start still counts. With `stops`, hits of type 1 that need no condition
     stop the attacker for the time stored in them. Changes that need a
-    condition are left out.
+    condition are left out. With `lands`, the attacks connect, and a lasting
+    speed change reached while the pause of a hit runs is lost: `computed` from
+    footage, not stated in the files (docs/research/game-files/check-ninja.md).
     """
+    lost = lost_changes(piece, speed) if lands else ()
     bonus = 1 + speed if piece.speed_kind < 3 else 1.0
     changes = []
     for _, at, kind, sets, fields, _ in piece.events():
-        if gated(sets):
+        if gated(sets) or (kind == 0x19 and at in lost):
             continue
         if kind == 0x19:
             changes.append((at, 0, f32(fields[0]), f32(fields[1])))
@@ -348,10 +372,10 @@ def follow_ups(chart, pieces, skill=None, class_no=None, quick_slot=False):
             yield index, max(a, piece.start), b, target, rest, function
 
 
-def time_at(pieces, index, frame, speed=0.0, per_piece=0.0):
+def time_at(pieces, index, frame, speed=0.0, per_piece=0.0, lands=False):
     """Time in 60ths from the start of a route to a frame of one of its pieces."""
-    done = sum(time_to(p, last_frame(p), speed) + per_piece for p in pieces[:index])
-    return done + time_to(pieces[index], frame, speed) + per_piece
+    done = sum(time_to(p, last_frame(p), speed, lands=lands) + per_piece for p in pieces[:index])
+    return done + time_to(pieces[index], frame, speed, lands=lands) + per_piece
 
 
 def next_skill(chart, pieces, skill, first_piece=None, class_no=None, speed=0.0, per_piece=0.0, wanted=None, own=None):
