@@ -33,6 +33,7 @@ was tested with footage of Ninja and Kunoichi only.
 | [Lahn Awakening](lahn-awakening.md) | 71 | 51 | 51 | 51 | 2237 | 111 |
 | [Nova Awakening](nova-awakening.md) | 70 | 49 | 49 | 49 | 2722 | 293 |
 | [Sage Awakening](sage-awakening.md) | 56 | 39 | 39 | 39 | 2071 | 37 |
+| [Wizard Succession](wizard-succession.md) | 79 | 52 | 50 | 52 | 2914 | 189 |
 
 "Unsure": every way from that start into the other skill needs a condition that
 could not be judged, such as a buff, or a skill left unlearned. In 43 of the 47 specs
