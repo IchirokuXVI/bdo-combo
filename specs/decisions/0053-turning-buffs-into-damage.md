@@ -33,12 +33,31 @@ the zone's AP cap.
    the higher counts; a skill's and an add-on's both count. The gain is
    worked out from all buffs active at that moment, never by adding single
    gains.
-3. **Inputs, all optional:** total AP against monsters, and the zone. If only
-   the AP is given, the zone is the one whose recommended AP is closest.
-   Critical rate is offered as a third, less prominent field.
-4. **Defaults** when nothing is entered: total AP 2220, Hermesia (reduction
-   1975, cap 2250), critical rate 63%, critical damage 279.5%, own back, down
-   and air damage +10%, half the hits from behind.
+3. **Inputs, all optional.** Main fields: total AP against monsters, and the
+   zone. Optional: critical rate. Under "advanced": critical damage, own back,
+   down and air damage, share of back hits. The AP is the total with the
+   player's usual food and elixirs, without the skill buffs the app adds
+   itself, or those would count twice.
+4. **Missing data.** Each missing value is filled on its own; what the user
+   entered is always kept.
+
+   | Entered | Total AP used | Zone used | AP +20 gives |
+   |---|---|---|---|
+   | AP and zone | as entered | as entered | +0.4% to +16% or more |
+   | Zone only | the zone's official recommended total; if there is none, its cap - 30 | as entered | +8.2% to +9.5% in Edania |
+   | AP only | the recommended total of the zone below | the one whose recommended total is closest | the same |
+   | Nothing | 2220 | Hermesia (reduction 1975, cap 2250) | +8.2% |
+
+   - Displayed AP may be entered instead of total AP. It is converted with the
+     official pairs (350 to 1565, 380 to 1770, 405 to 2220, 420 to 2570, and
+     those between), in a straight line between two pairs. Outside 350 to 420
+     there is no conversion: ask for the total. The result is an estimate.
+   - Other defaults: critical rate 63%, critical damage 279.5%, own back, down
+     and air damage +10%, half the hits from behind. These are assumptions,
+     not medians.
+   - Each result says which it is: "your stats" (total AP and zone entered),
+     "partly estimated" (anything less, or a converted AP) or "typical player"
+     (nothing entered), and shows the values assumed.
 5. **Least damage:** when AP is under the monster's reduction, show "too weak
    for this zone" instead of a gain.
 6. **Attack speed** never gets a damage bonus: the times already hold it.
@@ -49,8 +68,9 @@ the zone's AP cap.
 - One fixed bonus for each buff: simple, but AP +20 goes from +0.4% to +16%
   in one zone.
 - Asking for displayed AP: players know it best, but gear and crystals change
-  the total by hundreds. It could be turned into a rough total with the
-  official recommended values.
+  the total by hundreds. Kept only as a rough stand-in (point 4).
+- With only the AP, using that exact AP in the closest zone: AP +20 would jump
+  from about +0.4% to +10% over a few AP, where the closest zone changes.
 - Asking for every stat: critical damage and own back damage change the
   answer by about one point.
 - The formula of bdocombohub.su, which leaves out the monster's reduction:
