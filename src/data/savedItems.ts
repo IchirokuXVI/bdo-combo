@@ -3,7 +3,7 @@
 // `comboPageData`, `layoutPageData`).
 import type { LibraryItem } from '../pages/Library/LibraryPage.tsx'
 import { browseItems } from './browse.ts'
-import { comboPageData, layoutPageData } from './comboPage.ts'
+import { comboPageData, drawnInputs, layoutPageData } from './comboPage.ts'
 import {
   COMBO_SOURCES,
   LAYOUTS,
@@ -146,10 +146,18 @@ function layoutOf(
   return layoutIs === undefined ? undefined : layoutById(layoutIs, layouts)
 }
 
-/** A ready-made or saved layout as Apply layout needs it, such as the one a page shows. */
+/**
+ * A ready-made or saved layout as Apply layout needs it, such as the one a
+ * page shows: its texts are those the picture draws (decision 0052).
+ */
 export function layoutById(id: string, layouts: LayoutsFile['layouts']): ApplyLayout | undefined {
   const layout = layouts.find((one) => one.id === id)
-  return layout && { layout, skills: sourceFor(layout.class, layout.spec).file.skills }
+  return (
+    layout && {
+      layout: { ...layout, inputs: drawnInputs(layout) },
+      skills: sourceFor(layout.class, layout.spec).file.skills,
+    }
+  )
 }
 
 /** What Apply layout writes for a saved item, or nothing when it has no layout. */
