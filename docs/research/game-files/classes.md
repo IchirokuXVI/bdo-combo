@@ -115,6 +115,8 @@ differs, in all four specs:
 | 206 ways lead to another start of the same skill at the same time | starts on a horse, of an earlier rank or of the other spec are no longer taken |
 | a few starts fewer, or more (18 skills) | the same |
 | Succession has 3 (Ninja) and 4 (Kunoichi) skills more | awakening skills that cost no points: above |
+| Shackles lasts 0.01 s longer | a lasting speed change comes back after a short one: [`timing.md`](timing.md) |
+| 25 skills have `continues_cuts` | the ways out of a skill that is held or pressed on |
 | Death's Descent goes on to its landing | leaps are followed to the ground |
 
 The checks with footage and the older scripts give the same output, line for

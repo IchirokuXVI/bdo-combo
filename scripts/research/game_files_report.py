@@ -26,6 +26,7 @@ cache, repo, spec_name = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3]
 folder = repo / "docs/research/game-files"
 data = json.loads((folder / f"{spec_name}.json").read_text("utf-8"))
 spec, skills = next(iter(data["specs"].items()))
+called = data.get("called", {}).get(spec, {})
 tables = pickle.loads((cache / "tables.pickle").read_bytes())
 number = next(c for c, name in ((c, tables["text"].get((21, c, 0, 0, 0))) for c in CLASS_FILES) if name == data["class"])
 known = json.loads((folder / "differences.json").read_text("utf-8")) if (folder / "differences.json").exists() else {}
@@ -34,12 +35,18 @@ AWAKENING = {n for _, ranks in tables["windows"].get((number, "awakening"), []) 
 damaging = {n: d for n, d in skills.items() if d["tooltip_hits"]}
 
 
-def reason(n, what):
+def reason(n, what, text=""):
     """Reason kept for a difference: by skill number and kind, or one that holds for every class."""
     if what == "damage only in ours" and spec == "succession" and int(n) in AWAKENING:
         return "in the awakening window and costs skill points; the files do not say whether Succession can have it"
     if what == "damage only here" and spec == "succession" and int(n) in AWAKENING:
         return "in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out"
+    if what == "damage only in ours" and n in called:
+        return "no key starts it: " + ", ".join(name_of(m) for m in called[n]["called_by"]) + " " + ("does" if len(called[n]["called_by"]) == 1 else "do") + "; in the data under `called`, hits " + called[n]["hits_check"].lower()
+    if what == "damage only in ours" and "damage_without_hits" in skills.get(n, {}):
+        return "its tooltip line gives no number of hits; in the data as `damage_without_hits`"
+    if what == "only in ours" and re.fullmatch("UNKNOWN", text):
+        return "the skill is not in use, and its text in the game is the word UNKNOWN"
     return known.get(spec_name, {}).get(f"{n} {what}") or known.get("every class", {}).get(f"{n} {what}") or "**unexplained**"
 
 
@@ -57,7 +64,7 @@ for n, name, what, text in notes:
         if re.fullmatch(r"<[^>]+>|\[[^\]]+\]", text.strip()):
             spaced["a heading line, which our script removes"] += 1
             continue
-    differences.append((n, name, what, text, reason(n, what)))
+    differences.append((n, name, what, text, reason(n, what, text)))
 
 # 2. Skill lists.
 classes = {s["no"]: s for s in json.loads((repo / "docs/research/skill-classes.json").read_text("utf-8"))["skills"]}
@@ -91,7 +98,7 @@ for _, _, v in starts:
     for c in v["cuts"].values():
         if len(c["early"]) > 4:
             unsure[" and ".join(c["early"][4])] += 1
-going = sum(any(v["cuts"] for v in d["starts"].values()) for d in damaging.values())
+going = sum(any(v["cuts"] for v in d["starts"].values()) or bool(d.get("continues_cuts")) for d in damaging.values())
 tally = collections.Counter(d["hits_check"] for d in damaging.values())
 explained = sum(v for k, v in tally.items() if not k.startswith("NO"))
 
@@ -168,6 +175,8 @@ if unsure:
 leaps = [f"{n} {d['name']}" for n, d in damaging.items() if any(p.get("lands") for v in d["starts"].values() for p in v["pieces"])]
 if leaps:
     out += ["Leaps, taken to land on level ground: " + ", ".join(leaps) + ".", ""]
+if called:
+    out += ["Skills that no key starts, with the skills that start them: " + "; ".join(f"{n} {d['name']} ({', '.join(f'{p:g}% x{h}' for p, h in d['damage'])}; hits {d['hits_check'].lower()}) by {', '.join(name_of(m) for m in d['called_by']) or 'none found'}" for n, d in called.items()) + ".", ""]
 extra = known.get(spec_name, {}).get("notes")
 if extra:
     out += ["## Notes", "", *[f"- {x}" for x in extra], ""]

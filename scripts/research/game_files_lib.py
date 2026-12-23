@@ -173,8 +173,8 @@ def time_to(piece, frame, speed=0.0, stops=False, lands=False):
     """Time in 60ths of a second from a piece's start to a file frame.
 
     `speed` is the attack speed bonus (0.32 = +32%). A speed change (event
-    0x19: speed, seconds) replaces the piece's speed; 0 seconds means until the
-    next one; its length shrinks with attack speed. Slow motion (event 0x2B:
+    0x19: speed, seconds) replaces the piece's speed; 0 seconds means from
+    there on, also after a later change that lasts some seconds; its length shrinks with attack speed. Slow motion (event 0x2B:
     seconds, rate) multiplies it, in real time. A change placed before the
     start still counts. With `stops`, hits of type 1 that need no condition
     stop the attacker for the time stored in them. Changes that need a
@@ -196,13 +196,15 @@ def time_to(piece, frame, speed=0.0, stops=False, lands=False):
             changes.append((at, 2, hit_stop(fields)[0] / 1000, 0))
     changes.sort(key=lambda c: (max(c[0], piece.start), c[0], c[1]))
     time, at = 0.0, float(piece.start)
-    pace, pace_until, slow, slow_until, stopped = piece.speed, None, 1.0, None, {}
+    base = pace = piece.speed
+    pace_until, slow, slow_until, stopped = None, 1.0, None, {}
     i = 0
     while True:
         while i < len(changes) and changes[i][0] <= at + 1e-9:
             where, what, value, seconds = changes[i]
             if what == 0:
                 pace, pace_until = value, time + seconds / bonus if seconds else None
+                base = base if seconds else value
             elif what == 1:
                 slow, slow_until = value, time + seconds
             elif where < frame:  # several hits on one frame stop only once
@@ -224,7 +226,7 @@ def time_to(piece, frame, speed=0.0, stops=False, lands=False):
             time += step
             at = goal
         if pace_until is not None and pace_until <= time + 1e-12:
-            pace, pace_until = piece.speed, None
+            pace, pace_until = base, None
         if slow_until is not None and slow_until <= time + 1e-12:
             slow, slow_until = 1.0, None
 
@@ -580,9 +582,14 @@ def landing(piece, own=None):
 
     With `own` only the attacks of that skill number (or set of numbers) are
     counted; without it every attack is. Flag 512 = hits enemies, 16 = one enemy only; line 255 =
-    no damage line: an attack only if one of its buffs is damage.
+    no damage line: an attack only if one of its buffs is damage. Attacks with flag 16 have a twin
+    with flag 0x80300080 for other targets; where a third set, with flag 512, has the same line,
+    only that one counts.
     """
-    return [h for h in hits(piece) if (h["flags"] & 512 or h["flags"] == 16) and (h["line"] != 255 or buff_damage(h)) and h["frame"] >= piece.start
+    found = hits(piece)
+    of = lambda flag: {(h["skill"], h["line"]) for h in found if h["flags"] == flag}  # noqa: E731
+    thrice = of(16) & of(0x80300080) & of(512)
+    return [h for h in found if not (h["flags"] == 16 and (h["skill"], h["line"]) in thrice) and (h["flags"] & 512 or h["flags"] == 16) and (h["line"] != 255 or buff_damage(h)) and h["frame"] >= piece.start
             and (ready(h["sets"]) if own is None else is_own(h["skill"], own) and open_for(h["sets"], own))]
 
 
@@ -592,8 +599,8 @@ def landed_before(pieces, index, frame, own=None):
 
 
 def plain(text):
-    """Game text without its colour codes and icons."""
-    return re.sub(r"\s+", " ", re.sub(r"<[^>]*>", "", text or "")).strip()
+    """Game text without its colour codes. Other words in <> are text, such as <Gorr's Blessing>."""
+    return re.sub(r"\s+", " ", re.sub(r"<(PA[^>]*|null)>", "", text or "")).strip()
 
 
 def script_calls(script):

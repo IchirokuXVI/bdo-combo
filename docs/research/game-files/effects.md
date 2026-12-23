@@ -61,6 +61,23 @@ Another skill can call it: Agent's passive Prime: Hexround Reaper gives such a
 buff during Mozambique Drill, and its summon does the "Split attack" and "Focused
 attack" of that skill's tooltip. Those percentages have no line number.
 
+## Attacks for one kind of target
+
+An attack event's flags say whom it is for: 512 for enemies around, 16 and
+0x80300080 for others, whose difference is not known. In nine class files,
+291 lines of a piece have attacks with both 16 and 0x80300080, always as many of
+one as of the other (every rank counted); 28 have 16 alone: Decapitation (Ninja),
+Brimbolt Strike (Drakania), Lightning Blast (Witch), Tearing Shot and Roaring
+Arrow (Ranger). Each set alone holds the hits of the tooltip in most
+skills, so a pair counts once. Barrage of Lightning (Witch) has a third set,
+with 512; there only that one counts.
+
+## Skills that no key starts
+
+Another skill's piece can give a skill to the player (an event with flag 1), and
+that skill's summon does the damage. Witch's Fissure Wave starts Earth's Calling
+so. The data keeps them under `called`, with the skills that start them.
+
 ## Skill cores
 
 The awakening window holds a class's cores ("Core: Wraith Round"): four to

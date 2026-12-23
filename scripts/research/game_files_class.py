@@ -19,6 +19,12 @@ A cut is [piece, frame, start of the other skill, attacks landed]; a fifth value
 lists conditions that could not be judged, when no way without one exists.
 Hits are checked line by line: line n of an attack is the n-th different
 damage percentage of the tooltip (docs/research/game-files/effects.md).
+
+"continues" holds the pieces of a skill that hits all it can only with a key held
+or pressed, and "continues_cuts" the cuts out of those pieces.
+"called" holds the skills with damage that no key starts: another skill's piece
+gives them and their summon hits. "damage_without_hits" is a percentage whose
+tooltip line gives no number of hits.
 """
 
 import collections
@@ -78,6 +84,8 @@ for piece in on_foot if game_files_lib.BASIC else ():
 uses, starts = dict(uses), dict(starts)  # so that a look-up adds nothing
 quick_only = {n for n in WINDOW if (n, 1) in S and n not in uses and S[n, 1]["action"] in chart.by_name}
 skills = {n for n in WINDOW if (n, 1) in S and (n in quick_only or n in uses and (uses[n][CLASS] or uses[n][None]))}
+# Skills no key starts: a piece of another skill gives them (an event with flag 1), and their summon does the damage.
+CALLED = {h["skill"] for piece in on_foot for h in hits(piece) if h["flags"] == 1} & {n for n in WINDOW if (n, 1) in S} - skills
 
 
 def ancestors(n, depth=0):
@@ -150,6 +158,8 @@ def summons_of(n):
     return [(k, *v) for k, v in out.items()]
 
 
+CALLED = {n for n in CALLED if any(re.search(r"damage [\d.]+%", x) for x in tooltip(S[n, 1]["script"], LINES)) and any(tables["buffs"].get(b, {}).get("effect_type") == 18 for b in S[n, 1]["buffs"])}
+skills |= CALLED
 needs = {n: ancestors(n) for n in skills}
 replaced_by = collections.defaultdict(set)  # skill -> later versions of it
 for n in skills:
@@ -305,7 +315,7 @@ def by_line(n, starts):
     return verdict, seen, used_summon
 
 
-result = {"client": 3554, "checked": "2026-12-23", "file": file_name, "class": tables["text"][21, CLASS, 0, 0, 0], "specs": {}}
+result = {"client": 3554, "checked": "2026-12-23", "file": file_name, "class": tables["text"][21, CLASS, 0, 0, 0], "called": {}, "specs": {}}
 for spec, numbers in specs.items():
     if ONLY and spec != ONLY:
         continue
@@ -320,7 +330,7 @@ for spec, numbers in specs.items():
     PLAYER["fixed"] = ({PASSIVE} | ancestors(PASSIVE) if PASSIVE else set()) | SPEC_SKILLS
     PLAYER["knows"] |= {PASSIVE} | ancestors(PASSIVE) if spec == "succession" else SPEC_SKILLS
     numbers_of.cache_clear()
-    active = [n for n in numbers if first_piece(n)]
+    active = [n for n in numbers if first_piece(n) and n not in CALLED]
     damaging = [n for n in active if tooltip_hits(n)]
     data = {}
     for n in active:
@@ -330,13 +340,14 @@ for spec, numbers in specs.items():
             "name": name_of(n), "cooldown": s["cooldown_ms"] / 1000, "mp": s["mp"], "stamina": s["stamina"], "hp": s["hp"],
             "damage": [[float(x[0]), x[1]] for x in damage_lines(n)],
             "crit": sum(int(m[1]) for x in tooltip(s["script"], LINES) if (m := re.match(r"Critical Hit Rate \+(\d+)%", x))),
+            **({"damage_without_hits": bare} if (bare := [float(m[1]) for x in tooltip(s["script"], LINES) if (m := re.search(r"attack damage ([\d.]+)%$", x))]) else {}),
             "tooltip_hits": tooltip_hits(n), "quick_slot_only": n in quick_only,
             "buffs": [{"type": b["effect_type"], "params": [b[f"param_{i}"] for i in range(1, 5)], "ms": b["duration_ms"], "group": b["group"], "level": b["level"]} for b in kept],
             "starts": {},
         }
     # 2. Pieces of every start that can be reached, and where each is cut.
-    def start_of(n, first):
-        own, pieces, cuts = numbers_of(n), route(chart, first), {}
+    def cuts_of(n, pieces):
+        own, cuts = numbers_of(n), {}
         for other in damaging:
             if other == n:
                 continue
@@ -346,22 +357,52 @@ for spec, numbers in specs.items():
                     cuts.setdefault(other, {})[key] = [way[1], round(way[2], 2), way[3], way[4]] + ([sorted(set(way[5]))] if way[5] else [])
                     if way[3] not in data[other]["starts"]:
                         data[other]["starts"][way[3]] = None
-        return {"pieces": [dict(name=p.name, **piece_data(p, own)) for p in pieces if not is_wait(p.name)], "cuts": cuts}
+        return cuts
+
+    def fill_starts():
+        while waiting := [(n, first) for n in damaging for first, v in data[n]["starts"].items() if v is None]:
+            for n, first in waiting:
+                pieces = route(chart, first)
+                data[n]["starts"][first] = {"pieces": [dict(name=p.name, **piece_data(p, numbers_of(n))) for p in pieces if not is_wait(p.name)], "cuts": cuts_of(n, pieces)}
+
+    def counts(n):
+        """Hits of each start, and {number of hits: pieces} with keys held or pressed."""
+        found, ways = {k: sum(len(p.get("hits", [])) for p in v["pieces"]) for k, v in data[n]["starts"].items()}, {}
+        for k in data[n]["starts"]:
+            ways.update({t: p for t, p in reachable(k, numbers_of(n)).items() if t not in ways})
+        return found, ways
 
     for n in damaging:
         data[n]["starts"][first_piece(n)] = None
-    while waiting := [(n, first) for n in damaging for first, v in data[n]["starts"].items() if v is None]:
-        for n, first in waiting:
-            data[n]["starts"][first] = start_of(n, first)
+    fill_starts()
+    # A skill that hits all it can only with a key held or pressed goes on over other pieces: the ways out of those.
+    held = {}
+    for n in damaging:
+        found, ways = counts(n)
+        path = ways.get(tooltip_hits(n), ways.get(tooltip_most(n)))
+        if tooltip_hits(n) not in found.values() and path:
+            held[n] = path, cuts_of(n, [chart.by_name[p][0] for p in path])
+    fill_starts()
     result["specs"][spec] = data
+    by = collections.defaultdict(set)
+    for n in active:
+        for piece in {p.name: p for first in [first_piece(n), *data[n]["starts"]] for p in route(chart, first)}.values():
+            for h in hits(piece):
+                if h["flags"] == 1 and h["skill"] in CALLED and not is_wait(piece.name):
+                    by[h["skill"]].add(n)
+    result["called"][spec] = {}
+    for n in numbers:
+        if n in CALLED:
+            verdict, seen, _ = by_line(n, {})
+            result["called"][spec][n] = {"name": name_of(n), "cooldown": S[n, 1]["cooldown_ms"] / 1000, "damage": [[float(x[0]), x[1]] for x in damage_lines(n)],
+                                         "called_by": sorted(by[n]), "hits_found": seen, "hits_check": {"sum": "same", "max": "within the tooltip's max", "alone": "each tooltip line alone", "no": "NOT EXPLAINED"}[verdict]}
+            print("   called", n, name_of(n), damage_lines(n), "by", [name_of(m) for m in sorted(by[n])], verdict, seen)
     tally = collections.Counter()
     print(f"{spec}: {len(numbers)} skills, {len(active)} with a first piece, {len(damaging)} with damage")
     for n in damaging:
-        found = {k: sum(len(p.get("hits", [])) for p in v["pieces"]) for k, v in data[n]["starts"].items()}
+        found, ways = counts(n)
         full = {k: round(sum(time_to(chart.by_name[p["name"]][0], p["end"]) for p in v["pieces"])) for k, v in data[n]["starts"].items()}
-        own, ways = numbers_of(n), {}
-        for k in data[n]["starts"]:
-            ways.update({t: p for t, p in reachable(k, own).items() if t not in ways})
+        own = numbers_of(n)
         least, most = tooltip_hits(n), tooltip_most(n)
         verdict, seen, by_summon = by_line(n, data[n]["starts"])
         buffed = False
@@ -375,7 +416,8 @@ for spec, numbers in specs.items():
             how = "same"
         elif least in ways or most in ways:
             how = "same, with a key held or pressed" if least in ways else "same, with every max used"
-            data[n]["continues"] = {p: piece_data(chart.by_name[p][0], own) for p in ways.get(least, ways.get(most))}
+            path, cuts = held[n]
+            data[n]["continues"], data[n]["continues_cuts"] = {p: piece_data(chart.by_name[p][0], own) for p in path}, cuts
         elif verdict != "no":
             how = {"sum": "same, line by line", "max": "within the tooltip's max", "alone": "each tooltip line alone"}[verdict]
             how += (", by its summon" if by_summon else "") + (", with a buff on" if buffed else "")
@@ -400,13 +442,14 @@ for data in result["specs"].values():
         ids = {}
         name_piece = lambda x: ids.setdefault(x, str(len(ids) + 1))  # noqa: E731
         shown = {}
+        letter = lambda all_cuts: {m: {k: [v[0], v[1], letters.get((m, v[2]), "a"), *v[3:]] for k, v in c.items()} for m, c in all_cuts.items()}  # noqa: E731
         for first, start in d["starts"].items():
             for p in start["pieces"]:
                 p["id"] = name_piece(p.pop("name"))
-            cuts = {m: {k: [v[0], v[1], letters.get((m, v[2]), "a"), *v[3:]] for k, v in c.items()} for m, c in start["cuts"].items()}
-            shown[letters[n, first]] = {"pieces": start["pieces"], "cuts": cuts}
+            shown[letters[n, first]] = {"pieces": start["pieces"], "cuts": letter(start["cuts"])}
         d["starts"] = shown
         if "continues" in d:
+            d["continues_cuts"] = letter(d["continues_cuts"])
             d["continues"] = [dict(id=name_piece(k), **v) for k, v in d["continues"].items()]
         for p in [p for v in shown.values() for p in v["pieces"]] + d.get("continues", []):
             if "branches" in p:
@@ -414,7 +457,7 @@ for data in result["specs"].values():
                 if not p["branches"]:
                     del p["branches"]
 with target.open("w", encoding="utf-8", newline="\n") as out:
-    top = {k: v for k, v in result.items() if k != "specs"}
+    top = {k: v for k, v in result.items() if k != "specs" and (k != "called" or any(v.values()))}
     out.write(json.dumps(top)[:-1] + ', "specs": {')
     for i, (spec, data) in enumerate(result["specs"].items()):
         out.write(("," if i else "") + f'\n"{spec}": {{\n' + ",\n".join(f'"{n}": ' + json.dumps(d, separators=(",", ":")) for n, d in data.items()) + "\n}")

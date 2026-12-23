@@ -26,12 +26,14 @@ def in_steps(piece, step=0.01):
     changes = sorted((max(at, piece.start), at, f32(fields[0]), f32(fields[1]))
                      for _, at, kind, sets, fields, _ in piece.events() if kind == 0x19 and not gated(sets))
     at, time, pace, until = float(piece.start), 0.0, piece.speed, None
+    base = pace
     while at < piece.end - 1e-6 and time < 1000:
         while changes and changes[0][0] <= at + 1e-6:
             _, _, pace, seconds = changes.pop(0)
             until = time + seconds if seconds else None
+            base = base if seconds else pace
         if until is not None and time >= until - 1e-9:
-            pace, until = piece.speed, None
+            pace, until = base, None
         at += pace * 30 * step
         time += step
     return time * 30
@@ -47,7 +49,7 @@ def stored_lengths(chart):
         if p.end <= p.start or p.length <= 0 or key in seen:
             continue
         seen.add(key)
-        if any(kind == 0x2B and not gated(sets) for _, _, kind, sets, _, _ in p.events()):
+        if any(kind == 0x2B for _, _, kind, _, _, _ in p.events()):
             lengths["left out, slow motion"] += 1
             continue
         rule = time_to(p, p.end) / 2

@@ -27,7 +27,7 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | skills and ranks in the class's windows, against [`skill-classes.json`](../skill-classes.json) | 193 the same class, 0 another class, 45 not in ours |
 | names, against [`skill-tooltips.json`](../agent-awakening/skill-tooltips.json) (S04, 2026-12-22) | 79 of 79 |
 | cooldowns | 79 of 79 |
-| tooltip lines | 556 the same; 0 only in the game, 2 only in ours |
+| tooltip lines | 558 the same; 0 only in the game, 0 only in ours |
 | key lines | 133 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 37 in both; 1 only here, 17 only in ours |
 | hits against the tooltip | 20 same; 12 same, with every max used; 3 same, line by line; 2 same, with a key held or pressed; 1 within the tooltip's max |
@@ -56,8 +56,6 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 9934 | Scatterin' Hell III | damage only in ours | | replaced here by 9935 Absolute: Scatterin' Hell |
 | 9941 | Demolition Operation III | damage only in ours | | replaced here by 9942 Absolute: Demolition Operation |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
-
-Left out of the table: 2 lines that differ by a heading line, which our script removes.
 
 Conditions that could not be judged, by the pairs that need them: `not learned(9166)` 40; `not learned(9169)` 39; `IsArousalCheck == 1` 1.
 

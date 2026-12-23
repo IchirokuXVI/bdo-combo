@@ -27,7 +27,7 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | skills and ranks in the class's windows, against [`skill-classes.json`](../skill-classes.json) | 193 the same class, 0 another class, 45 not in ours |
 | names, against [`skill-tooltips.json`](../agent-succession/skill-tooltips.json) (S04, 2026-12-22) | 72 of 72 |
 | cooldowns | 72 of 72 |
-| tooltip lines | 504 the same; 0 only in the game, 6 only in ours |
+| tooltip lines | 510 the same; 0 only in the game, 0 only in ours |
 | key lines | 117 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 25 in both; 2 only here, 29 only in ours |
 | hits against the tooltip | 12 same; 9 same, with every max used; 3 same, with a key held or pressed; 1 same, line by line; 1 within the tooltip's max; 1 within the tooltip's max, by its summon |
@@ -66,15 +66,15 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 9935 | Absolute: Scatterin' Hell | damage only in ours | | replaced here by 7978 Prime: Scatterin' Hell III |
 | 9941 | Demolition Operation III | damage only in ours | | replaced here by 7981 Prime: Demolition Operation III |
 | 9942 | Absolute: Demolition Operation | damage only in ours | | replaced here by 7981 Prime: Demolition Operation III |
-| 9985 | Prime: Hexround Reaper | damage only in ours | | a passive: its summon does this damage during other skills, where it is counted |
+| 9985 | Prime: Hexround Reaper | damage only in ours | | no key starts it: Prime: Reaper's Barrage III, Prime: Suppressive Shot, Prime: Run 'N Gun, Prime: Mozambique Drill, Prime: Reaper's Mercy, Flow: Dash 'N Fire, Sin, Penance do; in the data under `called`, hits not explained |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
 | 9137 | Wraith Scythe Mastery V | damage only here | | in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out |
-
-Left out of the table: 6 lines that differ by a heading line, which our script removes.
 
 Conditions that could not be judged, by the pairs that need them: `IsArousalCheck == 1` 1.
 
 Leaps, taken to land on level ground: 7981 Prime: Demolition Operation III, 7989 Prime: Death Comes Spinnin', 9923 Mayhem III.
+
+Skills that no key starts, with the skills that start them: 9985 Prime: Hexround Reaper (1818% x1, 2836% x1, 4545% x1; hits not explained) by Prime: Reaper's Barrage III, Prime: Suppressive Shot, Prime: Run 'N Gun, Prime: Mozambique Drill, Prime: Reaper's Mercy, Flow: Dash 'N Fire, Sin, Penance.
 
 ## Skills with damage
 
