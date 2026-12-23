@@ -11,7 +11,7 @@ Checked: 2026-12-23. Client 3554, EU install. How the files are opened:
 |---|---|
 | cooldown, mana, stamina, points, level needed, preceding skills | `skill.dbss`, one record for each skill and rank |
 | damage percent and hits, crit bonus, targets, protections, PvP damage, use in cooldown | the `script` text of the same record, such as `DAM_ATT_2(6804,2);` |
-| the tooltip line of each script function | `languagedata_en.loc`, text type 46, by the hash of the function's name: 2,126 of the 2,132 functions used by any skill have one |
+| the tooltip line of each script function | `languagedata_en.loc`, text type 46, by the hash of the function's name: all 2,132 functions used by any skill have one |
 | buffs of a skill | up to 10 buff ids in `skill.dbss`; value, length and stacking in `buff.dbss` |
 | which hit gives which buff | the attack event in the action file: the number of the damage line, and the numbers of the buffs it applies, one list for monsters and one for players |
 | damage kept as a buff | buff type 45: `param_4` / 10,000 is the percentage. Used by attacks without a damage line (below) |

@@ -23,7 +23,9 @@ was tested with footage of Ninja and Kunoichi only.
 | [Seraph Ascension](seraph-ascension.md) | 64 | 48 | 48 | 48 | 5460 | 2898 |
 
 "Unsure": every way from that start into the other skill needs a condition that
-could not be judged, such as a buff, or a skill left unlearned.
+could not be judged, such as a buff, or a skill left unlearned. In 43 of the 47 specs
+built last that skill is the class's own Abyssal Legacy skill, such as Morning Fog
+(Dosa): once learned, it takes the place of some ways.
 
 ## How to read a data file
 

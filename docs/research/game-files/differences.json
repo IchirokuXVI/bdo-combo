@@ -39,7 +39,8 @@
  "berserker-awakening": {
   "notes": [
    "Flow: Scatter Shot fires 15 pieces of shrapnel at once where the tooltip promises 1 hit, 3 at most. How many can reach one enemy is not found in the files, so their number of hits is `unverified`.",
-   "Absolute: Rock Smash: no attack in the class's file has the second damage line (560%, the dash). The dash has 5 attacks, with the first line."
+   "Absolute: Rock Smash: no attack in the class's file has the second damage line (560%, the dash). The dash has 5 attacks, with the first line.",
+   "Absolute: Raging Thunder repeats up to 20 rounds; no way out of it into another skill with damage is found."
   ]
  },
  "berserker-succession": {
@@ -115,7 +116,8 @@
  },
  "archer-ascension": {
   "notes": [
-   "Absolute: Covering Fire has 10 attacks where the tooltip promises 2 hits. How many can reach one enemy is not found in the files, so their number of hits is `unverified`."
+   "Absolute: Covering Fire has 10 attacks where the tooltip promises 2 hits. How many can reach one enemy is not found in the files, so their number of hits is `unverified`.",
+   "Breath of the Spirit repeats until a direction key is pressed or the weapon changes; no way straight into another skill is found."
   ]
  },
  "deadeye-ascension": {
@@ -151,6 +153,16 @@
   "notes": [
    "25 skills have a stronger version in the second skill window, which starts nothing itself: the data has it under `versions`, and its hits are marked `version`.",
    "Buddha's Finger's version has 1 attack in a piece; the tooltip's 2 come in two pieces."
+  ]
+ },
+ "dark-knight-awakening": {
+  "notes": [
+   "Imperious Command has no way out of its piece: it ends in the waiting pose, from which any skill can start."
+  ]
+ },
+ "dark-knight-succession": {
+  "notes": [
+   "Imperious Command has no way out of its piece: it ends in the waiting pose, from which any skill can start."
   ]
  }
 }
