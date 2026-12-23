@@ -6,8 +6,8 @@ as they can be without more footage. The other classes have started, on branch
 
 ## Report
 
-**Other classes: 38 of 54 specs are done.** The number of hits agrees with the
-tooltip, or is explained, for 1,560 of their 1,590 skills with damage. The table
+**Other classes: 39 of 54 specs are done.** The number of hits agrees with the
+tooltip, or is explained, for 1,602 of their 1,632 skills with damage. The table
 "Coverage per class" has each spec, and every other difference with our saved
 tooltips has a reason in the spec's own page. Their times are estimates: nobody
 has filmed them for this.
@@ -124,7 +124,8 @@ Numbers fitted on the old recordings only, then tested on the new one.
 | Dosa Succession | 29 | 29 | 29 | no |
 | Scholar Ascension | 37 | 37 | 37 | no |
 | Maehwa Succession | 49 | 49 | 49 | no |
-| 16 specs of the other classes | not started | | | |
+| Hashashin Awakening | 42 | 42 | 42 | no |
+| 15 specs of the other classes | not started | | | |
 
 ### What is missing
 
@@ -177,7 +178,7 @@ Maehwa S, Hashashin A, Valkyrie A, Archer, Warrior S, Striker S, Mystic S,
 Maehwa A, Corsair A, Sage S, Valkyrie S, Tamer A, Tamer S, Ranger S, Corsair S,
 Musa S, Hashashin S.
 
-Now: Hashashin Awakening. For each spec: build and check it, explain every
+Now: Valkyrie Awakening. For each spec: build and check it, explain every
 difference in `differences.json`, commit, then update this file.
 
 ## Done

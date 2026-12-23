@@ -52,6 +52,7 @@ was tested with footage of Ninja and Kunoichi only.
 | [Dosa Succession](dosa-succession.md) | 48 | 29 | 29 | 29 | 1431 | 242 |
 | [Scholar Ascension](scholar-ascension.md) | 52 | 37 | 37 | 37 | 2589 | 0 |
 | [Maehwa Succession](maehwa-succession.md) | 67 | 49 | 49 | 49 | 2108 | 136 |
+| [Hashashin Awakening](hashashin-awakening.md) | 63 | 42 | 42 | 42 | 2238 | 42 |
 
 "Unsure": every way from that start into the other skill needs a condition that
 could not be judged, such as a buff, or a skill left unlearned. In 43 of the 47 specs
