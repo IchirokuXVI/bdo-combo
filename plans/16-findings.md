@@ -6,8 +6,8 @@ as they can be without more footage. The other classes have started, on branch
 
 ## Report
 
-**Other classes: 12 of 54 specs are done.** The number of hits agrees with the
-tooltip, or is explained, for 451 of their 459 skills with damage. The table
+**Other classes: 13 of 54 specs are done.** The number of hits agrees with the
+tooltip, or is explained, for 498 of their 511 skills with damage. The table
 "Coverage per class" has each spec, and every other difference with our saved
 tooltips has a reason in the spec's own page. Their times are estimates: nobody
 has filmed them for this.
@@ -98,7 +98,8 @@ Numbers fitted on the old recordings only, then tested on the new one.
 | Berserker Succession | 40 | 39 | 40 | no |
 | Guardian Succession | 34 | 33 | 34 | no |
 | Lahn Succession | 36 | 36 | 36 | no |
-| 42 specs of the other classes | not started | | | |
+| Witch Succession | 52 | 47 | 52 | no |
+| 41 specs of the other classes | not started | | | |
 
 ### What is missing
 
@@ -151,7 +152,7 @@ Maehwa S, Hashashin A, Valkyrie A, Archer, Warrior S, Striker S, Mystic S,
 Maehwa A, Corsair A, Sage S, Valkyrie S, Tamer A, Tamer S, Ranger S, Corsair S,
 Musa S, Hashashin S.
 
-Now: Witch Succession. For each spec: build and check it, explain every
+Now: Dark Knight Succession. For each spec: build and check it, explain every
 difference in `differences.json`, commit, then update this file.
 
 ## Done
