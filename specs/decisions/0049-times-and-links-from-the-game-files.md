@@ -7,10 +7,12 @@ Decided by: (waiting for the project owner)
 ## Context
 
 Decision [0003](0003-combo-build-rules.md) asks that every time and link was
-seen in footage. The files give both for every skill, but they do not match
-footage well enough yet: 32 or 33 of 49 measured times are within 2 frames or
-5%; the limit is 90%. With one rule that is not in the files and not yet
-confirmed (a speed change during a hit's freeze is lost) it is 44 to 46 of 49
+seen in footage. The files give both for every skill, but read as they are they
+do not match footage well enough: 32 or 33 of 49 measured times are within 2 frames or
+5%; the limit is 90%. With one rule that is not in the files but that a separate
+recording confirmed (a speed change during a hit's freeze is lost), Ninja's own
+recordings pass: 48 or 49 of 53. Two Ninja videos (14 of 36) and one of
+Kunoichi (8 of 19) do not
 ([`check-ninja.md`](../../docs/research/game-files/check-ninja.md)).
 
 ## Decision

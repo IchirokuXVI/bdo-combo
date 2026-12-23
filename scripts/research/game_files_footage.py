@@ -114,6 +114,14 @@ NEW = {
     "Shuriken Flight > Malice": ([(_FLIGHT, 40)], (44.9, 38.8, 36.3)),
 }
 
+# The second recording of 2026-12-23: Blade Spin hits nothing, so no pause and no
+# lost speed change. Medians without buffs and with Shadow Slash.
+MISSES = {
+    "Blade Spin > Fox Claw": (_SPIN, (51.4, 47.0)),
+    "Blade Spin > Malice": ([_SPIN[0], (_SPIN[1][0], 28)], (42.4, 38.6)),
+}
+
+
 @functools.cache
 def piece_time(name, frame, percent, lands):
     return time_to(chart.by_name[name][0], frame, percent / 100, lands=lands)
@@ -138,6 +146,12 @@ for rule, total in (("all added", ADDED), ("level times the rest", TIMES)):
         print("    both            ", within(old(PRACTICE, rest, wait, lands) + new))
     for s, b, m, t in new:
         print(f"      {s}, buffs +{b}%: {t:.1f} for {m}")
+    # `lands`, rest and wait are those of the rule; without a hit nothing is lost
+    missed = [(s, b, m, length(q, total(20, rest - 2, b), wait, False)) for s, (q, ms) in MISSES.items() for b, m in zip((0, 15), ms)]
+    print("    Blade Spin hitting nothing (same fit, predicted):", within(missed))
+    for s, b, m, t in missed:
+        print(f"      {s}, buffs +{b}%: {t:.1f} for {m}; if the change were lost here too {length(MISSES[s][0], total(20, rest - 2, b), wait, True):.1f}")
+    print("    all recordings  ", within(old(PRACTICE, rest, wait, True) + new + missed))
 
 print("\n1c. Is the extra time per piece or per skill? Both recordings, speed changes during a hit's pause lost")
 CASES = [(s, q, *PARTS[p], 0, m) for s, (q, ms) in PRACTICE.items() for p, m in ms.items()]

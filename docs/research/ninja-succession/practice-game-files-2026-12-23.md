@@ -1,4 +1,4 @@
-# Succession Ninja: pairs recorded to test the game's files (S36)
+# Succession Ninja: pairs recorded to test the game's files (S36, S37)
 
 Checked: 2026-12-23. Region: EU, client 3554. Mode: PvE, Scarecrows in the
 Battle Arena. Times are `measured` by us with
@@ -51,6 +51,20 @@ with a wing icon, and one Blade Spin into Moon Dive (48.2) where Moon Dive was
 pressed again late. In the four slow Evasive Malice tries D was pressed late
 (at 36 to 43 frames) and the skill came within 1 frame of it; with D held in
 time it came at 33.1 and 34.0.
+
+## Second recording: Blade Spin hitting nothing (S37)
+
+`2026-12-23 14-10-16.mp4`, 2:58 long, same place and settings, no target near.
+Its log has the same file name as the first one and replaced it in the owner's
+folder. Eight tries were looked at: nothing is hit in them.
+
+| first skill | follow-up | buffs | median | tries | all |
+|---|---|---|---|---|---|
+| Blade Spin | Prime: Fox Claw | none | 51.4 | 4 | 50.9, 51.4, 51.5, 51.6 |
+| Blade Spin | Prime: Fox Claw | Shadow Slash | 47.0 | 2 | 46.6, 47.4 |
+| Blade Spin | Shuriken Malice | none | 42.4 | 5 | 42.3, 42.4, 42.4, 42.6, 42.8 |
+| Blade Spin | Shuriken Malice | Shadow Slash | 38.6 | 1 | 38.6 |
+| Shuriken Flight | Shuriken Malice | none | 45.0 | 1 | 45.0; Q let go and pressed again 19 frames after the start |
 
 ## Limits
 

@@ -1,13 +1,14 @@
 # Plan 16: findings and morning report
 
-Client 3554, EU install. Updated: 2026-12-23, afternoon, with your new Ninja recording and Frame Atlas compared. All steps
+Client 3554, EU install. Updated: 2026-12-23, afternoon, with both of your new Ninja recordings and Frame Atlas compared. All steps
 that can be done without you are done. Branch `research/game-files`, nothing pushed.
 
 ## Report
 
 **Start, end and speed are found, and the files can be read. Your Ninja
-recordings now pass the limit, with one rule that still needs a test. The
-videos don't pass, so I stopped after Ninja and Kunoichi.**
+recordings now pass the limit, and your last one confirmed the rule behind it.
+Kunoichi's differences are not explained yet, so I have not started other
+classes.**
 
 ### What works
 
@@ -20,19 +21,20 @@ videos don't pass, so I stopped after Ninja and Kunoichi.**
 | Which skill can follow which, from what frame, by which key | good | 4,898 of 4,908 frame windows equal Frame Atlas; the game itself was not tested |
 | Number and moment of hits | good | explained for 142 of 161 skills with damage |
 | Buffs and debuffs | good | Ninja: 32 of 35 numbers equal the tooltip, the other 3 explained |
-| **Real time of a skill in play** | **not enough** | see below |
+| Real time of a skill in play, Ninja Succession | good | 48 or 49 of 53 of your recorded times (91 to 92%) |
+| **Real time, all others** | **not enough** | no recordings with a known attack speed |
 
 Agreeing with Frame Atlas only shows that I read the files right: it reads the
 same files. Only footage shows that the game plays them so.
 
-### Why the times are not good enough
+### How good the times are
 
 The plan's limit is 90% of pairs within 2 frames or 5%.
 
 | Footage | Within the limit |
 |---|---|
 | Your Ninja recordings, old and new, exactly as the files say | 32 or 33 of 49 (65 to 67%) |
-| The same, with the pause rule below | 44 to 46 of 49 (90 to 94%) |
+| The same plus Blade Spin hitting nothing, with the pause rule below | 48 or 49 of 53 (91 to 92%) |
 | Two Ninja video combos, pair by pair, with the pause rule | 14 of 36 |
 | One Kunoichi Succession video | 8 of 19 |
 
@@ -45,9 +47,10 @@ Numbers fitted on the old recordings only, then tested on the new one.
   for both.
 - **Shuriken Flight into Malice: solved.** The files switch Malice off at the
   early exit; I had not read that field.
-- **Blade Spin: a rule that fits, not proven.** Its slow-down comes during the
-  short pause of its own hit, and seems to be lost because of that. I found the
-  rule by looking at Blade Spin, so it needs a test of its own.
+- **Blade Spin: solved.** Its slow-down comes during the short pause of its own
+  hit and is lost. When it hits nothing there is no pause, and it takes longer:
+  I predicted about 50 to 51 and 42 frames, your recording gives 51.4 and 42.4.
+  So a combo's time can depend on whether the skill connects.
 - **0 to 5 points of attack speed are unexplained**, depending on how the
   bonuses combine. You know of no other attack speed buff.
 
@@ -55,7 +58,7 @@ Numbers fitted on the old recordings only, then tested on the new one.
 
 | | Skills with damage | Hits explained | Ways out found | Tested with footage |
 |---|---|---|---|---|
-| Ninja Succession | 35 | 32 | 34 | yes, limit not passed |
+| Ninja Succession | 35 | 32 | 34 | yes, passed with your recordings, not with the videos |
 | Ninja Awakening | 47 | 41 | 46 | no |
 | Kunoichi Succession | 32 | 27 | 31 | one video, limit not passed |
 | Kunoichi Awakening | 47 | 42 | 46 | no |
@@ -75,24 +78,22 @@ Numbers fitted on the old recordings only, then tested on the new one.
 
 ### What you need to decide
 
-1. **One short recording, changed:** Blade Spin **hitting nothing**, into Fox
-   Claw and into Malice, 5 tries each, no buffs. If the rule is right, they come
-   about 8 and 5 frames later than when it hits. The Fatal Blow and Shuriken
-   Flight tests are no longer needed. See "What would settle the rest" in
-   `docs/research/game-files/check-ninja.md`.
-2. **Kunoichi:** the list is at the end of the text in
+1. **Record Kunoichi Succession.** Most useful: Tendon Cutter into Shadow Clone,
+   and Wheel of Wrath into Ankle Cutter and into Crescent Slash, five tries each,
+   with your attack speed noted. These are her three pairs that are faster in the
+   video than the files allow. Full list: "What to record" in
    `docs/research/game-files/kunoichi.md`.
-3. **Accept or change decisions 0048 and 0049** (data shape, and times and
-   links from the files). Both are only `proposed`.
-4. **Other classes now, or after the recording?** Your rule says after. The
+2. **Accept or change decisions 0048 and 0049** (data shape, and times and
+   links from the files). Both are only `proposed`; nothing about Ninja holds
+   0049 back any more.
+3. **Other classes now, or after Kunoichi?** Your rule says after. The
    parts that need no times (skills, cooldowns, damage, keys, effects, hits)
    could start now: the script takes any class.
 
 ## Next step
 
-None without you. After the short recording: measure it with `video_pairs.py`
-and compare with the predictions in `check-ninja.md`. If the rule holds, the
-videos and Kunoichi's three pairs are what is left before other classes.
+None without you. After a Kunoichi recording: measure her pairs and explain the
+three that are too fast. Then the other classes, one by one.
 
 ## Done
 
@@ -114,7 +115,7 @@ The documents are in `docs/research/game-files/`, the scripts in
 |---|---|
 | Kunoichi's skill list from the action file alone | wrong: 7 Ninja skills in each spec. Found by the comparison, fixed with the skill window files |
 | Piece names used in more than one package | a wrong waiting pose was read (`BT_WAIT` of a rifle). Fixed; the Ninja footage results did not change |
-| Explaining Blade Spin | five ideas failed (`check-ninja.md`). The pause rule fits and is used in the footage check, marked as not proven |
+| Explaining Blade Spin | five ideas failed (`check-ninja.md`). The pause rule fits and is used in the footage check; confirmed by a separate recording |
 | Finding the percent of attack speed levels | not in the tables read; taken from the in-game tooltip |
 
 ## Defaults chosen

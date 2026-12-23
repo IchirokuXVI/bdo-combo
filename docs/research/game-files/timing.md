@@ -30,10 +30,11 @@ Three events change the speed during a piece:
 | `0x2B` | slow motion: seconds and rate, multiplied with the speed, in real time |
 | hit freeze | attacks of type 1 store a freeze time for the attacker. Adding it makes every footage comparison worse, so it does **not** lengthen a skill. It may cancel a speed change: see below |
 
-**Proposed addition, `computed` from footage and not in the files:** a lasting
+**One addition, `computed` from footage and not in the files:** a lasting
 speed change (0 seconds) that comes while the freeze of a hit runs is lost. It
 explains Blade Spin and needs no other exception
-([`check-ninja.md`](check-ninja.md), "Frame Atlas, and the two reasons found").
+([`check-ninja.md`](check-ninja.md), "Blade Spin hitting nothing"). Without a hit
+the change acts, so Blade Spin takes 5 to 11 frames longer when it misses.
 `time_to(..., lands=True)` uses it.
 
 The rule is `time_to` in
@@ -64,8 +65,8 @@ English text file.
 
 ## Open questions
 
-- Whether a speed change during a hit's freeze is really lost. To test: Blade
-  Spin without a target ([`check-ninja.md`](check-ninja.md)).
+- Whether other skills lose a speed change to a hit's freeze as Blade Spin does:
+  the files say so for 6 of Ninja's 139 pieces and 5 of Kunoichi's 163.
 - Whether the level, the passives and the buffs add up or multiply
   ([`check-ninja.md`](check-ninja.md), "Adding or multiplying").
 - 9 pieces whose stored length differs from the rule.

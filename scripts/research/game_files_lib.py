@@ -163,8 +163,8 @@ def time_to(piece, frame, speed=0.0, stops=False, lands=False):
     start still counts. With `stops`, hits of type 1 that need no condition
     stop the attacker for the time stored in them. Changes that need a
     condition are left out. With `lands`, the attacks connect, and a lasting
-    speed change reached while the pause of a hit runs is lost: `computed` from
-    footage, not stated in the files (docs/research/game-files/check-ninja.md).
+    speed change reached while the pause of a hit runs is lost: `computed`, confirmed
+    by footage of Blade Spin, not stated in the files (docs/research/game-files/check-ninja.md).
     """
     lost = lost_changes(piece, speed) if lands else ()
     bonus = 1 + speed if piece.speed_kind < 3 else 1.0

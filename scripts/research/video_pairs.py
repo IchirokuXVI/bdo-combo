@@ -10,7 +10,7 @@ input_logger.py, takes each use of the first skills below, and gives the
 frames (60 per second) from its key press to the first frame the follow-up's
 slot goes dark. Buffs come from the log: Shadow Slash (A or D + LMB) up to
 10.5 s before, Fatal Blow (its slot goes dark) up to 12 s before.
-The points fit the 3440x1440 recording of 2026-12-23. Standard library only.
+The points fit the two 3440x1440 recordings of 2026-12-23. Standard library only.
 Used for docs/research/ninja-succession/practice-game-files-2026-12-23.md.
 """
 

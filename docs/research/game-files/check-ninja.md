@@ -8,9 +8,9 @@ Limit set by the plan: within 2 frames or 5% for at least 90% of the pairs.
 
 ## Result
 
-**Newest: the owner's recordings pass (44 to 46 of 49), with a rule found from
-the same recordings; the videos do not (14 of 36).** See "Frame Atlas, and the
-two reasons found" at the end. What follows is in the order it was found.
+**Newest: the owner's recordings pass (48 or 49 of 53), with one rule that a
+separate recording confirmed; the videos do not (14 of 36).** See the last three
+sections. What follows is in the order it was found.
 
 First comparison, older footage only:
 
@@ -148,7 +148,8 @@ for some ways out. We did not read that field. In Shuriken Flight it closes the
 way at frame 32 for Malice and not for Evasive Malice, so Malice leaves at 40,
 as measured. Now read ([`cancels.md`](cancels.md)).
 
-**2. Blade Spin: a rule that fits, not proven.** Frame Atlas shows that some hits
+**2. Blade Spin: a rule that fits.** Confirmed later the same day, see the next
+section. Frame Atlas shows that some hits
 freeze the attacker. Blade Spin's hit at frame 23 freezes for 0.10 s, and the
 slow-down comes at frame 25, 0.04 s later. The rule tried: **a lasting speed
 change that comes while a hit's freeze runs is lost.** It needs no exception
@@ -166,8 +167,8 @@ made by hand.
   Kunoichi: 5 of 163, none in the footage we have.
 - Less attack speed is missing: with the 3 points of the passive and Shining
   Blade's 10 taken off, about 5 points (added) or 2 (level × rest) are left.
-- **Why it is not proven:** it was found by looking at Blade Spin, and only
-  Blade Spin shows it clearly. Applying it to short speed changes as well is
+- **Limits of this result:** the rule was found by looking at Blade Spin, and
+  only Blade Spin shows it clearly. Applying it to short speed changes as well is
   neither better nor worse at the exact hit frame, and worse with the freeze
   one display frame later, as Frame Atlas draws it (38 of 49).
 - The two Ninja videos: 14 of 36, in place of 13. Blade Spin into Fox Claw is
@@ -176,17 +177,34 @@ made by hand.
 Counts: `game_files_footage.py`; the comparison with Frame Atlas and the list
 of pieces were one-off checks.
 
-## What would settle the rest
+## Blade Spin hitting nothing: the rule is confirmed
 
-**Blade Spin without a target.** With no hit there is no freeze, so the
-slow-down should act. Level 5, no buffs:
+A second recording of 2026-12-23 (S37,
+[`practice-game-files-2026-12-23.md`](../ninja-succession/practice-game-files-2026-12-23.md)).
+Without a hit there is no freeze, so the slow-down should act. The two values
+without buffs were predicted here before the recording was made; those with
+Shadow Slash come from the same fit.
 
-| Blade Spin into | hits (measured) | rule: when it misses |
-|---|---|---|
-| Fox Claw or Red Rain | 42.2, 42.7 | about 50 to 51 |
-| Shuriken Malice | 36.7 | about 42 |
+| Blade Spin into | buffs | when it hits | predicted without a hit | measured without a hit |
+|---|---|---|---|---|
+| Fox Claw | none | 42.2 | 50.3 to 50.8 | **51.4** |
+| Fox Claw | Shadow Slash | 36.1 | 45.1 to 45.5 | **47.0** |
+| Shuriken Malice | none | 36.7 | 41.6 to 42.1 | **42.4** |
+| Shuriken Malice | Shadow Slash | 33.4 | 37.4 to 37.6 | **38.6** (one try) |
 
-If the times stay the same without a target, the rule is wrong. Five tries of
-each, beside the scarecrow. The two tests asked for before are no longer
-needed: Fatal Blow in place leaves before its slow-down, and Shuriken Flight is
-solved.
+All four are within 2 frames or 5%. If the slow-down never acted, they would
+have stayed at the times of the first column. So a skill can take **longer when it misses**:
+the times of a combo depend on whether its attacks connect.
+
+**All of the owner's recordings together: 48 of 53 (91%, added) and 49 of 53
+(92%, level × rest). The limit is passed**, with no exception made by hand.
+
+Still only shown with Blade Spin: no other measured skill has a lost change
+worth more than 2 frames.
+
+## What is still open
+
+- The two videos: 14 of 36. Their attack speed, buffs and key presses are not
+  known, so they cannot say which side is wrong.
+- Adding or multiplying the bonuses, and 2 to 5 points of attack speed.
+- Awakening has no footage.
