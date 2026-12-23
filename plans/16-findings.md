@@ -6,14 +6,14 @@ as they can be without more footage. The other classes have started, on branch
 
 ## Report
 
-**Other classes: 7 of 54 specs are done.** The number of hits agrees with the
-tooltip, or is explained, for 273 of their 278 skills with damage. The table
+**Other classes: 8 of 54 specs are done.** The number of hits agrees with the
+tooltip, or is explained, for 313 of their 319 skills with damage. The table
 "Coverage per class" has each spec, and every other difference with our saved
 tooltips has a reason in the spec's own page. Their times are estimates: nobody
 has filmed them for this.
 
 - **The game can stay open.** All files needed for all classes are copied out.
-- **What I learned on the way** also fixed Ninja and Kunoichi: 157 of their 165
+- **What I learned on the way** also fixed Ninja and Kunoichi: 163 of their 165
   skills with damage now have their hits explained, before 142. No cut of theirs
   was lost.
 - **Force Palm, the unexplained skill every class has, is solved:** its hits are
@@ -37,7 +37,7 @@ has filmed them for this.
 | Which skills a class has, all ranks, for **all 32 classes** | very | 6,964 agree with our own list, none disagrees |
 | Names, cooldowns, keys, tooltip lines | very | Ninja: 98 of 98 names and cooldowns; Kunoichi: all 194 |
 | Which skill can follow which, from what frame, by which key | good | 4,898 of 4,908 frame windows equal Frame Atlas; the game itself was not tested |
-| Number and moment of hits | good | explained for 157 of 165 skills with damage of Ninja and Kunoichi |
+| Number and moment of hits | good | explained for 163 of 165 skills with damage of Ninja and Kunoichi |
 | Buffs and debuffs | good | Ninja: 32 of 35 numbers equal the tooltip, the other 3 explained |
 | Real time of a skill in play, Ninja Succession | good | 48 or 49 of 53 of your recorded times (91 to 92%) |
 | Real time of a skill in play, Kunoichi Succession | good | 16 of 16 recorded times, but only three first skills |
@@ -82,10 +82,10 @@ Numbers fitted on the old recordings only, then tested on the new one.
 
 | | Skills with damage | Hits explained | Ways out found | Tested with footage |
 |---|---|---|---|---|
-| Ninja Succession | 37 | 36 | 36 | yes, passed with your recordings, not with the videos |
-| Ninja Awakening | 47 | 45 | 46 | no |
-| Kunoichi Succession | 34 | 31 | 33 | yes, passed with your recordings, not with the video |
-| Kunoichi Awakening | 47 | 45 | 46 | no |
+| Ninja Succession | 37 | 37 | 36 | yes, passed with your recordings, not with the videos |
+| Ninja Awakening | 47 | 47 | 46 | no |
+| Kunoichi Succession | 34 | 33 | 33 | yes, passed with your recordings, not with the video |
+| Kunoichi Awakening | 47 | 46 | 46 | no |
 | Agent Awakening | 38 | 38 | 38 | no |
 | Agent Succession | 26 | 26 | 26 | no |
 | Witch Awakening | 38 | 34 | 38 | no |
@@ -93,7 +93,8 @@ Numbers fitted on the old recordings only, then tested on the new one.
 | Maegu Succession | 29 | 28 | 29 | no |
 | Drakania Awakening | 51 | 51 | 51 | no |
 | Seraph Ascension | 48 | 48 | 48 | no |
-| 47 specs of the other classes | not started | | | |
+| Dosa Awakening | 41 | 40 | 41 | no |
+| 46 specs of the other classes | not started | | | |
 
 ### What is missing
 
@@ -103,8 +104,8 @@ Numbers fitted on the old recordings only, then tested on the new one.
   Three of them need a recording from you.
 - 5 skills that launch more attacks than the tooltip counts
   (`witch-awakening.md`, `maegu-succession.md`).
-- 8 Ninja and Kunoichi skills whose hits do not match the tooltip; most have a
-  likely reason.
+- Kunoichi's Hidden Dagger Jutsu, in both specs: 3 attacks at once for the
+  tooltip's 2.
 - One condition I could not name is on 13 to 26% of the ways into skills. It
   is found on rolls, dashes and evades. Cuts that hang on it are marked, and each
   spec's page counts them: from none for Agent and Witch to 466 of 3,508 pairs
@@ -146,7 +147,7 @@ Maehwa S, Hashashin A, Valkyrie A, Archer, Warrior S, Striker S, Mystic S,
 Maehwa A, Corsair A, Sage S, Valkyrie S, Tamer A, Tamer S, Ranger S, Corsair S,
 Musa S, Hashashin S.
 
-Now: Dosa Awakening. For each spec: build and check it, explain every
+Now: Woosa Succession. For each spec: build and check it, explain every
 difference in `differences.json`, commit, then update this file.
 
 ## Done

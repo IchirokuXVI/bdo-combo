@@ -21,6 +21,7 @@ was tested with footage of Ninja and Kunoichi only.
 | [Maegu Succession](maegu-succession.md) | 43 | 29 | 28 | 29 | 1131 | 138 |
 | [Drakania Awakening](drakania-awakening.md) | 68 | 51 | 51 | 51 | 3508 | 868 |
 | [Seraph Ascension](seraph-ascension.md) | 64 | 48 | 48 | 48 | 5460 | 2898 |
+| [Dosa Awakening](dosa-awakening.md) | 65 | 41 | 40 | 41 | 1910 | 375 |
 
 "Unsure": every way from that start into the other skill needs a condition that
 could not be judged, such as a buff, or a skill left unlearned. In 43 of the 47 specs
