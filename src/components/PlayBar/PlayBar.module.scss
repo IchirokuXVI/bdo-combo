@@ -16,6 +16,62 @@
   min-height: var(--height-pressable);
 }
 
+// What is before the buttons at the end. It wraps on its own, so those
+// buttons are in the same place with the layout locked and unlocked.
+.start,
+.adding {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-12) var(--space-24);
+}
+
+.withSkills {
+  flex-wrap: nowrap;
+  align-items: flex-start;
+
+  > .start {
+    flex: 1;
+    min-width: 0;
+  }
+
+  > .end {
+    flex: none;
+  }
+
+  .help > span {
+    display: block;
+  }
+}
+
+// With no combo the spacing is in this row too. The help goes over the
+// buttons, level with the labels of the spacing, so all fit in one row...
+.row:not(.withSkills) {
+  > .start {
+    display: contents;
+  }
+
+  .adding {
+    row-gap: var(--space-4);
+    width: min-content;
+    min-width: calc(8 * var(--space-48) + 2 * var(--space-32) + var(--space-24));
+  }
+
+  .help {
+    order: -1;
+    flex-basis: 100%;
+  }
+}
+
+// ...and where the page is too narrow for that, the buttons that add slots go
+// under it, so the ones at the end still do not move.
+@media (max-width: 1340px) {
+  .row:not(.withSkills) > .start > .adding {
+    order: 1;
+    width: 100%;
+  }
+}
+
 // The full screen's bar is one row (mocks 23 and 26).
 .fullScreen {
   flex-direction: row;
@@ -23,7 +79,8 @@
   align-items: flex-end;
   gap: var(--space-12) var(--space-24);
 
-  .row {
+  .row,
+  .row > .start {
     display: contents;
   }
 }

@@ -7,6 +7,8 @@ import {
   useParams,
   useSearchParams,
 } from 'react-router'
+import { applyFacts, cannotApply } from '../../data/applyLayout.ts'
+import { applyingOf } from '../../data/applying.ts'
 import { comboOpening } from '../../data/builtCombo.ts'
 import { comboPageData, layoutPageData } from '../../data/comboPage.ts'
 import {
@@ -25,7 +27,7 @@ import { useKeyCharacter } from '../../data/keyCharacter.ts'
 import { pickable } from '../../data/knownCharacters.ts'
 import { lastSearch } from '../../data/lastSearch.ts'
 import { copyLayout, editSaved, saveShipped, saveSlots } from '../../data/savedActions.ts'
-import { everyFile, numberClasses, showsSkillNumbers } from '../../data/savedItems.ts'
+import { everyFile, layoutById, numberClasses, showsSkillNumbers } from '../../data/savedItems.ts'
 import { useSkillInfo } from '../../data/skillInfo.ts'
 import { useSkillTable } from '../../data/skillVersions.ts'
 import { isSavedId } from '../../data/links.ts'
@@ -39,6 +41,7 @@ import {
   userScreen,
 } from '../../data/appScreenshots.ts'
 import { chooseScreenshot, useScreenshot } from '../../data/screenshot.ts'
+import type { SavedRecord } from '../../data/savedRecords.ts'
 import { useSaved } from '../../data/savedStore.ts'
 import { useKeyboard } from '../../data/userKeyboard.ts'
 import type { NotSavedReason } from '../../components/NotSavedMessage/NotSavedMessage.tsx'
@@ -65,12 +68,16 @@ function automaticText(): string | undefined {
 function PageWithTab(
   props: Omit<
     ComboPageProps,
-    'back' | 'tab' | 'onTabChange' | 'screenshot' | 'keyboard' | 'keyCharacters' | 'builder'
+    'apply' | 'back' | 'tab' | 'onTabChange' | 'screenshot' | 'keyboard' | 'keyCharacters' | 'builder'
   > & {
     from: 'browse' | 'library'
+    /** The records with the changes of the page that are not saved yet. Default: the saved ones. */
+    shownRecords?: readonly SavedRecord[]
+    /** The characters the saved item is for. */
+    characterIds?: readonly string[]
   },
 ) {
-  const { from, ...page } = props
+  const { from, shownRecords, characterIds = [], ...page } = props
   const { choice, resolution, picture } = useScreenshot()
   const keyboard = useKeyboard()
   const folder = useFolder()
@@ -81,10 +88,26 @@ function PageWithTab(
   const [params, setParams] = useSearchParams()
   const tab: ComboPageTab = params.get('tab') === 'layout' ? 'layout' : 'combo'
   const comboId = page.combo?.id
+  // What the page shows, with the changes that are not saved yet.
+  const applied =
+    page.layout &&
+    layoutById(page.layout.id, everyFile(shownRecords ?? records).layoutsFile.layouts)
   return (
     <ComboPage
       {...page}
       onSpacingChange={keepSpacing}
+      apply={
+        applied
+          ? {
+              facts: applyFacts(applied),
+              cannot: cannotApply(applied) !== undefined,
+              characterIds,
+              characters: known,
+              folder: folder.kind,
+              ...applyingOf(applied, known),
+            }
+          : undefined
+      }
       builder={{
         unsaved: builder.unsaved,
         onOpen: () => {
@@ -282,6 +305,8 @@ function SavedPage({ id }: { id: string }) {
       {...data}
       change={change}
       from="library"
+      shownRecords={page.records}
+      characterIds={characters}
       saving={{
         task: { kind: 'edit', item: item.kind, name, class: item.data.class, characters },
         characters: pickable(known),

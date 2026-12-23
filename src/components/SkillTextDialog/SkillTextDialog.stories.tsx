@@ -29,7 +29,7 @@ export const Phone = meta.story({ globals: { viewport: { value: 'phone' } } })
 export const ChooseAnInput = meta.story({
   name: 'Choose an input',
   play: async ({ args, canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole('radio', { name: /^Shift \+ C/ }))
+    await userEvent.click(canvas.getByRole('radio', { name: /^SFT\+C/ }))
     await userEvent.click(canvas.getByRole('button', { name: 'Use text' }))
     await expect(args.onUse).toHaveBeenCalledExactlyOnceWith('Shift + C')
   },

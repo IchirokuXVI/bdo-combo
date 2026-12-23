@@ -3,9 +3,8 @@ import { expect, fireEvent, fn } from 'storybook/test'
 import preview from '../../../.storybook/preview'
 import { comboPageData, layoutPageData, playAt } from '../../data/comboPage.ts'
 import { everySlotView, GRID } from '../../data/layoutEditing.ts'
-import type { MiniatureView } from '../LayoutMiniature/LayoutMiniature.tsx'
 import { SlotBox } from '../SlotBox/SlotBox.tsx'
-import { LayoutView, type LayoutViewProps, type ViewSlot } from './LayoutView.tsx'
+import { LayoutView, type LayoutViewProps, type LayoutViewView, type ViewSlot } from './LayoutView.tsx'
 
 // The real layouts (layouts.json) and C1 played on its own (combos.json).
 const c1 = comboPageData('ninja-succession', 'C1')!
@@ -13,7 +12,7 @@ const freestyle = layoutPageData('ninja-succession:freestyle')!
 
 // Keeps the view, as the page does, so zooming shows its result.
 function Controlled(props: LayoutViewProps) {
-  const [view, setView] = useState<MiniatureView | null>(props.view)
+  const [view, setView] = useState<LayoutViewView>(props.view)
   return (
     <LayoutView
       {...props}
@@ -80,7 +79,7 @@ export const SkillInputsZoomedOut = meta.story({
   name: 'Skill inputs, zoomed out',
   args: { texts: true, view: { x: -1280, y: -720, width: 2560, height: 1440 } },
   play: async ({ canvas }) => {
-    await expect(canvas.getByText('Shift + E')).toBeVisible()
+    await expect(canvas.getByText('SFT+E')).toBeVisible()
   },
 })
 
@@ -246,6 +245,28 @@ export const UnlockedWithKeys = meta.story({
     ...unlocked.args,
     slots: withKeys,
     editing: { snap: true, selected: 'Q8', onSelect: fn(), onMove: fn(), onAdd: fn() },
+  },
+})
+
+/** The whole of a 2560 x 1440 screen: a name keeps its share of the icon, as at any zoom. */
+export const UnlockedZoomedOut = meta.story({
+  ...unlocked,
+  name: 'Unlocked, zoomed out',
+  args: {
+    ...unlocked.args,
+    view: { x: -1280, y: -720, width: 2560, height: 1440 },
+    editing: { snap: true, onSelect: fn(), onMove: fn(), onAdd: fn() },
+  },
+})
+
+/** Zoomed in, the names grow with the icons. */
+export const UnlockedZoomedIn = meta.story({
+  ...unlocked,
+  name: 'Unlocked, zoomed in',
+  args: {
+    ...unlocked.args,
+    view: { x: -300, y: -100, width: 400, height: 225 },
+    editing: { snap: true, onSelect: fn(), onMove: fn(), onAdd: fn() },
   },
 })
 

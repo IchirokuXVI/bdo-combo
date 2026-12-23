@@ -136,7 +136,7 @@ page and the current tab gets an amber diamond.
 | Layout placeholder | the layout view's size and background, a panel box in the middle with the message and its buttons | a combo with no layout |
 | Grid | lines in the line colour, every fourth one in the border colour | over the layout view while View grid is on |
 | Slots outside | a raised tag in a corner of the layout view, "+N outside" (14) | when zoom or move leaves slots out of view |
-| Full screen | the layout view centred on black bars over the whole window, its bar of controls under it on the panel colour | the layout on the whole window |
+| Full screen | the layout view over the whole window, as large as fits, black past the screenshot's edge, its bar of controls under it on the panel colour | the layout on the whole window |
 | Folder bar | panel, 72 px high or more: a folder symbol (32), the state in weight 600, a note line (14, quiet text), and at most one button at its end, at least 180 px wide. A light outline when the user has to do something | the copy in the game's folder, at the top of the Library |
 | Character card | raised box in a wide dialog; the face picture on the left (112 x 144, on a phone 88 x 113, corner 4; a dashed outline with no picture), then the Name field, and Class and Spec side by side (on a phone under the picture, one over the other); under them a line (14, quiet text; text colour when the class is missing) | one character in Characters |
 | List of changes | rows split by lines; a number (28, title font), what happens in weight 500, then the names (14, quiet text) | what Restore and Import will do |

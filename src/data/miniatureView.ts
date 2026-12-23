@@ -9,7 +9,7 @@ export type IconPosition = { dx: number; dy: number }
 const ICON = 50
 /** The view is never smaller than the middle half of a 1920 x 1080 screen. */
 const MIN_WIDTH = 960
-const RATIO = 16 / 9
+export const RATIO = 16 / 9
 /** Room left around the icons: half an icon. */
 const MARGIN = ICON / 2
 /** At most this share of the icons may be left out in all... */
@@ -18,18 +18,18 @@ const MAX_LEFT_OUT = 0.15
 const MAX_AREA_SHARE = 0.5
 
 /**
- * Width of the smallest 16:9 box that holds at least `count` icons whole,
+ * Width of the smallest box of a shape (16:9 is `RATIO`) that holds at least `count` icons whole,
  * found by trying every icon's left edge with every icon's top edge as the
  * box's corner: the smallest box can always be moved until it touches both.
  */
-function smallestBox(icons: readonly IconPosition[], count: number) {
+function smallestBox(icons: readonly IconPosition[], count: number, ratio: number) {
   let best: { x: number; y: number; width: number } | undefined
   for (const left of icons) {
     for (const top of icons) {
       const widths = icons
         .filter((icon) => icon.dx >= left.dx && icon.dy >= top.dy)
         .map((icon) =>
-          Math.max(icon.dx + ICON - left.dx, (icon.dy + ICON - top.dy) * RATIO),
+          Math.max(icon.dx + ICON - left.dx, (icon.dy + ICON - top.dy) * ratio),
         )
         .sort((a, b) => a - b)
       if (widths.length < count) continue
@@ -46,6 +46,8 @@ export type ViewOptions = {
    * page and the full screen, which show every slot (decision 0030).
    */
   every?: boolean
+  /** Width by height of the view. Default 16:9; the full screen has its window's (decision 0051). */
+  ratio?: number
 }
 
 /**
@@ -53,24 +55,30 @@ export type ViewOptions = {
  * are left out, the fewest that halve the box's area each time, while that
  * is possible with at most 15% left out in all (unless `every`); then
  * half an icon of margin, and never smaller than 960 x 540, keeping its
- * centre. With no icon, the middle of the screen.
+ * centre. A view of another shape holds at least as much, both ways. With no
+ * icon, the middle of the screen.
  */
 export function miniatureView(
   icons: readonly IconPosition[],
   options: ViewOptions = {},
 ): MiniatureView {
+  const { ratio = RATIO } = options
+  // For a wider shape than 16:9 the height is what limits it.
+  const wider = Math.max(1, ratio / RATIO)
+  const minWidth = MIN_WIDTH * wider
   if (icons.length === 0) {
-    return { x: -MIN_WIDTH / 2, y: -MIN_WIDTH / RATIO / 2, width: MIN_WIDTH, height: MIN_WIDTH / RATIO }
+    const height = minWidth / ratio
+    return { x: -minWidth / 2, y: -height / 2, width: minWidth, height }
   }
   // Leave out the fewest icons that halve the area, and again from there,
   // while each step halves it and at most 15% are left out in all.
-  let box = smallestBox(icons, icons.length)
+  let box = smallestBox(icons, icons.length, ratio)
   let count = icons.length
   const fewest = Math.ceil(icons.length * (1 - MAX_LEFT_OUT))
   for (let halved = !options.every; halved; ) {
     halved = false
     for (let fewer = count - 1; fewer >= fewest; fewer--) {
-      const smaller = smallestBox(icons, fewer)
+      const smaller = smallestBox(icons, fewer, ratio)
       if (smaller.width ** 2 <= box.width ** 2 * MAX_AREA_SHARE) {
         box = smaller
         count = fewer
@@ -86,15 +94,15 @@ export function miniatureView(
       icon.dx >= box.x &&
       icon.dy >= box.y &&
       icon.dx + ICON <= box.x + box.width &&
-      icon.dy + ICON <= box.y + box.width / RATIO,
+      icon.dy + ICON <= box.y + box.width / ratio,
   )
   const left = Math.min(...inside.map((icon) => icon.dx))
   const right = Math.max(...inside.map((icon) => icon.dx + ICON))
   const top = Math.min(...inside.map((icon) => icon.dy))
   const bottom = Math.max(...inside.map((icon) => icon.dy + ICON))
 
-  const width = Math.max(box.width + 2 * MARGIN, MIN_WIDTH)
-  const height = width / RATIO
+  const width = Math.max(box.width + 2 * MARGIN * wider, minWidth)
+  const height = width / ratio
   return {
     x: (left + right) / 2 - width / 2,
     y: (top + bottom) / 2 - height / 2,

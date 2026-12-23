@@ -143,7 +143,12 @@ function layoutOf(
     kind === 'layout'
       ? layoutId({ saved: id })
       : cardLink(ownLinks(links, 'combo', comboId({ saved: id })))?.layout
-  const layout = layouts.find((one) => one.id === layoutIs)
+  return layoutIs === undefined ? undefined : layoutById(layoutIs, layouts)
+}
+
+/** A ready-made or saved layout as Apply layout needs it, such as the one a page shows. */
+export function layoutById(id: string, layouts: LayoutsFile['layouts']): ApplyLayout | undefined {
+  const layout = layouts.find((one) => one.id === id)
   return layout && { layout, skills: sourceFor(layout.class, layout.spec).file.skills }
 }
 

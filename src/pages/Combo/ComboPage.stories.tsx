@@ -6,6 +6,7 @@ import { sampleScreenshot } from '../../components/Screenshot/sampleScreenshot.t
 import { ScreenshotContext } from '../../components/Screenshot/screenshotContext.ts'
 import type { ScreenshotRefusal } from '../../components/ScreenshotDialog/ScreenshotDialog.tsx'
 import { savedPageData } from '../../data/savedItems.ts'
+import type { Applied } from '../../data/gameFolder.ts'
 import { setSkill } from '../../data/layoutEditing.ts'
 import type { SlotKeys } from '../../data/quickSlotKeys.ts'
 import { LAYOUTS } from '../../data/researchData.ts'
@@ -27,7 +28,7 @@ import {
   sampleCharacters,
   sampleKeys,
 } from '../../components/KeyDialog/sampleCharacters.ts'
-import { ComboPage, type ComboPageProps } from './ComboPage.tsx'
+import { ComboPage, type ComboPageProps, type PageApply } from './ComboPage.tsx'
 import type { PageKeyCharacters } from './ConnectedKeyDialog.tsx'
 import { useSavedPage } from './useSavedPage.ts'
 
@@ -65,6 +66,30 @@ const noFolder: PageKeyCharacters = {
   onChoose: fn(),
 }
 
+// The game's folder as Apply layout reads it. Made up, as in the Library's stories.
+const apply: PageApply = {
+  // C1's layout: 18 cooldown slots and 13 quick slots.
+  facts: { shown: 31, cooldownSlots: 18, quickSlots: 13, keys: 0 },
+  cannot: false,
+  characterIds: [],
+  characters: [],
+  folder: 'connected',
+  startScreen: () => ({ width: 2560, height: 1440, uiScale: 1 }),
+  readGame: async () => ({
+    screen: { width: 3440, height: 1440, uiScale: 1 },
+    accounts: ['1'],
+  }),
+  onApply: fn(
+    async (): Promise<Applied> => ({
+      kind: 'applied',
+      account: '1',
+      copy: 'bdo-combo-data\\game-backups\\2026-12-22 21-14-05',
+    }),
+  ),
+  onCheck: fn(async (): Promise<string | undefined> => undefined),
+  onChange: fn(async () => ({ files: [] })),
+}
+
 const meta = preview.meta({
   component: ComboPage,
   parameters: { layout: 'fullscreen' },
@@ -81,6 +106,7 @@ const meta = preview.meta({
       characters: [],
       onSaveCopy: fn((): NotSavedReason | undefined => undefined),
     },
+    apply,
     builder: { unsaved: () => false, onOpen: fn() },
     change: {
       combo: { items: () => changeItems([], 'combo', onPage), onUse: saves() },
@@ -284,6 +310,28 @@ export const FullScreenAndBack = meta.story({
   },
 })
 
+/**
+ * A ready-made layout is applied from its page, with no copy saved first. The
+ * dialog starts on the spacing of the picture.
+ */
+export const ApplyTheLayout = meta.story({
+  name: 'Apply the layout',
+  args: { tab: 'layout' },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'More space between rows' }))
+    await userEvent.click(canvas.getByRole('button', { name: 'Apply layout' }))
+    const dialog = within(await canvas.findByRole('dialog', { name: 'Apply layout' }))
+    await dialog.findByText('3440 x 1440, interface scale 100%')
+    await userEvent.click(dialog.getByRole('checkbox', { name: 'Black Desert is closed' }))
+    await userEvent.click(dialog.getByRole('button', { name: 'Apply layout' }))
+    await expect(await canvas.findByText('Applied to General of account 1.')).toBeVisible()
+    await expect(canvas.queryByRole('dialog')).toBeNull()
+    await expect(apply.onApply).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ target: 'general', spacing: { rows: 5, columns: 0 } }),
+    )
+  },
+})
+
 // A screenshot, so the whole screen is the same on every computer.
 const onScreenshot = [
   (Story: () => React.ReactNode) => (
@@ -317,10 +365,11 @@ export const FullScreenOwnView = meta.story({
     await userEvent.click(canvas.getByRole('button', { name: 'Full screen' }))
     const dialog = within(canvas.getByRole('dialog', { name: `${c1.layout!.name}, full screen` }))
     await expect(dialog.queryByText(/outside$/)).toBeNull()
-    // 50 px of 2560 on a view 1440 px wide or less.
     const icon = dialog.getAllByRole('img', { name: /^C\d+, / })[0].getBoundingClientRect()
     const whole = dialog.getByRole('group', { name: c1.layout!.name }).getBoundingClientRect()
-    await expect(icon.width / whole.width).toBeCloseTo(50 / 2560, 3)
+    // The screen, 2560 x 1440, is as large as the window allows.
+    const scale = Math.min(whole.width / 2560, whole.height / 1440)
+    await expect(icon.width).toBeCloseTo(50 * scale, 0)
     await userEvent.keyboard('{Escape}')
     await expect(canvas.getByText(/^\+\d+ outside$/)).toBeVisible()
   },
@@ -380,6 +429,7 @@ function SavedLayout(
     <ComboPage
       {...rest}
       {...page.data}
+      apply={{ ...apply, cannot: page.data.layout!.duplicates.length > 0 }}
       back={{ href: '#/library', label: 'Back to Library' }}
       saving={{
         task: { kind: 'edit', item: 'layout', name, class: page.data.class, characters: [] },
@@ -554,13 +604,13 @@ export const ChangeASkillsText = meta.story({
     const confirm = () => userEvent.click(canvas.getByRole('button', { name: 'Use text' }))
     await userEvent.click(canvas.getByRole('button', { name: /^C10, Black Moonlight/ }))
     await userEvent.click(canvas.getByRole('button', { name: 'LMB, change the text' }))
-    await userEvent.click(canvas.getByRole('radio', { name: /^Shift \+ C/ }))
+    await userEvent.click(canvas.getByRole('radio', { name: /^SFT\+C/ }))
     await confirm()
     await expect(
-      canvas.getByRole('button', { name: 'C10, Black Moonlight, Shift + C' }),
+      canvas.getByRole('button', { name: 'C10, Black Moonlight, SFT+C' }),
     ).toBeVisible()
 
-    await userEvent.click(canvas.getByRole('button', { name: 'Shift + C, change the text' }))
+    await userEvent.click(canvas.getByRole('button', { name: 'SFT+C, change the text' }))
     await userEvent.type(canvas.getByRole('textbox', { name: 'Note' }), 'After Fox Claw')
     await confirm()
     await expect(
