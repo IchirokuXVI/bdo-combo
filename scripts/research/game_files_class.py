@@ -20,8 +20,8 @@ lists conditions that could not be judged, when no way without one exists.
 Hits are checked line by line: line n of an attack is the n-th different
 damage percentage of the tooltip (docs/research/game-files/effects.md).
 
-"continues" holds the pieces of a skill that hits all it can only with a key held
-or pressed, and "continues_cuts" the cuts out of those pieces.
+"continues" holds the pieces of a skill that hits all or most it can only with a
+key held or pressed, and "continues_cuts" the cuts out of those pieces.
 "called" holds the skills with damage that no key starts: another skill's piece
 gives them and their summon hits. "damage_without_hits" is a percentage whose
 tooltip line gives no number of hits.
@@ -37,7 +37,7 @@ import sys
 from pathlib import Path
 
 import game_files_lib
-from game_files_lib import (CLASS_FILES, LEARNED, PLAYER, Chart, buff_damage, doubts, gated, goes_on, hits, is_own, is_wait, landing, last_frame, next_skill, open_for, own_next, plain, route,
+from game_files_lib import (CLASS_FILES, LEARNED, PLAYER, Chart, asks_variables, buff_damage, change_variables, doubts, gated, goes_on, hits, is_own, is_wait, landing, last_frame, next_skill, open_for, own_next, plain, route, states,
                             terms, time_to, tooltip, u32, used_skill, ways_out)
 
 cache, CLASS, target = Path(sys.argv[1]), int(sys.argv[2]), Path(sys.argv[3])
@@ -69,6 +69,7 @@ for piece in chart.pieces:
                         starts[n][t[0]] += 1
 # The class's own skill window says which skills it has; the last rank is the one in use.
 WINDOW = {ranks[-1]: part for part in ("combat", "awakening", "enhanced") for _, ranks in tables["windows"][CLASS, part]}
+RANKS = {ranks[-1]: ranks for part in ("combat", "awakening", "enhanced") for _, ranks in tables["windows"][CLASS, part]}
 # A basic attack is not "used" by its ways in, they only lead to a piece that hits under its number.
 basic = {n for n in WINDOW if (n, 1) in S and n not in uses and S[n, 1]["action"] not in chart.by_name}
 on_foot = [piece for piece in chart.pieces if piece.package == chart.main]
@@ -163,7 +164,8 @@ skills |= CALLED
 needs = {n: ancestors(n) for n in skills}
 replaced_by = collections.defaultdict(set)  # skill -> later versions of it
 for n in skills:
-    for old in needs[n]:
+    # A later version may ask for a rank before the last, as Guardian's Absolute: Frost Strike does.
+    for old in needs[n] | {m for m in skills if m != n and needs[n] & set(RANKS[m])}:
         if re.sub(r"^(Prime|Absolute): ", "", base(n)) == re.sub(r"^(Prime|Absolute): ", "", base(old)).replace("Ninjutsu: ", "").replace("Shuriken: ", "Shuriken "):
             replaced_by[old].add(n)
         elif base(n) == base(old):
@@ -211,7 +213,7 @@ def branches(piece):
     return sorted(set(out))
 
 
-def piece_data(p, own):
+def piece_data(p, own, state=None):
     changes = []
     for _, at, kind, sets, fields, _ in p.events():
         if kind in (0x19, 0x2B) and not gated(sets):
@@ -224,7 +226,7 @@ def piece_data(p, own):
                for _, at, kind, sets, fields, _ in p.events() if kind == 0xA6 and not gated(sets)]
     if shorter:
         out["cooldowns_cut"] = shorter
-    found = [{"frame": h["frame"], "line": h["line"], **({"percent": buff_damage(h)} if h["line"] == 255 else {}), "buffs": h["slots"], "pvp": h["pvp"]} for h in landing(p, own)]
+    found = [{"frame": h["frame"], "line": h["line"], **({"percent": buff_damage(h)} if h["line"] == 255 else {}), "buffs": h["slots"], "pvp": h["pvp"]} for h in landing(p, own, state)]
     if found:
         out["hits"] = found
     if goes_on(p) != own_next(p):
@@ -255,17 +257,19 @@ tooltip_most = lambda n: sum(most for _, _, most, _ in damage_lines(n))  # noqa:
 def reachable(name, own, by_line=None):
     """{number of hits: pieces} over every way to go on inside the skill by key, hold or hit.
     With `by_line`, the skill's number, the number is a tuple of (percentage, hits)."""
-    best, waiting, steps = {}, [(name, (), ())], 0
+    best, waiting, steps = {}, [(name, (), (), {})], 0
     while waiting and steps < 3000:
-        name, path, total = waiting.pop()
+        name, path, total, state = waiting.pop()
         steps += 1
         piece = chart.by_name[name][0]
-        total, path = total + tuple(percent_of(h, by_line) if by_line else 1 for h in landing(piece, own) if h["frame"] <= last_frame(piece)), (*path, name)
+        total, path = total + tuple(percent_of(h, by_line) if by_line else 1 for h in landing(piece, own, state) if h["frame"] <= last_frame(piece)), (*path, name)
         best.setdefault(tuple(sorted(collections.Counter(total).items(), key=str)) if by_line else len(total), path)
+        state = change_variables(state, piece, own)
+        PLAYER["variables"] = {}
         if len(path) < 9:
             for after in [goes_on(piece), *branches(piece)]:
                 if after and after in chart.by_name and after not in path and not is_wait(after) and not re.search("Party|JUMP|WALL|STANCE", after):
-                    waiting.append((after, path, total))
+                    waiting.append((after, path, total, state))
     return best
 
 
@@ -330,6 +334,8 @@ for spec, numbers in specs.items():
     PLAYER["fixed"] = ({PASSIVE} | ancestors(PASSIVE) if PASSIVE else set()) | SPEC_SKILLS
     PLAYER["knows"] |= {PASSIVE} | ancestors(PASSIVE) if spec == "succession" else SPEC_SKILLS
     numbers_of.cache_clear()
+    states.cache_clear()
+    asks_variables.cache_clear()
     active = [n for n in numbers if first_piece(n) and n not in CALLED]
     damaging = [n for n in active if tooltip_hits(n)]
     data = {}
@@ -363,7 +369,7 @@ for spec, numbers in specs.items():
         while waiting := [(n, first) for n in damaging for first, v in data[n]["starts"].items() if v is None]:
             for n, first in waiting:
                 pieces = route(chart, first)
-                data[n]["starts"][first] = {"pieces": [dict(name=p.name, **piece_data(p, numbers_of(n))) for p in pieces if not is_wait(p.name)], "cuts": cuts_of(n, pieces)}
+                data[n]["starts"][first] = {"pieces": [dict(name=p.name, **piece_data(p, numbers_of(n), state)) for p, state in zip(pieces, states(tuple(pieces), numbers_of(n))) if not is_wait(p.name)], "cuts": cuts_of(n, pieces)}
 
     def counts(n):
         """Hits of each start, and {number of hits: pieces} with keys held or pressed."""
@@ -379,9 +385,11 @@ for spec, numbers in specs.items():
     held = {}
     for n in damaging:
         found, ways = counts(n)
-        path = ways.get(tooltip_hits(n), ways.get(tooltip_most(n)))
+        path = ways.get(tooltip_hits(n), ways.get(tooltip_most(n), ways[max(ways)] if ways and max(ways) > max(found.values()) else None))
         if tooltip_hits(n) not in found.values() and path:
-            held[n] = path, cuts_of(n, [chart.by_name[p][0] for p in path])
+            path = tuple(chart.by_name[p][0] for p in path)
+            path += tuple(p for p in route(chart, path[-1].name)[1:] if p not in path)
+            held[n] = path, cuts_of(n, path)
     fill_starts()
     result["specs"][spec] = data
     by = collections.defaultdict(set)
@@ -416,13 +424,14 @@ for spec, numbers in specs.items():
             how = "same"
         elif least in ways or most in ways:
             how = "same, with a key held or pressed" if least in ways else "same, with every max used"
-            path, cuts = held[n]
-            data[n]["continues"], data[n]["continues_cuts"] = {p: piece_data(chart.by_name[p][0], own) for p in path}, cuts
         elif verdict != "no":
             how = {"sum": "same, line by line", "max": "within the tooltip's max", "alone": "each tooltip line alone"}[verdict]
             how += (", by its summon" if by_summon else "") + (", with a buff on" if buffed else "")
         else:
             how = "NOT EXPLAINED" if any(seen.values()) else "NO ATTACK FOUND"
+        if n in held and least not in found.values():
+            path, cuts = held[n]
+            data[n]["continues"], data[n]["continues_cuts"] = {p.name: piece_data(p, own, state) for p, state in zip(path, states(path, own)) if not is_wait(p.name)}, cuts
         summoned = [{"character": k, "pieces": [piece_data(p, own) for p in other.pieces if landing(p, own)]} for k, other, _ in summons_of(n)]
         if any(x["pieces"] for x in summoned):
             data[n]["summons"] = [x for x in summoned if x["pieces"]]

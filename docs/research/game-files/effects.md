@@ -72,6 +72,14 @@ Arrow (Ranger). Each set alone holds the hits of the tooltip in most
 skills, so a pair counts once. Barrage of Lightning (Witch) has a third set,
 with 512; there only that one counts.
 
+## Attacks that ask for a variable
+
+The game keeps named variables. An event sets one, adds to it or takes from it
+(event `0x1C`: name, number, and 0, 1 or 2 for which), and an attack may ask for
+a value. Guardian's Avalanche Strike has one attack with `IsChargingCheck` 0 and
+another with 1: the plain and the charged damage line. The script follows the
+variables from piece to piece, starting at 0.
+
 ## Skills that no key starts
 
 Another skill's piece can give a skill to the player (an event with flag 1), and

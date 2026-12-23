@@ -80,6 +80,14 @@ other early cancels): see the pause rule in the same file.
 | SS | 9* | 5/7 | 5/7 | 9 | 9* | 18 | 5/7 | 9 | 18 | 5/7 | 18 | 9* | 18 | 18 | 5/7* | 18 |  | 18 |
 | DF | 142 | 45/133 | 45/133 | - | 142 | 142 | 45/133 | 142 | 142 | 45/133 | 142 | 137* | 142 | 142 | 45/133* | 142 | 142 |  |
 
+## A condition without a name
+
+Condition kind 21, always with the values 1, 0, 0, has no name in the files. In
+the classes looked at (Agent, Drakania, Guardian, Kunoichi, Witch: 435 to 581
+condition sets each) nearly all of its sets lead to a roll, an evade, a step, a
+dash or a jump over a wall. It may ask that the character is free to move:
+`unverified`. A cut that hangs on it is kept and marked.
+
 ## Open questions
 
 - Cooldown versions of a skill (pieces ending in `_Cool`) and the ways out

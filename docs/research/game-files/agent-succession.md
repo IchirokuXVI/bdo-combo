@@ -11,13 +11,13 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 
 | | |
 |---|---|
-| active skills | 42 |
-| with damage | 27 |
-| hits explained | 27 |
+| active skills | 41 |
+| with damage | 26 |
+| hits explained | 26 |
 | hits not explained | 0 |
-| with ways into other skills | 27 |
-| starts | 57 |
-| pairs "start of A into B" with a way in | 1136 |
+| with ways into other skills | 26 |
+| starts | 54 |
+| pairs "start of A into B" with a way in | 1023 |
 | of them only with a condition that could not be judged | 1 |
 
 ## Checks
@@ -29,8 +29,8 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | cooldowns | 72 of 72 |
 | tooltip lines | 510 the same; 0 only in the game, 0 only in ours |
 | key lines | 117 the same; 0 only in the game, 0 only in ours |
-| skills with damage | 25 in both; 2 only here, 29 only in ours |
-| hits against the tooltip | 12 same; 9 same, with every max used; 3 same, with a key held or pressed; 1 same, line by line; 1 within the tooltip's max; 1 within the tooltip's max, by its summon |
+| skills with damage | 24 in both; 2 only here, 30 only in ours |
+| hits against the tooltip | 12 same; 8 same, with every max used; 3 same, with a key held or pressed; 1 same, line by line; 1 within the tooltip's max; 1 within the tooltip's max, by its summon |
 | the time rule against the lengths stored in the class's file | 3898 of 3904 directly, 6 more when counted in steps of 1/100 s; 21 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 13352 of 101123: kind 21 12992, word 216 360 |
 
@@ -50,6 +50,7 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 9891 | Absolute: Spin Kick | damage only in ours | | replaced here by 9890 Spin Kick II |
 | 9897 | Suppressive Shot III | damage only in ours | | replaced here by 7985 Prime: Suppressive Shot |
 | 9898 | Absolute: Suppressive Shot | damage only in ours | | replaced here by 7985 Prime: Suppressive Shot |
+| 9901 | Bulletstorm III | damage only in ours | | replaced here by 7971 Prime: Bulletstorm IV |
 | 9902 | Absolute: Bulletstorm | damage only in ours | | replaced here by 7971 Prime: Bulletstorm IV |
 | 9905 | Last Words III | damage only in ours | | replaced here by 7967 Prime: Last Words IV |
 | 9906 | Absolute: Last Words | damage only in ours | | replaced here by 7967 Prime: Last Words IV |
@@ -101,7 +102,6 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 9171 | Death's Clutches | 7 | 5108% x1, 8808% x2 | same | 224, 247, 240, 217 |
 | 9870 | Firearms Mastery X | 0 | 3036% x1 | same | 99 |
 | 9890 | Spin Kick II | 4 | 2026% x1 | same, with every max used | 92 |
-| 9901 | Bulletstorm III | 9 | 2200% x1 | same, with every max used | 292, 283, 277 |
 | 9908 | Pistol Whip II | 3 | 1711% x1 | same, with every max used | 127, 119 |
 | 9923 | Mayhem III | 8 | 2610% x1 | same, with every max used | 257, 247, 253 |
 | 9930 | Evasive Detonation II | 5 | 3339% x1 | same | 133 |

@@ -15,7 +15,7 @@ was tested with footage of Ninja and Kunoichi only.
 | spec | active skills | with damage | hits explained | with ways into other skills | pairs with a way in | of them unsure |
 |---|---|---|---|---|---|---|
 | [Agent Awakening](agent-awakening.md) | 56 | 38 | 38 | 38 | 2431 | 80 |
-| [Agent Succession](agent-succession.md) | 42 | 27 | 27 | 27 | 1136 | 1 |
+| [Agent Succession](agent-succession.md) | 41 | 26 | 26 | 26 | 1023 | 1 |
 | [Witch Awakening](witch-awakening.md) | 66 | 38 | 34 | 38 | 854 | 47 |
 
 "Unsure": every way from that start into the other skill needs a condition that
@@ -117,7 +117,7 @@ differs, in all four specs:
 | a few starts fewer, or more (18 skills) | the same |
 | Succession has 3 (Ninja) and 4 (Kunoichi) skills more | awakening skills that cost no points: above |
 | Shackles lasts 0.01 s longer | a lasting speed change comes back after a short one: [`timing.md`](timing.md) |
-| 25 skills have `continues_cuts` | the ways out of a skill that is held or pressed on |
+| 29 skills have `continues_cuts` | the ways out of a skill that is held or pressed on |
 | Death's Descent goes on to its landing | leaps are followed to the ground |
 
 The checks with footage and the older scripts give the same output, line for

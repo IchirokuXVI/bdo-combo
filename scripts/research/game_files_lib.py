@@ -457,7 +457,7 @@ def next_skill(chart, pieces, skill, first_piece=None, class_no=None, speed=0.0,
     for index, a, b, target, rest, _ in follow_ups(chart, pieces, None if first_piece else skill, class_no, bool(first_piece)):
         end = last_frame(pieces[index])
         frame = end if 1 in rest[0] else a
-        need = [h["frame"] for h in landing(pieces[index], own)]
+        need = [h["frame"] for h in landing(pieces[index], own, states(tuple(pieces[: index + 1]), own)[-1])]
         missing = wanted - landed_before(pieces, index, 0, own)
         if missing > len(need):
             continue
@@ -487,7 +487,7 @@ LEARNED = set()  # passives at their highest rank: a script may fill it
 # asked; "fixed": the skills that decide the spec; "class": the class number;
 # "cores": skill cores, of which a player picks one, so none counts as learned;
 # "buffed": are the buffs a condition asks for on?
-PLAYER = {"knows": None, "fixed": set(), "cores": set(), "class": None, "buffed": False}
+PLAYER = {"knows": None, "fixed": set(), "cores": set(), "class": None, "buffed": False, "variables": {}}
 
 
 def other_choice(condition):
@@ -512,8 +512,7 @@ def doubts(pieces, rest):
         if kind in (0, 11, 12, 13, 17, 18, 19, 24, 25, 27, 31, 35, 116, 127, 128):
             continue
         if kind == 5:
-            tests = (operator.eq, operator.ne, operator.gt, operator.lt, operator.ge, operator.le)
-            if op < 6 and any(tests[op](x, value) for x in {0} | set_variables(tuple(pieces)).get(VARIABLES.get(first), set())):
+            if op < 6 and any(COMPARE[op](x, value) for x in {0} | set_variables(tuple(pieces)).get(VARIABLES.get(first), set())):
                 continue
         out.append(describe(([], [c])))
     return out
@@ -535,6 +534,21 @@ def is_own(number, own):
     return number in own if isinstance(own, (set, frozenset)) else number == own
 
 
+def change_variables(state, piece, own, until=None):
+    """The game's variables after a piece, or up to a frame of it: {name: value}. Event 0x1C holds the name, a
+    number and what to do with it: 0 set, 1 add, 2 take away. One the state does not hold is 0."""
+    state = dict(state)
+    for _, at, kind, sets, fields, _ in piece.events():
+        PLAYER["variables"] = state
+        if kind == 0x1C and at >= piece.start and (until is None or at <= until) and open_for(sets, own):
+            number, how = u32(fields[1]), fields[1][4]
+            state[fields[0]] = number if not how else state.get(fields[0], 0) + (number if how == 1 else -number)
+    return state
+
+
+COMPARE = (operator.eq, operator.ne, operator.gt, operator.lt, operator.ge, operator.le)
+
+
 def _met(condition, own):
     """Is one condition of an event true? Kinds that are not known count as not met."""
     kind = condition[0]
@@ -552,6 +566,9 @@ def _met(condition, own):
         return {0: value == PLAYER["class"], 1: value != PLAYER["class"]}.get(op, False)
     if PLAYER["knows"] is not None and kind in (30, 31):
         return PLAYER["buffed"] == (kind == 30)
+    if PLAYER["knows"] is not None and kind == 5 and value < 6:
+        op, value = value, unpack(condition)[3]
+        return COMPARE[op](PLAYER["variables"].get(VARIABLES.get(unpack(condition)[1]), 0), value)
     return False
 
 
@@ -577,16 +594,41 @@ def buff_damage(h):
     return [b["param_4"] / 10000 for b in buffs if b and b["effect_type"] == 45]
 
 
-def landing(piece, own=None):
+@functools.cache
+def asks_variables(piece):
+    return PLAYER["knows"] is not None and any(c[0] == 5 for h in hits(piece) for s in h["sets"] for c in s[1])
+
+
+@functools.cache
+def states(pieces, own):
+    """The game's variables before each piece of a route."""
+    out, state = [], {}
+    asked = any(asks_variables(p) for p in pieces)
+    for piece in pieces:
+        out.append(state)
+        state = change_variables(state, piece, own) if asked else state
+    PLAYER["variables"] = {}
+    return out
+
+
+def landing(piece, own=None, state=None):
     """The attacks of a piece that land while the skill is off cooldown, in order.
 
     With `own` only the attacks of that skill number (or set of numbers) are
     counted; without it every attack is. Flag 512 = hits enemies, 16 = one enemy only; line 255 =
     no damage line: an attack only if one of its buffs is damage. Attacks with flag 16 have a twin
     with flag 0x80300080 for other targets; where a third set, with flag 512, has the same line,
-    only that one counts.
+    only that one counts. `state` = the game's variables before the piece.
     """
     found = hits(piece)
+    if own is not None and asks_variables(piece):
+        kept = []
+        for h in found:
+            PLAYER["variables"] = change_variables(state or {}, piece, own, h["frame"])
+            if open_for(h["sets"], own):
+                kept.append(h)
+        found, PLAYER["variables"] = kept, {}
+        found = [{**h, "sets": []} for h in found]
     of = lambda flag: {(h["skill"], h["line"]) for h in found if h["flags"] == flag}  # noqa: E731
     thrice = of(16) & of(0x80300080) & of(512)
     return [h for h in found if not (h["flags"] == 16 and (h["skill"], h["line"]) in thrice) and (h["flags"] & 512 or h["flags"] == 16) and (h["line"] != 255 or buff_damage(h)) and h["frame"] >= piece.start
@@ -594,8 +636,9 @@ def landing(piece, own=None):
 
 
 def landed_before(pieces, index, frame, own=None):
-    count = sum(1 for p in pieces[:index] for h in landing(p, own) if h["frame"] <= last_frame(p))
-    return count + (sum(1 for h in landing(pieces[index], own) if h["frame"] < frame) if index < len(pieces) else 0)
+    before = states(tuple(pieces[:index + 1]), own)
+    count = sum(1 for p, state in zip(pieces[:index], before) for h in landing(p, own, state) if h["frame"] <= last_frame(p))
+    return count + (sum(1 for h in landing(pieces[index], own, before[index]) if h["frame"] < frame) if index < len(pieces) else 0)
 
 
 def plain(text):
