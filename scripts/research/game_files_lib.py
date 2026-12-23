@@ -487,7 +487,7 @@ LEARNED = set()  # passives at their highest rank: a script may fill it
 # asked; "fixed": the skills that decide the spec; "class": the class number;
 # "cores": skill cores, of which a player picks one, so none counts as learned;
 # "buffed": are the buffs a condition asks for on?
-PLAYER = {"knows": None, "fixed": set(), "cores": set(), "class": None, "buffed": False, "variables": {}}
+PLAYER = {"knows": None, "fixed": set(), "cores": set(), "class": None, "buffed": False, "variables": {}, "begins": {}}
 
 
 def other_choice(condition):
@@ -500,7 +500,8 @@ def doubts(pieces, rest):
     """The conditions of a way out that hang on something the files do not settle, as text.
 
     Taken as true: keys, costs, skills off cooldown, passives and class (looked
-    up in PLAYER), content that is open, no buff on. A variable counts as 0
+    up in PLAYER), content that is open, no buff on. A variable counts as 0,
+    or as what every way into the first skill asks for (PLAYER["begins"]),
     unless a piece of the route sets it.
     """
     out = [WORDS.get(w, f"word{w}?") for w in rest[0] if w not in WORDS or w in (7, 8, 10, 263)]
@@ -512,7 +513,7 @@ def doubts(pieces, rest):
         if kind in (0, 11, 12, 13, 17, 18, 19, 24, 25, 27, 31, 35, 116, 127, 128):
             continue
         if kind == 5:
-            if op < 6 and any(COMPARE[op](x, value) for x in {0} | set_variables(tuple(pieces)).get(VARIABLES.get(first), set())):
+            if op < 6 and any(COMPARE[op](x, value) for x in {PLAYER["begins"].get(VARIABLES.get(first), 0)} | set_variables(tuple(pieces)).get(VARIABLES.get(first), set())):
                 continue
         out.append(describe(([], [c])))
     return out
@@ -602,7 +603,7 @@ def asks_variables(piece):
 @functools.cache
 def states(pieces, own):
     """The game's variables before each piece of a route."""
-    out, state = [], {}
+    out, state = [], PLAYER["begins"]
     asked = any(asks_variables(p) for p in pieces)
     for piece in pieces:
         out.append(state)
@@ -624,7 +625,7 @@ def landing(piece, own=None, state=None):
     if own is not None and asks_variables(piece):
         kept = []
         for h in found:
-            PLAYER["variables"] = change_variables(state or {}, piece, own, h["frame"])
+            PLAYER["variables"] = change_variables(PLAYER["begins"] if state is None else state, piece, own, h["frame"])
             if open_for(h["sets"], own):
                 kept.append(h)
         found, PLAYER["variables"] = kept, {}

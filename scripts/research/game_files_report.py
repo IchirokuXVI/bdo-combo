@@ -41,6 +41,9 @@ def reason(n, what, text=""):
         return "in the awakening window and costs skill points; the files do not say whether Succession can have it"
     if what == "damage only here" and spec == "succession" and int(n) in AWAKENING:
         return "in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out"
+    twins = [m for m in skills if m != n and re.sub(" [IVX]+$", "", name_of(m)) == re.sub(" [IVX]+$", "", name_of(n))]
+    if what == "damage only here" and any(m in ours for m in twins):
+        return f"one of two skills of this name; ours has only {', '.join(m for m in twins if m in ours)}"
     if what == "damage only in ours" and n in called:
         return "no key starts it: " + ", ".join(name_of(m) for m in called[n]["called_by"]) + " " + ("does" if len(called[n]["called_by"]) == 1 else "do") + "; in the data under `called`, hits " + called[n]["hits_check"].lower()
     if what == "damage only in ours" and "damage_without_hits" in skills.get(n, {}):

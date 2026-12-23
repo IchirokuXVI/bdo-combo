@@ -56,7 +56,8 @@ to both specs, and leaves the 19 out of Succession, `unverified`.
 
 The player taken: every skill of the spec learned at its last rank, no core,
 every skill off cooldown, no buff on, on foot. A variable the game keeps counts as
-0 unless a piece on the way sets it.
+0 unless a piece on the way sets it, or every way into the first skill asks for
+another value: Drakania's Dragonblood skills start with `WhatForm` at 1.
 
 ## Which file is whose
 
