@@ -6,8 +6,8 @@ as they can be without more footage. The other classes have started, on branch
 
 ## Report
 
-**Other classes: 26 of 54 specs are done.** The number of hits agrees with the
-tooltip, or is explained, for 1,106 of their 1,127 skills with damage. The table
+**Other classes: 27 of 54 specs are done.** The number of hits agrees with the
+tooltip, or is explained, for 1,126 of their 1,147 skills with damage. The table
 "Coverage per class" has each spec, and every other difference with our saved
 tooltips has a reason in the spec's own page. Their times are estimates: nobody
 has filmed them for this.
@@ -112,7 +112,8 @@ Numbers fitted on the old recordings only, then tested on the new one.
 | Dark Knight Awakening | 51 | 51 | 50 | no |
 | Sorceress Succession | 38 | 38 | 38 | no |
 | Warrior Awakening | 47 | 45 | 47 | no |
-| 28 specs of the other classes | not started | | | |
+| Shai Talent | 20 | 20 | 20 | no |
+| 27 specs of the other classes | not started | | | |
 
 ### What is missing
 
@@ -165,7 +166,7 @@ Maehwa S, Hashashin A, Valkyrie A, Archer, Warrior S, Striker S, Mystic S,
 Maehwa A, Corsair A, Sage S, Valkyrie S, Tamer A, Tamer S, Ranger S, Corsair S,
 Musa S, Hashashin S.
 
-Now: Shai Talent. For each spec: build and check it, explain every
+Now: Nova Succession. For each spec: build and check it, explain every
 difference in `differences.json`, commit, then update this file.
 
 ## Done
