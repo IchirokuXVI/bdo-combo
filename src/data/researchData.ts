@@ -38,6 +38,8 @@ export type SkillCode = {
   no?: number
   /** The number written in a quickslot, when it is not `no`. */
   quick_no?: number
+  /** The number the game keeps the skill's input guide text under, when it is known and not `no`. */
+  note_no?: number
 }
 
 export type CombosFile = {

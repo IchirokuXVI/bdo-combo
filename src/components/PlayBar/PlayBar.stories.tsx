@@ -117,11 +117,11 @@ export const NoSlotLeft = meta.story({
 })
 
 // Locks and unlocks, as the page does.
-function WithLock() {
+function WithLock({ combo = true }: { combo?: boolean }) {
   const [unlocked, setUnlocked] = useState(false)
   return (
     <PlayBar
-      play={play(0)}
+      play={combo ? play(0) : undefined}
       layout={{
         ...layout,
         onUnlockedChange: setUnlocked,
@@ -146,6 +146,22 @@ export const UnlockAndLock = meta.story({
     await expect(canvas.queryByRole('button', { name: /^Add a cooldown slot/ })).toBeNull()
     await userEvent.click(canvas.getByRole('button', { name: 'Layout options' }))
     await expect(canvas.getByRole('switch', { name: 'Snap to grid' })).toBeDisabled()
+  },
+})
+
+/** With no combo the spacing is in the row of the buttons, which stay where they are. */
+export const UnlockWithNoCombo = meta.story({
+  name: 'Unlock with no combo',
+  render: () => <WithLock combo={false} />,
+  play: async ({ canvas, userEvent }) => {
+    const place = () => {
+      const { x, y } = canvas.getByRole('button', { name: 'Full screen' }).getBoundingClientRect()
+      return { x, y }
+    }
+    const before = place()
+    await userEvent.click(canvas.getByRole('button', { name: 'Unlock' }))
+    await expect(canvas.getByRole('button', { name: /^Add a quick slot/ })).toBeVisible()
+    await expect(place()).toEqual(before)
   },
 })
 

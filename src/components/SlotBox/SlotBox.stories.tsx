@@ -39,10 +39,10 @@ export const QuickSlotWithNoKey = meta.story({
 /** Mock 53: the text of the skill is a button with a pencil; both open its dialog. */
 export const ChangeTheText = meta.story({
   name: 'Change the text',
-  args: { name: 'C16', skillName: 'Beheading the Dead', text: 'Shift + E' },
+  args: { name: 'C16', skillName: 'Beheading the Dead', text: 'SFT+E' },
   play: async ({ args, canvas, userEvent }) => {
-    const text = canvas.getByRole('button', { name: 'Shift + E, change the text' })
-    await userEvent.click(canvas.getByText('Shift + E'))
+    const text = canvas.getByRole('button', { name: 'SFT+E, change the text' })
+    await userEvent.click(canvas.getByText('SFT+E'))
     await userEvent.click(text.querySelector('svg')!)
     await expect(args.onChangeText).toHaveBeenCalledTimes(2)
   },

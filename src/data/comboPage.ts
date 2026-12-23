@@ -13,6 +13,7 @@ import { classLine } from './classLine.ts'
 import { methodData, scoreCombo } from './dpsMethod.ts'
 import { skillIcon } from './icons.ts'
 import { noTimings } from './format.ts'
+import { shortInput } from './inputText.ts'
 import { cardLink, ownLinks } from './links.ts'
 import { duplicates, SLOTS_OF_EACH_KIND, slotName, type SlotKind } from './layoutEditing.ts'
 import { keyLabel } from './quickSlotKeys.ts'
@@ -96,6 +97,13 @@ function pressOf({ source, link }: Context, code: string): string | undefined {
 function slotText(context: Context, code: string): SkillText {
   const set = written(context.layout?.inputs?.[code])
   return { set, default: pressOf(context, code), known: knownInputs(context.source, code) }
+}
+
+/** The text a layout draws: an input short (decision 0051), the user's own note as it is. */
+function drawnText({ set, default: usual, known }: SkillText): string | undefined {
+  if (set !== undefined && !known.includes(set)) return set
+  const input = set ?? usual
+  return input && shortInput(input)
 }
 
 /** The key of a quick slot, "ALT + 8"; none when it has none. */
@@ -236,7 +244,7 @@ function slotList(context: Context, kind: SlotKind): ListSlot[] {
         code: slot.skill,
         name: skillName(source, slot.skill),
         icon: iconOf(source, slot.skill),
-        input: text?.set ?? text?.default,
+        input: text && drawnText(text),
         cooldown: cooldownOf(source, slot.skill),
       },
     }
@@ -287,7 +295,7 @@ function pageLayout(source: ComboSource, layout: Layout, link?: Link): PageLayou
       skillName: skillName(source, skill),
       icon: iconOf(source, skill),
       times: twice.find((one) => one.slots.includes(name))?.slots.length,
-      text: texts[name]?.set ?? texts[name]?.default,
+      text: texts[name] && drawnText(texts[name]),
     }),
     dx,
     dy,
