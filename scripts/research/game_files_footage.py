@@ -5,7 +5,8 @@
 The cache comes from game_files_read.py (class file ninjawomenaction_noweaponmain_m).
 Prints: (1) every measured skill of the owner's recordings S22, S23 and S24
 against the files, as stated and with one missing attack speed bonus, which is
-fitted on all skills but one and tested on that one; (2) the two video combos
+fitted on all skills but one and tested on that one, and with the bonuses
+multiplied in place of added; (2) the two video combos
 S06 and S12, pair by pair, with the exits found in the files. Times are
 frames at 60 per second.
 """
@@ -77,6 +78,26 @@ _, BONUS, WAIT = fit(known)
 blade = rows(["Blade Spin"], BONUS, WAIT)
 print("  Blade Spin with the fit:", ", ".join(f"+{p}%: {t:.1f} for {m}" for _, p, m, t in blade))
 print("  held-out skills and Blade Spin:", within(held_out + blade))
+
+# Do the bonuses add up or multiply? Level (15 or 20), passives and crystals
+# (10 + 3 + 2) and buffs (Shadow Slash 15, Fatal Blow 10) of each stated total.
+PARTS = {27: (15, 0), 32: (20, 0), 47: (20, 15), 57: (20, 25)}
+RULES = {
+    "all added": lambda level, buffs: level + 15 + buffs,
+    "level times the rest": lambda level, buffs: (100 + level) * (115 + buffs) / 100 - 100,
+    "passives times the rest": lambda level, buffs: 115 * (100 + level + buffs) / 100 - 100,
+    "level times passives times buffs": lambda level, buffs: (100 + level) * 1.15 * (100 + buffs) / 100 - 100,
+}
+print("the same without a missing bonus, only the frames per piece fitted on the other skills")
+for rule, total in RULES.items():
+    def compare(skills, wait):
+        return [(s, p, m, predict(s, total(*PARTS[p]), 0, wait)) for s in skills for p, m in PRACTICE[s][1].items()]
+    out = []
+    for skill in known:
+        others = [s for s in known if s != skill]
+        out += compare([skill], min((error(compare(others, w / 4)), w / 4) for w in range(0, 7))[1])
+    wait = min((error(compare(known, w / 4)), w / 4) for w in range(0, 7))[1]
+    print(f"  {rule}: held-out skills {within(out)}; with Blade Spin {within(out + compare(['Blade Spin'], wait))}")
 
 SKILLS = {
     "Beheading, first hit": 4719, "Shuriken Malice": 4711, "Evasive Malice": 4723, "Heart Aiming": 6796, "Black Moonlight": 4704,

@@ -1,6 +1,6 @@
 # Plan 16: findings and morning report
 
-Client 3554, EU install. Updated: 2026-12-23. All steps that can be done
+Client 3554, EU install. Updated: 2026-12-23, midday. All steps that can be done
 without you are done. Branch `research/game-files`, nothing pushed.
 
 ## Report
@@ -37,6 +37,10 @@ The plan's limit is 90% of pairs within 2 frames or 5%.
 
 - Your Ninja is faster than stated, by about the same amount in every skill
   but one. 3 points are the Succession passive. The rest I could not find.
+  It is not the level: your tooltip confirms +15% and +20% for 4 and 5.
+- Part of it may be that bonuses multiply in place of adding up. That fits
+  slightly better (22 of 28 with nothing fitted but the frames per piece), but
+  the old recordings cannot prove it.
 - **Blade Spin into Fox Claw** is about 10 frames faster in the game than in
   the files, in all your recordings and both videos.
 - **Tendon Cutter into Shadow Clone** (Kunoichi) is about 10 frames faster in
@@ -56,8 +60,8 @@ The plan's limit is 90% of pairs within 2 frames or 5%.
 
 ### What is missing
 
-- The exact attack speed of a character. The files do not show what the
-  attack speed levels 1 to 5 are worth in percent.
+- The exact attack speed of a character. What each level is worth is now known
+  from your tooltip, but not how level, passives and buffs combine.
 - 19 skills whose hits do not match the tooltip; most have a likely reason.
 - About 22% of the ways out of Ninja have a condition I could not name.
 - Kunoichi was not compared with Frame Atlas: we only have its Ninja data.
@@ -66,10 +70,10 @@ The plan's limit is 90% of pairs within 2 frames or 5%.
 
 ### What you need to decide
 
-1. **Record two things for Ninja.** One take with no food, elixir, crystal or
-   buff, and one with a single known change. And Blade Spin into Fox Claw and
-   three other skills, five times each. This is what unblocks the rest.
-   Details: `docs/research/game-files/check-ninja.md`.
+1. **Record Ninja** at attack speed level 5, crystals out: seven pairs, five
+   tries each, once without buffs and once with Shadow Slash. The list is at
+   "What to record" in `docs/research/game-files/check-ninja.md`. This is what
+   unblocks the rest.
 2. **Kunoichi:** the list is at the end of the text in
    `docs/research/game-files/kunoichi.md`.
 3. **Accept or change decisions 0048 and 0049** (data shape, and times and
@@ -104,7 +108,7 @@ The documents are in `docs/research/game-files/`, the scripts in
 | Kunoichi's skill list from the action file alone | wrong: 7 Ninja skills in each spec. Found by the comparison, fixed with the skill window files |
 | Piece names used in more than one package | a wrong waiting pose was read (`BT_WAIT` of a rifle). Fixed; the Ninja footage results did not change |
 | Explaining Blade Spin | leaving out its slow-down fits, but nothing in the files says so, so it is not used |
-| Finding the percent of attack speed levels | not in the tables read |
+| Finding the percent of attack speed levels | not in the tables read; taken from the in-game tooltip |
 
 ## Defaults chosen
 

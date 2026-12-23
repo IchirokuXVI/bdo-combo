@@ -27,8 +27,9 @@ frame. The fit is not sharp: leaving one skill out moves it between +8 with
 
 - 3 points of it are known: the passive Succession: Shadow of Darkness gives
   +3% in `buff.dbss`.
-- The rest is unknown. The owner's figures for attack speed levels 4 and 5
-  (+15% and +20%) were never checked, and the game shows no total.
+- The rest is unknown. It is not the level: the in-game tooltip confirms
+  +15% for level 4 and +20% for level 5 ([`timing.md`](timing.md)). The game
+  shows no total.
 
 **Blade Spin into Fox Claw is not explained.** The files give 42 to 51 frames,
 footage 33 to 44, in the owner's recording and in both videos. Its last piece
@@ -47,10 +48,50 @@ Red Rain, Ghost Claw into Shuriken Flight (S12), Red Rain into Fox Claw (S12),
 Fox Claw into its followers (S12), Cut Throat into Decapitation (S12),
 Decapitation into Moon Dive (S12). The attack speed in the videos is not known.
 
-## What would settle it
+## Adding or multiplying
 
-1. The exact attack speed: one recording with **no** food, elixir, crystal or
-   buff, and one with a single known change (+15% from Shadow Slash).
-2. Blade Spin into Fox Claw and into three other skills, five tries each, in
-   both of those conditions.
-3. Shuriken Flight into Malice with Malice held early.
+Added 2026-12-23. The numbers above add all bonuses up. If the level
+multiplies with the rest, less is missing. No missing bonus is used here;
+only the frames per piece are fitted, on the other skills.
+
+| rule | held-out skills | with Blade Spin |
+|---|---|---|
+| all added | 21 of 24 (88%), rms 2.6 frames | 21 of 28 (75%) |
+| level × (100 + passives + buffs) | 21 of 24 (88%), rms 2.3 | 21 of 28 (75%) |
+| passives × (100 + level + buffs) | 22 of 24 (92%), rms 2.2 | 22 of 28 (79%) |
+| level × passives × buffs | 18 of 24 (75%), rms 2.7 | 18 of 28 (64%) |
+
+Two ways of multiplying do slightly better than adding, but the differences
+are too small, and four rules tried on the same 24 values cannot choose one.
+The limit is still not passed with Blade Spin.
+
+## What to record
+
+The owner's level cannot go below 4 and is 5 with food (owner, 2026-12-23).
+That is fine: level 5 is a known +20%. The crystals are out, so the known
+total is level 20, Shining Blade 10, Shadow of Darkness 3.
+
+Setup as in S24: 60 FPS in game, input log, key overlay and skill icons
+visible, Shift + F after each good try, the follow-up held early.
+
+Two parts:
+
+- **A, no buff.** Nothing from Shadow Slash, Ghost Claw or Ghost Greeting in
+  the last 11 s, or from Fatal Blow in the last 13 s. No Z buff.
+- **B, Shadow Slash** used just before each try, and nothing else.
+
+| # | first skill | follow-up | tries in A and in B | what it shows |
+|---|---|---|---|---|
+| 1 | Red Rain (tap RMB) | Ninja Step | 5 | the real attack speed: one single piece |
+| 2 | Moon Dive | Ninja Step | 5 | the same, with three pieces |
+| 3 | Blade Spin | Fox Claw | 5 | the pair that does not fit |
+| 4 | Blade Spin | Red Rain | 5 | the files give the same moment as Fox Claw |
+| 5 | Blade Spin | Shuriken Malice | 5 | the files give about 9 frames **earlier** than Fox Claw |
+| 6 | Blade Spin | Moon Dive | 5 | the same as Malice |
+| 7 | Shuriken Flight | Malice, held early | 5 | whether the 41 frames in the videos were a late press |
+
+If rows 3 to 6 all take the same time, the way out or the slow-down at frame
+25 is read wrong. If 5 and 6 are faster, only the speed is wrong.
+
+Also write down the names of the food, the guild and other buffs, and the
+gear worn: an attack speed bonus on one of them can be looked up in the files.

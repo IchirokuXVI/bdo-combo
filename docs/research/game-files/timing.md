@@ -45,10 +45,19 @@ The rule is `time_to` in
 S28 reads the same files, so agreeing with it shows the files are read
 correctly, not that the game plays them that way. Only footage shows that.
 
+## Attack speed levels
+
+| level | 0 | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|---|
+| attack speed | +0% | +5% | +9% | +12% | +15% | +20% |
+
+Source: the in-game tooltip of Attack Speed, a screenshot by the owner on
+2026-12-23. Not from the files: they store the level (buff type 67) and the
+limit (5), and the percentages were not found in the tables read or in the
+English text file.
+
 ## Open questions
 
-- What percentage each attack speed level (1 to 5) gives. The files store the
-  level (buff type 67) and the limit (5), but the percentage was not found in
-  the tables read: `buff.dbss`, the format notes for `experience.bss` and
-  `characterstatic.dbss`, and all English game text.
+- Whether the level, the passives and the buffs add up or multiply
+  ([`check-ninja.md`](check-ninja.md), "Adding or multiplying").
 - 9 pieces whose stored length differs from the rule.

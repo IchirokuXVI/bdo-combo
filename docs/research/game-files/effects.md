@@ -54,7 +54,6 @@ Shining Blade +10%. Our notes count only the second.
   server. The files give the inputs only.
 - Skill cores: not looked for yet.
 - Which add-on fits which skill: the 96 effects are read, the link is not.
-- What an attack speed level gives in percent ([`timing.md`](timing.md)).
 - S04 takes its data from the same files, so agreeing with it proves that we
   read them correctly.
 
