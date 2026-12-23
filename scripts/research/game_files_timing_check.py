@@ -60,3 +60,19 @@ for field, place in READ.items():
         if not any(matches(e["params"], s[field], place) for e, _ in x):
             o, k, d = place
             print("   differs:", field, s["action"], "S28", s[field], "file", {struct.unpack_from("<" + k, e["params"], o)[0] / d for e, _ in x})
+
+# The time rule (time_to) against the length the game stores with each piece
+# that has an end frame, at no attack speed bonus.
+from game_files_lib import Chart, gated, time_to  # noqa: E402
+
+lengths, seen = collections.Counter(), set()
+for p in Chart(cache, chart).pieces:
+    key = (p.params, p.length, p.name)
+    if p.end <= p.start or p.length <= 0 or key in seen:
+        continue
+    seen.add(key)
+    if any(kind == 0x2B and not gated(sets) for _, _, kind, sets, _, _ in p.events()):
+        lengths["left out, slow motion"] += 1
+    else:
+        lengths["agree" if abs(time_to(p, p.end) / 2 - p.length) <= 0.75 else "differ"] += 1
+print("time rule against stored lengths:", dict(lengths))

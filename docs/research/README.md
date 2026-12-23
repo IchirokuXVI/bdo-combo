@@ -17,6 +17,9 @@ Every file states the date, region and patch it was checked against.
 | [class-data-review.md](class-data-review.md) | What the app lacks for each class and spec next to Succession Ninja, what BDO Codex gives for it, and the order the classes are built in | 2026-12-22 |
 | `<class-spec>/skill-tooltips.json` | Data: what the tooltip of each skill of one class and spec says (name, icon, cooldown, input, damage lines, effects, protections), from the BDO Codex skill pages. One file for each class and spec read so far; the list is in class-data-review.md. Shape: `specs/research-data-files.md` | 2026-12-21 |
 | [game-files/access.md](game-files/access.md) | How the game's installed files are opened, which hold skill data, and what is read right so far | 2026-12-23 |
+| [game-files/timing.md](game-files/timing.md) | Where start, end and speed are stored, and the rule that turns them into a time | 2026-12-23 |
+| [game-files/cancels.md](game-files/cancels.md) | How the files say which skill can cut which, with a table for Succession Ninja | 2026-12-23 |
+| [game-files/check-ninja.md](game-files/check-ninja.md) | Times from the files against footage of Succession Ninja; the limit is not passed | 2026-12-23 |
 | [skill-animations.md](skill-animations.md) | How skill animations are timed, for every class: length, cancel windows, attack speed, faster starts in strings, frame rate, and where to find each skill's times and where they come from | 2026-12-23 |
 | [screen-resolutions.md](screen-resolutions.md) | Share of Steam PCs per screen resolution, to choose which game screenshots to take | 2026-12-16 |
 | [storybook/agent-workflow.md](storybook/agent-workflow.md) | How agents are told to work with Storybook: steps, rules, order for building a page | 2026-12-17 |
