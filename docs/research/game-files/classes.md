@@ -45,6 +45,7 @@ was tested with footage of Ninja and Kunoichi only.
 | [Deadeye Ascension](deadeye-ascension.md) | 49 | 34 | 30 | 34 | 2169 | 280 |
 | [Wizard Awakening](wizard-awakening.md) | 67 | 40 | 37 | 40 | 864 | 61 |
 | [Striker Awakening](striker-awakening.md) | 79 | 54 | 54 | 54 | 3697 | 201 |
+| [Drakania Succession](drakania-succession.md) | 47 | 30 | 30 | 30 | 1918 | 315 |
 
 "Unsure": every way from that start into the other skill needs a condition that
 could not be judged, such as a buff, or a skill left unlearned. In 43 of the 47 specs
