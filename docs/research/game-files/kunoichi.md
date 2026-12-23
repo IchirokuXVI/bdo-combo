@@ -127,7 +127,7 @@ without the link it is tested on: +52% to +60%.
 
 ### The owner's recordings
 
-S38 and S39, [`../kunoichi-succession/practice-game-files-2026-12-23.md`](../kunoichi-succession/practice-game-files-2026-12-23.md).
+S38 to S40, [`../kunoichi-succession/practice-game-files-2026-12-23.md`](../kunoichi-succession/practice-game-files-2026-12-23.md).
 By [`game_files_practice_kunoichi.py`](../../../scripts/research/game_files_practice_kunoichi.py).
 **The attack speed is not fitted**: it is the sum of what the owner wore
 (Shining Blade +10%, Vell's Heart +5%, crystals +2%, add-on +10%). Files: with
@@ -147,7 +147,7 @@ half a frame for each piece, the value that fits Ninja best.
 | Tendon Cutter from a sprint, Shadow Clone | +15% | 78.1 (one try) | 79.2 |
 
 - **12 of 12 within 2 frames or 5%**, also with 0 or 0.25 extra frames; 11 of
-  12 with 0.75.
+  12 with 0.75. With S40, below: 16 of 16, and 15 of 16 with 0.75.
 - **Tendon Cutter plays as the files say**, both its starts: the slow one from
   standing and the fast one from a sprint.
 - **Wheel of Wrath takes the same time when it misses**, as expected: its
@@ -158,8 +158,8 @@ half a frame for each piece, the value that fits Ninja best.
 - One Ankle Cutter came 8 frames early (S39 at 272 s) and is not explained.
 
 **The attack speed the owner did not tell:** 27.5 to 30.6% in all with 0 to
-0.5 extra frames, 12.5 to 15.6 points more than without crystals. Most likely
-+15%, which is attack speed level 4; level 3 (+12%) is not excluded.
+0.5 extra frames, 12.5 to 15.6 points more than without crystals. Guessed as
++15%, attack speed level 4. **Right**, the owner said afterwards.
 
 **The video again.** Links pressed late pull the fitted total down. At any fixed total from +52% to
 +58%, with no extra frame, no link is faster than the files by more than the
@@ -175,14 +175,15 @@ pass the limit.** Awakening has no footage.
 
 ### Prediction without Vell's Heart
 
-Written 2026-12-23, before the recording exists. Only Shining Blade, +10%;
-with 0 and 0.5 extra frames per piece.
+Expected times written 2026-12-23 before the recording (S40) existed. Only
+Shining Blade, +10%; with 0 and 0.5 extra frames per piece. **All four are
+within the limit.**
 
-| pair | expected |
-|---|---|
-| Shadow Explosion, Wheel of Wrath | 106.5 to 107.0 |
-| Wheel of Wrath, Ankle Cutter or Crescent Slash | 66.2 to 67.7 |
-| Tendon Cutter, Shadow Clone | 93.1 to 96.6 |
+| pair | expected | measured |
+|---|---|---|
+| Shadow Explosion, Wheel of Wrath | 106.5 to 107.0 | 108.4 |
+| Wheel of Wrath, Ankle Cutter or Crescent Slash | 66.2 to 67.7 | 67 and 66 |
+| Tendon Cutter, Shadow Clone | 93.1 to 96.6 | 94.3 |
 
 ## Predictions to test
 

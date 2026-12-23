@@ -1,6 +1,6 @@
 # Plan 16: findings and morning report
 
-Client 3554, EU install. Updated: 2026-12-23, afternoon, with your new Ninja recordings, Frame Atlas and both of your Kunoichi recordings compared. All steps
+Client 3554, EU install. Updated: 2026-12-23, afternoon, with your new Ninja recordings, Frame Atlas and your three Kunoichi recordings compared. All steps
 that can be done without you are done. Branch `research/game-files`, nothing pushed.
 
 ## Report
@@ -22,7 +22,7 @@ speed. Your condition for the other classes is met; they are not started yet.**
 | Number and moment of hits | good | explained for 142 of 161 skills with damage |
 | Buffs and debuffs | good | Ninja: 32 of 35 numbers equal the tooltip, the other 3 explained |
 | Real time of a skill in play, Ninja Succession | good | 48 or 49 of 53 of your recorded times (91 to 92%) |
-| Real time of a skill in play, Kunoichi Succession | good | 12 of 12 recorded times, but only four first skills |
+| Real time of a skill in play, Kunoichi Succession | good | 16 of 16 recorded times, but only three first skills |
 | **Real time, both Awakenings** | **not enough** | no recordings |
 
 Agreeing with Frame Atlas only shows that I read the files right: it reads the
@@ -38,7 +38,7 @@ The plan's limit is 90% of pairs within 2 frames or 5%.
 | The same plus Blade Spin hitting nothing, with the pause rule below | 48 or 49 of 53 (91 to 92%) |
 | Two Ninja video combos, pair by pair, with the pause rule | 14 of 36 |
 | One Kunoichi Succession video | 8 of 19 (10 with no extra frame per piece) |
-| Your two Kunoichi recordings, with the attack speed you wore and nothing fitted | 12 of 12 |
+| Your three Kunoichi recordings, with the attack speed you wore and nothing fitted | 16 of 16 |
 | All your Ninja recordings, the same way | 48 of 53 (91%) |
 
 Numbers fitted on the old recordings only, then tested on the new one.
@@ -56,8 +56,8 @@ Numbers fitted on the old recordings only, then tested on the new one.
   So a combo's time can depend on whether the skill connects.
 - **No attack speed is missing any more.** Vell's Heart (+5%) was it, and
   attack speed bonuses add up.
-- **The attack speed you asked me to find:** 12 to 16 points more than without
-  crystals, most likely +15% (level 4).
+- **The attack speed you asked me to find:** I guessed level 4 (+15%), and it was.
+- **Without Vell's Heart** all four times came out as written down beforehand.
 
 ### Coverage per class
 
@@ -80,16 +80,15 @@ Numbers fitted on the old recordings only, then tested on the new one.
 
 ### What you need to decide
 
-1. **Kunoichi without Vell's Heart** (you offered): the expected times are
-   already written in `docs/research/game-files/kunoichi.md`.
+1. Nothing about Ninja and Kunoichi Succession. Both Awakenings have no footage.
 2. Decisions 0048 and 0049: accepted by you on 2026-12-23.
 3. Close the game when you are done, so that the other classes can be read.
 
 ## Next step
 
-Measure Kunoichi without Vell's Heart against the times written before it
-(`video_pairs_kunoichi.py`). Then the other classes, one by one, with the game
-closed; each checked and committed before the next.
+The other classes, one by one, with the game closed; each checked and committed
+before the next. At 16:27 on 2026-12-23 the game was still running, so their files
+could not be read yet.
 
 ## Done
 

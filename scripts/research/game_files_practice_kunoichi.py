@@ -4,9 +4,10 @@
 
 The cache comes from game_files_read.py (class file ninjawomenaction_noweaponmain_w).
 MEASURED comes from video_pairs_kunoichi.py. The attack speed is not fitted:
-it is the sum of the bonuses the owner names (KNOWN). Only the last stage has
-an unknown total, and is used to find it. Also printed: the total each pair
-would need by itself, and the times expected without Vell's Heart.
+it is the sum of the bonuses the owner names (KNOWN). One stage was recorded
+without telling its total, and is used to find it; the owner then said it was
+level 4 (+15%). Also printed: the times expected without Vell's Heart, which
+were written down before that stage was recorded.
 """
 
 import statistics
@@ -30,6 +31,7 @@ KNOWN = {
     "crystals": SHINING_BLADE + VELL + CRYSTALS,
     "crystals, Crescent Slash add-on running": SHINING_BLADE + VELL + CRYSTALS + ADD_ON,
     "no crystals": SHINING_BLADE + VELL,
+    "no Vell's Heart": SHINING_BLADE,
 }
 MEASURED = [  # stage, pair, times
     ("crystals", _SE, [101.2, 103.0, 101.9, 102.0, 102.7, 101.0, 101.3, 102.6, 102.3]),
@@ -44,6 +46,10 @@ MEASURED = [  # stage, pair, times
     ("no crystals", _MISS, [65, 63, 65, 66]),
     ("no crystals", _TN, [91.1, 93.1, 91.9, 92.8, 94.0]),
     ("no crystals", _RUN, [78.1]),
+    ("no Vell's Heart", _SE, [108.3, 109.1, 108.5, 108.2]),
+    ("no Vell's Heart", _AC, [67, 68, 68, 66, 67, 67, 67]),
+    ("no Vell's Heart", _CS, [68, 66, 63, 66, 67]),
+    ("no Vell's Heart", _TN, [94.6, 94.4, 94.2, 93.8]),
     ("more, not told", _SE, [91.5, 92.1, 91.9, 92.3, 91.8]),
     ("more, not told", _AC, [57, 58, 57, 57, 58]),
     ("more, not told", _CS, [57, 57, 57]),
