@@ -14,6 +14,7 @@ was tested with footage of Ninja and Kunoichi only.
 
 | spec | active skills | with damage | hits explained | with ways into other skills | pairs with a way in | of them unsure |
 |---|---|---|---|---|---|---|
+| [Agent Awakening](agent-awakening.md) | 56 | 38 | 38 | 38 | 2431 | 80 |
 
 "Unsure": every way from that start into the other skill needs a condition that
 could not be judged, such as a buff, or a skill left unlearned.
@@ -26,7 +27,7 @@ could not be judged, such as a buff, or a skill left unlearned.
 | piece | `start`, `end`: file frames, 30 a second; `speed`; `scales`: attack speed changes it; `changes`: speed changes and slow motion; `hits`: frame, damage line, buff places against monsters and players |
 | `percent` of a hit | damage kept as a buff ([`effects.md`](effects.md), "Which damage an attack does") |
 | `lands` of a piece | it leaps, and what follows is taken as on level ground. In the files a piece repeats until the ground is near, so from a height it takes longer |
-| `cooldowns_cut` of a piece | seconds taken off another skill's cooldown at that frame. Which skill is as stored; it was not checked in the game |
+| `cooldowns_cut` of a piece | seconds taken off another skill's cooldown at that frame. In the class files 347 of these name a skill of the same class, 19 a skill in no window, none another class's. Not checked in the game |
 | cut | `[piece, frame, start of the other skill, attacks landed]`; a fifth value lists the conditions that could not be judged |
 | `early`, `after_hits` | the first way out, and the first after every attack landed |
 | `summons` | attacks of what the skill calls, with the time since it appeared |

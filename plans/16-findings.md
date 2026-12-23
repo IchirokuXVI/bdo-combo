@@ -1,14 +1,24 @@
 # Plan 16: findings and morning report
 
-Client 3554, EU install. Updated: 2026-12-23, evening, with your new Ninja recordings, Frame Atlas and your three Kunoichi recordings compared. Ninja and Kunoichi
-are done as far as they can be without more footage. Branch `research/game-files`.
+Client 3554, EU install. Updated: 2026-12-23. Ninja and Kunoichi are done as far
+as they can be without more footage. The other classes have started, on branch
+`research/game-files-classes`.
 
 ## Report
 
-**Start, end and speed are found, and the files can be read. Your Ninja
-recordings now pass the limit, and your last one confirmed the rule behind it.
-Kunoichi's recordings pass too, and Vell's Heart was the missing attack
-speed. Your condition for the other classes is met; they are not started yet.**
+**Other classes: started. Every class's file is found, and Agent Awakening is
+done.** All hits of its 38 skills with damage agree with the tooltips, and every
+difference with our saved tooltips is explained. Its times are estimates: nobody
+has filmed it for this.
+
+- **The game can stay open.** All files needed for all classes are copied out.
+- **What I learned on the way** also fixed Ninja and Kunoichi: 154 of their 161
+  skills with damage now have their hits explained, before 142. No cut of theirs
+  was lost.
+- **Force Palm, the unexplained skill every class has, is solved:** its hits are
+  stored under another skill number.
+- **A small time finding:** the game counts in steps of 1/100 second. That may
+  be the "half a frame per piece" your recordings showed. Not proven.
 
 ### What works
 
@@ -19,7 +29,7 @@ speed. Your condition for the other classes is met; they are not started yet.**
 | Which skills a class has, all ranks, for **all 32 classes** | very | 6,964 agree with our own list, none disagrees |
 | Names, cooldowns, keys, tooltip lines | very | Ninja: 98 of 98 names and cooldowns; Kunoichi: all 194 |
 | Which skill can follow which, from what frame, by which key | good | 4,898 of 4,908 frame windows equal Frame Atlas; the game itself was not tested |
-| Number and moment of hits | good | explained for 142 of 161 skills with damage |
+| Number and moment of hits | good | explained for 154 of 161 skills with damage of Ninja and Kunoichi |
 | Buffs and debuffs | good | Ninja: 32 of 35 numbers equal the tooltip, the other 3 explained |
 | Real time of a skill in play, Ninja Succession | good | 48 or 49 of 53 of your recorded times (91 to 92%) |
 | Real time of a skill in play, Kunoichi Succession | good | 16 of 16 recorded times, but only three first skills |
@@ -64,11 +74,12 @@ Numbers fitted on the old recordings only, then tested on the new one.
 
 | | Skills with damage | Hits explained | Ways out found | Tested with footage |
 |---|---|---|---|---|
-| Ninja Succession | 35 | 32 | 34 | yes, passed with your recordings, not with the videos |
-| Ninja Awakening | 47 | 41 | 46 | no |
-| Kunoichi Succession | 32 | 27 | 31 | yes, passed with your recordings, not with the video |
-| Kunoichi Awakening | 47 | 42 | 46 | no |
-| The other 30 classes | not started | | | |
+| Ninja Succession | 35 | 35 | 34 | yes, passed with your recordings, not with the videos |
+| Ninja Awakening | 47 | 45 | 46 | no |
+| Kunoichi Succession | 32 | 29 | 31 | yes, passed with your recordings, not with the video |
+| Kunoichi Awakening | 47 | 45 | 46 | no |
+| Agent Awakening | 38 | 38 | 38 | no |
+| 53 specs of the other classes | not started | | | |
 
 ### What is missing
 
@@ -76,8 +87,12 @@ Numbers fitted on the old recordings only, then tested on the new one.
   miss are Blade Spin.
 - Four pairs are slower than the files in both Ninja videos (`check-ninja.md`).
   Three of them need a recording from you.
-- 19 skills whose hits do not match the tooltip; most have a likely reason.
-- About 22% of the ways out of Ninja have a condition I could not name.
+- 7 Ninja and Kunoichi skills whose hits do not match the tooltip; most have a
+  likely reason.
+- 13% of the ways into Agent's skills have a condition I could not name (nearly
+  all the same one). It is not needed for any cut in the data.
+- Damage during cooldown: the files hold a weaker version of the attack, but not
+  how much weaker.
 - Kunoichi was compared with Frame Atlas only for her two problem skills: same
   data. Your recordings explain both.
 - Damage per hit against a monster, and what the server decides, are not in
@@ -113,18 +128,8 @@ Maehwa S, Hashashin A, Valkyrie A, Archer, Warrior S, Striker S, Mystic S,
 Maehwa A, Corsair A, Sage S, Valkyrie S, Tamer A, Tamer S, Ranger S, Corsair S,
 Musa S, Hashashin S.
 
-What is already known for it, from the tables (no action file of another class
-has been read):
-
-- `tables.pickle` covers all 32 classes. Agent is class number 35, and its
-  Succession passive is 9969.
-- Prime skills of a class share one needed skill, its Succession passive: 25
-  other classes have one. Archer, Deadeye, Scholar, Seraph, Shai and Wukong have
-  no Prime skills.
-- Which action file belongs to which class is not known yet. The names are in
-  the program's list of the archives.
-- `game_files_class.py` writes both specs into one file; it needs an option to
-  write one.
+Now: Agent Succession. For each spec: build and check it, explain every
+difference in `differences.json`, commit, then update this file.
 
 ## Done
 
@@ -137,6 +142,9 @@ has been read):
 | E: specs | decisions 0048, 0049 | accepted by the owner, 2026-12-23 |
 | F: Kunoichi | `kunoichi.md`, `kunoichi.json`, `ninja.json` | `game_files_class.py`, `game_files_skill_lists.py`, `game_files_footage_kunoichi.py` |
 
+| Other classes: files, passives, summons | `classes.md`, `effects.md` | `game_files_which_class.py` |
+| Each other spec | one page and one data file, listed in `classes.md` | `game_files_class.py`, `game_files_report.py` |
+
 The documents are in `docs/research/game-files/`, the scripts in
 `scripts/research/`.
 
@@ -147,6 +155,9 @@ The documents are in `docs/research/game-files/`, the scripts in
 | Kunoichi's skill list from the action file alone | wrong: 7 Ninja skills in each spec. Found by the comparison, fixed with the skill window files |
 | Piece names used in more than one package | a wrong waiting pose was read (`BT_WAIT` of a rifle). Fixed; the Ninja footage results did not change |
 | Explaining Blade Spin | five ideas failed (`check-ninja.md`). The pause rule fits and is used in the footage check; confirmed by a separate recording |
+| Two summon files, both Shai's by their names | cannot be read: an older layout. The other 154 can |
+| Taking the on-foot pieces by the name `_weaponmain_` | wrong for 27 classes; the largest package of the file is the right one |
+| Following a leap | the route stopped in the falling piece. It now goes on to the landing, on level ground |
 | Finding the percent of attack speed levels | not in the tables read; taken from the in-game tooltip |
 
 ## Defaults chosen
@@ -159,3 +170,8 @@ The documents are in `docs/research/game-files/`, the scripts in
 | Frame Atlas for Kunoichi | only the problem skills, read on its page; footage decides anyway |
 | Elvia skills | Awakening only, as in the skill window; our lists also give them to Succession, `unverified` |
 | Data files | own numbers and names, without the piece names of the game |
+| Branch base of the other classes | `main`: PR 77 was merged on the way |
+| Who plays | every skill of the spec learned at its last rank, no core, no buff on, nothing on cooldown, on foot |
+| A condition that cannot be judged | another way is preferred; if there is none, the cut is kept and marked |
+| A skill that can be left unlearned to free a key | its followers are kept and marked |
+| Game open or closed | everything was copied out first; the game folder is not read again |
