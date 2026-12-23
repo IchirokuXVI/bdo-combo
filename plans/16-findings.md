@@ -6,8 +6,8 @@ as they can be without more footage. The other classes have started, on branch
 
 ## Report
 
-**Other classes: 32 of 54 specs are done.** The number of hits agrees with the
-tooltip, or is explained, for 1,313 of their 1,341 skills with damage. The table
+**Other classes: 33 of 54 specs are done.** The number of hits agrees with the
+tooltip, or is explained, for 1,355 of their 1,383 skills with damage. The table
 "Coverage per class" has each spec, and every other difference with our saved
 tooltips has a reason in the spec's own page. Their times are estimates: nobody
 has filmed them for this.
@@ -118,7 +118,8 @@ Numbers fitted on the old recordings only, then tested on the new one.
 | Wizard Awakening | 40 | 37 | 40 | no |
 | Striker Awakening | 54 | 54 | 54 | no |
 | Drakania Succession | 30 | 30 | 30 | no |
-| 22 specs of the other classes | not started | | | |
+| Maegu Awakening | 42 | 42 | 42 | no |
+| 21 specs of the other classes | not started | | | |
 
 ### What is missing
 
@@ -171,7 +172,7 @@ Maehwa S, Hashashin A, Valkyrie A, Archer, Warrior S, Striker S, Mystic S,
 Maehwa A, Corsair A, Sage S, Valkyrie S, Tamer A, Tamer S, Ranger S, Corsair S,
 Musa S, Hashashin S.
 
-Now: Maegu Awakening. For each spec: build and check it, explain every
+Now: Berserker Awakening. For each spec: build and check it, explain every
 difference in `differences.json`, commit, then update this file.
 
 ## Done
