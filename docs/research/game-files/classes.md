@@ -49,6 +49,7 @@ was tested with footage of Ninja and Kunoichi only.
 | [Maegu Awakening](maegu-awakening.md) | 58 | 42 | 42 | 42 | 2877 | 318 |
 | [Berserker Awakening](berserker-awakening.md) | 67 | 49 | 47 | 48 | 2452 | 46 |
 | [Wukong Ascension](wukong-ascension.md) | 59 | 43 | 43 | 43 | 8370 | 406 |
+| [Dosa Succession](dosa-succession.md) | 48 | 29 | 29 | 29 | 1431 | 242 |
 
 "Unsure": every way from that start into the other skill needs a condition that
 could not be judged, such as a buff, or a skill left unlearned. In 43 of the 47 specs
