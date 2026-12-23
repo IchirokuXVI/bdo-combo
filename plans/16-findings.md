@@ -98,7 +98,7 @@ class and spec, each checked before the next. The owner's order:
 |---|---|
 | first | Agent Awakening |
 | second | Agent Succession, Witch Awakening, Guardian Awakening, Maegu Succession, Drakania Awakening, Seraph (Ascension) |
-| later | the rest by popularity, below |
+| later, when the session finds it useful or the owner asks | the rest by popularity, below |
 
 Popularity: <https://garmoth.com/grind-tracker/class-popularity>, read 2026-12-23,
 last 4 weeks. Of the 57 rows, without Ninja, Kunoichi and the specs above; Agent
