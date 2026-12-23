@@ -16,6 +16,7 @@ was tested with footage of Ninja and Kunoichi only.
 |---|---|---|---|---|---|---|
 | [Agent Awakening](agent-awakening.md) | 56 | 38 | 38 | 38 | 2431 | 80 |
 | [Agent Succession](agent-succession.md) | 42 | 27 | 27 | 27 | 1136 | 1 |
+| [Witch Awakening](witch-awakening.md) | 66 | 38 | 34 | 38 | 854 | 47 |
 
 "Unsure": every way from that start into the other skill needs a condition that
 could not be judged, such as a buff, or a skill left unlearned.

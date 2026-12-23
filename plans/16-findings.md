@@ -6,9 +6,10 @@ as they can be without more footage. The other classes have started, on branch
 
 ## Report
 
-**Other classes: started. Every class's file is found, and both Agent specs are
-done.** All hits of their skills with damage agree with the tooltips, and every
-difference with our saved tooltips is explained. Their times are estimates: nobody
+**Other classes: started. Every class's file is found, and both Agent specs
+and Witch Awakening are done.** All hits of Agent's skills with damage agree with
+the tooltips, and 34 of Witch's 38. Every other difference with our saved tooltips
+is explained. Their times are estimates: nobody
 has filmed them for this.
 
 - **The game can stay open.** All files needed for all classes are copied out.
@@ -17,6 +18,12 @@ has filmed them for this.
   was lost.
 - **Force Palm, the unexplained skill every class has, is solved:** its hits are
   stored under another skill number.
+- **The time rule had a small mistake, now corrected:** after a short speed
+  change, a lasting one comes back. That explains the last 5 odd Ninja pieces.
+  No time of Ninja, Kunoichi or Agent moved by more than 0.01 second.
+- **Not solved:** four Witch lightning and arrow skills launch 5 to 7 attacks,
+  while the tooltip promises 2 hits. The files do not say how many can reach one
+  enemy.
 - **A small time finding:** the game counts in steps of 1/100 second. That may
   be the "half a frame per piece" your recordings showed. Not proven.
 
@@ -25,7 +32,7 @@ has filmed them for this.
 | What | How sure | Why |
 |---|---|---|
 | Start, end and speed of each animation piece | very | 636 of 636 Ninja pieces equal Frame Atlas |
-| The rule from those to a time | very | gives the length the game itself stores for 4,568 of 4,577 Ninja pieces and 4,464 of 4,468 of Kunoichi |
+| The rule from those to a time | very | gives the length the game itself stores for 4,573 of 4,577 Ninja pieces and 4,464 of 4,468 of Kunoichi |
 | Which skills a class has, all ranks, for **all 32 classes** | very | 6,964 agree with our own list, none disagrees |
 | Names, cooldowns, keys, tooltip lines | very | Ninja: 98 of 98 names and cooldowns; Kunoichi: all 194 |
 | Which skill can follow which, from what frame, by which key | good | 4,898 of 4,908 frame windows equal Frame Atlas; the game itself was not tested |
@@ -80,7 +87,8 @@ Numbers fitted on the old recordings only, then tested on the new one.
 | Kunoichi Awakening | 47 | 45 | 46 | no |
 | Agent Awakening | 38 | 38 | 38 | no |
 | Agent Succession | 27 | 27 | 27 | no |
-| 52 specs of the other classes | not started | | | |
+| Witch Awakening | 38 | 34 | 38 | no |
+| 51 specs of the other classes | not started | | | |
 
 ### What is missing
 
@@ -88,6 +96,8 @@ Numbers fitted on the old recordings only, then tested on the new one.
   miss are Blade Spin.
 - Four pairs are slower than the files in both Ninja videos (`check-ninja.md`).
   Three of them need a recording from you.
+- 4 Witch skills that launch more attacks than the tooltip counts
+  (`witch-awakening.md`).
 - 8 Ninja and Kunoichi skills whose hits do not match the tooltip; most have a
   likely reason.
 - 13% of the ways into Agent's skills have a condition I could not name (nearly
@@ -129,7 +139,7 @@ Maehwa S, Hashashin A, Valkyrie A, Archer, Warrior S, Striker S, Mystic S,
 Maehwa A, Corsair A, Sage S, Valkyrie S, Tamer A, Tamer S, Ranger S, Corsair S,
 Musa S, Hashashin S.
 
-Now: Witch Awakening. For each spec: build and check it, explain every
+Now: Guardian Awakening. For each spec: build and check it, explain every
 difference in `differences.json`, commit, then update this file.
 
 ## Done
