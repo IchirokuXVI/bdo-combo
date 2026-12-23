@@ -61,6 +61,7 @@ was tested with footage of Ninja and Kunoichi only.
 | [Maehwa Awakening](maehwa-awakening.md) | 84 | 61 | 61 | 61 | 2469 | 158 |
 | [Corsair Awakening](corsair-awakening.md) | 68 | 50 | 50 | 50 | 2769 | 163 |
 | [Sage Succession](sage-succession.md) | 42 | 26 | 25 | 26 | 884 | 38 |
+| [Valkyrie Succession](valkyrie-succession.md) | 65 | 37 | 37 | 37 | 1839 | 63 |
 
 "Unsure": every way from that start into the other skill needs a condition that
 could not be judged, such as a buff, or a skill left unlearned. In 43 of the 47 specs
