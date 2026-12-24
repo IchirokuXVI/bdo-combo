@@ -7,6 +7,7 @@ and cancels.md. Client 3554.
 
 import collections
 import functools
+import operator
 import pickle
 import re
 import struct
@@ -22,6 +23,19 @@ def u32(b, at=0):
 
 def f32(b, at=0):
     return struct.unpack_from("<f", b, at)[0]
+
+
+# The action file of each class number, found by game_files_which_class.py.
+CLASS_FILES = {
+    0: "fighteraction_noweapon", 1: "valenciafighteraction_noweapon", 2: "ppmaction_noweapon", 3: "pjkdaction_noweapon",
+    4: "elfaction_noweapon", 5: "giantwomenaction_noweapon", 6: "pnywaction_noweapon", 7: "pqwaction_noweapon",
+    8: "sorceressaction_noweapon", 9: "blackfighterwomenaction_noweapon", 10: "pfwaction_noweapon", 11: "chineseaction_noweapon",
+    12: "giantaction_noweapon", 15: "pkowaction_noweapon", 16: "tameraction_noweapon", 17: "shytribeaction_noweaponmain_w",
+    19: "combattantaction_noweapon", 20: "blademasteraction_noweapon", 21: "bladewomenaction_noweapon", 23: "combattantwomanaction_noweapon",
+    24: "valkyrieaction_noweapon", 25: "ninjawomenaction_noweaponmain_w", 26: "ninjawomenaction_noweaponmain_m", 27: "darkelfaction_noweapon",
+    28: "whitemageaction_noweaponmain_m", 29: "elfmanaction_noweapon", 30: "pmyfaction_noweapon", 31: "whitemageaction_noweaponmain_w",
+    32: "pdklaction_noweapon", 33: "prsaaction_noweapon", 34: "pwgeaction_noweapon", 35: "pgmsaction_noweapon",
+}
 
 
 class Chart:
@@ -41,9 +55,11 @@ class Chart:
                 self.by_hash[action["action_hash"]].append(piece)
                 self.by_name[piece.name].append(piece)
         # A name such as BT_WAIT is in several packages (on foot, on a horse,
-        # with a rifle): the first one here is the one on foot with the class weapon.
+        # with a rifle): the first one here is the one on foot with the class
+        # weapon, which is the largest package of every class file.
+        self.main = max(self.data["packages"], key=lambda package: len(package[1]))[0]
         for same in self.by_name.values():
-            same.sort(key=lambda piece: "_weaponmain_" not in piece.package)
+            same.sort(key=lambda piece: piece.package != self.main)
 
 
 def switched_off(transition, groups):
@@ -219,7 +235,7 @@ def time_to(piece, frame, speed=0.0, stops=False, lands=False):
 WORDS = {
     1: "end", 2: "upper end", 8: "hit connected", 10: "blocked", 22: "A", 23: "D", 24: "Q", 25: "W", 26: "E",
     27: "R", 28: "autorun", 29: "S", 30: "F", 31: "Z", 32: "X", 33: "C", 34: "V", 36: "Tab", 37: "Shift", 39: "Space", 40: "LMB", 41: "RMB",
-    45: "A twice", 46: "D twice", 48: "W twice", 52: "S twice", 69: "Q pressed", 71: "E pressed",
+    7: "action failed", 45: "A twice", 46: "D twice", 48: "W twice", 52: "S twice", 69: "Q pressed", 71: "E pressed",
     83: "Space pressed", 84: "LMB pressed", 85: "RMB pressed",
     89: "not A", 90: "not D", 91: "not Q", 92: "not W", 93: "not E", 96: "not S", 97: "not F", 98: "not Z", 99: "not X", 100: "not C", 104: "not Shift",
     106: "not Space", 107: "not LMB", 108: "not RMB", 112: "low wall", 114: "mid wall", 116: "air", 117: "ground",
@@ -230,9 +246,14 @@ KINDS = {
     13: "wears slot", 14: "not wears slot", 17: "learned", 18: "usable", 19: "not learned", 20: "not usable", 24: "quick slot number",
     25: "uses skill", 27: "quick slot", 30: "buff", 31: "not buff", 35: "class", 37: "navi", 38: "not navi",
     44: "targets", 45: "rage points", 52: "mount MP", 55: "mount skill", 75: "weapon", 78: "sub resource", 87: "guard gauge", 111: "height",
+    48: "mount cannon balls", 57: "mount type", 69: "endurance", 88: "summons out", 89: "common gauge", 97: "quest", 99: "mount action",
+    103: "mount number", 104: "not mount number", 144: "ship cannon", 151: "cannon aim", 158: "instrument", 186: "life tool endurance",
     115: "locked", 116: "not locked", 127: "content open", 128: "item skill", 130: "rage skill usable",
     156: "group", 164: "mount group", 174: "black spirit ready", 183: "wears item",
 }
+
+
+VARIABLES = {}  # {hash: name}, from tables.pickle: a script may fill it
 
 
 def describe(condition_set):
@@ -244,6 +265,8 @@ def describe(condition_set):
         name = KINDS.get(kind, f"kind{kind}?")
         if kind == 0:
             out.append(f"frame {f32(c, 4):g}-{f32(c, 8):g}")
+        elif kind == 5:
+            out.append(f"{VARIABLES.get(a, a)} {OPERATORS[b] if b < len(OPERATORS) else b} {d}")
         else:
             out.append(f"{name}({a},{b},{d})")
     return " + ".join(out)
@@ -266,6 +289,19 @@ def transitions(piece):
                 yield max(a, c), min(b, d), t[0], (short + rest[0], wide + rest[1]), name
 
 
+BASIC = {}  # {piece name: skill numbers} of basic attacks, whose ways in name no skill: a script fills it first
+
+
+@functools.cache
+def ways_out(piece):
+    """({skill used: rows of transitions()}, all rows), kept: the same pieces are asked for many skills."""
+    rows, by_skill = list(transitions(piece)), collections.defaultdict(list)
+    for row in rows:
+        for skill in set(used_skill(row[3])) or BASIC.get(row[2], ()):
+            by_skill[skill].append(row)
+    return dict(by_skill), rows
+
+
 def terms(rest, kind):
     """First values of the 16-byte conditions of one kind."""
     return [unpack(c)[1:] for c in rest[1] if c[0] == kind]
@@ -283,6 +319,29 @@ def own_next(piece):
     return None
 
 
+def on_landing(piece):
+    """The piece that follows once the character is back on the ground, or None."""
+    for _, t in piece.own_transitions():
+        for short, wide in t[2]:
+            if set(short) <= {1, 117} and (117 in short and not wide or wide and all(unpack(c)[:2] == (111, 5) for c in wide)):  # height at most
+                return t[0]
+    return None
+
+
+def goes_on(piece):
+    """The piece that follows when nothing is pressed, taking a leap to end on level ground.
+
+    A leap ends in a piece that repeats until the ground is near. How long that
+    is depends on the ground: it is taken as no time, or one round if the
+    leap itself has no way to land."""
+    after = own_next(piece)
+    if after in piece.chart.by_name and not is_wait(after):
+        loop = piece.chart.by_name[after][0]
+        if own_next(loop) == after and (landed := on_landing(piece) or (loop is piece and on_landing(loop))):
+            return landed
+    return after
+
+
 def is_wait(name):
     return "WAIT" in name or name in ("RUN", "BT_RUN")
 
@@ -297,7 +356,7 @@ def route(chart, name, limit=12):
         out.append(piece)
         if is_wait(name):  # the waiting pose: any skill can start from it
             break
-        name = leaves_on_hit(piece) or own_next(piece)
+        name = leaves_on_hit(piece) or goes_on(piece)
     return out
 
 
@@ -359,15 +418,17 @@ def follow_ups(chart, pieces, skill=None, class_no=None, quick_slot=False):
     """Every way from a route into another skill, or into a quick slot skill.
 
     Yields (index of the piece, first frame, last frame, target piece,
-    conditions, function). Rows for another class are left out.
+    conditions, function). Rows for another class are left out, and rows that
+    need a skill the character cannot have, once PLAYER is filled in.
     """
     for index, piece in enumerate(pieces):
-        for a, b, target, rest, function in transitions(piece):
+        by_skill, rows = ways_out(piece)
+        for a, b, target, rest, function in rows if skill is None else by_skill.get(skill, ()):
             if class_no and any(op == 0 and value != class_no for op, value, _ in terms(rest, 35)):
                 continue
-            if quick_slot and not any(t[0] == 0 for t in terms(rest, 24)):
+            if PLAYER["knows"] is not None and not all(_met(c, None) or other_choice(c) for c in rest[1] if c[0] in (17, 19)):
                 continue
-            if skill is not None and skill not in used_skill(rest):
+            if quick_slot and not any(t[0] == 0 for t in terms(rest, 24)):
                 continue
             yield index, max(a, piece.start), b, target, rest, function
 
@@ -378,16 +439,19 @@ def time_at(pieces, index, frame, speed=0.0, per_piece=0.0, lands=False):
     return done + time_to(pieces[index], frame, speed, lands=lands) + per_piece
 
 
-def next_skill(chart, pieces, skill, first_piece=None, class_no=None, speed=0.0, per_piece=0.0, wanted=None, own=None):
+def next_skill(chart, pieces, skill, first_piece=None, class_no=None, speed=0.0, per_piece=0.0, wanted=None, own=None, doubt=None):
     """The earliest way from a route into a skill.
 
     `wanted` attacks land first (None = all). A skill used from a quick slot
     has no transition of its own: give its first piece in `first_piece`.
-    Returns (time in 60ths, piece index, frame, target piece, attacks landed) or None.
+    `doubt(pieces up to there, conditions)` lists the conditions of a way that
+    cannot be judged: a way without any is preferred, however late.
+    Returns (time in 60ths, piece index, frame, target piece, attacks landed) or
+    None; with `doubt`, its list comes after them.
     """
     total = landed_before(pieces, len(pieces), 0, own)
     wanted = total if wanted is None else min(wanted, total)
-    best = None
+    best = unsure = None
     for index, a, b, target, rest, _ in follow_ups(chart, pieces, None if first_piece else skill, class_no, bool(first_piece)):
         end = last_frame(pieces[index])
         frame = end if 1 in rest[0] else a
@@ -401,8 +465,13 @@ def next_skill(chart, pieces, skill, first_piece=None, class_no=None, speed=0.0,
             continue
         time = time_at(pieces, index, frame, speed, per_piece)
         if best is None or time < best[0] - 1e-9:
-            best = (time, index, frame, first_piece or target, landed_before(pieces, index, frame, own))
-    return best
+            found = (time, index, frame, first_piece or target, landed_before(pieces, index, frame, own))
+            why = doubt(pieces[: index + 1], rest) if doubt else None
+            if not why:
+                best = (*found, []) if doubt else found
+            elif unsure is None or time < unsure[0] - 1e-9 or (time < unsure[0] + 1e-9 and len(why) < len(unsure[5])):
+                unsure = (*found, why)
+    return best or unsure
 
 
 def ready(sets):
@@ -412,34 +481,109 @@ def ready(sets):
 
 LEARNED = set()  # passives at their highest rank: a script may fill it
 
+# Who plays. "knows": every skill number the character has learned, None = not
+# asked; "fixed": the skills that decide the spec; "class": the class number;
+# "cores": skill cores, of which a player picks one, so none counts as learned;
+# "buffed": are the buffs a condition asks for on?
+PLAYER = {"knows": None, "fixed": set(), "cores": set(), "class": None, "buffed": False}
+
+
+def other_choice(condition):
+    """Possible though not by default: "not learned" of a skill that may be left out, "learned" of a skill core."""
+    kind, number = condition[0], unpack(condition)[1]
+    return number not in PLAYER["fixed"] if kind == 19 else number in PLAYER["cores"]
+
+
+def doubts(pieces, rest):
+    """The conditions of a way out that hang on something the files do not settle, as text.
+
+    Taken as true: keys, costs, skills off cooldown, passives and class (looked
+    up in PLAYER), content that is open, no buff on. A variable counts as 0
+    unless a piece of the route sets it.
+    """
+    out = [WORDS.get(w, f"word{w}?") for w in rest[0] if w not in WORDS or w in (7, 8, 10, 263)]
+    for c in rest[1]:
+        kind, first, op, value = unpack(c)
+        if kind in (17, 19) and PLAYER["knows"] is not None and not _met(c, None):
+            out.append(f"{KINDS[kind]}({first})")
+            continue
+        if kind in (0, 11, 12, 13, 17, 18, 19, 24, 25, 27, 31, 35, 116, 127, 128):
+            continue
+        if kind == 5:
+            tests = (operator.eq, operator.ne, operator.gt, operator.lt, operator.ge, operator.le)
+            if op < 6 and any(tests[op](x, value) for x in {0} | set_variables(tuple(pieces)).get(VARIABLES.get(first), set())):
+                continue
+        out.append(describe(([], [c])))
+    return out
+
+
+@functools.cache
+def set_variables(pieces):
+    """{variable: values the pieces give it}. Event 0x1C: name, then value (32-bit) and a way to combine it."""
+    out = collections.defaultdict(set)
+    for piece in pieces:
+        for _, _, kind, _, fields, _ in piece.events():
+            if kind == 0x1C:
+                out[fields[0]].add(u32(fields[1]))
+    return out
+
+
+def is_own(number, own):
+    """Is this one of the skill's own numbers? A skill can hit under helper numbers too: give a set."""
+    return number in own if isinstance(own, (set, frozenset)) else number == own
+
+
+def _met(condition, own):
+    """Is one condition of an event true? Kinds that are not known count as not met."""
+    kind = condition[0]
+    op, value = unpack(condition)[1:3]
+    if kind in (17, 18, 19, 20):
+        number = op  # these four hold the skill number first
+        if kind == 18:
+            return is_own(number, own) or number in LEARNED
+        if kind == 20:
+            return not is_own(number, own)
+        if PLAYER["knows"] is None:
+            return kind == 17
+        return (number in PLAYER["knows"]) == (kind == 17)
+    if kind == 35 and PLAYER["class"] is not None:
+        return {0: value == PLAYER["class"], 1: value != PLAYER["class"]}.get(op, False)
+    if PLAYER["knows"] is not None and kind in (30, 31):
+        return PLAYER["buffed"] == (kind == 30)
+    return False
+
 
 def open_for(sets, own):
     """Is an event played for a character who uses skill `own`, off cooldown, with every passive learned?
 
     True when one condition set holds. A condition of another kind makes the
-    set count as not met.
+    set count as not met. PLAYER says who the character is; without it every
+    skill counts as learned.
     """
-    def met(kind, op, value):
-        return {17: True, 18: value == own or value in LEARNED, 19: False, 20: value != own}.get(kind, False)
-
-    return not gated(sets) or any(not s[0] and s[1] and all(met(c[0], *_first(c)) for c in s[1]) for s in sets)
+    return not gated(sets) or any(not s[0] and s[1] and all(_met(c, own) for c in s[1]) for s in sets)
 
 
-def _first(condition):
-    kind = condition[0]
-    a, b, _ = unpack(condition)[1:]
-    return (b, a) if kind in (17, 18, 19, 20) else (a, b)
+TABLES = {}  # "skills" and "buffs" of tables.pickle: a script fills it, for damage that is stored as a buff
+
+
+def buff_damage(h):
+    """The damage percentages of a hit that come from its buffs instead of a damage line.
+
+    Buff type 45 is damage: param_4 / 10000 is the percentage (docs/research/game-files/effects.md)."""
+    kept = TABLES["skills"].get((h["skill"], 1), {}).get("buffs", []) if TABLES else []
+    buffs = [TABLES["buffs"].get(kept[b]) for b in h["slots"] if b < len(kept)]
+    return [b["param_4"] / 10000 for b in buffs if b and b["effect_type"] == 45]
 
 
 def landing(piece, own=None):
     """The attacks of a piece that land while the skill is off cooldown, in order.
 
-    With `own` only the attacks of that skill number are counted; without it
-    every attack is. Flag 512 = hits enemies, 16 = one enemy only; line 255 =
-    a buff, no damage.
+    With `own` only the attacks of that skill number (or set of numbers) are
+    counted; without it every attack is. Flag 512 = hits enemies, 16 = one enemy only; line 255 =
+    no damage line: an attack only if one of its buffs is damage.
     """
-    return [h for h in hits(piece) if (h["flags"] & 512 or h["flags"] == 16) and h["line"] != 255 and h["frame"] >= piece.start
-            and (ready(h["sets"]) if own is None else h["skill"] == own and open_for(h["sets"], own))]
+    return [h for h in hits(piece) if (h["flags"] & 512 or h["flags"] == 16) and (h["line"] != 255 or buff_damage(h)) and h["frame"] >= piece.start
+            and (ready(h["sets"]) if own is None else is_own(h["skill"], own) and open_for(h["sets"], own))]
 
 
 def landed_before(pieces, index, frame, own=None):

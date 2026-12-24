@@ -14,9 +14,14 @@ types     {skill no: (kind, awakening type, exclusive skills)} of skilltype.dbss
 commands  [dict] of skillcommand.dbss, with skill_no
 addons    [dict] of skillawakeningability.dbss
 windows   {(class number, "combat", "awakening" or "enhanced"): [(tab name, [skill no of each rank])]}
+passives  {class number: its Succession passive}: the skill most of its Prime skills need
+summons   {character number: (action file, AI script)} of everything a player's skill calls
+ai        {AI script: {state: (action, [states that can follow])}} of those summons; needs their .ai files
+variables {hash: name} of the variables the action files keep; needs shared.pickle of game_files_read.py
 text      {(type, id1, id2, id3, id4): English text}: 5 buffs, 10 skills, 13 skill ranks, 21 classes
 """
 
+import collections
 import pickle
 import re
 import struct
@@ -34,7 +39,8 @@ from _dbss.buff.parser import parse_buff_records  # noqa: E402
 from _dbss.skillawakeningability.parser import parse_skillawakeningability_records  # noqa: E402
 from _dbss.skillcommand.parser import parse_skillcommand_records  # noqa: E402
 from _dbss.skilltype.parser import parse_skilltype_records  # noqa: E402
-from _common.string_hash import key_hash  # noqa: E402
+from _common.pabr_offset import parse_pabr_u32_offset_rows as offset_rows  # noqa: E402
+from _common.string_hash import ascii_key_hash, key_hash  # noqa: E402
 from loc_handler import _parse_all_loc_records  # noqa: E402
 
 read = lambda name: (files / name).read_bytes()  # noqa: E731
@@ -115,6 +121,55 @@ for part in ("combat", "awakening"):
 for row in parse_skillfusionslotlist(read("skillfusionslotlist.bss")):
     if (row["class_type"], "combat") in out["windows"]:
         out["windows"].setdefault((row["class_type"], "enhanced"), []).extend((None, [k >> 16]) for k in row["skill_fusion_keys"])
+
+# The Succession passive: what the first rank of most Prime skills of a class needs.
+out["passives"] = {}
+for number in {c for c, _ in out["windows"]}:
+    needed = collections.Counter(
+        need for (c, _), rows in out["windows"].items() if c == number for _, chain in rows
+        if "Prime:" in out["text"].get((10, chain[-1], 0, 0, 0), "") for need, _ in out["skills"].get((chain[0], 1), {}).get("needs", []))
+    if needed and needed.most_common(1)[0][1] > 5:
+        out["passives"][number] = needed.most_common(1)[0][0]
+
+
+def summoned(data, row):
+    """(AI script, model path) of one record of characterstatic.dbss. The
+    program does not read client 3554's version (numbers are 4 bytes now), so
+    only these two texts are taken: 289 bytes after the two scripts in front."""
+    at = row.offset + 9
+    for width in (2, 2):
+        at += 8 + width * struct.unpack_from("<Q", data, at)[0]
+    at, texts = at + 289, []
+    for _ in range(2):
+        count = struct.unpack_from("<Q", data, at)[0]
+        if count > 300 or at + 8 + count > row.offset + row.size:
+            return None
+        texts.append(data[at + 8 : at + 8 + count].decode("ascii"))
+        at += 8 + count
+    return texts
+
+
+raw, out["summons"], unread = read("characterstatic.dbss"), {}, 0
+for row in offset_rows(read("characterstaticoffset.dbss")):
+    texts = summoned(raw, row)
+    unread += texts is None
+    if texts and texts[1].lower().startswith("pc_summon/"):
+        out["summons"][row.entry_id] = (texts[1].lower().split("/")[-1], texts[0].lower())
+print(f"{unread} characters not read, {len(out['summons'])} are called by players")
+out["ai"] = {}
+for script in {ai for _, ai in out["summons"].values()}:
+    if not (files / f"{script}.ai").exists():
+        continue
+    text, states = re.sub(r"<!--.*?-->", "", (files / f"{script}.ai").read_bytes().decode("utf-8", "replace"), flags=re.S), {}
+    for head, body in re.findall(r"<state\s([^>]*?)(?:/>|>(.*?)</state>)", text, flags=re.S):
+        has = dict(re.findall(r'(\w+)\s*=\s*"([^"]*)"', head))
+        follow = [has[k] for k in ("exit", "complete") if k in has] + re.findall(r'<changeState\s[^>]*?state\s*=\s*"([^"]*)"', body)
+        states[has.get("name", "")] = (has.get("action", ""), follow)
+    out["ai"][script] = states
+shared = pickle.loads((cache / "shared.pickle").read_bytes())
+used = {struct.unpack_from("<I", c, 4)[0] for r in shared["conditions"] for s in r[2] for c in s[1] if c[0] == 5}
+out["variables"] = {ascii_key_hash(n): n for n in shared["strings"] if n.isascii() and ascii_key_hash(n) in used}
+print(f"{len(out['variables'])} of {len(used)} variables have a name")
 print(f"{len(out['lines'])} of {len(names)} script functions have a tooltip line")
 (cache / "tables.pickle").write_bytes(pickle.dumps(out, 5))
 print({k: len(v) for k, v in out.items()})

@@ -46,9 +46,9 @@ script, not in the program.
 | `skillawakeningability.dbss` | add-ons |
 | `skillcomboguide.bss`, `kunoichi_auto.cl`, `ninjaman_auto.cl` | the game's own combos |
 | `pc_actionchartpackagepcraw.paac` (135 MB) | pieces, events and conditions shared by all classes |
-| `ninjawomenaction_noweaponmain_m.paac` | Ninja's actions |
-| `ninjawomenaction_noweaponmain_w.paac` | Kunoichi's actions |
-| `kunoichialter_normal.paac`, `kunoichicut_normal.paac` | things Kunoichi summons |
+| `<name>action_noweapon<...>.paac`, one per class | that class's actions; which is whose: [`classes.md`](classes.md) |
+| `pc_summon/*.paac` (156 files) | what players summon, such as `kunoichicut_normal`. 154 can be read; `wblanket_normal` and `m0075_shaitreedummer_f_normal` cannot |
+| `characterstatic.dbss`, `*.ai` | which action file and AI script a summoned character has |
 | `ads/languagedata_en.loc`, a plain file of the install | English names and tooltips |
 
 An offset file (`skilloffset.dbss`) goes with each `.dbss`.
