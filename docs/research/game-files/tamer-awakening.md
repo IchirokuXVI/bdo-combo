@@ -1,6 +1,6 @@
 # Tamer Awakening from the game's files
 
-Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`tamer-awakening.json`](tamer-awakening.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -11,14 +11,14 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 
 | | |
 |---|---|
-| active skills | 80 |
-| with damage | 56 |
-| hits explained | 55 |
+| active skills | 78 |
+| with damage | 54 |
+| hits explained | 53 |
 | hits not explained | 1 |
-| with ways into other skills | 56 |
-| starts | 91 |
-| pairs "start of A into B" with a way in | 1891 |
-| of them only with a condition that could not be judged | 211 |
+| with ways into other skills | 54 |
+| starts | 89 |
+| pairs "start of A into B" with a way in | 1829 |
+| of them only with a condition that could not be judged | 209 |
 
 ## Checks
 
@@ -29,8 +29,8 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | cooldowns | 106 of 106 |
 | tooltip lines | 863 the same; 1 only in the game, 2 only in ours |
 | key lines | 227 the same; 0 only in the game, 0 only in ours |
-| skills with damage | 55 in both; 1 only here, 20 only in ours |
-| hits against the tooltip | 33 same; 7 same, with a key held or pressed; 6 same, line by line, over all its versions; 3 each tooltip line alone; 3 same, with every max used; 2 within the tooltip's max, over all its versions; 1 not explained; 1 same, line by line |
+| skills with damage | 53 in both; 1 only here, 22 only in ours |
+| hits against the tooltip | 31 same; 7 same, with a key held or pressed; 6 same, line by line, over all its versions; 3 each tooltip line alone; 3 same, with every max used; 2 within the tooltip's max, over all its versions; 1 not explained; 1 same, line by line |
 | the time rule against the lengths stored in the class's file | 4429 of 4433 directly, 4 more when counted in steps of 1/100 s; 64 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 18442 of 144012: kind 21 14710, word 60 1731, word 246 1680, word 216 321 |
 
@@ -44,6 +44,8 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 14 | Bolt Wave IV | damage only in ours | | replaced here by 2915 Absolute: Bolt Wave |
 | 17 | Jolt Wave III | damage only in ours | | replaced here by 2916 Absolute: Jolt Wave |
 | 31 | Heuklang: Leaf Slash | damage only in ours | | no way in the class's file starts it; no attack there has its number, so only its tooltip is known |
+| 42 | Flash: Stance Shift II | damage only in ours | | no way in the class's file starts it; 4 attacks of other skills' pieces have its number |
+| 87 | Flash: Pole Thrust III | damage only in ours | | no way in the class's file starts it; 2 attacks of other skills' pieces have its number |
 | 128 | Leaf Slash X | damage only in ours | | replaced here by 2914 Absolute: Leaf Slash |
 | 135 | Soaring Kick III | damage only in ours | | replaced here by 2920 Absolute: Soaring Kick |
 | 205 | Whiplash V | damage only in ours | | replaced here by 2930 Absolute: Whiplash |
@@ -64,9 +66,25 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
 | 1238 | Heuklang: Lightning of Earth | hits | tooltip 1739% x2, 3618% x3; found 1739%: 3; 3618%: none | **unexplained** |
 
-Conditions that could not be judged, by the pairs that need them: `kind21?(1,0,0)` 92; `word216?` 48; `not learned(1306)` 42; `buff(8009,0,0)` 29.
+Conditions that could not be judged, by the pairs that need them: `kind21?(1,0,0)` 92; `word216?` 48; `not learned(1306)` 40; `buff(8009,0,0)` 29.
 
 Leaps, taken to land on level ground: 1938 Skyreach.
+
+## Left out
+
+55 skills of the class's windows are not used here. All are in `left_out` of the data file, with the reason:
+
+- 21: replaced by a later version, or the form or a stronger version of a skill
+- 16: Succession only
+- 11: nothing starts it: a passive or not in use
+- 6: a core: one is chosen, and none is taken as chosen
+- 1: nothing starts it, but its tooltip has damage; 32 attacks in the whole file have its number
+
+With damage in the tooltip, but nothing starts them: 31 Heuklang: Leaf Slash (32 attacks in the whole file have its number).
+
+Rage skills ("Black Spirit: ..."), not in this data: 3601 Black Spirit: Upward Claw I, 3602 Black Spirit: Upward Claw II, 3603 Black Spirit: Upward Claw III, 3604 Black Spirit: Upward Claw IV, 3605 Black Spirit: Upward Claw V, 3606 Black Spirit: Absolute: Upward Claw, 3607 Black Spirit: Roaring I, 3608 Black Spirit: Roaring II, 3609 Black Spirit: Roaring III, 3610 Black Spirit: Roaring IV, 3611 Black Spirit: Roaring V, 3612 Black Spirit: Roaring VI, 3613 Black Spirit: Absolute: Roaring, 3618 Black Spirit: Legendary Beast Dance I, 3619 Black Spirit: Legendary Beast Dance II, 3620 Black Spirit: Legendary Beast Dance III, 3621 Black Spirit: Legendary Beast Dance IV, 4508 Black Spirit: Prime: Roaring I, 4509 Black Spirit: Prime: Roaring II, 4510 Black Spirit: Prime: Roaring III, 4511 Black Spirit: Prime: Roaring IV, 4512 Black Spirit: Prime: Upward Claw I, 4513 Black Spirit: Prime: Upward Claw II, 4514 Black Spirit: Prime: Upward Claw III, 4515 Black Spirit: Prime: Upward Claw IV.
+
+Attacks in the class's file whose number is no skill above: 10127 Taunt (58).
 
 ## Notes
 
@@ -80,8 +98,6 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 |---|---|---|---|---|---|
 | 32 | Heuklang: Void Lightning | 12 | 1776% x1, 3607% x1 | same, line by line, over all its versions | 265 |
 | 33 | Heuklang: Scratch | 4 | 1775% x2, 3605% x2 | same, line by line, over all its versions | 51 |
-| 42 | Flash: Stance Shift II | 0 | 989% x2 | same | 114 |
-| 87 | Flash: Pole Thrust III | 0 | 1417% x2 | same | 135 |
 | 1072 | Heuklang: Whiplash | 0 | 4092% x1, 5016% x1 | same, line by line, over all its versions | 83, 86 |
 | 1237 | Heuklang: Throat-Burn | 6 | 3144% x2, 8607% x2 | same, line by line, over all its versions | 114 |
 | 1238 | Heuklang: Lightning of Earth | 5 | 1739% x2, 3618% x3 | not explained | 88, 91, 73, 76 |
@@ -119,7 +135,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 2922 | Absolute: Flash Pole Thrust | 0 | 3384% x2 | same | 135 |
 | 2923 | Absolute: Flash Stance Shift | 0 | 3511% x2 | same | 114 |
 | 2924 | Absolute: Void Lightning | 13 | 1509% x1, 1509% x2 | same, with every max used | 330 |
-| 2925 | Absolute: Trample | 5 | 2153% x2 | same | 257, 254, 259 |
+| 2925 | Absolute: Trample | 5 | 2153% x2 | same | 257, 259, 254 |
 | 2926 | Absolute: Scratch | 6 | 1775% x2 | same | 98, 105 |
 | 2927 | Absolute: Throat-Burn | 7 | 1572% x2, 1572% x2 | same | 200 |
 | 2928 | Absolute: Roaring | 9 | 2153% x4, 1707% x2 | same | 74 |
