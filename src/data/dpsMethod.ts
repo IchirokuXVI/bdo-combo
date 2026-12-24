@@ -973,8 +973,6 @@ function score(combo: ComboInput, data: MethodData, options: MethodOptions): Sco
   let loopProblem: ComboBreak | undefined
   let restartWait = 0
   let loopEnd: number | undefined
-  /** How the first pass of a loop ends. */
-  let coldRestart: Restart | undefined
   if (loop && !broken && cold.walked.length > 0) {
     // The steady state: passes are repeated until starts and buffs no
     // longer change. A loop with a problem keeps the figures of one pass.
@@ -984,7 +982,6 @@ function score(combo: ComboInput, data: MethodData, options: MethodOptions): Sco
     let oldEnd = 0
     for (let n = 1; ; n++) {
       const restart = restartOf(pass)
-      if (n === 1) coldRestart = restart
       if (restart.end === undefined) {
         loopProblem = restart.problem
         break
@@ -1116,26 +1113,21 @@ function score(combo: ComboInput, data: MethodData, options: MethodOptions): Sco
     perPercent === undefined || percent === undefined ? undefined : percent * perPercent
 
   // The first pass of a loop (0059, point 8): nothing is up when it starts,
-  // and it ends with its last skill, with no wait to start again.
+  // and it has no wait to start again. It is the same steps scored as a
+  // combo that does not loop, so its last skill ends as a combo's does.
   let firstPass: ComboResult['firstPass']
-  if (loopEnd !== undefined && coldRestart?.end !== undefined) {
-    const last = cold.walked.length - 1
-    const passDuration = coldRestart.end - coldRestart.wait
-    const passDamage = cold.walked.reduce(
-      (sum, w, k) =>
-        sum + damageOf(sequence[w.i].skill, (k === last ? coldRestart!.use : w.use) as Use, w.up),
-      0,
-    )
-    if (passDuration > 0) {
-      const passDps = passDamage / passDuration
+  if (loopEnd !== undefined) {
+    const { result: once } = score({ ...combo, kind: 'combo' }, data, {
+      ...options,
+      effectsUp: undefined,
+    })
+    if (once.dps !== undefined && once.duration !== undefined && once.damage !== undefined) {
       firstPass = {
-        dps: passDps,
-        duration: passDuration,
-        damage: passDamage,
-        ...(perPercent !== undefined && {
-          damagePerSecond: passDps * perPercent,
-          passDamage: passDamage * perPercent,
-        }),
+        dps: once.dps,
+        duration: once.duration,
+        damage: once.damage,
+        ...(once.damagePerSecond !== undefined && { damagePerSecond: once.damagePerSecond }),
+        ...(once.passDamage !== undefined && { passDamage: once.passDamage }),
       }
     }
   }
