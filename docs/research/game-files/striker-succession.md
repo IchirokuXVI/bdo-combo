@@ -1,6 +1,6 @@
 # Striker Succession from the game's files
 
-Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`striker-succession.json`](striker-succession.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -11,14 +11,14 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 
 | | |
 |---|---|
-| active skills | 66 |
-| with damage | 40 |
-| hits explained | 40 |
+| active skills | 62 |
+| with damage | 36 |
+| hits explained | 36 |
 | hits not explained | 0 |
-| with ways into other skills | 40 |
-| starts | 100 |
-| pairs "start of A into B" with a way in | 2525 |
-| of them only with a condition that could not be judged | 175 |
+| with ways into other skills | 36 |
+| starts | 87 |
+| pairs "start of A into B" with a way in | 2089 |
+| of them only with a condition that could not be judged | 155 |
 
 ## Checks
 
@@ -29,8 +29,8 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | cooldowns | 108 of 108 |
 | tooltip lines | 837 the same; 0 only in the game, 0 only in ours |
 | key lines | 252 the same; 0 only in the game, 0 only in ours |
-| skills with damage | 38 in both; 2 only here, 33 only in ours |
-| hits against the tooltip | 24 same; 10 same, with a key held or pressed; 3 same, line by line, over all its pieces; 3 same, line by line |
+| skills with damage | 34 in both; 2 only here, 37 only in ours |
+| hits against the tooltip | 21 same; 9 same, with a key held or pressed; 3 same, line by line, over all its pieces; 3 same, line by line |
 | the time rule against the lengths stored in the class's file | 4734 of 4741 directly, 6 more when counted in steps of 1/100 s; 93 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 36411 of 287131: kind 21 35989, word 216 420, word 246 2 |
 
@@ -42,6 +42,7 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 2437 | Fist of True Strength III | damage only in ours | | replaced here by 3031 Absolute: Fist of True Strength |
 | 2442 | Triple Flying Kick V | damage only in ours | | replaced here by 3032 Absolute: Triple Flying Kick |
 | 2451 | Adamantine III | damage only in ours | | replaced here by 5356 Prime: Adamantine IV |
+| 2452 | Flow: Mass Destruction | damage only in ours | | no way in the class's file starts it; 45 attacks of other skills' pieces have its number |
 | 2477 | Ankle Hook III | damage only in ours | | replaced here by 3035 Absolute: Ankle Hook |
 | 2480 | Martial Deva III | damage only in ours | | replaced here by 3036 Absolute: Martial Deva |
 | 2485 | Taebaek Kick III | damage only in ours | | replaced here by 3037 Absolute: Taebaek Kick |
@@ -52,11 +53,14 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 2507 | Massive Suppression III | damage only in ours | | replaced here by 3042 Absolute: Massive Suppression |
 | 2511 | Twisted Collision IV | damage only in ours | | replaced here by 3043 Absolute: Twisted Collision |
 | 2521 | Knee Hammer III | damage only in ours | | replaced here by 5338 Prime: Knee Hammer III |
+| 2524 | Flow: Rock Smash III | damage only in ours | | no way in the class's file starts it; 4 attacks of other skills' pieces have its number |
+| 2527 | Flow: Tornado Kick III | damage only in ours | | no way in the class's file starts it; 16 attacks of other skills' pieces have its number |
 | 2531 | Sweeping Kick IV | damage only in ours | | replaced here by 3047 Absolute: Sweeping Kick |
 | 2536 | Roaring Tiger V | damage only in ours | | replaced here by 5357 Prime: Roaring Tiger |
 | 2540 | Fist Fury IV | damage only in ours | | replaced here by 5352 Prime: Fist Fury IV |
 | 2541 | Wolf's Hunger | damage only in ours | | replaced here by 5360 Prime: Wolf's Hunger |
 | 2545 | Crimson Fang III | damage only in ours | | replaced here by 5348 Prime: Crimson Fang IV |
+| 2548 | Flow: Explosive Blow II | damage only in ours | | no way in the class's file starts it; 16 attacks of other skills' pieces have its number |
 | 2556 | Stalking Wolf | damage only in ours | | replaced here by 3094 Absolute: Stalking Wolf |
 | 2565 | Ultimate Crush IV | damage only in ours | | in the awakening window and costs skill points; the files do not say whether Succession can have it |
 | 3033 | Absolute: Adamantine | damage only in ours | | replaced here by 5356 Prime: Adamantine IV |
@@ -75,9 +79,9 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
 | | 1 pieces | time rule | largest: 6.8 of 30 per second | of the party skill or a film: no skill with damage uses them |
 
-Conditions that could not be judged, by the pairs that need them: `not learned(5372)` 88; `sub resource(4,30,0)` 85; `not learned(5330) and sub resource(4,30,0)` 2.
+Conditions that could not be judged, by the pairs that need them: `sub resource(4,30,0)` 77; `not learned(5372)` 76; `not learned(5330) and sub resource(4,30,0)` 2.
 
-Leaps, taken to land on level ground: 2524 Flow: Rock Smash III, 2759 Rising Wolf Fang, 3045 Absolute: Rock Smash, 5362 Prime: Skull Crusher.
+Leaps, taken to land on level ground: 2759 Rising Wolf Fang, 3045 Absolute: Rock Smash, 5362 Prime: Skull Crusher.
 
 ## Succession forms
 
@@ -85,8 +89,19 @@ A "Succession: ..." skill that nothing starts: the skill of the same name does i
 
 | skill | name | becomes | damage | hits |
 |---|---|---|---|---|
-| 3035 | Absolute: Ankle Hook | 5365 Succession: Ankle Hook | 2633% x1, 2633% x1 | attacks of the skill itself |
+| 3035 | Absolute: Ankle Hook | 5365 Succession: Ankle Hook | 2633% x1, 2633% x1 | same |
 | 3036 | Absolute: Martial Deva | 5366 Succession: Martial Deva | 1737% x2 | same damage |
+
+## Left out
+
+69 skills of the class's windows are not used here. All are in `left_out` of the data file, with the reason:
+
+- 34: replaced by a later version, or the form or a stronger version of a skill
+- 18: Awakening only: asks for the awakening weapon or stands in its window
+- 11: nothing starts it: a passive or not in use
+- 6: a core: one is chosen, and none is taken as chosen
+
+Attacks in the class's file whose number is no skill above: 10127 Taunt (34), 10128 Normal Attack (45).
 
 ## Skills with damage
 
@@ -94,11 +109,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 
 | skill | name | cooldown | damage | hits | frames of each start |
 |---|---|---|---|---|---|
-| 2452 | Flow: Mass Destruction | 5 | 861% x1 | same, with a key held or pressed | 117, 108, 8, 8, 117, 8 |
 | 2482 | Flow: Prey Hunt | 6 | 1012% x2 | same | 190, 107 |
-| 2524 | Flow: Rock Smash III | 5 | 1979% x2 | same | 379 |
-| 2527 | Flow: Tornado Kick III | 5 | 2477% x2 | same | 294, 394 |
-| 2548 | Flow: Explosive Blow II | 3 | 2370% x2 | same | 386, 259 |
 | 2642 | Gardbrace Training V | 0 | 1170% x1, 1170% x1, 1170% x1, 1170% x1, 1170% x1 | same, with a key held or pressed | 265 |
 | 2759 | Rising Wolf Fang | 10 | 2881% x2, 2881% x2 | same | 314 |
 | 2910 | Perfect Blow | 15 | 2502% x2 | same | 185 |
@@ -106,12 +117,12 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 3030 | Absolute: Heavy Fist | 0 | 1670% x1, 1670% x1, 1670% x1, 1670% x1 | same, with a key held or pressed | 136, 164 |
 | 3031 | Absolute: Fist of True Strength | 5 | 2324% x1 | same | 171 |
 | 3032 | Absolute: Triple Flying Kick | 0 | 1783% x1, 1872% x1 | same, line by line, over all its pieces | 253 |
-| 3034 | Absolute: Mass Destruction | 5 | 1104% x1 | same, with a key held or pressed | 117, 8, 108, 8, 117, 8 |
+| 3034 | Absolute: Mass Destruction | 5 | 1104% x1 | same, with a key held or pressed | 117, 108, 8, 117 |
 | 3035 | Absolute: Ankle Hook | 5 | 2633% x1, 2633% x1, 1809% x2 | same, line by line, over all its pieces | 315, 249 |
 | 3036 | Absolute: Martial Deva | 5 | 1737% x2 | same | 392, 265 |
 | 3037 | Absolute: Taebaek Kick | 3 | 3094% x2, 3094% x2 | same, with a key held or pressed | 222, 222, 142, 269 |
 | 3042 | Absolute: Massive Suppression | 15 | 1405% x3 | same, with a key held or pressed | 151, 148, 186 |
-| 3043 | Absolute: Twisted Collision | 5 | 1990% x2 | same | 247, 301, 8, 235, 8 |
+| 3043 | Absolute: Twisted Collision | 5 | 1990% x2 | same | 247, 8, 8, 235, 301 |
 | 3045 | Absolute: Rock Smash | 5 | 2477% x2 | same | 379 |
 | 3046 | Absolute: Tornado Kick | 5 | 3361% x2 | same | 294, 394 |
 | 3047 | Absolute: Sweeping Kick | 5 | 1599% x2, 1599% x2 | same, with a key held or pressed | 179, 179, 157 |
@@ -123,14 +134,14 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 5338 | Prime: Knee Hammer III | 5 | 3659% x2 | same | 234, 265 |
 | 5341 | Prime: Somersault III | 8 | 3907% x2 | same | 350, 351 |
 | 5344 | Prime: Hidden Claw III | 4 | 2735% x2, 3647% x1 | same | 262, 134, 178 |
-| 5348 | Prime: Crimson Fang IV | 4 | 3259% x2, 4346% x1 | same | 278, 278, 483, 483 |
+| 5348 | Prime: Crimson Fang IV | 4 | 3259% x2, 4346% x1 | same | 278, 483, 278, 483 |
 | 5352 | Prime: Fist Fury IV | 8 | 4620% x1, 4620% x2 | same, line by line, over all its pieces | 341, 343 |
-| 5356 | Prime: Adamantine IV | 4 | 4211% x2, 4211% x1 | same | 360, 355, 317 |
+| 5356 | Prime: Adamantine IV | 4 | 4211% x2, 4211% x1 | same | 360, 317, 355 |
 | 5357 | Prime: Roaring Tiger | 5 | 6313% x2, 7577% x1 | same, with a key held or pressed | 324, 324, 216, 216, 324 |
 | 5358 | Prime: Wolf's Fang | 8 | 4213% x2, 5898% x2 | same, line by line | 342, 119, 124, 358, 342 |
-| 5359 | Prime: Rage Hammer | 8 | 5882% x2, 7059% x2 | same | 254, 317, 231 |
+| 5359 | Prime: Rage Hammer | 8 | 5882% x2, 7059% x2 | same | 254, 231, 317 |
 | 5360 | Prime: Wolf's Hunger | 8 | 1687% x2, 1687% x2 | same, with a key held or pressed | 361, 322 |
 | 5361 | Prime: Rampaging Predator | 8 | 4663% x2 | same | 311, 306, 306 |
 | 5362 | Prime: Skull Crusher | 8 | 5202% x2 | same | 280, 280 |
-| 5372 | Heart and Soul | 8 | 6856% x2, 6528% x3 | same, line by line | 253, 172, 253, 172 |
+| 5372 | Heart and Soul | 8 | 6856% x2, 6528% x3 | same, line by line | 253, 172, 172, 253 |
 | 6126 | Elvia: Predatory Instincts | 15 | 7486% x3 | same | 373 |
