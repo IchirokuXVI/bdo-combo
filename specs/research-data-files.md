@@ -219,8 +219,9 @@ code. `research_data.py` checks the shape of these files.
 For decisions [0058](decisions/0058-parameters-typed-before-consumables.md) and
 [0059](decisions/0059-how-skill-add-ons-count.md). Research and sources:
 [parameters.md](../docs/research/damage/parameters.md). The app reads it in
-`src/data/parameterTicks.ts`; no page uses that yet, and the figures shown still
-take their zones from `zones.json`, which alone has recommended AP.
+`src/data/parameterTicks.ts`, for the Parameters tab of the combo builder and
+every figure. `zones.json`, which alone has recommended AP, is read only where a
+combo is scored without the parameters: `dps_method.py` and the app's tests.
 
 | field | values |
 |---|---|
