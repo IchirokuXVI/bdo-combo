@@ -43,6 +43,30 @@ screen needs. Where a mock and a decision disagree, the decision wins.
 | Import my keybinds | Which character to take the quickslot keys from, or without the game's folder, which settings file. See "Import my keybinds" |
 | Change screenshot | Automatic, another resolution, or the user's own image |
 
+## Navbar
+
+Approved by the owner on 2026-12-24 with mocks 125 to 132. Not built yet. Its
+look is in [design-standard.md](design-standard.md), "Page header".
+
+| Section | Its pages, in order | A click on the name opens |
+|---|---|---|
+| Library | Browse, Saved | Browse |
+| Combo builder | Combo, Parameters | Combo |
+| Skills | none: a single link, with no arrow and no menu | Skills |
+
+"Saved" is the page this file and the decisions call the Library: its title
+and its link say "Saved", its address stays `#/library`.
+
+| Detail | Rule |
+|---|---|
+| Number of saved items | on the link: "Saved (4)", and "Saved" when there are none. Not on "Library" |
+| Parameters | its link shows only once that page is built. Until then Combo builder has one page, so it is a single link as Skills |
+| Opening a menu | with a mouse, by pointing at the name; with the keyboard, when the focus reaches the name. On a phone, and with a finger on any screen, a tap on the name opens the menu and does not leave the page; a second tap closes it |
+| Closing a menu | the pointer or the focus leaves it, Escape, a press outside, or choosing a page. One menu is open at a time |
+| Current section, combo pages | a ready-made combo or layout: Library, with Browse marked in the menu. A saved one: Library, with Saved marked |
+| Current section, "Our changes" | Skills. The page opens from the button on Skills, not from the navbar |
+| Combo and Parameters | also tabs inside the combo builder |
+
 ## Spacing and the grid
 
 How the grid keeps working when rows and columns are spaced out
@@ -194,7 +218,6 @@ can still change.
 
 | Detail | Where |
 |---|---|
-| The saved tab is called "Library" | navigation |
 | DPS order and the loops filter show only when browsing combos | Browse |
 | The combo page shows the skill being pressed and the next one | under the layout |
 | Change combo and Change layout open in a dialog, not a page | combo page |
@@ -214,7 +237,7 @@ can still change.
 | Edit opens the Save dialog filled in, titled "Edit combo" or "Edit layout", with the button "Save changes". Owner, 2026-12-19 | Library, page of a saved item |
 | Remove asks first: "Remove <name>?", with what stays ("Its layouts stay in the Library"), Cancel and Remove. Owner, 2026-12-19 | Library |
 | A saved item opens from its picture or its name, at `#/saved/<record id>`: the combo and layout page with the saved content. An unknown id goes to the Library. Owner, 2026-12-19 | Library, combo page |
-| The page of a saved item has Edit in place of Save, and "Back to Library", with the Library's filters, in place of "Back to Browse". Owner, 2026-12-19 | page of a saved item |
+| The page of a saved item has Edit in place of Save, and "Back to Saved", with the filters it had, in place of "Back to Browse". Owner, 2026-12-19 | page of a saved item |
 | The Library shows the item changed last first. Its cards show no DPS or duration, as mock 4. Owner, 2026-12-19 | Library |
 | A layout with no combo cannot be played; its Combo tab offers to choose a combo | combo page |
 | "New layout" also sits where a combo needs a layout. It asks the same as Save, then opens an empty layout unlocked | a combo without a layout, Change layout |
@@ -245,7 +268,6 @@ can still change.
 | The box has the same size for every slot: a text too long for the button is cut there with dots. Owner, 2026-12-20 | layout editing |
 | A skill with no text has "No text" on that button; for a slot with no skill the button is not available. Using a text turns the switch on, so the user sees it. Agent, 2026-12-20, from the build | layout editing |
 | A quick slot shows its key and never a text ([decision 0037](decisions/0037-quick-slot-keys.md)). A text set for a skill that is now only in quick slots is kept, and shows again in a cooldown slot. The text of a skill is dropped when its last slot is removed or gets another skill. The cards never show texts | layout view, layout editing, cards |
-| The navbar shows the number of saved combos and layouts, "Library (4)", and "Library" when there are none | navigation |
 | A combo or layout card with no DPS or duration shows the number of skills instead ([decision 0027](decisions/0027-combos-and-layouts-without-skill-data.md)) | Browse |
 | A card's class line: "Combo", "Combo with 1 layout", "Combo with N layouts", the same with "Loop"; "Layout for 1 combo", "Layout for N combos", and "Layout" for a layout with no combo | Browse |
 | "Order by" is one field (the design standard's Field) offering DPS and Duration. Each option starts with an arrow icon for the order now: down for highest or longest first, up for the other way; screen readers hear it in words ("DPS, highest first"). Choosing the option already chosen turns the order round; choosing the other keeps the direction. It starts on DPS, highest first. Owner, 2026-12-18 | Browse |
@@ -880,7 +902,6 @@ the mocks are examples; the app reads the real ones from the data files.
 
 | Detail | Where |
 |---|---|
-| "Skills" is the fourth page in the navbar | every page |
 | Under the title line: the Class field, then the client version, region and date the values were read | Skills |
 | The list at the left is one list: skills with damage first, then those without, each part by name without "Prime:", "Absolute:" and the like. A row has the icon, the name, the damage of all hits and the cooldown | list |
 | A skill we modified keeps its place in the list and has the pencil and "Changed" before its line. A skill we left out has the same mark: "Changed, left out". No groups by kind of change | list |
