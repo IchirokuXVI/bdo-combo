@@ -96,6 +96,8 @@ A "Succession: ..." skill that nothing starts: the skill of the same name does i
 - 12: nothing starts it: a passive or not in use
 - 6: a core: one is chosen, and none is taken as chosen
 
+Succession versions still in the tables that no skill points to any more, so taken as removed from the game (`removed` in the data file): 5465 Succession: Crouching Wolf (no damage).
+
 Rage skills ("Black Spirit: ..."), not in this data: 3811 Black Spirit: Rising Dragon I, 3812 Black Spirit: Rising Dragon II, 3813 Black Spirit: Rising Dragon III, 3814 Black Spirit: Rising Dragon IV, 3815 Black Spirit: Wave Orb I, 3816 Black Spirit: Wave Orb II, 3817 Black Spirit: Wave Orb III, 3818 Black Spirit: Hurricane Sweep, 3821 Black Spirit: Spiral Torpedo, 3824 Black Spirit: Sea Burial.
 
 Attacks in the class's file whose number is no skill above: 10124 Charge (2), 10127 Taunt (29).
