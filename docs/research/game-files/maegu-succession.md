@@ -38,12 +38,12 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 
 | skill | name | what | values | reason |
 |---|---|---|---|---|
-| 7166 | Absolute: Charm Mastery | damage only in ours | | replaced here by 7165 Charm Mastery X |
+| 7165 | Charm Mastery X | damage only in ours | | replaced here by 7166 Absolute: Charm Mastery |
 | 7169 | Bared Claws III | damage only in ours | | replaced here by 7281 Prime: Bared Claws |
 | 7170 | Absolute: Bared Claws | damage only in ours | | replaced here by 7281 Prime: Bared Claws |
 | 7173 | Soul Tear III | damage only in ours | | replaced here by 7300 Prime: Soul Tear III |
 | 7174 | Absolute: Soul Tear | damage only in ours | | replaced here by 7300 Prime: Soul Tear III |
-| 7178 | Absolute: Petalblast | damage only in ours | | replaced here by 7177 Petalblast III |
+| 7177 | Petalblast III | damage only in ours | | replaced here by 7178 Absolute: Petalblast |
 | 7181 | Petal Play III | damage only in ours | | replaced here by 7303 Prime: Petal Play III |
 | 7182 | Absolute: Petal Play | damage only in ours | | replaced here by 7303 Prime: Petal Play III |
 | 7185 | Foxspirit: Tag III | damage only in ours | | replaced here by 7284 Prime: Foxspirit: Tag |
@@ -58,13 +58,13 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 7206 | Absolute: Bristling Sparks | damage only in ours | | replaced here by 7289 Prime: Bristling Sparks IV |
 | 7210 | Spirited Away IV | damage only in ours | | replaced here by 7285 Prime: Spirited Away |
 | 7211 | Absolute: Spirited Away | damage only in ours | | replaced here by 7285 Prime: Spirited Away |
-| 7217 | Absolute: Charmed | damage only in ours | | replaced here by 7216 Charmed |
+| 7216 | Charmed | damage only in ours | | replaced here by 7217 Absolute: Charmed |
 | 7221 | Lurking Claws IV | damage only in ours | | replaced here by 7282 Prime: Lurking Claws |
 | 7222 | Absolute: Lurking Claws | damage only in ours | | replaced here by 7282 Prime: Lurking Claws |
 | 7226 | Heavenward Dance IV | damage only in ours | | replaced here by 7280 Prime: Heavenward Dance |
 | 7227 | Absolute: Heavenward Dance | damage only in ours | | replaced here by 7280 Prime: Heavenward Dance |
-| 7234 | Absolute: Soulflame | damage only in ours | | replaced here by 7233 Soulflame III |
-| 7238 | Absolute: Soulsnare | damage only in ours | | replaced here by 7237 Soulsnare III |
+| 7233 | Soulflame III | damage only in ours | | replaced here by 7234 Absolute: Soulflame |
+| 7237 | Soulsnare III | damage only in ours | | replaced here by 7238 Absolute: Soulsnare |
 | 7242 | Ghost Bomb IV | damage only in ours | | replaced here by 7283 Prime: Ghost Bomb |
 | 7243 | Absolute: Ghost Bomb | damage only in ours | | replaced here by 7283 Prime: Ghost Bomb |
 | 7332 | Emberclaw Torrent IV | damage only in ours | | in the awakening window and costs skill points; the files do not say whether Succession can have it |
@@ -86,12 +86,12 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | skill | name | cooldown | damage | hits | frames of each start |
 |---|---|---|---|---|---|
 | 3559 | Godslayer: Force Palm | 120 | 16889% x1, 16889% x2 | same | 479 |
-| 7165 | Charm Mastery X | 0 | 968% x1, 1935% x1, 968% x1, 968% x1, 1935% x1 | same, with a key held or pressed | 136 |
-| 7177 | Petalblast III | 7 | 2278% x2 | same | 232 |
+| 7166 | Absolute: Charm Mastery | 0 | 1044% x1, 2089% x1, 1044% x1, 1044% x1, 2089% x1 | same, with a key held or pressed | 136 |
+| 7178 | Absolute: Petalblast | 6 | 3118% x2 | same | 232 |
 | 7215 | Flow: Nether River | 5 | 3033% x2 | same | 258, 254 |
-| 7216 | Charmed | 8 | 1698% x2 | same | 327, 268, 268 |
-| 7233 | Soulflame III | 4 | 1368% x2, 1396% x2 | same, line by line | 275 |
-| 7237 | Soulsnare III | 5 | 1146% x2, 1396% x2 | same, line by line | 212, 197, 190 |
+| 7217 | Absolute: Charmed | 7 | 3696% x2 | same | 327, 268, 268 |
+| 7234 | Absolute: Soulflame | 4 | 1983% x2, 2149% x2 | same, line by line | 275 |
+| 7238 | Absolute: Soulsnare | 5 | 1649% x2, 2686% x2 | same, line by line | 212, 197, 190 |
 | 7245 | Heavenly Return | 7 | 5486% x2 | same | 256 |
 | 7246 | Spirit Parade | 7 | 4557% x2 | same | 231 |
 | 7247 | Petal Snare | 9 | 3201% x2, 3201% x2, 2686% x2 | same | 271 |
