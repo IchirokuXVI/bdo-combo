@@ -101,6 +101,8 @@ A "Succession: ..." skill that nothing starts: the skill of the same name does i
 - 11: nothing starts it: a passive or not in use
 - 6: a core: one is chosen, and none is taken as chosen
 
+Succession versions still in the tables that no skill points to any more, so taken as removed from the game (`removed` in the data file): 5465 Succession: Crouching Wolf (no damage).
+
 Attacks in the class's file whose number is no skill above: 10127 Taunt (34), 10128 Normal Attack (45).
 
 ## Skills with damage
