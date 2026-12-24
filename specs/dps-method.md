@@ -13,8 +13,7 @@ Terms: [`glossary.md`](glossary.md).
 
 What buffs do follows
 [decision 0053](decisions/0053-turning-buffs-into-damage.md) and
-[decision 0055](decisions/0055-what-each-buff-does-to-a-combo.md)
-(`proposed`). The app (`src/data/dpsMethod.ts`) and
+[decision 0055](decisions/0055-what-each-buff-does-to-a-combo.md). The app (`src/data/dpsMethod.ts`) and
 `scripts/research/dps_method.py` both follow this spec and give the same
 figures; the figures here come from the script. A class with no `skills.json`
 is scored from the game's files: "A class from the game's files", below. The search scripts
@@ -265,7 +264,7 @@ not break.
 | Attack speed | +55% in all with Shadow Slash's buff up, +40% without: attack speed level 5 (20%), Shining Blade 10%, Shadow of Darkness 3%, Vell's Heart 5%, crystals 2%, Shadow Slash 15%. They add up ([`check-ninja.md`](../docs/research/game-files/check-ninja.md)). Shadow Slash's buff counts while it is up; the user can set it as always on. The buff is Ninja's; other classes need their own assumption. Players in analysed footage are assumed to have had +55%: for S06 and S12 it is not known. If they had +70%, a time without Shadow Slash would be 1% shorter than given here. The sheet states "Recording Attack Speed 37%" and "Attack Speed Before BSR 65%" and does not say how these map to our +55% |
 | Critical hits | Expected value, with the constants above and the critical buffs that are up |
 | Back, down, air attack | No multiplier on a skill's own damage. Only the gain of a buff to back attack damage counts, with 75% of the hits from behind. Down and air: 0% of the hits, since they almost never happen in PvE (decision 0053) |
-| Add-ons | Damage of add-ons not modelled, for now (user, 2026-12-15). The crit rate constant is the sheet's all-in figure |
+| Add-ons | Damage of add-ons not modelled until "Parameters" is built. The crit rate constant is the sheet's all-in figure |
 | Area damage | Not modelled (user, 2026-12-15). Almost every skill hits an area; skills are scored as if on one target |
 | AP, monster DP | Only the gain of a buff counts, by the player's total AP and zone (Buffs, below) |
 | Accuracy | Every hit lands. An accuracy buff has no known value and adds nothing |
@@ -330,6 +329,27 @@ attack speed = 0.40 + the highest attack speed buff of a skill that is up
 +150% in all by older notes (S31, `unverified` today); the highest here is +80%.
 A time above +65% is `estimated`: nobody recorded one. So is every time of
 Blade Spin at another speed than +55%.
+
+## Parameters
+
+Decided on 2026-12-24
+([0058](decisions/0058-parameters-typed-before-consumables.md),
+[0059](decisions/0059-how-skill-add-ons-count.md)), **not built**: the app and
+`dps_method.py` still use the constants and the worked examples of this file.
+Once it is built, these replace them:
+
+| Topic | Rule |
+|---|---|
+| Whose stats | The user's, one set for every combo and every figure. An empty field uses the typical value of 0058, point 7 |
+| Stats | Used = typed + ticks + level. AP is typed with gear and crystals, before consumables |
+| Attack speed, Succession Ninja | 50% with the default ticks, in place of 40% |
+| Back attack damage | 27% with the default ticks, in place of `back_own` 10% |
+| Monster | A zone, or a custom DP with no cap |
+| Values | Zones, items, add-ons, tiers and levels: [`parameters.json`](../docs/research/damage/parameters.json) |
+| Add-ons | Count from the skill after the one that has them, for the seconds of its tier; carried into the next pass of a loop |
+| Attack speed needed | Worked out for each combo, from 0 to 100% (0058, point 12). Too fast: the figures are those at the highest that works |
+| Loop | The repeating pass, and the first pass beside it |
+| Damage | Beside `%/s` in the combo builder and on a combo's page, when the user gave both AP and monster |
 
 ## A class from the game's files
 
@@ -512,13 +532,13 @@ The whole combo, 21 steps:
 
 ## Open questions
 
-- **Whether Black Spirit's Rage and the class buff add to a skill's attack
-  speed.** The owner's experience says yes, and the rules here follow it. In the
-  game's files the three share one stacking group, so only the highest would
-  count: +65% with Black Spirit's Rage, not +80%, and C1 would not break. For AP
-  and critical rate the files agree that they add up
-  ([class-buffs.md](../docs/research/damage/class-buffs.md)). The owner decides,
-  or one recording does.
+- **Black Spirit's Rage and the class buff add to a skill's attack speed**
+  (decision 0055, point 6). Not tested in the game: in its files the three share
+  one stacking group, so only the highest would count: +65% with Black Spirit's
+  Rage, not +80%, and C1 would not break. For AP and critical rate the files agree
+  that they add up
+  ([class-buffs.md](../docs/research/damage/class-buffs.md)). A recording would
+  settle it.
 - For a class from the game's files (decision 0057, `proposed`): whether a
   use holds its key on (`continues`), which would give 665 skills their full
   hits and a longer time; whether casting speed

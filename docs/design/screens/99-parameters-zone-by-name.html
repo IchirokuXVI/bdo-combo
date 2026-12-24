@@ -1,0 +1,1377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>99. Parameters, finding a zone by name</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&amp;family=Barlow:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0;background:#121917}
+input::placeholder{color:#A9B8B0;opacity:1}
+input:focus-visible,button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #EEF3EF;outline-offset:2px}
+label:has(input[type=checkbox]:focus-visible){outline:2px solid #EEF3EF;outline-offset:2px}
+a{color:#EEF3EF}a:hover{color:#EEF3EF}
+</style>
+</head>
+<body>
+<div style="width: 100%; position: relative; min-height: 900px; box-sizing: border-box; background: #121917; color: #EEF3EF; color-scheme: dark; font: 400 16px / 1.5 Barlow, system-ui, sans-serif; padding-bottom: 48px">
+<header style="background: linear-gradient(#34443C 0px, #26332D 8%, #1C2622 100%); box-shadow: rgba(238, 243, 239, 0.18) 0px 1px 0px inset, rgba(6, 10, 8, 0.6) 0px 8px 24px; position: relative; z-index: 2">
+<div style="max-width: 1320px; margin: 0px auto; box-sizing: border-box; position: relative; padding: 0px 24px; display: flex; align-items: center; min-height: 64px">
+<span style="display: flex; align-items: center; gap: 12px; padding-left: 4px; font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-size: 28px; line-height: 1">
+<span aria-hidden="true" style="width: 12px; height: 12px; flex: 0 0 auto; transform: rotate(45deg); background: #EEF3EF; box-shadow: #121917 0px 0px 0px 2px, #6F8279 0px 0px 0px 3px">
+</span>BDO Combo</span>
+<nav aria-label="Main" style="position: absolute; left: 50%; bottom: 0px; transform: translateX(-50%); display: flex; align-items: center; gap: 12px">
+<button type="button" aria-current="false" style="position: relative; font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-size: 22px; min-height: 64px; padding: 0px 24px; border: 0px; background: none; white-space: nowrap; color: #A9B8B0">Browse
+<span aria-hidden="true" style="position: absolute; left: 50%; bottom: -8px; z-index: 2; width: 12px; height: 12px; transform: translateX(-50%) rotate(45deg); background: none; box-shadow: #121917 0px 0px 0px 0px">
+</span>
+</button>
+<span aria-hidden="true" style="width: 4px; height: 4px; flex: 0 0 auto; transform: rotate(45deg); background: #6F8279">
+</span>
+<button type="button" aria-current="false" style="position: relative; font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-size: 22px; min-height: 64px; padding: 0px 24px; border: 0px; background: none; white-space: nowrap; color: #A9B8B0">Library (4)
+<span aria-hidden="true" style="position: absolute; left: 50%; bottom: -8px; z-index: 2; width: 12px; height: 12px; transform: translateX(-50%) rotate(45deg); background: none; box-shadow: #121917 0px 0px 0px 0px">
+</span>
+</button>
+<span aria-hidden="true" style="width: 4px; height: 4px; flex: 0 0 auto; transform: rotate(45deg); background: #6F8279">
+</span>
+<button type="button" aria-current="page" style="position: relative; font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-size: 22px; min-height: 64px; padding: 0px 24px; border: 0px; background: radial-gradient(50% 85% at 50% 100%, rgba(242, 169, 59, 0.3), rgba(242, 169, 59, 0) 100%); white-space: nowrap; color: #EEF3EF">Combo builder
+<span aria-hidden="true" style="position: absolute; left: 50%; bottom: -8px; z-index: 2; width: 12px; height: 12px; transform: translateX(-50%) rotate(45deg); background: #F2A93B; box-shadow: #121917 0px 0px 0px 3px">
+</span>
+</button>
+</nav>
+</div>
+<div aria-hidden="true" style="height: 3px; border-top: 1px solid #6F8279; border-bottom: 1px solid #34443C; background: #121917">
+</div>
+</header>
+<div style="background: radial-gradient(560px 100px at 18% 32%, rgba(52, 68, 60, 0.8), rgba(52, 68, 60, 0)), linear-gradient(#1C2622, #121917)">
+<div style="max-width: 1320px; margin: 0px auto; box-sizing: border-box; position: relative; padding: 16px 24px 0px; display: flex; gap: 16px">
+<div style="padding-top: 32px">
+<span aria-hidden="true" style="position: relative; display: block; width: 152px; height: 80px; flex: 0 0 auto">
+<span style="position: absolute; left: 14px; top: 22px; z-index: 1; width: 36px; height: 36px; box-sizing: border-box; overflow: hidden; transform: rotate(45deg); border-width: 1px; border-style: solid; border-image: none; border-color: #A9B8B0 #34443C #34443C #A9B8B0; background: linear-gradient(135deg, #34443C, #1C2622); box-shadow: #121917 0px 0px 0px 3px, #34443C 0px 0px 0px 4px, rgba(6, 10, 8, 0.7) 4px 4px 12px 4px">
+<span style="position: absolute; left: 13px; top: 13px; width: 8px; height: 8px; background: #6F8279">
+</span>
+</span>
+<span style="position: absolute; left: 102px; top: 22px; z-index: 1; width: 36px; height: 36px; box-sizing: border-box; overflow: hidden; transform: rotate(45deg); border-width: 1px; border-style: solid; border-image: none; border-color: #A9B8B0 #34443C #34443C #A9B8B0; background: linear-gradient(135deg, #34443C, #1C2622); box-shadow: #121917 0px 0px 0px 3px, #34443C 0px 0px 0px 4px, rgba(6, 10, 8, 0.7) 4px 4px 12px 4px">
+<span style="position: absolute; left: 13px; top: 13px; width: 8px; height: 8px; background: #6F8279">
+</span>
+</span>
+<span style="position: absolute; left: 51px; top: 15px; z-index: 2; width: 50px; height: 50px; box-sizing: border-box; overflow: hidden; transform: rotate(45deg); border-width: 2px; border-style: solid; border-image: none; border-color: #EEF3EF #6F8279 #6F8279 #EEF3EF; background: linear-gradient(135deg, #34443C, #1C2622); box-shadow: #121917 0px 0px 0px 3px, #6F8279 0px 0px 0px 4px, rgba(6, 10, 8, 0.7) 4px 4px 12px 4px">
+<svg width="28" height="28" viewBox="0 0 28 28" style="position: absolute; left: 9px; top: 9px; transform: rotate(-45deg)">
+<path d="M2 7H10V21H2ZM18 7H26V21H18ZM10 14H18" fill="none" stroke="#EEF3EF" stroke-width="2">
+</path>
+</svg>
+</span>
+</span>
+</div>
+<div style="flex: 1 1 0%; min-width: 0px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 72px">
+<h1 style="margin: 0px; min-width: 0px; font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-size: 56px; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: rgba(6, 10, 8, 0.8) 0px 2px 0px">Combo builder</h1>
+<div style="display: flex; flex: 0 0 auto; align-items: center; gap: 8px">
+<button type="button" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0px 16px; font: 500 16px / 1 Barlow, sans-serif; border-radius: 4px; white-space: nowrap; flex: 0 0 auto; border: 1px solid #6F8279; color: #EEF3EF; background: #121917">
+<svg aria-hidden="true" width="16" height="14" viewBox="0 0 16 14">
+<path d="M5 1L1 5L5 9M1 5H10A5 4 0 0 1 10 13H6" fill="none" stroke="currentColor" stroke-width="2">
+</path>
+</svg>Undo</button>
+<button type="button" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0px 16px; font: 500 16px / 1 Barlow, sans-serif; border-radius: 4px; white-space: nowrap; flex: 0 0 auto; border: 1px solid #6F8279; color: #EEF3EF; background: #121917">
+<svg aria-hidden="true" width="14" height="14">
+<path d="M1 1L13 13M13 1L1 13" fill="none" stroke="currentColor" stroke-width="2">
+</path>
+</svg>Reset combo</button>
+<button type="button" style="min-height: 44px; padding: 0px 24px; font: 600 16px / 1 Barlow, sans-serif; border: 1px solid #F2A93B; border-radius: 4px; background: #F2A93B; color: #121917; white-space: nowrap">Save combo</button>
+</div>
+</div>
+<div aria-hidden="true" style="display: flex; align-items: center; margin-left: -16px">
+<span style="flex: 1 1 0%; height: 1px; background: linear-gradient(90deg, #A9B8B0, #34443C); box-shadow: #000000 0px 1px 0px">
+</span>
+<span aria-hidden="true" style="width: 8px; height: 8px; flex: 0 0 auto; transform: rotate(45deg); background: #6F8279">
+</span>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; min-height: 56px">
+<label style="display: flex; align-items: center; gap: 8px">
+<span style="font-size: 14px; font-weight: 500; white-space: nowrap">Class</span>
+<button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" style="display: flex; align-items: center; gap: 12px; box-sizing: border-box; min-height: 44px; padding: 0px 16px 0px 12px; font: 400 16px / 1.2 Barlow, sans-serif; text-align: left; border: 1px solid #6F8279; border-radius: 4px; background: #121917; color: #EEF3EF; white-space: nowrap">
+<span>Ninja, Succession</span>
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" style="flex: 0 0 auto; margin-left: auto">
+<path d="M3 6L8 11L13 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</svg>
+</button>
+</label>
+</div>
+</div>
+</div>
+</div>
+<main style="max-width: 1320px; margin: 0px auto; padding: 0px 24px; box-sizing: border-box">
+<section aria-label="Your combo" style="background: #1C2622; border-radius: 6px; padding: 24px; margin: 24px 0px 16px; position: sticky; top: 0px; z-index: 20; box-shadow: rgba(6, 10, 8, 0.6) 0px 8px 24px">
+<div style="display: flex; flex-wrap: wrap; gap: 12px 48px; align-items: end">
+<div aria-live="polite">
+<div style="font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 40px; line-height: 1">116,531</div>
+<div style="color: #A9B8B0">DPS (%/s)</div>
+</div>
+<div>
+<div style="font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 28px; line-height: 1.1">447,911</div>
+<div style="color: #A9B8B0">Damage per second</div>
+</div>
+<div>
+<div style="font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 28px; line-height: 1.1">2,435,829</div>
+<div style="color: #A9B8B0">Damage of one pass</div>
+</div>
+<div>
+<div style="font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 28px; line-height: 1.1">5.44 s</div>
+<div style="color: #A9B8B0">Duration</div>
+</div>
+<div>
+<div style="font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 28px; line-height: 1.1">Any</div>
+<div style="color: #A9B8B0">Attack speed needed</div>
+</div>
+<ol aria-label="Skills of the combo" style="list-style: none; display: flex; flex-wrap: wrap; gap: 4px; margin: 0px 0px 0px auto; padding: 0px; align-self: center">
+<li style="display: flex">
+<img src="../../research/ui-layout/icons/skills/pnw_skill_4699.webp" alt="Shadow Slash" width="32" height="32" style="border-radius: 2px">
+</li>
+<li style="display: flex">
+<img src="../../research/ui-layout/icons/skills/pnw_skill_4721.webp" alt="Fatal Blow" width="32" height="32" style="border-radius: 2px">
+</li>
+<li style="display: flex">
+<img src="../../research/ui-layout/icons/skills/pnw_skill_4724.webp" alt="Red Rain" width="32" height="32" style="border-radius: 2px">
+</li>
+<li style="display: flex">
+<img src="../../research/ui-layout/icons/skills/pnw_skill_4712.webp" alt="Shuriken Flight" width="32" height="32" style="border-radius: 2px">
+</li>
+<li style="display: flex">
+<img src="../../research/ui-layout/icons/skills/pnw_skill_4720.webp" alt="Fox Claw" width="32" height="32" style="border-radius: 2px">
+</li>
+<li style="display: flex">
+<img src="../../research/ui-layout/icons/skills/pnw_skill_4716.webp" alt="Beheading the Dead" width="32" height="32" style="border-radius: 2px">
+</li>
+<li style="display: flex">
+<img src="../../research/ui-layout/icons/skills/pnw_skill_4702.webp" alt="Black Moonlight" width="32" height="32" style="border-radius: 2px">
+</li>
+<li style="display: flex">
+<img src="../../research/ui-layout/icons/skills/pnw_skill_4039.webp" alt="Ghost Claw" width="32" height="32" style="border-radius: 2px">
+</li>
+<li style="display: flex">
+<img src="../../research/ui-layout/icons/skills/pnw_skill_4699.webp" alt="Shadow Slash" width="32" height="32" style="border-radius: 2px">
+</li>
+<li style="display: flex">
+<img src="../../research/ui-layout/icons/skills/pnw_skill_4708.webp" alt="Shuriken Malice" width="32" height="32" style="border-radius: 2px">
+</li>
+</ol>
+</div>
+<p style="margin: 12px 0px 0px; font-size: 14px; color: #A9B8B0; line-height: 1.35">Hermesia Castle, 2,213 AP</p>
+</section>
+<div role="tablist" aria-label="Combo builder" style="display: flex; gap: 8px; border-bottom: 1px solid #6F8279; margin-bottom: 24px">
+<a role="tab" aria-selected="false" href="BuilderLoop.dc.html" style="position: relative; font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-size: 22px; min-height: 48px; padding: 0px 24px; border: 0px; white-space: nowrap; display: inline-flex; align-items: center; text-decoration: none; background: none; color: #A9B8B0">Combo</a>
+<button type="button" role="tab" aria-selected="true" style="position: relative; font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-size: 22px; min-height: 48px; padding: 0px 24px; border: 0px; white-space: nowrap; display: inline-flex; align-items: center; text-decoration: none; background: radial-gradient(50% 85% at 50% 100%, rgba(242, 169, 59, 0.3), rgba(242, 169, 59, 0) 100%); color: #EEF3EF">Parameters<span aria-hidden="true" style="position: absolute; left: 50%; bottom: -6px; z-index: 2; width: 12px; height: 12px; transform: translateX(-50%) rotate(45deg); background: #F2A93B; box-shadow: #121917 0px 0px 0px 3px">
+</span>
+</button>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+<div style="flex: 1 1 480px; min-width: 0px; max-width: 100%">
+<section aria-label="Monster" style="background: #1C2622; border-radius: 6px; padding: 24px">
+<h2 style="margin: 0px 0px 12px; font: 600 22px / 1.2 'Barlow Condensed', Barlow, sans-serif">Monster</h2>
+<div style="position: relative">
+<label style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 14px; font-weight: 500">Select a grind zone or input a custom DP</span>
+<span style="position: relative; display: block">
+<input type="text" role="combobox" aria-expanded="true" autocomplete="off" placeholder="Hermesia Castle, monster DP 1,975" value="castle" style="box-sizing: border-box; min-height: 44px; border: 1px solid #6F8279; border-radius: 4px; background: #121917; color: #EEF3EF; font: 400 16px / 1.2 Barlow, sans-serif; width: 100%; padding: 0px 172px 0px 12px">
+<span aria-hidden="true" style="position: absolute; right: 12px; top: 0px; height: 44px; display: flex; align-items: center; gap: 12px; pointer-events: none">
+<span style="font-size: 14px; color: #A9B8B0; line-height: 1.35">
+</span>
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16">
+<path d="M3 6L8 11L13 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</svg>
+</span>
+</span>
+</label>
+<div role="listbox" aria-label="Grind zones" style="position: absolute; top: calc(100% + 4px); left: 0px; right: 0px; z-index: 10; box-sizing: border-box; max-height: 360px; overflow-y: auto; padding: 4px 0px; border: 1px solid #6F8279; border-radius: 4px; background: #26332D; box-shadow: rgba(6, 10, 8, 0.6) 0px 8px 24px; font: 400 16px / 1.2 Barlow, sans-serif">
+<div role="option" aria-selected="true" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 4px 12px; box-sizing: border-box; cursor: pointer; background: #34443C; border-bottom: 0px">
+<span style="min-width: 0px; line-height: 1.3">
+<span style="display: block; font-weight: 500">Hermesia Castle</span>
+<span style="display: block; font-size: 14px; color: #A9B8B0; line-height: 1.35">Edania</span>
+</span>
+<span style="font-size: 14px; color: #A9B8B0; line-height: 1.35; white-space: nowrap; flex: 0 0 auto">Monster DP 1,975, AP Cap 2,250</span>
+</div>
+<div role="option" aria-selected="false" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 4px 12px; box-sizing: border-box; cursor: pointer; background: none; border-bottom: 0px">
+<span style="min-width: 0px; line-height: 1.3">
+<span style="display: block; font-weight: 400">Zephyros Castle</span>
+<span style="display: block; font-size: 14px; color: #A9B8B0; line-height: 1.35">Edania</span>
+</span>
+<span style="font-size: 14px; color: #A9B8B0; line-height: 1.35; white-space: nowrap; flex: 0 0 auto">Monster DP 1,770, AP Cap 2,010</span>
+</div>
+<div role="option" aria-selected="false" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 4px 12px; box-sizing: border-box; cursor: pointer; background: none; border-bottom: 0px">
+<span style="min-width: 0px; line-height: 1.3">
+<span style="display: block; font-weight: 400">Tenebraum Castle</span>
+<span style="display: block; font-size: 14px; color: #A9B8B0; line-height: 1.35">Edania</span>
+</span>
+<span style="font-size: 14px; color: #A9B8B0; line-height: 1.35; white-space: nowrap; flex: 0 0 auto">Monster DP 1,680, AP Cap 1,920</span>
+</div>
+<div role="option" aria-selected="false" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 4px 12px; box-sizing: border-box; cursor: pointer; background: none; border-bottom: 0px">
+<span style="min-width: 0px; line-height: 1.3">
+<span style="display: block; font-weight: 400">Orbita Castle</span>
+<span style="display: block; font-size: 14px; color: #A9B8B0; line-height: 1.35">Edania</span>
+</span>
+<span style="font-size: 14px; color: #A9B8B0; line-height: 1.35; white-space: nowrap; flex: 0 0 auto">Monster DP 1,560, AP Cap 1,800</span>
+</div>
+<div role="option" aria-selected="false" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 4px 12px; box-sizing: border-box; cursor: pointer; background: none; border-bottom: 0px">
+<span style="min-width: 0px; line-height: 1.3">
+<span style="display: block; font-weight: 400">Nymphamare Castle</span>
+<span style="display: block; font-size: 14px; color: #A9B8B0; line-height: 1.35">Edania</span>
+</span>
+<span style="font-size: 14px; color: #A9B8B0; line-height: 1.35; white-space: nowrap; flex: 0 0 auto">Monster DP 1,450, AP Cap 1,690</span>
+</div>
+<div role="option" aria-selected="false" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 4px 12px; box-sizing: border-box; cursor: pointer; background: none; border-bottom: 0px">
+<span style="min-width: 0px; line-height: 1.3">
+<span style="display: block; font-weight: 400">Aetherion Castle</span>
+<span style="display: block; font-size: 14px; color: #A9B8B0; line-height: 1.35">Edania</span>
+</span>
+<span style="font-size: 14px; color: #A9B8B0; line-height: 1.35; white-space: nowrap; flex: 0 0 auto">Monster DP 1,355, AP Cap 1,595</span>
+</div>
+</div>
+</div>
+<p style="margin: 12px 0px 0px">
+<strong style="font-weight: 600">238 AP gets through.</strong> <span>The next 37 AP count in full, then 5%.</span>
+</p>
+</section>
+<section aria-label="Your stats" style="background: #1C2622; border-radius: 6px; padding: 24px; margin-top: 16px">
+<h2 style="margin: 0px; font: 600 22px / 1.2 'Barlow Condensed', Barlow, sans-serif">Your stats</h2>
+<p style="margin: 4px 0px 0px; font-size: 14px; color: #A9B8B0; line-height: 1.35">Type them without what you tick. Leave one empty to use a typical value, shown in grey.</p>
+<div role="note" style="display: flex; gap: 12px; margin: 12px 0px 16px; padding: 12px; border: 1px solid #EEF3EF; border-radius: 4px; line-height: 1.4">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" style="flex: 0 0 auto; margin-top: 3px">
+<path d="M8 1.5L15 14H1ZM8 6V9.5M8 11.2V12.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+</path>
+</svg>
+<span>
+<strong style="font-weight: 600">Type your total AP against monsters.</strong> Not the AP shown on your character, which is much lower.</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; min-height: 60px; padding: 8px 0px; box-sizing: border-box; border-top: 1px solid #34443C">
+<span style="line-height: 1.3">
+<span style="display: block; font-weight: 500">Attack speed level</span>
+<span style="display: block; font-size: 14px; color: #A9B8B0; line-height: 1.35">Adds 20%</span>
+</span>
+<div role="group" aria-label="Attack speed level" style="display: inline-flex; flex: 0 0 auto; border: 1px solid #6F8279; border-radius: 4px; background: #121917">
+<button type="button" aria-pressed="false" style="width: 44px; min-height: 42px; padding: 0px; border: 0px; border-radius: 2px; font: 500 16px / 1 Barlow, sans-serif; background: none; color: #EEF3EF">0</button>
+<button type="button" aria-pressed="false" style="width: 44px; min-height: 42px; padding: 0px; border: 0px; border-radius: 2px; font: 500 16px / 1 Barlow, sans-serif; background: none; color: #EEF3EF">1</button>
+<button type="button" aria-pressed="false" style="width: 44px; min-height: 42px; padding: 0px; border: 0px; border-radius: 2px; font: 500 16px / 1 Barlow, sans-serif; background: none; color: #EEF3EF">2</button>
+<button type="button" aria-pressed="false" style="width: 44px; min-height: 42px; padding: 0px; border: 0px; border-radius: 2px; font: 500 16px / 1 Barlow, sans-serif; background: none; color: #EEF3EF">3</button>
+<button type="button" aria-pressed="false" style="width: 44px; min-height: 42px; padding: 0px; border: 0px; border-radius: 2px; font: 500 16px / 1 Barlow, sans-serif; background: none; color: #EEF3EF">4</button>
+<button type="button" aria-pressed="true" style="width: 44px; min-height: 42px; padding: 0px; border: 0px; border-radius: 2px; font: 500 16px / 1 Barlow, sans-serif; background: #EEF3EF; color: #121917">5</button>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; min-height: 60px; padding: 8px 0px; box-sizing: border-box; border-top: 1px solid #34443C">
+<span style="line-height: 1.3">
+<span style="display: block; font-weight: 500">Critical hit rate level</span>
+<span style="display: block; font-size: 14px; color: #A9B8B0; line-height: 1.35">Adds 18%</span>
+</span>
+<div role="group" aria-label="Critical hit rate level" style="display: inline-flex; flex: 0 0 auto; border: 1px solid #6F8279; border-radius: 4px; background: #121917">
+<button type="button" aria-pressed="false" style="width: 44px; min-height: 42px; padding: 0px; border: 0px; border-radius: 2px; font: 500 16px / 1 Barlow, sans-serif; background: none; color: #EEF3EF">0</button>
+<button type="button" aria-pressed="false" style="width: 44px; min-height: 42px; padding: 0px; border: 0px; border-radius: 2px; font: 500 16px / 1 Barlow, sans-serif; background: none; color: #EEF3EF">1</button>
+<button type="button" aria-pressed="false" style="width: 44px; min-height: 42px; padding: 0px; border: 0px; border-radius: 2px; font: 500 16px / 1 Barlow, sans-serif; background: none; color: #EEF3EF">2</button>
+<button type="button" aria-pressed="false" style="width: 44px; min-height: 42px; padding: 0px; border: 0px; border-radius: 2px; font: 500 16px / 1 Barlow, sans-serif; background: none; color: #EEF3EF">3</button>
+<button type="button" aria-pressed="false" style="width: 44px; min-height: 42px; padding: 0px; border: 0px; border-radius: 2px; font: 500 16px / 1 Barlow, sans-serif; background: none; color: #EEF3EF">4</button>
+<button type="button" aria-pressed="true" style="width: 44px; min-height: 42px; padding: 0px; border: 0px; border-radius: 2px; font: 500 16px / 1 Barlow, sans-serif; background: #EEF3EF; color: #121917">5</button>
+</div>
+</div>
+<div aria-hidden="true" style="display: grid; grid-template-columns: minmax(0px, 1fr) 112px 72px 72px; gap: 12px; font-size: 14px; color: #A9B8B0; line-height: 1.35; padding: 12px 0px 8px">
+<span>
+</span>
+<span>Yours</span>
+<span style="text-align: right">Added</span>
+<span style="text-align: right">Used</span>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0px, 1fr) 112px 72px 72px; gap: 4px 12px; align-items: center; min-height: 60px; padding: 8px 0px; box-sizing: border-box; border-top: 1px solid #34443C">
+<label for="f-ap" style="min-width: 0px; line-height: 1.3">
+<span style="display: block; font-weight: 500">Total AP</span>
+<span style="display: block; font-size: 14px; color: #A9B8B0; line-height: 1.35">With your gear and crystals, before consumables</span>
+</label>
+<span style="position: relative; display: block">
+<input id="f-ap" type="text" inputmode="decimal" autocomplete="off" placeholder="2,117" value="2,110" style="box-sizing: border-box; min-height: 44px; border: 1px solid #6F8279; border-radius: 4px; background: #121917; color: #EEF3EF; font-style: normal; font-variant: tabular-nums; font-size-adjust: none; font-language-override: normal; font-kerning: auto; font-optical-sizing: auto; font-feature-settings: normal; font-variation-settings: normal; font-weight: 400; font-stretch: normal; font-size: 16px; line-height: 1.2; font-family: Barlow, sans-serif; width: 100%; padding: 0px 32px 0px 12px">
+<span aria-hidden="true" style="position: absolute; right: 12px; top: 0px; line-height: 44px; color: #A9B8B0">
+</span>
+</span>
+<span style="text-align: right; font-variant-numeric: tabular-nums; color: #EEF3EF">+103</span>
+<span style="text-align: right">
+<span style="font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 22px; line-height: 1.2">2,213</span>
+</span>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0px, 1fr) 112px 72px 72px; gap: 4px 12px; align-items: center; min-height: 60px; padding: 8px 0px; box-sizing: border-box; border-top: 1px solid #34443C">
+<label for="f-crit" style="min-width: 0px; line-height: 1.3">
+<span style="display: block; font-weight: 500">Critical hit rate</span>
+<span style="display: block; font-size: 14px; color: #A9B8B0; line-height: 1.35">Without the level above</span>
+</label>
+<span style="position: relative; display: block">
+<input id="f-crit" type="text" inputmode="decimal" autocomplete="off" placeholder="45" value="45" style="box-sizing: border-box; min-height: 44px; border: 1px solid #6F8279; border-radius: 4px; background: #121917; color: #EEF3EF; font-style: normal; font-variant: tabular-nums; font-size-adjust: none; font-language-override: normal; font-kerning: auto; font-optical-sizing: auto; font-feature-settings: normal; font-variation-settings: normal; font-weight: 400; font-stretch: normal; font-size: 16px; line-height: 1.2; font-family: Barlow, sans-serif; width: 100%; padding: 0px 32px 0px 12px">
+<span aria-hidden="true" style="position: absolute; right: 12px; top: 0px; line-height: 44px; color: #A9B8B0">%</span>
+</span>
+<span style="text-align: right; font-variant-numeric: tabular-nums; color: #EEF3EF">+18</span>
+<span style="text-align: right">
+<span style="font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 22px; line-height: 1.2">63%</span>
+</span>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0px, 1fr) 112px 72px 72px; gap: 4px 12px; align-items: center; min-height: 60px; padding: 8px 0px; box-sizing: border-box; border-top: 1px solid #34443C">
+<label for="f-cdmg" style="min-width: 0px; line-height: 1.3">
+<span style="display: block; font-weight: 500">Critical hit damage</span>
+<span style="display: block; font-size: 14px; color: #A9B8B0; line-height: 1.35">
+</span>
+</label>
+<span style="position: relative; display: block">
+<input id="f-cdmg" type="text" inputmode="decimal" autocomplete="off" placeholder="233.5" value="249.5" style="box-sizing: border-box; min-height: 44px; border: 1px solid #6F8279; border-radius: 4px; background: #121917; color: #EEF3EF; font-style: normal; font-variant: tabular-nums; font-size-adjust: none; font-language-override: normal; font-kerning: auto; font-optical-sizing: auto; font-feature-settings: normal; font-variation-settings: normal; font-weight: 400; font-stretch: normal; font-size: 16px; line-height: 1.2; font-family: Barlow, sans-serif; width: 100%; padding: 0px 32px 0px 12px">
+<span aria-hidden="true" style="position: absolute; right: 12px; top: 0px; line-height: 44px; color: #A9B8B0">%</span>
+</span>
+<span style="text-align: right; font-variant-numeric: tabular-nums; color: #EEF3EF">+27</span>
+<span style="text-align: right">
+<span style="font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 22px; line-height: 1.2">276.5%</span>
+</span>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0px, 1fr) 112px 72px 72px; gap: 4px 12px; align-items: center; min-height: 60px; padding: 8px 0px; box-sizing: border-box; border-top: 1px solid #34443C">
+<label for="f-aspd" style="min-width: 0px; line-height: 1.3">
+<span style="display: block; font-weight: 500">Attack speed</span>
+<span style="display: block; font-size: 14px; color: #A9B8B0; line-height: 1.35">Without the level above. Your class adds 13%</span>
+</label>
+<span style="position: relative; display: block">
+<input id="f-aspd" type="text" inputmode="decimal" autocomplete="off" placeholder="0" value="0" style="box-sizing: border-box; min-height: 44px; border: 1px solid #6F8279; border-radius: 4px; background: #121917; color: #EEF3EF; font-style: normal; font-variant: tabular-nums; font-size-adjust: none; font-language-override: normal; font-kerning: auto; font-optical-sizing: auto; font-feature-settings: normal; font-variation-settings: normal; font-weight: 400; font-stretch: normal; font-size: 16px; line-height: 1.2; font-family: Barlow, sans-serif; width: 100%; padding: 0px 32px 0px 12px">
+<span aria-hidden="true" style="position: absolute; right: 12px; top: 0px; line-height: 44px; color: #A9B8B0">%</span>
+</span>
+<span style="text-align: right; font-variant-numeric: tabular-nums; color: #EEF3EF">+50</span>
+<span style="text-align: right">
+<span style="font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 22px; line-height: 1.2">50%</span>
+</span>
+</div>
+<h3 style="margin: 24px 0px 8px; font: 500 16px / 1.3 Barlow, sans-serif">Special attacks</h3>
+<div style="display: grid; grid-template-columns: minmax(0px, 1fr) 112px 72px 72px; gap: 4px 12px; align-items: center; min-height: 60px; padding: 8px 0px; box-sizing: border-box; border-top: 1px solid #34443C">
+<label for="f-back" style="min-width: 0px; line-height: 1.3">
+<span style="display: block; font-weight: 500">Back attack damage</span>
+<span style="display: block; font-size: 14px; color: #A9B8B0; line-height: 1.35">
+</span>
+</label>
+<span style="position: relative; display: block">
+<input id="f-back" type="text" inputmode="decimal" autocomplete="off" placeholder="0" value="5" style="box-sizing: border-box; min-height: 44px; border: 1px solid #6F8279; border-radius: 4px; background: #121917; color: #EEF3EF; font-style: normal; font-variant: tabular-nums; font-size-adjust: none; font-language-override: normal; font-kerning: auto; font-optical-sizing: auto; font-feature-settings: normal; font-variation-settings: normal; font-weight: 400; font-stretch: normal; font-size: 16px; line-height: 1.2; font-family: Barlow, sans-serif; width: 100%; padding: 0px 32px 0px 12px">
+<span aria-hidden="true" style="position: absolute; right: 12px; top: 0px; line-height: 44px; color: #A9B8B0">%</span>
+</span>
+<span style="text-align: right; font-variant-numeric: tabular-nums; color: #EEF3EF">+8</span>
+<span style="text-align: right">
+<span style="font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 22px; line-height: 1.2">13%</span>
+</span>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0px, 1fr) 112px 72px 72px; gap: 4px 12px; align-items: center; min-height: 60px; padding: 8px 0px; box-sizing: border-box; border-top: 1px solid #34443C">
+<label for="f-down" style="min-width: 0px; line-height: 1.3">
+<span style="display: block; font-weight: 500">Down attack damage</span>
+<span style="display: block; font-size: 14px; color: #A9B8B0; line-height: 1.35">
+</span>
+</label>
+<span style="position: relative; display: block">
+<input id="f-down" type="text" inputmode="decimal" autocomplete="off" placeholder="0" value="10" style="box-sizing: border-box; min-height: 44px; border: 1px solid #6F8279; border-radius: 4px; background: #121917; color: #EEF3EF; font-style: normal; font-variant: tabular-nums; font-size-adjust: none; font-language-override: normal; font-kerning: auto; font-optical-sizing: auto; font-feature-settings: normal; font-variation-settings: normal; font-weight: 400; font-stretch: normal; font-size: 16px; line-height: 1.2; font-family: Barlow, sans-serif; width: 100%; padding: 0px 32px 0px 12px">
+<span aria-hidden="true" style="position: absolute; right: 12px; top: 0px; line-height: 44px; color: #A9B8B0">%</span>
+</span>
+<span style="text-align: right; font-variant-numeric: tabular-nums; color: #A9B8B0">0</span>
+<span style="text-align: right">
+<span style="font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 22px; line-height: 1.2">10%</span>
+</span>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0px, 1fr) 112px 72px 72px; gap: 4px 12px; align-items: center; min-height: 60px; padding: 8px 0px; box-sizing: border-box; border-top: 1px solid #34443C">
+<label for="f-air" style="min-width: 0px; line-height: 1.3">
+<span style="display: block; font-weight: 500">Air attack damage</span>
+<span style="display: block; font-size: 14px; color: #A9B8B0; line-height: 1.35">
+</span>
+</label>
+<span style="position: relative; display: block">
+<input id="f-air" type="text" inputmode="decimal" autocomplete="off" placeholder="0" value="10" style="box-sizing: border-box; min-height: 44px; border: 1px solid #6F8279; border-radius: 4px; background: #121917; color: #EEF3EF; font-style: normal; font-variant: tabular-nums; font-size-adjust: none; font-language-override: normal; font-kerning: auto; font-optical-sizing: auto; font-feature-settings: normal; font-variation-settings: normal; font-weight: 400; font-stretch: normal; font-size: 16px; line-height: 1.2; font-family: Barlow, sans-serif; width: 100%; padding: 0px 32px 0px 12px">
+<span aria-hidden="true" style="position: absolute; right: 12px; top: 0px; line-height: 44px; color: #A9B8B0">%</span>
+</span>
+<span style="text-align: right; font-variant-numeric: tabular-nums; color: #A9B8B0">0</span>
+<span style="text-align: right">
+<span style="font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 22px; line-height: 1.2">10%</span>
+</span>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0px, 1fr) 112px 72px 72px; gap: 4px 12px; align-items: center; min-height: 60px; padding: 8px 0px; box-sizing: border-box; border-top: 1px solid #34443C">
+<label for="f-special" style="min-width: 0px; line-height: 1.3">
+<span style="display: block; font-weight: 500">All special attack damage</span>
+<span style="display: block; font-size: 14px; color: #A9B8B0; line-height: 1.35">
+</span>
+</label>
+<span style="position: relative; display: block">
+<input id="f-special" type="text" inputmode="decimal" autocomplete="off" placeholder="0" value="0" style="box-sizing: border-box; min-height: 44px; border: 1px solid #6F8279; border-radius: 4px; background: #121917; color: #EEF3EF; font-style: normal; font-variant: tabular-nums; font-size-adjust: none; font-language-override: normal; font-kerning: auto; font-optical-sizing: auto; font-feature-settings: normal; font-variation-settings: normal; font-weight: 400; font-stretch: normal; font-size: 16px; line-height: 1.2; font-family: Barlow, sans-serif; width: 100%; padding: 0px 32px 0px 12px">
+<span aria-hidden="true" style="position: absolute; right: 12px; top: 0px; line-height: 44px; color: #A9B8B0">%</span>
+</span>
+<span style="text-align: right; font-variant-numeric: tabular-nums; color: #EEF3EF">+19</span>
+<span style="text-align: right">
+<span style="font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 22px; line-height: 1.2">19%</span>
+</span>
+</div>
+<h3 style="margin: 24px 0px 8px; font: 500 16px / 1.3 Barlow, sans-serif">Share of hits that are special attacks</h3>
+<div style="display: grid; grid-template-columns: minmax(0px, 1fr) 112px 72px 72px; gap: 4px 12px; align-items: center; min-height: 60px; padding: 8px 0px; box-sizing: border-box; border-top: 1px solid #34443C">
+<label for="f-sback" style="min-width: 0px; line-height: 1.3">
+<span style="display: block; font-weight: 500">Back attack</span>
+<span style="display: block; font-size: 14px; color: #A9B8B0; line-height: 1.35">
+</span>
+</label>
+<span style="position: relative; display: block">
+<input id="f-sback" type="text" inputmode="decimal" autocomplete="off" placeholder="75" value="75" style="box-sizing: border-box; min-height: 44px; border: 1px solid #6F8279; border-radius: 4px; background: #121917; color: #EEF3EF; font-style: normal; font-variant: tabular-nums; font-size-adjust: none; font-language-override: normal; font-kerning: auto; font-optical-sizing: auto; font-feature-settings: normal; font-variation-settings: normal; font-weight: 400; font-stretch: normal; font-size: 16px; line-height: 1.2; font-family: Barlow, sans-serif; width: 100%; padding: 0px 32px 0px 12px">
+<span aria-hidden="true" style="position: absolute; right: 12px; top: 0px; line-height: 44px; color: #A9B8B0">%</span>
+</span>
+<span style="text-align: right; font-variant-numeric: tabular-nums; color: #A9B8B0">
+</span>
+<span style="text-align: right">
+<span style="font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 22px; line-height: 1.2">75%</span>
+</span>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0px, 1fr) 112px 72px 72px; gap: 4px 12px; align-items: center; min-height: 60px; padding: 8px 0px; box-sizing: border-box; border-top: 1px solid #34443C">
+<label for="f-sdown" style="min-width: 0px; line-height: 1.3">
+<span style="display: block; font-weight: 500">Down attack</span>
+<span style="display: block; font-size: 14px; color: #A9B8B0; line-height: 1.35">
+</span>
+</label>
+<span style="position: relative; display: block">
+<input id="f-sdown" type="text" inputmode="decimal" autocomplete="off" placeholder="0" value="0" style="box-sizing: border-box; min-height: 44px; border: 1px solid #6F8279; border-radius: 4px; background: #121917; color: #EEF3EF; font-style: normal; font-variant: tabular-nums; font-size-adjust: none; font-language-override: normal; font-kerning: auto; font-optical-sizing: auto; font-feature-settings: normal; font-variation-settings: normal; font-weight: 400; font-stretch: normal; font-size: 16px; line-height: 1.2; font-family: Barlow, sans-serif; width: 100%; padding: 0px 32px 0px 12px">
+<span aria-hidden="true" style="position: absolute; right: 12px; top: 0px; line-height: 44px; color: #A9B8B0">%</span>
+</span>
+<span style="text-align: right; font-variant-numeric: tabular-nums; color: #A9B8B0">
+</span>
+<span style="text-align: right">
+<span style="font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 22px; line-height: 1.2">0%</span>
+</span>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0px, 1fr) 112px 72px 72px; gap: 4px 12px; align-items: center; min-height: 60px; padding: 8px 0px; box-sizing: border-box; border-top: 1px solid #34443C">
+<label for="f-sair" style="min-width: 0px; line-height: 1.3">
+<span style="display: block; font-weight: 500">Air attack</span>
+<span style="display: block; font-size: 14px; color: #A9B8B0; line-height: 1.35">
+</span>
+</label>
+<span style="position: relative; display: block">
+<input id="f-sair" type="text" inputmode="decimal" autocomplete="off" placeholder="0" value="0" style="box-sizing: border-box; min-height: 44px; border: 1px solid #6F8279; border-radius: 4px; background: #121917; color: #EEF3EF; font-style: normal; font-variant: tabular-nums; font-size-adjust: none; font-language-override: normal; font-kerning: auto; font-optical-sizing: auto; font-feature-settings: normal; font-variation-settings: normal; font-weight: 400; font-stretch: normal; font-size: 16px; line-height: 1.2; font-family: Barlow, sans-serif; width: 100%; padding: 0px 32px 0px 12px">
+<span aria-hidden="true" style="position: absolute; right: 12px; top: 0px; line-height: 44px; color: #A9B8B0">%</span>
+</span>
+<span style="text-align: right; font-variant-numeric: tabular-nums; color: #A9B8B0">
+</span>
+<span style="text-align: right">
+<span style="font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 22px; line-height: 1.2">0%</span>
+</span>
+</div>
+</section>
+<section aria-label="Skill add-ons" style="background: #1C2622; border-radius: 6px; padding: 24px; margin-top: 16px">
+<h2 style="margin: 0px; font: 600 22px / 1.2 'Barlow Condensed', Barlow, sans-serif">Skill add-ons <span style="color: #A9B8B0">(5 of 6 skills)</span>
+</h2>
+<p style="margin: 4px 0px 12px; font-size: 14px; color: #A9B8B0; line-height: 1.35">Pick up to six skills and two add-ons for each. Only add-ons that affect the combo's damage are listed. An add-on counts while it is up, once the combo uses its skill. A higher tier keeps it up for longer.</p>
+<div style="padding: 12px 0px; border-top: 1px solid #34443C">
+<div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px">
+<img src="../../research/ui-layout/icons/skills/pnw_skill_4699.webp" alt="" width="44" height="44" style="flex: 0 0 auto; border-radius: 4px">
+<span style="position: relative; display: block; min-width: 0px; flex: 1 1 0px">
+<select aria-label="Skill 1" style="box-sizing: border-box; min-height: 44px; border: 1px solid #F2A93B; border-radius: 4px; background: #121917; color: #EEF3EF; font: 400 16px / 1.2 Barlow, sans-serif; width: 100%; height: 44px; padding: 0px 32px 0px 12px; appearance: none; text-overflow: ellipsis">
+<option value="">Pick a skill</option>
+<optgroup label="In this combo">
+<option value="SS" selected="">Shadow Slash, tier 1</option>
+<option value="FB" disabled="">Fatal Blow, tier 2</option>
+<option value="RR">Red Rain, tier 2</option>
+<option value="SF">Shuriken Flight, tier 2</option>
+<option value="FC">Fox Claw, tier 2</option>
+<option value="BH" disabled="">Beheading the Dead, tier 2</option>
+<option value="BM">Black Moonlight, tier 2</option>
+<option value="M" disabled="">Shuriken Malice, tier 1</option>
+</optgroup>
+<optgroup label="Not in this combo">
+<option value="x1">Ankle Cutter, tier 2</option>
+<option value="x2" disabled="">Blade Spin, tier 2</option>
+<option value="x3">Crescent Slash, tier 2</option>
+<option value="x4">Cut Throat, tier 2</option>
+<option value="x5">Dark Frenzy, tier 2</option>
+<option value="x6">Floor Sweeping, tier 1</option>
+<option value="x7">Ghost Greeting, tier 2</option>
+<option value="x8">Ground Thrust, tier 2</option>
+<option value="x9">Shackles, tier 2</option>
+<option value="x10">Shadow Clone, tier 2</option>
+<option value="x11">Shadow Stomp, tier 2</option>
+<option value="x12">Smokescreen, tier 2</option>
+<option value="x13">Throwing Kick, tier 1</option>
+</optgroup>
+</select>
+<span aria-hidden="true" style="position: absolute; right: 12px; top: 14px; pointer-events: none; line-height: 0">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16">
+<path d="M3 6L8 11L13 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</svg>
+</span>
+</span>
+<span style="flex: 0 0 auto; width: 72px; text-align: right; line-height: 1.2">
+<span style="font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 18px; color: #EEF3EF">+2.4%</span>
+</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0px, 1fr)); gap: 8px">
+<div style="display: flex; min-width: 0px; opacity: 1">
+<span style="position: relative; display: block; min-width: 0px; flex: 1 1 0px">
+<select aria-label="Skill 1, add-on 1" style="box-sizing: border-box; min-height: 44px; border: 1px solid #F2A93B; border-radius: 4px; background: #121917; color: #EEF3EF; font: 400 14px / 1.2 Barlow, sans-serif; width: 100%; height: 44px; padding: 0px 32px 0px 12px; appearance: none; text-overflow: ellipsis">
+<option value="">No add-on</option>
+<option value="cdmg">Critical hit damage +5%, 5 s</option>
+<option value="crit">Critical hit rate +30%, 7 s</option>
+<option value="back" selected="">Back attack damage +5%, 5 s</option>
+<option value="down">Down attack damage +5%, 5 s</option>
+<option value="air">Air attack damage +5%, 5 s</option>
+<option value="aspd">Attack speed +10%, 7 s</option>
+<option value="dp">Monster DP -20, 7 s</option>
+</select>
+<span aria-hidden="true" style="position: absolute; right: 12px; top: 14px; pointer-events: none; line-height: 0">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16">
+<path d="M3 6L8 11L13 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</svg>
+</span>
+</span>
+</div>
+<div style="display: flex; min-width: 0px; opacity: 1">
+<span style="position: relative; display: block; min-width: 0px; flex: 1 1 0px">
+<select aria-label="Skill 1, add-on 2" style="box-sizing: border-box; min-height: 44px; border: 1px solid #F2A93B; border-radius: 4px; background: #121917; color: #EEF3EF; font: 400 14px / 1.2 Barlow, sans-serif; width: 100%; height: 44px; padding: 0px 32px 0px 12px; appearance: none; text-overflow: ellipsis">
+<option value="">No add-on</option>
+<option value="cdmg" selected="">Critical hit damage +5%, 5 s</option>
+<option value="crit">Critical hit rate +30%, 7 s</option>
+<option value="back">Back attack damage +5%, 5 s</option>
+<option value="down">Down attack damage +5%, 5 s</option>
+<option value="air">Air attack damage +5%, 5 s</option>
+<option value="aspd">Attack speed +10%, 7 s</option>
+<option value="dp">Monster DP -20, 7 s</option>
+</select>
+<span aria-hidden="true" style="position: absolute; right: 12px; top: 14px; pointer-events: none; line-height: 0">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16">
+<path d="M3 6L8 11L13 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</svg>
+</span>
+</span>
+</div>
+</div>
+</div>
+<div style="padding: 12px 0px; border-top: 1px solid #34443C">
+<div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px">
+<img src="../../research/ui-layout/icons/skills/pnw_skill_4721.webp" alt="" width="44" height="44" style="flex: 0 0 auto; border-radius: 4px">
+<span style="position: relative; display: block; min-width: 0px; flex: 1 1 0px">
+<select aria-label="Skill 2" style="box-sizing: border-box; min-height: 44px; border: 1px solid #F2A93B; border-radius: 4px; background: #121917; color: #EEF3EF; font: 400 16px / 1.2 Barlow, sans-serif; width: 100%; height: 44px; padding: 0px 32px 0px 12px; appearance: none; text-overflow: ellipsis">
+<option value="">Pick a skill</option>
+<optgroup label="In this combo">
+<option value="SS" disabled="">Shadow Slash, tier 1</option>
+<option value="FB" selected="">Fatal Blow, tier 2</option>
+<option value="RR">Red Rain, tier 2</option>
+<option value="SF">Shuriken Flight, tier 2</option>
+<option value="FC">Fox Claw, tier 2</option>
+<option value="BH" disabled="">Beheading the Dead, tier 2</option>
+<option value="BM">Black Moonlight, tier 2</option>
+<option value="M" disabled="">Shuriken Malice, tier 1</option>
+</optgroup>
+<optgroup label="Not in this combo">
+<option value="x1">Ankle Cutter, tier 2</option>
+<option value="x2" disabled="">Blade Spin, tier 2</option>
+<option value="x3">Crescent Slash, tier 2</option>
+<option value="x4">Cut Throat, tier 2</option>
+<option value="x5">Dark Frenzy, tier 2</option>
+<option value="x6">Floor Sweeping, tier 1</option>
+<option value="x7">Ghost Greeting, tier 2</option>
+<option value="x8">Ground Thrust, tier 2</option>
+<option value="x9">Shackles, tier 2</option>
+<option value="x10">Shadow Clone, tier 2</option>
+<option value="x11">Shadow Stomp, tier 2</option>
+<option value="x12">Smokescreen, tier 2</option>
+<option value="x13">Throwing Kick, tier 1</option>
+</optgroup>
+</select>
+<span aria-hidden="true" style="position: absolute; right: 12px; top: 14px; pointer-events: none; line-height: 0">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16">
+<path d="M3 6L8 11L13 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</svg>
+</span>
+</span>
+<span style="flex: 0 0 auto; width: 72px; text-align: right; line-height: 1.2">
+<span style="font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 18px; color: #EEF3EF">+0.4%</span>
+</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0px, 1fr)); gap: 8px">
+<div style="display: flex; min-width: 0px; opacity: 1">
+<span style="position: relative; display: block; min-width: 0px; flex: 1 1 0px">
+<select aria-label="Skill 2, add-on 1" style="box-sizing: border-box; min-height: 44px; border: 1px solid #F2A93B; border-radius: 4px; background: #121917; color: #EEF3EF; font: 400 14px / 1.2 Barlow, sans-serif; width: 100%; height: 44px; padding: 0px 32px 0px 12px; appearance: none; text-overflow: ellipsis">
+<option value="">No add-on</option>
+<option value="cdmg">Critical hit damage +5%, 7 s</option>
+<option value="crit" selected="">Critical hit rate +30%, 12 s</option>
+<option value="back">Back attack damage +5%, 7 s</option>
+<option value="down">Down attack damage +5%, 7 s</option>
+<option value="air">Air attack damage +5%, 7 s</option>
+<option value="aspd">Attack speed +10%, 12 s</option>
+<option value="dp">Monster DP -20, 10 s</option>
+</select>
+<span aria-hidden="true" style="position: absolute; right: 12px; top: 14px; pointer-events: none; line-height: 0">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16">
+<path d="M3 6L8 11L13 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</svg>
+</span>
+</span>
+</div>
+<div style="display: flex; min-width: 0px; opacity: 1">
+<span style="position: relative; display: block; min-width: 0px; flex: 1 1 0px">
+<select aria-label="Skill 2, add-on 2" style="box-sizing: border-box; min-height: 44px; border: 1px solid #F2A93B; border-radius: 4px; background: #121917; color: #EEF3EF; font: 400 14px / 1.2 Barlow, sans-serif; width: 100%; height: 44px; padding: 0px 32px 0px 12px; appearance: none; text-overflow: ellipsis">
+<option value="">No add-on</option>
+<option value="cdmg" selected="">Critical hit damage +5%, 7 s</option>
+<option value="crit">Critical hit rate +30%, 12 s</option>
+<option value="back">Back attack damage +5%, 7 s</option>
+<option value="down">Down attack damage +5%, 7 s</option>
+<option value="air">Air attack damage +5%, 7 s</option>
+<option value="aspd">Attack speed +10%, 12 s</option>
+<option value="dp">Monster DP -20, 10 s</option>
+</select>
+<span aria-hidden="true" style="position: absolute; right: 12px; top: 14px; pointer-events: none; line-height: 0">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16">
+<path d="M3 6L8 11L13 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</svg>
+</span>
+</span>
+</div>
+</div>
+</div>
+<div style="padding: 12px 0px; border-top: 1px solid #34443C">
+<div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px">
+<img src="../../research/ui-layout/icons/skills/pnw_skill_4716.webp" alt="" width="44" height="44" style="flex: 0 0 auto; border-radius: 4px">
+<span style="position: relative; display: block; min-width: 0px; flex: 1 1 0px">
+<select aria-label="Skill 3" style="box-sizing: border-box; min-height: 44px; border: 1px solid #F2A93B; border-radius: 4px; background: #121917; color: #EEF3EF; font: 400 16px / 1.2 Barlow, sans-serif; width: 100%; height: 44px; padding: 0px 32px 0px 12px; appearance: none; text-overflow: ellipsis">
+<option value="">Pick a skill</option>
+<optgroup label="In this combo">
+<option value="SS" disabled="">Shadow Slash, tier 1</option>
+<option value="FB" disabled="">Fatal Blow, tier 2</option>
+<option value="RR">Red Rain, tier 2</option>
+<option value="SF">Shuriken Flight, tier 2</option>
+<option value="FC">Fox Claw, tier 2</option>
+<option value="BH" selected="">Beheading the Dead, tier 2</option>
+<option value="BM">Black Moonlight, tier 2</option>
+<option value="M" disabled="">Shuriken Malice, tier 1</option>
+</optgroup>
+<optgroup label="Not in this combo">
+<option value="x1">Ankle Cutter, tier 2</option>
+<option value="x2" disabled="">Blade Spin, tier 2</option>
+<option value="x3">Crescent Slash, tier 2</option>
+<option value="x4">Cut Throat, tier 2</option>
+<option value="x5">Dark Frenzy, tier 2</option>
+<option value="x6">Floor Sweeping, tier 1</option>
+<option value="x7">Ghost Greeting, tier 2</option>
+<option value="x8">Ground Thrust, tier 2</option>
+<option value="x9">Shackles, tier 2</option>
+<option value="x10">Shadow Clone, tier 2</option>
+<option value="x11">Shadow Stomp, tier 2</option>
+<option value="x12">Smokescreen, tier 2</option>
+<option value="x13">Throwing Kick, tier 1</option>
+</optgroup>
+</select>
+<span aria-hidden="true" style="position: absolute; right: 12px; top: 14px; pointer-events: none; line-height: 0">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16">
+<path d="M3 6L8 11L13 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</svg>
+</span>
+</span>
+<span style="flex: 0 0 auto; width: 72px; text-align: right; line-height: 1.2">
+<span style="font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 18px; color: #EEF3EF">+2.7%</span>
+</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0px, 1fr)); gap: 8px">
+<div style="display: flex; min-width: 0px; opacity: 1">
+<span style="position: relative; display: block; min-width: 0px; flex: 1 1 0px">
+<select aria-label="Skill 3, add-on 1" style="box-sizing: border-box; min-height: 44px; border: 1px solid #F2A93B; border-radius: 4px; background: #121917; color: #EEF3EF; font: 400 14px / 1.2 Barlow, sans-serif; width: 100%; height: 44px; padding: 0px 32px 0px 12px; appearance: none; text-overflow: ellipsis">
+<option value="">No add-on</option>
+<option value="cdmg">Critical hit damage +5%, 7 s</option>
+<option value="crit">Critical hit rate +30%, 12 s</option>
+<option value="back">Back attack damage +5%, 7 s</option>
+<option value="down">Down attack damage +5%, 7 s</option>
+<option value="air">Air attack damage +5%, 7 s</option>
+<option value="aspd">Attack speed +10%, 12 s</option>
+<option value="dp" selected="">Monster DP -20, 10 s</option>
+</select>
+<span aria-hidden="true" style="position: absolute; right: 12px; top: 14px; pointer-events: none; line-height: 0">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16">
+<path d="M3 6L8 11L13 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</svg>
+</span>
+</span>
+</div>
+<div style="display: flex; min-width: 0px; opacity: 1">
+<span style="position: relative; display: block; min-width: 0px; flex: 1 1 0px">
+<select aria-label="Skill 3, add-on 2" style="box-sizing: border-box; min-height: 44px; border: 1px solid #6F8279; border-radius: 4px; background: #121917; color: #EEF3EF; font: 400 14px / 1.2 Barlow, sans-serif; width: 100%; height: 44px; padding: 0px 32px 0px 12px; appearance: none; text-overflow: ellipsis">
+<option value="" selected="">No add-on</option>
+<option value="cdmg">Critical hit damage +5%, 7 s</option>
+<option value="crit">Critical hit rate +30%, 12 s</option>
+<option value="back">Back attack damage +5%, 7 s</option>
+<option value="down">Down attack damage +5%, 7 s</option>
+<option value="air">Air attack damage +5%, 7 s</option>
+<option value="aspd">Attack speed +10%, 12 s</option>
+<option value="dp">Monster DP -20, 10 s</option>
+</select>
+<span aria-hidden="true" style="position: absolute; right: 12px; top: 14px; pointer-events: none; line-height: 0">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16">
+<path d="M3 6L8 11L13 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</svg>
+</span>
+</span>
+</div>
+</div>
+</div>
+<div style="padding: 12px 0px; border-top: 1px solid #34443C">
+<div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px">
+<img src="../../research/ui-layout/icons/skills/pnw_skill_4708.webp" alt="" width="44" height="44" style="flex: 0 0 auto; border-radius: 4px">
+<span style="position: relative; display: block; min-width: 0px; flex: 1 1 0px">
+<select aria-label="Skill 4" style="box-sizing: border-box; min-height: 44px; border: 1px solid #F2A93B; border-radius: 4px; background: #121917; color: #EEF3EF; font: 400 16px / 1.2 Barlow, sans-serif; width: 100%; height: 44px; padding: 0px 32px 0px 12px; appearance: none; text-overflow: ellipsis">
+<option value="">Pick a skill</option>
+<optgroup label="In this combo">
+<option value="SS" disabled="">Shadow Slash, tier 1</option>
+<option value="FB" disabled="">Fatal Blow, tier 2</option>
+<option value="RR">Red Rain, tier 2</option>
+<option value="SF">Shuriken Flight, tier 2</option>
+<option value="FC">Fox Claw, tier 2</option>
+<option value="BH" disabled="">Beheading the Dead, tier 2</option>
+<option value="BM">Black Moonlight, tier 2</option>
+<option value="M" selected="">Shuriken Malice, tier 1</option>
+</optgroup>
+<optgroup label="Not in this combo">
+<option value="x1">Ankle Cutter, tier 2</option>
+<option value="x2" disabled="">Blade Spin, tier 2</option>
+<option value="x3">Crescent Slash, tier 2</option>
+<option value="x4">Cut Throat, tier 2</option>
+<option value="x5">Dark Frenzy, tier 2</option>
+<option value="x6">Floor Sweeping, tier 1</option>
+<option value="x7">Ghost Greeting, tier 2</option>
+<option value="x8">Ground Thrust, tier 2</option>
+<option value="x9">Shackles, tier 2</option>
+<option value="x10">Shadow Clone, tier 2</option>
+<option value="x11">Shadow Stomp, tier 2</option>
+<option value="x12">Smokescreen, tier 2</option>
+<option value="x13">Throwing Kick, tier 1</option>
+</optgroup>
+</select>
+<span aria-hidden="true" style="position: absolute; right: 12px; top: 14px; pointer-events: none; line-height: 0">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16">
+<path d="M3 6L8 11L13 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</svg>
+</span>
+</span>
+<span style="flex: 0 0 auto; width: 72px; text-align: right; line-height: 1.2">
+<span style="font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 18px; color: #A9B8B0">+0.0%</span>
+</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0px, 1fr)); gap: 8px">
+<div style="display: flex; min-width: 0px; opacity: 1">
+<span style="position: relative; display: block; min-width: 0px; flex: 1 1 0px">
+<select aria-label="Skill 4, add-on 1" style="box-sizing: border-box; min-height: 44px; border: 1px solid #F2A93B; border-radius: 4px; background: #121917; color: #EEF3EF; font: 400 14px / 1.2 Barlow, sans-serif; width: 100%; height: 44px; padding: 0px 32px 0px 12px; appearance: none; text-overflow: ellipsis">
+<option value="">No add-on</option>
+<option value="cdmg">Critical hit damage +5%, 5 s</option>
+<option value="crit">Critical hit rate +30%, 7 s</option>
+<option value="back" selected="">Back attack damage +5%, 5 s</option>
+<option value="down">Down attack damage +5%, 5 s</option>
+<option value="air">Air attack damage +5%, 5 s</option>
+<option value="aspd">Attack speed +10%, 7 s</option>
+<option value="dp">Monster DP -20, 7 s</option>
+</select>
+<span aria-hidden="true" style="position: absolute; right: 12px; top: 14px; pointer-events: none; line-height: 0">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16">
+<path d="M3 6L8 11L13 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</svg>
+</span>
+</span>
+</div>
+<div style="display: flex; min-width: 0px; opacity: 1">
+<span style="position: relative; display: block; min-width: 0px; flex: 1 1 0px">
+<select aria-label="Skill 4, add-on 2" style="box-sizing: border-box; min-height: 44px; border: 1px solid #F2A93B; border-radius: 4px; background: #121917; color: #EEF3EF; font: 400 14px / 1.2 Barlow, sans-serif; width: 100%; height: 44px; padding: 0px 32px 0px 12px; appearance: none; text-overflow: ellipsis">
+<option value="">No add-on</option>
+<option value="cdmg" selected="">Critical hit damage +5%, 5 s</option>
+<option value="crit">Critical hit rate +30%, 7 s</option>
+<option value="back">Back attack damage +5%, 5 s</option>
+<option value="down">Down attack damage +5%, 5 s</option>
+<option value="air">Air attack damage +5%, 5 s</option>
+<option value="aspd">Attack speed +10%, 7 s</option>
+<option value="dp">Monster DP -20, 7 s</option>
+</select>
+<span aria-hidden="true" style="position: absolute; right: 12px; top: 14px; pointer-events: none; line-height: 0">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16">
+<path d="M3 6L8 11L13 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</svg>
+</span>
+</span>
+</div>
+</div>
+</div>
+<div style="padding: 12px 0px; border-top: 1px solid #34443C">
+<div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px">
+<img src="../../research/ui-layout/icons/skills/pnw_skill_4705.webp" alt="" width="44" height="44" style="flex: 0 0 auto; border-radius: 4px">
+<span style="position: relative; display: block; min-width: 0px; flex: 1 1 0px">
+<select aria-label="Skill 5" style="box-sizing: border-box; min-height: 44px; border: 1px solid #F2A93B; border-radius: 4px; background: #121917; color: #EEF3EF; font: 400 16px / 1.2 Barlow, sans-serif; width: 100%; height: 44px; padding: 0px 32px 0px 12px; appearance: none; text-overflow: ellipsis">
+<option value="">Pick a skill</option>
+<optgroup label="In this combo">
+<option value="SS" disabled="">Shadow Slash, tier 1</option>
+<option value="FB" disabled="">Fatal Blow, tier 2</option>
+<option value="RR">Red Rain, tier 2</option>
+<option value="SF">Shuriken Flight, tier 2</option>
+<option value="FC">Fox Claw, tier 2</option>
+<option value="BH" disabled="">Beheading the Dead, tier 2</option>
+<option value="BM">Black Moonlight, tier 2</option>
+<option value="M" disabled="">Shuriken Malice, tier 1</option>
+</optgroup>
+<optgroup label="Not in this combo">
+<option value="x1">Ankle Cutter, tier 2</option>
+<option value="x2" selected="">Blade Spin, tier 2</option>
+<option value="x3">Crescent Slash, tier 2</option>
+<option value="x4">Cut Throat, tier 2</option>
+<option value="x5">Dark Frenzy, tier 2</option>
+<option value="x6">Floor Sweeping, tier 1</option>
+<option value="x7">Ghost Greeting, tier 2</option>
+<option value="x8">Ground Thrust, tier 2</option>
+<option value="x9">Shackles, tier 2</option>
+<option value="x10">Shadow Clone, tier 2</option>
+<option value="x11">Shadow Stomp, tier 2</option>
+<option value="x12">Smokescreen, tier 2</option>
+<option value="x13">Throwing Kick, tier 1</option>
+</optgroup>
+</select>
+<span aria-hidden="true" style="position: absolute; right: 12px; top: 14px; pointer-events: none; line-height: 0">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16">
+<path d="M3 6L8 11L13 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</svg>
+</span>
+</span>
+<span style="flex: 0 0 auto; width: 72px; text-align: right; line-height: 1.2">
+<span style="font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 18px; color: #A9B8B0">
+</span>
+<span style="font-size: 14px; color: #A9B8B0; line-height: 1.35">Not in this combo</span>
+</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0px, 1fr)); gap: 8px">
+<div style="display: flex; min-width: 0px; opacity: 1">
+<span style="position: relative; display: block; min-width: 0px; flex: 1 1 0px">
+<select aria-label="Skill 5, add-on 1" style="box-sizing: border-box; min-height: 44px; border: 1px solid #F2A93B; border-radius: 4px; background: #121917; color: #EEF3EF; font: 400 14px / 1.2 Barlow, sans-serif; width: 100%; height: 44px; padding: 0px 32px 0px 12px; appearance: none; text-overflow: ellipsis">
+<option value="">No add-on</option>
+<option value="cdmg">Critical hit damage +5%, 7 s</option>
+<option value="crit" selected="">Critical hit rate +30%, 12 s</option>
+<option value="back">Back attack damage +5%, 7 s</option>
+<option value="down">Down attack damage +5%, 7 s</option>
+<option value="air">Air attack damage +5%, 7 s</option>
+<option value="aspd">Attack speed +10%, 12 s</option>
+<option value="dp">Monster DP -20, 10 s</option>
+</select>
+<span aria-hidden="true" style="position: absolute; right: 12px; top: 14px; pointer-events: none; line-height: 0">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16">
+<path d="M3 6L8 11L13 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</svg>
+</span>
+</span>
+</div>
+<div style="display: flex; min-width: 0px; opacity: 1">
+<span style="position: relative; display: block; min-width: 0px; flex: 1 1 0px">
+<select aria-label="Skill 5, add-on 2" style="box-sizing: border-box; min-height: 44px; border: 1px solid #F2A93B; border-radius: 4px; background: #121917; color: #EEF3EF; font: 400 14px / 1.2 Barlow, sans-serif; width: 100%; height: 44px; padding: 0px 32px 0px 12px; appearance: none; text-overflow: ellipsis">
+<option value="">No add-on</option>
+<option value="cdmg" selected="">Critical hit damage +5%, 7 s</option>
+<option value="crit">Critical hit rate +30%, 12 s</option>
+<option value="back">Back attack damage +5%, 7 s</option>
+<option value="down">Down attack damage +5%, 7 s</option>
+<option value="air">Air attack damage +5%, 7 s</option>
+<option value="aspd">Attack speed +10%, 12 s</option>
+<option value="dp">Monster DP -20, 10 s</option>
+</select>
+<span aria-hidden="true" style="position: absolute; right: 12px; top: 14px; pointer-events: none; line-height: 0">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16">
+<path d="M3 6L8 11L13 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</svg>
+</span>
+</span>
+</div>
+</div>
+</div>
+<div style="padding: 12px 0px; border-top: 1px solid #34443C">
+<div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px">
+<span aria-hidden="true" style="flex: 0 0 auto; box-sizing: border-box; width: 44px; height: 44px; border: 1px dashed #6F8279; border-radius: 4px">
+</span>
+<span style="position: relative; display: block; min-width: 0px; flex: 1 1 0px">
+<select aria-label="Skill 6" style="box-sizing: border-box; min-height: 44px; border: 1px solid #6F8279; border-radius: 4px; background: #121917; color: #EEF3EF; font: 400 16px / 1.2 Barlow, sans-serif; width: 100%; height: 44px; padding: 0px 32px 0px 12px; appearance: none; text-overflow: ellipsis">
+<option value="" selected="">Pick a skill</option>
+<optgroup label="In this combo">
+<option value="SS" disabled="">Shadow Slash, tier 1</option>
+<option value="FB" disabled="">Fatal Blow, tier 2</option>
+<option value="RR">Red Rain, tier 2</option>
+<option value="SF">Shuriken Flight, tier 2</option>
+<option value="FC">Fox Claw, tier 2</option>
+<option value="BH" disabled="">Beheading the Dead, tier 2</option>
+<option value="BM">Black Moonlight, tier 2</option>
+<option value="M" disabled="">Shuriken Malice, tier 1</option>
+</optgroup>
+<optgroup label="Not in this combo">
+<option value="x1">Ankle Cutter, tier 2</option>
+<option value="x2" disabled="">Blade Spin, tier 2</option>
+<option value="x3">Crescent Slash, tier 2</option>
+<option value="x4">Cut Throat, tier 2</option>
+<option value="x5">Dark Frenzy, tier 2</option>
+<option value="x6">Floor Sweeping, tier 1</option>
+<option value="x7">Ghost Greeting, tier 2</option>
+<option value="x8">Ground Thrust, tier 2</option>
+<option value="x9">Shackles, tier 2</option>
+<option value="x10">Shadow Clone, tier 2</option>
+<option value="x11">Shadow Stomp, tier 2</option>
+<option value="x12">Smokescreen, tier 2</option>
+<option value="x13">Throwing Kick, tier 1</option>
+</optgroup>
+</select>
+<span aria-hidden="true" style="position: absolute; right: 12px; top: 14px; pointer-events: none; line-height: 0">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16">
+<path d="M3 6L8 11L13 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</svg>
+</span>
+</span>
+<span style="flex: 0 0 auto; width: 72px; text-align: right; line-height: 1.2">
+<span style="font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 18px; color: #A9B8B0">
+</span>
+</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0px, 1fr)); gap: 8px">
+<div style="display: flex; min-width: 0px; opacity: 0.5">
+<span style="position: relative; display: block; min-width: 0px; flex: 1 1 0px">
+<select aria-label="Skill 6, add-on 1" disabled="" style="box-sizing: border-box; min-height: 44px; border: 1px solid #6F8279; border-radius: 4px; background: #121917; color: #EEF3EF; font: 400 14px / 1.2 Barlow, sans-serif; width: 100%; height: 44px; padding: 0px 32px 0px 12px; appearance: none; text-overflow: ellipsis">
+<option value="" selected="">No add-on</option>
+<option value="cdmg">Critical hit damage +5%,  s</option>
+<option value="crit">Critical hit rate +30%,  s</option>
+<option value="back">Back attack damage +5%,  s</option>
+<option value="down">Down attack damage +5%,  s</option>
+<option value="air">Air attack damage +5%,  s</option>
+<option value="aspd">Attack speed +10%,  s</option>
+<option value="dp">Monster DP -20,  s</option>
+</select>
+<span aria-hidden="true" style="position: absolute; right: 12px; top: 14px; pointer-events: none; line-height: 0">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16">
+<path d="M3 6L8 11L13 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</svg>
+</span>
+</span>
+</div>
+<div style="display: flex; min-width: 0px; opacity: 0.5">
+<span style="position: relative; display: block; min-width: 0px; flex: 1 1 0px">
+<select aria-label="Skill 6, add-on 2" disabled="" style="box-sizing: border-box; min-height: 44px; border: 1px solid #6F8279; border-radius: 4px; background: #121917; color: #EEF3EF; font: 400 14px / 1.2 Barlow, sans-serif; width: 100%; height: 44px; padding: 0px 32px 0px 12px; appearance: none; text-overflow: ellipsis">
+<option value="" selected="">No add-on</option>
+<option value="cdmg">Critical hit damage +5%,  s</option>
+<option value="crit">Critical hit rate +30%,  s</option>
+<option value="back">Back attack damage +5%,  s</option>
+<option value="down">Down attack damage +5%,  s</option>
+<option value="air">Air attack damage +5%,  s</option>
+<option value="aspd">Attack speed +10%,  s</option>
+<option value="dp">Monster DP -20,  s</option>
+</select>
+<span aria-hidden="true" style="position: absolute; right: 12px; top: 14px; pointer-events: none; line-height: 0">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16">
+<path d="M3 6L8 11L13 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</svg>
+</span>
+</span>
+</div>
+</div>
+</div>
+<fieldset style="min-width: 0px; margin: 12px 0px 0px; padding: 0px; border: 0px">
+<legend style="padding: 0px; margin-bottom: 8px; line-height: 1.3">
+<span style="display: block; font-weight: 500">Always on</span>
+<span style="display: block; font-size: 14px; color: #A9B8B0; line-height: 1.35">Tick an add-on to keep it on all the time, even when the combo drops it.</span>
+</legend>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0px, 1fr)); gap: 8px">
+<label style="display: flex; align-items: center; gap: 12px; box-sizing: border-box; min-height: 44px; padding: 8px 12px; border: 1px solid #6F8279; border-radius: 4px; cursor: pointer; line-height: 1.3">
+<input type="checkbox" style="flex: 0 0 auto; width: 16px; height: 16px; margin: 0px; accent-color: #F2A93B">
+<span style="flex: 1 1 0%; min-width: 0px">
+<span style="display: block; overflow-wrap: anywhere">Monster DP -20</span>
+</span>
+<span style="flex: 0 0 auto; font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 18px; color: #EEF3EF">+4.5%</span>
+</label>
+<label style="display: flex; align-items: center; gap: 12px; box-sizing: border-box; min-height: 44px; padding: 8px 12px; border: 1px solid #F2A93B; border-radius: 4px; cursor: pointer; line-height: 1.3">
+<input type="checkbox" checked="" style="flex: 0 0 auto; width: 16px; height: 16px; margin: 0px; accent-color: #F2A93B">
+<span style="flex: 1 1 0%; min-width: 0px">
+<span style="display: block; overflow-wrap: anywhere">Attack speed +10%</span>
+</span>
+<span style="flex: 0 0 auto; font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 18px; color: #EEF3EF">+5.9%</span>
+</label>
+<label style="display: flex; align-items: center; gap: 12px; box-sizing: border-box; min-height: 44px; padding: 8px 12px; border: 1px solid #6F8279; border-radius: 4px; cursor: pointer; line-height: 1.3">
+<input type="checkbox" style="flex: 0 0 auto; width: 16px; height: 16px; margin: 0px; accent-color: #F2A93B">
+<span style="flex: 1 1 0%; min-width: 0px">
+<span style="display: block; overflow-wrap: anywhere">Critical hit rate +30%</span>
+</span>
+<span style="flex: 0 0 auto; font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 18px; color: #EEF3EF">+0.3%</span>
+</label>
+<label style="display: flex; align-items: center; gap: 12px; box-sizing: border-box; min-height: 44px; padding: 8px 12px; border: 1px solid #6F8279; border-radius: 4px; cursor: pointer; line-height: 1.3">
+<input type="checkbox" style="flex: 0 0 auto; width: 16px; height: 16px; margin: 0px; accent-color: #F2A93B">
+<span style="flex: 1 1 0%; min-width: 0px">
+<span style="display: block; overflow-wrap: anywhere">Critical hit damage +5%</span>
+</span>
+<span style="flex: 0 0 auto; font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 18px; color: #A9B8B0">+0.0%</span>
+</label>
+<label style="display: flex; align-items: center; gap: 12px; box-sizing: border-box; min-height: 44px; padding: 8px 12px; border: 1px solid #6F8279; border-radius: 4px; cursor: pointer; line-height: 1.3">
+<input type="checkbox" style="flex: 0 0 auto; width: 16px; height: 16px; margin: 0px; accent-color: #F2A93B">
+<span style="flex: 1 1 0%; min-width: 0px">
+<span style="display: block; overflow-wrap: anywhere">Back attack damage +5%</span>
+</span>
+<span style="flex: 0 0 auto; font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 18px; color: #A9B8B0">+0.0%</span>
+</label>
+<label style="display: flex; align-items: center; gap: 12px; box-sizing: border-box; min-height: 44px; padding: 8px 12px; border: 1px solid #6F8279; border-radius: 4px; cursor: pointer; line-height: 1.3">
+<input type="checkbox" style="flex: 0 0 auto; width: 16px; height: 16px; margin: 0px; accent-color: #F2A93B">
+<span style="flex: 1 1 0%; min-width: 0px">
+<span style="display: block; overflow-wrap: anywhere">Down attack damage +5%</span>
+</span>
+<span style="flex: 0 0 auto; font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 18px; color: #A9B8B0">+0.0%</span>
+</label>
+<label style="display: flex; align-items: center; gap: 12px; box-sizing: border-box; min-height: 44px; padding: 8px 12px; border: 1px solid #6F8279; border-radius: 4px; cursor: pointer; line-height: 1.3">
+<input type="checkbox" style="flex: 0 0 auto; width: 16px; height: 16px; margin: 0px; accent-color: #F2A93B">
+<span style="flex: 1 1 0%; min-width: 0px">
+<span style="display: block; overflow-wrap: anywhere">Air attack damage +5%</span>
+</span>
+<span style="flex: 0 0 auto; font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 18px; color: #A9B8B0">+0.0%</span>
+</label>
+</div>
+</fieldset>
+</section>
+</div>
+<div style="flex: 1.3 1 560px; min-width: 0px; max-width: 100%">
+<section aria-label="Equipment and buffs" style="background: #1C2622; border-radius: 6px; padding: 24px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px">
+<h2 style="margin: 0px; font: 600 22px / 1.2 'Barlow Condensed', Barlow, sans-serif">Equipment and buffs <span style="color: #A9B8B0">(10 on)</span>
+</h2>
+<button type="button" style="min-height: 44px; margin: -11px 0px; padding: 0px; border: 0px; background: none; color: #EEF3EF; font: 400 16px / 1 Barlow, sans-serif; text-decoration: underline; text-underline-offset: 3px">Untick all</button>
+</div>
+<p style="margin: 4px 0px 0px; font-size: 14px; color: #A9B8B0; line-height: 1.35">Tick what you have. The figure at the end of a row is what it adds to the damage per second. Gear and crystals show no AP, because your total AP already has it.</p>
+<fieldset style="min-width: 0px; margin: 24px 0px 0px; padding: 0px; border: 0px">
+<legend style="padding: 0px; margin-bottom: 8px; line-height: 1.3">
+<span style="font-weight: 500">Black Spirit's Rage and class buff</span> <span style="font-size: 14px; color: #A9B8B0; line-height: 1.35">Counted all the time. The class buff is up 30 s of every 180 s</span>
+</legend>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 8px">
+<label style="display: flex; align-items: center; gap: 12px; box-sizing: border-box; min-height: 60px; padding: 8px 12px; border: 1px solid #6F8279; border-radius: 4px; cursor: pointer; line-height: 1.3">
+<input type="checkbox" style="flex: 0 0 auto; width: 16px; height: 16px; margin: 0px; accent-color: #F2A93B">
+<span style="flex: 1 1 0%; min-width: 0px">
+<span style="display: block; overflow-wrap: anywhere">Black Spirit's Rage</span>
+<span style="display: block; font-size: 14px; color: #A9B8B0; line-height: 1.35">AP +30, Attack speed +25%, Critical hit rate +30%</span>
+</span>
+<span style="flex: 0 0 auto; font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 18px; color: #EEF3EF">+21.6%</span>
+</label>
+<label style="display: flex; align-items: center; gap: 12px; box-sizing: border-box; min-height: 60px; padding: 8px 12px; border: 1px solid #6F8279; border-radius: 4px; cursor: pointer; line-height: 1.3">
+<input type="checkbox" style="flex: 0 0 auto; width: 16px; height: 16px; margin: 0px; accent-color: #F2A93B">
+<span style="flex: 1 1 0%; min-width: 0px">
+<span style="display: block; overflow-wrap: anywhere">Prime: Malicious Cut</span>
+<span style="display: block; font-size: 14px; color: #A9B8B0; line-height: 1.35">AP +20, Critical hit rate +30%, Back attack damage +10%, Down attack damage +10%, Air attack damage +10%</span>
+</span>
+<span style="flex: 0 0 auto; font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 18px; color: #EEF3EF">+11.5%</span>
+</label>
+</div>
+</fieldset>
+<fieldset style="min-width: 0px; margin: 24px 0px 0px; padding: 0px; border: 0px">
+<legend style="padding: 0px; margin-bottom: 8px; line-height: 1.3">
+<span style="font-weight: 500">Meal</span> <span style="font-size: 14px; color: #A9B8B0; line-height: 1.35">One at a time</span>
+</legend>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 8px">
+<label style="display: flex; align-items: center; gap: 12px; box-sizing: border-box; min-height: 60px; padding: 8px 12px; border: 1px solid #F2A93B; border-radius: 4px; cursor: pointer; line-height: 1.3">
+<input type="checkbox" checked="" style="flex: 0 0 auto; width: 16px; height: 16px; margin: 0px; accent-color: #F2A93B">
+<span style="flex: 1 1 0%; min-width: 0px">
+<span style="display: block; overflow-wrap: anywhere">Simple Cron Meal</span>
+<span style="display: block; font-size: 14px; color: #A9B8B0; line-height: 1.35">AP +30, Critical hit damage +5%, Back attack damage +5%, Critical hit level +2, Attack speed level +2</span>
+</span>
+<span style="flex: 0 0 auto; font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 18px; color: #EEF3EF">+16.5%</span>
+</label>
+<label style="display: flex; align-items: center; gap: 12px; box-sizing: border-box; min-height: 60px; padding: 8px 12px; border: 1px solid #6F8279; border-radius: 4px; cursor: pointer; line-height: 1.3">
+<input type="checkbox" style="flex: 0 0 auto; width: 16px; height: 16px; margin: 0px; accent-color: #F2A93B">
+<span style="flex: 1 1 0%; min-width: 0px">
+<span style="display: block; overflow-wrap: anywhere">Exquisite Cron Meal</span>
+<span style="display: block; font-size: 14px; color: #A9B8B0; line-height: 1.35">AP +8, Critical hit damage +5%, Back attack damage +5%, Critical hit level +2, Attack speed level +2</span>
+</span>
+<span style="flex: 0 0 auto; font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 18px; color: #EEF3EF">+7.4%</span>
+</label>
+</div>
+</fieldset>
+<fieldset style="min-width: 0px; margin: 24px 0px 0px; padding: 0px; border: 0px">
+<legend style="padding: 0px; margin-bottom: 8px; line-height: 1.3">
+<span style="font-weight: 500">Draught</span> <span style="font-size: 14px; color: #A9B8B0; line-height: 1.35">One at a time</span>
+</legend>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 8px">
+<label style="display: flex; align-items: center; gap: 12px; box-sizing: border-box; min-height: 60px; padding: 8px 12px; border: 1px solid #6F8279; border-radius: 4px; cursor: pointer; line-height: 1.3">
+<input type="checkbox" style="flex: 0 0 auto; width: 16px; height: 16px; margin: 0px; accent-color: #F2A93B">
+<span style="flex: 1 1 0%; min-width: 0px">
+<span style="display: block; overflow-wrap: anywhere">Harmony Draught</span>
+<span style="display: block; font-size: 14px; color: #A9B8B0; line-height: 1.35">AP +13, All special attack damage +18%, Critical hit level +5, Attack speed level +5</span>
+</span>
+<span style="flex: 0 0 auto; font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 18px; color: #EEF3EF">+21.8%</span>
+</label>
+<label style="display: flex; align-items: center; gap: 12px; box-sizing: border-box; min-height: 60px; padding: 8px 12px; border: 1px solid #F2A93B; border-radius: 4px; cursor: pointer; line-height: 1.3">
+<input type="checkbox" checked="" style="flex: 0 0 auto; width: 16px; height: 16px; margin: 0px; accent-color: #F2A93B">
+<span style="flex: 1 1 0%; min-width: 0px">
+<span style="display: block; overflow-wrap: anywhere">Harmony Draught - Edania</span>
+<span style="display: block; font-size: 14px; color: #A9B8B0; line-height: 1.35">As Harmony Draught, AP in Edania +17</span>
+</span>
+<span style="flex: 0 0 auto; font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 18px; color: #EEF3EF">+29.7%</span>
+</label>
+<label style="display: flex; align-items: center; gap: 12px; box-sizing: border-box; min-height: 60px; padding: 8px 12px; border: 1px solid #6F8279; border-radius: 4px; cursor: pointer; line-height: 1.3">
+<input type="checkbox" style="flex: 0 0 auto; width: 16px; height: 16px; margin: 0px; accent-color: #F2A93B">
+<span style="flex: 1 1 0%; min-width: 0px">
+<span style="display: block; overflow-wrap: anywhere">Harmony Draught - Demihuman</span>
+<span style="display: block; font-size: 14px; color: #A9B8B0; line-height: 1.35">As Harmony Draught, AP against demihumans +15</span>
+</span>
+<span style="flex: 0 0 auto; font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 18px; color: #EEF3EF">+21.8%</span>
+</label>
+<label style="display: flex; align-items: center; gap: 12px; box-sizing: border-box; min-height: 60px; padding: 8px 12px; border: 1px solid #6F8279; border-radius: 4px; cursor: pointer; line-height: 1.3">
+<input type="checkbox" style="flex: 0 0 auto; width: 16px; height: 16px; margin: 0px; accent-color: #F2A93B">
+<span style="flex: 1 1 0%; min-width: 0px">
+<span style="display: block; overflow-wrap: anywhere">Harmony Draught - Human</span>
+<span style="display: block; font-size: 14px; color: #A9B8B0; line-height: 1.35">As Harmony Draught, AP against humans +11</span>
+</span>
+<span style="flex: 0 0 auto; font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 18px; color: #EEF3EF">+21.8%</span>
+</label>
+<label style="display: flex; align-items: center; gap: 12px; box-sizing: border-box; min-height: 60px; padding: 8px 12px; border: 1px solid #6F8279; border-radius: 4px; cursor: pointer; line-height: 1.3">
+<input type="checkbox" style="flex: 0 0 auto; width: 16px; height: 16px; margin: 0px; accent-color: #F2A93B">
+<span style="flex: 1 1 0%; min-width: 0px">
+<span style="display: block; overflow-wrap: anywhere">Harmony Draught - Kamasylvia</span>
+<span style="display: block; font-size: 14px; color: #A9B8B0; line-height: 1.35">As Harmony Draught, AP against Kamasylvians +17</span>
+</span>
+<span style="flex: 0 0 auto; font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 18px; color: #EEF3EF">+21.8%</span>
+</label>
+<label style="display: flex; align-items: center; gap: 12px; box-sizing: border-box; min-height: 60px; padding: 8px 12px; border: 1px solid #6F8279; border-radius: 4px; cursor: pointer; line-height: 1.3">
+<input type="checkbox" style="flex: 0 0 auto; width: 16px; height: 16px; margin: 0px; accent-color: #F2A93B">
+<span style="flex: 1 1 0%; min-width: 0px">
+<span style="display: block; overflow-wrap: anywhere">Frenzy Draught</span>
+<span style="display: block; font-size: 14px; color: #A9B8B0; line-height: 1.35">AP +30, Critical hit damage +10%</span>
+</span>
+<span style="flex: 0 0 auto; font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 18px; color: #EEF3EF">+16.0%</span>
+</label>
+<label style="display: flex; align-items: center; gap: 12px; box-sizing: border-box; min-height: 60px; padding: 8px 12px; border: 1px solid #6F8279; border-radius: 4px; cursor: pointer; line-height: 1.3">
+<input type="checkbox" style="flex: 0 0 auto; width: 16px; height: 16px; margin: 0px; accent-color: #F2A93B">
+<span style="flex: 1 1 0%; min-width: 0px">
+<span style="display: block; overflow-wrap: anywhere">Frenzy Draught of Corruption</span>
+<span style="display: block; font-size: 14px; color: #A9B8B0; line-height: 1.35">AP +35, Critical hit damage +10%</span>
+</span>
+<span style="flex: 0 0 auto; font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 18px; color: #EEF3EF">+18.0%</span>
+</label>
+</div>
+</fieldset>
+<fieldset style="min-width: 0px; margin: 24px 0px 0px; padding: 0px; border: 0px">
+<legend style="padding: 0px; margin-bottom: 8px; line-height: 1.3">
+<span style="font-weight: 500">Perfume</span> <span style="font-size: 14px; color: #A9B8B0; line-height: 1.35">One at a time</span>
+</legend>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 8px">
+<label style="display: flex; align-items: center; gap: 12px; box-sizing: border-box; min-height: 60px; padding: 8px 12px; border: 1px solid #F2A93B; border-radius: 4px; cursor: pointer; line-height: 1.3">
+<input type="checkbox" checked="" style="flex: 0 0 auto; width: 16px; height: 16px; margin: 0px; accent-color: #F2A93B">
+<span style="flex: 1 1 0%; min-width: 0px">
+<span style="display: block; overflow-wrap: anywhere">Perfume of Envy</span>
+<span style="display: block; font-size: 14px; color: #A9B8B0; line-height: 1.35">AP +25, Attack speed level +5</span>
+</span>
+<span style="flex: 0 0 auto; font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 18px; color: #EEF3EF">+9.8%</span>
+</label>
+<label style="display: flex; align-items: center; gap: 12px; box-sizing: border-box; min-height: 60px; padding: 8px 12px; border: 1px solid #6F8279; border-radius: 4px; cursor: pointer; line-height: 1.3">
+<input type="checkbox" style="flex: 0 0 auto; width: 16px; height: 16px; margin: 0px; accent-color: #F2A93B">
+<span style="flex: 1 1 0%; min-width: 0px">
+<span style="display: block; overflow-wrap: anywhere">Perfume of Courage</span>
+<span style="display: block; font-size: 14px; color: #A9B8B0; line-height: 1.35">AP +20, Attack speed level +5</span>
+</span>
+<span style="flex: 0 0 auto; font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 18px; color: #EEF3EF">+7.8%</span>
+</label>
+<label style="display: flex; align-items: center; gap: 12px; box-sizing: border-box; min-height: 60px; padding: 8px 12px; border: 1px solid #6F8279; border-radius: 4px; cursor: pointer; line-height: 1.3">
+<input type="checkbox" style="flex: 0 0 auto; width: 16px; height: 16px; margin: 0px; accent-color: #F2A93B">
+<span style="flex: 1 1 0%; min-width: 0px">
+<span style="display: block; overflow-wrap: anywhere">Perfume of Tenacity</span>
+<span style="display: block; font-size: 14px; color: #A9B8B0; line-height: 1.35">AP +15, Back attack damage +10%, Down attack damage +10%, Air attack damage +10%</span>
+</span>
+<span style="flex: 0 0 auto; font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 18px; color: #EEF3EF">+10.7%</span>
+</label>
+<label style="display: flex; align-items: center; gap: 12px; box-sizing: border-box; min-height: 60px; padding: 8px 12px; border: 1px solid #6F8279; border-radius: 4px; cursor: pointer; line-height: 1.3">
+<input type="checkbox" style="flex: 0 0 auto; width: 16px; height: 16px; margin: 0px; accent-color: #F2A93B">
+<span style="flex: 1 1 0%; min-width: 0px">
+<span style="display: block; overflow-wrap: anywhere">Perfume of Deep Sea</span>
+<span style="display: block; font-size: 14px; color: #A9B8B0; line-height: 1.35">AP +10, Back attack damage +10%, Down attack damage +10%, Air attack damage +10%</span>
+</span>
+<span style="flex: 0 0 auto; font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 18px; color: #EEF3EF">+8.6%</span>
+</label>
+</div>
+</fieldset>
+<fieldset style="min-width: 0px; margin: 24px 0px 0px; padding: 0px; border: 0px">
+<legend style="padding: 0px; margin-bottom: 8px; line-height: 1.3">
+<span style="font-weight: 500">Villa, church and furniture</span> <span style="font-size: 14px; color: #A9B8B0; line-height: 1.35">
+</span>
+</legend>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 8px">
+<label style="display: flex; align-items: center; gap: 12px; box-sizing: border-box; min-height: 60px; padding: 8px 12px; border: 1px solid #F2A93B; border-radius: 4px; cursor: pointer; line-height: 1.3">
+<input type="checkbox" checked="" style="flex: 0 0 auto; width: 16px; height: 16px; margin: 0px; accent-color: #F2A93B">
+<span style="flex: 1 1 0%; min-width: 0px">
+<span style="display: block; overflow-wrap: anywhere">Villa buff</span>
+<span style="display: block; font-size: 14px; color: #A9B8B0; line-height: 1.35">AP +10</span>
+</span>
+<span style="flex: 0 0 auto; font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 18px; color: #EEF3EF">+3.7%</span>
+</label>
+<label style="display: flex; align-items: center; gap: 12px; box-sizing: border-box; min-height: 60px; padding: 8px 12px; border: 1px solid #F2A93B; border-radius: 4px; cursor: pointer; line-height: 1.3">
+<input type="checkbox" checked="" style="flex: 0 0 auto; width: 16px; height: 16px; margin: 0px; accent-color: #F2A93B">
+<span style="flex: 1 1 0%; min-width: 0px">
+<span style="display: block; overflow-wrap: anywhere">Church buff</span>
+<span style="display: block; font-size: 14px; color: #A9B8B0; line-height: 1.35">AP +8</span>
+</span>
+<span style="flex: 0 0 auto; font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 18px; color: #EEF3EF">+2.9%</span>
+</label>
+<label style="display: flex; align-items: center; gap: 12px; box-sizing: border-box; min-height: 60px; padding: 8px 12px; border: 1px solid #6F8279; border-radius: 4px; cursor: pointer; line-height: 1.3">
+<input type="checkbox" style="flex: 0 0 auto; width: 16px; height: 16px; margin: 0px; accent-color: #F2A93B">
+<span style="flex: 1 1 0%; min-width: 0px">
+<span style="display: block; overflow-wrap: anywhere">AP furniture</span>
+<span style="display: block; font-size: 14px; color: #A9B8B0; line-height: 1.35">AP +15</span>
+</span>
+<span style="flex: 0 0 auto; font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 18px; color: #EEF3EF">+5.4%</span>
+</label>
+</div>
+</fieldset>
+<fieldset style="min-width: 0px; margin: 24px 0px 0px; padding: 0px; border: 0px">
+<legend style="padding: 0px; margin-bottom: 8px; line-height: 1.3">
+<span style="font-weight: 500">Alchemy stone</span> <span style="font-size: 14px; color: #A9B8B0; line-height: 1.35">One at a time</span>
+</legend>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 8px">
+<label style="display: flex; align-items: center; gap: 12px; box-sizing: border-box; min-height: 60px; padding: 8px 12px; border: 1px solid #F2A93B; border-radius: 4px; cursor: pointer; line-height: 1.3">
+<input type="checkbox" checked="" style="flex: 0 0 auto; width: 16px; height: 16px; margin: 0px; accent-color: #F2A93B">
+<span style="flex: 1 1 0%; min-width: 0px">
+<span style="display: block; overflow-wrap: anywhere">Vell's Heart</span>
+<span style="display: block; font-size: 14px; color: #A9B8B0; line-height: 1.35">Attack speed +5%</span>
+</span>
+<span style="flex: 0 0 auto; font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 18px; color: #EEF3EF">+2.9%</span>
+</label>
+<label style="display: flex; align-items: center; gap: 12px; box-sizing: border-box; min-height: 60px; padding: 8px 12px; border: 1px solid #6F8279; border-radius: 4px; cursor: pointer; line-height: 1.3">
+<input type="checkbox" style="flex: 0 0 auto; width: 16px; height: 16px; margin: 0px; accent-color: #F2A93B">
+<span style="flex: 1 1 0%; min-width: 0px">
+<span style="display: block; overflow-wrap: anywhere">Resplendent Vell's Heart</span>
+<span style="display: block; font-size: 14px; color: #A9B8B0; line-height: 1.35">Attack speed +6%</span>
+</span>
+<span style="flex: 0 0 auto; font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 18px; color: #EEF3EF">+3.5%</span>
+</label>
+<label style="display: flex; align-items: center; gap: 12px; box-sizing: border-box; min-height: 60px; padding: 8px 12px; border: 1px solid #6F8279; border-radius: 4px; cursor: pointer; line-height: 1.3">
+<input type="checkbox" style="flex: 0 0 auto; width: 16px; height: 16px; margin: 0px; accent-color: #F2A93B">
+<span style="flex: 1 1 0%; min-width: 0px">
+<span style="display: block; overflow-wrap: anywhere">Splendid Vell's Heart</span>
+<span style="display: block; font-size: 14px; color: #A9B8B0; line-height: 1.35">Attack speed +8%</span>
+</span>
+<span style="flex: 0 0 auto; font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 18px; color: #EEF3EF">+4.6%</span>
+</label>
+<label style="display: flex; align-items: center; gap: 12px; box-sizing: border-box; min-height: 60px; padding: 8px 12px; border: 1px solid #6F8279; border-radius: 4px; cursor: pointer; line-height: 1.3">
+<input type="checkbox" style="flex: 0 0 auto; width: 16px; height: 16px; margin: 0px; accent-color: #F2A93B">
+<span style="flex: 1 1 0%; min-width: 0px">
+<span style="display: block; overflow-wrap: anywhere">Shining Vell's Heart</span>
+<span style="display: block; font-size: 14px; color: #A9B8B0; line-height: 1.35">Attack speed +10%</span>
+</span>
+<span style="flex: 0 0 auto; font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 18px; color: #EEF3EF">+5.7%</span>
+</label>
+</div>
+</fieldset>
+<fieldset style="min-width: 0px; margin: 24px 0px 0px; padding: 0px; border: 0px">
+<legend style="padding: 0px; margin-bottom: 8px; line-height: 1.3">
+<span style="font-weight: 500">Damage crystals</span> <span style="font-size: 14px; color: #A9B8B0; line-height: 1.35">One pair at a time</span>
+</legend>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 8px">
+<label style="display: flex; align-items: center; gap: 12px; box-sizing: border-box; min-height: 60px; padding: 8px 12px; border: 1px solid #F2A93B; border-radius: 4px; cursor: pointer; line-height: 1.3">
+<input type="checkbox" checked="" style="flex: 0 0 auto; width: 16px; height: 16px; margin: 0px; accent-color: #F2A93B">
+<span style="flex: 1 1 0%; min-width: 0px">
+<span style="display: block; overflow-wrap: anywhere">2 Corrupted Magic Crystals</span>
+<span style="display: block; font-size: 14px; color: #A9B8B0; line-height: 1.35">Critical hit damage +22%</span>
+</span>
+<span style="flex: 0 0 auto; font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 18px; color: #EEF3EF">+7.9%</span>
+</label>
+<label style="display: flex; align-items: center; gap: 12px; box-sizing: border-box; min-height: 60px; padding: 8px 12px; border: 1px solid #6F8279; border-radius: 4px; cursor: pointer; line-height: 1.3">
+<input type="checkbox" style="flex: 0 0 auto; width: 16px; height: 16px; margin: 0px; accent-color: #F2A93B">
+<span style="flex: 1 1 0%; min-width: 0px">
+<span style="display: block; overflow-wrap: anywhere">2 Covert Dark Crystals</span>
+<span style="display: block; font-size: 14px; color: #A9B8B0; line-height: 1.35">Back attack damage +24%</span>
+</span>
+<span style="flex: 0 0 auto; font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 18px; color: #EEF3EF">+10.9%</span>
+</label>
+</div>
+</fieldset>
+<fieldset style="min-width: 0px; margin: 24px 0px 0px; padding: 0px; border: 0px">
+<legend style="padding: 0px; margin-bottom: 8px; line-height: 1.3">
+<span style="font-weight: 500">Other crystals</span> <span style="font-size: 14px; color: #A9B8B0; line-height: 1.35">
+</span>
+</legend>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 8px">
+<label style="display: flex; align-items: center; gap: 12px; box-sizing: border-box; min-height: 60px; padding: 8px 12px; border: 1px solid #F2A93B; border-radius: 4px; cursor: pointer; line-height: 1.3">
+<input type="checkbox" checked="" style="flex: 0 0 auto; width: 16px; height: 16px; margin: 0px; accent-color: #F2A93B">
+<span style="flex: 1 1 0%; min-width: 0px">
+<span style="display: block; overflow-wrap: anywhere">2 Crystals of Void - Ah'krad</span>
+<span style="display: block; font-size: 14px; color: #A9B8B0; line-height: 1.35">Attack speed +2%</span>
+</span>
+<span style="flex: 0 0 auto; font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 18px; color: #EEF3EF">+1.2%</span>
+</label>
+<label style="display: flex; align-items: center; gap: 12px; box-sizing: border-box; min-height: 60px; padding: 8px 12px; border: 1px solid #6F8279; border-radius: 4px; cursor: pointer; line-height: 1.3">
+<input type="checkbox" style="flex: 0 0 auto; width: 16px; height: 16px; margin: 0px; accent-color: #F2A93B">
+<span style="flex: 1 1 0%; min-width: 0px">
+<span style="display: block; overflow-wrap: anywhere">2 Glorious Crystals of Gallantry - Olucas</span>
+<span style="display: block; font-size: 14px; color: #A9B8B0; line-height: 1.35">Attack speed +2%</span>
+</span>
+<span style="flex: 0 0 auto; font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 18px; color: #EEF3EF">+1.1%</span>
+</label>
+<label style="display: flex; align-items: center; gap: 12px; box-sizing: border-box; min-height: 60px; padding: 8px 12px; border: 1px solid #F2A93B; border-radius: 4px; cursor: pointer; line-height: 1.3">
+<input type="checkbox" checked="" style="flex: 0 0 auto; width: 16px; height: 16px; margin: 0px; accent-color: #F2A93B">
+<span style="flex: 1 1 0%; min-width: 0px">
+<span style="display: block; overflow-wrap: anywhere">2 Fused Crystals of Decimation</span>
+<span style="display: block; font-size: 14px; color: #A9B8B0; line-height: 1.35">Back attack damage +3%</span>
+</span>
+<span style="flex: 0 0 auto; font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 18px; color: #EEF3EF">+1.4%</span>
+</label>
+<label style="display: flex; align-items: center; gap: 12px; box-sizing: border-box; min-height: 60px; padding: 8px 12px; border: 1px solid #F2A93B; border-radius: 4px; cursor: pointer; line-height: 1.3">
+<input type="checkbox" checked="" style="flex: 0 0 auto; width: 16px; height: 16px; margin: 0px; accent-color: #F2A93B">
+<span style="flex: 1 1 0%; min-width: 0px">
+<span style="display: block; overflow-wrap: anywhere">Girin's Tear</span>
+<span style="display: block; font-size: 14px; color: #A9B8B0; line-height: 1.35">All special attack damage +1%</span>
+</span>
+<span style="flex: 0 0 auto; font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 18px; color: #EEF3EF">+0.8%</span>
+</label>
+</div>
+</fieldset>
+<fieldset style="min-width: 0px; margin: 24px 0px 0px; padding: 0px; border: 0px">
+<legend style="padding: 0px; margin-bottom: 8px; line-height: 1.3">
+<span style="font-weight: 500">Lightstone set</span> <span style="font-size: 14px; color: #A9B8B0; line-height: 1.35">One at a time. The set and its amplified lightstones together</span>
+</legend>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 8px">
+<label style="display: flex; align-items: center; gap: 12px; box-sizing: border-box; min-height: 60px; padding: 8px 12px; border: 1px solid #6F8279; border-radius: 4px; cursor: pointer; line-height: 1.3">
+<input type="checkbox" style="flex: 0 0 auto; width: 16px; height: 16px; margin: 0px; accent-color: #F2A93B">
+<span style="flex: 1 1 0%; min-width: 0px">
+<span style="display: block; overflow-wrap: anywhere">Vicious Shadows</span>
+<span style="display: block; font-size: 14px; color: #A9B8B0; line-height: 1.35">Back attack damage +6.5%, Critical hit damage +3.5%</span>
+</span>
+<span style="flex: 0 0 auto; font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 18px; color: #EEF3EF">+4.1%</span>
+</label>
+<label style="display: flex; align-items: center; gap: 12px; box-sizing: border-box; min-height: 60px; padding: 8px 12px; border: 1px solid #6F8279; border-radius: 4px; cursor: pointer; line-height: 1.3">
+<input type="checkbox" style="flex: 0 0 auto; width: 16px; height: 16px; margin: 0px; accent-color: #F2A93B">
+<span style="flex: 1 1 0%; min-width: 0px">
+<span style="display: block; overflow-wrap: anywhere">All-Out-Attack</span>
+<span style="display: block; font-size: 14px; color: #A9B8B0; line-height: 1.35">Critical hit damage +6%</span>
+</span>
+<span style="flex: 0 0 auto; font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 18px; color: #EEF3EF">+2.0%</span>
+</label>
+<label style="display: flex; align-items: center; gap: 12px; box-sizing: border-box; min-height: 60px; padding: 8px 12px; border: 1px solid #6F8279; border-radius: 4px; cursor: pointer; line-height: 1.3">
+<input type="checkbox" style="flex: 0 0 auto; width: 16px; height: 16px; margin: 0px; accent-color: #F2A93B">
+<span style="flex: 1 1 0%; min-width: 0px">
+<span style="display: block; overflow-wrap: anywhere">Deathblow</span>
+<span style="display: block; font-size: 14px; color: #A9B8B0; line-height: 1.35">Critical hit rate +16%</span>
+</span>
+<span style="flex: 0 0 auto; font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 18px; color: #EEF3EF">+0.3%</span>
+</label>
+<label style="display: flex; align-items: center; gap: 12px; box-sizing: border-box; min-height: 60px; padding: 8px 12px; border: 1px solid #6F8279; border-radius: 4px; cursor: pointer; line-height: 1.3">
+<input type="checkbox" style="flex: 0 0 auto; width: 16px; height: 16px; margin: 0px; accent-color: #F2A93B">
+<span style="flex: 1 1 0%; min-width: 0px">
+<span style="display: block; overflow-wrap: anywhere">Target Openings</span>
+<span style="display: block; font-size: 14px; color: #A9B8B0; line-height: 1.35">Critical hit damage +6.5%</span>
+</span>
+<span style="flex: 0 0 auto; font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 18px; color: #EEF3EF">+2.2%</span>
+</label>
+<label style="display: flex; align-items: center; gap: 12px; box-sizing: border-box; min-height: 60px; padding: 8px 12px; border: 1px solid #6F8279; border-radius: 4px; cursor: pointer; line-height: 1.3">
+<input type="checkbox" style="flex: 0 0 auto; width: 16px; height: 16px; margin: 0px; accent-color: #F2A93B">
+<span style="flex: 1 1 0%; min-width: 0px">
+<span style="display: block; overflow-wrap: anywhere">Crocodiles Tooth</span>
+<span style="display: block; font-size: 14px; color: #A9B8B0; line-height: 1.35">Down attack damage +6.5%, Critical hit damage +3.5%</span>
+</span>
+<span style="flex: 0 0 auto; font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 18px; color: #EEF3EF">+1.2%</span>
+</label>
+</div>
+</fieldset>
+<p style="margin: 24px 0px 0px; padding-top: 12px; border-top: 1px solid #34443C; font-size: 14px; color: #A9B8B0; line-height: 1.35">Attack speed and critical hit levels come from the choice under Your stats, so a consumable's levels do not change the figure at the end of its row.</p>
+</section>
+</div>
+</div>
+</main>
+</div>
+</body>
+</html>

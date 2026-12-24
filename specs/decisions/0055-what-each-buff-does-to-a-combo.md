@@ -1,9 +1,8 @@
 # 0055: What each buff does to a combo, and the two toggles
 
-Status: proposed
+Status: accepted
 Date: 2026-12-23
-Decided by: project owner (answers of 2026-12-23; this record written by the
-agent, waiting for the owner's acceptance)
+Decided by: project owner (answers of 2026-12-23; accepted 2026-12-24)
 
 ## Context
 
@@ -31,7 +30,7 @@ applies: Black Spirit's Rage (BSR) and the long buff each class has.
 6. **Adding up.** The same buff from two normal skills does not add up: the
    higher counts. BSR and the class buff add to everything, also to each other.
    This is the owner's experience, not tested, and the game's files disagree for
-   attack speed: see Open point.
+   attack speed: see "What the game's files say".
 7. **Both toggles start off and are not saved with the combo.** For now: this
    may change.
 8. **A combo may break or wait longer with a toggle on,** since a faster combo
@@ -42,7 +41,7 @@ same kind from skills only the higher counts) does not hold for BSR and the
 class buff; point 8 of [0039](0039-how-the-combo-builder-checks-a-combo.md)
 gets point 5 above for "Already up when the combo starts".
 
-## Open point, for the owner
+## What the game's files say
 
 In the game's files every buff has a stacking group, and of two buffs of one
 group only the higher level stays
@@ -56,7 +55,8 @@ group only the higher level stays
 
 It matters: with BSR, Ninja is at +80% if they add up and at +65% if not, and C1
 breaks at step 20 only in the first case. How the program reads these fields was
-not tested in the game. Until the owner decides, the specs follow point 6.
+not tested in the game. The owner accepted point 6 knowing this (2026-12-24); a
+recording could still show otherwise ([class-buffs.md](../../docs/research/damage/class-buffs.md), "To settle it").
 
 ## Alternatives considered
 

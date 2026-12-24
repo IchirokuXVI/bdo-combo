@@ -24,7 +24,7 @@ screen needs. Where a mock and a decision disagree, the decision wins.
 | Combo and layout page | Layout or placeholder, showing every slot and able to zoom and move, its controls and menu; Combo tab and Layout tab; quickslot keys; building a layout; opening the combo in the builder | 0013, 0014, 0015, 0020, 0030, 0037 |
 | Layout on the full screen | The layout and the play controls; the only way to see it on a phone. Also opened from a layout's card, with no play controls | 0013, 0017, 0054 |
 | Library (saved items) | Everything the user saved; filter by class and character; apply layout; create a new layout or combo; the state of the copy in the game's folder; Characters and Backups; the layouts saved in the game | 0012, 0032, 0033, 0034, 0054 |
-| Combo builder | Build a combo or edit an existing one, for any class | 0013, 0016, 0039, 0040 |
+| Combo builder | Build a combo or edit an existing one, for any class; Combo tab and Parameters tab (not built) | 0013, 0016, 0039, 0040, 0053, 0058, 0059 |
 | Skills | Every skill of a class: damage, effects, frames, cancels, pieces and buffs, with the values we changed marked; and a page with all our changes. See "Skills" | 0047, 0048, 0049, 0056 |
 
 | Dialog | Asks |
@@ -492,6 +492,32 @@ effects, with no "OK" or "Problem":
 | "Pairs not sure" | a counted skill leaves into the next one by a way with `unsure` | "1 pair is not sure." or "3 pairs are not sure." |
 
 The page of a combo and the cards do not say either.
+
+### Parameters
+
+Mocks 98 to 103, and 112 for the states of the figures, approved by the owner on
+2026-12-24. Not built. What the figures count is in decisions
+[0058](decisions/0058-parameters-typed-before-consumables.md) and
+[0059](decisions/0059-how-skill-add-ons-count.md).
+
+| Part | Detail |
+|---|---|
+| Place | a second tab of the combo builder, after Combo. The panel with the figures is above both tabs, and stays in view on a wide window while the parameters change |
+| Figures | "DPS (%/s)"; "Damage per second" and "Damage of one pass" only when AP and monster are given; "Duration"; "Attack speed needed". Under them only the zone and the AP used: "Hermesia Castle, 2,213 AP"; with a custom DP, "Monster with 1,900 DP, 2,213 AP" |
+| Attack speed does not fit | "Too fast for this combo.", with the user's attack speed, the skill and step that is not ready, and the attack speed the figures are for; "Too slow for this combo.", with the buff that runs out and the step. On a card only the first words and "You have 75%." (mock 112) |
+| Loop | the repeating pass first, then "DPS (%/s), first pass" |
+| Other places | cards, the order by DPS, the damage chart and the steps table show `%/s`, never damage. A combo's own page shows damage as the builder does |
+| Saving | a combo can be saved when it works at some attack speed, also when that is not the user's |
+| Monster | one field, "Select a grind zone or input a custom DP". Words search the zone's name and the type of monster; a number searches monster DP. From 100 up the first choice is "Use 1,900 as a custom DP"; from 1,000 up the six nearest zones follow, below that the zones whose DP starts with the number. A row has the zone, its type of monster, "Monster DP" and "AP Cap". Only zones with an AP Cap over 1,000 |
+| Monster, no match | "None has that name. Type a number to use it as the monster's DP." |
+| Monster, line under the field | how much AP gets through, AP over the AP Cap, "Too weak for this monster.", or "Check your AP.", as mock 102 |
+| Your stats | the warning about total AP; attack speed level and critical hit rate level, 0 to 5; then one row for each stat with "Yours", "Added" and "Used". Special attacks and the share of hits that are special attacks have their own groups. An empty field shows the typical value in grey |
+| Skill add-ons | six rows: the skill's icon, the skill with its tier, two add-ons with their seconds, and what they add to the damage per second. All skill fields have one width. The list has two groups, "In this combo" and "Not in this combo"; a skill picked in another row is "not available". A skill outside the combo says "Not in this combo" in place of the figure. Under the rows, "Always on" has one tick for each add-on |
+| Equipment and buffs | ticks in groups, each with what it gives and what it adds to the damage per second. Where a group says "One at a time" or "One pair at a time", a tick takes the other away |
+| Black Spirit's Rage and class buff | the first group of ticks, off at the start: "Counted all the time. The class buff is up 30 s of every 180 s". The class buff has the name of its skill |
+| "Untick all" | clears Equipment and buffs only, not "Always on" |
+| Words | Back attack, Down attack, Air attack, Monster DP, AP Cap |
+| Phone | one column in the order Monster, Your stats, Skill add-ons, Equipment and buffs (mock 103) |
 
 ### Saving and opening
 
