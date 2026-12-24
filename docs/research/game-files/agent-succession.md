@@ -38,7 +38,7 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 
 | skill | name | what | values | reason |
 |---|---|---|---|---|
-| 9871 | Absolute: Firearms Mastery | damage only in ours | | replaced here by 9870 Firearms Mastery X |
+| 9870 | Firearms Mastery X | damage only in ours | | replaced here by 9871 Absolute: Firearms Mastery |
 | 9874 | Mozambique Drill III | damage only in ours | | replaced here by 7988 Prime: Mozambique Drill |
 | 9875 | Absolute: Mozambique Drill | damage only in ours | | replaced here by 7988 Prime: Mozambique Drill |
 | 9878 | Concealed Weapon III | damage only in ours | | replaced here by 7986 Prime: Concealed Weapon |
@@ -47,22 +47,22 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 9884 | Absolute: Run 'N Gun | damage only in ours | | replaced here by 7987 Prime: Run 'N Gun |
 | 9887 | Reaper's Barrage III | damage only in ours | | replaced here by 7984 Prime: Reaper's Barrage III |
 | 9888 | Absolute: Reaper's Barrage | damage only in ours | | replaced here by 7984 Prime: Reaper's Barrage III |
-| 9891 | Absolute: Spin Kick | damage only in ours | | replaced here by 9890 Spin Kick II |
+| 9890 | Spin Kick II | damage only in ours | | replaced here by 9891 Absolute: Spin Kick |
 | 9897 | Suppressive Shot III | damage only in ours | | replaced here by 7985 Prime: Suppressive Shot |
 | 9898 | Absolute: Suppressive Shot | damage only in ours | | replaced here by 7985 Prime: Suppressive Shot |
 | 9901 | Bulletstorm III | damage only in ours | | replaced here by 7971 Prime: Bulletstorm IV |
 | 9902 | Absolute: Bulletstorm | damage only in ours | | replaced here by 7971 Prime: Bulletstorm IV |
 | 9905 | Last Words III | damage only in ours | | replaced here by 7967 Prime: Last Words IV |
 | 9906 | Absolute: Last Words | damage only in ours | | replaced here by 7967 Prime: Last Words IV |
-| 9909 | Absolute: Pistol Whip | damage only in ours | | replaced here by 9908 Pistol Whip II |
+| 9908 | Pistol Whip II | damage only in ours | | replaced here by 9909 Absolute: Pistol Whip |
 | 9912 | Reaper's Mercy III | damage only in ours | | replaced here by 7991 Prime: Reaper's Mercy |
 | 9913 | Absolute: Reaper's Mercy | damage only in ours | | replaced here by 7991 Prime: Reaper's Mercy |
 | 9919 | Death Comes Spinnin' III | damage only in ours | | replaced here by 7989 Prime: Death Comes Spinnin' |
 | 9920 | Absolute: Death Comes Spinnin' | damage only in ours | | replaced here by 7989 Prime: Death Comes Spinnin' |
-| 9924 | Absolute: Mayhem | damage only in ours | | replaced here by 9923 Mayhem III |
+| 9923 | Mayhem III | damage only in ours | | replaced here by 9924 Absolute: Mayhem |
 | 9927 | Death Ring III | damage only in ours | | replaced here by 7975 Prime: Death Ring IV |
 | 9928 | Absolute: Death Ring | damage only in ours | | replaced here by 7975 Prime: Death Ring IV |
-| 9931 | Absolute: Evasive Detonation | damage only in ours | | replaced here by 9930 Evasive Detonation II |
+| 9930 | Evasive Detonation II | damage only in ours | | replaced here by 9931 Absolute: Evasive Detonation |
 | 9934 | Scatterin' Hell III | damage only in ours | | replaced here by 7978 Prime: Scatterin' Hell III |
 | 9935 | Absolute: Scatterin' Hell | damage only in ours | | replaced here by 7978 Prime: Scatterin' Hell III |
 | 9941 | Demolition Operation III | damage only in ours | | replaced here by 7981 Prime: Demolition Operation III |
@@ -73,9 +73,11 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 
 Conditions that could not be judged, by the pairs that need them: `IsArousalCheck == 1` 1.
 
-Leaps, taken to land on level ground: 7981 Prime: Demolition Operation III, 7989 Prime: Death Comes Spinnin', 9923 Mayhem III.
+Leaps, taken to land on level ground: 7981 Prime: Demolition Operation III, 7989 Prime: Death Comes Spinnin', 9924 Absolute: Mayhem.
 
 Skills that no key starts, with the skills that start them: 9985 Prime: Hexround Reaper (1818% x1, 2836% x1, 4545% x1; hits not explained) by Prime: Reaper's Barrage III, Prime: Suppressive Shot, Prime: Run 'N Gun, Prime: Mozambique Drill, Prime: Reaper's Mercy, Flow: Dash 'N Fire, Sin, Penance.
+
+9985 Prime: Hexround Reaper (1818% x1, 2836% x1, 4545% x1) adds attacks to: Prime: Reaper's Barrage III, Prime: Suppressive Shot, Prime: Run 'N Gun, Prime: Mozambique Drill, Prime: Reaper's Mercy, Sin, Penance.
 
 ## Skills with damage
 
@@ -100,11 +102,11 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 9137 | Wraith Scythe Mastery V | 0 | 1872% x1, 1872% x1, 1872% x1, 1872% x1, 1872% x1, 1872% x1, 1872% x2, 1872% x1, 1872% x1, 1872% x1, 1872% x2 | same, with a key held or pressed | 145, 162 |
 | 9164 | Grim Reaper's Judgment | 8 | 16312% x2 | same | 327, 309, 250 |
 | 9171 | Death's Clutches | 7 | 5108% x1, 8808% x2 | same | 224, 247, 240, 217 |
-| 9870 | Firearms Mastery X | 0 | 3036% x1 | same | 99 |
-| 9890 | Spin Kick II | 4 | 2026% x1 | same, with every max used | 92 |
-| 9908 | Pistol Whip II | 3 | 1711% x1 | same, with every max used | 127, 119 |
-| 9923 | Mayhem III | 8 | 2610% x1 | same, with every max used | 257, 247, 253 |
-| 9930 | Evasive Detonation II | 5 | 3339% x1 | same | 133 |
+| 9871 | Absolute: Firearms Mastery | 0 | 3572% x1 | same | 99 |
+| 9891 | Absolute: Spin Kick | 3 | 4503% x1 | same, with every max used | 92 |
+| 9909 | Absolute: Pistol Whip | 3 | 3803% x1 | same, with every max used | 127, 119 |
+| 9924 | Absolute: Mayhem | 7 | 5020% x1 | same, with every max used | 257, 247, 253 |
+| 9931 | Absolute: Evasive Detonation | 5 | 6422% x1 | same | 133 |
 | 9967 | Prime: Hexround: Engage | 10 | 1818% x1 | within the tooltip's max, by its summon | 98, 32 |
 | 9970 | Sin | 7 | 3430% x1, 5030% x2 | same, with a key held or pressed | 198, 200 |
 | 9971 | Penance | 8 | 3020% x1, 6206% x2 | same | 199 |
