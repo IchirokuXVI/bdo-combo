@@ -23,26 +23,26 @@ was tested with footage of Ninja and Kunoichi only.
 | [Seraph Ascension](seraph-ascension.md) | 64 | 48 | 48 | 48 | 5460 | 2898 |
 | [Dosa Awakening](dosa-awakening.md) | 65 | 41 | 40 | 41 | 1910 | 375 |
 | [Woosa Succession](woosa-succession.md) | 50 | 30 | 30 | 30 | 1835 | 66 |
-| [Berserker Succession](berserker-succession.md) | 53 | 40 | 39 | 40 | 2021 | 58 |
+| [Berserker Succession](berserker-succession.md) | 52 | 39 | 38 | 39 | 1931 | 57 |
 | [Guardian Succession](guardian-succession.md) | 51 | 34 | 33 | 34 | 1559 | 239 |
-| [Lahn Succession](lahn-succession.md) | 55 | 36 | 36 | 36 | 1390 | 103 |
-| [Witch Succession](witch-succession.md) | 79 | 52 | 47 | 52 | 3210 | 204 |
-| [Dark Knight Succession](dark-knight-succession.md) | 57 | 37 | 37 | 36 | 1367 | 50 |
+| [Lahn Succession](lahn-succession.md) | 56 | 37 | 37 | 37 | 1497 | 107 |
+| [Witch Succession](witch-succession.md) | 78 | 51 | 46 | 51 | 3024 | 201 |
+| [Dark Knight Succession](dark-knight-succession.md) | 57 | 37 | 37 | 36 | 1393 | 51 |
 | [Woosa Awakening](woosa-awakening.md) | 65 | 42 | 42 | 42 | 2730 | 62 |
 | [Musa Awakening](musa-awakening.md) | 78 | 59 | 59 | 59 | 2523 | 118 |
 | [Lahn Awakening](lahn-awakening.md) | 71 | 51 | 51 | 51 | 2237 | 111 |
 | [Nova Awakening](nova-awakening.md) | 70 | 49 | 49 | 49 | 2722 | 293 |
 | [Sage Awakening](sage-awakening.md) | 56 | 39 | 39 | 39 | 2071 | 37 |
-| [Wizard Succession](wizard-succession.md) | 79 | 52 | 50 | 52 | 2914 | 189 |
+| [Wizard Succession](wizard-succession.md) | 78 | 51 | 49 | 51 | 2739 | 186 |
 | [Mystic Awakening](mystic-awakening.md) | 80 | 55 | 54 | 55 | 4373 | 212 |
 | [Ranger Awakening](ranger-awakening.md) | 71 | 48 | 46 | 48 | 1637 | 151 |
 | [Sorceress Awakening](sorceress-awakening.md) | 71 | 48 | 47 | 48 | 1607 | 82 |
 | [Dark Knight Awakening](dark-knight-awakening.md) | 75 | 51 | 51 | 50 | 1829 | 42 |
-| [Sorceress Succession](sorceress-succession.md) | 55 | 38 | 38 | 38 | 1493 | 53 |
+| [Sorceress Succession](sorceress-succession.md) | 55 | 38 | 38 | 38 | 1550 | 54 |
 | [Warrior Awakening](warrior-awakening.md) | 77 | 47 | 45 | 47 | 1995 | 51 |
 | [Shai Talent](shai-talent.md) | 48 | 20 | 20 | 20 | 502 | 0 |
-| [Nova Succession](nova-succession.md) | 59 | 36 | 36 | 36 | 2478 | 74 |
-| [Deadeye Ascension](deadeye-ascension.md) | 49 | 34 | 30 | 34 | 2169 | 280 |
+| [Nova Succession](nova-succession.md) | 58 | 35 | 35 | 35 | 2339 | 72 |
+| [Deadeye Ascension](deadeye-ascension.md) | 48 | 33 | 29 | 33 | 1956 | 260 |
 | [Wizard Awakening](wizard-awakening.md) | 67 | 40 | 37 | 40 | 864 | 61 |
 | [Striker Awakening](striker-awakening.md) | 79 | 54 | 54 | 54 | 3697 | 201 |
 | [Drakania Succession](drakania-succession.md) | 47 | 30 | 30 | 30 | 1918 | 315 |
@@ -55,18 +55,18 @@ was tested with footage of Ninja and Kunoichi only.
 | [Hashashin Awakening](hashashin-awakening.md) | 63 | 42 | 42 | 42 | 2238 | 42 |
 | [Valkyrie Awakening](valkyrie-awakening.md) | 78 | 50 | 50 | 50 | 2169 | 55 |
 | [Archer Ascension](archer-ascension.md) | 68 | 49 | 48 | 48 | 2624 | 41 |
-| [Warrior Succession](warrior-succession.md) | 61 | 37 | 36 | 37 | 1931 | 62 |
-| [Striker Succession](striker-succession.md) | 62 | 36 | 36 | 36 | 2095 | 155 |
-| [Mystic Succession](mystic-succession.md) | 63 | 41 | 40 | 41 | 2816 | 103 |
+| [Warrior Succession](warrior-succession.md) | 60 | 37 | 36 | 37 | 1931 | 62 |
+| [Striker Succession](striker-succession.md) | 66 | 40 | 40 | 40 | 2525 | 175 |
+| [Mystic Succession](mystic-succession.md) | 66 | 44 | 43 | 44 | 3096 | 109 |
 | [Maehwa Awakening](maehwa-awakening.md) | 84 | 61 | 61 | 61 | 2469 | 158 |
 | [Corsair Awakening](corsair-awakening.md) | 68 | 50 | 50 | 50 | 2769 | 163 |
 | [Sage Succession](sage-succession.md) | 42 | 26 | 25 | 26 | 884 | 38 |
-| [Valkyrie Succession](valkyrie-succession.md) | 65 | 37 | 37 | 37 | 1839 | 63 |
+| [Valkyrie Succession](valkyrie-succession.md) | 67 | 39 | 39 | 39 | 1997 | 66 |
 | [Tamer Awakening](tamer-awakening.md) | 80 | 56 | 55 | 56 | 1891 | 211 |
-| [Tamer Succession](tamer-succession.md) | 65 | 42 | 41 | 42 | 1170 | 162 |
+| [Tamer Succession](tamer-succession.md) | 67 | 44 | 43 | 44 | 1252 | 165 |
 | [Ranger Succession](ranger-succession.md) | 54 | 36 | 34 | 36 | 1155 | 128 |
-| [Corsair Succession](corsair-succession.md) | 51 | 34 | 34 | 34 | 1674 | 171 |
-| [Musa Succession](musa-succession.md) | 65 | 46 | 45 | 46 | 1902 | 124 |
+| [Corsair Succession](corsair-succession.md) | 53 | 36 | 36 | 36 | 1745 | 177 |
+| [Musa Succession](musa-succession.md) | 65 | 46 | 46 | 46 | 1800 | 122 |
 | [Hashashin Succession](hashashin-succession.md) | 45 | 29 | 29 | 29 | 1166 | 44 |
 
 "Unsure": every way from that start into the other skill needs a condition that
@@ -88,6 +88,8 @@ built last that skill is the class's own Abyssal Legacy skill, such as Morning F
 | `summons` | attacks of what the skill calls, with the time since it appeared |
 | `hits_check` | how the attacks compare with the tooltip: below |
 | `version` of a hit, `versions` | Wukong only: a stronger version of the skill, with its own tooltip, does this hit's damage ([`effects.md`](effects.md), "Which damage an attack does") |
+| `form` | what a skill becomes in Succession, below: its damage, the pieces and cuts that lead to the new attacks, and the check of its hits |
+| `passive_hits` of a piece, `passives` of the file | attacks a passive of Succession adds to this skill: the frame, the passive and the percentage; `calls`: the hit starts something that attacks or gives a buff; `needs`: a condition that could not be judged. They are not in `hits` |
 | `hits_under` | the other skill whose number, and so whose damage, all attacks of this one carry in the files |
 
 | hits check | meaning |
@@ -101,6 +103,7 @@ built last that skill is the class's own Abyssal Legacy skill, such as Morning F
 | by its summon | the attacks are those of a summoned character |
 | with a buff on | only with a buff the attack asks for |
 | over all its pieces | the count is found, but in a piece the starts listed here do not lead to, such as a start used in another stance or after another skill |
+| as its Succession form | only the form's damage is met: below |
 | over all its versions | the tooltip lists two versions of an attack, and one of them asks for something this player does not have. The weakest of the matches: every condition is taken as met |
 
 **Awakening skills in Succession.** The files do not say which skills of the
@@ -109,10 +112,36 @@ over the 26 classes with two specs, and 49 of those are in our saved Succession
 tooltips; of the 643 that cost points, 19 are. So the data gives the free ones
 to both specs, and leaves the 19 out of Succession, `unverified`.
 
-**Other skills left out of Succession.** Every "Absolute: ..." skill, for every
-class: the data has the version before it, or the Prime one. Our saved Succession
-tooltips list nearly all of them (522 of 523), beside the older versions, so they do
-not settle it either: `unverified`. Also left out are skills in no window that need the
+**Which version of a skill.** One version of each, at its last rank: Succession has
+the Prime one, else the Absolute one, else the skill itself; Awakening the same
+without Prime. That is the app's own rule
+([`app-screens.md`](../../../specs/app-screens.md)). The files agree with it: an
+Absolute skill asks only for the skill it replaces, never for the awakening weapon,
+and stands in the part of the skill window both specs share. A few versions do not name
+what they replace (Prime: Red Moon, Prime: Evasion); for skills of the main weapon
+the name decides. Two skills of one name stay when they are different skills:
+Drakania's two forms, Ninja's two called Shadow Slash, and the second part of Lahn's
+Pendulum Kick.
+
+**Passives of Succession that do damage.** Some "Succession: ..." and Prime skills
+start nothing: no key and no piece belongs to them. The script finds what they add
+in two ways, without the tooltips:
+
+- A skill of the same name does their damage (`form`). Absolute: Crescent Slash
+  (825% x2) goes on, with RMB, into two attacks that only a player with Succession
+  gets: Succession: Crescent Slash, 825% x2 and 8808% x2. Such an attack has the
+  passive's number, or a line the first skill's tooltip does not have. The damage of
+  the form counts in place of the first skill's, not on top.
+- Attacks inside other skills have the passive's number, or ask for it to be usable
+  (`passive_hits`), such as Succession: Warrior's Spirit, 3032%, in Prime: Forward
+  Slash. This damage comes on top.
+
+The tooltips' "Auto-activated when using ..." lines are not used. Hourglass of
+Defiance's attacks play on the return to the saved place, and no way into that piece
+is in the files, so its `form` starts there. Where nothing in the files hits as the
+form, the check says "no attack found" and the data keeps both tooltips' damage.
+
+**Other skills left out of Succession.** Skills in no window that need the
 awakening weapon, such as Nova's Accel skills.
 
 The player taken: every skill of the spec learned at its last rank, no core,
@@ -183,6 +212,8 @@ differs, in all four specs:
 | Shackles lasts 0.01 s longer | a lasting speed change comes back after a short one: [`timing.md`](timing.md) |
 | 29 skills have `continues_cuts` | the ways out of a skill that is held or pressed on |
 | Wind Slash, Wheel of Wrath, Sura Katana Training and Sudden Decapitation explained (6 more of 165 skills, now 163), Sah Chakram Training's `continues` one piece longer | a skill's hits are also looked for over all pieces with its number, and running or sliding away is no longer taken as part of a skill |
+| Succession has 15 (Ninja) and 13 (Kunoichi) Absolute skills in place of the version before | the first versions left every Absolute out of Succession |
+| Ninja's Crescent Slash and Ankle Cutter in Succession have a `form`: 8808% x2 and 8732% x2 more | the attacks belong to "Succession: ..." skills that nothing starts, so they were not found before |
 | Death's Descent goes on to its landing | leaps are followed to the ground |
 
 The checks with footage and the older scripts give the same output, line for
