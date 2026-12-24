@@ -21,6 +21,11 @@ export type CardProps = {
   problem?: { what: string; fix: string }
   /** The numbers at the bottom, in order. */
   numbers?: readonly CardNumber[]
+  /**
+   * A short message under the numbers when the user's attack speed does not
+   * fit the combo (mock 112): "Too fast for this combo." and "You have 75%.".
+   */
+  speed?: { what: string; detail: string }
   /** The card's buttons, right of the numbers, such as Save. */
   actions?: ReactNode
   /** The page the card opens, from its picture ("Open <name>") and its name. */

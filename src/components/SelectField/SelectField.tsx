@@ -16,6 +16,11 @@ export type SelectOption = {
   picture?: ReactNode
   /** Quiet text at the right of its row in the list only, such as "Ninja, Succession". */
   detail?: string
+  /**
+   * Why it cannot be chosen, shown in its row, such as "not available": a
+   * skill picked in another row. The keys skip it.
+   */
+  unavailable?: string
 }
 
 /** Options under a title that cannot be chosen, such as "Other classes". */

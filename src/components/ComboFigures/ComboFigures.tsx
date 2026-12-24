@@ -18,9 +18,26 @@ export type Figures = {
    * the grey steps of the combo builder are not counted (mock 21).
    */
   counted?: number
+  /** Damage a second, in hit points: only when the user gave both AP and monster (decision 0058, point 11). */
+  damagePerSecond?: number
+  /** Damage of one pass, in hit points, with `damagePerSecond`. */
+  passDamage?: number
+  /** "Attack speed needed", as shown: "42% to 72%", "Up to 50%" or "Any". */
+  attackSpeed?: string
+  /** For a loop: `%/s` of the first pass, shown after the repeating one. */
+  firstPassDps?: number
 }
 
-export type ComboFiguresProps = { figures: Figures }
+export type ComboFiguresProps = {
+  figures: Figures
+  /** The line under the figures: "Hermesia Castle, 2,213 AP" or "Monster with 1,900 DP, 2,213 AP". */
+  line?: string
+  /**
+   * The user's attack speed does not fit (mock 112): "Too fast for this
+   * combo." and the sentence after it.
+   */
+  speed?: { what: string; detail: string }
+}
 
 /**
  * A combo's figures in one row: DPS as the main number, then duration, total

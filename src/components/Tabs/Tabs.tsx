@@ -17,6 +17,11 @@ export type TabsProps = {
   tabs: readonly Tab[]
   /** The tab shown first. Defaults to the first tab. */
   defaultTab?: string
+  /**
+   * The current tab, when the page sets it, such as from the address. The
+   * page then changes it in `onChange`. Left out: the part keeps it itself.
+   */
+  current?: string
   /** Called with the id of the tab the user chooses. */
   onChange?: (id: string) => void
 }
