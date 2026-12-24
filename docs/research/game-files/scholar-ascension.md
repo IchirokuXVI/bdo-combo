@@ -1,6 +1,6 @@
 # Scholar Ascension from the game's files
 
-Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`scholar-ascension.json`](scholar-ascension.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -55,6 +55,18 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
 
 Leaps, taken to land on level ground: 8027 Absolute: One Small Step, 8168 One Giant Leap III, 8214 Flow: Gold Continuum.
+
+## Left out
+
+28 skills of the class's windows are not used here. All are in `left_out` of the data file, with the reason:
+
+- 14: replaced by a later version, or the form or a stronger version of a skill
+- 9: nothing starts it: a passive or not in use
+- 5: a core: one is chosen, and none is taken as chosen
+
+Rage skills ("Black Spirit: ..."), not in this data: 8044 Black Spirit: Hammer Spin, 8073 Black Spirit: One Giant Leap, 8196 Black Spirit: Potential Energy I, 8197 Black Spirit: Potential Energy II, 8198 Black Spirit: Potential Energy III, 8199 Black Spirit: Potential Energy IV, 8200 Black Spirit: Potential Energy V, 8201 Black Spirit: Absolute: Potential Energy, 8202 Black Spirit: Gravity Field I, 8203 Black Spirit: Gravity Field II, 8204 Black Spirit: Gravity Field III, 8205 Black Spirit: Gravity Field IV, 8206 Black Spirit: Absolute: Gravity Field, 8207 Black Spirit: Hammer Smash.
+
+Attacks in the class's file whose number is no skill above: 10124 Charge (14), 10127 Taunt (1), 10128 Normal Attack (20).
 
 ## Skills with damage
 
