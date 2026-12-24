@@ -90,6 +90,8 @@ Leaps, taken to land on level ground: 5440 Prime: Predatory Hunt.
 - 11: nothing starts it: a passive or not in use
 - 6: a core: one is chosen, and none is taken as chosen
 
+Succession versions still in the tables that no skill points to any more, so taken as removed from the game (`removed` in the data file): 1814 Succession: Flow: Windstorm (no damage), 1815 Succession: Falling Rock (no damage).
+
 Rage skills ("Black Spirit: ..."), not in this data: 3555 Black Spirit: Giant Leap, 5445 Black Spirit: Prime: Fearsome Tyrant I, 5446 Black Spirit: Prime: Fearsome Tyrant II, 5447 Black Spirit: Prime: Fearsome Tyrant III.
 
 ## Notes
