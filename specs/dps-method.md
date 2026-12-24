@@ -16,7 +16,8 @@ What buffs do follows
 [decision 0055](decisions/0055-what-each-buff-does-to-a-combo.md)
 (`proposed`). The app (`src/data/dpsMethod.ts`) and
 `scripts/research/dps_method.py` both follow this spec and give the same
-figures; the figures here come from the script. The search scripts
+figures; the figures here come from the script. A class with no `skills.json`
+is scored from the game's files: "A class from the game's files", below. The search scripts
 (`ninja_*_search.py`) do not follow "Buffs" yet: they count no damage from any
 buff and time every skill at +55% attack speed, so their figures are those of
 this spec with buffs off and the attack speed buff always on.
@@ -167,7 +168,7 @@ end; it has damage when it has `hits`.
 |---|---|
 | a time for every step | the figures |
 | a time for some steps | the figures of those steps, "Skills" counting every step, and one line in Checks, on the combo's page and under the figures of its card: "2 skills have no timings. They add no time and no damage." |
-| a time for no step, or a class with no `skills.json` | the number of skills only |
+| a time for no step, or a class with no `skills.json` and no `game-skills.json` that the app has fetched | the number of skills only |
 
 The rules the timings spec gives for movement skills (which skills each cuts
 short, the entries they open) are not applied until they are measured.
@@ -330,6 +331,89 @@ attack speed = 0.40 + the highest attack speed buff of a skill that is up
 A time above +65% is `estimated`: nobody recorded one. So is every time of
 Blade Spin at another speed than +55%.
 
+## A class from the game's files
+
+A class and spec with no `skills.json` is scored from its `game-skills.json`
+([research-data-files.md](research-data-files.md), "game-skills.json"): every
+class and spec but Succession Ninja, which keeps its footage times and never
+reads that file
+([decision 0049](decisions/0049-times-and-links-from-the-game-files.md),
+point 2). The formulas, the window, the checks and the rules for buffs are those
+above. What differs is below; it follows
+[decision 0057](decisions/0057-scoring-a-class-from-the-game-files.md)
+(`proposed`). In the app: `src/data/gameMethod.ts` and `src/data/gameTimes.ts`.
+`dps_method.py` does not do this.
+
+| Topic | Rule |
+|---|---|
+| Label | every time, and so every figure, is `estimated` (decision 0049). Nothing was checked against footage but three first skills of Kunoichi |
+| Time of a stretch | the rule of [`timing.md`](../docs/research/game-files/timing.md), plain: no hit freeze, no speed change lost to a hit, nothing added per piece. It gives 60ths of a second at the use's attack speed, so `frames` is that time, with no `1.55 / (1 + attack speed)` and no `fixed` |
+| Attack speed | `0.20 + the highest attack speed buff of a skill of the combo that is up + the toggles'`. 0.20 is attack speed level 5. No passive, crystal or Vell's Heart is assumed: they are not known per class. A buff of casting speed counts for nothing |
+| Which start a use plays | `a`, the start from standing, for the first skill of a combo and after a wait. Else the start that the way out of the skill before leads to. In a loop the first skill of each later pass begins from the way out of the last skill |
+| A use followed by a skill | plays to its way out into that skill: `after_hits` when there is one, else `both`, else `early`. A way out after the last piece takes the time to the end: the frame of the waiting pose is not in the file |
+| A use before a wait, or the last one | plays every piece to its `end` |
+| No way out into the next skill | the Exit check fails: "Prime: Purge III cannot follow Sand Tornado". The files give no way from a skill into itself, so the same skill twice in a row breaks |
+| A way out with `unsure` | allowed, and counted as "not sure" (decision 0048, point 4) |
+| No time | a skill with no `starts`, or with no entry in the file: "What is shown when data is missing" |
+| The other checks | First skill, Entry, After a wait and Last skill never fail: the file has no such rule. Cooldown uses `cooldown` of the file; `cooldowns_cut` is not applied |
+| Critical bonus | `crit / 100` |
+| Timings off | the plain sum uses the damage lines of the tooltip |
+
+**Hits.** `base` of a use is the sum over the attacks it has landed
+(decision 0048, point 5): the first n attacks of the route in playing order,
+n being the number its way out gives; all of them when it plays to its end.
+
+| An attack | Does |
+|---|---|
+| with `line` n | the percentage of line n: the n-th different percentage of `damage`. A line past them repeats them |
+| with `percent` (line 255, or a Wukong `version`) | the sum of `percent`. Line 255 with none: nothing, it only gives a buff |
+| of `passive_hits` | the sum of its `percent`, on top, when it comes before the way out. One with `needs` is left out |
+| marked `extra`, or the second and later ones marked `aimed`, in a skill whose `hits_check` says "on one enemy" | nothing |
+
+| Case | Rule |
+|---|---|
+| The order of the lines | When the hits of a start that has all `tooltip_hits` give other counts than the tooltip promises for each percentage, and another order of the percentages gives those counts, that order is used for the skill. Prime: Black Moonlight III says "2535% x1, 8449% x3" and has one attack of line 2 and three of line 1: line 1 is 8449% |
+| Every attack landed, and they are as many as the lines of `damage` promise | `base` is the sum of `percent × hits` over `damage`, whatever the lines say. Prime: Divider IV has four attacks of line 1 for "2905% x2, 7547% x2": 20904 |
+| `form` with pieces | every use plays the form's route, from whatever start, and its attacks do their `percent`. With no pieces the form changes nothing |
+| `hits_under`, or `summons` | the pieces do not say what the attacks do, or when a summon's land. The use counts the tooltip's damage in full (`damage` of the `form` when it has one) when it plays to its end or leaves by a way out after every attack, and nothing when it leaves by an `early` one |
+| `continues` | not played: a use is the skill with no key held on. A skill that lands all its hits only with a key held (665 skills) counts the hits of its start |
+| `damage_without_hits`, `called` | no damage |
+
+**Buffs.** Only a buff with `gives` and a length counts, for its own `seconds`.
+
+| Rule | Detail |
+|---|---|
+| What counts | `all_ap`, `monster_dp`, `crit_rate`, `crit_damage`, `back_damage`, `attack_speed`. A typed AP buff (`melee_ap`, `ranged_ap`, `magic_ap`) counts for nothing: the file has no `type` for a skill, and no data says which a class is. `accuracy`, `casting_speed`, `down_damage`, `air_damage` and `special_damage` give nothing |
+| One effect | the buffs that give the same value for the same length are one effect, whichever skill applies it. It is named by what it gives: "All AP +20" |
+| When it is applied | at the start of the skill, as above. A buff that an attack gives to monsters (`buffs` of a hit) is applied only when such an attack has landed; one that attacks give only to players (`pvp`) never; any other when the skill is used |
+| Adding up | as above: the highest of the skills' buffs for each value, and the toggles add |
+| Black Spirit's Rage | from `buffs.json` only. The buffs of skill 3459 are skipped |
+| Checks, "Already up" | list the effects of the skills in the combo, not every buff of the class |
+
+Worked example, Hashashin Succession (client 3554), `computed` by hand on
+2026-12-24 and held by `src/data/gameMethod.test.ts`: Absolute: Hourglass of
+Death, Prime: Purge III, Prime: Ridge Reaver III, Prime: Aal's Dominion
+(`5493 5673 5679 5666`), 2220 AP in Hermesia, margin 1.04. Each time is file
+frames / speed × 2 / 1.2.
+
+| step | skill | start | plays to | 60ths at +20% | time_s | base | buffs up | damage |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Hourglass of Death | `a` | the way out into 5673: piece 3, frame 18 | 147.787 (`timing.md`) | 2.562 | 6955 × 2 | none | 13910 × 2.795 = 38878.45 |
+| 2 | Purge | `c` | the way out into 5679: frame 35 to 60 | (2 + 23 / 1.5) × 2 / 1.2 = 28.889 | 0.501 | 8576 × 2 | All AP +20 | 47939.84 × 265 / 245 = 51853.30 |
+| 3 | Ridge Reaver | `b` | the way out into 5666: frame 56 to 84 | (4 / 1.15 + 20 / 1.3 + 4) × 2 / 1.2 = 38.105 | 0.660 | 9502 × 2 | and Monster DP −20 | 53116.18 × 285 / 245 = 61788.21 |
+| 4 | Aal's Dominion | `a` | its end; the last piece does not scale | 63.045 + 62.4 = 125.445 | 2.174 | 7218 × 2 | and Critical rate +30% | 40348.62 × 285 / 245 = 46936.15 |
+
+Every skill has a critical chance of 100%. Duration 340.226 × 1.04 / 60 =
+5.897 s, damage 199456.11, 33822 `%/s`.
+
+Check of the hits, `computed` on 2026-12-24 with a one-off script over the 58
+files: of the 1434 skills whose `hits_check` is "same", 1427 played to their
+end from one of their starts give the sum of `percent × hits` over `damage`
+(1400 from start `a`). The other 7: in 5 the tooltip repeats a line that
+`damage` has once, and the pieces count more (Ghost Claw 25124 and Prime: Dark
+Frenzy 31308, as `skills.md` has them, and Razorblade Corolla); in 1 a passive
+adds an attack (Prime: Forward Slash III); 1 is not explained (Flame Pummel).
+
 ## Worked examples
 
 From combo C1, `python scripts/research/dps_method.py C1 --table`, with the
@@ -432,6 +516,12 @@ The whole combo, 21 steps:
   and critical rate the files agree that they add up
   ([class-buffs.md](../docs/research/damage/class-buffs.md)). The owner decides,
   or one recording does.
+- For a class from the game's files (decision 0057, `proposed`): whether a
+  use holds its key on (`continues`), which would give 665 skills their full
+  hits and a longer time; which typed AP a class has; whether casting speed
+  shortens the skills of a class that casts; and when a summon's attacks land.
+  The order of a skill's lines is worked out in the app from the counts of its
+  hits; the research could write it into `game-skills.json` instead.
 - Whether Ninja's shuriken skills count as melee. The class does; no source
   was found for the single skills, so their `type` is `unverified`.
 - Skill times above +65% attack speed: none was recorded.

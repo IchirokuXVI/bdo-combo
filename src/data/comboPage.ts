@@ -10,7 +10,8 @@ import type { ListSlot } from '../components/SlotList/SlotList.tsx'
 import type { ComboStep } from '../components/StepTable/StepTable.tsx'
 import type { ComboPageData, PageLayout } from '../pages/Combo/ComboPage.tsx'
 import { classLine } from './classLine.ts'
-import { methodData, scoreCombo } from './dpsMethod.ts'
+import { scoreCombo } from './dpsMethod.ts'
+import { methodDataOf } from './gameMethod.ts'
 import { skillIcon } from './icons.ts'
 import { noTimings } from './format.ts'
 import { shortInput } from './inputText.ts'
@@ -69,10 +70,15 @@ function iconOf(source: ComboSource, code: string): string | undefined {
   return source.info?.[code]?.iconUrl ?? skillIcon(code) ?? skillIcon(whole(source, code))
 }
 
-/** Seconds, or none when the skill has no entry or its cooldown is unverified. A class with no skills.json has its tooltip's. */
+/**
+ * Seconds, or none when the skill has no entry or its cooldown is unverified. A class with no
+ * skills.json has that of the game's files, which the method counts with, else its tooltip's.
+ */
 function cooldownOf(source: ComboSource, code: string): number | undefined {
   return (
-    source.skillData?.skills[whole(source, code)]?.cooldown ?? source.info?.[code]?.cooldown
+    source.skillData?.skills[whole(source, code)]?.cooldown ??
+    source.game?.skills[code]?.cooldown ??
+    source.info?.[code]?.cooldown
   )
 }
 
@@ -193,7 +199,7 @@ export function comboSteps(
 ): { steps: ComboStep[]; figures: Figures; untimed?: string } {
   const { source, entry } = combo
   const context: Context = { source, layout, link }
-  const data = source.skillData && methodData(source.skillData, source.file.skills, source.folder)
+  const data = methodDataOf(source)
   const score = data ? scoreCombo(entry, data) : undefined
   const codes = sequence(entry.seq)
 

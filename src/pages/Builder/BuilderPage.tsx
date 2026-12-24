@@ -55,7 +55,9 @@ import {
   type Pick as Entry,
   type SaveProblem,
 } from '../../data/comboBuilder.ts'
-import { methodData, type MethodOptions } from '../../data/dpsMethod.ts'
+import type { MethodOptions } from '../../data/dpsMethod.ts'
+import { methodDataOf } from '../../data/gameMethod.ts'
+import { specKey, useGameSkills, withoutIgnored } from '../../data/gameSkills.ts'
 import { sourceFor, type ComboSource } from '../../data/researchData.ts'
 import { useSkillInfo } from '../../data/skillInfo.ts'
 import { classSkills, loadSkillTable, type SkillTable } from '../../data/skillVersions.ts'
@@ -152,13 +154,9 @@ export function BuilderPage({
   const researched = source.folder !== ''
   // A class without research: what its tooltips say, once it is fetched.
   useSkillInfo(researched ? NO_CLASSES : [kept.class])
-  const data = useMemo(
-    () =>
-      source.skillData
-        ? methodData(source.skillData, source.file.skills, source.folder)
-        : undefined,
-    [source.skillData, source.file.skills, source.folder],
-  )
+  // Its times, from the game's files (decision 0049), once they are fetched.
+  useGameSkills(researched ? NO_CLASSES : [specKey(kept)])
+  const data = methodDataOf(source)
 
   // The table is large: it is loaded only for a class without research.
   useEffect(() => {
@@ -172,9 +170,14 @@ export function BuilderPage({
     }
   }, [researched, table, loadTable])
 
+  // Without the skills the game's files ignore (decision 0056): the skill the game uses instead.
+  const game = source.game
   const tableSkills = useMemo(
-    () => (!researched && table ? classSkills(table, kept.class, kept.spec) : undefined),
-    [researched, table, kept.class, kept.spec],
+    () =>
+      !researched && table
+        ? withoutIgnored(classSkills(table, kept.class, kept.spec), game)
+        : undefined,
+    [researched, table, kept.class, kept.spec, game],
   )
 
   const skills: BuilderSkills | undefined = useMemo(() => {
@@ -182,9 +185,11 @@ export function BuilderPage({
     if (!tableSkills) return undefined
     // Every skill of the table: an opened combo may hold one the lists leave out.
     const names = new Map(table?.skills.map((entry) => [String(entry.no), entry.name]))
+    for (const entry of tableSkills) names.set(String(entry.no), entry.name)
     const info = source.info
     return {
       source,
+      data,
       nameOf: (code) => names.get(code) ?? code,
       iconOf: (code) => info?.[code]?.iconUrl,
       infoOf: (code) => info?.[code],
@@ -376,7 +381,9 @@ export function BuilderPage({
     />
   )
 
-  const effects: EffectUp[] = (data?.skillData.effects ?? []).map((effect) => {
+  const effects: EffectUp[] = (
+    data?.source.effects(steps.map(({ skill }) => skill)) ?? []
+  ).map((effect) => {
     const up = kept.effectsUp[effect.code]
     const name = effectName(effect.name)
     const gives = givesText(effect.gives)
@@ -398,7 +405,9 @@ export function BuilderPage({
   const shownText = (at: number) => {
     const text = stepText(at, result, skills!, building)
     const restart = at === restartStep(result, kept.loop) ? result?.steps[at]?.wait : undefined
-    return restart ? `${text}. Waits ${restart.toFixed(1)} s for the restart` : text
+    if (!restart) return text
+    // A skill known by its number ends with what its tooltip says, and a full stop.
+    return `${text}${text.endsWith('.') ? '' : '.'} Waits ${restart.toFixed(1)} s for the restart`
   }
   // A combo with a time for no step shows the number of skills only
   // (decision 0039, point 7). The empty combo is drawn as mock 60.

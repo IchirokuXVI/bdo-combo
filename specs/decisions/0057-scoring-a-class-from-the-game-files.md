@@ -1,0 +1,72 @@
+# 0057: How a class from the game's files is scored
+
+Status: proposed
+Date: 2026-12-24
+Decided by: the agent, while the owner was away; waiting for the owner's
+acceptance
+
+## Context
+
+[Decision 0049](0049-times-and-links-from-the-game-files.md) lets times and
+links come from the game's files, and
+[decision 0048](0048-one-skill-file-per-spec-from-the-game-files.md) says a cut
+skill counts only the hits landed. To give a combo of such a class a duration
+and a DPS, the app needs more rules than those two give: which attack speed,
+which start and which way out a use takes, what an attack does when the files
+and the tooltip disagree, and which buffs count. The owner was away, so these
+are the defaults taken; the app follows them until the owner decides.
+
+## Decision
+
+The rules, with their numbers and a worked example, are in
+[`dps-method.md`](../dps-method.md), "A class from the game's files". In short:
+
+1. **Attack speed** is +20% (level 5) plus the attack speed buffs of the
+   combo's own skills that are up. Nothing else is assumed. The time rule takes
+   the attack speed itself.
+2. **A use** begins from the start the way out before it leads to, `a` for the
+   first skill and after a wait, and leaves by the first way out after every
+   attack has landed when there is one, else by the first way out. No key is
+   held on: `continues` is not played.
+3. **A pair with no way out breaks** the combo. A pair whose ways all need a
+   condition nobody could judge is allowed and counted as "not sure".
+4. **An attack does the percentage of its line.** The lines follow the
+   tooltip's order, unless the counts of the hits fit another order and not
+   that one. When every attack of a route has landed and they are as many as
+   the tooltip's lines promise, they add up to the tooltip's damage.
+5. **A skill whose attacks the pieces do not explain** (`hits_under`,
+   `summons`) counts the tooltip's damage in full when all its attacks can have
+   landed, and nothing otherwise. Nothing is prorated.
+6. **Buffs:** only those with `gives`, for their own length, and only All AP,
+   monster DP, critical rate and damage, back attack damage and attack speed.
+   A typed AP buff counts for nothing until the type of a class is known.
+7. **Every figure is `estimated`**, and Checks says so with the attack speed.
+8. **The combo builder offers the skill the game uses** in place of one that
+   `game-skills.json` ignores.
+
+## Alternatives considered
+
+- Playing `continues` whenever a skill has it. It gives 665 skills their full
+  hits, with a longer time. Not chosen: nothing says when a player holds the
+  key, and the ways out of the starts are counted for the skill without it.
+- Trusting the line of each attack as the tooltip orders them. Not chosen: it
+  gives Prime: Black Moonlight III 16054 where the tooltip and the community
+  sheet give 27882.
+- Counting the tooltip's damage for every skill, whatever is landed. Not
+  chosen: decision 0048, point 5.
+- Working out the order of the lines in `game_skills_build.py` and writing it
+  into the file. Better in the long run; not done here to leave the 58 files
+  as they are.
+- Counting a typed AP buff as if it were the class's own type. Not chosen: no
+  data in the repository says which type a class has.
+
+## Consequences
+
+- Every class and spec has a duration, a DPS and checks in the combo builder,
+  on the page of a saved combo and on the cards.
+- A saved combo of such a class may now show a break where it showed only the
+  number of its skills. It still opens.
+- The figures of a class with skills held on a key are low until point 2 is
+  decided.
+- `dps-method.md`, `app-screens.md` and `research-data-files.md` say all of it;
+  `dps_method.py` does not score these classes.

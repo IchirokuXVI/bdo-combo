@@ -5,7 +5,7 @@
 import type { BuilderOpening, KeptBuilder } from './builderKept.ts'
 import { fromSeq, saveProblem, toSeq, type SaveProblem } from './comboBuilder.ts'
 import { findCombo } from './comboPage.ts'
-import { methodData } from './dpsMethod.ts'
+import { methodDataOf } from './gameMethod.ts'
 import { isSavedId } from './links.ts'
 import { COMBO_SOURCES, SAVED_FOLDER, sourceFor, type ComboSource } from './researchData.ts'
 import {
@@ -116,8 +116,7 @@ export function builtProblem(
   sources: readonly ComboSource[] = COMBO_SOURCES,
 ): SaveProblem | undefined {
   const source = sourceFor(built.class, built.spec, sources)
-  const data = source.skillData && methodData(source.skillData, source.file.skills, source.folder)
-  return saveProblem(built.steps, built.loop, data)
+  return saveProblem(built.steps, built.loop, methodDataOf(source))
 }
 
 /**

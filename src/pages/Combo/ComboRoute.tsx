@@ -27,7 +27,14 @@ import { useKeyCharacter } from '../../data/keyCharacter.ts'
 import { pickable } from '../../data/knownCharacters.ts'
 import { lastSearch } from '../../data/lastSearch.ts'
 import { copyLayout, editSaved, saveShipped, saveSlots } from '../../data/savedActions.ts'
-import { everyFile, layoutById, numberClasses, showsSkillNumbers } from '../../data/savedItems.ts'
+import {
+  everyFile,
+  layoutById,
+  numberClasses,
+  numberSpecs,
+  showsSkillNumbers,
+} from '../../data/savedItems.ts'
+import { useGameSkills } from '../../data/gameSkills.ts'
 import { useSkillInfo } from '../../data/skillInfo.ts'
 import { useSkillTable } from '../../data/skillVersions.ts'
 import { isSavedId } from '../../data/links.ts'
@@ -56,6 +63,7 @@ const base = import.meta.env.BASE_URL
 
 /** The phone layout has no picture to edit, and no Lock. */
 const onPhone = () => window.matchMedia('(max-width: 767px)').matches
+const NO_SPECS: readonly string[] = []
 
 const screenshotOptions = APP_SCREENSHOTS.map((one) => ({ id: one.id, label: sizeText(one) }))
 /** What Automatic uses on this screen: "3440 x 1440, 21:9". None while the app has no screenshot. */
@@ -177,6 +185,8 @@ export function ComboRoute({ kind }: { kind: 'combo' | 'layout' }) {
     kind === 'combo'
       ? comboPageData(folder, id, sources, layoutsFile, shown)
       : layoutPageData(id, sources, layoutsFile, shown)
+  // A layout of a class with no research may play a saved combo: its times are in the game's files.
+  useGameSkills(data?.combo ? [`${data.class}|${data.spec}`] : NO_SPECS)
   const from = kind === 'combo' ? `${folder}/${id}` : id
   const change = usePageChange({ kind, id: from }, data, records)
   // A saved item has its own page.
@@ -258,6 +268,8 @@ function SavedPage({ id }: { id: string }) {
   const { table, onReadAgain } = useSkillTable(numbers)
   // What the tooltips say of those skills: icons, inputs, cooldowns.
   useSkillInfo(numberClasses(records, id))
+  // The times of a combo of such a class, from the game's files.
+  useGameSkills(numberSpecs(records, id))
   const page = useSavedPage(records, id, saveSlots, partner, table)
   const changed = page?.slots?.changed ?? false
   // The user said Discard, and the page still has to show it.

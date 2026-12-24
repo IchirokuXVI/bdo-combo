@@ -241,27 +241,33 @@ export const OnlySkillsWithNoTimings = meta.story({
   args: { initial: ninja('NS AC') },
 })
 
-/** Mock 66: Kunoichi has no research: skills by name, only "Skills". */
+/**
+ * Mock 66: Kunoichi has no combos.json: skills by name, only "Skills", and
+ * no strings. Its times come from the game's files, so Checks is there.
+ */
 export const AClassWithNoData = meta.story({
-  name: 'A class with no data',
+  name: 'A class with no strings',
   args: {
     initial: {
       ...emptyBuilder({ class: 'Kunoichi', spec: 'Awakening' }),
-      steps: fromSeq('2142 3110 2128 2127 2120'),
+      // In an order the game's files allow: no skill is grey.
+      steps: fromSeq('3110 2142 2128 2127 2120'),
       loop: true,
     },
   },
   play: async ({ canvas }) => {
     await expect(await canvas.findByRole('list', { name: 'Skills' })).toBeVisible()
     await expect(canvas.queryByRole('heading', { name: 'Strings' })).toBeNull()
-    await expect(canvas.queryByRole('switch', { name: 'Allow waits' })).toBeNull()
-    await expect(canvas.queryByRole('heading', { name: 'Checks' })).toBeNull()
+    await expect(
+      await canvas.findByRole('heading', { name: 'Checks' }, { timeout: 20000 }),
+    ).toBeVisible()
   },
 })
 
 /**
- * Ninja Awakening has no timings, and its tooltips are read: each skill has
- * its icon and its input, and the selected one says what its tooltip says.
+ * Ninja Awakening has no combos.json, and its tooltips are read: each skill
+ * has its icon and its input. Its times come from the game's files, so the
+ * selected skill says its time, and what its tooltip says only when it has none.
  */
 export const AClassWithTooltipData = meta.story({
   name: 'A class with tooltip data',
@@ -281,7 +287,33 @@ export const AClassWithTooltipData = meta.story({
     const bar = canvas.getByRole('toolbar', { name: 'Selected skill' })
     await expect(bar).toHaveTextContent('Cooldown 20 s. Attack damage 1794% x2.')
     await expect(bar).toHaveTextContent('Invincible while concealed after Grapple')
-    await expect(canvas.queryByRole('heading', { name: 'Checks' })).toBeNull()
+    await expect(await canvas.findByRole('heading', { name: 'Checks' })).toBeVisible()
+  },
+})
+
+/**
+ * Hashashin Succession has no footage: its times, hits and links come from
+ * the game's files, once they are fetched, and Checks says so.
+ */
+export const AClassFromTheGameFiles = meta.story({
+  name: "A class from the game's files",
+  args: {
+    initial: {
+      ...emptyBuilder({ class: 'Hashashin', spec: 'Succession' }),
+      steps: fromSeq('5493 5673 5679 5666'),
+    },
+  },
+  play: async ({ canvas }) => {
+    // The skill table and the game-file data arrive one after the other.
+    await expect(
+      await canvas.findByText(
+        "Times are estimates from the game's files, at attack speed +20%.",
+        undefined,
+        { timeout: 20000 },
+      ),
+    ).toBeVisible()
+    await expect(canvas.getByRole('heading', { name: 'Checks' })).toBeVisible()
+    await expect(canvas.getByRole('switch', { name: 'Allow waits' })).toBeVisible()
   },
 })
 

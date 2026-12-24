@@ -14,8 +14,9 @@ export type CheckListProps = { checks: readonly Check[] }
 
 /**
  * The rows of Checks in the combo builder: timing, the loop, each buff, and
- * the counts of links not seen in footage and of skills with no timings
- * (app-screens.md, "Loops and buffs"). Each row says "OK" or "Problem" in
+ * the counts of links not seen in footage and of skills with no timings;
+ * for a class from the game's files, that its times are estimates and the
+ * pairs that are not sure (app-screens.md, "Loops and buffs"). Each row says "OK" or "Problem" in
  * words, never by colour alone. Use `Message` for one thing that happened.
  */
 export function CheckList({ checks }: CheckListProps) {

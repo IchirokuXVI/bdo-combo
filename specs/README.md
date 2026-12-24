@@ -81,5 +81,6 @@ Research findings are not specs. They live in
 | [0054](decisions/0054-layouts-from-the-game-in-the-library.md) | The Library shows the layouts saved in the game | accepted |
 | [0055](decisions/0055-what-each-buff-does-to-a-combo.md) | What each buff does to a combo, and the toggles for Black Spirit's Rage and the class buff | proposed |
 | [0056](decisions/0056-our-own-values-over-the-game-files.md) | Our own values are kept in one file, over the game's values | accepted |
+| [0057](decisions/0057-scoring-a-class-from-the-game-files.md) | How a class from the game's files is scored: attack speed, starts and ways out, hits, buffs | proposed |
 
 Template: [decisions/TEMPLATE.md](decisions/TEMPLATE.md)

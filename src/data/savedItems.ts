@@ -15,6 +15,7 @@ import {
   type Link,
 } from './researchData.ts'
 import { applyFacts, cannotApply, type ApplyLayout } from './applyLayout.ts'
+import { specKey, withoutIgnored } from './gameSkills.ts'
 import { duplicates } from './layoutEditing.ts'
 import { cardLink, isSavedId, ownLinks } from './links.ts'
 import { nameOrClass, type Character } from './knownCharacters.ts'
@@ -85,7 +86,7 @@ function savedFiles(records: readonly SavedRecord[], table?: SkillTable) {
     return {
       ...source,
       names: skillNames(table, seqs),
-      listed: classSkills(table, source.class, source.spec),
+      listed: withoutIgnored(classSkills(table, source.class, source.spec), source.game),
     }
   })
   const sources = [...savedSources, ...COMBO_SOURCES]
@@ -257,6 +258,20 @@ export function numberClasses(records: readonly SavedRecord[], id?: string): str
     .filter((data) => !isResearched(sourceFor(data.class, data.spec)))
     .map((data) => data.class)
   return [...new Set(classes)].sort()
+}
+
+/**
+ * The classes and specs with no combos.json among the saved combos, each as
+ * `class|spec`, or that of the one item `id`, combo or layout: those whose
+ * game-file data gives a combo its times (`useGameSkills`).
+ */
+export function numberSpecs(records: readonly SavedRecord[], id?: string): string[] {
+  const specs = savedItems(records)
+    .filter((item) => (id === undefined ? item.kind === 'combo' : item.id === id))
+    .map((item) => item.data)
+    .filter((data) => !isResearched(sourceFor(data.class, data.spec)))
+    .map((data) => specKey(data))
+  return [...new Set(specs)].sort()
 }
 
 /**

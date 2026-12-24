@@ -1,7 +1,7 @@
 # App screens
 
 Status: accepted
-Last updated: 2026-12-23
+Last updated: 2026-12-24
 
 What each screen holds. The rules come from decisions
 [0010](decisions/0010-local-app-with-shipped-content.md) to
@@ -304,7 +304,8 @@ when data is missing".
 |---|---|
 | Class field | every class with its specs, as "Ninja, Succession", the same as in New layout. It starts on "Ninja, Succession". A combo opened from its page sets it |
 | Changing the class | empties the combo, after "Replace the combo you are building?" when it has changes that are not saved |
-| A class with no `skills.json` | the same page, with less on it: the number of skills only, no Checks, no Buffs, no "Allow waits". Loop still works: it only says what kind of combo it is |
+| A class with no `skills.json` and a `game-skills.json` (every class and spec but Succession Ninja) | the whole page, as a class with a `skills.json`: figures, Checks, Buffs and "Allow waits", from the game's files ([dps-method.md](dps-method.md), "A class from the game's files"; decisions 0049 and 0057, `proposed`). The file of that class and spec is fetched when the builder shows it |
+| A class with neither, and one whose `game-skills.json` is not fetched yet or could not be | the same page, with less on it: the number of skills only, no Checks, no Buffs, no "Allow waits". Loop still works: it only says what kind of combo it is. Nothing says that a fetch failed; the next page that needs the file fetches again |
 | A combo of a class with a `skills.json`, with skills and a time for none of them | the same: the number of skills only, no Checks, no Buffs, no "Allow waits" (decision 0039, point 7). They come back with the first skill that has a time. The empty combo shows them, as mock 60 draws it |
 
 ### Changing a combo
@@ -348,7 +349,7 @@ method:
 | before a wait | never "cut short": it plays in full before the wait |
 | grey | the same, with the time it would take where it stands: "Takes 0.19 s" (mock 21). "Not counted." when it has no such time, as a skill that cannot be the last one |
 | no time | "No timings. It adds no time and no damage." |
-| of a class with no `skills.json` | "No timings for this class yet. It adds no time and no damage." Then, when the skill has tooltip data, what its tooltip says, each part as printed, ended with a full stop when it has no end of its own: "Cooldown 20 s.", its damage lines, its protections, its effects, its PvP lines (`proposed` [decision 0044](decisions/0044-tooltip-data-for-every-class.md), point 9). Flash Bondage of Ninja Awakening (S04, read 2026-12-21): "… Cooldown 20 s. Attack damage 1794% x2. Invincible while concealed after Grapple …" |
+| of a class with no `combos.json`, known by its number | the text of the rows above when the class has its times from the game's files; until they are fetched, "No timings for this class yet. It adds no time and no damage." Then, when the skill has tooltip data, what its tooltip says, each part as printed, ended with a full stop when it has no end of its own: "Cooldown 20 s.", its damage lines, its protections, its effects, its PvP lines (`proposed` [decision 0044](decisions/0044-tooltip-data-for-every-class.md), point 9). Flash Bondage of Ninja Awakening (S04, read 2026-12-21): "… Cooldown 20 s. Attack damage 1794% x2. Invincible while concealed after Grapple …" |
 | holds a loop's wait back to the start | ". Waits 6.3 s for the restart" after its text |
 
 While a skill is dragged, the bar shows that skill, selected or not, and
@@ -394,11 +395,13 @@ the name of a string and the names of its skills.
 | Row | Time shown | Example |
 |---|---|---|
 | A single skill | its "anything else" time; with none, the shortest time it has before any follower | Shuriken Flight 42 frames, 0.73 s. Heart Aiming 11, 0.19 s |
+| A single skill of a class from the game's files | from standing (start `a`), the shortest time to a way out into another skill; with no way out, to its end. At attack speed +20%. Never "Faster after" | Absolute: Hourglass of Death (Hashashin Succession) 2.40 s |
 | A single skill that cuts the last skill of the combo short | its time, less what the last skill loses; the usual time is shown struck through | Evasive Malice after Malice: 30 − (18 − 3) = 15 frames, 0.26 s, usual 0.52 s |
 | A string | the times of its skills joined, the last one at its "anything else" time | Reposition chain: 20 + 57 + 38 + 15 = 130 frames, 2.25 s |
 
 Every time is frames × 1.04 / 60 (`computed`, dps-method.md): the time at
-+55% attack speed, the speed of our times. A row does not follow the attack
++55% attack speed, the speed of our times; +20% for a class from the game's
+files. A row does not follow the attack
 speed the combo has where the skill would go; the selected step's "Takes"
 does.
 
@@ -407,7 +410,7 @@ does.
 | The class has | Skills | A step is saved as |
 |---|---|---|
 | a `combos.json` (Succession Ninja) | every skill code of the file, in its order: the skills with a time, then the others | its code |
-| none | from `skill-classes.json`, one row for each skill, below. By name, with the icon and the input of its tooltip when the class has a `skill-tooltips.json` ([research-data-files.md](research-data-files.md)); with no icon otherwise | its skill number, as text ([decision 0027](decisions/0027-combos-and-layouts-without-skill-data.md), point 3) |
+| none | from `skill-classes.json`, one row for each skill, below. By name, with the icon and the input of its tooltip when the class has a `skill-tooltips.json` ([research-data-files.md](research-data-files.md)); with no icon otherwise. A skill that `ignored` of the class's `game-skills.json` names is not listed: the skill the game uses in its place (`use`) is, once (Hashashin Succession: Absolute: Hourglass of Death, 5493, for the removed 7152). A listed skill with no entry or no start in that file says "No timings" | its skill number, as text ([decision 0027](decisions/0027-combos-and-layouts-without-skill-data.md), point 3) |
 
 A skill is one name without its rank number and without `Prime:`,
 `Succession:` or `Absolute:` in front. Its row is the first version that
@@ -438,9 +441,10 @@ Succession and 3121 (Absolute: Black Moonlight) for Awakening; Ninja Step is
 | "Already up when the combo starts" | "not available" while Loop is on |
 | "Buff damage bonus", "Already up" | kept with the combo being built, not saved with the combo. Cards and pages show the bonus on and nothing up |
 | "Buff damage bonus" off | no buff gives damage; attack speed still makes skills shorter ([dps-method.md](dps-method.md), "Buffs") |
-| A row of "Already up" | the buff's name from `skills.json`, and what it gives when the name does not say it: "Melee AP +20"; "DP debuff", "Monster DP −20" |
+| A row of "Already up" | the buff's name from `skills.json`, and what it gives when the name does not say it: "Melee AP +20"; "DP debuff", "Monster DP −20". For a class from the game's files: one row for each buff the skills of the combo apply, named by what it gives ("All AP +20"; two that give the same for another length say it, "All AP +20 (30 s)"). An empty combo has no row |
 
-Checks has one row for each effect of `skills.json`: the longest time
+Checks has one row for each effect of `skills.json` (for a class from the
+game's files: each effect the skills of the combo apply): the longest time
 between two skills that apply it, counting the time from the start with the
 seconds left, and for a loop the time round the restart.
 
@@ -453,6 +457,16 @@ seconds left, and for a loop the time round the restart.
 A buff that drops does not turn skills grey and does not stop Save. Checks
 also counts the links not seen in footage ("2 links were not seen in
 footage. Their times are estimates.") and the skills with no timings.
+
+For a class from the game's files Checks has two more rows, after the
+effects, with no "OK" or "Problem":
+
+| Row | When | Words |
+|---|---|---|
+| "Estimated times" | always, once the combo has a skill | "Times are estimates from the game's files, at attack speed +20%." The speed is the one with no buff up ([dps-method.md](dps-method.md)) |
+| "Pairs not sure" | a counted skill leaves into the next one by a way with `unsure` | "1 pair is not sure." or "3 pairs are not sure." |
+
+The page of a combo and the cards do not say either.
 
 ### Saving and opening
 

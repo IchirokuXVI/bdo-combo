@@ -391,7 +391,20 @@ them, never a hand. It reads `docs/research/game-files/<class>-<spec>.json`
 (`ninja.json` and `kunoichi.json` hold two specs each) and `overrides.json`.
 `--check` exits 1 when a file is not what it would write; `research_data.py`
 runs that check and checks the shape. The app and the research scripts join
-nothing themselves.
+nothing themselves. The check compares the lines, so a checkout that turns
+the line ends into CRLF passes.
+
+The app reads these files through `src/data/gameSkills.ts`, one class and
+spec at a time, and never with the first page: the combo builder fetches the
+file of the class and spec it shows, the page of a saved combo or layout that
+of its item, the Library those of the saved combos, and the page of a
+ready-made layout that of the combo it plays. `src/data/gameTimes.ts` works
+out the times from the pieces and `src/data/gameMethod.ts` gives the DPS
+method its times, hits, cooldowns, links and buffs
+([dps-method.md](dps-method.md), "A class from the game's files"). A fetch that
+failed is tried again by the next page that needs the file; until then the
+class shows the number of skills only, and no message says so. The file of
+Succession Ninja is not in the app at all: its times come from `skills.json`.
 
 | rule | |
 |---|---|

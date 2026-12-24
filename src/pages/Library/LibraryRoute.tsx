@@ -38,7 +38,9 @@ import {
   layoutToApply,
   libraryItems,
   numberClasses,
+  numberSpecs,
 } from '../../data/savedItems.ts'
+import { useGameSkills } from '../../data/gameSkills.ts'
 import { useSkillInfo } from '../../data/skillInfo.ts'
 import { useSkillTable } from '../../data/skillVersions.ts'
 import { useSaved } from '../../data/savedStore.ts'
@@ -92,10 +94,12 @@ export function LibraryRoute() {
   const { table } = useSkillTable(cardsNameSkillNumbers(records))
   // The icons of a card of such a class are in its tooltip data.
   const info = useSkillInfo(numberClasses(records))
+  // The times of a combo of such a class are in its game-file data.
+  const times = useGameSkills(numberSpecs(records))
   const items = useMemo(
-    // `info` changes when tooltip data arrives: the items are worked out again with it.
-    () => (info >= 0 ? libraryItems(records, characters, table) : []),
-    [records, characters, table, info],
+    // `info` and `times` change when data arrives: the items are worked out again with it.
+    () => (info >= 0 && times >= 0 ? libraryItems(records, characters, table) : []),
+    [records, characters, table, info, times],
   )
   const filters = readFilters(params, characters)
   const builder = useOpenBuilder(records)
