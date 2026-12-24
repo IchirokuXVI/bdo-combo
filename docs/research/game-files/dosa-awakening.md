@@ -1,6 +1,6 @@
 # Dosa Awakening from the game's files
 
-Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`dosa-awakening.json`](dosa-awakening.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -62,6 +62,20 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 8647 | Absolute: Winter Squall | hits | tooltip 2310% x1, 7722% x2, 1336% x2; found 2310%: 4; 7722%: 2; 1336%: 1, 3, 7 | **unexplained** |
 
 Conditions that could not be judged, by the pairs that need them: `kind21?(1,0,0)` 319; `not learned(8631)` 51; `kind21?(1,0,0) and not learned(8777)` 5.
+
+## Left out
+
+51 skills of the class's windows are not used here. All are in `left_out` of the data file, with the reason:
+
+- 18: replaced by a later version, or the form or a stronger version of a skill
+- 17: Succession only
+- 9: nothing starts it: a passive or not in use
+- 6: a core: one is chosen, and none is taken as chosen
+- 1: nothing starts it, but its tooltip has damage; no attack in the whole file has its number
+
+With damage in the tooltip, but nothing starts them: 8769 Elements: Generate (no attack in the whole file has its number).
+
+Rage skills ("Black Spirit: ..."), not in this data: 8746 Black Spirit: Spring Frost I, 8747 Black Spirit: Spring Frost II, 8748 Black Spirit: Spring Frost III, 8749 Black Spirit: Absolute: Spring Frost, 8750 Black Spirit: Prime: Spring Frost, 8751 Black Spirit: Taeguk I, 8752 Black Spirit: Taeguk II, 8753 Black Spirit: Taeguk III, 8754 Black Spirit: Taeguk IV, 8755 Black Spirit: Absolute: Taeguk, 8756 Black Spirit: Prime: Taeguk I, 8757 Black Spirit: Prime: Taeguk II, 8758 Black Spirit: Prime: Taeguk III, 8759 Black Spirit: Prime: Taeguk IV, 8811 Black Spirit: Sundering Sweep, 8815 Black Spirit: Earth: Till I, 8816 Black Spirit: Earth: Till II, 8817 Black Spirit: Earth: Till III, 8818 Black Spirit: Earth: Till IV, 8819 Black Spirit: Fire: Blaze, 8820 Black Spirit: Water: Current, 8821 Black Spirit: Wood: Bend.
 
 ## Notes
 
