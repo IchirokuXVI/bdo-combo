@@ -38,15 +38,15 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 
 | skill | name | what | values | reason |
 |---|---|---|---|---|
-| 6811 | Absolute: Slayer Training | damage only in ours | | replaced here by 6810 Slayer Training X |
-| 6819 | Absolute: Soaring Assault | damage only in ours | | replaced here by 6818 Soaring Assault III |
+| 6810 | Slayer Training X | damage only in ours | | replaced here by 6811 Absolute: Slayer Training |
+| 6818 | Soaring Assault III | damage only in ours | | replaced here by 6819 Absolute: Soaring Assault |
 | 6824 | Brimbolt Strike V | damage only in ours | | replaced here by 6900 Prime: Brimbolt Strike IV |
 | 6825 | Absolute: Brimbolt Strike | damage only in ours | | replaced here by 6900 Prime: Brimbolt Strike IV |
 | 6830 | Eviscerate IV | damage only in ours | | replaced here by 6904 Prime: Eviscerate IV |
 | 6831 | Absolute: Eviscerate | damage only in ours | | replaced here by 6904 Prime: Eviscerate IV |
 | 6835 | Markthanan's Flourish IV | damage only in ours | | replaced here by 6908 Prime: Markthanan's Flourish IV |
 | 6836 | Absolute: Markthanan's Flourish | damage only in ours | | replaced here by 6908 Prime: Markthanan's Flourish IV |
-| 6843 | Absolute: Flow: Markthanan's Claws | damage only in ours | | replaced here by 6842 Flow: Markthanan's Claws II |
+| 6842 | Flow: Markthanan's Claws II | damage only in ours | | replaced here by 6843 Absolute: Flow: Markthanan's Claws |
 | 6848 | Markthanan's Scale V | damage only in ours | | replaced here by 6920 Prime: Markthanan's Scale |
 | 6849 | Absolute: Markthanan's Scale | damage only in ours | | replaced here by 6920 Prime: Markthanan's Scale |
 | 6853 | Brimbolt Raze IV | damage only in ours | | replaced here by 6911 Prime: Brimbolt Raze III |
@@ -57,26 +57,36 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 6863 | Absolute: Omnislash | damage only in ours | | replaced here by 6914 Prime: Omnislash III |
 | 6867 | Skewer IV | damage only in ours | | replaced here by 6921 Prime: Skewer |
 | 6868 | Absolute: Skewer | damage only in ours | | replaced here by 6921 Prime: Skewer |
-| 6871 | Absolute: Flow: Asphyxiate | damage only in ours | | replaced here by 6870 Flow: Asphyxiate II |
+| 6870 | Flow: Asphyxiate II | damage only in ours | | replaced here by 6871 Absolute: Flow: Asphyxiate |
 | 6876 | Markthanan's Dominion V | damage only in ours | | replaced here by 6919 Prime: Markthanan's Dominion |
 | 6877 | Absolute: Markthanan's Dominion | damage only in ours | | replaced here by 6919 Prime: Markthanan's Dominion |
 | 6881 | Abyssal Fang IV | damage only in ours | | replaced here by 6923 Prime: Abyssal Fang |
 | 6882 | Absolute: Abyssal Fang | damage only in ours | | replaced here by 6923 Prime: Abyssal Fang |
 | 6885 | Embers III | damage only in ours | | replaced here by 6918 Prime: Embers |
 | 6886 | Absolute: Embers | damage only in ours | | replaced here by 6918 Prime: Embers |
-| 6891 | Absolute: Dragon's Maw | damage only in ours | | replaced here by 6890 Dragon's Maw IV |
-| 6895 | Absolute: Markthanan's Breath | damage only in ours | | replaced here by 6894 Markthanan's Breath III |
-| 6932 | Absolute: Azure Onslaught | damage only in ours | | replaced here by 6931 Azure Onslaught III |
+| 6890 | Dragon's Maw IV | damage only in ours | | replaced here by 6891 Absolute: Dragon's Maw |
+| 6894 | Markthanan's Breath III | damage only in ours | | replaced here by 6895 Absolute: Markthanan's Breath |
+| 6931 | Azure Onslaught III | damage only in ours | | replaced here by 6932 Absolute: Azure Onslaught |
 | 6988 | Impale | damage only in ours | | in the awakening window and costs skill points; the files do not say whether Succession can have it |
 | 7024 | Tip of the Scale IV | damage only in ours | | in the awakening window and costs skill points; the files do not say whether Succession can have it |
-| 7067 | Succession: Azure Onslaught | damage only in ours | | replaced here by 6931 Azure Onslaught III |
+| 7067 | Succession: Azure Onslaught | damage only in ours | | replaced here by 6932 Absolute: Azure Onslaught |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
 | 7007 | Trion Training V | damage only here | | in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out |
 | 7064 | Elvia: Edict Unbound | damage only here | | in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out |
 
 Conditions that could not be judged, by the pairs that need them: `kind21?(1,0,0)` 239; `not learned(7046)` 76.
 
-Leaps, taken to land on level ground: 6842 Flow: Markthanan's Claws II.
+Leaps, taken to land on level ground: 6843 Absolute: Flow: Markthanan's Claws.
+
+## Succession forms
+
+A "Succession: ..." skill that nothing starts: the skill of the same name does its damage.
+
+| skill | name | becomes | damage | hits |
+|---|---|---|---|---|
+| 6932 | Absolute: Azure Onslaught | 7067 Succession: Azure Onslaught | 3032% x2 | same |
+
+6922 Prime: Dragonborn Constitution (no damage line) adds attacks to: Prime: Brimbolt Strike IV, Prime: Eviscerate IV, Prime: Markthanan's Flourish IV, Prime: Brimbolt Raze III, Prime: Omnislash III, Prime: Blazing Strike III, Prime: Embers, Prime: Markthanan's Dominion, Prime: Markthanan's Scale, Prime: Skewer, Prime: Abyssal Fang, Prime: Sundering Claw, Prime: Ascent, Brimbolt Annihilation.
 
 ## Skills with damage
 
@@ -85,12 +95,12 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | skill | name | cooldown | damage | hits | frames of each start |
 |---|---|---|---|---|---|
 | 3559 | Godslayer: Force Palm | 120 | 16889% x1, 16889% x2 | same | 484 |
-| 6810 | Slayer Training X | 0 | 1504% x1, 1504% x1, 1504% x1, 1504% x1, 1504% x1, 1504% x1 | same, with a key held or pressed | 167, 180, 229, 204, 193, 259 |
-| 6818 | Soaring Assault III | 0 | 1266% x2, 1266% x2 | same | 236 |
-| 6842 | Flow: Markthanan's Claws II | 6 | 2050% x2 | same | 259 |
-| 6870 | Flow: Asphyxiate II | 6 | 1244% x2 | same | 220, 233 |
-| 6890 | Dragon's Maw IV | 9 | 1440% x2, 1440% x2 | same | 243, 229 |
-| 6894 | Markthanan's Breath III | 8 | 1706% x1 | within the tooltip's max, by its summon | 228, 199 |
+| 6811 | Absolute: Slayer Training | 0 | 1686% x1, 1686% x1, 1686% x1, 1686% x1, 1686% x1, 1686% x1 | same, with a key held or pressed | 167, 180, 229, 204, 193, 259 |
+| 6819 | Absolute: Soaring Assault | 0 | 1550% x2, 1550% x2 | same | 236 |
+| 6843 | Absolute: Flow: Markthanan's Claws | 5 | 2583% x2 | same | 259 |
+| 6871 | Absolute: Flow: Asphyxiate | 4 | 2204% x2 | same | 220, 233 |
+| 6891 | Absolute: Dragon's Maw | 8 | 2296% x2, 2296% x2 | same | 243, 229 |
+| 6895 | Absolute: Markthanan's Breath | 7 | 2430% x1 | within the tooltip's max, by its summon | 228, 199 |
 | 6900 | Prime: Brimbolt Strike IV | 10 | 7194% x2, 14975% x2, 3082% x1 | within the tooltip's max | 372, 225, 243, 222, 239 |
 | 6904 | Prime: Eviscerate IV | 8 | 3448% x1, 3448% x2, 4824% x1, 4824% x2 | within the tooltip's max | 142, 301, 189, 282, 207 |
 | 6908 | Prime: Markthanan's Flourish IV | 8 | 2289% x2, 6869% x2, 6719% x2, 9273% x2 | same, line by line | 535, 319, 326, 511 |
@@ -102,7 +112,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 6920 | Prime: Markthanan's Scale | 40 | 4290% x1 | same | 232, 134 |
 | 6921 | Prime: Skewer | 4 | 2894% x2 | same | 226, 208, 244, 208, 232, 232 |
 | 6923 | Prime: Abyssal Fang | 4 | 3457% x2 | same | 210, 303, 195 |
-| 6931 | Azure Onslaught III | 4 | 1695% x2 | same | 241, 225 |
+| 6932 | Absolute: Azure Onslaught | 4 | 2132% x2 | same | 241, 225 |
 | 6980 | Prime: Sundering Claw | 8 | 7070% x2, 13359% x2 | same, line by line | 380, 237, 237 |
 | 6981 | Prime: Ascent | 10 | 7491% x2, 11655% x1 | same, with every max used | 328, 277 |
 | 6982 | Markthanan's Fang | 7 | 8034% x1, 8034% x1 | same | 262 |
