@@ -1,6 +1,6 @@
 # Deadeye Ascension from the game's files
 
-Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`deadeye-ascension.json`](deadeye-ascension.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -11,14 +11,14 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 
 | | |
 |---|---|
-| active skills | 48 |
-| with damage | 33 |
-| hits explained | 29 |
+| active skills | 47 |
+| with damage | 32 |
+| hits explained | 28 |
 | hits not explained | 4 |
-| with ways into other skills | 33 |
-| starts | 74 |
-| pairs "start of A into B" with a way in | 1956 |
-| of them only with a condition that could not be judged | 260 |
+| with ways into other skills | 32 |
+| starts | 73 |
+| pairs "start of A into B" with a way in | 1928 |
+| of them only with a condition that could not be judged | 256 |
 
 ## Checks
 
@@ -29,8 +29,8 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | cooldowns | 62 of 62 |
 | tooltip lines | 643 the same; 0 only in the game, 0 only in ours |
 | key lines | 105 the same; 0 only in the game, 0 only in ours |
-| skills with damage | 32 in both; 1 only here, 15 only in ours |
-| hits against the tooltip | 7 within the tooltip's max; 6 same, line by line, over all its pieces; 5 same; 5 same, line by line; 4 not explained; 3 within the tooltip's max, over all its pieces; 1 each tooltip line alone, over all its pieces; 1 same, with a key held or pressed; 1 within the tooltip's max, by its summon |
+| skills with damage | 31 in both; 1 only here, 16 only in ours |
+| hits against the tooltip | 7 within the tooltip's max; 5 same; 5 same, line by line, over all its pieces; 5 same, line by line; 4 not explained; 3 within the tooltip's max, over all its pieces; 1 each tooltip line alone, over all its pieces; 1 same, with a key held or pressed; 1 within the tooltip's max, by its summon |
 | the time rule against the lengths stored in the class's file | 4010 of 4014 directly, 4 more when counted in steps of 1/100 s; 19 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 53243 of 161108: kind 21 41027, kind 10 29272 |
 
@@ -44,6 +44,7 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 8921 | Gunslinger's Entrance II | damage only in ours | | replaced here by 8922 Absolute: Gunslinger's Entrance |
 | 8926 | Max Pain III | damage only in ours | | replaced here by 8927 Absolute: Max Pain |
 | 8930 | Sunset Piercer III | damage only in ours | | replaced here by 8931 Absolute: Sunset Piercer |
+| 8932 | Flow: Drop Cover I | damage only in ours | | no way in the class's file starts it; 18 attacks of other skills' pieces have its number |
 | 8936 | Ol' Switcheroo III | damage only in ours | | replaced here by 8937 Absolute: Ol' Switcheroo |
 | 8940 | Hell's Spread III | damage only in ours | | replaced here by 8941 Absolute: Hell's Spread |
 | 8944 | Run 'N Gun III | damage only in ours | | replaced here by 8945 Absolute: Run 'N Gun |
@@ -59,9 +60,18 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 8964 | Absolute: Flow: Evasive Fire | hits | tooltip 5164% x1, 7747% x1; found 5164%: none; 7747%: 1 | **unexplained** |
 | 9052 | Rainin' Bullets | hits | tooltip 2927% x1, 12309% x1, 2927% x1, 11078% x2; found 2927%: 1; 12309%: 2; 11078%: 2 | **unexplained** |
 
-Conditions that could not be judged, by the pairs that need them: `kind21?(1,0,0)` 192; `buff(12801,0,0)` 68.
+Conditions that could not be judged, by the pairs that need them: `kind21?(1,0,0)` 189; `buff(12801,0,0)` 67.
 
 Leaps, taken to land on level ground: 8957 Absolute: Trailblaze, 9000 Reach for the Sky V, 9020 Bombs Burstin' in Air V, 9048 Evasive Maneuver V.
+
+## Left out
+
+26 skills of the class's windows are not used here. All are in `left_out` of the data file, with the reason:
+
+- 16: replaced by a later version, or the form or a stronger version of a skill
+- 10: nothing starts it: a passive or not in use
+
+Rage skills ("Black Spirit: ..."), not in this data: 9021 Black Spirit: Bulletstorm I, 9022 Black Spirit: Bulletstorm II, 9023 Black Spirit: Bulletstorm III, 9024 Black Spirit: Absolute: Bulletstorm, 9025 Black Spirit: Quick Draw I, 9026 Black Spirit: Quick Draw II, 9027 Black Spirit: Quick Draw III, 9028 Black Spirit: Absolute: Quick Draw, 9029 Black Spirit: Dead Eye Shot, 9030 Black Spirit: Beautiful Demolition, 9031 Black Spirit: Bombs Burstin' in Air.
 
 ## Notes
 
@@ -81,7 +91,6 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 8922 | Absolute: Gunslinger's Entrance | 6 | 2546% x1, 8031% x1, 2292% x1, 12049% x1 | not explained | 334, 334, 310 |
 | 8927 | Absolute: Max Pain | 5 | 4316% x2, 4316% x2, 3841% x2, 3841% x2 | same, line by line, over all its pieces | 265, 167, 158 |
 | 8931 | Absolute: Sunset Piercer | 13 | 7137% x1, 6477% x1 | same, line by line, over all its pieces | 184, 136 |
-| 8932 | Flow: Drop Cover I | 4 | 1552% x2, 1432% x2 | same, line by line, over all its pieces | 179 |
 | 8933 | Absolute: Drop Cover | 3 | 4434% x2, 4092% x2 | same, line by line, over all its pieces | 179 |
 | 8937 | Absolute: Ol' Switcheroo | 5 | 3886% x1, 3537% x1 | within the tooltip's max | 216, 214 |
 | 8941 | Absolute: Hell's Spread | 7 | 5075% x1, 5075% x1, 6902% x1, 6902% x2 | not explained | 272, 251 |
