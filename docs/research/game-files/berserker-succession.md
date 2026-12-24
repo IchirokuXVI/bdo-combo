@@ -11,14 +11,14 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 
 | | |
 |---|---|
-| active skills | 53 |
-| with damage | 40 |
-| hits explained | 39 |
+| active skills | 52 |
+| with damage | 39 |
+| hits explained | 38 |
 | hits not explained | 1 |
-| with ways into other skills | 40 |
-| starts | 69 |
-| pairs "start of A into B" with a way in | 2021 |
-| of them only with a condition that could not be judged | 58 |
+| with ways into other skills | 39 |
+| starts | 68 |
+| pairs "start of A into B" with a way in | 1931 |
+| of them only with a condition that could not be judged | 57 |
 
 ## Checks
 
@@ -29,8 +29,8 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | cooldowns | 82 of 82 |
 | tooltip lines | 708 the same; 0 only in the game, 1 only in ours |
 | key lines | 213 the same; 0 only in the game, 0 only in ours |
-| skills with damage | 36 in both; 4 only here, 27 only in ours |
-| hits against the tooltip | 19 same; 15 same, with a key held or pressed; 3 same, with every max used; 1 not explained; 1 each tooltip line alone; 1 same, line by line, over all its pieces |
+| skills with damage | 35 in both; 4 only here, 28 only in ours |
+| hits against the tooltip | 18 same; 15 same, with a key held or pressed; 3 same, with every max used; 1 each tooltip line alone; 1 same, line by line, over all its pieces; 1 not explained |
 | the time rule against the lengths stored in the class's file | 4132 of 4138 directly, 4 more when counted in steps of 1/100 s; 70 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 362 of 143029: word 216 256, word 11 101, kind 21 5 |
 
@@ -39,47 +39,48 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | skill | name | what | values | reason |
 |---|---|---|---|---|
 | 1391 | (Not in Use) Flow: Boulder Crash | only in ours | UNKNOWN | the skill is not in use, and its text in the game is the word UNKNOWN |
+| 107 | Elastic Force X | damage only in ours | | replaced here by 2899 Absolute: Elastic Force |
 | 215 | Lava Piercer III | damage only in ours | | replaced here by 5441 Prime: Lava Piercer |
+| 292 | Rock Smash III | damage only in ours | | replaced here by 2901 Absolute: Rock Smash |
+| 300 | Weakling Hunt IV | damage only in ours | | replaced here by 5459 Succession: Weakling Hunt |
+| 302 | Corpse Storm II | damage only in ours | | replaced here by 2903 Absolute: Corpse Storm |
 | 317 | Beastly Wind Slash IV | damage only in ours | | replaced here by 5429 Prime: Beastly Wind Slash IV |
 | 1150 | Fearsome Tyrant III | damage only in ours | | replaced here by 5435 Prime: Fearsome Tyrant III |
 | 1152 | Storming Beast III | damage only in ours | | replaced here by 5439 Prime: Storming Beast |
+| 1155 | Smack Down IV | damage only in ours | | replaced here by 2891 Absolute: Smack Down |
+| 1158 | Undertaker III | damage only in ours | | replaced here by 2892 Absolute: Undertaker |
 | 1161 | Tackling Rock III | damage only in ours | | replaced here by 5438 Prime: Tackling Rock III |
 | 1166 | Fierce Strike V | damage only in ours | | replaced here by 5425 Prime: Fierce Strike IV |
 | 1171 | Frenzied Destroyer VI | damage only in ours | | replaced here by 5421 Prime: Frenzied Destroyer IV |
 | 1174 | Predatory Hunt IV | damage only in ours | | replaced here by 5440 Prime: Predatory Hunt |
 | 1179 | Raging Thunder VI | damage only in ours | | replaced here by 5432 Prime: Raging Thunder III |
+| 1292 | Headbutt IV | damage only in ours | | replaced here by 2893 Absolute: Headbutt |
+| 1421 | Wrath of Beast III | damage only in ours | | replaced here by 2905 Absolute: Wrath of Beast |
+| 1424 | Ire of Beast III | damage only in ours | | replaced here by 2906 Absolute: Ire of Beast |
+| 1427 | Beast Roar III | damage only in ours | | replaced here by 2907 Absolute: Beast Roar |
 | 2889 | Absolute: Fearsome Tyrant | damage only in ours | | replaced here by 5435 Prime: Fearsome Tyrant III |
 | 2890 | Absolute: Storming Beast | damage only in ours | | replaced here by 5439 Prime: Storming Beast |
-| 2891 | Absolute: Smack Down | damage only in ours | | replaced here by 1155 Smack Down IV |
-| 2892 | Absolute: Undertaker | damage only in ours | | replaced here by 1158 Undertaker III |
-| 2893 | Absolute: Headbutt | damage only in ours | | replaced here by 1292 Headbutt IV |
 | 2894 | Absolute: Tackling Rock | damage only in ours | | replaced here by 5438 Prime: Tackling Rock III |
 | 2895 | Absolute: Fierce Strike | damage only in ours | | replaced here by 5425 Prime: Fierce Strike IV |
 | 2896 | Absolute: Frenzied Destroyer | damage only in ours | | replaced here by 5421 Prime: Frenzied Destroyer IV |
 | 2897 | Absolute: Predatory Hunt | damage only in ours | | replaced here by 5440 Prime: Predatory Hunt |
 | 2898 | Absolute: Raging Thunder | damage only in ours | | replaced here by 5432 Prime: Raging Thunder III |
-| 2899 | Absolute: Elastic Force | damage only in ours | | replaced here by 107 Elastic Force X |
-| 2901 | Absolute: Rock Smash | damage only in ours | | replaced here by 292 Rock Smash III |
-| 2902 | Absolute: Weakling Hunt | damage only in ours | | replaced here by 300 Weakling Hunt IV |
-| 2903 | Absolute: Corpse Storm | damage only in ours | | replaced here by 302 Corpse Storm II |
+| 2902 | Absolute: Weakling Hunt | damage only in ours | | replaced here by 5459 Succession: Weakling Hunt |
 | 2904 | Absolute: Beastly Wind Slash | damage only in ours | | replaced here by 5429 Prime: Beastly Wind Slash IV |
-| 2905 | Absolute: Wrath of Beast | damage only in ours | | replaced here by 1421 Wrath of Beast III |
-| 2906 | Absolute: Ire of Beast | damage only in ours | | replaced here by 1424 Ire of Beast III |
-| 2907 | Absolute: Beast Roar | damage only in ours | | replaced here by 1427 Beast Roar III |
 | 1822 | Buster Training V | damage only here | | in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out |
 | 1845 | Titan Step | damage only here | | in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out |
 | 1847 | Rooting | damage only here | | in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
-| 292 | Rock Smash III | hits | tooltip 997% x2, 170% x1; found 997%: 1, 2, 5, 7; 170%: none | **unexplained** |
+| 2901 | Absolute: Rock Smash | hits | tooltip 1751% x2, 560% x1; found 1751%: 1, 2, 5, 7; 560%: none | **unexplained** |
 | | 2 pieces | time rule | largest: 2.4 of 30 per second | of the party skill or a film: no skill with damage uses them |
 
-Conditions that could not be judged, by the pairs that need them: `not learned(1392)` 57; `word11?` 1.
+Conditions that could not be judged, by the pairs that need them: `not learned(1392)` 56; `word11?` 1.
 
 Leaps, taken to land on level ground: 5440 Prime: Predatory Hunt.
 
 ## Notes
 
-- Rock Smash: no attack in the class's file has the second damage line (170%, the dash). The dash has 5 attacks, with the first line.
+- Absolute: Rock Smash: no attack in the class's file has the second damage line (560%, the dash). The dash has 5 attacks, with the first line.
 
 ## Skills with damage
 
@@ -87,22 +88,12 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 
 | skill | name | cooldown | damage | hits | frames of each start |
 |---|---|---|---|---|---|
-| 107 | Elastic Force X | 0 | 1164% x1, 1164% x1, 1164% x1, 2328% x1 | same, with a key held or pressed | 59, 56 |
 | 243 | Ultimate: Elastic Force | 0 | 1239% x1, 1239% x1, 1239% x1, 2478% x1 | same, with a key held or pressed | 59, 56 |
-| 292 | Rock Smash III | 25 | 997% x2, 170% x1 | not explained | 100 |
 | 295 | Extreme: Beastly Wind Slash | 0 | 2546% x1, 2546% x2 | same | 161 |
 | 296 | Ultimate: Fierce Strike | 0 | 2108% x1, 1370% x2 | same, with a key held or pressed | 63, 64, 142 |
-| 300 | Weakling Hunt IV | 5 | 1765% x2 | same | 113 |
-| 302 | Corpse Storm II | 20 | 1125% x1, 1125% x1, 894% x2 | same | 215 |
 | 389 | Ultimate: Frenzied Destroyer | 6 | 2143% x2, 2759% x2 | same, with a key held or pressed | 183 |
-| 1155 | Smack Down IV | 15 | 341% x1 | same, with a key held or pressed | 88 |
-| 1158 | Undertaker III | 0 | 1139% x1 | same | 158 |
-| 1292 | Headbutt IV | 0 | 485% x2, 1052% x1 | same | 86, 73 |
 | 1294 | Shake Off IV | 3 | 654% x1 | same | 75, 69, 59, 75 |
 | 1392 | Time to Rock | 10 | 8136% x2 | same | 187, 172 |
-| 1421 | Wrath of Beast III | 45 | 694% x4, 3988% x2 | same | 367 |
-| 1424 | Ire of Beast III | 45 | 6026% x2 | same | 212 |
-| 1427 | Beast Roar III | 45 | 641% x1 | same | 125, 283 |
 | 1822 | Buster Training V | 0 | 962% x1, 962% x1 | each tooltip line alone | 102, 96 |
 | 1844 | Titan Syndrome | 180 | 125% x1 | same | 351 |
 | 1845 | Titan Step | 5 | 1285% x2, 1713% x2 | same, line by line, over all its pieces | 133 |
@@ -111,6 +102,15 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 2740 | Feral Stampede | 8 | 5041% x3 | same | 84 |
 | 2807 | Wailing Beast | 15 | 3842% x4, 6667% x2 | same | 290 |
 | 2808 | Axe of Destruction | 10 | 5993% x2 | same, with every max used | 104 |
+| 2891 | Absolute: Smack Down | 15 | 341% x1 | same, with a key held or pressed | 88 |
+| 2892 | Absolute: Undertaker | 0 | 1878% x1 | same | 158 |
+| 2893 | Absolute: Headbutt | 0 | 2252% x2, 4505% x1 | same | 86, 73 |
+| 2899 | Absolute: Elastic Force | 0 | 1373% x1, 1373% x1, 1373% x1, 2745% x1 | same, with a key held or pressed | 59, 56 |
+| 2901 | Absolute: Rock Smash | 25 | 1751% x2, 560% x1 | not explained | 100 |
+| 2903 | Absolute: Corpse Storm | 20 | 2103% x1, 2103% x1, 1607% x2 | same | 215 |
+| 2905 | Absolute: Wrath of Beast | 45 | 809% x4, 4493% x2 | same | 367 |
+| 2906 | Absolute: Ire of Beast | 45 | 7533% x2 | same | 212 |
+| 2907 | Absolute: Beast Roar | 45 | 2822% x1 | same | 125, 283 |
 | 3559 | Godslayer: Force Palm | 120 | 16889% x1, 16889% x2 | same | 461 |
 | 4056 | Frenzied Tyrant | 12 | 4072% x2, 7450% x2 | same, with a key held or pressed | 334 |
 | 4057 | Frenzied Winds | 8 | 3199% x2, 3199% x2 | same, with a key held or pressed | 177 |
@@ -123,7 +123,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 5439 | Prime: Storming Beast | 0 | 5469% x1, 4088% x2 | same, with a key held or pressed | 77, 50, 45, 103 |
 | 5440 | Prime: Predatory Hunt | 13 | 6036% x1, 10152% x2 | same, with a key held or pressed | 145, 145 |
 | 5441 | Prime: Lava Piercer | 10 | 212% x1 | same, with every max used | 167, 119 |
-| 5443 | Prime: Ancient Wave | 15 | 10348% x2 | same | 178, 170, 81 |
+| 5443 | Prime: Ancient Wave | 15 | 10348% x2 | same | 178, 81, 170 |
 | 5444 | Prime: Devastation | 10 | 10159% x3 | same | 254, 238 |
 | 5459 | Succession: Weakling Hunt | 5 | 4368% x2 | same | 113, 91, 116 |
 | 6130 | Elvia: Frenzied Delivery | 15 | 3742% x1, 3742% x3 | same, with every max used | 188 |
