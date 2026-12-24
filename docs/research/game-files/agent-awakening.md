@@ -1,6 +1,6 @@
 # Agent Awakening from the game's files
 
-Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`agent-awakening.json`](agent-awakening.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -60,6 +60,17 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 Conditions that could not be judged, by the pairs that need them: `not learned(9166)` 40; `not learned(9169)` 39; `IsArousalCheck == 1` 1.
 
 Leaps, taken to land on level ground: 9162 The Silent Acres IV, 9920 Absolute: Death Comes Spinnin', 9924 Absolute: Mayhem, 9942 Absolute: Demolition Operation.
+
+## Left out
+
+49 skills of the class's windows are not used here. All are in `left_out` of the data file, with the reason:
+
+- 17: Succession only
+- 17: replaced by a later version, or the form or a stronger version of a skill
+- 10: nothing starts it: a passive or not in use
+- 5: a core: one is chosen, and none is taken as chosen
+
+Rage skills ("Black Spirit: ..."), not in this data: 9181 Black Spirit: The Silent Acres I, 9182 Black Spirit: The Silent Acres II, 9183 Black Spirit: The Silent Acres III, 9184 Black Spirit: The Silent Acres IV, 9185 Black Spirit: Grim Reaper's Judgment, 9914 Black Spirit: Prime: Bulletstorm II, 9915 Black Spirit: Prime: Bulletstorm III, 9916 Black Spirit: Prime: Bulletstorm IV, 9972 Black Spirit: Last Words I, 9973 Black Spirit: Last Words II, 9974 Black Spirit: Last Words III, 9975 Black Spirit: Absolute: Last Words, 9976 Black Spirit: Prime: Last Words I, 9977 Black Spirit: Prime: Last Words II, 9978 Black Spirit: Prime: Last Words III, 9979 Black Spirit: Prime: Last Words IV, 9986 Black Spirit: Bulletstorm I, 9987 Black Spirit: Bulletstorm II, 9988 Black Spirit: Bulletstorm III, 9989 Black Spirit: Absolute: Bulletstorm, 9990 Black Spirit: Prime: Bulletstorm I.
 
 ## Skills with damage
 
