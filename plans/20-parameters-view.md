@@ -84,8 +84,10 @@ this plan. When building shows that one is wrong, stop and ask.
 | C. The view, and every figure | `feat/parameters-view` | `feat!: add the parameters view and score every combo with it` | A, B and plan 19 (navbar) merged |
 
 A and B run at the same time. After A and B alone, the app looks and counts as
-before: only C changes a figure. If plan 19 is not merged when C is ready, do C
-without the navbar link and tell the owner; whoever lands second adds it.
+before: only C changes a figure. The navbar's branch already has
+the Parameters link, by the owner's wish: it opens `#/builder/parameters`, which
+shows the builder until C adds the tab. Check what is in `main` before C2 starts. If
+plan 19 is not merged when C is ready, ask the owner to merge it first.
 
 ### Rules for the orchestrator
 
@@ -283,7 +285,7 @@ take 101 scores for each combo.
 | Task | Owns | Does | Needs |
 |---|---|---|---|
 | C1 The tab | `src/pages/Builder/ParametersTab.tsx` with styles and stories, `src/data/parametersView.ts` | puts part B together; works out what each tick and add-on adds, as damage per second with it over without it | commit above |
-| C2 The builder | `BuilderPage.tsx`, `BuilderRoute.tsx`, their stories and styles, `comboBuilder.ts`, `builderView.ts`, `builtCombo.ts`, `App.tsx` | two tabs under one panel that stays in view on a wide window; the address; the navbar link; the saving rule | C1's props |
+| C2 The builder | `BuilderPage.tsx`, `BuilderRoute.tsx`, their stories and styles, `comboBuilder.ts`, `builderView.ts`, `builtCombo.ts`, `App.tsx` | two tabs under one panel that stays in view on a wide window; the address, and that the navbar link opens the tab; the saving rule | C1's props |
 | C3 Other pages | `browse.ts`, `savedItems.ts`, `changeLists.ts`, `comboPage.ts`, the Browse, Library and Combo pages and stories | every card, order, chart and steps table follows the parameters; damage on a combo's own page | commit above |
 | C4 Review | nothing: a fresh agent, no part in the building | reads the whole diff against 0058, 0059 and `app-screens.md`, point by point, and tries to break the app | C1 to C3 merged |
 
