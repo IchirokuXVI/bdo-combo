@@ -1,6 +1,6 @@
 # Sage Awakening from the game's files
 
-Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`sage-awakening.json`](sage-awakening.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -55,6 +55,17 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
 
 Conditions that could not be judged, by the pairs that need them: `not learned(6230)` 37.
+
+## Left out
+
+44 skills of the class's windows are not used here. All are in `left_out` of the data file, with the reason:
+
+- 15: replaced by a later version, or the form or a stronger version of a skill
+- 15: Succession only
+- 8: nothing starts it: a passive or not in use
+- 6: a core: one is chosen, and none is taken as chosen
+
+Rage skills ("Black Spirit: ..."), not in this data: 6253 Black Spirit: Ator's Mark I, 6258 Black Spirit: Ator's Energy I, 6259 Black Spirit: Ator's Energy II, 6260 Black Spirit: Ator's Energy III, 6261 Black Spirit: Ator's Energy IV, 6262 Black Spirit: Absolute: Ator's Energy, 6299 Black Spirit: Prime: Ator's Mark I, 6300 Black Spirit: Prime: Ator's Mark II, 6301 Black Spirit: Prime: Ator's Mark III, 6302 Black Spirit: Prime: Ator's Energy I, 6303 Black Spirit: Prime: Ator's Energy II, 6304 Black Spirit: Prime: Ator's Energy III, 6305 Black Spirit: Prime: Ator's Energy IV, 6353 Black Spirit: Rift Storm I, 6354 Black Spirit: Rift Storm II, 6355 Black Spirit: Rift Storm III, 6356 Black Spirit: Divine Executioner I, 6357 Black Spirit: Divine Executioner II, 6358 Black Spirit: Divine Executioner III, 6359 Black Spirit: Divine Executioner IV, 6367 Black Spirit: Impaling Flash, 6368 Black Spirit: Flow: Interrogate, 6369 Black Spirit: Ator's Spear.
 
 ## Skills with damage
 
