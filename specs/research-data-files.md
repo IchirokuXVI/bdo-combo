@@ -1,7 +1,7 @@
 # Research data files: combos.json, skills.json, layouts.json, skill-classes.json and skill-tooltips.json
 
 Status: accepted
-Last updated: 2026-12-23
+Last updated: 2026-12-24
 
 The shape of the data files that hold every string, combo, loop, layout
 and combo–layout link, as
@@ -18,6 +18,7 @@ written (marked **added**). Links are many-to-many:
 | [`../docs/research/ninja-succession/combos.json`](../docs/research/ninja-succession/combos.json) | Succession Ninja skill codes, strings, openers, combos, loops, community combos |
 | [`../docs/research/ninja-succession/skills.json`](../docs/research/ninja-succession/skills.json) | Succession Ninja skill data: hits, crit bonus, cooldowns, inputs, frames, link pairs, effects |
 | [`../docs/research/ui-layout/layouts.json`](../docs/research/ui-layout/layouts.json) | Built-in UI layouts of every class, and the links between layouts and combos |
+| `../docs/research/game-files/overrides.json` | Our own values, where the game differs from its files ([decision 0056](decisions/0056-our-own-values-over-the-game-files.md)); no file yet |
 | [`../docs/research/skill-classes.json`](../docs/research/skill-classes.json) | The classes and spec of each skill number of the game, to tell a character's class from the skills in its file |
 | `../docs/research/<class-spec>/skill-tooltips.json` | What the tooltip of each skill of one class and spec says, by skill number: name, icon, cooldown, input, damage lines, effects, protections (`proposed` [decision 0044](decisions/0044-tooltip-data-for-every-class.md)) |
 
@@ -337,6 +338,59 @@ from the game's files. The decision has the reasons and an example.
 A value the files do not give is `null`. Exact field names of the skill level
 are fixed when the first file is written. Times from it follow
 [decision 0049](decisions/0049-times-and-links-from-the-game-files.md).
+
+The script that writes it joins the game's values with `overrides.json`
+(below). The app and the research scripts join nothing themselves.
+
+| part | fields |
+|---|---|
+| `changed`, on a skill | one entry for each field we changed: `field`, `game` (the files' value, `null` for a `fill`), `kind`, `why`, `source`. The field itself holds our value |
+| `ignored`, on the file | skill number → `name`, `use`, `why`, `source`. An ignored skill is not in `skills`, and the app offers it nowhere |
+
+## overrides.json
+
+Decided, no file exists yet
+([decision 0056](decisions/0056-our-own-values-over-the-game-files.md)).
+`docs/research/game-files/overrides.json`, written by hand: our own values,
+where the game differs from its files. The data files read from the game are
+never edited. The evidence for an entry is in
+`docs/research/game-files/corrections.md`.
+
+Head: `checked`, `region`, `patch`. `overrides`: a list of entries.
+
+| field | required | values |
+|---|---|---|
+| `spec` | yes | the data file it is about, without `.json` (`hashashin-succession`) |
+| `skill` | yes | the skill number |
+| `kind` | yes | `set`: our value replaces the game's. `fill`: the files give none (`null`), we give one. `ignore`: the skill is not in the game |
+| `field` | `set`, `fill` | a field of the skill, whole: `cooldown`, `damage`, `crit`, `name`, a cost, `buffs`. Never one place inside a list, and never a piece, a frame or a way out (decision 0049, point 3) |
+| `value` | `set`, `fill` | our value, in the shape the field has in the data file |
+| `was` | `set`, `ignore` | the game's value when the entry was written: the field's for `set`; `damage` and `cooldown` of the skill for `ignore` |
+| `use` | no, `ignore` only | the number of the skill the game uses in its place |
+| `why` | yes | one sentence a user can read |
+| `source` | yes | a link with the date it was read, or `user, <date>` for the owner's test in the game |
+| `client` | yes | the client version it was checked against |
+
+Kunoichi gets no `fill`
+([decision 0047](decisions/0047-reading-the-game-files.md), point 7).
+
+`research_data.py` fails, and names the entry, when:
+
+| case | meaning |
+|---|---|
+| `was` is not the files' value | a patch changed it: look again, then correct or remove the entry |
+| a `fill` whose field is no longer `null` | the files now give a value |
+| the skill or the field is not in the data file | the entry is about nothing |
+| `value` equals the files' value | the entry is not needed |
+
+Example (client 3554, owner's test of 2026-12-24):
+
+```json
+{ "spec": "hashashin-succession", "skill": 7152, "kind": "ignore",
+  "was": { "damage": [[100.0, 2]], "cooldown": 13.0 }, "use": 5493,
+  "why": "The Succession version was removed; the game uses the Absolute.",
+  "source": "user, 2026-12-24", "client": 3554 }
+```
 
 ## Saved designs: `bdo-layout-design` version 2
 
