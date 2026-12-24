@@ -1,6 +1,6 @@
 # Shai Talent from the game's files
 
-Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`shai-talent.json`](shai-talent.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -39,6 +39,16 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | skill | name | what | values | reason |
 |---|---|---|---|---|
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
+
+## Left out
+
+12 skills of the class's windows are not used here. All are in `left_out` of the data file, with the reason:
+
+- 12: nothing starts it: a passive or not in use
+
+Rage skills ("Black Spirit: ..."), not in this data: 3894 Black Spirit: One-Two-Three I, 3895 Black Spirit: One-Two-Three II, 3896 Black Spirit: One-Two-Three III, 3897 Black Spirit: One-Two-Three IV, 3898 Black Spirit: One-Two-Three V.
+
+Attacks in the class's file whose number is no skill above: 10127 Taunt (27).
 
 ## Skills with damage
 
