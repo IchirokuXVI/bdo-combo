@@ -38,7 +38,7 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 
 | skill | name | what | values | reason |
 |---|---|---|---|---|
-| 7517 | Absolute: Fan Training | damage only in ours | | replaced here by 7516 Fan Training X |
+| 7516 | Fan Training X | damage only in ours | | replaced here by 7517 Absolute: Fan Training |
 | 7520 | Kaleidoscope Swirl III | damage only in ours | | replaced here by 7611 Prime: Kaleidoscope Swirl |
 | 7521 | Absolute: Kaleidoscope Swirl | damage only in ours | | replaced here by 7611 Prime: Kaleidoscope Swirl |
 | 7525 | Sagoonja: Plum IV | damage only in ours | | replaced here by 7627 Prime: Sagoonja: Plum III |
@@ -47,17 +47,17 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 7531 | Absolute: Stormfall | damage only in ours | | replaced here by 7630 Prime: Stormfall III |
 | 7535 | Sagoonja: Bamboo III | damage only in ours | | replaced here by 7607 Prime: Sagoonja: Bamboo |
 | 7536 | Absolute: Sagoonja: Bamboo | damage only in ours | | replaced here by 7607 Prime: Sagoonja: Bamboo |
-| 7540 | Absolute: Silent Strike | damage only in ours | | replaced here by 7539 Silent Strike II |
+| 7539 | Silent Strike II | damage only in ours | | replaced here by 7540 Absolute: Silent Strike |
 | 7544 | Cloudcarve IV | damage only in ours | | replaced here by 7609 Prime: Cloudcarve |
 | 7545 | Absolute: Cloudcarve | damage only in ours | | replaced here by 7609 Prime: Cloudcarve |
 | 7549 | Thunderstroke III | damage only in ours | | replaced here by 7610 Prime: Thunderstroke |
 | 7550 | Absolute: Thunderstroke | damage only in ours | | replaced here by 7610 Prime: Thunderstroke |
-| 7554 | Absolute: Stave Strike | damage only in ours | | replaced here by 7553 Stave Strike III |
-| 7558 | Absolute: Cloud Flower | damage only in ours | | replaced here by 7557 Cloud Flower III |
+| 7553 | Stave Strike III | damage only in ours | | replaced here by 7554 Absolute: Stave Strike |
+| 7557 | Cloud Flower III | damage only in ours | | replaced here by 7558 Absolute: Cloud Flower |
 | 7560 | Wingbeat II | damage only in ours | | replaced here by 7612 Prime: Wingbeat |
 | 7561 | Absolute: Wingbeat | damage only in ours | | replaced here by 7612 Prime: Wingbeat |
-| 7565 | Absolute: Pummel | damage only in ours | | replaced here by 7564 Pummel III |
-| 7569 | Absolute: Fandown | damage only in ours | | replaced here by 7568 Fandown III |
+| 7564 | Pummel III | damage only in ours | | replaced here by 7565 Absolute: Pummel |
+| 7568 | Fandown III | damage only in ours | | replaced here by 7569 Absolute: Fandown |
 | 7572 | Flutter Kick III | damage only in ours | | replaced here by 7620 Prime: Flutter Kick IV |
 | 7573 | Absolute: Flutter Kick | damage only in ours | | replaced here by 7620 Prime: Flutter Kick IV |
 | 7576 | Fan Kick III | damage only in ours | | replaced here by 7624 Prime: Fan Kick IV |
@@ -74,6 +74,8 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 
 Conditions that could not be judged, by the pairs that need them: `not learned(7665)` 66.
 
+7662 Prime: Quiet Waters (1120% x1) adds attacks to: Absolute: Cloud Flower.
+
 ## Skills with damage
 
 Frames: all pieces of a start played to the end, 60 per second, no attack speed bonus.
@@ -81,13 +83,13 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | skill | name | cooldown | damage | hits | frames of each start |
 |---|---|---|---|---|---|
 | 3559 | Godslayer: Force Palm | 120 | 16889% x1, 16889% x2 | same | 491 |
-| 7516 | Fan Training X | 0 | 1904% x1, 1904% x1, 1904% x1, 1904% x1 | same, with a key held or pressed | 150, 135 |
+| 7517 | Absolute: Fan Training | 0 | 2056% x1, 2056% x1, 2056% x1, 2056% x1 | same, with a key held or pressed | 150, 135 |
 | 7537 | Tigerfly | 5 | 1184% x2 | same | 239 |
-| 7539 | Silent Strike II | 6 | 1660% x2 | same | 125 |
-| 7553 | Stave Strike III | 4 | 978% x2, 1956% x2 | same, with a key held or pressed | 175, 157 |
-| 7557 | Cloud Flower III | 7 | 2152% x1 | same | 230 |
-| 7564 | Pummel III | 4 | 1006% x2, 1006% x2 | each tooltip line alone | 116, 146, 104, 116 |
-| 7568 | Fandown III | 5 | 786% x2, 1572% x2 | same, with a key held or pressed | 126, 116, 126, 194 |
+| 7540 | Absolute: Silent Strike | 5 | 2440% x2 | same | 125 |
+| 7554 | Absolute: Stave Strike | 4 | 1413% x2, 2826% x2 | same, with a key held or pressed | 175, 157 |
+| 7558 | Absolute: Cloud Flower | 6 | 2980% x1 | same | 230 |
+| 7565 | Absolute: Pummel | 3 | 2192% x2, 2192% x2 | each tooltip line alone | 116, 146, 104, 116 |
+| 7569 | Absolute: Fandown | 5 | 1436% x2, 2871% x2 | same, with a key held or pressed | 126, 116, 126, 194 |
 | 7601 | Flourish | 5 | 1661% x2 | same | 172 |
 | 7607 | Prime: Sagoonja: Bamboo | 7 | 4090% x3 | same | 369, 323, 349 |
 | 7608 | Prime: Sagoonja: Chrysanth | 9 | 10848% x1 | same, with every max used | 398, 340, 398, 340 |
