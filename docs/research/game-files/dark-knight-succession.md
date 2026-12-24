@@ -16,9 +16,9 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | hits explained | 37 |
 | hits not explained | 0 |
 | with ways into other skills | 36 |
-| starts | 57 |
-| pairs "start of A into B" with a way in | 1367 |
-| of them only with a condition that could not be judged | 50 |
+| starts | 58 |
+| pairs "start of A into B" with a way in | 1393 |
+| of them only with a condition that could not be judged | 51 |
 
 ## Checks
 
@@ -30,7 +30,7 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 603 the same; 2 only in the game, 2 only in ours |
 | key lines | 190 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 35 in both; 2 only here, 33 only in ours |
-| hits against the tooltip | 26 same; 5 same, with a key held or pressed; 2 same, line by line; 1 each tooltip line alone; 1 same, line by line, by its summon; 1 same, line by line, over all its pieces; 1 same, with every max used |
+| hits against the tooltip | 26 same; 5 same, with a key held or pressed; 2 same, line by line; 1 same, line by line, by its summon; 1 same, line by line, over all its pieces; 1 each tooltip line alone; 1 same, with every max used |
 | the time rule against the lengths stored in the class's file | 4254 of 4258 directly, 4 more when counted in steps of 1/100 s; 74 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 13192 of 94707: kind 21 12898, word 216 289, word 246 5 |
 
@@ -39,44 +39,54 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | skill | name | what | values | reason |
 |---|---|---|---|---|
 | 2256 | Air Strike III | damage only in ours | | replaced here by 4812 Prime: Air Strike |
+| 2266 | Flow: Ravage Rake | damage only in ours | | replaced here by 3084 Absolute: Flow: Ravage Rake |
 | 2273 | Wheel of Fortune V | damage only in ours | | replaced here by 4798 Prime: Wheel of Fortune IV |
+| 2280 | Darkness Burst V | damage only in ours | | replaced here by 3078 Absolute: Darkness Burst |
+| 2293 | Kriegsmesser Training X | damage only in ours | | replaced here by 3072 Absolute: Kriegsmesser Training |
 | 2295 | Slanted Balance III | damage only in ours | | replaced here by 4809 Prime: Slanted Balance |
+| 2301 | Scarring Slash III | damage only in ours | | replaced here by 3073 Absolute: Scarring Slash |
+| 2304 | Sudden Attack III | damage only in ours | | replaced here by 3074 Absolute: Sudden Attack |
 | 2305 | Nocturne | damage only in ours | | replaced here by 4811 Prime: Nocturne |
 | 2332 | Pervasive Darkness III | damage only in ours | | replaced here by 4810 Prime: Pervasive Darkness |
 | 2335 | Kamasylvia Slash IV | damage only in ours | | replaced here by 4801 Prime: Kamasylvia Slash III |
+| 2337 | Split Second | damage only in ours | | replaced here by 3087 Absolute: Split Second |
 | 2342 | Lunacy of Vedir | damage only in ours | | replaced here by 4808 Prime: Lunacy of Vedir III |
 | 2347 | Enforcement IV | damage only in ours | | replaced here by 4794 Prime: Enforcement III |
 | 2361 | Ravage Rake IV | damage only in ours | | replaced here by 4791 Prime: Ravage Rake IV |
+| 2362 | Hidden Strike III | damage only in ours | | replaced here by 3076 Absolute: Hidden Strike |
+| 2363 | Unveiled Dagger III | damage only in ours | | replaced here by 3075 Absolute: Unveiled Dagger |
+| 2366 | Shadow Bullet II | damage only in ours | | replaced here by 3077 Absolute: Shadow Bullet |
 | 2370 | Obsidian Ashes V | damage only in ours | | replaced here by 4805 Prime: Obsidian Ashes IV |
+| 2374 | Corrupt Ground V | damage only in ours | | replaced here by 3091 Absolute: Corrupt Ground |
 | 2375 | Succession: Absolute: Shadow Bullet | damage only in ours | | in no skill window of the game, and no key starts it; no attack in the class's file has its number |
 | 2376 | Succession: Phantasmal Snare | damage only in ours | | replaced here by 2377 Phantasmal Snare |
-| 3072 | Absolute: Kriegsmesser Training | damage only in ours | | replaced here by 2293 Kriegsmesser Training X |
-| 3073 | Absolute: Scarring Slash | damage only in ours | | replaced here by 2301 Scarring Slash III |
-| 3074 | Absolute: Sudden Attack | damage only in ours | | replaced here by 2304 Sudden Attack III |
-| 3075 | Absolute: Unveiled Dagger | damage only in ours | | replaced here by 2363 Unveiled Dagger III |
-| 3076 | Absolute: Hidden Strike | damage only in ours | | replaced here by 2362 Hidden Strike III |
-| 3077 | Absolute: Shadow Bullet | damage only in ours | | replaced here by 2366 Shadow Bullet II |
-| 3078 | Absolute: Darkness Burst | damage only in ours | | replaced here by 2280 Darkness Burst V |
 | 3079 | Absolute: Air Strike | damage only in ours | | replaced here by 4812 Prime: Air Strike |
 | 3080 | Absolute: Lunacy of Vedir | damage only in ours | | replaced here by 4808 Prime: Lunacy of Vedir III |
 | 3081 | Absolute: Slanted Balance | damage only in ours | | replaced here by 4809 Prime: Slanted Balance |
 | 3082 | Absolute: Pervasive Darkness | damage only in ours | | replaced here by 4810 Prime: Pervasive Darkness |
 | 3083 | Absolute: Ravage Rake | damage only in ours | | replaced here by 4791 Prime: Ravage Rake IV |
-| 3084 | Absolute: Flow: Ravage Rake | damage only in ours | | replaced here by 2266 Flow: Ravage Rake |
 | 3086 | Absolute: Enforcement | damage only in ours | | replaced here by 4794 Prime: Enforcement III |
-| 3087 | Absolute: Split Second | damage only in ours | | replaced here by 2337 Split Second |
 | 3088 | Absolute: Kamasylvia Slash | damage only in ours | | replaced here by 4801 Prime: Kamasylvia Slash III |
 | 3089 | Absolute: Wheel of Fortune | damage only in ours | | replaced here by 4798 Prime: Wheel of Fortune IV |
 | 3090 | Absolute: Obsidian Ashes | damage only in ours | | replaced here by 4805 Prime: Obsidian Ashes IV |
-| 3091 | Absolute: Corrupt Ground | damage only in ours | | replaced here by 2374 Corrupt Ground V |
 | 3092 | Absolute: Nocturne | damage only in ours | | replaced here by 4811 Prime: Nocturne |
 | 4973 | Succession: Imperious Command | damage only in ours | | replaced here by 2378 Imperious Command |
 | 2390 | Vediant Training V | damage only here | | in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
+| 2377 | Phantasmal Snare | hits of Succession: Phantasmal Snare | tooltip 1562% x1; found 1562%: none | **unexplained**: no attack and no condition in the class's file names the Succession skill; the data keeps both damages |
 
 Left out of the table: 2 lines that differ by an "x" the website dropped.
 
-Conditions that could not be judged, by the pairs that need them: `not learned(2415)` 50.
+Conditions that could not be judged, by the pairs that need them: `not learned(2415)` 51.
+
+## Succession forms
+
+A "Succession: ..." skill that nothing starts: the skill of the same name does its damage.
+
+| skill | name | becomes | damage | hits |
+|---|---|---|---|---|
+| 2377 | Phantasmal Snare | 2376 Succession: Phantasmal Snare | 1562% x1 | no attack found |
+| 2378 | Imperious Command | 4973 Succession: Imperious Command | 515% x1, 1029% x1 | same damage |
 
 ## Notes
 
@@ -88,18 +98,8 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 
 | skill | name | cooldown | damage | hits | frames of each start |
 |---|---|---|---|---|---|
-| 2266 | Flow: Ravage Rake | 9 | 1070% x2, 1177% x2 | same | 248 |
-| 2280 | Darkness Burst V | 0 | 1931% x1 | same | 144, 211 |
-| 2293 | Kriegsmesser Training X | 0 | 1929% x1, 1929% x1, 1929% x1, 1929% x1 | each tooltip line alone | 226, 200 |
-| 2301 | Scarring Slash III | 0 | 1443% x1 | same | 135 |
-| 2304 | Sudden Attack III | 2 | 2632% x1 | same | 188 |
-| 2337 | Split Second | 4 | 1169% x1 | same | 160 |
 | 2339 | Ultimate: Hidden Strike | 3 | 1915% x1 | same | 190, 196 |
 | 2358 | Shadow Bullet: Air | 5 | 636% x1 | same | 134 |
-| 2362 | Hidden Strike III | 3 | 1644% x1 | same | 190, 196 |
-| 2363 | Unveiled Dagger III | 3 | 1242% x1, 1242% x1 | same | 128, 175, 120 |
-| 2366 | Shadow Bullet II | 4 | 636% x1 | same | 180 |
-| 2374 | Corrupt Ground V | 22 | 2730% x2 | same | 283 |
 | 2377 | Phantasmal Snare | 12 | 1524% x1 | same, line by line, by its summon | 163, 41, 172 |
 | 2378 | Imperious Command | 0 | 515% x1, 1029% x1 | same, line by line, over all its pieces | 58 |
 | 2390 | Vediant Training V | 0 | 1245% x1, 1245% x1, 1245% x1, 1245% x1, 1245% x1, 1245% x1 | same, with a key held or pressed | 310, 279 |
@@ -108,6 +108,16 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 2758 | Wrath of Vedir | 10 | 3140% x4 | same | 246 |
 | 2908 | Unveiled Fate | 10 | 1575% x2, 5116% x2 | same | 243 |
 | 2909 | Obsidian Blaze | 22 | 3823% x2 | same | 251 |
+| 3072 | Absolute: Kriegsmesser Training | 0 | 2055% x1, 2055% x1, 2055% x1, 2055% x1 | each tooltip line alone | 226, 200 |
+| 3073 | Absolute: Scarring Slash | 0 | 1691% x1 | same | 135 |
+| 3074 | Absolute: Sudden Attack | 2 | 2804% x1 | same | 188 |
+| 3075 | Absolute: Unveiled Dagger | 3 | 1486% x1, 1486% x1 | same | 128, 175, 120 |
+| 3076 | Absolute: Hidden Strike | 4 | 2276% x1 | same | 190, 196 |
+| 3077 | Absolute: Shadow Bullet | 4 | 1444% x1 | same | 180 |
+| 3078 | Absolute: Darkness Burst | 0 | 2444% x1 | same | 144, 211 |
+| 3084 | Absolute: Flow: Ravage Rake | 7 | 1445% x2, 1590% x2 | same | 248, 248 |
+| 3087 | Absolute: Split Second | 3 | 2322% x1 | same | 160 |
+| 3091 | Absolute: Corrupt Ground | 20 | 5425% x2 | same | 283 |
 | 3559 | Godslayer: Force Palm | 120 | 16889% x1, 16889% x2 | same | 482 |
 | 4044 | Balanced Strike | 35 | 866% x2, 810% x2 | same | 254 |
 | 4045 | Slanted Slash | 14 | 2710% x2, 1176% x2 | same | 229 |
