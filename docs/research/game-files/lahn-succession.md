@@ -1,6 +1,6 @@
 # Lahn Succession from the game's files
 
-Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`lahn-succession.json`](lahn-succession.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -11,14 +11,14 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 
 | | |
 |---|---|
-| active skills | 56 |
-| with damage | 37 |
-| hits explained | 37 |
+| active skills | 55 |
+| with damage | 36 |
+| hits explained | 36 |
 | hits not explained | 0 |
-| with ways into other skills | 37 |
-| starts | 57 |
-| pairs "start of A into B" with a way in | 1497 |
-| of them only with a condition that could not be judged | 107 |
+| with ways into other skills | 36 |
+| starts | 56 |
+| pairs "start of A into B" with a way in | 1417 |
+| of them only with a condition that could not be judged | 105 |
 
 ## Checks
 
@@ -29,8 +29,8 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | cooldowns | 94 of 94 |
 | tooltip lines | 679 the same; 1 only in the game, 1 only in ours |
 | key lines | 227 the same; 0 only in the game, 0 only in ours |
-| skills with damage | 36 in both; 1 only here, 34 only in ours |
-| hits against the tooltip | 22 same; 8 same, with a key held or pressed; 3 each tooltip line alone; 3 same, with every max used; 1 within the tooltip's max |
+| skills with damage | 35 in both; 1 only here, 35 only in ours |
+| hits against the tooltip | 21 same; 8 same, with a key held or pressed; 3 each tooltip line alone; 3 same, with every max used; 1 within the tooltip's max |
 | the time rule against the lengths stored in the class's file | 4317 of 4322 directly, 4 more when counted in steps of 1/100 s; 63 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 43008 of 170944: kind 21 42681, word 216 314, word 75 13 |
 
@@ -41,7 +41,8 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 2947 | Moondance X | damage only in ours | | replaced here by 3323 Absolute: Moondance |
 | 2958 | Coax | damage only in ours | | replaced here by 3310 Absolute: Coax |
 | 2959 | Salp'uri Purge | damage only in ours | | replaced here by 4914 Prime: Salp'uri Purge |
-| 2976 | Pendulum Kick III | damage only in ours | | replaced here by 4913 Prime: Pendulum Kick IV |
+| 2976 | Pendulum Kick III | damage only in ours | | replaced here by 3302 Absolute: Pendulum Kick II |
+| 2977 | Flow: Pendulum Kick II | damage only in ours | | no way in the class's file starts it; 4 attacks of other skills' pieces have its number |
 | 2981 | Crescent Barrage V | damage only in ours | | replaced here by 4898 Prime: Crescent Barrage III |
 | 2986 | Blooming Nether Flower VI | damage only in ours | | replaced here by 4909 Prime: Blooming Nether Flower IV |
 | 2989 | Berated Ghost IV | damage only in ours | | replaced here by 3306 Absolute: Berated Ghost |
@@ -57,12 +58,12 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 3019 | Dismemberment IV | damage only in ours | | replaced here by 3317 Absolute: Dismemberment |
 | 3021 | Catasetum III | damage only in ours | | replaced here by 3318 Absolute: Catasetum |
 | 3024 | Wind Orchid IV | damage only in ours | | replaced here by 3319 Absolute: Wind Orchid |
+| 3026 | Flow: Sacred Dance III | damage only in ours | | no way in the class's file starts it; 16 attacks of other skills' pieces have its number |
 | 3149 | Spring Breeze III | damage only in ours | | replaced here by 4901 Prime: Spring Breeze III |
 | 3152 | Ethereal Dance | damage only in ours | | replaced here by 3322 Absolute: Ethereal Dance |
 | 3224 | Moon Slash IV | damage only in ours | | replaced here by 3300 Absolute: Moon Slash |
 | 3266 | Crimson Glaives Training V | damage only in ours | | in the awakening window and costs skill points; the files do not say whether Succession can have it |
 | 3296 | Bridled Despair IV | damage only in ours | | in the awakening window and costs skill points; the files do not say whether Succession can have it |
-| 3302 | Absolute: Pendulum Kick II | damage only in ours | | replaced here by 4913 Prime: Pendulum Kick IV |
 | 3303 | Absolute: Crescent Barrage | damage only in ours | | replaced here by 4898 Prime: Crescent Barrage III |
 | 3305 | Absolute: Blooming Nether Flower | damage only in ours | | replaced here by 4909 Prime: Blooming Nether Flower IV |
 | 3307 | Absolute: Cymbidium | damage only in ours | | replaced here by 4905 Prime: Cymbidium IV |
@@ -71,14 +72,13 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 3314 | Absolute: Blade Dance | damage only in ours | | replaced here by 4917 Prime: Blade Dance |
 | 3316 | Absolute: Pendulum Cleaver | damage only in ours | | replaced here by 4895 Prime: Pendulum Cleaver III |
 | 3321 | Absolute: Spring Breeze | damage only in ours | | replaced here by 4901 Prime: Spring Breeze III |
-| 4928 | Succession: Flow: Pendulum Kick | damage only in ours | | replaced here by 2977 Flow: Pendulum Kick II |
+| 4928 | Succession: Flow: Pendulum Kick | damage only in ours | | in no skill window of the game, and no key starts it; no attack in the class's file has its number |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
-| 2977 | Flow: Pendulum Kick II | hits of Succession: Flow: Pendulum Kick | tooltip 1848% x3; found 1848%: none | **unexplained**: no attack and no condition in the class's file names the Succession skill; the skill's piece has 2 attacks, not 3. The data keeps both damages |
 | | 1 pieces | time rule | largest: 0.8 of 30 per second | of the party skill or a film: no skill with damage uses them |
 
 Left out of the table: 1 lines that differ by an "x" the website dropped.
 
-Conditions that could not be judged, by the pairs that need them: `kind21?(1,0,0)` 54; `not learned(7154)` 53.
+Conditions that could not be judged, by the pairs that need them: `kind21?(1,0,0)` 53; `not learned(7154)` 52.
 
 Leaps, taken to land on level ground: 3004 Morning Dew III, 3312 Absolute: Fragrant Stigma, 3322 Absolute: Ethereal Dance, 3326 Cymbidium Trail, 4901 Prime: Spring Breeze III.
 
@@ -88,7 +88,20 @@ A "Succession: ..." skill that nothing starts: the skill of the same name does i
 
 | skill | name | becomes | damage | hits |
 |---|---|---|---|---|
-| 2977 | Flow: Pendulum Kick II | 4928 Succession: Flow: Pendulum Kick | 1848% x3 | no attack found |
+| 3302 | Absolute: Pendulum Kick II | 4928 Succession: Flow: Pendulum Kick | 1848% x3 | same |
+
+## Left out
+
+68 skills of the class's windows are not used here. All are in `left_out` of the data file, with the reason:
+
+- 34: replaced by a later version, or the form or a stronger version of a skill
+- 17: Awakening only: asks for the awakening weapon or stands in its window
+- 11: nothing starts it: a passive or not in use
+- 6: a core: one is chosen, and none is taken as chosen
+
+Rage skills ("Black Spirit: ..."), not in this data: 4927 Black Spirit: Prime: Pendulum Kick IV.
+
+Attacks in the class's file whose number is no skill above: 10127 Taunt (12).
 
 ## Skills with damage
 
@@ -97,10 +110,9 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | skill | name | cooldown | damage | hits | frames of each start |
 |---|---|---|---|---|---|
 | 2965 | Blade of Blood | 10 | 891% x2 | same | 364 |
-| 2977 | Flow: Pendulum Kick II | 0 | 1310% x2 | same | 274 |
 | 3004 | Morning Dew III | 7 | 1379% x2 | same | 170 |
-| 3026 | Flow: Sacred Dance III | 8 | 975% x1, 488% x2, 975% x3 | same | 458, 310 |
 | 3300 | Absolute: Moon Slash | 0 | 2857% x2, 2857% x2, 2857% x3, 3188% x1, 3188% x1, 3188% x2 | each tooltip line alone | 194, 323, 184 |
+| 3302 | Absolute: Pendulum Kick II | 0 | 1848% x2 | same | 274, 290 |
 | 3304 | Absolute: Soul Ascent | 5 | 993% x1, 1986% x2 | same, with every max used | 227 |
 | 3306 | Absolute: Berated Ghost | 0 | 811% x2 | same | 299, 209 |
 | 3308 | Absolute: Three Point Stipple | 6 | 803% x2, 1605% x2 | same | 166 |
@@ -110,7 +122,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 3315 | Absolute: Eye of the Phoenix | 2 | 1764% x2 | same | 260, 250 |
 | 3317 | Absolute: Dismemberment | 5 | 2010% x2 | same | 240 |
 | 3318 | Absolute: Catasetum | 6 | 1161% x2 | same, with a key held or pressed | 209, 209 |
-| 3319 | Absolute: Wind Orchid | 5.5 | 1052% x1, 2104% x1 | same | 406, 359, 358, 370 |
+| 3319 | Absolute: Wind Orchid | 5.5 | 1052% x1, 2104% x1 | same | 406, 358, 359, 370 |
 | 3320 | Absolute: Sacred Dance | 8 | 1750% x1, 700% x2, 1750% x3 | same | 458, 310 |
 | 3322 | Absolute: Ethereal Dance | 10 | 1433% x2 | same | 308 |
 | 3323 | Absolute: Moondance | 0 | 1291% x2, 1291% x2, 1291% x3, 1291% x1, 1291% x1, 1291% x1, 1291% x1 | each tooltip line alone | 257 |
