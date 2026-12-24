@@ -258,18 +258,16 @@ An entry of `classes`:
 A skill's planner number is the first of these that is in `addon_tiers`: its own
 number; a lower rank (`top`); the skills in its `base` and their lower ranks; its
 `note_no`. A step that finds two tiers settles nothing: the skill is left out, and
-the script prints it. A part of a skill (`of`) is not listed: it has the add-ons
+the script prints it, unless the script's `SETTLED` names its planner number from a
+reading in the game. Savage Decree III (7031) of Drakania Awakening is 6997,
+tier 1: the planner (S56) has two skills named "Savage Decree I", of tier 1 and
+tier 2, and in the game its add-ons last 7 s and 5 s, the lengths of tier 1
+(owner, 2026-12-24, NA/EU). A part of a skill (`of`) is not listed: it has the add-ons
 of its skill. A skill of `combos.json` with no `no` (Ankle Cutter) is matched to
 its entry by its name (`stepNames` in `src/data/parameters.ts`).
 
 `research_data.py` checks its shape, that each `no` has the tier `addon_tiers`
 gives it, and that it is what the script would write today.
-
-### Open questions
-
-- Savage Decree III (7031) of Drakania Awakening is left out: on the planner
-  (S56, read 2026-12-24) 6997 is tier 1 and 7029 is tier 2, both named "Savage
-  Decree I", and nothing there says which one stands for it.
 
 ## layouts.json
 

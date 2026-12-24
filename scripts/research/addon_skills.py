@@ -33,7 +33,8 @@ How it decides:
       4. its note_no in combos.json.
     When one step finds several planner numbers of one tier, the first is
     taken. When it finds two tiers, the skill is not settled: it is left
-    out and printed, never guessed.
+    out and printed, never guessed, unless SETTLED names its planner
+    number from a reading in the game.
 
     name: with a combos.json, the name there of the skill that has one of
     the numbers, else of the skill there with the same name once "Prime:",
@@ -65,6 +66,11 @@ SOURCE = 'computed: scripts/research/addon_skills.py, from parameters.json (S56)
 SPECS = ('Succession', 'Awakening', 'Ascension', 'Talent')
 PRIME = ('Prime:', 'Succession:')
 ABSOLUTE = 'Absolute:'
+# A skill one step finds in two tiers, settled by what the game shows: (folder, skill) -> planner number.
+# Savage Decree III: the owner read its add-ons in the game on 2026-12-24 (NA/EU): attack speed +10% and
+# critical hit rate +30% for 7 s, monster DP -20 for 7 s, critical hit damage +5% for 5 s. Those are the
+# lengths of tier 1 (addons of parameters.json), so it is 6997 and not 7029.
+SETTLED = {('drakania-awakening', 7031): 6997}
 RANK = re.compile(r'\s+(?:I{1,3}|IV|VI{0,3}|IX|X{1,3})$')
 
 
@@ -168,6 +174,8 @@ def built():
                 if hits is None:
                     if no in by_no and is_prime(by_no[no]):
                         none.append({'no': no, 'name': by_no[no]['name']})
+                elif (folder, no) in SETTLED and SETTLED[(folder, no)] in hits:
+                    found.setdefault(SETTLED[(folder, no)], []).append(no)
                 elif len({tier[x] for x in hits}) > 1:
                     unsettled.append((folder, no, by_no[no]['name'] if no in by_no else '', [(x, tier[x]) for x in hits]))
                 else:
