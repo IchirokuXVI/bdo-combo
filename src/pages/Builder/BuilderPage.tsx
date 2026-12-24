@@ -29,6 +29,7 @@ import {
   breakMessage,
   builderChecks,
   effectName,
+  givesText,
   pickListRows,
   researchedSkills,
   restartStep,
@@ -119,9 +120,6 @@ const SAVE_REASONS: Record<SaveProblem, string> = {
 }
 const SAVE_LABELS = ['Save combo', 'Save changes', 'Saved']
 
-/** "+7% damage" from a bonus of 0.07. */
-const bonusText = (bonus: number) => `+${Math.round(bonus * 100)}% damage`
-
 /**
  * The combo builder (decisions 0016, 0039 and 0040; mocks 5, 20 to 22 and
  * 60 to 68): the combo with its figures and its checks, the strings and
@@ -155,8 +153,11 @@ export function BuilderPage({
   // A class without research: what its tooltips say, once it is fetched.
   useSkillInfo(researched ? NO_CLASSES : [kept.class])
   const data = useMemo(
-    () => (source.skillData ? methodData(source.skillData, source.file.skills) : undefined),
-    [source.skillData, source.file.skills],
+    () =>
+      source.skillData
+        ? methodData(source.skillData, source.file.skills, source.folder)
+        : undefined,
+    [source.skillData, source.file.skills, source.folder],
   )
 
   // The table is large: it is loaded only for a class without research.
@@ -377,10 +378,13 @@ export function BuilderPage({
 
   const effects: EffectUp[] = (data?.skillData.effects ?? []).map((effect) => {
     const up = kept.effectsUp[effect.code]
+    const name = effectName(effect.name)
+    const gives = givesText(effect.gives)
     return {
       code: effect.code,
-      name: effectName(effect.name),
-      bonus: bonusText(effect.bonus),
+      name,
+      // The name of most effects already says what they give.
+      gives: gives.toLowerCase() === name.toLowerCase() ? undefined : gives,
       up: up?.up ?? false,
       seconds: up?.seconds ?? String(effect.seconds),
     }

@@ -79,7 +79,8 @@ export const Empty = meta.story({
 /**
  * Plan 13, check of part B: mock 5 built by pressing rows, with Melee AP +20
  * up for 6 s; the second Shadow Slash moved to step 4 (mock 21); then waits
- * allowed (mock 63). The figures are the worked examples of dps-method.md.
+ * allowed (mock 63). The figures are the worked examples of dps-method.md
+ * ("Where a combo breaks").
  */
 export const BuildTheWorkedExample = meta.story({
   name: 'Build the worked example',
@@ -100,27 +101,27 @@ export const BuildTheWorkedExample = meta.story({
     ]) {
       await userEvent.click(row(singles, name))
     }
-    await expect(canvas.getByText('97,696')).toBeVisible()
-    await expect(canvas.getByText('5.74 s')).toBeVisible()
-    await expect(canvas.getByText('560,513%')).toBeVisible()
+    await expect(canvas.getByText('97,105')).toBeVisible()
+    await expect(canvas.getByText('5.76 s')).toBeVisible()
+    await expect(canvas.getByText('559,109%')).toBeVisible()
 
     await userEvent.click(canvas.getByRole('button', { name: /^9\. Shadow Slash/ }))
     for (let i = 0; i < 5; i++) {
       await userEvent.click(canvas.getByRole('button', { name: 'Earlier' }))
     }
-    await expect(canvas.getByText('69,879')).toBeVisible()
-    await expect(canvas.getByText('1.76 s')).toBeVisible()
+    await expect(canvas.getByText('67,598')).toBeVisible()
+    await expect(canvas.getByText('1.78 s')).toBeVisible()
     await expect(canvas.getByText('3 of 10')).toBeVisible()
     await expect(canvas.getByText('The combo breaks at step 4.')).toBeVisible()
 
     await userEvent.click(canvas.getByRole('switch', { name: 'Allow waits' }))
     await expect(canvas.getByText('1.2 s')).toBeVisible()
-    await expect(canvas.getByText('78,665')).toBeVisible()
+    await expect(canvas.getByText('78,468')).toBeVisible()
     await expect(canvas.getByText('7.13 s')).toBeVisible()
     await expect(canvas.getByText('A wait was added before step 4.')).toBeVisible()
 
     await userEvent.click(canvas.getByRole('button', { name: 'Undo' }))
-    await expect(canvas.getByText('69,879')).toBeVisible()
+    await expect(canvas.getByText('67,598')).toBeVisible()
     await expect(canvas.getByRole('switch', { name: 'Allow waits' })).not.toBeChecked()
   },
 })
@@ -139,7 +140,7 @@ export const ResetAndUndo = meta.story({
 
     await userEvent.click(canvas.getByRole('button', { name: 'Undo' }))
     await expect(canvas.getByRole('button', { name: /^10\. Shuriken Malice/ })).toBeVisible()
-    await expect(canvas.getByText('97,696')).toBeVisible()
+    await expect(canvas.getByText('97,105')).toBeVisible()
     await expect(canvas.getByRole('button', { name: 'Undo' })).toBeDisabled()
   },
 })

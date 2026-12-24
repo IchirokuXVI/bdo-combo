@@ -3,10 +3,13 @@
 Status: draft
 Last updated: 2026-12-23
 
-**The figures below still use the older fixed buff bonuses** (+7%, +5%, +4%) and
-one attack speed. `dps-method.md` now counts what each buff does: C1 is 104121
-`%/s` over 9.715 s there, not 104670 over 9.620 s. The tables here are the output
-of the search scripts and change with them.
+**The figures below were worked out with the older fixed buff bonuses** (+7%,
++5%, +4%) and one attack speed. Nothing works them out any more: the bonuses
+are gone from `skills.json`, the app and the search scripts.
+`dps-method.md` counts what each buff does: C1 is 104121 `%/s` over 9.715 s
+there, not 104670 over 9.620 s. The search scripts now count no buff damage
+at all, so they give the figures called "without the bonus" below, until
+they follow `dps-method.md`.
 
 The building blocks for Succession Ninja and the community combo C1.
 Region NA/EU, PvE. All numbers are `computed` with

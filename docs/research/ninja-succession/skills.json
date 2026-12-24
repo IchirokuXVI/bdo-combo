@@ -54,8 +54,8 @@
   "any_after": ["SM"]
  },
  "effects": [
-  {"code": "AS", "name": "attack speed +15%", "by": ["GC", "SS"], "seconds": 10, "gives": {"attack_speed": 0.15}, "bonus": 0.07, "bonus_source": "user, 2026-12-16, unverified"},
-  {"code": "AP", "name": "melee AP +20", "by": ["FB", "MD"], "seconds": 10, "gives": {"melee_ap": 20}, "bonus": 0.04, "bonus_source": "user, 2026-12-16, unverified"},
-  {"code": "DP", "name": "DP debuff", "by": ["BH1", "DC", "BH", "RR"], "seconds": 10, "gives": {"monster_dp": -20}, "bonus": 0.05, "bonus_source": "user, 2026-12-16, unverified"}
+  {"code": "AS", "name": "attack speed +15%", "by": ["GC", "SS"], "seconds": 10, "gives": {"attack_speed": 0.15}},
+  {"code": "AP", "name": "melee AP +20", "by": ["FB", "MD"], "seconds": 10, "gives": {"melee_ap": 20}},
+  {"code": "DP", "name": "DP debuff", "by": ["BH1", "DC", "BH", "RR"], "seconds": 10, "gives": {"monster_dp": -20}}
  ]
 }

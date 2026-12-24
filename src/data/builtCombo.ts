@@ -116,7 +116,7 @@ export function builtProblem(
   sources: readonly ComboSource[] = COMBO_SOURCES,
 ): SaveProblem | undefined {
   const source = sourceFor(built.class, built.spec, sources)
-  const data = source.skillData && methodData(source.skillData, source.file.skills)
+  const data = source.skillData && methodData(source.skillData, source.file.skills, source.folder)
   return saveProblem(built.steps, built.loop, data)
 }
 

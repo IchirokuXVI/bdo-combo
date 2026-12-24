@@ -12,7 +12,7 @@ const figures = (id: string) => comboPageData('ninja-succession', id)!.combo!.fi
 
 const meta = preview.meta({ component: ComboFigures })
 
-/** 104,670 %/s over 9.62 s, 1,006,928% in 21 skills. */
+/** 104,121 %/s over 9.71 s, 1,011,503% in 21 skills. */
 export const C1 = meta.story({ args: { figures: figures('C1') } })
 
 /** A community combo has its timings off: total damage without buffs, and skills. */
@@ -35,7 +35,7 @@ const broken = scoreBuilding(
   { effectsUp: { AP: 6 } },
 )
 
-/** Mock 21: broken at step 4, 69,879 over 1.76 s, "3 of 10" skills counted. */
+/** Mock 21: broken at step 4, 67,598 over 1.78 s, "3 of 10" skills counted. */
 export const Broken = meta.story({
   name: 'Broken, in the combo builder',
   args: {

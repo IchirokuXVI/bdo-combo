@@ -1,7 +1,7 @@
 # DPS method
 
 Status: accepted
-Last updated: 2026-12-23
+Last updated: 2026-12-24
 
 The one formula and assumption set behind every DPS number in this project.
 Damage follows the convention of the community DPS sheets (Quiw's
@@ -14,10 +14,12 @@ Terms: [`glossary.md`](glossary.md).
 What buffs do follows
 [decision 0053](decisions/0053-turning-buffs-into-damage.md) and
 [decision 0055](decisions/0055-what-each-buff-does-to-a-combo.md)
-(`proposed`). **Not built yet** in the app (`src/`) and in the search scripts
-(`ninja_*_search.py`): until then they add the older fixed bonuses, and their
-figures differ from the ones here. The figures here come from
-`scripts/research/dps_method.py`.
+(`proposed`). The app (`src/data/dpsMethod.ts`) and
+`scripts/research/dps_method.py` both follow this spec and give the same
+figures; the figures here come from the script. The search scripts
+(`ninja_*_search.py`) do not follow "Buffs" yet: they count no damage from any
+buff and time every skill at +55% attack speed, so their figures are those of
+this spec with buffs off and the attack speed buff always on.
 
 Checked against the game on 2026-12-18 (NA/EU): the tooltips of the 18
 skills the combos use are unchanged, and no patch since 2025-08-28 changes
@@ -116,7 +118,10 @@ still has it (`front` of `scripts/research/ninja_loop_search.py`).
 
   Attack speed changes the length of a pass, and so which buffs are left for
   the next one. Passes are repeated until starts and buffs no longer change
-  (at most 50; the examples need 3).
+  (at most 50, and then the last pass counts; the examples need 3). A pass
+  that starts with attack speed up is faster, so it can reach a skill before
+  it is ready where the first pass did not: that loop too has the figures of
+  one pass and is shown as a problem, at that step.
 
   Worked example, `computed` 2026-12-23 by
   `python scripts/research/dps_method.py --loop "<seq>"`:
@@ -215,6 +220,8 @@ step, in this order; steps with no time are skipped, as above.
   have no start, deal nothing and apply no effect.
 - The figures are those of the steps before the break, scored as a combo that
   ends there: the last counted skill plays in full.
+- A step that is not counted has no start. The time it would take where it
+  stands is worked out at the attack speed the counted steps end with.
 - A wait fixes a cooldown, and the exit check when the skill before has a
   `whole` time (a full cast, then a wait of 0 s). It never fixes an entry
   rule: a skill with `after` does not start after a wait (decision 0003,
@@ -304,8 +311,12 @@ net AP  = min(total, cap) + 0.05 × max(0, total − cap) − (reduction − mon
 
 `reduction`, `cap` and the 0.05 come from the zone, in
 `docs/research/damage/zones.json`. A missing AP or zone is filled in by
-decision 0053, point 4. With a total AP under the reduction the combo shows
-"too weak for this zone" (point 5).
+decision 0053, point 4: with only a zone, its recommended total AP (with
+none, its cap − 30); with only an AP, the zone whose recommended total is
+closest, and that total. With a total AP not above the reduction the combo
+shows "too weak for this zone" (point 5), and AP and monster DP buffs give it
+nothing. The app has no field for the AP, the zone or the critical rate yet:
+every figure it shows is for 2220 AP in Hermesia at 63%.
 
 **Attack speed:**
 
@@ -441,6 +452,6 @@ The whole combo, 21 steps:
   0003, and its second Fox Claw comes 1.85 s after the first (6 s
   cooldown). Also open then: whether the "seen in footage" link rule
   applies to a combo a source published, and how B1's frames with no
-  margin (108272 `%/s`) are shown beside C1 (104670).
+  margin (108272 `%/s`) are shown beside C1 (104121).
 - The on-cooldown damage of Fatal Blow, Crescent Slash and Ghost Greeting,
   whose tooltips say "damage reduced during cooldown" and give no figure.

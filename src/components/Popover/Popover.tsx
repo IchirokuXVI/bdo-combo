@@ -6,7 +6,7 @@ export type PopoverProps = {
   icon?: ReactNode
   /** The first line, in bold, such as the skill's name. */
   title: string
-  /** The other lines, such as "96,721% damage" and "Takes 1.23 s". */
+  /** The other lines, such as "96,994% damage" and "Takes 1.23 s". */
   lines: readonly string[]
   /** For `aria-describedby` on what it describes. */
   id?: string

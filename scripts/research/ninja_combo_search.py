@@ -5,8 +5,8 @@ using the skill times and link rules of specs/ninja-succession-timings.md
 under decision 0003. All frame counts are best frames at 60 fps; counted
 time = best x M.
 
-Skill data (hits, crit bonus, cooldowns, inputs, frames, link pairs, effects
-and their bonus) is read from docs/research/ninja-succession/skills.json
+Skill data (hits, crit bonus, cooldowns, inputs, frames, link pairs, effects)
+is read from docs/research/ninja-succession/skills.json
 (decision 0031, specs/research-data-files.md); damage per use is worked out
 from it with the formula of specs/dps-method.md and equals skills.md Table 2.
 
@@ -27,16 +27,17 @@ Usage:
   python ninja_combo_search.py --min 9 --max 12 --have AS,AP   # buffs already on at the start (10 s left)
   python ninja_combo_search.py --table C1 --have DP=4          # the DP debuff on, 4 s left
 
-Buff damage bonus (user, 2026-12-16; specs/dps-method.md): while an effect is
-up, every skill that starts gets more damage: attack speed +15% (Shadow Slash,
-Ghost Claw), DP debuff (Beheading, Decapitation, Red Rain), melee AP +20
-(Fatal Blow, Moon Dive), each by its value in BONUS below, added together.
-The values are the user's estimates, to be replaced by in-game measurements;
-they are written once, in the effects of skills.json, and read into BONUS
-(build_combo_builder.py copies them into the combo builder). --nobonus leaves the bonus out (every value 0). An effect
-lasts 10 s from the start of the skill that applies it and helps the skills
-after that one. Times do not change. --have AS,AP,DP sets effects already up
-at the start of the combo (CODE=s: s seconds left, default 10).
+Buffs: NOT the rules of specs/dps-method.md ("Buffs") yet. This search, and
+ninja_loop_search.py and ninja_easy_search.py which import it, count no
+damage from any buff and time every skill at one attack speed, the +55% of
+the timings spec. So their figures are those of the spec with buffs off and
+the attack speed buff always on. To score a combo by the spec, use
+dps_method.py. The older fixed bonuses (+7%, +5%, +4%) are gone from
+skills.json: BONUS below is 0 for every effect, and --nobonus changes
+nothing. The effects are still tracked, to check that a combo keeps them up:
+each lasts 10 s from the start of the skill that applies it. --have AS,AP,DP
+sets effects already up at the start of the combo (CODE=s: s seconds left,
+default 10).
 
 Skill codes: BH1 Beheading first hit, BH Beheading (full), M Malice, EM Evasive
 Malice, HA Heart Aiming, BM Black Moonlight, BS Blade Spin, CT Cut Throat,
@@ -244,9 +245,9 @@ def search(opener,window_s,beam=40000,min_s=None,accept=None):
 
 # Buffs a combo must keep up (user, 2026-12-15; skills.md Table 1), as in ninja_loop_search.
 BUFFS={e['name']:set(e['by']) for e in _F['effects']}
-# Damage bonus while each is up, and the codes --have takes. Values: the user's
-# estimates (2026-12-16), unverified; to be measured in game, then changed in skills.json only.
-BONUS={e['name']:e['bonus'] for e in _F['effects']}
+# Damage bonus while each is up: none (see "Buffs" above; what a buff gives is
+# worked out by dps_method.py). And the codes --have takes.
+BONUS={e['name']:0 for e in _F['effects']}
 BUFF_KEY={e['code']:e['name'] for e in _F['effects']}
 START={}  # code -> seconds left at the start of the combo (--have)
 def buffs_ok(seq,first=1.5,cap=9.5):

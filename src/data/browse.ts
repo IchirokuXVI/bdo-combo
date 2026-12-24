@@ -117,7 +117,7 @@ export function browseItems(
   const layoutById = new Map(layouts.map((layout) => [layout.id, layout]))
 
   const combos = sources.flatMap((source) => {
-    const data = source.skillData && methodData(source.skillData, source.file.skills)
+    const data = source.skillData && methodData(source.skillData, source.file.skills, source.folder)
     return source.file.combos
       .filter(
         (entry) =>

@@ -193,7 +193,7 @@ export function comboSteps(
 ): { steps: ComboStep[]; figures: Figures; untimed?: string } {
   const { source, entry } = combo
   const context: Context = { source, layout, link }
-  const data = source.skillData && methodData(source.skillData, source.file.skills)
+  const data = source.skillData && methodData(source.skillData, source.file.skills, source.folder)
   const score = data ? scoreCombo(entry, data) : undefined
   const codes = sequence(entry.seq)
 
