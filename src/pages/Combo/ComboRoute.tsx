@@ -31,7 +31,7 @@ import { everyFile, layoutById, numberClasses, showsSkillNumbers } from '../../d
 import { useSkillInfo } from '../../data/skillInfo.ts'
 import { useSkillTable } from '../../data/skillVersions.ts'
 import { isSavedId } from '../../data/links.ts'
-import { itemPath } from '../../data/browse.ts'
+import { itemPath, NUMBER_CLASSES } from '../../data/browse.ts'
 import { savedCopy } from '../../data/savedRecords.ts'
 import {
   APP_SCREENSHOTS,
@@ -169,6 +169,8 @@ export function ComboRoute({ kind }: { kind: 'combo' | 'layout' }) {
   const known = useCharacters(records)
   const navigate = useNavigate()
   const [params] = useSearchParams()
+  // The names and icons of a ready-made layout that holds skill numbers.
+  useSkillInfo(NUMBER_CLASSES)
   const { sources, layoutsFile } = everyFile(records)
   const shown = params.get(kind === 'combo' ? 'layout' : 'combo') ?? undefined
   const data =

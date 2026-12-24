@@ -101,7 +101,7 @@ export const FilterToAnEmptyClassAndBack = meta.story({
       canvas.getByRole('heading', { name: 'No combos for Warrior yet' }),
     ).toBeVisible()
     await expect(
-      canvas.getByText('Ninja is the only class with combos and layouts so far.'),
+      canvas.getByText('Ninja and Drakania are the only classes with combos and layouts so far.'),
     ).toBeVisible()
     await userEvent.click(canvas.getByRole('button', { name: 'Clear filters' }))
     await expect(

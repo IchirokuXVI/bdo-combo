@@ -15,8 +15,10 @@ import { cardLink, isSavedId, ownLinks } from './links.ts'
 import { isInView, miniatureView } from './miniatureView.ts'
 import {
   COMBO_SOURCES,
+  isResearched,
   LAYOUTS,
   SAVED_FOLDER,
+  sourceFor,
   type ComboSource,
   type Layout,
   type LayoutSlot,
@@ -89,6 +91,18 @@ export function comboNumbers(figures: {
   if (numbers.length === 0) numbers.push({ value: String(figures.skills), label: 'Skills' })
   return numbers
 }
+
+/**
+ * The classes with no combos.json among the ready-made layouts: the classes
+ * whose tooltip data a page that shows them needs (`useSkillInfo`).
+ */
+export const NUMBER_CLASSES: readonly string[] = [
+  ...new Set(
+    LAYOUTS.layouts
+      .filter((one) => !isResearched(sourceFor(one.class, one.spec)))
+      .map((one) => one.class),
+  ),
+]
 
 /**
  * Every item Browse lists: combos and loops not set aside (`adopted` is not
