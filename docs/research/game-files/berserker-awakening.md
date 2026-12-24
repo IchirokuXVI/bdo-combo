@@ -1,6 +1,6 @@
 # Berserker Awakening from the game's files
 
-Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`berserker-awakening.json`](berserker-awakening.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -11,14 +11,14 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 
 | | |
 |---|---|
-| active skills | 67 |
-| with damage | 49 |
-| hits explained | 47 |
+| active skills | 64 |
+| with damage | 46 |
+| hits explained | 44 |
 | hits not explained | 2 |
-| with ways into other skills | 48 |
-| starts | 89 |
-| pairs "start of A into B" with a way in | 2452 |
-| of them only with a condition that could not be judged | 46 |
+| with ways into other skills | 45 |
+| starts | 83 |
+| pairs "start of A into B" with a way in | 2139 |
+| of them only with a condition that could not be judged | 40 |
 
 ## Checks
 
@@ -29,8 +29,8 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | cooldowns | 87 of 87 |
 | tooltip lines | 700 the same; 0 only in the game, 1 only in ours |
 | key lines | 228 the same; 0 only in the game, 0 only in ours |
-| skills with damage | 48 in both; 1 only here, 18 only in ours |
-| hits against the tooltip | 22 same; 18 same, with a key held or pressed; 2 same, line by line, over all its pieces; 2 not explained; 2 same, with every max used; 1 within the tooltip's max; 1 each tooltip line alone; 1 same, line by line |
+| skills with damage | 45 in both; 1 only here, 21 only in ours |
+| hits against the tooltip | 21 same; 16 same, with a key held or pressed; 2 same, line by line, over all its pieces; 2 not explained; 2 same, with every max used; 1 within the tooltip's max; 1 each tooltip line alone; 1 same, line by line |
 | the time rule against the lengths stored in the class's file | 4132 of 4138 directly, 4 more when counted in steps of 1/100 s; 70 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 362 of 143029: word 216 256, word 11 101, kind 21 5 |
 
@@ -40,7 +40,10 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 |---|---|---|---|---|
 | 1391 | (Not in Use) Flow: Boulder Crash | only in ours | UNKNOWN | the skill is not in use, and its text in the game is the word UNKNOWN |
 | 107 | Elastic Force X | damage only in ours | | replaced here by 2899 Absolute: Elastic Force |
+| 243 | Ultimate: Elastic Force | damage only in ours | | no way in the class's file starts it; 131 attacks of other skills' pieces have its number |
 | 292 | Rock Smash III | damage only in ours | | replaced here by 2901 Absolute: Rock Smash |
+| 295 | Extreme: Beastly Wind Slash | damage only in ours | | no way in the class's file starts it; 11 attacks of other skills' pieces have its number |
+| 296 | Ultimate: Fierce Strike | damage only in ours | | no way in the class's file starts it; 39 attacks of other skills' pieces have its number |
 | 300 | Weakling Hunt IV | damage only in ours | | replaced here by 2902 Absolute: Weakling Hunt |
 | 302 | Corpse Storm II | damage only in ours | | replaced here by 2903 Absolute: Corpse Storm |
 | 317 | Beastly Wind Slash IV | damage only in ours | | replaced here by 2904 Absolute: Beastly Wind Slash |
@@ -62,9 +65,20 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 2901 | Absolute: Rock Smash | hits | tooltip 1751% x2, 560% x1; found 1751%: 1, 2, 5, 7; 560%: none | **unexplained** |
 | | 2 pieces | time rule | largest: 2.4 of 30 per second | of the party skill or a film: no skill with damage uses them |
 
-Conditions that could not be judged, by the pairs that need them: `not learned(1392)` 45; `word11?` 1.
+Conditions that could not be judged, by the pairs that need them: `not learned(1392)` 39; `word11?` 1.
 
 Leaps, taken to land on level ground: 2897 Absolute: Predatory Hunt, 6465 Giant Leap.
+
+## Left out
+
+48 skills of the class's windows are not used here. All are in `left_out` of the data file, with the reason:
+
+- 21: replaced by a later version, or the form or a stronger version of a skill
+- 16: Succession only
+- 9: nothing starts it: a passive or not in use
+- 2: a core: one is chosen, and none is taken as chosen
+
+Rage skills ("Black Spirit: ..."), not in this data: 3555 Black Spirit: Giant Leap, 5445 Black Spirit: Prime: Fearsome Tyrant I, 5446 Black Spirit: Prime: Fearsome Tyrant II, 5447 Black Spirit: Prime: Fearsome Tyrant III.
 
 ## Notes
 
@@ -79,9 +93,6 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | skill | name | cooldown | damage | hits | frames of each start |
 |---|---|---|---|---|---|
 | 215 | Lava Piercer III | 7 | 139% x1 | within the tooltip's max | 117, 110 |
-| 243 | Ultimate: Elastic Force | 0 | 1239% x1, 1239% x1, 1239% x1, 2478% x1 | same, with a key held or pressed | 59, 56 |
-| 295 | Extreme: Beastly Wind Slash | 0 | 2546% x1, 2546% x2 | same | 161 |
-| 296 | Ultimate: Fierce Strike | 0 | 2108% x1, 1370% x2 | same, with a key held or pressed | 63, 64, 142 |
 | 389 | Ultimate: Frenzied Destroyer | 6 | 2143% x2, 2759% x2 | same, with a key held or pressed | 183 |
 | 1294 | Shake Off IV | 3 | 654% x1 | same | 75, 59, 69, 75 |
 | 1392 | Time to Rock | 10 | 8136% x2 | same | 187, 172 |
