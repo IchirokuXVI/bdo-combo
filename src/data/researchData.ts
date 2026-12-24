@@ -123,10 +123,12 @@ export type ComboSource = {
  * is saved: its number or code (decision 0027).
  */
 export function skillName(
-  source: Pick<ComboSource, 'names'> & { file: Pick<CombosFile, 'skills'> },
+  source: Pick<ComboSource, 'names' | 'info'> & { file: Pick<CombosFile, 'skills'> },
   code: string,
 ): string {
-  return source.file.skills[code]?.name ?? source.names?.[code] ?? code
+  return (
+    source.file.skills[code]?.name ?? source.names?.[code] ?? source.info?.[code]?.name ?? code
+  )
 }
 
 export const COMBO_SOURCES: readonly ComboSource[] = [
@@ -144,6 +146,9 @@ export const LAYOUTS: LayoutsFile = layoutsFile as LayoutsFile
 
 /** The folder name saved combos go by, where a ready-made one has its file's. */
 export const SAVED_FOLDER = 'saved'
+
+/** Whether the class and spec has a combos.json: its skills have codes, and not only numbers. */
+export const isResearched = (source: ComboSource) => Object.keys(source.file.skills).length > 0
 
 /**
  * The skills of a class and spec. A class the app has no data for gets a

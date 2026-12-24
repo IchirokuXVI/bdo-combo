@@ -1,7 +1,7 @@
 # App screens
 
 Status: accepted
-Last updated: 2026-12-22
+Last updated: 2026-12-23
 
 What each screen holds. The rules come from decisions
 [0010](decisions/0010-local-app-with-shipped-content.md) to
@@ -11,7 +11,8 @@ What each screen holds. The rules come from decisions
 [0038](decisions/0038-class-and-spec-of-a-character.md) and
 [0039](decisions/0039-how-the-combo-builder-checks-a-combo.md), the look from
 [design-standard.md](design-standard.md). The owner approved mocks 1 to 37 as
-the target for development on 2026-12-17, and 38 to 52 on 2026-12-19. They are in
+the target for development on 2026-12-17, and 38 to 52 on 2026-12-19. Later mocks say when
+in their section. They are in
 [`docs/design/`](../docs/design/README.md), which also lists the specs each
 screen needs. Where a mock and a decision disagree, the decision wins.
 
@@ -19,10 +20,10 @@ screen needs. Where a mock and a decision disagree, the decision wins.
 
 | Screen | Holds | Decision |
 |---|---|---|
-| Browse (landing page) | Cards of combos and layouts; class filter, loops-only filter, order by DPS or duration; save button | 0011, 0012 |
+| Browse (landing page) | Cards of combos and layouts; class filter, loops-only filter, order by DPS or duration; save button; full screen of a layout | 0011, 0012, 0054 |
 | Combo and layout page | Layout or placeholder, showing every slot and able to zoom and move, its controls and menu; Combo tab and Layout tab; quickslot keys; building a layout; opening the combo in the builder | 0013, 0014, 0015, 0020, 0030, 0037 |
-| Layout on the full screen | The layout and the play controls; the only way to see it on a phone | 0013, 0017 |
-| Library (saved items) | Everything the user saved; filter by class and character; apply layout; create a new layout or combo; the state of the copy in the game's folder; Characters and Backups | 0012, 0032, 0033, 0034 |
+| Layout on the full screen | The layout and the play controls; the only way to see it on a phone. Also opened from a layout's card, with no play controls | 0013, 0017, 0054 |
+| Library (saved items) | Everything the user saved; filter by class and character; apply layout; create a new layout or combo; the state of the copy in the game's folder; Characters and Backups; the layouts saved in the game | 0012, 0032, 0033, 0034, 0054 |
 | Combo builder | Build a combo or edit an existing one, for any class | 0013, 0016, 0039, 0040 |
 
 | Dialog | Asks |
@@ -260,7 +261,7 @@ can still change.
 | The Rows and Columns steppers go from 0% to 100%, in steps of 5%. Owner, 2026-12-18 | combo page |
 | Play speeds 0.25x, 0.5x and 1x; it starts on 1x. Owner, 2026-12-18 | combo page, full screen |
 | View grid changes only what is shown. Snap to grid starts on and is "not available" while the layout is locked; Remove the screenshot is "not available" while there is none. Owner, 2026-12-18 | layout options |
-| Zoom and move have two buttons and no other control ([decision 0030](decisions/0030-layout-page-shows-every-slot.md), [decision 0046](decisions/0046-whole-screen-view-and-texts-at-every-zoom.md)). Dragging the background moves the view; the scroll wheel over the layout zooms; on a phone, the usual two-finger gesture zooms. While the layout is unlocked, a press very near a slot drags the slot instead of the view: 8 px, to prevent misclicks when moving slots. Two buttons, in the bar under the layout and on the full screen: "Show the whole screen" shows the whole screenshot, centred (with no screenshot, the user's screen), and "Show every slot" the smallest view with every slot. The page opens showing every slot. The full screen opens on the whole screen on a computer, and showing every slot on a phone, also held sideways; it has its own view, set each time it opens, so zooming there does not change the page's view. Owner, 2026-12-18 and 2026-12-22 | layout view, full screen |
+| Zoom and move have two buttons and no other control ([decision 0030](decisions/0030-layout-page-shows-every-slot.md), [decision 0046](decisions/0046-whole-screen-view-and-texts-at-every-zoom.md)). Dragging the background moves the view; the scroll wheel over the layout zooms; on a phone, the usual two-finger gesture zooms. While the layout is unlocked, a press very near a slot drags the slot instead of the view: 8 px, to prevent misclicks when moving slots. Two buttons, in the bar under the layout and on the full screen: "Show the whole screen" shows the whole screenshot, centred (with no screenshot, the user's screen), and "Show every slot" the smallest view with every slot. The page opens showing every slot. The full screen opens on the whole screen on a computer, and showing every slot on a phone, also held sideways; a layout from the game opens showing every slot ("Layouts from the game"); it has its own view, set each time it opens, so zooming there does not change the page's view. Owner, 2026-12-18 and 2026-12-22 | layout view, full screen |
 | Full screen is a view over the whole window inside the app, closed with Close or Escape, not the browser's full screen mode. The layout takes all the room above the bar, whatever its shape, with no scroll ([decision 0051](decisions/0051-full-screen-fills-the-window-and-short-inputs.md), point 1). Owner, 2026-12-18 and 2026-12-23 | full screen |
 | Share is "not available" until it is built. Owner, 2026-12-18. "Open in combo builder" shows where the page has a combo, on a combo's page and on a layout's: a layout with no combo has no such button, as mock 36 | combo page |
 | A combo with a time for some of its skills says so under its figures: "2 skills have no timings. They add no time and no damage." ([dps-method.md](dps-method.md), "What is shown when data is missing") | Combo tab |
@@ -662,6 +663,95 @@ Added while building it, 2026-12-19 (agent):
 | Combos, layouts and characters are counted as items; links between them are not | Library, Backups |
 | The question over the download tick box is "Keep what is replaced?" | Import, Restore |
 
+## Layouts from the game
+
+Approved by the owner on 2026-12-23 with mocks 78 to 87. The rules are in
+[decision 0054](decisions/0054-layouts-from-the-game-in-the-library.md).
+Not built yet.
+
+| Detail | Where |
+|---|---|
+| The section "In the game" is under the folder bar, above "Saved in the app". It shows only while the folder is connected; else it is gone, with both headings | Library |
+| The big preview is 656 px wide on a wide screen, 16:9, at the left. At the right, from the top: "Show the skills of", the layout's name with what is known of it and its buttons, then the three small previews | Library |
+| With the window 1920 x 945 (a maximised browser on a 1920 x 1080 screen), the first saved item starts at 855 px in the mock | Library |
+| Under the name: "In use now. 32 slots" for General, "31 slots" for a preset, then "Not in the app.", "Already in the app: <name>" or "Already in your Library: <name>", and "4 slots hold other skills." when some do | Library |
+| Buttons: Full screen, Open it (only when it is in the app), Save (not when the Library has it with the same skills) | Library |
+| "Show the skills of" lists every character of the account, and "No character". With two accounts or more, an Account field comes before it | Library |
+| The kept character is gone from the folder: "Choose a character", as if none was chosen | Library |
+| The preview and the small previews are the card's miniature. The big one also draws the notes, in the place and size of the texts of the layout view | Library |
+| The full screen has no play controls: the name, "Show the skills of", the two view buttons and Close. Pointing at a slot shows its skill, slot and key | full screen |
+| The Save dialog asks "What should be saved?": "The places, and the skills of <character>" or "Only the places". It is not asked when the layout is a ready-made one | Save |
+| "Only the places" shows a Class field under it, as in New layout (mock 87). It starts on the class and spec of the character chosen, else on the class the Library is filtered by, else on "Choose a class", and Save to Library is "not available" until one is chosen. The characters listed follow it. Owner, 2026-12-23 | Save |
+| The copy looks as the layout does in the game: the gaps between its slots are kept, also those of a spacing it was applied with, and the app remembers them as its spacing ("The spacing a saved layout remembers"). Owner, 2026-12-23 | Save |
+| An item in a quick slot shows as an empty tile named "Item" | Library, full screen |
+| A slot that shows and has no skill, or holds an item, is saved with no skill, so the copy keeps every place | Save |
+| While the files are read, when they cannot be read, and after saving: the texts of mock 86 | Library |
+
+### When two layouts are the same
+
+Agent, 2026-12-23; the owner asked for "pretty close" and left the number to
+the agent. A layout from the game is the same as a layout of the app when all
+of these hold:
+
+1. The same slots show, by number: the same cooldown slots, and every quick
+   slot of the app's layout. The game may show more quick slots than the app's
+   layout has, because a ready-made layout holds none that is empty; the
+   text then says "2 more quick slots show in the game."
+2. There is a spacing of rows and one of columns, each 0% to 100% in steps of
+   5%, at which every slot of the app's layout is drawn at most **2 px** from
+   its place in the game, across and down. Both are measured from the screen
+   centre at interface scale 1.00 ("Spacing and the grid").
+
+Why 2 px: the game's file holds whole px, so rounding alone moves a slot by up
+to 0.5 px at scale 1.00 and 1 px at 0.50. The smallest step in the app is one
+grid line, 12.5 px, so a slot the user moved in the app never counts as the
+same place.
+
+When several match, a layout of the Library comes before a ready-made one,
+then the one with the fewest slots that hold other skills.
+
+| C1 of the app at `dy` | In the game, from the centre | Same? |
+|---|---|---|
+| -175, -125, -75 | -175, -125, -75 | yes, rows at 0% |
+| -175, -125, -75 | -212, -150, -87 | yes, rows at 25% (-212.5, -150, -87.5) |
+| -175, -125, -75 | -175, -125, -72 | no: the last is 3 px off at 0%, and no other spacing fits |
+
+### The spacing a saved layout remembers
+
+Owner, 2026-12-23: so that the gaps of a layout can be taken away again, and
+the app works the spacing out when it was not saved. The details are the
+agent's. It is `spacing` in the layout's data
+([saved-data.md](saved-data.md)).
+
+| Layout | Its spacing |
+|---|---|
+| read from the game | worked out as in point 1: the game's files never say it. Saved with the layout, also when it is 0% |
+| in the app, with `spacing` | the one saved |
+| in the app, with no `spacing` | worked out as in point 1 when it is opened or drawn, and kept until the page is left, so moving a slot does not change it. Save changes saves it with the layout, with the places as in point 2, so no slot moves. When both are 0%, Rows and Columns start as they did before (the last ones of this browser tab, else 0%) |
+
+1. **Finding it, for rows:** take every two slots that overlap by more than
+   2 px from side to side, and the smallest distance `D` down between two of
+   them. The spacing is `D / 50 - 1`, to the nearest 5%, never under 0% or
+   over 100%. With no two such slots it is 0%. Columns are the same, with
+   down and across changed over. A quick slot counts by its icon.
+2. **Saving:** the places are saved with that spacing taken out, and the
+   spacing beside them, so drawing the layout with it gives the places it had
+   in the game.
+3. **Showing:** Rows and Columns start on it on the layout's page. Its cards,
+   its full screen from a card and Apply layout use it too. At 0% the two
+   nearest slots touch.
+4. **Changing Rows or Columns** changes only the view, as for every layout:
+   the remembered spacing stays.
+
+Spacing below 0% was not chosen: the same number does not undo itself. +25% is
+undone by -20%, and -25% makes the slots overlap by 3 px.
+
+| In the game, `dy` of one column | `D` | Rows | Saved `dy` |
+|---|---|---|---|
+| -212, -150, -87 | 62 | 24%, so 25% | -174.6, -125, -74.6 |
+| -175, -125, -75 | 50 | 0% | the same |
+| -175, -125, 40 | 50 | 0%: two slots touch, so nothing can be taken away | the same |
+
 ## Applying a layout
 
 From decisions [0002](decisions/0002-ui-layout-editing.md),
@@ -685,7 +775,7 @@ is written into which file, and the write itself, are in
 | In every other state of the folder, and on a phone | by hand: the same dialog, with file buttons in place of the folder |
 | Title and line | "Apply layout", then the layout's name; from a combo, `<layout>, from "<combo>"` |
 | Which game layout | "Which game layout should it overwrite?": General (in use), Preset 1, Preset 2, Preset 3, two a row. General at the start (decision 0005). Nothing is said about a preset not having been tried in the game (owner, 2026-12-22) |
-| Spacing | Rows and Columns steppers, 0% to 100% in steps of 5%. They start on what the layout view had last in this browser tab, else 0%; on the combo and layout page, on what its picture has. The places are written with that spacing |
+| Spacing | Rows and Columns steppers, 0% to 100% in steps of 5%. They start on the spacing of the layout, saved or worked out ("The spacing a saved layout remembers"), else on what the layout view had last in this browser tab, else 0%; on the combo and layout page, on what its picture has. The places are written with that spacing |
 | Screen, with the folder | read from `GameOption.txt` when the dialog opens and shown as text: "3440 x 1440, interface scale 100%". While it is read: "Reading it from the game's folder", and Apply layout is "not available" |
 | Screen, by hand, or when the folder's file has no size | three fields: Width (px), Height (px), Interface scale (%). They start on the browser's own screen (`screen.width` and `height` times `devicePixelRatio`) and 100. Anything but whole numbers above 0 (the scale may have decimals) shows "Type whole numbers above 0." and the action is "not available" |
 | Another screen than 3440 x 1440 at 100% | nothing is said (owner, 2026-12-22) |
@@ -810,6 +900,13 @@ or spec the user picks is saved also when it is the one found.
     only. Default: the import lists the same characters as the key picker
     (row 34). The other option lists only characters with a name and a
     class.
+- Layouts from the game, from
+  [decision 0054](decisions/0054-layouts-from-the-game-in-the-library.md):
+  - How an empty preset is told from a saved one: `unverified`, because all
+    three of the owner's presets hold a layout
+    ([format.md](../docs/research/ui-file/format.md)).
+  - A combo card whose picture shows a layout has no full screen button.
+    The other option: the same button there.
 - What happens to a character's items when its class is changed. For now they
   keep it, also when they are for another class.
 - How a user stops using the game's folder once it is connected. Not drawn.

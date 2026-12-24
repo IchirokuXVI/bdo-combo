@@ -132,6 +132,22 @@ def layout_class(lid):
     return lid.split(':', 1)[0]
 
 
+def numbered_skills(class_name):
+    """The skills of a class by number, as text, in the form of `skills` of a combos.json.
+
+    From the class's skill-tooltips.json files, where a lower rank is under its highest.
+    """
+    out = {}
+    for d in sorted(os.listdir(RESEARCH)):
+        f = os.path.join(RESEARCH, d, TOOLTIPS)
+        if not os.path.isfile(f) or _load(f)['class'] != class_name:
+            continue
+        for number, s in _load(f)['skills'].items():
+            for no in [int(number)] + s.get('ranks', []):
+                out[str(no)] = {'name': s['name'], 'quickslot': s['quickslot'], 'no': no}
+    return out
+
+
 def problems():
     """Every problem found in the files, as text lines."""
     out = []
@@ -200,9 +216,10 @@ def problems():
         out.append(f'layouts: id {x} used twice')
     for lay in lf['layouts']:
         cls = layout_class(lay['id'])
-        known = skills(cls) if cls in classes else {}
-        if cls not in classes:
-            out.append(f"layout {lay['id']}: no combos.json for {cls}")
+        # A class with no combos.json has no codes: its layouts hold skill numbers.
+        known = skills(cls) if cls in classes else numbered_skills(lay['class'])
+        if cls != f"{lay['class']}-{lay['spec']}".lower().replace(' ', '-'):
+            out.append(f"layout {lay['id']}: is of {lay['class']}, {lay['spec']}")
         for kind, lo, hi in (('cd', 0, 19), ('qs', 1, 20)):
             nums = [s['slot'] for s in lay.get(kind, [])]
             for n in sorted({n for n in nums if nums.count(n) > 1}):
