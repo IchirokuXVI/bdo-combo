@@ -1,6 +1,6 @@
 # Sorceress Awakening from the game's files
 
-Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`sorceress-awakening.json`](sorceress-awakening.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -62,6 +62,17 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 Left out of the table: 4 lines that differ by an "x" the website dropped.
 
 Conditions that could not be judged, by the pairs that need them: `not learned(379)` 41; `summons out(60126,2,0)` 21; `guard gauge(2,100,0)` 20.
+
+## Left out
+
+48 skills of the class's windows are not used here. All are in `left_out` of the data file, with the reason:
+
+- 18: replaced by a later version, or the form or a stronger version of a skill
+- 16: Succession only
+- 12: nothing starts it: a passive or not in use
+- 2: a core: one is chosen, and none is taken as chosen
+
+Rage skills ("Black Spirit: ..."), not in this data: 3500 Black Spirit: Bloody Calamity, 3501 Black Spirit: Absolute: Bloody Calamity, 3503 Black Spirit: Cartian's Nightmare I.
 
 ## Notes
 
