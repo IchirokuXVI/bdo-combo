@@ -76,28 +76,6 @@ function Builder({ parameters: first, onParameters, tab: firstTab, onTab, ...pag
 }
 
 /**
- * The same, with a button that ticks Black Spirit's Rage as the Parameters
- * tab does: through the page's own parameters. For the one story that
- * checks that the panel follows a tick.
- */
-function BuilderWithATick({ parameters: first, onParameters, ...page }: BuilderPageProps) {
-  const [parameters, setParameters] = useState(first)
-  return (
-    <>
-      <aside aria-label="For this story">
-        <button
-          type="button"
-          onClick={() => setParameters((now) => ({ ...now, ticks: setTick(now.ticks, RAGE_TICK, true) }))}
-        >
-          Tick Black Spirit's Rage
-        </button>
-      </aside>
-      <BuilderPage {...page} parameters={parameters} onParameters={onParameters} />
-    </>
-  )
-}
-
-/**
  * Reads what the builder fetches for a class with no combos.json, before the
  * story is drawn. The story then waits for the files themselves, not for a
  * text to appear, and a file that cannot be read fails it at once.
@@ -682,17 +660,16 @@ export const ChangeTab = meta.story({
  * A tick in Parameters changes the panel. C1 works up to 50% attack speed
  * (110,910 over 9.120 s). With Black Spirit's Rage ticked the user has 75%:
  * the figures are those at 50% with the Rage up, 117,258 (`dps_method.py C1
- * --parameters --rage --used 50`), and the panel says so. The button stands
- * for the tab's tick.
+ * --parameters --rage --used 50`), and the panel says so. The tick is the
+ * Parameters tab's own.
  */
 export const ATickChangesTheFigures = meta.story({
   name: 'A tick changes the figures',
-  render: (args) => <BuilderWithATick {...args} />,
   args: { initial: ninja(C1_SEQ, { up: false }), tab: 'parameters' },
   play: async ({ canvas, userEvent }) => {
     await expect(canvas.getByText('110,910')).toBeVisible()
     await expect(canvas.queryByText('Too fast for this combo.')).toBeNull()
-    await userEvent.click(canvas.getByRole('button', { name: "Tick Black Spirit's Rage" }))
+    await userEvent.click(canvas.getByRole('checkbox', { name: "Black Spirit's Rage" }))
     await expect(canvas.getByText('117,258')).toBeVisible()
     await expect(canvas.getByText('Too fast for this combo.')).toBeVisible()
   },
