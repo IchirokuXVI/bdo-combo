@@ -13,8 +13,8 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 |---|---|
 | active skills | 66 |
 | with damage | 39 |
-| hits explained | 36 |
-| hits not explained | 3 |
+| hits explained | 38 |
+| hits not explained | 1 |
 | with ways into other skills | 39 |
 | starts | 48 |
 | pairs "start of A into B" with a way in | 857 |
@@ -30,7 +30,7 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 598 the same; 0 only in the game, 0 only in ours |
 | key lines | 218 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 38 in both; 1 only here, 24 only in ours |
-| hits against the tooltip | 25 same; 6 same, with a key held or pressed; 3 not explained; 2 each tooltip line alone; 1 within the tooltip's max, by its summon; 1 same, line by line; 1 same, with every max used |
+| hits against the tooltip | 25 same; 6 same, with a key held or pressed; 2 each tooltip line alone; 2 same, line by line, on one enemy; 1 within the tooltip's max, by its summon; 1 same, line by line; 1 same, with every max used; 1 not explained |
 | the time rule against the lengths stored in the class's file | 4277 of 4281 directly, 4 more when counted in steps of 1/100 s; 64 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 31832 of 122373: kind 21 30425, kind 26 729, word 246 381, word 216 297 |
 
@@ -64,8 +64,6 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 6771 | Flame's Calling | damage only in ours | | no key starts it: Magma Bomb does; in the data under `called`, hits within the tooltip's max |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
 | 2245 | Bolide of Destruction III | hits | tooltip 10202% x2, 846% x3; found 10202%: 2; 846%: none | **unexplained** |
-| 3134 | Absolute: Residual Lightning | hits | tooltip 3313% x2, 1325% x2; found 3313%: 5; 1325%: 2 | **unexplained** |
-| 3140 | Absolute: Multiple Magic Arrows | hits | tooltip 4788% x2; found 4788%: 7 | **unexplained** |
 
 Conditions that could not be judged, by the pairs that need them: `not learned(2170)` 23; `buff(1001,0,0)` 20; `buff(59493,0,0)` 17.
 
@@ -84,7 +82,7 @@ Rage skills ("Black Spirit: ..."), not in this data: 3662 Black Spirit: Hellfire
 
 ## Notes
 
-- Residual Lightning and Multiple Magic Arrows launch 5 and 7 attacks where the tooltip promises 2 hits. How many can reach one enemy is not found in the files, so their number of hits is `unverified`.
+- Residual Lightning and Multiple Magic Arrows launch 5 and 7 attacks for the tooltip's 2 hits. The count for one enemy leaves out the attacks marked `extra` (effects.md, "How many attacks reach one enemy"). Not tried in the game with a Wizard.
 - Bolide of Destruction: the 846% x3 is Marg's, done only while Marg or Arne is summoned. It is not among the attacks of the skill's own pieces.
 
 ## Skills with damage
@@ -114,13 +112,13 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 3131 | Absolute: Meteor Shower | 30 | 2930% x2, 3200% x2 | same, with a key held or pressed | 190 |
 | 3132 | Absolute: Fireball | 3 | 1838% x2 | same, with a key held or pressed | 182 |
 | 3133 | Absolute: Lightning | 5 | 1731% x2 | same | 203 |
-| 3134 | Absolute: Residual Lightning | 10 | 3313% x2, 1325% x2 | not explained | 238 |
+| 3134 | Absolute: Residual Lightning | 10 | 3313% x2, 1325% x2 | same, line by line, on one enemy | 238 |
 | 3135 | Absolute: Lightning Chain | 0 | 860% x3 | same | 256 |
 | 3136 | Absolute: Lightning Storm | 11 | 2413% x2 | same | 156 |
 | 3137 | Absolute: Freeze | 6 | 1365% x2 | same | 182 |
 | 3138 | Absolute: Frigid Fog | 12 | 1451% x2 | same | 148 |
 | 3139 | Absolute: Blizzard | 60 | 3048% x6 | same | 179 |
-| 3140 | Absolute: Multiple Magic Arrows | 3 | 4788% x2 | not explained | 200 |
+| 3140 | Absolute: Multiple Magic Arrows | 3 | 4788% x2 | same, line by line, on one enemy | 200 |
 | 3141 | Absolute: Concentrated Magic Arrow | 3 | 1450% x2 | same, with a key held or pressed | 123 |
 | 3143 | Absolute: Fireball Explosion | 11 | 2980% x2 | same | 206 |
 | 3144 | Absolute: Dagger Stab | 10 | 1525% x2 | same | 184, 140 |
