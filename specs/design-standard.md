@@ -80,14 +80,16 @@ Every page has it; the full screen view does not.
 
 | Part | Look |
 |---|---|
-| Navbar | raised bar, 64 px high, pages in the centre, double line under it; on a phone the pages are in a second row, with 4 px at each side of a name so that four fit |
-| Current page | light text, amber glow, amber diamond on the line |
-| Page under the pointer | light text, grey diamond (`#A9B8B0`) |
+| Navbar | flat bar in Panel, 56 px high, one line (Line) under it. From the left: the app's name (title font, 22), 32 px, then the names of the sections (16, weight 500, quiet text), each with 16 px at each side. A name that opens a menu has a 12 px arrow, 8 px after it. The right side is empty. Mocks 125 to 132 |
+| Navbar, on a phone | the app's name, with the names in a second row, 44 px high; 79 px in all |
+| Current section of the navbar | light text; an amber diamond of 8 px on the line, with a ring of 2 px in the page colour; an amber glow of 112 x 44 px rising from the line. Diamond and glow are centred on the word, not on the word and its arrow, and have the same size for every name |
+| Section under the pointer, or with its menu open | light text, no diamond |
+| Menu of a section | Raised, outline in Border, 176 px wide or more, directly under the line and starting at the left edge of the name's box; one row of 44 px for each page, text only. The page under the pointer has a Line background; the current page is amber, weight 600. The diamond stays on top of the menu |
 | Emblem | three diamonds, sides of 36, 50 and 36 px, left of the title |
 | Title line | runs from the emblem to the right edge and ends in a small diamond |
 | Above the line | title, then the page's actions at the right end |
 | Under the line | back link, then the details |
-| Tabs | the same amber glow and diamond under the current tab. On a phone a tab can have a shorter name: "Into (26)" |
+| Tabs | light text, an amber glow as wide as the tab and an amber diamond of 12 px on the line under the current tab; a grey one (`#A9B8B0`) under the pointer. On a phone a tab can have a shorter name: "Into (26)" |
 
 | Page | Emblem shows |
 |---|---|
@@ -96,7 +98,7 @@ Every page has it; the full screen view does not.
 | Layout with no combo | the layout symbol |
 
 A long title is cut with dots; on a phone it wraps. Nothing but the current
-page and the current tab gets an amber diamond.
+section of the navbar and the current tab gets an amber diamond.
 
 ## Parts
 

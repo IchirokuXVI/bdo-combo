@@ -87,6 +87,16 @@ the skill (96) and "Our changes" (97) are three pages. The numbers were read fro
 2026-12-24), except in 91: that the last three hits of Descending Current do
 2360% each is assumed, for the mock only. In 94, `[value]` stands for a value that does not exist yet.
 
+Screens 125 to 132 are the navbar with sections and menus, approved by the
+owner on 2026-12-24, not built yet. They have the numbers they have in Claude
+Design, so 98 to 124 are not missing from this change. Screen 125 is not a
+page of the app: it collects the states. In 126 to 132 only the navbar and the
+title "Saved" are the target. What is under them is a copy of an older screen
+and repeats its content: 1, 41, 61, 88, 93 and 15 win there. The navbar
+replaces the one in every other screen. There is no 129: it is the navbar on
+Parameters, a page that is not built, and 125 shows that state. The link to
+Parameters does nothing in these pages.
+
 The combos, layouts and numbers shown are examples. Some of them (Easy loop,
 Cancel loop and others) are no longer in the data. Real content comes from
 `combos.json` and `layouts.json`
@@ -126,5 +136,6 @@ Every screen also needs [app-screens.md](../../specs/app-screens.md),
 | Changing the combo or the layout | 9, 17 | 0013 |
 | Combo builder | 5, 20, 21, 22, 60 to 68, 76 | 0013, 0016, 0039, 0040 |
 | Class list | 76, 77 | 0005 |
+| Navbar | 125 to 128, 130 to 132 | 0019, 0029 |
 | Skills | 88 to 97 | 0047, 0048, 0049, 0056 |
 | Design standard | 27 | 0019 |
