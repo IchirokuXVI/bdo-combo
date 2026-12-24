@@ -144,7 +144,7 @@ export type AddOnSkillsFile = {
   source: string
   /** Class and spec folder (`ninja-succession`) → its skills that take add-ons. */
   classes: Readonly<Record<string, readonly AddOnSkill[]>>
-  /** Class and spec folder → `Prime:` skills left with no tier: number and name. */
+  /** Class and spec folder → `Prime:` and `Succession:` skills left with no tier: number and name. */
   no_tier: Readonly<Record<string, readonly { no: number; name: string }[]>>
 }
 
@@ -353,15 +353,20 @@ export function addOnRows(parameters: Parameters, folder: string): readonly AddO
 }
 
 /**
- * Names the steps of an app skill number for `skillAddOns`. With the
- * `skills` of a combos.json: the codes with that `no`, and their parts
- * (`BH1`, of `BH`). For a class with none: the number as text.
+ * Names the steps of a skill that takes add-ons, for `skillAddOns`. With
+ * the `skills` of a combos.json: the codes whose `no` is one of its skill
+ * numbers, a code with no `no` that has its name (Ankle Cutter), and their
+ * parts (`BH1`, of `BH`). For a class with none: its numbers as text.
  */
-export function stepNames(skills: Skills): (no: number) => readonly string[] {
+export function stepNames(skills: Skills): (skill: AddOnSkill) => readonly string[] {
   const codes = Object.keys(skills)
-  if (codes.length === 0) return (no) => [String(no)]
-  return (no) => {
-    const whole = codes.filter((code) => skills[code].no === no)
+  if (codes.length === 0) return (skill) => skill.skills.map(String)
+  return (skill) => {
+    const whole = codes.filter((code) => {
+      const { no, name, of } = skills[code]
+      if (of !== undefined) return false
+      return no === undefined ? name === skill.name : skill.skills.includes(no)
+    })
     const parts = codes.filter((code) => whole.includes(skills[code].of ?? ''))
     return [...whole, ...parts]
   }
@@ -376,13 +381,13 @@ export function skillAddOns(
   rows: readonly AddOnSlot[],
   file: AddOnSkillsFile,
   folder: string,
-  stepsOf: (no: number) => readonly string[],
+  stepsOf: (skill: AddOnSkill) => readonly string[],
 ): SkillAddOn[] {
   const known = file.classes[folder] ?? []
   return rows.flatMap((row) => {
     const skill = known.find((one) => one.no === row.skill)
     if (!skill) return []
-    const steps = [...new Set(skill.skills.flatMap(stepsOf))]
+    const steps = [...new Set(stepsOf(skill))]
     if (steps.length === 0) return []
     return ADD_ONS.filter(({ kind }) => row.addOns.includes(kind)).map(
       ({ kind, gives, seconds }) => ({
