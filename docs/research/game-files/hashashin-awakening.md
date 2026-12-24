@@ -1,6 +1,6 @@
 # Hashashin Awakening from the game's files
 
-Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`hashashin-awakening.json`](hashashin-awakening.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -60,6 +60,19 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 Conditions that could not be judged, by the pairs that need them: `not learned(5487)` 40; `blocked` 2.
 
 Leaps, taken to land on level ground: 5539 Absolute: Sand Divider, 5637 Flow: Condemnation.
+
+## Left out
+
+45 skills of the class's windows are not used here. All are in `left_out` of the data file, with the reason:
+
+- 17: replaced by a later version, or the form or a stronger version of a skill
+- 15: Succession only
+- 10: nothing starts it: a passive or not in use
+- 3: a core: one is chosen, and none is taken as chosen
+
+Rage skills ("Black Spirit: ..."), not in this data: 5559 Black Spirit: Quicksand I, 5560 Black Spirit: Descent I, 5561 Black Spirit: Descent II, 5562 Black Spirit: Descent III, 5563 Black Spirit: Descent IV, 5564 Black Spirit: Descent V, 5565 Black Spirit: Absolute: Descent, 5591 Black Spirit: Quicksand II, 5592 Black Spirit: Quicksand III, 5593 Black Spirit: Quicksand IV, 5594 Black Spirit: Quicksand V, 5595 Black Spirit: Absolute: Quicksand, 5654 Black Spirit: Paradise Surge, 5655 Black Spirit: Serpent's Coil I, 5656 Black Spirit: Serpent's Coil II, 5657 Black Spirit: Serpent's Coil III, 5693 Black Spirit: Prime: Quicksand I, 5694 Black Spirit: Prime: Quicksand II, 5695 Black Spirit: Prime: Quicksand III, 5696 Black Spirit: Prime: Quicksand IV, 5697 Black Spirit: Prime: Descent I, 5698 Black Spirit: Prime: Descent II, 5699 Black Spirit: Prime: Descent III, 5700 Black Spirit: Prime: Descent IV, 5714 Black Spirit: Crown Kick, 5717 Black Spirit: Dune Slash, 5720 Black Spirit: Collapse.
+
+Attacks in the class's file whose number is no skill above: 10124 Charge (52).
 
 ## Skills with damage
 
