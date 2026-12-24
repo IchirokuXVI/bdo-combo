@@ -1,6 +1,6 @@
 # Dosa Succession from the game's files
 
-Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`dosa-succession.json`](dosa-succession.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -84,6 +84,18 @@ A "Succession: ..." skill that nothing starts: the skill of the same name does i
 | 8686 | Absolute: Airy Piercer | 8831 Succession: Airy Piercer | 8841% x2 | same |
 
 8745 Prime: Unsa's Heir (no damage line) adds attacks to: Absolute: Blade Waltz, Absolute: Fogbloom, Absolute: Cloud Shield, Prime: Cloud General, Prime: Cloudveil, Prime: Cloudspire, Prime: Flow: Rising Slash III, Prime: Fog Cleave III.
+
+## Left out
+
+68 skills of the class's windows are not used here. All are in `left_out` of the data file, with the reason:
+
+- 30: replaced by a later version, or the form or a stronger version of a skill
+- 21: Awakening only: asks for the awakening weapon or stands in its window
+- 10: nothing starts it: a passive or not in use
+- 6: a core: one is chosen, and none is taken as chosen
+- 1: a passive that adds attacks to other skills: passives
+
+Rage skills ("Black Spirit: ..."), not in this data: 8746 Black Spirit: Spring Frost I, 8747 Black Spirit: Spring Frost II, 8748 Black Spirit: Spring Frost III, 8749 Black Spirit: Absolute: Spring Frost, 8750 Black Spirit: Prime: Spring Frost, 8751 Black Spirit: Taeguk I, 8752 Black Spirit: Taeguk II, 8753 Black Spirit: Taeguk III, 8754 Black Spirit: Taeguk IV, 8755 Black Spirit: Absolute: Taeguk, 8756 Black Spirit: Prime: Taeguk I, 8757 Black Spirit: Prime: Taeguk II, 8758 Black Spirit: Prime: Taeguk III, 8759 Black Spirit: Prime: Taeguk IV, 8811 Black Spirit: Sundering Sweep, 8815 Black Spirit: Earth: Till I, 8816 Black Spirit: Earth: Till II, 8817 Black Spirit: Earth: Till III, 8818 Black Spirit: Earth: Till IV, 8819 Black Spirit: Fire: Blaze, 8820 Black Spirit: Water: Current, 8821 Black Spirit: Wood: Bend.
 
 ## Skills with damage
 
