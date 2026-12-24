@@ -13,8 +13,8 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 |---|---|
 | active skills | 64 |
 | with damage | 46 |
-| hits explained | 44 |
-| hits not explained | 2 |
+| hits explained | 45 |
+| hits not explained | 1 |
 | with ways into other skills | 45 |
 | starts | 83 |
 | pairs "start of A into B" with a way in | 2139 |
@@ -30,7 +30,7 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 700 the same; 0 only in the game, 1 only in ours |
 | key lines | 228 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 45 in both; 1 only here, 21 only in ours |
-| hits against the tooltip | 21 same; 16 same, with a key held or pressed; 2 same, line by line, over all its pieces; 2 not explained; 2 same, with every max used; 1 within the tooltip's max; 1 each tooltip line alone; 1 same, line by line |
+| hits against the tooltip | 21 same; 16 same, with a key held or pressed; 2 same, line by line, over all its pieces; 2 same, with every max used; 1 within the tooltip's max; 1 each tooltip line alone; 1 same, line by line; 1 within the tooltip's max, on one enemy; 1 not explained |
 | the time rule against the lengths stored in the class's file | 4132 of 4138 directly, 4 more when counted in steps of 1/100 s; 70 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 362 of 143029: word 216 256, word 11 101, kind 21 5 |
 
@@ -61,7 +61,6 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 1424 | Ire of Beast III | damage only in ours | | replaced here by 2906 Absolute: Ire of Beast |
 | 1427 | Beast Roar III | damage only in ours | | replaced here by 2907 Absolute: Beast Roar |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
-| 1850 | Flow: Scatter Shot | hits | tooltip 7400% x2, 3510% x1; found 7400%: 2; 3510%: 15 | **unexplained** |
 | 2901 | Absolute: Rock Smash | hits | tooltip 1751% x2, 560% x1; found 1751%: 1, 2, 5, 7; 560%: none | **unexplained** |
 | | 2 pieces | time rule | largest: 2.4 of 30 per second | of the party skill or a film: no skill with damage uses them |
 
@@ -82,7 +81,7 @@ Rage skills ("Black Spirit: ..."), not in this data: 3555 Black Spirit: Giant Le
 
 ## Notes
 
-- Flow: Scatter Shot fires 15 pieces of shrapnel at once where the tooltip promises 1 hit, 3 at most. How many can reach one enemy is not found in the files, so their number of hits is `unverified`.
+- Flow: Scatter Shot fires 15 pieces of shrapnel at once for the tooltip's 1 hit, 3 at most. The count for one enemy leaves out the attacks marked `extra` (effects.md, "How many attacks reach one enemy"): 3. Not tried in the game.
 - Absolute: Rock Smash: no attack in the class's file has the second damage line (560%, the dash). The dash has 5 attacks, with the first line.
 - Absolute: Raging Thunder repeats up to 20 rounds; no way out of it into another skill with damage is found.
 
@@ -108,7 +107,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 1846 | Flow: Slugfest | 6 | 2668% x9, 3603% x2 | same, line by line, over all its pieces | 74 |
 | 1847 | Rooting | 35 | 1843% x2 | same, with a key held or pressed | 45 |
 | 1848 | Flame Pummel | 6 | 3449% x1, 6898% x1, 6898% x2 | same | 370, 365, 337 |
-| 1850 | Flow: Scatter Shot | 6 | 7400% x2, 3510% x1 | not explained | 242, 203, 203 |
+| 1850 | Flow: Scatter Shot | 6 | 7400% x2, 3510% x1 | within the tooltip's max, on one enemy | 242, 203, 203 |
 | 1851 | Flow: Ancient Wave | 7 | 9784% x3 | same, with a key held or pressed | 146 |
 | 1853 | Flow: Split Shot | 6 | 4695% x2 | same | 66, 78 |
 | 2739 | Feral Rage | 22 | 771% x1, 2756% x2, 771% x2 | same, with a key held or pressed | 56 |
