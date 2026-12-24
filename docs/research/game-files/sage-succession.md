@@ -38,7 +38,7 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 
 | skill | name | what | values | reason |
 |---|---|---|---|---|
-| 6153 | Absolute: Kyve Mastery | damage only in ours | | replaced here by 6152 Kyve Mastery X |
+| 6152 | Kyve Mastery X | damage only in ours | | replaced here by 6153 Absolute: Kyve Mastery |
 | 6159 | Spatial Collapse V | damage only in ours | | replaced here by 6295 Prime: Spatial Collapse IV |
 | 6160 | Absolute: Spatial Collapse | damage only in ours | | replaced here by 6295 Prime: Spatial Collapse IV |
 | 6165 | Illusion Expansion V | damage only in ours | | replaced here by 6297 Prime: Illusion Expansion |
@@ -47,9 +47,9 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 6172 | Absolute: Void Gateways | damage only in ours | | replaced here by 6296 Prime: Void Gateways |
 | 6176 | Ator's Fist IV | damage only in ours | | replaced here by 6277 Prime: Ator's Fist III |
 | 6177 | Absolute: Ator's Fist | damage only in ours | | replaced here by 6277 Prime: Ator's Fist III |
-| 6182 | Absolute: Ator's Thorn | damage only in ours | | replaced here by 6181 Ator's Thorn IV |
-| 6187 | Absolute: Illusion Compression | damage only in ours | | replaced here by 6186 Illusion Compression IV |
-| 6198 | Absolute: Realm of Anguish | damage only in ours | | replaced here by 6197 Realm of Anguish IV |
+| 6181 | Ator's Thorn IV | damage only in ours | | replaced here by 6182 Absolute: Ator's Thorn |
+| 6186 | Illusion Compression IV | damage only in ours | | replaced here by 6187 Absolute: Illusion Compression |
+| 6197 | Realm of Anguish IV | damage only in ours | | replaced here by 6198 Absolute: Realm of Anguish |
 | 6202 | Ator's Mark IV | damage only in ours | | replaced here by 6283 Prime: Ator's Mark III |
 | 6203 | Absolute: Ator's Mark | damage only in ours | | replaced here by 6283 Prime: Ator's Mark III |
 | 6207 | Spatial Fissure IV | damage only in ours | | replaced here by 6280 Prime: Spatial Fissure III |
@@ -58,7 +58,7 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 6213 | Absolute: Ator's Energy | damage only in ours | | replaced here by 6291 Prime: Ator's Energy IV |
 | 6217 | Atomagia IV | damage only in ours | | replaced here by 6298 Prime: Atomagia |
 | 6218 | Absolute: Atomagia | damage only in ours | | replaced here by 6298 Prime: Atomagia |
-| 6223 | Absolute: Gravity Rift | damage only in ours | | replaced here by 6222 Gravity Rift IV |
+| 6222 | Gravity Rift IV | damage only in ours | | replaced here by 6223 Absolute: Gravity Rift |
 | 6227 | Form Shift IV | damage only in ours | | replaced here by 6287 Prime: Form Shift IV |
 | 6228 | Absolute: Form Shift | damage only in ours | | replaced here by 6287 Prime: Form Shift IV |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
@@ -66,6 +66,8 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 6298 | Prime: Atomagia | hits | tooltip 15720% x1; found 15720%: 10 | **unexplained** |
 
 Conditions that could not be judged, by the pairs that need them: `not learned(6230)` 38.
+
+6274 Prime: Overdrive (no damage line) adds attacks to: Absolute: Illusion Compression, Absolute: Realm of Anguish, Absolute: Gravity Rift, Dimensional Compression, Prime: Ator's Fist III, Prime: Spatial Fissure III, Prime: Ator's Mark III, Prime: Form Shift IV, Prime: Ator's Energy IV, Prime: Spatial Collapse IV, Prime: Void Gateways, Prime: Illusion Expansion, Prime: Atomagia, Ator's Illusion, Ator's Palm, Energized Thorn, Piercing Thorn, Void Eruption, Void Blast, Prime: Spear Bolt, Prime: Rift Storm.
 
 ## Notes
 
@@ -78,11 +80,11 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | skill | name | cooldown | damage | hits | frames of each start |
 |---|---|---|---|---|---|
 | 3559 | Godslayer: Force Palm | 120 | 16889% x1, 16889% x2 | same | 443 |
-| 6152 | Kyve Mastery X | 0 | 2515% x1, 2515% x1, 2515% x1, 2515% x1, 2515% x1, 2515% x1 | each tooltip line alone | 149 |
-| 6181 | Ator's Thorn IV | 0 | 868% x1 | same | 238, 162, 178, 158 |
-| 6186 | Illusion Compression IV | 10 | 665% x1, 2660% x2 | same | 265, 224, 240 |
-| 6197 | Realm of Anguish IV | 20 | 777% x1 | within the tooltip's max, by its summon | 134, 140 |
-| 6222 | Gravity Rift IV | 10 | 3172% x2 | same | 257, 214 |
+| 6153 | Absolute: Kyve Mastery | 0 | 2675% x1, 2675% x1, 2675% x1, 2675% x1, 2675% x1, 2675% x1 | each tooltip line alone | 149 |
+| 6182 | Absolute: Ator's Thorn | 0 | 1108% x1 | same | 238, 162, 178, 158 |
+| 6187 | Absolute: Illusion Compression | 10 | 790% x1, 3160% x2 | same | 265, 224, 240 |
+| 6198 | Absolute: Realm of Anguish | 15 | 1041% x1 | within the tooltip's max, by its summon | 134, 140 |
+| 6223 | Absolute: Gravity Rift | 10 | 7605% x2 | same | 257, 214 |
 | 6230 | Dimensional Compression | 14 | 3833% x3, 3833% x4, 5532% x2 | same | 419, 383, 357 |
 | 6277 | Prime: Ator's Fist III | 5 | 9422% x2 | same | 179, 179, 130, 130 |
 | 6280 | Prime: Spatial Fissure III | 5 | 5887% x2, 8242% x2 | same | 204 |
