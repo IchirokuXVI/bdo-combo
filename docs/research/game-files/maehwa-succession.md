@@ -40,36 +40,36 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 |---|---|---|---|---|
 | 3734 | (Not in Use) Black Spirit: Petal Swirl III | only in ours | UNKNOWN | the skill is not in use, and its text in the game is the word UNKNOWN |
 | 3739 | (Not in Use) Black Spirit: Moonrise III | only in ours | UNKNOWN | the skill is not in use, and its text in the game is the word UNKNOWN |
+| 1512 | Slice X | damage only in ours | | replaced here by 3175 Absolute: Slice |
 | 1518 | Whirlwind Cut IV | damage only in ours | | replaced here by 4185 Prime: Whirlwind Cut |
+| 1525 | Retaliation III | damage only in ours | | replaced here by 3177 Absolute: Retaliation |
+| 1527 | Upper Kick | damage only in ours | | replaced here by 3178 Absolute: Upper Kick |
+| 1528 | Blunt Kick | damage only in ours | | replaced here by 3179 Absolute: Blunt Kick |
+| 1529 | Sweep Kick | damage only in ours | | replaced here by 3180 Absolute: Sweep Kick |
+| 1530 | Roundhouse Kick | damage only in ours | | replaced here by 3181 Absolute: Roundhouse Kick |
 | 1537 | Carver III | damage only in ours | | replaced here by 4677 Prime: Carver IV |
+| 1540 | Stub Arrow II | damage only in ours | | replaced here by 3183 Absolute: Stub Arrow |
 | 1543 | Charged Stub Arrow | damage only in ours | | replaced here by 4244 Prime: Charged Stub Arrow |
 | 1553 | Divider V | damage only in ours | | replaced here by 4682 Prime: Divider III |
 | 1557 | Dragon Bite III | damage only in ours | | replaced here by 4177 Prime: Dragon Bite |
+| 1558 | Dragon Claw | damage only in ours | | replaced here by 3186 Absolute: Dragon Claw |
 | 1560 | Blooming | damage only in ours | | replaced here by 4674 Prime: Blooming III |
 | 1563 | Blind Thrust III | damage only in ours | | replaced here by 4680 Prime: Blind Thrust IV |
+| 1565 | Nemesis Slash II | damage only in ours | | replaced here by 3188 Absolute: Nemesis Slash |
+| 1568 | Lunar Slash | damage only in ours | | replaced here by 3190 Absolute: Lunar Slash |
+| 1578 | Cyclone Slash II | damage only in ours | | replaced here by 3192 Absolute: Cyclone Slash |
 | 1580 | Blind Slash II | damage only in ours | | replaced here by 4181 Prime: Blind Slash |
+| 1596 | Backstep Slash III | damage only in ours | | replaced here by 3195 Absolute: Backstep Slash |
 | 2034 | Red: Blooming III | damage only in ours | | in no skill window of the game, and no key starts it; no attack in the class's file has its number |
-| 3175 | Absolute: Slice | damage only in ours | | replaced here by 1512 Slice X |
 | 3176 | Absolute: Whirlwind Cut | damage only in ours | | replaced here by 4185 Prime: Whirlwind Cut |
-| 3177 | Absolute: Retaliation | damage only in ours | | replaced here by 1525 Retaliation III |
-| 3178 | Absolute: Upper Kick | damage only in ours | | replaced here by 1527 Upper Kick |
-| 3179 | Absolute: Blunt Kick | damage only in ours | | replaced here by 1528 Blunt Kick |
-| 3180 | Absolute: Sweep Kick | damage only in ours | | replaced here by 1529 Sweep Kick |
-| 3181 | Absolute: Roundhouse Kick | damage only in ours | | replaced here by 1530 Roundhouse Kick |
 | 3182 | Absolute: Carver | damage only in ours | | replaced here by 4677 Prime: Carver IV |
-| 3183 | Absolute: Stub Arrow | damage only in ours | | replaced here by 1540 Stub Arrow II |
 | 3184 | Absolute: Divider | damage only in ours | | replaced here by 4682 Prime: Divider III |
 | 3185 | Absolute: Dragon Bite | damage only in ours | | replaced here by 4177 Prime: Dragon Bite |
-| 3186 | Absolute: Dragon Claw | damage only in ours | | replaced here by 1558 Dragon Claw |
 | 3187 | Absolute: Blind Thrust | damage only in ours | | replaced here by 4680 Prime: Blind Thrust IV |
-| 3188 | Absolute: Nemesis Slash | damage only in ours | | replaced here by 1565 Nemesis Slash II |
 | 3189 | Absolute: Blooming | damage only in ours | | replaced here by 4674 Prime: Blooming III |
-| 3190 | Absolute: Lunar Slash | damage only in ours | | replaced here by 1568 Lunar Slash |
 | 3191 | Absolute: Red Moon | damage only in ours | | replaced here by 4684 Prime: Red Moon III |
-| 3192 | Absolute: Cyclone Slash | damage only in ours | | replaced here by 1578 Cyclone Slash II |
 | 3193 | Absolute: Blind Slash | damage only in ours | | replaced here by 4181 Prime: Blind Slash |
 | 3194 | Absolute: Decapitation | damage only in ours | | replaced here by 4687 Prime: Decapitation IV |
-| 3195 | Absolute: Backstep Slash | damage only in ours | | replaced here by 1596 Backstep Slash III |
 | 3231 | Absolute: Charged Stub Arrow | damage only in ours | | replaced here by 4244 Prime: Charged Stub Arrow |
 | 6782 | Red: Carver IV | damage only in ours | | in no skill window of the game, and no key starts it; no attack in the class's file has its number |
 | 6785 | Red: Divider III | damage only in ours | | in no skill window of the game, and no key starts it; no attack in the class's file has its number |
@@ -88,38 +88,38 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 
 | skill | name | cooldown | damage | hits | frames of each start |
 |---|---|---|---|---|---|
-| 1512 | Slice X | 0 | 2241% x1, 2241% x1, 2241% x1 | each tooltip line alone | 290, 263, 268, 212, 287 |
 | 1521 | Whirlwind Cut: Cyclone | 0 | 2806% x1 | same | 218 |
-| 1525 | Retaliation III | 20 | 1635% x1 | same | 270 |
 | 1526 | Retaliation: Decapitation | 50 | 2438% x1 | same | 255 |
-| 1527 | Upper Kick | 7 | 603% x1 | same | 92, 80 |
-| 1528 | Blunt Kick | 7 | 676% x1 | same | 116 |
-| 1529 | Sweep Kick | 7 | 864% x1 | same | 100 |
-| 1530 | Roundhouse Kick | 7 | 1191% x1 | same | 99 |
 | 1531 | Ultimate: Upper Kick | 7 | 865% x1 | same | 92, 80 |
 | 1532 | Ultimate: Blunt Kick | 7 | 904% x1 | same | 94 |
 | 1533 | Ultimate: Sweep Kick | 7 | 1110% x1 | same | 88 |
 | 1534 | Ultimate: Roundhouse Kick | 7 | 1948% x1 | same | 86 |
-| 1540 | Stub Arrow II | 15 | 846% x2 | same | 97, 83, 68, 77, 103 |
 | 1544 | Charged Stub Arrow: Enhanced | 7 | 1680% x2 | same, with a key held or pressed | 137 |
 | 1545 | Razorblade Corolla | 7 | 2709% x2, 5417% x2 | same | 224, 203 |
-| 1558 | Dragon Claw | 6 | 932% x2, 940% x2 | same, line by line, over all its pieces | 62 |
 | 1559 | Ultimate: Dragon Claw | 5 | 1088% x2, 1084% x2 | same, line by line, over all its pieces | 62 |
-| 1565 | Nemesis Slash II | 13 | 598% x2 | same | 212 |
 | 1566 | Ultimate: Nemesis Slash | 20 | 682% x3, 957% x3 | same, line by line, over all its versions | 181 |
 | 1567 | Blooming: Phantom | 15 | 949% x2, 813% x4 | same | 373 |
-| 1568 | Lunar Slash | 8 | 876% x2, 876% x2 | same, with a key held or pressed | 118 |
 | 1571 | Arrow Grapple III | 6 | 2076% x2 | same | 122 |
 | 1574 | Chaos: Red Moon III | 7 | 1121% x2, 1121% x2, 1121% x4, 1121% x2 | same | 415 |
-| 1578 | Cyclone Slash II | 10 | 684% x1, 1018% x2 | same | 230, 181 |
 | 1581 | Ultimate: Blind Slash | 10 | 1224% x2 | same | 106 |
 | 1586 | Maehwa: Decapitation V | 10 | 535% x2, 997% x2 | same | 300 |
-| 1596 | Backstep Slash III | 5 | 940% x2 | same | 119 |
 | 1619 | Backstab | 6 | 3648% x2 | same | 58 |
 | 2039 | Kerispear Training V | 0 | 1818% x1, 1818% x1, 1818% x1, 1818% x1 | same, with a key held or pressed | 153, 191 |
 | 2746 | Chaos: Crimson Gust | 9 | 4370% x3 | same | 259 |
 | 2821 | Blooming Stride | 15 | 3984% x3 | same | 104 |
 | 2822 | Blooming Step | 15 | 3906% x3 | same | 99 |
+| 3175 | Absolute: Slice | 0 | 2385% x1, 2385% x1, 2385% x1 | each tooltip line alone | 290, 263, 268, 212, 287 |
+| 3177 | Absolute: Retaliation | 15 | 2228% x1 | same | 270 |
+| 3178 | Absolute: Upper Kick | 7 | 1276% x1 | same | 92, 80 |
+| 3179 | Absolute: Blunt Kick | 7 | 1440% x1 | same | 94 |
+| 3180 | Absolute: Sweep Kick | 7 | 1935% x1 | same | 88 |
+| 3181 | Absolute: Roundhouse Kick | 7 | 3092% x1 | same | 86 |
+| 3183 | Absolute: Stub Arrow | 14 | 1103% x2 | same | 97, 83, 68, 77, 103 |
+| 3186 | Absolute: Dragon Claw | 5 | 1926% x2, 1650% x2 | same, line by line, over all its pieces | 62 |
+| 3188 | Absolute: Nemesis Slash | 13 | 918% x2 | same | 212 |
+| 3190 | Absolute: Lunar Slash | 7 | 1878% x2, 1878% x2 | same, with a key held or pressed | 118 |
+| 3192 | Absolute: Cyclone Slash | 9 | 954% x1, 1444% x2 | same | 230, 181 |
+| 3195 | Absolute: Backstep Slash | 5 | 1114% x2 | same | 119 |
 | 3559 | Godslayer: Force Palm | 120 | 16889% x1, 16889% x2 | same | 506 |
 | 4036 | Decapitating Dragon | 9 | 5066% x1, 6322% x2 | same | 285, 248 |
 | 4037 | Decapitating Cyclone | 9 | 3787% x1, 3787% x1, 3274% x2 | same | 285, 254 |
