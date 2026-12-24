@@ -38,10 +38,10 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 
 | skill | name | what | values | reason |
 |---|---|---|---|---|
-| 8611 | Absolute: Taehak Way of Hwando | damage only in ours | | replaced here by 8610 Taehak Way of Hwando X |
+| 8610 | Taehak Way of Hwando X | damage only in ours | | replaced here by 8611 Absolute: Taehak Way of Hwando |
 | 8614 | Cloudveil III | damage only in ours | | replaced here by 8714 Prime: Cloudveil |
 | 8615 | Absolute: Cloudveil | damage only in ours | | replaced here by 8714 Prime: Cloudveil |
-| 8618 | Absolute: Downpour | damage only in ours | | replaced here by 8617 Downpour II |
+| 8617 | Downpour II | damage only in ours | | replaced here by 8618 Absolute: Downpour |
 | 8620 | Flow: Blinding Slash II | damage only in ours | | replaced here by 8715 Prime: Flow: Blinding Slash |
 | 8621 | Absolute: Flow: Blinding Slash | damage only in ours | | replaced here by 8715 Prime: Flow: Blinding Slash |
 | 8624 | Flow: Rising Slash II | damage only in ours | | replaced here by 8719 Prime: Flow: Rising Slash III |
@@ -50,13 +50,13 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 8629 | Absolute: Flow: Twin Slash | damage only in ours | | replaced here by 8722 Prime: Flow: Twin Slash III |
 | 8634 | Fog Cleave III | damage only in ours | | replaced here by 8725 Prime: Fog Cleave III |
 | 8635 | Absolute: Fog Cleave | damage only in ours | | replaced here by 8725 Prime: Fog Cleave III |
-| 8638 | Absolute: Deep Haze | damage only in ours | | replaced here by 8637 Deep Haze II |
-| 8642 | Absolute: Blade Waltz | damage only in ours | | replaced here by 8641 Blade Waltz II |
+| 8637 | Deep Haze II | damage only in ours | | replaced here by 8638 Absolute: Deep Haze |
+| 8641 | Blade Waltz II | damage only in ours | | replaced here by 8642 Absolute: Blade Waltz |
 | 8646 | Winter Squall IV | damage only in ours | | replaced here by 8729 Prime: Winter Squall IV |
 | 8647 | Absolute: Winter Squall | damage only in ours | | replaced here by 8729 Prime: Winter Squall IV |
 | 8651 | Summer Breeze IV | damage only in ours | | replaced here by 8733 Prime: Summer Breeze IV |
 | 8652 | Absolute: Summer Breeze | damage only in ours | | replaced here by 8733 Prime: Summer Breeze IV |
-| 8656 | Absolute: Fogbloom | damage only in ours | | replaced here by 8655 Fogbloom III |
+| 8655 | Fogbloom III | damage only in ours | | replaced here by 8656 Absolute: Fogbloom |
 | 8660 | Autumnal Blitz IV | damage only in ours | | replaced here by 8738 Prime: Autumnal Blitz |
 | 8661 | Absolute: Autumnal Blitz | damage only in ours | | replaced here by 8738 Prime: Autumnal Blitz |
 | 8663 | Cloudspire II | damage only in ours | | replaced here by 8716 Prime: Cloudspire |
@@ -65,15 +65,25 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 8670 | Absolute: Taeguk | damage only in ours | | replaced here by 8737 Prime: Taeguk IV |
 | 8673 | Spring Frost III | damage only in ours | | replaced here by 8739 Prime: Spring Frost |
 | 8674 | Absolute: Spring Frost | damage only in ours | | replaced here by 8739 Prime: Spring Frost |
-| 8678 | Absolute: Cloud Shield | damage only in ours | | replaced here by 8677 Cloud Shield III |
-| 8686 | Absolute: Airy Piercer | damage only in ours | | replaced here by 8685 Airy Piercer II |
+| 8677 | Cloud Shield III | damage only in ours | | replaced here by 8678 Absolute: Cloud Shield |
+| 8685 | Airy Piercer II | damage only in ours | | replaced here by 8686 Absolute: Airy Piercer |
 | 8785 | Wood: Bend IV | damage only in ours | | in the awakening window and costs skill points; the files do not say whether Succession can have it |
-| 8831 | Succession: Airy Piercer | damage only in ours | | replaced here by 8685 Airy Piercer II |
+| 8831 | Succession: Airy Piercer | damage only in ours | | replaced here by 8686 Absolute: Airy Piercer |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
 | 8775 | Enlightened Blade Mastery V | damage only here | | in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out |
 | 8830 |  | damage only here | | in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out |
 
 Conditions that could not be judged, by the pairs that need them: `kind21?(1,0,0)` 185; `not learned(8631)` 57.
+
+## Succession forms
+
+A "Succession: ..." skill that nothing starts: the skill of the same name does its damage.
+
+| skill | name | becomes | damage | hits |
+|---|---|---|---|---|
+| 8686 | Absolute: Airy Piercer | 8831 Succession: Airy Piercer | 8841% x2 | same |
+
+8745 Prime: Unsa's Heir (no damage line) adds attacks to: Absolute: Blade Waltz, Absolute: Fogbloom, Absolute: Cloud Shield, Prime: Cloud General, Prime: Cloudveil, Prime: Cloudspire, Prime: Flow: Rising Slash III, Prime: Fog Cleave III.
 
 ## Skills with damage
 
@@ -82,16 +92,16 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | skill | name | cooldown | damage | hits | frames of each start |
 |---|---|---|---|---|---|
 | 3559 | Godslayer: Force Palm | 120 | 16889% x1, 16889% x2 | same | 544 |
-| 8610 | Taehak Way of Hwando X | 0 | 1752% x1, 1752% x1, 1752% x1, 1752% x1, 1752% x1 | same, with a key held or pressed | 302, 280 |
-| 8617 | Downpour II | 4 | 1604% x2 | same | 334 |
+| 8611 | Absolute: Taehak Way of Hwando | 0 | 1904% x1, 1904% x1, 1904% x1, 1904% x1, 1904% x1 | same, with a key held or pressed | 302, 280 |
+| 8618 | Absolute: Downpour | 4 | 2005% x2 | same | 334 |
 | 8631 | Morning Fog | 10 | 9097% x1 | same, with every max used | 275, 293 |
-| 8637 | Deep Haze II | 6 | 1476% x1, 1476% x2 | same | 242, 226 |
-| 8641 | Blade Waltz II | 6 | 2182% x2, 2182% x2, 2182% x2 | same, with a key held or pressed | 340, 366 |
-| 8655 | Fogbloom III | 7 | 2812% x1, 2812% x2 | same | 327, 304, 319 |
+| 8638 | Absolute: Deep Haze | 5 | 2109% x1, 2109% x2 | same | 242, 226 |
+| 8642 | Absolute: Blade Waltz | 5 | 3117% x2, 3117% x2, 3117% x2 | same, with a key held or pressed | 340, 366 |
+| 8656 | Absolute: Fogbloom | 7 | 4017% x1, 4017% x2 | same | 327, 304, 319 |
 | 8665 | Flow: Virga Shaft | 6 | 648% x1 | same, line by line, by its summon | 440, 438 |
-| 8677 | Cloud Shield III | 11 | 3396% x1, 3396% x2, 648% x1 | same, line by line | 178, 157 |
+| 8678 | Absolute: Cloud Shield | 10 | 4852% x1, 4852% x2, 648% x1 | same, line by line | 178, 157 |
 | 8681 | Flow: Velum Slash | 3 | 1568% x2 | same | 392 |
-| 8685 | Airy Piercer II | 0 | 3536% x2 | same | 210 |
+| 8686 | Absolute: Airy Piercer | 0 | 5052% x2 | same | 210 |
 | 8713 | Prime: Cloud General | 6 | 3683% x2 | same | 304, 284 |
 | 8714 | Prime: Cloudveil | 4 | 6616% x1, 6616% x2, 6616% x1, 6616% x2 | same, with a key held or pressed | 297, 268 |
 | 8715 | Prime: Flow: Blinding Slash | 3 | 7160% x1, 7160% x2 | same | 258, 258, 254 |
