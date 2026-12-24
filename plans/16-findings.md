@@ -19,10 +19,13 @@ has filmed them for this.
   which skill does it. For 11 skills the attacks of the Succession version are found,
   such as Ninja's Crescent Slash (8808% x2 more) and Ankle Cutter (8732% x2 more).
   Others add attacks to several skills, such as Warrior's Spirit (3032%).
-- **2 Succession versions have no attack I can find** (4 before): Nova's Face the Darkness
-  (986% x4) and Hashashin's Hourglass of Death (100% x2). Tooltips, all attacks of the
-  class and one web search each gave nothing. The data keeps the damage of both versions. A test on
-  a dummy would settle them.
+- **The last 2 Succession versions without an attack are solved: they were removed from
+  the game.** You tested Hourglass of Death, and the patch notes of 2025-03-27 say so.
+  The files show it: no skill points to a removed version any more. The same sign finds
+  Haladie Assault, which the same notes removed, and Nova's Face the Darkness, for which
+  I have no patch note. The script now does this for every class.
+- **What the app must ignore or overwrite** is in
+  `docs/research/game-files/corrections.md`. Hourglass of Death is the first row.
 - **Solved:** Dark Knight's Phantasmal Snare (its trap has an explosion for each version)
   and Lahn's Flow: Pendulum Kick (the script had taken the wrong skill).
 - **Older skills no longer stand beside what replaces them.** An Absolute replaces the
@@ -174,7 +177,8 @@ Numbers fitted on the old recordings only, then tested on the new one.
   miss are Blade Spin.
 - Four pairs are slower than the files in both Ninja videos (`check-ninja.md`).
   Three of them need a recording from you.
-- 2 Succession versions without an attack in the files (above).
+- Nova's Succession: Face the Darkness: taken as removed from the files' sign only. One
+  use on a dummy in Succession would confirm it (3550% x2 expected, not 986% x4).
 - When in an animation a protection starts and ends. The tooltip lines are in the data,
   the moments are not.
 - Rage skills ("Black Spirit: ..."): listed in `attacks_without_skill`, not in the data.
@@ -202,7 +206,10 @@ Numbers fitted on the old recordings only, then tested on the new one.
 
 ## Next step
 
-Nothing is left that can go on without the owner. What would help most:
+The app's own values, which overwrite the game's, are for another session. It must apply
+every row of `docs/research/game-files/corrections.md`.
+
+Nothing else is left that can go on without the owner. What would help most:
 
 1. Footage of one other class, to test its estimated times.
 2. After the update of 2026-12-31: read the files again (`tables.pickle` and the
@@ -251,6 +258,7 @@ The documents are in `docs/research/game-files/`, the scripts in
 
 | What | Result |
 |---|---|
+| Finding a Succession version by its name | wrong: it took removed versions, and Striker's for Mystic, and missed 3 with damage (Ninja's Kunai Throw, Dark Knight's Shadow Bullet, Nova's Rime Ice), all with the same damage as the skill itself. Now by the pointer between the two skills |
 | Matching versions by name only | wrong: 55 Absolutes have another name than the skill they replace, so both were in the data, and Lahn's Pendulum Kick was the wrong one. Now read from what a skill asks for and from the Primes' texts |
 | Reading every "Skills you cannot learn after learning this skill" as a replacement | wrong: cores and Seraph's Sacramentum and Purgatum are a choice. Found by the list of left-out skills; now `not_with` |
 | Succession without Absolute skills | wrong: about 280 skills were at their base version, and damage of passives was missing. Found by the owner, fixed |

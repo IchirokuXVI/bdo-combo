@@ -92,6 +92,7 @@ built last that skill is the class's own Abyssal Legacy skill, such as Morning F
 | `tooltip` | its other lines: targets, protections, crowd control, PvP damage, buffs and debuffs |
 | `not_with` | skills that cannot be learned beside this one: a choice between two Primes, the cores, Seraph's Sacramentum and Purgatum |
 | `form` | what a skill becomes in Succession, below: its damage, the pieces and cuts that lead to the new attacks, and the check of its hits |
+| `removed` of the file | Succession versions no longer in the game, below, with what their old record says |
 | `passive_hits` of a piece, `passives` of the file | attacks a passive of Succession adds to this skill: the frame, the passive and the percentage; `calls`: the hit starts something that attacks or gives a buff; `needs`: a condition that could not be judged. They are not in `hits` |
 | `hits_under` | the other skill whose number, and so whose damage, all attacks of this one carry in the files |
 
@@ -146,7 +147,8 @@ WITHOUT A REASON" when it finds no reason.
 start nothing: no key and no piece belongs to them. The script finds what they add
 in two ways, without the tooltips:
 
-- A skill of the same name does their damage (`form`). Absolute: Crescent Slash
+- The skill that points to it does its damage (`form`; the pointer is `link_tooltip` in
+  the skill table, with which the game shows the tooltip). Absolute: Crescent Slash
   (825% x2) goes on, with RMB, into two attacks that only a player with Succession
   gets: Succession: Crescent Slash, 825% x2 and 8808% x2. Such an attack has the
   passive's number, or a line the first skill's tooltip does not have. The damage of
@@ -157,8 +159,12 @@ in two ways, without the tooltips:
 
 The tooltips' "Auto-activated when using ..." lines are not used. Hourglass of
 Defiance's attacks play on the return to the saved place, and no way into that piece
-is in the files, so its `form` starts there. Where nothing in the files hits as the
-form, the check says "no attack found" and the data keeps both tooltips' damage.
+is in the files, so its `form` starts there.
+
+**Skills removed from the game.** Their records stay in the files. A Succession version
+that no skill points to any more is taken as removed: it is listed in `removed` with its
+old damage, and used nowhere. How this was found, and what the app must do with them:
+[`corrections.md`](corrections.md).
 
 **Other skills left out of Succession.** Skills in no window that need the
 awakening weapon, such as Nova's Accel skills.
