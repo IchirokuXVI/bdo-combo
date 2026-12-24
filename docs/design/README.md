@@ -103,13 +103,13 @@ states of a combo's figures, also on a card. Its row with "42% to 72%" is an
 example.
 
 Screens 125 to 132 are the navbar with sections and menus, approved by the
-owner on 2026-12-24, not built yet. They have the numbers they have in Claude
+owner on 2026-12-24 and built. They have the numbers they have in Claude
 Design; 104 to 111 and 113 to 124 are not in this folder. Screen 125 is not a
 page of the app: it collects the states. In 126 to 132 only the navbar and the
 title "Saved" are the target. What is under them is a copy of an older screen
 and repeats its content: 1, 41, 61, 88, 93 and 15 win there. The navbar
 replaces the one in every other screen. There is no 129: it is the navbar on
-Parameters, a page that is not built, and 125 shows that state. The link to
+Parameters, a tab that is not built, and 125 shows that state. The link to
 Parameters does nothing in these pages.
 
 The combos, layouts and numbers shown are examples. Some of them (Easy loop,

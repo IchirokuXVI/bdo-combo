@@ -45,7 +45,7 @@ screen needs. Where a mock and a decision disagree, the decision wins.
 
 ## Navbar
 
-Approved by the owner on 2026-12-24 with mocks 125 to 132. Not built yet. Its
+Approved by the owner on 2026-12-24 with mocks 125 to 132. Its
 look is in [design-standard.md](design-standard.md), "Page header".
 
 | Section | Its pages, in order | A click on the name opens |
@@ -60,9 +60,11 @@ and its link say "Saved", its address stays `#/library`.
 | Detail | Rule |
 |---|---|
 | Number of saved items | on the link: "Saved (4)", and "Saved" when there are none. Not on "Library" |
-| Parameters | its link shows only once that page is built. Until then Combo builder has one page, so it is a single link as Skills |
+| Parameters | its address is `#/builder/parameters`. The tab is not built yet: until then the address shows the builder as `#/builder` does. The link is there already (owner, 2026-12-24) |
 | Opening a menu | with a mouse, by pointing at the name; with the keyboard, when the focus reaches the name. On a phone, and with a finger on any screen, a tap on the name opens the menu and does not leave the page; a second tap closes it |
-| Closing a menu | the pointer or the focus leaves it, Escape, a press outside, or choosing a page. One menu is open at a time |
+| Closing a menu | the pointer or the focus leaves it, Escape, a press outside, or choosing a page. One menu is open at a time. When the focus was in the menu, Escape and choosing a page put it on the name |
+| A mouse in a window as narrow as a phone | a click on the name opens the menu, as a tap does; pointing at it does not. Agent, 2026-12-24, from the build |
+| Way back from a saved item | "Back to Saved". "Save to Library" and the other texts keep "Library": Saved is in it |
 | Current section, combo pages | a ready-made combo or layout: Library, with Browse marked in the menu. A saved one: Library, with Saved marked |
 | Current section, "Our changes" | Skills. The page opens from the button on Skills, not from the navbar |
 | Combo and Parameters | also tabs inside the combo builder |

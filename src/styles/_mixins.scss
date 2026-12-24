@@ -16,7 +16,8 @@ $phone-max: 767px;
   }
 }
 
-// Amber glow under the current page or tab (design standard, "Page header").
+// Amber glow under the current tab, as wide as the tab (design standard,
+// "Page header"). The navbar's glow has a size of its own.
 @mixin current-glow {
   background: radial-gradient(
     ellipse 50% 85% at 50% 100%,
