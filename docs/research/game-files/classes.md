@@ -1,0 +1,113 @@
+# The other classes from the game's files
+
+Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. Everything
+is `computed` from the game's files. Each spec has a data file and a page of
+its own, made by the same scripts; this file holds what is true for all of
+them. Ninja and Kunoichi are in [`kunoichi.md`](kunoichi.md) and
+[`check-ninja.md`](check-ninja.md).
+
+**All times of these classes are `estimated`** (decision
+[0049](../../../specs/decisions/0049-times-from-the-game-files.md)): the rule
+was tested with footage of Ninja and Kunoichi only.
+
+## Coverage
+
+| spec | active skills | with damage | hits explained | with ways into other skills | pairs with a way in | of them unsure |
+|---|---|---|---|---|---|---|
+| [Agent Awakening](agent-awakening.md) | 56 | 38 | 38 | 38 | 2431 | 80 |
+
+"Unsure": every way from that start into the other skill needs a condition that
+could not be judged, such as a buff, or a skill left unlearned.
+
+## How to read a data file
+
+| field | meaning |
+|---|---|
+| `starts` | the ways a skill can begin (slow from standing, fast after another skill), each with its `pieces` in order and its `cuts` |
+| piece | `start`, `end`: file frames, 30 a second; `speed`; `scales`: attack speed changes it; `changes`: speed changes and slow motion; `hits`: frame, damage line, buff places against monsters and players |
+| `percent` of a hit | damage kept as a buff ([`effects.md`](effects.md), "Which damage an attack does") |
+| `lands` of a piece | it leaps, and what follows is taken as on level ground. In the files a piece repeats until the ground is near, so from a height it takes longer |
+| `cooldowns_cut` of a piece | seconds taken off another skill's cooldown at that frame. In the class files 347 of these name a skill of the same class, 19 a skill in no window, none another class's. Not checked in the game |
+| cut | `[piece, frame, start of the other skill, attacks landed]`; a fifth value lists the conditions that could not be judged |
+| `early`, `after_hits` | the first way out, and the first after every attack landed |
+| `summons` | attacks of what the skill calls, with the time since it appeared |
+| `hits_check` | how the attacks compare with the tooltip: below |
+
+| hits check | meaning |
+|---|---|
+| same | one start's attacks are as many as the tooltip says |
+| with a key held or pressed | the same, when the skill is continued |
+| with every max used | the tooltip says "x1, max 4 hits": the most is reached |
+| line by line | each percentage of the tooltip is met, but not all in one use |
+| within the tooltip's max | between the tooltip's least and most |
+| each tooltip line alone | several lines share a percentage; each count is found, their sum is not |
+| by its summon | the attacks are those of a summoned character |
+| with a buff on | only with a buff the attack asks for |
+
+The player taken: every skill of the spec learned at its last rank, no core,
+every skill off cooldown, no buff on, on foot. A variable the game keeps counts as
+0 unless a piece on the way sets it.
+
+## Which file is whose
+
+By [`game_files_which_class.py`](../../../scripts/research/game_files_which_class.py):
+how many of the skills that only one class has name a piece of that file. The
+second class is the runner-up. `bladewomen2action_noweapon`, a smaller file
+close to Maehwa's (64 of 159), is not used. The Succession passive is the skill
+most Prime skills of the class need
+([`game_files_tables.py`](../../../scripts/research/game_files_tables.py)).
+
+| number | class | file | pieces | its skills | runner-up | Succession passive |
+|---|---|---|---|---|---|---|
+| 0 | Warrior | `fighteraction_noweapon` | 22,640 | 178 of 178 | Musa 6 of 150 | 4062 |
+| 1 | Hashashin | `valenciafighteraction_noweapon` | 22,794 | 152 of 159 | Valkyrie 8 of 153 | 5616 |
+| 2 | Sage | `ppmaction_noweapon` | 22,856 | 140 of 142 | Deadeye 2 of 54 | 6263 |
+| 3 | Wukong | `pjkdaction_noweapon` | 22,133 | 34 of 34 | Shai 1 of 72 | none |
+| 4 | Ranger | `elfaction_noweapon` | 23,470 | 152 of 154 | Berserker 10 of 152 | 4107 |
+| 5 | Guardian | `giantwomenaction_noweapon` | 22,934 | 160 of 172 | Valkyrie 8 of 153 | 5187 |
+| 6 | Scholar | `pnywaction_noweapon` | 22,442 | 110 of 110 | Seraph 11 of 154 | none |
+| 7 | Drakania | `pqwaction_noweapon` | 23,402 | 129 of 133 | Seraph 11 of 154 | 6896 |
+| 8 | Sorceress | `sorceressaction_noweapon` | 22,976 | 150 of 154 | Musa 8 of 150 | 4563 |
+| 9 | Nova | `blackfighterwomenaction_noweapon` | 22,943 | 166 of 177 | Shai 3 of 72 | 5939 |
+| 10 | Corsair | `pfwaction_noweapon` | 23,309 | 179 of 180 | Guardian 7 of 172 | 6618 |
+| 11 | Lahn | `chineseaction_noweapon` | 23,098 | 134 of 134 | Shai 3 of 72 | 4884 |
+| 12 | Berserker | `giantaction_noweapon` | 23,125 | 145 of 152 | Valkyrie 7 of 153 | 5410 |
+| 15 | Maegu | `pkowaction_noweapon` | 23,083 | 144 of 145 | Woosa 21 of 156 | 7278 |
+| 16 | Tamer | `tameraction_noweapon` | 23,194 | 164 of 171 | Ninja 6 of 96 | 4475 |
+| 17 | Shai | `shytribeaction_noweaponmain_w` | 22,262 | 71 of 72 | Witch 2 of 66 | none |
+| 19 | Striker | `combattantaction_noweapon` | 23,961 | 122 of 122 | Mystic 48 of 141 | 5328 |
+| 20 | Musa | `blademasteraction_noweapon` | 23,223 | 135 of 150 | Maehwa 51 of 159 | 4734 |
+| 21 | Maehwa | `bladewomenaction_noweapon` | 23,342 | 153 of 159 | Musa 52 of 150 | 4170 |
+| 23 | Mystic | `combattantwomanaction_noweapon` | 24,078 | 136 of 141 | Striker 30 of 122 | 5373 |
+| 24 | Valkyrie | `valkyrieaction_noweapon` | 23,170 | 151 of 153 | Warrior 10 of 178 | 4135 |
+| 25 | Kunoichi | `ninjawomenaction_noweaponmain_w` | 23,740 | 90 of 90 | Ninja 68 of 96 | 4629 |
+| 26 | Ninja | `ninjawomenaction_noweaponmain_m` | 23,849 | 91 of 96 | Kunoichi 59 of 90 | 4690 |
+| 27 | Dark Knight | `darkelfaction_noweapon` | 22,833 | 156 of 162 | Valkyrie 7 of 153 | 4780 |
+| 28 | Wizard | `whitemageaction_noweaponmain_m` | 23,132 | 67 of 67 | Witch 26 of 66 | 4933 |
+| 29 | Archer | `elfmanaction_noweapon` | 22,510 | 118 of 119 | Shai 3 of 72 | none |
+| 30 | Woosa | `pmyfaction_noweapon` | 23,114 | 152 of 156 | Maegu 18 of 145 | 7592 |
+| 31 | Witch | `whitemageaction_noweaponmain_w` | 23,247 | 66 of 66 | Wizard 25 of 67 | 4933 |
+| 32 | Seraph | `pdklaction_noweapon` | 22,484 | 147 of 154 | Shai 1 of 72 | none |
+| 33 | Dosa | `prsaaction_noweapon` | 22,366 | 147 of 147 | Deadeye 5 of 54 | 8710 |
+| 34 | Deadeye | `pwgeaction_noweapon` | 22,657 | 53 of 54 | Seraph 11 of 154 | none |
+| 35 | Agent | `pgmsaction_noweapon` | 22,449 | 131 of 134 | Kunoichi 6 of 90 | 9969 |
+
+## Ninja and Kunoichi built again
+
+The script changed for the other classes, so both were built again and compared
+with the first version. No way out of a start both versions have was lost. What
+differs, in all four specs:
+
+| difference | reason |
+|---|---|
+| Godslayer: Force Palm now has its 3 hits | they are under helper numbers, with damage kept as a buff. 208 ways out now count them |
+| Shuriken Throw now has its hit, and "after hits" comes later | the attack asks that three passives of another class are not learned; the script now knows who plays |
+| Kunai Throw of Kunoichi Awakening leaves 2 to 12 file frames later (8 ways) | the first version used Succession's pieces |
+| Danse Macabre, Pinwheel Fury, Sah Chakram Training, Corrupt Sword Dance and Ninja's Wind Slash explained | lines are compared one by one, and summons are followed by reference |
+| 402 ways are marked unsure | they were there before, without the mark |
+| 206 ways lead to another start of the same skill at the same time | starts on a horse, of an earlier rank or of the other spec are no longer taken |
+| a few starts fewer, or more (18 skills) | the same |
+| Death's Descent goes on to its landing | leaps are followed to the ground |
+
+The checks with footage and the older scripts give the same output, line for
+line, with the changed code (six scripts, one-off comparison).

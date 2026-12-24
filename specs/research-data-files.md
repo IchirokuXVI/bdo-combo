@@ -142,8 +142,14 @@ and that numbers are numbers.
 | `class`, `spec` | yes | `Ninja`, `Succession` |
 | `note` | no, **added** | free text, usually where the reasoning is written |
 | `inputs` | no, **added** | skill code → the text the layout shows for that skill: an input other than the usual one (Black Moonlight after Fox Claw is `LMB`), or any note. It is shown before a link's `inputs` and the usual input ([app-screens.md](app-screens.md)) |
-| `cd` | yes | cooldown slots: `{slot, skill, dx, dy}`, `slot` = `SlotNo` 0 to 19, `skill` = a skill code of the class's `combos.json` |
+| `cd` | yes | cooldown slots: `{slot, skill, dx, dy}`, `slot` = `SlotNo` 0 to 19, `skill` = a skill code of the class's `combos.json`, or a skill number when it has none |
 | `qs` | yes | quickslots: `{slot, skill, dx, dy}`, `slot` = in-game quickslot 1 to 20 (QS1 …), not a key ([decision 0014](decisions/0014-user-can-change-quickslot-keybinds.md)). These layouts have no keys; a saved one can ([saved-data.md](saved-data.md), "The keys of quick slots") |
+
+A class with no `combos.json` has no codes: its layouts hold skill numbers, as
+text (`"7036"`), in `skill` and in `inputs`. They must be numbers of the
+class's `skill-tooltips.json` files, lower ranks included, which also say what
+a quickslot takes. A layout taken from the game keeps its places in whole px,
+off the grid. Example: `drakania-awakening:rows`.
 
 In these files every slot has a skill with a `no`, and a quickslot only one with
 `quickslot: true`; `research_data.py` checks all three. A saved layout may have a slot

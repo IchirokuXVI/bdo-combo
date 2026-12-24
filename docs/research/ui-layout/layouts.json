@@ -89,6 +89,44 @@
     {"slot": 12, "skill": "BH", "dx": -350, "dy": -125},
     {"slot": 13, "skill": "CC", "dx": 250, "dy": 25}
    ]
+  },
+  {
+   "id": "drakania-awakening:rows",
+   "name": "Combo in three rows",
+   "class": "Drakania",
+   "spec": "Awakening",
+   "note": "The owner's own UI, read from the game's files on 2026-12-23 (Preset 2): the places as they are in the game, not on the grid. Reasoning: docs/research/ui-layout/reference-layouts.md",
+   "inputs": {"7036": "S + E", "7031": "S + LMB", "7040": "S + F", "7034": "F (S + RMB)", "7013": "S + F", "7008": "F", "7019": "Shift + F", "6996": "RMB", "7014": "(LMB) + RMB", "7002": "(S) + RMB", "6999": "(S) + LMB", "7063": "Shift + E", "7020": "Shift + Q", "7028": "RMB", "7024": "(Shift) + LMB", "7041": "LMB + RMB", "7016": "W + F", "6992": "(Shift) + LMB", "7009": "W + E", "7017": "W + RMB"},
+   "cd": [
+    {"slot": 0, "skill": "7036", "dx": -101, "dy": -337},
+    {"slot": 1, "skill": "7031", "dx": -48, "dy": -337},
+    {"slot": 2, "skill": "7040", "dx": 0, "dy": -337},
+    {"slot": 3, "skill": "7034", "dx": 50, "dy": -337},
+    {"slot": 4, "skill": "7013", "dx": -101, "dy": -288},
+    {"slot": 5, "skill": "7008", "dx": -48, "dy": -288},
+    {"slot": 6, "skill": "7019", "dx": 0, "dy": -288},
+    {"slot": 7, "skill": "6996", "dx": 50, "dy": -288},
+    {"slot": 8, "skill": "7014", "dx": 99, "dy": -288},
+    {"slot": 9, "skill": "7002", "dx": 196, "dy": -286},
+    {"slot": 10, "skill": "6999", "dx": 244, "dy": -286},
+    {"slot": 11, "skill": "7063", "dx": -101, "dy": -237},
+    {"slot": 12, "skill": "7020", "dx": -48, "dy": -237},
+    {"slot": 13, "skill": "7028", "dx": 0, "dy": -237},
+    {"slot": 14, "skill": "7024", "dx": 50, "dy": -237},
+    {"slot": 15, "skill": "7041", "dx": 99, "dy": -237},
+    {"slot": 16, "skill": "7016", "dx": -245, "dy": -338},
+    {"slot": 17, "skill": "6992", "dx": -197, "dy": -338},
+    {"slot": 18, "skill": "7009", "dx": -245, "dy": -288},
+    {"slot": 19, "skill": "7017", "dx": -197, "dy": -288}
+   ],
+   "qs": [
+    {"slot": 1, "skill": "6932", "dx": -98, "dy": -471},
+    {"slot": 2, "skill": "7042", "dx": -56, "dy": -471},
+    {"slot": 3, "skill": "6849", "dx": -16, "dy": -471},
+    {"slot": 4, "skill": "7044", "dx": 22, "dy": -471},
+    {"slot": 5, "skill": "6987", "dx": 62, "dy": -471},
+    {"slot": 20, "skill": "7048", "dx": 115, "dy": -347}
+   ]
   }
  ],
  "links": [

@@ -1,6 +1,6 @@
 import { useEffect, useMemo } from 'react'
 import { useNavigate, useSearchParams } from 'react-router'
-import { browseItems } from '../../data/browse.ts'
+import { browseItems, NUMBER_CLASSES } from '../../data/browse.ts'
 import { CLASSES } from '../../data/classes.ts'
 import { keepSearch } from '../../data/lastSearch.ts'
 import { saveShipped } from '../../data/savedActions.ts'
@@ -8,10 +8,9 @@ import { useCharacters } from '../../data/foundCharacters.ts'
 import { pickable } from '../../data/knownCharacters.ts'
 import { savedCopy } from '../../data/savedRecords.ts'
 import { useSaved } from '../../data/savedStore.ts'
+import { useSkillInfo } from '../../data/skillInfo.ts'
 import { BrowsePage, type BrowseFilters, type BrowseItem } from './BrowsePage.tsx'
 
-// The data does not change while the app runs: worked out once.
-const items = browseItems()
 const classes: readonly string[] = CLASSES
 
 const recordKind = (item: BrowseItem) => (item.kind === 'layout' ? 'layout' : 'combo')
@@ -52,6 +51,10 @@ export function BrowseRoute() {
   const navigate = useNavigate()
   const { records } = useSaved()
   const characters = useCharacters(records)
+  // The icons of a class known by skill numbers come once its data is fetched.
+  const info = useSkillInfo(NUMBER_CLASSES)
+  // `info` changes when it arrives: the items are worked out again with it.
+  const items = useMemo(() => (info >= 0 ? browseItems() : []), [info])
   const saved = useMemo(
     () =>
       new Set(
@@ -59,7 +62,7 @@ export function BrowseRoute() {
           .filter((item) => savedCopy(records, recordKind(item), item.id))
           .map((item) => item.key),
       ),
-    [records],
+    [items, records],
   )
   const search = writeFilters(readFilters(params)).toString()
   useEffect(() => keepSearch('browse', search), [search])

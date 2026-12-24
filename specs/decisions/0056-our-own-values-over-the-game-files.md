@@ -1,4 +1,4 @@
-# 0054: Our own values are kept in one file, over the game's values
+# 0056: Our own values are kept in one file, over the game's values
 
 Status: accepted
 Date: 2026-12-24

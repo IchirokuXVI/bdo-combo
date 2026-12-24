@@ -6,6 +6,7 @@ import { browseItems } from './browse.ts'
 import { comboPageData, drawnInputs, layoutPageData } from './comboPage.ts'
 import {
   COMBO_SOURCES,
+  isResearched,
   LAYOUTS,
   SAVED_FOLDER,
   sourceFor,
@@ -33,9 +34,6 @@ const layoutId = (end: LinkEnd) => ('saved' in end ? `${SAVED_FOLDER}:${end.save
 /** The end of a link for an id, the other way round: `saved/<record id>`, `ninja-succession:c1`. */
 export const linkEnd = (id: string): LinkEnd =>
   isSavedId(id) ? { saved: id.slice(SAVED_FOLDER.length + 1) } : { shipped: id }
-
-/** Whether a class and spec has a combos.json: its skills have codes, not numbers. */
-const isResearched = (source: ComboSource) => Object.keys(source.file.skills).length > 0
 
 /** Every saved combo and layout, the one changed last first. */
 export function savedItems(records: readonly SavedRecord[]): SavedItem[] {

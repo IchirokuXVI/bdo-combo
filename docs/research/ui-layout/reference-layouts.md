@@ -54,6 +54,13 @@ across and down (36.7 image px). With 50 px slots that is a gap of about
 13 px in both directions, close to the +25% method. Slots of one row do
 not touch.
 
+In the app since 2026-12-23 as the ready-made layout `drakania-awakening:rows`
+([`layouts.json`](layouts.json)), read from the game's file, where it is
+Preset 2. There the slots are about 50 px apart, so the 13 px gaps measured
+above came from a spacing, not from the preset. The input texts are the
+memos, with Shift for the arrow and `LMB` for `LBM`. Two quickslots that show
+and are empty (13 and 14) are left out.
+
 ## Ranger (vertical loop)
 
 Screenshot in play plus the user's loop description (a list of skills with

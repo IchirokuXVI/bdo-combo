@@ -14,6 +14,8 @@ Checked: 2026-12-23. Client 3554, EU install. How the files are opened:
 | the tooltip line of each script function | `languagedata_en.loc`, text type 46, by the hash of the function's name: 2,126 of the 2,132 functions used by any skill have one |
 | buffs of a skill | up to 10 buff ids in `skill.dbss`; value, length and stacking in `buff.dbss` |
 | which hit gives which buff | the attack event in the action file: the number of the damage line, and the numbers of the buffs it applies, one list for monsters and one for players |
+| damage kept as a buff | buff type 45: `param_4` / 10,000 is the percentage. Used by attacks without a damage line (below) |
+| what a skill summons | buff type 18: `param_1` is a character number (below) |
 | crowd control | buff type 14: kind and length. Knockback 1, stun 4, stiffness 6, bound 7, floating 12, air smash 13, down smash 14 |
 | keys | `languagedata_en.loc`, text type 55, by the name in `skilltype.dbss`; the exact key conditions are in the action file ([`cancels.md`](cancels.md)) |
 | add-ons | `skillawakeningability.dbss`: 96, each a buff |
@@ -26,6 +28,41 @@ reduction is not in the text.
 
 Stacking: buffs with the same `group` share one place and the higher `level`
 stays. This is the program's reading of the fields; it was not tested in game.
+
+## Which damage an attack does
+
+An attack event holds a skill number and a line number.
+
+| line | meaning |
+|---|---|
+| n | the n-th **different** percentage of the tooltip of that skill: "3368% x2, 3368% x2, 4032% x2" has two lines |
+| more than there are percentages | the same percentages again: with `COOLTIME_DAM` in the script, the weaker version during cooldown; else another version of the skill |
+| 255 | no line. It does damage only if one of its buffs is of type 45; else it only gives a buff |
+
+Counted over every skill any attack of the 33 class files uses (client 3554,
+one-off): the highest line equals the number of different percentages for
+1,722 of 2,289 skills, is higher for 511 and lower for 56. Of the 268 higher
+ones with `COOLTIME_DAM`, 267 stay within twice the number.
+
+Line 255 with damage is how helper numbers work: numbers in no skill window,
+used for a skill's extra attacks. Godslayer: Force Palm (3559) hits as 3560,
+3561 or 3562, by class and spec, each with a buff of 16,889%, its tooltip's
+percentage. Agent's Wraith Round (9144) hits by its summon as 10240, "Wraith
+Round Effect", with 3,821%.
+
+## Summons
+
+A buff of type 18 calls a character. `characterstatic.dbss` gives that
+character's action file (in `pc_summon/`) and its AI script, which says in
+which order it acts. The attacks are in that action file. 228 characters have an
+action file in that folder; the scripts of 121 were read.
+
+## Skill cores
+
+The awakening window holds a class's cores ("Core: Wraith Round"): four to
+six for most classes, none for Seraph, Shai, Wukong and Deadeye. Conditions ask
+"learned" or "not learned" for them. A player uses one, so the data takes none
+as learned and marks a way that needs one.
 
 ## Checks
 
@@ -52,7 +89,6 @@ Shining Blade +10%. Our notes count only the second.
 - The share of damage left when a skill is used during its cooldown.
 - How damage is computed from AP, DP and the percentages: that is done by the
   server. The files give the inputs only.
-- Skill cores: not looked for yet.
 - Which add-on fits which skill: the 96 effects are read, the link is not.
 - S04 takes its data from the same files, so agreeing with it proves that we
   read them correctly.
@@ -73,5 +109,5 @@ Checked for all classes with
 the 45 or so skills every class has, which our file leaves out.
 
 A piece name such as `BT_WAIT` can be in several packages of one class file
-(on foot, on a horse, with a rifle). The one on foot is in the package
-`..._weaponmain_...`.
+(on foot, on a horse, with a rifle). The one on foot is in the largest
+package of the file.
