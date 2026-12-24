@@ -1,6 +1,6 @@
 # Warrior Succession from the game's files
 
-Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`warrior-succession.json`](warrior-succession.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -11,7 +11,7 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 
 | | |
 |---|---|
-| active skills | 60 |
+| active skills | 59 |
 | with damage | 37 |
 | hits explained | 36 |
 | hits not explained | 1 |
@@ -85,6 +85,19 @@ A "Succession: ..." skill that nothing starts: the skill of the same name does i
 | 2835 | Absolute: Charging Thrust | 4831 Succession: Charging Thrust | 1409% x2 | same damage |
 
 4062 Succession: Warrior's Spirit (3032% x1) adds attacks to: Absolute: Slash, Absolute: Deep Ground Slash, Prime: Forward Slash III.
+
+## Left out
+
+63 skills of the class's windows are not used here. All are in `left_out` of the data file, with the reason:
+
+- 33: replaced by a later version, or the form or a stronger version of a skill
+- 15: Awakening only: asks for the awakening weapon or stands in its window
+- 9: nothing starts it: a passive or not in use
+- 6: a core: one is chosen, and none is taken as chosen
+
+Rage skills ("Black Spirit: ..."), not in this data: 3462 Black Spirit: Pulverize, 3466 Black Spirit: Merciless, 3467 Black Spirit: Slashing the Dead.
+
+Attacks in the class's file whose number is no skill above: 10124 Charge (124), 10127 Taunt (3).
 
 ## Notes
 
