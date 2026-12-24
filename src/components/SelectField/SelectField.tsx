@@ -17,8 +17,9 @@ export type SelectOption = {
   /** Quiet text at the right of its row in the list only, such as "Ninja, Succession". */
   detail?: string
   /**
-   * Why it cannot be chosen, shown in its row, such as "not available": a
-   * skill picked in another row. The keys skip it.
+   * Why it cannot be chosen, shown in quiet text at the right of its row,
+   * such as "not available": a skill picked in another row. A press does
+   * nothing, and the keys and typed letters skip it.
    */
   unavailable?: string
 }
@@ -61,6 +62,24 @@ export type SelectFieldProps = {
    * the field too, 24 px.
    */
   pictures?: boolean
+  /**
+   * The label is for screen readers only: for a field in a row of fields
+   * whose place says what it is, such as the skill of an add-on row.
+   */
+  labelHidden?: boolean
+  /**
+   * An amber outline, as a ticked row has: for a field that may stay empty,
+   * while something is picked in it (mock 98).
+   */
+  accent?: boolean
+  /** With `fill`: a value too long for the field is cut with dots, as mock 98's skills. */
+  dots?: boolean
+  /**
+   * For a field that can be narrower than its options, as on a phone: the
+   * list is as wide as the nearest positioned box around the field, such as
+   * the row it is in, and a name too long for that goes on a second line.
+   */
+  listAcross?: boolean
 }
 
 // Letters typed within this time search the options as one word.
@@ -107,6 +126,7 @@ function OptionText({ option, picture }: { option: SelectOption; picture?: boole
  * With `search` (mocks 76 and 77) the list has a search field at its top,
  * which has the focus while the list is open: letters go into it, the arrow
  * keys move the mark, Enter chooses, and Escape or Tab keep the choice.
+ * An option with `unavailable` stays in the list and cannot be chosen.
  */
 export function SelectField({
   label,
@@ -119,6 +139,10 @@ export function SelectField({
   disabled,
   search,
   pictures,
+  labelHidden,
+  accent,
+  dots,
+  listAcross,
 }: SelectFieldProps) {
   // The titles of groups are not options: the keys and the indexes skip them.
   const options = entries.flatMap((entry) => ('group' in entry ? entry.options : [entry]))
@@ -139,6 +163,15 @@ export function SelectField({
   const empty = found === -1 && placeholder !== undefined
   const chosenIndex = Math.max(0, found)
   const last = options.length - 1
+  const free = (index: number) => options[index]?.unavailable === undefined
+  /** That option, or the nearest one that can be chosen: after it first. */
+  const nearestFree = (index: number) => {
+    if (free(index)) return index
+    const after = options.findIndex((_, at) => at > index && free(at))
+    if (after !== -1) return after
+    const before = options.findLastIndex((_, at) => at < index && free(at))
+    return before === -1 ? index : before
+  }
 
   /** The indexes of the options with those letters in their label: all of them for no letters. */
   const matches = (text: string) => {
@@ -147,8 +180,9 @@ export function SelectField({
       option.label.toLowerCase().includes(wanted) ? [index] : [],
     )
   }
-  // What the list shows; the keys move among these.
+  // What the list shows; the keys move among those that can be chosen.
   const shown = matches(search === undefined ? '' : query)
+  const reach = shown.filter(free)
 
   useEffect(() => {
     if (open) document.getElementById(`${id}option${active}`)?.scrollIntoView({ block: 'nearest' })
@@ -161,14 +195,15 @@ export function SelectField({
 
   function show(index = chosenIndex) {
     setQuery('')
-    setActive(index)
+    setActive(nearestFree(index))
     setOpen(true)
   }
 
   /** The search field's text changes: the first option left is marked. */
   function find(text: string) {
     setQuery(text)
-    setActive(matches(text)[0] ?? active)
+    const left = matches(text)
+    setActive(left.find(free) ?? left[0] ?? active)
   }
 
   function close() {
@@ -178,15 +213,16 @@ export function SelectField({
   }
 
   function choose(index: number) {
+    if (!free(index)) return
     close()
     onChange(options[index].value)
   }
 
   /** The shown option `by` places from the marked one, or the first or last. */
   function move(by: number) {
-    const at = shown.indexOf(active)
-    const to = Math.min(shown.length - 1, Math.max(0, (at === -1 ? 0 : at) + by))
-    if (shown.length > 0) setActive(shown[to])
+    const at = reach.indexOf(active)
+    const to = Math.min(reach.length - 1, Math.max(0, (at === -1 ? 0 : at) + by))
+    if (reach.length > 0) setActive(reach[to])
   }
 
   /** The next option whose label starts with what was typed, or none. */
@@ -199,7 +235,7 @@ export function SelectField({
     const start = text.length === 1 ? from + 1 : from
     for (let step = 0; step < options.length; step++) {
       const index = (start + step) % options.length
-      if (options[index].label.toLowerCase().startsWith(wanted)) return index
+      if (free(index) && options[index].label.toLowerCase().startsWith(wanted)) return index
     }
     return undefined
   }
@@ -270,7 +306,8 @@ export function SelectField({
 
   function row(option: SelectOption, Tag: 'li' | 'div') {
     const index = options.indexOf(option)
-    const said = [option.label, option.detail, option.hint].filter(Boolean)
+    const said = [option.label, option.detail, option.hint, option.unavailable].filter(Boolean)
+    const can = option.unavailable === undefined
     const content = (
       <>
         {pictures ? <span className={styles.rowPicture}>{option.picture}</span> : option.picture}
@@ -293,14 +330,18 @@ export function SelectField({
         role="option"
         aria-label={said.length > 1 ? said.join(', ') : undefined}
         aria-selected={index === chosenIndex && !empty}
-        className={index === active ? `${styles.option} ${styles.active}` : styles.option}
+        aria-disabled={can ? undefined : true}
+        className={[styles.option, index === active && styles.active, !can && styles.unavailable]
+          .filter(Boolean)
+          .join(' ')}
         // Keeps focus where it is, so the list does not close before the click.
         onMouseDown={(event) => event.preventDefault()}
-        onMouseMove={() => setActive(index)}
+        onMouseMove={can ? () => setActive(index) : undefined}
         onClick={() => choose(index)}
       >
         {content}
         {option.detail && <span className={styles.detail}>{option.detail}</span>}
+        {option.unavailable && <span className={styles.detail}>{option.unavailable}</span>}
         {/* In every row, so the list is as wide whichever is chosen. */}
         <CheckIcon className={styles.check} weight="bold" aria-hidden />
       </Tag>
@@ -309,13 +350,19 @@ export function SelectField({
 
   return (
     <div
-      className={[styles.field, fill && styles.fill, beside && styles.beside]
+      className={[
+        styles.field,
+        fill && styles.fill,
+        beside && styles.beside,
+        dots && styles.dots,
+        listAcross && styles.across,
+      ]
         .filter(Boolean)
         .join(' ')}
     >
       <span
         id={labelId}
-        className={styles.label}
+        className={labelHidden ? styles.readerOnly : styles.label}
         onClick={disabled ? undefined : () => fieldRef.current?.focus()}
       >
         {label}
@@ -331,7 +378,9 @@ export function SelectField({
           ref={fieldRef}
           role="combobox"
           tabIndex={disabled ? -1 : 0}
-          className={disabled ? `${styles.combobox} ${styles.disabled}` : styles.combobox}
+          className={[styles.combobox, disabled && styles.disabled, accent && styles.accent]
+            .filter(Boolean)
+            .join(' ')}
           aria-disabled={disabled || undefined}
           aria-labelledby={labelId}
           aria-haspopup="listbox"
