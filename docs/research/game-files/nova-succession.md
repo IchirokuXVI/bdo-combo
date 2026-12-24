@@ -1,6 +1,6 @@
 # Nova Succession from the game's files
 
-Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`nova-succession.json`](nova-succession.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -86,6 +86,19 @@ A "Succession: ..." skill that nothing starts: the skill of the same name does i
 |---|---|---|---|---|
 | 5758 | Absolute: Face the Darkness | 5968 Succession: Face the Darkness | 986% x4 | no attack found |
 | 5790 | Absolute: Affliction | 5972 Succession: Affliction | 1681% x2 | same |
+
+## Left out
+
+66 skills of the class's windows are not used here. All are in `left_out` of the data file, with the reason:
+
+- 28: replaced by a later version, or the form or a stronger version of a skill
+- 22: Awakening only: asks for the awakening weapon or stands in its window
+- 10: nothing starts it: a passive or not in use
+- 6: a core: one is chosen, and none is taken as chosen
+
+Rage skills ("Black Spirit: ..."), not in this data: 5866 Black Spirit: Icy Prison I, 5867 Black Spirit: Icy Prison II, 5868 Black Spirit: Icy Prison III, 5869 Black Spirit: Absolute: Icy Prison, 5870 Black Spirit: Command: Frozen Earth I, 5871 Black Spirit: Command: Frozen Earth II, 5872 Black Spirit: Command: Frozen Earth III, 5873 Black Spirit: Command: Frozen Earth IV, 5874 Black Spirit: Command: Frozen Earth V, 5875 Black Spirit: Absolute: Command: Frozen Earth, 5919 Black Spirit: Frozen Ring I, 5920 Black Spirit: Starfall I, 5926 Black Spirit: Royal Fencing: Remise, 5930 Black Spirit: Swooping Ring, 5978 Black Spirit: Prime: Icy Prison, 5979 Black Spirit: Prime: Frozen Earth, 5991 Black Spirit: Frozen Ring II, 5992 Black Spirit: Frozen Ring III, 5993 Black Spirit: Frozen Ring IV, 5994 Black Spirit: Starfall II, 5995 Black Spirit: Starfall III.
+
+Attacks in the class's file whose number is no skill above: 10124 Charge (80).
 
 ## Skills with damage
 
