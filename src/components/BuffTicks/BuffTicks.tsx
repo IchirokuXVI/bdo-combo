@@ -63,7 +63,7 @@ export function BuffTickRow({ label, gives, ticked, adds, onTick }: BuffTickRowP
     .filter(Boolean)
     .join(' ')
   return (
-    <label className={gives === undefined ? styles.row : `${styles.row} ${styles.twoLines}`}>
+    <label className={styles.row}>
       <input
         type="checkbox"
         className={styles.box}

@@ -47,7 +47,7 @@
 // The room of "+12.4%", so the fields end at the same place in every row.
 .adds {
   flex: none;
-  width: calc(var(--space-48) + var(--space-24));
+  width: var(--width-figure);
   line-height: 1.2;
   text-align: right;
 

@@ -112,7 +112,6 @@
 .row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: var(--space-12);
   box-sizing: border-box;
   min-height: var(--height-pressable);
@@ -122,6 +121,15 @@
   &[aria-selected='true'] .name {
     font-weight: var(--weight-500);
   }
+}
+
+.rowText {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+  min-width: 0;
 
   // No room for a long name beside the figures: they go under it, in every row.
   @include phone {
@@ -129,6 +137,17 @@
     align-items: stretch;
     justify-content: center;
     gap: 0;
+  }
+}
+
+// The chosen row has a tick at its end (design standard, "Field").
+.check {
+  flex: none;
+  width: var(--icon-control);
+  height: var(--icon-control);
+
+  .row:not([aria-selected='true']) > & {
+    visibility: hidden;
   }
 }
 

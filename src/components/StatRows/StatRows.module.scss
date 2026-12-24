@@ -1,8 +1,8 @@
 @use '../../styles/mixins' as *;
 
 // The field is 112 px wide, "Added" and "Used" 72 px each (mock 98).
-$field: calc(var(--space-48) * 2 + var(--space-16));
-$figure: calc(var(--space-48) + var(--space-24));
+$field: var(--width-stat-field);
+$figure: var(--width-figure);
 $columns: minmax(0, 1fr) $field $figure $figure;
 $columns-phone: $field minmax(0, 1fr) minmax(0, 1fr);
 

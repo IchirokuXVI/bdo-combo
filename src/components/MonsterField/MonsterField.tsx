@@ -1,4 +1,4 @@
-import { CaretDownIcon } from '@phosphor-icons/react'
+import { CaretDownIcon, CheckIcon } from '@phosphor-icons/react'
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react'
 import { wholeNumber } from '../../data/format.ts'
 import { zoneSearch, type ZoneChoice } from '../../data/zoneSearch.ts'
@@ -239,17 +239,21 @@ export function MonsterField({ zones, value, onChange, line, placeholder }: Mons
                       onMouseMove={() => setActive(index)}
                       onClick={() => choose(choice)}
                     >
-                      <span className={styles.zone}>
-                        <span className={styles.name}>{name}</span>
-                        {!custom && (
-                          <span className={styles.type}>
-                            {pause}
-                            {choice.zone.monsterType}
-                            {pause}
-                          </span>
-                        )}
+                      <span className={styles.rowText}>
+                        <span className={styles.zone}>
+                          <span className={styles.name}>{name}</span>
+                          {!custom && (
+                            <span className={styles.type}>
+                              {pause}
+                              {choice.zone.monsterType}
+                              {pause}
+                            </span>
+                          )}
+                        </span>
+                        {!custom && <span className={styles.figures}>{figures(choice.zone)}</span>}
                       </span>
-                      {!custom && <span className={styles.figures}>{figures(choice.zone)}</span>}
+                      {/* In every row, so the list is as wide whichever is chosen. */}
+                      <CheckIcon className={styles.check} weight="bold" aria-hidden />
                     </li>
                   )
                 })}

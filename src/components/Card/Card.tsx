@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Message } from '../Message/Message.tsx'
 import styles from './Card.module.scss'
 
 export type CardNumber = {
@@ -109,9 +110,11 @@ export function Card({
           {actions && <div className={styles.actions}>{actions}</div>}
         </div>
         {speed && (
-          <p className={styles.speed}>
-            <strong>{speed.what}</strong> {speed.detail}
-          </p>
+          <div className={styles.speed}>
+            <Message kind="information" title={speed.what}>
+              {speed.detail}
+            </Message>
+          </div>
         )}
       </div>
     </article>

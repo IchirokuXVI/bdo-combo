@@ -116,14 +116,7 @@
 
 // Under the numbers and the buttons (mock 112); the body's gap sets it apart.
 .speed {
-  margin: 0;
-  padding: var(--space-12);
-  border: var(--line-1) solid var(--color-text);
-  border-radius: var(--corner-control);
-
-  strong {
-    font-weight: var(--weight-600);
-  }
+  min-width: 0;
 }
 
 .open {

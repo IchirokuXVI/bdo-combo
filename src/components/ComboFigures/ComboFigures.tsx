@@ -1,4 +1,5 @@
 import { damagePercent, seconds, wholeNumber } from '../../data/format.ts'
+import { Message } from '../Message/Message.tsx'
 import styles from './ComboFigures.module.scss'
 
 /** A combo's figures from the DPS method; a figure is missing when its data is. */
@@ -146,9 +147,11 @@ export function ComboFigures({ figures, line, speed }: ComboFiguresProps) {
       {row}
       {line && <p className={styles.line}>{line}</p>}
       {speed && (
-        <p className={styles.speed}>
-          <strong>{speed.what}</strong> {speed.detail}
-        </p>
+        <div className={styles.speed}>
+          <Message kind="information" title={speed.what}>
+            {speed.detail}
+          </Message>
+        </div>
       )}
     </div>
   )
