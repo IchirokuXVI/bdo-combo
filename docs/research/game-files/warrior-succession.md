@@ -95,6 +95,8 @@ A "Succession: ..." skill that nothing starts: the skill of the same name does i
 - 9: nothing starts it: a passive or not in use
 - 6: a core: one is chosen, and none is taken as chosen
 
+Succession versions still in the tables that no skill points to any more, so taken as removed from the game (`removed` in the data file): 6760 Succession: War Cry (no damage), 6761 Succession: Meditation (no damage).
+
 Rage skills ("Black Spirit: ..."), not in this data: 3462 Black Spirit: Pulverize, 3466 Black Spirit: Merciless, 3467 Black Spirit: Slashing the Dead.
 
 Attacks in the class's file whose number is no skill above: 10124 Charge (124), 10127 Taunt (3).
