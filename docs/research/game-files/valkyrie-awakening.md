@@ -1,6 +1,6 @@
 # Valkyrie Awakening from the game's files
 
-Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`valkyrie-awakening.json`](valkyrie-awakening.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -11,14 +11,14 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 
 | | |
 |---|---|
-| active skills | 78 |
-| with damage | 50 |
-| hits explained | 50 |
+| active skills | 76 |
+| with damage | 48 |
+| hits explained | 48 |
 | hits not explained | 0 |
-| with ways into other skills | 50 |
-| starts | 93 |
-| pairs "start of A into B" with a way in | 2169 |
-| of them only with a condition that could not be judged | 55 |
+| with ways into other skills | 48 |
+| starts | 91 |
+| pairs "start of A into B" with a way in | 2055 |
+| of them only with a condition that could not be judged | 53 |
 
 ## Checks
 
@@ -29,8 +29,8 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | cooldowns | 105 of 105 |
 | tooltip lines | 670 the same; 0 only in the game, 0 only in ours |
 | key lines | 229 the same; 0 only in the game, 0 only in ours |
-| skills with damage | 49 in both; 1 only here, 20 only in ours |
-| hits against the tooltip | 37 same; 6 same, with a key held or pressed; 3 same, with every max used; 1 each tooltip line alone; 1 same, line by line, by its summon; 1 same, line by line; 1 same, line by line, over all its versions |
+| skills with damage | 47 in both; 1 only here, 22 only in ours |
+| hits against the tooltip | 35 same; 6 same, with a key held or pressed; 3 same, with every max used; 1 each tooltip line alone; 1 same, line by line, by its summon; 1 same, line by line; 1 same, line by line, over all its versions |
 | the time rule against the lengths stored in the class's file | 4174 of 4178 directly, 4 more when counted in steps of 1/100 s; 50 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 6181 of 142193: kind 21 5861, word 216 320 |
 
@@ -41,10 +41,12 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 722 | Just Counter III | damage only in ours | | replaced here by 3205 Absolute: Just Counter |
 | 725 | Flurry of Kicks III | damage only in ours | | replaced here by 3210 Absolute: Flurry of Kicks |
 | 728 | Flying Kick II | damage only in ours | | replaced here by 3211 Absolute: Flying Kick |
+| 729 | Flow: Double Flying Kick | damage only in ours | | no way in the class's file starts it; 3 attacks of other skills' pieces have its number |
 | 731 | Shining Dash | damage only in ours | | replaced here by 3219 Absolute: Shining Dash |
 | 735 | Sword of Judgment IV | damage only in ours | | replaced here by 3202 Absolute: Sword of Judgment |
 | 742 | Divine Power IV | damage only in ours | | replaced here by 3214 Absolute: Divine Power |
 | 749 | Charging Slash III | damage only in ours | | replaced here by 3198 Absolute: Charging Slash |
+| 752 | Righteous Charge III | damage only in ours | | no way in the class's file starts it; 1 attacks of other skills' pieces have its number |
 | 756 | Skyward Strike III | damage only in ours | | replaced here by 3206 Absolute: Skyward Strike |
 | 761 | Glaring Slash V | damage only in ours | | replaced here by 3217 Absolute: Glaring Slash |
 | 768 | Celestial Spear IV | damage only in ours | | replaced here by 3218 Absolute: Celestial Spear |
@@ -60,9 +62,20 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 1499 | Shield Strike III | damage only in ours | | replaced here by 3203 Absolute: Shield Strike |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
 
-Conditions that could not be judged, by the pairs that need them: `not learned(1984)` 55.
+Conditions that could not be judged, by the pairs that need them: `not learned(1984)` 53.
 
 Leaps, taken to land on level ground: 1977 Sanctitas de Enslar III.
+
+## Left out
+
+57 skills of the class's windows are not used here. All are in `left_out` of the data file, with the reason:
+
+- 27: replaced by a later version, or the form or a stronger version of a skill
+- 17: Succession only
+- 7: nothing starts it: a passive or not in use
+- 6: a core: one is chosen, and none is taken as chosen
+
+Attacks in the class's file whose number is no skill above: 10124 Charge (117), 10127 Taunt (20).
 
 ## Skills with damage
 
@@ -72,9 +85,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 |---|---|---|---|---|---|
 | 719 | Shield Counter | 4 | 1187% x1 | same | 122 |
 | 726 | Ultimate: Flurry of Kicks | 0 | 832% x1 | same | 93 |
-| 729 | Flow: Double Flying Kick | 7 | 765% x2 | same | 53 |
 | 743 | Ultimate: Divine Power | 16 | 2277% x4 | same | 146 |
-| 752 | Righteous Charge III | 8 | 3611% x1 | same | 140 |
 | 753 | Ultimate: Righteous Charge | 8 | 5158% x1 | same | 140 |
 | 1954 | Lancia Training V | 0 | 1121% x1, 1121% x1, 1121% x1, 1121% x1, 1121% x1 | each tooltip line alone | 268, 255, 221, 201 |
 | 1957 | Purificatione III | 6 | 5036% x1, 5036% x2 | same | 105, 82 |
@@ -98,15 +109,15 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 3198 | Absolute: Charging Slash | 0 | 2148% x1, 1074% x1 | same, with a key held or pressed | 165 |
 | 3199 | Absolute: Sideways Cut | 0 | 2096% x1 | same | 89, 89 |
 | 3200 | Absolute: Severing Light | 9 | 2334% x2 | same | 182 |
-| 3202 | Absolute: Sword of Judgment | 0 | 2650% x1, 1522% x2, 3180% x1, 2359% x2 | same, line by line, over all its versions | 176, 138, 194 |
-| 3203 | Absolute: Shield Strike | 0 | 1716% x1 | same | 162, 149, 155 |
+| 3202 | Absolute: Sword of Judgment | 0 | 2650% x1, 1522% x2, 3180% x1, 2359% x2 | same, line by line, over all its versions | 176, 194, 138 |
+| 3203 | Absolute: Shield Strike | 0 | 1716% x1 | same | 162, 155, 149 |
 | 3204 | Absolute: Shield Throw | 12 | 1241% x1 | same, with every max used | 165, 165, 127 |
 | 3205 | Absolute: Just Counter | 4 | 1340% x1 | same | 116, 184, 158 |
 | 3206 | Absolute: Skyward Strike | 4 | 807% x2 | same | 133, 130, 121 |
 | 3207 | Absolute: Judgment of Light | 15 | 4547% x3 | same | 292 |
 | 3208 | Absolute: Counter | 6 | 788% x2, 681% x2 | same, with a key held or pressed | 160 |
 | 3209 | Absolute: Sharp Light | 9 | 1148% x2 | same | 129 |
-| 3210 | Absolute: Flurry of Kicks | 6 | 1455% x1 | same | 102, 93, 126, 93 |
+| 3210 | Absolute: Flurry of Kicks | 6 | 1455% x1 | same | 102, 126, 93, 93 |
 | 3211 | Absolute: Flying Kick | 5 | 1311% x2 | same | 140, 92 |
 | 3212 | Absolute: Double Flying Kick | 7 | 1254% x2 | same | 53 |
 | 3213 | Absolute: Punishment | 15 | 3655% x1 | same, with a key held or pressed | 94 |
