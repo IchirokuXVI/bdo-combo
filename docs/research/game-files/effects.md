@@ -161,3 +161,26 @@ the 45 or so skills every class has, which our file leaves out.
 A piece name such as `BT_WAIT` can be in several packages of one class file
 (on foot, on a horse, with a rifle). The one on foot is in the largest
 package of the file.
+
+## How many attacks reach one enemy
+
+Many skills launch more attacks than their tooltip has hits. Two marks in the files say
+which of them count for one enemy (client 3554):
+
+- **`extra`**: bit 16 at the end of the block with an attack's size and place. Over the 32
+  class files 32 skills have such attacks. The tooltip's number is met only without them
+  for 16, with or without for 7, only with them for none, and neither way for 9
+  (one-off count, per piece). Lightning Arrows launches 7, 5 of them extra, for 2 hits.
+  In Charging Wind each of 10 arrows has an extra twin at the same frame and place.
+- **`aimed`**: attacks that each seek an enemy. Five skills have them. Descending Current
+  has 17, and its tooltip says it "prioritizes and targets max 17 targets". One is taken to
+  reach one enemy. This is the weaker rule: Absolute: Atomagia and Thundercall allow
+  several hits on one enemy.
+
+What an extra attack is for is not in the files. The rule was made from the tooltips and
+then predicted Sage's Thunder, 2 of 7, before it was tested in the game: 2. Multiple Magic Arrows, also 2 of 7, was tested too: 2. One skill does
+not fit it: [`corrections.md`](corrections.md), "Hits on one enemy, measured".
+
+The script uses the rule only where nothing else explains the hits, and says so in
+`hits_check`: "on one enemy". Every hit in the data keeps its mark, so all attacks can
+still be counted.

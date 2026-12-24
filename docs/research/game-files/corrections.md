@@ -11,6 +11,7 @@ game's value; nothing in them is changed by hand. Whoever builds the app's own v
 | Hashashin Succession | 7152 Succession: Hourglass of Death | 100% x2, cooldown 13 s, `removed` in [`hashashin-succession.json`](hashashin-succession.json) | **ignore it completely**; use 5493 Absolute: Hourglass of Death (6955% x2, 10 s) as it is | confirmed: patch notes and a test in the game |
 | Hashashin Succession | 5703 Succession: Haladie Assault | 1828% x2 + 1828% x2, `removed` in the same file | ignore it; use 5603 Absolute: Haladie Assault, which has the same damage | confirmed by the patch notes; not tested in the game |
 | Nova Succession | 5968 Succession: Face the Darkness | 986% x4, `removed` in [`nova-succession.json`](nova-succession.json) | ignore it; use 5758 Absolute: Face the Darkness (3550% x2) | confirmed by a test in the game; no patch note found that says so |
+| Ranger Awakening | 2866 Absolute: Descending Current | tooltip 2360% x2 and x1, so 3 hits; 19 or more attacks in the files | **5 hits on one enemy** | measured by the owner: always 5 |
 
 Seven more Succession versions have lost their pointer, all without damage, so nothing
 has to be overwritten for them: Berserker's Flow: Windstorm (1814) and Falling Rock
@@ -38,6 +39,22 @@ Meditation (6761). Not looked up in patch notes.
   Prime for it. Its tooltip has the values of the files: 3550% x2, cooldown 4 s, 10
   targets, 80.92% damage in PvP.
 - Neither a web search nor the owner found a patch note about the removal.
+
+## Hits on one enemy, measured
+
+The owner, 2026-12-24, Marni's Combat Analyzer on scarecrows. The rule tested is in
+[`effects.md`](effects.md), "How many attacks reach one enemy".
+
+| skill | attacks in the files | the rule says | in the game |
+|---|---|---|---|
+| Witch, 2752 Sage's Thunder | 7 | 2 | 2, close and far, in 3 casts shown; the animation shows 2 as well |
+| Witch, 855 Multiple Magic Arrows (the version before the Absolute) | 7 | 2 | 2. The Absolute, 3140, has the same 7 attacks with the same 5 extra; not tested itself |
+| Ranger, 4117 Prime: Extreme Charging Wind | 22 arrows and 3 | 11 arrows and 3 at most | 5, 7 and at most 11 in all casts. Hard to land, so 14 is not ruled out |
+| Ranger, 2866 Absolute: Descending Current | 2 and 19 | 2 and 2 | always 5: two of the same damage, then three of other damage |
+
+Descending Current does not fit: one more arrow lands than the rule and one more than
+the tooltip allows. The three arrows may be the aimed one and both others, of which one
+is marked extra but is fired from another place. Not proven.
 
 ## How the script knows that a skill was removed
 

@@ -16,9 +16,9 @@ was tested with footage of Ninja and Kunoichi only.
 |---|---|---|---|---|---|---|
 | [Agent Awakening](agent-awakening.md) | 56 | 38 | 38 | 38 | 2431 | 80 |
 | [Agent Succession](agent-succession.md) | 41 | 26 | 26 | 26 | 1023 | 1 |
-| [Witch Awakening](witch-awakening.md) | 65 | 37 | 33 | 37 | 847 | 46 |
+| [Witch Awakening](witch-awakening.md) | 65 | 37 | 37 | 37 | 847 | 46 |
 | [Guardian Awakening](guardian-awakening.md) | 68 | 48 | 48 | 48 | 2505 | 405 |
-| [Maegu Succession](maegu-succession.md) | 43 | 29 | 28 | 29 | 1131 | 138 |
+| [Maegu Succession](maegu-succession.md) | 43 | 29 | 29 | 29 | 1131 | 138 |
 | [Drakania Awakening](drakania-awakening.md) | 68 | 51 | 51 | 51 | 3508 | 868 |
 | [Seraph Ascension](seraph-ascension.md) | 64 | 48 | 48 | 48 | 5460 | 2898 |
 | [Dosa Awakening](dosa-awakening.md) | 65 | 41 | 40 | 41 | 1910 | 375 |
@@ -26,16 +26,16 @@ was tested with footage of Ninja and Kunoichi only.
 | [Berserker Succession](berserker-succession.md) | 49 | 36 | 35 | 36 | 1586 | 51 |
 | [Guardian Succession](guardian-succession.md) | 51 | 34 | 33 | 34 | 1559 | 239 |
 | [Lahn Succession](lahn-succession.md) | 55 | 36 | 36 | 36 | 1417 | 105 |
-| [Witch Succession](witch-succession.md) | 67 | 40 | 36 | 40 | 2322 | 62 |
+| [Witch Succession](witch-succession.md) | 67 | 40 | 39 | 40 | 2322 | 62 |
 | [Dark Knight Succession](dark-knight-succession.md) | 56 | 36 | 36 | 35 | 1338 | 49 |
 | [Woosa Awakening](woosa-awakening.md) | 65 | 42 | 42 | 42 | 2730 | 62 |
 | [Musa Awakening](musa-awakening.md) | 70 | 51 | 51 | 51 | 2012 | 50 |
 | [Lahn Awakening](lahn-awakening.md) | 69 | 49 | 49 | 49 | 2060 | 103 |
 | [Nova Awakening](nova-awakening.md) | 70 | 49 | 49 | 49 | 2722 | 293 |
 | [Sage Awakening](sage-awakening.md) | 56 | 39 | 39 | 39 | 2071 | 37 |
-| [Wizard Succession](wizard-succession.md) | 67 | 40 | 39 | 40 | 2076 | 58 |
+| [Wizard Succession](wizard-succession.md) | 67 | 40 | 40 | 40 | 2076 | 58 |
 | [Mystic Awakening](mystic-awakening.md) | 76 | 51 | 50 | 51 | 3961 | 197 |
-| [Ranger Awakening](ranger-awakening.md) | 68 | 45 | 43 | 45 | 1497 | 148 |
+| [Ranger Awakening](ranger-awakening.md) | 68 | 45 | 45 | 45 | 1497 | 148 |
 | [Sorceress Awakening](sorceress-awakening.md) | 71 | 48 | 47 | 48 | 1607 | 82 |
 | [Dark Knight Awakening](dark-knight-awakening.md) | 74 | 50 | 50 | 49 | 1772 | 40 |
 | [Sorceress Succession](sorceress-succession.md) | 55 | 38 | 38 | 38 | 1550 | 54 |
@@ -43,28 +43,28 @@ was tested with footage of Ninja and Kunoichi only.
 | [Shai Talent](shai-talent.md) | 48 | 20 | 20 | 20 | 502 | 0 |
 | [Nova Succession](nova-succession.md) | 58 | 35 | 35 | 35 | 2339 | 72 |
 | [Deadeye Ascension](deadeye-ascension.md) | 47 | 32 | 28 | 32 | 1928 | 256 |
-| [Wizard Awakening](wizard-awakening.md) | 66 | 39 | 36 | 39 | 857 | 60 |
+| [Wizard Awakening](wizard-awakening.md) | 66 | 39 | 38 | 39 | 857 | 60 |
 | [Striker Awakening](striker-awakening.md) | 75 | 50 | 50 | 50 | 3205 | 182 |
 | [Drakania Succession](drakania-succession.md) | 47 | 30 | 30 | 30 | 1918 | 315 |
 | [Maegu Awakening](maegu-awakening.md) | 58 | 42 | 42 | 42 | 2877 | 318 |
-| [Berserker Awakening](berserker-awakening.md) | 64 | 46 | 44 | 45 | 2139 | 40 |
+| [Berserker Awakening](berserker-awakening.md) | 64 | 46 | 45 | 45 | 2139 | 40 |
 | [Wukong Ascension](wukong-ascension.md) | 59 | 43 | 43 | 43 | 8370 | 406 |
 | [Dosa Succession](dosa-succession.md) | 48 | 29 | 29 | 29 | 1431 | 242 |
 | [Scholar Ascension](scholar-ascension.md) | 52 | 37 | 37 | 37 | 2589 | 0 |
 | [Maehwa Succession](maehwa-succession.md) | 57 | 39 | 39 | 39 | 1354 | 58 |
 | [Hashashin Awakening](hashashin-awakening.md) | 63 | 42 | 42 | 42 | 2238 | 42 |
 | [Valkyrie Awakening](valkyrie-awakening.md) | 76 | 48 | 48 | 48 | 2055 | 53 |
-| [Archer Ascension](archer-ascension.md) | 64 | 45 | 44 | 44 | 2412 | 37 |
+| [Archer Ascension](archer-ascension.md) | 64 | 45 | 45 | 44 | 2412 | 37 |
 | [Warrior Succession](warrior-succession.md) | 59 | 37 | 36 | 37 | 1931 | 62 |
 | [Striker Succession](striker-succession.md) | 62 | 36 | 36 | 36 | 2089 | 155 |
 | [Mystic Succession](mystic-succession.md) | 62 | 40 | 39 | 40 | 2754 | 101 |
 | [Maehwa Awakening](maehwa-awakening.md) | 74 | 51 | 51 | 51 | 1764 | 83 |
 | [Corsair Awakening](corsair-awakening.md) | 66 | 48 | 48 | 48 | 2696 | 159 |
-| [Sage Succession](sage-succession.md) | 42 | 26 | 25 | 26 | 884 | 38 |
+| [Sage Succession](sage-succession.md) | 42 | 26 | 26 | 26 | 884 | 38 |
 | [Valkyrie Succession](valkyrie-succession.md) | 65 | 37 | 37 | 37 | 1868 | 64 |
 | [Tamer Awakening](tamer-awakening.md) | 78 | 54 | 53 | 54 | 1829 | 209 |
 | [Tamer Succession](tamer-succession.md) | 65 | 42 | 41 | 42 | 1194 | 163 |
-| [Ranger Succession](ranger-succession.md) | 51 | 33 | 31 | 33 | 1015 | 125 |
+| [Ranger Succession](ranger-succession.md) | 51 | 33 | 33 | 33 | 1015 | 125 |
 | [Corsair Succession](corsair-succession.md) | 51 | 34 | 34 | 34 | 1674 | 171 |
 | [Musa Succession](musa-succession.md) | 57 | 38 | 38 | 38 | 1277 | 52 |
 | [Hashashin Succession](hashashin-succession.md) | 45 | 29 | 29 | 29 | 1166 | 44 |
@@ -108,6 +108,7 @@ built last that skill is the class's own Abyssal Legacy skill, such as Morning F
 | with a buff on | only with a buff the attack asks for |
 | over all its pieces | the count is found, but in a piece the starts listed here do not lead to, such as a start used in another stance or after another skill |
 | as its Succession form | only the form's damage is met: below |
+| on one enemy | only without the attacks marked `extra`, and with one of the `aimed` ones: [`effects.md`](effects.md), "How many attacks reach one enemy" |
 | over all its versions | the tooltip lists two versions of an attack, and one of them asks for something this player does not have. The weakest of the matches: every condition is taken as met |
 
 **Awakening skills in Succession.** The files do not say which skills of the
@@ -236,6 +237,7 @@ differs, in all four specs:
 | Succession has 3 (Ninja) and 4 (Kunoichi) skills more | awakening skills that cost no points: above |
 | Shackles lasts 0.01 s longer | a lasting speed change comes back after a short one: [`timing.md`](timing.md) |
 | 29 skills have `continues_cuts` | the ways out of a skill that is held or pressed on |
+| Kunoichi's Hidden Dagger Jutsu explained in both specs: now 165 of 165 | one of its 3 attacks is marked `extra` |
 | Wind Slash, Wheel of Wrath, Sura Katana Training and Sudden Decapitation explained (6 more of 165 skills, now 163), Sah Chakram Training's `continues` one piece longer | a skill's hits are also looked for over all pieces with its number, and running or sliding away is no longer taken as part of a skill |
 | Succession has 15 (Ninja) and 13 (Kunoichi) Absolute skills in place of the version before | the first versions left every Absolute out of Succession |
 | Ninja's Crescent Slash and Ankle Cutter in Succession have a `form`: 8808% x2 and 8732% x2 more | the attacks belong to "Succession: ..." skills that nothing starts, so they were not found before |

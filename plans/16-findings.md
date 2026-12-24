@@ -7,7 +7,7 @@ branches `research/game-files-classes`, `-2` and `-3`.
 ## Report
 
 **Other classes: 54 of 54 specs are done.** The number of hits agrees with the
-tooltip, or is explained, for 2,125 of their 2,161 skills with damage. The table
+tooltip, or is explained, for 2,143 of their 2,161 skills with damage. The table
 "Coverage per class" has each spec, and every other difference with our saved
 tooltips has a reason in the spec's own page. Their times are estimates: nobody
 has filmed them for this.
@@ -36,8 +36,8 @@ has filmed them for this.
 - **Keys and tooltip lines are in the data:** all 3,526 skills have their keys, and
   targets, protections, crowd control, PvP damage, buffs and debuffs in words.
 - **The game can stay open.** All files needed for all classes are copied out.
-- **What I learned on the way** also fixed Ninja and Kunoichi: 163 of their 165
-  skills with damage now have their hits explained, before 142. No cut of theirs
+- **What I learned on the way** also fixed Ninja and Kunoichi: all 165
+  of their skills with damage now have their hits explained, before 142. No cut of theirs
   was lost.
 - **Force Palm, the unexplained skill every class has, is solved:** its hits are
   stored under another skill number.
@@ -46,12 +46,16 @@ has filmed them for this.
   No time of Ninja, Kunoichi or Agent moved by more than 0.01 second.
 - **Wukong's stronger skill versions** are stored apart from the skill they
   belong to. The data has both.
-- **Not solved: 36 entries in 21 of the 54 specs** where the number of attacks in the
-  files is not the tooltip's number of hits. Mostly a skill launches several attacks
-  at once and the files do not say how many can reach one enemy (Witch, Wizard,
-  Ranger, Archer, Deadeye). In a few the tooltip has a damage line with no attack in
-  the files (Berserker's Rock Smash, Sorceress's Flow: Cry of Darkness). Each is named,
-  with what was found, in its spec's page.
+- **How many attacks reach one enemy: mostly solved with your tests.** The files mark some
+  attacks as extra. Without them 18 of the 36 entries left, and Kunoichi's Hidden Dagger
+  Jutsu, match their tooltip. I predicted Sage's Thunder, 2 of 7 attacks, before you tried
+  it: 2. Multiple Magic Arrows is 2 as well.
+- **One skill breaks that rule:** Ranger's Absolute: Descending Current does 5 hits in the
+  game, not the tooltip's 3. It is in `corrections.md`. So a match with the tooltip is not
+  yet a proof; the others are marked "on one enemy".
+- **Not solved: 18 entries (14 different skills) in 14 of the 54 specs.** Mostly the tooltip has a damage line
+  with fewer attacks in the files, or none (Berserker's Rock Smash, Sorceress's Flow: Cry
+  of Darkness). Each is named, with what was found, in its spec's page.
 - **How they were checked:** the same script compared each spec with our tooltips,
   hits and stored times. I looked by hand at what it could not explain, not at
   every skill. Nobody has compared these times with the game.
@@ -67,7 +71,7 @@ has filmed them for this.
 | Which skills a class has, all ranks, for **all 32 classes** | very | 6,964 agree with our own list, none disagrees |
 | Names, cooldowns, keys, tooltip lines | very | Ninja: 98 of 98 names and cooldowns; Kunoichi: all 194 |
 | Which skill can follow which, from what frame, by which key | good | 4,898 of 4,908 frame windows equal Frame Atlas; the game itself was not tested |
-| Number and moment of hits | good | explained for 163 of 165 skills with damage of Ninja and Kunoichi |
+| Number and moment of hits | good | explained for 165 of 165 skills with damage of Ninja and Kunoichi |
 | Buffs and debuffs | good | Ninja: 32 of 35 numbers equal the tooltip, the other 3 explained |
 | Real time of a skill in play, Ninja Succession | good | 48 or 49 of 53 of your recorded times (91 to 92%) |
 | Real time of a skill in play, Kunoichi Succession | good | 16 of 16 recorded times, but only three first skills |
@@ -114,13 +118,13 @@ Numbers fitted on the old recordings only, then tested on the new one.
 |---|---|---|---|---|
 | Ninja Succession | 37 | 37 | 37 | yes, passed with your recordings, not with the videos |
 | Ninja Awakening | 47 | 47 | 47 | no |
-| Kunoichi Succession | 34 | 33 | 34 | yes, passed with your recordings, not with the video |
-| Kunoichi Awakening | 47 | 46 | 47 | no |
+| Kunoichi Succession | 34 | 34 | 34 | yes, passed with your recordings, not with the video |
+| Kunoichi Awakening | 47 | 47 | 47 | no |
 | Agent Awakening | 38 | 38 | 38 | no |
 | Agent Succession | 26 | 26 | 26 | no |
-| Witch Awakening | 37 | 33 | 37 | no |
+| Witch Awakening | 37 | 37 | 37 | no |
 | Guardian Awakening | 48 | 48 | 48 | no |
-| Maegu Succession | 29 | 28 | 29 | no |
+| Maegu Succession | 29 | 29 | 29 | no |
 | Drakania Awakening | 51 | 51 | 51 | no |
 | Seraph Ascension | 48 | 48 | 48 | no |
 | Dosa Awakening | 41 | 40 | 41 | no |
@@ -128,16 +132,16 @@ Numbers fitted on the old recordings only, then tested on the new one.
 | Berserker Succession | 36 | 35 | 36 | no |
 | Guardian Succession | 34 | 33 | 34 | no |
 | Lahn Succession | 36 | 36 | 36 | no |
-| Witch Succession | 40 | 36 | 40 | no |
+| Witch Succession | 40 | 39 | 40 | no |
 | Dark Knight Succession | 36 | 36 | 35 | no |
 | Woosa Awakening | 42 | 42 | 42 | no |
 | Musa Awakening | 51 | 51 | 51 | no |
 | Lahn Awakening | 49 | 49 | 49 | no |
 | Nova Awakening | 49 | 49 | 49 | no |
 | Sage Awakening | 39 | 39 | 39 | no |
-| Wizard Succession | 40 | 39 | 40 | no |
+| Wizard Succession | 40 | 40 | 40 | no |
 | Mystic Awakening | 51 | 50 | 51 | no |
-| Ranger Awakening | 45 | 43 | 45 | no |
+| Ranger Awakening | 45 | 45 | 45 | no |
 | Sorceress Awakening | 48 | 47 | 48 | no |
 | Dark Knight Awakening | 50 | 50 | 49 | no |
 | Sorceress Succession | 38 | 38 | 38 | no |
@@ -145,28 +149,28 @@ Numbers fitted on the old recordings only, then tested on the new one.
 | Shai Talent | 20 | 20 | 20 | no |
 | Nova Succession | 35 | 35 | 35 | no |
 | Deadeye Ascension | 32 | 28 | 32 | no |
-| Wizard Awakening | 39 | 36 | 39 | no |
+| Wizard Awakening | 39 | 38 | 39 | no |
 | Striker Awakening | 50 | 50 | 50 | no |
 | Drakania Succession | 30 | 30 | 30 | no |
 | Maegu Awakening | 42 | 42 | 42 | no |
-| Berserker Awakening | 46 | 44 | 45 | no |
+| Berserker Awakening | 46 | 45 | 45 | no |
 | Wukong Ascension | 43 | 43 | 43 | no |
 | Dosa Succession | 29 | 29 | 29 | no |
 | Scholar Ascension | 37 | 37 | 37 | no |
 | Maehwa Succession | 39 | 39 | 39 | no |
 | Hashashin Awakening | 42 | 42 | 42 | no |
 | Valkyrie Awakening | 48 | 48 | 48 | no |
-| Archer Ascension | 45 | 44 | 44 | no |
+| Archer Ascension | 45 | 45 | 44 | no |
 | Warrior Succession | 37 | 36 | 37 | no |
 | Striker Succession | 36 | 36 | 36 | no |
 | Mystic Succession | 40 | 39 | 40 | no |
 | Maehwa Awakening | 51 | 51 | 51 | no |
 | Corsair Awakening | 48 | 48 | 48 | no |
-| Sage Succession | 26 | 25 | 26 | no |
+| Sage Succession | 26 | 26 | 26 | no |
 | Valkyrie Succession | 37 | 37 | 37 | no |
 | Tamer Awakening | 54 | 53 | 54 | no |
 | Tamer Succession | 42 | 41 | 42 | no |
-| Ranger Succession | 33 | 31 | 33 | no |
+| Ranger Succession | 33 | 33 | 33 | no |
 | Corsair Succession | 34 | 34 | 34 | no |
 | Musa Succession | 38 | 38 | 38 | no |
 | Hashashin Succession | 29 | 29 | 29 | no |
@@ -180,10 +184,8 @@ Numbers fitted on the old recordings only, then tested on the new one.
 - When in an animation a protection starts and ends. The tooltip lines are in the data,
   the moments are not.
 - Rage skills ("Black Spirit: ..."): listed in `attacks_without_skill`, not in the data.
-- 36 entries of the other classes whose number of hits is `unverified`: the rows
+- 18 entries of the other classes whose number of hits is `unverified`: the rows
   marked "unexplained" in each spec's page.
-- Kunoichi's Hidden Dagger Jutsu, in both specs: 3 attacks at once for the
-  tooltip's 2.
 - One condition I could not name is on 0 to 28% of the ways into skills, by class. It
   is found on rolls, dashes and evades. Cuts that hang on it are marked, and each
   spec's page counts them: from none for Scholar and Shai to 2,898 of 5,460 pairs
