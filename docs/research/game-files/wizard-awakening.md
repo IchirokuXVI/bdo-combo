@@ -1,6 +1,6 @@
 # Wizard Awakening from the game's files
 
-Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`wizard-awakening.json`](wizard-awakening.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -11,14 +11,14 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 
 | | |
 |---|---|
-| active skills | 67 |
-| with damage | 40 |
-| hits explained | 37 |
+| active skills | 66 |
+| with damage | 39 |
+| hits explained | 36 |
 | hits not explained | 3 |
-| with ways into other skills | 40 |
-| starts | 49 |
-| pairs "start of A into B" with a way in | 864 |
-| of them only with a condition that could not be judged | 61 |
+| with ways into other skills | 39 |
+| starts | 48 |
+| pairs "start of A into B" with a way in | 857 |
+| of them only with a condition that could not be judged | 60 |
 
 ## Checks
 
@@ -29,8 +29,8 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | cooldowns | 99 of 99 |
 | tooltip lines | 598 the same; 0 only in the game, 0 only in ours |
 | key lines | 218 the same; 0 only in the game, 0 only in ours |
-| skills with damage | 39 in both; 1 only here, 23 only in ours |
-| hits against the tooltip | 26 same; 6 same, with a key held or pressed; 3 not explained; 2 each tooltip line alone; 1 within the tooltip's max, by its summon; 1 same, line by line; 1 same, with every max used |
+| skills with damage | 38 in both; 1 only here, 24 only in ours |
+| hits against the tooltip | 25 same; 6 same, with a key held or pressed; 3 not explained; 2 each tooltip line alone; 1 within the tooltip's max, by its summon; 1 same, line by line; 1 same, with every max used |
 | the time rule against the lengths stored in the class's file | 4277 of 4281 directly, 4 more when counted in steps of 1/100 s; 64 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 31832 of 122373: kind 21 30425, kind 26 729, word 246 381, word 216 297 |
 
@@ -47,6 +47,7 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 838 | Freeze V | damage only in ours | | replaced here by 3137 Absolute: Freeze |
 | 842 | Frigid Fog IV | damage only in ours | | replaced here by 3138 Absolute: Frigid Fog |
 | 845 | Blizzard III | damage only in ours | | replaced here by 3139 Absolute: Blizzard |
+| 846 | Ultimate: Blizzard | damage only in ours | | no way in the class's file starts it; 6 attacks of other skills' pieces have its number |
 | 849 | Fireball Explosion III | damage only in ours | | replaced here by 3143 Absolute: Fireball Explosion |
 | 855 | Multiple Magic Arrows | damage only in ours | | replaced here by 3140 Absolute: Multiple Magic Arrows |
 | 859 | Residual Lightning IV | damage only in ours | | replaced here by 3134 Absolute: Residual Lightning |
@@ -66,9 +67,20 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 3134 | Absolute: Residual Lightning | hits | tooltip 3313% x2, 1325% x2; found 3313%: 5; 1325%: 2 | **unexplained** |
 | 3140 | Absolute: Multiple Magic Arrows | hits | tooltip 4788% x2; found 4788%: 7 | **unexplained** |
 
-Conditions that could not be judged, by the pairs that need them: `not learned(2170)` 24; `buff(1001,0,0)` 20; `buff(59493,0,0)` 17.
+Conditions that could not be judged, by the pairs that need them: `not learned(2170)` 23; `buff(1001,0,0)` 20; `buff(59493,0,0)` 17.
 
 Skills that no key starts, with the skills that start them: 2248 Flow: Arne's Guidance (1309% x1, 1309% x1; hits within the tooltip's max) by Chilling Wave III; 6771 Flame's Calling (4172% x1; hits within the tooltip's max) by Magma Bomb.
+
+## Left out
+
+64 skills of the class's windows are not used here. All are in `left_out` of the data file, with the reason:
+
+- 34: Succession only
+- 17: replaced by a later version, or the form or a stronger version of a skill
+- 9: nothing starts it: a passive or not in use
+- 4: a core: one is chosen, and none is taken as chosen
+
+Rage skills ("Black Spirit: ..."), not in this data: 3662 Black Spirit: Hellfire, 3666 Black Spirit: Cataclysm, 3669 Black Spirit: Water Sphere.
 
 ## Notes
 
@@ -81,7 +93,6 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 
 | skill | name | cooldown | damage | hits | frames of each start |
 |---|---|---|---|---|---|
-| 846 | Ultimate: Blizzard | 60 | 1972% x6 | same | 179 |
 | 854 | Magic Arrow V | 0 | 1543% x1 | same | 44, 35 |
 | 867 | Mana Absorption III | 7 | 1357% x1 | same, with a key held or pressed | 194 |
 | 2170 | Rain of Fire | 10 | 4367% x2, 4367% x4 | same | 374, 267 |
