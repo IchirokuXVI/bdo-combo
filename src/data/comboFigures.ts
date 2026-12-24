@@ -128,6 +128,9 @@ function speedsOf(combo: ComboInput, data: MethodData, options: MethodOptions): 
   return speeds
 }
 
+/** The highest attack speed the limits are looked for at; over it a combo is too fast only if it breaks. */
+const TOP_SPEED = 100
+
 /**
  * A combo's figures with the kept parameters. Remembered by combo, class
  * and parameters: the limits take up to 101 scores for each combo, and the
@@ -148,15 +151,20 @@ export function scoreWith(
   const known = byKey.get(key)
   if (known) return known
 
-  const options = methodOptions(parameters, of, extra)
-  const used = usedAttackSpeed(data, options)
+  const typed = methodOptions(parameters, of, extra)
+  const used = usedAttackSpeed(data, typed)
+  // One attack speed for the fit and for the figures: "Used", a whole percent.
+  const options = { ...typed, usedAttackSpeed: used }
   const own = scoreCombo(combo, data, options)
   const speeds = speedsOf(combo, data, options)
   const damage = statRows(parameters, { folder: of.folder, classAttackSpeed: 0 }).gaveApAndMonster
   let made: ScoredCombo
   if (!speeds) {
     made = { result: own, used, speed: used, fit: 'none', damage }
-  } else if (used > speeds.highest) {
+  } else if (
+    used > speeds.highest &&
+    !(speeds.highest === TOP_SPEED && !own.break && !own.loopProblem)
+  ) {
     // 0058, point 15: the figures are those at the highest attack speed that works.
     const result = scoreCombo(combo, data, { ...options, usedAttackSpeed: speeds.highest })
     made = {

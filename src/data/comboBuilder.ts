@@ -95,7 +95,7 @@ export function buildingOptions(
   scored: ScoredCombo | undefined,
 ): MethodOptions {
   const options = methodOptions(parameters, of, extra)
-  return scored?.fit === 'too-fast' ? { ...options, usedAttackSpeed: scored.speed } : options
+  return scored ? { ...options, usedAttackSpeed: scored.speed } : options
 }
 
 /** Why a combo cannot be saved (app-screens.md, "Save combo not available"). */

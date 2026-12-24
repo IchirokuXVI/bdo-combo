@@ -208,6 +208,25 @@ export function BuilderPage({
   const [naming, setNaming] = useState(false)
   const [notSaved, setNotSaved] = useState<NotSavedReason>()
   const removeRef = useRef<HTMLSpanElement>(null)
+  const panelRef = useRef<HTMLElement>(null)
+  // The panel stays in view on a wide window: what gets the focus must scroll
+  // to under it, not behind it.
+  useEffect(() => {
+    const panel = panelRef.current
+    if (!panel) return
+    const root = document.documentElement
+    const set = () => {
+      const stays = getComputedStyle(panel).position === 'sticky'
+      root.style.scrollPaddingTop = stays ? `${panel.offsetHeight}px` : ''
+    }
+    const watch = new ResizeObserver(set)
+    watch.observe(panel)
+    set()
+    return () => {
+      watch.disconnect()
+      root.style.scrollPaddingTop = ''
+    }
+  }, [])
   const saveReasonId = useId()
 
   const source = sourceFor(kept.class, kept.spec, sources)
@@ -313,7 +332,9 @@ export function BuilderPage({
     let placed = next.steps
     const nextExtra = builderExtra(kept.bonus, kept.effectsUp, next.loop)
     if (place && next.waits && data) {
-      const at = buildingOptions(parameters, of, nextExtra, scored)
+      // At the attack speed of the combo after the change, not of the one before.
+      const after = scoreBuilt(next.steps, next.loop, data, parameters, of, nextExtra)
+      const at = buildingOptions(parameters, of, nextExtra, after)
       placed = placeWaits(next.steps, next.loop, data, at)
     }
     setHistory((now) => [...now, { steps, loop: kept.loop, waits: kept.waits }])
@@ -706,7 +727,7 @@ export function BuilderPage({
             <NotSavedMessage reason={notSaved} />
           </div>
         )}
-        <section aria-label="Your combo" className={styles.panel}>
+        <section aria-label="Your combo" className={styles.panel} ref={panelRef}>
           <div className={styles.figures}>
             <ComboFigures
               figures={figures}

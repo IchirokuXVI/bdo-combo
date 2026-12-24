@@ -50,6 +50,14 @@ none was decided by the owner.
 13. **The Library's cards show no figures,** as
     [app-screens.md](../app-screens.md) says since 2026-12-19, so they have no
     attack speed needed either.
+14. **One attack speed for the fit and the figures:** "Used", rounded to a whole
+    percent. The limits are looked for from 0% to 100%; with more than 100% a
+    combo is too fast only if it breaks at the user's speed.
+15. **Too fast with Black Spirit's Rage:** only the speed is lowered. The Rage's
+    AP and critical rate stay in the figures (C1: 117,258 `%/s` at 50%, where
+    mock 112 draws the 110,910 of no Rage).
+16. **Saving** looks at the combo alone: "Buff damage bonus" and the buffs set as
+    already up are not saved with it and do not count.
 
 ## Alternatives considered
 
