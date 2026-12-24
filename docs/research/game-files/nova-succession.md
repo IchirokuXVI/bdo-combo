@@ -74,7 +74,6 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 5996 | Prime: King of the Dead | damage only in ours | | no way in the class's file starts it; no attack there has its number, so only its tooltip is known |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
 | 5886 | Royal Fencing: Attack V | damage only here | | in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out |
-| 5758 | Absolute: Face the Darkness | hits of Succession: Face the Darkness | tooltip 986% x4; found 986%: none | **unexplained**: attacks with this skill's number and a line above its tooltip are only in the pieces of Mauling Star IV; whether they do this damage is not in the file. The data keeps both damages |
 
 Conditions that could not be judged, by the pairs that need them: `not learned(5859)` 72.
 
@@ -84,8 +83,8 @@ A "Succession: ..." skill that nothing starts: the skill of the same name does i
 
 | skill | name | becomes | damage | hits |
 |---|---|---|---|---|
-| 5758 | Absolute: Face the Darkness | 5968 Succession: Face the Darkness | 986% x4 | no attack found |
 | 5790 | Absolute: Affliction | 5972 Succession: Affliction | 1681% x2 | same |
+| 5830 | Absolute: Command: Rime Ice | 5932 Succession: Rime Ice | 2807% x2, 2807% x2 | same damage |
 
 ## Left out
 
@@ -95,6 +94,8 @@ A "Succession: ..." skill that nothing starts: the skill of the same name does i
 - 22: Awakening only: asks for the awakening weapon or stands in its window
 - 10: nothing starts it: a passive or not in use
 - 6: a core: one is chosen, and none is taken as chosen
+
+Succession versions still in the tables that no skill points to any more, so taken as removed from the game (`removed` in the data file): 5968 Succession: Face the Darkness (986% x4).
 
 Rage skills ("Black Spirit: ..."), not in this data: 5866 Black Spirit: Icy Prison I, 5867 Black Spirit: Icy Prison II, 5868 Black Spirit: Icy Prison III, 5869 Black Spirit: Absolute: Icy Prison, 5870 Black Spirit: Command: Frozen Earth I, 5871 Black Spirit: Command: Frozen Earth II, 5872 Black Spirit: Command: Frozen Earth III, 5873 Black Spirit: Command: Frozen Earth IV, 5874 Black Spirit: Command: Frozen Earth V, 5875 Black Spirit: Absolute: Command: Frozen Earth, 5919 Black Spirit: Frozen Ring I, 5920 Black Spirit: Starfall I, 5926 Black Spirit: Royal Fencing: Remise, 5930 Black Spirit: Swooping Ring, 5978 Black Spirit: Prime: Icy Prison, 5979 Black Spirit: Prime: Frozen Earth, 5991 Black Spirit: Frozen Ring II, 5992 Black Spirit: Frozen Ring III, 5993 Black Spirit: Frozen Ring IV, 5994 Black Spirit: Starfall II, 5995 Black Spirit: Starfall III.
 
