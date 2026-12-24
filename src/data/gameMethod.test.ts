@@ -3,6 +3,7 @@ import guardianFile from '../../docs/research/guardian-awakening/game-skills.jso
 import hashashinFile from '../../docs/research/hashashin-succession/game-skills.json'
 import kunoichiFile from '../../docs/research/kunoichi-awakening/game-skills.json'
 import sageFile from '../../docs/research/sage-awakening/game-skills.json'
+import sorceressFile from '../../docs/research/sorceress-succession/game-skills.json'
 import tamerFile from '../../docs/research/tamer-awakening/game-skills.json'
 import { scoreCombo, sourceData } from './dpsMethod.ts'
 import { gameSource } from './gameMethod.ts'
@@ -63,6 +64,15 @@ describe('a class from the game\'s files', () => {
     // speed: 20% + 10% = 30%.
     const result = scoreCombo(own('6172'), data(sageFile, 'sage-awakening'))
     expect(result.steps[0].attackSpeed).toBeCloseTo(0.3, 9)
+  })
+
+  it('counts a buff of casting speed from a skill as attack speed', () => {
+    // Decision 0060, point 3. Sorceress Succession has no passive. Prime:
+    // Claws of Darkness IV (4576) gives casting speed +15% for 10 s and no
+    // attack speed, so the skill after it runs at 20% + 15% = 35%.
+    const result = scoreCombo(own('4576 200'), data(sorceressFile, 'sorceress-succession'))
+    expect(result.steps[0].attackSpeed).toBeCloseTo(0.2, 9)
+    expect(result.steps[1].attackSpeed).toBeCloseTo(0.35, 9)
   })
 
   it('counts only the hits landed when the next skill cuts a skill short', () => {

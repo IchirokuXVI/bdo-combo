@@ -15,6 +15,7 @@ import {
   UNITS,
   type ParameterZone,
 } from './parameterTicks.ts'
+import { withOneSpeed } from './classPassives.ts'
 import { BUFFS, type Gives } from './skillData.ts'
 import type { Skills } from './skillNumbers.ts'
 
@@ -436,9 +437,9 @@ export function statRows(
   const hits = shares(counted)
   const buffs =
     toUnits(of.classAttackSpeed) +
-    (usesRage(parameters, of.folder) ? toUnits(BUFFS.rage.gives.attack_speed ?? 0) : 0) +
+    (usesRage(parameters, of.folder) ? toUnits(withOneSpeed(BUFFS.rage.gives).attack_speed ?? 0) : 0) +
     (usesClassBuff(parameters, of.folder)
-      ? toUnits(BUFFS.class_buffs[of.folder].gives.attack_speed ?? 0)
+      ? toUnits(withOneSpeed(BUFFS.class_buffs[of.folder].gives).attack_speed ?? 0)
       : 0) +
     alwaysOnAddOns(parameters).reduce((sum, { gives }) => sum + toUnits(gives.attack_speed ?? 0), 0)
   const percent = (units: number) => units / (UNITS / 100)

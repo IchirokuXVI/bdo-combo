@@ -48,6 +48,7 @@ const COUNTED = [
   'crit_damage',
   'back_damage',
   'attack_speed',
+  'casting_speed',
 ]
 
 /** One attack of a route, in playing order. */
@@ -236,8 +237,11 @@ export function gameSource(file: GameSkillsFile): MethodSource {
     const made = (number === rage ? [] : (skills[number]?.buffs ?? [])).map((buff) => {
       const [field, value] = Object.entries(buff.gives ?? {})[0] ?? []
       if (field === undefined || !COUNTED.includes(field) || buff.seconds <= 0) return undefined
-      const gives: Gives = { [field]: value }
-      return { code: effectCode(field, value, buff.seconds), name: givesText(gives), seconds: buff.seconds, gives }
+      // Casting speed is worth the same as attack speed (0060, point 3), so a
+      // skill that gives both for one length has one effect, counted once.
+      const counted = field === 'casting_speed' ? 'attack_speed' : field
+      const gives: Gives = { [counted]: value }
+      return { code: effectCode(counted, value, buff.seconds), name: givesText(gives), seconds: buff.seconds, gives }
     })
     effectsOf.set(number, made)
     return made

@@ -1,9 +1,9 @@
 # 0060: Class passives count in a combo
 
-Status: proposed
+Status: accepted
 Date: 2026-12-24
-Decided by: points 1 to 5 by the project owner (2026-12-24); points 6 to 10 are
-defaults the agent took, waiting for the owner. Not built.
+Decided by: project owner (2026-12-24). Points 1 to 5 are the owner's; points 6
+to 10 were defaults the agent took, which the owner accepted the same day.
 
 ## Context
 

@@ -325,6 +325,10 @@ attack speed = 0.40 + the highest attack speed buff of a skill that is up
                + 0.25 with Black Spirit's Rage + the class buff's
 ```
 
+Casting speed counts as attack speed everywhere (owner, 2026-12-24;
+[decision 0060](decisions/0060-class-passives-in-a-combo.md), point 3): the
+higher of the two for a buff that gives both.
+
 0.40 is level 5 and what is always on (Assumptions). The game has a limit,
 +150% in all by older notes (S31, `unverified` today); the highest here is +80%.
 A time above +65% is `estimated`: nobody recorded one. So is every time of
@@ -396,7 +400,7 @@ above. What differs is below; it follows
 |---|---|
 | Label | every time, and so every figure, is `estimated` (decision 0049). Nothing was checked against footage but three first skills of Kunoichi |
 | Time of a stretch | the rule of [`timing.md`](../docs/research/game-files/timing.md), plain: no hit freeze, no speed change lost to a hit, nothing added per piece. It gives 60ths of a second at the use's attack speed, so `frames` is that time, with no `1.55 / (1 + attack speed)` and no `fixed` |
-| Attack speed | `0.20 + the class's always-on passives of attack and casting speed + the highest attack speed buff of a skill of the combo, or of a passive its skills set off, that is up + the toggles'`. 0.20 is attack speed level 5. The passives are in [`class-passives.json`](../docs/research/damage/class-passives.json) and count by [decision 0060](decisions/0060-class-passives-in-a-combo.md) ("Passives", below). Hashashin: 27%. No crystal or Vell's Heart is assumed: they are not known per class. A buff of casting speed from a skill or a toggle counts for nothing |
+| Attack speed | `0.20 + the class's always-on passives of attack and casting speed + the highest attack speed buff of a skill of the combo, or of a passive its skills set off, that is up + the toggles'`. 0.20 is attack speed level 5. The passives are in [`class-passives.json`](../docs/research/damage/class-passives.json) and count by [decision 0060](decisions/0060-class-passives-in-a-combo.md) ("Passives", below). Hashashin: 27%. No crystal or Vell's Heart is assumed: they are not known per class. Casting speed is worth the same as attack speed, from a passive, a skill's buff, Black Spirit's Rage or the class buff; one that gives both counts once. No class and spec has one source of attack speed only and another of casting speed only (`computed` over the 58 `game-skills.json` files, `class-passives.json` and `buffs.json`, 2026-12-24, Black Spirit's Rage left out) |
 | Which start a use plays | `a`, the start from standing, for the first skill of a combo and after a wait. Else the start that the way out of the skill before leads to. In a loop the first skill of each later pass begins from the way out of the last skill |
 | A use followed by a skill | plays to its way out into that skill: `after_hits` when there is one, else `both`, else `early`. A way out after the last piece takes the time to the end: the frame of the waiting pose is not in the file |
 | A use before a wait, or the last one | plays every piece to its `end` |
@@ -434,7 +438,7 @@ one of them.
 
 | Rule | Detail |
 |---|---|
-| What counts | `all_ap`, `monster_dp`, `crit_rate`, `crit_damage`, `back_damage`, `attack_speed`. A typed AP buff (`melee_ap`, `ranged_ap`, `magic_ap`) counts for every skill of the class, added to All AP: a ranged AP buff raised a kick, a bow skill and a sword skill alike (owner's test, 2026-12-24, [effects.md](../docs/research/game-files/effects.md), "Which skills a typed AP buff raises"). `accuracy`, `casting_speed`, `down_damage`, `air_damage` and `special_damage` of a skill's buff give nothing |
+| What counts | `all_ap`, `monster_dp`, `crit_rate`, `crit_damage`, `back_damage`, `attack_speed`, and `casting_speed` as attack speed. A typed AP buff (`melee_ap`, `ranged_ap`, `magic_ap`) counts for every skill of the class, added to All AP: a ranged AP buff raised a kick, a bow skill and a sword skill alike (owner's test, 2026-12-24, [effects.md](../docs/research/game-files/effects.md), "Which skills a typed AP buff raises"). `accuracy`, `down_damage`, `air_damage` and `special_damage` of a skill's buff give nothing |
 | One effect | the buffs that give the same value for the same length are one effect, whichever skill applies it. It is named by what it gives: "All AP +20" |
 | When it is applied | at the start of the skill, as above. A buff that an attack gives to monsters (`buffs` of a hit) is applied only when such an attack has landed; one that attacks give only to players (`pvp`) never; any other when the skill is used |
 | Adding up | as above: the highest of the skills' buffs for each value, and the toggles add |
@@ -581,11 +585,6 @@ The whole combo, 21 steps:
 | `estimated` | Computed, but at least one input is `unverified`, `measured` or a judgement between variants |
 
 ## Open questions
-
-- **Casting speed from a skill's buff or a class buff** counts for nothing, where
-  decision 0060, point 3, says it is worth the same as attack speed. Only the
-  passives follow that point. The class buffs of Nova, Sorceress and Valkyrie
-  give only casting speed.
 
 - **Black Spirit's Rage and the class buff add to a skill's attack speed**
   (decision 0055, point 6). Not tested in the game: in its files the three share

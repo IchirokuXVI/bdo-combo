@@ -16,7 +16,7 @@
 //
 // Not built here (out of scope, see the spec): the on-cooldown damage of a
 // skill, the first 10 s of a loop, a displayed AP in place of the total.
-import { countedPassives, PASSIVE, type TimedPassive } from './classPassives.ts'
+import { countedPassives, PASSIVE, withOneSpeed, type TimedPassive } from './classPassives.ts'
 import type { AddOnKind, Monster, SkillAddOn, Stats } from './parameters.ts'
 import type { ComboKind, SkillCode } from './researchData.ts'
 import { BUFFS, ZONES } from './skillData.ts'
@@ -600,11 +600,15 @@ export function scoreCombo(
   return score(combo, data, options).result
 }
 
-/** The toggles that are on: Black Spirit's Rage and the class buff. */
-const togglesOf = (data: MethodData, options: MethodOptions): Gives[] => [
-  ...(options.rage && data.rage ? [data.rage] : []),
-  ...(options.classBuff && data.classBuff ? [data.classBuff] : []),
-]
+/**
+ * The toggles that are on: Black Spirit's Rage and the class buff. Their
+ * casting speed counts as attack speed, once (0060, points 3 and 7).
+ */
+const togglesOf = (data: MethodData, options: MethodOptions): Gives[] =>
+  [
+    ...(options.rage && data.rage ? [data.rage] : []),
+    ...(options.classBuff && data.classBuff ? [data.classBuff] : []),
+  ].map(withOneSpeed)
 
 /**
  * The attack speed of "Used" for these options, a whole percent: the stats'

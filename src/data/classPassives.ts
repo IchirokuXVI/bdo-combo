@@ -70,11 +70,12 @@ export type CountedPassives = {
 const exact = (share: number) => Math.round(share * 1e9) / 1e9
 
 /**
- * What a passive or a level gives, with its speed as one value: casting
- * speed is worth the same as attack speed (0060, point 3), and one that
- * gives both counts once (point 7), so the higher of the two, not their sum.
+ * What a passive, a level or a buff gives, with its speed as one value:
+ * casting speed is worth the same as attack speed (0060, point 3; owner,
+ * 2026-12-24: no class has one source of each), and one that gives both
+ * counts once (point 7), so the higher of the two, not their sum.
  */
-function withOneSpeed(gives: Gives): Gives {
+export function withOneSpeed(gives: Gives): Gives {
   const { attack_speed: attack = 0, casting_speed: casting = 0, ...others } = gives
   const speed = Math.max(attack, casting)
   return speed > 0 ? { ...others, attack_speed: speed } : others
