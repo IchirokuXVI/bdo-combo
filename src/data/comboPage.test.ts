@@ -10,7 +10,7 @@ describe('the number on a used icon', () => {
   test("is its cooldown's seconds left, rounded up, from the start of its use", () => {
     // Mock 2 at 2.40 s. Beheading the Dead (C16) started at 0.00 s with a
     // 10 s cooldown: 7.60 left shows 8. Shuriken Malice (C12) started at
-    // 0.24 s with 4 s: 1.84 left shows 2 (from its end, 0.55 s, it would be 3).
+    // 0.27 s with 4 s: 1.87 left shows 2 (from its end, 0.61 s, it would be 3).
     const { slots } = playAt(c1.combo!.steps, 2.4)
     expect(slots.C16.seconds).toBe(8)
     expect(slots.C12.seconds).toBe(2)
@@ -19,10 +19,12 @@ describe('the number on a used icon', () => {
 
 describe('the change in DPS after a step', () => {
   test('compares the DPS so far with the step before', () => {
-    // Mock 2: 117,143 / 156,735 − 1 = −25.3%; step 1 has none.
+    // dps-method.md, "Worked examples": the combo so far is 107128 %/s
+    // after step 2, and after step 1 38034.36 / (14 × 1.55 / 1.40 × 1.04 / 60)
+    // = 141567. 107,128 / 141,567 − 1 = −24.3%; step 1 has none.
     const [first, second] = c1.combo!.steps
     expect(first.change).toBeUndefined()
-    expect(second.change).toBeCloseTo(117143 / 156735 - 1, 3)
+    expect(second.change).toBeCloseTo(107128 / 141567 - 1, 3)
   })
 })
 

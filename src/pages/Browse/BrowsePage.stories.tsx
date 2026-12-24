@@ -124,7 +124,7 @@ export const OrderByDurationTurnedRound = meta.story({
   play: async ({ canvas, userEvent }) => {
     const first = () => canvas.getAllByRole('heading', { level: 2 })[0]
     const order = canvas.getByRole('combobox', { name: 'Order by' })
-    // DPS, highest first: B2 (112,000) before C1 (104,670).
+    // DPS, highest first: B2 (112,000) before C1 (104,121).
     await expect(first()).toHaveTextContent('Leistar main damage combo')
     await userEvent.click(order)
     await userEvent.click(canvas.getByRole('option', { name: 'Duration, longest first' }))

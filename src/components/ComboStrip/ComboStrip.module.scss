@@ -43,9 +43,10 @@
   }
 }
 
-// From the break on: grey, and not counted (mock 21).
+// From the break on: grey, and not counted (mock 21). Not fainter than this:
+// the number of a skill with no icon needs a contrast of 4.5.
 .grey {
-  opacity: 0.45;
+  opacity: 0.55;
 
   img {
     filter: grayscale(1);

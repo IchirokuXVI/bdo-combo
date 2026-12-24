@@ -5,9 +5,9 @@ import { EffectsUp, type EffectUp, type EffectsUpProps } from './EffectsUp.tsx'
 
 // The three effects of skills.json, with Melee AP +20 up for 6 s as in mock 5.
 const EFFECTS: EffectUp[] = [
-  { code: 'AS', name: 'Attack speed +15%', bonus: '+7% damage', up: false, seconds: '10' },
-  { code: 'AP', name: 'Melee AP +20', bonus: '+4% damage', up: true, seconds: '6' },
-  { code: 'DP', name: 'DP debuff', bonus: '+5% damage', up: false, seconds: '10' },
+  { code: 'AS', name: 'Attack speed +15%', up: false, seconds: '10' },
+  { code: 'AP', name: 'Melee AP +20', up: true, seconds: '6' },
+  { code: 'DP', name: 'DP debuff', gives: 'Monster DP −20', up: false, seconds: '10' },
 ]
 
 // Keeps the state, as the page does, so the story shows the result.

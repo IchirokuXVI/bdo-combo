@@ -1,0 +1,37 @@
+@use '../../styles/mixins' as *;
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.label {
+  font-size: var(--text-14);
+  font-weight: var(--weight-500);
+  white-space: nowrap;
+}
+
+.track {
+  width: var(--width-speed-slider);
+  min-width: 0;
+  height: var(--height-pressable);
+  margin: 0;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: var(--line-2) solid var(--color-text);
+  }
+
+  @include phone {
+    flex: 1;
+  }
+}
+
+// As wide as "+80%", so the track does not move.
+.value {
+  @include title-font(var(--text-18));
+  min-width: var(--space-48);
+  font-variant-numeric: tabular-nums;
+}

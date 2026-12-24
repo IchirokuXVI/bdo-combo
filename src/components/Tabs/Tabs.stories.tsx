@@ -46,3 +46,16 @@ export const TwoTabs = meta.story({
 export const Phone = meta.story({
   globals: { viewport: { value: 'phone' } },
 })
+
+/** The tabs of a skill (mock 96): with their long labels they would not fit. */
+export const ShortLabelsOnAPhone = meta.story({
+  name: 'Short labels on a phone',
+  args: {
+    tabs: [
+      { id: 'into', label: 'Cancels into (26)', short: 'Into (26)', content: 'Prime: Piercing Tornado' },
+      { id: 'from', label: 'Cancels from (25)', short: 'From (25)', content: "Aal's Command" },
+      { id: 'pieces', label: 'Pieces and buffs', short: 'Pieces, buffs', content: 'Start 1, 325 frames' },
+    ],
+  },
+  globals: { viewport: { value: 'phone' } },
+})

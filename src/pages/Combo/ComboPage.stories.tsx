@@ -126,7 +126,7 @@ const meta = preview.meta({
   },
 })
 
-/** Mock 2, stopped: 104,670 %/s, 9.62 s, 1,006,928%, 21 skills; every slot in view. */
+/** Mock 2, stopped: 104,121 %/s, 9.71 s, 1,011,503%, 21 skills; every slot in view. */
 export const C1ComboTab = meta.story({ name: 'C1, Combo tab' })
 
 /** Mock 3: C1 to C20 and Q1 to Q20. A ready-made layout has no keys. */
@@ -303,7 +303,7 @@ export const FullScreenAndBack = meta.story({
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Full screen' }))
     const dialog = canvas.getByRole('dialog', { name: `${c1.layout!.name}, full screen` })
-    await expect(dialog).toHaveTextContent('2.40 / 9.62 s')
+    await expect(dialog).toHaveTextContent('2.40 / 9.71 s')
     await userEvent.keyboard('{Escape}')
     await expect(canvas.queryByRole('dialog')).toBeNull()
     await expect(canvas.getByRole('button', { name: 'Full screen' })).toHaveFocus()

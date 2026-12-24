@@ -30,7 +30,7 @@ export const FocusABar = meta.story({
     for (let i = 0; i < 2; i++) await userEvent.keyboard('{ArrowLeft}')
     const tooltip = canvas.getByRole('tooltip')
     await expect(tooltip).toHaveTextContent('Red Rain')
-    await expect(tooltip).toHaveTextContent('96,721% damage')
+    await expect(tooltip).toHaveTextContent('96,994% damage')
     await expect(tooltip).toHaveTextContent('Takes 1.23 s')
   },
 })

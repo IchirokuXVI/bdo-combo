@@ -1,0 +1,134 @@
+// The rules of app-screens.md, "Skills". Expected values are worked out by
+// hand from game-skills.json with the time rule of game-files/timing.md:
+// a piece takes its animation frames / its speed, and 30 of them are 60 here.
+import { describe, expect, test } from 'vitest'
+import agentFile from '../../docs/research/agent-awakening/game-skills.json'
+import corsairFile from '../../docs/research/corsair-awakening/game-skills.json'
+import dosaFile from '../../docs/research/dosa-awakening/game-skills.json'
+import hashashinFile from '../../docs/research/hashashin-succession/game-skills.json'
+import kunoichiFile from '../../docs/research/kunoichi-awakening/game-skills.json'
+import musaFile from '../../docs/research/musa-succession/game-skills.json'
+import rangerFile from '../../docs/research/ranger-awakening/game-skills.json'
+import type { GameSkillsFile } from './gameSkills.ts'
+import { leftOut } from './ourChanges.ts'
+import { skillDetails, skillRows } from './skillPage.ts'
+
+const agent = agentFile as unknown as GameSkillsFile
+const corsair = corsairFile as unknown as GameSkillsFile
+const hashashin = hashashinFile as unknown as GameSkillsFile
+const ranger = rangerFile as unknown as GameSkillsFile
+const dosa = dosaFile as unknown as GameSkillsFile
+const kunoichi = kunoichiFile as unknown as GameSkillsFile
+const musa = musaFile as unknown as GameSkillsFile
+const HOURGLASS = '5493'
+
+describe('the list of skills', () => {
+  test('has the ones with damage first, each part by name without what is before the colon', () => {
+    const names = skillRows(hashashin, (no) =>
+      leftOut({ class: 'Hashashin', spec: 'Succession' }, no),
+    ).map(({ name }) => name)
+    expect(names.slice(0, 4)).toEqual([
+      "Prime: Aal's Breath",
+      "Aal's Command",
+      "Prime: Aal's Dominion",
+      "Aal's Mirage",
+    ])
+    // The left out one had damage. Aal's Protection has none: it is after
+    // every skill with damage, the last of which is Twisted Authority.
+    const at = names.indexOf('Succession: Hourglass of Death')
+    expect(names[at - 1]).toBe('Absolute: Hourglass of Death')
+    expect(names[names.indexOf("Aal's Protection") - 1]).toBe('Elvia: Twisted Authority')
+  })
+})
+
+describe('a cancel into another skill', () => {
+  test('that loses hits has its first frame, the hits landed by then and the frame after them all', () => {
+    // Piercing Tornado: from the start of piece 3, 60 × (28.1 / 1.2 + 31.2) / 30
+    // = 109.2, before both hits; or from frame 12.01 of piece 4, after both:
+    // + 60 × (18 / 1.2 + 9.3 / 1.35 + 10 / 2 + 2.01 / 1.2) / 30 = 166.4.
+    const tornado = skillDetails(hashashin, HOURGLASS, 0)!.into[0]
+    expect(tornado).toMatchObject({
+      name: 'Prime: Piercing Tornado',
+      frame: 109,
+      landed: '0 of 2',
+      loses: true,
+      afterHits: 166,
+      start: 'Start 2 of 2',
+    })
+  })
+})
+
+describe('an attack the files list after the end of its piece', () => {
+  test('is no hit of the skill', () => {
+    // Lunar Dash (2142): the second piece ends at frame 1 and has attacks at
+    // 1, 6 and 11; the last has two. 3 land, as its tooltip says.
+    const { hits, into } = skillDetails(kunoichi, '2142', 0)!
+    expect(hits).toHaveLength(3)
+    expect(into.find(({ no }) => no === '2124')).toMatchObject({ landed: '3 of 3', loses: false })
+  })
+})
+
+describe('a skill whose attacks do not add up to its tooltip', () => {
+  test('has its table of hits, marked as in doubt, and the damage of the tooltip', () => {
+    // Prime: Divider IV: "2905% x2, 7547% x2", 20904, and four attacks of 2905.
+    const { hits, hitsInDoubt, figures } = skillDetails(musa, '4744', 0)!
+    expect(hits.map(({ damage }) => damage)).toEqual(['2,905%', '2,905%', '2,905%', '2,905%'])
+    expect(hitsInDoubt).toBe(true)
+    expect(figures[0].value).toBe('20,904%')
+  })
+})
+
+describe('a skill with more hits in the files than its tooltip lists', () => {
+  test('has the damage and the hits of the files, in its row too, and names both', () => {
+    // Absolute: Splashin' Around (6487): six lines "2133% x1", 6 x 2133 =
+    // 12798. With the key held its pieces have 8 attacks of line 1, 8 x 2133
+    // = 17064.
+    const { figures, inconsistent, hitsInDoubt } = skillDetails(corsair, '6487', 0)!
+    expect(figures.slice(0, 2).map(({ value }) => value)).toEqual(['17,064%', '8'])
+    expect(inconsistent!.text).toMatch(/12,798% in 6 hits.* 17,064% in 8/)
+    expect(hitsInDoubt).toBe(false)
+    const row = skillRows(corsair, () => undefined).find(({ no }) => no === '6487')!
+    expect(row.line).toMatch(/^17,064%, /)
+  })
+
+  test('has those of the files too when the tooltip gives a "max" of hits', () => {
+    // Violation III (9150): "3026% x1, max 4 hits" twice, so 2 x 3026 = 6052
+    // without the max. Its first start has 4 attacks of each line, 8 x 3026
+    // = 24208.
+    const { figures, inconsistent } = skillDetails(agent, '9150', 0)!
+    expect(figures.slice(0, 2).map(({ value }) => value)).toEqual(['24,208%', '8'])
+    expect(inconsistent!.text).toMatch(/6,052% in 2 hits.* 24,208% in 8/)
+  })
+})
+
+describe('a cancel that needs several conditions', () => {
+  test('names them all', () => {
+    // Dosa Awakening, Deep Haze (8638) into Flow: Virga Shaft (8665):
+    // "kind21?(1,0,0)" and "not learned(8777)", which is Winged Kick.
+    const { into } = skillDetails(dosa, '8638', 0)!
+    expect(into.find(({ no }) => no === '8665')!.condition).toBe(
+      'Not sure: needs something we could not read, only while Winged Kick is not learned',
+    )
+  })
+})
+
+describe('the skills a skill can be cancelled from', () => {
+  test('are found from every start of the others, and from their route with the key held', () => {
+    // Sand Tornado reaches Hourglass of Death only with the key held. The
+    // other 25 do from a start (counted in the file).
+    const { from, fromSkills } = skillDetails(hashashin, HOURGLASS, 0)!
+    expect(fromSkills).toBe(26)
+    expect(from.filter(({ name }) => name === 'Sand Tornado').map((one) => one.from)).toEqual([
+      'Key held',
+    ])
+  })
+})
+
+describe('a skill with more attacks in the files than hits on one enemy', () => {
+  test('has no count of the hits landed and no table of hits', () => {
+    // Absolute: Descending Current: 3 hits in its tooltip, more attacks in the files.
+    const { hits, into } = skillDetails(ranger, '2866', 0, 'held')!
+    expect(hits).toEqual([])
+    expect(new Set(into.map(({ landed }) => landed))).toEqual(new Set(['None', 'All']))
+  })
+})

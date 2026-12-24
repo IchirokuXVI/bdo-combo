@@ -7,7 +7,8 @@ import type {
 } from '../components/LayoutMiniature/LayoutMiniature.tsx'
 import type { CardNumber } from '../components/Card/Card.tsx'
 import type { BrowseItem } from '../pages/Browse/BrowsePage.tsx'
-import { methodData, scoreCombo } from './dpsMethod.ts'
+import { scoreCombo } from './dpsMethod.ts'
+import { methodDataOf } from './gameMethod.ts'
 import { skillIcon } from './icons.ts'
 import { loadedSkillInfo } from './skillInfo.ts'
 import { slotName } from './layoutEditing.ts'
@@ -117,7 +118,7 @@ export function browseItems(
   const layoutById = new Map(layouts.map((layout) => [layout.id, layout]))
 
   const combos = sources.flatMap((source) => {
-    const data = source.skillData && methodData(source.skillData, source.file.skills)
+    const data = methodDataOf(source)
     return source.file.combos
       .filter(
         (entry) =>

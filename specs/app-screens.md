@@ -1,7 +1,7 @@
 # App screens
 
 Status: accepted
-Last updated: 2026-12-23
+Last updated: 2026-12-24
 
 What each screen holds. The rules come from decisions
 [0010](decisions/0010-local-app-with-shipped-content.md) to
@@ -25,6 +25,7 @@ screen needs. Where a mock and a decision disagree, the decision wins.
 | Layout on the full screen | The layout and the play controls; the only way to see it on a phone. Also opened from a layout's card, with no play controls | 0013, 0017, 0054 |
 | Library (saved items) | Everything the user saved; filter by class and character; apply layout; create a new layout or combo; the state of the copy in the game's folder; Characters and Backups; the layouts saved in the game | 0012, 0032, 0033, 0034, 0054 |
 | Combo builder | Build a combo or edit an existing one, for any class | 0013, 0016, 0039, 0040 |
+| Skills | Every skill of a class: damage, effects, frames, cancels, pieces and buffs, with the values we changed marked; and a page with all our changes. See "Skills" | 0047, 0048, 0049, 0056 |
 
 | Dialog | Asks |
 |---|---|
@@ -268,7 +269,7 @@ can still change.
 | A combo or a layout of skill numbers (a class with no research) shows each skill by its name in `skill-classes.json`, which is loaded only when it is needed ("Skills in a layout of a class with no research", "When the table is read"). Until it is loaded, and for a number it does not have, the number shows ([decision 0027](decisions/0027-combos-and-layouts-without-skill-data.md)). The rest is in "Skills in a layout of a class with no research" | page of a saved item |
 | A loop saved from the combo builder is scored as any loop of our own ([dps-method.md](dps-method.md), "Window"), so its page, and its card in Change combo, show its DPS and duration. B3 and B4 keep their timings off | combo page, Change combo |
 | The number on a used icon is its cooldown's seconds left, rounded up. Mock 2 at 2.40 s: Beheading the Dead started at 0.00 s with a 10 s cooldown, 7.60 s left, shows 8; Shuriken Malice started at 0.24 s with 4 s, 1.84 s left, shows 2 | layout view |
-| The change after each step's "Combo DPS so far" is `so_far(n) / so_far(n − 1) − 1`, one decimal, with its sign; step 1 has none. Mock 2: 117,143 / 156,735 − 1 = −25.3% | Combo tab |
+| The change after each step's "Combo DPS so far" is `so_far(n) / so_far(n − 1) − 1`, one decimal, with its sign; step 1 has none. C1, step 2: 107,128 / 141,567 − 1 = −24.3% ([dps-method.md](dps-method.md), "Worked examples") | Combo tab |
 | The Press column, and "press" beside Now, take the link's `inputs` first, then `input` from `skills.json`; `quick slot` is shown as "Quick slot". A note set in the layout never shows there | Combo tab, under the layout |
 | The slot a step lights comes from the link's `steps`. With none, it is the first slot that holds the skill or the skill it is a part of (`BH1` is in the slot of `BH`). A step with no slot lights nothing | layout view |
 | A skill with no entry in `skills.json` shows its name only, with no input or cooldown ([decision 0027](decisions/0027-combos-and-layouts-without-skill-data.md)) | Layout tab |
@@ -304,7 +305,8 @@ when data is missing".
 |---|---|
 | Class field | every class with its specs, as "Ninja, Succession", the same as in New layout. It starts on "Ninja, Succession". A combo opened from its page sets it |
 | Changing the class | empties the combo, after "Replace the combo you are building?" when it has changes that are not saved |
-| A class with no `skills.json` | the same page, with less on it: the number of skills only, no Checks, no Buffs, no "Allow waits". Loop still works: it only says what kind of combo it is |
+| A class with no `skills.json` and a `game-skills.json` (every class and spec but Succession Ninja) | the whole page, as a class with a `skills.json`: figures, Checks, Buffs and "Allow waits", from the game's files ([dps-method.md](dps-method.md), "A class from the game's files"; decisions 0049 and 0057, `proposed`). The file of that class and spec is fetched when the builder shows it |
+| A class with neither, and one whose `game-skills.json` is not fetched yet or could not be | the same page, with less on it: the number of skills only, no Checks, no Buffs, no "Allow waits". Loop still works: it only says what kind of combo it is. Nothing says that a fetch failed; the next page that needs the file fetches again |
 | A combo of a class with a `skills.json`, with skills and a time for none of them | the same: the number of skills only, no Checks, no Buffs, no "Allow waits" (decision 0039, point 7). They come back with the first skill that has a time. The empty combo shows them, as mock 60 draws it |
 
 ### Changing a combo
@@ -348,7 +350,7 @@ method:
 | before a wait | never "cut short": it plays in full before the wait |
 | grey | the same, with the time it would take where it stands: "Takes 0.19 s" (mock 21). "Not counted." when it has no such time, as a skill that cannot be the last one |
 | no time | "No timings. It adds no time and no damage." |
-| of a class with no `skills.json` | "No timings for this class yet. It adds no time and no damage." Then, when the skill has tooltip data, what its tooltip says, each part as printed, ended with a full stop when it has no end of its own: "Cooldown 20 s.", its damage lines, its protections, its effects, its PvP lines (`proposed` [decision 0044](decisions/0044-tooltip-data-for-every-class.md), point 9). Flash Bondage of Ninja Awakening (S04, read 2026-12-21): "… Cooldown 20 s. Attack damage 1794% x2. Invincible while concealed after Grapple …" |
+| of a class with no `combos.json`, known by its number | the text of the rows above when the class has its times from the game's files; until they are fetched, "No timings for this class yet. It adds no time and no damage." Then, when the skill has tooltip data, what its tooltip says, each part as printed, ended with a full stop when it has no end of its own: "Cooldown 20 s.", its damage lines, its protections, its effects, its PvP lines (`proposed` [decision 0044](decisions/0044-tooltip-data-for-every-class.md), point 9). Flash Bondage of Ninja Awakening (S04, read 2026-12-21): "… Cooldown 20 s. Attack damage 1794% x2. Invincible while concealed after Grapple …" |
 | holds a loop's wait back to the start | ". Waits 6.3 s for the restart" after its text |
 
 While a skill is dragged, the bar shows that skill, selected or not, and
@@ -394,17 +396,22 @@ the name of a string and the names of its skills.
 | Row | Time shown | Example |
 |---|---|---|
 | A single skill | its "anything else" time; with none, the shortest time it has before any follower | Shuriken Flight 42 frames, 0.73 s. Heart Aiming 11, 0.19 s |
+| A single skill of a class from the game's files | from standing (start `a`), the shortest time to a way out into another skill; with no way out, to its end. At attack speed +20%. Never "Faster after" | Absolute: Hourglass of Death (Hashashin Succession) 2.40 s |
 | A single skill that cuts the last skill of the combo short | its time, less what the last skill loses; the usual time is shown struck through | Evasive Malice after Malice: 30 − (18 − 3) = 15 frames, 0.26 s, usual 0.52 s |
 | A string | the times of its skills joined, the last one at its "anything else" time | Reposition chain: 20 + 57 + 38 + 15 = 130 frames, 2.25 s |
 
-Every time is frames × 1.04 / 60 (`computed`, dps-method.md).
+Every time is frames × 1.04 / 60 (`computed`, dps-method.md): the time at
++55% attack speed, the speed of our times; +20% for a class from the game's
+files. A row does not follow the attack
+speed the combo has where the skill would go; the selected step's "Takes"
+does.
 
 ### Which skills a class and spec has
 
 | The class has | Skills | A step is saved as |
 |---|---|---|
 | a `combos.json` (Succession Ninja) | every skill code of the file, in its order: the skills with a time, then the others | its code |
-| none | from `skill-classes.json`, one row for each skill, below. By name, with the icon and the input of its tooltip when the class has a `skill-tooltips.json` ([research-data-files.md](research-data-files.md)); with no icon otherwise | its skill number, as text ([decision 0027](decisions/0027-combos-and-layouts-without-skill-data.md), point 3) |
+| none | from `skill-classes.json`, one row for each skill, below. By name, with the icon and the input of its tooltip when the class has a `skill-tooltips.json` ([research-data-files.md](research-data-files.md)); with no icon otherwise. A skill that `ignored` of the class's `game-skills.json` names is not listed: the skill the game uses in its place (`use`) is, once (Hashashin Succession: Absolute: Hourglass of Death, 5493, for the removed 7152). A listed skill with no entry or no start in that file says "No timings" | its skill number, as text ([decision 0027](decisions/0027-combos-and-layouts-without-skill-data.md), point 3) |
 
 A skill is one name without its rank number and without `Prime:`,
 `Succession:` or `Absolute:` in front. Its row is the first version that
@@ -434,8 +441,11 @@ Succession and 3121 (Absolute: Black Moonlight) for Awakening; Ninja Step is
 | A loop that breaks at its restart | no skill turns grey. Checks says "Problem: loop" with the reason; the figures are those of one pass; it cannot be saved while Loop is on |
 | "Already up when the combo starts" | "not available" while Loop is on |
 | "Buff damage bonus", "Already up" | kept with the combo being built, not saved with the combo. Cards and pages show the bonus on and nothing up |
+| "Buff damage bonus" off | no buff gives damage; attack speed still makes skills shorter ([dps-method.md](dps-method.md), "Buffs") |
+| A row of "Already up" | the buff's name from `skills.json`, and what it gives when the name does not say it: "Melee AP +20"; "DP debuff", "Monster DP −20". For a class from the game's files: one row for each buff the skills of the combo apply, named by what it gives ("All AP +20"; two that give the same for another length say it, "All AP +20 (30 s)"). An empty combo has no row |
 
-Checks has one row for each effect of `skills.json`: the longest time
+Checks has one row for each effect of `skills.json` (for a class from the
+game's files: each effect the skills of the combo apply): the longest time
 between two skills that apply it, counting the time from the start with the
 seconds left, and for a loop the time round the restart.
 
@@ -448,6 +458,16 @@ seconds left, and for a loop the time round the restart.
 A buff that drops does not turn skills grey and does not stop Save. Checks
 also counts the links not seen in footage ("2 links were not seen in
 footage. Their times are estimates.") and the skills with no timings.
+
+For a class from the game's files Checks has two more rows, after the
+effects, with no "OK" or "Problem":
+
+| Row | When | Words |
+|---|---|---|
+| "Estimated times" | always, once the combo has a skill | "Times are estimates from the game's files, at attack speed +20%." The speed is the one with no buff up ([dps-method.md](dps-method.md)) |
+| "Pairs not sure" | a counted skill leaves into the next one by a way with `unsure` | "1 pair is not sure." or "3 pairs are not sure." |
+
+The page of a combo and the cards do not say either.
 
 ### Saving and opening
 
@@ -846,6 +866,65 @@ Agent, 2026-12-21, from the build: the lines with "You chose the class" and
 "Class found from its skills. You chose the spec.", which mock 58 does not
 draw; classes are named in the game's order, so "Kunoichi or Ninja"; a class
 or spec the user picks is saved also when it is the one found.
+
+## Skills
+
+Approved by the owner on 2026-12-24 with mocks 88 to 97. Built, not accepted
+by the owner yet. Where
+the values come from is in decisions
+[0047](decisions/0047-reading-the-game-files.md) to
+[0049](decisions/0049-times-and-links-from-the-game-files.md); how our own
+values go over them is in
+[0056](decisions/0056-our-own-values-over-the-game-files.md). The numbers in
+the mocks are examples; the app reads the real ones from the data files.
+
+| Detail | Where |
+|---|---|
+| "Skills" is the fourth page in the navbar | every page |
+| Under the title line: the Class field, then the client version, region and date the values were read | Skills |
+| The list at the left is one list: skills with damage first, then those without, each part by name without "Prime:", "Absolute:" and the like. A row has the icon, the name, the damage of all hits and the cooldown | list |
+| A skill we modified keeps its place in the list and has the pencil and "Changed" before its line. A skill we left out has the same mark: "Changed, left out". No groups by kind of change | list |
+| One skill shows, from the top: name, keys and number; the figures; the hits, each with its damage, the frame it lands at and what it gives; the effects | skill |
+| "Frames and cancels": the timeline of one start. A switch chooses the start, a select when there are more than three; the attack speed is a slider | skill |
+| The tabs: "Cancels into", "Cancels from", "Pieces and buffs", the first two with their count | skill |
+| A cancel has its first frame, the hits landed by then, the frame after all hits, the start of the next skill, and its condition. A condition we cannot judge begins with "Not sure" | tabs |
+| Frames count 60 a second and are called estimated: they come from the files, not from footage | skill |
+| A changed value shows ours, the pencil, and "Read automatically: <value>" under it. A box under the figures says what was changed, why, both values and the source | skill |
+| A skill we left out shows why, the source, and a table beside the skill the app uses in its place. That skill has a line that links back. The Skills page is the one place that shows it: no combo or layout offers it. Owner, 2026-12-24 | skill |
+| "See our 4 changes" beside the title opens "Our changes": the changed values, then the skills left out, over all classes. The number is that of the entries of `overrides.json`, so of all classes; with none there is no button. Each part has a line of its own: "Values we corrected by hand, beside what was read." and "Skills that are still present in the game files but cannot be used anymore." A part with nothing in it does not show. "Back to skills" returns to the class and skill that were open | Skills, Our changes |
+| The texts never blame the game. For a changed value they say that the automatic reading did not work out how the skill behaves, and that we corrected it by hand. For a skill left out, only: "This skill is still present in the game files but it cannot be used anymore." What the app uses in its place is beside it, not in that text. Owner, 2026-12-24 | every text on a change |
+| When the tooltip and the files disagree, the skill still shows everything, with a short message that says what does not fit. When the files give more hits than the tooltip lists, the files count. Owner, 2026-12-24 | skill |
+| On a phone the list, the skill and "Our changes" are three pages. The cancels are rows, not a table, and each change is a list of labels and values | phone |
+| Loading, failed, nothing found, no frames, a value we added, no cancels: the texts of mock 94 | Skills |
+
+Where each value comes from, and what the mocks do not say. Agent, 2026-12-24.
+Fields are those of `game-skills.json`
+([research-data-files.md](research-data-files.md)); `src/data/skillPage.ts`
+works it all out.
+
+| Detail | Rule |
+|---|---|
+| Address | `#/skills?class=Hashashin&spec=Succession&skill=5493`, and `#/skills/changes`. With no class: the first of the app's class list. With no skill, or one the class does not have: the first of the list on a computer, the list on a phone. Another skill is a step for Back, another class is not |
+| Damage, hits | the sum over `damage`; "both hits" for two. The row of the list has the same damage |
+| More hits in the files than the tooltip lists | the route with the most attacks, the first of those (the starts, then the key held), has more than the sum over `damage`, and they do more damage: the damage and the hits of the figures and of the row are those of these attacks ([dps-method.md](dps-method.md), "A class from the game's files"). A message under the figures gives both numbers, in one of the two forms below. Not when `damage` is our own value |
+| That message, when the files have the `tooltip_hits` (a line stands for several attacks) | "The tooltip and the files do not agree." and, for Absolute: Splashin' Around, "The tooltip gives 12,798% in 6 hits; the hits read from the files add up to 17,064% in 8 with the key held. The figures above are from the files." "Hits in the tooltip" then reads "6, the files have 8" |
+| That message, for any other (nearly all have a "max" in a damage line) | "The tooltip and the files count the hits differently." and, for Violation III, "The tooltip gives 6,052% in 2 hits, not counting any "max" hits; the hits read from the files add up to 24,208% in 8. The figures above are from the files." "Hits in the tooltip" then reads "2 without any "max", the files have 8" |
+| Where the files' hits are, in both | nothing for the first start, " with the key held", or " from Start 3" |
+| Of the damage in PvP | the tooltip line "N% damage in PvP only"; no figure without that line |
+| Effects | the lines of `tooltip`, in its order; "->" is written "then" |
+| Icon | from `skill-tooltips.json`; without one, the skill number |
+| Table of hits | the attacks of the start shown, the damage as the DPS method gives it. No table when the attacks cannot be told apart: more of them than hits on one enemy, damage of another skill, of a stronger version, or a `hits_check` that starts with `NO` |
+| Hits that do not add up | when a start, or the route with the key held, has as many attacks as the tooltip has hits and their lines add up to another damage (Prime: Divider IV), and the row above on more hits does not apply: the table of every start shows, with "The damage of each hit may be wrong." and "The hits of this skill as read do not add up to the damage of the tooltip." under it. The figures stay the tooltip's, as the DPS method counts them |
+| Hits landed, when the files have more attacks than hits on one enemy | "None", "Some" or "All" in place of "0 of 2" |
+| What a hit or a buff gives | `gives`; crowd control (type 14) by its kind, for the kinds named in [effects.md](../docs/research/game-files/effects.md); else "Not known: effect type 31". Kinds 2 and 22 have only a candidate there, so they show as not known. Owner, 2026-12-24 |
+| When a buff is given | by the hits that name it; "On use" when no hit does, and "Not known" for crowd control no hit names |
+| Which start shows first | the first that has hits. `continues` is one more start, "Key held" |
+| Attack speed | 0 to +80%, in steps of 1; it stays when another skill opens |
+| Cancels from | one row for each start of the other skill, "Key held" included; the count is of different skills |
+| After all hits, with no way out there | a dash |
+| Conditions | "Not sure: only while <skill> is not learned", "needs Black Spirit's Rage", "needs stamina"; any other: "needs something we could not read". A cancel that needs several names them all, with a comma between |
+| A source | `user, <date>` reads "Our test in the game, <date>"; a link reads "Patch notes, read <date>" |
+| Not shown | `form`, `summons`, `passive_hits`, and the stronger `versions` of Wukong's skills: no mock draws them |
 
 ## Open questions
 

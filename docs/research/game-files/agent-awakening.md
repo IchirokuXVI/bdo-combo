@@ -1,6 +1,6 @@
 # Agent Awakening from the game's files
 
-Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`agent-awakening.json`](agent-awakening.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -27,7 +27,7 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | skills and ranks in the class's windows, against [`skill-classes.json`](../skill-classes.json) | 193 the same class, 0 another class, 45 not in ours |
 | names, against [`skill-tooltips.json`](../agent-awakening/skill-tooltips.json) (S04, 2026-12-22) | 79 of 79 |
 | cooldowns | 79 of 79 |
-| tooltip lines | 556 the same; 0 only in the game, 2 only in ours |
+| tooltip lines | 558 the same; 0 only in the game, 0 only in ours |
 | key lines | 133 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 37 in both; 1 only here, 17 only in ours |
 | hits against the tooltip | 20 same; 12 same, with every max used; 3 same, line by line; 2 same, with a key held or pressed; 1 within the tooltip's max |
@@ -57,11 +57,20 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 9941 | Demolition Operation III | damage only in ours | | replaced here by 9942 Absolute: Demolition Operation |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
 
-Left out of the table: 2 lines that differ by a heading line, which our script removes.
-
 Conditions that could not be judged, by the pairs that need them: `not learned(9166)` 40; `not learned(9169)` 39; `IsArousalCheck == 1` 1.
 
 Leaps, taken to land on level ground: 9162 The Silent Acres IV, 9920 Absolute: Death Comes Spinnin', 9924 Absolute: Mayhem, 9942 Absolute: Demolition Operation.
+
+## Left out
+
+49 skills of the class's windows are not used here. All are in `left_out` of the data file, with the reason:
+
+- 17: Succession only
+- 17: replaced by a later version, or the form or a stronger version of a skill
+- 10: nothing starts it: a passive or not in use
+- 5: a core: one is chosen, and none is taken as chosen
+
+Rage skills ("Black Spirit: ..."), not in this data: 9181 Black Spirit: The Silent Acres I, 9182 Black Spirit: The Silent Acres II, 9183 Black Spirit: The Silent Acres III, 9184 Black Spirit: The Silent Acres IV, 9185 Black Spirit: Grim Reaper's Judgment, 9914 Black Spirit: Prime: Bulletstorm II, 9915 Black Spirit: Prime: Bulletstorm III, 9916 Black Spirit: Prime: Bulletstorm IV, 9972 Black Spirit: Last Words I, 9973 Black Spirit: Last Words II, 9974 Black Spirit: Last Words III, 9975 Black Spirit: Absolute: Last Words, 9976 Black Spirit: Prime: Last Words I, 9977 Black Spirit: Prime: Last Words II, 9978 Black Spirit: Prime: Last Words III, 9979 Black Spirit: Prime: Last Words IV, 9986 Black Spirit: Bulletstorm I, 9987 Black Spirit: Bulletstorm II, 9988 Black Spirit: Bulletstorm III, 9989 Black Spirit: Absolute: Bulletstorm, 9990 Black Spirit: Prime: Bulletstorm I.
 
 ## Skills with damage
 

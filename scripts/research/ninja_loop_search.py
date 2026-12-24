@@ -28,13 +28,12 @@ automatically, and keep changes that raise DPS under the wait limits
 (simulated annealing). A wait of 0 frames is a plain link after a skill
 played in full.
 
-Damage includes the buff damage bonus of ninja_combo_search.py (user,
-2026-12-16; specs/dps-method.md): attack speed +7%, DP debuff +5%, melee AP
-+4% for the skills that start while each is up. A loop is scored in its
-steady state: each pass starts with the effects left from the pass before
-(loop_dmg). The opening (front) starts from nothing up. The beam counts the
-bonus from a cold start while it builds a chain and scores a closed loop in
-its steady state. --nobonus leaves the bonus out.
+Buffs: not the rules of specs/dps-method.md yet (see ninja_combo_search.py,
+"Buffs"). No buff gives damage here (BONUS is 0 for every effect) and every
+skill is timed at +55% attack speed; --nobonus changes nothing. Score a loop
+by the spec with `dps_method.py --loop "<seq>"`. The effects are still
+tracked for the buff checks: a loop is checked in its steady state, each
+pass starting with the effects left from the pass before.
 
 Usage:
   python ninja_loop_search.py                  # search, max 41 skills

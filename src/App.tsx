@@ -5,6 +5,7 @@ import { BrowseRoute } from './pages/Browse/BrowseRoute.tsx'
 import { BuilderRoute } from './pages/Builder/BuilderRoute.tsx'
 import { ComboRoute, SavedRoute } from './pages/Combo/ComboRoute.tsx'
 import { LibraryRoute } from './pages/Library/LibraryRoute.tsx'
+import { OurChangesRoute, SkillsRoute } from './pages/Skills/SkillsRoute.tsx'
 import { ScreenshotContext } from './components/Screenshot/screenshotContext.ts'
 import { startScreenshot, useScreenshot } from './data/screenshot.ts'
 import { startFound } from './data/foundCharacters.ts'
@@ -19,6 +20,7 @@ const pages = [
   { id: 'browse', label: 'Browse', path: '/' },
   { id: 'library', label: 'Library', path: '/library' },
   { id: 'builder', label: 'Combo builder', path: '/builder' },
+  { id: 'skills', label: 'Skills', path: '/skills' },
 ] as const
 
 /** The Library shows how many combos and layouts are saved, when there are any. */
@@ -57,7 +59,9 @@ export default function App() {
   }, [navigate])
   const current = pathname.startsWith('/saved/')
     ? 'library'
-    : (pages.find((page) => page.path === pathname)?.id ?? 'browse')
+    : pathname.startsWith('/skills/')
+      ? 'skills'
+      : (pages.find((page) => page.path === pathname)?.id ?? 'browse')
 
   return (
     <ScreenshotContext value={picture}>
@@ -73,6 +77,8 @@ export default function App() {
         <Route path="/library" element={<LibraryRoute />} />
         <Route path="/saved/:id" element={<SavedRoute />} />
         <Route path="/builder" element={<BuilderRoute />} />
+        <Route path="/skills" element={<SkillsRoute />} />
+        <Route path="/skills/changes" element={<OurChangesRoute />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </ScreenshotContext>

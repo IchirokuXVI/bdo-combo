@@ -12,7 +12,9 @@ import {
   type Pick,
 } from './comboBuilder.ts'
 import type { ComboResult, MethodData, MethodOptions } from './dpsMethod.ts'
-import { noTimings } from './format.ts'
+import { givesText, noTimings } from './format.ts'
+
+export { givesText }
 import { skillIcon } from './icons.ts'
 import type { ComboSource } from './researchData.ts'
 import type { SkillInfo } from './skillInfo.ts'
@@ -20,7 +22,7 @@ import type { SkillInfo } from './skillInfo.ts'
 /** How the builder names and draws the skills of one class and spec. */
 export type BuilderSkills = {
   source: ComboSource
-  /** The skill data, for a class that has a skills.json. */
+  /** The skill data, for a class that has a skills.json, or a game-skills.json that is fetched. */
   data?: MethodData
   nameOf: (code: string) => string
   iconOf: (code: string) => string | undefined
@@ -82,7 +84,7 @@ export function tooltipFacts(info: SkillInfo | undefined): string | undefined {
  * says the time it would take where it stands (mock 21). The last skill of
  * a loop that starts again is cut short by the loop's first skill. A skill
  * before a wait plays in full, so nothing cuts it short. Every time is the
- * scorer's.
+ * scorer's. A skill known by its number then says what its tooltip says.
  */
 export function stepText(
   index: number,
@@ -90,12 +92,21 @@ export function stepText(
   skills: BuilderSkills,
   building?: { steps: readonly BuildStep[]; loop: boolean },
 ): string {
+  const text = timeText(index, result, skills, building)
+  const facts = building && tooltipFacts(skills.infoOf?.(building.steps[index]?.skill))
+  if (!facts) return text
+  return text.endsWith('.') ? `${text} ${facts}` : `${text}. ${facts}`
+}
+
+/** What `stepText` says of the step's time. */
+function timeText(
+  index: number,
+  result: ComboResult | undefined,
+  skills: BuilderSkills,
+  building?: { steps: readonly BuildStep[]; loop: boolean },
+): string {
   const scored = result?.steps[index]
-  if (!result || !skills.data) {
-    const facts = building && tooltipFacts(skills.infoOf?.(building.steps[index]?.skill))
-    const none = 'No timings for this class yet. It adds no time and no damage.'
-    return facts ? `${none} ${facts}` : none
-  }
+  if (!result || !skills.data) return 'No timings for this class yet. It adds no time and no damage.'
   if (scored?.state === 'no-timings') return 'No timings. It adds no time and no damage.'
   const seconds = scored?.state === 'not-counted' ? scored.wouldTake : scored?.seconds
   if (scored === undefined || seconds === undefined) return 'Not counted.'
@@ -143,7 +154,7 @@ export function pickListRows(
     else if (row.wait !== undefined) line = `Adds a wait of ${tenths(row.wait)} s`
     else if (pick.kind === 'string') line = `${pick.skills.length} skills`
     else {
-      const input = skills.data.skillData.skills[pick.id]?.input
+      const input = skills.data.source.input(pick.id) ?? skills.infoOf?.(pick.id)?.input
       line = input && written(input)
       if (row.fasterAfter) {
         const faster = `Faster after ${skills.nameOf(row.fasterAfter)}`
@@ -208,7 +219,7 @@ export function builderChecks(
         : { state: 'ok', title: 'loop', text: 'It can start again from step 1.' },
     )
   }
-  const effects = skills.data?.skillData.effects ?? []
+  const effects = skills.data?.source.effects(steps.map(({ skill }) => skill)) ?? []
   for (const check of result.effects) {
     const effect = effects.find(({ code }) => code === check.code)
     if (!effect) continue
@@ -228,6 +239,19 @@ export function builderChecks(
         result.unseen === 1
           ? '1 link was not seen in footage. Its time is an estimate.'
           : `${result.unseen} links were not seen in footage. Their times are estimates.`,
+    })
+  }
+  if (skills.data?.source.estimated) {
+    const speed = Math.round(skills.data.source.attackSpeed * 100)
+    checks.push({
+      title: 'Estimated times',
+      text: `Times are estimates from the game's files, at attack speed +${speed}%.`,
+    })
+  }
+  if (result.unsure > 0) {
+    checks.push({
+      title: 'Pairs not sure',
+      text: result.unsure === 1 ? '1 pair is not sure.' : `${result.unsure} pairs are not sure.`,
     })
   }
   if (result.untimed > 0) {

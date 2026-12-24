@@ -14,7 +14,7 @@ Rules for writing and maintaining specs are in [`../AGENTS.md`](../AGENTS.md).
 | [dps-method.md](dps-method.md) | The formula and assumptions used for every DPS number | accepted |
 | [ninja-succession-timings.md](ninja-succession-timings.md) | Succession Ninja skill times and link rules used to build combos | accepted |
 | [ninja-succession-strings.md](ninja-succession-strings.md) | Succession Ninja strings, openers (with the every-buff openers OP4 to OP6) and the community combo C1 | draft |
-| [research-data-files.md](research-data-files.md) | Shape of combos.json, skills.json, layouts.json, skill-classes.json, skill-tooltips.json (`proposed`, decision 0044) and saved layout designs (version 2) | accepted |
+| [research-data-files.md](research-data-files.md) | Shape of combos.json, skills.json, layouts.json, skill-classes.json, overrides.json, game-skills.json, skill-tooltips.json (`proposed`, decision 0044) and saved layout designs (version 2) | accepted |
 | [applying-a-layout.md](applying-a-layout.md) | How a layout is put into the game's settings files and how a character's quick slot keys are read: what is written where, the checks, what is unverified | draft |
 | [saved-data.md](saved-data.md) | Shape of saved combos, layouts, links and characters, how the class and spec of a character are found, and the rules to read, change and compare them | draft |
 
@@ -79,5 +79,8 @@ Research findings are not specs. They live in
 | [0052](decisions/0052-apply-writes-short-inputs.md) | Applying a layout writes inputs short, as the picture draws them | accepted |
 | [0053](decisions/0053-turning-buffs-into-damage.md) | A buff becomes a damage gain through the community PvE formula; the user may enter total AP and zone | accepted |
 | [0054](decisions/0054-layouts-from-the-game-in-the-library.md) | The Library shows the layouts saved in the game | accepted |
+| [0055](decisions/0055-what-each-buff-does-to-a-combo.md) | What each buff does to a combo, and the toggles for Black Spirit's Rage and the class buff | proposed |
+| [0056](decisions/0056-our-own-values-over-the-game-files.md) | Our own values are kept in one file, over the game's values | accepted |
+| [0057](decisions/0057-scoring-a-class-from-the-game-files.md) | How a class from the game's files is scored: attack speed, starts and ways out, hits, buffs | proposed |
 
 Template: [decisions/TEMPLATE.md](decisions/TEMPLATE.md)

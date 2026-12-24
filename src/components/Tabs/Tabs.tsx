@@ -5,6 +5,8 @@ import styles from './Tabs.module.scss'
 export type Tab = {
   id: string
   label: string
+  /** The label on a phone, for tabs that do not fit there. The tabs are then closer together. */
+  short?: string
   /** What the tab shows while it is the current one. */
   content: ReactNode
 }
@@ -72,10 +74,17 @@ export function Tabs({ label, tabs, defaultTab, onChange }: TabsProps) {
               aria-selected={selected}
               aria-controls={selected ? `${baseId}-panel` : undefined}
               tabIndex={selected ? 0 : -1}
-              className={styles.tab}
+              className={tab.short ? `${styles.tab} ${styles.tight}` : styles.tab}
               onClick={() => choose(tab.id)}
             >
-              {tab.label}
+              {tab.short ? (
+                <>
+                  <span className={styles.long}>{tab.label}</span>
+                  <span className={styles.short}>{tab.short}</span>
+                </>
+              ) : (
+                tab.label
+              )}
               <CurrentMarker />
             </button>
           )

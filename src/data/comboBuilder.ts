@@ -5,8 +5,6 @@
 import {
   FRAME_RATE,
   MARGIN,
-  framesBefore,
-  hasTime,
   scoreCombo,
   type ComboBreak,
   type ComboResult,
@@ -199,18 +197,12 @@ export function skillPicks(file: CombosFile, data: MethodData | undefined): Pick
   const picks = Object.entries(file.skills).map(
     ([code, skill]): Pick => ({ id: code, kind: 'skill', name: skill.name, skills: [code] }),
   )
-  const timed = (pick: Pick) => data !== undefined && hasTime(data.skillData, pick.id)
+  const timed = (pick: Pick) => data !== undefined && data.source.hasTime(pick.id)
   return [...picks.filter(timed), ...picks.filter((pick) => !timed(pick))]
 }
 
-/** The time of a single skill in the lists, best frames. */
-function skillFrames(data: MethodData, skill: string): number | undefined {
-  const entry = data.skillData.skills[skill]
-  if (!entry || !hasTime(data.skillData, skill)) return undefined
-  if (entry.frames != null) return entry.frames
-  const pairs = data.skillData.times.filter((pair) => pair.skill === skill).map((pair) => pair.frames)
-  return pairs.length > 0 ? Math.min(...pairs) : (entry.whole ?? entry.end)
-}
+/** The time of a single skill in the lists, in frames of the source. */
+const skillFrames = (data: MethodData, skill: string) => data.source.listFrames(skill)
 
 /**
  * The time of a string: its skills joined, the last one at its "anything
@@ -221,7 +213,7 @@ function stringFrames(data: MethodData, skills: readonly string[]): number | und
   for (const [i, skill] of skills.entries()) {
     const next = skills[i + 1]
     const frames =
-      next === undefined ? skillFrames(data, skill) : framesBefore(data.skillData, skill, next)
+      next === undefined ? skillFrames(data, skill) : data.source.listFramesBefore(skill, next)
     if (frames === undefined) return undefined
     total += frames
   }
@@ -273,10 +265,9 @@ export function pickRow(
   if (now.break) return row
   const last = [...now.steps].reverse().find(({ state }) => state === 'counted')
   if (!last) return row
-  const lastEntry = data.skillData.skills[last.skill]
-  const pair = data.skillData.times.find((t) => t.skill === last.skill && t.next === pick.id)
-  if (!lastEntry || lastEntry.frames == null || !pair || pair.frames >= lastEntry.frames) return row
-  const shorter = Math.max(0, frames - (lastEntry.frames - pair.frames))
+  const lost = data.source.shorterBefore(last.skill, pick.id)
+  if (lost === undefined) return row
+  const shorter = Math.max(0, frames - lost)
   row.usual = row.seconds
   row.seconds = toSeconds(shorter)
   row.fasterAfter = last.skill

@@ -2,10 +2,14 @@ import { expect, fn, within } from 'storybook/test'
 import preview from '../../../.storybook/preview'
 import combosFile from '../../../docs/research/ninja-succession/combos.json'
 import { emptyBuilder, type KeptBuilder } from '../../data/builderKept.ts'
+import type { ClassSpec } from '../../data/classes.ts'
 import { fromSeq, placeWaits } from '../../data/comboBuilder.ts'
 import { methodData } from '../../data/dpsMethod.ts'
+import { loadedGameSkills, loadGameSkills } from '../../data/gameSkills.ts'
 import type { CombosFile } from '../../data/researchData.ts'
 import { NINJA_SUCCESSION_SKILLS } from '../../data/skillData.ts'
+import { loadedSkillInfo, loadSkillInfo } from '../../data/skillInfo.ts'
+import { loadSkillTable } from '../../data/skillVersions.ts'
 import { BuilderPage, type BuilderSaving } from './BuilderPage.tsx'
 
 const data = methodData(NINJA_SUCCESSION_SKILLS, (combosFile as CombosFile).skills)
@@ -20,6 +24,22 @@ function ninja(seq: string, { loop = false, waits = false } = {}): KeptBuilder {
   if (waits) steps = placeWaits(steps, loop, data, loop ? {} : { effectsUp: { AP: 6 } })
   return { ...emptyBuilder(), steps, loop, waits, effectsUp: AP_UP }
 }
+
+/**
+ * Reads what the builder fetches for a class with no combos.json, before the
+ * story is drawn. The story then waits for the files themselves, not for a
+ * text to appear, and a file that cannot be read fails it at once.
+ */
+const withDataOf = (of: ClassSpec) => [
+  async () => {
+    await Promise.all([loadSkillTable(), loadSkillInfo(of.class), loadGameSkills(of)])
+    // These two keep a failed read to themselves.
+    if (!loadedSkillInfo(of.class)) throw new Error(`No tooltips were read for ${of.class}`)
+    if (!loadedGameSkills(of)) {
+      throw new Error(`No game-file data was read for ${of.class}, ${of.spec}`)
+    }
+  },
+]
 
 /** The row of a string or a skill, by its name. */
 function row(list: HTMLElement, name: string) {
@@ -79,7 +99,8 @@ export const Empty = meta.story({
 /**
  * Plan 13, check of part B: mock 5 built by pressing rows, with Melee AP +20
  * up for 6 s; the second Shadow Slash moved to step 4 (mock 21); then waits
- * allowed (mock 63). The figures are the worked examples of dps-method.md.
+ * allowed (mock 63). The figures are the worked examples of dps-method.md
+ * ("Where a combo breaks").
  */
 export const BuildTheWorkedExample = meta.story({
   name: 'Build the worked example',
@@ -100,27 +121,27 @@ export const BuildTheWorkedExample = meta.story({
     ]) {
       await userEvent.click(row(singles, name))
     }
-    await expect(canvas.getByText('97,696')).toBeVisible()
-    await expect(canvas.getByText('5.74 s')).toBeVisible()
-    await expect(canvas.getByText('560,513%')).toBeVisible()
+    await expect(canvas.getByText('97,105')).toBeVisible()
+    await expect(canvas.getByText('5.76 s')).toBeVisible()
+    await expect(canvas.getByText('559,109%')).toBeVisible()
 
     await userEvent.click(canvas.getByRole('button', { name: /^9\. Shadow Slash/ }))
     for (let i = 0; i < 5; i++) {
       await userEvent.click(canvas.getByRole('button', { name: 'Earlier' }))
     }
-    await expect(canvas.getByText('69,879')).toBeVisible()
-    await expect(canvas.getByText('1.76 s')).toBeVisible()
+    await expect(canvas.getByText('67,598')).toBeVisible()
+    await expect(canvas.getByText('1.78 s')).toBeVisible()
     await expect(canvas.getByText('3 of 10')).toBeVisible()
     await expect(canvas.getByText('The combo breaks at step 4.')).toBeVisible()
 
     await userEvent.click(canvas.getByRole('switch', { name: 'Allow waits' }))
     await expect(canvas.getByText('1.2 s')).toBeVisible()
-    await expect(canvas.getByText('78,665')).toBeVisible()
+    await expect(canvas.getByText('78,468')).toBeVisible()
     await expect(canvas.getByText('7.13 s')).toBeVisible()
     await expect(canvas.getByText('A wait was added before step 4.')).toBeVisible()
 
     await userEvent.click(canvas.getByRole('button', { name: 'Undo' }))
-    await expect(canvas.getByText('69,879')).toBeVisible()
+    await expect(canvas.getByText('67,598')).toBeVisible()
     await expect(canvas.getByRole('switch', { name: 'Allow waits' })).not.toBeChecked()
   },
 })
@@ -139,7 +160,7 @@ export const ResetAndUndo = meta.story({
 
     await userEvent.click(canvas.getByRole('button', { name: 'Undo' }))
     await expect(canvas.getByRole('button', { name: /^10\. Shuriken Malice/ })).toBeVisible()
-    await expect(canvas.getByText('97,696')).toBeVisible()
+    await expect(canvas.getByText('97,105')).toBeVisible()
     await expect(canvas.getByRole('button', { name: 'Undo' })).toBeDisabled()
   },
 })
@@ -147,6 +168,7 @@ export const ResetAndUndo = meta.story({
 /** Changing the class asks first, then empties the combo and what Undo remembers. */
 export const ChangeTheClass = meta.story({
   name: 'Change the class',
+  loaders: withDataOf({ class: 'Kunoichi', spec: 'Awakening' }),
   args: { initial: ninja(MOCK_5) },
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: /^3\. Red Rain/ }))
@@ -240,9 +262,14 @@ export const OnlySkillsWithNoTimings = meta.story({
   args: { initial: ninja('NS AC') },
 })
 
-/** Mock 66: Kunoichi has no research: skills by name, only "Skills". */
+/**
+ * Mock 66: Kunoichi has no combos.json: skills by name, only "Skills", and
+ * no strings. Its times come from the game's files, so Checks is there, and
+ * the skills from the first that cannot follow are grey.
+ */
 export const AClassWithNoData = meta.story({
-  name: 'A class with no data',
+  name: 'A class with no strings',
+  loaders: withDataOf({ class: 'Kunoichi', spec: 'Awakening' }),
   args: {
     initial: {
       ...emptyBuilder({ class: 'Kunoichi', spec: 'Awakening' }),
@@ -253,17 +280,18 @@ export const AClassWithNoData = meta.story({
   play: async ({ canvas }) => {
     await expect(await canvas.findByRole('list', { name: 'Skills' })).toBeVisible()
     await expect(canvas.queryByRole('heading', { name: 'Strings' })).toBeNull()
-    await expect(canvas.queryByRole('switch', { name: 'Allow waits' })).toBeNull()
-    await expect(canvas.queryByRole('heading', { name: 'Checks' })).toBeNull()
+    await expect(canvas.getByRole('heading', { name: 'Checks' })).toBeVisible()
   },
 })
 
 /**
- * Ninja Awakening has no timings, and its tooltips are read: each skill has
- * its icon and its input, and the selected one says what its tooltip says.
+ * Ninja Awakening has no combos.json, and its tooltips are read: each skill
+ * has its icon and its input. Its times come from the game's files, so the
+ * selected skill says its time, and what its tooltip says only when it has none.
  */
 export const AClassWithTooltipData = meta.story({
   name: 'A class with tooltip data',
+  loaders: withDataOf({ class: 'Ninja', spec: 'Awakening' }),
   args: {
     initial: {
       ...emptyBuilder({ class: 'Ninja', spec: 'Awakening' }),
@@ -272,15 +300,36 @@ export const AClassWithTooltipData = meta.story({
   },
   play: async ({ canvas, userEvent }) => {
     const list = await canvas.findByRole('list', { name: 'Skills' })
-    // The input of the tooltip, where a skill with timings has its own. The
-    // wait is long because the test's server sends each icon's address as a
-    // request of its own, and there are thousands.
-    await expect((await within(list).findAllByText('Shift + RMB', undefined, { timeout: 20000 }))[0]).toBeVisible()
+    // The input of the tooltip. Asura can follow the combo: a row that cannot
+    // says why in place of its input.
+    await expect(row(list, 'Asura')).toHaveTextContent('Shift + E')
     await userEvent.click(await canvas.findByRole('button', { name: /^1\. Flash Bondage/ }))
     const bar = canvas.getByRole('toolbar', { name: 'Selected skill' })
     await expect(bar).toHaveTextContent('Cooldown 20 s. Attack damage 1794% x2.')
     await expect(bar).toHaveTextContent('Invincible while concealed after Grapple')
-    await expect(canvas.queryByRole('heading', { name: 'Checks' })).toBeNull()
+    await expect(canvas.getByRole('heading', { name: 'Checks' })).toBeVisible()
+  },
+})
+
+/**
+ * Hashashin Succession has no footage: its times, hits and links come from
+ * the game's files, once they are fetched, and Checks says so.
+ */
+export const AClassFromTheGameFiles = meta.story({
+  name: "A class from the game's files",
+  loaders: withDataOf({ class: 'Hashashin', spec: 'Succession' }),
+  args: {
+    initial: {
+      ...emptyBuilder({ class: 'Hashashin', spec: 'Succession' }),
+      steps: fromSeq('5493 5673 5679 5666'),
+    },
+  },
+  play: async ({ canvas }) => {
+    await expect(
+      await canvas.findByText("Times are estimates from the game's files, at attack speed +20%."),
+    ).toBeVisible()
+    await expect(canvas.getByRole('heading', { name: 'Checks' })).toBeVisible()
+    await expect(canvas.getByRole('switch', { name: 'Allow waits' })).toBeVisible()
   },
 })
 

@@ -1,0 +1,146 @@
+@use '../../styles/mixins' as *;
+
+// Beside the skill it stays in the window and scrolls on its own.
+.panel {
+  position: relative;
+  box-sizing: border-box;
+  width: var(--width-skill-list);
+  max-height: calc(100vh - 2 * var(--space-16));
+  overflow-x: hidden;
+  overflow-y: auto;
+  border-radius: var(--corner-panel);
+  background: var(--color-panel);
+
+  @include phone {
+    width: 100%;
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+.search {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-16) var(--space-12);
+  border-bottom: var(--line-1) solid var(--color-line);
+  background: var(--color-panel);
+
+  // Over the rows that scroll under it.
+  @include not-phone {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+}
+
+.label {
+  font-size: var(--text-14);
+  font-weight: var(--weight-500);
+}
+
+.box {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  box-sizing: border-box;
+  min-height: var(--height-pressable);
+  padding: 0 var(--space-12);
+  border: var(--line-1) solid var(--color-border);
+  border-radius: var(--corner-control);
+  background: var(--color-page);
+
+  &:focus-within {
+    outline: var(--line-2) solid var(--color-text);
+    outline-offset: var(--line-2);
+  }
+}
+
+.glass {
+  flex: none;
+  width: var(--icon-control);
+  height: var(--icon-control);
+  color: var(--color-quiet-text);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  min-height: calc(var(--height-pressable) - 2 * var(--line-1));
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+
+  &:focus {
+    outline: 0;
+  }
+}
+
+.none {
+  margin: 0;
+
+  &:not(:empty) {
+    margin-top: var(--space-4);
+  }
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  box-sizing: border-box;
+  min-height: calc(var(--space-48) + var(--space-8));
+  padding: var(--space-8) var(--space-12);
+  border-bottom: var(--line-1) solid var(--color-raised);
+  color: var(--color-text);
+  text-decoration: none;
+
+  &:hover {
+    background: var(--color-raised);
+  }
+
+  &:focus-visible {
+    outline: var(--line-2) solid var(--color-text);
+    outline-offset: calc(-1 * var(--line-2));
+  }
+
+  // On a phone the skill is another page: no row of the list is open.
+  &[aria-current] {
+    @include not-phone {
+      background: var(--color-line);
+
+      .name {
+        font-weight: var(--weight-500);
+      }
+
+      .line {
+        color: var(--color-text);
+      }
+    }
+  }
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.name {
+  display: block;
+}
+
+.line {
+  display: block;
+  color: var(--color-quiet-text);
+  font-size: var(--text-14);
+}

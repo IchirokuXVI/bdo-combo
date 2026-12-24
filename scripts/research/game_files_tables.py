@@ -107,7 +107,7 @@ lines = {}
 for r in records:
     if r[1] == 46:
         lines.setdefault(r[2], r[6])
-names = {n for s in out["skills"].values() for n in re.findall(r"(\w+)\(", s["script"] or "")}
+names = {n for s in out["skills"].values() for n in re.findall(r"([^\s();]+)\(", s["script"] or "")}
 out["lines"] = {n: lines[key_hash(n)] for n in names if key_hash(n) in lines}
 # The skill window: which skills a class has, each with its ranks in order.
 ranks = {g.group_no: [k >> 16 for k in g.skill_keys if k] for g in parse_skillgroup_records(read("skillgroup.bss"))}
