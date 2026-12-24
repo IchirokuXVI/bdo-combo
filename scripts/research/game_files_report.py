@@ -57,9 +57,6 @@ def reason(n, what, text=""):
             m, v = versions[0]
             return f"the stronger version of {m} {name_of(m)}, in the data under its `versions`; hits found: " + ", ".join(f"{p}%: {' or '.join(map(str, x)) or 'none'}" for p, x in v["hits_found"].items())
         row, own = tables["skills"][int(n), 1], sum(h["skill"] == int(n) and is_attack(h) for p in main for h in hits(p))
-        earlier = [str(m) for m, _ in row["needs"] if str(m) in damaging]
-        if spec == "succession" and name_of(n).startswith("Absolute: "):
-            return "an Absolute skill, which the data leaves out of Succession; it has the version before, " + ", ".join(f"{m} {name_of(m)}" for m in earlier) if earlier else "**unexplained**"
         if int(n) not in listed:
             return "in no skill window of the game, and no key starts it; " + (f"{own} attacks of other skills' pieces have its number" if own else "no attack in the class's file has its number")
         if not row["action"] and n not in skills or not skills.get(n, {}).get("starts"):
@@ -181,6 +178,8 @@ rows += [f"| {n} | {name_of(n)} | damage only in ours | | " + (f"replaced here b
 rows += [f"| {n} | {name_of(n)} | damage only here | | " + reason(n, "damage only here") + " |" for n in missing_there]
 rows += [f"| {n} | {d['name']} | hits | tooltip " + ", ".join(f"{p:g}% x{h}" for p, h in d["damage"]) + "; found " + "; ".join(f"{p}%: {', '.join(map(str, v)) or 'none'}" for p, v in d.get("hits_found", {}).items()) + f" | {reason(n, 'hits')} |"
          for n, d in damaging.items() if d["hits_check"].startswith("NO")]
+rows += [f"| {n} | {d['name']} | hits of {d['form']['name']} | tooltip " + ", ".join(f"{p:g}% x{h}" for p, h in d["form"]["damage"]) + "; found " + "; ".join(f"{p}%: {', '.join(map(str, v)) or 'none'}" for p, v in d["form"]["hits_found"].items()) + f" | {reason(n, 'form')} |"
+         for n, d in skills.items() if d.get("form", {}).get("hits_check") in ("not explained", "no attack found")]
 if differ:
     rows += [f"| | {len(differ)} pieces | time rule | largest: {max(abs(a - b) for _, a, b in differ):.1f} of 30 per second | {'of the party skill or a film: no skill with damage uses them' if all(re.search('Party|MOVIE', name) for name, _, _ in differ) else reason('', 'time rule')} |"]
 out += (["| skill | name | what | values | reason |", "|---|---|---|---|---|", *rows, ""] if rows else ["None.", ""])
@@ -193,6 +192,14 @@ if leaps:
     out += ["Leaps, taken to land on level ground: " + ", ".join(leaps) + ".", ""]
 if called:
     out += ["Skills that no key starts, with the skills that start them: " + "; ".join(f"{n} {d['name']} ({', '.join(f'{p:g}% x{h}' for p, h in d['damage'])}; hits {d['hits_check'].lower()}) by {', '.join(name_of(m) for m in d['called_by']) or 'none found'}" for n, d in called.items()) + ".", ""]
+formed = {n: d["form"] for n, d in skills.items() if "form" in d}
+if formed:
+    out += ["## Succession forms", "", "A \"Succession: ...\" skill that nothing starts: the skill of the same name does its damage.", "",
+            "| skill | name | becomes | damage | hits |", "|---|---|---|---|---|",
+            *[f"| {n} | {skills[n]['name']} | {f['no']} {f['name']} | " + ", ".join(f"{p:g}% x{h}" for p, h in f["damage"]) + f" | {f['hits_check']} |" for n, f in formed.items()], ""]
+for m, x in data.get("passives", {}).items():
+    on = [d["name"] for d in skills.values() if any(h["skill"] == int(m) for p in [p for v in d["starts"].values() for p in v["pieces"]] + d.get("continues", []) + d.get("form", {}).get("pieces", []) for h in p.get("passive_hits", []))]
+    out += [f"{m} {x['name']} (" + (", ".join(f"{p:g}% x{h}" for p, h in x["damage"]) or "no damage line") + ") adds attacks to: " + ", ".join(on) + ".", ""]
 extra = known.get(spec_name, {}).get("notes")
 if extra:
     out += ["## Notes", "", *[f"- {x}" for x in extra], ""]

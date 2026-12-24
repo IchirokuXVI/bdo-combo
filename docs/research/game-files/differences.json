@@ -45,7 +45,7 @@
  },
  "berserker-succession": {
   "notes": [
-   "Rock Smash: no attack in the class's file has the second damage line (170%, the dash). The dash has 5 attacks, with the first line."
+   "Absolute: Rock Smash: no attack in the class's file has the second damage line (560%, the dash). The dash has 5 attacks, with the first line."
   ]
  },
  "guardian-succession": {
@@ -70,11 +70,6 @@
    "Residual Lightning and Prime: Bolide of Destruction launch 5 and 4 attacks where the tooltip promises 2 and 3 hits. How many can reach one enemy is not found in the files, so their number of hits is `unverified`."
   ]
  },
- "musa-succession": {
-  "notes": [
-   "Dragon Claw: its record starts with a piece that is not in the class's file. Only its Tiger Blade form (1878% x2) is found."
-  ]
- },
  "mystic-awakening": {
   "notes": [
    "Absolute: Triple Flying Kick: the tooltip gives attack 3 a lower damage (1594%), but the attack in the file has the same line as attacks 1 and 2."
@@ -82,7 +77,7 @@
  },
  "mystic-succession": {
   "notes": [
-   "Triple Flying Kick: the tooltip gives attack 3 a lower damage (1235%), but the attack in the file has the same line as attacks 1 and 2."
+   "Absolute: Triple Flying Kick: the tooltip gives attack 3 a lower damage (1594%), but the attack in the file has the same line as attacks 1 and 2."
   ]
  },
  "nova-awakening": {
@@ -92,7 +87,8 @@
   ]
  },
  "nova-succession": {
-  "5986 name": "the skill is not in use: the game has no English name for it, and its text is the word UNKNOWN"
+  "5986 name": "the skill is not in use: the game has no English name for it, and its text is the word UNKNOWN",
+  "5758 form": "**unexplained**: attacks with this skill's number and a line above its tooltip are only in the pieces of Mauling Star IV; whether they do this damage is not in the file. The data keeps both damages"
  },
  "ranger-awakening": {
   "notes": [
@@ -163,6 +159,13 @@
  "dark-knight-succession": {
   "notes": [
    "Imperious Command has no way out of its piece: it ends in the waiting pose, from which any skill can start."
-  ]
+  ],
+  "2377 form": "**unexplained**: no attack and no condition in the class's file names the Succession skill; the data keeps both damages"
+ },
+ "hashashin-succession": {
+  "5493 form": "**unexplained**: no attack and no condition in the class's file names the Succession skill, and its tooltip says only 100%; the data keeps both damages"
+ },
+ "lahn-succession": {
+  "2977 form": "**unexplained**: no attack and no condition in the class's file names the Succession skill; the skill's piece has 2 attacks, not 3. The data keeps both damages"
  }
 }

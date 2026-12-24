@@ -9,8 +9,9 @@ The cache needs the class's action file and those of its summons (game_files_rea
 Skills are found, not listed by hand: the class's skill window, each skill at
 its last rank, and the enhanced skills it can choose. A skill that needs the
 succession passive belongs to Succession; one of the awakening window that
-costs skill points, or called Absolute, to Awakening; the rest to both unless
-a later version replaces it. The output holds our own numbers: costs, damage
+costs skill points to Awakening; the rest to both unless a later version
+replaces it. So Succession has the Prime version of a skill, else the Absolute
+one, else the skill itself, and Awakening the same without Prime. The output holds our own numbers: costs, damage
 lines, effects, the pieces of every start, hits, and for every other skill the
 piece and frame it can first be cut at. Values that do not depend on attack
 speed are stored; times are worked out from them.
@@ -23,7 +24,9 @@ damage percentage of the tooltip (docs/research/game-files/effects.md).
 "continues" holds the pieces of a skill that hits all or most it can only with a
 key held or pressed, and "continues_cuts" the cuts out of those pieces.
 "called" holds the skills with damage that no key starts: another skill's piece
-gives them and their summon hits. "damage_without_hits" is a percentage whose
+gives them and their summon hits. "form" of a Succession skill is the "Succession: ..."
+skill it becomes, which nothing starts: its damage, and the pieces and cuts of the
+attacks only it has. "passive_hits" of a piece are those a passive adds. "damage_without_hits" is a percentage whose
 tooltip line gives no number of hits.
 """
 
@@ -37,7 +40,7 @@ import sys
 from pathlib import Path
 
 import game_files_lib
-from game_files_lib import (CLASS_FILES, LEARNED, PLAYER, Chart, asks_variables, buff_damage, buffs_on, change_variables, doubts, gated, goes_on, hits, is_attack, is_own, is_wait, landing, last_frame, next_skill, open_for, own_next, plain, route, states,
+from game_files_lib import (CLASS_FILES, LEARNED, PLAYER, Chart, _met, asks_variables, buff_damage, buffs_on, change_variables, describe, doubts, gated, goes_on, hits, is_attack, is_own, is_wait, landing, last_frame, next_skill, open_for, own_next, plain, route, states,
                             terms, time_to, tooltip, u32, unpack, used_skill, ways_out)
 
 cache, CLASS, target = Path(sys.argv[1]), int(sys.argv[2]), Path(sys.argv[3])
@@ -216,19 +219,30 @@ specs = {"succession": [], "awakening": []} if PASSIVE else {SOLE: []}
 AWAKENING = {n for n in skills if WINDOW[n] == "awakening"}
 # Skills of the awakening window that cost no skill points are given, also to Succession.
 FREE = {n for n in AWAKENING if not S[n, 1]["points"] and not name_of(n).startswith("Core: ")}
+is_prime = lambda n: PASSIVE in needs[n] or name_of(n).startswith(("Prime:", "Succession:"))  # noqa: E731
+# Some versions do not ask for the skill they replace, such as Prime: Red Moon III. Those of the main weapon go by name.
+version = lambda n: 2 if is_prime(n) else name_of(n).startswith("Absolute:")  # noqa: E731
+bare_name = lambda n: re.sub(r"^(Prime|Absolute|Succession): ", "", base(n))  # noqa: E731
+for n in skills - AWAKENING:
+    for old in skills - AWAKENING:
+        if version(n) > version(old) and bare_name(n) == bare_name(old):
+            replaced_by[old].add(n)
+# What Succession can have, before asking what replaces it.
+main_weapon = lambda n: n not in AWAKENING and not any(name_of(m).startswith("Awakening: ") for m in needs[n])  # noqa: E731
 for n in sorted(skills):
     newer = replaced_by[n]
     if not PASSIVE:
         if not newer:
             specs[SOLE].append(n)
         continue
-    prime = PASSIVE in needs[n] or name_of(n).startswith(("Prime:", "Succession:"))
-    absolute = name_of(n).startswith("Absolute:")
+    prime = is_prime(n)
+    # An Absolute and a Prime version both replace the same skill: Prime wins.
+    beaten = name_of(n).startswith("Absolute:") and any(is_prime(m) for later in replaced_by.values() if n in later for m in later)
     if n in FREE:
         specs["succession"].append(n)
-    elif n not in AWAKENING and not absolute and not any(name_of(m).startswith("Awakening: ") for m in needs[n]) and not any(PASSIVE in needs[m] or not name_of(m).startswith("Absolute:") for m in newer):
+    elif main_weapon(n) and not beaten and not any(main_weapon(m) or not name_of(m).startswith("Absolute:") for m in newer):
         specs["succession"].append(n)
-    if not prime and not any(not (PASSIVE in needs[m]) for m in newer):
+    if not prime and not any(not is_prime(m) for m in newer):
         specs["awakening"].append(n)
 
 
@@ -278,7 +292,105 @@ def pieces_of(n):
     return found
 
 
-def piece_data(p, own, state=None):
+@functools.cache
+def damage_lines(n):
+    """[(percent, hits, most hits, times the line counts)] of the tooltip."""
+    out = []
+    for x in tooltip(S[n, 1]["script"], LINES):
+        m = re.search(r"([\d.]+)% ?x ?(\d+)(?:.*?max (\d+) hits)?|damage ([\d.]+)% (\d+)(?:, max (\d+) hits)?", x)
+        if m:
+            ways = int(aimed[1]) if (aimed := re.search(r"max (\d+) directions", x)) else 1
+            m = m.groups() if m[1] else m.groups()[3:]
+            named = re.search(r"\battacks ([\d, and&]+?) ?damage", x, re.I)
+            out.append((m[0], int(m[1]), int(m[1]) * int(m[2] or 1) * ways, len(re.findall(r"\d+", named[1])) if named else 1))
+    return out
+
+
+MOVES = "(^|_)(RUN|SLIP|WHISTLE|HEAD_DOWN|RIDE_ON|BACKPACK|JUMP|WALL|STANCE)(_|$)|MOVIE|Party"
+# {skill: its Succession form}: "Succession: Crescent Slash" is learned with the passive and starts nothing. The skill
+# of the same name (Absolute: Crescent Slash) does its damage.
+FORMS = {}
+
+
+def of_another(m, n):
+    """Is a "Succession: ..." skill another class's? Striker and Mystic both have Ankle Hook: the one with
+    a percentage of Striker's, and none of Mystic's, is Striker's."""
+    percents = lambda k: {x[0] for x in damage_lines(k)}  # noqa: E731
+    if not percents(m) or percents(m) & percents(n):
+        return False
+    theirs = {k for (c, _), rows in tables["windows"].items() if c != CLASS for _, ranks in rows for k in ranks}
+    return any(bare_name(k) == bare_name(n) and percents(m) & percents(k) for k in theirs)
+
+
+for m in sorted(m for m, rank in S if rank == 1 and PASSIVE and name_of(m).startswith("Succession: ") and m not in skills):
+    for n in specs.get("succession", ()):
+        # Not a skill of another class with the same name: those ask for, or name, their own class's passive.
+        others = set(tables["passives"].values()) - {PASSIVE}
+        about = plain(tables["text"].get((10, m, 0, 0, 1), ""))
+        if bare_name(n) == re.sub("^Succession: ", "", base(m)) and not others & ancestors(m) and not any(f"[{name_of(x)}]" in about for x in others) and not of_another(m, n):
+            FORMS[n] = m
+# Passives of Succession that attacks of other skills belong to or ask for.
+ADDED = set()
+for p in on_foot if PASSIVE else ():
+    for h in hits(p):
+        ADDED |= {m for m in {h["skill"]} | {unpack(c)[1] for s in h["sets"] for c in s[1] if c[0] in (17, 18)}
+                  if (m, 1) in S and m not in FORMS.values() and (PASSIVE in ancestors(m) or m == PASSIVE and any("damage" in x and "%" in x for x in tooltip(S[m, 1]["script"], LINES))) and not first_piece(m) and not name_of(m).startswith("Core: ")}
+# Not Wizard's version of a Witch skill, or the other way round: they share the passive.
+ADDED -= {m for m in ADDED if m not in specs["succession"] and name_of(m) in {name_of(n) for n in specs["succession"]}}
+
+
+def form_percent(h, n):
+    """The percentage a hit does in the Succession form of skill n: of the form's own lines, or for a line the skill's
+    tooltip does not have, the one percentage only the form has."""
+    m = FORMS[n]
+    if h["skill"] == m or h["line"] == 255:
+        return percent_of(h, m)
+    if h["line"] <= len(lines_of(n)):
+        return percent_of(h, n)
+    only = [x for x in lines_of(m) if x not in lines_of(n)]
+    return only[0] if len(only) == 1 else None
+
+
+def form_paths(n, firsts):
+    """[pieces from a start to a piece with an attack only the Succession form has]."""
+    m, own, out = FORMS[n], numbers_of(n) | {FORMS[n]}, []
+    new = lambda p: [h for h in landing(p, own) if h["skill"] == m or h["skill"] == n and h["line"] != 255 and h["line"] > len(lines_of(n))]  # noqa: E731
+    firsts = [*firsts, *(p.name for p in on_foot if p.skill == n or p.name in starts.get(n, ()))]
+    waiting, seen = [(x,) for x in dict.fromkeys(firsts) if x in chart.by_name], set()
+    for path in waiting:
+        piece = chart.by_name[path[-1]][0]
+        if path[-1] in seen or piece.package != chart.main or re.search("_Cool|_Non$|^BT_Move_|" + MOVES, path[-1], re.I):
+            continue
+        seen.add(path[-1])
+        if new(piece):
+            out.append(tuple(chart.by_name[x][0] for x in path))
+        for _, t in piece.own_transitions():
+            if t[0] in chart.by_name and not is_wait(t[0]) and any(not set(used_skill(s)) - {n, m} for s in t[2]):
+                waiting.append((*path, t[0]))
+    # The way in is not in the files as a way out of another piece (Hourglass of Defiance: back to a saved place).
+    return out or [(p,) for p in on_foot if p.package == chart.main and any(h["skill"] == m and h["line"] != 255 for h in landing(p, own))]
+
+
+def passive_hits(p, own):
+    """Attacks of a piece that a passive of Succession adds: (attack, passive, conditions that could not be judged)."""
+    out = []
+    for h in hits(p):
+        asked = {unpack(c)[1] for s in h["sets"] for c in s[1] if c[0] in (17, 18)} | {h["skill"]}
+        passive = min(asked & ADDED, default=None)
+        if not passive or h["skill"] in own or not (is_attack(h) or h["flags"] == 1) or h["frame"] < p.start:
+            continue
+        mine, needs = frozenset(own | ADDED), []
+        if not open_for(h["sets"], mine):
+            # Open but for conditions on what the player has out or has on, such as Woosa's butterflies.
+            known = lambda c: c[0] in (17, 18, 19, 20, 35)  # noqa: E731
+            needs = [describe(((), [c for c in x[1] if not known(c)])) for x in h["sets"] if not x[0] and any(not known(c) for c in x[1]) and all(_met(c, mine) for c in x[1] if known(c))]
+            if not needs:
+                continue
+        out.append((h, passive, needs[:1]))
+    return out
+
+
+def piece_data(p, own, state=None, form_of=None):
     changes = []
     for _, at, kind, sets, fields, _ in p.events():
         if kind in (0x19, 0x2B) and not gated(sets):
@@ -291,28 +403,17 @@ def piece_data(p, own, state=None):
                for _, at, kind, sets, fields, _ in p.events() if kind == 0xA6 and not gated(sets)]
     if shorter:
         out["cooldowns_cut"] = shorter
-    found = [{"frame": h["frame"], "line": h["line"], **({"percent": buff_damage(h)} if h["line"] == 255 else {"percent": [float(percent_of(h, h["skill"]))], "version": m} if (m := version_of(h)) else {}), "buffs": h["slots"], "pvp": h["pvp"]} for h in landing(p, own, state)]
+    done = lambda h: [float(x)] if form_of and (x := form_percent(h, form_of)) else []  # noqa: E731
+    found = [{"frame": h["frame"], "line": h["line"], **({"percent": done(h)} if form_of else {"percent": buff_damage(h)} if h["line"] == 255 else {"percent": [float(percent_of(h, h["skill"]))], "version": m} if (m := version_of(h)) else {}), "buffs": h["slots"], "pvp": h["pvp"]} for h in landing(p, own, state)]
     if found:
         out["hits"] = found
+    if PLAYER.get("succession") and (added := passive_hits(p, own)):
+        out["passive_hits"] = [{"frame": h["frame"], "skill": m, "percent": buff_damage(h) if h["line"] == 255 else [float(x)] if (x := percent_of(h, m)) else [], **({"calls": True} if h["flags"] == 1 else {}), **({"needs": needs[0]} if needs else {})} for h, m, needs in added]
     if goes_on(p) != own_next(p):
         out["lands"] = True
     more = branches(p)
     if more:
         out["branches"] = more
-    return out
-
-
-@functools.cache
-def damage_lines(n):
-    """[(percent, hits, most hits, times the line counts)] of the tooltip."""
-    out = []
-    for x in tooltip(S[n, 1]["script"], LINES):
-        m = re.search(r"([\d.]+)% ?x ?(\d+)(?:.*?max (\d+) hits)?|damage ([\d.]+)% (\d+)(?:, max (\d+) hits)?", x)
-        if m:
-            ways = int(aimed[1]) if (aimed := re.search(r"max (\d+) directions", x)) else 1
-            m = m.groups() if m[1] else m.groups()[3:]
-            named = re.search(r"\battacks ([\d, and&]+?) ?damage", x, re.I)
-            out.append((m[0], int(m[1]), int(m[1]) * int(m[2] or 1) * ways, len(re.findall(r"\d+", named[1])) if named else 1))
     return out
 
 
@@ -396,7 +497,7 @@ for spec, numbers in specs.items():
     ranks = {n: ranks[-1] for part in ("combat", "awakening", "enhanced") for _, ranks in tables["windows"].get((CLASS, part), []) for n in ranks}
     of_succession = lambda n: n == PASSIVE or PASSIVE in ancestors(n)  # noqa: E731
     PLAYER["knows"] = {n for n, last in ranks.items() if spec == SOLE or (spec == "succession") == of_succession(n) or not (
-        of_succession(n) or WINDOW.get(last) == "awakening" and last not in FREE or name_of(n).startswith("Absolute:"))}
+        of_succession(n) or WINDOW.get(last) == "awakening" and last not in FREE or name_of(n).startswith("Absolute:") and last not in numbers)}
     # The skill that starts each spec is in no window: "Succession: ..." (PASSIVE) or "Awakening: ...".
     PLAYER["cores"] = {n for n in ranks if name_of(n).startswith("Core: ")}
     PLAYER["knows"] -= PLAYER["cores"]
@@ -405,6 +506,10 @@ for spec, numbers in specs.items():
     # Has: the highest ranks, without those an "Absolute: ..." of the same name replaces.
     absolute = {name_of(n)[10:] for n in PLAYER["knows"] if name_of(n).startswith("Absolute: ")}
     PLAYER["has"] = {n for n in PLAYER["knows"] & set(RANKS) if re.sub(" [IVX]+$", "", name_of(n)) not in absolute}
+    PLAYER["succession"] = spec == "succession"
+    PLAYER["knows"] |= {*FORMS.values(), *ADDED} if spec == "succession" else set()
+    # The passive of Succession counts as usable too: Drakania's Azure Onslaught then hits with another line.
+    (LEARNED.add if spec == "succession" and PASSIVE else LEARNED.discard)(PASSIVE)
     numbers_of.cache_clear()
     states.cache_clear()
     asks_variables.cache_clear()
@@ -425,9 +530,9 @@ for spec, numbers in specs.items():
             "starts": {},
         }
     # 2. Pieces of every start that can be reached, and where each is cut.
-    def cuts_of(n, pieces):
+    def cuts_of(n, pieces, own=None):
         PLAYER["begins"] = begins.get(n, {})
-        own, cuts = numbers_of(n), {}
+        own, cuts = own or numbers_of(n), {}
         for other in damaging:
             if other == n:
                 continue
@@ -479,6 +584,29 @@ for spec, numbers in specs.items():
                     break
                 if len(waiting) < 200:
                     waiting += [(*path, after) for after in branches(pieces[len(path) - 1]) if after not in path and not re.search("Party|JUMP|WALL|STANCE", after)]
+    # The Succession form of a skill: its damage, and the way to each attack only it has.
+    for n, m in FORMS.items() if spec == "succession" else ():
+        if n not in data or not damage_lines(m):
+            continue
+        PLAYER["begins"] = begins.get(n, {})
+        own, promised = numbers_of(n) | {m}, collections.Counter()
+        for percent, hit, _, times in damage_lines(m):
+            promised[percent] += hit * times
+        same = [x[:2] for x in damage_lines(m)] == [x[:2] for x in damage_lines(n)]
+        count = lambda path: collections.Counter(x for p in path for h in landing(p, own) if h["frame"] <= last_frame(p) and (x := form_percent(h, n)))  # noqa: E731
+        inside = {x[0] for x in damage_lines(m)} <= {x[0] for x in damage_lines(n)}
+        paths = [] if same or inside else form_paths(n, data[n]["starts"])
+        met = {percent: sorted({c for path in paths if (c := count(path)[percent])}) for percent in promised}
+        data[n]["form"] = {"no": m, "name": name_of(m), "damage": [[float(x[0]), x[1]] for x in damage_lines(m)], "hits_found": met,
+                           "hits_check": "same damage" if same else "attacks of the skill itself" if inside else "same" if any(count(path) == promised for path in paths) else "same, line by line" if all(promised[p] in met[p] for p in promised) else "not explained" if paths else "no attack found"}
+        if data[n]["form"]["hits_check"].startswith("same") and data[n].get("hits_check", "").startswith("NO"):
+            data[n]["hits_check"] = "as its Succession form"
+        print("   form", n, name_of(n), "->", m, name_of(m), damage_lines(m), data[n]["form"]["hits_check"], met)
+        if paths:
+            path = min(paths, key=lambda path: (count(path) != promised, len(path)))
+            path += tuple(p for p in route(chart, path[-1].name)[1:] if p not in path)
+            data[n]["form"].update(pieces=[dict(name=p.name, **piece_data(p, own, state, n)) for p, state in zip(path, states(path, own)) if not is_wait(p.name)], cuts=cuts_of(n, path, own))
+            fill_starts()
     result["specs"][spec] = data
     by = collections.defaultdict(set)
     for n in active:
@@ -578,12 +706,18 @@ for data in result["specs"].values():
         if "continues" in d:
             d["continues_cuts"] = letter(d["continues_cuts"])
             d["continues"] = [dict(id=name_piece(k), **v) for k, v in d["continues"].items()]
-        for p in [p for v in shown.values() for p in v["pieces"]] + d.get("continues", []):
+        if "pieces" in d.get("form", {}):
+            d["form"]["cuts"] = letter(d["form"]["cuts"])
+            d["form"]["pieces"] = [dict(id=name_piece(p.pop("name")), **p) for p in d["form"]["pieces"]]
+        for p in [p for v in shown.values() for p in v["pieces"]] + d.get("continues", []) + d.get("form", {}).get("pieces", []):
             if "branches" in p:
                 p["branches"] = sorted(ids[b] for b in p["branches"] if b in ids)
                 if not p["branches"]:
                     del p["branches"]
 with target.open("w", encoding="utf-8", newline="\n") as out:
+    used = {h["skill"] for data in result["specs"].values() for d in data.values() for p in [p for s in d["starts"].values() for p in s["pieces"]] + d.get("continues", []) + d.get("form", {}).get("pieces", []) for h in p.get("passive_hits", [])}
+    if used:
+        result["passives"] = {m: {"name": name_of(m), "damage": [[float(x[0]), x[1]] for x in damage_lines(m)]} for m in sorted(used)}
     top = {k: v for k, v in result.items() if k != "specs" and (k != "called" or any(v.values()))}
     out.write(json.dumps(top)[:-1] + ', "specs": {')
     for i, (spec, data) in enumerate(result["specs"].items()):

@@ -45,6 +45,11 @@ piece of its own. Those attacks have the number of the first skill, a line above
 percentages, and ask for the version to be usable; the version's tooltip has another
 damage. So their damage is read from the version's tooltip. No other class has this.
 
+A "Succession: ..." skill that nothing starts works much the same way: 8 skills hit with
+the Succession skill's damage, under its number or with a line above their own
+percentages, such as Ninja's Absolute: Crescent Slash and Drakania's Absolute: Azure
+Onslaught ([`classes.md`](classes.md), "Passives of Succession that do damage").
+
 Counted over every skill any attack of the 33 class files uses (client 3554,
 one-off): the highest line equals the number of different percentages for
 1,722 of 2,289 skills, is higher for 511 and lower for 56. Of the 268 higher
