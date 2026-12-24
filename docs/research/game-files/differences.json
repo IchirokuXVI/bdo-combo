@@ -6,12 +6,12 @@
   "2202 damage only in ours": "in no skill window of the game; its damage is a line of Equilibrium Break IV here",
   "2207 damage only in ours": "in no skill window of the game; its damage is a line of Thunder Storm III here",
   "notes": [
-   "Four skills throw or drop 5 to 7 attacks where the tooltip promises 2 hits: Sage's Thunder, Residual Lightning, Multiple Magic Arrows, Lightning Arrows. The magic arrows start at different places. How many can reach one enemy is not found in the files, so their number of hits is `unverified`."
+   "Sage's Thunder, Residual Lightning, Multiple Magic Arrows and Lightning Arrows launch 5 to 7 attacks for the tooltip's 2 hits. The count for one enemy leaves out the attacks marked `extra` (effects.md, \"How many attacks reach one enemy\"). Sage's Thunder and the version before Absolute: Multiple Magic Arrows were tried in the game on 2026-12-24: 2 hits each."
   ]
  },
  "maegu-succession": {
   "notes": [
-   "Prime: Fan of Flames has 5 attacks at one moment, with different reach and position; the tooltip promises 1 hit, 3 at most. How many of them can reach one enemy is not found in the files: `unverified`."
+   "Prime: Fan of Flames has 5 attacks at one moment for the tooltip's 1 hit, 3 at most. The count for one enemy leaves out the attacks marked `extra` (effects.md, \"How many attacks reach one enemy\"): 3. Not tried in the game."
   ]
  },
  "drakania-awakening": {
@@ -38,7 +38,7 @@
  },
  "berserker-awakening": {
   "notes": [
-   "Flow: Scatter Shot fires 15 pieces of shrapnel at once where the tooltip promises 1 hit, 3 at most. How many can reach one enemy is not found in the files, so their number of hits is `unverified`.",
+   "Flow: Scatter Shot fires 15 pieces of shrapnel at once for the tooltip's 1 hit, 3 at most. The count for one enemy leaves out the attacks marked `extra` (effects.md, \"How many attacks reach one enemy\"): 3. Not tried in the game.",
    "Absolute: Rock Smash: no attack in the class's file has the second damage line (560%, the dash). The dash has 5 attacks, with the first line.",
    "Absolute: Raging Thunder repeats up to 20 rounds; no way out of it into another skill with damage is found."
   ]
@@ -55,19 +55,19 @@
  },
  "witch-succession": {
   "notes": [
-   "Sage's Thunder, Residual Lightning, Lightning Arrows and Prime: Bolide of Destruction launch 4 to 7 attacks where the tooltip promises 2 or 3 hits. How many can reach one enemy is not found in the files, so their number of hits is `unverified`.",
+   "Sage's Thunder, Lightning Arrows and Prime: Bolide of Destruction launch 4 to 7 attacks for the tooltip's 2 or 3 hits. The count for one enemy leaves out the attacks marked `extra` (effects.md, \"How many attacks reach one enemy\"). Sage's Thunder was tried in the game on 2026-12-24: 2 hits.",
    "Prime: Blizzard: Storm: the 3223% of the tooltip (x6, 3 times) has no attack in the class's file."
   ]
  },
  "wizard-awakening": {
   "notes": [
-   "Residual Lightning and Multiple Magic Arrows launch 5 and 7 attacks where the tooltip promises 2 hits. How many can reach one enemy is not found in the files, so their number of hits is `unverified`.",
+   "Residual Lightning and Multiple Magic Arrows launch 5 and 7 attacks for the tooltip's 2 hits. The count for one enemy leaves out the attacks marked `extra` (effects.md, \"How many attacks reach one enemy\"). Not tried in the game with a Wizard.",
    "Bolide of Destruction: the 846% x3 is Marg's, done only while Marg or Arne is summoned. It is not among the attacks of the skill's own pieces."
   ]
  },
  "wizard-succession": {
   "notes": [
-   "Residual Lightning and Prime: Bolide of Destruction launch 5 and 4 attacks where the tooltip promises 2 and 3 hits. How many can reach one enemy is not found in the files, so their number of hits is `unverified`."
+   "Prime: Bolide of Destruction launches 4 attacks for the tooltip's 3 hits. The count for one enemy leaves out the attacks marked `extra` (effects.md, \"How many attacks reach one enemy\"). Not tried in the game."
   ]
  },
  "mystic-awakening": {
@@ -91,17 +91,17 @@
  },
  "ranger-awakening": {
   "notes": [
-   "Ultimate: Charging Wind fires 20 arrows for 1 hit, 10 at most, and Absolute: Descending Current 19 for 3. How many can reach one enemy is not found in the files, so their number of hits is `unverified`."
+   "Ultimate: Charging Wind fires 20 arrows, half of them `extra`: 10, the tooltip's most. Absolute: Descending Current matches its tooltip here (3 hits) but does **5** in the game (corrections.md)."
   ]
  },
  "ranger-succession": {
   "notes": [
-   "Ultimate: Charging Wind and Prime: Extreme Charging Wind fire 20 and 22 arrows for 1 hit, 10 or 11 at most. How many can reach one enemy is not found in the files, so their number of hits is `unverified`."
+   "Ultimate: Charging Wind and Prime: Extreme Charging Wind fire 20 and 22 arrows, half of them `extra`: 10 and 11, the tooltip's most. In the game Prime: Extreme Charging Wind did 5, 7 and at most 11 hits (corrections.md)."
   ]
  },
  "sage-succession": {
   "notes": [
-   "Prime: Atomagia has 10 attacks within 5 frames where the tooltip promises 1 hit. How many can reach one enemy is not found in the files, so their number of hits is `unverified`."
+   "Prime: Atomagia has 10 attacks that each seek an enemy; the tooltip promises 1 hit and at most 10 targets, so one is taken for one enemy (effects.md, \"How many attacks reach one enemy\"). Not tried in the game."
   ]
  },
  "sorceress-awakening": {
@@ -111,7 +111,7 @@
  },
  "archer-ascension": {
   "notes": [
-   "Absolute: Covering Fire has 10 attacks where the tooltip promises 2 hits. How many can reach one enemy is not found in the files, so their number of hits is `unverified`.",
+   "Absolute: Covering Fire has 10 attacks for the tooltip's 2 hits. The count for one enemy leaves out the attacks marked `extra` (effects.md, \"How many attacks reach one enemy\"). Not tried in the game.",
    "Breath of the Spirit repeats until a direction key is pressed or the weapon changes; no way straight into another skill is found."
   ]
  },

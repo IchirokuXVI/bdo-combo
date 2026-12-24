@@ -426,7 +426,7 @@ def piece_data(p, own, state=None, form_of=None):
     if shorter:
         out["cooldowns_cut"] = shorter
     done = lambda h: [float(x)] if form_of and (x := form_percent(h, form_of)) else []  # noqa: E731
-    found = [{"frame": h["frame"], "line": h["line"], **({"percent": done(h)} if form_of else {"percent": buff_damage(h)} if h["line"] == 255 else {"percent": [float(percent_of(h, h["skill"]))], "version": m} if (m := version_of(h)) else {}), "buffs": h["slots"], "pvp": h["pvp"]} for h in landing(p, own, state)]
+    found = [{"frame": h["frame"], "line": h["line"], **({"percent": done(h)} if form_of else {"percent": buff_damage(h)} if h["line"] == 255 else {"percent": [float(percent_of(h, h["skill"]))], "version": m} if (m := version_of(h)) else {}), "buffs": h["slots"], "pvp": h["pvp"], **{k: True for k in ("extra", "aimed") if h[k]}} for h in landing(p, own, state)]
     if found:
         out["hits"] = found
     if PLAYER.get("succession") and (added := passive_hits(p, own)):
@@ -715,7 +715,7 @@ for spec, numbers in specs.items():
             verdict, seen, by_summon = again if buffed else (verdict, seen, by_summon)
         # Then in any piece that hits under its number, and last as if every condition of an attack were met: a tooltip
         # may list two versions of the skill, of which this character has one.
-        elsewhere, versions = False, False
+        elsewhere, versions, single = False, False, False
         if verdict == "no":
             others = [*data[n]["starts"], *(x for x in starts.get(n, ()) if x in chart.by_name)]
             others += [p.name for p in on_foot if not re.search("^BT_Move_|MOVIE|Party", p.name, re.I) and any(h["skill"] in own and is_attack(h) for h in hits(p))]
@@ -727,8 +727,19 @@ for spec, numbers in specs.items():
                 again = by_line(n, dict.fromkeys(others))
                 PLAYER["any"] = False
                 versions = again[0] != "no"
+            single = False
+            if not elsewhere and not versions:  # last, what one enemy can be hit by
+                PLAYER["one enemy"] = True
+                for ways_in in (data[n]["starts"], dict.fromkeys(others)):
+                    alone = by_line(n, ways_in)
+                    if alone[0] != "no":
+                        again, single = alone, True
+                        break
+                PLAYER["one enemy"] = False
             AGAIN.clear()
-            if elsewhere or versions or not any(seen.values()):
+            if single:
+                verdict, seen, by_summon = again
+            elif elsewhere or versions or not any(seen.values()):
                 verdict, seen, by_summon = again
         if least in found.values():
             how = "same"
@@ -736,7 +747,7 @@ for spec, numbers in specs.items():
             how = "same, with a key held or pressed" if least in ways else "same, with every max used"
         elif verdict != "no":
             how = {"sum": "same, line by line", "max": "within the tooltip's max", "alone": "each tooltip line alone"}[verdict]
-            how += (", by its summon" if by_summon else "") + (", with a buff on" if buffed else ", over all its pieces" if elsewhere else ", over all its versions" if versions else "")
+            how += (", by its summon" if by_summon else "") + (", with a buff on" if buffed else ", over all its pieces" if elsewhere else ", over all its versions" if versions else ", on one enemy" if single else "")
         else:
             how = "NOT EXPLAINED" if any(seen.values()) else "NO ATTACK FOUND"
         if n in held:

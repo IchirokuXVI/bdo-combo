@@ -403,13 +403,21 @@ def last_frame(piece):
 
 def hits(piece):
     """Attack events: dicts with frame, type, skill, line, flags, stop, slots (buffs used against
-    monsters), pvp (against players), condition. A buff on the player himself is an event with flag 1."""
+    monsters), pvp (against players), condition. A buff on the player himself is an event with flag 1.
+
+    `extra`: bit 16 at the end of the block with the size and place of an attack. Of the skills that have such
+    attacks many equal their tooltip only without them, and none only with them: Lightning Arrows fires 7, 5 of
+    them extra, for 2 hits. `aimed`: one of many that each seek an enemy, such as Descending Current's 17
+    ("prioritizes and targets max 17 targets"). What the two mean is read from the tooltips, not from a name."""
     out = []
     for position, at, kind, sets, fields, function in piece.events():
         if kind not in (1, 3):
             continue
         first, last = hit(fields)
+        size = [f for f in fields if isinstance(f, bytes) and len(f) not in (220, 42)]
+        way = next((f for f in fields if isinstance(f, bytes) and len(f) == 220), bytes(220))
         out.append({
+            "extra": bool(size and size[-1] and size[-1][-1] & 16), "aimed": way[209] == 4,
             "frame": at, "type": kind, "skill": struct.unpack_from("<H", last, 6)[0], "line": last[32],
             "flags": u32(first), "stop": hit_stop(fields), "slots": [b for b in last[10:20] if b != 0xFF],
             "pvp": [b for b in last[21:31] if b != 0xFF], "sets": sets, "asks": sets, "function": function,
@@ -502,7 +510,7 @@ LEARNED = set()  # passives at their highest rank: a script may fill it
 # asked; "fixed": the skills that decide the spec; "class": the class number;
 # "cores": skill cores, of which a player picks one, so none counts as learned;
 # "buffed": are the buffs a condition asks for on? "any": does every condition count as met, but the own cooldown?
-PLAYER = {"knows": None, "fixed": set(), "cores": set(), "class": None, "buffed": False, "variables": {}, "begins": {}, "has": set()}
+PLAYER = {"knows": None, "fixed": set(), "cores": set(), "class": None, "buffed": False, "one enemy": False, "variables": {}, "begins": {}, "has": set()}
 
 
 def other_choice(condition):
@@ -696,8 +704,15 @@ def landing(piece, own=None, state=None):
         found = [{**h, "sets": []} for h in found]
     of = lambda flag: {(h["skill"], h["line"]) for h in found if h["flags"] == flag}  # noqa: E731
     thrice = of(16) & of(0x80300080) & of(512)
-    return [h for h in found if not (h["flags"] & 512 and (h["skill"], h["line"]) in thrice) and is_attack(h) and (h["line"] != 255 or buff_damage(h)) and h["frame"] >= piece.start
-            and (ready(h["sets"]) if own is None else is_own(h["skill"], own) and open_for(h["sets"], own))]
+    found = [h for h in found if not (h["flags"] & 512 and (h["skill"], h["line"]) in thrice) and is_attack(h) and (h["line"] != 255 or buff_damage(h)) and h["frame"] >= piece.start
+             and (ready(h["sets"]) if own is None else is_own(h["skill"], own) and open_for(h["sets"], own))]
+    if PLAYER["one enemy"]:  # without the extra attacks, and one of those that each seek an enemy
+        aimed = {}
+        for h in found:
+            if h["aimed"]:
+                aimed.setdefault((h["skill"], h["line"]), id(h))
+        found = [h for h in found if not h["extra"] and (not h["aimed"] or aimed[h["skill"], h["line"]] == id(h))]
+    return found
 
 
 def landed_before(pieces, index, frame, own=None):
