@@ -1,6 +1,6 @@
 # Maegu Awakening from the game's files
 
-Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`maegu-awakening.json`](maegu-awakening.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -58,6 +58,17 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
 
 Conditions that could not be judged, by the pairs that need them: `kind21?(1,0,0)` 275; `not learned(7388)` 43.
+
+## Left out
+
+49 skills of the class's windows are not used here. All are in `left_out` of the data file, with the reason:
+
+- 18: replaced by a later version, or the form or a stronger version of a skill
+- 17: Succession only
+- 8: nothing starts it: a passive or not in use
+- 6: a core: one is chosen, and none is taken as chosen
+
+Rage skills ("Black Spirit: ..."), not in this data: 7313 Black Spirit: Heavenward Dance I, 7314 Black Spirit: Heavenward Dance II, 7315 Black Spirit: Heavenward Dance III, 7316 Black Spirit: Heavenward Dance IV, 7317 Black Spirit: Absolute: Heavenward Dance, 7318 Black Spirit: Spirit Swirl I, 7319 Black Spirit: Spirit Swirl II, 7320 Black Spirit: Spirit Swirl III, 7321 Black Spirit: Spirit Swirl IV, 7323 Black Spirit: Absolute: Spirit Swirl, 7324 Black Spirit: Prime: Heavenward Dance, 7325 Black Spirit: Prime: Spirit Swirl I, 7326 Black Spirit: Prime: Spirit Swirl II, 7327 Black Spirit: Prime: Spirit Swirl III, 7373 Black Spirit: Emberclaw Finale I, 7374 Black Spirit: Emberclaw Finale II, 7375 Black Spirit: Emberclaw Finale III, 7376 Black Spirit: Emberclaw Torrent I, 7377 Black Spirit: Emberclaw Torrent II, 7378 Black Spirit: Emberclaw Torrent III, 7379 Black Spirit: Emberclaw Torrent IV, 7382 Black Spirit: Twirling Rhapsody, 7383 Black Spirit: Twirling Retreat, 7386 Black Spirit: Emberclaw Crush.
 
 ## Skills with damage
 
