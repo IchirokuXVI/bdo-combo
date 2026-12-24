@@ -7,6 +7,7 @@ import {
   applyKeys,
   applyQuickSlots,
   readQuickSlotKeys,
+  readSlots,
 } from './characterFile.ts'
 
 const key = (action: string, keyCode: number) =>
@@ -176,4 +177,17 @@ test('the key of quick slot 10 is read from QuickSlot0', () => {
     7: { keyCode: 55 },
     10: { keyCode: 48 },
   })
+})
+
+test('what a character has in its slots is read: skills, items, notes and keys', () => {
+  const text = characterFile().replace(
+    EMPTY_WITH_MEMO,
+    '\t<QuickSlotSkillData Key="2" SkillNo="222" SkillLevel="1" Position="0.250000 0.500000" KeyboardKey="51"/>',
+  )
+  const slots = readSlots(text)
+  // `SlotNo` 5 is slot 5; `Key` 2 and 4 are quick slots 3 and 5.
+  expect(slots?.cd).toEqual(new Map([[5, 333]]))
+  expect(slots?.qs).toEqual(new Map<number, number | 'item'>([[3, 222], [5, 'item']]))
+  expect(slots?.notes).toEqual(new Map([[333, 'S+F'], [444, 'Q']]))
+  expect(slots?.keys[7]).toEqual({ keyCode: 55 })
 })

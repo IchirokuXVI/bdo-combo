@@ -185,23 +185,8 @@
   position: absolute;
   display: flex;
   justify-content: center;
-  color: var(--color-text);
-  font-weight: var(--weight-500);
-  line-height: 1;
-  white-space: nowrap;
-  text-shadow:
-    0 0 0.14em var(--color-page),
-    0.07em 0 var(--color-page),
-    -0.07em 0 var(--color-page),
-    0 0.07em var(--color-page),
-    0 -0.07em var(--color-page),
-    0.07em 0.07em var(--color-page),
-    -0.07em 0.07em var(--color-page),
-    0.07em -0.07em var(--color-page),
-    -0.07em -0.07em var(--color-page);
+  @include slot-text;
   pointer-events: none;
-  // Its middle is 9.5 px under the slot where the text is 14 px.
-  transform: translateY(0.18em);
 }
 
 // The key of a quick slot, at the top of its icon as in the game (mock 54).
@@ -229,6 +214,12 @@
 
 .part {
   white-space: nowrap;
+}
+
+.details {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
 }
 
 .outside {

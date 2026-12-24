@@ -24,6 +24,7 @@ import {
 import { isInView, RATIO, type IconPosition } from '../../data/miniatureView.ts'
 import type { MiniatureView } from '../LayoutMiniature/LayoutMiniature.tsx'
 import { Screenshot } from '../Screenshot/Screenshot.tsx'
+import { Popover } from '../Popover/Popover.tsx'
 import { ScreenshotContext } from '../Screenshot/screenshotContext.ts'
 import { SkillIcon } from '../SkillIcon/SkillIcon.tsx'
 import styles from './LayoutView.module.scss'
@@ -37,6 +38,8 @@ export type ViewSlot = {
   skill?: string
   skillName?: string
   icon?: string
+  /** For a slot from the game with no skill to show: drawn as a tile with this. */
+  tile?: SlotTile
   /** In how many cooldown slots the skill is, when in more than one. */
   times?: number
   /** What to press for the skill of a cooldown slot, or the user's note. */
@@ -46,6 +49,13 @@ export type ViewSlot = {
   /** The icon's top-left corner from the screen centre, px at UI scale 1.00, touching spacing. */
   dx: number
   dy: number
+}
+
+/** What a slot shows in place of a skill: "C1", "Item", or nothing on an empty tile. */
+export type SlotTile = {
+  text: string
+  /** What it says of the slot, such as "Empty". */
+  label: string
 }
 
 /** What a slot's icon shows while a combo plays. */
@@ -88,6 +98,8 @@ export type LayoutViewProps = {
   grid?: boolean
   /** The text of each skill under its icon, at the size the game gives it. */
   texts?: boolean
+  /** Pointing at a slot shows its skill, its slot and its key. */
+  details?: boolean
   /** Slot name → what its icon shows while playing. */
   play?: Readonly<Record<string, SlotPlay>>
   /** The part of the screen shown, `null` for every slot, or the whole screen (decision 0046). */
@@ -182,6 +194,15 @@ function boxPlace(
   return { left: (left.covered < right.covered ? left : right).left, top }
 }
 
+/** Where the details of a slot go: beside it, toward the middle of the picture, which has room. */
+function detailsPlace(slot: IconPosition, view: MiniatureView, scale: number): CSSProperties {
+  const left = (slot.dx - view.x) * scale
+  const top = Math.max(BOX.edge, (slot.dy - view.y) * scale)
+  return left + (ICON * scale) / 2 < (view.width * scale) / 2
+    ? { left: left + ICON * scale + BOX.gap, top }
+    : { right: view.width * scale - left + BOX.gap, top }
+}
+
 /** A view `factor` times as wide, keeping the point at `(fx, fy)` (0 to 1 of the view) still. */
 function zoom(view: MiniatureView, factor: number, fx: number, fy: number): MiniatureView {
   const width = Math.min(MAX_WIDTH, Math.max(MIN_WIDTH, view.width * factor))
@@ -211,10 +232,20 @@ function slotLabel(slot: ViewSlot, texts: boolean, play?: SlotPlay) {
   // A skill with no icon has its code or number drawn: the label says what
   // is drawn, right after the slot's name, as the two are read on the icon.
   const drawn = slot.skill && !slot.icon && slot.skill !== slot.skillName ? `, ${slot.skill}` : ''
-  const name = `${slot.name}${drawn}, ${slot.skillName ?? 'no skill yet'}${hotkey}${text}${twice}`
+  const holds = slot.skillName ?? slot.tile?.label ?? 'no skill yet'
+  const name = `${slot.name}${drawn}, ${holds}${hotkey}${text}${twice}`
   if (play?.current) return `${name}, pressed now`
   if (play?.seconds !== undefined) return `${name}, ${play.seconds} s of cooldown left`
   return name
+}
+
+/** What pointing at a slot says: "Shadow Clone", then "Quick slot 3, key 3". */
+function SlotDetails({ slot }: { slot: ViewSlot }) {
+  const kind = slot.name.startsWith('Q') ? 'Quick slot' : 'Cooldown slot'
+  const where = `${kind} ${slot.name.slice(1)}${slot.hotkey ? `, key ${slot.hotkey}` : ''}`
+  return (
+    <Popover title={slot.skillName ?? slot.tile?.label ?? 'No skill yet'} lines={[where]} />
+  )
 }
 
 /**
@@ -227,7 +258,8 @@ function slotLabel(slot: ViewSlot, texts: boolean, play?: SlotPlay) {
  * the game. With `texts`, each skill's text is one whole line under its icon,
  * as in the game, under the icons of the slots it reaches. A quick slot shows its key
  * at the top of its icon, over the texts. Texts and keys are drawn at every
- * zoom, however small (decision 0046). It is 16:9, or with `fill` as large as
+ * zoom, however small (decision 0046). With `details`, pointing at a slot says
+ * what it holds. It is 16:9, or with `fill` as large as
  * the box it is in. With `editing`, every slot with no
  * key to show has its name, and each can be dragged, selected with a press,
  * and moved with the arrow keys. Use `LayoutMiniature` on a card.
@@ -238,6 +270,7 @@ export function LayoutView({
   spacing = { rows: 0, columns: 0 },
   grid = false,
   texts = false,
+  details = false,
   play = {},
   view,
   fill = false,
@@ -246,6 +279,7 @@ export function LayoutView({
 }: LayoutViewProps) {
   // The slot under the pointer, and where it would be saved if dropped now.
   const [held, setHeld] = useState<{ name: string; at: IconPosition }>()
+  const [pointed, setPointed] = useState<string>()
   const placed: ViewSlot[] = slots.map((slot) =>
     slot.name === held?.name ? { ...slot, ...held.at } : slot,
   )
@@ -537,6 +571,7 @@ export function LayoutView({
   const columnGap = GRID * (1 + spacing.columns / 100)
   const rowGap = GRID * (1 + spacing.rows / 100)
 
+  const detailed = details ? drawn.find(({ name }) => name === pointed) : undefined
   // The box goes away while a slot is dragged.
   const boxed = held ? undefined : drawn.find(({ name }) => name === editing?.selected)
 
@@ -618,7 +653,7 @@ export function LayoutView({
           'aria-label': slotLabel(slot, texts, state),
           className: [
             styles.slot,
-            !slot.skill && styles.empty,
+            !slot.skill && !slot.tile && styles.empty,
             state?.current && styles.current,
             editing && slot.name === marked && styles.selected,
           ]
@@ -638,10 +673,10 @@ export function LayoutView({
                 </span>{' '}
               </>
             )}
-            {slot.skill ? (
+            {slot.skill || slot.tile ? (
               // The game draws the icon at 40 px in the middle of its 50 px slot.
               <span className={styles.art}>
-                <SkillIcon code={slot.skill} src={slot.icon} size="fill" />
+                <SkillIcon code={slot.skill ?? slot.tile!.text} src={slot.icon} size="fill" />
               </span>
             ) : (
               editing && <PlusIcon aria-hidden weight="bold" className={styles.plus} />
@@ -683,7 +718,14 @@ export function LayoutView({
             </button>
           </div>
         ) : (
-          <span key={slot.name} {...shared} style={place(slot)} role="img">
+          <span
+            key={slot.name}
+            {...shared}
+            style={place(slot)}
+            role="img"
+            onPointerEnter={() => setPointed(slot.name)}
+            onPointerLeave={() => setPointed(undefined)}
+          >
             {content}
           </span>
         )
@@ -711,6 +753,11 @@ export function LayoutView({
               </span>
             ),
         )}
+      {detailed && scale > 0 && (
+        <div className={styles.details} style={detailsPlace(detailed, shown, scale)}>
+          <SlotDetails slot={detailed} />
+        </div>
+      )}
       {boxed && editing?.box && scale > 0 && (
         <div
           className={styles.box}

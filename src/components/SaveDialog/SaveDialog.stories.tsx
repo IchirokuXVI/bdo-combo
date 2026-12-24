@@ -2,7 +2,7 @@ import { expect, fn } from 'storybook/test'
 import preview from '../../../.storybook/preview'
 import { CLASS_SPECS } from '../../data/classes.ts'
 import type { NotSavedReason } from '../NotSavedMessage/NotSavedMessage.tsx'
-import { SaveDialog, type SaveTask } from './SaveDialog.tsx'
+import { SaveDialog, type GameSaveTask, type SaveTask } from './SaveDialog.tsx'
 
 // Made-up characters, as in the mocks: the app has none until the game's
 // folder can be read (decision 0033).
@@ -130,5 +130,95 @@ export const NotSaved = meta.story({
     await expect(canvas.getByRole('alert')).toHaveTextContent('Not saved')
     await expect(name).toHaveValue('Grind')
     await expect(args.onClose).not.toHaveBeenCalled()
+  },
+})
+
+const sampleA = {
+  id: 'A',
+  name: 'Sample Ninja A',
+  classes: [{ class: 'Ninja', spec: 'Succession' }],
+  help: () =>
+    '18 cooldown slots with their notes, and 13 quick slots with their keys. The item in Q14 is left out.',
+}
+const fromGame: GameSaveTask = {
+  kind: 'from game',
+  layout: 'General',
+  slots: 32,
+  character: sampleA,
+  classes: CLASS_SPECS,
+  start: { class: 'Ninja', spec: 'Succession' },
+}
+
+/** Mock 84: the character's skills go with the places, unless the user wants only the places. */
+export const FromTheGame = meta.story({
+  name: 'From the game',
+  args: { task: fromGame, characters: four },
+  play: async ({ args, canvas, userEvent }) => {
+    await expect(canvas.getByRole('checkbox', { name: 'Sample Ninja A' })).toBeChecked()
+    await expect(canvas.queryByRole('combobox', { name: 'Class' })).toBeNull()
+    await userEvent.click(canvas.getByRole('button', { name: 'Save to Library' }))
+    await expect(args.onSave).toHaveBeenLastCalledWith({
+      name: 'General',
+      characters: ['A'],
+      of: { class: 'Ninja', spec: 'Succession' },
+      part: 'skills',
+    })
+    await userEvent.click(canvas.getByRole('radio', { name: /^Only the places/ }))
+    await expect(canvas.getByRole('combobox', { name: 'Class' })).toBeVisible()
+    await userEvent.click(canvas.getByRole('button', { name: 'Save to Library' }))
+    await expect(args.onSave).toHaveBeenLastCalledWith({
+      name: 'General',
+      characters: ['A'],
+      of: { class: 'Ninja', spec: 'Succession' },
+      part: 'places',
+    })
+  },
+})
+
+/** Mock 83: a ready-made layout is saved as it is, or opened. */
+export const FromTheGameKnown = meta.story({
+  name: 'From the game, already in the app',
+  args: {
+    task: {
+      ...fromGame,
+      layout: 'Preset 1',
+      copyOf: { name: 'C1: community combo', class: 'Ninja' },
+      known: {
+        title: 'This layout is already in the app.',
+        text: 'It is the ready-made layout "C1: community combo", with 25% between rows. It is not in your Library.',
+        onOpen: fn(),
+      },
+    },
+    characters: four,
+  },
+  play: async ({ args, canvas, userEvent }) => {
+    await expect(canvas.queryByRole('radio')).toBeNull()
+    await userEvent.click(canvas.getByRole('button', { name: 'Save to Library' }))
+    await expect(args.onSave).toHaveBeenCalledWith({
+      name: 'C1: community combo',
+      characters: ['A'],
+    })
+  },
+})
+
+/** Mock 87, with no character chosen: nothing says the class, so it has to be chosen first. */
+export const FromTheGamePlaces = meta.story({
+  name: 'From the game, only the places',
+  args: {
+    task: { ...fromGame, character: undefined, start: undefined },
+    characters: four,
+  },
+  play: async ({ args, canvas, userEvent }) => {
+    const save = canvas.getByRole('button', { name: 'Save to Library' })
+    await expect(save).toBeDisabled()
+    await userEvent.click(canvas.getByRole('combobox', { name: 'Class' }))
+    await userEvent.click(canvas.getByRole('option', { name: 'Witch, Awakening' }))
+    await userEvent.click(canvas.getByRole('button', { name: 'Save to Library' }))
+    await expect(args.onSave).toHaveBeenCalledWith({
+      name: 'General',
+      characters: ['W'],
+      of: { class: 'Witch', spec: 'Awakening' },
+      part: 'places',
+    })
   },
 })

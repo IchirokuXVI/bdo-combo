@@ -1,6 +1,4 @@
 import {
-  ArrowsInIcon,
-  ArrowsOutIcon,
   CornersOutIcon,
   DotsThreeVerticalIcon,
   LockSimpleIcon,
@@ -20,6 +18,7 @@ import { StableLabel } from '../StableLabel/StableLabel.tsx'
 import { Stepper } from '../Stepper/Stepper.tsx'
 import { Toggle } from '../Toggle/Toggle.tsx'
 import { SPEEDS } from './usePlayClock.ts'
+import { ViewButtons } from './ViewButtons.tsx'
 import styles from './PlayBar.module.scss'
 
 /** What playing a combo needs. */
@@ -168,22 +167,6 @@ export function PlayBar({ play, layout, onClose }: PlayBarProps) {
     </>
   )
 
-  const viewButtons = layout && (
-    <>
-      <Button
-        kind="other"
-        aria-label="Show the whole screen"
-        title="Show the whole screen"
-        onClick={layout.onShowWholeScreen}
-      >
-        <ArrowsOutIcon weight="bold" />
-      </Button>
-      <Button kind="other" aria-label="Show every slot" title="Show every slot" onClick={layout.onResetView}>
-        <ArrowsInIcon weight="bold" />
-      </Button>
-    </>
-  )
-
   return (
     <div className={`${styles.bar} ${fullScreen ? styles.fullScreen : ''}`}>
       {play && (
@@ -272,7 +255,12 @@ export function PlayBar({ play, layout, onClose }: PlayBarProps) {
               onChange={layout.onTextsChange}
             />
           )}
-          {viewButtons}
+          {layout && (
+            <ViewButtons
+              onShowWholeScreen={layout.onShowWholeScreen}
+              onShowEverySlot={layout.onResetView}
+            />
+          )}
           {fullScreen ? (
             <Button kind="other" onClick={onClose}>
               Close

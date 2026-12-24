@@ -1,4 +1,8 @@
+@use '../../styles/mixins' as *;
+
 .miniature {
+  // The size of the texts is a share of its width.
+  container-type: inline-size;
   position: relative;
   overflow: hidden;
   aspect-ratio: 16 / 9;
@@ -14,6 +18,13 @@
   display: block;
   width: 80%;
   margin: 10%;
+}
+
+.text {
+  @include slot-text;
+  position: absolute;
+  display: flex;
+  justify-content: center;
 }
 
 .empty {

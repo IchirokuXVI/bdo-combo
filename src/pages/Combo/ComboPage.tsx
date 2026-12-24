@@ -11,6 +11,7 @@ import { ComboFigures, type Figures } from '../../components/ComboFigures/ComboF
 import { DamageChart, type ChartStep } from '../../components/DamageChart/DamageChart.tsx'
 import { Emblem, type EmblemProps } from '../../components/Emblem/Emblem.tsx'
 import { FullScreen } from '../../components/FullScreen/FullScreen.tsx'
+import { onPhone, TEXT_ROWS } from '../../components/FullScreen/fullScreenRules.ts'
 import type { KeyboardSetting } from '../../components/KeyDialog/KeyDialog.tsx'
 import type { MiniatureView } from '../../components/LayoutMiniature/LayoutMiniature.tsx'
 import { Dialog } from '../../components/Dialog/Dialog.tsx'
@@ -87,6 +88,8 @@ export type PageLayout = {
   id: string
   name: string
   class: string
+  /** The spacing it remembers: Rows and Columns start on it. None: on 0%. */
+  spacing?: Spacing
   slots: readonly ViewSlot[]
   /** Name of a cooldown slot → the text its skill shows, and the others it could. */
   texts: Readonly<Record<string, SkillText>>
@@ -228,12 +231,7 @@ export type ComboPageProps = ComboPageData & {
   onSpacingChange?: (spacing: Spacing) => void
 }
 
-/** With "Show skill inputs" on, Rows is at least this, % (decision 0046, point 6). */
-const TEXT_ROWS = 25
-
-/** A phone, also held sideways: its full screen opens showing every slot (decision 0046, point 3). */
-const onPhone = () =>
-  window.matchMedia('(max-width: 767px), (pointer: coarse) and (max-height: 767px)').matches
+const NO_SPACING: Spacing = { rows: 0, columns: 0 }
 
 const sameView = (a: MiniatureView, b: MiniatureView) =>
   a.x === b.x && a.y === b.y && a.width === b.width && a.height === b.height
@@ -287,7 +285,8 @@ export function ComboPage({
 }: ComboPageProps) {
   const own = editing?.kind === 'own' ? editing : undefined
   const clock = usePlayClock(combo?.figures.duration, startTime)
-  const [spacing, keepSpacing] = useState<Spacing>({ rows: 0, columns: 0 })
+  const start = layout?.spacing ?? NO_SPACING
+  const [spacing, keepSpacing] = useState<Spacing>(start)
   const setSpacing = (next: Spacing) => {
     keepSpacing(next)
     onSpacingChange?.(next)
@@ -328,6 +327,14 @@ export function ComboPage({
     setClockOf(combo?.id)
     clock.pause()
     clock.seek(0)
+  }
+
+  // Another layout starts on its own spacing. The copy that Unlock makes has
+  // the same one, so what the user set stays.
+  const [spacingOf, setSpacingOf] = useState(start)
+  if (start.rows !== spacingOf.rows || start.columns !== spacingOf.columns) {
+    setSpacingOf(start)
+    keepSpacing(start)
   }
 
   const unlocked = wantsUnlocked && layout ? own : undefined

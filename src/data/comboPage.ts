@@ -14,6 +14,7 @@ import { methodData, scoreCombo } from './dpsMethod.ts'
 import { skillIcon } from './icons.ts'
 import { noTimings } from './format.ts'
 import { shortInput } from './inputText.ts'
+import { ownSpacing, withSpacing } from './layoutSpacing.ts'
 import { cardLink, ownLinks } from './links.ts'
 import { duplicates, SLOTS_OF_EACH_KIND, slotName, type SlotKind } from './layoutEditing.ts'
 import { keyLabel } from './quickSlotKeys.ts'
@@ -295,7 +296,8 @@ function skillChoices(source: ComboSource): SkillChoice[] {
 }
 
 /** A layout as the page shows it, with the inputs of the link it is shown with. */
-function pageLayout(source: ComboSource, layout: Layout, link?: Link): PageLayout {
+function pageLayout(source: ComboSource, saved: Layout, link?: Link): PageLayout {
+  const layout = withSpacing(saved)
   const context: Context = { source, layout, link }
   const twice = duplicates(layout)
   const texts: Record<string, SkillText> = {}
@@ -322,6 +324,7 @@ function pageLayout(source: ComboSource, layout: Layout, link?: Link): PageLayou
     id: layout.id,
     name: layout.name,
     class: layout.class,
+    spacing: ownSpacing(saved),
     slots,
     texts,
     cooldownSlots: slotList(context, 'cd'),

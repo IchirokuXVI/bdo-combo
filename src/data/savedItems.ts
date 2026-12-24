@@ -16,6 +16,7 @@ import {
 } from './researchData.ts'
 import { applyFacts, cannotApply, type ApplyLayout } from './applyLayout.ts'
 import { duplicates } from './layoutEditing.ts'
+import { ownSpacing, withSpacing } from './layoutSpacing.ts'
 import { cardLink, isSavedId, ownLinks } from './links.ts'
 import { nameOrClass, type Character } from './knownCharacters.ts'
 import { classSkills, skillNames, slotSeq, type SkillTable } from './skillVersions.ts'
@@ -146,13 +147,14 @@ function layoutOf(
 
 /**
  * A ready-made or saved layout as Apply layout needs it, such as the one a
- * page shows: its texts are those the picture draws (decision 0052).
+ * page shows: its texts are those the picture draws (decision 0052), and its
+ * places have no spacing in them: the user chooses it there.
  */
 export function layoutById(id: string, layouts: LayoutsFile['layouts']): ApplyLayout | undefined {
   const layout = layouts.find((one) => one.id === id)
   return (
     layout && {
-      layout: { ...layout, inputs: drawnInputs(layout) },
+      layout: { ...withSpacing(layout), inputs: drawnInputs(layout) },
       skills: sourceFor(layout.class, layout.spec).file.skills,
     }
   )
@@ -192,6 +194,7 @@ export function libraryItems(
     const key =
       kind === 'combo' ? `combo:${comboId({ saved: id })}` : `layout:${layoutId({ saved: id })}`
     const applied = layoutOf(item, layoutsFile)
+    const own = applied && layoutsFile.layouts.find((one) => one.id === applied.layout.id)
     return {
       ...cards.get(key)!,
       recordId: id,
@@ -199,6 +202,7 @@ export function libraryItems(
         layout: applied.layout.name,
         ...(kind === 'combo' && { from: data.name }),
         facts: applyFacts(applied),
+        spacing: own && ownSpacing(own),
         cannot: cannotApply(
           applied,
           sourceFor(applied.layout.class, applied.layout.spec, savedSources).names,

@@ -2,6 +2,7 @@ import { useEffect, useMemo } from 'react'
 import { useNavigate, useSearchParams } from 'react-router'
 import { browseItems, NUMBER_CLASSES } from '../../data/browse.ts'
 import { CLASSES } from '../../data/classes.ts'
+import { layoutPageData } from '../../data/comboPage.ts'
 import { keepSearch } from '../../data/lastSearch.ts'
 import { saveShipped } from '../../data/savedActions.ts'
 import { useCharacters } from '../../data/foundCharacters.ts'
@@ -69,6 +70,7 @@ export function BrowseRoute() {
   return (
     <BrowsePage
       items={items}
+      layoutOf={({ id }) => layoutPageData(id)?.layout ?? undefined}
       classes={classes}
       filters={readFilters(params)}
       // A filter replaces the address rather than adding a step to Back.

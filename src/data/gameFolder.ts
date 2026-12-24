@@ -13,7 +13,13 @@ import {
 } from './folderCopy.ts'
 import { findClass, loadSkillClasses } from './characterClass.ts'
 import { keepFound } from './foundCharacters.ts'
-import { readScreen, type Screen } from './accountFile.ts'
+import {
+  readPlaces,
+  readScreen,
+  type GameLayout,
+  type GamePlace,
+  type Screen,
+} from './accountFile.ts'
 import { newTexts, type ApplyChoices, type ApplyLayout } from './applyLayout.ts'
 import {
   readGameFile,
@@ -28,6 +34,7 @@ import {
   gameOption,
   isGameFolder,
   readCharacters,
+  readCharacterSlots,
   readFace,
   readKeys,
   readSlotKeys,
@@ -224,6 +231,31 @@ export const gameFace = (number: string) => readFace(game!, number)
 export const gameKeys = (character: GameCharacter) => readKeys(game!, character)
 /** The quick slot keys of one character, for Import my keybinds. It reads and never writes. */
 export const gameSlotKeys = (character: GameCharacter) => readSlotKeys(game!, character)
+/** What one character has in its slots, for the layouts from the game. It never writes. */
+export const gameSlots = (character: GameCharacter) => readCharacterSlots(game!, character)
+
+/** The layouts of one account, or why its file cannot be used. */
+export type AccountLayouts = {
+  account: string
+  layouts: Record<GameLayout, GamePlace[]> | { refused: string }
+}
+
+/**
+ * The layouts of each account, the one played last first (decision 0054). It
+ * never writes, and what Apply layout read stays as it was.
+ */
+export async function gameLayouts(): Promise<AccountLayouts[]> {
+  const option = await gameOption(game!)
+  const screen = option === undefined ? undefined : readScreen(option)
+  const accounts = [...(await readAccounts())].sort(([, a], [, b]) => b.modified - a.modified)
+  return accounts.map(([account, { text }]) => ({
+    account,
+    layouts: screen
+      ? readPlaces(text, screen)
+      : { refused: 'GameOption.txt does not say the size of the screen.' },
+  }))
+}
+
 export const keptSnapshots = async (): Promise<KeptSnapshot[]> => (await openData()).readSnapshots()
 
 // ------------------------------------------------------ applying a layout

@@ -8,8 +8,8 @@ import { miniatureView, RATIO, type IconPosition } from './miniatureView.ts'
 import { withKey, type SlotKey } from './quickSlotKeys.ts'
 import type { Layout, LayoutSlot } from './researchData.ts'
 
-/** The slots of a layout, the texts of its skills and its keys: the part of it that editing changes. */
-export type LayoutSlots = Pick<Layout, 'cd' | 'qs' | 'inputs' | 'keys'>
+/** The slots of a layout, the texts of its skills, its keys and its spacing: the part of it that editing saves. */
+export type LayoutSlots = Pick<Layout, 'cd' | 'qs' | 'inputs' | 'keys' | 'spacing'>
 
 /** A cooldown slot or a quickslot. */
 export type SlotKind = 'cd' | 'qs'
