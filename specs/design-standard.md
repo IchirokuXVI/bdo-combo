@@ -1,7 +1,7 @@
 # Design standard
 
 Status: accepted
-Last updated: 2026-12-22
+Last updated: 2026-12-24
 
 The parts and rules every screen is built from
 ([decision 0019](decisions/0019-one-design-standard.md)). Drawn as screen 27 in
@@ -10,7 +10,8 @@ values came from the agent and were approved with the mocks, as the target
 for development, on 2026-12-17. The folder bar, character card and the lists of
 changes and earlier versions were approved with mocks 38 to 52 on 2026-12-19,
 and the parts for quick slot keys with mocks 54 to 57 on 2026-12-20. The
-owner approved mocks 69 to 75 on 2026-12-22, 69 with changes to its texts.
+owner approved mocks 69 to 75 on 2026-12-22, 69 with changes to its texts,
+and the parts for the Skills page with mocks 88 to 96 on 2026-12-24.
 
 ## Colours
 
@@ -79,7 +80,7 @@ Every page has it; the full screen view does not.
 
 | Part | Look |
 |---|---|
-| Navbar | raised bar, 64 px high, pages in the centre, double line under it; on a phone the pages are in a second row |
+| Navbar | raised bar, 64 px high, pages in the centre, double line under it; on a phone the pages are in a second row, with 4 px at each side of a name so that four fit |
 | Current page | light text, amber glow, amber diamond on the line |
 | Page under the pointer | light text, grey diamond (`#A9B8B0`) |
 | Emblem | three diamonds, sides of 36, 50 and 36 px, left of the title |
@@ -91,7 +92,7 @@ Every page has it; the full screen view does not.
 | Page | Emblem shows |
 |---|---|
 | Combo | its first three different skills, the first one in the middle |
-| Browse, Library, builder, design standard | the page's own symbol in the middle, an ornament on each side |
+| Browse, Library, builder, Skills, design standard | the page's own symbol in the middle, an ornament on each side |
 | Layout with no combo | the layout symbol |
 
 A long title is cut with dots; on a phone it wraps. Nothing but the current
@@ -128,7 +129,7 @@ page and the current tab gets an amber diamond.
 | Popover | light box (text fill, page-coloured text, panel corners), a skill icon if it is about a skill, then lines of text, the first one weight 600 | details of what the pointer or the keys are on |
 | Info icon | icon (16, quiet text, light under the pointer) in a 44 px square right of a setting, with no outline. It opens a popover under the setting, 400 px wide or as wide as a phone allows, its sentences 8 px apart | details of a setting that are too long for its help line |
 | Stepper | label on top, as a field; then one outlined box: minus, the value (18, title font), plus, each button 44 x 44 | a number changed in fixed steps, such as Rows and Columns spacing |
-| Slider | a track with the amber accent, 44 px high, its value beside it (18, title font) | a position along a time, such as the play position |
+| Slider | a track with the amber accent, 44 px high, its value beside it (18, title font) | a position along a time, such as the play position; the attack speed on the Skills page |
 | Figures row | the main number (40, title font) and the other numbers (28), each with its label in quiet text under it | a combo's DPS, duration, total damage and skills |
 | Chart bar | border-coloured bar, its width a time and its height a value, a page-coloured line between bars; the current one amber, the one under the pointer or keys text-coloured; an amber line 2 px wide at the play position | the damage chart of the Combo tab |
 | Table of steps | labels 14 in quiet text over a border-coloured line; rows split by raised lines; numbers right-aligned; the current row has the line colour | the steps of a combo |
@@ -142,6 +143,10 @@ page and the current tab gets an amber diamond.
 | Folder bar | panel, 72 px high or more: a folder symbol (32), the state in weight 600, a note line (14, quiet text), and at most one button at its end, at least 180 px wide. A light outline when the user has to do something | the copy in the game's folder, at the top of the Library |
 | Character card | raised box in a wide dialog; the face picture on the left (112 x 144, on a phone 88 x 113, corner 4; a dashed outline with no picture), then the Name field, and Class and Spec side by side (on a phone under the picture, one over the other); under them a line (14, quiet text; text colour when the class is missing) | one character in Characters |
 | List of changes | rows split by lines; a number (28, title font), what happens in weight 500, then the names (14, quiet text) | what Restore and Import will do |
+| Skill list | panel 296 px wide: a search field, then rows 56 px high or more with the icon (32), the name and a line (14, quiet text), split by raised lines; the current row has the line colour and weight 500. It scrolls on its own. On a phone, the whole width | the skills of a class |
+| Changed mark | a pencil (16) in the text colour, always with the word "Changed", "Left out" or "Added", or beside a figure with "Read automatically: <value>" (14) under it. Never the accent colour | a value or a skill we corrected by hand |
+| Change box | raised box, panel corners: the changed mark in weight 600, the reason, then label and value pairs, the labels 160 px wide in quiet text | the details of a change |
+| Cancel timeline | frames along the top (14, quiet text), a line every 30 frames (60 on a phone); the pieces as border-coloured bars 24 px high; each hit a text-coloured line 3 px wide, down through the rows; then one row per frame at which skills can start: a bar from that frame to the end, with the frame (18, title font) and the skills. A solid bar on the line colour when all hits have landed, a dashed outline when hits are lost. On a phone the text is above the bar. The tables under it hold the same facts | the frames of one start of a skill |
 | List of earlier versions | rows split by lines, 60 px high; date and time, a note line (14, quiet text), Restore at the end | Backups |
 
 ## Rules
@@ -171,3 +176,5 @@ Mocks 1 to 37 passed the colour, size and main button checks on 2026-12-17.
 Mocks 38 to 52 passed the colour, text size, button height, main button and sideways
 scroll checks on 2026-12-19 (`computed`). Mocks 54 to 57 passed them at 1440 px on
 2026-12-20 (`computed`); at 390 px they are not used, a layout is not edited there.
+Mocks 88 to 96 passed the text size, button height and sideways scroll checks at
+their own width on 2026-12-24 (`computed`).
