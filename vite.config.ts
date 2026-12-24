@@ -63,10 +63,6 @@ export default defineConfig({
         ],
         test: {
           name: 'storybook',
-          // A story of a class waits for its skill table, its tooltips and its
-          // game-file data, each fetched when needed: up to 20 s each on the
-          // runner of the checks, more together than the default 15 s.
-          testTimeout: 60000,
           browser: {
             enabled: true,
             headless: true,
