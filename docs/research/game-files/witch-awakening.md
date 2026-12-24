@@ -13,8 +13,8 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 |---|---|
 | active skills | 65 |
 | with damage | 37 |
-| hits explained | 33 |
-| hits not explained | 4 |
+| hits explained | 37 |
+| hits not explained | 0 |
 | with ways into other skills | 37 |
 | starts | 45 |
 | pairs "start of A into B" with a way in | 847 |
@@ -30,7 +30,7 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 565 the same; 0 only in the game, 3 only in ours |
 | key lines | 212 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 36 in both; 1 only here, 24 only in ours |
-| hits against the tooltip | 22 same; 5 same, with a key held or pressed; 5 each tooltip line alone; 4 not explained; 1 within the tooltip's max, by its summon |
+| hits against the tooltip | 22 same; 5 same, with a key held or pressed; 5 each tooltip line alone; 4 same, line by line, on one enemy; 1 within the tooltip's max, by its summon |
 | the time rule against the lengths stored in the class's file | 4294 of 4298 directly, 4 more when counted in steps of 1/100 s; 61 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 34319 of 134286: kind 21 33190, kind 26 800, word 216 329 |
 
@@ -66,10 +66,6 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 2207 | Flow: Rage Tett | damage only in ours | | in no skill window of the game; its damage is a line of Thunder Storm III here |
 | 6773 | Earth's Calling | damage only in ours | | no key starts it: Fissure Wave IV does; in the data under `called`, hits within the tooltip's max |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
-| 2752 | Sage's Thunder | hits | tooltip 3217% x2; found 3217%: 7 | **unexplained** |
-| 3134 | Absolute: Residual Lightning | hits | tooltip 3313% x2, 1325% x2; found 3313%: 5; 1325%: 2 | **unexplained** |
-| 3140 | Absolute: Multiple Magic Arrows | hits | tooltip 4788% x2; found 4788%: 7 | **unexplained** |
-| 4049 | Lightning Arrows | hits | tooltip 4036% x2; found 4036%: 7 | **unexplained** |
 
 Conditions that could not be judged, by the pairs that need them: `not learned(2169)` 24; `buff(1001,0,0)` 22.
 
@@ -88,7 +84,7 @@ Rage skills ("Black Spirit: ..."), not in this data: 3681 Black Spirit: Equilibr
 
 ## Notes
 
-- Four skills throw or drop 5 to 7 attacks where the tooltip promises 2 hits: Sage's Thunder, Residual Lightning, Multiple Magic Arrows, Lightning Arrows. The magic arrows start at different places. How many can reach one enemy is not found in the files, so their number of hits is `unverified`.
+- Sage's Thunder, Residual Lightning, Multiple Magic Arrows and Lightning Arrows launch 5 to 7 attacks for the tooltip's 2 hits. The count for one enemy leaves out the attacks marked `extra` (effects.md, "How many attacks reach one enemy"). Sage's Thunder and the version before Absolute: Multiple Magic Arrows were tried in the game on 2026-12-24: 2 hits each.
 
 ## Skills with damage
 
@@ -108,20 +104,20 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 2192 | Thunder Storm III | 6 | 8283% x2, 2563% x2, 2563% x4 | each tooltip line alone | 353 |
 | 2196 | Voltaic Pulse IV | 6 | 5859% x2, 5859% x2, 5859% x2 | each tooltip line alone | 291 |
 | 2199 | Yoke of Ordeal III | 11 | 5025% x1, 5025% x1, 5025% x4, 5025% x4 | each tooltip line alone | 312, 302 |
-| 2752 | Sage's Thunder | 7 | 3217% x2 | not explained | 152 |
+| 2752 | Sage's Thunder | 7 | 3217% x2 | same, line by line, on one enemy | 152 |
 | 2825 | Swift Earthquake | 20 | 1280% x6 | same | 305 |
 | 2826 | Trembling Thunder | 20 | 6342% x2 | same | 274 |
 | 3130 | Absolute: Earthquake | 20 | 2436% x6 | same | 429 |
 | 3131 | Absolute: Meteor Shower | 30 | 2930% x2, 3200% x2 | same, with a key held or pressed | 190 |
 | 3132 | Absolute: Fireball | 3 | 1838% x2 | same, with a key held or pressed | 182 |
 | 3133 | Absolute: Lightning | 5 | 1731% x2 | same | 203 |
-| 3134 | Absolute: Residual Lightning | 10 | 3313% x2, 1325% x2 | not explained | 238 |
+| 3134 | Absolute: Residual Lightning | 10 | 3313% x2, 1325% x2 | same, line by line, on one enemy | 238 |
 | 3135 | Absolute: Lightning Chain | 0 | 860% x3 | same | 256 |
 | 3136 | Absolute: Lightning Storm | 11 | 2413% x2 | same | 146 |
 | 3137 | Absolute: Freeze | 6 | 1365% x2 | same | 182 |
 | 3138 | Absolute: Frigid Fog | 12 | 1451% x2 | same | 148 |
 | 3139 | Absolute: Blizzard | 60 | 3048% x6 | same | 179 |
-| 3140 | Absolute: Multiple Magic Arrows | 3 | 4788% x2 | not explained | 200 |
+| 3140 | Absolute: Multiple Magic Arrows | 3 | 4788% x2 | same, line by line, on one enemy | 200 |
 | 3141 | Absolute: Concentrated Magic Arrow | 3 | 1450% x2 | same, with a key held or pressed | 123 |
 | 3143 | Absolute: Fireball Explosion | 11 | 2980% x2 | same | 206 |
 | 3144 | Absolute: Dagger Stab | 10 | 1525% x2 | same | 184, 140 |
@@ -129,7 +125,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 3232 | Absolute: Staff Attack | 0 | 1889% x1, 1889% x1, 1889% x1 | same, with a key held or pressed | 166 |
 | 3559 | Godslayer: Force Palm | 120 | 16889% x1, 16889% x2 | same | 540 |
 | 4048 | Mana Arrows | 18 | 2592% x2, 1616% x2 | same | 92 |
-| 4049 | Lightning Arrows | 20 | 4036% x2 | not explained | 210 |
+| 4049 | Lightning Arrows | 20 | 4036% x2 | same, line by line, on one enemy | 210 |
 | 6140 | Elvia: Ruinous Light | 15 | 4590% x5 | same | 250 |
 | 6462 | Lightning Blast | 7 | 8802% x2 | same | 192, 185 |
 | 6774 | Barrage of Lightning | 11 | 10080% x2 | same | 228 |
