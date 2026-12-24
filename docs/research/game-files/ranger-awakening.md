@@ -13,8 +13,8 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 |---|---|
 | active skills | 68 |
 | with damage | 45 |
-| hits explained | 43 |
-| hits not explained | 2 |
+| hits explained | 45 |
+| hits not explained | 0 |
 | with ways into other skills | 45 |
 | starts | 78 |
 | pairs "start of A into B" with a way in | 1497 |
@@ -30,7 +30,7 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 605 the same; 15 only in the game, 15 only in ours |
 | key lines | 213 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 44 in both; 1 only here, 18 only in ours |
-| hits against the tooltip | 21 same; 12 same, with a key held or pressed; 4 same, line by line; 4 same, with every max used; 2 not explained; 1 same, line by line, over all its pieces; 1 within the tooltip's max, over all its pieces |
+| hits against the tooltip | 21 same; 12 same, with a key held or pressed; 4 same, line by line; 4 same, with every max used; 1 within the tooltip's max, on one enemy; 1 same, line by line, over all its pieces; 1 within the tooltip's max, over all its pieces; 1 same, line by line, on one enemy |
 | the time rule against the lengths stored in the class's file | 4212 of 4216 directly, 4 more when counted in steps of 1/100 s; 40 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 5534 of 141038: kind 21 4031, word 216 1501, word 246 2 |
 
@@ -57,8 +57,6 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 1257 | Evasive Explosion Shot III | damage only in ours | | replaced here by 2863 Absolute: Evasive Explosion Shot |
 | 1367 | Descending Current V | damage only in ours | | replaced here by 2866 Absolute: Descending Current |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
-| 375 | Ultimate: Charging Wind | hits | tooltip 395% x1, 813% x2; found 395%: 20; 813%: 2 | **unexplained** |
-| 2866 | Absolute: Descending Current | hits | tooltip 2360% x2, 2360% x1; found 2360%: 19 | **unexplained** |
 
 Left out of the table: 15 lines that differ by an "x" the website dropped.
 
@@ -79,7 +77,7 @@ Attacks in the class's file whose number is no skill above: 10124 Charge (15).
 
 ## Notes
 
-- Ultimate: Charging Wind fires 20 arrows for 1 hit, 10 at most, and Absolute: Descending Current 19 for 3. How many can reach one enemy is not found in the files, so their number of hits is `unverified`.
+- Ultimate: Charging Wind fires 20 arrows, half of them `extra`: 10, the tooltip's most. Absolute: Descending Current matches its tooltip here (3 hits) but does **5** in the game (corrections.md).
 
 ## Skills with damage
 
@@ -88,7 +86,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | skill | name | cooldown | damage | hits | frames of each start |
 |---|---|---|---|---|---|
 | 321 | Evasive Landing Shot III | 5 | 2436% x2 | same | 96 |
-| 375 | Ultimate: Charging Wind | 5 | 395% x1, 813% x2 | not explained | 114 |
+| 375 | Ultimate: Charging Wind | 5 | 395% x1, 813% x2 | within the tooltip's max, on one enemy | 114 |
 | 1390 | Moving Shot III | 0 | 1072% x1 | same | 40 |
 | 1448 | Ultimate: Blasting Gust | 0 | 515% x1, 1123% x1 | same, line by line | 45 |
 | 1860 | Wailing Wind IV | 7 | 6100% x2 | same | 149, 130, 128, 151 |
@@ -122,7 +120,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 2863 | Absolute: Evasive Explosion Shot | 9 | 1245% x2, 996% x2 | same, with a key held or pressed | 90, 97, 136, 97, 91, 108, 94 |
 | 2864 | Absolute: Round Kick | 0 | 1205% x2, 1205% x1 | same, with a key held or pressed | 83, 84 |
 | 2865 | Absolute: Blasting Gust | 7 | 907% x2 | same | 88, 44, 74, 92, 46 |
-| 2866 | Absolute: Descending Current | 7 | 2360% x2, 2360% x1 | not explained | 140 |
+| 2866 | Absolute: Descending Current | 7 | 2360% x2, 2360% x1 | same, line by line, on one enemy | 140 |
 | 2867 | Absolute: Dagger of Protection | 0 | 757% x1, 757% x2, 757% x1, 2180% x1 | same, with a key held or pressed | 97, 79, 100 |
 | 2868 | Absolute: Pinpoint | 0 | 1440% x1 | same | 64 |
 | 3559 | Godslayer: Force Palm | 120 | 16889% x1, 16889% x2 | same | 443 |
