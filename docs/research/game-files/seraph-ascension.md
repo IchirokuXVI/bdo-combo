@@ -1,6 +1,6 @@
 # Seraph Ascension from the game's files
 
-Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`seraph-ascension.json`](seraph-ascension.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -63,6 +63,15 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 Conditions that could not be judged, by the pairs that need them: `buff(4558,0,0)` 1243; `buff(4568,0,0)` 812; `not buff(4558,0,0)` 274; `buff(4588,0,0)` 136; `not buff(4568,0,0)` 126; `kind21?(1,0,0)` 102; `buff(4598,0,0)` 68; `not learned(9784)` 33; `not buff(4568,0,0) and not usable(9796,0,0) and rage mode and rage points(4,10000,0) and rage skill usable(9723,0,0)` 30; `rage mode and rage points(4,20000,0) and rage skill usable(9747,0,0)` 26; `kind21?(1,0,0) and not buff(4558,0,0)` 20; `buff(4558,0,0) and rage mode and rage points(4,20000,0) and rage skill usable(9829,0,0)` 14; 3 more.
 
 Leaps, taken to land on level ground: 9739 Absolute: Culling the Dead, 9787 Sacra: Culling the Dead IV, 9833 Purga: Raining Curses IV, 9851 Horizon Cleave.
+
+## Left out
+
+29 skills of the class's windows are not used here. All are in `left_out` of the data file, with the reason:
+
+- 19: replaced by a later version, or the form or a stronger version of a skill
+- 10: nothing starts it: a passive or not in use
+
+Rage skills ("Black Spirit: ..."), not in this data: 9839 Black Spirit: Poena Divina I, 9840 Black Spirit: Poena Divina II, 9841 Black Spirit: Poena Divina & Piercing Despair III, 9842 Black Spirit: Poena Divina & Piercing Despair IV, 9843 Black Spirit: Grave Sundering I, 9844 Black Spirit: Grave Sundering II, 9845 Black Spirit: Grave Sundering & Bursting Rancor III, 9846 Black Spirit: Grave Sundering & Bursting Rancor IV.
 
 ## Notes
 
