@@ -88,8 +88,8 @@ export type MethodSource = {
   base: (skill: string) => number | undefined
   /** The skill's own Critical Hit Rate bonus, 0 to 1. */
   critBonus: (skill: string) => number
-  /** Which typed AP buff counts for it, besides All AP; none when it is not known. */
-  apType: (skill: string) => SkillEntry['type'] | undefined
+  /** Which typed AP buff counts for it, besides All AP: one type, `every` for all three, or none. */
+  apType: (skill: string) => SkillEntry['type'] | 'every' | undefined
   /** The skill a cooldown is kept for: the skill it is a part of, or itself. */
   whole: (skill: string) => string
   /** Seconds; none when it is not known. */
@@ -571,7 +571,13 @@ export function scoreCombo(
       CRIT_DAMAGE + given(up, 'crit_damage'),
     )
     const type = source.apType(skill)
-    const ap = given(up, 'all_ap') + (type ? given(up, `${type}_ap`) : 0)
+    const typed =
+      type === 'every'
+        ? given(up, 'melee_ap') + given(up, 'ranged_ap') + given(up, 'magic_ap')
+        : type
+          ? given(up, `${type}_ap`)
+          : 0
+    const ap = given(up, 'all_ap') + typed
     const apGain = tooWeak
       ? 1
       : netAp(player.totalAp + ap, player.zone, shredOf(up)) / netAp(player.totalAp, player.zone)

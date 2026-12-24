@@ -59,6 +59,17 @@ describe('a class from the game\'s files', () => {
     expect(result.steps[0].damage).toBeCloseTo(24316.5, 3)
   })
 
+  it('counts a typed AP buff for the next skill of the class', () => {
+    // Tamer Awakening: Moonlight Strike III (1932) gives "Magic AP +28 for
+    // 10 sec when using the skill". Horror Slam (2741), "5679% x2", critical
+    // +100%, played to its end after it, with 2220 AP in Hermesia (reduction
+    // 1975): 5679 x 2 x 2.795 x (2220 + 28 - 1975) / (2220 - 1975)
+    //   = 31745.61 x 273 / 245 = 35373.68, not 31745.61 (effects.md, "Which
+    // skills a typed AP buff raises").
+    const result = scoreCombo(own('1932 2741'), data(tamerFile, 'tamer-awakening'))
+    expect(result.steps[1].damage).toBeCloseTo(35373.68, 1)
+  })
+
   it('breaks where the files give no way out into the next skill', () => {
     // Hashashin Succession: no start of Sand Tornado (6118) has a way out
     // into any skill, so nothing can follow it.
