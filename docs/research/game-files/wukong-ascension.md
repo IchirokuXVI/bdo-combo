@@ -1,6 +1,6 @@
 # Wukong Ascension from the game's files
 
-Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`wukong-ascension.json`](wukong-ascension.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -75,6 +75,18 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 Conditions that could not be judged, by the pairs that need them: `sub resource(4,40,0)` 200; `buff(12889,0,0) and sub resource(4,1,0)` 200; `not buff(12889,0,0) and sub resource(4,40,0)` 3; `sub resource(4,1,0)` 2; `not buff(12889,0,0) and not buff(13262,0,0) and sub resource(4,40,0)` 1.
 
 Leaps, taken to land on level ground: 9614 Buddha's Finger III, 9658 Soaring Nimbus.
+
+## Left out
+
+22 skills of the class's windows are not used here. All are in `left_out` of the data file, with the reason:
+
+- 13: replaced by a later version, or the form or a stronger version of a skill
+- 8: nothing starts it: a passive or not in use
+- 1: nothing starts it, but its tooltip has damage; no attack in the whole file has its number
+
+With damage in the tooltip, but nothing starts them: 9601 Celestial Nectar (no attack in the whole file has its number).
+
+Rage skills ("Black Spirit: ..."), not in this data: 9648 Black Spirit: Tormenting Spike I, 9649 Black Spirit: Tormenting Spike II, 9650 Black Spirit: Tormenting Spike III, 9651 Black Spirit: Monkey See, Monkey Do, 9652 Black Spirit: Buddha's Finger, 9653 Black Spirit: Scorch It All!, 9654 Black Spirit: Upheaval.
 
 ## Notes
 
