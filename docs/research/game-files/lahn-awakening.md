@@ -1,6 +1,6 @@
 # Lahn Awakening from the game's files
 
-Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`lahn-awakening.json`](lahn-awakening.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -11,14 +11,14 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 
 | | |
 |---|---|
-| active skills | 71 |
-| with damage | 51 |
-| hits explained | 51 |
+| active skills | 69 |
+| with damage | 49 |
+| hits explained | 49 |
 | hits not explained | 0 |
-| with ways into other skills | 51 |
-| starts | 87 |
-| pairs "start of A into B" with a way in | 2237 |
-| of them only with a condition that could not be judged | 111 |
+| with ways into other skills | 49 |
+| starts | 83 |
+| pairs "start of A into B" with a way in | 2060 |
+| of them only with a condition that could not be judged | 103 |
 
 ## Checks
 
@@ -29,8 +29,8 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | cooldowns | 96 of 96 |
 | tooltip lines | 684 the same; 1 only in the game, 1 only in ours |
 | key lines | 233 the same; 0 only in the game, 0 only in ours |
-| skills with damage | 49 in both; 2 only here, 23 only in ours |
-| hits against the tooltip | 33 same; 11 same, with a key held or pressed; 4 same, with every max used; 3 each tooltip line alone |
+| skills with damage | 47 in both; 2 only here, 25 only in ours |
+| hits against the tooltip | 31 same; 11 same, with a key held or pressed; 4 same, with every max used; 3 each tooltip line alone |
 | the time rule against the lengths stored in the class's file | 4317 of 4322 directly, 4 more when counted in steps of 1/100 s; 63 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 43008 of 170944: kind 21 42681, word 216 314, word 75 13 |
 
@@ -42,6 +42,7 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 2958 | Coax | damage only in ours | | replaced here by 3310 Absolute: Coax |
 | 2959 | Salp'uri Purge | damage only in ours | | replaced here by 3311 Absolute: Salp'uri Purge |
 | 2976 | Pendulum Kick III | damage only in ours | | replaced here by 3301 Absolute: Pendulum Kick |
+| 2977 | Flow: Pendulum Kick II | damage only in ours | | no way in the class's file starts it; 4 attacks of other skills' pieces have its number |
 | 2981 | Crescent Barrage V | damage only in ours | | replaced here by 3303 Absolute: Crescent Barrage |
 | 2986 | Blooming Nether Flower VI | damage only in ours | | replaced here by 3305 Absolute: Blooming Nether Flower |
 | 2989 | Berated Ghost IV | damage only in ours | | replaced here by 3306 Absolute: Berated Ghost |
@@ -57,6 +58,7 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 3019 | Dismemberment IV | damage only in ours | | replaced here by 3317 Absolute: Dismemberment |
 | 3021 | Catasetum III | damage only in ours | | replaced here by 3318 Absolute: Catasetum |
 | 3024 | Wind Orchid IV | damage only in ours | | replaced here by 3319 Absolute: Wind Orchid |
+| 3026 | Flow: Sacred Dance III | damage only in ours | | no way in the class's file starts it; 16 attacks of other skills' pieces have its number |
 | 3149 | Spring Breeze III | damage only in ours | | replaced here by 3321 Absolute: Spring Breeze |
 | 3152 | Ethereal Dance | damage only in ours | | replaced here by 3322 Absolute: Ethereal Dance |
 | 3224 | Moon Slash IV | damage only in ours | | replaced here by 3300 Absolute: Moon Slash |
@@ -67,9 +69,22 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 
 Left out of the table: 1 lines that differ by an "x" the website dropped.
 
-Conditions that could not be judged, by the pairs that need them: `kind21?(1,0,0)` 56; `not learned(7154)` 55.
+Conditions that could not be judged, by the pairs that need them: `kind21?(1,0,0)` 52; `not learned(7154)` 51.
 
 Leaps, taken to land on level ground: 3004 Morning Dew III, 3312 Absolute: Fragrant Stigma, 3321 Absolute: Spring Breeze, 3322 Absolute: Ethereal Dance, 3326 Cymbidium Trail.
+
+## Left out
+
+54 skills of the class's windows are not used here. All are in `left_out` of the data file, with the reason:
+
+- 24: replaced by a later version, or the form or a stronger version of a skill
+- 15: Succession only
+- 9: nothing starts it: a passive or not in use
+- 6: a core: one is chosen, and none is taken as chosen
+
+Rage skills ("Black Spirit: ..."), not in this data: 4927 Black Spirit: Prime: Pendulum Kick IV.
+
+Attacks in the class's file whose number is no skill above: 10127 Taunt (12).
 
 ## Skills with damage
 
@@ -78,9 +93,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | skill | name | cooldown | damage | hits | frames of each start |
 |---|---|---|---|---|---|
 | 2965 | Blade of Blood | 10 | 891% x2 | same | 364 |
-| 2977 | Flow: Pendulum Kick II | 0 | 1310% x2 | same | 274, 274 |
 | 3004 | Morning Dew III | 7 | 1379% x2 | same | 170, 199 |
-| 3026 | Flow: Sacred Dance III | 8 | 975% x1, 488% x2, 975% x3 | same | 458, 310 |
 | 3270 | Earthly Pain | 7 | 3070% x2, 4092% x2 | same, with a key held or pressed | 272, 292 |
 | 3274 | Taunting Death IV | 7 | 3016% x6 | same | 414, 388 |
 | 3275 | Flow: Mangler | 7 | 3358% x6 | same | 426 |
@@ -113,7 +126,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 3316 | Absolute: Pendulum Cleaver | 5 | 1296% x1, 1296% x1 | same | 247, 157, 216 |
 | 3317 | Absolute: Dismemberment | 5 | 2010% x2 | same | 240 |
 | 3318 | Absolute: Catasetum | 6 | 1161% x2 | same, with a key held or pressed | 209, 209 |
-| 3319 | Absolute: Wind Orchid | 5.5 | 1052% x1, 2104% x1 | same | 406, 359, 358, 370 |
+| 3319 | Absolute: Wind Orchid | 5.5 | 1052% x1, 2104% x1 | same | 406, 358, 359, 370 |
 | 3320 | Absolute: Sacred Dance | 8 | 1750% x1, 700% x2, 1750% x3 | same | 458, 310 |
 | 3321 | Absolute: Spring Breeze | 6 | 1335% x2, 1335% x1, 1335% x2 | each tooltip line alone | 127 |
 | 3322 | Absolute: Ethereal Dance | 10 | 1433% x2 | same | 308 |
