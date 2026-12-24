@@ -1,6 +1,6 @@
 # Ranger Succession from the game's files
 
-Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`ranger-succession.json`](ranger-succession.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -11,14 +11,14 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 
 | | |
 |---|---|
-| active skills | 54 |
-| with damage | 36 |
-| hits explained | 34 |
+| active skills | 51 |
+| with damage | 33 |
+| hits explained | 31 |
 | hits not explained | 2 |
-| with ways into other skills | 36 |
-| starts | 59 |
-| pairs "start of A into B" with a way in | 1155 |
-| of them only with a condition that could not be judged | 128 |
+| with ways into other skills | 33 |
+| starts | 55 |
+| pairs "start of A into B" with a way in | 1015 |
+| of them only with a condition that could not be judged | 125 |
 
 ## Checks
 
@@ -29,8 +29,8 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | cooldowns | 79 of 79 |
 | tooltip lines | 594 the same; 16 only in the game, 16 only in ours |
 | key lines | 215 the same; 0 only in the game, 0 only in ours |
-| skills with damage | 33 in both; 3 only here, 25 only in ours |
-| hits against the tooltip | 15 same, with a key held or pressed; 12 same; 3 same, line by line; 3 same, with every max used; 2 not explained; 1 within the tooltip's max, over all its pieces |
+| skills with damage | 30 in both; 3 only here, 28 only in ours |
+| hits against the tooltip | 14 same, with a key held or pressed; 12 same; 3 same, with every max used; 2 not explained; 2 same, line by line |
 | the time rule against the lengths stored in the class's file | 4212 of 4216 directly, 4 more when counted in steps of 1/100 s; 40 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 5534 of 141038: kind 21 4031, word 216 1501, word 246 2 |
 
@@ -46,7 +46,10 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 1093 | Charging Wind IV | damage only in ours | | replaced here by 4186 Prime: Charging Wind III |
 | 1098 | Will of the Wind V | damage only in ours | | replaced here by 2857 Absolute: Will of the Wind |
 | 1100 | Tearing Arrow III | damage only in ours | | replaced here by 4196 Prime: Tearing Arrow IV |
+| 1101 | Ultimate: Tearing Arrow | damage only in ours | | no way in the class's file starts it; 8 attacks of other skills' pieces have its number |
+| 1102 | Extreme: Charging Wind | damage only in ours | | no way in the class's file starts it; 94 attacks of other skills' pieces have its number |
 | 1105 | Penetrating Wind IV | damage only in ours | | replaced here by 4199 Prime: Penetrating Wind IV |
+| 1112 | Ultimate: Razor Wind | damage only in ours | | no way in the class's file starts it; 6 attacks of other skills' pieces have its number |
 | 1126 | Blasting Gust III | damage only in ours | | replaced here by 4187 Prime: Blasting Gust III |
 | 1251 | Round Kick IV | damage only in ours | | replaced here by 2864 Absolute: Round Kick |
 | 1253 | Evasive Shot III | damage only in ours | | replaced here by 2860 Absolute: Evasive Shot |
@@ -71,9 +74,22 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 
 Left out of the table: 16 lines that differ by an "x" the website dropped.
 
-Conditions that could not be judged, by the pairs that need them: `rage points(4,10000,0)` 44; `endurance(0,2,0)` 40; `not learned(1895)` 39; `hit connected` 5.
+Conditions that could not be judged, by the pairs that need them: `rage points(4,10000,0)` 43; `endurance(0,2,0)` 39; `not learned(1895)` 38; `hit connected` 5.
 
 4107 Succession: Feathers of Lemoria (953% x2) adds attacks to: Prime: Ultimate: Blasting Gust, Prime: Razor Wind IV, Prime: Tearing Arrow IV, Prime: Penetrating Wind IV.
+
+## Left out
+
+60 skills of the class's windows are not used here. All are in `left_out` of the data file, with the reason:
+
+- 28: replaced by a later version, or the form or a stronger version of a skill
+- 15: Awakening only: asks for the awakening weapon or stands in its window
+- 11: nothing starts it: a passive or not in use
+- 6: a core: one is chosen, and none is taken as chosen
+
+Rage skills ("Black Spirit: ..."), not in this data: 3527 Black Spirit: Waltz of Wind, 3531 Black Spirit: Elven Rage, 3532 Black Spirit: Regeneration.
+
+Attacks in the class's file whose number is no skill above: 10124 Charge (15).
 
 ## Notes
 
@@ -87,9 +103,6 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 |---|---|---|---|---|---|
 | 321 | Evasive Landing Shot III | 5 | 2436% x2 | same | 96 |
 | 375 | Ultimate: Charging Wind | 5 | 395% x1, 813% x2 | not explained | 114 |
-| 1101 | Ultimate: Tearing Arrow | 0 | 372% x1, 855% x1, 1637% x1 | same, line by line | 212, 198 |
-| 1102 | Extreme: Charging Wind | 4 | 562% x1, 1000% x3 | within the tooltip's max, over all its pieces | 114 |
-| 1112 | Ultimate: Razor Wind | 10 | 1512% x1 | same, with a key held or pressed | 56 |
 | 1390 | Moving Shot III | 0 | 1072% x1 | same | 40 |
 | 1871 | Kamasylven Sword Training V | 0 | 871% x1, 871% x1, 871% x1, 871% x1, 871% x1, 871% x1 | same, with a key held or pressed | 127, 247 |
 | 1872 | Spirit's Shackles | 15 | 1024% x2 | same, with a key held or pressed | 29 |
