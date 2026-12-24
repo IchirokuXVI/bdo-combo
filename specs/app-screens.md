@@ -25,6 +25,7 @@ screen needs. Where a mock and a decision disagree, the decision wins.
 | Layout on the full screen | The layout and the play controls; the only way to see it on a phone. Also opened from a layout's card, with no play controls | 0013, 0017, 0054 |
 | Library (saved items) | Everything the user saved; filter by class and character; apply layout; create a new layout or combo; the state of the copy in the game's folder; Characters and Backups; the layouts saved in the game | 0012, 0032, 0033, 0034, 0054 |
 | Combo builder | Build a combo or edit an existing one, for any class | 0013, 0016, 0039, 0040 |
+| Skills | Every skill of a class: damage, effects, frames, cancels, pieces and buffs, with the values we changed marked; and a page with all our changes. See "Skills" | 0047, 0048, 0049, 0056 |
 
 | Dialog | Asks |
 |---|---|
@@ -851,6 +852,34 @@ Agent, 2026-12-21, from the build: the lines with "You chose the class" and
 "Class found from its skills. You chose the spec.", which mock 58 does not
 draw; classes are named in the game's order, so "Kunoichi or Ninja"; a class
 or spec the user picks is saved also when it is the one found.
+
+## Skills
+
+Approved by the owner on 2026-12-24 with mocks 88 to 97. Not built yet. Where
+the values come from is in decisions
+[0047](decisions/0047-reading-the-game-files.md) to
+[0049](decisions/0049-times-and-links-from-the-game-files.md); how our own
+values go over them is in
+[0056](decisions/0056-our-own-values-over-the-game-files.md). The numbers in
+the mocks are examples; the app reads the real ones from the data files.
+
+| Detail | Where |
+|---|---|
+| "Skills" is the fourth page in the navbar | every page |
+| Under the title line: the Class field, then the client version, region and date the values were read | Skills |
+| The list at the left is one list: skills with damage first, then those without, each part by name without "Prime:", "Absolute:" and the like. A row has the icon, the name, the damage of all hits and the cooldown | list |
+| A skill we modified keeps its place in the list and has the pencil and "Changed" before its line. A skill we left out has the same mark: "Changed, left out". No groups by kind of change | list |
+| One skill shows, from the top: name, keys and number; the figures; the hits, each with its damage, the frame it lands at and what it gives; the effects | skill |
+| "Frames and cancels": the timeline of one start. A switch chooses the start, a select when there are more than three; the attack speed is a slider | skill |
+| The tabs: "Cancels into", "Cancels from", "Pieces and buffs", the first two with their count | skill |
+| A cancel has its first frame, the hits landed by then, the frame after all hits, the start of the next skill, and its condition. A condition we cannot judge begins with "Not sure" | tabs |
+| Frames count 60 a second and are called estimated: they come from the files, not from footage | skill |
+| A changed value shows ours, the pencil, and "Read automatically: <value>" under it. A box under the figures says what was changed, why, both values and the source | skill |
+| A skill we left out shows why, the source, and a table beside the skill the app uses in its place. That skill has a line that links back. The Skills page is the one place that shows it: no combo or layout offers it. Owner, 2026-12-24 | skill |
+| "See our 4 changes" beside the title opens "Our changes": the changed values, then the skills left out, over all classes. The number counts all classes. "Back to skills" returns | Skills, Our changes |
+| The texts never say that the game differs from its own files. They say that the automatic reading did not work out how the skill behaves, and that we corrected it by hand. Owner, 2026-12-24 | every text on a change |
+| On a phone the list, the skill and "Our changes" are three pages. The cancels are rows, not a table, and each change is a list of labels and values | phone |
+| Loading, failed, nothing found, no frames, a value we added, no cancels: the texts of mock 94 | Skills |
 
 ## Open questions
 

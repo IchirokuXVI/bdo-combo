@@ -8,7 +8,7 @@ Where the design and a spec disagree, the spec wins.
 ## Reading it
 
 - **To look at it:** open a page in a browser. Make the window 1440 px wide,
-  390 for the phone pages (15, 16, 25, 50, 51, 52, 59, 68, 72, 75), 844 x 390 for page 26,
+  390 for the phone pages (15, 16, 25, 50, 51, 52, 59, 68, 72, 75, 95, 96, 97), 844 x 390 for page 26,
   or 1920 for pages 78 to 82.
 - **To build from it:** read the page's HTML. Spacing and layout are in the
   styles; shared values are in
@@ -16,8 +16,8 @@ Where the design and a spec disagree, the spec wins.
   components from it, do not paste its markup
   ([ui-workflow.md](../../specs/ui-workflow.md)).
 
-The pages are still: buttons do nothing, except a few in 78 to 84 that open
-another of these pages. Read the specs below for what they
+The pages are still: buttons do nothing, except a few in 78 to 84 and
+88 to 97 that open another of these pages. Read the specs below for what they
 do. The fonts load from Google Fonts, so without internet the text looks
 different. The game pictures are in
 [`docs/research/ui-layout/`](../research/ui-layout/).
@@ -77,6 +77,15 @@ controls, because it shows a layout with no combo. Screen 86 is not a page of
 the app: it collects the states. Screen 87 is screen 84 with "Only the places"
 chosen. The character names, notes and keys are examples. A phone cannot reach the game's folder, so it has no such section.
 
+Screens 88 to 97 are the Skills page: what the app knows of every skill, and
+what we changed by hand, approved by the owner on 2026-12-24. Not built yet.
+Screens 88 to 90 are one skill with each of its three tabs, 91 is a skill with
+a value we changed, 92 a skill we left out, 93 the page "Our changes". Screen 94 is
+not a page of the app: it collects the states. On a phone the list (95),
+the skill (96) and "Our changes" (97) are three pages. The numbers were read from the game's files (client 3554, EU,
+2026-12-24), except in 91: that the last three hits of Descending Current do
+2360% each is assumed, for the mock only. In 94, `[value]` stands for a value that does not exist yet.
+
 The combos, layouts and numbers shown are examples. Some of them (Easy loop,
 Cancel loop and others) are no longer in the data. Real content comes from
 `combos.json` and `layouts.json`
@@ -116,4 +125,5 @@ Every screen also needs [app-screens.md](../../specs/app-screens.md),
 | Changing the combo or the layout | 9, 17 | 0013 |
 | Combo builder | 5, 20, 21, 22, 60 to 68, 76 | 0013, 0016, 0039, 0040 |
 | Class list | 76, 77 | 0005 |
+| Skills | 88 to 97 | 0047, 0048, 0049, 0056 |
 | Design standard | 27 | 0019 |
