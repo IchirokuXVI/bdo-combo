@@ -12,8 +12,10 @@
   margin-bottom: var(--space-8);
 
   // The list of skills is as wide as the row there: the field is too narrow for it.
+  // The figure goes under the field (mock 103), so the skill's name has the row.
   @include phone {
     position: relative;
+    flex-wrap: wrap;
   }
 }
 
@@ -48,6 +50,19 @@
   width: calc(var(--space-48) + var(--space-24));
   line-height: 1.2;
   text-align: right;
+
+  // Under the field, in line with it: past the icon and the gap.
+  @include phone {
+    box-sizing: border-box;
+    width: 100%;
+    padding-left: calc(var(--icon-strip) + var(--space-8));
+    text-align: left;
+
+    // With no figure it takes no line.
+    &:empty {
+      display: none;
+    }
+  }
 }
 
 .figure {
