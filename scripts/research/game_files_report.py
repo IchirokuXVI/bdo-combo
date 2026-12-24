@@ -200,6 +200,20 @@ if formed:
 for m, x in data.get("passives", {}).items():
     on = [d["name"] for d in skills.values() if any(h["skill"] == int(m) for p in [p for v in d["starts"].values() for p in v["pieces"]] + d.get("continues", []) + d.get("form", {}).get("pieces", []) for h in p.get("passive_hits", []))]
     out += [f"{m} {x['name']} (" + (", ".join(f"{p:g}% x{h}" for p, h in x["damage"]) or "no damage line") + ") adds attacks to: " + ", ".join(on) + ".", ""]
+gone, strange = data.get("left_out", {}).get(spec, {}), data.get("attacks_without_skill", {}).get(spec, {})
+if gone:
+    why = collections.Counter(re.sub(r"^(replaced by|what|a stronger version of) \d.*", "replaced by a later version, or the form or a stronger version of a skill", x["why"]) for x in gone.values())
+    out += ["## Left out", "", f"{len(gone)} skills of the class's windows are not used here. All are in `left_out` of the data file, with the reason:", "",
+            *[f"- {v}: {k}" for k, v in why.most_common()], ""]
+    idle = [f"{n} {x['name']} ({x['why'].split('; ')[-1]})" for n, x in gone.items() if x.get("damage") and x["why"].startswith("nothing starts it")]
+    if idle:
+        out += ["With damage in the tooltip, but nothing starts them: " + ", ".join(idle) + ".", ""]
+rage = [f"{n} {x['name']}" for n, x in strange.items() if x["name"] and x["name"].startswith("Black Spirit")]
+strange = {n: x for n, x in strange.items() if f"{n} {x['name']}" not in rage and "other_class" not in x}
+if rage:
+    out += ["Rage skills (\"Black Spirit: ...\"), not in this data: " + ", ".join(rage) + ".", ""]
+if strange:
+    out += ["Attacks in the class's file whose number is no skill above: " + ", ".join(f"{n} {x['name']} ({x['attacks']})" for n, x in strange.items()) + ".", ""]
 extra = known.get(spec_name, {}).get("notes")
 if extra:
     out += ["## Notes", "", *[f"- {x}" for x in extra], ""]

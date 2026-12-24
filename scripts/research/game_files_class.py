@@ -40,6 +40,7 @@ import sys
 from pathlib import Path
 
 import game_files_lib
+from game_files_tooltips import key_lines
 from game_files_lib import (CLASS_FILES, LEARNED, PLAYER, Chart, _met, asks_variables, buff_damage, buffs_on, change_variables, describe, doubts, gated, goes_on, hits, is_attack, is_own, is_wait, landing, last_frame, next_skill, open_for, own_next, plain, route, states,
                             terms, time_to, tooltip, u32, unpack, used_skill, ways_out)
 
@@ -207,9 +208,35 @@ CALLED -= {unpack(c)[1] for p in on_foot for h in hits(p) if is_attack(h) for s 
 skills |= CALLED
 needs = {n: ancestors(n) for n in skills}
 replaced_by = collections.defaultdict(set)  # skill -> later versions of it
+LAST = {n: last for last, ranks in RANKS.items() for n in ranks}
+# An Absolute replaces the skill it asks for, whatever that is called: Absolute: Blind Slash asks for Ultimate: Blind
+# Slash. All 55 with another name have the same damage lines as that skill, with higher percentages.
+for n in skills:
+    if name_of(n).startswith("Absolute:"):
+        for m, _ in S[n, 1]["needs"]:
+            if (old := LAST.get(m, m)) in skills and old != n and not name_of(old).startswith("Absolute:"):
+                replaced_by[old].add(n)
+# Of two skills Absolute: Pendulum Kick, the second is the Absolute of Flow: Pendulum Kick, so that is its name here.
+flows = {n for n in skills if name_of(n).startswith("Absolute:") and any(name_of(m).startswith("Flow: ") for m, _ in S[n, 1]["needs"])}
+# A Prime's text names what it takes the place of: "Skills you cannot learn after learning this skill: [Absolute: ...]".
+# Any other skill with such a line is one of a choice, not a replacement: two Primes (Wizard and Witch), the cores, and
+# Seraph's Sacramentum and Purgatum: not_with.
+not_with = collections.defaultdict(set)
+for n in skills:
+    for text in {plain(tables["text"].get((10, m, 0, 0, 1), "")) for m in RANKS.get(n, [n])}:
+        for listed in re.findall(r"skills? you cannot learn after learning (?:this|the) skill: *(.+)", text, re.I):
+            for wanted in re.findall(r"\[([^\]]+)\]", listed) or [listed.strip()]:
+                same = {m for m in skills if name_of(m) == wanted} or {m for m in skills if base(m) == re.sub(" [IVX]+$", "", wanted)}
+                for old in same - {n}:
+                    (replaced_by if name_of(n).startswith("Prime:") and not name_of(old).startswith("Prime:") else not_with)[old].add(n)
+for old, others in list(not_with.items()):
+    for n in others:
+        not_with[n] = not_with.get(n, set()) | {old}
 for n in skills:
     # A later version may ask for a rank before the last, as Guardian's Absolute: Frost Strike does.
     for old in needs[n] | {m for m in skills if m != n and needs[n] & set(RANKS[m])}:
+        if n in flows and not name_of(old).startswith("Flow: "):
+            continue
         if re.sub(r"^(Prime|Absolute): ", "", base(n)) == re.sub(r"^(Prime|Absolute): ", "", base(old)).replace("Ninjutsu: ", "").replace("Shuriken: ", "Shuriken "):
             replaced_by[old].add(n)
         elif base(n) == base(old):
@@ -222,7 +249,7 @@ FREE = {n for n in AWAKENING if not S[n, 1]["points"] and not name_of(n).startsw
 is_prime = lambda n: PASSIVE in needs[n] or name_of(n).startswith(("Prime:", "Succession:"))  # noqa: E731
 # Some versions do not ask for the skill they replace, such as Prime: Red Moon III. Those of the main weapon go by name.
 version = lambda n: 2 if is_prime(n) else name_of(n).startswith("Absolute:")  # noqa: E731
-bare_name = lambda n: re.sub(r"^(Prime|Absolute|Succession): ", "", base(n))  # noqa: E731
+bare_name = lambda n: ("Flow: " if n in flows and "Flow: " not in base(n) else "") + re.sub(r"^(Prime|Absolute|Succession): ", "", base(n))  # noqa: E731
 for n in skills - AWAKENING:
     for old in skills - AWAKENING:
         if version(n) > version(old) and bare_name(n) == bare_name(old):
@@ -489,7 +516,50 @@ def by_line(n, starts):
     return verdict, seen, used_summon
 
 
-result = {"client": 3554, "checked": "2026-12-23", "file": file_name, "class": tables["text"][21, CLASS, 0, 0, 0], "called": {}, "specs": {}}
+def other_lines(n):
+    """The tooltip without its damage lines: targets, protections, crowd control, PvP damage, buffs and debuffs."""
+    return [x for x in tooltip(S[n, 1]["script"], LINES) if not re.search(r"damage [\d.]+% ?x? ?\d", x)]
+
+
+def why_not(n, spec, data):
+    """Why a skill of the class's windows is not in the data of a spec."""
+    seen, newer = {n}, n
+    while later := sorted(replaced_by.get(newer, set()) - seen, key=lambda m: (m not in data, -version(m), m)):
+        # Of what replaces it, only what this spec can have counts.
+        later = [m for m in later if spec != "awakening" or not is_prime(m)]
+        if not later:
+            break
+        newer = later[0]
+        seen.add(newer)
+        if newer in data:
+            return f"replaced by {newer} {name_of(newer)}"
+    formed = [k for k, m in FORMS.items() if m == n and k in data]
+    if spec == "succession" and formed:
+        return f"what {formed[0]} {name_of(formed[0])} becomes: its form"
+    if n in ADDED and spec == "succession":
+        return "a passive that adds attacks to other skills: passives"
+    if name_of(n).startswith("Core: "):
+        return "a core: one is chosen, and none is taken as chosen"
+    if spec == "awakening" and (PASSIVE in ancestors(n) or is_prime_name(n)):
+        return "Succession only"
+    if spec == "succession" and (n in AWAKENING or WINDOW.get(n) == "awakening" or any(name_of(m).startswith("Awakening: ") for m in ancestors(n))):
+        return "Awakening only: asks for the awakening weapon or stands in its window"
+    if n in skills and spec == "succession" and any(is_prime(m) for later in replaced_by.values() if n in later for m in later):
+        return "a Prime replaces the same skill"
+    if re.match("Black Spirit|Godslayer", name_of(n)):
+        return "a rage skill"
+    if n not in skills:
+        if held := [k for k, d in data.items() if n in d.get("versions", {})]:
+            return f"a stronger version of {held[0]} {name_of(held[0])}: its versions"
+        if damage_lines(n):
+            used = sum(h["skill"] == n and is_attack(h) for p in chart.pieces for h in hits(p))
+            return "nothing starts it, but its tooltip has damage; " + (f"{used} attacks in the whole file have its number" if used else "no attack in the whole file has its number")
+        return "nothing starts it: a passive or not in use"
+    return "UNEXPLAINED"
+
+
+is_prime_name = lambda n: name_of(n).startswith(("Prime:", "Succession:"))  # noqa: E731
+result = {"client": 3554, "checked": "2026-12-24", "file": file_name, "class": tables["text"][21, CLASS, 0, 0, 0], "called": {}, "specs": {}}
 for spec, numbers in specs.items():
     if ONLY and spec != ONLY:
         continue
@@ -527,6 +597,8 @@ for spec, numbers in specs.items():
             **({"damage_without_hits": bare} if (bare := [float(m[1]) for x in tooltip(s["script"], LINES) if (m := re.search(r"attack damage ([\d.]+)%$", x))]) else {}),
             "tooltip_hits": tooltip_hits(n), "quick_slot_only": n in quick_only,
             "buffs": [{"type": b["effect_type"], "params": [b[f"param_{i}"] for i in range(1, 5)], "ms": b["duration_ms"], "group": b["group"], "level": b["level"]} for b in kept],
+            "keys": key_lines(tables["keys"].get(n, "")), "tooltip": other_lines(n),
+            **({"not_with": sorted(not_with[n] & set(numbers))} if not_with.get(n, set()) & set(numbers) else {}),
             "starts": {},
         }
     # 2. Pieces of every start that can be reached, and where each is cut.
@@ -595,10 +667,16 @@ for spec, numbers in specs.items():
         same = [x[:2] for x in damage_lines(m)] == [x[:2] for x in damage_lines(n)]
         count = lambda path: collections.Counter(x for p in path for h in landing(p, own) if h["frame"] <= last_frame(p) and (x := form_percent(h, n)))  # noqa: E731
         inside = {x[0] for x in damage_lines(m)} <= {x[0] for x in damage_lines(n)}
-        paths = [] if same or inside else form_paths(n, data[n]["starts"])
-        met = {percent: sorted({c for path in paths if (c := count(path)[percent])}) for percent in promised}
-        data[n]["form"] = {"no": m, "name": name_of(m), "damage": [[float(x[0]), x[1]] for x in damage_lines(m)], "hits_found": met,
-                           "hits_check": "same damage" if same else "attacks of the skill itself" if inside else "same" if any(count(path) == promised for path in paths) else "same, line by line" if all(promised[p] in met[p] for p in promised) else "not explained" if paths else "no attack found"}
+        # Phantasmal Snare: the attacks are those of what it calls, with a version for each spec.
+        called = [collections.Counter(f"{x:g}" for h in hits(p) for x in buff_damage(h)) for _, other, _ in [*summons_of(n), *summons_of(m)] for p in other.pieces] if not (same or inside) else []
+        by_summon = any(all(c[f"{float(x):g}"] == k for x, k in promised.items()) for c in called)
+        paths = [] if same or inside or by_summon else form_paths(n, data[n]["starts"])
+        if inside and not same:
+            # The same percentages, another number of hits: a piece of its own (Lahn's Flow: Pendulum Kick, 3 in place of 2).
+            paths = [(p,) for p in on_foot if p.package == chart.main and not re.search("_Cool|" + MOVES, p.name, re.I) and count((p,)) == promised]
+        met = {percent: sorted({c for path in paths if (c := count(path)[percent])} or {c[f"{float(percent):g}"] for c in called} - {0}) for percent in promised}
+        data[n]["form"] = {"no": m, "name": name_of(m), "damage": [[float(x[0]), x[1]] for x in damage_lines(m)], "keys": key_lines(tables["keys"].get(m, "")), "tooltip": other_lines(m), "hits_found": met,
+                           "hits_check": "same damage" if same else "same, by its summon" if by_summon else "attacks of the skill itself" if inside and not paths else "same" if any(count(path) == promised for path in paths) else "same, line by line" if all(promised[p] in met[p] for p in promised) else "not explained" if paths else "no attack found"}
         if data[n]["form"]["hits_check"].startswith("same") and data[n].get("hits_check", "").startswith("NO"):
             data[n]["hits_check"] = "as its Succession form"
         print("   form", n, name_of(n), "->", m, name_of(m), damage_lines(m), data[n]["form"]["hits_check"], met)
@@ -686,6 +764,15 @@ for spec, numbers in specs.items():
         tally[how] += 1
         print("  ", n, name_of(n), "| tooltip", least, "| found", {k[3:]: (found[k], full[k]) for k in list(found)[:4]}, "|", how, seen if "NO" in how or "alone" in how else "")
     result["called"][spec] = {m: d for m, d in result["called"][spec].items() if m not in stronger}
+    # Nothing is left out without a word: every skill of the windows that is not in the data, with the reason, and every
+    # number the class's attacks have that no skill of the class accounts for.
+    gone = {n: why_not(n, spec, data) for n in sorted(WINDOW) if (n, 1) in S and n not in data and n not in result["called"][spec]}
+    result.setdefault("left_out", {})[spec] = {n: {"name": name_of(n), "why": why, **({"damage": True} if damage_lines(n) else {})} for n, why in gone.items()}
+    counted = {k for n in data for k in numbers_of(n)} | set(LAST) | {h for d in data.values() for h in d.get("versions", {})} | set(FORMS.values()) | ADDED | set(result["called"][spec])
+    strange = collections.Counter(h["skill"] for p in on_foot if not re.search("MOVIE|Party", p.name, re.I) for h in hits(p) if is_attack(h) and h["line"] != 255 and h["skill"] not in counted)
+    result.setdefault("attacks_without_skill", {})[spec] = {n: {"name": name_of(n) if (n, 1) in S else None, "attacks": k, **({"other_class": True} if n in IN_WINDOWS and n not in LAST else {})} for n, k in sorted(strange.items())}
+    print(f"left out: {dict(collections.Counter(re.sub(' [0-9].*', '', x) for x in gone.values()))}; attacks without a skill: {[(n, x['name'], x['attacks']) for n, x in result['attacks_without_skill'][spec].items() if 'other_class' not in x]}")
+    print("LEFT OUT WITHOUT A REASON", [(n, name_of(n)) for n, why in gone.items() if why == "UNEXPLAINED"])
     print(f"{spec}: {dict(tally)} of {len(damaging)}")
 
 

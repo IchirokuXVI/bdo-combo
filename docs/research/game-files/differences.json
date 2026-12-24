@@ -159,13 +159,9 @@
  "dark-knight-succession": {
   "notes": [
    "Imperious Command has no way out of its piece: it ends in the waiting pose, from which any skill can start."
-  ],
-  "2377 form": "**unexplained**: no attack and no condition in the class's file names the Succession skill; the data keeps both damages"
+  ]
  },
  "hashashin-succession": {
   "5493 form": "**unexplained**: no attack and no condition in the class's file names the Succession skill, and its tooltip says only 100%; the data keeps both damages"
- },
- "lahn-succession": {
-  "2977 form": "**unexplained**: no attack and no condition in the class's file names the Succession skill; the skill's piece has 2 attacks, not 3. The data keeps both damages"
  }
 }
