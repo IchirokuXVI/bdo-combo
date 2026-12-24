@@ -6,6 +6,8 @@ import type { BuilderOpening, KeptBuilder } from './builderKept.ts'
 import { fromSeq, saveProblem, toSeq, type SaveProblem } from './comboBuilder.ts'
 import { findCombo } from './comboPage.ts'
 import { methodDataOf } from './gameMethod.ts'
+import { specFolder } from './gameSkills.ts'
+import { defaultParameters, type Parameters } from './parameters.ts'
 import { isSavedId } from './links.ts'
 import { COMBO_SOURCES, SAVED_FOLDER, sourceFor, type ComboSource } from './researchData.ts'
 import {
@@ -110,18 +112,25 @@ export function asksBeforeReplacing(
   return built.steps.length > 0 && hasUnsavedChanges(built, records, sources)
 }
 
-/** Why the combo being built cannot be saved, by the skill data of its class. */
+/**
+ * Why the combo being built cannot be saved, by the skill data of its class
+ * and the user's parameters: their skill add-ons can change the attack
+ * speeds a combo works at (decision 0058, points 14 and 16).
+ */
 export function builtProblem(
   built: Pick<Built, 'class' | 'spec' | 'steps' | 'loop'>,
   sources: readonly ComboSource[] = COMBO_SOURCES,
+  parameters: Parameters = defaultParameters(),
 ): SaveProblem | undefined {
   const source = sourceFor(built.class, built.spec, sources)
-  return saveProblem(built.steps, built.loop, methodDataOf(source))
+  const of = { folder: specFolder(built), skills: source.file.skills }
+  return saveProblem(built.steps, built.loop, methodDataOf(source), parameters, of)
 }
 
 /**
  * The records that saving the combo being built writes, and the id of its
- * record; or why it is refused: the button is not the only guard. A combo
+ * record; or why it is refused: the button is not the only guard. `parameters`
+ * are the user's, for the attack speeds the combo works at. A combo
  * opened from a saved one is written into that record, with no `choices`
  * needed; any other becomes a new record, which keeps the ready-made combo it
  * was opened from as `from`.
@@ -132,8 +141,9 @@ export function builtRecords(
   choices: Choices | undefined,
   make: Making,
   sources: readonly ComboSource[] = COMBO_SOURCES,
+  parameters: Parameters = defaultParameters(),
 ): { write: SavedRecord[]; id: string } | { refused: SaveProblem | 'gone' } {
-  const problem = builtProblem(built, sources)
+  const problem = builtProblem(built, sources, parameters)
   if (problem) return { refused: problem }
   const combo = { seq: toSeq(built.steps), loop: built.loop }
   const saved = savedCombo(built.from, records)
