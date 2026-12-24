@@ -13,8 +13,8 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 |---|---|
 | active skills | 64 |
 | with damage | 45 |
-| hits explained | 44 |
-| hits not explained | 1 |
+| hits explained | 45 |
+| hits not explained | 0 |
 | with ways into other skills | 44 |
 | starts | 84 |
 | pairs "start of A into B" with a way in | 2412 |
@@ -30,7 +30,7 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 604 the same; 0 only in the game, 0 only in ours |
 | key lines | 206 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 43 in both; 1 only here, 16 only in ours |
-| hits against the tooltip | 23 same; 7 same, with every max used; 7 same, with a key held or pressed; 2 same, line by line, over all its pieces; 1 each tooltip line alone, over all its pieces; 1 same, line by line, over all its versions; 1 not explained; 1 within the tooltip's max; 1 same, line by line; 1 within the tooltip's max, by its summon |
+| hits against the tooltip | 23 same; 7 same, with every max used; 7 same, with a key held or pressed; 2 same, line by line, over all its pieces; 1 each tooltip line alone, over all its pieces; 1 same, line by line, over all its versions; 1 same, line by line, on one enemy; 1 within the tooltip's max; 1 same, line by line; 1 within the tooltip's max, by its summon |
 | the time rule against the lengths stored in the class's file | 4124 of 4128 directly, 4 more when counted in steps of 1/100 s; 58 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 9 of 80501: kind 21 5, word 75 4 |
 
@@ -55,7 +55,6 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 3446 | Covering Fire V | damage only in ours | | replaced here by 3457 Absolute: Covering Fire |
 | 3452 | Storm of Light V | damage only in ours | | replaced here by 3453 Absolute: Storm of Light |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
-| 3457 | Absolute: Covering Fire | hits | tooltip 7032% x2; found 7032%: 10 | **unexplained** |
 
 Conditions that could not be judged, by the pairs that need them: `not learned(3404)` 37.
 
@@ -71,7 +70,7 @@ Rage skills ("Black Spirit: ..."), not in this data: 3949 Black Spirit: Luthragh
 
 ## Notes
 
-- Absolute: Covering Fire has 10 attacks where the tooltip promises 2 hits. How many can reach one enemy is not found in the files, so their number of hits is `unverified`.
+- Absolute: Covering Fire has 10 attacks for the tooltip's 2 hits. The count for one enemy leaves out the attacks marked `extra` (effects.md, "How many attacks reach one enemy"). Not tried in the game.
 - Breath of the Spirit repeats until a direction key is pressed or the weapon changes; no way straight into another skill is found.
 
 ## Skills with damage
@@ -99,7 +98,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 3440 | Absolute: Verdure Clout | 5 | 2575% x2, 5149% x2 | same, with a key held or pressed | 276 |
 | 3441 | Zephyr Leap | 6 | 112% x2 | same | 236 |
 | 3453 | Absolute: Storm of Light | 60 | 3878% x2 | same, line by line, over all its pieces | 284 |
-| 3457 | Absolute: Covering Fire | 5 | 7032% x2 | not explained | 231, 183 |
+| 3457 | Absolute: Covering Fire | 5 | 7032% x2 | same, line by line, on one enemy | 231, 183 |
 | 3559 | Godslayer: Force Palm | 120 | 16889% x1, 16889% x2 | same | 438 |
 | 3914 | Greatbow Training X | 0 | 884% x1, 884% x1, 1149% x1, 884% x2, 1149% x1, 884% x1 | same, with a key held or pressed | 112 |
 | 3919 | Spear of Sylvia IV | 6 | 10568% x2 | same | 156, 117, 99 |
