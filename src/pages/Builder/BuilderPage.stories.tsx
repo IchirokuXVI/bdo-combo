@@ -313,7 +313,9 @@ export const AClassWithTooltipData = meta.story({
 
 /**
  * Hashashin Succession has no footage: its times, hits and links come from
- * the game's files, once they are fetched, and Checks says so.
+ * the game's files, once they are fetched, and Checks says so. Its attack
+ * speed with no buff up is +27%: the +20% of the level and the +7% of its
+ * passive Pilgrim of the Sands (decision 0060, point 6).
  */
 export const AClassFromTheGameFiles = meta.story({
   name: "A class from the game's files",
@@ -326,7 +328,7 @@ export const AClassFromTheGameFiles = meta.story({
   },
   play: async ({ canvas }) => {
     await expect(
-      await canvas.findByText("Times are estimates from the game's files, at attack speed +20%."),
+      await canvas.findByText("Times are estimates from the game's files, at attack speed +27%."),
     ).toBeVisible()
     await expect(canvas.getByRole('heading', { name: 'Checks' })).toBeVisible()
     await expect(canvas.getByRole('switch', { name: 'Allow waits' })).toBeVisible()

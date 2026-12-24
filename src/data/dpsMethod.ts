@@ -16,6 +16,7 @@
 //
 // Not built here (out of scope, see the spec): the on-cooldown damage of a
 // skill, the first 10 s of a loop, a displayed AP in place of the total.
+import { countedPassives, PASSIVE, type TimedPassive } from './classPassives.ts'
 import type { AddOnKind, Monster, SkillAddOn, Stats } from './parameters.ts'
 import type { ComboKind, SkillCode } from './researchData.ts'
 import { BUFFS, ZONES } from './skillData.ts'
@@ -50,17 +51,17 @@ const PASSES = 50
 /** Seconds compared as the research scripts compare them. */
 const EPSILON = 1e-9
 /**
- * Decision 0058, point 7: Succession Ninja's own attack speed passives
- * (Shining Blade 10%, Shadow of Darkness 3%), apart from the level and ticks.
+ * The class and spec the footage data is of: the only one with a skills.json
+ * (decision 0049, point 2). Its passives are read from class-passives.json.
  */
-const NINJA_PASSIVES = 0.13
+const FOOTAGE_FOLDER = 'ninja-succession'
 /** How an add-on that is up is named among the buffs that are up: `addon:attack_speed`. */
 const ADD_ON = 'addon:'
 /**
  * A sum of shares without the error of adding them: 0.13 + 0.2 + 0.17 is
  * 0.5000000000000001, and a combo that works up to 50% must work at it.
  */
-const exact = (share: number) => Math.round(share * 1e9) / 1e9
+export const exact = (share: number) => Math.round(share * 1e9) / 1e9
 
 /** A buff or debuff that skills apply, as the method needs it. */
 export type SourceEffect = Pick<Effect, 'code' | 'name' | 'seconds' | 'gives'>
@@ -77,6 +78,12 @@ export type Use = {
   applies: readonly string[]
   /** What the next skill begins from (the game's files: the name of its start). */
   into?: string
+  /**
+   * `false`: it has attacks and none of them has landed where it ends, so it
+   * sets off no passive (decision 0060, point 7). Left out: one has landed,
+   * or it has none.
+   */
+  landed?: boolean
   /** The link into the next skill was not seen in footage. */
   unseen?: boolean
   /** The game's files: every way into the next skill needs a condition that could not be judged. */
@@ -89,16 +96,34 @@ export type Use = {
  * none for the first skill of a combo and after a wait.
  */
 export type MethodSource = {
-  /** The attack speed with no buff up: 0.4 is +40%. Used when no `stats` are given. */
+  /**
+   * The attack speed with no buff up: 0.4 is +40%. Used when no `stats` are
+   * given. The class's always-on passives are in it.
+   */
   attackSpeed: number
   /**
-   * The class's own attack speed passives, apart from the level and the
-   * ticks: 0.13 is 13%. Added to the attack speed of `stats`.
+   * The class's always-on passives of attack and casting speed, apart from
+   * the level and the ticks: 0.13 is 13% (decision 0060, point 6). Added to
+   * the attack speed of `stats`.
    */
   passives: number
+  /** The class's always-on passives of critical rate: 0.2 is +20%. Added to the critical rate, typed or not. */
+  critPassives: number
+  /**
+   * Whatever else the class's always-on passives give, as the player's own:
+   * `crit_damage`, `back_damage`, `down_damage`, `air_damage`,
+   * `special_damage`. Nothing in the data today.
+   */
+  ownPassives: Gives
+  /**
+   * The class's passives that its skills set off for a time (decision 0060,
+   * points 7 and 8). They count as buffs of those skills and are in no list
+   * of `effects`: no page shows them beside the skills' buffs.
+   */
+  timedPassives: readonly TimedPassive[]
   /** Whether every time is an estimate from the game's files. */
   estimated: boolean
-  /** The effects the method counts: all of them, or those these skills apply. */
+  /** The effects of skills the method counts: all of them, or those these skills apply. No passive. */
   effects: (skills: readonly string[]) => readonly SourceEffect[]
   /** Whether the skill has a time (dps-method.md, "What is shown when data is missing"). */
   hasTime: (skill: string) => boolean
@@ -160,7 +185,7 @@ export function methodData(
   for (const [code, entry] of Object.entries(codes)) {
     if (entry.of !== undefined) parts[code] = entry.of
   }
-  return sourceData(footageSource(skillData, parts), folder, buffs, zones)
+  return sourceData(footageSource(skillData, parts, folder), folder, buffs, zones)
 }
 
 /** A source with the buff and zone data: what `scoreCombo` works with. */
@@ -375,6 +400,19 @@ export function timingsByDefault(source: string): boolean {
   return source.startsWith('computed') || source.startsWith('user')
 }
 
+/**
+ * What the method takes of the passives of a class and spec, for a source
+ * (decision 0060, point 6): the always-on ones by what they add to, and
+ * those for a time. None for no folder, and for one the data does not have.
+ */
+export function passivesOf(
+  folder: string | undefined,
+): Pick<MethodSource, 'passives' | 'critPassives' | 'ownPassives' | 'timedPassives'> {
+  const { always, timed } = countedPassives(folder)
+  const { attack_speed: passives = 0, crit_rate: critPassives = 0, ...ownPassives } = always
+  return { passives, critPassives, ownPassives, timedPassives: timed }
+}
+
 /** `base`: the sum of `tooltip percent × hit count`. */
 const baseOf = (hits: readonly (readonly [number, number])[]) =>
   hits.reduce((sum, [percent, count]) => sum + percent * count, 0)
@@ -489,11 +527,13 @@ function seen(data: SkillDataFile, a: string, b: string): boolean {
 /**
  * The footage data of a skills.json as a source (dps-method.md, "Which time
  * a use takes" and "Where a combo breaks"). `parts`: skill code → the skill
- * it is a part of (`of` in combos.json).
+ * it is a part of (`of` in combos.json). `folder`: the class and spec whose
+ * passives count.
  */
 export function footageSource(
   skillData: SkillDataFile,
   parts: Readonly<Record<string, string>> = {},
+  folder: string = FOOTAGE_FOLDER,
 ): MethodSource {
   const skills = skillData.skills
   const ending = (skill: string, best: number | undefined, next?: string): Use | undefined => {
@@ -516,8 +556,10 @@ export function footageSource(
     return pairs.length > 0 ? Math.min(...pairs) : (entry.whole ?? entry.end)
   }
   return {
+    // 0060, point 6: the 0.40 of the footage already has the class's
+    // always-on attack speed in it, so that is not added again.
     attackSpeed: ATTACK_SPEED,
-    passives: NINJA_PASSIVES,
+    ...passivesOf(folder),
     estimated: false,
     effects: () => skillData.effects,
     hasTime: (skill) => hasTime(skillData, skill),
@@ -566,7 +608,7 @@ const togglesOf = (data: MethodData, options: MethodOptions): Gives[] => [
 
 /**
  * The attack speed of "Used" for these options, a whole percent: the stats'
- * (level and ticks), the class's passives, Black Spirit's Rage and the class
+ * (level and ticks), the class's always-on passives, Black Spirit's Rage and the class
  * buff when on, and an always-on attack speed add-on. What the combo's
  * skills give is not in it (0058, points 12 and 14).
  */
@@ -588,7 +630,7 @@ const works = ({ result }: Scored) =>
   result.timed && result.counted > 0 && !result.break && !result.loopProblem
 
 /**
- * The buffs of the combo's skills, their add-ons too, that are up at a step
+ * The buffs of the combo's skills, their add-ons and the passives they set off too, that are up at a step
  * of `fast` and not at the same step of `slow`: the first such step, from 1.
  */
 function firstRunOut(fast: Scored, slow: Scored): { buff: string; step: number } | undefined {
@@ -596,9 +638,14 @@ function firstRunOut(fast: Scored, slow: Scored): { buff: string; step: number }
     const other = slow.ups[i]
     if (!up || !other) continue
     for (const code of up) {
-      if (!other.has(code)) {
-        return { buff: code.startsWith(ADD_ON) ? code.slice(ADD_ON.length) : code, step: i + 1 }
-      }
+      if (other.has(code)) continue
+      // An add-on by its kind; a passive without its level, `passive:5053`.
+      const buff = code.startsWith(ADD_ON)
+        ? code.slice(ADD_ON.length)
+        : code.startsWith(PASSIVE)
+          ? code.slice(0, code.lastIndexOf(':'))
+          : code
+      return { buff, step: i + 1 }
     }
   }
   return undefined
@@ -639,7 +686,8 @@ export function attackSpeeds(
 /**
  * At the options' own attack speed, the first step (from 1) where a buff of
  * the combo's skills that is up at `highest` percent is not up, and which:
- * an effect code, or the kind of an add-on. For "Too slow for this combo."
+ * an effect code, the kind of an add-on, or a passive (`passive:5053`). For
+ * "Too slow for this combo."
  */
 export function runsOut(
   combo: ComboInput,
@@ -655,10 +703,17 @@ function score(combo: ComboInput, data: MethodData, options: MethodOptions): Sco
   const margin = options.margin ?? MARGIN
   const bonusOn = options.bonus ?? true
   const stats = options.stats
-  const critRate = stats ? stats.critRate : (options.critRate ?? CRIT_RATE)
-  // 0053, point 1: all special attack damage goes into critical damage too.
-  const critDamage = stats ? stats.critDamage + stats.specialDamage : CRIT_DAMAGE
   const { source } = data
+  // 0060, point 6: the class's always-on passives add to the critical rate,
+  // typed or not; what else they give counts as the player's own.
+  const own = (key: string) => source.ownPassives[key] ?? 0
+  const critRate =
+    (stats ? stats.critRate : (options.critRate ?? CRIT_RATE)) + source.critPassives
+  // 0053, point 1: all special attack damage goes into critical damage too.
+  const critDamage =
+    (stats ? stats.critDamage + stats.specialDamage : CRIT_DAMAGE) +
+    own('crit_damage') +
+    own('special_damage')
   const sequence = parseSeq(combo.seq)
   const timingsOn = options.timings ?? timingsByDefault(combo.source)
 
@@ -711,11 +766,25 @@ function score(combo: ComboInput, data: MethodData, options: MethodOptions): Sco
   for (const { kind, gives } of [...(options.alwaysOnAddOns ?? []), ...skillAddOns]) {
     if (!addOnGives.has(ADD_ON + kind)) addOnGives.set(ADD_ON + kind, gives)
   }
-  /** One value of the highest of the skills' buffs that are up. */
+  // 0060, points 7 and 8: each level of a passive that the class's skills
+  // set off is a buff of those skills, up under its own code. They are kept
+  // apart from `effects`, which the pages list.
+  const passiveLevels = source.timedPassives.map((passive) =>
+    passive.levels.map((level, n) => ({ ...level, code: `${passive.code}:${n + 1}` })),
+  )
+  const levels = passiveLevels.flat()
+  /**
+   * One value of the highest of the skills' buffs that are up. A passive
+   * that is up beside a buff of a skill that gives the same does not add to
+   * it: the higher counts (0060, point 7).
+   */
   const ofSkills = (up: ReadonlySet<string>, key: string) => {
     let highest = 0
     for (const effect of effects) {
       if (up.has(effect.code)) highest = Math.max(highest, effect.gives[key] ?? 0)
+    }
+    for (const level of levels) {
+      if (up.has(level.code)) highest = Math.max(highest, level.gives[key] ?? 0)
     }
     return highest
   }
@@ -752,7 +821,7 @@ function score(combo: ComboInput, data: MethodData, options: MethodOptions): Sco
       )
     }
     if (stats) return exact(stats.attackSpeed + source.passives + given(up, 'attack_speed'))
-    return source.attackSpeed + given(up, 'attack_speed')
+    return exact(source.attackSpeed + given(up, 'attack_speed'))
   }
   /**
    * `special` of 0053, point 1, with the buffs that are up, or with none:
@@ -761,13 +830,15 @@ function score(combo: ComboInput, data: MethodData, options: MethodOptions): Sco
    */
   const special = (up?: ReadonlySet<string>) => {
     const buff = (key: string) => (up ? given(up, key) : 0)
-    if (!stats) return 1 + BACK_SHARE * (0.5 + BACK_OWN + buff('back_damage'))
-    const more = stats.specialDamage
+    // 0060, point 6: an always-on passive of special attack damage is the player's own.
+    const all = own('special_damage')
+    if (!stats) return 1 + BACK_SHARE * (0.5 + BACK_OWN + own('back_damage') + all + buff('back_damage'))
+    const more = stats.specialDamage + all
     return (
       1 +
-      stats.backShare * (0.5 + stats.backDamage + more + buff('back_damage')) +
-      stats.downShare * (0.5 + stats.downDamage + more + buff('down_damage')) +
-      stats.airShare * (1 + stats.airDamage + more + buff('air_damage'))
+      stats.backShare * (0.5 + stats.backDamage + own('back_damage') + more + buff('back_damage')) +
+      stats.downShare * (0.5 + stats.downDamage + own('down_damage') + more + buff('down_damage')) +
+      stats.airShare * (1 + stats.airDamage + own('air_damage') + more + buff('air_damage'))
     )
   }
   const toSeconds = (use: Use, speed: number) => (use.frames(speed) * margin) / FRAME_RATE
@@ -808,6 +879,10 @@ function score(combo: ComboInput, data: MethodData, options: MethodOptions): Sco
       if (always.has(effect.code)) up.add(effect.code)
       else if (since !== undefined && at - since < effect.seconds - EPSILON) up.add(effect.code)
     }
+    for (const level of levels) {
+      const since = started.get(level.code)
+      if (since !== undefined && at - since < level.seconds - EPSILON) up.add(level.code)
+    }
     for (const code of alwaysAddOns) up.add(code)
     // For an add-on, `started` holds when it ends: each use gives its own seconds.
     for (const { kind } of skillAddOns) {
@@ -840,10 +915,27 @@ function score(combo: ComboInput, data: MethodData, options: MethodOptions): Sco
   /**
    * A use applies its effects from the start of its skill, and so do the
    * add-ons of the skill: a part of a skill counts as its skill, and the same
-   * add-on from a later use renews the time (0059, points 4 and 5).
+   * add-on from a later use renews the time (0059, points 4 and 5). So does
+   * a passive the skill sets off, once an attack of it has landed, or with
+   * the use when it has none (0060, point 7).
    */
   const apply = (started: Map<string, number>, at: number, use: Use, skill: string) => {
     for (const code of use.applies) started.set(code, at)
+    for (const [n, passive] of source.timedPassives.entries()) {
+      const climbs = passive.by[skill] ?? passive.by[keyOf(skill)]
+      if (climbs === undefined || use.landed === false) continue
+      // 0060, point 8: it climbs from the highest level still up, each level
+      // with its own length; at the highest a use only renews it. `started`
+      // holds one level of a passive, the one last reached.
+      const codes = passiveLevels[n]
+      let level = 0
+      for (const [m, { code, seconds }] of codes.entries()) {
+        const since = started.get(code)
+        if (since !== undefined && at - since < seconds - EPSILON) level = m + 1
+        started.delete(code)
+      }
+      started.set(codes[Math.min(codes.length, level + climbs) - 1].code, at)
+    }
     for (const addOn of skillAddOns) {
       if (addOn.skills.includes(skill) || addOn.skills.includes(keyOf(skill))) {
         started.set(ADD_ON + addOn.kind, at + addOn.seconds)
@@ -1055,17 +1147,10 @@ function score(combo: ComboInput, data: MethodData, options: MethodOptions): Sco
   const atEnd = new Map(before)
   for (const { i, start, use } of counted) {
     for (const effect of effects) {
-      if (use?.applies.includes(effect.code)) {
-        renewals.get(effect.code)!.push(start)
-        atEnd.set(effect.code, start)
-      }
+      if (use?.applies.includes(effect.code)) renewals.get(effect.code)!.push(start)
     }
-    for (const addOn of skillAddOns) {
-      const skill = sequence[i].skill
-      if (addOn.skills.includes(skill) || addOn.skills.includes(keyOf(skill))) {
-        atEnd.set(ADD_ON + addOn.kind, start + addOn.seconds)
-      }
-    }
+    // Its effects, its add-ons and the passives it sets off.
+    if (use) apply(atEnd, start, use, sequence[i].skill)
   }
   const endSpeed = speedOf(upAt(atEnd, duration))
 
