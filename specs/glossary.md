@@ -36,6 +36,8 @@ community term differs, both are given.
 | Margin | The factor added to best frames for imprecise play: 1.04, with 1.03 and 1.05 also shown. Best frames × margin are the counted frames |
 | Whole-skill time | The time of a skill played to its end, with nothing cutting it short. Used before a wait and for the last skill of a combo |
 | Wait | A pause inside a combo until the next skill is off cooldown. The skill before it plays in full. Written `~` before the skill; it may be 0 frames |
-| Effect | A buff on the player or a debuff on the target that a skill applies for a set time. Three of them carry a damage bonus in [`dps-method.md`](dps-method.md) |
+| Effect | A buff on the player or a debuff on the target that a skill applies for a set time. What each gives, and what that is worth, is in [`dps-method.md`](dps-method.md) |
+| Class buff | The long buff of a class and spec, about 30 s every 3 minutes (Succession Ninja: Prime: Malicious Cut). The user turns it on for a whole combo |
+| Black Spirit's Rage (BSR) | A buff any class can use when its rage is full. Here always the 100% one; the user turns it on for a whole combo |
 | As played | Frame counts measured from one player's video, with no margin (`times` in `combos.json`). A record only; the app does not use them |
 | Input notation | `W A S D` movement keys, `LMB` / `RMB` mouse buttons, `+` pressed together. Tooltips print arrows: ↑ ← ↓ → are W A S D |

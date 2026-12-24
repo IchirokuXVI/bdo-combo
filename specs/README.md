@@ -79,6 +79,7 @@ Research findings are not specs. They live in
 | [0052](decisions/0052-apply-writes-short-inputs.md) | Applying a layout writes inputs short, as the picture draws them | accepted |
 | [0053](decisions/0053-turning-buffs-into-damage.md) | A buff becomes a damage gain through the community PvE formula; the user may enter total AP and zone | accepted |
 | [0054](decisions/0054-layouts-from-the-game-in-the-library.md) | The Library shows the layouts saved in the game | accepted |
+| [0055](decisions/0055-what-each-buff-does-to-a-combo.md) | What each buff does to a combo, and the toggles for Black Spirit's Rage and the class buff | proposed |
 | [0056](decisions/0056-our-own-values-over-the-game-files.md) | Our own values are kept in one file, over the game's values | accepted |
 
 Template: [decisions/TEMPLATE.md](decisions/TEMPLATE.md)

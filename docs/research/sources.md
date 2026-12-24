@@ -1,6 +1,6 @@
 # Sources
 
-Checked: 2026-12-14, extended 2026-12-15; S04 and S19 checked again 2026-12-18; S27 added 2026-12-20; S04 extended to the other classes and S28 to S33 added 2026-12-22; S34 to S59 added 2026-12-23. Region: NA/EU. Patch: live as of 2026-12-18.
+Checked: 2026-12-14, extended 2026-12-15; S04 and S19 checked again 2026-12-18; S27 added 2026-12-20; S04 extended to the other classes and S28 to S33 added 2026-12-22; S34 to S61 added 2026-12-23. Region: NA/EU. Patch: live as of 2026-12-18.
 
 Tiers: A official, B skill database, C community sheet with a stated method,
 D written guide, E video, F forum post.
@@ -50,7 +50,7 @@ D written guide, E video, F forum post.
 | S43 | AP cap sheet behind the Black Desert Foundry page "Monster AP Caps" | ACN; page by Tansie | Page 2023-01-15, updated 2023-05-17; before the overhaul | C | https://docs.google.com/spreadsheets/d/1ujBurqMysnnXlUQ8LTM2VWsf143M5YRYWKIrLsAWsDA ; https://www.blackdesertfoundry.com/monster-ap-caps/ | The same model from a second author: 5% under the reduction, full up to the cap, a share over it |
 | S44 | Class popularity page, "Average player gear" | Garmoth.com | Read 2026-12-23; 76,067 sessions, four full weeks | C | https://garmoth.com/grind-tracker/class-popularity | Median displayed AP 405 and DP 480 of logged grinding sessions |
 | S45 | "PvP damage formula reversed" | Reddit post, translated on Inven | Inven translation 2025-09-24 | F | https://www.reddit.com/r/blackdesertonline/comments/1ews78o/pvp_damage_formula_reversed_pvp_damage_calculator/ ; https://www.inven.co.kr/board/black/3584/58116 | PvP only: the same shape, with other multipliers |
-| S46 | PvE damage calculator and add-on planner | Garmoth.com | Page code read 2026-12-23 | C | https://garmoth.com/ | Its formula, and the reduction, cap and over-cap share of 105 zones |
+| S46 | PvE damage calculator and add-on planner | Garmoth.com | Page code read 2026-12-23 | C | https://garmoth.com/ | Its formula, and the reduction, cap and over-cap share of 105 zones. The caps page (`/character/default/pve/caps`, read 2026-12-23) prints the same for each zone |
 | S47 | PvE calculator | bdocombohub.su | Page code read 2026-12-23 | C | https://bdocombohub.su/en/pve-calculator | Its formula: no monster reduction subtracted; zone thresholds equal to S46; starts with 80% back attacks |
 | S48 | Official game guide (Korean): special attacks | Pearl Abyss | Edited 2025-10-15 | A | https://www.kr.playblackdesert.com/ko-KR/Wiki?wikiNo=76 | Base multipliers: critical 200%, back and down 150%, air and counter 200%, speed 150% |
 | S49 | NA/EU patch notes, combat system overhaul | Pearl Abyss | 2025-07-24, updated 2025-09-05 | A | https://www.naeu.playblackdesert.com/en-US/News/Detail?groupContentNo=8883&countryType=en-US | Stacking of special attack damage, species AP applied in full, 5% over the cap, accuracy rate removed, monster DP debuffs evened out |
@@ -63,6 +63,8 @@ D written guide, E video, F forum post.
 | S56 | List of skill add-ons | Garmoth.com | Read 2026-12-23 | C | https://garmoth.com/skill-addon-planner/user | The 60 add-ons with values and times; none gives AP |
 | S58 | Answers about damage from playing the game | The project owner | Told 2026-12-23, EU, live patch | F | none | AP buffs leave the displayed AP alone; AP over the cap adds next to nothing; which monster DP debuffs stack; back attacks are very common, down and air almost never except mainly at Star's End. 75% back hits chosen as the default. Experience, no recording |
 | S59 | "Updated Best Reforge Stones To Use in Black Desert Guide" | mmom.com | 2026-09-02 | D | https://www.mmom.com/black-desert-news/detail_updated-best-reforge-stones-to-use-in-black-desert-guide.html | Says back attacks can be kept up by positioning in most zones; no number, no test |
+| S60 | NA/EU patch notes, Black Spirit's Rage made the same for every class | Pearl Abyss | 2024-06-05; read 2026-12-23 | A | https://www.naeu.playblackdesert.com/en-US/News/Detail?groupContentNo=7083&countryType=en-US | Rage Absorption at 100% and 200%: AP, speed, critical rate; every class except Shai loses its own version |
+| S61 | Class guide, Ninja | Pearl Abyss | Read 2026-12-23, as a search summary only | A | https://www.naeu.playblackdesert.com/en-US/Wiki?wikiNo=197 | Combat style: Melee |
 
 ## Could not be opened or read
 

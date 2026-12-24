@@ -1,4 +1,4 @@
-# Research data files: combos.json, skills.json, layouts.json, skill-classes.json and skill-tooltips.json
+# Research data files: combos.json, skills.json, buffs.json, zones.json, layouts.json, skill-classes.json and skill-tooltips.json
 
 Status: accepted
 Last updated: 2026-12-24
@@ -17,6 +17,8 @@ written (marked **added**). Links are many-to-many:
 |---|---|
 | [`../docs/research/ninja-succession/combos.json`](../docs/research/ninja-succession/combos.json) | Succession Ninja skill codes, strings, openers, combos, loops, community combos |
 | [`../docs/research/ninja-succession/skills.json`](../docs/research/ninja-succession/skills.json) | Succession Ninja skill data: hits, crit bonus, cooldowns, inputs, frames, link pairs, effects |
+| [`../docs/research/damage/buffs.json`](../docs/research/damage/buffs.json) | Black Spirit's Rage and the class buff of each class and spec: what each gives |
+| [`../docs/research/damage/zones.json`](../docs/research/damage/zones.json) | Zones: the monsters' damage reduction, the AP cap, the recommended total AP |
 | [`../docs/research/ui-layout/layouts.json`](../docs/research/ui-layout/layouts.json) | Built-in UI layouts of every class, and the links between layouts and combos |
 | `../docs/research/game-files/overrides.json` | Our own values, where the game differs from its files ([decision 0056](decisions/0056-our-own-values-over-the-game-files.md)); no file yet |
 | [`../docs/research/skill-classes.json`](../docs/research/skill-classes.json) | The classes and spec of each skill number of the game, to tell a character's class from the skills in its file |
@@ -110,7 +112,7 @@ in the file. Field list of decision 0031:
 | `skills` | yes | skill code (a code of `combos.json`) → its entry, below. A skill with no entry has no damage and no time |
 | `times` | yes | `{skill, next, frames}`: best frames of `skill` before the follower `next` |
 | `pairs` | yes | links seen in footage: `strong` and `weak`, each a list of `"FIRST SECOND"` (`"FC BM"`); `any_after`, the skills any skill may follow (Smokescreen) |
-| `effects` | yes | `{code, name, by, seconds, bonus, bonus_source}`: an effect with a damage bonus, its code (`AS`), the skills that apply it, how long it is up, the bonus (0.07 is +7%) and where the bonus comes from |
+| `effects` | yes | `{code, name, by, seconds, gives}`: a buff or debuff that skills apply: its code (`AS`; saved builders use it), the skills that apply it, how long it is up, and what it gives (below, "What a buff gives"). `bonus` and `bonus_source`, the older fixed bonus, stay in the file until the app and the search scripts no longer read them |
 
 An entry of `skills`:
 
@@ -118,18 +120,68 @@ An entry of `skills`:
 |---|---|---|
 | `hits` | yes | `[percent, count]` for each hit the method counts, PvE; their sum is `base_pct_total` of the skill's row in `skills.md` Table 2 (Fox Claw: attack 2 only; Shadow Slash: 1 hit; Ghost Claw: all three attacks) |
 | `crit_bonus` | yes | the skill's own Critical Hit Rate bonus, 0 to 1. Crescent Slash's bonus is on its extra attacks only; the file counts it on every hit, as the sheet's row T33 does, so its damage matches Table 2 |
+| `type` | yes, **added**, from [decision 0053](decisions/0053-turning-buffs-into-damage.md) | `melee`, `ranged` or `magic`: which AP buff counts for it, besides All AP. `melee` for every skill of Ninja, a melee class (S61); for the single skills `unverified` |
 | `cooldown` | yes, except for a part of a skill | seconds, or `null` when unverified (Ankle Cutter, Crescent Slash). A part (`of` in `combos.json`, such as `BH1`) has none and uses its skill's |
 | `input` | yes | the usual input, as specs print it |
 | `frames` | yes | best frames before "anything else", or `null` when the skill has no such time |
 | `whole` | no | best frames of the skill played in full, when measured |
 | `end` | no | best frames as the last skill of a combo, when it differs and no `whole` is measured. Moon Dive's and Decapitation's are kept for reference: their `whole` always wins |
+| `fixed` | no, **added** | the frames, of each of its times, that attack speed does not change (Beheading the Dead: 29.2). Left out: 0 |
 | `after` | no | the skills it may directly follow; left out when any. `[]`: it only starts a combo (`BH1`) |
 | `after_wait` | no, **added** | `true` when the skill may start after a wait though it has `after`: its `after` lists the skills it may follow, not one it needs just before it (Fox Claw). Left out: a skill with `after` does not start after a wait ([decision 0003](decisions/0003-combo-build-rules.md), point 6) |
 
 `research_data.py` checks that every code is a code of `combos.json`, that
 every skill named in `times`, `pairs`, `after` and `effects` has an entry,
 that `after_wait` is `true` and only beside `after`,
+that `type` is one of the three and `gives` has only the fields below,
 and that numbers are numbers.
+
+### What a buff gives
+
+An object, used by `effects` here and by `buffs.json`. Only what the buff has.
+
+| field | values |
+|---|---|
+| `all_ap`, `melee_ap`, `ranged_ap`, `magic_ap` | AP: 20 is +20 |
+| `monster_dp` | the target's damage reduction, below 0: -20 |
+| `crit_rate`, `crit_damage` | shares: 0.3 is +30% |
+| `back_damage`, `down_damage`, `air_damage`, `special_damage` | shares; `special_damage` is All Special Attack |
+| `attack_speed`, `casting_speed` | shares: 0.15 is +15% |
+| `accuracy` | points. No known value in damage |
+
+## buffs.json
+
+From [decision 0055](decisions/0055-what-each-buff-does-to-a-combo.md)
+(`proposed`). Research and sources:
+[class-buffs.md](../docs/research/damage/class-buffs.md).
+
+| field | required | values |
+|---|---|---|
+| `rage` | yes | Black Spirit's Rage at 100%: `skill`, `name`, `gives`, `seconds`, `except` (class and spec folders with no such toggle) and `source` |
+| `class_buffs` | yes | class and spec folder (`ninja-succession`) → its class buff. One with no known buff is left out |
+
+A class buff, written by
+[`class_buffs.py`](../scripts/research/class_buffs.py) from the
+`skill-tooltips.json` files (`--write`; `--check` compares them again):
+
+| field | values |
+|---|---|
+| `skill`, `name` | the skill number and its name |
+| `gives` | what it gives |
+| `seconds`, `cooldown` | in the game. For the text only: the toggle has no length |
+| `source` | source ids |
+| `choice` | `unverified` until the owner agrees that this is the class buff, then `owner, <date>`. Edited by hand; `--write` keeps it |
+
+## zones.json
+
+| field | required | values |
+|---|---|---|
+| `source` | yes | where each kind of number comes from |
+| `default` | yes | the `id` used when the user enters neither AP nor zone |
+| `zones` | yes | a list, by recommended AP: `id`, `name`, `reduction` (the monsters' damage reduction), `cap` (AP cap), `over_cap` (the share of AP over the cap that counts), `recommended_ap` (official recommended total) |
+
+Zones and buffs are data, so a patch that changes them changes these files and no
+code. `research_data.py` checks the shape of both.
 
 ## layouts.json
 

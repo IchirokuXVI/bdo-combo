@@ -1,7 +1,12 @@
 # Succession Ninja: strings, openers and the community combo
 
 Status: draft
-Last updated: 2026-12-22
+Last updated: 2026-12-23
+
+**The figures below still use the older fixed buff bonuses** (+7%, +5%, +4%) and
+one attack speed. `dps-method.md` now counts what each buff does: C1 is 104121
+`%/s` over 9.715 s there, not 104670 over 9.620 s. The tables here are the output
+of the search scripts and change with them.
 
 The building blocks for Succession Ninja and the community combo C1.
 Region NA/EU, PvE. All numbers are `computed` with
@@ -25,9 +30,9 @@ search again.
 
 `time_s` is `best frames × 1.04 / 60`. Every result is `estimated`: times
 are `measured`, back attack and add-ons are not modelled, and buffs and
-debuffs count only as the damage bonus of
-[`dps-method.md`](dps-method.md) ("Self-buffs and debuffs"). `damage_pct`
-includes that bonus.
+debuffs count only as the older fixed bonuses (attack speed +7%, DP debuff
++5%, melee AP +4%), not yet as [`dps-method.md`](dps-method.md) ("Buffs")
+says. `damage_pct` includes those bonuses.
 
 ## Openers
 

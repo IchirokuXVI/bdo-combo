@@ -1,0 +1,20 @@
+{
+ "checked": "2026-12-23",
+ "region": "NA/EU",
+ "patch": "live as of 2026-12-23",
+ "source": "reduction, cap and over_cap: S46; recommended_ap: S51 (inner), S52 (outer)",
+ "default": "hermesia",
+ "zones": [
+  {"id": "aetherion", "name": "Aetherion Castle", "reduction": 1355, "cap": 1595, "over_cap": 0.05, "recommended_ap": 1565},
+  {"id": "nymphamare", "name": "Nymphamaré Castle", "reduction": 1450, "cap": 1690, "over_cap": 0.05, "recommended_ap": 1660},
+  {"id": "orbita", "name": "Orbita Castle", "reduction": 1560, "cap": 1800, "over_cap": 0.05, "recommended_ap": 1770},
+  {"id": "tenebraum", "name": "Tenebraum Castle", "reduction": 1680, "cap": 1920, "over_cap": 0.05, "recommended_ap": 1890},
+  {"id": "zephyros", "name": "Zephyros Castle", "reduction": 1770, "cap": 2010, "over_cap": 0.05, "recommended_ap": 1980},
+  {"id": "aphrodon", "name": "Aphrodon Temple", "reduction": 1845, "cap": 2120, "over_cap": 0.05, "recommended_ap": 2090},
+  {"id": "hermesia", "name": "Hermesia Inner Castle", "reduction": 1975, "cap": 2250, "over_cap": 0.05, "recommended_ap": 2220},
+  {"id": "magaia", "name": "Magaia Temple", "reduction": 2095, "cap": 2370, "over_cap": 0.05, "recommended_ap": 2340},
+  {"id": "aresion", "name": "Aresion Temple", "reduction": 2210, "cap": 2485, "over_cap": 0.05, "recommended_ap": 2455},
+  {"id": "scales-of-judgment", "name": "Scales of Judgment", "reduction": 2210, "cap": 2485, "over_cap": 0.05, "recommended_ap": 2455},
+  {"id": "event-horizon", "name": "Event Horizon", "reduction": 2325, "cap": 2600, "over_cap": 0.05, "recommended_ap": 2570}
+ ]
+}

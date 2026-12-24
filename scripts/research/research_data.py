@@ -10,6 +10,7 @@ the skill data (damage, cooldowns, frames, link pairs, effects; decision
 It also checks the tooltip data of every class, which the scripts here do
 not read (class_skill_data.py writes it):
   docs/research/<class-spec>/skill-tooltips.json
+and the buffs and zones of docs/research/damage/ (buffs.json, zones.json).
 Shapes: specs/research-data-files.md.
 
 Run it on its own to check the files: every sequence uses known skill
@@ -265,7 +266,7 @@ def problems():
                     out.append(f'{where}: step {n} of {slot} is not a step of the combo')
                 elif slot_skill(codes[n - 1], cls) != slots[slot]:
                     out.append(f'{where}: step {n} is {codes[n - 1]}, slot {slot} holds {slots[slot]}')
-    out += tooltip_problems()
+    out += tooltip_problems() + damage_problems()
     return out
 
 
@@ -363,6 +364,53 @@ def _num(x, none_ok=False):
     return (x is None and none_ok) or (isinstance(x, (int, float)) and not isinstance(x, bool))
 
 
+GIVES = ('all_ap', 'melee_ap', 'ranged_ap', 'magic_ap', 'monster_dp', 'crit_rate', 'crit_damage', 'back_damage',
+         'down_damage', 'air_damage', 'special_damage', 'attack_speed', 'casting_speed', 'accuracy')
+
+
+def gives_problems(where, gives):
+    """Problems in what a buff gives. Speeds, rates and damage are shares: 0.15, never 15."""
+    if not isinstance(gives, dict) or not gives:
+        return [f'{where}: gives must name at least one value']
+    out = []
+    for k, v in gives.items():
+        points = k.endswith('_ap') or k == 'accuracy'
+        if k not in GIVES:
+            out.append(f'{where}: gives has an unknown field {k}')
+        elif not _num(v) or (v >= 0 if k == 'monster_dp' else v <= 0):
+            out.append(f"{where}: {k} must be a number {'below' if k == 'monster_dp' else 'above'} 0")
+        elif not points and k != 'monster_dp' and v > 1:
+            out.append(f'{where}: {k} is a share, from 0 to 1')
+    return out
+
+
+def damage_problems():
+    """Problems in damage/buffs.json and damage/zones.json."""
+    out = []
+    buffs, zones = (_load(os.path.join(RESEARCH, 'damage', f)) for f in ('buffs.json', 'zones.json'))
+    for name, f in (('buffs.json', buffs), ('zones.json', zones)):
+        out += [f'damage/{name}: no {k!r}' for k in ('checked', 'region', 'patch') if k not in f]
+    folders = {d for d in os.listdir(RESEARCH) if os.path.isfile(os.path.join(RESEARCH, d, TOOLTIPS))}
+    rows = {'rage': buffs['rage'], **buffs['class_buffs']}
+    for key, b in rows.items():
+        where = f'damage/buffs.json: {key}'
+        if key != 'rage' and key not in folders:
+            out.append(f'{where}: no such class and spec')
+        out += [f'{where}: no {k!r}' for k in ('skill', 'name', 'seconds', 'source') if not b.get(k)]
+        out += gives_problems(where, b.get('gives'))
+    out += [f'damage/buffs.json: except names {x}, no such class and spec' for x in buffs['rage'].get('except', []) if x not in folders]
+    ids = [z['id'] for z in zones['zones']]
+    if len(set(ids)) != len(ids) or zones.get('default') not in ids:
+        out.append('damage/zones.json: ids must differ, and default must be one of them')
+    for z in zones['zones']:
+        where = f"damage/zones.json: {z['id']}"
+        if not all(_num(z.get(k)) for k in ('reduction', 'cap', 'over_cap', 'recommended_ap')):
+            out.append(f'{where}: reduction, cap, over_cap and recommended_ap must be numbers')
+        elif not (z['reduction'] < z['recommended_ap'] <= z['cap'] and 0 <= z['over_cap'] < 1):
+            out.append(f'{where}: needs reduction < recommended_ap <= cap, and over_cap from 0 to 1')
+    return out
+
+
 def skill_problems(cls):
     """Problems in one skills.json (fields: specs/research-data-files.md)."""
     out = []
@@ -397,7 +445,9 @@ def skill_problems(cls):
             out.append(f'{w}: input must be text')
         if not _num(s.get('frames'), True):
             out.append(f'{w}: frames must be a number or null')
-        for k in ('whole', 'end'):
+        if s.get('type') not in ('melee', 'ranged', 'magic'):
+            out.append(f'{w}: type must be melee, ranged or magic')
+        for k in ('whole', 'end', 'fixed'):
             if k in s and not _num(s[k]):
                 out.append(f'{w}: {k} must be a number')
         for x in s.get('after', []):
@@ -421,6 +471,7 @@ def skill_problems(cls):
             entry(x, f"effect {e.get('code')}")
         if not _num(e.get('seconds')) or not _num(e.get('bonus')):
             out.append(f"{where}: effect {e.get('code')}: seconds and bonus must be numbers")
+        out += gives_problems(f"{where}: effect {e.get('code')}", e.get('gives'))
     return out
 
 

@@ -95,23 +95,40 @@ is × 1.04 (rule 5).
 | Decapitation | 69.7 | 69.6, 69.7, 70.3, 70.8, 70.9 | 66.5 | 72.5 | `practice-attack-speed-2026-12-16.md` |
 | Moon Dive | 56.9 | 56.7, 56.9, 56.9, 57.1 | 54.8 | 59.2 | same |
 
-+35% is the listed attack speed of level 5 plus Shadow Slash, the baseline
-of `dps-method.md`; +45% adds the Fatal Blow add-on (+10% for 12 s). The
-owner's values, `unverified` against a tooltip. Other skills have no
++35% is the listed attack speed of level 5 plus Shadow Slash; with what is
+always on it is +55% in all, the speed of every time in this spec. +45% adds
+the Fatal Blow add-on (+10% for 12 s), +65% in all. Other skills have no
 measured whole time and play in full at their "anything else" time above.
 
 With the whole times, Decapitation and Moon Dive may be followed by any
 skill after a full cast (a wait), not only by Moon Dive and Smokescreen.
 
-### +40% attack speed
+### Another attack speed
 
-The user plays at about +35% to +40% (2026-12-16). Halfway between the
-+35% and +45% tries, the five skills measured at both are 1.7% to 3.4%
-faster at +40% (mean 2.3%): Fox Claw 52.4, Decapitation 68.1, Moon Dive
-55.9, Blade Spin 34.0, Black Moonlight 56.4. `computed`. Results at +40%
-scale every time by 0.977, the same as a 1.6% margin in place of 4%
-(`--margin 1.016`). Cancel times are not measured at two attack speeds, so
-this assumes they scale like whole skills.
+Every time above belongs to **+55%** attack speed in all: level 5 (20%),
+Shining Blade 10%, Shadow of Darkness 3%, Vell's Heart 5%, crystals 2% and
+Shadow Slash 15%. Without Shadow Slash's buff it is +40%. At another speed:
+
+```
+frames = fixed + (best_frames − fixed) × 1.55 / (1 + attack speed)
+```
+
+`fixed` is the part that attack speed does not change: 29.2 frames for
+Beheading the Dead, cut short or played in full (its last piece, which every
+follower waits for), and 0 for every other skill and for its first hit alone.
+Tested on 35 recorded times: 29 within 2 frames or 5%, 2.0% off on average
+([practice-attack-speed-2026-12-16.md](../docs/research/ninja-succession/practice-attack-speed-2026-12-16.md),
+section 4; `attack_speed_scaling.py`).
+
+These times are `estimated`, also where the time at +55% is good:
+
+| Time | Why |
+|---|---|
+| Blade Spin at any other speed | comes out 2 to 4 frames too short at less attack speed. Not corrected by hand |
+| Any skill above +65% | nobody recorded one. With Black Spirit's Rage Ninja is above it |
+
+Many times come from videos whose attack speed is not known (S06, S12); they are
+taken as +55%.
 
 No usable time yet, so not used in strings: Decapitation and Moon Dive with
 any other follower, Dark Frenzy without its explosion, Ankle Cutter,
@@ -189,7 +206,7 @@ combos; their times are the pooled "anything else" values above.
 | Red Rain | Fatal Blow |
 
 The table and both pair lists are in
-`../docs/research/ninja-succession/skills.json` (`frames`, `whole`, `end`,
+`../docs/research/ninja-succession/skills.json` (`frames`, `whole`, `end`, `fixed`,
 `times`, `after`, `pairs`; shape in
 [research-data-files.md](research-data-files.md)). The search is in
 `../scripts/research/ninja_combo_search.py`, which reads that file and
