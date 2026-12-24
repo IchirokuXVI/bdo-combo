@@ -10,7 +10,7 @@ game's value; nothing in them is changed by hand. Whoever builds the app's own v
 |---|---|---|---|---|
 | Hashashin Succession | 7152 Succession: Hourglass of Death | 100% x2, cooldown 13 s, `removed` in [`hashashin-succession.json`](hashashin-succession.json) | **ignore it completely**; use 5493 Absolute: Hourglass of Death (6955% x2, 10 s) as it is | confirmed: patch notes and a test in the game |
 | Hashashin Succession | 5703 Succession: Haladie Assault | 1828% x2 + 1828% x2, `removed` in the same file | ignore it; use 5603 Absolute: Haladie Assault, which has the same damage | confirmed by the patch notes; not tested in the game |
-| Nova Succession | 5968 Succession: Face the Darkness | 986% x4, `removed` in [`nova-succession.json`](nova-succession.json) | ignore it; use 5758 Absolute: Face the Darkness (3550% x2) | the files only: same signs as the two above. No patch note found, not tested |
+| Nova Succession | 5968 Succession: Face the Darkness | 986% x4, `removed` in [`nova-succession.json`](nova-succession.json) | ignore it; use 5758 Absolute: Face the Darkness (3550% x2) | confirmed by a test in the game; no patch note found that says so |
 
 Seven more Succession versions have lost their pointer, all without damage, so nothing
 has to be overwritten for them: Berserker's Flow: Windstorm (1814) and Falling Rock
@@ -29,6 +29,16 @@ Meditation (6761). Not looked up in patch notes.
   the same.
 - The record in the files is old: its cooldown is 13 s, the last one before that patch.
 
+## Face the Darkness
+
+- **In the game** (the owner, 2026-12-24, Marni's Combat Analyzer on a scarecrow, a Nova
+  with Prime skills learned): it hits twice, for 519.7 each, both critical, and is named
+  "Absolute: Face the Darkness". The Succession version would hit 4 times.
+- The skill window lists the Absolute, still active beside the learned Primes, and no
+  Prime for it. Its tooltip has the values of the files: 3550% x2, cooldown 4 s, 10
+  targets, 80.92% damage in PvP.
+- Neither a web search nor the owner found a patch note about the removal.
+
 ## How the script knows that a skill was removed
 
 A skill that has a Succession version points to it (`link_tooltip` in the skill table),
@@ -38,7 +48,8 @@ the version's record, texts and keys stay. `game_files_class.py` therefore takes
 window and it is not the class's own passive. It writes them to `removed` in the data
 file and prints them.
 
-- The pointer is gone for both versions the patch notes removed. It is there for the
+- The pointer is gone for both versions the patch notes removed, and for Face the
+  Darkness, which the script flagged before it was tested. It is there for the
   two Hashashin versions the same notes changed and kept (Arid Assault, Hourglass of
   Defiance).
 - No attack and no condition in a class's file uses a version taken as removed.

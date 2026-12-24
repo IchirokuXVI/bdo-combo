@@ -22,8 +22,8 @@ has filmed them for this.
 - **The last 2 Succession versions without an attack are solved: they were removed from
   the game.** You tested Hourglass of Death, and the patch notes of 2025-03-27 say so.
   The files show it: no skill points to a removed version any more. The same sign finds
-  Haladie Assault, which the same notes removed, and Nova's Face the Darkness, for which
-  I have no patch note. The script now does this for every class.
+  Haladie Assault, which the same notes removed, and Nova's Face the Darkness, which
+  your test then confirmed; no patch note was found for it. The script now does this for every class.
 - **What the app must ignore or overwrite** is in
   `docs/research/game-files/corrections.md`. Hourglass of Death is the first row.
 - **Solved:** Dark Knight's Phantasmal Snare (its trap has an explosion for each version)
@@ -177,8 +177,6 @@ Numbers fitted on the old recordings only, then tested on the new one.
   miss are Blade Spin.
 - Four pairs are slower than the files in both Ninja videos (`check-ninja.md`).
   Three of them need a recording from you.
-- Nova's Succession: Face the Darkness: taken as removed from the files' sign only. One
-  use on a dummy in Succession would confirm it (3550% x2 expected, not 986% x4).
 - When in an animation a protection starts and ends. The tooltip lines are in the data,
   the moments are not.
 - Rage skills ("Black Spirit: ..."): listed in `attacks_without_skill`, not in the data.
