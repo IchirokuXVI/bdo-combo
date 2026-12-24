@@ -87,6 +87,7 @@ A "Succession: ..." skill that nothing starts: the skill of the same name does i
 |---|---|---|---|---|
 | 2377 | Phantasmal Snare | 2376 Succession: Phantasmal Snare | 1562% x1 | same, by its summon |
 | 2378 | Imperious Command | 4973 Succession: Imperious Command | 515% x1, 1029% x1 | same damage |
+| 3077 | Absolute: Shadow Bullet | 2375 Succession: Absolute: Shadow Bullet | 1444% x1 | same damage |
 
 ## Left out
 
