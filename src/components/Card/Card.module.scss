@@ -114,6 +114,18 @@
   margin-left: auto;
 }
 
+// Under the numbers and the buttons (mock 112); the body's gap sets it apart.
+.speed {
+  margin: 0;
+  padding: var(--space-12);
+  border: var(--line-1) solid var(--color-text);
+  border-radius: var(--corner-control);
+
+  strong {
+    font-weight: var(--weight-600);
+  }
+}
+
 .open {
   position: relative;
   display: block;
@@ -159,6 +171,16 @@
     .bottom {
       flex: none;
       margin-top: 0;
+    }
+
+    // A row of its own, under the text and the buttons.
+    .body:has(.speed) {
+      flex-wrap: wrap;
+      row-gap: var(--space-12);
+    }
+
+    .speed {
+      flex-basis: 100%;
     }
   }
 }

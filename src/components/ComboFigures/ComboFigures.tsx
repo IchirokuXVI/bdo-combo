@@ -39,15 +39,11 @@ export type ComboFiguresProps = {
   speed?: { what: string; detail: string }
 }
 
-/**
- * A combo's figures in one row: DPS as the main number, then duration, total
- * damage and skills, or "3 of 10" skills counted when the combo breaks.
- * A missing figure is left out, and the first one there is the main number (dps-method.md, "What is shown when data is missing").
- * Damage with no times is the plain sum of the skills and says so. Cards
- * show their figures with `Card`'s numbers.
- */
-export function ComboFigures({ figures }: ComboFiguresProps) {
-  const shown: { value: string; label: string }[] = []
+type Shown = { value: string; label: string }
+
+// Today's row, for a caller that gives nothing of the parameters.
+function plainFigures(figures: Figures): Shown[] {
+  const shown: Shown[] = []
   if (figures.dps !== undefined) {
     shown.push({ value: wholeNumber(figures.dps), label: 'DPS, in skill damage % per second' })
   }
@@ -55,19 +51,86 @@ export function ComboFigures({ figures }: ComboFiguresProps) {
     shown.push({ value: seconds(figures.duration), label: 'Duration' })
   }
   if (figures.damage !== undefined) {
+    shown.push(totalDamage(figures.damage, figures.timed))
+  }
+  shown.push(skills(figures) ?? { value: String(figures.skills), label: 'Skills' })
+  return shown
+}
+
+// The row of mocks 98 and 112. A loop is one with a first pass.
+function parameterFigures(figures: Figures): Shown[] {
+  const loop = figures.firstPassDps !== undefined
+  const shown: Shown[] = []
+  if (figures.dps !== undefined) {
     shown.push({
-      value: damagePercent(figures.damage),
-      label: figures.timed ? 'Total damage' : 'Total damage, without buffs',
+      value: wholeNumber(figures.dps),
+      label: loop ? 'DPS (%/s), repeating' : 'DPS (%/s)',
     })
   }
-  if (figures.counted !== undefined && figures.counted < figures.skills) {
-    shown.push({ value: `${figures.counted} of ${figures.skills}`, label: 'Skills counted' })
-  } else {
-    shown.push({ value: String(figures.skills), label: 'Skills' })
+  if (figures.firstPassDps !== undefined) {
+    shown.push({ value: wholeNumber(figures.firstPassDps), label: 'DPS (%/s), first pass' })
   }
+  if (figures.damagePerSecond !== undefined) {
+    shown.push({ value: wholeNumber(figures.damagePerSecond), label: 'Damage per second' })
+  }
+  if (figures.passDamage !== undefined) {
+    shown.push({ value: wholeNumber(figures.passDamage), label: 'Damage of one pass' })
+  }
+  if (figures.duration !== undefined) {
+    shown.push({
+      value: seconds(figures.duration),
+      label: loop ? 'Duration, repeating' : 'Duration',
+    })
+  }
+  if (figures.attackSpeed !== undefined) {
+    shown.push({ value: figures.attackSpeed, label: 'Attack speed needed' })
+  }
+  // With no DPS the total is all there is to show (dps-method.md, "What is shown when data is missing").
+  if (figures.dps === undefined && figures.damage !== undefined) {
+    shown.push(totalDamage(figures.damage, figures.timed))
+  }
+  const counted = skills(figures)
+  if (counted) shown.push(counted)
+  return shown
+}
 
-  return (
-    <dl className={styles.figures}>
+function totalDamage(damage: number, timed: boolean): Shown {
+  return {
+    value: damagePercent(damage),
+    label: timed ? 'Total damage' : 'Total damage, without buffs',
+  }
+}
+
+// "3 of 10", when the combo breaks before its end.
+function skills(figures: Figures): Shown | undefined {
+  if (figures.counted === undefined || figures.counted >= figures.skills) return undefined
+  return { value: `${figures.counted} of ${figures.skills}`, label: 'Skills counted' }
+}
+
+/**
+ * A combo's figures in one row, the main number first. A missing figure is
+ * left out (dps-method.md, "What is shown when data is missing"). Cards show
+ * their figures with `Card`'s numbers.
+ *
+ * Given nothing of the parameters, it shows DPS, duration, total damage and
+ * skills. Given `line`, `speed`, or one of `attackSpeed`, `damagePerSecond`,
+ * `passDamage` and `firstPassDps`, it shows the row of mocks 98 and 112:
+ * "DPS (%/s)", the damage when there is one, duration and the attack speed
+ * needed; for a loop the repeating pass, then the first. Under the row come
+ * the line and, when the user's attack speed does not fit, the message.
+ */
+export function ComboFigures({ figures, line, speed }: ComboFiguresProps) {
+  const withParameters =
+    line !== undefined ||
+    speed !== undefined ||
+    figures.attackSpeed !== undefined ||
+    figures.damagePerSecond !== undefined ||
+    figures.passDamage !== undefined ||
+    figures.firstPassDps !== undefined
+  const shown = withParameters ? parameterFigures(figures) : plainFigures(figures)
+
+  const row = (
+    <dl className={withParameters ? `${styles.figures} ${styles.close}` : styles.figures}>
       {shown.map((figure, i) => (
         <div key={figure.label} className={styles.figure}>
           <dt className={styles.label}>{figure.label}</dt>
@@ -75,5 +138,18 @@ export function ComboFigures({ figures }: ComboFiguresProps) {
         </div>
       ))}
     </dl>
+  )
+  if (!line && !speed) return row
+
+  return (
+    <div>
+      {row}
+      {line && <p className={styles.line}>{line}</p>}
+      {speed && (
+        <p className={styles.speed}>
+          <strong>{speed.what}</strong> {speed.detail}
+        </p>
+      )}
+    </div>
   )
 }

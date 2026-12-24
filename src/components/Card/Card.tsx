@@ -52,6 +52,7 @@ export function Card({
   characters,
   problem,
   numbers = [],
+  speed,
   actions,
   href,
   arrangement = 'tile',
@@ -107,6 +108,11 @@ export function Card({
           )}
           {actions && <div className={styles.actions}>{actions}</div>}
         </div>
+        {speed && (
+          <p className={styles.speed}>
+            <strong>{speed.what}</strong> {speed.detail}
+          </p>
+        )}
       </div>
     </article>
   )
