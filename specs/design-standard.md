@@ -11,7 +11,7 @@ for development, on 2026-12-17. The folder bar, character card and the lists of
 changes and earlier versions were approved with mocks 38 to 52 on 2026-12-19,
 and the parts for quick slot keys with mocks 54 to 57 on 2026-12-20. The
 owner approved mocks 69 to 75 on 2026-12-22, 69 with changes to its texts,
-and the parts for the Skills page with mocks 88 to 96 on 2026-12-24.
+and the parts for the Skills page with mocks 88 to 97 on 2026-12-24.
 
 ## Colours
 
@@ -176,5 +176,5 @@ Mocks 1 to 37 passed the colour, size and main button checks on 2026-12-17.
 Mocks 38 to 52 passed the colour, text size, button height, main button and sideways
 scroll checks on 2026-12-19 (`computed`). Mocks 54 to 57 passed them at 1440 px on
 2026-12-20 (`computed`); at 390 px they are not used, a layout is not edited there.
-Mocks 88 to 96 passed the text size, button height and sideways scroll checks at
+Mocks 88 to 97 passed the text size, button height and sideways scroll checks at
 their own width on 2026-12-24 (`computed`).

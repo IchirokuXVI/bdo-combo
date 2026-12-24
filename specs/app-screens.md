@@ -836,7 +836,7 @@ or spec the user picks is saved also when it is the one found.
 
 ## Skills
 
-Approved by the owner on 2026-12-24 with mocks 88 to 96. Not built yet. Where
+Approved by the owner on 2026-12-24 with mocks 88 to 97. Not built yet. Where
 the values come from is in decisions
 [0047](decisions/0047-reading-the-game-files.md) to
 [0049](decisions/0049-times-and-links-from-the-game-files.md); how our own
@@ -859,13 +859,10 @@ the mocks are examples; the app reads the real ones from the data files.
 | A skill we left out shows why, the source, and a table beside the skill the app uses in its place. That skill has a line that links back. The Skills page is the one place that shows it: no combo or layout offers it. Owner, 2026-12-24 | skill |
 | "See our 4 changes" beside the title opens "Our changes": the changed values, then the skills left out, over all classes. The number counts all classes. "Back to skills" returns | Skills, Our changes |
 | The texts never say that the game differs from its own files. They say that the automatic reading did not work out how the skill behaves, and that we corrected it by hand. Owner, 2026-12-24 | every text on a change |
-| On a phone the list and the skill are two pages; the cancels are rows, not a table | phone |
+| On a phone the list, the skill and "Our changes" are three pages. The cancels are rows, not a table, and each change is a list of labels and values | phone |
 | Loading, failed, nothing found, no frames, a value we added, no cancels: the texts of mock 94 | Skills |
 
 ## Open questions
-
-- "Our changes" on a phone: drawn, not approved yet. In mock 95 its button
-  opens the wide page, 93.
 
 - A ready-made combo opened in the builder and saved: are its layouts
   assigned to the copy? For now no link is copied, because the steps may
