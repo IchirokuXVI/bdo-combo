@@ -100,6 +100,34 @@ export type ScoredCombo = {
 
 const cache = new WeakMap<Parameters, WeakMap<MethodData, Map<string, ScoredCombo>>>()
 
+type Speeds = ScoredCombo['speeds']
+const speedsCache = new WeakMap<MethodData, Map<string, { speeds: Speeds }>>()
+
+/**
+ * The attack speeds a combo works at. They are worked out over every percent
+ * of "Used", so they do not change with the stats, the ticks or the two
+ * toggles: only with the combo, its add-ons and the builder's own options.
+ * Remembered by those, so that a typed stat or a tick costs one score.
+ */
+function speedsOf(combo: ComboInput, data: MethodData, options: MethodOptions): Speeds {
+  const byKey = speedsCache.get(data) ?? new Map<string, { speeds: Speeds }>()
+  speedsCache.set(data, byKey)
+  const { bonus, effectsUp, alwaysOn, timings, margin, addOns, alwaysOnAddOns } = options
+  const key = JSON.stringify([
+    combo.seq,
+    combo.kind,
+    combo.source,
+    { bonus, effectsUp, alwaysOn, timings, margin },
+    addOns,
+    alwaysOnAddOns?.map(({ kind }) => kind),
+  ])
+  const known = byKey.get(key)
+  if (known) return known.speeds
+  const speeds = attackSpeeds(combo, data, options)
+  byKey.set(key, { speeds })
+  return speeds
+}
+
 /**
  * A combo's figures with the kept parameters. Remembered by combo, class
  * and parameters: the limits take up to 101 scores for each combo, and the
@@ -123,7 +151,7 @@ export function scoreWith(
   const options = methodOptions(parameters, of, extra)
   const used = usedAttackSpeed(data, options)
   const own = scoreCombo(combo, data, options)
-  const speeds = attackSpeeds(combo, data, options)
+  const speeds = speedsOf(combo, data, options)
   const damage = statRows(parameters, { folder: of.folder, classAttackSpeed: 0 }).gaveApAndMonster
   let made: ScoredCombo
   if (!speeds) {
