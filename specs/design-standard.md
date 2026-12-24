@@ -87,7 +87,7 @@ Every page has it; the full screen view does not.
 | Title line | runs from the emblem to the right edge and ends in a small diamond |
 | Above the line | title, then the page's actions at the right end |
 | Under the line | back link, then the details |
-| Tabs | the same amber glow and diamond under the current tab |
+| Tabs | the same amber glow and diamond under the current tab. On a phone a tab can have a shorter name: "Into (26)" |
 
 | Page | Emblem shows |
 |---|---|
@@ -129,7 +129,7 @@ page and the current tab gets an amber diamond.
 | Popover | light box (text fill, page-coloured text, panel corners), a skill icon if it is about a skill, then lines of text, the first one weight 600 | details of what the pointer or the keys are on |
 | Info icon | icon (16, quiet text, light under the pointer) in a 44 px square right of a setting, with no outline. It opens a popover under the setting, 400 px wide or as wide as a phone allows, its sentences 8 px apart | details of a setting that are too long for its help line |
 | Stepper | label on top, as a field; then one outlined box: minus, the value (18, title font), plus, each button 44 x 44 | a number changed in fixed steps, such as Rows and Columns spacing |
-| Slider | a track with the amber accent, 44 px high, its value beside it (18, title font) | a position along a time, such as the play position; the attack speed on the Skills page |
+| Slider | a track with the amber accent, 44 px high, its value beside it (18, title font); 200 px wide for the attack speed, on a phone as wide as fits | a position along a time, such as the play position; the attack speed on the Skills page |
 | Figures row | the main number (40, title font) and the other numbers (28), each with its label in quiet text under it | a combo's DPS, duration, total damage and skills |
 | Chart bar | border-coloured bar, its width a time and its height a value, a page-coloured line between bars; the current one amber, the one under the pointer or keys text-coloured; an amber line 2 px wide at the play position | the damage chart of the Combo tab |
 | Table of steps | labels 14 in quiet text over a border-coloured line; rows split by raised lines; numbers right-aligned; the current row has the line colour | the steps of a combo |
@@ -143,10 +143,10 @@ page and the current tab gets an amber diamond.
 | Folder bar | panel, 72 px high or more: a folder symbol (32), the state in weight 600, a note line (14, quiet text), and at most one button at its end, at least 180 px wide. A light outline when the user has to do something | the copy in the game's folder, at the top of the Library |
 | Character card | raised box in a wide dialog; the face picture on the left (112 x 144, on a phone 88 x 113, corner 4; a dashed outline with no picture), then the Name field, and Class and Spec side by side (on a phone under the picture, one over the other); under them a line (14, quiet text; text colour when the class is missing) | one character in Characters |
 | List of changes | rows split by lines; a number (28, title font), what happens in weight 500, then the names (14, quiet text) | what Restore and Import will do |
-| Skill list | panel 296 px wide: a search field, then rows 56 px high or more with the icon (32), the name and a line (14, quiet text), split by raised lines; the current row has the line colour and weight 500. It scrolls on its own. On a phone, the whole width | the skills of a class |
+| Skill list | panel 296 px wide: a search field, then rows 56 px high or more with the icon (32), the name and a line (14, quiet text), split by raised lines; the current row has the line colour and weight 500. It scrolls on its own, as high as the window at most, the search field staying at its top. On a phone, the whole width, and no current row | the skills of a class |
 | Changed mark | a pencil (16) in the text colour, always with the word "Changed", "Left out" or "Added", or beside a figure with "Read automatically: <value>" (14) under it. Never the accent colour | a value or a skill we corrected by hand |
 | Change box | raised box, panel corners: the changed mark in weight 600, the reason, then label and value pairs, the labels 160 px wide in quiet text | the details of a change |
-| Cancel timeline | frames along the top (14, quiet text), a line every 30 frames (60 on a phone); the pieces as border-coloured bars 24 px high; each hit a text-coloured line 3 px wide, down through the rows; then one row per frame at which skills can start: a bar from that frame to the end, with the frame (18, title font) and the skills. A solid bar on the line colour when all hits have landed, a dashed outline when hits are lost. On a phone the text is above the bar. The tables under it hold the same facts | the frames of one start of a skill |
+| Cancel timeline | frames along the top (14, quiet text), a line every 30 frames (60 on a phone), twice as far apart while there would be more than 14; the pieces as bars 24 px high in the quiet text's colour, with page-coloured text (the border colour gives that text a contrast of 4.4 only); each hit a text-coloured line 3 px wide, down through the rows; then one row per frame at which skills can start: a bar from that frame to the end, with the frame (18, title font) and the skills. A solid bar on the line colour when all hits have landed, a dashed outline when hits are lost. The bars are 28 px high; a bar that starts in the last 30% has its text before it. On a phone the text is above the bar, which is 12 px high, and more than one skill is a number: "6 skills". The tables under it hold the same facts | the frames of one start of a skill |
 | List of earlier versions | rows split by lines, 60 px high; date and time, a note line (14, quiet text), Restore at the end | Backups |
 
 ## Rules

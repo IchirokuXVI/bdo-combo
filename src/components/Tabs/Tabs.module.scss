@@ -38,6 +38,26 @@
   }
 }
 
+.tight {
+  @include phone {
+    padding: 0 var(--space-12);
+  }
+}
+
+.short {
+  display: none;
+
+  @include phone {
+    display: inline;
+  }
+}
+
+.long {
+  @include phone {
+    display: none;
+  }
+}
+
 .panel {
   padding-top: var(--space-24);
 

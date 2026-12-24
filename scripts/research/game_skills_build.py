@@ -152,6 +152,7 @@ def skill_out(skill, gone):
     for k in ('damage_without_hits', 'tooltip_hits', 'quick_slot_only'):
         if k in skill:
             out[k] = skill[k]
+    out['keys'], out['tooltip'] = skill['keys'], skill['tooltip']
     out['buffs'] = buffs_out(skill['buffs'], skill['tooltip'])
     apart = [n for n in skill.get('not_with', []) if str(n) not in gone]
     if apart:
@@ -183,7 +184,9 @@ def build(folder, data, spec, skills, entries):
     for e in mine:
         if e['kind'] == 'ignore':
             record = skills.get(str(e['skill'])) or data.get('removed', {}).get(str(e['skill']))
-            ignored[str(e['skill'])] = {'name': record['name'], **({'use': e['use']} if 'use' in e else {}), 'why': e['why'], 'source': e['source']}
+            # `attacks`: only a record of `removed` has it. The page Skills shows an ignored skill beside the one in use.
+            ignored[str(e['skill'])] = {'name': record['name'], **({'use': e['use']} if 'use' in e else {}), 'why': e['why'], 'source': e['source'],
+                                        **{k: record[k] for k in ('attacks', 'keys', 'tooltip') if k in record}}
     out = {}
     for number, skill in skills.items():
         if number in ignored:

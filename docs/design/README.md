@@ -78,7 +78,8 @@ the app: it collects the states. Screen 87 is screen 84 with "Only the places"
 chosen. The character names, notes and keys are examples. A phone cannot reach the game's folder, so it has no such section.
 
 Screens 88 to 97 are the Skills page: what the app knows of every skill, and
-what we changed by hand, approved by the owner on 2026-12-24. Not built yet.
+what we changed by hand, approved by the owner on 2026-12-24. Built; the owner
+has not accepted the built pages yet.
 Screens 88 to 90 are one skill with each of its three tabs, 91 is a skill with
 a value we changed, 92 a skill we left out, 93 the page "Our changes". Screen 94 is
 not a page of the app: it collects the states. On a phone the list (95),

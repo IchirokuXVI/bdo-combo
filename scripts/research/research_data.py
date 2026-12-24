@@ -526,6 +526,10 @@ def _route_problems(w, route, skill, skills):
     return out
 
 
+def _texts(value):
+    return isinstance(value, list) and all(isinstance(v, str) for v in value)
+
+
 def game_skill_problems():
     """Problems in overrides.json and in every game-skills.json (fields: specs/research-data-files.md)."""
     sys.dont_write_bytecode = True  # a check leaves no file behind
@@ -548,8 +552,8 @@ def game_skill_problems():
         for no, g in f['ignored'].items():
             if no in skills:
                 out.append(f'{where}: {no} is ignored and in skills')
-            if not all(isinstance(g.get(k), str) and g[k] for k in ('name', 'why', 'source')) or set(g) - {'name', 'use', 'why', 'source'}:
-                out.append(f'{where}: ignored {no} needs name, why and source, and may have use')
+            if not all(isinstance(g.get(k), str) and g[k] for k in ('name', 'why', 'source')) or set(g) - {'name', 'use', 'why', 'source', 'attacks', 'keys', 'tooltip'} or not _texts(g.get('keys')) or not _texts(g.get('tooltip')):
+                out.append(f'{where}: ignored {no} needs name, why, source, keys and tooltip, and may have use and attacks')
             elif 'use' in g and str(g['use']) not in skills:
                 out.append(f"{where}: ignored {no}: use names {g['use']}, which is not in skills")
         for no, s in skills.items():
@@ -560,6 +564,8 @@ def game_skill_problems():
                 out.append(f'{w}: cooldown, mp, stamina, hp, crit and tooltip_hits must be numbers or null')
             if not isinstance(s.get('quick_slot_only'), bool):
                 out.append(f'{w}: quick_slot_only must be true or false')
+            if not _texts(s.get('keys')) or not _texts(s.get('tooltip')):
+                out.append(f'{w}: keys and tooltip must be lists of texts')
             damage = s.get('damage')
             if damage is not None and not (isinstance(damage, list) and all(isinstance(h, list) and len(h) == 2 and _num(h[0]) and _num(h[1]) for h in damage)):
                 out.append(f'{w}: damage must be a list of [percent, count]')

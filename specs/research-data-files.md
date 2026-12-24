@@ -20,7 +20,7 @@ written (marked **added**). Links are many-to-many:
 | [`../docs/research/damage/buffs.json`](../docs/research/damage/buffs.json) | Black Spirit's Rage and the class buff of each class and spec: what each gives |
 | [`../docs/research/damage/zones.json`](../docs/research/damage/zones.json) | Zones: the monsters' damage reduction, the AP cap, the recommended total AP |
 | [`../docs/research/ui-layout/layouts.json`](../docs/research/ui-layout/layouts.json) | Built-in UI layouts of every class, and the links between layouts and combos |
-| [`../docs/research/game-files/overrides.json`](../docs/research/game-files/overrides.json) | Our own values, where the game differs from its files ([decision 0056](decisions/0056-our-own-values-over-the-game-files.md)) |
+| [`../docs/research/game-files/overrides.json`](../docs/research/game-files/overrides.json) | Our own values, where the automatic reading did not work out how a skill behaves ([decision 0056](decisions/0056-our-own-values-over-the-game-files.md)) |
 | `../docs/research/<class-spec>/game-skills.json` | The skills of one class and spec from the game's files, with our own values over them: pieces, hits, ways into other skills, buffs ([decision 0048](decisions/0048-one-skill-file-per-spec-from-the-game-files.md)) |
 | [`../docs/research/skill-classes.json`](../docs/research/skill-classes.json) | The classes and spec of each skill number of the game, to tell a character's class from the skills in its file |
 | `../docs/research/<class-spec>/skill-tooltips.json` | What the tooltip of each skill of one class and spec says, by skill number: name, icon, cooldown, input, damage lines, effects, protections (`proposed` [decision 0044](decisions/0044-tooltip-data-for-every-class.md)) |
@@ -395,16 +395,18 @@ nothing themselves. The check compares the lines, so a checkout that turns
 the line ends into CRLF passes.
 
 The app reads these files through `src/data/gameSkills.ts`, one class and
-spec at a time, and never with the first page: the combo builder fetches the
-file of the class and spec it shows, the page of a saved combo or layout that
+spec at a time, and never with the first page: the Skills page fetches the
+file of the class and spec it shows, "Our changes" those of the specs named in
+`overrides.json`, the combo builder that of the class and spec it shows, the page of a saved combo or layout that
 of its item, the Library those of the saved combos, and the page of a
 ready-made layout that of the combo it plays. `src/data/gameTimes.ts` works
 out the times from the pieces and `src/data/gameMethod.ts` gives the DPS
 method its times, hits, cooldowns, links and buffs
 ([dps-method.md](dps-method.md), "A class from the game's files"). A fetch that
-failed is tried again by the next page that needs the file; until then the
-class shows the number of skills only, and no message says so. The file of
-Succession Ninja is not in the app at all: its times come from `skills.json`.
+failed is tried again by the next page that needs the file. Until then a combo
+shows the number of skills only, and no message says so; the Skills page says
+that the skills could not be loaded. Only the Skills page fetches the file of
+Succession Ninja: the times of its combos come from `skills.json`.
 
 | rule | |
 |---|---|
@@ -413,7 +415,7 @@ Succession Ninja is not in the app at all: its times come from `skills.json`.
 | a value the files do not give | `null` |
 | whole numbers | written whole: `30`, not `30.0` |
 | a field marked "no" | left out when it has nothing |
-| not in the file | key lines and tooltip lines, protections among them (they are in `skill-tooltips.json`), the skills left out and the reasons, the names of pieces. They stay in `docs/research/game-files/`. Crowd control is a buff of type 14 |
+| not in the file | the skills left out by the reading and the reasons, the names of pieces. They stay in `docs/research/game-files/`. Crowd control is a buff of type 14 |
 | Succession Ninja | its file is written like the others; its times come from footage, not from this file |
 
 ### The file
@@ -423,14 +425,15 @@ Succession Ninja is not in the app at all: its times come from `skills.json`.
 | `client` | yes | the client version the files were read from: 3554 |
 | `checked`, `region`, `patch` | yes | as every file; `patch` names the client |
 | `class`, `spec` | yes | `Hashashin`, `Succession`; in lower case with `-` they give the folder |
-| `ignored` | yes | skill number → `name`, `use` (the skill the game uses in its place; may be missing), `why`, `source`. From the `ignore` entries of `overrides.json`. May be empty |
+| `ignored` | yes | skill number → `name`, `use` (the skill the game uses in its place; may be missing), `why`, `source`, from the `ignore` entries of `overrides.json`; `attacks` (how many the data file has for it; missing: not looked for), `keys` and `tooltip`, from the data file. May be empty |
 | `passives` | no | skill number → `name`, `damage`: the Succession passives that the `passive_hits` of this file name |
 | `called` | no | skill number → `name`, `cooldown`, `damage`, `called_by` (skill numbers), `hits_check`: skills no key starts; another skill gives them and their summon hits. No pieces |
 | `skills` | yes | skill number, as text → a skill, below. One a line |
 
 An ignored skill is not in `skills`. No cut leads to it, and no `not_with`,
 `hits_under`, `versions`, `form`, `passive_hits` or `cooldowns_cut` names it.
-The app offers it nowhere.
+No combo or layout offers it; the Skills page shows it, with why
+([app-screens.md](app-screens.md), "Skills").
 
 ### A skill
 
@@ -444,6 +447,8 @@ The app offers it nowhere.
 | `damage_without_hits` | no | percentages of tooltip lines that give no number of hits |
 | `tooltip_hits` | yes | the hits the tooltip promises. A line the tooltip repeats counts each time, so for 70 skills it is more than the sum over `damage` |
 | `quick_slot_only` | yes | `true`: no key starts it |
+| `keys` | yes | the key lines of the tooltip, in its order. May be empty |
+| `tooltip` | yes | the other lines of the tooltip, in its order, protections among them; no damage line. May be empty |
 | `buffs` | yes | a list of buffs, below. A hit names a buff by its place in this list, from 0 |
 | `not_with` | no | skill numbers that cannot be learned beside this one |
 | `hits_check` | no, on a skill with damage | how the attacks in the pieces compare with the tooltip, in the words of [`classes.md`](../docs/research/game-files/classes.md). One that starts with `NO` is not explained: the app counts the hits the pieces give and says "estimated" |
@@ -536,6 +541,11 @@ Example (Hashashin Succession, 5493 Absolute: Hourglass of Death, client
 ```json
 "5493": {"name": "Absolute: Hourglass of Death", "cooldown": 10, "mp": 80, "stamina": 0, "hp": 0,
   "damage": [[6955, 2]], "crit": 100, "tooltip_hits": 2, "quick_slot_only": false,
+  "keys": ["SHIFT + F", "Can be added to a Quick Slot"],
+  "tooltip": ["Critical Hit Rate +100%", "Maximum 10 targets",
+    "All AP +20 for 10 sec when using the skill",
+    "Super Armor -> Invincible -> Super Armor during the skill", "Bound on hits (PvE only)",
+    "Down Attack", "42.77% damage in PvP only"],
   "buffs": [
     {"type": 39, "params": [3, 20, 0, 0], "seconds": 10, "group": 2066, "level": 82, "gives": {"all_ap": 20}},
     {"type": 14, "params": [7, 1500, 0, 1], "seconds": 0, "group": 0, "level": 1},
@@ -575,10 +585,13 @@ No entry is a `set` or a `fill` today, so no skill has `changed`.
 ## overrides.json
 
 [`docs/research/game-files/overrides.json`](../docs/research/game-files/overrides.json),
-written by hand: our own values, where the game differs from its files
+written by hand: our own values, where the automatic reading did not work out how a skill behaves
 ([decision 0056](decisions/0056-our-own-values-over-the-game-files.md)). The data files read from the game are
 never edited. The evidence for an entry is in
 `docs/research/game-files/corrections.md`.
+
+The app reads this file too, through `src/data/ourChanges.ts`: the Skills page
+counts its entries and "Our changes" lists them.
 
 Head: `checked`, `region`, `patch`. `overrides`: a list of entries.
 

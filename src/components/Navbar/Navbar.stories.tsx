@@ -10,6 +10,7 @@ const meta = preview.meta({
       { id: 'browse', label: 'Browse', href: '/bdo-combo/' },
       { id: 'library', label: 'Library (4)', href: '/bdo-combo/library' },
       { id: 'builder', label: 'Combo builder', href: '/bdo-combo/builder' },
+      { id: 'skills', label: 'Skills', href: '/bdo-combo/skills' },
     ],
     current: 'browse',
     onNavigate: fn(),

@@ -15,6 +15,7 @@ import type {
   GameCut,
   GameCuts,
   GameDamage,
+  GamePiece,
   GameRoute,
   GameSkill,
   GameSkillsFile,
@@ -95,6 +96,23 @@ function linesOf(skill: GameSkill): number[] {
   return tooltip
 }
 
+/** The percentage each attack of these pieces does, in playing order; 0 for one that does none to one enemy. */
+export function attackDamages(skill: GameSkill, pieces: readonly GamePiece[], lines = linesOf(skill)): number[] {
+  // "On one enemy": without the extra attacks, and with one of the aimed ones.
+  const oneEnemy = skill.hits_check?.includes('on one enemy') ?? false
+  let aimed = false
+  return pieces
+    .flatMap((piece) => piece.hits ?? [])
+    .map((hit) => {
+      const again = hit.aimed && aimed
+      aimed ||= hit.aimed === true
+      if (oneEnemy && (hit.extra || again)) return 0
+      if (hit.percent) return sum(hit.percent)
+      // A line past the tooltip's percentages repeats them.
+      return hit.line !== 255 && lines.length > 0 ? lines[(hit.line - 1) % lines.length] : 0
+    })
+}
+
 /** The code of an effect: what it gives and for how long, `all_ap:20:10`. */
 const effectCode = (field: string, value: number, seconds: number) => `${field}:${value}:${seconds}`
 
@@ -128,25 +146,17 @@ export function gameSource(file: GameSkillsFile): MethodSource {
     const route: GameRoute | undefined = form
       ? { pieces: form.pieces!, cuts: form.cuts! }
       : (skill.starts[start] ?? Object.values(skill.starts)[0])
-    // A line past the tooltip's percentages repeats them.
-    const lines = form ? [] : linesOf(skill)
-    // "On one enemy": without the extra attacks, and with one of the aimed ones.
+    const damages = attackDamages(skill, route.pieces, form ? [] : linesOf(skill))
     const oneEnemy = skill.hits_check?.includes('on one enemy') ?? false
-    let aimed = false
     const hits: Landed[] = []
     const added: Omit<Landed, 'buffs'>[] = []
     const onHit = new Set<number>()
     for (const [piece, { hits: own = [], passive_hits: passive = [] }] of route.pieces.entries()) {
       for (const hit of own) {
-        let damage = 0
-        if (hit.percent) damage = sum(hit.percent)
-        else if (hit.line !== 255 && lines.length > 0) damage = lines[(hit.line - 1) % lines.length]
-        if (oneEnemy && (hit.extra || (hit.aimed && aimed))) damage = 0
-        aimed ||= hit.aimed === true
         // The buffs of a hit with its own damage are those of another skill's list.
         const buffs = hit.percent ? [] : (hit.buffs ?? [])
         for (const place of [...buffs, ...(hit.percent ? [] : (hit.pvp ?? []))]) onHit.add(place)
-        hits.push({ piece, frame: hit.frame, damage, buffs })
+        hits.push({ piece, frame: hit.frame, damage: damages[hits.length], buffs })
       }
       for (const hit of passive) {
         // One that needs a condition nobody could judge is left out.

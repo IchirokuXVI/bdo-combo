@@ -855,7 +855,8 @@ or spec the user picks is saved also when it is the one found.
 
 ## Skills
 
-Approved by the owner on 2026-12-24 with mocks 88 to 97. Not built yet. Where
+Approved by the owner on 2026-12-24 with mocks 88 to 97. Built, not accepted
+by the owner yet. Where
 the values come from is in decisions
 [0047](decisions/0047-reading-the-game-files.md) to
 [0049](decisions/0049-times-and-links-from-the-game-files.md); how our own
@@ -876,10 +877,34 @@ the mocks are examples; the app reads the real ones from the data files.
 | Frames count 60 a second and are called estimated: they come from the files, not from footage | skill |
 | A changed value shows ours, the pencil, and "Read automatically: <value>" under it. A box under the figures says what was changed, why, both values and the source | skill |
 | A skill we left out shows why, the source, and a table beside the skill the app uses in its place. That skill has a line that links back. The Skills page is the one place that shows it: no combo or layout offers it. Owner, 2026-12-24 | skill |
-| "See our 4 changes" beside the title opens "Our changes": the changed values, then the skills left out, over all classes. The number counts all classes. "Back to skills" returns | Skills, Our changes |
+| "See our 4 changes" beside the title opens "Our changes": the changed values, then the skills left out, over all classes. The number is that of the entries of `overrides.json`, so of all classes; with none there is no button. A part with nothing in it does not show. "Back to skills" returns to the class and skill that were open | Skills, Our changes |
 | The texts never say that the game differs from its own files. They say that the automatic reading did not work out how the skill behaves, and that we corrected it by hand. Owner, 2026-12-24 | every text on a change |
 | On a phone the list, the skill and "Our changes" are three pages. The cancels are rows, not a table, and each change is a list of labels and values | phone |
 | Loading, failed, nothing found, no frames, a value we added, no cancels: the texts of mock 94 | Skills |
+
+Where each value comes from, and what the mocks do not say. Agent, 2026-12-24.
+Fields are those of `game-skills.json`
+([research-data-files.md](research-data-files.md)); `src/data/skillPage.ts`
+works it all out.
+
+| Detail | Rule |
+|---|---|
+| Address | `#/skills?class=Hashashin&spec=Succession&skill=5493`, and `#/skills/changes`. With no class: the first of the app's class list. With no skill, or one the class does not have: the first of the list on a computer, the list on a phone. Another skill is a step for Back, another class is not |
+| Damage, hits | the sum over `damage`; "both hits" for two |
+| Of the damage in PvP | the tooltip line "N% damage in PvP only"; no figure without that line |
+| Effects | the lines of `tooltip`, in its order; "->" is written "then" |
+| Icon | from `skill-tooltips.json`; without one, the skill number |
+| Table of hits | the attacks of the start shown, the damage as the DPS method gives it. No table when the attacks cannot be told apart: more of them than hits on one enemy, damage of another skill, of a stronger version, or a `hits_check` that starts with `NO` |
+| Hits landed, when the files have more attacks than hits on one enemy | "None", "Some" or "All" in place of "0 of 2" |
+| What a hit or a buff gives | `gives`; crowd control (type 14) by its kind; else "Not known: effect type 31" |
+| When a buff is given | by the hits that name it; "On use" when no hit does, and "Not known" for crowd control no hit names |
+| Which start shows first | the first that has hits. `continues` is one more start, "Key held" |
+| Attack speed | 0 to +80%, in steps of 1; it stays when another skill opens |
+| Cancels from | one row for each start of the other skill, "Key held" included; the count is of different skills |
+| After all hits, with no way out there | a dash |
+| Conditions | "Not sure: only while <skill> is not learned", "needs Black Spirit's Rage", "needs stamina"; any other: "needs something we could not read" |
+| A source | `user, <date>` reads "Our test in the game, <date>"; a link reads "Patch notes, read <date>" |
+| Not shown | `form`, `summons`, `passive_hits`, and the stronger `versions` of Wukong's skills: no mock draws them |
 
 ## Open questions
 

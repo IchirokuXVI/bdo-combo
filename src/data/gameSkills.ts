@@ -6,7 +6,7 @@
 //
 // The files are many and large: the one of a class and spec is fetched the
 // first time a page needs it, and kept. Succession Ninja has its times from
-// footage (`skills.json`), so its file is never fetched and not in the build.
+// footage (`skills.json`), so only the Skills page fetches its file.
 
 import { useEffect, useSyncExternalStore } from 'react'
 import type { ClassSpec } from './classes.ts'
@@ -97,12 +97,20 @@ export type GameSkill = {
   name: string
   /** Seconds. */
   cooldown: number
+  /** What a use costs. */
+  mp: number
+  stamina: number
+  hp: number
   /** `[percent, hits]` for each damage line of the tooltip. */
   damage: readonly GameDamage[]
   /** The skill's own Critical Hit Rate bonus in points: 100 is +100%. */
   crit: number
   /** The hits the tooltip promises. A line it repeats counts each time, so it can be more than `damage` adds up to. */
   tooltip_hits: number
+  quick_slot_only: boolean
+  /** The key lines and the other lines of the tooltip, in the game's order. */
+  keys: readonly string[]
+  tooltip: readonly string[]
   buffs: readonly GameBuff[]
   /** How the attacks in the pieces compare with the tooltip. */
   hits_check?: string
@@ -121,18 +129,47 @@ export type GameSkill = {
   }
   /** Attacks of what the skill calls. */
   summons?: readonly unknown[]
+  /** Wukong: stronger versions that do the damage of some hits. */
+  versions?: Readonly<Record<string, unknown>>
+  /** One entry for each field that holds our own value (decision 0056). */
+  changed?: readonly GameChanged[]
+}
+
+/** A field of a skill with our own value: what the files say of it, and why ours is there. */
+export type GameChanged = {
+  field: string
+  /** The files' value, in the shape of the field. `null`: they give none. */
+  game: unknown
+  kind: 'set' | 'fill'
+  why: string
+  source: string
+}
+
+/** A skill that is not in the game (decision 0056). */
+export type IgnoredSkill = {
+  name: string
+  /** The skill the game uses in its place. */
+  use?: number
+  why: string
+  source: string
+  /** The attacks found for it. None: not looked for. */
+  attacks?: number
+  keys: readonly string[]
+  tooltip: readonly string[]
 }
 
 export type GameSkillsFile = {
   client: number
+  checked: string
+  region: string
   class: string
   spec: string
   /**
    * Skill number → a skill that is not in the game (decision 0056), with
    * the skill the game uses in its place when there is one. It is in no
-   * `skills`, and the app offers it nowhere.
+   * `skills`: no combo or layout offers it, only the Skills page shows it.
    */
-  ignored: Readonly<Record<string, { name: string; use?: number; why: string }>>
+  ignored: Readonly<Record<string, IgnoredSkill>>
   /** Skill number, as text → the skill. */
   skills: Readonly<Record<string, GameSkill>>
 }
@@ -157,14 +194,12 @@ export function withoutIgnored<Row extends { no: number; name: string }>(
   })
 }
 
-const files = import.meta.glob<GameSkillsFile>(
-  [
-    '../../docs/research/*/game-skills.json',
-    // Its times come from footage: plan default 1, decision 0049, point 2.
-    '!../../docs/research/ninja-succession/game-skills.json',
-  ],
-  { import: 'default' },
-)
+const files = import.meta.glob<GameSkillsFile>('../../docs/research/*/game-skills.json', {
+  import: 'default',
+})
+
+/** Its times come from footage (decision 0049, point 2): no combo needs its file. */
+const FROM_FOOTAGE = 'ninja-succession'
 
 /** `Dark Knight`, `Succession` → `dark-knight-succession`, the folder of its files. */
 export const specFolder = (of: ClassSpec) =>
@@ -177,13 +212,14 @@ export const hasGameSkills = (of: ClassSpec) => readerOf(specFolder(of)) !== und
 
 const loaded = new Map<string, GameSkillsFile>()
 const loading = new Map<string, Promise<void>>()
+const failed = new Set<string>()
 const listeners = new Set<() => void>()
 let version = 0
 
 /**
  * Fetches the file of a class and spec, once. A fetch that failed is not
- * kept: the next page that needs it fetches again. Until then the class
- * shows what it showed without the data, and nothing says that it failed.
+ * kept: the next page that needs it fetches again. Until then a combo shows
+ * what it showed without the data; only the Skills page says that it failed.
  */
 export function loadGameSkills(of: ClassSpec): Promise<void> {
   const folder = specFolder(of)
@@ -191,13 +227,16 @@ export function loadGameSkills(of: ClassSpec): Promise<void> {
   if (loaded.has(folder) || !read) return Promise.resolve()
   let job = loading.get(folder)
   if (!job) {
+    if (failed.delete(folder)) changed()
     job = read().then(
       (file) => {
         loaded.set(folder, file)
-        version += 1
-        for (const listener of listeners) listener()
+        changed()
       },
-      () => undefined,
+      () => {
+        failed.add(folder)
+        changed()
+      },
     )
     void job.finally(() => loading.delete(folder))
     loading.set(folder, job)
@@ -208,6 +247,11 @@ export function loadGameSkills(of: ClassSpec): Promise<void> {
 /** The file of a class and spec, once it is fetched; none before, and for one with no file. */
 export function loadedGameSkills(of: ClassSpec): GameSkillsFile | undefined {
   return loaded.get(specFolder(of))
+}
+
+function changed() {
+  version += 1
+  for (const listener of listeners) listener()
 }
 
 const subscribe = (listener: () => void) => {
@@ -226,10 +270,34 @@ export function useGameSkills(specs: readonly string[]): number {
   useEffect(() => {
     for (const one of wanted === '' ? [] : wanted.split('\n')) {
       const [className, spec] = one.split('|')
-      void loadGameSkills({ class: className, spec })
+      const of = { class: className, spec }
+      if (specFolder(of) !== FROM_FOOTAGE) void loadGameSkills(of)
     }
   }, [wanted])
   return useSyncExternalStore(subscribe, () => version)
+}
+
+/**
+ * The files of these classes and specs for the Skills pages, Succession
+ * Ninja's too: each file once it is there, and whether one could not be
+ * fetched.
+ */
+export function useSkillFiles(specs: readonly ClassSpec[]) {
+  const wanted = specs.map(specKey).join('\n')
+  useEffect(() => {
+    for (const one of wanted === '' ? [] : wanted.split('\n')) {
+      const [className, spec] = one.split('|')
+      void loadGameSkills({ class: className, spec })
+    }
+  }, [wanted])
+  useSyncExternalStore(subscribe, () => version)
+  return {
+    files: specs.map(loadedGameSkills),
+    failed: specs.some((of) => failed.has(specFolder(of))),
+    retry: () => {
+      for (const of of specs) void loadGameSkills(of)
+    },
+  }
 }
 
 /** `Hashashin|Succession`, what `useGameSkills` takes. */
