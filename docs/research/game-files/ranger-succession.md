@@ -13,8 +13,8 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 |---|---|
 | active skills | 51 |
 | with damage | 33 |
-| hits explained | 31 |
-| hits not explained | 2 |
+| hits explained | 33 |
+| hits not explained | 0 |
 | with ways into other skills | 33 |
 | starts | 55 |
 | pairs "start of A into B" with a way in | 1015 |
@@ -30,7 +30,7 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 594 the same; 16 only in the game, 16 only in ours |
 | key lines | 215 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 30 in both; 3 only here, 28 only in ours |
-| hits against the tooltip | 14 same, with a key held or pressed; 12 same; 3 same, with every max used; 2 not explained; 2 same, line by line |
+| hits against the tooltip | 14 same, with a key held or pressed; 12 same; 3 same, with every max used; 2 within the tooltip's max, on one enemy; 2 same, line by line |
 | the time rule against the lengths stored in the class's file | 4212 of 4216 directly, 4 more when counted in steps of 1/100 s; 40 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 5534 of 141038: kind 21 4031, word 216 1501, word 246 2 |
 
@@ -69,8 +69,6 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 1871 | Kamasylven Sword Training V | damage only here | | in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out |
 | 1872 | Spirit's Shackles | damage only here | | in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
-| 375 | Ultimate: Charging Wind | hits | tooltip 395% x1, 813% x2; found 395%: 20; 813%: 2 | **unexplained** |
-| 4117 | Prime: Extreme Charging Wind | hits | tooltip 1238% x1, 1504% x3; found 1238%: 22; 1504%: 3 | **unexplained** |
 
 Left out of the table: 16 lines that differ by an "x" the website dropped.
 
@@ -93,7 +91,7 @@ Attacks in the class's file whose number is no skill above: 10124 Charge (15).
 
 ## Notes
 
-- Ultimate: Charging Wind and Prime: Extreme Charging Wind fire 20 and 22 arrows for 1 hit, 10 or 11 at most. How many can reach one enemy is not found in the files, so their number of hits is `unverified`.
+- Ultimate: Charging Wind and Prime: Extreme Charging Wind fire 20 and 22 arrows, half of them `extra`: 10 and 11, the tooltip's most. In the game Prime: Extreme Charging Wind did 5, 7 and at most 11 hits (corrections.md).
 
 ## Skills with damage
 
@@ -102,7 +100,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | skill | name | cooldown | damage | hits | frames of each start |
 |---|---|---|---|---|---|
 | 321 | Evasive Landing Shot III | 5 | 2436% x2 | same | 96 |
-| 375 | Ultimate: Charging Wind | 5 | 395% x1, 813% x2 | not explained | 114 |
+| 375 | Ultimate: Charging Wind | 5 | 395% x1, 813% x2 | within the tooltip's max, on one enemy | 114 |
 | 1390 | Moving Shot III | 0 | 1072% x1 | same | 40 |
 | 1871 | Kamasylven Sword Training V | 0 | 871% x1, 871% x1, 871% x1, 871% x1, 871% x1, 871% x1 | same, with a key held or pressed | 127, 247 |
 | 1872 | Spirit's Shackles | 15 | 1024% x2 | same, with a key held or pressed | 29 |
@@ -122,7 +120,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 3559 | Godslayer: Force Palm | 120 | 16889% x1, 16889% x2 | same | 443 |
 | 4060 | Wind Explosion Shot | 20 | 3306% x2, 2067% x1 | same, with every max used | 106, 69 |
 | 4061 | Will of Descending Wind | 15 | 3155% x2 | same, with a key held or pressed | 140 |
-| 4117 | Prime: Extreme Charging Wind | 3 | 1238% x1, 1504% x3 | not explained | 113 |
+| 4117 | Prime: Extreme Charging Wind | 3 | 1238% x1, 1504% x3 | within the tooltip's max, on one enemy | 113 |
 | 4118 | Prime: Evasive Explosion Shot | 7 | 1836% x2, 1836% x2, 1469% x2 | same, with a key held or pressed | 90, 136, 97, 88, 108 |
 | 4186 | Prime: Charging Wind III | 5 | 3076% x2, 13864% x2 | same, line by line | 128 |
 | 4187 | Prime: Blasting Gust III | 7 | 3195% x2 | same | 88, 61, 46 |
