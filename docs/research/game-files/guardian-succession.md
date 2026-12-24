@@ -1,6 +1,6 @@
 # Guardian Succession from the game's files
 
-Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`guardian-succession.json`](guardian-succession.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -85,6 +85,19 @@ A "Succession: ..." skill that nothing starts: the skill of the same name does i
 | skill | name | becomes | damage | hits |
 |---|---|---|---|---|
 | 5099 | Juggernaut III | 5240 Succession: Juggernaut | 1342% x1 | same damage |
+
+## Left out
+
+65 skills of the class's windows are not used here. All are in `left_out` of the data file, with the reason:
+
+- 32: replaced by a later version, or the form or a stronger version of a skill
+- 17: Awakening only: asks for the awakening weapon or stands in its window
+- 10: nothing starts it: a passive or not in use
+- 6: a core: one is chosen, and none is taken as chosen
+
+Rage skills ("Black Spirit: ..."), not in this data: 5131 Black Spirit: Claw Reveal I, 5132 Black Spirit: Claw Reveal II, 5133 Black Spirit: Absolute: Claw Reveal, 5134 Black Spirit: Black Blood Circle I, 5135 Black Spirit: Black Blood Circle II, 5136 Black Spirit: Black Blood Circle III, 5137 Black Spirit: Black Blood Circle IV, 5138 Black Spirit: Absolute: Black Blood Circle, 5184 Black Spirit: Infernal Nemesis, 5185 Black Spirit: Fireborne Rupture, 5222 Black Spirit: Prime: Black Blood Circle I, 5223 Black Spirit: Prime: Black Blood Circle II, 5224 Black Spirit: Prime: Black Blood Circle III, 5225 Black Spirit: Prime: Black Blood Circle IV, 5226 Black Spirit: Prime: Claw Reveal, 5231 Black Spirit: Cleansing Flame, 5234 Black Spirit: God Incinerator, 5235 Black Spirit: Scalding Thorn.
+
+Attacks in the class's file whose number is no skill above: 10124 Charge (11), 10125 Pull (16).
 
 ## Notes
 
