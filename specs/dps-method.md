@@ -347,10 +347,10 @@ those of this section. Once the pages are built, these replace them:
 |---|---|
 | Whose stats | The user's, one set for every combo and every figure. An empty field uses the typical value of 0058, point 7. `src/data/parameters.ts` turns what the user set into the stats |
 | Stats | Used = typed + ticks + level. AP is typed with gear and crystals, before consumables |
-| Critical | `p = min(1, skill crit bonus + critical rate + critical rate buffs)`; critical damage = `own + all special attack damage + critical damage buffs` |
+| Critical | `p = min(1, skill crit bonus + critical rate + the class's always-on passives of critical rate + critical rate buffs)`; critical damage = `own + all special attack damage + critical damage buffs` |
 | Special attacks, in place of `back_gain` | `special = 1 + back share × (0.5 + own back + all special + back buffs) + down share × (0.5 + own down + all special + down buffs) + air share × (1.0 + own air + all special + air buffs)`; the gain is `special with the buffs / special without`. Shares over 100% together: back counts first, then down, then air |
 | Monster | A zone, or a custom DP with no cap: `net AP = total − (DP − debuffs)` |
-| Attack speed | `level + ticks + the class's own passives (13% for Succession Ninja, 0 for the others: not recorded) + the highest attack speed buff of a skill that is up + the toggles' + 10% while an attack speed add-on is up`. 50% for Succession Ninja with the default ticks, in place of 40% |
+| Attack speed | `level + ticks + the class's own always-on passives (13% for Succession Ninja; [`class-passives.json`](../docs/research/damage/class-passives.json)) + the highest attack speed buff of a skill that is up + the toggles' + 10% while an attack speed add-on is up`. 50% for Succession Ninja with the default ticks, in place of 40% |
 | Back attack damage | 27% with the default ticks, in place of `back_own` 10% |
 | Values | Zones, items, add-ons and levels: [`parameters.json`](../docs/research/damage/parameters.json). The skills that take add-ons and their tiers: [`addon-skills.json`](../docs/research/damage/addon-skills.json) |
 | Add-ons | One starts with the use of its skill and counts for the skills that start after it, for the seconds of the skill's tier. The same add-on from another skill renews it, with that skill's seconds. Its value adds to the skills' own buff. Carried into the next pass of a loop. One set as always on is up for the whole combo and counts once |
@@ -396,7 +396,7 @@ above. What differs is below; it follows
 |---|---|
 | Label | every time, and so every figure, is `estimated` (decision 0049). Nothing was checked against footage but three first skills of Kunoichi |
 | Time of a stretch | the rule of [`timing.md`](../docs/research/game-files/timing.md), plain: no hit freeze, no speed change lost to a hit, nothing added per piece. It gives 60ths of a second at the use's attack speed, so `frames` is that time, with no `1.55 / (1 + attack speed)` and no `fixed` |
-| Attack speed | `0.20 + the highest attack speed buff of a skill of the combo that is up + the toggles'`. 0.20 is attack speed level 5. No crystal or Vell's Heart is assumed: they are not known per class. The class's passives and buffs of casting speed are not counted yet: the passives are in [`class-passives.json`](../docs/research/damage/class-passives.json), and how both count is [decision 0060](decisions/0060-class-passives-in-a-combo.md) (`proposed`, not built) |
+| Attack speed | `0.20 + the class's always-on passives of attack and casting speed + the highest attack speed buff of a skill of the combo, or of a passive its skills set off, that is up + the toggles'`. 0.20 is attack speed level 5. The passives are in [`class-passives.json`](../docs/research/damage/class-passives.json) and count by [decision 0060](decisions/0060-class-passives-in-a-combo.md) ("Passives", below). Hashashin: 27%. No crystal or Vell's Heart is assumed: they are not known per class. A buff of casting speed from a skill or a toggle counts for nothing |
 | Which start a use plays | `a`, the start from standing, for the first skill of a combo and after a wait. Else the start that the way out of the skill before leads to. In a loop the first skill of each later pass begins from the way out of the last skill |
 | A use followed by a skill | plays to its way out into that skill: `after_hits` when there is one, else `both`, else `early`. A way out after the last piece takes the time to the end: the frame of the waiting pose is not in the file |
 | A use before a wait, or the last one | plays every piece to its `end` |
@@ -434,28 +434,50 @@ one of them.
 
 | Rule | Detail |
 |---|---|
-| What counts | `all_ap`, `monster_dp`, `crit_rate`, `crit_damage`, `back_damage`, `attack_speed`. A typed AP buff (`melee_ap`, `ranged_ap`, `magic_ap`) counts for every skill of the class, added to All AP: a ranged AP buff raised a kick, a bow skill and a sword skill alike (owner's test, 2026-12-24, [effects.md](../docs/research/game-files/effects.md), "Which skills a typed AP buff raises"). `accuracy`, `casting_speed`, `down_damage`, `air_damage` and `special_damage` give nothing |
+| What counts | `all_ap`, `monster_dp`, `crit_rate`, `crit_damage`, `back_damage`, `attack_speed`. A typed AP buff (`melee_ap`, `ranged_ap`, `magic_ap`) counts for every skill of the class, added to All AP: a ranged AP buff raised a kick, a bow skill and a sword skill alike (owner's test, 2026-12-24, [effects.md](../docs/research/game-files/effects.md), "Which skills a typed AP buff raises"). `accuracy`, `casting_speed`, `down_damage`, `air_damage` and `special_damage` of a skill's buff give nothing |
 | One effect | the buffs that give the same value for the same length are one effect, whichever skill applies it. It is named by what it gives: "All AP +20" |
 | When it is applied | at the start of the skill, as above. A buff that an attack gives to monsters (`buffs` of a hit) is applied only when such an attack has landed; one that attacks give only to players (`pvp`) never; any other when the skill is used |
 | Adding up | as above: the highest of the skills' buffs for each value, and the toggles add |
 | Black Spirit's Rage | from `buffs.json` only. The buffs of skill 3459 are skipped |
 | Checks, "Already up" | list the effects of the skills in the combo, not every buff of the class |
 
+**Passives** ([decision 0060](decisions/0060-class-passives-in-a-combo.md),
+points 6 to 10; `src/data/classPassives.ts`). They are not buffs of the list
+above: Checks and "Already up" do not show them.
+
+| Passive | Counts |
+|---|---|
+| Always on | its attack speed, or casting speed, adds to the attack speed above; its critical rate adds to the critical rate (63% + theirs) in every step. Casting speed is worth the same as attack speed, and a passive that gives both counts once |
+| For a time | as a buff of the skills in its `by`. It starts with the skill once one of its attacks has landed, or with the use when the skill has none; for a skill with `hits_under` or `summons`, when the use counts its damage. It counts for the skills that start after, for its own `seconds`. Beside a skill's buff of the same value the higher counts |
+| With `levels` | a use climbs `by[skill]` levels from the level still up, each level with its own value and length; at the highest a use renews it. The level is carried into the next pass of a loop |
+| `counted: false`, or for a time with no `by` | nothing |
+| Down and air attack damage | only with the stats of "Parameters": 0% of the hits are such attacks without them |
+
 Worked example, Hashashin Succession (client 3554), `computed` by hand on
 2026-12-24 and held by `src/data/gameMethod.test.ts`: Absolute: Hourglass of
 Death, Prime: Purge III, Prime: Ridge Reaver III, Prime: Aal's Dominion
-(`5493 5673 5679 5666`), 2220 AP in Hermesia, margin 1.04. Each time is file
-frames / speed × 2 / 1.2.
+(`5493 5673 5679 5666`), 2220 AP in Hermesia, margin 1.04. Pilgrim of the Sands
+gives +7%, so the attack speed is 27%. Each time is file frames / speed × 2 / 1.27.
 
-| step | skill | start | plays to | 60ths at +20% | time_s | base | buffs up | damage |
+| step | skill | start | plays to | 60ths at +27% | time_s | base | buffs up | damage |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Hourglass of Death | `a` | the way out into 5673: piece 3, frame 18 | 147.787 (`timing.md`) | 2.562 | 6955 × 2 | none | 13910 × 2.795 = 38878.45 |
-| 2 | Purge | `c` | the way out into 5679: frame 35 to 60 | (2 + 23 / 1.5) × 2 / 1.2 = 28.889 | 0.501 | 8576 × 2 | All AP +20 | 47939.84 × 265 / 245 = 51853.30 |
-| 3 | Ridge Reaver | `b` | the way out into 5666: frame 56 to 84 | (4 / 1.15 + 20 / 1.3 + 4) × 2 / 1.2 = 38.105 | 0.660 | 9502 × 2 | and Monster DP −20 | 53116.18 × 285 / 245 = 61788.21 |
-| 4 | Aal's Dominion | `a` | its end; the last piece does not scale | 63.045 + 62.4 = 125.445 | 2.174 | 7218 × 2 | and Critical rate +30% | 40348.62 × 285 / 245 = 46936.15 |
+| 1 | Hourglass of Death | `a` | the way out into 5673: piece 3, frame 18 | 177.344 / 1.27 = 139.641 (147.787 at +20%, `timing.md`) | 2.420 | 6955 × 2 | none | 13910 × 2.795 = 38878.45 |
+| 2 | Purge | `c` | the way out into 5679: frame 35 to 60 | (2 + 23 / 1.5) × 2 / 1.27 = 27.297 | 0.473 | 8576 × 2 | All AP +20 | 47939.84 × 265 / 245 = 51853.30 |
+| 3 | Ridge Reaver | `b` | the way out into 5666: frame 56 to 84 | (4 / 1.15 + 20 / 1.3 + 4) × 2 / 1.27 = 36.004 | 0.624 | 9502 × 2 | and Monster DP −20 | 53116.18 × 285 / 245 = 61788.21 |
+| 4 | Aal's Dominion | `a` | its end; the last piece does not scale | 59.570 + 62.4 = 121.970 | 2.114 | 7218 × 2 | and Critical rate +30% | 40348.62 × 285 / 245 = 46936.15 |
 
-Every skill has a critical chance of 100%. Duration 340.226 × 1.04 / 60 =
-5.897 s, damage 199456.11, 33822 `%/s`.
+Every skill has a critical chance of 100%. Duration 324.912 × 1.04 / 60 =
+5.632 s, damage 199456.11, 35416 `%/s`.
+
+A passive that stacks, Guardian Awakening, `5180 5168 5123`, held by the same
+test file. Dragon's Calling gives critical rate +5% a stack for 20 s; Scalding
+Thorn (5180) and Infernal Steps (5168) give 2 stacks each.
+
+| step | stacks up | damage |
+|---|---|---|
+| 5180 | 0 | 4599 × 2 × (1 + 1.795 × 0.63) = 19599.56 |
+| 5168 | 2 | 1847 × 2 × 2.795 = 10324.73: its own critical +50% makes it 100% |
+| 5123 | 4 | 1548 × (1 + 1.795 × (0.63 + 0.20)) = 3854.29 |
 
 Check of the hits, `computed` on 2026-12-24 with a one-off script over the 58
 files: of the 1434 skills whose `hits_check` is "same", 1427 played to their
@@ -559,6 +581,11 @@ The whole combo, 21 steps:
 | `estimated` | Computed, but at least one input is `unverified`, `measured` or a judgement between variants |
 
 ## Open questions
+
+- **Casting speed from a skill's buff or a class buff** counts for nothing, where
+  decision 0060, point 3, says it is worth the same as attack speed. Only the
+  passives follow that point. The class buffs of Nova, Sorceress and Valkyrie
+  give only casting speed.
 
 - **Black Spirit's Rage and the class buff add to a skill's attack speed**
   (decision 0055, point 6). Not tested in the game: in its files the three share
