@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { expect, fireEvent, fn } from 'storybook/test'
+import agentFile from '../../../docs/research/agent-awakening/game-skills.json'
 import corsairFile from '../../../docs/research/corsair-awakening/game-skills.json'
 import hashashinFile from '../../../docs/research/hashashin-succession/game-skills.json'
 import musaFile from '../../../docs/research/musa-succession/game-skills.json'
@@ -159,6 +160,16 @@ export const MoreHitsInTheFiles = meta.story({
     of: { class: 'Corsair', spec: 'Awakening' },
     file: corsairFile as unknown as GameSkillsFile,
     skill: '6487',
+  },
+})
+
+/** Violation III: the tooltip gives "x1, max 4 hits", the files have the 4. */
+export const MaxHits = meta.story({
+  name: 'Max hits',
+  args: {
+    of: { class: 'Agent', spec: 'Awakening' },
+    file: agentFile as unknown as GameSkillsFile,
+    skill: '9150',
   },
 })
 

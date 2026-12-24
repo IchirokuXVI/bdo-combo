@@ -604,7 +604,7 @@ Head: `checked`, `region`, `patch`. `overrides`: a list of entries.
 | `value` | `set`, `fill` | our value, in the shape the field has in the data file. `buffs` keeps the places of the game's list, since hits name them: as many buffs or more |
 | `was` | `set`, `ignore` | the game's value when the entry was written: the field's for `set`; `damage` and `cooldown` of the skill for `ignore` |
 | `use` | no, `ignore` only | the number of the skill the game uses in its place: a skill of the spec that is not ignored |
-| `why` | yes | one or two sentences a user can read. For `ignore`: "This skill is still present in the game files but it cannot be used anymore.", then what the game uses in its place |
+| `why` | yes | one or two sentences a user can read. For `ignore`: exactly "This skill is still present in the game files but it cannot be used anymore." |
 | `source` | yes | a link with the date it was read, or `user, <date>` for the owner's test in the game |
 | `client` | yes | the client version it was checked against |
 
@@ -633,7 +633,7 @@ Example (client 3554, owner's test of 2026-12-24):
 ```json
 { "spec": "hashashin-succession", "skill": 7152, "kind": "ignore",
   "was": { "damage": [[100.0, 2]], "cooldown": 13.0 }, "use": 5493,
-  "why": "This skill is still present in the game files but it cannot be used anymore. The game uses the Absolute.",
+  "why": "This skill is still present in the game files but it cannot be used anymore.",
   "source": "user, 2026-12-24", "client": 3554 }
 ```
 

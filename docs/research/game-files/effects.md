@@ -16,7 +16,7 @@ Checked: 2026-12-23. Client 3554, EU install. How the files are opened:
 | which hit gives which buff | the attack event in the action file: the number of the damage line, and the numbers of the buffs it applies, one list for monsters and one for players |
 | damage kept as a buff | buff type 45: `param_4` / 10,000 is the percentage. Used by attacks without a damage line (below) |
 | what a skill summons | buff type 18: `param_1` is a character number (below) |
-| crowd control | buff type 14: kind and length. Knockback 1, knockdown 2, stun 4, stiffness 6, bound 7, floating 12, air smash 13, down smash 14, freezing 22; how 2 and 22 were found, and the kinds with no name, are under "Crowd control kinds" |
+| crowd control | buff type 14: kind and length. Knockback 1, stun 4, stiffness 6, bound 7, floating 12, air smash 13, down smash 14. The kinds with no name yet, 2 and 22 among them, are under "Crowd control kinds" |
 | keys | `languagedata_en.loc`, text type 55, by the name in `skilltype.dbss`; the exact key conditions are in the action file ([`cancels.md`](cancels.md)) |
 | add-ons | `skillawakeningability.dbss`: 96, each a buff |
 
@@ -29,21 +29,41 @@ reduction is not in the text.
 Stacking: buffs with the same `group` share one place and the higher `level`
 stays. This is the program's reading of the fields; it was not tested in game.
 
-## Crowd control kinds
+## Crowd control kinds not named yet
 
 Checked: 2026-12-24, client 3554. One-off count over the 58 `game-skills.json`
 files: the kinds of the buffs of type 14 of a skill against the words in the
 lines of its own tooltip. A skill of two specs counts twice.
 
-| kind | buffs | skills | word in their tooltip | skills with no other kind | the word in those |
-|---|---|---|---|---|---|
-| 2 | 476 | 472 | Knockdown: 409 | 257 | 248 |
-| 22 | 17 | 17 | Freezing: 16 | 13 | 12 |
+**Candidates**, `unverified`: most of the tooltips have the word, not all. The
+app shows both kinds as not known until a test in the game settles them.
+
+| kind | candidate | buffs | skills | skills with the word | skills with no other kind | those with the word |
+|---|---|---|---|---|---|---|
+| 2 | Knockdown | 476 | 472 | 409 | 257 | 248 |
+| 22 | Freezing | 17 | 17 | 16 | 13 | 12 |
 
 For comparison, kind 4 has "Stun" in 221 of 322 skills and kind 7 "Bound" in
 334 of 375. No kind but 22 has "Freezing" in more than 2 skills.
 
-Not named, since no word fits one of them alone:
+To check in the game: the skills whose only crowd control is one of these kinds
+and whose tooltip does not have the word. Each has one such buff, of 2 s. Down
+Attack and Air Attack are kinds of damage, not crowd control.
+
+| kind | skill | name | class and spec | tooltip lines that could be about it |
+|---|---|---|---|---|
+| 2 | 9879 | Absolute: Concealed Weapon | Agent Awakening | Down Attack |
+| 2 | 7986 | Prime: Concealed Weapon | Agent Succession | Down Attack |
+| 2 | 8937 | Absolute: Ol' Switcheroo | Deadeye Ascension | none |
+| 2 | 7002 | Storm Piercer | Drakania Awakening | Air Attack; Down Attack |
+| 2 | 5604 | Arid Assault | Hashashin Awakening | Floating on hits; Air Attack |
+| 2 | 5604 | Arid Assault | Hashashin Succession | Floating on hits; Air Attack |
+| 2 | 1801 | Flow: Cry of Darkness | Sorceress Awakening | Knockback on hits |
+| 2 | 2877 | Absolute: Dark Flame | Sorceress Awakening | Air Attack |
+| 2 | 4594 | Prime: Dark Flame | Sorceress Succession | Air Attack on attack 1 hits; Down Attack |
+| 22 | 5974 | Prime: Star's Call | Nova Succession | none |
+
+No candidate, since no word fits one of them alone:
 
 | kind | buffs | skills | words in their tooltips |
 |---|---|---|---|

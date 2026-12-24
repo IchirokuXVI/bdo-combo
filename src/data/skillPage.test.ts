@@ -2,6 +2,7 @@
 // hand from game-skills.json with the time rule of game-files/timing.md:
 // a piece takes its animation frames / its speed, and 30 of them are 60 here.
 import { describe, expect, test } from 'vitest'
+import agentFile from '../../docs/research/agent-awakening/game-skills.json'
 import corsairFile from '../../docs/research/corsair-awakening/game-skills.json'
 import dosaFile from '../../docs/research/dosa-awakening/game-skills.json'
 import hashashinFile from '../../docs/research/hashashin-succession/game-skills.json'
@@ -12,6 +13,7 @@ import type { GameSkillsFile } from './gameSkills.ts'
 import { leftOut } from './ourChanges.ts'
 import { skillDetails, skillRows } from './skillPage.ts'
 
+const agent = agentFile as unknown as GameSkillsFile
 const corsair = corsairFile as unknown as GameSkillsFile
 const hashashin = hashashinFile as unknown as GameSkillsFile
 const ranger = rangerFile as unknown as GameSkillsFile
@@ -83,10 +85,19 @@ describe('a skill with more hits in the files than its tooltip lists', () => {
     // = 17064.
     const { figures, inconsistent, hitsInDoubt } = skillDetails(corsair, '6487', 0)!
     expect(figures.slice(0, 2).map(({ value }) => value)).toEqual(['17,064%', '8'])
-    expect(inconsistent).toMatch(/12,798% in 6 hits.* 17,064% in 8/)
+    expect(inconsistent!.text).toMatch(/12,798% in 6 hits.* 17,064% in 8/)
     expect(hitsInDoubt).toBe(false)
     const row = skillRows(corsair, () => undefined).find(({ no }) => no === '6487')!
     expect(row.line).toMatch(/^17,064%, /)
+  })
+
+  test('has those of the files too when the tooltip gives a "max" of hits', () => {
+    // Violation III (9150): "3026% x1, max 4 hits" twice, so 2 x 3026 = 6052
+    // without the max. Its first start has 4 attacks of each line, 8 x 3026
+    // = 24208.
+    const { figures, inconsistent } = skillDetails(agent, '9150', 0)!
+    expect(figures.slice(0, 2).map(({ value }) => value)).toEqual(['24,208%', '8'])
+    expect(inconsistent!.text).toMatch(/6,052% in 2 hits.* 24,208% in 8/)
   })
 })
 

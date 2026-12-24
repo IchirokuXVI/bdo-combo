@@ -6,19 +6,19 @@
     {
       "spec": "hashashin-succession", "skill": 7152, "kind": "ignore",
       "was": { "damage": [[100.0, 2]], "cooldown": 13.0 }, "use": 5493,
-      "why": "This skill is still present in the game files but it cannot be used anymore. The game uses the Absolute.",
+      "why": "This skill is still present in the game files but it cannot be used anymore.",
       "source": "user, 2026-12-24", "client": 3554
     },
     {
       "spec": "hashashin-succession", "skill": 5703, "kind": "ignore",
       "was": { "damage": [[1828.0, 2], [1828.0, 2]], "cooldown": 6.0 }, "use": 5603,
-      "why": "This skill is still present in the game files but it cannot be used anymore. The game uses the Absolute, which has the same damage.",
+      "why": "This skill is still present in the game files but it cannot be used anymore.",
       "source": "https://www.naeu.playblackdesert.com/en-US/News/Detail?groupContentNo=8353#Hashashin, read 2026-12-24", "client": 3554
     },
     {
       "spec": "nova-succession", "skill": 5968, "kind": "ignore",
       "was": { "damage": [[986.0, 4]], "cooldown": 4.0 }, "use": 5758,
-      "why": "This skill is still present in the game files but it cannot be used anymore. The game uses the Absolute.",
+      "why": "This skill is still present in the game files but it cannot be used anymore.",
       "source": "user, 2026-12-24", "client": 3554
     }
   ]

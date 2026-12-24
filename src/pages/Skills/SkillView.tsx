@@ -75,8 +75,8 @@ export function SkillView({
         ))}
         <FigureRow figures={skill.figures} />
         {skill.inconsistent && (
-          <Message kind="information" title="The tooltip and the files do not agree.">
-            {skill.inconsistent}
+          <Message kind="information" title={skill.inconsistent.title}>
+            {skill.inconsistent.text}
           </Message>
         )}
         {skill.changes.map((change) => (

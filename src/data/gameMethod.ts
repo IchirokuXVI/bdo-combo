@@ -120,28 +120,35 @@ export const hitsKnown = (skill: GameSkill) =>
   !skill.hits_check?.startsWith('NO') &&
   !skill.hits_check?.includes('on one enemy')
 
-/** The damage and the number of the hits the files give a skill, and whether they need the key held. */
-export type FilesDamage = { damage: number; hits: number; held: boolean }
+/** The most hits the files give a skill, their damage, and the route they are from. */
+export type FilesDamage = {
+  damage: number
+  hits: number
+  /** The place of the start, from 1. `held`: only the route with the key held has them. */
+  from: number | 'held'
+}
 
 /**
- * Set when the files give more hits than the damage lines of the tooltip add
- * up to: a line can stand for several attacks and be in `damage` once
- * (`tooltip_hits` counts each). The files' hits then count, not the tooltip's
- * sum (owner, 2026-12-24), unless `damage` holds our own value.
+ * Set when a start, or the route with the key held, has more hits than the
+ * damage lines of the tooltip add up to: a line can stand for several attacks
+ * and be in `damage` once (`tooltip_hits` counts each), or give the fewest
+ * hits and a "max". The files' hits then count, not the tooltip's sum (owner,
+ * 2026-12-24), unless `damage` holds our own value.
  */
 export function filesDamage(skill: GameSkill): FilesDamage | undefined {
   const listed = tooltipHits(skill.damage)
-  if (listed === 0 || skill.tooltip_hits <= listed || !hitsKnown(skill) || skill.summons) return undefined
+  if (listed === 0 || !hitsKnown(skill) || skill.summons) return undefined
   if (skill.changed?.some(({ field }) => field === 'damage')) return undefined
-  const whole = [...Object.values(skill.starts), ...(skill.continues ? [skill.continues] : [])].find(
-    ({ pieces }) => pieces.flatMap(landingHits).length === skill.tooltip_hits,
-  )
-  if (!whole) return undefined
-  const damage = sum(attackDamages(skill, whole.pieces))
-  // More hits with less damage (Flame Pummel): the lines were not read right.
-  return damage > tooltipDamage(skill.damage)
-    ? { damage, hits: skill.tooltip_hits, held: whole === skill.continues }
-    : undefined
+  const starts = Object.values(skill.starts)
+  const routes = skill.continues ? [...starts, skill.continues] : starts
+  const counts = routes.map(({ pieces }) => pieces.flatMap(landingHits).length)
+  const hits = Math.max(0, ...counts)
+  if (hits <= listed) return undefined
+  const at = counts.indexOf(hits)
+  const damage = sum(attackDamages(skill, routes[at].pieces))
+  // More hits with no more damage (Flame Pummel): the lines were not read right.
+  if (damage <= tooltipDamage(skill.damage)) return undefined
+  return { damage, hits, from: at < starts.length ? at + 1 : 'held' }
 }
 
 /** The code of an effect: what it gives and for how long, `all_ap:20:10`. */

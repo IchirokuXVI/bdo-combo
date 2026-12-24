@@ -3,7 +3,7 @@
 // frames are those of `gameTimes.ts`, 60 a second, rounded; the damage of an
 // attack is the DPS method's (`gameMethod.ts`). No component works any of it out.
 import { givesText } from './format.ts'
-import { attackDamages, filesDamage, hitsKnown } from './gameMethod.ts'
+import { attackDamages, filesDamage, hitsKnown, type FilesDamage } from './gameMethod.ts'
 import { landingHits } from './gameSkills.ts'
 import type {
   GameBuff,
@@ -184,14 +184,12 @@ const changeTexts = (skill: GameSkill): ChangeText[] =>
 /** Crowd control, buff type 14, by its kind (game-files/effects.md). */
 const CONTROL: Readonly<Record<number, string>> = {
   1: 'Knockback',
-  2: 'Knockdown',
   4: 'Stun',
   6: 'Stiffness',
   7: 'Bound',
   12: 'Floating',
   13: 'Air Smash',
   14: 'Down Smash',
-  22: 'Freezing',
 }
 const controlOf = (buff: GameBuff) => (buff.type === 14 ? CONTROL[buff.params[0]] : undefined)
 
@@ -409,14 +407,28 @@ const linesAddUp = (skill: GameSkill) =>
     return Math.abs(together - totalDamage(skill.damage)) < 0.5
   })
 
+/** A short message: what it is about, then the numbers. */
+export type SkillNote = { title: string; text: string }
+
 /** What the page says of a skill whose figures are the files' and not the tooltip's. */
-function inconsistentText(skill: GameSkill): string | undefined {
+function inconsistentNote(skill: GameSkill): SkillNote | undefined {
   const files = filesDamage(skill)
   if (!files) return undefined
-  const tooltip = `${percent(totalDamage(skill.damage))} in ${totalHits(skill.damage)}`
-  const held = files.held ? ' with the key held' : ''
-  return `The tooltip gives ${tooltip} hits; the hits read from the files add up to ${percent(files.damage)} in ${files.hits}${held}. The figures above are from the files.`
+  const tooltip = `The tooltip gives ${percent(totalDamage(skill.damage))} in ${hitsText(totalHits(skill.damage))}`
+  const from =
+    files.from === 'held' ? ' with the key held' : files.from > 1 ? ` from Start ${files.from}` : ''
+  const read = `the hits read from the files add up to ${percent(files.damage)} in ${files.hits}${from}. The figures above are from the files.`
+  return withoutMax(skill, files)
+    ? {
+        title: 'The tooltip and the files count the hits differently.',
+        text: `${tooltip}, not counting any "max" hits; ${read}`,
+      }
+    : { title: 'The tooltip and the files do not agree.', text: `${tooltip}; ${read}` }
 }
+
+const hitsText = (count: number) => `${count} ${count === 1 ? 'hit' : 'hits'}`
+/** Whether the files' hits are not those the tooltip's lines promise: a "max" in a line can account for them. */
+const withoutMax = (skill: GameSkill, files: FilesDamage) => files.hits !== skill.tooltip_hits
 
 /** The hits of a route, when each has a damage and a frame of its own. */
 function hitRows(skill: GameSkill, route: GameRoute, landing: readonly number[]): HitRow[] {
@@ -524,7 +536,10 @@ export type Fact = { label: string; value: string }
 
 function hitsInTooltip(skill: GameSkill): string {
   const files = filesDamage(skill)
-  if (files) return `${totalHits(skill.damage)}, the files have ${files.hits}`
+  if (files) {
+    const max = withoutMax(skill, files) ? ' without any "max"' : ''
+    return `${totalHits(skill.damage)}${max}, the files have ${files.hits}`
+  }
   const same =
     skill.hits_check === 'same' || skill.hits_check === 'same, line by line'
       ? ', the same as the attacks in the files'
@@ -559,8 +574,8 @@ export type SkillDetails = {
   name: string
   keys: string
   figures: readonly Figure[]
-  /** Set when the tooltip and the files give another number of hits: both, in words. */
-  inconsistent?: string
+  /** Set when the figures are the files', which give more hits than the tooltip: both, in words. */
+  inconsistent?: SkillNote
   changes: readonly ChangeText[]
   /** The skills we left out that the app uses this one in place of. */
   standsFor: readonly { no: string; name: string }[]
@@ -618,7 +633,7 @@ export function skillDetails(
     name: nameOf(skill, no),
     keys: keysLine(skill.keys, no),
     figures: figures(skill),
-    inconsistent: inconsistentText(skill),
+    inconsistent: inconsistentNote(skill),
     changes: changeTexts(skill),
     standsFor: Object.entries(file.ignored).flatMap(([gone, { name, use }]) =>
       String(use) === no ? [{ no: gone, name: name || gone }] : [],

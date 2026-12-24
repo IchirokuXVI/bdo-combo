@@ -33,12 +33,13 @@ export function OurChangesPage({
   iconOf,
   hrefOf,
 }: OurChangesPageProps) {
-  const table = (title: string, inApp: string, strong: boolean, rows: readonly ChangeRow[]) =>
+  const table = (title: string, about: string, inApp: string, strong: boolean, rows: readonly ChangeRow[]) =>
     rows.length > 0 && (
       <section className={styles.panel} aria-label={title}>
         <h2 className={styles.part}>
           {title} ({rows.length})
         </h2>
+        <p className={styles.partAbout}>{about}</p>
         <FactTable
           label={title}
           phone="list"
@@ -102,15 +103,25 @@ export function OurChangesPage({
       </div>
       <main className={styles.changes}>
         <p className={styles.about}>
-          We read the skills from the game's files automatically, and for a few of them that
-          couldn't work out how the skill really behaves. We corrected those by hand, with a
-          source, and show what was read beside our value. Every other skill is shown as it was
-          read.
+          We read the skills from the game's files automatically. These are the ones the app does
+          not show as they were read, each with its source.
         </p>
         {changes ? (
           <>
-            {table('Changed values', 'In the app', true, changes.values)}
-            {table('Skills left out', 'The app uses', false, changes.leftOut)}
+            {table(
+              'Changed values',
+              'Values we corrected by hand, beside what was read.',
+              'In the app',
+              true,
+              changes.values,
+            )}
+            {table(
+              'Skills left out',
+              'Skills that are still present in the game files but cannot be used anymore.',
+              'The app uses',
+              false,
+              changes.leftOut,
+            )}
           </>
         ) : (
           <SkillsNotThere failed={failed} onRetry={onRetry} />
