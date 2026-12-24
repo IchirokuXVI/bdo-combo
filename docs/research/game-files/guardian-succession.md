@@ -30,7 +30,7 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 668 the same; 0 only in the game, 0 only in ours |
 | key lines | 218 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 32 in both; 2 only here, 32 only in ours |
-| hits against the tooltip | 21 same; 8 same, with a key held or pressed; 3 each tooltip line alone; 1 not explained; 1 same, with every max used |
+| hits against the tooltip | 21 same; 9 same, with a key held or pressed; 2 each tooltip line alone; 1 not explained; 1 same, with every max used |
 | the time rule against the lengths stored in the class's file | 4051 of 4055 directly, 4 more when counted in steps of 1/100 s; 85 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 22307 of 154360: kind 21 21819, word 216 488 |
 
@@ -38,27 +38,27 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 
 | skill | name | what | values | reason |
 |---|---|---|---|---|
-| 5010 | Absolute: Frost Strike | damage only in ours | | replaced here by 5009 Frost Strike X |
-| 5014 | Absolute: Fierce Disdain | damage only in ours | | replaced here by 5013 Fierce Disdain III |
-| 5040 | Absolute: Frenzy | damage only in ours | | replaced here by 5039 Frenzy III |
-| 5044 | Absolute: Fervor | damage only in ours | | replaced here by 5043 Fervor III |
+| 5009 | Frost Strike X | damage only in ours | | replaced here by 5010 Absolute: Frost Strike |
+| 5013 | Fierce Disdain III | damage only in ours | | replaced here by 5014 Absolute: Fierce Disdain |
+| 5039 | Frenzy III | damage only in ours | | replaced here by 5040 Absolute: Frenzy |
+| 5043 | Fervor III | damage only in ours | | replaced here by 5044 Absolute: Fervor |
 | 5049 | Avalanche Strike V | damage only in ours | | replaced here by 5190 Prime: Avalanche Strike III |
 | 5050 | Absolute: Avalanche Strike | damage only in ours | | replaced here by 5190 Prime: Avalanche Strike III |
-| 5059 | Absolute: Omua's Objurgation | damage only in ours | | replaced here by 5058 Omua's Objurgation V |
-| 5062 | Absolute: Chokeslam | damage only in ours | | replaced here by 5061 Chokeslam II |
+| 5058 | Omua's Objurgation V | damage only in ours | | replaced here by 5059 Absolute: Omua's Objurgation |
+| 5061 | Chokeslam II | damage only in ours | | replaced here by 5062 Absolute: Chokeslam |
 | 5066 | Claw Reveal II | damage only in ours | | replaced here by 5212 Prime: Claw Reveal |
 | 5067 | Absolute: Claw Reveal | damage only in ours | | replaced here by 5212 Prime: Claw Reveal |
 | 5071 | Mountain Slam IV | damage only in ours | | replaced here by 5197 Prime: Mountain Slam IV |
 | 5072 | Absolute: Mountain Slam | damage only in ours | | replaced here by 5197 Prime: Mountain Slam IV |
-| 5077 | Absolute: Torso Ripper | damage only in ours | | replaced here by 5076 Torso Ripper IV |
+| 5076 | Torso Ripper IV | damage only in ours | | replaced here by 5077 Absolute: Torso Ripper |
 | 5080 | Beast Demolisher III | damage only in ours | | replaced here by 5209 Prime: Beast Demolisher |
 | 5081 | Absolute: Beast Demolisher | damage only in ours | | replaced here by 5209 Prime: Beast Demolisher |
 | 5085 | Mutilation IV | damage only in ours | | replaced here by 5200 Prime: Mutilation III |
 | 5086 | Absolute: Mutilation | damage only in ours | | replaced here by 5200 Prime: Mutilation III |
 | 5090 | Black Blood Circle IV | damage only in ours | | replaced here by 5204 Prime: Black Blood Circle IV |
 | 5091 | Absolute: Black Blood Circle | damage only in ours | | replaced here by 5204 Prime: Black Blood Circle IV |
-| 5102 | Absolute: Juggernaut: Smite | damage only in ours | | replaced here by 5101 Juggernaut: Smite II |
-| 5108 | Absolute: Strike Down | damage only in ours | | replaced here by 5107 Strike Down III |
+| 5101 | Juggernaut: Smite II | damage only in ours | | replaced here by 5102 Absolute: Juggernaut: Smite |
+| 5107 | Strike Down III | damage only in ours | | replaced here by 5108 Absolute: Strike Down |
 | 5112 | Savage Hack III | damage only in ours | | replaced here by 5193 Prime: Savage Hack III |
 | 5113 | Absolute: Savage Hack | damage only in ours | | replaced here by 5193 Prime: Savage Hack III |
 | 5116 | Boulder Crush III | damage only in ours | | replaced here by 5208 Prime: Boulder Crush IV |
@@ -67,7 +67,7 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 5123 | Absolute: Axe Throw | damage only in ours | | replaced here by 5211 Prime: Axe Throw |
 | 5129 | Black Blood Slaughter III | damage only in ours | | replaced here by 5210 Prime: Black Blood Slaughter |
 | 5130 | Absolute: Black Blood Slaughter | damage only in ours | | replaced here by 5210 Prime: Black Blood Slaughter |
-| 5145 | Absolute: Black Blood's Descent | damage only in ours | | replaced here by 5144 Black Blood's Descent IV |
+| 5144 | Black Blood's Descent IV | damage only in ours | | replaced here by 5145 Absolute: Black Blood's Descent |
 | 5173 | Awakening: Juggernaut | damage only in ours | | in the awakening window and costs skill points; the files do not say whether Succession can have it |
 | 5240 | Succession: Juggernaut | damage only in ours | | replaced here by 5099 Juggernaut III |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
@@ -76,7 +76,15 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 
 Conditions that could not be judged, by the pairs that need them: `kind21?(1,0,0)` 173; `not learned(5124)` 56; `loop count(4,1,0)` 6; `kind21?(1,0,0) and loop count(4,1,0)` 2; `buff(59493,0,0)` 2.
 
-Leaps, taken to land on level ground: 5058 Omua's Objurgation V, 6115 Sturdy Smite.
+Leaps, taken to land on level ground: 5059 Absolute: Omua's Objurgation, 6115 Sturdy Smite.
+
+## Succession forms
+
+A "Succession: ..." skill that nothing starts: the skill of the same name does its damage.
+
+| skill | name | becomes | damage | hits |
+|---|---|---|---|---|
+| 5099 | Juggernaut III | 5240 Succession: Juggernaut | 1342% x1 | same damage |
 
 ## Notes
 
@@ -89,19 +97,19 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | skill | name | cooldown | damage | hits | frames of each start |
 |---|---|---|---|---|---|
 | 3559 | Godslayer: Force Palm | 120 | 16889% x1, 16889% x2 | same | 537 |
-| 5009 | Frost Strike X | 0 | 2098% x1, 2098% x1, 2098% x1, 2098% x1, 2098% x1, 2098% x1, 2098% x1, 2098% x1, 2098% x1 | each tooltip line alone | 115 |
-| 5013 | Fierce Disdain III | 3 | 1899% x1 | same | 121, 137 |
-| 5039 | Frenzy III | 5 | 780% x2, 780% x2 | same, with a key held or pressed | 110 |
-| 5043 | Fervor III | 5 | 834% x1, 834% x1, 834% x1, 834% x2 | each tooltip line alone | 98 |
-| 5058 | Omua's Objurgation V | 7 | 3126% x2 | same | 192, 274, 180, 176, 274, 156, 179 |
-| 5061 | Chokeslam II | 16 | 310% x2 | same, with a key held or pressed | 121 |
-| 5076 | Torso Ripper IV | 7 | 2709% x1 | same, with a key held or pressed | 323, 296, 343 |
+| 5010 | Absolute: Frost Strike | 0 | 2261% x1, 2261% x1, 2261% x1, 2261% x1, 2261% x1, 2261% x1, 2261% x1, 2261% x1, 2261% x1 | each tooltip line alone | 115 |
+| 5014 | Absolute: Fierce Disdain | 3 | 2733% x1 | same | 121, 137 |
+| 5040 | Absolute: Frenzy | 5 | 869% x2, 869% x2 | same, with a key held or pressed | 110 |
+| 5044 | Absolute: Fervor | 5 | 1464% x1, 1464% x1, 1464% x1, 1464% x2 | same, with a key held or pressed | 98 |
+| 5059 | Absolute: Omua's Objurgation | 7 | 4524% x2 | same | 192, 274, 180, 176, 274, 156, 179 |
+| 5062 | Absolute: Chokeslam | 15 | 490% x2 | same, with a key held or pressed | 121 |
+| 5077 | Absolute: Torso Ripper | 7 | 3211% x1 | same, with a key held or pressed | 323, 296, 343 |
 | 5099 | Juggernaut III | 12 | 1342% x1 | same | 83, 83, 10 |
-| 5101 | Juggernaut: Smite II | 0 | 882% x1 | same | 185 |
-| 5107 | Strike Down III | 5 | 632% x2, 632% x2 | same, with a key held or pressed | 137 |
+| 5102 | Absolute: Juggernaut: Smite | 0 | 1624% x1 | same | 187 |
+| 5108 | Absolute: Strike Down | 5 | 1116% x2, 1116% x2 | same, with a key held or pressed | 137 |
 | 5124 | Gate Crasher | 9 | 7935% x2, 7935% x2 | same | 207, 132, 162 |
 | 5141 | Rockslide III | 0 | 1030% x2 | same | 181 |
-| 5144 | Black Blood's Descent IV | 8 | 2064% x2 | same | 211, 208, 206 |
+| 5145 | Absolute: Black Blood's Descent | 7 | 3618% x2 | same | 211, 208, 206 |
 | 5151 | Jordun Training V | 0 | 1353% x1, 1353% x1, 1353% x1, 1353% x1, 1353% x1, 1353% x1, 1353% x1, 697% x1 | each tooltip line alone | 257, 162 |
 | 5190 | Prime: Avalanche Strike III | 6 | 15427% x2 | same | 155 |
 | 5193 | Prime: Savage Hack III | 7 | 4438% x2, 4438% x2 | same, with a key held or pressed | 179, 149, 236 |
