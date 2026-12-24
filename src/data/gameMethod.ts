@@ -288,6 +288,8 @@ export function gameSource(file: GameSkillsFile): MethodSource {
 
   return {
     attackSpeed: GAME_ATTACK_SPEED,
+    // No passive is known per class (dps-method.md, "A class from the game's files").
+    passives: 0,
     estimated: true,
     effects: (numbers) => {
       const found = new Map<string, SourceEffect>()

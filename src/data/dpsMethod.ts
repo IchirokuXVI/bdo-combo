@@ -16,6 +16,7 @@
 //
 // Not built here (out of scope, see the spec): the on-cooldown damage of a
 // skill, the first 10 s of a loop, a displayed AP in place of the total.
+import type { AddOnKind, Monster, SkillAddOn, Stats } from './parameters.ts'
 import type { ComboKind, SkillCode } from './researchData.ts'
 import { BUFFS, ZONES } from './skillData.ts'
 import type {
@@ -48,6 +49,18 @@ export const MARGIN = 1.04
 const PASSES = 50
 /** Seconds compared as the research scripts compare them. */
 const EPSILON = 1e-9
+/**
+ * Decision 0058, point 7: Succession Ninja's own attack speed passives
+ * (Shining Blade 10%, Shadow of Darkness 3%), apart from the level and ticks.
+ */
+const NINJA_PASSIVES = 0.13
+/** How an add-on that is up is named among the buffs that are up: `addon:attack_speed`. */
+const ADD_ON = 'addon:'
+/**
+ * A sum of shares without the error of adding them: 0.13 + 0.2 + 0.17 is
+ * 0.5000000000000001, and a combo that works up to 50% must work at it.
+ */
+const exact = (share: number) => Math.round(share * 1e9) / 1e9
 
 /** A buff or debuff that skills apply, as the method needs it. */
 export type SourceEffect = Pick<Effect, 'code' | 'name' | 'seconds' | 'gives'>
@@ -76,8 +89,13 @@ export type Use = {
  * none for the first skill of a combo and after a wait.
  */
 export type MethodSource = {
-  /** The attack speed with no buff up: 0.4 is +40%. */
+  /** The attack speed with no buff up: 0.4 is +40%. Used when no `stats` are given. */
   attackSpeed: number
+  /**
+   * The class's own attack speed passives, apart from the level and the
+   * ticks: 0.13 is 13%. Added to the attack speed of `stats`.
+   */
+  passives: number
   /** Whether every time is an estimate from the game's files. */
   estimated: boolean
   /** The effects the method counts: all of them, or those these skills apply. */
@@ -193,6 +211,23 @@ export type MethodOptions = {
   critRate?: number
   /** Default: on for a combo of our own (`timingsByDefault`). */
   timings?: boolean
+  /**
+   * The user's stats (dps-method.md, "Parameters"; decisions 0058 and 0059).
+   * Left out: the constants of this file, `playerOf` and the source's attack
+   * speed. Given: `totalAp`, `zone` and `critRate` are ignored, and the
+   * result has no `player`.
+   */
+  stats?: Stats
+  /** The add-ons of skills (decision 0059). They start with the use of their skill. */
+  addOns?: readonly SkillAddOn[]
+  /** The add-ons ticked as always on: up for the whole combo, each counted once (0059, point 7). */
+  alwaysOnAddOns?: readonly { kind: AddOnKind; gives: Gives }[]
+  /**
+   * The attack speed of "Used", a whole percent from 0 to 100 (0058, point
+   * 12). It stands for everything but what the combo's skills give: their
+   * buffs, and their attack speed add-on when it is not always on.
+   */
+  usedAttackSpeed?: number
 }
 
 /**
@@ -312,6 +347,24 @@ export type ComboResult = {
    * nothing.
    */
   tooWeak?: true
+  /**
+   * Damage a second in hit points: `dps` with the user's net AP and special
+   * attack damage (0058, points 11 and 17). With `stats`, and not `tooWeak`.
+   */
+  damagePerSecond?: number
+  /** The damage of the pass in hit points, from `damage` in the same way. */
+  passDamage?: number
+  /**
+   * For a loop in its steady state: its first pass, which starts with
+   * nothing up and has no wait to start again (0059, point 8).
+   */
+  firstPass?: {
+    dps: number
+    duration: number
+    damage: number
+    damagePerSecond?: number
+    passDamage?: number
+  }
 }
 
 /**
@@ -347,10 +400,16 @@ export function framesAt(entry: SkillEntry, bestFrames: number, attackSpeed: num
   return fixed + ((bestFrames - fixed) * (1 + ATTACK_SPEED_OF_TIMES)) / (1 + attackSpeed)
 }
 
-/** `net AP`: what is left of a total AP in a zone. `shred` is what debuffs take off the monster's reduction. */
-function netAp(total: number, zone: Zone, shred = 0): number {
+/**
+ * `net AP`: what is left of a total AP against a monster or in a zone.
+ * `shred` is what debuffs take off the monster's reduction. A monster with
+ * no cap has none: all AP over its DP counts (0058, point 3).
+ */
+function netAp(total: number, zone: Monster, shred = 0): number {
+  if (zone.cap === undefined) return total - (zone.reduction - shred)
   const over = Math.max(0, total - zone.cap)
-  return Math.min(total, zone.cap) + zone.over_cap * over - (zone.reduction - shred)
+  // 0.05: the share over the cap of decision 0053, point 1, when the monster names none.
+  return Math.min(total, zone.cap) + (zone.over_cap ?? 0.05) * over - (zone.reduction - shred)
 }
 
 /** The recommended total AP of a zone; with none, its cap − 30. */
@@ -458,6 +517,7 @@ export function footageSource(
   }
   return {
     attackSpeed: ATTACK_SPEED,
+    passives: NINJA_PASSIVES,
     estimated: false,
     effects: () => skillData.effects,
     hasTime: (skill) => hasTime(skillData, skill),
@@ -495,9 +555,109 @@ export function scoreCombo(
   data: MethodData,
   options: MethodOptions = {},
 ): ComboResult {
+  return score(combo, data, options).result
+}
+
+/** The toggles that are on: Black Spirit's Rage and the class buff. */
+const togglesOf = (data: MethodData, options: MethodOptions): Gives[] => [
+  ...(options.rage && data.rage ? [data.rage] : []),
+  ...(options.classBuff && data.classBuff ? [data.classBuff] : []),
+]
+
+/**
+ * The attack speed of "Used" for these options, a whole percent: the stats'
+ * (level and ticks), the class's passives, Black Spirit's Rage and the class
+ * buff when on, and an always-on attack speed add-on. What the combo's
+ * skills give is not in it (0058, points 12 and 14).
+ */
+export function usedAttackSpeed(data: MethodData, options: MethodOptions = {}): number {
+  if (options.usedAttackSpeed !== undefined) return options.usedAttackSpeed
+  const own = options.stats
+    ? options.stats.attackSpeed + data.source.passives
+    : data.source.attackSpeed
+  const toggles = togglesOf(data, options).reduce((sum, gives) => sum + (gives.attack_speed ?? 0), 0)
+  const addOn = options.alwaysOnAddOns?.find(({ kind }) => kind === 'attack_speed')
+  return Math.round((own + toggles + (addOn?.gives.attack_speed ?? 0)) * 100)
+}
+
+/** A score, with what is up when each step starts: none for a step that is not counted. */
+type Scored = { result: ComboResult; ups: (ReadonlySet<string> | undefined)[] }
+
+/** Whether a scored combo has no break, and a loop can restart. */
+const works = ({ result }: Scored) =>
+  result.timed && result.counted > 0 && !result.break && !result.loopProblem
+
+/**
+ * The buffs of the combo's skills, their add-ons too, that are up at a step
+ * of `fast` and not at the same step of `slow`: the first such step, from 1.
+ */
+function firstRunOut(fast: Scored, slow: Scored): { buff: string; step: number } | undefined {
+  for (const [i, up] of fast.ups.entries()) {
+    const other = slow.ups[i]
+    if (!up || !other) continue
+    for (const code of up) {
+      if (!other.has(code)) {
+        return { buff: code.startsWith(ADD_ON) ? code.slice(ADD_ON.length) : code, step: i + 1 }
+      }
+    }
+  }
+  return undefined
+}
+
+/**
+ * The attack speeds of "Used" a combo works at, whole percents (0058, point
+ * 12). `highest`: the highest at which every skill is ready when the combo
+ * gets to it, and a loop can restart. `lowest`: the lowest such that from it
+ * up to `highest` nothing breaks and every buff of the combo's skills is up
+ * at each step where it is up at `highest`; none when that goes down to 0.
+ * None at all when no speed works, or with timings off. Every percent is
+ * tried: a slower speed does not always work.
+ */
+export function attackSpeeds(
+  combo: ComboInput,
+  data: MethodData,
+  options: MethodOptions = {},
+): { highest: number; lowest?: number } | undefined {
+  if (!(options.timings ?? timingsByDefault(combo.source))) return undefined
+  const at = (percent: number) => score(combo, data, { ...options, usedAttackSpeed: percent })
+  let highest = 100
+  let fast = at(highest)
+  while (!works(fast)) {
+    if (highest === 0) return undefined
+    highest -= 1
+    fast = at(highest)
+  }
+  let lowest = highest
+  while (lowest > 0) {
+    const slower = at(lowest - 1)
+    if (!works(slower) || firstRunOut(fast, slower)) return { highest, lowest }
+    lowest -= 1
+  }
+  return { highest }
+}
+
+/**
+ * At the options' own attack speed, the first step (from 1) where a buff of
+ * the combo's skills that is up at `highest` percent is not up, and which:
+ * an effect code, or the kind of an add-on. For "Too slow for this combo."
+ */
+export function runsOut(
+  combo: ComboInput,
+  data: MethodData,
+  options: MethodOptions,
+  highest: number,
+): { buff: string; step: number } | undefined {
+  const fast = score(combo, data, { ...options, usedAttackSpeed: highest })
+  return firstRunOut(fast, score(combo, data, options))
+}
+
+function score(combo: ComboInput, data: MethodData, options: MethodOptions): Scored {
   const margin = options.margin ?? MARGIN
   const bonusOn = options.bonus ?? true
-  const critRate = options.critRate ?? CRIT_RATE
+  const stats = options.stats
+  const critRate = stats ? stats.critRate : (options.critRate ?? CRIT_RATE)
+  // 0053, point 1: all special attack damage goes into critical damage too.
+  const critDamage = stats ? stats.critDamage + stats.specialDamage : CRIT_DAMAGE
   const { source } = data
   const sequence = parseSeq(combo.seq)
   const timingsOn = options.timings ?? timingsByDefault(combo.source)
@@ -508,7 +668,7 @@ export function scoreCombo(
       const base = source.base(step.skill)
       return base === undefined
         ? undefined
-        : critical(base, source.critBonus(step.skill), critRate, CRIT_DAMAGE)
+        : critical(base, source.critBonus(step.skill), critRate, critDamage)
     })
     const damage = plain.some((value) => value !== undefined)
       ? plain.reduce<number>((sum, value) => sum + (value ?? 0), 0)
@@ -519,7 +679,7 @@ export function scoreCombo(
         ? { skill: step.skill }
         : { skill: step.skill, damage: value, share: value / damage }
     })
-    return {
+    const result: ComboResult = {
       steps,
       damage,
       timed: false,
@@ -529,38 +689,91 @@ export function scoreCombo(
       unsure: 0,
       effects: [],
     }
+    return { result, ups: [] }
   }
 
-  const player = playerOf(data.zones, options)
-  const tooWeak = bonusOn && player.totalAp <= player.zone.reduction
+  // With no stats: the player of decision 0053, point 4.
+  const player = stats ? undefined : playerOf(data.zones, options)
+  const ownAp = stats ? stats.ap : player!.totalAp
+  const monster: Monster = stats ? stats.monster : player!.zone
+  // 0053, point 5: with an AP not above the reduction there is no damage in hit points either.
+  const weak = ownAp <= monster.reduction
+  const tooWeak = bonusOn && weak
   const loop = combo.kind === 'loop'
   const always = new Set(options.alwaysOn ?? [])
   const effects = source.effects(sequence.map(({ skill }) => skill))
-  const toggles = [
-    ...(options.rage && data.rage ? [data.rage] : []),
-    ...(options.classBuff && data.classBuff ? [data.classBuff] : []),
-  ]
-  /** One value of every buff that is up: the highest of the skills' buffs, plus each toggle's. */
-  const given = (up: ReadonlySet<string>, key: string) => {
+  const toggles = togglesOf(data, options)
+  // Add-ons (decision 0059). One that is up is in the set of what is up as
+  // `addon:<kind>`, so each kind counts once: always on, or from a skill.
+  const skillAddOns = options.addOns ?? []
+  const alwaysAddOns = new Set((options.alwaysOnAddOns ?? []).map(({ kind }) => ADD_ON + kind))
+  const addOnGives = new Map<string, Gives>()
+  for (const { kind, gives } of [...(options.alwaysOnAddOns ?? []), ...skillAddOns]) {
+    if (!addOnGives.has(ADD_ON + kind)) addOnGives.set(ADD_ON + kind, gives)
+  }
+  /** One value of the highest of the skills' buffs that are up. */
+  const ofSkills = (up: ReadonlySet<string>, key: string) => {
     let highest = 0
     for (const effect of effects) {
       if (up.has(effect.code)) highest = Math.max(highest, effect.gives[key] ?? 0)
     }
-    return toggles.reduce((sum, toggle) => sum + (toggle[key] ?? 0), highest)
+    return highest
   }
-  /** How far the buffs that are up lower the monster's damage reduction. */
+  /** One value of the add-ons that are up; `skillsOnly` leaves out the always-on ones. */
+  const ofAddOns = (up: ReadonlySet<string>, key: string, skillsOnly = false) => {
+    let sum = 0
+    for (const [code, gives] of addOnGives) {
+      if (up.has(code) && !(skillsOnly && alwaysAddOns.has(code))) sum += gives[key] ?? 0
+    }
+    return sum
+  }
+  /**
+   * One value of every buff that is up: the highest of the skills' buffs,
+   * plus each toggle's, plus the add-on's (0053, point 2; 0059, point 5).
+   */
+  const given = (up: ReadonlySet<string>, key: string) =>
+    toggles.reduce((sum, toggle) => sum + (toggle[key] ?? 0), ofSkills(up, key)) + ofAddOns(up, key)
+  /** How far the buffs that are up lower the monster's damage reduction: a skill's and an add-on's add up. */
   const shredOf = (up: ReadonlySet<string>) => {
     let lowest = 0
     for (const effect of effects) {
       if (up.has(effect.code)) lowest = Math.min(lowest, effect.gives.monster_dp ?? 0)
     }
-    return -toggles.reduce((sum, toggle) => sum + (toggle.monster_dp ?? 0), lowest)
+    return -(toggles.reduce((sum, toggle) => sum + (toggle.monster_dp ?? 0), lowest) + ofAddOns(up, 'monster_dp'))
   }
-  const speedOf = (up: ReadonlySet<string>) => source.attackSpeed + given(up, 'attack_speed')
+  const speedOf = (up: ReadonlySet<string>) => {
+    // 0058, points 12 and 14: "Used" has the toggles and an always-on add-on
+    // in it; what the combo's skills give comes on top.
+    if (options.usedAttackSpeed !== undefined) {
+      return exact(
+        options.usedAttackSpeed / 100 +
+          ofSkills(up, 'attack_speed') +
+          ofAddOns(up, 'attack_speed', true),
+      )
+    }
+    if (stats) return exact(stats.attackSpeed + source.passives + given(up, 'attack_speed'))
+    return source.attackSpeed + given(up, 'attack_speed')
+  }
+  /**
+   * `special` of 0053, point 1, with the buffs that are up, or with none:
+   * back and down attacks do 1.5 times, air attacks 2 times, plus the own
+   * bonus, all special attack damage and the buffs.
+   */
+  const special = (up?: ReadonlySet<string>) => {
+    const buff = (key: string) => (up ? given(up, key) : 0)
+    if (!stats) return 1 + BACK_SHARE * (0.5 + BACK_OWN + buff('back_damage'))
+    const more = stats.specialDamage
+    return (
+      1 +
+      stats.backShare * (0.5 + stats.backDamage + more + buff('back_damage')) +
+      stats.downShare * (0.5 + stats.downDamage + more + buff('down_damage')) +
+      stats.airShare * (1 + stats.airDamage + more + buff('air_damage'))
+    )
+  }
   const toSeconds = (use: Use, speed: number) => (use.frames(speed) * margin) / FRAME_RATE
   /** `skill_damage` of one use with no buff. */
   const plainOf = (skill: string, use: Use) =>
-    critical(use.base, source.critBonus(skill), critRate, CRIT_DAMAGE)
+    critical(use.base, source.critBonus(skill), critRate, critDamage)
   /** `damage` of one use, with the buffs that are up when it starts. */
   const damageOf = (skill: string, use: Use, up: ReadonlySet<string>) => {
     if (!bonusOn) return plainOf(skill, use)
@@ -568,7 +781,7 @@ export function scoreCombo(
       use.base,
       source.critBonus(skill),
       critRate + given(up, 'crit_rate'),
-      CRIT_DAMAGE + given(up, 'crit_damage'),
+      critDamage + given(up, 'crit_damage'),
     )
     const type = source.apType(skill)
     const typed =
@@ -578,13 +791,10 @@ export function scoreCombo(
           ? given(up, `${type}_ap`)
           : 0
     const ap = given(up, 'all_ap') + typed
-    const apGain = tooWeak
-      ? 1
-      : netAp(player.totalAp + ap, player.zone, shredOf(up)) / netAp(player.totalAp, player.zone)
-    const own = 0.5 + BACK_OWN
-    const backGain =
-      (1 + BACK_SHARE * (own + given(up, 'back_damage'))) / (1 + BACK_SHARE * own)
-    return withCrit * apGain * backGain
+    const apGain = tooWeak ? 1 : netAp(ownAp + ap, monster, shredOf(up)) / netAp(ownAp, monster)
+    // The user's own AP and special attack damage are only in the gains'
+    // denominators: they stay out of `%/s`.
+    return withCrit * apGain * (special(up) / special())
   }
 
   const timedAt = sequence.flatMap((step, i) => (source.hasTime(step.skill) ? [i] : []))
@@ -597,6 +807,12 @@ export function scoreCombo(
       const since = started.get(effect.code)
       if (always.has(effect.code)) up.add(effect.code)
       else if (since !== undefined && at - since < effect.seconds - EPSILON) up.add(effect.code)
+    }
+    for (const code of alwaysAddOns) up.add(code)
+    // For an add-on, `started` holds when it ends: each use gives its own seconds.
+    for (const { kind } of skillAddOns) {
+      const until = started.get(ADD_ON + kind)
+      if (until !== undefined && at < until - EPSILON) up.add(ADD_ON + kind)
     }
     return up
   }
@@ -621,9 +837,18 @@ export function scoreCombo(
     lastUse: Map<string, number>
     firstUse: Map<string, number>
   }
-  /** A use applies its effects from the start of its skill. */
-  const apply = (started: Map<string, number>, at: number, use: Use) => {
+  /**
+   * A use applies its effects from the start of its skill, and so do the
+   * add-ons of the skill: a part of a skill counts as its skill, and the same
+   * add-on from a later use renews the time (0059, points 4 and 5).
+   */
+  const apply = (started: Map<string, number>, at: number, use: Use, skill: string) => {
     for (const code of use.applies) started.set(code, at)
+    for (const addOn of skillAddOns) {
+      if (addOn.skills.includes(skill) || addOn.skills.includes(keyOf(skill))) {
+        started.set(ADD_ON + addOn.kind, at + addOn.seconds)
+      }
+    }
   }
   const walk = (started: Map<string, number>, first?: string): Pass => {
     const walked: Walked[] = []
@@ -652,7 +877,7 @@ export function scoreCombo(
           return { walked, broken, lastUse, firstUse }
         }
         prev.use = use
-        apply(started, prev.start, use)
+        apply(started, prev.start, use, before)
         start = prev.start + toSeconds(use, prev.speed)
         from = afterWait ? undefined : use.into
       }
@@ -789,7 +1014,7 @@ export function scoreCombo(
       // The last skill of the pass applies its effects too, and its way
       // out says what the first skill of the next pass begins from.
       const lastWalked = pass.walked[pass.walked.length - 1]
-      if (restart.use) apply(started, lastWalked.start, restart.use)
+      if (restart.use) apply(started, lastWalked.start, restart.use, sequence[lastWalked.i].skill)
       for (const [code, at] of started) started.set(code, at - restart.end)
       from = new Map(started)
       pass = walk(started, sequence[pass.walked[0].i].wait ? undefined : restart.use?.into)
@@ -828,11 +1053,17 @@ export function scoreCombo(
   // end of the counted steps.
   const renewals = new Map<string, number[]>(effects.map((e) => [e.code, []]))
   const atEnd = new Map(before)
-  for (const { start, use } of counted) {
+  for (const { i, start, use } of counted) {
     for (const effect of effects) {
       if (use?.applies.includes(effect.code)) {
         renewals.get(effect.code)!.push(start)
         atEnd.set(effect.code, start)
+      }
+    }
+    for (const addOn of skillAddOns) {
+      const skill = sequence[i].skill
+      if (addOn.skills.includes(skill) || addOn.skills.includes(keyOf(skill))) {
+        atEnd.set(ADD_ON + addOn.kind, start + addOn.seconds)
       }
     }
   }
@@ -874,6 +1105,32 @@ export function scoreCombo(
   const hasFigures = counted.length > 0
   const damage = hasFigures ? damages.reduce((sum, value) => sum + value, 0) : undefined
   const dps = damage !== undefined && duration > 0 ? damage / duration : undefined
+
+  // Damage in hit points (0058, points 11 and 17): the user's net AP and
+  // special attack damage with no buff, which `%/s` leaves out.
+  const perPercent = stats && !weak ? (netAp(ownAp, monster) * special()) / 100 : undefined
+  const inHitPoints = (percent: number | undefined) =>
+    perPercent === undefined || percent === undefined ? undefined : percent * perPercent
+
+  // The first pass of a loop (0059, point 8): nothing is up when it starts,
+  // and it has no wait to start again. It is the same steps scored as a
+  // combo that does not loop, so its last skill ends as a combo's does.
+  let firstPass: ComboResult['firstPass']
+  if (loopEnd !== undefined) {
+    const { result: once } = score({ ...combo, kind: 'combo' }, data, {
+      ...options,
+      effectsUp: undefined,
+    })
+    if (once.dps !== undefined && once.duration !== undefined && once.damage !== undefined) {
+      firstPass = {
+        dps: once.dps,
+        duration: once.duration,
+        damage: once.damage,
+        ...(once.damagePerSecond !== undefined && { damagePerSecond: once.damagePerSecond }),
+        ...(once.passDamage !== undefined && { passDamage: once.passDamage }),
+      }
+    }
+  }
 
   const byIndex = new Map(counted.map((w, n) => [w.i, n]))
   const timed = new Set(timedAt)
@@ -926,7 +1183,7 @@ export function scoreCombo(
     return result
   })
 
-  return {
+  const result: ComboResult = {
     steps,
     damage,
     duration: hasFigures ? duration : undefined,
@@ -939,7 +1196,11 @@ export function scoreCombo(
     unsure,
     loopProblem,
     effects: effectChecks,
-    player: { totalAp: player.totalAp, zone: player.zone.id, stats: player.stats },
+    ...(player && { player: { totalAp: player.totalAp, zone: player.zone.id, stats: player.stats } }),
     ...(tooWeak && { tooWeak: true as const }),
+    ...(inHitPoints(dps) !== undefined && { damagePerSecond: inHitPoints(dps) }),
+    ...(inHitPoints(damage) !== undefined && { passDamage: inHitPoints(damage) }),
+    ...(firstPass && { firstPass }),
   }
+  return { result, ups: sequence.map((_, i) => counted[byIndex.get(i) ?? -1]?.up) }
 }
