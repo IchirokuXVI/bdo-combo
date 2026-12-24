@@ -11,14 +11,14 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 
 | | |
 |---|---|
-| active skills | 63 |
-| with damage | 41 |
-| hits explained | 40 |
+| active skills | 66 |
+| with damage | 44 |
+| hits explained | 43 |
 | hits not explained | 1 |
-| with ways into other skills | 41 |
-| starts | 110 |
-| pairs "start of A into B" with a way in | 2816 |
-| of them only with a condition that could not be judged | 103 |
+| with ways into other skills | 44 |
+| starts | 116 |
+| pairs "start of A into B" with a way in | 3096 |
+| of them only with a condition that could not be judged | 109 |
 
 ## Checks
 
@@ -29,8 +29,8 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | cooldowns | 100 of 100 |
 | tooltip lines | 756 the same; 2 only in the game, 2 only in ours |
 | key lines | 214 the same; 0 only in the game, 0 only in ours |
-| skills with damage | 39 in both; 2 only here, 30 only in ours |
-| hits against the tooltip | 24 same; 11 same, with a key held or pressed; 2 same, line by line; 1 each tooltip line alone; 1 not explained; 1 same, with every max used; 1 same, line by line, over all its pieces |
+| skills with damage | 42 in both; 2 only here, 27 only in ours |
+| hits against the tooltip | 26 same; 12 same, with a key held or pressed; 2 same, line by line; 1 same, with every max used; 1 each tooltip line alone; 1 not explained; 1 same, line by line, over all its pieces |
 | the time rule against the lengths stored in the class's file | 4644 of 4648 directly, 4 more when counted in steps of 1/100 s; 109 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 45136 of 294038: kind 21 44265, word 246 468, word 216 403 |
 
@@ -38,49 +38,54 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 
 | skill | name | what | values | reason |
 |---|---|---|---|---|
+| 2621 | Heavy Fist X | damage only in ours | | replaced here by 3053 Absolute: Heavy Fist |
+| 2625 | Fist of True Strength III | damage only in ours | | replaced here by 3054 Absolute: Fist of True Strength |
+| 2630 | Triple Flying Kick V | damage only in ours | | replaced here by 3055 Absolute: Triple Flying Kick |
+| 2639 | Adamantine III | damage only in ours | | replaced here by 3056 Absolute: Adamantine |
 | 2655 | Sweeping Kick IV | damage only in ours | | replaced here by 5387 Prime: Sweeping Kick III |
 | 2658 | Soul Basher III | damage only in ours | | replaced here by 5390 Prime: Soul Basher III |
+| 2661 | Ankle Hook III | damage only in ours | | replaced here by 3059 Absolute: Ankle Hook |
+| 2664 | Martial Deva III | damage only in ours | | replaced here by 3060 Absolute: Martial Deva |
 | 2669 | Hidden Claw IV | damage only in ours | | replaced here by 5394 Prime: Hidden Claw IV |
 | 2677 | Thunder Pound IV | damage only in ours | | replaced here by 5402 Prime: Thunder Pound IV |
+| 2693 | Elbow Edge III | damage only in ours | | replaced here by 3064 Absolute: Elbow Edge |
+| 2700 | Binding Knee Strike | damage only in ours | | replaced here by 3261 Absolute: Binding Knee Strike |
 | 2704 | Somersault IV | damage only in ours | | replaced here by 5403 Prime: Somersault |
+| 2709 | Twisted Collision IV | damage only in ours | | replaced here by 3068 Absolute: Twisted Collision |
 | 2722 | Roaring Tiger V | damage only in ours | | replaced here by 5404 Prime: Roaring Tiger |
 | 2727 | Rage Hammer V | damage only in ours | | replaced here by 5406 Prime: Rage Hammer |
 | 2731 | Fist Fury IV | damage only in ours | | replaced here by 5398 Prime: Fist Fury IV |
-| 3053 | Absolute: Heavy Fist | damage only in ours | | replaced here by 2621 Heavy Fist X |
-| 3054 | Absolute: Fist of True Strength | damage only in ours | | replaced here by 2625 Fist of True Strength III |
-| 3055 | Absolute: Triple Flying Kick | damage only in ours | | replaced here by 2630 Triple Flying Kick V |
-| 3056 | Absolute: Adamantine | damage only in ours | | replaced here by 2639 Adamantine III |
 | 3057 | Absolute: Sweeping Kick | damage only in ours | | replaced here by 5387 Prime: Sweeping Kick III |
 | 3058 | Absolute: Soul Basher | damage only in ours | | replaced here by 5390 Prime: Soul Basher III |
-| 3059 | Absolute: Ankle Hook | damage only in ours | | replaced here by 2661 Ankle Hook III |
-| 3060 | Absolute: Martial Deva | damage only in ours | | replaced here by 2664 Martial Deva III |
 | 3061 | Absolute: Hidden Claw | damage only in ours | | replaced here by 5394 Prime: Hidden Claw IV |
 | 3062 | Absolute: Thunder Pound | damage only in ours | | replaced here by 5402 Prime: Thunder Pound IV |
-| 3063 | Absolute: Death Clout | damage only in ours | | an Absolute skill, which the data leaves out of Succession; it has the version before, 2688 Flow: Death Clout II |
-| 3064 | Absolute: Elbow Edge | damage only in ours | | replaced here by 2693 Elbow Edge III |
-| 3065 | Absolute: Rib Crusher | damage only in ours | | an Absolute skill, which the data leaves out of Succession; it has the version before, 2696 Flow: Rib Crusher III |
 | 3066 | Absolute: Tornado Kick | damage only in ours | | replaced here by 5384 Prime: Tornado Kick III |
 | 3067 | Absolute: Somersault | damage only in ours | | replaced here by 5403 Prime: Somersault |
-| 3068 | Absolute: Twisted Collision | damage only in ours | | replaced here by 2709 Twisted Collision IV |
 | 3069 | Absolute: Roaring Tiger | damage only in ours | | replaced here by 5404 Prime: Roaring Tiger |
 | 3070 | Absolute: Rage Hammer | damage only in ours | | replaced here by 5406 Prime: Rage Hammer |
 | 3071 | Absolute: Fist Fury | damage only in ours | | replaced here by 5398 Prime: Fist Fury IV |
-| 3258 | Absolute: Mass Destruction | damage only in ours | | an Absolute skill, which the data leaves out of Succession; it has the version before, 2651 Flow: Mass Destruction |
-| 3261 | Absolute: Binding Knee Strike | damage only in ours | | replaced here by 2700 Binding Knee Strike |
 | 5463 | Succession: Flow: Blowdrive | damage only in ours | | replaced here by 2679 Flow: Blowdrive |
 | 2772 | Cestus Training V | damage only here | | in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
-| 2630 | Triple Flying Kick V | hits | tooltip 1372% x1, 1235% x1; found 1372%: 1; 1235%: none | **unexplained** |
+| 3055 | Absolute: Triple Flying Kick | hits | tooltip 1774% x1, 1594% x1; found 1774%: 1; 1594%: none | **unexplained** |
 
 Left out of the table: 2 lines that differ by an "x" the website dropped.
 
-Conditions that could not be judged, by the pairs that need them: `not learned(2787)` 97; `sub resource(4,30,0)` 6.
+Conditions that could not be judged, by the pairs that need them: `not learned(2787)` 102; `sub resource(4,30,0)` 7.
 
-Leaps, taken to land on level ground: 2709 Twisted Collision IV.
+Leaps, taken to land on level ground: 3068 Absolute: Twisted Collision.
+
+## Succession forms
+
+A "Succession: ..." skill that nothing starts: the skill of the same name does its damage.
+
+| skill | name | becomes | damage | hits |
+|---|---|---|---|---|
+| 2679 | Flow: Blowdrive | 5463 Succession: Flow: Blowdrive | 1550% x2 | same |
 
 ## Notes
 
-- Triple Flying Kick: the tooltip gives attack 3 a lower damage (1235%), but the attack in the file has the same line as attacks 1 and 2.
+- Absolute: Triple Flying Kick: the tooltip gives attack 3 a lower damage (1594%), but the attack in the file has the same line as attacks 1 and 2.
 
 ## Skills with damage
 
@@ -88,24 +93,15 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 
 | skill | name | cooldown | damage | hits | frames of each start |
 |---|---|---|---|---|---|
-| 2621 | Heavy Fist X | 0 | 1267% x1, 1267% x3, 1267% x1, 1267% x1, 1267% x1 | same, with a key held or pressed | 483, 372, 538, 461, 436, 475, 202, 336 |
-| 2625 | Fist of True Strength III | 5 | 1559% x1, 1559% x1 | each tooltip line alone | 147 |
-| 2630 | Triple Flying Kick V | 0 | 1372% x1, 1235% x1 | not explained | 152 |
-| 2639 | Adamantine III | 4 | 1064% x2 | same | 290, 367, 362, 285 |
 | 2651 | Flow: Mass Destruction | 5 | 1263% x1 | same | 182, 188, 188 |
-| 2661 | Ankle Hook III | 5 | 729% x1, 729% x2 | same | 324, 380 |
-| 2664 | Martial Deva III | 5 | 762% x2 | same | 252, 345 |
 | 2670 | Flow: Deathstrike | 0 | 1015% x2 | same | 197 |
 | 2671 | Flow: Savage Fang | 7 | 1551% x2 | same | 370, 372, 202 |
 | 2673 | Flow: Prey Hunt | 0 | 967% x2 | same | 134 |
 | 2679 | Flow: Blowdrive | 5 | 796% x2 | same | 189, 206 |
 | 2685 | Flow: Recoil Slam | 3 | 1146% x2 | same | 157, 255, 166 |
 | 2688 | Flow: Death Clout II | 3 | 5630% x2 | same | 181, 352 |
-| 2693 | Elbow Edge III | 5 | 1248% x1, 1248% x2 | same, with a key held or pressed | 187, 169 |
 | 2696 | Flow: Rib Crusher III | 0 | 1889% x1, 1889% x2 | same, with a key held or pressed | 286 |
 | 2699 | Flow: Tornado Kick III | 5 | 2033% x2 | same | 284, 396 |
-| 2700 | Binding Knee Strike | 15 | 1840% x1 | same, with a key held or pressed | 185, 185 |
-| 2709 | Twisted Collision IV | 5 | 1518% x2 | same | 238, 235 |
 | 2732 | Wolf's Frenzy | 24 | 1653% x1 | same, with a key held or pressed | 191, 177 |
 | 2772 | Cestus Training V | 0 | 1018% x2, 1018% x1, 1018% x1, 1018% x1, 1018% x1, 1018% x1 | same, with a key held or pressed | 222, 323 |
 | 2774 | Unbridled Wrath | 10 | 5402% x2 | same | 229, 241 |
@@ -113,6 +109,18 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 2787 | Hurricane Kick | 7 | 5906% x1, 5906% x2 | same, with every max used | 148, 144, 123, 128, 139, 136, 136, 128, 139, 119, 124, 124 |
 | 2935 | Perfect Blow | 15 | 2498% x2 | same | 148 |
 | 2936 | Iron Fist Fury | 15 | 3167% x2 | same | 238 |
+| 3053 | Absolute: Heavy Fist | 0 | 1348% x1, 1348% x3, 1348% x1, 1348% x1, 1348% x1 | same, with a key held or pressed | 483, 538, 461, 372, 436, 475, 202, 336 |
+| 3054 | Absolute: Fist of True Strength | 5 | 1802% x1, 1802% x1 | each tooltip line alone | 147 |
+| 3055 | Absolute: Triple Flying Kick | 0 | 1774% x1, 1594% x1 | not explained | 152 |
+| 3056 | Absolute: Adamantine | 4 | 1350% x2 | same | 290, 362, 367, 285 |
+| 3059 | Absolute: Ankle Hook | 5 | 957% x1, 957% x2 | same | 324, 380 |
+| 3060 | Absolute: Martial Deva | 5 | 915% x2 | same | 252, 345 |
+| 3063 | Absolute: Death Clout | 3 | 6624% x2 | same | 181, 352 |
+| 3064 | Absolute: Elbow Edge | 5 | 1694% x1, 1694% x2 | same, with a key held or pressed | 187, 169 |
+| 3065 | Absolute: Rib Crusher | 0 | 2403% x1, 2403% x2 | same, with a key held or pressed | 286 |
+| 3068 | Absolute: Twisted Collision | 5 | 1990% x2 | same | 238, 235 |
+| 3258 | Absolute: Mass Destruction | 5 | 4480% x1 | same | 182, 188, 188 |
+| 3261 | Absolute: Binding Knee Strike | 15 | 3301% x1 | same, with a key held or pressed | 36, 185 |
 | 3559 | Godslayer: Force Palm | 120 | 16889% x1, 16889% x2 | same | 483 |
 | 4058 | Raging Wolf | 60 | 3467% x1 | same | 293 |
 | 4059 | Thrashing Wolf | 15 | 4273% x1 | same, with a key held or pressed | 304 |
@@ -120,10 +128,10 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 5387 | Prime: Sweeping Kick III | 5 | 3660% x2, 3660% x2 | same, with a key held or pressed | 307, 299, 156, 163 |
 | 5390 | Prime: Soul Basher III | 3 | 3272% x1, 3272% x3, 5222% x2 | same, with a key held or pressed | 68, 68 |
 | 5394 | Prime: Hidden Claw IV | 4 | 4949% x1, 3660% x1, 3660% x2 | same | 348, 162, 169, 408 |
-| 5398 | Prime: Fist Fury IV | 5 | 3846% x1, 3846% x2 | same, with a key held or pressed | 254, 376, 241, 227, 282, 360 |
+| 5398 | Prime: Fist Fury IV | 5 | 3846% x1, 3846% x2 | same, with a key held or pressed | 254, 241, 376, 227, 282, 360 |
 | 5402 | Prime: Thunder Pound IV | 5 | 2062% x7, 2062% x2 | same | 238, 303 |
 | 5403 | Prime: Somersault | 8 | 4997% x2 | same | 388, 394 |
-| 5404 | Prime: Roaring Tiger | 5 | 6259% x2, 13556% x2 | same, line by line, over all its pieces | 351, 366, 329, 350 |
+| 5404 | Prime: Roaring Tiger | 5 | 6259% x2, 13556% x2 | same, line by line, over all its pieces | 351, 329, 366, 350 |
 | 5405 | Prime: Scissor Kick | 6 | 3072% x2, 3072% x2 | same, with a key held or pressed | 244, 226, 277, 261 |
 | 5406 | Prime: Rage Hammer | 8 | 6226% x2, 14081% x2 | same, line by line | 237, 249 |
 | 5407 | Prime: Sea Burial | 7 | 6649% x2 | same | 111, 96, 243, 229 |
