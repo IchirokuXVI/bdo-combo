@@ -87,8 +87,7 @@
   ]
  },
  "nova-succession": {
-  "5986 name": "the skill is not in use: the game has no English name for it, and its text is the word UNKNOWN",
-  "5758 form": "**unexplained**: attacks with this skill's number and a line above its tooltip are only in the pieces of Mauling Star IV; whether they do this damage is not in the file. The data keeps both damages"
+  "5986 name": "the skill is not in use: the game has no English name for it, and its text is the word UNKNOWN"
  },
  "ranger-awakening": {
   "notes": [
@@ -160,8 +159,5 @@
   "notes": [
    "Imperious Command has no way out of its piece: it ends in the waiting pose, from which any skill can start."
   ]
- },
- "hashashin-succession": {
-  "5493 form": "**unexplained**: no attack and no condition in the class's file names the Succession skill, and its tooltip says only 100%; the data keeps both damages"
  }
 }

@@ -208,6 +208,10 @@ if gone:
     idle = [f"{n} {x['name']} ({x['why'].split('; ')[-1]})" for n, x in gone.items() if x.get("damage") and x["why"].startswith("nothing starts it")]
     if idle:
         out += ["With damage in the tooltip, but nothing starts them: " + ", ".join(idle) + ".", ""]
+if spec == "succession" and data.get("removed"):
+    lines = lambda x: ", ".join(f"{p:g}% x{k}" for p, k in x["damage"]) or "no damage"  # noqa: E731
+    out += ["Succession versions still in the tables that no skill points to any more, so taken as removed from the game (`removed` in the data file): "
+            + ", ".join(f"{m} {x['name']} ({lines(x)})" for m, x in data["removed"].items()) + ".", ""]
 rage = [f"{n} {x['name']}" for n, x in strange.items() if x["name"] and x["name"].startswith("Black Spirit")]
 strange = {n: x for n, x in strange.items() if f"{n} {x['name']}" not in rage and "other_class" not in x}
 if rage:

@@ -334,34 +334,29 @@ def damage_lines(n):
 
 
 MOVES = "(^|_)(RUN|SLIP|WHISTLE|HEAD_DOWN|RIDE_ON|BACKPACK|JUMP|WALL|STANCE)(_|$)|MOVIE|Party"
-# {skill: its Succession form}: "Succession: Crescent Slash" is learned with the passive and starts nothing. The skill
-# of the same name (Absolute: Crescent Slash) does its damage.
-FORMS = {}
-
-
-def of_another(m, n):
-    """Is a "Succession: ..." skill another class's? Striker and Mystic both have Ankle Hook: the one with
-    a percentage of Striker's, and none of Mystic's, is Striker's."""
-    percents = lambda k: {x[0] for x in damage_lines(k)}  # noqa: E731
-    if not percents(m) or percents(m) & percents(n):
-        return False
-    theirs = {k for (c, _), rows in tables["windows"].items() if c != CLASS for _, ranks in rows for k in ranks}
-    return any(bare_name(k) == bare_name(n) and percents(m) & percents(k) for k in theirs)
-
-
-for m in sorted(m for m, rank in S if rank == 1 and PASSIVE and name_of(m).startswith("Succession: ") and m not in skills):
+# {skill: its Succession form}: "Succession: Crescent Slash" is learned with the passive and starts nothing. The skill it
+# belongs to (Absolute: Crescent Slash) does its damage, and points to it: the game shows its tooltip from there.
+LINKED = collections.defaultdict(set)
+for (n, _), s in S.items():
+    if s["link_tooltip"]:
+        LINKED[s["link_tooltip"] >> 16].add(n)
+FORMS = {n: m for m, those in LINKED.items() for n in those if PASSIVE and n in specs.get("succession", ()) and name_of(m).startswith("Succession: ")}
+# {number: the skill of its name}: Succession versions no skill points to any more. The patch notes of 2025-03-27 removed
+# two of them, Hashashin's Hourglass of Death and Haladie Assault; their records are still in the tables.
+REMOVED = {}
+for m in sorted(m for m, rank in S if rank == 1 and PASSIVE and name_of(m).startswith("Succession: ") and m not in LINKED and m not in skills):
     for n in specs.get("succession", ()):
-        # Not a skill of another class with the same name: those ask for, or name, their own class's passive.
+        # Not the class's own passive, or a skill of another class with the same name.
         others = set(tables["passives"].values()) - {PASSIVE}
         about = plain(tables["text"].get((10, m, 0, 0, 1), ""))
-        if bare_name(n) == re.sub("^Succession: ", "", base(m)) and not others & ancestors(m) and not any(f"[{name_of(x)}]" in about for x in others) and not of_another(m, n):
-            FORMS[n] = m
+        if m != PASSIVE and bare_name(n) == re.sub("^Succession: ", "", base(m)) and not others & ancestors(m) and not any(f"[{name_of(x)}]" in about for x in others):
+            REMOVED[m] = n
 # Passives of Succession that attacks of other skills belong to or ask for.
 ADDED = set()
 for p in on_foot if PASSIVE else ():
     for h in hits(p):
         ADDED |= {m for m in {h["skill"]} | {unpack(c)[1] for s in h["sets"] for c in s[1] if c[0] in (17, 18)}
-                  if (m, 1) in S and m not in FORMS.values() and (PASSIVE in ancestors(m) or m == PASSIVE and any("damage" in x and "%" in x for x in tooltip(S[m, 1]["script"], LINES))) and not first_piece(m) and not name_of(m).startswith("Core: ")}
+                  if (m, 1) in S and m not in FORMS.values() and m not in REMOVED and (PASSIVE in ancestors(m) or m == PASSIVE and any("damage" in x and "%" in x for x in tooltip(S[m, 1]["script"], LINES))) and not first_piece(m) and not name_of(m).startswith("Core: ")}
 # Not Wizard's version of a Witch skill, or the other way round: they share the passive.
 ADDED -= {m for m in ADDED if m not in specs["succession"] and name_of(m) in {name_of(n) for n in specs["succession"]}}
 
@@ -772,6 +767,11 @@ for spec, numbers in specs.items():
     strange = collections.Counter(h["skill"] for p in on_foot if not re.search("MOVIE|Party", p.name, re.I) for h in hits(p) if is_attack(h) and h["line"] != 255 and h["skill"] not in counted)
     result.setdefault("attacks_without_skill", {})[spec] = {n: {"name": name_of(n) if (n, 1) in S else None, "attacks": k, **({"other_class": True} if n in IN_WINDOWS and n not in LAST else {})} for n, k in sorted(strange.items())}
     print(f"left out: {dict(collections.Counter(re.sub(' [0-9].*', '', x) for x in gone.values()))}; attacks without a skill: {[(n, x['name'], x['attacks']) for n, x in result['attacks_without_skill'][spec].items() if 'other_class' not in x]}")
+    if spec == "succession":
+        result["removed"] = {m: {"name": name_of(m), "of": n, "why": "no skill points to it", "damage": [[float(x[0]), x[1]] for x in damage_lines(m)], "cooldown": S[m, 1]["cooldown_ms"] / 1000,
+                                 "attacks": sum(h["skill"] == m and is_attack(h) for p in chart.pieces for h in hits(p)), "keys": key_lines(tables["keys"].get(m, "")), "tooltip": other_lines(m)} for m, n in REMOVED.items()}
+        print("REMOVED FROM THE GAME, by their missing link", [(m, x["name"], x["damage"], x["attacks"]) for m, x in result["removed"].items()])
+    print("IN NO WINDOW, AND NO SKILL POINTS TO IT", [(n, name_of(n)) for n in data if n not in IN_WINDOWS and n not in LINKED])
     print("LEFT OUT WITHOUT A REASON", [(n, name_of(n)) for n, why in gone.items() if why == "UNEXPLAINED"])
     print(f"{spec}: {dict(tally)} of {len(damaging)}")
 
