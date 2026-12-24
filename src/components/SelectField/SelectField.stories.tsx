@@ -185,6 +185,50 @@ export const Groups = meta.story({
   },
 })
 
+/**
+ * Mock 98, the skill of an add-on row: a skill picked in another row stays in
+ * the list and says "not available". A press on it does nothing, and the
+ * arrow keys and typed letters pass it. The field's name is for screen
+ * readers only, and its outline is amber while a skill is picked.
+ */
+export const OptionNotAvailable = meta.story({
+  name: 'Option not available',
+  args: {
+    label: 'Skill 3',
+    labelHidden: true,
+    accent: true,
+    options: [
+      { value: '', label: 'Pick a skill' },
+      {
+        group: 'In this combo',
+        options: [
+          { value: 'SS', label: 'Shadow Slash, tier 1' },
+          { value: 'FB', label: 'Fatal Blow, tier 2', unavailable: 'not available' },
+          { value: 'RR', label: 'Red Rain, tier 2' },
+          { value: 'FC', label: 'Fox Claw, tier 2' },
+        ],
+      },
+    ],
+    value: 'RR',
+  },
+  play: async ({ args, canvas, userEvent }) => {
+    const field = canvas.getByRole('combobox', { name: 'Skill 3' })
+    await userEvent.click(field)
+    const taken = canvas.getByRole('option', { name: 'Fatal Blow, tier 2, not available' })
+    await expect(taken).toHaveAttribute('aria-disabled', 'true')
+    await userEvent.click(taken)
+    await expect(canvas.getByRole('listbox')).toBeVisible()
+    // Up from Red Rain: past Fatal Blow. "f" finds Fox Claw, not Fatal Blow.
+    await userEvent.keyboard('{ArrowUp}')
+    await expect(field).toHaveAttribute(
+      'aria-activedescendant',
+      canvas.getByRole('option', { name: 'Shadow Slash, tier 1' }).id,
+    )
+    await userEvent.keyboard('f{Enter}')
+    await expect(args.onChange).toHaveBeenCalledExactlyOnceWith('FC')
+  },
+})
+
 // The combo builder's list: every class with each of its specs, 58 options.
 const classSpecs = CLASS_SPECS.map((of) => ({
   value: `${of.class}, ${of.spec}`,

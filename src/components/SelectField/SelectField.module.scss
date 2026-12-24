@@ -34,6 +34,13 @@
   }
 }
 
+// A value wider than the field ends in dots.
+.dots .value .name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .label {
   font-size: var(--text-14);
   font-weight: var(--weight-500);
@@ -81,6 +88,12 @@
   &:hover {
     border-color: var(--color-border);
   }
+}
+
+// Something is picked in a field that may stay empty: as a ticked row.
+.accent,
+.accent:hover {
+  border-color: var(--color-accent);
 }
 
 // The options on top of each other: the field takes the longest one's width.
@@ -261,6 +274,12 @@
   background: var(--color-line);
 }
 
+// Cannot be chosen: quiet text, and why at its right.
+.unavailable {
+  color: var(--color-quiet-text);
+  cursor: default;
+}
+
 .group {
   margin-top: var(--space-4);
   border-top: var(--line-1) solid var(--color-line);
@@ -285,6 +304,11 @@
   padding-left: var(--space-16);
   color: var(--color-quiet-text);
   font-size: var(--text-14);
+
+  & + & {
+    margin-left: 0;
+    padding-left: 0;
+  }
 }
 
 .check {
@@ -296,6 +320,40 @@
 
   .option:not([aria-selected='true']) > & {
     visibility: hidden;
+  }
+}
+
+// The list takes the width of the positioned box around the field, and its
+// names wrap in it.
+.across {
+  .box {
+    position: static;
+  }
+
+  .popup {
+    right: 0;
+    min-width: 0;
+  }
+
+  .option {
+    box-sizing: border-box;
+    padding-block: var(--space-4);
+    white-space: normal;
+  }
+
+  .name {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .detail,
+  .check {
+    flex: none;
+    white-space: nowrap;
+  }
+
+  .groupTitle {
+    white-space: normal;
   }
 }
 
