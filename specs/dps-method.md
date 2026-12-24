@@ -264,7 +264,7 @@ not break.
 | Attack speed | +55% in all with Shadow Slash's buff up, +40% without: attack speed level 5 (20%), Shining Blade 10%, Shadow of Darkness 3%, Vell's Heart 5%, crystals 2%, Shadow Slash 15%. They add up ([`check-ninja.md`](../docs/research/game-files/check-ninja.md)). Shadow Slash's buff counts while it is up; the user can set it as always on. The buff is Ninja's; other classes need their own assumption. Players in analysed footage are assumed to have had +55%: for S06 and S12 it is not known. If they had +70%, a time without Shadow Slash would be 1% shorter than given here. The sheet states "Recording Attack Speed 37%" and "Attack Speed Before BSR 65%" and does not say how these map to our +55% |
 | Critical hits | Expected value, with the constants above and the critical buffs that are up |
 | Back, down, air attack | No multiplier on a skill's own damage. Only the gain of a buff to back attack damage counts, with 75% of the hits from behind. Down and air: 0% of the hits, since they almost never happen in PvE (decision 0053) |
-| Add-ons | Damage of add-ons not modelled until "Parameters" is built. The crit rate constant is the sheet's all-in figure |
+| Add-ons | Counted by "Parameters", below; no page sets them yet. The crit rate constant is the sheet's all-in figure |
 | Area damage | Not modelled (user, 2026-12-15). Almost every skill hits an area; skills are scored as if on one target |
 | AP, monster DP | Only the gain of a buff counts, by the player's total AP and zone (Buffs, below) |
 | Accuracy | Every hit lands. An accuracy buff has no known value and adds nothing |
@@ -334,22 +334,50 @@ Blade Spin at another speed than +55%.
 
 Decided on 2026-12-24
 ([0058](decisions/0058-parameters-typed-before-consumables.md),
-[0059](decisions/0059-how-skill-add-ons-count.md)), **not built**: the app and
-`dps_method.py` still use the constants and the worked examples of this file.
-Once it is built, these replace them:
+[0059](decisions/0059-how-skill-add-ons-count.md)). The method counts them, in
+the app (`stats`, `addOns` and `alwaysOnAddOns` of `scoreCombo`, and
+`attackSpeeds`) and in `dps_method.py` (`--parameters`, `--stats`, `--addon`,
+`--alwayson`, `--limits`), and the two give the same figures: 403 made-up combos
+and loops with random stats and add-ons, compared with a one-off script on
+2026-12-24. **The pages are not built**: every figure the app shows still comes
+from the constants above, and so does every worked example of this file but
+those of this section. Once the pages are built, these replace them:
 
 | Topic | Rule |
 |---|---|
-| Whose stats | The user's, one set for every combo and every figure. An empty field uses the typical value of 0058, point 7 |
+| Whose stats | The user's, one set for every combo and every figure. An empty field uses the typical value of 0058, point 7. `src/data/parameters.ts` turns what the user set into the stats |
 | Stats | Used = typed + ticks + level. AP is typed with gear and crystals, before consumables |
-| Attack speed, Succession Ninja | 50% with the default ticks, in place of 40% |
+| Critical | `p = min(1, skill crit bonus + critical rate + critical rate buffs)`; critical damage = `own + all special attack damage + critical damage buffs` |
+| Special attacks, in place of `back_gain` | `special = 1 + back share × (0.5 + own back + all special + back buffs) + down share × (0.5 + own down + all special + down buffs) + air share × (1.0 + own air + all special + air buffs)`; the gain is `special with the buffs / special without`. Shares over 100% together: back counts first, then down, then air |
+| Monster | A zone, or a custom DP with no cap: `net AP = total − (DP − debuffs)` |
+| Attack speed | `level + ticks + the class's own passives (13% for Succession Ninja, 0 for the others: not recorded) + the highest attack speed buff of a skill that is up + the toggles' + 10% while an attack speed add-on is up`. 50% for Succession Ninja with the default ticks, in place of 40% |
 | Back attack damage | 27% with the default ticks, in place of `back_own` 10% |
-| Monster | A zone, or a custom DP with no cap |
-| Values | Zones, items, add-ons, tiers and levels: [`parameters.json`](../docs/research/damage/parameters.json) |
-| Add-ons | Count from the skill after the one that has them, for the seconds of its tier; carried into the next pass of a loop |
-| Attack speed needed | Worked out for each combo, from 0 to 100% (0058, point 12). Too fast: the figures are those at the highest that works |
-| Loop | The repeating pass, and the first pass beside it |
-| Damage | Beside `%/s` in the combo builder and on a combo's page, when the user gave both AP and monster |
+| Values | Zones, items, add-ons and levels: [`parameters.json`](../docs/research/damage/parameters.json). The skills that take add-ons and their tiers: [`addon-skills.json`](../docs/research/damage/addon-skills.json) |
+| Add-ons | One starts with the use of its skill and counts for the skills that start after it, for the seconds of the skill's tier. The same add-on from another skill renews it, with that skill's seconds. Its value adds to the skills' own buff. Carried into the next pass of a loop. One set as always on is up for the whole combo and counts once |
+| `%/s` | Counts the add-ons as buffs of the combo, always-on ones too. The user's own AP and special attack damage are not in it |
+| Damage | `%/s / 100 × net AP with no buff × special with no buff`, beside `%/s` in the combo builder and on a combo's page, when the user gave both AP and monster. None when the AP is not above the monster's DP |
+| Attack speed needed | Worked out for each combo over the whole percents from 0 to 100 of "Used" (0058, point 12): everything but what the combo's skills and their add-ons give. Highest: the highest at which nothing breaks. Lowest: the lowest from which, up to the highest, nothing breaks and every buff and add-on of the combo's skills is up at each step where it is up at the highest. Too fast: the figures are those at the highest that works |
+| Loop | The repeating pass, and the first pass beside it: the same steps scored as a combo that does not loop |
+
+Worked examples at the default stats of 0058, point 7 (2220 AP, critical rate
+63%, critical damage 260.5% + 19%, back 8% + 19%, 75% of the hits from behind,
+Hermesia Castle, attack speed 50% with the add-on always on), `computed`
+2026-12-24 by `python scripts/research/dps_method.py "<combo>" --parameters`:
+
+| Combo | `%/s` | Duration | Attack speed needed |
+|---|---|---|---|
+| `SS FB RR SF FC BH BM GC SS M` | 102392 | 5.438 s | |
+| C1 | 110910 | 9.120 s | up to 50%: at 51% Shuriken Malice in step 20 comes 0.019 s too early; at 75% the one in step 12 is not ready |
+| `~M FB SS HA EM BS FC BM GC SF M ST CT DC MD SM FB RR M EM`, a loop | 65081 | 14.637 s | 35% to 50%: at 34% the DP debuff is not up at step 8 |
+| the same, first pass | 104043 | 8.869 s | |
+
+C1 in damage: `110910 / 100 × (2220 − 1975) × (1 + 0.75 × (0.5 + 0.08 + 0.19))
+= 110910 / 100 × 245 × 1.5775 = 428654` a second.
+
+Screen 98, the first combo with 2,110 AP typed (2213 used), critical damage
+276.5%, back 13%, and its five add-on rows: 116531 `%/s`, 447911 damage a
+second, 2435829 damage of one pass, as the screen shows. With those add-ons the
+attack speed needed is 49% to 100%, where the screen says "Any".
 
 ## A class from the game's files
 
