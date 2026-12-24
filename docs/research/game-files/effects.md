@@ -184,3 +184,89 @@ not fit it: [`corrections.md`](corrections.md), "Hits on one enemy, measured".
 The script uses the rule only where nothing else explains the hits, and says so in
 `hits_check`: "on one enemy". Every hit in the data keeps its mark, so all attacks can
 still be counted.
+
+## What a buff type gives
+
+Checked: 2026-12-24. Client 3554. `computed` by
+[`game_skills_build.py`](../../../scripts/research/game_skills_build.py) `--buffs`, over the 2,187
+skill numbers of the 58 specs, each number once. Nothing here was tested in the game.
+
+**Method.** The files give a buff a type and four numbers, and no name. A type is read as
+below because the tooltip of the skill that holds the buff has a line
+"<words> +<number> for <n> sec" with the buff's number and its length. "Attack/Casting Speed"
+and the like count as a line for each value they name. A line "(PvP only)" is left out.
+
+| type | numbers | tooltip words | `gives` | value |
+|---|---|---|---|---|
+| 39 | kind, points | Melee AP (kind 0), Ranged AP (1), Magic AP (2), All AP (3) | `melee_ap`, `ranged_ap`, `magic_ap`, `all_ap` | the points, above 0 |
+| 43 | kind, points | All Damage Reduction (kind 3) | `monster_dp` | the points, below 0 |
+| 40 | kind, points | All Accuracy (kind 3) | `accuracy` | the points, above 0 |
+| 30 | share x 1,000,000 | Critical Hit Rate | `crit_rate` | the share, above 0 |
+| 10 | share x 1,000,000 | Attack Speed | `attack_speed` | the share, above 0 |
+| 11 | share x 1,000,000 | Casting Speed | `casting_speed` | the share, above 0 |
+| 93 | kind, share x 1,000,000 | All Special Attack (kind 0), Back Attack (1), Down Attack (2), Air Attack (3), Critical Hit (4) Extra Damage | `special_damage`, `back_damage`, `down_damage`, `air_damage`, `crit_damage` | the share, above 0 |
+
+**Counts.** Buffs of that reading with a length, and what their own skill's tooltip says;
+then the tooltip lines with those words, and how many have their buff.
+
+| `gives` | buffs | line says the same | line with other numbers | no such line | lines | lines with their buff |
+|---|---|---|---|---|---|---|
+| `all_ap` | 149 | 108 | 2 | 39 | 114 | 108 |
+| `melee_ap` | 19 | 19 | 0 | 0 | 19 | 19 |
+| `ranged_ap` | 2 | 2 | 0 | 0 | 2 | 2 |
+| `magic_ap` | 12 | 5 | 0 | 7 | 5 | 5 |
+| `monster_dp` | 223 | 184 | 1 | 38 | 196 | 184 |
+| `accuracy` | 35 | 33 | 1 | 1 | 33 | 32 |
+| `crit_rate` | 102 | 72 | 1 | 29 | 78 | 72 |
+| `attack_speed` | 80 | 63 | 0 | 17 | 66 | 63 |
+| `casting_speed` | 24 | 23 | 0 | 1 | 24 | 23 |
+| `special_damage` | 4 | 4 | 0 | 0 | 4 | 4 |
+| `back_damage` | 4 | 4 | 0 | 0 | 4 | 4 |
+| `down_damage` | 18 | 17 | 0 | 1 | 17 | 17 |
+| `air_damage` | 8 | 8 | 0 | 0 | 8 | 8 |
+| `crit_damage` | 8 | 7 | 0 | 1 | 7 | 7 |
+
+- No buff contradicts a reading: where the words are in the tooltip with other numbers
+  (5 buffs), the length or the amount differs, not the kind of value. Prime: Berserk Form
+  (5411): Critical Hit Rate +30% for 30 sec in the tooltip, 10 s in the buff. Gunslinger's
+  Standoff (9043): All AP +10 for 30 sec, buffs of +26 and +40 for 10 s; its text says the
+  amount grows. Absolute: Heaven's Echo (3215): All Accuracy +20, a buff of +40. Come Out,
+  Come Out (3886): the line is for PvP only.
+- Kinds 1 to 3 of type 93 are told apart by the skills that have one of them alone: Down
+  Attack 13 skills, Air Attack 3. Back Attack is never alone; it is kind 1 in the 4 skills
+  that have all three (one-off count).
+- "No such line" is why the type alone is not enough. A skill's list also holds buffs its
+  tooltip does not name: Evasion (371) holds Attack Speed +25% for 60 s, group 2027, level
+  53, which is Black Spirit's Rage's ([`class-buffs.md`](../damage/class-buffs.md)).
+- Skill 3459, Rage Absorption, has both sets of Black Spirit's Rage: All AP +30 and +55,
+  Critical Hit Rate +30% and +50%.
+
+**What `game-skills.json` gets.** A buff gets `gives` only when its type is in the first
+table, it has a length, and a line of its own skill's tooltip says the same: 549 buffs of
+the 2,187 skill numbers. Every other buff is kept without `gives`.
+
+**On a hit or on use.** Of those 549 buffs, a hit of the skill lists 164 and no hit lists
+385. Over every line read here and below (one-off count, not kept): 466 of 500 lines that
+say "on hits" are of a buff a hit lists, and 435 of 444 lines that say "when using the
+skill" of a buff no hit lists. So a buff no hit lists is taken as given when the skill is
+used. The frame it is given at is not in the data.
+
+**Read the same way, but no field of `gives`** (one-off count, not kept; buffs whose line
+says the same, of those with a length):
+
+| type | numbers | tooltip words | buffs |
+|---|---|---|---|
+| 9 | share x 1,000,000 | Movement Speed | +: 61 of 82; -: 99 of 147 |
+| 41 | kind, points | All Evasion (kind 3), Melee Evasion (0) | +: 60 of 70; -: 51 of 69, 2 of 2 |
+| 2 | points | Max HP | +: 14 of 17 |
+| 43 | kind, points | All Damage Reduction above 0, on the player; Magic Damage Reduction (kind 2) below 0 | 55 of 76; 13 of 14 |
+| 39 | kind, points | All AP below 0, on an enemy | 36 of 66 |
+| 40 | kind, points | All Accuracy below 0; Melee (kind 0) and Ranged (1) Accuracy | 15 of 17; 1 of 2; 2 of 2 |
+| 10, 11 | share x 1,000,000 | Attack Speed and Casting Speed below 0, on an enemy | 44 of 87 each |
+
+**Types not named.** Buffs of the 2,187 skill numbers, by type: 31 (1,447), 1 (159), 16 (150),
+34 (143), 4 (110), 13 (63), 85 (15), 52 (10), 168 (8), 49 (7), 146 (7), 84 (5), 3 (5),
+106 (4), 151 (3), 6 (2), 5 (2), and one each of 58, 59, 110, 116, 117, 119, 139, 143, 185
+and 195. Too few lines to be sure: 3 (HP Recovery, 5 lines), 6 (MP Recovery, 2), 49
+(resistances, 2 skills), 106 (Damage Reduction Rate, 4). Named above in this file: 14,
+crowd control (2,072), 18, a summon (231), and 45, damage kept as a buff (35).

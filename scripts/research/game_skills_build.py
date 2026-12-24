@@ -1,0 +1,372 @@
+"""Write the game-skills.json of every class and spec from the game-file data and our own values (research code).
+
+What it is for: the app and the research scripts read one file per class and
+spec, docs/research/<class-spec>/game-skills.json, and join nothing themselves
+(decisions 0048 and 0056). This script makes those files from
+  docs/research/game-files/<class>-<spec>.json   what the scripts read from the game (never edited)
+  docs/research/game-files/overrides.json        our own values, written by hand
+It keeps only what the app reads, gives the buffs it can name a `gives`, puts
+our values in place of the game's with an entry in `changed`, and leaves an
+ignored skill out of `skills` and out of everything that leads to it.
+Fields: specs/research-data-files.md, "game-skills.json". How a buff gets its
+`gives`: docs/research/game-files/effects.md, "What a buff type gives".
+
+How to run (standard library only), from any folder:
+    python scripts/research/game_skills_build.py            # write the 58 files
+    python scripts/research/game_skills_build.py --check    # exit 1 when a file on disk is not what would be written
+    python scripts/research/game_skills_build.py --buffs    # the counts of the table in effects.md
+research_data.py calls override_problems() and stale() of this file.
+"""
+import collections
+import json
+import re
+import sys
+from pathlib import Path
+
+RESEARCH = Path(__file__).resolve().parents[2] / 'docs/research'
+GAME = RESEARCH / 'game-files'
+OVERRIDES = GAME / 'overrides.json'
+NAME = 'game-skills.json'
+NOT_DATA = ('differences', 'overrides')  # .json files of the folder that are not skill data
+REGION = 'NA/EU'
+KINDS = ('set', 'fill', 'ignore')
+# The fields an entry may set or fill: whole fields of a skill, never a piece, a frame or a way out (0056, point 6).
+FIELDS = ('name', 'cooldown', 'mp', 'stamina', 'hp', 'damage', 'crit', 'buffs')
+NO_FILL = ('Kunoichi',)  # decision 0047, point 7
+
+# What a buff type gives, in the words of specs/research-data-files.md, "What a buff gives".
+# type -> (place of the kind in params or None, place of the value, {kind: (tooltip words, field)}, tooltip number = value / this,
+#          '%' when the tooltip prints one, field value = value / this, the sign the value must have)
+WHO = {0: 'Melee', 1: 'Ranged', 2: 'Magic', 3: 'All'}
+TYPES = {
+    39: (0, 1, {k: (f'{w} AP', f'{w.lower()}_ap') for k, w in WHO.items()}, 1, '', 1, 1),
+    43: (0, 1, {3: ('All Damage Reduction', 'monster_dp')}, 1, '', 1, -1),
+    40: (0, 1, {3: ('All Accuracy', 'accuracy')}, 1, '', 1, 1),
+    30: (None, 0, {None: ('Critical Hit Rate', 'crit_rate')}, 10000, '%', 1000000, 1),
+    10: (None, 0, {None: ('Attack Speed', 'attack_speed')}, 10000, '%', 1000000, 1),
+    11: (None, 0, {None: ('Casting Speed', 'casting_speed')}, 10000, '%', 1000000, 1),
+    93: (0, 1, {0: ('All Special Attack Extra Damage', 'special_damage'), 1: ('Back Attack Extra Damage', 'back_damage'),
+                2: ('Down Attack Extra Damage', 'down_damage'), 3: ('Air Attack Extra Damage', 'air_damage'),
+                4: ('Critical Hit Extra Damage', 'crit_damage')}, 10000, '%', 1000000, 1),
+}
+LINE = re.compile(r'^(?:- )?(.*?) ([+-])([\d.,]+)(%?) for (\d+) sec(.*)$')
+# Tooltip lines that name several values at once.
+SEVERAL = {'Attack/Casting Speed': ('Attack Speed', 'Casting Speed'),
+           'Movement and Attack/Casting Speeds': ('Movement Speed', 'Attack Speed', 'Casting Speed'),
+           'Movement Speed and Critical Hit Rate': ('Movement Speed', 'Critical Hit Rate'),
+           'Critical Rate': ('Critical Hit Rate',)}
+
+
+def specs():
+    """(folder, data file name, the data file, spec key, its skills) for every spec of the game-file data."""
+    for path in sorted(GAME.glob('*.json')):
+        if path.stem in NOT_DATA:
+            continue
+        data = json.loads(path.read_text(encoding='utf-8'))
+        for spec, skills in data['specs'].items():
+            yield f"{data['class'].lower().replace(' ', '-')}-{spec}", path.name, data, spec, skills
+
+
+def overrides():
+    return json.loads(OVERRIDES.read_text(encoding='utf-8')) if OVERRIDES.is_file() else {'overrides': []}
+
+
+def whole(value):
+    """Whole numbers as whole numbers (30.0 -> 30), everywhere: smaller files, the same values."""
+    if isinstance(value, float) and value.is_integer():
+        return int(value)
+    if isinstance(value, list):
+        return [whole(v) for v in value]
+    if isinstance(value, dict):
+        return {k: whole(v) for k, v in value.items()}
+    return value
+
+
+def reading(buff):
+    """(tooltip words, tooltip number, '%' or '', field, field value) of a buff whose type is named, else None."""
+    if buff['type'] not in TYPES:
+        return None
+    kind_at, value_at, kinds, shown, percent, scale, sign = TYPES[buff['type']]
+    kind = None if kind_at is None else buff['params'][kind_at]
+    value = buff['params'][value_at]
+    if kind not in kinds or value * sign <= 0:
+        return None
+    words, field = kinds[kind]
+    return words, value / shown, percent, field, round(value / scale, 6)
+
+
+def said(tooltip):
+    """{(words, number, '%' or '', seconds)} of the lines "<words> +<number> for <n> sec", without those for PvP only."""
+    out = set()
+    for line in tooltip:
+        found = LINE.match(line)
+        if not found or 'PvP only' in found[6]:
+            continue
+        number = float(found[3].replace(',', '')) * (1 if found[2] == '+' else -1)
+        out |= {(words, number, found[4], int(found[5])) for words in SEVERAL.get(found[1], (found[1],))}
+    return out
+
+
+def buffs_out(buffs, tooltip):
+    """A skill's buffs as game-skills.json has them. `tooltip` None: our own value, named by its type alone."""
+    lines, out = said(tooltip or []), []
+    for b in buffs:
+        row = {'type': b['type'], 'params': b['params'], 'seconds': b['ms'] / 1000, 'group': b['group'], 'level': b['level']}
+        named = reading(b)
+        if named and b['ms'] and (tooltip is None or (named[0], named[1], named[2], b['ms'] / 1000) in lines):
+            row['gives'] = {named[3]: named[4]}
+        out.append(row)
+    return out
+
+
+def piece_out(piece, gone):
+    out = {k: piece[k] for k in ('start', 'end', 'speed', 'scales')}
+    changes = []
+    for c in piece.get('changes', []):
+        if c not in changes:  # the files repeat some; a repeated change changes nothing
+            changes.append(c)
+    hits = [{k: v for k, v in h.items() if v or k in ('frame', 'line')} for h in piece.get('hits', [])]
+    added = [h for h in piece.get('passive_hits', []) if str(h['skill']) not in gone]
+    shorter = [c for c in piece.get('cooldowns_cut', []) if str(c['skill']) not in gone]
+    for key, rows in (('changes', changes), ('hits', hits), ('passive_hits', added), ('cooldowns_cut', shorter)):
+        if rows:
+            out[key] = rows
+    if piece.get('lands'):
+        out['lands'] = True
+    return out
+
+
+def route_out(pieces, cuts, gone):
+    """Pieces in playing order, and the cuts into each other skill."""
+    out = {}
+    for other, cut in cuts.items():
+        if other in gone:
+            continue
+        out[other] = {'both': cut['early']} if cut.get('early') == cut.get('after_hits') else dict(cut)
+    return {'pieces': [piece_out(p, gone) for p in pieces], 'cuts': out}
+
+
+def skill_out(skill, gone):
+    """One skill with the game's values, as game-skills.json has it."""
+    out = {k: skill[k] for k in ('name', 'cooldown', 'mp', 'stamina', 'hp', 'damage', 'crit') if k in skill}
+    for k in ('damage_without_hits', 'tooltip_hits', 'quick_slot_only'):
+        if k in skill:
+            out[k] = skill[k]
+    out['buffs'] = buffs_out(skill['buffs'], skill['tooltip'])
+    apart = [n for n in skill.get('not_with', []) if str(n) not in gone]
+    if apart:
+        out['not_with'] = apart
+    for k in ('hits_check', 'hits_under'):
+        if k in skill and str(skill[k]) not in gone:
+            out[k] = skill[k]
+    versions = {n: {'name': v['name'], 'damage': v['damage']} for n, v in skill.get('versions', {}).items() if n not in gone}
+    if versions:
+        out['versions'] = versions
+    out['starts'] = {name: route_out(s['pieces'], s['cuts'], gone) for name, s in skill['starts'].items()}
+    if 'continues' in skill:
+        out['continues'] = route_out(skill['continues'], skill['continues_cuts'], gone)
+    form = skill.get('form')
+    if form and str(form['no']) not in gone:
+        out['form'] = {k: form[k] for k in ('no', 'name', 'damage', 'hits_check')}
+        if 'pieces' in form:
+            out['form'].update(route_out(form['pieces'], form['cuts'], gone))
+    summons = [{'character': s['character'], 'pieces': [piece_out(p, gone) for p in s['pieces']]} for s in skill.get('summons', [])]
+    if summons:
+        out['summons'] = summons
+    return out
+
+
+def build(folder, data, spec, skills, entries):
+    """The text of one game-skills.json."""
+    mine = [e for e in entries if e['spec'] == folder]
+    ignored = {}
+    for e in mine:
+        if e['kind'] == 'ignore':
+            record = skills.get(str(e['skill'])) or data.get('removed', {}).get(str(e['skill']))
+            ignored[str(e['skill'])] = {'name': record['name'], **({'use': e['use']} if 'use' in e else {}), 'why': e['why'], 'source': e['source']}
+    out = {}
+    for number, skill in skills.items():
+        if number in ignored:
+            continue
+        skill, changed = dict(skill), []
+        for e in mine:
+            if e['kind'] != 'ignore' and str(e['skill']) == number:
+                game = skill[e['field']]
+                skill[e['field']] = e['value']
+                if e['field'] == 'buffs':
+                    game = buffs_out(game, skill['tooltip'])
+                changed.append({'field': e['field'], 'game': game, 'kind': e['kind'], 'why': e['why'], 'source': e['source']})
+        out[number] = skill_out(skill, ignored)
+        if any(c['field'] == 'buffs' for c in changed):
+            out[number]['buffs'] = buffs_out(skill['buffs'], None)
+        if changed:
+            out[number]['changed'] = changed
+    head = {'client': data['client'], 'checked': data['checked'], 'region': REGION, 'patch': f"client {data['client']}",
+            'class': data['class'], 'spec': spec.capitalize(), 'ignored': ignored}
+    passives = {n: p for n, p in data.get('passives', {}).items() if n not in ignored and any(
+        h['skill'] == int(n) for s in out.values() for r in [*s['starts'].values(), s.get('continues', {}), s.get('form', {})]
+        for p in r.get('pieces', []) for h in p.get('passive_hits', []))}
+    if passives:
+        head['passives'] = passives
+    called = {n: {k: c[k] for k in ('name', 'cooldown', 'damage', 'called_by', 'hits_check')}
+              for n, c in data.get('called', {}).get(spec, {}).items() if n not in ignored}
+    if called:
+        head['called'] = called
+    dump = lambda value: json.dumps(whole(value), separators=(',', ':'), ensure_ascii=False)  # noqa: E731
+    # One skill a line, so a change shows in a diff.
+    return dump(head)[:-1] + ',"skills":{\n' + ',\n'.join(f'"{n}":{dump(s)}' for n, s in out.items()) + '\n}}\n'
+
+
+def override_problems():
+    """Every problem in overrides.json: its shape, and the entries the game has passed (decision 0056, point 5)."""
+    if not OVERRIDES.is_file():
+        return []
+    where = 'game-files/overrides.json'
+    try:
+        file = overrides()
+    except ValueError as error:
+        return [f'{where}: not JSON ({error})']
+    out = [f'{where}: no {k!r}' for k in ('checked', 'region', 'patch', 'overrides') if k not in file]
+    if not isinstance(file.get('overrides'), list):
+        return out
+    known = {folder: (data, skills) for folder, _, data, _, skills in specs()}
+    seen = set()
+    for i, e in enumerate(file['overrides']):
+        w = f"{where}: entry {i + 1} ({e.get('spec')} {e.get('skill')} {e.get('kind')}{' ' + str(e['field']) if 'field' in e else ''})"
+        kind = e.get('kind')
+        if kind not in KINDS:
+            out.append(f'{w}: kind must be one of {KINDS}')
+            continue
+        needs = {'set': ('field', 'value', 'was'), 'fill': ('field', 'value'), 'ignore': ('was',)}[kind]
+        allowed = {'spec', 'skill', 'kind', 'why', 'source', 'client', *needs, *(('use',) if kind == 'ignore' else ())}
+        missing = [k for k in ('spec', 'skill', 'kind', 'why', 'source', 'client', *needs) if k not in e]
+        if missing or set(e) - allowed:
+            out.append(f'{w}: a {kind} entry needs {sorted(missing)} and may not have {sorted(set(e) - allowed)}')
+            continue
+        if not all(isinstance(e[k], str) and e[k] for k in ('why', 'source')) or type(e['client']) is not int or type(e['skill']) is not int:
+            out.append(f'{w}: why and source must be text, skill and client whole numbers')
+            continue
+        key = (e['spec'], e['skill'], e.get('field'))
+        if key in seen or (e['spec'], e['skill'], None) in seen or (kind == 'ignore' and any(k[:2] == key[:2] for k in seen)):
+            out.append(f'{w}: a second entry for the same skill and field')
+        seen.add(key)
+        if e['spec'] not in known:
+            out.append(f'{w}: the entry is about nothing: no data file has the class and spec {e["spec"]}')
+            continue
+        data, skills = known[e['spec']]
+        number = str(e['skill'])
+        if kind == 'ignore':
+            record = skills.get(number) or data.get('removed', {}).get(number)
+            if record is None:
+                out.append(f'{w}: the entry is about nothing: the skill is not in the data file')
+                continue
+            game = {'damage': record['damage'], 'cooldown': record['cooldown']}
+            if not isinstance(e['was'], dict) or e['was'] != game:
+                out.append(f"{w}: was is not the files' value, {json.dumps(whole(game))}: a patch changed it; look again, then correct or remove the entry")
+            if 'use' in e and (str(e['use']) not in skills or any(x['kind'] == 'ignore' and x.get('spec') == e['spec'] and x.get('skill') == e['use'] for x in file['overrides'])):
+                out.append(f"{w}: use names {e['use']}, which is no skill of the spec that is kept")
+            continue
+        if e['field'] not in FIELDS:
+            out.append(f'{w}: field must be one of {FIELDS}, whole')
+            continue
+        if number not in skills or e['field'] not in skills[number]:
+            out.append(f'{w}: the entry is about nothing: the skill or the field is not in the data file')
+            continue
+        game = skills[number][e['field']]
+        if kind == 'fill':
+            if data['class'] in NO_FILL:
+                out.append(f"{w}: {data['class']} gets no fill (decision 0047, point 7)")
+            if game is not None:
+                out.append(f'{w}: the files now give a value, {json.dumps(whole(game))}: the fill is not needed, or is a set')
+        elif e['was'] != game:
+            out.append(f"{w}: was is not the files' value, {json.dumps(whole(game))}: a patch changed it; look again, then correct or remove the entry")
+        if e['field'] == 'buffs' and isinstance(e['value'], list) and isinstance(game, list) and len(e['value']) < len(game):
+            out.append(f"{w}: buffs must keep the places of the game's list, which hits name: {len(game)} or more")
+        if e['value'] == game:
+            out.append(f"{w}: value equals the files' value: the entry is not needed")
+        elif e['value'] is None or (game is not None and type(whole(e['value'])) is not type(whole(game)) and not (
+                isinstance(e['value'], (int, float)) and isinstance(game, (int, float)))):
+            out.append(f'{w}: value must have the shape the field has in the data file')
+    return out
+
+
+def texts():
+    """{folder: the text its game-skills.json must have}."""
+    entries = overrides()['overrides']
+    return {folder: build(folder, data, spec, skills, entries) for folder, _, data, spec, skills in specs()}
+
+
+def stale():
+    """The files that are not what this script would write, and those no spec writes any more."""
+    wanted, out = texts(), []
+    for folder, text in wanted.items():
+        path = RESEARCH / folder / NAME
+        # A checkout on Windows may turn the line ends into CRLF.
+        if not path.is_file() or path.read_bytes().replace(b'\r\n', b'\n') != text.encode('utf-8'):
+            out.append(f'{folder}/{NAME}: not what game_skills_build.py writes; run it again')
+    out += [f'{p.parent.name}/{NAME}: no spec of the game-file data writes it' for p in sorted(RESEARCH.glob(f'*/{NAME}')) if p.parent.name not in wanted]
+    return out
+
+
+def buff_counts():
+    """The counts of effects.md, "What a buff type gives": each skill number once."""
+    seen, rows, others, clients = set(), collections.defaultdict(collections.Counter), collections.Counter(), set()
+    used = collections.Counter()
+    for _, _, data, _, skills in specs():
+        clients.add(data['client'])
+        for number, skill in skills.items():
+            if number in seen:
+                continue
+            seen.add(number)
+            lines = said(skill['tooltip'])
+            got = set()
+            listed = {i for s in skill['starts'].values() for p in s['pieces'] for h in p.get('hits', []) for i in h['buffs']}
+            for i, b in enumerate(skill['buffs']):
+                named = reading(b)
+                if not named:
+                    others[b['type']] += 1
+                    continue
+                row = rows[named[3]]
+                row['buffs'] += 1
+                if not b['ms']:
+                    row['no length'] += 1
+                elif (named[0], named[1], named[2], b['ms'] / 1000) in lines:
+                    row['line says the same'] += 1
+                    got.add((named[0], named[1], named[2], b['ms'] / 1000))
+                    used['on a hit' if i in listed else 'on no hit'] += 1
+                elif any(line[0] == named[0] for line in lines):
+                    row['line with other numbers'] += 1
+                else:
+                    row['no such line'] += 1
+            for line in lines:
+                field = next((f for t in TYPES.values() for w, f in t[2].values() if w == line[0] and (line[1] < 0) == (f == 'monster_dp')), None)
+                if field:
+                    rows[field]['lines'] += 1
+                    rows[field]['lines with their buff'] += line in got
+    print(f"client {sorted(clients)}, {len(seen)} skill numbers")
+    print('| gives | buffs | line says the same | line with other numbers | no such line | no length | lines | lines with their buff |')
+    for field, row in rows.items():
+        print(f"| `{field}` | " + ' | '.join(str(row[k]) for k in ('buffs', 'line says the same', 'line with other numbers', 'no such line', 'no length', 'lines', 'lines with their buff')) + ' |')
+    print('buffs with gives:', dict(used))
+    print('other types:', ', '.join(f'{t} ({n})' for t, n in sorted(others.items(), key=lambda x: -x[1])))
+
+
+if __name__ == '__main__':
+    if '--buffs' in sys.argv:
+        buff_counts()
+        sys.exit(0)
+    found = override_problems()
+    if not found and '--check' in sys.argv:
+        found = stale()
+    for line in found:
+        print(line)
+    if found or '--check' in sys.argv:
+        print(f'{len(found)} problems' if found else f'Every {NAME} is what this script writes.')
+        sys.exit(1 if found else 0)
+    size, written = 0, texts()
+    for folder, text in written.items():
+        (RESEARCH / folder).mkdir(exist_ok=True)
+        with open(RESEARCH / folder / NAME, 'w', encoding='utf-8', newline='\n') as out:
+            out.write(text)
+        size += len(text.encode('utf-8'))
+    print(f'{len(written)} files written, {size} bytes')

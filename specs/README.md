@@ -14,7 +14,7 @@ Rules for writing and maintaining specs are in [`../AGENTS.md`](../AGENTS.md).
 | [dps-method.md](dps-method.md) | The formula and assumptions used for every DPS number | accepted |
 | [ninja-succession-timings.md](ninja-succession-timings.md) | Succession Ninja skill times and link rules used to build combos | accepted |
 | [ninja-succession-strings.md](ninja-succession-strings.md) | Succession Ninja strings, openers (with the every-buff openers OP4 to OP6) and the community combo C1 | draft |
-| [research-data-files.md](research-data-files.md) | Shape of combos.json, skills.json, layouts.json, skill-classes.json, overrides.json, skill-tooltips.json (`proposed`, decision 0044) and saved layout designs (version 2) | accepted |
+| [research-data-files.md](research-data-files.md) | Shape of combos.json, skills.json, layouts.json, skill-classes.json, overrides.json, game-skills.json, skill-tooltips.json (`proposed`, decision 0044) and saved layout designs (version 2) | accepted |
 | [applying-a-layout.md](applying-a-layout.md) | How a layout is put into the game's settings files and how a character's quick slot keys are read: what is written where, the checks, what is unverified | draft |
 | [saved-data.md](saved-data.md) | Shape of saved combos, layouts, links and characters, how the class and spec of a character are found, and the rules to read, change and compare them | draft |
 

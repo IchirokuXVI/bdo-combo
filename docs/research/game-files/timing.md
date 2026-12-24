@@ -61,6 +61,48 @@ piece of Ninja, Kunoichi, Agent and Witch that differs from the plain rule (4,
 the plain rule says. That could be the half frame per piece seen in the
 recordings below: `unverified`.
 
+## Worked examples from game-skills.json
+
+Checked: 2026-12-24. Client 3554. `computed` by
+[`game_skills_times.py`](../../../scripts/research/game_skills_times.py), which reads the
+pieces of `docs/research/<class-spec>/game-skills.json` and uses `time_to`. For a port of
+the rule to another language to be tested against.
+
+The variant is the plain rule above: no hit freeze, no speed change lost to a hit's freeze
+(`lands` off: `game-skills.json` does not hold the freeze times that would say which), and
+nothing added per piece. Times in 60ths of a second, from the start of the skill.
+
+- To a cut `[piece, frame, ...]`: every piece before `piece` played to its `end`, then that
+  piece from its `start` to `frame`.
+- To its end: every piece played to its `end`.
+
+| skill | pieces | has | to | +0% | +20% | +55% |
+|---|---|---|---|---|---|---|
+| Hashashin Succession, 5493 Absolute: Hourglass of Death, start `a` | 4 | a speed change | cut into 5523 Absolute: Shadow Splitter: piece 3, frame 18 | 177.344 | 147.787 | 114.416 |
+| Hashashin Succession, 5493 Absolute: Hourglass of Death, start `a` | 4 | a speed change | its end | 325.144 | 270.954 | 209.771 |
+| Dark Knight Awakening, 2402 Seed of Catastrophe IV, start `a` | 2 | a speed change | cut into 2377 Phantasmal Snare: piece 1, frame 37 | 51.000 | 42.500 | 32.903 |
+| Dark Knight Awakening, 2402 Seed of Catastrophe IV, start `a` | 2 | a speed change | its end | 219.833 | 183.194 | 141.828 |
+| Valkyrie Awakening, 1971 Verdict: Lancia Iustitiae IV, start `a` | 3 | a speed change, slow motion | cut into 1954 Lancia Training V: piece 2, frame 50 | 197.417 | 164.814 | 128.004 |
+| Valkyrie Awakening, 1971 Verdict: Lancia Iustitiae IV, start `a` | 3 | a speed change, slow motion | its end | 371.817 | 310.147 | 240.520 |
+| Warrior Awakening, 1762 Grave Digging IV, start `a` | 3 | a piece attack speed does not change, a speed change, slow motion | cut into 1138 Upper Shield Strike II: piece 1, frame 20 | 107.500 | 91.833 | 74.145 |
+| Warrior Awakening, 1762 Grave Digging IV, start `a` | 3 | a piece attack speed does not change, a speed change, slow motion | its end | 400.300 | 356.233 | 306.481 |
+
+What each example tries: Hourglass of Death has only speed changes that last (0 seconds).
+Seed of Catastrophe has two that last 0.4 s and 0.25 s and run out inside their piece, so
+the piece's own speed comes back; their length shrinks with attack speed. Lancia Iustitiae
+has slow motion among lasting changes. Grave Digging has changes of 1 s, slow motion, and a
+last piece with `scales` false, so its end shortens less with attack speed than its cut.
+
+Hand check of the first row at +0%, piece by piece (file frames / speed x 2):
+28.1 / 1.2 x 2 = 46.833; 31.2 / 1 x 2 = 62.4; 18 / 1.2 x 2 + 9.3 / 1.35 x 2 = 43.778; and
+to frame 18 of the last piece 10 / 2 x 2 + 5 / 1.2 x 2 + 3 / 1 x 2 = 24.333. Sum 177.344.
+
+Hand check of the third row at +0%. Piece 0, speed 1.2, to its end at 18: frame 0 to 1
+takes 1 / 36 s; then 0.4 s at speed 1.4 reaches frame 17.8; the last 0.2 frame at 1.2
+takes 0.2 / 36 s: 0.4333 s, 26 sixtieths. Piece 1 from 19: 0.25 s at speed 1.6 reaches
+frame 31; 6 frames at 1.2 take 6 / 36 s: 0.4167 s, 25 sixtieths. Sum 51. At +20% the
+0.4 s and 0.25 s become 0.333 s and 0.208 s, and the sum is 51 / 1.2 = 42.5.
+
 ## Attack speed levels
 
 | level | 0 | 1 | 2 | 3 | 4 | 5 |

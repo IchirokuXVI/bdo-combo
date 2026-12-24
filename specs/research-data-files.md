@@ -20,7 +20,8 @@ written (marked **added**). Links are many-to-many:
 | [`../docs/research/damage/buffs.json`](../docs/research/damage/buffs.json) | Black Spirit's Rage and the class buff of each class and spec: what each gives |
 | [`../docs/research/damage/zones.json`](../docs/research/damage/zones.json) | Zones: the monsters' damage reduction, the AP cap, the recommended total AP |
 | [`../docs/research/ui-layout/layouts.json`](../docs/research/ui-layout/layouts.json) | Built-in UI layouts of every class, and the links between layouts and combos |
-| `../docs/research/game-files/overrides.json` | Our own values, where the game differs from its files ([decision 0056](decisions/0056-our-own-values-over-the-game-files.md)); no file yet |
+| [`../docs/research/game-files/overrides.json`](../docs/research/game-files/overrides.json) | Our own values, where the game differs from its files ([decision 0056](decisions/0056-our-own-values-over-the-game-files.md)) |
+| `../docs/research/<class-spec>/game-skills.json` | The skills of one class and spec from the game's files, with our own values over them: pieces, hits, ways into other skills, buffs ([decision 0048](decisions/0048-one-skill-file-per-spec-from-the-game-files.md)) |
 | [`../docs/research/skill-classes.json`](../docs/research/skill-classes.json) | The classes and spec of each skill number of the game, to tell a character's class from the skills in its file |
 | `../docs/research/<class-spec>/skill-tooltips.json` | What the tooltip of each skill of one class and spec says, by skill number: name, icon, cooldown, input, damage lines, effects, protections (`proposed` [decision 0044](decisions/0044-tooltip-data-for-every-class.md)) |
 
@@ -112,7 +113,7 @@ in the file. Field list of decision 0031:
 | `skills` | yes | skill code (a code of `combos.json`) → its entry, below. A skill with no entry has no damage and no time |
 | `times` | yes | `{skill, next, frames}`: best frames of `skill` before the follower `next` |
 | `pairs` | yes | links seen in footage: `strong` and `weak`, each a list of `"FIRST SECOND"` (`"FC BM"`); `any_after`, the skills any skill may follow (Smokescreen) |
-| `effects` | yes | `{code, name, by, seconds, gives}`: a buff or debuff that skills apply: its code (`AS`; saved builders use it), the skills that apply it, how long it is up, and what it gives (below, "What a buff gives"). `bonus` and `bonus_source`, the older fixed bonus, stay in the file until the app and the search scripts no longer read them |
+| `effects` | yes | `{code, name, by, seconds, gives}`: a buff or debuff that skills apply: its code (`AS`; saved builders use it), the skills that apply it, how long it is up, and what it gives (below, "What a buff gives") |
 
 An entry of `skills`:
 
@@ -379,38 +380,190 @@ app, which knows that spec's skills by their codes.
 
 ## game-skills.json
 
-Decided, no file exists yet
-([decision 0048](decisions/0048-one-skill-file-per-spec-from-the-game-files.md)).
-One per class and spec, beside its `skills.json`, with our own numbers read
-from the game's files. The decision has the reasons and an example.
+One per class and spec, `docs/research/<class-spec>/game-skills.json`: 58
+files. Our own numbers read from the game's files
+([decision 0048](decisions/0048-one-skill-file-per-spec-from-the-game-files.md)),
+with our own values over them
+([decision 0056](decisions/0056-our-own-values-over-the-game-files.md)).
+
+[`game_skills_build.py`](../scripts/research/game_skills_build.py) writes
+them, never a hand. It reads `docs/research/game-files/<class>-<spec>.json`
+(`ninja.json` and `kunoichi.json` hold two specs each) and `overrides.json`.
+`--check` exits 1 when a file is not what it would write; `research_data.py`
+runs that check and checks the shape. The app and the research scripts join
+nothing themselves.
+
+| rule | |
+|---|---|
+| times | follow [decision 0049](decisions/0049-times-and-links-from-the-game-files.md): `estimated`. The rule and worked examples: [`timing.md`](../docs/research/game-files/timing.md) |
+| frames | file frames, 30 a second |
+| a value the files do not give | `null` |
+| whole numbers | written whole: `30`, not `30.0` |
+| a field marked "no" | left out when it has nothing |
+| not in the file | key lines and tooltip lines, protections among them (they are in `skill-tooltips.json`), the skills left out and the reasons, the names of pieces. They stay in `docs/research/game-files/`. Crowd control is a buff of type 14 |
+| Succession Ninja | its file is written like the others; its times come from footage, not from this file |
+
+### The file
+
+| field | required | values |
+|---|---|---|
+| `client` | yes | the client version the files were read from: 3554 |
+| `checked`, `region`, `patch` | yes | as every file; `patch` names the client |
+| `class`, `spec` | yes | `Hashashin`, `Succession`; in lower case with `-` they give the folder |
+| `ignored` | yes | skill number → `name`, `use` (the skill the game uses in its place; may be missing), `why`, `source`. From the `ignore` entries of `overrides.json`. May be empty |
+| `passives` | no | skill number → `name`, `damage`: the Succession passives that the `passive_hits` of this file name |
+| `called` | no | skill number → `name`, `cooldown`, `damage`, `called_by` (skill numbers), `hits_check`: skills no key starts; another skill gives them and their summon hits. No pieces |
+| `skills` | yes | skill number, as text → a skill, below. One a line |
+
+An ignored skill is not in `skills`. No cut leads to it, and no `not_with`,
+`hits_under`, `versions`, `form`, `passive_hits` or `cooldowns_cut` names it.
+The app offers it nowhere.
+
+### A skill
+
+| field | required | values |
+|---|---|---|
+| `name` | yes | as the game prints it. `""` when the game has none (Dosa, 8830) |
+| `cooldown` | yes | seconds |
+| `mp`, `stamina`, `hp` | yes | what a use costs |
+| `damage` | yes | `[percent, hits]` for each damage line of the tooltip, in its order. `[]`: no damage |
+| `crit` | yes | the skill's own Critical Hit Rate bonus in points: 100 is +100% |
+| `damage_without_hits` | no | percentages of tooltip lines that give no number of hits |
+| `tooltip_hits` | yes | the hits the tooltip promises. A line the tooltip repeats counts each time, so for 70 skills it is more than the sum over `damage` |
+| `quick_slot_only` | yes | `true`: no key starts it |
+| `buffs` | yes | a list of buffs, below. A hit names a buff by its place in this list, from 0 |
+| `not_with` | no | skill numbers that cannot be learned beside this one |
+| `hits_check` | no, on a skill with damage | how the attacks in the pieces compare with the tooltip, in the words of [`classes.md`](../docs/research/game-files/classes.md). One that starts with `NO` is not explained: the app counts the hits the pieces give and says "estimated" |
+| `hits_under` | no | the skill whose number, and so whose damage and buffs, every attack of this one carries |
+| `versions` | no | Wukong: skill number → `name`, `damage` of a stronger version that does the damage of the hits with `version` |
+| `starts` | yes | start (`a`, `b`, …) → a route, below: the ways the skill can begin. `{}`: a skill with no damage, which has no time |
+| `continues` | no | a route: the pieces when a key is held or pressed on, for a skill that lands all its hits only so |
+| `form` | no | what the skill becomes in Succession: `no`, `name`, `damage`, `hits_check`, and a route (`pieces`, `cuts`) when it has attacks of its own. Its damage counts in place of the skill's |
+| `summons` | no | `{character, pieces}`: attacks of what the skill calls. A piece as below; frames count from when it appears |
+| `changed` | no | one entry for each field we changed, below |
+
+### A buff
+
+| field | required | values |
+|---|---|---|
+| `type` | yes | the game's number for what the buff does |
+| `params` | yes | its four numbers |
+| `seconds` | yes | its length; 0: none stated |
+| `group`, `level` | yes | its stacking place: buffs of one group share one place, and the higher level stays (not tested in the game) |
+| `gives` | no | what it gives, with the fields of "What a buff gives" above, one field |
+
+A buff has `gives` only when its type is one the research names, it has a
+length, and a line of the skill's own tooltip says the same value and length.
+The types, the method and the counts:
+[`effects.md`](../docs/research/game-files/effects.md), "What a buff type
+gives". A buff without `gives` counts for nothing in DPS. A skill's list also
+holds buffs its tooltip does not name, such as those of Black Spirit's Rage.
+
+A buff that a hit names is given by that hit. A buff no hit names is taken as
+given when the skill is used.
+
+### A route
+
+| field | required | values |
+|---|---|---|
+| `pieces` | yes | the pieces in playing order, below |
+| `cuts` | yes | skill number → the ways out into that skill, below. A skill that is not here cannot follow |
+
+### A piece
+
+| field | required | values |
+|---|---|---|
+| `start`, `end` | yes | the frames it plays from and to |
+| `speed` | yes | its speed: 1.4 is 1.4 times |
+| `scales` | yes | `true`: attack speed changes it |
+| `changes` | no | in frame order: `{frame, speed, seconds}`, a speed change, 0 seconds for one that lasts; or `{frame, slow_seconds, slow_rate}`, slow motion |
+| `hits` | no | the attacks, below |
+| `passive_hits` | no | attacks a Succession passive adds, on top: `frame`, `skill` (the passive), `percent` (a list), `calls` (`true`: it starts something that attacks or gives a buff), `needs` (a condition that could not be judged) |
+| `cooldowns_cut` | no | `{frame, skill, seconds}`: seconds taken off that skill's cooldown at that frame. Not checked in the game |
+| `lands` | no | `true`: it leaps, and what follows is taken as on level ground |
+
+### A hit
+
+| field | required | values |
+|---|---|---|
+| `frame` | yes | the frame it lands |
+| `line` | yes | which damage line: n is the n-th different percentage of `damage`. 255: none; it does the damage of `percent`, or only gives a buff |
+| `percent` | no | a list: damage the attack carries itself, in place of a line |
+| `version` | no | Wukong: the skill number of `versions` whose damage it does |
+| `buffs` | no | places in the list of buffs of the skill whose number the attack has, given to monsters. That is this skill's `buffs`, except for a hit with `percent` and in a skill with `hits_under`: their numbers are not in the file. A place past the end of the list names nothing here |
+| `pvp` | no | the same, given to players |
+| `extra`, `aimed` | no | `true`: marks for how many attacks reach one enemy ([`effects.md`](../docs/research/game-files/effects.md)) |
+
+### A way out
+
+`cuts` of a route: skill number → one of
+
+| shape | meaning |
+|---|---|
+| `{"both": cut}` | the first way out is also the first after every attack has landed |
+| `{"early": cut, "after_hits": cut}` | the first way out, and the first after every attack has landed |
+| `{"early": cut}` | no way out after every attack |
+
+A cut is a list, not named fields, to keep 152,000 of them small:
+
+| place | name in decision 0048 | values |
+|---|---|---|
+| 0 | | the piece it leaves, counted from 0. The number of pieces: after the last piece, from the waiting pose |
+| 1 | `from` | the frame of that piece from which it is open. In the waiting pose: a frame of that pose, which is not in the file (0 for all but 39 cuts) |
+| 2 | `start` | the start of the other skill it leads to |
+| 3 | | the attacks landed by then; only they count ([decision 0048](decisions/0048-one-skill-file-per-spec-from-the-game-files.md), point 5) |
+| 4 | `unsure` | only when every way needs a condition that could not be judged: those conditions, as texts. The app says "not sure" |
+
+`to`, `keys` and `needs` of decision 0048 are not in the research data, so
+they are not written.
+
+Example (Hashashin Succession, 5493 Absolute: Hourglass of Death, client
+3554; all but two cuts left out):
+
+```json
+"5493": {"name": "Absolute: Hourglass of Death", "cooldown": 10, "mp": 80, "stamina": 0, "hp": 0,
+  "damage": [[6955, 2]], "crit": 100, "tooltip_hits": 2, "quick_slot_only": false,
+  "buffs": [
+    {"type": 39, "params": [3, 20, 0, 0], "seconds": 10, "group": 2066, "level": 82, "gives": {"all_ap": 20}},
+    {"type": 14, "params": [7, 1500, 0, 1], "seconds": 0, "group": 0, "level": 1},
+    {"type": 31, "params": [0, 0, 0, 0], "seconds": 0, "group": 479, "level": 1}],
+  "hits_check": "same",
+  "starts": {"a": {
+    "pieces": [
+      {"start": 0, "end": 28.1, "speed": 1.2, "scales": true},
+      {"start": 0, "end": 31.2, "speed": 1, "scales": true},
+      {"start": 0, "end": 27.3, "speed": 1.2, "scales": true, "changes": [{"frame": 18, "speed": 1.35, "seconds": 0}]},
+      {"start": 0, "end": 91.9, "speed": 2, "scales": true,
+        "changes": [{"frame": 10, "speed": 1.2, "seconds": 0}, {"frame": 15, "speed": 1, "seconds": 0}],
+        "hits": [{"frame": 10, "line": 1, "buffs": [1], "pvp": [2]}, {"frame": 12, "line": 1}]}],
+    "cuts": {
+      "5523": {"both": [3, 18, "a", 2]},
+      "5665": {"early": [2, 0, "b", 0], "after_hits": [3, 12.01, "b", 2]}}}}}
+```
+
+At attack speed +20% the cut into 5523 comes after 147.787 sixtieths of a
+second and the end after 270.954 (`timing.md`, "Worked examples from
+game-skills.json").
+
+### `changed` and `ignored`
+
+The script joins the game's values with `overrides.json` (below).
 
 | part | fields |
 |---|---|
-| file | the client version; only skills a combo can use |
-| skill | number, name, cooldown, costs, damage lines, buffs, debuffs, crowd control, protections, one or more starts |
-| start | which one (slow cast, fast cast, dash) and its pieces in order |
-| piece | `start`, `end` and speed changes in file frames, its speed, whether attack speed changes it, its hits, its ways out |
-| hit | `frame`, `line` (which damage line), `buffs` (on monsters), `pvp` |
-| way out | `from`, `to` frame, `skill`, `start` (which start of it), `keys`, `needs`, and `unsure` for a condition we cannot name |
+| `changed`, on a skill | one entry for each field we changed: `field`, `game` (the files' value, `null` for a `fill`), `kind` (`set` or `fill`), `why`, `source`. The field itself holds our value. `game` has the shape the field has in this file |
+| `ignored`, on the file | above |
 
-A value the files do not give is `null`. Exact field names of the skill level
-are fixed when the first file is written. Times from it follow
-[decision 0049](decisions/0049-times-and-links-from-the-game-files.md).
+A `buffs` we set gets its `gives` from the type alone: the value is ours, so
+no tooltip line is asked for.
 
-The script that writes it joins the game's values with `overrides.json`
-(below). The app and the research scripts join nothing themselves.
-
-| part | fields |
-|---|---|
-| `changed`, on a skill | one entry for each field we changed: `field`, `game` (the files' value, `null` for a `fill`), `kind`, `why`, `source`. The field itself holds our value |
-| `ignored`, on the file | skill number → `name`, `use`, `why`, `source`. An ignored skill is not in `skills`, and the app offers it nowhere |
+No entry is a `set` or a `fill` today, so no skill has `changed`.
 
 ## overrides.json
 
-Decided, no file exists yet
-([decision 0056](decisions/0056-our-own-values-over-the-game-files.md)).
-`docs/research/game-files/overrides.json`, written by hand: our own values,
-where the game differs from its files. The data files read from the game are
+[`docs/research/game-files/overrides.json`](../docs/research/game-files/overrides.json),
+written by hand: our own values, where the game differs from its files
+([decision 0056](decisions/0056-our-own-values-over-the-game-files.md)). The data files read from the game are
 never edited. The evidence for an entry is in
 `docs/research/game-files/corrections.md`.
 
@@ -418,13 +571,13 @@ Head: `checked`, `region`, `patch`. `overrides`: a list of entries.
 
 | field | required | values |
 |---|---|---|
-| `spec` | yes | the data file it is about, without `.json` (`hashashin-succession`) |
-| `skill` | yes | the skill number |
+| `spec` | yes | the class and spec it is about, as its folder is named (`hashashin-succession`, `ninja-succession`). For every class but Ninja and Kunoichi that is the data file's name without `.json` |
+| `skill` | yes | the skill number. For `ignore`: a skill of the spec, or one in `removed` of the data file |
 | `kind` | yes | `set`: our value replaces the game's. `fill`: the files give none (`null`), we give one. `ignore`: the skill is not in the game |
-| `field` | `set`, `fill` | a field of the skill, whole: `cooldown`, `damage`, `crit`, `name`, a cost, `buffs`. Never one place inside a list, and never a piece, a frame or a way out (decision 0049, point 3) |
-| `value` | `set`, `fill` | our value, in the shape the field has in the data file |
+| `field` | `set`, `fill` | a field of the skill, whole: `name`, `cooldown`, `mp`, `stamina`, `hp`, `damage`, `crit`, `buffs`. Never one place inside a list, and never a piece, a frame or a way out (decision 0056, point 6) |
+| `value` | `set`, `fill` | our value, in the shape the field has in the data file. `buffs` keeps the places of the game's list, since hits name them: as many buffs or more |
 | `was` | `set`, `ignore` | the game's value when the entry was written: the field's for `set`; `damage` and `cooldown` of the skill for `ignore` |
-| `use` | no, `ignore` only | the number of the skill the game uses in its place |
+| `use` | no, `ignore` only | the number of the skill the game uses in its place: a skill of the spec that is not ignored |
 | `why` | yes | one sentence a user can read |
 | `source` | yes | a link with the date it was read, or `user, <date>` for the owner's test in the game |
 | `client` | yes | the client version it was checked against |
@@ -432,14 +585,22 @@ Head: `checked`, `region`, `patch`. `overrides`: a list of entries.
 Kunoichi gets no `fill`
 ([decision 0047](decisions/0047-reading-the-game-files.md), point 7).
 
-`research_data.py` fails, and names the entry, when:
+One entry for each skill and field, and no other entry for an ignored skill.
+
+`research_data.py` fails, and names the entry, when its shape is wrong, or
+when the game has passed it:
 
 | case | meaning |
 |---|---|
 | `was` is not the files' value | a patch changed it: look again, then correct or remove the entry |
 | a `fill` whose field is no longer `null` | the files now give a value |
-| the skill or the field is not in the data file | the entry is about nothing |
+| the skill or the field is not in the data file, or no data file has the class and spec | the entry is about nothing |
 | `value` equals the files' value | the entry is not needed |
+
+The file has three entries, all `ignore`: the three Succession versions of
+`corrections.md` that are no longer in the game. Its fourth row, the 5 hits of
+Ranger's Descending Current, is about hits in pieces and has no entry
+(decision 0056, point 6).
 
 Example (client 3554, owner's test of 2026-12-24):
 
