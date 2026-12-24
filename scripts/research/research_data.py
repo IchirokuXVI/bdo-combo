@@ -10,7 +10,8 @@ the skill data (damage, cooldowns, frames, link pairs, effects; decision
 It also checks the tooltip data of every class, which the scripts here do
 not read (class_skill_data.py writes it):
   docs/research/<class-spec>/skill-tooltips.json
-and the buffs and zones of docs/research/damage/ (buffs.json, zones.json).
+and the buffs and zones of docs/research/damage/ (buffs.json, zones.json,
+parameters.json).
 It checks our own values over the game's files, and what is written from them
 (game_skills_build.py writes it):
   docs/research/game-files/overrides.json
@@ -391,9 +392,43 @@ def gives_problems(where, gives):
     return out
 
 
+def parameters_problems():
+    """Problems in damage/parameters.json (fields: specs/research-data-files.md)."""
+    f = _load(os.path.join(RESEARCH, 'damage', 'parameters.json'))
+    at = 'damage/parameters.json'
+    out = [f'{at}: no {k!r}' for k in ('checked', 'region', 'patch', 'source') if not f.get(k)]
+    known = {z['name'].replace('Inner ', '').replace('é', 'e'): z
+             for z in _load(os.path.join(RESEARCH, 'damage', 'zones.json'))['zones']}
+    for z in f['zones']:
+        if z.get('monster_type') not in ('edania', 'human', 'demihuman', 'kamasylvia', 'none'):
+            out.append(f"{at}: {z['name']}: unknown monster_type")
+        if not (0 < z['reduction'] < z['cap'] and 0 <= z['over_cap'] < 1):
+            out.append(f"{at}: {z['name']}: needs reduction < cap, and over_cap from 0 to 1")
+        k = known.get(z['name'])
+        if k and any(k[x] != z[x] for x in ('reduction', 'cap', 'over_cap')):
+            out.append(f"{at}: {z['name']}: other numbers than in damage/zones.json")
+    for what, rows in (('items', f['items']), ('zones', f['zones']), ('lightstone_sets', f['lightstone_sets'])):
+        names = [r['name'] for r in rows]
+        if len(set(names)) != len(names):
+            out.append(f'{at}: two {what} have one name')
+    for i in f['items'] + f['lightstone_sets']:
+        gives = {k: v for k, v in i['gives'].items() if k not in ('monster_ap', 'displayed_ap')}
+        out += gives_problems(f"{at}: {i['name']}", gives) if gives else []
+    for a in f['addons']:
+        out += gives_problems(f'{at}: add-on', a['gives'])
+        if len(a['seconds']) != 3 or a['seconds'] != sorted(a['seconds']):
+            out.append(f"{at}: add-on {a['gives']}: seconds are for tiers 1, 2 and 3, rising")
+    numbers = [n for t in f['addon_tiers'].values() for n in t]
+    if sorted(f['addon_tiers']) != ['1', '2', '3'] or len(set(numbers)) != len(numbers):
+        out.append(f'{at}: addon_tiers has tiers 1, 2 and 3, and each skill once')
+    if any(len(v) != 6 or v != sorted(v) for v in f['levels'].values()):
+        out.append(f'{at}: levels has a share for each level from 0 to 5')
+    return out
+
+
 def damage_problems():
-    """Problems in damage/buffs.json and damage/zones.json."""
-    out = []
+    """Problems in damage/buffs.json, damage/zones.json and damage/parameters.json."""
+    out = parameters_problems()
     buffs, zones = (_load(os.path.join(RESEARCH, 'damage', f)) for f in ('buffs.json', 'zones.json'))
     for name, f in (('buffs.json', buffs), ('zones.json', zones)):
         out += [f'damage/{name}: no {k!r}' for k in ('checked', 'region', 'patch') if k not in f]

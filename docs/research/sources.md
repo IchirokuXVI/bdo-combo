@@ -1,6 +1,6 @@
 # Sources
 
-Checked: 2026-12-14, extended 2026-12-15; S04 and S19 checked again 2026-12-18; S27 added 2026-12-20; S04 extended to the other classes and S28 to S33 added 2026-12-22; S34 to S61 added 2026-12-23. Region: NA/EU. Patch: live as of 2026-12-18.
+Checked: 2026-12-14, extended 2026-12-15; S04 and S19 checked again 2026-12-18; S27 added 2026-12-20; S04 extended to the other classes and S28 to S33 added 2026-12-22; S34 to S61 added 2026-12-23; S56 read again and S62 to S65 added 2026-12-24. Region: NA/EU. Patch: live as of 2026-12-18.
 
 Tiers: A official, B skill database, C community sheet with a stated method,
 D written guide, E video, F forum post.
@@ -60,11 +60,15 @@ D written guide, E video, F forum post.
 | S53 | Official game guide (Korean): skill add-ons | Pearl Abyss | Edited 2024-10-23, before the overhaul | A | https://www.kr.playblackdesert.com/ko-KR/Wiki?wikiNo=67 | Six add-ons with two effects each; the same effect on two skills only renews |
 | S54 | Gear planner notes on AP caps | bdolifespot.com | Dated December 2026 | D | https://bdolifespot.com/en/gear-planner/ | Repeats the formula, no test; species AP under the cap |
 | S55 | "Best grind spots 2026" | FullBoosts | 2026-10-20, updated 2026-10-28 | D | https://fullboosts.com/blog/black-desert-online/articles/black-desert-online-best-grind-spots-2026 | Repeats the formula, no test; says species AP ignores the cap and debuffs from add-ons do not stack |
-| S56 | List of skill add-ons | Garmoth.com | Read 2026-12-23 | C | https://garmoth.com/skill-addon-planner/user | The 60 add-ons with values and times; none gives AP |
+| S56 | List of skill add-ons | Garmoth.com | Read 2026-12-23, again 2026-12-24 | C | https://garmoth.com/skill-addon-planner/user | The 60 add-ons with values and times; none gives AP. The tier of 911 skills |
 | S58 | Answers about damage from playing the game | The project owner | Told 2026-12-23, EU, live patch | F | none | AP buffs leave the displayed AP alone; AP over the cap adds next to nothing; which monster DP debuffs stack; back attacks are very common, down and air almost never except mainly at Star's End. 75% back hits chosen as the default. Experience, no recording |
 | S59 | "Updated Best Reforge Stones To Use in Black Desert Guide" | mmom.com | 2026-09-02 | D | https://www.mmom.com/black-desert-news/detail_updated-best-reforge-stones-to-use-in-black-desert-guide.html | Says back attacks can be kept up by positioning in most zones; no number, no test |
 | S60 | NA/EU patch notes, Black Spirit's Rage made the same for every class | Pearl Abyss | 2024-06-05; read 2026-12-23 | A | https://www.naeu.playblackdesert.com/en-US/News/Detail?groupContentNo=7083&countryType=en-US | Rage Absorption at 100% and 200%: AP, speed, critical rate; every class except Shai loses its own version |
 | S61 | Class guide, Ninja | Pearl Abyss | Read 2026-12-23, as a search summary only | A | https://www.naeu.playblackdesert.com/en-US/Wiki?wikiNo=197 | Combat style: Melee |
+| S62 | Monster Zone AP Caps | Garmoth.com | Read 2026-12-24 | C | https://garmoth.com/character/default/pve/caps | Three bands of AP and the type of monster of 103 zones |
+| S63 | Consumable planner, crystal planner, gear planner | Garmoth.com | Read 2026-12-24 | C | https://garmoth.com/consumable-planner/user, https://garmoth.com/crystal-planner/user, https://garmoth.com/character/default | Stats of meals, draughts, perfumes, Vell's Hearts, crystals and lightstone sets, from the data behind the pages |
+| S64 | Item pages 9692, 1399, 1411, 795, 761879, 15672, 15298 | BDO Codex | Read 2026-12-24 | B | https://bdocodex.com/us/item/15672/ | The items' own text; the set effect of two Corrupted Magic Crystals |
+| S65 | "Ability stats" | grumpygreen.cricket | June 2022; read 2026-12-24 | D | https://grumpygreen.cricket/ability-stats/ | Percentages of the levels of attack speed and critical hit rate |
 
 ## Could not be opened or read
 

@@ -5,7 +5,7 @@ Checked: 2026-12-23. Region: NA/EU. Patch: live as of 2026-12-23, client 3554.
 What the two buffs give that a user can turn on for a whole combo. Findings, not
 decisions: the choice is in
 [decision 0055](../../../specs/decisions/0055-what-each-buff-does-to-a-combo.md)
-(`proposed`). Data: [`buffs.json`](buffs.json). What a buff is worth in damage:
+(`accepted`). Data: [`buffs.json`](buffs.json). What a buff is worth in damage:
 [`damage-formula.md`](damage-formula.md). S numbers: [`sources.md`](../sources.md).
 
 ## Black Spirit's Rage (BSR)
