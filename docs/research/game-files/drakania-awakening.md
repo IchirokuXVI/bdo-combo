@@ -1,6 +1,6 @@
 # Drakania Awakening from the game's files
 
-Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`drakania-awakening.json`](drakania-awakening.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -68,6 +68,19 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 Conditions that could not be judged, by the pairs that need them: `kind21?(1,0,0)` 466; `WhatForm == 1` 272; `WhatForm == 0` 68; `not learned(7046)` 62.
 
 Leaps, taken to land on level ground: 6843 Absolute: Flow: Markthanan's Claws.
+
+## Left out
+
+50 skills of the class's windows are not used here. All are in `left_out` of the data file, with the reason:
+
+- 19: replaced by a later version, or the form or a stronger version of a skill
+- 17: Succession only
+- 8: nothing starts it: a passive or not in use
+- 6: a core: one is chosen, and none is taken as chosen
+
+Rage skills ("Black Spirit: ..."), not in this data: 6959 Black Spirit: Markthanan's Flourish I, 6960 Black Spirit: Markthanan's Flourish II, 6961 Black Spirit: Markthanan's Flourish III, 6962 Black Spirit: Markthanan's Flourish IV, 6963 Black Spirit: Absolute: Markthanan's Flourish, 6964 Black Spirit: Prime: Markthanan's Flourish I, 6965 Black Spirit: Prime: Markthanan's Flourish II, 6966 Black Spirit: Prime: Markthanan's Flourish III, 6967 Black Spirit: Prime: Markthanan's Flourish IV, 6968 Black Spirit: Blazing Strike I, 6969 Black Spirit: Blazing Strike II, 6970 Black Spirit: Blazing Strike III, 6971 Black Spirit: Blazing Strike IV, 6972 Black Spirit: Absolute: Blazing Strike, 6973 Black Spirit: Prime: Blazing Strike I, 6974 Black Spirit: Prime: Blazing Strike II, 6975 Black Spirit: Prime: Blazing Strike III, 7047 Black Spirit: Tectonic Slam, 7049 Black Spirit: Tectonic Slam III, 7050 Black Spirit: Doombringer, 7057 Black Spirit: Fate Beckons, 7061 Black Spirit: Tip of the Scale, 7062 Black Spirit: Storm Piercer, 7065 Black Spirit: Tectonic Slam II, 7066 Black Spirit: Tectonic Slam I.
+
+Attacks in the class's file whose number is no skill above: 10124 Charge (36), 10127 Taunt (2).
 
 ## Notes
 
