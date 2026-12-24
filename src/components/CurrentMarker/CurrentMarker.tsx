@@ -1,7 +1,12 @@
 import styles from './CurrentMarker.module.scss'
 
+export type CurrentMarkerProps = {
+  /** `small`: under a section of the navbar. The other one is for tabs. */
+  size?: 'small' | 'normal'
+}
+
 /**
- * The diamond on the line under the current page or tab. Used only by
+ * The diamond on the line under the current section or tab. Used only by
  * `Navbar` and `Tabs`: nothing else gets an amber diamond.
  *
  * Place it inside a positioned item. The item sets `--marker-color`
@@ -9,6 +14,11 @@ import styles from './CurrentMarker.module.scss'
  * `--marker-visibility: visible`. Use the item's own styles for anything
  * else that marks a choice.
  */
-export function CurrentMarker() {
-  return <span aria-hidden="true" className={styles.marker} />
+export function CurrentMarker({ size = 'normal' }: CurrentMarkerProps) {
+  return (
+    <span
+      aria-hidden="true"
+      className={size === 'small' ? `${styles.marker} ${styles.small}` : styles.marker}
+    />
+  )
 }

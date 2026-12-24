@@ -343,7 +343,7 @@ export function LibraryPage({
   return (
     <>
       <PageHeader
-        title="Library"
+        title="Saved"
         emblem={<Emblem symbol="library" />}
         details={
           <>

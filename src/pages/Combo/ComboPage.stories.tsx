@@ -215,7 +215,7 @@ export const SavedEmptyLayout = meta.story({
   name: 'Saved layout with no slots',
   args: {
     ...savedPageData([empty], empty.id)!,
-    back: { href: '#/library', label: 'Back to Library' },
+    back: { href: '#/library', label: 'Back to Saved' },
     saving: {
       task: { kind: 'edit', item: 'layout', name: 'New layout', class: 'Warrior', characters: [] },
       characters: [],
@@ -234,7 +234,7 @@ function built(seq: string, loop = false): Partial<ComboPageProps> {
   )
   return {
     ...savedPageData([record], record.id)!,
-    back: { href: '#/library', label: 'Back to Library' },
+    back: { href: '#/library', label: 'Back to Saved' },
     saving: {
       task: { kind: 'edit', item: 'combo', name: 'Test combo', class: 'Ninja', characters: [] },
       characters: [],
@@ -430,7 +430,7 @@ function SavedLayout(
       {...rest}
       {...page.data}
       apply={{ ...apply, cannot: page.data.layout!.duplicates.length > 0 }}
-      back={{ href: '#/library', label: 'Back to Library' }}
+      back={{ href: '#/library', label: 'Back to Saved' }}
       saving={{
         task: { kind: 'edit', item: 'layout', name, class: page.data.class, characters: [] },
         characters: [],
