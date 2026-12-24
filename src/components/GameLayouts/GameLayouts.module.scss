@@ -1,0 +1,223 @@
+@use '../../styles/mixins' as *;
+
+// The widths of mock 78 that no other part has.
+$big: 656px;
+$field: 320px;
+$field-beside: 280px;
+$account: 180px;
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-4) var(--space-16);
+}
+
+.title {
+  @include title-font(var(--text-28));
+  margin: 0;
+  line-height: 1.2;
+}
+
+.quiet {
+  margin: 0;
+  color: var(--color-quiet-text);
+}
+
+.small {
+  margin: 0;
+  color: var(--color-quiet-text);
+  font-size: var(--text-14);
+}
+
+.state {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12) var(--space-16);
+  box-sizing: border-box;
+  min-height: calc(var(--space-48) + var(--space-24));
+  padding: var(--space-12) var(--space-16);
+  border-radius: var(--corner-panel);
+  background: var(--color-panel);
+}
+
+.stateTitle {
+  font-weight: var(--weight-600);
+}
+
+.layouts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-24);
+}
+
+.big {
+  flex: 0 1 $big;
+  align-self: flex-start;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--corner-panel);
+}
+
+.side {
+  display: flex;
+  // Beside the big preview while the buttons fit there, else under it.
+  flex: 1 1 calc(#{$account} + #{$field-beside} + var(--space-24));
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-16);
+  min-width: 0;
+}
+
+.fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-12) var(--space-24);
+}
+
+.account {
+  width: $account;
+  max-width: 100%;
+}
+
+.character {
+  width: $field-beside;
+  max-width: 100%;
+}
+
+.onlyCharacter {
+  width: $field;
+  max-width: 100%;
+}
+
+.face {
+  display: flex;
+  flex: none;
+}
+
+.chosen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-12) var(--space-24);
+}
+
+.about {
+  flex: 1 1 var(--width-card-picture);
+  min-width: 0;
+}
+
+.name {
+  @include title-font(var(--text-22));
+  margin: 0;
+  line-height: 1.2;
+}
+
+.known {
+  margin: var(--space-4) 0 0;
+  overflow-wrap: anywhere;
+  font-size: var(--text-14);
+  line-height: 1.4;
+
+  > strong {
+    font-weight: var(--weight-600);
+  }
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+.previews {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  > li {
+    display: grid;
+  }
+}
+
+.preview {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--corner-control);
+  background: var(--color-raised);
+}
+
+.press {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--corner-control);
+  }
+
+  &:hover .previewName {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline: none;
+
+    // Inside: the box cuts off what is outside it.
+    &::after {
+      outline: var(--line-2) solid var(--color-text);
+      outline-offset: calc(var(--line-2) * -1);
+    }
+  }
+}
+
+.nothing {
+  background: var(--color-panel);
+}
+
+.empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 9;
+  background: var(--color-raised);
+  color: var(--color-quiet-text);
+  font-size: var(--text-14);
+}
+
+.previewText {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-8);
+  line-height: 1.3;
+}
+
+.previewName {
+  font-size: var(--text-16);
+  font-weight: var(--weight-500);
+}

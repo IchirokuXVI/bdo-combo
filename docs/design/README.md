@@ -70,7 +70,7 @@ field. They draw 16 of the 32 class icons; the app has all of them.
 
 Screens 78 to 87 are the layouts saved in the game, shown in the Library, and
 the full screen button of every layout card, approved by the owner on
-2026-12-23. Not built yet. Screens 78 to 81 replace screens 41 and 38 for what
+2026-12-23, and built on 2026-12-24. Screens 78 to 81 replace screens 41 and 38 for what
 is under the folder bar; the bar itself does not change. Screen 85 is screen
 11 with the full screen button, and replaces it. Screen 82 has no play
 controls, because it shows a layout with no combo. Screen 86 is not a page of

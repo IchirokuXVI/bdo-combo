@@ -55,6 +55,27 @@
   margin-bottom: var(--space-24);
 }
 
+// The layouts of the game, between the folder's bar and the saved items.
+.game {
+  margin-bottom: var(--space-24);
+}
+
+.title {
+  @include title-font(var(--text-28));
+  margin: 0;
+  line-height: 1.2;
+}
+
+// Under the section "In the game" the list has a title, at the left of its
+// filters and close to its cards (mock 78).
+.besideTitle {
+  margin-bottom: var(--space-16);
+
+  > .title {
+    margin-right: auto;
+  }
+}
+
 .message {
   margin-bottom: var(--space-24);
 }

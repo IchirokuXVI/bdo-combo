@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { LayoutSlots } from '../../data/layoutEditing.ts'
+import { withSpacing } from '../../data/layoutSpacing.ts'
 import { SAVED_FOLDER } from '../../data/researchData.ts'
 import { savedItems, savedPageData } from '../../data/savedItems.ts'
 import { changeSlots, isLive, same, type SavedRecord } from '../../data/savedRecords.ts'
@@ -18,13 +19,14 @@ type Draft = {
 const layoutOf = (records: readonly SavedRecord[], id: string) =>
   records.filter((record) => isLive(record, 'layout')).find((record) => record.id === id)
 
-/** What editing changes of a saved layout. */
-const slotsOf = ({ cd, qs, inputs, keys }: LayoutSlots): LayoutSlots => ({
-  ...(inputs && { inputs }),
-  ...(keys && { keys }),
-  cd,
-  qs,
-})
+/**
+ * What editing changes of a saved layout. Its spacing is beside its places,
+ * worked out when it was not saved, so moving a slot does not change it.
+ */
+function slotsOf(layout: LayoutSlots): LayoutSlots {
+  const { cd, qs, inputs, keys, spacing } = withSpacing(layout)
+  return { ...(inputs && { inputs }), ...(keys && { keys }), spacing, cd, qs }
+}
 
 /** The records as they would be with the changes saved, in the same order. */
 function withDraft(records: readonly SavedRecord[], { id, slots }: Draft) {

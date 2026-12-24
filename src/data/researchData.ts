@@ -5,6 +5,7 @@
 import ninjaSuccessionFile from '../../docs/research/ninja-succession/combos.json'
 import layoutsFile from '../../docs/research/ui-layout/layouts.json'
 import { loadedGameSkills, type GameSkillsFile } from './gameSkills.ts'
+import type { Spacing } from './layoutEditing.ts'
 import type { SlotKeys } from './quickSlotKeys.ts'
 import { NINJA_SUCCESSION_SKILLS, type SkillDataFile } from './skillData.ts'
 import { loadedSkillInfo, type ClassInfo } from './skillInfo.ts'
@@ -67,6 +68,8 @@ export type Layout = {
   inputs?: Readonly<Record<string, string>>
   /** Quick slot number → its key. Only a saved layout has them. */
   keys?: SlotKeys
+  /** The spacing its places had, taken out of them. Only a saved layout has it. */
+  spacing?: Spacing
   cd: readonly LayoutSlot[]
   qs: readonly LayoutSlot[]
 }

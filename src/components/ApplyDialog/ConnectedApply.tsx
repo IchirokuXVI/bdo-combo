@@ -20,6 +20,8 @@ export type ApplyTarget = {
   /** The combo's name, when the layout is the one on a combo's card. */
   from?: string
   facts: ApplyFacts
+  /** The spacing the layout remembers: the dialog starts on it. None: on `startSpacing`. */
+  spacing?: Spacing
   /** Why it cannot be applied: a skill in two cooldown slots (decision 0012, point 6). */
   cannot?: string
 }
@@ -77,7 +79,7 @@ export function ConnectedApply({
   const game = useFromFolder(folder, applying.readGame)
   // Fixed while the dialog is open: what the page and the browser's screen had when it opened.
   const [start] = useState(() => ({
-    spacing: applying.startSpacing(),
+    spacing: target.spacing ?? applying.startSpacing(),
     screen: applying.startScreen(),
   }))
   // Every character, grouped as in the key picker, whoever the item is for

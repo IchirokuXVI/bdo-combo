@@ -6,7 +6,7 @@ import { lastFound } from './foundCharacters.ts'
 import { copyToFolder, keepInFolder } from './gameFolder.ts'
 import { characterId } from './knownCharacters.ts'
 import type { LayoutSlots } from './layoutEditing.ts'
-import { LAYOUTS } from './researchData.ts'
+import { LAYOUTS, type Layout } from './researchData.ts'
 import {
   assign,
   changeItem,
@@ -19,6 +19,7 @@ import {
   saveCharacter,
   saveCombo,
   saveLayout,
+  saveOwnLayout,
   showOnCard,
   unassign,
   type CharacterData,
@@ -110,6 +111,24 @@ export function copyLayout(
   }
   const notSaved = keep([...written, ...firstPicked(records, choices.characters)])
   return notSaved ? { notSaved } : { id: copy.saved }
+}
+
+/**
+ * Saves a layout read from the game: a copy of the ready-made one it is the
+ * same as (`copy`), or one of the user's own. `id` is its record's.
+ */
+export function saveGameLayout(
+  layout: { copy: Layout } | { own: LayoutSlots & { class: string; spec: string } },
+  choices: Choices,
+): { id: string } | { notSaved: NotSaved } {
+  const { records } = saved.read()
+  const written: SavedRecord[] =
+    'copy' in layout
+      ? saveLayout(records, layout.copy, choices, making())
+      : [saveOwnLayout(layout.own, choices, making())]
+  const { id } = written[0]
+  const notSaved = keep([...written, ...firstPicked(records, choices.characters)])
+  return notSaved ? { notSaved } : { id }
 }
 
 /** Assigns a layout to a combo; nothing when it is already. */

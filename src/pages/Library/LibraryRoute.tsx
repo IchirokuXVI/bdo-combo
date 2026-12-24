@@ -41,11 +41,14 @@ import {
   numberSpecs,
 } from '../../data/savedItems.ts'
 import { useGameSkills } from '../../data/gameSkills.ts'
+import { itemPath } from '../../data/browse.ts'
+import { savedPageData } from '../../data/savedItems.ts'
 import { useSkillInfo } from '../../data/skillInfo.ts'
 import { useSkillTable } from '../../data/skillVersions.ts'
 import { useSaved } from '../../data/savedStore.ts'
 import { useOpenBuilder } from '../Builder/useOpenBuilder.ts'
 import { UNLOCKED } from '../Combo/openState.ts'
+import { useGameLayouts } from './useGameLayouts.ts'
 import { LibraryPage, type LibraryFilters, type LibraryItem } from './LibraryPage.tsx'
 
 const classes: readonly string[] = CLASSES
@@ -103,6 +106,13 @@ export function LibraryRoute() {
   )
   const filters = readFilters(params, characters)
   const builder = useOpenBuilder(records)
+  const { game, readAgain } = useGameLayouts(
+    folder.kind,
+    records,
+    characters,
+    filters.class,
+    (id) => navigate(itemPath('layout', id)),
+  )
   const applying = ({ recordId }: LibraryItem) =>
     applyingOf(layoutToApply(records, recordId), characters)
   const search = writeFilters(filters).toString()
@@ -110,6 +120,10 @@ export function LibraryRoute() {
   return (
     <LibraryPage
       items={items}
+      layoutOf={({ recordId }) =>
+        savedPageData(records, recordId, undefined, table)?.layout ?? undefined
+      }
+      game={game}
       unreadable={unreadable.length}
       characters={characters}
       classes={classes}
@@ -139,7 +153,12 @@ export function LibraryRoute() {
         startSpacing: lastSpacing,
         startScreen,
         readGame,
-        onApply: (item, ...args) => applying(item).onApply(...args),
+        onApply: async (item, ...args) => {
+          const result = await applying(item).onApply(...args)
+          // The layouts from the game show what was written.
+          readAgain()
+          return result
+        },
         onCheck: (item, ...args) => applying(item).onCheck(...args),
         onChange: (item, ...args) => applying(item).onChange(...args),
       }}

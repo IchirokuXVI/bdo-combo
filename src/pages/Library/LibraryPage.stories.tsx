@@ -4,6 +4,7 @@ import preview from '../../../.storybook/preview'
 import type { NotSavedReason } from '../../components/NotSavedMessage/NotSavedMessage.tsx'
 import { CLASS_SPECS, CLASSES } from '../../data/classes.ts'
 import { COMBO_SOURCES, LAYOUTS } from '../../data/researchData.ts'
+import { layoutPageData } from '../../data/comboPage.ts'
 import { knownCharacters } from '../../data/knownCharacters.ts'
 import { libraryItems } from '../../data/savedItems.ts'
 import {
@@ -16,7 +17,12 @@ import {
 import { sampleFace } from '../../components/CharacterCard/sampleFace.ts'
 import type { BringBackRefusal } from '../../components/ChangesDialog/ChangesDialog.tsx'
 import type { Applied, ChooseResult } from '../../data/gameFolder.ts'
-import { LibraryPage, type LibraryFolder, type LibraryPageProps } from './LibraryPage.tsx'
+import {
+  LibraryPage,
+  type LibraryFolder,
+  type LibraryGame,
+  type LibraryPageProps,
+} from './LibraryPage.tsx'
 
 // The real C1, B3 and freestyle layout, saved one minute apart, and an empty
 // new layout, for made-up characters.
@@ -122,12 +128,41 @@ const connected: LibraryFolder = {
 
 const characters = knownCharacters(records, found)
 
+// The freestyle layout as General of the game, and nothing in the presets.
+const game: LibraryGame = {
+  layouts: ['General', 'Preset 1', 'Preset 2', 'Preset 3'].map((name, i) => ({
+    id: name,
+    name,
+    inUse: i === 0,
+    slots: i === 0 ? layoutPageData(freestyle.id)!.layout!.slots : [],
+  })),
+  onReadAgain: fn(),
+  character: { characters, chosen: '1', onChoose: fn(), readFace: sampleFace },
+  onOpen: fn(),
+  taskOf: ({ name }) => ({
+    kind: 'from game',
+    layout: name,
+    slots: 33,
+    character: {
+      id: 'character-1',
+      name: 'Sample Ninja A',
+      classes: [{ class: 'Ninja', spec: 'Succession' }],
+      help: () => '20 cooldown slots, and 13 quick slots.',
+    },
+    classes: CLASS_SPECS,
+    start: { class: 'Ninja', spec: 'Succession' },
+  }),
+  onSave: fn(() => ({ id: 'story-saved' })),
+  onOpenSaved: fn(),
+}
+
 const meta = preview.meta({
   component: LibraryPage,
   parameters: { layout: 'fullscreen' },
   render: (args) => <Controlled {...args} />,
   args: {
     items: libraryItems(records, characters),
+    layoutOf: () => layoutPageData(freestyle.id)!.layout!,
     unreadable: 0,
     characters,
     classes: CLASSES,
@@ -378,5 +413,32 @@ export const NewComboAsksFirst = meta.story({
     await expect(args.newCombo.onOpen).not.toHaveBeenCalled()
     await userEvent.click(dialog.getByRole('button', { name: 'New combo' }))
     await expect(args.newCombo.onOpen).toHaveBeenCalledWith({ class: 'Ninja', spec: 'Succession' })
+  },
+})
+
+/** Mocks 78 and 84: a layout from the game is saved, and the page says how to open the copy. */
+export const LayoutsFromTheGame = meta.story({
+  name: 'Layouts from the game',
+  args: { folder: connected, game },
+  globals: { viewport: { value: 'desktop' } },
+  play: async ({ canvas, userEvent }) => {
+    await expect(canvas.getByRole('heading', { name: 'Saved in the app' })).toBeVisible()
+    await userEvent.click(canvas.getByRole('button', { name: 'Save General' }))
+    const dialog = within(canvas.getByRole('dialog', { name: 'Save layout' }))
+    await userEvent.click(dialog.getByRole('button', { name: 'Save to Library' }))
+    await expect(canvas.getByText('Saved to your Library as "General".')).toBeVisible()
+    await userEvent.click(canvas.getByRole('button', { name: 'Open it' }))
+    await expect(game.onOpenSaved).toHaveBeenCalledWith('story-saved')
+  },
+})
+
+/** A layout's card opens the layout over the whole window. */
+export const FullScreenFromACard = meta.story({
+  name: 'Full screen from a card',
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: `Full screen, ${freestyle.name}` }))
+    await expect(
+      canvas.getByRole('dialog', { name: `${freestyle.name}, full screen` }),
+    ).toBeVisible()
   },
 })

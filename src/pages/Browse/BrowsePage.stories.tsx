@@ -4,6 +4,7 @@ import preview from '../../../.storybook/preview'
 import { browseItems, comboNumbers } from '../../data/browse.ts'
 import type { NotSavedReason } from '../../components/NotSavedMessage/NotSavedMessage.tsx'
 import { CLASSES } from '../../data/classes.ts'
+import { layoutPageData } from '../../data/comboPage.ts'
 import {
   BrowsePage,
   type BrowseFilters,
@@ -66,6 +67,7 @@ const meta = preview.meta({
   args: {
     // The real combos and layouts (combos.json and layouts.json).
     items: browseItems(),
+    layoutOf: ({ id }) => layoutPageData(id)?.layout ?? undefined,
     classes: CLASSES,
     filters: start,
     onFiltersChange: fn(),
@@ -153,5 +155,19 @@ export const SaveACombo = meta.story({
     await expect(saved.getBoundingClientRect().width).toBe(width)
     await userEvent.click(saved)
     await expect(args.onOpenSaved).toHaveBeenCalledOnce()
+  },
+})
+
+/** Mock 85: a layout's card opens the layout over the whole window. */
+export const FullScreenFromACard = meta.story({
+  name: 'Full screen from a card',
+  args: { filters: { ...start, show: 'layouts' } },
+  play: async ({ canvas, userEvent }) => {
+    const [button] = canvas.getAllByRole('button', { name: /^Full screen, / })
+    const name = button.getAttribute('aria-label')!.replace('Full screen, ', '')
+    await userEvent.click(button)
+    await expect(canvas.getByRole('dialog', { name: `${name}, full screen` })).toBeVisible()
+    await userEvent.keyboard('{Escape}')
+    await expect(canvas.queryByRole('dialog')).toBeNull()
   },
 })

@@ -1,6 +1,10 @@
 // Which part of the screen a card's layout miniature shows. The rule and a
 // worked example: specs/app-screens.md, "The layout miniature on a card".
-import type { MiniatureView } from '../components/LayoutMiniature/LayoutMiniature.tsx'
+import type {
+  MiniatureLayout,
+  MiniatureSlot,
+  MiniatureView,
+} from '../components/LayoutMiniature/LayoutMiniature.tsx'
 
 /** A slot's icon: its top-left corner from the screen centre, px at UI scale 1.00. */
 export type IconPosition = { dx: number; dy: number }
@@ -119,4 +123,31 @@ export function isInView(icon: IconPosition, view: MiniatureView): boolean {
     icon.dx + ICON <= view.x + view.width &&
     icon.dy + ICON <= view.y + view.height
   )
+}
+
+/** From the top of a slot to the bottom of the text under it, with room to spare. */
+const TEXT_BOTTOM = 70
+
+/**
+ * What a miniature shows of these slots: its view, and the slots whole inside
+ * it. With `texts` the view grows until it holds the texts of its slots too.
+ */
+export function picture(slots: readonly MiniatureSlot[], texts = false): MiniatureLayout {
+  const view = miniatureView(slots)
+  const shown = slots.filter((slot) => isInView(slot, view))
+  const lowest = texts
+    ? Math.max(...shown.filter(({ text }) => text).map(({ dy }) => dy + TEXT_BOTTOM))
+    : -Infinity
+  const over = lowest - (view.y + view.height)
+  if (over <= 0) return { view, slots: shown }
+  const wider = over * RATIO
+  return {
+    view: {
+      x: view.x - wider / 2,
+      y: view.y,
+      width: view.width + wider,
+      height: view.height + over,
+    },
+    slots: shown,
+  }
 }

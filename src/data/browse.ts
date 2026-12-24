@@ -12,8 +12,9 @@ import { methodDataOf } from './gameMethod.ts'
 import { skillIcon } from './icons.ts'
 import { loadedSkillInfo } from './skillInfo.ts'
 import { slotName } from './layoutEditing.ts'
+import { asDrawn } from './layoutSpacing.ts'
 import { cardLink, isSavedId, ownLinks } from './links.ts'
-import { isInView, miniatureView } from './miniatureView.ts'
+import { picture } from './miniatureView.ts'
 import {
   COMBO_SOURCES,
   isResearched,
@@ -44,12 +45,11 @@ function usedSlots(layout: Layout): MiniatureSlot[] {
 
 /**
  * What a card's miniature shows of a layout: its view (app-screens.md, "The
- * layout miniature on a card") and the slots whole inside it.
+ * layout miniature on a card") and the slots whole inside it. The slots are
+ * drawn at the spacing the layout remembers.
  */
 export function miniature(layout: Layout): MiniatureLayout {
-  const slots = usedSlots(layout)
-  const view = miniatureView(slots)
-  return { view, slots: slots.filter((slot) => isInView(slot, view)) }
+  return picture(usedSlots(asDrawn(layout)))
 }
 
 /**

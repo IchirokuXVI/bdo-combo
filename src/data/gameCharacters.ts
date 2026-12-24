@@ -1,7 +1,7 @@
 // Reads the characters from the game's settings folder, and finds its files.
 // Where they are: docs/research/ui-file/format.md. It never writes.
 import { placedSkills } from './characterClass.ts'
-import { shortcutLines } from './characterFile.ts'
+import { readSlots, shortcutLines, type CharacterSlots } from './characterFile.ts'
 import { fileKeys, type KeysRead } from './importKeys.ts'
 import type { CharacterKey } from './quickSlotKeys.ts'
 
@@ -139,6 +139,20 @@ export async function readSlotKeys(
   const text = await characterText(game, character)
   if (text === undefined) throw new Error(`Character ${character.number} has no settings file`)
   return fileKeys(text)
+}
+
+/**
+ * What one character has in its slots, for the layouts from the game. Throws
+ * when its file is not there or cannot be read.
+ */
+export async function readCharacterSlots(
+  game: FileSystemDirectoryHandle,
+  character: GameCharacter,
+): Promise<CharacterSlots> {
+  const text = await characterText(game, character)
+  const slots = text === undefined ? undefined : readSlots(text)
+  if (slots) return slots
+  throw new Error(`The skills of character ${character.number} could not be read`)
 }
 
 /** The settings file of each account, by the account's number. */

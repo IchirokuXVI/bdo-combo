@@ -213,6 +213,20 @@ describe('reading a record', () => {
     expect(reads({ 7: { keyCode: 115, alt: true } })).toBe(false)
   })
 
+  test('keeps the spacing of a layout, also 0%, and refuses one the app cannot set', () => {
+    const item = layout(morning)
+    const reads = (rows: number) => {
+      const slots = { cd: [], qs: [], spacing: { rows, columns: 0 } }
+      const [changed] = changeSlots([item], item.id, slots, new Date(noon))
+      const result = readRecord(JSON.stringify(changed))
+      return result.ok && (result.record as LiveRecord<'layout'>).data.entry.spacing
+    }
+    expect(reads(25)).toEqual({ rows: 25, columns: 0 })
+    expect(reads(0)).toEqual({ rows: 0, columns: 0 })
+    expect(reads(24)).toBe(false)
+    expect(reads(105)).toBe(false)
+  })
+
   test('tells one from a newer version of the app from a damaged one', () => {
     const item = layout(morning)
     expect(readRecord(JSON.stringify({ ...item, version: 2 }))).toEqual({
