@@ -667,7 +667,9 @@ Added while building it, 2026-12-19 (agent):
 
 Approved by the owner on 2026-12-23 with mocks 78 to 87. The rules are in
 [decision 0054](decisions/0054-layouts-from-the-game-in-the-library.md).
-Not built yet.
+Rows marked "Agent" are details added while building it. The files are read
+by `src/data/accountFile.ts` and `characterFile.ts`; what is shown, matched
+and saved is worked out by `src/data/gameLayouts.ts` and `layoutSpacing.ts`.
 
 | Detail | Where |
 |---|---|
@@ -681,6 +683,16 @@ Not built yet.
 | The preview and the small previews are the card's miniature. The big one also draws the notes, in the place and size of the texts of the layout view | Library |
 | The full screen has no play controls: the name, "Show the skills of", the two view buttons and Close. Pointing at a slot shows its skill, slot and key | full screen |
 | The Save dialog asks "What should be saved?": "The places, and the skills of <character>" or "Only the places". It is not asked when the layout is a ready-made one | Save |
+| A layout counts as a ready-made one here only when nothing of the character would be lost: no slot holds another skill and the game shows no more quick slots, or no character is chosen. Else the question is asked, and the message says "The ready-made layout "X" has the same places." and what differs. The copy of a ready-made one also gets the character's keys, and those of its notes that say something else. Agent, 2026-12-24 | Save |
+| With no character chosen, or one that could not be read, and no such ready-made layout: no question, only the Class field, and the places are saved. Agent, 2026-12-24 | Save |
+| When the skills do not tell one class and spec, "The places, and the skills" shows the Class field too, with only the classes and specs the character may be. Agent, 2026-12-24 | Save |
+| A skill the app does not have for that class and spec is saved as no skill, and the dialog says how many: "2 skills the app does not have for Ninja, Succession are left out." Agent, 2026-12-24 | Save |
+| Only the character whose skills show starts ticked in "Which characters will use it?", when it is listed. Agent, 2026-12-24 | Save |
+| An account with one character shows its skills at once. The layouts are read again after Apply layout, with Try again, and when the same character is chosen again. Agent, 2026-12-24 | Library |
+| A preset with no visible slot, or none in the file, is "Empty", "Nothing saved", and cannot be pressed. Agent, 2026-12-24 | Library |
+| When `GameOption.txt` has no size of the screen, the places cannot be worked out: "The layouts could not be read", "GameOption.txt does not say the size of the screen." Agent, 2026-12-24 | Library |
+| The view of the big preview grows down until the notes of the slots it shows fit. Agent, 2026-12-24 | Library |
+| A layout from the game opens on every slot, with its notes. A layout's card opens on the whole screen, on a phone on every slot, and has the switch "Show skill inputs", off at the start, which raises Rows to 25% as on the layout's page. Agent, 2026-12-24 | full screen |
 | "Only the places" shows a Class field under it, as in New layout (mock 87). It starts on the class and spec of the character chosen, else on the class the Library is filtered by, else on "Choose a class", and Save to Library is "not available" until one is chosen. The characters listed follow it. Owner, 2026-12-23 | Save |
 | The copy looks as the layout does in the game: the gaps between its slots are kept, also those of a spacing it was applied with, and the app remembers them as its spacing ("The spacing a saved layout remembers"). Owner, 2026-12-23 | Save |
 | An item in a quick slot shows as an empty tile named "Item" | Library, full screen |
@@ -696,7 +708,9 @@ of these hold:
 1. The same slots show, by number: the same cooldown slots, and every quick
    slot of the app's layout. The game may show more quick slots than the app's
    layout has, because a ready-made layout holds none that is empty; the
-   text then says "2 more quick slots show in the game."
+   text then says "2 more quick slots show in the game." A slot of the app's
+   layout with no skill may be missing in the game, because applying the
+   layout hides it (agent, 2026-12-24).
 2. There is a spacing of rows and one of columns, each 0% to 100% in steps of
    5%, at which every slot of the app's layout is drawn at most **2 px** from
    its place in the game, across and down. Both are measured from the screen

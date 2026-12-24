@@ -132,6 +132,53 @@ export function applyKeys(text: string, keys: SlotKeys | undefined): Changed {
   return { text: joinLines(lines) }
 }
 
+// --------------------------------------------------------- what it holds
+
+/** What a character has in its slots. A slot that is empty has no entry. */
+export type CharacterSlots = {
+  /** Skill number by `SlotNo`, 0 to 19. */
+  cd: ReadonlyMap<number, number>
+  /** Skill number by quick slot, 1 to 20, or an item. */
+  qs: ReadonlyMap<number, number | 'item'>
+  /** Input guide text by the skill number the game keeps it under. */
+  notes: ReadonlyMap<number, string>
+  keys: SlotKeys
+}
+
+/**
+ * The skills, items, notes and keys of a character. Nothing when a block of
+ * its slots is missing or of another version. Keys that cannot be read are
+ * none: the skills still show.
+ */
+export function readSlots(characterFile: string): CharacterSlots | undefined {
+  const lines = splitLines(characterFile)
+  const { SkillCoolTimeSlot, SkillCoolTimeMemo, QuickSlotData } = VERSIONS
+  if (blockProblems(lines, { SkillCoolTimeSlot, SkillCoolTimeMemo, QuickSlotData }).length > 0) {
+    return undefined
+  }
+  const entries = (block: BlockName, start: string) =>
+    entryLines(lines, findBlocks(lines, block)[0], start).map((i) => lines[i])
+  const number = (line: string, name: string) => Number(attribute(line, name) ?? NaN)
+
+  const cd = new Map<number, number>()
+  for (const line of entries('SkillCoolTimeSlot', 'SkillCoolTimeSlot ')) {
+    const skill = number(line, 'SkillNo')
+    if (skill > 0) cd.set(number(line, 'SlotNo'), skill)
+  }
+  const qs = new Map<number, number | 'item'>()
+  for (const line of entries('QuickSlotData', 'Quick')) {
+    if (line.startsWith('\t<QuickEmpty ')) continue
+    const skill = line.startsWith('\t<QuickSlotSkillData ') ? number(line, 'SkillNo') : 'item'
+    if (skill === 'item' || skill > 0) qs.set(number(line, 'Key') + 1, skill)
+  }
+  const notes = new Map<number, string>()
+  for (const line of entries('SkillCoolTimeMemo', 'SkillCoolTimeMemo ')) {
+    const text = attribute(line, 'Memo')
+    if (text) notes.set(number(line, 'SkillNo'), text)
+  }
+  return { cd, qs, notes, keys: readQuickSlotKeys(characterFile) ?? {} }
+}
+
 // ------------------------------------------------------------------ slots
 
 function notOnce(count: number, what: string, inFile: string): string {

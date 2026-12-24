@@ -21,7 +21,7 @@ type ItemData = {
 }
 
 export type ComboData = ItemData & { entry: Omit<ComboEntry, 'id' | 'name'> }
-export type LayoutData = ItemData & { entry: Pick<Layout, 'inputs' | 'keys' | 'cd' | 'qs'> }
+export type LayoutData = ItemData & { entry: LayoutSlots }
 
 /** One end of a link: a saved item, or a ready-made one. */
 export type LinkEnd = { saved: string } | { shipped: string }
@@ -144,6 +144,13 @@ function isKeys(value: unknown) {
   )
 }
 
+/** Rows and columns, each 0 to 100% in steps of 5. */
+function isSpacing(value: unknown) {
+  const isPercent = (one: unknown) =>
+    typeof one === 'number' && Number.isInteger(one / 5) && one >= 0 && one <= 100
+  return isObject(value) && isPercent(value.rows) && isPercent(value.columns)
+}
+
 const isItem = (data: Json) =>
   isFilled(data.name) &&
   isFilled(data.class) &&
@@ -167,6 +174,7 @@ const DATA_CHECKS: Record<RecordKind, (data: Json) => boolean> = {
     isObject(entry) &&
     isOptional(entry.inputs, (inputs) => isMapOf(inputs, isText)) &&
     isOptional(entry.keys, isKeys) &&
+    isOptional(entry.spacing, isSpacing) &&
     isListOf(entry.cd, isSlot(0, 19)) &&
     isListOf(entry.qs, isSlot(1, 20)),
   link: (data) =>
@@ -326,6 +334,7 @@ export function saveLayout(
       entry: {
         ...(layout.inputs && { inputs: layout.inputs }),
         ...(layout.keys && { keys: layout.keys }),
+        ...(layout.spacing && { spacing: layout.spacing }),
         cd: layout.cd,
         qs: layout.qs,
       },
@@ -445,6 +454,15 @@ export function changeBuilt(
   return [changed, ...links]
 }
 
+/** A layout from the game, saved as one of the user's own: it is a copy of no ready-made one. */
+export function saveOwnLayout(
+  { class: className, spec, ...entry }: LayoutSlots & { class: string; spec: string },
+  { name, characters }: Choices,
+  make: Making,
+): LiveRecord<'layout'> {
+  return create('layout', { name, class: className, spec, characters, entry }, make)
+}
+
 /** A new layout with no slots and no combo. */
 export function newLayout(
   { class: className, spec, name, characters }: Choices & { class: string; spec: string },
@@ -467,25 +485,32 @@ export function changeItem(item: SavedItem, { name, characters }: Choices, now: 
 }
 
 /**
- * A saved layout with other slots, texts and keys, written into the record as
- * it is now. A step of a saved link is dropped when its slot is gone or holds
+ * A saved layout with other slots, texts, keys and spacing, written into the
+ * record as it is now. A step of a saved link is dropped when its slot is gone or holds
  * another skill. Nothing when the layout does not exist any more.
  */
 export function changeSlots(
   records: readonly SavedRecord[],
   id: string,
-  { cd, qs, inputs, keys }: LayoutSlots,
+  { cd, qs, inputs, keys, spacing }: LayoutSlots,
   now: Date,
 ): SavedRecord[] {
   const layout = records.filter((record) => isLive(record, 'layout')).find((one) => one.id === id)
   if (!layout) return []
-  const { inputs: _inputs, keys: _keys, ...before } = layout.data.entry
+  const { inputs: _inputs, keys: _keys, spacing: _spacing, ...before } = layout.data.entry
   const changed = {
     ...layout,
     updatedAt: later(layout, now),
     data: {
       ...layout.data,
-      entry: { ...before, ...(inputs && { inputs }), ...(keys && { keys }), cd, qs },
+      entry: {
+        ...before,
+        ...(inputs && { inputs }),
+        ...(keys && { keys }),
+        ...(spacing && { spacing }),
+        cd,
+        qs,
+      },
     },
   }
 

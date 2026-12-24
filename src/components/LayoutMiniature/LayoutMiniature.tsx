@@ -10,6 +10,10 @@ export type MiniatureSlot = {
   skill?: string
   /** The skill's icon. Without it the skill's code is drawn. */
   icon?: string
+  /** Drawn on a tile in place of a skill, for a slot from the game: "C1", "Item" or nothing. */
+  tile?: { text: string }
+  /** The text under a cooldown slot, drawn with `texts`. */
+  text?: string
   /** The icon's top-left corner from the screen centre, px at UI scale 1.00. */
   dx: number
   dy: number
@@ -20,6 +24,8 @@ export type MiniatureView = { x: number; y: number; width: number; height: numbe
 
 // A slot is 50 px at UI scale 1.00 (app-screens.md, "Spacing and the grid").
 const ICON = 50
+/** The game's text size under a slot, px at UI scale 1.00 (format.md, "Input guide"). */
+const TEXT = 14
 
 function place(slot: MiniatureSlot, view: MiniatureView): CSSProperties {
   return {
@@ -44,6 +50,8 @@ export type LayoutMiniatureProps = {
   label: string
   /** The name of one slot to mark, as on the map of the skill dialog. */
   marked?: string
+  /** Draws the slots' texts, in the place and size the game gives them: for a big picture only. */
+  texts?: boolean
 }
 
 /**
@@ -52,7 +60,7 @@ export type LayoutMiniatureProps = {
  * layout assigned" when there is no layout. Used on cards; the combo page
  * shows the full layout.
  */
-export function LayoutMiniature({ layout, label, marked }: LayoutMiniatureProps) {
+export function LayoutMiniature({ layout, label, marked, texts }: LayoutMiniatureProps) {
   if (!layout) {
     return (
       <div className={styles.miniature}>
@@ -62,23 +70,40 @@ export function LayoutMiniature({ layout, label, marked }: LayoutMiniatureProps)
   }
   return (
     <div className={styles.miniature} role="img" aria-label={label}>
-      <Screenshot view={layout.view} small />
+      <Screenshot view={layout.view} small={!texts} />
+      {/* Before the icons, which cover the text of another slot, as in the game. */}
+      {texts &&
+        layout.slots.map(
+          (slot) =>
+            slot.text && (
+              <span
+                key={`${slot.name}text`}
+                className={styles.text}
+                style={{
+                  ...place({ ...slot, dy: slot.dy + ICON }, layout.view),
+                  fontSize: `${(TEXT / layout.view.width) * 100}cqi`,
+                }}
+              >
+                {slot.text}
+              </span>
+            ),
+        )}
       {layout.slots.map((slot) => (
         <span
           key={slot.name}
           className={[
             styles.slot,
-            !slot.skill && styles.empty,
+            !slot.skill && !slot.tile && styles.empty,
             slot.name === marked && styles.marked,
           ]
             .filter(Boolean)
             .join(' ')}
           style={place(slot, layout.view)}
         >
-          {slot.skill && (
+          {(slot.skill || slot.tile) && (
             // The game draws the icon at 40 px in the middle of its 50 px slot.
             <span className={styles.art}>
-              <SkillIcon code={slot.skill} src={slot.icon} size="fill" />
+              <SkillIcon code={slot.skill ?? slot.tile!.text} src={slot.icon} size="fill" />
             </span>
           )}
         </span>

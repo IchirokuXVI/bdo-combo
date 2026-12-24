@@ -4,6 +4,7 @@
 // The rules: specs/applying-a-layout.md. Every index, version and attribute
 // name is from docs/research/ui-file/format.md.
 import {
+  attribute,
   blockProblems,
   entryLines,
   findBlocks,
@@ -36,8 +37,7 @@ const VERSIONS = { UIData: '2', UISettingPreset: '1' }
 
 /**
  * Where each game layout is in the file: its block and the name of its
- * entries. Which `UISettingPresetN` is which preset of the game is not
- * confirmed (format.md).
+ * entries (format.md, "Which preset is which").
  */
 const PLACES: Record<GameLayout, { name: string; block: keyof typeof VERSIONS; entry: string }> = {
   general: { name: 'General', block: 'UIData', entry: 'UIData' },
@@ -84,6 +84,60 @@ export function checkAccountFile(text: string): FileProblem[] {
 function relative(value: number, digits: number): string {
   const stored = Math.fround(value)
   return stored === 0 ? '0' : String(Number(stored.toPrecision(digits)))
+}
+
+/** Every slot the game has of a kind: 0 to 19, or 1 to 20. */
+const everySlot = (kind: SlotKind) =>
+  Array.from({ length: SLOTS_OF_EACH_KIND }, (_, i) => (kind === 'cd' ? i : i + 1))
+
+/** A slot the game shows, and its icon's top-left corner from the screen centre, px at UI scale 1.00. */
+export type GamePlace = { kind: SlotKind; slot: number; dx: number; dy: number }
+
+/**
+ * The slots each game layout shows and where, the opposite of what
+ * `applyPositions` writes. A layout that shows none is an empty list. A slot
+ * whose entry has no place is left out: the game has never placed it.
+ */
+export function readPlaces(
+  text: string,
+  { width, height, uiScale }: Screen,
+): Record<GameLayout, GamePlace[]> | { refused: string } {
+  const lines = splitLines(text)
+  const [problem] = blockProblems(lines, VERSIONS)
+  if (problem) return { refused: problem.text }
+
+  const read = (layout: GameLayout): GamePlace[] => {
+    const place = PLACES[layout]
+    const [block] = findBlocks(lines, place.block)
+    return (['cd', 'qs'] as const).flatMap((kind) =>
+      everySlot(kind).flatMap((slot): GamePlace[] => {
+        const [at] = entryLines(lines, block, `${place.entry} Index="${slotIndex(kind, slot)}"`)
+        const line = at === undefined ? '' : lines[at]
+        const corner = /^(Left|Right)(Top|Bottom)$/.exec(attribute(line, 'PendingType') ?? '')
+        const x = attribute(line, 'PosX')
+        const y = attribute(line, 'PosY')
+        if (attribute(line, 'IsShow') !== 'true' || !corner || !x || !y) return []
+        const left = corner[1] === 'Left' ? Number(x) : width - Number(x)
+        const top = corner[2] === 'Top' ? Number(y) : height - Number(y)
+        if (!Number.isFinite(left) || !Number.isFinite(top)) return []
+        const label = kind === 'qs' ? KEY_LABEL : 0
+        return [
+          {
+            kind,
+            slot,
+            dx: (left - width / 2) / uiScale,
+            dy: (top - height / 2) / uiScale + label,
+          },
+        ]
+      }),
+    )
+  }
+  return {
+    general: read('general'),
+    preset1: read('preset1'),
+    preset2: read('preset2'),
+    preset3: read('preset3'),
+  }
 }
 
 /** The attributes of a shown slot, or nothing when its box is not whole on the screen. */
