@@ -1,6 +1,6 @@
 # Sorceress Succession from the game's files
 
-Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`sorceress-succession.json`](sorceress-succession.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -86,6 +86,18 @@ A "Succession: ..." skill that nothing starts: the skill of the same name does i
 |---|---|---|---|---|
 | 2870 | Absolute: Signs of Agony | 4862 Succession: Signs of Agony | 697% x1 | same damage |
 | 2883 | Absolute: Beak Kick | 4603 Succession: Beak Kick | 1360% x2 | same |
+
+## Left out
+
+64 skills of the class's windows are not used here. All are in `left_out` of the data file, with the reason:
+
+- 29: replaced by a later version, or the form or a stronger version of a skill
+- 15: Awakening only: asks for the awakening weapon or stands in its window
+- 13: nothing starts it: a passive or not in use
+- 6: a core: one is chosen, and none is taken as chosen
+- 1: a passive that adds attacks to other skills: passives
+
+Rage skills ("Black Spirit: ..."), not in this data: 3500 Black Spirit: Bloody Calamity, 3501 Black Spirit: Absolute: Bloody Calamity, 3503 Black Spirit: Cartian's Nightmare I.
 
 ## Skills with damage
 
