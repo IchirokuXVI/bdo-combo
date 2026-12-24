@@ -102,6 +102,36 @@ differs between skills:
 No published formula or frame measurement at several attack speeds was
 found (web search 2026-12-16; sources in `practice-ninja-step-2026-12-16.md`).
 
+## 4. Turning a time into another attack speed
+
+Added 2026-12-23. Sections 2 and 3 were written before every bonus was known.
+With Shining Blade 10, Shadow of Darkness 3, Vell's Heart 5 and crystals 2,
+level 5 and Shadow Slash make **+55%**, not +35%
+([`check-ninja.md`](../game-files/check-ninja.md), "The missing attack speed").
+With the full total, plain division works, and Beheading the Dead is the only
+measured skill with a part that attack speed does not change: its last piece,
+29.2 frames, as the game's files say.
+
+```
+frames = fixed + (measured - fixed) × (1 + measured speed) / (1 + new speed)
+```
+
+`computed` by
+[`attack_speed_scaling.py`](../../../scripts/research/attack_speed_scaling.py):
+the time with Shadow Slash's buff predicts the others (35 medians of S22 to S24,
+S36 and S37; +40% is the start where Shadow Slash was not measured).
+
+| rule | within 2 frames or 5% | mean miss | without Blade Spin |
+|---|---|---|---|
+| the formula above | 29 of 35 (83%) | 2.0% | 21 of 22 (95%) |
+| the game's files, scaled to our time | 29 of 35 (83%) | 1.9% | 21 of 22 (95%) |
+
+- Five of the six misses are Blade Spin, 2 to 4 frames too short at less attack
+  speed. The other is Black Moonlight: 51.2 for 55.4, where two sessions are
+  compared.
+- Measured from +35% to +65% in all. Above that, as with Black Spirit's Rage, it
+  is `unverified`.
+
 ## Limits
 
 - One player; three sessions over two days (S20, S22, S23).
