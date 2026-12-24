@@ -1,4 +1,4 @@
-# Research data files: combos.json, skills.json, buffs.json, zones.json, layouts.json, skill-classes.json and skill-tooltips.json
+# Research data files: combos.json, skills.json, buffs.json, zones.json, parameters.json, layouts.json, skill-classes.json and skill-tooltips.json
 
 Status: accepted
 Last updated: 2026-12-24
@@ -19,6 +19,7 @@ written (marked **added**). Links are many-to-many:
 | [`../docs/research/ninja-succession/skills.json`](../docs/research/ninja-succession/skills.json) | Succession Ninja skill data: hits, crit bonus, cooldowns, inputs, frames, link pairs, effects |
 | [`../docs/research/damage/buffs.json`](../docs/research/damage/buffs.json) | Black Spirit's Rage and the class buff of each class and spec: what each gives |
 | [`../docs/research/damage/zones.json`](../docs/research/damage/zones.json) | Zones: the monsters' damage reduction, the AP cap, the recommended total AP |
+| [`../docs/research/damage/parameters.json`](../docs/research/damage/parameters.json) | What the Parameters view counts: more zones, items, lightstone sets, add-ons, levels. The app does not read it yet |
 | [`../docs/research/ui-layout/layouts.json`](../docs/research/ui-layout/layouts.json) | Built-in UI layouts of every class, and the links between layouts and combos |
 | [`../docs/research/game-files/overrides.json`](../docs/research/game-files/overrides.json) | Our own values, where the automatic reading did not work out how a skill behaves ([decision 0056](decisions/0056-our-own-values-over-the-game-files.md)) |
 | `../docs/research/<class-spec>/game-skills.json` | The skills of one class and spec from the game's files, with our own values over them: pieces, hits, ways into other skills, buffs ([decision 0048](decisions/0048-one-skill-file-per-spec-from-the-game-files.md)) |
@@ -152,8 +153,7 @@ An object, used by `effects` here and by `buffs.json`. Only what the buff has.
 
 ## buffs.json
 
-From [decision 0055](decisions/0055-what-each-buff-does-to-a-combo.md)
-(`proposed`). Research and sources:
+From [decision 0055](decisions/0055-what-each-buff-does-to-a-combo.md). Research and sources:
 [class-buffs.md](../docs/research/damage/class-buffs.md).
 
 | field | required | values |
@@ -183,6 +183,25 @@ A class buff, written by
 
 Zones and buffs are data, so a patch that changes them changes these files and no
 code. `research_data.py` checks the shape of both.
+
+## parameters.json
+
+For decisions [0058](decisions/0058-parameters-typed-before-consumables.md) and
+[0059](decisions/0059-how-skill-add-ons-count.md). Research and sources:
+[parameters.md](../docs/research/damage/parameters.md). Nothing in `src/` reads it
+yet: the app has its zones from `zones.json`, which alone has recommended AP.
+
+| field | values |
+|---|---|
+| `zones` | `name`, `monster_type` (`edania`, `human`, `demihuman`, `kamasylvia`, `none`), `reduction`, `cap`, `over_cap`, as in `zones.json` |
+| `items` | `no` (the item's number), `name`, `group`, `gives` (as "What a buff gives", and `monster_ap`, `displayed_ap`), and when it has them `levels` (levels, not shares: `attack_speed`, `casting_speed`, `crit_rate`), `species_ap` (monster type → AP), `fixed_damage`, `pair` (what two of it give on top), `max` (how many at once), `seconds` |
+| `lightstone_sets` | `name`, `stones` (item numbers), `gives` (the set alone), `with_amplified` (the set and its amplified stones, without AP) |
+| `addons` | `gives`, and `seconds` on a skill of tier 1, 2 and 3 |
+| `addon_tiers` | tier → skill numbers |
+| `levels` | the share that levels 0 to 5 give: `attack_speed`, `crit_rate` |
+
+`research_data.py` checks its shape, and that a zone which is in `zones.json` too
+has the same numbers there.
 
 ## layouts.json
 

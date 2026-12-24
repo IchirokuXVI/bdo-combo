@@ -3,6 +3,7 @@
 Status: accepted
 Date: 2026-12-23
 Decided by: project owner
+Points 3 and 4 changed by [0058](0058-parameters-typed-before-consumables.md), 2026-12-24: AP is typed before consumables, other defaults
 
 ## Context
 

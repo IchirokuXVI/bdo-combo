@@ -8,7 +8,7 @@ Where the design and a spec disagree, the spec wins.
 ## Reading it
 
 - **To look at it:** open a page in a browser. Make the window 1440 px wide,
-  390 for the phone pages (15, 16, 25, 50, 51, 52, 59, 68, 72, 75, 95, 96, 97), 844 x 390 for page 26,
+  390 for the phone pages (15, 16, 25, 50, 51, 52, 59, 68, 72, 75, 95, 96, 97, 103), 844 x 390 for page 26,
   or 1920 for pages 78 to 82.
 - **To build from it:** read the page's HTML. Spacing and layout are in the
   styles; shared values are in
@@ -87,9 +87,24 @@ the skill (96) and "Our changes" (97) are three pages. The numbers were read fro
 2026-12-24), except in 91: that the last three hits of Descending Current do
 2360% each is assumed, for the mock only. In 94, `[value]` stands for a value that does not exist yet.
 
+Screens 98 to 103 are Parameters, in the combo builder: the
+monster, the user's stats, skill add-ons, equipment and buffs. Approved by the
+owner on 2026-12-24, not built. Changed the same day at the
+owner's request: Black Spirit's Rage and the class buff, skill percent beside the
+damage, the attack speed a combo needs, the default ticks. Screen 98 is the whole view, 99 and 100 the
+monster field open, 101 the view with nothing typed. Screen 102 is not a page of
+the app: it collects the states of the monster field. Screen 103 is the view on
+a phone. The typed stats and the combo are examples; the damage is computed for
+them with the formula of decision 0053. Zones, items and add-ons were read on
+Garmoth on 2026-12-24 (NA/EU):
+[parameters.md](../research/damage/parameters.md).
+Screen 112, approved the same day, is not a page of the app: it collects the
+states of a combo's figures, also on a card. Its row with "42% to 72%" is an
+example.
+
 Screens 125 to 132 are the navbar with sections and menus, approved by the
 owner on 2026-12-24, not built yet. They have the numbers they have in Claude
-Design, so 98 to 124 are not missing from this change. Screen 125 is not a
+Design; 104 to 111 and 113 to 124 are not in this folder. Screen 125 is not a
 page of the app: it collects the states. In 126 to 132 only the navbar and the
 title "Saved" are the target. What is under them is a copy of an older screen
 and repeats its content: 1, 41, 61, 88, 93 and 15 win there. The navbar
@@ -135,6 +150,7 @@ Every screen also needs [app-screens.md](../../specs/app-screens.md),
 | Importing keybinds | 28, 73, 74, 75 | 0014, 0037, 0041 |
 | Changing the combo or the layout | 9, 17 | 0013 |
 | Combo builder | 5, 20, 21, 22, 60 to 68, 76 | 0013, 0016, 0039, 0040 |
+| Combo builder, Parameters | 98 to 103, 112 | 0053, 0058, 0059 |
 | Class list | 76, 77 | 0005 |
 | Navbar | 125 to 128, 130 to 132 | 0019, 0029 |
 | Skills | 88 to 97 | 0047, 0048, 0049, 0056 |
