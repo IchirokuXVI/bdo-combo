@@ -7,7 +7,7 @@ branches `research/game-files-classes`, `-2` and `-3`.
 ## Report
 
 **Other classes: 54 of 54 specs are done.** The number of hits agrees with the
-tooltip, or is explained, for 2,233 of their 2,271 skills with damage. The table
+tooltip, or is explained, for 2,125 of their 2,161 skills with damage. The table
 "Coverage per class" has each spec, and every other difference with our saved
 tooltips has a reason in the spec's own page. Their times are estimates: nobody
 has filmed them for this.
@@ -16,12 +16,22 @@ has filmed them for this.
   Absolute, else the skill itself; Awakening the same without Prime. The data left
   every Absolute out of Succession before; all specs were built again.
 - **Damage of Succession passives is now in the data.** The files show by themselves
-  which skill does it. For 8 skills the Succession version does other or more damage,
+  which skill does it. For 11 skills the attacks of the Succession version are found,
   such as Ninja's Crescent Slash (8808% x2 more) and Ankle Cutter (8732% x2 more).
   Others add attacks to several skills, such as Warrior's Spirit (3032%).
-- **4 Succession versions have no attack I can find:** Lahn's Flow: Pendulum Kick, Dark
-  Knight's Phantasmal Snare, Nova's Face the Darkness, Hashashin's Hourglass of Death.
-  The data keeps the damage of both versions.
+- **2 Succession versions have no attack I can find** (4 before): Nova's Face the Darkness
+  (986% x4) and Hashashin's Hourglass of Death (100% x2). Tooltips, all attacks of the
+  class and one web search each gave nothing. The data keeps the damage of both versions. A test on
+  a dummy would settle them.
+- **Solved:** Dark Knight's Phantasmal Snare (its trap has an explosion for each version)
+  and Lahn's Flow: Pendulum Kick (the script had taken the wrong skill).
+- **Older skills no longer stand beside what replaces them.** An Absolute replaces the
+  skill it asks for, also under another name (Ultimate: Blind Slash), and a Prime what its
+  text names. That is why there are fewer skills with damage than before (2,271).
+- **Nothing is skipped without a word.** Each data file lists every skill left out, with
+  the reason, and every attack no skill accounts for. No skill is without a reason.
+- **Keys and tooltip lines are in the data:** all 3,526 skills have their keys, and
+  targets, protections, crowd control, PvP damage, buffs and debuffs in words.
 - **The game can stay open.** All files needed for all classes are copied out.
 - **What I learned on the way** also fixed Ninja and Kunoichi: 163 of their 165
   skills with damage now have their hits explained, before 142. No cut of theirs
@@ -33,7 +43,7 @@ has filmed them for this.
   No time of Ninja, Kunoichi or Agent moved by more than 0.01 second.
 - **Wukong's stronger skill versions** are stored apart from the skill they
   belong to. The data has both.
-- **Not solved: 38 entries in 21 of the 54 specs** where the number of attacks in the
+- **Not solved: 36 entries in 21 of the 54 specs** where the number of attacks in the
   files is not the tooltip's number of hits. Mostly a skill launches several attacks
   at once and the files do not say how many can reach one enemy (Witch, Wizard,
   Ranger, Archer, Deadeye). In a few the tooltip has a damage line with no attack in
@@ -105,57 +115,57 @@ Numbers fitted on the old recordings only, then tested on the new one.
 | Kunoichi Awakening | 47 | 46 | 47 | no |
 | Agent Awakening | 38 | 38 | 38 | no |
 | Agent Succession | 26 | 26 | 26 | no |
-| Witch Awakening | 38 | 34 | 38 | no |
+| Witch Awakening | 37 | 33 | 37 | no |
 | Guardian Awakening | 48 | 48 | 48 | no |
 | Maegu Succession | 29 | 28 | 29 | no |
 | Drakania Awakening | 51 | 51 | 51 | no |
 | Seraph Ascension | 48 | 48 | 48 | no |
 | Dosa Awakening | 41 | 40 | 41 | no |
 | Woosa Succession | 30 | 30 | 30 | no |
-| Berserker Succession | 39 | 38 | 39 | no |
+| Berserker Succession | 36 | 35 | 36 | no |
 | Guardian Succession | 34 | 33 | 34 | no |
-| Lahn Succession | 37 | 37 | 37 | no |
-| Witch Succession | 51 | 46 | 51 | no |
-| Dark Knight Succession | 37 | 37 | 36 | no |
+| Lahn Succession | 36 | 36 | 36 | no |
+| Witch Succession | 40 | 36 | 40 | no |
+| Dark Knight Succession | 36 | 36 | 35 | no |
 | Woosa Awakening | 42 | 42 | 42 | no |
-| Musa Awakening | 59 | 59 | 59 | no |
-| Lahn Awakening | 51 | 51 | 51 | no |
+| Musa Awakening | 51 | 51 | 51 | no |
+| Lahn Awakening | 49 | 49 | 49 | no |
 | Nova Awakening | 49 | 49 | 49 | no |
 | Sage Awakening | 39 | 39 | 39 | no |
-| Wizard Succession | 51 | 49 | 51 | no |
-| Mystic Awakening | 55 | 54 | 55 | no |
-| Ranger Awakening | 48 | 46 | 48 | no |
+| Wizard Succession | 40 | 39 | 40 | no |
+| Mystic Awakening | 51 | 50 | 51 | no |
+| Ranger Awakening | 45 | 43 | 45 | no |
 | Sorceress Awakening | 48 | 47 | 48 | no |
-| Dark Knight Awakening | 51 | 51 | 50 | no |
+| Dark Knight Awakening | 50 | 50 | 49 | no |
 | Sorceress Succession | 38 | 38 | 38 | no |
 | Warrior Awakening | 47 | 45 | 47 | no |
 | Shai Talent | 20 | 20 | 20 | no |
 | Nova Succession | 35 | 35 | 35 | no |
-| Deadeye Ascension | 33 | 29 | 33 | no |
-| Wizard Awakening | 40 | 37 | 40 | no |
-| Striker Awakening | 54 | 54 | 54 | no |
+| Deadeye Ascension | 32 | 28 | 32 | no |
+| Wizard Awakening | 39 | 36 | 39 | no |
+| Striker Awakening | 50 | 50 | 50 | no |
 | Drakania Succession | 30 | 30 | 30 | no |
 | Maegu Awakening | 42 | 42 | 42 | no |
-| Berserker Awakening | 49 | 47 | 48 | no |
+| Berserker Awakening | 46 | 44 | 45 | no |
 | Wukong Ascension | 43 | 43 | 43 | no |
 | Dosa Succession | 29 | 29 | 29 | no |
 | Scholar Ascension | 37 | 37 | 37 | no |
-| Maehwa Succession | 49 | 49 | 49 | no |
+| Maehwa Succession | 39 | 39 | 39 | no |
 | Hashashin Awakening | 42 | 42 | 42 | no |
-| Valkyrie Awakening | 50 | 50 | 50 | no |
-| Archer Ascension | 49 | 48 | 48 | no |
+| Valkyrie Awakening | 48 | 48 | 48 | no |
+| Archer Ascension | 45 | 44 | 44 | no |
 | Warrior Succession | 37 | 36 | 37 | no |
-| Striker Succession | 40 | 40 | 40 | no |
-| Mystic Succession | 44 | 43 | 44 | no |
-| Maehwa Awakening | 61 | 61 | 61 | no |
-| Corsair Awakening | 50 | 50 | 50 | no |
+| Striker Succession | 36 | 36 | 36 | no |
+| Mystic Succession | 40 | 39 | 40 | no |
+| Maehwa Awakening | 51 | 51 | 51 | no |
+| Corsair Awakening | 48 | 48 | 48 | no |
 | Sage Succession | 26 | 25 | 26 | no |
-| Valkyrie Succession | 39 | 39 | 39 | no |
-| Tamer Awakening | 56 | 55 | 56 | no |
-| Tamer Succession | 44 | 43 | 44 | no |
-| Ranger Succession | 36 | 34 | 36 | no |
-| Corsair Succession | 36 | 36 | 36 | no |
-| Musa Succession | 46 | 46 | 46 | no |
+| Valkyrie Succession | 37 | 37 | 37 | no |
+| Tamer Awakening | 54 | 53 | 54 | no |
+| Tamer Succession | 42 | 41 | 42 | no |
+| Ranger Succession | 33 | 31 | 33 | no |
+| Corsair Succession | 34 | 34 | 34 | no |
+| Musa Succession | 38 | 38 | 38 | no |
 | Hashashin Succession | 29 | 29 | 29 | no |
 
 ### What is missing
@@ -164,11 +174,11 @@ Numbers fitted on the old recordings only, then tested on the new one.
   miss are Blade Spin.
 - Four pairs are slower than the files in both Ninja videos (`check-ninja.md`).
   Three of them need a recording from you.
-- Per skill, still only in our saved tooltips and not in these data files: keys, number
-  of targets, protections, damage in PvP, and buffs and debuffs in words (here they are
-  numbers). `game-skills.json` of decision 0048 needs them.
-- 4 Succession versions without an attack in the files (above).
-- 38 entries of the other classes whose number of hits is `unverified`: the rows
+- 2 Succession versions without an attack in the files (above).
+- When in an animation a protection starts and ends. The tooltip lines are in the data,
+  the moments are not.
+- Rage skills ("Black Spirit: ..."): listed in `attacks_without_skill`, not in the data.
+- 36 entries of the other classes whose number of hits is `unverified`: the rows
   marked "unexplained" in each spec's page.
 - Kunoichi's Hidden Dagger Jutsu, in both specs: 3 attacks at once for the
   tooltip's 2.
@@ -241,6 +251,8 @@ The documents are in `docs/research/game-files/`, the scripts in
 
 | What | Result |
 |---|---|
+| Matching versions by name only | wrong: 55 Absolutes have another name than the skill they replace, so both were in the data, and Lahn's Pendulum Kick was the wrong one. Now read from what a skill asks for and from the Primes' texts |
+| Reading every "Skills you cannot learn after learning this skill" as a replacement | wrong: cores and Seraph's Sacramentum and Purgatum are a choice. Found by the list of left-out skills; now `not_with` |
 | Succession without Absolute skills | wrong: about 280 skills were at their base version, and damage of passives was missing. Found by the owner, fixed |
 | Kunoichi's skill list from the action file alone | wrong: 7 Ninja skills in each spec. Found by the comparison, fixed with the skill window files |
 | Piece names used in more than one package | a wrong waiting pose was read (`BT_WAIT` of a rifle). Fixed; the Ninja footage results did not change |
