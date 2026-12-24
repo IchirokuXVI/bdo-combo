@@ -368,7 +368,7 @@ above. What differs is below; it follows
 |---|---|
 | Label | every time, and so every figure, is `estimated` (decision 0049). Nothing was checked against footage but three first skills of Kunoichi |
 | Time of a stretch | the rule of [`timing.md`](../docs/research/game-files/timing.md), plain: no hit freeze, no speed change lost to a hit, nothing added per piece. It gives 60ths of a second at the use's attack speed, so `frames` is that time, with no `1.55 / (1 + attack speed)` and no `fixed` |
-| Attack speed | `0.20 + the highest attack speed buff of a skill of the combo that is up + the toggles'`. 0.20 is attack speed level 5. No passive, crystal or Vell's Heart is assumed: they are not known per class. A buff of casting speed counts for nothing |
+| Attack speed | `0.20 + the highest attack speed buff of a skill of the combo that is up + the toggles'`. 0.20 is attack speed level 5. No crystal or Vell's Heart is assumed: they are not known per class. The class's passives and buffs of casting speed are not counted yet: the passives are in [`class-passives.json`](../docs/research/damage/class-passives.json), and how both count is [decision 0060](decisions/0060-class-passives-in-a-combo.md) (`proposed`, not built) |
 | Which start a use plays | `a`, the start from standing, for the first skill of a combo and after a wait. Else the start that the way out of the skill before leads to. In a loop the first skill of each later pass begins from the way out of the last skill |
 | A use followed by a skill | plays to its way out into that skill: `after_hits` when there is one, else `both`, else `early`. A way out after the last piece takes the time to the end: the frame of the waiting pose is not in the file |
 | A use before a wait, or the last one | plays every piece to its `end` |
@@ -541,8 +541,7 @@ The whole combo, 21 steps:
   settle it.
 - For a class from the game's files (decision 0057, `proposed`): whether a
   use holds its key on (`continues`), which would give 665 skills their full
-  hits and a longer time; whether casting speed
-  shortens the skills of a class that casts; and when a summon's attacks land.
+  hits and a longer time; and when a summon's attacks land.
   The order of a skill's lines is worked out in the app from the counts of its
   hits; the research could write it into `game-skills.json` instead.
 - Whether Ninja's shuriken skills count as melee. The class does; no source

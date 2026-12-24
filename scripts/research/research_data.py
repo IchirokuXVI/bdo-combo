@@ -10,8 +10,8 @@ the skill data (damage, cooldowns, frames, link pairs, effects; decision
 It also checks the tooltip data of every class, which the scripts here do
 not read (class_skill_data.py writes it):
   docs/research/<class-spec>/skill-tooltips.json
-and the buffs and zones of docs/research/damage/ (buffs.json, zones.json,
-parameters.json).
+and the buffs and zones of docs/research/damage/ (buffs.json,
+class-passives.json, zones.json, parameters.json).
 It checks our own values over the game's files, and what is written from them
 (game_skills_build.py writes it):
   docs/research/game-files/overrides.json
@@ -427,10 +427,11 @@ def parameters_problems():
 
 
 def damage_problems():
-    """Problems in damage/buffs.json, damage/zones.json and damage/parameters.json."""
+    """Problems in the files of docs/research/damage/."""
     out = parameters_problems()
-    buffs, zones = (_load(os.path.join(RESEARCH, 'damage', f)) for f in ('buffs.json', 'zones.json'))
-    for name, f in (('buffs.json', buffs), ('zones.json', zones)):
+    names = ('buffs.json', 'zones.json', 'class-passives.json')
+    buffs, zones, passives = files = [_load(os.path.join(RESEARCH, 'damage', f)) for f in names]
+    for name, f in zip(names, files):
         out += [f'damage/{name}: no {k!r}' for k in ('checked', 'region', 'patch') if k not in f]
     folders = {d for d in os.listdir(RESEARCH) if os.path.isfile(os.path.join(RESEARCH, d, TOOLTIPS))}
     rows = {'rage': buffs['rage'], **buffs['class_buffs']}
@@ -441,6 +442,23 @@ def damage_problems():
         out += [f'{where}: no {k!r}' for k in ('skill', 'name', 'seconds', 'source') if not b.get(k)]
         out += gives_problems(where, b.get('gives'))
     out += [f'damage/buffs.json: except names {x}, no such class and spec' for x in buffs['rage'].get('except', []) if x not in folders]
+    if set(passives['specs']) != folders:
+        out.append(f"damage/class-passives.json: specs differ from the folders: {sorted(set(passives['specs']) ^ folders)}")
+    for spec, found in passives['specs'].items():
+        for p in found:
+            where = f"damage/class-passives.json: {spec} {p.get('skill')}"
+            out += [f'{where}: no {k!r}' for k in ('skill', 'name', 'ranks') if not p.get(k)]
+            if not isinstance(p.get('always'), bool) or p['always'] == bool(p.get('seconds')):
+                out.append(f'{where}: needs always, and seconds only when it is false')
+            if p.get('counted', True) and not p.get('always') and not p.get('by') or not p.get('counted', True) and not p.get('note'):
+                out.append(f'{where}: needs by, or counted false with a note')
+            for level in p.get('levels', []):
+                out += gives_problems(where, level.get('gives'))
+            if p.get('levels') and any(p['levels'][-1][k] != p[k] for k in ('gives', 'seconds')):
+                out.append(f'{where}: gives and seconds must be those of the highest level')
+            game = _load(os.path.join(RESEARCH, spec, 'game-skills.json'))['skills'] if p.get('by') else {}
+            out += [f'{where}: by names {n}, not a skill of the spec' for n in p.get('by', {}) if n not in game]
+            out += gives_problems(where, p.get('gives'))
     ids = [z['id'] for z in zones['zones']]
     if len(set(ids)) != len(ids) or zones.get('default') not in ids:
         out.append('damage/zones.json: ids must differ, and default must be one of them')

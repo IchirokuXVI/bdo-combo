@@ -1,4 +1,4 @@
-# Research data files: combos.json, skills.json, buffs.json, zones.json, parameters.json, layouts.json, skill-classes.json and skill-tooltips.json
+# Research data files: combos.json, skills.json, buffs.json, class-passives.json, zones.json, parameters.json, layouts.json, skill-classes.json and skill-tooltips.json
 
 Status: accepted
 Last updated: 2026-12-24
@@ -18,6 +18,7 @@ written (marked **added**). Links are many-to-many:
 | [`../docs/research/ninja-succession/combos.json`](../docs/research/ninja-succession/combos.json) | Succession Ninja skill codes, strings, openers, combos, loops, community combos |
 | [`../docs/research/ninja-succession/skills.json`](../docs/research/ninja-succession/skills.json) | Succession Ninja skill data: hits, crit bonus, cooldowns, inputs, frames, link pairs, effects |
 | [`../docs/research/damage/buffs.json`](../docs/research/damage/buffs.json) | Black Spirit's Rage and the class buff of each class and spec: what each gives |
+| [`../docs/research/damage/class-passives.json`](../docs/research/damage/class-passives.json) | The passives of each class and spec that change a skill's percent: critical hits, special attack damage, attack and casting speed |
 | [`../docs/research/damage/zones.json`](../docs/research/damage/zones.json) | Zones: the monsters' damage reduction, the AP cap, the recommended total AP |
 | [`../docs/research/damage/parameters.json`](../docs/research/damage/parameters.json) | What the Parameters view counts: more zones, items, lightstone sets, add-ons, levels. The app does not read it yet |
 | [`../docs/research/ui-layout/layouts.json`](../docs/research/ui-layout/layouts.json) | Built-in UI layouts of every class, and the links between layouts and combos |
@@ -140,7 +141,7 @@ and that numbers are numbers.
 
 ### What a buff gives
 
-An object, used by `effects` here and by `buffs.json`. Only what the buff has.
+An object, used by `effects` here, by `buffs.json` and by `class-passives.json`. Only what the buff has.
 
 | field | values |
 |---|---|
@@ -173,6 +174,32 @@ A class buff, written by
 | `source` | source ids |
 | `choice` | `unverified` until the owner agrees that this is the class buff, then `owner, <date>`. Edited by hand; `--write` keeps it |
 
+## class-passives.json
+
+Research and sources:
+[class-passives.md](../docs/research/damage/class-passives.md). Written by
+[`game_files_passives.py`](../scripts/research/game_files_passives.py)
+(`--write`; `--check` compares it again), not by hand. The app does not read
+it yet; how it is to count them is
+[decision 0060](decisions/0060-class-passives-in-a-combo.md) (`proposed`).
+
+`specs`: every class and spec folder → a list of its passives that change a
+skill's percent, empty when it has none. What else a passive gives, AP among it,
+is not in it.
+
+| field | required | values |
+|---|---|---|
+| `skill`, `name` | yes | the number and name of its last rank |
+| `ranks` | yes | how many ranks it has |
+| `gives` | yes | what all its ranks give together, at the most |
+| `always` | yes | `true`: always on. `false`: for a time |
+| `seconds` | when not `always` | how long it lasts, at the highest level |
+| `levels` | when uses of its skills stack | each level, lowest first: `gives`, `seconds` |
+| `by` | when not `always`, unless `counted` is `false` | skill number → how many levels a use climbs (1 with no `levels`) |
+| `counted` | no | `false`: no figure counts it; `note` says why |
+| `when` | no | when it works, in words |
+| `note` | with `counted` | the reason |
+
 ## zones.json
 
 | field | required | values |
@@ -182,7 +209,7 @@ A class buff, written by
 | `zones` | yes | a list, by recommended AP: `id`, `name`, `reduction` (the monsters' damage reduction), `cap` (AP cap), `over_cap` (the share of AP over the cap that counts), `recommended_ap` (official recommended total) |
 
 Zones and buffs are data, so a patch that changes them changes these files and no
-code. `research_data.py` checks the shape of both.
+code. `research_data.py` checks the shape of these files.
 
 ## parameters.json
 

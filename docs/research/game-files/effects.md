@@ -176,7 +176,8 @@ and Alert Stance's two key lines were cut when saved.
 ## Passive attack speed
 
 Succession: Shadow of Darkness gives +3% attack speed (tooltip and buff), and
-Shining Blade +10%. Our notes count only the second.
+Shining Blade +10%. Our notes count only the second. Every class:
+[`class-passives.md`](../damage/class-passives.md).
 
 ## Not found or not checked
 
