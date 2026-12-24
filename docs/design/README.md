@@ -82,10 +82,10 @@ what we changed by hand, approved by the owner on 2026-12-24. Not built yet.
 Screens 88 to 90 are one skill with each of its three tabs, 91 is a skill with
 a value we changed, 92 a skill we left out, 93 the page "Our changes". Screen 94 is
 not a page of the app: it collects the states. On a phone the list (95) and
-the skill (96) are two pages; "Our changes" is not drawn for a phone, so the button in
-95 opens 93. The numbers were read from the game's files (client 3554, EU,
+the skill (96) are two pages; the phone page of "Our changes" is not approved
+yet, so the button in 95 opens 93. The numbers were read from the game's files (client 3554, EU,
 2026-12-24), except in 91: that the last three hits of Descending Current do
-2360% each is assumed. In 94, `[value]` stands for a value that does not exist yet.
+2360% each is assumed, for the mock only. In 94, `[value]` stands for a value that does not exist yet.
 
 The combos, layouts and numbers shown are examples. Some of them (Easy loop,
 Cancel loop and others) are no longer in the data. Real content comes from

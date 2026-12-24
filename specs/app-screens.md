@@ -840,8 +840,9 @@ Approved by the owner on 2026-12-24 with mocks 88 to 96. Not built yet. Where
 the values come from is in decisions
 [0047](decisions/0047-reading-the-game-files.md) to
 [0049](decisions/0049-times-and-links-from-the-game-files.md); how our own
-values go over them is in decision 0056 (accepted on 2026-12-24, on the branch
-`claude/game-data-storage-override-3b3684` until that is merged).
+values go over them is in
+[0056](decisions/0056-our-own-values-over-the-game-files.md). The numbers in
+the mocks are examples; the app reads the real ones from the data files.
 
 | Detail | Where |
 |---|---|
@@ -855,7 +856,7 @@ values go over them is in decision 0056 (accepted on 2026-12-24, on the branch
 | A cancel has its first frame, the hits landed by then, the frame after all hits, the start of the next skill, and its condition. A condition we cannot judge begins with "Not sure" | tabs |
 | Frames count 60 a second and are called estimated: they come from the files, not from footage | skill |
 | A changed value shows ours, the pencil, and "Read automatically: <value>" under it. A box under the figures says what was changed, why, both values and the source | skill |
-| A skill we left out shows why, the source, and a table beside the skill the app uses in its place. That skill has a line that links back. It shows on this page only, never in a combo or a layout | skill |
+| A skill we left out shows why, the source, and a table beside the skill the app uses in its place. That skill has a line that links back. The Skills page is the one place that shows it: no combo or layout offers it. Owner, 2026-12-24 | skill |
 | "See our 4 changes" beside the title opens "Our changes": the changed values, then the skills left out, over all classes. The number counts all classes. "Back to skills" returns | Skills, Our changes |
 | The texts never say that the game differs from its own files. They say that the automatic reading did not work out how the skill behaves, and that we corrected it by hand. Owner, 2026-12-24 | every text on a change |
 | On a phone the list and the skill are two pages; the cancels are rows, not a table | phone |
@@ -863,14 +864,8 @@ values go over them is in decision 0056 (accepted on 2026-12-24, on the branch
 
 ## Open questions
 
-- Skills, from mocks 88 to 96:
-  - The damage of the last three hits of Absolute: Descending Current (Ranger,
-    2866). The owner counted five hits; that the last three do 2360% each, as
-    mock 91 shows, is `unverified`.
-  - "Our changes" on a phone is not drawn.
-  - Decision 0056, point 7, says an ignored skill is offered nowhere. The
-    approved mocks list it on this page, marked, and nowhere else. The
-    record does not say this yet.
+- "Our changes" on a phone: drawn, not approved yet. In mock 95 its button
+  opens the wide page, 93.
 
 - A ready-made combo opened in the builder and saved: are its layouts
   assigned to the copy? For now no link is copied, because the steps may
