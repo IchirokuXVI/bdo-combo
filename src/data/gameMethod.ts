@@ -20,7 +20,7 @@ import type {
   GameSkill,
   GameSkillsFile,
 } from './gameSkills.ts'
-import { specFolder } from './gameSkills.ts'
+import { landingHits, specFolder } from './gameSkills.ts'
 import { routeTime } from './gameTimes.ts'
 import type { ComboSource } from './researchData.ts'
 import { BUFFS, type Gives } from './skillData.ts'
@@ -83,7 +83,7 @@ function linesOf(skill: GameSkill): number[] {
   const promised = new Map<number, number>()
   for (const [percent, hits] of skill.damage) promised.set(percent, (promised.get(percent) ?? 0) + hits)
   for (const { pieces } of Object.values(skill.starts)) {
-    const hits = pieces.flatMap((piece) => piece.hits ?? [])
+    const hits = pieces.flatMap(landingHits)
     const plain = hits.every((hit) => !hit.percent && hit.line >= 1 && hit.line <= tooltip.length)
     if (!plain || hits.length !== skill.tooltip_hits) continue
     // A line the tooltip repeats is in `damage` once: a percentage may have more hits than promised, never fewer.
@@ -102,7 +102,7 @@ export function attackDamages(skill: GameSkill, pieces: readonly GamePiece[], li
   const oneEnemy = skill.hits_check?.includes('on one enemy') ?? false
   let aimed = false
   return pieces
-    .flatMap((piece) => piece.hits ?? [])
+    .flatMap(landingHits)
     .map((hit) => {
       const again = hit.aimed && aimed
       aimed ||= hit.aimed === true
@@ -151,19 +151,19 @@ export function gameSource(file: GameSkillsFile): MethodSource {
     const hits: Landed[] = []
     const added: Omit<Landed, 'buffs'>[] = []
     const onHit = new Set<number>()
-    for (const [piece, { hits: own = [], passive_hits: passive = [] }] of route.pieces.entries()) {
-      for (const hit of own) {
+    for (const [piece, part] of route.pieces.entries()) {
+      for (const hit of landingHits(part)) {
         // The buffs of a hit with its own damage are those of another skill's list.
         const buffs = hit.percent ? [] : (hit.buffs ?? [])
         for (const place of [...buffs, ...(hit.percent ? [] : (hit.pvp ?? []))]) onHit.add(place)
         hits.push({ piece, frame: hit.frame, damage: damages[hits.length], buffs })
       }
-      for (const hit of passive) {
+      for (const hit of part.passive_hits ?? []) {
         // One that needs a condition nobody could judge is left out.
         if (hit.needs === undefined) added.push({ piece, frame: hit.frame, damage: sum(hit.percent) })
       }
     }
-    const counted = !oneEnemy && route.pieces.every((piece) => (piece.hits ?? []).every((hit) => !hit.percent))
+    const counted = !oneEnemy && route.pieces.every((piece) => landingHits(piece).every((hit) => !hit.percent))
     const together =
       counted && hits.length === skill.tooltip_hits && hits.length === tooltipHits(skill.damage)
         ? tooltipDamage(skill.damage)

@@ -181,6 +181,7 @@
     position: static;
     display: block;
     padding-bottom: var(--height-timeline-bar-phone);
+    background: var(--color-panel) content-box;
   }
 }
 
@@ -190,13 +191,15 @@
   padding: 0 var(--space-8);
 }
 
+// Outside its bar the text breaks the lines behind it (mocks 91 and 96).
 .text.before {
-  left: 0;
   right: calc(100% - var(--at));
+  max-width: var(--at);
   padding: 0 var(--space-8);
-  text-align: right;
+  background: var(--color-panel) content-box;
 
   @include phone {
+    max-width: 100%;
     padding: 0 0 var(--height-timeline-bar-phone);
     text-align: left;
   }

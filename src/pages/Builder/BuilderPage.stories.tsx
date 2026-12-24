@@ -243,15 +243,15 @@ export const OnlySkillsWithNoTimings = meta.story({
 
 /**
  * Mock 66: Kunoichi has no combos.json: skills by name, only "Skills", and
- * no strings. Its times come from the game's files, so Checks is there.
+ * no strings. Its times come from the game's files, so Checks is there, and
+ * the skills from the first that cannot follow are grey.
  */
 export const AClassWithNoData = meta.story({
   name: 'A class with no strings',
   args: {
     initial: {
       ...emptyBuilder({ class: 'Kunoichi', spec: 'Awakening' }),
-      // In an order the game's files allow: no skill is grey.
-      steps: fromSeq('3110 2142 2128 2127 2120'),
+      steps: fromSeq('2142 3110 2128 2127 2120'),
       loop: true,
     },
   },

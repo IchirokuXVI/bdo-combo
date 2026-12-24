@@ -504,7 +504,7 @@ given when the skill is used.
 
 | field | required | values |
 |---|---|---|
-| `frame` | yes | the frame it lands |
+| `frame` | yes | the frame it lands. After the `end` of its piece: it never lands, and no way out counts it (6 skills, such as Lunar Dash) |
 | `line` | yes | which damage line: n is the n-th different percentage of `damage`. 255: none; it does the damage of `percent`, or only gives a buff |
 | `percent` | no | a list: damage the attack carries itself, in place of a line |
 | `version` | no | Wukong: the skill number of `versions` whose damage it does |

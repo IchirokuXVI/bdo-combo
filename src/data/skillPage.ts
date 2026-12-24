@@ -4,6 +4,7 @@
 // attack is the DPS method's (`gameMethod.ts`). No component works any of it out.
 import { givesText } from './format.ts'
 import { attackDamages } from './gameMethod.ts'
+import { landingHits } from './gameSkills.ts'
 import type {
   GameBuff,
   GameChange,
@@ -217,7 +218,7 @@ function routesOf(skill: GameSkill): NamedRoute[] {
   return skill.continues ? [...starts, { id: HELD, label: 'Key held', route: skill.continues }] : starts
 }
 
-const hitsOf = (route: GameRoute) => route.pieces.flatMap((piece) => piece.hits ?? [])
+const hitsOf = (route: GameRoute) => route.pieces.flatMap(landingHits)
 const frames = (time: number) => Math.round(time)
 
 /** "Start 2 of 3", "Its only start": the start `id` of a skill. */
@@ -226,16 +227,19 @@ function startOf(skill: GameSkill | undefined, id: string): string {
   return ids.length <= 1 ? 'Its only start' : `Start ${ids.indexOf(id) + 1} of ${ids.length}`
 }
 
-/** A condition nobody could judge, in words; never the file's own text. */
+/** The conditions nobody could judge, all of them needed, in words; never the file's own text. */
+const conditionsText = (raw: readonly string[], file: GameSkillsFile) =>
+  `Not sure: ${[...new Set(raw.map((one) => conditionText(one, file)))].join(', ')}`
+
 function conditionText(raw: string, file: GameSkillsFile): string {
   const learned = /^not learned\((\d+)/.exec(raw)?.[1]
   if (learned) {
     const name = file.skills[learned]?.name || file.ignored[learned]?.name
-    return `Not sure: only while ${name || `skill ${learned}`} is not learned`
+    return `only while ${name || `skill ${learned}`} is not learned`
   }
-  if (/\brage\b/.test(raw)) return "Not sure: needs Black Spirit's Rage"
-  if (/\bendurance\b/.test(raw)) return 'Not sure: needs stamina'
-  return 'Not sure: needs something we could not read'
+  if (/\brage\b/.test(raw)) return "needs Black Spirit's Rage"
+  if (/\bendurance\b/.test(raw)) return 'needs stamina'
+  return 'needs something we could not read'
 }
 
 export type Cancel = {
@@ -290,7 +294,7 @@ function cancelOf(
     loses: first[3] < total,
     afterHits: after && frames(routeTime(route.pieces, attackSpeed, after)),
     start: startOf(file.skills[into], first[2]),
-    condition: first[4]?.[0] === undefined ? undefined : conditionText(first[4][0], file),
+    condition: first[4] && conditionsText(first[4], file),
   }
 }
 
@@ -380,12 +384,25 @@ function played(route: GameRoute, attackSpeed: number) {
     const from = at
     const lasts = pieceTime(piece, piece.end, attackSpeed)
     at += lasts
-    const hits = (piece.hits ?? []).map((hit) => from + pieceTime(piece, hit.frame, attackSpeed))
+    const hits = landingHits(piece).map((hit) => from + pieceTime(piece, hit.frame, attackSpeed))
     return { piece, from, to: at, lasts, hits }
   })
 }
 
 export type HitRow = { no: number; damage: string; frame: number; gives: string }
+
+/**
+ * Whether the damage lines of the attacks add up to the tooltip's damage
+ * wherever a route has as many attacks as the tooltip has hits. Else the
+ * files do not say which hit does which damage, only what all do together.
+ */
+const linesAddUp = (skill: GameSkill) =>
+  routesOf(skill).every(({ route }) => {
+    const hits = hitsOf(route)
+    if (hits.length !== totalHits(skill.damage) || hits.some((hit) => hit.percent)) return true
+    const together = attackDamages(skill, route.pieces).reduce((sum, damage) => sum + damage, 0)
+    return Math.abs(together - totalDamage(skill.damage)) < 0.5
+  })
 
 /** The hits of a route, when each has a damage and a frame of its own. */
 function hitRows(skill: GameSkill, route: GameRoute, landing: readonly number[]): HitRow[] {
@@ -393,7 +410,8 @@ function hitRows(skill: GameSkill, route: GameRoute, landing: readonly number[])
     countable(skill) &&
     skill.hits_under === undefined &&
     skill.versions === undefined &&
-    !skill.hits_check?.startsWith('NO')
+    !skill.hits_check?.startsWith('NO') &&
+    linesAddUp(skill)
   if (!known) return []
   const damages = attackDamages(skill, route.pieces)
   return hitsOf(route).map((hit, i) => ({
@@ -431,7 +449,7 @@ function pieceRows(route: GameRoute, attackSpeed: number): PieceRow[] {
     animation: `${plain(piece.start)} to ${plain(piece.end)}`,
     speed: times(piece.speed),
     changes: (piece.changes ?? []).map(changeText).join(', ') || 'None',
-    hits: (piece.hits ?? []).map((hit) => plain(hit.frame)).join(', ') || 'None',
+    hits: landingHits(piece).map((hit) => plain(hit.frame)).join(', ') || 'None',
     attackSpeed: piece.scales ? 'Yes' : 'No',
     begins: frames(from),
     lasts: frames(lasts),

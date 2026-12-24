@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import hashashinFile from '../../docs/research/hashashin-succession/game-skills.json'
+import kunoichiFile from '../../docs/research/kunoichi-awakening/game-skills.json'
 import tamerFile from '../../docs/research/tamer-awakening/game-skills.json'
 import { scoreCombo, sourceData } from './dpsMethod.ts'
 import { gameSource } from './gameMethod.ts'
@@ -47,6 +48,15 @@ describe('a class from the game\'s files', () => {
     //   5679 x 1 x 2.795 = 15872.805, not 5679 x 2 x 2.795 = 31745.61
     const result = scoreCombo(own('2741 2916'), data(tamerFile, 'tamer-awakening'))
     expect(result.steps[0].damage).toBeCloseTo(15872.805, 3)
+  })
+
+  it('does not count attacks the files list after the end of their piece', () => {
+    // Kunoichi Awakening: Lunar Dash (2142) is "2900% x1, 2900% x2", critical
+    // +50%. Its second piece ends at frame 1 and has attacks at 1, 6 and 11:
+    // only the first lands, with the two of the last piece, 3 as the tooltip says.
+    //   2900 x 3 x 2.795 = 24316.5, not 2900 x 5 x 2.795 = 40527.5
+    const result = scoreCombo(own('2142'), data(kunoichiFile, 'kunoichi-awakening'))
+    expect(result.steps[0].damage).toBeCloseTo(24316.5, 3)
   })
 
   it('breaks where the files give no way out into the next skill', () => {

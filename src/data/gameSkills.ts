@@ -45,6 +45,14 @@ export type GameHit = {
   aimed?: true
 }
 
+/**
+ * The attacks of a piece that land, in playing order. The files also list
+ * some after the frame the piece ends at: those are never played, and no way
+ * out counts them (`landed_before` in scripts/research/game_files_lib.py).
+ */
+export const landingHits = (piece: GamePiece): readonly GameHit[] =>
+  (piece.hits ?? []).filter((hit) => hit.frame <= piece.end)
+
 /** An attack a Succession passive adds to a piece, on top. */
 export type GamePassiveHit = {
   frame: number

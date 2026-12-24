@@ -362,6 +362,8 @@ above. What differs is below; it follows
 **Hits.** `base` of a use is the sum over the attacks it has landed
 (decision 0048, point 5): the first n attacks of the route in playing order,
 n being the number its way out gives; all of them when it plays to its end.
+An attack whose frame is after the `end` of its piece never lands and is not
+one of them.
 
 | An attack | Does |
 |---|---|

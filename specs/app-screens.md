@@ -894,7 +894,7 @@ works it all out.
 | Of the damage in PvP | the tooltip line "N% damage in PvP only"; no figure without that line |
 | Effects | the lines of `tooltip`, in its order; "->" is written "then" |
 | Icon | from `skill-tooltips.json`; without one, the skill number |
-| Table of hits | the attacks of the start shown, the damage as the DPS method gives it. No table when the attacks cannot be told apart: more of them than hits on one enemy, damage of another skill, of a stronger version, or a `hits_check` that starts with `NO` |
+| Table of hits | the attacks of the start shown, the damage as the DPS method gives it. No table when the attacks cannot be told apart: more of them than hits on one enemy, damage of another skill, of a stronger version, a `hits_check` that starts with `NO`, or as many attacks as the tooltip has hits whose lines add up to another damage (Prime: Divider IV) |
 | Hits landed, when the files have more attacks than hits on one enemy | "None", "Some" or "All" in place of "0 of 2" |
 | What a hit or a buff gives | `gives`; crowd control (type 14) by its kind; else "Not known: effect type 31" |
 | When a buff is given | by the hits that name it; "On use" when no hit does, and "Not known" for crowd control no hit names |
@@ -902,7 +902,7 @@ works it all out.
 | Attack speed | 0 to +80%, in steps of 1; it stays when another skill opens |
 | Cancels from | one row for each start of the other skill, "Key held" included; the count is of different skills |
 | After all hits, with no way out there | a dash |
-| Conditions | "Not sure: only while <skill> is not learned", "needs Black Spirit's Rage", "needs stamina"; any other: "needs something we could not read" |
+| Conditions | "Not sure: only while <skill> is not learned", "needs Black Spirit's Rage", "needs stamina"; any other: "needs something we could not read". A cancel that needs several names them all, with a comma between |
 | A source | `user, <date>` reads "Our test in the game, <date>"; a link reads "Patch notes, read <date>" |
 | Not shown | `form`, `summons`, `passive_hits`, and the stronger `versions` of Wukong's skills: no mock draws them |
 
