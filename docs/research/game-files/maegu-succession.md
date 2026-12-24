@@ -13,8 +13,8 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 |---|---|
 | active skills | 43 |
 | with damage | 29 |
-| hits explained | 28 |
-| hits not explained | 1 |
+| hits explained | 29 |
+| hits not explained | 0 |
 | with ways into other skills | 29 |
 | starts | 50 |
 | pairs "start of A into B" with a way in | 1131 |
@@ -30,7 +30,7 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 541 the same; 0 only in the game, 0 only in ours |
 | key lines | 159 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 27 in both; 2 only here, 31 only in ours |
-| hits against the tooltip | 15 same; 5 same, with a key held or pressed; 4 same, with every max used; 3 same, line by line; 1 not explained; 1 each tooltip line alone |
+| hits against the tooltip | 15 same; 5 same, with a key held or pressed; 4 same, with every max used; 3 same, line by line; 1 within the tooltip's max, on one enemy; 1 each tooltip line alone |
 | the time rule against the lengths stored in the class's file | 4488 of 4492 directly, 4 more when counted in steps of 1/100 s; 45 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 38405 of 136772: kind 21 37765, word 216 569, word 75 71 |
 
@@ -71,7 +71,6 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 7340 | Twirling Foxflare IV | damage only in ours | | in the awakening window and costs skill points; the files do not say whether Succession can have it |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
 | 7361 | Foxtail Fans Mastery V | damage only here | | in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out |
-| 7251 | Prime: Fan of Flames | hits | tooltip 2019% x1; found 2019%: 5 | **unexplained** |
 
 Conditions that could not be judged, by the pairs that need them: `kind21?(1,0,0)` 93; `not learned(7388)` 45.
 
@@ -88,7 +87,7 @@ Rage skills ("Black Spirit: ..."), not in this data: 7313 Black Spirit: Heavenwa
 
 ## Notes
 
-- Prime: Fan of Flames has 5 attacks at one moment, with different reach and position; the tooltip promises 1 hit, 3 at most. How many of them can reach one enemy is not found in the files: `unverified`.
+- Prime: Fan of Flames has 5 attacks at one moment for the tooltip's 1 hit, 3 at most. The count for one enemy leaves out the attacks marked `extra` (effects.md, "How many attacks reach one enemy"): 3. Not tried in the game.
 
 ## Skills with damage
 
@@ -108,7 +107,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 7247 | Petal Snare | 9 | 3201% x2, 3201% x2, 2686% x2 | same | 271 |
 | 7248 | Constricting Charm | 15 | 4969% x2, 4969% x2 | same | 285 |
 | 7249 | Spirit Sparks | 15 | 1682% x2, 4206% x2, 5888% x2 | same | 319, 242 |
-| 7251 | Prime: Fan of Flames | 8 | 2019% x1 | not explained | 215 |
+| 7251 | Prime: Fan of Flames | 8 | 2019% x1 | within the tooltip's max, on one enemy | 215 |
 | 7252 | Prime: Nukduri Dance | 12 | 7370% x3 | same | 266 |
 | 7280 | Prime: Heavenward Dance | 7 | 4002% x1, 6003% x2 | same, with every max used | 308, 296 |
 | 7281 | Prime: Bared Claws | 4 | 2058% x2, 4116% x1 | same, with every max used | 138, 129 |
