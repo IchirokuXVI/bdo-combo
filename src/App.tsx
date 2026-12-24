@@ -90,9 +90,10 @@ export default function App() {
         <Route path="/layout/:id" element={<ComboRoute kind="layout" />} />
         <Route path="/library" element={<LibraryRoute />} />
         <Route path="/saved/:id" element={<SavedRoute />} />
-        <Route path="/builder" element={<BuilderRoute />} />
-        {/* The Parameters tab of the builder, which is not built yet. */}
-        <Route path="/builder/parameters" element={<BuilderRoute />} />
+        {/* One route for both tabs: the builder keeps its combo and Undo between them. */}
+        <Route path="/builder" element={<BuilderRoute />}>
+          <Route path="parameters" element={null} />
+        </Route>
         <Route path="/skills" element={<SkillsRoute />} />
         <Route path="/skills/changes" element={<OurChangesRoute />} />
         <Route path="*" element={<Navigate to="/" replace />} />

@@ -21,12 +21,15 @@ import {
 } from '../../components/SaveDialog/SaveDialog.tsx'
 import { SelectField } from '../../components/SelectField/SelectField.tsx'
 import { SelectedSkillBar } from '../../components/SelectedSkillBar/SelectedSkillBar.tsx'
+import { SkillIcon } from '../../components/SkillIcon/SkillIcon.tsx'
 import { StableLabel } from '../../components/StableLabel/StableLabel.tsx'
+import { Tabs } from '../../components/Tabs/Tabs.tsx'
 import { TextField } from '../../components/TextField/TextField.tsx'
 import { Toggle } from '../../components/Toggle/Toggle.tsx'
 import { emptyBuilder, type KeptBuilder } from '../../data/builderKept.ts'
 import {
   breakMessage,
+  buffName,
   builderChecks,
   effectName,
   givesText,
@@ -41,13 +44,15 @@ import {
 import { CLASS_SPECS, type ClassSpec } from '../../data/classes.ts'
 import {
   addSkills,
+  buildingOptions,
+  comboOf,
   matchesSearch,
   moveSkill,
   placeWaits,
   removeSkill,
   removeWait,
   saveProblem,
-  scoreBuilding,
+  scoreBuilt,
   skillPicks,
   stringPicks,
   withoutWaits,
@@ -55,13 +60,22 @@ import {
   type Pick as Entry,
   type SaveProblem,
 } from '../../data/comboBuilder.ts'
-import type { MethodOptions } from '../../data/dpsMethod.ts'
+import {
+  ADD_ON_SKILLS,
+  monsterLine,
+  speedMessage,
+  speedsText,
+  type BuilderOptions,
+  type ScoredClass,
+} from '../../data/comboFigures.ts'
 import { methodDataOf } from '../../data/gameMethod.ts'
-import { specKey, useGameSkills, withoutIgnored } from '../../data/gameSkills.ts'
+import { specFolder, specKey, useGameSkills, withoutIgnored } from '../../data/gameSkills.ts'
+import { stepNames, type Parameters as UserParameters } from '../../data/parameters.ts'
 import { sourceFor, type ComboSource } from '../../data/researchData.ts'
 import { useSkillInfo } from '../../data/skillInfo.ts'
 import { classSkills, loadSkillTable, type SkillTable } from '../../data/skillVersions.ts'
 import styles from './BuilderPage.module.scss'
+import { ParametersTab, type TabCombo } from './ParametersTab.tsx'
 
 /** What Undo brings back (decision 0040, point 3). */
 type Snapshot = Pick<KeptBuilder, 'steps' | 'loop' | 'waits'>
@@ -92,12 +106,27 @@ export type BuilderSaving = {
   ) => { from: string } | { notSaved: NotSavedReason }
 }
 
+/** The two tabs of the builder, under the panel with the figures (mock 98). */
+export type BuilderTab = 'combo' | 'parameters'
+
 export type BuilderPageProps = {
   /** The combo as it was kept in this browser, opened from a page, or an empty one. */
   initial: KeptBuilder
   /** Called after every change, to keep the combo in this browser. */
   onKeep: (kept: KeptBuilder) => void
   saving: BuilderSaving
+  /**
+   * What the user set in the Parameters tab: every figure is worked out
+   * with it (decision 0058, point 10). The route keeps it; a story passes
+   * it from outside, never from the browser's storage.
+   */
+  parameters: UserParameters
+  /** Called with the parameters as they are after each change in the Parameters tab. */
+  onParameters: (parameters: UserParameters) => void
+  /** The tab shown. The route takes it from the address, so the navbar's link opens it too. */
+  tab: BuilderTab
+  /** Called with the tab the user chooses. */
+  onTab: (tab: BuilderTab) => void
   /** Where the classes with research are. */
   sources?: readonly ComboSource[]
   /** The table of every skill, for a class without research. */
@@ -108,6 +137,7 @@ const classValue = (of: ClassSpec) => `${of.class}|${of.spec}`
 const className = (of: ClassSpec) => `${of.class}, ${of.spec}`
 const NO_STEPS: readonly BuildStep[] = []
 const NO_CLASSES: readonly string[] = []
+const NO_SKILLS: ScoredClass['skills'] = {}
 const CLASS_OPTIONS = CLASS_SPECS.map((of) => ({
   value: classValue(of),
   label: className(of),
@@ -123,15 +153,45 @@ const SAVE_REASONS: Record<SaveProblem, string> = {
 const SAVE_LABELS = ['Save combo', 'Save changes', 'Saved']
 
 /**
- * The combo builder (decisions 0016, 0039 and 0040; mocks 5, 20 to 22 and
- * 60 to 68): the combo with its figures and its checks, the strings and
- * skills that can be added, Undo, Reset combo and Save. Every figure and
- * every rule comes from `comboBuilder.ts`; this page only keeps the state.
+ * What the builder adds to the parameters for the combo being built: "Buff
+ * damage bonus", and the effects already up, which a loop does not have.
+ * What is as on a first visit is left out, so the combo is scored once for
+ * the panel, the Parameters tab and the saving rule.
+ */
+function builderExtra(
+  bonus: boolean,
+  effectsUp: KeptBuilder['effectsUp'],
+  loop: boolean,
+): BuilderOptions {
+  const extra: BuilderOptions = {}
+  if (!bonus) extra.bonus = false
+  if (loop) return extra
+  const up: Record<string, number> = {}
+  for (const [code, effect] of Object.entries(effectsUp)) {
+    const seconds = Number(effect.seconds)
+    if (effect.up && effect.seconds.trim() !== '' && seconds > 0) up[code] = seconds
+  }
+  if (Object.keys(up).length > 0) extra.effectsUp = up
+  return extra
+}
+
+/**
+ * The combo builder (decisions 0016, 0039, 0040 and 0058; mocks 5, 20 to
+ * 22, 60 to 68, 98, 101, 103 and 112): the panel with the combo's figures,
+ * then two tabs. Combo has the steps and their checks, the strings and
+ * skills that can be added; Parameters has what the user set once for every
+ * combo. Undo, Reset combo and Save are in the header. Every figure and
+ * every rule comes from `comboBuilder.ts`, worked out with the parameters;
+ * this page only keeps the state.
  */
 export function BuilderPage({
   initial,
   onKeep,
   saving,
+  parameters,
+  onParameters,
+  tab,
+  onTab,
   sources,
   loadTable = loadSkillTable,
 }: BuilderPageProps) {
@@ -221,18 +281,28 @@ export function BuilderPage({
 
   useEffect(() => onKeep({ ...kept, steps }), [kept, steps, onKeep])
 
-  const optionsFor = (loop: boolean): MethodOptions => {
-    if (loop) return { bonus: kept.bonus }
-    const effectsUp: Record<string, number> = {}
-    for (const [code, effect] of Object.entries(kept.effectsUp)) {
-      const seconds = Number(effect.seconds)
-      if (effect.up && effect.seconds.trim() !== '' && seconds > 0) effectsUp[code] = seconds
-    }
-    return { bonus: kept.bonus, effectsUp }
-  }
-  const options = optionsFor(kept.loop)
-  const result =
-    data && steps.length > 0 ? scoreBuilding(steps, kept.loop, data, options) : undefined
+  // The class and spec of the combo: it names the class buff, the passives
+  // and the add-on rows, also for a class with no combos.json.
+  const folder = specFolder(kept)
+  const codes = researched ? source.file.skills : NO_SKILLS
+  const of: ScoredClass = useMemo(() => ({ folder, skills: codes }), [folder, codes])
+  const extra = useMemo(
+    () => builderExtra(kept.bonus, kept.effectsUp, kept.loop),
+    [kept.bonus, kept.effectsUp, kept.loop],
+  )
+  // With the user's parameters. When their attack speed is too fast, the
+  // figures and the steps are those at the highest speed that works
+  // (decision 0058, point 15).
+  const scored =
+    data && steps.length > 0
+      ? scoreBuilt(steps, kept.loop, data, parameters, of, extra)
+      : undefined
+  const result = scored?.result
+  // The lists and the written waits, at the attack speed of the figures shown.
+  const options = useMemo(
+    () => buildingOptions(parameters, of, extra, scored),
+    [parameters, of, extra, scored],
+  )
   const nameOf = (code: string) => skills?.nameOf(code) ?? code
 
   /**
@@ -241,8 +311,10 @@ export function BuilderPage({
    */
   function change(next: Snapshot, said: string, select?: number, place = true) {
     let placed = next.steps
+    const nextExtra = builderExtra(kept.bonus, kept.effectsUp, next.loop)
     if (place && next.waits && data) {
-      placed = placeWaits(next.steps, next.loop, data, optionsFor(next.loop))
+      const at = buildingOptions(parameters, of, nextExtra, scored)
+      placed = placeWaits(next.steps, next.loop, data, at)
     }
     setHistory((now) => [...now, { steps, loop: kept.loop, waits: kept.waits }])
     setKept((now) => ({ ...now, ...next, steps: placed }))
@@ -252,11 +324,11 @@ export function BuilderPage({
     // The first wait the builder wrote for this change (mock 63).
     const at = placed.findIndex((step, i) => step.wait && !next.steps[i]?.wait)
     if (at >= 0 && data) {
-      const scored = scoreBuilding(placed, next.loop, data, optionsFor(next.loop))
-      const written = waitMessage(at + 1, scored.steps[at].wait ?? 0)
+      const after = scoreBuilt(placed, next.loop, data, parameters, of, nextExtra).result
+      const written = waitMessage(at + 1, after.steps[at].wait ?? 0)
       // On a loop's first step with a time it is the wait back to the start.
       const message =
-        at === restartStep(scored, next.loop)
+        at === restartStep(after, next.loop)
           ? { ...written, title: 'A wait was added before the loop starts again.' }
           : written
       setNotice(message)
@@ -342,6 +414,9 @@ export function BuilderPage({
     setStatus(`Class changed to ${className(of)}`)
   }
 
+  // A combo with a DPS shows the row of mock 98; one with none shows what
+  // it showed before: the number of skills (decision 0039, point 7).
+  const withDps = scored !== undefined && scored.result.dps !== undefined
   const figures: Figures = result
     ? {
         dps: result.dps,
@@ -350,8 +425,19 @@ export function BuilderPage({
         timed: result.timed,
         skills: steps.length,
         counted: result.break ? result.counted : undefined,
+        ...(withDps && {
+          attackSpeed: speedsText(scored.speeds),
+          // Only when the user gave both AP and monster (decision 0058, point 11).
+          damagePerSecond: scored.damage ? result.damagePerSecond : undefined,
+          passDamage: scored.damage ? result.passDamage : undefined,
+          firstPassDps: result.firstPass?.dps,
+        }),
       }
     : { timed: false, skills: steps.length }
+  const speed =
+    withDps && data
+      ? speedMessage(scored, { skill: nameOf, buff: (code) => buffName(code, data, steps) })
+      : undefined
 
   const message = result && skills && breakMessage(result, kept.waits, skills)
   const shown = message ?? notice
@@ -369,7 +455,7 @@ export function BuilderPage({
   const stringRows = rowsOf(strings)
   const singleRows = singles ? rowsOf(singles) : []
 
-  const problem = saveProblem(steps, kept.loop, data)
+  const problem = saveProblem(steps, kept.loop, data, parameters, of)
   // Nothing to save: just saved, or a saved combo with no change. Nothing is
   // written then, so its record keeps what the builder does not hold.
   const nothingToSave =
@@ -412,6 +498,142 @@ export function BuilderPage({
   // A combo with a time for no step shows the number of skills only
   // (decision 0039, point 7). The empty combo is drawn as mock 60.
   const timed = data !== undefined && (steps.length === 0 || (result?.untimed ?? 0) < steps.length)
+
+  // What each tick and add-on adds is worked out for this combo. None for an
+  // empty builder, or a combo with no figures.
+  const tabCombo: TabCombo | undefined = useMemo(
+    () => (data && withDps ? { input: comboOf(steps, kept.loop), data, extra } : undefined),
+    [data, withDps, steps, kept.loop, extra],
+  )
+  // The icon of a skill that takes add-ons: the planner's number names the
+  // skill, and the first of its steps with an icon draws it.
+  const addOnIcon = (no: number) => {
+    const skill = ADD_ON_SKILLS.classes[folder]?.find((one) => one.no === no)
+    if (!skill || !skills) return undefined
+    for (const code of stepNames(codes)(skill)) {
+      const src = skills.iconOf(code)
+      if (src) return <SkillIcon code={code} src={src} size="fill" />
+    }
+    return undefined
+  }
+
+  const comboTab = (
+    <>
+      <section aria-label="Steps of your combo" className={styles.combo}>
+        <div className={styles.switches}>
+          <Toggle
+            label="Loop"
+            checked={kept.loop}
+            onChange={(loop) => change(snapshot({ loop }), loop ? 'Loop on' : 'Loop off', selected)}
+          />
+          {timed && (
+            <Toggle
+              label="Allow waits"
+              checked={kept.waits}
+              onChange={(waits) =>
+                change(
+                  snapshot({ waits, steps: waits ? steps : withoutWaits(steps) }),
+                  waits ? 'Waits allowed' : 'Waits off: every wait removed',
+                  selected,
+                )
+              }
+            />
+          )}
+        </div>
+        <SelectedSkillBar
+          title={
+            shownStep && shownAt !== undefined
+              ? `${shownAt + 1}. ${nameOf(shownStep.skill)}`
+              : undefined
+          }
+          text={shownStep && shownAt !== undefined && skills ? shownText(shownAt) : undefined}
+          canEarlier={shownAt !== undefined && shownAt > 0}
+          canLater={shownAt !== undefined && shownAt < steps.length - 1}
+          onEarlier={() => selected !== undefined && move(selected, selected - 1)}
+          onLater={() => selected !== undefined && move(selected, selected + 1)}
+          onRemove={() => selected !== undefined && remove(selected)}
+          drop={drag.state === 'none' ? undefined : drag.state === 'over-remove' ? 'over' : 'ready'}
+          removeRef={removeRef}
+        />
+        <ComboStrip
+          steps={skills ? stripSteps(steps, result, skills) : []}
+          loop={kept.loop}
+          selected={selected}
+          onSelect={setSelected}
+          onMove={move}
+          onRemove={remove}
+          onRemoveWait={(at) =>
+            change(snapshot({ steps: removeWait(steps, at) }), 'Wait removed', selected, false)
+          }
+          removeTarget={removeRef}
+          onDragChange={(state, from) => setDrag({ state, from })}
+        />
+        {shown && (
+          <p className={message ? `${styles.message} ${styles.problem}` : styles.message}>
+            <strong>{shown.title}</strong> {shown.text}
+          </p>
+        )}
+      </section>
+      <div className={styles.columns}>
+        <div className={styles.lists}>
+          <div className={styles.search}>
+            <TextField
+              label={researched ? 'Search strings and skills' : 'Search skills'}
+              value={search}
+              onChange={setSearch}
+            />
+          </div>
+          {!skills ? (
+            <p className={styles.loading}>Loading the skills of {className(kept)}…</p>
+          ) : (
+            <>
+              {researched && (
+                <>
+                  <h2 className={styles.heading}>Strings</h2>
+                  <Rows label="Strings" rows={stringRows} onAdd={add} />
+                </>
+              )}
+              <h2 className={styles.heading}>{researched ? 'Single skills' : 'Skills'}</h2>
+              <Rows
+                label={researched ? 'Single skills' : 'Skills'}
+                rows={singleRows}
+                onAdd={add}
+              />
+            </>
+          )}
+        </div>
+        {timed && (
+          <aside aria-label="Buffs and checks" className={styles.side}>
+            <h2 className={styles.heading}>Buffs</h2>
+            <Toggle
+              label="Buff damage bonus"
+              help="Skills hit harder while a buff is up. These values are estimates, not measured in game."
+              checked={kept.bonus}
+              onChange={(bonus) => setKept((now) => ({ ...now, bonus }))}
+            />
+            <EffectsUp
+              effects={effects}
+              unavailable={kept.loop}
+              onChange={(code, up, seconds) =>
+                setKept((now) => ({
+                  ...now,
+                  effectsUp: { ...now.effectsUp, [code]: { up, seconds } },
+                }))
+              }
+            />
+            <h2 className={styles.heading}>Checks</h2>
+            <CheckList
+              checks={
+                scored && skills
+                  ? builderChecks(scored.result, steps, kept.loop, skills, scored.speed)
+                  : [{ title: 'Nothing to check yet', text: 'Add a skill to see its timing and buffs.' }]
+              }
+            />
+          </aside>
+        )}
+      </div>
+    </>
+  )
 
   return (
     <>
@@ -484,128 +706,48 @@ export function BuilderPage({
             <NotSavedMessage reason={notSaved} />
           </div>
         )}
-        <section aria-label="Your combo" className={styles.combo}>
-          <div className={styles.top}>
-            <ComboFigures figures={figures} />
-            <div className={styles.switches}>
-              <Toggle
-                label="Loop"
-                checked={kept.loop}
-                onChange={(loop) => change(snapshot({ loop }), loop ? 'Loop on' : 'Loop off', selected)}
-              />
-              {timed && (
-                <Toggle
-                  label="Allow waits"
-                  checked={kept.waits}
-                  onChange={(waits) =>
-                    change(
-                      snapshot({ waits, steps: waits ? steps : withoutWaits(steps) }),
-                      waits ? 'Waits allowed' : 'Waits off: every wait removed',
-                      selected,
-                    )
-                  }
-                />
-              )}
-            </div>
+        <section aria-label="Your combo" className={styles.panel}>
+          <div className={styles.figures}>
+            <ComboFigures
+              figures={figures}
+              line={withDps ? monsterLine(parameters) : undefined}
+              speed={speed}
+            />
           </div>
-          <SelectedSkillBar
-            title={
-              shownStep && shownAt !== undefined
-                ? `${shownAt + 1}. ${nameOf(shownStep.skill)}`
-                : undefined
-            }
-            text={shownStep && shownAt !== undefined && skills ? shownText(shownAt) : undefined}
-            canEarlier={shownAt !== undefined && shownAt > 0}
-            canLater={shownAt !== undefined && shownAt < steps.length - 1}
-            onEarlier={() => selected !== undefined && move(selected, selected - 1)}
-            onLater={() => selected !== undefined && move(selected, selected + 1)}
-            onRemove={() => selected !== undefined && remove(selected)}
-            drop={
-              drag.state === 'none' ? undefined : drag.state === 'over-remove' ? 'over' : 'ready'
-            }
-            removeRef={removeRef}
-          />
-          <ComboStrip
-            steps={skills ? stripSteps(steps, result, skills) : []}
-            loop={kept.loop}
-            selected={selected}
-            onSelect={setSelected}
-            onMove={move}
-            onRemove={remove}
-            onRemoveWait={(at) =>
-              change(
-                snapshot({ steps: removeWait(steps, at) }),
-                'Wait removed',
-                selected,
-                false,
-              )
-            }
-            removeTarget={removeRef}
-            onDragChange={(state, from) => setDrag({ state, from })}
-          />
-          {shown && (
-            <p className={message ? `${styles.message} ${styles.problem}` : styles.message}>
-              <strong>{shown.title}</strong> {shown.text}
-            </p>
+          {skills && steps.length > 0 && (
+            <ol aria-label="Skills of the combo" className={styles.icons}>
+              {steps.map((step, at) => (
+                // A skill can be in the combo twice: its place is its key.
+                <li key={at}>
+                  <SkillIcon code={step.skill} src={skills.iconOf(step.skill)} size="list" />
+                  <span className={styles.readerOnly}>{nameOf(step.skill)}</span>
+                </li>
+              ))}
+            </ol>
           )}
         </section>
-        <div className={styles.columns}>
-          <div className={styles.lists}>
-            <div className={styles.search}>
-              <TextField
-                label={researched ? 'Search strings and skills' : 'Search skills'}
-                value={search}
-                onChange={setSearch}
-              />
-            </div>
-            {!skills ? (
-              <p className={styles.loading}>Loading the skills of {className(kept)}…</p>
-            ) : (
-              <>
-                {researched && (
-                  <>
-                    <h2 className={styles.heading}>Strings</h2>
-                    <Rows label="Strings" rows={stringRows} onAdd={add} />
-                  </>
-                )}
-                <h2 className={styles.heading}>{researched ? 'Single skills' : 'Skills'}</h2>
-                <Rows
-                  label={researched ? 'Single skills' : 'Skills'}
-                  rows={singleRows}
-                  onAdd={add}
-                />
-              </>
-            )}
-          </div>
-          {timed && (
-            <aside aria-label="Buffs and checks" className={styles.side}>
-              <h2 className={styles.heading}>Buffs</h2>
-              <Toggle
-                label="Buff damage bonus"
-                help="Skills hit harder while a buff is up. These values are estimates, not measured in game."
-                checked={kept.bonus}
-                onChange={(bonus) => setKept((now) => ({ ...now, bonus }))}
-              />
-              <EffectsUp
-                effects={effects}
-                unavailable={kept.loop}
-                onChange={(code, up, seconds) =>
-                  setKept((now) => ({
-                    ...now,
-                    effectsUp: { ...now.effectsUp, [code]: { up, seconds } },
-                  }))
-                }
-              />
-              <h2 className={styles.heading}>Checks</h2>
-              <CheckList
-                checks={
-                  result && skills
-                    ? builderChecks(result, steps, kept.loop, skills)
-                    : [{ title: 'Nothing to check yet', text: 'Add a skill to see its timing and buffs.' }]
-                }
-              />
-            </aside>
-          )}
+        <div className={styles.tabs}>
+          <Tabs
+            label="Combo builder"
+            current={tab}
+            onChange={(id) => onTab(id === 'parameters' ? 'parameters' : 'combo')}
+            tabs={[
+              { id: 'combo', label: 'Combo', content: comboTab },
+              {
+                id: 'parameters',
+                label: 'Parameters',
+                content: (
+                  <ParametersTab
+                    parameters={parameters}
+                    onChange={onParameters}
+                    of={of}
+                    combo={tabCombo}
+                    icon={addOnIcon}
+                  />
+                ),
+              },
+            ]}
+          />
         </div>
         {problem && (
           <span id={saveReasonId} className={styles.readerOnly}>

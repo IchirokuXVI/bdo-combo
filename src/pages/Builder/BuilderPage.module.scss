@@ -24,7 +24,67 @@
   margin-bottom: var(--space-16);
 }
 
-// The combo: figures and switches, the bar of the selected skill, the steps.
+// The panel with the figures, above both tabs (mock 98): the figures, then
+// the combo's skills at the right end. On a wide window it stays in view
+// while the page under it scrolls; on a phone it scrolls away (mock 103).
+.panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-12) var(--space-48);
+  margin-bottom: var(--space-16);
+  padding: var(--space-24);
+  border-radius: var(--corner-panel);
+  background: var(--color-panel);
+
+  @include not-phone {
+    position: sticky;
+    top: 0;
+    // Over what scrolls under it, and under the Class field's open list.
+    z-index: 1;
+    box-shadow: 0 var(--space-8) var(--space-24)
+      color-mix(in srgb, var(--color-black) 60%, transparent);
+  }
+
+  @include phone {
+    padding: var(--space-16);
+  }
+}
+
+.figures {
+  min-width: 0;
+}
+
+// Icons of the list's size, in rows that end at the panel's edge. They get
+// their own row once fewer than ten fit beside the figures.
+.icons {
+  display: flex;
+  flex: 1 1 calc(10 * (var(--icon-list) + var(--space-4)));
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-4);
+  // In line with the middle of the main number and its label.
+  margin: var(--space-16) 0 0;
+  padding: 0;
+  list-style: none;
+
+  > li {
+    display: flex;
+  }
+
+  @include phone {
+    justify-content: flex-start;
+    margin-top: 0;
+  }
+}
+
+// What the tabs show scrolls under the panel, its open lists too.
+.tabs {
+  position: relative;
+  z-index: 0;
+}
+
+// The Combo tab: the switches, the bar of the selected skill, the steps.
 .combo {
   margin-bottom: var(--space-24);
   padding: var(--space-24);
@@ -40,23 +100,10 @@
   }
 }
 
-.top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: var(--space-12) var(--space-48);
-}
-
 .switches {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-4) var(--space-24);
-  margin-left: auto;
-
-  @include phone {
-    width: 100%;
-    margin-left: 0;
-  }
 }
 
 .message {
