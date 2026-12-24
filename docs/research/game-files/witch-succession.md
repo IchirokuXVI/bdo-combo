@@ -13,8 +13,8 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 |---|---|
 | active skills | 67 |
 | with damage | 40 |
-| hits explained | 36 |
-| hits not explained | 4 |
+| hits explained | 39 |
+| hits not explained | 1 |
 | with ways into other skills | 40 |
 | starts | 71 |
 | pairs "start of A into B" with a way in | 2322 |
@@ -30,7 +30,7 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 670 the same; 1 only in the game, 4 only in ours |
 | key lines | 272 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 38 in both; 2 only here, 36 only in ours |
-| hits against the tooltip | 22 same; 9 same, with a key held or pressed; 4 not explained; 3 same, with every max used; 2 same, line by line |
+| hits against the tooltip | 22 same; 9 same, with a key held or pressed; 3 same, line by line, on one enemy; 3 same, with every max used; 2 same, line by line; 1 not explained |
 | the time rule against the lengths stored in the class's file | 4294 of 4298 directly, 4 more when counted in steps of 1/100 s; 61 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 34319 of 134286: kind 21 33190, kind 26 800, word 216 329 |
 
@@ -79,10 +79,7 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 4967 | Prime: Bolide of Destruction | damage only in ours | | replaced here by 4968 Prime: Bolide of Destruction |
 | 2178 | Aad Sphera Training V | damage only here | | in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
-| 2752 | Sage's Thunder | hits | tooltip 3217% x2; found 3217%: 7 | **unexplained** |
-| 4049 | Lightning Arrows | hits | tooltip 4036% x2; found 4036%: 7 | **unexplained** |
 | 4950 | Prime: Blizzard: Storm | hits | tooltip 4834% x1, 3223% x6; found 4834%: 3, 6, 12; 3223%: none | **unexplained** |
-| 4968 | Prime: Bolide of Destruction | hits | tooltip 5796% x3; found 5796%: 4 | **unexplained** |
 
 Left out of the table: 1 lines that differ by an "x" the website dropped.
 
@@ -101,7 +98,7 @@ Rage skills ("Black Spirit: ..."), not in this data: 3681 Black Spirit: Equilibr
 
 ## Notes
 
-- Sage's Thunder, Residual Lightning, Lightning Arrows and Prime: Bolide of Destruction launch 4 to 7 attacks where the tooltip promises 2 or 3 hits. How many can reach one enemy is not found in the files, so their number of hits is `unverified`.
+- Sage's Thunder, Lightning Arrows and Prime: Bolide of Destruction launch 4 to 7 attacks for the tooltip's 2 or 3 hits. The count for one enemy leaves out the attacks marked `extra` (effects.md, "How many attacks reach one enemy"). Sage's Thunder was tried in the game on 2026-12-24: 2 hits.
 - Prime: Blizzard: Storm: the 3223% of the tooltip (x6, 3 times) has no attack in the class's file.
 
 ## Skills with damage
@@ -113,14 +110,14 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 867 | Mana Absorption III | 7 | 1357% x1 | same, with a key held or pressed | 194 |
 | 2169 | Earthen Eruption | 10 | 2452% x3, 3538% x4, 4046% x3 | same | 375, 347, 193 |
 | 2178 | Aad Sphera Training V | 0 | 1302% x1 | same | 163 |
-| 2752 | Sage's Thunder | 7 | 3217% x2 | not explained | 152 |
+| 2752 | Sage's Thunder | 7 | 3217% x2 | same, line by line, on one enemy | 152 |
 | 2825 | Swift Earthquake | 20 | 1280% x6 | same | 305 |
 | 2826 | Trembling Thunder | 20 | 6342% x2 | same | 274 |
 | 3144 | Absolute: Dagger Stab | 10 | 1525% x2 | same | 184, 140 |
 | 3232 | Absolute: Staff Attack | 0 | 1889% x1, 1889% x1, 1889% x1 | same, with a key held or pressed | 166 |
 | 3559 | Godslayer: Force Palm | 120 | 16889% x1, 16889% x2 | same | 540 |
 | 4048 | Mana Arrows | 18 | 2592% x2, 1616% x2 | same | 92 |
-| 4049 | Lightning Arrows | 20 | 4036% x2 | not explained | 210 |
+| 4049 | Lightning Arrows | 20 | 4036% x2 | same, line by line, on one enemy | 210 |
 | 4940 | Succession: Magic Arrow | 0 | 1543% x1, 1800% x1, 1800% x1 | same, with a key held or pressed | 43 |
 | 4949 | Prime: Blizzard: Domain | 20 | 5621% x1 | same, with every max used | 434, 360 |
 | 4950 | Prime: Blizzard: Storm | 60 | 4834% x1, 3223% x6 | not explained | 258, 237 |
@@ -129,7 +126,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 4962 | Prime: Equilibrium Break | 7 | 11582% x2 | same | 237, 195 |
 | 4964 | Prime: Voltaic Pulse | 7 | 8910% x2 | same | 287, 224 |
 | 4966 | Prime: Aqua Jail Explosion | 7 | 2891% x6, 8676% x2 | same, line by line | 348, 230 |
-| 4968 | Prime: Bolide of Destruction | 7 | 5796% x3 | not explained | 290, 230 |
+| 4968 | Prime: Bolide of Destruction | 7 | 5796% x3 | same, line by line, on one enemy | 290, 230 |
 | 4978 | Prime: Multiple Magic Arrows | 3 | 5301% x2, 5301% x2, 10410% x2 | same, line by line | 192, 216, 185, 227, 227 |
 | 4988 | Prime: Meteor Shower: Areal | 30 | 4194% x2, 8205% x2 | same, with a key held or pressed | 182, 146 |
 | 4989 | Prime: Meteor Shower: Focus | 18 | 9196% x3 | same, with a key held or pressed | 286, 433 |
