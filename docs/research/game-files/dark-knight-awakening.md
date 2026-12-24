@@ -1,6 +1,6 @@
 # Dark Knight Awakening from the game's files
 
-Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`dark-knight-awakening.json`](dark-knight-awakening.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -11,14 +11,14 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 
 | | |
 |---|---|
-| active skills | 75 |
-| with damage | 51 |
-| hits explained | 51 |
+| active skills | 74 |
+| with damage | 50 |
+| hits explained | 50 |
 | hits not explained | 0 |
-| with ways into other skills | 50 |
-| starts | 73 |
-| pairs "start of A into B" with a way in | 1829 |
-| of them only with a condition that could not be judged | 42 |
+| with ways into other skills | 49 |
+| starts | 71 |
+| pairs "start of A into B" with a way in | 1772 |
+| of them only with a condition that could not be judged | 40 |
 
 ## Checks
 
@@ -29,8 +29,8 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | cooldowns | 95 of 95 |
 | tooltip lines | 604 the same; 2 only in the game, 2 only in ours |
 | key lines | 208 the same; 0 only in the game, 0 only in ours |
-| skills with damage | 50 in both; 1 only here, 20 only in ours |
-| hits against the tooltip | 36 same; 6 same, with a key held or pressed; 4 same, with every max used; 2 same, line by line, over all its pieces; 1 same, line by line, by its summon; 1 each tooltip line alone; 1 same, line by line |
+| skills with damage | 49 in both; 1 only here, 21 only in ours |
+| hits against the tooltip | 35 same; 6 same, with a key held or pressed; 4 same, with every max used; 2 same, line by line, over all its pieces; 1 same, line by line, by its summon; 1 each tooltip line alone; 1 same, line by line |
 | the time rule against the lengths stored in the class's file | 4254 of 4258 directly, 4 more when counted in steps of 1/100 s; 74 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 13192 of 94707: kind 21 12898, word 216 289, word 246 5 |
 
@@ -50,6 +50,7 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 2332 | Pervasive Darkness III | damage only in ours | | replaced here by 3082 Absolute: Pervasive Darkness |
 | 2335 | Kamasylvia Slash IV | damage only in ours | | replaced here by 3088 Absolute: Kamasylvia Slash |
 | 2337 | Split Second | damage only in ours | | replaced here by 3087 Absolute: Split Second |
+| 2339 | Ultimate: Hidden Strike | damage only in ours | | no way in the class's file starts it; 4 attacks of other skills' pieces have its number |
 | 2342 | Lunacy of Vedir | damage only in ours | | replaced here by 3080 Absolute: Lunacy of Vedir |
 | 2347 | Enforcement IV | damage only in ours | | replaced here by 3086 Absolute: Enforcement |
 | 2361 | Ravage Rake IV | damage only in ours | | replaced here by 3083 Absolute: Ravage Rake |
@@ -62,7 +63,16 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 
 Left out of the table: 2 lines that differ by an "x" the website dropped.
 
-Conditions that could not be judged, by the pairs that need them: `not learned(2415)` 42.
+Conditions that could not be judged, by the pairs that need them: `not learned(2415)` 40.
+
+## Left out
+
+47 skills of the class's windows are not used here. All are in `left_out` of the data file, with the reason:
+
+- 21: replaced by a later version, or the form or a stronger version of a skill
+- 15: Succession only
+- 9: nothing starts it: a passive or not in use
+- 2: a core: one is chosen, and none is taken as chosen
 
 ## Notes
 
@@ -74,7 +84,6 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 
 | skill | name | cooldown | damage | hits | frames of each start |
 |---|---|---|---|---|---|
-| 2339 | Ultimate: Hidden Strike | 3 | 1915% x1 | same | 190, 196 |
 | 2358 | Shadow Bullet: Air | 5 | 636% x1 | same | 134 |
 | 2377 | Phantasmal Snare | 12 | 1524% x1 | same, line by line, by its summon | 163, 172 |
 | 2378 | Imperious Command | 0 | 515% x1, 1029% x1 | same, line by line, over all its pieces | 58 |
