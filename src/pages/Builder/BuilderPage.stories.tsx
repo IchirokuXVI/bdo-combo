@@ -287,7 +287,10 @@ export const AClassWithTooltipData = meta.story({
     const bar = canvas.getByRole('toolbar', { name: 'Selected skill' })
     await expect(bar).toHaveTextContent('Cooldown 20 s. Attack damage 1794% x2.')
     await expect(bar).toHaveTextContent('Invincible while concealed after Grapple')
-    await expect(await canvas.findByRole('heading', { name: 'Checks' })).toBeVisible()
+    // Checks comes with the game-file data, fetched after the tooltips.
+    await expect(
+      await canvas.findByRole('heading', { name: 'Checks' }, { timeout: 20000 }),
+    ).toBeVisible()
   },
 })
 
