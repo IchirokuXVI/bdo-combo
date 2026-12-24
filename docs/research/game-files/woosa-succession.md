@@ -1,6 +1,6 @@
 # Woosa Succession from the game's files
 
-Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`woosa-succession.json`](woosa-succession.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -75,6 +75,18 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 Conditions that could not be judged, by the pairs that need them: `not learned(7665)` 66.
 
 7662 Prime: Quiet Waters (1120% x1) adds attacks to: Absolute: Cloud Flower.
+
+## Left out
+
+66 skills of the class's windows are not used here. All are in `left_out` of the data file, with the reason:
+
+- 32: replaced by a later version, or the form or a stronger version of a skill
+- 19: Awakening only: asks for the awakening weapon or stands in its window
+- 9: nothing starts it: a passive or not in use
+- 5: a core: one is chosen, and none is taken as chosen
+- 1: a passive that adds attacks to other skills: passives
+
+Rage skills ("Black Spirit: ..."), not in this data: 7663 Black Spirit: Wingbeat I, 7664 Black Spirit: Wingbeat II, 7666 Black Spirit: Absolute: Wingbeat, 7667 Black Spirit: Stormfall I, 7668 Black Spirit: Stormfall II, 7669 Black Spirit: Stormfall III, 7670 Black Spirit: Stormfall IV, 7671 Black Spirit: Absolute: Stormfall, 7672 Black Spirit: Prime: Wingbeat, 7673 Black Spirit: Prime: Stormfall I, 7674 Black Spirit: Prime: Stormfall II, 7675 Black Spirit: Prime: Stormfall III, 7723 Black Spirit: Sahee's Descent I, 7724 Black Spirit: Sahee's Descent II, 7725 Black Spirit: Sahee's Descent III, 7726 Black Spirit: Mark of the Moon I, 7727 Black Spirit: Mark of the Moon II, 7728 Black Spirit: Mark of the Moon III, 7737 Black Spirit: Moonlit Blast, 7738 Black Spirit: Flow: River's End, 7743 Black Spirit: Soul Shower.
 
 ## Skills with damage
 
