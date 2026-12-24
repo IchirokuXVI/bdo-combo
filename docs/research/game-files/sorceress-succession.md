@@ -16,9 +16,9 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | hits explained | 38 |
 | hits not explained | 0 |
 | with ways into other skills | 38 |
-| starts | 58 |
-| pairs "start of A into B" with a way in | 1493 |
-| of them only with a condition that could not be judged | 53 |
+| starts | 60 |
+| pairs "start of A into B" with a way in | 1550 |
+| of them only with a condition that could not be judged | 54 |
 
 ## Checks
 
@@ -39,36 +39,36 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | skill | name | what | values | reason |
 |---|---|---|---|---|
 | 93 | Dream of Doom III | damage only in ours | | replaced here by 4572 Prime: Dream of Doom IV |
+| 120 | Dark Split X | damage only in ours | | replaced here by 2878 Absolute: Dark Split |
 | 166 | Crow Flare III | damage only in ours | | replaced here by 4585 Prime: Crow Flare III |
+| 168 | Beak Kick II | damage only in ours | | replaced here by 2883 Absolute: Beak Kick |
 | 171 | Midnight Stinger II | damage only in ours | | replaced here by 4592 Prime: Midnight Stinger |
+| 199 | Shadow Kick | damage only in ours | | replaced here by 2881 Absolute: Shadow Kick |
 | 348 | Bloody Calamity | damage only in ours | | replaced here by 4593 Prime: Bloody Calamity |
+| 581 | Sinister Energy V | damage only in ours | | replaced here by 2874 Absolute: Sinister Energy |
 | 583 | Claws of Darkness IV | damage only in ours | | replaced here by 4576 Prime: Claws of Darkness IV |
 | 588 | Black Wave IV | damage only in ours | | replaced here by 4582 Prime: Black Wave III |
+| 1187 | Signs of Agony IV | damage only in ours | | replaced here by 2870 Absolute: Signs of Agony |
 | 1190 | Shadow Eruption IV | damage only in ours | | replaced here by 4568 Prime: Shadow Eruption IV |
+| 1194 | Mark of the Shadow V | damage only in ours | | replaced here by 2872 Absolute: Mark of the Shadow |
 | 1200 | Abyssal Flame III | damage only in ours | | replaced here by 4579 Prime: Abyssal Flame III |
 | 1205 | Dark Flame II | damage only in ours | | replaced here by 4594 Prime: Dark Flame |
 | 1362 | Darkness Released IV | damage only in ours | | replaced here by 200 Prime: Darkness Released |
 | 1418 | Rushing Crow II | damage only in ours | | replaced here by 4595 Prime: Rushing Crow |
+| 1432 | Absolute Darkness III | damage only in ours | | replaced here by 2888 Absolute: Absolute Darkness |
 | 2869 | Absolute: Black Wave | damage only in ours | | replaced here by 4582 Prime: Black Wave III |
-| 2870 | Absolute: Signs of Agony | damage only in ours | | replaced here by 1187 Signs of Agony IV |
 | 2871 | Absolute: Shadow Eruption | damage only in ours | | replaced here by 4568 Prime: Shadow Eruption IV |
-| 2872 | Absolute: Mark of the Shadow | damage only in ours | | replaced here by 1194 Mark of the Shadow V |
 | 2873 | Absolute: Dream of Doom | damage only in ours | | replaced here by 4572 Prime: Dream of Doom IV |
-| 2874 | Absolute: Sinister Energy | damage only in ours | | replaced here by 581 Sinister Energy V |
 | 2875 | Absolute: Abyssal Flame | damage only in ours | | replaced here by 4579 Prime: Abyssal Flame III |
 | 2876 | Absolute: Claws of Darkness | damage only in ours | | replaced here by 4576 Prime: Claws of Darkness IV |
 | 2877 | Absolute: Dark Flame | damage only in ours | | replaced here by 4594 Prime: Dark Flame |
-| 2878 | Absolute: Dark Split | damage only in ours | | replaced here by 120 Dark Split X |
 | 2880 | Absolute: Darkness Released | damage only in ours | | replaced here by 200 Prime: Darkness Released |
-| 2881 | Absolute: Shadow Kick | damage only in ours | | replaced here by 199 Shadow Kick |
 | 2882 | Absolute: Crow Flare | damage only in ours | | replaced here by 4585 Prime: Crow Flare III |
-| 2883 | Absolute: Beak Kick | damage only in ours | | replaced here by 168 Beak Kick II |
 | 2885 | Absolute: Midnight Stinger | damage only in ours | | replaced here by 4592 Prime: Midnight Stinger |
 | 2886 | Absolute: Bloody Calamity | damage only in ours | | replaced here by 4593 Prime: Bloody Calamity |
 | 2887 | Absolute: Rushing Crow | damage only in ours | | replaced here by 4595 Prime: Rushing Crow |
-| 2888 | Absolute: Absolute Darkness | damage only in ours | | replaced here by 1432 Absolute Darkness III |
-| 4603 | Succession: Beak Kick | damage only in ours | | replaced here by 168 Beak Kick II |
-| 4862 | Succession: Signs of Agony | damage only in ours | | replaced here by 1187 Signs of Agony IV |
+| 4603 | Succession: Beak Kick | damage only in ours | | replaced here by 2883 Absolute: Beak Kick |
+| 4862 | Succession: Signs of Agony | damage only in ours | | replaced here by 2870 Absolute: Signs of Agony |
 | 1779 | Scythe Training V | damage only here | | in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out |
 | 1783 | Cartian's Protection | damage only here | | in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out |
 | 1789 | Soul Harvest | damage only here | | in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out |
@@ -76,7 +76,16 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 
 Left out of the table: 4 lines that differ by an "x" the website dropped.
 
-Conditions that could not be judged, by the pairs that need them: `not learned(379)` 50; `guard gauge(2,100,0)` 3.
+Conditions that could not be judged, by the pairs that need them: `not learned(379)` 51; `guard gauge(2,100,0)` 3.
+
+## Succession forms
+
+A "Succession: ..." skill that nothing starts: the skill of the same name does its damage.
+
+| skill | name | becomes | damage | hits |
+|---|---|---|---|---|
+| 2870 | Absolute: Signs of Agony | 4862 Succession: Signs of Agony | 697% x1 | same damage |
+| 2883 | Absolute: Beak Kick | 4603 Succession: Beak Kick | 1360% x2 | same |
 
 ## Skills with damage
 
@@ -84,20 +93,13 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 
 | skill | name | cooldown | damage | hits | frames of each start |
 |---|---|---|---|---|---|
-| 120 | Dark Split X | 0 | 1219% x1, 2438% x1, 3657% x1, 3657% x1 | same, with every max used | 68 |
 | 163 | Dark Backstep | 3 | 435% x2 | same | 74, 74 |
-| 168 | Beak Kick II | 4 | 585% x2 | same | 59 |
-| 199 | Shadow Kick | 4 | 857% x2 | same | 57 |
-| 200 | Prime: Darkness Released | 6 | 7349% x2 | same | 70, 131, 119 |
+| 200 | Prime: Darkness Released | 6 | 7349% x2 | same | 70, 119, 131 |
 | 347 | Sinister Omen | 20 | 328% x1, 7661% x1 | within the tooltip's max, by its summon | 166 |
 | 379 | Dark Tendrils | 8 | 3621% x1, 5261% x2 | same, with every max used | 204, 128 |
-| 581 | Sinister Energy V | 0 | 388% x1 | same | 94, 117 |
 | 582 | Storming Crow II | 0 | 1969% x1 | same | 90 |
-| 1187 | Signs of Agony IV | 8 | 655% x1 | same | 68 |
-| 1194 | Mark of the Shadow V | 6 | 444% x1 | same | 88, 63 |
 | 1356 | Shard Explosion | 30 | 2805% x1, 6270% x1, 10395% x1, 15180% x1 | same, with a key held or pressed | 102 |
 | 1413 | Flow of Darkness II | 0 | 1796% x1 | same | 87 |
-| 1432 | Absolute Darkness III | 0 | 1854% x1 | same | 135 |
 | 1500 | Ultimate: Shadow Eruption | 9 | 1242% x2 | same | 114, 126, 94 |
 | 1779 | Scythe Training V | 0 | 947% x1, 947% x1, 1421% x1, 947% x1, 947% x1, 1421% x1, 603% x2, 947% x1 | same, with a key held or pressed | 190 |
 | 1783 | Cartian's Protection | 6 | 2006% x2 | same | 246 |
@@ -106,6 +108,13 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 2736 | Crow Nightmare | 14 | 6725% x2 | same | 104 |
 | 2813 | Engulfing Shadow | 7 | 7419% x2 | same | 120 |
 | 2814 | Abyssal Blow | 7 | 4753% x2 | same | 69 |
+| 2870 | Absolute: Signs of Agony | 8 | 697% x1 | same | 68, 71 |
+| 2872 | Absolute: Mark of the Shadow | 6 | 730% x1 | same | 88, 63 |
+| 2874 | Absolute: Sinister Energy | 0 | 644% x1 | same | 94, 117 |
+| 2878 | Absolute: Dark Split | 0 | 1298% x1, 2596% x1, 3894% x1, 3894% x1 | same, with every max used | 68 |
+| 2881 | Absolute: Shadow Kick | 2 | 1216% x2 | same | 57 |
+| 2883 | Absolute: Beak Kick | 4 | 680% x2 | same | 59, 59 |
+| 2888 | Absolute: Absolute Darkness | 0 | 2046% x1 | same | 135 |
 | 3559 | Godslayer: Force Palm | 120 | 16889% x1, 16889% x2 | same | 514 |
 | 4034 | Shadow Wave | 7 | 3779% x2 | same | 83, 74 |
 | 4035 | Shadow Hellfire | 4 | 6440% x2 | same | 86 |
