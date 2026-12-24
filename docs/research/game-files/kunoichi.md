@@ -20,8 +20,9 @@ Nothing is listed by hand. `ui_skillgroup_combat.bss`,
 every class: each skill with its ranks in order. `skillfusionslotlist.bss`
 holds the enhanced skills a class can choose. Only the last rank counts. A
 skill that needs the passive Succession: Lament of Silence is Succession; one
-of the awakening window that costs skill points, or called Absolute, is Awakening; the others belong
-to both unless a newer version replaces them.
+of the awakening window that costs skill points is Awakening; the others belong
+to both unless a newer version replaces them. So Succession has the Prime version of
+a skill, else the Absolute one, else the skill itself.
 
 The first version of this file, committed before the comparison (`ec19dd8`),
 took the skills from the action file alone and wrongly gave her seven Ninja
@@ -41,10 +42,10 @@ classes.
 | with damage | 34 | 47 | 37 | 47 |
 | hits explained | 33 | 46 | 37 | 47 |
 | hits not explained | 1 | 1 | 0 | 0 |
-| with ways into other skills | 33 | 46 | 36 | 46 |
-| starts (slow, fast, other) | 46 | 63 | 48 | 78 |
-| pairs "start of A into B" with a way in | 1099 | 1554 | 1327 | 1818 |
-| of them only with a condition that could not be judged | 43 | 60 | 45 | 73 |
+| with ways into other skills | 34 | 47 | 37 | 47 |
+| starts (slow, fast, other) | 46 | 63 | 49 | 78 |
+| pairs "start of A into B" with a way in | 1099 | 1554 | 1356 | 1818 |
+| of them only with a condition that could not be judged | 43 | 60 | 46 | 73 |
 
 Ninja's numbers are the same script's, in [`ninja.json`](ninja.json). Both were
 built again when the script learned the other classes; what changed is in
@@ -256,24 +257,24 @@ end, with nothing cutting it.
 
 | no | skill | cooldown | damage | hits check | full time of each start |
 |---|---|---|---|---|---|
-| 699 | Ground Thrust IV | 10 | 1419% x2 | same, with a key held or pressed | 28 |
-| 932 | Wind Slash X | 0 | 2230% x1, 2230% x1, 2230% x1, 2230% x2, 2230% x1, 2230% x1, 2230% x1 | same, line by line, over all its pieces | 120, 142 |
-| 935 | Kunai Throw III | 0 | 588% x1 | same | 85, 85, 76, 60 |
-| 939 | Shuriken Throw III | 0 | 674% x1 | same | 117, 75, 75 |
-| 942 | Throwing Kick II | 5 | 635% x1, 635% x2 | same, with a key held or pressed | 79 |
-| 944 | Floor Sweeping II | 5 | 880% x1 | same | 67 |
 | 945 | Flow: Kick Down | 10 | 953% x1 | same | 95 |
-| 948 | Death's Descent III | 15 | 1862% x1 | same, with a key held or pressed | 47 |
-| 979 | Heart Aiming III | 30 | 1865% x2 | same | 76 |
-| 998 | Ghost Greeting III | 9 | 1079% x2 | same | 112 |
-| 1628 | Tragic Blade III | 10 | 595% x2, 1533% x2 | same | 158 |
-| 1658 | Ninjutsu: Black Moonlight V | 22 | 4116% x2 | same | 136 |
-| 1666 | Shadow Slash V | 0 | 1428% x1 | same | 64 |
 | 2079 | Hidden Dagger Jutsu | 15 | 5028% x2 | not explained | 159, 126 |
 | 2139 | Sah Chakram Training V | 0 | 2040% x1, 2040% x1, 2040% x1 | same, with a key held or pressed | 282 |
 | 2754 | Ninjutsu: Sinew Cut | 30 | 839% x6, 1133% x3 | same, line by line, by its summon | 111 |
 | 2809 | Assassin's Trail | 20 | 1982% x2 | same, line by line, by its summon | 85 |
 | 2810 | Ninjutsu: Heart Snatch | 30 | 3112% x2 | same | 63 |
+| 3101 | Absolute: Wind Slash | 0 | 2374% x1, 2374% x1, 2374% x1, 2374% x2, 2374% x1, 2374% x1, 2374% x1 | same, line by line, over all its pieces | 119, 140 |
+| 3103 | Absolute: Kunai Throw | 0 | 662% x1 | same | 50, 50, 76 |
+| 3104 | Absolute: Shuriken Throw | 0 | 822% x1 | same | 117, 75 |
+| 3105 | Absolute: Throwing Kick | 5 | 1080% x1, 1080% x2 | same, with a key held or pressed | 79 |
+| 3106 | Absolute: Floor Sweeping | 5 | 1120% x1 | same | 67 |
+| 3107 | Absolute: Death's Descent | 15 | 3724% x1 | same, with a key held or pressed | 47 |
+| 3114 | Absolute: Heart Aiming | 20 | 2648% x2 | same | 76 |
+| 3117 | Absolute: Ghost Greeting | 9 | 1635% x2 | same | 112 |
+| 3118 | Absolute: Ground Thrust | 9 | 2250% x2 | same, with a key held or pressed | 28 |
+| 3120 | Absolute: Tragic Blade | 10 | 893% x2, 2300% x2 | same | 158 |
+| 3121 | Absolute: Black Moonlight | 12 | 4746% x2 | same | 136 |
+| 3123 | Absolute: Shadow Slash | 0 | 1648% x1 | same | 64 |
 | 3559 | Godslayer: Force Palm | 120 | 16889% x1, 16889% x2 | same | 502 |
 | 4030 | Shackle Target | 30 | 1988% x2 | same | 110 |
 | 4031 | Ninjutsu: Ankle Splitter | 15 | 1560% x2, 3120% x2 | same | 143 |
@@ -287,7 +288,7 @@ end, with nothing cutting it.
 | 4660 | Prime: Crescent Slash | 7 | 3611% x2 | same | 82, 67 |
 | 4661 | Prime: Ankle Cutter | 7 | 2781% x2 | same | 112, 112 |
 | 4662 | Prime: Shadow Explosion | 8 | 7030% x3 | same | 137 |
-| 4663 | Prime: Danse Macabre | 11 | 5152% x2, 7484% x2 | same, line by line | 301, 301 |
+| 4663 | Prime: Danse Macabre | 11 | 5152% x2, 7484% x2 | same, line by line | 301 |
 | 4664 | Prime: Wheel of Wrath | 7 | 3368% x2, 3368% x2, 4032% x2, 10478% x2 | same, line by line, over all its pieces | 141 |
 | 6132 | Elvia: Melting Moon | 15 | 4699% x5 | same | 202 |
 
@@ -299,15 +300,15 @@ end, with nothing cutting it.
 | no | skill | cooldown | damage | hits check | full time of each start |
 |---|---|---|---|---|---|
 | 945 | Flow: Kick Down | 10 | 953% x1 | same | 95 |
-| 2079 | Hidden Dagger Jutsu | 15 | 5028% x2 | not explained | 126, 159 |
+| 2079 | Hidden Dagger Jutsu | 15 | 5028% x2 | not explained | 159, 126 |
 | 2124 | Sah Spree of Sonan IV | 6 | 3865% x2, 3865% x2, 6626% x2 | same, with a key held or pressed | 276, 262 |
 | 2127 | Wheel of Wrath III | 7 | 5022% x2 | same | 106 |
 | 2128 | Halo | 7 | 4585% x2 | same | 197 |
 | 2139 | Sah Chakram Training V | 0 | 2040% x1, 2040% x1, 2040% x1 | same, with a key held or pressed | 282 |
-| 2142 | Lunar Dash III | 4 | 2900% x1, 2900% x2 | same, with a key held or pressed | 264, 260, 2 |
+| 2142 | Lunar Dash III | 4 | 2900% x1, 2900% x2 | same, with a key held or pressed | 260, 264 |
 | 2143 | Flow: Chakram Rise | 5 | 6306% x2 | same | 145 |
 | 2144 | Danse Macabre | 6 | 2124% x2, 2124% x2 | same | 169 |
-| 2148 | Lethal Spin Spree IV | 8 | 4246% x8 | same | 340, 363 |
+| 2148 | Lethal Spin Spree IV | 8 | 4246% x8 | same | 363, 340 |
 | 2149 | Flow: Indignation | 8 | 8917% x2 | same | 255 |
 | 2151 | Chain Crash: Sah Chakram | 8 | 5656% x4 | same | 175 |
 | 2152 | Penumbral Blade | 6 | 3470% x2 | same | 210 |
@@ -318,9 +319,9 @@ end, with nothing cutting it.
 | 2754 | Ninjutsu: Sinew Cut | 30 | 839% x6, 1133% x3 | same, line by line, by its summon | 111 |
 | 2809 | Assassin's Trail | 20 | 1982% x2 | same, line by line, by its summon | 85 |
 | 2810 | Ninjutsu: Heart Snatch | 30 | 3112% x2 | same | 63 |
-| 3101 | Absolute: Wind Slash | 0 | 2374% x1, 2374% x1, 2374% x1, 2374% x2, 2374% x1, 2374% x1, 2374% x1 | same, line by line, over all its pieces | 140, 119 |
-| 3103 | Absolute: Kunai Throw | 0 | 662% x1 | same | 50, 85, 50, 76 |
-| 3104 | Absolute: Shuriken Throw | 0 | 822% x1 | same | 117, 75, 75 |
+| 3101 | Absolute: Wind Slash | 0 | 2374% x1, 2374% x1, 2374% x1, 2374% x2, 2374% x1, 2374% x1, 2374% x1 | same, line by line, over all its pieces | 119, 140 |
+| 3103 | Absolute: Kunai Throw | 0 | 662% x1 | same | 50, 60, 76 |
+| 3104 | Absolute: Shuriken Throw | 0 | 822% x1 | same | 117, 75 |
 | 3105 | Absolute: Throwing Kick | 5 | 1080% x1, 1080% x2 | same, with a key held or pressed | 79 |
 | 3106 | Absolute: Floor Sweeping | 5 | 1120% x1 | same | 67 |
 | 3107 | Absolute: Death's Descent | 15 | 3724% x1 | same, with a key held or pressed | 47 |
@@ -335,13 +336,13 @@ end, with nothing cutting it.
 | 3116 | Absolute: Shadow Clone | 10 | 3170% x2 | same | 92 |
 | 3117 | Absolute: Ghost Greeting | 9 | 1635% x2 | same | 112 |
 | 3118 | Absolute: Ground Thrust | 9 | 2250% x2 | same, with a key held or pressed | 28 |
-| 3119 | Absolute: Shackles | 20 | 2224% x3 | same | 217 |
+| 3119 | Absolute: Shackles | 20 | 2224% x3 | same | 218 |
 | 3120 | Absolute: Tragic Blade | 10 | 893% x2, 2300% x2 | same | 158 |
 | 3121 | Absolute: Black Moonlight | 12 | 4746% x2 | same | 136 |
 | 3123 | Absolute: Shadow Slash | 0 | 1648% x1 | same | 64 |
-| 3127 | Absolute: Tendon Cutter | 9 | 1431% x2, 1134% x2 | same, with a key held or pressed | 91, 103 |
+| 3127 | Absolute: Tendon Cutter | 9 | 1431% x2, 1134% x2 | same, with a key held or pressed | 103, 91 |
 | 3559 | Godslayer: Force Palm | 120 | 16889% x1, 16889% x2 | same | 502 |
 | 4030 | Shackle Target | 30 | 1988% x2 | same | 110 |
 | 4031 | Ninjutsu: Ankle Splitter | 15 | 1560% x2, 3120% x2 | same | 143 |
 | 6132 | Elvia: Melting Moon | 15 | 4699% x5 | same | 202 |
-| 6453 | Moon Storm | 8 | 9919% x2 | same | 243, 239 |
+| 6453 | Moon Storm | 8 | 9919% x2 | same | 239, 243 |
