@@ -37,7 +37,7 @@ export const LeftOut = meta.story({
   args: {
     title: 'Left out by us',
     children:
-      'The Succession version was removed; the game uses the Absolute. The automatic reading could not tell. No combo or layout offers it.',
+      'This skill is still present in the game files but it cannot be used anymore. The game uses the Absolute. No combo or layout offers it.',
     facts: [{ label: 'Source', value: 'Our test in the game, 2026-12-24' }],
   },
 })

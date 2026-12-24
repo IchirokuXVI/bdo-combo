@@ -3,7 +3,7 @@
 // frames are those of `gameTimes.ts`, 60 a second, rounded; the damage of an
 // attack is the DPS method's (`gameMethod.ts`). No component works any of it out.
 import { givesText } from './format.ts'
-import { attackDamages } from './gameMethod.ts'
+import { attackDamages, filesDamage, hitsKnown } from './gameMethod.ts'
 import { landingHits } from './gameSkills.ts'
 import type {
   GameBuff,
@@ -25,6 +25,9 @@ const percent = (value: number) => `${number(value)}%`
 const totalDamage = (lines: readonly GameDamage[]) =>
   lines.reduce((sum, [each, hits]) => sum + each * hits, 0)
 const totalHits = (lines: readonly GameDamage[]) => lines.reduce((sum, [, hits]) => sum + hits, 0)
+/** The damage and the number of all hits of a skill: the tooltip's, or the files' when they give more hits. */
+const allHits = (skill: GameSkill) =>
+  filesDamage(skill) ?? { damage: totalDamage(skill.damage), hits: totalHits(skill.damage) }
 
 /** "2360% x2, 2360% x1": the damage lines as the tooltip gives them. */
 export const damageLines = (lines: readonly GameDamage[]) =>
@@ -60,7 +63,7 @@ export function skillRows(
     ...Object.entries(file.skills).map(([no, skill]) => ({
       no,
       name: nameOf(skill, no),
-      line: `${skill.damage.length > 0 ? percent(totalDamage(skill.damage)) : 'No damage'}, ${cooldownText(skill.cooldown)}`,
+      line: `${skill.damage.length > 0 ? percent(allHits(skill).damage) : 'No damage'}, ${cooldownText(skill.cooldown)}`,
       mark: skill.changed ? ('Changed' as const) : undefined,
       damaged: skill.damage.length > 0,
     })),
@@ -101,12 +104,12 @@ function figures(skill: GameSkill): Figure[] {
     if (!change) return undefined
     return change.game === null ? NO_VALUE : text(change.game as never)
   }
-  const hits = totalHits(skill.damage)
+  const { damage, hits } = allHits(skill)
   const pvp = pvpShare(skill.tooltip)
   const shown: (Figure | false)[] = [
     hits > 0 && {
       label: hits === 1 ? 'Damage' : hits === 2 ? 'Damage, both hits' : 'Damage, all hits',
-      value: percent(totalDamage(skill.damage)),
+      value: percent(damage),
       main: true,
       read: read('damage', (lines: readonly GameDamage[]) => percent(totalDamage(lines))),
     },
@@ -181,12 +184,14 @@ const changeTexts = (skill: GameSkill): ChangeText[] =>
 /** Crowd control, buff type 14, by its kind (game-files/effects.md). */
 const CONTROL: Readonly<Record<number, string>> = {
   1: 'Knockback',
+  2: 'Knockdown',
   4: 'Stun',
   6: 'Stiffness',
   7: 'Bound',
   12: 'Floating',
   13: 'Air Smash',
   14: 'Down Smash',
+  22: 'Freezing',
 }
 const controlOf = (buff: GameBuff) => (buff.type === 14 ? CONTROL[buff.params[0]] : undefined)
 
@@ -394,7 +399,7 @@ export type HitRow = { no: number; damage: string; frame: number; gives: string 
 /**
  * Whether the damage lines of the attacks add up to the tooltip's damage
  * wherever a route has as many attacks as the tooltip has hits. Else the
- * files do not say which hit does which damage, only what all do together.
+ * damage of each hit may be wrong, and only what all do together is known.
  */
 const linesAddUp = (skill: GameSkill) =>
   routesOf(skill).every(({ route }) => {
@@ -404,15 +409,18 @@ const linesAddUp = (skill: GameSkill) =>
     return Math.abs(together - totalDamage(skill.damage)) < 0.5
   })
 
+/** What the page says of a skill whose figures are the files' and not the tooltip's. */
+function inconsistentText(skill: GameSkill): string | undefined {
+  const files = filesDamage(skill)
+  if (!files) return undefined
+  const tooltip = `${percent(totalDamage(skill.damage))} in ${totalHits(skill.damage)}`
+  const held = files.held ? ' with the key held' : ''
+  return `The tooltip gives ${tooltip} hits; the hits read from the files add up to ${percent(files.damage)} in ${files.hits}${held}. The figures above are from the files.`
+}
+
 /** The hits of a route, when each has a damage and a frame of its own. */
 function hitRows(skill: GameSkill, route: GameRoute, landing: readonly number[]): HitRow[] {
-  const known =
-    countable(skill) &&
-    skill.hits_under === undefined &&
-    skill.versions === undefined &&
-    !skill.hits_check?.startsWith('NO') &&
-    linesAddUp(skill)
-  if (!known) return []
+  if (!hitsKnown(skill)) return []
   const damages = attackDamages(skill, route.pieces)
   return hitsOf(route).map((hit, i) => ({
     no: i + 1,
@@ -515,6 +523,8 @@ function buffRows(skill: GameSkill, route: GameRoute | undefined): BuffRow[] {
 export type Fact = { label: string; value: string }
 
 function hitsInTooltip(skill: GameSkill): string {
+  const files = filesDamage(skill)
+  if (files) return `${totalHits(skill.damage)}, the files have ${files.hits}`
   const same =
     skill.hits_check === 'same' || skill.hits_check === 'same, line by line'
       ? ', the same as the attacks in the files'
@@ -549,6 +559,8 @@ export type SkillDetails = {
   name: string
   keys: string
   figures: readonly Figure[]
+  /** Set when the tooltip and the files give another number of hits: both, in words. */
+  inconsistent?: string
   changes: readonly ChangeText[]
   /** The skills we left out that the app uses this one in place of. */
   standsFor: readonly { no: string; name: string }[]
@@ -561,6 +573,8 @@ export type SkillDetails = {
   takes: string
   others: string
   hits: readonly HitRow[]
+  /** The hits do not add up to the tooltip's damage: that of each may be wrong. */
+  hitsInDoubt: boolean
   timeline?: Timeline
   into: readonly Cancel[]
   from: readonly Cancel[]
@@ -598,11 +612,13 @@ export function skillDetails(
   const pieces = chosen ? played(chosen.route, attackSpeed) : []
   const landing = pieces.flatMap(({ hits }) => hits.map(frames))
   const shown = starts.find(({ id }) => id === chosen?.id)
+  const hits = chosen ? hitRows(skill, chosen.route, landing) : []
   return {
     no,
     name: nameOf(skill, no),
     keys: keysLine(skill.keys, no),
     figures: figures(skill),
+    inconsistent: inconsistentText(skill),
     changes: changeTexts(skill),
     standsFor: Object.entries(file.ignored).flatMap(([gone, { name, use }]) =>
       String(use) === no ? [{ no: gone, name: name || gone }] : [],
@@ -611,7 +627,8 @@ export function skillDetails(
     starts,
     start: shown?.id ?? '',
     ...startTexts(nameOf(skill, no), starts, shown, landing.length === 0 && skill.damage.length > 0),
-    hits: chosen ? hitRows(skill, chosen.route, landing) : [],
+    hits,
+    hitsInDoubt: hits.length > 0 && !filesDamage(skill) && !linesAddUp(skill),
     timeline:
       chosen && shown
         ? {

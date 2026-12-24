@@ -22,7 +22,7 @@ export function LeftOutSkill({ skill, iconOf, hrefOf }: LeftOutSkillProps) {
           title="Left out by us"
           facts={[{ label: 'Source', value: <SourceLink source={source} /> }]}
         >
-          {why} The automatic reading could not tell. No combo or layout offers it.
+          {why} No combo or layout offers it.
         </ChangeBox>
       </section>
       {used && (

@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { expect, fireEvent, fn } from 'storybook/test'
+import corsairFile from '../../../docs/research/corsair-awakening/game-skills.json'
 import hashashinFile from '../../../docs/research/hashashin-succession/game-skills.json'
+import musaFile from '../../../docs/research/musa-succession/game-skills.json'
 import rangerFile from '../../../docs/research/ranger-awakening/game-skills.json'
 import preview from '../../../.storybook/preview'
 import type { ClassSpec } from '../../data/classes.ts'
@@ -137,6 +139,26 @@ export const AddedValue = meta.story({
         source: 'user, 2026-12-24',
       } as GameChanged,
     ),
+  },
+})
+
+/** Prime: Divider IV: the damage of its hits does not add up to the tooltip's. */
+export const HitsInDoubt = meta.story({
+  name: 'Hits in doubt',
+  args: {
+    of: { class: 'Musa', spec: 'Succession' },
+    file: musaFile as unknown as GameSkillsFile,
+    skill: '4744',
+  },
+})
+
+/** Absolute: Splashin' Around: the files have more hits than the tooltip lists. */
+export const MoreHitsInTheFiles = meta.story({
+  name: 'More hits in the files',
+  args: {
+    of: { class: 'Corsair', spec: 'Awakening' },
+    file: corsairFile as unknown as GameSkillsFile,
+    skill: '6487',
   },
 })
 

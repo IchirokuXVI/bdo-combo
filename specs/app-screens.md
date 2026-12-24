@@ -878,7 +878,8 @@ the mocks are examples; the app reads the real ones from the data files.
 | A changed value shows ours, the pencil, and "Read automatically: <value>" under it. A box under the figures says what was changed, why, both values and the source | skill |
 | A skill we left out shows why, the source, and a table beside the skill the app uses in its place. That skill has a line that links back. The Skills page is the one place that shows it: no combo or layout offers it. Owner, 2026-12-24 | skill |
 | "See our 4 changes" beside the title opens "Our changes": the changed values, then the skills left out, over all classes. The number is that of the entries of `overrides.json`, so of all classes; with none there is no button. A part with nothing in it does not show. "Back to skills" returns to the class and skill that were open | Skills, Our changes |
-| The texts never say that the game differs from its own files. They say that the automatic reading did not work out how the skill behaves, and that we corrected it by hand. Owner, 2026-12-24 | every text on a change |
+| The texts never blame the game. For a changed value they say that the automatic reading did not work out how the skill behaves, and that we corrected it by hand. For a skill left out: "This skill is still present in the game files but it cannot be used anymore.", then what the game uses in its place. Owner, 2026-12-24 | every text on a change |
+| When the tooltip and the files disagree, the skill still shows everything, with a short message that says what does not fit. When the files give more hits than the tooltip lists, the files count. Owner, 2026-12-24 | skill |
 | On a phone the list, the skill and "Our changes" are three pages. The cancels are rows, not a table, and each change is a list of labels and values | phone |
 | Loading, failed, nothing found, no frames, a value we added, no cancels: the texts of mock 94 | Skills |
 
@@ -890,13 +891,15 @@ works it all out.
 | Detail | Rule |
 |---|---|
 | Address | `#/skills?class=Hashashin&spec=Succession&skill=5493`, and `#/skills/changes`. With no class: the first of the app's class list. With no skill, or one the class does not have: the first of the list on a computer, the list on a phone. Another skill is a step for Back, another class is not |
-| Damage, hits | the sum over `damage`; "both hits" for two |
+| Damage, hits | the sum over `damage`; "both hits" for two. The row of the list has the same damage |
+| More hits in the files than the tooltip lists | `tooltip_hits` is above the sum over `damage`, a start or the route with the key held has that many attacks, and their damage is above the tooltip's sum: the damage and the hits of the figures and of the row are those of these attacks ([dps-method.md](dps-method.md), "A class from the game's files"). Under the figures: "The tooltip and the files do not agree." and, for Absolute: Splashin' Around, "The tooltip gives 12,798% in 6 hits; the hits read from the files add up to 17,064% in 8 with the key held. The figures above are from the files." "Hits in the tooltip" then reads "6, the files have 8". Not when `damage` is our own value |
 | Of the damage in PvP | the tooltip line "N% damage in PvP only"; no figure without that line |
 | Effects | the lines of `tooltip`, in its order; "->" is written "then" |
 | Icon | from `skill-tooltips.json`; without one, the skill number |
-| Table of hits | the attacks of the start shown, the damage as the DPS method gives it. No table when the attacks cannot be told apart: more of them than hits on one enemy, damage of another skill, of a stronger version, a `hits_check` that starts with `NO`, or as many attacks as the tooltip has hits whose lines add up to another damage (Prime: Divider IV) |
+| Table of hits | the attacks of the start shown, the damage as the DPS method gives it. No table when the attacks cannot be told apart: more of them than hits on one enemy, damage of another skill, of a stronger version, or a `hits_check` that starts with `NO` |
+| Hits that do not add up | when a start, or the route with the key held, has as many attacks as the tooltip has hits and their lines add up to another damage (Prime: Divider IV), and the row above on more hits does not apply: the table of every start shows, with "The damage of each hit may be wrong." and "The hits of this skill as read do not add up to the damage of the tooltip." under it. The figures stay the tooltip's, as the DPS method counts them |
 | Hits landed, when the files have more attacks than hits on one enemy | "None", "Some" or "All" in place of "0 of 2" |
-| What a hit or a buff gives | `gives`; crowd control (type 14) by its kind; else "Not known: effect type 31" |
+| What a hit or a buff gives | `gives`; crowd control (type 14) by its kind, for the kinds named in [effects.md](../docs/research/game-files/effects.md); else "Not known: effect type 31" |
 | When a buff is given | by the hits that name it; "On use" when no hit does, and "Not known" for crowd control no hit names |
 | Which start shows first | the first that has hits. `continues` is one more start, "Key held" |
 | Attack speed | 0 to +80%, in steps of 1; it stays when another skill opens |

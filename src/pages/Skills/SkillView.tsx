@@ -69,11 +69,16 @@ export function SkillView({
             <InfoIcon weight="bold" aria-hidden />
             <span>
               The app uses this skill in place of <a href={hrefOf(gone.no)}>{gone.name}</a>, which
-              is not in the game.
+              is still present in the game files but cannot be used anymore.
             </span>
           </p>
         ))}
         <FigureRow figures={skill.figures} />
+        {skill.inconsistent && (
+          <Message kind="information" title="The tooltip and the files do not agree.">
+            {skill.inconsistent}
+          </Message>
+        )}
         {skill.changes.map((change) => (
           <ChangeBox
             key={change.title}
@@ -90,7 +95,7 @@ export function SkillView({
         {(skill.hits.length > 0 || skill.effects.length > 0) && (
           <div className={skill.hits.length > 0 ? styles.halves : undefined}>
             {skill.hits.length > 0 && (
-              <div>
+              <div className={styles.hits}>
                 <h3>Hits</h3>
                 <FactTable
                   label="Hits"
@@ -103,6 +108,11 @@ export function SkillView({
                   ]}
                   rows={skill.hits.map((hit) => ({ id: String(hit.no), cells: hit }))}
                 />
+                {skill.hitsInDoubt && (
+                  <Message kind="information" title="The damage of each hit may be wrong.">
+                    The hits of this skill as read do not add up to the damage of the tooltip.
+                  </Message>
+                )}
               </div>
             )}
             {skill.effects.length > 0 && (

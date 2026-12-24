@@ -153,7 +153,7 @@ export type GameChanged = {
   source: string
 }
 
-/** A skill that is not in the game (decision 0056). */
+/** A skill that is still in the game's files but cannot be used anymore (decision 0056). */
 export type IgnoredSkill = {
   name: string
   /** The skill the game uses in its place. */
@@ -173,7 +173,7 @@ export type GameSkillsFile = {
   class: string
   spec: string
   /**
-   * Skill number → a skill that is not in the game (decision 0056), with
+   * Skill number → a skill that cannot be used anymore (decision 0056), with
    * the skill the game uses in its place when there is one. It is in no
    * `skills`: no combo or layout offers it, only the Skills page shows it.
    */

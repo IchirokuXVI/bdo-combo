@@ -2,6 +2,7 @@
 // hand from game-skills.json with the time rule of game-files/timing.md:
 // a piece takes its animation frames / its speed, and 30 of them are 60 here.
 import { describe, expect, test } from 'vitest'
+import corsairFile from '../../docs/research/corsair-awakening/game-skills.json'
 import dosaFile from '../../docs/research/dosa-awakening/game-skills.json'
 import hashashinFile from '../../docs/research/hashashin-succession/game-skills.json'
 import kunoichiFile from '../../docs/research/kunoichi-awakening/game-skills.json'
@@ -11,6 +12,7 @@ import type { GameSkillsFile } from './gameSkills.ts'
 import { leftOut } from './ourChanges.ts'
 import { skillDetails, skillRows } from './skillPage.ts'
 
+const corsair = corsairFile as unknown as GameSkillsFile
 const hashashin = hashashinFile as unknown as GameSkillsFile
 const ranger = rangerFile as unknown as GameSkillsFile
 const dosa = dosaFile as unknown as GameSkillsFile
@@ -65,9 +67,26 @@ describe('an attack the files list after the end of its piece', () => {
 })
 
 describe('a skill whose attacks do not add up to its tooltip', () => {
-  test('has no table of hits', () => {
+  test('has its table of hits, marked as in doubt, and the damage of the tooltip', () => {
     // Prime: Divider IV: "2905% x2, 7547% x2", 20904, and four attacks of 2905.
-    expect(skillDetails(musa, '4744', 0)!.hits).toEqual([])
+    const { hits, hitsInDoubt, figures } = skillDetails(musa, '4744', 0)!
+    expect(hits.map(({ damage }) => damage)).toEqual(['2,905%', '2,905%', '2,905%', '2,905%'])
+    expect(hitsInDoubt).toBe(true)
+    expect(figures[0].value).toBe('20,904%')
+  })
+})
+
+describe('a skill with more hits in the files than its tooltip lists', () => {
+  test('has the damage and the hits of the files, in its row too, and names both', () => {
+    // Absolute: Splashin' Around (6487): six lines "2133% x1", 6 x 2133 =
+    // 12798. With the key held its pieces have 8 attacks of line 1, 8 x 2133
+    // = 17064.
+    const { figures, inconsistent, hitsInDoubt } = skillDetails(corsair, '6487', 0)!
+    expect(figures.slice(0, 2).map(({ value }) => value)).toEqual(['17,064%', '8'])
+    expect(inconsistent).toMatch(/12,798% in 6 hits.* 17,064% in 8/)
+    expect(hitsInDoubt).toBe(false)
+    const row = skillRows(corsair, () => undefined).find(({ no }) => no === '6487')!
+    expect(row.line).toMatch(/^17,064%, /)
   })
 })
 

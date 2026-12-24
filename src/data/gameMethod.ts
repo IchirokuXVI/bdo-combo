@@ -113,6 +113,37 @@ export function attackDamages(skill: GameSkill, pieces: readonly GamePiece[], li
     })
 }
 
+/** Whether the files say which damage each attack of the skill does to one enemy. */
+export const hitsKnown = (skill: GameSkill) =>
+  skill.hits_under === undefined &&
+  skill.versions === undefined &&
+  !skill.hits_check?.startsWith('NO') &&
+  !skill.hits_check?.includes('on one enemy')
+
+/** The damage and the number of the hits the files give a skill, and whether they need the key held. */
+export type FilesDamage = { damage: number; hits: number; held: boolean }
+
+/**
+ * Set when the files give more hits than the damage lines of the tooltip add
+ * up to: a line can stand for several attacks and be in `damage` once
+ * (`tooltip_hits` counts each). The files' hits then count, not the tooltip's
+ * sum (owner, 2026-12-24), unless `damage` holds our own value.
+ */
+export function filesDamage(skill: GameSkill): FilesDamage | undefined {
+  const listed = tooltipHits(skill.damage)
+  if (listed === 0 || skill.tooltip_hits <= listed || !hitsKnown(skill) || skill.summons) return undefined
+  if (skill.changed?.some(({ field }) => field === 'damage')) return undefined
+  const whole = [...Object.values(skill.starts), ...(skill.continues ? [skill.continues] : [])].find(
+    ({ pieces }) => pieces.flatMap(landingHits).length === skill.tooltip_hits,
+  )
+  if (!whole) return undefined
+  const damage = sum(attackDamages(skill, whole.pieces))
+  // More hits with less damage (Flame Pummel): the lines were not read right.
+  return damage > tooltipDamage(skill.damage)
+    ? { damage, hits: skill.tooltip_hits, held: whole === skill.continues }
+    : undefined
+}
+
 /** The code of an effect: what it gives and for how long, `all_ap:20:10`. */
 const effectCode = (field: string, value: number, seconds: number) => `${field}:${value}:${seconds}`
 
@@ -256,7 +287,10 @@ export function gameSource(file: GameSkillsFile): MethodSource {
       return [...found.values()]
     },
     hasTime: (number) => routeOf(number, undefined) !== undefined,
-    base: (number) => skills[number] && tooltipDamage(skills[number].form?.damage ?? skills[number].damage),
+    base: (number) => {
+      const skill = skills[number]
+      return skill && (filesDamage(skill)?.damage ?? tooltipDamage(skill.form?.damage ?? skill.damage))
+    },
     critBonus: (number) => (skills[number]?.crit ?? 0) / 100,
     // Not in the file, and not known for a class: a typed AP buff counts for nothing.
     apType: () => undefined,

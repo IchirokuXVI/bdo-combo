@@ -599,12 +599,12 @@ Head: `checked`, `region`, `patch`. `overrides`: a list of entries.
 |---|---|---|
 | `spec` | yes | the class and spec it is about, as its folder is named (`hashashin-succession`, `ninja-succession`). For every class but Ninja and Kunoichi that is the data file's name without `.json` |
 | `skill` | yes | the skill number. For `ignore`: a skill of the spec, or one in `removed` of the data file |
-| `kind` | yes | `set`: our value replaces the game's. `fill`: the files give none (`null`), we give one. `ignore`: the skill is not in the game |
+| `kind` | yes | `set`: our value replaces the game's. `fill`: the files give none (`null`), we give one. `ignore`: the skill is still in the game's files but cannot be used anymore |
 | `field` | `set`, `fill` | a field of the skill, whole: `name`, `cooldown`, `mp`, `stamina`, `hp`, `damage`, `crit`, `buffs`. Never one place inside a list, and never a piece, a frame or a way out (decision 0056, point 6) |
 | `value` | `set`, `fill` | our value, in the shape the field has in the data file. `buffs` keeps the places of the game's list, since hits name them: as many buffs or more |
 | `was` | `set`, `ignore` | the game's value when the entry was written: the field's for `set`; `damage` and `cooldown` of the skill for `ignore` |
 | `use` | no, `ignore` only | the number of the skill the game uses in its place: a skill of the spec that is not ignored |
-| `why` | yes | one sentence a user can read |
+| `why` | yes | one or two sentences a user can read. For `ignore`: "This skill is still present in the game files but it cannot be used anymore.", then what the game uses in its place |
 | `source` | yes | a link with the date it was read, or `user, <date>` for the owner's test in the game |
 | `client` | yes | the client version it was checked against |
 
@@ -624,7 +624,7 @@ when the game has passed it:
 | `value` equals the files' value | the entry is not needed |
 
 The file has three entries, all `ignore`: the three Succession versions of
-`corrections.md` that are no longer in the game. Its fourth row, the 5 hits of
+`corrections.md` that cannot be used anymore. Its fourth row, the 5 hits of
 Ranger's Descending Current, is about hits in pieces and has no entry
 (decision 0056, point 6).
 
@@ -633,7 +633,7 @@ Example (client 3554, owner's test of 2026-12-24):
 ```json
 { "spec": "hashashin-succession", "skill": 7152, "kind": "ignore",
   "was": { "damage": [[100.0, 2]], "cooldown": 13.0 }, "use": 5493,
-  "why": "The Succession version was removed; the game uses the Absolute.",
+  "why": "This skill is still present in the game files but it cannot be used anymore. The game uses the Absolute.",
   "source": "user, 2026-12-24", "client": 3554 }
 ```
 

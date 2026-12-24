@@ -213,6 +213,11 @@
   }
 }
 
+// The note under the table of hits.
+.hits > div {
+  margin-top: var(--space-16);
+}
+
 .effects {
   margin: var(--space-8) 0 0;
   padding: 0;

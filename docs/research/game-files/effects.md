@@ -16,7 +16,7 @@ Checked: 2026-12-23. Client 3554, EU install. How the files are opened:
 | which hit gives which buff | the attack event in the action file: the number of the damage line, and the numbers of the buffs it applies, one list for monsters and one for players |
 | damage kept as a buff | buff type 45: `param_4` / 10,000 is the percentage. Used by attacks without a damage line (below) |
 | what a skill summons | buff type 18: `param_1` is a character number (below) |
-| crowd control | buff type 14: kind and length. Knockback 1, stun 4, stiffness 6, bound 7, floating 12, air smash 13, down smash 14 |
+| crowd control | buff type 14: kind and length. Knockback 1, knockdown 2, stun 4, stiffness 6, bound 7, floating 12, air smash 13, down smash 14, freezing 22; how 2 and 22 were found, and the kinds with no name, are under "Crowd control kinds" |
 | keys | `languagedata_en.loc`, text type 55, by the name in `skilltype.dbss`; the exact key conditions are in the action file ([`cancels.md`](cancels.md)) |
 | add-ons | `skillawakeningability.dbss`: 96, each a buff |
 
@@ -28,6 +28,30 @@ reduction is not in the text.
 
 Stacking: buffs with the same `group` share one place and the higher `level`
 stays. This is the program's reading of the fields; it was not tested in game.
+
+## Crowd control kinds
+
+Checked: 2026-12-24, client 3554. One-off count over the 58 `game-skills.json`
+files: the kinds of the buffs of type 14 of a skill against the words in the
+lines of its own tooltip. A skill of two specs counts twice.
+
+| kind | buffs | skills | word in their tooltip | skills with no other kind | the word in those |
+|---|---|---|---|---|---|
+| 2 | 476 | 472 | Knockdown: 409 | 257 | 248 |
+| 22 | 17 | 17 | Freezing: 16 | 13 | 12 |
+
+For comparison, kind 4 has "Stun" in 221 of 322 skills and kind 7 "Bound" in
+334 of 375. No kind but 22 has "Freezing" in more than 2 skills.
+
+Not named, since no word fits one of them alone:
+
+| kind | buffs | skills | words in their tooltips |
+|---|---|---|---|
+| 0 | 8 | 8 | Grapple 2, Bound 2, Floating 2; every skill has another kind too |
+| 5 | 58 | 58 | none: it is one skill, Emergency Escape (92), in every file, beside kind 4 |
+| 15 | 26 | 26 | Bound 25, Grapple 24 |
+| 17 | 14 | 14 | Knockdown 14, Grapple 14 |
+| 23 | 11 | 11 | Grapple 9, Floating 8, Freezing 2; every skill has another kind too |
 
 ## Which damage an attack does
 
