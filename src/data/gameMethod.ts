@@ -35,7 +35,17 @@ export const GAME_ATTACK_SPEED = 0.2
 const STANDING = 'a'
 
 /** What the method counts of what a buff gives; any other field counts for nothing. */
-const COUNTED = ['all_ap', 'monster_dp', 'crit_rate', 'crit_damage', 'back_damage', 'attack_speed']
+const COUNTED = [
+  'all_ap',
+  'melee_ap',
+  'ranged_ap',
+  'magic_ap',
+  'monster_dp',
+  'crit_rate',
+  'crit_damage',
+  'back_damage',
+  'attack_speed',
+]
 
 /** One attack of a route, in playing order. */
 type Landed = { piece: number; frame: number; damage: number; buffs: readonly number[] }
@@ -299,8 +309,9 @@ export function gameSource(file: GameSkillsFile): MethodSource {
       return skill && (filesDamage(skill)?.damage ?? tooltipDamage(skill.form?.damage ?? skill.damage))
     },
     critBonus: (number) => (skills[number]?.crit ?? 0) / 100,
-    // Not in the file, and not known for a class: a typed AP buff counts for nothing.
-    apType: () => undefined,
+    // A typed AP buff of a class's own skill raises every skill of the class
+    // (dps-method.md, "A class from the game's files").
+    apType: () => 'every',
     whole: (number) => number,
     cooldown: (number) => skills[number]?.cooldown,
     entryBreak: () => undefined,

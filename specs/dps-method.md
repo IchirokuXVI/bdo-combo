@@ -386,7 +386,7 @@ one of them.
 
 | Rule | Detail |
 |---|---|
-| What counts | `all_ap`, `monster_dp`, `crit_rate`, `crit_damage`, `back_damage`, `attack_speed`. A typed AP buff (`melee_ap`, `ranged_ap`, `magic_ap`) counts for nothing: the file has no `type` for a skill, and no data says which a class is. `accuracy`, `casting_speed`, `down_damage`, `air_damage` and `special_damage` give nothing |
+| What counts | `all_ap`, `monster_dp`, `crit_rate`, `crit_damage`, `back_damage`, `attack_speed`. A typed AP buff (`melee_ap`, `ranged_ap`, `magic_ap`) counts for every skill of the class, added to All AP: a ranged AP buff raised a kick, a bow skill and a sword skill alike (owner's test, 2026-12-24, [effects.md](../docs/research/game-files/effects.md), "Which skills a typed AP buff raises"). `accuracy`, `casting_speed`, `down_damage`, `air_damage` and `special_damage` give nothing |
 | One effect | the buffs that give the same value for the same length are one effect, whichever skill applies it. It is named by what it gives: "All AP +20" |
 | When it is applied | at the start of the skill, as above. A buff that an attack gives to monsters (`buffs` of a hit) is applied only when such an attack has landed; one that attacks give only to players (`pvp`) never; any other when the skill is used |
 | Adding up | as above: the highest of the skills' buffs for each value, and the toggles add |
@@ -521,7 +521,7 @@ The whole combo, 21 steps:
   or one recording does.
 - For a class from the game's files (decision 0057, `proposed`): whether a
   use holds its key on (`continues`), which would give 665 skills their full
-  hits and a longer time; which typed AP a class has; whether casting speed
+  hits and a longer time; whether casting speed
   shortens the skills of a class that casts; and when a summon's attacks land.
   The order of a skill's lines is worked out in the app from the counts of its
   hits; the research could write it into `game-skills.json` instead.

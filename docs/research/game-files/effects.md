@@ -314,3 +314,36 @@ says the same, of those with a length):
 and 195. Too few lines to be sure: 3 (HP Recovery, 5 lines), 6 (MP Recovery, 2), 49
 (resistances, 2 skills), 106 (Damage Reduction Rate, 4). Named above in this file: 14,
 crowd control (2,072), 18, a summon (231), and 45, damage kept as a buff (35).
+
+## Which skills a typed AP buff raises
+
+Tested in the game by the owner on 2026-12-24 (NA/EU, client 3554), with Marni's
+Combat Analyzer. A typed AP buff of a class's own skill raised every skill
+tried, also those that do not look like its type. So the app counts such a buff
+for every skill of the class (`computed` from the figures below).
+
+The character's total AP in the game's own window goes up by the buff's value
+while it is up: by 12 on the Ranger, by 20 on the Kunoichi (owner, 2026-12-24).
+
+Ranger Awakening on a scarecrow, without and with the ranged AP +12 of Waltz of
+Wind III. Hits that were not critical; a hit varies by about 2.5% either way.
+
+| skill | kind | without: hits, lowest to highest, average | with: hits, lowest to highest, average | change |
+|---|---|---|---|---|
+| Absolute: Round Kick | kick | 2, 34.2 to 35.9, 35.05 | 2, 38.8 to 39.2, 39.00 | +11.3% |
+| Absolute: Razor Wind | bow | 11, 59.9 to 63.2, 61.72 | 11, 64.1 to 67.9, 66.11 | +7.1% |
+| Cold Blade IV | sword | 6, 114.6 to 120.5, 117.72 | 6, 124.3 to 130.1, 127.57 | +8.4% |
+
+For each skill the lowest hit with the buff is above the highest without it. Why
+the kick gained more is not known; it has two hits each way.
+
+Kunoichi on Rock Elephants, far over the zone's AP cap, without and with the
+melee AP +20 of Crescent Slash, Absolute: Kunai Throw:
+
+| | without (Rock Elephant 2) | with (Rock Elephant 3) | change |
+|---|---|---|---|
+| hits that were not critical | 6,566.1, 6,566.1, 6,566.9, 6,565.9 | 6,569.8, 6,570.4, 6,569.2 | +0.06% |
+| critical hit | 15,396.6 | 15,407.7 | +0.07% |
+
+The gain is small because AP over the cap counts for little. It was measured on
+two monsters of one kind, not on one.

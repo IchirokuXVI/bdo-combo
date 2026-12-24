@@ -39,7 +39,10 @@ The rules, with their numbers and a worked example, are in
    landed, and nothing otherwise. Nothing is prorated.
 6. **Buffs:** only those with `gives`, for their own length, and only All AP,
    monster DP, critical rate and damage, back attack damage and attack speed.
-   A typed AP buff counts for nothing until the type of a class is known.
+   A typed AP buff (melee, ranged, magic) counts for every skill of the
+   class: the owner's tests of 2026-12-24
+   ([effects.md](../../docs/research/game-files/effects.md), "Which skills a
+   typed AP buff raises").
 7. **Every figure is `estimated`**, and Checks says so with the attack speed.
 8. **The combo builder offers the skill the game uses** in place of one that
    `game-skills.json` ignores.
@@ -57,8 +60,9 @@ The rules, with their numbers and a worked example, are in
 - Working out the order of the lines in `game_skills_build.py` and writing it
   into the file. Better in the long run; not done here to leave the 58 files
   as they are.
-- Counting a typed AP buff as if it were the class's own type. Not chosen: no
-  data in the repository says which type a class has.
+- A type for each skill, so that a typed AP buff raises only skills of its
+  type. Not chosen: in the owner's tests a ranged AP buff raised a kick, a bow
+  skill and a sword skill alike.
 
 ## Consequences
 
