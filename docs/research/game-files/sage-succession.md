@@ -13,8 +13,8 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 |---|---|
 | active skills | 42 |
 | with damage | 26 |
-| hits explained | 25 |
-| hits not explained | 1 |
+| hits explained | 26 |
+| hits not explained | 0 |
 | with ways into other skills | 26 |
 | starts | 43 |
 | pairs "start of A into B" with a way in | 884 |
@@ -30,7 +30,7 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 476 the same; 0 only in the game, 0 only in ours |
 | key lines | 139 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 24 in both; 2 only here, 23 only in ours |
-| hits against the tooltip | 21 same; 1 each tooltip line alone; 1 within the tooltip's max, by its summon; 1 same, with every max used; 1 not explained; 1 same, with a key held or pressed |
+| hits against the tooltip | 21 same; 1 each tooltip line alone; 1 within the tooltip's max, by its summon; 1 same, with every max used; 1 same, line by line, on one enemy; 1 same, with a key held or pressed |
 | the time rule against the lengths stored in the class's file | 4222 of 4226 directly, 4 more when counted in steps of 1/100 s; 45 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 4323 of 59483: kind 21 3629, word 216 694 |
 
@@ -63,7 +63,6 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 6228 | Absolute: Form Shift | damage only in ours | | replaced here by 6287 Prime: Form Shift IV |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
 | 6352 | Kibelius Training V | damage only here | | in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out |
-| 6298 | Prime: Atomagia | hits | tooltip 15720% x1; found 15720%: 10 | **unexplained** |
 
 Conditions that could not be judged, by the pairs that need them: `not learned(6230)` 38.
 
@@ -83,7 +82,7 @@ Rage skills ("Black Spirit: ..."), not in this data: 6253 Black Spirit: Ator's M
 
 ## Notes
 
-- Prime: Atomagia has 10 attacks within 5 frames where the tooltip promises 1 hit. How many can reach one enemy is not found in the files, so their number of hits is `unverified`.
+- Prime: Atomagia has 10 attacks that each seek an enemy; the tooltip promises 1 hit and at most 10 targets, so one is taken for one enemy (effects.md, "How many attacks reach one enemy"). Not tried in the game.
 
 ## Skills with damage
 
@@ -106,7 +105,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 6295 | Prime: Spatial Collapse IV | 10 | 15732% x2 | same | 236 |
 | 6296 | Prime: Void Gateways | 8 | 18606% x2 | same | 224, 224 |
 | 6297 | Prime: Illusion Expansion | 7 | 10030% x2 | same | 226, 241 |
-| 6298 | Prime: Atomagia | 20 | 15720% x1 | not explained | 317 |
+| 6298 | Prime: Atomagia | 20 | 15720% x1 | same, line by line, on one enemy | 317 |
 | 6339 | Ator's Illusion | 10 | 4022% x2 | same | 157 |
 | 6340 | Ator's Palm | 8 | 7249% x2 | same | 160 |
 | 6341 | Energized Thorn | 13 | 6619% x2 | same | 310 |
