@@ -1,6 +1,6 @@
 # Dark Knight Succession from the game's files
 
-Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`dark-knight-succession.json`](dark-knight-succession.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -11,14 +11,14 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 
 | | |
 |---|---|
-| active skills | 57 |
-| with damage | 37 |
-| hits explained | 37 |
+| active skills | 56 |
+| with damage | 36 |
+| hits explained | 36 |
 | hits not explained | 0 |
-| with ways into other skills | 36 |
-| starts | 58 |
-| pairs "start of A into B" with a way in | 1393 |
-| of them only with a condition that could not be judged | 51 |
+| with ways into other skills | 35 |
+| starts | 56 |
+| pairs "start of A into B" with a way in | 1338 |
+| of them only with a condition that could not be judged | 49 |
 
 ## Checks
 
@@ -29,8 +29,8 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | cooldowns | 91 of 91 |
 | tooltip lines | 603 the same; 2 only in the game, 2 only in ours |
 | key lines | 190 the same; 0 only in the game, 0 only in ours |
-| skills with damage | 35 in both; 2 only here, 33 only in ours |
-| hits against the tooltip | 26 same; 5 same, with a key held or pressed; 2 same, line by line; 1 same, line by line, by its summon; 1 same, line by line, over all its pieces; 1 each tooltip line alone; 1 same, with every max used |
+| skills with damage | 34 in both; 2 only here, 34 only in ours |
+| hits against the tooltip | 25 same; 5 same, with a key held or pressed; 2 same, line by line; 1 same, line by line, by its summon; 1 same, line by line, over all its pieces; 1 each tooltip line alone; 1 same, with every max used |
 | the time rule against the lengths stored in the class's file | 4254 of 4258 directly, 4 more when counted in steps of 1/100 s; 74 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 13192 of 94707: kind 21 12898, word 216 289, word 246 5 |
 
@@ -50,6 +50,7 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 2332 | Pervasive Darkness III | damage only in ours | | replaced here by 4810 Prime: Pervasive Darkness |
 | 2335 | Kamasylvia Slash IV | damage only in ours | | replaced here by 4801 Prime: Kamasylvia Slash III |
 | 2337 | Split Second | damage only in ours | | replaced here by 3087 Absolute: Split Second |
+| 2339 | Ultimate: Hidden Strike | damage only in ours | | no way in the class's file starts it; 4 attacks of other skills' pieces have its number |
 | 2342 | Lunacy of Vedir | damage only in ours | | replaced here by 4808 Prime: Lunacy of Vedir III |
 | 2347 | Enforcement IV | damage only in ours | | replaced here by 4794 Prime: Enforcement III |
 | 2361 | Ravage Rake IV | damage only in ours | | replaced here by 4791 Prime: Ravage Rake IV |
@@ -73,11 +74,10 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 4973 | Succession: Imperious Command | damage only in ours | | replaced here by 2378 Imperious Command |
 | 2390 | Vediant Training V | damage only here | | in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
-| 2377 | Phantasmal Snare | hits of Succession: Phantasmal Snare | tooltip 1562% x1; found 1562%: none | **unexplained**: no attack and no condition in the class's file names the Succession skill; the data keeps both damages |
 
 Left out of the table: 2 lines that differ by an "x" the website dropped.
 
-Conditions that could not be judged, by the pairs that need them: `not learned(2415)` 51.
+Conditions that could not be judged, by the pairs that need them: `not learned(2415)` 49.
 
 ## Succession forms
 
@@ -85,8 +85,17 @@ A "Succession: ..." skill that nothing starts: the skill of the same name does i
 
 | skill | name | becomes | damage | hits |
 |---|---|---|---|---|
-| 2377 | Phantasmal Snare | 2376 Succession: Phantasmal Snare | 1562% x1 | no attack found |
+| 2377 | Phantasmal Snare | 2376 Succession: Phantasmal Snare | 1562% x1 | same, by its summon |
 | 2378 | Imperious Command | 4973 Succession: Imperious Command | 515% x1, 1029% x1 | same damage |
+
+## Left out
+
+65 skills of the class's windows are not used here. All are in `left_out` of the data file, with the reason:
+
+- 31: replaced by a later version, or the form or a stronger version of a skill
+- 17: Awakening only: asks for the awakening weapon or stands in its window
+- 11: nothing starts it: a passive or not in use
+- 6: a core: one is chosen, and none is taken as chosen
 
 ## Notes
 
@@ -98,7 +107,6 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 
 | skill | name | cooldown | damage | hits | frames of each start |
 |---|---|---|---|---|---|
-| 2339 | Ultimate: Hidden Strike | 3 | 1915% x1 | same | 190, 196 |
 | 2358 | Shadow Bullet: Air | 5 | 636% x1 | same | 134 |
 | 2377 | Phantasmal Snare | 12 | 1524% x1 | same, line by line, by its summon | 163, 41, 172 |
 | 2378 | Imperious Command | 0 | 515% x1, 1029% x1 | same, line by line, over all its pieces | 58 |
