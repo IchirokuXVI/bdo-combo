@@ -99,6 +99,8 @@ A "Succession: ..." skill that nothing starts: the skill of the same name does i
 - 11: nothing starts it: a passive or not in use
 - 6: a core: one is chosen, and none is taken as chosen
 
+Succession versions still in the tables that no skill points to any more, so taken as removed from the game (`removed` in the data file): 5452 Succession: Nimbus Stride (no damage).
+
 Rage skills ("Black Spirit: ..."), not in this data: 4927 Black Spirit: Prime: Pendulum Kick IV.
 
 Attacks in the class's file whose number is no skill above: 10127 Taunt (12).
