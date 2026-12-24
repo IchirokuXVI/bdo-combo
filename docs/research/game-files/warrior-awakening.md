@@ -1,6 +1,6 @@
 # Warrior Awakening from the game's files
 
-Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`warrior-awakening.json`](warrior-awakening.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -66,6 +66,18 @@ Checked: 2026-12-23. Client 3554, EU install. Region: NA/EU client. `computed` b
 Left out of the table: 2 lines that differ by an "x" the website dropped.
 
 Conditions that could not be judged, by the pairs that need them: `not learned(388)` 51.
+
+## Left out
+
+45 skills of the class's windows are not used here. All are in `left_out` of the data file, with the reason:
+
+- 22: replaced by a later version, or the form or a stronger version of a skill
+- 15: Succession only
+- 8: nothing starts it: a passive or not in use
+
+Rage skills ("Black Spirit: ..."), not in this data: 3462 Black Spirit: Pulverize, 3466 Black Spirit: Merciless, 3467 Black Spirit: Slashing the Dead.
+
+Attacks in the class's file whose number is no skill above: 10124 Charge (124), 10127 Taunt (3).
 
 ## Notes
 
