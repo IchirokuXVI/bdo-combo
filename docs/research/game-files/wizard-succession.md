@@ -13,8 +13,8 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 |---|---|
 | active skills | 67 |
 | with damage | 40 |
-| hits explained | 39 |
-| hits not explained | 1 |
+| hits explained | 40 |
+| hits not explained | 0 |
 | with ways into other skills | 40 |
 | starts | 66 |
 | pairs "start of A into B" with a way in | 2076 |
@@ -30,7 +30,7 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 663 the same; 1 only in the game, 1 only in ours |
 | key lines | 267 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 38 in both; 2 only here, 32 only in ours |
-| hits against the tooltip | 24 same; 10 same, with a key held or pressed; 3 same, with every max used; 1 within the tooltip's max; 1 same, line by line; 1 not explained |
+| hits against the tooltip | 24 same; 10 same, with a key held or pressed; 3 same, with every max used; 1 within the tooltip's max; 1 same, line by line; 1 same, line by line, on one enemy |
 | the time rule against the lengths stored in the class's file | 4277 of 4281 directly, 4 more when counted in steps of 1/100 s; 64 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 31832 of 122373: kind 21 30425, kind 26 729, word 246 381, word 216 297 |
 
@@ -72,7 +72,6 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 3146 | Absolute: Earth's Response | damage only in ours | | no way in the class's file starts it; 2 attacks of other skills' pieces have its number |
 | 2224 | Godr Sphera Training V | damage only here | | in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
-| 4967 | Prime: Bolide of Destruction | hits | tooltip 5796% x3; found 5796%: 4 | **unexplained** |
 
 Left out of the table: 1 lines that differ by an "x" the website dropped.
 
@@ -91,7 +90,7 @@ Rage skills ("Black Spirit: ..."), not in this data: 3662 Black Spirit: Hellfire
 
 ## Notes
 
-- Residual Lightning and Prime: Bolide of Destruction launch 5 and 4 attacks where the tooltip promises 2 and 3 hits. How many can reach one enemy is not found in the files, so their number of hits is `unverified`.
+- Prime: Bolide of Destruction launches 4 attacks for the tooltip's 3 hits. The count for one enemy leaves out the attacks marked `extra` (effects.md, "How many attacks reach one enemy"). Not tried in the game.
 
 ## Skills with damage
 
@@ -124,7 +123,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 4961 | Prime: Equilibrium Break | 7 | 11582% x2 | same | 237, 195 |
 | 4963 | Prime: Voltaic Pulse | 7 | 8910% x2 | same | 278, 224 |
 | 4965 | Prime: Aqua Jail Explosion | 7 | 2891% x6, 8676% x2 | same, line by line | 336, 218 |
-| 4967 | Prime: Bolide of Destruction | 7 | 5796% x3 | not explained | 289, 254 |
+| 4967 | Prime: Bolide of Destruction | 7 | 5796% x3 | same, line by line, on one enemy | 289, 254 |
 | 4972 | Prime: Multiple Magic Arrows | 5 | 5115% x2, 5115% x2 | same, with a key held or pressed | 192 |
 | 4991 | Prime: Fireball III | 3 | 6951% x2 | same | 226, 220 |
 | 4993 | Prime: Fireball Explosion: Areal III | 7 | 6894% x2 | same | 294, 194 |
