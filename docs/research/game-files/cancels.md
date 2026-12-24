@@ -80,6 +80,37 @@ other early cancels): see the pause rule in the same file.
 | SS | 9* | 5/7 | 5/7 | 9 | 9* | 18 | 5/7 | 9 | 18 | 5/7 | 18 | 9* | 18 | 18 | 5/7* | 18 |  | 18 |
 | DF | 142 | 45/133 | 45/133 | - | 142 | 142 | 45/133 | 142 | 142 | 45/133 | 142 | 137* | 142 | 142 | 45/133* | 142 | 142 |  |
 
+## Buffs the player gives himself
+
+A way can ask for a buff to be on (kind 30) or off (kind 31). An attack event
+with flag 1 gives the player a buff of a skill; one of type 16 takes a group of
+buffs away, and a new buff takes the place of another of its group. The data
+follows them along the pieces of the first skill, from what every way into it asks
+for. Seraph's two forms work so: buffs 4568 (Sacramentum) and 4558 (Purgatum),
+60 seconds each. A way that needs a buff not known to be on, or one known to be
+on to be off, is marked. Whether a buff of a few seconds ran out before the
+second skill starts is not looked at: `unverified`.
+
+## Ways to a skill instead of a piece
+
+Some ways out name `SKILL_n` where others name a piece. No piece has such a
+name. In all 32 classes n is the number of the skill the way uses, or 89 (Rage
+Absorption) for the class's own version of it, so the target is read as the
+piece that skill's record starts with. With that, every such way of a skill with
+damage leads to a piece of the class's file, Force Palm's aside: its 89 has no
+piece in 4 classes. There the start of Force Palm itself is taken: in all 707 ways of
+9 classes that do resolve, n's piece is also the start of the skill the way uses. Without it, Pendulum Kick (Lahn), Rising Storm and Dragon Bite
+(Musa), Ground Smash (Warrior), Glaring Slash (Valkyrie) and several Sorceress
+skills would lose ways in, most of them all.
+
+## A condition without a name
+
+Condition kind 21, always with the values 1, 0, 0, has no name in the files. In
+the classes looked at (Agent, Drakania, Guardian, Kunoichi, Witch: 435 to 581
+condition sets each) nearly all of its sets lead to a roll, an evade, a step, a
+dash or a jump over a wall. It may ask that the character is free to move:
+`unverified`. A cut that hangs on it is kept and marked.
+
 ## Open questions
 
 - Cooldown versions of a skill (pieces ending in `_Cool`) and the ways out

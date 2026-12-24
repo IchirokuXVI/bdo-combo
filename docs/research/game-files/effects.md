@@ -11,7 +11,7 @@ Checked: 2026-12-23. Client 3554, EU install. How the files are opened:
 |---|---|
 | cooldown, mana, stamina, points, level needed, preceding skills | `skill.dbss`, one record for each skill and rank |
 | damage percent and hits, crit bonus, targets, protections, PvP damage, use in cooldown | the `script` text of the same record, such as `DAM_ATT_2(6804,2);` |
-| the tooltip line of each script function | `languagedata_en.loc`, text type 46, by the hash of the function's name: 2,126 of the 2,132 functions used by any skill have one |
+| the tooltip line of each script function | `languagedata_en.loc`, text type 46, by the hash of the function's name: all 2,132 functions used by any skill have one |
 | buffs of a skill | up to 10 buff ids in `skill.dbss`; value, length and stacking in `buff.dbss` |
 | which hit gives which buff | the attack event in the action file: the number of the damage line, and the numbers of the buffs it applies, one list for monsters and one for players |
 | damage kept as a buff | buff type 45: `param_4` / 10,000 is the percentage. Used by attacks without a damage line (below) |
@@ -39,6 +39,17 @@ An attack event holds a skill number and a line number.
 | more than there are percentages | the same percentages again: with `COOLTIME_DAM` in the script, the weaker version during cooldown; else another version of the skill |
 | 255 | no line. It does damage only if one of its buffs is of type 45; else it only gives a buff |
 
+Wukong is the exception to the second row. 25 of his skills have a stronger version
+in the second skill window (Stretch III, 9521, has Stretch!, 9619) that starts no
+piece of its own. Those attacks have the number of the first skill, a line above its
+percentages, and ask for the version to be usable; the version's tooltip has another
+damage. So their damage is read from the version's tooltip. No other class has this.
+
+A "Succession: ..." skill that nothing starts works much the same way: 11 skills hit with
+the Succession skill's damage, under its number or with a line above their own
+percentages, such as Ninja's Absolute: Crescent Slash and Drakania's Absolute: Azure
+Onslaught ([`classes.md`](classes.md), "Passives of Succession that do damage").
+
 Counted over every skill any attack of the 33 class files uses (client 3554,
 one-off): the highest line equals the number of different percentages for
 1,722 of 2,289 skills, is higher for 511 and lower for 56. Of the 268 higher
@@ -56,6 +67,45 @@ A buff of type 18 calls a character. `characterstatic.dbss` gives that
 character's action file (in `pc_summon/`) and its AI script, which says in
 which order it acts. The attacks are in that action file. 228 characters have an
 action file in that folder; the scripts of 121 were read.
+
+Another skill can call it: Agent's passive Prime: Hexround Reaper gives such a
+buff during Mozambique Drill, and its summon does the "Split attack" and "Focused
+attack" of that skill's tooltip. Those percentages have no line number.
+
+## Attacks for one kind of target
+
+An attack event's flags say whom it is for: 512 for enemies around, 16 and
+0x80300080 for others, whose difference is not known. Over the files of all 32
+classes, 939 lines of a piece have as many attacks with 16 as with 0x80300080,
+every rank counted; 97 have more with 16, nearly all with none of the other. A
+pair is the same hit for two kinds of target, so it counts once.
+
+Eight skills have a third set, with 512, on the same line. The pair then holds
+the hits of the tooltip and the third set often does not: Petal Play has 2 pairs
+and 4 more attacks for "x2", Fire: Blaze 2 and 4 or 5. So the third set is left
+out. Archer's Piercing Light has pieces with 1 pair and 1 more for "x2" and may
+be an exception.
+
+A flag with 2 is read as an attack on the enemy held in a grab. 50 attack events of
+all 32 classes have it, and all but one are of grab skills: Seize (Sage),
+Chokeslam (Guardian), Undertaker, Rock Smash, Smack Down and Corpse Storm
+(Berserker), Massive Suppression (Striker) and Binding Knee Strike (Mystic); the
+other is a normal attack of Striker. 0x90, on 24 events of Maehwa's Blooming
+skills, is counted as 16.
+
+## Attacks that ask for a variable
+
+The game keeps named variables. An event sets one, adds to it or takes from it
+(event `0x1C`: name, number, and 0, 1 or 2 for which), and an attack may ask for
+a value. Guardian's Avalanche Strike has one attack with `IsChargingCheck` 0 and
+another with 1: the plain and the charged damage line. The script follows the
+variables from piece to piece, starting at 0.
+
+## Skills that no key starts
+
+Another skill's piece can give a skill to the player (an event with flag 1), and
+that skill's summon does the damage. Witch's Fissure Wave starts Earth's Calling
+so. The data keeps them under `called`, with the skills that start them.
 
 ## Skill cores
 
@@ -111,3 +161,26 @@ the 45 or so skills every class has, which our file leaves out.
 A piece name such as `BT_WAIT` can be in several packages of one class file
 (on foot, on a horse, with a rifle). The one on foot is in the largest
 package of the file.
+
+## How many attacks reach one enemy
+
+Many skills launch more attacks than their tooltip has hits. Two marks in the files say
+which of them count for one enemy (client 3554):
+
+- **`extra`**: bit 16 at the end of the block with an attack's size and place. Over the 32
+  class files 32 skills have such attacks. The tooltip's number is met only without them
+  for 16, with or without for 7, only with them for none, and neither way for 9
+  (one-off count, per piece). Lightning Arrows launches 7, 5 of them extra, for 2 hits.
+  In Charging Wind each of 10 arrows has an extra twin at the same frame and place.
+- **`aimed`**: attacks that each seek an enemy. Five skills have them. Descending Current
+  has 17, and its tooltip says it "prioritizes and targets max 17 targets". One is taken to
+  reach one enemy. This is the weaker rule: Absolute: Atomagia and Thundercall allow
+  several hits on one enemy.
+
+What an extra attack is for is not in the files. The rule was made from the tooltips and
+then predicted Sage's Thunder, 2 of 7, before it was tested in the game: 2. Multiple Magic Arrows, also 2 of 7, was tested too: 2. One skill does
+not fit it: [`corrections.md`](corrections.md), "Hits on one enemy, measured".
+
+The script uses the rule only where nothing else explains the hits, and says so in
+`hits_check`: "on one enemy". Every hit in the data keeps its mark, so all attacks can
+still be counted.

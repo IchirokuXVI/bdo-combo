@@ -60,6 +60,22 @@ class Chart:
         self.main = max(self.data["packages"], key=lambda package: len(package[1]))[0]
         for same in self.by_name.values():
             same.sort(key=lambda piece: piece.package != self.main)
+        self.by_name, self.to_skill = dict(self.by_name), {}
+
+    def transition(self, i):
+        """A way out by its number. A target called SKILL_n is no piece: n is the skill used, and the target is the
+        piece its record starts with (TABLES has it), or, where the file lacks that piece, the record of the skill
+        that the way itself uses."""
+        t = self.shared["conditions"][i]
+        if not str(t[0]).startswith("SKILL_") or t[0] in self.by_name or not TABLES:
+            return t
+        if i not in self.to_skill:
+            number = t[0].removeprefix("SKILL_")
+            action = TABLES["skills"].get((int(number), 1), {}).get("action") if number.isdigit() else None
+            used = {TABLES["skills"].get((u32(c, 4), 1), {}).get("action") for s in t[2] for c in s[1] if c[0] == 25}
+            action = action if action in self.by_name or len(used) != 1 else used.pop()
+            self.to_skill[i] = (action, *t[1:]) if action in self.by_name else t
+        return self.to_skill[i]
 
 
 def switched_off(transition, groups):
@@ -90,7 +106,6 @@ class Piece:
         return list(self._functions())
 
     def _functions(self):
-        shared = self.chart.shared
         records = {}
         for r in self.element["records"]:
             records.setdefault(r[0], []).append(r)
@@ -100,11 +115,11 @@ class Piece:
             conditions, rows, name = self.branches[row[0]]
             own = records.get(name)
             r = own.pop(0) if own else (name, "", ([], []), b"")
-            targets = [(i, shared["conditions"][i]) for i in conditions]
+            targets = [(i, self.chart.transition(i)) for i in conditions]
             yield name, r[1], r[2], [t for t in targets if not switched_off(t[1], r[3])], [u32(x) for x in rows]
 
     def own_transitions(self):
-        return [(i, self.chart.shared["conditions"][i]) for i in self.action["transition_indexes"]]
+        return [(i, self.chart.transition(i)) for i in self.action["transition_indexes"]]
 
     @functools.cache
     def events(self):
@@ -173,8 +188,8 @@ def time_to(piece, frame, speed=0.0, stops=False, lands=False):
     """Time in 60ths of a second from a piece's start to a file frame.
 
     `speed` is the attack speed bonus (0.32 = +32%). A speed change (event
-    0x19: speed, seconds) replaces the piece's speed; 0 seconds means until the
-    next one; its length shrinks with attack speed. Slow motion (event 0x2B:
+    0x19: speed, seconds) replaces the piece's speed; 0 seconds means from
+    there on, also after a later change that lasts some seconds; its length shrinks with attack speed. Slow motion (event 0x2B:
     seconds, rate) multiplies it, in real time. A change placed before the
     start still counts. With `stops`, hits of type 1 that need no condition
     stop the attacker for the time stored in them. Changes that need a
@@ -196,13 +211,15 @@ def time_to(piece, frame, speed=0.0, stops=False, lands=False):
             changes.append((at, 2, hit_stop(fields)[0] / 1000, 0))
     changes.sort(key=lambda c: (max(c[0], piece.start), c[0], c[1]))
     time, at = 0.0, float(piece.start)
-    pace, pace_until, slow, slow_until, stopped = piece.speed, None, 1.0, None, {}
+    base = pace = piece.speed
+    pace_until, slow, slow_until, stopped = None, 1.0, None, {}
     i = 0
     while True:
         while i < len(changes) and changes[i][0] <= at + 1e-9:
             where, what, value, seconds = changes[i]
             if what == 0:
                 pace, pace_until = value, time + seconds / bonus if seconds else None
+                base = base if seconds else value
             elif what == 1:
                 slow, slow_until = value, time + seconds
             elif where < frame:  # several hits on one frame stop only once
@@ -224,7 +241,7 @@ def time_to(piece, frame, speed=0.0, stops=False, lands=False):
             time += step
             at = goal
         if pace_until is not None and pace_until <= time + 1e-12:
-            pace, pace_until = piece.speed, None
+            pace, pace_until = base, None
         if slow_until is not None and slow_until <= time + 1e-12:
             slow, slow_until = 1.0, None
 
@@ -386,16 +403,24 @@ def last_frame(piece):
 
 def hits(piece):
     """Attack events: dicts with frame, type, skill, line, flags, stop, slots (buffs used against
-    monsters), pvp (against players), condition. A buff on the player himself is an event with flag 1."""
+    monsters), pvp (against players), condition. A buff on the player himself is an event with flag 1.
+
+    `extra`: bit 16 at the end of the block with the size and place of an attack. Of the skills that have such
+    attacks many equal their tooltip only without them, and none only with them: Lightning Arrows fires 7, 5 of
+    them extra, for 2 hits. `aimed`: one of many that each seek an enemy, such as Descending Current's 17
+    ("prioritizes and targets max 17 targets"). What the two mean is read from the tooltips, not from a name."""
     out = []
     for position, at, kind, sets, fields, function in piece.events():
         if kind not in (1, 3):
             continue
         first, last = hit(fields)
+        size = [f for f in fields if isinstance(f, bytes) and len(f) not in (220, 42)]
+        way = next((f for f in fields if isinstance(f, bytes) and len(f) == 220), bytes(220))
         out.append({
+            "extra": bool(size and size[-1] and size[-1][-1] & 16), "aimed": way[209] == 4,
             "frame": at, "type": kind, "skill": struct.unpack_from("<H", last, 6)[0], "line": last[32],
             "flags": u32(first), "stop": hit_stop(fields), "slots": [b for b in last[10:20] if b != 0xFF],
-            "pvp": [b for b in last[21:31] if b != 0xFF], "sets": sets, "function": function,
+            "pvp": [b for b in last[21:31] if b != 0xFF], "sets": sets, "asks": sets, "function": function,
         })
     return out
 
@@ -455,7 +480,7 @@ def next_skill(chart, pieces, skill, first_piece=None, class_no=None, speed=0.0,
     for index, a, b, target, rest, _ in follow_ups(chart, pieces, None if first_piece else skill, class_no, bool(first_piece)):
         end = last_frame(pieces[index])
         frame = end if 1 in rest[0] else a
-        need = [h["frame"] for h in landing(pieces[index], own)]
+        need = [h["frame"] for h in landing(pieces[index], own, states(tuple(pieces[: index + 1]), own)[-1])]
         missing = wanted - landed_before(pieces, index, 0, own)
         if missing > len(need):
             continue
@@ -484,8 +509,8 @@ LEARNED = set()  # passives at their highest rank: a script may fill it
 # Who plays. "knows": every skill number the character has learned, None = not
 # asked; "fixed": the skills that decide the spec; "class": the class number;
 # "cores": skill cores, of which a player picks one, so none counts as learned;
-# "buffed": are the buffs a condition asks for on?
-PLAYER = {"knows": None, "fixed": set(), "cores": set(), "class": None, "buffed": False}
+# "buffed": are the buffs a condition asks for on? "any": does every condition count as met, but the own cooldown?
+PLAYER = {"knows": None, "fixed": set(), "cores": set(), "class": None, "buffed": False, "one enemy": False, "variables": {}, "begins": {}, "has": set()}
 
 
 def other_choice(condition):
@@ -498,7 +523,8 @@ def doubts(pieces, rest):
     """The conditions of a way out that hang on something the files do not settle, as text.
 
     Taken as true: keys, costs, skills off cooldown, passives and class (looked
-    up in PLAYER), content that is open, no buff on. A variable counts as 0
+    up in PLAYER), content that is open, no buff on but those of the route. A variable counts as 0,
+    or as what every way into the first skill asks for (PLAYER["begins"]),
     unless a piece of the route sets it.
     """
     out = [WORDS.get(w, f"word{w}?") for w in rest[0] if w not in WORDS or w in (7, 8, 10, 263)]
@@ -507,14 +533,33 @@ def doubts(pieces, rest):
         if kind in (17, 19) and PLAYER["knows"] is not None and not _met(c, None):
             out.append(f"{KINDS[kind]}({first})")
             continue
-        if kind in (0, 11, 12, 13, 17, 18, 19, 24, 25, 27, 31, 35, 116, 127, 128):
+        if kind in (0, 11, 12, 13, 17, 18, 19, 24, 25, 27, 35, 116, 127, 128):
+            continue
+        if kind in (30, 31) and PLAYER["knows"] is not None:
+            on, off = buffs_on(tuple(pieces), tuple(PLAYER["begins"].items()))
+            if (first in on) if kind == 30 else (first not in on or first in off):
+                continue
+        elif kind == 31:
             continue
         if kind == 5:
-            tests = (operator.eq, operator.ne, operator.gt, operator.lt, operator.ge, operator.le)
-            if op < 6 and any(tests[op](x, value) for x in {0} | set_variables(tuple(pieces)).get(VARIABLES.get(first), set())):
+            if op < 6 and any(COMPARE[op](x, value) for x in {PLAYER["begins"].get(VARIABLES.get(first), 0)} | set_variables(tuple(pieces)).get(VARIABLES.get(first), set())):
                 continue
         out.append(describe(([], [c])))
     return out
+
+
+@functools.cache
+def buffs_on(pieces, begins):
+    """Buffs the player may have at the end of a route: those he starts with and those its pieces give, and of these
+    the ones a later event may take away."""
+    on, off = {k[1] for k, _ in begins if k[0] == "buff"}, set()
+    for h in (h for piece in pieces for h in hits(piece) if h["flags"] == 1 and h["frame"] >= piece.start):
+        for given_now, number in given(h) if open_for(h["sets"], h["skill"]) else ():
+            group = TABLES["buffs"][number]["group"] if given_now else number
+            off |= {b for b in on if group and b != number and TABLES["buffs"][b]["group"] == group}
+            if given_now:
+                on.add(number)
+    return on, off
 
 
 @functools.cache
@@ -533,23 +578,62 @@ def is_own(number, own):
     return number in own if isinstance(own, (set, frozenset)) else number == own
 
 
+def given(h):
+    """What an event on the player himself does to his buffs: [(True, buff number)] given, [(False, group)] taken away."""
+    if h["flags"] != 1 or not TABLES:
+        return []
+    kept = TABLES["skills"].get((h["skill"], 1), {}).get("buffs", [])
+    buffs = [(kept[b], TABLES["buffs"].get(kept[b])) for b in h["slots"] if b < len(kept)]
+    return [(True, number) if b["effect_type"] != 16 else (False, b["param_1"]) for number, b in buffs if b]
+
+
+def change_variables(state, piece, own, until=None):
+    """The game's variables and the player's buffs after a piece, or up to a frame of it: {name: value} and
+    {("buff", number): 1}. Event 0x1C holds the name of a variable, a number and what to do with it: 0 set,
+    1 add, 2 take away. One the state does not hold is 0. A buff replaces others of its group; how long it
+    lasts is not looked at."""
+    state = dict(state)
+    for _, at, kind, sets, fields, _ in piece.events():
+        PLAYER["variables"] = state
+        if kind == 0x1C and at >= piece.start and (until is None or at <= until) and open_for(sets, own):
+            number, how = u32(fields[1]), fields[1][4]
+            state[fields[0]] = number if not how else state.get(fields[0], 0) + (number if how == 1 else -number)
+    for h in hits(piece):
+        if h["flags"] == 1 and h["frame"] >= piece.start and (until is None or h["frame"] <= until):
+            PLAYER["variables"] = state
+            for on, number in given(h) if open_for(h["sets"], h["skill"]) else ():
+                group = TABLES["buffs"][number]["group"] if on else number
+                state = {k: v for k, v in state.items() if k[0] != "buff" or not group or TABLES["buffs"][k[1]]["group"] != group}
+                if on:
+                    state["buff", number] = 1
+    return state
+
+
+COMPARE = (operator.eq, operator.ne, operator.gt, operator.lt, operator.ge, operator.le)
+
+
 def _met(condition, own):
     """Is one condition of an event true? Kinds that are not known count as not met."""
     kind = condition[0]
     op, value = unpack(condition)[1:3]
+    if PLAYER.get("any"):
+        return not (kind == 20 and is_own(op, own))
     if kind in (17, 18, 19, 20):
         number = op  # these four hold the skill number first
         if kind == 18:
             return is_own(number, own) or number in LEARNED
         if kind == 20:
-            return not is_own(number, own)
+            return not is_own(number, own) and number not in LEARNED
         if PLAYER["knows"] is None:
             return kind == 17
         return (number in PLAYER["knows"]) == (kind == 17)
     if kind == 35 and PLAYER["class"] is not None:
         return {0: value == PLAYER["class"], 1: value != PLAYER["class"]}.get(op, False)
     if PLAYER["knows"] is not None and kind in (30, 31):
-        return PLAYER["buffed"] == (kind == 30)
+        return (PLAYER["buffed"] or ("buff", op) in PLAYER["variables"]) == (kind == 30)
+    if PLAYER["knows"] is not None and kind == 5 and value < 6:
+        op, value = value, unpack(condition)[3]
+        return COMPARE[op](PLAYER["variables"].get(VARIABLES.get(unpack(condition)[1]), 0), value)
     return False
 
 
@@ -558,9 +642,11 @@ def open_for(sets, own):
 
     True when one condition set holds. A condition of another kind makes the
     set count as not met. PLAYER says who the character is; without it every
-    skill counts as learned.
+    skill counts as learned. Another skill asked for beside the own one, such as
+    the power it spends, is off cooldown too when the character has it at that rank (PLAYER["has"]).
     """
-    return not gated(sets) or any(not s[0] and s[1] and all(_met(c, own) for c in s[1]) for s in sets)
+    with_own = lambda s: any(c[0] == 18 and is_own(unpack(c)[1], own) for c in s[1])  # noqa: E731
+    return not gated(sets) or any(not s[0] and s[1] and all(_met(c, own) or c[0] == 18 and unpack(c)[1] in PLAYER["has"] and with_own(s) for c in s[1]) for s in sets)
 
 
 TABLES = {}  # "skills" and "buffs" of tables.pickle: a script fills it, for damage that is stored as a buff
@@ -575,30 +661,74 @@ def buff_damage(h):
     return [b["param_4"] / 10000 for b in buffs if b and b["effect_type"] == 45]
 
 
-def landing(piece, own=None):
+@functools.cache
+def asks_variables(piece):
+    return PLAYER["knows"] is not None and any(c[0] in (5, 30, 31) for h in hits(piece) for s in h["sets"] for c in s[1])
+
+
+@functools.cache
+def states(pieces, own):
+    """The game's variables before each piece of a route."""
+    out, state = [], PLAYER["begins"]
+    asked = any(asks_variables(p) for p in pieces)
+    for piece in pieces:
+        out.append(state)
+        state = change_variables(state, piece, own) if asked else state
+    PLAYER["variables"] = {}
+    return out
+
+
+def is_attack(h):
+    """Is an attack event one that hits an enemy? 0x80300080 is the twin of 16 and does not count."""
+    return bool(h["flags"] & 0x212) and h["flags"] != 0x80300080
+
+
+def landing(piece, own=None, state=None):
     """The attacks of a piece that land while the skill is off cooldown, in order.
 
     With `own` only the attacks of that skill number (or set of numbers) are
-    counted; without it every attack is. Flag 512 = hits enemies, 16 = one enemy only; line 255 =
-    no damage line: an attack only if one of its buffs is damage.
+    counted; without it every attack is. Flag 512 = hits enemies, 16 = one enemy only (0x90 too),
+    2 = the enemy held in a grab; line 255 =
+    no damage line: an attack only if one of its buffs is damage. Attacks with flag 16 have a twin
+    with flag 0x80300080 for other targets; where a third set, with flag 512, has the same line,
+    only those with flag 16 count. `state` = the game's variables before the piece.
     """
-    return [h for h in hits(piece) if (h["flags"] & 512 or h["flags"] == 16) and (h["line"] != 255 or buff_damage(h)) and h["frame"] >= piece.start
-            and (ready(h["sets"]) if own is None else is_own(h["skill"], own) and open_for(h["sets"], own))]
+    found = hits(piece)
+    if own is not None and asks_variables(piece):
+        kept = []
+        for h in found:
+            PLAYER["variables"] = change_variables(PLAYER["begins"] if state is None else state, piece, own, h["frame"])
+            if open_for(h["sets"], own):
+                kept.append(h)
+        found, PLAYER["variables"] = kept, {}
+        found = [{**h, "sets": []} for h in found]
+    of = lambda flag: {(h["skill"], h["line"]) for h in found if h["flags"] == flag}  # noqa: E731
+    thrice = of(16) & of(0x80300080) & of(512)
+    found = [h for h in found if not (h["flags"] & 512 and (h["skill"], h["line"]) in thrice) and is_attack(h) and (h["line"] != 255 or buff_damage(h)) and h["frame"] >= piece.start
+             and (ready(h["sets"]) if own is None else is_own(h["skill"], own) and open_for(h["sets"], own))]
+    if PLAYER["one enemy"]:  # without the extra attacks, and one of those that each seek an enemy
+        aimed = {}
+        for h in found:
+            if h["aimed"]:
+                aimed.setdefault((h["skill"], h["line"]), id(h))
+        found = [h for h in found if not h["extra"] and (not h["aimed"] or aimed[h["skill"], h["line"]] == id(h))]
+    return found
 
 
 def landed_before(pieces, index, frame, own=None):
-    count = sum(1 for p in pieces[:index] for h in landing(p, own) if h["frame"] <= last_frame(p))
-    return count + (sum(1 for h in landing(pieces[index], own) if h["frame"] < frame) if index < len(pieces) else 0)
+    before = states(tuple(pieces[:index + 1]), own)
+    count = sum(1 for p, state in zip(pieces[:index], before) for h in landing(p, own, state) if h["frame"] <= last_frame(p))
+    return count + (sum(1 for h in landing(pieces[index], own, before[index]) if h["frame"] < frame) if index < len(pieces) else 0)
 
 
 def plain(text):
-    """Game text without its colour codes and icons."""
-    return re.sub(r"\s+", " ", re.sub(r"<[^>]*>", "", text or "")).strip()
+    """Game text without its colour codes. Other words in <> are text, such as <Gorr's Blessing>."""
+    return re.sub(r"\s+", " ", re.sub(r"<(PA[^>]*|null)>", "", text or "")).strip()
 
 
 def script_calls(script):
     """A skill's script as lines of (function, arguments)."""
-    return [[(n, [a.strip() for a in args.split(",") if a.strip()]) for n, args in re.findall(r"(\w+)\(([^)]*)\)", line)]
+    return [[(n, [a.strip() for a in args.split(",") if a.strip()]) for n, args in re.findall(r"([^\s();]+)\(([^)]*)\)", line)]
             for line in (script or "").split("\n") if line.strip()]
 
 
