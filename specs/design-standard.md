@@ -1,7 +1,7 @@
 # Design standard
 
 Status: accepted
-Last updated: 2026-12-22
+Last updated: 2026-12-24
 
 The parts and rules every screen is built from
 ([decision 0019](decisions/0019-one-design-standard.md)). Drawn as screen 27 in
@@ -10,7 +10,12 @@ values came from the agent and were approved with the mocks, as the target
 for development, on 2026-12-17. The folder bar, character card and the lists of
 changes and earlier versions were approved with mocks 38 to 52 on 2026-12-19,
 and the parts for quick slot keys with mocks 54 to 57 on 2026-12-20. The
-owner approved mocks 69 to 75 on 2026-12-22, 69 with changes to its texts.
+owner approved mocks 69 to 75 on 2026-12-22, 69 with changes to its texts,
+and the parts for the Skills page with mocks 88 to 97 on 2026-12-24. The
+parts of Parameters came with mocks 98 to 103 and 112, approved on 2026-12-24;
+where those mocks and this standard disagreed, the owner chose on the same day
+to keep the standard (the tick of a chosen row, the message with its icon, 16 px
+text in fields).
 
 ## Colours
 
@@ -72,6 +77,7 @@ Weights: 400, 500, 600.
 | Toggle switch | track 44 x 24, knob 18 |
 | Combo builder | a step of the combo 60 wide, the drop mark 4; Earlier and Later 128, Remove 200; a row of the lists 270 at narrowest; the lists 560 and the side column 300 before they share a row; the search field 420 at most |
 | Seconds field beside a tick box | 60 |
+| Parameters | the field of a stat 112; the columns "Added" and "Used", and what a row of add-ons adds, 72; the column with the monster, the stats and the add-ons 480 and the column of ticks 560 before they share a row |
 
 ## Page header
 
@@ -79,23 +85,25 @@ Every page has it; the full screen view does not.
 
 | Part | Look |
 |---|---|
-| Navbar | raised bar, 64 px high, pages in the centre, double line under it; on a phone the pages are in a second row |
-| Current page | light text, amber glow, amber diamond on the line |
-| Page under the pointer | light text, grey diamond (`#A9B8B0`) |
+| Navbar | flat bar in Panel, 56 px high, one line (Line) under it. From the left: the app's name (title font, 22), 32 px, then the names of the sections (16, weight 500, quiet text), each with 16 px at each side. A name that opens a menu has a 12 px arrow, 8 px after it. The right side is empty. Mocks 125 to 132 |
+| Navbar, on a phone | the app's name, with the names in a second row, 44 px high; 79 px in all |
+| Current section of the navbar | light text; an amber diamond of 8 px on the line, with a ring of 2 px in the page colour; an amber glow of 112 x 44 px rising from the line. Diamond and glow are centred on the word, not on the word and its arrow, and have the same size for every name |
+| Section under the pointer, or with its menu open | light text, no diamond |
+| Menu of a section | Raised, outline in Border, 176 px wide or more, directly under the line and starting at the left edge of the name's box; one row of 44 px for each page, text only. The page under the pointer has a Line background; the current page is amber, weight 600. The diamond stays on top of the menu |
 | Emblem | three diamonds, sides of 36, 50 and 36 px, left of the title |
 | Title line | runs from the emblem to the right edge and ends in a small diamond |
 | Above the line | title, then the page's actions at the right end |
 | Under the line | back link, then the details |
-| Tabs | the same amber glow and diamond under the current tab |
+| Tabs | light text, an amber glow as wide as the tab and an amber diamond of 12 px on the line under the current tab; a grey one (`#A9B8B0`) under the pointer. On a phone a tab can have a shorter name: "Into (26)" |
 
 | Page | Emblem shows |
 |---|---|
 | Combo | its first three different skills, the first one in the middle |
-| Browse, Library, builder, design standard | the page's own symbol in the middle, an ornament on each side |
+| Browse, Library, builder, Skills, design standard | the page's own symbol in the middle, an ornament on each side |
 | Layout with no combo | the layout symbol |
 
 A long title is cut with dots; on a phone it wraps. Nothing but the current
-page and the current tab gets an amber diamond.
+section of the navbar and the current tab gets an amber diamond.
 
 ## Parts
 
@@ -107,10 +115,12 @@ page and the current tab gets an amber diamond.
 | Not available | dashed outline, quiet text | |
 | Minor button | underlined text | |
 | Toggle switch | round track and knob, label right of it. Off: quiet outline and knob on the page colour. On: amber track, page-coloured knob on the right. Not available: dashed track, quiet text. A setting that needs a warning has a help line (14, quiet text) under its label | on and off; a switch to assistive tech |
-| Field | label on top (14, weight 500), then an outlined box on the page colour, 44 px high, with a caret 16 px in from its right edge. It opens a raised list under it, one row per option, 44 px high; the chosen row is weight 500 with a tick at its end, and the list keeps its width whichever is chosen, the row under the pointer or keys has the line colour. An option may start with an icon. Options can be in groups: each has a title (14, weight 500, quiet text) that cannot be chosen, with a line above it; in the list a row can start with a picture and end with a detail (14, quiet text), such as a face and "Ninja, Succession". A field can show the picture of the chosen option before its name (24), such as a class icon; its rows then have the picture at 28. A field with many options can have a search field at the top of its list (mocks 76 and 77): a magnifier, then quiet words that say what it searches ("Search classes"); it has the focus when the list opens, except on a touch screen, where it gets it when pressed. Typing leaves the options with those letters anywhere in the name, capitals or not, and marks the first; the arrow keys move the mark and Enter chooses it; with none left the list says "None has that name."; Escape or a press outside closes the list and keeps the choice. Choosing the chosen option again is reported too. With nothing chosen yet it says what to do in quiet text ("Choose a class"). Not available: dashed outline, quiet text, no caret, and it does not open; it shows its one value, or what to do first ("Choose a class first") | a list of options to pick one from, such as Class; every list of options in the app uses it, never the browser's own |
+| Field | label on top (14, weight 500), then an outlined box on the page colour, 44 px high, with a caret 16 px in from its right edge. It opens a raised list under it, one row per option, 44 px high; the chosen row is weight 500 with a tick at its end, and the list keeps its width whichever is chosen, the row under the pointer or keys has the line colour. An option may start with an icon. Options can be in groups: each has a title (14, weight 500, quiet text) that cannot be chosen, with a line above it; in the list a row can start with a picture and end with a detail (14, quiet text), such as a face and "Ninja, Succession". A field can show the picture of the chosen option before its name (24), such as a class icon; its rows then have the picture at 28. A field with many options can have a search field at the top of its list (mocks 76 and 77): a magnifier, then quiet words that say what it searches ("Search classes"); it has the focus when the list opens, except on a touch screen, where it gets it when pressed. Typing leaves the options with those letters anywhere in the name, capitals or not, and marks the first; the arrow keys move the mark and Enter chooses it; with none left the list says "None has that name."; Escape or a press outside closes the list and keeps the choice. Choosing the chosen option again is reported too. With nothing chosen yet it says what to do in quiet text ("Choose a class"). Not available: dashed outline, quiet text, no caret, and it does not open; it shows its one value, or what to do first ("Choose a class first"). An option can be not available: quiet text, the reason at the right of its row ("not available"), and the pointer and the keys skip it. A field that may stay empty can have an amber outline while something is picked, and its label can be for screen readers only when a row of fields has one heading | a list of options to pick one from, such as Class; every list of options in the app uses it, never the browser's own |
 | Text field | label on top (14, weight 500), then an outlined box on the page colour, 44 px high, then a help line (14, quiet text) | one line of text, such as a name |
 | Switch between lists | two or three buttons in one outline; the chosen one is a pressed button | Combos or Layouts on Browse; All, Combos or Layouts in the Library |
-| Card | panel; the layout miniature (16:9), then the name, the class line, the numbers and the card's buttons | one combo or layout in a list |
+| Card | panel; the layout miniature (16:9), then the name, the class line, the numbers and the card's buttons. A message can come under them, such as "Too fast for this combo." (mock 112) | one combo or layout in a list |
+| Full screen button | an icon button, four corners, with the name "Full screen, <layout>" for screen readers; beside the card's other buttons, never on the picture (mock 85) | every layout card on Browse and in the Library |
+| Small preview | raised box, pressed as a whole; the layout miniature (16:9), then the name (16, weight 500) and one line (14). An empty one is on the panel colour, says "Empty" and cannot be pressed. It is not a card: the narrowest card width is not for it (mock 78) | the layouts from the game, in the Library |
 | Card on screen now | a card with an amber outline, 2 px; its button says "On screen now" and is not available | Change combo, Change layout |
 | Card in a row | panel; the miniature at the left (240), then the name, the class line and the characters, then the buttons at the right end; on a phone, a card. A card can have one more line (14) under the characters: why something cannot be done with it in weight 600, then how to fix it (approved mock 32) | the Library |
 | Menu | raised box under its button, one row per option, 44 px high or more; a toggle row uses the toggle switch | options of one button. The button is an icon button, or the page's main button with an icon before its text (Create new) |
@@ -126,8 +136,13 @@ page and the current tab gets an amber diamond.
 | Popover | light box (text fill, page-coloured text, panel corners), a skill icon if it is about a skill, then lines of text, the first one weight 600 | details of what the pointer or the keys are on |
 | Info icon | icon (16, quiet text, light under the pointer) in a 44 px square right of a setting, with no outline. It opens a popover under the setting, 400 px wide or as wide as a phone allows, its sentences 8 px apart | details of a setting that are too long for its help line |
 | Stepper | label on top, as a field; then one outlined box: minus, the value (18, title font), plus, each button 44 x 44 | a number changed in fixed steps, such as Rows and Columns spacing |
-| Slider | a track with the amber accent, 44 px high, its value beside it (18, title font) | a position along a time, such as the play position |
-| Figures row | the main number (40, title font) and the other numbers (28), each with its label in quiet text under it | a combo's DPS, duration, total damage and skills |
+| Slider | a track with the amber accent, 44 px high, its value beside it (18, title font); 200 px wide for the attack speed, on a phone as wide as fits | a position along a time, such as the play position; the attack speed on the Skills page |
+| Figures row | the main number (40, title font) and the other numbers (28), each with its label in quiet text under it. With the parameters (mocks 98 and 112): "DPS (%/s)", the damage when there is one, the duration and the attack speed needed; for a loop the repeating pass, then the first. Under the row one line (14, quiet text) with the monster and the AP used, then a message when the user's attack speed does not fit | a combo's DPS, duration, total damage and skills |
+| Monster field | a field the user types in, with the field's label, box and list. The chosen zone's monster DP, or "Custom DP", is at the right of the box in quiet text (14). A row of the list has the zone (weight 500 when chosen, with the tick), its type of monster under it (14, quiet text) and "Monster DP 1,975, AP Cap 2,250" at the right (14, quiet text); on a phone those go under the name. A typed number is the first row, "Use 1,900 as a custom DP". Under the box one line: what it means in weight 600, then a sentence (mocks 99, 100 and 102) | the monster of Parameters |
+| Level picker | the name (weight 500) and what the level gives (14, quiet text), then the levels in one outline, 44 px each, the chosen one a pressed button; on a phone the levels go under the name | a level from 0 to 5: attack speed, critical hit rate |
+| Stat rows | rows split by lines: the stat's name (weight 500) with a note under it (14, quiet text), a field 112 wide with its unit at the end, and the columns "Added" and "Used", 72 each and right-aligned: Added in quiet text when 0; Used in the title font, 18. The column names are 14 in quiet text. An empty field shows the typical value in quiet text. Groups have a title (weight 500). On a phone the name takes the row, and "Added" and "Used" have their names over them | "Your stats" of Parameters |
+| Add-on rows | rows split by lines: the skill's icon (44; a dashed box with none), the skill's field, and what the row adds at the right (title font, 18; quiet when 0; "Not in this combo" in 14, quiet text), 72 wide; under them two fields side by side for the add-ons. Fields with something picked have the amber outline. On a phone what the row adds goes under the skill, and the add-on fields one over the other. "Always on" is a group of tick boxes under the rows, two a row | the skill add-ons of Parameters |
+| Tick groups | groups with a title (weight 500) and their rule after it (14, quiet text); tick boxes two a row, one a row on a phone, each with its name (weight 500), what it gives under it (14, quiet text) and what it adds at the right (title font, 18). A minor button at the right of the heading clears them | "Equipment and buffs" of Parameters |
 | Chart bar | border-coloured bar, its width a time and its height a value, a page-coloured line between bars; the current one amber, the one under the pointer or keys text-coloured; an amber line 2 px wide at the play position | the damage chart of the Combo tab |
 | Table of steps | labels 14 in quiet text over a border-coloured line; rows split by raised lines; numbers right-aligned; the current row has the line colour | the steps of a combo |
 | List of slots | slot name (18, title font), the skill's icon (32), its name and a note line (14, quiet text); a slot not used has a dashed icon and quiet text. While editing, each placed slot is an outlined row that can be pressed; the selected one is amber, one whose skill is in another cooldown slot has a light outline 2 px wide. A quick slot has its key at the right of its row, in a column as wide as "ALT + F12" (112); while editing it is a button of its own, "Set key" with none | the cooldown slots and quickslots of a layout |
@@ -140,6 +155,10 @@ page and the current tab gets an amber diamond.
 | Folder bar | panel, 72 px high or more: a folder symbol (32), the state in weight 600, a note line (14, quiet text), and at most one button at its end, at least 180 px wide. A light outline when the user has to do something | the copy in the game's folder, at the top of the Library |
 | Character card | raised box in a wide dialog; the face picture on the left (112 x 144, on a phone 88 x 113, corner 4; a dashed outline with no picture), then the Name field, and Class and Spec side by side (on a phone under the picture, one over the other); under them a line (14, quiet text; text colour when the class is missing) | one character in Characters |
 | List of changes | rows split by lines; a number (28, title font), what happens in weight 500, then the names (14, quiet text) | what Restore and Import will do |
+| Skill list | panel 296 px wide: a search field, then rows 56 px high or more with the icon (32), the name and a line (14, quiet text), split by raised lines; the current row has the line colour and weight 500. It scrolls on its own, as high as the window at most, the search field staying at its top. On a phone, the whole width, and no current row | the skills of a class |
+| Changed mark | a pencil (16) in the text colour, always with the word "Changed", "Left out" or "Added", or beside a figure with "Read automatically: <value>" (14) under it. Never the accent colour | a value or a skill we corrected by hand |
+| Change box | raised box, panel corners: the changed mark in weight 600, the reason, then label and value pairs, the labels 160 px wide in quiet text | the details of a change |
+| Cancel timeline | frames along the top (14, quiet text), a line every 30 frames (60 on a phone), twice as far apart while there would be more than 14; the pieces as bars 24 px high in the quiet text's colour, with page-coloured text (the border colour gives that text a contrast of 4.4 only); each hit a text-coloured line 3 px wide, down through the rows; then one row per frame at which skills can start: a bar from that frame to the end, with the frame (18, title font) and the skills. A solid bar on the line colour when all hits have landed, a dashed outline when hits are lost. The bars are 28 px high; a bar that starts in the last 30% has its text before it. Text outside its bar breaks the lines behind it. On a phone the text is above the bar, which is 12 px high, and more than one skill is a number: "6 skills". The tables under it hold the same facts | the frames of one start of a skill |
 | List of earlier versions | rows split by lines, 60 px high; date and time, a note line (14, quiet text), Restore at the end | Backups |
 
 ## Rules
@@ -169,3 +188,5 @@ Mocks 1 to 37 passed the colour, size and main button checks on 2026-12-17.
 Mocks 38 to 52 passed the colour, text size, button height, main button and sideways
 scroll checks on 2026-12-19 (`computed`). Mocks 54 to 57 passed them at 1440 px on
 2026-12-20 (`computed`); at 390 px they are not used, a layout is not edited there.
+Mocks 88 to 97 passed the text size, button height and sideways scroll checks at
+their own width on 2026-12-24 (`computed`).

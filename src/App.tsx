@@ -1,10 +1,11 @@
 import { useEffect } from 'react'
 import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router'
-import { Navbar, type NavbarPage } from './components/Navbar/Navbar.tsx'
+import { Navbar, type NavbarSection } from './components/Navbar/Navbar.tsx'
 import { BrowseRoute } from './pages/Browse/BrowseRoute.tsx'
 import { BuilderRoute } from './pages/Builder/BuilderRoute.tsx'
 import { ComboRoute, SavedRoute } from './pages/Combo/ComboRoute.tsx'
 import { LibraryRoute } from './pages/Library/LibraryRoute.tsx'
+import { OurChangesRoute, SkillsRoute } from './pages/Skills/SkillsRoute.tsx'
 import { ScreenshotContext } from './components/Screenshot/screenshotContext.ts'
 import { startScreenshot, useScreenshot } from './data/screenshot.ts'
 import { startFound } from './data/foundCharacters.ts'
@@ -15,19 +16,39 @@ import { useSaved } from './data/savedStore.ts'
 const base = import.meta.env.BASE_URL
 
 // Hash addresses (decision 0029).
-const pages = [
-  { id: 'browse', label: 'Browse', path: '/' },
-  { id: 'library', label: 'Library', path: '/library' },
-  { id: 'builder', label: 'Combo builder', path: '/builder' },
-] as const
+const paths = {
+  browse: '/',
+  saved: '/library',
+  combo: '/builder',
+  parameters: '/builder/parameters',
+  skills: '/skills',
+} as const
 
-/** The Library shows how many combos and layouts are saved, when there are any. */
-function navbarPages(saved: number): NavbarPage[] {
-  return pages.map((page) => ({
-    id: page.id,
-    label: page.id === 'library' && saved > 0 ? `${page.label} (${saved})` : page.label,
-    href: `${base}#${page.path}`,
-  }))
+type PageId = keyof typeof paths
+
+const link = (id: PageId, label: string) => ({ id, label, href: `${base}#${paths[id]}` })
+
+/** Saved shows how many combos and layouts are saved, when there are any. */
+function navbarSections(saved: number): NavbarSection[] {
+  return [
+    {
+      ...link('browse', 'Library'),
+      pages: [link('browse', 'Browse'), link('saved', saved > 0 ? `Saved (${saved})` : 'Saved')],
+    },
+    {
+      ...link('combo', 'Combo builder'),
+      pages: [link('combo', 'Combo'), link('parameters', 'Parameters')],
+    },
+    link('skills', 'Skills'),
+  ]
+}
+
+/** The page the navbar marks. The page of a ready-made combo or layout is part of Browse. */
+function currentPage(pathname: string): PageId {
+  if (pathname.startsWith('/saved/')) return 'saved'
+  if (pathname.startsWith('/skills/')) return 'skills'
+  const ids = Object.keys(paths) as PageId[]
+  return ids.find((id) => paths[id] === pathname) ?? 'browse'
 }
 
 export default function App() {
@@ -55,16 +76,13 @@ export default function App() {
     document.addEventListener('click', follow)
     return () => document.removeEventListener('click', follow)
   }, [navigate])
-  const current = pathname.startsWith('/saved/')
-    ? 'library'
-    : (pages.find((page) => page.path === pathname)?.id ?? 'browse')
 
   return (
     <ScreenshotContext value={picture}>
       <Navbar
-        pages={navbarPages(savedItems(records).length)}
-        current={current}
-        onNavigate={(id) => navigate(pages.find((page) => page.id === id)!.path)}
+        sections={navbarSections(savedItems(records).length)}
+        current={currentPage(pathname)}
+        onNavigate={(id) => navigate(paths[id as PageId])}
       />
       <Routes>
         <Route path="/" element={<BrowseRoute />} />
@@ -72,7 +90,12 @@ export default function App() {
         <Route path="/layout/:id" element={<ComboRoute kind="layout" />} />
         <Route path="/library" element={<LibraryRoute />} />
         <Route path="/saved/:id" element={<SavedRoute />} />
-        <Route path="/builder" element={<BuilderRoute />} />
+        {/* One route for both tabs: the builder keeps its combo and Undo between them. */}
+        <Route path="/builder" element={<BuilderRoute />}>
+          <Route path="parameters" element={null} />
+        </Route>
+        <Route path="/skills" element={<SkillsRoute />} />
+        <Route path="/skills/changes" element={<OurChangesRoute />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </ScreenshotContext>

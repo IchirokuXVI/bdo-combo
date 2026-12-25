@@ -65,9 +65,9 @@ def pass_buffs(seq, first_by=3.5, cap=9.5):
     tot, T, rows = r
     miss = 0.0
     for src, _ in L.BUFFS.values():
-        ts = [st * base.M / 60 for s, st, f, d in rows if s in src]
+        ts = [st / 60 for s, st, f, d in rows if s in src]
         if not ts:
-            miss += T * base.M / 60; continue
+            miss += T / 60; continue
         miss += max(0.0, ts[0] - first_by)
         miss += sum(max(0.0, b - a - cap) for a, b in zip(ts, ts[1:]))
     return miss
@@ -78,7 +78,7 @@ def time_pass(seq):
     if not r:
         return None
     tot, T, _ = r
-    return tot, T * base.M / 60
+    return tot, T / 60
 
 
 def rate(seq, loop):
@@ -87,7 +87,7 @@ def rate(seq, loop):
         if not r:
             return None
         dmg, Lf, out, waits, *_ = r
-        secs = Lf * L.M / 60
+        secs = Lf / 60
     else:
         r = time_pass(seq)
         if not r:
@@ -108,7 +108,7 @@ def anneal(start, loop, lam, tmin, tmax, iters, seed, maxwait, maxwaits, buffcap
             if not r:
                 return -1e12
             dmg, Lf, out, waits, excess, _, starts = r
-            secs = Lf * L.M / 60
+            secs = Lf / 60
             pen = 10000 * excess + 15000 * max(0, sum(w > 1 for w in waits) - maxwaits)
             if buffcap is not None:
                 pen += 600000 * L.buff_excess(out, starts, Lf, buffcap)

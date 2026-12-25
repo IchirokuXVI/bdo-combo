@@ -1,7 +1,7 @@
 # Succession Ninja: skill times and link rules
 
 Status: accepted
-Last updated: 2026-12-21
+Last updated: 2026-12-24
 
 The skill times and the rules for linking skills that strings and combos
 are built from. Region NA/EU, PvE, footage published 2025-12-28 to
@@ -14,7 +14,11 @@ Strings and combos built from this table:
 Evidence is in `../docs/research/ninja-succession/`:
 `frame-measurements.md` (S06, S12), `freestyle.md` (S12, S13, S15),
 `combos.md` (S14, S16), `cancels.md` (S17). Source ids:
-`../docs/research/sources.md`. Every frame count is `measured` by us.
+`../docs/research/sources.md`. Every frame count is `measured` by us, from footage; none comes from the
+game's files yet. Links and times may
+([decision 0049](decisions/0049-times-and-links-from-the-game-files.md)): this
+class passed its check with the owner's recordings, not with the videos S06
+and S12. A time taken from the files will be marked as such here.
 
 ## How a time is chosen
 
@@ -24,7 +28,7 @@ Evidence is in `../docs/research/ninja-succession/`:
 | 2 | The time belongs to a variant: the skill plus what follows it, when a source says the follower cuts it short. Otherwise observations are pooled over all followers |
 | 3 | `best_frames` is the second-fastest clean observation. A single fast reading is not "reliably seen" |
 | 4 | Clean means: both skills read from a tracker, key overlay or quick slot bar at 60 frames per second, nothing untracked between them, attack speed at the baseline of `dps-method.md` (so S16 is excluded) |
-| 5 | `counted_frames = best_frames × 1.04`, not rounded. 1.04 is the middle of the user's 3% to 5% margin. Combo results also give the 3% and 5% figures |
+| 5 | A time in seconds is `best_frames / 60` at +55% attack speed, not rounded. No margin is added ([decision 0062](decisions/0062-no-time-margin.md)) |
 | 6 | A variant with only one or two clean observations uses the slower one and is marked `thin` |
 
 ## Skill times
@@ -32,41 +36,41 @@ Evidence is in `../docs/research/ninja-succession/`:
 `sheet_frames` is the community sheet's value (S01), kept as a reference
 only. `obs` lists clean observations in frames.
 
-| skill | followed by | best_frames | counted_frames | obs (source) | sheet_frames | confidence |
-|---|---|---|---|---|---|---|
-| Beheading the Dead, first hit only | Shuriken Malice or Evasive Malice | 14 | 14.6 | 14 (S06), 15 (S12) | none | `thin`; uses the faster of two, 1 frame apart |
-| Shuriken Malice | Evasive Shuriken Malice | 3 | 3.1 | 3, 2 to 4 six times (S13); 3, 4 (S14); 3, 4, 4 (S15); 8 to 12 (S06, S12) | 3 | good |
-| Shuriken Malice | Shadow Stomp | 13 | 13.5 | 13 (S06), 13 (S12) | 19 | good |
-| Shuriken Malice | anything else | 18 | 18.7 | 18 (S06), 18 (S13), 16 and 24 (S15) | 19 | good |
-| Evasive Shuriken Malice | Shadow Stomp | 23 | 23.9 | 23, 23, 24, 24 (S13); 27 to 28 (S12) | 20 | good |
-| Evasive Shuriken Malice | Shadow Slash | 24 | 25.0 | 24 to 28 (S14) | 20 | `thin` |
-| Evasive Shuriken Malice | anything else, or end of combo (24) | 30 | 31.2 | 29 (S06), 30 (S12) before Blade Spin | 20 | good for Blade Spin; assumed for the rest |
-| Shadow Slash, 1 hit | Heart Aiming | 8 | 8.3 | 7 to 9 (S06), 9 (S15) | 10 | `thin` |
-| Shadow Slash, 1 hit | anything else | 11 | 11.4 | 11 (S12), 11 and 8 (S13) | 10 | good |
-| Heart Aiming | Evasive Shuriken Malice | 11 | 11.4 | 11 (S06) | 11 | `thin`; one observation, equal to the sheet |
-| Heart Aiming | Shuriken Malice | 17 | 17.7 | 17 (S15) | 11 | `thin` |
-| Fatal Blow | anything but Fox Claw | 11 | 11.4 | 10, 10 to 12 (S06); 11, 12, 13 (S12); 12 (S13) | 12 | good |
-| Fatal Blow | Fox Claw | 22 | 22.9 | 22, 22, 22 (S15) | 12 | good; Fox Claw is a slow cast here |
-| Blade Spin | Shuriken Flight | 34 | 35.4 | 34 median of 7 (S13) | 33 | good |
-| Blade Spin | anything else | 33 | 34.3 | 32 (S06); 33 (S12); 34, 35 (S14) | 33 | good |
-| Fox Claw | Black Moonlight or Beheading (flow) | 30 | 31.2 | 30 (S06); 29 (S12); 32, 33 (S14); 33, 35 before Beheading (S12) | 30 | good |
-| Fox Claw | anything else | 29 | 30.2 | 29, 29 (S12); 27, 30 (S15) | 30 | good |
-| Black Moonlight | Shuriken Flight | 35 | 36.4 | 34 to 36 four times, 36 (S14) | 29 | good |
-| Black Moonlight | anything else | 37 | 38.5 | 37 (S06); 37 (S12); 36 to 39 (S13) | 29 | good |
-| Beheading the Dead, after Fox Claw | anything | 52 | 54.1 | 52, 59 (S12); 52 to 53, 55 (S14) | 59 | good |
-| Ghost Claw, all three hits | anything | 48 | 49.9 | 50 (S06); 48, 46 to 48 four times (S13) | 50 | good |
-| Shuriken Flight | anything | 42 | 43.7 | 41 (S06); 42 (S12); 42 (S15); 48 (S13) | 47 | good |
-| Shadow Stomp | anything | 21 | 21.8 | 21 (S12); 22 (S06); 22 (S13); 21, 23 (S15) | 21 | good |
-| Cut Throat | Smokescreen | 16 | 16.6 | 16 median of 5, range 16 to 18 (S13) | 17 | good |
-| Cut Throat | Decapitation | 20 | 20.8 | 18 (S12), 20 (S06) | 17 | `thin` |
-| Cut Throat | anything else | 17 | 17.7 | 17 (S13); 17, 17 (S15) | 17 | good |
-| Decapitation | Moon Dive | 57 | 59.3 | 57 (S06); 45 (S12, end read from the animation) | 50 | `thin`; the two differ by 12 frames |
-| Moon Dive | Smokescreen | 38 | 39.5 | 38 (S06) | 34 | `thin`; one observation |
-| Smokescreen | anything | 15 | 15.6 | 14 (S06); 15 (S12); 15 (S13) | 11 | good |
-| Red Rain | anything | 71 | 73.8 | 71 (S12); 75 (S06); 75, 70 to 76 (S13) | 75 | good |
-| Red Rain | Dark Frenzy (hold RMB) | 69 | 71.8 | 69 (S13) | none | `thin`; one observation |
-| Dark Frenzy (full, with the explosion) | Fox Claw | 122 | 126.9 | 122 (S13) | 126 | `thin`; one observation |
-| Dark Frenzy (full, with the explosion) | anything else | 129 | 134.2 | 129 (S13, into Cut Throat); 116 to 122 in S13's 30-sample part, not used | 126 | `thin`; one clean observation |
+| skill | followed by | best_frames | obs (source) | sheet_frames | confidence |
+|---|---|---|---|---|---|
+| Beheading the Dead, first hit only | Shuriken Malice or Evasive Malice | 14 | 14 (S06), 15 (S12) | none | `thin`; uses the faster of two, 1 frame apart |
+| Shuriken Malice | Evasive Shuriken Malice | 3 | 3, 2 to 4 six times (S13); 3, 4 (S14); 3, 4, 4 (S15); 8 to 12 (S06, S12) | 3 | good |
+| Shuriken Malice | Shadow Stomp | 13 | 13 (S06), 13 (S12) | 19 | good |
+| Shuriken Malice | anything else | 18 | 18 (S06), 18 (S13), 16 and 24 (S15) | 19 | good |
+| Evasive Shuriken Malice | Shadow Stomp | 23 | 23, 23, 24, 24 (S13); 27 to 28 (S12) | 20 | good |
+| Evasive Shuriken Malice | Shadow Slash | 24 | 24 to 28 (S14) | 20 | `thin` |
+| Evasive Shuriken Malice | anything else, or end of combo (24) | 30 | 29 (S06), 30 (S12) before Blade Spin | 20 | good for Blade Spin; assumed for the rest |
+| Shadow Slash, 1 hit | Heart Aiming | 8 | 7 to 9 (S06), 9 (S15) | 10 | `thin` |
+| Shadow Slash, 1 hit | anything else | 11 | 11 (S12), 11 and 8 (S13) | 10 | good |
+| Heart Aiming | Evasive Shuriken Malice | 11 | 11 (S06) | 11 | `thin`; one observation, equal to the sheet |
+| Heart Aiming | Shuriken Malice | 17 | 17 (S15) | 11 | `thin` |
+| Fatal Blow | anything but Fox Claw | 11 | 10, 10 to 12 (S06); 11, 12, 13 (S12); 12 (S13) | 12 | good |
+| Fatal Blow | Fox Claw | 22 | 22, 22, 22 (S15) | 12 | good; Fox Claw is a slow cast here |
+| Blade Spin | Shuriken Flight | 34 | 34 median of 7 (S13) | 33 | good |
+| Blade Spin | anything else | 33 | 32 (S06); 33 (S12); 34, 35 (S14) | 33 | good |
+| Fox Claw | Black Moonlight or Beheading (flow) | 30 | 30 (S06); 29 (S12); 32, 33 (S14); 33, 35 before Beheading (S12) | 30 | good |
+| Fox Claw | anything else | 29 | 29, 29 (S12); 27, 30 (S15) | 30 | good |
+| Black Moonlight | Shuriken Flight | 35 | 34 to 36 four times, 36 (S14) | 29 | good |
+| Black Moonlight | anything else | 37 | 37 (S06); 37 (S12); 36 to 39 (S13) | 29 | good |
+| Beheading the Dead, after Fox Claw | anything | 52 | 52, 59 (S12); 52 to 53, 55 (S14) | 59 | good |
+| Ghost Claw, all three hits | anything | 48 | 50 (S06); 48, 46 to 48 four times (S13) | 50 | good |
+| Shuriken Flight | anything | 42 | 41 (S06); 42 (S12); 42 (S15); 48 (S13) | 47 | good |
+| Shadow Stomp | anything | 21 | 21 (S12); 22 (S06); 22 (S13); 21, 23 (S15) | 21 | good |
+| Cut Throat | Smokescreen | 16 | 16 median of 5, range 16 to 18 (S13) | 17 | good |
+| Cut Throat | Decapitation | 20 | 18 (S12), 20 (S06) | 17 | `thin` |
+| Cut Throat | anything else | 17 | 17 (S13); 17, 17 (S15) | 17 | good |
+| Decapitation | Moon Dive | 57 | 57 (S06); 45 (S12, end read from the animation) | 50 | `thin`; the two differ by 12 frames |
+| Moon Dive | Smokescreen | 38 | 38 (S06) | 34 | `thin`; one observation |
+| Smokescreen | anything | 15 | 14 (S06); 15 (S12); 15 (S13) | 11 | good |
+| Red Rain | anything | 71 | 71 (S12); 75 (S06); 75, 70 to 76 (S13) | 75 | good |
+| Red Rain | Dark Frenzy (hold RMB) | 69 | 69 (S13) | none | `thin`; one observation |
+| Dark Frenzy (full, with the explosion) | Fox Claw | 122 | 122 (S13) | 126 | `thin`; one observation |
+| Dark Frenzy (full, with the explosion) | anything else | 129 | 129 (S13, into Cut Throat); 116 to 122 in S13's 30-sample part, not used | 126 | `thin`; one clean observation |
 
 ## Whole-skill times
 
@@ -77,37 +81,53 @@ stay as they are; every one of them is shorter than the whole skill, which
 confirms they are cancels. Measured by us in the project owner's practice
 recordings (S23, S24; 2026-12-16, EU, live after the 2026-12-10 patch, 60
 FPS in game), follow-up Ninja Step or Ghost Greeting, which cut nothing
-short. `best_frames` is the second-fastest try (rule 3); `counted_frames`
-is × 1.04 (rule 5).
+short. `best_frames` is the second-fastest try (rule 3).
 
-| skill | best_frames at +35% | tries at +35% | at +45% (best) | counted_frames | evidence |
-|---|---|---|---|---|---|
-| Red Rain | 79.6 | 78.6, 79.6, 79.9 | none | 82.8 | `practice-ninja-step-2026-12-16.md` |
-| Dark Frenzy, after Red Rain | 140.8 | Red Rain into Dark Frenzy 206.7, 209.8, 210.6, 211.4, minus Red Rain's 69 | none | 146.4 | same; `thin` (the 69 is S13) |
-| Fox Claw | 53.6 | 52.9, 53.6, 54.2, 54.4 | 51.2 | 55.7 | same |
-| Beheading the Dead (slow cast, not after Fox Claw) | 78.8 | 78.1, 78.8 | none | 82.0 | same; `thin`. Also used after Fox Claw, whose whole time is not measured |
-| Blade Spin | 35.2 | 34.3, 35.2, 36.1 | 32.8 (one try) | 36.6 | same |
-| Black Moonlight | 57.4 | `computed`: 60.4 with no buff and 55.4 at +45%, straight line | 55.4 | 59.7 | same; used alone, `thin` |
-| Decapitation | 69.7 | 69.6, 69.7, 70.3, 70.8, 70.9 | 66.5 | 72.5 | `practice-attack-speed-2026-12-16.md` |
-| Moon Dive | 56.9 | 56.7, 56.9, 56.9, 57.1 | 54.8 | 59.2 | same |
+| skill | best_frames at +35% | tries at +35% | at +45% (best) | evidence |
+|---|---|---|---|---|
+| Red Rain | 79.6 | 78.6, 79.6, 79.9 | none | `practice-ninja-step-2026-12-16.md` |
+| Dark Frenzy, after Red Rain | 140.8 | Red Rain into Dark Frenzy 206.7, 209.8, 210.6, 211.4, minus Red Rain's 69 | none | same; `thin` (the 69 is S13) |
+| Fox Claw | 53.6 | 52.9, 53.6, 54.2, 54.4 | 51.2 | same |
+| Beheading the Dead (slow cast, not after Fox Claw) | 78.8 | 78.1, 78.8 | none | same; `thin`. Also used after Fox Claw, whose whole time is not measured |
+| Blade Spin | 35.2 | 34.3, 35.2, 36.1 | 32.8 (one try) | same |
+| Black Moonlight | 57.4 | `computed`: 60.4 with no buff and 55.4 at +45%, straight line | 55.4 | same; used alone, `thin` |
+| Decapitation | 69.7 | 69.6, 69.7, 70.3, 70.8, 70.9 | 66.5 | `practice-attack-speed-2026-12-16.md` |
+| Moon Dive | 56.9 | 56.7, 56.9, 56.9, 57.1 | 54.8 | same |
 
-+35% is the listed attack speed of level 5 plus Shadow Slash, the baseline
-of `dps-method.md`; +45% adds the Fatal Blow add-on (+10% for 12 s). The
-owner's values, `unverified` against a tooltip. Other skills have no
++35% is the listed attack speed of level 5 plus Shadow Slash; with what is
+always on it is +55% in all, the speed of every time in this spec. +45% adds
+the Fatal Blow add-on (+10% for 12 s), +65% in all. Other skills have no
 measured whole time and play in full at their "anything else" time above.
 
 With the whole times, Decapitation and Moon Dive may be followed by any
 skill after a full cast (a wait), not only by Moon Dive and Smokescreen.
 
-### +40% attack speed
+### Another attack speed
 
-The user plays at about +35% to +40% (2026-12-16). Halfway between the
-+35% and +45% tries, the five skills measured at both are 1.7% to 3.4%
-faster at +40% (mean 2.3%): Fox Claw 52.4, Decapitation 68.1, Moon Dive
-55.9, Blade Spin 34.0, Black Moonlight 56.4. `computed`. Results at +40%
-scale every time by 0.977, the same as a 1.6% margin in place of 4%
-(`--margin 1.016`). Cancel times are not measured at two attack speeds, so
-this assumes they scale like whole skills.
+Every time above belongs to **+55%** attack speed in all: level 5 (20%),
+Shining Blade 10%, Shadow of Darkness 3%, Vell's Heart 5%, crystals 2% and
+Shadow Slash 15%. Without Shadow Slash's buff it is +40%. At another speed:
+
+```
+frames = fixed + (best_frames − fixed) × 1.55 / (1 + attack speed)
+```
+
+`fixed` is the part that attack speed does not change: 29.2 frames for
+Beheading the Dead, cut short or played in full (its last piece, which every
+follower waits for), and 0 for every other skill and for its first hit alone.
+Tested on 35 recorded times: 29 within 2 frames or 5%, 2.0% off on average
+([practice-attack-speed-2026-12-16.md](../docs/research/ninja-succession/practice-attack-speed-2026-12-16.md),
+section 4; `attack_speed_scaling.py`).
+
+These times are `estimated`, also where the time at +55% is good:
+
+| Time | Why |
+|---|---|
+| Blade Spin at any other speed | comes out 2 to 4 frames too short at less attack speed. Not corrected by hand |
+| Any skill above +65% | nobody recorded one. With Black Spirit's Rage Ninja is above it |
+
+Many times come from videos whose attack speed is not known (S06, S12); they are
+taken as +55%.
 
 No usable time yet, so not used in strings: Decapitation and Moon Dive with
 any other follower, Dark Frenzy without its explosion, Ankle Cutter,
@@ -185,7 +205,7 @@ combos; their times are the pooled "anything else" values above.
 | Red Rain | Fatal Blow |
 
 The table and both pair lists are in
-`../docs/research/ninja-succession/skills.json` (`frames`, `whole`, `end`,
+`../docs/research/ninja-succession/skills.json` (`frames`, `whole`, `end`, `fixed`,
 `times`, `after`, `pairs`; shape in
 [research-data-files.md](research-data-files.md)). The search is in
 `../scripts/research/ninja_combo_search.py`, which reads that file and

@@ -1,0 +1,78 @@
+@use '../../styles/mixins' as *;
+
+.wide {
+  @include phone {
+    display: none;
+  }
+}
+
+.skill {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.loses {
+  border-bottom: var(--line-1) dashed var(--color-quiet-text);
+}
+
+.condition {
+  font-size: var(--text-14);
+}
+
+.readerOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.rows {
+  display: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include phone {
+    display: block;
+  }
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  min-height: var(--space-48);
+  padding: var(--space-4) 0;
+  border-bottom: var(--line-1) solid var(--color-raised);
+  line-height: 1.25;
+
+  &:last-child {
+    border-bottom: 0;
+  }
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+}
+
+.name {
+  display: block;
+}
+
+.quiet {
+  display: block;
+  color: var(--color-quiet-text);
+  font-size: var(--text-14);
+}
+
+.numbers {
+  flex: none;
+  text-align: right;
+}
+
+.frame {
+  @include title-font(var(--text-18));
+}

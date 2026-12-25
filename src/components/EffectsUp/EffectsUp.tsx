@@ -6,8 +6,8 @@ export type EffectUp = {
   code: string
   /** "Melee AP +20". */
   name: string
-  /** "+4% damage". */
-  bonus: string
+  /** What it gives, when the name does not say it: "Monster DP −20". */
+  gives?: string
   up: boolean
   /** Seconds left at the start, as typed. */
   seconds: string
@@ -47,7 +47,7 @@ export function EffectsUp({ effects, onChange, unavailable = false }: EffectsUpP
             />
             <span className={styles.label}>
               {effect.name}
-              <span className={styles.bonus}>{effect.bonus}</span>
+              {effect.gives && <span className={styles.gives}>{effect.gives}</span>}
             </span>
           </label>
           {effect.up && !unavailable && (

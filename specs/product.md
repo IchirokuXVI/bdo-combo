@@ -1,7 +1,7 @@
 # Product
 
 Status: draft
-Last updated: 2026-12-19
+Last updated: 2026-12-24
 
 ## Purpose
 
@@ -74,8 +74,8 @@ app is called "BDO Combo": a temporary name, subject to change (owner,
 - Animation times may be measured from video frames when no source publishes
   them. Such values are marked `measured` and carry lower confidence.
 - Strings and combos are built for optimized play. A skill's time is the
-  best time reliably seen in footage, plus a margin of 3% to 5% (a skill
-  that should take 30 frames counts as 31 to 32 at most).
+  best time reliably seen in footage, with no margin added
+  ([decision 0062](decisions/0062-no-time-margin.md)).
 - Frame counts from the community DPS sheet are not used to build strings or
   combos, because they cannot be verified. They stay in the research as a
   reference to compare against. Decided 2026-12-14.

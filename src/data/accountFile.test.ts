@@ -4,7 +4,7 @@
 // are from format.md ("Coordinate rule", the worked example) and
 // specs/app-screens.md ("Spacing and the grid"), worked out by hand.
 import { expect, test } from 'vitest'
-import { applyPositions, type ApplyTo } from './accountFile.ts'
+import { applyPositions, readPlaces, type ApplyTo } from './accountFile.ts'
 import type { LayoutSlot } from './researchData.ts'
 
 const COOLDOWN = [128, 129, 130, 131, 132, 133, 134, 135, 136, 137]
@@ -132,4 +132,23 @@ test('an account file of a version the app does not know is refused', () => {
   expect(applyPositions(accountFile(3), workedExample, to('general'))).toEqual({
     refused: 'The UIData block is of version 3. The app knows only version 2.',
   })
+})
+
+/** The slots the account shows, by the layout the game keeps them in. */
+function placesOf(text: string) {
+  const places = readPlaces(text, { width: 3440, height: 1440, uiScale: 1 })
+  if ('refused' in places) throw new Error(places.refused)
+  return places
+}
+
+test('a slot is read back where it is, from any corner of the screen and by its icon', () => {
+  // The worked example, and a quick slot in the bottom left quarter: its box
+  // starts 15 px above its icon.
+  const layout = { cd: [at(346, -259, 0)], qs: [at(-500, 100, 2)] }
+  const text = applied(accountFile(), layout, to('general'))
+  expect(entry(text, 'UIData', 128)).toContain('PendingType="RightTop" PosX="1374" PosY="461"')
+  expect(placesOf(text).general).toEqual([
+    { kind: 'cd', slot: 0, dx: 346, dy: -259 },
+    { kind: 'qs', slot: 2, dx: -500, dy: 100 },
+  ])
 })

@@ -5,6 +5,8 @@ import styles from './Tabs.module.scss'
 export type Tab = {
   id: string
   label: string
+  /** The label on a phone, for tabs that do not fit there. The tabs are then closer together. */
+  short?: string
   /** What the tab shows while it is the current one. */
   content: ReactNode
 }
@@ -15,6 +17,11 @@ export type TabsProps = {
   tabs: readonly Tab[]
   /** The tab shown first. Defaults to the first tab. */
   defaultTab?: string
+  /**
+   * The current tab, when the page sets it, such as from the address. The
+   * page then changes it in `onChange`. Left out: the part keeps it itself.
+   */
+  current?: string
   /** Called with the id of the tab the user chooses. */
   onChange?: (id: string) => void
 }
@@ -22,17 +29,20 @@ export type TabsProps = {
 /**
  * Switches between views of one page, such as a combo's Combo and Layout
  * tabs. The current tab is marked like the current page. The arrow keys,
- * Home and End move between tabs. Use the `Navbar` to go to another page,
+ * Home and End move between tabs. A page that keeps the tab somewhere, such
+ * as in the address, gives `current` and changes it in `onChange`. Use the `Navbar` to go to another page,
  * and pressed `Button`s to filter one list.
  */
-export function Tabs({ label, tabs, defaultTab, onChange }: TabsProps) {
-  const [current, setCurrent] = useState(defaultTab ?? tabs[0]?.id)
+export function Tabs({ label, tabs, defaultTab, current: fromPage, onChange }: TabsProps) {
+  const [own, setOwn] = useState(defaultTab ?? tabs[0]?.id)
+  // The page's tab wins, so the tab never disagrees with what the page shows elsewhere.
+  const current = fromPage ?? own
   const buttons = useRef(new Map<string, HTMLButtonElement>())
   const baseId = useId()
 
   function choose(id: string) {
     if (id === current) return
-    setCurrent(id)
+    if (fromPage === undefined) setOwn(id)
     onChange?.(id)
   }
 
@@ -72,10 +82,17 @@ export function Tabs({ label, tabs, defaultTab, onChange }: TabsProps) {
               aria-selected={selected}
               aria-controls={selected ? `${baseId}-panel` : undefined}
               tabIndex={selected ? 0 : -1}
-              className={styles.tab}
+              className={tab.short ? `${styles.tab} ${styles.tight}` : styles.tab}
               onClick={() => choose(tab.id)}
             >
-              {tab.label}
+              {tab.short ? (
+                <>
+                  <span className={styles.long}>{tab.label}</span>
+                  <span className={styles.short}>{tab.short}</span>
+                </>
+              ) : (
+                tab.label
+              )}
               <CurrentMarker />
             </button>
           )

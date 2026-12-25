@@ -4,6 +4,10 @@ import preview from '../../../.storybook/preview'
 import { browseItems, comboNumbers } from '../../data/browse.ts'
 import type { NotSavedReason } from '../../components/NotSavedMessage/NotSavedMessage.tsx'
 import { CLASSES } from '../../data/classes.ts'
+import { layoutPageData } from '../../data/comboPage.ts'
+import { RAGE_TICK } from '../../data/parameterTicks.ts'
+import { defaultParameters, type Parameters } from '../../data/parameters.ts'
+import { COMBO_SOURCES, LAYOUTS } from '../../data/researchData.ts'
 import {
   BrowsePage,
   type BrowseFilters,
@@ -19,6 +23,14 @@ const start: BrowseFilters = {
   direction: 'down',
 }
 
+// The parameters of a first visit, given from outside: a story never reads the browser's storage.
+const parameters = defaultParameters()
+// Black Spirit's Rage ticked: attack speed 75%, too fast for C1, which works up to 43%.
+const withRage: Parameters = { ...parameters, ticks: [...parameters.ticks, RAGE_TICK] }
+
+// The real combos and layouts (combos.json and layouts.json), with their figures for the parameters.
+const itemsWith = (of: Parameters) => browseItems(COMBO_SOURCES, LAYOUTS, of)
+
 /**
  * Story data: the real items, with made-up DPS and durations for B1 to B3.
  * The real data has figures for C1 only, too few to show an order. B4 keeps
@@ -29,7 +41,7 @@ const madeUp: Record<string, { dps: number; duration: number }> = {
   'combo:ninja-succession/B2': { dps: 112000, duration: 11.2 },
   'combo:ninja-succession/B3': { dps: 87000, duration: 10.1 },
 }
-const withFigures: BrowseItem[] = browseItems().map((item) => {
+const withFigures: BrowseItem[] = itemsWith(parameters).map((item) => {
   const figures = madeUp[item.key]
   return figures
     ? { ...item, ...figures, numbers: comboNumbers({ ...figures, skills: 0 }) }
@@ -64,8 +76,9 @@ const meta = preview.meta({
   parameters: { layout: 'fullscreen' },
   render: (args) => <Controlled {...args} />,
   args: {
-    // The real combos and layouts (combos.json and layouts.json).
-    items: browseItems(),
+    items: itemsWith(parameters),
+    layoutOf: ({ id }) =>
+      layoutPageData(id, COMBO_SOURCES, LAYOUTS, undefined, parameters)?.layout ?? undefined,
     classes: CLASSES,
     filters: start,
     onFiltersChange: fn(),
@@ -76,8 +89,26 @@ const meta = preview.meta({
   },
 })
 
-/** C1 has its DPS and duration and comes first; the community combos show their skills. */
+/**
+ * C1 has its DPS, its duration and the attack speed it needs (110,404 %/s,
+ * 9.16 s, up to 43%), and comes first; the community combos show their skills.
+ */
 export const Combos = meta.story()
+
+/**
+ * Mock 112: with Black Spirit's Rage ticked the user has 75% attack speed.
+ * C1's card says so in short, with the figures at 50%.
+ */
+export const TooFastForACombo = meta.story({
+  name: 'Too fast for a combo',
+  args: { items: itemsWith(withRage) },
+})
+
+export const TooFastForAComboPhone = meta.story({
+  name: 'Too fast for a combo, on a phone',
+  globals: { viewport: { value: 'phone' } },
+  args: { items: itemsWith(withRage) },
+})
 
 export const Layouts = meta.story({
   args: { filters: { ...start, show: 'layouts' } },
@@ -101,7 +132,7 @@ export const FilterToAnEmptyClassAndBack = meta.story({
       canvas.getByRole('heading', { name: 'No combos for Warrior yet' }),
     ).toBeVisible()
     await expect(
-      canvas.getByText('Ninja is the only class with combos and layouts so far.'),
+      canvas.getByText('Ninja and Drakania are the only classes with combos and layouts so far.'),
     ).toBeVisible()
     await userEvent.click(canvas.getByRole('button', { name: 'Clear filters' }))
     await expect(
@@ -122,7 +153,7 @@ export const OrderByDurationTurnedRound = meta.story({
   play: async ({ canvas, userEvent }) => {
     const first = () => canvas.getAllByRole('heading', { level: 2 })[0]
     const order = canvas.getByRole('combobox', { name: 'Order by' })
-    // DPS, highest first: B2 (112,000) before C1 (104,670).
+    // DPS, highest first: B2 (112,000) before C1 (110,404).
     await expect(first()).toHaveTextContent('Leistar main damage combo')
     await userEvent.click(order)
     await userEvent.click(canvas.getByRole('option', { name: 'Duration, longest first' }))
@@ -153,5 +184,19 @@ export const SaveACombo = meta.story({
     await expect(saved.getBoundingClientRect().width).toBe(width)
     await userEvent.click(saved)
     await expect(args.onOpenSaved).toHaveBeenCalledOnce()
+  },
+})
+
+/** Mock 85: a layout's card opens the layout over the whole window. */
+export const FullScreenFromACard = meta.story({
+  name: 'Full screen from a card',
+  args: { filters: { ...start, show: 'layouts' } },
+  play: async ({ canvas, userEvent }) => {
+    const [button] = canvas.getAllByRole('button', { name: /^Full screen, / })
+    const name = button.getAttribute('aria-label')!.replace('Full screen, ', '')
+    await userEvent.click(button)
+    await expect(canvas.getByRole('dialog', { name: `${name}, full screen` })).toBeVisible()
+    await userEvent.keyboard('{Escape}')
+    await expect(canvas.queryByRole('dialog')).toBeNull()
   },
 })

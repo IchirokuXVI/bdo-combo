@@ -2,10 +2,11 @@
 // out with the same functions as the ready-made ones (`browseItems`,
 // `comboPageData`, `layoutPageData`).
 import type { LibraryItem } from '../pages/Library/LibraryPage.tsx'
-import { browseItems } from './browse.ts'
+import { browseItems, FIRST_PARAMETERS } from './browse.ts'
 import { comboPageData, drawnInputs, layoutPageData } from './comboPage.ts'
 import {
   COMBO_SOURCES,
+  isResearched,
   LAYOUTS,
   SAVED_FOLDER,
   sourceFor,
@@ -14,7 +15,10 @@ import {
   type Link,
 } from './researchData.ts'
 import { applyFacts, cannotApply, type ApplyLayout } from './applyLayout.ts'
+import { specKey, withoutIgnored } from './gameSkills.ts'
 import { duplicates } from './layoutEditing.ts'
+import { ownSpacing, withSpacing } from './layoutSpacing.ts'
+import type { Parameters } from './parameters.ts'
 import { cardLink, isSavedId, ownLinks } from './links.ts'
 import { nameOrClass, type Character } from './knownCharacters.ts'
 import { classSkills, skillNames, slotSeq, type SkillTable } from './skillVersions.ts'
@@ -33,9 +37,6 @@ const layoutId = (end: LinkEnd) => ('saved' in end ? `${SAVED_FOLDER}:${end.save
 /** The end of a link for an id, the other way round: `saved/<record id>`, `ninja-succession:c1`. */
 export const linkEnd = (id: string): LinkEnd =>
   isSavedId(id) ? { saved: id.slice(SAVED_FOLDER.length + 1) } : { shipped: id }
-
-/** Whether a class and spec has a combos.json: its skills have codes, not numbers. */
-const isResearched = (source: ComboSource) => Object.keys(source.file.skills).length > 0
 
 /** Every saved combo and layout, the one changed last first. */
 export function savedItems(records: readonly SavedRecord[]): SavedItem[] {
@@ -87,7 +88,7 @@ function savedFiles(records: readonly SavedRecord[], table?: SkillTable) {
     return {
       ...source,
       names: skillNames(table, seqs),
-      listed: classSkills(table, source.class, source.spec),
+      listed: withoutIgnored(classSkills(table, source.class, source.spec), source.game),
     }
   })
   const sources = [...savedSources, ...COMBO_SOURCES]
@@ -148,13 +149,14 @@ function layoutOf(
 
 /**
  * A ready-made or saved layout as Apply layout needs it, such as the one a
- * page shows: its texts are those the picture draws (decision 0052).
+ * page shows: its texts are those the picture draws (decision 0052), and its
+ * places have no spacing in them: the user chooses it there.
  */
 export function layoutById(id: string, layouts: LayoutsFile['layouts']): ApplyLayout | undefined {
   const layout = layouts.find((one) => one.id === id)
   return (
     layout && {
-      layout: { ...layout, inputs: drawnInputs(layout) },
+      layout: { ...withSpacing(layout), inputs: drawnInputs(layout) },
       skills: sourceFor(layout.class, layout.spec).file.skills,
     }
   )
@@ -172,7 +174,8 @@ export function layoutToApply(
 /**
  * What the Library lists, the item changed last first. `characters` are
  * those the app knows: a card says who an item is for. `table` names the
- * skills of a class with no research, where a card names one.
+ * skills of a class with no research, where a card names one. Its cards
+ * show no figure (app-screens.md, mock 4), so no combo is scored.
  */
 export function libraryItems(
   records: readonly SavedRecord[],
@@ -186,7 +189,7 @@ export function libraryItems(
       'saved' in data.combo && 'saved' in data.layout ? [data.combo.saved, data.layout.saved] : [],
     )
   const cards = new Map(
-    browseItems(savedSources, layoutsFile).map((item) => [item.key, item]),
+    browseItems(savedSources, layoutsFile, null).map((item) => [item.key, item]),
   )
   const names = new Map(characters.map((one) => [one.id, nameOrClass(one)]))
   return savedItems(records).map((item) => {
@@ -194,6 +197,7 @@ export function libraryItems(
     const key =
       kind === 'combo' ? `combo:${comboId({ saved: id })}` : `layout:${layoutId({ saved: id })}`
     const applied = layoutOf(item, layoutsFile)
+    const own = applied && layoutsFile.layouts.find((one) => one.id === applied.layout.id)
     return {
       ...cards.get(key)!,
       recordId: id,
@@ -201,6 +205,7 @@ export function libraryItems(
         layout: applied.layout.name,
         ...(kind === 'combo' && { from: data.name }),
         facts: applyFacts(applied),
+        spacing: own && ownSpacing(own),
         cannot: cannotApply(
           applied,
           sourceFor(applied.layout.class, applied.layout.spec, savedSources).names,
@@ -217,20 +222,22 @@ export function libraryItems(
  * The page of a saved combo or layout, or none when there is no such item.
  * `shown` is the id of the layout or the combo shown with it, when it is not
  * the one it starts with. `table` names the skills of a class with no
- * research; before it is loaded they show their numbers.
+ * research; before it is loaded they show their numbers. The figures are
+ * those with `parameters` (decision 0058, point 10).
  */
 export function savedPageData(
   records: readonly SavedRecord[],
   id: string,
   shown?: string,
   table?: SkillTable,
+  parameters: Parameters = FIRST_PARAMETERS,
 ) {
   const item = savedItems(records).find((one) => one.id === id)
   if (!item) return undefined
   const { sources, layoutsFile } = everyFile(records, table)
   return item.kind === 'combo'
-    ? comboPageData(SAVED_FOLDER, id, sources, layoutsFile, shown)
-    : layoutPageData(layoutId({ saved: id }), sources, layoutsFile, shown)
+    ? comboPageData(SAVED_FOLDER, id, sources, layoutsFile, shown, parameters)
+    : layoutPageData(layoutId({ saved: id }), sources, layoutsFile, shown, parameters)
 }
 
 /**
@@ -259,6 +266,20 @@ export function numberClasses(records: readonly SavedRecord[], id?: string): str
     .filter((data) => !isResearched(sourceFor(data.class, data.spec)))
     .map((data) => data.class)
   return [...new Set(classes)].sort()
+}
+
+/**
+ * The classes and specs with no combos.json among the saved combos, each as
+ * `class|spec`, or that of the one item `id`, combo or layout: those whose
+ * game-file data gives a combo its times (`useGameSkills`).
+ */
+export function numberSpecs(records: readonly SavedRecord[], id?: string): string[] {
+  const specs = savedItems(records)
+    .filter((item) => (id === undefined ? item.kind === 'combo' : item.id === id))
+    .map((item) => item.data)
+    .filter((data) => !isResearched(sourceFor(data.class, data.spec)))
+    .map((data) => specKey(data))
+  return [...new Set(specs)].sort()
 }
 
 /**

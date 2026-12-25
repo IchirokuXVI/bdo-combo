@@ -1,0 +1,364 @@
+@use '../../styles/mixins' as *;
+
+.page {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-24);
+  box-sizing: border-box;
+  max-width: var(--width-page);
+  margin: 0 auto;
+  padding: var(--space-24) var(--space-24) var(--space-48);
+
+  @include phone {
+    display: block;
+    padding: var(--space-16) var(--space-16) var(--space-48);
+  }
+}
+
+.changes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  box-sizing: border-box;
+  max-width: var(--width-page);
+  margin: 0 auto;
+  padding: var(--space-24) var(--space-24) var(--space-48);
+
+  @include phone {
+    gap: var(--space-16);
+    padding: var(--space-16) var(--space-16) var(--space-48);
+  }
+}
+
+.notOnPhone.notOnPhone {
+  @include phone {
+    display: none;
+  }
+}
+
+.onlyPhone {
+  display: none;
+
+  @include phone {
+    display: block;
+  }
+}
+
+// The class field and where its values come from, in one line.
+.fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8) var(--space-24);
+  min-width: 0;
+}
+
+.class {
+  min-width: 0;
+
+  @include phone {
+    width: 100%;
+  }
+}
+
+.read {
+  color: var(--color-quiet-text);
+
+  @include phone {
+    font-size: var(--text-14);
+  }
+}
+
+// A link that looks as the button it stands among (mock 88).
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: var(--height-pressable);
+  padding: 0 var(--space-16);
+  border: var(--line-1) solid var(--color-border);
+  border-radius: var(--corner-control);
+  color: var(--color-text);
+  font-weight: var(--weight-500);
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:focus-visible {
+    outline: var(--line-2) solid var(--color-text);
+    outline-offset: var(--line-2);
+  }
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--height-pressable);
+  color: var(--color-text);
+  text-underline-offset: var(--line-3);
+}
+
+.list {
+  position: sticky;
+  top: var(--space-16);
+  flex: none;
+
+  @include phone {
+    position: static;
+  }
+}
+
+.skill {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-24);
+  min-width: 0;
+
+  @include phone {
+    gap: var(--space-16);
+  }
+}
+
+.panel {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: var(--space-24);
+  border-radius: var(--corner-panel);
+  background: var(--color-panel);
+
+  @include phone {
+    padding: var(--space-16);
+  }
+
+  h2,
+  h3 {
+    @include title-font(var(--text-22));
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  h4 {
+    margin: 0;
+    font-weight: var(--weight-600);
+    font-size: var(--text-16);
+  }
+
+  p {
+    margin: 0;
+  }
+
+  a {
+    color: var(--color-text);
+    text-underline-offset: var(--line-3);
+  }
+}
+
+// The parts of a skill's first panel, one under the other.
+.skill > .panel:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+
+  h2 {
+    font-size: var(--text-28);
+    line-height: 1.1;
+  }
+
+  > :first-child {
+    flex: none;
+  }
+}
+
+.nameText {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.quiet {
+  color: var(--color-quiet-text);
+}
+
+.standsFor {
+  display: flex;
+  gap: var(--space-8);
+  padding: var(--space-8) var(--space-12);
+  border: var(--line-1) solid var(--color-text);
+  border-radius: var(--corner-control);
+
+  > svg {
+    flex: none;
+    width: var(--icon-control);
+    height: var(--icon-control);
+    margin-top: var(--space-4);
+  }
+}
+
+.halves {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-32);
+
+  @include phone {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-24);
+  }
+}
+
+// The note under the table of hits.
+.hits > div {
+  margin-top: var(--space-16);
+}
+
+.effects {
+  margin: var(--space-8) 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: var(--space-4) 0;
+    border-bottom: var(--line-1) solid var(--color-raised);
+    overflow-wrap: anywhere;
+  }
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12) var(--space-24);
+}
+
+.controlFields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-12) var(--space-24);
+
+  @include phone {
+    flex-flow: column nowrap;
+    align-items: stretch;
+    width: 100%;
+  }
+}
+
+.panel .takes {
+  margin: var(--space-8) 0 var(--space-16);
+}
+
+.panel .note {
+  margin-top: var(--space-16);
+  color: var(--color-quiet-text);
+  font-size: var(--text-14);
+}
+
+.tabs {
+  @include phone {
+    padding-top: var(--space-8);
+  }
+}
+
+.parts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
+}
+
+.start {
+  margin-top: var(--space-24);
+}
+
+.about {
+  max-width: calc(2 * var(--width-search-field));
+  margin: 0;
+}
+
+.panel .part {
+  margin-bottom: var(--space-8);
+}
+
+.panel .partAbout {
+  margin-bottom: var(--space-16);
+}
+
+.changed {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  font-weight: var(--weight-500);
+
+  > :first-child {
+    flex: none;
+  }
+}
+
+.classLine {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  color: var(--color-quiet-text);
+  font-weight: var(--weight-400);
+  font-size: var(--text-14);
+}
+
+.classIcon {
+  flex: none;
+  width: var(--icon-control);
+  height: var(--icon-control);
+}
+
+.detail {
+  display: block;
+  color: var(--color-quiet-text);
+  font-size: var(--text-14);
+}
+
+.failed {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-16);
+
+  > :first-child {
+    box-sizing: border-box;
+    width: 100%;
+  }
+}
+
+.panel .loading {
+  margin-bottom: var(--space-24);
+}
+
+.skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+
+  // An icon, a name and the line under it.
+  > span {
+    display: grid;
+    grid-template: var(--space-16) var(--space-12) / var(--space-32) minmax(0, var(--width-skill-list));
+    gap: var(--space-4) var(--space-12);
+  }
+
+  > span > span {
+    background: var(--color-raised);
+
+    &:first-child {
+      grid-row: span 2;
+    }
+
+    &:last-child {
+      width: 50%;
+    }
+  }
+}

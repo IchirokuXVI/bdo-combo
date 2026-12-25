@@ -1,9 +1,12 @@
+import { CornersOutIcon } from '@phosphor-icons/react'
 import { useState } from 'react'
 import { Button } from '../../components/Button/Button.tsx'
 import { ClassIcon } from '../../components/ClassIcon/ClassIcon.tsx'
 import { Card, type CardNumber } from '../../components/Card/Card.tsx'
 import { ComboFilters } from '../../components/ComboFilters/ComboFilters.tsx'
 import { Emblem } from '../../components/Emblem/Emblem.tsx'
+import { LayoutFullScreen } from '../../components/LayoutFullScreen/LayoutFullScreen.tsx'
+import type { Spacing, ViewSlot } from '../../components/LayoutView/LayoutView.tsx'
 import {
   LayoutMiniature,
   type MiniatureLayout,
@@ -40,9 +43,18 @@ export type BrowseItem = {
   /** What the miniature shows, or `null` for a combo with no layout. */
   miniature: MiniatureLayout | null
   numbers: readonly CardNumber[]
+  /** The user's attack speed does not fit the combo (mock 112): "Too fast for this combo.", "You have 75%.". */
+  speed?: { what: string; detail: string }
   /** A combo's DPS (`%/s`) and duration (s), for the order; none when not worked out. */
   dps?: number
   duration?: number
+}
+
+/** A layout as its full screen shows it, opened from its card. */
+export type ShownLayout = {
+  slots: readonly ViewSlot[]
+  /** The spacing it remembers. */
+  spacing?: Spacing
 }
 
 export type BrowseShow = 'combos' | 'layouts'
@@ -56,6 +68,8 @@ export type BrowseFilters = ComboFilterValues & {
 
 export type BrowsePageProps = {
   items: readonly BrowseItem[]
+  /** What the full screen of a layout's card shows. */
+  layoutOf: (item: BrowseItem) => ShownLayout | undefined
   /** Every class of the game, for the Class field. */
   classes: readonly string[]
   filters: BrowseFilters
@@ -91,6 +105,7 @@ function listWords(names: readonly string[]) {
  */
 export function BrowsePage({
   items,
+  layoutOf,
   classes,
   filters,
   onFiltersChange,
@@ -100,6 +115,7 @@ export function BrowsePage({
   onOpenSaved,
 }: BrowsePageProps) {
   const [saving, setSaving] = useState<BrowseItem | null>(null)
+  const [fullScreen, setFullScreen] = useState<{ item: BrowseItem; layout: ShownLayout }>()
   const combos = filters.show === 'combos'
   const filtered = items.filter(
     (item) =>
@@ -162,25 +178,41 @@ export function BrowsePage({
                     <LayoutMiniature layout={item.miniature} label={item.layoutName ?? ''} />
                   }
                   numbers={item.numbers}
+                  speed={item.speed}
                   href={item.href}
                   actions={
-                    saved.has(item.key) ? (
-                      <Button
-                        kind="other"
-                        aria-label={`Saved: open ${item.name} in the Library`}
-                        onClick={() => onOpenSaved(item)}
-                      >
-                        <StableLabel options={saveLabels} value="Saved" />
-                      </Button>
-                    ) : (
-                      <Button
-                        kind="other"
-                        aria-label={`Save ${item.name}`}
-                        onClick={() => setSaving(item)}
-                      >
-                        <StableLabel options={saveLabels} value="Save" />
-                      </Button>
-                    )
+                    <>
+                      {item.kind === 'layout' && (
+                        <Button
+                          kind="other"
+                          aria-label={`Full screen, ${item.name}`}
+                          title="Full screen"
+                          onClick={() => {
+                            const layout = layoutOf(item)
+                            if (layout) setFullScreen({ item, layout })
+                          }}
+                        >
+                          <CornersOutIcon weight="bold" />
+                        </Button>
+                      )}
+                      {saved.has(item.key) ? (
+                        <Button
+                          kind="other"
+                          aria-label={`Saved: open ${item.name} in the Library`}
+                          onClick={() => onOpenSaved(item)}
+                        >
+                          <StableLabel options={saveLabels} value="Saved" />
+                        </Button>
+                      ) : (
+                        <Button
+                          kind="other"
+                          aria-label={`Save ${item.name}`}
+                          onClick={() => setSaving(item)}
+                        >
+                          <StableLabel options={saveLabels} value="Save" />
+                        </Button>
+                      )}
+                    </>
                   }
                 />
               </li>
@@ -209,6 +241,15 @@ export function BrowsePage({
           </div>
         )}
       </main>
+      {fullScreen && (
+        <LayoutFullScreen
+          name={fullScreen.item.name}
+          details={classLine(fullScreen.item)}
+          slots={fullScreen.layout.slots}
+          spacing={fullScreen.layout.spacing}
+          onClose={() => setFullScreen(undefined)}
+        />
+      )}
       {saving && (
         <SaveDialog
           task={{

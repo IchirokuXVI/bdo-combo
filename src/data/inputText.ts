@@ -6,9 +6,9 @@
 const SHIFT = 'SFT'
 
 /** The key alone, and not a word in the name of a skill ("Stratus Shift"). */
-const SHIFT_KEY = /\bShift(?=\s*\+)|(?<=\+\s*)Shift\b|(?<=^(?:Hold )?)Shift$/g
+const SHIFT_KEY = /\bShift(?=\)?\s*\+)|(?<=\+\s*)Shift\b|(?<=^(?:Hold )?)Shift$/g
 
-/** "S+LMB" for "S + LMB", and "SFT+E" for "Shift + E". */
+/** "S+LMB" for "S + LMB", and "SFT+E" for "Shift + E", also when the key may be left out: "(Shift) + LMB". */
 export function shortInput(input: string): string {
   return input.replace(SHIFT_KEY, SHIFT).replace(/\s*\+\s*/g, '+')
 }

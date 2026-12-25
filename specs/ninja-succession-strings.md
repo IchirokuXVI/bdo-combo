@@ -1,7 +1,18 @@
 # Succession Ninja: strings, openers and the community combo
 
 Status: draft
-Last updated: 2026-12-22
+Last updated: 2026-12-24
+
+**The figures below were worked out with the older fixed buff bonuses** (+7%,
++5%, +4%) and one attack speed. Nothing works them out any more: the bonuses
+are gone from `skills.json`, the app and the search scripts.
+`dps-method.md` counts what each buff does: C1 is 108286 `%/s` over 9.341 s
+there, not 104670 over 9.620 s. **They also hold the 4% time margin** that
+[decision 0062](decisions/0062-no-time-margin.md) took out: every time below
+is 1.04 times what the method gives now, and every `%/s` is lower by the same
+factor. The search scripts now count no buff damage
+at all, so they give the figures called "without the bonus" below, until
+they follow `dps-method.md`.
 
 The building blocks for Succession Ninja and the community combo C1.
 Region NA/EU, PvE. All numbers are `computed` with
@@ -23,11 +34,12 @@ were built before the timings of 2026-12-16 and are out of date. Only the
 community combo C1 is kept. The scripts that built them are kept and can
 search again.
 
-`time_s` is `best frames × 1.04 / 60`. Every result is `estimated`: times
+In the figures below `time_s` is `best frames × 1.04 / 60`, the margin of
+that time. Every result is `estimated`: times
 are `measured`, back attack and add-ons are not modelled, and buffs and
-debuffs count only as the damage bonus of
-[`dps-method.md`](dps-method.md) ("Self-buffs and debuffs"). `damage_pct`
-includes that bonus.
+debuffs count only as the older fixed bonuses (attack speed +7%, DP debuff
++5%, melee AP +4%), not yet as [`dps-method.md`](dps-method.md) ("Buffs")
+says. `damage_pct` includes those bonuses.
 
 ## Openers
 

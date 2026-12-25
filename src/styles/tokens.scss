@@ -82,8 +82,23 @@
   --width-builder-lists: 560px;
   --width-builder-side: 300px;
 
-  // Layers: an open list sits over the cards
+  // Skills (mocks 88 to 97)
+  --width-skill-list: 296px;
+  --width-change-label: 160px;
+  --width-speed-slider: 200px;
+  --width-stat-field: 112px;
+  --width-figure: 72px;
+  --width-parameters-stats: 480px;
+  --width-parameters-ticks: 560px;
+  --height-timeline-piece: 24px;
+  --height-timeline-bar: 28px;
+  --height-timeline-bar-phone: 12px;
+
+  // Layers: an open list sits over the cards, the navbar's menu over those
+  // lists, and the full screen over everything
   --layer-list: 10;
+  --layer-navbar: 11;
+  --layer-full-screen: 12;
 
   // Toggle switch
   --toggle-width: 44px;
@@ -91,7 +106,10 @@
   --toggle-knob: 18px;
 
   // Page header
-  --height-navbar: 64px;
+  --height-navbar: 56px;
+  --width-navbar-glow: 112px;
+  --height-navbar-glow: 44px;
+  --width-navbar-menu: 176px;
   --emblem-side: 36px;
   --emblem-middle: 50px;
 }

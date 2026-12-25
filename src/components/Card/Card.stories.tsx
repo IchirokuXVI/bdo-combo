@@ -82,7 +82,7 @@ export const OnScreenNow = meta.story({
   },
 })
 
-/** C1's real figures, worked out by the app: 104,670 `%/s` over 9.62 s. */
+/** C1's real figures, worked out by the app with the default parameters: 110,404 `%/s` over 9.16 s. */
 export const ComboWithDpsAndDuration = meta.story({
   name: 'Combo with DPS and duration',
   args: { ...ComboWithLayout.input.args, numbers: c1.numbers },
@@ -191,4 +191,52 @@ export const SavedCannotBeApplied = meta.story({
     },
     actions: inLibrary('Apply layout'),
   },
+})
+
+/** Mock 112: the attack speed a combo needs is one more number. */
+export const ComboWithAttackSpeedNeeded = meta.story({
+  name: 'Combo with attack speed needed',
+  args: {
+    ...ComboWithLayout.input.args,
+    numbers: [
+      { value: '110,910', label: 'DPS (%/s)' },
+      { value: '9.12 s', label: 'Duration' },
+      { value: 'Up to 50%', label: 'Attack speed needed' },
+    ],
+  },
+})
+
+/** Mock 112: the short message, when the user's attack speed does not fit. */
+export const AttackSpeedDoesNotFit = meta.story({
+  name: 'Attack speed does not fit',
+  args: {
+    ...ComboWithAttackSpeedNeeded.input.args,
+    speed: { what: 'Too fast for this combo.', detail: 'You have 75%.' },
+  },
+})
+
+/** The longer of the two short messages, with the widest range (mock 112). */
+export const AttackSpeedTooSlow = meta.story({
+  name: 'Attack speed too slow',
+  args: {
+    ...ComboWithLayout.input.args,
+    numbers: [
+      { value: '88,400', label: 'DPS (%/s)' },
+      { value: '11.20 s', label: 'Duration' },
+      { value: '42% to 72%', label: 'Attack speed needed' },
+    ],
+    speed: { what: 'Too slow for this combo.', detail: 'You have 35%.' },
+  },
+})
+
+export const AttackSpeedDoesNotFitOnAPhone = meta.story({
+  name: 'Attack speed does not fit, on a phone',
+  globals: { viewport: { value: 'phone' } },
+  args: AttackSpeedDoesNotFit.input.args,
+})
+
+export const AttackSpeedTooSlowOnAPhone = meta.story({
+  name: 'Attack speed too slow, on a phone',
+  globals: { viewport: { value: 'phone' } },
+  args: AttackSpeedTooSlow.input.args,
 })

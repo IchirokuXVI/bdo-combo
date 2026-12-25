@@ -1,17 +1,17 @@
 // How figures are written on the screens, so a number reads the same on a
 // card, in the figures, the chart and the table.
 
-/** `104,670`. */
+/** `108,286`. */
 export function wholeNumber(value: number): string {
   return Math.round(value).toLocaleString('en-US')
 }
 
-/** `9.62 s`. */
+/** `9.34 s`. */
 export function seconds(value: number): string {
   return `${value.toFixed(2)} s`
 }
 
-/** Skill damage percent, `1,006,928%`. */
+/** Skill damage percent, `1,011,503%`. */
 export function damagePercent(value: number): string {
   return `${wholeNumber(value)}%`
 }
@@ -62,4 +62,37 @@ export function noTimings(skills: number): string {
   return skills === 1
     ? '1 skill has no timings. It adds no time and no damage.'
     : `${skills} skills have no timings. They add no time and no damage.`
+}
+
+/** What a share is written as: "+15%" from 0.15. */
+const shareText = (value: number) => `+${Math.round(value * 100)}%`
+/** What points are written as: "+20", and "−20" with a minus sign. */
+const pointsText = (value: number) => (value < 0 ? `−${-value}` : `+${value}`)
+
+/** The words for each field of what a buff gives (research-data-files.md, "What a buff gives"). */
+const GIVES: Readonly<Record<string, readonly [string, (value: number) => string]>> = {
+  all_ap: ['All AP', pointsText],
+  melee_ap: ['Melee AP', pointsText],
+  ranged_ap: ['Ranged AP', pointsText],
+  magic_ap: ['Magic AP', pointsText],
+  monster_dp: ['Monster DP', pointsText],
+  crit_rate: ['Critical rate', shareText],
+  crit_damage: ['Critical damage', shareText],
+  back_damage: ['Back attack damage', shareText],
+  down_damage: ['Down attack damage', shareText],
+  air_damage: ['Air attack damage', shareText],
+  special_damage: ['All special attack damage', shareText],
+  attack_speed: ['Attack speed', shareText],
+  casting_speed: ['Casting speed', shareText],
+  accuracy: ['Accuracy', pointsText],
+}
+
+/** "Melee AP +20" or "Monster DP −20": what a buff gives, from its `gives` in skills.json. */
+export function givesText(gives: Readonly<Record<string, number>>): string {
+  return Object.entries(gives)
+    .flatMap(([field, value]) => {
+      const words = GIVES[field]
+      return words ? [`${words[0]} ${words[1](value)}`] : []
+    })
+    .join(', ')
 }

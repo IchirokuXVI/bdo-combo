@@ -6,7 +6,7 @@ const meta = preview.meta({
   component: SelectedSkillBar,
   args: {
     title: '7. Black Moonlight',
-    text: 'Takes 0.64 s, cut short by Ghost Claw (0.99 s in full)',
+    text: 'Takes 0.62 s, cut short by Ghost Claw (0.96 s in full)',
     canEarlier: true,
     canLater: true,
     onEarlier: fn(),

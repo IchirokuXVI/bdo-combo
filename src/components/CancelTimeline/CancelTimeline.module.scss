@@ -1,0 +1,230 @@
+@use '../../styles/mixins' as *;
+
+// `--at` is a frame's place from the left edge, in percent.
+.timeline {
+  position: relative;
+  overflow: hidden;
+  font-size: var(--text-14);
+}
+
+.ticks {
+  height: calc(var(--space-24) + var(--space-4));
+}
+
+.tick {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--at);
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: var(--space-24);
+    bottom: 0;
+    left: 0;
+    width: var(--line-1);
+    background: var(--color-raised);
+  }
+
+  // Half as many on a phone: every 60 frames.
+  &:nth-child(even) {
+    @include phone {
+      display: none;
+    }
+  }
+}
+
+.frame {
+  position: absolute;
+  color: var(--color-quiet-text);
+  line-height: var(--space-24);
+  translate: -50% 0;
+}
+
+.first {
+  translate: 0 0;
+}
+
+.end {
+  translate: -100% 0;
+}
+
+.pieces {
+  position: relative;
+  height: var(--height-timeline-piece);
+}
+
+.piece {
+  container-type: inline-size;
+  position: absolute;
+  box-sizing: border-box;
+  height: 100%;
+  overflow: hidden;
+  border-right: var(--line-2) solid var(--color-panel);
+  background: var(--color-quiet-text);
+  background-clip: padding-box;
+  color: var(--color-page);
+  font-weight: var(--weight-600);
+  line-height: var(--height-timeline-piece);
+  white-space: nowrap;
+}
+
+.pieceText,
+.pieceNumber {
+  padding: 0 var(--space-8);
+}
+
+.pieceText {
+  display: none;
+
+  @container (min-width: 104px) {
+    display: inline;
+  }
+}
+
+.pieceNumber {
+  display: none;
+
+  @container (24px <= width < 104px) {
+    display: inline;
+  }
+}
+
+.hits {
+  height: var(--space-24);
+  margin: var(--space-12) 0;
+}
+
+// Through the rows under it, faint there.
+.hit {
+  position: absolute;
+  top: calc(2 * var(--space-32));
+  bottom: 0;
+  left: min(var(--at), calc(100% - var(--line-3)));
+  width: var(--line-3);
+  background: linear-gradient(
+    180deg,
+    var(--color-text) var(--space-24),
+    color-mix(in srgb, var(--color-text) 30%, transparent) var(--space-24)
+  );
+}
+
+.hitsLabel {
+  position: absolute;
+  background: var(--color-panel);
+  font-weight: var(--weight-600);
+  line-height: var(--space-24);
+  white-space: nowrap;
+}
+
+.hitsLabel.after {
+  left: calc(var(--at) + var(--space-12));
+}
+
+.hitsLabel.before {
+  right: calc(100% - var(--at) + var(--space-8));
+}
+
+.rows {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+
+  @include phone {
+    gap: var(--space-8);
+  }
+}
+
+.row {
+  position: relative;
+  height: var(--height-timeline-bar);
+  line-height: var(--height-timeline-bar);
+  white-space: nowrap;
+
+  @include phone {
+    height: auto;
+    line-height: var(--space-24);
+  }
+}
+
+.bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: min(var(--at), calc(100% - var(--line-2)));
+  right: 0;
+  box-sizing: border-box;
+  border: var(--line-1) solid var(--color-border);
+  background: var(--color-line);
+
+  @include phone {
+    top: auto;
+    height: var(--height-timeline-bar-phone);
+  }
+}
+
+.loses {
+  border: var(--line-1) dashed var(--color-quiet-text);
+  background: transparent;
+}
+
+.text {
+  position: absolute;
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  @include phone {
+    position: static;
+    display: block;
+    padding-bottom: var(--height-timeline-bar-phone);
+    background: var(--color-panel) content-box;
+  }
+}
+
+.inside {
+  left: var(--at);
+  right: 0;
+  padding: 0 var(--space-8);
+}
+
+// Outside its bar the text breaks the lines behind it (mocks 91 and 96).
+.text.before {
+  right: calc(100% - var(--at));
+  max-width: var(--at);
+  padding: 0 var(--space-8);
+  background: var(--color-panel) content-box;
+
+  @include phone {
+    max-width: 100%;
+    padding: 0 0 var(--height-timeline-bar-phone);
+    text-align: left;
+  }
+}
+
+.text.inside {
+  @include phone {
+    padding: 0 0 var(--height-timeline-bar-phone);
+  }
+}
+
+.number {
+  @include title-font(var(--text-18));
+}
+
+.names {
+  @include phone {
+    display: none;
+  }
+}
+
+.count {
+  display: none;
+
+  @include phone {
+    display: inline;
+  }
+}

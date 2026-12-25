@@ -1,0 +1,116 @@
+@use '../../styles/mixins' as *;
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8) var(--space-16);
+}
+
+// The button can be pressed over its full height, and takes only the room
+// of a heading's line (22 px text), so the line is no taller with it.
+.untick {
+  display: flex;
+  margin-block: calc((var(--text-22) * 1.2 - var(--height-pressable)) / 2);
+  margin-left: auto;
+}
+
+.group {
+  min-width: 0;
+  margin: var(--space-24) 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  margin-bottom: var(--space-8);
+  padding: 0;
+  line-height: 1.3;
+}
+
+.title {
+  font-weight: var(--weight-500);
+}
+
+.rule,
+.gives,
+.note {
+  color: var(--color-quiet-text);
+  font-size: var(--text-14);
+  line-height: 1.35;
+}
+
+// As many columns as fit, each at least as wide as a row of the builder's lists.
+.rows {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--width-pick-row)), 1fr));
+  gap: var(--space-8);
+}
+
+// The tick box and its outlined row are those of `TickRows`.
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  box-sizing: border-box;
+  min-height: var(--height-pressable);
+  padding: var(--space-8) var(--space-12);
+  border: var(--line-1) solid var(--color-border);
+  border-radius: var(--corner-control);
+  line-height: 1.3;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--color-quiet-text);
+  }
+
+  &:has(:checked) {
+    border-color: var(--color-accent);
+  }
+
+  &:has(:focus-visible) {
+    outline: var(--line-2) solid var(--color-text);
+    outline-offset: var(--line-2);
+  }
+}
+
+
+.box {
+  flex: none;
+  width: var(--icon-control);
+  height: var(--icon-control);
+  margin: 0;
+  outline: none;
+  accent-color: var(--color-accent);
+  cursor: inherit;
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+}
+
+.name,
+.gives {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.adds {
+  @include title-font(var(--text-18));
+
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+// A figure of zero.
+.nothing {
+  color: var(--color-quiet-text);
+}
+
+.note {
+  margin: var(--space-24) 0 0;
+  padding-top: var(--space-12);
+  border-top: var(--line-1) solid var(--color-line);
+}

@@ -38,12 +38,18 @@ import {
   layoutToApply,
   libraryItems,
   numberClasses,
+  numberSpecs,
 } from '../../data/savedItems.ts'
+import { useGameSkills } from '../../data/gameSkills.ts'
+import { itemPath } from '../../data/browse.ts'
+import { savedPageData } from '../../data/savedItems.ts'
 import { useSkillInfo } from '../../data/skillInfo.ts'
 import { useSkillTable } from '../../data/skillVersions.ts'
 import { useSaved } from '../../data/savedStore.ts'
+import { useParameters } from '../../data/useParameters.ts'
 import { useOpenBuilder } from '../Builder/useOpenBuilder.ts'
 import { UNLOCKED } from '../Combo/openState.ts'
+import { useGameLayouts } from './useGameLayouts.ts'
 import { LibraryPage, type LibraryFilters, type LibraryItem } from './LibraryPage.tsx'
 
 const classes: readonly string[] = CLASSES
@@ -86,19 +92,30 @@ export function LibraryRoute() {
   const [params, setParams] = useSearchParams()
   const navigate = useNavigate()
   const { records, unreadable } = useSaved()
+  // The cards show no figure (app-screens.md, mock 4); the combo a layout is played with has them.
+  const [parameters] = useParameters()
   const folder = useFolder()
   const characters = useCharacters(records)
   // The table of every skill is large: only a card that names a skill number needs it.
   const { table } = useSkillTable(cardsNameSkillNumbers(records))
   // The icons of a card of such a class are in its tooltip data.
   const info = useSkillInfo(numberClasses(records))
+  // The times of a combo of such a class are in its game-file data.
+  const times = useGameSkills(numberSpecs(records))
   const items = useMemo(
-    // `info` changes when tooltip data arrives: the items are worked out again with it.
-    () => (info >= 0 ? libraryItems(records, characters, table) : []),
-    [records, characters, table, info],
+    // `info` and `times` change when data arrives: the items are worked out again with it.
+    () => (info >= 0 && times >= 0 ? libraryItems(records, characters, table) : []),
+    [records, characters, table, info, times],
   )
   const filters = readFilters(params, characters)
   const builder = useOpenBuilder(records)
+  const { game, readAgain } = useGameLayouts(
+    folder.kind,
+    records,
+    characters,
+    filters.class,
+    (id) => navigate(itemPath('layout', id)),
+  )
   const applying = ({ recordId }: LibraryItem) =>
     applyingOf(layoutToApply(records, recordId), characters)
   const search = writeFilters(filters).toString()
@@ -106,6 +123,10 @@ export function LibraryRoute() {
   return (
     <LibraryPage
       items={items}
+      layoutOf={({ recordId }) =>
+        savedPageData(records, recordId, undefined, table, parameters)?.layout ?? undefined
+      }
+      game={game}
       unreadable={unreadable.length}
       characters={characters}
       classes={classes}
@@ -135,7 +156,12 @@ export function LibraryRoute() {
         startSpacing: lastSpacing,
         startScreen,
         readGame,
-        onApply: (item, ...args) => applying(item).onApply(...args),
+        onApply: async (item, ...args) => {
+          const result = await applying(item).onApply(...args)
+          // The layouts from the game show what was written.
+          readAgain()
+          return result
+        },
         onCheck: (item, ...args) => applying(item).onCheck(...args),
         onChange: (item, ...args) => applying(item).onChange(...args),
       }}

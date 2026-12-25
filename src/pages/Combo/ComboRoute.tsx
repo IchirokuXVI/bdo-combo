@@ -27,11 +27,18 @@ import { useKeyCharacter } from '../../data/keyCharacter.ts'
 import { pickable } from '../../data/knownCharacters.ts'
 import { lastSearch } from '../../data/lastSearch.ts'
 import { copyLayout, editSaved, saveShipped, saveSlots } from '../../data/savedActions.ts'
-import { everyFile, layoutById, numberClasses, showsSkillNumbers } from '../../data/savedItems.ts'
+import {
+  everyFile,
+  layoutById,
+  numberClasses,
+  numberSpecs,
+  showsSkillNumbers,
+} from '../../data/savedItems.ts'
+import { useGameSkills } from '../../data/gameSkills.ts'
 import { useSkillInfo } from '../../data/skillInfo.ts'
 import { useSkillTable } from '../../data/skillVersions.ts'
 import { isSavedId } from '../../data/links.ts'
-import { itemPath } from '../../data/browse.ts'
+import { itemPath, NUMBER_CLASSES } from '../../data/browse.ts'
 import { savedCopy } from '../../data/savedRecords.ts'
 import {
   APP_SCREENSHOTS,
@@ -43,6 +50,7 @@ import {
 import { chooseScreenshot, useScreenshot } from '../../data/screenshot.ts'
 import type { SavedRecord } from '../../data/savedRecords.ts'
 import { useSaved } from '../../data/savedStore.ts'
+import { useParameters } from '../../data/useParameters.ts'
 import { useKeyboard } from '../../data/userKeyboard.ts'
 import type { NotSavedReason } from '../../components/NotSavedMessage/NotSavedMessage.tsx'
 import { useOpenBuilder } from '../Builder/useOpenBuilder.ts'
@@ -56,6 +64,7 @@ const base = import.meta.env.BASE_URL
 
 /** The phone layout has no picture to edit, and no Lock. */
 const onPhone = () => window.matchMedia('(max-width: 767px)').matches
+const NO_SPECS: readonly string[] = []
 
 const screenshotOptions = APP_SCREENSHOTS.map((one) => ({ id: one.id, label: sizeText(one) }))
 /** What Automatic uses on this screen: "3440 x 1440, 21:9". None while the app has no screenshot. */
@@ -131,7 +140,7 @@ function PageWithTab(
       back={
         from === 'browse'
           ? { href: `${base}#/${lastSearch('browse')}`, label: 'Back to Browse' }
-          : { href: `${base}#/library${lastSearch('library')}`, label: 'Back to Library' }
+          : { href: `${base}#/library${lastSearch('library')}`, label: 'Back to Saved' }
       }
       screenshot={{
         current: choice,
@@ -169,14 +178,20 @@ export function ComboRoute({ kind }: { kind: 'combo' | 'layout' }) {
   const known = useCharacters(records)
   const navigate = useNavigate()
   const [params] = useSearchParams()
+  // The user's parameters: every figure of the page follows them (decision 0058, point 10).
+  const [parameters] = useParameters()
+  // The names and icons of a ready-made layout that holds skill numbers.
+  useSkillInfo(NUMBER_CLASSES)
   const { sources, layoutsFile } = everyFile(records)
   const shown = params.get(kind === 'combo' ? 'layout' : 'combo') ?? undefined
   const data =
     kind === 'combo'
-      ? comboPageData(folder, id, sources, layoutsFile, shown)
-      : layoutPageData(id, sources, layoutsFile, shown)
+      ? comboPageData(folder, id, sources, layoutsFile, shown, parameters)
+      : layoutPageData(id, sources, layoutsFile, shown, parameters)
+  // A layout of a class with no research may play a saved combo: its times are in the game's files.
+  useGameSkills(data?.combo ? [`${data.class}|${data.spec}`] : NO_SPECS)
   const from = kind === 'combo' ? `${folder}/${id}` : id
-  const change = usePageChange({ kind, id: from }, data, records)
+  const change = usePageChange({ kind, id: from }, data, records, parameters)
   // A saved item has its own page.
   if (!data || !change || isSavedId(from)) return <Navigate to="/" replace />
   const copy = savedCopy(records, kind, from)
@@ -240,6 +255,7 @@ export function SavedRoute() {
 
 function SavedPage({ id }: { id: string }) {
   const { records } = useSaved()
+  const [parameters] = useParameters()
   const known = useCharacters(records)
   const navigate = useNavigate()
   const { pathname, search, state } = useLocation()
@@ -256,7 +272,9 @@ function SavedPage({ id }: { id: string }) {
   const { table, onReadAgain } = useSkillTable(numbers)
   // What the tooltips say of those skills: icons, inputs, cooldowns.
   useSkillInfo(numberClasses(records, id))
-  const page = useSavedPage(records, id, saveSlots, partner, table)
+  // The times of a combo of such a class, from the game's files.
+  useGameSkills(numberSpecs(records, id))
+  const page = useSavedPage(records, id, parameters, saveSlots, partner, table)
   const changed = page?.slots?.changed ?? false
   // The user said Discard, and the page still has to show it.
   const discarded = useRef(false)
@@ -278,7 +296,7 @@ function SavedPage({ id }: { id: string }) {
     page?.item.kind === 'layout'
       ? ({ kind: 'layout', id: `saved:${id}` } as const)
       : ({ kind: 'combo', id: `saved/${id}` } as const)
-  const change = usePageChange(onPage, page?.data, records, (step) => {
+  const change = usePageChange(onPage, page?.data, records, parameters, (step) => {
     if (!changed) return runStep(step)
     setNext(step)
     return undefined

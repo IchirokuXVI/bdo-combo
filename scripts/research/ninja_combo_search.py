@@ -2,11 +2,11 @@
 
 Times combos and searches for the best single pass after a chosen opener,
 using the skill times and link rules of specs/ninja-succession-timings.md
-under decision 0003. All frame counts are best frames at 60 fps; counted
-time = best x M.
+under decision 0003. All frame counts are best frames at 60 fps; a time
+in seconds is frames / 60.
 
-Skill data (hits, crit bonus, cooldowns, inputs, frames, link pairs, effects
-and their bonus) is read from docs/research/ninja-succession/skills.json
+Skill data (hits, crit bonus, cooldowns, inputs, frames, link pairs, effects)
+is read from docs/research/ninja-succession/skills.json
 (decision 0031, specs/research-data-files.md); damage per use is worked out
 from it with the formula of specs/dps-method.md and equals skills.md Table 2.
 
@@ -17,7 +17,6 @@ openers are the strings whose id starts with OP.
 Usage:
   python ninja_combo_search.py            # combo C1 from the file + a search per opener
   python ninja_combo_search.py --weak     # also allow pairs seen only once in footage
-  python ninja_combo_search.py --margin 1.05
   python ninja_combo_search.py --seq "BH1 M FB SS HA EM ..."   # time one sequence
   python ninja_combo_search.py --min 9 --max 12   # highest DPS of a combo lasting 9 to 12 s
   python ninja_combo_search.py --min 9 --max 12 --buffs 1.5   # same, every buff up within 1.5 s
@@ -27,16 +26,17 @@ Usage:
   python ninja_combo_search.py --min 9 --max 12 --have AS,AP   # buffs already on at the start (10 s left)
   python ninja_combo_search.py --table C1 --have DP=4          # the DP debuff on, 4 s left
 
-Buff damage bonus (user, 2026-12-16; specs/dps-method.md): while an effect is
-up, every skill that starts gets more damage: attack speed +15% (Shadow Slash,
-Ghost Claw), DP debuff (Beheading, Decapitation, Red Rain), melee AP +20
-(Fatal Blow, Moon Dive), each by its value in BONUS below, added together.
-The values are the user's estimates, to be replaced by in-game measurements;
-they are written once, in the effects of skills.json, and read into BONUS
-(build_combo_builder.py copies them into the combo builder). --nobonus leaves the bonus out (every value 0). An effect
-lasts 10 s from the start of the skill that applies it and helps the skills
-after that one. Times do not change. --have AS,AP,DP sets effects already up
-at the start of the combo (CODE=s: s seconds left, default 10).
+Buffs: NOT the rules of specs/dps-method.md ("Buffs") yet. This search, and
+ninja_loop_search.py and ninja_easy_search.py which import it, count no
+damage from any buff and time every skill at one attack speed, the +55% of
+the timings spec. So their figures are those of the spec with buffs off and
+the attack speed buff always on. To score a combo by the spec, use
+dps_method.py. The older fixed bonuses (+7%, +5%, +4%) are gone from
+skills.json: BONUS below is 0 for every effect, and --nobonus changes
+nothing. The effects are still tracked, to check that a combo keeps them up:
+each lasts 10 s from the start of the skill that applies it. --have AS,AP,DP
+sets effects already up at the start of the combo (CODE=s: s seconds left,
+default 10).
 
 Skill codes: BH1 Beheading first hit, BH Beheading (full), M Malice, EM Evasive
 Malice, HA Heart Aiming, BM Black Moonlight, BS Blade Spin, CT Cut Throat,
@@ -46,12 +46,9 @@ DF Dark Frenzy (full, with the explosion; times thin, S13 only).
 
 Since 2026-12-16 a skill played in full (at a wait, or the last skill of a
 combo) takes its measured whole-skill time (WHOLE), not its cancel time.
---margin 1.016 gives the times at about +40% listed attack speed (see
-specs/ninja-succession-timings.md, "Whole-skill times").
 """
 import argparse
 import research_data as D
-M=1.04
 # Skill data: docs/research/ninja-succession/skills.json (decision 0031), read
 # here into the tables the scripts use. The names stay, so ninja_loop_search.py,
 # ninja_easy_search.py and build_combo_builder.py import them as before.
@@ -102,7 +99,7 @@ def nobonus():
     for e in BONUS: BONUS[e]=0
 def mult(T,ap):
     """Damage factor of a skill starting at T (best frames): ap = {effect: start of its last application}."""
-    return 1+sum(BONUS[e] for e,t0 in ap.items() if (T-t0)*M/60<BUFF_S-1e-9)
+    return 1+sum(BONUS[e] for e,t0 in ap.items() if (T-t0)/60<BUFF_S-1e-9)
 def applies(s,T,ap):
     """ap after skill s starts at T."""
     for e,src in BUFFS.items():
@@ -110,7 +107,7 @@ def applies(s,T,ap):
     return ap
 def ap0():
     """Effects already up at the start (--have), as a start time before 0."""
-    return {BUFF_KEY[k]:(left-BUFF_S)*60/M for k,left in START.items() if left>0}
+    return {BUFF_KEY[k]:(left-BUFF_S)*60 for k,left in START.items() if left>0}
 def t(a,b):
     if b is None: return WHOLE.get(a,END.get(a,GEN[a]))
     if (a,b) in OVR: return OVR[(a,b)]
@@ -123,7 +120,7 @@ def evaluate(seq,verbose=False):
     T=0;last={};tot=0;rows=[];ap=ap0()
     for i,s in enumerate(seq):
         k=CDKEY.get(s,s)
-        if k in last and (T-last[k])*M/60 < CD[s]-1e-9: return None if not verbose else ('CD',s,i,(T-last[k])*M/60)
+        if k in last and (T-last[k])/60 < CD[s]-1e-9: return None if not verbose else ('CD',s,i,(T-last[k])/60)
         last[k]=T
         nxt=seq[i+1] if i+1<len(seq) else None
         if nxt is not None and not ok(s,nxt): return None if not verbose else ('LINK',s,nxt)
@@ -136,7 +133,7 @@ def show(name,seq):
     r=evaluate(seq,True)
     if len(r)!=3 or not isinstance(r[2],list): print(name,'INVALID',r);return
     tot,T,rows=r
-    print(f"{name}: n={len(seq)} best_frames={T} counted={T*M:.1f} time_s={T*M/60:.3f} dmg={tot:.2f} dps={tot/(T*M/60):.0f}  (3%: {tot/(T*1.03/60):.0f}, 5%: {tot/(T*1.05/60):.0f})")
+    print(f"{name}: n={len(seq)} best_frames={T} time_s={T/60:.3f} dmg={tot:.2f} dps={tot/(T/60):.0f}")
     print('  '+' '.join(f"{s}{f}" for s,_,f,_ in rows))
 def openers():
     return [(c['id'],D.seq(c['id'])) for c in D.combos('string') if c['id'].startswith('OP')]
@@ -157,7 +154,7 @@ def strings_tables():
             if k not in seen: seen.append(k)
         return ', '.join(f'{name(k,True)} {CD[k]}' for k in seen)
     def cols(c):
-        q,fr=string_rows(c);T=sum(fr)*M/60
+        q,fr=string_rows(c);T=sum(fr)/60
         ap=ap0();dmg=0;Tf=0
         for x,f in zip(q,fr): dmg+=DMG[x]*mult(Tf,ap);applies(x,Tf,ap);Tf+=f
         return q,' + '.join(map(str,fr)),fmt(T,3),fmt(dmg),f'{dmg/T:.0f}'
@@ -185,18 +182,17 @@ def step_table(seq,frames=None):
         for s,_,f,d in rows:
             f=frames.get(s,f);rows2.append((s,Tn,f,d));Tn+=f
         T,rows=Tn,rows2
-    out=['| # | skill | input | start_s | best_frames | counted_frames | buff_bonus | damage_pct | skill_dps_pct_s | share |',
-         '|---|---|---|---|---|---|---|---|---|---|']
+    out=['| # | skill | input | start_s | best_frames | buff_bonus | damage_pct | skill_dps_pct_s | share |',
+         '|---|---|---|---|---|---|---|---|---|']
     for i,(s,st,f,d) in enumerate(rows,1):
-        out.append(f'| {i} | {name(s)} | {INPUT[s]} | {fmt(st*M/60,3)} | {f} | {fmt(f*M,1)} | +{round((d/DMG[s]-1)*100)}% | {fmt(d)} | {d/(f*M/60):.0f} | {fmt(d/tot*100)}% |')
-    out.append(f'| | **Total** | | | {T} | {fmt(T*M,1)} | | {fmt(tot)} | **{tot/(T*M/60):.0f}** | 100.00% |')
-    out+=['','| quantity | value |','|---|---|',f'| Time | {fmt(T*M/60,3)} s |',
-          f'| Combo DPS at the {round((M-1)*100)}% margin | {tot/(T*M/60):.0f} `%/s` |',
-          f'| At 5% and at 3% | {tot/(T*1.05/60):.0f} to {tot/(T*1.03/60):.0f} `%/s` |']
+        out.append(f'| {i} | {name(s)} | {INPUT[s]} | {fmt(st/60,3)} | {f} | +{round((d/DMG[s]-1)*100)}% | {fmt(d)} | {d/(f/60):.0f} | {fmt(d/tot*100)}% |')
+    out.append(f'| | **Total** | | | {T} | | {fmt(tot)} | **{tot/(T/60):.0f}** | 100.00% |')
+    out+=['','| quantity | value |','|---|---|',f'| Time | {fmt(T/60,3)} s |',
+          f'| Combo DPS | {tot/(T/60):.0f} `%/s` |']
     reuse=[];last={}
     for i,(s,st,f,d) in enumerate(rows,1):
         k=CDKEY.get(s,s)
-        if k in last: reuse.append((s,i,(st-last[k])*M/60))
+        if k in last: reuse.append((s,i,(st-last[k])/60))
         last[k]=st
     if reuse:
         out+=['','Cooldown checks, every reuse:','','| skill | step | time since last use (s) | cooldown (s) | result |','|---|---|---|---|---|']
@@ -206,7 +202,7 @@ def search(opener,window_s,beam=40000,min_s=None,accept=None):
     # min_s set: return the best DPS among combos lasting at least min_s
     # (up to window_s) instead of the most damage inside window_s.
     # state: (seq) expand with beam; score = dmg + optimistic*(remaining)
-    W=window_s*60/M
+    W=window_s*60
     skills=[s for s in DMG if s!='BH1']
     # initial state: all but last opener skill are committed with times
     def init(seq):
@@ -224,11 +220,11 @@ def search(opener,window_s,beam=40000,min_s=None,accept=None):
             if te is not None and T+te<=W and (accept is None or accept(seq)):
                 if min_s is None:
                     if tot>best[0]: best=(tot,seq,T+te)
-                elif (T+te)*M/60>=min_s and tot/(T+te)>best[0]: best=(tot/(T+te),seq,T+te)
+                elif (T+te)/60>=min_s and tot/(T+te)>best[0]: best=(tot/(T+te),seq,T+te)
             for b in skills:
                 if not ok(a,b): continue
                 T2=T+t(a,b);k=CDKEY.get(b,b)
-                if k in last and (T2-last[k])*M/60<CD[b]: continue
+                if k in last and (T2-last[k])/60<CD[b]: continue
                 if T2>=W: continue
                 l2=dict(last);l2[k]=T2
                 new.append((seq+(b,),T2,tot+DMG[b]*mult(T2,ap),l2,applies(b,T2,dict(ap))))
@@ -244,9 +240,9 @@ def search(opener,window_s,beam=40000,min_s=None,accept=None):
 
 # Buffs a combo must keep up (user, 2026-12-15; skills.md Table 1), as in ninja_loop_search.
 BUFFS={e['name']:set(e['by']) for e in _F['effects']}
-# Damage bonus while each is up, and the codes --have takes. Values: the user's
-# estimates (2026-12-16), unverified; to be measured in game, then changed in skills.json only.
-BONUS={e['name']:e['bonus'] for e in _F['effects']}
+# Damage bonus while each is up: none (see "Buffs" above; what a buff gives is
+# worked out by dps_method.py). And the codes --have takes.
+BONUS={e['name']:0 for e in _F['effects']}
 BUFF_KEY={e['code']:e['name'] for e in _F['effects']}
 START={}  # code -> seconds left at the start of the combo (--have)
 def buffs_ok(seq,first=1.5,cap=9.5):
@@ -254,17 +250,17 @@ def buffs_ok(seq,first=1.5,cap=9.5):
     `cap` s until the combo ends (counted time, starts of skills)."""
     r=evaluate(list(seq))
     if not r: return False
-    _,T,rows=r;end=T*M/60
+    _,T,rows=r;end=T/60
     pre={BUFF_KEY[k]:left-BUFF_S for k,left in START.items() if left>0}
     for e,src in BUFFS.items():
-        ts=([pre[e]] if e in pre else [])+[st*M/60 for s,st,_,_ in rows if s in src]
+        ts=([pre[e]] if e in pre else [])+[st/60 for s,st,_,_ in rows if s in src]
         if not ts or ts[0]>first: return False
         if max([b-a for a,b in zip(ts,ts[1:])]+[end-ts[-1]])>cap: return False
     return True
 
 if __name__=='__main__':
     ap=argparse.ArgumentParser()
-    ap.add_argument('--weak',action='store_true');ap.add_argument('--margin',type=float,default=1.04)
+    ap.add_argument('--weak',action='store_true')
     ap.add_argument('--seq');ap.add_argument('--beam',type=int,default=60000)
     ap.add_argument('--min',type=float,help='best DPS of a combo lasting at least this many seconds')
     ap.add_argument('--max',type=float,default=12,help='longest combo tried with --min (s)')
@@ -275,7 +271,6 @@ if __name__=='__main__':
     ap.add_argument('--have',default='',metavar='AS,AP,DP',help='effects already up at the start; CODE=s for s seconds left (default 10)')
     ap.add_argument('--nobonus',action='store_true',help='leave the buff damage bonus out (timings and buff checks unchanged)')
     a=ap.parse_args()
-    M=a.margin
     if a.nobonus: nobonus()
     for x in filter(None,a.have.split(',')):
         k,_,v=x.partition('=');START[k.strip().upper()]=float(v or BUFF_S)

@@ -4,6 +4,8 @@
 // required here.
 import ninjaSuccessionFile from '../../docs/research/ninja-succession/combos.json'
 import layoutsFile from '../../docs/research/ui-layout/layouts.json'
+import { loadedGameSkills, type GameSkillsFile } from './gameSkills.ts'
+import type { Spacing } from './layoutEditing.ts'
 import type { SlotKeys } from './quickSlotKeys.ts'
 import { NINJA_SUCCESSION_SKILLS, type SkillDataFile } from './skillData.ts'
 import { loadedSkillInfo, type ClassInfo } from './skillInfo.ts'
@@ -66,6 +68,8 @@ export type Layout = {
   inputs?: Readonly<Record<string, string>>
   /** Quick slot number → its key. Only a saved layout has them. */
   keys?: SlotKeys
+  /** The spacing its places had, taken out of them. Only a saved layout has it. */
+  spacing?: Spacing
   cd: readonly LayoutSlot[]
   qs: readonly LayoutSlot[]
 }
@@ -97,8 +101,14 @@ export type ComboSource = {
   class: string
   spec: string
   file: CombosFile
-  /** Its skills.json; a class without one has no DPS (decision 0031). */
+  /** Its skills.json: times from footage (decision 0031). */
   skillData?: SkillDataFile
+  /**
+   * Its game-skills.json, for a class with no skills.json, once that file is
+   * fetched: times, hits and links from the game's files (decision 0049).
+   * A class with neither has no DPS (decision 0027).
+   */
+  game?: GameSkillsFile
   /**
    * Skill number → name, for the saved combos and layouts of a class with
    * no combos.json: from skill-classes.json, once that table is loaded.
@@ -123,10 +133,12 @@ export type ComboSource = {
  * is saved: its number or code (decision 0027).
  */
 export function skillName(
-  source: Pick<ComboSource, 'names'> & { file: Pick<CombosFile, 'skills'> },
+  source: Pick<ComboSource, 'names' | 'info'> & { file: Pick<CombosFile, 'skills'> },
   code: string,
 ): string {
-  return source.file.skills[code]?.name ?? source.names?.[code] ?? code
+  return (
+    source.file.skills[code]?.name ?? source.names?.[code] ?? source.info?.[code]?.name ?? code
+  )
 }
 
 export const COMBO_SOURCES: readonly ComboSource[] = [
@@ -145,10 +157,14 @@ export const LAYOUTS: LayoutsFile = layoutsFile as LayoutsFile
 /** The folder name saved combos go by, where a ready-made one has its file's. */
 export const SAVED_FOLDER = 'saved'
 
+/** Whether the class and spec has a combos.json: its skills have codes, and not only numbers. */
+export const isResearched = (source: ComboSource) => Object.keys(source.file.skills).length > 0
+
 /**
  * The skills of a class and spec. A class the app has no data for gets a
- * source with none: its skills are shown by their ID (decision 0027), and
- * with what their tooltips say once that is fetched (`useSkillInfo`).
+ * source with none: its skills are shown by their ID (decision 0027), with
+ * what their tooltips say once that is fetched (`useSkillInfo`), and with
+ * the times of the game's files once those are (`useGameSkills`).
  */
 export function sourceFor(
   className: string,
@@ -162,6 +178,7 @@ export function sourceFor(
       spec,
       file: { skills: {}, combos: [] },
       info: loadedSkillInfo(className),
+      game: loadedGameSkills({ class: className, spec }),
     }
   )
 }

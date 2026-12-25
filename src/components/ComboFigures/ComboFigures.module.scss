@@ -12,6 +12,16 @@
   }
 }
 
+// The row of mocks 98 and 112: its rows are closer, and on a phone the main
+// number shares its row (mock 103).
+.close {
+  row-gap: var(--space-12);
+
+  @include phone {
+    column-gap: var(--space-32);
+  }
+}
+
 // The label is under the number, as in mock 2, and read after it.
 .figure {
   display: flex;
@@ -21,6 +31,12 @@
   &:first-child {
     @include phone {
       flex-basis: 100%;
+    }
+  }
+
+  .close > &:first-child {
+    @include phone {
+      flex-basis: auto;
     }
   }
 }
@@ -43,4 +59,15 @@
 .value {
   @include title-font(var(--text-28));
   line-height: 1.1;
+}
+
+.line,
+.speed {
+  margin: var(--space-12) 0 0;
+}
+
+.line {
+  color: var(--color-quiet-text);
+  font-size: var(--text-14);
+  line-height: 1.35;
 }

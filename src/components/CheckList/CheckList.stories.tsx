@@ -1,9 +1,12 @@
 import preview from '../../../.storybook/preview'
+import hashashinFile from '../../../docs/research/hashashin-succession/game-skills.json'
 import combosFile from '../../../docs/research/ninja-succession/combos.json'
-import { builderChecks, researchedSkills } from '../../data/builderView.ts'
+import { builderChecks, researchedSkills, type BuilderSkills } from '../../data/builderView.ts'
 import { fromSeq, placeWaits, scoreBuilding } from '../../data/comboBuilder.ts'
-import { methodData } from '../../data/dpsMethod.ts'
-import { COMBO_SOURCES, type CombosFile } from '../../data/researchData.ts'
+import { methodData, sourceData } from '../../data/dpsMethod.ts'
+import { gameSource } from '../../data/gameMethod.ts'
+import type { GameSkillsFile } from '../../data/gameSkills.ts'
+import { COMBO_SOURCES, sourceFor, type CombosFile } from '../../data/researchData.ts'
 import { NINJA_SUCCESSION_SKILLS } from '../../data/skillData.ts'
 import { CheckList } from './CheckList.tsx'
 
@@ -15,6 +18,19 @@ function checks(seq: string, { loop = false, waits = false } = {}) {
   if (waits) steps = placeWaits(steps, loop, data, { effectsUp: { AP: 6 } })
   const result = scoreBuilding(steps, loop, data, loop ? {} : { effectsUp: { AP: 6 } })
   return builderChecks(result, steps, loop, skills)
+}
+
+// Hashashin Succession has its times from the game's files (decision 0049).
+const hashashin = hashashinFile as unknown as GameSkillsFile
+const fromFiles: BuilderSkills = {
+  source: sourceFor('Hashashin', 'Succession'),
+  data: sourceData(gameSource(hashashin), 'hashashin-succession'),
+  nameOf: (number) => hashashin.skills[number]?.name ?? number,
+  iconOf: () => undefined,
+}
+function fileChecks(seq: string) {
+  const steps = fromSeq(seq)
+  return builderChecks(scoreBuilding(steps, false, fromFiles.data!), steps, false, fromFiles)
 }
 
 const meta = preview.meta({ component: CheckList })
@@ -44,6 +60,21 @@ export const BuffProblem = meta.story({
 export const NoTimings = meta.story({
   name: 'Skills with no timings',
   args: { checks: checks('SS FB RR SF NS FC BH BM GC SS M AC') },
+})
+
+/**
+ * A class with its times from the game's files: each buff of the combo's
+ * skills, and the line that says the times are estimates, with the attack speed.
+ */
+export const FromTheGameFiles = meta.story({
+  name: "A class from the game's files",
+  args: { checks: fileChecks('5493 5673 5679 5666') },
+})
+
+/** The way from Hourglass of Death into Haladie Throw needs a condition nobody could judge. */
+export const PairNotSure = meta.story({
+  name: 'A pair that is not sure',
+  args: { checks: fileChecks('5493 5516 5673') },
 })
 
 /** Mock 60: an empty combo. */

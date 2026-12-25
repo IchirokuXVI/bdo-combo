@@ -8,14 +8,16 @@ Where the design and a spec disagree, the spec wins.
 ## Reading it
 
 - **To look at it:** open a page in a browser. Make the window 1440 px wide,
-  390 for the phone pages (15, 16, 25, 50, 51, 52, 59, 68, 72, 75), or 844 x 390 for page 26.
+  390 for the phone pages (15, 16, 25, 50, 51, 52, 59, 68, 72, 75, 95, 96, 97, 103), 844 x 390 for page 26,
+  or 1920 for pages 78 to 82.
 - **To build from it:** read the page's HTML. Spacing and layout are in the
   styles; shared values are in
   [design-standard.md](../../specs/design-standard.md). Build shared
   components from it, do not paste its markup
   ([ui-workflow.md](../../specs/ui-workflow.md)).
 
-The pages are still: buttons do nothing. Read the specs below for what they
+The pages are still: buttons do nothing, except a few in 78 to 84 and
+88 to 97 that open another of these pages. Read the specs below for what they
 do. The fonts load from Google Fonts, so without internet the text looks
 different. The game pictures are in
 [`docs/research/ui-layout/`](../research/ui-layout/).
@@ -66,6 +68,50 @@ approved by the owner on 2026-12-22. Screen 76 is screen 67 with the Class
 field open. Screen 77 is not a page of the app: it collects the states of the
 field. They draw 16 of the 32 class icons; the app has all of them.
 
+Screens 78 to 87 are the layouts saved in the game, shown in the Library, and
+the full screen button of every layout card, approved by the owner on
+2026-12-23, and built on 2026-12-24. Screens 78 to 81 replace screens 41 and 38 for what
+is under the folder bar; the bar itself does not change. Screen 85 is screen
+11 with the full screen button, and replaces it. Screen 82 has no play
+controls, because it shows a layout with no combo. Screen 86 is not a page of
+the app: it collects the states. Screen 87 is screen 84 with "Only the places"
+chosen. The character names, notes and keys are examples. A phone cannot reach the game's folder, so it has no such section.
+
+Screens 88 to 97 are the Skills page: what the app knows of every skill, and
+what we changed by hand, approved by the owner on 2026-12-24. Built; the owner
+has not accepted the built pages yet.
+Screens 88 to 90 are one skill with each of its three tabs, 91 is a skill with
+a value we changed, 92 a skill we left out, 93 the page "Our changes". Screen 94 is
+not a page of the app: it collects the states. On a phone the list (95),
+the skill (96) and "Our changes" (97) are three pages. The numbers were read from the game's files (client 3554, EU,
+2026-12-24), except in 91: that the last three hits of Descending Current do
+2360% each is assumed, for the mock only. In 94, `[value]` stands for a value that does not exist yet.
+
+Screens 98 to 103 are Parameters, in the combo builder: the
+monster, the user's stats, skill add-ons, equipment and buffs. Approved by the
+owner on 2026-12-24, and built the same day; they stay here until the owner accepts the build. Changed the same day at the
+owner's request: Black Spirit's Rage and the class buff, skill percent beside the
+damage, the attack speed a combo needs, the default ticks. Screen 98 is the whole view, 99 and 100 the
+monster field open, 101 the view with nothing typed. Screen 102 is not a page of
+the app: it collects the states of the monster field. Screen 103 is the view on
+a phone. The typed stats and the combo are examples; the damage is computed for
+them with the formula of decision 0053. Zones, items and add-ons were read on
+Garmoth on 2026-12-24 (NA/EU):
+[parameters.md](../research/damage/parameters.md).
+Screen 112, approved the same day, is not a page of the app: it collects the
+states of a combo's figures, also on a card. Its row with "42% to 72%" is an
+example.
+
+Screens 125 to 132 are the navbar with sections and menus, approved by the
+owner on 2026-12-24 and built. They have the numbers they have in Claude
+Design; 104 to 111 and 113 to 124 are not in this folder. Screen 125 is not a
+page of the app: it collects the states. In 126 to 132 only the navbar and the
+title "Saved" are the target. What is under them is a copy of an older screen
+and repeats its content: 1, 41, 61, 88, 93 and 15 win there. The navbar
+replaces the one in every other screen. There is no 129: it is the navbar on
+Parameters, and 125 shows the navbar's state. The link to
+Parameters does nothing in these pages.
+
 The combos, layouts and numbers shown are examples. Some of them (Easy loop,
 Cancel loop and others) are no longer in the data. Real content comes from
 `combos.json` and `layouts.json`
@@ -85,23 +131,27 @@ Every screen also needs [app-screens.md](../../specs/app-screens.md),
 
 | Area | Screens | Decisions |
 |---|---|---|
-| Browse | 1, 11, 12, 15 | 0011, 0012 |
+| Browse | 1, 11, 12, 15, 85 | 0011, 0012, 0054 |
 | Combo page, Combo tab | 2, 13, 16 | 0013, 0020 |
 | Combo page, Layout tab | 3, 25 | 0013, 0014, 0015 |
 | Building and editing a layout | 19, 29, 30, 31, 33, 36, 37 | 0007, 0014, 0015, 0020 |
 | Grid, spacing and options | 10 | 0018 |
 | Skill inputs and notes | 53 | 0009, 0015 |
 | Quick slot keys | 54, 55, 56, 57 | 0014, 0037 |
-| Full screen and screenshots | 23, 24, 26 | 0013, 0017 |
+| Full screen and screenshots | 23, 24, 26, 82 | 0013, 0017, 0054 |
 | Library | 4, 14, 32, 34, 35 | 0012, 0020 |
 | Saving and unlocking | 6, 18 | 0012, 0015 |
 | Copying to the game's folder | 38, 39, 40, 41, 42 | 0032, 0033 |
 | Characters | 43, 44, 45, 52, 58, 59 | 0033, 0034, 0038 |
 | Backups | 46, 47, 48, 49, 51 | 0032 |
+| Layouts from the game | 78, 79, 80, 81, 82, 83, 84, 86, 87 | 0012, 0033, 0054 |
 | Library, phone | 50 | 0012, 0034 |
 | Applying a layout | 7, 8, 32, 69, 70, 71, 72 | 0012, 0014, 0020, 0033, 0041 |
 | Importing keybinds | 28, 73, 74, 75 | 0014, 0037, 0041 |
 | Changing the combo or the layout | 9, 17 | 0013 |
 | Combo builder | 5, 20, 21, 22, 60 to 68, 76 | 0013, 0016, 0039, 0040 |
+| Combo builder, Parameters | 98 to 103, 112 | 0053, 0058, 0059 |
 | Class list | 76, 77 | 0005 |
+| Navbar | 125 to 128, 130 to 132 | 0019, 0029 |
+| Skills | 88 to 97 | 0047, 0048, 0049, 0056 |
 | Design standard | 27 | 0019 |

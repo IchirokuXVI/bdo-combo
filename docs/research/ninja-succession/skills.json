@@ -3,27 +3,27 @@
  "region": "NA/EU",
  "patch": "live as of 2026-12-18",
  "skills": {
-  "BH1": {"hits": [[6804, 2]], "crit_bonus": 1, "input": "Shift + E", "frames": null, "after": []},
-  "M": {"hits": [[4590, 2]], "crit_bonus": 1, "cooldown": 4, "input": "Q", "frames": 18},
-  "EM": {"hits": [[4590, 2]], "crit_bonus": 1, "cooldown": 7, "input": "A/D + Q", "frames": 30, "end": 24},
-  "HA": {"hits": [[7836, 2]], "crit_bonus": 1, "cooldown": 10, "input": "LMB + RMB", "frames": null, "after": ["SS"]},
-  "BM": {"hits": [[2535, 1], [8449, 3]], "crit_bonus": 0.5, "cooldown": 10, "input": "Shift + C", "frames": 37, "whole": 57.4, "after": ["FC", "BH", "SM", "SS"]},
-  "BS": {"hits": [[9614, 2], [3606, 2]], "crit_bonus": 1, "cooldown": 10, "input": "quick slot", "frames": 33, "whole": 35.2},
-  "CT": {"hits": [[6330, 2]], "crit_bonus": 1, "cooldown": 7, "input": "F", "frames": 17},
-  "FB": {"hits": [[3664, 2]], "crit_bonus": 1, "cooldown": 6, "input": "W + LMB + RMB", "frames": 11},
-  "SF": {"hits": [[7930, 2], [5664, 2]], "crit_bonus": 0.5, "cooldown": 7, "input": "S + Q, then LMB or RMB", "frames": 42},
-  "MD": {"hits": [[9333, 2]], "crit_bonus": 0.5, "cooldown": 12, "input": "Shift + X", "frames": null, "whole": 56.9, "end": 59},
-  "DC": {"hits": [[5380, 2], [5380, 3]], "crit_bonus": 1, "cooldown": 12, "input": "Shift + Z", "frames": null, "whole": 69.7, "end": 95},
-  "FC": {"hits": [[3915, 4]], "crit_bonus": 0.5, "cooldown": 6, "input": "Shift + RMB", "frames": 29, "whole": 53.6, "after": ["BM", "BS", "FB", "SF", "BH", "RR", "SM", "ST", "SS", "DF"], "after_wait": true},
-  "GC": {"hits": [[3140, 2], [4711, 4]], "crit_bonus": 0.75, "cooldown": 12, "input": "quick slot", "frames": 48},
-  "BH": {"hits": [[6804, 2], [6804, 2]], "crit_bonus": 1, "cooldown": 10, "input": "Shift + E", "frames": 52, "whole": 78.8, "after": ["FC", "SM"]},
-  "RR": {"hits": [[2275, 1], [5689, 4], [4801, 1]], "crit_bonus": 1, "cooldown": 8, "input": "S + RMB", "frames": 71, "whole": 79.6},
-  "SM": {"hits": [[5580, 1]], "crit_bonus": 0, "cooldown": 10, "input": "Space", "frames": 15},
-  "ST": {"hits": [[4628, 2]], "crit_bonus": 0, "cooldown": 6, "input": "S + E", "frames": 21, "after": ["M", "EM", "CT", "FB", "SF", "SM"]},
-  "SS": {"hits": [[3508, 1]], "crit_bonus": 0, "cooldown": 3, "input": "A/D + LMB", "frames": 11},
-  "DF": {"hits": [[4174, 3], [3653, 4], [4174, 1]], "crit_bonus": 0.5, "cooldown": 7, "input": "S + C", "frames": 129, "whole": 140.8},
-  "AC": {"hits": [[864, 2], [8732, 2]], "crit_bonus": 1, "cooldown": null, "input": "Shift + LMB", "frames": null},
-  "CS": {"hits": [[825, 2], [8808, 2]], "crit_bonus": 0.5, "cooldown": null, "input": "S + LMB", "frames": null}
+  "BH1": {"hits": [[6804, 2]], "crit_bonus": 1, "type": "melee", "input": "Shift + E", "frames": null, "after": []},
+  "M": {"hits": [[4590, 2]], "crit_bonus": 1, "type": "melee", "cooldown": 4, "input": "Q", "frames": 18},
+  "EM": {"hits": [[4590, 2]], "crit_bonus": 1, "type": "melee", "cooldown": 7, "input": "A/D + Q", "frames": 30, "end": 24},
+  "HA": {"hits": [[7836, 2]], "crit_bonus": 1, "type": "melee", "cooldown": 10, "input": "LMB + RMB", "frames": null, "after": ["SS"]},
+  "BM": {"hits": [[2535, 1], [8449, 3]], "crit_bonus": 0.5, "type": "melee", "cooldown": 10, "input": "Shift + C", "frames": 37, "whole": 57.4, "after": ["FC", "BH", "SM", "SS"]},
+  "BS": {"hits": [[9614, 2], [3606, 2]], "crit_bonus": 1, "type": "melee", "cooldown": 10, "input": "quick slot", "frames": 33, "whole": 35.2},
+  "CT": {"hits": [[6330, 2]], "crit_bonus": 1, "type": "melee", "cooldown": 7, "input": "F", "frames": 17},
+  "FB": {"hits": [[3664, 2]], "crit_bonus": 1, "type": "melee", "cooldown": 6, "input": "W + LMB + RMB", "frames": 11},
+  "SF": {"hits": [[7930, 2], [5664, 2]], "crit_bonus": 0.5, "type": "melee", "cooldown": 7, "input": "S + Q, then LMB or RMB", "frames": 42},
+  "MD": {"hits": [[9333, 2]], "crit_bonus": 0.5, "type": "melee", "cooldown": 12, "input": "Shift + X", "frames": null, "whole": 56.9, "end": 59},
+  "DC": {"hits": [[5380, 2], [5380, 3]], "crit_bonus": 1, "type": "melee", "cooldown": 12, "input": "Shift + Z", "frames": null, "whole": 69.7, "end": 95},
+  "FC": {"hits": [[3915, 4]], "crit_bonus": 0.5, "type": "melee", "cooldown": 6, "input": "Shift + RMB", "frames": 29, "whole": 53.6, "after": ["BM", "BS", "FB", "SF", "BH", "RR", "SM", "ST", "SS", "DF"], "after_wait": true},
+  "GC": {"hits": [[3140, 2], [4711, 4]], "crit_bonus": 0.75, "type": "melee", "cooldown": 12, "input": "quick slot", "frames": 48},
+  "BH": {"hits": [[6804, 2], [6804, 2]], "crit_bonus": 1, "type": "melee", "cooldown": 10, "input": "Shift + E", "frames": 52, "whole": 78.8, "fixed": 29.2, "after": ["FC", "SM"]},
+  "RR": {"hits": [[2275, 1], [5689, 4], [4801, 1]], "crit_bonus": 1, "type": "melee", "cooldown": 8, "input": "S + RMB", "frames": 71, "whole": 79.6},
+  "SM": {"hits": [[5580, 1]], "crit_bonus": 0, "type": "melee", "cooldown": 10, "input": "Space", "frames": 15},
+  "ST": {"hits": [[4628, 2]], "crit_bonus": 0, "type": "melee", "cooldown": 6, "input": "S + E", "frames": 21, "after": ["M", "EM", "CT", "FB", "SF", "SM"]},
+  "SS": {"hits": [[3508, 1]], "crit_bonus": 0, "type": "melee", "cooldown": 3, "input": "A/D + LMB", "frames": 11},
+  "DF": {"hits": [[4174, 3], [3653, 4], [4174, 1]], "crit_bonus": 0.5, "type": "melee", "cooldown": 7, "input": "S + C", "frames": 129, "whole": 140.8},
+  "AC": {"hits": [[864, 2], [8732, 2]], "crit_bonus": 1, "type": "melee", "cooldown": null, "input": "Shift + LMB", "frames": null},
+  "CS": {"hits": [[825, 2], [8808, 2]], "crit_bonus": 0.5, "type": "melee", "cooldown": null, "input": "S + LMB", "frames": null}
  },
  "times": [
   {"skill": "BH1", "next": "M", "frames": 14},
@@ -54,8 +54,8 @@
   "any_after": ["SM"]
  },
  "effects": [
-  {"code": "AS", "name": "attack speed +15%", "by": ["GC", "SS"], "seconds": 10, "bonus": 0.07, "bonus_source": "user, 2026-12-16, unverified"},
-  {"code": "AP", "name": "melee AP +20", "by": ["FB", "MD"], "seconds": 10, "bonus": 0.04, "bonus_source": "user, 2026-12-16, unverified"},
-  {"code": "DP", "name": "DP debuff", "by": ["BH1", "DC", "BH", "RR"], "seconds": 10, "bonus": 0.05, "bonus_source": "user, 2026-12-16, unverified"}
+  {"code": "AS", "name": "attack speed +15%", "by": ["GC", "SS"], "seconds": 10, "gives": {"attack_speed": 0.15}},
+  {"code": "AP", "name": "melee AP +20", "by": ["FB", "MD"], "seconds": 10, "gives": {"melee_ap": 20}},
+  {"code": "DP", "name": "DP debuff", "by": ["BH1", "DC", "BH", "RR"], "seconds": 10, "gives": {"monster_dp": -20}}
  ]
 }

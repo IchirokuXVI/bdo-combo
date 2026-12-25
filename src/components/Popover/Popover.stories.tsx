@@ -11,6 +11,6 @@ export const SkillDamageAndTime = meta.story({
   args: {
     icon: <SkillIcon code="RR" src={redRain} size="list" />,
     title: 'Red Rain',
-    lines: ['96,721% damage', 'Takes 1.23 s'],
+    lines: ['96,994% damage', 'Takes 1.23 s'],
   },
 })

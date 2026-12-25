@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react'
+import { Message } from '../Message/Message.tsx'
 import styles from './Card.module.scss'
 
 export type CardNumber = {
-  /** The number as shown, such as "104,670" or "9.62 s". */
+  /** The number as shown, such as "108,286" or "9.34 s". */
   value: string
   /** What it counts, such as "DPS (%/s)" or "Skills". */
   label: string
@@ -21,6 +22,11 @@ export type CardProps = {
   problem?: { what: string; fix: string }
   /** The numbers at the bottom, in order. */
   numbers?: readonly CardNumber[]
+  /**
+   * A short message under the numbers when the user's attack speed does not
+   * fit the combo (mock 112): "Too fast for this combo." and "You have 75%.".
+   */
+  speed?: { what: string; detail: string }
   /** The card's buttons, right of the numbers, such as Save. */
   actions?: ReactNode
   /** The page the card opens, from its picture ("Open <name>") and its name. */
@@ -47,6 +53,7 @@ export function Card({
   characters,
   problem,
   numbers = [],
+  speed,
   actions,
   href,
   arrangement = 'tile',
@@ -102,6 +109,13 @@ export function Card({
           )}
           {actions && <div className={styles.actions}>{actions}</div>}
         </div>
+        {speed && (
+          <div className={styles.speed}>
+            <Message kind="information" title={speed.what}>
+              {speed.detail}
+            </Message>
+          </div>
+        )}
       </div>
     </article>
   )

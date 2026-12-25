@@ -402,7 +402,7 @@ The dialog does not say the first and third rows any more (owner,
 | A note is matched by its number only | when an emptied slot holds another number of a skill the layout still has in a slot, such as another rank, and a note is kept under that number, that note is deleted though the skill is still placed. Whether the game ever has two numbers of one skill this way is not known |
 | The note of an emptied slot whose skill has another base number | not found, so not deleted. How to find the base number without the game is not known (`format.md`) |
 | A new text for a skill whose base number is not known (no `note_no`, and the game uses another number than `no`), when the character already has a note for it | both notes are in the file until the game closes. Which one the game shows and keeps is not known. After the game moved the note, applying the same layout writes it again |
-| `UISettingPreset0`, `1`, `2` as Preset 1, 2, 3 | fitted by the order only (`format.md`) |
+| `UISettingPreset0`, `1`, `2` as Preset 1, 2, 3 | confirmed on the owner's file, 2026-12-23 (`format.md`, "Which preset is which"); writing one was not tried in the game |
 | A screen other than 3440 × 1440, or a scale other than 1.00 | the rule was fitted on one screen and one scale. How the scale changes a box is taken from the research layout manager |
 | Quick slots 11 to 20: `Index` 110 and 101 to 109, `QuickSlot10` to `QuickSlot19` | fitted by the order of the lines; not confirmed in game |
 | A quick slot that holds something else than a skill, and gets a skill from the layout | only `QuickEmpty` and `QuickSlotSkillData` are in `format.md`. The app keeps `Position`, `KeyboardKey` and `Memo` of any `Quick…` line, and refuses a line without the first two |
@@ -442,8 +442,8 @@ these.
 - The time of a file is compared as well as its bytes, so a file the game
   wrote again with the same bytes is refused. The other option compares
   only the bytes.
-- Does the game read a preset written with the game closed, and is
-  `UISettingPreset0` Preset 1? Default: presets are offered (row 6).
+- Does the game read a preset written with the game closed? Default: presets
+  are offered (row 6).
 - One key on two quick slots. When the layout gives quick slot 3 the key the
   character has on quick slot 5, and quick slot 5 has no key in the layout,
   both lines have the key after the write. Which one the game then fires is

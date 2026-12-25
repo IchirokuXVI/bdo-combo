@@ -61,11 +61,11 @@ export const Broken = meta.story({
   },
 })
 
-/** Mock 63: waits on, a wait of 1.2 s before step 4, which can be removed. */
+/** Mock 63: waits on, a wait before step 4 (1.3 s with no time margin), which can be removed. */
 export const Wait = meta.story({
   args: { steps: steps('SS FB RR SS SF FC BH BM GC M', { waits: true }), selected: 3 },
   play: async ({ args, canvas, userEvent }) => {
-    await expect(canvas.getByText('1.2 s')).toBeVisible()
+    await expect(canvas.getByText('1.3 s')).toBeVisible()
     await userEvent.click(canvas.getByRole('button', { name: 'Remove the wait before step 4' }))
     await expect(args.onRemoveWait).toHaveBeenCalledWith(3)
   },

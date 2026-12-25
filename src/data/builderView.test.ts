@@ -13,11 +13,13 @@ const data = methodData(NINJA_SUCCESSION_SKILLS, (combosFile as CombosFile).skil
 const skills = researchedSkills(COMBO_SOURCES[0], data)
 
 test('a skill cut short says its time in full, also when that is its "anything else" time', () => {
-  // Shuriken Malice before Evasive Malice: 3 frames, 3 × 1.04 / 60 = 0.052 s.
-  // It has no whole-skill time and none at the end, so in full it takes its
-  // "anything else" time: 18 frames, 18 × 1.04 / 60 = 0.312 s.
+  // Nothing is up, so Shuriken Malice runs at +40% (dps-method.md, "Attack
+  // speed"). Before Evasive Malice: 3 frames, 3 × 1.55 / 1.40 / 60 =
+  // 0.055 s. It has no whole-skill time and none at the end, so in full it
+  // takes its "anything else" time: 18 frames, 18 × 1.55 / 1.40 / 60 =
+  // 0.332 s.
   const result = scoreBuilding(fromSeq('M EM'), false, data)
   expect(stepText(0, result, skills)).toBe(
-    'Takes 0.05 s, cut short by Evasive Shuriken Malice (0.31 s in full)',
+    'Takes 0.06 s, cut short by Evasive Shuriken Malice (0.33 s in full)',
   )
 })

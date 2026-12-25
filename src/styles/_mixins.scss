@@ -16,7 +16,8 @@ $phone-max: 767px;
   }
 }
 
-// Amber glow under the current page or tab (design standard, "Page header").
+// Amber glow under the current tab, as wide as the tab (design standard,
+// "Page header"). The navbar's glow has a size of its own.
 @mixin current-glow {
   background: radial-gradient(
     ellipse 50% 85% at 50% 100%,
@@ -38,4 +39,25 @@ $phone-max: 767px;
   width: $size;
   height: $size;
   transform: rotate(45deg);
+}
+
+// The text under a cooldown slot, as the game draws it: light, with a dark
+// outline. Its place and outline are shares of its size, which comes with the
+// zoom: its middle is 9.5 px under the slot where the text is 14 px.
+@mixin slot-text {
+  color: var(--color-text);
+  font-weight: var(--weight-500);
+  line-height: 1;
+  white-space: nowrap;
+  text-shadow:
+    0 0 0.14em var(--color-page),
+    0.07em 0 var(--color-page),
+    -0.07em 0 var(--color-page),
+    0 0.07em var(--color-page),
+    0 -0.07em var(--color-page),
+    0.07em 0.07em var(--color-page),
+    -0.07em 0.07em var(--color-page),
+    0.07em -0.07em var(--color-page),
+    -0.07em -0.07em var(--color-page);
+  transform: translateY(0.18em);
 }

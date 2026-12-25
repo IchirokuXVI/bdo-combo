@@ -1,4 +1,4 @@
-import { PlusIcon } from '@phosphor-icons/react'
+import { CornersOutIcon, PlusIcon } from '@phosphor-icons/react'
 import { useEffect, useRef, useState } from 'react'
 import type { AppliedMessage } from '../../components/ApplyDialog/ApplyDialog.tsx'
 import {
@@ -33,6 +33,12 @@ import {
 } from '../../components/DifferenceMessage/DifferenceMessage.tsx'
 import { Emblem } from '../../components/Emblem/Emblem.tsx'
 import { FolderBar, type FolderBarState } from '../../components/FolderBar/FolderBar.tsx'
+import {
+  GameLayouts,
+  type GameLayoutItem,
+  type GameLayoutsProps,
+} from '../../components/GameLayouts/GameLayouts.tsx'
+import { LayoutFullScreen } from '../../components/LayoutFullScreen/LayoutFullScreen.tsx'
 import { LayoutMiniature } from '../../components/LayoutMiniature/LayoutMiniature.tsx'
 import { ListSwitch } from '../../components/ListSwitch/ListSwitch.tsx'
 import { Menu } from '../../components/Menu/Menu.tsx'
@@ -42,6 +48,7 @@ import { PageHeader } from '../../components/PageHeader/PageHeader.tsx'
 import { RemoveDialog } from '../../components/RemoveDialog/RemoveDialog.tsx'
 import {
   SaveDialog,
+  type GameSaveTask,
   type SaveClass,
   type SaveValues,
 } from '../../components/SaveDialog/SaveDialog.tsx'
@@ -53,7 +60,7 @@ import { useFromFolder } from '../../data/fromFolder.ts'
 import type { ChooseResult } from '../../data/gameFolder.ts'
 import { nameOrClass, pickable, type Character } from '../../data/knownCharacters.ts'
 import type { Snapshot } from '../../data/snapshots.ts'
-import type { BrowseItem } from '../Browse/BrowsePage.tsx'
+import type { BrowseItem, ShownLayout } from '../Browse/BrowsePage.tsx'
 import styles from './LibraryPage.module.scss'
 
 /** One saved combo, loop or layout, with what its card shows. */
@@ -115,9 +122,23 @@ export type LibraryApplying = Pick<Applying, 'startSpacing' | 'startScreen' | 'r
   ) => ReturnType<Applying[Does]>
 }
 
+/** The layouts of the game's folder, and saving one (decision 0054). */
+export type LibraryGame = Omit<GameLayoutsProps, 'onSave' | 'saved'> & {
+  /** What the Save dialog asks for a layout. */
+  taskOf: (item: GameLayoutItem) => GameSaveTask
+  /** Saves a copy: the id of its record, or why it could not. */
+  onSave: (item: GameLayoutItem, values: SaveValues) => { id: string } | { notSaved: NotSavedReason }
+  /** Opens a saved copy, by the id of its record. */
+  onOpenSaved: (recordId: string) => void
+}
+
 export type LibraryPageProps = {
   /** Every saved item, the one changed last first. */
   items: readonly LibraryItem[]
+  /** What the full screen of a layout's card shows. */
+  layoutOf: (item: LibraryItem) => ShownLayout | undefined
+  /** The section "In the game". None while the folder is not connected. */
+  game?: LibraryGame
   /** How many saved entries could not be read. */
   unreadable: number
   /**
@@ -173,6 +194,8 @@ const itemKind = (item: LibraryItem) => (item.kind === 'layout' ? 'layout' : 'co
 /** What is open over the page. */
 type Open =
   | { dialog: 'edit' | 'remove' | 'apply'; item: LibraryItem }
+  | { dialog: 'full screen'; item: LibraryItem; layout: ShownLayout }
+  | { dialog: 'save game'; layout: GameLayoutItem; task: GameSaveTask }
   | { dialog: 'new layout' }
   | { dialog: 'new combo' }
   | { dialog: 'characters' }
@@ -241,12 +264,15 @@ function startClass(classSpecs: readonly SaveClass[], chosen: string): SaveClass
 
 /**
  * Everything the user saved, as cards in rows, filtered by list, class and
- * character (mocks 4, 14, 32 and 34). Each can be opened, edited and removed,
+ * character (mocks 4, 14, 32 and 34), under the layouts of the game while its
+ * folder is connected (mocks 78 to 81). Each can be opened, edited and removed,
  * its layout applied to the game, and an empty layout created. It takes its items and filters from outside and
  * reports changes.
  */
 export function LibraryPage({
   items,
+  layoutOf,
+  game,
   unreadable,
   characters,
   classes,
@@ -266,6 +292,7 @@ export function LibraryPage({
 }: LibraryPageProps) {
   const [open, setOpen] = useState<Open>(null)
   const [applied, setApplied] = useState<AppliedMessage>()
+  const [savedGame, setSavedGame] = useState<{ name: string; id: string }>()
   const close = () => setOpen(null)
 
   /** Connect folder explains first; the other two go on at once. */
@@ -316,7 +343,7 @@ export function LibraryPage({
   return (
     <>
       <PageHeader
-        title="Library"
+        title="Saved"
         emblem={<Emblem symbol="library" />}
         details={
           <>
@@ -388,7 +415,26 @@ export function LibraryPage({
           )}
         </div>
 
-        <div className={styles.filters}>
+        {game && (
+          <div className={styles.game}>
+            <GameLayouts
+              {...game}
+              onSave={(layout) => {
+                setSavedGame(undefined)
+                setOpen({ dialog: 'save game', layout, task: game.taskOf(layout) })
+              }}
+              saved={
+                savedGame && {
+                  name: savedGame.name,
+                  onOpen: () => game.onOpenSaved(savedGame.id),
+                }
+              }
+            />
+          </div>
+        )}
+
+        <div className={game ? `${styles.filters} ${styles.besideTitle}` : styles.filters}>
+          {game && <h2 className={styles.title}>Saved in the app</h2>}
           <ListSwitch
             label="Show"
             options={showOptions}
@@ -474,6 +520,19 @@ export function LibraryPage({
                   href={item.href}
                   actions={
                     <>
+                      {item.kind === 'layout' && (
+                        <Button
+                          kind="other"
+                          aria-label={`Full screen, ${item.name}`}
+                          title="Full screen"
+                          onClick={() => {
+                            const layout = layoutOf(item)
+                            if (layout) setOpen({ dialog: 'full screen', item, layout })
+                          }}
+                        >
+                          <CornersOutIcon weight="bold" />
+                        </Button>
+                      )}
                       <Button
                         kind="minor"
                         aria-label={`Edit ${item.name}`}
@@ -587,6 +646,28 @@ export function LibraryPage({
             const refused = onRemove(open.item)
             if (!refused) setRemoved(removed + 1)
             return refused
+          }}
+          onClose={close}
+        />
+      )}
+      {open?.dialog === 'full screen' && (
+        <LayoutFullScreen
+          name={open.item.name}
+          details={classLine(open.item)}
+          slots={open.layout.slots}
+          spacing={open.layout.spacing}
+          onClose={close}
+        />
+      )}
+      {open?.dialog === 'save game' && game && (
+        <SaveDialog
+          task={open.task}
+          characters={pickable(characters)}
+          onSave={(values) => {
+            const result = game.onSave(open.layout, values)
+            if ('notSaved' in result) return result.notSaved
+            setSavedGame({ name: values.name, id: result.id })
+            return undefined
           }}
           onClose={close}
         />

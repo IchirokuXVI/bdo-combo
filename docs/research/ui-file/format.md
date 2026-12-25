@@ -60,9 +60,9 @@ All in the account file.
 | Block | Child tag | Count | Anchor used | Meaning |
 |---|---|---|---|---|
 | `UIData` | `UIData` | 93 (85 with position) | mixed, 4 corners | The live layout |
-| `UISettingPreset` | `UISettingPreset0` | 76 (70 with position) | always `LeftTop` | Edit UI preset slot 1 (`unverified` mapping to the in-game slot number) |
-| `UISettingPreset` | `UISettingPreset1` | 76 (70) | always `LeftTop` | Preset slot 2 (`unverified`) |
-| `UISettingPreset` | `UISettingPreset2` | 76 (70) | always `LeftTop` | Preset slot 3 (`unverified`) |
+| `UISettingPreset` | `UISettingPreset0` | 76 (70 with position) | always `LeftTop` | Edit UI Preset 1 (confirmed 2026-12-23, see "Which preset is which") |
+| `UISettingPreset` | `UISettingPreset1` | 76 (70) | always `LeftTop` | Preset 2 (confirmed 2026-12-23) |
+| `UISettingPreset` | `UISettingPreset2` | 76 (70) | always `LeftTop` | Preset 3 (confirmed 2026-12-23) |
 | `UISettingPreset` | `UISettingRevert` | 75 (69) | always `LeftTop` | Undo copy (`unverified`) |
 | `PhotoMode` | `Path` | 10 | none | Camera path points, not UI |
 
@@ -287,8 +287,26 @@ and 120%.
 | Look of the input guide | Measured by eye on two frames of the owner's recordings of 2026-12-15 19:33 and 2026-12-18 20:03 (not published), EU, 3440 x 1440, where touching slots of 50 px are 62 px apart (columns +24%), so UI scale 1.00. One line, never wrapped or cut, centred on the slot, white with a thin dark outline. Capitals 10 px high, so letters of about 14 px; their middle is about 34 px under the middle of the slot, 9.5 px under its bottom edge. `W+LMB+RMB` is about 90 px wide and goes past the slot on both sides; in the second frame `S+RMB` and `hold S+RMB` overlap. No text under a quickslot: it has only its key, in light blue, at the top centre above the icon. Measured again on two screenshots of the owner of 2026-12-22 20:47 and 20:48 (not published: they show the chat), EU, 3440 x 1440, a Drakania with slots about 62 px apart, at UI scale 1.00 and 1.25. At 1.00: the picture of a skill, with its frame, is 40 x 40 px in the middle of its 50 px slot, in cooldown slots and in quickslots; capitals are 10 px high and start 9 px under the picture, so their middle is 34 px under the middle of the slot, as above; the next picture, 62.5 px lower, starts 3 px under them. At 1.25 every size is 1.25 times as big (picture 50 px, capitals 12 to 13 px, 12 px under the picture) and the slots stay where they are, so the rows close in; there the pictures of a row cover the texts of the row above, and a text covers the text beside it |
 
 So the game offers four layouts to write to: the live one ("general") and
-Preset 1 to 3. Which `UISettingPresetN` block is which in-game preset is
-still `unverified`. The input text is the player's memo per skill (next section).
+Preset 1 to 3. Which `UISettingPresetN` block is which in-game preset:
+"Which preset is which", below. The input text is the player's memo per skill (next section).
+
+### Which preset is which
+
+`confirmed`, 2026-12-23, EU, 3440 x 1440, UI scale 1.00, read only, game
+running. The owner said which character each in-game preset is for, before the
+file was read. The slots each block shows are the slots that character has
+filled:
+
+| In game | Owner's layout | Block | Slots shown | Fits because |
+|---|---|---|---|---|
+| Preset 1 | Succession Ranger | `UISettingPreset0` | 17 cooldown, 7 quick | columns, as in the Ranger's description (`../ui-layout/reference-layouts.md`); quickslots 1 to 4 filled and shown; cooldown slots 9 and 15 empty and hidden |
+| Preset 2 | Awakening Drakania | `UISettingPreset1` | 20 cooldown, 8 quick | the three rows of the screenshot of 2026-12-15, with Legacy in the 20th quickslot |
+| Preset 3 | Succession Kunoichi | `UISettingPreset2` | 20 cooldown, 11 quick | a screenshot of the owner of the same day (not published: it shows the chat): skills, places and the keys 1, 2, 3, 4 and F4 |
+
+The live layout differed from Preset 3 in 5 quickslots only. A shown slot can
+be empty, or hold an item (`QuickSlotItemData`).
+
+`Key` 19 is `Index` 109: Legacy is where the owner's screenshot has it.
 
 ## Input guide text: `SkillCoolTimeMemo` (`observed`, 2026-12-15)
 
@@ -334,7 +352,8 @@ Not stored in any file under `Documents\Black Desert` (`observed` 2026-12-15: se
   characters: [skill-classes.md](../skill-classes.md).
 - Whether a `ShortcutKey` block of version 14 means the same as one of
   version 15. Its lines have the same attributes; the app reads only 15.
-- Which in-game preset slot each `UISettingPresetN` is.
+- What a preset looks like in the file when nothing was ever saved to it: all
+  three of the owner's hold a layout.
 - Which entry, if any, is the HP bar, and what `Index` 3, 86, 87, 138 are.
 - The full list of elements the Edit UI cannot hide (four known: `Index` 9,
   114, 123, 141), and what `Index` 114, 123 and 141 are by name.
