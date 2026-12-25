@@ -298,7 +298,7 @@ game's files. Timing skills from recordings (S23, S24) does not read them.
   to a point where they are free.
 - We only follow a skill's automatic path. Held keys, extra presses and
   Black Spirit's Rage are not covered.
-- Frame sheets of other classes exist (S66, found 2026-12-25) and are not used
+- Frame sheets of other classes exist (S71, found 2026-12-25) and are not used
   here: [community-dps-sheets.md](community-dps-sheets.md). Searching for tests
   of attack speed levels on PC gave nothing usable beyond S01, S18 and S28.
 

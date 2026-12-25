@@ -147,6 +147,10 @@ and not a to-do list.
   videos, forum posts.
 - When two sources disagree, record both and the reason you chose one.
 - Quote sparingly; summarize and link.
+- Record every video, used or only waiting, in
+  [`docs/research/videos.md`](docs/research/videos.md) with its creator: a
+  page will thank them. How to read one that shows the DPS meter:
+  [`docs/research/damage/reading-footage.md`](docs/research/damage/reading-footage.md).
 
 ## Interface work
 

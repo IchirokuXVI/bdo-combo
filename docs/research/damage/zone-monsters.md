@@ -55,8 +55,9 @@ layout is not this one.
 | [BDO PvE Damage](https://docs.google.com/document/d/1ikkAhwMTdrz1Z7PMuzRBjyGttrk20eFdMTstMTOunqo/), a document of a testing group, about August 2022 to February 2023 | no list of HP. It says Codex's damage reductions match what the group measured in the game, except for monsters changed or added later, and brings them up to date with the patch notes, as below | supports the dating of Codex below |
 | [Its sheet of zones](https://docs.google.com/spreadsheets/d/1mTPUGVLvp-yaZPSQMHEQ9kOY5DV-NlKsyvAvqtOktPM/) and [data](https://github.com/honuamea/bdo_grindspot_data), last changed 2023-02-26 | HP of Black Shrine bosses only; no Edania | none |
 | [Official forum, analyzer results of 32 class specs](https://www.naeu.playblackdesert.com/en-us/Forum/ForumTopic/Detail?_topicNo=77441&_page=1), 2026-08-23; the same test in Korean, [Arca Live](https://arca.live/b/blackdesert/179016961), 2026-08-05 | DPS on a scarecrow for 30 s, no monster of a zone | none for HP |
+| Footage of Event Horizon, Magaia Temple and Aresion Temple with the analyzer and the loot log on screen | the damage of each pack and how many monsters it had | **the HP of its monsters**: "From the analyzer", below |
 | Footage of a pack being killed | the HP bar and the time, so a rough HP ("From footage", below) | a check of the size only |
-| Web searches in English, Korean, Japanese, Portuguese and Spanish, 2026-12-25 | no sheet or post with the HP of an Edania monster, and no footage of grinding with the analyzer open. Reddit could not be searched | none |
+| Web searches in English, Korean, Japanese, Portuguese and Spanish, 2026-12-25 | no sheet or post with the HP of an Edania monster. Reddit could not be searched | none |
 
 ### Time limits in Edania 2
 
@@ -71,7 +72,182 @@ time for anyone who clears them. `community`, read 2026-12-25.
 | Scales of Judgment | phase 2: 3 groups; the time is not said | [Migdelta](https://migdelta.com/guides/grind-scales-of-judgment) |
 | Aresion Temple | none | [Migdelta](https://migdelta.com/guides/grind-aresion-temple) |
 
+### From the analyzer
+
+How it is read, step by step, with the scripts: [`reading-footage.md`](reading-footage.md).
+The readings: [`meter-readings/`](meter-readings/). The videos and who made them:
+[`../videos.md`](../videos.md). The DPS of each player:
+[`dps-from-footage.md`](dps-from-footage.md).
+
+| spot | monster | HP | how sure |
+|---|---|---|---|
+| Magaia Temple | Sinners, average of a pack | about 2.48 million | 8 packs, 3 counted |
+| Aresion Temple | normal monsters, average of a wave | about 16.3 million | 5 whole waves, 4 counted; the flame's part is an estimate |
+| Aresion Temple | Core of Evil, the flame | about 8.5 million (7 to 10) | from its health bar |
+| Aresion Temple | the tougher ones of phase 2 | at least 12 million | what is left over; see below |
+| Event Horizon | normal (Despair-Consumed) | about 12.4 million | 2 clips |
+| Event Horizon | elite (Despairbringer) | about 32.9 million | 2 clips, fewer packs |
+
+### From the analyzer: Event Horizon
+
+| monster | HP | from |
+|---|---|---|
+| normal (Despair-Consumed) | **about 12.4 million** | packs of 6 to 8 with no elite, in two clips |
+| elite (Despairbringer) | **about 32.9 million** | what is left of the packs with elites |
+
+Source: Aru, "BDO Event Horizon Rotation Comparison",
+<https://www.youtube.com/watch?v=FVfFcyr4Qzg>, 2026-09-28, after the HP +100% of
+2026-08-27. Five clips side by side; two were read, one value a second (`measured`,
+2026-12-25): the one at the bottom right (3 minutes) and at the top left (2 minutes).
+
+- The analyzer shows the average DPS and whole seconds. DPS x seconds is the damage
+  dealt so far. It stops between packs: 6,632,779 x 15, 6,218,231 x 16 and 5,852,452.5
+  x 17 are all 99.4917 million.
+- The loot log has one line for each kill, x4, x6 or x8, and x16 for an elite.
+
+| clip | pack | damage, millions | kills | gives |
+|---|---|---|---|---|
+| bottom right | 1 | 99.49 | 8, counted | 12.44 each |
+| bottom right | 2 | 74.48 | 6, counted | 12.41 each |
+| bottom right | 3 | 140.24 | 6 and 2 elites, counted | 32.9 for an elite |
+| bottom right | 4, 5 | 74.50, 74.51 | 6, not counted | 12.42 each |
+| bottom right | 6, 7 | 86.59, 98.72 | 7 and 8, not counted | 12.37, 12.34 each |
+| top left | 1 | 74.30 | 6, counted | 12.38 each |
+| top left | 2, 3 | 74.21, 140.17 | not counted | as packs 2 and 3 above |
+
+Packs of the same size agree within 0.4%, so the analyzer hardly counts damage beyond
+the HP. Two later sums also fit: 115.97 is 4 and 2 elites, 82.67 is 4 and 1 elite.
+
+### The blessing of the three hardest spots
+
+Aresion Temple, Scales of Judgment and Event Horizon have a buff from an NPC at the
+spot that multiplies the damage to their monsters. **About x4** today (`unverified`:
+one player's words, and our own checks here and under Aresion Temple).
+
+| what | value | source |
+|---|---|---|
+| Names | Blessing of Crimsonflare, of Everlight, of Voidreach; 2 hours | the game's files, buffs 46005 to 46007 |
+| Displayed AP needed | 413, 413, 418 | [Migdelta](https://migdelta.com/guides/grind-aresion-temple), RaiseYourChicken (below), owner for 418 |
+| Its size in the files | not there: the buff names entry 67, 68 or 69 of a list the client does not have | buff type 180 of `buff.dbss`, client 3554 |
+| Its size | without it "around a fourth of the damage" at Aresion; at Event Horizon almost none | RaiseYourChicken, [Aresion](https://www.youtube.com/watch?v=9BQkF7dosIw), 2026-10-12, and [Event Horizon](https://www.youtube.com/watch?v=Vdv6AWKnlvg), 2026-11-09 |
+| Another view | the attack is doubled | a player on [Inven](https://www.inven.co.kr/board/black/3583/2024337), 2026-10-12. May mean the doubling of the next row |
+| Change | its extra damage x2, and the HP of the monsters x2 with it | [official, 2026-08-27](https://www.naeu.playblackdesert.com/en-US/News/Detail?groupContentNo=10514&countryType=en-US) |
+| Side effect | "buff effects targeting specific monsters will not activate" while it is up. Which ones is not said; a draught against Edania monsters may be one | its text in the game |
+
+Event Horizon also gives, from the purple stars, critical damage +20% for 2 minutes with
+less DP (buff 46011).
+
+**Checked against our formula** (`computed`, one-off, 2026-12-25). The player shows 2,695
+AP. An elite went from full to dead in about 10.5 s: 3.1 million a second. C1 of
+Succession Ninja on one monster, with that AP:
+
+| setup | million a second | with x4 |
+|---|---|---|
+| the app's default stats | 0.46 | 1.8 |
+| every hit a critical and from behind, best lightstones, monster DP -20 | 0.61 | 2.4 |
+| and Black Spirit's Rage and the class buff all the time | 0.65 | 2.6 |
+| and critical damage +20% of the stars | 0.70 | 2.8 |
+
+So the formula with x4 comes within about 10 to 15% of the video, and without it misses
+by more than four times. The player's class is not known, so this does not prove the
+formula or the x4. Normal monsters lost about 1 million a second, from the first hit on
+a pack to the last: that counts the gathering too.
+
+The app does not count this buff: in these three spots its damage in hit points is about
+a quarter of the real one. DPS in %/s and the order of combos do not change.
+
+### From the analyzer: Magaia Temple
+
+**About 2.48 million HP for each monster of a normal pack**, as an average: a pack
+mixes several kinds of Sinner, and their HP was not told apart. The Priest of the End
+and the Knights were not measured.
+
+Source: RedCore - Archive, Succession Lahn, <https://www.youtube.com/watch?v=Zfc_tN-xvy4>,
+2026-08-29, 2,276 AP in the title. Read one value a second for the first 2.5 minutes of
+the analyzer (`measured`, 2026-12-25), in the same way as Event Horizon.
+
+- Eight packs in a row, in millions: 22.33, 22.47, 22.33, 22.20, 22.27, 22.29, 22.24,
+  22.28.
+- 9 kills in the loot log in each of the three packs counted (1, 2 and 7).
+- The average on the analyzer is 1.33 million a second after 2:29 and 1.27 million
+  after 14:29, walking included. From the first hit on a pack to the last it is 1.7 to
+  2.5 million, 2.1 on average: 0.19 to 0.28 million on each of the 9, 0.23 on average.
+
+**No blessing is needed there.** The three buffs above name Aresion Temple, Scales of
+Judgment and Event Horizon only, and neither the guide nor the official notes ask for
+one at Magaia. It does have short effects of its own, from the game's files and the
+[guide](https://migdelta.com/guides/grind-magaia-temple):
+
+| effect | gives | when |
+|---|---|---|
+| Unbroken Oath (buff 44203) | extra damage to the monsters there, size not in the files; 1 minute | one of the forms of the third phase ([official, 2026-09-03](https://www.naeu.playblackdesert.com/en-US/News/Detail?groupContentNo=10550&countryType=en-US)), not in the packs measured |
+| buffs 44206 and 44207 | critical damage +5% or back attack damage +5%; 20 s | when a Knight leaves |
+| Purifying Sacred Power (buff 44205) | the monsters' DP -100; 10 s | not known, so it may have been up in these packs |
+
+**Checked against our formula** (`computed`, one-off, 2026-12-25): the best 10 s combo a
+search found for Succession Lahn with the app's own method, on one monster of Magaia
+Temple, add-ons always up, no multiplier. The analyzer gives 0.19 to 0.28, on average 0.23.
+
+| setup | AP 2,276 | AP 2,318, as shown in the fight |
+|---|---|---|
+| typical stats | 0.18 | 0.22 |
+| every hit a critical and from behind, best lightstones | 0.22 | 0.26 |
+| typical stats, Rage and the class buff all the time | 0.26 | 0.30 |
+| both of the last two | 0.31 | 0.36 |
+
+So the formula is of the right size with no multiplier. The combo is not the one the
+player used, which was not read.
+
+### From the analyzer: Aresion Temple
+
+Source: RedCore - Archive, Succession Lahn, <https://www.youtube.com/watch?v=oWfP--8dw0c>,
+2026-10-10: the same player and class as Magaia Temple, six weeks later, and after the HP
++100% of 2026-08-27. The top left shows 2,512 to 2,554 AP in the fight. The first round of
+the spot was read, one value a second (`measured`, 2026-12-25).
+
+| phase of the round | analyzer | what it is | damage, millions |
+|---|---|---|---|
+| 1 | 0:04 to 3:01 | 8 waves of 9 monsters and a flame, the Core of Evil | 1,244.7: 155.6 a wave |
+| 2 | 3:06 to 4:41 | 4 waves of 5 tougher monsters and 9 normal ones, no flame | 833.1: 208.3 a wave |
+| 3 and 4 | 4:45 to 9:03 | waves with the flame again, then waves as in phase 2 | 1,825.6 |
+| 5 | about 2 minutes | monsters run into the brazier: they drop loot, but the analyzer counts nothing | 0 |
+
+- The first five waves, in millions: 155.9, 155.3, 154.4, 156.4, 156.8. Waves 6 to 8 ran
+  into each other. 9 kills in the loot log in each of waves 1 to 4.
+- **The flame**: at the start of a wave only the flame is hit. Its bar against the
+  damage dealt gives 7 to 10 million, on three flames.
+- **A normal monster**: (155.6 - 8.5) / 9 = 16.3 million; 16.2 to 16.5 with a flame of 10
+  or 7.
+- **The tougher ones** drop about 5 times the loot (20 to 30 against 4 to 6). Phase 2
+  leaves (208.3 - 147.1) / 5 = 12 million for each, which is less than a normal one. So
+  part of the HP is probably lost in a way the analyzer does not count: 12 million is the
+  least it can be.
+- The waves of phase 3 that could be told apart are lower, 120 to 142 million. A player
+  on [Inven](https://www.inven.co.kr/board/black/3583/2024337) says its monsters explode
+  when they die, which would take HP from the others in the same way.
+- He starts the analyzer again after each round. The first round ended at 3,903.4
+  million: 7.2 million a second while there was something to hit.
+
+**The size of the blessing.** A normal monster lost 1.2 to 1.5 million a second, 1.34 on
+average, from the first hit on the monsters of a wave to the last. The formula for the
+same class, as for Magaia Temple (`computed`, one-off, 2026-12-25,
+[`footage_formula.mjs`](../../../scripts/research/footage_formula.mjs)):
+
+| setup, 2,532 AP | million a second | times missing |
+|---|---|---|
+| typical stats | 0.26 | 5.1 |
+| every hit a critical and from behind, best lightstones | 0.31 | 4.3 |
+| typical stats, Rage and the class buff all the time | 0.31 | 4.4 |
+| both of the last two | 0.37 | 3.7 |
+
+The same comparison at Magaia Temple misses nothing, so what is missing here is the
+blessing: **between x3.7 and x5**, which agrees with the "fourth of the damage" of the
+other player. Not counted: the flame knocks the monsters down when it breaks, so more of
+the hits are down attacks than at Magaia.
+
 ### From footage: Magaia Temple
+
+An earlier and rougher estimate, kept as a check: 2.48 million is inside its range.
 
 Leistar, Succession Ninja, [video of 2026-08-28](https://www.youtube.com/watch?v=LjldTAspD4I)
 (S25), from 1:27. The HP bar at the top was read every 0.1 s (`measured`,

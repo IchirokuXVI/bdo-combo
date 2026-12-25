@@ -2,7 +2,7 @@
 
 Checked: 2026-12-25. Region: NA/EU; some tabs are of the Global Lab (`GL`).
 Patch: each tab has its own date, in the table below. Sources: S03 (the
-summary) and S66 (the class sheets it links to), in [sources.md](sources.md).
+summary) and S71 (the class sheets it links to), in [sources.md](sources.md).
 
 What it is for: a reference to look things up in and to compare our figures
 with. The owner decided on 2026-12-25 that the combos are **not** imported into
