@@ -100,6 +100,12 @@ The parts used so far. The same creator usually keeps the same layout:
 | Zfc_tN-xvy4, RedCore, for the script | NUM [997, 593, 80, 11.5], TIM [1006, 610, 60, 12.5] | as above | as above | as above |
 | MYfUPkUKUIE and DhbYqZECbvw, Kslpx, 1920 wide | NUM [1019, 168.7, 63, 12], TIM [1019, 182.6, 63, 12] | [0, 500, 250, 112] | [560, 5, 170, 45] | [0, 0, 170, 30] |
 | zvdtyaExasA, Netherax, 2560 wide | NUM [947.5, 206, 64, 13], TIM [955, 221.5, 50, 12]; skill names in [845, 285, 140, 60] | none | not kept | not kept |
+| eL08l_8HCjc, RedCore, 2560 wide | as Zfc_tN-xvy4 | [16, 358, 248, 327] | not kept | [0, 0, 170, 30] |
+| lw3OejEx9kw, RedCore, 2560 wide | NUM [1041, 591, 80, 11.5], TIM [1050, 608, 60, 12.5]; counter of kills in [440, 95, 400, 60] | [16, 358, 248, 327] | not kept | [0, 0, 170, 30] |
+| BqxeGlQDDMA, CooGe, 1920 wide | NUM [971, 610, 78, 16.5], TIM [971, 628.5, 78, 17] | [0, 360, 250, 340] | not kept | [0, 0, 170, 30] |
+| Jl3OV2hyMRM, ryouomoi, 1920 wide | NUM [1116.5, 597.5, 83, 12.5]; the time by eye: video minus 44 | none | [560, 5, 170, 45] | [0, 0, 170, 30] |
+| exy6ZnVpvwE, Kslpx, 1920 wide, whole window | NUM [921, 191, 70, 13], TIM [1060, 191, 46, 13] | none | [560, 5, 170, 45] | not readable |
+| BHOVpDbw2pI, Kslpx, 1920 wide, whole window, after 2:18 | NUM [837, 128, 68, 13], TIM [977, 128, 46, 13] | none | not kept | not readable |
 | FVfFcyr4Qzg, bottom right clip, 2560 wide | [1224, 443, 39, 18] | [747, 663, 100, 54] | [895, 361, 130, 22] | not kept |
 | FVfFcyr4Qzg, top left clip | [582, 84, 39, 18] | [122, 303, 100, 56] | not kept | [0, 0, 320, 115], a wide view |
 
@@ -218,7 +224,13 @@ estimate it in the next step.
 Checked 2026-12-25, because the damage seemed not exact enough. It is right: between packs
 the product stands still to 5 or 6 digits, and packs of the same size agree within 1% in
 different videos, classes and months. The DPS moves in steps of 0.5 (0.25 under 4 million),
-which is far too little to matter. What does make a pack come out wrong:
+which is far too little to matter.
+
+The game says the same: with its whole window open the analyzer also shows the damage dealt.
+In exy6ZnVpvwE, after 60:06, it shows 4,288,958,97x and DPS x seconds gives 4,288,958,731, the
+same to 7 digits. When a video has that window open, prefer its damage to the product.
+
+What does make a pack come out wrong:
 
 | what | how much |
 |---|---|

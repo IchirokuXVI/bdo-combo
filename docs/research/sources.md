@@ -99,6 +99,12 @@ Every video, used or waiting, with its creator's channel: [`videos.md`](videos.m
 | S82 | "Black Desert 2026 09 09, Pre Spot Nerf 1 HR, Magaia Temple, 3459 Kill 17.7k" | Kslpx | Published 2026-09-09 | E | https://www.youtube.com/watch?v=DhbYqZECbvw | The same player and gear one day before |
 | S83 | "BDO, Magaia Temple Spot Guide & Grind 15034 (L2), Awakening Maehwa 2405 AP" | Netherax | Published 2026-10-02 | E | https://www.youtube.com/watch?v=zvdtyaExasA | The same with another class; skill names on screen; what the spot asks of a class |
 | S84 | "BDO, Magaia Temple Spot Guide & Grind 15020 (L2), Succession Maegu 2354 AP" | Netherax | Published 2026-09-11 | E | https://www.youtube.com/watch?v=KLUKXxo7oFg | Average DPS of another class at Magaia Temple; skill names on screen |
+| S85 | "BDO, Lahn Succession, Hermesia Castle 6 AFK, 2.570+ Kill, Marni, 2224 AP" | RedCore - Archive | Published 2026-08-27 | E | https://www.youtube.com/watch?v=eL08l_8HCjc | Monster HP and DPS at Hermesia, with the loot log on screen |
+| S86 | "Hermesia Inner Castle - 17.7k, h Yellow NO Agris - Awakening Nova" | ryouomoi | Published 2026-08-21 | E | https://www.youtube.com/watch?v=Jl3OV2hyMRM | The same with another class; how to use the Overseers and Porters |
+| S87 | "Black Desert 2026 09 09, Suc Berserker, Hermesia Castle, 2727 Kill 17.3k TL" | Kslpx | Published 2026-09-09 | E | https://www.youtube.com/watch?v=exy6ZnVpvwE | The same with another class; the analyzer's whole window, with the damage dealt |
+| S88 | "BDO Ranger Awk PVE 401+1AP (total 2119), Temple of Aphrodon, Yellow LS 1426" | CooGe 咕雞 | Published 2026-08-13 | E | https://www.youtube.com/watch?v=BqxeGlQDDMA | Monster HP and DPS at Aphrodon Temple, with the loot log on screen; combo in the description |
+| S89 | "Lahn Succession, Aphrodon Temple, 2.8k+ Kill, Marni, Capped AP" | RedCore - Archive | Published 2026-09-06 | E | https://www.youtube.com/watch?v=lw3OejEx9kw | The same with another class; a counter of the player's kills on screen |
+| S90 | "Black Desert 2026 09 09, Succ Berserker, Aphradon, 2669 kill 14.7 TL LS2 on" | Kslpx | Published 2026-09-09 | E | https://www.youtube.com/watch?v=BHOVpDbw2pI | The same with another class |
 
 ## Opened and not used
 

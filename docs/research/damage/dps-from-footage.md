@@ -26,6 +26,12 @@ gives for the same class, AP and combo. All `measured`; the videos are in
 | DhbYqZECbvw | 2026-09-09 | Berserker | Succession | as the row above | Magaia Temple, before the change | 6:22, and at 60 min | 1.85 after 60:03 | 2.0 to 3.6 | 0.22 to 0.40 | not read |
 | zvdtyaExasA | 2026-10-02 | Maehwa | Awakening | 2,405 | Magaia Temple | 8:56, one round, and at 60 min | 1.64 after 60:28 | 2.2 to 4.1 | 0.25 to 0.46 | below |
 | KLUKXxo7oFg | 2026-09-11 | Maegu | Succession | 2,354 | Magaia Temple, after the change | now and then | 1.63 after 60:42; 1.51 after 5:11 | not read | not read | below |
+| eL08l_8HCjc | 2026-08-27 | Lahn | Succession | 2,224 | Hermesia | 7:05, and to 66 min now and then | 1.05 after 65:52 | 1.4 to 1.8 | 0.13 to 0.16 | not read |
+| Jl3OV2hyMRM | 2026-08-21 | Nova | Awakening | 2,290 to 2,320 | Hermesia | 8:38, and to 60 min now and then | 1.22 after 60:10 | 1.6 to 2.3 | 0.14 to 0.20 | not read |
+| exy6ZnVpvwE | 2026-09-09 | Berserker | Succession | not readable; over the spot's cap (title) | Hermesia | 8:45, and to 60 min now and then | 1.19 after 60:06 | 1.5 to 2.2 | 0.14 to 0.20 | not read |
+| BqxeGlQDDMA | 2026-08-13 | Ranger | Awakening | 2,119; 2,137 to 2,149 in the fight | Aphrodon Temple | 10:02, and to 60 min now and then | 0.90 after 59:53 | 1.5 to 2.6 | 0.15 to 0.26 | below, the same as in his other videos |
+| lw3OejEx9kw | 2026-09-06 | Lahn | Succession | 2,331 to 2,353 | Aphrodon Temple | 8:38 | 1.17 after 8:38 | 1.2 to 2.4 | 0.12 to 0.24 | not read |
+| BHOVpDbw2pI | 2026-09-09 | Berserker | Succession | not readable; over the spot's cap (title) | Aphrodon Temple | 1:42 to 9:55, and to 60 min now and then | 0.99 after 60:03 | 1.6 to 2.4 | 0.16 to 0.24 | not read |
 
 - **Average DPS** is what the analyzer shows: walking and waiting count.
 - **On a pack** is from the first hit on a pack to the last, on all its monsters together.

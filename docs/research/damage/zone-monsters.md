@@ -81,6 +81,10 @@ The readings: [`meter-readings/`](meter-readings/). The videos and who made them
 
 | spot | monster | HP | how sure |
 |---|---|---|---|
+| Aphrodon Temple | normal monsters, average of a pack | about 2.1 million | 3 videos, 3 classes; the kills counted by the game |
+| Aphrodon Temple | the weak ones that come in between | about 0.2 million | 1 video, 2 groups counted |
+| Hermesia | average of a pack, the Overseer included | about 2.45 million | 3 videos, 3 classes; 1 pack counted |
+| Hermesia | boss (Markthanan's Daughter) | about 10 to 11 million | 3 fights in 3 videos |
 | Magaia Temple | Sinners, average of a pack | about 2.48 million | 3 classes, 4 videos, before and after the change of September; 3 packs counted |
 | Magaia Temple | boss (Priest of the End) | about 20.6 million | 1 fight, 2026-08-29 |
 | Aresion Temple | normal monsters, average of a wave | about 16.4 million | 4 videos, 4 classes; the flame's part is an estimate |
@@ -358,6 +362,47 @@ Every kill gives loot to each member, so one player's loot counts the kills of a
 
 `computed` from the readings. The elites, the Priests of the End and Elion were not told apart.
 Seen from another side, a group does about 20 to 23 million a second here.
+
+### From the analyzer: Hermesia
+
+**A pack takes about 27 million, in all three videos, whatever the class.** The one pack counted
+in the loot log has 11 kills, so about **2.45 million each on average**. One of the eleven gave
+x10 and is taken as the Overseer; his HP was not told apart, so he may have more and the others
+less.
+
+| video | class | read | packs killed in full, million | average after an hour, million |
+|---|---|---|---|---|
+| [RedCore](https://www.youtube.com/watch?v=eL08l_8HCjc) (S85), 2026-08-27 | Lahn, Succession | 7:05 | 26.1 to 27.6; two together 53.7 | 1.05 |
+| [ryouomoi](https://www.youtube.com/watch?v=Jl3OV2hyMRM) (S86), 2026-08-21 | Nova, Awakening | 8:38 | 26.5 to 27.4 | 1.22 |
+| [Kslpx](https://www.youtube.com/watch?v=exy6ZnVpvwE) (S87), 2026-09-09 | Berserker, Succession | 8:45 | 26.5 to 28.3; two together 53.8 | 1.19 |
+
+- **Many packs take less, 17 to 24 million**: the Porters explode and kill others
+  ([Migdelta](https://migdelta.com/guides/grind-hermesia-inner-castle)), and that damage is not
+  the player's. So do not divide the damage of an hour by the monsters in the game's report:
+  that gives 1.6 million.
+- **Markthanan's Daughter: 10.0 million** in the Berserker's video, where her name shows and her
+  bar goes from full to empty (1:31 to 1:47). The slow stretch at the same place of the round
+  takes 11.1 million for the Nova and about 12 for the Lahn, perhaps with other monsters hit.
+- Markthanan's Servant, the dragon, was not measured: other monsters are hit at the same time.
+
+### From the analyzer: Aphrodon Temple
+
+**A pack is 10 monsters and takes about 21 million: 2.1 million each.** This is the surest of
+the counts: the Lahn's video has the game's own counter of kills on screen, and it goes up by
+exactly 10 from pack to pack, ten times in a row.
+
+| video | class | read | packs, million | average after an hour, million |
+|---|---|---|---|---|
+| [CooGe](https://www.youtube.com/watch?v=BqxeGlQDDMA) (S88), 2026-08-13 | Ranger, Awakening | 10:02 | 20.7 to 22.9, most 20.8 to 21.7 | 0.90 |
+| [RedCore](https://www.youtube.com/watch?v=lw3OejEx9kw) (S89), 2026-09-06 | Lahn, Succession | 8:38 | 20.3 to 23.1, most 20.6 to 21.5 | not known |
+| [Kslpx](https://www.youtube.com/watch?v=BHOVpDbw2pI) (S90), 2026-09-09 | Berserker, Succession | 1:42 to 9:55 | 20.0 to 24.0, most 20.5 to 21.7 | 0.99 |
+
+- Now and then about 18 weak monsters come at once, 3.4 to 3.9 million for all of them, so
+  about **0.2 million each**. The game's report counts them too, so do not divide by it.
+- The Ranger's and the Lahn's packs are the same, though he has 2,140 AP and the Lahn 2,340.
+- The monsters are Goldfield Harvesters, Keepers and Tillers. Their HP was not told apart.
+- The last video is of the day before the [change of 2026-09-10](https://www.naeu.playblackdesert.com/en-US/News/Detail?groupContentNo=10577&countryType=en-US).
+  No video read is later.
 
 ### From footage: Magaia Temple
 
