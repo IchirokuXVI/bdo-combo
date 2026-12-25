@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Message } from '../Message/Message.tsx'
+import { InfoPoint } from '../InfoPoint/InfoPoint.tsx'
 import styles from './Card.module.scss'
 
 export type CardNumber = {
@@ -7,6 +7,10 @@ export type CardNumber = {
   value: string
   /** What it counts, such as "DPS (%/s)" or "Skills". */
   label: string
+  /** The label in full for screen readers, when `label` is cut short: "Attack speed needed". */
+  fullLabel?: string
+  /** A problem with it: a warning icon beside it, named `label`, with these details. */
+  warning?: { label: string; title: string; lines: readonly string[] }
 }
 
 export type CardProps = {
@@ -22,13 +26,14 @@ export type CardProps = {
   problem?: { what: string; fix: string }
   /** The numbers at the bottom, in order. */
   numbers?: readonly CardNumber[]
-  /**
-   * A short message under the numbers when the user's attack speed does not
-   * fit the combo (mock 112): "Too fast for this combo." and "You have 75%.".
-   */
-  speed?: { what: string; detail: string }
-  /** The card's buttons, right of the numbers, such as Save. */
+  /** The card's buttons, such as Save. */
   actions?: ReactNode
+  /**
+   * `beside`: right of the numbers, for one or two short buttons. Nothing on
+   * the card wraps, so every card in a grid has the same size (mock 137).
+   * `under`: on a line of their own, for more or longer ones.
+   */
+  buttons?: 'beside' | 'under'
   /** The page the card opens, from its picture ("Open <name>") and its name. */
   href?: string
   /**
@@ -53,8 +58,8 @@ export function Card({
   characters,
   problem,
   numbers = [],
-  speed,
   actions,
+  buttons = 'under',
   href,
   arrangement = 'tile',
   current = false,
@@ -63,6 +68,7 @@ export function Card({
     <article
       className={[
         styles.card,
+        styles[buttons],
         arrangement === 'row' && styles.row,
         current && styles.current,
       ]
@@ -101,21 +107,31 @@ export function Card({
             <dl className={styles.numbers}>
               {numbers.map((number) => (
                 <div key={number.label} className={styles.number}>
-                  <dt className={styles.numberLabel}>{number.label}</dt>
-                  <dd className={styles.numberValue}>{number.value}</dd>
+                  <dt className={styles.numberLabel}>
+                    {number.fullLabel ? (
+                      <>
+                        <span className={styles.readerOnly}>{number.fullLabel}</span>
+                        <span aria-hidden="true">{number.label}</span>
+                      </>
+                    ) : (
+                      number.label
+                    )}
+                  </dt>
+                  <dd className={styles.numberValue}>
+                    {number.warning ? (
+                      <InfoPoint kind="warning" {...number.warning}>
+                        {number.value}
+                      </InfoPoint>
+                    ) : (
+                      number.value
+                    )}
+                  </dd>
                 </div>
               ))}
             </dl>
           )}
           {actions && <div className={styles.actions}>{actions}</div>}
         </div>
-        {speed && (
-          <div className={styles.speed}>
-            <Message kind="information" title={speed.what}>
-              {speed.detail}
-            </Message>
-          </div>
-        )}
       </div>
     </article>
   )

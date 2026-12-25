@@ -48,3 +48,38 @@
   max-width: calc(100vw - 2 * var(--space-32) - 2 * var(--line-1));
   padding-top: var(--space-4);
 }
+
+// Beside a value: the icon alone takes room. What can be pressed is 44 px
+// wide and reaches down to the details, so the pointer can move onto them.
+.warning {
+  position: static;
+  gap: var(--gap-warning, var(--space-8));
+
+  .button {
+    position: relative;
+    width: var(--icon-control);
+    height: var(--icon-control);
+    color: var(--color-text);
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: calc((var(--icon-control) - var(--height-pressable)) / 2);
+      right: calc(-1 * var(--space-8));
+      bottom: calc(-1 * var(--space-32));
+      width: var(--height-pressable);
+    }
+
+    &:focus-visible {
+      outline-offset: var(--line-2);
+    }
+  }
+
+  .details {
+    width: var(--width-details-card);
+    max-width: 100%;
+    white-space: normal;
+    // Not those of the value it is beside.
+    font: var(--weight-400) var(--text-16) / 1.5 var(--font-text);
+  }
+}

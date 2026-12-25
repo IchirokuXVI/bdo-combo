@@ -8,7 +8,7 @@ import type {
 import type { CardNumber } from '../components/Card/Card.tsx'
 import type { BrowseItem } from '../pages/Browse/BrowsePage.tsx'
 import { CLASS_PASSIVES } from './classPassives.ts'
-import { scoreWith, speedMessage, speedsText, type ScoredCombo } from './comboFigures.ts'
+import { scoreWith, shortSpeedsText, speedMessage, type ScoredCombo } from './comboFigures.ts'
 import { parseSeq, type ComboInput } from './dpsMethod.ts'
 import { givesText } from './format.ts'
 import { methodDataOf } from './gameMethod.ts'
@@ -117,7 +117,7 @@ function buffName(source: ComboSource, seq: string, code: string): string {
 
 /**
  * The message when the user's attack speed does not fit a combo (mock 112;
- * 0058, point 15): `detail` for the combo's own page, `short` for a card.
+ * 0058, point 15): `detail` for the combo's own page, `lines` for a card.
  */
 export function speedNote(source: ComboSource, entry: ComboInput, scored: ScoredCombo) {
   return speedMessage(scored, {
@@ -135,8 +135,10 @@ export function comboNumbers(figures: {
   dps?: number
   duration?: number
   skills: number
-  /** "Up to 50%", as `speedsText` writes it. */
+  /** "≤43%", as `shortSpeedsText` writes it. */
   attackSpeed?: string
+  /** Why the user's attack speed does not fit, for the icon beside it. */
+  warning?: CardNumber['warning']
 }): CardNumber[] {
   const numbers: CardNumber[] = []
   if (figures.dps !== undefined) {
@@ -147,7 +149,12 @@ export function comboNumbers(figures: {
   }
   if (numbers.length === 0) numbers.push({ value: String(figures.skills), label: 'Skills' })
   if (figures.attackSpeed !== undefined) {
-    numbers.push({ value: figures.attackSpeed, label: 'Attack speed needed' })
+    numbers.push({
+      value: figures.attackSpeed,
+      label: 'Atk speed',
+      fullLabel: 'Attack speed needed',
+      warning: figures.warning,
+    })
   }
   return numbers
 }
@@ -211,10 +218,13 @@ export function browseItems(
             dps: score?.dps,
             duration: score?.duration,
             skills: skillCount(entry.seq),
-            attackSpeed: speedsText(scored?.speeds),
+            attackSpeed: shortSpeedsText(scored?.speeds),
+            warning: note && {
+              label: 'Attack speed does not fit',
+              title: note.what,
+              lines: note.lines,
+            },
           }),
-          // 0058, point 15: on a card only the first words and the user's attack speed.
-          ...(note && { speed: { what: note.what, detail: note.short } }),
         }
       })
   })
@@ -233,8 +243,8 @@ export function browseItems(
       layoutName: layout.name,
       miniature: miniature(layout),
       numbers: [
-        { value: String(used(layout.cd)), label: 'Cooldown slots' },
-        { value: String(used(layout.qs)), label: 'Quick slots' },
+        { value: String(used(layout.cd)), label: 'Cooldown', fullLabel: 'Cooldown slots' },
+        { value: String(used(layout.qs)), label: 'Quick', fullLabel: 'Quick slots' },
       ],
     }),
   )
