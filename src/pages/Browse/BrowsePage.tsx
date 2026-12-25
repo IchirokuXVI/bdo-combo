@@ -43,6 +43,8 @@ export type BrowseItem = {
   /** What the miniature shows, or `null` for a combo with no layout. */
   miniature: MiniatureLayout | null
   numbers: readonly CardNumber[]
+  /** The user's attack speed does not fit the combo (mock 112): "Too fast for this combo.", "You have 75%.". */
+  speed?: { what: string; detail: string }
   /** A combo's DPS (`%/s`) and duration (s), for the order; none when not worked out. */
   dps?: number
   duration?: number
@@ -176,6 +178,7 @@ export function BrowsePage({
                     <LayoutMiniature layout={item.miniature} label={item.layoutName ?? ''} />
                   }
                   numbers={item.numbers}
+                  speed={item.speed}
                   href={item.href}
                   actions={
                     <>

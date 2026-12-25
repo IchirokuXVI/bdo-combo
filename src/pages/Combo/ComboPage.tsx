@@ -80,6 +80,10 @@ export type PageCombo = {
   figures: Figures
   /** "2 skills have no timings. They add no time and no damage.", when some steps have none. */
   untimed?: string
+  /** The line under the figures: the zone, or the custom DP, and the AP used (decision 0058, point 9). */
+  line?: string
+  /** The user's attack speed does not fit the combo (mock 112): the words in bold, then the sentence. */
+  speed?: { what: string; detail: string }
 }
 
 /** The layout shown on the page. */
@@ -525,7 +529,7 @@ export function ComboPage({
   const comboTab = combo ? (
     <div className={styles.stack}>
       <div className={styles.figuresRow}>
-        <ComboFigures figures={combo.figures} />
+        <ComboFigures figures={combo.figures} line={combo.line} speed={combo.speed} />
         <Button kind="other" onClick={() => setAsking('combo')}>
           <StableLabel options={CHANGE_LABELS} value="Change combo" />
         </Button>

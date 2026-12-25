@@ -12,7 +12,7 @@ const figures = (id: string) => comboPageData('ninja-succession', id)!.combo!.fi
 
 const meta = preview.meta({ component: ComboFigures })
 
-/** 104,121 %/s over 9.71 s, 1,011,503% in 21 skills. */
+/** C1 with the default parameters: 110,910 %/s over 9.12 s, up to 50%. */
 export const C1 = meta.story({ args: { figures: figures('C1') } })
 
 /** A community combo has its timings off: total damage without buffs, and skills. */

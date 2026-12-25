@@ -1,16 +1,26 @@
 // The rules of the combo builder (app-screens.md, "Combo builder"; decisions
 // 0016 and 0039): how a combo is changed, where waits are written, and what
 // each row of the lists says. Plain functions over the data files, no
-// screen. Every figure and every check comes from `scoreCombo`.
+// screen. Every figure and every check comes from `scoreCombo`; with the
+// user's parameters, through `comboFigures.ts` (decision 0058).
+import {
+  methodOptions,
+  scoreWith,
+  type BuilderOptions,
+  type ScoredClass,
+  type ScoredCombo,
+} from './comboFigures.ts'
 import {
   FRAME_RATE,
   MARGIN,
   scoreCombo,
   type ComboBreak,
+  type ComboInput,
   type ComboResult,
   type MethodData,
   type MethodOptions,
 } from './dpsMethod.ts'
+import type { Parameters } from './parameters.ts'
 import type { CombosFile } from './researchData.ts'
 
 /** Seconds compared as `scoreCombo` compares them. */
@@ -40,6 +50,11 @@ export function fromSeq(seq: string): BuildStep[] {
     .map((step) => ({ skill: step.replace(/^~/, ''), wait: step.startsWith('~') }))
 }
 
+/** The combo being built as the method takes it. Its source is the user: timings are on. */
+export function comboOf(steps: readonly BuildStep[], loop: boolean): ComboInput {
+  return { seq: toSeq(steps), kind: loop ? 'loop' : 'combo', source: 'user' }
+}
+
 /** The figures of the combo being built. Timings are on: it is the user's own. */
 export function scoreBuilding(
   steps: readonly BuildStep[],
@@ -47,31 +62,67 @@ export function scoreBuilding(
   data: MethodData,
   options: MethodOptions = {},
 ): ComboResult {
-  return scoreCombo(
-    { seq: toSeq(steps), kind: loop ? 'loop' : 'combo', source: 'user' },
-    data,
-    { ...options, timings: true },
-  )
+  return scoreCombo(comboOf(steps, loop), data, { ...options, timings: true })
+}
+
+/**
+ * The combo being built with the user's parameters and the builder's own
+ * options: its figures, the attack speeds it works at, and the speed the
+ * figures are for.
+ */
+export function scoreBuilt(
+  steps: readonly BuildStep[],
+  loop: boolean,
+  data: MethodData,
+  parameters: Parameters,
+  of: ScoredClass,
+  extra: BuilderOptions = {},
+): ScoredCombo {
+  return scoreWith(comboOf(steps, loop), data, parameters, of, extra)
+}
+
+/**
+ * What the lists and the written waits are worked out with: the parameters
+ * and the builder's own options, at the attack speed of the figures shown.
+ * That is the user's, or the highest that works when the user's is too fast
+ * (decision 0058, point 15). `scored`: the combo in the builder now; none
+ * for an empty one.
+ */
+export function buildingOptions(
+  parameters: Parameters,
+  of: ScoredClass,
+  extra: BuilderOptions,
+  scored: ScoredCombo | undefined,
+): MethodOptions {
+  const options = methodOptions(parameters, of, extra)
+  return scored ? { ...options, usedAttackSpeed: scored.speed } : options
 }
 
 /** Why a combo cannot be saved (app-screens.md, "Save combo not available"). */
 export type SaveProblem = 'empty' | 'grey' | 'loop'
 
 /**
- * Why the combo being built cannot be saved: it is empty, it has grey
- * skills, or it is a loop that cannot start again. None when it can. A
- * class with no skill data has no checks, so only an empty combo is refused.
+ * Why the combo being built cannot be saved: it is empty, or it works at no
+ * attack speed, because it has grey skills or is a loop that cannot start
+ * again. None when it can: it works at some attack speed, also when that is
+ * not the user's (decision 0058, point 16). The builder's own options, such
+ * as a buff already up, are not counted: they are not saved with the combo.
+ * A class with no skill data has no checks, so only an empty combo is
+ * refused.
  */
 export function saveProblem(
   steps: readonly BuildStep[],
   loop: boolean,
   data: MethodData | undefined,
+  parameters: Parameters,
+  of: ScoredClass,
 ): SaveProblem | undefined {
   if (steps.length === 0) return 'empty'
   if (!data) return undefined
-  const result = scoreBuilding(steps, loop, data)
-  if (result.break) return 'grey'
-  return loop && result.loopProblem ? 'loop' : undefined
+  const scored = scoreBuilt(steps, loop, data, parameters, of)
+  if (scored.speeds) return undefined
+  if (scored.result.break) return 'grey'
+  return loop && scored.result.loopProblem ? 'loop' : undefined
 }
 
 /** Whether `b` breaks later than `a`, or not at all. */

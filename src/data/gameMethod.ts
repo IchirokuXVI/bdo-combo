@@ -364,11 +364,15 @@ export function methodDataOf(source: ComboSource): MethodData | undefined {
   const file = source.skillData ? source.file.skills : source.game!
   const ofFile = made.get(file) ?? new Map<string, MethodData>()
   made.set(file, ofFile)
-  const known = ofFile.get(source.folder)
+  // The folder of the class and spec, not the source's own: a saved combo's
+  // source is `saved`, and it has the passives, Black Spirit's Rage and the
+  // class buff of its class all the same.
+  const folder = specFolder(source)
+  const known = ofFile.get(folder)
   if (known) return known
   const data = source.skillData
-    ? methodData(source.skillData, source.file.skills, source.folder)
-    : sourceData(gameSource(source.game!), specFolder(source))
-  ofFile.set(source.folder, data)
+    ? methodData(source.skillData, source.file.skills, folder)
+    : sourceData(gameSource(source.game!), folder)
+  ofFile.set(folder, data)
   return data
 }

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { LayoutSlots } from '../../data/layoutEditing.ts'
 import { withSpacing } from '../../data/layoutSpacing.ts'
+import type { Parameters } from '../../data/parameters.ts'
 import { SAVED_FOLDER } from '../../data/researchData.ts'
 import { savedItems, savedPageData } from '../../data/savedItems.ts'
 import { changeSlots, isLive, same, type SavedRecord } from '../../data/savedRecords.ts'
@@ -43,11 +44,13 @@ function withDraft(records: readonly SavedRecord[], { id, slots }: Draft) {
  * show them. None when there is no such item. `save` writes the slots of a
  * layout and returns why it could not; the changes stay then. `partner` is the
  * id of the layout or combo shown with it, when not the one it starts with.
- * `table` names the skills of a class with no research.
+ * `table` names the skills of a class with no research. The combo's figures
+ * are those with `parameters`.
  */
 export function useSavedPage(
   records: readonly SavedRecord[],
   id: string,
+  parameters: Parameters,
   save: (
     layoutId: string,
     slots: LayoutSlots,
@@ -63,7 +66,7 @@ export function useSavedPage(
   const base = there ? records : draft.records
   const shown = draft ? withDraft(base, draft) : base
   const item = savedItems(shown).find((one) => one.id === id)
-  const data = savedPageData(shown, id, partner, table)
+  const data = savedPageData(shown, id, partner, table, parameters)
   if (!item || !data) return undefined
 
   const prefix = `${SAVED_FOLDER}:`

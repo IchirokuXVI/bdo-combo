@@ -264,7 +264,7 @@ not break.
 | Attack speed | +55% in all with Shadow Slash's buff up, +40% without: attack speed level 5 (20%), Shining Blade 10%, Shadow of Darkness 3%, Vell's Heart 5%, crystals 2%, Shadow Slash 15%. They add up ([`check-ninja.md`](../docs/research/game-files/check-ninja.md)). Shadow Slash's buff counts while it is up; the user can set it as always on. The buff is Ninja's; other classes need their own assumption. Players in analysed footage are assumed to have had +55%: for S06 and S12 it is not known. If they had +70%, a time without Shadow Slash would be 1% shorter than given here. The sheet states "Recording Attack Speed 37%" and "Attack Speed Before BSR 65%" and does not say how these map to our +55% |
 | Critical hits | Expected value, with the constants above and the critical buffs that are up |
 | Back, down, air attack | No multiplier on a skill's own damage. Only the gain of a buff to back attack damage counts, with 75% of the hits from behind. Down and air: 0% of the hits, since they almost never happen in PvE (decision 0053) |
-| Add-ons | Counted by "Parameters", below; no page sets them yet. The crit rate constant is the sheet's all-in figure |
+| Add-ons | Counted by "Parameters", below, where the user sets them. The crit rate constant is the sheet's all-in figure |
 | Area damage | Not modelled (user, 2026-12-15). Almost every skill hits an area; skills are scored as if on one target |
 | AP, monster DP | Only the gain of a buff counts, by the player's total AP and zone (Buffs, below) |
 | Accuracy | Every hit lands. An accuracy buff has no known value and adds nothing |
@@ -343,9 +343,14 @@ the app (`stats`, `addOns` and `alwaysOnAddOns` of `scoreCombo`, and
 `attackSpeeds`) and in `dps_method.py` (`--parameters`, `--stats`, `--addon`,
 `--alwayson`, `--limits`), and the two give the same figures: 403 made-up combos
 and loops with random stats and add-ons, compared with a one-off script on
-2026-12-24. **The pages are not built**: every figure the app shows still comes
-from the constants above, and so does every worked example of this file but
-those of this section. Once the pages are built, these replace them:
+2026-12-24. **Every figure the app shows is worked out with them**
+(`src/data/comboFigures.ts`, for the builder, the cards and a combo's page).
+The worked examples of this file outside this section keep the fixed stats of
+"Constants", which `dps_method.py` with no flag and the app's tests still use;
+with the default parameters the app shows the figures of this section. What the
+build chose where the decisions are silent is
+[decision 0061](decisions/0061-what-the-build-of-parameters-chose.md)
+(`proposed`).
 
 | Topic | Rule |
 |---|---|

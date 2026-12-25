@@ -12,6 +12,7 @@ import {
 } from '../../data/savedActions.ts'
 import { useCharacters } from '../../data/foundCharacters.ts'
 import { pickable } from '../../data/knownCharacters.ts'
+import type { Parameters } from '../../data/parameters.ts'
 import type { SavedRecord } from '../../data/savedRecords.ts'
 import type { ComboPageData, PageChange } from './ComboPage.tsx'
 import { UNLOCKED, type OpenState } from './openState.ts'
@@ -41,12 +42,14 @@ const otherOf = (kind: Kind): Kind => (kind === 'combo' ? 'layout' : 'combo')
  *
  * Only on a saved item's page does using one also assign it (owner,
  * 2026-12-19). `leave` runs a step that takes the layout, and the changes to
- * it that are not saved, off the page.
+ * it that are not saved, off the page. The cards of Change combo have their
+ * numbers with `parameters`.
  */
 export function usePageChange(
   page: { kind: Kind; id: string },
   data: ComboPageData | undefined,
   records: readonly SavedRecord[],
+  parameters: Parameters,
   leave: (step: ChangeStep) => NotSavedReason | undefined = runStep,
 ): PageChange | undefined {
   const navigate = useNavigate()
@@ -73,7 +76,7 @@ export function usePageChange(
     return {
       canAssign,
       pair,
-      items: () => changeItems(records, kind, onPage),
+      items: () => changeItems(records, kind, onPage, parameters),
       onUse: ({ id, assigned }: ChangeItem) => {
         const step: ChangeStep = {
           write: canAssign && !assigned ? () => assignLayout(...pair(id)) : undefined,

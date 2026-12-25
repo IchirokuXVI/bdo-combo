@@ -1,7 +1,8 @@
 // What the combo and layout page shows, worked out once here so no
 // component reads the data files (ui-workflow: pages take their data from
 // outside). The rules: app-screens.md, "Details that come from the approved
-// mocks"; the figures: dps-method.md, through `scoreCombo` only.
+// mocks"; the figures: dps-method.md, with the user's parameters, through
+// `scoreWith` only (decision 0058, point 10).
 import type { Figures } from '../components/ComboFigures/ComboFigures.tsx'
 import type { SlotPlay, ViewSlot } from '../components/LayoutView/LayoutView.tsx'
 import type { SkillText } from '../components/SkillTextDialog/SkillTextDialog.tsx'
@@ -9,15 +10,16 @@ import type { SkillChoice } from '../components/SkillDialog/SkillDialog.tsx'
 import type { ListSlot } from '../components/SlotList/SlotList.tsx'
 import type { ComboStep } from '../components/StepTable/StepTable.tsx'
 import type { ComboPageData, PageLayout } from '../pages/Combo/ComboPage.tsx'
+import { comboScore, FIRST_PARAMETERS, speedNote } from './browse.ts'
 import { classLine } from './classLine.ts'
-import { scoreCombo } from './dpsMethod.ts'
-import { methodDataOf } from './gameMethod.ts'
+import { monsterLine, speedsText } from './comboFigures.ts'
 import { skillIcon } from './icons.ts'
 import { noTimings } from './format.ts'
 import { shortInput } from './inputText.ts'
 import { ownSpacing, withSpacing } from './layoutSpacing.ts'
 import { cardLink, ownLinks } from './links.ts'
 import { duplicates, SLOTS_OF_EACH_KIND, slotName, type SlotKind } from './layoutEditing.ts'
+import type { Parameters } from './parameters.ts'
 import { keyLabel } from './quickSlotKeys.ts'
 import {
   COMBO_SOURCES,
@@ -189,19 +191,36 @@ function sequence(seq: string): string[] {
     .map((step) => step.replace(/^~/, ''))
 }
 
+/** A combo's steps and figures, with what its page writes under the figures. */
+export type PlayedCombo = {
+  steps: ComboStep[]
+  figures: Figures
+  untimed?: string
+  /** "Hermesia Castle, 2,220 AP" (0058, point 9). A combo with a DPS only: no other figure counts them. */
+  line?: string
+  /** The user's attack speed does not fit (0058, point 15): the words in bold, then the sentence. */
+  speed?: { what: string; detail: string }
+}
+
 /**
  * A combo's steps and figures as its page shows them, played on `layout`
- * when it has one. Every figure comes from `scoreCombo`.
+ * when it has one. Every figure comes from `scoreWith`, with `parameters`:
+ * too fast for the user, they are those at the highest attack speed that
+ * works. The steps and the chart show `%/s`; damage in hit points is in the
+ * figures alone, when the user gave both AP and monster (0058, point 17).
  */
 export function comboSteps(
   combo: FoundCombo,
   layout?: Layout,
   link?: Link,
-): { steps: ComboStep[]; figures: Figures; untimed?: string } {
+  parameters: Parameters = FIRST_PARAMETERS,
+): PlayedCombo {
   const { source, entry } = combo
   const context: Context = { source, layout, link }
-  const data = methodDataOf(source)
-  const score = data ? scoreCombo(entry, data) : undefined
+  const scored = comboScore(source, entry, parameters)
+  const score = scored?.result
+  const note = scored && speedNote(source, entry, scored)
+  const attackSpeed = speedsText(scored?.speeds)
   const codes = sequence(entry.seq)
 
   const steps = codes.map((code, i): ComboStep => {
@@ -234,7 +253,17 @@ export function comboSteps(
       damage: score?.damage,
       timed: score?.timed ?? false,
       skills: codes.length,
+      ...(attackSpeed !== undefined && { attackSpeed }),
+      // A loop: the repeating pass first, then the first pass (0059, point 8).
+      ...(score?.firstPass && { firstPassDps: score.firstPass.dps }),
+      ...(scored?.damage &&
+        score?.damagePerSecond !== undefined && {
+          damagePerSecond: score.damagePerSecond,
+          passDamage: score.passDamage,
+        }),
     },
+    ...(score?.dps !== undefined && { line: monsterLine(parameters) }),
+    ...(note && { speed: { what: note.what, detail: note.detail } }),
     // Some steps have a time and some have none: the page says how many are left out.
     untimed:
       score && score.untimed > 0 && score.untimed < codes.length
@@ -365,6 +394,7 @@ export function comboPageData(
   sources: readonly ComboSource[] = COMBO_SOURCES,
   layoutsFile: LayoutsFile = LAYOUTS,
   shown?: string,
+  parameters: Parameters = FIRST_PARAMETERS,
 ): ComboPageData | undefined {
   const found = findCombo(folder, id, sources)
   if (!found) return undefined
@@ -377,8 +407,8 @@ export function comboPageData(
     ? linkBetween(layoutsFile.links, comboId, chosen.id)
     : cardLink(ownLinks(layoutsFile.links, 'combo', comboId))
   const layout = chosen ?? layoutsFile.layouts.find((one) => one.id === link?.layout)
-  const { steps, figures, untimed } = comboSteps(found, layout, link)
-  const skills = emblemSkills(steps)
+  const played = comboSteps(found, layout, link, parameters)
+  const skills = emblemSkills(played.steps)
   return {
     title: entry.name,
     class: source.class,
@@ -390,7 +420,7 @@ export function comboPageData(
       links: 0,
     }),
     emblem: skills ? { skills } : { symbol: 'builder' },
-    combo: { id: comboId, name: entry.name, about: entry.about, steps, figures, untimed },
+    combo: { id: comboId, name: entry.name, about: entry.about, ...played },
     layout: layout ? pageLayout(source, layout, link) : null,
   }
 }
@@ -409,6 +439,7 @@ export function layoutPageData(
   sources: readonly ComboSource[] = COMBO_SOURCES,
   layoutsFile: LayoutsFile = LAYOUTS,
   shown?: string,
+  parameters: Parameters = FIRST_PARAMETERS,
 ): ComboPageData | undefined {
   const layout = layoutsFile.layouts.find((one) => one.id === layoutId)
   if (!layout) return undefined
@@ -423,7 +454,7 @@ export function layoutPageData(
   const chosen = comboOf(shown)
   const link = chosen ? linkBetween(layoutsFile.links, shown!, layoutId) : own[0]
   const found = chosen ?? comboOf(link?.combo)
-  const played = found && comboSteps(found, layout, link)
+  const played = found && comboSteps(found, layout, link, parameters)
   const skills = played && emblemSkills(played.steps)
   return {
     title: layout.name,
