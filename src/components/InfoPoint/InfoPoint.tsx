@@ -1,4 +1,4 @@
-import { InfoIcon } from '@phosphor-icons/react'
+import { InfoIcon, WarningIcon } from '@phosphor-icons/react'
 import { useId, useState, type ReactNode } from 'react'
 import { Popover } from '../Popover/Popover.tsx'
 import styles from './InfoPoint.module.scss'
@@ -12,6 +12,12 @@ export type InfoPointProps = {
   lines: readonly string[]
   /** What it explains, left of the icon, such as a `Toggle`. */
   children: ReactNode
+  /**
+   * `warning`: a warning icon close to a value that has a problem, such as the
+   * attack speed on a `Card`. It takes no height of its own, and its details
+   * open under the closest positioned parent, as wide as that at most.
+   */
+  kind?: 'info' | 'warning'
 }
 
 /**
@@ -20,12 +26,13 @@ export type InfoPointProps = {
  * a tap opens it; Escape closes it. Keep what everyone must know before
  * choosing out of it, in the setting's text or in a `Message`.
  */
-export function InfoPoint({ label, title, lines, children }: InfoPointProps) {
+export function InfoPoint({ label, title, lines, children, kind = 'info' }: InfoPointProps) {
   const [open, setOpen] = useState(false)
   const id = useId()
+  const Icon = kind === 'warning' ? WarningIcon : InfoIcon
 
   return (
-    <div className={styles.place}>
+    <div className={`${styles.place} ${kind === 'warning' ? styles.warning : ''}`}>
       {children}
       <div
         // A finger has no "over": a tap gives the focus instead.
@@ -51,7 +58,7 @@ export function InfoPoint({ label, title, lines, children }: InfoPointProps) {
           onFocus={() => setOpen(true)}
           onBlur={() => setOpen(false)}
         >
-          <InfoIcon className={styles.icon} weight="bold" aria-hidden />
+          <Icon className={styles.icon} weight="bold" aria-hidden />
         </button>
         {/* Always there, so a screen reader has the text when the focus arrives. */}
         <div className={styles.details} hidden={!open}>

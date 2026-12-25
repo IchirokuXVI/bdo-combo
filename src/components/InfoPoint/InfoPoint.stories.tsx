@@ -24,6 +24,19 @@ const meta = preview.meta({
   },
 })
 
+/** Close to a value with a problem, such as the attack speed on a `Card`. */
+export const Warning = meta.story({
+  // Its details open under this box.
+  decorators: [(Story) => <div style={{ position: 'relative', width: '280px' }}><Story /></div>],
+  args: {
+    kind: 'warning',
+    label: 'Attack speed does not fit',
+    title: 'Too fast for this combo.',
+    lines: ['You have 50%. It works up to 43%.', 'The figures are for 43%.'],
+    children: '≤43%',
+  },
+})
+
 export const Closed = meta.story({})
 
 /** With the pointer over the icon, or the focus on it. */

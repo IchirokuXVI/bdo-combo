@@ -8,7 +8,7 @@ Where the design and a spec disagree, the spec wins.
 ## Reading it
 
 - **To look at it:** open a page in a browser. Make the window 1440 px wide,
-  390 for the phone pages (15, 16, 25, 50, 51, 52, 59, 68, 72, 75, 95, 96, 97, 103, 136), 844 x 390 for page 26,
+  390 for the phone pages (15, 16, 25, 50, 51, 52, 59, 68, 72, 75, 95, 96, 97, 103, 136, 139), 844 x 390 for page 26,
   or 1920 for pages 78 to 82.
 - **To build from it:** read the page's HTML. Spacing and layout are in the
   styles; shared values are in
@@ -112,6 +112,12 @@ a message that the page already shows above the timeline. Only the part from
 a shortened copy of older screens. Their figures are at 40% attack speed; the
 app's follow the parameters.
 
+Screens 137 to 139 are the cards of Browse, all of one size, approved by the
+owner on 2026-12-25 and built the same day; they stay here until the owner
+accepts the build. They win over screen 112, and over 1, 11, 15 and 85, for
+the card. Screen 138 is not a page of the app: it collects the states, with
+the details of the warning icon open. "42–72%" and "42–100%" are examples.
+
 Screens 125 to 132 are the navbar with sections and menus, approved by the
 owner on 2026-12-24 and built. They have the numbers they have in Claude
 Design; 104 to 111 and 113 to 124 are not in this folder. Screen 125 is not a
@@ -141,7 +147,7 @@ Every screen also needs [app-screens.md](../../specs/app-screens.md),
 
 | Area | Screens | Decisions |
 |---|---|---|
-| Browse | 1, 11, 12, 15, 85 | 0011, 0012, 0054 |
+| Browse | 1, 11, 12, 15, 85, 137 to 139 | 0011, 0012, 0054, 0058 |
 | Combo page, Combo tab | 2, 13, 16 | 0013, 0020 |
 | Combo page, Layout tab | 3, 25 | 0013, 0014, 0015 |
 | Building and editing a layout | 19, 29, 30, 31, 33, 36, 37 | 0007, 0014, 0015, 0020 |

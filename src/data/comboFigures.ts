@@ -200,6 +200,13 @@ export function speedsText(speeds: ScoredCombo['speeds']): string | undefined {
   return speeds.highest >= 100 ? 'Any' : `Up to ${speeds.highest}%`
 }
 
+/** The same for a card, where nothing wraps: "42–72%", "≤43%" or "Any". */
+export function shortSpeedsText(speeds: ScoredCombo['speeds']): string | undefined {
+  if (!speeds) return undefined
+  if (speeds.lowest !== undefined) return `${speeds.lowest}–${speeds.highest}%`
+  return speeds.highest >= 100 ? 'Any' : `≤${speeds.highest}%`
+}
+
 /**
  * The line under the figures (0058, point 9): "Hermesia Castle, 2,213 AP",
  * or with a custom DP "Monster with 1,900 DP, 2,213 AP".
@@ -217,14 +224,13 @@ export function monsterLine(parameters: Parameters): string {
 /**
  * The message when the user's attack speed does not fit (mock 112): the
  * words in bold, the sentence for the builder's panel and a combo's page,
- * and the short one for a card. `skill` names a step's skill, `buff` a buff
+ * and the lines of a card's details. `skill` names a step's skill, `buff` a buff
  * as `runsOut` names it.
  */
 export function speedMessage(
   scored: ScoredCombo,
   names: { skill: (code: string) => string; buff: (code: string) => string },
-): { what: string; detail: string; short: string } | undefined {
-  const short = `You have ${scored.used}%.`
+): { what: string; detail: string; lines: string[] } | undefined {
   if (scored.fit === 'too-fast') {
     const { early } = scored
     return {
@@ -232,7 +238,10 @@ export function speedMessage(
       detail: early
         ? `At your ${scored.used}% attack speed, ${names.skill(early.skill)} in step ${early.step} is not ready yet. The figures are for ${scored.speed}%.`
         : `You have ${scored.used}% attack speed. The figures are for ${scored.speed}%.`,
-      short,
+      lines: [
+        `You have ${scored.used}%. It works up to ${scored.speed}%.`,
+        `The figures are for ${scored.speed}%.`,
+      ],
     }
   }
   if (scored.fit === 'too-slow') {
@@ -242,7 +251,10 @@ export function speedMessage(
       detail: out
         ? `At your ${scored.used}% attack speed, ${names.buff(out.buff)} runs out before step ${out.step}. The combo still works, with less damage.`
         : `At your ${scored.used}% attack speed a buff runs out. The combo still works, with less damage.`,
-      short,
+      lines: [
+        `You have ${scored.used}%. It needs ${scored.speeds?.lowest}%.`,
+        'A buff runs out, so it does less damage.',
+      ],
     }
   }
   return undefined
