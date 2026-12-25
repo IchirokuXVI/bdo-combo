@@ -11,7 +11,7 @@ import musaFile from '../../docs/research/musa-succession/game-skills.json'
 import rangerFile from '../../docs/research/ranger-awakening/game-skills.json'
 import type { GameSkillsFile } from './gameSkills.ts'
 import { leftOut } from './ourChanges.ts'
-import { skillDetails, skillRows } from './skillPage.ts'
+import { groupFirst, skillDetails, skillRows } from './skillPage.ts'
 
 const agent = agentFile as unknown as GameSkillsFile
 const corsair = corsairFile as unknown as GameSkillsFile
@@ -55,6 +55,19 @@ describe('a cancel into another skill', () => {
       afterHits: 166,
       start: 'Start 2 of 2',
     })
+  })
+})
+
+describe('a skill that loses hits at its first frame', () => {
+  test('is in the group of that frame and in the one after all hits', () => {
+    // Piercing Tornado: 109 and 166, worked out above. Its cancel has 109 only.
+    const { into, timeline } = skillDetails(hashashin, HOURGLASS, 0)!
+    const inGroup = (frame: number) =>
+      groupFirst(into, timeline!.rows.find((row) => row.frame === frame)!).first.map(
+        ({ name }) => name,
+      )
+    expect(inGroup(109)).toEqual(['Prime: Piercing Tornado'])
+    expect(inGroup(166)).toEqual(['Prime: Piercing Tornado'])
   })
 })
 

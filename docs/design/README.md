@@ -8,7 +8,7 @@ Where the design and a spec disagree, the spec wins.
 ## Reading it
 
 - **To look at it:** open a page in a browser. Make the window 1440 px wide,
-  390 for the phone pages (15, 16, 25, 50, 51, 52, 59, 68, 72, 75, 95, 96, 97, 103, 136, 139), 844 x 390 for page 26,
+  390 for the phone pages (15, 16, 25, 50, 51, 52, 59, 68, 72, 75, 95, 96, 97, 103, 136, 139, 143), 844 x 390 for page 26,
   or 1920 for pages 78 to 82.
 - **To build from it:** read the page's HTML. Spacing and layout are in the
   styles; shared values are in
@@ -86,6 +86,13 @@ not a page of the app: it collects the states. On a phone the list (95),
 the skill (96) and "Our changes" (97) are three pages. The numbers were read from the game's files (client 3554, EU,
 2026-12-24), except in 91: that the last three hits of Descending Current do
 2360% each is assumed, for the mock only. In 94, `[value]` stands for a value that does not exist yet.
+
+Screens 140 to 143 are the Skills page with a frame of the timeline pressed,
+approved by the owner on 2026-12-26 and built the same day; they stay here
+until the owner accepts the build. They win over 88 to 91 and 96 for the
+timeline and the line over "Cancels into". Screen 140 is Apprehend, 141 a
+frame that loses hits, 143 a phone. Screen 142 is not a page of the app: it
+collects the states of a row and of that line.
 
 Screens 98 to 103 are Parameters, in the combo builder: the
 monster, the user's stats, skill add-ons, equipment and buffs. Approved by the
@@ -170,5 +177,5 @@ Every screen also needs [app-screens.md](../../specs/app-screens.md),
 | Combo builder, timeline | 133 to 136 | 0016, 0039, 0062 |
 | Class list | 76, 77 | 0005 |
 | Navbar | 125 to 128, 130 to 132 | 0019, 0029 |
-| Skills | 88 to 97 | 0047, 0048, 0049, 0056 |
+| Skills | 88 to 97, 140 to 143 | 0047, 0048, 0049, 0056 |
 | Design standard | 27 | 0019 |

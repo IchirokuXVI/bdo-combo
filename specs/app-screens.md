@@ -958,7 +958,8 @@ or spec the user picks is saved also when it is the one found.
 
 ## Skills
 
-Approved by the owner on 2026-12-24 with mocks 88 to 97. Built, not accepted
+Approved by the owner on 2026-12-24 with mocks 88 to 97, and on 2026-12-26
+with 140 to 143 (a frame of the timeline pressed). Built, not accepted
 by the owner yet. Where
 the values come from is in decisions
 [0047](decisions/0047-reading-the-game-files.md) to
@@ -1009,6 +1010,12 @@ works it all out.
 | Which start shows first | the first that has hits. `continues` is one more start, "Key held" |
 | Attack speed | 0 to +80%, in steps of 1; it stays when another skill opens |
 | How a start is named | "Start 2 of 3"; a skill with one start says "Start 1 of 1", in the tables and on a phone. Owner, 2026-12-25 |
+| Pressing a frame of the timeline | each row, a frame and its skills, is pressed over its whole width. "Cancels into" opens if another tab is open, with the skills of that frame first, highlighted, in the order they had, then the others as usual. Pressing the row again, or "Usual order", goes back. Another row takes its place: one at a time. Owner, 2026-12-26 |
+| Which skills belong to a frame | those the row names, found by their number. A skill that loses hits at its first frame is in two rows, that one and the one after all hits, and has one cancel in the table: it comes first for both |
+| The line over "Cancels into" | "Press a frame in the timeline to put its skills first." when none is pressed, so the table never moves. Then "The 5 skills that can start at frame 23 come first." with the button "Usual order"; when hits are lost "The skill that can start at frame 109, losing hits, comes first." |
+| Where the page is after a frame is pressed | it moves only when the first of its skills is out of the window, and only as far as needed |
+| When a pressed frame ends by itself | with another skill, another start or another attack speed: the frames change. It is not in the address |
+| What screen readers hear of a row | what it shows, after the word "Frame": "Frame 23, 5 skills", without the names, which the table has; one or two skills by name: "Frame 109, hits are lost, Prime: Piercing Tornado" |
 | Where the page is after a skill is chosen | on a computer the page moves up only until the skill's first panel is 16 px from the top of the window, and not at all when that panel is lower, so the list stays in its place. A short skill beside a filtered list can still move it: the page is then too short. At the top of the page when Skills opens from another page, and on a phone. Back finds the page where it was. Owner, 2026-12-25 |
 | Cancels from | one row for each start of the other skill, "Key held" included; the count is of different skills |
 | After all hits, with no way out there | a dash |

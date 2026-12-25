@@ -17,7 +17,12 @@ export type FactTableProps = {
   label: string
   /** The first one names the row. */
   columns: readonly FactColumn[]
-  rows: readonly { id: string; cells: Readonly<Record<string, ReactNode>> }[]
+  rows: readonly {
+    id: string
+    cells: Readonly<Record<string, ReactNode>>
+    /** Highlighted, as the skills of the timeline group that is pressed (mock 140). */
+    marked?: boolean
+  }[]
   /** On a phone: `list`, each row a list of labels and values (mock 97), or `table`, for few narrow columns. */
   phone: 'list' | 'table'
 }
@@ -51,8 +56,8 @@ export function FactTable({ label, columns, rows, phone }: FactTableProps) {
         </tr>
       </thead>
       <tbody role="rowgroup">
-        {rows.map(({ id, cells }) => (
-          <tr key={id} role="row">
+        {rows.map(({ id, cells, marked }) => (
+          <tr key={id} role="row" data-marked={marked || undefined}>
             <th role="rowheader" scope="row" className={look(first)} data-label={first.label}>
               {cells[first.id]}
             </th>

@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import { InfoIcon } from '@phosphor-icons/react'
 import { CancelList } from '../../components/CancelList/CancelList.tsx'
 import { CancelTimeline } from '../../components/CancelTimeline/CancelTimeline.tsx'
@@ -10,7 +11,7 @@ import { SelectField } from '../../components/SelectField/SelectField.tsx'
 import { SkillIcon } from '../../components/SkillIcon/SkillIcon.tsx'
 import { Slider } from '../../components/Slider/Slider.tsx'
 import { Tabs } from '../../components/Tabs/Tabs.tsx'
-import type { SkillDetails } from '../../data/skillPage.ts'
+import type { SkillDetails, TimelineRow } from '../../data/skillPage.ts'
 import { SourceLink } from './SourceLink.tsx'
 import styles from './SkillsPage.module.scss'
 
@@ -60,6 +61,23 @@ export function SkillView({
   onStartChange,
 }: SkillViewProps) {
   const { no, name, timeline } = skill
+  const [tab, setTab] = useState('into')
+  const [pressed, setPressed] = useState<TimelineRow>()
+  // Another skill, start or attack speed has other rows: the group ends by itself.
+  const group = timeline?.rows.find((row) => row === pressed)
+  const details = useRef<HTMLElement>(null)
+  useEffect(() => {
+    if (!group) return
+    // The table and the rows of a phone are both there, one of them hidden.
+    const marked = details.current?.querySelectorAll('[data-marked]') ?? []
+    const first = [...marked].find((row) => row.getClientRects().length > 0)
+    first?.scrollIntoView({ block: 'nearest' })
+  }, [group])
+
+  function press(row: TimelineRow) {
+    setPressed(row === group ? undefined : row)
+    setTab('into')
+  }
   return (
     <>
       <section className={styles.panel} aria-label={name}>
@@ -154,16 +172,22 @@ export function SkillView({
             <p className={styles.takes}>
               {skill.takes} <span className={styles.notOnPhone}>{skill.others}</span>
             </p>
-            <CancelTimeline timeline={timeline} />
+            <CancelTimeline timeline={timeline} chosen={group} onPress={press} />
             <p className={styles.note}>
               60 frames are 1 second. A bar starts at the first frame the next skill can start. A
               dashed bar: cancelling there loses hits. Times are estimated: they come from the
               files, not from footage.
             </p>
           </section>
-          <section className={`${styles.panel} ${styles.tabs}`} aria-label="Details">
+          <section
+            ref={details}
+            className={`${styles.panel} ${styles.tabs}`}
+            aria-label="Details"
+          >
             <Tabs
               label="Details of the skill"
+              current={tab}
+              onChange={setTab}
               tabs={[
                 {
                   id: 'into',
@@ -171,7 +195,13 @@ export function SkillView({
                   short: `Into (${skill.into.length})`,
                   content:
                     skill.into.length > 0 ? (
-                      <CancelList direction="into" cancels={skill.into} iconOf={iconOf} />
+                      <CancelList
+                        direction="into"
+                        cancels={skill.into}
+                        iconOf={iconOf}
+                        group={group}
+                        onUsualOrder={() => setPressed(undefined)}
+                      />
                     ) : (
                       <p>This start cannot be cancelled into a skill. The next one starts after it has ended.</p>
                     ),

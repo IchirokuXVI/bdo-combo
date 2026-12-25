@@ -21,6 +21,17 @@ export const Hits = meta.story({
   },
 })
 
+/** Mock 140: a row that is highlighted. */
+export const MarkedRow = Hits.extend({
+  name: 'Marked row',
+  args: {
+    rows: [
+      { id: '1', marked: true, cells: { no: 1, damage: '6,955%', frame: 163, gives: 'Bound' } },
+      { id: '2', cells: { no: 2, damage: '6,955%', frame: 166, gives: '' } },
+    ],
+  },
+})
+
 /** Mock 90: each row is a list of labels and values on a phone. */
 export const Pieces = meta.story({
   args: {
