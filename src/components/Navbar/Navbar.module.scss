@@ -20,18 +20,33 @@
   @include phone {
     display: block;
     min-height: 0;
-    padding: var(--space-12) var(--space-8) 0;
+    padding: 0 var(--space-8);
   }
 }
 
 .appName {
   @include title-font(var(--text-22));
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: fit-content;
+  min-height: var(--height-pressable);
+  // Room for the focus outline; the name stays where the page's edge is.
+  margin: 0 calc(-1 * var(--space-8));
+  padding: 0 var(--space-8);
+  color: inherit;
   line-height: 1;
+  text-decoration: none;
   white-space: nowrap;
 
   @include phone {
-    display: block;
+    margin: 0;
     padding: 0 var(--space-16);
+  }
+
+  &:focus-visible {
+    outline: var(--line-2) solid var(--color-text);
+    outline-offset: calc(-1 * var(--line-2));
   }
 }
 

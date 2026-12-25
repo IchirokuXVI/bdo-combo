@@ -8,6 +8,7 @@ const meta = preview.meta({
   // Room for an open menu.
   decorators: [(Story) => <div style={{ minHeight: '200px' }}><Story /></div>],
   args: {
+    home: { id: 'browse', href: '#/' },
     sections: [
       {
         id: 'browse',
@@ -44,6 +45,15 @@ export const OnParameters = meta.story({
 /** A section with no pages of its own: no arrow and no menu. */
 export const OnSkills = meta.story({ name: 'On Skills', args: { current: 'skills' } })
 
+export const NameOpensBrowse = meta.story({
+  name: "The app's name opens Browse",
+  args: { current: 'skills' },
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('link', { name: 'BDO Combo' }))
+    await expect(args.onNavigate).toHaveBeenCalledWith('browse')
+  },
+})
+
 export const MenuWithTheMouse = meta.story({
   name: 'Menu with the mouse',
   play: async ({ args, canvas, userEvent }) => {
@@ -57,6 +67,8 @@ export const MenuWithTheMouse = meta.story({
 export const MenuWithTheKeyboard = meta.story({
   name: 'Menu with the keyboard',
   play: async ({ canvas, userEvent }) => {
+    // The app's name, Library, then the menu it opens.
+    await userEvent.tab()
     await userEvent.tab()
     await userEvent.tab()
     await expect(canvas.getByRole('link', { name: 'Browse' })).toHaveFocus()

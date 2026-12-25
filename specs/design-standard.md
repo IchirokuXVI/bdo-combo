@@ -86,8 +86,8 @@ Every page has it; the full screen view does not.
 
 | Part | Look |
 |---|---|
-| Navbar | flat bar in Panel, 56 px high, one line (Line) under it. From the left: the app's name (title font, 22), 32 px, then the names of the sections (16, weight 500, quiet text), each with 16 px at each side. A name that opens a menu has a 12 px arrow, 8 px after it. The right side is empty. Mocks 125 to 132 |
-| Navbar, on a phone | the app's name, with the names in a second row, 44 px high; 79 px in all |
+| Navbar | flat bar in Panel, 56 px high, one line (Line) under it. From the left: the app's name (title font, 22), a link 44 px high that is never marked as current, 32 px, then the names of the sections (16, weight 500, quiet text), each with 16 px at each side. A name that opens a menu has a 12 px arrow, 8 px after it. The right side is empty. Mocks 125 to 132 |
+| Navbar, on a phone | the app's name, 44 px high, with the names in a second row, 44 px high; 89 px in all |
 | Current section of the navbar | light text; an amber diamond of 8 px on the line, with a ring of 2 px in the page colour; an amber glow of 112 x 44 px rising from the line. Diamond and glow are centred on the word, not on the word and its arrow, and have the same size for every name |
 | Section under the pointer, or with its menu open | light text, no diamond |
 | Menu of a section | Raised, outline in Border, 176 px wide or more, directly under the line and starting at the left edge of the name's box; one row of 44 px for each page, text only. The page under the pointer has a Line background; the current page is amber, weight 600. The diamond stays on top of the menu |
