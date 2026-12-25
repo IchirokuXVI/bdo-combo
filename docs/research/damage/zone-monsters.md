@@ -82,11 +82,12 @@ The readings: [`meter-readings/`](meter-readings/). The videos and who made them
 | spot | monster | HP | how sure |
 |---|---|---|---|
 | Magaia Temple | Sinners, average of a pack | about 2.48 million | 8 packs, 3 counted |
-| Aresion Temple | normal monsters, average of a wave | about 16.3 million | 5 whole waves, 4 counted; the flame's part is an estimate |
+| Aresion Temple | normal monsters, average of a wave | about 16.4 million | 4 videos, 4 classes; the flame's part is an estimate |
 | Aresion Temple | Core of Evil, the flame | about 8.5 million (7 to 10) | from its health bar |
 | Aresion Temple | the tougher ones of phase 2 | at least 12 million | what is left over; see below |
-| Event Horizon | normal (Despair-Consumed) | about 12.4 million | 2 clips |
-| Event Horizon | elite (Despairbringer) | about 32.9 million | 2 clips, fewer packs |
+| Event Horizon | normal (Despair-Consumed) | about 12.4 million | 4 videos, 3 classes and an unknown one |
+| Event Horizon | elite (Despairbringer) | about 33 million | 3 of those videos |
+| Event Horizon | boss (Ibedor) | about 61.2 million | 5 fights in 3 videos |
 
 ### From the analyzer: Event Horizon
 
@@ -117,6 +118,37 @@ Source: Aru, "BDO Event Horizon Rotation Comparison",
 
 Packs of the same size agree within 0.4%, so the analyzer hardly counts damage beyond
 the HP. Two later sums also fit: 115.97 is 4 and 2 elites, 82.67 is 4 and 1 elite.
+
+**Read again, and three more videos** (`measured`, 2026-12-25, by
+[`footage_auto.js`](../../../scripts/research/footage_auto.js), every second). Of 297
+seconds of Aru's clips read by hand and by the script, two differ by one digit, and every
+pack is the same.
+
+| video | class | read | normal | elite | Ibedor |
+|---|---|---|---|---|---|
+| [CooGe](https://www.youtube.com/watch?v=l0eYNTJnos4) (S72), 2026-11-06 | Ranger, Awakening | 24:22 | packs of 6, 8 and 10 counted: 12.40, 12.47, 12.40 | 6 and 2 elites, 139.0: 32.3 | 61.14, 61.09, 61.04 |
+| [nihesu](https://www.youtube.com/watch?v=VYzGr8lWcHM) (S73), 2026-10-02 | Hashashin, Awakening | 12:14 | not counted, but the packs are whole numbers of 12.4: 14, 11, 13, 20 | 21 and 2 elites, 326: 33 | 61.00 |
+| [Tarly](https://www.youtube.com/watch?v=xSeT6RsqU4o) (S74), 2026-09-22 | Maegu, Succession | 6:44, a whole round | the same: 13, 16, 10 and 8 | not told apart | 61.47 |
+
+- The HP does not depend on the class, and did not change from September to November.
+- **Ibedor** comes alone, so his HP is the damage from the first hit to the last.
+- A first round of CooGe, 1,651.7 million, is 117 normal monsters and 6 elites: 33.1
+  million for an elite.
+- Damage over time goes on between packs, about 0.07 million a second for CooGe. That is
+  why some packs come out 1 to 3% high. The lowest ones are the best.
+
+**On Ibedor alone our formula misses more than x4** (`computed`, 2026-12-25,
+[`footage_formula.mjs`](../../../scripts/research/footage_formula.mjs)). The range is from
+typical stats to the best stats with Rage and the class buff all the time.
+
+| class, AP | video, million a second | formula, no multiplier | times missing |
+|---|---|---|---|
+| Ranger, 2,770 | 3.5 | 0.43 to 0.74 | 4.7 to 8.2 |
+| Hashashin, 2,583 | 2.5 | 0.37 to 0.57 | 4.4 to 6.8 |
+| Maegu, 2,640 | 2.6 | 0.30 to 0.42 | 6.1 to 8.6 |
+
+So here the blessing is more than x4, or the boss takes more damage than the others, or the
+stars' critical damage counts for more. Which one is not known.
 
 ### The blessing of the three hardest spots
 
@@ -244,6 +276,38 @@ The same comparison at Magaia Temple misses nothing, so what is missing here is 
 blessing: **between x3.7 and x5**, which agrees with the "fourth of the damage" of the
 other player. Not counted: the flame knocks the monsters down when it breaks, so more of
 the hits are down attacks than at Magaia.
+
+**Read again, and three more videos** (`measured`, 2026-12-25). The first round of the Lahn
+ends at 3,903.42 million in both readings.
+
+| video | class | AP in the fight | first 8 waves, each | whole first round |
+|---|---|---|---|---|
+| RedCore - Archive, above | Lahn, Succession | 2,512 to 2,554 | 155.6 | 3,903.4 |
+| [CooGe](https://www.youtube.com/watch?v=sZ3bdT8Fe-c) (S75), 2026-09-06 | Ranger, Awakening | 2,490 shown before the fight | 156.4 | read to 9:54: 4,082.4 |
+| [Tarly](https://www.youtube.com/watch?v=hrzd_27XzHg) (S76), 2026-09-20 | Maegu, Succession | 2,632 to 2,637 | 156.9 | 4,000.2 |
+| [CaliGGtv](https://www.youtube.com/watch?v=_BdXO7Ox6pQ) (S77), 2026-09-07, filmed before the HP +100% | Ninja, Succession | 2,354 to 2,384 | 76.9, seven waves | not read whole |
+
+- 9 kills in the loot log in each of the three of CooGe's waves where it can be read.
+- A normal monster: (156.3 - 8.5) / 9 = **16.4 million**.
+- A round is not always the same: monsters that explode take HP the analyzer does not count.
+- Waves with the tougher ones: 215 on average for CooGe, four in a row, and 181 to 217 for
+  Tarly, against 208 for the Lahn.
+
+**The Ninja had no blessing and half the HP.** He says the video is from before the nerf and
+that he had not tried the spot with the NPC's buff. His waves are half of the others',
+exactly what HP +100% of 2026-08-27 makes of them: a normal monster had 8.2 million.
+It lost 0.17 to 0.24 million a second. The formula with **no** multiplier gives 0.23 to 0.26
+for the start of his own combo with typical stats, and 0.35 to 0.40 with Rage and the class
+buff (`computed`, `dps_method.py`, Aresion Temple's monsters). So without the blessing
+nothing is missing at Aresion either: what the others have on top is the blessing.
+
+| with the blessing | video, on one monster | formula, no multiplier | times missing |
+|---|---|---|---|
+| Maegu, 2,620 AP | 1.0 to 1.6 | 0.31 to 0.43 | 2.3 to 5.2 |
+| Ranger, 2,540 AP | 0.9 to 1.3 | 0.42 to 0.73 | 1.2 to 3.1 |
+
+The ranger's figures count the time spent on the flame and on bringing the monsters
+together, so they are the least it can be.
 
 ### From footage: Magaia Temple
 

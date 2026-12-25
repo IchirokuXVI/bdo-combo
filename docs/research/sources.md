@@ -75,6 +75,13 @@ D written guide, E video, F forum post.
 | S69 | "BDO Grindspot Guide ~ Aresion Temple" | RaiseYourChicken | Published 2026-10-12 | E | https://www.youtube.com/watch?v=9BQkF7dosIw | What the blessing does and how the spot works; captions read |
 | S70 | "BDO Grindspot Guide ~ Event Horizon" | RaiseYourChicken | Published 2026-11-09 | E | https://www.youtube.com/watch?v=Vdv6AWKnlvg | The same for Event Horizon |
 | S71 | The class sheets S03 links to, 46 of them | One or two authors each; named in `community-dps-sheets.md` | Read 2026-12-25; each tab has its own date, 2025-08-28 to 2026-12-17 | C | The table of `community-dps-sheets.md` | Combos as formulas, measured frames, cancels and damage of nearly every class. Reference only: nothing is imported into the app. Seraph opens in the browser but its download is turned off, so it was not read. S01 and S18 are two of them |
+| S72 | "BDO Ranger Awk PVE 431AP / Event Horizon / Yellow LS 17632 trash (clear all)" | CooGe 咕雞 | Published 2026-11-06 | E | https://www.youtube.com/watch?v=l0eYNTJnos4 | Damage of each pack, kills and AP at Event Horizon; HP of its boss; the combo; `damage/zone-monsters.md`, `damage/dps-from-footage.md` |
+| S73 | "BDO Event horizon Awakening HS 8 laps/h" | nihesu | Published 2026-10-02 | E | https://www.youtube.com/watch?v=VYzGr8lWcHM | The same, and the skills by their names on screen |
+| S74 | "BDO / Event Horizon / Maegu Succ / Marni Spot / 1 Cycle 6:40" | Tarly | Published 2026-09-22 | E | https://www.youtube.com/watch?v=xSeT6RsqU4o | The same, a whole round |
+| S75 | "BDO Ranger Awk PVE 413+1AP / Temple of Aresion / Yellow LS 13962 trash" | CooGe 咕雞 | Published 2026-09-06 | E | https://www.youtube.com/watch?v=sZ3bdT8Fe-c | The same for Aresion Temple |
+| S76 | "BDO / Aresion Temple / Maegu Succ / 15300+/hr (Lv2) (2602AP)" | Tarly | Published 2026-09-20 | E | https://www.youtube.com/watch?v=hrzd_27XzHg | The same, a whole round |
+| S77 | "BDO Aresion Temple / Rotation & Guide / Succession Ninja" | CaliGGtv | Published 2026-09-07 | E | https://www.youtube.com/watch?v=_BdXO7Ox6pQ | The same with half the HP and no blessing; how the spot works, in the description |
+| S78 | "Awakening Drakania vs Event Horizon – 8.5 Cycles, 5 Events & 17.8K+ Trash!" | Quendya | Published 2026-09-27 | E | https://www.youtube.com/watch?v=DkdhINVwwek | Average DPS and AP at Event Horizon; no HP |
 
 Every video, used or waiting, with its creator's channel: [`videos.md`](videos.md).
 

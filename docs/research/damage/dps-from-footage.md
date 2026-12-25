@@ -13,6 +13,13 @@ gives for the same class, AP and combo. All `measured`; the videos are in
 | oWfP--8dw0c | 2026-10-10 | Lahn | Succession | 2,512 to 2,554 in the fight | Aresion Temple, with the blessing | first round, until 9:17 of the analyzer | 7.2 while there is something to hit; 5.9 with the last phase, after 11:10 | 6.8 to 8.7 in phase 1 | 1.2 to 1.5 | not read |
 | FVfFcyr4Qzg, bottom right | 2026-09-28 | unknown | unknown | 2,695 | Event Horizon, with the blessing | 3:01 | 5.32 | 5.3 to 8.3 | about 1; an elite 3.1 | not read |
 | FVfFcyr4Qzg, top left | 2026-09-28 | unknown | unknown | 2,695 | Event Horizon, with the blessing | 2:00 | 6.28 | 3.9 to 13.8 | about 1 | not read |
+| l0eYNTJnos4 | 2026-11-06 | Ranger | Awakening | 2,764 to 2,776 | Event Horizon, with the blessing | 24:22, and to 61 min now and then | 6.48 after 4:15; 5.30 after 19:28; 5.14 at the end | 7 to 11 | Ibedor 3.5 | below |
+| VYzGr8lWcHM | 2026-10-02 | Hashashin | Awakening | 2,583 | Event Horizon, with the blessing | 12:14 | 5.92 after 4:34; 4.96 after 12:14 | 5 to 10 | Ibedor 2.5 | below |
+| xSeT6RsqU4o | 2026-09-22 | Maegu | Succession | 2,593; 2,613 to 2,648 in the fight | Event Horizon, with the blessing | 6:44, one round | 6.2 in the fight; 4.81 at the end | 6 to 9 | Ibedor 2.6 | below |
+| DkdhINVwwek | 2026-09-27 | Drakania | Awakening | 2,649 | Event Horizon, with the blessing | now and then: the interface is hidden in the fight | 6.87 after 2:28; 5.93 after 6:08; 5.02 after 14:23 | not seen | not seen | not read |
+| sZ3bdT8Fe-c | 2026-09-06 | Ranger | Awakening | 2,490 before the fight | Aresion Temple, with the blessing | 9:54, and to 59 min now and then | 7.2 after 9:27, before the last phase; 6.14 with it, after 11:07; 6.31 after 59:27 | 8 to 12 | 0.9 to 1.3 | below |
+| hrzd_27XzHg | 2026-09-20 | Maegu | Succession | 2,632 to 2,637 | Aresion Temple, with the blessing | 9:52, and to 60 min now and then | 6.16 after 10:58; 6.27 after 60:16 | 8 to 15 | 1.0 to 1.6 | below |
+| _BdXO7Ox6pQ | 2026-09-07 | Ninja | Succession | 2,354 to 2,384 | Aresion Temple, **no blessing**, before the HP +100% | 11:42 | 1.51 | 1.6 to 2.4 | 0.17 to 0.24 | below |
 
 - **Average DPS** is what the analyzer shows: walking and waiting count.
 - **On a pack** is from the first hit on a pack to the last, on all its monsters together.
@@ -21,9 +28,22 @@ gives for the same class, AP and combo. All `measured`; the videos are in
 - Two rows can be compared only at the same spot: the AP, the monster's DP and the
   blessing change the figure by many times.
 
+## Combos in the videos
+
+Keys as the player wrote them in the description, or skills as the game shows their names on
+screen. A step that could not be read is marked `?`.
+
+| class | video | combo | source |
+|---|---|---|---|
+| Ranger, Awakening | l0eYNTJnos4, sZ3bdT8Fe-c | F, S+F, LMB, RMB, Q, Space or Regeneration, Shift+Q, Shift+LMB, Shift+F, Shift+RMB, RMB or Shift+X, F, (Shift+RMB), (Space) | description, the same in both |
+| Maegu, Succession | xSeT6RsqU4o | RMB, A/D+LMB, Space, S+LMB, Shift+LMB, Shift+Q, A/D+LMB, W+RMB, Shift+C, Shift+F (Shift+RMB when Shift+F is not ready) | description |
+| Maegu, Succession | hrzd_27XzHg | the same | description |
+| Ninja, Succession | _BdXO7Ox6pQ, 3:52 to 4:26 | Cut Throat, Ghost Claw, Beheading the Dead, ?, Decapitation, Moon Dive, Concealment, ?, Red Rain, Ghost Step, Fox Claw, Black Moonlight, Shadow Slash, Dark Frenzy, Blade Spin, Cut Throat, Heart Aiming, Ghost Step, Ninja Evasion, Ankle Cutter, then again from Ghost Claw | names on screen; bright ground hides some |
+| Hashashin, Awakening | VYzGr8lWcHM, 2:00 to 2:36 | 無言の隙, 墜落崩壊, 兜砕き, 砂丘斬り, コンボ:砂丘崩壊, 咎を切り裂く刃, 突き刺さる毒牙, 大蛇の螺旋, コンボ:貪食, コンボ:断罪, 捕獲の砂沼, 無言の隙, コンボ:砂歩, 墜落崩壊, 兜砕き, 砂丘斬り, コンボ:砂丘崩壊, 追求の刃, 突き刺さる毒牙, 啓示の刃, コンボ:砂歩, 真:流砂, 真:召命の刃, コンボ:砂歩, then again | names on screen, in Japanese; not matched with the English ones yet |
+
 ## Still to do
 
 - The class in FVfFcyr4Qzg.
-- The combo in each video. How: `reading-footage.md`, "Read the combo".
-- The videos waiting in [`../videos.md`](../videos.md), "To analyze". Tarly's two
-  (Succession Maegu) have their combo written in the description.
+- The combo in the videos marked "not read". How: `reading-footage.md`, "Read the combo".
+- The English names of the Hashashin's skills.
+- The videos waiting in [`../videos.md`](../videos.md), "To analyze" and "Found by scanning".
