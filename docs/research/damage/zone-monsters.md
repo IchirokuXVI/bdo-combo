@@ -81,6 +81,9 @@ The readings: [`meter-readings/`](meter-readings/). The videos and who made them
 
 | spot | monster | HP | how sure |
 |---|---|---|---|
+| Tenebraum Castle | Remnants of the Architect, Seer and Watcher, average | about 2.15 million | 1 video; 7 kills in each of 2 packs |
+| Tenebraum Castle | Manticore | about 9 million, less sure | the same video; the rest of a pack with it |
+| Jade Starlight Forest | average of everything, elites included | about 0.83 million | 1 video; 403 kills counted by the game |
 | Sycraia Ruins Lower Zone | average of everything, towers included | about 1.3 million, **or a little more** | 1 video, a whole hour |
 | Zephyros Castle | Thebe | about 2.55 million | 2 videos, 2 classes; the kills counted by the game |
 | Zephyros Castle | Shadow Knights and Priests, average | about 2.1 million or more, less sure | the same videos, which do not agree (1.7 and 2.1) |
@@ -448,6 +451,28 @@ One video only: [Netherax](https://www.youtube.com/watch?v=OEOwpvKOtko) (S94), A
   **about 1.31 million each**, the towers included (`computed`).
 - It is a little too low: the orb of a random event kills monsters near it, and the report
   counts them.
+
+### From the analyzer: Tenebraum Castle
+
+One video only: [UBack](https://www.youtube.com/watch?v=qsOjN0xHTys) (S95), Archer, 2026-08-16.
+Read: 9:40.
+
+- **A pack takes 15.1 million**: the damage comes in pieces of 15, 30, 45 and 60 million.
+- **It has 7 monsters**: 7 lines of loot for the first pack and 7 for the second, read every half
+  second. So a Remnant has **about 2.15 million**, the three kinds not told apart.
+- From 7:43 of the video on, six pieces of 22 to 24.5 million. A Manticore is among the
+  targets there, and a line of 86 loot shows up: what is left over a pack is **about 9 million**.
+  That a normal pack stands beside it was not counted.
+
+### From the analyzer: Jade Starlight Forest
+
+One video only: [Netherax](https://www.youtube.com/watch?v=g3AHLZSKpWY) (S96), Maegu, Succession,
+2026-12-23. The game's counter of kills is on screen.
+
+- **403 kills took 333.1 million: 0.83 million each** (`computed`), over 4:51 of grind. It mixes
+  the three Keepers and their elites, and what is done to totems, lamps and braziers.
+- A pack has 8 to 11 monsters and takes 6 to 9 million. The kinds were not told apart: their
+  loot differs (Brazier the least, Winter the most), so their HP may too.
 
 ### From footage: Magaia Temple
 

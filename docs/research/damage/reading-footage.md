@@ -110,6 +110,8 @@ The parts used so far. The same creator usually keeps the same layout:
 | 9Gi9Lu3P4vw, 1920 wide, whole window | NUM [993.5, 633.5, 60, 13] under a million, [994.5, 633.5, 67, 13] over it; counter of kills in [605, 96, 60, 18] | [0, 415, 230, 110] | [470, 0, 330, 60] | not kept |
 | WdxEEIB3U4I, 2560 wide, whole window | NUM [993, 624, 60, 13] under a million, [993.5, 624, 71, 13] over it, TIM [1136, 624, 37, 13]; counter of kills in [600, 85, 120, 30] | not kept | not kept | not kept |
 | OEOwpvKOtko, Netherax, 2560 wide | NUM [949.5, 200.5, 63, 12], TIM [961, 215.5, 40, 12]; skill names in [820, 280, 190, 110] | none | not kept | not kept |
+| qsOjN0xHTys, UBack, 1920 wide, whole window | NUM [969, 126.5, 54, 12.5], TIM [1113, 126.5, 35, 12.5] | [228, 603, 50, 94]: the amount of each line, 7 lines | target names at the top centre | not on screen |
+| g3AHLZSKpWY, Netherax, 2560 wide | NUM [948.5, 206.5, 63, 12], TIM [960, 221.5, 40, 12]; skill names in [845, 303, 125, 45] | loot counter [985, 300, 40, 18]; kill counter [615, 98, 50, 14] | not kept | not kept |
 | FVfFcyr4Qzg, bottom right clip, 2560 wide | [1224, 443, 39, 18] | [747, 663, 100, 54] | [895, 361, 130, 22] | not kept |
 | FVfFcyr4Qzg, top left clip | [582, 84, 39, 18] | [122, 303, 100, 56] | not kept | [0, 0, 320, 115], a wide view |
 
