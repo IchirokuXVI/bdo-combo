@@ -249,6 +249,40 @@ export const ChangeTheClass = meta.story({
   },
 })
 
+/**
+ * The timeline is closed until the user opens it, and shares the selected
+ * skill with the combo above it.
+ */
+export const OpenTheTimeline = meta.story({
+  name: 'Open the timeline',
+  args: { initial: ninja(MOCK_5), onTimeline: fn() },
+  play: async ({ args, canvas, userEvent }) => {
+    const row = canvas.getByRole('button', { name: /^Timeline/ })
+    await expect(row).toHaveAttribute('aria-expanded', 'false')
+    await userEvent.click(row)
+    await expect(args.onTimeline).toHaveBeenLastCalledWith(true)
+
+    await userEvent.click(canvas.getByRole('button', { name: /^Step 3, Red Rain/ }))
+    await expect(canvas.getByRole('button', { name: /^3\. Red Rain/ })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+    await userEvent.click(canvas.getByRole('button', { name: /^5\. Fox Claw/ }))
+    await expect(canvas.getByText('Step 5 of 10')).toBeVisible()
+  },
+})
+
+/** The community combo with its timeline open, as the browser remembers it. */
+export const TimelineOpen = meta.story({
+  name: 'Timeline open',
+  args: { initial: ninja(C1_SEQ, { up: false }), timelineOpen: true },
+})
+
+export const TimelineOpenOnAPhone = TimelineOpen.extend({
+  name: 'Timeline open on a phone',
+  globals: { viewport: { value: 'phone' } },
+})
+
 /** Mock 61: a loop with a wait back to the start, drawn after the last skill. */
 export const LoopWithAWait = meta.story({
   name: 'Loop with a wait',
@@ -395,6 +429,12 @@ export const AClassFromTheGameFiles = meta.story({
     await expect(canvas.getByRole('heading', { name: 'Checks' })).toBeVisible()
     await expect(canvas.getByRole('switch', { name: 'Allow waits' })).toBeVisible()
   },
+})
+
+/** The timeline of a class from the game's files: its buffs are named by what they give. */
+export const TimelineOfAClassFromTheGameFiles = AClassFromTheGameFiles.extend({
+  name: 'Timeline of a class from the game files',
+  args: { timelineOpen: true },
 })
 
 /** Mock 67: the longest skill name of the table, Wizard. */

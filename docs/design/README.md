@@ -8,7 +8,7 @@ Where the design and a spec disagree, the spec wins.
 ## Reading it
 
 - **To look at it:** open a page in a browser. Make the window 1440 px wide,
-  390 for the phone pages (15, 16, 25, 50, 51, 52, 59, 68, 72, 75, 95, 96, 97, 103), 844 x 390 for page 26,
+  390 for the phone pages (15, 16, 25, 50, 51, 52, 59, 68, 72, 75, 95, 96, 97, 103, 136), 844 x 390 for page 26,
   or 1920 for pages 78 to 82.
 - **To build from it:** read the page's HTML. Spacing and layout are in the
   styles; shared values are in
@@ -102,6 +102,16 @@ Screen 112, approved the same day, is not a page of the app: it collects the
 states of a combo's figures, also on a card. Its row with "42% to 72%" is an
 example.
 
+Screens 133 to 136 are the timeline of the combo builder: closed, open, its
+states, and open on a phone. The owner chose this place among three on
+2026-12-24, and decided on 2026-12-25 that a combo's page does not show it.
+Built on 2026-12-25; they stay here until the owner accepts the build. Screen
+135 is not a page of the app: it collects the states, each with a title and
+a message that the page already shows above the timeline. Only the part from
+"Timeline" down to its legend is the target: the rest of 133, 134 and 136 is
+a shortened copy of older screens. Their figures are at 40% attack speed; the
+app's follow the parameters.
+
 Screens 125 to 132 are the navbar with sections and menus, approved by the
 owner on 2026-12-24 and built. They have the numbers they have in Claude
 Design; 104 to 111 and 113 to 124 are not in this folder. Screen 125 is not a
@@ -151,6 +161,7 @@ Every screen also needs [app-screens.md](../../specs/app-screens.md),
 | Changing the combo or the layout | 9, 17 | 0013 |
 | Combo builder | 5, 20, 21, 22, 60 to 68, 76 | 0013, 0016, 0039, 0040 |
 | Combo builder, Parameters | 98 to 103, 112 | 0053, 0058, 0059 |
+| Combo builder, timeline | 133 to 136 | 0016, 0039, 0062 |
 | Class list | 76, 77 | 0005 |
 | Navbar | 125 to 128, 130 to 132 | 0019, 0029 |
 | Skills | 88 to 97 | 0047, 0048, 0049, 0056 |

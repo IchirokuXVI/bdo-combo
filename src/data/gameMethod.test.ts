@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import darkKnightFile from '../../docs/research/dark-knight-succession/game-skills.json'
 import guardianFile from '../../docs/research/guardian-awakening/game-skills.json'
 import hashashinFile from '../../docs/research/hashashin-succession/game-skills.json'
 import kunoichiFile from '../../docs/research/kunoichi-awakening/game-skills.json'
@@ -42,6 +43,12 @@ describe('a class from the game\'s files', () => {
     expect(result.duration).toBeCloseTo(5.415, 3)
     expect(result.damage).toBeCloseTo(199456.11, 1)
     expect(Math.round(result.dps!)).toBe(36833)
+  })
+
+  it('gives a first step cut short at once a DPS of 0', () => {
+    // Prime: Nocturne leaves for Prime: Enforcement III at frame 0: 0 damage in 0 s.
+    const [first] = scoreCombo(own('4811 4794'), data(darkKnightFile, 'dark-knight-succession')).steps
+    expect(first).toMatchObject({ seconds: 0, damage: 0, dps: 0, comboDps: 0 })
   })
 
   it('climbs a stacking passive with each skill that sets it off', () => {

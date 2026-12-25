@@ -5,7 +5,9 @@ import { ClassIcon } from '../../components/ClassIcon/ClassIcon.tsx'
 import { CheckList } from '../../components/CheckList/CheckList.tsx'
 import { ComboFigures, type Figures } from '../../components/ComboFigures/ComboFigures.tsx'
 import { ComboStrip, type StripDrag } from '../../components/ComboStrip/ComboStrip.tsx'
+import { ComboTimeline } from '../../components/ComboTimeline/ComboTimeline.tsx'
 import { Dialog } from '../../components/Dialog/Dialog.tsx'
+import { Disclosure } from '../../components/Disclosure/Disclosure.tsx'
 import { EffectsUp, type EffectUp } from '../../components/EffectsUp/EffectsUp.tsx'
 import { Emblem } from '../../components/Emblem/Emblem.tsx'
 import {
@@ -68,6 +70,7 @@ import {
   type BuilderOptions,
   type ScoredClass,
 } from '../../data/comboFigures.ts'
+import { comboTimeline } from '../../data/comboTimeline.ts'
 import { methodDataOf } from '../../data/gameMethod.ts'
 import { specFolder, specKey, useGameSkills, withoutIgnored } from '../../data/gameSkills.ts'
 import { stepNames, type Parameters as UserParameters } from '../../data/parameters.ts'
@@ -127,6 +130,10 @@ export type BuilderPageProps = {
   tab: BuilderTab
   /** Called with the tab the user chooses. */
   onTab: (tab: BuilderTab) => void
+  /** Whether the timeline under the combo starts open. The route keeps it in the browser. */
+  timelineOpen?: boolean
+  /** Called when the user opens or closes the timeline. */
+  onTimeline?: (open: boolean) => void
   /** Where the classes with research are. */
   sources?: readonly ComboSource[]
   /** The table of every skill, for a class without research. */
@@ -192,6 +199,8 @@ export function BuilderPage({
   onParameters,
   tab,
   onTab,
+  timelineOpen: firstOpen = false,
+  onTimeline,
   sources,
   loadTable = loadSkillTable,
 }: BuilderPageProps) {
@@ -205,6 +214,7 @@ export function BuilderPage({
   const [drag, setDrag] = useState<{ state: StripDrag; from?: number }>({ state: 'none' })
   const [table, setTable] = useState<SkillTable>()
   const [justSaved, setJustSaved] = useState(false)
+  const [timelineOpen, setTimelineOpen] = useState(firstOpen)
   const [naming, setNaming] = useState(false)
   const [notSaved, setNotSaved] = useState<NotSavedReason>()
   const removeRef = useRef<HTMLSpanElement>(null)
@@ -520,6 +530,11 @@ export function BuilderPage({
   // (decision 0039, point 7). The empty combo is drawn as mock 60.
   const timed = data !== undefined && (steps.length === 0 || (result?.untimed ?? 0) < steps.length)
 
+  const timeline =
+    timelineOpen && scored && skills
+      ? comboTimeline(scored.result, steps, kept.loop, skills, scored.speed, options)
+      : undefined
+
   // What each tick and add-on adds is worked out for this combo. None for an
   // empty builder, or a combo with no figures.
   const tabCombo: TabCombo | undefined = useMemo(
@@ -593,6 +608,21 @@ export function BuilderPage({
           <p className={message ? `${styles.message} ${styles.problem}` : styles.message}>
             <strong>{shown.title}</strong> {shown.text}
           </p>
+        )}
+        {timed && (
+          <div className={styles.timeline}>
+            <Disclosure
+              title="Timeline"
+              note="Buffs, cooldowns and damage at every moment of the combo"
+              open={timelineOpen}
+              onChange={(open) => {
+                setTimelineOpen(open)
+                onTimeline?.(open)
+              }}
+            >
+              <ComboTimeline timeline={timeline} selected={selected} onSelect={setSelected} />
+            </Disclosure>
+          </div>
         )}
       </section>
       <div className={styles.columns}>

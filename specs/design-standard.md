@@ -1,7 +1,7 @@
 # Design standard
 
 Status: accepted
-Last updated: 2026-12-24
+Last updated: 2026-12-25
 
 The parts and rules every screen is built from
 ([decision 0019](decisions/0019-one-design-standard.md)). Drawn as screen 27 in
@@ -15,7 +15,8 @@ and the parts for the Skills page with mocks 88 to 97 on 2026-12-24. The
 parts of Parameters came with mocks 98 to 103 and 112, approved on 2026-12-24;
 where those mocks and this standard disagreed, the owner chose on the same day
 to keep the standard (the tick of a chosen row, the message with its icon, 16 px
-text in fields).
+text in fields). The combo timeline and the collapsed row came with mocks 133 to
+136; the owner chose their place on 2026-12-24.
 
 ## Colours
 
@@ -159,6 +160,8 @@ section of the navbar and the current tab gets an amber diamond.
 | Changed mark | a pencil (16) in the text colour, always with the word "Changed", "Left out" or "Added", or beside a figure with "Read automatically: <value>" (14) under it. Never the accent colour | a value or a skill we corrected by hand |
 | Change box | raised box, panel corners: the changed mark in weight 600, the reason, then label and value pairs, the labels 160 px wide in quiet text | the details of a change |
 | Cancel timeline | frames along the top (14, quiet text), a line every 30 frames (60 on a phone), twice as far apart while there would be more than 14; the pieces as bars 24 px high in the quiet text's colour, with page-coloured text (the border colour gives that text a contrast of 4.4 only); each hit a text-coloured line 3 px wide, down through the rows; then one row per frame at which skills can start: a bar from that frame to the end, with the frame (18, title font) and the skills. A solid bar on the line colour when all hits have landed, a dashed outline when hits are lost. The bars are 28 px high; a bar that starts in the last 30% has its text before it. Text outside its bar breaks the lines behind it. On a phone the text is above the bar, which is 12 px high, and more than one skill is a number: "6 skills". The tables under it hold the same facts | the frames of one start of a skill |
+| Collapsed row | a line-coloured line over it, then a row 44 px high, pressed as a whole: an arrow (16), down when closed and up when open, the title (22, title font) and what is in it (14, quiet text). What it holds opens under it (mock 133) | a large part of a page that is closed at first, such as the timeline of the combo builder |
+| Combo timeline | a raised box with the details of one step; then lanes over one axis, their names at the left (200 px wide, 120 on a phone) staying in view while the lanes scroll. The axis is 28 px high, with a line at each mark. Lanes: skills 100, attack speed and the heading of each group 44, a buff 40, a cooldown 28, damage 72, DPS so far 64. A skill is a bar 32 px high in the quiet text's colour with page-coloured text, its icon (24) over it, in two rows when they would touch; the selected one amber, with a 14% amber band down through every lane. Cut short: the bar's right end is cut at a slant; the selected one's time in full is a dashed line under it. Not counted: dashed outline, quiet text, grey icon. A wait: hatched, dashed outline. Buffs and cooldowns are border-coloured bars 12 px high, a text-coloured line 3 px wide where a skill is used. A text-coloured line 2 px wide where the combo ends. A legend under it says what each mark means (mocks 134 to 136) | what happens at every moment of the combo being built |
 | List of earlier versions | rows split by lines, 60 px high; date and time, a note line (14, quiet text), Restore at the end | Backups |
 
 ## Rules

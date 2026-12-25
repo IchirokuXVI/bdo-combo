@@ -1,7 +1,7 @@
 # App screens
 
 Status: accepted
-Last updated: 2026-12-24
+Last updated: 2026-12-25
 
 What each screen holds. The rules come from decisions
 [0010](decisions/0010-local-app-with-shipped-content.md) to
@@ -493,6 +493,31 @@ effects, with no "OK" or "Problem":
 | "Pairs not sure" | a counted skill leaves into the next one by a way with `unsure` | "1 pair is not sure." or "3 pairs are not sure." |
 
 The page of a combo and the cards do not say either.
+
+### Timeline
+
+What happens at every moment of the combo being built. The owner chose its
+place on 2026-12-24: collapsed under the combo, not a tab, a switch or a
+dialog. On 2026-12-25 the owner decided that a combo's own page does not show
+it: the damage chart there is enough. Mocks 133 to 136. Built; the mocks stay
+until the owner accepts the build. Every time and figure is the DPS method's
+([dps-method.md](dps-method.md)), at the attack speed of the figures shown.
+
+| Part | Detail |
+|---|---|
+| Place | a row "Timeline" in the panel of the combo, under its icons and messages, on the Combo tab. Closed on a first visit; the browser remembers whether it was left open ([saved-data.md](saved-data.md)). Not there when the page shows the number of skills only (above, "The class") |
+| Selected skill | the same one as in the combo above: pressing a skill in either selects it in both. With none selected, the first one is shown |
+| Details | a box with the skill, its input, "Prev. step" and "Next step", and: Starts at, Takes (cut short by what, and its time in full), Attack speed, Gain from buffs (each buff that is up, with the seconds it has left), Damage, Skill DPS, Cooldown (when it is ready and used again), Combo DPS so far. A grey skill says why it is not counted and the time it would take |
+| Skills | one bar for each skill, as wide as its time, with a cut corner when the next skill cuts it short. A wait is hatched; a loop's wait back to the start is at the end. Grey skills are dashed, one after the other where they would stand. A skill with no timings is not drawn; a line over the box counts them |
+| Attack speed | with the buffs that are up |
+| Buffs | the effects of Checks, with the same longest gap; "Drops: longest gap 12.1 s" when it lasts less than that, "Never applied". Then the skill add-ons and passives that skills of the combo set off, with how long they last. What is always on has no lane; when it changes damage, the box says "Buffs that are always on" |
+| Cooldowns | one lane for each skill, a part of a skill in the lane of its skill; a dotted line while it is ready and not used. "Only skills used more than once" leaves the others out. "Closest: Shuriken Malice is ready 0.02 s before step 20." is the use with the least time to spare; in a loop the next pass counts too |
+| Damage | the damage of each skill, and the combo's `%/s` up to the end of each one |
+| Loop | the pass that repeats, with the buffs and cooldowns left from the pass before. The line at the end says "Repeats at 14.49 s" |
+| Combo that breaks | the line says "Counted to 1.61 s", and the lanes stop counting there |
+| Times | in seconds or in frames, 60 a second |
+| Zoom | 100% to 600% in steps of 100; 100% fits the combo. The names of the lanes stay while the rest scrolls sideways. A selected skill out of view is brought into it |
+| Phone | the same, starting at 300% (mock 136) |
 
 ### Parameters
 
