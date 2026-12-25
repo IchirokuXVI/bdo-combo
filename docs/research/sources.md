@@ -69,6 +69,13 @@ D written guide, E video, F forum post.
 | S63 | Consumable planner, crystal planner, gear planner | Garmoth.com | Read 2026-12-24 | C | https://garmoth.com/consumable-planner/user, https://garmoth.com/crystal-planner/user, https://garmoth.com/character/default | Stats of meals, draughts, perfumes, Vell's Hearts, crystals and lightstone sets, from the data behind the pages |
 | S64 | Item pages 9692, 1399, 1411, 795, 761879, 15672, 15298 | BDO Codex | Read 2026-12-24 | B | https://bdocodex.com/us/item/15672/ | The items' own text; the set effect of two Corrupted Magic Crystals |
 | S65 | "Ability stats" | grumpygreen.cricket | June 2022; read 2026-12-24 | D | https://grumpygreen.cricket/ability-stats/ | Percentages of the levels of attack speed and critical hit rate |
+| S66 | "BDO Event Horizon Rotation Comparison" | Aru | Published 2026-09-28 | E | https://www.youtube.com/watch?v=FVfFcyr4Qzg | Damage of each pack, kills and AP in two of its five clips; HP of the monsters of Event Horizon; `damage/zone-monsters.md` |
+| S67 | "BDO / Lahn Succession / Magaia Temple 6 AFK / 2.7k+ Kill / Marni / 2276 AP" | RedCore - Archive | Published 2026-08-29 | E | https://www.youtube.com/watch?v=Zfc_tN-xvy4 | The same for Magaia Temple |
+| S68 | "BDO / Lahn Succession / Aresion Temple / 1.950+ Kill / Marni" | RedCore - Archive | Published 2026-10-10 | E | https://www.youtube.com/watch?v=oWfP--8dw0c | The same for Aresion Temple, and the size of its blessing |
+| S69 | "BDO Grindspot Guide ~ Aresion Temple" | RaiseYourChicken | Published 2026-10-12 | E | https://www.youtube.com/watch?v=9BQkF7dosIw | What the blessing does and how the spot works; captions read |
+| S70 | "BDO Grindspot Guide ~ Event Horizon" | RaiseYourChicken | Published 2026-11-09 | E | https://www.youtube.com/watch?v=Vdv6AWKnlvg | The same for Event Horizon |
+
+Every video, used or waiting, with its creator's channel: [`videos.md`](videos.md).
 
 ## Could not be opened or read
 
