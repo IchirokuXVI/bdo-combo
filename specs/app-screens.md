@@ -59,6 +59,7 @@ and its link say "Saved", its address stays `#/library`.
 
 | Detail | Rule |
 |---|---|
+| The app's name | opens Browse, with no filter. Asked for by the owner on 2026-12-25 |
 | Number of saved items | on the link: "Saved (4)", and "Saved" when there are none. Not on "Library" |
 | Parameters | its address is `#/builder/parameters`, the Parameters tab of the combo builder. The tab and the navbar's link open the same address; changing tab keeps the combo and Undo |
 | Opening a menu | with a mouse, by pointing at the name; with the keyboard, when the focus reaches the name. On a phone, and with a finger on any screen, a tap on the name opens the menu and does not leave the page; a second tap closes it |

@@ -80,6 +80,7 @@ export default function App() {
   return (
     <ScreenshotContext value={picture}>
       <Navbar
+        home={link('browse', 'Browse')}
         sections={navbarSections(savedItems(records).length)}
         current={currentPage(pathname)}
         onNavigate={(id) => navigate(paths[id as PageId])}
