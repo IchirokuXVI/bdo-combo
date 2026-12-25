@@ -1,6 +1,6 @@
 # Sources
 
-Checked: 2026-12-14, extended 2026-12-15; S04 and S19 checked again 2026-12-18; S27 added 2026-12-20; S04 extended to the other classes and S28 to S33 added 2026-12-22; S34 to S61 added 2026-12-23; S56 read again and S62 to S65 added 2026-12-24. Region: NA/EU. Patch: live as of 2026-12-18.
+Checked: 2026-12-14, extended 2026-12-15; S04 and S19 checked again 2026-12-18; S27 added 2026-12-20; S04 extended to the other classes and S28 to S33 added 2026-12-22; S34 to S61 added 2026-12-23; S56 read again and S62 to S65 added 2026-12-24; S01 and S03 read again, S71 added 2026-12-25. Region: NA/EU. Patch: live as of 2026-12-18.
 
 Tiers: A official, B skill database, C community sheet with a stated method,
 D written guide, E video, F forum post.
@@ -11,7 +11,7 @@ D written guide, E video, F forum post.
 |---|---|---|---|---|---|---|
 | S01 | Succ Ninja DPS (Google Sheet), tab `28/8/25` | Quiw | Tab named 28 Aug 2025; still the sheet linked from the January 2026 video guide and the cross-class summary | C | https://docs.google.com/spreadsheets/d/16gRpqVjWOtEVIynHLjGMCjB12iYGMuafR6AXXXThS7c/edit?usp=sharing | Per-skill base damage, crit rate, frames, `%/s`, with and without BSR; totals of two combos; the crit constants |
 | S02 | BDO Class Hub, Ninja Succession PvE guide | Expert shown: Elmermol | Undated page; change log runs to 2026-11-12 | D | https://bdoclasshub.com/classes/ninja/succession/index.html | The 21-step DPS combo with inputs, the DPS priority list, add-ons, combo notes, change log of Ninja patches |
-| S03 | DPS Summary (Google Sheet), tab `Latest` | Netherax | Comparing against 8 Oct 2026 | C | https://docs.google.com/spreadsheets/d/1oP9pcp2EbS0ot48fhWJMbCI7S6pzBwl5v1j_UfnOT_I/edit?usp=sharing | Confirms the Succession Ninja figure it publishes is S01 "Generic combo", 799,294.05 over 521 frames, 92,049.22 `%/s`; crit damage 279.50% |
+| S03 | DPS Summary (Google Sheet), tab `Latest` | Netherax | Comparing against 8 Oct 2026 | C | https://docs.google.com/spreadsheets/d/1oP9pcp2EbS0ot48fhWJMbCI7S6pzBwl5v1j_UfnOT_I/edit?usp=sharing | Confirms the Succession Ninja figure it publishes is S01 "Generic combo", 799,294.05 over 521 frames, 92,049.22 `%/s`; crit damage 279.50%. Its cell notes, read 2026-12-25: the rules for a fair combo, and the area size and weaknesses of each spec. Links to the class sheets (S71); see `community-dps-sheets.md` |
 | S04 | BDO Codex, `us` locale, skill pages | BDO Codex | Read 2026-12-14; the 18 skills the combos use read again 2026-12-18, unchanged; the highest rank of every skill of the classes that have a `skill-tooltips.json` read 2026-12-21 and 2026-12-22 by `scripts/research/codex_skill_lists.py`, each file's `checked` giving its date | B | https://bdocodex.com/us/skill/4704/ (pattern; ids in the skill table) | Tooltip text per skill: input, hits, percent, crit bonus, cooldown, protection, effects, cost |
 | S06 | "BDO / Succession Ninja PvE Guide - Combo Update/Movement/Addons/Reforge Stones" | ElmermolBDO | Published 2026-01-22 | E | https://www.youtube.com/watch?v=kvdDqevN6NA | The same 21-step combo, written in the description; link to S01; locked-skill list. Only the description was read: the video has no caption track, so no transcript exists, and the footage was not watched |
 | S12 | "BDO / Succession Ninja / Beginner in-depth PVE Guide" | Leistar | Published 2026-10-06 | E | https://www.youtube.com/watch?v=Zk7tt5dijyo | A 22-step adaptation of the S06 combo (description, two lists that disagree on two steps); openers; named strings and how the author builds freestyle; cancel rules; how to read S01. Description and auto-generated English transcript read; footage not watched. Credits S06 for the combo and S01 for the DPS sheet |
@@ -74,6 +74,7 @@ D written guide, E video, F forum post.
 | S68 | "BDO / Lahn Succession / Aresion Temple / 1.950+ Kill / Marni" | RedCore - Archive | Published 2026-10-10 | E | https://www.youtube.com/watch?v=oWfP--8dw0c | The same for Aresion Temple, and the size of its blessing |
 | S69 | "BDO Grindspot Guide ~ Aresion Temple" | RaiseYourChicken | Published 2026-10-12 | E | https://www.youtube.com/watch?v=9BQkF7dosIw | What the blessing does and how the spot works; captions read |
 | S70 | "BDO Grindspot Guide ~ Event Horizon" | RaiseYourChicken | Published 2026-11-09 | E | https://www.youtube.com/watch?v=Vdv6AWKnlvg | The same for Event Horizon |
+| S71 | The class sheets S03 links to, 46 of them | One or two authors each; named in `community-dps-sheets.md` | Read 2026-12-25; each tab has its own date, 2025-08-28 to 2026-12-17 | C | The table of `community-dps-sheets.md` | Combos as formulas, measured frames, cancels and damage of nearly every class. Reference only: nothing is imported into the app. Seraph opens in the browser but its download is turned off, so it was not read. S01 and S18 are two of them |
 
 Every video, used or waiting, with its creator's channel: [`videos.md`](videos.md).
 
@@ -81,8 +82,7 @@ Every video, used or waiting, with its creator's channel: [`videos.md`](videos.m
 
 | id | source | link | problem | effect |
 |---|---|---|---|---|
-| S05 | "Timings, cancels and flows", the sheet S01 says its frame counts were copied from | https://docs.google.com/spreadsheets/d/1J4kXDt0lYu2c-oZy0k9shXWajUT7Z7CT2QV8rln4OUA/edit | "Page not found" without sign-in (2026-12-14); HTTP 410 Gone on every URL form (2026-12-15): deleted | How the frames were measured is unknown. The skill order of S01's two combos is not published anywhere we could read |
-| S09 | Cell notes in S03 ("General assumptions - how to pick a reasonably fair combo") | S03 | Notes are not included in the export | The summary sheet's stated assumptions were not read |
+| S05 | "Timings, cancels and flows", the sheet S01 says its frame counts were copied from | https://docs.google.com/spreadsheets/d/1J4kXDt0lYu2c-oZy0k9shXWajUT7Z7CT2QV8rln4OUA/edit | "Page not found" without sign-in (2026-12-14); HTTP 410 Gone on every URL form (2026-12-15): deleted | How the frames were measured is unknown. The skills of S01's two combos are in its formulas (read 2026-12-25); that they are in the order of play is not stated |
 | S10 | Exact start of Decapitation in the footage of S06 and S12; Shadow Slash and Heart Aiming in S12 | S06, S12 | No tracker icon and no visible key press; only the animation could be read | Decapitation's time is a range of about 9 frames; S12's Shadow Slash and Heart Aiming are a reading of the effects, `unverified`. See `ninja-succession/frame-measurements.md` |
 | S11 | Ninja class Discord pins; Korean Inven Ninja board | none | Not attempted: Discord needs an account; Inven was not searched | Possible further combos are missing |
 | S57 | Class Discord servers, for damage tests after July 2025 | none | Not attempted: Discord needs an account (2026-12-23) | No public test of the damage formula after the 2025 overhaul was found |
