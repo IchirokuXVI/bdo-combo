@@ -97,6 +97,9 @@ The parts used so far. The same creator usually keeps the same layout:
 | _BdXO7Ox6pQ, CaliGGtv, 1920 wide | [830, 484, 72, 30]; skill names in [352, 585, 115, 36] | none | not kept | [40, 0, 120, 18] |
 | Dw_0HHrIbAw, Mitchell M, 2560 wide | NUM [47, 269.6, 70, 12], TIM [47, 285.4, 70, 12] | none | blurred | top left |
 | Ip1Ok3EBEGg, Quendya, take 1080p | NUM [1048, 36.2, 72, 12], TIM [1048, 48.8, 72, 12] | none | popups [925, 505, 150, 85] | top left |
+| Zfc_tN-xvy4, RedCore, for the script | NUM [997, 593, 80, 11.5], TIM [1006, 610, 60, 12.5] | as above | as above | as above |
+| MYfUPkUKUIE and DhbYqZECbvw, Kslpx, 1920 wide | NUM [1019, 168.7, 63, 12], TIM [1019, 182.6, 63, 12] | [0, 500, 250, 112] | [560, 5, 170, 45] | [0, 0, 170, 30] |
+| zvdtyaExasA, Netherax, 2560 wide | NUM [947.5, 206, 64, 13], TIM [955, 221.5, 50, 12]; skill names in [845, 285, 140, 60] | none | not kept | not kept |
 | FVfFcyr4Qzg, bottom right clip, 2560 wide | [1224, 443, 39, 18] | [747, 663, 100, 54] | [895, 361, 130, 22] | not kept |
 | FVfFcyr4Qzg, top left clip | [582, 84, 39, 18] | [122, 303, 100, 56] | not kept | [0, 0, 320, 115], a wide view |
 
@@ -153,6 +156,10 @@ each pack, and one or two in the middle, because the log scrolls.
 - Not kills: rare drops, Caphras Stones, dust, announcements, items used by the helper.
 - To match lines with a pack, follow a line you can recognise from one cell to the next.
 - Count three packs or more. Then add `--kills 9,9,9` to the command of step 4.
+
+The game's own report at the end of an hour in Marni's Realm says how many monsters were
+defeated. The DPS x the seconds, by that number, is the average HP of everything. Use it as a
+check only, and first look for a phase where allies do the killing (Magaia Temple).
 
 ### 6. Split a pack that is not all the same
 

@@ -128,7 +128,8 @@ window.auto = (() => {
   }
 
   // The best way to lay the signs of one of the forms over the picture, from left to right.
-  // All forms are tried: a wide 9 also looks like 11, and only the better match tells.
+  // The longest form comes first. A shorter one must be clearly better: the end of a number
+  // always looks like a short number, but a wide 9 read as 11 is a worse match by far.
   function read(image, { layout, signs }, forms) {
     const all = Object.keys(signs)
     const match = Object.fromEntries(all.map((sign) => [sign, []]))
@@ -169,7 +170,7 @@ window.auto = (() => {
         if (Math.abs((from + end) / 2 - layout.middle) > 5) continue
         if (!best || sum / wide > best.match) best = { text, match: sum / wide, margin }
       }
-      if (best && best.match > found.match) found = best
+      if (best && best.match > found.match + 0.03) found = best
     }
     return found
   }

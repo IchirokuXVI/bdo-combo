@@ -22,6 +22,10 @@ gives for the same class, AP and combo. All `measured`; the videos are in
 | _BdXO7Ox6pQ | 2026-09-07 | Ninja | Succession | 2,354 to 2,384 | Aresion Temple, **no blessing**, before the HP +100% | 11:42 | 1.51 | 1.6 to 2.4 | 0.17 to 0.24 | below |
 | Dw_0HHrIbAw | 2026-09-19 | Wizard | Succession | 2,487 | Scales of Judgment, group of three, with the blessing | 8:12, and to 15 min now and then | 7.6 (7.79 after about 15:00) | 9 to 12 | about 0.9, own share only | not read |
 | Ip1Ok3EBEGg | 2026-09-13 | Drakania | Awakening | 2,516 | Scales of Judgment, group of three, with the blessing | 5:38, and to 60 min now and then | 7.3 after 1:41; 6.54 after 15:18; 6.57 after the hour | 8 to 13 | about 0.9, own share only | not read |
+| MYfUPkUKUIE | 2026-09-10 | Berserker | Succession | 2,333 to 2,370 | Magaia Temple, after the change | 10:25, and to 60 min now and then | 1.65 after 60:03 | 2.1 to 3.8 | 0.23 to 0.42 | not read |
+| DhbYqZECbvw | 2026-09-09 | Berserker | Succession | as the row above | Magaia Temple, before the change | 6:22, and at 60 min | 1.85 after 60:03 | 2.0 to 3.6 | 0.22 to 0.40 | not read |
+| zvdtyaExasA | 2026-10-02 | Maehwa | Awakening | 2,405 | Magaia Temple | 8:56, one round, and at 60 min | 1.64 after 60:28 | 2.2 to 4.1 | 0.25 to 0.46 | below |
+| KLUKXxo7oFg | 2026-09-11 | Maegu | Succession | 2,354 | Magaia Temple, after the change | now and then | 1.63 after 60:42; 1.51 after 5:11 | not read | not read | below |
 
 - **Average DPS** is what the analyzer shows: walking and waiting count.
 - **On a pack** is from the first hit on a pack to the last, on all its monsters together.
@@ -42,6 +46,8 @@ screen. A step that could not be read is marked `?`.
 | Maegu, Succession | hrzd_27XzHg | the same | description |
 | Ninja, Succession | _BdXO7Ox6pQ, 3:52 to 4:26 | Cut Throat, Ghost Claw, Beheading the Dead, ?, Decapitation, Moon Dive, Concealment, ?, Red Rain, Ghost Step, Fox Claw, Black Moonlight, Shadow Slash, Dark Frenzy, Blade Spin, Cut Throat, Heart Aiming, Ghost Step, Ninja Evasion, Ankle Cutter, then again from Ghost Claw | names on screen; bright ground hides some |
 | Hashashin, Awakening | VYzGr8lWcHM, 2:00 to 2:36 | 無言の隙, 墜落崩壊, 兜砕き, 砂丘斬り, コンボ:砂丘崩壊, 咎を切り裂く刃, 突き刺さる毒牙, 大蛇の螺旋, コンボ:貪食, コンボ:断罪, 捕獲の砂沼, 無言の隙, コンボ:砂歩, 墜落崩壊, 兜砕き, 砂丘斬り, コンボ:砂丘崩壊, 追求の刃, 突き刺さる毒牙, 啓示の刃, コンボ:砂歩, 真:流砂, 真:召命の刃, コンボ:砂歩, then again | names on screen, in Japanese; not matched with the English ones yet |
+| Maehwa, Awakening | zvdtyaExasA, 9:18 to 9:30 | Ice Fang, Flow: Frostflower, General's Might, Petal Swirl IV, Oppression, Petal Drill III, Frostfeint, Petal Bloom III, Moonrise IV, Frost Pillars III, Flow: Tip of an Iceberg, Tenacious Edge IV, Chaos: Crimson Gust, Decapitating Dragon, Razorblade Corolla, Sleet Steps, then again from Ice Fang | names on screen |
+| Maegu, Succession | KLUKXxo7oFg, 10:42 to 10:52 | Prime: Bristling Sparks IV, Prime: Bared Claws, Prime: Foxspirit: Tag, Prime: Lurking Claws, Prime: Spirited Away, Prime: Petal Play III, Prime: Heavenward Dance, Prime: Nukduri Dance, Prime: Spirit Swirl III, Heavenly Return; Absolute: Charmed on the way to the next pack | names on screen |
 
 ## Still to do
 

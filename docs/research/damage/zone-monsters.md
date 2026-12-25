@@ -81,7 +81,8 @@ The readings: [`meter-readings/`](meter-readings/). The videos and who made them
 
 | spot | monster | HP | how sure |
 |---|---|---|---|
-| Magaia Temple | Sinners, average of a pack | about 2.48 million | 8 packs, 3 counted |
+| Magaia Temple | Sinners, average of a pack | about 2.48 million | 3 classes, 4 videos, before and after the change of September; 3 packs counted |
+| Magaia Temple | boss (Priest of the End) | about 20.6 million | 1 fight, 2026-08-29 |
 | Aresion Temple | normal monsters, average of a wave | about 16.4 million | 4 videos, 4 classes; the flame's part is an estimate |
 | Aresion Temple | Core of Evil, the flame | about 8.5 million (7 to 10) | from its health bar |
 | Aresion Temple | the tougher ones of phase 2 | at least 12 million | what is left over; see below |
@@ -192,12 +193,32 @@ a quarter of the real one. DPS in %/s and the order of combos do not change.
 ### From the analyzer: Magaia Temple
 
 **About 2.48 million HP for each monster of a normal pack**, as an average: a pack
-mixes several kinds of Sinner, and their HP was not told apart. The Priest of the End
-and the Knights were not measured.
+mixes several kinds of Sinner, and their HP was not told apart. **The Priest of the End
+has about 20.6 million**: one fight of 73 s in the first video, 2026-08-29.
 
-Source: RedCore - Archive, Succession Lahn, <https://www.youtube.com/watch?v=Zfc_tN-xvy4>,
-2026-08-29, 2,276 AP in the title. Read one value a second for the first 2.5 minutes of
-the analyzer (`measured`, 2026-12-25), in the same way as Event Horizon.
+| video | class | read | normal packs, million | average after an hour | monsters in the game's report |
+|---|---|---|---|---|---|
+| [RedCore](https://www.youtube.com/watch?v=Zfc_tN-xvy4) (S67), 2026-08-29 | Lahn, Succession | 12:08, a whole round | 16 in a row, 22.2 to 22.5 | 1.37 after 66:07 | about 2,770 |
+| [Kslpx](https://www.youtube.com/watch?v=DhbYqZECbvw) (S82), 2026-09-09 | Berserker, Succession | 6:22 | most 22.3 to 22.9 | 1.85 | 3,459 |
+| [Kslpx](https://www.youtube.com/watch?v=MYfUPkUKUIE) (S81), 2026-09-10 | Berserker, Succession, same gear | 10:25, a whole round | most 22.2 to 22.9 | 1.65 | 3,149 |
+| [Netherax](https://www.youtube.com/watch?v=zvdtyaExasA) (S83), 2026-10-02 | Maehwa, Awakening | 8:56, a whole round | most 22.4 to 22.8 | 1.64 | 3,172 |
+
+**The change of 2026-09-10 did not touch their HP.** The packs before and after take the same
+damage. The [official note](https://www.naeu.playblackdesert.com/en-US/News/Detail?groupContentNo=10577&countryType=en-US)
+says the wait before a new group is longer and some loot is lower, and nothing about HP. The
+DPS of the same player fell 11% because of the longer walk and wait.
+
+**Do not divide by the monsters in the game's report here.** That gives 1.9 million each, too
+low: after the fight the Knights kill about 100 monsters a round while the player stands still.
+They give loot and count, with no damage on the analyzer. Seen in the loot log of the first
+video, 10:36 to 11:50.
+
+A whole round takes 847 million (first video) or 887 million (the two later ones, the same
+within 0.1). The last 3 million of those are Elion's Tears, not a boss.
+
+The rest of this section is of the first video, 2,276 AP in the title, read one value a second
+(`measured`, 2026-12-25). The first 2.5 minutes were read twice, by hand and by the script: of
+134 seconds in common, 2 differ, by a slip of 100 in the hand reading.
 
 - Eight packs in a row, in millions: 22.33, 22.47, 22.33, 22.20, 22.27, 22.29, 22.24,
   22.28.

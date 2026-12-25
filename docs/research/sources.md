@@ -95,6 +95,10 @@ Every video, used or waiting, with its creator's channel: [`videos.md`](videos.m
 | S57 | Class Discord servers, for damage tests after July 2025 | none | Not attempted: Discord needs an account (2026-12-23) | No public test of the damage formula after the 2025 overhaul was found |
 | S79 | "Scales of Judgement - Test with an Awk Dosa under ap requirement." | Mitchell M | Published 2026-09-19 | E | https://www.youtube.com/watch?v=Dw_0HHrIbAw | One player's damage at Scales of Judgment in a group of three, so a rough monster HP |
 | S80 | "Hardest Spot in The Game - Scales of Judgement: 16K+ Trash, Drakania Dosa W" | Quendya | Published 2026-09-13 | E | https://www.youtube.com/watch?v=Ip1Ok3EBEGg | The same, a whole hour with the loot at the end |
+| S81 | "Magaia Temple, Post Spot NERF 1 HR" | Kslpx | Published 2026-09-10 | E | https://www.youtube.com/watch?v=MYfUPkUKUIE | Monster HP and DPS at Magaia Temple the day the spot changed; Elion's Tear |
+| S82 | "Black Desert 2026 09 09, Pre Spot Nerf 1 HR, Magaia Temple, 3459 Kill 17.7k" | Kslpx | Published 2026-09-09 | E | https://www.youtube.com/watch?v=DhbYqZECbvw | The same player and gear one day before |
+| S83 | "BDO, Magaia Temple Spot Guide & Grind 15034 (L2), Awakening Maehwa 2405 AP" | Netherax | Published 2026-10-02 | E | https://www.youtube.com/watch?v=zvdtyaExasA | The same with another class; skill names on screen; what the spot asks of a class |
+| S84 | "BDO, Magaia Temple Spot Guide & Grind 15020 (L2), Succession Maegu 2354 AP" | Netherax | Published 2026-09-11 | E | https://www.youtube.com/watch?v=KLUKXxo7oFg | Average DPS of another class at Magaia Temple; skill names on screen |
 
 ## Opened and not used
 
