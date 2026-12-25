@@ -24,10 +24,36 @@ kill. Damage of the pack / kills = HP of one monster.
 
 | script in `scripts/research/` | does |
 |---|---|
+| [`find_meter_videos.py`](../../../scripts/research/find_meter_videos.py) | finds videos to read, with stills to see whether the meter is on screen |
 | [`footage_meter.js`](../../../scripts/research/footage_meter.js) | draws many moments of one part of the video on one sheet, to read from a screenshot |
 | [`footage_packs.py`](../../../scripts/research/footage_packs.py) | turns the readings into the damage of each pack, and finds misread digits |
 | [`footage_formula.mjs`](../../../scripts/research/footage_formula.mjs) | what the app's method gives for that class, AP and spot |
 | [`game_files_buff_search.py`](../../../scripts/research/game_files_buff_search.py) | finds the buffs of a spot in the game's files |
+
+## Find a video
+
+1. Start with the creators in [`../videos.md`](../videos.md) who show the meter:
+   `python scripts/research/find_meter_videos.py channel @KSLPX --key <file>`. It costs no
+   searches and can find far more than searching: 51 of 54 videos, 50 of them of one
+   creator, against 5 of 245 for the same spots (2026-12-25).
+   `--title "orbita|tenebraum"` keeps only some spots.
+2. For a spot or class nobody there plays, search: `search --query "BDO Orbita Castle
+   awakening"`, one query for each spot and language, with `--title` for the spot's name.
+   Take the name in another language from titles or the game, not from a guess: Aetherion
+   is 아에테리온, Sycraia 시크라이아.
+3. The key is the owner's YouTube API key: ask where the file is, and never open or print it.
+4. Serve the folder the script names (its header says how) and open `sheet.html` 1920 x 1080
+   in the browser tool. It looks for the meter's icon in all the stills, some 18 a second,
+   and then shows only the videos that have it. Reload the page after another run.
+5. Look at those. The meter is either a whole window with four figures, or a small widget: a
+   number, a time under it, and two round buttons. At 0 with a red `00:00` it was never
+   started: such a video is of little use.
+6. At Event Horizon a still is often a loading screen: open the video itself.
+7. Add those that show it to [`../videos.md`](../videos.md), "Found by scanning", and the ids
+   of the others to [`videos-without-meter.txt`](videos-without-meter.txt).
+
+Without the meter in its stills a video may still show it at another moment. Do not run
+searches by script on YouTube's own page: it stopped answering after five (2026-12-25).
 
 ## Steps
 
