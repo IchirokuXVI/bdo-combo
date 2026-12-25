@@ -1,29 +1,48 @@
 import type { CSSProperties } from 'react'
-import type { Timeline } from '../../data/skillPage.ts'
+import type { Timeline, TimelineRow } from '../../data/skillPage.ts'
 import styles from './CancelTimeline.module.scss'
 
-export type CancelTimelineProps = { timeline: Timeline }
+export type CancelTimelineProps = {
+  timeline: Timeline
+  /** The row that is pressed: one of the timeline's own `rows`. */
+  chosen?: TimelineRow
+  /** Called with the row the user presses, also when it is the chosen one. */
+  onPress: (row: TimelineRow) => void
+}
 
 /** A bar that starts later than this has its text before it (mock 91). */
 const LATE = 0.7
 
-/** "2 skills", "6 skills: Prime: Purge III, …"; one or two are named only. */
-const skillsText = (skills: readonly string[]) =>
-  skills.length > 2 ? `${skills.length} skills: ${skills.join(', ')}` : skills.join(', ')
+/**
+ * "6 skills: Prime: Purge III, …"; one or two are named only. Screen readers
+ * hear only the number of a longer row: the table under it names them.
+ */
+function Skills({ skills }: { skills: TimelineRow['skills'] }) {
+  const names = skills.map(({ name }) => name).join(', ')
+  if (skills.length <= 2) return names
+  return (
+    <>
+      {skills.length} skills<span aria-hidden="true">: {names}</span>
+    </>
+  )
+}
 
 /**
  * One start of a skill as a line of frames (mocks 88, 91 and 96): its
  * pieces, where its hits land, and a bar from each frame at which skills can
- * start, dashed when hits are lost there. It is one picture to screen
- * readers: the `CancelList` and the tables near it hold the same facts.
+ * start, dashed when hits are lost there. Each of those rows is a button that
+ * chooses its skills (mocks 140 to 143), for the `CancelList` under it to put
+ * first. The rest is one picture to screen readers: the tables near it hold
+ * the same facts.
  */
-export function CancelTimeline({ timeline }: CancelTimelineProps) {
+export function CancelTimeline({ timeline, chosen, onPress }: CancelTimelineProps) {
   const { label, frames, ticks, pieces, hits, hitsLabel, rows } = timeline
   const place = (frame: number) => Math.min(frame / Math.max(frames, 1), 1)
   const at = (frame: number) => ({ '--at': `${place(frame) * 100}%` }) as CSSProperties
   const last = Math.max(...hits)
   return (
-    <div role="img" aria-label={label} className={styles.timeline}>
+    <div className={styles.timeline}>
+      <div role="img" aria-label={label}>
       <div className={styles.ticks}>
         {ticks.map((tick) => (
           <span key={tick} className={styles.tick} style={at(tick)}>
@@ -62,19 +81,39 @@ export function CancelTimeline({ timeline }: CancelTimelineProps) {
           </span>
         )}
       </div>
-      <div className={styles.rows}>
-        {rows.map(({ frame, loses, skills }) => (
-          <div key={`${frame} ${loses}`} className={styles.row} style={at(frame)}>
-            <span className={loses ? `${styles.bar} ${styles.loses}` : styles.bar} />
-            <span className={`${styles.text} ${place(frame) > LATE ? styles.before : styles.inside}`}>
-              <span className={styles.number}>{frame}</span>{' '}
-              <span className={styles.names}>{skillsText(skills)}</span>
-              <span className={styles.count}>
-                {skills.length > 1 ? `${skills.length} skills` : skills[0]}
+      </div>
+      <div role="group" aria-label="Skills by the frame they can start at" className={styles.rows}>
+        {rows.map((row) => {
+          const { frame, loses, skills } = row
+          return (
+            <button
+              key={`${frame} ${loses}`}
+              type="button"
+              className={styles.row}
+              style={at(frame)}
+              aria-pressed={row === chosen}
+              onClick={() => onPress(row)}
+            >
+              <span className={loses ? `${styles.bar} ${styles.loses}` : styles.bar} />
+              <span
+                className={`${styles.text} ${place(frame) > LATE ? styles.before : styles.inside}`}
+              >
+                <span className={styles.readerOnly}>
+                  Frame {frame},{loses && ' hits are lost,'}
+                </span>{' '}
+                <span aria-hidden="true" className={styles.number}>
+                  {frame}
+                </span>{' '}
+                <span className={styles.names}>
+                  <Skills skills={skills} />
+                </span>
+                <span className={styles.count}>
+                  {skills.length > 1 ? `${skills.length} skills` : skills[0].name}
+                </span>
               </span>
-            </span>
-          </div>
-        ))}
+            </button>
+          )
+        })}
       </div>
     </div>
   )
