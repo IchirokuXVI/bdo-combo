@@ -111,6 +111,12 @@ Every video, used or waiting, with its creator's channel: [`videos.md`](videos.m
 | S94 | "BDO, Sycraia Ruins Lower 23468 (L2, Agris fever), Succession Agent" | Netherax | Published 2026-08-12 | E | https://www.youtube.com/watch?v=OEOwpvKOtko | Monster HP and DPS at Sycraia Lower; monsters of the hour; skill names on screen; what the towers and orbs do |
 | S95 | "BDO 검은사막 아처 테네브라움성 PVE BlackDesert Archer Tenebraum" | UBack 유백 | Published 2026-08-16 | E | https://www.youtube.com/watch?v=qsOjN0xHTys | Monster HP and DPS at Tenebraum |
 | S96 | "BDO, Jade Starlight Forest Spot Guide & Grind 22853 (L2), Succession Maegu" | Netherax | Published 2026-12-23 | E | https://www.youtube.com/watch?v=g3AHLZSKpWY | Monster HP and DPS at Jade Starlight Forest, with a counter of kills and one of loot on screen; names of the skills; the kinds of pack and how many |
+| S97 | "Black Desert Online Lv. 64 Awakening Ninja leveling part 105: more EXP at Orbita!" | fwengli | Published 2026-09-30 | E | https://www.youtube.com/watch?v=mWN7A3fPuRM | Monster HP and DPS at Orbita Castle |
+| S98 | "Black Desert Online Lv. 63 Succession Agent leveling part 13: on to Orbita!" | fwengli | Published 2026-09-06 | E | https://www.youtube.com/watch?v=Cm3q9ECm7jA | The same with another class |
+| S99 | "Black Desert Online Lv. 64 Awakening Ninja leveling part 27: now at Orbita! at night!" | fwengli | Published 2026-08-13 | E | https://www.youtube.com/watch?v=HTi9XnqVcwI | DPS at Orbita Castle |
+| S100 | "BDO, Nymphamare Castle, Awak Mystic, 1Hr., #DeathClout" | JoeNightlight | Published 2026-08-19 | E | https://www.youtube.com/watch?v=kEHqich_aNc | Monster HP and DPS at Nymphamaré Castle |
+| S101 | "Black Desert Online Lv. 64 Awakening Ninja leveling part 22: Nymphamaré wit" | fwengli | Published 2026-08-10 | E | https://www.youtube.com/watch?v=yiw0z__bjkA | The same with another class, and a counter of the kills |
+| S102 | "(Seraph) Soluns 1hr with DPS meter" | Velybear | Published 2026-08-11 | E | https://www.youtube.com/watch?v=55oMy_LWl34 | The same with another class; the log counts the kills |
 
 ## Opened and not used
 

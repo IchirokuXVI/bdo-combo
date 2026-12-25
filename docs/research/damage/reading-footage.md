@@ -112,6 +112,9 @@ The parts used so far. The same creator usually keeps the same layout:
 | OEOwpvKOtko, Netherax, 2560 wide | NUM [949.5, 200.5, 63, 12], TIM [961, 215.5, 40, 12]; skill names in [820, 280, 190, 110] | none | not kept | not kept |
 | qsOjN0xHTys, UBack, 1920 wide, whole window | NUM [969, 126.5, 54, 12.5], TIM [1113, 126.5, 35, 12.5] | [228, 603, 50, 94]: the amount of each line, 7 lines | target names at the top centre | not on screen |
 | g3AHLZSKpWY, Netherax, 2560 wide | NUM [948.5, 206.5, 63, 12], TIM [960, 221.5, 40, 12]; skill names in [845, 303, 125, 45] | loot counter [985, 300, 40, 18]; kill counter [615, 98, 50, 14] | not kept | not kept |
+| mWN7A3fPuRM, Cm3q9ECm7jA, HTi9XnqVcwI, yiw0z__bjkA, fwengli, 1920 wide | NUM [361, 430, 78, 12.5], TIM [380, 450, 38, 11.5]; skill names in [485, 385, 150, 60]; messages of the spot in [420, 478, 440, 40] | [965, 530, 170, 145]; counter of kills in [1070, 372, 175, 30] when the quest is on | [560, 0, 170, 32] | [60, 2, 260, 26] |
+| kEHqich_aNc, JoeNightlight, 2560 wide | NUM [1041.5, 126, 63, 12], TIM [1053, 141.5, 40, 12]; counter of kills in [995, 85, 125, 95] | [830, 520, 270, 145] | [560, 0, 170, 45] | [40, 0, 260, 26] |
+| 55oMy_LWl34, Velybear, 2560 wide, whole window | by hand, DMG dealt and DPS in [980, 572, 185, 60] | [0, 350, 340, 170], with the count of kills | [540, 0, 200, 40] | [40, 0, 240, 24] |
 | FVfFcyr4Qzg, bottom right clip, 2560 wide | [1224, 443, 39, 18] | [747, 663, 100, 54] | [895, 361, 130, 22] | not kept |
 | FVfFcyr4Qzg, top left clip | [582, 84, 39, 18] | [122, 303, 100, 56] | not kept | [0, 0, 320, 115], a wide view |
 
@@ -179,6 +182,9 @@ check only, and first look for a phase where allies do the killing (Magaia Templ
   with elites. Elites usually drop several times the loot.
 - **Something to break first** (the flame of Aresion): while only it is hit, HP = damage
   dealt / the share its bar lost. Do it on three or more, then use `--other <millions>`.
+- **A boss:** wait until it is the only target, then compare its health bar with the damage at four
+  or more moments, 2 seconds apart. HP = damage dealt / the share the bar lost. Do not take what is
+  left over from the packs: at Gavinya that gave 15 million for a boss with 35.
 - **Damage the analyzer does not count:** monsters that explode or walk into a hazard. The
   pack comes out low. Write that HP as "at least".
 - When you cannot split it, write the average and say so.

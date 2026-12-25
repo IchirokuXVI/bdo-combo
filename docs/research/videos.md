@@ -24,7 +24,12 @@ so each one stays here, also after its numbers are replaced. The source ids are 
 | CooGe 咕雞 | <https://www.youtube.com/channel/UCRjvrD-dsD66iHjR40MS1LA> | [BDO Ranger Awk PVE 431AP, Event Horizon, Yellow LS 17632 trash (clear all)](https://www.youtube.com/watch?v=l0eYNTJnos4) (S72) | 2026-11-07 | Monster and boss HP, DPS and combo at Event Horizon | `damage/zone-monsters.md`, `damage/dps-from-footage.md` |
 | CooGe 咕雞 | <https://www.youtube.com/channel/UCRjvrD-dsD66iHjR40MS1LA> | [BDO Ranger Awk PVE 401+1AP (total 2119), Temple of Aphrodon, Yellow LS 1426](https://www.youtube.com/watch?v=BqxeGlQDDMA) (S88) | 2026-08-13 | Monster HP, DPS and combo at Aphrodon Temple | `damage/zone-monsters.md`, `damage/dps-from-footage.md` |
 | ElmermolBDO | <https://www.youtube.com/@Elmermol> | [Succession Ninja PvE Guide - Combo Update/Movement/Addons/Reforge Stones](https://www.youtube.com/watch?v=kvdDqevN6NA) (S06) | 2026-01-22 | The combo C1, timings | `ninja-succession/combos.md`, `ninja-succession/frame-measurements.md` |
+| fwengli | <https://www.youtube.com/channel/UCzQdq9g0FZ_oaBF7CBatz0w> | [Black Desert Online Lv. 64 Awakening Ninja leveling part 105: more EXP at Orbita!](https://www.youtube.com/watch?v=mWN7A3fPuRM) (S97) | 2026-09-30 | Monster HP and DPS at Orbita Castle | `damage/zone-monsters.md`, `damage/dps-from-footage.md` |
+| fwengli | <https://www.youtube.com/channel/UCzQdq9g0FZ_oaBF7CBatz0w> | [Black Desert Online Lv. 63 Succession Agent leveling part 13: on to Orbita!](https://www.youtube.com/watch?v=Cm3q9ECm7jA) (S98) | 2026-09-06 | Monster HP and DPS at Orbita Castle | `damage/zone-monsters.md`, `damage/dps-from-footage.md` |
+| fwengli | <https://www.youtube.com/channel/UCzQdq9g0FZ_oaBF7CBatz0w> | [Black Desert Online Lv. 64 Awakening Ninja leveling part 27: now at Orbita! at night!](https://www.youtube.com/watch?v=HTi9XnqVcwI) (S99) | 2026-08-13 | Monster HP and DPS at Orbita Castle | `damage/zone-monsters.md`, `damage/dps-from-footage.md` |
+| fwengli | <https://www.youtube.com/channel/UCzQdq9g0FZ_oaBF7CBatz0w> | [Black Desert Online Lv. 64 Awakening Ninja leveling part 22: Nymphamaré wit](https://www.youtube.com/watch?v=yiw0z__bjkA) (S101) | 2026-08-10 | Monster HP and DPS at Nymphamaré Castle | `damage/zone-monsters.md`, `damage/dps-from-footage.md` |
 | iHayabuzah | <https://www.youtube.com/@ihayabuza> | [The last succession ninja pve guide you'll ever need.](https://www.youtube.com/watch?v=ZXOY4_Hwl9Q) (S15) | 2026-08-29 | A freestyle sequence, a rule of thumb | `ninja-succession/freestyle.md` |
+| JoeNightlight | <https://www.youtube.com/channel/UCIt1Lo2gqZnl2CVTs8FS9nQ> | [BDO, Nymphamare Castle, Awak Mystic, 1Hr., #DeathClout](https://www.youtube.com/watch?v=kEHqich_aNc) (S100) | 2026-08-19 | Monster HP and DPS at Nymphamaré Castle | `damage/zone-monsters.md`, `damage/dps-from-footage.md` |
 | Kslpx | <https://www.youtube.com/@KSLPX> | [Magaia Temple, Post Spot NERF 1 HR](https://www.youtube.com/watch?v=MYfUPkUKUIE) (S81) | 2026-09-10 | Monster HP and DPS at Magaia Temple after the change of 2026-09-10 | `damage/zone-monsters.md`, `damage/dps-from-footage.md` |
 | Kslpx | <https://www.youtube.com/channel/UC8B3H2PEi12NfSnYlt_mB3Q> | [Black Desert 2026 09 09, Pre Spot Nerf 1 HR, Magaia Temple, 3459 Kill 17.7k](https://www.youtube.com/watch?v=DhbYqZECbvw) (S82) | 2026-09-09 | The same, the day before | `damage/zone-monsters.md`, `damage/dps-from-footage.md` |
 | Kslpx | <https://www.youtube.com/channel/UC8B3H2PEi12NfSnYlt_mB3Q> | [Black Desert 2026 09 09, Suc Berserker, Hermesia Castle, 2727 Kill 17.3k TL](https://www.youtube.com/watch?v=exy6ZnVpvwE) (S87) | 2026-09-09 | Monster HP and DPS at Hermesia; check of DPS x seconds | `damage/zone-monsters.md`, `damage/dps-from-footage.md`, `damage/reading-footage.md` |
@@ -54,6 +59,7 @@ so each one stays here, also after its numbers are replaced. The source ids are 
 | Tarly | <https://www.youtube.com/@Tarly1> | [Aresion Temple, Maegu Succ, 15300+/hr (Lv2) (2602AP)](https://www.youtube.com/watch?v=hrzd_27XzHg) (S76) | 2026-09-20 | Monster HP, DPS and combo at Aresion Temple | `damage/zone-monsters.md`, `damage/dps-from-footage.md` |
 | UBack 유백 | <https://www.youtube.com/channel/UCwm-KgJmMWSRquHNgKadYiw> | [BDO 검은사막 아처 테네브라움성 PVE BlackDesert Archer Tenebraum](https://www.youtube.com/watch?v=qsOjN0xHTys) (S95) | 2026-08-16 | Monster HP and DPS at Tenebraum Castle | `damage/zone-monsters.md`, `damage/dps-from-footage.md` |
 | Velybear | <https://www.youtube.com/channel/UCN13I64u0MNTIcSe87CRiHA> | [(Seraph) Zephyros 1hr with DPS meter](https://www.youtube.com/watch?v=WdxEEIB3U4I) (S93) | 2026-08-11 | Monster HP and DPS at Zephyros Castle | `damage/zone-monsters.md`, `damage/dps-from-footage.md` |
+| Velybear | <https://www.youtube.com/@velybear> | [(Seraph) Soluns 1hr with DPS meter](https://www.youtube.com/watch?v=55oMy_LWl34) (S102) | 2026-08-11 | Monster HP and DPS at Gavinya Coastal Cliff | `damage/zone-monsters.md`, `damage/dps-from-footage.md` |
 | 낙동강효리알 | <https://www.youtube.com/channel/UCpvD8dxqpMpi3z0J_HcDy0A> | [검은사막전승위치 제피로스 사냥dps](https://www.youtube.com/watch?v=9Gi9Lu3P4vw) (S92) | 2026-08-20 | Monster HP and DPS at Zephyros Castle | `damage/zone-monsters.md`, `damage/dps-from-footage.md` |
 
 ## To analyze
@@ -87,7 +93,6 @@ Search only from **2026-08-06**: the day [Marni's Combat Analyzer came to NA/EU]
 | radfeather | <https://www.youtube.com/@radfeather> | [Temple of Aresion, 12m Rotation](https://www.youtube.com/watch?v=VNXcb3uGpvo) | 2026-08-31 | Aresion Temple | Hashashin, Awakening | whole window, 3 of 3; combo in the description |
 | Ronin Ryae | <https://www.youtube.com/@RoninRyae> | [402 AP AGENT Magaia Temple Grind](https://www.youtube.com/watch?v=iZohLG2Q72E) | 2026-09-09 | Magaia Temple | Agent, spec not in the title | widget open but not started: 0 in the first and third, so probably of no use |
 | Sieg Does Things | <https://www.youtube.com/@SiegDoesThings> | [Corsair Awakening Magaia Temple 18800](https://www.youtube.com/watch?v=3T6E4zCc-Ck) | 2026-09-09 | Magaia Temple | Corsair, Awakening | widget, 2 of 3; the first is a loading screen |
-| Velybear | <https://www.youtube.com/@velybear> | [(Seraph) Soluns 1hr with DPS meter](https://www.youtube.com/watch?v=55oMy_LWl34) | 2026-08-11 | Soluns | Seraph, spec not in the title | whole window, 3 of 3 |
 | いるる | <https://www.youtube.com/@i_rune> | [Aresion Temple, Maegu succ, 11m](https://www.youtube.com/watch?v=S2qpxOiUbuw) | 2026-09-07 | Aresion Temple | Maegu, Succession | whole window, 3 of 3; the first is at 0. Links to combo guides in the description |
 | Alligro | <https://www.youtube.com/channel/UC57ApbHfVlJ-15mtU_ZtCAQ> | [BDO - Magaia Temple - 2261 AP Deadeye - All 3 DPS Checks Passed](https://www.youtube.com/watch?v=7L_6xxvaq4w) | 2026-09-06 | Magaia Temple | Deadeye, spec not in the title | widget, second and third |
 | DAHLIA | <https://www.youtube.com/channel/UCywLIRUQga5prRiPYCeEYfQ> | [검은사막 각성 란 사건의 지평선 1사이클 5:50, BDO event horizon Aawakening Lahn 1Cycle 5:50](https://www.youtube.com/watch?v=g5BVKO_rbok) | 2026-11-05 | Event Horizon | Lahn, Awakening | widget, second and third |
@@ -118,17 +123,15 @@ Search only from **2026-08-06**: the day [Marni's Combat Analyzer came to NA/EU]
 | いるる | <https://www.youtube.com/channel/UCQ3WeQSLcr6equOtnKqVeQg> | [BDO, Agent Awaken, Event horizon 5 : 44](https://www.youtube.com/watch?v=2ghckszysyA) | 2026-12-19 | Event Horizon | Agent, Awakening | whole window, second and third |
 | 고정아님 | <https://www.youtube.com/channel/UCP-rVr0UnFNTCmZ4fTn4fOg> | [BDO succession berserker Event Horizon 1 Cycle 검은사막 전승 자이언트 사건의 지평선 한바퀴](https://www.youtube.com/watch?v=iv1Wt4p7rhI) | 2026-09-09 | Event Horizon | Berserker, Succession | widget, second and third |
 | 참참 | <https://www.youtube.com/channel/UCx_63l9cxcXOue0_RgOjA5Q> | [각성 미스틱과 허수아비 ( BDO, Awakening Mystic, Aphrodon Temple )](https://www.youtube.com/watch?v=H3CbJBz31VM) | 2026-08-24 | Aphrodon Temple | Mystic, Awakening | widget, second and third |
-| JoeNightlight | <https://www.youtube.com/channel/UCIt1Lo2gqZnl2CVTs8FS9nQ> | [BDO, Nymphamare Castle, Awak Mystic, 1Hr., #DeathClout](https://www.youtube.com/watch?v=kEHqich_aNc) | 2026-08-19 | Nymphamaré Castle | Mystic, Awakening | widget, second (not started in the first) |
-| fwengli | <https://www.youtube.com/channel/UCzQdq9g0FZ_oaBF7CBatz0w> | [Black Desert Online Lv. 64 Awakening Ninja leveling part 22: Nymphamaré wit](https://www.youtube.com/watch?v=yiw0z__bjkA) | 2026-08-10 | Nymphamaré Castle | Ninja, Awakening, level 64 | widget, all three |
 | Netherax | <https://www.youtube.com/channel/UCH4uNAsm3bFk-Lf6KkIFBkA> | [BDO, Aphrodon Temple TL:DR Guide & Grind 14802 (L2), Succession Maegu 2158](https://www.youtube.com/watch?v=9xmwFVsYtec) | 2026-08-14 | Aphrodon Temple | Maegu, Succession | widget, second |
 | Computer | <https://www.youtube.com/channel/UCgC3UYCS4w0qXMcwskywE5g> | [Black Desert - Aphrodon Temple - DPS CHECK SPOT?!](https://www.youtube.com/watch?v=z8-brGNSqE0) | 2026-08-13 | Aphrodon Temple | not in the title | whole window, first and second |
 | PRINC DARKER | <https://www.youtube.com/channel/UCZY412hsWk-G8CLsZgzGURw> | [Black Desert КАК РАБОТАЕТ УРОН В ИГРЕ анализатор марни](https://www.youtube.com/watch?v=j7qC7lNuFcA) | 2026-08-11 | test of how damage works, not a hunting spot | not in the title | whole window and widget, first |
 
-fwengli (<https://www.youtube.com/channel/UCzQdq9g0FZ_oaBF7CBatz0w>) also has 51 videos of **Orbita Castle**, 15 to 27 minutes each, all
+fwengli (<https://www.youtube.com/channel/UCzQdq9g0FZ_oaBF7CBatz0w>) also has 48 more videos of **Orbita Castle**, 15 to 27 minutes each, all
 with the widget. The number is the part in the title.
 
 Awakening Ninja, level 64, 2026-08-13 to 2026-09-30:
-[27](https://www.youtube.com/watch?v=HTi9XnqVcwI), [29](https://www.youtube.com/watch?v=qRo8sVbG6OM), [30](https://www.youtube.com/watch?v=S9sFOqAWt6U), [33](https://www.youtube.com/watch?v=QBY-1H2bRTI),
+[29](https://www.youtube.com/watch?v=qRo8sVbG6OM), [30](https://www.youtube.com/watch?v=S9sFOqAWt6U), [33](https://www.youtube.com/watch?v=QBY-1H2bRTI),
 [34](https://www.youtube.com/watch?v=jR82n8BRsmY), [36](https://www.youtube.com/watch?v=JUkmSR7-ejs), [38](https://www.youtube.com/watch?v=SG6R0gLUfXo), [39](https://www.youtube.com/watch?v=i96-mi-gkKk),
 [40](https://www.youtube.com/watch?v=lFuPcScRxfc), [42](https://www.youtube.com/watch?v=POUs5mYCdAY), [43](https://www.youtube.com/watch?v=GJr5bN2reAs), [44](https://www.youtube.com/watch?v=LHS-S8YOaRs),
 [45](https://www.youtube.com/watch?v=XGfFyFtMBu8), [46](https://www.youtube.com/watch?v=YjtnEu0CyW0), [47](https://www.youtube.com/watch?v=aTb5Pn54GKg), [48](https://www.youtube.com/watch?v=1FCoTGDefeU),
@@ -139,11 +142,10 @@ Awakening Ninja, level 64, 2026-08-13 to 2026-09-30:
 [72](https://www.youtube.com/watch?v=QqmNg7Ft_sI), [73](https://www.youtube.com/watch?v=x69XgcLCpzw), [74](https://www.youtube.com/watch?v=5dGsmaiLXgo), [76](https://www.youtube.com/watch?v=fUzTI8sp1UM),
 [77](https://www.youtube.com/watch?v=4Dgg3TDvMHs), [82](https://www.youtube.com/watch?v=alN6dwLbi98), [83](https://www.youtube.com/watch?v=WUEji9z2tiU), [90](https://www.youtube.com/watch?v=sPB_C6jhuQI),
 [91](https://www.youtube.com/watch?v=lZ7xKpG3nWU), [92](https://www.youtube.com/watch?v=8ec0RN8ECRo), [96](https://www.youtube.com/watch?v=y7lXKDk_QIk), [98](https://www.youtube.com/watch?v=cWMBTnhod08),
-[101](https://www.youtube.com/watch?v=Rq-53l9cR0I), [102](https://www.youtube.com/watch?v=Hksx2KZ4wrM), [103](https://www.youtube.com/watch?v=yq6bk7F4UgU), [104](https://www.youtube.com/watch?v=ccLs1ymUIxw),
-[105](https://www.youtube.com/watch?v=mWN7A3fPuRM).
+[101](https://www.youtube.com/watch?v=Rq-53l9cR0I), [102](https://www.youtube.com/watch?v=Hksx2KZ4wrM), [103](https://www.youtube.com/watch?v=yq6bk7F4UgU), [104](https://www.youtube.com/watch?v=ccLs1ymUIxw).
 
 Succession Agent, level 63, 2026-09-06:
-[13](https://www.youtube.com/watch?v=Cm3q9ECm7jA), [14](https://www.youtube.com/watch?v=8jBRDNg3Rlw).
+[14](https://www.youtube.com/watch?v=8jBRDNg3Rlw).
 
 Analyzer open but at 0 in the stills: [ShotRush](https://www.youtube.com/watch?v=cMqqKVp0wEY), [Wolfy & Нитрыч](https://www.youtube.com/watch?v=BsKu6jRNkMo), [Netherax](https://www.youtube.com/watch?v=6ReygnmxY1I). The first two explain the
 tool, in Russian.

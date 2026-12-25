@@ -81,14 +81,18 @@ The readings: [`meter-readings/`](meter-readings/). The videos and who made them
 
 | spot | monster | HP | how sure |
 |---|---|---|---|
+| Orbita Castle | normal monsters of the single packs, average | about 2.3 million | 2 videos, 2 classes; 1 pack of 8 counted, and the owner says 8 |
+| Orbita Castle | Titan, the last boss | about 18 million (17 to 19) | 2 fights, 2 classes, from its health bar |
+| Orbita Castle | Gravekeeper Golem | about 7 million, less sure | 1 video, from short pieces of its health bar |
+| Nymphamaré Castle | Coral Nagas, average of a pack | about 1.93 million | 2 videos, 2 classes; packs of 8, counted by the game |
 | Tenebraum Castle | Remnants of the Architect, Seer and Watcher, average | about 2.15 million | 1 video; 7 kills in each of 2 packs |
 | Tenebraum Castle | Manticore | about 9 million, less sure | the same video; the rest of a pack with it |
 | Jade Starlight Forest | average of everything, elites included | about 0.83 million | 1 video; 403 kills counted by the game |
 | Sycraia Ruins Lower Zone | average of everything, towers included | about 1.3 million, **or a little more** | 1 video, a whole hour |
 | Zephyros Castle | Thebe | about 2.55 million | 2 videos, 2 classes; the kills counted by the game |
 | Zephyros Castle | Shadow Knights and Priests, average | about 2.1 million or more, less sure | the same videos, which do not agree (1.7 and 2.1) |
-| Gavinya Coastal Cliff | Rock and Boulder Golems, average | about 1.8 million | 1 video, 2026-08-06; 1 pack counted, and the hour's loot agrees |
-| Gavinya Coastal Cliff | Sulfur Volcano Golem | about 15 million, less sure | the same video; other golems are hit at the same time |
+| Gavinya Coastal Cliff | Rock and Boulder Golems, average | about 1.8 million | 2 videos, 2 classes; the kills counted by the game in one |
+| Gavinya Coastal Cliff | Sulfur Volcano Golem | about 35 million (31 to 37) | the same videos, from its health bar while it is the only target |
 | Aphrodon Temple | normal monsters, average of a pack | about 2.1 million | 3 videos, 3 classes; the kills counted by the game |
 | Aphrodon Temple | the weak ones that come in between | about 0.2 million | 1 video, 2 groups counted |
 | Hermesia | average of a pack, the Overseer included | about 2.45 million | 3 videos, 3 classes; 1 pack counted |
@@ -414,17 +418,25 @@ exactly 10 from pack to pack, ten times in a row.
 
 ### From the analyzer: Gavinya Coastal Cliff
 
-One video only: [Kslpx](https://www.youtube.com/watch?v=lQA3Iw0xqiM) (S91), Berserker,
-Succession, 1,990 AP, 2026-08-06, the day of a change of the spot. Read: 9:21.
+| video | class | read | average, million |
+|---|---|---|---|
+| [lQA3Iw0xqiM](https://www.youtube.com/watch?v=lQA3Iw0xqiM) (S91), 2026-08-06, the day of a change of the spot | Berserker, Succession, 1,990 AP | 9:21 | 0.83 after 60:32 |
+| [55oMy_LWl34](https://www.youtube.com/watch?v=55oMy_LWl34) (S102), 2026-08-11 | Seraph, spec not said, 1,983 AP | 4:53, by hand | 0.77 after 58:40 |
 
-- **A pack takes 14.0 to 14.9 million**, eleven times. The one that could be counted has 8 kills,
-  so about **1.8 million each**. Rock and Boulder Golems were not told apart.
-- **The Volcano Golem has about 15 million**: what is left of the damage around it once the packs
-  are taken off.
-- **The whole hour agrees.** 1,380 monsters and 20,900 loot, at x270 for a Volcano Golem and
-  about x8.2 for the others, make about 37 Volcano Golems and 1,343 others. Those at 15 and
-  1.8 million are 2,970 million; the analyzer shows 3,017 million. (`computed`)
-- Whether its HP changed after that day was not checked.
+- **A Rock or Boulder Golem has about 1.8 million**, the two not told apart. With the Berserker a
+  pack takes 14.0 to 14.9 million, eleven times, and the one that could be counted has 8 kills. With
+  the Seraph the game counts 45 kills for 79.8 million, 1.77 each, from video 96 to 196, a
+  stretch with no Volcano Golem.
+- **The Volcano Golem has about 35 million.** While it is the only target, a full bar is worth
+  37.2, 35.3 and 36.6 million in three moments of the Seraph's video, where the bar is sharper, and
+  about 31 and 33 in two of the Berserker's.
+- This replaces 15 million, written here on 2026-12-25. That was what was left of the damage
+  after taking off the packs, and it counted every extra piece of loot as a Volcano Golem's. The
+  golems that come out when a Sulfur Stalagmite breaks also drop more: x35 to x49.
+- The Berserker's hour fits: 3,017 million for 1,380 monsters is about 16 Volcano Golems
+  and 1,364 others. (`computed`)
+- The Seraph's title says "Soluns". The map says Gavinya Volcano Zone, and the owner confirms it.
+- Whether the HP changed after those days was not checked.
 
 ### From the analyzer: Zephyros Castle
 
@@ -473,6 +485,49 @@ One video only: [Netherax](https://www.youtube.com/watch?v=g3AHLZSKpWY) (S96), M
   the three Keepers and their elites, and what is done to totems, lamps and braziers.
 - A pack has 8 to 11 monsters and takes 6 to 9 million. The kinds were not told apart: their
   loot differs (Brazier the least, Winter the most), so their HP may too.
+
+### From the analyzer: Orbita Castle
+
+Three videos of fwengli, two classes. How the round goes is from the owner, who has played it
+(2026-12-26), and the videos agree: the Graves of Light and Faith with their packs, a
+Gravekeeper Golem after each grave, then single packs of 8, then a far bigger pack with the
+Titan.
+
+| video | class | read | single packs, million | average, million |
+|---|---|---|---|---|
+| [mWN7A3fPuRM](https://www.youtube.com/watch?v=mWN7A3fPuRM) (S97), 2026-09-30 | Ninja, Awakening | 14:00 | 16.4 to 20.2, five; 18.5 on average | 0.98 after 18:25 |
+| [Cm3q9ECm7jA](https://www.youtube.com/watch?v=Cm3q9ECm7jA) (S98), 2026-09-06 | Agent, Succession | 18:21 | 17.6 to 19.1, four, two at a time | 0.74 after 18:21 |
+| [HTi9XnqVcwI](https://www.youtube.com/watch?v=HTi9XnqVcwI) (S99), 2026-08-13 | Ninja, Awakening | 13:29 | none: the player dies before | 0.90 after 13:29 |
+
+- **A normal monster has about 2.3 million**: 18.5 million for a pack of 8. The one pack counted
+  in the log has 8 lines and takes 18.6 million. The kinds were not told apart.
+- **The Titan has about 18 million.** Once the others are dead its bar and the damage go
+  together: 17.4 million for a full bar with the Ninja, 17 to 19 with the Agent.
+- **The Gravekeeper Golem has about 7 million, less sure**: it is the only target for a few
+  seconds at a time (0.7 million for a tenth of its bar).
+- The part with the graves gives no HP: the graves take damage too, and are not counted.
+- **Two short buffs.** The white lightning gives DP. The orange one gives +5% attack speed and +5%
+  critical hit damage. Neither damages monsters. Both tooltips say "Can deal heavy damage to
+  certain monsters", probably the golems and the Titan; the owner noticed no more damage on normal
+  monsters. So keep the DPS on the Titan apart from the usual DPS of a class. Source: the owner,
+  in the game, 2026-12-26.
+
+### From the analyzer: Nymphamaré Castle
+
+**A Coral Naga has about 1.93 million**, average of a pack. Both videos show the game's own
+counter of kills. It goes up by 8 with each pack, and a pack takes the same for both classes.
+Both are from after the HP -10% of 2026-06-18.
+
+| video | class | read | packs of 8, million | average, million |
+|---|---|---|---|---|
+| [kEHqich_aNc](https://www.youtube.com/watch?v=kEHqich_aNc) (S100), 2026-08-19 | Mystic, Awakening | 8:47 | 14.6 to 15.6 | 1.00 after 6:09; 0.87 near 59 min |
+| [yiw0z__bjkA](https://www.youtube.com/watch?v=yiw0z__bjkA) (S101), 2026-08-10 | Ninja, Awakening | 8:54 | 14.5 to 15.9 | 0.77 after 8:54; 0.70 after 15:31 |
+
+- Over a longer time it agrees: 156 kills for 307 million with the Mystic (1.97), 210 for 409
+  million with the Ninja (1.95). (`computed`)
+- The rest of the Ninja's video, read only now and then, gives less: 155 kills for 241 million
+  (1.56). Why was not looked into.
+- Trickster, Lookout and Chief Shaman were not told apart.
 
 ### From footage: Magaia Temple
 
