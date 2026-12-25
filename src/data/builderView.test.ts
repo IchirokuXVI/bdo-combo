@@ -2,11 +2,14 @@
 // the real data files. Expected values are hand calculations from
 // skills.json with dps-method.md ("Which time a use takes").
 import { expect, test } from 'vitest'
+import hashashinFile from '../../docs/research/hashashin-succession/game-skills.json'
 import combosFile from '../../docs/research/ninja-succession/combos.json'
-import { researchedSkills, stepText } from './builderView.ts'
+import { builderChecks, researchedSkills, stepText } from './builderView.ts'
 import { fromSeq, scoreBuilding } from './comboBuilder.ts'
-import { methodData } from './dpsMethod.ts'
-import { COMBO_SOURCES, type CombosFile } from './researchData.ts'
+import { methodData, sourceData } from './dpsMethod.ts'
+import { gameSource } from './gameMethod.ts'
+import type { GameSkillsFile } from './gameSkills.ts'
+import { COMBO_SOURCES, sourceFor, type CombosFile } from './researchData.ts'
 import { NINJA_SUCCESSION_SKILLS } from './skillData.ts'
 
 const data = methodData(NINJA_SUCCESSION_SKILLS, (combosFile as CombosFile).skills)
@@ -22,4 +25,20 @@ test('a skill cut short says its time in full, also when that is its "anything e
   expect(stepText(0, result, skills)).toBe(
     'Takes 0.06 s, cut short by Evasive Shuriken Malice (0.33 s in full)',
   )
+})
+
+test('Checks never says "Never applied" of a buff given only by a skill with no time', () => {
+  // Aal's Protection gives All AP +20 and has no time in the game's files, so
+  // it is left out of every check (decision 0063, point 2).
+  const file = hashashinFile as unknown as GameSkillsFile
+  const data = sourceData(gameSource(file), 'hashashin-succession')
+  const hashashin = {
+    source: sourceFor('Hashashin', 'Succession'),
+    data,
+    nameOf: (number: string) => file.skills[number]?.name ?? number,
+    iconOf: () => undefined,
+  }
+  const steps = fromSeq('5500')
+  const rows = builderChecks(scoreBuilding(steps, false, data), steps, false, hashashin)
+  expect(rows.map(({ title }) => title)).toEqual(['Skills with no timings'])
 })

@@ -332,8 +332,8 @@ when data is missing".
 | Class field | every class with its specs, as "Ninja, Succession", the same as in New layout. It starts on "Ninja, Succession". A combo opened from its page sets it |
 | Changing the class | empties the combo, after "Replace the combo you are building?" when it has changes that are not saved |
 | A class with no `skills.json` and a `game-skills.json` (every class and spec but Succession Ninja) | the whole page, as a class with a `skills.json`: figures, Checks, Buffs and "Allow waits", from the game's files ([dps-method.md](dps-method.md), "A class from the game's files"; decisions 0049 and 0057, `proposed`). The file of that class and spec is fetched when the builder shows it |
-| A class with neither, and one whose `game-skills.json` is not fetched yet or could not be | the same page, with less on it: the number of skills only, no Checks, no Buffs, no "Allow waits". Loop still works: it only says what kind of combo it is. Nothing says that a fetch failed; the next page that needs the file fetches again |
-| A combo of a class with a `skills.json`, with skills and a time for none of them | the same: the number of skills only, no Checks, no Buffs, no "Allow waits" (decision 0039, point 7). They come back with the first skill that has a time. The empty combo shows them, as mock 60 draws it |
+| A class with neither, and one whose `game-skills.json` is not fetched yet or could not be | the same page, with less on it: the number of skills only. Buffs, Checks, "Allow waits" and the row "Timeline" stay, so changing the class does not make them come and go; Buffs has nothing to tick, and Checks only counts the skills ("3 skills have no timings. They add no time and no damage."), or says "Nothing to check yet" for an empty combo ([decision 0063](decisions/0063-builder-side-column-stays.md)). Loop still works: it only says what kind of combo it is. Nothing says that a fetch failed; the next page that needs the file fetches again |
+| A combo of a class with a `skills.json`, with skills and a time for none of them | the number of skills only, with Buffs, Checks, "Allow waits" and the row "Timeline" as in any combo (decision 0063). The same for a class from the game's files |
 
 ### Changing a combo
 
@@ -383,11 +383,12 @@ method:
 While a skill is dragged, the bar shows that skill, selected or not, and
 Remove reads "Drop here to remove" (mock 20).
 
-The first row of Checks, "timing":
+The first row of Checks, "timing", is there only when the combo breaks
+([decision 0063](decisions/0063-builder-side-column-stays.md)):
 
 | The combo | Text |
 |---|---|
-| does not break | "Every skill is ready when you use it.", or with a wait in it "Every skill is ready when you use it, with the waits shown." |
+| does not break, or has no skill with a time | no row |
 | breaks on a cooldown | "Shadow Slash is used again before it is ready." (mock 21) |
 | breaks on another check | the words of the break (dps-method.md, "Where a combo breaks") with a full stop: "Fox Claw cannot follow Shuriken Malice." |
 
@@ -400,6 +401,7 @@ skill with no time is not one of them.
 | Save combo "not available" | while the combo is empty, has grey skills, or is a loop that cannot start again. No reason on the screen; screen readers hear it as the button's description: "Add a skill first.", "Some skills are not counted.", "The loop cannot start again." |
 | Search | "Search strings and skills"; "Search skills" for a class with no strings. A list with no match says "None has that name." |
 | Changing the class | "Replace the combo you are building?", "Changing the class to Kunoichi, Awakening empties it. Undo cannot bring it back.", Cancel and Change class |
+| "No skills yet" | the box of an empty combo is as high as one row of icons, so adding the first skill moves nothing (decision 0063). The panel of the figures keeps the room of the line under them, and on a phone of the first row of icons |
 | The combo's icons | in columns of one icon's width, spread with the space between them; a short last row lines up with the rows above; a wait is an item of its own |
 | A loop's wait back to the start | drawn after the last skill, before "Repeat": in the interface it goes at the end (owner, 2026-12-22). Where the code and the saved `seq` keep it is free, the owner said the same day; they keep it as `~` on the first skill, as `combos.json` does, or on the first skill with a time when the combo starts with skills that have none. Decision 0040, point 8, says "on the first skill"; the two differ only for such a combo |
 | Side column | Buffs, then Checks under it |
@@ -465,14 +467,18 @@ Succession and 3121 (Absolute: Black Moonlight) for Awakening; Ninja Step is
 | Rule | Detail |
 |---|---|
 | Loop on | the last skill must be allowed before the first, and every cooldown met on every pass. With waits allowed, a wait back to the start is written on the first step that has a time |
-| A loop that breaks at its restart | no skill turns grey. Checks says "Problem: loop" with the reason; the figures are those of one pass; it cannot be saved while Loop is on |
+| A loop that breaks at its restart | no skill turns grey. Checks says "Problem: loop" with the reason (a loop that can start again has no row, decision 0063); the figures are those of one pass; it cannot be saved while Loop is on |
 | "Already up when the combo starts" | "not available" while Loop is on |
 | "Buff damage bonus", "Already up" | kept with the combo being built, not saved with the combo. Cards and pages show the bonus on and nothing up |
 | "Buff damage bonus" off | no buff gives damage; attack speed still makes skills shorter ([dps-method.md](dps-method.md), "Buffs") |
 | A row of "Already up" | the buff's name from `skills.json`, and what it gives when the name does not say it: "Melee AP +20"; "DP debuff", "Monster DP −20". For a class from the game's files: one row for each buff the skills of the combo apply, named by what it gives ("All AP +20"; two that give the same for another length say it, "All AP +20 (30 s)"). An empty combo has no row |
 
 Checks has one row for each effect of `skills.json` (for a class from the
-game's files: each effect the skills of the combo apply): the longest time
+game's files: each effect that skills of the combo with a time apply). The
+rows are always there, met or not, also for an empty combo and for one whose
+skills have no times (decision 0063). An empty combo of a class from the
+game's files has no row to show, and says "Nothing to check yet", "Add a
+skill to see its timing and buffs." A row gives the longest time
 between two skills that apply it, counting the time from the start with the
 seconds left, and for a loop the time round the restart.
 
@@ -491,7 +497,7 @@ effects, with no "OK" or "Problem":
 
 | Row | When | Words |
 |---|---|---|
-| "Estimated times" | always, once the combo has a skill | "Times are estimates from the game's files, at attack speed +44%." The speed is that of the figures shown: "Used" of Parameters, here 27% from the level and the default ticks, Hashashin's 7% and the add-on that is always on ([dps-method.md](dps-method.md)) |
+| "Estimated times" | once a skill of the combo has a time | "Times are estimates from the game's files, at attack speed +44%." The speed is that of the figures shown: "Used" of Parameters, here 27% from the level and the default ticks, Hashashin's 7% and the add-on that is always on ([dps-method.md](dps-method.md)) |
 | "Pairs not sure" | a counted skill leaves into the next one by a way with `unsure` | "1 pair is not sure." or "3 pairs are not sure." |
 
 The page of a combo and the cards do not say either.
@@ -507,7 +513,7 @@ until the owner accepts the build. Every time and figure is the DPS method's
 
 | Part | Detail |
 |---|---|
-| Place | a row "Timeline" in the panel of the combo, under its icons and messages, on the Combo tab. Closed on a first visit; the browser remembers whether it was left open ([saved-data.md](saved-data.md)). Not there when the page shows the number of skills only (above, "The class") |
+| Place | a row "Timeline" in the panel of the combo, under its icons and messages, on the Combo tab. Closed on a first visit; the browser remembers whether it was left open ([saved-data.md](saved-data.md)). Always there, so nothing under it moves ([decision 0063](decisions/0063-builder-side-column-stays.md)). Opened with no skill that has a time, it says "Add a skill that has a time, and the timeline shows here." |
 | Selected skill | the same one as in the combo above: pressing a skill in either selects it in both. With none selected, the first one is shown |
 | Details | a box with the skill, its input, "Prev. step" and "Next step", and: Starts at, Takes (cut short by what, and its time in full), Attack speed, Gain from buffs (each buff that is up, with the seconds it has left), Damage, Skill DPS, Cooldown (when it is ready and used again), Combo DPS so far. A grey skill says why it is not counted and the time it would take |
 | Skills | one bar for each skill, as wide as its time, with a cut corner when the next skill cuts it short. A wait is hatched; a loop's wait back to the start is at the end. Grey skills are dashed, one after the other where they would stand. A skill with no timings is not drawn; a line over the box counts them |

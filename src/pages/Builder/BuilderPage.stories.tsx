@@ -348,12 +348,50 @@ export const SkillsWithNoTimings = meta.story({
 })
 
 /**
- * Only skills with no timings: the number of skills, and no Checks, no
- * Buffs and no "Allow waits" (decision 0039, point 7).
+ * Only skills with no timings: the number of skills for a figure, with
+ * Buffs, Checks and "Allow waits" as in any combo. Checks says which buffs
+ * are missing, and nothing about the timing (decision 0063).
  */
 export const OnlySkillsWithNoTimings = meta.story({
   name: 'Only skills with no timings',
-  args: { initial: ninja('NS AC') },
+  args: { initial: ninja('NS AC', { up: false }) },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('heading', { name: 'Buffs' })).toBeVisible()
+    await expect(canvas.getByRole('switch', { name: 'Allow waits' })).toBeVisible()
+    await expect(
+      canvas.getByText('2 skills have no timings. They add no time and no damage.'),
+    ).toBeVisible()
+    await expect(canvas.getAllByText('Never applied.')).toHaveLength(3)
+    await expect(canvas.queryByText(/^Every skill is ready/)).toBeNull()
+    await expect(canvas.getByRole('button', { name: /^Timeline/ })).toBeVisible()
+  },
+})
+
+/**
+ * Adding the first skills moves nothing: the lists stay where they are, also
+ * when a skill has no timings (decision 0063, point 4).
+ */
+export const FirstSkillMovesNothing = meta.story({
+  name: 'The first skill moves nothing',
+  play: async ({ canvas, userEvent }) => {
+    const heading = canvas.getByRole('heading', { name: 'Strings' })
+    const top = () => Math.round(heading.getBoundingClientRect().top + window.scrollY)
+    const before = top()
+    const add = (name: string) =>
+      userEvent.click(row(canvas.getByRole('list', { name: 'Single skills' }), name))
+    await add('Ankle Cutter')
+    await expect(canvas.getByRole('button', { name: /^1\. Ankle Cutter/ })).toBeVisible()
+    await expect(top()).toBe(before)
+    await add('Shadow Slash')
+    await expect(canvas.getByText('DPS (%/s)')).toBeVisible()
+    await expect(top()).toBe(before)
+  },
+})
+
+/** The timeline left open, with nothing to draw: it says what it waits for. */
+export const TimelineOpenWithNoTimings = OnlySkillsWithNoTimings.extend({
+  name: 'Timeline open, only skills with no timings',
+  args: { timelineOpen: true },
 })
 
 /**
