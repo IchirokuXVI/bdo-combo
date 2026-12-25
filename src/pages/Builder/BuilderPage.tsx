@@ -33,6 +33,7 @@ import {
   breakMessage,
   buffName,
   builderChecks,
+  checksWithNoData,
   effectName,
   givesText,
   pickListRows,
@@ -54,6 +55,7 @@ import {
   removeSkill,
   removeWait,
   saveProblem,
+  scoreBuilding,
   scoreBuilt,
   skillPicks,
   stringPicks,
@@ -526,12 +528,20 @@ export function BuilderPage({
     // A skill known by its number ends with what its tooltip says, and a full stop.
     return `${text}${text.endsWith('.') ? '' : '.'} Waits ${restart.toFixed(1)} s for the restart`
   }
-  // A combo with a time for no step shows the number of skills only
-  // (decision 0039, point 7). The empty combo is drawn as mock 60.
-  const timed = data !== undefined && (steps.length === 0 || (result?.untimed ?? 0) < steps.length)
-
+  // An empty combo has its Checks too: which buffs are missing (decision 0063).
+  const checks =
+    data && skills
+      ? builderChecks(
+          result ?? scoreBuilding(steps, kept.loop, data, extra),
+          steps,
+          kept.loop,
+          skills,
+          scored?.speed,
+        )
+      : checksWithNoData(steps.length)
+  // With a time for no step there is nothing to draw; its row stays (decision 0063).
   const timeline =
-    timelineOpen && scored && skills
+    timelineOpen && scored && skills && scored.result.untimed < steps.length
       ? comboTimeline(scored.result, steps, kept.loop, skills, scored.speed, options)
       : undefined
 
@@ -562,19 +572,17 @@ export function BuilderPage({
             checked={kept.loop}
             onChange={(loop) => change(snapshot({ loop }), loop ? 'Loop on' : 'Loop off', selected)}
           />
-          {timed && (
-            <Toggle
-              label="Allow waits"
-              checked={kept.waits}
-              onChange={(waits) =>
-                change(
-                  snapshot({ waits, steps: waits ? steps : withoutWaits(steps) }),
-                  waits ? 'Waits allowed' : 'Waits off: every wait removed',
-                  selected,
-                )
-              }
-            />
-          )}
+          <Toggle
+            label="Allow waits"
+            checked={kept.waits}
+            onChange={(waits) =>
+              change(
+                snapshot({ waits, steps: waits ? steps : withoutWaits(steps) }),
+                waits ? 'Waits allowed' : 'Waits off: every wait removed',
+                selected,
+              )
+            }
+          />
         </div>
         <SelectedSkillBar
           title={
@@ -609,21 +617,19 @@ export function BuilderPage({
             <strong>{shown.title}</strong> {shown.text}
           </p>
         )}
-        {timed && (
-          <div className={styles.timeline}>
-            <Disclosure
-              title="Timeline"
-              note="Buffs, cooldowns and damage at every moment of the combo"
-              open={timelineOpen}
-              onChange={(open) => {
-                setTimelineOpen(open)
-                onTimeline?.(open)
-              }}
-            >
-              <ComboTimeline timeline={timeline} selected={selected} onSelect={setSelected} />
-            </Disclosure>
-          </div>
-        )}
+        <div className={styles.timeline}>
+          <Disclosure
+            title="Timeline"
+            note="Buffs, cooldowns and damage at every moment of the combo"
+            open={timelineOpen}
+            onChange={(open) => {
+              setTimelineOpen(open)
+              onTimeline?.(open)
+            }}
+          >
+            <ComboTimeline timeline={timeline} selected={selected} onSelect={setSelected} />
+          </Disclosure>
+        </div>
       </section>
       <div className={styles.columns}>
         <div className={styles.lists}>
@@ -653,35 +659,27 @@ export function BuilderPage({
             </>
           )}
         </div>
-        {timed && (
-          <aside aria-label="Buffs and checks" className={styles.side}>
-            <h2 className={styles.heading}>Buffs</h2>
-            <Toggle
-              label="Buff damage bonus"
-              help="Skills hit harder while a buff is up. These values are estimates, not measured in game."
-              checked={kept.bonus}
-              onChange={(bonus) => setKept((now) => ({ ...now, bonus }))}
-            />
-            <EffectsUp
-              effects={effects}
-              unavailable={kept.loop}
-              onChange={(code, up, seconds) =>
-                setKept((now) => ({
-                  ...now,
-                  effectsUp: { ...now.effectsUp, [code]: { up, seconds } },
-                }))
-              }
-            />
-            <h2 className={styles.heading}>Checks</h2>
-            <CheckList
-              checks={
-                scored && skills
-                  ? builderChecks(scored.result, steps, kept.loop, skills, scored.speed)
-                  : [{ title: 'Nothing to check yet', text: 'Add a skill to see its timing and buffs.' }]
-              }
-            />
-          </aside>
-        )}
+        <aside aria-label="Buffs and checks" className={styles.side}>
+          <h2 className={styles.heading}>Buffs</h2>
+          <Toggle
+            label="Buff damage bonus"
+            help="Skills hit harder while a buff is up. These values are estimates, not measured in game."
+            checked={kept.bonus}
+            onChange={(bonus) => setKept((now) => ({ ...now, bonus }))}
+          />
+          <EffectsUp
+            effects={effects}
+            unavailable={kept.loop}
+            onChange={(code, up, seconds) =>
+              setKept((now) => ({
+                ...now,
+                effectsUp: { ...now.effectsUp, [code]: { up, seconds } },
+              }))
+            }
+          />
+          <h2 className={styles.heading}>Checks</h2>
+          <CheckList checks={checks} />
+        </aside>
       </div>
     </>
   )

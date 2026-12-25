@@ -193,10 +193,23 @@ export function buffName(code: string, data: MethodData, steps: readonly BuildSt
   return data.source.timedPassives.find((passive) => passive.code === code)?.name ?? code
 }
 
+const NOTHING_TO_CHECK: Check = {
+  title: 'Nothing to check yet',
+  text: 'Add a skill to see its timing and buffs.',
+}
+
+/** Checks for a class whose skill data is not there: it can only count the skills. */
+export function checksWithNoData(steps: number): Check[] {
+  return steps === 0
+    ? [NOTHING_TO_CHECK]
+    : [{ title: 'Skills with no timings', text: noTimings(steps) }]
+}
+
 /**
- * The rows of Checks (app-screens.md, "Loops and buffs"). `speed`: the
- * attack speed of "Used" the figures are for, a whole percent; left out,
- * the source's own with no buff up.
+ * The rows of Checks (app-screens.md, "Loops and buffs"; decision 0063):
+ * every buff, met or not; the timing and the loop only when they are a
+ * problem. `speed`: the attack speed of "Used" the figures are for, a whole
+ * percent; left out, the source's own with no buff up.
  */
 export function builderChecks(
   result: ComboResult,
@@ -205,9 +218,6 @@ export function builderChecks(
   skills: BuilderSkills,
   speed?: number,
 ): Check[] {
-  if (steps.length === 0) {
-    return [{ title: 'Nothing to check yet', text: 'Add a skill to see its timing and buffs.' }]
-  }
   const checks: Check[] = []
   if (result.break) {
     checks.push({
@@ -218,31 +228,24 @@ export function builderChecks(
           ? `${skills.nameOf(result.break.skill)} is used again before it is ready.`
           : `${breakText(result.break, skills.nameOf)}.`,
     })
-  } else {
-    const waits = steps.some(({ wait }) => wait)
+  }
+  if (loop && result.loopProblem) {
     checks.push({
-      state: 'ok',
-      title: 'timing',
-      text: waits
-        ? 'Every skill is ready when you use it, with the waits shown.'
-        : 'Every skill is ready when you use it.',
+      state: 'problem',
+      title: 'loop',
+      text: `It cannot start again: ${breakText(result.loopProblem, skills.nameOf)}. The figures are those of one pass.`,
     })
   }
-  if (loop) {
-    checks.push(
-      result.loopProblem
-        ? {
-            state: 'problem',
-            title: 'loop',
-            text: `It cannot start again: ${breakText(result.loopProblem, skills.nameOf)}. The figures are those of one pass.`,
-          }
-        : { state: 'ok', title: 'loop', text: 'It can start again from step 1.' },
-    )
-  }
-  const effects = skills.data?.source.effects(steps.map(({ skill }) => skill)) ?? []
+  const source = skills.data?.source
+  const codes = steps.map(({ skill }) => skill)
+  const effects = source?.effects(codes) ?? []
+  // A buff given only by skills with no time has no row: they are left out of every check.
+  const checked = new Set(
+    source?.effects(codes.filter((code) => source.hasTime(code))).map(({ code }) => code),
+  )
   for (const check of result.effects) {
     const effect = effects.find(({ code }) => code === check.code)
-    if (!effect) continue
+    if (!effect || !checked.has(effect.code)) continue
     checks.push({
       state: check.ok ? 'ok' : 'problem',
       title: effectName(effect.name),
@@ -261,8 +264,8 @@ export function builderChecks(
           : `${result.unseen} links were not seen in footage. Their times are estimates.`,
     })
   }
-  if (skills.data?.source.estimated) {
-    const used = speed ?? Math.round(skills.data.source.attackSpeed * 100)
+  if (source?.estimated && result.untimed < steps.length) {
+    const used = speed ?? Math.round(source.attackSpeed * 100)
     checks.push({
       title: 'Estimated times',
       text: `Times are estimates from the game's files, at attack speed +${used}%.`,
@@ -280,7 +283,7 @@ export function builderChecks(
       text: noTimings(result.untimed),
     })
   }
-  return checks
+  return checks.length > 0 ? checks : [NOTHING_TO_CHECK]
 }
 
 /** The message under the combo where it breaks (mock 21); none when it does not. */

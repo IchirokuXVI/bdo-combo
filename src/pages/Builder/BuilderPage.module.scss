@@ -28,6 +28,11 @@
 // the combo's skills at the right end. On a wide window it stays in view
 // while the page under it scrolls; on a phone it scrolls away (mock 103).
 .panel {
+  // The main number, its label and the line under them.
+  --height-figures: calc(
+    var(--text-40) + var(--text-16) * 1.5 + var(--space-12) + var(--text-14) * 1.35
+  );
+
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
@@ -46,13 +51,19 @@
       color-mix(in srgb, var(--color-black) 60%, transparent);
   }
 
+  // Room for the first row of icons too, which is under the figures here.
   @include phone {
+    align-content: flex-start;
+    min-height: calc(var(--height-figures) + var(--space-12) + var(--icon-list));
     padding: var(--space-16);
   }
 }
 
+// As high with no figures as with one row of them, so the first skills move
+// nothing below (decision 0063, point 4).
 .figures {
   min-width: 0;
+  min-height: var(--height-figures);
 }
 
 // Icons of the list's size, in rows that end at the panel's edge. They get

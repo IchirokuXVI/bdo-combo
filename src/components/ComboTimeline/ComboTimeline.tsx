@@ -17,7 +17,7 @@ import { Toggle } from '../Toggle/Toggle.tsx'
 import styles from './ComboTimeline.module.scss'
 
 export type ComboTimelineProps = {
-  /** From `comboTimeline`. None while the combo is empty. */
+  /** From `comboTimeline`. None while no skill of the combo has a time. */
   timeline?: ComboTimelineData
   /** The selected step of the combo, from 0. With none, the first one is shown. */
   selected?: number
@@ -91,7 +91,7 @@ export function ComboTimeline({ timeline, selected, onSelect }: ComboTimelinePro
   }, [start, axis, width])
 
   if (!timeline) {
-    return <p className={styles.empty}>Add a skill, and its timeline shows here.</p>
+    return <p className={styles.empty}>Add a skill that has a time, and the timeline shows here.</p>
   }
 
   const { steps, buffs, end, soFar, damage, closest } = timeline

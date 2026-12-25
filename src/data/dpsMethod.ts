@@ -1191,32 +1191,29 @@ function score(combo: ComboInput, data: MethodData, options: MethodOptions): Sco
   }
   const endSpeed = speedOf(upAt(atEnd, duration))
 
-  const effectChecks: EffectCheck[] =
-    counted.length === 0
-      ? []
-      : effects.map((effect): EffectCheck => {
-          const times = renewals.get(effect.code)!
-          const left = !loop ? options.effectsUp?.[effect.code] : undefined
-          const up = left !== undefined && left > 0
-          const set = always.has(effect.code) ? { always: true as const } : {}
-          if (times.length === 0 && !up) return { code: effect.code, ok: 'always' in set, ...set }
-          let longest = 0
-          if (loopEnd !== undefined) {
-            longest = times[0] + duration - times[times.length - 1]
-          } else {
-            let from = up ? (left as number) - effect.seconds : 0
-            for (const at of times) {
-              longest = Math.max(longest, at - from)
-              from = at
-            }
-            longest = Math.max(longest, duration - from)
-          }
-          for (const [n, at] of times.entries()) {
-            if (n > 0) longest = Math.max(longest, at - times[n - 1])
-          }
-          const ok = 'always' in set || longest <= effect.seconds + EPSILON
-          return { code: effect.code, longest, ok, ...set }
-        })
+  const effectChecks = effects.map((effect): EffectCheck => {
+    const times = renewals.get(effect.code)!
+    const left = !loop ? options.effectsUp?.[effect.code] : undefined
+    const up = left !== undefined && left > 0
+    const set = always.has(effect.code) ? { always: true as const } : {}
+    if (times.length === 0 && !up) return { code: effect.code, ok: 'always' in set, ...set }
+    let longest = 0
+    if (loopEnd !== undefined) {
+      longest = times[0] + duration - times[times.length - 1]
+    } else {
+      let from = up ? (left as number) - effect.seconds : 0
+      for (const at of times) {
+        longest = Math.max(longest, at - from)
+        from = at
+      }
+      longest = Math.max(longest, duration - from)
+    }
+    for (const [n, at] of times.entries()) {
+      if (n > 0) longest = Math.max(longest, at - times[n - 1])
+    }
+    const ok = 'always' in set || longest <= effect.seconds + EPSILON
+    return { code: effect.code, longest, ok, ...set }
+  })
 
   // Each counted use holds how it ends: cut short by the next counted
   // step, by the loop's first one, or played in full.
