@@ -6,6 +6,7 @@ import { lastFound } from './foundCharacters.ts'
 import { copyToFolder, keepInFolder } from './gameFolder.ts'
 import { characterId } from './knownCharacters.ts'
 import type { LayoutSlots } from './layoutEditing.ts'
+import { keptParameters } from './parametersKept.ts'
 import { LAYOUTS, type Layout } from './researchData.ts'
 import {
   assign,
@@ -176,7 +177,8 @@ export function saveBuiltCombo(
   choices?: Choices,
 ): { from: string } | { notSaved: NotSaved } {
   const { records } = saved.read()
-  const result = builtRecords(records, built, choices, making())
+  // With the user's parameters: their add-ons can change whether a combo works at some attack speed.
+  const result = builtRecords(records, built, choices, making(), undefined, keptParameters.read())
   if ('refused' in result) return { notSaved: result.refused === 'gone' ? 'gone' : 'broken' }
   const notSaved = keep([...result.write, ...firstPicked(records, choices?.characters ?? [])])
   return notSaved ? { notSaved } : { from: savedFrom(result.id) }

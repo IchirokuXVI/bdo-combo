@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useLocation, useNavigate } from 'react-router'
+import { useLocation, useMatch, useNavigate } from 'react-router'
 import {
   keepBuilder,
   openedBuilder,
@@ -11,16 +11,26 @@ import { useCharacters } from '../../data/foundCharacters.ts'
 import { pickable } from '../../data/knownCharacters.ts'
 import { saveBuiltCombo } from '../../data/savedActions.ts'
 import { useSaved } from '../../data/savedStore.ts'
+import { useParameters } from '../../data/useParameters.ts'
 import { BuilderPage } from './BuilderPage.tsx'
 
+/** Hash addresses (decision 0029): the Combo tab, and the Parameters tab under it. */
+const COMBO = '/builder'
+const PARAMETERS = '/builder/parameters'
+
 /**
- * The combo builder with the combo kept in this browser, at `#/builder`. A
- * combo that comes with the navigation, from "Open in combo builder" or "New
- * combo", takes the place of the kept one.
+ * The combo builder with the combo and the parameters kept in this browser.
+ * Its Combo tab is at `#/builder` and its Parameters tab at
+ * `#/builder/parameters`: one route shows both, so going from one to the
+ * other, by the tab or by the navbar, keeps the combo and what Undo
+ * remembers. A combo that comes with the navigation, from "Open in combo
+ * builder" or "New combo", takes the place of the kept one.
  */
 export function BuilderRoute() {
   const { pathname, search, state } = useLocation()
   const navigate = useNavigate()
+  const onParameters = useMatch(PARAMETERS) !== null
+  const [parameters, keepParameters] = useParameters()
   const { records } = useSaved()
   const known = useCharacters(records)
   const [initial] = useState(() => {
@@ -37,6 +47,10 @@ export function BuilderRoute() {
     <BuilderPage
       initial={initial}
       onKeep={keepBuilder}
+      parameters={parameters}
+      onParameters={keepParameters}
+      tab={onParameters ? 'parameters' : 'combo'}
+      onTab={(tab) => navigate(tab === 'parameters' ? PARAMETERS : COMBO)}
       saving={{
         characters: pickable(known),
         opened: (from) => openedCombo(from, records),

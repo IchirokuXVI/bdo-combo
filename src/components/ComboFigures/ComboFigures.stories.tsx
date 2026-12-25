@@ -12,7 +12,7 @@ const figures = (id: string) => comboPageData('ninja-succession', id)!.combo!.fi
 
 const meta = preview.meta({ component: ComboFigures })
 
-/** 108,286 %/s over 9.34 s, 1,011,503% in 21 skills. */
+/** C1 with the default parameters: 110,404 %/s over 9.16 s, up to 43%. */
 export const C1 = meta.story({ args: { figures: figures('C1') } })
 
 /** A community combo has its timings off: total damage without buffs, and skills. */
@@ -55,7 +55,8 @@ export const Phone = meta.story({
   args: { figures: figures('C1') },
 })
 
-// The figures of mock 112, for C1 with Hermesia Castle and the typical AP.
+// The figures drawn in mock 112, for C1 with Hermesia Castle and the typical
+// AP. They hold the old time margin (decision 0062); the app shows others.
 const c1WithParameters = {
   dps: 110910,
   duration: 9.12,

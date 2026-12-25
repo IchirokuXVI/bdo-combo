@@ -47,6 +47,10 @@ chose to take the margin out of the project until its form is clear.
   to 43% attack speed, not 50%. The default stats have 50%, so C1 is "Too
   fast" for them, and its figures are those at 43%. The "50%" in decision
   0058, point 12, held with the margin.
+  In the same way, points 9, 15 and "Consequences" of
+  [decision 0061](0061-what-the-build-of-parameters-chose.md) quote figures
+  with the margin (C1 with Black Spirit's Rage is now 116,722 `%/s` at 43%,
+  and the combo of mock 98 needs 42% to 100%).
 - The figures in the worked examples of
   [decision 0060](0060-class-passives-in-a-combo.md) hold the margin;
   `dps-method.md` has the ones without it.
@@ -56,7 +60,7 @@ chose to take the margin out of the project until its form is clear.
 - Updated in the same change: `dps-method.md`,
   `ninja-succession-timings.md`, `ninja-succession-strings.md`,
   `glossary.md`, `product.md`, `research-data-files.md`, `app-screens.md`,
-  `src/data/dpsMethod.ts`, `src/data/comboBuilder.ts`, their tests, and the
+  `src/data/dpsMethod.ts`, `src/data/comboBuilder.ts`, `src/data/comboFigures.ts`, their tests, and the
   scripts `dps_method.py`, `ninja_combo_search.py`, `ninja_loop_search.py`,
   `ninja_easy_search.py`, `ui_layout_timeline.py` and the research combo
   builder page.

@@ -16,6 +16,7 @@ import { givesText, noTimings } from './format.ts'
 
 export { givesText }
 import { skillIcon } from './icons.ts'
+import { ADD_ONS } from './parameterTicks.ts'
 import type { ComboSource } from './researchData.ts'
 import type { SkillInfo } from './skillInfo.ts'
 
@@ -178,12 +179,31 @@ export function effectName(name: string): string {
   return name.charAt(0).toUpperCase() + name.slice(1)
 }
 
-/** The rows of Checks (app-screens.md, "Loops and buffs"). */
+/**
+ * The name of a buff that runs out, for "Too slow for this combo."
+ * (`runsOut` of dpsMethod.ts): a skill's effect by its name, as Checks has
+ * it; an add-on by what it gives, as its tick words it ("Attack speed
+ * +10%"); a passive by its name.
+ */
+export function buffName(code: string, data: MethodData, steps: readonly BuildStep[]): string {
+  const effect = data.source.effects(steps.map(({ skill }) => skill)).find((one) => one.code === code)
+  if (effect) return effectName(effect.name)
+  const addOn = ADD_ONS.find(({ kind }) => kind === code)
+  if (addOn) return givesText(addOn.gives)
+  return data.source.timedPassives.find((passive) => passive.code === code)?.name ?? code
+}
+
+/**
+ * The rows of Checks (app-screens.md, "Loops and buffs"). `speed`: the
+ * attack speed of "Used" the figures are for, a whole percent; left out,
+ * the source's own with no buff up.
+ */
 export function builderChecks(
   result: ComboResult,
   steps: readonly BuildStep[],
   loop: boolean,
   skills: BuilderSkills,
+  speed?: number,
 ): Check[] {
   if (steps.length === 0) {
     return [{ title: 'Nothing to check yet', text: 'Add a skill to see its timing and buffs.' }]
@@ -242,10 +262,10 @@ export function builderChecks(
     })
   }
   if (skills.data?.source.estimated) {
-    const speed = Math.round(skills.data.source.attackSpeed * 100)
+    const used = speed ?? Math.round(skills.data.source.attackSpeed * 100)
     checks.push({
       title: 'Estimated times',
-      text: `Times are estimates from the game's files, at attack speed +${speed}%.`,
+      text: `Times are estimates from the game's files, at attack speed +${used}%.`,
     })
   }
   if (result.unsure > 0) {

@@ -8,9 +8,11 @@ const c1 = comboPageData('ninja-succession', 'C1')!
 
 describe('the number on a used icon', () => {
   test("is its cooldown's seconds left, rounded up, from the start of its use", () => {
-    // Mock 2 at 2.40 s. Beheading the Dead (C16) started at 0.00 s with a
-    // 10 s cooldown: 7.60 left shows 8. Shuriken Malice (C12) started at
-    // 0.27 s with 4 s: 1.87 left shows 2 (from its end, 0.61 s, it would be 3).
+    // Mock 2 at 2.40 s, at the default parameters (C1 works up to +43%).
+    // Beheading the Dead (C16) started at 0.00 s with a 10 s cooldown: 7.60
+    // left shows 8. Shuriken Malice (C12) started at 14 × 1.55 / 1.43 / 60
+    // = 0.25 s with 4 s: 1.85 left shows 2 (from its end, 0.58 s, it
+    // would be 3).
     const { slots } = playAt(c1.combo!.steps, 2.4)
     expect(slots.C16.seconds).toBe(8)
     expect(slots.C12.seconds).toBe(2)
@@ -19,9 +21,11 @@ describe('the number on a used icon', () => {
 
 describe('the change in DPS after a step', () => {
   test('compares the DPS so far with the step before', () => {
-    // dps-method.md, "Worked examples": the combo so far is 111413 %/s
-    // after step 2, and after step 1 38034.36 / (14 × 1.55 / 1.40 / 60)
-    // = 147230. 111,413 / 147,230 − 1 = −24.3%; step 1 has none.
+    // dps-method.md, "Worked examples", at attack speed +40%: the combo so
+    // far is 111413 %/s after step 2, and after step 1 38034.36 / (14 × 1.55
+    // / 1.40 / 60) = 147230. 111,413 / 147,230 − 1 = −24.3%; step 1 has none.
+    // At the default parameters C1 runs at +43%: both times are shorter by
+    // 1.40 / 1.43 and the damage is the same, so the change is the same.
     const [first, second] = c1.combo!.steps
     expect(first.change).toBeUndefined()
     expect(second.change).toBeCloseTo(111413 / 147230 - 1, 3)

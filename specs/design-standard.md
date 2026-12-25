@@ -77,7 +77,7 @@ Weights: 400, 500, 600.
 | Toggle switch | track 44 x 24, knob 18 |
 | Combo builder | a step of the combo 60 wide, the drop mark 4; Earlier and Later 128, Remove 200; a row of the lists 270 at narrowest; the lists 560 and the side column 300 before they share a row; the search field 420 at most |
 | Seconds field beside a tick box | 60 |
-| Parameters | the field of a stat 112; the columns "Added" and "Used", and what a row of add-ons adds, 72 |
+| Parameters | the field of a stat 112; the columns "Added" and "Used", and what a row of add-ons adds, 72; the column with the monster, the stats and the add-ons 480 and the column of ticks 560 before they share a row |
 
 ## Page header
 

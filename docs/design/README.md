@@ -89,7 +89,7 @@ the skill (96) and "Our changes" (97) are three pages. The numbers were read fro
 
 Screens 98 to 103 are Parameters, in the combo builder: the
 monster, the user's stats, skill add-ons, equipment and buffs. Approved by the
-owner on 2026-12-24, not built. Changed the same day at the
+owner on 2026-12-24, and built the same day; they stay here until the owner accepts the build. Changed the same day at the
 owner's request: Black Spirit's Rage and the class buff, skill percent beside the
 damage, the attack speed a combo needs, the default ticks. Screen 98 is the whole view, 99 and 100 the
 monster field open, 101 the view with nothing typed. Screen 102 is not a page of
@@ -109,7 +109,7 @@ page of the app: it collects the states. In 126 to 132 only the navbar and the
 title "Saved" are the target. What is under them is a copy of an older screen
 and repeats its content: 1, 41, 61, 88, 93 and 15 win there. The navbar
 replaces the one in every other screen. There is no 129: it is the navbar on
-Parameters, a tab that is not built, and 125 shows that state. The link to
+Parameters, and 125 shows the navbar's state. The link to
 Parameters does nothing in these pages.
 
 The combos, layouts and numbers shown are examples. Some of them (Easy loop,

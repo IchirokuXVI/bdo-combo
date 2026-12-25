@@ -24,7 +24,7 @@ screen needs. Where a mock and a decision disagree, the decision wins.
 | Combo and layout page | Layout or placeholder, showing every slot and able to zoom and move, its controls and menu; Combo tab and Layout tab; quickslot keys; building a layout; opening the combo in the builder | 0013, 0014, 0015, 0020, 0030, 0037 |
 | Layout on the full screen | The layout and the play controls; the only way to see it on a phone. Also opened from a layout's card, with no play controls | 0013, 0017, 0054 |
 | Library (saved items) | Everything the user saved; filter by class and character; apply layout; create a new layout or combo; the state of the copy in the game's folder; Characters and Backups; the layouts saved in the game | 0012, 0032, 0033, 0034, 0054 |
-| Combo builder | Build a combo or edit an existing one, for any class; Combo tab and Parameters tab (not built) | 0013, 0016, 0039, 0040, 0053, 0058, 0059 |
+| Combo builder | Build a combo or edit an existing one, for any class; Combo tab and Parameters tab | 0013, 0016, 0039, 0040, 0053, 0058, 0059, 0060 |
 | Skills | Every skill of a class: damage, effects, frames, cancels, pieces and buffs, with the values we changed marked; and a page with all our changes. See "Skills" | 0047, 0048, 0049, 0056 |
 
 | Dialog | Asks |
@@ -60,7 +60,7 @@ and its link say "Saved", its address stays `#/library`.
 | Detail | Rule |
 |---|---|
 | Number of saved items | on the link: "Saved (4)", and "Saved" when there are none. Not on "Library" |
-| Parameters | its address is `#/builder/parameters`. The tab is not built yet: until then the address shows the builder as `#/builder` does. The link is there already (owner, 2026-12-24) |
+| Parameters | its address is `#/builder/parameters`, the Parameters tab of the combo builder. The tab and the navbar's link open the same address; changing tab keeps the combo and Undo |
 | Opening a menu | with a mouse, by pointing at the name; with the keyboard, when the focus reaches the name. On a phone, and with a finger on any screen, a tap on the name opens the menu and does not leave the page; a second tap closes it |
 | Closing a menu | the pointer or the focus leaves it, Escape, a press outside, or choosing a page. One menu is open at a time. When the focus was in the menu, Escape and choosing a page put it on the name |
 | A mouse in a window as narrow as a phone | a click on the name opens the menu, as a tap does; pointing at it does not. Agent, 2026-12-24, from the build |
@@ -356,11 +356,12 @@ next change.
 
 The messages under the combo are those of mocks 21 and 63. Only the first
 break is named. After a wait is written: "A wait was added before step 4.
-The skill you picked was still on cooldown for 1.2 seconds." A loop's wait
+The skill you picked was still on cooldown for 1.4 seconds." A loop's wait
 back to the start is written on its first skill that has a time (step 1,
 unless the combo starts with skills with no timings): "A wait was added
 before the loop starts again.", with the same second sentence; that skill,
-selected, then says "Takes 0.19 s. Waits 6.3 s for the restart" (mock 61).
+selected, then says "Takes 0.17 s. Waits 6.8 s for the restart" (mock 61; the
+seconds are those of the default parameters).
 The first skill says it though the strip draws the wait at the end: the
 owner agreed on 2026-12-22.
 
@@ -375,7 +376,7 @@ method:
 | grey | the same, with the time it would take where it stands: "Takes 0.19 s" (mock 21). "Not counted." when it has no such time, as a skill that cannot be the last one |
 | no time | "No timings. It adds no time and no damage." |
 | of a class with no `combos.json`, known by its number | the text of the rows above when the class has its times from the game's files; until they are fetched, "No timings for this class yet. It adds no time and no damage." Then, when the skill has tooltip data, what its tooltip says, each part as printed, ended with a full stop when it has no end of its own: "Cooldown 20 s.", its damage lines, its protections, its effects, its PvP lines (`proposed` [decision 0044](decisions/0044-tooltip-data-for-every-class.md), point 9). Flash Bondage of Ninja Awakening (S04, read 2026-12-21): "… Cooldown 20 s. Attack damage 1794% x2. Invincible while concealed after Grapple …" |
-| holds a loop's wait back to the start | ". Waits 6.3 s for the restart" after its text |
+| holds a loop's wait back to the start | ". Waits 6.8 s for the restart" after its text |
 
 While a skill is dragged, the bar shows that skill, selected or not, and
 Remove reads "Drop here to remove" (mock 20).
@@ -488,7 +489,7 @@ effects, with no "OK" or "Problem":
 
 | Row | When | Words |
 |---|---|---|
-| "Estimated times" | always, once the combo has a skill | "Times are estimates from the game's files, at attack speed +27%." The speed is the one with no buff up: +20% and the class's always-on passives, here Hashashin's 7% ([dps-method.md](dps-method.md)) |
+| "Estimated times" | always, once the combo has a skill | "Times are estimates from the game's files, at attack speed +44%." The speed is that of the figures shown: "Used" of Parameters, here 27% from the level and the default ticks, Hashashin's 7% and the add-on that is always on ([dps-method.md](dps-method.md)) |
 | "Pairs not sure" | a counted skill leaves into the next one by a way with `unsure` | "1 pair is not sure." or "3 pairs are not sure." |
 
 The page of a combo and the cards do not say either.
@@ -496,7 +497,10 @@ The page of a combo and the cards do not say either.
 ### Parameters
 
 Mocks 98 to 103, and 112 for the states of the figures, approved by the owner on
-2026-12-24. Not built. What the figures count is in decisions
+2026-12-24. Built; the mocks stay until the owner accepts the build. What the
+build chose where they are silent is
+[decision 0061](decisions/0061-what-the-build-of-parameters-chose.md)
+(`proposed`). What the figures count is in decisions
 [0058](decisions/0058-parameters-typed-before-consumables.md) and
 [0059](decisions/0059-how-skill-add-ons-count.md).
 
@@ -512,7 +516,7 @@ Mocks 98 to 103, and 112 for the states of the figures, approved by the owner on
 | Monster, no match | "None has that name. Type a number to use it as the monster's DP." |
 | Monster, line under the field | how much AP gets through, AP over the AP Cap, "Too weak for this monster.", or "Check your AP.", as mock 102 |
 | Your stats | the warning about total AP; attack speed level and critical hit rate level, 0 to 5; then one row for each stat with "Yours", "Added" and "Used". Special attacks and the share of hits that are special attacks have their own groups. An empty field shows the typical value in grey |
-| Class passives | the passives of the combo's class and spec that change a skill's percent, always on or set off by skills ([decision 0060](decisions/0060-class-passives-in-a-combo.md), point 5). In no mock: where in the tab and how it looks is not decided |
+| Class passives | under the stat rows, in no mock: the heading "Class passives", "They are always counted and cannot be turned off.", and a table of the passives of the combo's class and spec that change a skill's percent ([decision 0060](decisions/0060-class-passives-in-a-combo.md), point 5): name, what it gives, and "Always" or how long and after what. One that is not counted is listed with the reason. A class with none: "This class has none." |
 | Skill add-ons | six rows: the skill's icon, the skill with its tier, two add-ons with their seconds, and what they add to the damage per second. All skill fields have one width. The list has two groups, "In this combo" and "Not in this combo"; a skill picked in another row is "not available". A skill outside the combo says "Not in this combo" in place of the figure. Under the rows, "Always on" has one tick for each add-on |
 | Equipment and buffs | ticks in groups, each with what it gives and what it adds to the damage per second. Where a group says "One at a time" or "One pair at a time", a tick takes the other away |
 | Black Spirit's Rage and class buff | the first group of ticks, off at the start: "Counted all the time. The class buff is up 30 s of every 180 s". The class buff has the name of its skill |

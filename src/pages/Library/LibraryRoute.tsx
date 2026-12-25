@@ -46,6 +46,7 @@ import { savedPageData } from '../../data/savedItems.ts'
 import { useSkillInfo } from '../../data/skillInfo.ts'
 import { useSkillTable } from '../../data/skillVersions.ts'
 import { useSaved } from '../../data/savedStore.ts'
+import { useParameters } from '../../data/useParameters.ts'
 import { useOpenBuilder } from '../Builder/useOpenBuilder.ts'
 import { UNLOCKED } from '../Combo/openState.ts'
 import { useGameLayouts } from './useGameLayouts.ts'
@@ -91,6 +92,8 @@ export function LibraryRoute() {
   const [params, setParams] = useSearchParams()
   const navigate = useNavigate()
   const { records, unreadable } = useSaved()
+  // The cards show no figure (app-screens.md, mock 4); the combo a layout is played with has them.
+  const [parameters] = useParameters()
   const folder = useFolder()
   const characters = useCharacters(records)
   // The table of every skill is large: only a card that names a skill number needs it.
@@ -121,7 +124,7 @@ export function LibraryRoute() {
     <LibraryPage
       items={items}
       layoutOf={({ recordId }) =>
-        savedPageData(records, recordId, undefined, table)?.layout ?? undefined
+        savedPageData(records, recordId, undefined, table, parameters)?.layout ?? undefined
       }
       game={game}
       unreadable={unreadable.length}

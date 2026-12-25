@@ -7,9 +7,11 @@ import { keepSearch } from '../../data/lastSearch.ts'
 import { saveShipped } from '../../data/savedActions.ts'
 import { useCharacters } from '../../data/foundCharacters.ts'
 import { pickable } from '../../data/knownCharacters.ts'
+import { COMBO_SOURCES, LAYOUTS } from '../../data/researchData.ts'
 import { savedCopy } from '../../data/savedRecords.ts'
 import { useSaved } from '../../data/savedStore.ts'
 import { useSkillInfo } from '../../data/skillInfo.ts'
+import { useParameters } from '../../data/useParameters.ts'
 import { BrowsePage, type BrowseFilters, type BrowseItem } from './BrowsePage.tsx'
 
 const classes: readonly string[] = CLASSES
@@ -54,8 +56,13 @@ export function BrowseRoute() {
   const characters = useCharacters(records)
   // The icons of a class known by skill numbers come once its data is fetched.
   const info = useSkillInfo(NUMBER_CLASSES)
+  // The user's parameters: every card and the order by DPS follow them (decision 0058, point 10).
+  const [parameters] = useParameters()
   // `info` changes when it arrives: the items are worked out again with it.
-  const items = useMemo(() => (info >= 0 ? browseItems() : []), [info])
+  const items = useMemo(
+    () => (info >= 0 ? browseItems(COMBO_SOURCES, LAYOUTS, parameters) : []),
+    [info, parameters],
+  )
   const saved = useMemo(
     () =>
       new Set(
@@ -70,7 +77,9 @@ export function BrowseRoute() {
   return (
     <BrowsePage
       items={items}
-      layoutOf={({ id }) => layoutPageData(id)?.layout ?? undefined}
+      layoutOf={({ id }) =>
+        layoutPageData(id, COMBO_SOURCES, LAYOUTS, undefined, parameters)?.layout ?? undefined
+      }
       classes={classes}
       filters={readFilters(params)}
       // A filter replaces the address rather than adding a step to Back.

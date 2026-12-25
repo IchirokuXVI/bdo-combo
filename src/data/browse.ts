@@ -7,19 +7,26 @@ import type {
 } from '../components/LayoutMiniature/LayoutMiniature.tsx'
 import type { CardNumber } from '../components/Card/Card.tsx'
 import type { BrowseItem } from '../pages/Browse/BrowsePage.tsx'
-import { scoreCombo } from './dpsMethod.ts'
+import { CLASS_PASSIVES } from './classPassives.ts'
+import { scoreWith, speedMessage, speedsText, type ScoredCombo } from './comboFigures.ts'
+import { parseSeq, type ComboInput } from './dpsMethod.ts'
+import { givesText } from './format.ts'
 import { methodDataOf } from './gameMethod.ts'
+import { specFolder } from './gameSkills.ts'
 import { skillIcon } from './icons.ts'
 import { loadedSkillInfo } from './skillInfo.ts'
 import { slotName } from './layoutEditing.ts'
 import { asDrawn } from './layoutSpacing.ts'
 import { cardLink, isSavedId, ownLinks } from './links.ts'
 import { picture } from './miniatureView.ts'
+import { ADD_ONS } from './parameterTicks.ts'
+import { defaultParameters, type Parameters } from './parameters.ts'
 import {
   COMBO_SOURCES,
   isResearched,
   LAYOUTS,
   SAVED_FOLDER,
+  skillName,
   sourceFor,
   type ComboSource,
   type Layout,
@@ -73,14 +80,63 @@ export function skillCount(seq: string): number {
 }
 
 /**
+ * The parameters of a first visit (decision 0058, point 7), for a caller
+ * that gives none, such as a story of a part. One object, because
+ * `scoreWith` remembers by it. A route gives the user's (`useParameters`).
+ */
+export const FIRST_PARAMETERS: Parameters = defaultParameters()
+
+/**
+ * A combo's figures with the parameters (decision 0058, point 10), for a
+ * card or a page. None for a class and spec with no skill data. A saved
+ * combo is scored as its class and spec: the folder of its source is
+ * `saved`, which has no passives, class buff or add-on rows.
+ */
+export function comboScore(
+  source: ComboSource,
+  entry: ComboInput,
+  parameters: Parameters,
+): ScoredCombo | undefined {
+  const folder = specFolder(source)
+  const data = methodDataOf({ ...source, folder })
+  return data && scoreWith(entry, data, parameters, { folder, skills: source.file.skills })
+}
+
+/** A buff as `runsOut` names it, in words: an effect of a skill, an add-on or a passive. */
+function buffName(source: ComboSource, seq: string, code: string): string {
+  const folder = specFolder(source)
+  const effect = methodDataOf({ ...source, folder })
+    ?.source.effects(parseSeq(seq).map(({ skill }) => skill))
+    .find((one) => one.code === code)
+  if (effect) return effect.name.charAt(0).toUpperCase() + effect.name.slice(1)
+  const addOn = ADD_ONS.find(({ kind }) => kind === code)
+  if (addOn) return `the add-on ${givesText(addOn.gives)}`
+  const passive = CLASS_PASSIVES.specs[folder]?.find(({ skill }) => `passive:${skill}` === code)
+  return passive?.name ?? code
+}
+
+/**
+ * The message when the user's attack speed does not fit a combo (mock 112;
+ * 0058, point 15): `detail` for the combo's own page, `short` for a card.
+ */
+export function speedNote(source: ComboSource, entry: ComboInput, scored: ScoredCombo) {
+  return speedMessage(scored, {
+    skill: (code) => skillName(source, code),
+    buff: (code) => buffName(source, entry.seq, code),
+  })
+}
+
+/**
  * A combo card's numbers (dps-method.md, "What is shown when data is
- * missing"; mock 1): DPS then duration, duration alone, or the number of
- * skills when it has neither.
+ * missing"; mocks 1 and 112): DPS then duration, duration alone, or the
+ * number of skills when it has neither; then the attack speed needed.
  */
 export function comboNumbers(figures: {
   dps?: number
   duration?: number
   skills: number
+  /** "Up to 50%", as `speedsText` writes it. */
+  attackSpeed?: string
 }): CardNumber[] {
   const numbers: CardNumber[] = []
   if (figures.dps !== undefined) {
@@ -90,6 +146,9 @@ export function comboNumbers(figures: {
     numbers.push({ value: `${figures.duration.toFixed(2)} s`, label: 'Duration' })
   }
   if (numbers.length === 0) numbers.push({ value: String(figures.skills), label: 'Skills' })
+  if (figures.attackSpeed !== undefined) {
+    numbers.push({ value: figures.attackSpeed, label: 'Attack speed needed' })
+  }
   return numbers
 }
 
@@ -109,16 +168,19 @@ export const NUMBER_CLASSES: readonly string[] = [
  * Every item Browse lists: combos and loops not set aside (`adopted` is not
  * `false`), then every layout. A combo's card shows the layout of its marked
  * link, else of its first one (saved-data.md, "Which link comes first").
+ * A combo's numbers are those with `parameters` (decision 0058, point 10);
+ * with `null` no combo is scored and its card has the number of its skills,
+ * for a list that shows no figure.
  */
 export function browseItems(
   sources: readonly ComboSource[] = COMBO_SOURCES,
   layoutsFile: LayoutsFile = LAYOUTS,
+  parameters: Parameters | null = FIRST_PARAMETERS,
 ): BrowseItem[] {
   const { layouts, links } = layoutsFile
   const layoutById = new Map(layouts.map((layout) => [layout.id, layout]))
 
   const combos = sources.flatMap((source) => {
-    const data = methodDataOf(source)
     return source.file.combos
       .filter(
         (entry) =>
@@ -129,7 +191,9 @@ export function browseItems(
         const linkId = `${source.folder}/${entry.id}`
         const own = ownLinks(links, 'combo', linkId)
         const shown = layoutById.get(cardLink(own)?.layout ?? '')
-        const score = data ? scoreCombo(entry, data) : undefined
+        const scored = parameters ? comboScore(source, entry, parameters) : undefined
+        const score = scored?.result
+        const note = scored && speedNote(source, entry, scored)
         return {
           key: `combo:${linkId}`,
           id: linkId,
@@ -147,7 +211,10 @@ export function browseItems(
             dps: score?.dps,
             duration: score?.duration,
             skills: skillCount(entry.seq),
+            attackSpeed: speedsText(scored?.speeds),
           }),
+          // 0058, point 15: on a card only the first words and the user's attack speed.
+          ...(note && { speed: { what: note.what, detail: note.short } }),
         }
       })
   })

@@ -1,4 +1,5 @@
 import { defineMain } from '@storybook/react-vite/node'
+import { iconUrls } from './iconUrls.ts'
 
 export default defineMain({
   stories: ['../src/**/*.stories.tsx'],
@@ -11,4 +12,5 @@ export default defineMain({
   ],
   framework: '@storybook/react-vite',
   core: { disableTelemetry: true },
+  viteFinal: (config) => ({ ...config, plugins: [...(config.plugins ?? []), iconUrls()] }),
 })

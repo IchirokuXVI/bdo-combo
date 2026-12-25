@@ -9,7 +9,9 @@ import { savedPageData } from '../../data/savedItems.ts'
 import type { Applied } from '../../data/gameFolder.ts'
 import { setSkill } from '../../data/layoutEditing.ts'
 import type { SlotKeys } from '../../data/quickSlotKeys.ts'
-import { LAYOUTS } from '../../data/researchData.ts'
+import { RAGE_TICK } from '../../data/parameterTicks.ts'
+import { defaultParameters, type Parameters } from '../../data/parameters.ts'
+import { COMBO_SOURCES, LAYOUTS } from '../../data/researchData.ts'
 import {
   changeSlots,
   making,
@@ -32,8 +34,20 @@ import { ComboPage, type ComboPageProps, type PageApply } from './ComboPage.tsx'
 import type { PageKeyCharacters } from './ConnectedKeyDialog.tsx'
 import { useSavedPage } from './useSavedPage.ts'
 
+// The parameters of a first visit, given from outside: a story never reads the browser's storage.
+const parameters = defaultParameters()
+// Black Spirit's Rage ticked: attack speed 75%, too fast for C1, which works up to 43%.
+const withRage: Parameters = { ...parameters, ticks: [...parameters.ticks, RAGE_TICK] }
+// The user gave both their AP and the monster, so damage shows beside `%/s`.
+const withApAndMonster: Parameters = {
+  ...parameters,
+  typed: { ...parameters.typed, ap: '2117' },
+  monster: { zone: 'Hermesia Castle' },
+}
+
 // The real combos and layouts (combos.json, layouts.json), worked out by the app.
-const combo = (id: string) => comboPageData('ninja-succession', id)!
+const combo = (id: string, of: Parameters = parameters) =>
+  comboPageData('ninja-succession', id, COMBO_SOURCES, LAYOUTS, undefined, of)!
 const c1 = combo('C1')
 
 // What Change combo and Change layout list, with nothing saved.
@@ -109,8 +123,8 @@ const meta = preview.meta({
     apply,
     builder: { unsaved: () => false, onOpen: fn() },
     change: {
-      combo: { items: () => changeItems([], 'combo', onPage), onUse: saves() },
-      layout: { items: () => changeItems([], 'layout', onPage), onUse: saves() },
+      combo: { items: () => changeItems([], 'combo', onPage, parameters), onUse: saves() },
+      layout: { items: () => changeItems([], 'layout', onPage, parameters), onUse: saves() },
       characters: [],
       onNewLayout: saves(),
     },
@@ -126,8 +140,44 @@ const meta = preview.meta({
   },
 })
 
-/** Mock 2, stopped: 108,286 %/s, 9.34 s, 1,011,503%, 21 skills; every slot in view. */
+/**
+ * Mocks 2 and 112, stopped, with the parameters of a first visit: 110,404
+ * %/s, 9.16 s, attack speed up to 43%, and "Hermesia Castle, 2,220 AP" under
+ * them. The first visit has 50%, so it says that this is too fast. No damage: the user gave neither AP nor monster. Every slot in view.
+ */
 export const C1ComboTab = meta.story({ name: 'C1, Combo tab' })
+
+/**
+ * Mock 112: with Black Spirit's Rage ticked the user has 75% attack speed
+ * and C1 works up to 43%. The figures, the chart and the steps are those at
+ * 43%, and the message names the skill that is not ready.
+ */
+export const TooFast = meta.story({
+  name: 'Too fast for the combo',
+  args: { ...combo('C1', withRage) },
+})
+
+export const TooFastPhone = meta.story({
+  name: 'Too fast for the combo, on a phone',
+  globals: { viewport: { value: 'phone' } },
+  args: { ...combo('C1', withRage) },
+})
+
+/**
+ * AP typed (2,117, so 2,220 used) and Hermesia Castle chosen: 426,698
+ * damage a second beside the skill percent (dps-method.md, "Parameters").
+ * The chart and the steps stay in `%/s` (decision 0058, point 17).
+ */
+export const WithDamage = meta.story({
+  name: 'AP and monster given: damage',
+  args: { ...combo('C1', withApAndMonster) },
+})
+
+export const WithDamagePhone = meta.story({
+  name: 'AP and monster given: damage, on a phone',
+  globals: { viewport: { value: 'phone' } },
+  args: { ...combo('C1', withApAndMonster) },
+})
 
 /** Mock 3: C1 to C20 and Q1 to Q20. A ready-made layout has no keys. */
 export const C1LayoutTab = meta.story({ name: 'C1, Layout tab', args: { tab: 'layout' } })
@@ -150,7 +200,10 @@ export const B3Loop = meta.story({ name: 'B3, loop', args: { ...combo('B3') } })
 /** Mock 36, locked: a layout with no combo has no Play, and nothing to open in the builder. */
 export const FreestyleLayout = meta.story({
   name: 'Freestyle layout, no combo',
-  args: { ...layoutPageData('ninja-succession:freestyle')!, tab: 'combo' },
+  args: {
+    ...layoutPageData('ninja-succession:freestyle', COMBO_SOURCES, LAYOUTS, undefined, parameters)!,
+    tab: 'combo',
+  },
   play: async ({ canvas }) => {
     await expect(canvas.queryByRole('button', { name: 'Open in combo builder' })).toBeNull()
   },
@@ -214,7 +267,7 @@ const empty = newLayout(
 export const SavedEmptyLayout = meta.story({
   name: 'Saved layout with no slots',
   args: {
-    ...savedPageData([empty], empty.id)!,
+    ...savedPageData([empty], empty.id, undefined, undefined, parameters)!,
     back: { href: '#/library', label: 'Back to Saved' },
     saving: {
       task: { kind: 'edit', item: 'layout', name: 'New layout', class: 'Warrior', characters: [] },
@@ -233,7 +286,7 @@ function built(seq: string, loop = false): Partial<ComboPageProps> {
     { now: new Date('2026-12-22T10:00:00.000Z'), newId: () => 'test-combo' },
   )
   return {
-    ...savedPageData([record], record.id)!,
+    ...savedPageData([record], record.id, undefined, undefined, parameters)!,
     back: { href: '#/library', label: 'Back to Saved' },
     saving: {
       task: { kind: 'edit', item: 'combo', name: 'Test combo', class: 'Ninja', characters: [] },
@@ -254,17 +307,26 @@ export const SavedComboWithUntimedSkills = meta.story({
   args: built('SS FB RR SF NS FC BH BM GC SS M AC'),
 })
 
-/** A loop saved from the builder is scored: one pass in its steady state, with its wait back to the start. */
-export const SavedLoop = meta.story({
-  name: 'Saved loop',
-  args: built('~M FB SS HA EM BS FC BM GC SF M ST CT DC MD SM FB RR M EM', true),
+const loop = '~M FB SS HA EM BS FC BM GC SF M ST CT DC MD SM FB RR M EM'
+
+/**
+ * A loop saved from the builder is scored: the repeating pass first, with
+ * its wait back to the start (64,941 %/s over 14.67 s), then its first pass
+ * (103,580 %/s), as mock 112. It works from 29% to 43% attack speed.
+ */
+export const SavedLoop = meta.story({ name: 'Saved loop', args: built(loop, true) })
+
+export const SavedLoopPhone = meta.story({
+  name: 'Saved loop, on a phone',
+  globals: { viewport: { value: 'phone' } },
+  args: built(loop, true),
 })
 
 /** Moving the position to a step lights its slot and marks its row. */
 export const MoveToAStep = meta.story({
   name: 'Move to a step',
   play: async ({ canvas }) => {
-    // Step 9, Black Moonlight, starts at 2.69 s and is in C10 (`cd9`).
+    // Step 9, Black Moonlight, is being pressed at 2.80 s and is in C10 (`cd9`).
     fireEvent.change(canvas.getByRole('slider', { name: 'Position in the combo' }), {
       target: { value: '2.8' },
     })
@@ -303,7 +365,8 @@ export const FullScreenAndBack = meta.story({
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Full screen' }))
     const dialog = canvas.getByRole('dialog', { name: `${c1.layout!.name}, full screen` })
-    await expect(dialog).toHaveTextContent('2.40 / 9.34 s')
+    // C1 takes 9.16 s at the default parameters (dps-method.md, "Parameters").
+    await expect(dialog).toHaveTextContent('2.40 / 9.16 s')
     await userEvent.keyboard('{Escape}')
     await expect(canvas.queryByRole('dialog')).toBeNull()
     await expect(canvas.getByRole('button', { name: 'Full screen' })).toHaveFocus()
@@ -413,6 +476,7 @@ function SavedLayout(
   const page = useSavedPage(
     records,
     id,
+    parameters,
     (layoutId, slots) => {
       if (full) return 'full'
       const written = new Map(
