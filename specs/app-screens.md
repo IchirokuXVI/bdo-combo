@@ -420,13 +420,13 @@ the name of a string and the names of its skills.
 | Row | Time shown | Example |
 |---|---|---|
 | A single skill | its "anything else" time; with none, the shortest time it has before any follower | Shuriken Flight 42 frames, 0.73 s. Heart Aiming 11, 0.19 s |
-| A single skill of a class from the game's files | from standing (start `a`), the shortest time to a way out into another skill; with no way out, to its end. At attack speed +20%. Never "Faster after" | Absolute: Hourglass of Death (Hashashin Succession) 2.40 s |
+| A single skill of a class from the game's files | from standing (start `a`), the shortest time to a way out into another skill; with no way out, to its end. At attack speed +20% and the class's always-on passives. Never "Faster after" | Absolute: Hourglass of Death (Hashashin Succession, +27%) 2.27 s |
 | A single skill that cuts the last skill of the combo short | its time, less what the last skill loses; the usual time is shown struck through | Evasive Malice after Malice: 30 − (18 − 3) = 15 frames, 0.26 s, usual 0.52 s |
 | A string | the times of its skills joined, the last one at its "anything else" time | Reposition chain: 20 + 57 + 38 + 15 = 130 frames, 2.25 s |
 
 Every time is frames × 1.04 / 60 (`computed`, dps-method.md): the time at
-+55% attack speed, the speed of our times; +20% for a class from the game's
-files. A row does not follow the attack
++55% attack speed, the speed of our times; +20% and the class's always-on
+passives for a class from the game's files. A row does not follow the attack
 speed the combo has where the skill would go; the selected step's "Takes"
 does.
 
@@ -488,7 +488,7 @@ effects, with no "OK" or "Problem":
 
 | Row | When | Words |
 |---|---|---|
-| "Estimated times" | always, once the combo has a skill | "Times are estimates from the game's files, at attack speed +20%." The speed is the one with no buff up ([dps-method.md](dps-method.md)) |
+| "Estimated times" | always, once the combo has a skill | "Times are estimates from the game's files, at attack speed +27%." The speed is the one with no buff up: +20% and the class's always-on passives, here Hashashin's 7% ([dps-method.md](dps-method.md)) |
 | "Pairs not sure" | a counted skill leaves into the next one by a way with `unsure` | "1 pair is not sure." or "3 pairs are not sure." |
 
 The page of a combo and the cards do not say either.

@@ -180,9 +180,11 @@ A class buff, written by
 Research and sources:
 [class-passives.md](../docs/research/damage/class-passives.md). Written by
 [`game_files_passives.py`](../scripts/research/game_files_passives.py)
-(`--write`; `--check` compares it again), not by hand. The app does not read
-it yet; how it is to count them is
-[decision 0060](decisions/0060-class-passives-in-a-combo.md) (`proposed`).
+(`--write`; `--check` compares it again), not by hand. The app reads it
+through `src/data/classPassives.ts`; how it counts them is
+[decision 0060](decisions/0060-class-passives-in-a-combo.md) and
+[dps-method.md](dps-method.md), "Passives". A passive for a time with no `by`
+counts for nothing.
 
 `specs`: every class and spec folder → a list of its passives that change a
 skill's percent, empty when it has none. What else a passive gives, AP among it,
