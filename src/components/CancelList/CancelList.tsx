@@ -31,15 +31,9 @@ const COLUMNS = {
   ],
 } as const
 
-const ONLY = 'Its only start'
-
 /** Under the name on a phone: the starts, the frame after every hit when hits are lost, the condition. */
 function phoneLine(direction: 'into' | 'from', { from, start, loses, afterHits, condition }: Cancel) {
-  const parts =
-    direction === 'from'
-      ? [from, `gives ${start === ONLY ? 'its only start' : start.toLowerCase()}`]
-      : [start === ONLY ? undefined : start]
-  const starts = parts.filter(Boolean).join(', ')
+  const starts = direction === 'from' ? `${from}, gives ${start.toLowerCase()}` : start
   return [starts, loses && afterHits !== undefined && `All hits land from ${afterHits}`, condition]
     .filter(Boolean)
     .join('. ')

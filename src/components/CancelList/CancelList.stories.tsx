@@ -31,7 +31,7 @@ export const NotCounted = meta.story({
     cancels: [
       { id: '1', no: '2801', name: 'Absolute: Blasting Gust', frame: 0, landed: 'None', loses: true, afterHits: 105, start: 'Start 2 of 5' },
       { id: '2', no: '3201', name: 'Absolute: Evasive Shot', frame: 40, landed: 'Some', loses: true, start: 'Start 1 of 4' },
-      { id: '3', no: '2802', name: 'Absolute: Will of the Wind', frame: 113, landed: 'All', loses: false, afterHits: 113, start: 'Its only start', condition: 'Not sure: needs stamina' },
+      { id: '3', no: '2802', name: 'Absolute: Will of the Wind', frame: 113, landed: 'All', loses: false, afterHits: 113, start: 'Start 1 of 1', condition: 'Not sure: needs stamina' },
     ],
   },
 })

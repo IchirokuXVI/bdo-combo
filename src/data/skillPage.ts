@@ -224,10 +224,10 @@ function routesOf(skill: GameSkill): NamedRoute[] {
 const hitsOf = (route: GameRoute) => route.pieces.flatMap(landingHits)
 const frames = (time: number) => Math.round(time)
 
-/** "Start 2 of 3", "Its only start": the start `id` of a skill. */
+/** "Start 2 of 3", "Start 1 of 1": the start `id` of a skill. */
 function startOf(skill: GameSkill | undefined, id: string): string {
   const ids = Object.keys(skill?.starts ?? {})
-  return ids.length <= 1 ? 'Its only start' : `Start ${ids.indexOf(id) + 1} of ${ids.length}`
+  return `Start ${ids.indexOf(id) + 1} of ${ids.length}`
 }
 
 /** The conditions nobody could judge, all of them needed, in words; never the file's own text. */
@@ -259,7 +259,7 @@ export type Cancel = {
   loses: boolean
   /** The first frame after every hit. None: no way out after them. */
   afterHits?: number
-  /** The start of the next skill it leads to: "Start 2 of 3", "Its only start". */
+  /** The start of the next skill it leads to: "Start 2 of 3", "Start 1 of 1". */
   start: string
   /** "Not sure: needs stamina". */
   condition?: string

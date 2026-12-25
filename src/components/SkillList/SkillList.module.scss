@@ -1,11 +1,12 @@
 @use '../../styles/mixins' as *;
 
-// Beside the skill it stays in the window and scrolls on its own.
+// Beside the skill it stays in the window and scrolls on its own. The room
+// under it is the page's own at its end: with less, the end pushes it up.
 .panel {
   position: relative;
   box-sizing: border-box;
   width: var(--width-skill-list);
-  max-height: calc(100vh - 2 * var(--space-16));
+  max-height: calc(100vh - var(--space-16) - var(--space-48));
   overflow-x: hidden;
   overflow-y: auto;
   border-radius: var(--corner-panel);
