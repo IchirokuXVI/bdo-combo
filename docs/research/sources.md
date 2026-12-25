@@ -105,6 +105,10 @@ Every video, used or waiting, with its creator's channel: [`videos.md`](videos.m
 | S88 | "BDO Ranger Awk PVE 401+1AP (total 2119), Temple of Aphrodon, Yellow LS 1426" | CooGe 咕雞 | Published 2026-08-13 | E | https://www.youtube.com/watch?v=BqxeGlQDDMA | Monster HP and DPS at Aphrodon Temple, with the loot log on screen; combo in the description |
 | S89 | "Lahn Succession, Aphrodon Temple, 2.8k+ Kill, Marni, Capped AP" | RedCore - Archive | Published 2026-09-06 | E | https://www.youtube.com/watch?v=lw3OejEx9kw | The same with another class; a counter of the player's kills on screen |
 | S90 | "Black Desert 2026 09 09, Succ Berserker, Aphradon, 2669 kill 14.7 TL LS2 on" | Kslpx | Published 2026-09-09 | E | https://www.youtube.com/watch?v=BHOVpDbw2pI | The same with another class |
+| S91 | "Gavinya Coastal, DPS Meter" | Kslpx | Published 2026-08-06 | E | https://www.youtube.com/watch?v=lQA3Iw0xqiM | Monster HP and DPS at Gavinya; loot and monsters of the hour in the title |
+| S92 | "검은사막전승위치 제피로스 사냥dps" | 낙동강효리알 | Published 2026-08-20 | E | https://www.youtube.com/watch?v=9Gi9Lu3P4vw | Monster HP and DPS at Zephyros, with a counter of the player's kills on screen |
+| S93 | "(Seraph) Zephyros 1hr with DPS meter" | Velybear | Published 2026-08-11 | E | https://www.youtube.com/watch?v=WdxEEIB3U4I | The same with another class |
+| S94 | "BDO, Sycraia Ruins Lower 23468 (L2, Agris fever), Succession Agent" | Netherax | Published 2026-08-12 | E | https://www.youtube.com/watch?v=OEOwpvKOtko | Monster HP and DPS at Sycraia Lower; monsters of the hour; skill names on screen; what the towers and orbs do |
 
 ## Opened and not used
 

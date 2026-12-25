@@ -106,6 +106,10 @@ The parts used so far. The same creator usually keeps the same layout:
 | Jl3OV2hyMRM, ryouomoi, 1920 wide | NUM [1116.5, 597.5, 83, 12.5]; the time by eye: video minus 44 | none | [560, 5, 170, 45] | [0, 0, 170, 30] |
 | exy6ZnVpvwE, Kslpx, 1920 wide, whole window | NUM [921, 191, 70, 13], TIM [1060, 191, 46, 13] | none | [560, 5, 170, 45] | not readable |
 | BHOVpDbw2pI, Kslpx, 1920 wide, whole window, after 2:18 | NUM [837, 128, 68, 13], TIM [977, 128, 46, 13] | none | not kept | not readable |
+| lQA3Iw0xqiM, Kslpx, 1920 wide, whole window | NUM [970.5, 180, 68, 13], TIM [1112, 180, 46, 13] | [0, 490, 250, 112] | [560, 5, 170, 45] | [0, 0, 170, 30] |
+| 9Gi9Lu3P4vw, 1920 wide, whole window | NUM [993.5, 633.5, 60, 13] under a million, [994.5, 633.5, 67, 13] over it; counter of kills in [605, 96, 60, 18] | [0, 415, 230, 110] | [470, 0, 330, 60] | not kept |
+| WdxEEIB3U4I, 2560 wide, whole window | NUM [993, 624, 60, 13] under a million, [993.5, 624, 71, 13] over it, TIM [1136, 624, 37, 13]; counter of kills in [600, 85, 120, 30] | not kept | not kept | not kept |
+| OEOwpvKOtko, Netherax, 2560 wide | NUM [949.5, 200.5, 63, 12], TIM [961, 215.5, 40, 12]; skill names in [820, 280, 190, 110] | none | not kept | not kept |
 | FVfFcyr4Qzg, bottom right clip, 2560 wide | [1224, 443, 39, 18] | [747, 663, 100, 54] | [895, 361, 130, 22] | not kept |
 | FVfFcyr4Qzg, top left clip | [582, 84, 39, 18] | [122, 303, 100, 56] | not kept | [0, 0, 320, 115], a wide view |
 

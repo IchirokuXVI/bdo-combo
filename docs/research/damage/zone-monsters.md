@@ -81,6 +81,11 @@ The readings: [`meter-readings/`](meter-readings/). The videos and who made them
 
 | spot | monster | HP | how sure |
 |---|---|---|---|
+| Sycraia Ruins Lower Zone | average of everything, towers included | about 1.3 million, **or a little more** | 1 video, a whole hour |
+| Zephyros Castle | Thebe | about 2.55 million | 2 videos, 2 classes; the kills counted by the game |
+| Zephyros Castle | Shadow Knights and Priests, average | about 2.1 million or more, less sure | the same videos, which do not agree (1.7 and 2.1) |
+| Gavinya Coastal Cliff | Rock and Boulder Golems, average | about 1.8 million | 1 video, 2026-08-06; 1 pack counted, and the hour's loot agrees |
+| Gavinya Coastal Cliff | Sulfur Volcano Golem | about 15 million, less sure | the same video; other golems are hit at the same time |
 | Aphrodon Temple | normal monsters, average of a pack | about 2.1 million | 3 videos, 3 classes; the kills counted by the game |
 | Aphrodon Temple | the weak ones that come in between | about 0.2 million | 1 video, 2 groups counted |
 | Hermesia | average of a pack, the Overseer included | about 2.45 million | 3 videos, 3 classes; 1 pack counted |
@@ -403,6 +408,46 @@ exactly 10 from pack to pack, ten times in a row.
 - The monsters are Goldfield Harvesters, Keepers and Tillers. Their HP was not told apart.
 - The last video is of the day before the [change of 2026-09-10](https://www.naeu.playblackdesert.com/en-US/News/Detail?groupContentNo=10577&countryType=en-US).
   No video read is later.
+
+### From the analyzer: Gavinya Coastal Cliff
+
+One video only: [Kslpx](https://www.youtube.com/watch?v=lQA3Iw0xqiM) (S91), Berserker,
+Succession, 1,990 AP, 2026-08-06, the day of a change of the spot. Read: 9:21.
+
+- **A pack takes 14.0 to 14.9 million**, eleven times. The one that could be counted has 8 kills,
+  so about **1.8 million each**. Rock and Boulder Golems were not told apart.
+- **The Volcano Golem has about 15 million**: what is left of the damage around it once the packs
+  are taken off.
+- **The whole hour agrees.** 1,380 monsters and 20,900 loot, at x270 for a Volcano Golem and
+  about x8.2 for the others, make about 37 Volcano Golems and 1,343 others. Those at 15 and
+  1.8 million are 2,970 million; the analyzer shows 3,017 million. (`computed`)
+- Whether its HP changed after that day was not checked.
+
+### From the analyzer: Zephyros Castle
+
+**Thebe has about 2.55 million.** The Witch's video has the game's counter of kills on screen:
+it goes up by 8 with each of the first packs, and those take the same in both videos.
+
+| video | class | read | packs of 8 Thebe, million | average, million |
+|---|---|---|---|---|
+| [9Gi9Lu3P4vw](https://www.youtube.com/watch?v=9Gi9Lu3P4vw) (S92) | Witch, Succession | 10:15 | 20.2 to 20.7, six in a row | 1.09 after 10:15 |
+| [WdxEEIB3U4I](https://www.youtube.com/watch?v=WdxEEIB3U4I) (S93), 2026-08-11 | Seraph | 9:50 | 20.4 to 20.8, six in a row | 0.99 after 41:31 |
+
+- After them come Shadow Knights and Shadow Priests, mixed. By the counter that is **2.06 million
+  each** for the Witch (265 kills) and 1.73 for the Seraph (203 kills, from 4:51 on). The two do
+  not agree, so something other than the player probably kills some of them (not checked), and
+  the higher number is nearer the truth.
+
+### From the analyzer: Sycraia Ruins Lower Zone
+
+One video only: [Netherax](https://www.youtube.com/watch?v=OEOwpvKOtko) (S94), Agent, Succession,
+1,972 AP, 2026-08-12.
+
+- The monsters stand spread out and there are no packs, so only the hour can be divided: 1.277
+  million a second for 3,600 s is 4,597 million, over the 3,501 monsters of the game's report:
+  **about 1.31 million each**, the towers included (`computed`).
+- It is a little too low: the orb of a random event kills monsters near it, and the report
+  counts them.
 
 ### From footage: Magaia Temple
 

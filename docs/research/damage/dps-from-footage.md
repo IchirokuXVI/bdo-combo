@@ -32,6 +32,10 @@ gives for the same class, AP and combo. All `measured`; the videos are in
 | BqxeGlQDDMA | 2026-08-13 | Ranger | Awakening | 2,119; 2,137 to 2,149 in the fight | Aphrodon Temple | 10:02, and to 60 min now and then | 0.90 after 59:53 | 1.5 to 2.6 | 0.15 to 0.26 | below, the same as in his other videos |
 | lw3OejEx9kw | 2026-09-06 | Lahn | Succession | 2,331 to 2,353 | Aphrodon Temple | 8:38 | 1.17 after 8:38 | 1.2 to 2.4 | 0.12 to 0.24 | not read |
 | BHOVpDbw2pI | 2026-09-09 | Berserker | Succession | not readable; over the spot's cap (title) | Aphrodon Temple | 1:42 to 9:55, and to 60 min now and then | 0.99 after 60:03 | 1.6 to 2.4 | 0.16 to 0.24 | not read |
+| lQA3Iw0xqiM | 2026-08-06 | Berserker | Succession | 1,990 | Gavinya Coastal Cliff | 9:21, and to 60 min now and then | 0.83 after 60:32 | 1.0 to 1.5 | 0.13 to 0.19; Volcano Golem about 0.4 | not read |
+| 9Gi9Lu3P4vw | 2026-08-20 | Witch | Succession | not read | Zephyros Castle | 10:15 | 1.09 | 1.1 to 1.7 on Thebe | 0.13 to 0.21 | not read |
+| WdxEEIB3U4I | 2026-08-11 | Seraph | not said | 1,995 | Zephyros Castle | 9:50, and to 41 min now and then | 0.99 after 41:31 | 1.5 to 3.0 on Thebe | 0.18 to 0.37 | not read |
+| OEOwpvKOtko | 2026-08-12 | Agent | Succession | 1,972 | Sycraia Ruins Lower Zone | 4:50, and to 59 min now and then | 1.28 after 59:05 | 1.2 to 1.8 | not known | below |
 
 - **Average DPS** is what the analyzer shows: walking and waiting count.
 - **On a pack** is from the first hit on a pack to the last, on all its monsters together.
@@ -54,6 +58,7 @@ screen. A step that could not be read is marked `?`.
 | Hashashin, Awakening | VYzGr8lWcHM, 2:00 to 2:36 | 無言の隙, 墜落崩壊, 兜砕き, 砂丘斬り, コンボ:砂丘崩壊, 咎を切り裂く刃, 突き刺さる毒牙, 大蛇の螺旋, コンボ:貪食, コンボ:断罪, 捕獲の砂沼, 無言の隙, コンボ:砂歩, 墜落崩壊, 兜砕き, 砂丘斬り, コンボ:砂丘崩壊, 追求の刃, 突き刺さる毒牙, 啓示の刃, コンボ:砂歩, 真:流砂, 真:召命の刃, コンボ:砂歩, then again | names on screen, in Japanese; not matched with the English ones yet |
 | Maehwa, Awakening | zvdtyaExasA, 9:18 to 9:30 | Ice Fang, Flow: Frostflower, General's Might, Petal Swirl IV, Oppression, Petal Drill III, Frostfeint, Petal Bloom III, Moonrise IV, Frost Pillars III, Flow: Tip of an Iceberg, Tenacious Edge IV, Chaos: Crimson Gust, Decapitating Dragon, Razorblade Corolla, Sleet Steps, then again from Ice Fang | names on screen |
 | Maegu, Succession | KLUKXxo7oFg, 10:42 to 10:52 | Prime: Bristling Sparks IV, Prime: Bared Claws, Prime: Foxspirit: Tag, Prime: Lurking Claws, Prime: Spirited Away, Prime: Petal Play III, Prime: Heavenward Dance, Prime: Nukduri Dance, Prime: Spirit Swirl III, Heavenly Return; Absolute: Charmed on the way to the next pack | names on screen |
+| Agent, Succession | OEOwpvKOtko, 5:00 to 5:18 | Prime: Run 'N Gun, Prime: Death Ring IV, Prime: Bulletstorm IV, Prime: Death Comes Spinnin', Prime: Mozambique Drill, Prime: Last Words IV, Prime: Obsidian Powder, Prime: Hexround: Engage, Prime: Scatterin' Hell III, Prime: Suppressive Shot, ?, Prime: Run 'N Gun, Prime: Death Ring IV, Prime: Bulletstorm IV, Prime: Death Comes Spinnin', ?, Prime: Run 'N Gun, Prime: Mozambique Drill, Prime: Reaper's Barrage III, Prime: Last Words IV, Prime: Scatterin' Hell III, Prime: Obsidian Powder, ?, Prime: Death Ring IV, Flow: Reposition, Prime: Bulletstorm IV | names on screen, looked at every 2 s |
 
 ## Still to do
 
