@@ -55,7 +55,7 @@ layout is not this one.
 | [BDO PvE Damage](https://docs.google.com/document/d/1ikkAhwMTdrz1Z7PMuzRBjyGttrk20eFdMTstMTOunqo/), a document of a testing group, about August 2022 to February 2023 | no list of HP. It says Codex's damage reductions match what the group measured in the game, except for monsters changed or added later, and brings them up to date with the patch notes, as below | supports the dating of Codex below |
 | [Its sheet of zones](https://docs.google.com/spreadsheets/d/1mTPUGVLvp-yaZPSQMHEQ9kOY5DV-NlKsyvAvqtOktPM/) and [data](https://github.com/honuamea/bdo_grindspot_data), last changed 2023-02-26 | HP of Black Shrine bosses only; no Edania | none |
 | [Official forum, analyzer results of 32 class specs](https://www.naeu.playblackdesert.com/en-us/Forum/ForumTopic/Detail?_topicNo=77441&_page=1), 2026-08-23; the same test in Korean, [Arca Live](https://arca.live/b/blackdesert/179016961), 2026-08-05 | DPS on a scarecrow for 30 s, no monster of a zone | none for HP |
-| Footage of Event Horizon, Magaia Temple and Aresion Temple with the analyzer and the loot log on screen | the damage of each pack and how many monsters it had | **the HP of its monsters**: "From the analyzer", below |
+| Footage of Edania's spots with the analyzer and the loot log on screen | the damage of each pack and how many monsters it had | **the HP of its monsters**: "From the analyzer", below |
 | Footage of a pack being killed | the HP bar and the time, so a rough HP ("From footage", below) | a check of the size only |
 | Web searches in English, Korean, Japanese, Portuguese and Spanish, 2026-12-25 | no sheet or post with the HP of an Edania monster. Reddit could not be searched | none |
 
@@ -81,12 +81,31 @@ The readings: [`meter-readings/`](meter-readings/). The videos and who made them
 
 | spot | monster | HP | how sure |
 |---|---|---|---|
-| Magaia Temple | Sinners, average of a pack | about 2.48 million | 8 packs, 3 counted |
-| Aresion Temple | normal monsters, average of a wave | about 16.3 million | 5 whole waves, 4 counted; the flame's part is an estimate |
+| Orbita Castle | normal monsters of the single packs, average | about 2.3 million | 2 videos, 2 classes; 1 pack of 8 counted, and the owner says 8 |
+| Orbita Castle | Titan, the last boss | about 18 million (17 to 19) | 2 fights, 2 classes, from its health bar |
+| Orbita Castle | Gravekeeper Golem | about 7 million, less sure | 1 video, from short pieces of its health bar |
+| Nymphamaré Castle | Coral Nagas, average of a pack | about 1.93 million | 2 videos, 2 classes; packs of 8, counted by the game |
+| Tenebraum Castle | Remnants of the Architect, Seer and Watcher, average | about 2.15 million | 1 video; 7 kills in each of 2 packs |
+| Tenebraum Castle | Manticore | about 9 million, less sure | the same video; the rest of a pack with it |
+| Jade Starlight Forest | average of everything, elites included | about 0.83 million | 1 video; 403 kills counted by the game |
+| Sycraia Ruins Lower Zone | average of everything, towers included | about 1.3 million, **or a little more** | 1 video, a whole hour |
+| Zephyros Castle | Thebe | about 2.55 million | 2 videos, 2 classes; the kills counted by the game |
+| Zephyros Castle | Shadow Knights and Priests, average | about 2.1 million or more, less sure | the same videos, which do not agree (1.7 and 2.1) |
+| Gavinya Coastal Cliff | Rock and Boulder Golems, average | about 1.8 million | 2 videos, 2 classes; the kills counted by the game in one |
+| Gavinya Coastal Cliff | Sulfur Volcano Golem | about 35 million (31 to 37) | the same videos, from its health bar while it is the only target |
+| Aphrodon Temple | normal monsters, average of a pack | about 2.1 million | 3 videos, 3 classes; the kills counted by the game |
+| Aphrodon Temple | the weak ones that come in between | about 0.2 million | 1 video, 2 groups counted |
+| Hermesia | average of a pack, the Overseer included | about 2.45 million | 3 videos, 3 classes; 1 pack counted |
+| Hermesia | boss (Markthanan's Daughter) | about 10 to 11 million | 3 fights in 3 videos |
+| Magaia Temple | Sinners, average of a pack | about 2.48 million | 3 classes, 4 videos, before and after the change of September; 3 packs counted |
+| Magaia Temple | boss (Priest of the End) | about 20.6 million | 1 fight, 2026-08-29 |
+| Aresion Temple | normal monsters, average of a wave | about 16.4 million | 4 videos, 4 classes; the flame's part is an estimate |
 | Aresion Temple | Core of Evil, the flame | about 8.5 million (7 to 10) | from its health bar |
 | Aresion Temple | the tougher ones of phase 2 | at least 12 million | what is left over; see below |
-| Event Horizon | normal (Despair-Consumed) | about 12.4 million | 2 clips |
-| Event Horizon | elite (Despairbringer) | about 32.9 million | 2 clips, fewer packs |
+| Scales of Judgment | average of everything in the packs | **about 30 million, much less sure** (20 to 45) | 2 videos of groups; only one player's damage is seen, taken as a third |
+| Event Horizon | normal (Despair-Consumed) | about 12.4 million | 4 videos, 3 classes and an unknown one |
+| Event Horizon | elite (Despairbringer) | about 33 million | 3 of those videos |
+| Event Horizon | boss (Ibedor) | about 61.2 million | 5 fights in 3 videos |
 
 ### From the analyzer: Event Horizon
 
@@ -117,6 +136,37 @@ Source: Aru, "BDO Event Horizon Rotation Comparison",
 
 Packs of the same size agree within 0.4%, so the analyzer hardly counts damage beyond
 the HP. Two later sums also fit: 115.97 is 4 and 2 elites, 82.67 is 4 and 1 elite.
+
+**Read again, and three more videos** (`measured`, 2026-12-25, by
+[`footage_auto.js`](../../../scripts/research/footage_auto.js), every second). Of 297
+seconds of Aru's clips read by hand and by the script, two differ by one digit, and every
+pack is the same.
+
+| video | class | read | normal | elite | Ibedor |
+|---|---|---|---|---|---|
+| [CooGe](https://www.youtube.com/watch?v=l0eYNTJnos4) (S72), 2026-11-06 | Ranger, Awakening | 24:22 | packs of 6, 8 and 10 counted: 12.40, 12.47, 12.40 | 6 and 2 elites, 139.0: 32.3 | 61.14, 61.09, 61.04 |
+| [nihesu](https://www.youtube.com/watch?v=VYzGr8lWcHM) (S73), 2026-10-02 | Hashashin, Awakening | 12:14 | not counted, but the packs are whole numbers of 12.4: 14, 11, 13, 20 | 21 and 2 elites, 326: 33 | 61.00 |
+| [Tarly](https://www.youtube.com/watch?v=xSeT6RsqU4o) (S74), 2026-09-22 | Maegu, Succession | 6:44, a whole round | the same: 13, 16, 10 and 8 | not told apart | 61.47 |
+
+- The HP does not depend on the class, and did not change from September to November.
+- **Ibedor** comes alone, so his HP is the damage from the first hit to the last.
+- A first round of CooGe, 1,651.7 million, is 117 normal monsters and 6 elites: 33.1
+  million for an elite.
+- Damage over time goes on between packs, about 0.07 million a second for CooGe. That is
+  why some packs come out 1 to 3% high. The lowest ones are the best.
+
+**On Ibedor alone our formula misses more than x4** (`computed`, 2026-12-25,
+[`footage_formula.mjs`](../../../scripts/research/footage_formula.mjs)). The range is from
+typical stats to the best stats with Rage and the class buff all the time.
+
+| class, AP | video, million a second | formula, no multiplier | times missing |
+|---|---|---|---|
+| Ranger, 2,770 | 3.5 | 0.43 to 0.74 | 4.7 to 8.2 |
+| Hashashin, 2,583 | 2.5 | 0.37 to 0.57 | 4.4 to 6.8 |
+| Maegu, 2,640 | 2.6 | 0.30 to 0.42 | 6.1 to 8.6 |
+
+So here the blessing is more than x4, or the boss takes more damage than the others, or the
+stars' critical damage counts for more. Which one is not known.
 
 ### The blessing of the three hardest spots
 
@@ -159,12 +209,32 @@ a quarter of the real one. DPS in %/s and the order of combos do not change.
 ### From the analyzer: Magaia Temple
 
 **About 2.48 million HP for each monster of a normal pack**, as an average: a pack
-mixes several kinds of Sinner, and their HP was not told apart. The Priest of the End
-and the Knights were not measured.
+mixes several kinds of Sinner, and their HP was not told apart. **The Priest of the End
+has about 20.6 million**: one fight of 73 s in the first video, 2026-08-29.
 
-Source: RedCore - Archive, Succession Lahn, <https://www.youtube.com/watch?v=Zfc_tN-xvy4>,
-2026-08-29, 2,276 AP in the title. Read one value a second for the first 2.5 minutes of
-the analyzer (`measured`, 2026-12-25), in the same way as Event Horizon.
+| video | class | read | normal packs, million | average after an hour | monsters in the game's report |
+|---|---|---|---|---|---|
+| [RedCore](https://www.youtube.com/watch?v=Zfc_tN-xvy4) (S67), 2026-08-29 | Lahn, Succession | 12:08, a whole round | 16 in a row, 22.2 to 22.5 | 1.37 after 66:07 | about 2,770 |
+| [Kslpx](https://www.youtube.com/watch?v=DhbYqZECbvw) (S82), 2026-09-09 | Berserker, Succession | 6:22 | most 22.3 to 22.9 | 1.85 | 3,459 |
+| [Kslpx](https://www.youtube.com/watch?v=MYfUPkUKUIE) (S81), 2026-09-10 | Berserker, Succession, same gear | 10:25, a whole round | most 22.2 to 22.9 | 1.65 | 3,149 |
+| [Netherax](https://www.youtube.com/watch?v=zvdtyaExasA) (S83), 2026-10-02 | Maehwa, Awakening | 8:56, a whole round | most 22.4 to 22.8 | 1.64 | 3,172 |
+
+**The change of 2026-09-10 did not touch their HP.** The packs before and after take the same
+damage. The [official note](https://www.naeu.playblackdesert.com/en-US/News/Detail?groupContentNo=10577&countryType=en-US)
+says the wait before a new group is longer and some loot is lower, and nothing about HP. The
+DPS of the same player fell 11% because of the longer walk and wait.
+
+**Do not divide by the monsters in the game's report here.** That gives 1.9 million each, too
+low: after the fight the Knights kill about 100 monsters a round while the player stands still.
+They give loot and count, with no damage on the analyzer. Seen in the loot log of the first
+video, 10:36 to 11:50.
+
+A whole round takes 847 million (first video) or 887 million (the two later ones, the same
+within 0.1). The last 3 million of those are Elion's Tears, not a boss.
+
+The rest of this section is of the first video, 2,276 AP in the title, read one value a second
+(`measured`, 2026-12-25). The first 2.5 minutes were read twice, by hand and by the script: of
+134 seconds in common, 2 differ, by a slip of 100 in the hand reading.
 
 - Eight packs in a row, in millions: 22.33, 22.47, 22.33, 22.20, 22.27, 22.29, 22.24,
   22.28.
@@ -244,6 +314,220 @@ The same comparison at Magaia Temple misses nothing, so what is missing here is 
 blessing: **between x3.7 and x5**, which agrees with the "fourth of the damage" of the
 other player. Not counted: the flame knocks the monsters down when it breaks, so more of
 the hits are down attacks than at Magaia.
+
+**Read again, and three more videos** (`measured`, 2026-12-25). The first round of the Lahn
+ends at 3,903.42 million in both readings.
+
+| video | class | AP in the fight | first 8 waves, each | whole first round |
+|---|---|---|---|---|
+| RedCore - Archive, above | Lahn, Succession | 2,512 to 2,554 | 155.6 | 3,903.4 |
+| [CooGe](https://www.youtube.com/watch?v=sZ3bdT8Fe-c) (S75), 2026-09-06 | Ranger, Awakening | 2,490 shown before the fight | 156.4 | read to 9:54: 4,082.4 |
+| [Tarly](https://www.youtube.com/watch?v=hrzd_27XzHg) (S76), 2026-09-20 | Maegu, Succession | 2,632 to 2,637 | 156.9 | 4,000.2 |
+| [CaliGGtv](https://www.youtube.com/watch?v=_BdXO7Ox6pQ) (S77), 2026-09-07, filmed before the HP +100% | Ninja, Succession | 2,354 to 2,384 | 76.9, seven waves | not read whole |
+
+- 9 kills in the loot log in each of the three of CooGe's waves where it can be read.
+- A normal monster: (156.3 - 8.5) / 9 = **16.4 million**.
+- A round is not always the same: monsters that explode take HP the analyzer does not count.
+- Waves with the tougher ones: 215 on average for CooGe, four in a row, and 181 to 217 for
+  Tarly, against 208 for the Lahn.
+
+**The Ninja had no blessing and half the HP.** He says the video is from before the nerf and
+that he had not tried the spot with the NPC's buff. His waves are half of the others',
+exactly what HP +100% of 2026-08-27 makes of them: a normal monster had 8.2 million.
+It lost 0.17 to 0.24 million a second. The formula with **no** multiplier gives 0.23 to 0.26
+for the start of his own combo with typical stats, and 0.35 to 0.40 with Rage and the class
+buff (`computed`, `dps_method.py`, Aresion Temple's monsters). So without the blessing
+nothing is missing at Aresion either: what the others have on top is the blessing.
+
+| with the blessing | video, on one monster | formula, no multiplier | times missing |
+|---|---|---|---|
+| Maegu, 2,620 AP | 1.0 to 1.6 | 0.31 to 0.43 | 2.3 to 5.2 |
+| Ranger, 2,540 AP | 0.9 to 1.3 | 0.42 to 0.73 | 1.2 to 3.1 |
+
+The ranger's figures count the time spent on the flame and on bringing the monsters
+together, so they are the least it can be.
+
+### From the analyzer: Scales of Judgment
+
+**About 30 million HP for each monster, anywhere from 20 to 45 million.** This is much less
+sure than the other spots, and must not be used as if it were one of them. The spot is
+for groups of three, and the analyzer shows one player.
+
+**The analyzer counts only the player who records.** Alone, packs of the same kind take the
+same damage within 1%. Here they go from 100 to 128 million in one video and from 144 to 176
+million in the other, as each pack is shared in another way. So the group's damage is taken as
+three times the player's (decided by the owner, 2026-12-25). It is an assumption: the Wizard
+does more than the Drakania in the same packs, so neither did exactly a third.
+
+| video | class recording | group | packs of one kind, that player's damage | wait between packs |
+|---|---|---|---|---|
+| [Mitchell M](https://www.youtube.com/watch?v=Dw_0HHrIbAw) (S79), 2026-09-19 | Wizard, Succession, 2,487 AP | Maegu, Dosa | 132 to 176 million, most 144 to 161 | 3 to 5 s |
+| [Quendya](https://www.youtube.com/watch?v=Ip1Ok3EBEGg) (S80), 2026-09-13 | Drakania, Awakening, 2,516 AP | Dosa, Witch | 100 to 128 million, most 106 to 119 | 4 to 6 s |
+
+Every kill gives loot to each member, so one player's loot counts the kills of all.
+
+| way | sum | HP |
+|---|---|---|
+| one pack counted, Drakania | 118.7 x 3 / 10 or 11 kills | 32 to 36 million |
+| a usual pack, Wizard, with the same kills | 150 x 3 / 10 or 11 | 41 to 45 million |
+| the hour, Drakania | 6.57 million x 3,600 s x 3 = 71,000 million; about 16,000 loot at 5 or 6 a kill is 2,700 to 3,200 kills | 22 to 26 million, elites and bosses included |
+
+`computed` from the readings. The elites, the Priests of the End and Elion were not told apart.
+Seen from another side, a group does about 20 to 23 million a second here.
+
+### From the analyzer: Hermesia
+
+**A pack takes about 27 million, in all three videos, whatever the class.** The one pack counted
+in the loot log has 11 kills, so about **2.45 million each on average**. One of the eleven gave
+x10 and is taken as the Overseer; his HP was not told apart, so he may have more and the others
+less.
+
+| video | class | read | packs killed in full, million | average after an hour, million |
+|---|---|---|---|---|
+| [RedCore](https://www.youtube.com/watch?v=eL08l_8HCjc) (S85), 2026-08-27 | Lahn, Succession | 7:05 | 26.1 to 27.6; two together 53.7 | 1.05 |
+| [ryouomoi](https://www.youtube.com/watch?v=Jl3OV2hyMRM) (S86), 2026-08-21 | Nova, Awakening | 8:38 | 26.5 to 27.4 | 1.22 |
+| [Kslpx](https://www.youtube.com/watch?v=exy6ZnVpvwE) (S87), 2026-09-09 | Berserker, Succession | 8:45 | 26.5 to 28.3; two together 53.8 | 1.19 |
+
+- **Many packs take less, 17 to 24 million**: the Porters explode and kill others
+  ([Migdelta](https://migdelta.com/guides/grind-hermesia-inner-castle)), and that damage is not
+  the player's. So do not divide the damage of an hour by the monsters in the game's report:
+  that gives 1.6 million.
+- **Markthanan's Daughter: 10.0 million** in the Berserker's video, where her name shows and her
+  bar goes from full to empty (1:31 to 1:47). The slow stretch at the same place of the round
+  takes 11.1 million for the Nova and about 12 for the Lahn, perhaps with other monsters hit.
+- Markthanan's Servant, the dragon, was not measured: other monsters are hit at the same time.
+
+### From the analyzer: Aphrodon Temple
+
+**A pack is 10 monsters and takes about 21 million: 2.1 million each.** This is the surest of
+the counts: the Lahn's video has the game's own counter of kills on screen, and it goes up by
+exactly 10 from pack to pack, ten times in a row.
+
+| video | class | read | packs, million | average after an hour, million |
+|---|---|---|---|---|
+| [CooGe](https://www.youtube.com/watch?v=BqxeGlQDDMA) (S88), 2026-08-13 | Ranger, Awakening | 10:02 | 20.7 to 22.9, most 20.8 to 21.7 | 0.90 |
+| [RedCore](https://www.youtube.com/watch?v=lw3OejEx9kw) (S89), 2026-09-06 | Lahn, Succession | 8:38 | 20.3 to 23.1, most 20.6 to 21.5 | not known |
+| [Kslpx](https://www.youtube.com/watch?v=BHOVpDbw2pI) (S90), 2026-09-09 | Berserker, Succession | 1:42 to 9:55 | 20.0 to 24.0, most 20.5 to 21.7 | 0.99 |
+
+- Now and then about 18 weak monsters come at once, 3.4 to 3.9 million for all of them, so
+  about **0.2 million each**. The game's report counts them too, so do not divide by it.
+- The Ranger's and the Lahn's packs are the same, though he has 2,140 AP and the Lahn 2,340.
+- The monsters are Goldfield Harvesters, Keepers and Tillers. Their HP was not told apart.
+- The last video is of the day before the [change of 2026-09-10](https://www.naeu.playblackdesert.com/en-US/News/Detail?groupContentNo=10577&countryType=en-US).
+  No video read is later.
+
+### From the analyzer: Gavinya Coastal Cliff
+
+| video | class | read | average, million |
+|---|---|---|---|
+| [lQA3Iw0xqiM](https://www.youtube.com/watch?v=lQA3Iw0xqiM) (S91), 2026-08-06, the day of a change of the spot | Berserker, Succession, 1,990 AP | 9:21 | 0.83 after 60:32 |
+| [55oMy_LWl34](https://www.youtube.com/watch?v=55oMy_LWl34) (S102), 2026-08-11 | Seraph, spec not said, 1,983 AP | 4:53, by hand | 0.77 after 58:40 |
+
+- **A Rock or Boulder Golem has about 1.8 million**, the two not told apart. With the Berserker a
+  pack takes 14.0 to 14.9 million, eleven times, and the one that could be counted has 8 kills. With
+  the Seraph the game counts 45 kills for 79.8 million, 1.77 each, from video 96 to 196, a
+  stretch with no Volcano Golem.
+- **The Volcano Golem has about 35 million.** While it is the only target, a full bar is worth
+  37.2, 35.3 and 36.6 million in three moments of the Seraph's video, where the bar is sharper, and
+  about 31 and 33 in two of the Berserker's.
+- This replaces 15 million, written here on 2026-12-25. That was what was left of the damage
+  after taking off the packs, and it counted every extra piece of loot as a Volcano Golem's. The
+  golems that come out when a Sulfur Stalagmite breaks also drop more: x35 to x49.
+- The Berserker's hour fits: 3,017 million for 1,380 monsters is about 16 Volcano Golems
+  and 1,364 others. (`computed`)
+- The Seraph's title says "Soluns". The map says Gavinya Volcano Zone, and the owner confirms it.
+- Whether the HP changed after those days was not checked.
+
+### From the analyzer: Zephyros Castle
+
+**Thebe has about 2.55 million.** The Witch's video has the game's counter of kills on screen:
+it goes up by 8 with each of the first packs, and those take the same in both videos.
+
+| video | class | read | packs of 8 Thebe, million | average, million |
+|---|---|---|---|---|
+| [9Gi9Lu3P4vw](https://www.youtube.com/watch?v=9Gi9Lu3P4vw) (S92) | Witch, Succession | 10:15 | 20.2 to 20.7, six in a row | 1.09 after 10:15 |
+| [WdxEEIB3U4I](https://www.youtube.com/watch?v=WdxEEIB3U4I) (S93), 2026-08-11 | Seraph | 9:50 | 20.4 to 20.8, six in a row | 0.99 after 41:31 |
+
+- After them come Shadow Knights and Shadow Priests, mixed. By the counter that is **2.06 million
+  each** for the Witch (265 kills) and 1.73 for the Seraph (203 kills, from 4:51 on). The two do
+  not agree, so something other than the player probably kills some of them (not checked), and
+  the higher number is nearer the truth.
+
+### From the analyzer: Sycraia Ruins Lower Zone
+
+One video only: [Netherax](https://www.youtube.com/watch?v=OEOwpvKOtko) (S94), Agent, Succession,
+1,972 AP, 2026-08-12.
+
+- The monsters stand spread out and there are no packs, so only the hour can be divided: 1.277
+  million a second for 3,600 s is 4,597 million, over the 3,501 monsters of the game's report:
+  **about 1.31 million each**, the towers included (`computed`).
+- It is a little too low: the orb of a random event kills monsters near it, and the report
+  counts them.
+
+### From the analyzer: Tenebraum Castle
+
+One video only: [UBack](https://www.youtube.com/watch?v=qsOjN0xHTys) (S95), Archer, 2026-08-16.
+Read: 9:40.
+
+- **A pack takes 15.1 million**: the damage comes in pieces of 15, 30, 45 and 60 million.
+- **It has 7 monsters**: 7 lines of loot for the first pack and 7 for the second, read every half
+  second. So a Remnant has **about 2.15 million**, the three kinds not told apart.
+- From 7:43 of the video on, six pieces of 22 to 24.5 million. A Manticore is among the
+  targets there, and a line of 86 loot shows up: what is left over a pack is **about 9 million**.
+  That a normal pack stands beside it was not counted.
+
+### From the analyzer: Jade Starlight Forest
+
+One video only: [Netherax](https://www.youtube.com/watch?v=g3AHLZSKpWY) (S96), Maegu, Succession,
+2026-12-23. The game's counter of kills is on screen.
+
+- **403 kills took 333.1 million: 0.83 million each** (`computed`), over 4:51 of grind. It mixes
+  the three Keepers and their elites, and what is done to totems, lamps and braziers.
+- A pack has 8 to 11 monsters and takes 6 to 9 million. The kinds were not told apart: their
+  loot differs (Brazier the least, Winter the most), so their HP may too.
+
+### From the analyzer: Orbita Castle
+
+Three videos of fwengli, two classes. How the round goes is from the owner, who has played it
+(2026-12-26), and the videos agree: the Graves of Light and Faith with their packs, a
+Gravekeeper Golem after each grave, then single packs of 8, then a far bigger pack with the
+Titan.
+
+| video | class | read | single packs, million | average, million |
+|---|---|---|---|---|
+| [mWN7A3fPuRM](https://www.youtube.com/watch?v=mWN7A3fPuRM) (S97), 2026-09-30 | Ninja, Awakening | 14:00 | 16.4 to 20.2, five; 18.5 on average | 0.98 after 18:25 |
+| [Cm3q9ECm7jA](https://www.youtube.com/watch?v=Cm3q9ECm7jA) (S98), 2026-09-06 | Agent, Succession | 18:21 | 17.6 to 19.1, four, two at a time | 0.74 after 18:21 |
+| [HTi9XnqVcwI](https://www.youtube.com/watch?v=HTi9XnqVcwI) (S99), 2026-08-13 | Ninja, Awakening | 13:29 | none: the player dies before | 0.90 after 13:29 |
+
+- **A normal monster has about 2.3 million**: 18.5 million for a pack of 8. The one pack counted
+  in the log has 8 lines and takes 18.6 million. The kinds were not told apart.
+- **The Titan has about 18 million.** Once the others are dead its bar and the damage go
+  together: 17.4 million for a full bar with the Ninja, 17 to 19 with the Agent.
+- **The Gravekeeper Golem has about 7 million, less sure**: it is the only target for a few
+  seconds at a time (0.7 million for a tenth of its bar).
+- The part with the graves gives no HP: the graves take damage too, and are not counted.
+- **Two short buffs.** The white lightning gives DP. The orange one gives +5% attack speed and +5%
+  critical hit damage. Neither damages monsters. Both tooltips say "Can deal heavy damage to
+  certain monsters", probably the golems and the Titan; the owner noticed no more damage on normal
+  monsters. So keep the DPS on the Titan apart from the usual DPS of a class. Source: the owner,
+  in the game, 2026-12-26.
+
+### From the analyzer: Nymphamaré Castle
+
+**A Coral Naga has about 1.93 million**, average of a pack. Both videos show the game's own
+counter of kills. It goes up by 8 with each pack, and a pack takes the same for both classes.
+Both are from after the HP -10% of 2026-06-18.
+
+| video | class | read | packs of 8, million | average, million |
+|---|---|---|---|---|
+| [kEHqich_aNc](https://www.youtube.com/watch?v=kEHqich_aNc) (S100), 2026-08-19 | Mystic, Awakening | 8:47 | 14.6 to 15.6 | 1.00 after 6:09; 0.87 near 59 min |
+| [yiw0z__bjkA](https://www.youtube.com/watch?v=yiw0z__bjkA) (S101), 2026-08-10 | Ninja, Awakening | 9:06 | 14.5 to 15.9 | 0.77 after 8:54; 0.70 after 15:31 |
+
+- Over a longer time it agrees: 156 kills for 307 million with the Mystic (1.97), 210 for 409
+  million with the Ninja (1.95). (`computed`)
+- The rest of the Ninja's video, read only now and then, gives less: 155 kills for 241 million
+  (1.56). Why was not looked into.
+- Trickster, Lookout and Chief Shaman were not told apart.
 
 ### From footage: Magaia Temple
 

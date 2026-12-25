@@ -75,6 +75,13 @@ D written guide, E video, F forum post.
 | S69 | "BDO Grindspot Guide ~ Aresion Temple" | RaiseYourChicken | Published 2026-10-12 | E | https://www.youtube.com/watch?v=9BQkF7dosIw | What the blessing does and how the spot works; captions read |
 | S70 | "BDO Grindspot Guide ~ Event Horizon" | RaiseYourChicken | Published 2026-11-09 | E | https://www.youtube.com/watch?v=Vdv6AWKnlvg | The same for Event Horizon |
 | S71 | The class sheets S03 links to, 46 of them | One or two authors each; named in `community-dps-sheets.md` | Read 2026-12-25; each tab has its own date, 2025-08-28 to 2026-12-17 | C | The table of `community-dps-sheets.md` | Combos as formulas, measured frames, cancels and damage of nearly every class. Reference only: nothing is imported into the app. Seraph opens in the browser but its download is turned off, so it was not read. S01 and S18 are two of them |
+| S72 | "BDO Ranger Awk PVE 431AP / Event Horizon / Yellow LS 17632 trash (clear all)" | CooGe 咕雞 | Published 2026-11-06 | E | https://www.youtube.com/watch?v=l0eYNTJnos4 | Damage of each pack, kills and AP at Event Horizon; HP of its boss; the combo; `damage/zone-monsters.md`, `damage/dps-from-footage.md` |
+| S73 | "BDO Event horizon Awakening HS 8 laps/h" | nihesu | Published 2026-10-02 | E | https://www.youtube.com/watch?v=VYzGr8lWcHM | The same, and the skills by their names on screen |
+| S74 | "BDO / Event Horizon / Maegu Succ / Marni Spot / 1 Cycle 6:40" | Tarly | Published 2026-09-22 | E | https://www.youtube.com/watch?v=xSeT6RsqU4o | The same, a whole round |
+| S75 | "BDO Ranger Awk PVE 413+1AP / Temple of Aresion / Yellow LS 13962 trash" | CooGe 咕雞 | Published 2026-09-06 | E | https://www.youtube.com/watch?v=sZ3bdT8Fe-c | The same for Aresion Temple |
+| S76 | "BDO / Aresion Temple / Maegu Succ / 15300+/hr (Lv2) (2602AP)" | Tarly | Published 2026-09-20 | E | https://www.youtube.com/watch?v=hrzd_27XzHg | The same, a whole round |
+| S77 | "BDO Aresion Temple / Rotation & Guide / Succession Ninja" | CaliGGtv | Published 2026-09-07 | E | https://www.youtube.com/watch?v=_BdXO7Ox6pQ | The same with half the HP and no blessing; how the spot works, in the description |
+| S78 | "Awakening Drakania vs Event Horizon – 8.5 Cycles, 5 Events & 17.8K+ Trash!" | Quendya | Published 2026-09-27 | E | https://www.youtube.com/watch?v=DkdhINVwwek | Average DPS and AP at Event Horizon; no HP |
 
 Every video, used or waiting, with its creator's channel: [`videos.md`](videos.md).
 
@@ -86,6 +93,30 @@ Every video, used or waiting, with its creator's channel: [`videos.md`](videos.m
 | S10 | Exact start of Decapitation in the footage of S06 and S12; Shadow Slash and Heart Aiming in S12 | S06, S12 | No tracker icon and no visible key press; only the animation could be read | Decapitation's time is a range of about 9 frames; S12's Shadow Slash and Heart Aiming are a reading of the effects, `unverified`. See `ninja-succession/frame-measurements.md` |
 | S11 | Ninja class Discord pins; Korean Inven Ninja board | none | Not attempted: Discord needs an account; Inven was not searched | Possible further combos are missing |
 | S57 | Class Discord servers, for damage tests after July 2025 | none | Not attempted: Discord needs an account (2026-12-23) | No public test of the damage formula after the 2025 overhaul was found |
+| S79 | "Scales of Judgement - Test with an Awk Dosa under ap requirement." | Mitchell M | Published 2026-09-19 | E | https://www.youtube.com/watch?v=Dw_0HHrIbAw | One player's damage at Scales of Judgment in a group of three, so a rough monster HP |
+| S80 | "Hardest Spot in The Game - Scales of Judgement: 16K+ Trash, Drakania Dosa W" | Quendya | Published 2026-09-13 | E | https://www.youtube.com/watch?v=Ip1Ok3EBEGg | The same, a whole hour with the loot at the end |
+| S81 | "Magaia Temple, Post Spot NERF 1 HR" | Kslpx | Published 2026-09-10 | E | https://www.youtube.com/watch?v=MYfUPkUKUIE | Monster HP and DPS at Magaia Temple the day the spot changed; Elion's Tear |
+| S82 | "Black Desert 2026 09 09, Pre Spot Nerf 1 HR, Magaia Temple, 3459 Kill 17.7k" | Kslpx | Published 2026-09-09 | E | https://www.youtube.com/watch?v=DhbYqZECbvw | The same player and gear one day before |
+| S83 | "BDO, Magaia Temple Spot Guide & Grind 15034 (L2), Awakening Maehwa 2405 AP" | Netherax | Published 2026-10-02 | E | https://www.youtube.com/watch?v=zvdtyaExasA | The same with another class; skill names on screen; what the spot asks of a class |
+| S84 | "BDO, Magaia Temple Spot Guide & Grind 15020 (L2), Succession Maegu 2354 AP" | Netherax | Published 2026-09-11 | E | https://www.youtube.com/watch?v=KLUKXxo7oFg | Average DPS of another class at Magaia Temple; skill names on screen |
+| S85 | "BDO, Lahn Succession, Hermesia Castle 6 AFK, 2.570+ Kill, Marni, 2224 AP" | RedCore - Archive | Published 2026-08-27 | E | https://www.youtube.com/watch?v=eL08l_8HCjc | Monster HP and DPS at Hermesia, with the loot log on screen |
+| S86 | "Hermesia Inner Castle - 17.7k, h Yellow NO Agris - Awakening Nova" | ryouomoi | Published 2026-08-21 | E | https://www.youtube.com/watch?v=Jl3OV2hyMRM | The same with another class; how to use the Overseers and Porters |
+| S87 | "Black Desert 2026 09 09, Suc Berserker, Hermesia Castle, 2727 Kill 17.3k TL" | Kslpx | Published 2026-09-09 | E | https://www.youtube.com/watch?v=exy6ZnVpvwE | The same with another class; the analyzer's whole window, with the damage dealt |
+| S88 | "BDO Ranger Awk PVE 401+1AP (total 2119), Temple of Aphrodon, Yellow LS 1426" | CooGe 咕雞 | Published 2026-08-13 | E | https://www.youtube.com/watch?v=BqxeGlQDDMA | Monster HP and DPS at Aphrodon Temple, with the loot log on screen; combo in the description |
+| S89 | "Lahn Succession, Aphrodon Temple, 2.8k+ Kill, Marni, Capped AP" | RedCore - Archive | Published 2026-09-06 | E | https://www.youtube.com/watch?v=lw3OejEx9kw | The same with another class; a counter of the player's kills on screen |
+| S90 | "Black Desert 2026 09 09, Succ Berserker, Aphradon, 2669 kill 14.7 TL LS2 on" | Kslpx | Published 2026-09-09 | E | https://www.youtube.com/watch?v=BHOVpDbw2pI | The same with another class |
+| S91 | "Gavinya Coastal, DPS Meter" | Kslpx | Published 2026-08-06 | E | https://www.youtube.com/watch?v=lQA3Iw0xqiM | Monster HP and DPS at Gavinya; loot and monsters of the hour in the title |
+| S92 | "검은사막전승위치 제피로스 사냥dps" | 낙동강효리알 | Published 2026-08-20 | E | https://www.youtube.com/watch?v=9Gi9Lu3P4vw | Monster HP and DPS at Zephyros, with a counter of the player's kills on screen |
+| S93 | "(Seraph) Zephyros 1hr with DPS meter" | Velybear | Published 2026-08-11 | E | https://www.youtube.com/watch?v=WdxEEIB3U4I | The same with another class |
+| S94 | "BDO, Sycraia Ruins Lower 23468 (L2, Agris fever), Succession Agent" | Netherax | Published 2026-08-12 | E | https://www.youtube.com/watch?v=OEOwpvKOtko | Monster HP and DPS at Sycraia Lower; monsters of the hour; skill names on screen; what the towers and orbs do |
+| S95 | "BDO 검은사막 아처 테네브라움성 PVE BlackDesert Archer Tenebraum" | UBack 유백 | Published 2026-08-16 | E | https://www.youtube.com/watch?v=qsOjN0xHTys | Monster HP and DPS at Tenebraum |
+| S96 | "BDO, Jade Starlight Forest Spot Guide & Grind 22853 (L2), Succession Maegu" | Netherax | Published 2026-12-23 | E | https://www.youtube.com/watch?v=g3AHLZSKpWY | Monster HP and DPS at Jade Starlight Forest, with a counter of kills and one of loot on screen; names of the skills; the kinds of pack and how many |
+| S97 | "Black Desert Online Lv. 64 Awakening Ninja leveling part 105: more EXP at Orbita!" | fwengli | Published 2026-09-30 | E | https://www.youtube.com/watch?v=mWN7A3fPuRM | Monster HP and DPS at Orbita Castle |
+| S98 | "Black Desert Online Lv. 63 Succession Agent leveling part 13: on to Orbita!" | fwengli | Published 2026-09-06 | E | https://www.youtube.com/watch?v=Cm3q9ECm7jA | The same with another class |
+| S99 | "Black Desert Online Lv. 64 Awakening Ninja leveling part 27: now at Orbita! at night!" | fwengli | Published 2026-08-13 | E | https://www.youtube.com/watch?v=HTi9XnqVcwI | DPS at Orbita Castle |
+| S100 | "BDO, Nymphamare Castle, Awak Mystic, 1Hr., #DeathClout" | JoeNightlight | Published 2026-08-19 | E | https://www.youtube.com/watch?v=kEHqich_aNc | Monster HP and DPS at Nymphamaré Castle |
+| S101 | "Black Desert Online Lv. 64 Awakening Ninja leveling part 22: Nymphamaré wit" | fwengli | Published 2026-08-10 | E | https://www.youtube.com/watch?v=yiw0z__bjkA | The same with another class, and a counter of the kills |
+| S102 | "(Seraph) Soluns 1hr with DPS meter" | Velybear | Published 2026-08-11 | E | https://www.youtube.com/watch?v=55oMy_LWl34 | The same with another class; the log counts the kills |
 
 ## Opened and not used
 
