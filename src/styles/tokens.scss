@@ -60,6 +60,7 @@
   --width-dialog-wide: 1160px;
   --width-slot-box: 264px;
   --width-details: 400px;
+  --width-details-card: 280px;
   --width-card-min: 340px;
   --width-character-card: 480px;
   --width-card-picture: 240px;
@@ -93,6 +94,18 @@
   --height-timeline-piece: 24px;
   --height-timeline-bar: 28px;
   --height-timeline-bar-phone: 12px;
+
+  // Timeline of a combo (mocks 133 to 136)
+  --width-timeline-labels: 200px;
+  --width-timeline-labels-phone: 120px;
+  --width-timeline-fact: 200px;
+  --height-timeline-axis: 28px;
+  --height-timeline-skills: 100px;
+  --height-timeline-buff: 40px;
+  --height-timeline-cooldown: 28px;
+  --height-timeline-damage: 72px;
+  --height-timeline-so-far: 64px;
+  --icon-timeline-lane: 20px;
 
   // Layers: an open list sits over the cards, the navbar's menu over those
   // lists, and the full screen over everything

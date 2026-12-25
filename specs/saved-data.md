@@ -1,7 +1,7 @@
 # Saved data
 
 Status: draft
-Last updated: 2026-12-23
+Last updated: 2026-12-25
 
 The shape of everything the user saves, and the rules for reading, changing
 and comparing it. From decisions
@@ -32,6 +32,7 @@ browser's storage), `src/data/snapshots.ts` (files with many records),
 | the same store | `characters` | the characters of the game's folder when it was read last, in the game's order, each with the class and spec the app found; see "What the app finds". Not records, so neither export nor the folder has them |
 | local storage | `bdo-combo:builder` | the combo being built: class and spec, the steps as a `seq` with its `~`, Loop, Allow waits, Buff damage bonus, the effects up with their seconds left as typed, and `from`: the id of the combo it was opened from (`ninja-succession/C1`, `saved/<record id>`), and after it is saved the id of its record. Not a record, so neither export nor the folder has it. An entry that cannot be read starts an empty combo; one that names a skill the files do not have keeps its class with no steps, unless it has a `from`: a combo opened from another keeps every step ([app-screens.md](app-screens.md), "Saving and opening"). Undo is not kept ([decision 0040](decisions/0040-undo-and-reset-in-the-combo-builder.md)) |
 | local storage | `bdo-combo:parameters` | the parameters of the combo builder, one set for every combo ([decision 0058](decisions/0058-parameters-typed-before-consumables.md), point 10): the stats as typed, the attack speed and critical hit rate levels, the monster (`{"zone": "Hermesia Castle"}`, `{"dp": 1900}`, or none), the ids of the ticks of "Equipment and buffs", the add-ons that are always on, and the six add-on rows of each class and spec folder, each with the planner's skill number and up to two add-ons. Not a record, so neither export nor the folder has it. Each part that cannot be read falls back alone to its default and the rest is kept: a zone the files no longer have leaves no monster, a tick or add-on that no longer exists is dropped, a level that is not 0 to 5 is 5. An entry that cannot be read at all starts with the defaults. The ids of the ticks are in `src/data/parameterTicks.ts` and are never renamed. With two tabs, the last change wins, and the other tab follows. Every page that shows a combo's figure reads it |
+| local storage | `bdo-combo:timeline` | `open` while the timeline of the combo builder is left open, no entry when it is closed ([app-screens.md](app-screens.md), "Timeline"). Not a record |
 | session storage | `bdo-combo:search:browse`, `bdo-combo:search:library` | the last filters of the page, for the back link; not a record |
 | session storage | `bdo-combo:spacing` | the Rows and Columns spacing the layout view had last in this tab, as `{"rows": 20, "columns": 20}`; Apply layout starts on it, unless the layout has its own, saved (`spacing`, above) or worked out from its places. Not a record |
 

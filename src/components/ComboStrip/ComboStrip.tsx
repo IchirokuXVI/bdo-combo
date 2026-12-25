@@ -20,7 +20,7 @@ export type StripStep = {
   start?: number
   /**
    * `counted`, `not-counted` (grey, from the break on) or `no-timings`
-   * (no time of its own). None: the class has no timings, and no start is shown.
+   * (no time of its own). None: the class has no timings; the place of the start stays empty.
    */
   state?: 'counted' | 'not-counted' | 'no-timings'
   /** Seconds waited before this step, when a wait stands before it. */
@@ -282,14 +282,13 @@ export function ComboStrip({
             >
               <span className={styles.readerOnly}>{label}</span>
               <SkillIcon code={step.code} src={step.icon} size="strip" />
-              {step.state !== undefined &&
-                (startText ? (
-                  <span className={styles.start}>{startText}</span>
-                ) : (
-                  <span className={untimed ? styles.noTime : styles.start} aria-hidden>
-                    {untimed ? 'No time' : ' '}
-                  </span>
-                ))}
+              {startText ? (
+                <span className={styles.start}>{startText}</span>
+              ) : (
+                <span className={untimed ? styles.noTime : styles.start} aria-hidden>
+                  {untimed ? 'No time' : ' '}
+                </span>
+              )}
             </button>
           </li>,
         ]

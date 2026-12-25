@@ -58,7 +58,7 @@ For a combo, over its window:
 | Combo time (duration) | Sum of `time_s` of every use, plus waits |
 | Combo `%/s` | `combo damage / combo time` |
 | Skill share | `damage of that use / combo damage` |
-| Combo `%/s` so far, at step n | `damage of steps 1 to n / (start_s of step n + its time_s)` |
+| Combo `%/s` so far, at step n | `damage of steps 1 to n / (start_s of step n + its time_s)`. 0 while no time has passed: a first step cut short at once takes 0 s |
 
 ## Constants
 

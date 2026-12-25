@@ -288,6 +288,16 @@ export type ComboBreak = {
  */
 export type StepState = 'counted' | 'not-counted' | 'no-timings'
 
+/**
+ * A buff of the combo's skills at one step: an effect code (`AS`), an
+ * add-on (`addon:attack_speed`), or a level of a passive (`passive:5053:1`).
+ */
+export type StepBuff = {
+  code: string
+  /** Seconds it still lasts from the start of the step. None: always on. */
+  seconds?: number
+}
+
 export type StepResult = {
   skill: string
   /** With timings on. */
@@ -323,6 +333,10 @@ export type StepResult = {
   dps?: number
   /** Combo `%/s` so far, up to the end of this step. When the combo has a DPS. */
   comboDps?: number
+  /** The buffs that are up when it starts, which it gains from. Counted steps only. */
+  up?: readonly StepBuff[]
+  /** The buffs it applies or renews, from its start. Counted steps only. */
+  applies?: readonly StepBuff[]
 }
 
 /** How long an effect goes without being renewed (app-screens.md, "Loops and buffs"). */
@@ -919,6 +933,8 @@ function score(combo: ComboInput, data: MethodData, options: MethodOptions): Sco
    * the use when it has none (0060, point 7).
    */
   const apply = (started: Map<string, number>, at: number, use: Use, skill: string) => {
+    /** The codes it applies or renews. */
+    const applied = new Set(use.applies)
     for (const code of use.applies) started.set(code, at)
     for (const [n, passive] of source.timedPassives.entries()) {
       const climbs = passive.by[skill] ?? passive.by[keyOf(skill)]
@@ -933,14 +949,33 @@ function score(combo: ComboInput, data: MethodData, options: MethodOptions): Sco
         if (since !== undefined && at - since < seconds - EPSILON) level = m + 1
         started.delete(code)
       }
-      started.set(codes[Math.min(codes.length, level + climbs) - 1].code, at)
+      const { code } = codes[Math.min(codes.length, level + climbs) - 1]
+      started.set(code, at)
+      applied.add(code)
     }
     for (const addOn of skillAddOns) {
       if (addOn.skills.includes(skill) || addOn.skills.includes(keyOf(skill))) {
         started.set(ADD_ON + addOn.kind, at + addOn.seconds)
+        applied.add(ADD_ON + addOn.kind)
       }
     }
+    return applied
   }
+  const lengths = new Map([...effects, ...levels].map(({ code, seconds }) => [code, seconds]))
+  /** These buffs, with the seconds each still lasts at `at`. */
+  const buffsAt = (
+    started: ReadonlyMap<string, number>,
+    at: number,
+    codes: ReadonlySet<string>,
+  ): StepBuff[] =>
+    [...codes].flatMap((code) => {
+      if (always.has(code) || alwaysAddOns.has(code)) return [{ code }]
+      const since = started.get(code)
+      // For an add-on, `started` holds when it ends.
+      const length = code.startsWith(ADD_ON) ? 0 : lengths.get(code)
+      if (since === undefined || length === undefined) return []
+      return [{ code, seconds: exact(since + length - at) }]
+    })
   const walk = (started: Map<string, number>, first?: string): Pass => {
     const walked: Walked[] = []
     const lastUse = new Map<string, number>()
@@ -1144,41 +1179,41 @@ function score(combo: ComboInput, data: MethodData, options: MethodOptions): Sco
   // end of the counted steps.
   const renewals = new Map<string, number[]>(effects.map((e) => [e.code, []]))
   const atEnd = new Map(before)
-  for (const { i, start, use } of counted) {
+  const stepBuffs: { up: StepBuff[]; applies: StepBuff[] }[] = []
+  for (const { i, start, up, use } of counted) {
+    const upNow = buffsAt(atEnd, start, up)
     for (const effect of effects) {
       if (use?.applies.includes(effect.code)) renewals.get(effect.code)!.push(start)
     }
     // Its effects, its add-ons and the passives it sets off.
-    if (use) apply(atEnd, start, use, sequence[i].skill)
+    const applied = use ? apply(atEnd, start, use, sequence[i].skill) : new Set<string>()
+    stepBuffs.push({ up: upNow, applies: buffsAt(atEnd, start, applied) })
   }
   const endSpeed = speedOf(upAt(atEnd, duration))
 
-  const effectChecks: EffectCheck[] =
-    counted.length === 0
-      ? []
-      : effects.map((effect): EffectCheck => {
-          const times = renewals.get(effect.code)!
-          const left = !loop ? options.effectsUp?.[effect.code] : undefined
-          const up = left !== undefined && left > 0
-          const set = always.has(effect.code) ? { always: true as const } : {}
-          if (times.length === 0 && !up) return { code: effect.code, ok: 'always' in set, ...set }
-          let longest = 0
-          if (loopEnd !== undefined) {
-            longest = times[0] + duration - times[times.length - 1]
-          } else {
-            let from = up ? (left as number) - effect.seconds : 0
-            for (const at of times) {
-              longest = Math.max(longest, at - from)
-              from = at
-            }
-            longest = Math.max(longest, duration - from)
-          }
-          for (const [n, at] of times.entries()) {
-            if (n > 0) longest = Math.max(longest, at - times[n - 1])
-          }
-          const ok = 'always' in set || longest <= effect.seconds + EPSILON
-          return { code: effect.code, longest, ok, ...set }
-        })
+  const effectChecks = effects.map((effect): EffectCheck => {
+    const times = renewals.get(effect.code)!
+    const left = !loop ? options.effectsUp?.[effect.code] : undefined
+    const up = left !== undefined && left > 0
+    const set = always.has(effect.code) ? { always: true as const } : {}
+    if (times.length === 0 && !up) return { code: effect.code, ok: 'always' in set, ...set }
+    let longest = 0
+    if (loopEnd !== undefined) {
+      longest = times[0] + duration - times[times.length - 1]
+    } else {
+      let from = up ? (left as number) - effect.seconds : 0
+      for (const at of times) {
+        longest = Math.max(longest, at - from)
+        from = at
+      }
+      longest = Math.max(longest, duration - from)
+    }
+    for (const [n, at] of times.entries()) {
+      if (n > 0) longest = Math.max(longest, at - times[n - 1])
+    }
+    const ok = 'always' in set || longest <= effect.seconds + EPSILON
+    return { code: effect.code, longest, ok, ...set }
+  })
 
   // Each counted use holds how it ends: cut short by the next counted
   // step, by the loop's first one, or played in full.
@@ -1258,11 +1293,13 @@ function score(combo: ComboInput, data: MethodData, options: MethodOptions): Sco
       gain: plain > 0 ? damages[n] / plain - 1 : 0,
       damage: damages[n],
       share: damage ? damages[n] / damage : undefined,
+      ...stepBuffs[n],
     }
     sofar += damages[n]
     if (dps !== undefined) {
-      result.dps = damages[n] / seconds
-      result.comboDps = sofar / (w.start + seconds)
+      // A first step cut short at once: no time has passed yet.
+      result.dps = seconds > 0 ? damages[n] / seconds : 0
+      result.comboDps = w.start + seconds > 0 ? sofar / (w.start + seconds) : 0
     }
     return result
   })

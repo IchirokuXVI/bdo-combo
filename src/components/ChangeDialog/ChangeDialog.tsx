@@ -25,8 +25,6 @@ export type ChangeItem = {
   layoutName?: string
   miniature: MiniatureLayout | null
   numbers: readonly CardNumber[]
-  /** The short message when the user's attack speed does not fit the combo (mock 112). */
-  speed?: { what: string; detail: string }
   dps?: number
   duration?: number
   /** In the Library, not ready-made. */
@@ -131,7 +129,6 @@ export function ChangeDialog({
                 details={`${classLine(item)}${item.saved ? '. In your Library' : ''}`}
                 picture={<LayoutMiniature layout={item.miniature} label={item.layoutName ?? ''} />}
                 numbers={item.numbers}
-                speed={item.speed}
                 current={item.onScreen}
                 actions={
                   <>

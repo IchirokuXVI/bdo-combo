@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useState, type Ref } from 'react'
 import { Button } from '../../components/Button/Button.tsx'
 import { ClassIcon } from '../../components/ClassIcon/ClassIcon.tsx'
 import { Emblem } from '../../components/Emblem/Emblem.tsx'
@@ -32,6 +32,8 @@ export type SkillsPageProps = {
   iconOf: (no: string) => string | undefined
   /** The address of a skill of this class; with none, of its list. */
   hrefOf: (no?: string) => string
+  /** The column of the skill, to scroll to. */
+  skillRef?: Ref<HTMLDivElement>
   /** How many changes there are over all classes, and the address of their page. */
   changes: number
   changesHref: string
@@ -58,6 +60,7 @@ export function SkillsPage({
   skill,
   iconOf,
   hrefOf,
+  skillRef,
   changes,
   changesHref,
 }: SkillsPageProps) {
@@ -144,7 +147,10 @@ export function SkillsPage({
                 hrefOf={hrefOf}
               />
             </div>
-            <div className={onPage ? styles.skill : `${styles.skill} ${styles.notOnPhone}`}>
+            <div
+              ref={skillRef}
+              className={onPage ? styles.skill : `${styles.skill} ${styles.notOnPhone}`}
+            >
               {details && (
                 <SkillView
                   skill={details}

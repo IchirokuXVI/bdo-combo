@@ -99,6 +99,7 @@
 // Through the rows under it, faint there.
 .hit {
   position: absolute;
+  pointer-events: none;
   top: calc(2 * var(--space-32));
   bottom: 0;
   left: min(var(--at), calc(100% - var(--line-3)));
@@ -131,36 +132,70 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
-
-  @include phone {
-    gap: var(--space-8);
-  }
 }
 
+// Pressed over its whole width. Its colour lets the lines of the hits through.
 .row {
+  --row: transparent;
+  --behind-text: var(--color-panel);
+
   position: relative;
-  height: var(--height-timeline-bar);
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--height-pressable);
+  padding: 0;
+  border: 0;
+  border-radius: var(--corner-control);
+  background: var(--row);
+  color: var(--color-text);
+  font: inherit;
   line-height: var(--height-timeline-bar);
+  text-align: left;
   white-space: nowrap;
+  cursor: pointer;
+
+  &:hover,
+  &[aria-pressed='true'] {
+    --row: color-mix(in srgb, var(--color-text) 5%, transparent);
+    --behind-text: color-mix(in srgb, var(--color-text) 5%, var(--color-panel));
+  }
+
+  &:focus-visible {
+    outline: 0;
+
+    // Over the bar, and inside: the timeline cuts what is outside.
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: var(--line-2) solid var(--color-text);
+      border-radius: var(--corner-control);
+    }
+  }
 
   @include phone {
-    height: auto;
     line-height: var(--space-24);
   }
 }
 
 .bar {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  left: min(var(--at), calc(100% - var(--line-2)));
+  top: calc((var(--height-pressable) - var(--height-timeline-bar)) / 2);
+  height: var(--height-timeline-bar);
+  // One at the last frame is still wide enough for its outline.
+  left: min(var(--at), calc(100% - var(--space-4)));
   right: 0;
   box-sizing: border-box;
   border: var(--line-1) solid var(--color-border);
   background: var(--color-line);
 
+  .row[aria-pressed='true'] & {
+    outline: var(--line-2) solid var(--color-accent);
+    outline-offset: calc(-1 * var(--line-2));
+  }
+
   @include phone {
-    top: auto;
+    top: calc(var(--space-4) + var(--space-24));
     height: var(--height-timeline-bar-phone);
   }
 }
@@ -172,43 +207,47 @@
 
 .text {
   position: absolute;
+  top: calc((var(--height-pressable) - var(--height-timeline-bar)) / 2);
   box-sizing: border-box;
   max-width: 100%;
+  height: var(--height-timeline-bar);
   overflow: hidden;
   text-overflow: ellipsis;
 
   @include phone {
-    position: static;
-    display: block;
-    padding-bottom: var(--height-timeline-bar-phone);
-    background: var(--color-panel) content-box;
-  }
-}
-
-.inside {
-  left: var(--at);
-  right: 0;
-  padding: 0 var(--space-8);
-}
-
-// Outside its bar the text breaks the lines behind it (mocks 91 and 96).
-.text.before {
-  right: calc(100% - var(--at));
-  max-width: var(--at);
-  padding: 0 var(--space-8);
-  background: var(--color-panel) content-box;
-
-  @include phone {
-    max-width: 100%;
-    padding: 0 0 var(--height-timeline-bar-phone);
-    text-align: left;
+    top: var(--space-4);
+    left: 0;
+    right: auto;
+    height: var(--space-24);
+    padding-right: var(--space-8);
+    background: var(--behind-text);
   }
 }
 
 .text.inside {
-  @include phone {
-    padding: 0 0 var(--height-timeline-bar-phone);
+  @include not-phone {
+    left: var(--at);
+    right: 0;
+    padding: 0 var(--space-8);
   }
+}
+
+// Outside its bar the text breaks the lines behind it (mocks 91 and 96).
+.text.before {
+  @include not-phone {
+    right: calc(100% - min(var(--at), calc(100% - var(--space-4))));
+    max-width: var(--at);
+    padding: 0 var(--space-8);
+    background: var(--behind-text) content-box;
+  }
+}
+
+.readerOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
 .number {

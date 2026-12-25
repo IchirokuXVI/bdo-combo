@@ -1,11 +1,26 @@
 @use '../../styles/mixins' as *;
 
 .card {
+  // The numbers get smaller with the card, not with the window: a computer
+  // has narrow cards too.
+  container-type: inline-size;
+  position: relative;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
   border-radius: var(--corner-panel);
   background: var(--color-panel);
+
+  // The picture rounds its own corners: details can open past the card.
+  > :first-child {
+    overflow: hidden;
+    border-radius: var(--corner-panel) var(--corner-panel) 0 0;
+  }
+
+  // Over the next cards while its details can be open.
+  &:hover,
+  &:focus-within {
+    z-index: 1;
+  }
 }
 
 .current {
@@ -73,6 +88,7 @@
 }
 
 .bottom {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
@@ -114,9 +130,51 @@
   margin-left: auto;
 }
 
-// Under the numbers and the buttons (mock 112); the body's gap sets it apart.
-.speed {
-  min-width: 0;
+.under .numbers {
+  flex-basis: 100%;
+}
+
+// Nothing wraps (mocks 137 to 139). A card under 400 px has smaller numbers
+// and gaps, one under 340, as on a phone of 360, less room at its sides too.
+.beside {
+  .details {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .bottom,
+  .numbers,
+  .actions {
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
+
+  @container (width < 400px) {
+    .bottom,
+    .numbers,
+    .actions {
+      gap: var(--space-8);
+    }
+
+    .numberValue {
+      font-size: var(--text-18);
+    }
+  }
+
+  @container (width < 340px) {
+    .body {
+      padding: var(--space-16) var(--space-12);
+    }
+
+    .numberValue {
+      --gap-warning: var(--space-4);
+    }
+
+    .actions button {
+      padding: 0 var(--space-12);
+    }
+  }
 }
 
 .open {
@@ -147,6 +205,7 @@
     > :first-child {
       flex: none;
       width: var(--width-card-picture);
+      border-radius: var(--corner-panel) 0 0 var(--corner-panel);
     }
 
     .body {
@@ -164,16 +223,6 @@
     .bottom {
       flex: none;
       margin-top: 0;
-    }
-
-    // A row of its own, under the text and the buttons.
-    .body:has(.speed) {
-      flex-wrap: wrap;
-      row-gap: var(--space-12);
-    }
-
-    .speed {
-      flex-basis: 100%;
     }
   }
 }

@@ -8,7 +8,7 @@ Where the design and a spec disagree, the spec wins.
 ## Reading it
 
 - **To look at it:** open a page in a browser. Make the window 1440 px wide,
-  390 for the phone pages (15, 16, 25, 50, 51, 52, 59, 68, 72, 75, 95, 96, 97, 103), 844 x 390 for page 26,
+  390 for the phone pages (15, 16, 25, 50, 51, 52, 59, 68, 72, 75, 95, 96, 97, 103, 136, 139, 143), 844 x 390 for page 26,
   or 1920 for pages 78 to 82.
 - **To build from it:** read the page's HTML. Spacing and layout are in the
   styles; shared values are in
@@ -87,6 +87,13 @@ the skill (96) and "Our changes" (97) are three pages. The numbers were read fro
 2026-12-24), except in 91: that the last three hits of Descending Current do
 2360% each is assumed, for the mock only. In 94, `[value]` stands for a value that does not exist yet.
 
+Screens 140 to 143 are the Skills page with a frame of the timeline pressed,
+approved by the owner on 2026-12-26 and built the same day; they stay here
+until the owner accepts the build. They win over 88 to 91 and 96 for the
+timeline and the line over "Cancels into". Screen 140 is Apprehend, 141 a
+frame that loses hits, 143 a phone. Screen 142 is not a page of the app: it
+collects the states of a row and of that line.
+
 Screens 98 to 103 are Parameters, in the combo builder: the
 monster, the user's stats, skill add-ons, equipment and buffs. Approved by the
 owner on 2026-12-24, and built the same day; they stay here until the owner accepts the build. Changed the same day at the
@@ -101,6 +108,22 @@ Garmoth on 2026-12-24 (NA/EU):
 Screen 112, approved the same day, is not a page of the app: it collects the
 states of a combo's figures, also on a card. Its row with "42% to 72%" is an
 example.
+
+Screens 133 to 136 are the timeline of the combo builder: closed, open, its
+states, and open on a phone. The owner chose this place among three on
+2026-12-24, and decided on 2026-12-25 that a combo's page does not show it.
+Built on 2026-12-25; they stay here until the owner accepts the build. Screen
+135 is not a page of the app: it collects the states, each with a title and
+a message that the page already shows above the timeline. Only the part from
+"Timeline" down to its legend is the target: the rest of 133, 134 and 136 is
+a shortened copy of older screens. Their figures are at 40% attack speed; the
+app's follow the parameters.
+
+Screens 137 to 139 are the cards of Browse, all of one size, approved by the
+owner on 2026-12-25 and built the same day; they stay here until the owner
+accepts the build. They win over screen 112, and over 1, 11, 15 and 85, for
+the card. Screen 138 is not a page of the app: it collects the states, with
+the details of the warning icon open. "42–72%" and "42–100%" are examples.
 
 Screens 125 to 132 are the navbar with sections and menus, approved by the
 owner on 2026-12-24 and built. They have the numbers they have in Claude
@@ -131,7 +154,7 @@ Every screen also needs [app-screens.md](../../specs/app-screens.md),
 
 | Area | Screens | Decisions |
 |---|---|---|
-| Browse | 1, 11, 12, 15, 85 | 0011, 0012, 0054 |
+| Browse | 1, 11, 12, 15, 85, 137 to 139 | 0011, 0012, 0054, 0058 |
 | Combo page, Combo tab | 2, 13, 16 | 0013, 0020 |
 | Combo page, Layout tab | 3, 25 | 0013, 0014, 0015 |
 | Building and editing a layout | 19, 29, 30, 31, 33, 36, 37 | 0007, 0014, 0015, 0020 |
@@ -151,7 +174,8 @@ Every screen also needs [app-screens.md](../../specs/app-screens.md),
 | Changing the combo or the layout | 9, 17 | 0013 |
 | Combo builder | 5, 20, 21, 22, 60 to 68, 76 | 0013, 0016, 0039, 0040 |
 | Combo builder, Parameters | 98 to 103, 112 | 0053, 0058, 0059 |
+| Combo builder, timeline | 133 to 136 | 0016, 0039, 0062 |
 | Class list | 76, 77 | 0005 |
 | Navbar | 125 to 128, 130 to 132 | 0019, 0029 |
-| Skills | 88 to 97 | 0047, 0048, 0049, 0056 |
+| Skills | 88 to 97, 140 to 143 | 0047, 0048, 0049, 0056 |
 | Design standard | 27 | 0019 |

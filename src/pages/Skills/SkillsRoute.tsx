@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { useNavigationType, useSearchParams } from 'react-router'
 import { changeRows } from '../../data/changeRows.ts'
 import { CLASS_SPECS, type ClassSpec } from '../../data/classes.ts'
@@ -19,6 +19,15 @@ const searchOf = (of: ClassSpec, skill?: string) => {
   return params.toString()
 }
 const hrefOf = (of: ClassSpec, skill?: string) => `${base}#/skills?${searchOf(of, skill)}`
+/** The phone layout of `_mixins.scss`: there a skill is a page of its own. */
+const onPhone = () => window.matchMedia('(max-width: 767px)').matches
+
+/** Shows the top of a skill, and moves the page no further up than that takes. */
+function scrollToSkill(column: HTMLElement) {
+  const margin = parseFloat(getComputedStyle(column).scrollMarginTop)
+  if (column.getBoundingClientRect().top < margin) column.scrollIntoView({ block: 'start' })
+}
+
 const iconOf = (of: ClassSpec, no: string) => loadedSkillInfo(of.class)?.[no]?.iconUrl
 
 /**
@@ -38,9 +47,16 @@ export function SkillsRoute() {
   useSkillInfo([of.class])
   const search = searchOf(of, skill)
   useEffect(() => keepSearch('skills', search), [search])
-  // Another skill starts at its top; Back finds the page as it was left.
+  // Another skill starts at its top, with the list where it was. Opened from
+  // another page, the page starts at its own top. Back finds it as it was left.
+  const column = useRef<HTMLDivElement>(null)
+  const opened = useRef(false)
   useEffect(() => {
-    if (type === 'PUSH') window.scrollTo(0, 0)
+    const another = opened.current
+    opened.current = true
+    if (type !== 'PUSH') return
+    if (another && column.current && !onPhone()) scrollToSkill(column.current)
+    else window.scrollTo(0, 0)
   }, [search, type])
 
   return (
@@ -54,6 +70,7 @@ export function SkillsRoute() {
       skill={skill}
       iconOf={(no) => iconOf(of, no)}
       hrefOf={(no) => hrefOf(of, no)}
+      skillRef={column}
       changes={OVERRIDES.overrides.length}
       changesHref={CHANGES_HREF}
     />

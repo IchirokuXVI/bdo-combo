@@ -1,0 +1,174 @@
+# Videos and their creators
+
+Checked: 2026-12-25. Titles, names and channels are from YouTube on that day.
+
+Every video this research used, or will use. A page of the app will thank the creators,
+so each one stays here, also after its numbers are replaced. The source ids are those of
+[`sources.md`](sources.md), which also has the written sources.
+
+## Rules
+
+- A video the owner sends goes in "To analyze" and is not read until the owner asks.
+- Once read, its row moves to "Used", with what it gave us and the file it is in.
+- The creator is the channel's name as YouTube shows it. Other players seen in a video
+  or in its chat are never named.
+
+## Used
+
+| creator | channel | video | published | what it gave us | where |
+|---|---|---|---|---|---|
+| AdoSGames | <https://www.youtube.com/@AdoSMMO> | [GUÍA SUCESION NINJA 2026](https://www.youtube.com/watch?v=ZI8o623Dobc) (S14) | 2026-05-29 | A Succession Ninja combo, rules for linking skills, timings | `ninja-succession/combos.md`, `ninja-succession/frame-measurements.md` |
+| Aru | <https://www.youtube.com/@Arupero> | [BDO Event Horizon Rotation Comparison](https://www.youtube.com/watch?v=FVfFcyr4Qzg) (S66) | 2026-09-28 | Monster HP and DPS at Event Horizon | `damage/zone-monsters.md`, `damage/dps-from-footage.md` |
+| ElmermolBDO | <https://www.youtube.com/@Elmermol> | [Succession Ninja PvE Guide - Combo Update/Movement/Addons/Reforge Stones](https://www.youtube.com/watch?v=kvdDqevN6NA) (S06) | 2026-01-22 | The combo C1, timings | `ninja-succession/combos.md`, `ninja-succession/frame-measurements.md` |
+| iHayabuzah | <https://www.youtube.com/@ihayabuza> | [The last succession ninja pve guide you'll ever need.](https://www.youtube.com/watch?v=ZXOY4_Hwl9Q) (S15) | 2026-08-29 | A freestyle sequence, a rule of thumb | `ninja-succession/freestyle.md` |
+| Leistar | <https://www.youtube.com/@wLeistar> | [Beginner in-depth PVE Guide](https://www.youtube.com/watch?v=Zk7tt5dijyo) (S12) | 2026-10-06 | A combo, named strings, cancel rules, timings | `ninja-succession/combos.md`, `ninja-succession/strings.md` |
+| Leistar | <https://www.youtube.com/@wLeistar> | [Beginner Guide, Animation Cancels](https://www.youtube.com/watch?v=w_BZRbiJ7_Q) (S17) | 2026-09-18 | Which skills cancel or fast cast others | `ninja-succession/cancels.md` |
+| Leistar | <https://www.youtube.com/@wLeistar> | [Magaia Temple, EDANIA 2 PVE combo guide](https://www.youtube.com/watch?v=LjldTAspD4I) (S25) | 2026-08-28 | Start of 19 skills, a slot grid, time to kill two packs | `ninja-succession/footage-leistar-magaia-2026-08-28.md`, `damage/zone-monsters.md` |
+| Noc | <https://www.youtube.com/@noc3969> | [Succession Ninja, Golden Pig King C10](https://www.youtube.com/watch?v=siGuyihufI0) (S13) | 2025-12-28 | Order of skills in a boss fight, timings | `ninja-succession/frame-measurements.md`, `ninja-succession/freestyle.md` |
+| RaiseYourChicken | <https://www.youtube.com/@LeChickenSan> | [Grindspot Guide ~ Aresion Temple](https://www.youtube.com/watch?v=9BQkF7dosIw) (S69) | 2026-10-12 | What the spot's blessing does | `damage/zone-monsters.md` |
+| RaiseYourChicken | <https://www.youtube.com/@LeChickenSan> | [Grindspot Guide ~ Event Horizon](https://www.youtube.com/watch?v=Vdv6AWKnlvg) (S70) | 2026-11-09 | What the spot's blessing does | `damage/zone-monsters.md` |
+| Recknin Gaming | <https://www.youtube.com/@Recknin> | [Succession Ninja PvE Made EASY](https://www.youtube.com/watch?v=-CDUdeAxF1k) (S16) | 2026-03-26 | A low APM loop, skill icons | `ninja-succession/combos.md` |
+| RedCore - Archive | <https://www.youtube.com/@redcorearchive> | [Lahn Succession, Magaia Temple](https://www.youtube.com/watch?v=Zfc_tN-xvy4) (S67) | 2026-08-29 | Monster HP and DPS at Magaia Temple | `damage/zone-monsters.md`, `damage/dps-from-footage.md` |
+| RedCore - Archive | <https://www.youtube.com/@redcorearchive> | [Lahn Succession, Aresion Temple](https://www.youtube.com/watch?v=oWfP--8dw0c) (S68) | 2026-10-10 | Monster HP and DPS at Aresion Temple, size of the blessing | `damage/zone-monsters.md`, `damage/dps-from-footage.md` |
+
+## To analyze
+
+Sent by the owner. Only the title, creator, date and description were looked at.
+
+| creator | channel | video | published | spot | class and spec | why |
+|---|---|---|---|---|---|---|
+| RedCore - Archive | <https://www.youtube.com/@redcorearchive> | [Lahn Succession, Aphrodon Temple, 2.8k+ Kill, Marni, Capped AP](https://www.youtube.com/watch?v=lw3OejEx9kw) | 2026-09-06 | Aphrodon Temple | Lahn, Succession | Monster HP and DPS at a new spot |
+| Tarly | <https://www.youtube.com/@Tarly1> | [Event Horizon, Maegu Succ, Marni Spot, 1 Cycle 6:40](https://www.youtube.com/watch?v=xSeT6RsqU4o) | 2026-09-22 | Event Horizon | Maegu, Succession | Compare with Aru's video; combo in the description |
+| Tarly | <https://www.youtube.com/@Tarly1> | [Aresion Temple, Maegu Succ, 15300+/hr (Lv2) (2602AP)](https://www.youtube.com/watch?v=hrzd_27XzHg) | 2026-09-20 | Aresion Temple | Maegu, Succession | Compare with RedCore - Archive's video; combo in the description |
+
+"Marni Spot" may mean the private hunting ground and not the DPS meter: check that the
+meter is on screen first.
+
+## Found by scanning, meter on screen
+
+Found 2026-12-25 in the three still pictures YouTube makes of each video
+(`https://i.ytimg.com/vi/<id>/maxres1.jpg`, `maxres2`, `maxres3`; 1280 x 720), first by
+looking at them, then with the icon check of `find_meter_videos.py`. Only the stills,
+title, date and description were read. A video without the meter in its stills may still
+show it at another moment. How to find more:
+[`damage/reading-footage.md`](damage/reading-footage.md), "Find a video".
+
+**No video found yet** of Aetherion Castle, Orzekea or Star's End with the meter on, and one
+of Sycraia (lower). 20, 26, 23 and 23 videos of them were checked.
+
+Search only from **2026-08-06**: the day [Marni's Combat Analyzer came to NA/EU](https://www.naeu.playblackdesert.com/en-US/News/Detail?groupContentNo=10422&countryType=en-US).
+
+| creator | channel | video | published | spot | class and spec | meter in the stills |
+|---|---|---|---|---|---|---|
+| Kslpx | <https://www.youtube.com/@KSLPX> | [Gavinya Coastal, DPS Meter](https://www.youtube.com/watch?v=lQA3Iw0xqiM) | 2026-08-06 | Gavinya Coastal Cliff | Berserker, Succession | whole window, 3 of 3 |
+| Kslpx | <https://www.youtube.com/@KSLPX> | [Magaia Temple, Post Spot NERF 1 HR](https://www.youtube.com/watch?v=MYfUPkUKUIE) | 2026-09-10 | Magaia Temple | Berserker, Succession | widget, 3 of 3 |
+| Kslpx | <https://www.youtube.com/@KSLPX> | [Aresion Temple, 1 HR 15.2k](https://www.youtube.com/watch?v=4WEwgMyyavg) | 2026-10-03 | Aresion Temple | Berserker, Succession | widget, 3 of 3 |
+| Netherax | <https://www.youtube.com/@Netherax> | [Magaia Temple Spot Guide & Grind 15266 (L2)](https://www.youtube.com/watch?v=EWF68Fi1Pk0) | 2026-09-19 | Magaia Temple | Maegu, Succession | widget, 1 of 3; the other two are not of the fight |
+| radfeather | <https://www.youtube.com/@radfeather> | [Temple of Aresion, 12m Rotation](https://www.youtube.com/watch?v=VNXcb3uGpvo) | 2026-08-31 | Aresion Temple | Hashashin, Awakening | whole window, 3 of 3; combo in the description |
+| Ronin Ryae | <https://www.youtube.com/@RoninRyae> | [402 AP AGENT Magaia Temple Grind](https://www.youtube.com/watch?v=iZohLG2Q72E) | 2026-09-09 | Magaia Temple | Agent, spec not in the title | widget open but not started: 0 in the first and third, so probably of no use |
+| Sieg Does Things | <https://www.youtube.com/@SiegDoesThings> | [Corsair Awakening Magaia Temple 18800](https://www.youtube.com/watch?v=3T6E4zCc-Ck) | 2026-09-09 | Magaia Temple | Corsair, Awakening | widget, 2 of 3; the first is a loading screen |
+| Velybear | <https://www.youtube.com/@velybear> | [(Seraph) Soluns 1hr with DPS meter](https://www.youtube.com/watch?v=55oMy_LWl34) | 2026-08-11 | Soluns | Seraph, spec not in the title | whole window, 3 of 3 |
+| いるる | <https://www.youtube.com/@i_rune> | [Aresion Temple, Maegu succ, 11m](https://www.youtube.com/watch?v=S2qpxOiUbuw) | 2026-09-07 | Aresion Temple | Maegu, Succession | whole window, 3 of 3; the first is at 0. Links to combo guides in the description |
+| Alligro | <https://www.youtube.com/channel/UC57ApbHfVlJ-15mtU_ZtCAQ> | [BDO - Magaia Temple - 2261 AP Deadeye - All 3 DPS Checks Passed](https://www.youtube.com/watch?v=7L_6xxvaq4w) | 2026-09-06 | Magaia Temple | Deadeye, spec not in the title | widget, second and third |
+| CaliGGtv | <https://www.youtube.com/channel/UC7rG4G8kHqwyIb70ZP4K3Xw> | [BDO Aresion Temple, Rotation & Guide, Succession Ninja](https://www.youtube.com/watch?v=_BdXO7Ox6pQ) | 2026-09-07 | Aresion Temple | Ninja, Succession | widget, second and third |
+| CooGe 咕雞 | <https://www.youtube.com/channel/UCRjvrD-dsD66iHjR40MS1LA> | [BDO Ranger Awk PVE 401+1AP (total 2119), Temple of Aphrodon, Yellow LS 1426](https://www.youtube.com/watch?v=BqxeGlQDDMA) | 2026-08-13 | Aphrodon Temple | Ranger, Awakening | widget, second and third; key overlay |
+| CooGe 咕雞 | <https://www.youtube.com/channel/UCRjvrD-dsD66iHjR40MS1LA> | [BDO Ranger Awk PVE 413+1AP, Temple of Aresion, Yellow LS 13962 trash](https://www.youtube.com/watch?v=sZ3bdT8Fe-c) | 2026-09-06 | Aresion Temple | Ranger, Awakening | widget, second and third; key overlay |
+| CooGe 咕雞 | <https://www.youtube.com/channel/UCRjvrD-dsD66iHjR40MS1LA> | [BDO Ranger Awk PVE 431AP, Event Horizon, Yellow LS 17632 trash (clear all)](https://www.youtube.com/watch?v=l0eYNTJnos4) | 2026-11-07 | Event Horizon | Ranger, Awakening | widget, third; the second is a loading screen; key overlay |
+| DAHLIA | <https://www.youtube.com/channel/UCywLIRUQga5prRiPYCeEYfQ> | [검은사막 각성 란 사건의 지평선 1사이클 5:50, BDO event horizon Aawakening Lahn 1Cycle 5:50](https://www.youtube.com/watch?v=g5BVKO_rbok) | 2026-11-05 | Event Horizon | Lahn, Awakening | widget, second and third |
+| divayn972 | <https://www.youtube.com/channel/UC-JTM0P2_sNj2eXF5hzLQBg> | [𝐀𝐰𝐚𝐤𝐞𝐧𝐢𝐧𝐠 𝐒𝐭𝐫𝐢𝐤𝐞𝐫 𝐂𝐨𝐧𝐬𝐨𝐥𝐞 𝐃𝐏𝐒 𝐦𝐞𝐭𝐞𝐫, 𝐏𝐕𝐄 𝐜𝐨𝐦𝐛𝐨](https://www.youtube.com/watch?v=eQXzJhAgq80) | 2026-08-21 | not a hunting spot, or not said | Striker, Awakening, on console | widget, second and third; a combo test |
+| El Chupacabra | <https://www.youtube.com/channel/UC3GlqtG90WCEfXZA_3uzfTA> | [Magaia Temple Awakening Ninja 16.6k Trash 6 AFK in 1 Hour](https://www.youtube.com/watch?v=DIUjQ1D4-HQ) | 2026-08-29 | Magaia Temple | Ninja, Awakening | widget, second and third |
+| fwengli | <https://www.youtube.com/channel/UCzQdq9g0FZ_oaBF7CBatz0w> | [Black Desert Online Lv. 64 Awakening Ninja leveling part 14: now with Marni](https://www.youtube.com/watch?v=O9087Xdl8kA) | 2026-08-07 | levelling, not an endgame spot | Ninja, Awakening, level 64 | widget, second and third |
+| Kslpx | <https://www.youtube.com/channel/UC8B3H2PEi12NfSnYlt_mB3Q> | [Black Desert 2026 09 09, Pre Spot Nerf 1 HR, Magaia Temple, 3459 Kill 17.7k](https://www.youtube.com/watch?v=DhbYqZECbvw) | 2026-09-09 | Magaia Temple | Berserker, Succession | widget, third (the others not looked at); the day before the nerf of the spot, compare with MYfUPkUKUIE |
+| Kslpx | <https://www.youtube.com/channel/UC8B3H2PEi12NfSnYlt_mB3Q> | [Black Desert 2026 09 09, Suc Berserker, Hermesia Castle, 2727 Kill 17.3k TL](https://www.youtube.com/watch?v=exy6ZnVpvwE) | 2026-09-09 | Hermesia | Berserker, Succession | whole window, third (the others not looked at) |
+| Kslpx | <https://www.youtube.com/channel/UC8B3H2PEi12NfSnYlt_mB3Q> | [Black Desert 2026 09 09, Succ Berserker, Aphradon, 2669 kill 14.7 TL LS2 on](https://www.youtube.com/watch?v=BHOVpDbw2pI) | 2026-09-09 | Aphrodon Temple | Berserker, Succession | whole window, third (the others not looked at) |
+| Miliamore | <https://www.youtube.com/channel/UCK90xHgHsTz4jdJK8YyXHzg> | [BDO, Aresion Temple, Succession Maegu 2475 ap, 12944, hr (LS2), 5 afk + 4 p](https://www.youtube.com/watch?v=uCJH8XpF2Hk) | 2026-09-04 | Aresion Temple | Maegu, Succession | widget, second and third |
+| Miliamore | <https://www.youtube.com/channel/UCK90xHgHsTz4jdJK8YyXHzg> | [BDO, Aresion Temple, Succession Maegu 2491 ap, 13936, hr (LS2), 5 afk 55:15](https://www.youtube.com/watch?v=-Ahapwo0gsI) | 2026-09-08 | Aresion Temple | Maegu, Succession | widget, second and third |
+| Mitchell M | <https://www.youtube.com/channel/UCi1etIZvzmR7e2nuO0bFEiw> | [Scales of Judgement - Test with an Awk Dosa under ap requirement.](https://www.youtube.com/watch?v=Dw_0HHrIbAw) | 2026-09-20 | Scales of Judgment | Dosa, Awakening | widget, second and third; in a group, under the AP the spot asks for |
+| MyuuzeeL | <https://www.youtube.com/channel/UCNJ9L-5KDTor2DObqAxP5tA> | [Magaia Temple LS2 ONLY - Awakening Witch, Black Desert Online](https://www.youtube.com/watch?v=FoW_p4Zi4HI) | 2026-08-28 | Magaia Temple | Witch, Awakening | widget, second and third |
+| Netherax | <https://www.youtube.com/channel/UCH4uNAsm3bFk-Lf6KkIFBkA> | [BDO, Sycraia Ruins Lower 23468 (L2, Agris fever), Succession Agent](https://www.youtube.com/watch?v=OEOwpvKOtko) | 2026-08-12 | Sycraia Ruins, lower | Agent, Succession | widget, third (the others not looked at) |
+| Netherax | <https://www.youtube.com/channel/UCH4uNAsm3bFk-Lf6KkIFBkA> | [BDO, Hermesia Inner Castle TL:DR Guide & Grind 17044 (L2), Succession Maegu](https://www.youtube.com/watch?v=krNVMqS3-1E) | 2026-08-21 | Hermesia | Maegu, Succession | widget, second and third; says its timer is behind by some seconds |
+| Netherax | <https://www.youtube.com/channel/UCH4uNAsm3bFk-Lf6KkIFBkA> | [BDO, pre-nerf Magaia Temple Spot Guide & Grind 29497 (L2, Agris Fever), Suc](https://www.youtube.com/watch?v=u1_zu8JSHHA) | 2026-09-08 | Magaia Temple | Maegu, Succession | widget, third (the others not looked at); before the nerf of the spot |
+| Netherax | <https://www.youtube.com/channel/UCH4uNAsm3bFk-Lf6KkIFBkA> | [BDO, Magaia Temple Spot Guide & Grind 15020 (L2), Succession Maegu 2354 AP](https://www.youtube.com/watch?v=KLUKXxo7oFg) | 2026-09-11 | Magaia Temple | Maegu, Succession | widget, third (the others not looked at) |
+| Netherax | <https://www.youtube.com/channel/UCH4uNAsm3bFk-Lf6KkIFBkA> | [BDO, Magaia Temple Spot Guide & Grind 25622 (L2, Agris Fever), Succession M](https://www.youtube.com/watch?v=Kr25xzK_RrI) | 2026-09-27 | Magaia Temple | Maehwa, Succession | widget, second and third |
+| Netherax | <https://www.youtube.com/channel/UCH4uNAsm3bFk-Lf6KkIFBkA> | [BDO, Magaia Temple Spot Guide & Grind 15034 (L2), Awakening Maehwa 2405 AP](https://www.youtube.com/watch?v=zvdtyaExasA) | 2026-10-02 | Magaia Temple | Maehwa, Awakening | widget, third; the second is a slide; key overlay |
+| Netherax | <https://www.youtube.com/channel/UCH4uNAsm3bFk-Lf6KkIFBkA> | [BDO, Aresion Temple Spot Guide & Grind 26485 (L2, Agris Fever), Succession](https://www.youtube.com/watch?v=zY5TkjNUZdo) | 2026-10-24 | Aresion Temple | Maegu, Succession | widget, third (the others not looked at) |
+| Netherax | <https://www.youtube.com/channel/UCH4uNAsm3bFk-Lf6KkIFBkA> | [BDO, Jade Starlight Forest Spot Guide & Grind 22853 (L2), Succession Maegu](https://www.youtube.com/watch?v=g3AHLZSKpWY) | 2026-12-23 | Jade Starlight Forest | Maegu, Succession | widget, third (the others not looked at) |
+| nihesu | <https://www.youtube.com/channel/UCvplFNs-0MAWMxdsEjypTKA> | [BDO Event horizon Awakening HS 8 laps, h  (5warp )  lv.2 only 17000↑](https://www.youtube.com/watch?v=VYzGr8lWcHM) | 2026-10-03 | Event Horizon | Hashashin, Awakening | widget, second; the third is a loading screen; key overlay |
+| Quendya | <https://www.youtube.com/channel/UCFwDnDdplSoEVJQaZML2j6w> | [Hardest Spot in The Game - Scales of Judgement: 16K+ Trash, Drakania Dosa W](https://www.youtube.com/watch?v=Ip1Ok3EBEGg) | 2026-09-14 | Scales of Judgment | group of Drakania, Dosa and Witch | widget, second and third |
+| Quendya | <https://www.youtube.com/channel/UCFwDnDdplSoEVJQaZML2j6w> | [Awakening Drakania vs Event Horizon – 8.5 Cycles, 5 Events & 17.8K+ Trash!](https://www.youtube.com/watch?v=DkdhINVwwek) | 2026-09-27 | Event Horizon | Drakania, Awakening | widget, third; the others are loading screens; key overlay |
+| radfeather | <https://www.youtube.com/channel/UC4DGmXqRItVIWTz-bOSUChw> | [BDO Temple of Aphrodon(400 SPOT) Hashshin awk 13K per h, 02:26 start grind](https://www.youtube.com/watch?v=I5DMXdK-O_4) | 2026-08-13 | Aphrodon Temple | Hashashin, Awakening | whole window, third (the others not looked at) |
+| radfeather | <https://www.youtube.com/channel/UC4DGmXqRItVIWTz-bOSUChw> | [BDO, Event Horizon (after patch), Awakening Hashashin, 12k, hr (Lv2) 7 boss](https://www.youtube.com/watch?v=cT9dK1sO2Yk) | 2026-09-03 | Event Horizon | Hashashin, Awakening | whole window, third (the others not looked at) |
+| radfeather | <https://www.youtube.com/channel/UC4DGmXqRItVIWTz-bOSUChw> | [BDO, Temple of Aresion, 13min Rotation, maehwa succession](https://www.youtube.com/watch?v=WUxQ5Ofj3KQ) | 2026-09-05 | Aresion Temple | Maehwa, Succession | whole window, second and third |
+| radfeather | <https://www.youtube.com/channel/UC4DGmXqRItVIWTz-bOSUChw> | [BDO, Magaia Temple, Seraph Sacramentum, 18K+, hr (Lv2)](https://www.youtube.com/watch?v=3nNUy2vlUiM) | 2026-09-07 | Magaia Temple | Seraph, spec not in the title | whole window, third (the others not looked at) |
+| radfeather | <https://www.youtube.com/channel/UC4DGmXqRItVIWTz-bOSUChw> | [BDO, Event Horizon (after patch), Deadeye, 8 boss per hour, 7min per round](https://www.youtube.com/watch?v=2NwIvAIivXU) | 2026-09-15 | Event Horizon | Deadeye, spec not in the title | widget, second; the third is the skill window |
+| RedCore - Archive | <https://www.youtube.com/channel/UCEoXIzFbUFlf7ssV852hDBw> | [BDO, Lahn Succession, Hermesia Castle 6 AFK, 2.570+ Kill, Marni, 2224 AP](https://www.youtube.com/watch?v=eL08l_8HCjc) | 2026-08-27 | Hermesia | Lahn, Succession | widget, second and third |
+| Rico. | <https://www.youtube.com/channel/UCL0wIuqXdGzdKx-3bCthVFQ> | [黒い砂漠 事象の地平線 覚醒ウサ BDO Event Horizon Woosa Awake](https://www.youtube.com/watch?v=3LFvkKD4SE4) | 2026-09-24 | Event Horizon | Woosa, Awakening | widget, second and third |
+| ryouomoi | <https://www.youtube.com/channel/UCNXUw7AXAIwtEiZp2KyIciQ> | [Hermesia Inner Castle - 17.7k, h Yellow NO Agris - Awakening Nova](https://www.youtube.com/watch?v=Jl3OV2hyMRM) | 2026-08-21 | Hermesia | Nova, Awakening | widget, second and third |
+| ryouomoi | <https://www.youtube.com/channel/UCNXUw7AXAIwtEiZp2KyIciQ> | [Magaia Temple - 19k, h Yellow NO Agris - Awakening Nova](https://www.youtube.com/watch?v=QKjZS7wAlQk) | 2026-09-04 | Magaia Temple | Nova, Awakening | widget, second and third, but at 0 in both: look at other moments first |
+| Shirayshi | <https://www.youtube.com/channel/UCpzCXGS1ktsh6FOnVao0NSg> | [BDO, Hermesia Castle - Succession Maegu, 17.4k Trash Lv2 NO Agris](https://www.youtube.com/watch?v=kxpRtWW2vfU) | 2026-08-30 | Hermesia | Maegu, Succession | widget, second and third |
+| Tarly | <https://www.youtube.com/channel/UCFsyd_d2NW2bGSJ938jWrFw> | [BDO, Aresion Temple, Maegu Succ, 1 Cycle 10:42](https://www.youtube.com/watch?v=FuuqIy1uBxE) | 2026-09-20 | Aresion Temple | Maegu, Succession | widget, second and third |
+| Wakarad | <https://www.youtube.com/channel/UCg9EPBoO7qMeTk9g3XPjqTg> | [BDO, Awakening Musa, Event Horizon, Main Rota 1 cycle 4:55](https://www.youtube.com/watch?v=5aKo1uq3Wmk) | 2026-10-01 | Event Horizon | Musa, Awakening | widget, second and third |
+| いるる | <https://www.youtube.com/channel/UCQ3WeQSLcr6equOtnKqVeQg> | [BDO, Hermesia Inner Castle, AP402(2183), 10m40s, 1cycle, pre nerf berserker](https://www.youtube.com/watch?v=UEq2gsF_-EE) | 2026-08-16 | Hermesia | Berserker, spec not in the title | whole window, second and third |
+| いるる | <https://www.youtube.com/channel/UCQ3WeQSLcr6equOtnKqVeQg> | [BDO, Magaia Temple, berserker succ post nerf AP404(+1)(2322), 16082, 62m](https://www.youtube.com/watch?v=dzwlIBEITpQ) | 2026-08-20 | Magaia Temple | Berserker, Succession | whole window, third (the others not looked at) |
+| いるる | <https://www.youtube.com/channel/UCQ3WeQSLcr6equOtnKqVeQg> | [BDO, Event Horizon, Berserker succ](https://www.youtube.com/watch?v=rXIRRQpYpnA) | 2026-09-15 | Event Horizon | Berserker, Succession | whole window, second and third |
+| いるる | <https://www.youtube.com/channel/UCQ3WeQSLcr6equOtnKqVeQg> | [BDO, Agent Awaken, Event horizon 6:00](https://www.youtube.com/watch?v=5xw_UXUlCbs) | 2026-12-18 | Event Horizon | Agent, Awakening | whole window, third (the others not looked at) |
+| いるる | <https://www.youtube.com/channel/UCQ3WeQSLcr6equOtnKqVeQg> | [BDO, Agent Awaken, Event horizon 5 : 44](https://www.youtube.com/watch?v=2ghckszysyA) | 2026-12-19 | Event Horizon | Agent, Awakening | whole window, second and third |
+| 고정아님 | <https://www.youtube.com/channel/UCP-rVr0UnFNTCmZ4fTn4fOg> | [BDO succession berserker Event Horizon 1 Cycle 검은사막 전승 자이언트 사건의 지평선 한바퀴](https://www.youtube.com/watch?v=iv1Wt4p7rhI) | 2026-09-09 | Event Horizon | Berserker, Succession | widget, second and third |
+| 참참 | <https://www.youtube.com/channel/UCx_63l9cxcXOue0_RgOjA5Q> | [각성 미스틱과 허수아비 ( BDO, Awakening Mystic, Aphrodon Temple )](https://www.youtube.com/watch?v=H3CbJBz31VM) | 2026-08-24 | Aphrodon Temple | Mystic, Awakening | widget, second and third |
+| JoeNightlight | <https://www.youtube.com/channel/UCIt1Lo2gqZnl2CVTs8FS9nQ> | [BDO, Nymphamare Castle, Awak Mystic, 1Hr., #DeathClout](https://www.youtube.com/watch?v=kEHqich_aNc) | 2026-08-19 | Nymphamaré Castle | Mystic, Awakening | widget, second (not started in the first) |
+| fwengli | <https://www.youtube.com/channel/UCzQdq9g0FZ_oaBF7CBatz0w> | [Black Desert Online Lv. 64 Awakening Ninja leveling part 22: Nymphamaré wit](https://www.youtube.com/watch?v=yiw0z__bjkA) | 2026-08-10 | Nymphamaré Castle | Ninja, Awakening, level 64 | widget, all three |
+| UBack 유백 | <https://www.youtube.com/channel/UCwm-KgJmMWSRquHNgKadYiw> | [BDO 검은사막 아처 테네브라움성 PVE BlackDesert Archer Tenebraum](https://www.youtube.com/watch?v=qsOjN0xHTys) | 2026-08-16 | Tenebraum Castle | Archer, spec not in the title | whole window, second and third |
+| 낙동강효리알 | <https://www.youtube.com/channel/UCpvD8dxqpMpi3z0J_HcDy0A> | [검은사막전승위치 제피로스 사냥dps](https://www.youtube.com/watch?v=9Gi9Lu3P4vw) | 2026-08-20 | Zephyros Castle | Witch, Succession | whole window, first and second |
+| Velybear | <https://www.youtube.com/channel/UCN13I64u0MNTIcSe87CRiHA> | [(Seraph) Zephyros 1hr with DPS meter](https://www.youtube.com/watch?v=WdxEEIB3U4I) | 2026-08-11 | Zephyros Castle | Seraph, spec not in the title | whole window, all three |
+| Netherax | <https://www.youtube.com/channel/UCH4uNAsm3bFk-Lf6KkIFBkA> | [BDO, Aphrodon Temple TL:DR Guide & Grind 14802 (L2), Succession Maegu 2158](https://www.youtube.com/watch?v=9xmwFVsYtec) | 2026-08-14 | Aphrodon Temple | Maegu, Succession | widget, second |
+| Computer | <https://www.youtube.com/channel/UCgC3UYCS4w0qXMcwskywE5g> | [Black Desert - Aphrodon Temple - DPS CHECK SPOT?!](https://www.youtube.com/watch?v=z8-brGNSqE0) | 2026-08-13 | Aphrodon Temple | not in the title | whole window, first and second |
+| PRINC DARKER | <https://www.youtube.com/channel/UCZY412hsWk-G8CLsZgzGURw> | [Black Desert КАК РАБОТАЕТ УРОН В ИГРЕ анализатор марни](https://www.youtube.com/watch?v=j7qC7lNuFcA) | 2026-08-11 | test of how damage works, not a hunting spot | not in the title | whole window and widget, first |
+
+fwengli (<https://www.youtube.com/channel/UCzQdq9g0FZ_oaBF7CBatz0w>) also has 51 videos of **Orbita Castle**, 15 to 27 minutes each, all
+with the widget. The number is the part in the title.
+
+Awakening Ninja, level 64, 2026-08-13 to 2026-09-30:
+[27](https://www.youtube.com/watch?v=HTi9XnqVcwI), [29](https://www.youtube.com/watch?v=qRo8sVbG6OM), [30](https://www.youtube.com/watch?v=S9sFOqAWt6U), [33](https://www.youtube.com/watch?v=QBY-1H2bRTI),
+[34](https://www.youtube.com/watch?v=jR82n8BRsmY), [36](https://www.youtube.com/watch?v=JUkmSR7-ejs), [38](https://www.youtube.com/watch?v=SG6R0gLUfXo), [39](https://www.youtube.com/watch?v=i96-mi-gkKk),
+[40](https://www.youtube.com/watch?v=lFuPcScRxfc), [42](https://www.youtube.com/watch?v=POUs5mYCdAY), [43](https://www.youtube.com/watch?v=GJr5bN2reAs), [44](https://www.youtube.com/watch?v=LHS-S8YOaRs),
+[45](https://www.youtube.com/watch?v=XGfFyFtMBu8), [46](https://www.youtube.com/watch?v=YjtnEu0CyW0), [47](https://www.youtube.com/watch?v=aTb5Pn54GKg), [48](https://www.youtube.com/watch?v=1FCoTGDefeU),
+[50](https://www.youtube.com/watch?v=mvyEhIZSZ0w), [52](https://www.youtube.com/watch?v=6Y6Xp78NXXk), [53](https://www.youtube.com/watch?v=vpYRUXS3bHQ), [54](https://www.youtube.com/watch?v=VR82NTAiHnA),
+[55](https://www.youtube.com/watch?v=cOuPCSB35M8), [57](https://www.youtube.com/watch?v=DaFrAXe6z60), [58](https://www.youtube.com/watch?v=ju-ocahhABM), [59](https://www.youtube.com/watch?v=AWbjIox1lS4),
+[60](https://www.youtube.com/watch?v=dACwTLskECs), [61](https://www.youtube.com/watch?v=4lWuUQX0aos), [62](https://www.youtube.com/watch?v=KNhrCxrzhAU), [66](https://www.youtube.com/watch?v=q77ijUkFfQ4),
+[67](https://www.youtube.com/watch?v=RuCWBvRTkvM), [68](https://www.youtube.com/watch?v=0j1ey00Rfr4), [70](https://www.youtube.com/watch?v=_Vf-A4DMSIU), [71](https://www.youtube.com/watch?v=uvUdkmC0dOs),
+[72](https://www.youtube.com/watch?v=QqmNg7Ft_sI), [73](https://www.youtube.com/watch?v=x69XgcLCpzw), [74](https://www.youtube.com/watch?v=5dGsmaiLXgo), [76](https://www.youtube.com/watch?v=fUzTI8sp1UM),
+[77](https://www.youtube.com/watch?v=4Dgg3TDvMHs), [82](https://www.youtube.com/watch?v=alN6dwLbi98), [83](https://www.youtube.com/watch?v=WUEji9z2tiU), [90](https://www.youtube.com/watch?v=sPB_C6jhuQI),
+[91](https://www.youtube.com/watch?v=lZ7xKpG3nWU), [92](https://www.youtube.com/watch?v=8ec0RN8ECRo), [96](https://www.youtube.com/watch?v=y7lXKDk_QIk), [98](https://www.youtube.com/watch?v=cWMBTnhod08),
+[101](https://www.youtube.com/watch?v=Rq-53l9cR0I), [102](https://www.youtube.com/watch?v=Hksx2KZ4wrM), [103](https://www.youtube.com/watch?v=yq6bk7F4UgU), [104](https://www.youtube.com/watch?v=ccLs1ymUIxw),
+[105](https://www.youtube.com/watch?v=mWN7A3fPuRM).
+
+Succession Agent, level 63, 2026-09-06:
+[13](https://www.youtube.com/watch?v=Cm3q9ECm7jA), [14](https://www.youtube.com/watch?v=8jBRDNg3Rlw).
+
+Analyzer open but at 0 in the stills: [ShotRush](https://www.youtube.com/watch?v=cMqqKVp0wEY), [Wolfy & Нитрыч](https://www.youtube.com/watch?v=BsKu6jRNkMo), [Netherax](https://www.youtube.com/watch?v=6ReygnmxY1I). The first two explain the
+tool, in Russian.
+
+Four videos of Event Horizon show only loading screens in all three stills, so nothing is known yet:
+[wgDh9N7UpQY](https://www.youtube.com/watch?v=wgDh9N7UpQY), [WutCcNEJ7bQ](https://www.youtube.com/watch?v=WutCcNEJ7bQ), [z8r3wclQfEw](https://www.youtube.com/watch?v=z8r3wclQfEw), [g7hEDFaH4vI](https://www.youtube.com/watch?v=g7hEDFaH4vI).
+
+The others, without the meter in the stills looked at, are in
+[`damage/videos-without-meter.txt`](damage/videos-without-meter.txt); the script leaves them out.
+
+## Found, not used
+
+Nothing in the app or the research rests on these yet. Details of the Ninja ones:
+[`ninja-succession/footage-candidates.md`](ninja-succession/footage-candidates.md).
+
+| creator | channel | videos | about |
+|---|---|---|---|
+| BDOTHPAKRIT | <https://www.youtube.com/@BDOTHPAKRIT> | [DEJS8Lbatpw](https://www.youtube.com/watch?v=DEJS8Lbatpw) | Succession Ninja |
+| CaliGGtv | <https://www.youtube.com/@CaliGGtv> | [KnVFvHstN9I](https://www.youtube.com/watch?v=KnVFvHstN9I) | Succession Ninja, Magaia Temple |
+| Cloudskye02 | <https://www.youtube.com/@skye0283> | [b99H6Q0NEwQ](https://www.youtube.com/watch?v=b99H6Q0NEwQ) | Succession Ninja on console, Magaia Temple |
+| Eca91 | <https://www.youtube.com/@eca91> | [Z9k9E7vmgm0](https://www.youtube.com/watch?v=Z9k9E7vmgm0), [iD9Edum4cQI](https://www.youtube.com/watch?v=iD9Edum4cQI), [FB7534tFOvE](https://www.youtube.com/watch?v=FB7534tFOvE), [dffHE0aCbNM](https://www.youtube.com/watch?v=dffHE0aCbNM), [2AM6vXxMqc4](https://www.youtube.com/watch?v=2AM6vXxMqc4) | Succession Ninja, Orbita and Tenebrarum Castle |
+| いるる | <https://www.youtube.com/@i_rune> | [Kt9ECkRzuzY](https://www.youtube.com/watch?v=Kt9ECkRzuzY), [lkg_8NQEUS4](https://www.youtube.com/watch?v=lkg_8NQEUS4), [Dp1cUYqseWw](https://www.youtube.com/watch?v=Dp1cUYqseWw), [LBkbMNTkHII](https://www.youtube.com/watch?v=LBkbMNTkHII) | Combo guides with the keys on screen: Succession Berserker (first and last), Awakening Agent |
+| J C | <https://www.youtube.com/@FatalFrenchToast> | [Oqk2I_aEXeo](https://www.youtube.com/watch?v=Oqk2I_aEXeo), [GoAYny4jbQU](https://www.youtube.com/watch?v=GoAYny4jbQU) | Old Ninja rotations, 2022-01-08 and 2021-03-21 |
+| Kunkimhun | <https://www.youtube.com/@Kunkimhun> | [tjI53Ti4IKs](https://www.youtube.com/watch?v=tjI53Ti4IKs) | Succession Ninja, Magaia Temple |
+| Nasty | <https://www.youtube.com/@Nastyx42> | [qrrviqHx0dY](https://www.youtube.com/watch?v=qrrviqHx0dY) | Succession Ninja guide with inputs |
+| RaiseYourChicken | <https://www.youtube.com/@LeChickenSan> | [UW3J7NPGgs0](https://www.youtube.com/watch?v=UW3J7NPGgs0), [5ueuZbYqwDE](https://www.youtube.com/watch?v=5ueuZbYqwDE), [tx3_z3Bjyy8](https://www.youtube.com/watch?v=tx3_z3Bjyy8), [ukErw7F1Eko](https://www.youtube.com/watch?v=ukErw7F1Eko) | Guides to Magaia Temple, Aphrodon Temple, Scales of Judgement and Hermesia |
+| 그리폰 | <https://www.youtube.com/@%EA%B7%B8%EB%A6%AC%ED%8F%B0-i2d> | [laIoayA6d-A](https://www.youtube.com/watch?v=laIoayA6d-A), [H7YmSTBF2S0](https://www.youtube.com/watch?v=H7YmSTBF2S0) | Succession Ninja combos |
+| 한글좀제대로 | <https://www.youtube.com/@%ED%95%9C%EA%B8%80%EC%A2%80%EC%A0%9C%EB%8C%80%EB%A1%9C> | [y2lN9Z9AnKg](https://www.youtube.com/watch?v=y2lN9Z9AnKg) | Succession Ninja combo from the DPS sheet |

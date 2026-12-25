@@ -1,6 +1,6 @@
 # Succession Ninja: combos and DPS
 
-Checked: 2026-12-14. Region: NA/EU. Mode: PvE.
+Checked: 2026-12-14; A1 and A2 again 2026-12-25. Region: NA/EU. Mode: PvE.
 Patch: live as of 2026-12-14 (newest Ninja entry in the Class Hub change log:
 2026-11-12).
 
@@ -18,8 +18,8 @@ Part A has a published DPS. Part B has none; we computed it.
 
 | id | combo | source | type | time_s | dps_pct_s | confidence |
 |---|---|---|---|---|---|---|
-| A1 | Generic combo | S01, S03 | A | 8.683 | 92049.22 | `reproduced` (ours 92317.67, +0.29%); skill order not published |
-| A2 | Propaganda Combo | S01 | A | 10.783 | 87330.10 | `community`; skill list not published, not recomputed |
+| A1 | Generic combo | S01, S03 | A | 8.683 | 92049.22 | `reproduced` (ours 92317.67, +0.29%); skills confirmed by the sheet, order `unverified` |
+| A2 | Propaganda Combo | S01 | A | 10.783 | 87330.10 | `reproduced` (ours 87978.61, +0.74%); order `unverified` |
 | B1 | Elmermol DPS combo, steps 2 to 21 | S02, S06 | B | 8.717 | 96376.22 | `estimated`; with times measured from footage: 9.067 s, 92655.82 |
 
 | B2 | Leistar main damage combo, steps 2 to 22 | S12 | B | 9.217 | 95896.83 | `estimated`; the source's two lists disagree on two steps |
@@ -49,15 +49,17 @@ Published figures:
 | BSR | 816121.0988 | 490 | 8.167 | 99933.20 |
 | Non BSR, older tab `pre-28/8/25` | 720060.0176 | 524 | 8.733 | 82449.62 |
 
-**The sheet does not list which skills make up the combo.** The list below is
-our reconstruction: the only set of skill-table rows whose damage and frame
-totals equal all six published totals above at the same time (search over all
-41 rows; rarely used rows limited to one use). Six row combinations fit; they
-are the same 19 skill uses and differ only in which timing variant three of
-them use. The one shown is the variant set that respects cooldowns.
+The list below is the sheet's own: the total of the row is a formula that
+names each skill row it adds (read 2026-12-25 from the Excel export; the CSV
+export and the web view do not show it, see
+[`../community-dps-sheets.md`](../community-dps-sheets.md)). The 19 rows it
+names add up to the four totals of the current tab. They are the same 19 that
+we had reconstructed on 2026-12-14 from the totals alone.
 
-The order of the rows is **not** the order of the combo. The order is
-`unverified`.
+The rows below are not in the sheet's order. The formula names them in this
+one: T31, T09, T18, T22, T14, T03, T06, T35, T16, T10, T12, T11, T23, T01, T17,
+T27, T07, T31, T02. Whether that is the order they are pressed in is
+`unverified`: the sheet does not say.
 
 | # | skill | input | row | damage_pct | time_s | skill_dps_pct_s | share |
 |---|---|---|---|---|---|---|---|
@@ -97,14 +99,7 @@ to the last digit. The method was not changed to hide this.
 
 Notes and unverified values:
 
-- Skill order: `unverified`. Not published.
-- The reconstruction is a fit, not a citation. It is unique only under the
-  stated limit on rarely used rows.
-- Alternative variant sets that fit equally: one 2-hit Shadow Slash (T39) with
-  two cancelled Malice (T01) instead of two 1-hit slashes, T01 and T17; Black
-  Moonlight cancelled by Malice (T04) instead of T03; Moon Dive uncancelled
-  (T24). The two-cancelled-Malice sets need Malice twice within 4 s, so they
-  were not chosen.
+- Skill order: `unverified`. The formula's order is above.
 - Fox Claw appears twice within 8.683 s against a 6 s cooldown. One of the
   two uses is the reduced on-cooldown row T35.
 
@@ -119,11 +114,22 @@ Source: S01 tab `28/8/25`, row "Propaganda Combo". The older tab labels it
 | BSR | 955237.7407 | 607 | 10.117 | 94422.18 |
 | Non BSR, older tab | 847083.3950 | 650 | 10.833 | 78192.31 |
 
-Community number vs ours: not recomputed. The skill list is not published,
-and the same reconstruction found no set matching all six totals and more
-than 2,000 sets matching the four current ones, so no list can be given.
+The skills, from the formula of the total as in A1, in the formula's order:
+T31, T18, T09, T22, T14, T03, T06, T31, T02, T18, T10, T15, T17, T27, T09, T07,
+T23, T16, T18, T37, T14, T12, T24. These 23 rows (`skills.md`, Table 2) add up
+to the four totals of the current tab.
 
-Notes: skill list, order and per-skill breakdown are all `unverified`.
+Community number vs ours:
+
+| | total_damage | time_s | dps_pct_s |
+|---|---|---|---|
+| Community (S01) | 941709.54 | 10.783 | 87330.10 |
+| Ours | 948702.63 | 10.783 | 87978.61 |
+| Delta | +6993.09 (+0.74%) | 0 | +648.51 (+0.74%) |
+
+Cause of the delta: the row of A1, T18, used three times.
+
+Notes: whether the formula's order is the order of play is `unverified`.
 
 ## B1: Elmermol DPS combo
 

@@ -224,10 +224,10 @@ function routesOf(skill: GameSkill): NamedRoute[] {
 const hitsOf = (route: GameRoute) => route.pieces.flatMap(landingHits)
 const frames = (time: number) => Math.round(time)
 
-/** "Start 2 of 3", "Its only start": the start `id` of a skill. */
+/** "Start 2 of 3", "Start 1 of 1": the start `id` of a skill. */
 function startOf(skill: GameSkill | undefined, id: string): string {
   const ids = Object.keys(skill?.starts ?? {})
-  return ids.length <= 1 ? 'Its only start' : `Start ${ids.indexOf(id) + 1} of ${ids.length}`
+  return `Start ${ids.indexOf(id) + 1} of ${ids.length}`
 }
 
 /** The conditions nobody could judge, all of them needed, in words; never the file's own text. */
@@ -259,7 +259,7 @@ export type Cancel = {
   loses: boolean
   /** The first frame after every hit. None: no way out after them. */
   afterHits?: number
-  /** The start of the next skill it leads to: "Start 2 of 3", "Its only start". */
+  /** The start of the next skill it leads to: "Start 2 of 3", "Start 1 of 1". */
   start: string
   /** "Not sure: needs stamina". */
   condition?: string
@@ -334,7 +334,11 @@ function cancelsFrom(file: GameSkillsFile, no: string, attackSpeed: number): Can
 
 export type TimelinePiece = { no: number; speed: string; from: number; to: number }
 /** Skills that can start at one frame; `loses` when hits are lost there. */
-export type TimelineRow = { frame: number; loses: boolean; skills: readonly string[] }
+export type TimelineRow = {
+  frame: number
+  loses: boolean
+  skills: readonly { no: string; name: string }[]
+}
 export type Timeline = {
   /** "Start 1: 325 frames, hits at 163 and 166, cancels from frame 109", for screen readers. */
   label: string
@@ -351,20 +355,43 @@ export type Timeline = {
 
 /** The rows of the timeline: a skill with hits lost at its first frame is there again once they have landed. */
 function timelineRows(cancels: readonly Cancel[]): TimelineRow[] {
-  const rows = new Map<string, { frame: number; loses: boolean; skills: string[] }>()
-  const add = (frame: number, loses: boolean, name: string) => {
+  const rows = new Map<string, { frame: number; loses: boolean; skills: { no: string; name: string }[] }>()
+  const add = (frame: number, loses: boolean, { no, name }: Cancel) => {
     const key = `${frame} ${loses}`
     const row = rows.get(key) ?? { frame, loses, skills: [] }
-    row.skills.push(name)
+    row.skills.push({ no, name })
     rows.set(key, row)
   }
-  for (const { name, frame, loses, afterHits } of cancels) {
-    add(frame, loses, name)
-    if (loses && afterHits !== undefined) add(afterHits, false, name)
+  for (const cancel of cancels) {
+    const { frame, loses, afterHits } = cancel
+    add(frame, loses, cancel)
+    if (loses && afterHits !== undefined) add(afterHits, false, cancel)
   }
   return [...rows.values()]
-    .map((row) => ({ ...row, skills: row.skills.sort(byName) }))
+    .map((row) => ({ ...row, skills: row.skills.sort((a, b) => byName(a.name, b.name)) }))
     .sort((a, b) => a.frame - b.frame || Number(b.loses) - Number(a.loses))
+}
+
+/** "The 5 skills that can start at frame 23 come first." */
+export function groupText({ frame, loses, skills }: TimelineRow): string {
+  const at = `can start at frame ${frame}${loses ? ', losing hits,' : ''}`
+  return skills.length === 1
+    ? `The skill that ${at} comes first.`
+    : `The ${skills.length} skills that ${at} come first.`
+}
+
+/**
+ * The cancels with the ones of a group first, each part in the order it had.
+ * By number: a skill that loses hits is in two groups and has one cancel,
+ * with the frame of the first.
+ */
+export function groupFirst(cancels: readonly Cancel[], group: TimelineRow) {
+  const nos = new Set(group.skills.map(({ no }) => no))
+  const isIn = ({ no }: Cancel) => nos.has(no)
+  return {
+    first: cancels.filter(isIn),
+    others: cancels.filter((cancel) => !isIn(cancel)),
+  }
 }
 
 /** Every 30 frames, and twice as far apart as often as it takes to have at most 14. */

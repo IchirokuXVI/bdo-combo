@@ -35,7 +35,7 @@ function fileChecks(seq: string) {
 
 const meta = preview.meta({ component: CheckList })
 
-/** Mock 5: every check passes; one link was not seen in footage. */
+/** Mock 5: every buff lasts, so there is no "Problem"; one link was not seen in footage. */
 export const AllOk = meta.story({
   name: 'All OK',
   args: { checks: checks('SS FB RR SF FC BH BM GC SS M') },
@@ -77,5 +77,11 @@ export const PairNotSure = meta.story({
   args: { checks: fileChecks('5493 5516 5673') },
 })
 
-/** Mock 60: an empty combo. */
+/** An empty combo: no buff is applied yet, but Melee AP +20 is up at the start (decision 0063). */
 export const Empty = meta.story({ args: { checks: checks('') } })
+
+/** Mock 60: an empty combo of a class whose buffs are known only from its skills. */
+export const NothingToCheck = meta.story({
+  name: 'Nothing to check yet',
+  args: { checks: fileChecks('') },
+})

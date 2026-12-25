@@ -5,7 +5,7 @@ import { characterLine } from '../../data/classLine.ts'
 import { browseItems, comboNumbers } from '../../data/browse.ts'
 import { Button } from '../Button/Button.tsx'
 import { LayoutMiniature } from '../LayoutMiniature/LayoutMiniature.tsx'
-import { Card } from './Card.tsx'
+import { Card, type CardNumber } from './Card.tsx'
 
 // The real items Browse lists (combos.json and layouts.json).
 const items = browseItems()
@@ -24,6 +24,7 @@ const save = (name: string) => (
 
 const meta = preview.meta({
   component: Card,
+  args: { buttons: 'beside' },
   // The width of a card on the desktop.
   decorators: [(Story) => <div style={{ width: 'var(--width-card-min)' }}><Story /></div>],
 })
@@ -71,13 +72,14 @@ export const Layout = meta.story({
   },
 })
 
-/** Mock 9: the combo on the page now, in Change combo. */
+/** Mocks 9 and 138: the combo on the page now, in Change combo, its button under the numbers. */
 export const OnScreenNow = meta.story({
   name: 'On screen now',
   args: {
     ...ComboWithLayout.input.args,
     href: undefined,
     current: true,
+    buttons: 'under',
     actions: <Button kind="unavailable">On screen now</Button>,
   },
 })
@@ -150,6 +152,7 @@ export const SavedForTwoCharacters = meta.story({
   ...wide,
   args: {
     name: c1.name,
+    buttons: 'under',
     details: 'Ninja, Succession. Combo with 1 layout',
     characters: characterLine(ninjas.slice(0, 2)),
     picture: <LayoutMiniature layout={c1.miniature} label={c1.layoutName ?? ''} />,
@@ -193,50 +196,57 @@ export const SavedCannotBeApplied = meta.story({
   },
 })
 
-/** Mock 112: the attack speed a combo needs is one more number. */
-export const ComboWithAttackSpeedNeeded = meta.story({
-  name: 'Combo with attack speed needed',
+const speedNeeded = (value: string, warning?: CardNumber['warning']): CardNumber[] => [
+  { value: '110,404', label: 'DPS (%/s)' },
+  { value: '9.16 s', label: 'Duration' },
+  { value, label: 'Atk speed', fullLabel: 'Attack speed needed', warning },
+]
+
+/** The combo works at every attack speed: no icon (mock 138). */
+export const AnyAttackSpeed = meta.story({
+  name: 'Any attack speed',
+  args: { ...ComboWithLayout.input.args, numbers: speedNeeded('Any') },
+})
+
+/** Mock 138: the user's attack speed is too high. The icon opens why; Escape closes it. */
+export const TooFast = meta.story({
+  name: 'Attack speed too fast',
   args: {
     ...ComboWithLayout.input.args,
-    numbers: [
-      { value: '110,910', label: 'DPS (%/s)' },
-      { value: '9.12 s', label: 'Duration' },
-      { value: 'Up to 50%', label: 'Attack speed needed' },
-    ],
+    numbers: speedNeeded('≤43%', {
+      label: 'Attack speed does not fit',
+      title: 'Too fast for this combo.',
+      lines: ['You have 50%. It works up to 43%.', 'The figures are for 43%.'],
+    }),
+  },
+  play: async ({ canvas, userEvent }) => {
+    // The picture, the name, then the icon.
+    await userEvent.tab()
+    await userEvent.tab()
+    await userEvent.tab()
+    await expect(canvas.getByRole('button', { name: 'Attack speed does not fit' })).toHaveFocus()
+    await expect(canvas.getByRole('tooltip')).toBeVisible()
+    await userEvent.keyboard('{Escape}')
+    await expect(canvas.queryByRole('tooltip')).toBeNull()
   },
 })
 
-/** Mock 112: the short message, when the user's attack speed does not fit. */
-export const AttackSpeedDoesNotFit = meta.story({
-  name: 'Attack speed does not fit',
-  args: {
-    ...ComboWithAttackSpeedNeeded.input.args,
-    speed: { what: 'Too fast for this combo.', detail: 'You have 75%.' },
-  },
-})
-
-/** The longer of the two short messages, with the widest range (mock 112). */
-export const AttackSpeedTooSlow = meta.story({
+/** Mock 138: too low, with the widest text. */
+export const TooSlow = meta.story({
   name: 'Attack speed too slow',
   args: {
     ...ComboWithLayout.input.args,
-    numbers: [
-      { value: '88,400', label: 'DPS (%/s)' },
-      { value: '11.20 s', label: 'Duration' },
-      { value: '42% to 72%', label: 'Attack speed needed' },
-    ],
-    speed: { what: 'Too slow for this combo.', detail: 'You have 35%.' },
+    numbers: speedNeeded('42–100%', {
+      label: 'Attack speed does not fit',
+      title: 'Too slow for this combo.',
+      lines: ['You have 35%. It needs 42%.', 'A buff runs out, so it does less damage.'],
+    }),
   },
 })
 
-export const AttackSpeedDoesNotFitOnAPhone = meta.story({
-  name: 'Attack speed does not fit, on a phone',
-  globals: { viewport: { value: 'phone' } },
-  args: AttackSpeedDoesNotFit.input.args,
-})
-
-export const AttackSpeedTooSlowOnAPhone = meta.story({
-  name: 'Attack speed too slow, on a phone',
-  globals: { viewport: { value: 'phone' } },
-  args: AttackSpeedTooSlow.input.args,
+/** A card of a phone of 360 px, the narrowest. */
+export const TooSlowOnTheNarrowestCard = meta.story({
+  name: 'Attack speed too slow, on the narrowest card',
+  decorators: [(Story) => <div style={{ width: '312px' }}><Story /></div>],
+  args: TooSlow.input.args,
 })

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>133. Combo builder, timeline closed</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&amp;family=Barlow:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</head>
+<body>
+<div style="position: relative; width: 100%; min-height: 900px; box-sizing: border-box; background: #121917; color: #EEF3EF; color-scheme: dark; font: 400 16px/1.5 Barlow, system-ui, sans-serif; padding-bottom: 48px">
+<header style="background: #1C2622; border-bottom: 1px solid #34443C">
+<div style="max-width: 1320px; margin: 0 auto; box-sizing: border-box; padding: 0 24px; display: flex; flex-wrap: wrap; align-items: center; min-height: 56px">
+<span style="font: 600 22px/1 'Barlow Condensed', Barlow, sans-serif; margin-right: 16px">BDO Combo</span>
+<nav aria-label="Main" style="display: flex; align-items: stretch">
+<a href="#" style="display: inline-flex; align-items: center; gap: 8px; min-height: 56px; padding: 0 16px; font-weight: 500; color: #A9B8B0; text-decoration: none">Library<svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4L6 8L10 4" fill="none" stroke="currentColor" stroke-width="2"></path></svg></a>
+<a href="#" aria-current="page" style="position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 56px; padding: 0 16px; font-weight: 500; color: #EEF3EF; text-decoration: none; background: radial-gradient(56px 30px at 50% 100%, rgba(242, 169, 59, 0.3), rgba(242, 169, 59, 0))">Combo builder<svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4L6 8L10 4" fill="none" stroke="currentColor" stroke-width="2"></path></svg><span aria-hidden="true" style="position: absolute; left: 50%; bottom: -5px; width: 8px; height: 8px; transform: translateX(-50%) rotate(45deg); background: #F2A93B; box-shadow: 0 0 0 2px #121917"></span></a>
+<a href="#" style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 16px; font-weight: 500; color: #A9B8B0; text-decoration: none">Skills</a>
+</nav>
+</div>
+</header>
+
+<div style="background: linear-gradient(#1C2622, #121917)">
+<div style="max-width: 1320px; margin: 0 auto; box-sizing: border-box; padding: 16px 24px 0">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; min-height: 72px">
+<h1 style="margin: 0; font: 600 clamp(40px, 6vw, 56px)/1.1 'Barlow Condensed', Barlow, sans-serif; white-space: nowrap">Combo builder</h1>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<button type="button" style="min-height: 44px; padding: 0 16px; font: 500 16px/1 Barlow, sans-serif; border-radius: 4px; border: 1px solid #6F8279; color: #EEF3EF; background: #121917">Undo</button>
+<button type="button" style="min-height: 44px; padding: 0 16px; font: 500 16px/1 Barlow, sans-serif; border-radius: 4px; border: 1px solid #6F8279; color: #EEF3EF; background: #121917">Reset combo</button>
+<button type="button" style="min-height: 44px; padding: 0 24px; font: 600 16px/1 Barlow, sans-serif; border: 1px solid #F2A93B; border-radius: 4px; background: #F2A93B; color: #121917">Save combo</button>
+</div>
+</div>
+<div aria-hidden="true" style="display: flex; align-items: center"><span style="flex: 1 1 0; height: 1px; background: linear-gradient(90deg, #A9B8B0, #34443C); box-shadow: 0 1px 0 #000000"></span><span style="width: 8px; height: 8px; transform: rotate(45deg); background: #6F8279"></span></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; min-height: 56px">
+<div style="display: flex; align-items: center; gap: 8px"><span style="font-size: 14px; font-weight: 500">Class</span><button type="button" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 16px 0 12px; font: 400 16px/1.2 Barlow, sans-serif; border: 1px solid #6F8279; border-radius: 4px; background: #121917; color: #EEF3EF; white-space: nowrap">Ninja, Succession<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M3 6L8 11L13 6" fill="none" stroke="currentColor" stroke-width="2.2"></path></svg></button></div>
+<span style="color: #A9B8B0">Started from "Community combo".</span>
+</div>
+</div>
+</div>
+
+<main style="max-width: 1320px; margin: 0 auto; padding: 0 clamp(12px, 2vw, 24px); box-sizing: border-box">
+<section aria-label="Figures" style="background: #1C2622; border-radius: 6px; padding: 24px; margin: 24px 0 16px; display: flex; flex-wrap: wrap; gap: 12px 48px; align-items: flex-end">
+<div><div style="font: 600 40px/1 'Barlow Condensed', Barlow, sans-serif">108,286</div><div style="color: #A9B8B0">DPS (%/s)</div></div>
+<div><div style="font: 600 28px/1.1 'Barlow Condensed', Barlow, sans-serif">9.34 s</div><div style="color: #A9B8B0">Duration</div></div>
+<div><div style="font: 600 28px/1.1 'Barlow Condensed', Barlow, sans-serif">21 of 21</div><div style="color: #A9B8B0">Skills counted</div></div>
+</section>
+
+<div role="tablist" aria-label="Combo builder" style="display: flex; gap: 8px; border-bottom: 1px solid #6F8279; margin-bottom: 24px">
+<button type="button" role="tab" aria-selected="true" style="position: relative; font: 600 22px/1 'Barlow Condensed', Barlow, sans-serif; min-height: 48px; padding: 0 24px; border: 0; background: radial-gradient(50% 85% at 50% 100%, rgba(242, 169, 59, 0.3), rgba(242, 169, 59, 0)); color: #EEF3EF">Combo<span aria-hidden="true" style="position: absolute; left: 50%; bottom: -6px; width: 12px; height: 12px; transform: translateX(-50%) rotate(45deg); background: #F2A93B; box-shadow: 0 0 0 3px #121917"></span></button>
+<button type="button" role="tab" aria-selected="false" style="font: 600 22px/1 'Barlow Condensed', Barlow, sans-serif; min-height: 48px; padding: 0 24px; border: 0; background: none; color: #A9B8B0">Parameters</button>
+</div>
+
+<section aria-label="Your combo" style="background: #1C2622; border-radius: 6px; padding: clamp(12px, 2vw, 24px)">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px">
+<div role="toolbar" aria-label="Selected skill" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; flex: 1 1 auto; min-width: 0">
+<button type="button" style="width: 128px; min-height: 44px; border: 1px solid #6F8279; border-radius: 4px; background: #121917; color: #EEF3EF; font: 500 16px/1 Barlow, sans-serif">Earlier</button>
+<button type="button" style="width: 128px; min-height: 44px; border: 1px solid #6F8279; border-radius: 4px; background: #121917; color: #EEF3EF; font: 500 16px/1 Barlow, sans-serif">Later</button>
+<button type="button" style="width: 200px; min-height: 44px; border: 1px solid #6F8279; border-radius: 4px; background: #121917; color: #EEF3EF; font: 500 16px/1 Barlow, sans-serif">Remove</button>
+<span style="margin-left: 8px; min-width: 0"><strong style="font-weight: 600">9. Black Moonlight</strong> <span style="color: #A9B8B0">Takes 0.62 s, cut short by Ghost Claw (0.96 s in full)</span></span>
+</div>
+<div style="display: flex; gap: 24px">
+<span style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px"><span aria-hidden="true" style="position: relative; width: 44px; height: 24px; box-sizing: border-box; border-radius: 12px; background: #121917; border: 1px solid #A9B8B0"><span style="position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 9px; background: #A9B8B0"></span></span>Loop</span>
+<span style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px"><span aria-hidden="true" style="position: relative; width: 44px; height: 24px; box-sizing: border-box; border-radius: 12px; background: #F2A93B; border: 1px solid #F2A93B"><span style="position: absolute; top: 2px; left: 22px; width: 18px; height: 18px; border-radius: 9px; background: #121917"></span></span>Allow waits</span>
+</div>
+</div>
+
+<ol aria-label="Skills of the combo" style="list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, 60px); justify-content: space-between; gap: 8px 0">
+
+<li style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 4px 0; border-radius: 4px; "><img src="../../research/ui-layout/icons/BH.webp" alt="1. Beheading the Dead, first hit" style="width: 44px; height: 44px; border-radius: 2px"><span style="font-size: 14px; color: #A9B8B0; font-variant-numeric: tabular-nums">0.0 s</span></li>
+
+<li style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 4px 0; border-radius: 4px; "><img src="../../research/ui-layout/icons/M.webp" alt="2. Shuriken Malice" style="width: 44px; height: 44px; border-radius: 2px"><span style="font-size: 14px; color: #A9B8B0; font-variant-numeric: tabular-nums">0.3 s</span></li>
+
+<li style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 4px 0; border-radius: 4px; "><img src="../../research/ui-layout/icons/FB.webp" alt="3. Fatal Blow" style="width: 44px; height: 44px; border-radius: 2px"><span style="font-size: 14px; color: #A9B8B0; font-variant-numeric: tabular-nums">0.6 s</span></li>
+
+<li style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 4px 0; border-radius: 4px; "><img src="../../research/ui-layout/icons/SS.webp" alt="4. Shadow Slash" style="width: 44px; height: 44px; border-radius: 2px"><span style="font-size: 14px; color: #A9B8B0; font-variant-numeric: tabular-nums">0.8 s</span></li>
+
+<li style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 4px 0; border-radius: 4px; "><img src="../../research/ui-layout/icons/HA.webp" alt="5. Heart Aiming" style="width: 44px; height: 44px; border-radius: 2px"><span style="font-size: 14px; color: #A9B8B0; font-variant-numeric: tabular-nums">0.9 s</span></li>
+
+<li style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 4px 0; border-radius: 4px; "><img src="../../research/ui-layout/icons/EM.webp" alt="6. Evasive Shuriken Malice" style="width: 44px; height: 44px; border-radius: 2px"><span style="font-size: 14px; color: #A9B8B0; font-variant-numeric: tabular-nums">1.1 s</span></li>
+
+<li style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 4px 0; border-radius: 4px; "><img src="../../research/ui-layout/icons/BS.webp" alt="7. Blade Spin" style="width: 44px; height: 44px; border-radius: 2px"><span style="font-size: 14px; color: #A9B8B0; font-variant-numeric: tabular-nums">1.6 s</span></li>
+
+<li style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 4px 0; border-radius: 4px; "><img src="../../research/ui-layout/icons/FC.webp" alt="8. Fox Claw" style="width: 44px; height: 44px; border-radius: 2px"><span style="font-size: 14px; color: #A9B8B0; font-variant-numeric: tabular-nums">2.2 s</span></li>
+
+<li style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 4px 0; border-radius: 4px; box-shadow: inset 0 0 0 3px #F2A93B; background: #26332D;"><img src="../../research/ui-layout/icons/BM.webp" alt="9. Black Moonlight" style="width: 44px; height: 44px; border-radius: 2px"><span style="font-size: 14px; color: #A9B8B0; font-variant-numeric: tabular-nums">2.7 s</span></li>
+
+<li style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 4px 0; border-radius: 4px; "><img src="../../research/ui-layout/icons/GC.webp" alt="10. Ghost Claw" style="width: 44px; height: 44px; border-radius: 2px"><span style="font-size: 14px; color: #A9B8B0; font-variant-numeric: tabular-nums">3.3 s</span></li>
+
+<li style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 4px 0; border-radius: 4px; "><img src="../../research/ui-layout/icons/SF.webp" alt="11. Shuriken Flight" style="width: 44px; height: 44px; border-radius: 2px"><span style="font-size: 14px; color: #A9B8B0; font-variant-numeric: tabular-nums">4.1 s</span></li>
+
+<li style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 4px 0; border-radius: 4px; "><img src="../../research/ui-layout/icons/M.webp" alt="12. Shuriken Malice" style="width: 44px; height: 44px; border-radius: 2px"><span style="font-size: 14px; color: #A9B8B0; font-variant-numeric: tabular-nums">4.8 s</span></li>
+
+<li style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 4px 0; border-radius: 4px; "><img src="../../research/ui-layout/icons/ST.webp" alt="13. Shadow Stomp" style="width: 44px; height: 44px; border-radius: 2px"><span style="font-size: 14px; color: #A9B8B0; font-variant-numeric: tabular-nums">5.0 s</span></li>
+
+<li style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 4px 0; border-radius: 4px; "><img src="../../research/ui-layout/icons/CT.webp" alt="14. Cut Throat" style="width: 44px; height: 44px; border-radius: 2px"><span style="font-size: 14px; color: #A9B8B0; font-variant-numeric: tabular-nums">5.4 s</span></li>
+
+<li style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 4px 0; border-radius: 4px; "><img src="../../research/ui-layout/icons/DC.webp" alt="15. Decapitation" style="width: 44px; height: 44px; border-radius: 2px"><span style="font-size: 14px; color: #A9B8B0; font-variant-numeric: tabular-nums">5.7 s</span></li>
+
+<li style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 4px 0; border-radius: 4px; "><img src="../../research/ui-layout/icons/MD.webp" alt="16. Moon Dive" style="width: 44px; height: 44px; border-radius: 2px"><span style="font-size: 14px; color: #A9B8B0; font-variant-numeric: tabular-nums">6.6 s</span></li>
+
+<li style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 4px 0; border-radius: 4px; "><img src="../../research/ui-layout/icons/SM.webp" alt="17. Smokescreen" style="width: 44px; height: 44px; border-radius: 2px"><span style="font-size: 14px; color: #A9B8B0; font-variant-numeric: tabular-nums">7.3 s</span></li>
+
+<li style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 4px 0; border-radius: 4px; "><img src="../../research/ui-layout/icons/FB.webp" alt="18. Fatal Blow" style="width: 44px; height: 44px; border-radius: 2px"><span style="font-size: 14px; color: #A9B8B0; font-variant-numeric: tabular-nums">7.5 s</span></li>
+
+<li style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 4px 0; border-radius: 4px; "><img src="../../research/ui-layout/icons/RR.webp" alt="19. Red Rain" style="width: 44px; height: 44px; border-radius: 2px"><span style="font-size: 14px; color: #A9B8B0; font-variant-numeric: tabular-nums">7.7 s</span></li>
+
+<li style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 4px 0; border-radius: 4px; "><img src="../../research/ui-layout/icons/M.webp" alt="20. Shuriken Malice" style="width: 44px; height: 44px; border-radius: 2px"><span style="font-size: 14px; color: #A9B8B0; font-variant-numeric: tabular-nums">8.9 s</span></li>
+
+<li style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 4px 0; border-radius: 4px; "><img src="../../research/ui-layout/icons/EM.webp" alt="21. Evasive Shuriken Malice" style="width: 44px; height: 44px; border-radius: 2px"><span style="font-size: 14px; color: #A9B8B0; font-variant-numeric: tabular-nums">8.9 s</span></li>
+
+</ol>
+
+
+<div style="margin-top: 16px; border-top: 1px solid #34443C; padding-top: 8px">
+<button type="button" aria-expanded="false" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 0; border: 0; background: none; color: #EEF3EF; font: 400 16px/1.2 Barlow, sans-serif; text-align: left; cursor: pointer">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" style="flex: 0 0 auto"><path d="M3 6L8 11L13 6" fill="none" stroke="currentColor" stroke-width="2.2"></path></svg>
+<span style="font: 600 22px/1.2 'Barlow Condensed', Barlow, sans-serif">Timeline</span>
+<span style="font-size: 14px; color: #A9B8B0">Buffs, cooldowns and damage at every moment of the combo</span>
+</button>
+
+</div>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; margin-top: 16px">
+<section aria-label="Add to the combo" style="flex: 999 1 560px; min-width: 0; background: #1C2622; border-radius: 6px; padding: 24px">
+<div style="max-width: 420px; display: flex; align-items: center; min-height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid #6F8279; border-radius: 4px; background: #121917; color: #A9B8B0">Search strings and skills</div>
+<h2 style="margin: 16px 0 8px; font: 600 22px/1.2 'Barlow Condensed', Barlow, sans-serif">Strings</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 8px">
+<div style="display: flex; justify-content: space-between; gap: 12px; min-height: 56px; box-sizing: border-box; padding: 8px 12px; border: 1px dashed #6F8279; border-radius: 4px; color: #A9B8B0"><span>Beheading opener<br><span style="font-size: 14px">Only works as the first skill</span></span><strong style="font: 600 18px/1.5 'Barlow Condensed', Barlow, sans-serif">0.55 s</strong></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; min-height: 56px; box-sizing: border-box; padding: 8px 12px; border: 1px solid #6F8279; border-radius: 4px"><span>Shadow Slash into Heart Aiming<br><span style="font-size: 14px; color: #A9B8B0">Adds a wait of 1.9 s</span></span><strong style="font: 600 18px/1.5 'Barlow Condensed', Barlow, sans-serif">0.85 s</strong></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; min-height: 56px; box-sizing: border-box; padding: 8px 12px; border: 1px solid #6F8279; border-radius: 4px"><span>Reposition chain<br><span style="font-size: 14px; color: #A9B8B0">4 skills</span></span><strong style="font: 600 18px/1.5 'Barlow Condensed', Barlow, sans-serif">2.25 s</strong></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; min-height: 56px; box-sizing: border-box; padding: 8px 12px; border: 1px solid #6F8279; border-radius: 4px"><span>Cut Throat, Smokescreen<br><span style="font-size: 14px; color: #A9B8B0">2 skills</span></span><strong style="font: 600 18px/1.5 'Barlow Condensed', Barlow, sans-serif">0.54 s</strong></div>
+</div>
+<p style="margin: 16px 0 0; font-size: 14px; color: #A9B8B0">The other strings and the single skills follow, as in mock 63.</p>
+</section>
+<aside style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<section style="background: #1C2622; border-radius: 6px; padding: 24px"><h2 style="margin: 0 0 8px; font: 600 22px/1.2 'Barlow Condensed', Barlow, sans-serif">Buffs</h2><p style="margin: 0; font-size: 14px; color: #A9B8B0">Buff damage bonus, and the buffs already up when the combo starts, as in mock 63.</p></section>
+<section style="background: #1C2622; border-radius: 6px; padding: 24px"><h2 style="margin: 0 0 8px; font: 600 22px/1.2 'Barlow Condensed', Barlow, sans-serif">Checks</h2><p style="margin: 0"><strong style="font-weight: 600">OK</strong> Every skill is ready when you use it.</p><p style="margin: 8px 0 0"><strong style="font-weight: 600">OK</strong> Attack speed +15%. Longest time without renewing it: 2.6 s. It lasts 10 s.</p></section>
+</aside>
+</div>
+</main>
+</div>
+</body>
+</html>

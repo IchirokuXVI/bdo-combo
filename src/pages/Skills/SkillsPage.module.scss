@@ -115,6 +115,8 @@
   flex-direction: column;
   gap: var(--space-24);
   min-width: 0;
+  // Where another skill is scrolled to: as far from the top as the list.
+  scroll-margin-top: var(--space-16);
 
   @include phone {
     gap: var(--space-16);

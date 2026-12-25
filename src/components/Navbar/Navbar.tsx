@@ -18,6 +18,8 @@ export type NavbarSection = NavbarLink & {
 }
 
 export type NavbarProps = {
+  /** The page the app's name opens. */
+  home: { id: string; href: string }
   sections: readonly NavbarSection[]
   /** The id of the page being shown: one of a section's pages, or a section with none. */
   current: string
@@ -36,14 +38,15 @@ const isModified = (event: MouseEvent) =>
 
 /**
  * The bar at the top of every page: the app's name and the sections, the
- * current one marked. The name of a section opens its first page. A section
+ * current one marked. The app's name opens `home` and is never marked: the
+ * section marks the page. The name of a section opens its first page. A section
  * with more pages has a menu of them, which opens under the pointer or the
  * keyboard focus; by touch and on a phone, a tap on the name opens the menu
  * instead of the page. It renders plain links and knows no router. Use `Tabs`
  * to switch between views inside one page, and `Menu` for the options of a
  * button.
  */
-export function Navbar({ sections, current, onNavigate }: NavbarProps) {
+export function Navbar({ home, sections, current, onNavigate }: NavbarProps) {
   const [open, setOpen] = useState<string>()
   const baseId = useId()
   const list = useRef<HTMLUListElement>(null)
@@ -103,7 +106,13 @@ export function Navbar({ sections, current, onNavigate }: NavbarProps) {
   return (
     <header className={styles.navbar}>
       <div className={styles.bar}>
-        <span className={styles.appName}>{APP_NAME}</span>
+        <a
+          href={home.href}
+          className={styles.appName}
+          onClick={(event) => follow(event, home.id)}
+        >
+          {APP_NAME}
+        </a>
         <nav aria-label="Main">
           <ul ref={list} className={styles.sections}>
             {sections.map(({ id, label, href, pages = [] }) => {

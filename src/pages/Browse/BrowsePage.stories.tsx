@@ -96,8 +96,8 @@ const meta = preview.meta({
 export const Combos = meta.story()
 
 /**
- * Mock 112: with Black Spirit's Rage ticked the user has 75% attack speed.
- * C1's card says so in short, with the figures at 50%.
+ * With Black Spirit's Rage ticked the user has 75% attack speed. C1's card
+ * has the warning icon and the size of every other card (mock 137).
  */
 export const TooFastForACombo = meta.story({
   name: 'Too fast for a combo',
