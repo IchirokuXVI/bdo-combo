@@ -42,7 +42,7 @@ gives for the same class, AP and combo. All `measured`; the videos are in
 | Cm3q9ECm7jA | 2026-09-06 | Agent | Succession | 1,832 | Orbita Castle | 18:21 | 0.61 after 3:57; 0.76 after 8:57; 0.80 after 13:57; 0.74 after 18:21 | 0.7 to 1.2 | Titan about 0.15 | below |
 | HTi9XnqVcwI | 2026-08-13 | Ninja | Awakening | 1,758 to 1,768 | Orbita Castle | 13:29 | 0.84 after 8:03; 0.87 after 13:03; 0.90 after 13:29 | not worked out | not seen | not read |
 | kEHqich_aNc | 2026-08-19 | Mystic | Awakening | 1,732 to 1,762 | Nymphamaré Castle | 8:47, and to 59 min now and then | 1.00 after 6:09; 0.89 after 14:28; 0.88 after 29:25; 0.87 near 59 min | 1.7 to 2.2 | not seen | not readable: no skill names on screen |
-| yiw0z__bjkA | 2026-08-10 | Ninja | Awakening | 381 displayed, total not shown | Nymphamaré Castle | 8:54, and to 15:31 now and then | 0.77 after 8:54; 0.70 after 15:31 | 0.9 to 1.3 | not seen | below |
+| yiw0z__bjkA | 2026-08-10 | Ninja | Awakening | 381 displayed, total not shown | Nymphamaré Castle | 9:06, and to 15:31 now and then | 0.77 after 8:54; 0.70 after 15:31 | 0.9 to 1.3 | not seen | below |
 | 55oMy_LWl34 | 2026-08-11 | Seraph | not said | 1,981 to 1,983 | Gavinya Coastal Cliff | 4:53, every 3 to 6 s, and to 58:40 now and then | 0.81 after 4:53; 0.79 after 19:55; 0.77 after 58:40 | about 0.8 | Volcano Golem 0.43 | not readable: no skill names on screen |
 
 - **Average DPS** is what the analyzer shows: walking and waiting count.

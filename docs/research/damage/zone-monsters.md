@@ -521,7 +521,7 @@ Both are from after the HP -10% of 2026-06-18.
 | video | class | read | packs of 8, million | average, million |
 |---|---|---|---|---|
 | [kEHqich_aNc](https://www.youtube.com/watch?v=kEHqich_aNc) (S100), 2026-08-19 | Mystic, Awakening | 8:47 | 14.6 to 15.6 | 1.00 after 6:09; 0.87 near 59 min |
-| [yiw0z__bjkA](https://www.youtube.com/watch?v=yiw0z__bjkA) (S101), 2026-08-10 | Ninja, Awakening | 8:54 | 14.5 to 15.9 | 0.77 after 8:54; 0.70 after 15:31 |
+| [yiw0z__bjkA](https://www.youtube.com/watch?v=yiw0z__bjkA) (S101), 2026-08-10 | Ninja, Awakening | 9:06 | 14.5 to 15.9 | 0.77 after 8:54; 0.70 after 15:31 |
 
 - Over a longer time it agrees: 156 kills for 307 million with the Mystic (1.97), 210 for 409
   million with the Ninja (1.95). (`computed`)

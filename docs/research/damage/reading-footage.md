@@ -276,6 +276,9 @@ What does make a pack come out wrong:
 | Everything goes black or shows an advert | an advert started in the middle of the reading | `footage` waits for it and reads the moment again |
 | A whole minute reads 60 seconds off | the timer's 7 and 2 look alike | `auto.timers()` lists it; `auto.timers(42)` puts it right |
 | The boss or elite has too much HP | its pack had other monsters, or damage over time | use the lowest of several |
+| Numbers over a million come out as `1.8` | the script only learnt shorter numbers | give `auto.train` some of both lengths |
+| Many seconds missing from the saved file | the video is blurred, so the digits match less | compare the count it prints with the seconds read; `--match 0.7` when `auto.check()` finds nothing wrong |
+| 2 and 7 mixed up in every reading | the font of the whole window at 2560 wide | read by hand; the whole window also shows DMG dealt, which is the total |
 | Kills counted twice | the log scrolls between two cells | follow one line from cell to cell |
 | "This spot has no buff" said too early | only the entry blessings were looked up | look for short buffs of the spot too |
 | HP on an old site taken as today's | it changed many times since | compare the date with the official changes |

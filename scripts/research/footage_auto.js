@@ -190,7 +190,7 @@ window.auto = (() => {
         .sort((a, b) => b.score - a.score)[0]
     learnt = {
       number: best(samples.number, [0.08, 0.095, 0.105]),
-      timer: best(samples.timer, [0.065, 0.08]),
+      timer: best(samples.timer, [0.065, 0.08, 0.11, 0.14, 0.17]),
     }
     const wrong = (list, model, forms) =>
       list.filter(({ image, text }) => read(image, model, forms).text !== text).map(({ text }) => text)
