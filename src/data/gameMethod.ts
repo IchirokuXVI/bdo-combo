@@ -3,7 +3,9 @@
 // the times, hits, cooldowns, links and buffs of a game-skills.json, behind
 // the interface `scoreCombo` works with. Every time is an estimate.
 import {
+  exact,
   methodData,
+  passivesOf,
   sourceData,
   type MethodData,
   type MethodSource,
@@ -26,8 +28,9 @@ import type { ComboSource } from './researchData.ts'
 import { BUFFS, type Gives } from './skillData.ts'
 
 /**
- * dps-method.md, "A class from the game's files": attack speed level 5, and
- * nothing else that is always on. The buffs of the combo's own skills add.
+ * dps-method.md, "A class from the game's files": attack speed level 5. The
+ * class's always-on passives add to it (decision 0060, point 6), and so do
+ * the buffs of the combo's own skills.
  */
 export const GAME_ATTACK_SPEED = 0.2
 
@@ -45,6 +48,7 @@ const COUNTED = [
   'crit_damage',
   'back_damage',
   'attack_speed',
+  'casting_speed',
 ]
 
 /** One attack of a route, in playing order. */
@@ -171,6 +175,10 @@ const wayOut = (cuts: GameCuts | undefined): GameCut | undefined =>
 /** The game-file data of one class and spec as a source. */
 export function gameSource(file: GameSkillsFile): MethodSource {
   const skills = file.skills
+  // 0060, point 6: the class's always-on attack and casting speed adds to
+  // the 20% of the level, for every time of this source.
+  const passives = passivesOf(specFolder(file))
+  const attackSpeed = exact(GAME_ATTACK_SPEED + passives.passives)
   // Black Spirit's Rage comes from buffs.json, never from a skill's own list.
   const rage = String(BUFFS.rage.skill)
 
@@ -229,8 +237,11 @@ export function gameSource(file: GameSkillsFile): MethodSource {
     const made = (number === rage ? [] : (skills[number]?.buffs ?? [])).map((buff) => {
       const [field, value] = Object.entries(buff.gives ?? {})[0] ?? []
       if (field === undefined || !COUNTED.includes(field) || buff.seconds <= 0) return undefined
-      const gives: Gives = { [field]: value }
-      return { code: effectCode(field, value, buff.seconds), name: givesText(gives), seconds: buff.seconds, gives }
+      // Casting speed is worth the same as attack speed (0060, point 3), so a
+      // skill that gives both for one length has one effect, counted once.
+      const counted = field === 'casting_speed' ? 'attack_speed' : field
+      const gives: Gives = { [counted]: value }
+      return { code: effectCode(counted, value, buff.seconds), name: givesText(gives), seconds: buff.seconds, gives }
     })
     effectsOf.set(number, made)
     return made
@@ -263,6 +274,12 @@ export function gameSource(file: GameSkillsFile): MethodSource {
       frames: (attackSpeed) => routeTime(line.route.pieces, attackSpeed, cut),
       base,
       applies: [...new Set(applies)],
+      // 0060, point 7: a passive starts once an attack of the skill has
+      // landed, or with the use when the skill has none. Where the pieces do
+      // not say when the attacks land, they have when the use counts their damage.
+      landed: byTooltip(skill)
+        ? whole || tooltipDamage(skill.form?.damage ?? skill.damage) === 0
+        : landed.length > 0 || line.hits.length === 0,
       into: cut?.[2],
       unsure: cut !== undefined && cut.length > 4,
     }
@@ -275,19 +292,20 @@ export function gameSource(file: GameSkillsFile): MethodSource {
     const line = routeOf(number, undefined)
     const times = Object.values(line?.route.cuts ?? {}).flatMap((cuts) => {
       const cut = wayOut(cuts)
-      return cut ? [routeTime(line!.route.pieces, GAME_ATTACK_SPEED, cut)] : []
+      return cut ? [routeTime(line!.route.pieces, attackSpeed, cut)] : []
     })
     const frames = !line
       ? undefined
       : times.length > 0
         ? Math.min(...times)
-        : routeTime(line.route.pieces, GAME_ATTACK_SPEED)
+        : routeTime(line.route.pieces, attackSpeed)
     listed.set(number, frames)
     return frames
   }
 
   return {
-    attackSpeed: GAME_ATTACK_SPEED,
+    attackSpeed,
+    ...passives,
     estimated: true,
     effects: (numbers) => {
       const found = new Map<string, SourceEffect>()
@@ -324,7 +342,7 @@ export function gameSource(file: GameSkillsFile): MethodSource {
     listFrames,
     listFramesBefore: (number, next) => {
       const cuts = routeOf(number, undefined)?.route.cuts[next]
-      return cuts && ending(number, undefined, cuts)?.frames(GAME_ATTACK_SPEED)
+      return cuts && ending(number, undefined, cuts)?.frames(attackSpeed)
     },
     shorterBefore: () => undefined,
     input: () => undefined,

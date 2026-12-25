@@ -1,0 +1,161 @@
+{
+ "checked": "2026-12-24",
+ "region": "NA/EU",
+ "patch": "client 3554",
+ "specs": {
+  "agent-awakening": [
+   {"skill": 9962, "name": "Rules of Engagement XX", "ranks": 20, "gives": {"crit_rate": 0.1}, "always": true}
+  ],
+  "agent-succession": [
+   {"skill": 9962, "name": "Rules of Engagement XX", "ranks": 20, "gives": {"crit_rate": 0.1}, "always": true},
+   {"skill": 9985, "name": "Prime: Hexround Reaper", "ranks": 1, "gives": {"down_damage": 0.7}, "seconds": 1, "always": false, "when": "using Prime: Reaper's Mercy or Flow: Bullet of Truth", "by": {"7991": 1, "9880": 1}}
+  ],
+  "archer-ascension": [],
+  "berserker-awakening": [],
+  "berserker-succession": [
+   {"skill": 5417, "name": "Prime: Seizing Fear V", "ranks": 5, "gives": {"crit_rate": 0.03}, "always": true}
+  ],
+  "corsair-awakening": [],
+  "corsair-succession": [],
+  "dark-knight-awakening": [],
+  "dark-knight-succession": [],
+  "deadeye-ascension": [],
+  "dosa-awakening": [
+   {"skill": 8769, "name": "Elements: Generate", "ranks": 1, "gives": {"special_damage": 0.02}, "seconds": 10, "always": false, "counted": false, "note": "a Fire skill near an Elemental Circle; the tooltip says \"on nearby allies\", so whether Dosa gets it is not known"}
+  ],
+  "dosa-succession": [
+   {"skill": 8745, "name": "Prime: Unsa's Heir", "ranks": 1, "gives": {"crit_rate": 0.42}, "seconds": 20, "always": false, "levels": [{"gives": {"crit_rate": 0.07}, "seconds": 3}, {"gives": {"crit_rate": 0.12}, "seconds": 6}, {"gives": {"crit_rate": 0.28}, "seconds": 10}, {"gives": {"crit_rate": 0.42}, "seconds": 20}], "when": "on the last attack of the listed skills: each weave of fog is one level higher", "by": {"8622": 1, "8626": 1, "8630": 1, "8639": 1, "8642": 1, "8656": 1, "8678": 1, "8713": 1, "8714": 1, "8716": 1, "8719": 1, "8725": 1}}
+  ],
+  "drakania-awakening": [],
+  "drakania-succession": [],
+  "guardian-awakening": [
+   {"skill": 5053, "name": "Dragon's Calling", "ranks": 1, "gives": {"crit_rate": 0.5}, "seconds": 20, "always": false, "levels": [{"gives": {"crit_rate": 0.05}, "seconds": 20}, {"gives": {"crit_rate": 0.1}, "seconds": 20}, {"gives": {"crit_rate": 0.15}, "seconds": 20}, {"gives": {"crit_rate": 0.2}, "seconds": 20}, {"gives": {"crit_rate": 0.25}, "seconds": 20}, {"gives": {"crit_rate": 0.3}, "seconds": 20}, {"gives": {"crit_rate": 0.35}, "seconds": 20}, {"gives": {"crit_rate": 0.4}, "seconds": 20}, {"gives": {"crit_rate": 0.45}, "seconds": 20}, {"gives": {"crit_rate": 0.5}, "seconds": 20}], "when": "on hits: 1 stack of +5% from one-handed skills, 2 from two-handed ones and the jordun, up to 10", "by": {"5010": 1, "5014": 1, "5015": 1, "5040": 1, "5044": 1, "5050": 1, "5059": 2, "5062": 1, "5063": 1, "5067": 1, "5072": 2, "5077": 2, "5081": 2, "5086": 2, "5091": 1, "5096": 1, "5102": 1, "5108": 1, "5109": 1, "5113": 1, "5117": 1, "5123": 1, "5124": 2, "5130": 2, "5141": 1, "5145": 1, "5151": 2, "5157": 2, "5161": 2, "5164": 2, "5167": 2, "5168": 2, "5172": 2, "5174": 2, "5177": 2, "5179": 2, "5180": 2, "5181": 2, "5182": 2, "5183": 2, "5236": 2, "5237": 2, "6115": 1, "6116": 1, "6457": 2}}
+  ],
+  "guardian-succession": [
+   {"skill": 5227, "name": "Succession: Dragon's Calling", "ranks": 1, "gives": {"crit_rate": 0.5}, "seconds": 20, "always": false, "levels": [{"gives": {"crit_rate": 0.05}, "seconds": 20}, {"gives": {"crit_rate": 0.1}, "seconds": 20}, {"gives": {"crit_rate": 0.15}, "seconds": 20}, {"gives": {"crit_rate": 0.2}, "seconds": 20}, {"gives": {"crit_rate": 0.25}, "seconds": 20}, {"gives": {"crit_rate": 0.3}, "seconds": 20}, {"gives": {"crit_rate": 0.35}, "seconds": 20}, {"gives": {"crit_rate": 0.4}, "seconds": 20}, {"gives": {"crit_rate": 0.45}, "seconds": 20}, {"gives": {"crit_rate": 0.5}, "seconds": 20}], "when": "on hits: 1 stack of +5% from one-handed skills, 2 from two-handed ones, up to 10", "by": {"5010": 1, "5014": 1, "5015": 1, "5040": 1, "5044": 1, "5059": 2, "5062": 1, "5063": 1, "5077": 2, "5096": 1, "5102": 1, "5108": 1, "5109": 1, "5124": 2, "5141": 1, "5145": 1, "5190": 1, "5193": 1, "5197": 2, "5200": 2, "5204": 1, "5208": 1, "5209": 2, "5210": 2, "5211": 1, "5212": 1, "5214": 1, "5215": 1, "5236": 2, "5237": 2, "6115": 1, "6116": 1}}
+  ],
+  "hashashin-awakening": [
+   {"skill": 5486, "name": "Paradise Beckons", "ranks": 1, "gives": {"air_damage": 0.025}, "seconds": 5, "always": false, "when": "on hits of the listed skills", "by": {"5511": 1, "5528": 1, "5609": 1, "5640": 1, "5641": 1, "5644": 1, "5650": 1, "5711": 1, "6470": 1}},
+   {"skill": 5558, "name": "Pilgrim of the Sands XX", "ranks": 20, "gives": {"attack_speed": 0.07}, "always": true}
+  ],
+  "hashashin-succession": [
+   {"skill": 5486, "name": "Paradise Beckons", "ranks": 1, "gives": {"air_damage": 0.025}, "seconds": 5, "always": false, "when": "on hits of the listed skills", "by": {"5666": 1, "5669": 1, "5673": 1, "5679": 1, "5711": 1}},
+   {"skill": 5558, "name": "Pilgrim of the Sands XX", "ranks": 20, "gives": {"attack_speed": 0.07}, "always": true}
+  ],
+  "kunoichi-awakening": [
+   {"skill": 1649, "name": "Shining Blade", "ranks": 1, "gives": {"attack_speed": 0.1}, "always": true}
+  ],
+  "kunoichi-succession": [
+   {"skill": 1649, "name": "Shining Blade", "ranks": 1, "gives": {"attack_speed": 0.1}, "always": true},
+   {"skill": 4637, "name": "Prime: Shadow Embrace V", "ranks": 5, "gives": {"crit_rate": 0.05}, "always": true}
+  ],
+  "lahn-awakening": [
+   {"skill": 3253, "name": "Zephyr XX", "ranks": 21, "gives": {"attack_speed": 0.1}, "always": true}
+  ],
+  "lahn-succession": [
+   {"skill": 3253, "name": "Zephyr XX", "ranks": 21, "gives": {"attack_speed": 0.1}, "always": true}
+  ],
+  "maegu-awakening": [],
+  "maegu-succession": [],
+  "maehwa-awakening": [
+   {"skill": 1617, "name": "Force of the Sword", "ranks": 1, "gives": {"crit_rate": 0.05}, "always": true}
+  ],
+  "maehwa-succession": [
+   {"skill": 1617, "name": "Force of the Sword", "ranks": 1, "gives": {"crit_rate": 0.05}, "always": true}
+  ],
+  "musa-awakening": [
+   {"skill": 407, "name": "Force of the Sword", "ranks": 1, "gives": {"crit_rate": 0.05}, "always": true}
+  ],
+  "musa-succession": [
+   {"skill": 407, "name": "Force of the Sword", "ranks": 1, "gives": {"crit_rate": 0.05}, "always": true},
+   {"skill": 4739, "name": "Prime: Wanderer's Blade V", "ranks": 5, "gives": {"crit_rate": 0.1}, "always": true}
+  ],
+  "mystic-awakening": [
+   {"skill": 2622, "name": "Martial Spirit", "ranks": 1, "gives": {"crit_rate": 0.1}, "seconds": 5, "always": false, "when": "using the listed skills", "by": {"2717": 1, "2775": 1, "2779": 1, "2791": 1, "2795": 1, "2798": 1, "3054": 1, "3055": 1, "3062": 1, "4059": 1}},
+   {"skill": 4850, "name": "Mountain Aura XXI", "ranks": 21, "gives": {"crit_rate": 0.2}, "always": true}
+  ],
+  "mystic-succession": [
+   {"skill": 4850, "name": "Mountain Aura XXI", "ranks": 21, "gives": {"crit_rate": 0.2}, "always": true},
+   {"skill": 5376, "name": "Prime: Mountain Flow", "ranks": 1, "gives": {"attack_speed": 0.02}, "always": true},
+   {"skill": 5457, "name": "Succession: Martial Spirit", "ranks": 1, "gives": {"crit_rate": 0.1}, "seconds": 5, "always": false, "when": "using the listed skills", "by": {"2717": 1, "2775": 1, "3054": 1, "3055": 1, "4059": 1, "5402": 1}}
+  ],
+  "ninja-awakening": [
+   {"skill": 1649, "name": "Shining Blade", "ranks": 1, "gives": {"attack_speed": 0.1}, "always": true}
+  ],
+  "ninja-succession": [
+   {"skill": 1649, "name": "Shining Blade", "ranks": 1, "gives": {"attack_speed": 0.1}, "always": true},
+   {"skill": 4690, "name": "Succession: Shadow of Darkness", "ranks": 1, "gives": {"attack_speed": 0.03}, "always": true}
+  ],
+  "nova-awakening": [],
+  "nova-succession": [
+   {"skill": 5946, "name": "Prime: Black Morning Star V", "ranks": 5, "gives": {"casting_speed": 0.05}, "always": true},
+   {"skill": 5989, "name": "Succession: Ancient Echo", "ranks": 1, "gives": {"special_damage": 0.02}, "seconds": 10, "always": false, "counted": false, "note": "game files only: its tooltip does not say it, and nothing says when it works"}
+  ],
+  "ranger-awakening": [],
+  "ranger-succession": [],
+  "sage-awakening": [
+   {"skill": 6250, "name": "Ancients' Wisdom XX", "ranks": 20, "gives": {"casting_speed": 0.1}, "always": true}
+  ],
+  "sage-succession": [
+   {"skill": 6250, "name": "Ancients' Wisdom XX", "ranks": 20, "gives": {"casting_speed": 0.1}, "always": true},
+   {"skill": 6274, "name": "Prime: Overdrive", "ranks": 1, "gives": {"casting_speed": 0.1}, "seconds": 10, "always": false, "levels": [{"gives": {"casting_speed": 0.01}, "seconds": 10}, {"gives": {"casting_speed": 0.02}, "seconds": 10}, {"gives": {"casting_speed": 0.03}, "seconds": 10}, {"gives": {"casting_speed": 0.04}, "seconds": 10}, {"gives": {"casting_speed": 0.05}, "seconds": 10}, {"gives": {"casting_speed": 0.06}, "seconds": 10}, {"gives": {"casting_speed": 0.07}, "seconds": 10}, {"gives": {"casting_speed": 0.08}, "seconds": 10}, {"gives": {"casting_speed": 0.09}, "seconds": 10}, {"gives": {"casting_speed": 0.1}, "seconds": 10}], "when": "using Succession skills: 1 or 2 stacks of +1%, up to 10", "by": {"6187": 1, "6191": 2, "6198": 1, "6223": 2, "6230": 2, "6277": 1, "6280": 1, "6283": 1, "6287": 1, "6291": 2, "6295": 2, "6296": 2, "6297": 1, "6298": 2, "6339": 1, "6340": 1, "6341": 1, "6342": 1, "6343": 1, "6344": 1, "6345": 2, "6346": 2}}
+  ],
+  "scholar-ascension": [],
+  "seraph-ascension": [
+   {"skill": 9768, "name": "Fervor Sanctus", "ranks": 1, "gives": {"attack_speed": 0.1}, "always": true},
+   {"skill": 9849, "name": "Unshakable Will II", "ranks": 2, "gives": {"attack_speed": 0.15}, "seconds": 10, "always": false, "levels": [{"gives": {"attack_speed": 0.1}, "seconds": 5}, {"gives": {"attack_speed": 0.1}, "seconds": 10}, {"gives": {"attack_speed": 0.15}, "seconds": 10}], "when": "using the listed skills, stacking", "by": {"9682": 1, "9685": 1, "9688": 1, "9691": 1, "9695": 1, "9699": 1, "9703": 1, "9707": 1, "9708": 1, "9712": 1, "9735": 1}}
+  ],
+  "shai-talent": [],
+  "sorceress-awakening": [],
+  "sorceress-succession": [],
+  "striker-awakening": [
+   {"skill": 2546, "name": "Bloody Fang", "ranks": 1, "gives": {"crit_rate": 0.3}, "seconds": 10, "always": false, "when": "using Flow: Prey Hunt in Succession, or a skill that uses up Martial Spirits for more damage", "counted": false, "note": "which skills set it off is not known"},
+   {"skill": 4849, "name": "Mountain Aura XXI", "ranks": 21, "gives": {"crit_rate": 0.2}, "always": true}
+  ],
+  "striker-succession": [
+   {"skill": 2546, "name": "Bloody Fang", "ranks": 1, "gives": {"crit_rate": 0.3}, "seconds": 10, "always": false, "when": "using Flow: Prey Hunt in Succession, or a skill that uses up Martial Spirits for more damage", "by": {"2482": 1}},
+   {"skill": 4849, "name": "Mountain Aura XXI", "ranks": 21, "gives": {"crit_rate": 0.2}, "always": true},
+   {"skill": 5335, "name": "Prime: Hidden Predator V", "ranks": 5, "gives": {"crit_rate": 0.05}, "always": true}
+  ],
+  "tamer-awakening": [],
+  "tamer-succession": [],
+  "valkyrie-awakening": [
+   {"skill": 717, "name": "Noble Vow", "ranks": 1, "gives": {"casting_speed": 0.1}, "always": true}
+  ],
+  "valkyrie-succession": [
+   {"skill": 717, "name": "Noble Vow", "ranks": 1, "gives": {"casting_speed": 0.1}, "always": true}
+  ],
+  "warrior-awakening": [
+   {"skill": 716, "name": "Soul of Warrior", "ranks": 1, "gives": {"attack_speed": 0.1}, "always": true},
+   {"skill": 1763, "name": "Burning Moxie", "ranks": 1, "gives": {"attack_speed": 0.15}, "seconds": 10, "always": false, "when": "awakening skill attacks with 5 or more enemies near; +10% with fewer", "by": {"1728": 1, "1729": 1, "1730": 1, "1736": 1, "1737": 1, "1748": 1, "1753": 1, "1755": 1, "1758": 1, "1762": 1, "1768": 1, "4839": 1, "6463": 1}}
+  ],
+  "warrior-succession": [
+   {"skill": 716, "name": "Soul of Warrior", "ranks": 1, "gives": {"attack_speed": 0.1}, "always": true}
+  ],
+  "witch-awakening": [
+   {"skill": 4847, "name": "Mind Training XXI", "ranks": 21, "gives": {"casting_speed": 0.1}, "always": true},
+   {"skill": 4936, "name": "Burning Pulse", "ranks": 1, "gives": {"crit_rate": 0.02}, "always": true, "counted": false, "note": "one of four such passives, for one element each: which one the player has is not known"},
+   {"skill": 4938, "name": "Luminous Touch", "ranks": 1, "gives": {"crit_rate": 0.02}, "always": true, "counted": false, "note": "one of four such passives, for one element each: which one the player has is not known"}
+  ],
+  "witch-succession": [
+   {"skill": 4847, "name": "Mind Training XXI", "ranks": 21, "gives": {"casting_speed": 0.1}, "always": true},
+   {"skill": 4936, "name": "Burning Pulse", "ranks": 1, "gives": {"crit_rate": 0.02}, "always": true, "counted": false, "note": "one of four such passives, for one element each: which one the player has is not known"},
+   {"skill": 4938, "name": "Luminous Touch", "ranks": 1, "gives": {"crit_rate": 0.02}, "always": true, "counted": false, "note": "one of four such passives, for one element each: which one the player has is not known"}
+  ],
+  "wizard-awakening": [
+   {"skill": 4847, "name": "Mind Training XXI", "ranks": 21, "gives": {"casting_speed": 0.1}, "always": true},
+   {"skill": 4936, "name": "Burning Pulse", "ranks": 1, "gives": {"crit_rate": 0.02}, "always": true, "counted": false, "note": "one of four such passives, for one element each: which one the player has is not known"},
+   {"skill": 4938, "name": "Luminous Touch", "ranks": 1, "gives": {"crit_rate": 0.02}, "always": true, "counted": false, "note": "one of four such passives, for one element each: which one the player has is not known"}
+  ],
+  "wizard-succession": [
+   {"skill": 4847, "name": "Mind Training XXI", "ranks": 21, "gives": {"casting_speed": 0.1}, "always": true},
+   {"skill": 4936, "name": "Burning Pulse", "ranks": 1, "gives": {"crit_rate": 0.02}, "always": true, "counted": false, "note": "one of four such passives, for one element each: which one the player has is not known"},
+   {"skill": 4938, "name": "Luminous Touch", "ranks": 1, "gives": {"crit_rate": 0.02}, "always": true, "counted": false, "note": "one of four such passives, for one element each: which one the player has is not known"}
+  ],
+  "woosa-awakening": [],
+  "woosa-succession": [],
+  "wukong-ascension": [
+   {"skill": 9599, "name": "Peaches of Immortality XX", "ranks": 20, "gives": {"attack_speed": 0.1}, "always": true}
+  ]
+ }
+}

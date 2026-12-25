@@ -2,24 +2,15 @@
 
 .navbar {
   position: relative;
-  z-index: 2;
-  background: linear-gradient(
-    180deg,
-    var(--color-line) 0,
-    var(--color-raised) 8%,
-    var(--color-panel) 100%
-  );
-  box-shadow:
-    inset 0 var(--line-1) 0 color-mix(in srgb, var(--color-text) 18%, transparent),
-    0 var(--space-8) var(--space-24) color-mix(in srgb, var(--color-black) 60%, transparent);
+  z-index: var(--layer-navbar);
+  border-bottom: var(--line-1) solid var(--color-line);
+  background: var(--color-panel);
 }
 
 .bar {
-  display: grid;
-  // The pages stay in the centre while there is room, and move right
-  // rather than cover a long name.
-  grid-template-columns: minmax(max-content, 1fr) auto minmax(0, 1fr);
+  display: flex;
   align-items: center;
+  gap: var(--space-32);
   box-sizing: border-box;
   max-width: var(--width-page);
   min-height: var(--height-navbar);
@@ -29,82 +20,148 @@
   @include phone {
     display: block;
     min-height: 0;
-    padding: var(--space-12) var(--space-24) 0;
+    padding: var(--space-12) var(--space-8) 0;
   }
 }
 
-.name {
-  @include title-font(var(--text-28));
-  display: flex;
-  align-items: center;
-  gap: var(--space-12);
-  padding-left: var(--space-4);
+.appName {
+  @include title-font(var(--text-22));
   line-height: 1;
-}
-
-.nameDiamond {
-  @include diamond(var(--space-12));
-  background: var(--color-text);
-  box-shadow:
-    0 0 0 var(--line-2) var(--color-page),
-    0 0 0 var(--line-3) var(--color-border);
-}
-
-.pages {
-  align-self: end;
-  display: flex;
-  align-items: center;
-  gap: var(--space-12);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  white-space: nowrap;
 
   @include phone {
-    justify-content: space-between;
-    gap: 0;
+    display: block;
     padding: 0 var(--space-16);
   }
 }
 
-.item {
+.sections {
   display: flex;
-  align-items: center;
-  gap: var(--space-12);
-
-  // The small diamond between two pages.
-  & + &::before {
-    @include diamond(var(--space-4));
-    content: '';
-    background: var(--color-border);
-
-    @include phone {
-      display: none;
-    }
-  }
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.page {
-  @include title-font(var(--text-22));
+.section {
   position: relative;
+}
+
+.name {
+  position: relative;
+  // Over the menu, so that the diamond stays whole.
+  z-index: 2;
   display: flex;
   align-items: center;
+  gap: var(--space-8);
   box-sizing: border-box;
   min-height: var(--height-navbar);
-  padding: 0 var(--space-24);
+  padding: 0 var(--space-16);
   color: var(--color-quiet-text);
+  font-size: var(--text-16);
+  font-weight: var(--weight-500);
+  line-height: 1;
   text-decoration: none;
   white-space: nowrap;
 
   @include phone {
-    min-height: var(--space-48);
-    padding: 0 var(--space-8);
+    min-height: var(--height-pressable);
   }
 
   &:hover,
-  &:focus-visible {
-    --marker-color: var(--color-quiet-text);
-    --marker-visibility: visible;
+  &:focus-visible,
+  &[aria-expanded='true'],
+  &[aria-current] {
     color: var(--color-text);
+  }
+
+  &:focus-visible {
+    outline: var(--line-2) solid var(--color-text);
+    outline-offset: calc(-1 * var(--line-2));
+  }
+}
+
+// The diamond and the glow are centred on the word, not on the word and its arrow.
+.word {
+  position: relative;
+  isolation: isolate;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+
+  [aria-current] > & {
+    --marker-color: var(--color-accent);
+    --marker-visibility: visible;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      z-index: -1;
+      width: var(--width-navbar-glow);
+      height: var(--height-navbar-glow);
+      translate: -50% 0;
+      background: radial-gradient(
+        ellipse 50% 100% at 50% 100%,
+        color-mix(in srgb, var(--color-accent) 24%, transparent),
+        transparent
+      );
+      pointer-events: none;
+    }
+  }
+}
+
+.arrow {
+  width: var(--space-12);
+  height: var(--space-12);
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% + var(--line-1));
+  left: 0;
+  z-index: 1;
+  box-sizing: border-box;
+  min-width: var(--width-navbar-menu);
+  margin: 0;
+  padding: var(--space-4);
+  border: var(--line-1) solid var(--color-border);
+  border-radius: var(--corner-control);
+  background: var(--color-raised);
+  box-shadow: 0 var(--space-8) var(--space-24)
+    color-mix(in srgb, var(--color-black) 60%, transparent);
+  list-style: none;
+  // Hidden, not taken away, so that the pointer is seen to leave the section
+  // after a page is chosen.
+  visibility: hidden;
+
+  // The pointer crosses the navbar's line without leaving the section.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: calc(-1 * var(--space-4)) 0 100%;
+  }
+}
+
+.open {
+  visibility: visible;
+}
+
+.page {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: var(--height-pressable);
+  padding: 0 var(--space-12);
+  border-radius: var(--corner-icon);
+  color: var(--color-text);
+  font-size: var(--text-16);
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover {
+    background: var(--color-line);
   }
 
   &:focus-visible {
@@ -113,18 +170,7 @@
   }
 
   &[aria-current='page'] {
-    @include current-glow;
-    --marker-color: var(--color-accent);
-    --marker-visibility: visible;
-    color: var(--color-text);
+    color: var(--color-accent);
+    font-weight: var(--weight-600);
   }
-}
-
-// Two lines under the bar, with the page colour between them.
-.doubleLine {
-  box-sizing: border-box;
-  height: var(--line-3);
-  border-top: var(--line-1) solid var(--color-border);
-  border-bottom: var(--line-1) solid var(--color-line);
-  background: var(--color-page);
 }

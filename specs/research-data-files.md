@@ -1,4 +1,4 @@
-# Research data files: combos.json, skills.json, buffs.json, zones.json, parameters.json, layouts.json, skill-classes.json and skill-tooltips.json
+# Research data files: combos.json, skills.json, buffs.json, class-passives.json, zones.json, parameters.json, addon-skills.json, layouts.json, skill-classes.json and skill-tooltips.json
 
 Status: accepted
 Last updated: 2026-12-24
@@ -18,8 +18,10 @@ written (marked **added**). Links are many-to-many:
 | [`../docs/research/ninja-succession/combos.json`](../docs/research/ninja-succession/combos.json) | Succession Ninja skill codes, strings, openers, combos, loops, community combos |
 | [`../docs/research/ninja-succession/skills.json`](../docs/research/ninja-succession/skills.json) | Succession Ninja skill data: hits, crit bonus, cooldowns, inputs, frames, link pairs, effects |
 | [`../docs/research/damage/buffs.json`](../docs/research/damage/buffs.json) | Black Spirit's Rage and the class buff of each class and spec: what each gives |
+| [`../docs/research/damage/class-passives.json`](../docs/research/damage/class-passives.json) | The passives of each class and spec that change a skill's percent: critical hits, special attack damage, attack and casting speed |
 | [`../docs/research/damage/zones.json`](../docs/research/damage/zones.json) | Zones: the monsters' damage reduction, the AP cap, the recommended total AP |
-| [`../docs/research/damage/parameters.json`](../docs/research/damage/parameters.json) | What the Parameters view counts: more zones, items, lightstone sets, add-ons, levels. The app does not read it yet |
+| [`../docs/research/damage/parameters.json`](../docs/research/damage/parameters.json) | What the Parameters view counts: more zones, items, lightstone sets, add-ons, levels |
+| [`../docs/research/damage/addon-skills.json`](../docs/research/damage/addon-skills.json) | The skills that take add-ons, for each class and spec, with their tiers |
 | [`../docs/research/ui-layout/layouts.json`](../docs/research/ui-layout/layouts.json) | Built-in UI layouts of every class, and the links between layouts and combos |
 | [`../docs/research/game-files/overrides.json`](../docs/research/game-files/overrides.json) | Our own values, where the automatic reading did not work out how a skill behaves ([decision 0056](decisions/0056-our-own-values-over-the-game-files.md)) |
 | `../docs/research/<class-spec>/game-skills.json` | The skills of one class and spec from the game's files, with our own values over them: pieces, hits, ways into other skills, buffs ([decision 0048](decisions/0048-one-skill-file-per-spec-from-the-game-files.md)) |
@@ -139,7 +141,7 @@ and that numbers are numbers.
 
 ### What a buff gives
 
-An object, used by `effects` here and by `buffs.json`. Only what the buff has.
+An object, used by `effects` here, by `buffs.json` and by `class-passives.json`. Only what the buff has.
 
 | field | values |
 |---|---|
@@ -172,6 +174,34 @@ A class buff, written by
 | `source` | source ids |
 | `choice` | `unverified` until the owner agrees that this is the class buff, then `owner, <date>`. Edited by hand; `--write` keeps it |
 
+## class-passives.json
+
+Research and sources:
+[class-passives.md](../docs/research/damage/class-passives.md). Written by
+[`game_files_passives.py`](../scripts/research/game_files_passives.py)
+(`--write`; `--check` compares it again), not by hand. The app reads it
+through `src/data/classPassives.ts`; how it counts them is
+[decision 0060](decisions/0060-class-passives-in-a-combo.md) and
+[dps-method.md](dps-method.md), "Passives". A passive for a time with no `by`
+counts for nothing.
+
+`specs`: every class and spec folder → a list of its passives that change a
+skill's percent, empty when it has none. What else a passive gives, AP among it,
+is not in it.
+
+| field | required | values |
+|---|---|---|
+| `skill`, `name` | yes | the number and name of its last rank |
+| `ranks` | yes | how many ranks it has |
+| `gives` | yes | what all its ranks give together, at the most |
+| `always` | yes | `true`: always on. `false`: for a time |
+| `seconds` | when not `always` | how long it lasts, at the highest level |
+| `levels` | when uses of its skills stack | each level, lowest first: `gives`, `seconds` |
+| `by` | when not `always`, unless `counted` is `false` | skill number → how many levels a use climbs (1 with no `levels`) |
+| `counted` | no | `false`: no figure counts it; `note` says why |
+| `when` | no | when it works, in words |
+| `note` | with `counted` | the reason |
+
 ## zones.json
 
 | field | required | values |
@@ -181,14 +211,15 @@ A class buff, written by
 | `zones` | yes | a list, by recommended AP: `id`, `name`, `reduction` (the monsters' damage reduction), `cap` (AP cap), `over_cap` (the share of AP over the cap that counts), `recommended_ap` (official recommended total) |
 
 Zones and buffs are data, so a patch that changes them changes these files and no
-code. `research_data.py` checks the shape of both.
+code. `research_data.py` checks the shape of these files.
 
 ## parameters.json
 
 For decisions [0058](decisions/0058-parameters-typed-before-consumables.md) and
 [0059](decisions/0059-how-skill-add-ons-count.md). Research and sources:
-[parameters.md](../docs/research/damage/parameters.md). Nothing in `src/` reads it
-yet: the app has its zones from `zones.json`, which alone has recommended AP.
+[parameters.md](../docs/research/damage/parameters.md). The app reads it in
+`src/data/parameterTicks.ts`; no page uses that yet, and the figures shown still
+take their zones from `zones.json`, which alone has recommended AP.
 
 | field | values |
 |---|---|
@@ -201,6 +232,43 @@ yet: the app has its zones from `zones.json`, which alone has recommended AP.
 
 `research_data.py` checks its shape, and that a zone which is in `zones.json` too
 has the same numbers there.
+
+## addon-skills.json
+
+The skills that take add-ons, for each class and spec
+([decision 0059](decisions/0059-how-skill-add-ons-count.md), point 2). Written by
+[`../scripts/research/addon_skills.py`](../scripts/research/addon_skills.py),
+never by hand, from `addon_tiers` of `parameters.json`, `skill-classes.json` and
+each `combos.json`; its header has the rule. `computed`.
+
+| field | values |
+|---|---|
+| `source` | the script and the files it read |
+| `classes` | class and spec folder → its skills that take add-ons, by `no` ascending |
+| `no_tier` | class and spec folder → the `Prime:` and `Succession:` skills it lists that no step finds: `no`, `name` of `skill-classes.json`. A folder with none is left out |
+
+An entry of `classes`:
+
+| field | values |
+|---|---|
+| `no` | the planner's skill number, the one in `addon_tiers`; once for a class and spec |
+| `skills` | the app's skill numbers it stands for, ascending: `no` of `combos.json` or of `skill-classes.json` |
+| `name` | with a `combos.json`, the name there; otherwise the whole name in `skill-classes.json` of the version the spec uses |
+| `tier` | 1, 2 or 3, as `addon_tiers` gives `no` |
+
+A skill's planner number is the first of these that is in `addon_tiers`: its own
+number; a lower rank (`top`); the skills in its `base` and their lower ranks; its
+`note_no`. A step that finds two tiers settles nothing: the skill is left out, and
+the script prints it, unless the script's `SETTLED` names its planner number from a
+reading in the game. Savage Decree III (7031) of Drakania Awakening is 6997,
+tier 1: the planner (S56) has two skills named "Savage Decree I", of tier 1 and
+tier 2, and in the game its add-ons last 7 s and 5 s, the lengths of tier 1
+(owner, 2026-12-24, NA/EU). A part of a skill (`of`) is not listed: it has the add-ons
+of its skill. A skill of `combos.json` with no `no` (Ankle Cutter) is matched to
+its entry by its name (`stepNames` in `src/data/parameters.ts`).
+
+`research_data.py` checks its shape, that each `no` has the tier `addon_tiers`
+gives it, and that it is what the script would write today.
 
 ## layouts.json
 

@@ -1,0 +1,189 @@
+@use '../../styles/mixins' as *;
+
+.field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.label {
+  margin-bottom: var(--space-4);
+  font-size: var(--text-14);
+  font-weight: var(--weight-500);
+}
+
+.box {
+  position: relative;
+}
+
+// The outlined box of a field: the text, the chosen zone's DP, the caret.
+.control {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  box-sizing: border-box;
+  min-height: var(--height-pressable);
+  padding: 0 var(--space-16) 0 var(--space-12);
+  border: var(--line-1) solid var(--color-border);
+  border-radius: var(--corner-control);
+  background: var(--color-page);
+  cursor: text;
+
+  &:hover {
+    border-color: var(--color-quiet-text);
+  }
+
+  &:focus-within {
+    outline: var(--line-2) solid var(--color-text);
+    outline-offset: var(--line-2);
+  }
+}
+
+// It takes the room left, and cuts a long zone name with dots.
+.input {
+  flex: 1;
+  align-self: stretch;
+  width: 0;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--color-text);
+  font-family: var(--font-text);
+  font-size: var(--text-16);
+  text-overflow: ellipsis;
+
+  &::placeholder {
+    opacity: 1;
+    color: var(--color-quiet-text);
+  }
+}
+
+.aside,
+.type,
+.figures {
+  color: var(--color-quiet-text);
+  font-size: var(--text-14);
+  line-height: 1.35;
+}
+
+.aside,
+.figures {
+  flex: none;
+  white-space: nowrap;
+}
+
+.caret {
+  flex: none;
+  width: var(--icon-control);
+  height: var(--icon-control);
+  cursor: pointer;
+}
+
+// The raised box under the field, as wide as the field.
+.popup {
+  position: absolute;
+  top: calc(100% + var(--space-4));
+  right: 0;
+  left: 0;
+  z-index: var(--layer-list);
+  box-sizing: border-box;
+  border: var(--line-1) solid var(--color-border);
+  border-radius: var(--corner-control);
+  background: var(--color-raised);
+  line-height: 1.2;
+}
+
+.list {
+  max-height: calc(var(--height-pressable) * 8);
+  margin: 0;
+  padding: var(--space-4) 0;
+  overflow-y: auto;
+  list-style: none;
+  scrollbar-color: var(--color-border) transparent;
+}
+
+.none {
+  margin: 0;
+  padding: var(--space-12);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  box-sizing: border-box;
+  min-height: var(--height-pressable);
+  padding: var(--space-4) var(--space-12);
+  cursor: pointer;
+
+  &[aria-selected='true'] .name {
+    font-weight: var(--weight-500);
+  }
+}
+
+.rowText {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+  min-width: 0;
+
+  // No room for a long name beside the figures: they go under it, in every row.
+  @include phone {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: 0;
+  }
+}
+
+// The chosen row has a tick at its end (design standard, "Field").
+.check {
+  flex: none;
+  width: var(--icon-control);
+  height: var(--icon-control);
+
+  .row:not([aria-selected='true']) > & {
+    visibility: hidden;
+  }
+}
+
+// "Use 1,900 as a custom DP": a line between it and the zones.
+.custom {
+  border-bottom: var(--line-1) solid var(--color-border);
+}
+
+.active {
+  background: var(--color-line);
+}
+
+.zone {
+  min-width: 0;
+  line-height: 1.3;
+}
+
+.name,
+.type {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.line {
+  margin: var(--space-12) 0 0;
+
+  > strong {
+    font-weight: var(--weight-600);
+  }
+}
+
+.readerOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

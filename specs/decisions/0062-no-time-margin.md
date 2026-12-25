@@ -42,6 +42,14 @@ chose to take the margin out of the project until its form is clear.
   that only just worked can now need a wait or break. C1 still works. With
   Black Spirit's Rage it now breaks at step 12, not at step 20
   ([dps-method.md](../dps-method.md), "Where a combo breaks").
+- With the stats of Parameters
+  ([decision 0058](0058-parameters-typed-before-consumables.md)) C1 works up
+  to 43% attack speed, not 50%. The default stats have 50%, so C1 is "Too
+  fast" for them, and its figures are those at 43%. The "50%" in decision
+  0058, point 12, held with the margin.
+- The figures in the worked examples of
+  [decision 0060](0060-class-passives-in-a-combo.md) hold the margin;
+  `dps-method.md` has the ones without it.
 - `counted_frames` is gone: the frames of a use are its time.
 - The figures in the mocks of `docs/design/` were drawn with the margin.
   They are examples and were not redrawn.

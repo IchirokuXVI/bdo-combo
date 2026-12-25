@@ -139,7 +139,7 @@ function PageWithTab(
       back={
         from === 'browse'
           ? { href: `${base}#/${lastSearch('browse')}`, label: 'Back to Browse' }
-          : { href: `${base}#/library${lastSearch('library')}`, label: 'Back to Library' }
+          : { href: `${base}#/library${lastSearch('library')}`, label: 'Back to Saved' }
       }
       screenshot={{
         current: choice,

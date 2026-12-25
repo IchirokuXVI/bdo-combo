@@ -45,7 +45,7 @@ screen needs. Where a mock and a decision disagree, the decision wins.
 
 ## Navbar
 
-Approved by the owner on 2026-12-24 with mocks 125 to 132. Not built yet. Its
+Approved by the owner on 2026-12-24 with mocks 125 to 132. Its
 look is in [design-standard.md](design-standard.md), "Page header".
 
 | Section | Its pages, in order | A click on the name opens |
@@ -60,9 +60,11 @@ and its link say "Saved", its address stays `#/library`.
 | Detail | Rule |
 |---|---|
 | Number of saved items | on the link: "Saved (4)", and "Saved" when there are none. Not on "Library" |
-| Parameters | its link shows only once that page is built. Until then Combo builder has one page, so it is a single link as Skills |
+| Parameters | its address is `#/builder/parameters`. The tab is not built yet: until then the address shows the builder as `#/builder` does. The link is there already (owner, 2026-12-24) |
 | Opening a menu | with a mouse, by pointing at the name; with the keyboard, when the focus reaches the name. On a phone, and with a finger on any screen, a tap on the name opens the menu and does not leave the page; a second tap closes it |
-| Closing a menu | the pointer or the focus leaves it, Escape, a press outside, or choosing a page. One menu is open at a time |
+| Closing a menu | the pointer or the focus leaves it, Escape, a press outside, or choosing a page. One menu is open at a time. When the focus was in the menu, Escape and choosing a page put it on the name |
+| A mouse in a window as narrow as a phone | a click on the name opens the menu, as a tap does; pointing at it does not. Agent, 2026-12-24, from the build |
+| Way back from a saved item | "Back to Saved". "Save to Library" and the other texts keep "Library": Saved is in it |
 | Current section, combo pages | a ready-made combo or layout: Library, with Browse marked in the menu. A saved one: Library, with Saved marked |
 | Current section, "Our changes" | Skills. The page opens from the button on Skills, not from the navbar |
 | Combo and Parameters | also tabs inside the combo builder |
@@ -418,13 +420,13 @@ the name of a string and the names of its skills.
 | Row | Time shown | Example |
 |---|---|---|
 | A single skill | its "anything else" time; with none, the shortest time it has before any follower | Shuriken Flight 42 frames, 0.70 s. Heart Aiming 11, 0.18 s |
-| A single skill of a class from the game's files | from standing (start `a`), the shortest time to a way out into another skill; with no way out, to its end. At attack speed +20%. Never "Faster after" | Absolute: Hourglass of Death (Hashashin Succession) 2.31 s |
+| A single skill of a class from the game's files | from standing (start `a`), the shortest time to a way out into another skill; with no way out, to its end. At attack speed +20% and the class's always-on passives. Never "Faster after" | Absolute: Hourglass of Death (Hashashin Succession, +27%) 2.18 s |
 | A single skill that cuts the last skill of the combo short | its time, less what the last skill loses; the usual time is shown struck through | Evasive Malice after Malice: 30 − (18 − 3) = 15 frames, 0.25 s, usual 0.50 s |
 | A string | the times of its skills joined, the last one at its "anything else" time | Reposition chain: 20 + 57 + 38 + 15 = 130 frames, 2.17 s |
 
 Every time is frames / 60 (`computed`, dps-method.md): the time at
-+55% attack speed, the speed of our times; +20% for a class from the game's
-files. A row does not follow the attack
++55% attack speed, the speed of our times; +20% and the class's always-on
+passives for a class from the game's files. A row does not follow the attack
 speed the combo has where the skill would go; the selected step's "Takes"
 does.
 
@@ -486,7 +488,7 @@ effects, with no "OK" or "Problem":
 
 | Row | When | Words |
 |---|---|---|
-| "Estimated times" | always, once the combo has a skill | "Times are estimates from the game's files, at attack speed +20%." The speed is the one with no buff up ([dps-method.md](dps-method.md)) |
+| "Estimated times" | always, once the combo has a skill | "Times are estimates from the game's files, at attack speed +27%." The speed is the one with no buff up: +20% and the class's always-on passives, here Hashashin's 7% ([dps-method.md](dps-method.md)) |
 | "Pairs not sure" | a counted skill leaves into the next one by a way with `unsure` | "1 pair is not sure." or "3 pairs are not sure." |
 
 The page of a combo and the cards do not say either.
@@ -510,6 +512,7 @@ Mocks 98 to 103, and 112 for the states of the figures, approved by the owner on
 | Monster, no match | "None has that name. Type a number to use it as the monster's DP." |
 | Monster, line under the field | how much AP gets through, AP over the AP Cap, "Too weak for this monster.", or "Check your AP.", as mock 102 |
 | Your stats | the warning about total AP; attack speed level and critical hit rate level, 0 to 5; then one row for each stat with "Yours", "Added" and "Used". Special attacks and the share of hits that are special attacks have their own groups. An empty field shows the typical value in grey |
+| Class passives | the passives of the combo's class and spec that change a skill's percent, always on or set off by skills ([decision 0060](decisions/0060-class-passives-in-a-combo.md), point 5). In no mock: where in the tab and how it looks is not decided |
 | Skill add-ons | six rows: the skill's icon, the skill with its tier, two add-ons with their seconds, and what they add to the damage per second. All skill fields have one width. The list has two groups, "In this combo" and "Not in this combo"; a skill picked in another row is "not available". A skill outside the combo says "Not in this combo" in place of the figure. Under the rows, "Always on" has one tick for each add-on |
 | Equipment and buffs | ticks in groups, each with what it gives and what it adds to the damage per second. Where a group says "One at a time" or "One pair at a time", a tick takes the other away |
 | Black Spirit's Rage and class buff | the first group of ticks, off at the start: "Counted all the time. The class buff is up 30 s of every 180 s". The class buff has the name of its skill |

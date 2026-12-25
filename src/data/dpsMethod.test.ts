@@ -4,7 +4,15 @@
 // the code's own output.
 import { describe, expect, test } from 'vitest'
 import combosFile from '../../docs/research/ninja-succession/combos.json'
-import { methodData, scoreCombo, type ComboInput } from './dpsMethod.ts'
+import {
+  attackSpeeds,
+  methodData,
+  scoreCombo,
+  usedAttackSpeed,
+  type ComboInput,
+  type MethodOptions,
+} from './dpsMethod.ts'
+import type { SkillAddOn, Stats } from './parameters.ts'
 import type { CombosFile } from './researchData.ts'
 import { NINJA_SUCCESSION_SKILLS } from './skillData.ts'
 
@@ -199,5 +207,74 @@ describe('the DPS method', () => {
     expect(result.duration).toBeCloseTo(14.817, 3)
     expect(result.damage).toBeCloseTo(952568.83, 2)
     expect(Math.round(result.dps!)).toBe(64290)
+  })
+})
+
+// dps-method.md, "Parameters" (decisions 0058 and 0059): the user's stats,
+// add-ons and attack speed in place of the constants.
+describe('the DPS method with the stats of Parameters', () => {
+  // Decision 0058, point 7, "Used": AP 2220, critical rate 63%, critical
+  // damage 260.5% + 19% special, back 8%, 75% back hits, Hermesia (reduction
+  // 1975, cap 2250). Attack speed: 20% level + 7% ticks here, 13% from the
+  // class and 10% from the add-on that is always on, 50% in all.
+  const stats: Stats = {
+    ap: 2220,
+    critRate: 0.63,
+    critDamage: 2.605,
+    specialDamage: 0.19,
+    attackSpeed: 0.27,
+    backDamage: 0.08,
+    downDamage: 0,
+    airDamage: 0,
+    backShare: 0.75,
+    downShare: 0,
+    airShare: 0,
+    monster: { reduction: 1975, cap: 2250, over_cap: 0.05 },
+  }
+  const typical: MethodOptions = {
+    stats,
+    alwaysOnAddOns: [{ kind: 'attack_speed', gives: { attack_speed: 0.1 } }],
+  }
+  // Monster DP -20 on Shuriken Flight, a skill of tier 2: 10 s (0059, point 3).
+  const onFlight: SkillAddOn[] = [
+    { kind: 'monster_dp', skills: ['SF'], gives: { monster_dp: -20 }, seconds: 10 },
+  ]
+
+  test('C1 works up to an attack speed of 43%, and not at 44%', () => {
+    // "Parameters", worked examples: C1 works up to 43%; at 44% Shuriken
+    // Malice in step 20 comes 0.003 s too early. The typical user has 50%:
+    // 0.13 + 0.2 + 0.17 must count as 50, not as a little more.
+    expect(usedAttackSpeed(data, typical)).toBe(50)
+    const highest = scoreCombo(combo('C1'), data, { ...typical, usedAttackSpeed: 43 })
+    expect(highest.break).toBeUndefined()
+    expect(attackSpeeds(combo('C1'), data, typical)).toEqual({ highest: 43 })
+    const faster = scoreCombo(combo('C1'), data, { ...typical, usedAttackSpeed: 44 })
+    expect(faster.break).toMatchObject({ step: 20, kind: 'cooldown', skill: 'M' })
+    expect(faster.break!.ready).toBeCloseTo(0.003, 3)
+  })
+
+  test('an add-on does not count for its own skill, and does for the next', () => {
+    // Shuriken Flight then Shuriken Malice: neither applies a buff, and both
+    // always hit critically (bonus 50% and 100%, + 63%), x 2.795.
+    //   SF: (7930 x 2 + 5664 x 2) x 2.795 = 27188 x 2.795 = 75990.46, no gain
+    //   M:  4590 x 2 x 2.795 = 25658.10, x (2220 - 1955) / (2220 - 1975)
+    //       = 25658.10 x 265 / 245 = 27752.64
+    const steps = scoreCombo(own('SF M'), data, { stats, addOns: onFlight }).steps
+    expect(steps[0].damage).toBeCloseTo(75990.46, 2)
+    expect(steps[1].damage).toBeCloseTo(27752.64, 2)
+  })
+
+  test('an add-on is carried into the next pass of a loop, not after a combo that ends', () => {
+    // Shuriken Malice then Shuriken Flight, whose add-on starts with it, at
+    // 18 x 1.55 / 1.40 / 60 = 0.332 s. As a loop, a pass lasts the 7 s
+    // of Flight's cooldown, so Malice starts again 6.668 s after Flight did,
+    // inside the add-on's 10 s: 25658.10 x 265 / 245 = 27752.64. As a combo
+    // that ends, Flight is the last skill and its add-on gives nothing: 25658.10.
+    const loop: ComboInput = { seq: '~M SF', kind: 'loop', source: 'user, 2026-12-24' }
+    const inLoop = scoreCombo(loop, data, { stats, addOns: onFlight })
+    expect(inLoop.loopProblem).toBeUndefined()
+    expect(inLoop.steps[0].damage).toBeCloseTo(27752.64, 2)
+    const once = scoreCombo(own('M SF'), data, { stats, addOns: onFlight })
+    expect(once.steps[0].damage).toBeCloseTo(25658.1, 2)
   })
 })

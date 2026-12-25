@@ -29,6 +29,12 @@ export const Current = meta.story({
   parameters: { markerColor: 'var(--color-accent)' },
 })
 
+/** Under a section of the navbar. */
+export const Small = meta.story({
+  args: { size: 'small' },
+  parameters: { markerColor: 'var(--color-accent)' },
+})
+
 export const PointerOnIt = meta.story({
   name: 'Pointer on it',
   parameters: { markerColor: 'var(--color-quiet-text)' },

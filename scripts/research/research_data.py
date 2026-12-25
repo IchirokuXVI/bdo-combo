@@ -10,8 +10,10 @@ the skill data (damage, cooldowns, frames, link pairs, effects; decision
 It also checks the tooltip data of every class, which the scripts here do
 not read (class_skill_data.py writes it):
   docs/research/<class-spec>/skill-tooltips.json
-and the buffs and zones of docs/research/damage/ (buffs.json, zones.json,
-parameters.json).
+and the buffs and zones of docs/research/damage/ (buffs.json,
+class-passives.json, zones.json, parameters.json).
+It checks the skills that take add-ons (addon_skills.py writes it):
+  docs/research/damage/addon-skills.json
 It checks our own values over the game's files, and what is written from them
 (game_skills_build.py writes it):
   docs/research/game-files/overrides.json
@@ -30,6 +32,8 @@ skill-classes.json gives to the class.
 Of overrides.json: its shape, and that no entry is one the game has passed
 (decision 0056, point 5). Of each game-skills.json: its shape, and that it is
 what game_skills_build.py would write today.
+Of addon-skills.json: its shape, that every skill has the tier addon_tiers
+gives its number, and that it is what addon_skills.py would write today.
 It prints each problem and exits with 1 if there is any, 0 if none.
 
 How to run (standard library only), from any folder:
@@ -426,11 +430,54 @@ def parameters_problems():
     return out
 
 
+def addon_skills_problems():
+    """Problems in damage/addon-skills.json (fields: specs/research-data-files.md)."""
+    at = 'damage/addon-skills.json'
+    path = os.path.join(RESEARCH, 'damage', 'addon-skills.json')
+    if not os.path.isfile(path):
+        return [f'{at}: missing; run scripts/research/addon_skills.py']
+    f = _load(path)
+    out = [f'{at}: no {k!r}' for k in ('checked', 'region', 'patch', 'source', 'classes', 'no_tier') if k not in f]
+    if out:
+        return out
+    tiers = _load(os.path.join(RESEARCH, 'damage', 'parameters.json'))['addon_tiers']
+    tier = {no: int(t) for t, numbers in tiers.items() for no in numbers}
+    whole = lambda x: type(x) is int and x > 0  # noqa: E731
+    for folder, rows in f['classes'].items():
+        w = f'{at}: {folder}'
+        if not os.path.isdir(os.path.join(RESEARCH, folder)):
+            out.append(f'{w}: no such class and spec')
+        numbers = [s.get('no') for s in rows]
+        if len(set(numbers)) != len(numbers):
+            out.append(f'{w}: a planner number is there twice')
+        for s in rows:
+            if set(s) != {'no', 'skills', 'name', 'tier'} or not isinstance(s['name'], str) or not s['name']:
+                out.append(f"{w}: {s.get('no')}: a skill is no, skills, name and tier")
+            elif tier.get(s['no']) != s['tier']:
+                out.append(f"{w}: {s['no']} {s['name']}: tier {s['tier']} is not the one addon_tiers gives ({tier.get(s['no'])})")
+            elif not s['skills'] or not all(whole(n) for n in s['skills']) or s['skills'] != sorted(set(s['skills'])):
+                out.append(f"{w}: {s['no']} {s['name']}: skills are skill numbers, each once, rising")
+    for folder, rows in f['no_tier'].items():
+        w = f'{at}: no_tier: {folder}'
+        if folder not in f['classes'] or not rows:
+            out.append(f'{w}: must be a class and spec of classes, with at least one skill')
+        for s in rows:
+            if set(s) != {'no', 'name'} or not whole(s['no']) or not str(s['name']).startswith(('Prime:', 'Succession:')):
+                out.append(f"{w}: {s.get('no')}: a skill is no and name, and is a Prime")
+    if not out:
+        sys.dont_write_bytecode = True  # a check leaves no file behind
+        import addon_skills
+        if addon_skills.built()[0] != f:
+            out.append(f'{at}: not what scripts/research/addon_skills.py would write today; run it')
+    return out
+
+
 def damage_problems():
-    """Problems in damage/buffs.json, damage/zones.json and damage/parameters.json."""
-    out = parameters_problems()
-    buffs, zones = (_load(os.path.join(RESEARCH, 'damage', f)) for f in ('buffs.json', 'zones.json'))
-    for name, f in (('buffs.json', buffs), ('zones.json', zones)):
+    """Problems in the files of docs/research/damage/."""
+    out = parameters_problems() + addon_skills_problems()
+    names = ('buffs.json', 'zones.json', 'class-passives.json')
+    buffs, zones, passives = files = [_load(os.path.join(RESEARCH, 'damage', f)) for f in names]
+    for name, f in zip(names, files):
         out += [f'damage/{name}: no {k!r}' for k in ('checked', 'region', 'patch') if k not in f]
     folders = {d for d in os.listdir(RESEARCH) if os.path.isfile(os.path.join(RESEARCH, d, TOOLTIPS))}
     rows = {'rage': buffs['rage'], **buffs['class_buffs']}
@@ -441,6 +488,23 @@ def damage_problems():
         out += [f'{where}: no {k!r}' for k in ('skill', 'name', 'seconds', 'source') if not b.get(k)]
         out += gives_problems(where, b.get('gives'))
     out += [f'damage/buffs.json: except names {x}, no such class and spec' for x in buffs['rage'].get('except', []) if x not in folders]
+    if set(passives['specs']) != folders:
+        out.append(f"damage/class-passives.json: specs differ from the folders: {sorted(set(passives['specs']) ^ folders)}")
+    for spec, found in passives['specs'].items():
+        for p in found:
+            where = f"damage/class-passives.json: {spec} {p.get('skill')}"
+            out += [f'{where}: no {k!r}' for k in ('skill', 'name', 'ranks') if not p.get(k)]
+            if not isinstance(p.get('always'), bool) or p['always'] == bool(p.get('seconds')):
+                out.append(f'{where}: needs always, and seconds only when it is false')
+            if p.get('counted', True) and not p.get('always') and not p.get('by') or not p.get('counted', True) and not p.get('note'):
+                out.append(f'{where}: needs by, or counted false with a note')
+            for level in p.get('levels', []):
+                out += gives_problems(where, level.get('gives'))
+            if p.get('levels') and any(p['levels'][-1][k] != p[k] for k in ('gives', 'seconds')):
+                out.append(f'{where}: gives and seconds must be those of the highest level')
+            game = _load(os.path.join(RESEARCH, spec, 'game-skills.json'))['skills'] if p.get('by') else {}
+            out += [f'{where}: by names {n}, not a skill of the spec' for n in p.get('by', {}) if n not in game]
+            out += gives_problems(where, p.get('gives'))
     ids = [z['id'] for z in zones['zones']]
     if len(set(ids)) != len(ids) or zones.get('default') not in ids:
         out.append('damage/zones.json: ids must differ, and default must be one of them')

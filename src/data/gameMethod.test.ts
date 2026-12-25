@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest'
+import guardianFile from '../../docs/research/guardian-awakening/game-skills.json'
 import hashashinFile from '../../docs/research/hashashin-succession/game-skills.json'
 import kunoichiFile from '../../docs/research/kunoichi-awakening/game-skills.json'
+import sageFile from '../../docs/research/sage-awakening/game-skills.json'
+import sorceressFile from '../../docs/research/sorceress-succession/game-skills.json'
 import tamerFile from '../../docs/research/tamer-awakening/game-skills.json'
 import { scoreCombo, sourceData } from './dpsMethod.ts'
 import { gameSource } from './gameMethod.ts'
@@ -14,15 +17,16 @@ describe('a class from the game\'s files', () => {
   it('scores the worked example of dps-method.md', () => {
     // dps-method.md, "A class from the game's files": Hashashin Succession,
     // Absolute: Hourglass of Death, Prime: Purge, Prime: Ridge Reaver,
-    // Prime: Aal's Dominion, at attack speed +20%.
+    // Prime: Aal's Dominion, at attack speed +27%: +20%, and the
+    // +7% of Pilgrim of the Sands, always on (decision 0060, point 6).
     //
-    // 60ths of a second, file frames / speed x 2 / 1.2:
-    //   5493 from `a` to its way out into 5673 (piece 3, frame 18)     147.787 (timing.md)
-    //   5673 from `c`, frame 35 to 60: (2 + 23 / 1.5) x 2 / 1.2          28.889
-    //   5679 from `b`, 56 to 84: (4 / 1.15 + 20 / 1.3 + 4) x 2 / 1.2     38.105
-    //   5666 from `a` to its end: (7 / 1.1 + 2 / 0.7 + 5 / 1.5 + 8 / 1.1 + 18) x 2 / 1.2
-    //     + 31.2 x 2, the last piece not changed by attack speed        125.445
-    //   duration = 340.226 / 60                                         = 5.670 s
+    // 60ths of a second, file frames / speed x 2 / 1.27:
+    //   5493 from `a` to its way out into 5673 (piece 3, frame 18)     139.641 (147.787 at +20%, timing.md)
+    //   5673 from `c`, frame 35 to 60: (2 + 23 / 1.5) x 2 / 1.27         27.297
+    //   5679 from `b`, 56 to 84: (4 / 1.15 + 20 / 1.3 + 4) x 2 / 1.27    36.004
+    //   5666 from `a` to its end: (7 / 1.1 + 2 / 0.7 + 5 / 1.5 + 8 / 1.1 + 18) x 2 / 1.27
+    //     + 31.2 x 2, the last piece not changed by attack speed        121.970
+    //   duration = 324.912 / 60                                         = 5.415 s
     // Damage, every skill with a critical chance of 100%, x 2.795:
     //   5493: 6955 x 2 x 2.795                                          = 38878.45
     //   5673: 8576 x 2 x 2.795 x 265 / 245 (All AP +20)                 = 51853.30
@@ -30,14 +34,45 @@ describe('a class from the game\'s files', () => {
     //   5666: 7218 x 2 x 2.795 x 285 / 245                              = 46936.15
     const result = scoreCombo(own('5493 5673 5679 5666'), data(hashashinFile, 'hashashin-succession'))
     expect(result.steps.map((step) => step.seconds!.toFixed(3))).toEqual([
-      '2.463',
-      '0.481',
-      '0.635',
-      '2.091',
+      '2.327',
+      '0.455',
+      '0.600',
+      '2.033',
     ])
-    expect(result.duration).toBeCloseTo(5.67, 3)
+    expect(result.duration).toBeCloseTo(5.415, 3)
     expect(result.damage).toBeCloseTo(199456.11, 1)
-    expect(Math.round(result.dps!)).toBe(35175)
+    expect(Math.round(result.dps!)).toBe(36833)
+  })
+
+  it('climbs a stacking passive with each skill that sets it off', () => {
+    // Decision 0060, "Worked examples", stacking. Guardian Awakening:
+    // Dragon's Calling gives critical rate +5% a stack for 20 s; Scalding
+    // Thorn (5180) and Infernal Steps (5168) give 2 stacks each, and a skill
+    // does not gain from the stacks of its own use.
+    //   5180, 0 stacks: 4599 x 2 x (1 + 1.795 x 0.63)        = 19599.56
+    //   5168, 2 stacks, its own critical +50%: 1847 x 2 x 2.795 = 10324.73
+    //   5123, 4 stacks: 1548 x (1 + 1.795 x (0.63 + 0.20))   = 3854.29
+    const result = scoreCombo(own('5180 5168 5123'), data(guardianFile, 'guardian-awakening'))
+    expect(result.steps[0].damage).toBeCloseTo(19599.56, 2)
+    expect(result.steps[1].damage).toBeCloseTo(10324.73, 2)
+    expect(result.steps[2].damage).toBeCloseTo(3854.29, 2)
+  })
+
+  it('counts an always-on passive of casting speed as attack speed', () => {
+    // Decision 0060, points 3 and 6. Sage Awakening: Ancients' Wisdom gives
+    // casting speed +10%, always on (class-passives.md), and no attack
+    // speed: 20% + 10% = 30%.
+    const result = scoreCombo(own('6172'), data(sageFile, 'sage-awakening'))
+    expect(result.steps[0].attackSpeed).toBeCloseTo(0.3, 9)
+  })
+
+  it('counts a buff of casting speed from a skill as attack speed', () => {
+    // Decision 0060, point 3. Sorceress Succession has no passive. Prime:
+    // Claws of Darkness IV (4576) gives casting speed +15% for 10 s and no
+    // attack speed, so the skill after it runs at 20% + 15% = 35%.
+    const result = scoreCombo(own('4576 200'), data(sorceressFile, 'sorceress-succession'))
+    expect(result.steps[0].attackSpeed).toBeCloseTo(0.2, 9)
+    expect(result.steps[1].attackSpeed).toBeCloseTo(0.35, 9)
   })
 
   it('counts only the hits landed when the next skill cuts a skill short', () => {

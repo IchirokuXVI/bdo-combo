@@ -8,8 +8,18 @@
   left: 50%;
   bottom: calc(-1 * var(--space-8));
   z-index: 2;
-  translate: -50% 0;
+  // One property: the build joins `translate` with the diamond's `transform` in
+  // the wrong order, which moves the diamond off the middle.
+  transform: translateX(-50%) rotate(45deg);
   background: var(--marker-color, transparent);
   box-shadow: 0 0 0 var(--line-3) var(--color-page);
   visibility: var(--marker-visibility, hidden);
+}
+
+// Its middle is on the line.
+.small {
+  width: var(--space-8);
+  height: var(--space-8);
+  bottom: calc(-1 * var(--space-4));
+  box-shadow: 0 0 0 var(--line-2) var(--color-page);
 }

@@ -338,14 +338,18 @@ default that is a real choice becomes a `proposed` decision. Update
 - something needs a new package, a new game number or a change to an accepted
   decision;
 - a test that is there today would have to be weakened;
-- the attack speed passives of other classes arrive in `main` meanwhile: another
-  session is researching them. Using them is not in this plan.
+- you get to the passives of other classes (A2, "Your stats") and
+  [decision 0060](../specs/decisions/0060-class-passives-in-a-combo.md) is still
+  `proposed`. Their data is in
+  [`class-passives.json`](../docs/research/damage/class-passives.json).
 
 ## Not in this plan
 
 - Importing from Garmoth.
-- Attack speed passives of other classes: their "Used" is too low until then. Say
-  so where the app already says that times are estimates.
+- Counting and showing the passives of other classes, until decision 0060 is
+  `accepted`: their "Used" is too low until then. Say so where the app already says
+  that times are estimates. The owner wants them shown in the Parameters tab; no
+  mock has them.
 - Searching for new combos at 50%.
 - An average for loops that never settle.
 - Reading the values again after the update of 2026-12-31. It does not hold this
