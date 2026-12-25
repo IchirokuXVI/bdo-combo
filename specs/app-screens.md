@@ -1008,6 +1008,8 @@ works it all out.
 | When a buff is given | by the hits that name it; "On use" when no hit does, and "Not known" for crowd control no hit names |
 | Which start shows first | the first that has hits. `continues` is one more start, "Key held" |
 | Attack speed | 0 to +80%, in steps of 1; it stays when another skill opens |
+| How a start is named | "Start 2 of 3"; a skill with one start says "Start 1 of 1", in the tables and on a phone. Owner, 2026-12-25 |
+| Where the page is after a skill is chosen | on a computer the page moves up only until the skill's first panel is 16 px from the top of the window, and not at all when that panel is lower, so the list stays in its place. A short skill beside a filtered list can still move it: the page is then too short. At the top of the page when Skills opens from another page, and on a phone. Back finds the page where it was. Owner, 2026-12-25 |
 | Cancels from | one row for each start of the other skill, "Key held" included; the count is of different skills |
 | After all hits, with no way out there | a dash |
 | Conditions | "Not sure: only while <skill> is not learned", "needs Black Spirit's Rage", "needs stamina"; any other: "needs something we could not read". A cancel that needs several names them all, with a comma between |
