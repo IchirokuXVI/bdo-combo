@@ -3,6 +3,8 @@
 import { expect, test } from 'vitest'
 import { builtRecords, savedFrom } from './builtCombo.ts'
 import { fromSeq } from './comboBuilder.ts'
+import { defaultParameters } from './parameters.ts'
+import { RAGE_TICK, setTick } from './parameterTicks.ts'
 import type { LiveRecord, Making, SavedRecord } from './savedRecords.ts'
 
 let ids = 0
@@ -53,4 +55,21 @@ test('a combo with a grey skill is refused by the save function, not only by the
     loop: false,
   }
   expect(builtRecords(records, broken, choices, at(morning))).toEqual({ refused: 'grey' })
+})
+
+test('a combo that is too fast for the user is saved all the same', () => {
+  // dps-method.md, "Parameters": C1 works up to 50% attack speed. With Black
+  // Spirit's Rage ticked a Succession Ninja has 75%, and Shuriken Malice in
+  // step 12 is not ready. Decision 0058, point 16: it works at some attack
+  // speed, so it can be saved.
+  const first = defaultParameters()
+  const parameters = { ...first, ticks: setTick(first.ticks, RAGE_TICK, true) }
+  const c1 = {
+    class: 'Ninja',
+    spec: 'Succession',
+    steps: fromSeq('BH1 M FB SS HA EM BS FC BM GC SF M ST CT DC MD SM FB RR M EM'),
+    loop: false,
+  }
+  const saved = builtRecords([], c1, choices, at(morning), undefined, parameters)
+  expect('write' in saved && saved.write).toHaveLength(1)
 })
