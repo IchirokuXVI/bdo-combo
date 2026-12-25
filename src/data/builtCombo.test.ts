@@ -58,7 +58,7 @@ test('a combo with a grey skill is refused by the save function, not only by the
 })
 
 test('a combo that is too fast for the user is saved all the same', () => {
-  // dps-method.md, "Parameters": C1 works up to 50% attack speed. With Black
+  // dps-method.md, "Parameters": C1 works up to 43% attack speed. With Black
   // Spirit's Rage ticked a Succession Ninja has 75%, and Shuriken Malice in
   // step 12 is not ready. Decision 0058, point 16: it works at some attack
   // speed, so it can be saved.

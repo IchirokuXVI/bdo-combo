@@ -25,7 +25,7 @@ const NINJA = { folder: 'ninja-succession', skills: file.skills }
 /** Mock 5 and the first worked example of plan 13: Melee AP +20 up for 6 s. */
 const MOCK_5 = 'SS FB RR SF FC BH BM GC SS M'
 const AP_UP = { AP: { up: true, seconds: '6' } }
-/** The community combo: it works up to 50% attack speed (dps-method.md, "Parameters"). */
+/** The community combo: it works up to 43% attack speed (dps-method.md, "Parameters"). */
 const C1_SEQ = 'BH1 M FB SS HA EM BS FC BM GC SF M ST CT DC MD SM FB RR M EM'
 /** The loop of dps-method.md, "Parameters". */
 const LOOP = '~M FB SS HA EM BS FC BM GC SF M ST CT DC MD SM FB RR M EM'
@@ -157,9 +157,9 @@ export const Empty = meta.story({
  * allowed (mock 63). The figures are those of the worked examples of
  * dps-method.md ("Where a combo breaks") at the parameters of a first visit
  * (decision 0058: attack speed 50% in place of 40%), `computed` on
- * 2026-12-24 with `python scripts/research/dps_method.py "<combo>"
- * --parameters --have AP=6`: 102,811 over 5.438 s; broken at step 4, 72,014
- * over 1.672 s; with a wait of 1.328 s, 80,960 over 6.906 s.
+ * 2026-12-25 with `python scripts/research/dps_method.py "<combo>"
+ * --parameters --have AP=6`: 106,924 over 5.229 s; broken at step 4, 74,895
+ * over 1.608 s; with a wait of 1.392 s, 82,760 over 6.756 s.
  */
 export const BuildTheWorkedExample = meta.story({
   name: 'Build the worked example',
@@ -180,26 +180,26 @@ export const BuildTheWorkedExample = meta.story({
     ]) {
       await userEvent.click(row(singles, name))
     }
-    await expect(canvas.getByText('102,811')).toBeVisible()
-    await expect(canvas.getByText('5.44 s')).toBeVisible()
+    await expect(canvas.getByText('106,924')).toBeVisible()
+    await expect(canvas.getByText('5.23 s')).toBeVisible()
 
     await userEvent.click(canvas.getByRole('button', { name: /^9\. Shadow Slash/ }))
     for (let i = 0; i < 5; i++) {
       await userEvent.click(canvas.getByRole('button', { name: 'Earlier' }))
     }
-    await expect(canvas.getByText('72,014')).toBeVisible()
-    await expect(canvas.getByText('1.67 s')).toBeVisible()
+    await expect(canvas.getByText('74,895')).toBeVisible()
+    await expect(canvas.getByText('1.61 s')).toBeVisible()
     await expect(canvas.getByText('3 of 10')).toBeVisible()
     await expect(canvas.getByText('The combo breaks at step 4.')).toBeVisible()
 
     await userEvent.click(canvas.getByRole('switch', { name: 'Allow waits' }))
-    await expect(canvas.getByText('1.3 s')).toBeVisible()
-    await expect(canvas.getByText('80,960')).toBeVisible()
-    await expect(canvas.getByText('6.91 s')).toBeVisible()
+    await expect(canvas.getByText('1.4 s')).toBeVisible()
+    await expect(canvas.getByText('82,760')).toBeVisible()
+    await expect(canvas.getByText('6.76 s')).toBeVisible()
     await expect(canvas.getByText('A wait was added before step 4.')).toBeVisible()
 
     await userEvent.click(canvas.getByRole('button', { name: 'Undo' }))
-    await expect(canvas.getByText('72,014')).toBeVisible()
+    await expect(canvas.getByText('74,895')).toBeVisible()
     await expect(canvas.getByRole('switch', { name: 'Allow waits' })).not.toBeChecked()
   },
 })
@@ -218,7 +218,7 @@ export const ResetAndUndo = meta.story({
 
     await userEvent.click(canvas.getByRole('button', { name: 'Undo' }))
     await expect(canvas.getByRole('button', { name: /^10\. Shuriken Malice/ })).toBeVisible()
-    await expect(canvas.getByText('102,811')).toBeVisible()
+    await expect(canvas.getByText('106,924')).toBeVisible()
     await expect(canvas.getByRole('button', { name: 'Undo' })).toBeDisabled()
   },
 })
@@ -273,9 +273,9 @@ export const LoopStartingUntimed = meta.story({
       canvas.getByRole('button', { name: 'Remove the wait before the loop starts again' }),
     ).toBeVisible()
     await userEvent.click(canvas.getByRole('button', { name: /^2\. Shadow Slash/ }))
-    // 0.179 s at +65%: the 50% of a first visit and the 15% of the loop's own
+    // 0.172 s at +65%: the 50% of a first visit and the 15% of the loop's own
     // buff (`dps_method.py --loop "~SS FB RR SF FC BH BM GC SS M" --parameters --table`).
-    await expect(canvas.getByText(/^Takes 0\.18 s\. Waits \d+\.\d s for the restart$/)).toBeVisible()
+    await expect(canvas.getByText(/^Takes 0\.17 s\. Waits \d+\.\d s for the restart$/)).toBeVisible()
   },
 })
 
@@ -600,8 +600,8 @@ export const OpenedWithUnknownSteps = meta.story({
 
 /**
  * Mocks 98 and 101: the Parameters tab, under the same panel. The figures
- * are those of dps-method.md ("Parameters") at a first visit: 102,392 over
- * 5.438 s, at any attack speed, and no damage, since no AP is typed.
+ * are those of dps-method.md ("Parameters") at a first visit: 106,487 over
+ * 5.229 s, at any attack speed, and no damage, since no AP is typed.
  */
 export const ParametersTabOpen = meta.story({
   name: 'Parameters tab',
@@ -611,8 +611,8 @@ export const ParametersTabOpen = meta.story({
       'aria-selected',
       'true',
     )
-    await expect(canvas.getByText('102,392')).toBeVisible()
-    await expect(canvas.getByText('5.44 s')).toBeVisible()
+    await expect(canvas.getByText('106,487')).toBeVisible()
+    await expect(canvas.getByText('5.23 s')).toBeVisible()
     await expect(canvas.getByText('Any')).toBeVisible()
     await expect(canvas.getByText('Hermesia Castle, 2,220 AP')).toBeVisible()
     await expect(canvas.queryByText('Damage per second')).toBeNull()
@@ -657,27 +657,32 @@ export const ChangeTab = meta.story({
 })
 
 /**
- * A tick in Parameters changes the panel. C1 works up to 50% attack speed
- * (110,910 over 9.120 s). With Black Spirit's Rage ticked the user has 75%:
- * the figures are those at 50% with the Rage up, 117,258 (`dps_method.py C1
- * --parameters --rage --used 50`), and the panel says so. The tick is the
+ * A tick in Parameters changes the panel. C1 works up to 43% attack speed.
+ * With attack speed level 3 the user has 42%, and C1 fits: 109,698
+ * (`dps_method.py C1 --parameters --used 42`). With Black Spirit's Rage
+ * ticked the user has 67%: the figures are those at 43% with the Rage up,
+ * 116,722 (`--rage --used 43`), and the panel says so. The tick is the
  * Parameters tab's own.
  */
 export const ATickChangesTheFigures = meta.story({
   name: 'A tick changes the figures',
-  args: { initial: ninja(C1_SEQ, { up: false }), tab: 'parameters' },
+  args: {
+    initial: ninja(C1_SEQ, { up: false }),
+    parameters: { ...defaultParameters(), attackSpeedLevel: 3 },
+    tab: 'parameters',
+  },
   play: async ({ canvas, userEvent }) => {
-    await expect(canvas.getByText('110,910')).toBeVisible()
+    await expect(canvas.getByText('109,698')).toBeVisible()
     await expect(canvas.queryByText('Too fast for this combo.')).toBeNull()
     await userEvent.click(canvas.getByRole('checkbox', { name: "Black Spirit's Rage" }))
-    await expect(canvas.getByText('117,258')).toBeVisible()
+    await expect(canvas.getByText('116,722')).toBeVisible()
     await expect(canvas.getByText('Too fast for this combo.')).toBeVisible()
   },
 })
 
 /**
  * Mock 112, too fast: C1 with Black Spirit's Rage ticked. The user has 75%,
- * Shuriken Malice in step 12 is not ready, and the figures are for 50%. No
+ * Shuriken Malice in step 12 is not ready, and the figures are for 43%. No
  * step is grey, and the combo can still be saved (decision 0058, points 15
  * and 16).
  */
@@ -688,11 +693,11 @@ export const TooFast = meta.story({
     await expect(canvas.getByText('Too fast for this combo.')).toBeVisible()
     await expect(
       canvas.getByText(
-        'At your 75% attack speed, Shuriken Malice in step 12 is not ready yet. The figures are for 50%.',
+        'At your 75% attack speed, Shuriken Malice in step 12 is not ready yet. The figures are for 43%.',
       ),
     ).toBeVisible()
-    await expect(canvas.getByText('Up to 50%')).toBeVisible()
-    await expect(canvas.getByText('9.12 s')).toBeVisible()
+    await expect(canvas.getByText('Up to 43%')).toBeVisible()
+    await expect(canvas.getByText('9.16 s')).toBeVisible()
     await expect(canvas.queryByText('Skills counted')).toBeNull()
     await expect(canvas.getByRole('button', { name: 'Save combo' })).toBeEnabled()
   },
@@ -706,19 +711,19 @@ export const TooFastOnAPhone = meta.story({
 
 /**
  * Mock 112, a loop: the repeating pass, then the first pass. The figures of
- * dps-method.md ("Parameters"): 65,081 over 14.637 s, the first pass
- * 104,043, at 35% to 50% attack speed.
+ * dps-method.md ("Parameters"): 64,941 over 14.668 s, the first pass
+ * 103,580, at 29% to 43% attack speed.
  */
 export const LoopWithItsFirstPass = meta.story({
   name: 'Loop with its first pass',
   args: { initial: ninja(LOOP, { loop: true }) },
   play: async ({ canvas }) => {
-    await expect(canvas.getByText('65,081')).toBeVisible()
+    await expect(canvas.getByText('64,941')).toBeVisible()
     await expect(canvas.getByText('DPS (%/s), repeating')).toBeVisible()
-    await expect(canvas.getByText('104,043')).toBeVisible()
+    await expect(canvas.getByText('103,580')).toBeVisible()
     await expect(canvas.getByText('DPS (%/s), first pass')).toBeVisible()
-    await expect(canvas.getByText('14.64 s')).toBeVisible()
-    await expect(canvas.getByText('35% to 50%')).toBeVisible()
+    await expect(canvas.getByText('14.67 s')).toBeVisible()
+    await expect(canvas.getByText('29% to 43%')).toBeVisible()
   },
 })
 
@@ -734,16 +739,17 @@ const typedAndChosen = (): Parameters => {
 
 /**
  * Mock 98: with the AP typed and a zone chosen, the damage shows beside the
- * skill percent. C1: 110,910 / 100 x (2,220 - 1,975) x 1.5775 = 428,654 a
- * second (dps-method.md, "Parameters"), and 3,909,333 over its 9.120 s
- * (`dps_method.py C1 --parameters`).
+ * skill percent. C1, at the 43% it works up to:
+ * 110,404 / 100 x (2,220 - 1,975) x 1.5775 = 426,698 a second
+ * (dps-method.md, "Parameters"), and 3,909,333 over its 9.162 s
+ * (`dps_method.py C1 --parameters --used 43`).
  */
 export const DamageShown = meta.story({
   name: 'Damage shown',
   args: { initial: ninja(C1_SEQ, { up: false }), parameters: typedAndChosen() },
   play: async ({ canvas }) => {
-    await expect(canvas.getByText('110,910')).toBeVisible()
-    await expect(canvas.getByText('428,654')).toBeVisible()
+    await expect(canvas.getByText('110,404')).toBeVisible()
+    await expect(canvas.getByText('426,698')).toBeVisible()
     await expect(canvas.getByText('Damage per second')).toBeVisible()
     await expect(canvas.getByText('3,909,333')).toBeVisible()
     await expect(canvas.getByText('Damage of one pass')).toBeVisible()

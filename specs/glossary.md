@@ -1,7 +1,7 @@
 # Glossary
 
 Status: draft
-Last updated: 2026-12-22
+Last updated: 2026-12-24
 
 Terms as this project uses them. Game terms follow in-game tooltips; where a
 community term differs, both are given.
@@ -33,11 +33,10 @@ community term differs, both are given.
 | UI layout | A saved arrangement of the game interface; specs also call it a UI design. Independent of combos; a combo can have several layouts and a layout can serve several combos. See [decision 0009](decisions/0009-combos-and-layouts-many-to-many.md) |
 | Window | The span of time a combo's DPS is measured over |
 | Best frames | The time of a skill use as measured: the second-fastest clean observation of that variant ([decision 0003](decisions/0003-combo-build-rules.md)) |
-| Margin | The factor added to best frames for imprecise play: 1.04, with 1.03 and 1.05 also shown. Best frames × margin are the counted frames |
 | Whole-skill time | The time of a skill played to its end, with nothing cutting it short. Used before a wait and for the last skill of a combo |
 | Wait | A pause inside a combo until the next skill is off cooldown. The skill before it plays in full. Written `~` before the skill; it may be 0 frames |
 | Effect | A buff on the player or a debuff on the target that a skill applies for a set time. What each gives, and what that is worth, is in [`dps-method.md`](dps-method.md) |
 | Class buff | The long buff of a class and spec, about 30 s every 3 minutes (Succession Ninja: Prime: Malicious Cut). The user turns it on for a whole combo |
 | Black Spirit's Rage (BSR) | A buff any class can use when its rage is full. Here always the 100% one; the user turns it on for a whole combo |
-| As played | Frame counts measured from one player's video, with no margin (`times` in `combos.json`). A record only; the app does not use them |
+| As played | Frame counts measured from one player's video (`times` in `combos.json`). A record only; the app does not use them |
 | Input notation | `W A S D` movement keys, `LMB` / `RMB` mouse buttons, `+` pressed together. Tooltips print arrows: ↑ ← ↓ → are W A S D |

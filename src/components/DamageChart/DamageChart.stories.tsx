@@ -31,7 +31,7 @@ export const FocusABar = meta.story({
     const tooltip = canvas.getByRole('tooltip')
     await expect(tooltip).toHaveTextContent('Red Rain')
     await expect(tooltip).toHaveTextContent('96,994% damage')
-    // 71 frames at +65%, the default 50% with Shadow Slash's buff up: 71 x 1.55 / 1.65 x 1.04 / 60.
+    // 71 frames at +58%, the 43% C1 works up to with Shadow Slash's buff up: 71 x 1.55 / 1.58 / 60.
     await expect(tooltip).toHaveTextContent('Takes 1.16 s')
   },
 })

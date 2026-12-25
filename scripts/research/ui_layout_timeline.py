@@ -8,8 +8,8 @@ docs/research/ui-layout/ninja-c1.md and the timelines that
 build_layout_manager.py embeds in bdo-layout-manager.html.
 
 The combo is read by id from docs/research/ninja-succession/combos.json.
-Loops are timed as ninja_loop_search.check times them (counted time = best
-frames x 1.04; at a '~' wait the skill before plays in full, then the loop
+Loops are timed as ninja_loop_search.check times them (a time is best
+frames / 60; at a '~' wait the skill before plays in full, then the loop
 waits until the next skill is ready). Combos (one pass) are timed as
 ninja_combo_search.evaluate times them; their spare cooldown counts only
 reuses inside the pass.
@@ -30,7 +30,7 @@ import research_data as D
 def timeline(cid):
     """{'loop_s', 'steps': [{'n', 'skill', 'start_s'}], 'slack_s', 'uses'}."""
     c = D.combo(cid)
-    sec = lambda f: f * L.M / 60
+    sec = lambda f: f / 60
     if c['kind'] == 'loop':
         items = L.parse(c['seq'].split())
         T, starts, last = 0.0, [], {}

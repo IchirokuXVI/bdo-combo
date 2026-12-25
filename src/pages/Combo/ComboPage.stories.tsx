@@ -36,7 +36,7 @@ import { useSavedPage } from './useSavedPage.ts'
 
 // The parameters of a first visit, given from outside: a story never reads the browser's storage.
 const parameters = defaultParameters()
-// Black Spirit's Rage ticked: attack speed 75%, too fast for C1, which works up to 50%.
+// Black Spirit's Rage ticked: attack speed 75%, too fast for C1, which works up to 43%.
 const withRage: Parameters = { ...parameters, ticks: [...parameters.ticks, RAGE_TICK] }
 // The user gave both their AP and the monster, so damage shows beside `%/s`.
 const withApAndMonster: Parameters = {
@@ -141,16 +141,16 @@ const meta = preview.meta({
 })
 
 /**
- * Mocks 2 and 112, stopped, with the parameters of a first visit: 110,910
- * %/s, 9.12 s, attack speed up to 50%, and "Hermesia Castle, 2,220 AP" under
- * them. No damage: the user gave neither AP nor monster. Every slot in view.
+ * Mocks 2 and 112, stopped, with the parameters of a first visit: 110,404
+ * %/s, 9.16 s, attack speed up to 43%, and "Hermesia Castle, 2,220 AP" under
+ * them. The first visit has 50%, so it says that this is too fast. No damage: the user gave neither AP nor monster. Every slot in view.
  */
 export const C1ComboTab = meta.story({ name: 'C1, Combo tab' })
 
 /**
  * Mock 112: with Black Spirit's Rage ticked the user has 75% attack speed
- * and C1 works up to 50%. The figures, the chart and the steps are those at
- * 50%, and the message names the skill that is not ready.
+ * and C1 works up to 43%. The figures, the chart and the steps are those at
+ * 43%, and the message names the skill that is not ready.
  */
 export const TooFast = meta.story({
   name: 'Too fast for the combo',
@@ -164,7 +164,7 @@ export const TooFastPhone = meta.story({
 })
 
 /**
- * AP typed (2,117, so 2,220 used) and Hermesia Castle chosen: 428,654
+ * AP typed (2,117, so 2,220 used) and Hermesia Castle chosen: 426,698
  * damage a second beside the skill percent (dps-method.md, "Parameters").
  * The chart and the steps stay in `%/s` (decision 0058, point 17).
  */
@@ -311,8 +311,8 @@ const loop = '~M FB SS HA EM BS FC BM GC SF M ST CT DC MD SM FB RR M EM'
 
 /**
  * A loop saved from the builder is scored: the repeating pass first, with
- * its wait back to the start (65,081 %/s over 14.64 s), then its first pass
- * (104,043 %/s), as mock 112. It works from 35% to 50% attack speed.
+ * its wait back to the start (64,941 %/s over 14.67 s), then its first pass
+ * (103,580 %/s), as mock 112. It works from 29% to 43% attack speed.
  */
 export const SavedLoop = meta.story({ name: 'Saved loop', args: built(loop, true) })
 
@@ -365,8 +365,8 @@ export const FullScreenAndBack = meta.story({
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Full screen' }))
     const dialog = canvas.getByRole('dialog', { name: `${c1.layout!.name}, full screen` })
-    // C1 takes 9.12 s at the default parameters (dps-method.md, "Parameters").
-    await expect(dialog).toHaveTextContent('2.40 / 9.12 s')
+    // C1 takes 9.16 s at the default parameters (dps-method.md, "Parameters").
+    await expect(dialog).toHaveTextContent('2.40 / 9.16 s')
     await userEvent.keyboard('{Escape}')
     await expect(canvas.queryByRole('dialog')).toBeNull()
     await expect(canvas.getByRole('button', { name: 'Full screen' })).toHaveFocus()

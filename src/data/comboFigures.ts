@@ -49,7 +49,7 @@ export type ScoredClass = {
  */
 export type BuilderOptions = Pick<
   MethodOptions,
-  'bonus' | 'effectsUp' | 'alwaysOn' | 'timings' | 'margin'
+  'bonus' | 'effectsUp' | 'alwaysOn' | 'timings'
 >
 
 /** The options of `scoreCombo` for these parameters and this class and spec. */
@@ -112,12 +112,12 @@ const speedsCache = new WeakMap<MethodData, Map<string, { speeds: Speeds }>>()
 function speedsOf(combo: ComboInput, data: MethodData, options: MethodOptions): Speeds {
   const byKey = speedsCache.get(data) ?? new Map<string, { speeds: Speeds }>()
   speedsCache.set(data, byKey)
-  const { bonus, effectsUp, alwaysOn, timings, margin, addOns, alwaysOnAddOns } = options
+  const { bonus, effectsUp, alwaysOn, timings, addOns, alwaysOnAddOns } = options
   const key = JSON.stringify([
     combo.seq,
     combo.kind,
     combo.source,
-    { bonus, effectsUp, alwaysOn, timings, margin },
+    { bonus, effectsUp, alwaysOn, timings },
     addOns,
     alwaysOnAddOns?.map(({ kind }) => kind),
   ])

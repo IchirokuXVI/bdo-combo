@@ -80,8 +80,8 @@ export function tooltipFacts(info: SkillInfo | undefined): string | undefined {
 }
 
 /**
- * The text of the selected step in `SelectedSkillBar`: "Takes 0.64 s, cut
- * short by Ghost Claw (0.99 s in full)", or why it has no time. A grey step
+ * The text of the selected step in `SelectedSkillBar`: "Takes 0.62 s, cut
+ * short by Ghost Claw (0.96 s in full)", or why it has no time. A grey step
  * says the time it would take where it stands (mock 21). The last skill of
  * a loop that starts again is cut short by the loop's first skill. A skill
  * before a wait plays in full, so nothing cuts it short. Every time is the

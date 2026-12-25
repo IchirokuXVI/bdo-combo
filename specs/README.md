@@ -86,5 +86,6 @@ Research findings are not specs. They live in
 | [0059](decisions/0059-how-skill-add-ons-count.md) | How skill add-ons count: any skill, tiers, loops, always on | accepted |
 | [0060](decisions/0060-class-passives-in-a-combo.md) | Class passives count in a combo and are shown in Parameters: which, casting speed as attack speed, those that skills set off, stacking | accepted |
 | [0061](decisions/0061-what-the-build-of-parameters-chose.md) | What the build of Parameters chose where decisions and mocks are silent: add-on rows by class, waits, what a tick adds, the first pass, the lowest speed | proposed |
+| [0062](decisions/0062-no-time-margin.md) | No time margin on skill times, for now | accepted |
 
 Template: [decisions/TEMPLATE.md](decisions/TEMPLATE.md)

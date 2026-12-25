@@ -17,7 +17,7 @@ describe('a class from the game\'s files', () => {
   it('scores the worked example of dps-method.md', () => {
     // dps-method.md, "A class from the game's files": Hashashin Succession,
     // Absolute: Hourglass of Death, Prime: Purge, Prime: Ridge Reaver,
-    // Prime: Aal's Dominion, margin 1.04, at attack speed +27%: +20%, and the
+    // Prime: Aal's Dominion, at attack speed +27%: +20%, and the
     // +7% of Pilgrim of the Sands, always on (decision 0060, point 6).
     //
     // 60ths of a second, file frames / speed x 2 / 1.27:
@@ -26,7 +26,7 @@ describe('a class from the game\'s files', () => {
     //   5679 from `b`, 56 to 84: (4 / 1.15 + 20 / 1.3 + 4) x 2 / 1.27    36.004
     //   5666 from `a` to its end: (7 / 1.1 + 2 / 0.7 + 5 / 1.5 + 8 / 1.1 + 18) x 2 / 1.27
     //     + 31.2 x 2, the last piece not changed by attack speed        121.970
-    //   duration = 324.912 x 1.04 / 60                                  = 5.632 s
+    //   duration = 324.912 / 60                                         = 5.415 s
     // Damage, every skill with a critical chance of 100%, x 2.795:
     //   5493: 6955 x 2 x 2.795                                          = 38878.45
     //   5673: 8576 x 2 x 2.795 x 265 / 245 (All AP +20)                 = 51853.30
@@ -34,14 +34,14 @@ describe('a class from the game\'s files', () => {
     //   5666: 7218 x 2 x 2.795 x 285 / 245                              = 46936.15
     const result = scoreCombo(own('5493 5673 5679 5666'), data(hashashinFile, 'hashashin-succession'))
     expect(result.steps.map((step) => step.seconds!.toFixed(3))).toEqual([
-      '2.420',
-      '0.473',
-      '0.624',
-      '2.114',
+      '2.327',
+      '0.455',
+      '0.600',
+      '2.033',
     ])
-    expect(result.duration).toBeCloseTo(5.632, 3)
+    expect(result.duration).toBeCloseTo(5.415, 3)
     expect(result.damage).toBeCloseTo(199456.11, 1)
-    expect(Math.round(result.dps!)).toBe(35416)
+    expect(Math.round(result.dps!)).toBe(36833)
   })
 
   it('climbs a stacking passive with each skill that sets it off', () => {

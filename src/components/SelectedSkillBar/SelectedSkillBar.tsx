@@ -9,7 +9,7 @@ export type SelectedSkillBarProps = {
    * a skill is dragged; none when there is neither.
    */
   title?: string
-  /** How long it takes, such as "Takes 0.64 s, cut short by Ghost Claw (0.99 s in full)". */
+  /** How long it takes, such as "Takes 0.62 s, cut short by Ghost Claw (0.96 s in full)". */
   text?: string
   canEarlier: boolean
   canLater: boolean

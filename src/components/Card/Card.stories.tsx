@@ -82,7 +82,7 @@ export const OnScreenNow = meta.story({
   },
 })
 
-/** C1's real figures, worked out by the app with the default parameters: 110,910 `%/s` over 9.12 s. */
+/** C1's real figures, worked out by the app with the default parameters: 110,404 `%/s` over 9.16 s. */
 export const ComboWithDpsAndDuration = meta.story({
   name: 'Combo with DPS and duration',
   args: { ...ComboWithLayout.input.args, numbers: c1.numbers },

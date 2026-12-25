@@ -1,12 +1,12 @@
 // How figures are written on the screens, so a number reads the same on a
 // card, in the figures, the chart and the table.
 
-/** `104,121`. */
+/** `108,286`. */
 export function wholeNumber(value: number): string {
   return Math.round(value).toLocaleString('en-US')
 }
 
-/** `9.71 s`. */
+/** `9.34 s`. */
 export function seconds(value: number): string {
   return `${value.toFixed(2)} s`
 }

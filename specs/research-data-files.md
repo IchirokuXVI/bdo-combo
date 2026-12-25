@@ -106,10 +106,9 @@ A list, in this order: strings, combos, loops, community combos.
 
 One per class and spec, beside its `combos.json`; a class without one has
 combos with no figures ([decision 0027](decisions/0027-combos-and-layouts-without-skill-data.md)).
-Inputs only: skill damage, counted frames and every combo result are worked
+Inputs only: skill damage, times and every combo result are worked
 out from it with [dps-method.md](dps-method.md). All frames are best frames
-at 60 per second, at the attack speed of `dps-method.md`; the margin is not
-in the file. Field list of decision 0031:
+at 60 per second, at the attack speed of `dps-method.md`. Field list of decision 0031:
 
 | field | required | values |
 |---|---|---|

@@ -207,7 +207,7 @@
    "strings": ["OP1", "ST03", "ST04", "ST06", "ST07", "ST10", "ST01"],
    "seq": "BH1 M FB SS HA EM BS FC BM GC SF M ST CT DC MD SM FB RR M EM",
    "source": "computed: scripts/research/ninja_combo_search.py",
-   "note": "The community combo B1 (S06, S02), retimed with our times and the 4% margin. Opens with OP6, whose first four skills are OP4"
+   "note": "The community combo B1 (S06, S02), retimed with our times. Opens with OP6, whose first four skills are OP4"
   },
   {
    "id": "B1",

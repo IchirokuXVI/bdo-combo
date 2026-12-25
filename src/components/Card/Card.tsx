@@ -3,7 +3,7 @@ import { Message } from '../Message/Message.tsx'
 import styles from './Card.module.scss'
 
 export type CardNumber = {
-  /** The number as shown, such as "104,121" or "9.71 s". */
+  /** The number as shown, such as "108,286" or "9.34 s". */
   value: string
   /** What it counts, such as "DPS (%/s)" or "Skills". */
   label: string
