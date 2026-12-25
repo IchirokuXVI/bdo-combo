@@ -1,0 +1,1349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>135. Timeline, every state</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&amp;family=Barlow:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0;background:#121917}
+button:focus-visible,[tabindex]:focus-visible{outline:2px solid #EEF3EF;outline-offset:2px}
+body{margin:0}
+</style>
+</head>
+<body>
+<div style="width: 100%; box-sizing: border-box; background: #121917; color: #EEF3EF; color-scheme: dark; font: 400 16px/1.5 Barlow, system-ui, sans-serif; padding: 24px 24px 48px; display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; color: #A9B8B0">Not a page of the app: the states of the timeline, as it shows opened under the combo on the Combo tab.</p>
+
+<h2 style="margin: 16px 0 0; font: 600 22px/1.2 'Barlow Condensed', Barlow, sans-serif">A wait in the combo, with "Only skills used more than once" on</h2>
+<div>
+
+<section aria-label="Timeline" style="background: #1C2622; border-radius: 6px; padding: 24px; box-sizing: border-box; color: #EEF3EF; font: 400 16px/1.5 Barlow, system-ui, sans-serif; color-scheme: dark">
+<div style="display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-end; justify-content: space-between">
+
+<div>
+<h2 style="margin: 0; font: 600 22px/1.2 'Barlow Condensed', Barlow, sans-serif">Timeline</h2>
+<p style="margin: 4px 0 0; font-size: 14px; color: #A9B8B0">10 skills, 6.97 s, 79,927 %/s</p>
+</div>
+
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end">
+<div>
+<div style="font-size: 14px; font-weight: 500; margin-bottom: 4px">Show times in</div>
+<div role="group" aria-label="Show times in" style="display: inline-flex; border: 1px solid #6F8279; border-radius: 4px; overflow: hidden">
+<button type="button" aria-pressed="true" style="min-height: 42px; padding: 0 16px; border: 0; font: 500 16px/1 Barlow, sans-serif; cursor: pointer; background: #EEF3EF; color: #121917;">Seconds</button>
+<button type="button" aria-pressed="false" style="min-height: 42px; padding: 0 16px; border: 0; border-left: 1px solid #6F8279; font: 500 16px/1 Barlow, sans-serif; cursor: pointer; background: #121917; color: #EEF3EF;">Frames</button>
+</div>
+</div>
+<div>
+<div style="font-size: 14px; font-weight: 500; margin-bottom: 4px">Zoom</div>
+<div style="display: inline-flex; align-items: center; border: 1px solid #6F8279; border-radius: 4px; background: #121917">
+<button type="button" aria-label="Zoom out" style="width: 44px; height: 42px; border: 0; background: none; color: #EEF3EF; font: 500 22px/1 Barlow, sans-serif; cursor: pointer">−</button>
+<span aria-live="polite" style="min-width: 64px; text-align: center; font: 600 18px/1 'Barlow Condensed', Barlow, sans-serif; font-variant-numeric: tabular-nums">100%</span>
+<button type="button" aria-label="Zoom in" style="width: 44px; height: 42px; border: 0; background: none; color: #EEF3EF; font: 500 22px/1 Barlow, sans-serif; cursor: pointer">+</button>
+</div>
+</div>
+</div>
+
+</div>
+
+
+
+
+<div>
+
+<div role="status" style="margin-top: 16px; display: flex; gap: 12px; align-items: flex-start; border: 1px solid #EEF3EF; border-radius: 4px; padding: 12px 16px">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" style="flex: 0 0 auto; margin-top: 4px"><circle cx="8" cy="8" r="7" fill="none" stroke="#EEF3EF" stroke-width="2"></circle><path d="M8 4V9M8 11V12.5" stroke="#EEF3EF" stroke-width="2"></path></svg>
+<p style="margin: 0"><strong style="font-weight: 600">A wait was added before step 4.</strong> The skill you picked was still on cooldown for 1.3 seconds.</p>
+</div>
+
+
+
+<div style="margin-top: 16px; background: #26332D; border-radius: 6px; padding: 16px; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: flex-start">
+<div style="flex: 1 1 264px; max-width: 264px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; gap: 12px; align-items: center; min-width: 0">
+<img src="../../research/ui-layout/icons/SS.webp" alt="" style="width: 44px; height: 44px; border-radius: 2px; flex: 0 0 auto; ">
+<div style="min-width: 0">
+<div style="font-size: 14px; color: #A9B8B0">Step 4 of 10</div>
+<div style="font: 600 22px/1.2 'Barlow Condensed', Barlow, sans-serif">Shadow Slash</div>
+<div style="font-size: 14px; color: #A9B8B0">Press A/D + LMB</div>
+</div>
+</div>
+<div style="display: flex; gap: 8px">
+<button type="button" style="flex: 1 1 0; min-height: 44px; border: 1px solid #6F8279; border-radius: 4px; background: #121917; color: #EEF3EF; font: 500 16px/1 Barlow, sans-serif; cursor: pointer">Prev. step</button>
+<button type="button" style="flex: 1 1 0; min-height: 44px; border: 1px solid #6F8279; border-radius: 4px; background: #121917; color: #EEF3EF; font: 500 16px/1 Barlow, sans-serif; cursor: pointer">Next step</button>
+</div>
+</div>
+<dl style="margin: 0; flex: 999 1 420px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px 24px">
+
+<div>
+<dt style="font-size: 14px; color: #A9B8B0">Starts at</dt>
+<dd style="margin: 0; font: 600 18px/1.3 'Barlow Condensed', Barlow, sans-serif; font-variant-numeric: tabular-nums">3.00 s</dd>
+<dd style="margin: 0; font-size: 14px; line-height: 1.35; color: #A9B8B0">Frame 180</dd>
+</div>
+
+<div>
+<dt style="font-size: 14px; color: #A9B8B0">Takes</dt>
+<dd style="margin: 0; font: 600 18px/1.3 'Barlow Condensed', Barlow, sans-serif; font-variant-numeric: tabular-nums">0.18 s</dd>
+<dd style="margin: 0; font-size: 14px; line-height: 1.35; color: #A9B8B0">Not cut short</dd>
+</div>
+
+<div>
+<dt style="font-size: 14px; color: #A9B8B0">Attack speed</dt>
+<dd style="margin: 0; font: 600 18px/1.3 'Barlow Condensed', Barlow, sans-serif; font-variant-numeric: tabular-nums">+55%</dd>
+<dd style="margin: 0; font-size: 14px; line-height: 1.35; color: #A9B8B0">With Attack speed +15% up</dd>
+</div>
+
+<div>
+<dt style="font-size: 14px; color: #A9B8B0">Gain from buffs</dt>
+<dd style="margin: 0; font: 600 18px/1.3 'Barlow Condensed', Barlow, sans-serif; font-variant-numeric: tabular-nums">+16.3%</dd>
+<dd style="margin: 0; font-size: 14px; line-height: 1.35; color: #A9B8B0">Attack speed +15%, 7.0 s left. Melee AP +20, 7.2 s left. DP debuff, 7.4 s left</dd>
+</div>
+
+<div>
+<dt style="font-size: 14px; color: #A9B8B0">Damage</dt>
+<dd style="margin: 0; font: 600 18px/1.3 'Barlow Condensed', Barlow, sans-serif; font-variant-numeric: tabular-nums">8,695</dd>
+<dd style="margin: 0; font-size: 14px; line-height: 1.35; color: #A9B8B0">1.56% of the combo</dd>
+</div>
+
+<div>
+<dt style="font-size: 14px; color: #A9B8B0">Skill DPS (%/s)</dt>
+<dd style="margin: 0; font: 600 18px/1.3 'Barlow Condensed', Barlow, sans-serif; font-variant-numeric: tabular-nums">47,430</dd>
+<dd style="margin: 0; font-size: 14px; line-height: 1.35; color: #A9B8B0">Its damage over its own time</dd>
+</div>
+
+<div>
+<dt style="font-size: 14px; color: #A9B8B0">Cooldown</dt>
+<dd style="margin: 0; font: 600 18px/1.3 'Barlow Condensed', Barlow, sans-serif; font-variant-numeric: tabular-nums">3 s</dd>
+<dd style="margin: 0; font-size: 14px; line-height: 1.35; color: #A9B8B0">Ready at 6.00 s. Not used again</dd>
+</div>
+
+<div>
+<dt style="font-size: 14px; color: #A9B8B0">Combo DPS so far (%/s)</dt>
+<dd style="margin: 0; font: 600 18px/1.3 'Barlow Condensed', Barlow, sans-serif; font-variant-numeric: tabular-nums">39,845</dd>
+<dd style="margin: 0; font-size: 14px; line-height: 1.35; color: #A9B8B0">-42.2% from the step before</dd>
+</div>
+
+</dl>
+</div>
+
+
+<div style="margin-top: 16px; display: flex; align-items: flex-start">
+
+<div style="flex: 0 0 auto; width: clamp(120px, 15vw, 200px); font-size: 14px; line-height: 1.3">
+<div style="height: 28px; display: flex; align-items: center; color: #A9B8B0">Seconds</div>
+<div style="height: 100px; box-sizing: border-box; border-top: 1px solid #34443C; padding: 54px 12px 0 0"><div style="font-size: 16px; font-weight: 500">Skills</div><div style="color: #A9B8B0; white-space: nowrap">Press one for its details</div></div>
+<div style="height: 44px; box-sizing: border-box; border-top: 1px solid #34443C; padding-right: 12px; display: flex; align-items: center; font-size: 16px; font-weight: 500; white-space: nowrap">Attack speed</div>
+<div style="height: 44px; box-sizing: border-box; border-top: 1px solid #6F8279; display: flex; align-items: center; font-weight: 500; color: #A9B8B0">Buffs</div>
+
+<div style="height: 40px; box-sizing: border-box; border-top: 1px solid #34443C; padding-right: 12px; display: flex; flex-direction: column; justify-content: center">
+<div style="font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Attack speed +15%</div>
+<div style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #A9B8B0;">Longest gap 3.0 s</div>
+</div>
+
+<div style="height: 40px; box-sizing: border-box; border-top: 1px solid #34443C; padding-right: 12px; display: flex; flex-direction: column; justify-content: center">
+<div style="font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Melee AP +20</div>
+<div style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #A9B8B0;">Longest gap 6.8 s</div>
+</div>
+
+<div style="height: 40px; box-sizing: border-box; border-top: 1px solid #34443C; padding-right: 12px; display: flex; flex-direction: column; justify-content: center">
+<div style="font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">DP debuff</div>
+<div style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #A9B8B0;">Longest gap 4.0 s</div>
+</div>
+
+<div style="height: 44px; box-sizing: border-box; border-top: 1px solid #6F8279; display: flex; align-items: center; font-weight: 500; color: #A9B8B0">Cooldowns</div>
+
+<div style="height: 28px; box-sizing: border-box; border-top: 1px solid #34443C; padding-right: 12px; display: flex; align-items: center; gap: 8px">
+<img src="../../research/ui-layout/icons/SS.webp" alt="" style="width: 20px; height: 20px; border-radius: 2px; flex: 0 0 auto">
+<span style="flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Shadow Slash</span>
+<span style="flex: 0 0 auto; color: #A9B8B0; font-variant-numeric: tabular-nums">3 s</span>
+</div>
+
+<div style="height: 44px; box-sizing: border-box; border-top: 1px solid #6F8279; display: flex; align-items: center; font-weight: 500; color: #A9B8B0">Damage</div>
+<div style="height: 72px; box-sizing: border-box; border-top: 1px solid #34443C; padding-right: 12px; display: flex; flex-direction: column; justify-content: center"><div style="font-weight: 500; white-space: nowrap">Of each skill</div><div style="color: #A9B8B0; white-space: nowrap">Highest 90,653</div></div>
+<div style="height: 64px; box-sizing: border-box; border-top: 1px solid #34443C; padding-right: 12px; display: flex; flex-direction: column; justify-content: center"><div style="font-weight: 500; white-space: nowrap">Combo DPS so far</div><div style="color: #A9B8B0; white-space: nowrap">36,762 to 79,924 %/s</div></div>
+</div>
+
+
+<div tabindex="0" role="group" aria-label="Timeline, scrolls sideways when zoomed" style="flex: 1 1 0; min-width: 0; overflow-x: auto; overflow-y: hidden">
+<div style="position: relative; margin: 0 16px 0 12px; width: calc(100% - 28px); background-image: linear-gradient(90deg, #34443C 1px, rgba(52, 68, 60, 0) 1px); background-size: 12.5000% 100%">
+<div aria-hidden="true" style="position: absolute; top: 28px; bottom: 0; left: 37.500%; width: 2.292%; box-sizing: border-box; border-left: 2px solid #F2A93B; background: rgba(242, 169, 59, 0.14); pointer-events: none; z-index: 1"></div>
+<div aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: 87.087%; width: 2px; background: #EEF3EF; pointer-events: none; z-index: 1"></div>
+
+<div style="position: relative; height: 28px; font-size: 14px; color: #A9B8B0; font-variant-numeric: tabular-nums">
+
+<span style="position: absolute; top: 4px; left: 0.000%; padding-left: 4px; white-space: nowrap">0 s</span>
+
+<span style="position: absolute; top: 4px; left: 12.500%; padding-left: 4px; white-space: nowrap">1 s</span>
+
+<span style="position: absolute; top: 4px; left: 25.000%; padding-left: 4px; white-space: nowrap">2 s</span>
+
+<span style="position: absolute; top: 4px; left: 37.500%; padding-left: 4px; white-space: nowrap">3 s</span>
+
+<span style="position: absolute; top: 4px; left: 50.000%; padding-left: 4px; white-space: nowrap">4 s</span>
+
+<span style="position: absolute; top: 4px; left: 62.500%; padding-left: 4px; white-space: nowrap">5 s</span>
+
+<span style="position: absolute; top: 4px; left: 75.000%; padding-left: 4px; white-space: nowrap">6 s</span>
+
+<span style="position: absolute; top: 4px; left: 87.087%; transform: translateX(-100%); padding-right: 6px; white-space: nowrap; color: #EEF3EF; font-weight: 600">6.97 s</span>
+</div>
+
+<div style="position: relative; height: 100px; box-sizing: border-box; border-top: 1px solid #34443C">
+
+<button type="button" aria-label="Step 1, Shadow Slash, starts at 0.00 s, takes 0.20 s" aria-pressed="false" style="position: absolute; top: 0; height: 99px; left: 0.000%; width: 2.542%; padding: 0; border: 0; background: none; cursor: pointer; z-index: 2">
+
+<img src="../../research/ui-layout/icons/SS.webp" alt="" style="position: absolute; left: 0; top: 30px; width: 24px; height: 24px; max-width: none; border-radius: 2px; box-shadow: 0 0 0 1px #121917; ">
+<span aria-hidden="true" style="position: absolute; left: 0; top: 54px; height: 4px; width: 1px; background: #6F8279"></span>
+
+<span style="position: absolute; left: 0; right: 1px; top: 58px; height: 32px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; overflow: hidden; font: 600 14px/1 'Barlow Condensed', Barlow, sans-serif; color: #121917; background: #A9B8B0;">1</span>
+</button>
+
+<button type="button" aria-label="Step 2, Fatal Blow, starts at 0.20 s, takes 0.18 s" aria-pressed="false" style="position: absolute; top: 0; height: 99px; left: 2.538%; width: 2.292%; padding: 0; border: 0; background: none; cursor: pointer; z-index: 2">
+
+<img src="../../research/ui-layout/icons/FB.webp" alt="" style="position: absolute; left: 0; top: 2px; width: 24px; height: 24px; max-width: none; border-radius: 2px; box-shadow: 0 0 0 1px #121917; ">
+<span aria-hidden="true" style="position: absolute; left: 0; top: 26px; height: 32px; width: 1px; background: #6F8279"></span>
+
+<span style="position: absolute; left: 0; right: 1px; top: 58px; height: 32px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; overflow: hidden; font: 600 14px/1 'Barlow Condensed', Barlow, sans-serif; color: #121917; background: #A9B8B0;">2</span>
+</button>
+
+<button type="button" aria-label="Step 3, Red Rain, starts at 0.39 s, takes 1.33 s" aria-pressed="false" style="position: absolute; top: 0; height: 99px; left: 4.825%; width: 16.583%; padding: 0; border: 0; background: none; cursor: pointer; z-index: 2">
+
+<img src="../../research/ui-layout/icons/RR.webp" alt="" style="position: absolute; left: 0; top: 30px; width: 24px; height: 24px; max-width: none; border-radius: 2px; box-shadow: 0 0 0 1px #121917; ">
+<span aria-hidden="true" style="position: absolute; left: 0; top: 54px; height: 4px; width: 1px; background: #6F8279"></span>
+
+<span style="position: absolute; left: 0; right: 1px; top: 58px; height: 32px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; overflow: hidden; font: 600 14px/1 'Barlow Condensed', Barlow, sans-serif; color: #121917; background: #A9B8B0;">3</span>
+</button>
+
+<button type="button" aria-label="Step 4, Shadow Slash, starts at 3.00 s, takes 0.18 s" aria-pressed="true" style="position: absolute; top: 0; height: 99px; left: 37.500%; width: 2.292%; padding: 0; border: 0; background: none; cursor: pointer; z-index: 2">
+
+<img src="../../research/ui-layout/icons/SS.webp" alt="" style="position: absolute; left: 0; top: 30px; width: 24px; height: 24px; max-width: none; border-radius: 2px; box-shadow: 0 0 0 1px #121917; ">
+<span aria-hidden="true" style="position: absolute; left: 0; top: 54px; height: 4px; width: 1px; background: #6F8279"></span>
+
+<span style="position: absolute; left: 0; right: 1px; top: 58px; height: 32px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; overflow: hidden; font: 600 14px/1 'Barlow Condensed', Barlow, sans-serif; color: #121917; background: #F2A93B;">4</span>
+</button>
+
+<button type="button" aria-label="Step 5, Shuriken Flight, starts at 3.18 s, takes 0.70 s" aria-pressed="false" style="position: absolute; top: 0; height: 99px; left: 39.787%; width: 8.750%; padding: 0; border: 0; background: none; cursor: pointer; z-index: 2">
+
+<img src="../../research/ui-layout/icons/SF.webp" alt="" style="position: absolute; left: 0; top: 2px; width: 24px; height: 24px; max-width: none; border-radius: 2px; box-shadow: 0 0 0 1px #121917; ">
+<span aria-hidden="true" style="position: absolute; left: 0; top: 26px; height: 32px; width: 1px; background: #6F8279"></span>
+
+<span style="position: absolute; left: 0; right: 1px; top: 58px; height: 32px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; overflow: hidden; font: 600 14px/1 'Barlow Condensed', Barlow, sans-serif; color: #121917; background: #A9B8B0;">5</span>
+</button>
+
+<button type="button" aria-label="Step 6, Fox Claw, starts at 3.88 s, takes 0.50 s" aria-pressed="false" style="position: absolute; top: 0; height: 99px; left: 48.538%; width: 6.250%; padding: 0; border: 0; background: none; cursor: pointer; z-index: 2">
+
+<img src="../../research/ui-layout/icons/FC.webp" alt="" style="position: absolute; left: 0; top: 30px; width: 24px; height: 24px; max-width: none; border-radius: 2px; box-shadow: 0 0 0 1px #121917; ">
+<span aria-hidden="true" style="position: absolute; left: 0; top: 54px; height: 4px; width: 1px; background: #6F8279"></span>
+
+<span style="position: absolute; left: 0; right: 1px; top: 58px; height: 32px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; overflow: hidden; font: 600 14px/1 'Barlow Condensed', Barlow, sans-serif; color: #121917; background: #A9B8B0; clip-path: polygon(0 0, 100% 0, 100% 40%, calc(100% - 7px) 100%, 0 100%);">6</span>
+</button>
+
+<button type="button" aria-label="Step 7, Beheading the Dead, starts at 4.38 s, takes 0.87 s" aria-pressed="false" style="position: absolute; top: 0; height: 99px; left: 54.788%; width: 10.833%; padding: 0; border: 0; background: none; cursor: pointer; z-index: 2">
+
+<img src="../../research/ui-layout/icons/BH.webp" alt="" style="position: absolute; left: 0; top: 30px; width: 24px; height: 24px; max-width: none; border-radius: 2px; box-shadow: 0 0 0 1px #121917; ">
+<span aria-hidden="true" style="position: absolute; left: 0; top: 54px; height: 4px; width: 1px; background: #6F8279"></span>
+
+<span style="position: absolute; left: 0; right: 1px; top: 58px; height: 32px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; overflow: hidden; font: 600 14px/1 'Barlow Condensed', Barlow, sans-serif; color: #121917; background: #A9B8B0;">7</span>
+</button>
+
+<button type="button" aria-label="Step 8, Black Moonlight, starts at 5.25 s, takes 0.62 s" aria-pressed="false" style="position: absolute; top: 0; height: 99px; left: 65.625%; width: 7.708%; padding: 0; border: 0; background: none; cursor: pointer; z-index: 2">
+
+<img src="../../research/ui-layout/icons/BM.webp" alt="" style="position: absolute; left: 0; top: 30px; width: 24px; height: 24px; max-width: none; border-radius: 2px; box-shadow: 0 0 0 1px #121917; ">
+<span aria-hidden="true" style="position: absolute; left: 0; top: 54px; height: 4px; width: 1px; background: #6F8279"></span>
+
+<span style="position: absolute; left: 0; right: 1px; top: 58px; height: 32px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; overflow: hidden; font: 600 14px/1 'Barlow Condensed', Barlow, sans-serif; color: #121917; background: #A9B8B0; clip-path: polygon(0 0, 100% 0, 100% 40%, calc(100% - 7px) 100%, 0 100%);">8</span>
+</button>
+
+<button type="button" aria-label="Step 9, Ghost Claw, starts at 5.87 s, takes 0.80 s" aria-pressed="false" style="position: absolute; top: 0; height: 99px; left: 73.338%; width: 10.000%; padding: 0; border: 0; background: none; cursor: pointer; z-index: 2">
+
+<img src="../../research/ui-layout/icons/GC.webp" alt="" style="position: absolute; left: 0; top: 30px; width: 24px; height: 24px; max-width: none; border-radius: 2px; box-shadow: 0 0 0 1px #121917; ">
+<span aria-hidden="true" style="position: absolute; left: 0; top: 54px; height: 4px; width: 1px; background: #6F8279"></span>
+
+<span style="position: absolute; left: 0; right: 1px; top: 58px; height: 32px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; overflow: hidden; font: 600 14px/1 'Barlow Condensed', Barlow, sans-serif; color: #121917; background: #A9B8B0;">9</span>
+</button>
+
+<button type="button" aria-label="Step 10, Shuriken Malice, starts at 6.67 s, takes 0.30 s" aria-pressed="false" style="position: absolute; top: 0; height: 99px; left: 83.337%; width: 3.750%; padding: 0; border: 0; background: none; cursor: pointer; z-index: 2">
+
+<img src="../../research/ui-layout/icons/M.webp" alt="" style="position: absolute; left: 0; top: 30px; width: 24px; height: 24px; max-width: none; border-radius: 2px; box-shadow: 0 0 0 1px #121917; ">
+<span aria-hidden="true" style="position: absolute; left: 0; top: 54px; height: 4px; width: 1px; background: #6F8279"></span>
+
+<span style="position: absolute; left: 0; right: 1px; top: 58px; height: 32px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; overflow: hidden; font: 600 14px/1 'Barlow Condensed', Barlow, sans-serif; color: #121917; background: #A9B8B0;">10</span>
+</button>
+
+
+<div style="position: absolute; top: 58px; height: 32px; left: 21.413%; width: 16.087%; box-sizing: border-box; border: 1px dashed #A9B8B0; background: repeating-linear-gradient(135deg, #34443C 0 4px, #1C2622 4px 8px); display: flex; align-items: center; padding-left: 8px; overflow: hidden; white-space: nowrap; font-size: 14px"><span style="background: #1C2622; padding: 0 4px">Wait 1.29 s</span></div>
+
+
+</div>
+
+
+<div style="position: relative; height: 44px; box-sizing: border-box; border-top: 1px solid #34443C">
+
+<div style="position: absolute; bottom: 0; left: 0.000%; width: 2.538%; height: 10px; box-sizing: border-box; background: #34443C; border-top: 2px solid #A9B8B0; border-right: 1px solid #1C2622"></div>
+<span style="position: absolute; bottom: 10px; left: 0.000%; padding: 0 0 2px 4px; font: 600 14px/1 'Barlow Condensed', Barlow, sans-serif; white-space: nowrap"></span>
+
+<div style="position: absolute; bottom: 0; left: 2.538%; width: 84.550%; height: 22px; box-sizing: border-box; background: #34443C; border-top: 2px solid #A9B8B0; border-right: 1px solid #1C2622"></div>
+<span style="position: absolute; bottom: 22px; left: 2.538%; padding: 0 0 2px 4px; font: 600 14px/1 'Barlow Condensed', Barlow, sans-serif; white-space: nowrap">+40%, then +55%</span>
+
+</div>
+
+<div style="position: relative; height: 44px; box-sizing: border-box; border-top: 1px solid #6F8279">
+<p style="position: sticky; left: 0; z-index: 3; background: #1C2622; display: inline-flex; align-items: center; height: 43px; margin: 0; padding: 0 8px 0 4px; font-size: 14px; color: #A9B8B0; white-space: nowrap">Each lasts 10 s from the start of the skill that applies it. That skill does not gain from it.</p>
+</div>
+
+<div style="position: relative; height: 40px; box-sizing: border-box; border-top: 1px solid #34443C">
+
+<div style="position: absolute; top: 24px; height: 10px; left: 0.000%; width: 100.000%; box-sizing: border-box; background: #6F8279; border-right: 2px dotted #1C2622;"></div>
+
+
+<img src="../../research/ui-layout/icons/SS.webp" alt="" title="Shadow Slash, step 1" style="position: absolute; top: 3px; left: 0.000%; width: 16px; height: 16px; max-width: none; margin-left: 5px; border-radius: 2px">
+<span aria-hidden="true" style="position: absolute; top: 3px; height: 33px; left: 0.000%; width: 3px; background: #EEF3EF"></span>
+
+<img src="../../research/ui-layout/icons/SS.webp" alt="" title="Shadow Slash, step 4" style="position: absolute; top: 3px; left: 37.500%; width: 16px; height: 16px; max-width: none; margin-left: 5px; border-radius: 2px">
+<span aria-hidden="true" style="position: absolute; top: 3px; height: 33px; left: 37.500%; width: 3px; background: #EEF3EF"></span>
+
+<img src="../../research/ui-layout/icons/GC.webp" alt="" title="Ghost Claw, step 9" style="position: absolute; top: 3px; left: 73.338%; width: 16px; height: 16px; max-width: none; margin-left: 5px; border-radius: 2px">
+<span aria-hidden="true" style="position: absolute; top: 3px; height: 33px; left: 73.338%; width: 3px; background: #EEF3EF"></span>
+
+</div>
+
+<div style="position: relative; height: 40px; box-sizing: border-box; border-top: 1px solid #34443C">
+
+<div style="position: absolute; top: 24px; height: 10px; left: 2.538%; width: 97.462%; box-sizing: border-box; background: #6F8279; border-right: 2px dotted #1C2622;"></div>
+
+
+<img src="../../research/ui-layout/icons/FB.webp" alt="" title="Fatal Blow, step 2" style="position: absolute; top: 3px; left: 2.538%; width: 16px; height: 16px; max-width: none; margin-left: 5px; border-radius: 2px">
+<span aria-hidden="true" style="position: absolute; top: 3px; height: 33px; left: 2.538%; width: 3px; background: #EEF3EF"></span>
+
+</div>
+
+<div style="position: relative; height: 40px; box-sizing: border-box; border-top: 1px solid #34443C">
+
+<div style="position: absolute; top: 24px; height: 10px; left: 4.825%; width: 95.175%; box-sizing: border-box; background: #6F8279; border-right: 2px dotted #1C2622;"></div>
+
+
+<img src="../../research/ui-layout/icons/RR.webp" alt="" title="Red Rain, step 3" style="position: absolute; top: 3px; left: 4.825%; width: 16px; height: 16px; max-width: none; margin-left: 5px; border-radius: 2px">
+<span aria-hidden="true" style="position: absolute; top: 3px; height: 33px; left: 4.825%; width: 3px; background: #EEF3EF"></span>
+
+<img src="../../research/ui-layout/icons/BH.webp" alt="" title="Beheading the Dead, step 7" style="position: absolute; top: 3px; left: 54.788%; width: 16px; height: 16px; max-width: none; margin-left: 5px; border-radius: 2px">
+<span aria-hidden="true" style="position: absolute; top: 3px; height: 33px; left: 54.788%; width: 3px; background: #EEF3EF"></span>
+
+</div>
+
+
+<div style="position: relative; height: 44px; box-sizing: border-box; border-top: 1px solid #6F8279">
+<div style="position: sticky; left: 0; z-index: 3; background: #1C2622; display: inline-flex; align-items: center; gap: 24px; height: 43px; padding: 0 8px 0 4px; white-space: nowrap">
+<button type="button" role="switch" aria-checked="true" style="display: inline-flex; align-items: center; gap: 8px; min-height: 43px; padding: 0; border: 0; background: none; color: #EEF3EF; font: 400 14px/1 Barlow, sans-serif; cursor: pointer">
+<span aria-hidden="true" style="position: relative; width: 44px; height: 24px; box-sizing: border-box; border-radius: 12px; background: #F2A93B; border: 1px solid #F2A93B;"><span style="position: absolute; top: 2px; width: 18px; height: 18px; border-radius: 9px; left: 22px; background: #121917;"></span></span>Only skills used more than once</button>
+<span style="font-size: 14px; color: #A9B8B0">Closest: Shadow Slash is ready 0.00 s before step 4.</span>
+</div>
+</div>
+
+<div style="position: relative; height: 28px; box-sizing: border-box; border-top: 1px solid #34443C">
+
+
+<div style="position: absolute; top: 9px; height: 10px; left: 0.000%; width: 37.500%; box-sizing: border-box; background: #6F8279; "></div>
+<span aria-hidden="true" style="position: absolute; top: 4px; height: 20px; left: 0.000%; width: 3px; background: #EEF3EF;"></span>
+
+<div style="position: absolute; top: 9px; height: 10px; left: 37.500%; width: 37.500%; box-sizing: border-box; background: #6F8279; "></div>
+<span aria-hidden="true" style="position: absolute; top: 4px; height: 20px; left: 37.500%; width: 3px; background: #EEF3EF;"></span>
+
+</div>
+
+
+<div style="position: relative; height: 44px; box-sizing: border-box; border-top: 1px solid #6F8279">
+<p style="position: sticky; left: 0; z-index: 3; background: #1C2622; display: inline-flex; align-items: center; height: 43px; margin: 0; padding: 0 8px 0 4px; font-size: 14px; color: #A9B8B0; white-space: nowrap">With the buffs that are up. A bar is as wide as the skill's time and as high as its damage.</p>
+</div>
+<div style="position: relative; height: 72px; box-sizing: border-box; border-top: 1px solid #34443C">
+
+<div style="position: absolute; bottom: 0; left: 0.000%; width: 2.542%; height: 5px; box-sizing: border-box; border-right: 1px solid #121917; background: #6F8279;"></div>
+
+<div style="position: absolute; bottom: 0; left: 2.538%; width: 2.292%; height: 14px; box-sizing: border-box; border-right: 1px solid #121917; background: #6F8279;"></div>
+
+<div style="position: absolute; bottom: 0; left: 4.825%; width: 16.583%; height: 62px; box-sizing: border-box; border-right: 1px solid #121917; background: #6F8279;"></div>
+
+<div style="position: absolute; bottom: 0; left: 37.500%; width: 2.292%; height: 6px; box-sizing: border-box; border-right: 1px solid #121917; background: #F2A93B;"></div>
+
+<div style="position: absolute; bottom: 0; left: 39.787%; width: 8.750%; height: 60px; box-sizing: border-box; border-right: 1px solid #121917; background: #6F8279;"></div>
+
+<div style="position: absolute; bottom: 0; left: 48.538%; width: 6.250%; height: 35px; box-sizing: border-box; border-right: 1px solid #121917; background: #6F8279;"></div>
+
+<div style="position: absolute; bottom: 0; left: 54.788%; width: 10.833%; height: 61px; box-sizing: border-box; border-right: 1px solid #121917; background: #6F8279;"></div>
+
+<div style="position: absolute; bottom: 0; left: 65.625%; width: 7.708%; height: 62px; box-sizing: border-box; border-right: 1px solid #121917; background: #6F8279;"></div>
+
+<div style="position: absolute; bottom: 0; left: 73.338%; width: 10.000%; height: 56px; box-sizing: border-box; border-right: 1px solid #121917; background: #6F8279;"></div>
+
+<div style="position: absolute; bottom: 0; left: 83.337%; width: 3.750%; height: 20px; box-sizing: border-box; border-right: 1px solid #121917; background: #6F8279;"></div>
+
+</div>
+<div style="position: relative; height: 64px; box-sizing: border-box; border-top: 1px solid #34443C">
+<svg role="img" aria-label="Combo DPS so far, ending at 79,927 percent per second" viewBox="0 0 8 100" preserveAspectRatio="none" style="position: absolute; left: 0; top: 0; width: 100%; height: 63px; overflow: visible"><polyline points="0.203,88.0 0.386,46.8 1.713,50.7 3.183,84.4 3.883,66.4 4.383,60.2 5.250,52.3 5.867,42.7 6.667,39.0 6.967,38.0" fill="none" stroke="#EEF3EF" stroke-width="2" vector-effect="non-scaling-stroke"></polyline></svg>
+<span style="position: absolute; left: 37.500%; top: 4px; padding-left: 8px; font: 600 14px/1 'Barlow Condensed', Barlow, sans-serif; white-space: nowrap; z-index: 2">39,845</span>
+</div>
+
+</div>
+</div>
+</div>
+
+
+<ul aria-label="How to read it" style="list-style: none; margin: 16px 0 0; padding: 12px 0 0; border-top: 1px solid #34443C; display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 14px; color: #A9B8B0">
+<li style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 28px; height: 14px; background: #A9B8B0; clip-path: polygon(0 0, 100% 0, 100% 40%, calc(100% - 7px) 100%, 0 100%)"></span>Cut short by the next skill</li>
+<li style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 28px; height: 6px; box-sizing: border-box; border: 1px dashed #EEF3EF; border-top: 0"></span>Its time in full</li>
+<li style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 28px; height: 14px; box-sizing: border-box; border: 1px dashed #A9B8B0; background: repeating-linear-gradient(135deg, #34443C 0 4px, #1C2622 4px 8px)"></span>Wait</li>
+<li style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 28px; height: 14px; box-sizing: border-box; border: 1px dashed #6F8279"></span>Not counted</li>
+<li style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 3px; height: 16px; background: #EEF3EF"></span>A skill is used</li>
+<li style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 28px; border-top: 2px dotted #A9B8B0"></span>Ready, not used yet</li>
+<li style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 2px; height: 16px; background: #F2A93B"></span>Selected step</li>
+</ul>
+
+</div>
+
+</section>
+</div>
+
+<h2 style="margin: 16px 0 0; font: 600 22px/1.2 'Barlow Condensed', Barlow, sans-serif">A combo that breaks: the skills after the break are not counted</h2>
+<div>
+
+<section aria-label="Timeline" style="background: #1C2622; border-radius: 6px; padding: 24px; box-sizing: border-box; color: #EEF3EF; font: 400 16px/1.5 Barlow, system-ui, sans-serif; color-scheme: dark">
+<div style="display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-end; justify-content: space-between">
+
+<div>
+<h2 style="margin: 0; font: 600 22px/1.2 'Barlow Condensed', Barlow, sans-serif">Timeline</h2>
+<p style="margin: 4px 0 0; font-size: 14px; color: #A9B8B0">3 of 10 skills counted, 1.71 s, 68,970 %/s</p>
+</div>
+
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end">
+<div>
+<div style="font-size: 14px; font-weight: 500; margin-bottom: 4px">Show times in</div>
+<div role="group" aria-label="Show times in" style="display: inline-flex; border: 1px solid #6F8279; border-radius: 4px; overflow: hidden">
+<button type="button" aria-pressed="true" style="min-height: 42px; padding: 0 16px; border: 0; font: 500 16px/1 Barlow, sans-serif; cursor: pointer; background: #EEF3EF; color: #121917;">Seconds</button>
+<button type="button" aria-pressed="false" style="min-height: 42px; padding: 0 16px; border: 0; border-left: 1px solid #6F8279; font: 500 16px/1 Barlow, sans-serif; cursor: pointer; background: #121917; color: #EEF3EF;">Frames</button>
+</div>
+</div>
+<div>
+<div style="font-size: 14px; font-weight: 500; margin-bottom: 4px">Zoom</div>
+<div style="display: inline-flex; align-items: center; border: 1px solid #6F8279; border-radius: 4px; background: #121917">
+<button type="button" aria-label="Zoom out" style="width: 44px; height: 42px; border: 0; background: none; color: #EEF3EF; font: 500 22px/1 Barlow, sans-serif; cursor: pointer">−</button>
+<span aria-live="polite" style="min-width: 64px; text-align: center; font: 600 18px/1 'Barlow Condensed', Barlow, sans-serif; font-variant-numeric: tabular-nums">100%</span>
+<button type="button" aria-label="Zoom in" style="width: 44px; height: 42px; border: 0; background: none; color: #EEF3EF; font: 500 22px/1 Barlow, sans-serif; cursor: pointer">+</button>
+</div>
+</div>
+</div>
+
+</div>
+
+
+
+
+<div>
+
+<div role="status" style="margin-top: 16px; display: flex; gap: 12px; align-items: flex-start; border: 1px solid #EEF3EF; border-radius: 4px; padding: 12px 16px">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" style="flex: 0 0 auto; margin-top: 4px"><circle cx="8" cy="8" r="7" fill="none" stroke="#EEF3EF" stroke-width="2"></circle><path d="M8 4V9M8 11V12.5" stroke="#EEF3EF" stroke-width="2"></path></svg>
+<p style="margin: 0"><strong style="font-weight: 600">Shadow Slash is used again before it is ready.</strong> It is ready in 1.4 s. Steps 4 to 10 are not counted.</p>
+</div>
+
+
+
+<div style="margin-top: 16px; background: #26332D; border-radius: 6px; padding: 16px; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: flex-start">
+<div style="flex: 1 1 264px; max-width: 264px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; gap: 12px; align-items: center; min-width: 0">
+<img src="../../research/ui-layout/icons/SS.webp" alt="" style="width: 44px; height: 44px; border-radius: 2px; flex: 0 0 auto; filter: grayscale(1); opacity: 0.6;">
+<div style="min-width: 0">
+<div style="font-size: 14px; color: #A9B8B0">Step 4 of 10</div>
+<div style="font: 600 22px/1.2 'Barlow Condensed', Barlow, sans-serif">Shadow Slash</div>
+<div style="font-size: 14px; color: #A9B8B0">Press A/D + LMB</div>
+</div>
+</div>
+<div style="display: flex; gap: 8px">
+<button type="button" style="flex: 1 1 0; min-height: 44px; border: 1px solid #6F8279; border-radius: 4px; background: #121917; color: #EEF3EF; font: 500 16px/1 Barlow, sans-serif; cursor: pointer">Prev. step</button>
+<button type="button" style="flex: 1 1 0; min-height: 44px; border: 1px solid #6F8279; border-radius: 4px; background: #121917; color: #EEF3EF; font: 500 16px/1 Barlow, sans-serif; cursor: pointer">Next step</button>
+</div>
+</div>
+<dl style="margin: 0; flex: 999 1 420px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px 24px">
+
+<div>
+<dt style="font-size: 14px; color: #A9B8B0">Counted</dt>
+<dd style="margin: 0; font: 600 18px/1.3 'Barlow Condensed', Barlow, sans-serif; font-variant-numeric: tabular-nums">No</dd>
+<dd style="margin: 0; font-size: 14px; line-height: 1.35; color: #A9B8B0">Still on cooldown: ready in 1.4 s</dd>
+</div>
+
+<div>
+<dt style="font-size: 14px; color: #A9B8B0">Would take</dt>
+<dd style="margin: 0; font: 600 18px/1.3 'Barlow Condensed', Barlow, sans-serif; font-variant-numeric: tabular-nums">0.18 s</dd>
+<dd style="margin: 0; font-size: 14px; line-height: 1.35; color: #A9B8B0">Where it stands now</dd>
+</div>
+
+<div>
+<dt style="font-size: 14px; color: #A9B8B0">Cooldown</dt>
+<dd style="margin: 0; font: 600 18px/1.3 'Barlow Condensed', Barlow, sans-serif; font-variant-numeric: tabular-nums">3 s</dd>
+<dd style="margin: 0; font-size: 14px; line-height: 1.35; color: #A9B8B0"></dd>
+</div>
+
+<div>
+<dt style="font-size: 14px; color: #A9B8B0">Damage</dt>
+<dd style="margin: 0; font: 600 18px/1.3 'Barlow Condensed', Barlow, sans-serif; font-variant-numeric: tabular-nums">None</dd>
+<dd style="margin: 0; font-size: 14px; line-height: 1.35; color: #A9B8B0">It adds no time and no damage</dd>
+</div>
+
+</dl>
+</div>
+
+
+<div style="margin-top: 16px; display: flex; align-items: flex-start">
+
+<div style="flex: 0 0 auto; width: clamp(120px, 15vw, 200px); font-size: 14px; line-height: 1.3">
+<div style="height: 28px; display: flex; align-items: center; color: #A9B8B0">Seconds</div>
+<div style="height: 100px; box-sizing: border-box; border-top: 1px solid #34443C; padding: 54px 12px 0 0"><div style="font-size: 16px; font-weight: 500">Skills</div><div style="color: #A9B8B0; white-space: nowrap">Press one for its details</div></div>
+<div style="height: 44px; box-sizing: border-box; border-top: 1px solid #34443C; padding-right: 12px; display: flex; align-items: center; font-size: 16px; font-weight: 500; white-space: nowrap">Attack speed</div>
+<div style="height: 44px; box-sizing: border-box; border-top: 1px solid #6F8279; display: flex; align-items: center; font-weight: 500; color: #A9B8B0">Buffs</div>
+
+<div style="height: 40px; box-sizing: border-box; border-top: 1px solid #34443C; padding-right: 12px; display: flex; flex-direction: column; justify-content: center">
+<div style="font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Attack speed +15%</div>
+<div style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #A9B8B0;">Longest gap 1.7 s</div>
+</div>
+
+<div style="height: 40px; box-sizing: border-box; border-top: 1px solid #34443C; padding-right: 12px; display: flex; flex-direction: column; justify-content: center">
+<div style="font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Melee AP +20</div>
+<div style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #A9B8B0;">Longest gap 1.5 s</div>
+</div>
+
+<div style="height: 40px; box-sizing: border-box; border-top: 1px solid #34443C; padding-right: 12px; display: flex; flex-direction: column; justify-content: center">
+<div style="font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">DP debuff</div>
+<div style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #A9B8B0;">Longest gap 1.3 s</div>
+</div>
+
+<div style="height: 44px; box-sizing: border-box; border-top: 1px solid #6F8279; display: flex; align-items: center; font-weight: 500; color: #A9B8B0">Cooldowns</div>
+
+<div style="height: 28px; box-sizing: border-box; border-top: 1px solid #34443C; padding-right: 12px; display: flex; align-items: center; gap: 8px">
+<img src="../../research/ui-layout/icons/SS.webp" alt="" style="width: 20px; height: 20px; border-radius: 2px; flex: 0 0 auto">
+<span style="flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Shadow Slash</span>
+<span style="flex: 0 0 auto; color: #A9B8B0; font-variant-numeric: tabular-nums">3 s</span>
+</div>
+
+<div style="height: 28px; box-sizing: border-box; border-top: 1px solid #34443C; padding-right: 12px; display: flex; align-items: center; gap: 8px">
+<img src="../../research/ui-layout/icons/FB.webp" alt="" style="width: 20px; height: 20px; border-radius: 2px; flex: 0 0 auto">
+<span style="flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Fatal Blow</span>
+<span style="flex: 0 0 auto; color: #A9B8B0; font-variant-numeric: tabular-nums">6 s</span>
+</div>
+
+<div style="height: 28px; box-sizing: border-box; border-top: 1px solid #34443C; padding-right: 12px; display: flex; align-items: center; gap: 8px">
+<img src="../../research/ui-layout/icons/RR.webp" alt="" style="width: 20px; height: 20px; border-radius: 2px; flex: 0 0 auto">
+<span style="flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Red Rain</span>
+<span style="flex: 0 0 auto; color: #A9B8B0; font-variant-numeric: tabular-nums">8 s</span>
+</div>
+
+<div style="height: 44px; box-sizing: border-box; border-top: 1px solid #6F8279; display: flex; align-items: center; font-weight: 500; color: #A9B8B0">Damage</div>
+<div style="height: 72px; box-sizing: border-box; border-top: 1px solid #34443C; padding-right: 12px; display: flex; flex-direction: column; justify-content: center"><div style="font-weight: 500; white-space: nowrap">Of each skill</div><div style="color: #A9B8B0; white-space: nowrap">Highest 90,187</div></div>
+<div style="height: 64px; box-sizing: border-box; border-top: 1px solid #34443C; padding-right: 12px; display: flex; flex-direction: column; justify-content: center"><div style="font-weight: 500; white-space: nowrap">Combo DPS so far</div><div style="color: #A9B8B0; white-space: nowrap">36,762 to 72,364 %/s</div></div>
+</div>
+
+
+<div tabindex="0" role="group" aria-label="Timeline, scrolls sideways when zoomed" style="flex: 1 1 0; min-width: 0; overflow-x: auto; overflow-y: hidden">
+<div style="position: relative; margin: 0 16px 0 12px; width: calc(100% - 28px); background-image: linear-gradient(90deg, #34443C 1px, rgba(52, 68, 60, 0) 1px); background-size: 16.6667% 100%">
+<div aria-hidden="true" style="position: absolute; top: 28px; bottom: 0; left: 28.550%; width: 3.056%; box-sizing: border-box; border-left: 2px solid #F2A93B; background: rgba(242, 169, 59, 0.14); pointer-events: none; z-index: 1"></div>
+<div aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: 28.550%; width: 2px; background: #EEF3EF; pointer-events: none; z-index: 1"></div>
+
+<div style="position: relative; height: 28px; font-size: 14px; color: #A9B8B0; font-variant-numeric: tabular-nums">
+
+<span style="position: absolute; top: 4px; left: 0.000%; padding-left: 4px; white-space: nowrap">0 s</span>
+
+<span style="position: absolute; top: 4px; left: 33.333%; padding-left: 4px; white-space: nowrap">2 s</span>
+
+<span style="position: absolute; top: 4px; left: 50.000%; padding-left: 4px; white-space: nowrap">3 s</span>
+
+<span style="position: absolute; top: 4px; left: 66.667%; padding-left: 4px; white-space: nowrap">4 s</span>
+
+<span style="position: absolute; top: 4px; left: 83.333%; padding-left: 4px; white-space: nowrap">5 s</span>
+
+<span style="position: absolute; top: 4px; left: 28.550%; transform: translateX(-100%); padding-right: 6px; white-space: nowrap; color: #EEF3EF; font-weight: 600">Counted to 1.71 s</span>
+</div>
+
+<div style="position: relative; height: 100px; box-sizing: border-box; border-top: 1px solid #34443C">
+
+<button type="button" aria-label="Step 1, Shadow Slash, starts at 0.00 s, takes 0.20 s" aria-pressed="false" style="position: absolute; top: 0; height: 99px; left: 0.000%; width: 3.389%; padding: 0; border: 0; background: none; cursor: pointer; z-index: 2">
+
+<img src="../../research/ui-layout/icons/SS.webp" alt="" style="position: absolute; left: 0; top: 30px; width: 24px; height: 24px; max-width: none; border-radius: 2px; box-shadow: 0 0 0 1px #121917; ">
+<span aria-hidden="true" style="position: absolute; left: 0; top: 54px; height: 4px; width: 1px; background: #6F8279"></span>
+
+<span style="position: absolute; left: 0; right: 1px; top: 58px; height: 32px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; overflow: hidden; font: 600 14px/1 'Barlow Condensed', Barlow, sans-serif; color: #121917; background: #A9B8B0;">1</span>
+</button>
+
+<button type="button" aria-label="Step 2, Fatal Blow, starts at 0.20 s, takes 0.18 s" aria-pressed="false" style="position: absolute; top: 0; height: 99px; left: 3.383%; width: 3.056%; padding: 0; border: 0; background: none; cursor: pointer; z-index: 2">
+
+<img src="../../research/ui-layout/icons/FB.webp" alt="" style="position: absolute; left: 0; top: 30px; width: 24px; height: 24px; max-width: none; border-radius: 2px; box-shadow: 0 0 0 1px #121917; ">
+<span aria-hidden="true" style="position: absolute; left: 0; top: 54px; height: 4px; width: 1px; background: #6F8279"></span>
+
+<span style="position: absolute; left: 0; right: 1px; top: 58px; height: 32px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; overflow: hidden; font: 600 14px/1 'Barlow Condensed', Barlow, sans-serif; color: #121917; background: #A9B8B0;">2</span>
+</button>
+
+<button type="button" aria-label="Step 3, Red Rain, starts at 0.39 s, takes 1.33 s" aria-pressed="false" style="position: absolute; top: 0; height: 99px; left: 6.433%; width: 22.111%; padding: 0; border: 0; background: none; cursor: pointer; z-index: 2">
+
+<img src="../../research/ui-layout/icons/RR.webp" alt="" style="position: absolute; left: 0; top: 30px; width: 24px; height: 24px; max-width: none; border-radius: 2px; box-shadow: 0 0 0 1px #121917; ">
+<span aria-hidden="true" style="position: absolute; left: 0; top: 54px; height: 4px; width: 1px; background: #6F8279"></span>
+
+<span style="position: absolute; left: 0; right: 1px; top: 58px; height: 32px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; overflow: hidden; font: 600 14px/1 'Barlow Condensed', Barlow, sans-serif; color: #121917; background: #A9B8B0;">3</span>
+</button>
+
+<button type="button" aria-label="Step 4, Shadow Slash, starts at 1.71 s, takes 0.18 s, not counted" aria-pressed="true" style="position: absolute; top: 0; height: 99px; left: 28.550%; width: 3.056%; padding: 0; border: 0; background: none; cursor: pointer; z-index: 2">
+
+<img src="../../research/ui-layout/icons/SS.webp" alt="" style="position: absolute; left: 0; top: 30px; width: 24px; height: 24px; max-width: none; border-radius: 2px; box-shadow: 0 0 0 1px #121917; filter: grayscale(1); opacity: 0.6;">
+<span aria-hidden="true" style="position: absolute; left: 0; top: 54px; height: 4px; width: 1px; background: #6F8279"></span>
+
+<span style="position: absolute; left: 0; right: 1px; top: 58px; height: 32px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; overflow: hidden; font: 600 14px/1 'Barlow Condensed', Barlow, sans-serif; color: #121917; background: #1C2622; border: 1px dashed #6F8279; color: #A9B8B0;">4</span>
+</button>
+
+<button type="button" aria-label="Step 5, Shuriken Flight, starts at 1.90 s, takes 0.70 s, not counted" aria-pressed="false" style="position: absolute; top: 0; height: 99px; left: 31.600%; width: 11.667%; padding: 0; border: 0; background: none; cursor: pointer; z-index: 2">
+
+<img src="../../research/ui-layout/icons/SF.webp" alt="" style="position: absolute; left: 0; top: 30px; width: 24px; height: 24px; max-width: none; border-radius: 2px; box-shadow: 0 0 0 1px #121917; filter: grayscale(1); opacity: 0.6;">
+<span aria-hidden="true" style="position: absolute; left: 0; top: 54px; height: 4px; width: 1px; background: #6F8279"></span>
+
+<span style="position: absolute; left: 0; right: 1px; top: 58px; height: 32px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; overflow: hidden; font: 600 14px/1 'Barlow Condensed', Barlow, sans-serif; color: #121917; background: #1C2622; border: 1px dashed #6F8279; color: #A9B8B0;">5</span>
+</button>
+
+<button type="button" aria-label="Step 6, Fox Claw, starts at 2.60 s, takes 0.50 s, not counted" aria-pressed="false" style="position: absolute; top: 0; height: 99px; left: 43.267%; width: 8.333%; padding: 0; border: 0; background: none; cursor: pointer; z-index: 2">
+
+<img src="../../research/ui-layout/icons/FC.webp" alt="" style="position: absolute; left: 0; top: 30px; width: 24px; height: 24px; max-width: none; border-radius: 2px; box-shadow: 0 0 0 1px #121917; filter: grayscale(1); opacity: 0.6;">
+<span aria-hidden="true" style="position: absolute; left: 0; top: 54px; height: 4px; width: 1px; background: #6F8279"></span>
+
+<span style="position: absolute; left: 0; right: 1px; top: 58px; height: 32px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; overflow: hidden; font: 600 14px/1 'Barlow Condensed', Barlow, sans-serif; color: #121917; background: #1C2622; border: 1px dashed #6F8279; color: #A9B8B0;">6</span>
+</button>
+
+<button type="button" aria-label="Step 7, Beheading the Dead, starts at 3.10 s, takes 0.87 s, not counted" aria-pressed="false" style="position: absolute; top: 0; height: 99px; left: 51.600%; width: 14.444%; padding: 0; border: 0; background: none; cursor: pointer; z-index: 2">
+
+<img src="../../research/ui-layout/icons/BH.webp" alt="" style="position: absolute; left: 0; top: 30px; width: 24px; height: 24px; max-width: none; border-radius: 2px; box-shadow: 0 0 0 1px #121917; filter: grayscale(1); opacity: 0.6;">
+<span aria-hidden="true" style="position: absolute; left: 0; top: 54px; height: 4px; width: 1px; background: #6F8279"></span>
+
+<span style="position: absolute; left: 0; right: 1px; top: 58px; height: 32px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; overflow: hidden; font: 600 14px/1 'Barlow Condensed', Barlow, sans-serif; color: #121917; background: #1C2622; border: 1px dashed #6F8279; color: #A9B8B0;">7</span>
+</button>
+
+<button type="button" aria-label="Step 8, Black Moonlight, starts at 3.96 s, takes 0.62 s, not counted" aria-pressed="false" style="position: absolute; top: 0; height: 99px; left: 66.050%; width: 10.278%; padding: 0; border: 0; background: none; cursor: pointer; z-index: 2">
+
+<img src="../../research/ui-layout/icons/BM.webp" alt="" style="position: absolute; left: 0; top: 30px; width: 24px; height: 24px; max-width: none; border-radius: 2px; box-shadow: 0 0 0 1px #121917; filter: grayscale(1); opacity: 0.6;">
+<span aria-hidden="true" style="position: absolute; left: 0; top: 54px; height: 4px; width: 1px; background: #6F8279"></span>
+
+<span style="position: absolute; left: 0; right: 1px; top: 58px; height: 32px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; overflow: hidden; font: 600 14px/1 'Barlow Condensed', Barlow, sans-serif; color: #121917; background: #1C2622; border: 1px dashed #6F8279; color: #A9B8B0;">8</span>
+</button>
+
+<button type="button" aria-label="Step 9, Ghost Claw, starts at 4.58 s, takes 0.80 s, not counted" aria-pressed="false" style="position: absolute; top: 0; height: 99px; left: 76.333%; width: 13.333%; padding: 0; border: 0; background: none; cursor: pointer; z-index: 2">
+
+<img src="../../research/ui-layout/icons/GC.webp" alt="" style="position: absolute; left: 0; top: 30px; width: 24px; height: 24px; max-width: none; border-radius: 2px; box-shadow: 0 0 0 1px #121917; filter: grayscale(1); opacity: 0.6;">
+<span aria-hidden="true" style="position: absolute; left: 0; top: 54px; height: 4px; width: 1px; background: #6F8279"></span>
+
+<span style="position: absolute; left: 0; right: 1px; top: 58px; height: 32px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; overflow: hidden; font: 600 14px/1 'Barlow Condensed', Barlow, sans-serif; color: #121917; background: #1C2622; border: 1px dashed #6F8279; color: #A9B8B0;">9</span>
+</button>
+
+<button type="button" aria-label="Step 10, Shuriken Malice, starts at 5.38 s, takes 0.30 s, not counted" aria-pressed="false" style="position: absolute; top: 0; height: 99px; left: 89.667%; width: 5.000%; padding: 0; border: 0; background: none; cursor: pointer; z-index: 2">
+
+<img src="../../research/ui-layout/icons/M.webp" alt="" style="position: absolute; left: 0; top: 30px; width: 24px; height: 24px; max-width: none; border-radius: 2px; box-shadow: 0 0 0 1px #121917; filter: grayscale(1); opacity: 0.6;">
+<span aria-hidden="true" style="position: absolute; left: 0; top: 54px; height: 4px; width: 1px; background: #6F8279"></span>
+
+<span style="position: absolute; left: 0; right: 1px; top: 58px; height: 32px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; overflow: hidden; font: 600 14px/1 'Barlow Condensed', Barlow, sans-serif; color: #121917; background: #1C2622; border: 1px dashed #6F8279; color: #A9B8B0;">10</span>
+</button>
+
+
+
+</div>
+
+
+<div style="position: relative; height: 44px; box-sizing: border-box; border-top: 1px solid #34443C">
+
+<div style="position: absolute; bottom: 0; left: 0.000%; width: 3.383%; height: 10px; box-sizing: border-box; background: #34443C; border-top: 2px solid #A9B8B0; border-right: 1px solid #1C2622"></div>
+<span style="position: absolute; bottom: 10px; left: 0.000%; padding: 0 0 2px 4px; font: 600 14px/1 'Barlow Condensed', Barlow, sans-serif; white-space: nowrap"></span>
+
+<div style="position: absolute; bottom: 0; left: 3.383%; width: 25.161%; height: 22px; box-sizing: border-box; background: #34443C; border-top: 2px solid #A9B8B0; border-right: 1px solid #1C2622"></div>
+<span style="position: absolute; bottom: 22px; left: 3.383%; padding: 0 0 2px 4px; font: 600 14px/1 'Barlow Condensed', Barlow, sans-serif; white-space: nowrap">+40%, then +55%</span>
+
+</div>
+
+<div style="position: relative; height: 44px; box-sizing: border-box; border-top: 1px solid #6F8279">
+<p style="position: sticky; left: 0; z-index: 3; background: #1C2622; display: inline-flex; align-items: center; height: 43px; margin: 0; padding: 0 8px 0 4px; font-size: 14px; color: #A9B8B0; white-space: nowrap">Each lasts 10 s from the start of the skill that applies it. That skill does not gain from it.</p>
+</div>
+
+<div style="position: relative; height: 40px; box-sizing: border-box; border-top: 1px solid #34443C">
+
+<div style="position: absolute; top: 24px; height: 10px; left: 0.000%; width: 100.000%; box-sizing: border-box; background: #6F8279; border-right: 2px dotted #1C2622;"></div>
+
+
+<img src="../../research/ui-layout/icons/SS.webp" alt="" title="Shadow Slash, step 1" style="position: absolute; top: 3px; left: 0.000%; width: 16px; height: 16px; max-width: none; margin-left: 5px; border-radius: 2px">
+<span aria-hidden="true" style="position: absolute; top: 3px; height: 33px; left: 0.000%; width: 3px; background: #EEF3EF"></span>
+
+</div>
+
+<div style="position: relative; height: 40px; box-sizing: border-box; border-top: 1px solid #34443C">
+
+<div style="position: absolute; top: 24px; height: 10px; left: 3.383%; width: 96.617%; box-sizing: border-box; background: #6F8279; border-right: 2px dotted #1C2622;"></div>
+
+
+<img src="../../research/ui-layout/icons/FB.webp" alt="" title="Fatal Blow, step 2" style="position: absolute; top: 3px; left: 3.383%; width: 16px; height: 16px; max-width: none; margin-left: 5px; border-radius: 2px">
+<span aria-hidden="true" style="position: absolute; top: 3px; height: 33px; left: 3.383%; width: 3px; background: #EEF3EF"></span>
+
+</div>
+
+<div style="position: relative; height: 40px; box-sizing: border-box; border-top: 1px solid #34443C">
+
+<div style="position: absolute; top: 24px; height: 10px; left: 6.433%; width: 93.567%; box-sizing: border-box; background: #6F8279; border-right: 2px dotted #1C2622;"></div>
+
+
+<img src="../../research/ui-layout/icons/RR.webp" alt="" title="Red Rain, step 3" style="position: absolute; top: 3px; left: 6.433%; width: 16px; height: 16px; max-width: none; margin-left: 5px; border-radius: 2px">
+<span aria-hidden="true" style="position: absolute; top: 3px; height: 33px; left: 6.433%; width: 3px; background: #EEF3EF"></span>
+
+</div>
+
+
+<div style="position: relative; height: 44px; box-sizing: border-box; border-top: 1px solid #6F8279">
+<div style="position: sticky; left: 0; z-index: 3; background: #1C2622; display: inline-flex; align-items: center; gap: 24px; height: 43px; padding: 0 8px 0 4px; white-space: nowrap">
+<button type="button" role="switch" aria-checked="false" style="display: inline-flex; align-items: center; gap: 8px; min-height: 43px; padding: 0; border: 0; background: none; color: #EEF3EF; font: 400 14px/1 Barlow, sans-serif; cursor: pointer">
+<span aria-hidden="true" style="position: relative; width: 44px; height: 24px; box-sizing: border-box; border-radius: 12px; background: #121917; border: 1px solid #A9B8B0;"><span style="position: absolute; top: 2px; width: 18px; height: 18px; border-radius: 9px; left: 2px; background: #A9B8B0;"></span></span>Only skills used more than once</button>
+<span style="font-size: 14px; color: #A9B8B0">No skill is used twice.</span>
+</div>
+</div>
+
+<div style="position: relative; height: 28px; box-sizing: border-box; border-top: 1px solid #34443C">
+
+
+<div style="position: absolute; top: 9px; height: 10px; left: 0.000%; width: 50.000%; box-sizing: border-box; background: #6F8279; "></div>
+<span aria-hidden="true" style="position: absolute; top: 4px; height: 20px; left: 0.000%; width: 3px; background: #EEF3EF;"></span>
+
+<div style="position: absolute; top: 9px; height: 10px; left: 28.550%; width: 0%; box-sizing: border-box; background: #6F8279; "></div>
+<span aria-hidden="true" style="position: absolute; top: 4px; height: 20px; left: 28.550%; width: 3px; background: repeating-linear-gradient(#EEF3EF 0 4px, rgba(0,0,0,0) 4px 7px);"></span>
+
+</div>
+
+<div style="position: relative; height: 28px; box-sizing: border-box; border-top: 1px solid #34443C">
+
+
+<div style="position: absolute; top: 9px; height: 10px; left: 3.383%; width: 96.617%; box-sizing: border-box; background: #6F8279; border-right: 2px dotted #1C2622;"></div>
+<span aria-hidden="true" style="position: absolute; top: 4px; height: 20px; left: 3.383%; width: 3px; background: #EEF3EF;"></span>
+
+</div>
+
+<div style="position: relative; height: 28px; box-sizing: border-box; border-top: 1px solid #34443C">
+
+
+<div style="position: absolute; top: 9px; height: 10px; left: 6.433%; width: 93.567%; box-sizing: border-box; background: #6F8279; border-right: 2px dotted #1C2622;"></div>
+<span aria-hidden="true" style="position: absolute; top: 4px; height: 20px; left: 6.433%; width: 3px; background: #EEF3EF;"></span>
+
+</div>
+
+
+<div style="position: relative; height: 44px; box-sizing: border-box; border-top: 1px solid #6F8279">
+<p style="position: sticky; left: 0; z-index: 3; background: #1C2622; display: inline-flex; align-items: center; height: 43px; margin: 0; padding: 0 8px 0 4px; font-size: 14px; color: #A9B8B0; white-space: nowrap">With the buffs that are up. A bar is as wide as the skill's time and as high as its damage.</p>
+</div>
+<div style="position: relative; height: 72px; box-sizing: border-box; border-top: 1px solid #34443C">
+
+<div style="position: absolute; bottom: 0; left: 0.000%; width: 3.389%; height: 5px; box-sizing: border-box; border-right: 1px solid #121917; background: #6F8279;"></div>
+
+<div style="position: absolute; bottom: 0; left: 3.383%; width: 3.056%; height: 14px; box-sizing: border-box; border-right: 1px solid #121917; background: #6F8279;"></div>
+
+<div style="position: absolute; bottom: 0; left: 6.433%; width: 22.111%; height: 62px; box-sizing: border-box; border-right: 1px solid #121917; background: #6F8279;"></div>
+
+</div>
+<div style="position: relative; height: 64px; box-sizing: border-box; border-top: 1px solid #34443C">
+<svg role="img" aria-label="Combo DPS so far, ending at 68,970 percent per second" viewBox="0 0 6 100" preserveAspectRatio="none" style="position: absolute; left: 0; top: 0; width: 100%; height: 63px; overflow: visible"><polyline points="0.203,88.0 0.386,38.0 1.713,42.7" fill="none" stroke="#EEF3EF" stroke-width="2" vector-effect="non-scaling-stroke"></polyline></svg>
+<span style="position: absolute; left: 28.550%; top: 4px; padding-left: 8px; font: 600 14px/1 'Barlow Condensed', Barlow, sans-serif; white-space: nowrap; z-index: 2"></span>
+</div>
+
+</div>
+</div>
+</div>
+
+
+<ul aria-label="How to read it" style="list-style: none; margin: 16px 0 0; padding: 12px 0 0; border-top: 1px solid #34443C; display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 14px; color: #A9B8B0">
+<li style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 28px; height: 14px; background: #A9B8B0; clip-path: polygon(0 0, 100% 0, 100% 40%, calc(100% - 7px) 100%, 0 100%)"></span>Cut short by the next skill</li>
+<li style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 28px; height: 6px; box-sizing: border-box; border: 1px dashed #EEF3EF; border-top: 0"></span>Its time in full</li>
+<li style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 28px; height: 14px; box-sizing: border-box; border: 1px dashed #A9B8B0; background: repeating-linear-gradient(135deg, #34443C 0 4px, #1C2622 4px 8px)"></span>Wait</li>
+<li style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 28px; height: 14px; box-sizing: border-box; border: 1px dashed #6F8279"></span>Not counted</li>
+<li style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 3px; height: 16px; background: #EEF3EF"></span>A skill is used</li>
+<li style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 28px; border-top: 2px dotted #A9B8B0"></span>Ready, not used yet</li>
+<li style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 2px; height: 16px; background: #F2A93B"></span>Selected step</li>
+</ul>
+
+</div>
+
+</section>
+</div>
+
+<h2 style="margin: 16px 0 0; font: 600 22px/1.2 'Barlow Condensed', Barlow, sans-serif">A loop: the wait back to the start, and buffs and cooldowns carried from the pass before</h2>
+<div>
+
+<section aria-label="Timeline" style="background: #1C2622; border-radius: 6px; padding: 24px; box-sizing: border-box; color: #EEF3EF; font: 400 16px/1.5 Barlow, system-ui, sans-serif; color-scheme: dark">
+<div style="display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-end; justify-content: space-between">
+
+<div>
+<h2 style="margin: 0; font: 600 22px/1.2 'Barlow Condensed', Barlow, sans-serif">Timeline</h2>
+<p style="margin: 4px 0 0; font-size: 14px; color: #A9B8B0">20 skills, 14.82 s for one pass, 64,290 %/s</p>
+</div>
+
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end">
+<div>
+<div style="font-size: 14px; font-weight: 500; margin-bottom: 4px">Show times in</div>
+<div role="group" aria-label="Show times in" style="display: inline-flex; border: 1px solid #6F8279; border-radius: 4px; overflow: hidden">
+<button type="button" aria-pressed="true" style="min-height: 42px; padding: 0 16px; border: 0; font: 500 16px/1 Barlow, sans-serif; cursor: pointer; background: #EEF3EF; color: #121917;">Seconds</button>
+<button type="button" aria-pressed="false" style="min-height: 42px; padding: 0 16px; border: 0; border-left: 1px solid #6F8279; font: 500 16px/1 Barlow, sans-serif; cursor: pointer; background: #121917; color: #EEF3EF;">Frames</button>
+</div>
+</div>
+<div>
+<div style="font-size: 14px; font-weight: 500; margin-bottom: 4px">Zoom</div>
+<div style="display: inline-flex; align-items: center; border: 1px solid #6F8279; border-radius: 4px; background: #121917">
+<button type="button" aria-label="Zoom out" style="width: 44px; height: 42px; border: 0; background: none; color: #EEF3EF; font: 500 22px/1 Barlow, sans-serif; cursor: pointer">−</button>
+<span aria-live="polite" style="min-width: 64px; text-align: center; font: 600 18px/1 'Barlow Condensed', Barlow, sans-serif; font-variant-numeric: tabular-nums">100%</span>
+<button type="button" aria-label="Zoom in" style="width: 44px; height: 42px; border: 0; background: none; color: #EEF3EF; font: 500 22px/1 Barlow, sans-serif; cursor: pointer">+</button>
+</div>
+</div>
+</div>
+
+</div>
+
+
+
+
+<div>
+
+<div role="status" style="margin-top: 16px; display: flex; gap: 12px; align-items: flex-start; border: 1px solid #EEF3EF; border-radius: 4px; padding: 12px 16px">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" style="flex: 0 0 auto; margin-top: 4px"><circle cx="8" cy="8" r="7" fill="none" stroke="#EEF3EF" stroke-width="2"></circle><path d="M8 4V9M8 11V12.5" stroke="#EEF3EF" stroke-width="2"></path></svg>
+<p style="margin: 0"><strong style="font-weight: 600">A wait was added before the loop starts again.</strong> The skill you picked was still on cooldown for 5.6 seconds.</p>
+</div>
+
+
+
+<div style="margin-top: 16px; background: #26332D; border-radius: 6px; padding: 16px; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: flex-start">
+<div style="flex: 1 1 264px; max-width: 264px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; gap: 12px; align-items: center; min-width: 0">
+<img src="../../research/ui-layout/icons/M.webp" alt="" style="width: 44px; height: 44px; border-radius: 2px; flex: 0 0 auto; ">
+<div style="min-width: 0">
+<div style="font-size: 14px; color: #A9B8B0">Step 1 of 20</div>
+<div style="font: 600 22px/1.2 'Barlow Condensed', Barlow, sans-serif">Shuriken Malice</div>
+<div style="font-size: 14px; color: #A9B8B0">Press Q</div>
+</div>
+</div>
+<div style="display: flex; gap: 8px">
+<button type="button" style="flex: 1 1 0; min-height: 44px; border: 1px solid #6F8279; border-radius: 4px; background: #121917; color: #EEF3EF; font: 500 16px/1 Barlow, sans-serif; cursor: pointer">Prev. step</button>
+<button type="button" style="flex: 1 1 0; min-height: 44px; border: 1px solid #6F8279; border-radius: 4px; background: #121917; color: #EEF3EF; font: 500 16px/1 Barlow, sans-serif; cursor: pointer">Next step</button>
+</div>
+</div>
+<dl style="margin: 0; flex: 999 1 420px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px 24px">
+
+<div>
+<dt style="font-size: 14px; color: #A9B8B0">Starts at</dt>
+<dd style="margin: 0; font: 600 18px/1.3 'Barlow Condensed', Barlow, sans-serif; font-variant-numeric: tabular-nums">0.00 s</dd>
+<dd style="margin: 0; font-size: 14px; line-height: 1.35; color: #A9B8B0">Frame 0</dd>
+</div>
+
+<div>
+<dt style="font-size: 14px; color: #A9B8B0">Takes</dt>
+<dd style="margin: 0; font: 600 18px/1.3 'Barlow Condensed', Barlow, sans-serif; font-variant-numeric: tabular-nums">0.33 s</dd>
+<dd style="margin: 0; font-size: 14px; line-height: 1.35; color: #A9B8B0">Not cut short</dd>
+</div>
+
+<div>
+<dt style="font-size: 14px; color: #A9B8B0">Attack speed</dt>
+<dd style="margin: 0; font: 600 18px/1.3 'Barlow Condensed', Barlow, sans-serif; font-variant-numeric: tabular-nums">+40%</dd>
+<dd style="margin: 0; font-size: 14px; line-height: 1.35; color: #A9B8B0">No attack speed buff up</dd>
+</div>
+
+<div>
+<dt style="font-size: 14px; color: #A9B8B0">Gain from buffs</dt>
+<dd style="margin: 0; font: 600 18px/1.3 'Barlow Condensed', Barlow, sans-serif; font-variant-numeric: tabular-nums">+16.3%</dd>
+<dd style="margin: 0; font-size: 14px; line-height: 1.35; color: #A9B8B0">Melee AP +20, 2.4 s left. DP debuff, 2.6 s left</dd>
+</div>
+
+<div>
+<dt style="font-size: 14px; color: #A9B8B0">Damage</dt>
+<dd style="margin: 0; font: 600 18px/1.3 'Barlow Condensed', Barlow, sans-serif; font-variant-numeric: tabular-nums">29,847</dd>
+<dd style="margin: 0; font-size: 14px; line-height: 1.35; color: #A9B8B0">3.13% of the combo</dd>
+</div>
+
+<div>
+<dt style="font-size: 14px; color: #A9B8B0">Skill DPS (%/s)</dt>
+<dd style="margin: 0; font: 600 18px/1.3 'Barlow Condensed', Barlow, sans-serif; font-variant-numeric: tabular-nums">89,991</dd>
+<dd style="margin: 0; font-size: 14px; line-height: 1.35; color: #A9B8B0">Its damage over its own time</dd>
+</div>
+
+<div>
+<dt style="font-size: 14px; color: #A9B8B0">Cooldown</dt>
+<dd style="margin: 0; font: 600 18px/1.3 'Barlow Condensed', Barlow, sans-serif; font-variant-numeric: tabular-nums">4 s</dd>
+<dd style="margin: 0; font-size: 14px; line-height: 1.35; color: #A9B8B0">Ready at 4.00 s. Used again at step 11</dd>
+</div>
+
+<div>
+<dt style="font-size: 14px; color: #A9B8B0">Combo DPS so far (%/s)</dt>
+<dd style="margin: 0; font: 600 18px/1.3 'Barlow Condensed', Barlow, sans-serif; font-variant-numeric: tabular-nums">89,991</dd>
+<dd style="margin: 0; font-size: 14px; line-height: 1.35; color: #A9B8B0">The first step</dd>
+</div>
+
+</dl>
+</div>
+
+
+<div style="margin-top: 16px; display: flex; align-items: flex-start">
+
+<div style="flex: 0 0 auto; width: clamp(120px, 15vw, 200px); font-size: 14px; line-height: 1.3">
+<div style="height: 28px; display: flex; align-items: center; color: #A9B8B0">Seconds</div>
+<div style="height: 100px; box-sizing: border-box; border-top: 1px solid #34443C; padding: 54px 12px 0 0"><div style="font-size: 16px; font-weight: 500">Skills</div><div style="color: #A9B8B0; white-space: nowrap">Press one for its details</div></div>
+<div style="height: 44px; box-sizing: border-box; border-top: 1px solid #34443C; padding-right: 12px; display: flex; align-items: center; font-size: 16px; font-weight: 500; white-space: nowrap">Attack speed</div>
+<div style="height: 44px; box-sizing: border-box; border-top: 1px solid #6F8279; display: flex; align-items: center; font-weight: 500; color: #A9B8B0">Buffs</div>
+
+<div style="height: 40px; box-sizing: border-box; border-top: 1px solid #34443C; padding-right: 12px; display: flex; flex-direction: column; justify-content: center">
+<div style="font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Attack speed +15%</div>
+<div style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #EEF3EF; font-weight: 600;">Drops: 12.3 s without it</div>
+</div>
+
+<div style="height: 40px; box-sizing: border-box; border-top: 1px solid #34443C; padding-right: 12px; display: flex; flex-direction: column; justify-content: center">
+<div style="font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Melee AP +20</div>
+<div style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #A9B8B0;">Longest gap 7.9 s</div>
+</div>
+
+<div style="height: 40px; box-sizing: border-box; border-top: 1px solid #34443C; padding-right: 12px; display: flex; flex-direction: column; justify-content: center">
+<div style="font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">DP debuff</div>
+<div style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #EEF3EF; font-weight: 600;">Drops: 12.8 s without it</div>
+</div>
+
+<div style="height: 44px; box-sizing: border-box; border-top: 1px solid #6F8279; display: flex; align-items: center; font-weight: 500; color: #A9B8B0">Cooldowns</div>
+
+<div style="height: 28px; box-sizing: border-box; border-top: 1px solid #34443C; padding-right: 12px; display: flex; align-items: center; gap: 8px">
+<img src="../../research/ui-layout/icons/M.webp" alt="" style="width: 20px; height: 20px; border-radius: 2px; flex: 0 0 auto">
+<span style="flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Shuriken Malice</span>
+<span style="flex: 0 0 auto; color: #A9B8B0; font-variant-numeric: tabular-nums">4 s</span>
+</div>
+
+<div style="height: 28px; box-sizing: border-box; border-top: 1px solid #34443C; padding-right: 12px; display: flex; align-items: center; gap: 8px">
+<img src="../../research/ui-layout/icons/FB.webp" alt="" style="width: 20px; height: 20px; border-radius: 2px; flex: 0 0 auto">
+<span style="flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Fatal Blow</span>
+<span style="flex: 0 0 auto; color: #A9B8B0; font-variant-numeric: tabular-nums">6 s</span>
+</div>
+
+<div style="height: 28px; box-sizing: border-box; border-top: 1px solid #34443C; padding-right: 12px; display: flex; align-items: center; gap: 8px">
+<img src="../../research/ui-layout/icons/EM.webp" alt="" style="width: 20px; height: 20px; border-radius: 2px; flex: 0 0 auto">
+<span style="flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Evasive Shuriken Malice</span>
+<span style="flex: 0 0 auto; color: #A9B8B0; font-variant-numeric: tabular-nums">7 s</span>
+</div>
+
+<div style="height: 44px; box-sizing: border-box; border-top: 1px solid #6F8279; display: flex; align-items: center; font-weight: 500; color: #A9B8B0">Damage</div>
+<div style="height: 72px; box-sizing: border-box; border-top: 1px solid #34443C; padding-right: 12px; display: flex; flex-direction: column; justify-content: center"><div style="font-weight: 500; white-space: nowrap">Of each skill</div><div style="color: #A9B8B0; white-space: nowrap">Highest 96,994</div></div>
+<div style="height: 64px; box-sizing: border-box; border-top: 1px solid #34443C; padding-right: 12px; display: flex; flex-direction: column; justify-content: center"><div style="font-weight: 500; white-space: nowrap">Combo DPS so far</div><div style="color: #A9B8B0; white-space: nowrap">89,991 to 130,808 %/s</div></div>
+</div>
+
+
+<div tabindex="0" role="group" aria-label="Timeline, scrolls sideways when zoomed" style="flex: 1 1 0; min-width: 0; overflow-x: auto; overflow-y: hidden">
+<div style="position: relative; margin: 0 16px 0 12px; width: calc(100% - 28px); background-image: linear-gradient(90deg, #34443C 1px, rgba(52, 68, 60, 0) 1px); background-size: 12.5000% 100%">
+<div aria-hidden="true" style="position: absolute; top: 28px; bottom: 0; left: 0.000%; width: 2.073%; box-sizing: border-box; border-left: 2px solid #F2A93B; background: rgba(242, 169, 59, 0.14); pointer-events: none; z-index: 1"></div>
+<div aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: 92.606%; width: 2px; background: #EEF3EF; pointer-events: none; z-index: 1"></div>
+
+<div style="position: relative; height: 28px; font-size: 14px; color: #A9B8B0; font-variant-numeric: tabular-nums">
+
+<span style="position: absolute; top: 4px; left: 0.000%; padding-left: 4px; white-space: nowrap">0 s</span>
+
+<span style="position: absolute; top: 4px; left: 12.500%; padding-left: 4px; white-space: nowrap">2 s</span>
+
+<span style="position: absolute; top: 4px; left: 25.000%; padding-left: 4px; white-space: nowrap">4 s</span>
+
+<span style="position: absolute; top: 4px; left: 37.500%; padding-left: 4px; white-space: nowrap">6 s</span>
+
+<span style="position: absolute; top: 4px; left: 50.000%; padding-left: 4px; white-space: nowrap">8 s</span>
+
+<span style="position: absolute; top: 4px; left: 62.500%; padding-left: 4px; white-space: nowrap">10 s</span>
+
+<span style="position: absolute; top: 4px; left: 75.000%; padding-left: 4px; white-space: nowrap">12 s</span>
+
+<span style="position: absolute; top: 4px; left: 92.606%; transform: translateX(-100%); padding-right: 6px; white-space: nowrap; color: #EEF3EF; font-weight: 600">Repeats at 14.82 s</span>
+</div>
+
+<div style="position: relative; height: 100px; box-sizing: border-box; border-top: 1px solid #34443C">
+
+<button type="button" aria-label="Step 1, Shuriken Malice, starts at 0.00 s, takes 0.33 s" aria-pressed="true" style="position: absolute; top: 0; height: 99px; left: 0.000%; width: 2.073%; padding: 0; border: 0; background: none; cursor: pointer; z-index: 2">
+
+<img src="../../research/ui-layout/icons/M.webp" alt="" style="position: absolute; left: 0; top: 30px; width: 24px; height: 24px; max-width: none; border-radius: 2px; box-shadow: 0 0 0 1px #121917; ">
+<span aria-hidden="true" style="position: absolute; left: 0; top: 54px; height: 4px; width: 1px; background: #6F8279"></span>
+
+<span style="position: absolute; left: 0; right: 1px; top: 58px; height: 32px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; overflow: hidden; font: 600 14px/1 'Barlow Condensed', Barlow, sans-serif; color: #121917; background: #F2A93B;">1</span>
+</button>
+
+<button type="button" aria-label="Step 2, Fatal Blow, starts at 0.33 s, takes 0.20 s" aria-pressed="false" style="position: absolute; top: 0; height: 99px; left: 2.075%; width: 1.271%; padding: 0; border: 0; background: none; cursor: pointer; z-index: 2">
+
+<img src="../../research/ui-layout/icons/FB.webp" alt="" style="position: absolute; left: 0; top: 2px; width: 24px; height: 24px; max-width: none; border-radius: 2px; box-shadow: 0 0 0 1px #121917; ">
+<span aria-hidden="true" style="position: absolute; left: 0; top: 26px; height: 32px; width: 1px; background: #6F8279"></span>
+
+<span style="position: absolute; left: 0; right: 1px; top: 58px; height: 32px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; overflow: hidden; font: 600 14px/1 'Barlow Condensed', Barlow, sans-serif; color: #121917; background: #A9B8B0;"></span>
+</button>
+
+<button type="button" aria-label="Step 3, Shadow Slash, starts at 0.54 s, takes 0.15 s" aria-pressed="false" style="position: absolute; top: 0; height: 99px; left: 3.344%; width: 0.927%; padding: 0; border: 0; background: none; cursor: pointer; z-index: 2">
+
+<img src="../../research/ui-layout/icons/SS.webp" alt="" style="position: absolute; left: 0; top: 30px; width: 24px; height: 24px; max-width: none; border-radius: 2px; box-shadow: 0 0 0 1px #121917; ">
+<span aria-hidden="true" style="position: absolute; left: 0; top: 54px; height: 4px; width: 1px; background: #6F8279"></span>
+
+<span style="position: absolute; left: 0; right: 1px; top: 58px; height: 32px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; overflow: hidden; font: 600 14px/1 'Barlow Condensed', Barlow, sans-serif; color: #121917; background: #A9B8B0; clip-path: polygon(0 0, 100% 0, 100% 40%, calc(100% - 7px) 100%, 0 100%);"></span>
+</button>
+
+<button type="button" aria-label="Step 4, Heart Aiming, starts at 0.68 s, takes 0.18 s" aria-pressed="false" style="position: absolute; top: 0; height: 99px; left: 4.269%; width: 1.146%; padding: 0; border: 0; background: none; cursor: pointer; z-index: 2">
+
+<span style="position: absolute; left: 0; right: 1px; top: 58px; height: 32px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; overflow: hidden; font: 600 14px/1 'Barlow Condensed', Barlow, sans-serif; color: #121917; background: #A9B8B0;"></span>
+</button>
+
+<button type="button" aria-label="Step 5, Evasive Shuriken Malice, starts at 0.87 s, takes 0.50 s" aria-pressed="false" style="position: absolute; top: 0; height: 99px; left: 5.412%; width: 3.125%; padding: 0; border: 0; background: none; cursor: pointer; z-index: 2">
+
+<img src="../../research/ui-layout/icons/EM.webp" alt="" style="position: absolute; left: 0; top: 2px; width: 24px; height: 24px; max-width: none; border-radius: 2px; box-shadow: 0 0 0 1px #121917; ">
+<span aria-hidden="true" style="position: absolute; left: 0; top: 26px; height: 32px; width: 1px; background: #6F8279"></span>
+
+<span style="position: absolute; left: 0; right: 1px; top: 58px; height: 32px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; overflow: hidden; font: 600 14px/1 'Barlow Condensed', Barlow, sans-serif; color: #121917; background: #A9B8B0;">5</span>
+</button>
+
+<button type="button" aria-label="Step 6, Blade Spin, starts at 1.37 s, takes 0.55 s" aria-pressed="false" style="position: absolute; top: 0; height: 99px; left: 8.538%; width: 3.438%; padding: 0; border: 0; background: none; cursor: pointer; z-index: 2">
+
+<img src="../../research/ui-layout/icons/BS.webp" alt="" style="position: absolute; left: 0; top: 30px; width: 24px; height: 24px; max-width: none; border-radius: 2px; box-shadow: 0 0 0 1px #121917; ">
+<span aria-hidden="true" style="position: absolute; left: 0; top: 54px; height: 4px; width: 1px; background: #6F8279"></span>
+
+<span style="position: absolute; left: 0; right: 1px; top: 58px; height: 32px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; overflow: hidden; font: 600 14px/1 'Barlow Condensed', Barlow, sans-serif; color: #121917; background: #A9B8B0; clip-path: polygon(0 0, 100% 0, 100% 40%, calc(100% - 7px) 100%, 0 100%);">6</span>
+</button>
+
+<button type="button" aria-label="Step 7, Fox Claw, starts at 1.92 s, takes 0.50 s" aria-pressed="false" style="position: absolute; top: 0; height: 99px; left: 11.975%; width: 3.125%; padding: 0; border: 0; background: none; cursor: pointer; z-index: 2">
+
+<img src="../../research/ui-layout/icons/FC.webp" alt="" style="position: absolute; left: 0; top: 30px; width: 24px; height: 24px; max-width: none; border-radius: 2px; box-shadow: 0 0 0 1px #121917; ">
+<span aria-hidden="true" style="position: absolute; left: 0; top: 54px; height: 4px; width: 1px; background: #6F8279"></span>
+
+<span style="position: absolute; left: 0; right: 1px; top: 58px; height: 32px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; overflow: hidden; font: 600 14px/1 'Barlow Condensed', Barlow, sans-serif; color: #121917; background: #A9B8B0; clip-path: polygon(0 0, 100% 0, 100% 40%, calc(100% - 7px) 100%, 0 100%);">7</span>
+</button>
+
+<button type="button" aria-label="Step 8, Black Moonlight, starts at 2.42 s, takes 0.62 s" aria-pressed="false" style="position: absolute; top: 0; height: 99px; left: 15.100%; width: 3.854%; padding: 0; border: 0; background: none; cursor: pointer; z-index: 2">
+
+<img src="../../research/ui-layout/icons/BM.webp" alt="" style="position: absolute; left: 0; top: 30px; width: 24px; height: 24px; max-width: none; border-radius: 2px; box-shadow: 0 0 0 1px #121917; ">
+<span aria-hidden="true" style="position: absolute; left: 0; top: 54px; height: 4px; width: 1px; background: #6F8279"></span>
+
+<span style="position: absolute; left: 0; right: 1px; top: 58px; height: 32px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; overflow: hidden; font: 600 14px/1 'Barlow Condensed', Barlow, sans-serif; color: #121917; background: #A9B8B0; clip-path: polygon(0 0, 100% 0, 100% 40%, calc(100% - 7px) 100%, 0 100%);">8</span>
+</button>
+
+<button type="button" aria-label="Step 9, Ghost Claw, starts at 3.03 s, takes 0.80 s" aria-pressed="false" style="position: absolute; top: 0; height: 99px; left: 18.956%; width: 5.000%; padding: 0; border: 0; background: none; cursor: pointer; z-index: 2">
+
+<img src="../../research/ui-layout/icons/GC.webp" alt="" style="position: absolute; left: 0; top: 30px; width: 24px; height: 24px; max-width: none; border-radius: 2px; box-shadow: 0 0 0 1px #121917; ">
+<span aria-hidden="true" style="position: absolute; left: 0; top: 54px; height: 4px; width: 1px; background: #6F8279"></span>
+
+<span style="position: absolute; left: 0; right: 1px; top: 58px; height: 32px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; overflow: hidden; font: 600 14px/1 'Barlow Condensed', Barlow, sans-serif; color: #121917; background: #A9B8B0;">9</span>
+</button>
+
+<button type="button" aria-label="Step 10, Shuriken Flight, starts at 3.83 s, takes 0.70 s" aria-pressed="false" style="position: absolute; top: 0; height: 99px; left: 23.956%; width: 4.375%; padding: 0; border: 0; background: none; cursor: pointer; z-index: 2">
+
+<img src="../../research/ui-layout/icons/SF.webp" alt="" style="position: absolute; left: 0; top: 30px; width: 24px; height: 24px; max-width: none; border-radius: 2px; box-shadow: 0 0 0 1px #121917; ">
+<span aria-hidden="true" style="position: absolute; left: 0; top: 54px; height: 4px; width: 1px; background: #6F8279"></span>
+
+<span style="position: absolute; left: 0; right: 1px; top: 58px; height: 32px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; overflow: hidden; font: 600 14px/1 'Barlow Condensed', Barlow, sans-serif; color: #121917; background: #A9B8B0;">10</span>
+</button>
+
+<button type="button" aria-label="Step 11, Shuriken Malice, starts at 4.53 s, takes 0.22 s" aria-pressed="false" style="position: absolute; top: 0; height: 99px; left: 28.331%; width: 1.354%; padding: 0; border: 0; background: none; cursor: pointer; z-index: 2">
+
+<img src="../../research/ui-layout/icons/M.webp" alt="" style="position: absolute; left: 0; top: 30px; width: 24px; height: 24px; max-width: none; border-radius: 2px; box-shadow: 0 0 0 1px #121917; ">
+<span aria-hidden="true" style="position: absolute; left: 0; top: 54px; height: 4px; width: 1px; background: #6F8279"></span>
+
+<span style="position: absolute; left: 0; right: 1px; top: 58px; height: 32px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; overflow: hidden; font: 600 14px/1 'Barlow Condensed', Barlow, sans-serif; color: #121917; background: #A9B8B0; clip-path: polygon(0 0, 100% 0, 100% 40%, calc(100% - 7px) 100%, 0 100%);"></span>
+</button>
+
+<button type="button" aria-label="Step 12, Shadow Stomp, starts at 4.75 s, takes 0.35 s" aria-pressed="false" style="position: absolute; top: 0; height: 99px; left: 29.681%; width: 2.188%; padding: 0; border: 0; background: none; cursor: pointer; z-index: 2">
+
+<img src="../../research/ui-layout/icons/ST.webp" alt="" style="position: absolute; left: 0; top: 2px; width: 24px; height: 24px; max-width: none; border-radius: 2px; box-shadow: 0 0 0 1px #121917; ">
+<span aria-hidden="true" style="position: absolute; left: 0; top: 26px; height: 32px; width: 1px; background: #6F8279"></span>
+
+<span style="position: absolute; left: 0; right: 1px; top: 58px; height: 32px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; overflow: hidden; font: 600 14px/1 'Barlow Condensed', Barlow, sans-serif; color: #121917; background: #A9B8B0;">12</span>
+</button>
+
+<button type="button" aria-label="Step 13, Cut Throat, starts at 5.10 s, takes 0.33 s" aria-pressed="false" style="position: absolute; top: 0; height: 99px; left: 31.869%; width: 2.083%; padding: 0; border: 0; background: none; cursor: pointer; z-index: 2">
+
+<img src="../../research/ui-layout/icons/CT.webp" alt="" style="position: absolute; left: 0; top: 30px; width: 24px; height: 24px; max-width: none; border-radius: 2px; box-shadow: 0 0 0 1px #121917; ">
+<span aria-hidden="true" style="position: absolute; left: 0; top: 54px; height: 4px; width: 1px; background: #6F8279"></span>
+
+<span style="position: absolute; left: 0; right: 1px; top: 58px; height: 32px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; overflow: hidden; font: 600 14px/1 'Barlow Condensed', Barlow, sans-serif; color: #121917; background: #A9B8B0;">13</span>
+</button>
+
+<button type="button" aria-label="Step 14, Decapitation, starts at 5.43 s, takes 0.95 s" aria-pressed="false" style="position: absolute; top: 0; height: 99px; left: 33.956%; width: 5.938%; padding: 0; border: 0; background: none; cursor: pointer; z-index: 2">
+
+<img src="../../research/ui-layout/icons/DC.webp" alt="" style="position: absolute; left: 0; top: 2px; width: 24px; height: 24px; max-width: none; border-radius: 2px; box-shadow: 0 0 0 1px #121917; ">
+<span aria-hidden="true" style="position: absolute; left: 0; top: 26px; height: 32px; width: 1px; background: #6F8279"></span>
+
+<span style="position: absolute; left: 0; right: 1px; top: 58px; height: 32px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; overflow: hidden; font: 600 14px/1 'Barlow Condensed', Barlow, sans-serif; color: #121917; background: #A9B8B0; clip-path: polygon(0 0, 100% 0, 100% 40%, calc(100% - 7px) 100%, 0 100%);">14</span>
+</button>
+
+<button type="button" aria-label="Step 15, Moon Dive, starts at 6.38 s, takes 0.63 s" aria-pressed="false" style="position: absolute; top: 0; height: 99px; left: 39.894%; width: 3.958%; padding: 0; border: 0; background: none; cursor: pointer; z-index: 2">
+
+<img src="../../research/ui-layout/icons/MD.webp" alt="" style="position: absolute; left: 0; top: 30px; width: 24px; height: 24px; max-width: none; border-radius: 2px; box-shadow: 0 0 0 1px #121917; ">
+<span aria-hidden="true" style="position: absolute; left: 0; top: 54px; height: 4px; width: 1px; background: #6F8279"></span>
+
+<span style="position: absolute; left: 0; right: 1px; top: 58px; height: 32px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; overflow: hidden; font: 600 14px/1 'Barlow Condensed', Barlow, sans-serif; color: #121917; background: #A9B8B0; clip-path: polygon(0 0, 100% 0, 100% 40%, calc(100% - 7px) 100%, 0 100%);">15</span>
+</button>
+
+<button type="button" aria-label="Step 16, Smokescreen, starts at 7.02 s, takes 0.25 s" aria-pressed="false" style="position: absolute; top: 0; height: 99px; left: 43.850%; width: 1.563%; padding: 0; border: 0; background: none; cursor: pointer; z-index: 2">
+
+<img src="../../research/ui-layout/icons/SM.webp" alt="" style="position: absolute; left: 0; top: 30px; width: 24px; height: 24px; max-width: none; border-radius: 2px; box-shadow: 0 0 0 1px #121917; ">
+<span aria-hidden="true" style="position: absolute; left: 0; top: 54px; height: 4px; width: 1px; background: #6F8279"></span>
+
+<span style="position: absolute; left: 0; right: 1px; top: 58px; height: 32px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; overflow: hidden; font: 600 14px/1 'Barlow Condensed', Barlow, sans-serif; color: #121917; background: #A9B8B0;">16</span>
+</button>
+
+<button type="button" aria-label="Step 17, Fatal Blow, starts at 7.27 s, takes 0.18 s" aria-pressed="false" style="position: absolute; top: 0; height: 99px; left: 45.413%; width: 1.146%; padding: 0; border: 0; background: none; cursor: pointer; z-index: 2">
+
+<img src="../../research/ui-layout/icons/FB.webp" alt="" style="position: absolute; left: 0; top: 2px; width: 24px; height: 24px; max-width: none; border-radius: 2px; box-shadow: 0 0 0 1px #121917; ">
+<span aria-hidden="true" style="position: absolute; left: 0; top: 26px; height: 32px; width: 1px; background: #6F8279"></span>
+
+<span style="position: absolute; left: 0; right: 1px; top: 58px; height: 32px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; overflow: hidden; font: 600 14px/1 'Barlow Condensed', Barlow, sans-serif; color: #121917; background: #A9B8B0;"></span>
+</button>
+
+<button type="button" aria-label="Step 18, Red Rain, starts at 7.45 s, takes 1.18 s" aria-pressed="false" style="position: absolute; top: 0; height: 99px; left: 46.556%; width: 7.396%; padding: 0; border: 0; background: none; cursor: pointer; z-index: 2">
+
+<span style="position: absolute; left: 0; right: 1px; top: 58px; height: 32px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; overflow: hidden; font: 600 14px/1 'Barlow Condensed', Barlow, sans-serif; color: #121917; background: #A9B8B0; clip-path: polygon(0 0, 100% 0, 100% 40%, calc(100% - 7px) 100%, 0 100%);">18</span>
+</button>
+
+<button type="button" aria-label="Step 19, Shuriken Malice, starts at 8.63 s, takes 0.05 s" aria-pressed="false" style="position: absolute; top: 0; height: 99px; left: 53.956%; width: 0.313%; padding: 0; border: 0; background: none; cursor: pointer; z-index: 2">
+
+<img src="../../research/ui-layout/icons/M.webp" alt="" style="position: absolute; left: 0; top: 30px; width: 24px; height: 24px; max-width: none; border-radius: 2px; box-shadow: 0 0 0 1px #121917; ">
+<span aria-hidden="true" style="position: absolute; left: 0; top: 54px; height: 4px; width: 1px; background: #6F8279"></span>
+
+<span style="position: absolute; left: 0; right: 1px; top: 58px; height: 32px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; overflow: hidden; font: 600 14px/1 'Barlow Condensed', Barlow, sans-serif; color: #121917; background: #A9B8B0; clip-path: polygon(0 0, 100% 0, 100% 40%, calc(100% - 7px) 100%, 0 100%);"></span>
+</button>
+
+<button type="button" aria-label="Step 20, Evasive Shuriken Malice, starts at 8.68 s, takes 0.50 s" aria-pressed="false" style="position: absolute; top: 0; height: 99px; left: 54.269%; width: 3.125%; padding: 0; border: 0; background: none; cursor: pointer; z-index: 2">
+
+<img src="../../research/ui-layout/icons/EM.webp" alt="" style="position: absolute; left: 0; top: 2px; width: 24px; height: 24px; max-width: none; border-radius: 2px; box-shadow: 0 0 0 1px #121917; ">
+<span aria-hidden="true" style="position: absolute; left: 0; top: 26px; height: 32px; width: 1px; background: #6F8279"></span>
+
+<span style="position: absolute; left: 0; right: 1px; top: 58px; height: 32px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; overflow: hidden; font: 600 14px/1 'Barlow Condensed', Barlow, sans-serif; color: #121917; background: #A9B8B0;">20</span>
+</button>
+
+
+<div style="position: absolute; top: 58px; height: 32px; left: 57.394%; width: 35.213%; box-sizing: border-box; border: 1px dashed #A9B8B0; background: repeating-linear-gradient(135deg, #34443C 0 4px, #1C2622 4px 8px); display: flex; align-items: center; padding-left: 8px; overflow: hidden; white-space: nowrap; font-size: 14px"><span style="background: #1C2622; padding: 0 4px">Wait 5.63 s, then repeat</span></div>
+
+
+</div>
+
+
+<div style="position: relative; height: 44px; box-sizing: border-box; border-top: 1px solid #34443C">
+
+<div style="position: absolute; bottom: 0; left: 0.000%; width: 4.269%; height: 10px; box-sizing: border-box; background: #34443C; border-top: 2px solid #A9B8B0; border-right: 1px solid #1C2622"></div>
+<span style="position: absolute; bottom: 10px; left: 0.000%; padding: 0 0 2px 4px; font: 600 14px/1 'Barlow Condensed', Barlow, sans-serif; white-space: nowrap">+40%</span>
+
+<div style="position: absolute; bottom: 0; left: 4.269%; width: 88.338%; height: 22px; box-sizing: border-box; background: #34443C; border-top: 2px solid #A9B8B0; border-right: 1px solid #1C2622"></div>
+<span style="position: absolute; bottom: 22px; left: 4.269%; padding: 0 0 2px 4px; font: 600 14px/1 'Barlow Condensed', Barlow, sans-serif; white-space: nowrap">+55%</span>
+
+</div>
+
+<div style="position: relative; height: 44px; box-sizing: border-box; border-top: 1px solid #6F8279">
+<p style="position: sticky; left: 0; z-index: 3; background: #1C2622; display: inline-flex; align-items: center; height: 43px; margin: 0; padding: 0 8px 0 4px; font-size: 14px; color: #A9B8B0; white-space: nowrap">Each lasts 10 s from the start of the skill that applies it. That skill does not gain from it.</p>
+</div>
+
+<div style="position: relative; height: 40px; box-sizing: border-box; border-top: 1px solid #34443C">
+
+<div style="position: absolute; top: 24px; height: 10px; left: 3.344%; width: 78.112%; box-sizing: border-box; background: #6F8279; "></div>
+
+<div style="position: absolute; top: 24px; height: 10px; left: 95.950%; width: 4.050%; box-sizing: border-box; background: #6F8279; border-right: 2px dotted #1C2622;"></div>
+
+
+<img src="../../research/ui-layout/icons/SS.webp" alt="" title="Shadow Slash, step 3" style="position: absolute; top: 3px; left: 3.344%; width: 16px; height: 16px; max-width: none; margin-left: 5px; border-radius: 2px">
+<span aria-hidden="true" style="position: absolute; top: 3px; height: 33px; left: 3.344%; width: 3px; background: #EEF3EF"></span>
+
+<img src="../../research/ui-layout/icons/GC.webp" alt="" title="Ghost Claw, step 9" style="position: absolute; top: 3px; left: 18.956%; width: 16px; height: 16px; max-width: none; margin-left: 5px; border-radius: 2px">
+<span aria-hidden="true" style="position: absolute; top: 3px; height: 33px; left: 18.956%; width: 3px; background: #EEF3EF"></span>
+
+</div>
+
+<div style="position: relative; height: 40px; box-sizing: border-box; border-top: 1px solid #34443C">
+
+<div style="position: absolute; top: 24px; height: 10px; left: 0.000%; width: 100.000%; box-sizing: border-box; background: #6F8279; border-right: 2px dotted #1C2622;"></div>
+
+
+<img src="../../research/ui-layout/icons/FB.webp" alt="" title="Fatal Blow, step 2" style="position: absolute; top: 3px; left: 2.075%; width: 16px; height: 16px; max-width: none; margin-left: 5px; border-radius: 2px">
+<span aria-hidden="true" style="position: absolute; top: 3px; height: 33px; left: 2.075%; width: 3px; background: #EEF3EF"></span>
+
+<img src="../../research/ui-layout/icons/MD.webp" alt="" title="Moon Dive, step 15" style="position: absolute; top: 3px; left: 39.894%; width: 16px; height: 16px; max-width: none; margin-left: 5px; border-radius: 2px">
+<span aria-hidden="true" style="position: absolute; top: 3px; height: 33px; left: 39.894%; width: 3px; background: #EEF3EF"></span>
+
+<img src="../../research/ui-layout/icons/FB.webp" alt="" title="Fatal Blow, step 17" style="position: absolute; top: 3px; left: 45.413%; width: 16px; height: 16px; max-width: none; margin-left: 5px; border-radius: 2px">
+<span aria-hidden="true" style="position: absolute; top: 3px; height: 33px; left: 45.413%; width: 3px; background: #EEF3EF"></span>
+
+</div>
+
+<div style="position: relative; height: 40px; box-sizing: border-box; border-top: 1px solid #34443C">
+
+<div style="position: absolute; top: 24px; height: 10px; left: 0.000%; width: 16.450%; box-sizing: border-box; background: #6F8279; "></div>
+
+<div style="position: absolute; top: 24px; height: 10px; left: 33.956%; width: 66.044%; box-sizing: border-box; background: #6F8279; border-right: 2px dotted #1C2622;"></div>
+
+
+<img src="../../research/ui-layout/icons/DC.webp" alt="" title="Decapitation, step 14" style="position: absolute; top: 3px; left: 33.956%; width: 16px; height: 16px; max-width: none; margin-left: 5px; border-radius: 2px">
+<span aria-hidden="true" style="position: absolute; top: 3px; height: 33px; left: 33.956%; width: 3px; background: #EEF3EF"></span>
+
+<img src="../../research/ui-layout/icons/RR.webp" alt="" title="Red Rain, step 18" style="position: absolute; top: 3px; left: 46.556%; width: 16px; height: 16px; max-width: none; margin-left: 5px; border-radius: 2px">
+<span aria-hidden="true" style="position: absolute; top: 3px; height: 33px; left: 46.556%; width: 3px; background: #EEF3EF"></span>
+
+</div>
+
+
+<div style="position: relative; height: 44px; box-sizing: border-box; border-top: 1px solid #6F8279">
+<div style="position: sticky; left: 0; z-index: 3; background: #1C2622; display: inline-flex; align-items: center; gap: 24px; height: 43px; padding: 0 8px 0 4px; white-space: nowrap">
+<button type="button" role="switch" aria-checked="true" style="display: inline-flex; align-items: center; gap: 8px; min-height: 43px; padding: 0; border: 0; background: none; color: #EEF3EF; font: 400 14px/1 Barlow, sans-serif; cursor: pointer">
+<span aria-hidden="true" style="position: relative; width: 44px; height: 24px; box-sizing: border-box; border-radius: 12px; background: #F2A93B; border: 1px solid #F2A93B;"><span style="position: absolute; top: 2px; width: 18px; height: 18px; border-radius: 9px; left: 22px; background: #121917;"></span></span>Only skills used more than once</button>
+<span style="font-size: 14px; color: #A9B8B0">Closest: Evasive Shuriken Malice is ready 0.00 s before step 5 of the next pass.</span>
+</div>
+</div>
+
+<div style="position: relative; height: 28px; box-sizing: border-box; border-top: 1px solid #34443C">
+
+<span aria-hidden="true" style="position: absolute; top: 13px; left: 25.000%; width: 3.331%; border-top: 2px dotted #A9B8B0"></span>
+
+<span aria-hidden="true" style="position: absolute; top: 13px; left: 53.331%; width: 0.625%; border-top: 2px dotted #A9B8B0"></span>
+
+<span aria-hidden="true" style="position: absolute; top: 13px; left: 78.956%; width: 13.650%; border-top: 2px dotted #A9B8B0"></span>
+
+
+<div style="position: absolute; top: 9px; height: 10px; left: 0.000%; width: 25.000%; box-sizing: border-box; background: #6F8279; "></div>
+<span aria-hidden="true" style="position: absolute; top: 4px; height: 20px; left: 0.000%; width: 3px; background: #EEF3EF;"></span>
+
+<div style="position: absolute; top: 9px; height: 10px; left: 28.331%; width: 25.000%; box-sizing: border-box; background: #6F8279; "></div>
+<span aria-hidden="true" style="position: absolute; top: 4px; height: 20px; left: 28.331%; width: 3px; background: #EEF3EF;"></span>
+
+<div style="position: absolute; top: 9px; height: 10px; left: 53.956%; width: 25.000%; box-sizing: border-box; background: #6F8279; "></div>
+<span aria-hidden="true" style="position: absolute; top: 4px; height: 20px; left: 53.956%; width: 3px; background: #EEF3EF;"></span>
+
+<div style="position: absolute; top: 9px; height: 10px; left: 92.606%; width: 7.394%; box-sizing: border-box; background: #6F8279; border-right: 2px dotted #1C2622;"></div>
+<span aria-hidden="true" style="position: absolute; top: 4px; height: 20px; left: 92.606%; width: 3px; background: #EEF3EF;"></span>
+
+</div>
+
+<div style="position: relative; height: 28px; box-sizing: border-box; border-top: 1px solid #34443C">
+
+<span aria-hidden="true" style="position: absolute; top: 13px; left: 0.000%; width: 2.075%; border-top: 2px dotted #A9B8B0"></span>
+
+<span aria-hidden="true" style="position: absolute; top: 13px; left: 39.575%; width: 5.838%; border-top: 2px dotted #A9B8B0"></span>
+
+<span aria-hidden="true" style="position: absolute; top: 13px; left: 82.912%; width: 11.769%; border-top: 2px dotted #A9B8B0"></span>
+
+
+<div style="position: absolute; top: 9px; height: 10px; left: 2.075%; width: 37.500%; box-sizing: border-box; background: #6F8279; "></div>
+<span aria-hidden="true" style="position: absolute; top: 4px; height: 20px; left: 2.075%; width: 3px; background: #EEF3EF;"></span>
+
+<div style="position: absolute; top: 9px; height: 10px; left: 45.413%; width: 37.500%; box-sizing: border-box; background: #6F8279; "></div>
+<span aria-hidden="true" style="position: absolute; top: 4px; height: 20px; left: 45.413%; width: 3px; background: #EEF3EF;"></span>
+
+<div style="position: absolute; top: 9px; height: 10px; left: 94.681%; width: 5.319%; box-sizing: border-box; background: #6F8279; border-right: 2px dotted #1C2622;"></div>
+<span aria-hidden="true" style="position: absolute; top: 4px; height: 20px; left: 94.681%; width: 3px; background: #EEF3EF;"></span>
+
+</div>
+
+<div style="position: relative; height: 28px; box-sizing: border-box; border-top: 1px solid #34443C">
+
+<span aria-hidden="true" style="position: absolute; top: 13px; left: 5.412%; width: 0.000%; border-top: 2px dotted #A9B8B0"></span>
+
+<span aria-hidden="true" style="position: absolute; top: 13px; left: 49.162%; width: 5.106%; border-top: 2px dotted #A9B8B0"></span>
+
+
+<div style="position: absolute; top: 9px; height: 10px; left: 0.000%; width: 5.412%; box-sizing: border-box; background: #6F8279; "></div>
+<span aria-hidden="true" style="position: absolute; top: 4px; height: 20px; left: 0.000%; width: 3px; background: none;"></span>
+
+<div style="position: absolute; top: 9px; height: 10px; left: 5.412%; width: 43.750%; box-sizing: border-box; background: #6F8279; "></div>
+<span aria-hidden="true" style="position: absolute; top: 4px; height: 20px; left: 5.412%; width: 3px; background: #EEF3EF;"></span>
+
+<div style="position: absolute; top: 9px; height: 10px; left: 54.269%; width: 43.750%; box-sizing: border-box; background: #6F8279; "></div>
+<span aria-hidden="true" style="position: absolute; top: 4px; height: 20px; left: 54.269%; width: 3px; background: #EEF3EF;"></span>
+
+<div style="position: absolute; top: 9px; height: 10px; left: 98.019%; width: 1.981%; box-sizing: border-box; background: #6F8279; border-right: 2px dotted #1C2622;"></div>
+<span aria-hidden="true" style="position: absolute; top: 4px; height: 20px; left: 98.019%; width: 3px; background: #EEF3EF;"></span>
+
+</div>
+
+
+<div style="position: relative; height: 44px; box-sizing: border-box; border-top: 1px solid #6F8279">
+<p style="position: sticky; left: 0; z-index: 3; background: #1C2622; display: inline-flex; align-items: center; height: 43px; margin: 0; padding: 0 8px 0 4px; font-size: 14px; color: #A9B8B0; white-space: nowrap">With the buffs that are up. A bar is as wide as the skill's time and as high as its damage.</p>
+</div>
+<div style="position: relative; height: 72px; box-sizing: border-box; border-top: 1px solid #34443C">
+
+<div style="position: absolute; bottom: 0; left: 0.000%; width: 2.073%; height: 19px; box-sizing: border-box; border-right: 1px solid #121917; background: #F2A93B;"></div>
+
+<div style="position: absolute; bottom: 0; left: 2.075%; width: 1.271%; height: 15px; box-sizing: border-box; border-right: 1px solid #121917; background: #6F8279;"></div>
+
+<div style="position: absolute; bottom: 0; left: 3.344%; width: 0.927%; height: 6px; box-sizing: border-box; border-right: 1px solid #121917; background: #6F8279;"></div>
+
+<div style="position: absolute; bottom: 0; left: 4.269%; width: 1.146%; height: 33px; box-sizing: border-box; border-right: 1px solid #121917; background: #6F8279;"></div>
+
+<div style="position: absolute; bottom: 0; left: 5.412%; width: 3.125%; height: 19px; box-sizing: border-box; border-right: 1px solid #121917; background: #6F8279;"></div>
+
+<div style="position: absolute; bottom: 0; left: 8.538%; width: 3.438%; height: 55px; box-sizing: border-box; border-right: 1px solid #121917; background: #6F8279;"></div>
+
+<div style="position: absolute; bottom: 0; left: 11.975%; width: 3.125%; height: 33px; box-sizing: border-box; border-right: 1px solid #121917; background: #6F8279;"></div>
+
+<div style="position: absolute; bottom: 0; left: 15.100%; width: 3.854%; height: 58px; box-sizing: border-box; border-right: 1px solid #121917; background: #6F8279;"></div>
+
+<div style="position: absolute; bottom: 0; left: 18.956%; width: 5.000%; height: 49px; box-sizing: border-box; border-right: 1px solid #121917; background: #6F8279;"></div>
+
+<div style="position: absolute; bottom: 0; left: 23.956%; width: 4.375%; height: 53px; box-sizing: border-box; border-right: 1px solid #121917; background: #6F8279;"></div>
+
+<div style="position: absolute; bottom: 0; left: 28.331%; width: 1.354%; height: 18px; box-sizing: border-box; border-right: 1px solid #121917; background: #6F8279;"></div>
+
+<div style="position: absolute; bottom: 0; left: 29.681%; width: 2.188%; height: 14px; box-sizing: border-box; border-right: 1px solid #121917; background: #6F8279;"></div>
+
+<div style="position: absolute; bottom: 0; left: 31.869%; width: 2.083%; height: 24px; box-sizing: border-box; border-right: 1px solid #121917; background: #6F8279;"></div>
+
+<div style="position: absolute; bottom: 0; left: 33.956%; width: 5.938%; height: 52px; box-sizing: border-box; border-right: 1px solid #121917; background: #6F8279;"></div>
+
+<div style="position: absolute; bottom: 0; left: 39.894%; width: 3.958%; height: 39px; box-sizing: border-box; border-right: 1px solid #121917; background: #6F8279;"></div>
+
+<div style="position: absolute; bottom: 0; left: 43.850%; width: 1.563%; height: 9px; box-sizing: border-box; border-right: 1px solid #121917; background: #6F8279;"></div>
+
+<div style="position: absolute; bottom: 0; left: 45.413%; width: 1.146%; height: 15px; box-sizing: border-box; border-right: 1px solid #121917; background: #6F8279;"></div>
+
+<div style="position: absolute; bottom: 0; left: 46.556%; width: 7.396%; height: 62px; box-sizing: border-box; border-right: 1px solid #121917; background: #6F8279;"></div>
+
+<div style="position: absolute; bottom: 0; left: 53.956%; width: 0.313%; height: 19px; box-sizing: border-box; border-right: 1px solid #121917; background: #6F8279;"></div>
+
+<div style="position: absolute; bottom: 0; left: 54.269%; width: 3.125%; height: 19px; box-sizing: border-box; border-right: 1px solid #121917; background: #6F8279;"></div>
+
+</div>
+<div style="position: relative; height: 64px; box-sizing: border-box; border-top: 1px solid #34443C">
+<svg role="img" aria-label="Combo DPS so far, ending at 64,290 percent per second" viewBox="0 0 16 100" preserveAspectRatio="none" style="position: absolute; left: 0; top: 0; width: 100%; height: 63px; overflow: visible"><polyline points="0.332,88.0 0.535,75.4 0.683,86.4 0.866,38.0 1.366,69.8 1.916,51.7 2.416,56.2 3.033,48.5 3.833,55.5 4.533,55.3 4.750,54.7 5.099,59.4 5.432,59.3 6.383,64.4 7.016,65.9 7.266,68.1 7.449,67.4 8.632,71.5 8.683,68.1 9.183,71.2" fill="none" stroke="#EEF3EF" stroke-width="2" vector-effect="non-scaling-stroke"></polyline></svg>
+<span style="position: absolute; left: 0.000%; top: 4px; padding-left: 8px; font: 600 14px/1 'Barlow Condensed', Barlow, sans-serif; white-space: nowrap; z-index: 2">89,991</span>
+</div>
+
+</div>
+</div>
+</div>
+
+
+<ul aria-label="How to read it" style="list-style: none; margin: 16px 0 0; padding: 12px 0 0; border-top: 1px solid #34443C; display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 14px; color: #A9B8B0">
+<li style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 28px; height: 14px; background: #A9B8B0; clip-path: polygon(0 0, 100% 0, 100% 40%, calc(100% - 7px) 100%, 0 100%)"></span>Cut short by the next skill</li>
+<li style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 28px; height: 6px; box-sizing: border-box; border: 1px dashed #EEF3EF; border-top: 0"></span>Its time in full</li>
+<li style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 28px; height: 14px; box-sizing: border-box; border: 1px dashed #A9B8B0; background: repeating-linear-gradient(135deg, #34443C 0 4px, #1C2622 4px 8px)"></span>Wait</li>
+<li style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 28px; height: 14px; box-sizing: border-box; border: 1px dashed #6F8279"></span>Not counted</li>
+<li style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 3px; height: 16px; background: #EEF3EF"></span>A skill is used</li>
+<li style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 28px; border-top: 2px dotted #A9B8B0"></span>Ready, not used yet</li>
+<li style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 2px; height: 16px; background: #F2A93B"></span>Selected step</li>
+</ul>
+
+</div>
+
+</section>
+</div>
+
+<h2 style="margin: 16px 0 0; font: 600 22px/1.2 'Barlow Condensed', Barlow, sans-serif">An empty combo</h2>
+<div>
+
+<section aria-label="Timeline" style="background: #1C2622; border-radius: 6px; padding: 24px; box-sizing: border-box; color: #EEF3EF; font: 400 16px/1.5 Barlow, system-ui, sans-serif; color-scheme: dark">
+<div style="display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-end; justify-content: space-between">
+
+<div>
+<h2 style="margin: 0; font: 600 22px/1.2 'Barlow Condensed', Barlow, sans-serif">Timeline</h2>
+<p style="margin: 4px 0 0; font-size: 14px; color: #A9B8B0">What happens at every moment of the combo: skills, buffs, cooldowns and damage.</p>
+</div>
+
+
+</div>
+
+
+<div style="margin-top: 24px; border: 1px dashed #6F8279; border-radius: 6px; padding: 48px 24px; text-align: center">
+<p style="margin: 0; font-weight: 600">No skills yet</p>
+<p style="margin: 4px 0 0; color: #A9B8B0">Add a string or a skill on the Combo tab. Its timeline shows here.</p>
+</div>
+
+
+
+</section>
+</div>
+</div>
+</body>
+</html>

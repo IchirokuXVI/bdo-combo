@@ -1,0 +1,613 @@
+@use '../../styles/mixins' as *;
+
+.timeline {
+  font-size: var(--text-14);
+  line-height: 1.3;
+}
+
+.empty,
+.notDrawn {
+  margin: var(--space-8) 0 0;
+  color: var(--color-quiet-text);
+}
+
+.quiet {
+  color: var(--color-quiet-text);
+}
+
+.strong {
+  font-weight: var(--weight-600);
+}
+
+.cut {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-16);
+}
+
+.units {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.unitsLabel {
+  font-weight: var(--weight-500);
+  line-height: 1.5;
+}
+
+// The details of one step.
+.box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-16) var(--space-32);
+  margin-top: var(--space-16);
+  padding: var(--space-16);
+  border-radius: var(--corner-panel);
+  background: var(--color-raised);
+}
+
+.which {
+  display: flex;
+  flex: 1 1 var(--width-slot-box);
+  flex-direction: column;
+  gap: var(--space-16);
+  min-width: 0;
+  max-width: var(--width-slot-box);
+}
+
+.skill {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.skillText {
+  min-width: 0;
+}
+
+.name {
+  @include title-font(var(--text-22));
+  line-height: 1.2;
+}
+
+.walk {
+  display: flex;
+  gap: var(--space-8);
+
+  > button {
+    flex: 1 1 0;
+  }
+}
+
+.facts {
+  display: grid;
+  flex: 999 1 var(--width-details);
+  grid-template-columns: repeat(auto-fill, minmax(var(--width-timeline-fact), 1fr));
+  gap: var(--space-12) var(--space-24);
+  min-width: 0;
+  margin: 0;
+
+  @include phone {
+    flex-basis: 100%;
+  }
+
+  dt {
+    color: var(--color-quiet-text);
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  .value {
+    @include title-font(var(--text-18));
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+// The names stay while the track beside them scrolls. A lane has the same
+// height on both sides.
+.lanes {
+  display: flex;
+  align-items: flex-start;
+  margin-top: var(--space-16);
+}
+
+.labels {
+  flex: none;
+  width: clamp(var(--width-timeline-labels-phone), 15vw, var(--width-timeline-labels));
+}
+
+.scroll {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  &:focus-visible {
+    outline: var(--line-2) solid var(--color-text);
+    outline-offset: calc(-1 * var(--line-2));
+  }
+}
+
+.track {
+  position: relative;
+  width: calc(var(--zoom) * 100% - var(--space-12) - var(--space-16));
+  margin: 0 var(--space-16) 0 var(--space-12);
+  background-image: linear-gradient(
+    90deg,
+    var(--color-line) var(--line-1),
+    transparent var(--line-1)
+  );
+  background-size: var(--apart) 100%;
+}
+
+.label,
+.lane {
+  box-sizing: border-box;
+  border-top: var(--line-1) solid var(--color-line);
+}
+
+.label {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-right: var(--space-12);
+}
+
+.labelTitle {
+  font-weight: var(--weight-500);
+}
+
+.lane {
+  position: relative;
+}
+
+.axis {
+  position: relative;
+  height: var(--height-timeline-axis);
+  line-height: var(--height-timeline-axis);
+  white-space: nowrap;
+}
+
+.skills {
+  height: var(--height-timeline-skills);
+}
+
+.label.skills {
+  justify-content: flex-end;
+  padding-bottom: var(--space-8);
+}
+
+.skills .labelTitle,
+.speed .labelTitle {
+  font-size: var(--text-16);
+}
+
+.speed {
+  height: var(--height-pressable);
+}
+
+.group {
+  height: var(--height-pressable);
+  border-top-color: var(--color-border);
+
+  .labelTitle {
+    color: var(--color-quiet-text);
+  }
+}
+
+.buff {
+  height: var(--height-timeline-buff);
+}
+
+.cooldown {
+  height: var(--height-timeline-cooldown);
+}
+
+.label.cooldown {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--space-8);
+}
+
+.damage {
+  height: var(--height-timeline-damage);
+}
+
+.soFar {
+  height: var(--height-timeline-so-far);
+}
+
+.smallIcon {
+  flex: none;
+  width: var(--icon-timeline-lane);
+}
+
+.seconds {
+  margin-left: auto;
+  color: var(--color-quiet-text);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+// Over the lanes: the selected step, and where the combo ends.
+.current,
+.end {
+  position: absolute;
+  top: var(--height-timeline-axis);
+  bottom: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.current {
+  box-sizing: border-box;
+  border-left: var(--line-2) solid var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 14%, transparent);
+}
+
+.end {
+  top: 0;
+  width: var(--line-2);
+  background: var(--color-text);
+}
+
+.tick {
+  position: absolute;
+  padding: 0 var(--space-4);
+  color: var(--color-quiet-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.endText {
+  color: var(--color-text);
+  font-weight: var(--weight-600);
+}
+
+.flip {
+  translate: -100% 0;
+}
+
+.step {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 2;
+  min-width: var(--line-3);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-page);
+  cursor: pointer;
+
+  &:focus-visible {
+    z-index: 3;
+    outline: var(--line-2) solid var(--color-text);
+  }
+}
+
+.bar {
+  @include title-font(var(--text-14));
+  position: absolute;
+  right: var(--line-1);
+  bottom: var(--space-8);
+  left: 0;
+  box-sizing: border-box;
+  height: var(--space-32);
+  overflow: hidden;
+  background: var(--color-quiet-text);
+  line-height: var(--space-32);
+  text-align: center;
+
+  [aria-pressed='true'] > & {
+    background: var(--color-accent);
+  }
+
+  .short > & {
+    clip-path: var(--cut-corner);
+  }
+
+  .grey > & {
+    border: var(--line-1) dashed var(--color-border);
+    background: var(--color-panel);
+    color: var(--color-quiet-text);
+    line-height: calc(var(--space-32) - 2 * var(--line-1));
+  }
+
+  .grey[aria-pressed='true'] > & {
+    border-color: var(--color-accent);
+  }
+}
+
+.timeline {
+  --cut-corner: polygon(
+    0 0,
+    100% 0,
+    100% 40%,
+    calc(100% - var(--space-8)) 100%,
+    0 100%
+  );
+}
+
+// With a line down to its bar.
+.stepIcon {
+  position: absolute;
+  bottom: calc(var(--space-8) + var(--space-32) + var(--space-4));
+  left: 0;
+  width: var(--icon-field);
+  border-radius: var(--corner-icon);
+  box-shadow: 0 0 0 var(--line-1) var(--color-page);
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: var(--line-1);
+    height: var(--space-4);
+    background: var(--color-border);
+  }
+
+  &.upper {
+    bottom: calc(var(--space-8) + 2 * var(--space-32));
+
+    &::after {
+      height: var(--space-32);
+    }
+  }
+}
+
+.greyIcon,
+.grey > .stepIcon {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+
+@mixin hatched {
+  box-sizing: border-box;
+  border: var(--line-1) dashed var(--color-quiet-text);
+  background: repeating-linear-gradient(
+    135deg,
+    var(--color-line) 0 var(--space-4),
+    var(--color-panel) var(--space-4) var(--space-8)
+  );
+}
+
+.wait {
+  @include hatched;
+  position: absolute;
+  bottom: var(--space-8);
+  display: flex;
+  align-items: center;
+  height: var(--space-32);
+  padding-left: var(--space-8);
+  overflow: hidden;
+  white-space: nowrap;
+
+  > span {
+    padding: 0 var(--space-4);
+    background: var(--color-panel);
+  }
+}
+
+.full {
+  position: absolute;
+  bottom: 0;
+  z-index: 3;
+  box-sizing: border-box;
+  height: var(--space-8);
+  border: var(--line-1) dashed var(--color-text);
+  border-top: 0;
+  pointer-events: none;
+}
+
+// `--share`: from the slowest, 0, to the fastest, 1.
+.speedBar {
+  position: absolute;
+  bottom: 0;
+  box-sizing: border-box;
+  height: calc(var(--space-12) + var(--share) * var(--space-12));
+  border-top: var(--line-2) solid var(--color-quiet-text);
+  border-right: var(--line-1) solid var(--color-panel);
+  background: var(--color-line);
+
+  > span {
+    @include title-font(var(--text-14));
+    position: absolute;
+    bottom: calc(100% + var(--line-3));
+    left: 0;
+    padding: 0 var(--space-4);
+    line-height: 1;
+    white-space: nowrap;
+  }
+}
+
+.headingText {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-24);
+  height: 100%;
+  padding: 0 var(--space-8) 0 var(--space-4);
+  background: var(--color-panel);
+  color: var(--color-quiet-text);
+  white-space: nowrap;
+
+  // Longer than the track is wide there: it scrolls with it.
+  @include phone {
+    position: relative;
+  }
+}
+
+.laneBar {
+  position: absolute;
+  box-sizing: border-box;
+  height: var(--space-12);
+  background: var(--color-border);
+
+  .buff > & {
+    bottom: var(--space-4);
+  }
+
+  .cooldown > & {
+    top: var(--space-8);
+  }
+}
+
+.open {
+  border-right: var(--line-2) dotted var(--color-panel);
+}
+
+.mark {
+  position: absolute;
+  top: var(--space-4);
+  bottom: var(--space-4);
+  width: var(--line-3);
+  background: var(--color-text);
+}
+
+.markIcon {
+  position: absolute;
+  top: 0;
+  left: calc(var(--line-3) + var(--line-2));
+  width: var(--icon-control);
+}
+
+.ready {
+  position: absolute;
+  top: 50%;
+  border-top: var(--line-2) dotted var(--color-quiet-text);
+}
+
+.use {
+  position: absolute;
+  top: var(--space-4);
+  bottom: var(--space-4);
+  width: var(--line-3);
+  background: var(--color-text);
+}
+
+// Beside the line where the counted combo ends: it is always there.
+.early {
+  translate: var(--line-3) 0;
+  background: repeating-linear-gradient(
+    var(--color-text) 0 var(--space-4),
+    transparent var(--space-4) var(--space-8)
+  );
+}
+
+.damageBar {
+  position: absolute;
+  bottom: 0;
+  box-sizing: border-box;
+  height: max(var(--line-2), var(--share) * (100% - var(--space-8)));
+  border-right: var(--line-1) solid var(--color-page);
+  background: var(--color-border);
+}
+
+.damageNow {
+  background: var(--color-accent);
+}
+
+.soFar > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+
+  polyline {
+    fill: none;
+    stroke: var(--color-text);
+    stroke-width: var(--line-2);
+  }
+}
+
+.nowText {
+  @include title-font(var(--text-14));
+  position: absolute;
+  top: var(--space-4);
+  z-index: 2;
+  padding: 0 var(--space-8);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8) var(--space-24);
+  margin: var(--space-16) 0 0;
+  padding: var(--space-12) 0 0;
+  border-top: var(--line-1) solid var(--color-line);
+  color: var(--color-quiet-text);
+  list-style: none;
+
+  > li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+  }
+}
+
+@mixin sample {
+  flex: none;
+  box-sizing: border-box;
+  width: var(--icon-option);
+}
+
+.legendShort {
+  @include sample;
+  height: var(--space-16);
+  background: var(--color-quiet-text);
+  clip-path: var(--cut-corner);
+}
+
+.legendFull {
+  @include sample;
+  height: var(--space-8);
+  border: var(--line-1) dashed var(--color-text);
+  border-top: 0;
+}
+
+.legendWait {
+  @include sample;
+  @include hatched;
+  height: var(--space-16);
+}
+
+.legendGrey {
+  @include sample;
+  height: var(--space-16);
+  border: var(--line-1) dashed var(--color-border);
+}
+
+.legendUse,
+.legendCurrent {
+  flex: none;
+  width: var(--line-3);
+  height: var(--space-16);
+  background: var(--color-text);
+}
+
+.legendCurrent {
+  width: var(--line-2);
+  background: var(--color-accent);
+}
+
+.legendReady {
+  @include sample;
+  border-top: var(--line-2) dotted var(--color-quiet-text);
+}
