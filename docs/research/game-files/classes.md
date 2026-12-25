@@ -8,7 +8,9 @@ them. Ninja and Kunoichi are in [`kunoichi.md`](kunoichi.md) and
 
 **All times of these classes are `estimated`** (decision
 [0049](../../../specs/decisions/0049-times-from-the-game-files.md)): the rule
-was tested with footage of Ninja and Kunoichi only.
+was tested with footage of Ninja and Kunoichi only. For Ranger Awakening, 29 of
+38 times agree with the frames of a players' sheet
+([`community-dps-sheets.md`](../community-dps-sheets.md)).
 
 ## Coverage
 
