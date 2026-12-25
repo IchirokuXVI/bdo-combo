@@ -93,6 +93,8 @@ Every video, used or waiting, with its creator's channel: [`videos.md`](videos.m
 | S10 | Exact start of Decapitation in the footage of S06 and S12; Shadow Slash and Heart Aiming in S12 | S06, S12 | No tracker icon and no visible key press; only the animation could be read | Decapitation's time is a range of about 9 frames; S12's Shadow Slash and Heart Aiming are a reading of the effects, `unverified`. See `ninja-succession/frame-measurements.md` |
 | S11 | Ninja class Discord pins; Korean Inven Ninja board | none | Not attempted: Discord needs an account; Inven was not searched | Possible further combos are missing |
 | S57 | Class Discord servers, for damage tests after July 2025 | none | Not attempted: Discord needs an account (2026-12-23) | No public test of the damage formula after the 2025 overhaul was found |
+| S79 | "Scales of Judgement - Test with an Awk Dosa under ap requirement." | Mitchell M | Published 2026-09-19 | E | https://www.youtube.com/watch?v=Dw_0HHrIbAw | One player's damage at Scales of Judgment in a group of three, so a rough monster HP |
+| S80 | "Hardest Spot in The Game - Scales of Judgement: 16K+ Trash, Drakania Dosa W" | Quendya | Published 2026-09-13 | E | https://www.youtube.com/watch?v=Ip1Ok3EBEGg | The same, a whole hour with the loot at the end |
 
 ## Opened and not used
 

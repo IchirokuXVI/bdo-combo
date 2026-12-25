@@ -48,11 +48,12 @@ window.footage = (() => {
     for (let turn = 0; turn < 4; turn++) {
       if (adShows()) await endAd()
       const at = video()
+      const far = Math.abs(at.currentTime - second) > 30
       at.currentTime = second
       const from = Date.now()
       await wait(50)
       while ((at.seeking || at.readyState < 2) && Date.now() - from < 6000) await wait(30)
-      await wait(110)
+      await wait(far ? 900 : 110) // after a long jump the old frame stays for a while
       if (!adShows() && Math.abs(video().currentTime - second) < 0.6) return
     }
   }

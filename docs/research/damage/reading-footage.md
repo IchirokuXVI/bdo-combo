@@ -95,6 +95,8 @@ The parts used so far. The same creator usually keeps the same layout:
 | xSeT6RsqU4o and hrzd_27XzHg, Tarly, 1920 wide | [920, 225, 78, 40] | none; popups in [895, 555, 190, 85] | not kept | [20, 0, 160, 20] |
 | VYzGr8lWcHM, nihesu | [1025, 315, 75, 40]; trash loot in [985, 270, 40, 45], skill names in [36, 335, 110, 46] | none | not kept | not kept |
 | _BdXO7Ox6pQ, CaliGGtv, 1920 wide | [830, 484, 72, 30]; skill names in [352, 585, 115, 36] | none | not kept | [40, 0, 120, 18] |
+| Dw_0HHrIbAw, Mitchell M, 2560 wide | NUM [47, 269.6, 70, 12], TIM [47, 285.4, 70, 12] | none | blurred | top left |
+| Ip1Ok3EBEGg, Quendya, take 1080p | NUM [1048, 36.2, 72, 12], TIM [1048, 48.8, 72, 12] | none | popups [925, 505, 150, 85] | top left |
 | FVfFcyr4Qzg, bottom right clip, 2560 wide | [1224, 443, 39, 18] | [747, 663, 100, 54] | [895, 361, 130, 22] | not kept |
 | FVfFcyr4Qzg, top left clip | [582, 84, 39, 18] | [122, 303, 100, 56] | not kept | [0, 0, 320, 115], a wide view |
 

@@ -55,7 +55,7 @@ layout is not this one.
 | [BDO PvE Damage](https://docs.google.com/document/d/1ikkAhwMTdrz1Z7PMuzRBjyGttrk20eFdMTstMTOunqo/), a document of a testing group, about August 2022 to February 2023 | no list of HP. It says Codex's damage reductions match what the group measured in the game, except for monsters changed or added later, and brings them up to date with the patch notes, as below | supports the dating of Codex below |
 | [Its sheet of zones](https://docs.google.com/spreadsheets/d/1mTPUGVLvp-yaZPSQMHEQ9kOY5DV-NlKsyvAvqtOktPM/) and [data](https://github.com/honuamea/bdo_grindspot_data), last changed 2023-02-26 | HP of Black Shrine bosses only; no Edania | none |
 | [Official forum, analyzer results of 32 class specs](https://www.naeu.playblackdesert.com/en-us/Forum/ForumTopic/Detail?_topicNo=77441&_page=1), 2026-08-23; the same test in Korean, [Arca Live](https://arca.live/b/blackdesert/179016961), 2026-08-05 | DPS on a scarecrow for 30 s, no monster of a zone | none for HP |
-| Footage of Event Horizon, Magaia Temple and Aresion Temple with the analyzer and the loot log on screen | the damage of each pack and how many monsters it had | **the HP of its monsters**: "From the analyzer", below |
+| Footage of Edania's spots with the analyzer and the loot log on screen | the damage of each pack and how many monsters it had | **the HP of its monsters**: "From the analyzer", below |
 | Footage of a pack being killed | the HP bar and the time, so a rough HP ("From footage", below) | a check of the size only |
 | Web searches in English, Korean, Japanese, Portuguese and Spanish, 2026-12-25 | no sheet or post with the HP of an Edania monster. Reddit could not be searched | none |
 
@@ -85,6 +85,7 @@ The readings: [`meter-readings/`](meter-readings/). The videos and who made them
 | Aresion Temple | normal monsters, average of a wave | about 16.4 million | 4 videos, 4 classes; the flame's part is an estimate |
 | Aresion Temple | Core of Evil, the flame | about 8.5 million (7 to 10) | from its health bar |
 | Aresion Temple | the tougher ones of phase 2 | at least 12 million | what is left over; see below |
+| Scales of Judgment | average of everything in the packs | **about 30 million, much less sure** (20 to 45) | 2 videos of groups; only one player's damage is seen, taken as a third |
 | Event Horizon | normal (Despair-Consumed) | about 12.4 million | 4 videos, 3 classes and an unknown one |
 | Event Horizon | elite (Despairbringer) | about 33 million | 3 of those videos |
 | Event Horizon | boss (Ibedor) | about 61.2 million | 5 fights in 3 videos |
@@ -308,6 +309,34 @@ nothing is missing at Aresion either: what the others have on top is the blessin
 
 The ranger's figures count the time spent on the flame and on bringing the monsters
 together, so they are the least it can be.
+
+### From the analyzer: Scales of Judgment
+
+**About 30 million HP for each monster, anywhere from 20 to 45 million.** This is much less
+sure than the other spots, and must not be used as if it were one of them. The spot is
+for groups of three, and the analyzer shows one player.
+
+**The analyzer counts only the player who records.** Alone, packs of the same kind take the
+same damage within 1%. Here they go from 100 to 128 million in one video and from 144 to 176
+million in the other, as each pack is shared in another way. So the group's damage is taken as
+three times the player's (decided by the owner, 2026-12-25). It is an assumption: the Wizard
+does more than the Drakania in the same packs, so neither did exactly a third.
+
+| video | class recording | group | packs of one kind, that player's damage | wait between packs |
+|---|---|---|---|---|
+| [Mitchell M](https://www.youtube.com/watch?v=Dw_0HHrIbAw) (S79), 2026-09-19 | Wizard, Succession, 2,487 AP | Maegu, Dosa | 132 to 176 million, most 144 to 161 | 3 to 5 s |
+| [Quendya](https://www.youtube.com/watch?v=Ip1Ok3EBEGg) (S80), 2026-09-13 | Drakania, Awakening, 2,516 AP | Dosa, Witch | 100 to 128 million, most 106 to 119 | 4 to 6 s |
+
+Every kill gives loot to each member, so one player's loot counts the kills of all.
+
+| way | sum | HP |
+|---|---|---|
+| one pack counted, Drakania | 118.7 x 3 / 10 or 11 kills | 32 to 36 million |
+| a usual pack, Wizard, with the same kills | 150 x 3 / 10 or 11 | 41 to 45 million |
+| the hour, Drakania | 6.57 million x 3,600 s x 3 = 71,000 million; about 16,000 loot at 5 or 6 a kill is 2,700 to 3,200 kills | 22 to 26 million, elites and bosses included |
+
+`computed` from the readings. The elites, the Priests of the End and Elion were not told apart.
+Seen from another side, a group does about 20 to 23 million a second here.
 
 ### From footage: Magaia Temple
 

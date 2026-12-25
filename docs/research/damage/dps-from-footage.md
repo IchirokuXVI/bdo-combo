@@ -20,6 +20,8 @@ gives for the same class, AP and combo. All `measured`; the videos are in
 | sZ3bdT8Fe-c | 2026-09-06 | Ranger | Awakening | 2,490 before the fight | Aresion Temple, with the blessing | 9:54, and to 59 min now and then | 7.2 after 9:27, before the last phase; 6.14 with it, after 11:07; 6.31 after 59:27 | 8 to 12 | 0.9 to 1.3 | below |
 | hrzd_27XzHg | 2026-09-20 | Maegu | Succession | 2,632 to 2,637 | Aresion Temple, with the blessing | 9:52, and to 60 min now and then | 6.16 after 10:58; 6.27 after 60:16 | 8 to 15 | 1.0 to 1.6 | below |
 | _BdXO7Ox6pQ | 2026-09-07 | Ninja | Succession | 2,354 to 2,384 | Aresion Temple, **no blessing**, before the HP +100% | 11:42 | 1.51 | 1.6 to 2.4 | 0.17 to 0.24 | below |
+| Dw_0HHrIbAw | 2026-09-19 | Wizard | Succession | 2,487 | Scales of Judgment, group of three, with the blessing | 8:12, and to 15 min now and then | 7.6 (7.79 after about 15:00) | 9 to 12 | about 0.9, own share only | not read |
+| Ip1Ok3EBEGg | 2026-09-13 | Drakania | Awakening | 2,516 | Scales of Judgment, group of three, with the blessing | 5:38, and to 60 min now and then | 7.3 after 1:41; 6.54 after 15:18; 6.57 after the hour | 8 to 13 | about 0.9, own share only | not read |
 
 - **Average DPS** is what the analyzer shows: walking and waiting count.
 - **On a pack** is from the first hit on a pack to the last, on all its monsters together.
