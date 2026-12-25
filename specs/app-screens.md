@@ -291,7 +291,7 @@ can still change.
 | A combo or a layout of skill numbers (a class with no research) shows each skill by its name in `skill-classes.json`, which is loaded only when it is needed ("Skills in a layout of a class with no research", "When the table is read"). Until it is loaded, and for a number it does not have, the number shows ([decision 0027](decisions/0027-combos-and-layouts-without-skill-data.md)). The rest is in "Skills in a layout of a class with no research" | page of a saved item |
 | A loop saved from the combo builder is scored as any loop of our own ([dps-method.md](dps-method.md), "Window"), so its page, and its card in Change combo, show its DPS and duration. B3 and B4 keep their timings off | combo page, Change combo |
 | The number on a used icon is its cooldown's seconds left, rounded up. Mock 2 at 2.40 s: Beheading the Dead started at 0.00 s with a 10 s cooldown, 7.60 s left, shows 8; Shuriken Malice started at 0.24 s with 4 s, 1.84 s left, shows 2 | layout view |
-| The change after each step's "Combo DPS so far" is `so_far(n) / so_far(n − 1) − 1`, one decimal, with its sign; step 1 has none. C1, step 2: 107,128 / 141,567 − 1 = −24.3% ([dps-method.md](dps-method.md), "Worked examples") | Combo tab |
+| The change after each step's "Combo DPS so far" is `so_far(n) / so_far(n − 1) − 1`, one decimal, with its sign; step 1 has none. C1, step 2: 111,413 / 147,230 − 1 = −24.3% ([dps-method.md](dps-method.md), "Worked examples") | Combo tab |
 | The Press column, and "press" beside Now, take the link's `inputs` first, then `input` from `skills.json`; `quick slot` is shown as "Quick slot". A note set in the layout never shows there | Combo tab, under the layout |
 | The slot a step lights comes from the link's `steps`. With none, it is the first slot that holds the skill or the skill it is a part of (`BH1` is in the slot of `BH`). A step with no slot lights nothing | layout view |
 | A skill with no entry in `skills.json` shows its name only, with no input or cooldown ([decision 0027](decisions/0027-combos-and-layouts-without-skill-data.md)) | Layout tab |
@@ -367,8 +367,8 @@ method:
 
 | The skill | Text |
 |---|---|
-| counted | "Takes 0.64 s", and when the next skill cuts it short, "Takes 0.64 s, cut short by Ghost Claw (0.99 s in full)". "In full" is its time as the last skill of a combo (dps-method.md, "Which time a use takes") |
-| the last one of a loop that starts again | cut short by the loop's first skill, in the same words. Shuriken Malice at the end of a loop that Evasive Shuriken Malice starts: "Takes 0.05 s, cut short by Evasive Shuriken Malice (0.31 s in full)" (3 frames in place of 18, `computed`). Not when a wait back to the start comes first: it then plays in full. Not when the loop cannot start again: it is then scored as one pass |
+| counted | "Takes 0.62 s", and when the next skill cuts it short, "Takes 0.62 s, cut short by Ghost Claw (0.96 s in full)". "In full" is its time as the last skill of a combo (dps-method.md, "Which time a use takes") |
+| the last one of a loop that starts again | cut short by the loop's first skill, in the same words. Shuriken Malice at the end of a loop that Evasive Shuriken Malice starts: "Takes 0.05 s, cut short by Evasive Shuriken Malice (0.30 s in full)" (3 frames in place of 18, `computed`). Not when a wait back to the start comes first: it then plays in full. Not when the loop cannot start again: it is then scored as one pass |
 | before a wait | never "cut short": it plays in full before the wait |
 | grey | the same, with the time it would take where it stands: "Takes 0.19 s" (mock 21). "Not counted." when it has no such time, as a skill that cannot be the last one |
 | no time | "No timings. It adds no time and no damage." |
@@ -417,12 +417,12 @@ the name of a string and the names of its skills.
 
 | Row | Time shown | Example |
 |---|---|---|
-| A single skill | its "anything else" time; with none, the shortest time it has before any follower | Shuriken Flight 42 frames, 0.73 s. Heart Aiming 11, 0.19 s |
-| A single skill of a class from the game's files | from standing (start `a`), the shortest time to a way out into another skill; with no way out, to its end. At attack speed +20%. Never "Faster after" | Absolute: Hourglass of Death (Hashashin Succession) 2.40 s |
-| A single skill that cuts the last skill of the combo short | its time, less what the last skill loses; the usual time is shown struck through | Evasive Malice after Malice: 30 − (18 − 3) = 15 frames, 0.26 s, usual 0.52 s |
-| A string | the times of its skills joined, the last one at its "anything else" time | Reposition chain: 20 + 57 + 38 + 15 = 130 frames, 2.25 s |
+| A single skill | its "anything else" time; with none, the shortest time it has before any follower | Shuriken Flight 42 frames, 0.70 s. Heart Aiming 11, 0.18 s |
+| A single skill of a class from the game's files | from standing (start `a`), the shortest time to a way out into another skill; with no way out, to its end. At attack speed +20%. Never "Faster after" | Absolute: Hourglass of Death (Hashashin Succession) 2.31 s |
+| A single skill that cuts the last skill of the combo short | its time, less what the last skill loses; the usual time is shown struck through | Evasive Malice after Malice: 30 − (18 − 3) = 15 frames, 0.25 s, usual 0.50 s |
+| A string | the times of its skills joined, the last one at its "anything else" time | Reposition chain: 20 + 57 + 38 + 15 = 130 frames, 2.17 s |
 
-Every time is frames × 1.04 / 60 (`computed`, dps-method.md): the time at
+Every time is frames / 60 (`computed`, dps-method.md): the time at
 +55% attack speed, the speed of our times; +20% for a class from the game's
 files. A row does not follow the attack
 speed the combo has where the skill would go; the selected step's "Takes"

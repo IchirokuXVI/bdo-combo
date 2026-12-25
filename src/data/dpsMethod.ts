@@ -42,8 +42,6 @@ export const ATTACK_SPEED = 0.4
 export const ATTACK_SPEED_OF_TIMES = 0.55
 /** dps-method.md, Constants: frames per second. */
 export const FRAME_RATE = 60
-/** dps-method.md, Constants: `counted_frames = frames × margin`. */
-export const MARGIN = 1.04
 /** dps-method.md, Window: the most passes a loop is repeated for its steady state. */
 const PASSES = 50
 /** Seconds compared as the research scripts compare them. */
@@ -54,7 +52,7 @@ export type SourceEffect = Pick<Effect, 'code' | 'name' | 'seconds' | 'gives'>
 
 /** One use of a skill: how it ends, and what it has done by then. */
 export type Use = {
-  /** Its time in 60ths of a second at an attack speed (0.4 is +40%), before the margin. */
+  /** Its time in 60ths of a second at an attack speed (0.4 is +40%). */
   frames: (attackSpeed: number) => number
   /** Footage only: its time in the timings spec, at `ATTACK_SPEED_OF_TIMES`. */
   best?: number
@@ -170,8 +168,6 @@ export type ComboInput = {
 }
 
 export type MethodOptions = {
-  /** Default `MARGIN`. */
-  margin?: number
   /**
    * "Buff damage bonus"; default on. Off: no buff gives damage, and the
    * damage is the plain sum of the skills. Attack speed still shortens them.
@@ -244,8 +240,8 @@ export type StepResult = {
   attackSpeed?: number
   /** The time of the use in the timings spec, at `ATTACK_SPEED_OF_TIMES`. Footage only. */
   bestFrames?: number
-  /** `frames × margin`, at the use's attack speed. */
-  countedFrames?: number
+  /** `frames`: 60ths of a second, at the use's attack speed. */
+  frames?: number
   /** `time_s`. */
   seconds?: number
   /**
@@ -495,7 +491,6 @@ export function scoreCombo(
   data: MethodData,
   options: MethodOptions = {},
 ): ComboResult {
-  const margin = options.margin ?? MARGIN
   const bonusOn = options.bonus ?? true
   const critRate = options.critRate ?? CRIT_RATE
   const { source } = data
@@ -557,7 +552,7 @@ export function scoreCombo(
     return -toggles.reduce((sum, toggle) => sum + (toggle.monster_dp ?? 0), lowest)
   }
   const speedOf = (up: ReadonlySet<string>) => source.attackSpeed + given(up, 'attack_speed')
-  const toSeconds = (use: Use, speed: number) => (use.frames(speed) * margin) / FRAME_RATE
+  const toSeconds = (use: Use, speed: number) => use.frames(speed) / FRAME_RATE
   /** `skill_damage` of one use with no buff. */
   const plainOf = (skill: string, use: Use) =>
     critical(use.base, source.critBonus(skill), critRate, CRIT_DAMAGE)
@@ -911,7 +906,7 @@ export function scoreCombo(
       start: w.start,
       attackSpeed: w.speed,
       bestFrames: use.best,
-      countedFrames: use.frames(w.speed) * margin,
+      frames: use.frames(w.speed),
       seconds,
       full: inFull === undefined ? undefined : toSeconds(inFull, w.speed),
       gain: plain > 0 ? damages[n] / plain - 1 : 0,

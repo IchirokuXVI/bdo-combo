@@ -121,27 +121,27 @@ export const BuildTheWorkedExample = meta.story({
     ]) {
       await userEvent.click(row(singles, name))
     }
-    await expect(canvas.getByText('97,105')).toBeVisible()
-    await expect(canvas.getByText('5.76 s')).toBeVisible()
+    await expect(canvas.getByText('100,990')).toBeVisible()
+    await expect(canvas.getByText('5.54 s')).toBeVisible()
     await expect(canvas.getByText('559,109%')).toBeVisible()
 
     await userEvent.click(canvas.getByRole('button', { name: /^9\. Shadow Slash/ }))
     for (let i = 0; i < 5; i++) {
       await userEvent.click(canvas.getByRole('button', { name: 'Earlier' }))
     }
-    await expect(canvas.getByText('67,598')).toBeVisible()
-    await expect(canvas.getByText('1.78 s')).toBeVisible()
+    await expect(canvas.getByText('70,302')).toBeVisible()
+    await expect(canvas.getByText('1.71 s')).toBeVisible()
     await expect(canvas.getByText('3 of 10')).toBeVisible()
     await expect(canvas.getByText('The combo breaks at step 4.')).toBeVisible()
 
     await userEvent.click(canvas.getByRole('switch', { name: 'Allow waits' }))
-    await expect(canvas.getByText('1.2 s')).toBeVisible()
-    await expect(canvas.getByText('78,468')).toBeVisible()
-    await expect(canvas.getByText('7.13 s')).toBeVisible()
+    await expect(canvas.getByText('1.3 s')).toBeVisible()
+    await expect(canvas.getByText('80,255')).toBeVisible()
+    await expect(canvas.getByText('6.97 s')).toBeVisible()
     await expect(canvas.getByText('A wait was added before step 4.')).toBeVisible()
 
     await userEvent.click(canvas.getByRole('button', { name: 'Undo' }))
-    await expect(canvas.getByText('67,598')).toBeVisible()
+    await expect(canvas.getByText('70,302')).toBeVisible()
     await expect(canvas.getByRole('switch', { name: 'Allow waits' })).not.toBeChecked()
   },
 })
@@ -160,7 +160,7 @@ export const ResetAndUndo = meta.story({
 
     await userEvent.click(canvas.getByRole('button', { name: 'Undo' }))
     await expect(canvas.getByRole('button', { name: /^10\. Shuriken Malice/ })).toBeVisible()
-    await expect(canvas.getByText('97,105')).toBeVisible()
+    await expect(canvas.getByText('100,990')).toBeVisible()
     await expect(canvas.getByRole('button', { name: 'Undo' })).toBeDisabled()
   },
 })
@@ -215,7 +215,7 @@ export const LoopStartingUntimed = meta.story({
       canvas.getByRole('button', { name: 'Remove the wait before the loop starts again' }),
     ).toBeVisible()
     await userEvent.click(canvas.getByRole('button', { name: /^2\. Shadow Slash/ }))
-    await expect(canvas.getByText(/^Takes 0\.19 s\. Waits \d+\.\d s for the restart$/)).toBeVisible()
+    await expect(canvas.getByText(/^Takes 0\.18 s\. Waits \d+\.\d s for the restart$/)).toBeVisible()
   },
 })
 

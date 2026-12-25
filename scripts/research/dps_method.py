@@ -9,7 +9,7 @@ data files: skills.json, combos.json, damage/buffs.json, damage/zones.json.
     python scripts/research/dps_method.py --loop "~M FB SS ..."   # a loop, in its steady state
     python scripts/research/dps_method.py C1 --rage --classbuff   # the two toggles
     ... --always AS,DP    up for the whole combo      --nobuffs   no damage from buffs
-    ... --ap 2400 --zone event-horizon --crit 0.7     --margin 1.05
+    ... --ap 2400 --zone event-horizon --crit 0.7
     ... --replace         Rage's and the class buff's speed replace a skill's in place of adding to it
     ... --table           every step, as markdown
 
@@ -40,7 +40,7 @@ class Options:
     def __init__(self, **given):
         self.rage = self.classbuff = self.nobuffs = self.replace = False
         self.always, self.have = (), {}
-        self.ap, self.zone, self.crit, self.margin = None, None, CRIT_RATE, 1.04
+        self.ap, self.zone, self.crit = None, None, CRIT_RATE
         self.__dict__.update(given)
         zones = {z['id']: z for z in ZONES['zones']}
         if self.zone:
@@ -90,7 +90,7 @@ def speed(up, o):
 
 def seconds(code, frames, up, o):
     fixed = SKILLS[code].get('fixed', 0)
-    return (fixed + (frames - fixed) * (1 + MEASURED) / (1 + speed(up, o))) * o.margin / 60
+    return (fixed + (frames - fixed) * (1 + MEASURED) / (1 + speed(up, o))) / 60
 
 
 def before(code, follower):
@@ -191,7 +191,7 @@ def score(seq, o, loop=False):
 
 
 def table(result):
-    out = ['| # | skill | start_s | attack speed | counted_frames | buffs up | gain | damage_pct | skill_dps_pct_s | share |', '|---|---|---|---|---|---|---|---|---|---|']
+    out = ['| # | skill | start_s | attack speed | frames | buffs up | gain | damage_pct | skill_dps_pct_s | share |', '|---|---|---|---|---|---|---|---|---|---|']
     for i, s in enumerate(result['steps'], 1):
         out.append(f"| {i} | {D.skills(SPEC)[s['code']]['name']} | {s['start']:.3f} | +{s['speed']:.0%} | {s['seconds'] * 60:.1f} | {', '.join(sorted(s['up'])) or 'none'} | "
                    f"+{s['damage'] / s['plain'] - 1:.1%} | {s['damage']:.2f} | {s['damage'] / s['seconds']:.0f} | {s['damage'] / result['damage']:.2%} |")
@@ -208,7 +208,6 @@ if __name__ == '__main__':
     ap.add_argument('--ap', type=float)
     ap.add_argument('--zone', choices=[z['id'] for z in ZONES['zones']])
     ap.add_argument('--crit', type=float, default=CRIT_RATE)
-    ap.add_argument('--margin', type=float, default=1.04)
     a = vars(ap.parse_args())
     combo, loop, wide = a.pop('combo'), a.pop('loop'), a.pop('table')
     known = {c['id']: c for c in D.combos()}

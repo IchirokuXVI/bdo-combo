@@ -46,8 +46,7 @@ For one use of a skill, at its place in a combo:
 | `best_frames` | The time of the use, from the timings spec (Which time a use takes, below) |
 | `attack speed` | what is up when the use starts (Attack speed, below) |
 | `frames` | `fixed + (best_frames − fixed) × 1.55 / (1 + attack speed)` |
-| `counted_frames` | `frames × margin`, not rounded |
-| `time_s` | `counted_frames / 60` |
+| `time_s` | `frames / 60`, not rounded |
 | `start_s` | Sum of `time_s` of every use and wait before it |
 | Skill `%/s` | `damage / time_s` |
 
@@ -73,7 +72,6 @@ For a combo, over its window:
 | `fixed` | the frames of a skill that attack speed does not change: 29.2 for Beheading the Dead, 0 for the others and for its first hit alone | [timings spec](ninja-succession-timings.md), "Another attack speed" |
 | Attack speed of our times | +55% in all | the same |
 | Frame rate | 60 frames per second | S01 (`Seconds = Frames / 60` holds on every row) |
-| `margin` | 1.04; results also give 1.03 and 1.05 | [decision 0003](decisions/0003-combo-build-rules.md), point 3 |
 | Length of a buff a skill applies | 10 s | tooltips (`skills.md` Table 1) |
 
 ## Which time a use takes
@@ -92,7 +90,7 @@ in.
 
 A combo may carry frame counts measured from one video (`times` in
 `combos.json`, B1). They are a record of that video. The research combo
-builder can play them as they are, with no margin; nothing else uses them.
+builder can play them as they are; nothing else uses them.
 
 ## Window
 
@@ -126,19 +124,21 @@ still has it (`front` of `scripts/research/ninja_loop_search.py`).
   Worked example, `computed` 2026-12-23 by
   `python scripts/research/dps_method.py --loop "<seq>"`:
   `~M FB SS HA EM BS FC BM GC SF M ST CT DC MD SM FB RR M EM`, a wait back
-  to the start of 5.579 s,
-  15.129 s, 952568.83, 62962 `%/s`. In its steady state
-  attack speed goes 12.53 s without being renewed, the DP debuff 13.03 s. So
+  to the start of 5.634 s,
+  14.817 s, 952568.83, 64290 `%/s`. In its steady state
+  attack speed goes 12.32 s without being renewed, the DP debuff 12.80 s. So
   the first three skills of each pass run at +40%, and the wait takes up the
   time they lose.
-  With a second wait, before Decapitation: 15.077 s, 63179 `%/s`.
+  With a second wait, before Decapitation: 14.767 s, 64508 `%/s`.
 - A combo that does not loop: one pass from the first skill to the end of
   the last. A combo continues past its first pass only if it loops
   ([decision 0003](decisions/0003-combo-build-rules.md)).
 
 ## What counts as time
 
-- The counted frames of each use, in its variant and at its attack speed.
+- The frames of each use, in its variant and at its attack speed. No
+  margin is added to them
+  ([decision 0062](decisions/0062-no-time-margin.md)).
 - A wait when the next skill is still on cooldown: the skill before plays
   in full, then the wait time is added with zero damage. A wait may be 0
   frames (decision 0003, point 6). None of the published combos contains
@@ -193,7 +193,7 @@ B4 is the plain sum of `skills.md` Table 2):
 
 | Combo | Source | Timings | Damage | DPS and duration |
 |---|---|---|---|---|
-| C1 | `computed` | on | 1011503.08 with buffs | 104121 `%/s`, 9.715 s |
+| C1 | `computed` | on | 1011503.08 with buffs | 108286 `%/s`, 9.341 s |
 | B1 | S06 | off | 878113.77 | none |
 | B2 | S12 | off | 921883.47 | none |
 | B3 | S14 | off | 759442.26 | none |
@@ -214,7 +214,7 @@ step, in this order; steps with no time are skipped, as above.
 | Exit | the skill before has no time before this one: no `times` entry for the pair and no `frames` | "Red Rain cannot follow Decapitation" |
 | After a wait | the skill before has neither `whole` nor `frames`, so it cannot play in full | "Cannot wait after Heart Aiming" |
 | Last skill | the last skill has no time when nothing follows it: no `whole`, `end` or `frames` | "Heart Aiming cannot be the last skill" |
-| Cooldown | the skill, or the skill it is a part of, started less than its cooldown ago, in counted seconds | "Shadow Slash: ready in 1.4 s" |
+| Cooldown | the skill, or the skill it is a part of, started less than its cooldown ago | "Shadow Slash: ready in 1.4 s" |
 
 - The first step that fails is the break. That step and every step after it
   have no start, deal nothing and apply no effect.
@@ -241,26 +241,27 @@ step, in this order; steps with no time are skipped, as above.
 
 Worked examples, `computed` from `skills.json` on 2026-12-23
 (`python scripts/research/dps_method.py "<combo>" --have AP=6`). Melee
-AP +20 is up at the start with 6 s left; margin 1.04.
+AP +20 is up at the start with 6 s left.
 
 | Combo | Counted | Damage | Duration | `%/s` |
 |---|---|---|---|---|
-| `SS FB RR SF FC BH BM GC SS M` | 10 | 559109 | 5.758 s (331 best frames; the first at +40%) | 97105 |
-| `SS FB RR SS SF FC BH BM GC M` | 3 of 10: Shadow Slash is ready in 1.368 s at step 4 (3 s − (11 × 1.55 / 1.40 + 11 + 71) × 1.04 / 60) | 120426 | 1.781 s: Red Rain is now the last skill and plays in full, 79.6 frames | 67598 |
-| `SS FB RR ~SS SF FC BH BM GC M` | 10, with a wait of 1.219 s (3 s − 1.781 s) | 559109 | 7.125 s | 78468 |
+| `SS FB RR SF FC BH BM GC SS M` | 10 | 559109 | 5.536 s (331 best frames; the first at +40%) | 100990 |
+| `SS FB RR SS SF FC BH BM GC M` | 3 of 10: Shadow Slash is ready in 1.430 s at step 4 (3 s − (11 × 1.55 / 1.40 + 11 + 71) / 60) | 120426 | 1.713 s: Red Rain is now the last skill and plays in full, 79.6 frames | 70302 |
+| `SS FB RR ~SS SF FC BH BM GC M` | 10, with a wait of 1.287 s (3 s − 1.713 s) | 559109 | 6.967 s | 80255 |
 
-A combo that breaks only with Black Spirit's Rage: C1, at step 20. Shuriken
-Malice is ready in 0.328 s, since 3.672 s have passed since step 12 and its
-cooldown is 4 s. The first 19 skills: 8.078 s, 1007392.57, 124701 `%/s`
-(`--rage`). By the other reading of the game's files (Open questions) it does
-not break.
+A combo that breaks only with Black Spirit's Rage: C1, at step 12. Shuriken
+Malice is ready in 0.105 s, since 3.895 s have passed since step 2 and its
+cooldown is 4 s. The first 11 skills: 4.114 s, 606446.14, 147419 `%/s`
+(`--rage`). By the other reading of the game's files (Open questions) it
+breaks later, at step 20: Shuriken Malice is ready in 0.148 s, and the first
+19 skills are 8.401 s, 1007392.57, 119909 `%/s` (`--rage --replace`).
 
 ## Assumptions
 
 | Topic | Assumption |
 |---|---|
 | Black Spirit's Rage, class buff | Off, unless the user turns them on. Then they are up for the whole combo |
-| Skill times | Decided by the user (2026-12-14): the best time reliably seen in footage for the skill in that situation, plus a margin of 3% to 5% (30 frames counts as 31 to 32 at most). Frame counts from the community sheet are not used to build strings or combos because they cannot be verified; they are kept as a reference |
+| Skill times | Decided by the user (2026-12-14): the best time reliably seen in footage for the skill in that situation. No margin is added to it (owner, 2026-12-24, [decision 0062](decisions/0062-no-time-margin.md)). Frame counts from the community sheet are not used to build strings or combos because they cannot be verified; they are kept as a reference |
 | Attack speed | +55% in all with Shadow Slash's buff up, +40% without: attack speed level 5 (20%), Shining Blade 10%, Shadow of Darkness 3%, Vell's Heart 5%, crystals 2%, Shadow Slash 15%. They add up ([`check-ninja.md`](../docs/research/game-files/check-ninja.md)). Shadow Slash's buff counts while it is up; the user can set it as always on. The buff is Ninja's; other classes need their own assumption. Players in analysed footage are assumed to have had +55%: for S06 and S12 it is not known. If they had +70%, a time without Shadow Slash would be 1% shorter than given here. The sheet states "Recording Attack Speed 37%" and "Attack Speed Before BSR 65%" and does not say how these map to our +55% |
 | Critical hits | Expected value, with the constants above and the critical buffs that are up |
 | Back, down, air attack | No multiplier on a skill's own damage. Only the gain of a buff to back attack damage counts, with 75% of the hits from behind. Down and air: 0% of the hits, since they almost never happen in PvE (decision 0053) |
@@ -291,7 +292,7 @@ combo apply, `docs/research/damage/buffs.json` for the two toggles
 | Rule | Detail |
 |---|---|
 | Start | A buff starts when the skill that applies it starts |
-| Length | It is up for a skill that starts less than 10 s of counted time later. Using a skill that applies it again restarts the 10 s |
+| Length | It is up for a skill that starts less than 10 s later. Using a skill that applies it again restarts the 10 s |
 | Who gains | The skills that start after the applying skill. That skill itself does not gain from its own buff. What is up when a use starts holds for all of it |
 | The toggles | Up for every step, with no length, start or cooldown |
 | Always on | The user can set any buff as up for the whole combo, in a loop too, even when no skill applies it |
@@ -416,18 +417,18 @@ one of them.
 Worked example, Hashashin Succession (client 3554), `computed` by hand on
 2026-12-24 and held by `src/data/gameMethod.test.ts`: Absolute: Hourglass of
 Death, Prime: Purge III, Prime: Ridge Reaver III, Prime: Aal's Dominion
-(`5493 5673 5679 5666`), 2220 AP in Hermesia, margin 1.04. Each time is file
+(`5493 5673 5679 5666`), 2220 AP in Hermesia. Each time is file
 frames / speed × 2 / 1.2.
 
 | step | skill | start | plays to | 60ths at +20% | time_s | base | buffs up | damage |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Hourglass of Death | `a` | the way out into 5673: piece 3, frame 18 | 147.787 (`timing.md`) | 2.562 | 6955 × 2 | none | 13910 × 2.795 = 38878.45 |
-| 2 | Purge | `c` | the way out into 5679: frame 35 to 60 | (2 + 23 / 1.5) × 2 / 1.2 = 28.889 | 0.501 | 8576 × 2 | All AP +20 | 47939.84 × 265 / 245 = 51853.30 |
-| 3 | Ridge Reaver | `b` | the way out into 5666: frame 56 to 84 | (4 / 1.15 + 20 / 1.3 + 4) × 2 / 1.2 = 38.105 | 0.660 | 9502 × 2 | and Monster DP −20 | 53116.18 × 285 / 245 = 61788.21 |
-| 4 | Aal's Dominion | `a` | its end; the last piece does not scale | 63.045 + 62.4 = 125.445 | 2.174 | 7218 × 2 | and Critical rate +30% | 40348.62 × 285 / 245 = 46936.15 |
+| 1 | Hourglass of Death | `a` | the way out into 5673: piece 3, frame 18 | 147.787 (`timing.md`) | 2.463 | 6955 × 2 | none | 13910 × 2.795 = 38878.45 |
+| 2 | Purge | `c` | the way out into 5679: frame 35 to 60 | (2 + 23 / 1.5) × 2 / 1.2 = 28.889 | 0.481 | 8576 × 2 | All AP +20 | 47939.84 × 265 / 245 = 51853.30 |
+| 3 | Ridge Reaver | `b` | the way out into 5666: frame 56 to 84 | (4 / 1.15 + 20 / 1.3 + 4) × 2 / 1.2 = 38.105 | 0.635 | 9502 × 2 | and Monster DP −20 | 53116.18 × 285 / 245 = 61788.21 |
+| 4 | Aal's Dominion | `a` | its end; the last piece does not scale | 63.045 + 62.4 = 125.445 | 2.091 | 7218 × 2 | and Critical rate +30% | 40348.62 × 285 / 245 = 46936.15 |
 
-Every skill has a critical chance of 100%. Duration 340.226 × 1.04 / 60 =
-5.897 s, damage 199456.11, 33822 `%/s`.
+Every skill has a critical chance of 100%. Duration 340.226 / 60 =
+5.670 s, damage 199456.11, 35175 `%/s`.
 
 Check of the hits, `computed` on 2026-12-24 with a one-off script over the 58
 files: of the 1434 skills whose `hits_check` is "same", 1427 played to their
@@ -460,13 +461,14 @@ p              = min(1, 0.50 + 0.63)       = 1
 skill_damage   = 27882 × (1 + 1.795 × 1)   = 77930.19
 damage         = 77930.19 × 1.16327        = 90653.49
 frames         = 37 × 1.55 / 1.55          = 37
-counted_frames = 37 × 1.04                 = 38.48
-time_s         = 38.48 / 60                = 0.6413
-%/s            = 90653.49 / 0.6413         = 141352
+time_s         = 37 / 60                   = 0.6167
+%/s            = 90653.49 / 0.6167         = 147006
 ```
 
 A skill with no crit bonus: Smokescreen, step 17, 15 frames, both AP and DP
-buffs up, without and with Black Spirit's Rage:
+buffs up, without and with Black Spirit's Rage. With Black Spirit's Rage C1
+breaks before this step ("Where a combo breaks"); the second column is the
+same skill with the same buffs up, as in `BH1 M FB SS SM`:
 
 | | No toggle | Black Spirit's Rage |
 |---|---|---|
@@ -492,17 +494,17 @@ How the buffs build up at the start of C1:
 | step | skill | start_s | attack speed | buffs up when it starts | gain | skill_damage | damage |
 |---|---|---|---|---|---|---|---|
 | 1 | Beheading the Dead, first hit | 0.000 | +40% | none (its own DP debuff does not count for it) | +0% | 38034.36 | 38034.36 |
-| 2 | Shuriken Malice | 0.269 | +40% | DP debuff | +8.2% | 25658.10 | 27752.64 |
-| 3 | Fatal Blow | 0.614 | +40% | DP debuff | +8.2% | 20481.76 | 22153.74 |
-| 4 | Shadow Slash | 0.825 | +40% | DP debuff, melee AP | +16.3% | 7475.0218 | 8695.43 |
-| 5 | Heart Aiming | 0.979 | +55% | all three | +16.3% | 43803.24 | 50954.79 |
+| 2 | Shuriken Malice | 0.258 | +40% | DP debuff | +8.2% | 25658.10 | 27752.64 |
+| 3 | Fatal Blow | 0.590 | +40% | DP debuff | +8.2% | 20481.76 | 22153.74 |
+| 4 | Shadow Slash | 0.793 | +40% | DP debuff, melee AP | +16.3% | 7475.0218 | 8695.43 |
+| 5 | Heart Aiming | 0.941 | +55% | all three | +16.3% | 43803.24 | 50954.79 |
 
 The combo so far after step 2:
 
 ```
 damage  = 38034.36 + 27752.64                 = 65787.00
-time_s  = (14 + 18) × 1.55 / 1.40 × 1.04 / 60 = 0.6141
-%/s     = 65787.00 / 0.6141                   = 107128
+time_s  = (14 + 18) × 1.55 / 1.40 / 60 = 0.5905
+%/s     = 65787.00 / 0.5905            = 111413
 ```
 
 The whole combo, 21 steps:
@@ -510,15 +512,15 @@ The whole combo, 21 steps:
 | quantity | value |
 |---|---|
 | Best frames | 555 |
-| Counted frames | 582.9: the first four skills run at +40% |
-| Duration | 9.715 s |
+| Frames | 560.5: the first four skills run at +40% |
+| Duration | 9.341 s |
 | Damage | 1011503.08 |
-| Combo `%/s` | 104121 (103129 at 5%, 105132 at 3%) |
-| Attack speed buff always on | 9.620 s, 105146 `%/s` |
-| All three buffs already up at the start | 9.620 s, 1021479.29, 106183 `%/s` |
-| Class buff on | 1119365.56, 115224 `%/s` |
+| Combo `%/s` | 108286 |
+| Attack speed buff always on | 9.250 s, 109352 `%/s` |
+| All three buffs already up at the start | 9.250 s, 1021479.29, 110430 `%/s` |
+| Class buff on | 1119365.56, 119833 `%/s` |
 | Damage with buffs off (`--nobuffs`) | 878113.77 |
-| Combo `%/s` with buffs off | 90390 |
+| Combo `%/s` with buffs off | 94006 |
 | Share of step 9, Black Moonlight | 90653.49 / 1011503.08 = 8.96% |
 
 ## Confidence labels
@@ -535,7 +537,7 @@ The whole combo, 21 steps:
 - **Black Spirit's Rage and the class buff add to a skill's attack speed**
   (decision 0055, point 6). Not tested in the game: in its files the three share
   one stacking group, so only the highest would count: +65% with Black Spirit's
-  Rage, not +80%, and C1 would not break. For AP and critical rate the files agree
+  Rage, not +80%, and C1 would break at step 20 in place of step 12. For AP and critical rate the files agree
   that they add up
   ([class-buffs.md](../docs/research/damage/class-buffs.md)). A recording would
   settle it.
@@ -564,7 +566,7 @@ The whole combo, 21 steps:
   step 2, Ghost Claw when its cooldown allows", not a loop under decision
   0003, and its second Fox Claw comes 1.85 s after the first (6 s
   cooldown). Also open then: whether the "seen in footage" link rule
-  applies to a combo a source published, and how B1's frames with no
-  margin (108272 `%/s`) are shown beside C1 (104121).
+  applies to a combo a source published, and how B1's own frames
+  (108272 `%/s`) are shown beside C1 (108286).
 - The on-cooldown damage of Fatal Blow, Crescent Slash and Ghost Greeting,
   whose tooltips say "damage reduced during cooldown" and give no figure.

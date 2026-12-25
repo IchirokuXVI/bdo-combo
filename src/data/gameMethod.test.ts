@@ -14,7 +14,7 @@ describe('a class from the game\'s files', () => {
   it('scores the worked example of dps-method.md', () => {
     // dps-method.md, "A class from the game's files": Hashashin Succession,
     // Absolute: Hourglass of Death, Prime: Purge, Prime: Ridge Reaver,
-    // Prime: Aal's Dominion, at attack speed +20%, margin 1.04.
+    // Prime: Aal's Dominion, at attack speed +20%.
     //
     // 60ths of a second, file frames / speed x 2 / 1.2:
     //   5493 from `a` to its way out into 5673 (piece 3, frame 18)     147.787 (timing.md)
@@ -22,7 +22,7 @@ describe('a class from the game\'s files', () => {
     //   5679 from `b`, 56 to 84: (4 / 1.15 + 20 / 1.3 + 4) x 2 / 1.2     38.105
     //   5666 from `a` to its end: (7 / 1.1 + 2 / 0.7 + 5 / 1.5 + 8 / 1.1 + 18) x 2 / 1.2
     //     + 31.2 x 2, the last piece not changed by attack speed        125.445
-    //   duration = 340.226 x 1.04 / 60                                  = 5.897 s
+    //   duration = 340.226 / 60                                         = 5.670 s
     // Damage, every skill with a critical chance of 100%, x 2.795:
     //   5493: 6955 x 2 x 2.795                                          = 38878.45
     //   5673: 8576 x 2 x 2.795 x 265 / 245 (All AP +20)                 = 51853.30
@@ -30,14 +30,14 @@ describe('a class from the game\'s files', () => {
     //   5666: 7218 x 2 x 2.795 x 285 / 245                              = 46936.15
     const result = scoreCombo(own('5493 5673 5679 5666'), data(hashashinFile, 'hashashin-succession'))
     expect(result.steps.map((step) => step.seconds!.toFixed(3))).toEqual([
-      '2.562',
-      '0.501',
-      '0.660',
-      '2.174',
+      '2.463',
+      '0.481',
+      '0.635',
+      '2.091',
     ])
-    expect(result.duration).toBeCloseTo(5.897, 3)
+    expect(result.duration).toBeCloseTo(5.67, 3)
     expect(result.damage).toBeCloseTo(199456.11, 1)
-    expect(Math.round(result.dps!)).toBe(33822)
+    expect(Math.round(result.dps!)).toBe(35175)
   })
 
   it('counts only the hits landed when the next skill cuts a skill short', () => {

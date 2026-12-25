@@ -26,8 +26,8 @@ describe('the combo builder', () => {
       { id: 'EM', kind: 'skill', name: 'Evasive Shuriken Malice', skills: ['EM'] },
       data,
     )
-    expect(row.seconds).toBeCloseTo((15 * 1.04) / 60, 9)
-    expect(row.usual).toBeCloseTo((30 * 1.04) / 60, 9)
+    expect(row.seconds).toBeCloseTo(15 / 60, 9)
+    expect(row.usual).toBeCloseTo(30 / 60, 9)
     expect(row.fasterAfter).toBe('M')
   })
 })

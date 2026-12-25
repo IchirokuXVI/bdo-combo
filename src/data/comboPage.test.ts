@@ -19,12 +19,12 @@ describe('the number on a used icon', () => {
 
 describe('the change in DPS after a step', () => {
   test('compares the DPS so far with the step before', () => {
-    // dps-method.md, "Worked examples": the combo so far is 107128 %/s
-    // after step 2, and after step 1 38034.36 / (14 × 1.55 / 1.40 × 1.04 / 60)
-    // = 141567. 107,128 / 141,567 − 1 = −24.3%; step 1 has none.
+    // dps-method.md, "Worked examples": the combo so far is 111413 %/s
+    // after step 2, and after step 1 38034.36 / (14 × 1.55 / 1.40 / 60)
+    // = 147230. 111,413 / 147,230 − 1 = −24.3%; step 1 has none.
     const [first, second] = c1.combo!.steps
     expect(first.change).toBeUndefined()
-    expect(second.change).toBeCloseTo(107128 / 141567 - 1, 3)
+    expect(second.change).toBeCloseTo(111413 / 147230 - 1, 3)
   })
 })
 

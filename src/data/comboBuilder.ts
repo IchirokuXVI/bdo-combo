@@ -4,7 +4,6 @@
 // screen. Every figure and every check comes from `scoreCombo`.
 import {
   FRAME_RATE,
-  MARGIN,
   scoreCombo,
   type ComboBreak,
   type ComboResult,
@@ -231,8 +230,7 @@ export function pickRow(
   data: MethodData,
   options: MethodOptions = {},
 ): PickRow {
-  const margin = options.margin ?? MARGIN
-  const toSeconds = (frames: number) => (frames * margin) / FRAME_RATE
+  const toSeconds = (frames: number) => frames / FRAME_RATE
   const row: PickRow = { ...pick }
 
   const before = building.steps.length

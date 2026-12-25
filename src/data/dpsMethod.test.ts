@@ -20,40 +20,41 @@ describe('the DPS method', () => {
     const result = scoreCombo(combo('C1'), data)
     // "The whole combo": the first four skills run at +40%.
     expect(result.damage).toBeCloseTo(1011503.08, 2)
-    expect(result.duration).toBeCloseTo(9.715, 3)
-    expect(Math.round(result.dps!)).toBe(104121)
+    expect(result.duration).toBeCloseTo(9.341, 3)
+    expect(Math.round(result.dps!)).toBe(108286)
   })
 
   test('C1 with the bonus off is the plain sum, in the same time', () => {
-    // Attack speed still shortens the skills: 878113.77 / 9.715 s.
+    // Attack speed still shortens the skills: 878113.77 / 9.341 s.
     const result = scoreCombo(combo('C1'), data, { bonus: false })
     expect(result.damage).toBeCloseTo(878113.77, 2)
-    expect(Math.round(result.dps!)).toBe(90390)
+    expect(Math.round(result.dps!)).toBe(94006)
   })
 
   test('C1 with all three effects up at the start', () => {
-    // "The whole combo": 9.620 s, 1021479.29, 106183 %/s.
+    // "The whole combo": 9.250 s, 1021479.29, 110430 %/s.
     const result = scoreCombo(combo('C1'), data, { effectsUp: { AS: 10, AP: 10, DP: 10 } })
-    expect(result.duration).toBeCloseTo(9.62, 3)
+    expect(result.duration).toBeCloseTo(9.25, 3)
     expect(result.damage).toBeCloseTo(1021479.29, 2)
-    expect(Math.round(result.dps!)).toBe(106183)
+    expect(Math.round(result.dps!)).toBe(110430)
   })
 
   test('a buff set as always on is up for every step', () => {
     // "The whole combo", attack speed buff always on: the first four skills
-    // run at +55% too, 9.620 s and 105146 %/s. Attack speed gives no damage.
+    // run at +55% too, 9.250 s and 109352 %/s. Attack speed gives no damage.
     const result = scoreCombo(combo('C1'), data, { alwaysOn: ['AS'] })
-    expect(result.duration).toBeCloseTo(9.62, 3)
+    expect(result.duration).toBeCloseTo(9.25, 3)
     expect(result.damage).toBeCloseTo(1011503.08, 2)
-    expect(Math.round(result.dps!)).toBe(105146)
+    expect(Math.round(result.dps!)).toBe(109352)
   })
 
   test('AP over the zone cap counts for 5%', () => {
-    // "Worked examples", Smokescreen at step 17 of C1 with Black Spirit's
-    // Rage: total 2220 + 30 + 20 = 2270, 20 over Hermesia's cap of 2250.
+    // "Worked examples", Smokescreen with the three buffs of C1's step 17
+    // up and Black Spirit's Rage (C1 itself breaks before that step with
+    // Rage): total 2220 + 30 + 20 = 2270, 20 over Hermesia's cap of 2250.
     // ap_gain = (2250 + 0.05 × 20 − 1955) / 245 = 1.20816, and
     // 5580 × 2.66935 × 1.20816 = 17995.56. Counted in full it would be 19150.
-    const step = scoreCombo(combo('C1'), data, { rage: true }).steps[16]
+    const step = scoreCombo(own('BH1 M FB SS SM'), data, { rage: true }).steps[4]
     expect(step.skill).toBe('SM')
     expect(step.damage).toBeCloseTo(17995.56, 2)
   })
@@ -63,23 +64,23 @@ describe('the DPS method', () => {
     // of them fixed. Nothing up: +40%, 29.2 + 22.8 × 1.55 / 1.40 = 54.44
     // (scaled whole it would be 57.57). Attack speed up: +55%, 52.
     const frames = (options: Parameters<typeof scoreCombo>[2]) =>
-      scoreCombo(own('FC BH M'), data, options).steps[1].countedFrames! / 1.04
+      scoreCombo(own('FC BH M'), data, options).steps[1].frames!
     expect(frames({})).toBeCloseTo(54.44, 2)
     expect(frames({ effectsUp: { AS: 10 } })).toBeCloseTo(52, 2)
   })
 
   test("C1 breaks on a cooldown only with Black Spirit's Rage", () => {
-    // "Where a combo breaks": at +80% Shuriken Malice comes back at step 20
-    // 3.672 s after step 12, inside its 4 s. The first 19 skills: 8.078 s,
-    // 1007392.57, 124701 %/s (`python scripts/research/dps_method.py C1 --rage`).
+    // "Where a combo breaks": at +80% Shuriken Malice comes back at step 12
+    // 3.895 s after step 2, inside its 4 s. The first 11 skills: 4.114 s,
+    // 606446.14, 147419 %/s (`python scripts/research/dps_method.py C1 --rage`).
     expect(scoreCombo(combo('C1'), data).break).toBeUndefined()
     const result = scoreCombo(combo('C1'), data, { rage: true })
-    expect(result.break).toMatchObject({ step: 20, kind: 'cooldown', skill: 'M' })
-    expect(result.break!.ready).toBeCloseTo(0.328, 3)
-    expect(result.counted).toBe(19)
-    expect(result.duration).toBeCloseTo(8.078, 3)
-    expect(result.damage).toBeCloseTo(1007392.57, 2)
-    expect(Math.round(result.dps!)).toBe(124701)
+    expect(result.break).toMatchObject({ step: 12, kind: 'cooldown', skill: 'M' })
+    expect(result.break!.ready).toBeCloseTo(0.105, 3)
+    expect(result.counted).toBe(11)
+    expect(result.duration).toBeCloseTo(4.114, 3)
+    expect(result.damage).toBeCloseTo(606446.14, 2)
+    expect(Math.round(result.dps!)).toBe(147419)
   })
 
   test('a combo that ends in Heart Aiming counts the skills before it', () => {
@@ -90,7 +91,7 @@ describe('the DPS method', () => {
     const result = scoreCombo(own('SS HA'), data)
     expect(result.counted).toBe(1)
     expect(result.break).toEqual({ step: 2, kind: 'last', skill: 'HA' })
-    expect(result.duration).toBeCloseTo((((11 * 1.55) / 1.4) * 1.04) / 60, 9)
+    expect(result.duration).toBeCloseTo((11 * 1.55) / 1.4 / 60, 9)
   })
 
   test('a community combo has its timings off: plain damage, no duration or DPS', () => {
@@ -101,15 +102,14 @@ describe('the DPS method', () => {
     expect(result.dps).toBeUndefined()
   })
 
-  test('an effect runs out 10 s of counted time after it started', () => {
-    // Attack speed up with 1.2 s left, so it started at -8.8 s.
+  test('an effect runs out 10 s after it started', () => {
+    // Attack speed up with 1.1 s left, so it started at -8.9 s.
     // Red Rain starts at 0: attack speed is up, so it runs at +55%.
-    // Red Rain before Fox Claw: 71 best frames × 1.04 = 73.84 counted
-    // = 1.2307 s, so Fox Claw starts 10.0307 s after attack speed began:
+    // Red Rain before Fox Claw: 71 frames = 1.1833 s, so Fox Claw starts
+    // 10.0833 s after attack speed began:
     // it runs at +40%. It gets Red Rain's DP debuff:
     // (2220 − 1955) / (2220 − 1975) = 265 / 245, +8.16%.
-    // (In best frames, 71 / 60 = 1.1833 s, attack speed would still be up.)
-    const steps = scoreCombo(own('RR FC'), data, { effectsUp: { AS: 1.2 } }).steps
+    const steps = scoreCombo(own('RR FC'), data, { effectsUp: { AS: 1.1 } }).steps
     expect(steps[0].attackSpeed).toBeCloseTo(0.55, 9)
     expect(steps[0].gain).toBeCloseTo(0, 9)
     expect(steps[1].attackSpeed).toBeCloseTo(0.4, 9)
@@ -125,18 +125,18 @@ describe('the DPS method', () => {
     expect(result.counted).toBe(10)
     expect(Math.round(result.damage!)).toBe(559109)
     // 331 best frames; the first, Shadow Slash's 11, at +40%.
-    expect(result.duration).toBeCloseTo((((11 * 1.55) / 1.4 + 320) * 1.04) / 60, 9)
-    expect(Math.round(result.dps!)).toBe(97105)
+    expect(result.duration).toBeCloseTo(((11 * 1.55) / 1.4 + 320) / 60, 9)
+    expect(Math.round(result.dps!)).toBe(100990)
   })
 
   test('a combo broken at step 4 counts 3 skills, the last in full', () => {
     const result = scoreCombo(own('SS FB RR SS SF FC BH BM GC M'), data, apUp)
     expect(result.counted).toBe(3)
     expect(result.break).toMatchObject({ step: 4, kind: 'cooldown', skill: 'SS' })
-    expect(result.break!.ready).toBeCloseTo(3 - (((11 * 1.55) / 1.4 + 11 + 71) * 1.04) / 60, 9)
-    expect(result.duration).toBeCloseTo(1.781, 3)
+    expect(result.break!.ready).toBeCloseTo(3 - ((11 * 1.55) / 1.4 + 11 + 71) / 60, 9)
+    expect(result.duration).toBeCloseTo(1.713, 3)
     expect(Math.round(result.damage!)).toBe(120426)
-    expect(Math.round(result.dps!)).toBe(67598)
+    expect(Math.round(result.dps!)).toBe(70302)
     expect(result.steps.map((step) => step.state)).toEqual([
       ...Array(3).fill('counted'),
       ...Array(7).fill('not-counted'),
@@ -146,10 +146,10 @@ describe('the DPS method', () => {
   test('a wait lasts from the end of the skill before, played in full', () => {
     const result = scoreCombo(own('SS FB RR ~SS SF FC BH BM GC M'), data, apUp)
     expect(result.break).toBeUndefined()
-    expect(result.steps[3].wait).toBeCloseTo(1.219, 3)
+    expect(result.steps[3].wait).toBeCloseTo(1.287, 3)
     expect(Math.round(result.damage!)).toBe(559109)
-    expect(result.duration).toBeCloseTo(7.125, 3)
-    expect(Math.round(result.dps!)).toBe(78468)
+    expect(result.duration).toBeCloseTo(6.967, 3)
+    expect(Math.round(result.dps!)).toBe(80255)
   })
 
   test('Black Moonlight does not start after a wait', () => {
@@ -195,9 +195,9 @@ describe('the DPS method', () => {
     const seq = '~M FB SS HA EM BS FC BM GC SF M ST CT DC MD SM FB RR M EM'
     const result = scoreCombo({ seq, kind: 'loop', source: 'user, 2026-12-21' }, data)
     expect(result.loopProblem).toBeUndefined()
-    expect(result.steps[0].wait).toBeCloseTo(5.579, 3)
-    expect(result.duration).toBeCloseTo(15.129, 3)
+    expect(result.steps[0].wait).toBeCloseTo(5.634, 3)
+    expect(result.duration).toBeCloseTo(14.817, 3)
     expect(result.damage).toBeCloseTo(952568.83, 2)
-    expect(Math.round(result.dps!)).toBe(62962)
+    expect(Math.round(result.dps!)).toBe(64290)
   })
 })

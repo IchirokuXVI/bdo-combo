@@ -5,10 +5,10 @@ and every cooldown is met across the wrap-around, so pass 2, 3, ... are
 identical to pass 1. Uses the times, link rules and damage of
 ninja_combo_search.py (specs/ninja-succession-timings.md, decision 0003):
 strong pairs only, plus Smokescreen into anything. Beheading first hit is an
-opener and is left out. Counted time is best frames x 1.04.
+opener and is left out. A time in seconds is best frames / 60.
 
 No loop without waits exists with the skills that have usable times (searched
-at 3%, 4% and 5% margins, with and without weak pairs): their cooldowns allow
+with and without weak pairs): their cooldowns allow
 fewer casting frames than the loop lasts. So a step may wait: '~X' lets the
 previous skill play in full (no cancel), waits until X is off cooldown, then
 casts X. Skills that need a given skill just before them (Heart Aiming,
@@ -58,13 +58,12 @@ import ninja_combo_search as base
 import research_data as D
 
 DMG, CD, CDKEY, t, ok = base.DMG, base.CD, base.CDKEY, base.t, base.ok
-M = 1.04         # counted time = best frames x M; cooldowns checked with it
 SKILLS = [s for s in DMG if s != 'BH1']
 GEN = base.GEN
 full = base.full  # frames of a skill played in full (whole-skill time when measured)
 # a skill that needs a given skill just before it cannot start after a wait
 NEEDS_PRED = {s for s in base.ENTRY if not base._S[s].get('after_wait')}
-need = {s: CD[s] * 60 / M for s in DMG}  # min best frames between uses
+need = {s: CD[s] * 60 for s in DMG}  # min best frames between uses
 K = lambda s: CDKEY.get(s, s)
 # share of time a skill can fill when used as often as its cooldown allows,
 # at its longest strong-link time
@@ -80,7 +79,7 @@ def maxb():
 
 def bonus(T, ap):
     """Damage factor of a skill starting at T (best frames); ap = {effect: start of its last application}."""
-    return 1 + sum(base.BONUS[e] for e, t0 in ap.items() if (T - t0) * M / 60 < base.BUFF_S - 1e-9)
+    return 1 + sum(base.BONUS[e] for e, t0 in ap.items() if (T - t0) / 60 < base.BUFF_S - 1e-9)
 
 
 def applies(s, T, ap):
@@ -146,7 +145,7 @@ def check(seq, verbose=False):
 def search(maxlen, beam, lam, tmin=0.0, tmax=1e9, maxwait=1e9, maxwaits=99, mu=0.0, buffcap=None):
     """Best loop by damage / loop time.
 
-    tmin, tmax: loop time window in seconds (counted, x M).
+    tmin, tmax: loop time window in seconds.
     maxwait: frames (best) one wait may last; maxwaits: waits per loop,
     the wait back to the start included.
     mu: weight of wasted cooldown in the beam ranking. A skill that is off
@@ -154,7 +153,7 @@ def search(maxlen, beam, lam, tmin=0.0, tmax=1e9, maxwait=1e9, maxwaits=99, mu=0
     tight cooldowns a loop must waste little, so mu > 0 keeps chains that
     spread skills evenly instead of spending them all at the start.
     """
-    lo, hi = tmin * 60 / M, tmax * 60 / M
+    lo, hi = tmin * 60, tmax * 60
     # state: seq, T (start of last skill), dmg, last{k:start}, first{k:start}, waits
     # dmg counts the buff bonus from a cold start; ap = {effect: start of its last use}
     states = [((s,), 0, DMG[s], {K(s): 0}, {K(s): 0}, 0, applies(s, 0, {})) for s in SKILLS]
@@ -273,14 +272,14 @@ def front(r, win=10.0):
     from a cold start is the same as on every pass, so waits inside the
     opening count."""
     dmg_, L, out, waits, excess, pos, starts = r
-    wf = win * 60 / M
+    wf = win * 60
     d = 0.0; ap = {}
     for i, x in enumerate(out):
         d += DMG[x.lstrip('~')] * bonus(starts[i], ap); applies(x.lstrip('~'), starts[i], ap)
         end = starts[i + 1] if i + 1 < len(starts) else L
         if end >= wf:
-            return d / (end * M / 60), end * M / 60
-    return d / (L * M / 60), L * M / 60
+            return d / (end / 60), end / 60
+    return d / (L / 60), L / 60
 
 
 # Buffs and debuffs a loop must keep up (user, 2026-12-15). Sources and
@@ -306,7 +305,7 @@ def buff_ok(marked, cap):
         if not ts:
             return False
         gaps = [b - a for a, b in zip(ts, ts[1:])] + [ts[0] + L - ts[-1]]
-        if max(gaps) * M / 60 > cap + 1e-9:
+        if max(gaps) / 60 > cap + 1e-9:
             return False
     return True
 
@@ -318,14 +317,14 @@ def buff_excess(seq, starts, L, cap):
     for src, _ in BUFFS.values():
         ts = [st for x, st in zip(seq, starts) if x.lstrip('~') in src]
         if not ts:
-            tot += L * M / 60; continue
+            tot += L / 60; continue
         gaps = [b - a for a, b in zip(ts, ts[1:])] + [ts[0] + L - ts[-1]]
-        tot += max(0.0, max(gaps) * M / 60 - cap)
+        tot += max(0.0, max(gaps) / 60 - cap)
     return tot
 
 
 def buff_gaps(seq, starts, L):
-    """Longest time without each buff in a loop, counted seconds (x M).
+    """Longest time without each buff in a loop, in seconds.
 
     A buff starts when its skill starts and lasts its duration; the loop
     repeats, so the gap from the last use back to the first counts.
@@ -335,9 +334,9 @@ def buff_gaps(seq, starts, L):
     for name, (src, dur) in BUFFS.items():
         ts = [st for x, st in zip(seq, starts) if x.lstrip('~') in src]
         if not ts:
-            out[name] = L * M / 60; continue
+            out[name] = L / 60; continue
         gaps = [b - a for a, b in zip(ts, ts[1:])] + [ts[0] + L - ts[-1]]
-        out[name] = max(0.0, max(g * M / 60 for g in gaps) - dur)
+        out[name] = max(0.0, max(g / 60 for g in gaps) - dur)
     return out
 
 
@@ -351,7 +350,7 @@ def anneal(start, iters, tmax, maxwait, maxwaits, maxlen, seed=0, temp0=20000.0,
     lead: skills that stay at the start of the loop, unchanged (an opener)."""
     import math, random
     rnd = random.Random(seed)
-    hi, lo = tmax * 60 / M, tmin * 60 / M
+    hi, lo = tmax * 60, tmin * 60
 
     def score(seq):
         r = auto(seq, maxwait, ramp)
@@ -364,7 +363,7 @@ def anneal(start, iters, tmax, maxwait, maxwaits, maxlen, seed=0, temp0=20000.0,
         nfull = sum(x.startswith('~') for x in out)
         pen = fullpen * nfull + 10000 * excess + 15000 * max(0, nw - maxwaits) + 300 * max(0.0, L - hi) + 3000 * max(0.0, lo - L)
         fr = wfront * front(r, win)[0] if wfront else 0.0
-        return dmg / (L * M / 60) + fr - pen, r
+        return dmg / (L / 60) + fr - pen, r
 
     lead = list(lead)
     if lead:
@@ -408,14 +407,14 @@ def show(seq):
         print('INVALID'); return
     dmg, L, w = r
     nw = sum(x.startswith('~') for x in seq)
-    print(f"loop: n={len(seq)} best_frames={L:.1f} waits={nw} wait_frames={w:.1f} time_s={L*M/60:.3f} "
-          f"wait_s={w*M/60:.3f} dmg={dmg:.2f} dps={dmg/(L*M/60):.0f}")
+    print(f"loop: n={len(seq)} best_frames={L:.1f} waits={nw} wait_frames={w:.1f} time_s={L/60:.3f} "
+          f"wait_s={w/60:.3f} dmg={dmg:.2f} dps={dmg/(L/60):.0f}")
     print('  ' + ' '.join(seq))
     r2 = auto([x.lstrip('~') for x in seq])
     if r2 and abs(r2[1] - L) < 1e-6:
         for name, (src, dur) in BUFFS.items():
             ts = [st for x, st in zip(r2[2], r2[6]) if x.lstrip('~') in src]
-            g = max([b - a for a, b in zip(ts, ts[1:])] + [ts[0] + r2[1] - ts[-1]]) * M / 60 if ts else r2[1] * M / 60
+            g = max([b - a for a, b in zip(ts, ts[1:])] + [ts[0] + r2[1] - ts[-1]]) / 60 if ts else r2[1] / 60
             print(f'  {name}: renewed at least every {g:.2f} s' + ('' if g <= dur else f', DOWN {g - dur:.2f} s per loop'))
         fd, ft = front(r2)
         print(f'  opening: first {ft:.2f} s at {fd:.0f} %/s')
@@ -443,15 +442,10 @@ if __name__ == '__main__':
     ap.add_argument('--check')
     ap.add_argument('--lead', default='', help='with --anneal: skills kept at the start of the loop (an opener)')
     ap.add_argument('--fullpen', type=float, default=0, help='with --anneal: score penalty (%%/s) per skill played in full')
-    ap.add_argument('--margin', type=float, default=1.04, help='counted time = best frames x this (1.016: about +40%% attack speed)')
     ap.add_argument('--nobonus', action='store_true', help='leave the buff damage bonus out')
     a = ap.parse_args()
     if a.nobonus:
         base.nobonus()
-    if a.margin != M:
-        M = a.margin
-        need = {s: CD[s] * 60 / M for s in DMG}
-        FILL = {K(s): max([t(s, b) for b in SKILLS if ok(s, b)] + [full(s) or 0]) / need[s] for s in SKILLS}
     a.check = a.check and resolve(a.check)
     a.anneal = a.anneal and resolve(a.anneal)
     if a.check and a.rotate:
@@ -459,7 +453,7 @@ if __name__ == '__main__':
         for i in range(len(q)):
             rq = q[i:] + q[:i]; r = auto(rq)
             if r:
-                print(f'{i:3d} loop {r[0] / (r[1] * M / 60):6.0f}  opening {front(r, a.win)[0]:6.0f}  {" ".join(rq[:6])} ...')
+                print(f'{i:3d} loop {r[0] / (r[1] / 60):6.0f}  opening {front(r, a.win)[0]:6.0f}  {" ".join(rq[:6])} ...')
     elif a.check:
         show(a.check.split())
     elif a.anneal:

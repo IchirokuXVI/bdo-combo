@@ -84,5 +84,6 @@ Research findings are not specs. They live in
 | [0057](decisions/0057-scoring-a-class-from-the-game-files.md) | How a class from the game's files is scored: attack speed, starts and ways out, hits, buffs | proposed |
 | [0058](decisions/0058-parameters-typed-before-consumables.md) | The stats in Parameters are typed before consumables; one global set, defaults, a custom monster DP, and the attack speed a combo needs | accepted |
 | [0059](decisions/0059-how-skill-add-ons-count.md) | How skill add-ons count: any skill, tiers, loops, always on | accepted |
+| [0062](decisions/0062-no-time-margin.md) | No time margin on skill times, for now | accepted |
 
 Template: [decisions/TEMPLATE.md](decisions/TEMPLATE.md)
