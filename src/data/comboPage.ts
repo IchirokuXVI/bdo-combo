@@ -240,8 +240,8 @@ export function comboSteps(
       damage: result?.damage,
       share: result?.share,
       comboDps,
-      change:
-        comboDps !== undefined && before !== undefined ? comboDps / before - 1 : undefined,
+      // None after steps with no damage yet: there is nothing to compare with.
+      change: comboDps !== undefined && before ? comboDps / before - 1 : undefined,
     }
   })
 

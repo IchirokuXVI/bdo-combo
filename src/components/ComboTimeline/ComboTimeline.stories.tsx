@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { expect, fn } from 'storybook/test'
+import { expect, fn, waitFor } from 'storybook/test'
 import preview from '../../../.storybook/preview'
 import combosFile from '../../../docs/research/ninja-succession/combos.json'
 import { researchedSkills } from '../../data/builderView.ts'
@@ -78,11 +78,13 @@ export const FramesAndZoom = meta.story({
     await userEvent.click(canvas.getByRole('button', { name: 'More zoom' }))
     await userEvent.click(canvas.getByRole('button', { name: 'More zoom' }))
     await expect(canvas.getByText('300%')).toBeVisible()
-    // The selected step, near the end, is brought into view.
-    const track = canvas.getByRole('group', { name: /^Timeline/ }).getBoundingClientRect()
-    const step = canvas.getByRole('button', { name: /^Step 19, / }).getBoundingClientRect()
-    await expect(step.left).toBeGreaterThanOrEqual(track.left)
-    await expect(step.left).toBeLessThan(track.right)
+    // The selected step, near the end, is brought into view, once the new width is measured.
+    await waitFor(async () => {
+      const track = canvas.getByRole('group', { name: /^Timeline/ }).getBoundingClientRect()
+      const step = canvas.getByRole('button', { name: /^Step 19, / }).getBoundingClientRect()
+      await expect(step.left).toBeGreaterThanOrEqual(track.left)
+      await expect(step.left).toBeLessThan(track.right)
+    })
   },
 })
 

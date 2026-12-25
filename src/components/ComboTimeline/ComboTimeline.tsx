@@ -119,7 +119,7 @@ export function ComboTimeline({ timeline, selected, onSelect }: ComboTimelinePro
   }
 
   const cooldowns = timeline.cooldowns.filter(({ reused }) => reused || !reusedOnly)
-  const highest = Math.max(...damage.map((one) => one.damage), 1)
+  const highest = Math.max(...damage.map((one) => one.damage), 0)
   const percents = timeline.speeds.map(({ percent }) => percent)
   const slowest = Math.min(...percents)
   const fastest = Math.max(...percents)
@@ -392,7 +392,7 @@ export function ComboTimeline({ timeline, selected, onSelect }: ComboTimelinePro
                   style={
                     {
                       ...span({ from: one.start, to: one.start + one.seconds }),
-                      '--share': one.damage / highest,
+                      '--share': highest > 0 ? one.damage / highest : 0,
                     } as CSSProperties
                   }
                 />

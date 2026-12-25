@@ -29,6 +29,13 @@ test('a loop draws what the pass before left, and only that', () => {
   expect(spans('DP debuff')[0].to).toBeCloseTo(2.632, 2)
 })
 
+// The first hit of Beheading cannot be the last skill, so alone it is not
+// counted and there are no checks to take the gaps from.
+test('with no skill counted, every buff is never applied', () => {
+  const notes = timelineOf('BH1').buffs.map(({ note }) => note)
+  expect(notes).toEqual(['Never applied', 'Never applied', 'Never applied'])
+})
+
 // Shadow Slash is ready after 3 s and Fatal Blow after 6 s (skills.json), so
 // a pass lasts 6 s: Fatal Blow is just ready in the next one. Neither skill
 // is used twice in one pass.

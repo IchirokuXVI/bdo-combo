@@ -226,7 +226,8 @@ export function comboTimeline(
   const buffs = [...events].map(([code, all]): BuffLane => {
     const check = result.effects.find((one) => one.code === code)
     const longest = check?.longest
-    const never = check !== undefined && longest === undefined
+    // With no step counted there are no checks, and nothing was applied either.
+    const never = longest === undefined && all.length === 0
     const problem = check !== undefined && !check.ok
     return {
       code,
@@ -413,9 +414,11 @@ export function comboTimeline(
         label: 'Combo DPS so far (%/s)',
         value: wholeNumber(scored.comboDps ?? 0),
         note:
-          n === 0 || !before || scored.comboDps === undefined
+          n === 0
             ? 'The first skill counted'
-            : `${change(scored.comboDps / before - 1)} from the skill before`,
+            : !before || scored.comboDps === undefined
+              ? ''
+              : `${change(scored.comboDps / before - 1)} from the skill before`,
       },
     ]
     return { ...about, facts }

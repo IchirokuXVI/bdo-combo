@@ -1300,8 +1300,9 @@ function score(combo: ComboInput, data: MethodData, options: MethodOptions): Sco
     }
     sofar += damages[n]
     if (dps !== undefined) {
-      result.dps = damages[n] / seconds
-      result.comboDps = sofar / (w.start + seconds)
+      // A first step cut short at once: no time has passed yet.
+      result.dps = seconds > 0 ? damages[n] / seconds : 0
+      result.comboDps = w.start + seconds > 0 ? sofar / (w.start + seconds) : 0
     }
     return result
   })
