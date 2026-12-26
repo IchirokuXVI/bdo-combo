@@ -8,7 +8,7 @@ Where the design and a spec disagree, the spec wins.
 ## Reading it
 
 - **To look at it:** open a page in a browser. Make the window 1440 px wide,
-  390 for the phone pages (15, 16, 25, 50, 51, 52, 59, 68, 72, 75, 95, 96, 97, 103, 136, 139, 143), 844 x 390 for page 26,
+  390 for the phone pages (15, 16, 25, 50, 51, 52, 59, 68, 72, 75, 95, 96, 97, 103, 136, 139, 143, 152, 153), 844 x 390 for page 26,
   or 1920 for pages 78 to 82.
 - **To build from it:** read the page's HTML. Spacing and layout are in the
   styles; shared values are in
@@ -16,8 +16,8 @@ Where the design and a spec disagree, the spec wins.
   components from it, do not paste its markup
   ([ui-workflow.md](../../specs/ui-workflow.md)).
 
-The pages are still: buttons do nothing, except a few in 78 to 84 and
-88 to 97 that open another of these pages. Read the specs below for what they
+The pages are still: buttons do nothing, except a few in 78 to 84,
+88 to 97 and 144 to 153 that open another of these pages. Read the specs below for what they
 do. The fonts load from Google Fonts, so without internet the text looks
 different. The game pictures are in
 [`docs/research/ui-layout/`](../research/ui-layout/).
@@ -125,6 +125,22 @@ accepts the build. They win over screen 112, and over 1, 11, 15 and 85, for
 the card. Screen 138 is not a page of the app: it collects the states, with
 the details of the warning icon open. "42–72%" and "42–100%" are examples.
 
+Screens 144 to 153 are the suggestions of the combo builder and its generator,
+approved by the owner on 2026-12-26 and not built yet. Screen 144 is the Combo
+tab with the suggestions (point at one to see what follows it), 145 the same
+with one open, 152 the same on a phone. Screens 147 to 150 are the Generator
+tab: before a search, with combos of 10 s, until a monster dies, and from the
+combo in the builder; 153 is a phone. Screens 146 and 151 are not pages of the
+app: they collect the states. On the Combo tab only the block "Suggestions" and
+the third tab are the target; the rest is a copy of the page as built. The
+menu "Combo builder" gets a third entry, "Generator". On the Generator tab
+"Generate combo" is the main button, so "Save combo" is an outlined one there.
+The figure of a suggestion is the DPS over the next 4 s when its sequence is
+followed; "Combo DPS (%/s) goes to" is that of the whole combo after its
+sequence. The combos and figures were computed for Magaia Temple and 2,220 AP
+by a prototype that is not in the repository, except where a page says sample.
+The choices "Margin" in 151 wait for a recording.
+
 Screens 125 to 132 are the navbar with sections and menus, approved by the
 owner on 2026-12-24 and built. They have the numbers they have in Claude
 Design; 104 to 111 and 113 to 124 are not in this folder. Screen 125 is not a
@@ -175,6 +191,8 @@ Every screen also needs [app-screens.md](../../specs/app-screens.md),
 | Combo builder | 5, 20, 21, 22, 60 to 68, 76 | 0013, 0016, 0039, 0040 |
 | Combo builder, Parameters | 98 to 103, 112 | 0053, 0058, 0059 |
 | Combo builder, timeline | 133 to 136 | 0016, 0039, 0062 |
+| Combo builder, suggestions | 144, 145, 146, 152 | 0003, 0039, 0058, 0062 |
+| Combo builder, generator | 147 to 151, 153 | 0003, 0039, 0058, 0062 |
 | Class list | 76, 77 | 0005 |
 | Navbar | 125 to 128, 130 to 132 | 0019, 0029 |
 | Skills | 88 to 97, 140 to 143 | 0047, 0048, 0049, 0056 |
