@@ -38,6 +38,9 @@ export const CLASSES = [
 
 export type ClassSpec = { class: string; spec: string }
 
+/** The class a page starts on. */
+export const FIRST_CLASS: ClassSpec = { class: 'Ninja', spec: 'Succession' }
+
 /** The classes without Succession and Awakening, with the one spec they have. */
 const ONE_SPEC: Readonly<Record<string, string>> = {
   Archer: 'Ascension',

@@ -92,5 +92,6 @@ Research findings are not specs. They live in
 | [0065](decisions/0065-class-mechanics-in-a-combo.md) | Class mechanics (states, forms, ammo) count in a combo: one engine with a small part for each class, researched before it is built | accepted |
 | [0066](decisions/0066-skills-that-cannot-be-learned-together.md) | Skills that cannot be learned together: a combo uses only one of them, and the user can pick which in the generator | accepted |
 | [0068](decisions/0068-suggestions-to-start-a-combo.md) | Suggestions to start a combo: an empty combo gets them too, and none are shown while the combo has a problem to fix | proposed |
+| [0069](decisions/0069-one-class-at-a-time.md) | Every page has the Class field in its header, and Browse and Saved show one class at a time | accepted |
 
 Template: [decisions/TEMPLATE.md](decisions/TEMPLATE.md)

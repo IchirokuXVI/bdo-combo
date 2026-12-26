@@ -39,14 +39,14 @@ type ReadSlots = { number: string; slots: CharacterSlots | 'failed' }
 /**
  * The layouts of the game's folder for the Library, read while the folder is
  * connected and none otherwise (decision 0054). It only reads the game's
- * files; saving one writes a record. `filterClass` is the class the Library is
- * filtered by, and `onOpen` opens a page by the id of a layout.
+ * files; saving one writes a record. `ofPage` is the class and spec the
+ * Library shows, and `onOpen` opens a page by the id of a layout.
  */
 export function useGameLayouts(
   folder: FolderState['kind'],
   records: readonly SavedRecord[],
   characters: readonly Character[],
-  filterClass: string,
+  ofPage: SaveClass,
   onOpen: (layoutId: string) => void,
 ): { game: LibraryGame | undefined; readAgain: () => void } {
   const connected = folder === 'connected'
@@ -237,7 +237,9 @@ export function useGameLayouts(
         start:
           of ??
           CLASS_SPECS.find((spec) =>
-            classes.length === 1 ? fits(spec) : spec.class === filterClass,
+            classes.length === 1
+              ? fits(spec)
+              : spec.class === ofPage.class && spec.spec === ofPage.spec,
           ),
       }
     },

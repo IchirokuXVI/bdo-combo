@@ -1,7 +1,7 @@
 # Saved data
 
 Status: draft
-Last updated: 2026-12-25
+Last updated: 2026-12-26
 
 The shape of everything the user saves, and the rules for reading, changing
 and comparing it. From decisions
@@ -26,6 +26,7 @@ browser's storage), `src/data/snapshots.ts` (files with many records),
 | local storage | `bdo-combo:screenshot` | the picture behind every layout: `none`, `own <image id>`, `app <resolution>` for one of the app's screenshots (`app 2560x1440`), or no entry for Automatic; not a record |
 | local storage | `bdo-combo:key-character` | the character whose keys the key picker shows: its number, or no entry for "No character"; not a record. Import my keybinds starts on it and does not change it |
 | local storage | `bdo-combo:library-character` | the character whose skills the layouts from the game show in the Library ([decision 0054](decisions/0054-layouts-from-the-game-in-the-library.md)): its number, or no entry while none is chosen; not a record. A number the folder no longer has counts as none |
+| local storage | `bdo-combo:class` | the class and spec Browse or the Library showed last, as `{"class": "Ninja", "spec": "Succession"}` ([decision 0069](decisions/0069-one-class-at-a-time.md)); not a record |
 | local storage | `bdo-combo:keyboard` | the keyboard drawn to set the key of a quick slot: `qwerty`, `azerty`, `qwertz`, or no entry for Automatic; not a record |
 | IndexedDB `bdo-combo`, store `remembered` | `screenshot <image id>` | the user's image, its smaller copy and its size; not a record, so neither export nor the folder has it |
 | the same store | `folder`, `lastCopy` | the folder the user chose, and when the two sides were last the same; not records |

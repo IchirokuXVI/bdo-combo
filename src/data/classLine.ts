@@ -1,6 +1,15 @@
 // The class line of a card or a page (app-screens.md, "Details that come
 // from the approved mocks").
 
+import type { ClassSpec } from './classes.ts'
+
+/** "Ninja, Succession". */
+export const className = (of: ClassSpec) => `${of.class}, ${of.spec}`
+
+/** The classes of some items, each once, in a sentence: "Succession Ninja and Awakening Drakania". */
+export const classNames = (items: readonly ClassSpec[]): string =>
+  new Intl.ListFormat('en-GB').format(new Set(items.map((one) => `${one.spec} ${one.class}`)))
+
 export type ClassLineItem = {
   kind: 'combo' | 'loop' | 'layout'
   class: string
