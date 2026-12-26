@@ -168,6 +168,8 @@ export type MethodSource = {
   link: (skill: string, from: string | undefined, next: string) => Link
   /** The usual input, when the source has one. */
   input: (skill: string) => string | undefined
+  /** The skills of which a character can learn only one, two or more in each choice (decision 0066). */
+  choices: readonly (readonly string[])[]
 }
 
 /** The data of one class and spec, with the buff and zone data. */
@@ -620,6 +622,8 @@ export function footageSource(
       }
     },
     input: (skill) => skills[skill]?.input,
+    // The one class of this kind has one skill of each choice in its file.
+    choices: [],
   }
 }
 

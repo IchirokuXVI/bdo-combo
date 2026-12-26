@@ -392,6 +392,12 @@ The first row of Checks, "timing", is there only when the combo breaks
 | breaks on a cooldown | "Shadow Slash is used again before it is ready." (mock 21) |
 | breaks on another check | the words of the break (dps-method.md, "Where a combo breaks") with a full stop: "Fox Claw cannot follow Shuriken Malice." |
 
+A row "Problem: skills" is there for each choice of which the combo has two or more
+skills, with a time or not
+([decision 0066](decisions/0066-skills-that-cannot-be-learned-together.md)):
+"Dominion Slash and Prophecy Blade cannot be learned together. Use only one of
+them." No skill turns grey, and the combo can be saved.
+
 "3 of 10 Skills counted" takes the steps counted from the DPS method: a
 skill with no time is not one of them.
 
@@ -451,6 +457,7 @@ until the owner accepts the build.
 | A press on a row | adds that skill or string only. The rest of its sequence is then first, "Next in the sequence you started", while its skills are added in order, from any list. Another change, or Undo, ends it |
 | Details of a row | each skill with its input and time, what the sequence adds, the DPS the combo then has (the figures the panel shows once it is added), "Add Fatal Blow", "Add all 4" (one change: one Undo takes it back) and "Do not suggest again" |
 | Opening the details | the pointer resting on the row, or the button at its end. Escape, a press outside, or the pointer or the focus leaving closes them; opened with the button, the pointer leaving does not. With no room at the right of the row, as on a phone, only the button opens them, under the row |
+| Skills that cannot be learned together | a skill, string or sequence with one that the combo excludes is not listed at all, neither here nor under the excluded skills ([decision 0066](decisions/0066-skills-that-cannot-be-learned-together.md)) |
 | Excluded skills | "1 excluded skill would be here" opens a list with the cooldown and DPS of each, "Add" and "Suggest again". No line when there is none. "Do not suggest again" on a string excludes that string, not its skills (agent, 2026-12-26) |
 | Height | the same with rows, while it works, and with a message in their place, so the lists under it stay in place ([decision 0063](decisions/0063-builder-side-column-stays.md), point 4). A box with a message is as high as the rows, where mock 146 has a lower one (agent, 2026-12-26) |
 | While it works | "Best right now" is there at once, in the second place; the first says "Looking 4 s ahead" |

@@ -3,18 +3,18 @@
 // files of the class itself.
 import type { ClassSpec } from './classes.ts'
 import type {
-  End,
-  GeneratedCombos,
+  GenerateInput,
   Look,
   LookJob,
+  Made,
+  MakeJob,
   NoCombo,
-  SearchInput,
   SuggestInput,
 } from './comboSearch.ts'
 
 export type SearchTask =
   | { kind: 'look'; input: Omit<SuggestInput, 'data'>; job: LookJob }
-  | { kind: 'generate'; input: Omit<SearchInput, 'data'> & { end: End } }
+  | { kind: 'make'; input: Omit<GenerateInput, 'data'>; job: MakeJob }
 
 /** `search`: the same for every job of one search, so a worker prepares it once. */
 export type SearchRequest = { id: number; search: number; of: ClassSpec; task: SearchTask }
@@ -22,5 +22,5 @@ export type SearchRequest = { id: number; search: number; of: ClassSpec; task: S
 export type SearchReply =
   | { id: number; kind: 'looks'; looks: Look[] }
   | { id: number; kind: 'progress'; share: number }
-  | { id: number; kind: 'generated'; made: GeneratedCombos | NoCombo }
+  | { id: number; kind: 'made'; made: Made | NoCombo }
   | { id: number; kind: 'failed'; message: string }

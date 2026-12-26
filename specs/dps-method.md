@@ -233,6 +233,10 @@ step, in this order; steps with no time are skipped, as above.
 - A pair that is not in `pairs.strong`, and whose first skill is not in
   `pairs.any_after`, is "not seen in footage": it takes the "anything else"
   time, and the combo builder counts such pairs.
+- Skills of which a character can learn only one
+  ([decision 0066](decisions/0066-skills-that-cannot-be-learned-together.md)) are no
+  break: a combo with two of them keeps its figures, and Checks says so. Generated
+  combos and suggestions never have two.
 - A use inside its own cooldown is a break. The reduced damage of a use
   during its cooldown (decision 0003, point 7) is not applied yet.
 
