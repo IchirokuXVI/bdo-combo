@@ -64,8 +64,9 @@ type Played = {
   /** Places in the skill's buffs that an attack gives; any other is given when the skill is used. */
   onHit: ReadonlySet<number>
   /**
-   * Set when the attacks are as many as the lines of the tooltip promise, each once: the
-   * tooltip's sum, which all of them together do, whatever line each has in the files.
+   * Set when the attacks are as many as the lines of the tooltip promise, each once, and none
+   * of those lines belongs to another way of using the skill: the tooltip's sum, which all of
+   * them together do, whatever line each has in the files.
    */
   together?: number
 }
@@ -89,9 +90,10 @@ function orders<T>(list: readonly T[]): T[][] {
  * hits then come out as other counts than the tooltip promises for each
  * percentage, and another order gives those counts: Prime: Black Moonlight
  * says "2535% x1, 8449% x3" and has one attack of line 2 and three of line
- * 1, so its line 1 is 8449%.
+ * 1, so its line 1 is 8449%. An order the file gives (`lines`) wins.
  */
-function linesOf(skill: GameSkill): number[] {
+function linesOf(skill: GameSkill): readonly number[] {
+  if (skill.lines) return skill.lines
   const tooltip = [...new Set(skill.damage.map(([percent]) => percent))]
   if (tooltip.length < 2 || tooltip.length > 5) return tooltip
   const promised = new Map<number, number>()
@@ -108,6 +110,17 @@ function linesOf(skill: GameSkill): number[] {
     return orders(tooltip).find(fits) ?? tooltip
   }
   return tooltip
+}
+
+/**
+ * Whether a damage line of the tooltip that these pieces lack comes from another way of using
+ * the skill, so that they never do the tooltip's sum: Prime: Divider's extra attack needs one
+ * more key press.
+ */
+export function lacksLine(skill: GameSkill, pieces: readonly GamePiece[]): boolean {
+  if (!skill.line_elsewhere) return false
+  const { length } = linesOf(skill)
+  return new Set(pieces.flatMap(landingHits).map(({ line }) => (line - 1) % length)).size < length
 }
 
 /** The percentage each attack of these pieces does, in playing order; 0 for one that does none to one enemy. */
@@ -193,7 +206,8 @@ export function gameSource(file: GameSkillsFile): MethodSource {
   /** The route a use plays: the Succession form's when it has one, else the start it was led into. */
   const routeOf = (number: string, from: string | undefined): Played | undefined => {
     const skill = skills[number]
-    if (!skill || Object.keys(skill.starts).length === 0) return undefined
+    // One the game plays by itself with another skill is no use of its own: a saved combo that holds it goes on without it.
+    if (!skill || skill.part_of !== undefined || Object.keys(skill.starts).length === 0) return undefined
     const form = skill.form?.pieces && skill.form.cuts ? skill.form : undefined
     const start = from !== undefined && skill.starts[from] ? from : STANDING
     const key = `${number} ${form ? 'form' : start}`
@@ -221,7 +235,10 @@ export function gameSource(file: GameSkillsFile): MethodSource {
     }
     const counted = !oneEnemy && route.pieces.every((piece) => landingHits(piece).every((hit) => !hit.percent))
     const together =
-      counted && hits.length === skill.tooltip_hits && hits.length === tooltipHits(skill.damage)
+      counted &&
+      hits.length === skill.tooltip_hits &&
+      hits.length === tooltipHits(skill.damage) &&
+      !lacksLine(skill, route.pieces)
         ? tooltipDamage(skill.damage)
         : undefined
     const made: Played = { route, hits, added, onHit: byTooltip(skill) ? new Set() : onHit, together }

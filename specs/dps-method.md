@@ -417,6 +417,7 @@ above. What differs is below; it follows
 | A use before a wait, or the last one | plays every piece to its `end` |
 | No way out into the next skill | the Exit check fails: "Prime: Purge III cannot follow Sand Tornado". The files give no way from a skill into itself, so the same skill twice in a row breaks |
 | A way out with `unsure` | allowed, and counted as "not sure" (decision 0048, point 4) |
+| Played by itself with another skill (`part_of`) | never a step: the combo builder, the generator and the suggestions do not offer it, and in a saved combo it is a step with no time ("What is shown when data is missing"). Carver: Typhoon (1278) of Musa: Carver does its hits by itself when it is ready, every 8 s. **Not counted yet:** Prime: Carver always counts 6060, where it does 12452 with Typhoon ready (owner, 2026-12-26). When it is ready is a state of the combo, for the engine of [decision 0065](decisions/0065-class-mechanics-in-a-combo.md) |
 | No time | a skill with no `starts`, or with no entry in the file: "What is shown when data is missing" |
 | The other checks | First skill, Entry, After a wait and Last skill never fail: the file has no such rule. Cooldown uses `cooldown` of the file; `cooldowns_cut` is not applied |
 | Critical bonus | `crit / 100` |
@@ -437,8 +438,9 @@ one of them.
 
 | Case | Rule |
 |---|---|
-| The order of the lines | When the hits of a start that has all `tooltip_hits` give other counts than the tooltip promises for each percentage, and another order of the percentages gives those counts, that order is used for the skill. Prime: Black Moonlight III says "2535% x1, 8449% x3" and has one attack of line 2 and three of line 1: line 1 is 8449% |
-| Every attack landed, and they are as many as the lines of `damage` promise | `base` is the sum of `percent × hits` over `damage`, whatever the lines say. Prime: Divider IV has four attacks of line 1 for "2905% x2, 7547% x2": 20904 |
+| The order of the lines | `lines` of the skill, when it has them: the tooltip's order would give a line more attacks than its "max" allows. Absolute: Bitter Reign says "1688% x2, 3375% x2, 451% x1, max 3 hits" and has three attacks of line 2, with the knockback of the chain attack: line 2 is 451%, so its first press is 2 × 1688 + 3 × 451 = 4729. Else, when the hits of a start that has all `tooltip_hits` give other counts than the tooltip promises for each percentage, and another order of the percentages gives those counts, that order is used for the skill. Prime: Black Moonlight III says "2535% x1, 8449% x3" and has one attack of line 2 and three of line 1: line 1 is 8449% |
+| Every attack landed, and they are as many as the lines of `damage` promise | `base` is the sum of `percent × hits` over `damage`, whatever the lines say: the files then never do some line of the tooltip, so its lines cannot be told apart. Explosive Jolt has three attacks of line 1 for "2606% x1, 5241% x2", and no attack of the class has line 2: 13088, `unverified` in the game |
+| The same, but a line that the start lacks is done elsewhere (`line_elsewhere`) | that line is another key press, form or ammo, so each attack does its own line. Prime: Divider IV has four attacks of line 1 for "2905% x2, 7547% x2", and its extra attack of line 2 needs one more press: 4 × 2905 = 11620, as measured (owner, 2026-12-26: four equal hits) |
 | More hits than the tooltip lists | A line can stand for several attacks (`damage` has it once, `tooltip_hits` counts each), or give the fewest hits and a "max" the data does not keep. The files count (owner, 2026-12-24). The use counts the attacks it has landed, as always; the whole skill does the sum over the attacks of the route with the most of them, the first of those, starts before `continues`, when they are more than `damage` adds up to and do more damage. Ghost Claw: "3140% x2, 4711% x2" is 15702, its 6 attacks do 25124. Violation III: "3026% x1, max 4 hits" twice is 6052, its 8 attacks do 24208. Not for a skill of the rows below on `hits_under` and `summons`, a Wukong skill with `versions`, one whose attacks are counted "on one enemy", one whose `hits_check` starts with `NO`, or one whose `damage` is our own value |
 | `form` with pieces | every use plays the form's route, from whatever start, and its attacks do their `percent`. With no pieces the form changes nothing |
 | `hits_under`, or `summons` | the pieces do not say what the attacks do, or when a summon's land. The use counts the tooltip's damage in full (`damage` of the `form` when it has one) when it plays to its end or leaves by a way out after every attack, and nothing when it leaves by an `early` one |
@@ -611,8 +613,10 @@ The whole combo, 21 steps:
 - For a class from the game's files (decision 0057, `proposed`): how the app
   chooses how far a key is held in each combo, in place of the fixed choice
   (`held`) by damage for time; and when a summon's attacks land.
-  The order of a skill's lines is worked out in the app from the counts of its
-  hits; the research could write it into `game-skills.json` instead.
+  The order of a skill's lines is partly worked out in the app from the counts
+  of its hits, where `game-skills.json` has no `lines`.
+- The damage of three skills needs a test in the game, and others are known to
+  be off: [to-test.md](../docs/research/game-files/to-test.md).
 - Whether Ninja's shuriken skills count as melee. The class does; no source
   was found for the single skills, so their `type` is `unverified`.
 - Skill times above +65% attack speed: none was recorded.

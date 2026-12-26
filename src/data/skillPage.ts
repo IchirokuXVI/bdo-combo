@@ -3,7 +3,7 @@
 // frames are those of `gameTimes.ts`, 60 a second, rounded; the damage of an
 // attack is the DPS method's (`gameMethod.ts`). No component works any of it out.
 import { givesText } from './format.ts'
-import { attackDamages, filesDamage, hitsKnown, type FilesDamage } from './gameMethod.ts'
+import { attackDamages, filesDamage, hitsKnown, lacksLine, type FilesDamage } from './gameMethod.ts'
 import { landingHits } from './gameSkills.ts'
 import type {
   GameBuff,
@@ -423,13 +423,15 @@ export type HitRow = { no: number; damage: string; frame: number; gives: string 
 
 /**
  * Whether the damage lines of the attacks add up to the tooltip's damage
- * wherever a route has as many attacks as the tooltip has hits. Else the
- * damage of each hit may be wrong, and only what all do together is known.
+ * wherever a route has as many attacks as the tooltip has hits and none of
+ * its lines comes from another way of using the skill. Else the damage of
+ * each hit may be wrong, and only what all do together is known.
  */
 const linesAddUp = (skill: GameSkill) =>
   routesOf(skill).every(({ route }) => {
     const hits = hitsOf(route)
     if (hits.length !== totalHits(skill.damage) || hits.some((hit) => hit.percent)) return true
+    if (lacksLine(skill, route.pieces)) return true
     const together = attackDamages(skill, route.pieces).reduce((sum, damage) => sum + damage, 0)
     return Math.abs(together - totalDamage(skill.damage)) < 0.5
   })

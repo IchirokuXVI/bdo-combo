@@ -103,6 +103,8 @@ export type GameRoute = {
 
 export type GameSkill = {
   name: string
+  /** The skill the game plays this one with, by itself: it is never a step of its own. */
+  part_of?: number
   /** Seconds. */
   cooldown: number
   /** What a use costs. */
@@ -111,6 +113,13 @@ export type GameSkill = {
   hp: number
   /** `[percent, hits]` for each damage line of the tooltip. */
   damage: readonly GameDamage[]
+  /** The percentage of each line number of the attacks, line 1 first, where it is not the tooltip's order. */
+  lines?: readonly number[]
+  /**
+   * A start with all the tooltip's hits lacks a damage line that other attacks of the class do:
+   * a key, a form or an ammo of its own. Its attacks then do what their lines say.
+   */
+  line_elsewhere?: true
   /** The skill's own Critical Hit Rate bonus in points: 100 is +100%. */
   crit: number
   /** The hits the tooltip promises. A line it repeats counts each time, so it can be more than `damage` adds up to. */
@@ -211,6 +220,10 @@ export function withoutIgnored<Row extends { no: number; name: string }>(
     return [{ ...row, no: gone.use, name: used.name }]
   })
 }
+
+/** Those of the skills that can be a step of a combo: without the ones the game plays by itself with another. */
+export const asSteps = <Row extends { no: number }>(rows: readonly Row[], file: GameSkillsFile | undefined) =>
+  rows.filter(({ no }) => file?.skills[String(no)]?.part_of === undefined)
 
 const files = import.meta.glob<GameSkillsFile>('../../docs/research/*/game-skills.json', {
   import: 'default',

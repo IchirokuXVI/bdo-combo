@@ -38,7 +38,8 @@ The rules, with their numbers and a worked example, are in
 4. **An attack does the percentage of its line.** The lines follow the
    tooltip's order, unless the counts of the hits fit another order and not
    that one. When every attack of a route has landed and they are as many as
-   the tooltip's lines promise, they add up to the tooltip's damage.
+   the tooltip's lines promise, they add up to the tooltip's damage, unless a
+   line they lack is done by another key press, form or ammo of the skill.
 5. **A skill whose attacks the pieces do not explain** (`hits_under`,
    `summons`) counts the tooltip's damage in full when all its attacks can have
    landed, and nothing otherwise. Nothing is prorated.

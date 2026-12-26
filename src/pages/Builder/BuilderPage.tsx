@@ -87,6 +87,7 @@ import {
 import { comboTimeline } from '../../data/comboTimeline.ts'
 import { methodDataOf } from '../../data/gameMethod.ts'
 import {
+  asSteps,
   hasGameSkills,
   specFolder,
   specKey,
@@ -299,10 +300,11 @@ export function BuilderPage({
   }, [researched, table, loadTable])
 
   // Without the skills the game's files ignore (decision 0056): the skill the game uses instead.
+  // And without those the game plays by itself with another skill.
   const tableSkills = useMemo(
     () =>
       !researched && table
-        ? withoutIgnored(classSkills(table, kept.class, kept.spec), game)
+        ? asSteps(withoutIgnored(classSkills(table, kept.class, kept.spec), game), game)
         : undefined,
     [researched, table, kept.class, kept.spec, game],
   )
