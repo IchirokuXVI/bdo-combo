@@ -2,9 +2,9 @@
 
 Written: 2026-12-25. This plan is disposable. Durable results go to `specs/`.
 Status: draft. The owner answered part of it on 2026-12-25 ("Decided by the
-owner"); the rest is in "Choices for the owner".
-Nothing is built before the decision record of step 1 is accepted and the
-mocks of step 2 are approved.
+owner") and approved the mocks of step 2 on 2026-12-26: screens 144 to 153 of
+[docs/design](../docs/design/README.md). The rest is in "Choices for the owner".
+Nothing is built before the decision record of step 1 is accepted.
 
 Read `AGENTS.md` first, then [product.md](../specs/product.md),
 [app-screens.md](../specs/app-screens.md) ("Combo builder"),
@@ -35,30 +35,29 @@ again.
 | "Flow sequences" | yes: as many flows and cancels as possible, no waits |
 | "Low APM" | yes |
 | Margin between attacks | yes, part D: larger on quick links ("The margin") |
-| Skip skills | yes |
+| Exclude skills | yes |
 | Duration | yes, the main setting |
-| Total damage to meet | yes, as the other way to say where the combo ends |
+| Total damage to meet | yes, as another way to say where the combo ends |
 | DPS to meet | no: it is shown as a result |
-| A combo for a grind spot | no part of its own: who knows the HP of a pack sets it as the total damage |
+| A combo for a grind spot | yes, as a third way to say where the combo ends: when a monster of the spot dies |
 
 ## Decided by the owner
 
 2026-12-25, in chat:
 
-- Style also on the Combo tab, only if it fits the design. The mock shows it.
-  If it does not fit, it is only on the Generator tab.
+- Style also on the Combo tab, if it fits the design. The approved mocks have it.
 - A reason on each suggestion, where the search can give one.
 - One suggestion is always the best next skill with no look ahead. Others can
   be the best for a scenario.
 - Hovering a suggestion shows a popover with the sequence to follow. The user
   adds the one skill or string, or the whole sequence. "Do not suggest again"
   is there too.
-- Skipped skills are never among the suggestions, but the user can see which
+- Excluded skills are never among the suggestions, but the user can see which
   of them could be used.
 - "Start from the combo in the builder" is needed.
 - Up to 3 generated combos, with Undo after using one.
 - An option adds every skill with a cooldown of X or more to the list of
-  skipped skills: on at first, 60 s. The user edits the list to bring one back.
+  excluded skills: on at first, 60 s. The user edits the list to bring one back.
 - "Flow sequences" are combos that use Flow skills and cancels as much as
   possible: they look fluid, and some are also easier.
 - The duration of "End" counts the whole combo; "Start from the combo in the
@@ -67,10 +66,18 @@ again.
 - The user sets a duration or a total damage. DPS is a result.
 - The margin is not the same everywhere: quick links, and skills late in the
   combo, should get more of it.
-- No grind spot setting: "At N damage" does the same for who knows the HP of a
-  pack. The app does not mention it.
 - Speed: fewer suggestions are fine if needed. A whole combo may take up to 20
   or 30 s.
+
+2026-12-26, in chat, with the mocks:
+
+- The mocks are approved, with "When a monster dies" as a third choice of "End".
+  This replaces the answer of the day before (no grind spot setting): the HP of
+  monsters is now measured, from public videos with Marni's Combat Analyzer
+  ([zone-monsters.md](../docs/research/damage/zone-monsters.md)).
+- The figure of a suggestion is labelled just "DPS". In the popover, the DPS of
+  the combo after the sequence is "Combo DPS (%/s) goes to".
+- Skills left out by the user are "excluded", not "skipped".
 
 ## The settings
 
@@ -79,13 +86,13 @@ again.
 | Setting | Kind | Values | Default |
 |---|---|---|---|
 | Style | both | Most damage, Flow sequences, Low APM | Most damage |
-| Skills to skip | both | one list for each class and spec, with "Add skills with a cooldown of [60] s or more" above it | that option on, 60 s |
+| Excluded skills | both | one list for each class and spec, with "Add skills with a cooldown of [60] s or more" above it | that option on, 60 s |
 | Margin (part D) | both | None, Small, Medium, Large, with the seconds it adds to this combo | None |
 | Start from | whole combo | Nothing, The combo in the builder | Nothing |
-| End | whole combo | "After" N seconds, or "At" N damage | after 10 s |
+| End | whole combo | After a time, At a total damage, When a monster dies | after 10 s |
 
-- If Style fits on the Combo tab, above the suggestions, it is the same value, not
-  a second one.
+- Style on the Combo tab, above the suggestions, is the same value, not a second
+  one.
 - There is one list. The option fills it; the user adds and removes skills in it.
   Only 12 of the 58 classes and specs have a skill of 60 s or more; 29 have one
   of 30 s.
@@ -94,15 +101,24 @@ again.
   So what is kept is the option, its seconds, what the user added and what the
   user took out; the list is worked out from them.
 - "Allow waits" of the builder is used by both. It is not repeated.
-- "At N damage" is there only when the user gave AP and monster, as every
+- "At a total damage" is there only when the user gave AP and monster, as every
   figure in hit points (decision 0058, point 11).
+- "When a monster dies" needs the AP too. The user picks one monster of the
+  grind zone chosen in Parameters, shown with its HP as "about" and where it was
+  read. The combo ends at the first skill that brings its damage on one monster
+  to that HP. The choice is not available, with the reason under it, when:
+  - no zone is chosen, or none of its monsters has a measured HP;
+  - the spot needs a blessing that the app does not count (Aresion Temple,
+    Scales of Judgment, Event Horizon).
+- A generated combo ends after 30 s at most. A monster or a damage that takes
+  longer says about how long it would take.
 - Settings are kept in the browser under their own key, not saved with a
   combo.
 
 "Start from: the combo in the builder" keeps the rule of `product.md` that
 the user picks the start and the combo is built forward from it:
 
-- Its steps never change, also when one of them is a skipped skill.
+- Its steps never change, also when one of them is an excluded skill.
 - The duration or damage of "End" is that of the whole combo, not of what is
   added. Already past it: "This combo already lasts 12.4 s."
 - Not available while the combo is empty or has grey skills; the reason is
@@ -119,7 +135,6 @@ the user picks the start and the combo is built forward from it:
 | "Always use this skill" | "Start from" covers most of it |
 | Generated loops | a loop needs its own search (`ninja_loop_search.py`) and often waits. While Loop is on, no suggestions and no Generate, with one line that says why. First candidate for later |
 | Prefer Super Armor and Forward Guard | useful, and the tooltips have the data, but it needs times for each protection. Second candidate |
-| A grind spot as the goal | the HP of monsters has no source to trust ([zone-monsters.md](../docs/research/damage/zone-monsters.md)), and "At N damage" already covers it |
 | Insert a skill in the middle | suggestions are for the end of the combo |
 
 ## What was measured
@@ -149,7 +164,7 @@ skill, for the same six (80 suggestions in all):
 | Question | Answer | So |
 |---|---|---|
 | Is the best skill right now also the best over the next seconds? | 12 of 80 times | it earns its own row |
-| Does the first skill of the best sequence lower the DPS so far? | 30 of 80 times | the figure of a row is that of the end of its sequence, and is not red |
+| Does the first skill of the best sequence lower the DPS so far? | 30 of 80 times | the figure of a row is the DPS over the look ahead, not of its first skill alone, and is not red |
 | After adding only that skill, is the rest of its sequence still the first suggestion? | no, 44 times | the rest stays on offer (below) |
 | Is adding the whole sequence each time worse than one skill at a time? | about the same: from 13% less to 6% more | both ways are fine to offer |
 | How long does it take? | alone: Ninja 0.2 to 0.3 s, Kunoichi 0.3 to 1.8 s | see "Speed" |
@@ -258,7 +273,7 @@ The numbers come from step 9, not from a guess.
 ## Which suggestions are shown
 
 Each skill or string that can come next gets its own look ahead. That gives
-every row its own sequence, and ranks the skipped skills in the same pass.
+every row its own sequence, and ranks the excluded skills in the same pass.
 
 | Row | What | When |
 |---|---|---|
@@ -270,30 +285,34 @@ every row its own sequence, and ranks the skipped skills in the same pass.
 - A row that is two of these is shown once, with both labels.
 - Scenarios are never a style: Low APM is not a row.
 - A sequence is at most 4 skills, though the search looks further.
+- "DPS" on a row is that of the combo over the look ahead (4 s), if the row's
+  sequence is followed. Sequences differ in length, so their own end figures
+  cannot be compared: "Best right now" would look better than row 1.
 - A reason is a fact read from the score: a buff renewed, a wait added, a skill
   made faster. Never a guess at why the search chose it. No fact, no reason.
 
-**Skipped skills.** A skipped skill is never in a row or in the sequence of a
-row, nor is a string that holds one. No second search is needed: each skipped
+**Excluded skills.** An excluded skill is never in a row or in the sequence of a
+row, nor is a string that holds one. No second search is needed: each excluded
 skill that can come next was ranked too, followed only by skills that are not
-skipped. Those that would be among the 5 are counted in one quiet line under
-the rows, "2 skipped skills would be here". It opens a list with each one, its
-cooldown, "Add", and "Suggest again", which takes it out of the list of skipped
+excluded. Those that would be among the 5 are counted in one quiet line under
+the rows, "2 excluded skills would be here". It opens a list with each one, its
+cooldown, "Add", and "Suggest again", which takes it out of the list of excluded
 skills. With none, no line. The look ahead does not
-see the price of a long cooldown, so the line never says that a skipped skill
-is better.
+see the price of a long cooldown, so the line never says that an excluded
+skill is better.
 
 **The 3 generated combos** must differ: each has at least a third of its skills
 in other places than the ones before it. Fewer than 3 such combos: fewer are
 shown.
 
-## Screens to draw
+## The screens
 
-Drawn in Claude Design ([ui-workflow.md](../specs/ui-workflow.md)), desktop
-and phone.
+Screens 144 to 153 of [docs/design](../docs/design/README.md), desktop and
+phone, approved on 2026-12-26. Where this section and a screen differ, the
+screen wins.
 
-**Combo tab.** A block "Suggestions" between the combo and the lists: Style
-if it fits, then up to 5 rows, then the line of the skipped skills. The block
+**Combo tab.** A block "Suggestions" between the combo and the lists: Style,
+then up to 5 rows, then the line of the excluded skills. The block
 keeps its height while it works, so nothing jumps, and no row moves once it is
 drawn. It can be closed, and stays closed.
 
@@ -301,7 +320,7 @@ drawn. It can be closed, and stays closed.
 |---|---|
 | A row | the icon and name of the skill or string, the icons of what follows, smaller and quieter, then its label or reason. A press adds the skill or string only |
 | Opening the popover | the pointer on the row, after a short delay; or a button at the end of the row, for touch and for the keyboard |
-| The popover | the sequence with each name, input and time; the damage and time it adds and the DPS at its end; "Add Fatal Blow", "Add all 4", "Do not suggest again" |
+| The popover | the sequence with each name, input and time; the time and damage it adds and "Combo DPS (%/s) goes to"; "Add Fatal Blow", "Add all 4", "Do not suggest again" |
 | Closing | Escape, a press outside, or the pointer leaving both the row and the popover |
 | Phone | the popover is a panel under the row |
 
@@ -311,13 +330,15 @@ tooltip and holds only text, so one with buttons is a new part.
 **Generator tab.** The figures panel stays above, as on the other tabs. Then
 the settings, "Generate combo", and up to 3 results, each with its icons, DPS,
 duration, skills a second and "Use this combo". Using one replaces the steps;
-Undo brings the old ones back, so it asks nothing.
+Undo brings the old ones back, so it asks nothing. A page has one main button:
+here it is "Generate combo", and "Save combo" is an outlined one.
 
 | State | Shown |
 |---|---|
 | Working | progress and Cancel |
 | Low APM | how much damage it gives up against the best Most damage combo found |
 | No combo ends the way asked | the nearest one, and what stopped it |
+| The monster cannot be used, or takes over 30 s | the reason |
 | A class with no times yet, or an empty list of skills | why there is nothing |
 | Loop on | the one line of "Left out on purpose" |
 | Class from the game's files | the times are estimates, as Checks says |
@@ -338,7 +359,7 @@ at once.
    answers, the settings and the three styles. It says that generated combos
    may use every link the builder allows, which decision 0003, point 5, does
    not let the agent's own shipped combos do. The owner accepts it.
-2. Draw the screens. The owner approves; save them in `docs/design/screens/`.
+2. Done on 2026-12-26: the screens, 144 to 153.
 3. `src/data/comboSearch.ts`: a pure function from the steps, the class's
    data, the options and the settings to a ranked list. No React, no worker.
    Improve the look ahead until the checks of quality and speed below pass.
@@ -357,8 +378,9 @@ at once.
 
 ### Part C: the generator
 
-7. The tab, its route, the navbar entry, the results, and "Use this combo"
-   with Undo.
+7. The HP of the monsters as data the app reads, from the table of
+   `zone-monsters.md`, with its source. Then the tab, its route, the navbar
+   entry, the results, and "Use this combo" with Undo.
 8. Update `app-screens.md`, `product.md` (its open question on filler) and
    `glossary.md` (APM, style, suggestion).
 
@@ -388,7 +410,7 @@ at once.
 | Flow sequences | a larger share of flows than Most damage, or the same combo, for the six; no waits; at least 85% of its damage |
 | Specs | current, and the index too |
 
-Tests: the "Truth" rule, a skipped skill that never appears (also inside a
+Tests: the "Truth" rule, an excluded skill that never appears (also inside a
 string or a sequence), a skill taken out of the list that stays out, and an old
 answer that is dropped. Interactive components get their
 story tests. The quality and speed checks are run once and reported, not
