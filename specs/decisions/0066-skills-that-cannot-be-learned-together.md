@@ -8,15 +8,17 @@ points 2, 5 and 6 except where they say "agent"); the agent proposed the rest
 ## Context
 
 Some skills exclude each other: the player learns one of them. The owner named
-two kinds on 2026-12-26, and the game's files (client 3554) have both:
+the first two kinds on 2026-12-26; the game's files (client 3554) have four:
 
 | Kind | Classes | Choices | Where the files say it |
 |---|---|---|---|
 | Rabam skills | all 32 | 3 for each class, of 2 skills (Ninja: Moon Dive or Oni Shadow, Illusion of Restraint or Decapitation, Ghost Slash or Ghost Claw) | the table `skillfusionslotlist.bss`. Our data does not keep it |
 | Prime skills | Wizard and Witch Succession | 11 for each, of 2 skills | the tooltips; `not_with` in `game-skills.json` ([research-data-files.md](../research-data-files.md)) |
+| Sacramentum or Purgatum | Seraph | 1, of 2 skills | the tooltips; `not_with`. They have no time, and change other skills |
+| "Core:" skills, for Awakening and Ascension | 28: all but Shai, Wukong, Deadeye and Seraph | 1 for each class, of 4 (Wizard, Witch), 5 (Agent, Scholar, Woosa) or 6 skills | the tooltips. `not_with` has some of them for 8 classes. A core only adds a protection or crowd control to one skill, so it changes no damage |
 
-`not_with` also has the Awakening cores (one of 2 to 6 skills) and Seraph's
-Sacramentum and Purgatum, which have no time and are in no generated combo.
+No other skill of the 32 classes has a tooltip that names one it excludes, but for
+those a later version replaces.
 
 The app reads none of this, so it makes combos nobody can play. Of its best
 combos of 10 s for the 58 classes and specs, 10 hold both Rabam skills of a
@@ -59,8 +61,8 @@ choices (`computed`, `scripts/research/combo_compare.mjs generate`).
      class mechanics are built
      ([decision 0065](0065-class-mechanics-in-a-combo.md)). What a pick says is
      kept for that.
-   - Any other choice is shown when one of its skills has a time (agent), so the
-     Awakening cores are not shown.
+   - Any other choice is shown when it can change the damage (agent): the Prime
+     skills of Wizard and Witch Succession, and Seraph's. The cores are not shown.
    - Picks are kept in the browser for each class and spec, with the excluded
      skills (agent).
 6. **No pick: the generator looks for the best one**, within the 20 s planned for
