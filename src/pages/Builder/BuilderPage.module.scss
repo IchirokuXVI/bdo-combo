@@ -1,14 +1,5 @@
 @use '../../styles/mixins' as *;
 
-// On a phone the emblem is smaller, so "Combo builder" fits beside it on one line (mock 68).
-.emblem {
-  display: block;
-
-  @include phone {
-    zoom: 0.62;
-  }
-}
-
 .page {
   box-sizing: border-box;
   max-width: var(--width-page);

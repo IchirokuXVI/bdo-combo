@@ -1,7 +1,7 @@
 import { ArrowArcLeftIcon, ArrowCounterClockwiseIcon } from '@phosphor-icons/react'
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { Button } from '../../components/Button/Button.tsx'
-import { ClassIcon } from '../../components/ClassIcon/ClassIcon.tsx'
+import { ClassField } from '../../components/ClassField/ClassField.tsx'
 import { CheckList } from '../../components/CheckList/CheckList.tsx'
 import { ComboFigures, type Figures } from '../../components/ComboFigures/ComboFigures.tsx'
 import { ComboStrip, type StripDrag } from '../../components/ComboStrip/ComboStrip.tsx'
@@ -21,7 +21,6 @@ import {
   type SaveCharacter,
   type SaveValues,
 } from '../../components/SaveDialog/SaveDialog.tsx'
-import { SelectField } from '../../components/SelectField/SelectField.tsx'
 import { SelectedSkillBar } from '../../components/SelectedSkillBar/SelectedSkillBar.tsx'
 import { SkillIcon } from '../../components/SkillIcon/SkillIcon.tsx'
 import { StableLabel } from '../../components/StableLabel/StableLabel.tsx'
@@ -57,7 +56,8 @@ import {
   waitMessage,
   type BuilderSkills,
 } from '../../data/builderView.ts'
-import { CLASS_SPECS, type ClassSpec } from '../../data/classes.ts'
+import type { ClassSpec } from '../../data/classes.ts'
+import { className } from '../../data/classLine.ts'
 import {
   addSkills,
   buildingOptions,
@@ -168,17 +168,10 @@ export type BuilderPageProps = {
   loadTable?: () => Promise<SkillTable>
 }
 
-const classValue = (of: ClassSpec) => `${of.class}|${of.spec}`
-const className = (of: ClassSpec) => `${of.class}, ${of.spec}`
 const NO_STEPS: readonly BuildStep[] = []
 const NO_REST: readonly string[] = []
 const NO_CLASSES: readonly string[] = []
 const NO_SKILLS: ScoredClass['skills'] = {}
-const CLASS_OPTIONS = CLASS_SPECS.map((of) => ({
-  value: classValue(of),
-  label: className(of),
-  picture: <ClassIcon class={of.class} />,
-}))
 
 /** What screen readers hear of a Save that is not available (decision 0040, point 6). */
 const SAVE_REASONS: Record<SaveProblem, string> = {
@@ -610,9 +603,7 @@ export function BuilderPage({
     else setNaming(true)
   }
 
-  function chooseClass(value: string) {
-    const of = CLASS_SPECS.find((one) => classValue(one) === value)
-    if (!of || classValue(of) === classValue(kept)) return
+  function chooseClass(of: ClassSpec) {
     // An empty combo never asks: nothing would be lost.
     if (steps.length > 0 && saving.unsaved({ ...kept, steps })) setAsking(of)
     else switchClass(of)
@@ -896,11 +887,7 @@ export function BuilderPage({
     <>
       <PageHeader
         title="Combo builder"
-        emblem={
-          <span className={styles.emblem}>
-            <Emblem symbol="builder" />
-          </span>
-        }
+        emblem={<Emblem symbol="builder" />}
         actions={
           <>
             {history.length > 0 ? (
@@ -941,18 +928,7 @@ export function BuilderPage({
             )}
           </>
         }
-        fields={
-          <SelectField
-            label="Class"
-            beside
-            fill
-            search="Search classes"
-            pictures
-            options={CLASS_OPTIONS}
-            value={classValue(kept)}
-            onChange={chooseClass}
-          />
-        }
+        fields={<ClassField value={kept} onChange={chooseClass} />}
         details={
           opened && (changes ? `Changing "${opened.name}".` : `Started from "${opened.name}".`)
         }
