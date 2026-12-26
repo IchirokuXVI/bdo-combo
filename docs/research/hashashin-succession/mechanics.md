@@ -1,0 +1,84 @@
+# Hashashin Succession: mechanics and combos
+
+Checked: 2026-12-26. Region: NA/EU. Patch: 2026-12-24 (client 3561).
+Tooltips: S04 and the installed client, by [`game_files_tables.py`](../../../scripts/research/game_files_tables.py).
+Numbers of ours are `computed` by [`combo_compare.mjs`](../../../scripts/research/combo_compare.mjs) with the app's code.
+How to read this page: [class-mechanics.md](../class-mechanics.md). The combos are for comparing, not for the app.
+
+## Mechanics
+
+### Sand Twisters
+
+| field | value |
+|---|---|
+| kind | `state` |
+| built by, how much | 5667 Prime: Aal's Breath leaves 5 twisters |
+| most, and how long | 5 twisters, 10 s |
+| what it changes | each attacks by itself: 800% x1, max 12 hits, at the lowest level, 1840% x1, max 12 hits, at the highest |
+| used up or runs out | they move with Hourglass of Death, Purge and Arid Assault; two that meet become one of a higher level |
+| when it does not work | no enemy where they are |
+| what the app does today | counted as one hit of each level (2 640% a use). The sheet of the Awakening counts 9600% for one twister at the lowest level with every hit, 28 800% for three; that of the Succession 22 080% (12 hits of the highest level) |
+| source of each value | tooltip of 5667 |
+
+### Way of Aal
+
+| field | value |
+|---|---|
+| kind | `cooldown` |
+| built by, how much | using Paradise Surge (5701, a passive) |
+| most, and how long | 8 s |
+| what it changes | a second Paradise Surge on cooldown is not shorter, has Super Armor and is invincible; 300 stamina for each attack |
+| used up or runs out | the second Paradise Surge |
+| when it does not work | not learned |
+| what the app does today | not counted; it gives movement and protection, no damage |
+| source of each value | tooltip of 5701; buff 18100 in group 2171 |
+
+### Arid Assault takes the AP away
+
+| field | value |
+|---|---|
+| kind | `toggle` |
+| built by, how much | using 5702 Succession: Arid Assault on cooldown |
+| most, and how long | at once |
+| what it changes | removes every buff of AP |
+| used up or runs out | - |
+| when it does not work | the skill is off cooldown |
+| what the app does today | not counted; the skill is in no combo below |
+| source of each value | tooltip of 5702 |
+
+## Combos
+
+Both are from the class sheet (S71), by its author. The sheet has a third with Aal's Breath (row 10), the only one that uses the twisters: 82 147 %/s against 80 948 of A.
+
+| | combo | player | source | date, patch | length | damage | order |
+|---|---|---|---|---|---|---|---|
+| **A** | Full Combo (Descent & Dominion Slash) | Alec | S71, [sheet](https://docs.google.com/spreadsheets/d/160JhRFpS_wMPwEw1vGQApThALkis4IOtcqY1NXBWRFw/edit), tab `Live 06-25-2026 DPS`, row 9 | tab dated 06-25-2026 | 8.05 s | 233 142% base, 651 632% with critical hits | sure: the author wrote it in a note |
+| **B** | Burst Combo | Alec | S71, [sheet](https://docs.google.com/spreadsheets/d/160JhRFpS_wMPwEw1vGQApThALkis4IOtcqY1NXBWRFw/edit), tab `Live 06-25-2026 DPS`, row 12 | tab dated 06-25-2026 | 4.32 s | 146 808% base, 410 328% with critical hits | sure: the author wrote it in a note |
+
+**A**: 5493 Absolute: Hourglass of Death, 5673 Prime: Purge III, 5676 Prime: Sand Slicer III, 5679 Prime: Ridge Reaver III, 5669 Prime: Dune Slash, 5666 Prime: Aal's Dominion, 5487 Aal's Command, 5683 Prime: Chosen Blade IV, 5676 Prime: Sand Slicer III, 5691 Prime: Descent IV, 5711 Dominion Slash, 5665 Prime: Piercing Tornado.
+
+**B**: 5673 Prime: Purge III, 5676 Prime: Sand Slicer III, 5679 Prime: Ridge Reaver III, 5669 Prime: Dune Slash, 5666 Prime: Aal's Dominion, 5691 Prime: Descent IV, 5710 Prophecy Blade, 5487 Aal's Command.
+
+**Ours**, the best of the generator at 8 s, "Most damage", default Parameters: 5666 Prime: Aal's Dominion, 5487 Aal's Command, 5676 Prime: Sand Slicer III, 5669 Prime: Dune Slash, 5679 Prime: Ridge Reaver III, 5673 Prime: Purge III, 5683 Prime: Chosen Blade IV, 5691 Prime: Descent IV, 5676 Prime: Sand Slicer III, 5665 Prime: Piercing Tornado, 5666 Prime: Aal's Dominion, 6137 Elvia: Twisted Authority, 6118 Sand Tornado. 7.82 s, 713 796% damage, 91 320 %/s.
+
+## Differences
+
+| what | reason | what was checked |
+|---|---|---|
+| 5669 Prime: Dune Slash, row "Duneslash (Cancelled)": sheet 15 729%, ours 20 818% | `cut short` | the sheet counts 1 of 1 hits of 5089%, 2 of 2 hits of 5320%: its row leaves the skill early |
+| 5487 Aal's Command, row "Aal's Command (Last Hit)": sheet 13 032%, ours 24 616% | `cut short` | the sheet counts 2 of 2 hits of 6516%: its row leaves the skill early |
+| A, time of a step: 7 of 12 within 10%; most apart: Piercing Tornado (sheet 0.78 s, ours 3.29 s), Hourglass of Death (Attack) (sheet 0.20 s, ours 2.05 s), Descent (sheet 1.37 s, ours 1.65 s), Duneslash (Cancelled) (sheet 0.50 s, ours 0.38 s) | `not known` | The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 4 of the 5. All are in the table of times of the overview |
+| 5710 Prophecy Blade, row "Prophecy Blade (1st Hit)": sheet 14 337%, ours 26 003% | `cut short` | the sheet counts 3 of 3 hits of 4779%: its row leaves the skill early |
+| B, time of a step: 2 of 8 within 10%; most apart: Aal's Command (Last Hit) (sheet 0.43 s, ours 2.69 s), Prophecy Blade (1st Hit) (sheet 0.42 s, ours 1.70 s), Purge (Fast Cast) (sheet 0.38 s, ours 0.84 s), Descent (sheet 1.37 s, ours 1.65 s) | `not known` | The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 5 of the 6. All are in the table of times of the overview |
+
+Skills whose largest use in the app is below the sum of their tooltip:
+
+| skill | tooltip, % | app at most, % | why |
+|---|---|---|---|
+| 6118 Sand Tornado | 5 220 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
+| 5478 Absolute: Shamshir Training | 14 838 | 2 473 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
+
+## Open questions
+
+- How often and where the twisters meet: it depends on the place of the player.
+- No second player was found.
