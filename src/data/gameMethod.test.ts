@@ -46,23 +46,23 @@ describe('a class from the game\'s files', () => {
   })
 
   it('gives a first step cut short at once a DPS of 0', () => {
-    // Prime: Nocturne leaves for Prime: Enforcement III at frame 0: 0 damage in 0 s.
-    const [first] = scoreCombo(own('4811 4794'), data(darkKnightFile, 'dark-knight-succession')).steps
+    // Prime: Nocturne's only way out into Prime: Pervasive Darkness is at frame 0: 0 damage in 0 s.
+    const [first] = scoreCombo(own('4811 4810'), data(darkKnightFile, 'dark-knight-succession')).steps
     expect(first).toMatchObject({ seconds: 0, damage: 0, dps: 0, comboDps: 0 })
   })
 
   it('climbs a stacking passive with each skill that sets it off', () => {
-    // Decision 0060, "Worked examples", stacking. Guardian Awakening:
+    // dps-method.md, "A passive that stacks". Guardian Awakening:
     // Dragon's Calling gives critical rate +5% a stack for 20 s; Scalding
     // Thorn (5180) and Infernal Steps (5168) give 2 stacks each, and a skill
     // does not gain from the stacks of its own use.
     //   5180, 0 stacks: 4599 x 2 x (1 + 1.795 x 0.63)        = 19599.56
-    //   5168, 2 stacks, its own critical +50%: 1847 x 2 x 2.795 = 10324.73
-    //   5123, 4 stacks: 1548 x (1 + 1.795 x (0.63 + 0.20))   = 3854.29
+    //   5168, 2 stacks, its own critical +50%, key held, 6 hits: 1847 x 6 x 2.795 = 30974.19
+    //   5123, 4 stacks, key held, 3 hits: 1548 x 3 x (1 + 1.795 x (0.63 + 0.20)) = 11562.86
     const result = scoreCombo(own('5180 5168 5123'), data(guardianFile, 'guardian-awakening'))
     expect(result.steps[0].damage).toBeCloseTo(19599.56, 2)
-    expect(result.steps[1].damage).toBeCloseTo(10324.73, 2)
-    expect(result.steps[2].damage).toBeCloseTo(3854.29, 2)
+    expect(result.steps[1].damage).toBeCloseTo(30974.19, 2)
+    expect(result.steps[2].damage).toBeCloseTo(11562.86, 2)
   })
 
   it('counts an always-on passive of casting speed as attack speed', () => {
@@ -113,10 +113,10 @@ describe('a class from the game\'s files', () => {
   })
 
   it('breaks where the files give no way out into the next skill', () => {
-    // Hashashin Succession: no start of Sand Tornado (6118) has a way out
-    // into any skill, so nothing can follow it.
-    const result = scoreCombo(own('5493 6118 5673'), data(hashashinFile, 'hashashin-succession'))
-    expect(result.break).toEqual({ step: 3, kind: 'exit', skill: '5673', before: '6118' })
+    // Hashashin Succession: Sand Tornado (6118) has no way out into Prime:
+    // Sand Slicer III (5676), so that cannot follow it.
+    const result = scoreCombo(own('5493 6118 5676'), data(hashashinFile, 'hashashin-succession'))
+    expect(result.break).toEqual({ step: 3, kind: 'exit', skill: '5676', before: '6118' })
     expect(result.counted).toBe(2)
   })
 })

@@ -57,7 +57,7 @@ export const AGroupFirst = meta.story({
     await expect(firstRow()).toHaveTextContent('Prime: Purge III')
     await userEvent.click(canvas.getByRole('button', { name: 'Usual order' }))
     await expect(args.onUsualOrder).toHaveBeenCalledOnce()
-    await expect(firstRow()).toHaveTextContent('Prime: Piercing Tornado')
+    await expect(firstRow()).toHaveTextContent('Arid Assault')
   },
 })
 

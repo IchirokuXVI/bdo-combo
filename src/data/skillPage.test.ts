@@ -9,6 +9,7 @@ import hashashinFile from '../../docs/research/hashashin-succession/game-skills.
 import kunoichiFile from '../../docs/research/kunoichi-awakening/game-skills.json'
 import musaFile from '../../docs/research/musa-succession/game-skills.json'
 import rangerFile from '../../docs/research/ranger-awakening/game-skills.json'
+import sorceressFile from '../../docs/research/sorceress-succession/game-skills.json'
 import type { GameSkillsFile } from './gameSkills.ts'
 import { leftOut } from './ourChanges.ts'
 import { groupFirst, skillDetails, skillRows } from './skillPage.ts'
@@ -20,6 +21,7 @@ const ranger = rangerFile as unknown as GameSkillsFile
 const dosa = dosaFile as unknown as GameSkillsFile
 const kunoichi = kunoichiFile as unknown as GameSkillsFile
 const musa = musaFile as unknown as GameSkillsFile
+const sorceress = sorceressFile as unknown as GameSkillsFile
 const HOURGLASS = '5493'
 
 describe('the list of skills', () => {
@@ -46,7 +48,8 @@ describe('a cancel into another skill', () => {
     // Piercing Tornado: from the start of piece 3, 60 × (28.1 / 1.2 + 31.2) / 30
     // = 109.2, before both hits; or from frame 12.01 of piece 4, after both:
     // + 60 × (18 / 1.2 + 9.3 / 1.35 + 10 / 2 + 2.01 / 1.2) / 30 = 166.4.
-    const tornado = skillDetails(hashashin, HOURGLASS, 0)!.into[0]
+    const { into } = skillDetails(hashashin, HOURGLASS, 0)!
+    const tornado = into.find(({ name }) => name === 'Prime: Piercing Tornado')
     expect(tornado).toMatchObject({
       name: 'Prime: Piercing Tornado',
       frame: 109,
@@ -83,11 +86,12 @@ describe('an attack the files list after the end of its piece', () => {
 
 describe('a skill whose attacks do not add up to its tooltip', () => {
   test('has its table of hits, marked as in doubt, and the damage of the tooltip', () => {
-    // Prime: Divider IV: "2905% x2, 7547% x2", 20904, and four attacks of 2905.
-    const { hits, hitsInDoubt, figures } = skillDetails(musa, '4744', 0)!
-    expect(hits.map(({ damage }) => damage)).toEqual(['2,905%', '2,905%', '2,905%', '2,905%'])
+    // Absolute: Dark Split: 1298% x1, 2596% x1 and twice 3894% x1, 11682. Its
+    // attacks are two of the first line, one of the second and one of the third.
+    const { hits, hitsInDoubt, figures } = skillDetails(sorceress, '2878', 0)!
+    expect(hits.map(({ damage }) => damage)).toEqual(['1,298%', '1,298%', '2,596%', '3,894%'])
     expect(hitsInDoubt).toBe(true)
-    expect(figures[0].value).toBe('20,904%')
+    expect(figures[0].value).toBe('11,682%')
   })
 })
 
@@ -127,11 +131,11 @@ describe('a cancel that needs several conditions', () => {
 
 describe('the skills a skill can be cancelled from', () => {
   test('are found from every start of the others, and from their route with the key held', () => {
-    // Sand Tornado reaches Hourglass of Death only with the key held. The
-    // other 25 do from a start (counted in the file).
-    const { from, fromSkills } = skillDetails(hashashin, HOURGLASS, 0)!
-    expect(fromSkills).toBe(26)
-    expect(from.filter(({ name }) => name === 'Sand Tornado').map((one) => one.from)).toEqual([
+    // Prime: Divider IV reaches Arrow Grapple III only with the key held. The
+    // other 10 do from a start (counted in the file).
+    const { from, fromSkills } = skillDetails(musa, '1454', 0)!
+    expect(fromSkills).toBe(11)
+    expect(from.filter(({ name }) => name === 'Prime: Divider IV').map((one) => one.from)).toEqual([
       'Key held',
     ])
   })
@@ -139,7 +143,7 @@ describe('the skills a skill can be cancelled from', () => {
 
 describe('a skill with more attacks in the files than hits on one enemy', () => {
   test('has no count of the hits landed and no table of hits', () => {
-    // Absolute: Descending Current: 3 hits in its tooltip, more attacks in the files.
+    // Absolute: Descending Current: 5 hits by our own value, more attacks in the files.
     const { hits, into } = skillDetails(ranger, '2866', 0, 'held')!
     expect(hits).toEqual([])
     expect(new Set(into.map(({ landed }) => landed))).toEqual(new Set(['None', 'All']))
