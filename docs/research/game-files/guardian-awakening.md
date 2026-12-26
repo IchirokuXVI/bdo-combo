@@ -1,6 +1,6 @@
 # Guardian Awakening from the game's files
 
-Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`guardian-awakening.json`](guardian-awakening.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -12,13 +12,13 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | | |
 |---|---|
 | active skills | 68 |
-| with damage | 48 |
-| hits explained | 48 |
+| with damage | 50 |
+| hits explained | 50 |
 | hits not explained | 0 |
-| with ways into other skills | 48 |
-| starts | 101 |
-| pairs "start of A into B" with a way in | 2505 |
-| of them only with a condition that could not be judged | 405 |
+| with ways into other skills | 49 |
+| starts | 104 |
+| pairs "start of A into B" with a way in | 2593 |
+| of them only with a condition that could not be judged | 417 |
 
 ## Checks
 
@@ -30,8 +30,8 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 682 the same; 1 only in the game, 1 only in ours |
 | key lines | 222 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 47 in both; 1 only here, 20 only in ours |
-| hits against the tooltip | 27 same; 14 same, with a key held or pressed; 3 same, with every max used; 2 each tooltip line alone; 1 same, line by line; 1 within the tooltip's max, by its summon |
-| the time rule against the lengths stored in the class's file | 4051 of 4055 directly, 4 more when counted in steps of 1/100 s; 85 with slow motion left out |
+| hits against the tooltip | 28 same; 14 same, with a key held or pressed; 3 same, with every max used; 2 each tooltip line alone; 1 same, line by line; 1 other hits than the tooltip's; 1 within the tooltip's max, by its summon |
+| the time rule against the lengths stored in the class's file | 4105 of 4109 directly, 4 more when counted in steps of 1/100 s; 85 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 22307 of 154360: kind 21 21819, word 216 488 |
 
 ## Differences
@@ -62,7 +62,7 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 
 Left out of the table: 1 lines that differ by an "x" the website dropped.
 
-Conditions that could not be judged, by the pairs that need them: `kind21?(1,0,0)` 286; `not learned(5124)` 50; `buff(59493,0,0)` 44; `loop count(4,1,0)` 22; `kind21?(1,0,0) and loop count(4,1,0)` 2; `buff(59493,0,0) and loop count(4,1,0)` 1.
+Conditions that could not be judged, by the pairs that need them: `kind21?(1,0,0)` 295; `not learned(5124)` 53; `buff(59493,0,0)` 44; `loop count(4,1,0)` 22; `kind21?(1,0,0) and loop count(4,1,0)` 2; `buff(59493,0,0) and loop count(4,1,0)` 1.
 
 Leaps, taken to land on level ground: 5059 Absolute: Omua's Objurgation, 6115 Sturdy Smite.
 
@@ -88,6 +88,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 3559 | Godslayer: Force Palm | 120 | 16889% x1, 16889% x2 | same | 537 |
 | 5010 | Absolute: Frost Strike | 0 | 2261% x1, 2261% x1, 2261% x1, 2261% x1, 2261% x1, 2261% x1, 2261% x1, 2261% x1, 2261% x1 | each tooltip line alone | 115 |
 | 5014 | Absolute: Fierce Disdain | 3 | 2733% x1 | same | 121, 137 |
+| 5015 | Merciless Kick | 6 | 2733% x1 | same | 115, 104 |
 | 5040 | Absolute: Frenzy | 5 | 869% x2, 869% x2 | same, with a key held or pressed | 110 |
 | 5044 | Absolute: Fervor | 5 | 1464% x1, 1464% x1, 1464% x1, 1464% x2 | same, with a key held or pressed | 98 |
 | 5050 | Absolute: Avalanche Strike | 9 | 1662% x2, 1454% x4 | same, line by line | 168, 185, 153 |
@@ -102,6 +103,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 5099 | Juggernaut III | 12 | 1342% x1 | same | 83, 10 |
 | 5102 | Absolute: Juggernaut: Smite | 0 | 1624% x1 | same | 187 |
 | 5108 | Absolute: Strike Down | 5 | 1116% x2, 1116% x2 | same, with a key held or pressed | 137 |
+| 5109 | Flow: Low Blow | 5 | 1116% x2 | other hits than the tooltip's | 127 |
 | 5113 | Absolute: Savage Hack | 5 | 2060% x1, 2060% x1, 2060% x2 | same, with a key held or pressed | 246, 199 |
 | 5117 | Absolute: Boulder Crush | 6 | 1935% x2, 1935% x2, 1935% x2 | same, with a key held or pressed | 249 |
 | 5123 | Absolute: Axe Throw | 16 | 1548% x1 | same | 166, 160 |
@@ -123,7 +125,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 5179 | Fireborne Rupture | 4 | 6370% x2 | same | 210, 177, 189, 189 |
 | 5180 | Scalding Thorn | 5 | 4599% x2 | same | 199, 191, 191, 199 |
 | 5181 | Infernal Nemesis | 18 | 3308% x2 | same | 560, 566, 488 |
-| 5182 | Flow: Howling Light | 0 | 703% x1 | within the tooltip's max, by its summon | 171 |
+| 5182 | Flow: Howling Light | 0 | 703% x6 | within the tooltip's max, by its summon | 171 |
 | 5183 | Frigid Wind | 8 | 1777% x2, 2375% x1 | same | 149, 131, 256 |
 | 5236 | Merciless Smash | 14 | 2508% x4 | same | 289 |
 | 5237 | Pulverization | 9 | 3475% x1 | same, with every max used | 194 |

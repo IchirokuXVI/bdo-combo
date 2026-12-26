@@ -1,6 +1,6 @@
 # Deadeye Ascension from the game's files
 
-Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`deadeye-ascension.json`](deadeye-ascension.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -12,13 +12,13 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | | |
 |---|---|
 | active skills | 47 |
-| with damage | 32 |
-| hits explained | 28 |
+| with damage | 34 |
+| hits explained | 30 |
 | hits not explained | 4 |
-| with ways into other skills | 32 |
-| starts | 73 |
-| pairs "start of A into B" with a way in | 1928 |
-| of them only with a condition that could not be judged | 256 |
+| with ways into other skills | 34 |
+| starts | 79 |
+| pairs "start of A into B" with a way in | 2171 |
+| of them only with a condition that could not be judged | 280 |
 
 ## Checks
 
@@ -30,8 +30,8 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 643 the same; 0 only in the game, 0 only in ours |
 | key lines | 105 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 31 in both; 1 only here, 16 only in ours |
-| hits against the tooltip | 7 within the tooltip's max; 5 same; 5 same, line by line, over all its pieces; 5 same, line by line; 4 not explained; 3 within the tooltip's max, over all its pieces; 1 each tooltip line alone, over all its pieces; 1 same, with a key held or pressed; 1 within the tooltip's max, by its summon |
-| the time rule against the lengths stored in the class's file | 4010 of 4014 directly, 4 more when counted in steps of 1/100 s; 19 with slow motion left out |
+| hits against the tooltip | 7 same; 7 within the tooltip's max; 5 same, line by line, over all its pieces; 5 same, line by line; 4 not explained; 3 within the tooltip's max, over all its pieces; 1 each tooltip line alone, over all its pieces; 1 same, with a key held or pressed; 1 within the tooltip's max, by its summon |
+| the time rule against the lengths stored in the class's file | 4064 of 4068 directly, 4 more when counted in steps of 1/100 s; 19 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 53243 of 161108: kind 21 41027, kind 10 29272 |
 
 ## Differences
@@ -60,7 +60,7 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 8964 | Absolute: Flow: Evasive Fire | hits | tooltip 5164% x1, 7747% x1; found 5164%: none; 7747%: 1 | **unexplained** |
 | 9052 | Rainin' Bullets | hits | tooltip 2927% x1, 12309% x1, 2927% x1, 11078% x2; found 2927%: 1; 12309%: 2; 11078%: 2 | **unexplained** |
 
-Conditions that could not be judged, by the pairs that need them: `kind21?(1,0,0)` 189; `buff(12801,0,0)` 67.
+Conditions that could not be judged, by the pairs that need them: `kind21?(1,0,0)` 207; `buff(12801,0,0)` 73.
 
 Leaps, taken to land on level ground: 8957 Absolute: Trailblaze, 9000 Reach for the Sky V, 9020 Bombs Burstin' in Air V, 9048 Evasive Maneuver V.
 
@@ -101,14 +101,16 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 8961 | Absolute: Star-Spangled Barrage | 7 | 13511% x1, 13511% x2, 9979% x2 | same, line by line | 265, 327, 300 |
 | 8964 | Absolute: Flow: Evasive Fire | 0 | 5164% x1, 7747% x1 | not explained | 246 |
 | 8968 | Absolute: Mayhem | 7 | 3910% x1, 3519% x1 | within the tooltip's max | 308, 308 |
-| 8995 | Rocket's Red Glare V | 24 | 9798% x2, 8819% x2, 871% x1 | within the tooltip's max | 278, 278, 247 |
+| 8995 | Rocket's Red Glare V | 24 | 9798% x2 | within the tooltip's max | 278, 278, 247 |
 | 9000 | Reach for the Sky V | 10 | 8535% x2, 7682% x2 | same, line by line | 347, 375, 358 |
-| 9005 | Dead Eye Shot V | 20 | 13569% x2, 12212% x2, 871% x1 | within the tooltip's max | 337, 337, 308 |
+| 9005 | Dead Eye Shot V | 20 | 13569% x2 | within the tooltip's max | 337, 337, 308 |
 | 9010 | Beautiful Demolition V | 7 | 8248% x3, 5609% x1 | within the tooltip's max, over all its pieces | 376, 365 |
-| 9015 | Light Up the Sky V | 30 | 3555% x1, 2844% x2 | within the tooltip's max, by its summon | 259 |
+| 9015 | Light Up the Sky V | 30 | 3555% x7 | within the tooltip's max, by its summon | 259 |
 | 9020 | Bombs Burstin' in Air V | 7 | 12309% x2, 10955% x2 | same, line by line | 361, 337 |
-| 9042 | Iron Blackjack V | 7 | 6588% x1, 10550% x2, 6588% x1, 9496% x2, 871% x1 | within the tooltip's max, over all its pieces | 379, 305, 319 |
-| 9048 | Evasive Maneuver V | 10 | 8895% x2, 8006% x2, 871% x1 | within the tooltip's max | 429 |
+| 9033 | Flow: Pocket Ace | 0 | 13704% x1 | same | 216, 216 |
+| 9035 | Flow: Double Trouble | 3 | 5075% x2 | same | 301, 271, 251, 255 |
+| 9042 | Iron Blackjack V | 7 | 6588% x1, 10550% x2 | within the tooltip's max, over all its pieces | 379, 305, 319 |
+| 9048 | Evasive Maneuver V | 10 | 8895% x2 | within the tooltip's max | 429 |
 | 9050 | Final Draw | 7 | 6870% x1, 6870% x1, 6059% x1, 6059% x1 | same, line by line | 226, 216 |
 | 9051 | Suppressing Fire | 7 | 3342% x1, 2974% x1 | within the tooltip's max | 314, 304 |
 | 9052 | Rainin' Bullets | 9 | 2927% x1, 12309% x1, 2927% x1, 11078% x2 | not explained | 354, 344, 317 |

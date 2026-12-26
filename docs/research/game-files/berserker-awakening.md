@@ -1,6 +1,6 @@
 # Berserker Awakening from the game's files
 
-Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`berserker-awakening.json`](berserker-awakening.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -12,13 +12,13 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | | |
 |---|---|
 | active skills | 64 |
-| with damage | 46 |
-| hits explained | 45 |
+| with damage | 52 |
+| hits explained | 51 |
 | hits not explained | 1 |
-| with ways into other skills | 45 |
-| starts | 83 |
-| pairs "start of A into B" with a way in | 2139 |
-| of them only with a condition that could not be judged | 40 |
+| with ways into other skills | 50 |
+| starts | 88 |
+| pairs "start of A into B" with a way in | 2287 |
+| of them only with a condition that could not be judged | 42 |
 
 ## Checks
 
@@ -30,8 +30,8 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 700 the same; 0 only in the game, 1 only in ours |
 | key lines | 228 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 45 in both; 1 only here, 21 only in ours |
-| hits against the tooltip | 21 same; 16 same, with a key held or pressed; 2 same, line by line, over all its pieces; 2 same, with every max used; 1 within the tooltip's max; 1 each tooltip line alone; 1 same, line by line; 1 within the tooltip's max, on one enemy; 1 not explained |
-| the time rule against the lengths stored in the class's file | 4132 of 4138 directly, 4 more when counted in steps of 1/100 s; 70 with slow motion left out |
+| hits against the tooltip | 27 same; 16 same, with a key held or pressed; 2 same, line by line, over all its pieces; 2 same, with every max used; 1 within the tooltip's max; 1 each tooltip line alone; 1 same, line by line; 1 within the tooltip's max, on one enemy; 1 not explained |
+| the time rule against the lengths stored in the class's file | 4186 of 4192 directly, 4 more when counted in steps of 1/100 s; 70 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 362 of 143029: word 216 256, word 11 101, kind 21 5 |
 
 ## Differences
@@ -64,7 +64,7 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 2901 | Absolute: Rock Smash | hits | tooltip 1751% x2, 560% x1; found 1751%: 1, 2, 5, 7; 560%: none | **unexplained** |
 | | 2 pieces | time rule | largest: 2.4 of 30 per second | of the party skill or a film: no skill with damage uses them |
 
-Conditions that could not be judged, by the pairs that need them: `not learned(1392)` 39; `word11?` 1.
+Conditions that could not be judged, by the pairs that need them: `not learned(1392)` 41; `word11?` 1.
 
 Leaps, taken to land on level ground: 2897 Absolute: Predatory Hunt, 6465 Giant Leap.
 
@@ -91,9 +91,11 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 
 | skill | name | cooldown | damage | hits | frames of each start |
 |---|---|---|---|---|---|
+| 121 | Quaking Fury | 8 | 7533% x2 | same | 207 |
 | 215 | Lava Piercer III | 7 | 139% x1 | within the tooltip's max | 117, 110 |
+| 368 | Flow: Windstorm | 6 | 3058% x2 | same | 137 |
 | 389 | Ultimate: Frenzied Destroyer | 6 | 2143% x2, 2759% x2 | same, with a key held or pressed | 183 |
-| 1294 | Shake Off IV | 3 | 654% x1 | same | 75, 59, 69, 75 |
+| 1294 | Shake Off IV | 3 | 654% x1 | same | 75, 59, 69 |
 | 1392 | Time to Rock | 10 | 8136% x2 | same | 187, 172 |
 | 1822 | Buster Training V | 0 | 962% x1, 962% x1 | each tooltip line alone | 102, 96 |
 | 1826 | Blasting IV | 4 | 1884% x2, 3768% x2 | same, with a key held or pressed | 143, 96 |
@@ -107,9 +109,12 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 1846 | Flow: Slugfest | 6 | 2668% x9, 3603% x2 | same, line by line, over all its pieces | 74 |
 | 1847 | Rooting | 35 | 1843% x2 | same, with a key held or pressed | 45 |
 | 1848 | Flame Pummel | 6 | 3449% x1, 6898% x1, 6898% x2 | same | 370, 365, 337 |
+| 1849 | Flow: Earth Dividing | 10 | 6256% x3 | same | 197 |
 | 1850 | Flow: Scatter Shot | 6 | 7400% x2, 3510% x1 | within the tooltip's max, on one enemy | 242, 203, 203 |
 | 1851 | Flow: Ancient Wave | 7 | 9784% x3 | same, with a key held or pressed | 146 |
+| 1852 | Flow: Shooting Mobility | 5 | 4069% x2 | same | 164 |
 | 1853 | Flow: Split Shot | 6 | 4695% x2 | same | 66, 78 |
+| 1854 | Flow: Ancient Power | 6 | 6103.5% x2 | same | 334 |
 | 2739 | Feral Rage | 22 | 771% x1, 2756% x2, 771% x2 | same, with a key held or pressed | 56 |
 | 2740 | Feral Stampede | 8 | 5041% x3 | same | 84 |
 | 2807 | Wailing Beast | 15 | 3842% x4, 6667% x2 | same | 290 |
@@ -125,6 +130,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 2897 | Absolute: Predatory Hunt | 20 | 4481% x1, 4481% x2 | same, with a key held or pressed | 130, 101 |
 | 2898 | Absolute: Raging Thunder | 14 | 1571% x1, 1571% x2 | same | 56, 36 |
 | 2899 | Absolute: Elastic Force | 0 | 1373% x1, 1373% x1, 1373% x1, 2745% x1 | same, with a key held or pressed | 59, 56 |
+| 2900 | Falling Rock IV | 0 | 4481% x2 | same | 122 |
 | 2901 | Absolute: Rock Smash | 25 | 1751% x2, 560% x1 | not explained | 100 |
 | 2902 | Absolute: Weakling Hunt | 5 | 2628% x2 | same | 113 |
 | 2903 | Absolute: Corpse Storm | 20 | 2103% x1, 2103% x1, 1607% x2 | same | 215 |

@@ -7,7 +7,9 @@ spec, docs/research/<class-spec>/game-skills.json, and join nothing themselves
   docs/research/game-files/overrides.json        our own values, written by hand
 It keeps only what the app reads, gives the buffs it can name a `gives`, puts
 our values in place of the game's with an entry in `changed`, and leaves an
-ignored skill out of `skills` and out of everything that leads to it.
+ignored skill out of `skills` and out of everything that leads to it. A start
+whose way with the key held is the better one (`held`, `better` in the data
+file) is written as that way, marked `held`.
 Fields: specs/research-data-files.md, "game-skills.json". How a buff gets its
 `gives`: docs/research/game-files/effects.md, "What a buff type gives".
 
@@ -146,10 +148,33 @@ def route_out(pieces, cuts, gone):
     return {'pieces': [piece_out(p, gone) for p in pieces], 'cuts': out}
 
 
-def skill_out(skill, gone):
+def start_out(start, gone):
+    """A start as it is best played: with its keys held or pressed on when that way is the better one."""
+    held = start.get('held')
+    if held and held['better']:
+        return {**route_out(held['pieces'], held['cuts'], gone), 'held': True}
+    return route_out(start['pieces'], start['cuts'], gone)
+
+
+def led_to(skills):
+    """{(skill, start)} some skill goes to."""
+    routes = [r for s in skills.values() for v in s['starts'].values() for r in (v, v.get('held', {}))]
+    routes += [{'cuts': s[k]} for s in skills.values() for k in ('continues_cuts',) if k in s] + [s.get('form', {}) for s in skills.values()]
+    return {(other, way[2]) for r in routes for other, cut in r.get('cuts', {}).items() for way in cut.values()}
+
+
+def is_middle(name, starts):
+    """Is a start no skill goes to only the later part of another one? Metal: Alloy's record names the piece of its attack, on the frame it
+    lands: the skill begins with the piece before it, where Metal: Temper leads to."""
+    first = starts[name]['pieces'][0]
+    return any(h['frame'] <= first['start'] for h in first.get('hits', [])) and any(
+        all(p.get(k) == first.get(k) for k in ('start', 'end', 'speed', 'hits')) for other, s in starts.items() if other != name for p in s['pieces'][1:])
+
+
+def skill_out(number, skill, gone, led):
     """One skill with the game's values, as game-skills.json has it."""
     out = {k: skill[k] for k in ('name', 'cooldown', 'mp', 'stamina', 'hp', 'damage', 'crit') if k in skill}
-    for k in ('damage_without_hits', 'tooltip_hits', 'quick_slot_only'):
+    for k in ('damage_without_hits', 'damage_of', 'tooltip_hits', 'quick_slot_only'):
         if k in skill:
             out[k] = skill[k]
     out['keys'], out['tooltip'] = skill['keys'], skill['tooltip']
@@ -163,8 +188,13 @@ def skill_out(skill, gone):
     versions = {n: {'name': v['name'], 'damage': v['damage']} for n, v in skill.get('versions', {}).items() if n not in gone}
     if versions:
         out['versions'] = versions
-    out['starts'] = {name: route_out(s['pieces'], s['cuts'], gone) for name, s in skill['starts'].items()}
-    if 'continues' in skill:
+    out['starts'] = {name: start_out(s, gone) for name, s in skill['starts'].items() if (number, name) in led or not is_middle(name, skill['starts'])}
+    # The key held on, of a skill no start of which is written so: the way with the most attacks.
+    slower = [] if any('held' in s for s in out['starts'].values()) else [s['held'] for s in skill['starts'].values() if 'held' in s]
+    if slower:
+        most = max(slower, key=lambda r: sum(len(p.get('hits', [])) for p in r['pieces']))
+        out['continues'] = route_out(most['pieces'], most['cuts'], gone)
+    elif 'continues' in skill:
         out['continues'] = route_out(skill['continues'], skill['continues_cuts'], gone)
     form = skill.get('form')
     if form and str(form['no']) not in gone:
@@ -187,7 +217,7 @@ def build(folder, data, spec, skills, entries):
             # `attacks`: only a record of `removed` has it. The page Skills shows an ignored skill beside the one in use.
             ignored[str(e['skill'])] = {'name': record['name'], **({'use': e['use']} if 'use' in e else {}), 'why': e['why'], 'source': e['source'],
                                         **{k: record[k] for k in ('attacks', 'keys', 'tooltip') if k in record}}
-    out = {}
+    out, led = {}, led_to(skills)
     for number, skill in skills.items():
         if number in ignored:
             continue
@@ -199,7 +229,7 @@ def build(folder, data, spec, skills, entries):
                 if e['field'] == 'buffs':
                     game = buffs_out(game, skill['tooltip'])
                 changed.append({'field': e['field'], 'game': game, 'kind': e['kind'], 'why': e['why'], 'source': e['source']})
-        out[number] = skill_out(skill, ignored)
+        out[number] = skill_out(number, skill, ignored, led)
         if any(c['field'] == 'buffs' for c in changed):
             out[number]['buffs'] = buffs_out(skill['buffs'], None)
         if changed:

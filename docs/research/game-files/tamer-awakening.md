@@ -1,6 +1,6 @@
 # Tamer Awakening from the game's files
 
-Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`tamer-awakening.json`](tamer-awakening.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -12,13 +12,13 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | | |
 |---|---|
 | active skills | 78 |
-| with damage | 54 |
-| hits explained | 53 |
+| with damage | 55 |
+| hits explained | 54 |
 | hits not explained | 1 |
-| with ways into other skills | 54 |
-| starts | 89 |
-| pairs "start of A into B" with a way in | 1829 |
-| of them only with a condition that could not be judged | 209 |
+| with ways into other skills | 55 |
+| starts | 90 |
+| pairs "start of A into B" with a way in | 1854 |
+| of them only with a condition that could not be judged | 210 |
 
 ## Checks
 
@@ -30,8 +30,8 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 863 the same; 1 only in the game, 2 only in ours |
 | key lines | 227 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 53 in both; 1 only here, 22 only in ours |
-| hits against the tooltip | 31 same; 7 same, with a key held or pressed; 6 same, line by line, over all its versions; 3 each tooltip line alone; 3 same, with every max used; 2 within the tooltip's max, over all its versions; 1 not explained; 1 same, line by line |
-| the time rule against the lengths stored in the class's file | 4429 of 4433 directly, 4 more when counted in steps of 1/100 s; 64 with slow motion left out |
+| hits against the tooltip | 32 same; 7 same, with a key held or pressed; 6 same, line by line, over all its versions; 3 each tooltip line alone; 3 same, with every max used; 2 within the tooltip's max, over all its versions; 1 not explained; 1 same, line by line |
+| the time rule against the lengths stored in the class's file | 4483 of 4487 directly, 4 more when counted in steps of 1/100 s; 64 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 18442 of 144012: kind 21 14710, word 60 1731, word 246 1680, word 216 321 |
 
 ## Differences
@@ -66,7 +66,7 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
 | 1238 | Heuklang: Lightning of Earth | hits | tooltip 1739% x2, 3618% x3; found 1739%: 3; 3618%: none | **unexplained** |
 
-Conditions that could not be judged, by the pairs that need them: `kind21?(1,0,0)` 92; `word216?` 48; `not learned(1306)` 40; `buff(8009,0,0)` 29.
+Conditions that could not be judged, by the pairs that need them: `kind21?(1,0,0)` 92; `word216?` 48; `not learned(1306)` 40; `buff(8009,0,0)` 30.
 
 Leaps, taken to land on level ground: 1938 Skyreach.
 
@@ -117,6 +117,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 1932 | Moonlight Strike III | 4 | 4758% x2 | same | 114, 2 |
 | 1934 | Flow: Ascension | 3 | 6576% x2 | same | 137 |
 | 1935 | Heuklang: Howling | 10 | 531% x4, 6086% x2 | same | 171 |
+| 1937 | Flow: Intimidation | 6 | 4516% x2 | same | 163 |
 | 1938 | Skyreach | 9 | 2816% x1, 5632% x2 | same | 261 |
 | 1939 | Flow: Soaring Strike | 7 | 10777% x2 | same | 230 |
 | 1940 | Flow: Full Moon | 5 | 8668% x2 | same | 171 |

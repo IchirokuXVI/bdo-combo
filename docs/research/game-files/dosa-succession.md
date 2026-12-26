@@ -1,6 +1,6 @@
 # Dosa Succession from the game's files
 
-Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`dosa-succession.json`](dosa-succession.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -12,13 +12,13 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | | |
 |---|---|
 | active skills | 48 |
-| with damage | 29 |
-| hits explained | 29 |
+| with damage | 37 |
+| hits explained | 37 |
 | hits not explained | 0 |
-| with ways into other skills | 29 |
-| starts | 61 |
-| pairs "start of A into B" with a way in | 1431 |
-| of them only with a condition that could not be judged | 242 |
+| with ways into other skills | 37 |
+| starts | 75 |
+| pairs "start of A into B" with a way in | 2220 |
+| of them only with a condition that could not be judged | 451 |
 
 ## Checks
 
@@ -30,8 +30,8 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 683 the same; 0 only in the game, 0 only in ours |
 | key lines | 172 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 26 in both; 3 only here, 31 only in ours |
-| hits against the tooltip | 14 same; 6 same, with a key held or pressed; 6 same, with every max used; 2 same, line by line; 1 same, line by line, by its summon |
-| the time rule against the lengths stored in the class's file | 3933 of 3937 directly, 4 more when counted in steps of 1/100 s; 27 with slow motion left out |
+| hits against the tooltip | 21 same; 6 same, with a key held or pressed; 6 same, with every max used; 2 same, line by line; 1 same, line by line, by its summon; 1 within the tooltip's max |
+| the time rule against the lengths stored in the class's file | 3987 of 3991 directly, 4 more when counted in steps of 1/100 s; 27 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 21673 of 78214: kind 21 21294, word 216 379 |
 
 ## Differences
@@ -73,7 +73,7 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 8775 | Enlightened Blade Mastery V | damage only here | | in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out |
 | 8830 |  | damage only here | | in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out |
 
-Conditions that could not be judged, by the pairs that need them: `kind21?(1,0,0)` 185; `not learned(8631)` 57.
+Conditions that could not be judged, by the pairs that need them: `kind21?(1,0,0)` 380; `not learned(8631)` 71.
 
 ## Succession forms
 
@@ -83,7 +83,7 @@ A "Succession: ..." skill that nothing starts: the skill of the same name does i
 |---|---|---|---|---|
 | 8686 | Absolute: Airy Piercer | 8831 Succession: Airy Piercer | 8841% x2 | same |
 
-8745 Prime: Unsa's Heir (no damage line) adds attacks to: Absolute: Blade Waltz, Absolute: Fogbloom, Absolute: Cloud Shield, Prime: Cloud General, Prime: Cloudveil, Prime: Cloudspire, Prime: Flow: Rising Slash III, Prime: Fog Cleave III.
+8745 Prime: Unsa's Heir (no damage line) adds attacks to: Chain: Shade Slash, Chain: Ricochet, Flow: Fog Scatter, Absolute: Blade Waltz, Absolute: Fogbloom, Prime: Cloud General, Prime: Cloudspire, Prime: Flow: Rising Slash III.
 
 ## Left out
 
@@ -104,16 +104,23 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | skill | name | cooldown | damage | hits | frames of each start |
 |---|---|---|---|---|---|
 | 3559 | Godslayer: Force Palm | 120 | 16889% x1, 16889% x2 | same | 544 |
-| 8611 | Absolute: Taehak Way of Hwando | 0 | 1904% x1, 1904% x1, 1904% x1, 1904% x1, 1904% x1 | same, with a key held or pressed | 302, 280 |
+| 8611 | Absolute: Taehak Way of Hwando | 0 | 1904% x1, 1904% x1, 1904% x1, 1904% x1, 1904% x1 | same, with a key held or pressed | 302, 280, 258 |
 | 8618 | Absolute: Downpour | 4 | 2005% x2 | same | 334 |
+| 8622 | Chain: Shade Slash | 0 | 7160% x3 | same | 281 |
+| 8626 | Chain: Ricochet | 0 | 7348% x3 | same | 356 |
+| 8630 | Chain: Final Slash | 0 | 6448% x5 | same | 226 |
 | 8631 | Morning Fog | 10 | 9097% x1 | same, with every max used | 275, 293 |
 | 8638 | Absolute: Deep Haze | 5 | 2109% x1, 2109% x2 | same | 242, 226 |
+| 8639 | Flow: Fog Scatter | 0 | 4218% x2 | same | 212 |
 | 8642 | Absolute: Blade Waltz | 5 | 3117% x2, 3117% x2, 3117% x2 | same, with a key held or pressed | 340, 366 |
 | 8656 | Absolute: Fogbloom | 7 | 4017% x1, 4017% x2 | same | 327, 304, 319 |
 | 8665 | Flow: Virga Shaft | 6 | 648% x1 | same, line by line, by its summon | 440, 438 |
 | 8678 | Absolute: Cloud Shield | 10 | 4852% x1, 4852% x2, 648% x1 | same, line by line | 178, 157 |
+| 8679 | Stratus Shift | 2 | 1904% x1 | same | 290 |
+| 8680 | Flow: Cloud Drift | 2 | 1904% x1 | same | 223, 221 |
 | 8681 | Flow: Velum Slash | 3 | 1568% x2 | same | 392 |
 | 8686 | Absolute: Airy Piercer | 0 | 5052% x2 | same | 210 |
+| 8712 | Prime: Wind Shear | 2 | 1904% x1 | same | 190, 190, 190, 190 |
 | 8713 | Prime: Cloud General | 6 | 3683% x2 | same | 304, 284 |
 | 8714 | Prime: Cloudveil | 4 | 6616% x1, 6616% x2, 6616% x1, 6616% x2 | same, with a key held or pressed | 297, 268 |
 | 8715 | Prime: Flow: Blinding Slash | 3 | 7160% x1, 7160% x2 | same | 258, 258, 254 |
@@ -121,11 +128,12 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 8719 | Prime: Flow: Rising Slash III | 4 | 7348% x1 | same, with a key held or pressed | 384, 384 |
 | 8722 | Prime: Flow: Twin Slash III | 3 | 6448% x1, 6448% x2 | same | 263, 263, 242 |
 | 8725 | Prime: Fog Cleave III | 6 | 5957% x1, 5957% x2, 7593% x1 | same, with a key held or pressed | 309, 280, 297 |
-| 8729 | Prime: Winter Squall IV | 14 | 2962% x1, 8783% x2, 6333% x3 | same | 370, 352, 358 |
+| 8729 | Prime: Winter Squall IV | 14 | 2962% x4, 8783% x2, 6333% x3 | same | 370, 352, 358 |
 | 8733 | Prime: Summer Breeze IV | 10 | 4140% x1, 4140% x2, 8174% x2 | same | 485, 395, 413 |
 | 8737 | Prime: Taeguk IV | 14 | 4208% x1, 11210% x2 | same, with every max used | 506, 404, 422 |
 | 8738 | Prime: Autumnal Blitz | 14 | 2188% x1, 11124% x2 | same, with every max used | 445, 409 |
 | 8739 | Prime: Spring Frost | 10 | 3711% x1, 10781% x2 | same, with every max used | 350, 325 |
+| 8760 | Flow: Oblique Cleave | 5 | 5957% x3 | within the tooltip's max | 323, 331 |
 | 8761 | Dual Slash | 6 | 6733% x1, 6733% x2 | same | 366, 369 |
 | 8762 | Fogfall | 8 | 5030% x1 | same, with every max used | 318, 306 |
 | 8764 | Reverse: Blade Waltz | 6 | 6832% x1, 6832% x2 | same | 347, 338 |

@@ -86,6 +86,8 @@ def switched_off(transition, groups):
 
 
 class Piece:
+    left = None  # the frame a copy of the piece is left at, when a key ends it early: `last_frame`
+
     def __init__(self, chart, package, action, tables):
         self.chart, self.package, self.action, self.branches = chart, package, action, tables[2]
         e = self.element = action.get("element") or chart.shared["groups"][action["element_group_key"]][action["element_index"]]
@@ -388,6 +390,8 @@ def leaves_on_hit(piece):
 @functools.cache
 def last_frame(piece):
     """The frame a piece ends at when nothing cuts it, also when the file says -1."""
+    if piece.left is not None:
+        return piece.left
     if leaves_on_hit(piece):
         first = [h["frame"] for h in hits(piece) if h["flags"] & 512]
         if first:

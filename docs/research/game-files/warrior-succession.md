@@ -1,6 +1,6 @@
 # Warrior Succession from the game's files
 
-Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`warrior-succession.json`](warrior-succession.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -12,13 +12,13 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | | |
 |---|---|
 | active skills | 59 |
-| with damage | 37 |
-| hits explained | 36 |
+| with damage | 41 |
+| hits explained | 40 |
 | hits not explained | 1 |
-| with ways into other skills | 37 |
-| starts | 68 |
-| pairs "start of A into B" with a way in | 1931 |
-| of them only with a condition that could not be judged | 62 |
+| with ways into other skills | 41 |
+| starts | 72 |
+| pairs "start of A into B" with a way in | 2063 |
+| of them only with a condition that could not be judged | 66 |
 
 ## Checks
 
@@ -30,8 +30,8 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 582 the same; 0 only in the game, 0 only in ours |
 | key lines | 224 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 35 in both; 2 only here, 32 only in ours |
-| hits against the tooltip | 25 same; 8 same, with a key held or pressed; 2 same, with every max used; 1 not explained; 1 each tooltip line alone |
-| the time rule against the lengths stored in the class's file | 4023 of 4027 directly, 4 more when counted in steps of 1/100 s; 36 with slow motion left out |
+| hits against the tooltip | 27 same; 8 same, with a key held or pressed; 2 other hits than the tooltip's; 2 same, with every max used; 1 not explained; 1 each tooltip line alone |
+| the time rule against the lengths stored in the class's file | 4077 of 4081 directly, 4 more when counted in steps of 1/100 s; 36 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 13271 of 123937: kind 21 12872, word 216 398, word 75 1 |
 
 ## Differences
@@ -74,7 +74,7 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
 | 2851 | Absolute: Ground Roar | hits | tooltip 476% x1; found 476%: 2 | **unexplained** |
 
-Conditions that could not be judged, by the pairs that need them: `not learned(388)` 62.
+Conditions that could not be judged, by the pairs that need them: `not learned(388)` 66.
 
 ## Succession forms
 
@@ -111,18 +111,22 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 
 | skill | name | cooldown | damage | hits | frames of each start |
 |---|---|---|---|---|---|
-| 388 | Severing Thrust | 8 | 3586% x2, 6276% x2 | same | 195, 180, 173, 157 |
+| 198 | Shield Push | 0 | 2783% x1 | same | 80, 80 |
+| 388 | Severing Thrust | 8 | 3586% x2, 6276% x2 | same | 195, 157, 180, 173 |
 | 577 | Ultimate: Ground Smash | 30 | 2121% x3 | same | 201 |
-| 715 | Apprehend | 0 | 1517% x1 | same | 73, 73 |
+| 715 | Apprehend | 0 | 1517% x1 | same | 73 |
+| 1000 | Furious Blow | 9 | 6494% x4, 8119% x2 | other hits than the tooltip's | 157 |
 | 1138 | Upper Shield Strike II | 3 | 1325% x2 | same | 89 |
+| 1330 | Whirl Smash | 6 | 11971.2% x2 | other hits than the tooltip's | 128 |
 | 1722 | Greatsword Training V | 0 | 1784% x1, 1572% x1 | same, with a key held or pressed | 415, 395 |
 | 2733 | Seismic Strike | 13 | 9475% x2 | same | 197 |
 | 2734 | Frenzied Spear | 12 | 1584% x1, 2775% x2 | same, with a key held or pressed | 120 |
 | 2827 | Shield Tide | 13 | 1095% x2, 1648% x2 | same | 52 |
 | 2828 | Shield Assault | 9 | 1721% x2, 2426% x2 | same | 166 |
 | 2831 | Absolute: Slash | 0 | 1524% x1, 4572% x1 | same, with a key held or pressed | 134, 134 |
+| 2832 | Absolute: Charge Counter | 6 | 1570% x2 | same | 20 |
 | 2835 | Absolute: Charging Thrust | 6.5 | 1409% x2 | same, with a key held or pressed | 116, 120 |
-| 2837 | Absolute: Deep Thrust | 0 | 1013% x2 | same | 158, 85, 149 |
+| 2837 | Absolute: Deep Thrust | 0 | 1013% x2 | same | 158, 149, 85 |
 | 2838 | Absolute: Sideways Cut | 0 | 1959% x1 | same | 111, 100 |
 | 2839 | Absolute: Charging Slash | 0 | 4613% x1, 4613% x1 | same, with a key held or pressed | 150 |
 | 2841 | Absolute: Kick | 5 | 1581% x1 | same | 92, 106, 70, 98 |
@@ -138,7 +142,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 4068 | Prime: Earth Tremor | 10 | 7315% x3 | same | 164, 139 |
 | 4069 | Prime: Counter | 5 | 5343% x2, 5343% x2 | each tooltip line alone | 94, 100 |
 | 4070 | Prime: Take Down | 15 | 3676% x1 | same, with a key held or pressed | 61 |
-| 4077 | Prime: Shield Strike | 4 | 2783% x1, 2598% x2, 4547% x2 | same, with a key held or pressed | 118, 64, 80, 106 |
+| 4077 | Prime: Shield Strike | 4 | 2783% x1, 2598% x2, 4547% x2 | same, with a key held or pressed | 118, 64, 106, 80 |
 | 4078 | Prime: Solar Flare | 5 | 2816% x2 | same | 154 |
 | 4079 | Prime: Pulverize | 8 | 2917% x3, 3373% x2 | same | 169 |
 | 4084 | Prime: Spinning Slash IV | 5 | 9976% x2 | same | 125, 140, 128, 104 |

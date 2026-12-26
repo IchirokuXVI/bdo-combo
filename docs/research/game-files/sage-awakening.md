@@ -1,6 +1,6 @@
 # Sage Awakening from the game's files
 
-Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`sage-awakening.json`](sage-awakening.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -12,13 +12,13 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | | |
 |---|---|
 | active skills | 56 |
-| with damage | 39 |
-| hits explained | 39 |
+| with damage | 43 |
+| hits explained | 43 |
 | hits not explained | 0 |
-| with ways into other skills | 39 |
-| starts | 94 |
-| pairs "start of A into B" with a way in | 2071 |
-| of them only with a condition that could not be judged | 37 |
+| with ways into other skills | 43 |
+| starts | 100 |
+| pairs "start of A into B" with a way in | 2314 |
+| of them only with a condition that could not be judged | 83 |
 
 ## Checks
 
@@ -30,8 +30,8 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 540 the same; 0 only in the game, 0 only in ours |
 | key lines | 165 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 38 in both; 1 only here, 14 only in ours |
-| hits against the tooltip | 28 same; 3 same, with every max used; 2 each tooltip line alone; 2 same, line by line; 2 same, with a key held or pressed; 1 within the tooltip's max, by its summon; 1 same, line by line, by its summon |
-| the time rule against the lengths stored in the class's file | 4222 of 4226 directly, 4 more when counted in steps of 1/100 s; 45 with slow motion left out |
+| hits against the tooltip | 31 same; 3 same, with every max used; 2 each tooltip line alone; 2 same, line by line; 2 same, with a key held or pressed; 1 within the tooltip's max, by its summon; 1 within the tooltip's max; 1 same, line by line, by its summon |
+| the time rule against the lengths stored in the class's file | 4276 of 4280 directly, 4 more when counted in steps of 1/100 s; 45 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 4323 of 59483: kind 21 3629, word 216 694 |
 
 ## Differences
@@ -54,7 +54,7 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 6227 | Form Shift IV | damage only in ours | | replaced here by 6228 Absolute: Form Shift |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
 
-Conditions that could not be judged, by the pairs that need them: `not learned(6230)` 37.
+Conditions that could not be judged, by the pairs that need them: `not learned(6230)` 42; `buff(18388,0,0)` 41.
 
 ## Left out
 
@@ -81,13 +81,16 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 6177 | Absolute: Ator's Fist | 5 | 3864% x2 | same | 179, 179, 142, 142 |
 | 6182 | Absolute: Ator's Thorn | 0 | 1108% x1 | same | 238, 162, 178, 158 |
 | 6187 | Absolute: Illusion Compression | 10 | 790% x1, 3160% x2 | same | 265, 224, 240 |
-| 6198 | Absolute: Realm of Anguish | 15 | 1041% x1 | within the tooltip's max, by its summon | 134, 140 |
+| 6191 | Flow: Finishing Touch | 10 | 4480% x2 | same | 166, 166 |
+| 6192 | Flow: Illusion Detonation | 0 | 5155% x2 | same | 204, 204 |
+| 6198 | Absolute: Realm of Anguish | 15 | 1041% x14 | within the tooltip's max, by its summon | 134, 140 |
 | 6203 | Absolute: Ator's Mark | 8 | 3447% x2 | same | 253, 239 |
 | 6208 | Absolute: Spatial Fissure | 5 | 2393% x2, 3350% x2 | same | 204 |
 | 6213 | Absolute: Ator's Energy | 12 | 5915% x2 | same | 257 |
 | 6218 | Absolute: Atomagia | 20 | 3310% x1 | same, with every max used | 317 |
 | 6223 | Absolute: Gravity Rift | 10 | 7605% x2 | same | 257, 214 |
 | 6228 | Absolute: Form Shift | 8 | 2387% x1 | same, with every max used | 160, 144, 169 |
+| 6229 | Flow: Form Recall | 8 | 2387% x6 | within the tooltip's max | 169 |
 | 6230 | Dimensional Compression | 14 | 3833% x3, 3833% x4, 5532% x2 | same | 419, 383, 357 |
 | 6309 | Spear Bolt III | 7 | 2699% x2, 2699% x1 | same | 198, 173, 172, 190, 200, 138 |
 | 6312 | Enlightening Bolt III | 7 | 4260% x3, 4314% x2 | same, line by line | 271, 257, 257 |
@@ -96,6 +99,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 6323 | Upsurge IV | 7 | 3463% x3, 10389% x2, 10389% x2 | each tooltip line alone | 313, 261, 184, 248, 248, 261 |
 | 6327 | Lightning Prison IV | 10 | 6062% x2, 6666% x2, 4888% x3 | same | 417, 380, 338, 380 |
 | 6328 | Flow: Judgment | 10 | 7213% x1, 7213% x2, 3968% x1 | same | 346, 261, 251, 261, 129 |
+| 6329 | Flow: Interrogate | 9 | 4888% x5 | same | 287 |
 | 6330 | Flow: Aftershock | 7 | 2478% x2 | same, line by line, by its summon | 142, 171 |
 | 6331 | Ator's Spear | 5 | 6287% x2 | same | 183, 158, 158 |
 | 6332 | Lightning Surge | 5 | 5184% x2 | same | 181, 155, 155 |

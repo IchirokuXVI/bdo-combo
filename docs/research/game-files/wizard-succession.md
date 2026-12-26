@@ -1,6 +1,6 @@
 # Wizard Succession from the game's files
 
-Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`wizard-succession.json`](wizard-succession.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -31,7 +31,7 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | key lines | 267 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 38 in both; 2 only here, 32 only in ours |
 | hits against the tooltip | 24 same; 10 same, with a key held or pressed; 3 same, with every max used; 1 within the tooltip's max; 1 same, line by line; 1 same, line by line, on one enemy |
-| the time rule against the lengths stored in the class's file | 4277 of 4281 directly, 4 more when counted in steps of 1/100 s; 64 with slow motion left out |
+| the time rule against the lengths stored in the class's file | 4331 of 4335 directly, 4 more when counted in steps of 1/100 s; 64 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 31832 of 122373: kind 21 30425, kind 26 729, word 246 381, word 216 297 |
 
 ## Differences

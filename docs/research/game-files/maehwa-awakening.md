@@ -1,6 +1,6 @@
 # Maehwa Awakening from the game's files
 
-Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`maehwa-awakening.json`](maehwa-awakening.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -12,13 +12,13 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | | |
 |---|---|
 | active skills | 74 |
-| with damage | 51 |
-| hits explained | 51 |
+| with damage | 54 |
+| hits explained | 54 |
 | hits not explained | 0 |
-| with ways into other skills | 51 |
-| starts | 82 |
-| pairs "start of A into B" with a way in | 1764 |
-| of them only with a condition that could not be judged | 83 |
+| with ways into other skills | 53 |
+| starts | 87 |
+| pairs "start of A into B" with a way in | 1891 |
+| of them only with a condition that could not be judged | 88 |
 
 ## Checks
 
@@ -30,8 +30,8 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 794 the same; 2 only in the game, 4 only in ours |
 | key lines | 261 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 50 in both; 1 only here, 35 only in ours |
-| hits against the tooltip | 38 same; 6 same, with a key held or pressed; 3 same, line by line, over all its pieces; 1 same, line by line, over all its versions; 1 same, with every max used; 1 same, line by line; 1 each tooltip line alone |
-| the time rule against the lengths stored in the class's file | 4118 of 4122 directly, 4 more when counted in steps of 1/100 s; 90 with slow motion left out |
+| hits against the tooltip | 41 same; 6 same, with a key held or pressed; 3 same, line by line, over all its pieces; 1 same, line by line, over all its versions; 1 same, with every max used; 1 same, line by line; 1 each tooltip line alone |
+| the time rule against the lengths stored in the class's file | 4172 of 4176 directly, 4 more when counted in steps of 1/100 s; 90 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 35444 of 253475: kind 21 35217, word 216 221, word 75 6 |
 
 ## Differences
@@ -79,7 +79,7 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 
 Left out of the table: 2 lines that differ by an "x" the website dropped.
 
-Conditions that could not be judged, by the pairs that need them: `not learned(1545)` 51; `buff(6556,0,0)` 28; `hit connected` 4.
+Conditions that could not be judged, by the pairs that need them: `not learned(1545)` 55; `buff(6556,0,0)` 29; `hit connected` 4.
 
 ## Left out
 
@@ -100,8 +100,10 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 
 | skill | name | cooldown | damage | hits | frames of each start |
 |---|---|---|---|---|---|
+| 1520 | Ultimate: Whirlwind Cut | 7 | 1723% x4 | same | 198, 197, 197 |
 | 1521 | Whirlwind Cut: Cyclone | 0 | 2806% x1 | same | 218, 289 |
 | 1526 | Retaliation: Decapitation | 50 | 2438% x1 | same | 255 |
+| 1538 | Carver: Typhoon | 6 | 1679% x2 | same | 398 |
 | 1545 | Razorblade Corolla | 7 | 2709% x2, 5417% x2 | same | 224, 203 |
 | 1566 | Ultimate: Nemesis Slash | 20 | 682% x3, 957% x3 | same, line by line, over all its versions | 181 |
 | 1571 | Arrow Grapple III | 6 | 2076% x2 | same | 122 |
@@ -118,13 +120,14 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 2063 | Petal Bloom III | 12 | 9570% x2, 12164% x3 | same, line by line | 188, 182 |
 | 2064 | Ice Fang | 5 | 3492% x2 | same | 199 |
 | 2067 | Moonbreak | 6 | 1233% x2 | same | 117 |
+| 2068 | Flow: Moonlight Dash | 7 | 9570% x2 | same | 88 |
 | 2069 | Frostfeint | 5 | 1704% x2 | same | 112 |
 | 2070 | Flow: Cloud Stab | 0 | 4282% x3 | same | 73 |
 | 2071 | Coldsnap | 8 | 3096% x2 | same | 181, 121 |
 | 2746 | Chaos: Crimson Gust | 9 | 4370% x3 | same | 259 |
 | 2821 | Blooming Stride | 15 | 3984% x3 | same | 104 |
 | 2822 | Blooming Step | 15 | 3906% x3 | same | 99 |
-| 3175 | Absolute: Slice | 0 | 2385% x1, 2385% x1, 2385% x1 | each tooltip line alone | 290, 263, 212, 268 |
+| 3175 | Absolute: Slice | 0 | 2385% x1, 2385% x1, 2385% x1 | each tooltip line alone | 290, 212, 263, 268 |
 | 3176 | Absolute: Whirlwind Cut | 0 | 1343% x2, 1343% x2 | same, with a key held or pressed | 253 |
 | 3177 | Absolute: Retaliation | 15 | 2228% x1 | same | 270 |
 | 3178 | Absolute: Upper Kick | 7 | 1276% x1 | same | 92, 80 |
@@ -132,7 +135,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 3180 | Absolute: Sweep Kick | 7 | 1935% x1 | same | 88 |
 | 3181 | Absolute: Roundhouse Kick | 7 | 3092% x1 | same | 86 |
 | 3182 | Absolute: Carver | 6 | 671% x2, 1679% x2, 671% x4 | same, with a key held or pressed | 220 |
-| 3183 | Absolute: Stub Arrow | 14 | 1103% x2 | same | 97, 83, 77, 68, 72 |
+| 3183 | Absolute: Stub Arrow | 14 | 1103% x2 | same | 97, 83, 77, 68 |
 | 3184 | Absolute: Divider | 0 | 1251% x2, 2025% x2 | same, line by line, over all its pieces | 206 |
 | 3185 | Absolute: Dragon Bite | 3 | 884% x2, 1392% x1, 3915% x2 | same, line by line, over all its pieces | 91 |
 | 3186 | Absolute: Dragon Claw | 5 | 1926% x2, 1650% x2 | same, line by line, over all its pieces | 62 |
@@ -141,7 +144,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 3189 | Absolute: Blooming | 15 | 1875% x2, 1305% x4 | same | 373, 346, 351 |
 | 3190 | Absolute: Lunar Slash | 7 | 1878% x2, 1878% x2 | same, with a key held or pressed | 118 |
 | 3191 | Absolute: Red Moon | 7 | 1723% x2, 1723% x2, 1723% x4, 1723% x2 | same | 414, 415 |
-| 3192 | Absolute: Cyclone Slash | 9 | 954% x1, 1444% x2 | same | 230, 181 |
+| 3192 | Absolute: Cyclone Slash | 9 | 954% x1, 1444% x2 | same | 230, 224, 181 |
 | 3193 | Absolute: Blind Slash | 8 | 1436% x2 | same | 106 |
 | 3194 | Absolute: Decapitation | 9 | 1268% x2, 1541% x2 | same | 300, 300 |
 | 3195 | Absolute: Backstep Slash | 5 | 1114% x2 | same | 119 |

@@ -1,6 +1,6 @@
 # Corsair Awakening from the game's files
 
-Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`corsair-awakening.json`](corsair-awakening.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -12,13 +12,13 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | | |
 |---|---|
 | active skills | 66 |
-| with damage | 48 |
-| hits explained | 48 |
+| with damage | 51 |
+| hits explained | 51 |
 | hits not explained | 0 |
-| with ways into other skills | 48 |
-| starts | 99 |
-| pairs "start of A into B" with a way in | 2696 |
-| of them only with a condition that could not be judged | 159 |
+| with ways into other skills | 51 |
+| starts | 107 |
+| pairs "start of A into B" with a way in | 3106 |
+| of them only with a condition that could not be judged | 278 |
 
 ## Checks
 
@@ -30,8 +30,8 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 705 the same; 0 only in the game, 0 only in ours |
 | key lines | 225 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 47 in both; 1 only here, 22 only in ours |
-| hits against the tooltip | 32 same; 7 same, with a key held or pressed; 7 same, with every max used; 1 same, line by line, over all its pieces; 1 same, line by line |
-| the time rule against the lengths stored in the class's file | 4265 of 4269 directly, 4 more when counted in steps of 1/100 s; 95 with slow motion left out |
+| hits against the tooltip | 34 same; 7 same, with a key held or pressed; 7 same, with every max used; 1 within the tooltip's max; 1 same, line by line, over all its pieces; 1 same, line by line |
+| the time rule against the lengths stored in the class's file | 4319 of 4323 directly, 4 more when counted in steps of 1/100 s; 95 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 31394 of 137607: kind 21 31030, word 216 355, word 82 45 |
 
 ## Differences
@@ -62,7 +62,7 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 6715 | Code of the Scallywags | damage only in ours | | in no skill window of the game, and no key starts it; no attack in the class's file has its number |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
 
-Conditions that could not be judged, by the pairs that need them: `kind21?(1,0,0)` 96; `not learned(6736)` 53; `height(3,1202702336,0)` 10.
+Conditions that could not be judged, by the pairs that need them: `kind21?(1,0,0)` 207; `not learned(6736)` 61; `height(3,1202702336,0)` 10.
 
 Leaps, taken to land on level ground: 6586 Absolute: Wipe Out, 6697 Wave-breaker Patraca, 7402 Tide-splitter Patraca.
 
@@ -86,13 +86,15 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 3559 | Godslayer: Force Palm | 120 | 16889% x1, 16889% x2 | same | 489 |
 | 6487 | Absolute: Splashin' Around | 0 | 2133% x1, 2133% x1, 2133% x1, 2133% x1, 2133% x1, 2133% x1 | same, with a key held or pressed | 143 |
 | 6496 | Absolute: Wave Breaker | 0 | 3000% x1 | same | 178, 146, 186 |
-| 6502 | Absolute: Whirlpool | 7 | 2228% x1, 2228% x2 | same, with a key held or pressed | 158, 144 |
+| 6502 | Absolute: Whirlpool | 7 | 2228% x1, 2228% x2 | same, with a key held or pressed | 158, 144, 157 |
 | 6507 | Absolute: Wave Lash | 12 | 2253% x2 | same | 146, 178, 163 |
 | 6512 | Absolute: Storming Gale | 8 | 1718% x2 | same | 146, 119 |
 | 6518 | Absolute: Crashing Wave | 8 | 4883% x1, 3807% x2, 7614% x1 | same | 238, 195, 232 |
 | 6524 | Absolute: Storm Surge | 9 | 2111% x1, 2111% x2 | same, with every max used | 264 |
+| 6525 | Mareca Swing | 4 | 2133% x1 | same | 230, 202, 202, 220 |
 | 6535 | Absolute: Squall | 5 | 5866% x2 | same | 115 |
 | 6545 | Absolute: Tidal Slash | 5 | 2481% x2 | same | 163, 147 |
+| 6548 | Flow: Raging Torrent III | 6 | 2481% x4 | same | 125, 98 |
 | 6554 | Absolute: Sea Prowler | 5 | 3408% x1 | same | 150, 172 |
 | 6559 | Absolute: Ocean Melancholy | 8 | 2528% x1 | same, with every max used | 149, 135 |
 | 6563 | Absolute: Mareca: Jet Stream | 24 | 3443% x2, 3443% x2 | same | 290 |
@@ -102,6 +104,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 6581 | Absolute: Wave Pout | 6 | 1308% x2 | same | 118, 110, 104 |
 | 6586 | Absolute: Wipe Out | 10 | 3006% x1, 3507% x2 | same | 297, 292 |
 | 6591 | Absolute: Ocean's Pearl | 8 | 2934% x1, 2934% x2 | same | 182, 163 |
+| 6658 | Flow: After the Storm | 7 | 2111% x4 | within the tooltip's max | 187, 151 |
 | 6661 | Absolute: Whirling Slash | 5 | 1616% x2, 5050% x1 | same | 210, 201, 176, 208 |
 | 6665 | Absolute: Tide's Kiss | 6 | 7236% x2 | same | 77 |
 | 6668 | Absolute: Overflow | 6 | 6372% x1 | same, with every max used | 155 |
@@ -109,7 +112,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 6678 | Close Quarters: Suppress IV | 6 | 3719% x2, 5579% x2 | same, with a key held or pressed | 142, 144 |
 | 6681 | Spare No Quarter! IV | 8 | 4568% x1, 6850% x2 | same, with every max used | 263, 207 |
 | 6682 | Surface-slicer Patraca | 6 | 7522% x2 | same | 180, 166 |
-| 6686 | Sea Mist IV | 8 | 2165% x1 | same, with a key held or pressed | 203, 203, 175, 184 |
+| 6686 | Sea Mist IV | 8 | 2165% x1 | same, with a key held or pressed | 203, 203, 175 |
 | 6689 | Sun-shielder Patraca III | 8 | 8884% x2 | same | 246, 246, 227 |
 | 6692 | Crow's Mark III | 7 | 8886% x2 | same | 219, 158, 138 |
 | 6695 | Cap'n's Orders: Open Fire! III | 10 | 9697% x2, 12931% x2 | same, line by line, over all its pieces | 175, 147 |

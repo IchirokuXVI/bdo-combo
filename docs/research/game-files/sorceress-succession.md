@@ -1,6 +1,6 @@
 # Sorceress Succession from the game's files
 
-Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`sorceress-succession.json`](sorceress-succession.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -31,7 +31,7 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | key lines | 232 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 34 in both; 4 only here, 31 only in ours |
 | hits against the tooltip | 28 same; 4 same, with a key held or pressed; 2 same, with every max used; 1 within the tooltip's max, by its summon; 1 same, line by line, over all its pieces; 1 same, line by line; 1 each tooltip line alone |
-| the time rule against the lengths stored in the class's file | 4365 of 4369 directly, 4 more when counted in steps of 1/100 s; 40 with slow motion left out |
+| the time rule against the lengths stored in the class's file | 4419 of 4423 directly, 4 more when counted in steps of 1/100 s; 40 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 9548 of 141024: kind 21 4065, word 60 3661, word 82 1512, word 216 309, word 246 1 |
 
 ## Differences
@@ -107,7 +107,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 |---|---|---|---|---|---|
 | 163 | Dark Backstep | 3 | 435% x2 | same | 74, 74 |
 | 200 | Prime: Darkness Released | 6 | 7349% x2 | same | 70, 119, 131 |
-| 347 | Sinister Omen | 20 | 328% x1, 7661% x1 | within the tooltip's max, by its summon | 166 |
+| 347 | Sinister Omen | 20 | 328% x25, 7661% x1 | within the tooltip's max, by its summon | 166 |
 | 379 | Dark Tendrils | 8 | 3621% x1, 5261% x2 | same, with every max used | 204, 128 |
 | 582 | Storming Crow II | 0 | 1969% x1 | same | 90 |
 | 1356 | Shard Explosion | 30 | 2805% x1, 6270% x1, 10395% x1, 15180% x1 | same, with a key held or pressed | 102 |

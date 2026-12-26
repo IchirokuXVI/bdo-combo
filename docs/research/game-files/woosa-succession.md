@@ -1,6 +1,6 @@
 # Woosa Succession from the game's files
 
-Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`woosa-succession.json`](woosa-succession.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -12,13 +12,13 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | | |
 |---|---|
 | active skills | 50 |
-| with damage | 30 |
-| hits explained | 30 |
+| with damage | 33 |
+| hits explained | 33 |
 | hits not explained | 0 |
-| with ways into other skills | 30 |
-| starts | 72 |
-| pairs "start of A into B" with a way in | 1835 |
-| of them only with a condition that could not be judged | 66 |
+| with ways into other skills | 33 |
+| starts | 77 |
+| pairs "start of A into B" with a way in | 2120 |
+| of them only with a condition that could not be judged | 142 |
 
 ## Checks
 
@@ -30,8 +30,8 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 583 the same; 0 only in the game, 0 only in ours |
 | key lines | 168 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 28 in both; 2 only here, 31 only in ours |
-| hits against the tooltip | 13 same; 7 same, with every max used; 6 same, with a key held or pressed; 2 each tooltip line alone; 1 same, line by line, over all its pieces; 1 within the tooltip's max, over all its pieces |
-| the time rule against the lengths stored in the class's file | 4358 of 4362 directly, 4 more when counted in steps of 1/100 s; 34 with slow motion left out |
+| hits against the tooltip | 16 same; 7 same, with every max used; 6 same, with a key held or pressed; 2 each tooltip line alone; 1 same, line by line, over all its pieces; 1 within the tooltip's max, over all its pieces |
+| the time rule against the lengths stored in the class's file | 4412 of 4416 directly, 4 more when counted in steps of 1/100 s; 34 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 23455 of 134283: kind 21 22924, word 216 499, word 75 32 |
 
 ## Differences
@@ -72,7 +72,7 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
 | 7722 | Souldance V | damage only here | | in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out |
 
-Conditions that could not be judged, by the pairs that need them: `not learned(7665)` 66.
+Conditions that could not be judged, by the pairs that need them: `not learned(7665)` 71; `IsCloudRainActive == 1 and buff(28285,0,0) and summons out(60207,4,1)` 68; `hit connected` 2; `buff(28285,0,0) and summons out(60207,4,1)` 1.
 
 7662 Prime: Quiet Waters (1120% x1) adds attacks to: Absolute: Cloud Flower.
 
@@ -96,23 +96,26 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 |---|---|---|---|---|---|
 | 3559 | Godslayer: Force Palm | 120 | 16889% x1, 16889% x2 | same | 491 |
 | 7517 | Absolute: Fan Training | 0 | 2056% x1, 2056% x1, 2056% x1, 2056% x1 | same, with a key held or pressed | 150, 135 |
+| 7532 | Chain: Fan Kick | 0 | 3756% x3 | same | 146 |
 | 7537 | Tigerfly | 5 | 1184% x2 | same | 239 |
 | 7540 | Absolute: Silent Strike | 5 | 2440% x2 | same | 125 |
+| 7546 | Flow: Stormbolt | 10 | 5202% x2 | same | 251, 256 |
 | 7554 | Absolute: Stave Strike | 4 | 1413% x2, 2826% x2 | same, with a key held or pressed | 175, 157 |
 | 7558 | Absolute: Cloud Flower | 6 | 2980% x1 | same | 230 |
 | 7565 | Absolute: Pummel | 3 | 2192% x2, 2192% x2 | each tooltip line alone | 116, 146, 104, 116 |
 | 7569 | Absolute: Fandown | 5 | 1436% x2, 2871% x2 | same, with a key held or pressed | 126, 116, 126, 194 |
+| 7600 | Absolute: Bamboo-zled | 0 | 3506% x3 | same | 134 |
 | 7601 | Flourish | 5 | 1661% x2 | same | 172 |
-| 7607 | Prime: Sagoonja: Bamboo | 7 | 4090% x3 | same | 369, 323, 349 |
-| 7608 | Prime: Sagoonja: Chrysanth | 9 | 10848% x1 | same, with every max used | 398, 340, 398, 340 |
+| 7607 | Prime: Sagoonja: Bamboo | 7 | 4090% x3 | same | 369, 323, 369, 349 |
+| 7608 | Prime: Sagoonja: Chrysanth | 9 | 10848% x1 | same, with every max used | 398, 398, 340, 340 |
 | 7609 | Prime: Cloudcarve | 6 | 3884% x2, 4855% x2 | same | 277, 266, 277, 277 |
 | 7610 | Prime: Thunderstroke | 7 | 6262% x2 | same | 363, 301, 301, 363 |
-| 7611 | Prime: Kaleidoscope Swirl | 9 | 4440% x1, 4440% x3 | same, with every max used | 244, 223, 206 |
+| 7611 | Prime: Kaleidoscope Swirl | 9 | 4440% x1, 4440% x3 | same, with every max used | 244, 206, 223 |
 | 7612 | Prime: Wingbeat | 5 | 5424% x2, 10847% x2 | same, line by line, over all its pieces | 227 |
 | 7616 | Prime: Sagoonja: Orchid IV | 9 | 5616% x3 | same | 416, 363, 310, 356 |
 | 7620 | Prime: Flutter Kick IV | 5 | 4125% x2, 4125% x2 | same, with a key held or pressed | 108, 90, 108 |
 | 7624 | Prime: Fan Kick IV | 5 | 3756% x2, 3756% x2 | same, with a key held or pressed | 164, 154, 214, 232, 164 |
-| 7627 | Prime: Sagoonja: Plum III | 7 | 5497% x3 | same | 228, 214, 218 |
+| 7627 | Prime: Sagoonja: Plum III | 7 | 5497% x3 | same | 228, 218, 214 |
 | 7630 | Prime: Stormfall III | 13 | 5679% x1, 5679% x1, 6270% x2 | same, with a key held or pressed | 533, 432, 426, 426, 503 |
 | 7633 | Prime: Cloudrise III | 10 | 4370% x5, 7283% x2, 5202% x1 | within the tooltip's max, over all its pieces | 342, 325, 319, 319 |
 | 7665 | Thundercall | 10 | 3807% x1 | same, with every max used | 204 |

@@ -1,6 +1,6 @@
 # Tamer Succession from the game's files
 
-Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`tamer-succession.json`](tamer-succession.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -31,7 +31,7 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | key lines | 205 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 40 in both; 2 only here, 34 only in ours |
 | hits against the tooltip | 22 same; 7 same, with a key held or pressed; 6 same, line by line, over all its versions; 2 within the tooltip's max, over all its versions; 2 same, with every max used; 1 not explained; 1 same, line by line, over all its pieces; 1 each tooltip line alone |
-| the time rule against the lengths stored in the class's file | 4429 of 4433 directly, 4 more when counted in steps of 1/100 s; 64 with slow motion left out |
+| the time rule against the lengths stored in the class's file | 4483 of 4487 directly, 4 more when counted in steps of 1/100 s; 64 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 18442 of 144012: kind 21 14710, word 60 1731, word 246 1680, word 216 321 |
 
 ## Differences
