@@ -138,6 +138,7 @@ app is called "BDO Combo": a temporary name, subject to change (owner,
 
 - In measured boss fights players play freestyle in two styles: skills
   pressed the moment they are ready, or fixed blocks of four or five
-  skills (`docs/research/ninja-succession/freestyle.md`). How the app
-  builds a filler phase for each goal (most damage, ease on the fingers) is
-  not designed yet.
+  skills (`docs/research/ninja-succession/freestyle.md`). The generator
+  makes whole combos for a goal
+  ([decision 0064](decisions/0064-suggestions-and-the-combo-generator.md)); a
+  filler phase that goes on for as long as a boss lives is not designed yet.

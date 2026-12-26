@@ -1,7 +1,7 @@
 # Glossary
 
 Status: draft
-Last updated: 2026-12-24
+Last updated: 2026-12-26
 
 Terms as this project uses them. Game terms follow in-game tooltips; where a
 community term differs, both are given.
@@ -29,6 +29,9 @@ community term differs, both are given.
 | Combo | An ordered list of skill uses. Its DPS is total damage over total time |
 | String | A short fixed sequence of at least two skills that recurs across combos or that a guide treats as a unit |
 | Compatible | String B is compatible after string A when every skill B needs is usable when A ends |
+| Style | What suggestions and generated combos aim for: Most damage, Flow sequences or Low APM ([decision 0064](decisions/0064-suggestions-and-the-combo-generator.md)) |
+| APM | Actions per minute. In the app one use of a skill is one action: keys held or pressed several times inside a skill are not known |
+| Suggestion | A skill or string that the combo builder offers to add next, with what could follow it |
 | Freestyle | A long combo built by chaining strings by priority instead of following a fixed list |
 | UI layout | A saved arrangement of the game interface; specs also call it a UI design. Independent of combos; a combo can have several layouts and a layout can serve several combos. See [decision 0009](decisions/0009-combos-and-layouts-many-to-many.md) |
 | Window | The span of time a combo's DPS is measured over |

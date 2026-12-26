@@ -4,10 +4,11 @@ import preview from '../../../.storybook/preview'
 import { NINJA_SPEC } from '../../data/ninjaLoaded.ts'
 import { emptyBuilder, type KeptBuilder } from '../../data/builderKept.ts'
 import type { ClassSpec } from '../../data/classes.ts'
-import { fromSeq, placeWaits } from '../../data/comboBuilder.ts'
+import { fromSeq, placeWaits, scoreBuilding } from '../../data/comboBuilder.ts'
 import { methodDataOf } from '../../data/gameMethod.ts'
 import { loadedGameSkills, loadGameSkills } from '../../data/gameSkills.ts'
 import { sourceFor } from '../../data/researchData.ts'
+import type { Generate } from '../../data/searchWorkers.ts'
 import { seqInNumbers } from '../../data/skillCodes.ts'
 import { methodOptions } from '../../data/comboFigures.ts'
 import { defaultParameters, type Parameters } from '../../data/parameters.ts'
@@ -951,4 +952,111 @@ export const SuggestionsOnAPhone = meta.story({
   name: 'Suggestions on a phone',
   args: { initial: ninja(MOCK_144, { up: false }) },
   globals: { viewport: { value: 'phone' } },
+})
+
+/**
+ * A search that finds the community combo and mock 5, and waits for the story
+ * before it is done: the search itself takes seconds, and has its own tests.
+ */
+function searchUntilTold() {
+  let finish = () => {}
+  const generate = fn<Generate>((_of, input, { progress, done }) => {
+    progress(0.45)
+    finish = () =>
+      done({
+        reached: true,
+        combos: [C1_SEQ, MOCK_5].map((seq) => {
+          const steps = [...input.steps, ...fromSeq(seqInNumbers(seq))]
+          const result = scoreBuilding(steps, false, input.data, input.options)
+          return { steps, result, skillsPerSecond: 2, flows: 4, givesUp: 0 }
+        }),
+      })
+    return () => {}
+  })
+  return { generate, finish: () => finish() }
+}
+
+/** Where the settings and the three places of the combos are, and how high the page is. */
+const places = (canvasElement: HTMLElement) =>
+  [
+    within(canvasElement).getByRole('region', { name: 'Settings of the generator' }),
+    ...canvasElement.querySelectorAll('section > ol[aria-busy] > li'),
+    canvasElement.ownerDocument.documentElement,
+  ].map((element) => {
+    const { top, height } = element.getBoundingClientRect()
+    return [Math.round(top + window.scrollY), Math.round(height)]
+  })
+
+const search = searchUntilTold()
+
+/**
+ * Mocks 147 and 148: nothing moves while combos are looked for or when they are
+ * found. The figures of the first are those the panel shows once it is used, and
+ * one Undo brings back what was there.
+ */
+export const GenerateAndUse = meta.story({
+  args: { tab: 'generator', initial: ninja(MOCK_5, { up: false }), generate: search.generate },
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const before = places(canvasElement)
+    await expect(before).toHaveLength(5)
+    await userEvent.click(canvas.getByRole('button', { name: 'Generate combo' }))
+    await expect(canvas.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '45')
+    await expect(places(canvasElement)).toEqual(before)
+
+    search.finish()
+    await expect(await canvas.findByRole('heading', { name: '2 combos' })).toBeVisible()
+    await expect(places(canvasElement)).toEqual(before)
+    await expect(canvas.getByText('Only 2 combos were found for these settings.')).toBeVisible()
+
+    const panel = within(canvas.getByRole('region', { name: 'Your combo' }))
+    // C1 with the parameters of a first visit (dps-method.md, "Succession Ninja").
+    await expect(panel.queryByText('95,917')).toBeNull()
+    await userEvent.click(canvas.getByRole('button', { name: 'Use this combo: combo 1' }))
+    await expect(panel.getByText('95,917')).toBeVisible()
+    await expect(canvas.getByRole('button', { name: 'In the builder' })).toBeDisabled()
+    await userEvent.click(canvas.getByRole('button', { name: 'Undo' }))
+    await expect(panel.queryByText('95,917')).toBeNull()
+    await expect(canvas.getByRole('button', { name: 'Use this combo: combo 1' })).toBeEnabled()
+  },
+})
+
+const phoneSearch = searchUntilTold()
+
+/** Mock 153: the same on a phone, where a button goes to the combos. */
+export const GenerateOnAPhone = meta.story({
+  globals: { viewport: { value: 'phone' } },
+  args: { tab: 'generator', generate: phoneSearch.generate },
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const before = places(canvasElement)
+    await userEvent.click(canvas.getByRole('button', { name: 'Generate combo' }))
+    await expect(places(canvasElement)).toEqual(before)
+    phoneSearch.finish()
+    const see = await canvas.findByRole('button', { name: 'See the combos' })
+    await expect(places(canvasElement)).toEqual(before)
+    await userEvent.click(see)
+    await expect(canvas.getByRole('heading', { name: '2 combos' })).toHaveFocus()
+  },
+})
+
+const pickSearch = searchUntilTold()
+
+/** Decision 0066, point 5: a pick leaves the other skill of its choice out of what the search may use. */
+export const PickASkillToLearn = meta.story({
+  args: { tab: 'generator', generate: pickSearch.generate },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Choose skills' }))
+    await userEvent.click(canvas.getByRole('button', { name: /^Ghost Slash/ }))
+    await expect(canvas.getByText('You learn Ghost Slash')).toBeVisible()
+    await userEvent.click(canvas.getByRole('button', { name: 'Close' }))
+    await expect(canvas.getByText('1 excluded, 1 of 3 picked')).toBeVisible()
+    await userEvent.click(canvas.getByRole('button', { name: 'Generate combo' }))
+    const { excluded } = pickSearch.generate.mock.lastCall![1]
+    // Ghost Claw is out, Ghost Slash is not.
+    await expect(['4038', '4039'].filter((skill) => excluded.has(skill))).toEqual(['4038'])
+  },
+})
+
+/** Mock 151: a loop has no generator, and the settings keep their place. */
+export const NoGeneratorForALoop = meta.story({
+  args: { tab: 'generator', initial: ninja(LOOP, { loop: true }) },
 })

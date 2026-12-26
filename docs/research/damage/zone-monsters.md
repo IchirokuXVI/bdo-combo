@@ -8,6 +8,9 @@ Findings, not decisions. The table and the counts are `computed` by
 row says otherwise. How the files are opened:
 [`access.md`](../game-files/access.md). Asked for by the owner on 2026-12-25.
 
+The HP read from videos is also data the app reads:
+[`monster-hp.json`](monster-hp.json). Change both together.
+
 ## Result
 
 | Question | Answer |

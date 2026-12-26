@@ -24,7 +24,7 @@ screen needs. Where a mock and a decision disagree, the decision wins.
 | Combo and layout page | Layout or placeholder, showing every slot and able to zoom and move, its controls and menu; Combo tab and Layout tab; quickslot keys; building a layout; opening the combo in the builder | 0013, 0014, 0015, 0020, 0030, 0037 |
 | Layout on the full screen | The layout and the play controls; the only way to see it on a phone. Also opened from a layout's card, with no play controls | 0013, 0017, 0054 |
 | Library (saved items) | What the user saved for one class; Class field in the header, filter by character; apply layout; create a new layout or combo; the state of the copy in the game's folder; Characters and Backups; the layouts saved in the game | 0012, 0032, 0033, 0034, 0054, 0069 |
-| Combo builder | Build a combo or edit an existing one, for any class; Combo tab and Parameters tab; suggestions of what to add next | 0013, 0016, 0039, 0040, 0053, 0058, 0059, 0060, 0064 |
+| Combo builder | Build a combo or edit an existing one, for any class; Combo, Parameters and Generator tabs; suggestions of what to add next; whole combos made from a few settings | 0013, 0016, 0039, 0040, 0053, 0058, 0059, 0060, 0064, 0066 |
 | Skills | Every skill of a class: damage, effects, frames, cancels, pieces and buffs, with the values we changed marked; and a page with all our changes. See "Skills" | 0047, 0048, 0049, 0056 |
 
 | Dialog | Asks |
@@ -68,7 +68,8 @@ and its link say "Saved", its address stays `#/library`.
 | Way back from a saved item | "Back to Saved". "Save to Library" and the other texts keep "Library": Saved is in it |
 | Current section, combo pages | a ready-made combo or layout: Library, with Browse marked in the menu. A saved one: Library, with Saved marked |
 | Current section, "Our changes" | Skills. The page opens from the button on Skills, not from the navbar |
-| Combo and Parameters | also tabs inside the combo builder |
+| Generator | its address is `#/builder/generator`, the Generator tab of the combo builder, as Parameters |
+| Combo, Parameters and Generator | also tabs inside the combo builder |
 
 ## Spacing and the grid
 
@@ -462,9 +463,9 @@ until the owner accepts the build.
 | "Sequence" and "DPS" | how much longer the whole sequence makes the combo; the DPS of the combo at the end of the 4 s when the sequence is followed. On a phone only the DPS |
 | A press on a row | adds that skill or string only. The rest of its sequence is then first, "Next in the sequence you started", while its skills are added in order, from any list. Another change, or Undo, ends it |
 | Details of a row | each skill with its input and time, what the sequence adds, the DPS the combo then has (the figures the panel shows once it is added), "Add Fatal Blow", "Add all 4" (one change: one Undo takes it back) and "Do not suggest again" |
-| Opening the details | the pointer resting on the row, or the button at its end. Escape, a press outside, or the pointer or the focus leaving closes them; opened with the button, the pointer leaving does not. With no room at the right of the row, as on a phone, only the button opens them, under the row |
-| Rows, changed by the owner on 2026-12-26, not built yet | the pointer on the button at the end of a row does not open the details, only a press does; open already, they stay while the pointer crosses it. On a phone that button is 56 px wide, its icon still 16, and the DPS is in one place in every row, at the right and at mid height |
-| Skills that cannot be learned together | a skill, string or sequence with one that the combo excludes is not listed at all, neither here nor under the excluded skills ([decision 0066](decisions/0066-skills-that-cannot-be-learned-together.md)) |
+| Opening the details | the pointer resting on the row but not on the button at its end, or a press of that button. Open already, they stay while the pointer crosses the button. Escape, a press outside, or the pointer or the focus leaving closes them; opened with the button, the pointer leaving does not. With no room at the right of the row, as on a phone, only the button opens them, under the row |
+| On a phone | the button at the end of a row is 56 px wide, its icon still 16, and the DPS is in one place in every row, at the right and at mid height |
+| Skills that cannot be learned together | a skill, string or sequence with one that the combo excludes is not listed at all, neither here nor under the excluded skills ([decision 0066](decisions/0066-skills-that-cannot-be-learned-together.md)). The same for one that a pick of the Generator tab leaves out |
 | Excluded skills | "1 excluded skill would be here" opens a list with the cooldown and DPS of each, "Add" and "Suggest again". No line when there is none. "Do not suggest again" on a string excludes that string, not its skills (agent, 2026-12-26) |
 | Height | the same with rows, while it works, and with a message in their place, so the lists under it stay in place ([decision 0063](decisions/0063-builder-side-column-stays.md), point 4). A box with a message is as high as the rows, where mock 146 has a lower one (agent, 2026-12-26) |
 | While it works | "Best right now" is there at once, in the second place; the first says "Looking 4 s ahead" |
@@ -480,6 +481,42 @@ until the owner accepts the build.
 | nothing can follow | "No skill can follow Ghost Claw now", "Everything is on cooldown or excluded. Turn on Allow waits to see what comes next."; the last sentence only while it is off |
 | the class has no times | "No suggestions for this class yet", "Its skills have no times, so the app cannot tell what comes next." While its files are on their way: "Loading the skills of Kunoichi, Awakening" |
 | the search failed | "The suggestions could not be worked out", "Change the combo, or reload the page, to try again." |
+
+### Generator
+
+The third tab of the combo builder: up to 3 whole combos from a few settings. How
+they are searched, the styles and the ends are in
+[decision 0064](decisions/0064-suggestions-and-the-combo-generator.md); the
+skills to learn in
+[0066](decisions/0066-skills-that-cannot-be-learned-together.md). Mocks 147 to
+151 and 153 to 158, approved by the owner on 2026-12-26. Built; the mocks stay
+until the owner accepts the build. Parameters, buffs and "Allow waits" are those of the
+other tabs and are not asked again.
+
+| Part | Detail |
+|---|---|
+| Settings | one bar: Style (the same value as on the Combo tab), Start from, End the combo with its value beside it, and "Choose skills" with "2 excluded, 1 of 3 picked" under it |
+| Start from | "Nothing", or "Combo in the builder", whose steps stay as they are. The second cannot be chosen while the combo is empty ("It is empty") or has grey skills ("It has grey skills") |
+| End the combo | "After a time" (30 s at most), "At a total damage" or "When a monster dies". The last two need the AP ("Set your AP in Parameters"). A monster is one of the zone chosen in Parameters with a measured HP ([`monster-hp.json`](research-data-files.md)); with none, or in a zone whose blessing the app does not count, the choice says why it is not there |
+| A choice that cannot be used now | the first choice is used in its place, and the user's own is kept for when it can be (agent, 2026-12-26) |
+| Messages | one place, always of the same height: what to expect, progress with Cancel, what was found, or what is wrong. The focus goes there when Generate combo or Cancel is pressed. On a phone it is under the button, with "See the combos" once there are some; the page never scrolls by itself |
+| Every result says | "The times are estimates, so a combo may not work in game as shown.", in one message with the DPS of the best one: every class has times from the game's files (agent, 2026-12-26: mock 151 has it apart) |
+| Results | three places of one size, there before the first search. Each has its figures, icons in order (one line, three on a phone; the rest is "+34"), the skills to learn, "Details" and "Use this combo". For Flow sequences and Low APM also about how much DPS it gives up against Most damage |
+| While it searches | the combos of the search before stay, dimmed, and cannot be pressed. The search goes on while another tab is open; leaving the builder or changing the class stops it |
+| Use this combo | puts its skills and waits in the builder; one Undo brings the old ones back, so it asks nothing. The button is then "In the builder" while the builder has exactly those steps |
+| Figures of the results | those the builder would show now. When the parameters or buffs changed since the search, the message says that other combos may be better now (agent, 2026-12-26) |
+| Details | a window with the figures, the skills to learn, and every skill in order with its time |
+| Choose skills | a window that keeps its height. "Learn one of each": both skills of each choice side by side; a press picks one, a press on the picked one takes the pick back, "Clear picks" takes back all. "Excluded": the cooldown option, a search field, and each skill with a time, with a tick. A pick locks the other skill there. A skill that is ticked keeps its place until the window is opened again. On a phone the two are tabs of the window |
+| Save combo | an outlined button on this tab, of the same width: the main one is "Generate combo" |
+| Height | that of the page, the settings and the results is the same before, during and after a search ([decision 0063](decisions/0063-builder-side-column-stays.md)) |
+
+| No combos because | Text |
+|---|---|
+| Loop is on | "Not available with Loop on.", "A loop ends where it starts, and the generator does not plan for that. Turn Loop off on the Combo tab." |
+| the class has no times | "No combos for this class yet.", "Its skills have no times, so the app cannot tell what comes next." While its files are on their way: "Loading the skills of Kunoichi, Awakening." |
+| nothing is typed as the end | "Type a time.", "A generated combo lasts 30 s at most." |
+| none ends the way asked | the nearest one is shown, with what stopped it and what to change |
+| the search failed | "The search stopped before it finished.", "Generate the combo again. Your settings are still here." |
 
 ### Which skills a class and spec has
 

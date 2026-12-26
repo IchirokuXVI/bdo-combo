@@ -11,6 +11,17 @@
   }
 }
 
+.asIs,
+.asWideAsMain {
+  display: contents;
+}
+
+// The padding and weight of a main button, so it keeps its width from tab to tab.
+.asWideAsMain > button {
+  padding: 0 var(--space-24);
+  font-weight: var(--weight-600);
+}
+
 .notSaved {
   margin-bottom: var(--space-16);
 }

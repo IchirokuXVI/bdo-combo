@@ -1,16 +1,21 @@
 # Plan 24: suggestions and the combo generator
 
 Written: 2026-12-25. This plan is disposable. Durable results go to `specs/`.
-Status: draft. The owner answered part of it on 2026-12-25 ("Decided by the
-owner") and approved the mocks of step 2 on 2026-12-26: screens 144 to 153 of
-[docs/design](../docs/design/README.md). The rest is in "Choices for the owner".
-The generator's screens were designed again the same day, at the owner's request
-("The generator's screens, designed again"), and approved with one text changed:
-they are now 147 to 151 and 153 to 158. The owner also changed how the rows of the
-suggestions work: step 6a, not built yet.
-The decision record of step 1,
-[0064](../specs/decisions/0064-suggestions-and-the-combo-generator.md), is
-accepted since 2026-12-26.
+Status, 2026-12-26: parts A, B and C are built, step 6a too. Part D (the margin)
+waits for a recording by the owner. Screens 144 to 158 of
+[docs/design](../docs/design/README.md) are approved; the generator's are 147 to 151
+and 153 to 158 ("The generator's screens, designed again"). Decision
+[0064](../specs/decisions/0064-suggestions-and-the-combo-generator.md) is accepted.
+
+**Checked again on 2026-12-26**, against all that was merged since this was
+written. What changed, and what it does to this plan:
+
+| Since | Changed here |
+|---|---|
+| Skills that cannot be learned together ([0066](../specs/decisions/0066-skills-that-cannot-be-learned-together.md)) | the window of skills with the picks, "Skills to learn" in the results |
+| Succession Ninja is scored from the game's files, by skill number ([0071](../specs/decisions/0071-ninja-from-the-game-files.md), proposed) | its choices are read as those of every class; it has no meaning of its own for "flow" and "cancel"; the times of every class are now estimates, so every result says so; C1 is 95,917 `%/s`, not 110,404. The figures of "What was measured", "What step 3 gave" and "What step 4 gave" are from before |
+| Leaving a skill after some of its hits (0067, plan 26) | not built. When it is, the search needs it too, and this tab gets no setting for it |
+| Suggestions for an empty combo (0068) | built |
 
 Read `AGENTS.md` first, then [product.md](../specs/product.md),
 [app-screens.md](../specs/app-screens.md) ("Combo builder"),
@@ -213,10 +218,10 @@ keeps the best few at each length. Only the value of a combo differs:
 
 ### Flows and cancels
 
-| Word | A class from the game's files | Succession Ninja (`skills.json`) |
-|---|---|---|
-| Flow | the next skill begins from another start than the one from standing (`start` of the way out is not `a`), or its name has "Flow:" | the next skill has an `after` that names the skill before |
-| Cancel | the way out comes before the end of the animation. Its worth is the share of the animation saved, and 0 when a hit is lost | the pair has its own shorter time in `times` |
+| Word | Meaning, for every class |
+|---|---|
+| Flow | the next skill begins from another start than the one from standing (`start` of the way out is not `a`), or its name has "Flow:" |
+| Cancel | the way out comes before the end of the animation. Its worth is the share of the animation saved, and 0 when a hit is lost |
 
 "Has a cancel" alone would tell nothing: 96% of the pairs of the 58 files leave
 before the end of the animation. So a cancel counts by how much it saves. 29%
@@ -382,14 +387,8 @@ The owner's answers of the same day:
   pull request of its own, from the branch `feat/start-suggestions`.
 - The rows of the suggestions change: step 6a.
 
-Found while drawing, to do in part C:
+Found while drawing:
 
-- Ninja's choices are not read: `dpsMethod.ts` gives `choices: []` for a class with
-  a `skills.json`, and `BuilderPage` does not load its `game-skills.json`. The tab
-  needs them by skill number. Oni Shadow, Illusion of Restraint and Ghost Slash
-  have no times, so a pick of one only leaves the other out.
-- `generatorKept.ts` keeps no picks, end or start yet. Add them to
-  `saved-data.md` in the same change.
 - What a Low APM combo gives up is measured against the first search of the
   style, not the best combo that a Most damage run shows (123,797 against 124,150
   for Ninja). So the text says "about".
@@ -428,24 +427,24 @@ at once.
    Combo tab. Settings kept in the browser.
 6. Done on 2026-12-26. Update `app-screens.md` and `saved-data.md`.
 
-   6a. Asked by the owner on 2026-12-26, drawn in 144, 145, 146 and 152, not built
-   yet. In `SuggestionRow.tsx` and its styles:
+   6a. Done on 2026-12-26. Asked by the owner the same day, drawn in 144, 145, 146
+   and 152. In `SuggestionRow.tsx` and its styles:
 
-   | Change | As built |
+   | Change | As it was |
    |---|---|
    | The details open with the pointer on the row, not on the button at its end. Open already, they stay while the pointer crosses the button to reach them | the button is part of the row, so the pointer on it opens them too |
    | On a phone the button is 56 px wide; its icon stays 16 | 44 px |
-   | On a phone the DPS is in one place in every row | already so: only the drawing of a string had it at the bottom. Check it with a string of 4 skills |
+   | On a phone the DPS is in one place in every row | already so: only the drawing of a string had it at the bottom |
 
    A story covers the first: the pointer on the button alone opens nothing.
 
 ### Part C: the generator
 
-7. The HP of the monsters as data the app reads, from the table of
+7. Done on 2026-12-26 ("What step 7 gave"). The HP of the monsters as data the app reads, from the table of
    `zone-monsters.md`, with its source. Then the tab, its route, the navbar
    entry, the skills to learn (decision 0066, point 5), the results, and "Use
    this combo" with Undo.
-8. Update `app-screens.md`, `product.md` (its open question on filler) and
+8. Done on 2026-12-26. Update `app-screens.md`, `product.md` (its open question on filler) and
    `glossary.md` (APM, style, suggestion).
 
 ### Part D: the margin
@@ -498,6 +497,31 @@ for combos of 1 to 25 skills, Most damage and Low APM in turn.
 | Witch Awakening | 0.09 s | 0.005 s |
 | Seraph Ascension | 0.52 s, 0.39 s on average | 0.022 s |
 | Warrior Succession | 0.13 s | 0.006 s |
+
+## What step 7 gave
+
+`computed` on 2026-12-26 with today's data, the default parameters, 2,220 AP and
+Magaia Temple, by a one-off script that was not kept: one thread, 10 s combos.
+Every class gave 3 combos for each style, and the builder's figures of each were those
+of the search.
+
+| Class and spec | Most damage | Low APM | Flow |
+|---|---|---|---|
+| Ninja Succession | 111,429 | 113,211 | 97,000, −13% |
+| Hashashin Succession | 94,806 | 92,482 | 90,375 |
+| Kunoichi Succession | 79,067 | 79,112 | 73,730 |
+| Witch Awakening | 67,547 | 67,156 | 62,224 |
+| Seraph Ascension | 108,912 | 107,349 | 104,551 |
+| Warrior Succession | 89,450 | 85,980 | 81,100 |
+
+- C1 has 95,917 at the same settings, so Ninja passes. Low APM never has more skills
+  a second than Most damage, and Flow always has a larger share of flows.
+- For Ninja and Kunoichi a Low APM combo is a little better than the best of Most
+  damage: the search finds a very good combo, not the best. Decision 0064, point 8,
+  says so. Left as it is.
+- In the app, with its workers on the same computer: 4 s for a 10 s combo of
+  Ninja, 7 s for one of 30 s, and 7 s for Seraph's.
+- The quality of the suggestions was not measured again after 0071.
 
 ## Done when
 

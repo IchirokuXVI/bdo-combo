@@ -209,16 +209,20 @@ export function checksWithNoData(steps: number): Check[] {
     : [{ title: 'Skills with no timings', text: noTimings(steps) }]
 }
 
-/** What to say of the skills of a combo that cannot be learned together (decision 0066). */
-export function notTogether(steps: readonly BuildStep[], skills: BuilderSkills): string[] {
+/** The names of the skills of a combo that cannot be learned together (decision 0066), by choice. */
+export function together(steps: readonly BuildStep[], skills: BuilderSkills): string[][] {
   const codes = new Set(steps.map(({ skill }) => skill))
   return (skills.data?.source.choices ?? []).flatMap((choice) => {
     const both = choice.filter((skill) => codes.has(skill))
-    return both.length < 2
-      ? []
-      : [`${listed(both.map(skills.nameOf))} cannot be learned together. Use only one of them.`]
+    return both.length < 2 ? [] : [both.map(skills.nameOf)]
   })
 }
+
+/** What to say of them. */
+export const notTogether = (steps: readonly BuildStep[], skills: BuilderSkills): string[] =>
+  together(steps, skills).map(
+    (names) => `${listed(names)} cannot be learned together. Use only one of them.`,
+  )
 
 /**
  * The rows of Checks (app-screens.md, "Loops and buffs"; decision 0063):
