@@ -355,6 +355,7 @@ export function gameSource(file: GameSkillsFile): MethodSource {
       return { flow, saves: whole > 0 ? Math.max(0, 1 - taken / whole) : 0 }
     },
     input: () => undefined,
+    choices: file.choices.map(({ skills }) => skills.map(({ no }) => String(no))),
   }
 }
 

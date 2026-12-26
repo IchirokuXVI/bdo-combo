@@ -1,7 +1,7 @@
 // Runs parts of the combo search outside the page's own thread, so the page
 // never stops answering. Started by searchWorkers.ts.
 import type { ClassSpec } from './classes.ts'
-import { generateCombos, suggesterOf, type Suggester } from './comboSearch.ts'
+import { makeCombos, suggesterOf, type Suggester } from './comboSearch.ts'
 import type { MethodData } from './dpsMethod.ts'
 import { methodDataOf } from './gameMethod.ts'
 import { loadGameSkills } from './gameSkills.ts'
@@ -28,13 +28,13 @@ async function run({ id, search, of, task }: SearchRequest) {
     return
   }
   let told = 0
-  const made = generateCombos({ ...task.input, data }, (share) => {
+  const made = makeCombos({ ...task.input, data }, task.job, (share) => {
     // A whole percent more: a search has thousands of moments.
     if (share < told + 0.01) return
     told = share
     reply({ id, kind: 'progress', share })
   })
-  reply({ id, kind: 'generated', made })
+  reply({ id, kind: 'made', made })
 }
 
 self.addEventListener('message', ({ data }: MessageEvent<SearchRequest>) => {

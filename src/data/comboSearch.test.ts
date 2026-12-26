@@ -1,8 +1,10 @@
 // The combo generator and the suggestions, through their entry points with
 // the real data files. The rules are those of decision 0064.
 import { describe, expect, test } from 'vitest'
+import lahnFile from '../../docs/research/lahn-succession/game-skills.json'
 import witchFile from '../../docs/research/witch-awakening/game-skills.json'
 import combosFile from '../../docs/research/ninja-succession/combos.json'
+import wizardFile from '../../docs/research/wizard-succession/game-skills.json'
 import { fromSeq, scoreBuilding, skillPicks, stringPicks } from './comboBuilder.ts'
 import { methodOptions } from './comboFigures.ts'
 import {
@@ -14,7 +16,7 @@ import {
   suggestNext,
   type SearchInput,
 } from './comboSearch.ts'
-import { methodData, sourceData } from './dpsMethod.ts'
+import { methodData, sourceData, type MethodData, type Use } from './dpsMethod.ts'
 import { gameSource } from './gameMethod.ts'
 import type { GameSkillsFile } from './gameSkills.ts'
 import { growerOf } from './growingCombo.ts'
@@ -95,6 +97,86 @@ test('a combo that ends at a damage ends with the first skill that reaches it', 
   expect(result.passDamage).toBeGreaterThanOrEqual(hitPoints)
   const before = scoreBuilding(steps.slice(0, -1), false, data, options)
   expect(before.passDamage).toBeLessThan(hitPoints)
+})
+
+describe('skills of which only one can be learned (decision 0066)', () => {
+  const fromFiles = (file: unknown, folder: string) => {
+    const { skills } = file as GameSkillsFile
+    return {
+      ...input,
+      skills: Object.keys(skills),
+      data: sourceData(gameSource(file as GameSkillsFile), folder),
+      options: methodOptions(defaultParameters(), { folder, skills: {} }),
+    }
+  }
+  const wizard = fromFiles(wizardFile, 'wizard-succession')
+
+  test('are never together in a generated combo', () => {
+    // The skills of the best combo before the rule, which had 4993 with 4995 and 4998 with 4999.
+    const skills = '4047 4940 2750 4993 5306 4998 4960 4999 4963 4995 4961'.split(' ')
+    const made = generateCombos({ ...wizard, skills, end: { kind: 'time', seconds: 5 } })
+    if ('problem' in made) throw new Error(made.problem)
+    for (const { steps } of made.combos) {
+      const used = new Set(steps.map(({ skill }) => skill))
+      const together = wizard.data.source.choices.filter(
+        (choice) => choice.filter((skill) => used.has(skill)).length > 1,
+      )
+      expect(together).toEqual([])
+    }
+  })
+
+  test('are not suggested beside each other, also when the one in the combo has no time', () => {
+    // Prime: Fireball Explosion: Areal III excludes Spread III (4995); Sage's
+    // Light, which has no time, excludes Sage's Rage (2750).
+    const picks = wizard.skills.map((id) => ({ id, kind: 'skill' as const, name: id, skills: [id] }))
+    const offered = (seq: string) => {
+      const { usable } = suggesterOf({ ...wizard, picks, steps: fromSeq(seq) })!
+      return usable.map((at) => picks[at].id)
+    }
+    expect(offered('4940')).toEqual(expect.arrayContaining(['4995', '2750']))
+    expect(offered('4993 4940')).not.toContain('4995')
+    expect(offered('2749 4940')).not.toContain('2750')
+  })
+
+  test('the generator takes the quick one when it is better than the heavy one', () => {
+    // Two Rabam skills of Lahn with made-up values: one that is ready every 2 s
+    // and takes 8 frames, and one with 6 times its damage that is ready every
+    // 24 s and takes 2 s. The heavy one does more at first.
+    const skills = '3300 3308 3317 3324 3325 4032 4033 4895 4898 4905 4909 4913 4914 4917 4919 6125 7154'.split(' ')
+    const lahn = { ...fromFiles(lahnFile, 'lahn-succession'), skills }
+    const values: Record<string, { base: number; frames: number; cooldown: number }> = {
+      4033: { base: 20_000, frames: 8, cooldown: 2 },
+      4032: { base: 120_000, frames: 120, cooldown: 24 },
+    }
+    const { source } = lahn.data
+    const changed = (skill: string, use: Use | undefined): Use | undefined =>
+      use && values[skill] ? { ...use, base: values[skill].base, frames: () => values[skill].frames } : use
+    const data: MethodData = {
+      ...lahn.data,
+      source: {
+        ...source,
+        base: (skill) => values[skill]?.base ?? source.base(skill),
+        cooldown: (skill) => values[skill]?.cooldown ?? source.cooldown(skill),
+        before: (skill, from, next) => changed(skill, source.before(skill, from, next)),
+        inFull: (skill, from) => changed(skill, source.inFull(skill, from)),
+        atEnd: (skill, from) => changed(skill, source.atEnd(skill, from)),
+      },
+    }
+    const best = (excluded: string[]) => {
+      const made = generateCombos({
+        ...lahn,
+        data,
+        excluded: new Set(excluded),
+        end: { kind: 'time', seconds: 10 },
+      })
+      if ('problem' in made) throw new Error(made.problem)
+      return made.combos[0]
+    }
+    const [open, quick, heavy] = [best([]), best(['4032']), best(['4033'])]
+    expect(quick.result.dps).toBeGreaterThan(heavy.result.dps!)
+    expect(open.steps.map(({ skill }) => skill)).toContain('4033')
+    // Whole searches: about 3 s, more on a busy computer.
+  }, 30_000)
 })
 
 test('a skill the user took out of the excluded ones stays out', () => {

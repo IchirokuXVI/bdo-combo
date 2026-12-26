@@ -12,7 +12,7 @@ import {
   type Pick,
 } from './comboBuilder.ts'
 import type { ComboResult, MethodData, MethodOptions } from './dpsMethod.ts'
-import { givesText, noTimings } from './format.ts'
+import { givesText, listed, noTimings } from './format.ts'
 
 export { givesText }
 import { skillIcon } from './icons.ts'
@@ -212,8 +212,8 @@ export function checksWithNoData(steps: number): Check[] {
 
 /**
  * The rows of Checks (app-screens.md, "Loops and buffs"; decision 0063):
- * every buff, met or not; the timing and the loop only when they are a
- * problem. `speed`: the attack speed of "Used" the figures are for, a whole
+ * every buff, met or not; the timing, the loop and skills that cannot be
+ * learned together (decision 0066) only when they are a problem. `speed`: the attack speed of "Used" the figures are for, a whole
  * percent; left out, the source's own with no buff up.
  */
 export function builderChecks(
@@ -243,6 +243,15 @@ export function builderChecks(
   }
   const source = skills.data?.source
   const codes = steps.map(({ skill }) => skill)
+  for (const choice of source?.choices ?? []) {
+    const both = choice.filter((skill) => codes.includes(skill))
+    if (both.length < 2) continue
+    checks.push({
+      state: 'problem',
+      title: 'skills',
+      text: `${listed(both.map(skills.nameOf))} cannot be learned together. Use only one of them.`,
+    })
+  }
   const effects = source?.effects(codes) ?? []
   // A buff given only by skills with no time has no row: they are left out of every check.
   const checked = new Set(

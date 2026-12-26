@@ -1,7 +1,13 @@
 // The real workers, which read the files of a class themselves.
 import { expect, test } from 'vitest'
 import { methodOptions } from './comboFigures.ts'
-import { suggestNext, type Suggestions } from './comboSearch.ts'
+import {
+  generateCombos,
+  suggestNext,
+  type GeneratedCombos,
+  type NoCombo,
+  type Suggestions,
+} from './comboSearch.ts'
 import { methodDataOf } from './gameMethod.ts'
 import { loadedGameSkills, loadGameSkills } from './gameSkills.ts'
 import { defaultParameters } from './parameters.ts'
@@ -33,4 +39,31 @@ test('the workers suggest what the page would work out itself', async () => {
   })
   expect(found.rows).toHaveLength(5)
   expect(found).toEqual(suggestNext(input))
+})
+
+test('the workers generate what the page would work out itself, in several rounds', async () => {
+  const of = { class: 'Lahn', spec: 'Succession' }
+  await loadGameSkills(of)
+  const data = methodDataOf(sourceFor(of.class, of.spec))!
+  const input = {
+    steps: [],
+    // With both Rabam skills of a choice, 4032 and 4033, so that more than one search is made (decision 0066).
+    skills: '3300 3317 4032 4033 4905 4909 4913 4914 4917 4919'.split(' '),
+    waits: false,
+    style: 'low-apm' as const,
+    excluded: new Set<string>(),
+    data,
+    options: methodOptions(defaultParameters(), { folder: 'lahn-succession', skills: {} }),
+    end: { kind: 'time' as const, seconds: 5 },
+  }
+  const shares: number[] = []
+  const made = await new Promise<GeneratedCombos | NoCombo>((resolve, reject) => {
+    SEARCH.generate(of, input, {
+      progress: (share) => shares.push(share),
+      done: resolve,
+      failed: () => reject(new Error('failed')),
+    })
+  })
+  expect(made).toEqual(generateCombos(input))
+  expect(shares).toEqual([...shares].sort((a, b) => a - b))
 })
