@@ -7,7 +7,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 
 ## Mechanics
 
-**None.** None that changes a combo. Looked at: every passive, every tooltip, and the buffs that a skill asks for in the client. The three jutsu markers (Ghost, Soul, Spirit) are of the Succession. What is left: Concealment (buff group 531), which ends with the first attack, and the shadow clone of 2159 Flow: Pinwheel Fury, which is an ordinary attack of 3725% x8.
+**None.** that changes a combo. Looked at: every passive, every tooltip, and the buffs that a skill asks for in the client. The three jutsu markers (Ghost, Soul, Spirit) are of the Succession. What is left: Concealment (buff group 531), which ends with the first attack, and the shadow clone of 2159 Flow: Pinwheel Fury, which is an ordinary attack of 3725% x8.
 
 ## Combos
 

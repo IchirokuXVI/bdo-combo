@@ -52,7 +52,7 @@ Both are from the class sheet (S71), by its author: the same skills with and wit
 
 | what | reason | what was checked |
 |---|---|---|
-| 4193 Prime: Razor Wind, 4196 Prime: Tearing Arrow and 4188 Prime: Ultimate: Blasting Gust count 0 | `our data` | our search never picks them for that reason; the sheet has both in each combo |
+| 4193 Prime: Razor Wind, 4196 Prime: Tearing Arrow and 4188 Prime: Ultimate: Blasting Gust count 0 | `our data` | our combos do not use 4193 and 4188 for that reason (4196 is in the first, only as a way to the next skill); the sheet has all three in each combo |
 | A, 4117 Prime: Extreme Charging Wind: cannot follow Absolute: Will of the Wind (exit); put a wait before it | `not known` | the order of the combo is `unverified`, so this is a doubt, not an error |
 | A, 4193 Prime: Razor Wind IV: cannot follow Prime: Tearing Arrow IV (exit); put a wait before it | `our data` | no damage and no way out was read for it |
 | A, 2737 Squall Shot: cannot follow Prime: Razor Wind IV (exit); put a wait before it | `our data` | it comes after 4193 Prime: Razor Wind, which counts 0 in our data |

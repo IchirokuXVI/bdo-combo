@@ -7,7 +7,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 
 ## Mechanics
 
-**None.** None. Looked at: every passive, every tooltip, and the buffs that a skill asks for in the client: only the buff of 30 s of 1944 Noble Spirit, which changes how she moves.
+**None.** Looked at: every passive, every tooltip, and the buffs that a skill asks for in the client: only the buff of 30 s of 1944 Noble Spirit, which changes how she moves.
 
 ## Combos
 

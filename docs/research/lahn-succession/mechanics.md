@@ -7,7 +7,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 
 ## Mechanics
 
-**None.** None. Looked at: every passive, every tooltip, and the buffs that a skill asks for in the client: only the buff of 30 s of 4885 Prime: Crescent Charm, which lets the movement skills use no stamina. 4909 Prime: Blooming Nether Flower has an attack on the ground and one in the air: two ways to use it, not a state.
+**None.** Looked at: every passive, every tooltip, and the buffs that a skill asks for in the client: only the buff of 30 s of 4885 Prime: Crescent Charm, which lets the movement skills use no stamina. 4909 Prime: Blooming Nether Flower has an attack on the ground and one in the air: two ways to use it, not a state.
 
 ## Combos
 

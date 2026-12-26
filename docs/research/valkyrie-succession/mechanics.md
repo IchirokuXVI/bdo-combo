@@ -7,7 +7,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 
 ## Mechanics
 
-**None.** None that changes a combo. Looked at: every passive, every tooltip, and the buffs that a skill asks for in the client. The passives 4141 and 4135 only heal allies and give Melee AP +36 with Shield Chase, a plain buff.
+**None.** that changes a combo. Looked at: every passive, every tooltip, and the buffs that a skill asks for in the client. The passives 4141 and 4135 only heal allies and give Melee AP +36 with Shield Chase, a plain buff.
 
 ## Combos
 

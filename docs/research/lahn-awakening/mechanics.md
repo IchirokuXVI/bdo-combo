@@ -7,7 +7,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 
 ## Mechanics
 
-**None.** None. Looked at: every passive, every tooltip, and the buffs that a skill asks for in the client: only two buffs of 30 s (3293 Annihilator, 4885 Prime: Crescent Charm), which let the movement skills use no stamina.
+**None.** Looked at: every passive, every tooltip, and the buffs that a skill asks for in the client: only two buffs of 30 s (3293 Annihilator, 4885 Prime: Crescent Charm), which let the movement skills use no stamina.
 
 ## Combos
 

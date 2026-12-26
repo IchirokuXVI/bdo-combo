@@ -31,6 +31,10 @@ Every file states the date, region and patch it was checked against.
 | [damage/dps-from-footage.md](damage/dps-from-footage.md) | DPS of each class, spec, AP and spot read from footage, to compare with the app. Readings: `damage/meter-readings/` | 2026-12-25 |
 | [videos.md](videos.md) | Every video used or waiting to be read, with its creator and channel, for a page of thanks | 2026-12-25 |
 | [damage/class-passives.md](damage/class-passives.md) | The passives of every class and spec that change a skill's percent (critical hits, special attack damage, attack and casting speed): how much, and which skills set them off. Data: `class-passives.json` beside it | 2026-12-24 |
+| [class-mechanics.md](class-mechanics.md) | What each class builds up (states, forms, marks, cooldown rules), one row for each of the 58 specs, how hard it looks to build, the gaps found in our data, and the questions only the game can answer | 2026-12-26 |
+| [class-mechanics-review.md](class-mechanics-review.md) | The differences of those pages whose reason is not known | 2026-12-26 |
+| [class-mechanics-times.md](class-mechanics-times.md) | Steps of the sheets' combos whose time is more than 10% apart from ours | 2026-12-26 |
+| `<class-spec>/mechanics.md` | One page for each spec: its mechanics with their sources, combos of players in skill numbers, and why they differ from ours. Listed in `class-mechanics.md` | 2026-12-26 |
 | [community-dps-sheets.md](community-dps-sheets.md) | The players' DPS sheets of 46 specs behind the DPS Summary: links, what each holds (combos, frames, cancels), how to read the combos in their formulas, and our times and damage against theirs. Reference only | 2026-12-25 |
 | [skill-animations.md](skill-animations.md) | How skill animations are timed, for every class: length, cancel windows, attack speed, faster starts in strings, frame rate, and where to find each skill's times and where they come from | 2026-12-23 |
 | [screen-resolutions.md](screen-resolutions.md) | Share of Steam PCs per screen resolution, to choose which game screenshots to take | 2026-12-16 |
