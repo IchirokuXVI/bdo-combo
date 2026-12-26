@@ -5,6 +5,7 @@
 // are read, and so is what users saved while the app still had codes.
 import combosFile from '../../docs/research/ninja-succession/combos.json'
 import type { ClassSpec } from './classes.ts'
+import { parseSeq, toSeq } from './seq.ts'
 import type { ClassInfo } from './skillInfo.ts'
 import type { Skills } from './skillNumbers.ts'
 
@@ -17,9 +18,9 @@ export function skillNumber(skill: string): string {
   return no === undefined ? skill : String(no)
 }
 
-/** A `seq` with its codes as numbers: `~M EM` is `~4711 4723`. */
+/** A `seq` with its codes as numbers: `~M EM:1` is `~4711 4723:1`. */
 export const seqInNumbers = (seq: string): string =>
-  seq.replace(/[^\s~]+/g, (skill) => skillNumber(skill))
+  toSeq(parseSeq(seq).map((step) => ({ ...step, skill: skillNumber(step.skill) })))
 
 /** The keys of a map by skill, such as `inputs`, as numbers. */
 export const keysInNumbers = <T>(bySkill: Readonly<Record<string, T>>): Record<string, T> =>

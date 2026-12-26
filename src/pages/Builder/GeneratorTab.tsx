@@ -6,7 +6,7 @@ import { GeneratorSkillsDialog } from '../../components/GeneratorSkillsDialog/Ge
 import { together, type BuilderSkills } from '../../data/builderView.ts'
 import { className } from '../../data/classLine.ts'
 import type { ClassSpec } from '../../data/classes.ts'
-import { buildingOptions, scoreBuilt, type BuildStep } from '../../data/comboBuilder.ts'
+import { buildingOptions, scoreBuilt, toSeq, type BuildStep } from '../../data/comboBuilder.ts'
 import {
   monsterLine,
   type BuilderOptions,
@@ -79,10 +79,10 @@ export type GeneratorTabProps = {
 const NONE: readonly string[] = []
 
 const same = (a: readonly BuildStep[], b: readonly BuildStep[]) =>
-  a.length === b.length && a.every(({ skill, wait }, i) => skill === b[i].skill && wait === b[i].wait)
+  toSeq(a) === toSeq(b)
 
 /**
- * The Generator tab of the combo builder (decision 0064; mocks 147 to 158):
+ * The Generator tab of the combo builder (decision 0064; mocks 147 to 158 and 163 to 165):
  * the settings, then up to 3 combos the search makes from them. The stats,
  * the monster and "Allow waits" are those of the other two tabs.
  */
@@ -215,6 +215,7 @@ export function GeneratorTab({
         skills: codes,
         waits,
         style: settings.style,
+        noHits: settings.noHits,
         excluded: new Set([...excluded, ...locked.keys()]),
         data,
         // From the combo in the builder: at the attack speed of the figures it shows.
@@ -251,10 +252,12 @@ export function GeneratorTab({
           style: settings.style,
           start,
           end: { ...settings.end, kind: end.kind, monster: end.monster?.name ?? '' },
+          noHits: settings.noHits,
         }}
-        onChange={({ style, start: from, end: to }) =>
+        onChange={({ style, start: from, end: to, noHits }) =>
           change({
             style,
+            noHits,
             // What was only put in the place of a choice that cannot be used is not kept.
             start: from === start ? settings.start : from,
             end: {

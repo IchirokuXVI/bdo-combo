@@ -5,6 +5,7 @@ import type { LayoutSlots } from './layoutEditing.ts'
 import { canBeSet, sameKey, type SlotKey } from './quickSlotKeys.ts'
 import { keysInNumbers, seqInNumbers, slotsInNumbers } from './skillCodes.ts'
 import type { ComboEntry, Layout, LayoutSlot, Link } from './researchData.ts'
+import { skillsOfSeq } from './seq.ts'
 
 export const RECORD_FORMAT = 'bdo-combo-item'
 /** The version this app writes. */
@@ -454,13 +455,8 @@ export function changeBuilt(
     data: { ...saved.data, entry: builtEntry(combo, now) },
   }
 
-  const skillsOf = (seq: string) =>
-    seq
-      .split(/\s+/)
-      .filter((step) => step !== '' && step !== '~')
-      .map((step) => step.replace(/^~/, ''))
-  const was = skillsOf(saved.data.entry.seq)
-  const is = skillsOf(combo.seq)
+  const was = skillsOfSeq(saved.data.entry.seq)
+  const is = skillsOfSeq(combo.seq)
   /** Step numbers count from 1. */
   const same = (step: number) => is[step - 1] !== undefined && is[step - 1] === was[step - 1]
   const links = records

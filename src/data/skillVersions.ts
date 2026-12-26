@@ -7,6 +7,7 @@
 // The table is large: it is loaded only when it is needed.
 
 import { useEffect, useState } from 'react'
+import { skillsOfSeq } from './seq.ts'
 
 /** An entry of `skills` in skill-classes.json (research-data-files.md). */
 export type SkillTableEntry = {
@@ -88,7 +89,7 @@ export function slotSeq(layout: {
 
 /** The names of the skill numbers in `seqs`, by number as text; one the table lacks has none. */
 export function skillNames(table: SkillTable, seqs: readonly string[]): Record<string, string> {
-  const wanted = new Set(seqs.flatMap((seq) => seq.split(/\s+/).map((step) => step.replace(/^~/, ''))))
+  const wanted = new Set(seqs.flatMap(skillsOfSeq))
   const names: Record<string, string> = {}
   for (const { no, name } of table.skills) {
     if (wanted.has(String(no))) names[String(no)] = name

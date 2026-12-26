@@ -15,7 +15,7 @@ that were not kept, unless it says "the owner". It is the research behind
 | skills with a way out after 0 hits | 695 |
 | of them, skills that give a buff the method counts, without hitting | 70, in 36 specs |
 | ways out after some hits, of a pair that has one after all hits too | 5056 |
-| ways out between the first and the last, not in the data yet | 23395 |
+| ways out between the first and the last | 23395; 18535 in `game-skills.json` as `between` since the build of the same day, where attacks that land together count once |
 | ways out after 0 hits | 7767 |
 | of them, open from the frame the skill starts, so that it takes no time | 6396 |
 

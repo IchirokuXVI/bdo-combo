@@ -87,6 +87,7 @@ built last that skill is the class's own Abyssal Legacy skill, such as Morning F
 | `cooldowns_cut` of a piece | seconds taken off another skill's cooldown at that frame. In the class files 347 of these name a skill of the same class, 19 a skill in no window, none another class's. Not checked in the game |
 | cut | `[piece, frame, start of the other skill, attacks landed]`; a fifth value lists the conditions that could not be judged |
 | `early`, `after_hits` | the first way out, and the first after every attack landed |
+| `between` of a way out | the ways out after more hits than `early` and fewer than all, one for each number of hits. Attacks at most 2 frames apart land together |
 | `summons` | attacks of what the skill calls, with the time since it appeared |
 | `held` of a start, `better` | the way with the keys held or pressed on, below, and whether the app plays it in place of the start |
 | `damage_of` | the skills whose damage this one does, below |

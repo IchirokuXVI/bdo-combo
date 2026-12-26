@@ -323,7 +323,7 @@
 .step {
   position: absolute;
   top: 0;
-  bottom: 0;
+  bottom: var(--space-16);
   z-index: 2;
   min-width: var(--line-3);
   padding: 0;
@@ -428,7 +428,7 @@
 .wait {
   @include hatched;
   position: absolute;
-  bottom: var(--space-8);
+  bottom: calc(var(--space-16) + var(--space-8));
   display: flex;
   align-items: center;
   height: var(--space-32);
@@ -442,9 +442,24 @@
   }
 }
 
+// Right under the bar of its skill, over the line of the skill's time in full.
+.hit {
+  position: absolute;
+  bottom: calc(var(--space-12) + var(--line-1));
+  z-index: 2;
+  width: var(--line-2);
+  height: var(--space-8);
+  background: var(--color-text);
+  pointer-events: none;
+}
+
+.hitNow {
+  background: var(--color-accent);
+}
+
 .full {
   position: absolute;
-  bottom: 0;
+  bottom: var(--space-4);
   z-index: 3;
   box-sizing: border-box;
   height: var(--space-8);
@@ -646,6 +661,13 @@
 .legendCurrent {
   width: var(--line-2);
   background: var(--color-accent);
+}
+
+.legendHit {
+  flex: none;
+  width: var(--line-2);
+  height: var(--space-8);
+  background: var(--color-text);
 }
 
 .legendReady {

@@ -79,6 +79,20 @@
   }
 }
 
+.cancels {
+  margin-top: var(--space-12);
+
+  // On a phone the help takes two lines: the same room with a shorter one.
+  @include phone {
+    min-height: calc(1.5 * (var(--text-16) + 2 * var(--text-14)));
+    margin-top: var(--space-16);
+
+    > button {
+      align-items: flex-start;
+    }
+  }
+}
+
 .row {
   display: flex;
   align-items: center;

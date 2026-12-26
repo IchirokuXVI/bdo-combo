@@ -4,7 +4,7 @@
 import type { ExcludedItem } from '../components/Suggestions/Suggestions.tsx'
 import type { SuggestionItem } from '../components/Suggestions/SuggestionRow.tsx'
 import { buffName, inputOf, type BuilderSkills } from './builderView.ts'
-import type { BuildStep } from './comboBuilder.ts'
+import { addSequence, type BuildStep } from './comboBuilder.ts'
 import type { Suggestion, SuggestionLabel } from './comboSearch.ts'
 import type { ComboResult, MethodData } from './dpsMethod.ts'
 import { listed, wholeNumber } from './format.ts'
@@ -52,8 +52,8 @@ export function suggestionItem(
   skills: BuilderSkills & { data: MethodData },
   score: (steps: readonly BuildStep[]) => ComboResult,
 ): SuggestionItem {
-  const { pick, labels, sequence, dps } = suggestion
-  const after = score([...steps, ...sequence])
+  const { pick, labels, sequence, leaves, dps } = suggestion
+  const after = score(addSequence(steps, { steps: sequence, leaves }))
   const label = labelText(labels, steps.length === 0)
   const reasons = facts(suggestion, steps, skills.data)
   // With nothing else to say: what the lists say of it.

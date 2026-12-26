@@ -489,7 +489,7 @@ they are searched, the styles and the ends are in
 [decision 0064](decisions/0064-suggestions-and-the-combo-generator.md); the
 skills to learn in
 [0066](decisions/0066-skills-that-cannot-be-learned-together.md). Mocks 147 to
-151 and 153 to 158, approved by the owner on 2026-12-26. Built; the mocks stay
+151, 153 to 158 and 163 to 165, approved by the owner on 2026-12-26. Built; the mocks stay
 until the owner accepts the build. Parameters, buffs and "Allow waits" are those of the
 other tabs and are not asked again.
 
@@ -499,6 +499,8 @@ other tabs and are not asked again.
 | Start from | "Nothing", or "Combo in the builder", whose steps stay as they are. The second cannot be chosen while the combo is empty ("It is empty") or has grey skills ("It has grey skills") |
 | End the combo | "After a time" (30 s at most), "At a total damage" or "When a monster dies". The last two need the AP ("Set your AP in Parameters"). A monster is one of the zone chosen in Parameters with a measured HP ([`monster-hp.json`](research-data-files.md)); with none, or in a zone whose blessing the app does not count, the choice says why it is not there |
 | A choice that cannot be used now | the first choice is used in its place, and the user's own is kept for when it can be (agent, 2026-12-26) |
+| Skills left early | a combo may leave a skill after some of its hits ([decision 0067](decisions/0067-leaving-a-skill-after-some-of-its-hits.md)); the step keeps that number in the builder until the skill after it does not allow it. Suggestions do the same |
+| Cancels before the first hit | a switch under the settings, off at first: combos may use a skill only for its buff and leave it with 0 hits ([decision 0067](decisions/0067-leaving-a-skill-after-some-of-its-hits.md), point 4). "Uses a skill only for its buff and leaves it at once. Hard to time in the game." It counts for the suggestions too. In Low APM it is off and cannot be used, "Low APM never uses them.", and the user's choice is kept for the other styles. Where a skill can only be left before its first hit, a combo may hold it so with the switch off too |
 | Messages | one place, always of the same height: what to expect, progress with Cancel, what was found, or what is wrong. The focus goes there when Generate combo or Cancel is pressed. On a phone it is under the button, with "See the combos" once there are some; the page never scrolls by itself |
 | Every result says | "The times are estimates, so a combo may not work in game as shown.", in one message with the DPS of the best one: every class has times from the game's files (agent, 2026-12-26: mock 151 has it apart) |
 | Results | three places of one size, there before the first search. Each has its figures, icons in order (one line, three on a phone; the rest is "+34"), the skills to learn, "Details" and "Use this combo". For Flow sequences and Low APM also about how much DPS it gives up against Most damage |
@@ -584,7 +586,7 @@ The page of a combo and the cards do not say either.
 What happens at every moment of the combo being built. The owner chose its
 place on 2026-12-24: collapsed under the combo, not a tab, a switch or a
 dialog. On 2026-12-25 the owner decided that a combo's own page does not show
-it: the damage chart there is enough. Mocks 133 to 136, and 160 to 162 for
+it: the damage chart there is enough. Mocks 133 to 136, 166 to 168 for the hits, and 160 to 162 for
 "What its buffs add". Built; the mocks stay
 until the owner accepts the build. Every time and figure is the DPS method's
 ([dps-method.md](dps-method.md)), at the attack speed of the figures shown.
@@ -597,7 +599,7 @@ until the owner accepts the build. Every time and figure is the DPS method's
 | What its buffs add | the last row of the box: "The combo with each buff, less the combo without it" ([decision 0070](decisions/0070-what-a-buff-counts-for.md), points 4 and 5). One place for each buff that lasts a time and that this use gives, with its seconds: "+51,173 damage", "5.1% of the combo". A buff that changes how long the combo takes shows the change of the combo's `%/s` instead, "+3,776 %/s", with its damage beside it: "Same damage, in less time". Then who gives the buff again before it ends, "Moon Dive gives it again after 6.1 s", or "Lasts into the next pass" in a loop |
 | What its buffs add, no figure | "Adds nothing" with the reason: "Already up until the combo ends", "Already up until Moon Dive gives it again", "Already up for the skills after it", "No skill starts while it is up" or "No skill gains from it". "Not known" when the combo without the buff breaks or repeats in another way, or the combo has no damage figures. "This skill gives no buff." and "This skill is not counted, so its buffs add nothing." The row is always there, with room for the skill of the combo that gives the most buffs, so what is under it stays in place |
 | Skills | one bar for each skill, as wide as its time, with a cut corner when the next skill cuts it short. A wait is hatched; a loop's wait back to the start is at the end. Grey skills are dashed, one after the other where they would stand. A skill with no timings is not drawn; a line over the box counts them |
-| Hits, not built yet | a small marker at each moment a hit lands, so the hits the combo uses of each skill can be seen; none for a hit lost to a cancel. The number cannot be changed there, until there is a better design (owner, 2026-12-26; [decision 0067](decisions/0067-leaving-a-skill-after-some-of-its-hits.md)) |
+| Hits | a small mark under the bar at each moment a hit lands, in the accent colour for the selected skill; none for a hit lost to a cancel. Damage in the box adds "6 of 8 hits". No marks and no number for a skill whose file does not say when its hits land (`hits_under`, `summons`), nor for one that is not counted. Hits that a Succession passive adds are not among them. Mocks 166 to 168, approved by the owner on 2026-12-26. The number cannot be changed there, until there is a better design (owner, 2026-12-26; [decision 0067](decisions/0067-leaving-a-skill-after-some-of-its-hits.md)) |
 | Attack speed | with the buffs that are up |
 | Buffs | the effects of Checks, with the same longest gap; "Drops: longest gap 12.1 s" when it lasts less than that, "Never applied". Then the skill add-ons and passives that skills of the combo set off, with how long they last. An add-on is drawn from the first hit of its skill, not from the start of the skill, and the line over the lanes then says so ([decision 0070](decisions/0070-what-a-buff-counts-for.md)). A buff of down or air attack damage has no lane while the share of such hits is 0%, as it has no row in Checks and "Already up". What is always on has no lane; when it changes damage, the box says "Buffs that are always on" |
 | Cooldowns | one lane for each skill, a part of a skill in the lane of its skill; a dotted line while it is ready and not used. "Only skills used more than once" leaves the others out. "Closest: Shuriken Malice is ready 0.02 s before step 20." is the use with the least time to spare; in a loop the next pass counts too |

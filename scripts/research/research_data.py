@@ -639,10 +639,14 @@ def _route_problems(w, route, skill, skills):
         if other not in skills:
             out.append(f'{wc}: no such skill in skills')
             continue
-        if not cut or (set(cut) != {'both'} and set(cut) - {'early', 'after_hits'}):
-            out.append(f'{wc}: needs both, or early and after_hits')
+        if not cut or (set(cut) != {'both'} and set(cut) - {'early', 'between', 'after_hits'}):
+            out.append(f'{wc}: needs both, or early, between and after_hits')
             continue
-        for key, c in cut.items():
+        between = cut.get('between', [])
+        landed = [c[3] for c in [cut.get('early'), *between, cut.get('after_hits')] if c]
+        if 'between' in cut and (not between or 'early' not in cut or landed != sorted(set(landed))):
+            out.append(f'{wc}: between must hold cuts with more hits than early, each more than the one before, and fewer than after_hits')
+        for key, c in [*((k, c) for k, c in cut.items() if k != 'between'), *(('between', c) for c in between)]:
             if not (isinstance(c, list) and len(c) in (4, 5) and type(c[0]) is int and 0 <= c[0] <= len(pieces) and _num(c[1])
                     and isinstance(c[2], str) and type(c[3]) is int and (len(c) == 4 or (c[4] and _texts(c[4])))):
                 out.append(f'{wc}: {key} must be [piece, frame, start, hits] with a piece of this start, and may end with a list of texts')

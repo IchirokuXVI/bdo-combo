@@ -34,6 +34,8 @@ export type TimelineStep = {
   counted: boolean
   /** Cut short by the next skill: its time in full. */
   full?: number
+  /** When each hit it lands does so, seconds from the start of the combo. None where the data does not say. */
+  hits: readonly number[]
 }
 
 export type BuffLane = {
@@ -198,6 +200,7 @@ export function comboTimeline(
       seconds,
       counted,
       ...(isCut && { full: step.full }),
+      hits: (step.hits?.times ?? []).map((time) => start + time),
     })
   }
   const live = drawn.filter(({ counted }) => counted)
@@ -508,7 +511,12 @@ export function comboTimeline(
       {
         label: 'Damage',
         value: damagePercent(scored.damage ?? 0),
-        note: scored.share === undefined ? '' : `${share(scored.share)} of the combo`,
+        note: [
+          ...(scored.share === undefined ? [] : [`${share(scored.share)} of the combo`]),
+          ...(scored.hits
+            ? [`${scored.hits.times.length} of ${scored.hits.of} ${scored.hits.of === 1 ? 'hit' : 'hits'}`]
+            : []),
+        ].join('. '),
       },
       {
         label: 'Skill DPS (%/s)',

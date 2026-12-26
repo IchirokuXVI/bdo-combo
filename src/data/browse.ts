@@ -9,10 +9,11 @@ import type { CardNumber } from '../components/Card/Card.tsx'
 import type { BrowseItem } from '../pages/Browse/BrowsePage.tsx'
 import { CLASS_PASSIVES } from './classPassives.ts'
 import { scoreWith, shortSpeedsText, speedMessage, type ScoredCombo } from './comboFigures.ts'
-import { parseSeq, type ComboInput } from './dpsMethod.ts'
+import type { ComboInput } from './dpsMethod.ts'
 import { givesText } from './format.ts'
 import { methodDataOf } from './gameMethod.ts'
 import { specFolder, specKey } from './gameSkills.ts'
+import { parseSeq, skillsOfSeq } from './seq.ts'
 import { loadedSkillInfo } from './skillInfo.ts'
 import { slotName } from './layoutEditing.ts'
 import { asDrawn } from './layoutSpacing.ts'
@@ -73,7 +74,7 @@ export function itemPath(kind: 'combo' | 'layout', id: string): string {
 
 /** Steps of a sequence. A wait (`~X`) belongs to its skill, X: not a step. */
 export function skillCount(seq: string): number {
-  return seq.split(/\s+/).filter((step) => step !== '' && step !== '~').length
+  return parseSeq(seq).length
 }
 
 /**
@@ -103,7 +104,7 @@ export function comboScore(
 function buffName(source: ComboSource, seq: string, code: string): string {
   const folder = specFolder(source)
   const effect = methodDataOf({ ...source, folder })
-    ?.source.effects(parseSeq(seq).map(({ skill }) => skill))
+    ?.source.effects(skillsOfSeq(seq))
     .find((one) => one.code === code)
   if (effect) return effect.name.charAt(0).toUpperCase() + effect.name.slice(1)
   const addOn = ADD_ONS.find(({ kind }) => kind === code)

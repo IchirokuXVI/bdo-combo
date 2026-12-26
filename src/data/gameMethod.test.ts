@@ -167,6 +167,43 @@ describe('a class from the game\'s files', () => {
   })
 })
 
+describe('leaving a skill after some of its hits (decision 0067)', () => {
+  const kunoichi = data(kunoichiFile, 'kunoichi-awakening')
+
+  it('counts the hits landed by then', () => {
+    // Half Moon Slash (2157), 2781% a hit, always critical: x 2.795. Halo (2128)
+    // can follow after its first attack: file frames 10 to 18.01 at speed 1.5,
+    // so 8.01 / 1.5 x 2 / 1.3 = 8.215 at +30%, the class's 10% in it.
+    const [early] = scoreCombo(own('2157:1 2128'), kunoichi).steps
+    expect(early.damage).toBeCloseTo(2781 * 2.795, 6)
+    expect(early.frames).toBeCloseTo(8.215, 3)
+    const [whole] = scoreCombo(own('2157 2128'), kunoichi).steps
+    expect(whole.damage).toBeCloseTo(2 * 2781 * 2.795, 6)
+  })
+
+  it('says when each hit lands, and leaves out those lost to the cancel', () => {
+    // The first attack of 2157 is 8 file frames in: 8 / 1.5 x 2 / 1.3 = 8.205 of 60 a second.
+    const [early] = scoreCombo(own('2157:1 2128'), kunoichi).steps
+    expect(early.hits!.of).toBe(2)
+    expect(early.hits!.times).toEqual([expect.closeTo(8.205 / 60, 4)])
+  })
+
+  it('puts the skill on its cooldown, however many hits it lands', () => {
+    // Half Moon Slash has a cooldown of 3 s, and Halo takes less.
+    const result = scoreCombo(own('2157:1 2128 2157'), kunoichi)
+    expect(result.break).toMatchObject({ step: 3, kind: 'cooldown', skill: '2157' })
+  })
+
+  it('gives a buff with no hit landed only when it needs no attack', () => {
+    // Half Moon Slash gives attack speed +10% by its use. The monster DP -20
+    // of Absolute: Ankle Cutter (3112) comes with its attack.
+    const up = (seq: string) => scoreCombo(own(seq), kunoichi).steps[1].up!.map(({ code }) => code)
+    expect(up('2157:0 2128')).toEqual(['attack_speed:0.1:10'])
+    expect(up('3112:0 2079')).toEqual([])
+    expect(up('3112 2079')).toEqual(['monster_dp:-20:5'])
+  })
+})
+
 describe('what a buff counts for (decision 0070)', () => {
   /** Back attack damage +5% on a skill, for some seconds. */
   const back = (skill: string, seconds: number): SkillAddOn => ({

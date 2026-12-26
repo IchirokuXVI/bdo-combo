@@ -2,9 +2,12 @@
 // data files. Expected values are the hand calculations of app-screens.md
 // ("Combo builder") and dps-method.md ("Where a combo breaks").
 import { describe, expect, test } from 'vitest'
+import kunoichiFile from '../../docs/research/kunoichi-awakening/game-skills.json'
 import combosFile from '../../docs/research/ninja-succession/combos.json'
-import { fromSeq, pickRow, placeWaits, toSeq } from './comboBuilder.ts'
-import { methodData } from './dpsMethod.ts'
+import { fromSeq, keepHits, pickRow, placeWaits, toSeq } from './comboBuilder.ts'
+import { methodData, sourceData } from './dpsMethod.ts'
+import { gameSource } from './gameMethod.ts'
+import type { GameSkillsFile } from './gameSkills.ts'
 import type { CombosFile } from './researchData.ts'
 import { NINJA_SUCCESSION_SKILLS } from './skillData.ts'
 import { classSkills, loadSkillTable } from './skillVersions.ts'
@@ -29,6 +32,22 @@ describe('the combo builder', () => {
     expect(row.seconds).toBeCloseTo(15 / 60, 9)
     expect(row.usual).toBeCloseTo(30 / 60, 9)
     expect(row.fasterAfter).toBe('M')
+  })
+})
+
+describe('a skill left after some of its hits (decision 0067, point 6)', () => {
+  test('lands all of them again when the skill after it does not allow the number', () => {
+    // Half Moon Slash (2157) can be left after 0 or 1 of its 2 hits into Halo
+    // (2128), and Halo only after both of its own.
+    const kunoichi = sourceData(
+      gameSource(kunoichiFile as unknown as GameSkillsFile),
+      'kunoichi-awakening',
+    )
+    const kept = (seq: string) => toSeq(keepHits(fromSeq(seq), false, kunoichi))
+    expect(kept('2157:1 2128 2157')).toBe('2157:1 2128 2157')
+    expect(kept('2157:1')).toBe('2157')
+    expect(kept('2157:1 ~2128')).toBe('2157 ~2128')
+    expect(kept('2128:1 2157:1 2128')).toBe('2128 2157:1 2128')
   })
 })
 

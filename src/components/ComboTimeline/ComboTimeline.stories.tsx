@@ -3,6 +3,8 @@ import { expect, fn, waitFor } from 'storybook/test'
 import preview from '../../../.storybook/preview'
 import hashashinFile from '../../../docs/research/hashashin-succession/game-skills.json'
 import hashashinTooltips from '../../../docs/research/hashashin-succession/skill-tooltips.json'
+import kunoichiFile from '../../../docs/research/kunoichi-awakening/game-skills.json'
+import kunoichiTooltips from '../../../docs/research/kunoichi-awakening/skill-tooltips.json'
 import type { BuilderSkills } from '../../data/builderView.ts'
 import { buildingOptions, fromSeq, placeWaits, scoreBuilt } from '../../data/comboBuilder.ts'
 import { methodOptions } from '../../data/comboFigures.ts'
@@ -52,6 +54,27 @@ function withAddOns() {
     iconOf: (code: string) => info[code]?.iconUrl,
   }
   return comboTimeline(result, fromSeq(seq), false, ofHashashin, usedAttackSpeed(data, options), options)
+}
+
+/** Kunoichi from the game's files, with three skills left before their last hit (`2157:1`). */
+function withHits() {
+  const info = classInfo([kunoichiTooltips as unknown as SkillInfoFile], SKILL_ICON_URLS)
+  const folder = 'kunoichi-awakening'
+  const data = sourceData(gameSource(kunoichiFile as unknown as GameSkillsFile), folder)
+  const steps = fromSeq(
+    '2157:1 2128 6453 2158 2152 2143 2124 2148:6 2149 2159 2127 2162 2810 3117 3111 3116 2754 4030 2079 2152 2143 2124:4 2128 6453 3127',
+  )
+  const ofKunoichi: BuilderSkills = {
+    source: sourceFor('Kunoichi', 'Awakening'),
+    data,
+    nameOf: (code: string) => info[code]?.name ?? code,
+    iconOf: (code: string) => info[code]?.iconUrl,
+  }
+  const as = { folder, skills: {} }
+  const parameters = defaultParameters()
+  const scored = scoreBuilt(steps, false, data, parameters, as)
+  const options = buildingOptions(parameters, as, {}, scored)
+  return comboTimeline(scored.result, steps, false, ofKunoichi, scored.speed, options)
 }
 
 /** The community combo with two add-ons on Fatal Blow. */
@@ -105,6 +128,15 @@ export const Combo = meta.story({
     await expect(canvas.getByText('No buff is up when it starts')).toBeVisible()
     await expect(canvas.getByRole('button', { name: 'Prev. step' })).toBeDisabled()
   },
+})
+
+/** Mocks 166 and 167: a mark where each hit lands. The selected skill is left after 6 of its 8. */
+export const Hits = meta.story({ args: { timeline: withHits(), selected: 7 } })
+
+/** Mock 168. */
+export const HitsOnAPhone = Hits.extend({
+  name: 'Hits on a phone',
+  globals: { viewport: { value: 'phone' } },
 })
 
 /** A skill that gives a buff: the damage the combo gains from it, and who gives it again. */

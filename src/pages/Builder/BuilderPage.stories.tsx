@@ -110,6 +110,9 @@ const opened: BuilderSaving['opened'] = (from) =>
       : undefined
 type Saved = ReturnType<BuilderSaving['onSave']>
 
+/** For what the search of the suggestions finds: it runs for real, and takes over 1 s on a slow computer. */
+const SEARCHED = { timeout: 5000 }
+
 const meta = preview.meta({
   component: BuilderPage,
   parameters: { layout: 'fullscreen' },
@@ -860,7 +863,7 @@ export const AddSuggestions = meta.story({
 
     await userEvent.click(first)
     await expect(steps()).toBe(11)
-    await canvas.findByRole('button', { name: /Next in the sequence you started/ })
+    await canvas.findByRole('button', { name: /Next in the sequence you started/ }, SEARCHED)
     await expect(topOf(lists)).toBe(top)
 
     await userEvent.click(canvas.getAllByRole('button', { name: /^Show what follows/ })[0])
@@ -882,7 +885,7 @@ export const StartFromASuggestion = meta.story({
     const room = topOf(lists)
     await userEvent.click(first)
     await canvas.findByRole('button', { name: /^1\. / })
-    await canvas.findByRole('button', { name: /Next in the sequence you started|Best over the next/ })
+    await canvas.findByRole('button', { name: /Next in the sequence you started|Best over the next/ }, SEARCHED)
     await expect(topOf(lists)).toBe(room)
   },
 })
@@ -904,7 +907,7 @@ export const NoSuggestionsUntilFixed = meta.story({
     await expect(await canvas.findByText('Fix the skills of the combo first')).toBeVisible()
     await userEvent.click(canvas.getByRole('button', { name: /^2\. Prime: Meteor Shower: Focus/ }))
     await userEvent.click(canvas.getByRole('button', { name: /^Remove/ }))
-    await canvas.findByRole('button', { name: /Best over the next 4 s/ })
+    await canvas.findByRole('button', { name: /Best over the next 4 s/ }, SEARCHED)
   },
 })
 
@@ -913,9 +916,9 @@ export const DoNotSuggestAgain = meta.story({
   name: 'Do not suggest again',
   args: { initial: ninja(MOCK_144, { up: false }), onSettings: fn() },
   play: async ({ args, canvas, userEvent }) => {
-    const best = await canvas.findByRole('button', { name: /Best right now/ })
+    const best = await canvas.findByRole('button', { name: /Best right now/ }, SEARCHED)
     const name = /^Add (.+?) Best/.exec(best.textContent)![1]
-    await canvas.findByRole('button', { name: /Best over the next 4 s/ })
+    await canvas.findByRole('button', { name: /Best over the next 4 s/ }, SEARCHED)
     await userEvent.click(canvas.getByRole('button', { name: `Show what follows ${name}` }))
     await userEvent.click(canvas.getByRole('button', { name: 'Do not suggest again' }))
     await expect(args.onSettings).toHaveBeenLastCalledWith(
@@ -923,12 +926,12 @@ export const DoNotSuggestAgain = meta.story({
         excluded: { 'ninja-succession': expect.objectContaining({ added: [expect.any(String)] }) },
       }),
     )
-    const excluded = await canvas.findByRole('button', { name: /excluded skill/ })
+    const excluded = await canvas.findByRole('button', { name: /excluded skill/ }, SEARCHED)
     await expect(canvas.queryByRole('button', { name: `Show what follows ${name}` })).toBeNull()
 
     await userEvent.click(excluded)
     await userEvent.click(canvas.getByRole('button', { name: `Suggest again: ${name}` }))
-    await canvas.findByRole('button', { name: `Show what follows ${name}` })
+    await canvas.findByRole('button', { name: `Show what follows ${name}` }, SEARCHED)
   },
 })
 
@@ -939,7 +942,7 @@ export const NoSuggestionsForALoop = meta.story({
   play: async ({ canvas, userEvent }) => {
     const lists = canvas.getByRole('heading', { name: 'Strings' })
     const top = topOf(lists)
-    await canvas.findByRole('button', { name: /Best over the next 4 s/ })
+    await canvas.findByRole('button', { name: /Best over the next 4 s/ }, SEARCHED)
     await userEvent.click(canvas.getByRole('switch', { name: 'Loop' }))
     await expect(canvas.getByText('Not available with Loop on')).toBeVisible()
     await expect(canvas.queryByRole('button', { name: /Best over the next 4 s/ })).toBeNull()

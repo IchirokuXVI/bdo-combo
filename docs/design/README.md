@@ -8,7 +8,7 @@ Where the design and a spec disagree, the spec wins.
 ## Reading it
 
 - **To look at it:** open a page in a browser. Make the window 1440 px wide,
-  390 for the phone pages (15, 16, 25, 50, 51, 52, 59, 68, 72, 75, 95, 96, 97, 103, 136, 139, 143, 152, 153, 156, 157, 158), 844 x 390 for page 26,
+  390 for the phone pages (15, 16, 25, 50, 51, 52, 59, 68, 72, 75, 95, 96, 97, 103, 136, 139, 143, 152, 153, 156, 157, 158, 162, 165, 168), 844 x 390 for page 26,
   or 1920 for pages 78 to 82.
 - **To build from it:** read the page's HTML. Spacing and layout are in the
   styles; shared values are in
@@ -17,7 +17,7 @@ Where the design and a spec disagree, the spec wins.
   ([ui-workflow.md](../../specs/ui-workflow.md)).
 
 The pages are still: buttons do nothing, except a few in 78 to 84,
-88 to 97 and 144 to 158 that open another of these pages. Read the specs below for what they
+88 to 97, 144 to 158, 163 and 165 that open another of these pages. Read the specs below for what they
 do. The fonts load from Google Fonts, so without internet the text looks
 different. The game pictures are in
 [`docs/research/ui-layout/`](../research/ui-layout/).
@@ -126,6 +126,16 @@ accepts the build. For that box they win over 134 to 136. Screen 161 is not a
 page of the app: it collects the states. Its add-ons and its last two states
 are samples; the other figures were computed with the app's method.
 
+Screens 163 to 168 are leaving a skill after some of its hits
+([decision 0067](../../specs/decisions/0067-leaving-a-skill-after-some-of-its-hits.md)),
+approved by the owner on 2026-12-26 and built the same day; they stay here
+until the owner accepts the build. Screens 163 to 165 add the switch "Cancels
+before the first hit" to the settings of the generator, and win over 147 to 151
+and 153 for that bar; their combos are those of 148. Screen 164 is not a page
+of the app: it collects the states. Screens 166 to 168 add a mark for each hit
+to the timeline, and win over 134 to 136 and 160 to 162 for its lane "Skills",
+its legend and the Damage of its box. Their combo and figures come from the app.
+
 Screens 137 to 139 are the cards of Browse, all of one size, approved by the
 owner on 2026-12-25 and built the same day; they stay here until the owner
 accepts the build. They win over screen 112, and over 1, 11, 15 and 85, for
@@ -220,9 +230,9 @@ Every screen also needs [app-screens.md](../../specs/app-screens.md),
 | Changing the combo or the layout | 9, 17 | 0013 |
 | Combo builder | 5, 20, 21, 22, 60 to 68, 76 | 0013, 0016, 0039, 0040 |
 | Combo builder, Parameters | 98 to 103, 112 | 0053, 0058, 0059 |
-| Combo builder, timeline | 133 to 136, 160 to 162 | 0016, 0039, 0062, 0070 |
+| Combo builder, timeline | 133 to 136, 160 to 162, 166 to 168 | 0016, 0039, 0062, 0067, 0070 |
 | Combo builder, suggestions | 144, 145, 146, 152 | 0003, 0039, 0058, 0062 |
-| Combo builder, generator | 147 to 151, 153 to 158 | 0003, 0039, 0058, 0062, 0063, 0064, 0066 |
+| Combo builder, generator | 147 to 151, 153 to 158, 163 to 165 | 0003, 0039, 0058, 0062, 0063, 0064, 0066, 0067 |
 | Class list | 76, 77 | 0005, 0069 |
 | Navbar | 125 to 128, 130 to 132 | 0019, 0029 |
 | Skills | 88 to 97, 140 to 143 | 0047, 0048, 0049, 0056 |

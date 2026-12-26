@@ -3,7 +3,7 @@
 // `scoreCombo` works out the whole combo again. Every rule and figure is that
 // of `rulesOf` (dpsMethod.ts), so both give the same start, damage and
 // duration. Never a loop.
-import type { BuildStep } from './comboBuilder.ts'
+import type { BuildStep, Sequence } from './comboBuilder.ts'
 import {
   effectsOf,
   rulesOf,
@@ -24,6 +24,8 @@ export type Grown = {
   wait: boolean
   /** Seconds of that wait. */
   waited: number
+  /** The hits the skill before it lands, when it is left early for this one (decision 0067). */
+  leaves?: number
   start: number
   speed: number
   from?: string
@@ -47,8 +49,22 @@ export type Grown = {
 }
 
 export type Grower = {
-  /** The combo with one more skill; none when it cannot follow. */
-  add: (combo: Grown | undefined, skill: string, wait?: boolean) => Grown | undefined
+  /**
+   * The combo with one more skill; none when it cannot follow. `leaves`: the
+   * last skill so far lands only that many hits before it.
+   */
+  add: (
+    combo: Grown | undefined,
+    skill: string,
+    wait?: boolean,
+    leaves?: number,
+  ) => Grown | undefined
+  /**
+   * The other numbers of hits the last skill can be left after for `skill`.
+   * 0 only when it gives a buff that counts without hitting: else it is no
+   * more than a free bridge between two skills (decision 0067, point 4).
+   */
+  leaves: (combo: Grown, skill: string) => readonly number[]
   /** The combo with these steps added; none when one cannot follow. A step with no time is left out, as the method does. */
   addAll: (combo: Grown | undefined, steps: readonly BuildStep[]) => Grown | undefined
   /** The codes of the buffs that the last skill applies or renews. */
@@ -91,12 +107,72 @@ function remembering(source: MethodSource): MethodSource {
   }
   const timed = (use: Use | undefined): Use | undefined =>
     use && { ...use, frames: known(use.frames), firstHit: use.firstHit && known(use.firstHit) }
+  const before = once((skill, from, next) => timed(source.before(skill, from, next)))
+  const early = once((skill, from, next) => {
+    const uses = new Map<number, Use | undefined>()
+    return (hits: number) => {
+      if (!uses.has(hits)) uses.set(hits, timed(source.before(skill, from, next, hits)))
+      return uses.get(hits)
+    }
+  })
+  const link = once((skill, from, next) => source.link(skill, from, next))
+  const base = once((skill) => source.base(skill))
   return {
     ...source,
-    before: once((skill, from, next) => timed(source.before(skill, from, next))),
+    base: (skill) => base(skill, undefined),
+    before: (skill, from, next, hits) =>
+      hits === undefined ? before(skill, from, next) : early(skill, from, next)(hits),
+    leaves: once(source.leaves),
     inFull: once((skill, from) => timed(source.inFull(skill, from))),
     atEnd: once((skill, from) => timed(source.atEnd(skill, from))),
-    link: once(source.link),
+    link: (skill, from, next, hits) =>
+      hits === undefined ? link(skill, from, next) : source.link(skill, from, next, hits),
+  }
+}
+
+/** A combo made by `add`. `lastUse` is made when it is asked for: most combos of a search are dropped before. */
+class Added implements Grown {
+  readonly parent: Grown['parent']
+  readonly skill: string
+  readonly wait: boolean
+  readonly waited: number
+  readonly leaves: Grown['leaves']
+  readonly start: number
+  readonly speed: number
+  readonly from: Grown['from']
+  readonly up: Grown['up']
+  readonly started: Grown['started']
+  readonly before: number
+  readonly count: number
+  readonly flows: number
+  readonly saved: number
+  readonly end: Grown['end']
+  /** The name its cooldown is kept under. */
+  private readonly key: string
+  private uses: Map<string, number> | undefined
+
+  constructor(key: string, of: Omit<Grown, 'lastUse'>) {
+    this.key = key
+    this.uses = undefined
+    this.parent = of.parent
+    this.skill = of.skill
+    this.wait = of.wait
+    this.waited = of.waited
+    this.leaves = of.leaves
+    this.start = of.start
+    this.speed = of.speed
+    this.from = of.from
+    this.up = of.up
+    this.started = of.started
+    this.before = of.before
+    this.count = of.count
+    this.flows = of.flows
+    this.saved = of.saved
+    this.end = of.end
+  }
+
+  get lastUse(): ReadonlyMap<string, number> {
+    return (this.uses ??= new Map(this.parent?.lastUse).set(this.key, this.start))
   }
 }
 
@@ -139,38 +215,87 @@ export function growerOf(
     return damage
   }
 
-  const add: Grower['add'] = (combo, skill, wait = false) => {
-    const next = rules.follow(combo?.lastUse ?? new Map(), combo, { skill, wait })
+  const counted = new Set(effects.map(({ code }) => code))
+  const leaves = once((skill, from, next) =>
+    source
+      .leaves(skill, from, next)
+      .filter(
+        (hits) =>
+          hits > 0 || source.before(skill, from, next, 0)?.applies.some((code) => counted.has(code)),
+      ),
+  )
+
+  /**
+   * What a use of the last skill leaves behind it: when each buff last
+   * started, and what is up at a moment after it. The skills that can follow
+   * a combo share it: most of them follow the same way, and few are kept.
+   */
+  type After = { started: ReadonlyMap<string, number>; ups: Map<number, Up> }
+  const afters = new WeakMap<Grown, Map<string, After>>()
+  const gives = new WeakMap<Use, Map<number, string>>()
+  /** All that `rules.apply` reads of a use, as a text. */
+  const givesOf = (use: Use, speed: number) => {
+    let bySpeed = gives.get(use)
+    if (!bySpeed) gives.set(use, (bySpeed = new Map()))
+    let text = bySpeed.get(speed)
+    if (text === undefined) {
+      text = `${use.landed} ${use.firstHit?.(speed)} ${use.applies.join(' ')}`
+      bySpeed.set(speed, text)
+    }
+    return text
+  }
+  const afterOf = (combo: Grown, use: Use): After => {
+    let known = afters.get(combo)
+    if (!known) afters.set(combo, (known = new Map()))
+    const key = givesOf(use, combo.speed)
+    let after = known.get(key)
+    if (!after) {
+      const started = new Map(combo.started)
+      rules.apply(started, combo, use)
+      known.set(key, (after = { started, ups: new Map() }))
+    }
+    return after
+  }
+  /** Before the first skill: what the user set as up already. */
+  const atStart = (): After => {
+    const started = new Map<string, number>()
+    for (const effect of effects) {
+      const left = options.effectsUp?.[effect.code]
+      if (left !== undefined && left > 0) started.set(effect.code, left - effect.seconds)
+    }
+    return { started, ups: new Map() }
+  }
+
+  const add: Grower['add'] = (combo, skill, wait = false, left) => {
+    const prev = combo && {
+      skill: combo.skill,
+      start: combo.start,
+      speed: combo.speed,
+      from: combo.from,
+      hits: left,
+    }
+    const next = rules.follow(combo?.lastUse ?? new Map(), prev, { skill, wait })
     if ('broken' in next) return undefined
     const { use, start, from } = next
-    const started = new Map(combo?.started)
-    let before = combo?.before ?? 0
-    if (combo && use) {
-      rules.apply(started, combo, use)
-      before += damageOf(combo.skill, use, combo.up)
-    } else if (!combo) {
-      for (const effect of effects) {
-        const left = options.effectsUp?.[effect.code]
-        if (left !== undefined && left > 0) started.set(effect.code, left - effect.seconds)
-      }
-    }
-    const { up, speed } = upOf(rules.upAt(started, start))
-    const lastUse = new Map(combo?.lastUse)
-    lastUse.set(rules.keyOf(skill), start)
+    const { started, ups: known } = combo && use ? afterOf(combo, use) : atStart()
+    const before = combo && use ? combo.before + damageOf(combo.skill, use, combo.up) : 0
+    let then = known.get(start)
+    if (!then) known.set(start, (then = upOf(rules.upAt(started, start))))
+    const { up, speed } = then
     const counts = combo && !wait && (source.base(skill) ?? 0) > 0 && !repeats(combo, skill)
-    const link = counts ? source.link(combo.skill, combo.from, skill) : undefined
+    const link = counts ? source.link(combo.skill, combo.from, skill, left) : undefined
     const last = source.atEnd(skill, from)
-    return {
+    return new Added(rules.keyOf(skill), {
       parent: combo,
       skill,
       wait,
       waited: next.wait,
+      leaves: left,
       start,
       speed,
       from,
       up,
       started,
-      lastUse,
       before,
       count: (combo?.count ?? 0) + 1,
       flows: (combo?.flows ?? 0) + (link?.flow ? 1 : 0),
@@ -179,7 +304,7 @@ export function growerOf(
         duration: start + rules.toSeconds(last, speed),
         damage: before + damageOf(skill, last, up),
       },
-    }
+    })
   }
 
   const ways = new Map<string, Use | undefined>()
@@ -201,12 +326,15 @@ export function growerOf(
 
   return {
     add,
+    leaves: (combo, skill) => leaves(combo.skill, combo.from, skill),
     addAll: (combo, steps) => {
       let grown = combo
-      for (const { skill, wait } of steps) {
+      let left: number | undefined
+      for (const { skill, wait, hits } of steps) {
         if (!source.hasTime(skill)) continue
-        grown = add(grown, skill, wait && grown !== undefined)
+        grown = add(grown, skill, wait && grown !== undefined, left)
         if (!grown) return undefined
+        left = hits
       }
       return grown
     },
@@ -237,9 +365,16 @@ export function growerOf(
   }
 }
 
-/** The steps of a grown combo after `since`, first to last. */
-export function stepsOf(combo: Grown | undefined, since?: Grown): BuildStep[] {
+/**
+ * The steps of a grown combo after `since`, first to last, and the hits the
+ * last skill of `since` lands before them, when it is left early.
+ */
+export function sequenceOf(combo: Grown | undefined, since?: Grown): Sequence {
   const steps: BuildStep[] = []
-  for (let at = combo; at && at !== since; at = at.parent) steps.push({ skill: at.skill, wait: at.wait })
-  return steps.reverse()
+  let leaves: number | undefined
+  for (let at = combo; at && at !== since; at = at.parent) {
+    steps.push({ skill: at.skill, wait: at.wait, ...(leaves !== undefined && { hits: leaves }) })
+    leaves = at.leaves
+  }
+  return { steps: steps.reverse(), ...(leaves !== undefined && { leaves }) }
 }

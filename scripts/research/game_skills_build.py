@@ -141,12 +141,12 @@ def piece_out(piece, gone):
 
 
 def route_out(pieces, cuts, gone):
-    """Pieces in playing order, and the cuts into each other skill."""
+    """Pieces in playing order, and the cuts into each other skill. "between" stands between the two it lies between."""
     out = {}
     for other, cut in cuts.items():
         if other in gone:
             continue
-        out[other] = {'both': cut['early']} if cut.get('early') == cut.get('after_hits') else dict(cut)
+        out[other] = {'both': cut['early']} if cut.get('early') == cut.get('after_hits') else {k: cut[k] for k in ('early', 'between', 'after_hits') if k in cut}
     return {'pieces': [piece_out(p, gone) for p in pieces], 'cuts': out}
 
 
@@ -162,7 +162,8 @@ def led_to(skills):
     """{(skill, start)} some skill goes to."""
     routes = [r for s in skills.values() for v in s['starts'].values() for r in (v, v.get('held', {}))]
     routes += [{'cuts': s[k]} for s in skills.values() for k in ('continues_cuts',) if k in s] + [s.get('form', {}) for s in skills.values()]
-    return {(other, way[2]) for r in routes for other, cut in r.get('cuts', {}).items() for way in cut.values()}
+    ways = lambda cut: [*(way for key, way in cut.items() if key != 'between'), *cut.get('between', [])]  # noqa: E731
+    return {(other, way[2]) for r in routes for other, cut in r.get('cuts', {}).items() for way in ways(cut)}
 
 
 def is_middle(name, starts):

@@ -36,6 +36,16 @@ export const GAME_ATTACK_SPEED = 0.2
 /** The start of a skill used from standing: the first of a combo, and after a wait. */
 const STANDING = 'a'
 
+/**
+ * The least time of a use left with no hit landed, in 60ths of a second. In
+ * the files most of these ways out are open from the frame the skill starts,
+ * so it would take no time. The owner has not settled the number (decision
+ * 0067, point 4).
+ */
+export const LEAST_WITH_NO_HIT = 5
+/** Attacks at most this many file frames apart land together: a skill is not left between them (0067, point 3). */
+const TOGETHER = 2
+
 /** What the method counts of what a buff gives; any other field counts for nothing. */
 const COUNTED = [
   'all_ap',
@@ -71,6 +81,8 @@ type Played = {
    * them together do, whatever line each has in the files.
    */
   together?: number
+  /** How many attacks have landed after each group of them. */
+  groups: ReadonlySet<number>
 }
 
 const sum = (values: readonly number[]) => values.reduce((total, value) => total + value, 0)
@@ -187,7 +199,25 @@ const effectCode = (field: string, value: number, seconds: number) => `${field}:
 const firstOf = <Hit extends { piece: number; frame: number }>(a: Hit | undefined, b: Hit | undefined) =>
   a && b ? (b.piece < a.piece || (b.piece === a.piece && b.frame < a.frame) ? b : a) : (a ?? b)
 
-/** The way out the method takes: after every attack has landed, else the first. */
+/** How many of these attacks have landed after each group that lands together. */
+function groupsOf(pieces: readonly GamePiece[]): Set<number> {
+  const groups = new Set<number>()
+  let at = 0
+  let before: number | undefined
+  let landed = 0
+  for (const piece of pieces) {
+    for (const { frame } of landingHits(piece)) {
+      const now = at + frame - piece.start
+      if (before !== undefined && now - before > TOGETHER + 1e-6) groups.add(landed)
+      before = now
+      landed += 1
+    }
+    at += piece.end - piece.start
+  }
+  return groups.add(landed)
+}
+
+/** The way out the method takes unless a use is left early: after every attack has landed, else the first. */
 const wayOut = (cuts: GameCuts | undefined): GameCut | undefined =>
   cuts && (cuts.after_hits ?? cuts.both ?? cuts.early)
 
@@ -247,7 +277,14 @@ export function gameSource(file: GameSkillsFile): MethodSource {
       !lacksLine(skill, route.pieces)
         ? tooltipDamage(skill.damage)
         : undefined
-    const made: Played = { route, hits, added, onHit: byTooltip(skill) ? new Set() : onHit, together }
+    const made: Played = {
+      route,
+      hits,
+      added,
+      onHit: byTooltip(skill) ? new Set() : onHit,
+      together,
+      groups: groupsOf(route.pieces),
+    }
     played.set(key, made)
     return made
   }
@@ -270,12 +307,34 @@ export function gameSource(file: GameSkillsFile): MethodSource {
     return made
   }
 
-  /** One use: the route from `from`, left by `cut`, or played to its end with none. */
-  const ending = (number: string, from: string | undefined, cuts?: GameCuts): Use | undefined => {
+  /**
+   * The ways out into a skill that the method does not take by itself, by the
+   * hits landed (decision 0067, points 1 and 3). None for a skill whose
+   * pieces do not say when its hits land.
+   */
+  const earlyWays = (number: string, line: Played, cuts: GameCuts): readonly GameCut[] => {
+    if (byTooltip(skills[number])) return []
+    const usual = wayOut(cuts)
+    return [...(cuts.early ? [cuts.early] : []), ...(cuts.between ?? [])].filter(
+      (cut) => cut[3] !== usual?.[3] && (cut[3] === 0 || line.groups.has(cut[3])),
+    )
+  }
+
+  /** One use: the route from `from`, left by a way out of `cuts`, or played to its end with none. */
+  const ending = (
+    number: string,
+    from: string | undefined,
+    cuts?: GameCuts,
+    left?: number,
+  ): Use | undefined => {
     const skill = skills[number]
     const line = routeOf(number, from)
     if (!skill || !line) return undefined
-    const cut = wayOut(cuts)
+    const early =
+      cuts && left !== undefined ? earlyWays(number, line, cuts).find((way) => way[3] === left) : undefined
+    const cut = early ?? wayOut(cuts)
+    // Only a way out that was chosen: one that is the only way into the next skill takes the time of the files.
+    const least = early?.[3] === 0 ? LEAST_WITH_NO_HIT : 0
     const landed = cut ? line.hits.slice(0, cut[3]) : line.hits
     const before = (hit: { piece: number; frame: number }) =>
       !cut || hit.piece < cut[0] || (hit.piece === cut[0] && hit.frame < cut[1])
@@ -296,7 +355,7 @@ export function gameSource(file: GameSkillsFile): MethodSource {
       effect && (line.onHit.has(place) ? given.has(place) : true) ? [effect.code] : [],
     )
     return {
-      frames: (attackSpeed) => routeTime(line.route.pieces, attackSpeed, cut),
+      frames: (attackSpeed) => Math.max(least, routeTime(line.route.pieces, attackSpeed, cut)),
       base,
       applies: [...new Set(applies)],
       // 0070, point 1: where the pieces do not say when the attacks land, with the use when it counts their damage.
@@ -305,6 +364,14 @@ export function gameSource(file: GameSkillsFile): MethodSource {
           ? () => 0
           : undefined
         : first && ((attackSpeed) => routeTime(line.route.pieces, attackSpeed, [first.piece, first.frame, '', 0])),
+      ...(!byTooltip(skill) &&
+        line.hits.length > 0 && {
+          hits: {
+            times: (attackSpeed) =>
+              landed.map(({ piece, frame }) => routeTime(line.route.pieces, attackSpeed, [piece, frame, '', 0])),
+            of: line.hits.length,
+          },
+        }),
       // 0060, point 7: a passive starts once an attack of the skill has
       // landed, or with the use when the skill has none. Where the pieces do
       // not say when the attacks land, they have when the use counts their damage.
@@ -364,9 +431,14 @@ export function gameSource(file: GameSkillsFile): MethodSource {
     whole: (number) => number,
     cooldown: (number) => skills[number]?.cooldown,
     entryBreak: () => undefined,
-    before: (number, from, next) => {
+    before: (number, from, next, hits) => {
       const cuts = routeOf(number, from)?.route.cuts[next]
-      return cuts && wayOut(cuts) ? ending(number, from, cuts) : undefined
+      return cuts && wayOut(cuts) ? ending(number, from, cuts, hits) : undefined
+    },
+    leaves: (number, from, next) => {
+      const line = routeOf(number, from)
+      const cuts = line?.route.cuts[next]
+      return line && cuts ? earlyWays(number, line, cuts).map((cut) => cut[3]) : []
     },
     inFull: (number, from) => ending(number, from),
     atEnd: (number, from) => ending(number, from),
@@ -376,9 +448,14 @@ export function gameSource(file: GameSkillsFile): MethodSource {
       return cuts && ending(number, undefined, cuts)?.frames(attackSpeed)
     },
     shorterBefore: () => undefined,
-    link: (number, from, next) => {
+    link: (number, from, next, hits) => {
       const line = routeOf(number, from)
-      const cut = wayOut(line?.route.cuts[next])
+      const cuts = line?.route.cuts[next]
+      const early =
+        line && cuts && hits !== undefined
+          ? earlyWays(number, line, cuts).find((way) => way[3] === hits)
+          : undefined
+      const cut = early ?? wayOut(cuts)
       const flow = (cut !== undefined && cut[2] !== STANDING) || /\bFlow:/.test(skills[next]?.name ?? '')
       if (!line || !cut || cut[3] < line.hits.length) return { flow, saves: 0 }
       const whole = routeTime(line.route.pieces, attackSpeed)

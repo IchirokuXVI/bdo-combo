@@ -638,12 +638,15 @@ given when the skill is used.
 | `{"both": cut}` | the first way out is also the first after every attack has landed |
 | `{"early": cut, "after_hits": cut}` | the first way out, and the first after every attack has landed |
 | `{"early": cut}` | no way out after every attack |
+| `"between": [cut, ...]`, beside `early` | the ways out after more hits than `early` and fewer than all: one for each number of hits, in order. Left out when there is none |
 
 A way out stays open once it is open, so a skill can also be left after any
-number of hits between `early` and `after_hits` (owner, 2026-12-26). Those ways
-out are not in the file yet: [decision 0067](decisions/0067-leaving-a-skill-after-some-of-its-hits.md), point 8.
+number of hits from `early` on (owner, 2026-12-26;
+[decision 0067](decisions/0067-leaving-a-skill-after-some-of-its-hits.md)).
+Attacks at most 2 frames apart land together and have one way out. The 58 files
+hold 18,535 cuts in `between` (`computed` with `game_skills_build.py`).
 
-A cut is a list, not named fields, to keep 152,000 of them small:
+A cut is a list, not named fields, to keep 168,000 of them small:
 
 | place | name in decision 0048 | values |
 |---|---|---|

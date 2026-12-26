@@ -19,6 +19,7 @@
 import { countedPassives, PASSIVE, withOneSpeed, type TimedPassive } from './classPassives.ts'
 import type { AddOnKind, Monster, SkillAddOn, Stats } from './parameters.ts'
 import type { ComboKind, SkillCode } from './researchData.ts'
+import { parseSeq } from './seq.ts'
 import { BUFFS, ZONES } from './skillData.ts'
 import type {
   BuffsFile,
@@ -80,6 +81,12 @@ export type Use = {
    * say when. None: it lands no hit, and gives no add-on.
    */
   firstHit?: (attackSpeed: number) => number
+  /**
+   * The hits it lands, each with when, in 60ths of a second at an attack
+   * speed, and how many the skill has. None: the data does not say when they
+   * land, or it has none.
+   */
+  hits?: { times: (attackSpeed: number) => readonly number[]; of: number }
   /** What the next skill begins from (the game's files: the name of its start). */
   into?: string
   /**
@@ -155,8 +162,14 @@ export type MethodSource = {
     before: string,
     afterWait: boolean,
   ) => Omit<ComboBreak, 'step'> | undefined
-  /** The use cut short by `next`; none when `next` cannot follow. */
-  before: (skill: string, from: string | undefined, next: string) => Use | undefined
+  /**
+   * The use cut short by `next`; none when `next` cannot follow. `hits`: it
+   * is left once it has landed that many (decision 0067). Left out, or a
+   * number `next` does not allow: it lands every hit it can before `next`.
+   */
+  before: (skill: string, from: string | undefined, next: string, hits?: number) => Use | undefined
+  /** The other numbers of hits, 0 included, that `skill` can be left after for `next`. */
+  leaves: (skill: string, from: string | undefined, next: string) => readonly number[]
   /** The use played in full before a wait; none when it cannot. */
   inFull: (skill: string, from: string | undefined) => Use | undefined
   /** The use as the last skill of a combo; none when it cannot be. */
@@ -169,9 +182,9 @@ export type MethodSource = {
   shorterBefore: (skill: string, next: string) => number | undefined
   /**
    * How `next` follows `skill`, for the style "Flow sequences" (decision
-   * 0064, point 4). Only for a pair that `before` allows.
+   * 0064, point 4). Only for a pair that `before` allows. `hits`: as there.
    */
-  link: (skill: string, from: string | undefined, next: string) => Link
+  link: (skill: string, from: string | undefined, next: string, hits?: number) => Link
   /** The usual input, when the source has one. */
   input: (skill: string) => string | undefined
   /** The skills of which a character can learn only one, two or more in each choice (decision 0066). */
@@ -224,7 +237,7 @@ export function sourceData(
 }
 
 export type ComboInput = {
-  /** Skill codes separated by spaces; `~X` is a wait before X. */
+  /** Skill codes separated by spaces; `~X` is a wait before X, `X:1` is X left after 1 hit (seq.ts). */
   seq: string
   kind: ComboKind
   /** `source` in combos.json: it decides whether timings are on. */
@@ -349,6 +362,8 @@ export type StepResult = {
   wouldTake?: number
   /** What the buffs add to its damage: `damage / skill_damage − 1` (0.163 is +16.3%). Counted steps only. */
   gain?: number
+  /** When each hit it lands does so, seconds from its start, and how many the skill has. Where the data says it. */
+  hits?: { times: readonly number[]; of: number }
   damage?: number
   /** Of the combo's damage, 0 to 1. */
   share?: number
@@ -544,14 +559,6 @@ function framesAtEnd(entry: SkillEntry): number | undefined {
   return entry.whole ?? entry.end ?? entry.frames ?? undefined
 }
 
-/** The steps of a sequence; `~X` marks a wait before X. */
-export function parseSeq(seq: string): { skill: string; wait: boolean }[] {
-  return seq
-    .split(/\s+/)
-    .filter((step) => step !== '' && step !== '~')
-    .map((step) => ({ skill: step.replace(/^~/, ''), wait: step.startsWith('~') }))
-}
-
 /** Whether the link from `a` to `b` was seen in footage. */
 function seen(data: SkillDataFile, a: string, b: string): boolean {
   return data.pairs.strong.includes(`${a} ${b}`) || data.pairs.any_after.includes(a)
@@ -613,6 +620,8 @@ export function footageSource(
       const named = after.includes(before) || after.includes(parts[before] ?? before)
       return named ? undefined : { kind: 'entry', skill, before }
     },
+    // The footage does not say when the hits land.
+    leaves: () => [],
     before: (skill, _from, next) => ending(skill, framesBefore(skillData, skill, next), next),
     inFull: (skill) => ending(skill, skills[skill] && framesInFull(skills[skill])),
     atEnd: (skill) => ending(skill, skills[skill] && framesAtEnd(skills[skill])),
@@ -781,6 +790,8 @@ export type Begun = {
   speed: number
   /** What the use before led into. */
   from?: string
+  /** The hits it lands before the next skill, when it is left early (decision 0067). */
+  hits?: number
 }
 
 /** How a step follows the use before it. */
@@ -1059,7 +1070,7 @@ export function rulesOf(
     if (prev) {
       use = afterWait
         ? source.inFull(prev.skill, prev.from)
-        : source.before(prev.skill, prev.from, skill)
+        : source.before(prev.skill, prev.from, skill, prev.hits)
       if (use === undefined) {
         return { broken: { kind: afterWait ? 'wait' : 'exit', skill, before: prev.skill } }
       }
@@ -1218,7 +1229,7 @@ function score(
     const firstUse = new Map<string, number>()
     for (const [j, i] of timedAt.entries()) {
       const prev = walked[j - 1]
-      const begun = prev && { ...prev, skill: sequence[prev.i].skill }
+      const begun = prev && { ...prev, skill: sequence[prev.i].skill, hits: sequence[prev.i].hits }
       const next = rules.follow(lastUse, begun, sequence[i], first)
       if ('broken' in next) {
         return { walked, broken: { step: i + 1, ...next.broken }, lastUse, firstUse }
@@ -1250,7 +1261,7 @@ function score(
     const rule = source.entryBreak(firstStep.skill, lastSkill, firstStep.wait)
     const use = firstStep.wait
       ? source.inFull(lastSkill, last.from)
-      : source.before(lastSkill, last.from, firstStep.skill)
+      : source.before(lastSkill, last.from, firstStep.skill, sequence[last.i].hits)
     if (rule) return { problem: { step: first.i + 1, ...rule }, structural: true, wait: 0 }
     if (use === undefined) {
       const problem: ComboBreak = {
@@ -1474,7 +1485,7 @@ function score(
           ? inFull
           : next.wait
             ? source.inFull(step.skill, undefined)
-            : source.before(step.skill, undefined, next.skill)
+            : source.before(step.skill, undefined, next.skill, step.hits)
       return {
         skill: step.skill,
         state: 'not-counted',
@@ -1498,6 +1509,9 @@ function score(
       seconds,
       full: inFull === undefined ? undefined : toSeconds(inFull, w.speed),
       gain: plain > 0 ? damages[n] / plain - 1 : 0,
+      ...(use.hits && {
+        hits: { times: use.hits.times(w.speed).map((time) => time / FRAME_RATE), of: use.hits.of },
+      }),
       damage: damages[n],
       share: damage ? damages[n] / damage : undefined,
       ...stepBuffs[n],

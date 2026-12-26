@@ -24,6 +24,8 @@ export type GeneratorSettings = {
   style: Style
   start: StartFrom
   end: EndSetting
+  /** Skills may be left before their first hit, only for a buff (decision 0067, point 4). */
+  noHits: boolean
   /** Whether the block "Suggestions" is open, for every class. */
   suggestions: boolean
   /** By the folder of the class and spec, such as `ninja-succession`. */
@@ -36,6 +38,7 @@ export const DEFAULT_SETTINGS: GeneratorSettings = {
   style: 'most-damage',
   start: 'nothing',
   end: { kind: 'time', seconds: '10', damage: '2,000,000', monster: '' },
+  noHits: false,
   suggestions: true,
   excluded: {},
   picks: {},
@@ -87,7 +90,7 @@ export function readSettings(): GeneratorSettings {
     return DEFAULT_SETTINGS
   }
   if (!isRecord(stored)) return DEFAULT_SETTINGS
-  const { style, start, end, suggestions, excluded, picks } = stored
+  const { style, start, end, noHits, suggestions, excluded, picks } = stored
   return {
     style:
       typeof style === 'string' && Object.hasOwn(STYLE_WORTH, style)
@@ -95,6 +98,7 @@ export function readSettings(): GeneratorSettings {
         : DEFAULT_SETTINGS.style,
     start: start === 'builder' ? 'builder' : DEFAULT_SETTINGS.start,
     end: readEnd(end),
+    noHits: noHits === true,
     suggestions: suggestions !== false,
     excluded: Object.fromEntries(
       Object.entries(isRecord(excluded) ? excluded : {}).flatMap(([folder, one]) =>
