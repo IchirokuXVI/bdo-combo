@@ -89,5 +89,6 @@ Research findings are not specs. They live in
 | [0062](decisions/0062-no-time-margin.md) | No time margin on skill times, for now | accepted |
 | [0063](decisions/0063-builder-side-column-stays.md) | The combo builder keeps its parts in place: Buffs, Checks, "Allow waits" and Timeline always show | accepted |
 | [0064](decisions/0064-suggestions-and-the-combo-generator.md) | Suggestions and the combo generator: the styles, where a combo ends, excluded skills, which links | accepted |
+| [0065](decisions/0065-class-mechanics-in-a-combo.md) | Class mechanics (states, forms, ammo) count in a combo: one engine with a small part for each class, researched before it is built | accepted |
 
 Template: [decisions/TEMPLATE.md](decisions/TEMPLATE.md)
