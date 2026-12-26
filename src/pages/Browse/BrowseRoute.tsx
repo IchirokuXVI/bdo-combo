@@ -1,9 +1,10 @@
 import { useEffect, useMemo } from 'react'
 import { useNavigate, useSearchParams } from 'react-router'
-import { browseItems, NUMBER_CLASSES } from '../../data/browse.ts'
+import { browseItems, READY_MADE_CLASSES, READY_MADE_SPECS } from '../../data/browse.ts'
 import { layoutPageData } from '../../data/comboPage.ts'
 import { keepClass, shownClass } from '../../data/lastClass.ts'
 import { keepSearch } from '../../data/lastSearch.ts'
+import { useGameSkills } from '../../data/gameSkills.ts'
 import { saveShipped } from '../../data/savedActions.ts'
 import { useCharacters } from '../../data/foundCharacters.ts'
 import { pickable } from '../../data/knownCharacters.ts'
@@ -52,14 +53,15 @@ export function BrowseRoute() {
   const navigate = useNavigate()
   const { records } = useSaved()
   const characters = useCharacters(records)
-  // The icons of a class known by skill numbers come once its data is fetched.
-  const info = useSkillInfo(NUMBER_CLASSES)
+  // The icons and the figures come once the data of their classes is fetched.
+  const info = useSkillInfo(READY_MADE_CLASSES)
+  const game = useGameSkills(READY_MADE_SPECS)
   // The user's parameters: every card and the order by DPS follow them (decision 0058, point 10).
   const [parameters] = useParameters()
-  // `info` changes when it arrives: the items are worked out again with it.
+  // `info` and `game` change when they arrive: the items are worked out again with them.
   const items = useMemo(
-    () => (info >= 0 ? browseItems(COMBO_SOURCES, LAYOUTS, parameters) : []),
-    [info, parameters],
+    () => (info + game >= 0 ? browseItems(COMBO_SOURCES, LAYOUTS, parameters) : []),
+    [info, game, parameters],
   )
   const saved = useMemo(
     () =>

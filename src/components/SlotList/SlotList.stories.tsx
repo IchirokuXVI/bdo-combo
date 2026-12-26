@@ -1,5 +1,6 @@
 import { expect, fn } from 'storybook/test'
 import preview from '../../../.storybook/preview'
+import '../../data/ninjaLoaded.ts'
 import { comboPageData } from '../../data/comboPage.ts'
 import { layoutPageData } from '../../data/comboPage.ts'
 import { setSkill } from '../../data/layoutEditing.ts'
@@ -72,8 +73,8 @@ const changed = layoutPageData(c1.id, COMBO_SOURCES, {
   layouts: [
     {
       ...c1,
-      ...setSkill(c1, 'C1', 'RR'),
-      cd: setSkill(c1, 'C1', 'RR').cd.map((slot) =>
+      ...setSkill(c1, 'C1', '4724'),
+      cd: setSkill(c1, 'C1', '4724').cd.map((slot) =>
         slot.slot === 1 ? { ...slot, skill: null } : slot,
       ),
     },
@@ -88,7 +89,7 @@ export const Unlocked = meta.story({
     editing: { selected: 'C2', onPress: fn(), onPressKey: fn() },
   },
   play: async ({ args, canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole('button', { name: /^C1 Red Rain Also in slot C/ }))
+    await userEvent.click(canvas.getByRole('button', { name: /^C1 Prime: Red Rain Also in slot C/ }))
     await expect(args.editing!.onPress).toHaveBeenCalledWith('C1')
     await expect(canvas.getByRole('button', { name: /^C2 Choose a skill/ })).toBeVisible()
     await expect(canvas.queryByRole('button', { name: /^C4/ })).toBeNull()
@@ -96,9 +97,8 @@ export const Unlocked = meta.story({
 })
 
 /**
- * Story data: no skill has its icon. The code is drawn, and the button's
- * name says it before the skill's name. A skill number of a class with no
- * research is drawn the same way.
+ * Story data: no skill has its icon. The number is drawn, and the button's
+ * name says it before the skill's name.
  */
 export const UnlockedWithNoIcons = meta.story({
   name: 'Unlocked, skills with no icon',
@@ -112,15 +112,15 @@ export const UnlockedWithNoIcons = meta.story({
 
 /**
  * Story data: Red Rain has no name and no icon, as a skill number the table
- * of every skill does not have. Its code stands as its name, once: the box is
- * empty, and the button is "C1 RR Also in slot C17".
+ * of every skill does not have. Its number stands as its name, once: the box is
+ * empty, and the button is "C1 4724 Also in slot C17".
  */
 export const UnlockedWithNoName = meta.story({
   name: 'Unlocked, a skill with no name',
   args: {
     slots: changed.cooldownSlots.map((slot) =>
-      slot.skill?.code === 'RR'
-        ? { ...slot, skill: { ...slot.skill, name: 'RR', icon: undefined } }
+      slot.skill?.code === '4724'
+        ? { ...slot, skill: { ...slot.skill, name: '4724', icon: undefined } }
         : slot,
     ),
     editing: { onPress: fn(), onPressKey: fn() },

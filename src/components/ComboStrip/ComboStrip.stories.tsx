@@ -1,19 +1,14 @@
 import { useRef, useState } from 'react'
 import { expect, fn } from 'storybook/test'
 import preview from '../../../.storybook/preview'
-import combosFile from '../../../docs/research/ninja-succession/combos.json'
-import { stripSteps, researchedSkills } from '../../data/builderView.ts'
+import { stripSteps } from '../../data/builderView.ts'
 import { fromSeq, placeWaits, scoreBuilding } from '../../data/comboBuilder.ts'
-import { methodData } from '../../data/dpsMethod.ts'
-import { COMBO_SOURCES, type CombosFile } from '../../data/researchData.ts'
-import { NINJA_SUCCESSION_SKILLS } from '../../data/skillData.ts'
+import { FOOTAGE_DATA as data, FOOTAGE_SKILLS as skills } from '../../data/footageSamples.ts'
 import { SelectedSkillBar } from '../SelectedSkillBar/SelectedSkillBar.tsx'
 import { ComboStrip, type ComboStripProps, type StripDrag } from './ComboStrip.tsx'
 
 // The real steps, scored by the app (dps-method.md), with Melee AP +20 up
-// for 6 s as in mock 5.
-const data = methodData(NINJA_SUCCESSION_SKILLS, (combosFile as CombosFile).skills)
-const skills = researchedSkills(COMBO_SOURCES[0], data)
+// for 6 s as in mock 5, from the footage samples.
 function steps(seq: string, { loop = false, waits = false } = {}) {
   let built = fromSeq(seq)
   if (waits) built = placeWaits(built, loop, data, { effectsUp: { AP: 6 } })

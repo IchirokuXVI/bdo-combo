@@ -1,21 +1,18 @@
 import { useState } from 'react'
 import { expect, fn, waitFor } from 'storybook/test'
 import preview from '../../../.storybook/preview'
-import combosFile from '../../../docs/research/ninja-succession/combos.json'
-import { researchedSkills } from '../../data/builderView.ts'
 import { buildingOptions, fromSeq, placeWaits, scoreBuilt } from '../../data/comboBuilder.ts'
 import { methodOptions } from '../../data/comboFigures.ts'
 import { comboTimeline } from '../../data/comboTimeline.ts'
-import { methodData } from '../../data/dpsMethod.ts'
 import { defaultParameters } from '../../data/parameters.ts'
-import { sourceFor, type CombosFile } from '../../data/researchData.ts'
-import { NINJA_SUCCESSION_SKILLS } from '../../data/skillData.ts'
+import {
+  FOOTAGE_DATA as data,
+  FOOTAGE_SKILLS as skills,
+  FOOTAGE_SOURCE,
+} from '../../data/footageSamples.ts'
 import { ComboTimeline, type ComboTimelineProps } from './ComboTimeline.tsx'
 
-const file = combosFile as CombosFile
-const data = methodData(NINJA_SUCCESSION_SKILLS, file.skills, 'ninja-succession')
-const NINJA = { folder: 'ninja-succession', skills: file.skills }
-const skills = researchedSkills(sourceFor('Ninja', 'Succession'), data)
+const NINJA = { folder: FOOTAGE_SOURCE.folder, skills: FOOTAGE_SOURCE.file.skills }
 const C1 = 'BH1 M FB SS HA EM BS FC BM GC SF M ST CT DC MD SM FB RR M EM'
 
 /** The timeline of a combo at the parameters of a first visit, as the builder makes it. */

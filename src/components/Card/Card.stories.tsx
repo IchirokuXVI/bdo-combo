@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { expect } from 'storybook/test'
 import preview from '../../../.storybook/preview'
+import '../../data/ninjaLoaded.ts'
 import { characterLine } from '../../data/classLine.ts'
 import { browseItems, comboNumbers } from '../../data/browse.ts'
 import { Button } from '../Button/Button.tsx'
@@ -84,7 +85,7 @@ export const OnScreenNow = meta.story({
   },
 })
 
-/** C1's real figures, worked out by the app with the default parameters: 110,404 `%/s` over 9.16 s. */
+/** C1's real figures, worked out by the app with the default parameters: 95,917 `%/s` over 10.95 s. */
 export const ComboWithDpsAndDuration = meta.story({
   name: 'Combo with DPS and duration',
   args: { ...ComboWithLayout.input.args, numbers: c1.numbers },

@@ -1,13 +1,19 @@
 import { expect, fn } from 'storybook/test'
 import preview from '../../../.storybook/preview'
-import { comboPageData } from '../../data/comboPage.ts'
+import { SKILL_TABLE } from '../../data/ninjaLoaded.ts'
+import { LAYOUTS } from '../../data/researchData.ts'
 import { savedPageData } from '../../data/savedItems.ts'
-import { changeSlots, newLayout, type Making } from '../../data/savedRecords.ts'
+import { changeSlots, newLayout, saveLayout, type Making } from '../../data/savedRecords.ts'
 import { loadSkillTable } from '../../data/skillVersions.ts'
 import { SkillDialog } from './SkillDialog.tsx'
 
-// C1's layout and every Succession Ninja skill (layouts.json, combos.json).
-const layout = comboPageData('ninja-succession', 'C1')!.layout!
+// C1's layout, saved, and every Succession Ninja skill, as its page shows them.
+const c1 = LAYOUTS.layouts.find((one) => one.id === 'ninja-succession:c1')!
+const [copy] = saveLayout([], c1, { name: c1.name, characters: [] }, {
+  now: new Date('2026-12-22T10:00:00.000Z'),
+  newId: () => 'c1-copy',
+})
+const layout = savedPageData([copy], copy.id, undefined, SKILL_TABLE)!.layout!
 
 const meta = preview.meta({
   component: SkillDialog,
@@ -25,11 +31,11 @@ const meta = preview.meta({
 const make: Making = { now: new Date('2026-12-22T10:00:00.000Z'), newId: () => 'new-layout' }
 
 /**
- * A saved layout of a class the app has no research for, with one cooldown
+ * A saved layout of another class, with one cooldown
  * slot and one quick slot, as its page shows it: its skills come from the
  * table of every skill (skill-classes.json).
  */
-async function withNoResearch(className: string, spec: string) {
+async function ofClass(className: string, spec: string) {
   const layout = newLayout({ name: 'New layout', class: className, spec, characters: [] }, make)
   const slots = {
     cd: [{ slot: 0, skill: null, dx: -75, dy: -25 }],
@@ -39,7 +45,7 @@ async function withNoResearch(className: string, spec: string) {
   return savedPageData(records, layout.id, undefined, await loadSkillTable())!.layout!
 }
 
-/** Mock 30. Ankle Cutter has no icon: its code is drawn. */
+/** Mock 30: every skill of the class by name, with its icon. */
 export const CooldownSlot = meta.story({ name: 'Cooldown slot' })
 
 /** Mock 33: skills that do not fit a quickslot, such as Heart Aiming, are left out. */
@@ -53,22 +59,22 @@ export const NoSkills = meta.story({
 
 /**
  * Kunoichi, Awakening: every skill of the class by name, one row for each
- * skill, with its number where a researched skill has its icon.
+ * skill.
  */
-export const NoResearch = meta.story({
-  name: 'Class with no research',
-  loaders: [async () => ({ layout: await withNoResearch('Kunoichi', 'Awakening') })],
+export const AnotherClass = meta.story({
+  name: 'Another class',
+  loaders: [async () => ({ layout: await ofClass('Kunoichi', 'Awakening') })],
   render: (args, { loaded }) => (
     <SkillDialog {...args} slots={loaded.layout.slots} skills={loaded.layout.skills} />
   ),
 })
 
 /** The app does not know which of these skills fit a quick slot: it lists them all and says so. */
-export const NoResearchQuickSlot = meta.story({
-  name: 'Quick slot, class with no research',
+export const AnotherClassQuickSlot = meta.story({
+  name: 'Quick slot of another class',
   args: { slot: 'Q1' },
-  loaders: NoResearch.input.loaders,
-  render: NoResearch.input.render,
+  loaders: AnotherClass.input.loaders,
+  render: AnotherClass.input.render,
 })
 
 /** The table of every skill is not read yet. */
@@ -102,23 +108,23 @@ export const SearchAndChoose = meta.story({
     await expect(canvas.getByRole('status')).toHaveTextContent('No skill has "zzz" in its name.')
     await expect(height()).toBe(before)
     await userEvent.clear(search)
-    await userEvent.type(search, 'RAIN')
+    await userEvent.type(search, 'RED RAIN')
     await expect(canvas.getAllByRole('listitem')).toHaveLength(1)
-    await userEvent.click(canvas.getByRole('button', { name: /^Red Rain/ }))
-    await expect(args.onChoose).toHaveBeenCalledWith('RR')
+    await userEvent.click(canvas.getByRole('button', { name: /^Prime: Red Rain/ }))
+    await expect(args.onChoose).toHaveBeenCalledWith('4724')
   },
 })
 
 /**
- * A slot of a class with no research saves the skill's number, at the
+ * A slot saves the skill's number, at the
  * version and rank of its spec: for Ninja, Awakening, Black Moonlight is
  * Absolute: Black Moonlight, 3121 (app-screens.md, "Which skills a class and
  * spec has").
  */
 export const ChooseByName = meta.story({
-  name: 'Choose by name, class with no research',
-  loaders: [async () => ({ layout: await withNoResearch('Ninja', 'Awakening') })],
-  render: NoResearch.input.render,
+  name: 'Choose by name, another class',
+  loaders: [async () => ({ layout: await ofClass('Ninja', 'Awakening') })],
+  render: AnotherClass.input.render,
   play: async ({ args, canvas, userEvent }) => {
     await userEvent.type(canvas.getByRole('textbox', { name: 'Search skills' }), 'black moonlight')
     await expect(canvas.getAllByRole('listitem')).toHaveLength(1)

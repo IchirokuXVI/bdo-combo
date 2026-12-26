@@ -64,10 +64,7 @@ try {
     const game = gameSkills.loadedGameSkills(of)
     const data = gameMethod.methodDataOf({ ...source, ...of, game })
     if (!data) throw new Error(`No skill data for ${folder}`)
-    const researched = source.skillData !== undefined // Succession Ninja: codes, not numbers
-    const rows = researched
-      ? Object.entries(source.file.skills).map(([no, { name }]) => ({ no, name }))
-      : gameSkills.withoutIgnored(versions.classSkills(table, of.class, of.spec), game)
+    const rows = gameSkills.withoutIgnored(versions.classSkills(table, of.class, of.spec), game)
     const names = new Map(rows.map(({ no, name }) => [String(no), name]))
     for (const [no, { name }] of Object.entries(game?.skills ?? {})) if (!names.has(no)) names.set(no, name)
     const nameOf = (no) => names.get(no) ?? '?'
@@ -154,8 +151,6 @@ try {
       print(steps)
       const base = (no) => ` ${no} ${nameOf(no)}: files ${round(most(no))}, tooltip ${round(tooltip(no))}`
       console.log([...new Set(steps.map(({ skill }) => skill))].map(base).join('\n'))
-    } else if (researched) {
-      console.log('  has its own skills.json: not scanned')
     } else {
       for (const no of skills) {
         const skill = game.skills[no]
