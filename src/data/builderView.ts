@@ -210,6 +210,17 @@ export function checksWithNoData(steps: number): Check[] {
     : [{ title: 'Skills with no timings', text: noTimings(steps) }]
 }
 
+/** What to say of the skills of a combo that cannot be learned together (decision 0066). */
+export function notTogether(steps: readonly BuildStep[], skills: BuilderSkills): string[] {
+  const codes = new Set(steps.map(({ skill }) => skill))
+  return (skills.data?.source.choices ?? []).flatMap((choice) => {
+    const both = choice.filter((skill) => codes.has(skill))
+    return both.length < 2
+      ? []
+      : [`${listed(both.map(skills.nameOf))} cannot be learned together. Use only one of them.`]
+  })
+}
+
 /**
  * The rows of Checks (app-screens.md, "Loops and buffs"; decision 0063):
  * every buff, met or not; the timing, the loop and skills that cannot be
@@ -243,14 +254,8 @@ export function builderChecks(
   }
   const source = skills.data?.source
   const codes = steps.map(({ skill }) => skill)
-  for (const choice of source?.choices ?? []) {
-    const both = choice.filter((skill) => codes.includes(skill))
-    if (both.length < 2) continue
-    checks.push({
-      state: 'problem',
-      title: 'skills',
-      text: `${listed(both.map(skills.nameOf))} cannot be learned together. Use only one of them.`,
-    })
+  for (const text of notTogether(steps, skills)) {
+    checks.push({ state: 'problem', title: 'skills', text })
   }
   const effects = source?.effects(codes) ?? []
   // A buff given only by skills with no time has no row: they are left out of every check.

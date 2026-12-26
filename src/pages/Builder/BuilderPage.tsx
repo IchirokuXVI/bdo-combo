@@ -46,6 +46,7 @@ import {
   buffName,
   builderChecks,
   checksWithNoData,
+  notTogether,
   effectName,
   givesText,
   pickListRows,
@@ -384,8 +385,10 @@ export function BuilderPage({
   const grey =
     result?.break !== undefined &&
     !(result.break.kind === 'last' && result.break.step === steps.length)
+  // Skills that cannot be learned together: like grey ones, to fix before anything is added.
+  const apart = useMemo(() => (skills ? notTogether(steps, skills) : []), [steps, skills])
   const asks =
-    tab === 'combo' && settings.suggestions && steps.length > 0 && !kept.loop && !grey
+    tab === 'combo' && settings.suggestions && !kept.loop && !grey && apart.length === 0
   const request: SuggestRequest | undefined = useMemo(
     () =>
       asks && data && picks
@@ -419,7 +422,7 @@ export function BuilderPage({
   )
   const { now: bestNow, found, failed } = useSuggestions(request, suggest)
   const itemOf = useMemo(() => {
-    if (!skills || !data || !result) return undefined
+    if (!skills || !data) return undefined
     return (suggestion: Parameters<typeof suggestionItem>[0]) =>
       suggestionItem(
         suggestion,
@@ -463,19 +466,15 @@ export function BuilderPage({
         text: 'A loop ends where it starts, and suggestions do not plan for that. Turn Loop off to see them.',
       }
     }
-    if (steps.length === 0) {
-      return {
-        kind: 'none',
-        title: 'Add a first skill',
-        text: 'Suggestions follow what the combo already has.',
-      }
-    }
     if (grey) {
       return {
         kind: 'none',
         title: 'Fix the grey skills first',
         text: 'Suggestions need the time at which the combo ends.',
       }
+    }
+    if (apart.length > 0) {
+      return { kind: 'none', title: 'Fix the skills of the combo first', text: apart.join(' ') }
     }
     if (failed) {
       return {
@@ -485,6 +484,13 @@ export function BuilderPage({
       }
     }
     if (!suggestionItems) return { kind: 'working', text: 'Looking 4 s ahead', now: nowItem }
+    if (suggestionItems.length === 0 && steps.length === 0) {
+      return {
+        kind: 'none',
+        title: 'No skill to start with',
+        text: 'Every skill with a time is excluded.',
+      }
+    }
     if (suggestionItems.length === 0) {
       return {
         kind: 'none',
@@ -825,6 +831,7 @@ export function BuilderPage({
               style={settings.style}
               onStyle={(style) => changeSettings({ ...settings, style })}
               state={suggestions}
+              starts={steps.length === 0}
               excluded={skills ? excludedOnes.map((one) => excludedItem(one, skills)) : []}
               excludedStrings={excludedOnes.some(({ pick }) => pick.kind === 'string')}
               estimated={data?.source.estimated}

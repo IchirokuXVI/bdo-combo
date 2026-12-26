@@ -453,6 +453,7 @@ until the owner accepts the build.
 |---|---|
 | Rows | up to 5. First the best over the next 4 s, or the rest of the sequence the user began; then the best right now, the one that renews the buff that ends first, and the next best. One that is two of these is there once, with both labels: "Best over the next 4 s, and best right now" |
 | A row | its icons and name; in bold why it is there; then facts of the score: "Renews the DP debuff and Melee AP +20", "Adds a wait of 1.4 s". With none of these, its input, or "4 skills" for a string. Then the icons of what follows |
+| An empty combo | the same rows, for what to start with: "Start with" in place of "Add next", "Best over the first 4 s" in place of "Best over the next 4 s" ([decision 0068](decisions/0068-suggestions-to-start-a-combo.md)) |
 | "Sequence" and "DPS" | how much longer the whole sequence makes the combo; the DPS of the combo at the end of the 4 s when the sequence is followed. On a phone only the DPS |
 | A press on a row | adds that skill or string only. The rest of its sequence is then first, "Next in the sequence you started", while its skills are added in order, from any list. Another change, or Undo, ends it |
 | Details of a row | each skill with its input and time, what the sequence adds, the DPS the combo then has (the figures the panel shows once it is added), "Add Fatal Blow", "Add all 4" (one change: one Undo takes it back) and "Do not suggest again" |
@@ -467,9 +468,10 @@ until the owner accepts the build.
 
 | No rows because | Text |
 |---|---|
-| the combo is empty | "Add a first skill", "Suggestions follow what the combo already has." |
+| the combo is empty, and every skill with a time is excluded | "No skill to start with", "Every skill with a time is excluded." |
 | Loop is on | "Not available with Loop on", "A loop ends where it starts, and suggestions do not plan for that. Turn Loop off to see them." |
 | a skill is grey | "Fix the grey skills first", "Suggestions need the time at which the combo ends." |
+| two of its skills cannot be learned together | "Fix the skills of the combo first", then what Checks says: "Ghost Slash and Ghost Claw cannot be learned together. Use only one of them." ([decision 0068](decisions/0068-suggestions-to-start-a-combo.md)) |
 | nothing can follow | "No skill can follow Ghost Claw now", "Everything is on cooldown or excluded. Turn on Allow waits to see what comes next."; the last sentence only while it is off |
 | the class has no times | "No suggestions for this class yet", "Its skills have no times, so the app cannot tell what comes next." While its files are on their way: "Loading the skills of Kunoichi, Awakening" |
 | the search failed | "The suggestions could not be worked out", "Change the combo, or reload the page, to try again." |
