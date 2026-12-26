@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { expect, fn } from 'storybook/test'
 import preview from '../../../.storybook/preview'
+import { SelectField } from '../SelectField/SelectField.tsx'
 import { Disclosure, type DisclosureProps } from './Disclosure.tsx'
 
 function Controlled({ open: first, onChange, ...props }: DisclosureProps) {
@@ -44,6 +45,29 @@ export const Closed = meta.story({
 })
 
 export const Open = meta.story({ args: { open: true } })
+
+/** A part of its own on the page, with a setting at the end of its row that does not close it. */
+export const WithControls = meta.story({
+  args: {
+    title: 'Suggestions',
+    note: undefined,
+    open: true,
+    plain: true,
+    controls: (
+      <SelectField
+        label="Style"
+        beside="always"
+        options={[
+          { value: 'most-damage', label: 'Most damage' },
+          { value: 'low-apm', label: 'Low APM' },
+        ]}
+        value="most-damage"
+        onChange={() => {}}
+      />
+    ),
+    children: <p>Add a first skill</p>,
+  },
+})
 
 /** The note wraps beside the title. */
 export const Phone = Open.extend({ globals: { viewport: { value: 'phone' } } })

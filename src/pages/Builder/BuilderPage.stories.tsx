@@ -839,3 +839,84 @@ export const DamageShownOnAPhone = meta.story({
   globals: { viewport: { value: 'phone' } },
   args: { initial: ninja(C1_SEQ, { up: false }), parameters: typedAndChosen() },
 })
+
+/** The combo of mock 144. */
+const MOCK_144 = 'BH1 M FB SS HA EM BS FC BM GC'
+/** Where a part is on the page, however far it is scrolled. */
+const topOf = (part: HTMLElement) => part.getBoundingClientRect().top + window.scrollY
+
+/**
+ * Mocks 144 and 146: adding a suggestion adds its first skill and keeps the
+ * rest of its sequence first. "Add all" is one change, which one Undo takes
+ * back. Nothing under the suggestions
+ * moves.
+ */
+export const AddSuggestions = meta.story({
+  name: 'Add suggestions',
+  args: { initial: ninja(MOCK_144, { up: false }) },
+  play: async ({ args, canvas, userEvent }) => {
+    const steps = () => canvas.getByRole('list', { name: 'Skills of the combo' }).children.length
+    const lists = canvas.getByRole('heading', { name: 'Strings' })
+    const top = topOf(lists)
+    const [first] = await canvas.findAllByRole('button', { name: /Best over the next 4 s/ })
+    await expect(topOf(lists)).toBe(top)
+
+    await userEvent.click(first)
+    await expect(steps()).toBe(11)
+    await canvas.findByRole('button', { name: /Next in the sequence you started/ })
+    await expect(topOf(lists)).toBe(top)
+
+    await userEvent.click(canvas.getAllByRole('button', { name: /^Show what follows/ })[0])
+    await userEvent.click(canvas.getByRole('button', { name: 'Add all 3' }))
+    await expect(steps()).toBe(14)
+    await expect(args.onKeep).toHaveBeenCalled()
+    await userEvent.click(canvas.getByRole('button', { name: 'Undo' }))
+    await expect(steps()).toBe(11)
+  },
+})
+
+/** "Do not suggest again" takes a skill out, for this class, until "Suggest again". */
+export const DoNotSuggestAgain = meta.story({
+  name: 'Do not suggest again',
+  args: { initial: ninja(MOCK_144, { up: false }), onSettings: fn() },
+  play: async ({ args, canvas, userEvent }) => {
+    const best = await canvas.findByRole('button', { name: /Best right now/ })
+    const name = /^Add (.+?) Best/.exec(best.textContent)![1]
+    await canvas.findByRole('button', { name: /Best over the next 4 s/ })
+    await userEvent.click(canvas.getByRole('button', { name: `Show what follows ${name}` }))
+    await userEvent.click(canvas.getByRole('button', { name: 'Do not suggest again' }))
+    await expect(args.onSettings).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        excluded: { 'ninja-succession': expect.objectContaining({ added: [expect.any(String)] }) },
+      }),
+    )
+    const excluded = await canvas.findByRole('button', { name: /excluded skill/ })
+    await expect(canvas.queryByRole('button', { name: `Show what follows ${name}` })).toBeNull()
+
+    await userEvent.click(excluded)
+    await userEvent.click(canvas.getByRole('button', { name: `Suggest again: ${name}` }))
+    await canvas.findByRole('button', { name: `Show what follows ${name}` })
+  },
+})
+
+/** A loop has no suggestions, and says so in their place. */
+export const NoSuggestionsForALoop = meta.story({
+  name: 'No suggestions for a loop',
+  args: { initial: ninja(MOCK_144, { up: false }) },
+  play: async ({ canvas, userEvent }) => {
+    const lists = canvas.getByRole('heading', { name: 'Strings' })
+    const top = topOf(lists)
+    await canvas.findByRole('button', { name: /Best over the next 4 s/ })
+    await userEvent.click(canvas.getByRole('switch', { name: 'Loop' }))
+    await expect(canvas.getByText('Not available with Loop on')).toBeVisible()
+    await expect(canvas.queryByRole('button', { name: /Best over the next 4 s/ })).toBeNull()
+    await expect(topOf(lists)).toBe(top)
+  },
+})
+
+/** Mock 152: on a phone, before the lists. */
+export const SuggestionsOnAPhone = meta.story({
+  name: 'Suggestions on a phone',
+  args: { initial: ninja(MOCK_144, { up: false }) },
+  globals: { viewport: { value: 'phone' } },
+})

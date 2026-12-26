@@ -8,6 +8,7 @@ import {
 } from '../../data/builderKept.ts'
 import { hasUnsavedChanges, openedCombo } from '../../data/builtCombo.ts'
 import { keepTimelineOpen, readTimelineOpen } from '../../data/comboTimeline.ts'
+import { keepSettings, readSettings } from '../../data/generatorKept.ts'
 import { useCharacters } from '../../data/foundCharacters.ts'
 import { pickable } from '../../data/knownCharacters.ts'
 import { saveBuiltCombo } from '../../data/savedActions.ts'
@@ -33,6 +34,7 @@ export function BuilderRoute() {
   const onParameters = useMatch(PARAMETERS) !== null
   const [parameters, keepParameters] = useParameters()
   const [timelineOpen] = useState(readTimelineOpen)
+  const [settings] = useState(readSettings)
   const { records } = useSaved()
   const known = useCharacters(records)
   const [initial] = useState(() => {
@@ -55,6 +57,8 @@ export function BuilderRoute() {
       onTab={(tab) => navigate(tab === 'parameters' ? PARAMETERS : COMBO)}
       timelineOpen={timelineOpen}
       onTimeline={keepTimelineOpen}
+      settings={settings}
+      onSettings={keepSettings}
       saving={{
         characters: pickable(known),
         opened: (from) => openedCombo(from, records),

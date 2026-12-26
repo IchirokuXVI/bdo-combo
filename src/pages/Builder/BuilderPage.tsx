@@ -25,10 +25,22 @@ import { SelectField } from '../../components/SelectField/SelectField.tsx'
 import { SelectedSkillBar } from '../../components/SelectedSkillBar/SelectedSkillBar.tsx'
 import { SkillIcon } from '../../components/SkillIcon/SkillIcon.tsx'
 import { StableLabel } from '../../components/StableLabel/StableLabel.tsx'
+import { Suggestions, type SuggestionsState } from '../../components/Suggestions/Suggestions.tsx'
 import { Tabs } from '../../components/Tabs/Tabs.tsx'
 import { TextField } from '../../components/TextField/TextField.tsx'
 import { Toggle } from '../../components/Toggle/Toggle.tsx'
 import { emptyBuilder, type KeptBuilder } from '../../data/builderKept.ts'
+import {
+  DEFAULT_EXCLUSIONS,
+  exclude,
+  excludedSkills,
+  suggestAgain,
+  type Exclusions,
+} from '../../data/comboSearch.ts'
+import { DEFAULT_SETTINGS, type GeneratorSettings } from '../../data/generatorKept.ts'
+import { SEARCH, type Suggest } from '../../data/searchWorkers.ts'
+import { excludedItem, suggestionItem } from '../../data/suggestionView.ts'
+import { useSuggestions, type SuggestRequest } from '../../data/useSuggestions.ts'
 import {
   breakMessage,
   buffName,
@@ -74,7 +86,13 @@ import {
 } from '../../data/comboFigures.ts'
 import { comboTimeline } from '../../data/comboTimeline.ts'
 import { methodDataOf } from '../../data/gameMethod.ts'
-import { specFolder, specKey, useGameSkills, withoutIgnored } from '../../data/gameSkills.ts'
+import {
+  hasGameSkills,
+  specFolder,
+  specKey,
+  useGameSkills,
+  withoutIgnored,
+} from '../../data/gameSkills.ts'
 import { stepNames, type Parameters as UserParameters } from '../../data/parameters.ts'
 import { sourceFor, type ComboSource } from '../../data/researchData.ts'
 import { useSkillInfo } from '../../data/skillInfo.ts'
@@ -136,6 +154,12 @@ export type BuilderPageProps = {
   timelineOpen?: boolean
   /** Called when the user opens or closes the timeline. */
   onTimeline?: (open: boolean) => void
+  /** The style, the excluded skills, and whether the suggestions are open. The route keeps them. */
+  settings?: GeneratorSettings
+  /** Called with the settings as they are after each change. */
+  onSettings?: (settings: GeneratorSettings) => void
+  /** Finds what to add next: the app's workers, unless a story gives its own. */
+  suggest?: Suggest
   /** Where the classes with research are. */
   sources?: readonly ComboSource[]
   /** The table of every skill, for a class without research. */
@@ -145,6 +169,7 @@ export type BuilderPageProps = {
 const classValue = (of: ClassSpec) => `${of.class}|${of.spec}`
 const className = (of: ClassSpec) => `${of.class}, ${of.spec}`
 const NO_STEPS: readonly BuildStep[] = []
+const NO_REST: readonly string[] = []
 const NO_CLASSES: readonly string[] = []
 const NO_SKILLS: ScoredClass['skills'] = {}
 const CLASS_OPTIONS = CLASS_SPECS.map((of) => ({
@@ -203,6 +228,9 @@ export function BuilderPage({
   onTab,
   timelineOpen: firstOpen = false,
   onTimeline,
+  settings: firstSettings = DEFAULT_SETTINGS,
+  onSettings,
+  suggest = SEARCH.suggest,
   sources,
   loadTable = loadSkillTable,
 }: BuilderPageProps) {
@@ -217,6 +245,9 @@ export function BuilderPage({
   const [table, setTable] = useState<SkillTable>()
   const [justSaved, setJustSaved] = useState(false)
   const [timelineOpen, setTimelineOpen] = useState(firstOpen)
+  const [settings, setSettings] = useState(firstSettings)
+  // What is left of the sequence of a suggestion after its first skill was added.
+  const [rest, setRest] = useState(NO_REST)
   const [naming, setNaming] = useState(false)
   const [notSaved, setNotSaved] = useState<NotSavedReason>()
   const removeRef = useRef<HTMLSpanElement>(null)
@@ -241,12 +272,18 @@ export function BuilderPage({
   }, [])
   const saveReasonId = useId()
 
-  const source = sourceFor(kept.class, kept.spec, sources)
-  const researched = source.folder !== ''
+  const looked = sourceFor(kept.class, kept.spec, sources)
+  const researched = looked.folder !== ''
   // A class without research: what its tooltips say, once it is fetched.
   useSkillInfo(researched ? NO_CLASSES : [kept.class])
   // Its times, from the game's files (decision 0049), once they are fetched.
   useGameSkills(researched ? NO_CLASSES : [specKey(kept)])
+  // Such a class gets a new source each time: the same one is used until a file arrives.
+  const { info, game } = looked
+  const source = useMemo(
+    () => ({ ...sourceFor(kept.class, kept.spec, sources), info, game }),
+    [kept.class, kept.spec, sources, info, game],
+  )
   const data = methodDataOf(source)
 
   // The table is large: it is loaded only for a class without research.
@@ -262,7 +299,6 @@ export function BuilderPage({
   }, [researched, table, loadTable])
 
   // Without the skills the game's files ignore (decision 0056): the skill the game uses instead.
-  const game = source.game
   const tableSkills = useMemo(
     () =>
       !researched && table
@@ -324,10 +360,14 @@ export function BuilderPage({
   // With the user's parameters. When their attack speed is too fast, the
   // figures and the steps are those at the highest speed that works
   // (decision 0058, point 15).
-  const scored =
-    data && steps.length > 0
-      ? scoreBuilt(steps, kept.loop, data, parameters, of, extra)
-      : undefined
+  // The same object until something changes: the suggestions are asked for again when it does.
+  const scored = useMemo(
+    () =>
+      data && steps.length > 0
+        ? scoreBuilt(steps, kept.loop, data, parameters, of, extra)
+        : undefined,
+    [steps, kept.loop, data, parameters, of, extra],
+  )
   const result = scored?.result
   // The lists and the written waits, at the attack speed of the figures shown.
   const options = useMemo(
@@ -336,11 +376,134 @@ export function BuilderPage({
   )
   const nameOf = (code: string) => skills?.nameOf(code) ?? code
 
+  const picks = useMemo(() => (singles ? [...strings, ...singles] : undefined), [strings, singles])
+  const exclusions = settings.excluded[folder] ?? DEFAULT_EXCLUSIONS
+  // The steps after a break are grey. A last skill that cannot end a combo is so only until one follows.
+  const grey =
+    result?.break !== undefined &&
+    !(result.break.kind === 'last' && result.break.step === steps.length)
+  const asks =
+    tab === 'combo' && settings.suggestions && steps.length > 0 && !kept.loop && !grey
+  const request: SuggestRequest | undefined = useMemo(
+    () =>
+      asks && data && picks
+        ? {
+            of: { class: kept.class, spec: kept.spec },
+            input: {
+              steps,
+              picks,
+              rest,
+              waits: kept.waits,
+              style: settings.style,
+              excluded: new Set(excludedSkills(exclusions, picks.map(({ id }) => id), data)),
+              data,
+              options,
+            },
+          }
+        : undefined,
+    [
+      asks,
+      data,
+      picks,
+      kept.class,
+      kept.spec,
+      kept.waits,
+      steps,
+      rest,
+      settings.style,
+      exclusions,
+      options,
+    ],
+  )
+  const { now: bestNow, found, failed } = useSuggestions(request, suggest)
+  const itemOf = useMemo(() => {
+    if (!skills || !data || !result) return undefined
+    return (suggestion: Parameters<typeof suggestionItem>[0]) =>
+      suggestionItem(
+        suggestion,
+        steps,
+        result,
+        { ...skills, data },
+        (next) => scoreBuilt(next, false, data, parameters, of, extra).result,
+      )
+  }, [skills, data, result, steps, parameters, of, extra])
+  const suggestionItems = useMemo(
+    () => (itemOf && found ? found.rows.map(itemOf) : undefined),
+    [itemOf, found],
+  )
+  const nowItem = useMemo(() => (itemOf && bestNow ? itemOf(bestNow) : undefined), [itemOf, bestNow])
+
+  function changeSettings(next: GeneratorSettings) {
+    setSettings(next)
+    onSettings?.(next)
+  }
+
+  const changeExclusions = (next: Exclusions) =>
+    changeSettings({ ...settings, excluded: { ...settings.excluded, [folder]: next } })
+
+  /** What the block "Suggestions" shows: its rows, or why it has none. */
+  function suggestionsState(): SuggestionsState {
+    // The files of the class are still on their way.
+    if (!skills || (!data && hasGameSkills(kept))) {
+      return { kind: 'working', text: `Loading the skills of ${className(kept)}` }
+    }
+    if (!data) {
+      return {
+        kind: 'none',
+        title: 'No suggestions for this class yet',
+        text: 'Its skills have no times, so the app cannot tell what comes next.',
+      }
+    }
+    if (kept.loop) {
+      return {
+        kind: 'none',
+        title: 'Not available with Loop on',
+        text: 'A loop ends where it starts, and suggestions do not plan for that. Turn Loop off to see them.',
+      }
+    }
+    if (steps.length === 0) {
+      return {
+        kind: 'none',
+        title: 'Add a first skill',
+        text: 'Suggestions follow what the combo already has.',
+      }
+    }
+    if (grey) {
+      return {
+        kind: 'none',
+        title: 'Fix the grey skills first',
+        text: 'Suggestions need the time at which the combo ends.',
+      }
+    }
+    if (failed) {
+      return {
+        kind: 'none',
+        title: 'The suggestions could not be worked out',
+        text: 'Change the combo, or reload the page, to try again.',
+      }
+    }
+    if (!suggestionItems) return { kind: 'working', text: 'Looking 4 s ahead', now: nowItem }
+    if (suggestionItems.length === 0) {
+      return {
+        kind: 'none',
+        title: `No skill can follow ${nameOf(steps.at(-1)!.skill)} now`,
+        text: `Everything is on cooldown or excluded.${kept.waits ? '' : ' Turn on Allow waits to see what comes next.'}`,
+      }
+    }
+    return { kind: 'found', items: suggestionItems }
+  }
+
   /**
    * One change of the combo, which Undo takes back. With "Allow waits" on,
    * the waits are written after it, unless it removed one.
    */
-  function change(next: Snapshot, said: string, select?: number, place = true) {
+  function change(
+    next: Snapshot,
+    said: string,
+    select?: number,
+    place = true,
+    left: readonly string[] = NO_REST,
+  ) {
     let placed = next.steps
     const nextExtra = builderExtra(kept.bonus, kept.effectsUp, next.loop)
     if (place && next.waits && data) {
@@ -352,6 +515,7 @@ export function BuilderPage({
     setHistory((now) => [...now, { steps, loop: kept.loop, waits: kept.waits }])
     setKept((now) => ({ ...now, ...next, steps: placed }))
     setSelected(select)
+    setRest(left)
     setJustSaved(false)
     setNotSaved(undefined)
     // The first wait the builder wrote for this change (mock 63).
@@ -379,10 +543,20 @@ export function BuilderPage({
     ...changed,
   })
 
-  function add(id: string) {
-    const pick = [...strings, ...(singles ?? [])].find((one) => one.id === id)
+  /** `sequence`: the skills of a suggestion, those of the pick first. */
+  function add(id: string, sequence: readonly string[] = rest) {
+    const pick = picks?.find((one) => one.id === id)
     if (!pick) return
-    change(snapshot({ steps: addSkills(steps, pick.skills) }), `${pick.name} added`, selected)
+    // The rest of a sequence stays the first suggestion while its skills are added, from any list.
+    const goesOn = pick.skills.every((skill, i) => skill === sequence[i])
+    const left = goesOn ? sequence.slice(pick.skills.length) : NO_REST
+    const next = snapshot({ steps: addSkills(steps, pick.skills) })
+    change(next, `${pick.name} added`, selected, true, left)
+  }
+
+  /** "Add all 4": one change, which one Undo takes back. */
+  function addAll(all: readonly string[]) {
+    change(snapshot({ steps: addSkills(steps, all) }), `${all.length} skills added`, selected)
   }
 
   function move(from: number, to: number) {
@@ -402,6 +576,7 @@ export function BuilderPage({
     setHistory((now) => now.slice(0, -1))
     setKept((now) => ({ ...now, ...last }))
     setSelected(undefined)
+    setRest(NO_REST)
     setNotice(undefined)
     setJustSaved(false)
     setNotSaved(undefined)
@@ -440,6 +615,7 @@ export function BuilderPage({
     setKept((now) => ({ ...emptyBuilder(of), loop: now.loop, bonus: now.bonus }))
     setHistory([])
     setSelected(undefined)
+    setRest(NO_REST)
     setNotice(undefined)
     setJustSaved(false)
     setNotSaved(undefined)
@@ -563,6 +739,13 @@ export function BuilderPage({
     return undefined
   }
 
+  const suggestions = suggestionsState()
+  const sequenceOf = (id: string) =>
+    [...(suggestionItems ?? []), ...(nowItem ? [nowItem] : [])]
+      .find((item) => item.id === id)
+      ?.sequence.map(({ code }) => code)
+  const excludedOnes = found && skills ? found.excluded : []
+
   const comboTab = (
     <>
       <section aria-label="Steps of your combo" className={styles.combo}>
@@ -633,6 +816,22 @@ export function BuilderPage({
       </section>
       <div className={styles.columns}>
         <div className={styles.lists}>
+          <div className={styles.suggestions}>
+            <Suggestions
+              open={settings.suggestions}
+              onOpen={(suggestions) => changeSettings({ ...settings, suggestions })}
+              style={settings.style}
+              onStyle={(style) => changeSettings({ ...settings, style })}
+              state={suggestions}
+              excluded={skills ? excludedOnes.map((one) => excludedItem(one, skills)) : []}
+              excludedStrings={excludedOnes.some(({ pick }) => pick.kind === 'string')}
+              estimated={data?.source.estimated}
+              onAdd={(id) => add(id, sequenceOf(id))}
+              onAddAll={(id) => addAll(sequenceOf(id) ?? [])}
+              onExclude={(id) => changeExclusions(exclude(exclusions, id))}
+              onSuggestAgain={(id) => changeExclusions(suggestAgain(exclusions, id))}
+            />
+          </div>
           <div className={styles.search}>
             <TextField
               label={researched ? 'Search strings and skills' : 'Search skills'}

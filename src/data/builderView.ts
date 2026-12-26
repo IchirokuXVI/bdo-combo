@@ -135,6 +135,12 @@ export function restartStep(result: ComboResult | undefined, loop: boolean): num
   return at < 0 ? undefined : at
 }
 
+/** The input of a skill, from its data or its tooltip. */
+export function inputOf(code: string, skills: BuilderSkills): string | undefined {
+  const input = skills.data?.source.input(code) ?? skills.infoOf?.(code)?.input
+  return input && written(input)
+}
+
 /** The rows of the lists, as `PickList` shows them (app-screens.md, "The lists"). */
 export function pickListRows(
   building: Building,
@@ -146,8 +152,8 @@ export function pickListRows(
     const icons = pick.skills.map((code) => ({ code, src: skills.iconOf(code) }))
     if (!skills.data) {
       // No time to show: the tooltip's input, as for a skill with timings.
-      const input = pick.kind === 'skill' ? skills.infoOf?.(pick.id)?.input : undefined
-      return { id: pick.id, name: pick.name, icons, line: input && written(input), available: true }
+      const line = pick.kind === 'skill' ? inputOf(pick.id, skills) : undefined
+      return { id: pick.id, name: pick.name, icons, line, available: true }
     }
     const row = pickRow(building, pick, skills.data, options)
     let line: string | undefined
@@ -155,8 +161,7 @@ export function pickListRows(
     else if (row.wait !== undefined) line = `Adds a wait of ${tenths(row.wait)} s`
     else if (pick.kind === 'string') line = `${pick.skills.length} skills`
     else {
-      const input = skills.data.source.input(pick.id) ?? skills.infoOf?.(pick.id)?.input
-      line = input && written(input)
+      line = inputOf(pick.id, skills)
       if (row.fasterAfter) {
         const faster = `Faster after ${skills.nameOf(row.fasterAfter)}`
         line = line ? `${line}. ${faster}` : faster

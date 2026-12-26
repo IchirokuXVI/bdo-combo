@@ -126,7 +126,8 @@ the card. Screen 138 is not a page of the app: it collects the states, with
 the details of the warning icon open. "42–72%" and "42–100%" are examples.
 
 Screens 144 to 153 are the suggestions of the combo builder and its generator,
-approved by the owner on 2026-12-26 and not built yet. Screen 144 is the Combo
+approved by the owner on 2026-12-26. The suggestions (144, 145, 146, 152) are
+built and wait for the owner's acceptance; the generator is not built yet. Screen 144 is the Combo
 tab with the suggestions (point at one to see what follows it), 145 the same
 with one open, 152 the same on a phone. Screens 147 to 150 are the Generator
 tab: before a search, with combos of 10 s, until a monster dies, and from the
