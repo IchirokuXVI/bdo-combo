@@ -8,7 +8,7 @@ Where the design and a spec disagree, the spec wins.
 ## Reading it
 
 - **To look at it:** open a page in a browser. Make the window 1440 px wide,
-  390 for the phone pages (15, 16, 25, 50, 51, 52, 59, 68, 72, 75, 95, 96, 97, 103, 136, 139, 143, 152, 153), 844 x 390 for page 26,
+  390 for the phone pages (15, 16, 25, 50, 51, 52, 59, 68, 72, 75, 95, 96, 97, 103, 136, 139, 143, 152, 153, 156, 157, 158), 844 x 390 for page 26,
   or 1920 for pages 78 to 82.
 - **To build from it:** read the page's HTML. Spacing and layout are in the
   styles; shared values are in
@@ -17,7 +17,7 @@ Where the design and a spec disagree, the spec wins.
   ([ui-workflow.md](../../specs/ui-workflow.md)).
 
 The pages are still: buttons do nothing, except a few in 78 to 84,
-88 to 97 and 144 to 153 that open another of these pages. Read the specs below for what they
+88 to 97 and 144 to 158 that open another of these pages. Read the specs below for what they
 do. The fonts load from Google Fonts, so without internet the text looks
 different. The game pictures are in
 [`docs/research/ui-layout/`](../research/ui-layout/).
@@ -125,21 +125,29 @@ accepts the build. They win over screen 112, and over 1, 11, 15 and 85, for
 the card. Screen 138 is not a page of the app: it collects the states, with
 the details of the warning icon open. "42–72%" and "42–100%" are examples.
 
-Screens 144 to 153 are the suggestions of the combo builder and its generator,
+Screens 144 to 158 are the suggestions of the combo builder and its generator,
 approved by the owner on 2026-12-26. The suggestions (144, 145, 146, 152) are
-built and wait for the owner's acceptance; the generator is not built yet. Screen 144 is the Combo
+built and wait for the owner's acceptance, except what the owner changed later that
+day: the details open with the pointer on the row but not on the button at its end,
+and on a phone that button is wider. The generator is not built yet; its screens were
+designed again the same day, so that nothing changes height while it is used, and
+approved with the owner's text for how long a search takes. Screen 144 is the Combo
 tab with the suggestions (point at one to see what follows it), 145 the same
 with one open, 152 the same on a phone. Screens 147 to 150 are the Generator
 tab: before a search, with combos of 10 s, until a monster dies, and from the
-combo in the builder; 153 is a phone. Screens 146 and 151 are not pages of the
+combo in the builder; 153 is a phone. Screen 154 is its window of skills, with
+the 14 choices of Wizard Succession, and 155 the details of a combo; 156 to 158 are
+the same on a phone, where the window has two tabs. Screens 146 and 151 are not pages of the
 app: they collect the states. On the Combo tab only the block "Suggestions" and
 the third tab are the target; the rest is a copy of the page as built. The
 menu "Combo builder" gets a third entry, "Generator". On the Generator tab
 "Generate combo" is the main button, so "Save combo" is an outlined one there.
 The figure of a suggestion is the DPS over the next 4 s when its sequence is
 followed; "Combo DPS (%/s) goes to" is that of the whole combo after its
-sequence. The combos and figures were computed for Magaia Temple and 2,220 AP
-by a prototype that is not in the repository, except where a page says sample.
+sequence. The combos and figures were computed for Magaia Temple and 2,220 AP,
+for 144 to 146 and 152 by a prototype that is not in the repository, for the others
+by the search of the app, except where a page says sample. Those of Wizard are
+estimates.
 The choices "Margin" in 151 wait for a recording.
 
 Screens 125 to 132 are the navbar with sections and menus, approved by the
@@ -193,7 +201,7 @@ Every screen also needs [app-screens.md](../../specs/app-screens.md),
 | Combo builder, Parameters | 98 to 103, 112 | 0053, 0058, 0059 |
 | Combo builder, timeline | 133 to 136 | 0016, 0039, 0062 |
 | Combo builder, suggestions | 144, 145, 146, 152 | 0003, 0039, 0058, 0062 |
-| Combo builder, generator | 147 to 151, 153 | 0003, 0039, 0058, 0062 |
+| Combo builder, generator | 147 to 151, 153 to 158 | 0003, 0039, 0058, 0062, 0063, 0064, 0066 |
 | Class list | 76, 77 | 0005 |
 | Navbar | 125 to 128, 130 to 132 | 0019, 0029 |
 | Skills | 88 to 97, 140 to 143 | 0047, 0048, 0049, 0056 |
