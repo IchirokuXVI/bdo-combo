@@ -442,7 +442,7 @@ one of them.
 | More hits than the tooltip lists | A line can stand for several attacks (`damage` has it once, `tooltip_hits` counts each), or give the fewest hits and a "max" the data does not keep. The files count (owner, 2026-12-24). The use counts the attacks it has landed, as always; the whole skill does the sum over the attacks of the route with the most of them, the first of those, starts before `continues`, when they are more than `damage` adds up to and do more damage. Ghost Claw: "3140% x2, 4711% x2" is 15702, its 6 attacks do 25124. Violation III: "3026% x1, max 4 hits" twice is 6052, its 8 attacks do 24208. Not for a skill of the rows below on `hits_under` and `summons`, a Wukong skill with `versions`, one whose attacks are counted "on one enemy", one whose `hits_check` starts with `NO`, or one whose `damage` is our own value |
 | `form` with pieces | every use plays the form's route, from whatever start, and its attacks do their `percent`. With no pieces the form changes nothing |
 | `hits_under`, or `summons` | the pieces do not say what the attacks do, or when a summon's land. The use counts the tooltip's damage in full (`damage` of the `form` when it has one) when it plays to its end or leaves by a way out after every attack, and nothing when it leaves by an `early` one |
-| A key held or pressed on | A start marked `held` is the skill played on with its keys, up to the most hits its tooltip gives. The data has it in place of the plain start when the plain start hits nothing, or when it does at least as much damage for its time before most of the skills both lead to, each up to its first way out after every attack (decision 0057, point 2, `proposed`; `computed` by `game_files_class.py`). Prime: Razor Wind: 13 arrows, 67743%, where its start alone fires none. Prime: Pendulum Kick keeps its first kick: the three together do less for their time. `continues`, the held way of a skill whose starts all stay plain, is not played |
+| A key held or pressed on | How far a key is held depends on what the combo needs from the skill (decision 0057, point 2, `proposed`); that is not built, and one fixed choice for each start stands in. A start marked `held` is the skill played on with its keys, up to the most hits its tooltip gives. The data has it in place of the plain start when the plain start hits nothing, or when it does at least as much damage for its time before most of the skills both lead to, each up to its first way out after every attack (`computed` by `game_files_class.py`). Prime: Razor Wind: 13 arrows, 67743%, where its start alone fires none. Prime: Pendulum Kick keeps its first kick: the three together do less for their time. `continues`, the held way of a skill whose starts all stay plain, is not played |
 | `damage_of` | the skill does another skill's damage ("applies Fan Kick's damage x3"). Each attack has its `percent`, and `damage` is what those of the first start add up to. Flow: Foxflare Encore: 5 attacks of 2972% |
 | Two forms, of which one comes | Witch and Wizard Awakening: a line that is "empowered into" another while a Keeper is out is not in `damage`. A Keeper is taken as out: Equilibrium Break is 7714% x3 and 2652% x2, 28446% |
 | A line with a "max", of a skill with `summons` | counts at its most: Toxic Flood, "635% x1, max 23 hits", is 14605%. Of lines that never come together one counts: Regular Ammo, not Marni Rounds; the last rank an effect goes by; the full charge |
@@ -608,9 +608,9 @@ The whole combo, 21 steps:
   that they add up
   ([class-buffs.md](../docs/research/damage/class-buffs.md)). A recording would
   settle it.
-- For a class from the game's files (decision 0057, `proposed`): whether a
-  player holds a key on where the data takes it (`held`): it goes by damage for
-  time, and no footage was checked; and when a summon's attacks land.
+- For a class from the game's files (decision 0057, `proposed`): how the app
+  chooses how far a key is held in each combo, in place of the fixed choice
+  (`held`) by damage for time; and when a summon's attacks land.
   The order of a skill's lines is worked out in the app from the counts of its
   hits; the research could write it into `game-skills.json` instead.
 - Whether Ninja's shuriken skills count as melee. The class does; no source
