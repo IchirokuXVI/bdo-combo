@@ -17,8 +17,10 @@ const LABELS: Partial<Record<SuggestionLabel, string>> = {
 }
 
 /** "Best over the next 4 s, and best right now". */
-function labelText(labels: readonly SuggestionLabel[]): string | undefined {
-  const texts = labels.map((label) => LABELS[label]).filter((text) => text !== undefined)
+function labelText(labels: readonly SuggestionLabel[], starts: boolean): string | undefined {
+  const texts = labels
+    .map((label) => (starts && label === 'ahead' ? 'Best over the first 4 s' : LABELS[label]))
+    .filter((text) => text !== undefined)
   if (texts.length === 0) return undefined
   const [first, ...rest] = texts
   return [first, ...rest.map((text) => text.charAt(0).toLowerCase() + text.slice(1))].join(', and ')
@@ -40,19 +42,19 @@ const iconsOf = (codes: readonly string[], skills: BuilderSkills) =>
   codes.map((code) => ({ code, src: skills.iconOf(code) }))
 
 /**
- * One row. `before`: the combo as it is; `score`: the figures the builder
+ * One row. `before`: the combo as it is, none for an empty one; `score`: the figures the builder
  * shows for these steps.
  */
 export function suggestionItem(
   suggestion: Suggestion,
   steps: readonly BuildStep[],
-  before: ComboResult,
+  before: ComboResult | undefined,
   skills: BuilderSkills & { data: MethodData },
   score: (steps: readonly BuildStep[]) => ComboResult,
 ): SuggestionItem {
   const { pick, labels, sequence, dps } = suggestion
   const after = score([...steps, ...sequence])
-  const label = labelText(labels)
+  const label = labelText(labels, steps.length === 0)
   const reasons = facts(suggestion, steps, skills.data)
   // With nothing else to say: what the lists say of it.
   const plain = pick.kind === 'string' ? `${pick.skills.length} skills` : inputOf(pick.id, skills)
@@ -72,8 +74,8 @@ export function suggestionItem(
     count: pick.skills.length,
     dps,
     adds: {
-      seconds: (after.duration ?? 0) - (before.duration ?? 0),
-      damage: (after.damage ?? 0) - (before.damage ?? 0),
+      seconds: (after.duration ?? 0) - (before?.duration ?? 0),
+      damage: (after.damage ?? 0) - (before?.damage ?? 0),
       dps: after.dps ?? 0,
     },
   }

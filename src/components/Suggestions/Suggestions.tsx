@@ -30,6 +30,8 @@ export type SuggestionsProps = {
   style: Style
   onStyle: (style: Style) => void
   state: SuggestionsState
+  /** The combo is empty: the rows are what to start it with. */
+  starts?: boolean
   /** The excluded skills and strings that would be here, best first. */
   excluded?: readonly ExcludedItem[]
   /** One of `excluded` is a string, not a skill. */
@@ -63,6 +65,7 @@ export function Suggestions({
   style,
   onStyle,
   state,
+  starts = false,
   excluded = [],
   excludedStrings = false,
   estimated = false,
@@ -143,7 +146,7 @@ export function Suggestions({
         ) : (
           <>
             <div className={styles.columns} aria-hidden="true">
-              <span>Add next</span>
+              <span>{starts ? 'Start with' : 'Add next'}</span>
               <span className={styles.length}>Sequence</span>
               <span className={styles.dps}>DPS</span>
             </div>

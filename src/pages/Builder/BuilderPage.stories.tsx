@@ -875,6 +875,42 @@ export const AddSuggestions = meta.story({
   },
 })
 
+/** An empty combo has suggestions to start with, and the lists under them stay in place. */
+export const StartFromASuggestion = meta.story({
+  name: 'Start from a suggestion',
+  play: async ({ canvas, userEvent }) => {
+    const lists = canvas.getByRole('heading', { name: 'Strings' })
+    const [first] = await canvas.findAllByRole('button', { name: /Best over the first 4 s/ })
+    await expect(canvas.getByText('Start with')).toBeVisible()
+    const room = topOf(lists)
+    await userEvent.click(first)
+    await canvas.findByRole('button', { name: /^1\. Beheading the Dead, first hit/ })
+    await canvas.findByRole('button', { name: /Next in the sequence you started|Best over the next/ })
+    await expect(topOf(lists)).toBe(room)
+  },
+})
+
+/** Skills that cannot be learned together: no suggestions until one is removed. */
+export const NoSuggestionsUntilFixed = meta.story({
+  name: 'No suggestions until the skills are fixed',
+  args: {
+    initial: {
+      ...emptyBuilder({ class: 'Wizard', spec: 'Succession' }),
+      // Meteor Shower: Areal and Meteor Shower: Focus.
+      steps: [
+        { skill: '4944', wait: false },
+        { skill: '4945', wait: false },
+      ],
+    },
+  },
+  play: async ({ canvas, userEvent }) => {
+    await expect(await canvas.findByText('Fix the skills of the combo first')).toBeVisible()
+    await userEvent.click(canvas.getByRole('button', { name: /^2\. Prime: Meteor Shower: Focus/ }))
+    await userEvent.click(canvas.getByRole('button', { name: /^Remove/ }))
+    await canvas.findByRole('button', { name: /Best over the next 4 s/ })
+  },
+})
+
 /** "Do not suggest again" takes a skill out, for this class, until "Suggest again". */
 export const DoNotSuggestAgain = meta.story({
   name: 'Do not suggest again',

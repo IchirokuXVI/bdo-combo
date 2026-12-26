@@ -613,13 +613,14 @@ export type Suggester = {
   look: (job: LookJob) => Look[]
 }
 
-/** None for an empty combo, or one with a grey skill. */
+/** None for a combo with a grey skill. An empty one gets the skills and strings to start with. */
 export function suggesterOf(input: SuggestInput): Suggester | undefined {
   const { picks, excluded, rest = [] } = input
   const skills = picks.filter(({ kind }) => kind === 'skill').map(({ id }) => id)
   const { search, base, grey } = prepare({ ...input, skills })
-  if (!base || grey) return undefined
-  const until = (base.end?.duration ?? search.grower.soonest(base).time) + LOOK_AHEAD
+  if (grey) return undefined
+  const ready = base ? search.grower.soonest(base) : { time: 0, damage: 0 }
+  const until = (base?.end?.duration ?? ready.time) + LOOK_AHEAD
 
   const { hasTime } = input.data.source
   const roots = new Map<number, Grown>()
@@ -651,7 +652,6 @@ export function suggesterOf(input: SuggestInput): Suggester | undefined {
     for (let one = roots.get(at); one && one !== base; one = one.parent) list.unshift(one)
     return list.slice(0, picks[at].skills.length)
   }
-  const ready = search.grower.soonest(base)
   const rightNow = (at: number) => {
     const { time, damage } = search.grower.soonest(ofPick(at).at(-1)!)
     // At least a frame: a skill that takes no time is not worth any amount.
@@ -676,7 +676,7 @@ export function suggesterOf(input: SuggestInput): Suggester | undefined {
     const done = time > until ? Math.max(0, until - combo.start) / (time - combo.start) : 1
     return combo.before + (damage - combo.before) * done
   }
-  const buffs = search.grower.runsOut(base)
+  const buffs = base ? search.grower.runsOut(base) : []
 
   return {
     usable: [...roots.keys()],

@@ -182,6 +182,26 @@ export const OpenedByPointing = meta.story({
   },
 })
 
+/** An empty combo: what to start it with, strings too. */
+export const StartOfACombo = meta.story({
+  args: {
+    starts: true,
+    state: {
+      kind: 'found',
+      items: [
+        item(
+          'Malice weave',
+          'M ST CT SF',
+          112450,
+          { seconds: 1.46, damage: 164177, dps: 112450 },
+          { count: 2, label: 'Best over the first 4 s' },
+        ),
+        ...ITEMS.slice(1, 2),
+      ],
+    },
+  },
+})
+
 /** Mock 146: the best right now is there at once, and the others have their places. */
 export const Working = meta.story({
   args: { state: { kind: 'working', text: 'Looking 4 s ahead', now: CUT_THROAT } },
