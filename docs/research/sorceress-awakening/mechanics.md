@@ -1,0 +1,126 @@
+# Sorceress Awakening: mechanics and combos
+
+Checked: 2026-12-26. Region: NA/EU. Patch: 2026-12-24 (client 3561).
+Tooltips: S04 and the installed client, by [`game_files_tables.py`](../../../scripts/research/game_files_tables.py).
+Numbers of ours are `computed` by [`combo_compare.mjs`](../../../scripts/research/combo_compare.mjs) with the app's code.
+How to read this page: [class-mechanics.md](../class-mechanics.md). The combos are for comparing, not for the app.
+
+## Mechanics
+
+### Fragments and Shards of Darkness
+
+| field | value |
+|---|---|
+| kind | `state` |
+| built by, how much | nearly every hit makes Fragments (each tooltip says how many); 1358 Spirit Absorption II adds 3 a hit; 1792 Grim Reaper gives 30 |
+| most, and how long | 4 shards; the ways in ask for 10 of the counter, which looks like one shard: `unverified` |
+| what it changes | 1796 Grim Reaper's Judgment gets an extra charge (10 607% x3 more), 1804 Violation one more spin, 1806 Flow: Requiem and 2883 Beak Kick are stronger. 1356 Shard Explosion does 2805, 6270, 10 395 or 15 180% for 1 to 4 shards. Shards used up by an absorption give All AP +10, +20, +30 for 20 s |
+| used up or runs out | used up, one at a time, by the skill |
+| when it does not work | no shard: the plain skill comes |
+| what the app does today | shards are not known: plain versions only; 1796 and 1356 count 0 |
+| source of each value | tooltips of 5705, 1046, 1356, 1796, 1804; `sub resource(4,10,0)` in the ways in; buffs 28711 to 28713 |
+
+### Grim Reaper
+
+| field | value |
+|---|---|
+| kind | `state` |
+| built by, how much | 1792 (180 s) |
+| most, and how long | 30 s |
+| what it changes | All AP +45; Scythe Training takes in shards; 1796 gets its extra charge without a shard |
+| used up or runs out | runs out |
+| when it does not work | on cooldown |
+| what the app does today | not counted |
+| source of each value | tooltip of 1792; buff 1092 in group 503 |
+
+### Blades of Darkness
+
+| field | value |
+|---|---|
+| kind | `state` |
+| built by, how much | 1800 calls 3 blades |
+| most, and how long | `unverified` |
+| what it changes | 1801 Flow: Cry of Darkness hits once for each blade |
+| used up or runs out | used by 1801 |
+| when it does not work | no blade left |
+| what the app does today | 1801 counts 0 |
+| source of each value | tooltips of 1800 and 1801 |
+
+### Nightmare and Requiem
+
+| field | value |
+|---|---|
+| kind | `state` |
+| built by, how much | 1805 (20 s) and 1806 (60 s) |
+| most, and how long | 5 s each |
+| what it changes | opens the skills used from inside it; which gain damage is `unverified` |
+| used up or runs out | runs out |
+| when it does not work | - |
+| what the app does today | both count 0 |
+| source of each value | buffs 7698 (group 504) and 8745 (group 528) |
+
+### Sinister Omen called sooner
+
+| field | value |
+|---|---|
+| kind | `cooldown` |
+| built by, how much | Dream of Doom, Bloody Calamity or Cartian's Nightmare while 347 Sinister Omen waits |
+| most, and how long | once a use |
+| what it changes | 347 goes off sooner |
+| used up or runs out | at once |
+| when it does not work | 347 not placed |
+| what the app does today | not counted: 347 goes off at its own time |
+| source of each value | tooltip of 347 |
+
+## Combos
+
+The class sheet (S71) has no combo. Both are from video descriptions; both are older than a year.
+
+| | combo | player | source | date, patch | length | damage | order |
+|---|---|---|---|---|---|---|---|
+| **A** | BDO Sorc Awakening PvE COMBO & ADDONS | Borsty | S122, [video](https://www.youtube.com/watch?v=w4EonP4WfIQ), description | 2025-09-19 | not given | not given | sure: written by the player |
+| **B** | BDO - Awakening Sorceress Low APM Combo for dsr big mobs - 날먹 뒤돌컷 | Math Dragon | S123, [video](https://www.youtube.com/watch?v=mLxTUF6DayI), description | 2025-05-03 | not given | not given | sure: written by the player |
+
+**A**: 1791 Wings of the Crow, 1788 Dead Hunt IV, 1789 Soul Harvest, 1804 Violation III, 1782 Turn-back Slash III, 1796 Grim Reaper's Judgment IV, 6452 Flow: Soul Reaper, 1412 Swirling Darkness III, 1800 Blade of Darkness, 2735 Shadow Ignition, 2813 Engulfing Shadow, 4035 Shadow Hellfire.
+The player wrote the names. It says to press Space on Grim Reaper's Judgment: the extra charge that uses a Shard of Darkness.
+
+**B**: 1791 Wings of the Crow, 1790 Shadow Leap, 1782 Turn-back Slash III, 1789 Soul Harvest, 1784 Flow: Vile Plan, 1804 Violation III, 6452 Flow: Soul Reaper, 1800 Blade of Darkness, 1412 Swirling Darkness III, 1796 Grim Reaper's Judgment IV, 2813 Engulfing Shadow, 4035 Shadow Hellfire, 2735 Shadow Ignition.
+The player wrote keys; the numbers are ours, from the keys of `game-skills.json`. "Space for extra charge" on Grim Reaper's Judgment.
+
+**Ours**, the best of the generator at 10 s, "Most damage", default Parameters: 1801 Flow: Cry of Darkness, 2885 Absolute: Midnight Stinger, 6136 Elvia: Belated Awareness, 1789 Soul Harvest, 1784 Flow: Vile Plan, 1412 Swirling Darkness III, 1804 Violation III, 1782 Turn-back Slash III, 1800 Blade of Darkness, 2885 Absolute: Midnight Stinger, 2736 Crow Nightmare, 2735 Shadow Ignition, 2813 Engulfing Shadow, 4035 Shadow Hellfire, 2869 Absolute: Black Wave, 1791 Wings of the Crow, 1801 Flow: Cry of Darkness, 1789 Soul Harvest, 1784 Flow: Vile Plan, 6452 Flow: Soul Reaper, 1788 Dead Hunt IV, 1804 Violation III, 1782 Turn-back Slash III, 2885 Absolute: Midnight Stinger. 9.53 s, 832 909% damage, 87 413 %/s.
+
+## Differences
+
+| what | reason | what was checked |
+|---|---|---|
+| A, 6452 Flow: Soul Reaper: cannot follow Grim Reaper's Judgment IV (exit); put a wait before it | `our data` | its keys name Grim Reaper's Judgment as a skill it follows; our way in is missing |
+| B, 1790 Shadow Leap: left out, no time in our data | `our data` | it has no time in `game-skills.json`: no attack or no start of its own was read, so no step can use it |
+| B, 2813 Engulfing Shadow: cannot follow Grim Reaper's Judgment IV (exit); put a wait before it | `our data` | 1796 has no end in our data |
+| 2885 Absolute: Midnight Stinger: we repeat it, no player does | `our search` | cooldown 2 s, 1522% a use: it fills time |
+| 1801 Flow: Cry of Darkness: we repeat it, no player does | `our data` | 0% in ours: it is used only to reach the next skill |
+
+Skills whose largest use in the app is below the sum of their tooltip:
+
+| skill | tooltip, % | app at most, % | why |
+|---|---|---|---|
+| 2875 Absolute: Abyssal Flame | 3 368 | 2 526 | `charge`: the tooltip lists the damage before and after a full charge; one use has one of them |
+| 2886 Absolute: Bloody Calamity | 15 356 | 8 376 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
+| 1810 Cartian's Nightmare IV | 71 036 | 35 518 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
+| 2877 Absolute: Dark Flame | 7 855 | 4 713 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
+| 2878 Absolute: Dark Split | 11 682 | 1 298 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
+| 1788 Dead Hunt IV | 17 927 | 5 122 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
+| 2873 Absolute: Dream of Doom | 5 532 | 0 | `our data`: no attack was read |
+| 1801 Flow: Cry of Darkness | 2 796 | 0 | `mechanic`: it needs the blades of 1800 |
+| 1796 Grim Reaper's Judgment IV | 49 861 | 0 | `mechanic`: the attack is behind a charge and shards; none was read |
+| 1805 Nightmare | 1 106 | 0 | `mechanic`: it needs its own state |
+| 1779 Scythe Training V | 8 783 | 947 | `variant`: basic attacks |
+| 1356 Shard Explosion | 34 650 | 0 | `mechanic`: it needs shards |
+
+## Open questions
+
+- That 10 of the counter are one shard.
+- Both combos are from before the changes of 2026; no newer one was found in text.
+
+For the game (a test by the owner):
+
+- Sorceress: how many Fragments make one Shard (watch the counter while using one skill)?
