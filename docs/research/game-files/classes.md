@@ -92,6 +92,9 @@ built last that skill is the class's own Abyssal Legacy skill, such as Morning F
 | `damage_of` | the skills whose damage this one does, below |
 | `hits_check` | how the attacks compare with the tooltip: below |
 | `version` of a hit, `versions` | Wukong only: a stronger version of the skill, with its own tooltip, does this hit's damage ([`effects.md`](effects.md), "Which damage an attack does") |
+| `lines` | the percentage of each line number, where the tooltip's order gives a line more attacks than its "max" allows and another order does not. Both Bitter Reigns of Nova: line 2 is the chain attack, which its buffs say too |
+| `line_elsewhere` | a start with all the hits of the tooltip lacks one of its lines, and another piece of the class does it: another key (Prime: Divider's extra attack), form or ammo |
+| `part_of` | the skill is only a stronger version of another one, which the game plays by itself: its keys all say "Auto-activated when using ...", and its pieces hold the other skill's attacks beside its own (Carver: Typhoon) |
 | `keys` | the key lines of the tooltip, with the default keys |
 | `tooltip` | its other lines: targets, protections, crowd control, PvP damage, buffs and debuffs |
 | `not_with` | skills that cannot be learned beside this one: a choice between two Primes, the cores, Seraph's Sacramentum and Purgatum |

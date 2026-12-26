@@ -532,6 +532,9 @@ No combo or layout offers it; the Skills page shows it, with why
 | `cooldown` | yes | seconds |
 | `mp`, `stamina`, `hp` | yes | what a use costs |
 | `damage` | yes | `[percent, hits]` for each damage line of the tooltip, in its order, without a line that another form of the skill takes the place of (Witch and Wizard). For a skill with `summons`, the most hits of a line with a "max". With `damage_of`, what its attacks add up to. `[]`: no damage |
+| `lines` | no | the percentage of each line number of the attacks, line 1 first, where the tooltip's order gives a line more attacks than its "max" allows and another order does not |
+| `line_elsewhere` | no | `true`: a start has as many attacks as `tooltip_hits` but none of some damage line, and another piece of the class does that line: another key, form or ammo |
+| `part_of` | no | the skill the game plays this one with, by itself: its keys all say "Auto-activated when using ...", and its pieces hold that skill's attacks too. Never a step of a combo |
 | `damage_of` | no | skill numbers: the tooltip gives this skill's damage as theirs, and its attacks have their numbers. Each attack then has its `percent` |
 | `crit` | yes | the skill's own Critical Hit Rate bonus in points: 100 is +100% |
 | `damage_without_hits` | no | percentages of tooltip lines that give no number of hits |

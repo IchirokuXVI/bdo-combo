@@ -32,13 +32,14 @@ skills whose numbers its attacks carry; `damage` is then what those attacks add 
 gives them and their summon hits. "form" of a Succession skill is the "Succession: ..."
 skill it becomes, which nothing starts: its damage, and the pieces and cuts of the
 attacks only it has. "passive_hits" of a piece are those a passive adds. "damage_without_hits" is a percentage whose
-tooltip line gives no number of hits.
+tooltip line gives no number of hits. "lines" and "line_elsewhere": `line_facts`. "part_of": `plays_with`.
 """
 
 import collections
 import copy
 import functools
 import heapq
+import itertools
 import json
 import pickle
 import re
@@ -422,6 +423,44 @@ def hit_max(n):
             most = re.search(r"max (\d+) hits", x)
             out.append(int(count[1]) * int(most[1] if most else 1))
     return out
+
+
+def line_facts(n, skill, landed):
+    """What the files say of the damage lines of a skill, where the tooltip alone misleads. `landed`: the attacks of each start as it is
+    written.
+
+    "lines": the percentage of each line number, where the tooltip's order gives a line more attacks in one use than its "max" allows and
+    another order does not (the first such, so the one nearest the tooltip's). Bitter Reign: "3375% x2" comes before "451% x1, max 3 hits",
+    but line 2 has three attacks, with the buffs of the second.
+    "line_elsewhere": true when a start has as many attacks as the tooltip has hits but none of some line, and another piece of the class
+    does that line: a key, a form or an ammo of its own (Prime: Divider's extra attack)."""
+    percents, out = list(dict.fromkeys(float(x[0]) for x in damage_lines(n))), {}
+    if len(percents) < 2:
+        return out
+    routes = [r["pieces"] for v in skill["starts"].values() for r in (v, v["held"]) if r] + [list(skill.get("continues", {}).values())]
+    counts = [collections.Counter(h["line"] for p in r for h in p.get("hits", []) if h["frame"] <= p["end"]) for r in routes]
+    allowed = collections.Counter()
+    for x, most in zip(damage_lines(n), hit_max(n), strict=True):
+        allowed[float(x[0])] += most * x[3]
+    fits = lambda order: all(c[i] <= allowed[x] for c in counts for i, x in enumerate(order, 1))  # noqa: E731
+    if len(percents) < 6 and not fits(percents) and (order := next(filter(fits, itertools.permutations(percents)), None)):
+        out["lines"] = list(order)
+    promised = sum(hits for _, hits in skill["damage"])
+    done = [{(h["line"] - 1) % len(percents) + 1 for h in x} for x in landed if len(x) == promised == skill["tooltip_hits"]]
+    missing = {i for x in done for i in range(1, len(percents) + 1) if i not in x}
+    if any(h["skill"] == n and h["line"] in missing and is_attack(h) for p in on_foot if not re.search("^BT_Move_|MOVIE|Party", p.name, re.I) for h in hits(p)):
+        out["line_elsewhere"] = True
+    return out
+
+
+def plays_with(n, data, own):
+    """The skill of which this one is only a stronger version that the game plays by itself: its key lines all say "Auto-activated when
+    using ...", and its pieces have the attacks of that skill beside its own (Carver: Typhoon). None for any other skill."""
+    keys = key_lines(tables["keys"].get(n, ""))
+    if not keys or not all(x.startswith("Auto-activated when using ") for x in keys):
+        return None
+    others = {h["skill"] for p in on_foot if p.skill == n for h in hits(p) if is_attack(h) and h["line"] != 255 and h["skill"] in data and h["skill"] not in own}
+    return min(others) if len(others) == 1 else None
 
 
 def in_one_use(n):
@@ -1096,6 +1135,10 @@ for spec, numbers in specs.items():
         if "NO" in how:
             data[n]["hits_found"] = seen
         data[n]["hits_check"] = how
+        if n not in LENT and "summons" not in data[n] and borrowed(n) not in own and "NO" not in how and "on one enemy" not in how:
+            data[n].update(line_facts(n, data[n], landed))
+        if parent := plays_with(n, data, own):
+            data[n]["part_of"] = parent
         if borrowed(n) in own:
             data[n]["hits_under"] = borrowed(n)
         # Its stronger versions: how often each of their percentages is met in one piece.

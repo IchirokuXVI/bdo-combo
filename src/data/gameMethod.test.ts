@@ -3,6 +3,8 @@ import darkKnightFile from '../../docs/research/dark-knight-succession/game-skil
 import guardianFile from '../../docs/research/guardian-awakening/game-skills.json'
 import hashashinFile from '../../docs/research/hashashin-succession/game-skills.json'
 import kunoichiFile from '../../docs/research/kunoichi-awakening/game-skills.json'
+import musaFile from '../../docs/research/musa-succession/game-skills.json'
+import novaFile from '../../docs/research/nova-awakening/game-skills.json'
 import sageFile from '../../docs/research/sage-awakening/game-skills.json'
 import sorceressFile from '../../docs/research/sorceress-succession/game-skills.json'
 import tamerFile from '../../docs/research/tamer-awakening/game-skills.json'
@@ -80,6 +82,31 @@ describe('a class from the game\'s files', () => {
     const result = scoreCombo(own('4576 200'), data(sorceressFile, 'sorceress-succession'))
     expect(result.steps[0].attackSpeed).toBeCloseTo(0.2, 9)
     expect(result.steps[1].attackSpeed).toBeCloseTo(0.35, 9)
+  })
+
+  it('leaves out the damage of an extra attack that needs one more key press', () => {
+    // dps-method.md: Prime: Divider IV, "2905% x2, 7547% x2". Four attacks of
+    // line 1, measured by the owner: 4 x 2905 = 11620, not 20904.
+    expect(gameSource(musaFile as unknown as GameSkillsFile).atEnd('4744', undefined)?.base).toBe(11620)
+  })
+
+  it('gives a line its percentage by the most hits the tooltip allows it', () => {
+    // dps-method.md: Absolute: Bitter Reign, "1688% x2, 3375% x2, 451% x1, max
+    // 3 hits". Its first press is the first line and the third:
+    //   2 x 1688 + 3 x 451 = 4729; the second press is 2 x 3375 = 6750.
+    const nova = gameSource(novaFile as unknown as GameSkillsFile)
+    expect(nova.atEnd('5742', 'a')?.base).toBe(4729)
+    expect(nova.atEnd('5742', 'b')?.base).toBe(6750)
+  })
+
+  it('goes on without a skill the game plays by itself with another', () => {
+    // Musa: Carver: Typhoon (1278) comes with Prime: Carver, "3030% x2" and
+    // critical +50%, so it is no step: 2 x 3030 x 2.795 = 16937.7 for Carver.
+    const result = scoreCombo(own('4756 1278'), data(musaFile, 'musa-succession'))
+    expect(result.break).toBeUndefined()
+    expect(result.damage).toBeCloseTo(16937.7, 3)
+    // Nor can a combo be made of it.
+    expect(gameSource(musaFile as unknown as GameSkillsFile).hasTime('1278')).toBe(false)
   })
 
   it('counts only the hits landed when the next skill cuts a skill short', () => {

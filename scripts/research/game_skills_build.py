@@ -176,7 +176,7 @@ def is_middle(name, starts):
 def skill_out(number, skill, gone, led):
     """One skill with the game's values, as game-skills.json has it."""
     out = {k: skill[k] for k in ('name', 'cooldown', 'mp', 'stamina', 'hp', 'damage', 'crit') if k in skill}
-    for k in ('damage_without_hits', 'damage_of', 'tooltip_hits', 'quick_slot_only'):
+    for k in ('part_of', 'lines', 'line_elsewhere', 'damage_without_hits', 'damage_of', 'tooltip_hits', 'quick_slot_only'):
         if k in skill:
             out[k] = skill[k]
     out['keys'], out['tooltip'] = skill['keys'], skill['tooltip']
