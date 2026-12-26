@@ -20,6 +20,12 @@
       "was": { "damage": [[986.0, 4]], "cooldown": 4.0 }, "use": 5758,
       "why": "This skill is still present in the game files but it cannot be used anymore.",
       "source": "user, 2026-12-24", "client": 3554
+    },
+    {
+      "spec": "ranger-awakening", "skill": 2866, "kind": "set", "field": "damage",
+      "was": [[2360, 2], [2360, 1]], "value": [[2360, 2], [2360, 3]],
+      "why": "It hits one enemy 5 times, not the 3 times its tooltip says.",
+      "source": "user, 2026-12-24", "client": 3561
     }
   ]
 }

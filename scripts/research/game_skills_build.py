@@ -230,6 +230,9 @@ def build(folder, data, spec, skills, entries):
                     game = buffs_out(game, skill['tooltip'])
                 changed.append({'field': e['field'], 'game': game, 'kind': e['kind'], 'why': e['why'], 'source': e['source']})
         out[number] = skill_out(number, skill, ignored, led)
+        if 'on one enemy' in skill.get('hits_check', '') and any(c['field'] == 'damage' for c in changed):
+            # Our damage is of a skill whose attacks were counted wrong (Descending Current): it counts in full, not by them.
+            out[number]['hits_under'] = int(number)
         if any(c['field'] == 'buffs' for c in changed):
             out[number]['buffs'] = buffs_out(skill['buffs'], None)
         if changed:
