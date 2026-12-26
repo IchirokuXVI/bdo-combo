@@ -12,13 +12,13 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | | |
 |---|---|
 | active skills | 56 |
-| with damage | 38 |
-| hits explained | 38 |
+| with damage | 40 |
+| hits explained | 40 |
 | hits not explained | 0 |
-| with ways into other skills | 37 |
-| starts | 60 |
-| pairs "start of A into B" with a way in | 1445 |
-| of them only with a condition that could not be judged | 53 |
+| with ways into other skills | 39 |
+| starts | 64 |
+| pairs "start of A into B" with a way in | 1611 |
+| of them only with a condition that could not be judged | 57 |
 
 ## Checks
 
@@ -30,7 +30,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 603 the same; 2 only in the game, 2 only in ours |
 | key lines | 190 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 34 in both; 2 only here, 34 only in ours |
-| hits against the tooltip | 25 same; 5 same, with a key held or pressed; 2 same, line by line; 1 same, on one enemy; 1 same, line by line, by its summon; 1 same, line by line, over all its pieces; 1 each tooltip line alone; 1 same, with every max used; 1 within the tooltip's max |
+| hits against the tooltip | 27 same; 5 same, with a key held or pressed; 2 same, line by line; 1 same, on one enemy; 1 same, line by line, by its summon; 1 same, line by line, over all its pieces; 1 each tooltip line alone; 1 same, with every max used; 1 within the tooltip's max |
 | the time rule against the lengths stored in the class's file | 4309 of 4313 directly, 4 more when counted in steps of 1/100 s; 74 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 13192 of 94707: kind 21 12898, word 216 289, word 246 5 |
 
@@ -77,7 +77,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 
 Left out of the table: 2 lines that differ by an "x" the website dropped.
 
-Conditions that could not be judged, by the pairs that need them: `not learned(2415)` 53.
+Conditions that could not be judged, by the pairs that need them: `not learned(2415)` 57.
 
 ## Succession forms
 
@@ -108,7 +108,9 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 
 | skill | name | cooldown | damage | hits | frames of each start |
 |---|---|---|---|---|---|
+| 2341 | Ultimate: Stinger | 25 | 1486% x2 | same | 126, 173, 118 |
 | 2346 | Flow: Termination | 0 | 5353% x2 | same, on one enemy | 176 |
+| 2348 | Ultimate: Enforcement | 5 | 5353% x2 | same | 206 |
 | 2358 | Shadow Bullet: Air | 5 | 636% x1 | same | 134 |
 | 2377 | Phantasmal Snare | 12 | 1524% x1 | same, line by line, by its summon | 163, 41, 172 |
 | 2378 | Imperious Command | 0 | 515% x1, 1029% x1 | same, line by line, over all its pieces | 58 |

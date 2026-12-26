@@ -3,6 +3,7 @@ import darkKnightFile from '../../docs/research/dark-knight-succession/game-skil
 import guardianFile from '../../docs/research/guardian-awakening/game-skills.json'
 import hashashinFile from '../../docs/research/hashashin-succession/game-skills.json'
 import kunoichiFile from '../../docs/research/kunoichi-awakening/game-skills.json'
+import kunoichiSuccessionFile from '../../docs/research/kunoichi-succession/game-skills.json'
 import musaFile from '../../docs/research/musa-succession/game-skills.json'
 import novaFile from '../../docs/research/nova-awakening/game-skills.json'
 import sageFile from '../../docs/research/sage-awakening/game-skills.json'
@@ -97,6 +98,21 @@ describe('a class from the game\'s files', () => {
     const nova = gameSource(novaFile as unknown as GameSkillsFile)
     expect(nova.atEnd('5742', 'a')?.base).toBe(4729)
     expect(nova.atEnd('5742', 'b')?.base).toBe(6750)
+  })
+
+  it('counts the last attack of a skill whose lines on cooldown stand between the others', () => {
+    // dps-method.md: Sah Spree of Sonan IV, "3865% x2, 3865% x2, 6626% x2".
+    // Held to the end, measured by the owner: 4 x 3865 + 2 x 6626 = 28712.
+    expect(gameSource(kunoichiFile as unknown as GameSkillsFile).atEnd('2124', undefined)?.base).toBe(28712)
+  })
+
+  it('counts a flow that applies another skill\'s damage and all effects', () => {
+    // dps-method.md: Flow: Fatal Blow Combo (952) after Prime: Fatal Blow III
+    // (4643, "4565% x2", critical +100%). The owner measured 4 hits of 4565%:
+    //   2 x 4565 x 2.795 = 25518.35 for each of the two.
+    const result = scoreCombo(own('4643 952'), data(kunoichiSuccessionFile, 'kunoichi-succession'))
+    expect(result.steps[0].damage).toBeCloseTo(25518.35, 2)
+    expect(result.steps[1].damage).toBeCloseTo(25518.35, 2)
   })
 
   it('goes on without a skill the game plays by itself with another', () => {
