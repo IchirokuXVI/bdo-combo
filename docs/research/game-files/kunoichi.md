@@ -258,6 +258,7 @@ end, with nothing cutting it.
 | no | skill | cooldown | damage | hits check | full time of each start |
 |---|---|---|---|---|---|
 | 945 | Flow: Kick Down | 10 | 953% x1 | same | 95 |
+| 952 | Flow: Fatal Blow Combo | 6 | 4565% x2 | same | 125 |
 | 2079 | Hidden Dagger Jutsu | 15 | 5028% x2 | same, line by line, on one enemy | 159, 126 |
 | 2139 | Sah Chakram Training V | 0 | 2040% x1, 2040% x1, 2040% x1 | same, with a key held or pressed | 282 |
 | 2754 | Ninjutsu: Sinew Cut | 30 | 839% x6, 1133% x3 | same, line by line, by its summon | 111 |
@@ -300,6 +301,7 @@ end, with nothing cutting it.
 | no | skill | cooldown | damage | hits check | full time of each start |
 |---|---|---|---|---|---|
 | 945 | Flow: Kick Down | 10 | 953% x1 | same | 95 |
+| 952 | Flow: Fatal Blow Combo | 6 | 3084% x1 | same | 125 |
 | 2079 | Hidden Dagger Jutsu | 15 | 5028% x2 | same, line by line, on one enemy | 159, 126 |
 | 2124 | Sah Spree of Sonan IV | 6 | 3865% x2, 3865% x2, 6626% x2 | same, with a key held or pressed | 276, 262 |
 | 2127 | Wheel of Wrath III | 7 | 5022% x2 | same | 106 |

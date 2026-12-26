@@ -82,7 +82,7 @@ All `unverified`.
 | Musa's blades count 4 hits | 2007, 2023, 2025, 2026 | the sheet counts 3 |
 | Flows whose hits do not fit the tooltip | 2551, 2761, 2832, 5806, 6826, 7045 | the attacks found are more or fewer than "damage x N" |
 | A state's higher percentage | 7341 Flow: Foxflare Encore, Spiritforged | the files have it, the tooltip of the flow does not: 14 860% is the plain one (sheet 14 860 and 18 575) |
-| No start in the data | 9966, 3915, 2274, 8769, 6978, 5063, 2672, 5932, 3859, 4204, 1790, 4604, 1209, 4840, 2481, 5368 | buffs, moves and "Succession:" forms, with no attack of their own |
+| No start in the data | 9966, 3915, 2274, 8769, 6978, 5063, 2672, 5932, 3859, 4204, 1790, 4604, 1209, 2481, 5368 | buffs, moves and "Succession:" forms, with no attack of their own |
 | 3302 Absolute: Pendulum Kick II is not in Lahn Succession's list | Lahn Succession | joined to its base by name; a different cause |
 
 ## To record in the game
@@ -100,3 +100,39 @@ One use on a scarecrow, with the hits visible, answers each.
 | 4978 Prime: Multiple Magic Arrows (Witch Succession) | 2 hits on one enemy, near and far? |
 | 3131 Absolute: Meteor Shower (Witch or Wizard Awakening) | how many hits before the fall, and in it? |
 | 2551 Combo: Hurricane (Striker), 2761 Scissor Kick (Mystic), 2832 Absolute: Charge Counter (Warrior), 5806 Mauling Star (Nova) | how many hits? |
+
+## Second round, 2026-12-26
+
+Found by the owner's tests of Kunoichi on a scarecrow. The figures are the most damage a use counts in the app, `computed` by
+[`combo_compare.mjs`](../../../scripts/research/combo_compare.mjs) `list` before and after.
+
+| skill | spec | before | after |
+|---|---|---|---|
+| 952 Flow: Fatal Blow Combo | Kunoichi Succession | 0 | 9130 (2 × 4565) |
+| 952 Flow: Fatal Blow Combo | Kunoichi Awakening, Ninja Awakening | 0 | 3084 |
+| 952 Flow: Fatal Blow Combo | Ninja Succession | 0 | 7328 (2 × 3664), in the data only: the app scores this spec from `skills.json` |
+| 2124 Sah Spree of Sonan IV | Kunoichi Awakening | 15460 | 28712 |
+| 313 Jump Slash | Warrior Awakening | 0 | 4928 |
+| 2341 Ultimate: Stinger | Dark Knight, both | 0 | 2972 |
+| 2348 Ultimate: Enforcement | Dark Knight Awakening | 0 | 5408 |
+| 2348 Ultimate: Enforcement | Dark Knight Succession | 0 | 10706, in the data only: the app's list of the spec does not have it |
+| 94 Ultimate: Dark Flame | Sorceress Succession | 0 | 16956 (2 × 2826 + 3 × 3768), cooldown 20 s → 8 s; in the data only, as above |
+| 1826 Blasting IV | Berserker Awakening | 3768 | 11304 |
+| 1848 Flame Pummel | Berserker Awakening | 17245 | 27592: the tooltip repeats 3449%, so 5 hits |
+| 2394 Touch of Exploitation IV | Dark Knight Awakening | 18828 | 26674 |
+| 7281 Prime: Bared Claws | Maegu Succession | 4116 | 12348 |
+| 2091 Sudden Decapitation IV | Ninja Awakening | most: unchanged | only its start `b` changes: 4 attacks of 4450%, not 6103% |
+
+| what was wrong | cause | rule now |
+|---|---|---|
+| 952 Flow: Fatal Blow Combo, 313 Jump Slash, 2341 Ultimate: Stinger, 2348 Ultimate: Enforcement and 94 Ultimate: Dark Flame (Succession) had no start and no damage | "Applies Fatal Blow's damage and all effects" gives no number of hits, and the rule for another skill's damage asked for one. The Succession form of Dark Flame, 4840, does another skill's damage too, and forms were read only with a percentage of their own | the attacks count as the pieces have them; "all effects" gives the critical hit rate too; the entry of 94 is what 4840 does |
+| 2124 Sah Spree of Sonan IV did not have its last attack | the lines used on cooldown stand between the others: 1 and 3 off cooldown, 2 and 4 on it. Line 3 was read as line 1 again, so the held way had six hits of 3865%, more than the tooltip's four, and was refused | such lines are the tooltip's percentages in order (`lines`). Six skills have them: 2124, 1826 Blasting IV, 1848 Flame Pummel, 2091 Sudden Decapitation IV, 2394 Touch of Exploitation IV, 7281 Prime: Bared Claws |
+
+Looked at and left as they are:
+
+| skill | why |
+|---|---|
+| 5063 Flow: Black Blood Eruption (Guardian) | nothing in the class's file starts it: no way in, no piece, no attack |
+| 785 Flow: Sharp Counter (Valkyrie Succession) | only the older Just Counters lead to it; Prime: Just Counter does not. In Awakening it counts 2 hits, as before |
+| 2481 Crouching Wolf (Striker) | the explosion is 2482, and it needs Martial Spirits: class mechanics |
+| 5971 Prime: Icy Prison, 5990 Command: Opening (Nova) | the damage is that of a summon that must be out: class mechanics |

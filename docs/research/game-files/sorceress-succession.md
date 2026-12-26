@@ -12,13 +12,13 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | | |
 |---|---|
 | active skills | 55 |
-| with damage | 38 |
-| hits explained | 38 |
+| with damage | 39 |
+| hits explained | 39 |
 | hits not explained | 0 |
-| with ways into other skills | 38 |
-| starts | 60 |
-| pairs "start of A into B" with a way in | 1550 |
-| of them only with a condition that could not be judged | 54 |
+| with ways into other skills | 39 |
+| starts | 61 |
+| pairs "start of A into B" with a way in | 1581 |
+| of them only with a condition that could not be judged | 55 |
 
 ## Checks
 
@@ -30,7 +30,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 654 the same; 4 only in the game, 4 only in ours |
 | key lines | 232 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 34 in both; 4 only here, 31 only in ours |
-| hits against the tooltip | 28 same; 4 same, with a key held or pressed; 2 same, with every max used; 1 within the tooltip's max, by its summon; 1 same, line by line, over all its pieces; 1 same, line by line; 1 each tooltip line alone |
+| hits against the tooltip | 29 same; 4 same, with a key held or pressed; 2 same, with every max used; 1 within the tooltip's max, by its summon; 1 same, line by line, over all its pieces; 1 same, line by line; 1 each tooltip line alone |
 | the time rule against the lengths stored in the class's file | 4419 of 4423 directly, 4 more when counted in steps of 1/100 s; 40 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 9548 of 141024: kind 21 4065, word 60 3661, word 82 1512, word 216 309, word 246 1 |
 
@@ -76,7 +76,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 
 Left out of the table: 4 lines that differ by an "x" the website dropped.
 
-Conditions that could not be judged, by the pairs that need them: `not learned(379)` 51; `guard gauge(2,100,0)` 3.
+Conditions that could not be judged, by the pairs that need them: `not learned(379)` 52; `guard gauge(2,100,0)` 3.
 
 ## Succession forms
 
@@ -105,6 +105,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 
 | skill | name | cooldown | damage | hits | frames of each start |
 |---|---|---|---|---|---|
+| 94 | Ultimate: Dark Flame | 8 | 2826% x2, 3768% x3 | same | 139 |
 | 163 | Dark Backstep | 3 | 435% x2 | same | 74, 74 |
 | 200 | Prime: Darkness Released | 6 | 7349% x2 | same | 70, 119, 131 |
 | 347 | Sinister Omen | 20 | 328% x25, 7661% x1 | within the tooltip's max, by its summon | 166 |
@@ -112,7 +113,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 582 | Storming Crow II | 0 | 1969% x1 | same | 90 |
 | 1356 | Shard Explosion | 30 | 2805% x1, 6270% x1, 10395% x1, 15180% x1 | same, with a key held or pressed | 102 |
 | 1413 | Flow of Darkness II | 0 | 1796% x1 | same | 87 |
-| 1500 | Ultimate: Shadow Eruption | 9 | 1242% x2 | same | 114, 126, 94 |
+| 1500 | Ultimate: Shadow Eruption | 9 | 1242% x2 | same | 114, 94, 126 |
 | 1779 | Scythe Training V | 0 | 947% x1, 947% x1, 1421% x1, 947% x1, 947% x1, 1421% x1, 603% x2, 947% x1 | same, with a key held or pressed | 190 |
 | 1783 | Cartian's Protection | 6 | 2006% x2 | same | 246 |
 | 1789 | Soul Harvest | 5 | 3602% x2, 4829% x2 | same | 150 |

@@ -16,9 +16,9 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | hits explained | 30 |
 | hits not explained | 0 |
 | with ways into other skills | 30 |
-| starts | 51 |
-| pairs "start of A into B" with a way in | 1164 |
-| of them only with a condition that could not be judged | 148 |
+| starts | 52 |
+| pairs "start of A into B" with a way in | 1188 |
+| of them only with a condition that could not be judged | 151 |
 
 ## Checks
 
@@ -72,7 +72,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
 | 7361 | Foxtail Fans Mastery V | damage only here | | in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out |
 
-Conditions that could not be judged, by the pairs that need them: `kind21?(1,0,0)` 102; `not learned(7388)` 46.
+Conditions that could not be judged, by the pairs that need them: `kind21?(1,0,0)` 104; `not learned(7388)` 47.
 
 ## Left out
 
@@ -120,7 +120,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 7293 | Prime: Foxflare IV | 8 | 12065% x2 | same | 193, 173 |
 | 7297 | Prime: Flower Shroud IV | 6.5 | 3256% x1, 6511% x2 | same, with a key held or pressed | 247 |
 | 7300 | Prime: Soul Tear III | 5 | 7083% x2 | same | 296, 290 |
-| 7303 | Prime: Petal Play III | 7 | 11615% x2 | same | 303, 263 |
+| 7303 | Prime: Petal Play III | 7 | 11615% x2 | same | 303, 263, 289 |
 | 7306 | Prime: Spirit Swirl III | 13 | 7434% x1, 6084% x2 | same, with a key held or pressed | 155, 89 |
 | 7361 | Foxtail Fans Mastery V | 0 | 2018% x1, 2018% x1, 2018% x1, 2018% x1 | each tooltip line alone | 201 |
 | 7387 | Elvia: Twirling Bloom | 15 | 9060% x2 | same | 242 |

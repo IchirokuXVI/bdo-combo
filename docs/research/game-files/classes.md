@@ -92,7 +92,7 @@ built last that skill is the class's own Abyssal Legacy skill, such as Morning F
 | `damage_of` | the skills whose damage this one does, below |
 | `hits_check` | how the attacks compare with the tooltip: below |
 | `version` of a hit, `versions` | Wukong only: a stronger version of the skill, with its own tooltip, does this hit's damage ([`effects.md`](effects.md), "Which damage an attack does") |
-| `lines` | the percentage of each line number, where the tooltip's order gives a line more attacks than its "max" allows and another order does not. Both Bitter Reigns of Nova: line 2 is the chain attack, which its buffs say too |
+| `lines` | the percentage of each line number, where the tooltip's order gives a line more attacks than its "max" allows and another order does not. Both Bitter Reigns of Nova: line 2 is the chain attack, which its buffs say too. Also where the attacks use lines 1, 3, ... off cooldown and 2, 4, ... only on it: each percentage is then there twice (`between` of `game_files_class.py`; 6 skills, such as Sah Spree of Sonan) |
 | `line_elsewhere` | a start with all the hits of the tooltip lacks one of its lines, and another piece of the class does it: another key (Prime: Divider's extra attack), form or ammo |
 | `part_of` | the skill is only a stronger version of another one, which the game plays by itself: its keys all say "Auto-activated when using ...", and its pieces hold the other skill's attacks beside its own (Carver: Typhoon) |
 | `keys` | the key lines of the tooltip, with the default keys |
@@ -138,7 +138,11 @@ number and line. A tooltip line without a number of hits names the percentage of
 a flow ("Flow: Foxflare Encore's damage 2972%" of Twirling Foxflare) and is a line of
 that skill. A number such as "x1.5 x2" is a factor and the hits. An attack of a line past them all
 is that of a state, whose percentage the tooltip does not give: the last one stands
-for it, `unverified`.
+for it, `unverified`. A tooltip with no number at all ("Applies Fatal Blow's damage and all
+effects") takes the attacks as they are; "all effects" also gives the other skill's critical
+hit rate. Where the Succession form of such a skill has no percentage either (94 Ultimate: Dark
+Flame, form 4840 "Applies Dark Flame's damage x2"), the entry is what the form does: its keys,
+cooldown, tooltip and pieces, under the number of the skill.
 
 **Two forms of which one comes.** "<Marg Effect> is empowered into <Marg's Rage> while
 Marg or Arne is summoned" (Witch and Wizard Awakening): the first section is
