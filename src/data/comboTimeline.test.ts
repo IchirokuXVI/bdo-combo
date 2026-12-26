@@ -1,7 +1,11 @@
 import { expect, test } from 'vitest'
+import kunoichiFile from '../../docs/research/kunoichi-awakening/game-skills.json'
 import { fromSeq, scoreBuilding } from './comboBuilder.ts'
 import { comboTimeline } from './comboTimeline.ts'
+import { sourceData } from './dpsMethod.ts'
 import { FOOTAGE_DATA, FOOTAGE_SKILLS } from './footageSamples.ts'
+import { gameSource } from './gameMethod.ts'
+import type { GameSkillsFile } from './gameSkills.ts'
 
 const timelineOf = (seq: string, loop = false) => {
   const steps = fromSeq(seq)
@@ -54,4 +58,26 @@ test('a buff says who gives it again, or why it adds nothing', () => {
   const loop = timelineOf('~M FB SS HA EM BS FC BM GC SF M ST CT DC MD SM FB RR M EM', true)
   expect(notes(loop, 9)).toEqual(['Adds nothing: Already up for the skills after it'])
   expect(notes(loop, 18)[0]).toMatch(/ damage: .*\. Lasts into the next pass$/)
+})
+
+// Decision 0073. Half Moon Slash (2157) has 2 hits and can be left after 0 or
+// 1 of them into Halo (2128); Wheel of Wrath (2127) has 4 and can be left
+// after 0 or 2 into Half Moon Slash (game-skills.json).
+test('a skill can have the lengths at which the next one can start, and no other', () => {
+  const kunoichi = sourceData(gameSource(kunoichiFile as unknown as GameSkillsFile), 'kunoichi-awakening')
+  const lengths = (seq: string, step: number) => {
+    const steps = fromSeq(seq)
+    const result = scoreBuilding(steps, false, kunoichi)
+    const { ends } = comboTimeline(result, steps, false, { ...FOOTAGE_SKILLS, data: kunoichi }, 40)!.steps[step - 1]
+    return ends?.map(({ hits }) => hits)
+  }
+  expect(lengths('2157 2128', 1)).toEqual([0, 1, 2])
+  // It keeps the longer ones to go back to.
+  expect(lengths('2157:1 2128', 1)).toEqual([0, 1, 2])
+  // A skill before a wait, and the last one, are played in full.
+  expect(lengths('2157 ~2128', 1)).toBeUndefined()
+  expect(lengths('2157 2128', 2)).toBeUndefined()
+  // Half Moon Slash is ready 3 s after its first use: only after all 4 hits.
+  expect(lengths('2158 2148 2127 2157', 3)).toEqual([0, 2, 4])
+  expect(lengths('2157 2158 2148 2127 2157', 4)).toBeUndefined()
 })

@@ -1,10 +1,20 @@
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type PointerEvent as ReactPointerEvent,
+  type ReactNode,
+} from 'react'
 import {
   closestText,
   lengthText,
   momentText,
   type ComboTimelineData,
   type Span,
+  type StepEnd,
   type TimelineStep,
   type TimeUnit,
 } from '../../data/comboTimeline.ts'
@@ -23,7 +33,40 @@ export type ComboTimelineProps = {
   selected?: number
   /** Called with the step the user presses, here or with Prev. step and Next step. */
   onSelect: (at: number) => void
+  /**
+   * Called when the user lets go of a skill dragged to another length, or
+   * presses an arrow key on it: the step, and its new end. Without it no
+   * skill can be dragged.
+   */
+  onHits?: (at: number, end: StepEnd) => void
+  /**
+   * Called while a skill is dragged, for the `timeline` to show the combo with
+   * that length, and with nothing when the drag ends.
+   */
+  onTry?: (tried?: { at: number; end: StepEnd }) => void
 }
+
+/** A skill being dragged to another length. What it started with stays: the timeline changes meanwhile. */
+type Drag = {
+  at: number
+  pointerId: number
+  /** Where the pointer went down, px. */
+  x: number
+  perSecond: number
+  axis: number
+  start: number
+  first: StepEnd
+  ends: readonly StepEnd[]
+  /** The end it has now. */
+  end: StepEnd
+  /** No room for its text at the right of its end, in the part in view. */
+  flip: boolean
+  /** The pointer went far enough: a press that moves less only selects. */
+  moving: boolean
+}
+
+/** The end a step has now. */
+const endOf = ({ ends, hits }: TimelineStep) => ends?.find((end) => end.hits === hits.length)
 
 const onPhone = () => window.matchMedia('(max-width: 767px)').matches
 
@@ -33,6 +76,12 @@ const ZOOM = { min: 100, max: 600, step: 100, phone: 300 }
 const ICON_ROOM = 27
 /** The narrowest bar its number fits in. */
 const NUMBER_ROOM = 14
+/** The narrowest bar the marks of a skill that can be dragged fit in, beside its number. */
+const GRIP_ROOM = 30
+/** The room the text of a skill being dragged needs: "10 of 12 hits, 1.20 s". */
+const DRAG_TEXT_ROOM = 150
+/** How far the pointer goes before a press is a drag, px. */
+const DRAG_DISTANCE = 4
 /** The narrowest stretch its attack speed fits over. */
 const SPEED_ROOM = 40
 /** Seconds between two marks of the axis, and the room their text needs. */
@@ -55,14 +104,26 @@ const UNITS = [
  * the cooldowns and the damage, with a box for the details of one step. For
  * the combo builder only; a combo's page has `DamageChart`. Everything it
  * draws comes from `comboTimeline`.
+ *
+ * With `onHits`, a skill that the next one can cut short after another number
+ * of hits is dragged to that length, or changed with the left and right arrow
+ * keys. It stops only at the lengths the game allows (`TimelineStep.ends`).
  */
-export function ComboTimeline({ timeline, selected, onSelect }: ComboTimelineProps) {
+export function ComboTimeline({ timeline, selected, onSelect, onHits, onTry }: ComboTimelineProps) {
   const [unit, setUnit] = useState<TimeUnit>('seconds')
   const [zoom, setZoom] = useState(() => (onPhone() ? ZOOM.phone : ZOOM.min))
   const [reusedOnly, setReusedOnly] = useState(false)
   const [width, setWidth] = useState(0)
   const scrollRef = useRef<HTMLDivElement>(null)
   const trackRef = useRef<HTMLDivElement>(null)
+  const [drag, setDrag] = useState<Drag>()
+  // The latest one: the pointer can move twice between two draws.
+  const dragRef = useRef<Drag>(undefined)
+  const updateDrag = (next: Drag | undefined) => {
+    dragRef.current = next
+    setDrag(next)
+  }
+  const moving = drag?.moving ? drag : undefined
 
   const drawn = timeline !== undefined
   useLayoutEffect(() => {
@@ -77,18 +138,43 @@ export function ComboTimeline({ timeline, selected, onSelect }: ComboTimelinePro
 
   const at = timeline ? Math.min(selected ?? 0, timeline.skills - 1) : 0
   const current = timeline?.steps.find((step) => step.at === at)
-  const axis = timeline?.axis ?? 1
+  // The scale stays while a skill is dragged, so its end stays under the pointer.
+  const axis = moving?.axis ?? timeline?.axis ?? 1
 
   // A step chosen outside the part in view is brought into it.
   const start = current?.start
   useEffect(() => {
     const scroll = scrollRef.current
-    if (!scroll || start === undefined || width === 0) return
+    if (!scroll || start === undefined || width === 0 || dragRef.current) return
     const x = (start / axis) * width
     if (x < scroll.scrollLeft || x > scroll.scrollLeft + scroll.clientWidth - END_ROOM) {
       scroll.scrollLeft = x - scroll.clientWidth / 3
     }
   }, [start, axis, width])
+
+  /** The drag is over; `keep`: with the length it has now. */
+  function endDrag(keep: boolean) {
+    const now = dragRef.current
+    if (!now) return
+    updateDrag(undefined)
+    if (!now.moving) return
+    onTry?.()
+    if (keep && now.end !== now.first) onHits?.(now.at, now.end)
+  }
+
+  // Escape gives the skill its length back.
+  const dragging = moving !== undefined
+  useEffect(() => {
+    if (!dragging) return
+    const key = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      event.preventDefault()
+      updateDrag(undefined)
+      onTry?.()
+    }
+    window.addEventListener('keydown', key)
+    return () => window.removeEventListener('keydown', key)
+  }, [dragging, onTry])
 
   if (!timeline) {
     return <p className={styles.empty}>Add a skill that has a time, and the timeline shows here.</p>
@@ -130,6 +216,57 @@ export function ComboTimeline({ timeline, selected, onSelect }: ComboTimelinePro
   const rows = iconRows(steps, perSecond)
 
   const speeds = speedTexts(timeline.speeds, perSecond)
+
+  const press = (step: TimelineStep) => (event: ReactPointerEvent<HTMLButtonElement>) => {
+    const first = endOf(step)
+    if (!onHits || !step.ends || !first || event.button !== 0) return
+    // On a touch screen a swipe scrolls the lanes, but over the selected skill.
+    if (event.pointerType === 'touch' && step.at !== at) return
+    event.currentTarget.setPointerCapture(event.pointerId)
+    updateDrag({
+      at: step.at,
+      pointerId: event.pointerId,
+      x: event.clientX,
+      perSecond,
+      axis,
+      start: step.start,
+      first,
+      ends: step.ends,
+      end: first,
+      flip: false,
+      moving: false,
+    })
+  }
+
+  const move = (event: ReactPointerEvent<HTMLButtonElement>) => {
+    const now = dragRef.current
+    if (!now || event.pointerId !== now.pointerId) return
+    const far = event.clientX - now.x
+    if (!now.moving && Math.abs(far) < DRAG_DISTANCE) return
+    if (!now.moving && now.at !== selected) onSelect(now.at)
+    const end = nearestEnd(now.ends, now.first.seconds + far / now.perSecond)
+    if (now.moving && end === now.end) return
+    const scroll = scrollRef.current
+    const room = scroll
+      ? scroll.clientWidth + scroll.scrollLeft - (now.start + end.seconds) * now.perSecond
+      : Infinity
+    updateDrag({ ...now, end, flip: room < DRAG_TEXT_ROOM, moving: true })
+    if (end !== now.end) onTry?.({ at: now.at, end })
+  }
+
+  const release = (event: ReactPointerEvent<HTMLButtonElement>) => {
+    if (event.pointerId === dragRef.current?.pointerId) endDrag(event.type === 'pointerup')
+  }
+
+  /** The left and right arrow keys: one length shorter or longer. */
+  const changeByKey = (step: TimelineStep) => (event: ReactKeyboardEvent) => {
+    const by = event.key === 'ArrowLeft' ? -1 : event.key === 'ArrowRight' ? 1 : 0
+    const now = endOf(step)
+    if (by === 0 || !onHits || !step.ends || !now || dragRef.current) return
+    event.preventDefault()
+    const next = step.ends[step.ends.indexOf(now) + by]
+    if (next) onHits(step.at, next)
+  }
 
   return (
     <div className={styles.timeline}>
@@ -274,6 +411,7 @@ export function ComboTimeline({ timeline, selected, onSelect }: ComboTimelinePro
                 '--apart': place(apart),
               } as CSSProperties
             }
+            data-dragging={dragging || undefined}
           >
             {current && (
               <div
@@ -299,26 +437,46 @@ export function ComboTimeline({ timeline, selected, onSelect }: ComboTimelinePro
             </div>
 
             <div className={`${styles.lane} ${styles.skills}`}>
-              {steps.map((step, n) => (
-                <button
-                  key={step.at}
-                  type="button"
-                  aria-pressed={step.at === at}
-                  aria-label={`Step ${step.at + 1}, ${step.name}, starts at ${momentText(step.start, unit)}, takes ${lengthText(step.seconds, unit)}${step.counted ? '' : ', not counted'}`}
-                  className={`${styles.step} ${step.counted ? '' : styles.grey} ${step.full === undefined ? '' : styles.short}`}
-                  style={{ left: place(step.start), width: place(step.seconds) }}
-                  onClick={() => onSelect(step.at)}
-                >
-                  {rows[n] !== undefined && (
-                    <span className={`${styles.stepIcon} ${rows[n] === 1 ? styles.upper : ''}`}>
-                      <SkillIcon code={step.code} src={step.icon} size="fill" />
+              {steps.map((step, n) => {
+                const canDrag = onHits !== undefined && step.ends !== undefined
+                const hits =
+                  canDrag && step.hitsOf !== undefined
+                    ? `, ${hitsText(step.hits.length, step.hitsOf)}`
+                    : ''
+                return (
+                  <button
+                    key={step.at}
+                    type="button"
+                    aria-pressed={step.at === at}
+                    aria-label={`Step ${step.at + 1}, ${step.name}, starts at ${momentText(step.start, unit)}, takes ${lengthText(step.seconds, unit)}${hits}${step.counted ? '' : ', not counted'}`}
+                    title={
+                      canDrag
+                        ? 'Drag, or press the left and right arrow keys, to change its hits'
+                        : undefined
+                    }
+                    className={`${styles.step} ${step.counted ? '' : styles.grey} ${step.full === undefined ? '' : styles.short} ${canDrag ? styles.canDrag : ''}`}
+                    style={{ left: place(step.start), width: place(step.seconds) }}
+                    onClick={() => onSelect(step.at)}
+                    onPointerDown={press(step)}
+                    onPointerMove={move}
+                    onPointerUp={release}
+                    onPointerCancel={release}
+                    onKeyDown={changeByKey(step)}
+                  >
+                    {rows[n] !== undefined && (
+                      <span className={`${styles.stepIcon} ${rows[n] === 1 ? styles.upper : ''}`}>
+                        <SkillIcon code={step.code} src={step.icon} size="fill" />
+                      </span>
+                    )}
+                    <span className={styles.bar}>
+                      {step.seconds * perSecond >= NUMBER_ROOM && step.at + 1}
+                      {canDrag && step.seconds * perSecond >= GRIP_ROOM && (
+                        <span className={styles.grip} />
+                      )}
                     </span>
-                  )}
-                  <span className={styles.bar}>
-                    {step.seconds * perSecond >= NUMBER_ROOM && step.at + 1}
-                  </span>
-                </button>
-              ))}
+                  </button>
+                )
+              })}
               {steps.flatMap((step) =>
                 step.hits.map((hit, n) => (
                   <span
@@ -337,6 +495,26 @@ export function ComboTimeline({ timeline, selected, onSelect }: ComboTimelinePro
                   </span>
                 </div>
               ))}
+              {moving && current && (
+                <>
+                  {moving.ends.map(({ hits, seconds }) => (
+                    <span
+                      key={hits}
+                      aria-hidden="true"
+                      className={styles.stop}
+                      style={{ left: place(current.start + seconds) }}
+                    />
+                  ))}
+                  <span
+                    aria-hidden="true"
+                    className={`${styles.dragText} ${moving.flip ? styles.flip : ''}`}
+                    style={{ left: place(current.start + current.seconds) }}
+                  >
+                    {current.hitsOf !== undefined && `${hitsText(current.hits.length, current.hitsOf)}, `}
+                    {lengthText(current.seconds, unit)}
+                  </span>
+                </>
+              )}
               {current?.full !== undefined && (
                 <div
                   aria-hidden="true"
@@ -476,6 +654,7 @@ export function ComboTimeline({ timeline, selected, onSelect }: ComboTimelinePro
             ['legendGrey', 'Not counted'],
             ['legendUse', 'A skill is used'],
             ['legendHit', 'A hit lands'],
+            ...(onHits ? ([['legendDrag', 'Drag to change its hits']] as const) : []),
             ['legendReady', 'Ready, not used yet'],
             ['legendCurrent', 'Selected step'],
           ] as const
@@ -489,6 +668,15 @@ export function ComboTimeline({ timeline, selected, onSelect }: ComboTimelinePro
     </div>
   )
 }
+
+/** "1 of 2 hits". */
+const hitsText = (hits: number, of: number) => `${hits} of ${of} ${of === 1 ? 'hit' : 'hits'}`
+
+/** The end closest to this many seconds; of two as close, the one with more hits. */
+const nearestEnd = (ends: readonly StepEnd[], seconds: number): StepEnd =>
+  ends.reduce((best, end) =>
+    Math.abs(end.seconds - seconds) <= Math.abs(best.seconds - seconds) ? end : best,
+  )
 
 /**
  * The row of each step's icon: 0 over its bar, 1 above that when it would

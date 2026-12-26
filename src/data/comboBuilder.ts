@@ -226,6 +226,22 @@ export function keepHits(steps: readonly BuildStep[], loop: boolean, data: Metho
 }
 
 /**
+ * Set the hits a step lands before the next skill cuts it short. None: all
+ * it can land before that skill.
+ */
+export function setHits(
+  steps: readonly BuildStep[],
+  at: number,
+  hits: number | undefined,
+): BuildStep[] {
+  return steps.map((step, i) => {
+    if (i !== at) return step
+    const { hits: _hits, ...whole } = step
+    return hits === undefined ? whole : { ...whole, hits }
+  })
+}
+
+/**
  * Move the skill at `from` to `to` (Earlier, Later, or a drop). A wait
  * stays where it was: it belongs to the place, not to the skill.
  */

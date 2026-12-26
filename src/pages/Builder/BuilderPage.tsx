@@ -37,7 +37,7 @@ import {
   suggestAgain,
   type Exclusions,
 } from '../../data/comboSearch.ts'
-import { effectsOf } from '../../data/dpsMethod.ts'
+import { effectsOf, type MethodOptions } from '../../data/dpsMethod.ts'
 import { DEFAULT_SETTINGS, type GeneratorSettings } from '../../data/generatorKept.ts'
 import { SEARCH, type Generate, type Suggest } from '../../data/searchWorkers.ts'
 import { excludedItem, suggestionItem } from '../../data/suggestionView.ts'
@@ -74,6 +74,7 @@ import {
   saveProblem,
   scoreBuilding,
   scoreBuilt,
+  setHits,
   stringPicks,
   withoutWaits,
   type BuildStep,
@@ -88,8 +89,9 @@ import {
   speedsText,
   type BuilderOptions,
   type ScoredClass,
+  type ScoredCombo,
 } from '../../data/comboFigures.ts'
-import { comboTimeline } from '../../data/comboTimeline.ts'
+import { comboTimeline, type StepEnd } from '../../data/comboTimeline.ts'
 import { methodDataOf } from '../../data/gameMethod.ts'
 import {
   asSteps,
@@ -250,6 +252,8 @@ export function BuilderPage({
   const [table, setTable] = useState<SkillTable>()
   const [justSaved, setJustSaved] = useState(false)
   const [timelineOpen, setTimelineOpen] = useState(firstOpen)
+  // The length a skill is dragged to in the timeline, before it is let go: only the timeline shows it.
+  const [tried, setTried] = useState<{ at: number; end: StepEnd }>()
   const [settings, setSettings] = useState(firstSettings)
   // Here, not in its tab: a search goes on while another tab is open.
   const generator = useGenerator<GeneratorAsked>(generate)
@@ -511,6 +515,20 @@ export function BuilderPage({
     return { kind: 'found', items: suggestionItems }
   }
 
+  /** The steps of a combo after a change, with the waits and the hits they then have. */
+  function placedSteps(next: Snapshot, place = true): BuildStep[] {
+    if (!data) return [...next.steps]
+    let placed = next.steps
+    if (place && next.waits) {
+      // At the attack speed of the combo after the change, not of the one before.
+      const nextExtra = builderExtra(kept.bonus, kept.effectsUp, next.loop)
+      const after = scoreBuilt(next.steps, next.loop, data, parameters, of, nextExtra)
+      const at = buildingOptions(parameters, of, nextExtra, after)
+      placed = placeWaits(next.steps, next.loop, data, at)
+    }
+    return keepHits(placed, next.loop, data)
+  }
+
   /**
    * One change of the combo, which Undo takes back. With "Allow waits" on,
    * the waits are written after it, unless it removed one.
@@ -522,15 +540,7 @@ export function BuilderPage({
     place = true,
     left: Sequence = NO_REST,
   ) {
-    let placed = next.steps
-    const nextExtra = builderExtra(kept.bonus, kept.effectsUp, next.loop)
-    if (place && next.waits && data) {
-      // At the attack speed of the combo after the change, not of the one before.
-      const after = scoreBuilt(next.steps, next.loop, data, parameters, of, nextExtra)
-      const at = buildingOptions(parameters, of, nextExtra, after)
-      placed = placeWaits(next.steps, next.loop, data, at)
-    }
-    if (data) placed = keepHits(placed, next.loop, data)
+    const placed = placedSteps(next, place)
     setHistory((now) => [...now, { steps, loop: kept.loop, waits: kept.waits }])
     setKept((now) => ({ ...now, ...next, steps: placed }))
     setSelected(select)
@@ -540,6 +550,7 @@ export function BuilderPage({
     // The first wait the builder wrote for this change (mock 63).
     const at = placed.findIndex((step, i) => step.wait && !next.steps[i]?.wait)
     if (at >= 0 && data) {
+      const nextExtra = builderExtra(kept.bonus, kept.effectsUp, next.loop)
       const after = scoreBuilt(placed, next.loop, data, parameters, of, nextExtra).result
       const written = waitMessage(at + 1, after.steps[at].wait ?? 0)
       // On a loop's first step with a time it is the wait back to the start.
@@ -598,6 +609,13 @@ export function BuilderPage({
   function remove(at: number) {
     const name = nameOf(steps[at].skill)
     change(snapshot({ steps: removeSkill(steps, at) }), `${name} removed`)
+  }
+
+  /** A skill of the timeline was given another length: the hits it lands before the next one. */
+  function changeHits(at: number, { hits, keeps }: StepEnd) {
+    const of = timeline?.steps.find((one) => one.at === at)?.hitsOf
+    const said = `${nameOf(steps[at].skill)} lands ${hits} of ${of} hits`
+    change(snapshot({ steps: setHits(steps, at, keeps) }), said, at)
   }
 
   function undo() {
@@ -745,9 +763,18 @@ export function BuilderPage({
         )
       : checksWithNoData(steps.length)
   // With a time for no step there is nothing to draw; its row stays (decision 0063).
+  const timelineOf = (drawn: readonly BuildStep[], from: ScoredCombo, at: MethodOptions) =>
+    skills && comboTimeline(from.result, drawn, kept.loop, skills, from.speed, at)
+  /** The timeline while a skill is dragged: the combo as it would be with that length. */
+  const triedTimeline = () => {
+    if (!tried || !data) return undefined
+    const placed = placedSteps(snapshot({ steps: setHits(steps, tried.at, tried.end.keeps) }))
+    const after = scoreBuilt(placed, kept.loop, data, parameters, of, extra)
+    return timelineOf(placed, after, buildingOptions(parameters, of, extra, after))
+  }
   const timeline =
-    timelineOpen && scored && skills && scored.result.untimed < steps.length
-      ? comboTimeline(scored.result, steps, kept.loop, skills, scored.speed, options)
+    timelineOpen && scored && scored.result.untimed < steps.length
+      ? (triedTimeline() ?? timelineOf(steps, scored, options))
       : undefined
 
   // What each tick and add-on adds is worked out for this combo. None for an
@@ -841,7 +868,13 @@ export function BuilderPage({
               onTimeline?.(open)
             }}
           >
-            <ComboTimeline timeline={timeline} selected={selected} onSelect={setSelected} />
+            <ComboTimeline
+              timeline={timeline}
+              selected={selected}
+              onSelect={setSelected}
+              onHits={changeHits}
+              onTry={setTried}
+            />
           </Disclosure>
         </div>
       </section>
