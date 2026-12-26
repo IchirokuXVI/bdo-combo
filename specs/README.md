@@ -88,5 +88,6 @@ Research findings are not specs. They live in
 | [0061](decisions/0061-what-the-build-of-parameters-chose.md) | What the build of Parameters chose where decisions and mocks are silent: add-on rows by class, waits, what a tick adds, the first pass, the lowest speed | proposed |
 | [0062](decisions/0062-no-time-margin.md) | No time margin on skill times, for now | accepted |
 | [0063](decisions/0063-builder-side-column-stays.md) | The combo builder keeps its parts in place: Buffs, Checks, "Allow waits" and Timeline always show | accepted |
+| [0064](decisions/0064-suggestions-and-the-combo-generator.md) | Suggestions and the combo generator: the styles, where a combo ends, excluded skills, which links | proposed |
 
 Template: [decisions/TEMPLATE.md](decisions/TEMPLATE.md)

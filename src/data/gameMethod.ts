@@ -345,6 +345,15 @@ export function gameSource(file: GameSkillsFile): MethodSource {
       return cuts && ending(number, undefined, cuts)?.frames(attackSpeed)
     },
     shorterBefore: () => undefined,
+    link: (number, from, next) => {
+      const line = routeOf(number, from)
+      const cut = wayOut(line?.route.cuts[next])
+      const flow = (cut !== undefined && cut[2] !== STANDING) || /\bFlow:/.test(skills[next]?.name ?? '')
+      if (!line || !cut || cut[3] < line.hits.length) return { flow, saves: 0 }
+      const whole = routeTime(line.route.pieces, attackSpeed)
+      const taken = routeTime(line.route.pieces, attackSpeed, cut)
+      return { flow, saves: whole > 0 ? Math.max(0, 1 - taken / whole) : 0 }
+    },
     input: () => undefined,
   }
 }
