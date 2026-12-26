@@ -4,6 +4,10 @@ Written: 2026-12-25. This plan is disposable. Durable results go to `specs/`.
 Status: draft. The owner answered part of it on 2026-12-25 ("Decided by the
 owner") and approved the mocks of step 2 on 2026-12-26: screens 144 to 153 of
 [docs/design](../docs/design/README.md). The rest is in "Choices for the owner".
+The generator's screens were designed again the same day, at the owner's request
+("The generator's screens, designed again"), and approved with one text changed:
+they are now 147 to 151 and 153 to 158. The owner also changed how the rows of the
+suggestions work: step 6a, not built yet.
 The decision record of step 1,
 [0064](../specs/decisions/0064-suggestions-and-the-combo-generator.md), is
 accepted since 2026-12-26.
@@ -321,24 +325,24 @@ drawn. It can be closed, and stays closed.
 | Part | Detail |
 |---|---|
 | A row | the icon and name of the skill or string, the icons of what follows, smaller and quieter, then its label or reason. A press adds the skill or string only |
-| Opening the popover | the pointer on the row, after a short delay; or a button at the end of the row, for touch and for the keyboard |
+| Opening the popover | the pointer on the row, after a short delay, but not on the button at its end; or a press of that button, for touch and for the keyboard |
 | The popover | the sequence with each name, input and time; the time and damage it adds and "Combo DPS (%/s) goes to"; "Add Fatal Blow", "Add all 4", "Do not suggest again" |
 | Closing | Escape, a press outside, or the pointer leaving both the row and the popover |
-| Phone | the popover is a panel under the row |
+| Phone | the popover is a panel under the row. The DPS is in one place in every row, at the right and at mid height. The button is 56 px wide, its icon still 16 |
 
 "Add all 4" is one change: one Undo takes it back. Today's `Popover` is a
 tooltip and holds only text, so one with buttons is a new part.
 
 **Generator tab.** The figures panel stays above, as on the other tabs. Then
 the settings, "Generate combo", and up to 3 results, each with its icons, DPS,
-duration, skills a second and "Use this combo". Using one replaces the steps;
+duration, skills a second, "Details" and "Use this combo". Using one replaces the steps;
 Undo brings the old ones back, so it asks nothing. A page has one main button:
 here it is "Generate combo", and "Save combo" is an outlined one.
 
 | State | Shown |
 |---|---|
 | Working | progress and Cancel |
-| Low APM | how much damage it gives up against the best Most damage combo found |
+| Low APM, Flow sequences | on each combo, about how much DPS it gives up against Most damage |
 | No combo ends the way asked | the nearest one, and what stopped it |
 | The monster cannot be used, or takes over 30 s | the reason |
 | A class with no times yet, or an empty list of skills | why there is nothing |
@@ -346,6 +350,51 @@ here it is "Generate combo", and "Save combo" is an outlined one.
 | Class from the game's files | the times are estimates, as Checks says |
 
 The navbar menu "Combo builder" gets "Generator" (`#/builder/generator`).
+
+### The generator's screens, designed again
+
+2026-12-26: 147 to 151 and 153 to 158 of [docs/design](../docs/design/README.md).
+The owner did not take the version with a column of settings: Wizard and
+Witch have 14 choices of skills (decision 0066), one row for each would make the
+column very high, and the page and small boxes must not change height while the
+app is used. The owner left the design free.
+
+| Part | Now |
+|---|---|
+| Settings | one bar over the whole width: Style, Start from, End the combo with its value beside it, and "Choose skills" with "4 excluded, 2 of 14 picked" under it. Every way to end has the same room |
+| Skills | a window of their own (154). Left, "Learn one of each": a row for each choice, both skills side by side; pressing the picked one again takes the pick back, and "Clear picks" takes back all. Right, "Excluded": the cooldown option, a search field and every skill with a tick. A pick locks the other skill there. The window keeps its height; each list scrolls inside it |
+| Skills, on a phone | the whole screen, with two tabs, "Learn (2 of 14)" and "Excluded (4)" (156, 157) |
+| Messages | one place, left of "Generate combo", of one height: ready, progress with Cancel, what was found, and every problem. On a phone it is under the button, with "See the combos" once there are some; the page never scrolls by itself |
+| Results | three places of one size, there before the first search. While a new search runs the old combos stay, dimmed. Icons in one line on a desktop and three on a phone; what does not fit is "+34" and in Details |
+| Details | a window (155, 158) with the skills to learn and every skill in order with its time, and "Use this combo" |
+
+Height of the whole page (`computed`, on the drawings): 1334 px at 1440 px wide, before a
+search, with results, with each way to end and from the combo in the builder. A
+result is 166 px, on a phone 352.
+
+The owner's answers of the same day:
+
+- The goal stays 20 s for a combo, but the text under "Generate combo" is "The search
+  takes some time, usually less than 30 seconds.", in place of one that said 20.
+- How much the 3 generated combos must differ stays as it is. Two of Wizard
+  Succession's use the same skills in another order, and that is accepted for now.
+- Suggestions also start an empty combo: decision 0068 (proposed), built in a
+  pull request of its own, from the branch `feat/start-suggestions`.
+- The rows of the suggestions change: step 6a.
+
+Found while drawing, to do in part C:
+
+- Ninja's choices are not read: `dpsMethod.ts` gives `choices: []` for a class with
+  a `skills.json`, and `BuilderPage` does not load its `game-skills.json`. The tab
+  needs them by skill number. Oni Shadow, Illusion of Restraint and Ghost Slash
+  have no times, so a pick of one only leaves the other out.
+- `generatorKept.ts` keeps no picks, end or start yet. Add them to
+  `saved-data.md` in the same change.
+- What a Low APM combo gives up is measured against the first search of the
+  style, not the best combo that a Most damage run shows (123,797 against 124,150
+  for Ninja). So the text says "about".
+- A story measures that the height of the settings and of the results is the same
+  before, during and after a search, at 1440 and 390 px.
 
 ## Steps
 
@@ -361,7 +410,8 @@ at once.
    answers, the settings and the three styles. It says that generated combos
    may use every link the builder allows, which decision 0003, point 5, does
    not let the agent's own shipped combos do. The owner accepts it.
-2. Done on 2026-12-26: the screens, 144 to 153.
+2. Done on 2026-12-26: the screens, 144 to 158. Those of the generator were
+   designed again and approved the same day.
 3. Done on 2026-12-26 ("What step 3 gave"): `src/data/comboSearch.ts`, a pure function from the steps, the class's
    data, the options and the settings to a ranked list. No React, no worker.
    Improve the look ahead until the checks of quality and speed below pass.
@@ -378,11 +428,23 @@ at once.
    Combo tab. Settings kept in the browser.
 6. Done on 2026-12-26. Update `app-screens.md` and `saved-data.md`.
 
+   6a. Asked by the owner on 2026-12-26, drawn in 144, 145, 146 and 152, not built
+   yet. In `SuggestionRow.tsx` and its styles:
+
+   | Change | As built |
+   |---|---|
+   | The details open with the pointer on the row, not on the button at its end. Open already, they stay while the pointer crosses the button to reach them | the button is part of the row, so the pointer on it opens them too |
+   | On a phone the button is 56 px wide; its icon stays 16 | 44 px |
+   | On a phone the DPS is in one place in every row | already so: only the drawing of a string had it at the bottom. Check it with a string of 4 skills |
+
+   A story covers the first: the pointer on the button alone opens nothing.
+
 ### Part C: the generator
 
 7. The HP of the monsters as data the app reads, from the table of
    `zone-monsters.md`, with its source. Then the tab, its route, the navbar
-   entry, the results, and "Use this combo" with Undo.
+   entry, the skills to learn (decision 0066, point 5), the results, and "Use
+   this combo" with Undo.
 8. Update `app-screens.md`, `product.md` (its open question on filler) and
    `glossary.md` (APM, style, suggestion).
 

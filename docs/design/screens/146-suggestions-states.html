@@ -25,15 +25,22 @@ body{margin:0;background:#121917}header li:hover>ul,header li:focus-within>ul{vi
 .cl>span:last-child{margin-left:-12px}
 .popw{position:absolute;left:100%;top:-1px;z-index:5;box-sizing:border-box;width:332px;padding-left:16px;visibility:hidden}
 .pop{box-sizing:border-box;padding:16px;border:1px solid #6F8279;border-radius:6px;background:#26332D;box-shadow:0 8px 24px rgba(6,10,8,.6);line-height:1.5}
-.sg:hover .popw,.sg:focus-within .popw,.sg.open .popw{visibility:visible}
+/* The pointer on the row opens the details; on the button at its end it does not, only a press does. */
+.popw{transition:visibility 0s .3s}
+.sgb:hover~.popw,.popw:hover,.sg:focus-within .popw,.sg.open .popw{visibility:visible;transition-delay:0s}
+.sgb:hover~.popw{z-index:6}
 .sgl:hover .sg.open:not(:hover) .popw{visibility:hidden}
 .ph .sg{flex-wrap:wrap}
 .ph .sgl{margin-top:4px}
-.ph .sgb{flex-wrap:wrap;gap:4px 12px;width:calc(100% - 44px)}
-.ph .sgb .nm{flex:1 1 170px}
+/* On a phone: the DPS has one place at the right in every row, and the button is 56 px wide. */
+.ph .sgb{display:grid;grid-template:'ics nm dps' auto '. th dps' auto / auto minmax(0,1fr) 56px;align-content:center;gap:4px 12px;width:calc(100% - 56px)}
+.ph .sgb:has(.ics img+img){grid-template:'ics dps' auto 'nm dps' auto 'th dps' auto / minmax(0,1fr) 56px}
+.ph .sgb .ics{grid-area:ics}
+.ph .sgm{width:56px}
+.ph .sgb .nm{grid-area:nm}
 .ph .sgb .f1{display:none}
-.ph .sgb .f2{width:auto}
-.ph .sgb .th{order:5;width:100%;padding-left:44px}
+.ph .sgb .f2{grid-area:dps;width:auto}
+.ph .sgb .th{grid-area:th;width:auto}
 .ph .sgb .th:empty{display:none}
 .ph .popw{position:static;display:none;width:100%;padding:0}
 .ph .sg.open .popw{display:block;visibility:visible}
