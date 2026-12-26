@@ -157,7 +157,7 @@ describe('skills of which only one can be learned (decision 0066)', () => {
         ...source,
         base: (skill) => values[skill]?.base ?? source.base(skill),
         cooldown: (skill) => values[skill]?.cooldown ?? source.cooldown(skill),
-        before: (skill, from, next) => changed(skill, source.before(skill, from, next)),
+        before: (skill, from, next, hits) => changed(skill, source.before(skill, from, next, hits)),
         inFull: (skill, from) => changed(skill, source.inFull(skill, from)),
         atEnd: (skill, from) => changed(skill, source.atEnd(skill, from)),
       },
@@ -175,8 +175,9 @@ describe('skills of which only one can be learned (decision 0066)', () => {
     const [open, quick, heavy] = [best([]), best(['4032']), best(['4033'])]
     expect(quick.result.dps).toBeGreaterThan(heavy.result.dps!)
     expect(open.steps.map(({ skill }) => skill)).toContain('4033')
-    // Whole searches: about 3 s, more on a busy computer.
-  }, 30_000)
+    // Whole searches, each with and without skills left early (decision 0067):
+    // 10 to 20 s, and 40 s on GitHub's computers.
+  }, 120_000)
 })
 
 test('a skill the user took out of the excluded ones stays out', () => {
