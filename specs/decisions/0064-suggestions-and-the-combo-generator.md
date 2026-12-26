@@ -1,9 +1,10 @@
 # 0064: Suggestions and the combo generator
 
-Status: proposed
+Status: accepted
 Date: 2026-12-26
 Decided by: project owner (answers of 2026-12-25 and 2026-12-26, in chat, and
-the approved mocks); the points marked "agent" are proposals
+the approved mocks); the agent proposed the points marked "agent", and the
+owner accepted the whole record on 2026-12-26
 
 ## Context
 

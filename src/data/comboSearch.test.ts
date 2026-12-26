@@ -9,6 +9,8 @@ import {
   DEFAULT_EXCLUSIONS,
   excludedSkills,
   generateCombos,
+  suggesterOf,
+  suggesting,
   suggestNext,
   type SearchInput,
 } from './comboSearch.ts'
@@ -73,6 +75,16 @@ describe('an excluded skill', () => {
       expect(added.filter((skill) => excluded.has(skill))).toEqual([])
     }
   })
+})
+
+test('the suggestions are the same however the work is shared out', () => {
+  const picks = [...stringPicks(file), ...skillPicks(file, data)]
+  const asked = { ...input, steps: fromSeq('BH1 M FB SS HA EM BS FC BM GC SF M'), picks, style: 'low-apm' as const }
+  const suggester = suggesterOf(asked)!
+  const work = suggesting(asked, suggester, 7)
+  let step = work.next()
+  while (!step.done) step = work.next(step.value.flatMap(suggester.look))
+  expect(step.value).toEqual(suggestNext(asked))
 })
 
 test('a combo that ends at a damage ends with the first skill that reaches it', () => {
