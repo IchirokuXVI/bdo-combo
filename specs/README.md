@@ -96,5 +96,6 @@ Research findings are not specs. They live in
 | [0069](decisions/0069-one-class-at-a-time.md) | Every page has the Class field in its header, and Browse and Saved show one class at a time | accepted |
 | [0070](decisions/0070-what-a-buff-counts-for.md) | What a buff counts for: an add-on needs a hit, down, air and special attack buffs of skills count, and what a use adds with its buff | accepted |
 | [0071](decisions/0071-ninja-from-the-game-files.md) | Succession Ninja is scored from the game's files, like every class; skills by number | proposed |
+| [0072](decisions/0072-class-buff-attack-speed-does-not-add.md) | The class buff's attack speed does not add to a skill's: the biggest counts. Black Spirit's Rage and add-ons add | accepted |
 
 Template: [decisions/TEMPLATE.md](decisions/TEMPLATE.md)

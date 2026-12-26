@@ -1,0 +1,276 @@
+# Plan 28: a solution for each class's mechanics, then the shared system
+
+Written: 2026-12-26. This plan is disposable. Durable results go to `specs/` and
+`docs/research/`.
+Status: accepted by the owner on 2026-12-27, with decision 0072.
+
+Plan 25 found what each class builds up. This plan decides, class by class, how that
+counts in a combo. The shared system is designed only after that, from what the
+classes turned out to need (the owner, 2026-12-26). **No class mechanic is built in
+this plan**; the build gets its own plan (step 4).
+
+Read `AGENTS.md` first, then decision
+[0065](../specs/decisions/0065-class-mechanics-in-a-combo.md),
+[class-mechanics.md](../docs/research/class-mechanics.md), the class's own
+`mechanics.md`, and [dps-method.md](../specs/dps-method.md) ("A class from the game's
+files").
+
+## Goal
+
+1. A solution for each of the 51 specs that have a mechanic: what the app must count,
+   with which values, and how we know it is right.
+2. One list of what the shared system must be able to do, each line with the classes
+   that need it.
+3. From that list: a decision record for the shared system, and the plan to build it.
+
+## What a solution is
+
+One section for each spec in a new spec, `specs/class-mechanics.md` (`draft` until the
+owner accepts a section; each section says whether it is accepted). Short, tables first:
+
+| part | says |
+|---|---|
+| Rule | what is given, by what, for how long, what it changes, what ends it, and what happens on cooldown |
+| Simplification | what we count as always on or leave out, and why that changes little |
+| Values | each number and its source. Skill numbers, never names only |
+| Data | what `game-skills.json` already holds, and what must be added or read from the game's files |
+| At the start | what is up at the first step of a combo, and in the next pass of a loop |
+| Needs | the lines of "What the shared system must do" it uses |
+| Check | a worked example by hand: a short combo with its damage before and after, and a measured figure where there is one |
+
+**Prefer the simplest rule that gives the right figure.** Something a normal rotation
+always keeps up is counted as always on, not simulated. That is the owner's answer
+already for Wukong's Fighting Buddha and for the 20 s and 30 s states of Berserker
+and Maehwa.
+
+## Step 0: attack speed, on its own
+
+The owner, 2026-12-26: the class buff's attack speed does not add to that of a skill's
+buff, only the biggest counts; Black Spirit's Rage and add-ons do add. It is
+[decision 0072](../specs/decisions/0072-class-buff-attack-speed-does-not-add.md)
+(accepted). It needs nothing from the rest of this plan: build it first, in a pull
+request of its own. Of the first six it touches Kunoichi
+Succession, and Drakania Awakening once the +15% of her forms counts.
+
+## Step 1: for each class
+
+1. **Bring the page up to date.** Run `combo_compare.mjs` `scan` and `score` again for
+   the spec: the pages were written before #118 to #128, so "what the app does today"
+   and "ours" may be old. Correct those rows.
+2. **Answer what is open**, in this order: the tooltip, the game's files, footage we
+   have. Ask the owner only what those cannot say, as one precise test. The owner does
+   not play most classes.
+3. **Write the solution**, as above.
+4. **Try it** on the two player combos of the page: work out the changed steps by hand
+   or with a one-off script. The app's code is not changed.
+5. **Add its needs** to the list below, or reuse a line. A new line is a finding: say
+   which class forced it.
+6. **Show the owner** the solution in a few lines. The first six one at a time; later
+   ones in groups of about five.
+
+When both specs of a class, or two classes, have the same mechanic (Martial Spirit
+Shards of Mystic and Striker, the Keepers of Witch and Wizard, Imperious Command of
+Dark Knight), solve it once at the first of them and only check the other.
+
+## The first six
+
+The owner's order. "Known" is from the pages and from `game-skills.json`, client 3561.
+
+### 1. Kunoichi Succession
+
+| | |
+|---|---|
+| Known | Everything about the jutsu, tested by the owner, on cooldown too: **no more tests are needed**. Three marks of 30 s (groups 690, 691, 692), given by a use off cooldown, no hit needed. 4663 and 4664 ask for all three, do their release damage in place of the plain one, and end all three, on cooldown too |
+| | the release takes exactly the time of the plain attack (the owner, 2026-12-27; known from play, not measured). So only the damage changes: 4032% and 10478% in place of 3368% twice for 4664, 7484% in place of 5152% for 4663 |
+| In the data | the marks (buffs of type 34) and what asks for them (type 16). The release percentages are in `damage`, but no attack of a piece has them |
+| To solve | how the data says it: the release percentages on the attacks of the plain way |
+| | the rule for use on cooldown: 4664 with the jutsu loses nothing on it. The shares of 6 other skills are measured, none worth it |
+| | 3114 Heart Aiming needs Concealment: the app lets it come after a wait without it |
+| | 4662 left with 0 hits by Ghost Step (920) still gives Spirit, but 920 has no start in the data |
+| Check | 4664 with three jutsu: 29 020% off and on cooldown (13 472% now); used on cooldown without them: 6 194% |
+
+### 2. Ninja Succession
+
+Probably nothing to build.
+
+| | |
+|---|---|
+| Known | the poison is a fixed 420 damage, and Concealment gives no damage |
+| To solve | confirm it. The page was written when the app scored Ninja from footage; since decision 0071 it uses the game's files, so its skills were never scanned like those of the other classes. A scan on 2026-12-26 shows three with a gap: 3107 and 3118 count 0, and 3102 counts one of its directions |
+| | whether Heart Aiming needs Concealment here too, as for Kunoichi |
+| | Fox Claw on cooldown has a known figure (9396%); it uses the same need as Kunoichi's |
+| Check | the figures of C1 do not change |
+
+### 3. Musa Succession
+
+| | |
+|---|---|
+| Known | Serene Mind: 7 s, given by hits of 17 skills off cooldown. It lets one of four skills be used on cooldown, and that use ends it. Measured: Blooming 42%, Blaze and Gale 60%. Others go on cooldown without it: Cyclone Slash 58.5%, Divider 45%, Carver 40%, Rising Storm 34% |
+| | Carver does 2 more hits of 3196% whenever Carver: Typhoon (1278) is ready; that has its own 8 s, against 6 s for Carver |
+| | a use on cooldown does not start the cooldown again (the owner, 2026-12-26): the next full use comes when it would have come without it |
+| In the data | 1278 is marked `part_of`. Neither Serene Mind nor any share on cooldown is there |
+| To solve | the list of the 17 skills by number, and which hit gives the buff |
+| | Prime: Dragon Bite, which gives Serene Mind, counts 6106% of 12 090%: see why |
+| Check | Carver 12 452% then 6060% when used again within 8 s; Blooming on cooldown 10 276% |
+
+### 4. Agent Awakening
+
+| | |
+|---|---|
+| Known | Soul Snatch: each hit of a snatching skill raises the scythe by one level, to 2 (20 s), then awakened (30 s); when that ends it falls to nothing. 9138 awakens it at once |
+| | Blink (9966, 14 s) repeats the damage of Grim Reaper's Judgment (9164): 65 248% for the pair |
+| In the data | the marks of 9138 and 9141, not those of the snatching skills. 9139 To the Gallows counts 0, though its plain attack is 1502% x2. 9167 Wraithfire always counts its full 37 228%, the Realm of the Dead with it. 9966 has no start |
+| To solve | **9138 is also the class buff toggle.** With the toggle on, is the scythe awakened for the whole combo? A first proposal: yes |
+| | the damage, and the time, of 9139, 9144 and 9167 with and without the awakened scythe |
+| | how Blink is a step: its time, and that it only follows 9164 |
+| | 9141 March of the Dead is ready again when the scythe awakens: worth counting, or too rare in 40 s? |
+| | Piercing or Explosive Round: see Agent Succession |
+| Check | combo A of the page, "Awakened Scythe active": 281 893% base by the player's sheet |
+
+### 5. Agent Succession
+
+| | |
+|---|---|
+| Known | Hexround: Engage (9967) does 15 hits, and 30 while Gannicus's Gambit is on (the owner's test). The app counts the 15 since #118 |
+| | **Gannicus's Gambit (9968) is the class buff toggle**, so the 30 hits follow from the toggle |
+| In the data | the hexround's extra attacks: their damage lines are in the skills (Mozambique Drill, Run 'N Gun), and the moments are in the pieces (`passive_hits` of 9985, `calls`). The app counts them always |
+| To solve | whether those extra attacks need the hexround of 9967 to be out, or always come. If they need it: how long it stays |
+| | Piercing or Explosive Round. The generator can already hold such a pick (decision 0066), and a pick then has to change damage: Piercing gives monster DP −25 for 10 s on hits of four skills, Explosive skill damage +10% on two. The data has the −25 on those skills (group 2069) but not as something that counts. Death Ring gives the same debuff to everyone, so Piercing may add little beside it |
+| | what an owner's test showed and nobody explained: a hit did the same damage with and without the buff, though it gives All AP +30 |
+| Check | 9967: 27 270% without the toggle, 54 540% with it |
+
+### 6. Drakania Awakening
+
+| | |
+|---|---|
+| Known | two forms. Some skills work in one only, some switch to one by themselves, and 7048 Legacy switches from within a skill. Seven skills have a version for each form with its own cooldown |
+| | in either form: All AP +18, attack speed +15% (tooltip of 7048) |
+| In the data | the form is in the texts of `keys` ("in Hexeblood", "Switch to Dragonblood when performed"). The buff of the forms is not counted. Both versions are in the skill list since #118 |
+| To solve | for each skill, by number: the form it asks for and the form it leaves her in, from the keys and checked in the files (groups 2314, 2315, 2322) |
+| | how long the forms' buff lasts. A combo is always in one form, so a first proposal is: always on |
+| | which form a combo starts in: a first proposal is the one its first skill needs |
+| | a skill in the wrong form: a break in Checks, as "cannot follow" is |
+| | 7034 cannot follow 7040 in our data, though the tooltip says to hold F; 7048 counts twice the damage of the sheet (10 238% for 5119%) |
+| Check | the three player combos play in the order of their forms, and a combo that breaks the forms is refused |
+
+## The rest, by popularity
+
+Share of logged grinding sessions on
+[Garmoth](https://garmoth.com/grind-tracker/class-popularity) (S44), the last four full
+weeks, 101 712 sessions, read 2026-12-26. It counts players who log their sessions there,
+not all players.
+
+| no. | spec | share | mechanics | how hard, by plan 25 |
+|---|---|---|---|---|
+| 7 | [Witch Awakening](../docs/research/witch-awakening/mechanics.md) | 8.69% | Keepers Gorr and Tett (choice) | `shared` |
+| 8 | [Maegu Succession](../docs/research/maegu-succession/mechanics.md) | 7.95% | Illusory double (state) | `none` |
+| 9 | [Guardian Awakening](../docs/research/guardian-awakening/mechanics.md) | 6.82% | Flame of the Calling (state) | `none` |
+| 10 | [Guardian Succession](../docs/research/guardian-succession/mechanics.md) | 3.86% | Flame of the Calling (state) | `none` |
+| 11 | [Seraph Ascension](../docs/research/seraph-ascension/mechanics.md) | 3.77% | Sacramentum and Purgatum (form); Unshakable Will (state); Sacra: Proclamatio (state); Focus: Crossing Slash (choice) | `own` |
+| 12 | [Berserker Succession](../docs/research/berserker-succession/mechanics.md) | 3.51% | Bestial Rage (state); Prime: Berserk Form (state); Lava Piercer reset (cooldown) | `shared` |
+| 13 | [Woosa Succession](../docs/research/woosa-succession/mechanics.md) | 3.32% | Storm Clouds (state); Cloud of Cloudrise (state); Rain's Thirst (state) | `own` |
+| 14 | [Dosa Awakening](../docs/research/dosa-awakening/mechanics.md) | 3.10% | Elemental Circles (state) | `own` |
+| 15 | [Dark Knight Succession](../docs/research/dark-knight-succession/mechanics.md) | 2.75% | Imperious Command (mark) | `shared` |
+| 16 | [Witch Succession](../docs/research/witch-succession/mechanics.md) | 2.27% | Elemental arrows (state); Elemental Flow (cooldown); One Prime of each pair (choice) | `shared` |
+| 17 | [Woosa Awakening](../docs/research/woosa-awakening/mechanics.md) | 2.17% | Sari Flowers (mark); Second Perilous Waltz (cooldown) | `own` |
+| 18 | [Nova Awakening](../docs/research/nova-awakening/mechanics.md) | 1.62% | Accel (form); Stars (state); Lunge resets two skills (cooldown) | `shared` |
+| 19 | [Sage Awakening](../docs/research/sage-awakening/mechanics.md) | 1.57% | Overcharged (state); Reset (cooldown) | `own` |
+| 20 | [Wizard Succession](../docs/research/wizard-succession/mechanics.md) | 1.52% | Quickened Spell (cooldown); One Prime of each pair (choice) | `own` |
+| 21 | [Warrior Awakening](../docs/research/warrior-awakening/mechanics.md) | 1.41% | Burning Moxie (state); Executioner (state) | `none` |
+| 22 | [Sorceress Succession](../docs/research/sorceress-succession/mechanics.md) | 1.40% | Fragments and Shards of Darkness (state); Grim Reaper / Abyssal Vanguard (state); Sinister Omen called sooner (cooldown) | `shared` |
+| 23 | [Mystic Awakening](../docs/research/mystic-awakening/mechanics.md) | 1.34% | Martial Spirit Shards (state); Prey Hunt (state) | `shared` |
+| 24 | [Dark Knight Awakening](../docs/research/dark-knight-awakening/mechanics.md) | 1.31% | Imperious Command (mark) | `shared` |
+| 25 | [Deadeye Ascension](../docs/research/deadeye-ascension/mechanics.md) | 1.30% | Regular Ammo or Marni Rounds (toggle); Reset by Switch 'N Load (cooldown); Gunslinger's Standoff (state); Overcharge (state) | `own` |
+| 26 | [Ranger Awakening](../docs/research/ranger-awakening/mechanics.md) | 1.28% | Seed of Nature (mark) | `shared` |
+| 27 | [Shai Talent](../docs/research/shai-talent/mechanics.md) | 1.13% | We're Gonna Win! (toggle); Go! repeats One-Two-Three (cooldown) | `shared` |
+| 28 | [Nova Succession](../docs/research/nova-succession/mechanics.md) | 1.03% | Thornwood Guard (state); Axian (state); Quoratum's Protection with guards (state) | `shared` |
+| 29 | [Sorceress Awakening](../docs/research/sorceress-awakening/mechanics.md) | 0.99% | Fragments and Shards of Darkness (state); Grim Reaper (state); Blades of Darkness (state); Nightmare and Requiem (state); Sinister Omen called sooner (cooldown) | `shared` |
+| 30 | [Wizard Awakening](../docs/research/wizard-awakening/mechanics.md) | 0.81% | Keepers Marg and Arne (choice) | `shared` |
+| 31 | [Striker Awakening](../docs/research/striker-awakening/mechanics.md) | 0.78% | Martial Spirit Shards (state); Prey Hunt (state); Echo Spirit (state) | `shared` |
+| 32 | [Maegu Awakening](../docs/research/maegu-awakening/mechanics.md) | 0.78% | Spiritforged (state); Twirling Crane (state); Foxspirit Conduit (state) | `shared` |
+| 33 | [Striker Succession](../docs/research/striker-succession/mechanics.md) | 0.73% | Martial Spirit Shards (state); Prey Hunt (state); Prime: Discharge Energy (cooldown) | `shared` |
+| 34 | [Wukong Ascension](../docs/research/wukong-ascension/mechanics.md) | 0.73% | Fighting Buddha (form); Final version of a skill (choice); Wukong's Hair (state); Gourd after another skill (state) | `shared` |
+| 35 | [Dosa Succession](../docs/research/dosa-succession/mechanics.md) | 0.70% | Fog (state); Warriors of Fog (state) | `shared` |
+| 36 | [Hashashin Awakening](../docs/research/hashashin-awakening/mechanics.md) | 0.69% | Sand Twisters (state); Way of Aal (cooldown); Arid Assault takes the AP away (toggle) | `own` |
+| 37 | [Berserker Awakening](../docs/research/berserker-awakening/mechanics.md) | 0.68% | Titan Syndrome (state) | `none` |
+| 38 | [Scholar Ascension](../docs/research/scholar-ascension/mechanics.md) | 0.66% | Alchemic circle (state); Two weapons (form) | `none` |
+| 39 | [Drakania Succession](../docs/research/drakania-succession/mechanics.md) | 0.60% | Stored ions (state) | `shared` |
+| 40 | [Mystic Succession](../docs/research/mystic-succession/mechanics.md) | 0.54% | Martial Spirit Shards (state) | `shared` |
+| 41 | [Archer Ascension](../docs/research/archer-ascension/mechanics.md) | 0.53% | Watcher (state); Breath of the Spirit (choice) | `none` |
+| 42 | [Ninja Awakening](../docs/research/ninja-awakening/mechanics.md) | 0.51% | Asura (state); Stances (form) | `none` |
+| 43 | [Warrior Succession](../docs/research/warrior-succession/mechanics.md) | 0.51% | Warrior's Spirit (cooldown) | `none` |
+| 44 | [Maehwa Succession](../docs/research/maehwa-succession/mechanics.md) | 0.49% | Red Petals and Red Blade (state); Tiger Blade (state); Prime: Blade of Maehwa (state); Maehwa's Will (cooldown) | `shared` |
+| 45 | [Corsair Awakening](../docs/research/corsair-awakening/mechanics.md) | 0.45% | Scallywags (state); Secret weapon (toggle) | `shared` |
+| 46 | [Sage Succession](../docs/research/sage-succession/mechanics.md) | 0.40% | Overdrive (state); Overdrive shortens Reset (cooldown); Dimensional Power (state) | `none` |
+| 47 | [Maehwa Awakening](../docs/research/maehwa-awakening/mechanics.md) | 0.35% | General's Might (state) | `none` |
+| 48 | [Tamer Awakening](../docs/research/tamer-awakening/mechanics.md) | 0.30% | Resonance (state); Heuklang (state) | `own` |
+| 49 | [Tamer Succession](../docs/research/tamer-succession/mechanics.md) | 0.25% | Heuklang (state) | `shared` |
+| 50 | [Hashashin Succession](../docs/research/hashashin-succession/mechanics.md) | 0.25% | Sand Twisters (state); Way of Aal (cooldown); Arid Assault takes the AP away (toggle) | `own` |
+| 51 | [Ranger Succession](../docs/research/ranger-succession/mechanics.md) | 0.18% | Spirit Arrows (cooldown); Spiritual Enhancement (state) | `shared` |
+
+Not here, because plan 25 found no mechanic: Lahn (both), Musa Awakening, Kunoichi
+Awakening, Valkyrie (both), Corsair Succession. They still take part in needs that are
+not about a mechanic, such as use on cooldown.
+
+Those marked `none` should take minutes: confirm that nothing, or "always on", is
+enough, and write that down.
+
+**Checkpoint after no. 16** (Witch Succession): the specs up to there, with the seven that need
+nothing, are about 70% of the sessions. Tell the owner which needs were new in the last five
+classes. If none were, the owner may choose to start the shared system then, with the rest
+solved beside it. Otherwise go on.
+
+## What the shared system must do
+
+A first list, from the first six only. It is a guess to be corrected in step 1, not a design.
+
+| no. | need | asked for by |
+|---|---|---|
+| N1 | a mark with a time, given by a use off cooldown, by a hit, or by either | Kunoichi S, Musa S, Agent A |
+| N2 | a skill that asks for one or several marks: other damage (and time), and it ends them | Kunoichi S |
+| N3 | a level that hits raise, each level with its own time, and what it falls to | Agent A |
+| N4 | a use on cooldown, with a share of the damage for each skill: free, or only with a mark. It does not start the cooldown again, in any class as far as the owner knows. Without a known share it is not offered (the owner, 2026-12-26) | Kunoichi S, Musa S, Ninja S |
+| N5 | extra hits that come by themselves when something with its own cooldown is ready | Musa S |
+| N6 | a class buff toggle that also sets a state | Agent A and S |
+| N7 | more hits of a skill while a state is on | Agent S |
+| N8 | a form: which skills it allows, what switches it, a buff while in it | Drakania A |
+| N9 | a skill that repeats the damage of the one before it | Agent A |
+| N10 | a pick made before the fight that changes damage | Agent A and S |
+| N11 | what is up at the first step, and what a loop carries into its next pass | all with a state |
+| N12 | the search keeps a combo that is still building a state, though it looks worse for now | all with a state |
+| N13 | the builder says why a skill does its lower damage, or cannot be used | all; drawn and approved before it is built |
+
+## Step 2: keep the list true
+
+After each group of classes, read the list again as a whole: join lines that are the
+same thing, and drop those nobody needs any more.
+
+## Step 3: the shared system
+
+1. A decision record: what the main engine does for every class, what a class gives as
+   data, and what still needs code of its own. It checks points 2 and 3 of decision 0065
+   against the list.
+2. For each solution: does the system hold it? A class it does not hold is named.
+
+## Step 4: the plan to build it
+
+A plan of its own, in small parts: the data, the scoring, the checks, then the search,
+then what the user sees. The first class to build is Kunoichi Succession: nearly
+everything about it was tested in the game.
+
+## Done when
+
+| check | pass |
+|---|---|
+| every spec of the 51 has a section in `specs/class-mechanics.md` | accepted by the owner |
+| every section has a worked example | worked out by hand, or with a script it names |
+| every line of the needs list | names at least one spec, and every need of a section is on it |
+| the shared system | holds each solution, or says which not and why |
+
+## Watch out for
+
+- **The update of 2026-12-31** changes a few classes. A class it changes is checked again
+  before its section is accepted.
+- Never write a player's combo into a `combos.json` (plan 25).
+- A solution is a decision, so it goes in `specs/`; what was found goes on the class's page.
+- Work on a branch and worktree of its own, one for each group of classes.

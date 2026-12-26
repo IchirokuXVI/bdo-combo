@@ -22,6 +22,8 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 
 The release takes the place of the normal attack, it is not added to it: 2 hits of 4032% and 2 of 10478%, 29 020% in all. Measured by the owner on a scarecrow (2026-12-26): 579.3 x2 and 1505.6 x2 off cooldown, and the same four figures 6 s later, on cooldown. So with the three jutsu Prime: Wheel of Wrath loses no damage on cooldown (about 204 000 %/s, `computed` with the time and criticals of our best combo).
 
+The release takes exactly the same time as the plain attack, for both skills (the owner, 2026-12-27: known from play; only the damage was measured).
+
 ### Skills used on cooldown
 
 Measured by the owner on a scarecrow (2026-12-26), damage of one hit in the combat analyzer, critical unless said. "Needs" is the share from which the use is worth its time against the best combo of the generator at 16 s on `main` with #118 (75 237 %/s), `computed`:
