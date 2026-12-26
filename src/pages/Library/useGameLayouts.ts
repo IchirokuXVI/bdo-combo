@@ -228,10 +228,7 @@ export function useGameLayouts(
           name: name!,
           classes: possible,
           help: (chosenOf) =>
-            copyWords(
-              gameCopy(one.places, chosenOf ?? possible[0], who.slots, data),
-              chosenOf && `${chosenOf.class}, ${chosenOf.spec}`,
-            ),
+            copyWords(gameCopy(one.places, chosenOf ?? possible[0], who.slots, data)),
         },
         classes: CLASS_SPECS,
         start:

@@ -5,8 +5,7 @@
 // every one of them is an estimate (decision 0049).
 //
 // The files are many and large: the one of a class and spec is fetched the
-// first time a page needs it, and kept. Succession Ninja has its times from
-// footage (`skills.json`), so only the Skills page fetches its file.
+// first time a page needs it, and kept.
 
 import { useEffect, useSyncExternalStore } from 'react'
 import type { ClassSpec } from './classes.ts'
@@ -229,9 +228,6 @@ const files = import.meta.glob<GameSkillsFile>('../../docs/research/*/game-skill
   import: 'default',
 })
 
-/** Its times come from footage (decision 0049, point 2): no combo needs its file. */
-const FROM_FOOTAGE = 'ninja-succession'
-
 /** `Dark Knight`, `Succession` → `dark-knight-succession`, the folder of its files. */
 export const specFolder = (of: ClassSpec) =>
   `${of.class}-${of.spec}`.toLowerCase().replace(/ /g, '-')
@@ -301,17 +297,15 @@ export function useGameSkills(specs: readonly string[]): number {
   useEffect(() => {
     for (const one of wanted === '' ? [] : wanted.split('\n')) {
       const [className, spec] = one.split('|')
-      const of = { class: className, spec }
-      if (specFolder(of) !== FROM_FOOTAGE) void loadGameSkills(of)
+      void loadGameSkills({ class: className, spec })
     }
   }, [wanted])
   return useSyncExternalStore(subscribe, () => version)
 }
 
 /**
- * The files of these classes and specs for the Skills pages, Succession
- * Ninja's too: each file once it is there, and whether one could not be
- * fetched.
+ * The files of these classes and specs for the Skills pages: each file once
+ * it is there, and whether one could not be fetched.
  */
 export function useSkillFiles(specs: readonly ClassSpec[]) {
   const wanted = specs.map(specKey).join('\n')

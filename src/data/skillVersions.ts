@@ -1,4 +1,4 @@
-// The skills of a class with no research, from skill-classes.json: one row
+// The skills of a class, from skill-classes.json: one row
 // for each skill, in the version its spec uses (app-screens.md, "Which
 // skills a class and spec has"). Which rank is the highest, and which base
 // a Prime or Absolute belongs to, is in the table (`top`, `base`): this

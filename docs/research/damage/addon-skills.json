@@ -510,7 +510,7 @@
    {"no": 949, "skills": [4721], "name": "Fatal Blow", "tier": 2},
    {"no": 958, "skills": [4720], "name": "Fox Claw", "tier": 2},
    {"no": 962, "skills": [3111], "name": "Shadow Stomp", "tier": 2},
-   {"no": 966, "skills": [5322], "name": "Ankle Cutter", "tier": 2},
+   {"no": 966, "skills": [3112, 5322], "name": "Ankle Cutter", "tier": 2},
    {"no": 972, "skills": [3113, 5321], "name": "Crescent Slash", "tier": 2},
    {"no": 980, "skills": [4722], "name": "Smokescreen", "tier": 2},
    {"no": 988, "skills": [3116], "name": "Shadow Clone", "tier": 2},

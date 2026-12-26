@@ -6,7 +6,6 @@ import { browseItems, FIRST_PARAMETERS } from './browse.ts'
 import { comboPageData, drawnInputs, layoutPageData } from './comboPage.ts'
 import {
   COMBO_SOURCES,
-  isResearched,
   LAYOUTS,
   SAVED_FOLDER,
   sourceFor,
@@ -16,6 +15,7 @@ import {
 } from './researchData.ts'
 import { applyFacts, cannotApply, type ApplyLayout } from './applyLayout.ts'
 import { specKey, withoutIgnored } from './gameSkills.ts'
+import { knownNotes } from './skillCodes.ts'
 import { duplicates } from './layoutEditing.ts'
 import { ownSpacing, withSpacing } from './layoutSpacing.ts'
 import type { Parameters } from './parameters.ts'
@@ -66,18 +66,17 @@ function savedFiles(records: readonly SavedRecord[], table?: SkillTable) {
     })
   }
   if (table) {
-    // A layout of a class with no combos.json and no saved combo: its
-    // skills are in the table too.
+    // A layout of a class with no saved combo: its skills are in the table too.
     for (const { data } of savedLayouts) {
       const key = `${data.class}, ${data.spec}`
       const own = sourceFor(data.class, data.spec)
-      if (!bySpec.has(key) && !isResearched(own)) bySpec.set(key, { ...own, folder: SAVED_FOLDER })
+      if (!bySpec.has(key)) bySpec.set(key, { ...own, folder: SAVED_FOLDER })
     }
   }
-  // A class with no combos.json saves skill numbers: their names, and the
-  // skills a slot can be given, are in the table.
+  // An item holds skill numbers: their names, and the skills a slot can be
+  // given, are in the table.
   const savedSources = [...bySpec.values()].map((source) => {
-    if (!table || isResearched(source)) return source
+    if (!table) return source
     const ofClass = savedLayouts.filter(
       ({ data }) => data.class === source.class && data.spec === source.spec,
     )
@@ -157,7 +156,7 @@ export function layoutById(id: string, layouts: LayoutsFile['layouts']): ApplyLa
   return (
     layout && {
       layout: { ...withSpacing(layout), inputs: drawnInputs(layout) },
-      skills: sourceFor(layout.class, layout.spec).file.skills,
+      skills: knownNotes(layout),
     }
   )
 }
@@ -174,7 +173,7 @@ export function layoutToApply(
 /**
  * What the Library lists, the item changed last first. `characters` are
  * those the app knows: a card says who an item is for. `table` names the
- * skills of a class with no research, where a card names one. Its cards
+ * skills, where a card names one. Its cards
  * show no figure (app-screens.md, mock 4), so no combo is scored.
  */
 export function libraryItems(
@@ -221,8 +220,8 @@ export function libraryItems(
 /**
  * The page of a saved combo or layout, or none when there is no such item.
  * `shown` is the id of the layout or the combo shown with it, when it is not
- * the one it starts with. `table` names the skills of a class with no
- * research; before it is loaded they show their numbers. The figures are
+ * the one it starts with. `table` names the skills; before it is loaded they
+ * have the names of their tooltips, or show their numbers. The figures are
  * those with `parameters` (decision 0058, point 10).
  */
 export function savedPageData(
@@ -242,51 +241,33 @@ export function savedPageData(
 
 /**
  * Whether a card of the Library names a skill number, so it needs the table
- * of every skill: a layout of a class with no combos.json that has the same
- * skill in two cooldown slots.
+ * of every skill: a layout that has the same skill in two cooldown slots.
  */
 export function cardsNameSkillNumbers(records: readonly SavedRecord[]): boolean {
   return records
     .filter((record) => isLive(record, 'layout'))
-    .some(
-      ({ data }) =>
-        !isResearched(sourceFor(data.class, data.spec)) && duplicates(data.entry).length > 0,
-    )
+    .some(({ data }) => duplicates(data.entry).length > 0)
 }
 
 /**
- * The classes with no combos.json among the saved combos and layouts, or
- * that of the one item `id`: the classes whose tooltip data a page needs
- * (`useSkillInfo`).
+ * The classes of the saved combos and layouts, or that of the one item `id`:
+ * the classes whose tooltip data a page needs (`useSkillInfo`).
  */
 export function numberClasses(records: readonly SavedRecord[], id?: string): string[] {
   const classes = savedItems(records)
     .filter((item) => id === undefined || item.id === id)
-    .map((item) => item.data)
-    .filter((data) => !isResearched(sourceFor(data.class, data.spec)))
-    .map((data) => data.class)
+    .map((item) => item.data.class)
   return [...new Set(classes)].sort()
 }
 
 /**
- * The classes and specs with no combos.json among the saved combos, each as
- * `class|spec`, or that of the one item `id`, combo or layout: those whose
- * game-file data gives a combo its times (`useGameSkills`).
+ * The classes and specs of the saved combos, each as `class|spec`, or that
+ * of the one item `id`, combo or layout: those whose game-file data gives a
+ * combo its times (`useGameSkills`).
  */
 export function numberSpecs(records: readonly SavedRecord[], id?: string): string[] {
   const specs = savedItems(records)
     .filter((item) => (id === undefined ? item.kind === 'combo' : item.id === id))
-    .map((item) => item.data)
-    .filter((data) => !isResearched(sourceFor(data.class, data.spec)))
-    .map((data) => specKey(data))
+    .map((item) => specKey(item.data))
   return [...new Set(specs)].sort()
-}
-
-/**
- * Whether the page of a saved item shows skill numbers, so it needs the
- * table of every skill: an item of a class with no combos.json.
- */
-export function showsSkillNumbers(records: readonly SavedRecord[], id: string): boolean {
-  const item = savedItems(records).find((one) => one.id === id)
-  return item !== undefined && !isResearched(sourceFor(item.data.class, item.data.spec))
 }

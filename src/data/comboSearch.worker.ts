@@ -11,7 +11,7 @@ import type { SearchReply, SearchRequest } from './searchJobs.ts'
 const reply = (message: SearchReply) => self.postMessage(message)
 
 async function dataOf(of: ClassSpec): Promise<MethodData> {
-  if (!sourceFor(of.class, of.spec).skillData) await loadGameSkills(of)
+  await loadGameSkills(of)
   const data = methodDataOf(sourceFor(of.class, of.spec))
   if (!data) throw new Error(`No skill data for ${of.class}, ${of.spec}`)
   return data

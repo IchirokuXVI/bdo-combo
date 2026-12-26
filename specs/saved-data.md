@@ -334,22 +334,16 @@ again for another skill.
 
 Skill numbers in place of codes (owner, 2026-12-22: "We will need to address
 the skill number to code when researching classes, so layouts don't break").
-A class with no `combos.json` saves skill numbers in its combos and layouts
-([decision 0042](decisions/0042-skills-in-a-layout-of-any-class.md)). Before
-the research of such a class ships, that is before its `combos.json` is on
-`main`, one of these must be true for every saved combo and layout of the
-class that holds numbers:
+Since [decision 0071](decisions/0071-ninja-from-the-game-files.md)
+(`proposed`) the app knows every skill of every class by its number, so a
+class that gets a `combos.json` changes nothing in saved items: its codes are
+turned into numbers as that file is read.
 
-| Way | Needs |
-|---|---|
-| converted | each number becomes the code of its skill, by the `no` and `quick_no` of the new `combos.json`. A number with no code stays a number |
-| still opens | the app shows, edits and applies an item that holds numbers in a class that has codes, also one that mixes both |
-
-This holds also while the rules above have not started. Not built yet: no
-class with saved numbers has got its `combos.json`.
-
-## Open questions
-
-- Which of the two ways of "Old formats", "Skill numbers in place of
-  codes", is built: the converter, or items with numbers that still open.
-  To decide when the first class with saved numbers is researched.
+Before it, the app saved the codes of Succession Ninja. They are converted
+each time a record is read (`inNumbers` in `savedRecords.ts`), the `updatedAt`
+kept: the `seq` of a combo, the `skill` of each slot and the keys of `inputs`
+of a layout and of a link. `BM` becomes `4704`; a part of a skill (`BH1`)
+becomes its skill, 4719. A code the app does not know stays as it is. The
+combo kept in the builder and the skills left out in the generator are
+converted the same way. A folder's file keeps the codes until its record is
+saved again.

@@ -1,4 +1,5 @@
 import preview from '../../../.storybook/preview'
+import '../../data/ninjaLoaded.ts'
 import { comboPageData, playAt } from '../../data/comboPage.ts'
 import { StepTable } from './StepTable.tsx'
 

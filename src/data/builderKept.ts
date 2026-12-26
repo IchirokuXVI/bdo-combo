@@ -3,7 +3,7 @@
 // export nor the folder has it. Undo is not kept here (decision 0040).
 import { CLASS_SPECS, type ClassSpec } from './classes.ts'
 import { fromSeq, toSeq, type BuildStep } from './comboBuilder.ts'
-import { sourceFor } from './researchData.ts'
+import { seqInNumbers } from './skillCodes.ts'
 
 /** Local storage. One entry: with two tabs, the last change wins. */
 const KEY = 'bdo-combo:builder'
@@ -65,15 +65,11 @@ function readEffects(value: unknown): Record<string, KeptEffect> {
 }
 
 /**
- * Whether every step is a skill the class has: a code of its combos.json,
- * or a skill number for a class with none. The numbers are checked against
- * the skill table by the page, once the table is loaded.
+ * Whether every step is a skill number. The page checks the numbers against
+ * the skill table, once the table is loaded.
  */
-function knownSteps(steps: readonly BuildStep[], of: ClassSpec): boolean {
-  const source = sourceFor(of.class, of.spec)
-  if (source.folder === '') return steps.every(({ skill }) => /^\d+$/.test(skill))
-  return steps.every(({ skill }) => skill in source.file.skills)
-}
+const knownSteps = (steps: readonly BuildStep[]) =>
+  steps.every(({ skill }) => /^\d+$/.test(skill))
 
 /**
  * The builder with another combo opened in it. Every step is kept, also one
@@ -108,10 +104,11 @@ export function readBuilder(): KeptBuilder {
   if (!isRecord(stored)) return emptyBuilder()
   const of = CLASS_SPECS.find((one) => one.class === stored.class && one.spec === stored.spec)
   if (!of || typeof stored.seq !== 'string') return emptyBuilder()
-  const steps = fromSeq(stored.seq)
+  // One kept while the app still had skill codes for Succession Ninja has codes.
+  const steps = fromSeq(seqInNumbers(stored.seq))
   return {
     ...of,
-    steps: typeof stored.from === 'string' || knownSteps(steps, of) ? steps : [],
+    steps: typeof stored.from === 'string' || knownSteps(steps) ? steps : [],
     loop: stored.loop === true,
     waits: stored.waits === true,
     bonus: stored.bonus !== false,

@@ -3,9 +3,13 @@
 import { expect, test } from 'vitest'
 import { builtRecords, savedFrom } from './builtCombo.ts'
 import { fromSeq } from './comboBuilder.ts'
+import { loadGameSkills } from './gameSkills.ts'
 import { defaultParameters } from './parameters.ts'
 import { RAGE_TICK, setTick } from './parameterTicks.ts'
 import type { LiveRecord, Making, SavedRecord } from './savedRecords.ts'
+
+// The times of Succession Ninja are in the game's files.
+await loadGameSkills({ class: 'Ninja', spec: 'Succession' })
 
 let ids = 0
 const at = (time: string): Making => ({ now: new Date(time), newId: () => `id-${++ids}` })
@@ -46,28 +50,31 @@ test('saving a changed combo drops a step from the slot whose skill it no longer
 })
 
 test('a combo with a grey skill is refused by the save function, not only by the button', () => {
-  // dps-method.md, worked example: waits off, Shadow Slash is ready in 1.39 s at step 4.
+  // dps-method.md, worked example "SS FB RR SS", as skill numbers: waits off,
+  // Shadow Slash (4701, cooldown 3 s) is not ready again at step 4.
   const records: SavedRecord[] = []
   const broken = {
     class: 'Ninja',
     spec: 'Succession',
-    steps: fromSeq('SS FB RR SS SF FC BH BM GC M'),
+    steps: fromSeq('4701 4721 4724 4701 4715 4720 4719 4704 4038 4711'),
     loop: false,
   }
   expect(builtRecords(records, broken, choices, at(morning))).toEqual({ refused: 'grey' })
 })
 
 test('a combo that is too fast for the user is saved all the same', () => {
-  // dps-method.md, "Parameters": C1 works up to 43% attack speed. With Black
-  // Spirit's Rage ticked a Succession Ninja has 75%, and Shuriken Malice in
-  // step 12 is not ready. Decision 0058, point 16: it works at some attack
+  // dps-method.md, "Succession Ninja": C1 works up to 46% attack speed. With
+  // Black Spirit's Rage ticked a Succession Ninja has 75%, and Shuriken Malice
+  // in step 20 is not ready. Decision 0058, point 16: it works at some attack
   // speed, so it can be saved.
   const first = defaultParameters()
   const parameters = { ...first, ticks: setTick(first.ticks, RAGE_TICK, true) }
   const c1 = {
     class: 'Ninja',
     spec: 'Succession',
-    steps: fromSeq('BH1 M FB SS HA EM BS FC BM GC SF M ST CT DC MD SM FB RR M EM'),
+    steps: fromSeq(
+      '4719 4711 4721 4701 6796 4723 4707 4720 4704 4038 4715 4711 3111 2078 2811 2756 4722 4721 4724 4711 4723',
+    ),
     loop: false,
   }
   const saved = builtRecords([], c1, choices, at(morning), undefined, parameters)
