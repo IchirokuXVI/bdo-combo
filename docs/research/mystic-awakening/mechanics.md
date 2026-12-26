@@ -73,7 +73,7 @@ Skills whose largest use in the app is below the sum of their tooltip:
 
 | skill | tooltip, % | app at most, % | why |
 |---|---|---|---|
-| 3261 Absolute: Binding Knee Strike | 3 301 | 0 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
+| 3261 Absolute: Binding Knee Strike | 3 301 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
 | 2772 Cestus Training V | 7 126 | 1 018 | `variant`: basic attacks |
 | 3064 Absolute: Elbow Edge | 5 082 | 1 694 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 3054 Absolute: Fist of True Strength | 3 604 | 1 802 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |

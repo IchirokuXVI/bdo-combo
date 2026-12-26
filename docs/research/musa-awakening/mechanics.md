@@ -35,10 +35,10 @@ Both combos are from the class sheet (S71), whose names give the players.
 |---|---|---|
 | A, 2024 Flow: Double Down: left out, no time in our data | `our data` | it has no time in `game-skills.json`: no attack or no start of its own was read, so no step can use it |
 | A, 4029 Storm Slash: cannot follow Crust Crusher IV (exit); put a wait before it | `our data` | both combos go from Crust Crusher to Storm Slash, and our data has no such way in; 2027 Flow: Low Blow may come between |
-| 2007 Crosscut IV, row "Crosscut (attack 2)": sheet 15 516%, ours 11 248% | `our data` | the sheet counts 2 hits of 3555% (tooltip: 2) and 3 hits of 2802% (tooltip: 1); the app has fewer hits |
-| 2025 Flow: Backflow, row "Flow: Backflow": sheet 24 426%, ours 18 822% | `our data` | the sheet counts 2 hits of 8010% (tooltip: 2) and 3 hits of 2802% (tooltip: 1); the app has fewer hits |
-| 2026 Inferno Slash, row "Inferno Slash": sheet 28 750%, ours 23 146% | `our data` | the sheet counts 2 hits of 10172% (tooltip: 2) and 3 hits of 2802% (tooltip: 1); the app has fewer hits |
-| 2023 One Step Back, row "One Step Back": sheet 18 644%, ours 13 040% | `our data` | the sheet counts 2 hits of 5119% (tooltip: 2) and 3 hits of 2802% (tooltip: 1); the app has fewer hits |
+| 2007 Crosscut IV, row "Crosscut (attack 2)": sheet 15 516%, ours 11 248% | `our data` | the sheet counts 2 hits of 3555%, 3 hits of 2802% (at most 4); the app has fewer hits |
+| 2025 Flow: Backflow, row "Flow: Backflow": sheet 24 426%, ours 18 822% | `our data` | the sheet counts 2 hits of 8010%, 3 hits of 2802% (at most 4); the app has fewer hits |
+| 2026 Inferno Slash, row "Inferno Slash": sheet 28 750%, ours 23 146% | `our data` | the sheet counts 2 hits of 10172%, 3 hits of 2802% (at most 4); the app has fewer hits |
+| 2023 One Step Back, row "One Step Back": sheet 18 644%, ours 13 040% | `our data` | the sheet counts 2 hits of 5119%, 3 hits of 2802% (at most 4); the app has fewer hits |
 | A, time of a step: 9 of 14 within 10%; most apart: Crust Crusher (sheet 0.83 s, ours 3.00 s), Searing Slam (sheet 0.47 s, ours 0.62 s), Mountain Divide (sheet 0.38 s, ours 0.51 s), Flow: Backflow (sheet 0.43 s, ours 0.52 s) | `not known` | The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 5 of the 5. All are in the table of times of the overview |
 | B, time of a step: 9 of 13 within 10%; most apart: Crust Crusher (sheet 0.83 s, ours 3.00 s), Mountain Divide (sheet 0.38 s, ours 2.03 s), Flow: Backflow (sheet 0.43 s, ours 0.84 s), Searing Slam (sheet 0.47 s, ours 0.62 s) | `not known` | the order is `unverified`, and our time of a step depends on the next skill. The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 4 of the 4. All are in the table of times of the overview |
 
@@ -47,7 +47,7 @@ Skills whose largest use in the app is below the sum of their tooltip:
 | skill | tooltip, % | app at most, % | why |
 |---|---|---|---|
 | 3160 Absolute: Carver | 3 450 | 2 300 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 3230 Absolute: Charged Stub Arrow | 4 710 | 0 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
+| 3230 Absolute: Charged Stub Arrow | 4 710 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
 | 1989 Counter Assassination | 2 888 | 1 444 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 1999 Crescent Blade Training V | 7 570 | 1 514 | `variant`: basic attacks |
 | 3162 Absolute: Divider | 6 552 | 2 502 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
@@ -58,7 +58,7 @@ Skills whose largest use in the app is below the sum of their tooltip:
 | 3168 Absolute: Lunar Slash | 7 512 | 3 756 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 | 3153 Absolute: Slice | 10 335 | 3 180 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 | 2003 Spinner IV | 33 848 | 11 320 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 1451 Ultimate: Nemesis Slash | 13 104 | 0 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
+| 1451 Ultimate: Nemesis Slash | 13 104 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
 
 ## Open questions
 

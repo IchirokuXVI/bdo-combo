@@ -63,10 +63,10 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 
 | what | reason | what was checked |
 |---|---|---|
-| 9967 Prime: Hexround: Engage, row "Hexround: Engage": sheet 27 270%, ours 1 818% | `mechanic` | the sheet counts 15 hits of the hexround, ours one |
-| 7988 Prime: Mozambique Drill, row "Mozambique Drill (fast)": sheet 32 761%, ours 30 223% | `not known` | no whole number of the tooltip's hits gives the sheet's figure |
+| 9967 Prime: Hexround: Engage, row "Hexround: Engage": sheet 27 270%, ours 1 818% | `mechanic` | 15 hits of 1818% (at most 15); the sheet counts 15 hits of the hexround, ours one |
+| 7988 Prime: Mozambique Drill, row "Mozambique Drill (fast)": sheet 32 761%, ours 30 223% | `our data` | the sheet counts 2 hits of 2538% (at most 2), 2 hits of 10152%, 1 hits of 2836%, 1 hits of 4545%; the app has fewer hits |
 | 7967 Prime: Last Words IV, row "Last Words (precancelled)": sheet 32 760%, ours 43 680% | `not known` | the sheet counts every hit of the tooltip; the app counts more than that |
-| 7987 Prime: Run 'N Gun, row "Dash N Fire (fast)": sheet 10 234%, ours 6 026% | `our data` | the sheet counts 2 hits of 4208% (tooltip: 1) and 1 hits of 1818% (tooltip: 1); the app has fewer hits |
+| 7987 Prime: Run 'N Gun, row "Dash N Fire (fast)": sheet 10 234%, ours 6 026% | `our data` | the sheet counts 2 hits of 4208% (at most 2), 1 hits of 1818%; the app has fewer hits |
 | 9970 Sin, row "Sin (fastest)": sheet 23 186%, ours 20 350% | `not known` | no whole number of the tooltip's hits gives the sheet's figure |
 | A, time of a step: 6 of 11 within 10%; most apart: Last Words (precancelled) (sheet 0.75 s, ours 2.24 s), Last Words (precancelled) (sheet 0.75 s, ours 0.92 s), Sin (fastest) (sheet 0.97 s, ours 1.12 s), Scatterin' Hell (sheet 0.92 s, ours 1.06 s) | `not known` | the order is `unverified`, and our time of a step depends on the next skill. The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 5 of the 5. All are in the table of times of the overview |
 | 7990 Prime: Obsidian Powder, row "Obsidian Powder (precancelled, skip last hit)": sheet 17 707%, ours 30 394% | `cut short` | the sheet counts 1 of 1 hits of 5020%, 1 of 2 hits of 12687%: its row leaves the skill early |

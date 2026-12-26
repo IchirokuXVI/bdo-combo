@@ -90,7 +90,7 @@ Skills whose largest use in the app is below the sum of their tooltip:
 | 2642 Gardbrace Training V | 5 850 | 1 170 | `variant`: basic attacks |
 | 5372 Heart and Soul | 33 296 | 19 584 | `charge`: the tooltip lists the damage before and after a full charge; one use has one of them |
 | 3030 Absolute: Heavy Fist | 6 680 | 1 670 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
-| 3034 Absolute: Mass Destruction | 1 104 | 0 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
+| 3034 Absolute: Mass Destruction | 1 104 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
 | 3042 Absolute: Massive Suppression | 4 215 | 0 | `our data`: no attack was read |
 | 3039 Absolute: Rage Hammer | 13 464 | 6 120 | `mechanic`: one line is for Prey Hunt |
 | 2576 Spiral Cannon III | 15 946 | 10 146 | `not known`: the tooltip adds up lines that may not come in one use; not looked at further |

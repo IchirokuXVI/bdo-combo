@@ -101,13 +101,13 @@ Skills whose largest use in the app is below the sum of their tooltip:
 |---|---|---|---|
 | 4243 Prime: Blade of Maehwa | 422 | 0 | `mechanic`: its 422% goes to other skills |
 | 4677 Prime: Carver IV | 16 848 | 11 230 | `mechanic`: the second set of attacks needs Red Blade or the Tiger Blade |
-| 4244 Prime: Charged Stub Arrow | 6 388 | 0 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
+| 4244 Prime: Charged Stub Arrow | 6 388 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
 | 4682 Prime: Divider III | 9 404 | 4 030 | `mechanic`: the extra attack needs Red Blade or the Tiger Blade |
 | 4177 Prime: Dragon Bite | 11 668 | 3 686 | `mechanic`: two of its lines need the Tiger Blade |
 | 3186 Absolute: Dragon Claw | 7 152 | 3 852 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 3190 Absolute: Lunar Slash | 7 512 | 3 756 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 | 3175 Absolute: Slice | 7 155 | 2 385 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
-| 1566 Ultimate: Nemesis Slash | 4 917 | 0 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
+| 1566 Ultimate: Nemesis Slash | 4 917 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
 | 4185 Prime: Whirlwind Cut | 8 830 | 3 532 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 
 ## Open questions

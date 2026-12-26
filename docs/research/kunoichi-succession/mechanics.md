@@ -50,8 +50,8 @@ Skills whose largest use in the app is below the sum of their tooltip:
 | skill | tooltip, % | app at most, % | why |
 |---|---|---|---|
 | 4663 Prime: Danse Macabre | 25 272 | 10 304 | `mechanic`: the release with the three jutsu |
-| 3107 Absolute: Death's Descent | 3 724 | 0 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 3118 Absolute: Ground Thrust | 4 500 | 0 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
+| 3107 Absolute: Death's Descent | 3 724 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
+| 3118 Absolute: Ground Thrust | 4 500 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
 | 3105 Absolute: Throwing Kick | 3 240 | 1 080 | `not known`: the tooltip lists three kicks; one is read |
 | 4664 Prime: Wheel of Wrath | 42 492 | 13 472 | `mechanic`: the release with the three jutsu |
 | 3101 Absolute: Wind Slash | 18 992 | 7 122 | `variant`: attacks in several directions, one a use |

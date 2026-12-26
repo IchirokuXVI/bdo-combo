@@ -48,14 +48,14 @@ Skills whose largest use in the app is below the sum of their tooltip:
 | skill | tooltip, % | app at most, % | why |
 |---|---|---|---|
 | 4756 Prime: Carver | 12 120 | 6 060 | `not known`: the tooltip adds up lines that may not come in one use; not looked at further |
-| 3230 Absolute: Charged Stub Arrow | 4 710 | 0 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
+| 3230 Absolute: Charged Stub Arrow | 4 710 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
 | 4748 Prime: Dragon Bite IV | 12 090 | 6 106 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 3164 Absolute: Dragon Claw | 10 452 | 3 852 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 4768 Prime: Flame Rush | 2 004 | 0 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
+| 4768 Prime: Flame Rush | 2 004 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
 | 3168 Absolute: Lunar Slash | 7 512 | 3 756 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 | 4757 Prime: Retaliation | 15 772 | 7 886 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 | 3153 Absolute: Slice | 10 335 | 2 385 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
-| 1451 Ultimate: Nemesis Slash | 13 104 | 0 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
+| 1451 Ultimate: Nemesis Slash | 13 104 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
 
 ## Open questions
 

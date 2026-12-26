@@ -43,12 +43,12 @@ Both are from the class sheet (S71); the name of B names a second player, Doll. 
 | 3064 Absolute: Elbow Edge, row "Elbow Edge": sheet 4 332%, ours 1 694% | `not known` | no whole number of the tooltip's hits gives the sheet's figure |
 | 5408 Prime: Wave Orb, row "Wave Orb Cancel": sheet 34 274%, ours 13 104% | `mechanic` | 2 of 2 hits of 17137%; the row counts the enhanced attack that spends 3 shards |
 | 5404 Prime: Roaring Tiger, row "Roaring Tiger Cancel": sheet 27 112%, ours 12 518% | `mechanic` | 2 of 2 hits of 13556%; the row counts the enhanced attack that spends 3 shards |
-| 5398 Prime: Fist Fury IV, row "Fist Fury Last 2 hits": sheet 15 384%, ours 7 692% | `our data` | the sheet counts 3 hits of 3846% (tooltip: 1) and 1 hits of 3846% (tooltip: 2); the app has fewer hits |
+| 5398 Prime: Fist Fury IV, row "Fist Fury Last 2 hits": sheet 15 384%, ours 7 692% | `our data` | the sheet counts 4 hits of 3846% (at most 5); the app has fewer hits |
 | 5402 Prime: Thunder Pound IV, row "Thunderpound Short": sheet 14 434%, ours 18 558% | `cut short` | the sheet counts 7 of 7 hits of 2062%: its row leaves the skill early |
 | 3063 Absolute: Death Clout, row "Death Clout Flow Full": sheet 39 744%, ours 13 248% | `our data` | the sheet counts 3 times the tooltip; the app has fewer hits |
 | 5406 Prime: Rage Hammer, row "Rage Hammer Cancel": sheet 28 162%, ours 12 452% | `mechanic` | 2 of 2 hits of 14081%; the row counts the enhanced attack that spends 3 shards |
 | A, time of a step: 0 of 9 within 10%; most apart: Rage Hammer Cancel (sheet 0.65 s, ours 2.85 s), Wave Orb Cancel (sheet 0.48 s, ours 1.64 s), Thunderpound Short (sheet 0.70 s, ours 1.35 s), Death Clout Flow Full (sheet 1.10 s, ours 0.60 s) | `not known` | The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 6 of the 9. All are in the table of times of the overview |
-| 5394 Prime: Hidden Claw IV, row "Hidden Claw Short": sheet 14 640%, ours 15 929% | `cut short` | the sheet counts 3 hits of 3660% (tooltip: 1) and 1 hits of 3660% (tooltip: 2): its row leaves the skill early |
+| 5394 Prime: Hidden Claw IV, row "Hidden Claw Short": sheet 14 640%, ours 15 929% | `cut short` | the sheet counts 4 hits of 3660% (at most 4): its row leaves the skill early |
 | B, time of a step: 0 of 13 within 10%; most apart: Roaring Tiger Cancel (sheet 0.35 s, ours 4.02 s), Wave Orb Cancel (sheet 0.48 s, ours 1.66 s), Thunderpound Short (sheet 0.70 s, ours 1.37 s), Death Clout Flow Full (sheet 1.10 s, ours 0.60 s) | `not known` | The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 8 of the 13. All are in the table of times of the overview |
 | 3064 Absolute: Elbow Edge: in both combos, in none of our three | `our search` | it hits in our engine (cooldown 5 s, 1 694% a use), and our three combos leave it out: the search ranks others higher |
 | 5402 Prime: Thunder Pound IV: in both combos, in none of our three | `our search` | it hits in our engine (cooldown 5 s, 18 558% a use), and our three combos leave it out: the search ranks others higher |
@@ -59,7 +59,7 @@ Skills whose largest use in the app is below the sum of their tooltip:
 
 | skill | tooltip, % | app at most, % | why |
 |---|---|---|---|
-| 3261 Absolute: Binding Knee Strike | 3 301 | 0 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
+| 3261 Absolute: Binding Knee Strike | 3 301 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
 | 3064 Absolute: Elbow Edge | 5 082 | 1 694 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 5398 Prime: Fist Fury IV | 11 538 | 7 692 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 3054 Absolute: Fist of True Strength | 3 604 | 1 802 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |

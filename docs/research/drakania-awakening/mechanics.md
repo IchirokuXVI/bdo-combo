@@ -46,7 +46,7 @@ The player wrote keys; the numbers are ours, from the keys of `game-skills.json`
 | 7002, 7013, 6996, 6999, 6992, 7008 and 7036 are not in the skills the generator may use | `our data` | `skill-classes.json` gives each a `top`, the number of the other form, as if they were lower ranks |
 | A, 6983 Soaring Claw: cannot follow Sundering Roar IV (exit); put a wait before it | `not known` | ways into the skill in the action files; the player may press something in between |
 | B, 7034 Storm Piercer III: cannot follow Sundering Roar IV (exit); put a wait before it | `our data` | our data asks for a way in; the tooltip says to hold F after Sundering Roar in Dragonblood |
-| 7040 Sundering Roar IV, row "Sundering Roar (Dragon)": sheet 48 115%, ours 28 869% | `our data` | the sheet counts 5 times the tooltip; the app has fewer hits |
+| 7040 Sundering Roar IV, row "Sundering Roar (Dragon)": sheet 48 115%, ours 28 869% | `our data` | the sheet counts 5 hits of 9623% (at most 5); the app has fewer hits |
 | A, time of a step: 0 of 3 within 10%; most apart: Tip of the Scale after Refraction (Dragon) (sheet 0.57 s, ours 1.02 s), Sundering Roar (Dragon) (sheet 1.33 s, ours 0.96 s), Tectonic Slam (Dragon) (sheet 0.58 s, ours 0.68 s) | `not known` | The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 2 of the 3. All are in the table of times of the overview |
 | 7048 Legacy, row "Legacy": sheet 5 119%, ours 10 238% | `not known` | the sheet counts every hit of the tooltip; the app counts more than that |
 | B, time of a step: 1 of 2 within 10%; most apart: Tip of the Scale after Refraction (Dragon) (sheet 0.57 s, ours 1.02 s) | `not known` | The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 1 of the 1. All are in the table of times of the overview |
@@ -58,7 +58,7 @@ Skills whose largest use in the app is below the sum of their tooltip:
 | 6825 Absolute: Brimbolt Strike | 18 650 | 7 286 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 7035 Crackling Flame | 17 148 | 8 574 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 6831 Absolute: Eviscerate | 13 518 | 8 012 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
-| 6985 Eviscerating Wings | 1 397 | 0 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
+| 6985 Eviscerating Wings | 1 397 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
 | 6988 Impale | 9 933 | 1 987 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 6863 Absolute: Omnislash | 8 596 | 5 730 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 7031 Savage Decree III | 15 054 | 11 278 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |

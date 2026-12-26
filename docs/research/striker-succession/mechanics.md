@@ -87,7 +87,7 @@ Skills whose largest use in the app is below the sum of their tooltip:
 | 5352 Prime: Fist Fury IV | 13 860 | 4 620 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 5372 Heart and Soul | 33 296 | 19 584 | `charge`: the tooltip lists the damage before and after a full charge; one use has one of them |
 | 3030 Absolute: Heavy Fist | 6 680 | 1 670 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
-| 3034 Absolute: Mass Destruction | 1 104 | 0 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
+| 3034 Absolute: Mass Destruction | 1 104 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
 | 3042 Absolute: Massive Suppression | 4 215 | 0 | `our data`: no attack was read |
 | 5357 Prime: Roaring Tiger | 20 203 | 12 626 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 | 3094 Absolute: Stalking Wolf | 10 930 | 3 644 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |

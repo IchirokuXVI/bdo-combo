@@ -84,8 +84,8 @@ The player wrote keys; the numbers are ours, from the keys of `game-skills.json`
 |---|---|---|
 | A, time of a step: 5 of 7 within 10%; most apart: Bulletstorm (sheet 1.78 s, ours 4.37 s), Hell's Spread (Melee Bonus) (sheet 0.40 s, ours 0.68 s) | `not known` | The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 2 of the 2. All are in the table of times of the overview |
 | B, time of a step: 6 of 8 within 10%; most apart: Perfect Storm (sheet 2.53 s, ours 4.60 s), Hell's Spread (Melee Bonus) (sheet 0.40 s, ours 0.68 s) | `not known` | The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 2 of the 2. All are in the table of times of the overview |
-| 8941 Absolute: Hell's Spread: in both combos, in none of our three | `our search` | it hits in our engine (cooldown 7 s, 10 150% a use), and our three combos leave it out: the search ranks others higher |
-| 9052 Rainin' Bullets: in both combos, in none of our three | `our search` | it hits in our engine (cooldown 9 s, 27 545% a use), and our three combos leave it out: the search ranks others higher |
+| 8941 Absolute: Hell's Spread: in all the combos, in none of our three | `our search` | it hits in our engine (cooldown 7 s, 10 150% a use), and our three combos leave it out: the search ranks others higher |
+| 9052 Rainin' Bullets: in all the combos, in none of our three | `our search` | it hits in our engine (cooldown 9 s, 27 545% a use), and our three combos leave it out: the search ranks others higher |
 
 Skills whose largest use in the app is below the sum of their tooltip:
 
