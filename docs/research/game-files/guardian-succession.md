@@ -1,6 +1,6 @@
 # Guardian Succession from the game's files
 
-Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`guardian-succession.json`](guardian-succession.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -12,13 +12,13 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | | |
 |---|---|
 | active skills | 51 |
-| with damage | 34 |
-| hits explained | 33 |
+| with damage | 36 |
+| hits explained | 35 |
 | hits not explained | 1 |
-| with ways into other skills | 34 |
-| starts | 64 |
-| pairs "start of A into B" with a way in | 1559 |
-| of them only with a condition that could not be judged | 239 |
+| with ways into other skills | 36 |
+| starts | 67 |
+| pairs "start of A into B" with a way in | 1644 |
+| of them only with a condition that could not be judged | 251 |
 
 ## Checks
 
@@ -30,8 +30,8 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 668 the same; 0 only in the game, 0 only in ours |
 | key lines | 218 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 32 in both; 2 only here, 32 only in ours |
-| hits against the tooltip | 21 same; 9 same, with a key held or pressed; 2 each tooltip line alone; 1 not explained; 1 same, with every max used |
-| the time rule against the lengths stored in the class's file | 4051 of 4055 directly, 4 more when counted in steps of 1/100 s; 85 with slow motion left out |
+| hits against the tooltip | 22 same; 9 same, with a key held or pressed; 2 each tooltip line alone; 1 other hits than the tooltip's; 1 not explained; 1 same, with every max used |
+| the time rule against the lengths stored in the class's file | 4105 of 4109 directly, 4 more when counted in steps of 1/100 s; 85 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 22307 of 154360: kind 21 21819, word 216 488 |
 
 ## Differences
@@ -74,7 +74,7 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 5151 | Jordun Training V | damage only here | | in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out |
 | 5204 | Prime: Black Blood Circle IV | hits | tooltip 1216% x1, 11056% x3; found 1216%: 3; 11056%: 2 | **unexplained** |
 
-Conditions that could not be judged, by the pairs that need them: `kind21?(1,0,0)` 173; `not learned(5124)` 56; `loop count(4,1,0)` 6; `kind21?(1,0,0) and loop count(4,1,0)` 2; `buff(59493,0,0)` 2.
+Conditions that could not be judged, by the pairs that need them: `kind21?(1,0,0)` 182; `not learned(5124)` 59; `loop count(4,1,0)` 6; `kind21?(1,0,0) and loop count(4,1,0)` 2; `buff(59493,0,0)` 2.
 
 Leaps, taken to land on level ground: 5059 Absolute: Omua's Objurgation, 6115 Sturdy Smite.
 
@@ -112,6 +112,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 3559 | Godslayer: Force Palm | 120 | 16889% x1, 16889% x2 | same | 537 |
 | 5010 | Absolute: Frost Strike | 0 | 2261% x1, 2261% x1, 2261% x1, 2261% x1, 2261% x1, 2261% x1, 2261% x1, 2261% x1, 2261% x1 | each tooltip line alone | 115 |
 | 5014 | Absolute: Fierce Disdain | 3 | 2733% x1 | same | 121, 137 |
+| 5015 | Merciless Kick | 6 | 2733% x1 | same | 115, 104 |
 | 5040 | Absolute: Frenzy | 5 | 869% x2, 869% x2 | same, with a key held or pressed | 110 |
 | 5044 | Absolute: Fervor | 5 | 1464% x1, 1464% x1, 1464% x1, 1464% x2 | same, with a key held or pressed | 98 |
 | 5059 | Absolute: Omua's Objurgation | 7 | 4524% x2 | same | 192, 274, 180, 176, 274, 156, 179 |
@@ -120,6 +121,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 5099 | Juggernaut III | 12 | 1342% x1 | same | 83, 83, 10 |
 | 5102 | Absolute: Juggernaut: Smite | 0 | 1624% x1 | same | 187 |
 | 5108 | Absolute: Strike Down | 5 | 1116% x2, 1116% x2 | same, with a key held or pressed | 137 |
+| 5109 | Flow: Low Blow | 5 | 1116% x2 | other hits than the tooltip's | 127 |
 | 5124 | Gate Crasher | 9 | 7935% x2, 7935% x2 | same | 207, 132, 162 |
 | 5141 | Rockslide III | 0 | 1030% x2 | same | 181 |
 | 5145 | Absolute: Black Blood's Descent | 7 | 3618% x2 | same | 211, 208, 206 |

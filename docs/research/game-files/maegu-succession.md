@@ -1,6 +1,6 @@
 # Maegu Succession from the game's files
 
-Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`maegu-succession.json`](maegu-succession.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -12,13 +12,13 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | | |
 |---|---|
 | active skills | 43 |
-| with damage | 29 |
-| hits explained | 29 |
+| with damage | 30 |
+| hits explained | 30 |
 | hits not explained | 0 |
-| with ways into other skills | 29 |
-| starts | 50 |
-| pairs "start of A into B" with a way in | 1131 |
-| of them only with a condition that could not be judged | 138 |
+| with ways into other skills | 30 |
+| starts | 51 |
+| pairs "start of A into B" with a way in | 1164 |
+| of them only with a condition that could not be judged | 148 |
 
 ## Checks
 
@@ -30,8 +30,8 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 541 the same; 0 only in the game, 0 only in ours |
 | key lines | 159 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 27 in both; 2 only here, 31 only in ours |
-| hits against the tooltip | 15 same; 5 same, with a key held or pressed; 4 same, with every max used; 3 same, line by line; 1 within the tooltip's max, on one enemy; 1 each tooltip line alone |
-| the time rule against the lengths stored in the class's file | 4488 of 4492 directly, 4 more when counted in steps of 1/100 s; 45 with slow motion left out |
+| hits against the tooltip | 16 same; 5 same, with a key held or pressed; 4 same, with every max used; 3 same, line by line; 1 within the tooltip's max, on one enemy; 1 each tooltip line alone |
+| the time rule against the lengths stored in the class's file | 4542 of 4546 directly, 4 more when counted in steps of 1/100 s; 45 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 38405 of 136772: kind 21 37765, word 216 569, word 75 71 |
 
 ## Differences
@@ -72,7 +72,7 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
 | 7361 | Foxtail Fans Mastery V | damage only here | | in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out |
 
-Conditions that could not be judged, by the pairs that need them: `kind21?(1,0,0)` 93; `not learned(7388)` 45.
+Conditions that could not be judged, by the pairs that need them: `kind21?(1,0,0)` 102; `not learned(7388)` 46.
 
 ## Left out
 
@@ -100,11 +100,12 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 7178 | Absolute: Petalblast | 6 | 3118% x2 | same | 232 |
 | 7215 | Flow: Nether River | 5 | 3033% x2 | same | 258, 254 |
 | 7217 | Absolute: Charmed | 7 | 3696% x2 | same | 327, 268, 268 |
+| 7228 | Flow: Hanpuri | 6 | 3966% x2 | same | 286, 281 |
 | 7234 | Absolute: Soulflame | 4 | 1983% x2, 2149% x2 | same, line by line | 275 |
 | 7238 | Absolute: Soulsnare | 5 | 1649% x2, 2686% x2 | same, line by line | 212, 197, 190 |
 | 7245 | Heavenly Return | 7 | 5486% x2 | same | 256 |
 | 7246 | Spirit Parade | 7 | 4557% x2 | same | 231 |
-| 7247 | Petal Snare | 9 | 3201% x2, 3201% x2, 2686% x2 | same | 271 |
+| 7247 | Petal Snare | 9 | 3201% x4, 3201% x2, 2686% x4 | same | 271 |
 | 7248 | Constricting Charm | 15 | 4969% x2, 4969% x2 | same | 285 |
 | 7249 | Spirit Sparks | 15 | 1682% x2, 4206% x2, 5888% x2 | same | 319, 242 |
 | 7251 | Prime: Fan of Flames | 8 | 2019% x1 | within the tooltip's max, on one enemy | 215 |
@@ -119,7 +120,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 7293 | Prime: Foxflare IV | 8 | 12065% x2 | same | 193, 173 |
 | 7297 | Prime: Flower Shroud IV | 6.5 | 3256% x1, 6511% x2 | same, with a key held or pressed | 247 |
 | 7300 | Prime: Soul Tear III | 5 | 7083% x2 | same | 296, 290 |
-| 7303 | Prime: Petal Play III | 7 | 11615% x2 | same | 303, 263, 289 |
+| 7303 | Prime: Petal Play III | 7 | 11615% x2 | same | 303, 263 |
 | 7306 | Prime: Spirit Swirl III | 13 | 7434% x1, 6084% x2 | same, with a key held or pressed | 155, 89 |
 | 7361 | Foxtail Fans Mastery V | 0 | 2018% x1, 2018% x1, 2018% x1, 2018% x1 | each tooltip line alone | 201 |
 | 7387 | Elvia: Twirling Bloom | 15 | 9060% x2 | same | 242 |

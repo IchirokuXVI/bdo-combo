@@ -1,6 +1,6 @@
 # Witch Awakening from the game's files
 
-Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`witch-awakening.json`](witch-awakening.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -15,7 +15,7 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | with damage | 37 |
 | hits explained | 37 |
 | hits not explained | 0 |
-| with ways into other skills | 37 |
+| with ways into other skills | 36 |
 | starts | 45 |
 | pairs "start of A into B" with a way in | 847 |
 | of them only with a condition that could not be judged | 46 |
@@ -30,8 +30,8 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 565 the same; 0 only in the game, 3 only in ours |
 | key lines | 212 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 36 in both; 1 only here, 24 only in ours |
-| hits against the tooltip | 22 same; 5 same, with a key held or pressed; 5 each tooltip line alone; 4 same, line by line, on one enemy; 1 within the tooltip's max, by its summon |
-| the time rule against the lengths stored in the class's file | 4294 of 4298 directly, 4 more when counted in steps of 1/100 s; 61 with slow motion left out |
+| hits against the tooltip | 22 same; 7 same, with a key held or pressed; 4 same, line by line, on one enemy; 2 same, line by line; 1 within the tooltip's max, by its summon; 1 same, line by line, over all its pieces |
+| the time rule against the lengths stored in the class's file | 4348 of 4352 directly, 4 more when counted in steps of 1/100 s; 61 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 34319 of 134286: kind 21 33190, kind 26 800, word 216 329 |
 
 ## Differences
@@ -95,15 +95,15 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 854 | Magic Arrow V | 0 | 1543% x1 | same | 44, 35 |
 | 867 | Mana Absorption III | 7 | 1357% x1 | same, with a key held or pressed | 194 |
 | 2164 | Thorns of Denial | 8 | 3686% x4, 4836% x2 | same | 283, 254 |
-| 2166 | Toxic Flood | 15 | 635% x1 | within the tooltip's max, by its summon | 62 |
+| 2166 | Toxic Flood | 15 | 635% x23 | within the tooltip's max, by its summon | 62 |
 | 2169 | Earthen Eruption | 10 | 2452% x3, 3538% x4, 4046% x3 | same | 375, 347, 193 |
 | 2178 | Aad Sphera Training V | 0 | 1302% x1 | same | 163 |
-| 2182 | Equilibrium Break IV | 6 | 7714% x2, 7714% x1, 7714% x2, 2652% x2 | each tooltip line alone | 347 |
+| 2182 | Equilibrium Break IV | 6 | 7714% x1, 7714% x2, 2652% x2 | same, line by line | 347 |
 | 2185 | Detonative Flow III | 5 | 4285% x2 | same | 159, 3 |
-| 2189 | Fissure Wave IV | 6 | 4934% x1, 4934% x2, 6513% x2, 6513% x2 | each tooltip line alone | 214 |
-| 2192 | Thunder Storm III | 6 | 8283% x2, 2563% x2, 2563% x4 | each tooltip line alone | 353 |
-| 2196 | Voltaic Pulse IV | 6 | 5859% x2, 5859% x2, 5859% x2 | each tooltip line alone | 291 |
-| 2199 | Yoke of Ordeal III | 11 | 5025% x1, 5025% x1, 5025% x4, 5025% x4 | each tooltip line alone | 312, 302 |
+| 2189 | Fissure Wave IV | 6 | 6513% x2, 6513% x2 | same, line by line, over all its pieces | 214 |
+| 2192 | Thunder Storm III | 6 | 8283% x2, 2563% x4 | same, line by line | 353 |
+| 2196 | Voltaic Pulse IV | 6 | 5859% x2, 5859% x2 | same, with a key held or pressed | 291 |
+| 2199 | Yoke of Ordeal III | 11 | 5025% x4, 5025% x4 | same, with a key held or pressed | 312, 302 |
 | 2752 | Sage's Thunder | 7 | 3217% x2 | same, line by line, on one enemy | 152 |
 | 2825 | Swift Earthquake | 20 | 1280% x6 | same | 305 |
 | 2826 | Trembling Thunder | 20 | 6342% x2 | same | 274 |

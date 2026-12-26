@@ -26,8 +26,13 @@ The rules, with their numbers and a worked example, are in
    the attack speed itself.
 2. **A use** begins from the start the way out before it leads to, `a` for the
    first skill and after a wait, and leaves by the first way out after every
-   attack has landed when there is one, else by the first way out. No key is
-   held on: `continues` is not played.
+   attack has landed when there is one, else by the first way out. A key is held
+   or pressed on only as far as needed to reach the point of the skill that the
+   combo needs: it depends on the combo, not on the skill alone (the owner,
+   2026-12-26). **Not built yet:** the data has one way for each start, the same
+   in every combo. Until then it stands in with a fixed choice: the key is held,
+   up to the most hits of the tooltip, when the skill hits nothing without it or
+   does at least as much damage for its time with it.
 3. **A pair with no way out breaks** the combo. A pair whose ways all need a
    condition nobody could judge is allowed and counted as "not sure".
 4. **An attack does the percentage of its line.** The lines follow the
@@ -49,9 +54,13 @@ The rules, with their numbers and a worked example, are in
 
 ## Alternatives considered
 
-- Playing `continues` whenever a skill has it. It gives 665 skills their full
-  hits, with a longer time. Not chosen: nothing says when a player holds the
-  key, and the ways out of the starts are counted for the skill without it.
+- Never holding a key on. It was the rule until 2026-12-26: a charged arrow or
+  a meteor then does nothing, and the community sheets count both in full.
+- One fixed choice for each skill, by damage for time. Only a stand-in: the same
+  skill may be cut short in one combo and held in another (the owner,
+  2026-12-26).
+- Holding every key on. Not chosen: a kick followed by two slower ones does more
+  damage and less DPS, and players leave after the first.
 - Trusting the line of each attack as the tooltip orders them. Not chosen: it
   gives Prime: Black Moonlight III 16054 where the tooltip and the community
   sheet give 27882.
@@ -70,7 +79,9 @@ The rules, with their numbers and a worked example, are in
   on the page of a saved combo and on the cards.
 - A saved combo of such a class may now show a break where it showed only the
   number of its skills. It still opens.
-- The figures of a class with skills held on a key are low until point 2 is
-  decided.
+- Until point 2 is built, the app cannot take the short way in one place of a
+  combo and the long one in another. It needs both ways in `game-skills.json`
+  and a change in `src/`. Figures of combos that cut such a skill short, or hold
+  it longer, are off until then.
 - `dps-method.md`, `app-screens.md` and `research-data-files.md` say all of it;
   `dps_method.py` does not score these classes.

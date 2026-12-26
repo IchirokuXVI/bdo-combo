@@ -1,6 +1,6 @@
 # Warrior Awakening from the game's files
 
-Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`warrior-awakening.json`](warrior-awakening.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -12,13 +12,13 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | | |
 |---|---|
 | active skills | 77 |
-| with damage | 47 |
-| hits explained | 45 |
+| with damage | 53 |
+| hits explained | 51 |
 | hits not explained | 2 |
-| with ways into other skills | 47 |
-| starts | 80 |
-| pairs "start of A into B" with a way in | 1995 |
-| of them only with a condition that could not be judged | 51 |
+| with ways into other skills | 53 |
+| starts | 89 |
+| pairs "start of A into B" with a way in | 2269 |
+| of them only with a condition that could not be judged | 57 |
 
 ## Checks
 
@@ -30,8 +30,8 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 599 the same; 2 only in the game, 2 only in ours |
 | key lines | 227 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 46 in both; 1 only here, 21 only in ours |
-| hits against the tooltip | 35 same; 8 same, with a key held or pressed; 2 not explained; 1 same, line by line; 1 same, with every max used |
-| the time rule against the lengths stored in the class's file | 4023 of 4027 directly, 4 more when counted in steps of 1/100 s; 36 with slow motion left out |
+| hits against the tooltip | 39 same; 8 same, with a key held or pressed; 2 other hits than the tooltip's; 2 not explained; 1 same, line by line; 1 same, with every max used |
+| the time rule against the lengths stored in the class's file | 4077 of 4081 directly, 4 more when counted in steps of 1/100 s; 36 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 13271 of 123937: kind 21 12872, word 216 398, word 75 1 |
 
 ## Differences
@@ -65,7 +65,7 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 
 Left out of the table: 2 lines that differ by an "x" the website dropped.
 
-Conditions that could not be judged, by the pairs that need them: `not learned(388)` 51.
+Conditions that could not be judged, by the pairs that need them: `not learned(388)` 57.
 
 ## Left out
 
@@ -90,18 +90,23 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 
 | skill | name | cooldown | damage | hits | frames of each start |
 |---|---|---|---|---|---|
-| 388 | Severing Thrust | 8 | 3586% x2, 6276% x2 | same | 195, 173, 157, 180 |
+| 198 | Shield Push | 0 | 882% x1 | same | 80, 80, 80 |
+| 388 | Severing Thrust | 8 | 3586% x2, 6276% x2 | same | 195, 157, 173, 180 |
 | 577 | Ultimate: Ground Smash | 30 | 2121% x3 | same | 201 |
 | 715 | Apprehend | 0 | 1517% x1 | same | 73 |
+| 1000 | Furious Blow | 9 | 1049.9% x4, 2439.1% x2 | other hits than the tooltip's | 154 |
 | 1138 | Upper Shield Strike II | 3 | 1325% x2 | same | 89 |
+| 1330 | Whirl Smash | 6 | 2956.8% x2 | other hits than the tooltip's | 154 |
 | 1722 | Greatsword Training V | 0 | 1784% x1, 1572% x1 | same, with a key held or pressed | 415, 395, 415 |
 | 1728 | Balance Strike III | 5 | 5063% x2 | same | 69 |
 | 1729 | Flow: Hilt Strike | 0 | 4205% x2 | same | 207, 182 |
 | 1730 | Flow: Knee Kick | 5 | 3905% x2 | same | 188, 209, 227 |
 | 1736 | Solar Flare IV | 5 | 4700% x2 | same | 325 |
 | 1737 | Flow: Overwhelm | 6 | 4614% x2 | same | 269 |
+| 1738 | Flow: Slashing the Dead | 6 | 5601% x2, 9228% x2 | same | 360, 345 |
 | 1748 | Flow: Armor Break | 5 | 4949% x2 | same | 266, 245 |
 | 1753 | Pulverize III | 8 | 4366% x3 | same | 369, 368 |
+| 1754 | Flow: Tempest | 8 | 4366% x3 | same | 337 |
 | 1755 | Flow: Ankle Break | 7 | 5043% x2 | same | 445, 361 |
 | 1758 | Flow: Reckless Blow | 10 | 7604% x2, 12601% x2 | same, line by line | 360, 357 |
 | 1762 | Grave Digging IV | 8 | 5601% x2, 9228% x2 | same | 400, 386 |
@@ -111,11 +116,12 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 2827 | Shield Tide | 13 | 1095% x2, 1648% x2 | same | 52 |
 | 2828 | Shield Assault | 9 | 1721% x2, 2426% x2 | same | 166 |
 | 2831 | Absolute: Slash | 0 | 1524% x1, 4572% x1 | same, with a key held or pressed | 134 |
+| 2832 | Absolute: Charge Counter | 6 | 1570% x2 | same | 20 |
 | 2833 | Absolute: Heavy Strike | 0 | 801% x2, 1202% x2 | same, with a key held or pressed | 119, 110, 131 |
 | 2834 | Absolute: Spinning Slash | 0 | 2464% x2 | same | 125, 95, 154 |
 | 2835 | Absolute: Charging Thrust | 6.5 | 1409% x2 | same, with a key held or pressed | 116, 120 |
 | 2836 | Absolute: Ground Smash | 10 | 2904% x2 | same | 179 |
-| 2837 | Absolute: Deep Thrust | 0 | 1013% x2 | same | 158, 85, 149 |
+| 2837 | Absolute: Deep Thrust | 0 | 1013% x2 | same | 158, 149, 85 |
 | 2838 | Absolute: Sideways Cut | 0 | 1959% x1 | same | 111 |
 | 2839 | Absolute: Charging Slash | 0 | 4613% x1, 4613% x1 | same, with a key held or pressed | 150 |
 | 2840 | Absolute: Shield Strike | 0 | 882% x2, 1765% x1 | same, with a key held or pressed | 118, 68, 80 |

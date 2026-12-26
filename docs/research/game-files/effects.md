@@ -222,6 +222,10 @@ which of them count for one enemy (client 3554):
   reach one enemy. This is the weaker rule: Absolute: Atomagia and Thundercall allow
   several hits on one enemy.
 
+Since 2026-12-26 every skill with `extra` attacks in a start counts them as nothing for one enemy, also
+where each line of the tooltip is met: Prime: Multiple Magic Arrows (Witch, 4978) fires 9 arrows, 7 of them extra, and does
+10410% x2, 20820%, as the community sheet has it.
+
 What an extra attack is for is not in the files. The rule was made from the tooltips and
 then predicted Sage's Thunder, 2 of 7, before it was tested in the game: 2. Multiple Magic Arrows, also 2 of 7, was tested too: 2. One skill does
 not fit it: [`corrections.md`](corrections.md), "Hits on one enemy, measured".

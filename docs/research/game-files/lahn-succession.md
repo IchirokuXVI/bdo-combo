@@ -1,6 +1,6 @@
 # Lahn Succession from the game's files
 
-Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`lahn-succession.json`](lahn-succession.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -12,13 +12,13 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | | |
 |---|---|
 | active skills | 55 |
-| with damage | 36 |
-| hits explained | 36 |
+| with damage | 37 |
+| hits explained | 37 |
 | hits not explained | 0 |
-| with ways into other skills | 36 |
-| starts | 56 |
-| pairs "start of A into B" with a way in | 1417 |
-| of them only with a condition that could not be judged | 105 |
+| with ways into other skills | 37 |
+| starts | 57 |
+| pairs "start of A into B" with a way in | 1445 |
+| of them only with a condition that could not be judged | 107 |
 
 ## Checks
 
@@ -30,8 +30,8 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 679 the same; 1 only in the game, 1 only in ours |
 | key lines | 227 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 35 in both; 1 only here, 35 only in ours |
-| hits against the tooltip | 21 same; 8 same, with a key held or pressed; 3 each tooltip line alone; 3 same, with every max used; 1 within the tooltip's max |
-| the time rule against the lengths stored in the class's file | 4317 of 4322 directly, 4 more when counted in steps of 1/100 s; 63 with slow motion left out |
+| hits against the tooltip | 22 same; 8 same, with a key held or pressed; 3 each tooltip line alone; 3 same, with every max used; 1 within the tooltip's max |
+| the time rule against the lengths stored in the class's file | 4371 of 4376 directly, 4 more when counted in steps of 1/100 s; 63 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 43008 of 170944: kind 21 42681, word 216 314, word 75 13 |
 
 ## Differences
@@ -78,7 +78,7 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 
 Left out of the table: 1 lines that differ by an "x" the website dropped.
 
-Conditions that could not be judged, by the pairs that need them: `kind21?(1,0,0)` 53; `not learned(7154)` 52.
+Conditions that could not be judged, by the pairs that need them: `kind21?(1,0,0)` 54; `not learned(7154)` 53.
 
 Leaps, taken to land on level ground: 3004 Morning Dew III, 3312 Absolute: Fragrant Stigma, 3322 Absolute: Ethereal Dance, 3326 Cymbidium Trail, 4901 Prime: Spring Breeze III.
 
@@ -111,9 +111,10 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 
 | skill | name | cooldown | damage | hits | frames of each start |
 |---|---|---|---|---|---|
+| 2956 | Flow: Four Point Splatter | 10 | 1605% x3 | same | 256 |
 | 2965 | Blade of Blood | 10 | 891% x2 | same | 364 |
 | 3004 | Morning Dew III | 7 | 1379% x2 | same | 170 |
-| 3300 | Absolute: Moon Slash | 0 | 2857% x2, 2857% x2, 2857% x3, 3188% x1, 3188% x1, 3188% x2 | each tooltip line alone | 194, 323, 184 |
+| 3300 | Absolute: Moon Slash | 0 | 2857% x2, 2857% x2, 2857% x3, 3188% x1, 3188% x1, 3188% x2 | each tooltip line alone | 194, 184, 323 |
 | 3302 | Absolute: Pendulum Kick II | 0 | 1848% x2 | same | 274, 290 |
 | 3304 | Absolute: Soul Ascent | 5 | 993% x1, 1986% x2 | same, with every max used | 227 |
 | 3306 | Absolute: Berated Ghost | 0 | 811% x2 | same | 299, 209 |
@@ -146,4 +147,4 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 4917 | Prime: Blade Dance | 5 | 3840% x2, 4480% x3 | same, with every max used | 225 |
 | 4919 | Prime: Bleeding Hearts | 7 | 3664% x3, 2290% x3 | same | 188 |
 | 6125 | Elvia: Hastened Expiration | 15 | 3020% x2, 3020% x2 | same, with every max used | 319 |
-| 7154 | Fatal Attraction | 10 | 2756% x1, 4479% x1 | same, with a key held or pressed | 245, 233, 173 |
+| 7154 | Fatal Attraction | 10 | 2756% x1, 4479% x1 | same, with a key held or pressed | 245, 173, 233 |

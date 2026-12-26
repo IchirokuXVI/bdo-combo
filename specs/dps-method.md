@@ -433,7 +433,7 @@ one of them.
 | with `line` n | the percentage of line n: the n-th different percentage of `damage`. A line past them repeats them |
 | with `percent` (line 255, or a Wukong `version`) | the sum of `percent`. Line 255 with none: nothing, it only gives a buff |
 | of `passive_hits` | the sum of its `percent`, on top, when it comes before the way out. One with `needs` is left out |
-| marked `extra`, or the second and later ones marked `aimed`, in a skill whose `hits_check` says "on one enemy" | nothing |
+| marked `extra`, or the second and later ones marked `aimed`, in a skill whose `hits_check` says "on one enemy" (every skill with `extra` attacks in a start, but those whose check starts with `NO`) | nothing |
 
 | Case | Rule |
 |---|---|
@@ -442,7 +442,10 @@ one of them.
 | More hits than the tooltip lists | A line can stand for several attacks (`damage` has it once, `tooltip_hits` counts each), or give the fewest hits and a "max" the data does not keep. The files count (owner, 2026-12-24). The use counts the attacks it has landed, as always; the whole skill does the sum over the attacks of the route with the most of them, the first of those, starts before `continues`, when they are more than `damage` adds up to and do more damage. Ghost Claw: "3140% x2, 4711% x2" is 15702, its 6 attacks do 25124. Violation III: "3026% x1, max 4 hits" twice is 6052, its 8 attacks do 24208. Not for a skill of the rows below on `hits_under` and `summons`, a Wukong skill with `versions`, one whose attacks are counted "on one enemy", one whose `hits_check` starts with `NO`, or one whose `damage` is our own value |
 | `form` with pieces | every use plays the form's route, from whatever start, and its attacks do their `percent`. With no pieces the form changes nothing |
 | `hits_under`, or `summons` | the pieces do not say what the attacks do, or when a summon's land. The use counts the tooltip's damage in full (`damage` of the `form` when it has one) when it plays to its end or leaves by a way out after every attack, and nothing when it leaves by an `early` one |
-| `continues` | not played: a use is the skill with no key held on. A skill that lands all its hits only with a key held (665 skills) counts the hits of its start |
+| A key held or pressed on | How far a key is held depends on what the combo needs from the skill (decision 0057, point 2, `proposed`); that is not built, and one fixed choice for each start stands in. A start marked `held` is the skill played on with its keys, up to the most hits its tooltip gives. The data has it in place of the plain start when the plain start hits nothing, or when it does at least as much damage for its time before most of the skills both lead to, each up to its first way out after every attack (`computed` by `game_files_class.py`). Prime: Razor Wind: 13 arrows, 67743%, where its start alone fires none. Prime: Pendulum Kick keeps its first kick: the three together do less for their time. `continues`, the held way of a skill whose starts all stay plain, is not played |
+| `damage_of` | the skill does another skill's damage ("applies Fan Kick's damage x3"). Each attack has its `percent`, and `damage` is what those of the first start add up to. Flow: Foxflare Encore: 5 attacks of 2972% |
+| Two forms, of which one comes | Witch and Wizard Awakening: a line that is "empowered into" another while a Keeper is out is not in `damage`. A Keeper is taken as out: Equilibrium Break is 7714% x3 and 2652% x2, 28446% |
+| A line with a "max", of a skill with `summons` | counts at its most: Toxic Flood, "635% x1, max 23 hits", is 14605%. Of lines that never come together one counts: Regular Ammo, not Marni Rounds; the last rank an effect goes by; the full charge |
 | `damage_without_hits`, `called` | no damage |
 
 **Buffs.** Only a buff with `gives` and a length counts, for its own `seconds`.
@@ -491,8 +494,8 @@ Thorn (5180) and Infernal Steps (5168) give 2 stacks each.
 | step | stacks up | damage |
 |---|---|---|
 | 5180 | 0 | 4599 × 2 × (1 + 1.795 × 0.63) = 19599.56 |
-| 5168 | 2 | 1847 × 2 × 2.795 = 10324.73: its own critical +50% makes it 100% |
-| 5123 | 4 | 1548 × (1 + 1.795 × (0.63 + 0.20)) = 3854.29 |
+| 5168 | 2 | 1847 × 6 × 2.795 = 30974.19: `held`, 3 times 2 hits; its own critical +50% makes it 100% |
+| 5123 | 4 | 1548 × 3 × (1 + 1.795 × (0.63 + 0.20)) = 11562.86: `held`, 3 axes |
 
 Check of the hits, `computed` on 2026-12-24 with a one-off script over the 58
 files: of the 1434 skills whose `hits_check` is "same", 1427 played to their
@@ -605,9 +608,9 @@ The whole combo, 21 steps:
   that they add up
   ([class-buffs.md](../docs/research/damage/class-buffs.md)). A recording would
   settle it.
-- For a class from the game's files (decision 0057, `proposed`): whether a
-  use holds its key on (`continues`), which would give 665 skills their full
-  hits and a longer time; and when a summon's attacks land.
+- For a class from the game's files (decision 0057, `proposed`): how the app
+  chooses how far a key is held in each combo, in place of the fixed choice
+  (`held`) by damage for time; and when a summon's attacks land.
   The order of a skill's lines is worked out in the app from the counts of its
   hits; the research could write it into `game-skills.json` instead.
 - Whether Ninja's shuriken skills count as melee. The class does; no source

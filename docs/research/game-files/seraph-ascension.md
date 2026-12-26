@@ -1,6 +1,6 @@
 # Seraph Ascension from the game's files
 
-Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`seraph-ascension.json`](seraph-ascension.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -12,13 +12,13 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | | |
 |---|---|
 | active skills | 64 |
-| with damage | 48 |
-| hits explained | 48 |
+| with damage | 49 |
+| hits explained | 49 |
 | hits not explained | 0 |
-| with ways into other skills | 48 |
-| starts | 131 |
-| pairs "start of A into B" with a way in | 5460 |
-| of them only with a condition that could not be judged | 2898 |
+| with ways into other skills | 49 |
+| starts | 133 |
+| pairs "start of A into B" with a way in | 5617 |
+| of them only with a condition that could not be judged | 3010 |
 
 ## Checks
 
@@ -30,8 +30,8 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 640 the same; 0 only in the game, 0 only in ours |
 | key lines | 117 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 47 in both; 1 only here, 20 only in ours |
-| hits against the tooltip | 41 same; 3 same, with a key held or pressed; 2 same, with every max used; 1 each tooltip line alone; 1 same, line by line |
-| the time rule against the lengths stored in the class's file | 3889 of 3893 directly, 4 more when counted in steps of 1/100 s; 19 with slow motion left out |
+| hits against the tooltip | 42 same; 3 same, with a key held or pressed; 2 same, with every max used; 1 each tooltip line alone; 1 same, line by line |
+| the time rule against the lengths stored in the class's file | 3943 of 3947 directly, 4 more when counted in steps of 1/100 s; 19 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 13347 of 140952: kind 21 13347 |
 
 ## Differences
@@ -60,7 +60,7 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 9838 | Hand of Elion | damage only in ours | | a passive that no piece uses: only its tooltip is in the files |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
 
-Conditions that could not be judged, by the pairs that need them: `buff(4558,0,0)` 1243; `buff(4568,0,0)` 812; `not buff(4558,0,0)` 274; `buff(4588,0,0)` 136; `not buff(4568,0,0)` 126; `kind21?(1,0,0)` 102; `buff(4598,0,0)` 68; `not learned(9784)` 33; `not buff(4568,0,0) and not usable(9796,0,0) and rage mode and rage points(4,10000,0) and rage skill usable(9723,0,0)` 30; `rage mode and rage points(4,20000,0) and rage skill usable(9747,0,0)` 26; `kind21?(1,0,0) and not buff(4558,0,0)` 20; `buff(4558,0,0) and rage mode and rage points(4,20000,0) and rage skill usable(9829,0,0)` 14; 3 more.
+Conditions that could not be judged, by the pairs that need them: `buff(4558,0,0)` 1267; `buff(4568,0,0)` 830; `not buff(4558,0,0)` 274; `buff(4588,0,0)` 136; `not buff(4568,0,0)` 126; `kind21?(1,0,0)` 104; `buff(4598,0,0)` 68; `buff(4603,0,0)` 68; `not learned(9784)` 33; `not buff(4568,0,0) and not usable(9796,0,0) and rage mode and rage points(4,10000,0) and rage skill usable(9723,0,0)` 30; `rage mode and rage points(4,20000,0) and rage skill usable(9747,0,0)` 26; `kind21?(1,0,0) and not buff(4558,0,0)` 20; 4 more.
 
 Leaps, taken to land on level ground: 9739 Absolute: Culling the Dead, 9787 Sacra: Culling the Dead IV, 9833 Purga: Raining Curses IV, 9851 Horizon Cleave.
 
@@ -96,6 +96,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 9699 | Absolute: Mark of Judgment | 8 | 5120% x2, 5120% x2 | same | 276 |
 | 9703 | Absolute: Flow: Impelling Slash | 0 | 6685% x2 | same | 222, 187, 236, 240, 250 |
 | 9707 | Absolute: Combo: Crushing Descent | 0 | 9503% x2 | same | 273, 283, 273 |
+| 9708 | Combo: Bone Breaker | 0 | 9503% x3 | same | 329, 281 |
 | 9712 | Absolute: Flow: Shouldersmite | 0 | 2366% x1, 6774% x2 | same | 218, 247 |
 | 9716 | Absolute: Armor Crush | 5 | 5433% x2 | same | 145, 140, 180, 185 |
 | 9719 | Absolute: Flow: Divine Opening | 8 | 6073% x2 | same | 152 |

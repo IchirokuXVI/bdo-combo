@@ -352,7 +352,7 @@ An entry of `skills`:
 | `name` | yes | the skill's name in the source, rank included |
 | `classes` | yes | one or more names of `classes`, in that order: every class that has the skill |
 | `spec` | no | `Succession` or `Awakening`. Left out: neither, or not known |
-| `top` | no | on a lower rank of a skill: the `no` of its highest rank (same name without the rank number, same classes). Left out on the highest rank |
+| `top` | no | on a lower rank of a skill: the `no` of its highest rank (same name without the rank number, same classes). Left out on the highest rank, and on every skill of the game-file data: each is a last rank, also when two skills share a name (Wukong's forms, Drakania's two halberd forms) |
 | `base` | no | on the highest rank of a `Prime:`, `Succession:` or `Absolute:` skill: the `no` of the highest ranks of the skills it is a version of, ascending. Left out when none is found: it is a skill of its own. How they are found: [skill-classes.md](../docs/research/skill-classes.md), "Versions of a skill" |
 
 A skill of every class (evasion, the Black Spirit's Rage transfer) is not in
@@ -510,7 +510,7 @@ Succession Ninja: the times of its combos come from `skills.json`.
 
 | field | required | values |
 |---|---|---|
-| `client` | yes | the client version the files were read from: 3554 |
+| `client` | yes | the client version the files were read from: 3561 |
 | `checked`, `region`, `patch` | yes | as every file; `patch` names the client |
 | `class`, `spec` | yes | `Hashashin`, `Succession`; in lower case with `-` they give the folder |
 | `ignored` | yes | skill number → `name`, `use` (the skill the game uses in its place; may be missing), `why`, `source`, from the `ignore` entries of `overrides.json`; `attacks` (how many the data file has for it; missing: not looked for), `keys` and `tooltip`, from the data file. May be empty |
@@ -531,7 +531,8 @@ No combo or layout offers it; the Skills page shows it, with why
 | `name` | yes | as the game prints it. `""` when the game has none (Dosa, 8830) |
 | `cooldown` | yes | seconds |
 | `mp`, `stamina`, `hp` | yes | what a use costs |
-| `damage` | yes | `[percent, hits]` for each damage line of the tooltip, in its order. `[]`: no damage |
+| `damage` | yes | `[percent, hits]` for each damage line of the tooltip, in its order, without a line that another form of the skill takes the place of (Witch and Wizard). For a skill with `summons`, the most hits of a line with a "max". With `damage_of`, what its attacks add up to. `[]`: no damage |
+| `damage_of` | no | skill numbers: the tooltip gives this skill's damage as theirs, and its attacks have their numbers. Each attack then has its `percent` |
 | `crit` | yes | the skill's own Critical Hit Rate bonus in points: 100 is +100% |
 | `damage_without_hits` | no | percentages of tooltip lines that give no number of hits |
 | `tooltip_hits` | yes | the hits the tooltip promises. A line the tooltip repeats counts each time, so for 70 skills it is more than the sum over `damage` |
@@ -540,10 +541,10 @@ No combo or layout offers it; the Skills page shows it, with why
 | `tooltip` | yes | the other lines of the tooltip, in its order, protections among them; no damage line. May be empty |
 | `buffs` | yes | a list of buffs, below. A hit names a buff by its place in this list, from 0 |
 | `hits_check` | no, on a skill with damage | how the attacks in the pieces compare with the tooltip, in the words of [`classes.md`](../docs/research/game-files/classes.md). One that starts with `NO` is not explained: the app counts the hits the pieces give and says "estimated" |
-| `hits_under` | no | the skill whose number, and so whose damage and buffs, every attack of this one carries |
+| `hits_under` | no | the skill whose number, and so whose damage and buffs, every attack of this one carries. Its own number: `damage` is our value, of a skill counted "on one enemy", and counts in full in place of the attacks |
 | `versions` | no | Wukong: skill number → `name`, `damage` of a stronger version that does the damage of the hits with `version` |
 | `starts` | yes | start (`a`, `b`, …) → a route, below: the ways the skill can begin. `{}`: a skill with no damage, which has no time |
-| `continues` | no | a route: the pieces when a key is held or pressed on, for a skill that lands all its hits only so |
+| `continues` | no | a route: the pieces when a key is held or pressed on, for a skill that does more damage so and no start of which is `held` |
 | `form` | no | what the skill becomes in Succession: `no`, `name`, `damage`, `hits_check`, and a route (`pieces`, `cuts`) when it has attacks of its own. Its damage counts in place of the skill's |
 | `summons` | no | `{character, pieces}`: attacks of what the skill calls. A piece as below; frames count from when it appears |
 | `changed` | no | one entry for each field we changed, below |
@@ -574,6 +575,7 @@ given when the skill is used.
 |---|---|---|
 | `pieces` | yes | the pieces in playing order, below |
 | `cuts` | yes | skill number → the ways out into that skill, below. A skill that is not here cannot follow |
+| `held` | no | `true` on a start that is written with its keys held or pressed on: [`dps-method.md`](dps-method.md), "A key held or pressed on". A piece may then come several times, and `end` is the frame the key ends it at |
 
 ### A piece
 
@@ -721,10 +723,10 @@ when the game has passed it:
 | the skill or the field is not in the data file, or no data file has the class and spec | the entry is about nothing |
 | `value` equals the files' value | the entry is not needed |
 
-The file has three entries, all `ignore`: the three Succession versions of
-`corrections.md` that cannot be used anymore. Its fourth row, the 5 hits of
-Ranger's Descending Current, is about hits in pieces and has no entry
-(decision 0056, point 6).
+The file has four entries. Three are `ignore`: the Succession versions of
+`corrections.md` that cannot be used anymore. The fourth sets the `damage` of
+Ranger's Descending Current to the 5 hits the owner measured. Its pieces stay
+as the files give them (decision 0056, point 6).
 
 Example (client 3554, owner's test of 2026-12-24):
 

@@ -1,6 +1,6 @@
 # Dark Knight Succession from the game's files
 
-Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`dark-knight-succession.json`](dark-knight-succession.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -12,13 +12,13 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | | |
 |---|---|
 | active skills | 56 |
-| with damage | 36 |
-| hits explained | 36 |
+| with damage | 38 |
+| hits explained | 38 |
 | hits not explained | 0 |
-| with ways into other skills | 35 |
-| starts | 56 |
-| pairs "start of A into B" with a way in | 1338 |
-| of them only with a condition that could not be judged | 49 |
+| with ways into other skills | 37 |
+| starts | 60 |
+| pairs "start of A into B" with a way in | 1445 |
+| of them only with a condition that could not be judged | 53 |
 
 ## Checks
 
@@ -30,8 +30,8 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 603 the same; 2 only in the game, 2 only in ours |
 | key lines | 190 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 34 in both; 2 only here, 34 only in ours |
-| hits against the tooltip | 25 same; 5 same, with a key held or pressed; 2 same, line by line; 1 same, line by line, by its summon; 1 same, line by line, over all its pieces; 1 each tooltip line alone; 1 same, with every max used |
-| the time rule against the lengths stored in the class's file | 4254 of 4258 directly, 4 more when counted in steps of 1/100 s; 74 with slow motion left out |
+| hits against the tooltip | 25 same; 5 same, with a key held or pressed; 2 same, line by line; 1 same, on one enemy; 1 same, line by line, by its summon; 1 same, line by line, over all its pieces; 1 each tooltip line alone; 1 same, with every max used; 1 within the tooltip's max |
+| the time rule against the lengths stored in the class's file | 4309 of 4313 directly, 4 more when counted in steps of 1/100 s; 74 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 13192 of 94707: kind 21 12898, word 216 289, word 246 5 |
 
 ## Differences
@@ -77,7 +77,7 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 
 Left out of the table: 2 lines that differ by an "x" the website dropped.
 
-Conditions that could not be judged, by the pairs that need them: `not learned(2415)` 49.
+Conditions that could not be judged, by the pairs that need them: `not learned(2415)` 53.
 
 ## Succession forms
 
@@ -108,6 +108,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 
 | skill | name | cooldown | damage | hits | frames of each start |
 |---|---|---|---|---|---|
+| 2346 | Flow: Termination | 0 | 5353% x2 | same, on one enemy | 176 |
 | 2358 | Shadow Bullet: Air | 5 | 636% x1 | same | 134 |
 | 2377 | Phantasmal Snare | 12 | 1524% x1 | same, line by line, by its summon | 163, 41, 172 |
 | 2378 | Imperious Command | 0 | 515% x1, 1029% x1 | same, line by line, over all its pieces | 58 |
@@ -117,7 +118,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 2758 | Wrath of Vedir | 10 | 3140% x4 | same | 246 |
 | 2908 | Unveiled Fate | 10 | 1575% x2, 5116% x2 | same | 243 |
 | 2909 | Obsidian Blaze | 22 | 3823% x2 | same | 251 |
-| 3072 | Absolute: Kriegsmesser Training | 0 | 2055% x1, 2055% x1, 2055% x1, 2055% x1 | each tooltip line alone | 226, 200 |
+| 3072 | Absolute: Kriegsmesser Training | 0 | 2055% x1, 2055% x1, 2055% x1, 2055% x1 | each tooltip line alone | 226, 200, 212 |
 | 3073 | Absolute: Scarring Slash | 0 | 1691% x1 | same | 135 |
 | 3074 | Absolute: Sudden Attack | 2 | 2804% x1 | same | 188 |
 | 3075 | Absolute: Unveiled Dagger | 3 | 1486% x1, 1486% x1 | same | 128, 175, 120 |
@@ -130,7 +131,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 3559 | Godslayer: Force Palm | 120 | 16889% x1, 16889% x2 | same | 482 |
 | 4044 | Balanced Strike | 35 | 866% x2, 810% x2 | same | 254 |
 | 4045 | Slanted Slash | 14 | 2710% x2, 1176% x2 | same | 229 |
-| 4791 | Prime: Ravage Rake IV | 5 | 3057% x2, 4076% x2 | same, with a key held or pressed | 210, 200, 180 |
+| 4791 | Prime: Ravage Rake IV | 5 | 3057% x2, 4076% x2 | same, with a key held or pressed | 210, 180, 200 |
 | 4794 | Prime: Enforcement III | 5 | 5353% x2 | same | 206 |
 | 4798 | Prime: Wheel of Fortune IV | 6 | 11326% x2 | same | 253 |
 | 4801 | Prime: Kamasylvia Slash III | 8 | 7661% x2, 15093% x2 | same, line by line | 161, 136 |
@@ -143,4 +144,5 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 4820 | Prime: Twilight Dash | 9 | 2393% x3, 2154% x3 | same, with a key held or pressed | 138 |
 | 4821 | Prime: Spirit Legacy | 8 | 8988% x2 | same | 227 |
 | 6128 | Elvia: Scorched Faith | 15 | 4698% x1 | same, with every max used | 196 |
-| 6769 | Flow: Dark Execution | 0 | 4326% x2, 1442% x2 | same, line by line | 203, 92, 60 |
+| 6768 | Flow: Vedir Strike | 0 | 4317% x4 | within the tooltip's max | 206 |
+| 6769 | Flow: Dark Execution | 0 | 4326% x2, 1442% x2 | same, line by line | 203, 92, 60, 203 |

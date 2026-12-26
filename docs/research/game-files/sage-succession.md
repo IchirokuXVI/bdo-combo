@@ -1,6 +1,6 @@
 # Sage Succession from the game's files
 
-Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`sage-succession.json`](sage-succession.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -12,13 +12,13 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | | |
 |---|---|
 | active skills | 42 |
-| with damage | 26 |
-| hits explained | 26 |
+| with damage | 29 |
+| hits explained | 29 |
 | hits not explained | 0 |
-| with ways into other skills | 26 |
-| starts | 43 |
-| pairs "start of A into B" with a way in | 884 |
-| of them only with a condition that could not be judged | 38 |
+| with ways into other skills | 29 |
+| starts | 48 |
+| pairs "start of A into B" with a way in | 1086 |
+| of them only with a condition that could not be judged | 86 |
 
 ## Checks
 
@@ -30,8 +30,8 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 476 the same; 0 only in the game, 0 only in ours |
 | key lines | 139 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 24 in both; 2 only here, 23 only in ours |
-| hits against the tooltip | 21 same; 1 each tooltip line alone; 1 within the tooltip's max, by its summon; 1 same, with every max used; 1 same, line by line, on one enemy; 1 same, with a key held or pressed |
-| the time rule against the lengths stored in the class's file | 4222 of 4226 directly, 4 more when counted in steps of 1/100 s; 45 with slow motion left out |
+| hits against the tooltip | 23 same; 1 each tooltip line alone; 1 within the tooltip's max, by its summon; 1 within the tooltip's max; 1 same, with every max used; 1 same, line by line, on one enemy; 1 same, with a key held or pressed |
+| the time rule against the lengths stored in the class's file | 4276 of 4280 directly, 4 more when counted in steps of 1/100 s; 45 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 4323 of 59483: kind 21 3629, word 216 694 |
 
 ## Differences
@@ -64,9 +64,9 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
 | 6352 | Kibelius Training V | damage only here | | in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out |
 
-Conditions that could not be judged, by the pairs that need them: `not learned(6230)` 38.
+Conditions that could not be judged, by the pairs that need them: `not learned(6230)` 43; `buff(18388,0,0)` 43.
 
-6274 Prime: Overdrive (no damage line) adds attacks to: Absolute: Illusion Compression, Absolute: Realm of Anguish, Absolute: Gravity Rift, Dimensional Compression, Prime: Ator's Fist III, Prime: Spatial Fissure III, Prime: Ator's Mark III, Prime: Form Shift IV, Prime: Ator's Energy IV, Prime: Spatial Collapse IV, Prime: Void Gateways, Prime: Illusion Expansion, Prime: Atomagia, Ator's Illusion, Ator's Palm, Energized Thorn, Piercing Thorn, Void Eruption, Void Blast, Prime: Spear Bolt, Prime: Rift Storm.
+6274 Prime: Overdrive (no damage line) adds attacks to: Absolute: Illusion Compression, Flow: Finishing Touch, Flow: Illusion Detonation, Absolute: Realm of Anguish, Absolute: Gravity Rift, Flow: Form Recall, Dimensional Compression, Prime: Ator's Fist III, Prime: Spatial Fissure III, Prime: Ator's Mark III, Prime: Form Shift IV, Prime: Ator's Energy IV, Prime: Spatial Collapse IV, Prime: Void Gateways, Prime: Illusion Expansion, Prime: Atomagia, Ator's Illusion, Ator's Palm, Energized Thorn, Piercing Thorn, Void Eruption, Void Blast, Prime: Spear Bolt, Prime: Rift Storm.
 
 ## Left out
 
@@ -94,8 +94,11 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 6153 | Absolute: Kyve Mastery | 0 | 2675% x1, 2675% x1, 2675% x1, 2675% x1, 2675% x1, 2675% x1 | each tooltip line alone | 149 |
 | 6182 | Absolute: Ator's Thorn | 0 | 1108% x1 | same | 238, 162, 178, 158 |
 | 6187 | Absolute: Illusion Compression | 10 | 790% x1, 3160% x2 | same | 265, 224, 240 |
-| 6198 | Absolute: Realm of Anguish | 15 | 1041% x1 | within the tooltip's max, by its summon | 134, 140 |
+| 6191 | Flow: Finishing Touch | 10 | 15732% x2 | same | 166, 166 |
+| 6192 | Flow: Illusion Detonation | 0 | 10030% x2 | same | 204, 204 |
+| 6198 | Absolute: Realm of Anguish | 15 | 1041% x14 | within the tooltip's max, by its summon | 134, 140 |
 | 6223 | Absolute: Gravity Rift | 10 | 7605% x2 | same | 257, 214 |
+| 6229 | Flow: Form Recall | 8 | 3467% x6 | within the tooltip's max | 169 |
 | 6230 | Dimensional Compression | 14 | 3833% x3, 3833% x4, 5532% x2 | same | 419, 383, 357 |
 | 6277 | Prime: Ator's Fist III | 5 | 9422% x2 | same | 179, 179, 130, 130 |
 | 6280 | Prime: Spatial Fissure III | 5 | 5887% x2, 8242% x2 | same | 204 |

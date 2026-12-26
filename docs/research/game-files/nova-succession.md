@@ -1,6 +1,6 @@
 # Nova Succession from the game's files
 
-Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`nova-succession.json`](nova-succession.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -12,13 +12,13 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | | |
 |---|---|
 | active skills | 58 |
-| with damage | 35 |
-| hits explained | 35 |
+| with damage | 36 |
+| hits explained | 36 |
 | hits not explained | 0 |
-| with ways into other skills | 35 |
-| starts | 77 |
-| pairs "start of A into B" with a way in | 2339 |
-| of them only with a condition that could not be judged | 72 |
+| with ways into other skills | 36 |
+| starts | 81 |
+| pairs "start of A into B" with a way in | 2517 |
+| of them only with a condition that could not be judged | 76 |
 
 ## Checks
 
@@ -30,8 +30,8 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 828 the same; 0 only in the game, 1 only in ours |
 | key lines | 211 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 33 in both; 2 only here, 32 only in ours |
-| hits against the tooltip | 14 same; 12 same, with every max used; 7 same, with a key held or pressed; 1 each tooltip line alone; 1 within the tooltip's max |
-| the time rule against the lengths stored in the class's file | 4092 of 4096 directly, 4 more when counted in steps of 1/100 s; 32 with slow motion left out |
+| hits against the tooltip | 14 same; 12 same, with every max used; 7 same, with a key held or pressed; 2 within the tooltip's max; 1 each tooltip line alone |
+| the time rule against the lengths stored in the class's file | 4146 of 4150 directly, 4 more when counted in steps of 1/100 s; 32 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 46735 of 239717: kind 21 23157, kind 26 20144, word 47 2680, kind 10 426, word 216 328, word 82 16 |
 
 ## Differences
@@ -75,7 +75,7 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
 | 5886 | Royal Fencing: Attack V | damage only here | | in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out |
 
-Conditions that could not be judged, by the pairs that need them: `not learned(5859)` 72.
+Conditions that could not be judged, by the pairs that need them: `not learned(5859)` 76.
 
 ## Succession forms
 
@@ -109,13 +109,14 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 |---|---|---|---|---|---|
 | 3559 | Godslayer: Force Palm | 120 | 16889% x1, 16889% x2 | same | 464 |
 | 5736 | Absolute: Command: Stamma's Mate | 15 | 3000% x1 | same, with every max used | 185, 165, 144 |
-| 5747 | Absolute: Chain Strike | 5 | 1865% x2, 1865% x2 | same, with a key held or pressed | 175, 163, 168, 143 |
+| 5747 | Absolute: Chain Strike | 5 | 1865% x2, 1865% x2 | same, with a key held or pressed | 175, 163, 161, 168, 143 |
 | 5758 | Absolute: Face the Darkness | 4 | 3550% x2 | same | 137, 112, 117 |
 | 5775 | Absolute: Command: Frozen Earth | 16 | 2503% x4 | same | 280 |
 | 5780 | Absolute: Command: Blooming Icy Thorns | 10 | 2550% x2, 2550% x2 | same | 234, 216 |
 | 5790 | Absolute: Affliction | 0 | 1239% x2 | same | 127, 128, 117, 146 |
 | 5796 | Absolute: Command: Fianchetto | 8 | 1350% x1, 1800% x2 | same, with every max used | 218, 206, 142, 192 |
 | 5802 | Absolute: Command: Frozen Darkness | 8 | 2796% x2, 932% x1 | same, with every max used | 225, 191, 211, 219 |
+| 5806 | Mauling Star IV | 4 | 7100% x4 | within the tooltip's max | 208, 192, 193 |
 | 5813 | Absolute: Countergambit | 7 | 1674% x2, 1674% x2 | same, with a key held or pressed | 159, 116 |
 | 5829 | Absolute: Flowing Star | 0 | 2904% x1, 2904% x1, 2904% x1, 2904% x1, 2904% x1 | same, with a key held or pressed | 156 |
 | 5830 | Absolute: Command: Rime Ice | 4 | 2807% x2, 2807% x2 | same | 139, 139 |

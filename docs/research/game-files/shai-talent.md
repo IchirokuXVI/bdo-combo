@@ -1,6 +1,6 @@
 # Shai Talent from the game's files
 
-Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`shai-talent.json`](shai-talent.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -31,7 +31,7 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | key lines | 126 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 19 in both; 1 only here, 0 only in ours |
 | hits against the tooltip | 13 same; 5 same, with every max used; 1 within the tooltip's max, over all its pieces; 1 same, line by line, by its summon |
-| the time rule against the lengths stored in the class's file | 3846 of 3850 directly, 4 more when counted in steps of 1/100 s; 25 with slow motion left out |
+| the time rule against the lengths stored in the class's file | 3900 of 3904 directly, 4 more when counted in steps of 1/100 s; 25 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 10622 of 50038: kind 21 10147, word 216 475 |
 
 ## Differences

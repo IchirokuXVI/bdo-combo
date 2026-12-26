@@ -1,6 +1,6 @@
 # Sorceress Awakening from the game's files
 
-Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`sorceress-awakening.json`](sorceress-awakening.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -12,13 +12,13 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | | |
 |---|---|
 | active skills | 71 |
-| with damage | 48 |
-| hits explained | 47 |
+| with damage | 49 |
+| hits explained | 48 |
 | hits not explained | 1 |
 | with ways into other skills | 48 |
-| starts | 67 |
-| pairs "start of A into B" with a way in | 1607 |
-| of them only with a condition that could not be judged | 82 |
+| starts | 68 |
+| pairs "start of A into B" with a way in | 1634 |
+| of them only with a condition that could not be judged | 83 |
 
 ## Checks
 
@@ -30,8 +30,8 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 637 the same; 4 only in the game, 4 only in ours |
 | key lines | 236 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 47 in both; 1 only here, 18 only in ours |
-| hits against the tooltip | 32 same; 7 same, with a key held or pressed; 3 same, with every max used; 2 same, line by line; 1 within the tooltip's max, by its summon; 1 within the tooltip's max; 1 no attack found; 1 same, line by line, over all its pieces |
-| the time rule against the lengths stored in the class's file | 4365 of 4369 directly, 4 more when counted in steps of 1/100 s; 40 with slow motion left out |
+| hits against the tooltip | 33 same; 7 same, with a key held or pressed; 3 same, with every max used; 2 same, line by line; 1 within the tooltip's max, by its summon; 1 within the tooltip's max; 1 no attack found; 1 same, line by line, over all its pieces |
+| the time rule against the lengths stored in the class's file | 4419 of 4423 directly, 4 more when counted in steps of 1/100 s; 40 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 9548 of 141024: kind 21 4065, word 60 3661, word 82 1512, word 216 309, word 246 1 |
 
 ## Differences
@@ -61,7 +61,7 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 
 Left out of the table: 4 lines that differ by an "x" the website dropped.
 
-Conditions that could not be judged, by the pairs that need them: `not learned(379)` 41; `summons out(60126,2,0)` 21; `guard gauge(2,100,0)` 20.
+Conditions that could not be judged, by the pairs that need them: `not learned(379)` 42; `summons out(60126,2,0)` 21; `guard gauge(2,100,0)` 20.
 
 ## Left out
 
@@ -84,8 +84,9 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 
 | skill | name | cooldown | damage | hits | frames of each start |
 |---|---|---|---|---|---|
+| 94 | Ultimate: Dark Flame | 20 | 1571% x3 | same | 96 |
 | 163 | Dark Backstep | 3 | 435% x2 | same | 74 |
-| 347 | Sinister Omen | 20 | 328% x1, 7661% x1 | within the tooltip's max, by its summon | 166 |
+| 347 | Sinister Omen | 20 | 328% x25, 7661% x1 | within the tooltip's max, by its summon | 166 |
 | 379 | Dark Tendrils | 8 | 3621% x1, 5261% x2 | same, with every max used | 204, 128 |
 | 582 | Storming Crow II | 0 | 1969% x1 | same | 90 |
 | 1356 | Shard Explosion | 30 | 2805% x1, 6270% x1, 10395% x1, 15180% x1 | same, with a key held or pressed | 102 |
@@ -100,7 +101,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 1789 | Soul Harvest | 5 | 3602% x2, 4829% x2 | same | 150, 153 |
 | 1791 | Wings of the Crow | 4 | 3767% x2 | same | 111 |
 | 1796 | Grim Reaper's Judgment IV | 8 | 9020% x2, 10607% x3 | same, line by line | 268 |
-| 1800 | Blade of Darkness | 8 | 5187% x2, 928% x1 | within the tooltip's max | 227, 177 |
+| 1800 | Blade of Darkness | 8 | 5187% x2, 928% x12 | within the tooltip's max | 227, 177 |
 | 1801 | Flow: Cry of Darkness | 2 | 1398% x2 | no attack found | 170 |
 | 1804 | Violation III | 6 | 3644% x4, 4555% x2 | same | 214, 187 |
 | 1805 | Nightmare | 20 | 553% x2 | same, with a key held or pressed | 397 |

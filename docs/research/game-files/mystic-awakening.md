@@ -1,6 +1,6 @@
 # Mystic Awakening from the game's files
 
-Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`mystic-awakening.json`](mystic-awakening.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -12,13 +12,13 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | | |
 |---|---|
 | active skills | 76 |
-| with damage | 51 |
-| hits explained | 50 |
+| with damage | 62 |
+| hits explained | 61 |
 | hits not explained | 1 |
-| with ways into other skills | 51 |
-| starts | 139 |
-| pairs "start of A into B" with a way in | 3961 |
-| of them only with a condition that could not be judged | 197 |
+| with ways into other skills | 61 |
+| starts | 164 |
+| pairs "start of A into B" with a way in | 4874 |
+| of them only with a condition that could not be judged | 245 |
 
 ## Checks
 
@@ -30,8 +30,8 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 754 the same; 2 only in the game, 2 only in ours |
 | key lines | 215 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 50 in both; 1 only here, 21 only in ours |
-| hits against the tooltip | 31 same; 14 same, with a key held or pressed; 1 same, with every max used; 1 within the tooltip's max, by its summon; 1 same, line by line; 1 each tooltip line alone; 1 not explained; 1 same, line by line, over all its pieces |
-| the time rule against the lengths stored in the class's file | 4644 of 4648 directly, 4 more when counted in steps of 1/100 s; 109 with slow motion left out |
+| hits against the tooltip | 41 same; 14 same, with a key held or pressed; 1 other hits than the tooltip's; 1 same, with every max used; 1 within the tooltip's max, by its summon; 1 same, line by line; 1 each tooltip line alone; 1 not explained; 1 same, line by line, over all its pieces |
+| the time rule against the lengths stored in the class's file | 4698 of 4702 directly, 4 more when counted in steps of 1/100 s; 109 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 45136 of 294038: kind 21 44265, word 246 468, word 216 403 |
 
 ## Differences
@@ -64,9 +64,9 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 
 Left out of the table: 2 lines that differ by an "x" the website dropped.
 
-Conditions that could not be judged, by the pairs that need them: `not learned(2787)` 78; `sub resource(4,20,0)` 68; `sub resource(4,30,0)` 51.
+Conditions that could not be judged, by the pairs that need them: `not learned(2787)` 101; `sub resource(4,20,0)` 91; `sub resource(4,30,0)` 53.
 
-Leaps, taken to land on level ground: 3068 Absolute: Twisted Collision.
+Leaps, taken to land on level ground: 2712 Flow: Fatal Smash III, 2713 Flow: Strikethrough, 2716 Flow: Landslide III, 3068 Absolute: Twisted Collision.
 
 ## Left out
 
@@ -94,9 +94,19 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 2670 | Flow: Deathstrike | 0 | 1015% x2 | same | 197 |
 | 2671 | Flow: Savage Fang | 7 | 1551% x2 | same | 370, 372, 202 |
 | 2673 | Flow: Prey Hunt | 0 | 967% x2 | same | 134 |
-| 2679 | Flow: Blowdrive | 5 | 796% x2 | same | 189, 206 |
+| 2679 | Flow: Blowdrive | 5 | 796% x2 | same | 189, 206, 189 |
+| 2684 | Combo: Hurricane | 3 | 1298.8% x2 | same | 85, 44 |
 | 2685 | Flow: Recoil Slam | 3 | 1146% x2 | same | 157, 255, 166 |
+| 2686 | Flow: Bombardment | 3 | 1146% x2 | same | 266, 266 |
+| 2689 | Combo: Splinter Thud | 3 | 6624% x2 | same | 265, 263 |
+| 2690 | Combo: Bolster Thump | 3 | 6624% x2 | same | 206, 376 |
+| 2705 | Dash Buster | 3 | 1994% x1 | same | 164, 183 |
+| 2712 | Flow: Fatal Smash III | 5 | 1990% x2 | same | 245, 264 |
+| 2713 | Flow: Strikethrough | 6 | 1990% x2 | same | 221 |
+| 2716 | Flow: Landslide III | 5 | 1990% x3 | same | 481, 399 |
+| 2717 | Flow: Sky Rammer | 7 | 1990% x2 | same | 299 |
 | 2732 | Wolf's Frenzy | 24 | 1653% x1 | same, with a key held or pressed | 191, 177 |
+| 2761 | Scissor Kick | 6 | 1222% x2 | other hits than the tooltip's | 244, 226 |
 | 2772 | Cestus Training V | 0 | 1018% x2, 1018% x1, 1018% x1, 1018% x1, 1018% x1, 1018% x1 | same, with a key held or pressed | 222, 323 |
 | 2774 | Unbridled Wrath | 10 | 5402% x2 | same | 229, 241 |
 | 2775 | Nature's Wrath | 9 | 3484% x2 | same | 229, 241 |
@@ -105,8 +115,9 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 2787 | Hurricane Kick | 7 | 5906% x1, 5906% x2 | same, with every max used | 148, 144, 123, 139, 136, 136, 128, 128, 139, 124, 124, 119 |
 | 2790 | Sea Burial III | 7 | 5038% x2, 5038% x2 | same, with a key held or pressed | 120, 179, 253, 181, 179, 181 |
 | 2791 | Rapid Stream IV | 5 | 3504% x1, 3504% x2 | same, with a key held or pressed | 228, 228, 218, 247 |
+| 2792 | Flow: Sea Burial | 0 | 5038% x2 | same | 233, 197 |
 | 2795 | Spiral Torpedo III | 5 | 3015% x1 | same, with a key held or pressed | 267, 331 |
-| 2797 | Dragon's Pit | 12 | 581% x1 | within the tooltip's max, by its summon | 355 |
+| 2797 | Dragon's Pit | 12 | 581% x8 | within the tooltip's max, by its summon | 355 |
 | 2798 | Dragon Strike | 6 | 3825% x2 | same | 239, 167 |
 | 2802 | Rising Dragon IV | 7 | 8723% x2, 12597% x1 | same, line by line | 286, 276 |
 | 2803 | Hurricane Sweep | 6 | 4294% x2, 4294% x2, 4294% x2 | same, with a key held or pressed | 254, 189, 231, 222, 203, 231, 189 |
@@ -126,13 +137,13 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 3062 | Absolute: Thunder Pound | 3 | 1039% x4, 1039% x2 | same | 208, 298 |
 | 3063 | Absolute: Death Clout | 3 | 6624% x2 | same | 181, 352 |
 | 3064 | Absolute: Elbow Edge | 5 | 1694% x1, 1694% x2 | same, with a key held or pressed | 187, 169 |
-| 3065 | Absolute: Rib Crusher | 0 | 2403% x1, 2403% x2 | same, with a key held or pressed | 286 |
+| 3065 | Absolute: Rib Crusher | 0 | 2403% x1, 2403% x2 | same, with a key held or pressed | 286, 362 |
 | 3066 | Absolute: Tornado Kick | 5 | 2885% x2 | same | 284, 396 |
 | 3067 | Absolute: Somersault | 8 | 1994% x2 | same | 392, 398 |
 | 3068 | Absolute: Twisted Collision | 5 | 1990% x2 | same | 238, 235 |
 | 3069 | Absolute: Roaring Tiger | 5 | 3100% x2 | same | 335, 353 |
 | 3070 | Absolute: Rage Hammer | 8 | 3060% x2 | same | 227, 239 |
-| 3071 | Absolute: Fist Fury | 5 | 2067% x1, 2067% x1 | same | 318, 301, 226, 279 |
+| 3071 | Absolute: Fist Fury | 5 | 2067% x1, 2067% x1 | same | 318, 301, 319, 226, 279, 411, 295 |
 | 3258 | Absolute: Mass Destruction | 5 | 4480% x1 | same | 182, 188, 188 |
 | 3261 | Absolute: Binding Knee Strike | 15 | 3301% x1 | same, with a key held or pressed | 36, 185 |
 | 3559 | Godslayer: Force Palm | 120 | 16889% x1, 16889% x2 | same | 483 |

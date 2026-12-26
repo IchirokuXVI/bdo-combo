@@ -1,6 +1,6 @@
 # Witch Succession from the game's files
 
-Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`witch-succession.json`](witch-succession.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -30,8 +30,8 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 670 the same; 1 only in the game, 4 only in ours |
 | key lines | 272 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 38 in both; 2 only here, 36 only in ours |
-| hits against the tooltip | 22 same; 9 same, with a key held or pressed; 3 same, line by line, on one enemy; 3 same, with every max used; 2 same, line by line; 1 not explained |
-| the time rule against the lengths stored in the class's file | 4294 of 4298 directly, 4 more when counted in steps of 1/100 s; 61 with slow motion left out |
+| hits against the tooltip | 22 same; 9 same, with a key held or pressed; 4 same, line by line, on one enemy; 3 same, with every max used; 1 not explained; 1 same, line by line |
+| the time rule against the lengths stored in the class's file | 4348 of 4352 directly, 4 more when counted in steps of 1/100 s; 61 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 34319 of 134286: kind 21 33190, kind 26 800, word 216 329 |
 
 ## Differences
@@ -127,7 +127,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 4964 | Prime: Voltaic Pulse | 7 | 8910% x2 | same | 287, 224 |
 | 4966 | Prime: Aqua Jail Explosion | 7 | 2891% x6, 8676% x2 | same, line by line | 348, 230 |
 | 4968 | Prime: Bolide of Destruction | 7 | 5796% x3 | same, line by line, on one enemy | 290, 230 |
-| 4978 | Prime: Multiple Magic Arrows | 3 | 5301% x2, 5301% x2, 10410% x2 | same, line by line | 192, 216, 185, 227, 227 |
+| 4978 | Prime: Multiple Magic Arrows | 3 | 5301% x2, 5301% x2, 10410% x2 | same, line by line, on one enemy | 192, 216, 185, 227, 227 |
 | 4988 | Prime: Meteor Shower: Areal | 30 | 4194% x2, 8205% x2 | same, with a key held or pressed | 182, 146 |
 | 4989 | Prime: Meteor Shower: Focus | 18 | 9196% x3 | same, with a key held or pressed | 286, 433 |
 | 4991 | Prime: Fireball III | 3 | 6951% x2 | same | 226, 220 |

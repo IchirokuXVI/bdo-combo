@@ -1,6 +1,6 @@
 # Nova Awakening from the game's files
 
-Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`nova-awakening.json`](nova-awakening.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -12,13 +12,13 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | | |
 |---|---|
 | active skills | 70 |
-| with damage | 49 |
-| hits explained | 49 |
+| with damage | 50 |
+| hits explained | 50 |
 | hits not explained | 0 |
-| with ways into other skills | 49 |
-| starts | 96 |
-| pairs "start of A into B" with a way in | 2722 |
-| of them only with a condition that could not be judged | 293 |
+| with ways into other skills | 50 |
+| starts | 100 |
+| pairs "start of A into B" with a way in | 2878 |
+| of them only with a condition that could not be judged | 297 |
 
 ## Checks
 
@@ -30,8 +30,8 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 806 the same; 0 only in the game, 1 only in ours |
 | key lines | 204 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 48 in both; 1 only here, 21 only in ours |
-| hits against the tooltip | 28 same; 11 same, with a key held or pressed; 10 same, with every max used |
-| the time rule against the lengths stored in the class's file | 4092 of 4096 directly, 4 more when counted in steps of 1/100 s; 32 with slow motion left out |
+| hits against the tooltip | 28 same; 11 same, with a key held or pressed; 10 same, with every max used; 1 within the tooltip's max |
+| the time rule against the lengths stored in the class's file | 4146 of 4150 directly, 4 more when counted in steps of 1/100 s; 32 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 46735 of 239717: kind 21 23157, kind 26 20144, word 47 2680, kind 10 426, word 216 328, word 82 16 |
 
 ## Differences
@@ -63,7 +63,7 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 5876 | Punishing Trap I | damage only in ours | | replaced here by 5877 Absolute: Punishing Trap |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
 
-Conditions that could not be judged, by the pairs that need them: `buff(18316,0,0)` 155; `not buff(18316,0,0)` 57; `not learned(5859)` 54; `sub resource(4,1000,0)` 27.
+Conditions that could not be judged, by the pairs that need them: `buff(18316,0,0)` 155; `not learned(5859)` 58; `not buff(18316,0,0)` 57; `sub resource(4,1000,0)` 27.
 
 ## Left out
 
@@ -91,7 +91,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 3559 | Godslayer: Force Palm | 120 | 16889% x1, 16889% x2 | same | 464 |
 | 5736 | Absolute: Command: Stamma's Mate | 15 | 3000% x1 | same, with every max used | 185, 165, 144 |
 | 5742 | Absolute: Bitter Reign | 6 | 1688% x2, 3375% x2, 451% x1 | same | 198, 136, 182, 173 |
-| 5747 | Absolute: Chain Strike | 5 | 1865% x2, 1865% x2 | same, with a key held or pressed | 175, 163, 168 |
+| 5747 | Absolute: Chain Strike | 5 | 1865% x2, 1865% x2 | same, with a key held or pressed | 175, 163, 161, 168 |
 | 5758 | Absolute: Face the Darkness | 4 | 3550% x2 | same | 137, 117 |
 | 5764 | Absolute: Vengeful Star | 5 | 2191% x2, 2191% x2, 2191% x2, 455% x1 | same, with every max used | 161, 167, 141, 154, 199, 169, 229 |
 | 5769 | Absolute: Icy Thorns | 5 | 3816% x1, 2544% x2 | same, with every max used | 173, 155, 159 |
@@ -100,6 +100,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 5790 | Absolute: Affliction | 0 | 1239% x2 | same | 127, 117, 147 |
 | 5796 | Absolute: Command: Fianchetto | 8 | 1350% x1, 1800% x2 | same, with every max used | 218, 206, 142 |
 | 5802 | Absolute: Command: Frozen Darkness | 8 | 2796% x2, 932% x1 | same, with every max used | 225, 191, 211, 219 |
+| 5806 | Mauling Star IV | 4 | 7100% x4 | within the tooltip's max | 208, 192, 193 |
 | 5809 | Absolute: Storming Star | 14 | 1050% x1, 6615% x2 | same, with every max used | 270 |
 | 5813 | Absolute: Countergambit | 7 | 1674% x2, 1674% x2 | same, with a key held or pressed | 159, 116 |
 | 5829 | Absolute: Flowing Star | 0 | 2904% x1, 2904% x1, 2904% x1, 2904% x1, 2904% x1 | same, with a key held or pressed | 156 |
@@ -123,7 +124,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 5912 | Accel: Swooping Ring | 7 | 8710% x2 | same | 143, 125, 132, 143 |
 | 5913 | Royal Fencing: Lunge | 5 | 5332% x2 | same | 135, 143 |
 | 5914 | Accel: Star's Call | 8 | 10832% x2 | same | 90, 92 |
-| 5916 | Star's Ring | 10 | 1128% x1, 1128% x1 | same | 118, 98 |
+| 5916 | Star's Ring | 10 | 1128% x2, 1128% x2 | same | 118, 98 |
 | 5917 | Accel: Star's Ring | 10 | 2845% x1, 2845% x1 | same | 118, 104 |
 | 5918 | Star's Call | 8 | 10018% x2, 10018% x1 | same | 235, 171, 230 |
 | 5921 | Royal Fencing: Riposte | 6 | 5892% x1, 5892% x1, 5732% x2 | same, with a key held or pressed | 100, 121 |

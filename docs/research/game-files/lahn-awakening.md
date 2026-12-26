@@ -1,6 +1,6 @@
 # Lahn Awakening from the game's files
 
-Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`lahn-awakening.json`](lahn-awakening.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -12,13 +12,13 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | | |
 |---|---|
 | active skills | 69 |
-| with damage | 49 |
-| hits explained | 49 |
+| with damage | 51 |
+| hits explained | 51 |
 | hits not explained | 0 |
-| with ways into other skills | 49 |
-| starts | 83 |
-| pairs "start of A into B" with a way in | 2060 |
-| of them only with a condition that could not be judged | 103 |
+| with ways into other skills | 51 |
+| starts | 85 |
+| pairs "start of A into B" with a way in | 2111 |
+| of them only with a condition that could not be judged | 105 |
 
 ## Checks
 
@@ -30,8 +30,8 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 684 the same; 1 only in the game, 1 only in ours |
 | key lines | 233 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 47 in both; 2 only here, 25 only in ours |
-| hits against the tooltip | 31 same; 11 same, with a key held or pressed; 4 same, with every max used; 3 each tooltip line alone |
-| the time rule against the lengths stored in the class's file | 4317 of 4322 directly, 4 more when counted in steps of 1/100 s; 63 with slow motion left out |
+| hits against the tooltip | 33 same; 11 same, with a key held or pressed; 4 same, with every max used; 3 each tooltip line alone |
+| the time rule against the lengths stored in the class's file | 4371 of 4376 directly, 4 more when counted in steps of 1/100 s; 63 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 43008 of 170944: kind 21 42681, word 216 314, word 75 13 |
 
 ## Differences
@@ -69,7 +69,7 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 
 Left out of the table: 1 lines that differ by an "x" the website dropped.
 
-Conditions that could not be judged, by the pairs that need them: `kind21?(1,0,0)` 52; `not learned(7154)` 51.
+Conditions that could not be judged, by the pairs that need them: `kind21?(1,0,0)` 53; `not learned(7154)` 52.
 
 Leaps, taken to land on level ground: 3004 Morning Dew III, 3312 Absolute: Fragrant Stigma, 3321 Absolute: Spring Breeze, 3322 Absolute: Ethereal Dance, 3326 Cymbidium Trail.
 
@@ -92,12 +92,14 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 
 | skill | name | cooldown | damage | hits | frames of each start |
 |---|---|---|---|---|---|
+| 2956 | Flow: Four Point Splatter | 10 | 1605% x3 | same | 256 |
 | 2965 | Blade of Blood | 10 | 891% x2 | same | 364 |
 | 3004 | Morning Dew III | 7 | 1379% x2 | same | 170, 199 |
 | 3270 | Earthly Pain | 7 | 3070% x2, 4092% x2 | same, with a key held or pressed | 272, 292 |
 | 3274 | Taunting Death IV | 7 | 3016% x6 | same | 414, 388 |
 | 3275 | Flow: Mangler | 7 | 3358% x6 | same | 426 |
 | 3279 | Furor IV | 7 | 3763% x2 | same | 257 |
+| 3280 | Flow: Dancing with Death | 7 | 3763% x4 | same | 268 |
 | 3281 | Flailing Blades | 5 | 4132% x1 | same, with every max used | 264, 258 |
 | 3286 | Deadly Dance III | 8 | 4074% x1 | same, with every max used | 244, 7, 240 |
 | 3289 | Tailspin III | 10 | 6265% x1, 6265% x3 | same, with a key held or pressed | 165, 435 |
@@ -107,7 +109,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 3294 | Eradication III | 5 | 4797% x2, 6016% x2 | same, with a key held or pressed | 290, 290 |
 | 3296 | Bridled Despair IV | 7 | 4587% x3, 4587% x1 | same, with a key held or pressed | 366, 366, 7 |
 | 3297 | Bleeding Hearts | 7 | 4515% x3, 4233% x2 | same | 277, 270 |
-| 3300 | Absolute: Moon Slash | 0 | 2857% x2, 2857% x2, 2857% x3, 3188% x1, 3188% x1, 3188% x2 | each tooltip line alone | 194, 323, 184 |
+| 3300 | Absolute: Moon Slash | 0 | 2857% x2, 2857% x2, 2857% x3, 3188% x1, 3188% x1, 3188% x2 | each tooltip line alone | 194, 184, 323 |
 | 3301 | Absolute: Pendulum Kick | 4 | 1266% x2 | same | 254, 278 |
 | 3302 | Absolute: Pendulum Kick II | 0 | 1848% x2 | same | 274, 274 |
 | 3303 | Absolute: Crescent Barrage | 5.5 | 2079% x2, 2079% x1, 2079% x1 | same, with a key held or pressed | 270, 233 |
@@ -140,4 +142,4 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 4033 | Blade of Souls | 17 | 1744% x1, 3108% x2 | same, with a key held or pressed | 375 |
 | 6125 | Elvia: Hastened Expiration | 15 | 3020% x2, 3020% x2 | same, with every max used | 319 |
 | 6456 | Binding Chains | 7 | 3108% x1, 4022% x2 | same | 313, 412 |
-| 7154 | Fatal Attraction | 10 | 2756% x1, 4479% x1 | same, with a key held or pressed | 245, 233, 173 |
+| 7154 | Fatal Attraction | 10 | 2756% x1, 4479% x1 | same, with a key held or pressed | 245, 173, 233 |

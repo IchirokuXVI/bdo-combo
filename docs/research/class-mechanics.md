@@ -105,6 +105,9 @@ Grouped by us, from the pages; the numbers are on them.
 ## Findings about our data
 
 They touch many classes, and some change a figure more than any mechanic does.
+**Put right on 2026-12-26**, all seven rows: the causes and what is left are in
+[`game-files/fixed-damage.md`](game-files/fixed-damage.md). The figures called "ours" on this page, on the
+pages beside it and in each `mechanics.md` are from before that.
 
 | what | example | specs seen |
 |---|---|---|

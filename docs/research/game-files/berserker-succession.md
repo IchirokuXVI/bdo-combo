@@ -1,6 +1,6 @@
 # Berserker Succession from the game's files
 
-Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`berserker-succession.json`](berserker-succession.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -12,13 +12,13 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | | |
 |---|---|
 | active skills | 49 |
-| with damage | 36 |
-| hits explained | 35 |
+| with damage | 40 |
+| hits explained | 39 |
 | hits not explained | 1 |
-| with ways into other skills | 36 |
-| starts | 62 |
-| pairs "start of A into B" with a way in | 1586 |
-| of them only with a condition that could not be judged | 51 |
+| with ways into other skills | 39 |
+| starts | 66 |
+| pairs "start of A into B" with a way in | 1790 |
+| of them only with a condition that could not be judged | 55 |
 
 ## Checks
 
@@ -30,8 +30,8 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 708 the same; 0 only in the game, 1 only in ours |
 | key lines | 213 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 32 in both; 4 only here, 31 only in ours |
-| hits against the tooltip | 17 same; 13 same, with a key held or pressed; 3 same, with every max used; 1 each tooltip line alone; 1 same, line by line, over all its pieces; 1 not explained |
-| the time rule against the lengths stored in the class's file | 4132 of 4138 directly, 4 more when counted in steps of 1/100 s; 70 with slow motion left out |
+| hits against the tooltip | 21 same; 13 same, with a key held or pressed; 3 same, with every max used; 1 each tooltip line alone; 1 same, line by line, over all its pieces; 1 not explained |
+| the time rule against the lengths stored in the class's file | 4186 of 4192 directly, 4 more when counted in steps of 1/100 s; 70 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 362 of 143029: word 216 256, word 11 101, kind 21 5 |
 
 ## Differences
@@ -77,7 +77,7 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 2901 | Absolute: Rock Smash | hits | tooltip 1751% x2, 560% x1; found 1751%: 1, 2, 5, 7; 560%: none | **unexplained** |
 | | 2 pieces | time rule | largest: 2.4 of 30 per second | of the party skill or a film: no skill with damage uses them |
 
-Conditions that could not be judged, by the pairs that need them: `not learned(1392)` 50; `word11?` 1.
+Conditions that could not be judged, by the pairs that need them: `not learned(1392)` 54; `word11?` 1.
 
 Leaps, taken to land on level ground: 5440 Prime: Predatory Hunt.
 
@@ -104,8 +104,10 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 
 | skill | name | cooldown | damage | hits | frames of each start |
 |---|---|---|---|---|---|
+| 121 | Quaking Fury | 8 | 7533% x2 | same | 207 |
+| 368 | Flow: Windstorm | 6 | 8089% x2 | same | 136 |
 | 389 | Ultimate: Frenzied Destroyer | 6 | 2143% x2, 2759% x2 | same, with a key held or pressed | 183 |
-| 1294 | Shake Off IV | 3 | 654% x1 | same | 75, 69, 59, 75 |
+| 1294 | Shake Off IV | 3 | 654% x1 | same | 75, 69, 59 |
 | 1392 | Time to Rock | 10 | 8136% x2 | same | 187, 172 |
 | 1822 | Buster Training V | 0 | 962% x1, 962% x1 | each tooltip line alone | 102, 96 |
 | 1844 | Titan Syndrome | 180 | 125% x1 | same | 351 |
@@ -119,6 +121,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 2892 | Absolute: Undertaker | 0 | 1878% x1 | same | 158 |
 | 2893 | Absolute: Headbutt | 0 | 2252% x2, 4505% x1 | same | 86, 73 |
 | 2899 | Absolute: Elastic Force | 0 | 1373% x1, 1373% x1, 1373% x1, 2745% x1 | same, with a key held or pressed | 59, 56 |
+| 2900 | Falling Rock IV | 0 | 6036% x2 | same | 122 |
 | 2901 | Absolute: Rock Smash | 25 | 1751% x2, 560% x1 | not explained | 100 |
 | 2903 | Absolute: Corpse Storm | 20 | 2103% x1, 2103% x1, 1607% x2 | same | 215 |
 | 2905 | Absolute: Wrath of Beast | 45 | 809% x4, 4493% x2 | same | 367 |
@@ -127,10 +130,11 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 3559 | Godslayer: Force Palm | 120 | 16889% x1, 16889% x2 | same | 461 |
 | 4056 | Frenzied Tyrant | 12 | 4072% x2, 7450% x2 | same, with a key held or pressed | 334 |
 | 4057 | Frenzied Winds | 8 | 3199% x2, 3199% x2 | same, with a key held or pressed | 177 |
+| 5411 | Prime: Berserk Form | 180 | 10531% x1 | same | 122 |
 | 5421 | Prime: Frenzied Destroyer IV | 6 | 4900% x1, 5622% x2 | same, with a key held or pressed | 52 |
 | 5425 | Prime: Fierce Strike IV | 6 | 6383% x1, 6383% x2, 4539% x2 | same, with a key held or pressed | 64, 41, 145, 62 |
 | 5429 | Prime: Beastly Wind Slash IV | 6 | 8089% x1, 8089% x2 | same | 152, 107 |
-| 5432 | Prime: Raging Thunder III | 14 | 7069% x1, 3595% x2 | same | 48, 74, 49 |
+| 5432 | Prime: Raging Thunder III | 14 | 7069% x1, 3595% x2 | same | 48, 74, 74, 49 |
 | 5435 | Prime: Fearsome Tyrant III | 20 | 10531% x4, 9027% x2 | same, with a key held or pressed | 225, 103 |
 | 5438 | Prime: Tackling Rock III | 6 | 2096% x1, 5242% x2 | same, with a key held or pressed | 44, 46 |
 | 5439 | Prime: Storming Beast | 0 | 5469% x1, 4088% x2 | same, with a key held or pressed | 77, 45, 103, 50 |

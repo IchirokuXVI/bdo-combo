@@ -1,6 +1,6 @@
 # Dark Knight Awakening from the game's files
 
-Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`dark-knight-awakening.json`](dark-knight-awakening.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -12,13 +12,13 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | | |
 |---|---|
 | active skills | 74 |
-| with damage | 50 |
-| hits explained | 50 |
+| with damage | 53 |
+| hits explained | 53 |
 | hits not explained | 0 |
-| with ways into other skills | 49 |
-| starts | 71 |
-| pairs "start of A into B" with a way in | 1772 |
-| of them only with a condition that could not be judged | 40 |
+| with ways into other skills | 52 |
+| starts | 77 |
+| pairs "start of A into B" with a way in | 1928 |
+| of them only with a condition that could not be judged | 42 |
 
 ## Checks
 
@@ -30,8 +30,8 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 604 the same; 2 only in the game, 2 only in ours |
 | key lines | 208 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 49 in both; 1 only here, 21 only in ours |
-| hits against the tooltip | 35 same; 6 same, with a key held or pressed; 4 same, with every max used; 2 same, line by line, over all its pieces; 1 same, line by line, by its summon; 1 each tooltip line alone; 1 same, line by line |
-| the time rule against the lengths stored in the class's file | 4254 of 4258 directly, 4 more when counted in steps of 1/100 s; 74 with slow motion left out |
+| hits against the tooltip | 37 same; 6 same, with a key held or pressed; 4 same, with every max used; 2 same, line by line, over all its pieces; 1 same, line by line, by its summon; 1 each tooltip line alone; 1 same, line by line; 1 within the tooltip's max |
+| the time rule against the lengths stored in the class's file | 4309 of 4313 directly, 4 more when counted in steps of 1/100 s; 74 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 13192 of 94707: kind 21 12898, word 216 289, word 246 5 |
 
 ## Differences
@@ -63,7 +63,7 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 
 Left out of the table: 2 lines that differ by an "x" the website dropped.
 
-Conditions that could not be judged, by the pairs that need them: `not learned(2415)` 40.
+Conditions that could not be judged, by the pairs that need them: `not learned(2415)` 42.
 
 ## Left out
 
@@ -84,6 +84,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 
 | skill | name | cooldown | damage | hits | frames of each start |
 |---|---|---|---|---|---|
+| 2346 | Flow: Termination | 0 | 2704% x2 | same | 176 |
 | 2358 | Shadow Bullet: Air | 5 | 636% x1 | same | 134 |
 | 2377 | Phantasmal Snare | 12 | 1524% x1 | same, line by line, by its summon | 163, 172 |
 | 2378 | Imperious Command | 0 | 515% x1, 1029% x1 | same, line by line, over all its pieces | 58 |
@@ -94,7 +95,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 2402 | Seed of Catastrophe IV | 7 | 6774% x2 | same | 220 |
 | 2405 | Spirit Hunt III | 3 | 4219% x2 | same | 353, 353 |
 | 2408 | Shattering Darkness III | 7 | 4524% x2, 4716% x1 | same, with every max used | 437 |
-| 2412 | Flow: Spirit Blaze | 5 | 7997% x2 | same | 372 |
+| 2412 | Flow: Spirit Blaze | 5 | 7997% x2 | same | 372, 361 |
 | 2413 | Flow: Bombardment | 7 | 4524% x2, 4391% x1 | same, with every max used | 165, 168 |
 | 2414 | Flow: Root of Catastrophe | 7 | 6774% x2 | same | 274, 208 |
 | 2415 | Blooming Black Rose | 8 | 4843% x2, 6779% x2 | same | 279, 187, 187 |
@@ -133,4 +134,6 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 4045 | Slanted Slash | 14 | 2710% x2, 1176% x2 | same | 229 |
 | 6128 | Elvia: Scorched Faith | 15 | 4698% x1 | same, with every max used | 196 |
 | 6460 | Dark Nebula | 7 | 4271% x2, 6407% x2 | same | 326, 276 |
+| 6768 | Flow: Vedir Strike | 0 | 1284% x4 | within the tooltip's max | 206 |
 | 6769 | Flow: Dark Execution | 0 | 4326% x2, 1442% x2 | same, line by line, over all its pieces | 203, 92 |
+| 6798 | Flow: Darkness Outpouring | 0 | 4524% x2 | same | 350, 350, 350 |
