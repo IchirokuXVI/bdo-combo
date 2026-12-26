@@ -2,8 +2,8 @@
 
 Status: proposed
 Date: 2026-12-26
-Decided by: project owner, in chat on 2026-12-26 (the fact in Context); the agent
-proposed every point of the decision
+Decided by: project owner, in chat on 2026-12-26 (the two facts in Context); the
+agent proposed every point of the decision
 
 ## Context
 
@@ -16,6 +16,16 @@ it: the best combo of 10 s it makes for each of the two holds both
 Prime: Fireball Explosion: Areal III and Spread III, and both Prime: Voltaic
 Discharge: Focus and Diffuse, so neither can be played (`computed`,
 `scripts/research/combo_compare.mjs generate`, client 3554).
+
+The owner added the same day that every class has the same kind of choice in its
+Rabam skills: one of two, three times. The game's files say the same: the table
+`skillfusionslotlist.bss` gives each of the 32 classes three slots of two skills
+(Ninja: Shuriken: Moon Dive or Ninjutsu: Oni Shadow, Illusion of Restraint or
+Ninjutsu: Decapitation, Ghost Slash or Ghost Claw). Our data does not keep these
+pairs: the tooltips do not state them, and `not_with` is read from tooltips. Of
+the best combos of 10 s for the 58 classes and specs, 10 hold both skills of
+such a pair (`computed` the same way).
+
 [Decision 0065](0065-class-mechanics-in-a-combo.md), point 7, calls such a
 choice a setting of the character. This record is only the rule that keeps a
 combo playable until there is one.
@@ -25,6 +35,8 @@ combo playable until there is one.
 1. **The rule.** A combo holds at most one of two skills when `not_with` of one
    names the other. It counts for the whole combo, a loop too, whatever stands
    between them. It is read from the data; the code names no class.
+   `not_with` holds both kinds of pair, for every class: the skills whose
+   tooltip excludes another, and the two Rabam skills of a slot.
 2. **Generator and suggestions.** They never add a skill when one it cannot be
    learned beside is already in the combo, whether the user or the search put
    it there. This also counts for each skill of a suggested string or sequence.
@@ -43,7 +55,8 @@ combo playable until there is one.
 
 ## Alternatives considered
 
-- **A setting for each pair now.** 11 choices to make before the first combo,
+- **A setting for each pair now.** 3 choices for every class, and up to 14 for
+  Wizard and Witch Succession, to make before the first combo,
   and point 7 of decision 0065 needs a place for such settings of every class.
   It can be added later without changing this rule.
 - **The second skill turns grey, and the combo cannot be saved.** Stricter, but
@@ -54,8 +67,12 @@ combo playable until there is one.
 
 ## Consequences
 
-- The best combos of Wizard and Witch Succession get lower figures, and can be
-  played.
+- The best combos of Wizard and Witch Succession, and of the classes whose combos
+  held both Rabam skills of a slot, change and mostly get lower figures. They no
+  longer need two skills that exclude each other.
+- The research scripts write the Rabam pairs into `game-skills.json`, and the
+  files are made again. Succession Ninja's own `skills.json` has only one skill
+  of each slot, so it needs no change.
 - Saved combos keep both skills if they have them; the builder flags them when
   they are opened.
 - `dps-method.md`, `research-data-files.md` and `app-screens.md` are updated
