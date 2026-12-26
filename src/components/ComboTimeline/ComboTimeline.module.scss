@@ -190,6 +190,11 @@
     transparent var(--line-1)
   );
   background-size: var(--apart) 100%;
+
+  // The scale stays while a skill is dragged: what goes past the end shows once it is let go.
+  &[data-dragging] {
+    overflow-x: clip;
+  }
 }
 
 .label,
@@ -369,6 +374,55 @@
   .grey[aria-pressed='true'] > & {
     border-color: var(--color-accent);
   }
+}
+
+// The next skill can cut it short after another number of hits.
+.canDrag {
+  cursor: ew-resize;
+
+  &[aria-pressed='true'] {
+    touch-action: pan-y;
+  }
+}
+
+@mixin grip {
+  position: absolute;
+  top: var(--space-8);
+  right: var(--space-4);
+  box-sizing: border-box;
+  width: var(--space-4);
+  height: var(--space-12);
+  border: solid var(--color-page);
+  border-width: 0 var(--line-1);
+}
+
+.grip {
+  @include grip;
+}
+
+// Where the dragged skill can end: over its bar, clear of the hits under it.
+.stop {
+  position: absolute;
+  bottom: calc(var(--space-16) + var(--space-8) + var(--space-32));
+  z-index: 4;
+  width: var(--line-2);
+  height: var(--space-8);
+  background: var(--color-text);
+  pointer-events: none;
+}
+
+.dragText {
+  position: absolute;
+  bottom: calc(2 * var(--space-32) + var(--space-4));
+  z-index: 4;
+  padding: var(--space-4) var(--space-8);
+  border-radius: var(--corner-panel);
+  background: var(--color-text);
+  color: var(--color-page);
+  font-weight: var(--weight-600);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
 }
 
 .timeline {
@@ -668,6 +722,19 @@
   width: var(--line-2);
   height: var(--space-8);
   background: var(--color-text);
+}
+
+.legendDrag {
+  @include sample;
+  position: relative;
+  height: var(--space-16);
+  background: var(--color-quiet-text);
+
+  &::after {
+    @include grip;
+    content: '';
+    top: var(--line-2);
+  }
 }
 
 .legendReady {

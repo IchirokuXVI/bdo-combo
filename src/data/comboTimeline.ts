@@ -3,10 +3,11 @@
 // the words of each step. No formula here: the times, the figures and the
 // buffs are those of `scoreCombo`, so the timeline agrees with the figures
 // and with Checks.
-import { breakText, comboOf, type BuildStep } from './comboBuilder.ts'
+import { breakText, comboOf, keepHits, setHits, type BuildStep } from './comboBuilder.ts'
 import {
   buffAdds,
   effectsOf,
+  FRAME_RATE,
   type ComboResult,
   type MethodOptions,
   type StepBuff,
@@ -22,6 +23,14 @@ const ROOM_AFTER = 0.2
 /** A stretch of time. `open`: it goes on past the end of the axis. */
 export type Span = { from: number; to: number; open?: boolean }
 
+/** A length a step can have: the next skill cuts it short after this many hits. */
+export type StepEnd = {
+  hits: number
+  seconds: number
+  /** What the step keeps (`SeqStep.hits`): none for the end it has when nobody chooses one. */
+  keeps?: number
+}
+
 export type TimelineStep = {
   /** Its place in the combo, from 0. */
   at: number
@@ -36,6 +45,13 @@ export type TimelineStep = {
   full?: number
   /** When each hit it lands does so, seconds from the start of the combo. None where the data does not say. */
   hits: readonly number[]
+  /** How many hits the skill has. None where the data does not say when they land. */
+  hitsOf?: number
+  /**
+   * The lengths the user can give it, fewest hits first, the one it has
+   * among them (decision 0073). None when it can have only the one.
+   */
+  ends?: readonly StepEnd[]
 }
 
 export type BuffLane = {
@@ -201,10 +217,48 @@ export function comboTimeline(
       counted,
       ...(isCut && { full: step.full }),
       hits: (step.hits?.times ?? []).map((time) => start + time),
+      ...(step.hits && { hitsOf: step.hits.of }),
     })
   }
   const live = drawn.filter(({ counted }) => counted)
+  for (const [n, step] of live.entries()) {
+    const next = live[n + 1] ?? (repeats ? live[0] : undefined)
+    const ends = next && endsOf(step, next, n === live.length - 1)
+    if (ends && ends.length > 1) step.ends = ends
+  }
   const axis = Math.ceil(Math.max(end, grey) + ROOM_AFTER)
+
+  /**
+   * The lengths a step can have before the next one: those the game lets it
+   * be left at, less those at which the next skill is not ready yet. Only one
+   * before a wait: the skill is played in full (`keepHits`).
+   */
+  function endsOf(step: TimelineStep, next: TimelineStep, last: boolean): StepEnd[] {
+    const { from, attackSpeed = 0 } = result.steps[step.at]
+    // When the next skill is ready; for the last one of a loop, when all of them are.
+    const ready = (last ? live : [next]).map(({ code }) => {
+      const cooldown = source.cooldown(code)
+      const same = live.filter((one) => source.whole(one.code) === source.whole(code))
+      const used = same.filter((one) => one.at <= step.at).at(-1)
+      if (cooldown === undefined || !used) return 0
+      return used.start + cooldown - (last ? same[0].start : 0)
+    })
+    const soonest = Math.max(...ready) - step.start
+    return [undefined, ...source.leaves(step.code, from, next.code)]
+      .flatMap((keeps): StepEnd[] => {
+        const use = source.before(step.code, from, next.code, keeps)
+        if (!use?.hits) return []
+        const seconds = use.frames(attackSpeed) / FRAME_RATE
+        if (seconds < soonest - EPSILON) return []
+        // Only what the builder keeps: a loop's first pass starts from standing, and it must work there too.
+        if (keeps !== undefined && keepHits(setHits(steps, step.at, keeps), loop, data!)[step.at].hits !== keeps) {
+          return []
+        }
+        const hits = use.hits.times(attackSpeed).length
+        return [{ hits, seconds, ...(keeps !== undefined && { keeps }) }]
+      })
+      .sort((a, b) => a.hits - b.hits)
+  }
 
   const waits = live.flatMap(({ at, start }) => {
     const wait = waitOf(at)

@@ -1,14 +1,21 @@
 import { useState } from 'react'
-import { expect, fn, waitFor } from 'storybook/test'
+import { expect, fireEvent, fn, waitFor } from 'storybook/test'
 import preview from '../../../.storybook/preview'
 import hashashinFile from '../../../docs/research/hashashin-succession/game-skills.json'
 import hashashinTooltips from '../../../docs/research/hashashin-succession/skill-tooltips.json'
 import kunoichiFile from '../../../docs/research/kunoichi-awakening/game-skills.json'
 import kunoichiTooltips from '../../../docs/research/kunoichi-awakening/skill-tooltips.json'
 import type { BuilderSkills } from '../../data/builderView.ts'
-import { buildingOptions, fromSeq, placeWaits, scoreBuilt } from '../../data/comboBuilder.ts'
+import {
+  buildingOptions,
+  fromSeq,
+  placeWaits,
+  scoreBuilt,
+  setHits,
+  type BuildStep,
+} from '../../data/comboBuilder.ts'
 import { methodOptions } from '../../data/comboFigures.ts'
-import { comboTimeline } from '../../data/comboTimeline.ts'
+import { comboTimeline, type StepEnd } from '../../data/comboTimeline.ts'
 import { scoreCombo, sourceData, usedAttackSpeed, type MethodOptions } from '../../data/dpsMethod.ts'
 import {
   FOOTAGE_DATA as data,
@@ -57,13 +64,13 @@ function withAddOns() {
 }
 
 /** Kunoichi from the game's files, with three skills left before their last hit (`2157:1`). */
-function withHits() {
+const WITH_HITS =
+  '2157:1 2128 6453 2158 2152 2143 2124 2148:6 2149 2159 2127 2162 2810 3117 3111 3116 2754 4030 2079 2152 2143 2124:4 2128 6453 3127'
+
+function withHits(steps: readonly BuildStep[] = fromSeq(WITH_HITS)) {
   const info = classInfo([kunoichiTooltips as unknown as SkillInfoFile], SKILL_ICON_URLS)
   const folder = 'kunoichi-awakening'
   const data = sourceData(gameSource(kunoichiFile as unknown as GameSkillsFile), folder)
-  const steps = fromSeq(
-    '2157:1 2128 6453 2158 2152 2143 2124 2148:6 2149 2159 2127 2162 2810 3117 3111 3116 2754 4030 2079 2152 2143 2124:4 2128 6453 3127',
-  )
   const ofKunoichi: BuilderSkills = {
     source: sourceFor('Kunoichi', 'Awakening'),
     data,
@@ -105,6 +112,26 @@ function Controlled({ selected: first, onSelect, ...props }: ComboTimelineProps)
   )
 }
 
+/** The builder keeps the hits of each step too, and shows the combo with those of a drag. */
+function Editable({ onHits, onTry, ...props }: ComboTimelineProps) {
+  const [steps, setSteps] = useState<readonly BuildStep[]>(() => fromSeq(WITH_HITS))
+  const [tried, setTried] = useState<{ at: number; end: StepEnd }>()
+  return (
+    <Controlled
+      {...props}
+      timeline={withHits(tried ? setHits(steps, tried.at, tried.end.keeps) : steps)}
+      onHits={(at, end) => {
+        setSteps(setHits(steps, at, end.keeps))
+        onHits?.(at, end)
+      }}
+      onTry={(now) => {
+        setTried(now)
+        onTry?.(now)
+      }}
+    />
+  )
+}
+
 const meta = preview.meta({
   component: ComboTimeline,
   parameters: { layout: 'fullscreen' },
@@ -137,6 +164,105 @@ export const Hits = meta.story({ args: { timeline: withHits(), selected: 7 } })
 export const HitsOnAPhone = Hits.extend({
   name: 'Hits on a phone',
   globals: { viewport: { value: 'phone' } },
+})
+
+/** Presses in the middle of a bar and moves `px` to the side, without letting go. */
+async function dragBy(bar: HTMLElement, px: number) {
+  const { x, y, width, height } = bar.getBoundingClientRect()
+  const at = (move: number) => ({
+    pointerId: 1,
+    button: 0,
+    clientX: x + width / 2 + move,
+    clientY: y + height - 12,
+  })
+  await fireEvent.pointerDown(bar, at(0))
+  await fireEvent.pointerMove(bar, at(px))
+  return { letGo: () => fireEvent.pointerUp(bar, at(px)) }
+}
+
+/**
+ * A skill dragged by its bar stops only where the next one can cut it short,
+ * and the rest of the combo moves with it. Lethal Spin Spree has 8 hits.
+ */
+export const DragASkill = meta.story({
+  name: 'Drag a skill',
+  render: (args) => (
+    <div style={{ padding: 'var(--space-24)', background: 'var(--color-panel)' }}>
+      <Editable {...args} />
+    </div>
+  ),
+  args: { selected: 0, onHits: fn(), onTry: fn() },
+  play: async ({ args, canvas, userEvent }) => {
+    const bar = canvas.getByRole('button', { name: /^Step 8, / })
+    const next = canvas.getByRole('button', { name: /^Step 9, / })
+    const left = (of: HTMLElement) => of.getBoundingClientRect().left
+    const before = left(next)
+    await expect(bar).toHaveAccessibleName(/6 of 8 hits$/)
+
+    // Far to the right: all its hits, and no longer than that.
+    const longer = await dragBy(bar, 2000)
+    await expect(bar).toHaveAccessibleName(/8 of 8 hits$/)
+    await expect(canvas.getByText(/^8 of 8 hits, 1\.\d\d s$/)).toBeVisible()
+    await expect(left(next)).toBeGreaterThan(before)
+    await expect(args.onHits).not.toHaveBeenCalled()
+    // Escape gives it back.
+    await userEvent.keyboard('{Escape}')
+    await expect(bar).toHaveAccessibleName(/6 of 8 hits$/)
+    await longer.letGo()
+    await expect(args.onHits).not.toHaveBeenCalled()
+
+    // Far to the left: the fewest hits it can be left after, not none.
+    const shorter = await dragBy(bar, -2000)
+    await expect(left(next)).toBeLessThan(before)
+    await shorter.letGo()
+    await expect(args.onHits).toHaveBeenCalledTimes(1)
+    await expect(bar).toHaveAccessibleName(/1 of 8 hits$/)
+    await expect(canvas.getByText('Step 8 of 25')).toBeVisible()
+  },
+})
+
+/** The left and right arrow keys do the same as a drag, one length at a time. */
+export const ChangeHitsWithTheKeys = DragASkill.extend({
+  name: 'Change hits with the keys',
+  play: async ({ args, canvas, userEvent }) => {
+    const bar = canvas.getByRole('button', { name: /^Step 8, / })
+    bar.focus()
+    await userEvent.keyboard('{ArrowRight}')
+    await expect(bar).toHaveAccessibleName(/7 of 8 hits$/)
+    await userEvent.keyboard('{ArrowRight}{ArrowRight}')
+    await expect(bar).toHaveAccessibleName(/8 of 8 hits$/)
+    await expect(args.onHits).toHaveBeenCalledTimes(2)
+    await userEvent.keyboard('{ArrowLeft}')
+    await expect(bar).toHaveAccessibleName(/7 of 8 hits$/)
+  },
+})
+
+/** While it is dragged: where it can end, and the hits and the time it has there. */
+export const WhileDragging = DragASkill.extend({
+  name: 'While dragging',
+  play: async ({ canvas }) => {
+    await dragBy(canvas.getByRole('button', { name: /^Step 8, / }), 30)
+    await expect(canvas.getByText(/ of 8 hits, \d\.\d\d s$/)).toBeVisible()
+  },
+})
+
+/** On a phone only the selected skill is dragged: a swipe over another one scrolls. */
+export const DragOnAPhone = DragASkill.extend({
+  name: 'Drag on a phone',
+  args: { selected: 7 },
+  globals: { viewport: { value: 'phone' } },
+  play: async ({ args, canvas }) => {
+    const touch = { pointerId: 1, pointerType: 'touch', button: 0 }
+    const swipe = async (bar: HTMLElement) => {
+      await fireEvent.pointerDown(bar, { ...touch, clientX: 200 })
+      await fireEvent.pointerMove(bar, { ...touch, clientX: 0 })
+      await fireEvent.pointerUp(bar, { ...touch, clientX: 0 })
+    }
+    await swipe(canvas.getByRole('button', { name: /^Step 7, / }))
+    await expect(args.onHits).not.toHaveBeenCalled()
+    await swipe(canvas.getByRole('button', { name: /^Step 8, / }))
+    await expect(args.onHits).toHaveBeenCalledTimes(1)
+  },
 })
 
 /** A skill that gives a buff: the damage the combo gains from it, and who gives it again. */

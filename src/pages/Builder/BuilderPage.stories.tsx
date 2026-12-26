@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { expect, fn, within } from 'storybook/test'
+import { expect, fireEvent, fn, within } from 'storybook/test'
 import preview from '../../../.storybook/preview'
 import { NINJA_SPEC } from '../../data/ninjaLoaded.ts'
 import { emptyBuilder, type KeptBuilder } from '../../data/builderKept.ts'
@@ -475,6 +475,50 @@ export const AClassFromTheGameFiles = meta.story({
 export const TimelineOfAClassFromTheGameFiles = AClassFromTheGameFiles.extend({
   name: 'Timeline of a class from the game files',
   args: { timelineOpen: true },
+})
+
+/**
+ * A skill dragged shorter in the timeline: Half Moon Slash lands 1 of its 2
+ * hits before Halo, which starts sooner. One Undo takes the drag back.
+ */
+export const DragASkillInTheTimeline = meta.story({
+  name: 'Drag a skill in the timeline',
+  loaders: withDataOf({ class: 'Kunoichi', spec: 'Awakening' }),
+  args: {
+    timelineOpen: true,
+    initial: {
+      ...emptyBuilder({ class: 'Kunoichi', spec: 'Awakening' }),
+      steps: fromSeq('2157 2128 6453 2158 2152 2143 2124 2148'),
+    },
+  },
+  play: async ({ args, canvas, userEvent }) => {
+    const bar = canvas.getByRole('button', { name: /^Step 1, Half Moon Slash/ })
+    const next = canvas.getByRole('button', { name: /^Step 2, Halo/ })
+    const startsAt = () => next.getAttribute('aria-label')
+    const before = startsAt()
+    await expect(bar).toHaveAccessibleName(/2 of 2 hits$/)
+
+    // To the end of its first hit: past the middle between 1 hit and 2, short of 0 hits.
+    const { x, y, width, height } = bar.getBoundingClientRect()
+    const at = (clientX: number) => ({ pointerId: 1, button: 0, clientX, clientY: y + height - 12 })
+    await fireEvent.pointerDown(bar, at(x + width))
+    await fireEvent.pointerMove(bar, at(x + width * 0.3))
+    await expect(bar).toHaveAccessibleName(/1 of 2 hits$/)
+    await expect(startsAt()).not.toBe(before)
+    // Not a change of the combo until it is let go.
+    await expect(canvas.getByRole('button', { name: 'Undo' })).toBeDisabled()
+    await fireEvent.pointerUp(bar, at(x + width * 0.3))
+    await expect(args.onKeep).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        steps: expect.arrayContaining([{ skill: '2157', wait: false, hits: 1 }]),
+      }),
+    )
+
+    await userEvent.click(canvas.getByRole('button', { name: 'Undo' }))
+    await expect(bar).toHaveAccessibleName(/2 of 2 hits$/)
+    await expect(startsAt()).toBe(before)
+    await expect(canvas.getByRole('button', { name: 'Undo' })).toBeDisabled()
+  },
 })
 
 /** Mock 67: the longest skill name of the table, Wizard. */
