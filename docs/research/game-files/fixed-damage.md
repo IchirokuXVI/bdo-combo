@@ -19,8 +19,12 @@ The rules are in [`classes.md`](classes.md), "How to read a data file", and in
 | Flows with no time or 0 damage | a tooltip with no percentage, and attacks under another skill's number | `damage_of`: the other skill's percentage, times the hits |
 | Charges, arrows and meteors at 0; first hits only | only the way with no key held was read | `held`: the way with the keys held or pressed, up to the tooltip's most hits |
 | "x1, max N hits" of a summon counted once | the "max" was not kept | a summon's line counts at its max, with one kind of ammo, one rank and one charge |
+| 2866 Absolute: Descending Current counted 3 hits | the owner measured 5 on one enemy; neither the files nor the tooltip say so | our own value in `overrides.json`: 11 800% |
 
 ## How many
+
+The figures below are from before 2866 was put right and before skills that cannot be
+learned together were kept apart (decision 0066).
 
 Skills whose highest counted damage changed in the app, by number, over the 58 specs:
 

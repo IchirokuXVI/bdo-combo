@@ -494,7 +494,7 @@ Thorn (5180) and Infernal Steps (5168) give 2 stacks each.
 | step | stacks up | damage |
 |---|---|---|
 | 5180 | 0 | 4599 × 2 × (1 + 1.795 × 0.63) = 19599.56 |
-| 5168 | 2 | 1847 × 2 × 2.795 = 10324.73: its own critical +50% makes it 100% |
+| 5168 | 2 | 1847 × 6 × 2.795 = 30974.19: `held`, 3 times 2 hits; its own critical +50% makes it 100% |
 | 5123 | 4 | 1548 × 3 × (1 + 1.795 × (0.63 + 0.20)) = 11562.86: `held`, 3 axes |
 
 Check of the hits, `computed` on 2026-12-24 with a one-off script over the 58
