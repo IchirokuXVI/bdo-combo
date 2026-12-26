@@ -27,7 +27,8 @@ at, and its cuts. "better": true when the start alone hits nothing, or the held 
 for its time; game_skills_build.py then puts it in place of the start. "continues" holds the pieces of a skill
 that loops until a key ends it and has no way out found otherwise, and "continues_cuts" the cuts out of them.
 A skill whose tooltip gives its damage as another skill's ("applies Fan Kick's damage x3") has "damage_of", the
-skills whose numbers its attacks carry; `damage` is then what those attacks add up to.
+skills whose numbers its attacks carry; `damage` is then what those attacks add up to. One that also "applies all
+effects" of the other skill has its critical hit rate.
 "called" holds the skills with damage that no key starts: another skill's piece
 gives them and their summon hits. "form" of a Succession skill is the "Succession: ..."
 skill it becomes, which nothing starts: its damage, and the pieces and cuts of the
@@ -135,11 +136,23 @@ LENT = {}
 LENDS = re.compile(r"damage (?:\()?x ?([\d.]+)(?: to x ?[\d.]+\))?(?: x ?(\d+))?(?:.*?max (\d+) (?:hits|times))?", re.I)
 
 
+# "Applies Fatal Blow's damage and all effects": no number, so the attacks are as many as the other skill's.
+LENDS_ALL = re.compile(r"^applies (?:all of )?[^%\d]+'s damage(?: and (?:all )?(effects))?\.?$", re.I)
+lends = lambda x: LENDS.search(x) or LENDS_ALL.search(x)  # noqa: E731
+# {skill: the number the game uses for it in Succession}: its form, where that has no percentage of its own but does another
+# skill's damage: Ultimate: Dark Flame (94) becomes 4840, which Prime: Dark Flame leads to. Filled for each spec.
+PLAYED_AS = {}
+as_played = lambda n: PLAYED_AS.get(n, n)  # noqa: E731
+
+
 def lent_lines(n):
     """[(times the other skill's damage, hits, most hits)] of a tooltip that gives a skill's damage as another's."""
     out = []
-    for x in tooltip(S[n, 1]["script"], LINES):
-        if m := LENDS.search(x):
+    for x in tooltip(S[as_played(n), 1]["script"], LINES):
+        if LENDS_ALL.search(x):
+            count = sum(hit * times for _, hit, _, times in damage_lines(min(LENT[n] - {n}))) if n in LENT else 1
+            out.append((1.0, count, count))
+        elif m := LENDS.search(x):
             both = m[2] is not None or "." in m[1]
             factor, count = (float(m[1]), int(m[2] or 1)) if both else (1.0, int(m[1]))
             out.append((factor, count, count * int(m[3] or 1)))
@@ -169,10 +182,10 @@ def lenders(n, known):
     pieces, else those a key leads to."""
     if damage_lines(n) or not lent_lines(n):
         return frozenset()
-    rows = [name for name in dict.fromkeys([S[n, 1]["action"], *starts.get(n, ())]) if name in chart.by_name and chart.by_name[name][0].package == chart.main]
+    rows = [name for name in dict.fromkeys([S[as_played(n), 1]["action"], *starts.get(as_played(n), ())]) if name in chart.by_name and chart.by_name[name][0].package == chart.main]
     for pieces in ([p for name in rows for p in route(chart, name)], pieces_of(n)):
         if found := frozenset(h["skill"] for p in pieces for h in hits(p) if h["skill"] in known and h["skill"] != n and is_attack(h) and percent_of(h, h["skill"]) and open_for(h["sets"], h["skill"])):
-            named = " ".join(x.lower() for x in tooltip(S[n, 1]["script"], LINES) if LENDS.search(x))
+            named = " ".join(x.lower() for x in tooltip(S[as_played(n), 1]["script"], LINES) if lends(x))
             bare = lambda m: re.sub(r"^(Prime|Absolute|Flow|Succession|Ninjutsu|Ultimate): ", "", base(m)).lower()  # noqa: E731
             return frozenset(m for m in found if bare(m) + "'" in named) or found
         asked = frozenset(unpack(c)[1] for p in pieces for h in hits(p) if h["skill"] == n and is_attack(h) and h["line"] != 255 for s in h["sets"] for c in s[1] if c[0] == 18 and unpack(c)[1] in known)
@@ -215,9 +228,32 @@ def borrowed(n):
 
 
 @functools.cache
+def line_use():
+    """{skill: (the lines its attacks use off cooldown, those only its attacks on cooldown use)}."""
+    off, cool = collections.defaultdict(set), collections.defaultdict(set)
+    for p in on_foot:
+        if re.search("^BT_Move_|MOVIE|Party", p.name, re.I):
+            continue
+        for h in hits(p):
+            if is_attack(h) and h["line"] != 255:
+                on = re.search("_Cool", p.name, re.I) or h["sets"] and all(any(c[0] == 20 and unpack(c)[1] == h["skill"] for c in s[1]) for s in h["sets"])
+                (cool if on else off)[h["skill"]].add(h["line"])
+    return {n: (sorted(off[n]), sorted(cool[n] - off[n])) for n in {*off, *cool}}
+
+
+def between(n, count):
+    """Do the lines for a use on cooldown stand between the others, so that lines 1, 3, 5 are the tooltip's percentages? Sah Spree
+    of Sonan has 1 and 3 off cooldown, 2 and 4 on it: its last attack, line 3, is the second percentage."""
+    off, cool = line_use().get(n, ((), ()))
+    return list(off) == list(range(1, 2 * count, 2)) and list(cool) == list(range(2, 2 * count + 1, 2))
+
+
+@functools.cache
 def lines_of(n):
     """The percentages the line numbers of a skill's attacks count: without those that only its summons' damage buffs have."""
     percents = list(dict.fromkeys(x[0] for x in damage_lines(n)))
+    if len(percents) > 1 and between(n, len(percents)):
+        return [p for p in percents for _ in range(2)]
     by_buff = {f"{p:g}" for _, other, _ in summons_of(n) for piece in other.pieces for h in hits(piece) if h["skill"] in numbers_of(n) for p in buff_damage(h)}
     return [p for p in percents if f"{float(p):g}" not in by_buff] or percents
 
@@ -338,10 +374,10 @@ for n in sorted(skills):
 def first_piece(n):
     """The piece a skill starts with. The skill's own record names one, at times of an earlier rank, and so do
     the ways out that use it: the first of them whose pieces hit under this skill's number, or simply the first."""
-    rows = [name for name, _ in starts.get(n, collections.Counter()).most_common()]
+    rows = [name for name, _ in starts.get(as_played(n), collections.Counter()).most_common()]
     # Pieces on a horse, or with another weapon, are in other packages of the file.
     rows.sort(key=lambda name: name not in chart.by_name or chart.by_name[name][0].package != chart.main)
-    rows = [name for name in [S[n, 1]["action"], *rows] if name in chart.by_name]
+    rows = [name for name in [S[as_played(n), 1]["action"], *rows] if name in chart.by_name]
     attack = lambda h: (h["skill"] == n or h["skill"] in LENT.get(n, ())) and h["flags"] & 512 and (h["line"] != 255 or buff_damage(h))  # noqa: E731
     return next((name for name in rows if any(attack(h) for p in route(chart, name) for h in hits(p))), rows[0] if rows else None)
 
@@ -378,6 +414,14 @@ def pieces_of(n):
         if len(found) < 60 and not is_wait(piece.name):
             found += [p for name in onward(piece) if (p := chart.by_name[name][0]) not in found]
     return found
+
+
+def critical(n):
+    """The critical hit rate of a skill's attacks: its tooltip's, or the other skill's for one that applies all its effects."""
+    lines = tooltip(S[as_played(n), 1]["script"], LINES)
+    if n in LENT and any(m[1] for x in lines if (m := LENDS_ALL.search(x))):
+        lines = tooltip(S[min(LENT[n] - {n}), 1]["script"], LINES)
+    return sum(int(m[1]) for x in lines if (m := re.match(r"Critical Hit Rate \+(\d+)%", x)))
 
 
 def one_form(lines):
@@ -432,11 +476,14 @@ def line_facts(n, skill, landed):
     "lines": the percentage of each line number, where the tooltip's order gives a line more attacks in one use than its "max" allows and
     another order does not (the first such, so the one nearest the tooltip's). Bitter Reign: "3375% x2" comes before "451% x1, max 3 hits",
     but line 2 has three attacks, with the buffs of the second.
+    Also where the lines of a use on cooldown stand between the others (`between`): each percentage then twice.
     "line_elsewhere": true when a start has as many attacks as the tooltip has hits but none of some line, and another piece of the class
     does that line: a key, a form or an ammo of its own (Prime: Divider's extra attack)."""
     percents, out = list(dict.fromkeys(float(x[0]) for x in damage_lines(n))), {}
     if len(percents) < 2:
         return out
+    if between(n, len(percents)):
+        return {"lines": [float(x) for x in lines_of(n)]}
     routes = [r["pieces"] for v in skill["starts"].values() for r in (v, v["held"]) if r] + [list(skill.get("continues", {}).values())]
     counts = [collections.Counter(h["line"] for p in r for h in p.get("hits", []) if h["frame"] <= p["end"]) for r in routes]
     allowed = collections.Counter()
@@ -875,6 +922,9 @@ for spec, numbers in specs.items():
     asks_variables.cache_clear()
     buffs_on.cache_clear()
     LENT.clear()
+    PLAYED_AS.clear()
+    if spec == "succession":
+        PLAYED_AS.update({n: m for n, m in FORMS.items() if not damage_lines(n) and not damage_lines(m) and m in starts and any(lends(x) for x in tooltip(S[m, 1]["script"], LINES))})
     first_piece.cache_clear()
     pieces_of.cache_clear()
     LENT.update({n: found for n in numbers if (found := lenders(n, set(numbers)))})
@@ -885,16 +935,16 @@ for spec, numbers in specs.items():
     damaging = [n for n in active if tooltip_hits(n) or n in LENT]
     data = {}
     for n in active:
-        s = S[n, 1]
+        s = S[as_played(n), 1]
         kept = [tables["buffs"][b] for b in s["buffs"] if b]
         data[n] = {
             "name": name_of(n), "cooldown": s["cooldown_ms"] / 1000, "mp": s["mp"], "stamina": s["stamina"], "hp": s["hp"],
             "damage": [[float(x[0]), x[1]] for x in damage_lines(n)],
-            "crit": sum(int(m[1]) for x in tooltip(s["script"], LINES) if (m := re.match(r"Critical Hit Rate \+(\d+)%", x))),
+            "crit": critical(n),
             **({"damage_without_hits": bare} if (bare := [float(m[1]) for x in tooltip(s["script"], LINES) if (m := re.search(r"attack damage ([\d.]+)%$", x))]) else {}),
             "tooltip_hits": tooltip_hits(n), "quick_slot_only": n in quick_only,
             "buffs": [{"type": b["effect_type"], "params": [b[f"param_{i}"] for i in range(1, 5)], "ms": b["duration_ms"], "group": b["group"], "level": b["level"]} for b in kept],
-            "keys": key_lines(tables["keys"].get(n, "")), "tooltip": other_lines(n),
+            "keys": key_lines(tables["keys"].get(as_played(n), "")), "tooltip": other_lines(as_played(n)),
             **({"not_with": sorted(not_with[n] & set(numbers))} if not_with.get(n, set()) & set(numbers) else {}),
             **({"damage_of": sorted(LENT[n] - {n})} if n in LENT else {}),
             "starts": {},
@@ -907,7 +957,7 @@ for spec, numbers in specs.items():
             if other == n:
                 continue
             for key, wanted in (("early", 0), ("after_hits", None)):
-                way = next_skill(chart, pieces, other, first_piece(other) if other in quick_only else None, CLASS, 0.0, 0.0, wanted, own, doubts)
+                way = next_skill(chart, pieces, as_played(other), first_piece(other) if other in quick_only else None, CLASS, 0.0, 0.0, wanted, own, doubts)
                 if way:
                     cuts.setdefault(other, {})[key] = [way[1], round(way[2], 2), way[3], way[4]] + ([sorted(set(way[5]))] if way[5] else [])
                     if way[3] not in data[other]["starts"]:
@@ -921,7 +971,7 @@ for spec, numbers in specs.items():
             if not is_wait(p.name):
                 out.append(dict(name=p.name, **piece_data(p, numbers_of(n), state, lent=1.0 if each else 0.0)))
         landed = [h for p in out for h in p.get("hits", []) if h["frame"] <= p["end"] and not h.get("extra")] if each else []
-        if len(landed) > tooltip_most(n) and all(LENDS.search(x)[2] or "." not in LENDS.search(x)[1] for x in tooltip(S[n, 1]["script"], LINES) if LENDS.search(x)):
+        if len(landed) > tooltip_most(n) and all(m[2] or "." not in m[1] for x in tooltip(S[as_played(n), 1]["script"], LINES) if (m := LENDS.search(x))):
             # Flow: Termination has each attack twice, on one frame, for "Enforcement's damage x2": the second is no hit of its own.
             once = set()
             for h in landed:

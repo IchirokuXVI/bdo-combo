@@ -532,11 +532,11 @@ No combo or layout offers it; the Skills page shows it, with why
 | `cooldown` | yes | seconds |
 | `mp`, `stamina`, `hp` | yes | what a use costs |
 | `damage` | yes | `[percent, hits]` for each damage line of the tooltip, in its order, without a line that another form of the skill takes the place of (Witch and Wizard). For a skill with `summons`, the most hits of a line with a "max". With `damage_of`, what its attacks add up to. `[]`: no damage |
-| `lines` | no | the percentage of each line number of the attacks, line 1 first, where the tooltip's order gives a line more attacks than its "max" allows and another order does not |
+| `lines` | no | the percentage of each line number of the attacks, line 1 first, where the tooltip's order gives a line more attacks than its "max" allows and another order does not, or where the lines used on cooldown stand between the others (each percentage then twice) |
 | `line_elsewhere` | no | `true`: a start has as many attacks as `tooltip_hits` but none of some damage line, and another piece of the class does that line: another key, form or ammo |
 | `part_of` | no | the skill the game plays this one with, by itself: its keys all say "Auto-activated when using ...", and its pieces hold that skill's attacks too. Never a step of a combo |
 | `damage_of` | no | skill numbers: the tooltip gives this skill's damage as theirs, and its attacks have their numbers. Each attack then has its `percent` |
-| `crit` | yes | the skill's own Critical Hit Rate bonus in points: 100 is +100% |
+| `crit` | yes | the skill's own Critical Hit Rate bonus in points: 100 is +100%. For a skill that applies "all effects" of another one (`damage_of`), that skill's |
 | `damage_without_hits` | no | percentages of tooltip lines that give no number of hits |
 | `tooltip_hits` | yes | the hits the tooltip promises. A line the tooltip repeats counts each time, so for 70 skills it is more than the sum over `damage` |
 | `quick_slot_only` | yes | `true`: no key starts it |
@@ -614,6 +614,10 @@ given when the skill is used.
 | `{"both": cut}` | the first way out is also the first after every attack has landed |
 | `{"early": cut, "after_hits": cut}` | the first way out, and the first after every attack has landed |
 | `{"early": cut}` | no way out after every attack |
+
+A way out stays open once it is open, so a skill can also be left after any
+number of hits between `early` and `after_hits` (owner, 2026-12-26). Those ways
+out are not in the file yet: [decision 0067](decisions/0067-leaving-a-skill-after-some-of-its-hits.md), point 8.
 
 A cut is a list, not named fields, to keep 152,000 of them small:
 

@@ -12,13 +12,13 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | | |
 |---|---|
 | active skills | 77 |
-| with damage | 53 |
-| hits explained | 51 |
+| with damage | 54 |
+| hits explained | 52 |
 | hits not explained | 2 |
-| with ways into other skills | 53 |
-| starts | 89 |
-| pairs "start of A into B" with a way in | 2269 |
-| of them only with a condition that could not be judged | 57 |
+| with ways into other skills | 54 |
+| starts | 91 |
+| pairs "start of A into B" with a way in | 2325 |
+| of them only with a condition that could not be judged | 59 |
 
 ## Checks
 
@@ -30,7 +30,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 599 the same; 2 only in the game, 2 only in ours |
 | key lines | 227 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 46 in both; 1 only here, 21 only in ours |
-| hits against the tooltip | 39 same; 8 same, with a key held or pressed; 2 other hits than the tooltip's; 2 not explained; 1 same, line by line; 1 same, with every max used |
+| hits against the tooltip | 40 same; 8 same, with a key held or pressed; 2 other hits than the tooltip's; 2 not explained; 1 same, line by line; 1 same, with every max used |
 | the time rule against the lengths stored in the class's file | 4077 of 4081 directly, 4 more when counted in steps of 1/100 s; 36 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 13271 of 123937: kind 21 12872, word 216 398, word 75 1 |
 
@@ -65,7 +65,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 
 Left out of the table: 2 lines that differ by an "x" the website dropped.
 
-Conditions that could not be judged, by the pairs that need them: `not learned(388)` 57.
+Conditions that could not be judged, by the pairs that need them: `not learned(388)` 59.
 
 ## Left out
 
@@ -91,7 +91,8 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | skill | name | cooldown | damage | hits | frames of each start |
 |---|---|---|---|---|---|
 | 198 | Shield Push | 0 | 882% x1 | same | 80, 80, 80 |
-| 388 | Severing Thrust | 8 | 3586% x2, 6276% x2 | same | 195, 157, 173, 180 |
+| 313 | Jump Slash | 0 | 2464% x2 | same | 151, 102 |
+| 388 | Severing Thrust | 8 | 3586% x2, 6276% x2 | same | 195, 173, 157, 180 |
 | 577 | Ultimate: Ground Smash | 30 | 2121% x3 | same | 201 |
 | 715 | Apprehend | 0 | 1517% x1 | same | 73 |
 | 1000 | Furious Blow | 9 | 1049.9% x4, 2439.1% x2 | other hits than the tooltip's | 154 |

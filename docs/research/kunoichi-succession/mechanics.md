@@ -12,7 +12,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | field | value |
 |---|---|
 | kind | `state` |
-| built by, how much | Ghost: 4650, 4660, 4661. Soul: 4640, 4654, 4659. Spirit: 4643, 4646, 4662. One use off cooldown gives its jutsu; a use on cooldown gives none (the owner, 2026-12-26) |
+| built by, how much | Ghost: 4650, 4660, 4661. Soul: 4640, 4654, 4659. Spirit: 4643, 4646, 4662. One use off cooldown gives its jutsu; a use on cooldown gives none (the owner, 2026-12-26). No hit is needed: 4662 Prime: Shadow Explosion gives Spirit even when Ghost Step cancels it at frame 1 (the owner, 2026-12-26). The files agree: buff 692 of 4662 is not among those its attacks give, and its first way out has 0 hits |
 | most, and how long | one of each; 30 s each, started again by using a skill that gives it (the owner, 2026-12-26) |
 | what it changes | 4663 Prime: Danse Macabre: 7484% x2 in place of 5152% x2, and a longer reach. 4664 Prime: Wheel of Wrath: 4032% x2 and 10478% x2 in place of 3368% x2 and 3368% x2 |
 | used up or runs out | 4663 and 4664 end all three at once, also when they are used on cooldown, and the added damage is then the same (the owner, 2026-12-26); or runs out after 30 s. So the combo of the class is: fill the three, then Wheel of Wrath at once |
@@ -41,7 +41,7 @@ Without the three jutsu, Prime: Wheel of Wrath does 6 194% on cooldown for 13 47
 
 Heart Aiming was tested as 3123 Absolute: Shadow Slash, Heart Aiming, Fatal Blow, twice: it needs Concealment, so it cannot follow Fatal Blow (the owner, 2026-12-26). Shadow Slash did 1 hit (98.8, 1648%) before Heart Aiming both times; the app counts 2 there. The app refuses Fatal Blow straight into Heart Aiming, but lets it come after a wait, with no Concealment.
 
-Fatal Blow did 4 hits off cooldown in both tests, not 2: the 2 more are 952 Flow: Fatal Blow Combo ("Hold LMB or RMB after stabbing", "Applies Fatal Blow's damage"), 2 hits of 4565% with a cooldown of its own of 6 s (`BT_UP_Skill_Lunge_Double`). The owner confirmed it with one more test (2026-12-26): the 2 more hits come from the flow, and a use on cooldown has only 2. So Fatal Blow with its flow is 18 260%. In `game-skills.json` 952 has no start and no damage, so the app leaves these hits out.
+Fatal Blow did 4 hits off cooldown in both tests, not 2: the 2 more are 952 Flow: Fatal Blow Combo ("Hold LMB or RMB after stabbing", "Applies Fatal Blow's damage"), 2 hits of 4565% with a cooldown of its own of 6 s (`BT_UP_Skill_Lunge_Double`). The owner confirmed it with one more test (2026-12-26): the 2 more hits come from the flow, and a use on cooldown has only 2. So Fatal Blow with its flow is 18 260%. `game-skills.json` has these hits since the second round of [`fixed-damage.md`](../game-files/fixed-damage.md).
 
 ## Combos
 
