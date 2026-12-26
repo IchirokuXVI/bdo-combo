@@ -2,7 +2,8 @@
 
 Written: 2026-12-26. This plan is disposable. Durable results go to `specs/`.
 Status: accepted by the owner on 2026-12-26, with
-[decision 0070](../specs/decisions/0070-what-a-buff-counts-for.md). Not started.
+[decision 0070](../specs/decisions/0070-what-a-buff-counts-for.md). Every step built on 2026-12-26;
+step 5 from screens 160 to 162.
 
 Read `AGENTS.md` first, then decision 0070 and
 [dps-method.md](../specs/dps-method.md) ("Parameters", "Buffs").

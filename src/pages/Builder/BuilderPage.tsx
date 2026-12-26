@@ -36,6 +36,7 @@ import {
   suggestAgain,
   type Exclusions,
 } from '../../data/comboSearch.ts'
+import { effectsOf } from '../../data/dpsMethod.ts'
 import { DEFAULT_SETTINGS, type GeneratorSettings } from '../../data/generatorKept.ts'
 import { SEARCH, type Suggest } from '../../data/searchWorkers.ts'
 import { excludedItem, suggestionItem } from '../../data/suggestionView.ts'
@@ -676,7 +677,7 @@ export function BuilderPage({
   )
 
   const effects: EffectUp[] = (
-    data?.source.effects(steps.map(({ skill }) => skill)) ?? []
+    data ? effectsOf(data.source, steps.map(({ skill }) => skill), options) : []
   ).map((effect) => {
     const up = kept.effectsUp[effect.code]
     const name = effectName(effect.name)

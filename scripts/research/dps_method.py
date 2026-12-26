@@ -206,6 +206,12 @@ def entry_ok(code, prev, waited):
     return SKILLS[code].get('after_wait', False) if waited and after else prev in after or PARTS.get(prev) in after
 
 
+def worth(kind, o):
+    """Whether an add-on can be worth something: down or air attack damage only when some hits are such attacks (decision 0070, point 2)."""
+    share = {'down_damage': 'down_share', 'air_damage': 'air_share'}.get(kind)
+    return share is None or o.stats is not None and o.stats[share] > 0
+
+
 def walk(seq, o, started):
     """One pass: steps (code, start, up, wait, frames) and the reason it stops, or None.
     started: {effect: start, add-on kind: (start, seconds)}; up holds effect codes and add-on kinds."""
@@ -230,11 +236,12 @@ def walk(seq, o, started):
             now += wait
         up = {e['code'] for e in EFFECTS if e['code'] in o.always
               or e['code'] in started and now - started[e['code']] < e['seconds'] - EPS}
-        up |= {k for k in ADDONS if k in o.alwayson or k in started and now - started[k][0] < started[k][1] - EPS}
+        up |= {k for k in ADDONS if worth(k, o) and (k in o.alwayson or k in started and now - started[k][0] < started[k][1] - EPS)}
         for e in EFFECTS:
             if code in e['by']:
                 started[e['code']] = now
-        mine = addon_skill(code) if o.addons else None
+        # no time of a hit is known here: an add-on starts with the use, when the use has a hit (decision 0070, point 1)
+        mine = addon_skill(code) if o.addons and SKILLS[code]['hits'] else None
         for no, kinds in o.addons:  # the same kind from a later skill renews the time, with the seconds of that skill's tier
             if mine and mine['no'] == no:
                 for k in kinds:

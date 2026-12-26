@@ -119,6 +119,13 @@ a message that the page already shows above the timeline. Only the part from
 a shortened copy of older screens. Their figures are at 40% attack speed; the
 app's follow the parameters.
 
+Screens 160 to 162 add the row "What its buffs add" to the box of that
+timeline: with Fatal Blow selected, its states, and on a phone. Approved by
+the owner on 2026-12-26 and built the same day; they stay here until the owner
+accepts the build. For that box they win over 134 to 136. Screen 161 is not a
+page of the app: it collects the states. Its add-ons and its last two states
+are samples; the other figures were computed with the app's method.
+
 Screens 137 to 139 are the cards of Browse, all of one size, approved by the
 owner on 2026-12-25 and built the same day; they stay here until the owner
 accepts the build. They win over screen 112, and over 1, 11, 15 and 85, for
@@ -213,7 +220,7 @@ Every screen also needs [app-screens.md](../../specs/app-screens.md),
 | Changing the combo or the layout | 9, 17 | 0013 |
 | Combo builder | 5, 20, 21, 22, 60 to 68, 76 | 0013, 0016, 0039, 0040 |
 | Combo builder, Parameters | 98 to 103, 112 | 0053, 0058, 0059 |
-| Combo builder, timeline | 133 to 136 | 0016, 0039, 0062 |
+| Combo builder, timeline | 133 to 136, 160 to 162 | 0016, 0039, 0062, 0070 |
 | Combo builder, suggestions | 144, 145, 146, 152 | 0003, 0039, 0058, 0062 |
 | Combo builder, generator | 147 to 151, 153 to 158 | 0003, 0039, 0058, 0062, 0063, 0064, 0066 |
 | Class list | 76, 77 | 0005, 0069 |

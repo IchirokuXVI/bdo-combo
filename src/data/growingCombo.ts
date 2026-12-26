@@ -5,6 +5,7 @@
 // duration. Never a loop.
 import type { BuildStep } from './comboBuilder.ts'
 import {
+  effectsOf,
   rulesOf,
   type MethodData,
   type MethodOptions,
@@ -80,20 +81,16 @@ function once<Value>(make: (skill: string, from: string | undefined, next: strin
 
 /** A source that remembers each use and its times. */
 function remembering(source: MethodSource): MethodSource {
-  const timed = (use: Use | undefined): Use | undefined => {
-    if (!use) return undefined
+  const known = (timeOf: (speed: number) => number) => {
     const times = new Map<number, number>()
-    return {
-      ...use,
-      frames: (speed) => {
-        const known = times.get(speed)
-        if (known !== undefined) return known
-        const frames = use.frames(speed)
-        times.set(speed, frames)
-        return frames
-      },
+    return (speed: number) => {
+      let time = times.get(speed)
+      if (time === undefined) times.set(speed, (time = timeOf(speed)))
+      return time
     }
   }
+  const timed = (use: Use | undefined): Use | undefined =>
+    use && { ...use, frames: known(use.frames), firstHit: use.firstHit && known(use.firstHit) }
   return {
     ...source,
     before: once((skill, from, next) => timed(source.before(skill, from, next))),
@@ -119,8 +116,8 @@ export function growerOf(
   skills: readonly string[],
 ): Grower {
   const source = remembering(data.source)
-  const rules = rulesOf({ ...data, source }, options, source.effects(skills))
-  const effects = source.effects(skills)
+  const effects = effectsOf(source, skills, options)
+  const rules = rulesOf({ ...data, source }, options, effects)
   /** What is up, once for each set of buffs, with what it gives: most combos of a search share it. */
   type Up = { up: ReadonlySet<string>; speed: number; damages: Map<Use, number> }
   const ups = new Map<string, Up>()
@@ -149,7 +146,7 @@ export function growerOf(
     const started = new Map(combo?.started)
     let before = combo?.before ?? 0
     if (combo && use) {
-      rules.apply(started, combo.start, use, combo.skill)
+      rules.apply(started, combo, use)
       before += damageOf(combo.skill, use, combo.up)
     } else if (!combo) {
       for (const effect of effects) {
@@ -215,13 +212,13 @@ export function growerOf(
     },
     applies: (combo) => {
       const use = source.atEnd(combo.skill, combo.from)
-      return use ? [...rules.apply(new Map(combo.started), combo.start, use, combo.skill)] : []
+      return use ? [...rules.apply(new Map(combo.started), combo, use)] : []
     },
     runsOut: (combo) => {
       const use = source.atEnd(combo.skill, combo.from)
       if (!use || !combo.end) return []
       const started = new Map(combo.started)
-      rules.apply(started, combo.start, use, combo.skill)
+      rules.apply(started, combo, use)
       const at = combo.end.duration
       return rules
         .buffsAt(started, at, rules.upAt(started, at))

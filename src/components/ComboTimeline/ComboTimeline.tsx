@@ -195,6 +195,33 @@ export function ComboTimeline({ timeline, selected, onSelect }: ComboTimelinePro
             </div>
           ))}
         </dl>
+        <div className={styles.adds}>
+          <div className={styles.addsTitle}>
+            <div className={styles.strong}>What its buffs add</div>
+            <div className={styles.quiet}>The combo with each buff, less the combo without it</div>
+          </div>
+          <div className={styles.addsList}>
+            {/* Keeps room for the step that gives the most buffs: what is under the box stays in place. */}
+            <div aria-hidden="true" className={`${styles.facts} ${styles.room}`}>
+              {Array.from({ length: Math.max(1, timeline.mostAdds) }, (_, n) => (
+                <div key={n} />
+              ))}
+            </div>
+            {box.noAdds ? (
+              <div className={styles.quiet}>{box.noAdds}</div>
+            ) : (
+              <dl className={styles.facts}>
+                {box.adds.map(({ label, value, note }) => (
+                  <div key={label}>
+                    <dt>{label}</dt>
+                    <dd className={styles.value}>{value}</dd>
+                    <dd className={styles.quiet}>{note}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+          </div>
+        </div>
       </section>
 
       <div className={styles.lanes}>
@@ -325,9 +352,9 @@ export function ComboTimeline({ timeline, selected, onSelect }: ComboTimelinePro
             </div>
 
             <Heading>
-              {timeline.buffSeconds === undefined
-                ? 'Each lasts from the start of the skill that applies it. That skill does not gain from it.'
-                : `Each lasts ${timeline.buffSeconds} s from the start of the skill that applies it. That skill does not gain from it.`}
+              {`Each lasts${timeline.buffSeconds === undefined ? '' : ` ${timeline.buffSeconds} s`} from the start of the skill that applies it${
+                timeline.fromFirstHit ? ', an add-on from its first hit' : ''
+              }. That skill does not gain from it.`}
             </Heading>
             {buffs.map(({ code, spans, marks }) => (
               <div key={code} aria-hidden="true" className={`${styles.lane} ${styles.buff}`}>
