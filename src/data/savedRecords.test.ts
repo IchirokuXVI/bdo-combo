@@ -255,6 +255,17 @@ describe('reading a record', () => {
     expect(read(combo)).toEqual(same)
   })
 
+  test('keeps the number of hits of a skill left early, also beside an old skill code', () => {
+    // saved-data.md, `seq`: `2157:1` is 2157 left after 1 hit. combos.json: FC 4720.
+    const read = (seq: string) => {
+      const making = { class: 'Kunoichi', spec: 'Awakening', loop: false }
+      const result = readRecord(JSON.stringify(saveBuilt({ ...making, seq }, choices, at(morning))))
+      return result.ok && (result.record as LiveRecord<'combo'>).data.entry.seq
+    }
+    expect(read('2157:1 2128 ~2157')).toBe('2157:1 2128 ~2157')
+    expect(read('FC:1 ~FC')).toBe('4720:1 ~4720')
+  })
+
   test('tells one from a newer version of the app from a damaged one', () => {
     const item = layout(morning)
     expect(readRecord(JSON.stringify({ ...item, version: 2 }))).toEqual({

@@ -25,7 +25,7 @@ const meta = preview.meta({
   parameters: { layout: 'padded' },
   render: (args) => <Controlled {...args} />,
   args: {
-    value: { style: 'most-damage', start: 'nothing', end },
+    value: { style: 'most-damage', start: 'nothing', end, noHits: false },
     onChange: fn(),
     builder: { text: '10 skills, 3.84 s' },
     endHelp: 'At most 30 s, with the skills it starts from.',
@@ -39,7 +39,7 @@ const meta = preview.meta({
   },
 })
 
-/** Mock 147: each choice is told, and so are the presses of the two buttons. */
+/** Mocks 147 and 163: each choice is told, and so are the presses of the two buttons. */
 export const Ready = meta.story({
   play: async ({ args, canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('combobox', { name: 'Start from' }))
@@ -49,15 +49,33 @@ export const Ready = meta.story({
     await userEvent.click(canvas.getByRole('option', { name: 'When a monster dies' }))
     await userEvent.click(canvas.getByRole('combobox', { name: 'Monster' }))
     await userEvent.click(canvas.getByRole('option', { name: 'Priest of the End' }))
+    const cancels = canvas.getByRole('switch', { name: 'Cancels before the first hit' })
+    await userEvent.click(cancels)
+    await expect(cancels).toBeChecked()
     await expect(args.onChange).toHaveBeenLastCalledWith({
       style: 'most-damage',
       start: 'builder',
       end: { ...end, kind: 'monster', monster: 'Priest of the End' },
+      noHits: true,
     })
     await userEvent.click(canvas.getByRole('button', { name: 'Choose skills' }))
     await expect(args.onSkills).toHaveBeenCalled()
     await userEvent.click(canvas.getByRole('button', { name: 'Generate combo' }))
     await expect(args.onGenerate).toHaveBeenCalled()
+  },
+})
+
+/** Mock 164: Low APM never leaves a skill before its first hit. The switch is off, and the user's choice is kept. */
+export const LowApm = meta.story({
+  name: 'Low APM',
+  args: { value: { style: 'low-apm', start: 'nothing', end, noHits: true } },
+  play: async ({ canvas, userEvent }) => {
+    const cancels = canvas.getByRole('switch', { name: 'Cancels before the first hit' })
+    await expect(cancels).toBeDisabled()
+    await expect(cancels).not.toBeChecked()
+    await userEvent.click(canvas.getByRole('combobox', { name: 'Style' }))
+    await userEvent.click(canvas.getByRole('option', { name: /^Most damage/ }))
+    await expect(cancels).toBeChecked()
   },
 })
 
@@ -113,7 +131,7 @@ export const NotAvailable = meta.story({
   },
 })
 
-/** Mock 153, with the longest text: the button to the combos stays clear of it. */
+/** Mocks 153 and 165, with the longest text: the button to the combos stays clear of it. */
 export const Phone = meta.story({
   globals: { viewport: { value: 'phone' } },
   args: { ...NoComboFound.input.args, onSee: fn() },

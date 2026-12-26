@@ -6,10 +6,17 @@ import { STYLES, type Said } from '../../data/generatorView.ts'
 import { Button } from '../Button/Button.tsx'
 import { SelectField } from '../SelectField/SelectField.tsx'
 import { TextField } from '../TextField/TextField.tsx'
+import { Toggle } from '../Toggle/Toggle.tsx'
 import styles from './GeneratorBar.module.scss'
 
 /** What the bar sets. */
-export type GeneratorChoices = { style: Style; start: StartFrom; end: EndSetting }
+export type GeneratorChoices = {
+  style: Style
+  start: StartFrom
+  end: EndSetting
+  /** Cancels before the first hit. Low APM never uses them, and shows the switch off. */
+  noHits: boolean
+}
 
 export type GeneratorBarProps = {
   /** The choices as they count now: a way that cannot be used is never among them. */
@@ -51,7 +58,7 @@ const ENDS: readonly { value: EndKind; label: string }[] = [
 
 /**
  * The settings of the combo generator, "Generate combo", and the one place
- * where the tab says something (mocks 147 to 151 and 153). It has one height
+ * where the tab says something (mocks 147 to 151, 153 and 163 to 165). It has one height
  * whatever is chosen or said, so the combos under it stay in place.
  */
 export function GeneratorBar({
@@ -70,7 +77,8 @@ export function GeneratorBar({
   onCancel,
   onSee,
 }: GeneratorBarProps) {
-  const { style, start, end } = value
+  const { style, start, end, noHits } = value
+  const lowApm = style === 'low-apm'
   const working = share !== undefined
   const messageRef = useRef<HTMLDivElement>(null)
   /** The pressed button goes away: the focus stays here, not at the top of the page. */
@@ -172,6 +180,21 @@ export function GeneratorBar({
             </Button>
           )}
         </Setting>
+      </div>
+      <div className={styles.cancels}>
+        <Toggle
+          label="Cancels before the first hit"
+          help={
+            off
+              ? undefined
+              : lowApm
+                ? 'Low APM never uses them.'
+                : 'Uses a skill only for its buff and leaves it at once. Hard to time in the game.'
+          }
+          checked={noHits && !lowApm}
+          unavailable={off || lowApm}
+          onChange={(next) => onChange({ ...value, noHits: next })}
+        />
       </div>
       <div className={styles.row}>
         <div ref={messageRef} tabIndex={-1} className={styles.message}>

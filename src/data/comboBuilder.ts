@@ -21,12 +21,18 @@ import {
 } from './dpsMethod.ts'
 import type { Parameters } from './parameters.ts'
 import type { CombosFile } from './researchData.ts'
+import { parseSeq, toSeq, type SeqStep } from './seq.ts'
+
+export { toSeq }
 
 /** Seconds compared as `scoreCombo` compares them. */
 const EPSILON = 1e-9
 
-/** One step of the combo being built: a skill, and whether a wait comes before it. */
-export type BuildStep = { skill: string; wait: boolean }
+/**
+ * One step of the combo being built: a skill, whether a wait comes before
+ * it, and the hits it lands when the next skill cuts it short early.
+ */
+export type BuildStep = SeqStep
 
 /** The combo being built, as far as the rules need it. */
 export type Building = {
@@ -36,18 +42,8 @@ export type Building = {
   waits: boolean
 }
 
-/** The steps as a `seq`: `~X` is a wait before X. */
-export function toSeq(steps: readonly BuildStep[]): string {
-  return steps.map(({ skill, wait }) => (wait ? `~${skill}` : skill)).join(' ')
-}
-
 /** The steps of a `seq`. */
-export function fromSeq(seq: string): BuildStep[] {
-  return seq
-    .split(/\s+/)
-    .filter((step) => step !== '' && step !== '~')
-    .map((step) => ({ skill: step.replace(/^~/, ''), wait: step.startsWith('~') }))
-}
+export const fromSeq: (seq: string) => BuildStep[] = parseSeq
 
 /** The combo being built as the method takes it. Its source is the user: timings are on. */
 export function comboOf(steps: readonly BuildStep[], loop: boolean): ComboInput {
@@ -187,14 +183,56 @@ export function addSkills(steps: readonly BuildStep[], skills: readonly string[]
 }
 
 /**
+ * Add the steps of a suggestion or a part of one. `leaves`: the hits the
+ * last step so far lands before them, when they cut it short early.
+ */
+export function addSequence(
+  steps: readonly BuildStep[],
+  { steps: added, leaves }: Sequence,
+): BuildStep[] {
+  const last = steps.at(-1)
+  if (!last || added.length === 0) return [...steps, ...added]
+  const { hits: _hits, ...whole } = last
+  return [...steps.slice(0, -1), leaves === undefined ? whole : { ...whole, hits: leaves }, ...added]
+}
+
+/** Steps to add to a combo, and the hits the step before them lands, when that is left early. */
+export type Sequence = { steps: readonly BuildStep[]; leaves?: number }
+
+/**
+ * Each step left early goes back to all its hits when the step after it does
+ * not allow its number, or there is none (decision 0067, point 6). A step
+ * with no time is left out, as the method does.
+ */
+export function keepHits(steps: readonly BuildStep[], loop: boolean, data: MethodData): BuildStep[] {
+  if (steps.every(({ hits }) => hits === undefined)) return [...steps]
+  const { source } = data
+  const timed = steps.flatMap(({ skill }, at) => (source.hasTime(skill) ? [at] : []))
+  const kept = [...steps]
+  let from: string | undefined
+  for (const [n, at] of timed.entries()) {
+    const step = steps[at]
+    const next = steps[timed[n + 1] ?? (loop ? timed[0] : -1)]
+    const { hits, ...whole } = step
+    const allowed =
+      hits !== undefined &&
+      next !== undefined &&
+      !next.wait &&
+      source.leaves(step.skill, from, next.skill).includes(hits)
+    if (hits !== undefined && !allowed) kept[at] = whole
+    from = next && !next.wait ? source.before(step.skill, from, next.skill, hits)?.into : undefined
+  }
+  return kept
+}
+
+/**
  * Move the skill at `from` to `to` (Earlier, Later, or a drop). A wait
  * stays where it was: it belongs to the place, not to the skill.
  */
 export function moveSkill(steps: readonly BuildStep[], from: number, to: number): BuildStep[] {
-  const skills = steps.map(({ skill }) => skill)
-  const [moved] = skills.splice(from, 1)
-  skills.splice(to, 0, moved)
-  return steps.map(({ wait }, i) => ({ skill: skills[i], wait }))
+  const moved = [...steps]
+  moved.splice(to, 0, ...moved.splice(from, 1))
+  return moved.map((step, i) => ({ ...step, wait: steps[i].wait }))
 }
 
 /** Remove a skill; the wait before it goes too. */
@@ -209,7 +247,7 @@ export function removeWait(steps: readonly BuildStep[], at: number): BuildStep[]
 
 /** Turn "Allow waits" off: every wait goes. */
 export function withoutWaits(steps: readonly BuildStep[]): BuildStep[] {
-  return steps.map(({ skill }) => ({ skill, wait: false }))
+  return steps.map((step) => ({ ...step, wait: false }))
 }
 
 /** A string or a single skill of the lists. */

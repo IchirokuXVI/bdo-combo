@@ -91,8 +91,16 @@ export type GameCut =
   | readonly [number, number, string, number]
   | readonly [number, number, string, number, readonly string[]]
 
-/** The ways out into one skill: the first, and the first after every attack has landed. */
-export type GameCuts = { both?: GameCut; early?: GameCut; after_hits?: GameCut }
+/**
+ * The ways out into one skill: the first, the first after every attack has
+ * landed, and between them the first after each other group of attacks.
+ */
+export type GameCuts = {
+  both?: GameCut
+  early?: GameCut
+  between?: readonly GameCut[]
+  after_hits?: GameCut
+}
 
 /** The pieces in playing order, and the ways out into each other skill, by its number. */
 export type GameRoute = {

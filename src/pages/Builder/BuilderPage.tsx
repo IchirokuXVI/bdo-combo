@@ -61,9 +61,11 @@ import {
 import type { ClassSpec } from '../../data/classes.ts'
 import { className } from '../../data/classLine.ts'
 import {
+  addSequence,
   addSkills,
   buildingOptions,
   comboOf,
+  keepHits,
   matchesSearch,
   moveSkill,
   placeWaits,
@@ -77,6 +79,7 @@ import {
   type BuildStep,
   type Pick as Entry,
   type SaveProblem,
+  type Sequence,
 } from '../../data/comboBuilder.ts'
 import {
   ADD_ON_SKILLS,
@@ -174,7 +177,7 @@ export type BuilderPageProps = {
 }
 
 const NO_STEPS: readonly BuildStep[] = []
-const NO_REST: readonly string[] = []
+const NO_REST: Sequence = { steps: [] }
 const NO_PICKS: readonly string[] = []
 const NO_SKILLS: ScoredClass['skills'] = {}
 const NO_CHOICES: readonly GameChoice[] = []
@@ -212,7 +215,7 @@ function builderExtra(
 
 /**
  * The combo builder (decisions 0016, 0039, 0040 and 0058; mocks 5, 20 to
- * 22, 60 to 68, 98, 101, 103, 112 and 147 to 158): the panel with the combo's
+ * 22, 60 to 68, 98, 101, 103, 112, 147 to 158 and 163 to 168): the panel with the combo's
  * figures, then three tabs. Combo has the steps and their checks, the strings and
  * skills that can be added; Parameters has what the user set once for every
  * combo; Generator makes whole combos. Undo, Reset combo and Save are in the header. Every figure and
@@ -405,6 +408,7 @@ export function BuilderPage({
               rest,
               waits: kept.waits,
               style: settings.style,
+              noHits: settings.noHits,
               excluded: new Set(excludedSkills(exclusions, suggestible.map(({ id }) => id), data)),
               data,
               options,
@@ -421,6 +425,7 @@ export function BuilderPage({
       steps,
       rest,
       settings.style,
+      settings.noHits,
       exclusions,
       options,
     ],
@@ -515,7 +520,7 @@ export function BuilderPage({
     said: string,
     select?: number,
     place = true,
-    left: readonly string[] = NO_REST,
+    left: Sequence = NO_REST,
   ) {
     let placed = next.steps
     const nextExtra = builderExtra(kept.bonus, kept.effectsUp, next.loop)
@@ -525,6 +530,7 @@ export function BuilderPage({
       const at = buildingOptions(parameters, of, nextExtra, after)
       placed = placeWaits(next.steps, next.loop, data, at)
     }
+    if (data) placed = keepHits(placed, next.loop, data)
     setHistory((now) => [...now, { steps, loop: kept.loop, waits: kept.waits }])
     setKept((now) => ({ ...now, ...next, steps: placed }))
     setSelected(select)
@@ -557,19 +563,24 @@ export function BuilderPage({
   })
 
   /** `sequence`: the skills of a suggestion, those of the pick first. */
-  function add(id: string, sequence: readonly string[] = rest) {
+  function add(id: string, sequence: Sequence = rest) {
     const pick = picks?.find((one) => one.id === id)
     if (!pick) return
     // The rest of a sequence stays the first suggestion while its skills are added, from any list.
-    const goesOn = pick.skills.every((skill, i) => skill === sequence[i])
-    const left = goesOn ? sequence.slice(pick.skills.length) : NO_REST
-    const next = snapshot({ steps: addSkills(steps, pick.skills) })
+    const { length } = pick.skills
+    const goesOn = pick.skills.every((skill, i) => skill === sequence.steps[i]?.skill)
+    const begun = { steps: withoutWaits(sequence.steps.slice(0, length)), leaves: sequence.leaves }
+    const left = goesOn
+      ? { steps: sequence.steps.slice(length), leaves: begun.steps[length - 1].hits }
+      : NO_REST
+    const next = snapshot({ steps: goesOn ? addSequence(steps, begun) : addSkills(steps, pick.skills) })
     change(next, `${pick.name} added`, selected, true, left)
   }
 
   /** "Add all 4": one change, which one Undo takes back. */
-  function addAll(all: readonly string[]) {
-    change(snapshot({ steps: addSkills(steps, all) }), `${all.length} skills added`, selected)
+  function addAll({ steps: all, leaves }: Sequence) {
+    const next = addSequence(steps, { steps: withoutWaits(all), leaves })
+    change(snapshot({ steps: next }), `${all.length} skills added`, selected)
   }
 
   /** "Use this combo": its steps as they were found, with their waits. One Undo brings the old ones back. */
@@ -758,10 +769,12 @@ export function BuilderPage({
   }
 
   const suggestions = suggestionsState()
-  const sequenceOf = (id: string) =>
-    [...(suggestionItems ?? []), ...(nowItem ? [nowItem] : [])]
-      .find((item) => item.id === id)
-      ?.sequence.map(({ code }) => code)
+  const sequenceOf = (id: string): Sequence | undefined => {
+    const row = [...(found?.rows ?? []), ...(bestNow ? [bestNow] : [])].find(
+      ({ pick }) => pick.id === id,
+    )
+    return row && { steps: row.sequence, leaves: row.leaves }
+  }
   const excludedOnes = found && skills ? found.excluded : []
 
   const comboTab = (
@@ -846,7 +859,7 @@ export function BuilderPage({
               excludedStrings={excludedOnes.some(({ pick }) => pick.kind === 'string')}
               estimated={data?.source.estimated}
               onAdd={(id) => add(id, sequenceOf(id))}
-              onAddAll={(id) => addAll(sequenceOf(id) ?? [])}
+              onAddAll={(id) => addAll(sequenceOf(id) ?? NO_REST)}
               onExclude={(id) => changeExclusions(exclude(exclusions, id))}
               onSuggestAgain={(id) => changeExclusions(suggestAgain(exclusions, id))}
             />

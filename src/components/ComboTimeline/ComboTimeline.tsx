@@ -319,6 +319,16 @@ export function ComboTimeline({ timeline, selected, onSelect }: ComboTimelinePro
                   </span>
                 </button>
               ))}
+              {steps.flatMap((step) =>
+                step.hits.map((hit, n) => (
+                  <span
+                    key={`${step.at} ${n}`}
+                    aria-hidden="true"
+                    className={`${styles.hit} ${step.at === at ? styles.hitNow : ''}`}
+                    style={{ left: place(hit) }}
+                  />
+                )),
+              )}
               {timeline.waits.map((wait) => (
                 <div key={wait.from} className={styles.wait} style={span(wait)}>
                   <span>
@@ -465,6 +475,7 @@ export function ComboTimeline({ timeline, selected, onSelect }: ComboTimelinePro
             ['legendWait', 'Wait'],
             ['legendGrey', 'Not counted'],
             ['legendUse', 'A skill is used'],
+            ['legendHit', 'A hit lands'],
             ['legendReady', 'Ready, not used yet'],
             ['legendCurrent', 'Selected step'],
           ] as const

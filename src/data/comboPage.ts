@@ -32,6 +32,7 @@ import {
   type LayoutsFile,
   type Link,
 } from './researchData.ts'
+import { skillsOfSeq } from './seq.ts'
 
 /** Seconds compared as `scoreCombo` compares them. */
 const EPSILON = 1e-9
@@ -164,14 +165,6 @@ function stepSlot({ layout, link }: Context, step: number, code: string) {
   return slots.find((slot) => slot.skill === code)?.name
 }
 
-/** Steps of a sequence; a wait (`~X`) belongs to its skill. */
-function sequence(seq: string): string[] {
-  return seq
-    .split(/\s+/)
-    .filter((step) => step !== '' && step !== '~')
-    .map((step) => step.replace(/^~/, ''))
-}
-
 /** A combo's steps and figures, with what its page writes under the figures. */
 export type PlayedCombo = {
   steps: ComboStep[]
@@ -202,7 +195,7 @@ export function comboSteps(
   const score = scored?.result
   const note = scored && speedNote(source, entry, scored)
   const attackSpeed = speedsText(scored?.speeds)
-  const codes = sequence(entry.seq)
+  const codes = skillsOfSeq(entry.seq)
 
   const steps = codes.map((code, i): ComboStep => {
     const result = score?.steps[i]

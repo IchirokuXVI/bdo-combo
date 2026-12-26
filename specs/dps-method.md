@@ -418,7 +418,10 @@ above. What differs is below; it follows
 | Time of a stretch | the rule of [`timing.md`](../docs/research/game-files/timing.md), plain: no hit freeze, no speed change lost to a hit, nothing added per piece. It gives 60ths of a second at the use's attack speed, so `frames` is that time, with no `1.55 / (1 + attack speed)` and no `fixed` |
 | Attack speed | `0.20 + the class's always-on passives of attack and casting speed + the highest attack speed buff of a skill of the combo, or of a passive its skills set off, that is up + the toggles'`. 0.20 is attack speed level 5. The passives are in [`class-passives.json`](../docs/research/damage/class-passives.json) and count by [decision 0060](decisions/0060-class-passives-in-a-combo.md) ("Passives", below). Hashashin: 27%. No crystal or Vell's Heart is assumed: they are not known per class. Casting speed is worth the same as attack speed, from a passive, a skill's buff, Black Spirit's Rage or the class buff; one that gives both counts once. No class and spec has one source of attack speed only and another of casting speed only (`computed` over the 58 `game-skills.json` files, `class-passives.json` and `buffs.json`, 2026-12-24, Black Spirit's Rage left out) |
 | Which start a use plays | `a`, the start from standing, for the first skill of a combo and after a wait. Else the start that the way out of the skill before leads to. In a loop the first skill of each later pass begins from the way out of the last skill |
-| A use followed by a skill | plays to its way out into that skill: `after_hits` when there is one, else `both`, else `early`. A way out after the last piece takes the time to the end: the frame of the waiting pose is not in the file. **Not built yet** ([decision 0067](decisions/0067-leaving-a-skill-after-some-of-its-hits.md)): a use may land any number of hits from its first way out on, and the combo decides; until then a pair such as Half Moon Slash into Halo counts 2 hits where the game did 1 (owner, 2026-12-26) |
+| A use followed by a skill | plays to its way out into that skill: `after_hits` when there is one, else `both`, else `early`. A way out after the last piece takes the time to the end: the frame of the waiting pose is not in the file. This is a step with no number of hits, as every step the user adds |
+| A use left after some of its hits | a step with a number, such as `2157:1` ([decision 0067](decisions/0067-leaving-a-skill-after-some-of-its-hits.md)), plays to the first way out into the next skill at which exactly that many hits have landed: `early`, one of `between`, `both` or `after_hits`. Attacks at most 2 file frames apart land together and have one way out. A number the next skill does not allow counts as no number. The cooldown is the same, and starts with the use, however many hits land. A buff that an attack gives needs that attack; the others need no hit. In the app: `earlyWays` of `src/data/gameMethod.ts` |
+| A use left with 0 hits by its number | takes at least 5 frames of 1/60 s (`LEAST_WITH_NO_HIT`; the owner has not settled the number). A step with no number whose only way out is before any hit takes the time of the file, as before |
+| Skills with `hits_under` or `summons` | are never left early by a number: the file does not say when their hits land |
 | A use before a wait, or the last one | plays every piece to its `end` |
 | No way out into the next skill | the Exit check fails: "Prime: Purge III cannot follow Sand Tornado". The files give no way from a skill into itself, so the same skill twice in a row breaks |
 | A way out with `unsure` | allowed, and counted as "not sure" (decision 0048, point 4) |
@@ -549,11 +552,18 @@ C1 in damage, 2220 AP on Hermesia Castle: `95917.14 / 100 × 245 × 1.5775 =
 370708` a second, 4058083 over one pass.
 
 Why C1 is lower than with the footage data (110404 at 43%, 9.162 s): a skill
-lands every hit before the next one starts, until
-[decision 0067](decisions/0067-leaving-a-skill-after-some-of-its-hits.md) is
-built, so "Beheading, first hit" is the whole skill and Shadow Slash does both hits in 32
-frames in place of 9; and the plain time rule makes Blade Spin 5 to 8 frames
-slower than footage ([`check-ninja.md`](../docs/research/game-files/check-ninja.md)).
+whose step has no number of hits lands all of them before the next one starts
+([decision 0067](decisions/0067-leaving-a-skill-after-some-of-its-hits.md)),
+and the steps of C1 have none. So "Beheading, first hit" is the whole skill and
+Shadow Slash does both hits in 32 frames in place of 9; and the plain time rule
+makes Blade Spin 5 to 8 frames slower than footage
+([`check-ninja.md`](../docs/research/game-files/check-ninja.md)).
+
+A skill left early, Kunoichi Awakening, `computed` with the app: Half Moon Slash
+(2157) into Halo (2128) lands 2 hits; `2157:1 2128` lands 1, 2781%. It always
+crits here, `min(1, 0.50 + 0.63) = 1`, so as the first step it does
+`2781 × 2.795 = 7772.9`. Absolute: Shadow Slash (3123) into Absolute: Heart Aiming
+(3114) lands 2 hits, 3296%; `3123:1 3114` lands 1, 1648%, half the damage.
 
 ## Worked examples
 

@@ -18,6 +18,8 @@ speed are stored; times are worked out from them.
 
 A cut is [piece, frame, start of the other skill, attacks landed]; a fifth value
 lists conditions that could not be judged, when no way without one exists.
+The cuts into a skill are "early", the first way out, "after_hits", the first after every attack has landed, and
+"between", a list: the first one after each group of attacks in the middle (`groups_of`; decision 0067, point 8).
 Hits are checked line by line: line n of an attack is the n-th different
 damage percentage of the tooltip (docs/research/game-files/effects.md).
 
@@ -639,6 +641,21 @@ tooltip_hits = lambda n: sum(hit * times for _, hit, _, times in damage_lines(n)
 tooltip_most = lambda n: sum(most for _, _, most, _ in damage_lines(n)) if n not in LENT else sum(most for _, _, most in lent_lines(n))  # noqa: E731
 
 
+def groups_of(pieces, own):
+    """The attacks landed after each group of a route, in order. Attacks at most 2 frames apart land together (decision 0067, point 3)."""
+    at, out, before, count = 0.0, [], None, 0
+    for p, state in zip(pieces, states(tuple(pieces), own)):
+        for h in sorted(landing(p, own, state), key=lambda h: h["frame"]):
+            if h["frame"] > last_frame(p):
+                continue
+            now = at + h["frame"] - p.start
+            if before is not None and now - before > 2 + 1e-6:
+                out.append(count)
+            before, count = now, count + 1
+        at += last_frame(p) - p.start
+    return [*out, count] if count else []
+
+
 def factors(n):
     """How many times the lent damage each hit does, in the order of the tooltip's lines; {} when the skill has its own."""
     each = [f for f, count, _ in lent_lines(n) for _ in range(count)] if n in LENT else []
@@ -950,18 +967,32 @@ for spec, numbers in specs.items():
             "starts": {},
         }
     # 2. Pieces of every start that can be reached, and where each is cut.
+    def as_cut(way):
+        return [way[1], round(way[2], 2), way[3], way[4]] + ([sorted(set(way[5]))] if way[5] else [])
+
     def cuts_of(n, pieces, own=None):
         PLAYER["begins"] = begins.get(n, {})
         own, cuts = own or numbers_of(n), {}
+        groups = groups_of(pieces, own)
         for other in damaging:
             if other == n:
                 continue
-            for key, wanted in (("early", 0), ("after_hits", None)):
-                way = next_skill(chart, pieces, as_played(other), first_piece(other) if other in quick_only else None, CLASS, 0.0, 0.0, wanted, own, doubts)
-                if way:
-                    cuts.setdefault(other, {})[key] = [way[1], round(way[2], 2), way[3], way[4]] + ([sorted(set(way[5]))] if way[5] else [])
-                    if way[3] not in data[other]["starts"]:
-                        data[other]["starts"][way[3]] = None
+            way_into = lambda wanted: next_skill(chart, pieces, as_played(other), first_piece(other) if other in quick_only else None, CLASS, 0.0, 0.0, wanted, own, doubts)  # noqa: E731,B023
+            ways = {key: way for key, wanted in (("early", 0), ("after_hits", None)) if (way := way_into(wanted))}
+            if not ways:
+                continue
+            cuts[other] = {key: as_cut(way) for key, way in ways.items()}
+            # Left after some of its attacks: only at the end of a group, and each number once.
+            landed, between = {way[4] for way in ways.values()}, []
+            for wanted in groups[:-1]:
+                if wanted > ways["early"][4] and (way := way_into(wanted)) and way[4] in groups and way[4] not in landed:
+                    landed.add(way[4])
+                    between.append(way)
+            if between:
+                cuts[other]["between"] = [as_cut(way) for way in between]
+            for way in (*ways.values(), *between):
+                if way[3] not in data[other]["starts"]:
+                    data[other]["starts"][way[3]] = None
         return cuts
 
     def pieces_data(n, pieces):
@@ -1225,7 +1256,8 @@ for data in result["specs"].values():
         ids = {}
         name_piece = lambda x: ids.setdefault(x, str(len(ids) + 1))  # noqa: E731
         shown = {}
-        letter = lambda all_cuts: {m: {k: [v[0], v[1], letters.get((m, v[2]), "a"), *v[3:]] for k, v in c.items()} for m, c in all_cuts.items()}  # noqa: E731
+        named = lambda m, v: [v[0], v[1], letters.get((m, v[2]), "a"), *v[3:]]  # noqa: E731
+        letter = lambda all_cuts: {m: {k: [named(m, x) for x in v] if k == "between" else named(m, v) for k, v in c.items()} for m, c in all_cuts.items()}  # noqa: E731,B023
         for first, start in d["starts"].items():
             for p in start["pieces"]:
                 p["id"] = name_piece(p.pop("name"))
