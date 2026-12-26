@@ -33,13 +33,15 @@ import {
   DEFAULT_EXCLUSIONS,
   exclude,
   excludedSkills,
+  notLearned,
   suggestAgain,
   type Exclusions,
 } from '../../data/comboSearch.ts'
 import { effectsOf } from '../../data/dpsMethod.ts'
 import { DEFAULT_SETTINGS, type GeneratorSettings } from '../../data/generatorKept.ts'
-import { SEARCH, type Suggest } from '../../data/searchWorkers.ts'
+import { SEARCH, type Generate, type Suggest } from '../../data/searchWorkers.ts'
 import { excludedItem, suggestionItem } from '../../data/suggestionView.ts'
+import { useGenerator } from '../../data/useGenerator.ts'
 import { useSuggestions, type SuggestRequest } from '../../data/useSuggestions.ts'
 import {
   breakMessage,
@@ -93,12 +95,14 @@ import {
   specKey,
   useGameSkills,
   withoutIgnored,
+  type GameChoice,
 } from '../../data/gameSkills.ts'
 import { stepNames, type Parameters as UserParameters } from '../../data/parameters.ts'
 import { sourceFor, type ComboSource } from '../../data/researchData.ts'
 import { useSkillInfo } from '../../data/skillInfo.ts'
 import { classSkills, loadSkillTable, type SkillTable } from '../../data/skillVersions.ts'
 import styles from './BuilderPage.module.scss'
+import { GeneratorTab, type GeneratorAsked } from './GeneratorTab.tsx'
 import { ParametersTab, type TabCombo } from './ParametersTab.tsx'
 
 /** What Undo brings back (decision 0040, point 3). */
@@ -130,8 +134,8 @@ export type BuilderSaving = {
   ) => { from: string } | { notSaved: NotSavedReason }
 }
 
-/** The two tabs of the builder, under the panel with the figures (mock 98). */
-export type BuilderTab = 'combo' | 'parameters'
+/** The tabs of the builder, under the panel with the figures (mocks 98 and 147). */
+export type BuilderTab = 'combo' | 'parameters' | 'generator'
 
 export type BuilderPageProps = {
   /** The combo as it was kept in this browser, opened from a page, or an empty one. */
@@ -161,6 +165,8 @@ export type BuilderPageProps = {
   onSettings?: (settings: GeneratorSettings) => void
   /** Finds what to add next: the app's workers, unless a story gives its own. */
   suggest?: Suggest
+  /** Makes whole combos: the app's workers, unless a story gives its own. */
+  generate?: Generate
   /** Where the ready-made combos and strings are. */
   sources?: readonly ComboSource[]
   /** The table of every skill. */
@@ -169,7 +175,9 @@ export type BuilderPageProps = {
 
 const NO_STEPS: readonly BuildStep[] = []
 const NO_REST: readonly string[] = []
+const NO_PICKS: readonly string[] = []
 const NO_SKILLS: ScoredClass['skills'] = {}
+const NO_CHOICES: readonly GameChoice[] = []
 
 /** What screen readers hear of a Save that is not available (decision 0040, point 6). */
 const SAVE_REASONS: Record<SaveProblem, string> = {
@@ -204,10 +212,10 @@ function builderExtra(
 
 /**
  * The combo builder (decisions 0016, 0039, 0040 and 0058; mocks 5, 20 to
- * 22, 60 to 68, 98, 101, 103 and 112): the panel with the combo's figures,
- * then two tabs. Combo has the steps and their checks, the strings and
+ * 22, 60 to 68, 98, 101, 103, 112 and 147 to 158): the panel with the combo's
+ * figures, then three tabs. Combo has the steps and their checks, the strings and
  * skills that can be added; Parameters has what the user set once for every
- * combo. Undo, Reset combo and Save are in the header. Every figure and
+ * combo; Generator makes whole combos. Undo, Reset combo and Save are in the header. Every figure and
  * every rule comes from `comboBuilder.ts`, worked out with the parameters;
  * this page only keeps the state.
  */
@@ -224,6 +232,7 @@ export function BuilderPage({
   settings: firstSettings = DEFAULT_SETTINGS,
   onSettings,
   suggest = SEARCH.suggest,
+  generate = SEARCH.generate,
   sources,
   loadTable = loadSkillTable,
 }: BuilderPageProps) {
@@ -239,6 +248,8 @@ export function BuilderPage({
   const [justSaved, setJustSaved] = useState(false)
   const [timelineOpen, setTimelineOpen] = useState(firstOpen)
   const [settings, setSettings] = useState(firstSettings)
+  // Here, not in its tab: a search goes on while another tab is open.
+  const generator = useGenerator<GeneratorAsked>(generate)
   // What is left of the sequence of a suggestion after its first skill was added.
   const [rest, setRest] = useState(NO_REST)
   const [naming, setNaming] = useState(false)
@@ -327,6 +338,8 @@ export function BuilderPage({
     [tableSkills],
   )
 
+  const codes = useMemo(() => singles?.map(({ id }) => id) ?? [], [singles])
+
   // A kept step the table does not have starts an empty combo. One opened
   // from a combo keeps every step: it shows what is saved.
   const unknown = useMemo(() => {
@@ -367,6 +380,12 @@ export function BuilderPage({
 
   const picks = useMemo(() => (singles ? [...strings, ...singles] : undefined), [strings, singles])
   const exclusions = settings.excluded[folder] ?? DEFAULT_EXCLUSIONS
+  const learned = settings.picks[folder] ?? NO_PICKS
+  // Without what the picks of the generator leave out: those are not even listed as excluded.
+  const suggestible = useMemo(() => {
+    const out = notLearned(learned, data?.source.choices ?? [])
+    return picks?.filter((pick) => !pick.skills.some((skill) => out.has(skill)))
+  }, [picks, learned, data])
   // The steps after a break are grey. A last skill that cannot end a combo is so only until one follows.
   const grey =
     result?.break !== undefined &&
@@ -377,16 +396,16 @@ export function BuilderPage({
     tab === 'combo' && settings.suggestions && !kept.loop && !grey && apart.length === 0
   const request: SuggestRequest | undefined = useMemo(
     () =>
-      asks && data && picks
+      asks && data && suggestible
         ? {
             of: { class: kept.class, spec: kept.spec },
             input: {
               steps,
-              picks,
+              picks: suggestible,
               rest,
               waits: kept.waits,
               style: settings.style,
-              excluded: new Set(excludedSkills(exclusions, picks.map(({ id }) => id), data)),
+              excluded: new Set(excludedSkills(exclusions, suggestible.map(({ id }) => id), data)),
               data,
               options,
             },
@@ -395,7 +414,7 @@ export function BuilderPage({
     [
       asks,
       data,
-      picks,
+      suggestible,
       kept.class,
       kept.spec,
       kept.waits,
@@ -553,6 +572,12 @@ export function BuilderPage({
     change(snapshot({ steps: addSkills(steps, all) }), `${all.length} skills added`, selected)
   }
 
+  /** "Use this combo": its steps as they were found, with their waits. One Undo brings the old ones back. */
+  function takeGenerated(next: readonly BuildStep[]) {
+    const waits = kept.waits || next.some(({ wait }) => wait)
+    change(snapshot({ steps: next, waits }), 'The generated combo is in the builder', undefined, false)
+  }
+
   function move(from: number, to: number) {
     if (to < 0 || to >= steps.length || from === to) return
     const name = nameOf(steps[from].skill)
@@ -608,6 +633,7 @@ export function BuilderPage({
     setHistory([])
     setSelected(undefined)
     setRest(NO_REST)
+    generator.clear()
     setNotice(undefined)
     setJustSaved(false)
     setNotSaved(undefined)
@@ -915,9 +941,12 @@ export function BuilderPage({
             ) : nothingToSave ? (
               <Button kind="unavailable">{saveLabel}</Button>
             ) : (
-              <Button kind="main" onClick={pressSave}>
-                {saveLabel}
-              </Button>
+              // The main button of the Generator tab is "Generate combo" (mock 147).
+              <span className={tab === 'generator' ? styles.asWideAsMain : styles.asIs}>
+                <Button kind={tab === 'generator' ? 'other' : 'main'} onClick={pressSave}>
+                  {saveLabel}
+                </Button>
+              </span>
             )}
           </>
         }
@@ -956,7 +985,7 @@ export function BuilderPage({
           <Tabs
             label="Combo builder"
             current={tab}
-            onChange={(id) => onTab(id === 'parameters' ? 'parameters' : 'combo')}
+            onChange={(id) => onTab(id as BuilderTab)}
             tabs={[
               { id: 'combo', label: 'Combo', content: comboTab },
               {
@@ -969,6 +998,32 @@ export function BuilderPage({
                     of={of}
                     combo={tabCombo}
                     icon={addOnIcon}
+                  />
+                ),
+              },
+              {
+                id: 'generator',
+                label: 'Generator',
+                content: (
+                  <GeneratorTab
+                    of={kept}
+                    scoredAs={of}
+                    skills={skills}
+                    data={data}
+                    loading={!skills || (!data && hasGameSkills(kept))}
+                    choices={game?.choices ?? NO_CHOICES}
+                    codes={codes}
+                    steps={steps}
+                    scored={scored}
+                    grey={grey}
+                    loop={kept.loop}
+                    waits={kept.waits}
+                    parameters={parameters}
+                    extra={extra}
+                    settings={settings}
+                    onSettings={changeSettings}
+                    search={generator}
+                    onUse={takeGenerated}
                   />
                 ),
               },

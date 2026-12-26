@@ -60,6 +60,10 @@
   color: var(--color-quiet-text);
   font-size: var(--text-14);
 
+  @include phone {
+    padding-right: calc(var(--width-suggestion-more-phone) + var(--line-1));
+  }
+
   > :first-child {
     flex: 1;
   }
@@ -266,6 +270,11 @@
   background: none;
   color: var(--color-text);
   cursor: pointer;
+
+  // Easier to press beside a row that adds a skill.
+  @include phone {
+    width: var(--width-suggestion-more-phone);
+  }
 }
 
 .caret {
@@ -305,6 +314,10 @@
 
   > .add {
     flex-basis: calc(100% - var(--height-pressable));
+
+    @include phone {
+      flex-basis: calc(100% - var(--width-suggestion-more-phone));
+    }
   }
 
   > .details {

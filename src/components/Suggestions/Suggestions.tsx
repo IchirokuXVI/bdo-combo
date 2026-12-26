@@ -1,6 +1,7 @@
 import { CaretDownIcon, CaretUpIcon } from '@phosphor-icons/react'
 import { useRef, useState } from 'react'
 import type { Style } from '../../data/comboSearch.ts'
+import { STYLES } from '../../data/generatorView.ts'
 import { Button } from '../Button/Button.tsx'
 import { Disclosure } from '../Disclosure/Disclosure.tsx'
 import { SelectField } from '../SelectField/SelectField.tsx'
@@ -46,11 +47,6 @@ export type SuggestionsProps = {
   onSuggestAgain: (id: string) => void
 }
 
-const STYLE_OPTIONS: readonly { value: Style; label: string }[] = [
-  { value: 'most-damage', label: 'Most damage' },
-  { value: 'flow', label: 'Flow sequences' },
-  { value: 'low-apm', label: 'Low APM' },
-]
 const ROWS = 5
 
 /**
@@ -126,7 +122,7 @@ export function Suggestions({
           <SelectField
             label="Style"
             beside="always"
-            options={STYLE_OPTIONS}
+            options={STYLES}
             value={style}
             onChange={(value) => onStyle(value as Style)}
           />

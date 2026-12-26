@@ -1,0 +1,179 @@
+@use '../../styles/mixins' as *;
+
+.panel {
+  // Two lines of a text of 14 px, in every state.
+  --height-help: calc(2 * 1.35 * var(--text-14));
+
+  padding: var(--space-24);
+  border-radius: var(--corner-panel);
+  background: var(--color-panel);
+
+  @include phone {
+    padding: var(--space-16);
+  }
+}
+
+.settings {
+  display: grid;
+  grid-template-columns:
+    var(--width-generator-style) var(--width-generator-start)
+    minmax(0, 1fr) var(--width-generator-style);
+  gap: var(--space-12) var(--space-24);
+
+  // Between a phone and a wide page: two settings a row.
+  @media (max-width: 1100px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include phone {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.setting {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+// As the label of a field.
+.label {
+  font-size: var(--text-14);
+  font-weight: var(--weight-500);
+}
+
+.help {
+  height: var(--height-help);
+  margin: 0;
+  overflow: hidden;
+  color: var(--color-quiet-text);
+  font-size: var(--text-14);
+  line-height: 1.35;
+
+  // One line is enough for all but the way to end.
+  @include phone {
+    height: calc(1.35 * var(--text-14));
+  }
+}
+
+.long {
+  @include phone {
+    height: var(--height-help);
+  }
+}
+
+.end {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: var(--space-8);
+
+  @include phone {
+    grid-template-columns: minmax(0, 1fr) var(--width-generator-value-phone);
+
+    // The name of a monster needs more room than a number.
+    &:has(> :nth-child(2) [role='combobox']) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  margin-top: var(--space-12);
+  padding-top: var(--space-16);
+  border-top: var(--line-1) solid var(--color-line);
+
+  // The button, then what is said, in the same room whatever it is.
+  @include phone {
+    position: relative;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-12);
+    margin-top: var(--space-16);
+    padding-top: 0;
+    border-top: 0;
+  }
+}
+
+.message {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-16);
+  min-width: 0;
+  height: var(--height-pressable);
+  outline: none;
+  font-size: var(--text-14);
+  line-height: 1.35;
+
+  strong {
+    font-weight: var(--weight-600);
+  }
+
+  @include phone {
+    flex: none;
+    align-items: flex-start;
+    height: var(--height-generator-message-phone);
+  }
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+}
+
+.icon {
+  flex: none;
+  width: var(--icon-control);
+  height: var(--icon-control);
+
+  @include phone {
+    margin-top: var(--line-2);
+  }
+}
+
+.quiet {
+  color: var(--color-quiet-text);
+}
+
+.progress {
+  height: var(--height-progress);
+  margin-top: var(--space-8);
+  overflow: hidden;
+  border-radius: var(--corner-icon);
+  background: var(--color-line);
+
+  > div {
+    height: 100%;
+    background: var(--color-text);
+  }
+}
+
+.generate {
+  display: grid;
+  flex: none;
+  width: var(--width-generator-button);
+
+  @include phone {
+    order: -1;
+    width: auto;
+  }
+}
+
+// On a phone the combos are under the window's edge: a way to them, at the
+// end of the room of the message.
+.see {
+  display: none;
+
+  @include phone {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: grid;
+  }
+}

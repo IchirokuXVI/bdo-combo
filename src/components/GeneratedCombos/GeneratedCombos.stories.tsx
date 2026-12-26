@@ -1,0 +1,68 @@
+import { expect, fn } from 'storybook/test'
+import preview from '../../../.storybook/preview'
+import type { GeneratedItem } from '../../data/generatorView.ts'
+import { skillIcon } from '../../data/icons.ts'
+import { GeneratedCombos } from './GeneratedCombos.tsx'
+
+const icon = (code: string) => ({ code, src: skillIcon(code), name: code })
+
+/** Mock 148: a combo of Succession Ninja. */
+const item = (dps: string, codes: string, more: Partial<GeneratedItem> = {}): GeneratedItem => ({
+  figures: [
+    { label: 'DPS (%/s)', value: dps },
+    { label: 'Duration', value: '9.90 s' },
+    { label: 'Skills a second', value: '2.2' },
+    { label: 'Damage of one pass', value: '2,423,131' },
+    { label: 'Attack speed needed', value: '10% to 53%' },
+  ],
+  skills: codes.split(' ').map(icon),
+  learn: [icon('MD'), icon('DC'), icon('GC')],
+  about: `${codes.split(' ').length} skills. Learn Moon Dive, Decapitation, Ghost Claw.`,
+  summary: `${dps} %/s, 9.90 s, attack speed 10% to 53%`,
+  used: false,
+  ...more,
+})
+const SKILLS = 'BH SF GC FC SS SM M FB CT DC RR EM ST FC BM SF HA SS MD M SM CT'
+const ITEMS = [item('124,150', SKILLS), item('123,797', `${SKILLS} EM`), item('123,787', SKILLS)]
+const LINE = 'Most damage, ends after 10 s, Magaia Temple, 2,220 AP'
+
+const meta = preview.meta({
+  component: GeneratedCombos,
+  parameters: { layout: 'padded' },
+  args: { items: ITEMS, line: LINE, onDetails: fn(), onUse: fn() },
+})
+
+/** Mock 147. */
+export const BeforeASearch = meta.story({ args: { items: undefined, line: undefined } })
+
+/** Mock 148: each button tells which combo it is for. */
+export const Found = meta.story({
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Details of combo 2' }))
+    await expect(args.onDetails).toHaveBeenCalledWith(1)
+    await userEvent.click(canvas.getByRole('button', { name: 'Use this combo: combo 3' }))
+    await expect(args.onUse).toHaveBeenCalledWith(2)
+  },
+})
+
+/** Mock 151: those of the search before, while a new one runs. */
+export const Stale = meta.story({ args: { stale: true } })
+
+/** Mock 151: one of 66 skills, whose others are counted, is in the builder; there is no other. */
+export const OneLongCombo = meta.story({
+  args: {
+    items: [
+      item('87,332', `${SKILLS} ${SKILLS} ${SKILLS}`, {
+        used: true,
+        about:
+          "6 Flow skills. Gives up about 2% of the DPS of Most damage. 66 skills. Learn Sage's Rage, Lightning Spear, Meteor Shower: Focus, Earthquake: Destruction, Equilibrium Break, Voltaic Pulse, Fireball Explosion: Areal, Voltaic Discharge: Focus, Frigid Fog: Control, Residual Lightning: High Voltage.",
+      }),
+    ],
+  },
+})
+
+/** Mock 153. */
+export const Phone = meta.story({
+  globals: { viewport: { value: 'phone' } },
+  args: { items: [...ITEMS.slice(0, 1), ...OneLongCombo.input.args!.items!] },
+})

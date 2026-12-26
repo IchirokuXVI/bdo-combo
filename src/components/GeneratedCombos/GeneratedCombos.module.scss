@@ -1,0 +1,204 @@
+@use '../../styles/mixins' as *;
+
+.heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  min-height: var(--height-pressable);
+  margin-bottom: var(--space-8);
+
+  @include phone {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: var(--space-4);
+    // The title and two lines under it.
+    min-height: calc(var(--text-22) * 1.2 + var(--space-4) + 2 * 1.35 * var(--text-14));
+  }
+}
+
+.title {
+  @include title-font(var(--text-22));
+  flex: none;
+  margin: 0;
+  line-height: 1.2;
+
+  &:focus-visible {
+    outline: var(--line-2) solid var(--color-text);
+    outline-offset: var(--line-2);
+  }
+}
+
+.line {
+  margin: 0;
+  color: var(--color-quiet-text);
+  font-size: var(--text-14);
+  line-height: 1.35;
+
+  @include phone {
+    min-height: calc(2 * 1.35 * var(--text-14));
+  }
+}
+
+.list {
+  display: grid;
+  gap: var(--space-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.combo,
+.place {
+  box-sizing: border-box;
+  height: var(--height-generated);
+  border-radius: var(--corner-panel);
+
+  @include phone {
+    height: var(--height-generated-phone);
+  }
+}
+
+.place {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-24);
+  border: var(--line-1) dashed var(--color-line);
+  color: var(--color-quiet-text);
+  text-align: center;
+}
+
+.combo {
+  display: grid;
+  grid-template: 'figures buttons' auto 'icons icons' auto 'about about' auto / minmax(0, 1fr) auto;
+  align-content: space-between;
+  gap: 0 var(--space-24);
+  padding: var(--space-16) var(--space-24);
+  outline: none;
+  background: var(--color-panel);
+
+  @include phone {
+    grid-template: 'figures' auto 'icons' auto 'about' auto 'buttons' auto / minmax(0, 1fr);
+    padding: var(--space-16);
+  }
+}
+
+// Of the search before: there, but not to be used.
+.stale {
+  opacity: 0.4;
+}
+
+.figures {
+  display: flex;
+  grid-area: figures;
+  gap: var(--space-32);
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  white-space: nowrap;
+
+  dt {
+    color: var(--color-quiet-text);
+    font-size: var(--text-14);
+    line-height: 1.35;
+  }
+
+  dd {
+    @include title-font(var(--text-28));
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+  }
+
+  // Five figures beside two buttons need a wide page.
+  @media (max-width: 1100px) {
+    gap: var(--space-16);
+
+    dd {
+      font-size: var(--text-22);
+    }
+  }
+
+  // Two rows, also for a combo whose figures need one.
+  @include phone {
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: var(--space-4) var(--space-24);
+    height: calc(2 * (1.35 * var(--text-14) + 1.2 * var(--text-28)) + var(--space-4));
+
+    dd {
+      font-size: var(--text-28);
+    }
+  }
+}
+
+.buttons {
+  display: grid;
+  grid-area: buttons;
+  grid-template-columns: var(--width-generator-details) var(--width-generator-use);
+  align-self: start;
+  gap: var(--space-8);
+  margin-top: var(--space-4);
+
+  @include phone {
+    grid-template-columns: var(--width-generator-value-phone) minmax(0, 1fr);
+    margin-top: 0;
+  }
+}
+
+.icons {
+  --rows: 1;
+
+  display: flex;
+  flex-wrap: wrap;
+  grid-area: icons;
+  align-content: flex-start;
+  gap: var(--space-4);
+  height: calc(var(--rows) * var(--icon-list) + (var(--rows) - 1) * var(--space-4));
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  list-style: none;
+
+  @include phone {
+    --rows: 3;
+  }
+}
+
+.more {
+  display: flex;
+  align-items: center;
+  height: var(--icon-list);
+  color: var(--color-quiet-text);
+  font-size: var(--text-14);
+}
+
+.about {
+  grid-area: about;
+  height: calc(1.35 * var(--text-14));
+  margin: 0;
+  overflow: hidden;
+  color: var(--color-quiet-text);
+  font-size: var(--text-14);
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  @include phone {
+    display: -webkit-box;
+    height: calc(2 * 1.35 * var(--text-14));
+    white-space: normal;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+}
+
+.readerOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

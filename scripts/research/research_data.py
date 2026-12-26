@@ -11,7 +11,7 @@ It also checks the tooltip data of every class, which the scripts here do
 not read (class_skill_data.py writes it):
   docs/research/<class-spec>/skill-tooltips.json
 and the buffs and zones of docs/research/damage/ (buffs.json,
-class-passives.json, zones.json, parameters.json).
+class-passives.json, zones.json, parameters.json, monster-hp.json).
 It checks the skills that take add-ons (addon_skills.py writes it):
   docs/research/damage/addon-skills.json
 It checks our own values over the game's files, and what is written from them
@@ -434,6 +434,28 @@ def parameters_problems():
     return out
 
 
+def monster_hp_problems():
+    """Problems in damage/monster-hp.json (fields: specs/research-data-files.md)."""
+    at = 'damage/monster-hp.json'
+    f = _load(os.path.join(RESEARCH, 'damage', 'monster-hp.json'))
+    out = [f'{at}: no {k!r}' for k in ('checked', 'region', 'patch', 'source') if not f.get(k)]
+    zones = {z['name'] for z in _load(os.path.join(RESEARCH, 'damage', 'parameters.json'))['zones']}
+    seen = set()
+    for m in f['monsters']:
+        where = f"{at}: {m['zone']}, {m['name']}"
+        if not m.get('one') or not m['hp'] > 0:
+            out.append(f'{where}: needs one, and an hp over 0')
+        if (m['zone'], m['name']) in seen:
+            out.append(f'{where}: there twice')
+        seen.add((m['zone'], m['name']))
+    measured = {zone for zone, _ in seen}
+    out += [f'{at}: {z}: not a zone of damage/parameters.json'
+            for z in sorted((measured | set(f['blessing'])) - zones)]
+    out += [f'{at}: {z}: needs a blessing, so its monsters are left out'
+            for z in sorted(measured & set(f['blessing']))]
+    return out
+
+
 def addon_skills_problems():
     """Problems in damage/addon-skills.json (fields: specs/research-data-files.md)."""
     at = 'damage/addon-skills.json'
@@ -478,7 +500,7 @@ def addon_skills_problems():
 
 def damage_problems():
     """Problems in the files of docs/research/damage/."""
-    out = parameters_problems() + addon_skills_problems()
+    out = parameters_problems() + monster_hp_problems() + addon_skills_problems()
     names = ('buffs.json', 'zones.json', 'class-passives.json')
     buffs, zones, passives = files = [_load(os.path.join(RESEARCH, 'damage', f)) for f in names]
     for name, f in zip(names, files):

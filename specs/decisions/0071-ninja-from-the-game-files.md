@@ -29,7 +29,10 @@ overwriting values where necessary", where "class files" are the game files.
    none was needed. For the key input of six skills, whose tooltip line is a
    sentence or leaves a part out, it is `input` in `combos.json`.
 4. Times are not overridden: point 6 of 0056 stands.
-5. `skills.json` and the footage stay as research. The scripts and the tests
+5. What a flow and a cancel are, for the styles of the search, is what they are for
+   every class. This changes the two parts "for Succession Ninja" of point 4 of
+   [0064](0064-suggestions-and-the-combo-generator.md).
+6. `skills.json` and the footage stay as research. The scripts and the tests
    of the method use them; the app does not.
 
 ## Alternatives considered
@@ -48,5 +51,7 @@ overwriting values where necessary", where "class files" are the game files.
   all its hits before the next one until
   [0067](0067-leaving-a-skill-after-some-of-its-hits.md) is built, and Blade
   Spin is 5 to 8 frames slower than in footage.
+- What 0067 says of Succession Ninja, that its times come from footage, no longer
+  holds: it is like the others there too.
 - The combos were searched with footage times. They have not been searched
   again with the files' times.

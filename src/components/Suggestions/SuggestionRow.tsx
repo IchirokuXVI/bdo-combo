@@ -47,7 +47,7 @@ const CLOSE_AFTER_MS = 150
 /**
  * One row of `Suggestions`: a press adds the skill or string. Its details,
  * with the whole sequence and what it adds, open beside it when the pointer
- * rests on it, or with the button at its end; where there is no room beside,
+ * rests on it but not on the button at its end, or with a press of that button; where there is no room beside,
  * as on a phone, only the button opens them, under the row. Escape, a press
  * outside, or the pointer or the focus leaving closes them.
  */
@@ -117,13 +117,8 @@ export function SuggestionRow({
     <li
       ref={rowRef}
       className={`${styles.item} ${open ? styles.open : ''} ${open && !beside ? styles.under : ''}`}
-      onPointerEnter={(event) => {
-        if (event.pointerType !== 'mouse') return
-        after(OPEN_AFTER_MS, () => {
-          // Under the row it would push the others away from the pointer.
-          if (!open && hasRoom()) show()
-        })
-      }}
+      // Open already, they stay while the pointer crosses the button to reach them.
+      onPointerEnter={() => window.clearTimeout(timer.current)}
       onPointerLeave={(event) => {
         if (event.pointerType !== 'mouse') return
         after(CLOSE_AFTER_MS, () => {
@@ -140,6 +135,16 @@ export function SuggestionRow({
         type="button"
         className={`${styles.add} ${item.icons.length > 1 ? styles.many : ''}`}
         onClick={onAdd}
+        onPointerEnter={(event) => {
+          if (event.pointerType !== 'mouse') return
+          after(OPEN_AFTER_MS, () => {
+            // Under the row it would push the others away from the pointer.
+            if (!open && hasRoom()) show()
+          })
+        }}
+        onPointerLeave={() => {
+          if (!open) window.clearTimeout(timer.current)
+        }}
       >
         <span className={styles.icons}>
           {item.icons.map((icon, i) => (

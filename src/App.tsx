@@ -21,6 +21,7 @@ const paths = {
   saved: '/library',
   combo: '/builder',
   parameters: '/builder/parameters',
+  generator: '/builder/generator',
   skills: '/skills',
 } as const
 
@@ -37,7 +38,11 @@ function navbarSections(saved: number): NavbarSection[] {
     },
     {
       ...link('combo', 'Combo builder'),
-      pages: [link('combo', 'Combo'), link('parameters', 'Parameters')],
+      pages: [
+        link('combo', 'Combo'),
+        link('parameters', 'Parameters'),
+        link('generator', 'Generator'),
+      ],
     },
     link('skills', 'Skills'),
   ]
@@ -91,9 +96,10 @@ export default function App() {
         <Route path="/layout/:id" element={<ComboRoute kind="layout" />} />
         <Route path="/library" element={<LibraryRoute />} />
         <Route path="/saved/:id" element={<SavedRoute />} />
-        {/* One route for both tabs: the builder keeps its combo and Undo between them. */}
+        {/* One route for the three tabs: the builder keeps its combo and Undo between them. */}
         <Route path="/builder" element={<BuilderRoute />}>
           <Route path="parameters" element={null} />
+          <Route path="generator" element={null} />
         </Route>
         <Route path="/skills" element={<SkillsRoute />} />
         <Route path="/skills/changes" element={<OurChangesRoute />} />

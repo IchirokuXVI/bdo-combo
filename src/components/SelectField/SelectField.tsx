@@ -340,7 +340,10 @@ export function SelectField({
         onClick={() => choose(index)}
       >
         {content}
+        {/* The spaces are not seen: they part the words for tools that read the text. */}
+        {option.detail && ' '}
         {option.detail && <span className={styles.detail}>{option.detail}</span>}
+        {option.unavailable && ' '}
         {option.unavailable && <span className={styles.detail}>{option.unavailable}</span>}
         {/* In every row, so the list is as wide whichever is chosen. */}
         <CheckIcon className={styles.check} weight="bold" aria-hidden />

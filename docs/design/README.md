@@ -148,10 +148,10 @@ emblem has the smaller size that only the combo builder had.
 
 Screens 144 to 158 are the suggestions of the combo builder and its generator,
 approved by the owner on 2026-12-26. The suggestions (144, 145, 146, 152) are
-built and wait for the owner's acceptance, except what the owner changed later that
+built and wait for the owner's acceptance, with what the owner changed later that
 day: the details open with the pointer on the row but not on the button at its end,
-and on a phone that button is wider. The generator is not built yet; its screens were
-designed again the same day, so that nothing changes height while it is used, and
+and on a phone that button is wider. The generator is built and waits for it too; its
+screens were designed again the same day, so that nothing changes height while it is used, and
 approved with the owner's text for how long a search takes. Screen 144 is the Combo
 tab with the suggestions (point at one to see what follows it), 145 the same
 with one open, 152 the same on a phone. Screens 147 to 150 are the Generator

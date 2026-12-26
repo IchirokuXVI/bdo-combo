@@ -182,6 +182,25 @@ export const OpenedByPointing = meta.story({
   },
 })
 
+/**
+ * The pointer on the button at the end of a row opens nothing; on details that
+ * are open already it leaves them open, since it is on the way to them.
+ */
+export const PointerOnTheButton = meta.story({
+  play: async ({ canvas, userEvent }) => {
+    const button = canvas.getByRole('button', { name: 'Show what follows Decapitation' })
+    await userEvent.hover(button)
+    await new Promise((done) => setTimeout(done, 500))
+    await expect(canvas.queryByRole('group', { name: 'Details of Decapitation' })).toBeNull()
+
+    await userEvent.hover(canvas.getByRole('button', { name: /^Add Decapitation/ }))
+    const details = await canvas.findByRole('group', { name: 'Details of Decapitation' })
+    await userEvent.hover(button)
+    await new Promise((done) => setTimeout(done, 300))
+    await expect(details).toBeVisible()
+  },
+})
+
 /** An empty combo: what to start it with, strings too. */
 export const StartOfACombo = meta.story({
   args: {

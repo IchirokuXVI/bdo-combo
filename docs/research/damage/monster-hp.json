@@ -1,0 +1,27 @@
+{
+  "checked": "2026-12-26",
+  "region": "NA/EU",
+  "patch": "live as of 2026-12-24",
+  "source": "zone-monsters.md, \"From the analyzer\": public videos with Marni's Combat Analyzer",
+  "monsters": [
+    { "zone": "Orbita Castle", "name": "Normal monsters", "one": "a normal monster", "hp": 2300000, "average": "the normal monsters" },
+    { "zone": "Orbita Castle", "name": "Titan", "one": "Titan", "hp": 18000000 },
+    { "zone": "Orbita Castle", "name": "Gravekeeper Golem", "one": "a Gravekeeper Golem", "hp": 7000000, "less_sure": true },
+    { "zone": "Nymphamare Castle", "name": "Coral Nagas", "one": "a Coral Naga", "hp": 1930000, "average": "a pack" },
+    { "zone": "Tenebraum Castle", "name": "Remnants", "one": "a Remnant", "hp": 2150000, "average": "the three kinds" },
+    { "zone": "Tenebraum Castle", "name": "Manticore", "one": "a Manticore", "hp": 9000000, "less_sure": true },
+    { "zone": "Jade Starlight Forest", "name": "Any monster", "one": "a monster", "hp": 830000, "average": "every monster, elites too" },
+    { "zone": "Sycraia Abyssal Ruins (Lower)", "name": "Any monster", "one": "a monster", "hp": 1300000, "average": "every monster, towers too" },
+    { "zone": "Zephyros Castle", "name": "Thebe", "one": "Thebe", "hp": 2550000 },
+    { "zone": "Zephyros Castle", "name": "Shadow Knights and Priests", "one": "a Shadow Knight or Priest", "hp": 2100000, "average": "both", "less_sure": true },
+    { "zone": "Gavinya Coastal Cliff", "name": "Rock and Boulder Golems", "one": "a Rock or Boulder Golem", "hp": 1800000, "average": "both" },
+    { "zone": "Gavinya Coastal Cliff", "name": "Sulfur Volcano Golem", "one": "a Sulfur Volcano Golem", "hp": 35000000 },
+    { "zone": "Aphrodon Temple", "name": "Normal monsters", "one": "a normal monster", "hp": 2100000, "average": "a pack" },
+    { "zone": "Aphrodon Temple", "name": "Weak monsters", "one": "a weak monster", "hp": 200000 },
+    { "zone": "Hermesia Castle", "name": "Normal monsters", "one": "a normal monster", "hp": 2450000, "average": "a pack" },
+    { "zone": "Hermesia Castle", "name": "Markthanan's Daughter", "one": "Markthanan's Daughter", "hp": 10500000 },
+    { "zone": "Magaia Temple", "name": "Sinners", "one": "a Sinner", "hp": 2480000, "average": "a pack" },
+    { "zone": "Magaia Temple", "name": "Priest of the End", "one": "Priest of the End", "hp": 20600000 }
+  ],
+  "blessing": ["Aresion Temple", "Scales of Judgment", "Event Horizon"]
+}

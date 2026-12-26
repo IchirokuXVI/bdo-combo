@@ -7,19 +7,41 @@ import { DEFAULT_EXCLUSIONS, STYLE_WORTH, type Exclusions, type Style } from './
 /** Local storage. One entry: with two tabs, the last change wins. */
 const KEY = 'bdo-combo:generator'
 
+/** Where a generated combo starts, and the ways it can end (decision 0064, points 2 and 3). */
+export type StartFrom = 'nothing' | 'builder'
+export type EndKind = 'time' | 'damage' | 'monster'
+
+/** What was chosen for "End the combo". Each way keeps its own value, the numbers as typed. */
+export type EndSetting = {
+  kind: EndKind
+  seconds: string
+  damage: string
+  /** The name of a monster; one the zone does not have counts as its first. */
+  monster: string
+}
+
 export type GeneratorSettings = {
   style: Style
+  start: StartFrom
+  end: EndSetting
   /** Whether the block "Suggestions" is open, for every class. */
   suggestions: boolean
   /** By the folder of the class and spec, such as `ninja-succession`. */
   excluded: Readonly<Record<string, Exclusions>>
+  /** The skills picked of those that cannot be learned together (decision 0066, point 5), by the same folder. */
+  picks: Readonly<Record<string, readonly string[]>>
 }
 
 export const DEFAULT_SETTINGS: GeneratorSettings = {
   style: 'most-damage',
+  start: 'nothing',
+  end: { kind: 'time', seconds: '10', damage: '2,000,000', monster: '' },
   suggestions: true,
   excluded: {},
+  picks: {},
 }
+
+const ENDS: readonly unknown[] = ['time', 'damage', 'monster'] satisfies EndKind[]
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value)
@@ -41,6 +63,21 @@ function readExclusions(value: Record<string, unknown>): Exclusions {
   }
 }
 
+function readEnd(value: unknown): EndSetting {
+  const { end } = DEFAULT_SETTINGS
+  if (!isRecord(value)) return end
+  const text = (key: 'seconds' | 'damage' | 'monster') => {
+    const kept = value[key]
+    return typeof kept === 'string' ? kept : end[key]
+  }
+  return {
+    kind: ENDS.includes(value.kind) ? (value.kind as EndKind) : end.kind,
+    seconds: text('seconds'),
+    damage: text('damage'),
+    monster: text('monster'),
+  }
+}
+
 /** The kept settings. Each part that cannot be read falls back alone to its default. */
 export function readSettings(): GeneratorSettings {
   let stored: unknown
@@ -50,17 +87,22 @@ export function readSettings(): GeneratorSettings {
     return DEFAULT_SETTINGS
   }
   if (!isRecord(stored)) return DEFAULT_SETTINGS
-  const { style, suggestions, excluded } = stored
+  const { style, start, end, suggestions, excluded, picks } = stored
   return {
     style:
       typeof style === 'string' && Object.hasOwn(STYLE_WORTH, style)
         ? (style as Style)
         : DEFAULT_SETTINGS.style,
+    start: start === 'builder' ? 'builder' : DEFAULT_SETTINGS.start,
+    end: readEnd(end),
     suggestions: suggestions !== false,
     excluded: Object.fromEntries(
       Object.entries(isRecord(excluded) ? excluded : {}).flatMap(([folder, one]) =>
         isRecord(one) ? [[folder, readExclusions(one)]] : [],
       ),
+    ),
+    picks: Object.fromEntries(
+      Object.entries(isRecord(picks) ? picks : {}).map(([folder, one]) => [folder, readIds(one)]),
     ),
   }
 }

@@ -850,3 +850,31 @@ export const suggestAgain = (kept: Exclusions, id: string): Exclusions => ({
   added: kept.added.filter((one) => one !== id),
   removed: [...kept.removed.filter((one) => one !== id), id],
 })
+
+/**
+ * The skills that the picks leave out, each with the picked skill of its
+ * choice (decision 0066, point 5). They are excluded while it is picked,
+ * whatever `Exclusions` says of them.
+ */
+export function notLearned(
+  picks: readonly string[],
+  choices: readonly (readonly string[])[],
+): Map<string, string> {
+  return new Map(
+    choices.flatMap((choice) => {
+      const picked = choice.find((skill) => picks.includes(skill))
+      if (!picked) return []
+      return choice.filter((skill) => skill !== picked).map((skill): [string, string] => [skill, picked])
+    }),
+  )
+}
+
+/** Picks a skill of a choice in place of the others, or takes the pick back when it is picked already. */
+export function pickSkill(
+  picks: readonly string[],
+  skill: string,
+  choice: readonly string[],
+): string[] {
+  const others = picks.filter((one) => !choice.includes(one))
+  return picks.includes(skill) ? others : [...others, skill]
+}

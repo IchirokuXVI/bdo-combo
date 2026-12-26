@@ -1,4 +1,4 @@
-# Research data files: combos.json, skills.json, buffs.json, class-passives.json, zones.json, parameters.json, addon-skills.json, layouts.json, skill-classes.json and skill-tooltips.json
+# Research data files: combos.json, skills.json, buffs.json, class-passives.json, zones.json, parameters.json, monster-hp.json, addon-skills.json, layouts.json, skill-classes.json and skill-tooltips.json
 
 Status: accepted
 Last updated: 2026-12-24
@@ -21,6 +21,7 @@ written (marked **added**). Links are many-to-many:
 | [`../docs/research/damage/class-passives.json`](../docs/research/damage/class-passives.json) | The passives of each class and spec that change a skill's percent: critical hits, special attack damage, attack and casting speed |
 | [`../docs/research/damage/zones.json`](../docs/research/damage/zones.json) | Zones: the monsters' damage reduction, the AP cap, the recommended total AP |
 | [`../docs/research/damage/parameters.json`](../docs/research/damage/parameters.json) | What the Parameters view counts: more zones, items, lightstone sets, add-ons, levels |
+| [`../docs/research/damage/monster-hp.json`](../docs/research/damage/monster-hp.json) | The HP of monsters, measured from public videos |
 | [`../docs/research/damage/addon-skills.json`](../docs/research/damage/addon-skills.json) | The skills that take add-ons, for each class and spec, with their tiers |
 | [`../docs/research/ui-layout/layouts.json`](../docs/research/ui-layout/layouts.json) | Built-in UI layouts of every class, and the links between layouts and combos |
 | [`../docs/research/game-files/overrides.json`](../docs/research/game-files/overrides.json) | Our own values, where the automatic reading did not work out how a skill behaves ([decision 0056](decisions/0056-our-own-values-over-the-game-files.md)) |
@@ -240,6 +241,24 @@ combo is scored without the parameters: `dps_method.py` and the app's tests.
 
 `research_data.py` checks its shape, and that a zone which is in `zones.json` too
 has the same numbers there.
+
+## monster-hp.json
+
+For "When a monster dies" of the combo generator
+([decision 0064](decisions/0064-suggestions-and-the-combo-generator.md), point 3).
+Typed by hand from the table "From the analyzer" of
+[zone-monsters.md](../docs/research/damage/zone-monsters.md), which says how each
+HP was read and how sure it is. A range there is its middle here. The app reads it
+in `src/data/monsters.ts`.
+
+| field | required | values |
+|---|---|---|
+| `monsters` | yes | `zone` (its name in `parameters.json`), `name` (as listed), `one` (one of them, in a sentence: "a Sinner"), `hp` |
+| `average` | when several monsters share the HP | what it is the average of: "a pack", "both" |
+| `less_sure` | no | `true` when the research says so |
+| `blessing` | yes | the zones that need a blessing no figure counts. Their monsters are left out: the time would be about 4 times too long |
+
+`research_data.py` checks its shape and that every zone is in `parameters.json`.
 
 ## addon-skills.json
 

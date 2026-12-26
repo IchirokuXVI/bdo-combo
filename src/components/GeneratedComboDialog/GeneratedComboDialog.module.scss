@@ -1,0 +1,85 @@
+@use '../../styles/mixins' as *;
+
+// What the window leaves under the title and over the buttons: these stay
+// in view while the skills scroll.
+.scroll {
+  max-height: max(var(--height-generated), calc(100dvh - 300px));
+  padding-right: var(--space-8);
+  overflow-y: auto;
+
+  &:focus-visible {
+    outline: var(--line-2) solid var(--color-text);
+    outline-offset: var(--line-2);
+  }
+
+  @include phone {
+    max-height: max(var(--height-generated), calc(100dvh - 244px));
+  }
+}
+
+.heading {
+  @include title-font(var(--text-22));
+  margin: 0 0 var(--space-8);
+  line-height: 1.2;
+}
+
+.learn {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-8) var(--space-12);
+  margin: 0 0 var(--space-24);
+  padding: 0;
+  font-size: var(--text-14);
+  list-style: none;
+
+  > li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    line-height: 1.25;
+  }
+
+  @include phone {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.icon {
+  flex: none;
+  width: var(--icon-field);
+}
+
+.skills {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  > li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-12);
+    box-sizing: border-box;
+    min-height: var(--height-pressable);
+    border-top: var(--line-1) solid var(--color-line);
+  }
+}
+
+.place {
+  flex: none;
+  width: var(--space-24);
+  color: var(--color-quiet-text);
+  font-size: var(--text-14);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.name {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.time {
+  @include title-font(var(--text-18));
+  font-variant-numeric: tabular-nums;
+}
