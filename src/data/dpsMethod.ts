@@ -364,6 +364,8 @@ export type StepResult = {
   gain?: number
   /** When each hit it lands does so, seconds from its start, and how many the skill has. Where the data says it. */
   hits?: { times: readonly number[]; of: number }
+  /** The start the use before it led into. None: from standing. Counted steps only. */
+  from?: string
   damage?: number
   /** Of the combo's damage, 0 to 1. */
   share?: number
@@ -1512,6 +1514,7 @@ function score(
       ...(use.hits && {
         hits: { times: use.hits.times(w.speed).map((time) => time / FRAME_RATE), of: use.hits.of },
       }),
+      ...(w.from !== undefined && { from: w.from }),
       damage: damages[n],
       share: damage ? damages[n] / damage : undefined,
       ...stepBuffs[n],
