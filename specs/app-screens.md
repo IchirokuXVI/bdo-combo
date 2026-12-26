@@ -24,7 +24,7 @@ screen needs. Where a mock and a decision disagree, the decision wins.
 | Combo and layout page | Layout or placeholder, showing every slot and able to zoom and move, its controls and menu; Combo tab and Layout tab; quickslot keys; building a layout; opening the combo in the builder | 0013, 0014, 0015, 0020, 0030, 0037 |
 | Layout on the full screen | The layout and the play controls; the only way to see it on a phone. Also opened from a layout's card, with no play controls | 0013, 0017, 0054 |
 | Library (saved items) | Everything the user saved; filter by class and character; apply layout; create a new layout or combo; the state of the copy in the game's folder; Characters and Backups; the layouts saved in the game | 0012, 0032, 0033, 0034, 0054 |
-| Combo builder | Build a combo or edit an existing one, for any class; Combo tab and Parameters tab | 0013, 0016, 0039, 0040, 0053, 0058, 0059, 0060 |
+| Combo builder | Build a combo or edit an existing one, for any class; Combo tab and Parameters tab; suggestions of what to add next | 0013, 0016, 0039, 0040, 0053, 0058, 0059, 0060, 0064 |
 | Skills | Every skill of a class: damage, effects, frames, cancels, pieces and buffs, with the values we changed marked; and a page with all our changes. See "Skills" | 0047, 0048, 0049, 0056 |
 
 | Dialog | Asks |
@@ -434,6 +434,37 @@ Every time is frames / 60 (`computed`, dps-method.md): the time at
 passives for a class from the game's files. A row does not follow the attack
 speed the combo has where the skill would go; the selected step's "Takes"
 does.
+
+### Suggestions
+
+What to add next, on the Combo tab, between the combo and the lists. What is
+suggested, the styles and the excluded skills are in
+[decision 0064](decisions/0064-suggestions-and-the-combo-generator.md). Mocks
+144 to 146 and 152, approved by the owner on 2026-12-26. Built; the mocks stay
+until the owner accepts the build.
+
+| Part | Detail |
+|---|---|
+| Rows | up to 5. First the best over the next 4 s, or the rest of the sequence the user began; then the best right now, the one that renews the buff that ends first, and the next best. One that is two of these is there once, with both labels: "Best over the next 4 s, and best right now" |
+| A row | its icons and name; in bold why it is there; then facts of the score: "Renews the DP debuff and Melee AP +20", "Adds a wait of 1.4 s". With none of these, its input, or "4 skills" for a string. Then the icons of what follows |
+| "Sequence" and "DPS" | how much longer the whole sequence makes the combo; the DPS of the combo at the end of the 4 s when the sequence is followed. On a phone only the DPS |
+| A press on a row | adds that skill or string only. The rest of its sequence is then first, "Next in the sequence you started", while its skills are added in order, from any list. Another change, or Undo, ends it |
+| Details of a row | each skill with its input and time, what the sequence adds, the DPS the combo then has (the figures the panel shows once it is added), "Add Fatal Blow", "Add all 4" (one change: one Undo takes it back) and "Do not suggest again" |
+| Opening the details | the pointer resting on the row, or the button at its end. Escape, a press outside, or the pointer or the focus leaving closes them; opened with the button, the pointer leaving does not. With no room at the right of the row, as on a phone, only the button opens them, under the row |
+| Excluded skills | "1 excluded skill would be here" opens a list with the cooldown and DPS of each, "Add" and "Suggest again". No line when there is none. "Do not suggest again" on a string excludes that string, not its skills (agent, 2026-12-26) |
+| Height | the same with rows, while it works, and with a message in their place, so the lists under it stay in place ([decision 0063](decisions/0063-builder-side-column-stays.md), point 4). A box with a message is as high as the rows, where mock 146 has a lower one (agent, 2026-12-26) |
+| While it works | "Best right now" is there at once, in the second place; the first says "Looking 4 s ahead" |
+| Closed | "Up to 5 skills or strings to add next". It stays closed for every class |
+| Class from the game's files | "The times of this class are estimates from the game's files, so the order may be wrong." |
+
+| No rows because | Text |
+|---|---|
+| the combo is empty | "Add a first skill", "Suggestions follow what the combo already has." |
+| Loop is on | "Not available with Loop on", "A loop ends where it starts, and suggestions do not plan for that. Turn Loop off to see them." |
+| a skill is grey | "Fix the grey skills first", "Suggestions need the time at which the combo ends." |
+| nothing can follow | "No skill can follow Ghost Claw now", "Everything is on cooldown or excluded. Turn on Allow waits to see what comes next."; the last sentence only while it is off |
+| the class has no times | "No suggestions for this class yet", "Its skills have no times, so the app cannot tell what comes next." While its files are on their way: "Loading the skills of Kunoichi, Awakening" |
+| the search failed | "The suggestions could not be worked out", "Change the combo, or reload the page, to try again." |
 
 ### Which skills a class and spec has
 

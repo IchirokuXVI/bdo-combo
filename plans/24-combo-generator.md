@@ -374,9 +374,9 @@ at once.
 
 ### Part B: suggestions
 
-5. `component-docs`, then the row and the block with their stories, then the
+5. Done on 2026-12-26. `component-docs`, then the row and the block with their stories, then the
    Combo tab. Settings kept in the browser.
-6. Update `app-screens.md` and `saved-data.md`.
+6. Done on 2026-12-26. Update `app-screens.md` and `saved-data.md`.
 
 ### Part C: the generator
 

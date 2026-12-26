@@ -492,8 +492,10 @@ export function suggesterOf(input: SuggestInput): Suggester | undefined {
   let began: number | undefined
   const goesOn = rest.length > 0 && !rest.some((skill) => excluded.has(skill))
   for (const [at, pick] of picks.entries()) {
-    const isOut = pick.skills.some((skill) => excluded.has(skill))
-    if (!pick.skills.every(hasTime) || (isOut && pick.kind === 'string')) continue
+    const holdsOut = pick.skills.some((skill) => excluded.has(skill))
+    // A string that holds an excluded skill is left out whole: that skill has its own place.
+    if (!pick.skills.every(hasTime) || (holdsOut && pick.kind === 'string')) continue
+    const isOut = holdsOut || excluded.has(pick.id)
     if (goesOn && pick.kind === 'skill' && pick.id === rest[0]) {
       const root = nextAll(search, base, rest)
       if (root) {
@@ -670,12 +672,12 @@ export function suggestNext(input: SuggestInput): Suggestions {
   return step.value
 }
 
-/** What is kept of the excluded skills of a class and spec: the list is worked out from it. */
+/** What is kept of the excluded skills and strings of a class and spec: the list is worked out from it. */
 export type Exclusions = {
   /** "Add skills with a cooldown of 60 s or more". */
   byCooldown: boolean
   seconds: number
-  /** The skills the user added, and those the user took out. */
+  /** The skills and strings (by id) the user added, and the skills the user took out. */
   added: readonly string[]
   removed: readonly string[]
 }
@@ -700,3 +702,16 @@ export function excludedSkills(
   })
 }
 
+/** "Do not suggest again". */
+export const exclude = (kept: Exclusions, id: string): Exclusions => ({
+  ...kept,
+  added: [...kept.added.filter((one) => one !== id), id],
+  removed: kept.removed.filter((one) => one !== id),
+})
+
+/** "Suggest again": also a skill that the cooldown leaves out. */
+export const suggestAgain = (kept: Exclusions, id: string): Exclusions => ({
+  ...kept,
+  added: kept.added.filter((one) => one !== id),
+  removed: [...kept.removed.filter((one) => one !== id), id],
+})
