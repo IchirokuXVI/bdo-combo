@@ -14,11 +14,21 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | kind | `state` |
 | built by, how much | each elemental skill leaves a circle of its element (8769) |
 | most, and how long | 2 circles, 10 s each; two close together leave only the newer one |
-| what it changes | using the skill of the next element in its circle makes it "generate": an attack of 1945%, max 5 hits, and an effect (wood into fire: All Special Attack Extra Damage +2%; metal into water: Damage Reduction Rate +10%). The order is wood, fire, earth, metal, water, wood. Every elemental skill also gives All AP +22 for 5 s |
-| used up or runs out | `unverified` whether the circle goes when it generates |
+| what it changes | a skill makes the circle of the element it feeds "generate": wood sets off a fire circle, fire an earth one, earth a metal one, metal a water one, water a wood one. That is an attack of 1945%, max 5 hits, and an effect (wood into fire: All Special Attack Extra Damage +2%; metal into water: Damage Reduction Rate +10%). Every elemental skill also gives All AP +22 for 5 s |
+| used up or runs out | by the files a circle generates once: it attacks for 2.0 s, then goes. A second skill of the right element during that time can start it again, see below |
 | when it does not work | no enemy near the circle, or the wrong element |
 | what the app does today | not counted: a combo gets no circle damage and no AP |
-| source of each value | tooltip of 8769 |
+| source of each value | tooltip of 8769; order and end of a circle: `prsa_summon_awaken.ai` of the installed client |
+
+**How often a circle generates**, by the files (2026-12-26):
+
+- The attack is 5 hits spread over 2.0 s. After it the circle plays its end and is removed. Nothing in the script brings it back.
+- The order "generate" does not check whether the circle is already generating. The forced version, from 8683 Wind Shear, does check it. So a second order during the attack can start it again from its first hit, and the hits not yet done are lost. The end of the circle plays for 3.4 s and has no check either, so an order may still work then. This is our reading of the script, `unverified` in the game.
+- A new circle removes the others within 1200 units, but not one that is generating.
+
+Players see the same: Aidex, one of the authors of combo A, reported it as a bug on 2025-10-08 (S154), with a window of about 1.5 to 2 s after the attack is gone. No official answer was found there. A Discord message of the same player (dated 10.02.25, sent by the owner) gives an order of skills with circles that fire twice, and says the timing is very strict. The owner thinks it is not meant to happen.
+
+For a combo, count **one** attack for each circle. The second one is a trick with strict timing; the 14 "gens" of combo A may include it, `unverified`.
 
 ## Combos
 
@@ -80,8 +90,4 @@ Skills whose largest use in the app is below the sum of their tooltip:
 
 ## Open questions
 
-- Whether a circle can generate more than once.
-
-For the game (a test by the owner):
-
-- Dosa Awakening: stand in one wood circle and use two fire skills: does it generate twice?
+- How many of the 14 circles of combo A are second attacks of the same circle.

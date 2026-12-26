@@ -16,9 +16,9 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | most, and how long | until switched |
 | what it changes | seven skills have one version for each form, with its own number, damage and cooldown: Sundering Roar 7013 (7332% x4, 6 s) in Hexeblood, 7040 (9623% a hit, 10 s) in Dragonblood; also Tip of the Scale 6992 and 7024, Spiteful Soul 6996 and 7028, Savage Decree 6999 and 7031, Storm Piercer 7002 and 7034, Crackling Flame 7008 and 7035, Tectonic Slam 7009 and 7036. Going into a form gives All AP +18 and Attack Speed +15% |
 | used up or runs out | another switch |
-| when it does not work | a skill of the other form cannot be used; whether the two share a cooldown is `unverified` |
+| when it does not work | a skill of the other form cannot be used; and not every skill exists in both forms (the owner). The two versions of a skill do not share a cooldown: each has its own (the owner) |
 | what the app does today | the list of skills has one of each two (the Dragonblood one, but the Hexeblood Tectonic Slam), and does not ask for the form |
-| source of each value | keys in the tooltips ("in Hexeblood", "Switch to Dragonblood when performed"); the rows of the sheet; buffs of groups 2314, 2315, 2322 |
+| source of each value | keys in the tooltips ("in Hexeblood", "Switch to Dragonblood when performed"); the rows of the sheet; the owner, from the game, 2026-12-26; buffs of groups 2314, 2315, 2322 |
 
 ## Combos
 
@@ -68,8 +68,4 @@ Skills whose largest use in the app is below the sum of their tooltip:
 
 ## Open questions
 
-- Whether the two versions of a skill share a cooldown.
-
-For the game (a test by the owner):
-
-- Drakania Awakening: use Sundering Roar in Hexeblood, switch with Legacy, and use it again: is it on cooldown?
+None.

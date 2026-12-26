@@ -9,6 +9,24 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 
 **None.** that changes a combo. Looked at: every passive, every tooltip, and the buffs that a skill asks for in the client. The three jutsu markers (Ghost, Soul, Spirit) are of the Succession. What is left: Concealment (buff group 531), which ends with the first attack, and the shadow clone of 2159 Flow: Pinwheel Fury, which is an ordinary attack of 3725% x8.
 
+### Skills used on cooldown
+
+Measured by the owner on a scarecrow (2026-12-26), damage of one hit in the combat analyzer. "Needs" is the share from which the use is worth its time against the best combo of the generator at 16 s on `main` with #118 (102 924 %/s), `computed`:
+
+| skill | hits | critical off cooldown | critical on cooldown | normal off, on | ratio | needs | worth it |
+|---|---|---|---|---|---|---|---|
+| 2124 Sah Spree of Sonan IV, 3865%, without the last attack | 4 | 541.4 | 254.5 | 231.9, 109.0 | 0.47 | 0.77 | no; it also loses its +50% critical hit rate |
+| 2124 the same, last attack, 6626% | 2 | 928.3 | 436.2 | 397.5, 186.8 | 0.47 | | no |
+| 2127 Wheel of Wrath III, 5022% | 4 | 703.5 | 309.6 | | 0.44 | above 1 | no |
+| 2128 Halo, 4585% | 2 | 642.3 | 256.9 | 275.0, 110.0 | 0.40 | 0.71 | no |
+| 2151 Chain Crash: Sah Chakram, 5656% | 4 | 792.4 | 396.2 | | 0.50 | not in our best combos | no; it also loses its +100% critical hit rate |
+| 2157 Half Moon Slash IV, 2781% | 1 into Halo | 389.6 | 389.6 | 166.8 off | 1 | | loses no damage, only its attack speed buff and WP |
+
+- Half Moon Slash: its tooltip has no "damage reduced during cooldown", and the action files give the use on cooldown the same damage line. The critical 389.6 is of the use on cooldown and is 2781% in full; off cooldown only a normal hit was seen (166.8, also 2781% in full).
+- Half Moon Slash straight into Halo does 1 hit, in both tests, as the class sheet counts. The app lets Halo begin only after both hits (frame 41 of `BT_ARO_ATTACK_L_4Lv`), 0.47 s; the files let it begin from frame 10, and the first hit is at frame 18. So the app has no way to play this cancel.
+- Wheel of Wrath does 4 hits, 20 088%, as the class sheet and the app (since #118) count.
+- Sah Spree of Sonan: with S and LMB held to the end the last attack comes, 2 hits of 6626%, so the whole skill is 6 hits, 28 712%, the sum of its tooltip. The owner's test had one use off cooldown and three on cooldown in a row, all with it. A shorter press gives the first 4 hits only, 15 460%. The files start the last attack (`BT_ARO_Skill_Combo_E`) from frame 20 of the second while LMB is held, without Shift and RMB; the first skills can follow it from its frame 20. That is about 0.26 s more at +47% attack speed for about 43 700% more, near 165 000 %/s (`computed`), above the 102 924 %/s of our best combo. The app has only the 4 hits.
+
 ## Combos
 
 A and B are from the class sheet (S71), by one author; C is from another player.

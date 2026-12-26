@@ -26,12 +26,12 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 |---|---|
 | kind | `cooldown` |
 | built by, how much | 8990 after Sunset Piercer, Bulletstorm, Mayhem, Run 'N Gun, Suppressing Fire, Perfect Storm or Dust Devil: Kaboom |
-| most, and how long | the last skill used |
-| what it changes | that skill is ready again |
+| most, and how long | the last skill used, and only if 8990 comes straight out of its action |
+| what it changes | that skill is ready again: its cooldown goes down by 10 s (20 s for Sunset Piercer), more than it has. During 9043 all seven are ready again |
 | used up or runs out | at once |
-| when it does not work | 8990 on its own cooldown (5 s) |
+| when it does not work | 8990 on its own cooldown (5 s); 8990 used some time later or after another skill: that is a plain reload, which resets nothing (action files, 2026-12-26) |
 | what the app does today | not counted: every skill waits its full cooldown |
-| source of each value | tooltip of 8989 The Good, the Bad, the Ugly |
+| source of each value | tooltip of 8989 The Good, the Bad, the Ugly; the actions named `_Reloaded` in `pwgeaction_noweapon`: each can only be entered from the end of its own skill, and each lowers the cooldown of that skill |
 
 ### Gunslinger's Standoff
 
@@ -111,7 +111,3 @@ Skills whose largest use in the app is below the sum of their tooltip:
 
 - Which kind of ammo our data took for each skill. The sheet's combos A and B are for Regular Ammo by their names; for A it is `unverified`.
 - How much magic Overcharge needs.
-
-For the game (a test by the owner):
-
-- Deadeye: does Switch 'N Load also reset the last skill when it was used some seconds before, with other skills after it?

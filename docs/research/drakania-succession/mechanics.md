@@ -13,7 +13,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 |---|---|
 | kind | `state` |
 | built by, how much | 9 by hits of 6921 Prime: Skewer and 6923 Prime: Abyssal Fang; 6 by 6919 Markthanan's Dominion and 7046 Brimbolt Annihilation; 3 by 7067 Azure Onslaught and 6911 Prime: Brimbolt Raze; 6976 Dragon's Fury (180 s) gives more for 30 s |
-| most, and how long | the most that can be stored is `unverified` |
+| most, and how long | 18 (the owner, from the game, 2026-12-26): 6 uses |
 | what it changes | with 3 or more, 6 skills go at max ion output at once, without the charge: 6900 Brimbolt Strike 14 975% x2 for 7194% x2, 6917 Blazing Strike 14 226% x2 for 6844% x2, 6980 Sundering Claw 13 359% x2 for 7070% x2, 6904 Eviscerate, 6908 Markthanan's Flourish, 6981 Ascent |
 | used up or runs out | 3 for each use |
 | when it does not work | fewer than 3: the skill has to be charged; Skewer and Abyssal Fang store nothing on cooldown |
@@ -66,9 +66,4 @@ Skills whose largest use in the app is below the sum of their tooltip:
 
 ## Open questions
 
-- The most ions that can be stored.
 - A and B are from the Global Lab: the numbers may have changed on the live server.
-
-For the game (a test by the owner):
-
-- Drakania Succession: what is the largest number of ions the shard can show?

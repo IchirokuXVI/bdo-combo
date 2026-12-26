@@ -114,7 +114,3 @@ Skills whose largest use in the app is below the sum of their tooltip:
 
 - How the figures of the "Red" rows of the sheet are made: they are not always a whole number of the tooltip's hits.
 - Whether starting Red Blade uses all three petals.
-
-For the game (a test by the owner):
-
-- Maehwa Succession: does Red Blade ever drop in a normal rotation at a spot, or do Decapitation and Dragon Bite always keep it on?

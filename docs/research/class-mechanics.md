@@ -6,9 +6,9 @@ One page for each of the 58 specs, `<class-spec>/mechanics.md`, holds the values
 
 ## In short
 
-- 107 mechanics in 51 specs; 7 specs have none (Corsair Succession, Kunoichi Awakening, Lahn Awakening, Lahn Succession, Musa Awakening, Valkyrie Awakening, Valkyrie Succession).
-- By kind: `state` 65, `cooldown` 19, `choice` 7, `form` 6, `toggle` 5, `mark` 5.
-- By difficulty: `none` 19, `shared` 25, `own` 14, `unknown` 0.
+- 109 mechanics in 51 specs; 7 specs have none (Corsair Succession, Kunoichi Awakening, Lahn Awakening, Lahn Succession, Musa Awakening, Valkyrie Awakening, Valkyrie Succession).
+- By kind: `state` 65, `cooldown` 19, `choice` 9, `form` 6, `toggle` 5, `mark` 5.
+- By difficulty: `none` 19, `shared` 27, `own` 12, `unknown` 0.
 - 134 combos of players; 2 specs have only one (Dosa Succession, Musa Succession): their pages say what was searched.
 - Many differences are not mechanics but gaps in our data: 48 skills in the combos have no time (nearly all are flows), and 106 skills count 0 damage though their tooltip has some.
 
@@ -37,10 +37,10 @@ One page for each of the 58 specs, `<class-spec>/mechanics.md`, holds the values
 | [Corsair Succession](corsair-succession/mechanics.md) | none | 3 | `none` | no mechanic |
 | [Dark Knight Awakening](dark-knight-awakening/mechanics.md) | Imperious Command `mark` | 2 | `shared` | a mark that some skills put and others explode, for little damage |
 | [Dark Knight Succession](dark-knight-succession/mechanics.md) | Imperious Command `mark` | 2 | `shared` | a mark that some skills put and others explode, for little damage |
-| [Deadeye Ascension](deadeye-ascension/mechanics.md) | Regular Ammo or Marni Rounds `toggle`; Reset by Switch 'N Load `cooldown`; Gunslinger's Standoff `state`; Overcharge `state` | 3 | `own` | two lists of damage for a skill, by the ammo, and a skill that resets the last one used |
+| [Deadeye Ascension](deadeye-ascension/mechanics.md) | Regular Ammo or Marni Rounds `toggle`; Reset by Switch 'N Load `cooldown`; Gunslinger's Standoff `state`; Overcharge `state` | 3 | `own` | two lists of damage for a skill, by the ammo, and a skill that resets the last one used, when it follows at once |
 | [Dosa Awakening](dosa-awakening/mechanics.md) | Elemental Circles `state` | 4 | `own` | what counts is the order of five elements and two circles on the ground: the choice of the next skill depends on the last two |
-| [Dosa Succession](dosa-succession/mechanics.md) | Fog `state`; Warriors of Fog `state` | 1 | `shared` | a level from 1 to 4 that many skills raise; in a loop likely always 4 |
-| [Drakania Awakening](drakania-awakening/mechanics.md) | Hexeblood and Dragonblood `form` | 3 | `own` | two forms with a version of seven skills each; our data hides one of each two |
+| [Dosa Succession](dosa-succession/mechanics.md) | Fog `state`; Warriors of Fog `state` | 1 | `shared` | a level from 1 to 4 that many skills raise; in a loop always 4, and each of them starts its 20 s again |
+| [Drakania Awakening](drakania-awakening/mechanics.md) | Hexeblood and Dragonblood `form` | 3 | `shared` | two forms with a version of seven skills each, every version with a cooldown of its own; our data hides one of each two. The owner finds it easy to handle |
 | [Drakania Succession](drakania-succession/mechanics.md) | Stored ions `state` | 3 | `shared` | a counter that five skills fill and six spend, 3 at a time; the charge falls away, so times change too |
 | [Guardian Awakening](guardian-awakening/mechanics.md) | Flame of the Calling `state` | 2 | `none` | a stack of critical rate that is full after a few skills |
 | [Guardian Succession](guardian-succession/mechanics.md) | Flame of the Calling `state` | 3 | `none` | a stack of critical rate that is full after a few skills |
@@ -50,12 +50,12 @@ One page for each of the 58 specs, `<class-spec>/mechanics.md`, holds the values
 | [Kunoichi Succession](kunoichi-succession/mechanics.md) | Ninjutsu: Ghost, Soul and Spirit `state` | 2 | `shared` | three marks with a time, asked for and ended by two skills |
 | [Lahn Awakening](lahn-awakening/mechanics.md) | none | 2 | `none` | no mechanic |
 | [Lahn Succession](lahn-succession/mechanics.md) | none | 3 | `none` | no mechanic |
-| [Maegu Awakening](maegu-awakening/mechanics.md) | Spiritforged `state`; Twirling Crane `state`; Foxspirit Conduit `state` | 2 | `shared` | one state that every combo keeps on: it may be enough to count its values always |
+| [Maegu Awakening](maegu-awakening/mechanics.md) | Spiritforged `state`; Twirling Crane `state`; Foxspirit Conduit `state` | 2 | `shared` | not a state but a chain: a fan skill that follows an Emberclaw skill, or another such fan skill, without a break is stronger; a combo keeps it on nearly always |
 | [Maegu Succession](maegu-succession/mechanics.md) | Illusory double `state` | 2 | `none` | the only mechanic is a change of place |
 | [Maehwa Awakening](maehwa-awakening/mechanics.md) | General's Might `state` | 3 | `none` | one 180 s buff; the rest is a skill our data misses |
 | [Maehwa Succession](maehwa-succession/mechanics.md) | Red Petals and Red Blade `state`; Tiger Blade `state`; Prime: Blade of Maehwa `state`; Maehwa's Will `cooldown` | 3 | `shared` | a counter to 3 that opens a 30 s state; in a loop it is close to always on |
 | [Musa Awakening](musa-awakening/mechanics.md) | none | 2 | `none` | no mechanic |
-| [Musa Succession](musa-succession/mechanics.md) | Prime: Serene Mind `cooldown` | 1 | `shared` | a buff that lets four skills break their cooldown, at an unknown loss |
+| [Musa Succession](musa-succession/mechanics.md) | Prime: Serene Mind `cooldown` | 1 | `shared` | a buff that lets four skills break their cooldown; Blooming then does 42% of its damage, Blaze and Gale 60% |
 | [Mystic Awakening](mystic-awakening/mechanics.md) | Martial Spirit Shards `state`; Prey Hunt `state` | 2 | `shared` | a counter to 3 (the same as Striker's) that some skills fill and others spend for an extra attack |
 | [Mystic Succession](mystic-succession/mechanics.md) | Martial Spirit Shards `state` | 2 | `shared` | the counter to 3 of Mystic and Striker; here three skills spend it all and more than double |
 | [Ninja Awakening](ninja-awakening/mechanics.md) | Asura `state`; Stances `form` | 3 | `none` | one buff of 30 s in every 180 s; the stances are only ways to go on |
@@ -67,7 +67,7 @@ One page for each of the 58 specs, `<class-spec>/mechanics.md`, holds the values
 | [Sage Awakening](sage-awakening/mechanics.md) | Overcharged `state`; Reset `cooldown` | 2 | `own` | the state changes the time of the next skill, not its damage: it needs times of its own |
 | [Sage Succession](sage-succession/mechanics.md) | Overdrive `state`; Overdrive shortens Reset `cooldown`; Dimensional Power `state` | 2 | `none` | a stack of casting speed that is full after a few skills |
 | [Scholar Ascension](scholar-ascension/mechanics.md) | Alchemic circle `state`; Two weapons `form` | 3 | `none` | one effect that is on nearly always |
-| [Seraph Ascension](seraph-ascension/mechanics.md) | Sacramentum and Purgatum `form`; Unshakable Will `state`; Sacra: Proclamatio `state`; Focus: Crossing Slash `choice` | 3 | `own` | three sets of skills, of which one is open at a time, and a chain that stays open through other skills |
+| [Seraph Ascension](seraph-ascension/mechanics.md) | Sacramentum and Purgatum `form`; Unshakable Will `state`; Sacra: Proclamatio `state`; Focus: Crossing Slash `choice` | 3 | `own` | normal skills always work, and one of two more sets is open at a time; a chain that stays open through other skills |
 | [Shai Talent](shai-talent/mechanics.md) | We're Gonna Win! `toggle`; Go! repeats One-Two-Three `cooldown` | 3 | `shared` | not a state, but one skill used again through its flow: needs the flow's damage and its way back |
 | [Sorceress Awakening](sorceress-awakening/mechanics.md) | Fragments and Shards of Darkness `state`; Grim Reaper `state`; Blades of Darkness `state`; Nightmare and Requiem `state`; Sinister Omen called sooner `cooldown` | 2 | `shared` | a counter that most skills fill and some empty; the number built differs by skill |
 | [Sorceress Succession](sorceress-succession/mechanics.md) | Fragments and Shards of Darkness `state`; Grim Reaper / Abyssal Vanguard `state`; Sinister Omen called sooner `cooldown` | 2 | `shared` | a counter that most skills fill and some empty; the number built differs by skill |
@@ -80,12 +80,12 @@ One page for each of the 58 specs, `<class-spec>/mechanics.md`, holds the values
 | [Warrior Awakening](warrior-awakening/mechanics.md) | Burning Moxie `state`; Executioner `state` | 2 | `none` | speed by the number of enemies, and one buff of 30 s |
 | [Warrior Succession](warrior-succession/mechanics.md) | Warrior's Spirit `cooldown` | 2 | `none` | one extra attack for three skills |
 | [Witch Awakening](witch-awakening/mechanics.md) | Keepers Gorr and Tett `choice` | 2 | `shared` | a spirit that is always out: take the stronger form of five skills always |
-| [Witch Succession](witch-succession/mechanics.md) | Elemental arrows `state`; Elemental Flow `cooldown` | 2 | `shared` | one skill asks what was used just before it |
+| [Witch Succession](witch-succession/mechanics.md) | Elemental arrows `state`; Elemental Flow `cooldown`; One Prime of each pair `choice` | 2 | `shared` | one skill asks what was used just before it; 11 pairs of which a combo may use one skill |
 | [Wizard Awakening](wizard-awakening/mechanics.md) | Keepers Marg and Arne `choice` | 2 | `shared` | a spirit that is always out: take the stronger form of the skills always |
-| [Wizard Succession](wizard-succession/mechanics.md) | Quickened Spell `cooldown` | 2 | `own` | a skill shortens the cooldown of another: the engine must keep cooldowns that change in the middle of a combo, and the search must see them coming |
+| [Wizard Succession](wizard-succession/mechanics.md) | Quickened Spell `cooldown`; One Prime of each pair `choice` | 2 | `own` | 11 pairs of which a combo may use one skill; a skill shortens the cooldown of another: the engine must keep cooldowns that change in the middle of a combo, and the search must see them coming |
 | [Woosa Awakening](woosa-awakening/mechanics.md) | Sari Flowers `mark`; Second Perilous Waltz `cooldown` | 2 | `own` | damage that comes later than the skill, and that a player can prepare before the fight |
 | [Woosa Succession](woosa-succession/mechanics.md) | Storm Clouds `state`; Cloud of Cloudrise `state`; Rain's Thirst `state` | 2 | `own` | helpers on the ground with a place and an end, and one skill whose damage goes on after she has left it |
-| [Wukong Ascension](wukong-ascension/mechanics.md) | Fighting Buddha `form`; Final version of a skill `choice`; Wukong's Hair `state`; Gourd after another skill `state` | 4 | `own` | a form with its own damage for 11 skills, held by an energy that hits fill and skills use |
+| [Wukong Ascension](wukong-ascension/mechanics.md) | Fighting Buddha `form`; Final version of a skill `choice`; Wukong's Hair `state`; Gourd after another skill `state` | 4 | `shared` | a form with its own damage for 11 skills. The owner keeps it on all the time with ease: it may be enough to count its values always |
 
 ## Shapes that come back
 
@@ -99,7 +99,7 @@ Grouped by us, from the pages; the numbers are on them.
 | A helper that adds hits | Corsair Awakening, Nova Succession, Tamer (both), Agent Succession; always out, so a fixed extra may do |
 | Damage that comes later, from the ground or a mark | Woosa (both), Hashashin (both), Ranger Awakening, Dark Knight (both) |
 | A skill that changes a cooldown | Wizard Succession, Deadeye, Berserker Succession, Musa Succession, Agent Awakening, Shai |
-| A choice made before the fight | Witch and Wizard Awakening, Agent (both), Archer, Seraph, Wukong |
+| A choice made before the fight | Witch and Wizard (all four specs), Agent (both), Archer, Seraph, Wukong |
 | What was used just before | Witch Succession, Sage Awakening, Tamer Awakening |
 
 ## Findings about our data
@@ -125,6 +125,7 @@ Rows whose reason is `not known`, or that a person should look at. The first one
 
 | what | why it matters |
 |---|---|
+| Witch and Wizard Succession: our best combos use both skills of two pairs | they can not be played; the figures of both, 131 180 and 81 456 %/s, are too high. Solved since #117 ([decision 0066](../../specs/decisions/0066-skills-that-cannot-be-learned-together.md)): the best at 16 s, with #119 too, are 83 009 and 81 129 %/s |
 | Witch Succession 4978: where 63 036% comes from | the best combo of the spec, 131 180 %/s, the highest of all, rests on it |
 | Tamer Awakening: the skills of the shortsword without a cooldown | our best is over 105 000 %/s, the players' combos in the same engine about 70 000 |
 | Wukong and Drakania Awakening: the skills hidden by `top` | most of the damage of both is missing from the skill list |
@@ -139,26 +140,26 @@ Rows whose reason is `not known`, or that a person should look at. The first one
 
 ## Questions only the game can answer
 
-For the owner, together. Each is a short test.
+For the owner, together. Each is a short test. A question that is answered stays, so that the numbers do not change; the answers are the owner's, from the game.
 
-1. Agent Awakening: let the awakened scythe run out. Does it fall to Lv. 2, or to nothing?
-2. Agent Succession: count the hits of Prime: Hexround: Engage on one monster, with and without Gannicus's Gambit.
-3. Berserker Succession: does Beast Form ever end in your normal rotation?
-4. Corsair Awakening: does each scallywag attack once when called, or go on until it leaves?
-5. Dark Knight: does every hit of Enforcement show the mark's damage, or one for each skill?
-6. Deadeye: does Switch 'N Load also reset the last skill when it was used some seconds before, with other skills after it?
-7. Dosa Awakening: stand in one wood circle and use two fire skills: does it generate twice?
-8. Dosa Succession: in a loop, does the fog stay at level 4?
-9. Drakania Awakening: use Sundering Roar in Hexeblood, switch with Legacy, and use it again: is it on cooldown?
-10. Drakania Succession: what is the largest number of ions the shard can show?
-11. Hashashin: how many levels does a Sand Twister have, and does moving all five into one place always give the highest?
-12. Kunoichi Succession: use Prime: Wheel of Wrath with only one or two jutsu. Does the release come?
-13. Maegu Awakening: which skills put you in Spiritforged, how long does it last, and does one skill of the fans use it up?
+1. Agent Awakening: let the awakened scythe run out. Does it fall to Lv. 2, or to nothing? **Answered**: to nothing (2026-12-26).
+2. Agent Succession: count the hits of Prime: Hexround: Engage on one monster, with and without Gannicus's Gambit. **Answered**: 15 without it, 30 with it (2026-12-26).
+3. Berserker Succession: does Beast Form ever end in your normal rotation? **Answered**: no test needed: it is counted as a buff of 20 s that its skills renew (2026-12-26).
+4. Corsair Awakening: use No Mercy, Scallywags! once next to one monster and stand still: how many hits do the two cannoneers do? **Answered**: 12, a pair each 5 s; the others attack once, and only on the order of a skill (2026-12-26).
+5. Dark Knight: does every hit of Enforcement show the mark's damage, or one for each skill? **Answered**: one skill marks, another explodes it, once (2026-12-26); by the files the mark stays 10 s and its damage comes once a swing.
+6. Deadeye: does Switch 'N Load also reset the last skill when it was used some seconds before, with other skills after it? **Answered** by the files: no, only when it comes straight out of that skill (2026-12-26).
+7. Dosa Awakening: does one circle generate twice? **Answered** by the files and by players (2026-12-26): once, and then it goes; a second skill at the right moment can start it again, likely by mistake of the game. Count one.
+8. Dosa Succession: in a loop, does the fog stay at level 4? **Answered**: yes, and each skill that gives fog starts its 20 s again; the lower levels are much shorter (2026-12-26).
+9. Drakania Awakening: use Sundering Roar in Hexeblood, switch with Legacy, and use it again: is it on cooldown? **Answered**: no, each form has its own version and its own cooldown (2026-12-26).
+10. Drakania Succession: what is the largest number of ions the shard can show? **Answered**: 18 (2026-12-26).
+11. Hashashin: how many levels does a Sand Twister have, and does moving all five into one place always give the highest? **Answered**: 3, and yes (2026-12-26). By the files it is also the best use of them.
+12. Kunoichi Succession: use Prime: Wheel of Wrath with only one or two jutsu. Does the release come? **Answered**: no, only with all three, and it uses all three up, on cooldown too (2026-12-26).
+13. Maegu Awakening: which skills put you in Spiritforged, how long does it last, and does one skill of the fans use it up? **Answered** by the files: any Emberclaw skill; no time and not used up: it lasts as long as the skills follow each other without a break (2026-12-26).
 14. Maegu Awakening: how much more damage does Foxflare Cleave do while Spiritforged?
-15. Maehwa Awakening: under General's Might, does Flow: Moonlight Dash also hit harder?
-16. Maehwa Succession: does Red Blade ever drop in a normal rotation at a spot, or do Decapitation and Dragon Bite always keep it on?
-17. Musa Succession: with Serene Mind on, how much less does Prime: Blooming do on cooldown than off it?
-18. Musa Succession: can two skills be used on cooldown in one Serene Mind, or does the first end it?
+15. Maehwa Awakening: under General's Might, does Flow: Moonlight Dash also hit harder? **Answered** by the files: no (2026-12-26).
+16. Maehwa Succession: does Red Blade ever drop in a normal rotation at a spot, or do Decapitation and Dragon Bite always keep it on? **Answered**: no test needed: it is counted as a buff of 30 s that its skills renew (2026-12-26).
+17. Musa Succession: with Serene Mind on, how much less does Prime: Blooming do on cooldown than off it? **Answered**: it does 42% of its normal damage; Rising Storm: Blaze and Prime: Gale do 60% (2026-12-26).
+18. Musa Succession: can two skills be used on cooldown in one Serene Mind, or does the first end it? **Answered** by the tooltip: the first ends it (2026-12-26).
 19. Mystic: from no shards, how many skills does it take to have 3?
 20. Mystic Awakening: do shards fade when you stop fighting?
 21. Mystic Succession: how many Succession skills in a row until every hit gives a shard?
@@ -170,14 +171,14 @@ For the owner, together. Each is a short test.
 27. Sage Awakening: which skills are visibly faster after Bolt, and does one skill use Overcharged up?
 28. Scholar: does Defense Nullifying Damage +30 show as a number in the fight, and once for each hit?
 29. Seraph: the cooldown of Sacra: and Purga: Judgment of Justice.
-30. Seraph: do skills of the normal form still work during Sacramentum, and with which damage?
+30. Seraph: do skills of the normal form still work during Sacramentum, and with which damage? **Answered**: yes, with their normal damage (2026-12-26). The form adds no stacking buff that we could find; the one that stacks is Unshakable Will, with or without a form.
 31. Shai: after One-Two-Three (part 1) and Go!, can you use One-Two-Three again at full damage, or does it do its cooldown damage?
 32. Sorceress: how many Fragments make one Shard (watch the counter while using one skill)?
 33. Striker: what does Skull Crusher do with 2 shards against 0, on the same training dummy?
 34. Striker Awakening: how long does Echo Spirit stay?
 35. Striker Succession: can Prey Hunt be kept on all the time in a normal rotation?
 36. Tamer Awakening: after Legendary Beast Dance: Echo, can you use Echo again without another of the 8 skills?
-37. Wizard Succession: does Fireball used on cooldown still take 4 s off Meteor Shower?
+37. Wizard Succession: can Lightning (S+F) be used again within its 5 s, and does that use still take 4 s off Voltaic Discharge? This was asked for Fireball and Meteor Shower; the owner could not use skills on cooldown (2026-12-26), and Fireball's tooltip has no line about it. Until the test, we take it that a use on cooldown shortens nothing.
 38. Woosa Awakening: how long does a Sari Flower wait if no enemy comes, and is there a most?
 39. Woosa Succession: with a storm cloud out, how much more does Sagoonja: Plum do than without?
-40. Wukong: from full Do energy, how many empowered skills can you use before the Fighting Buddha state ends?
+40. Wukong: from full Do energy, how many empowered skills can you use before the Fighting Buddha state ends? **Answered**: 20 or more, and C fills half of it or more, so it can always be on (2026-12-26).

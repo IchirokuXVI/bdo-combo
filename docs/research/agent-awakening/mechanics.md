@@ -15,7 +15,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | built by, how much | hits of 9147, 9162, 9164, 9166, 9169 and two Black Spirit skills raise the level by one. 9138 Gannicus's Burden (180 s) awakens at once |
 | most, and how long | Lv. 1 and Lv. 2: 20 s; awakened: 30 s |
 | what it changes | awakened: 9139 To the Gallows 8411% x2 in place of 1502% x2; 9144 Wraith Round fires fully charged at once; 9167 Wraithfire adds the Realm of the Dead; 9141 March of the Dead is ready again. The levels also give max HP +400, +800, +1500 (a plain buff) |
-| used up or runs out | runs out; a new hit starts the time again |
+| used up or runs out | runs out; a new hit starts the time again. When the awakened scythe runs out it falls back to nothing, not to Lv. 2 (the owner): it takes three hits, or 9138, to awaken it again |
 | when it does not work | the hit must connect. While already awakened, 9141 is not made ready again |
 | what the app does today | always the plain version: 9144 counts one charge, and 9139 counts 0 |
 | source of each value | tooltips of 9180, 9139, 9144, 9164, 9167; buffs 7518, 7523, 7524 in group 2418; the owner: a Soul Snatch skill always raises the level by one on a hit |
@@ -85,7 +85,3 @@ Skills whose largest use in the app is below the sum of their tooltip:
 ## Open questions
 
 - 9139 To the Gallows: our three combos end with it though it counts 0. Its plain 1502% x2 is missing from the app.
-
-For the game (a test by the owner):
-
-- Agent Awakening: let the awakened scythe run out. Does it fall to Lv. 2, or to nothing?

@@ -15,9 +15,9 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | built by, how much | 5411 Prime: Berserk Form (180 s) and 5442 Prime: Unstoppable Beast (45 s); also Prime: Fearsome Tyrant, Prime: Predatory Hunt and three Absolute skills, by the tooltip of 5442 |
 | most, and how long | 20 s |
 | what it changes | five skills change to Beast Form: 5425 Prime: Fierce Strike adds 4539% x2, max 4 hits; 5459 Weakling Hunt, 5441 Lava Piercer and 5443 Prime: Ancient Wave move otherwise |
-| used up or runs out | runs out; the skills that give it start it again |
+| used up or runs out | runs out; the skills that give it start it again. It can be counted like any buff of 20 s that those skills renew, so whether a rotation keeps it on comes out of the combo (the owner, 2026-12-26) |
 | when it does not work | - |
-| what the app does today | the plain skill is counted: 12 766% for 5425 |
+| what the app does today | the plain skill is counted: 12 766% for 5425. In our data only 5411 and 5442 carry the buff (group 732); 5435, 5440, 2905, 2906 and 2907 give it by the tooltip alone |
 | source of each value | tooltips of 5411, 5442, 5425; buff 19525 in group 732 |
 
 ### Prime: Berserk Form
@@ -97,8 +97,4 @@ Skills whose largest use in the app is below the sum of their tooltip:
 
 ## Open questions
 
-- Whether Bestial Rage stays on all the time in a loop: the skills that give it have 13 s and more.
-
-For the game (a test by the owner):
-
-- Berserker Succession: does Beast Form ever end in your normal rotation?
+None.

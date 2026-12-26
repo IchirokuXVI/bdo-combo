@@ -14,7 +14,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | kind | `state` |
 | built by, how much | 9968 (180 s) |
 | most, and how long | 30 s |
-| what it changes | 9967 Prime: Hexround: Engage attacks 3 more times while it is on |
+| what it changes | 9967 Prime: Hexround: Engage attacks 3 more times while it is on (tooltip): 30 hits in place of 15 on one scarecrow, from one use. They come in groups of 5 in the same second, so an attack is likely 5 hits, and 3 attacks become 6 (the owner, from the game, 2026-12-26, Marni's Combat Analyzer: 2 490.2 damage in hits of 109.0 and critical hits of 251.4, which only 9 and 6 of them make; with the critical rate of the buff, 7 542.8 in critical hits of 251.4, so 30). A hit did the same damage with and without the buff, though the buff gives All AP +30: not explained |
 | used up or runs out | runs out |
 | when it does not work | on cooldown |
 | what the app does today | not counted: 9967 counts its first bullet, 1818% |
@@ -80,7 +80,3 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 
 - How long the hexround stays out, and how often 9985 makes it attack.
 - The footage has two more combos of this spec, in [dps-from-footage.md](../damage/dps-from-footage.md), "Combos in the videos". They were not needed here.
-
-For the game (a test by the owner):
-
-- Agent Succession: count the hits of Prime: Hexround: Engage on one monster, with and without Gannicus's Gambit.

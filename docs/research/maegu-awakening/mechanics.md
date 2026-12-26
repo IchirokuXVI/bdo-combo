@@ -12,13 +12,13 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | field | value |
 |---|---|
 | kind | `state` |
-| built by, how much | 7350 Emberclaw Finale: "spiritforges" the fox spirit into the foxfire of the fans. By the names of the sheet it is on for a skill after an Emberclaw one: `unverified` |
-| most, and how long | `unverified` |
+| built by, how much | going straight on from an Emberclaw skill: 7332 Torrent, 7336 Slash, 7344 Crush, 7350 Finale or 7366 Flow: Sweep (every rank), and also from 7354 Foxflare Charge and 7356 Hazy Path. There is no buff: from those actions the keys of a fan skill lead to a stronger version of it |
+| most, and how long | no time: it holds as long as the next skill starts out of the action before it, its end included |
 | what it changes | for 8 skills of the fans: more damage (Ambush, Cleave, Fleche, Encore, Rhapsody), faster (Ambush, Stroke, Foxflare, Encore) or a wider area; the sheet counts x1.4 for Fleche and Ambush, x1.45 for Cleave, x1.35 for Rhapsody and x1.25 for Encore (18 575% against 5 hits of 2972%), and x1 for the others; the tooltip has no figure |
-| used up or runs out | `unverified`: each skill of the fans marks "when comboing while Spiritforged" |
-| when it does not work | no Spiritforge before the skill |
+| used up or runs out | not used up: a Spiritforged fan skill leads to the Spiritforged version of the next one. It is lost when the chain breaks (standing, walking, a dodge, a basic attack or a plain fan skill in between), until the next Emberclaw skill. Exception: a second Cleave right after a Spiritforged Cleave is a plain one |
+| when it does not work | no Emberclaw skill, or a break, before the skill |
 | what the app does today | not counted as a state: the app has one time and one damage for each skill |
-| source of each value | tooltips of 7340, 7341, 7347, 7350, 7352, 7353, 7355, 7363, 7364 and 7365; passive 7322 |
+| source of each value | tooltips of 7340, 7341, 7347, 7350, 7352, 7353, 7355, 7363, 7364 and 7365; passive 7322; start and end: the ways into 7347, 7352 and 7353 in `pkowaction_noweapon` of the installed client (2026-12-26); in every action that offers both versions the strong one is listed first. The files give the strong version a damage line of its own, but not its figure: the figures are those of the sheet |
 
 ### Twirling Crane
 
@@ -95,10 +95,9 @@ Skills whose largest use in the app is below the sum of their tooltip:
 
 ## Open questions
 
-- What makes the state start and end.
+- The added damage: only the sheet gives it (x1.45 for Cleave).
 - No second player was found.
 
 For the game (a test by the owner):
 
-- Maegu Awakening: which skills put you in Spiritforged, how long does it last, and does one skill of the fans use it up?
 - Maegu Awakening: how much more damage does Foxflare Cleave do while Spiritforged?
