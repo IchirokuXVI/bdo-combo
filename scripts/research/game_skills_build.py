@@ -5,6 +5,7 @@ spec, docs/research/<class-spec>/game-skills.json, and join nothing themselves
 (decisions 0048 and 0056). This script makes those files from
   docs/research/game-files/<class>-<spec>.json   what the scripts read from the game (never edited)
   docs/research/game-files/overrides.json        our own values, written by hand
+  docs/research/game-files/choices.json          skills of which only one can be learned (game_files_choices.py)
 It keeps only what the app reads, gives the buffs it can name a `gives`, puts
 our values in place of the game's with an entry in `changed`, and leaves an
 ignored skill out of `skills` and out of everything that leads to it.
@@ -26,8 +27,9 @@ from pathlib import Path
 RESEARCH = Path(__file__).resolve().parents[2] / 'docs/research'
 GAME = RESEARCH / 'game-files'
 OVERRIDES = GAME / 'overrides.json'
+CHOICES = GAME / 'choices.json'
 NAME = 'game-skills.json'
-NOT_DATA = ('differences', 'overrides')  # .json files of the folder that are not skill data
+NOT_DATA = ('choices', 'differences', 'overrides')  # .json files of the folder that are not skill data
 REGION = 'NA/EU'
 KINDS = ('set', 'fill', 'ignore')
 # The fields an entry may set or fill: whole fields of a skill, never a piece, a frame or a way out (0056, point 6).
@@ -154,9 +156,6 @@ def skill_out(skill, gone):
             out[k] = skill[k]
     out['keys'], out['tooltip'] = skill['keys'], skill['tooltip']
     out['buffs'] = buffs_out(skill['buffs'], skill['tooltip'])
-    apart = [n for n in skill.get('not_with', []) if str(n) not in gone]
-    if apart:
-        out['not_with'] = apart
     for k in ('hits_check', 'hits_under'):
         if k in skill and str(skill[k]) not in gone:
             out[k] = skill[k]
@@ -177,7 +176,13 @@ def skill_out(skill, gone):
     return out
 
 
-def build(folder, data, spec, skills, entries):
+def choices_out(choices, gone):
+    """The choices of a class and spec, without the ignored skills. One skill left is no choice."""
+    kept = [{**c, 'skills': [s for s in c['skills'] if str(s['no']) not in gone]} for c in choices]
+    return [c for c in kept if len(c['skills']) > 1]
+
+
+def build(folder, data, spec, skills, entries, choices):
     """The text of one game-skills.json."""
     mine = [e for e in entries if e['spec'] == folder]
     ignored = {}
@@ -205,7 +210,8 @@ def build(folder, data, spec, skills, entries):
         if changed:
             out[number]['changed'] = changed
     head = {'client': data['client'], 'checked': data['checked'], 'region': REGION, 'patch': f"client {data['client']}",
-            'class': data['class'], 'spec': spec.capitalize(), 'ignored': ignored}
+            'class': data['class'], 'spec': spec.capitalize(), 'ignored': ignored,
+            'choices': choices_out(choices, ignored)}
     passives = {n: p for n, p in data.get('passives', {}).items() if n not in ignored and any(
         h['skill'] == int(n) for s in out.values() for r in [*s['starts'].values(), s.get('continues', {}), s.get('form', {})]
         for p in r.get('pieces', []) for h in p.get('passive_hits', []))}
@@ -296,7 +302,8 @@ def override_problems():
 def texts():
     """{folder: the text its game-skills.json must have}."""
     entries = overrides()['overrides']
-    return {folder: build(folder, data, spec, skills, entries) for folder, _, data, spec, skills in specs()}
+    choices = json.loads(CHOICES.read_text(encoding='utf-8'))['choices']
+    return {folder: build(folder, data, spec, skills, entries, choices[folder]) for folder, _, data, spec, skills in specs()}
 
 
 def stale():

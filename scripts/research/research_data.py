@@ -640,7 +640,7 @@ def game_skill_problems():
     for folder in sorted(d for d in os.listdir(RESEARCH) if os.path.isfile(os.path.join(RESEARCH, d, GAME_SKILLS))):
         where = f'{folder}/{GAME_SKILLS}'
         f = _load(os.path.join(RESEARCH, folder, GAME_SKILLS))
-        missing = [k for k in ('client', 'checked', 'region', 'patch', 'class', 'spec', 'ignored', 'skills') if k not in f]
+        missing = [k for k in ('client', 'checked', 'region', 'patch', 'class', 'spec', 'ignored', 'choices', 'skills') if k not in f]
         if missing:
             out.append(f'{where}: no {missing}'); continue
         if (f['class'] + '-' + f['spec']).lower().replace(' ', '-') != folder:
@@ -655,6 +655,18 @@ def game_skill_problems():
                 out.append(f'{where}: ignored {no} needs name, why, source, keys and tooltip, and may have use and attacks')
             elif 'use' in g and str(g['use']) not in skills:
                 out.append(f"{where}: ignored {no}: use names {g['use']}, which is not in skills")
+        chosen = []
+        for i, c in enumerate(f['choices']):
+            rows = c.get('skills')
+            if set(c) != {'kind', 'skills'} or c['kind'] not in ('rabam', 'prime', 'core', 'other') or not isinstance(rows, list) or len(rows) < 2 or not all(
+                    set(r) == {'no', 'name'} and type(r['no']) is int and isinstance(r['name'], str) and r['name'] for r in rows):
+                out.append(f'{where}: choice {i + 1} needs a kind (rabam, prime, core, other) and two or more skills, each with no and name'); continue
+            chosen += [str(r['no']) for r in rows]
+            # A passive is in no combo, so it is not in skills. The name must still be that of the skill.
+            out += [f"{where}: choice {i + 1}: {r['no']} is {skills[str(r['no'])]['name']!r} in skills" for r in rows
+                    if str(r['no']) in skills and skills[str(r['no'])]['name'] != r['name']]
+        out += [f'{where}: {no} is in more than one choice' for no in sorted({n for n in chosen if chosen.count(n) > 1})]
+        out += [f'{where}: {no} is ignored and in choices' for no in chosen if no in f['ignored']]
         for no, s in skills.items():
             w = f'{where}: {no}'
             if not no.isdigit() or not isinstance(s.get('name'), str):  # Dosa's 8830 has no name in the game: ''
@@ -679,8 +691,6 @@ def game_skill_problems():
                     out += gives_problems(wb, b['gives'])
                     if b['seconds'] <= 0:
                         out.append(f'{wb}: gives only on a buff with a length')
-            if any(str(n) not in skills for n in s.get('not_with', [])):
-                out.append(f'{w}: not_with names a skill that is not in skills')
             routes = [(f'{w}, start {k}', r) for k, r in s['starts'].items()]
             routes += [(f'{w}, {k}', s[k]) for k in ('continues', 'form') if k in s and (k != 'form' or 'pieces' in s[k])]
             for wr, route in routes:

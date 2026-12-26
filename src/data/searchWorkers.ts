@@ -3,14 +3,15 @@
 // begun are dropped, and what the others find is not used.
 import type { ClassSpec } from './classes.ts'
 import {
+  generating,
   suggesterOf,
   suggesting,
   suggestNow,
-  type End,
+  type GenerateInput,
   type GeneratedCombos,
   type Look,
+  type Made,
   type NoCombo,
-  type SearchInput,
   type SuggestInput,
   type Suggestion,
   type Suggestions,
@@ -117,7 +118,7 @@ export type Suggest = (
 /** Asks for whole combos. */
 export type Generate = (
   of: ClassSpec,
-  input: SearchInput & { end: End },
+  input: GenerateInput,
   on: {
     progress: (share: number) => void
     done: (made: GeneratedCombos | NoCombo) => void
@@ -129,8 +130,8 @@ export type Generate = (
 export function searchWorkers(start = startWorker, size?: number) {
   const count = size ?? workerCount()
   const suggestions = poolOf(count, start)
-  // Its own worker, which Cancel stops at once; the suggestions keep theirs.
-  const generator = poolOf(1, start)
+  // Its own workers, which Cancel stops at once; the suggestions keep theirs.
+  const generator = poolOf(count, start)
   let ids = 0
   let current = 0
 
@@ -187,11 +188,44 @@ export function searchWorkers(start = startWorker, size?: number) {
     generator.stop()
     const id = ++ids
     const { data: _data, ...plain } = input
-    generator.run({
-      request: { id, search: id, of, task: { kind: 'generate', input: plain } },
-      onProgress: on.progress,
-      done: (reply) => (reply.kind === 'generated' ? on.done(reply.made) : on.failed()),
-    })
+    const work = generating(input)
+    let before = 0
+    const goOn = (found?: (Made | NoCombo)[]) => {
+      const step = found ? work.next(found) : work.next()
+      if (step.done) {
+        on.done(step.value)
+        return
+      }
+      const { jobs, until } = step.value
+      const shares = jobs.map(() => 0)
+      const tell = (n: number, share: number) => {
+        shares[n] = share
+        const done = shares.reduce((sum, one) => sum + one, 0) / jobs.length
+        on.progress(before + (until - before) * done)
+      }
+      const made: (Made | NoCombo)[] = []
+      let left = jobs.length
+      for (const [n, job] of jobs.entries()) {
+        generator.run({
+          request: { id: ++ids, search: id, of, task: { kind: 'make', input: plain, job } },
+          onProgress: (share) => tell(n, share),
+          done: (reply) => {
+            if (reply.kind !== 'made') {
+              generator.stop()
+              on.failed()
+              return
+            }
+            made[n] = reply.made
+            tell(n, 1)
+            left -= 1
+            if (left > 0) return
+            before = until
+            goOn(made)
+          },
+        })
+      }
+    }
+    goOn()
     return () => generator.stop()
   }
 

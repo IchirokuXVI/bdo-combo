@@ -77,6 +77,12 @@ export const PairNotSure = meta.story({
   args: { checks: fileChecks('5493 5516 5673') },
 })
 
+/** Two Rabam skills of one choice: the character can learn only one (decision 0066). */
+export const LearnedTogether = meta.story({
+  name: 'Skills that cannot be learned together',
+  args: { checks: fileChecks('5711 5673 5710') },
+})
+
 /** An empty combo: no buff is applied yet, but Melee AP +20 is up at the start (decision 0063). */
 export const Empty = meta.story({ args: { checks: checks('') } })
 

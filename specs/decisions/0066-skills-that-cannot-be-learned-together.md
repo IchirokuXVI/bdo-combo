@@ -1,9 +1,10 @@
 # 0066: Skills that cannot be learned together
 
-Status: proposed
+Status: accepted
 Date: 2026-12-26
 Decided by: project owner, in chat on 2026-12-26 (the two facts in Context, and
-points 2, 5 and 6 except where they say "agent"); the agent proposed the rest
+points 2, 5 and 6 except where they say "agent"); the agent proposed the rest, and
+the owner accepted the whole record the same day
 
 ## Context
 
@@ -125,7 +126,8 @@ one (122214 to 110727), as its other skills leave less room for the quick one.
 
 ## Consequences
 
-- The research scripts write the choices, and `game-skills.json` is made again for every class. Succession Ninja's own
+- `game_files_choices.py` writes the choices, and `game-skills.json` is made again
+  for every class. Succession Ninja's own
   `skills.json` has one skill of each choice, so its combos are right today. Its
   choices come from its `game-skills.json`, matched by skill number: picking Oni
   Shadow leaves Moon Dive out.
@@ -137,5 +139,6 @@ one (122214 to 110727), as its other skills leave less room for the quick one.
 - The choice that [decision 0065](0065-class-mechanics-in-a-combo.md), point 7,
   calls a setting of the character, is made here, Agent's rounds too. What those
   rounds do to other skills stays with that work.
-- `dps-method.md`, `research-data-files.md`, `saved-data.md` and `app-screens.md`
-  are updated when it is built.
+- `dps-method.md`, `research-data-files.md` and `app-screens.md` are updated with
+  the rule. `saved-data.md`, and `app-screens.md` again, are when the picks of point 5
+  are built.

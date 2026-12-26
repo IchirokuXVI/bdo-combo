@@ -166,6 +166,15 @@ export type IgnoredSkill = {
   tooltip: readonly string[]
 }
 
+/**
+ * Skills of which a character can learn only one (decision 0066). One that is
+ * not in `skills` is a passive, which no combo uses.
+ */
+export type GameChoice = {
+  kind: 'rabam' | 'prime' | 'core' | 'other'
+  skills: readonly { no: number; name: string }[]
+}
+
 export type GameSkillsFile = {
   client: number
   checked: string
@@ -178,6 +187,7 @@ export type GameSkillsFile = {
    * `skills`: no combo or layout offers it, only the Skills page shows it.
    */
   ignored: Readonly<Record<string, IgnoredSkill>>
+  choices: readonly GameChoice[]
   /** Skill number, as text → the skill. */
   skills: Readonly<Record<string, GameSkill>>
 }

@@ -475,7 +475,8 @@ with our own values over them
 
 [`game_skills_build.py`](../scripts/research/game_skills_build.py) writes
 them, never a hand. It reads `docs/research/game-files/<class>-<spec>.json`
-(`ninja.json` and `kunoichi.json` hold two specs each) and `overrides.json`.
+(`ninja.json` and `kunoichi.json` hold two specs each), `overrides.json` and
+`choices.json`.
 `--check` exits 1 when a file is not what it would write; `research_data.py`
 runs that check and checks the shape. The app and the research scripts join
 nothing themselves. The check compares the lines, so a checkout that turns
@@ -513,11 +514,12 @@ Succession Ninja: the times of its combos come from `skills.json`.
 | `checked`, `region`, `patch` | yes | as every file; `patch` names the client |
 | `class`, `spec` | yes | `Hashashin`, `Succession`; in lower case with `-` they give the folder |
 | `ignored` | yes | skill number → `name`, `use` (the skill the game uses in its place; may be missing), `why`, `source`, from the `ignore` entries of `overrides.json`; `attacks` (how many the data file has for it; missing: not looked for), `keys` and `tooltip`, from the data file. May be empty |
+| `choices` | yes | the skills of which a character can learn only one ([decision 0066](decisions/0066-skills-that-cannot-be-learned-together.md)): a list of `kind` (`rabam`, `prime`, `core`, `other`) and `skills`, two or more, each with `no` and `name`. A skill is in one choice at most. One that is not in `skills` is a passive, which no combo uses |
 | `passives` | no | skill number → `name`, `damage`: the Succession passives that the `passive_hits` of this file name |
 | `called` | no | skill number → `name`, `cooldown`, `damage`, `called_by` (skill numbers), `hits_check`: skills no key starts; another skill gives them and their summon hits. No pieces |
 | `skills` | yes | skill number, as text → a skill, below. One a line |
 
-An ignored skill is not in `skills`. No cut leads to it, and no `not_with`,
+An ignored skill is not in `skills`. No cut leads to it, and no `choices`,
 `hits_under`, `versions`, `form`, `passive_hits` or `cooldowns_cut` names it.
 No combo or layout offers it; the Skills page shows it, with why
 ([app-screens.md](app-screens.md), "Skills").
@@ -537,7 +539,6 @@ No combo or layout offers it; the Skills page shows it, with why
 | `keys` | yes | the key lines of the tooltip, in its order. May be empty |
 | `tooltip` | yes | the other lines of the tooltip, in its order, protections among them; no damage line. May be empty |
 | `buffs` | yes | a list of buffs, below. A hit names a buff by its place in this list, from 0 |
-| `not_with` | no | skill numbers that cannot be learned beside this one |
 | `hits_check` | no, on a skill with damage | how the attacks in the pieces compare with the tooltip, in the words of [`classes.md`](../docs/research/game-files/classes.md). One that starts with `NO` is not explained: the app counts the hits the pieces give and says "estimated" |
 | `hits_under` | no | the skill whose number, and so whose damage and buffs, every attack of this one carries |
 | `versions` | no | Wukong: skill number → `name`, `damage` of a stronger version that does the damage of the hits with `version` |
@@ -668,6 +669,16 @@ A `buffs` we set gets its `gives` from the type alone: the value is ours, so
 no tooltip line is asked for.
 
 No entry is a `set` or a `fill` today, so no skill has `changed`.
+
+## choices.json
+
+[`docs/research/game-files/choices.json`](../docs/research/game-files/choices.json),
+written by
+[`game_files_choices.py`](../scripts/research/game_files_choices.py) from the
+game's files, never by hand: `client`, `checked`, `region`, and `choices`, the
+folder of each class and spec → its `choices` as in `game-skills.json`. The Rabam
+skills come from the game's own table, the others from the tooltips that name each
+other. Client 3554: 225 choices for the 58 classes and specs.
 
 ## overrides.json
 
