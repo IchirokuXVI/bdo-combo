@@ -61,16 +61,20 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 
 ## Combos
 
-Both combos are from the class sheet (S71), by its author. A second player was not found in text.
+A and B are from the class sheet (S71); C is a second player, from a video older than a year.
 
 | | combo | player | source | date, patch | length | damage | order |
 |---|---|---|---|---|---|---|---|
 | **A** | Medium Combo (Prio damage) | Netherax | S71, [sheet](https://docs.google.com/spreadsheets/d/14RzMwNcl-bTS_s8tSJC6g6BolCmAtue5Pc0_SSx7jWI/edit), tab `DPS`, row 9 | the tab has no date; read 2026-12-25 | 7.95 s | 235 195% base, 656 842% with critical hits | `unverified`: read from the formula |
 | **B** | Hold LMB Combo | Netherax | S71, [sheet](https://docs.google.com/spreadsheets/d/14RzMwNcl-bTS_s8tSJC6g6BolCmAtue5Pc0_SSx7jWI/edit), tab `DPS`, row 12 | the tab has no date; read 2026-12-25 | 3.15 s | 112 316% base, 313 923% with critical hits | `unverified`: read from the formula |
+| **C** | BDO Maehwa Succ PvE COMBO & ADDONS | Borsty | S142, [video](https://www.youtube.com/watch?v=lJ5oDsiFEG4), description | 2025-09-29 | not given | not given | sure: written by the player |
 
 **A**: 4677 Prime: Carver IV, 4680 Prime: Blind Thrust IV, 4181 Prime: Blind Slash, 4684 Prime: Red Moon III, 2746 Chaos: Crimson Gust, 4036 Decapitating Dragon, 4674 Prime: Blooming III, 4177 Prime: Dragon Bite, 4687 Prime: Decapitation IV, 4689 Prime: Petal Swirl, 1545 Razorblade Corolla, 4185 Prime: Whirlwind Cut, 4682 Prime: Divider III.
 
 **B**: 4684 Prime: Red Moon III, 2746 Chaos: Crimson Gust, 4036 Decapitating Dragon, 4674 Prime: Blooming III, 4687 Prime: Decapitation IV, 4689 Prime: Petal Swirl.
+
+**C**: 4677 Prime: Carver IV, 4680 Prime: Blind Thrust IV, 4687 Prime: Decapitation IV, 4177 Prime: Dragon Bite, 4684 Prime: Red Moon III, 2746 Chaos: Crimson Gust, 4036 Decapitating Dragon, 4185 Prime: Whirlwind Cut, 4682 Prime: Divider III, 1545 Razorblade Corolla.
+The player wrote keys; the numbers are ours, from the keys of `game-skills.json`. "Hold for 2 Skills" is taken as 4687 then 4177, and 4185 then 4682: `unverified`.
 
 **Ours**, the best of the generator at 8 s, "Most damage", default Parameters: 4677 Prime: Carver IV, 4680 Prime: Blind Thrust IV, 1619 Backstab, 4181 Prime: Blind Slash, 4674 Prime: Blooming III, 1545 Razorblade Corolla, 6124 Elvia: Silent Blade's Light, 2746 Chaos: Crimson Gust, 4036 Decapitating Dragon, 4177 Prime: Dragon Bite, 4687 Prime: Decapitation IV, 4689 Prime: Petal Swirl, 3181 Absolute: Roundhouse Kick, 2822 Blooming Step, 4037 Decapitating Cyclone, 4680 Prime: Blind Thrust IV, 1619 Backstab. 7.62 s, 571 101% damage, 74 963 %/s.
 
@@ -88,7 +92,7 @@ Both combos are from the class sheet (S71), by its author. A second player was n
 | 4682 Prime: Divider III, row "Red: Divider (7)": sheet 28 119%, ours 4 030% | `mechanic` | the row is the Red Blade version |
 | A, time of a step: 2 of 13 within 10%; most apart: Blind Thrust + Backstab (sheet 0.33 s, ours 1.78 s), Red: Divider (7) (sheet 1.50 s, ours 2.42 s), Red: Red Moon (sheet 0.72 s, ours 1.47 s), Whirlwind Cut (1+2+3+Ultimate) (sheet 1.12 s, ours 0.38 s) | `not known` | the order is `unverified`, and our time of a step depends on the next skill. The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 8 of the 11. All are in the table of times of the overview |
 | B, time of a step: 1 of 6 within 10%; most apart: Petal Swirl (sheet 0.47 s, ours 4.56 s), Red: Red Moon (sheet 0.72 s, ours 1.52 s), Red: Blooming (no postcancel) (sheet 0.77 s, ours 0.53 s), Chaos: Crimson Gust (sheet 0.57 s, ours 0.65 s) | `not known` | the order is `unverified`, and our time of a step depends on the next skill. The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 4 of the 5. All are in the table of times of the overview |
-| 4684 Prime: Red Moon III: in both combos, in none of our three | `our search` | it hits in our engine (cooldown 7 s, 33 170% a use), and our three combos leave it out: the search ranks others higher |
+| 4684 Prime: Red Moon III: in all the combos, in none of our three | `our search` | it hits in our engine (cooldown 7 s, 33 170% a use), and our three combos leave it out: the search ranks others higher |
 | 1619 Backstab: we repeat it, no player does | `our search` | cooldown 6 s; it follows Blind Thrust quickly |
 
 Skills whose largest use in the app is below the sum of their tooltip:

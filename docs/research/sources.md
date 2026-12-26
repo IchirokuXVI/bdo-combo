@@ -156,6 +156,18 @@ Every video, used or waiting, with its creator's channel: [`videos.md`](videos.m
 | S139 | "BDO Berserker Awakening PvE COMBO & ADDONS" | Borsty | Published 2025-09-21 | E | https://www.youtube.com/watch?v=jZ8T4rGi_QI | A PvE combo of berserker-awakening, written in the description; only the description was read |
 | S140 | "Seraph Post Nerfs PvE guide - Sacramentum + Purgatum - Highest DPS Combo" | Mangle | Published 2026-09-16 | E | https://www.youtube.com/watch?v=J_yoiCYNy68 | A PvE combo of seraph-ascension, written in the description; only the description was read |
 | S141 | "Seraph Sacra AI Optimized Infinite Combo V1 Benchmark" | Louisasa | Updated 2026-01-17 | E | https://hackmd.io/@louisasa-lab/H1cPX2tmZl | Two PvE combos of the Seraph, skill by skill, with time and damage; a public note |
+| S142 | "BDO Maehwa Succ PvE COMBO & ADDONS" | Borsty | Published 2025-09-29 | E | https://www.youtube.com/watch?v=lJ5oDsiFEG4 | A PvE combo of maehwa-succession, written in the description; only the description was read |
+| S143 | "BDO Maehwa Awakening PvE COMBO & ADDONS" | Borsty | Published 2025-09-29 | E | https://www.youtube.com/watch?v=ShSfs8zb08U | A PvE combo of maehwa-awakening, written in the description; only the description was read |
+| S144 | "BDO Drakania Succ PvE COMBO & ADDONS" | Borsty | Published 2025-10-10 | E | https://www.youtube.com/watch?v=Jl-07Bpjh0I | A PvE combo of drakania-succession, written in the description; only the description was read |
+| S145 | "BDO Drakania Awakening PvE COMBO & ADDONS" | Borsty | Published 2025-10-10 | E | https://www.youtube.com/watch?v=8Jkl7dvLvSs | A PvE combo of drakania-awakening, written in the description; only the description was read |
+| S146 | "BDO Guardian Succ PvE COMBO & ADDONS (Check Description)" | Borsty | Published 2025-10-04 | E | https://www.youtube.com/watch?v=4GLiaEz97-8 | A PvE combo of guardian-succession, written in the description; only the description was read |
+| S147 | "BDO Lahn Succ PvE COMBO & ADDONS" | Borsty | Published 2025-10-05 | E | https://www.youtube.com/watch?v=qxfOOx_nekU | A PvE combo of lahn-succession, written in the description; only the description was read |
+| S148 | "Lahn Awakening BDO: Guia PvE com o combo que voa e gira 🌹" | YuskeCodex | Published 2026-12-22 | E | https://www.youtube.com/watch?v=VZKmbr6ZZSw | A PvE combo of lahn-awakening, written in the description; only the description was read |
+| S149 | "Awakening Lahn PVE Combo (No Fatal Attraction Version)" | SmileCat_Game | Published 2026-08-08 | E | https://www.youtube.com/watch?v=7-3bkk-YtiY | A PvE combo of lahn-awakening, written in the description; only the description was read |
+| S150 | "BDO Ninja Awakening PvE COMBO & ADDONS ( Check Description )" | Borsty | Published 2025-10-03 | E | https://www.youtube.com/watch?v=heG95r3k8fI | A PvE combo of ninja-awakening, written in the description; only the description was read |
+| S151 | "[BDO] Awakening Kunoichi PVE Guide - 2026" | 0FkGiven | Published 2026-09-11 | E | https://www.youtube.com/watch?v=uThLsdi9Zbg | A PvE combo of kunoichi-awakening, written in the description; only the description was read |
+| S152 | "Black Desert Online: Sage Awakening PvE COMBO" | Zjester00 | Published 2026-02-27 | E | https://www.youtube.com/watch?v=ERd67Hbo-4s | A PvE combo of sage-awakening, written in the description; only the description was read |
+| S153 | "BDO Corsair Succ PvE COMBO & ADDONS" | Borsty | Published 2025-09-20 | E | https://www.youtube.com/watch?v=GCvA7l5RqbU | A PvE combo of corsair-succession, written in the description; only the description was read |
 
 ## Opened and not used
 
