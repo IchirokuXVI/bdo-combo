@@ -140,13 +140,16 @@ describe('skills of which only one can be learned (decision 0066)', () => {
 
   test('the generator takes the quick one when it is better than the heavy one', () => {
     // Two Rabam skills of Lahn with made-up values: one that is ready every 2 s
-    // and takes 8 frames, and one with 6 times its damage that is ready every
-    // 24 s and takes 2 s. The heavy one does more at first.
-    const skills = '3300 3308 3317 3324 3325 4032 4033 4895 4898 4905 4909 4913 4914 4917 4919 6125 7154'.split(' ')
+    // and takes 8 frames, and one with 5 times its damage that is ready every
+    // 24 s and takes 1 s. The heavy one does more at first, so a plain search
+    // keeps only combos with it, and misses the quick one, which is 15% better
+    // over 8 s. Only trying the other skill of the choice finds that. With
+    // only 8 other skills, a plain search has room to find it by itself.
+    const skills = '3300 3308 3317 4032 4033 4895 4898 4905 4909 4913 4914 4917 4919 6125 7154'.split(' ')
     const lahn = { ...fromFiles(lahnFile, 'lahn-succession'), skills }
     const values: Record<string, { base: number; frames: number; cooldown: number }> = {
-      4033: { base: 20_000, frames: 8, cooldown: 2 },
-      4032: { base: 120_000, frames: 120, cooldown: 24 },
+      4033: { base: 25_000, frames: 8, cooldown: 2 },
+      4032: { base: 125_000, frames: 60, cooldown: 24 },
     }
     const { source } = lahn.data
     const changed = (skill: string, use: Use | undefined): Use | undefined =>
@@ -167,7 +170,7 @@ describe('skills of which only one can be learned (decision 0066)', () => {
         ...lahn,
         data,
         excluded: new Set(excluded),
-        end: { kind: 'time', seconds: 10 },
+        end: { kind: 'time', seconds: 8 },
       })
       if ('problem' in made) throw new Error(made.problem)
       return made.combos[0]
@@ -176,8 +179,8 @@ describe('skills of which only one can be learned (decision 0066)', () => {
     expect(quick.result.dps).toBeGreaterThan(heavy.result.dps!)
     expect(open.steps.map(({ skill }) => skill)).toContain('4033')
     // Whole searches, each with and without skills left early (decision 0067):
-    // 10 to 20 s, and 40 s on GitHub's computers.
-  }, 120_000)
+    // about 4 s, and an estimated 8 to 17 s on GitHub's computers.
+  }, 60_000)
 })
 
 test('a skill the user took out of the excluded ones stays out', () => {
