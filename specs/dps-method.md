@@ -275,7 +275,7 @@ breaks later, at step 20: Shuriken Malice is ready in 0.148 s, and the first
 | Accuracy | Every hit lands. An accuracy buff has no known value and adds nothing |
 | Hits of a skill cut short | Every use counts all its hits, also when the next skill cuts it short (see Open questions) |
 | Targets | One target. Hit and target caps not modelled |
-| Used on cooldown | Allowed when the game allows it (user, 2026-12-15; decision 0003, point 7). The use counts its reduced on-cooldown damage. Only Fox Claw has a figure: base 9396 with no crit bonus, 20021.47 per use (S01 row T35, `community`). Where no source gives that damage, it is `unverified`. The scripts do not apply this yet: they refuse a use inside its cooldown |
+| Used on cooldown | Allowed when the game allows it (user, 2026-12-15; decision 0003, point 7). The use counts its reduced on-cooldown damage. Fox Claw of the Ninja has a figure: base 9396 with no crit bonus, 20021.47 per use (S01 row T35, `community`); the shares measured by the owner are in the pages of [Musa Succession](../docs/research/musa-succession/mechanics.md) and [Kunoichi](../docs/research/kunoichi-succession/mechanics.md) ([Awakening](../docs/research/kunoichi-awakening/mechanics.md)). Where no source or test gives that damage, the use is taken as not worth it: the generator and the suggestions do not offer it (user, 2026-12-26). The scripts do not apply this yet: they refuse a use inside its cooldown |
 | Damage over time | Poison and bleed not modelled |
 
 ### Buffs

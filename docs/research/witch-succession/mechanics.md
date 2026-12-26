@@ -33,6 +33,19 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | what the app does today | partly: by the ways from one skill into the next |
 | source of each value | tooltip of 4935 |
 
+### One Prime of each pair
+
+| field | value |
+|---|---|
+| kind | `choice` |
+| built by, how much | learned: one of two, for each of 11 pairs, all "Prime:" skills at their last rank: 4988 or 4989 Meteor Shower (Areal, Focus); 4949 or 4950 Blizzard (Domain, Storm); 4996 or 4997 Lightning Storm (High Voltage, Strike); 4957 or 4958 Earth's Response (Flow, Destruction); 5315 or 5316 Earthquake (Evade, Destruction); 4993 or 4995 Fireball Explosion (Areal, Spread); 4998 or 4999 Voltaic Discharge (Focus, Diffuse); 5304 or 5306 Frigid Fog (Disrupt, Control); 5320 or 5461 Residual Lightning (Combo, High Voltage); 4962 Equilibrium Break or 4966 Aqua Jail Explosion; 4964 Voltaic Pulse or 4968 Bolide of Destruction |
+| most, and how long | always: a combo uses the same one of a pair from start to end |
+| what it changes | which skills a combo may use. The other one of the pair is not learned, so it can not come even once |
+| used up or runs out | never in a fight |
+| when it does not work | - |
+| what the app does today | the generator and the suggestions keep one skill of each choice, and Checks names a combo that has two ([decision 0066](../../../specs/decisions/0066-skills-that-cannot-be-learned-together.md), since #117). The combo of ours below was made before |
+| source of each value | the files. The owner confirmed the same rule for the Wizard on 2026-12-26, not for the Witch; `not_with`, from the files ([classes.md](../game-files/classes.md), "Which version of a skill") |
+
 ## Combos
 
 Both are from the class sheet (S71), by its author. The arrows come after an elemental skill three times in A and twice in B. No second player was found in text.
@@ -52,6 +65,7 @@ Both are from the class sheet (S71), by its author. The arrows come after an ele
 
 | what | reason | what was checked |
 |---|---|---|
+| Our best combo uses 4993 with 4995 Prime: Fireball Explosion, and 4998 with 4999 Prime: Voltaic Discharge | `mechanic` | only one of each pair can be learned. Ours can not be played, so its figure is too high to compare with; A and B keep to one of each pair |
 | Our best has 131 180 %/s, the most of the specs compared | `our data` | 4978 Prime: Multiple Magic Arrows counts 63 036% every 3 s |
 | A, 4963 Prime: Voltaic Pulse: left out, no time in our data | `our data` | it has no time in `game-skills.json`: no attack or no start of its own was read, so no step can use it |
 | A, 5316 Prime: Earthquake: Destruction: cannot follow Prime: Meteor Shower: Focus (exit); put a wait before it | `not known` | ways into the skill in the action files; the player may press something in between |

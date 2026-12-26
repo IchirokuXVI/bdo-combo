@@ -20,6 +20,19 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | what the app does today | not counted: a skill of tier 3 waits its 30 s |
 | source of each value | tooltips of 4981, 4982, 4983, 4984 and 4985 |
 
+### One Prime of each pair
+
+| field | value |
+|---|---|
+| kind | `choice` |
+| built by, how much | learned: one of two, for each of 11 pairs, all "Prime:" skills at their last rank: 4944 or 4945 Meteor Shower (Areal, Focus); 4949 or 4950 Blizzard (Domain, Storm); 4954 or 4955 Lightning Storm (High Voltage, Strike); 4957 or 4958 Earth's Response (Flow, Destruction); 4959 or 4960 Earthquake (Evade, Destruction); 4993 or 4995 Fireball Explosion (Areal, Spread); 4998 or 4999 Voltaic Discharge (Focus, Diffuse); 5304 or 5306 Frigid Fog (Disrupt, Control); 5310 or 5312 Residual Lightning (Combo, High Voltage); 4961 Equilibrium Break or 4965 Aqua Jail Explosion; 4963 Voltaic Pulse or 4967 Bolide of Destruction |
+| most, and how long | always: a combo uses the same one of a pair from start to end |
+| what it changes | which skills a combo may use. The other one of the pair is not learned, so it can not come even once |
+| used up or runs out | never in a fight |
+| when it does not work | - |
+| what the app does today | the generator and the suggestions keep one skill of each choice, and Checks names a combo that has two ([decision 0066](../../../specs/decisions/0066-skills-that-cannot-be-learned-together.md), since #117). The combo of ours below was made before |
+| source of each value | the owner, from the game, 2026-12-26 (the rule, with Fireball Explosion as the example); `not_with`, from the files ([classes.md](../game-files/classes.md), "Which version of a skill") |
+
 ## Combos
 
 Both are from the class sheet (S71): its author names A "with Discharge reset", that is with this mechanic, and gives B to another player.
@@ -39,6 +52,7 @@ Both are from the class sheet (S71): its author names A "with Discharge reset", 
 
 | what | reason | what was checked |
 |---|---|---|
+| Our best combo uses 4993 with 4995 Prime: Fireball Explosion, and 4998 with 4999 Prime: Voltaic Discharge | `mechanic` | only one of each pair can be learned. Ours can not be played, so its figure is too high to compare with; A and B keep to one of each pair |
 | A uses 4999 Prime: Voltaic Discharge twice in 9.8 s | `mechanic` | 30 s less 4 + 6 + 6 + 6 s for the four skills between; the rest is the time of the combo |
 | A, 4963 Prime: Voltaic Pulse: cannot follow Prime: Meteor Shower: Focus (exit); put a wait before it | `not known` | ways into the skill in the action files; the player may press something in between |
 | A, 4999 Prime: Voltaic Discharge: Diffuse: on cooldown, ready in 20.44 s; put a wait before it | `mechanic` | its second use rests on the shorter cooldown: Voltaic Pulse, Lightning, Lightning Storm and Residual Lightning come between, 4 skills of its element: 22 of its 30 s |
@@ -71,8 +85,8 @@ Skills whose largest use in the app is below the sum of their tooltip:
 
 ## Open questions
 
-- Whether a skill on cooldown makes the other shorter too.
+- Whether a skill used on cooldown makes the other shorter too. Taken as no for now, `unverified`: the owner's judgement on 2026-12-26, to be tested later. Trying the class that day, the owner could not use skills on cooldown. The tooltip of Fireball (4991) has no line about a use on cooldown, which agrees; those of Lightning (5308) and Earth's Response: Flow (4957) say "Damage reduced during cooldown", so the question is left for these two.
 
 For the game (a test by the owner):
 
-- Wizard Succession: does Fireball used on cooldown still take 4 s off Meteor Shower?
+- Wizard Succession: can Lightning (S+F) be used again within its 5 s? If it can, does that use still take 4 s off Voltaic Discharge?

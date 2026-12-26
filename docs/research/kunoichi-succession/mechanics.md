@@ -12,13 +12,36 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | field | value |
 |---|---|
 | kind | `state` |
-| built by, how much | Ghost: 4650, 4660, 4661. Soul: 4640, 4654, 4659. Spirit: 4643, 4646, 4662. One use gives its jutsu |
-| most, and how long | one of each; 30 s each |
+| built by, how much | Ghost: 4650, 4660, 4661. Soul: 4640, 4654, 4659. Spirit: 4643, 4646, 4662. One use off cooldown gives its jutsu; a use on cooldown gives none (the owner, 2026-12-26) |
+| most, and how long | one of each; 30 s each, started again by using a skill that gives it (the owner, 2026-12-26) |
 | what it changes | 4663 Prime: Danse Macabre: 7484% x2 in place of 5152% x2, and a longer reach. 4664 Prime: Wheel of Wrath: 4032% x2 and 10478% x2 in place of 3368% x2 and 3368% x2 |
-| used up or runs out | used up by 4663 and 4664, which end all three; or runs out after 30 s |
-| when it does not work | 4663 asks for all three at once, else its plain attack comes. The tooltip of 4629 says a jutsu and its release are lost while the skill that gives it is on cooldown |
+| used up or runs out | 4663 and 4664 end all three at once, also when they are used on cooldown, and the added damage is then the same (the owner, 2026-12-26); or runs out after 30 s. So the combo of the class is: fill the three, then Wheel of Wrath at once |
+| when it does not work | both ask for all three at once, else the plain attack comes and nothing is used up (4663 by the files, 4664 by the owner, 2026-12-26). The tooltip of 4629 says a jutsu and its release are lost while the skill that gives it is on cooldown |
 | what the app does today | the plain attacks only: 4663 counts 10 304%, 4664 counts 13 472% |
 | source of each value | tooltips of 4629, 4663, 4664; buffs 18679, 18680, 18681 in groups 690, 691, 692; the way into 4663 asks for all three buffs; the owner: both skills use them up |
+
+The release takes the place of the normal attack, it is not added to it: 2 hits of 4032% and 2 of 10478%, 29 020% in all. Measured by the owner on a scarecrow (2026-12-26): 579.3 x2 and 1505.6 x2 off cooldown, and the same four figures 6 s later, on cooldown. So with the three jutsu Prime: Wheel of Wrath loses no damage on cooldown (about 204 000 %/s, `computed` with the time and criticals of our best combo).
+
+### Skills used on cooldown
+
+Measured by the owner on a scarecrow (2026-12-26), damage of one hit in the combat analyzer, critical unless said. "Needs" is the share from which the use is worth its time against the best combo of the generator at 16 s on `main` with #118 (75 237 %/s), `computed`:
+
+| skill | hits | off cooldown | on cooldown | ratio | needs | worth it |
+|---|---|---|---|---|---|---|
+| 4640 Prime: Fox Claw III, 2460% | 2 | 346.1 | 138.4 | 0.40 | 0.51 | no |
+| 4640 the same, extra attack, 4920% (normal hits) | 2 | 295.2 | 118.0 | 0.40 | | |
+| 4664 Prime: Wheel of Wrath without jutsu, 3368% | 4 | 483.9 | 222.5 | 0.46 | 0.75 | no |
+| 4643 Prime: Fatal Blow III, 4565% | 2 | 642.2 | 192.7 | 0.30 | 0.65 | no |
+| 3114 Absolute: Heart Aiming, 2648% | 2 | 372.5 | 186.2 | 0.50 | 0.66 | no |
+| 4660 Prime: Crescent Slash, 3611% (normal hits) | 2 | 216.6 | 108.3 | 0.50 | above 1 | no |
+| 4661 Prime: Ankle Cutter, 2781% | 2 | 391.2 | 195.7 | 0.50 | above 1 | no |
+| 4662 Prime: Shadow Explosion, 7030% | 3 | 989.1 | 271.9 | 0.275 | above 1 | no |
+
+Without the three jutsu, Prime: Wheel of Wrath does 6 194% on cooldown for 13 472% (`computed`). Its very first hit was 473.8, 2% below the others: the critical damage of the owner's character is a little higher after the first hits (cause not known), so the later hits are compared.
+
+Heart Aiming was tested as 3123 Absolute: Shadow Slash, Heart Aiming, Fatal Blow, twice: it needs Concealment, so it cannot follow Fatal Blow (the owner, 2026-12-26). Shadow Slash did 1 hit (98.8, 1648%) before Heart Aiming both times; the app counts 2 there. The app refuses Fatal Blow straight into Heart Aiming, but lets it come after a wait, with no Concealment.
+
+Fatal Blow did 4 hits off cooldown in both tests, not 2: the 2 more are 952 Flow: Fatal Blow Combo ("Hold LMB or RMB after stabbing", "Applies Fatal Blow's damage"), 2 hits of 4565% with a cooldown of its own of 6 s (`BT_UP_Skill_Lunge_Double`). The owner confirmed it with one more test (2026-12-26): the 2 more hits come from the flow, and a use on cooldown has only 2. So Fatal Blow with its flow is 18 260%. In `game-skills.json` 952 has no start and no damage, so the app leaves these hits out.
 
 ## Combos
 
@@ -58,9 +81,4 @@ Skills whose largest use in the app is below the sum of their tooltip:
 
 ## Open questions
 
-- Does 4664 release with one or two jutsu, or only with all three? The way into 4663 asks for three; for 4664 the check is inside the action and was not settled.
-- Does a jutsu built twice start its 30 s again? The files give one level for each, so nothing adds up; the new start is `unverified`.
-
-For the game (a test by the owner):
-
-- Kunoichi Succession: use Prime: Wheel of Wrath with only one or two jutsu. Does the release come?
+- None on the jutsu.

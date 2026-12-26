@@ -168,6 +168,7 @@ Every video, used or waiting, with its creator's channel: [`videos.md`](videos.m
 | S151 | "[BDO] Awakening Kunoichi PVE Guide - 2026" | 0FkGiven | Published 2026-09-11 | E | https://www.youtube.com/watch?v=uThLsdi9Zbg | A PvE combo of kunoichi-awakening, written in the description; only the description was read |
 | S152 | "Black Desert Online: Sage Awakening PvE COMBO" | Zjester00 | Published 2026-02-27 | E | https://www.youtube.com/watch?v=ERd67Hbo-4s | A PvE combo of sage-awakening, written in the description; only the description was read |
 | S153 | "BDO Corsair Succ PvE COMBO & ADDONS" | Borsty | Published 2025-09-20 | E | https://www.youtube.com/watch?v=GCvA7l5RqbU | A PvE combo of corsair-succession, written in the description; only the description was read |
+| S154 | "Dosa Awakening: Elements: Generate passive bug" | Aidex | Published 2025-10-08, read 2026-12-26 | F | https://www.naeu.playblackdesert.com/en-US/Forum/ForumTopic/Detail?_topicNo=69642 | That a circle of dosa-awakening can be started again, and the time window for it |
 
 ## Opened and not used
 

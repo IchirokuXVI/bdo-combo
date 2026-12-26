@@ -14,11 +14,11 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | kind | `state` |
 | built by, how much | by using skills: 5 Patraca skills call the Actin' Cap'n, 6700 and 6695 the Cannoneer Duo, 6692 Crow's Mark, 6698 Flow: Earth-render Patraca and Entangling Vortex the Trio; 6701 Light 'Em Up all |
 | most, and how long | 5 at once for the first and the third kind |
-| what it changes | each adds its own attack: 1962% x2, 2632% x2, or 1846% x2 (max 6 hits) |
-| used up or runs out | each attacks once, by what the sheet counts |
+| what it changes | each adds its own attack: the Cap'n 1962% x2, the Trio 2632% x2, the Duo 1846% x2 a shot (max 6 hits) |
+| used up or runs out | none attacks by itself: each waits for the order of a skill (the owner, and the files). A Cap'n or a Trio attacks once, 2 hits, and leaves. The Duo does **12 hits** for one order: 6 shots of 2 hits, one shot each 5 s, so 22 152% on one enemy over about 25 s (`computed`), or 27 696% with the bonus of the secret weapon. The owner measured 12 hits, in pairs 5 s apart, on a scarecrow (2026-12-26); `pfw_crio.ai` gives the same count: a first shot, four more, a last one. It stops early if she goes more than 2000 units away. The tooltip says max 6 hits, and the sheet counts one shot |
 | when it does not work | more than 5: `unverified` |
 | what the app does today | not counted: only her own attacks |
-| source of each value | tooltip of 6715; the sheet counts 3924 and 5264% for them |
+| source of each value | tooltip of 6715; the sheet counts 3924% (Cap'n), 5264% (Trio) and 3692% (Duo); the AI script `pfw_crio.ai` and the attacks of `pfw_crio_normal`, by [`game_files_attack_events.py`](../../../scripts/research/game_files_attack_events.py) |
 
 ### Secret weapon
 
@@ -29,7 +29,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | most, and how long | `unverified` |
 | what it changes | their attacks do 25% (Cap'n, Duo) or 30% (Trio) more |
 | used up or runs out | 6700 again changes it |
-| when it does not work | the weapon may fail ("technical" issues, says the tooltip) |
+| when it does not work | one time in four the weapon of the Trio or the Duo fails (the tooltip's "technical" issues): the attack comes later and without the bonus (`pfw_crio.ai`) |
 | what the app does today | not counted |
 | source of each value | tooltip of 6700 |
 
@@ -80,9 +80,5 @@ Skills whose largest use in the app is below the sum of their tooltip:
 
 ## Open questions
 
-- Whether a scallywag attacks once for each call.
+- Whether calling the Cannoneer Duo again while it fires starts its 6 shots again.
 - No second player was found.
-
-For the game (a test by the owner):
-
-- Corsair Awakening: does each scallywag attack once when called, or go on until it leaves?

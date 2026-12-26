@@ -12,13 +12,13 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | field | value |
 |---|---|
 | kind | `form` |
-| built by, how much | Do energy, filled by hits (9604) and by Drain: Tusita's Gourd (25% an attack); 9605 (30 s) asks for 40 of the counter. 9659 Fighting Buddha: Incomplete (300 s) enters without it |
-| most, and how long | the buff lasts until the Do energy is used up: how long is `unverified` |
+| built by, how much | Do energy, filled by hits (9604), by Drain: Tusita's Gourd (25% an attack) and by 9618 Unleashed: Tusita's Gourd on C (10% a hit, 8 hits at most). The owner: C gives 50% or more while already in the state; outside it two uses of C fill it, three if some of the hits miss. 9605 (30 s) asks for 40 of the counter. 9659 Fighting Buddha: Incomplete (300 s) enters without it |
+| most, and how long | the buff lasts until the Do energy is used up: from full, 20 skills or more (the owner's estimate). With a C now and then it is easy to keep on all the time (the owner) |
 | what it changes | 11 skills get an empowered version with its own damage (9544 Crush to Bits! 8334% x2 becomes 9626 with 9667% x2; 9608 Tormenting Spike 10 551% x2 becomes 13 190% x2 and 3087% x4), All AP +22 for 10 s on their hits |
-| used up or runs out | each empowered skill uses Do energy; the way in asks for at least 1 |
+| used up or runs out | an empowered skill uses 2.5% of the Do energy (tooltips of 9603, 9627 and 9647; the others were not read), so about 40 skills from full (`computed`: 100 / 2.5); the way in asks for at least 1 |
 | when it does not work | no Do energy left; 9605 also waits while the buff of 9659 is on |
 | what the app does today | the plain versions are counted; the empowered numbers are in `game-skills.json` under `versions`, not used |
-| source of each value | tooltips of 9604, 9605, 9659; buff 12889; `sub resource(4,40,0)` and `(4,1,0)` in the ways in |
+| source of each value | tooltips of 9603, 9604, 9605, 9618, 9627, 9647, 9659; the owner, from the game, 2026-12-26; buff 12889; `sub resource(4,40,0)` and `(4,1,0)` in the ways in |
 
 ### Final version of a skill
 
@@ -106,10 +106,6 @@ Skills whose largest use in the app is below the sum of their tooltip:
 
 ## Open questions
 
-- How much Do energy each empowered skill uses, and how much a hit gives.
+- How much Do energy a hit of a skill other than the gourd gives, and whether every empowered skill uses 2.5%.
 - Which final versions exclude each other.
 - D is written for the plain skills; the video was not watched.
-
-For the game (a test by the owner):
-
-- Wukong: from full Do energy, how many empowered skills can you use before the Fighting Buddha state ends?

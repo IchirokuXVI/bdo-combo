@@ -16,7 +16,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | most, and how long | 30 s |
 | what it changes | 2063 Petal Bloom does its fully charged damage at once (12 164% x3 for 9570% x2); All AP +20, Attack Speed +20% |
 | used up or runs out | runs out |
-| when it does not work | - |
+| when it does not work | 2068 Flow: Moonlight Dash does not hit harder: its damage depends only on the rank of Petal Bloom that is learned, 19 140% at rank III, and nothing in its attacks asks for the buff (action files, 2026-12-26) |
 | what the app does today | not counted; 2063 counts 0 in the app |
 | source of each value | tooltip of 2065 |
 
@@ -74,8 +74,4 @@ Skills whose largest use in the app is below the sum of their tooltip:
 
 ## Open questions
 
-- Whether 2068 Flow: Moonlight Dash takes the charged damage of Petal Bloom under General's Might.
-
-For the game (a test by the owner):
-
-- Maehwa Awakening: under General's Might, does Flow: Moonlight Dash also hit harder?
+- None.

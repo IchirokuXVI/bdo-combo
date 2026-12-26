@@ -13,12 +13,25 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 |---|---|
 | kind | `state` |
 | built by, how much | 5598 Absolute: Aal's Breath leaves 5 twisters |
-| most, and how long | 5 twisters, 10 s |
+| most, and how long | 5 twisters, 10 s; 3 levels |
 | what it changes | each attacks by itself: 800% x1, max 12 hits, at the lowest level, 1840% x1, max 12 hits, at the highest |
-| used up or runs out | they move with Hourglass of Death, Purge and Arid Assault; two that meet become one of a higher level |
+| used up or runs out | they move with Hourglass of Death, Purge and Arid Assault; those that meet become one of a higher level, which ends after its 12 hits |
 | when it does not work | no enemy where they are |
 | what the app does today | counted as one hit of each level (2 640% a use). The sheet of the Awakening counts 9600% for one twister at the lowest level with every hit, 28 800% for three; that of the Succession 22 080% (12 hits of the highest level) |
 | source of each value | tooltip of 5598 |
+
+**One big twister or five small ones** (2026-12-26). There are three levels, and all five in one place always give the highest (the owner, from the game). By `sandstormsprit.ai` and its attacks in the installed client, for the version with 5 twisters:
+
+| | hits | damage on one enemy, `computed` |
+|---|---|---|
+| all five together | 12 of 1840% in 4.2 s, then it is gone | 22 080% |
+| three or four together | 12 of 1200% | 14 400%, and what the others do |
+| two together | 12 of 800% | 9600%, and what the others do |
+| five apart | groups of 3 hits of 800%, with about 3 s of waiting and moving between groups: about 6 hits each in 10 s | about 24 000% if every group hits, which is unlikely: each moves 300 to 800 units in a random direction before it attacks |
+
+So put all five together: about the same damage as the best case of five apart, in less than half the time and in one place. One use of Hourglass of Death, Purge or Arid Assault is enough: one twister is the main one, and the others run to it and disappear into it. The time between groups is our reading of the script, `unverified` in the game.
+
+No guide that we read says which is better: the two pages of BDO Class Hub for Hashashin give no advice on it (read 2026-12-26). The sheet of the Succession counts the merged one, 22 080%.
 
 ### Way of Aal
 
@@ -86,9 +99,4 @@ Skills whose largest use in the app is below the sum of their tooltip:
 
 ## Open questions
 
-- How often and where the twisters meet: it depends on the place of the player.
 - No second player with a name was found.
-
-For the game (a test by the owner):
-
-- Hashashin: how many levels does a Sand Twister have, and does moving all five into one place always give the highest?

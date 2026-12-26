@@ -14,13 +14,13 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | field | value |
 |---|---|
 | kind | `mark` |
-| built by, how much | hits of Unveiled Dagger, Ultimate: Stinger, Hidden Strike, Ravage Rake, Slanted Balance, Enforcement or Flow: Termination (515% at once) |
-| most, and how long | how long the mark stays is `unverified` |
+| built by, how much | hits of Unveiled Dagger, Ultimate: Stinger, Hidden Strike, Ravage Rake, Slanted Balance, Enforcement or Flow: Termination. The 515% comes once with each swing that marks, not with every hit of it |
+| most, and how long | one mark, 10 s (buff 9289, group 551) |
 | what it changes | Kamasylvia Slash, Wheel of Fortune or Lunacy of Vedir makes it explode: 1029% with Critical Hit Rate 100% |
-| used up or runs out | by the explosion |
+| used up or runs out | by the explosion, which comes once: the next one needs a mark from another skill, never from the one that explodes it (the owner). Else it runs out |
 | when it does not work | no mark on the enemy |
 | what the app does today | not counted |
-| source of each value | tooltips of 2378 and 4973 |
+| source of each value | tooltips of 2378 and 4973; the owner, from the game, 2026-12-26; the attacks of 2378 in `darkelfaction_noweapon`, by [`game_files_attack_events.py`](../../../scripts/research/game_files_attack_events.py) |
 
 ## Combos
 
@@ -68,8 +68,4 @@ Skills whose largest use in the app is below the sum of their tooltip:
 
 ## Open questions
 
-- How long the mark stays, and whether each hit of a skill marks again.
-
-For the game (a test by the owner):
-
-- Dark Knight: does every hit of Enforcement show the mark's damage, or one for each skill?
+None.

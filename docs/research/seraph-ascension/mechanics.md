@@ -14,11 +14,11 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | kind | `form` |
 | built by, how much | 9769 (Sacramentum) or 9796 (Purgatum), after absorbing 100% of the Black Spirit's Rage |
 | most, and how long | 60 s |
-| what it changes | each form has its own skills in place of the normal ones: "Sacra:" and "Purga:" |
+| what it changes | each form opens its own skills, "Sacra:" and "Purga:". In Sacramentum the normal skills still work, with their normal damage (the owner). No buff that stacks was found for either form: buffs 4568 and 4558 only mark the form, and the tooltips of 9769 and 9796 name only the skills and Black Spirit's Rage. The attack speed that stacks is Unshakable Will, below, which needs no form. For Purgatum the owner was not asked; combo B uses normal skills in it |
 | used up or runs out | runs out, or ends on a mount or with another weapon; one ends the other |
-| when it does not work | without 100% Black Spirit's Rage |
-| what the app does today | the skills of the three forms are all open at the same time, so our combos mix them |
-| source of each value | tooltips of 9769 and 9796; buffs 4568 (group 2410) and 4558 (group 2409) |
+| when it does not work | without 100% Black Spirit's Rage. Sacra: and Purga: skills never go together: Purgatum closes the Sacramentum skills (tooltip of 9796) |
+| what the app does today | the skills of the three forms are all open at the same time, so our combos mix Sacra: with Purga: |
+| source of each value | tooltips of 9769 and 9796; the owner, from the game, 2026-12-26; buffs 4568 (group 2410) and 4558 (group 2409) |
 
 ### Unshakable Will
 
@@ -84,7 +84,7 @@ The player wrote keys; the numbers are ours, from the keys of `game-skills.json`
 
 | what | reason | what was checked |
 |---|---|---|
-| Our best combo uses 9853 (normal), 9783 (Sacramentum) and 9825 (Purgatum) together | `mechanic` | no player can: a skill of a form needs its buff. Ours can not be played |
+| Our best combo uses 9853 (normal), 9783 (Sacramentum) and 9825 (Purgatum) together | `mechanic` | normal and Sacramentum skills go together (the owner), but not with a Purgatum skill, which needs the other form. Ours can not be played |
 | A: 8.86 s and 812 854% in the note, B is not given; ours takes 12.85 s for A | `mechanic` | the players have 25% more attack speed from the Black Spirit's Rage, and the chain lets them go from one skill to the next sooner |
 | A, 9773 Sacra: Poena Divina IV: cannot follow Sacra: Crossing Slash III (exit); put a wait before it | `not known` | ways into the skill in the action files; the player may press something in between |
 | A, 9708 Combo: Bone Breaker: left out, no time in our data | `our data` | no time and no damage in `game-skills.json`; the players use it after every Crushing Descent |
@@ -106,8 +106,8 @@ Skills whose largest use in the app is below the sum of their tooltip:
 
 - The note counts critical hits and the back attack in its damage; it was not compared with our base damage.
 - The cooldowns of 9858 and 9859.
+- Whether normal skills keep their normal damage in Purgatum too.
 
 For the game (a test by the owner):
 
 - Seraph: the cooldown of Sacra: and Purga: Judgment of Justice.
-- Seraph: do skills of the normal form still work during Sacramentum, and with which damage?

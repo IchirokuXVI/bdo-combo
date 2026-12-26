@@ -15,10 +15,10 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | built by, how much | one level for each last attack of Prime: Cloudspire, Fog Cleave, Cloudveil, Cloud General, Blade Waltz, Cloud Shield, Fogbloom and the chains (8745); 8711 Prime: Cloud Legion (180 s) gives level 4 at once |
 | most, and how long | 4 levels: 3, 6, 10 and 20 s |
 | what it changes | All AP +20 at every level; Critical Hit Rate +7, +12, +28, +42%. From level 2, three skills also lower Damage Reduction by 20, for 5 s, from level 4 for 10 s |
-| used up or runs out | runs out; each weave starts the time again, `unverified` |
+| used up or runs out | runs out; at level 4 every skill that gives fog starts the 20 s again. The lower levels are much shorter, so a combo that starts without fog must raise it quickly, in a precise order (the owner, from the game, 2026-12-26) |
 | when it does not work | - |
 | what the app does today | not counted |
-| source of each value | tooltips of 8745, 8714, 8719, 8725; buffs 10465 to 10468 in group 2348 |
+| source of each value | tooltips of 8745, 8714, 8719, 8725; buffs 10465 to 10468 in group 2348; the owner |
 
 ### Warriors of Fog
 
@@ -71,9 +71,5 @@ Skills whose largest use in the app is below the sum of their tooltip:
 
 ## Open questions
 
-- Whether a weave raises the level by one each time, and which skills start the time again.
+- Whether a weave raises the level by one each time.
 - A second player with a full combo in text.
-
-For the game (a test by the owner):
-
-- Dosa Succession: in a loop, does the fog stay at level 4?
