@@ -8,6 +8,7 @@
 //   node scripts/research/combo_compare.mjs generate agent-awakening 10
 //   node scripts/research/combo_compare.mjs scan agent-awakening
 //   node scripts/research/combo_compare.mjs find agent-awakening "Wraithfire" "To the Gallows"
+//   node scripts/research/combo_compare.mjs list agent-awakening
 // Several specs at once: `scan all`. `~` before a number is a wait, as in combos.json.
 //
 // score: where a step breaks it tries a wait there, then leaves the step out and goes on, and
@@ -22,8 +23,8 @@ import { join } from 'node:path'
 import { createServer } from 'vite'
 
 const [mode, folderAsked, ...rest] = process.argv.slice(2)
-if (!['score', 'generate', 'scan', 'find'].includes(mode) || !folderAsked) {
-  console.error('Usage: combo_compare.mjs score|generate|scan|find <class-spec>|all [...]')
+if (!['score', 'generate', 'scan', 'find', 'list'].includes(mode) || !folderAsked) {
+  console.error('Usage: combo_compare.mjs score|generate|scan|find|list <class-spec>|all [...]')
   process.exit(1)
 }
 const RESEARCH = 'docs/research'
@@ -108,6 +109,12 @@ try {
         const low = part.toLowerCase()
         const found = [...names].filter(([, name]) => name.toLowerCase().includes(low))
         console.log(`${part}: ${found.map(([no, name]) => `${no} ${name}`).join('; ') || 'none'}`)
+      }
+    } else if (mode === 'list') {
+      // number, name, cooldown in s, damage of the tooltip, damage the app counts at most
+      for (const no of skills) {
+        const skill = game?.skills[no]
+        console.log([no, nameOf(no), skill?.cooldown ?? '', round(tooltip(no)), round(most(no))].join('\t'))
       }
     } else if (mode === 'generate') {
       const options = builder.buildingOptions(kept, scored, {}, undefined)
