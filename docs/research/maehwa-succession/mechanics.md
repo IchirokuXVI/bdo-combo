@@ -1,0 +1,116 @@
+# Maehwa Succession: mechanics and combos
+
+Checked: 2026-12-26. Region: NA/EU. Patch: 2026-12-24 (client 3561).
+Tooltips: S04 and the installed client, by [`game_files_tables.py`](../../../scripts/research/game_files_tables.py).
+Numbers of ours are `computed` by [`combo_compare.mjs`](../../../scripts/research/combo_compare.mjs) with the app's code.
+How to read this page: [class-mechanics.md](../class-mechanics.md). The combos are for comparing, not for the app.
+
+## Mechanics
+
+### Red Petals and Red Blade
+
+| field | value |
+|---|---|
+| kind | `state` |
+| built by, how much | one petal for each use of 4687 Prime: Decapitation and 4177 Prime: Dragon Bite; Chase gives up to 2 |
+| most, and how long | 3 petals start Red Blade, 30 s |
+| what it changes | with 3 petals, Prime: Carver, Divider, Decapitation, Red Moon or Blooming starts Red Blade, which counts as holding the Tiger Blade: those skills get their second set of attacks |
+| used up or runs out | runs out; 4687 and 4177 start its time again |
+| when it does not work | Chase makes no petal with the Tiger Blade drawn |
+| what the app does today | not counted: a skill has its plain attacks |
+| source of each value | tooltips of 4687, 4177; buff 18634 in group 683; `sub resource(4,2,0)` in the ways in of 4687 |
+
+### Tiger Blade
+
+| field | value |
+|---|---|
+| kind | `state` |
+| built by, how much | 1554 (150 s) |
+| most, and how long | 30 s |
+| what it changes | the same second set of attacks, Attack Speed +23% |
+| used up or runs out | runs out; 4684 Prime: Red Moon puts it away |
+| when it does not work | - |
+| what the app does today | not counted; skills of 60 s or more are left out at first |
+| source of each value | tooltip of 1554 |
+
+### Prime: Blade of Maehwa
+
+| field | value |
+|---|---|
+| kind | `state` |
+| built by, how much | 4243 (180 s) |
+| most, and how long | 30 s |
+| what it changes | All AP +35, Attack Speed +20%; six skills do 422% more |
+| used up or runs out | runs out |
+| when it does not work | the 422% not with the Tiger Blade drawn |
+| what the app does today | not counted |
+| source of each value | tooltip of 4243 |
+
+### Maehwa's Will
+
+| field | value |
+|---|---|
+| kind | `cooldown` |
+| built by, how much | 6793 (12 s) |
+| most, and how long | - |
+| what it changes | gives the AP and accuracy of Red Blade again when it ends |
+| used up or runs out | - |
+| when it does not work | ready again when Red Blade starts |
+| what the app does today | not counted |
+| source of each value | tooltip of 6793 |
+
+## Combos
+
+Both combos are from the class sheet (S71), by its author. A second player was not found in text.
+
+| | combo | player | source | date, patch | length | damage | order |
+|---|---|---|---|---|---|---|---|
+| **A** | Medium Combo (Prio damage) | Netherax | S71, [sheet](https://docs.google.com/spreadsheets/d/14RzMwNcl-bTS_s8tSJC6g6BolCmAtue5Pc0_SSx7jWI/edit), tab `DPS`, row 9 | the tab has no date; read 2026-12-25 | 7.95 s | 235 195% base, 656 842% with critical hits | `unverified`: read from the formula |
+| **B** | Hold LMB Combo | Netherax | S71, [sheet](https://docs.google.com/spreadsheets/d/14RzMwNcl-bTS_s8tSJC6g6BolCmAtue5Pc0_SSx7jWI/edit), tab `DPS`, row 12 | the tab has no date; read 2026-12-25 | 3.15 s | 112 316% base, 313 923% with critical hits | `unverified`: read from the formula |
+
+**A**: 4677 Prime: Carver IV, 4680 Prime: Blind Thrust IV, 4181 Prime: Blind Slash, 4684 Prime: Red Moon III, 2746 Chaos: Crimson Gust, 4036 Decapitating Dragon, 4674 Prime: Blooming III, 4177 Prime: Dragon Bite, 4687 Prime: Decapitation IV, 4689 Prime: Petal Swirl, 1545 Razorblade Corolla, 4185 Prime: Whirlwind Cut, 4682 Prime: Divider III.
+
+**B**: 4684 Prime: Red Moon III, 2746 Chaos: Crimson Gust, 4036 Decapitating Dragon, 4674 Prime: Blooming III, 4687 Prime: Decapitation IV, 4689 Prime: Petal Swirl.
+
+**Ours**, the best of the generator at 8 s, "Most damage", default Parameters: 4677 Prime: Carver IV, 4680 Prime: Blind Thrust IV, 1619 Backstab, 4181 Prime: Blind Slash, 4674 Prime: Blooming III, 1545 Razorblade Corolla, 6124 Elvia: Silent Blade's Light, 2746 Chaos: Crimson Gust, 4036 Decapitating Dragon, 4177 Prime: Dragon Bite, 4687 Prime: Decapitation IV, 4689 Prime: Petal Swirl, 3181 Absolute: Roundhouse Kick, 2822 Blooming Step, 4037 Decapitating Cyclone, 4680 Prime: Blind Thrust IV, 1619 Backstab. 7.62 s, 571 101% damage, 74 963 %/s.
+
+## Differences
+
+| what | reason | what was checked |
+|---|---|---|
+| 4677 Prime: Carver IV, row "Red: Carver + Extra (fast)": sheet 16 848%, ours 11 230% | `mechanic` | every hit of the tooltip; the row is the Red Blade version |
+| 4680 Prime: Blind Thrust IV, row "Blind Thrust + Backstab": sheet 12 366%, ours 5 070% | `not known` | no whole number of the tooltip's hits gives the sheet's figure |
+| 4036 Decapitating Dragon, row "Decapitating Dragon (2)": sheet 12 644%, ours 17 710% | `cut short` | the sheet counts 2 of 2 hits of 6322%: its row leaves the skill early |
+| 4674 Prime: Blooming III, row "Red: Blooming": sheet 30 632%, ours 21 226% | `mechanic` | the row is the Red Blade version |
+| 4687 Prime: Decapitation IV, row "Red: Decapitation (2)": sheet 10 928%, ours 16 392% | `mechanic` | 2 of 2 hits of 2732%, 1 of 2 hits of 5464%; the row is the Red Blade version |
+| 1545 Razorblade Corolla, row "Razorblade Corolla (skip 1)": sheet 21 670%, ours 27 088% | `cut short` | the sheet counts 6 hits of 2709% (tooltip: 2) and 1 hits of 5417% (tooltip: 2): its row leaves the skill early |
+| 4185 Prime: Whirlwind Cut, row "Whirlwind Cut (1+2+3+Ultimate)": sheet 29 162%, ours 3 532% | `not known` | no whole number of the tooltip's hits gives the sheet's figure |
+| 4682 Prime: Divider III, row "Red: Divider (7)": sheet 28 119%, ours 4 030% | `mechanic` | the row is the Red Blade version |
+| A, time of a step: 2 of 13 within 10%; most apart: Blind Thrust + Backstab (sheet 0.33 s, ours 1.78 s), Red: Divider (7) (sheet 1.50 s, ours 2.42 s), Red: Red Moon (sheet 0.72 s, ours 1.47 s), Whirlwind Cut (1+2+3+Ultimate) (sheet 1.12 s, ours 0.38 s) | `not known` | the order is `unverified`, and our time of a step depends on the next skill. The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 8 of the 11. All are in the table of times of the overview |
+| B, time of a step: 1 of 6 within 10%; most apart: Petal Swirl (sheet 0.47 s, ours 4.56 s), Red: Red Moon (sheet 0.72 s, ours 1.52 s), Red: Blooming (no postcancel) (sheet 0.77 s, ours 0.53 s), Chaos: Crimson Gust (sheet 0.57 s, ours 0.65 s) | `not known` | the order is `unverified`, and our time of a step depends on the next skill. The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 4 of the 5. All are in the table of times of the overview |
+| 4684 Prime: Red Moon III: in both combos, in none of our three | `our search` | it hits in our engine (cooldown 7 s, 33 170% a use), and our three combos leave it out: the search ranks others higher |
+| 1619 Backstab: we repeat it, no player does | `our search` | cooldown 6 s; it follows Blind Thrust quickly |
+
+Skills whose largest use in the app is below the sum of their tooltip:
+
+| skill | tooltip, % | app at most, % | why |
+|---|---|---|---|
+| 4243 Prime: Blade of Maehwa | 422 | 0 | `mechanic`: its 422% goes to other skills |
+| 4677 Prime: Carver IV | 16 848 | 11 230 | `mechanic`: the second set of attacks needs Red Blade or the Tiger Blade |
+| 4244 Prime: Charged Stub Arrow | 6 388 | 0 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
+| 4682 Prime: Divider III | 9 404 | 4 030 | `mechanic`: the extra attack needs Red Blade or the Tiger Blade |
+| 4177 Prime: Dragon Bite | 11 668 | 3 686 | `mechanic`: two of its lines need the Tiger Blade |
+| 3186 Absolute: Dragon Claw | 7 152 | 3 852 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
+| 3190 Absolute: Lunar Slash | 7 512 | 3 756 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
+| 3175 Absolute: Slice | 7 155 | 2 385 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
+| 1566 Ultimate: Nemesis Slash | 4 917 | 0 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
+| 4185 Prime: Whirlwind Cut | 8 830 | 3 532 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
+
+## Open questions
+
+- How the figures of the "Red" rows of the sheet are made: they are not always a whole number of the tooltip's hits.
+- Whether starting Red Blade uses all three petals.
+
+For the game (a test by the owner):
+
+- Maehwa Succession: does Red Blade ever drop in a normal rotation at a spot, or do Decapitation and Dragon Bite always keep it on?
