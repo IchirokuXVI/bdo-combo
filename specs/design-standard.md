@@ -1,7 +1,7 @@
 # Design standard
 
 Status: accepted
-Last updated: 2026-12-25
+Last updated: 2026-12-26
 
 The parts and rules every screen is built from
 ([decision 0019](decisions/0019-one-design-standard.md)). Drawn as screen 27 in
@@ -47,8 +47,8 @@ files are served with the app and never requested from another site
 | Size (px) | Used for |
 |---|---|
 | 56 | page title |
-| 40 | main number, page title on a phone |
-| 28 | dialog title, other numbers |
+| 40 | main number |
+| 28 | page title on a phone, dialog title, other numbers |
 | 22 | headings, card names, tabs |
 | 18 | small numbers |
 | 16 | text, fields, buttons |
@@ -92,10 +92,11 @@ Every page has it; the full screen view does not.
 | Current section of the navbar | light text; an amber diamond of 8 px on the line, with a ring of 2 px in the page colour; an amber glow of 112 x 44 px rising from the line. Diamond and glow are centred on the word, not on the word and its arrow, and have the same size for every name |
 | Section under the pointer, or with its menu open | light text, no diamond |
 | Menu of a section | Raised, outline in Border, 176 px wide or more, directly under the line and starting at the left edge of the name's box; one row of 44 px for each page, text only. The page under the pointer has a Line background; the current page is amber, weight 600. The diamond stays on top of the menu |
-| Emblem | three diamonds, sides of 36, 50 and 36 px, left of the title |
+| Title | one size on every page, 56, and 28 on a phone. It starts at the same place on every page and is on one line, so the title line, and the Class field under it, never move. On a phone "Combos and layouts" fits at 360 px. Only a long name that the user or a creator gave can wrap there. Owner, 2026-12-26 |
+| Emblem | three diamonds, sides of 36, 50 and 36 px, left of the title. On a phone 0.62 of that, on every page |
 | Title line | runs from the emblem to the right edge and ends in a small diamond |
 | Above the line | title, then the page's actions at the right end |
-| Under the line | back link, then the details |
+| Under the line | the Class field with its label at the left, then a line of quiet text 24 px after it (Browse, Saved, the combo builder and Skills, always in the same place); on the other pages the back link, then the details. On a phone the field, the text and the actions share one panel |
 | Tabs | light text, an amber glow as wide as the tab and an amber diamond of 12 px on the line under the current tab; a grey one (`#A9B8B0`) under the pointer. On a phone a tab can have a shorter name: "Into (26)" |
 
 | Page | Emblem shows |
@@ -168,7 +169,8 @@ section of the navbar and the current tab gets an amber diamond.
 
 ## Rules
 
-1. The page header comes first (see above), filters in one row under it.
+1. The page header comes first (see above), filters in one row under it. The
+   class is not one of them: it is in the header.
 2. Nothing jumps: a button keeps its place and width when the selection or
    its own label changes. Text of unknown length goes after the buttons and
    is cut with dots.

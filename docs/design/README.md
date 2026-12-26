@@ -125,6 +125,20 @@ accepts the build. They win over screen 112, and over 1, 11, 15 and 85, for
 the card. Screen 138 is not a page of the app: it collects the states, with
 the details of the warning icon open. "42–72%" and "42–100%" are examples.
 
+On 2026-12-26 the owner asked for the Class field in the page header of
+Browse and Saved, as in the combo builder and Skills, with one class shown at
+a time ([decision 0069](../../specs/decisions/0069-one-class-at-a-time.md)).
+Every screen that shows one of those pages was changed: 1, 4, 6 to 8, 11, 12,
+14, 15, 32, 34, 35, 38 to 41, 43 to 52, 58, 59, 69, 70, 72, 75, 77 to 81, 83 to 85,
+87, 126, 127, 132, 137 and 139. Screen 159 is new: Saved, for a class with
+nothing while another class has saved items. Built the same day; the owner has
+not approved the changed screens yet.
+
+The same day the owner asked for one size of the page title on every page. On
+every phone screen with a page header (15, 16, 25, 50 to 52, 59, 68, 72, 75, 95 to 97, 103,
+132, 136, 139, 143, 152, 153 and 156 to 158) the title is now 28 px and the
+emblem has the smaller size that only the combo builder had.
+
 Screens 144 to 158 are the suggestions of the combo builder and its generator,
 approved by the owner on 2026-12-26. The suggestions (144, 145, 146, 152) are
 built and wait for the owner's acceptance, except what the owner changed later that
@@ -179,7 +193,7 @@ Every screen also needs [app-screens.md](../../specs/app-screens.md),
 
 | Area | Screens | Decisions |
 |---|---|---|
-| Browse | 1, 11, 12, 15, 85, 137 to 139 | 0011, 0012, 0054, 0058 |
+| Browse | 1, 11, 12, 15, 85, 137 to 139 | 0011, 0012, 0054, 0058, 0069 |
 | Combo page, Combo tab | 2, 13, 16 | 0013, 0020 |
 | Combo page, Layout tab | 3, 25 | 0013, 0014, 0015 |
 | Building and editing a layout | 19, 29, 30, 31, 33, 36, 37 | 0007, 0014, 0015, 0020 |
@@ -187,7 +201,7 @@ Every screen also needs [app-screens.md](../../specs/app-screens.md),
 | Skill inputs and notes | 53 | 0009, 0015 |
 | Quick slot keys | 54, 55, 56, 57 | 0014, 0037 |
 | Full screen and screenshots | 23, 24, 26, 82 | 0013, 0017, 0054 |
-| Library | 4, 14, 32, 34, 35 | 0012, 0020 |
+| Library | 4, 14, 32, 34, 35, 159 | 0012, 0020, 0069 |
 | Saving and unlocking | 6, 18 | 0012, 0015 |
 | Copying to the game's folder | 38, 39, 40, 41, 42 | 0032, 0033 |
 | Characters | 43, 44, 45, 52, 58, 59 | 0033, 0034, 0038 |
@@ -202,7 +216,7 @@ Every screen also needs [app-screens.md](../../specs/app-screens.md),
 | Combo builder, timeline | 133 to 136 | 0016, 0039, 0062 |
 | Combo builder, suggestions | 144, 145, 146, 152 | 0003, 0039, 0058, 0062 |
 | Combo builder, generator | 147 to 151, 153 to 158 | 0003, 0039, 0058, 0062, 0063, 0064, 0066 |
-| Class list | 76, 77 | 0005 |
+| Class list | 76, 77 | 0005, 0069 |
 | Navbar | 125 to 128, 130 to 132 | 0019, 0029 |
 | Skills | 88 to 97, 140 to 143 | 0047, 0048, 0049, 0056 |
 | Design standard | 27 | 0019 |

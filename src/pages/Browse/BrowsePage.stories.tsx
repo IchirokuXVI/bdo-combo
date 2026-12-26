@@ -4,7 +4,7 @@ import preview from '../../../.storybook/preview'
 import '../../data/ninjaLoaded.ts'
 import { browseItems, comboNumbers } from '../../data/browse.ts'
 import type { NotSavedReason } from '../../components/NotSavedMessage/NotSavedMessage.tsx'
-import { CLASSES } from '../../data/classes.ts'
+import { FIRST_CLASS } from '../../data/classes.ts'
 import { layoutPageData } from '../../data/comboPage.ts'
 import { RAGE_TICK } from '../../data/parameterTicks.ts'
 import { defaultParameters, type Parameters } from '../../data/parameters.ts'
@@ -17,8 +17,8 @@ import {
 } from './BrowsePage.tsx'
 
 const start: BrowseFilters = {
+  ...FIRST_CLASS,
   show: 'combos',
-  class: '',
   loopsOnly: false,
   order: 'dps',
   direction: 'down',
@@ -80,7 +80,6 @@ const meta = preview.meta({
     items: itemsWith(parameters),
     layoutOf: ({ id }) =>
       layoutPageData(id, COMBO_SOURCES, LAYOUTS, undefined, parameters)?.layout ?? undefined,
-    classes: CLASSES,
     filters: start,
     onFiltersChange: fn(),
     saved: new Set<string>(),
@@ -115,35 +114,34 @@ export const Layouts = meta.story({
   args: { filters: { ...start, show: 'layouts' } },
 })
 
-/** Choosing a class with no content shows the empty state; Clear filters brings the cards back. */
+/** Mock 12: a class with nothing yet says which classes have something. */
 export const Empty = meta.story({
-  args: { filters: { ...start, class: 'Warrior' } },
+  args: { filters: { ...start, class: 'Warrior', spec: 'Succession' } },
 })
 
 export const Phone = meta.story({
   globals: { viewport: { value: 'phone' } },
 })
 
-export const FilterToAnEmptyClassAndBack = meta.story({
-  name: 'Filter to an empty class and back',
+/** One class at a time: another one takes the place of the cards, and the list keeps its filters. */
+export const ChangeTheClass = meta.story({
+  name: 'Change the class',
   play: async ({ canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole('combobox', { name: 'Class' }))
-    await userEvent.click(canvas.getByRole('option', { name: 'Warrior' }))
+    const choose = async (name: string) => {
+      await userEvent.click(canvas.getByRole('combobox', { name: 'Class' }))
+      await userEvent.click(canvas.getByRole('option', { name }))
+    }
+    await userEvent.click(canvas.getByRole('switch', { name: 'Loops only' }))
+    await choose('Drakania, Awakening')
     await expect(
-      canvas.getByRole('heading', { name: 'No combos for Warrior yet' }),
-    ).toBeVisible()
-    await expect(
-      canvas.getByText('Ninja and Drakania are the only classes with combos and layouts so far.'),
+      canvas.getByRole('heading', { name: 'No loops for Drakania, Awakening yet' }),
     ).toBeVisible()
     await userEvent.click(canvas.getByRole('button', { name: 'Clear filters' }))
-    await expect(
-      canvas.getByRole('heading', { name: 'Community combo' }),
-    ).toBeVisible()
-    await userEvent.click(canvas.getByRole('combobox', { name: 'Class' }))
-    await expect(canvas.getByRole('option', { name: 'All classes' })).toHaveAttribute(
-      'aria-selected',
-      'true',
-    )
+    await expect(canvas.getByText('So far there are only combos for Succession Ninja.')).toBeVisible()
+    await userEvent.click(canvas.getByRole('button', { name: 'Layouts' }))
+    await expect(canvas.getAllByRole('article')).toHaveLength(1)
+    await choose('Ninja, Succession')
+    await expect(canvas.getAllByRole('article')).toHaveLength(2)
   },
 })
 

@@ -1,7 +1,7 @@
 // The combo being built, kept in this browser (app-screens.md, "Keeping and
 // opening"; saved-data.md, "Where it is kept"). It is not a record: neither
 // export nor the folder has it. Undo is not kept here (decision 0040).
-import { CLASS_SPECS, type ClassSpec } from './classes.ts'
+import { CLASS_SPECS, FIRST_CLASS, type ClassSpec } from './classes.ts'
 import { fromSeq, toSeq, type BuildStep } from './comboBuilder.ts'
 import { seqInNumbers } from './skillCodes.ts'
 
@@ -38,9 +38,6 @@ export type BuilderOpening = ClassSpec & { seq: string; loop: boolean; from?: st
 
 /** What the navigation to `#/builder` carries. */
 export type BuilderState = { open?: BuilderOpening } | null
-
-/** The class the builder starts on. */
-export const FIRST_CLASS: ClassSpec = { class: 'Ninja', spec: 'Succession' }
 
 /** An empty combo of a class, with the settings of a first visit. */
 export function emptyBuilder(of: ClassSpec = FIRST_CLASS): KeptBuilder {

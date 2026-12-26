@@ -93,6 +93,7 @@ Research findings are not specs. They live in
 | [0066](decisions/0066-skills-that-cannot-be-learned-together.md) | Skills that cannot be learned together: a combo uses only one of them, and the user can pick which in the generator | accepted |
 | [0067](decisions/0067-leaving-a-skill-after-some-of-its-hits.md) | Leaving a skill after some of its hits: one entry for each number of hits, 0 included, on one cooldown | accepted |
 | [0068](decisions/0068-suggestions-to-start-a-combo.md) | Suggestions to start a combo: an empty combo gets them too, and none are shown while the combo has a problem to fix | proposed |
+| [0069](decisions/0069-one-class-at-a-time.md) | Every page has the Class field in its header, and Browse and Saved show one class at a time | accepted |
 | [0070](decisions/0070-what-a-buff-counts-for.md) | What a buff counts for: an add-on needs a hit, down, air and special attack buffs of skills count, and what a use adds with its buff | accepted |
 | [0071](decisions/0071-ninja-from-the-game-files.md) | Succession Ninja is scored from the game's files, like every class; skills by number | proposed |
 
