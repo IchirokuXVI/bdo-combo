@@ -1,0 +1,83 @@
+# Mystic Succession: mechanics and combos
+
+Checked: 2026-12-26. Region: NA/EU. Patch: 2026-12-24 (client 3561).
+Tooltips: S04 and the installed client, by [`game_files_tables.py`](../../../scripts/research/game_files_tables.py).
+Numbers of ours are `computed` by [`combo_compare.mjs`](../../../scripts/research/combo_compare.mjs) with the app's code.
+How to read this page: [class-mechanics.md](../class-mechanics.md). The combos are for comparing, not for the app.
+
+## Mechanics
+
+### Martial Spirit Shards
+
+| field | value |
+|---|---|
+| kind | `state` |
+| built by, how much | certain skill hits; 1 for a hit when several Succession skills are comboed (5457; how many: `unverified`) |
+| most, and how long | 3 shards; the counter is 10 for a shard |
+| what it changes | with 3, 5406 Prime: Rage Hammer does 14 081% x2 for 6226% x2, 5404 Prime: Roaring Tiger 13 556% x2 for 6259% x2, 5408 Prime: Wave Orb 17 137% x2 for 6552% x2 and charges faster. 5465 Crouching Wolf gives Attack Speed +20% for 10 s in place of +10% |
+| used up or runs out | all 3 at once by the three skills, 1 by Crouching Wolf |
+| when it does not work | fewer than 3: the plain skill |
+| what the app does today | the plain skill is counted: 12 452, 12 518 and 13 104% |
+| source of each value | tooltips of 5457, 5404, 5406, 5408, 5465; `sub resource(4,30,0)` in the ways in |
+
+## Combos
+
+Both are from the class sheet (S71); the name of B names a second player, Doll. Order `unverified` where the table says so.
+
+| | combo | player | source | date, patch | length | damage | order |
+|---|---|---|---|---|---|---|---|
+| **A** | 3x Spender Burst | Doll / McPero | S71, [sheet](https://docs.google.com/spreadsheets/d/1HXOxSNJH93ZSEWtHV6frETGr-v9Ocu9SR3Y6Ey3zAVg/edit), tab `DPS`, row 9 | the tab has no date; read 2026-12-25 | 5.93 s | 201 644% base, 563 595% with critical hits | sure: the author wrote it in a note |
+| **B** | Doll 2x clout combo | Doll | S71, [sheet](https://docs.google.com/spreadsheets/d/1HXOxSNJH93ZSEWtHV6frETGr-v9Ocu9SR3Y6Ey3zAVg/edit), tab `DPS`, row 10 | the tab has no date; read 2026-12-25 | 8.90 s | 293 134% base, 818 054% with critical hits | sure: the author wrote it in a note |
+
+**A**: 3064 Absolute: Elbow Edge, 5408 Prime: Wave Orb, 2787 Hurricane Kick, 5384 Prime: Tornado Kick III, 5404 Prime: Roaring Tiger, 5398 Prime: Fist Fury IV, 5402 Prime: Thunder Pound IV, 3063 Absolute: Death Clout, 5406 Prime: Rage Hammer.
+
+**B**: 3064 Absolute: Elbow Edge, 5408 Prime: Wave Orb, 2787 Hurricane Kick, 3063 Absolute: Death Clout, 5404 Prime: Roaring Tiger, 5398 Prime: Fist Fury IV, 5402 Prime: Thunder Pound IV, 3063 Absolute: Death Clout, 5406 Prime: Rage Hammer, 5403 Prime: Somersault, 5384 Prime: Tornado Kick III, 5394 Prime: Hidden Claw IV, 5404 Prime: Roaring Tiger.
+
+**Ours**, the best of the generator at 6 s, "Most damage", default Parameters: 5403 Prime: Somersault, 5394 Prime: Hidden Claw IV, 5404 Prime: Roaring Tiger, 2787 Hurricane Kick, 3063 Absolute: Death Clout, 3068 Absolute: Twisted Collision, 5407 Prime: Sea Burial, 5398 Prime: Fist Fury IV, 5408 Prime: Wave Orb, 5390 Prime: Soul Basher III. 5.83 s, 409 145% damage, 70 143 %/s.
+
+## Differences
+
+| what | reason | what was checked |
+|---|---|---|
+| A, 2787 Hurricane Kick: cannot follow Prime: Wave Orb (exit); put a wait before it | `not known` | ways into the skill in the action files; the player may press something in between |
+| 3064 Absolute: Elbow Edge, row "Elbow Edge": sheet 4 332%, ours 1 694% | `not known` | no whole number of the tooltip's hits gives the sheet's figure |
+| 5408 Prime: Wave Orb, row "Wave Orb Cancel": sheet 34 274%, ours 13 104% | `mechanic` | 2 of 2 hits of 17137%; the row counts the enhanced attack that spends 3 shards |
+| 5404 Prime: Roaring Tiger, row "Roaring Tiger Cancel": sheet 27 112%, ours 12 518% | `mechanic` | 2 of 2 hits of 13556%; the row counts the enhanced attack that spends 3 shards |
+| 5398 Prime: Fist Fury IV, row "Fist Fury Last 2 hits": sheet 15 384%, ours 7 692% | `our data` | the sheet counts 4 hits of 3846% (at most 5); the app has fewer hits |
+| 5402 Prime: Thunder Pound IV, row "Thunderpound Short": sheet 14 434%, ours 18 558% | `cut short` | the sheet counts 7 of 7 hits of 2062%: its row leaves the skill early |
+| 3063 Absolute: Death Clout, row "Death Clout Flow Full": sheet 39 744%, ours 13 248% | `our data` | the sheet counts 3 times the tooltip; the app has fewer hits |
+| 5406 Prime: Rage Hammer, row "Rage Hammer Cancel": sheet 28 162%, ours 12 452% | `mechanic` | 2 of 2 hits of 14081%; the row counts the enhanced attack that spends 3 shards |
+| A, time of a step: 0 of 9 within 10%; most apart: Rage Hammer Cancel (sheet 0.65 s, ours 2.85 s), Wave Orb Cancel (sheet 0.48 s, ours 1.64 s), Thunderpound Short (sheet 0.70 s, ours 1.35 s), Death Clout Flow Full (sheet 1.10 s, ours 0.60 s) | `not known` | The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 6 of the 9. All are in the table of times of the overview |
+| 5394 Prime: Hidden Claw IV, row "Hidden Claw Short": sheet 14 640%, ours 15 929% | `cut short` | the sheet counts 4 hits of 3660% (at most 4): its row leaves the skill early |
+| B, time of a step: 0 of 13 within 10%; most apart: Roaring Tiger Cancel (sheet 0.35 s, ours 4.02 s), Wave Orb Cancel (sheet 0.48 s, ours 1.66 s), Thunderpound Short (sheet 0.70 s, ours 1.37 s), Death Clout Flow Full (sheet 1.10 s, ours 0.60 s) | `not known` | The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 8 of the 13. All are in the table of times of the overview |
+| 3064 Absolute: Elbow Edge: in both combos, in none of our three | `our search` | it hits in our engine (cooldown 5 s, 1 694% a use), and our three combos leave it out: the search ranks others higher |
+| 5402 Prime: Thunder Pound IV: in both combos, in none of our three | `our search` | it hits in our engine (cooldown 5 s, 18 558% a use), and our three combos leave it out: the search ranks others higher |
+| 5406 Prime: Rage Hammer: in both combos, in none of our three | `mechanic` | we count it without shards, at less than half |
+| 5384 Prime: Tornado Kick III: in both combos, in none of our three | `our search` | it hits in our engine (cooldown 5 s, 14 578% a use), and our three combos leave it out: the search ranks others higher |
+
+Skills whose largest use in the app is below the sum of their tooltip:
+
+| skill | tooltip, % | app at most, % | why |
+|---|---|---|---|
+| 3261 Absolute: Binding Knee Strike | 3 301 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
+| 3064 Absolute: Elbow Edge | 5 082 | 1 694 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
+| 5398 Prime: Fist Fury IV | 11 538 | 7 692 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
+| 3054 Absolute: Fist of True Strength | 3 604 | 1 802 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
+| 3053 Absolute: Heavy Fist | 9 436 | 4 044 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
+| 5406 Prime: Rage Hammer | 40 614 | 12 452 | `mechanic`: the larger lines need 3 shards, and then the smaller ones do not come |
+| 3065 Absolute: Rib Crusher | 7 209 | 2 403 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
+| 5404 Prime: Roaring Tiger | 39 630 | 12 518 | `mechanic`: the larger lines need 3 shards, and then the smaller ones do not come |
+| 5405 Prime: Scissor Kick | 12 288 | 6 144 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
+| 5390 Prime: Soul Basher III | 23 532 | 13 088 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
+| 5387 Prime: Sweeping Kick III | 14 640 | 7 320 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
+| 3055 Absolute: Triple Flying Kick | 3 368 | 1 774 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
+| 5408 Prime: Wave Orb | 47 378 | 13 104 | `mechanic`: the larger lines need 3 shards, and then the smaller ones do not come |
+| 2732 Wolf's Frenzy | 1 653 | 0 | `our data`: no attack was read |
+
+## Open questions
+
+- How many Succession skills in a row it takes before hits give shards.
+
+For the game (a test by the owner):
+
+- Mystic Succession: how many Succession skills in a row until every hit gives a shard?

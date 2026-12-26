@@ -1,0 +1,84 @@
+# Tamer Awakening: mechanics and combos
+
+Checked: 2026-12-26. Region: NA/EU. Patch: 2026-12-24 (client 3561).
+Tooltips: S04 and the installed client, by [`game_files_tables.py`](../../../scripts/research/game_files_tables.py).
+Numbers of ours are `computed` by [`combo_compare.mjs`](../../../scripts/research/combo_compare.mjs) with the app's code.
+How to read this page: [class-mechanics.md](../class-mechanics.md). The combos are for comparing, not for the app.
+
+## Mechanics
+
+### Resonance
+
+| field | value |
+|---|---|
+| kind | `state` |
+| built by, how much | the last of 8 skills decides the beast: Skybound Stab and Flow: Ascension the Vermillion Bird; Beast Rampage and Flow: Intimidation the White Tiger; Allround Spinner and Flow: Soaring Strike the Black Turtle; Moonlight Strike and Flow: Full Moon the Azure Dragon |
+| most, and how long | 1 at a time, 1 hour |
+| what it changes | 2555 Legendary Beast Dance: Echo has a form for each beast: 4038% x4 for the Bird, 8075% x2 for the others, and an effect: burn; All Evasion +48; the enemy's Damage Reduction -25; Magic AP +28 |
+| used up or runs out | Echo: `unverified` |
+| when it does not work | no beast: Echo cannot be used |
+| what the app does today | not checked: the app lets Echo follow by its ways in alone |
+| source of each value | tooltip of 2555; buffs 8006 to 8009 in groups 2218, 2224, 2225 and 2226, asked for by the start of 2555 |
+
+### Heuklang
+
+| field | value |
+|---|---|
+| kind | `state` |
+| built by, how much | 1347 Summon Heuklang |
+| most, and how long | 60 min |
+| what it changes | attacks with some skills: 933% for each hit, at the highest level, 2 to 8 hits |
+| used up or runs out | ends by himself |
+| when it does not work | she is in water, or he is far |
+| what the app does today | not counted: 6 hits of 5309% are all that Allround Spinner has in the app |
+| source of each value | tooltips of 1347, 1916 and 1921 |
+
+## Combos
+
+Both are from videos, by two players. The class has no sheet of this spec in the list of S71.
+
+| | combo | player | source | date, patch | length | damage | order |
+|---|---|---|---|---|---|---|---|
+| **A** | Tamer Awakening BDO: Combo PvE de 12 golpes com bastão e besta 🐾 | YuskeCodex | S128, [video](https://www.youtube.com/watch?v=Wao5SC0xyUw), description | 2026-12-23 | not given | not given | sure: written by the player |
+| **B** | BDO Tamer Awakening PvE COMBO & ADDONS | Borsty | S129, [video](https://www.youtube.com/watch?v=OjJHbrxSufE), description | 2025-10-07 | not given | not given | sure: written by the player |
+
+**A**: 1932 Moonlight Strike III, 1940 Flow: Full Moon, 1916 Beast Rampage IV, 1912 Skybound Stab III, 1934 Flow: Ascension, 1921 Allround Spinner IV, 1939 Flow: Soaring Strike, 2555 Legendary Beast Dance: Echo, 1926 Legendary Beast Dance IV, 1927 Cloud Stomping, 6454 Celestial Slam.
+The player wrote keys; the numbers are ours, from the keys of `game-skills.json`. The first is named (Moonlight Strike, from the quick slot). The plain LMB before F has no sure skill and is left out.
+
+**B**: 1932 Moonlight Strike III, 1912 Skybound Stab III, 1934 Flow: Ascension, 6454 Celestial Slam, 1921 Allround Spinner IV, 1939 Flow: Soaring Strike, 1940 Flow: Full Moon, 1929 Echo Pierce III, 2555 Legendary Beast Dance: Echo, 1916 Beast Rampage IV.
+The player wrote keys; the numbers are ours, from the keys of `game-skills.json`. "Hold Resonance: Azure Dragon stance active".
+
+**Ours**, the best of the generator at 9 s, "Most damage", default Parameters: 1934 Flow: Ascension, 2555 Legendary Beast Dance: Echo, 1927 Cloud Stomping, 1932 Moonlight Strike III, 1940 Flow: Full Moon, 2829 Jolt Stab, 4040 Breath Spike, 2923 Absolute: Flash Stance Shift, 1306 Dark Gaoler, 2931 Absolute: Upward Claw, 2921 Absolute: Flash, 1921 Allround Spinner IV, 1939 Flow: Soaring Strike, 1929 Echo Pierce III, 2555 Legendary Beast Dance: Echo, 2915 Absolute: Bolt Wave, 1932 Moonlight Strike III, 1940 Flow: Full Moon, 1927 Cloud Stomping, 2915 Absolute: Bolt Wave. 8.72 s, 932 575% damage, 106 995 %/s.
+
+## Differences
+
+| what | reason | what was checked |
+|---|---|---|
+| Our three combos have over 105 000 %/s, among the most of any spec; the two of the players give 68 816 and 71 828 in the same engine | `our search` | skills of the shortsword with little or no cooldown (2915, 2829, 2923, 2921) fill every gap; neither player uses them. Whether they are as fast in the game is not checked |
+| 6454 Celestial Slam: in both combos, in none of our three | `our search` | it hits in our engine (cooldown 6 s, 19 048% a use), and our three combos leave it out: the search ranks others higher |
+| 1916 Beast Rampage IV: in both combos, in none of our three | `our search` | it hits in our engine (cooldown 4 s, 15 484% a use), and our three combos leave it out: the search ranks others higher |
+| 2915 Absolute: Bolt Wave: we repeat it, no player does | `our search` | cooldown 0 s, 1 450% a use: it is ready again within the combo, and the search takes it |
+
+Skills whose largest use in the app is below the sum of their tooltip:
+
+| skill | tooltip, % | app at most, % | why |
+|---|---|---|---|
+| 1909 Celestial Bo Staff Training V | 6 816 | 1 704 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
+| 6123 Elvia: Dizzying Frenzy | 11 845 | 8 817 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
+| 2917 Absolute: Flurry of Kicks | 2 391 | 797 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
+| 2914 Absolute: Leaf Slash | 11 312 | 1 616 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
+| 1926 Legendary Beast Dance IV | 52 042 | 17 944 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
+| 2555 Legendary Beast Dance: Echo | 32 302 | 16 152 | `not known`: the tooltip adds up lines that may not come in one use; not looked at further |
+| 2932 Absolute: Lightning of Earth | 6 435 | 2 957 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
+| 2920 Absolute: Soaring Kick | 2 692 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
+| 2934 Absolute: Stretch Kick | 4 077 | 1 383 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
+| 2931 Absolute: Upward Claw | 5 796 | 2 898 | `not known`: the tooltip adds up lines that may not come in one use; not looked at further |
+
+## Open questions
+
+- What 933% of his is worth against her own figures: he may use another attack value.
+- Whether Echo uses the resonance up.
+
+For the game (a test by the owner):
+
+- Tamer Awakening: after Legendary Beast Dance: Echo, can you use Echo again without another of the 8 skills?

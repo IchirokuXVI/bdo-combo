@@ -131,7 +131,8 @@ The order of a sheet's combo is `unverified`: do not compare orders with it, and
 step that cannot follow there is a doubt, not an error.
 
 Give each difference one reason: `mechanic`, `our data`, `area or protection`,
-`old patch`, `their error`, `not known`. **`not known` after a second look goes on the
+`old patch`, `their error`, `our search` (the engine can use the skill, the search ranks
+others higher), `cut short` (the sheet's row leaves the skill early), `not known`. **`not known` after a second look goes on the
 review list** with what was tried. Do not fix data here.
 
 ### Step 3: the order of the classes
@@ -180,7 +181,14 @@ that the owner can test them in one go.
 2. **Combos**: name, player, source id, link, date, patch, skill numbers in order,
    length, damage if given, and whether the order is sure.
 3. **Differences**, one row each: what, reason, what was checked.
-4. **Open questions.**
+   Then a second table: the skills whose largest use in the app is below the sum of
+   their tooltip, with why. It also uses `charge` and `variant` (the tooltip lists
+   different ways to use the skill, and one use has one of them).
+4. **Open questions.** Those that only the game can answer come last, on their own.
+
+Changed after the trial (part A): the reasons `our search` and `cut short`, the second
+table, and the questions for the game. The times of single skills that are more than 10%
+apart are kept together in the overview, not in the pages.
 
 Every value is from a source, or `unverified`. A new source gets an id in
 `sources.md`; a video also a row in `videos.md`.

@@ -1,0 +1,117 @@
+# Deadeye Ascension: mechanics and combos
+
+Checked: 2026-12-26. Region: NA/EU. Patch: 2026-12-24 (client 3561).
+Tooltips: S04 and the installed client, by [`game_files_tables.py`](../../../scripts/research/game_files_tables.py).
+Numbers of ours are `computed` by [`combo_compare.mjs`](../../../scripts/research/combo_compare.mjs) with the app's code.
+How to read this page: [class-mechanics.md](../class-mechanics.md). The combos are for comparing, not for the app.
+
+## Mechanics
+
+### Regular Ammo or Marni Rounds
+
+| field | value |
+|---|---|
+| kind | `toggle` |
+| built by, how much | 8990 Switch 'N Load (5 s) puts Marni Rounds in |
+| most, and how long | until switched back (the buff lasts 24 hours) |
+| what it changes | nearly every skill has two lists of damage, one for each kind, and its own action |
+| used up or runs out | 8990 again, or 8900 Evasion |
+| when it does not work | - |
+| what the app does today | one of the two is counted for each skill, whichever our reading took; both are not told apart |
+| source of each value | tooltips; buff 12801 in group 2401, ended by 8990 and 8900; the actions with `_Marni` in their name |
+
+### Reset by Switch 'N Load
+
+| field | value |
+|---|---|
+| kind | `cooldown` |
+| built by, how much | 8990 after Sunset Piercer, Bulletstorm, Mayhem, Run 'N Gun, Suppressing Fire, Perfect Storm or Dust Devil: Kaboom |
+| most, and how long | the last skill used |
+| what it changes | that skill is ready again |
+| used up or runs out | at once |
+| when it does not work | 8990 on its own cooldown (5 s) |
+| what the app does today | not counted: every skill waits its full cooldown |
+| source of each value | tooltip of 8989 The Good, the Bad, the Ugly |
+
+### Gunslinger's Standoff
+
+| field | value |
+|---|---|
+| kind | `state` |
+| built by, how much | 9043 (180 s); each reset by Switch 'N Load raises it |
+| most, and how long | 30 s |
+| what it changes | All AP +10, then +26, then +40 (10 s for the higher ones) |
+| used up or runs out | runs out |
+| when it does not work | - |
+| what the app does today | not counted |
+| source of each value | tooltip of 9043; buffs 12904, 27006, 27060, 27109 |
+
+### Overcharge
+
+| field | value |
+|---|---|
+| kind | `state` |
+| built by, how much | lil' devil skills gather magic |
+| most, and how long | `unverified` |
+| what it changes | the rocket of 9037 Flow: Overcharge does 100% more |
+| used up or runs out | used by the rocket |
+| when it does not work | - |
+| what the app does today | not counted |
+| source of each value | tooltip of 9037 |
+
+## Combos
+
+Rows 65 and 66 of the sheet are by the same authors; C is a second player.
+
+| | combo | player | source | date, patch | length | damage | order |
+|---|---|---|---|---|---|---|---|
+| **A** | DPS Summary | Ucazean/Truth758 | S71, [sheet](https://docs.google.com/spreadsheets/d/1U5QqG_3qP_9v9yb4hdPayKf_ZQDiGlaEryyK89DNiXU/edit), tab `25/6/26`, row 65 | tab dated 25/6/26 | 6.88 s | 202 207% base | sure: the author wrote it in a note |
+| **B** | Regular Ammo Combo | Ucazean/Truth758 | S71, [sheet](https://docs.google.com/spreadsheets/d/1U5QqG_3qP_9v9yb4hdPayKf_ZQDiGlaEryyK89DNiXU/edit), tab `25/6/26`, row 66 | tab dated 25/6/26 | 9.42 s | 270 415% base | sure: the author wrote it in a note |
+| **C** | BDO - Deadeye - PVE Combo Guide | Faeryx | S137, [video](https://www.youtube.com/watch?v=YmH23z8kHeE), description | 2026-06-03 | not given | not given | sure: written by the player |
+
+**A**: 8941 Absolute: Hell's Spread, 8961 Absolute: Star-Spangled Barrage, 8937 Absolute: Ol' Switcheroo, 8915 Absolute: Quick Draw, 9050 Final Draw, 9052 Rainin' Bullets, 8953 Absolute: Bulletstorm.
+
+**B**: 8941 Absolute: Hell's Spread, 8961 Absolute: Star-Spangled Barrage, 8937 Absolute: Ol' Switcheroo, 8915 Absolute: Quick Draw, 9050 Final Draw, 9052 Rainin' Bullets, 8953 Absolute: Bulletstorm, 9054 Perfect Storm.
+
+**C**: 8922 Absolute: Gunslinger's Entrance, 8941 Absolute: Hell's Spread, 8961 Absolute: Star-Spangled Barrage, 8937 Absolute: Ol' Switcheroo, 8915 Absolute: Quick Draw, 9050 Final Draw, 9052 Rainin' Bullets, 8945 Absolute: Run 'N Gun, 8968 Absolute: Mayhem, 8953 Absolute: Bulletstorm, 9054 Perfect Storm, 9010 Beautiful Demolition V.
+The player wrote keys; the numbers are ours, from the keys of `game-skills.json`. The video shows the same combo with Marni rounds.
+
+**Ours**, the best of the generator at 7 s, "Most damage", default Parameters: 8937 Absolute: Ol' Switcheroo, 8915 Absolute: Quick Draw, 8953 Absolute: Bulletstorm, 8961 Absolute: Star-Spangled Barrage, 8945 Absolute: Run 'N Gun. 6.93 s, 481 797% damage, 69 531 %/s.
+
+## Differences
+
+| what | reason | what was checked |
+|---|---|---|
+| A, time of a step: 5 of 7 within 10%; most apart: Bulletstorm (sheet 1.78 s, ours 4.37 s), Hell's Spread (Melee Bonus) (sheet 0.40 s, ours 0.68 s) | `not known` | The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 2 of the 2. All are in the table of times of the overview |
+| B, time of a step: 6 of 8 within 10%; most apart: Perfect Storm (sheet 2.53 s, ours 4.60 s), Hell's Spread (Melee Bonus) (sheet 0.40 s, ours 0.68 s) | `not known` | The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 2 of the 2. All are in the table of times of the overview |
+| 8941 Absolute: Hell's Spread: in all the combos, in none of our three | `our search` | it hits in our engine (cooldown 7 s, 10 150% a use), and our three combos leave it out: the search ranks others higher |
+| 9052 Rainin' Bullets: in all the combos, in none of our three | `our search` | it hits in our engine (cooldown 9 s, 27 545% a use), and our three combos leave it out: the search ranks others higher |
+
+Skills whose largest use in the app is below the sum of their tooltip:
+
+| skill | tooltip, % | app at most, % | why |
+|---|---|---|---|
+| 9010 Beautiful Demolition V | 30 353 | 24 744 | `mechanic`: ammo: the tooltip lists both kinds |
+| 9020 Bombs Burstin' in Air V | 46 528 | 24 618 | `mechanic`: ammo: the tooltip lists both kinds |
+| 8949 Absolute: Doom 'N Gloom | 36 649 | 16 796 | `mechanic`: Regular Ammo and Marni Rounds have their own lists |
+| 8933 Absolute: Drop Cover | 17 052 | 8 184 | `mechanic`: Regular Ammo and Marni Rounds have their own lists |
+| 9050 Final Draw | 25 858 | 20 610 | `mechanic`: ammo: the tooltip lists both kinds |
+| 8964 Absolute: Flow: Evasive Fire | 12 911 | 7 747 | `mechanic`: Regular Ammo and Marni Rounds have their own lists |
+| 9056 From Canary with Love | 40 176 | 28 575 | `mechanic`: ammo: the tooltip lists both kinds |
+| 8941 Absolute: Hell's Spread | 30 856 | 10 150 | `mechanic`: Regular Ammo and Marni Rounds have their own lists |
+| 8927 Absolute: Max Pain | 32 628 | 8 632 | `mechanic`: Regular Ammo and Marni Rounds have their own lists |
+| 8915 Absolute: Quick Draw | 46 512 | 24 729 | `mechanic`: Regular Ammo and Marni Rounds have their own lists |
+| 9052 Rainin' Bullets | 40 319 | 27 545 | `mechanic`: ammo: the tooltip lists both kinds |
+| 9000 Reach for the Sky V | 32 434 | 17 070 | `mechanic`: ammo: the tooltip lists both kinds |
+| 8911 Absolute: Revolver Mastery | 18 766 | 1 706 | `mechanic`: Regular Ammo and Marni Rounds have their own lists |
+| 8961 Absolute: Star-Spangled Barrage | 60 491 | 40 533 | `mechanic`: Regular Ammo and Marni Rounds have their own lists |
+| 8931 Absolute: Sunset Piercer | 13 614 | 0 | `our data`: no attack was read for it |
+
+## Open questions
+
+- Which kind of ammo our data took for each skill. The sheet's combos A and B are for Regular Ammo by their names; for A it is `unverified`.
+- How much magic Overcharge needs.
+
+For the game (a test by the owner):
+
+- Deadeye: does Switch 'N Load also reset the last skill when it was used some seconds before, with other skills after it?
