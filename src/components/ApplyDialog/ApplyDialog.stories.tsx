@@ -2,7 +2,8 @@ import { expect, fn, mocked } from 'storybook/test'
 import preview from '../../../.storybook/preview'
 import { applyFacts } from '../../data/applyLayout.ts'
 import type { Applied } from '../../data/gameFolder.ts'
-import { COMBO_SOURCES, LAYOUTS } from '../../data/researchData.ts'
+import { knownNotes } from '../../data/skillCodes.ts'
+import { LAYOUTS } from '../../data/researchData.ts'
 import { ApplyDialog, type ApplyWay } from './ApplyDialog.tsx'
 
 // The real C1 layout and its skills; the characters, accounts, files and folders are made up.
@@ -12,7 +13,7 @@ const facts = applyFacts({
     ...layout,
     keys: { 1: { keyCode: 49 }, 2: { keyCode: 50 }, 3: { keyCode: 56, alt: true } },
   },
-  skills: COMBO_SOURCES[0].file.skills,
+  skills: knownNotes(layout),
 })
 // Only A has, for sure, the class and spec of the layout: B's spec is not known.
 const ninjas = ['A', 'B'].map((letter) => ({

@@ -227,6 +227,34 @@ describe('reading a record', () => {
     expect(reads(105)).toBe(false)
   })
 
+  test('turns the skill codes the app once saved for Succession Ninja into skill numbers', () => {
+    // combos.json: BH 4719, its part BH1, FC 4720. The time of the record stays.
+    const at0 = { dx: 0, dy: 0 }
+    const read = (record: SavedRecord) => {
+      const result = readRecord(JSON.stringify(record))
+      return result.ok ? result.record : result.reason
+    }
+    const item = layout(morning)
+    const [codes, numbers] = [['FC', 'BH'], ['4720', '4719']].map(([fox, beheading]) =>
+      changeSlots(
+        [item],
+        item.id,
+        {
+          cd: [{ slot: 0, skill: fox, ...at0 }, { slot: 1, skill: null, ...at0 }],
+          qs: [{ slot: 1, skill: beheading, ...at0 }],
+          inputs: { [fox]: 'my note' },
+        },
+        new Date(noon),
+      )[0],
+    )
+    expect(read(codes)).toEqual(numbers)
+    const [combo, same] = ['BH1 ~FC', '4719 ~4720'].map((seq) => ({
+      ...saveBuilt({ seq, loop: false, class: 'Ninja', spec: 'Succession' }, choices, at(morning)),
+      id: 'combo',
+    }))
+    expect(read(combo)).toEqual(same)
+  })
+
   test('tells one from a newer version of the app from a damaged one', () => {
     const item = layout(morning)
     expect(readRecord(JSON.stringify({ ...item, version: 2 }))).toEqual({

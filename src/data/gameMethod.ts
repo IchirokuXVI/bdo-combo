@@ -4,7 +4,6 @@
 // the interface `scoreCombo` works with. Every time is an estimate.
 import {
   exact,
-  methodData,
   passivesOf,
   sourceData,
   type MethodData,
@@ -391,30 +390,24 @@ export function gameSource(file: GameSkillsFile): MethodSource {
   }
 }
 
-/** By the file the data is made from, then by the folder: worked out once. */
-const made = new WeakMap<object, Map<string, MethodData>>()
+/** By the file the data is made from: worked out once. */
+const made = new WeakMap<GameSkillsFile, MethodData>()
 
 /**
- * What `scoreCombo` works with for a class and spec: its skills.json when it
- * has one, else its game-skills.json once that is fetched, else nothing: the
- * class then has no figures (decision 0027).
+ * What `scoreCombo` works with for a class and spec: its game-skills.json
+ * once that is fetched, else nothing: the class then has no figures
+ * (decision 0027).
  */
 export function methodDataOf(source: ComboSource): MethodData | undefined {
-  if (!source.skillData && !source.game) return undefined
-  // A source is made anew each time it is asked for: the data is kept by its file, which is
-  // not. For a skills.json that is the skills of its combos.json, which give it its parts.
-  const file = source.skillData ? source.file.skills : source.game!
-  const ofFile = made.get(file) ?? new Map<string, MethodData>()
-  made.set(file, ofFile)
+  const { game } = source
+  if (!game) return undefined
+  // A source is made anew each time it is asked for: the data is kept by its file, which is not.
+  const known = made.get(game)
+  if (known) return known
   // The folder of the class and spec, not the source's own: a saved combo's
   // source is `saved`, and it has the passives, Black Spirit's Rage and the
   // class buff of its class all the same.
-  const folder = specFolder(source)
-  const known = ofFile.get(folder)
-  if (known) return known
-  const data = source.skillData
-    ? methodData(source.skillData, source.file.skills, folder)
-    : sourceData(gameSource(source.game!), folder)
-  ofFile.set(folder, data)
+  const data = sourceData(gameSource(game), specFolder(source))
+  made.set(game, data)
   return data
 }

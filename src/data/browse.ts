@@ -12,8 +12,7 @@ import { scoreWith, shortSpeedsText, speedMessage, type ScoredCombo } from './co
 import { parseSeq, type ComboInput } from './dpsMethod.ts'
 import { givesText } from './format.ts'
 import { methodDataOf } from './gameMethod.ts'
-import { specFolder } from './gameSkills.ts'
-import { skillIcon } from './icons.ts'
+import { specFolder, specKey } from './gameSkills.ts'
 import { loadedSkillInfo } from './skillInfo.ts'
 import { slotName } from './layoutEditing.ts'
 import { asDrawn } from './layoutSpacing.ts'
@@ -23,11 +22,10 @@ import { ADD_ONS } from './parameterTicks.ts'
 import { defaultParameters, type Parameters } from './parameters.ts'
 import {
   COMBO_SOURCES,
-  isResearched,
   LAYOUTS,
   SAVED_FOLDER,
   skillName,
-  sourceFor,
+  withFetched,
   type ComboSource,
   type Layout,
   type LayoutSlot,
@@ -39,13 +37,12 @@ import {
  * with no skill is hidden in game, so a card leaves it out.
  */
 function usedSlots(layout: Layout): MiniatureSlot[] {
-  // A skill number has its icon in its class's tooltip data, once fetched.
   const known = loadedSkillInfo(layout.class)
   return (['cd', 'qs'] as const).flatMap((kind) =>
     layout[kind].flatMap(({ slot, skill, dx, dy }) =>
       skill === null
         ? []
-        : [{ name: slotName(kind, slot), skill, icon: skillIcon(skill) ?? known?.[skill]?.iconUrl, dx, dy }],
+        : [{ name: slotName(kind, slot), skill, icon: known?.[skill]?.iconUrl, dx, dy }],
     ),
   )
 }
@@ -160,16 +157,15 @@ export function comboNumbers(figures: {
 }
 
 /**
- * The classes with no combos.json among the ready-made layouts: the classes
- * whose tooltip data a page that shows them needs (`useSkillInfo`).
+ * The classes of the ready-made combos and layouts: those whose tooltip data
+ * a page that shows them needs (`useSkillInfo`).
  */
-export const NUMBER_CLASSES: readonly string[] = [
-  ...new Set(
-    LAYOUTS.layouts
-      .filter((one) => !isResearched(sourceFor(one.class, one.spec)))
-      .map((one) => one.class),
-  ),
+export const READY_MADE_CLASSES: readonly string[] = [
+  ...new Set([...COMBO_SOURCES, ...LAYOUTS.layouts].map((one) => one.class)),
 ]
+
+/** The classes and specs of the ready-made combos: a card's figures need their game-file data (`useGameSkills`). */
+export const READY_MADE_SPECS: readonly string[] = COMBO_SOURCES.map(specKey)
 
 /**
  * Every item Browse lists: combos and loops not set aside (`adopted` is not
@@ -187,7 +183,7 @@ export function browseItems(
   const { layouts, links } = layoutsFile
   const layoutById = new Map(layouts.map((layout) => [layout.id, layout]))
 
-  const combos = sources.flatMap((source) => {
+  const combos = sources.map(withFetched).flatMap((source) => {
     return source.file.combos
       .filter(
         (entry) =>

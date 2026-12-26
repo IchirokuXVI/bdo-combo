@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { expect, fireEvent, fn } from 'storybook/test'
 import preview from '../../../.storybook/preview'
+import '../../data/ninjaLoaded.ts'
 import { comboPageData, layoutPageData, playAt } from '../../data/comboPage.ts'
 import { everySlotView, GRID } from '../../data/layoutEditing.ts'
 import { SlotBox } from '../SlotBox/SlotBox.tsx'
@@ -47,7 +48,7 @@ export const Freestyle = meta.story({
 })
 
 /**
- * C1 at 2.40 s, as mock 2: Fox Claw is pressed; Beheading the Dead shows 8
+ * C1 at 2.40 s, as mock 2: Heart Aiming is pressed; Beheading the Dead shows 8
  * seconds of cooldown left and Shuriken Malice 2.
  */
 export const PlayingAt240 = meta.story({
@@ -66,7 +67,7 @@ export const SkillInputs = meta.story({
     texts: true,
     play: playAt(c1.combo!.steps, 2.4).slots,
     slots: c1.layout!.slots.map((slot) =>
-      slot.skill === 'FB' ? { ...slot, text: 'After Crescent Slash only and then Fatal Blow' } : slot,
+      slot.skill === '4721' ? { ...slot, text: 'After Crescent Slash only and then Fatal Blow' } : slot,
     ),
   },
 })
@@ -206,8 +207,8 @@ export const Unlocked = meta.story({
     ...unlocked.args,
     slots: c1.layout!.slots.map(({ skill, skillName, icon, ...slot }) => {
       if (slot.name === 'C1') return slot
-      const times = skill === 'RR' || slot.name === 'C20' ? 2 : undefined
-      const shown = slot.name === 'C20' ? c1.layout!.slots.find((one) => one.skill === 'RR')! : undefined
+      const times = skill === '4724' || slot.name === 'C20' ? 2 : undefined
+      const shown = slot.name === 'C20' ? c1.layout!.slots.find((one) => one.skill === '4724')! : undefined
       return {
         ...slot,
         skill: shown?.skill ?? skill,
@@ -223,7 +224,7 @@ export const Unlocked = meta.story({
 /**
  * Story data: Boss Slaughter's icon taken away. Its code is drawn, and the
  * button's name says it after the slot's name: "C19, BO, Boss Slaughter". A
- * skill number of a class with no research is drawn the same way.
+ * skill number is drawn the same way.
  */
 export const UnlockedSlotWithNoIcon = meta.story({
   ...unlocked,
@@ -285,7 +286,7 @@ export const UnlockedWithSkillInputs = meta.story({
   },
 })
 
-const c16 = { name: 'C16, Beheading the Dead' }
+const c16 = { name: 'C16, Prime: Beheading the Dead IV' }
 const left = (element: HTMLElement) => element.getBoundingClientRect().left
 
 /** A press that does not move selects the slot, and one beside every slot lets it go. */
@@ -297,7 +298,7 @@ export const SelectASlot = meta.story({
     await userEvent.click(slot)
     await expect(slot).toHaveAttribute('aria-pressed', 'true')
     await expect(canvas.getByRole('group', { name: 'Slot C16' })).toHaveTextContent(
-      'Beheading the Dead',
+      'Prime: Beheading the Dead IV',
     )
     const view = canvas.getByRole('group', { name: c1.layout!.name })
     const { x, y } = view.getBoundingClientRect()

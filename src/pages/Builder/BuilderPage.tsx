@@ -50,7 +50,6 @@ import {
   effectName,
   givesText,
   pickListRows,
-  researchedSkills,
   restartStep,
   stepText,
   stripSteps,
@@ -71,7 +70,6 @@ import {
   saveProblem,
   scoreBuilding,
   scoreBuilt,
-  skillPicks,
   stringPicks,
   withoutWaits,
   type BuildStep,
@@ -163,15 +161,14 @@ export type BuilderPageProps = {
   onSettings?: (settings: GeneratorSettings) => void
   /** Finds what to add next: the app's workers, unless a story gives its own. */
   suggest?: Suggest
-  /** Where the classes with research are. */
+  /** Where the ready-made combos and strings are. */
   sources?: readonly ComboSource[]
-  /** The table of every skill, for a class without research. */
+  /** The table of every skill. */
   loadTable?: () => Promise<SkillTable>
 }
 
 const NO_STEPS: readonly BuildStep[] = []
 const NO_REST: readonly string[] = []
-const NO_CLASSES: readonly string[] = []
 const NO_SKILLS: ScoredClass['skills'] = {}
 
 /** What screen readers hear of a Save that is not available (decision 0040, point 6). */
@@ -269,12 +266,11 @@ export function BuilderPage({
   const saveReasonId = useId()
 
   const looked = sourceFor(kept.class, kept.spec, sources)
-  const researched = looked.folder !== ''
-  // A class without research: what its tooltips say, once it is fetched.
-  useSkillInfo(researched ? NO_CLASSES : [kept.class])
+  // What the tooltips of its class say, once they are fetched.
+  useSkillInfo([kept.class])
   // Its times, from the game's files (decision 0049), once they are fetched.
-  useGameSkills(researched ? NO_CLASSES : [specKey(kept)])
-  // Such a class gets a new source each time: the same one is used until a file arrives.
+  useGameSkills([specKey(kept)])
+  // A new source comes each time: the same one is used until a file arrives.
   const { info, game } = looked
   const source = useMemo(
     () => ({ ...sourceFor(kept.class, kept.spec, sources), info, game }),
@@ -282,9 +278,9 @@ export function BuilderPage({
   )
   const data = methodDataOf(source)
 
-  // The table is large: it is loaded only for a class without research.
+  // The table is large: it is loaded once, when the builder opens.
   useEffect(() => {
-    if (researched || table) return
+    if (table) return
     let gone = false
     void loadTable().then((loaded) => {
       if (!gone) setTable(loaded)
@@ -292,20 +288,19 @@ export function BuilderPage({
     return () => {
       gone = true
     }
-  }, [researched, table, loadTable])
+  }, [table, loadTable])
 
   // Without the skills the game's files ignore (decision 0056): the skill the game uses instead.
   // And without those the game plays by itself with another skill.
   const tableSkills = useMemo(
     () =>
-      !researched && table
+      table
         ? asSteps(withoutIgnored(classSkills(table, kept.class, kept.spec), game), game)
         : undefined,
-    [researched, table, kept.class, kept.spec, game],
+    [table, kept.class, kept.spec, game],
   )
 
   const skills: BuilderSkills | undefined = useMemo(() => {
-    if (researched) return researchedSkills(source, data)
     if (!tableSkills) return undefined
     // Every skill of the table: an opened combo may hold one the lists leave out.
     const names = new Map(table?.skills.map((entry) => [String(entry.no), entry.name]))
@@ -318,21 +313,19 @@ export function BuilderPage({
       iconOf: (code) => info?.[code]?.iconUrl,
       infoOf: (code) => info?.[code],
     }
-  }, [researched, source, data, table, tableSkills])
+  }, [source, data, table, tableSkills])
 
-  const strings: readonly Entry[] = useMemo(
-    () => (researched ? stringPicks(source.file) : []),
-    [researched, source.file],
+  const strings: readonly Entry[] = useMemo(() => stringPicks(source.file), [source.file])
+  const singles: readonly Entry[] | undefined = useMemo(
+    () =>
+      tableSkills?.map((entry) => ({
+        id: String(entry.no),
+        kind: 'skill' as const,
+        name: entry.name,
+        skills: [String(entry.no)],
+      })),
+    [tableSkills],
   )
-  const singles: readonly Entry[] | undefined = useMemo(() => {
-    if (researched) return skillPicks(source.file, data)
-    return tableSkills?.map((entry) => ({
-      id: String(entry.no),
-      kind: 'skill' as const,
-      name: entry.name,
-      skills: [String(entry.no)],
-    }))
-  }, [researched, source.file, data, tableSkills])
 
   // A kept step the table does not have starts an empty combo. One opened
   // from a combo keeps every step: it shows what is saved.
@@ -346,10 +339,9 @@ export function BuilderPage({
   useEffect(() => onKeep({ ...kept, steps }), [kept, steps, onKeep])
 
   // The class and spec of the combo: it names the class buff, the passives
-  // and the add-on rows, also for a class with no combos.json.
+  // and the add-on rows.
   const folder = specFolder(kept)
-  const codes = researched ? source.file.skills : NO_SKILLS
-  const of: ScoredClass = useMemo(() => ({ folder, skills: codes }), [folder, codes])
+  const of: ScoredClass = useMemo(() => ({ folder, skills: NO_SKILLS }), [folder])
   const extra = useMemo(
     () => builderExtra(kept.bonus, kept.effectsUp, kept.loop),
     [kept.bonus, kept.effectsUp, kept.loop],
@@ -732,7 +724,7 @@ export function BuilderPage({
   const addOnIcon = (no: number) => {
     const skill = ADD_ON_SKILLS.classes[folder]?.find((one) => one.no === no)
     if (!skill || !skills) return undefined
-    for (const code of stepNames(codes)(skill)) {
+    for (const code of stepNames(NO_SKILLS)(skill)) {
       const src = skills.iconOf(code)
       if (src) return <SkillIcon code={code} src={src} size="fill" />
     }
@@ -835,7 +827,7 @@ export function BuilderPage({
           </div>
           <div className={styles.search}>
             <TextField
-              label={researched ? 'Search strings and skills' : 'Search skills'}
+              label={strings.length > 0 ? 'Search strings and skills' : 'Search skills'}
               value={search}
               onChange={setSearch}
             />
@@ -844,15 +836,15 @@ export function BuilderPage({
             <p className={styles.loading}>Loading the skills of {className(kept)}…</p>
           ) : (
             <>
-              {researched && (
+              {strings.length > 0 && (
                 <>
                   <h2 className={styles.heading}>Strings</h2>
                   <Rows label="Strings" rows={stringRows} onAdd={add} />
                 </>
               )}
-              <h2 className={styles.heading}>{researched ? 'Single skills' : 'Skills'}</h2>
+              <h2 className={styles.heading}>{strings.length > 0 ? 'Single skills' : 'Skills'}</h2>
               <Rows
-                label={researched ? 'Single skills' : 'Skills'}
+                label={strings.length > 0 ? 'Single skills' : 'Skills'}
                 rows={singleRows}
                 onAdd={add}
               />

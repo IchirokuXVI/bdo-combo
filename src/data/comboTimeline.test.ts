@@ -1,18 +1,11 @@
 import { expect, test } from 'vitest'
-import combosFile from '../../docs/research/ninja-succession/combos.json'
-import { researchedSkills } from './builderView.ts'
 import { fromSeq, scoreBuilding } from './comboBuilder.ts'
 import { comboTimeline } from './comboTimeline.ts'
-import { methodData } from './dpsMethod.ts'
-import { sourceFor, type CombosFile } from './researchData.ts'
-import { NINJA_SUCCESSION_SKILLS } from './skillData.ts'
+import { FOOTAGE_DATA, FOOTAGE_SKILLS } from './footageSamples.ts'
 
-const file = combosFile as CombosFile
-const data = methodData(NINJA_SUCCESSION_SKILLS, file.skills, 'ninja-succession')
-const skills = researchedSkills(sourceFor('Ninja', 'Succession'), data)
 const timelineOf = (seq: string, loop = false) => {
   const steps = fromSeq(seq)
-  return comboTimeline(scoreBuilding(steps, loop, data), steps, loop, skills, 40)!
+  return comboTimeline(scoreBuilding(steps, loop, FOOTAGE_DATA), steps, loop, FOOTAGE_SKILLS, 40)!
 }
 
 // The loop of the owner's mock: 14.817 s, `computed` with dps_method.py.

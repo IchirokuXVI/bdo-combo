@@ -189,6 +189,10 @@ def problems():
                 out.append(f'{cls}: {code}: quick_no is only for a quickslot skill whose no differs')
             if 'note_no' in s and s.get('no') in (None, s['note_no']):
                 out.append(f'{cls}: {code}: note_no is only for a skill whose no differs')
+            if 'of' not in s and 'no' not in s:
+                out.append(f'{cls}: {code}: no "no": the app knows a skill by its number')
+            if 'input' in s and s['input'] != skill_data(cls)['skills'].get(code, {}).get('input'):
+                out.append(f'{cls}: {code}: input is not the one of skills.json')
         ids = [c['id'] for c in f['combos']]
         for x in sorted({i for i in ids if ids.count(i) > 1}):
             out.append(f'{cls}: combo id {x} used twice')

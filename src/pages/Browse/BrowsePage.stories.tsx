@@ -1,6 +1,7 @@
 import { expect, fn } from 'storybook/test'
 import { useState } from 'react'
 import preview from '../../../.storybook/preview'
+import '../../data/ninjaLoaded.ts'
 import { browseItems, comboNumbers } from '../../data/browse.ts'
 import type { NotSavedReason } from '../../components/NotSavedMessage/NotSavedMessage.tsx'
 import { FIRST_CLASS } from '../../data/classes.ts'
@@ -25,7 +26,7 @@ const start: BrowseFilters = {
 
 // The parameters of a first visit, given from outside: a story never reads the browser's storage.
 const parameters = defaultParameters()
-// Black Spirit's Rage ticked: attack speed 75%, too fast for C1, which works up to 43%.
+// Black Spirit's Rage ticked: attack speed 75%, too fast for C1, which works up to 46%.
 const withRage: Parameters = { ...parameters, ticks: [...parameters.ticks, RAGE_TICK] }
 
 // The real combos and layouts (combos.json and layouts.json), with their figures for the parameters.
@@ -89,8 +90,8 @@ const meta = preview.meta({
 })
 
 /**
- * C1 has its DPS, its duration and the attack speed it needs (110,404 %/s,
- * 9.16 s, up to 43%), and comes first; the community combos show their skills.
+ * C1 has its DPS, its duration and the attack speed it needs (95,917 %/s,
+ * 10.95 s, up to 46%), and comes first; the community combos show their skills.
  */
 export const Combos = meta.story()
 
@@ -151,7 +152,7 @@ export const OrderByDurationTurnedRound = meta.story({
   play: async ({ canvas, userEvent }) => {
     const first = () => canvas.getAllByRole('heading', { level: 2 })[0]
     const order = canvas.getByRole('combobox', { name: 'Order by' })
-    // DPS, highest first: B2 (112,000) before C1 (110,404).
+    // DPS, highest first: B2 (112,000) before C1 (95,917).
     await expect(first()).toHaveTextContent('Leistar main damage combo')
     await userEvent.click(order)
     await userEvent.click(canvas.getByRole('option', { name: 'Duration, longest first' }))

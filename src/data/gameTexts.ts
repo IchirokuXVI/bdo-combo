@@ -38,9 +38,9 @@ const plural = (count: number, word: string) => `${count} ${word}${count === 1 ?
 /**
  * What is saved of a character with the places, and what is left out: "18
  * cooldown slots with their notes, and 13 quick slots with their keys. The
- * item in Q14 is left out." `of` is "Ninja, Succession", once it is chosen.
+ * item in Q14 is left out."
  */
-export function copyWords({ slots, items, unknown }: GameCopy, of: string | undefined): string {
+export function copyWords({ slots, items }: GameCopy): string {
   const used = (kind: 'cd' | 'qs') => slots[kind].filter(({ skill }) => skill !== null).length
   const cooldown = plural(used('cd'), 'cooldown slot') + (slots.inputs ? ' with their notes' : '')
   const quick = plural(used('qs'), 'quick slot') + (slots.keys ? ' with their keys' : '')
@@ -49,11 +49,6 @@ export function copyWords({ slots, items, unknown }: GameCopy, of: string | unde
     `${cooldown}, and ${quick}.`,
     ...(items.length > 0
       ? [items.length === 1 ? `The item in ${names} is left out.` : `The items in ${names} are left out.`]
-      : []),
-    ...(unknown > 0 && of
-      ? [
-          `${plural(unknown, 'skill')} the app does not have for ${of} ${unknown === 1 ? 'is' : 'are'} left out.`,
-        ]
       : []),
   ].join(' ')
 }

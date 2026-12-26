@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { expect, fn, mocked, waitFor, within } from 'storybook/test'
 import preview from '../../../.storybook/preview'
+import '../../data/ninjaLoaded.ts'
 import type { NotSavedReason } from '../../components/NotSavedMessage/NotSavedMessage.tsx'
 import { CLASS_SPECS, CLASSES, FIRST_CLASS } from '../../data/classes.ts'
 import { COMBO_SOURCES, LAYOUTS } from '../../data/researchData.ts'

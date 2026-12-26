@@ -13,7 +13,6 @@ import type { ComboPageData, PageLayout } from '../pages/Combo/ComboPage.tsx'
 import { comboScore, FIRST_PARAMETERS, speedNote } from './browse.ts'
 import { classLine } from './classLine.ts'
 import { monsterLine, speedsText } from './comboFigures.ts'
-import { skillIcon } from './icons.ts'
 import { noTimings } from './format.ts'
 import { shortInput } from './inputText.ts'
 import { ownSpacing, withSpacing } from './layoutSpacing.ts'
@@ -26,6 +25,7 @@ import {
   LAYOUTS,
   skillName,
   sourceFor,
+  withFetched,
   type ComboEntry,
   type ComboSource,
   type Layout,
@@ -50,7 +50,7 @@ export function findCombo(
     const entry = source.file.combos.find(
       (one) => one.id === id && (one.kind === 'combo' || one.kind === 'loop'),
     )
-    if (entry) return { source, entry }
+    if (entry) return { source: withFetched(source), entry }
   }
   return undefined
 }
@@ -63,23 +63,12 @@ type Context = {
   link?: Link
 }
 
-/** The skill a code is a part of (`BH1` is a part of `BH`), or the code itself. */
-function whole(source: ComboSource, code: string): string {
-  return source.file.skills[code]?.of ?? code
-}
+const iconOf = (source: ComboSource, code: string): string | undefined =>
+  source.info?.[code]?.iconUrl
 
-/** A part of a skill has no icon of its own: it shows its skill's. */
-function iconOf(source: ComboSource, code: string): string | undefined {
-  return source.info?.[code]?.iconUrl ?? skillIcon(code) ?? skillIcon(whole(source, code))
-}
-
-/**
- * Seconds, or none when the skill has no entry or its cooldown is unverified. A class with no
- * skills.json has that of the game's files, which the method counts with, else its tooltip's.
- */
+/** Seconds: that of the game's files, which the method counts with, else its tooltip's; none for a skill in neither. */
 function cooldownOf(source: ComboSource, code: string): number | undefined {
   return (
-    source.skillData?.skills[whole(source, code)]?.cooldown ??
     source.game?.skills[code]?.cooldown ??
     source.info?.[code]?.cooldown
   )
@@ -89,17 +78,11 @@ function cooldownOf(source: ComboSource, code: string): number | undefined {
 const written = (input: string | undefined) => (input === 'quick slot' ? 'Quick slot' : input)
 
 /**
- * What a step of the combo is pressed with: the link's `inputs`, then `input`
- * in skills.json, then the tooltip's. Never the layout's, which can be any note.
+ * What a step of the combo is pressed with: the link's `inputs`, then the
+ * tooltip's input. Never the layout's, which can be any note.
  */
 function pressOf({ source, link }: Context, code: string): string | undefined {
-  const skills = source.skillData?.skills
-  return written(
-    link?.inputs?.[code] ??
-      skills?.[code]?.input ??
-      skills?.[whole(source, code)]?.input ??
-      source.info?.[code]?.input,
-  )
+  return written(link?.inputs?.[code] ?? source.info?.[code]?.input)
 }
 
 /** The text of a skill in a cooldown slot: what the layout sets, else how it is pressed. */
@@ -146,7 +129,7 @@ function knownInputs(source: ComboSource, code: string): string[] {
   // By their layout: the folder of a saved combo's source is not that of the data.
   const links = LAYOUTS.links.filter((one) => layouts.some(({ id }) => id === one.layout))
   const all = [
-    source.skillData?.skills[code]?.input ?? source.info?.[code]?.input,
+    source.info?.[code]?.input,
     ...[...layouts, ...links].map((one) => one.inputs?.[code]),
   ].map(written)
   return [...new Set(all)].filter((input) => input !== undefined)
@@ -168,10 +151,9 @@ function namedSlots(layout: Layout) {
 
 /**
  * The slot a step lights: the one the link's `steps` gives it; with none,
- * the first slot that holds the skill or the skill it is a part of. None
- * when the layout has no such slot.
+ * the first slot that holds the skill. None when the layout has no such slot.
  */
-function stepSlot({ source, layout, link }: Context, step: number, code: string) {
+function stepSlot({ layout, link }: Context, step: number, code: string) {
   if (!layout) return undefined
   const slots = namedSlots(layout)
   const listed = Object.entries(link?.steps ?? {}).find(([, steps]) => steps.includes(step))
@@ -179,8 +161,7 @@ function stepSlot({ source, layout, link }: Context, step: number, code: string)
     const name = stepSlotName(listed[0])
     return slots.some((slot) => slot.name === name) ? name : undefined
   }
-  const own = whole(source, code)
-  return slots.find((slot) => slot.skill === code || slot.skill === own)?.name
+  return slots.find((slot) => slot.skill === code)?.name
 }
 
 /** Steps of a sequence; a wait (`~X`) belongs to its skill. */
@@ -306,28 +287,16 @@ function slotList(context: Context, kind: SlotKind): ListSlot[] {
 }
 
 /**
- * The skills a slot can show, by name: a part of a skill is not one. A
- * class with no combos.json has those of the table of every skill, saved
- * by their number as text (decision 0027, point 3). Which of them fit a
- * quick slot, and their icons, come from their tooltips; a skill with no
- * tooltip data is listed, since the app does not know.
+ * The skills a slot can show, by name: those of the table of every skill,
+ * once it is loaded, saved by their number as text (decision 0027, point 3).
+ * Which of them fit a quick slot, and their icons, come from their tooltips;
+ * a skill with no tooltip data is listed, since the app does not know.
  */
 function skillChoices(source: ComboSource): SkillChoice[] {
-  if (source.listed) {
-    return source.listed.map(({ no, name }) => {
-      const known = source.info?.[String(no)]
-      return { code: String(no), name, icon: known?.iconUrl, quickslot: known?.quickslot }
-    })
-  }
-  return Object.entries(source.file.skills)
-    .filter(([, skill]) => skill.of === undefined)
-    .map(([code, skill]) => ({
-      code,
-      name: skill.name,
-      icon: skillIcon(code),
-      quickslot: skill.quickslot === true,
-    }))
-    .sort((a, b) => a.name.localeCompare(b.name))
+  return (source.listed ?? []).map(({ no, name }) => {
+    const known = source.info?.[String(no)]
+    return { code: String(no), name, icon: known?.iconUrl, quickslot: known?.quickslot }
+  })
 }
 
 /** A layout as the page shows it, with the inputs of the link it is shown with. */

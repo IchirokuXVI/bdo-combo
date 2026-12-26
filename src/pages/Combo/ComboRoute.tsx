@@ -32,13 +32,12 @@ import {
   layoutById,
   numberClasses,
   numberSpecs,
-  showsSkillNumbers,
 } from '../../data/savedItems.ts'
 import { useGameSkills } from '../../data/gameSkills.ts'
 import { useSkillInfo } from '../../data/skillInfo.ts'
 import { useSkillTable } from '../../data/skillVersions.ts'
 import { isSavedId } from '../../data/links.ts'
-import { itemPath, NUMBER_CLASSES } from '../../data/browse.ts'
+import { itemPath, READY_MADE_CLASSES } from '../../data/browse.ts'
 import { savedCopy } from '../../data/savedRecords.ts'
 import {
   APP_SCREENSHOTS,
@@ -180,15 +179,15 @@ export function ComboRoute({ kind }: { kind: 'combo' | 'layout' }) {
   const [params] = useSearchParams()
   // The user's parameters: every figure of the page follows them (decision 0058, point 10).
   const [parameters] = useParameters()
-  // The names and icons of a ready-made layout that holds skill numbers.
-  useSkillInfo(NUMBER_CLASSES)
+  // The names, icons and inputs of the skills of the ready-made items.
+  useSkillInfo(READY_MADE_CLASSES)
   const { sources, layoutsFile } = everyFile(records)
   const shown = params.get(kind === 'combo' ? 'layout' : 'combo') ?? undefined
   const data =
     kind === 'combo'
       ? comboPageData(folder, id, sources, layoutsFile, shown, parameters)
       : layoutPageData(id, sources, layoutsFile, shown, parameters)
-  // A layout of a class with no research may play a saved combo: its times are in the game's files.
+  // The times of its combo are in the game's files.
   useGameSkills(data?.combo ? [`${data.class}|${data.spec}`] : NO_SPECS)
   const from = kind === 'combo' ? `${folder}/${id}` : id
   const change = usePageChange({ kind, id: from }, data, records, parameters)
@@ -267,12 +266,11 @@ function SavedPage({ id }: { id: string }) {
 
   const params = new URLSearchParams(search)
   const partner = params.get('layout') ?? params.get('combo') ?? undefined
-  // The table of every skill is large: only a class with no research needs it.
-  const numbers = showsSkillNumbers(records, id)
-  const { table, onReadAgain } = useSkillTable(numbers)
+  // The names of the skills, and those a slot can be given.
+  const { table, onReadAgain } = useSkillTable(true)
   // What the tooltips say of those skills: icons, inputs, cooldowns.
   useSkillInfo(numberClasses(records, id))
-  // The times of a combo of such a class, from the game's files.
+  // The times of its combo, from the game's files.
   useGameSkills(numberSpecs(records, id))
   const page = useSavedPage(records, id, parameters, saveSlots, partner, table)
   const changed = page?.slots?.changed ?? false
@@ -313,7 +311,7 @@ function SavedPage({ id }: { id: string }) {
   const { item, slots } = page
   // Until the table is read, the skills a slot can be given are not known.
   const data =
-    numbers && !table && page.data.layout
+    !table && page.data.layout
       ? { ...page.data, layout: { ...page.data.layout, skills: undefined, onReadSkills: onReadAgain } }
       : page.data
   const { layout } = data

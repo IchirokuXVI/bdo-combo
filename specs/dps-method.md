@@ -6,8 +6,11 @@ Last updated: 2026-12-26
 The one formula and assumption set behind every DPS number in this project.
 Damage follows the convention of the community DPS sheets (Quiw's
 Succession Ninja sheet and the cross-class DPS Summary sheet), so our
-damage per skill can be compared with theirs. Times are our own
-([`ninja-succession-timings.md`](ninja-succession-timings.md)). Sources:
+damage per skill can be compared with theirs. The app takes the times of every
+class from the game's files ("A class from the game's files", below). The
+worked examples of this file use the times of Succession Ninja in footage
+([`ninja-succession-timings.md`](ninja-succession-timings.md)), unless they
+say otherwise. Sources:
 [`../docs/research/sources.md`](../docs/research/sources.md) S01 and S03.
 Terms: [`glossary.md`](glossary.md).
 
@@ -15,8 +18,9 @@ What buffs do follows
 [decision 0053](decisions/0053-turning-buffs-into-damage.md) and
 [decision 0055](decisions/0055-what-each-buff-does-to-a-combo.md). The app (`src/data/dpsMethod.ts`) and
 `scripts/research/dps_method.py` both follow this spec and give the same
-figures; the figures here come from the script. A class with no `skills.json`
-is scored from the game's files: "A class from the game's files", below. The search scripts
+figures from the same data; the figures here come from the script, which reads
+the footage data of `skills.json`. The app reads no `skills.json`
+([decision 0071](decisions/0071-ninja-from-the-game-files.md), `proposed`). The search scripts
 (`ninja_*_search.py`) do not follow "Buffs" yet: they count no damage from any
 buff and time every skill at +55% attack speed, so their figures are those of
 this spec with buffs off and the attack speed buff always on.
@@ -153,8 +157,8 @@ Decided by the owner (2026-12-21,
 point 7), following
 [decision 0027](decisions/0027-combos-and-layouts-without-skill-data.md).
 What a step has no data for is left out for that step only. A skill has a
-time when `skills.json` gives it one before some follower, in full, or at the
-end; it has damage when it has `hits`.
+time when `game-skills.json` gives it a start (in `skills.json`: a time before
+some follower, in full, or at the end); it has damage when it has hits.
 
 | The step has | Time and rules | Damage |
 |---|---|---|
@@ -167,7 +171,7 @@ end; it has damage when it has `hits`.
 |---|---|
 | a time for every step | the figures |
 | a time for some steps | the figures of those steps, "Skills" counting every step, and one line in Checks, on the combo's page and under the figures of its card: "2 skills have no timings. They add no time and no damage." |
-| a time for no step, or a class with no `skills.json` and no `game-skills.json` that the app has fetched | the number of skills only |
+| a time for no step, or a class whose `game-skills.json` the app has not fetched | the number of skills only |
 
 The rules the timings spec gives for movement skills (which skills each cuts
 short, the entries they open) are not applied until they are measured.
@@ -188,16 +192,17 @@ once the screens are built
 ([decision 0027](decisions/0027-combos-and-layouts-without-skill-data.md),
 point 5).
 
-The combos listed today (`combos.json`, checked 2026-12-23; the damage of B1 to
-B4 is the plain sum of `skills.md` Table 2):
+The combos listed today (`combos.json`), as the app shows them with the
+parameters of a first visit, `computed` 2026-12-26 from `game-skills.json`
+("Succession Ninja", below; the damage of B1 to B4 is the plain sum):
 
 | Combo | Source | Timings | Damage | DPS and duration |
 |---|---|---|---|---|
-| C1 | `computed` | on | 1011503.08 with buffs | 108286 `%/s`, 9.341 s |
-| B1 | S06 | off | 878113.77 | none |
-| B2 | S12 | off | 921883.47 | none |
-| B3 | S14 | off | 759442.26 | none |
-| B4 | S16 | off | 836669.30 | none |
+| C1 | `computed` | on | 1049990.76 with buffs | 95917 `%/s` at 46%, 10.947 s |
+| B1 | S06 | off | 934562.78 | none |
+| B2 | S12 | off | 989272.11 | none |
+| B3 | S14 | off | 781321.52 | none |
+| B4 | S16 | off | 842288.44 | none |
 
 A missing figure counts as 0 when combos are put in order (user,
 2026-12-18).
@@ -352,7 +357,8 @@ and loops with random stats and add-ons, compared with a one-off script on
 (`src/data/comboFigures.ts`, for the builder, the cards and a combo's page).
 The worked examples of this file outside this section keep the fixed stats of
 "Constants", which `dps_method.py` with no flag and the app's tests still use;
-with the default parameters the app shows the figures of this section. What the
+the figures of this section use the footage data too. What the app shows for
+Succession Ninja is in "Succession Ninja", below. What the
 build chose where the decisions are silent is
 [decision 0061](decisions/0061-what-the-build-of-parameters-chose.md)
 (`proposed`).
@@ -367,7 +373,7 @@ build chose where the decisions are silent is
 | Attack speed | `level + ticks + the class's own always-on passives (13% for Succession Ninja; [`class-passives.json`](../docs/research/damage/class-passives.json)) + the highest attack speed buff of a skill that is up + the toggles' + 10% while an attack speed add-on is up`. 50% for Succession Ninja with the default ticks, in place of 40% |
 | Back attack damage | 27% with the default ticks, in place of `back_own` 10% |
 | Values | Zones, items, add-ons and levels: [`parameters.json`](../docs/research/damage/parameters.json). The skills that take add-ons and their tiers: [`addon-skills.json`](../docs/research/damage/addon-skills.json) |
-| Add-ons | One starts when the first hit of its skill lands, and counts for the skills that start after, for the seconds of the skill's tier. A use that lands no hit gives none. Where the data does not say when the hits land (`hits_under`, `summons`, and Succession Ninja), it starts with the use, when the use counts its damage ([decision 0070](decisions/0070-what-a-buff-counts-for.md), point 1). The same add-on from another skill renews it, with that skill's seconds. Its value adds to the skills' own buff. Carried into the next pass of a loop. One set as always on is up for the whole combo and counts once. |
+| Add-ons | One starts when the first hit of its skill lands, and counts for the skills that start after, for the seconds of the skill's tier. A use that lands no hit gives none. Where the data does not say when the hits land (`hits_under`, `summons`, and the footage data of `skills.json`), it starts with the use, when the use counts its damage ([decision 0070](decisions/0070-what-a-buff-counts-for.md), point 1). The same add-on from another skill renews it, with that skill's seconds. Its value adds to the skills' own buff. Carried into the next pass of a loop. One set as always on is up for the whole combo and counts once. |
 | What a use adds with a buff | the combo with that buff of that use, less the same combo without it; the buffs of its other uses stay (`buffAdds` of `dpsMethod.ts`; decision 0070, points 4 and 5). So a buff renewed early counts only from the moment the old one would have ended, and the seconds both cover count for neither use. For attack speed the figure is the change of `%/s`, with the damage beside it. None when the combo breaks, or a loop fails to start again, only with or only without it. The generator does not use it. Shown in the Timeline of the combo builder ([app-screens.md](app-screens.md), "Timeline") |
 | `%/s` | Counts the add-ons as buffs of the combo, always-on ones too. The user's own AP and special attack damage are not in it |
 | Damage | `%/s / 100 × net AP with no buff × special with no buff`, beside `%/s` in the combo builder and on a combo's page, when the user gave both AP and monster. None when the AP is not above the monster's DP |
@@ -397,12 +403,10 @@ needed is 42% to 100%, where the screen says "Any".
 
 ## A class from the game's files
 
-A class and spec with no `skills.json` is scored from its `game-skills.json`
-([research-data-files.md](research-data-files.md), "game-skills.json"): every
-class and spec but Succession Ninja, which keeps its footage times and never
-reads that file
-([decision 0049](decisions/0049-times-and-links-from-the-game-files.md),
-point 2). The formulas, the window, the checks and the rules for buffs are those
+The app scores every class and spec from its `game-skills.json`
+([research-data-files.md](research-data-files.md), "game-skills.json"),
+Succession Ninja too
+([decision 0071](decisions/0071-ninja-from-the-game-files.md), `proposed`). The formulas, the window, the checks and the rules for buffs are those
 above. What differs is below; it follows
 [decision 0057](decisions/0057-scoring-a-class-from-the-game-files.md)
 (`proposed`). In the app: `src/data/gameMethod.ts` and `src/data/gameTimes.ts`.
@@ -410,7 +414,7 @@ above. What differs is below; it follows
 
 | Topic | Rule |
 |---|---|
-| Label | every time, and so every figure, is `estimated` (decision 0049). Nothing was checked against footage but three first skills of Kunoichi |
+| Label | every time, and so every figure, is `estimated` (decision 0049). Only Ninja and three first skills of Kunoichi were checked against footage ([`check-ninja.md`](../docs/research/game-files/check-ninja.md)) |
 | Time of a stretch | the rule of [`timing.md`](../docs/research/game-files/timing.md), plain: no hit freeze, no speed change lost to a hit, nothing added per piece. It gives 60ths of a second at the use's attack speed, so `frames` is that time, with no `1.55 / (1 + attack speed)` and no `fixed` |
 | Attack speed | `0.20 + the class's always-on passives of attack and casting speed + the highest attack speed buff of a skill of the combo, or of a passive its skills set off, that is up + the toggles'`. 0.20 is attack speed level 5. The passives are in [`class-passives.json`](../docs/research/damage/class-passives.json) and count by [decision 0060](decisions/0060-class-passives-in-a-combo.md) ("Passives", below). Hashashin: 27%. No crystal or Vell's Heart is assumed: they are not known per class. Casting speed is worth the same as attack speed, from a passive, a skill's buff, Black Spirit's Rage or the class buff; one that gives both counts once. No class and spec has one source of attack speed only and another of casting speed only (`computed` over the 58 `game-skills.json` files, `class-passives.json` and `buffs.json`, 2026-12-24, Black Spirit's Rage left out) |
 | Which start a use plays | `a`, the start from standing, for the first skill of a combo and after a wait. Else the start that the way out of the skill before leads to. In a loop the first skill of each later pass begins from the way out of the last skill |
@@ -519,6 +523,37 @@ end from one of their starts give the sum of `percent × hits` over `damage`
 Frenzy 31308, as `skills.md` has them, and Razorblade Corolla); in 1 a passive
 adds an attack (Prime: Forward Slash III); 1 was Flame Pummel, whose third line
 was read as its first ("Lines on cooldown between the others", above).
+
+## Succession Ninja
+
+What the app shows for Succession Ninja, from its `game-skills.json`, by the
+rules of "A class from the game's files" and "Parameters". `computed`
+2026-12-26 by the app, and again with a one-off Python script over
+`game_skills_times.py`: the same figures. Stats: the default ones of 0058,
+point 7, so attack speed 50%: 20% level 5, 13% passives, the rest ticks and
+the add-on that is always on. Melee AP +20 not up at the start, unless said.
+
+| Combo | `%/s` | Duration | Damage | Attack speed needed |
+|---|---|---|---|---|
+| `SS FB RR SF FC BH BM GC SS M` | 90594 | 6.234 s | 564755.50 | any |
+| the same, melee AP up for 6 s at the start | 91058 | 6.234 s | 567647.89 | |
+| `SS FB RR SS SF FC BH BM GC M`, melee AP up | 44590 | 2.882 s | 128511.20 | breaks at step 4: Shadow Slash is ready in 0.118 s; 3 of 10 skills count |
+| the same, a wait before step 4 | 76540 | 7.416 s | 567647.89 | |
+| C1 | 95917 at 46% | 10.947 s | 1049990.76 | up to 46%. At the default 50%, and at 75%, Shuriken Malice in step 20 is not ready |
+| C1, attack speed 42% (level 3) | 93580 | 11.220 s | | |
+| C1 with Black Spirit's Rage | 101841 at 46% | 10.947 s | 1114835.66 | up to 46% |
+| `~M FB SS HA EM BS FC BM GC SF M ST CT DC MD SM FB RR M EM`, a loop | 64218 at 46% | 14.840 s | 953022.15 | 45% to 46% |
+| the same, first pass | 95133 at 46% | | | |
+
+C1 in damage, 2220 AP on Hermesia Castle: `95917.14 / 100 × 245 × 1.5775 =
+370708` a second, 4058083 over one pass.
+
+Why C1 is lower than with the footage data (110404 at 43%, 9.162 s): a skill
+lands every hit before the next one starts, until
+[decision 0067](decisions/0067-leaving-a-skill-after-some-of-its-hits.md) is
+built, so "Beheading, first hit" is the whole skill and Shadow Slash does both hits in 32
+frames in place of 9; and the plain time rule makes Blade Spin 5 to 8 frames
+slower than footage ([`check-ninja.md`](../docs/research/game-files/check-ninja.md)).
 
 ## Worked examples
 

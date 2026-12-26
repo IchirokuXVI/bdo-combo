@@ -35,8 +35,8 @@ every problem and exits 1 if there is one. The page builds
 (`build_layout_manager.py`, `build_combo_builder.py`) refuse to run while
 it finds a problem.
 
-The app reads them where they are, through `src/data/researchData.ts`
-and `src/data/skillData.ts`. `src/data/skillNumbers.ts` gives the `no` of a
+The app reads them where they are, through `src/data/researchData.ts`.
+`src/data/skillData.ts` has the shape of `skills.json`, for the tests. `src/data/skillNumbers.ts` gives the `no` of a
 skill to the code that writes a layout into the game's files
 ([applying-a-layout.md](applying-a-layout.md)): the numbers are typed
 nowhere in `src/`. It fetches `skill-classes.json` only when it
@@ -45,9 +45,9 @@ needs it, never with every page:
 | When | Through | Uses |
 |---|---|---|
 | it reads the characters of the game's folder | `src/data/characterClass.ts` | `no`, `classes`, `spec` |
-| the combo builder has a class with no `combos.json` | `src/data/skillVersions.ts` | every field |
-| the page of a saved combo or layout of such a class is shown | `src/data/skillVersions.ts` | every field: the names of its skills, and the skills a slot of the layout can be given ([app-screens.md](app-screens.md), "Skills in a layout of a class with no research") |
-| the Library has a layout of such a class with the same skill in two cooldown slots | `src/data/skillVersions.ts` | `no`, `name`, for the card's message |
+| the combo builder is shown | `src/data/skillVersions.ts` | every field |
+| the page of a combo or layout is shown | `src/data/skillVersions.ts` | every field: the names of its skills, and the skills a slot of the layout can be given ([app-screens.md](app-screens.md), "Skills in a layout of a class with no research") |
+| the Library has a layout with the same skill in two cooldown slots | `src/data/skillVersions.ts` | `no`, `name`, for the card's message |
 
 ## Every file
 
@@ -77,11 +77,16 @@ of that class and spec must be here.
 | `no` | no, never on a part of a skill, **added**, from [decision 0041](decisions/0041-applying-a-layout-and-importing-keys.md), row 1 | the number the game's files know the skill by (`SkillNo`), a whole number above 0: what is written in a cooldown slot or a quickslot that holds the skill. Left out when no number was ever written into a slot: the app then cannot put the skill in a slot. Every skill a layout of `layouts.json` holds has one. Sources: [quickslot-skills.md](../docs/research/ninja-succession/quickslot-skills.md), "The number written into a slot" |
 | `quick_no` | no, **added**, from the same decision | the number written in a quickslot, only when it is not `no`, and only on a skill with `quickslot: true`. No skill has one today |
 | `note_no` | no, **added**, from [decision 0050](decisions/0050-apply-writes-the-input-guide.md) | the base number the game keeps the skill's input guide text under (`SkillCoolTimeMemo`), only when it is known and is not `no`. Sources: [edit-experiments.md](../docs/research/ui-file/edit-experiments.md), 2026-12-15 17:16 and 2026-12-23. Not known for Blade Spin |
+| `input` | no, **added**, only with `no` | how the skill is pressed, written over the first line of its tooltip where that is a sentence or leaves a part out ([decision 0071](decisions/0071-ninja-from-the-game-files.md), `proposed`). The same text as `input` in `skills.json`. Six skills: Evasive Shuriken Malice, Heart Aiming, Fatal Blow, Shuriken Flight, Smokescreen, Shadow Slash |
 
 Damage, frames, cooldowns, link pairs and usual inputs are skill data and
 are in `skills.json` (below). The research combo builder page keeps its own
 copy of the times until the app's combo builder replaces it (decision 0031,
 Consequences).
+
+The app knows every skill by its number: `src/data/skillCodes.ts` turns the
+codes of the combos, the layouts and their links into `no` as it reads them, a
+part of a skill into the number of its skill.
 
 ### `combos`
 
@@ -104,8 +109,10 @@ A list, in this order: strings, combos, loops, community combos.
 
 ## skills.json
 
-One per class and spec, beside its `combos.json`; a class without one has
-combos with no figures ([decision 0027](decisions/0027-combos-and-layouts-without-skill-data.md)).
+What footage and tooltips gave for Succession Ninja, beside its
+`combos.json`. The research scripts and the tests of the method read it; the
+app does not ([decision 0071](decisions/0071-ninja-from-the-game-files.md),
+`proposed`): it scores every class from `game-skills.json`.
 Inputs only: skill damage, times and every combo result are worked
 out from it with [dps-method.md](dps-method.md). All frames are best frames
 at 60 per second, at the attack speed of `dps-method.md`. Field list of decision 0031:
@@ -265,8 +272,7 @@ reading in the game. Savage Decree III (7031) of Drakania Awakening is 6997,
 tier 1: the planner (S56) has two skills named "Savage Decree I", of tier 1 and
 tier 2, and in the game its add-ons last 7 s and 5 s, the lengths of tier 1
 (owner, 2026-12-24, NA/EU). A part of a skill (`of`) is not listed: it has the add-ons
-of its skill. A skill of `combos.json` with no `no` (Ankle Cutter) is matched to
-its entry by its name (`stepNames` in `src/data/parameters.ts`).
+of its skill. Every skill of `combos.json` has a `no`.
 
 `research_data.py` checks its shape, that each `no` has the tier `addon_tiers`
 gives it, and that it is what the script would write today.
@@ -458,12 +464,12 @@ of Wrath: "Forward Guard during the skill (Nullified during cooldown)").
 The app reads these files through `src/data/skillInfo.ts`, and the icons
 through `src/data/skillIconUrls.ts`. It fetches the files of a class (all
 its specs, so a skill of the other spec is found) and the list of icon
-addresses only when a page shows a skill of a class with no `combos.json`:
-the combo builder, the page of a saved combo or layout, and the Library.
+addresses only when a page shows a skill of the class: the combo builder,
+Browse, the page of a combo or layout, and the Library.
 A fetch that failed is tried again by the next page that needs the class;
 until then the skills show what they show with no tooltip data, and no
-message says so. The Succession Ninja file is written like the others and not read by the
-app, which knows that spec's skills by their codes.
+message says so. For Succession Ninja the six `input` of `combos.json` are put over
+the tooltip's (`src/data/skillCodes.ts`).
 
 ## game-skills.json
 
@@ -493,8 +499,8 @@ method its times, hits, cooldowns, links and buffs
 ([dps-method.md](dps-method.md), "A class from the game's files"). A fetch that
 failed is tried again by the next page that needs the file. Until then a combo
 shows the number of skills only, and no message says so; the Skills page says
-that the skills could not be loaded. Only the Skills page fetches the file of
-Succession Ninja: the times of its combos come from `skills.json`.
+that the skills could not be loaded. Browse fetches the file of every class and
+spec with ready-made combos.
 
 | rule | |
 |---|---|
@@ -504,7 +510,6 @@ Succession Ninja: the times of its combos come from `skills.json`.
 | whole numbers | written whole: `30`, not `30.0` |
 | a field marked "no" | left out when it has nothing |
 | not in the file | the skills left out by the reading and the reasons, the names of pieces. They stay in `docs/research/game-files/`. Crowd control is a buff of type 14 |
-| Succession Ninja | its file is written like the others; its times come from footage, not from this file |
 
 ### The file
 

@@ -3,25 +3,25 @@ import { expect, fn, waitFor } from 'storybook/test'
 import preview from '../../../.storybook/preview'
 import hashashinFile from '../../../docs/research/hashashin-succession/game-skills.json'
 import hashashinTooltips from '../../../docs/research/hashashin-succession/skill-tooltips.json'
-import combosFile from '../../../docs/research/ninja-succession/combos.json'
-import { researchedSkills } from '../../data/builderView.ts'
+import type { BuilderSkills } from '../../data/builderView.ts'
 import { buildingOptions, fromSeq, placeWaits, scoreBuilt } from '../../data/comboBuilder.ts'
 import { methodOptions } from '../../data/comboFigures.ts'
 import { comboTimeline } from '../../data/comboTimeline.ts'
-import { methodData, scoreCombo, sourceData, usedAttackSpeed, type MethodOptions } from '../../data/dpsMethod.ts'
+import { scoreCombo, sourceData, usedAttackSpeed, type MethodOptions } from '../../data/dpsMethod.ts'
+import {
+  FOOTAGE_DATA as data,
+  FOOTAGE_SKILLS as skills,
+  FOOTAGE_SOURCE,
+} from '../../data/footageSamples.ts'
 import { gameSource } from '../../data/gameMethod.ts'
 import type { GameSkillsFile } from '../../data/gameSkills.ts'
 import { defaultParameters } from '../../data/parameters.ts'
-import { sourceFor, type CombosFile } from '../../data/researchData.ts'
-import { NINJA_SUCCESSION_SKILLS } from '../../data/skillData.ts'
+import { sourceFor } from '../../data/researchData.ts'
 import { SKILL_ICON_URLS } from '../../data/skillIconUrls.ts'
 import { classInfo, type SkillInfoFile } from '../../data/skillInfo.ts'
 import { ComboTimeline, type ComboTimelineProps } from './ComboTimeline.tsx'
 
-const file = combosFile as CombosFile
-const data = methodData(NINJA_SUCCESSION_SKILLS, file.skills, 'ninja-succession')
-const NINJA = { folder: 'ninja-succession', skills: file.skills }
-const skills = researchedSkills(sourceFor('Ninja', 'Succession'), data)
+const NINJA = { folder: FOOTAGE_SOURCE.folder, skills: FOOTAGE_SOURCE.file.skills }
 const C1 = 'BH1 M FB SS HA EM BS FC BM GC SF M ST CT DC MD SM FB RR M EM'
 
 /** The timeline of a combo at the parameters of a first visit, as the builder makes it. */
@@ -45,8 +45,9 @@ function withAddOns() {
     addOns: [{ kind: 'back_damage' as const, skills: ['5493', '5666'], gives: { back_damage: 0.05 }, seconds: 1 }],
   }
   const result = scoreCombo({ seq, kind: 'combo', source: 'user' }, data, options)
-  const ofHashashin = {
-    ...researchedSkills(sourceFor('Hashashin', 'Succession'), data),
+  const ofHashashin: BuilderSkills = {
+    source: sourceFor('Hashashin', 'Succession'),
+    data,
     nameOf: (code: string) => info[code]?.name ?? code,
     iconOf: (code: string) => info[code]?.iconUrl,
   }

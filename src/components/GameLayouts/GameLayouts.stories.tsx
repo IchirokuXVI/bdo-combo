@@ -1,5 +1,6 @@
 import { expect, fn, waitFor, within } from 'storybook/test'
 import preview from '../../../.storybook/preview'
+import '../../data/ninjaLoaded.ts'
 import { layoutPageData } from '../../data/comboPage.ts'
 import { sampleFace } from '../CharacterCard/sampleFace.ts'
 import { GameLayouts, type GameLayoutItem } from './GameLayouts.tsx'

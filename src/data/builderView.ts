@@ -15,7 +15,6 @@ import type { ComboResult, MethodData, MethodOptions } from './dpsMethod.ts'
 import { givesText, listed, noTimings } from './format.ts'
 
 export { givesText }
-import { skillIcon } from './icons.ts'
 import { ADD_ONS } from './parameterTicks.ts'
 import type { ComboSource } from './researchData.ts'
 import type { SkillInfo } from './skillInfo.ts'
@@ -27,7 +26,7 @@ export type BuilderSkills = {
   data?: MethodData
   nameOf: (code: string) => string
   iconOf: (code: string) => string | undefined
-  /** What the tooltip says of a skill, for a class with no skills.json. */
+  /** What the tooltip says of a skill. */
   infoOf?: (code: string) => SkillInfo | undefined
 }
 
@@ -330,16 +329,5 @@ export function waitMessage(step: number, seconds: number): { title: string; tex
   return {
     title: `A wait was added before step ${step}.`,
     text: `The skill you picked was still on cooldown for ${tenths(seconds)} seconds.`,
-  }
-}
-
-/** The skills of a class with a combos.json, named and drawn from it. */
-export function researchedSkills(source: ComboSource, data?: MethodData): BuilderSkills {
-  const whole = (code: string) => source.file.skills[code]?.of ?? code
-  return {
-    source,
-    data,
-    nameOf: (code) => source.file.skills[code]?.name ?? code,
-    iconOf: (code) => skillIcon(code) ?? skillIcon(whole(code)),
   }
 }

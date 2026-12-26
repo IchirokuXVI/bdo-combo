@@ -1,5 +1,6 @@
 import { expect, fn, waitFor } from 'storybook/test'
 import preview from '../../../.storybook/preview'
+import '../../data/ninjaLoaded.ts'
 import { characterGroups } from '../../data/characterGroups.ts'
 import { comboPageData } from '../../data/comboPage.ts'
 import type { KeysRead } from '../../data/importKeys.ts'
@@ -84,9 +85,9 @@ export const FromACharacter = meta.story({
   name: 'From a character',
   play: async ({ args, canvas, userEvent }) => {
     const q6 = await canvas.findByText(/Malicious Cut: now/)
-    await expect(q6.closest('li')).toHaveTextContent('Q6, Malicious Cut: now 6, after F1')
-    const q10 = canvas.getAllByText(/Shuriken Malice: now/)[0]
-    await expect(q10.closest('li')).toHaveTextContent('Q10, Shuriken Malice: now 0, after No key')
+    await expect(q6.closest('li')).toHaveTextContent('Q6, Prime: Malicious Cut: now 6, after F1')
+    const q10 = canvas.getAllByText(/Shuriken Malice IV: now/)[0]
+    await expect(q10.closest('li')).toHaveTextContent('Q10, Prime: Shuriken Malice IV: now 0, after No key')
     await userEvent.click(canvas.getByRole('button', { name: 'Import keybinds' }))
     await expect(args.onImport).toHaveBeenCalledWith(keysOfA)
   },
