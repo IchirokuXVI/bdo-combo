@@ -88,6 +88,14 @@ export type Use = {
   unsure?: boolean
 }
 
+/** How one skill follows another. */
+export type Link = {
+  /** The next skill is a Flow of this one. */
+  flow: boolean
+  /** The share of the skill's animation that the next one cuts off, 0 to 1; 0 when a hit is lost. */
+  saves: number
+}
+
 /**
  * Where the method takes the times, hits, cooldowns, links and buffs of a
  * class and spec from. `from` is what the use before led into (`into`);
@@ -153,6 +161,11 @@ export type MethodSource = {
   listFramesBefore: (skill: string, next: string) => number | undefined
   /** The frames `skill` loses when `next` cuts it short, against its usual time; none when it loses none. */
   shorterBefore: (skill: string, next: string) => number | undefined
+  /**
+   * How `next` follows `skill`, for the style "Flow sequences" (decision
+   * 0064, point 4). Only for a pair that `before` allows.
+   */
+  link: (skill: string, from: string | undefined, next: string) => Link
   /** The usual input, when the source has one. */
   input: (skill: string) => string | undefined
 }
@@ -597,6 +610,15 @@ export function footageSource(
       const pair = skillData.times.find((t) => t.skill === skill && t.next === next)
       return usual == null || !pair || pair.frames >= usual ? undefined : usual - pair.frames
     },
+    link: (skill, _from, next) => {
+      const after = skills[next]?.after ?? []
+      const usual = skills[skill]?.frames
+      const pair = skillData.times.find((t) => t.skill === skill && t.next === next)
+      return {
+        flow: after.includes(skill) || after.includes(parts[skill] ?? skill),
+        saves: usual && pair ? Math.max(0, 1 - pair.frames / usual) : 0,
+      }
+    },
     input: (skill) => skills[skill]?.input,
   }
 }
@@ -713,7 +735,41 @@ export function runsOut(
   return firstRunOut(fast, score(combo, data, options))
 }
 
-function score(combo: ComboInput, data: MethodData, options: MethodOptions): Scored {
+/** A use as the use after it needs it: what it is, when it starts, how fast, and what it began from. */
+export type Begun = {
+  skill: string
+  start: number
+  /** The attack speed it runs at. */
+  speed: number
+  /** What the use before led into. */
+  from?: string
+}
+
+/** How a step follows the use before it. */
+export type Follows = {
+  /** How the use before ends. None for the first step. */
+  use?: Use
+  start: number
+  /** Seconds waited, over the use before played in full. */
+  wait: number
+  from?: string
+}
+
+/** The rules of the method for one player and these effects. */
+export type Rules = ReturnType<typeof rulesOf>
+
+/**
+ * The rules every score is made with, for one source, player and set of
+ * options: what buffs give, what a use does, what is up, and how one step
+ * follows another. `scoreCombo` takes its figures from here, and so does a
+ * combo that is worked out one skill at a time (growingCombo.ts), so there is
+ * one method. `effects`: the effects of the skills that can be in the combo.
+ */
+export function rulesOf(
+  data: MethodData,
+  options: MethodOptions,
+  effects: readonly SourceEffect[],
+) {
   const bonusOn = options.bonus ?? true
   const stats = options.stats
   const { source } = data
@@ -727,38 +783,6 @@ function score(combo: ComboInput, data: MethodData, options: MethodOptions): Sco
     (stats ? stats.critDamage + stats.specialDamage : CRIT_DAMAGE) +
     own('crit_damage') +
     own('special_damage')
-  const sequence = parseSeq(combo.seq)
-  const timingsOn = options.timings ?? timingsByDefault(combo.source)
-
-  if (!timingsOn) {
-    // The plain sum of every step with damage, with no buff.
-    const plain = sequence.map((step) => {
-      const base = source.base(step.skill)
-      return base === undefined
-        ? undefined
-        : critical(base, source.critBonus(step.skill), critRate, critDamage)
-    })
-    const damage = plain.some((value) => value !== undefined)
-      ? plain.reduce<number>((sum, value) => sum + (value ?? 0), 0)
-      : undefined
-    const steps = sequence.map((step, i): StepResult => {
-      const value = plain[i]
-      return value === undefined || !damage
-        ? { skill: step.skill }
-        : { skill: step.skill, damage: value, share: value / damage }
-    })
-    const result: ComboResult = {
-      steps,
-      damage,
-      timed: false,
-      counted: sequence.length,
-      untimed: 0,
-      unseen: 0,
-      unsure: 0,
-      effects: [],
-    }
-    return { result, ups: [] }
-  }
 
   // With no stats: the player of decision 0053, point 4.
   const player = stats ? undefined : playerOf(data.zones, options)
@@ -767,9 +791,7 @@ function score(combo: ComboInput, data: MethodData, options: MethodOptions): Sco
   // 0053, point 5: with an AP not above the reduction there is no damage in hit points either.
   const weak = ownAp <= monster.reduction
   const tooWeak = bonusOn && weak
-  const loop = combo.kind === 'loop'
   const always = new Set(options.alwaysOn ?? [])
-  const effects = source.effects(sequence.map(({ skill }) => skill))
   const toggles = togglesOf(data, options)
   // Add-ons (decision 0059). One that is up is in the set of what is up as
   // `addon:<kind>`, so each kind counts once: always on, or from a skill.
@@ -881,7 +903,6 @@ function score(combo: ComboInput, data: MethodData, options: MethodOptions): Sco
     return withCrit * apGain * (special(up) / special())
   }
 
-  const timedAt = sequence.flatMap((step, i) => (source.hasTime(step.skill) ? [i] : []))
   const keyOf = source.whole
   const cooldownOf = source.cooldown
   /** The effects up at `at`, given when each last started. */
@@ -905,26 +926,6 @@ function score(combo: ComboInput, data: MethodData, options: MethodOptions): Sco
     return up
   }
 
-  // One pass over the timed steps in counted seconds: checks, starts,
-  // waits, and what is up when each step starts. `started` holds when each
-  // effect last started, and is brought up to date.
-  type Walked = {
-    i: number
-    start: number
-    wait: number
-    up: ReadonlySet<string>
-    speed: number
-    /** What the use before led into. */
-    from?: string
-    /** How the use ends: set once the step after it is known. */
-    use?: Use
-  }
-  type Pass = {
-    walked: Walked[]
-    broken?: ComboBreak
-    lastUse: Map<string, number>
-    firstUse: Map<string, number>
-  }
   /**
    * A use applies its effects from the start of its skill, and so do the
    * add-ons of the skill: a part of a skill counts as its skill, and the same
@@ -976,55 +977,155 @@ function score(combo: ComboInput, data: MethodData, options: MethodOptions): Sco
       if (since === undefined || length === undefined) return []
       return [{ code, seconds: exact(since + length - at) }]
     })
+  /**
+   * How a step follows the use before it, or why it cannot: the entry and
+   * exit rules, the wait, and the cooldown. `lastUse`: when each skill was
+   * last used. Nothing is changed.
+   */
+  const follow = (
+    lastUse: ReadonlyMap<string, number>,
+    prev: Begun | undefined,
+    step: { skill: string; wait: boolean },
+    first?: string,
+  ): { broken: Omit<ComboBreak, 'step'> } | Follows => {
+    const { skill } = step
+    const afterWait = prev !== undefined && step.wait
+    const rule = prev && source.entryBreak(skill, prev.skill, afterWait)
+    if (rule) return { broken: rule }
+    let start = 0
+    let from = first
+    let use: Use | undefined
+    if (prev) {
+      use = afterWait
+        ? source.inFull(prev.skill, prev.from)
+        : source.before(prev.skill, prev.from, skill)
+      if (use === undefined) {
+        return { broken: { kind: afterWait ? 'wait' : 'exit', skill, before: prev.skill } }
+      }
+      start = prev.start + toSeconds(use, prev.speed)
+      from = afterWait ? undefined : use.into
+    }
+    const cooldown = cooldownOf(skill)
+    const last = lastUse.get(keyOf(skill))
+    let wait = 0
+    if (last !== undefined && cooldown !== undefined) {
+      if (afterWait) {
+        wait = Math.max(0, cooldown - (start - last))
+        start += wait
+      } else if (start - last < cooldown - EPSILON) {
+        return { broken: { kind: 'cooldown', skill, ready: cooldown - (start - last) } }
+      }
+    }
+    return { use, start, wait, from }
+  }
+
+  // Damage in hit points (0058, points 11 and 17): the user's net AP and
+  // special attack damage with no buff, which `%/s` leaves out.
+  const perPercent = stats && !weak ? (netAp(ownAp, monster) * special()) / 100 : undefined
+  const inHitPoints = (percent: number | undefined) =>
+    perPercent === undefined || percent === undefined ? undefined : percent * perPercent
+
+  return {
+    critRate,
+    critDamage,
+    player,
+    tooWeak,
+    always,
+    speedOf,
+    toSeconds,
+    plainOf,
+    damageOf,
+    keyOf,
+    cooldownOf,
+    upAt,
+    apply,
+    buffsAt,
+    follow,
+    /** A damage in `%` as hit points; none without `stats`, or too weak. */
+    inHitPoints,
+  }
+}
+
+function score(combo: ComboInput, data: MethodData, options: MethodOptions): Scored {
+  const { source } = data
+  const sequence = parseSeq(combo.seq)
+  const effects = source.effects(sequence.map(({ skill }) => skill))
+  const rules = rulesOf(data, options, effects)
+  const { always, speedOf, toSeconds, plainOf, damageOf, keyOf, cooldownOf, upAt, apply, buffsAt } =
+    rules
+  const timingsOn = options.timings ?? timingsByDefault(combo.source)
+
+  if (!timingsOn) {
+    // The plain sum of every step with damage, with no buff.
+    const plain = sequence.map((step) => {
+      const base = source.base(step.skill)
+      return base === undefined
+        ? undefined
+        : critical(base, source.critBonus(step.skill), rules.critRate, rules.critDamage)
+    })
+    const damage = plain.some((value) => value !== undefined)
+      ? plain.reduce<number>((sum, value) => sum + (value ?? 0), 0)
+      : undefined
+    const steps = sequence.map((step, i): StepResult => {
+      const value = plain[i]
+      return value === undefined || !damage
+        ? { skill: step.skill }
+        : { skill: step.skill, damage: value, share: value / damage }
+    })
+    const result: ComboResult = {
+      steps,
+      damage,
+      timed: false,
+      counted: sequence.length,
+      untimed: 0,
+      unseen: 0,
+      unsure: 0,
+      effects: [],
+    }
+    return { result, ups: [] }
+  }
+
+  const loop = combo.kind === 'loop'
+
+  const timedAt = sequence.flatMap((step, i) => (source.hasTime(step.skill) ? [i] : []))
+
+  // One pass over the timed steps in counted seconds: checks, starts,
+  // waits, and what is up when each step starts. `started` holds when each
+  // effect last started, and is brought up to date.
+  type Walked = {
+    i: number
+    start: number
+    wait: number
+    up: ReadonlySet<string>
+    speed: number
+    /** What the use before led into. */
+    from?: string
+    /** How the use ends: set once the step after it is known. */
+    use?: Use
+  }
+  type Pass = {
+    walked: Walked[]
+    broken?: ComboBreak
+    lastUse: Map<string, number>
+    firstUse: Map<string, number>
+  }
   const walk = (started: Map<string, number>, first?: string): Pass => {
     const walked: Walked[] = []
     const lastUse = new Map<string, number>()
     const firstUse = new Map<string, number>()
     for (const [j, i] of timedAt.entries()) {
-      const step = sequence[i]
       const prev = walked[j - 1]
-      const before = prev && sequence[prev.i].skill
-      const afterWait = prev !== undefined && step.wait
-      const rule = prev && source.entryBreak(step.skill, before, afterWait)
-      if (rule) return { walked, broken: { step: i + 1, ...rule }, lastUse, firstUse }
-      let start = 0
-      let from = first
-      if (prev) {
-        const use = afterWait
-          ? source.inFull(before, prev.from)
-          : source.before(before, prev.from, step.skill)
-        if (use === undefined) {
-          const broken: ComboBreak = {
-            step: i + 1,
-            kind: afterWait ? 'wait' : 'exit',
-            skill: step.skill,
-            before,
-          }
-          return { walked, broken, lastUse, firstUse }
-        }
+      const begun = prev && { ...prev, skill: sequence[prev.i].skill }
+      const next = rules.follow(lastUse, begun, sequence[i], first)
+      if ('broken' in next) {
+        return { walked, broken: { step: i + 1, ...next.broken }, lastUse, firstUse }
+      }
+      const { use, start, wait, from } = next
+      if (use) {
         prev.use = use
-        apply(started, prev.start, use, before)
-        start = prev.start + toSeconds(use, prev.speed)
-        from = afterWait ? undefined : use.into
+        apply(started, prev.start, use, begun.skill)
       }
-      const key = keyOf(step.skill)
-      const cooldown = cooldownOf(step.skill)
-      const last = lastUse.get(key)
-      let wait = 0
-      if (last !== undefined && cooldown !== undefined) {
-        if (afterWait) {
-          wait = Math.max(0, cooldown - (start - last))
-          start += wait
-        } else if (start - last < cooldown - EPSILON) {
-          const broken: ComboBreak = {
-            step: i + 1,
-            kind: 'cooldown',
-            skill: step.skill,
-            ready: cooldown - (start - last),
-          }
-          return { walked, broken, lastUse, firstUse }
-        }
-      }
+      const key = keyOf(sequence[i].skill)
       // A skill does not gain from the buff it applies itself: its own is
       // applied once the step after it is known.
       const up = upAt(started, start)
@@ -1225,11 +1326,7 @@ function score(combo: ComboInput, data: MethodData, options: MethodOptions): Sco
   const damage = hasFigures ? damages.reduce((sum, value) => sum + value, 0) : undefined
   const dps = damage !== undefined && duration > 0 ? damage / duration : undefined
 
-  // Damage in hit points (0058, points 11 and 17): the user's net AP and
-  // special attack damage with no buff, which `%/s` leaves out.
-  const perPercent = stats && !weak ? (netAp(ownAp, monster) * special()) / 100 : undefined
-  const inHitPoints = (percent: number | undefined) =>
-    perPercent === undefined || percent === undefined ? undefined : percent * perPercent
+  const { inHitPoints } = rules
 
   // The first pass of a loop (0059, point 8): nothing is up when it starts,
   // and it has no wait to start again. It is the same steps scored as a
@@ -1317,8 +1414,8 @@ function score(combo: ComboInput, data: MethodData, options: MethodOptions): Sco
     unsure,
     loopProblem,
     effects: effectChecks,
-    ...(player && { player: { totalAp: player.totalAp, zone: player.zone.id, stats: player.stats } }),
-    ...(tooWeak && { tooWeak: true as const }),
+    ...(rules.player && { player: { totalAp: rules.player.totalAp, zone: rules.player.zone.id, stats: rules.player.stats } }),
+    ...(rules.tooWeak && { tooWeak: true as const }),
     ...(inHitPoints(dps) !== undefined && { damagePerSecond: inHitPoints(dps) }),
     ...(inHitPoints(damage) !== undefined && { passDamage: inHitPoints(damage) }),
     ...(firstPass && { firstPass }),

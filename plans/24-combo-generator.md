@@ -4,7 +4,9 @@ Written: 2026-12-25. This plan is disposable. Durable results go to `specs/`.
 Status: draft. The owner answered part of it on 2026-12-25 ("Decided by the
 owner") and approved the mocks of step 2 on 2026-12-26: screens 144 to 153 of
 [docs/design](../docs/design/README.md). The rest is in "Choices for the owner".
-Nothing is built before the decision record of step 1 is accepted.
+The decision record of step 1,
+[0064](../specs/decisions/0064-suggestions-and-the-combo-generator.md), is
+accepted since 2026-12-26.
 
 Read `AGENTS.md` first, then [product.md](../specs/product.md),
 [app-screens.md](../specs/app-screens.md) ("Combo builder"),
@@ -355,20 +357,20 @@ at once.
 
 ### Part A: decisions, mocks and the search
 
-1. Write one `proposed` decision record (next free number) with the owner's
+1. Done on 2026-12-26, accepted: one decision record (next free number) with the owner's
    answers, the settings and the three styles. It says that generated combos
    may use every link the builder allows, which decision 0003, point 5, does
    not let the agent's own shipped combos do. The owner accepts it.
 2. Done on 2026-12-26: the screens, 144 to 153.
-3. `src/data/comboSearch.ts`: a pure function from the steps, the class's
+3. Done on 2026-12-26 ("What step 3 gave"): `src/data/comboSearch.ts`, a pure function from the steps, the class's
    data, the options and the settings to a ranked list. No React, no worker.
    Improve the look ahead until the checks of quality and speed below pass.
    Start with "Score only what was added" of "Speed", inside `dpsMethod.ts`, so
    that there is still one method and its figures do not change. If speed still
    fails, stop and tell the owner before part B.
-4. Web workers around it ("Speed"): a new request cancels the old one, and a late
-   answer for an older combo is dropped. Vite builds workers itself, so no
-   new package.
+4. Done on 2026-12-26 ("What step 4 gave"): `src/data/searchWorkers.ts`, web
+   workers around it ("Speed"). A new request drops the old one, and a late
+   answer for an older combo is not used.
 
 ### Part B: suggestions
 
@@ -397,6 +399,43 @@ at once.
 11. `scoreCombo` and `dps_method.py` take it, with a worked example in
     `dps-method.md`; then the setting, and "with a medium margin" beside the
     figures.
+
+## What step 3 gave
+
+`computed` on one computer, 2026-12-26, with the default parameters, by one-off
+scripts that were not kept. One thread. Generated combos end after 10 s.
+
+| Class and spec | Most damage | Low APM: DPS, skills a second | Flow: DPS, flows of links | First suggestion each time: mean, worst | One set of suggestions, average |
+|---|---|---|---|---|---|
+| Ninja Succession | 118,612 | −12%, 1.6 (was 2.3) | −4%, 7 of 21 (was 4 of 21) | 94%, 90% | 0.05 s |
+| Hashashin Succession | 97,719 | −1%, 1.7 (1.8) | −3%, 12 of 18 (10 of 17) | 92%, 85% | 0.5 s |
+| Kunoichi Succession | 78,188 | −4%, 1.9 (2.5) | −10%, 18 of 31 (13 of 23) | 101%, 94% | 0.3 s |
+| Witch Awakening | 64,653 | −1%, 1.0 (1.3) | −3%, 3 of 14 (2 of 12) | **88%, 82%** | 0.3 s |
+| Seraph Ascension | 106,818 | −1%, 1.5 (1.6) | −4%, 16 of 18 (13 of 15) | 99%, 99% | **1.5 s** |
+| Warrior Succession | 89,028 | −5%, 1.6 (2.2) | −11%, 26 of 30 (13 of 20) | 97%, 92% | 0.5 s |
+
+- The first suggestion each time is followed with its sequence, as the screen
+  keeps it first. It was tried from 5 first skills (2 for Seraph), each against
+  the generator from the same one, taking the best moment to stop from 8.5 to
+  11.5 s.
+- Ninja at 43% attack speed: 113,799 `%/s`, where C1 has 110,404.
+- A 30 s combo with waits took 5 to 19 s, Seraph the longest; Low APM for
+  Seraph 15 s after the last change.
+- Not met yet: Witch is under 90%.
+
+## What step 4 gave
+
+`computed` the same way, in Chromium with 4 workers on a computer of 24 threads,
+for combos of 1 to 25 skills, Most damage and Low APM in turn.
+
+| Class and spec | One set of suggestions, longest | "Best right now", longest |
+|---|---|---|
+| Ninja Succession | 0.08 s | 0.003 s |
+| Hashashin Succession | 0.14 s | 0.007 s |
+| Kunoichi Succession | 0.09 s | 0.005 s |
+| Witch Awakening | 0.09 s | 0.005 s |
+| Seraph Ascension | 0.52 s, 0.39 s on average | 0.022 s |
+| Warrior Succession | 0.13 s | 0.006 s |
 
 ## Done when
 
