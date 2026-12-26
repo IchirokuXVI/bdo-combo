@@ -106,13 +106,14 @@ const speedsCache = new WeakMap<MethodData, Map<string, { speeds: Speeds }>>()
 /**
  * The attack speeds a combo works at. They are worked out over every percent
  * of "Used", so they do not change with the stats, the ticks or the two
- * toggles: only with the combo, its add-ons and the builder's own options.
+ * toggles: only with the combo, its add-ons, the builder's own options, and
+ * whether any hits are down or air attacks, as a buff to those counts only then.
  * Remembered by those, so that a typed stat or a tick costs one score.
  */
 function speedsOf(combo: ComboInput, data: MethodData, options: MethodOptions): Speeds {
   const byKey = speedsCache.get(data) ?? new Map<string, { speeds: Speeds }>()
   speedsCache.set(data, byKey)
-  const { bonus, effectsUp, alwaysOn, timings, addOns, alwaysOnAddOns } = options
+  const { bonus, effectsUp, alwaysOn, timings, addOns, alwaysOnAddOns, stats } = options
   const key = JSON.stringify([
     combo.seq,
     combo.kind,
@@ -120,6 +121,7 @@ function speedsOf(combo: ComboInput, data: MethodData, options: MethodOptions): 
     { bonus, effectsUp, alwaysOn, timings },
     addOns,
     alwaysOnAddOns?.map(({ kind }) => kind),
+    [(stats?.downShare ?? 0) > 0, (stats?.airShare ?? 0) > 0],
   ])
   const known = byKey.get(key)
   if (known) return known.speeds

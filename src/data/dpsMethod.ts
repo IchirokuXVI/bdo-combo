@@ -74,6 +74,12 @@ export type Use = {
   base: number
   /** The codes of the effects it applies. */
   applies: readonly string[]
+  /**
+   * When its first hit lands, in 60ths of a second at an attack speed: its
+   * add-ons start there (decision 0070, point 1). 0 where the data does not
+   * say when. None: it lands no hit, and gives no add-on.
+   */
+  firstHit?: (attackSpeed: number) => number
   /** What the next skill begins from (the game's files: the name of its start). */
   into?: string
   /**
@@ -254,7 +260,7 @@ export type MethodOptions = {
    * result has no `player`.
    */
   stats?: Stats
-  /** The add-ons of skills (decision 0059). They start with the use of their skill. */
+  /** The add-ons of skills (decision 0059). They start with the first hit of their skill (decision 0070). */
   addOns?: readonly SkillAddOn[]
   /** The add-ons ticked as always on: up for the whole combo, each counted once (0059, point 7). */
   alwaysOnAddOns?: readonly { kind: AddOnKind; gives: Gives }[]
@@ -309,8 +315,10 @@ export type StepState = 'counted' | 'not-counted' | 'no-timings'
  */
 export type StepBuff = {
   code: string
-  /** Seconds it still lasts from the start of the step. None: always on. */
+  /** Seconds it still lasts: from the start of the step, or from `after`. None: always on. */
   seconds?: number
+  /** An add-on the step applies: the seconds until the first hit, which starts it. */
+  after?: number
 }
 
 export type StepResult = {
@@ -350,7 +358,7 @@ export type StepResult = {
   comboDps?: number
   /** The buffs that are up when it starts, which it gains from. Counted steps only. */
   up?: readonly StepBuff[]
-  /** The buffs it applies or renews, from its start. Counted steps only. */
+  /** The buffs it applies or renews: from its start, an add-on from its first hit. Counted steps only. */
   applies?: readonly StepBuff[]
 }
 
@@ -564,10 +572,13 @@ export function footageSource(
   const ending = (skill: string, best: number | undefined, next?: string): Use | undefined => {
     const entry = skills[skill]
     if (!entry || best === undefined) return undefined
+    const base = baseOf(entry.hits)
     return {
       best,
       frames: (attackSpeed) => framesAt(entry, best, attackSpeed),
-      base: baseOf(entry.hits),
+      base,
+      // The footage does not say when the hits land.
+      firstHit: base > 0 ? () => 0 : undefined,
       applies: skillData.effects.filter(({ by }) => by.includes(skill)).map(({ code }) => code),
       unseen: next !== undefined && !seen(skillData, skill, next),
     }
@@ -635,6 +646,29 @@ export function scoreCombo(
 ): ComboResult {
   return score(combo, data, options).result
 }
+
+/**
+ * Whether what a buff gives can be worth something: not when it is only down
+ * or air attack damage and none of the hits are such attacks (decision 0070,
+ * point 2).
+ */
+const worth = (gives: Gives, stats: Stats | undefined) =>
+  Object.keys(gives).some(
+    (key) =>
+      (key !== 'down_damage' || (stats?.downShare ?? 0) > 0) &&
+      (key !== 'air_damage' || (stats?.airShare ?? 0) > 0),
+  )
+
+/**
+ * The effects of these skills that count with these options: every list of
+ * buffs takes them from here. One that can be worth nothing is left out.
+ */
+export const effectsOf = (
+  source: MethodSource,
+  skills: readonly string[],
+  options: MethodOptions = {},
+): readonly SourceEffect[] =>
+  source.effects(skills).filter(({ gives }) => worth(gives, options.stats))
 
 /**
  * The toggles that are on: Black Spirit's Rage and the class buff. Their
@@ -767,7 +801,8 @@ export type Rules = ReturnType<typeof rulesOf>
  * options: what buffs give, what a use does, what is up, and how one step
  * follows another. `scoreCombo` takes its figures from here, and so does a
  * combo that is worked out one skill at a time (growingCombo.ts), so there is
- * one method. `effects`: the effects of the skills that can be in the combo.
+ * one method. `effects`: the effects of the skills that can be in the combo,
+ * from `effectsOf`.
  */
 export function rulesOf(
   data: MethodData,
@@ -799,19 +834,24 @@ export function rulesOf(
   const toggles = togglesOf(data, options)
   // Add-ons (decision 0059). One that is up is in the set of what is up as
   // `addon:<kind>`, so each kind counts once: always on, or from a skill.
-  const skillAddOns = options.addOns ?? []
-  const alwaysAddOns = new Set((options.alwaysOnAddOns ?? []).map(({ kind }) => ADD_ON + kind))
+  const skillAddOns = (options.addOns ?? []).filter(({ gives }) => worth(gives, stats))
+  const alwaysOnAddOns = (options.alwaysOnAddOns ?? []).filter(({ gives }) => worth(gives, stats))
+  const alwaysAddOns = new Set(alwaysOnAddOns.map(({ kind }) => ADD_ON + kind))
   const addOnGives = new Map<string, Gives>()
-  for (const { kind, gives } of [...(options.alwaysOnAddOns ?? []), ...skillAddOns]) {
+  for (const { kind, gives } of [...alwaysOnAddOns, ...skillAddOns]) {
     if (!addOnGives.has(ADD_ON + kind)) addOnGives.set(ADD_ON + kind, gives)
   }
   // 0060, points 7 and 8: each level of a passive that the class's skills
   // set off is a buff of those skills, up under its own code. They are kept
   // apart from `effects`, which the pages list.
-  const passiveLevels = source.timedPassives.map((passive) =>
+  const timedPassives = source.timedPassives.filter(({ levels }) =>
+    levels.some(({ gives }) => worth(gives, stats)),
+  )
+  const passiveLevels = timedPassives.map((passive) =>
     passive.levels.map((level, n) => ({ ...level, code: `${passive.code}:${n + 1}` })),
   )
   const levels = passiveLevels.flat()
+  const lengths = new Map([...effects, ...levels].map(({ code, seconds }) => [code, seconds]))
   /**
    * One value of the highest of the skills' buffs that are up. A passive
    * that is up beside a buff of a skill that gives the same does not add to
@@ -865,10 +905,12 @@ export function rulesOf(
   /**
    * `special` of 0053, point 1, with the buffs that are up, or with none:
    * back and down attacks do 1.5 times, air attacks 2 times, plus the own
-   * bonus, all special attack damage and the buffs.
+   * bonus, all special attack damage and the buffs. A buff of all special
+   * attack damage is in each of the three (0070, point 2).
    */
   const special = (up?: ReadonlySet<string>) => {
-    const buff = (key: string) => (up ? given(up, key) : 0)
+    const every = up ? given(up, 'special_damage') : 0
+    const buff = (key: string) => (up ? given(up, key) + every : 0)
     // 0060, point 6: an always-on passive of special attack damage is the player's own.
     const all = own('special_damage')
     if (!stats) return 1 + BACK_SHARE * (0.5 + BACK_OWN + own('back_damage') + all + buff('back_damage'))
@@ -891,7 +933,7 @@ export function rulesOf(
       use.base,
       source.critBonus(skill),
       critRate + given(up, 'crit_rate'),
-      critDamage + given(up, 'crit_damage'),
+      critDamage + given(up, 'crit_damage') + given(up, 'special_damage'),
     )
     const type = source.apType(skill)
     const typed =
@@ -931,19 +973,31 @@ export function rulesOf(
   }
 
   /**
-   * A use applies its effects from the start of its skill, and so do the
-   * add-ons of the skill: a part of a skill counts as its skill, and the same
-   * add-on from a later use renews the time (0059, points 4 and 5). So does
-   * a passive the skill sets off, once an attack of it has landed, or with
-   * the use when it has none (0060, point 7).
+   * A use applies its effects from the start of its skill. So does a passive
+   * the skill sets off, once an attack of it has landed, or with the use when
+   * it has none (0060, point 7). The add-ons of the skill start when its
+   * first hit lands, and not at all with no hit (0070, point 1): a part of a
+   * skill counts as its skill, and the same add-on from a later use renews
+   * the time (0059, points 4 and 5). `without`: the code of a buff this use
+   * does not give.
    */
-  const apply = (started: Map<string, number>, at: number, use: Use, skill: string) => {
+  const apply = (
+    started: Map<string, number>,
+    { skill, start: at, speed }: Begun,
+    use: Use,
+    without?: string,
+  ) => {
     /** The codes it applies or renews. */
-    const applied = new Set(use.applies)
-    for (const code of use.applies) started.set(code, at)
-    for (const [n, passive] of source.timedPassives.entries()) {
+    const applied = new Set<string>()
+    for (const code of use.applies) {
+      if (code === without || !lengths.has(code)) continue
+      started.set(code, at)
+      applied.add(code)
+    }
+    for (const [n, passive] of timedPassives.entries()) {
       const climbs = passive.by[skill] ?? passive.by[keyOf(skill)]
       if (climbs === undefined || use.landed === false) continue
+      if (without?.startsWith(`${passive.code}:`)) continue
       // 0060, point 8: it climbs from the highest level still up, each level
       // with its own length; at the highest a use only renews it. `started`
       // holds one level of a passive, the one last reached.
@@ -958,15 +1012,18 @@ export function rulesOf(
       started.set(code, at)
       applied.add(code)
     }
-    for (const addOn of skillAddOns) {
-      if (addOn.skills.includes(skill) || addOn.skills.includes(keyOf(skill))) {
-        started.set(ADD_ON + addOn.kind, at + addOn.seconds)
-        applied.add(ADD_ON + addOn.kind)
+    if (use.firstHit) {
+      for (const addOn of skillAddOns) {
+        const code = ADD_ON + addOn.kind
+        if (code === without) continue
+        if (addOn.skills.includes(skill) || addOn.skills.includes(keyOf(skill))) {
+          started.set(code, at + use.firstHit(speed) / FRAME_RATE + addOn.seconds)
+          applied.add(code)
+        }
       }
     }
     return applied
   }
-  const lengths = new Map([...effects, ...levels].map(({ code, seconds }) => [code, seconds]))
   /** These buffs, with the seconds each still lasts at `at`. */
   const buffsAt = (
     started: ReadonlyMap<string, number>,
@@ -1050,13 +1107,47 @@ export function rulesOf(
   }
 }
 
-function score(combo: ComboInput, data: MethodData, options: MethodOptions): Scored {
+/** One buff of one use: the place of the step, from 0, and the code of the buff (`StepBuff`). */
+type BuffOfUse = { step: number; code: string }
+
+/**
+ * What a use adds with one of its buffs (decision 0070, points 4 and 5): the
+ * combo with that buff of that use, less the same combo without it. The
+ * buffs of its other uses stay, so a buff renewed early counts only from the
+ * moment the old one would have ended. For attack speed `dps` says it: the
+ * damage stays and the time changes, by `seconds`. None when the two cannot be compared,
+ * as they do not break or start again alike, or with no figures.
+ */
+export function buffAdds(
+  combo: ComboInput,
+  data: MethodData,
+  options: MethodOptions,
+  of: BuffOfUse,
+): { damage: number; dps: number; seconds: number } | undefined {
+  const { result: given } = score(combo, data, options)
+  const { result: without } = score(combo, data, options, of)
+  if (given.counted !== without.counted || !given.loopProblem !== !without.loopProblem) return undefined
+  if (given.damage === undefined || without.damage === undefined) return undefined
+  if (given.dps === undefined || without.dps === undefined) return undefined
+  return {
+    damage: given.damage - without.damage,
+    dps: given.dps - without.dps,
+    seconds: (given.duration ?? 0) - (without.duration ?? 0),
+  }
+}
+
+/** `without`: a buff that its use does not give, for `buffAdds`. */
+function score(
+  combo: ComboInput,
+  data: MethodData,
+  options: MethodOptions,
+  without?: BuffOfUse,
+): Scored {
   const { source } = data
   const sequence = parseSeq(combo.seq)
-  const effects = source.effects(sequence.map(({ skill }) => skill))
+  const effects = effectsOf(source, sequence.map(({ skill }) => skill), options)
   const rules = rulesOf(data, options, effects)
-  const { always, speedOf, toSeconds, plainOf, damageOf, keyOf, cooldownOf, upAt, apply, buffsAt } =
-    rules
+  const { always, speedOf, toSeconds, plainOf, damageOf, keyOf, cooldownOf, upAt, buffsAt } = rules
   const timingsOn = options.timings ?? timingsByDefault(combo.source)
 
   if (!timingsOn) {
@@ -1113,6 +1204,14 @@ function score(combo: ComboInput, data: MethodData, options: MethodOptions): Sco
     lastUse: Map<string, number>
     firstUse: Map<string, number>
   }
+  /** The step applies its buffs, but the one left out for `buffAdds`. */
+  const apply = (started: Map<string, number>, w: Walked, use: Use) =>
+    rules.apply(
+      started,
+      { ...w, skill: sequence[w.i].skill },
+      use,
+      without?.step === w.i ? without.code : undefined,
+    )
   const walk = (started: Map<string, number>, first?: string): Pass => {
     const walked: Walked[] = []
     const lastUse = new Map<string, number>()
@@ -1127,7 +1226,7 @@ function score(combo: ComboInput, data: MethodData, options: MethodOptions): Sco
       const { use, start, wait, from } = next
       if (use) {
         prev.use = use
-        apply(started, prev.start, use, begun.skill)
+        apply(started, prev, use)
       }
       const key = keyOf(sequence[i].skill)
       // A skill does not gain from the buff it applies itself: its own is
@@ -1245,7 +1344,7 @@ function score(combo: ComboInput, data: MethodData, options: MethodOptions): Sco
       // The last skill of the pass applies its effects too, and its way
       // out says what the first skill of the next pass begins from.
       const lastWalked = pass.walked[pass.walked.length - 1]
-      if (restart.use) apply(started, lastWalked.start, restart.use, sequence[lastWalked.i].skill)
+      if (restart.use) apply(started, lastWalked, restart.use)
       for (const [code, at] of started) started.set(code, at - restart.end)
       from = new Map(started)
       pass = walk(started, sequence[pass.walked[0].i].wait ? undefined : restart.use?.into)
@@ -1285,14 +1384,21 @@ function score(combo: ComboInput, data: MethodData, options: MethodOptions): Sco
   const renewals = new Map<string, number[]>(effects.map((e) => [e.code, []]))
   const atEnd = new Map(before)
   const stepBuffs: { up: StepBuff[]; applies: StepBuff[] }[] = []
-  for (const { i, start, up, use } of counted) {
+  for (const w of counted) {
+    const { start, up, use } = w
     const upNow = buffsAt(atEnd, start, up)
     for (const effect of effects) {
       if (use?.applies.includes(effect.code)) renewals.get(effect.code)!.push(start)
     }
     // Its effects, its add-ons and the passives it sets off.
-    const applied = use ? apply(atEnd, start, use, sequence[i].skill) : new Set<string>()
-    stepBuffs.push({ up: upNow, applies: buffsAt(atEnd, start, applied) })
+    const applied = use ? apply(atEnd, w, use) : new Set<string>()
+    const after = (use?.firstHit?.(w.speed) ?? 0) / FRAME_RATE
+    const applies = buffsAt(atEnd, start, applied).map((buff) =>
+      buff.seconds !== undefined && buff.code.startsWith(ADD_ON)
+        ? { ...buff, seconds: exact(buff.seconds - after), after }
+        : buff,
+    )
+    stepBuffs.push({ up: upNow, applies })
   }
   const endSpeed = speedOf(upAt(atEnd, duration))
 

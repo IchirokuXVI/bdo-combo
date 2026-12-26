@@ -114,6 +114,47 @@
   }
 }
 
+// The last row of the box: what the combo gains from the buffs of the step.
+.adds {
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-8) var(--space-32);
+  min-width: 0;
+  padding-top: var(--space-16);
+  border-top: var(--line-1) solid var(--color-border);
+}
+
+.addsTitle {
+  flex: 1 1 var(--width-slot-box);
+  min-width: 0;
+  max-width: var(--width-slot-box);
+}
+
+.addsList {
+  display: grid;
+  flex: 999 1 var(--width-details);
+  min-width: 0;
+
+  @include phone {
+    flex-basis: 100%;
+  }
+
+  > * {
+    grid-area: 1 / 1;
+  }
+}
+
+// One place: a line for the buff, its figure, and two lines of words.
+.room {
+  visibility: hidden;
+
+  > div {
+    height: calc(3 * 1.3 * var(--text-14) + 1.3 * var(--text-18));
+  }
+}
+
 // The names stay while the track beside them scrolls. A lane has the same
 // height on both sides.
 .lanes {

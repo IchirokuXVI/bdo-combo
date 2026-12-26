@@ -95,8 +95,9 @@ the add-on, count already.
 
 ## Consequences
 
-- Not built. With the build, "Add-ons" and "What counts" in
-  [`dps-method.md`](../dps-method.md) change, and decision 0059 gets a line that
-  points here.
+- Built on 2026-12-26. "Add-ons" and "What
+  counts" in [`dps-method.md`](../dps-method.md) have the rules, and decision 0059
+  has a line that points here.
 - Combos with add-ons get slightly other figures.
-- Where the figure of point 4 is shown is open: it needs an approved screen.
+- The figure of point 4 is shown in the box of the Timeline, as "What its buffs
+  add" (screens 160 to 162, approved by the owner on 2026-12-26).

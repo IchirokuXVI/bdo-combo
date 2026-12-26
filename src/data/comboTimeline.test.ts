@@ -38,3 +38,20 @@ test('the closest call of a loop counts the use in the next pass', () => {
   expect(loop.closest).toMatchObject({ name: 'Fatal Blow', step: 2, nextPass: true })
   expect(loop.closest!.spare).toBeCloseTo(0, 9)
 })
+
+// Decision 0070, point 5. In the community combo Fatal Blow gives Melee AP at
+// 0.590 s and Moon Dive again at 6.641 s, 6.1 s later. Shadow Slash gives
+// attack speed until 10.793 s, past the end at 9.341 s, so Ghost Claw's adds
+// nothing. In the loop it is up until 10.535 s, after the last skill starts
+// (8.683 s) and before the pass ends (14.817 s).
+test('a buff says who gives it again, or why it adds nothing', () => {
+  const notes = (timeline: ReturnType<typeof timelineOf>, step: number) =>
+    timeline.details(step - 1, 'seconds').adds.map(({ value, note }) => `${value}: ${note}`)
+  const combo = timelineOf('BH1 M FB SS HA EM BS FC BM GC SF M ST CT DC MD SM FB RR M EM')
+  expect(notes(combo, 3)[0]).toMatch(/ damage: .*\. Moon Dive gives it again after 6\.1 s$/)
+  expect(notes(combo, 10)).toEqual(['Adds nothing: Already up until the combo ends'])
+  expect(notes(combo, 16)).toEqual(['Adds nothing: Already up until Fatal Blow gives it again'])
+  const loop = timelineOf('~M FB SS HA EM BS FC BM GC SF M ST CT DC MD SM FB RR M EM', true)
+  expect(notes(loop, 9)).toEqual(['Adds nothing: Already up for the skills after it'])
+  expect(notes(loop, 18)[0]).toMatch(/ damage: .*\. Lasts into the next pass$/)
+})

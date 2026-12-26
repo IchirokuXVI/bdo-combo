@@ -46,6 +46,9 @@ const COUNTED = [
   'crit_rate',
   'crit_damage',
   'back_damage',
+  'down_damage',
+  'air_damage',
+  'special_damage',
   'attack_speed',
   'casting_speed',
 ]
@@ -180,6 +183,10 @@ export function filesDamage(skill: GameSkill): FilesDamage | undefined {
 /** The code of an effect: what it gives and for how long, `all_ap:20:10`. */
 const effectCode = (field: string, value: number, seconds: number) => `${field}:${value}:${seconds}`
 
+/** The one of two attacks that comes first. */
+const firstOf = <Hit extends { piece: number; frame: number }>(a: Hit | undefined, b: Hit | undefined) =>
+  a && b ? (b.piece < a.piece || (b.piece === a.piece && b.frame < a.frame) ? b : a) : (a ?? b)
+
 /** The way out the method takes: after every attack has landed, else the first. */
 const wayOut = (cuts: GameCuts | undefined): GameCut | undefined =>
   cuts && (cuts.after_hits ?? cuts.both ?? cuts.early)
@@ -272,6 +279,7 @@ export function gameSource(file: GameSkillsFile): MethodSource {
     const landed = cut ? line.hits.slice(0, cut[3]) : line.hits
     const before = (hit: { piece: number; frame: number }) =>
       !cut || hit.piece < cut[0] || (hit.piece === cut[0] && hit.frame < cut[1])
+    const added = line.added.filter(before)
     // Every attack has landed: at the end, and at a way out that comes after them.
     const whole = !cut || !(cuts?.early === cut)
     const base = byTooltip(skill)
@@ -281,7 +289,8 @@ export function gameSource(file: GameSkillsFile): MethodSource {
       : (line.together !== undefined && landed.length === line.hits.length
           ? line.together
           : sum(landed.map(({ damage }) => damage))) +
-        sum(line.added.filter(before).map(({ damage }) => damage))
+        sum(added.map(({ damage }) => damage))
+    const first = firstOf(landed[0], added[0])
     const given = new Set(landed.flatMap(({ buffs }) => buffs))
     const applies = buffEffects(number).flatMap((effect, place) =>
       effect && (line.onHit.has(place) ? given.has(place) : true) ? [effect.code] : [],
@@ -290,6 +299,12 @@ export function gameSource(file: GameSkillsFile): MethodSource {
       frames: (attackSpeed) => routeTime(line.route.pieces, attackSpeed, cut),
       base,
       applies: [...new Set(applies)],
+      // 0070, point 1: where the pieces do not say when the attacks land, with the use when it counts their damage.
+      firstHit: byTooltip(skill)
+        ? base > 0
+          ? () => 0
+          : undefined
+        : first && ((attackSpeed) => routeTime(line.route.pieces, attackSpeed, [first.piece, first.frame, '', 0])),
       // 0060, point 7: a passive starts once an attack of the skill has
       // landed, or with the use when the skill has none. Where the pieces do
       // not say when the attacks land, they have when the use counts their damage.

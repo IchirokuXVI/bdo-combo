@@ -1,15 +1,24 @@
 import { useState } from 'react'
 import { expect, fn, waitFor } from 'storybook/test'
 import preview from '../../../.storybook/preview'
+import hashashinFile from '../../../docs/research/hashashin-succession/game-skills.json'
+import hashashinTooltips from '../../../docs/research/hashashin-succession/skill-tooltips.json'
+import type { BuilderSkills } from '../../data/builderView.ts'
 import { buildingOptions, fromSeq, placeWaits, scoreBuilt } from '../../data/comboBuilder.ts'
 import { methodOptions } from '../../data/comboFigures.ts'
 import { comboTimeline } from '../../data/comboTimeline.ts'
-import { defaultParameters } from '../../data/parameters.ts'
+import { scoreCombo, sourceData, usedAttackSpeed, type MethodOptions } from '../../data/dpsMethod.ts'
 import {
   FOOTAGE_DATA as data,
   FOOTAGE_SKILLS as skills,
   FOOTAGE_SOURCE,
 } from '../../data/footageSamples.ts'
+import { gameSource } from '../../data/gameMethod.ts'
+import type { GameSkillsFile } from '../../data/gameSkills.ts'
+import { defaultParameters } from '../../data/parameters.ts'
+import { sourceFor } from '../../data/researchData.ts'
+import { SKILL_ICON_URLS } from '../../data/skillIconUrls.ts'
+import { classInfo, type SkillInfoFile } from '../../data/skillInfo.ts'
 import { ComboTimeline, type ComboTimelineProps } from './ComboTimeline.tsx'
 
 const NINJA = { folder: FOOTAGE_SOURCE.folder, skills: FOOTAGE_SOURCE.file.skills }
@@ -23,6 +32,39 @@ function timelineOf(seq: string, { loop = false, waits = false } = {}) {
   const scored = scoreBuilt(steps, loop, data, parameters, NINJA)
   const options = buildingOptions(parameters, NINJA, {}, scored)
   return comboTimeline(scored.result, steps, loop, skills, scored.speed, options)
+}
+
+/** Hashashin from the game's files, with back attack damage +5% for 1 s on the first skill and the last. */
+function withAddOns() {
+  const info = classInfo([hashashinTooltips as unknown as SkillInfoFile], SKILL_ICON_URLS)
+  const folder = 'hashashin-succession'
+  const data = sourceData(gameSource(hashashinFile as unknown as GameSkillsFile), folder)
+  const seq = '5493 5673 5679 5666'
+  const options = {
+    ...methodOptions(defaultParameters(), { folder, skills: {} }),
+    addOns: [{ kind: 'back_damage' as const, skills: ['5493', '5666'], gives: { back_damage: 0.05 }, seconds: 1 }],
+  }
+  const result = scoreCombo({ seq, kind: 'combo', source: 'user' }, data, options)
+  const ofHashashin: BuilderSkills = {
+    source: sourceFor('Hashashin', 'Succession'),
+    data,
+    nameOf: (code: string) => info[code]?.name ?? code,
+    iconOf: (code: string) => info[code]?.iconUrl,
+  }
+  return comboTimeline(result, fromSeq(seq), false, ofHashashin, usedAttackSpeed(data, options), options)
+}
+
+/** The community combo with two add-ons on Fatal Blow. */
+function withNinjaAddOns() {
+  const options: MethodOptions = {
+    ...methodOptions(defaultParameters(), NINJA),
+    addOns: [
+      { kind: 'crit_rate', skills: ['FB'], gives: { crit_rate: 0.3 }, seconds: 7 },
+      { kind: 'back_damage', skills: ['FB'], gives: { back_damage: 0.05 }, seconds: 5 },
+    ],
+  }
+  const result = scoreCombo({ seq: C1, kind: 'combo', source: 'user' }, data, options)
+  return comboTimeline(result, fromSeq(C1), false, skills, usedAttackSpeed(data, options), options)
 }
 
 /** The builder keeps the selected step. */
@@ -63,6 +105,21 @@ export const Combo = meta.story({
     await expect(canvas.getByText('No buff is up when it starts')).toBeVisible()
     await expect(canvas.getByRole('button', { name: 'Prev. step' })).toBeDisabled()
   },
+})
+
+/** A skill that gives a buff: the damage the combo gains from it, and who gives it again. */
+export const GivesABuff = meta.story({ name: 'Gives a buff', args: { selected: 2 } })
+
+/** An attack speed buff makes the combo shorter, so its figure is the change in DPS. */
+export const GivesAttackSpeed = meta.story({ name: 'Gives attack speed', args: { selected: 3 } })
+
+/** A buff that was up already adds nothing, and the row says so. */
+export const BuffAddsNothing = meta.story({ name: 'Buff adds nothing', args: { selected: 9 } })
+
+/** One place for each buff: the skill's own and two add-ons. */
+export const SeveralBuffs = meta.story({
+  name: 'Several buffs',
+  args: { timeline: withNinjaAddOns(), selected: 2 },
 })
 
 /** Times in frames, zoomed in. */
@@ -119,6 +176,12 @@ export const DropsAndNoTimings = meta.story({
     timeline: timelineOf('SS SF FC BM GC NS CT DC BS EM HA RR ST M'),
     selected: 5,
   },
+})
+
+/** An add-on is up from the first hit of its skill, later than the skill's own buffs. */
+export const AddOns = meta.story({
+  name: 'Add-ons',
+  args: { timeline: withAddOns(), selected: 0 },
 })
 
 /** Two skills: the text of the end goes after its line. */

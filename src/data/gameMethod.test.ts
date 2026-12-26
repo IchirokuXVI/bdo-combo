@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import darkKnightFile from '../../docs/research/dark-knight-succession/game-skills.json'
+import dosaFile from '../../docs/research/dosa-awakening/game-skills.json'
 import guardianFile from '../../docs/research/guardian-awakening/game-skills.json'
 import hashashinFile from '../../docs/research/hashashin-succession/game-skills.json'
 import kunoichiFile from '../../docs/research/kunoichi-awakening/game-skills.json'
@@ -9,9 +10,11 @@ import novaFile from '../../docs/research/nova-awakening/game-skills.json'
 import sageFile from '../../docs/research/sage-awakening/game-skills.json'
 import sorceressFile from '../../docs/research/sorceress-succession/game-skills.json'
 import tamerFile from '../../docs/research/tamer-awakening/game-skills.json'
-import { scoreCombo, sourceData } from './dpsMethod.ts'
+import { methodOptions } from './comboFigures.ts'
+import { buffAdds, scoreCombo, sourceData } from './dpsMethod.ts'
 import { gameSource } from './gameMethod.ts'
 import type { GameSkillsFile } from './gameSkills.ts'
+import { defaultParameters, type SkillAddOn } from './parameters.ts'
 
 const data = (json: unknown, folder: string) =>
   sourceData(gameSource(json as GameSkillsFile), folder)
@@ -161,5 +164,60 @@ describe('a class from the game\'s files', () => {
     const result = scoreCombo(own('5493 6118 5676'), data(hashashinFile, 'hashashin-succession'))
     expect(result.break).toEqual({ step: 3, kind: 'exit', skill: '5676', before: '6118' })
     expect(result.counted).toBe(2)
+  })
+})
+
+describe('what a buff counts for (decision 0070)', () => {
+  /** Back attack damage +5% on a skill, for some seconds. */
+  const back = (skill: string, seconds: number): SkillAddOn => ({
+    kind: 'back_damage',
+    skills: [skill],
+    gives: { back_damage: 0.05 },
+    seconds,
+  })
+  // The worked example of dps-method.md: 5493 at 0 s, 5673 at 2.327 s, 5679
+  // at 2.782 s and 5666 at 3.382 s, at +27%. The first hit of 5493 is at
+  // frame 10 of its fourth piece:
+  //   (28.1 / 1.2 + 31.2 + 18 / 1.2 + 9.3 / 1.35 + 10 / 2) / 30 / 1.27 = 2.139 s
+  const hashashin = data(hashashinFile, 'hashashin-succession')
+  const four = own('5493 5673 5679 5666')
+  // 75% of the hits from behind, own back attack damage 10%.
+  const gain = (0.75 * 0.05) / (1 + 0.75 * 0.6)
+
+  it('gives no add-on of a skill that is left before its first hit', () => {
+    // Prime: Nocturne's only way out into Prime: Pervasive Darkness is at frame 0.
+    const result = scoreCombo(own('4811 4810'), data(darkKnightFile, 'dark-knight-succession'), {
+      addOns: [back('4811', 10)],
+    })
+    expect(result.steps[1].gain).toBe(0)
+  })
+
+  it('starts an add-on with the first hit of its skill, for its seconds', () => {
+    // 1 s from 2.139 s: up until 3.139 s, so for 5673 and 5679 and not for 5666.
+    const plain = scoreCombo(four, hashashin).steps
+    const { steps } = scoreCombo(four, hashashin, { addOns: [back('5493', 1)] })
+    const gains = steps.map((step, i) => step.damage! / plain[i].damage! - 1)
+    for (const [i, expected] of [0, gain, gain, 0].entries()) expect(gains[i]).toBeCloseTo(expected, 9)
+  })
+
+  it('counts all special attack damage of a skill in critical and back attacks', () => {
+    // Dosa Awakening: Winged Kick (8777) gives +2% for 10 s. Fire: Blaze IV
+    // (8789) always hits critically (+50% and 63%). The typical stats: critical
+    // damage 279.5%, 75% of the hits from behind at +27%.
+    //   (2.815 / 2.795) x (1 + 0.75 x 0.79) / (1 + 0.75 x 0.77) = 1.016732
+    const options = methodOptions(defaultParameters(), { folder: 'dosa-awakening', skills: {} })
+    const result = scoreCombo(own('8777 8789'), data(dosaFile, 'dosa-awakening'), options)
+    expect(result.steps[1].gain).toBeCloseTo(0.016732, 6)
+  })
+
+  it('counts a buff renewed early only from when the old one would have ended', () => {
+    // 5493 gives it from 2.139 to 3.139 s, 5673 from its own first hit on. Both
+    // cover 5679, which counts for neither: 5493 adds what 5673 gains, and
+    // 5673 what 5666 gains (their damage in the worked example).
+    const options = { addOns: [back('5493', 1), back('5673', 10)] }
+    const adds = (step: number) =>
+      buffAdds(four, hashashin, options, { step, code: 'addon:back_damage' })!.damage
+    expect(adds(0)).toBeCloseTo(51853.3 * gain, 1)
+    expect(adds(1)).toBeCloseTo(46936.15 * gain, 1)
   })
 })

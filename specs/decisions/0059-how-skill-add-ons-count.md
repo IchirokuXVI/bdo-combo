@@ -3,6 +3,7 @@
 Status: accepted
 Date: 2026-12-24
 Decided by: project owner (review of mocks 98 to 103 and 112)
+Points 2 and 4 changed by [0070](0070-what-a-buff-counts-for.md), 2026-12-26: an add-on needs a hit, and starts when the first one lands
 
 ## Context
 
