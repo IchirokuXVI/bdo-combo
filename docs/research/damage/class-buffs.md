@@ -109,7 +109,7 @@ A skill is a candidate when its cooldown is 100 s or more.
 
 Every buff in `buff.dbss` has a stacking `group` and a `level`. Buffs of one
 group share one place, and the higher level stays: the program's reading of the
-fields, not tested in the game ([`effects.md`](../game-files/effects.md)).
+fields. For attack speed the game does otherwise, below ([`effects.md`](../game-files/effects.md)).
 Client 3554; Ninja and Kunoichi from [`ninja.json`](../game-files/ninja.json) and
 [`kunoichi.json`](../game-files/kunoichi.json).
 
@@ -117,27 +117,18 @@ Client 3554; Ninja and Kunoichi from [`ninja.json`](../game-files/ninja.json) an
 |---|---|---|---|---|
 | AP | 2001, level 66 (Fatal Blow, Moon Dive: melee AP +20) | 2066, level 86 (Malicious Cut, Ninjutsu Commence: All AP +20) | 2154, level 12 | all add up |
 | Critical rate | none | 2031 (Malicious Cut 148, Ninjutsu Commence 125) | 2162, level 2 | add up |
-| Attack speed | **2027**, level 21 (Shadow Slash, Ghost Claw: +15%) | **2027**, level 36 (Ninjutsu Commence: +20%) | **2027**, level 53 | only the highest counts |
+| Attack speed | **2027**, level 21 (Shadow Slash, Ghost Claw: +15%) | **2027**, level 36 (Ninjutsu Commence: +20%) | **2027**, level 53 | only the highest counts; in the game BSR adds (below) |
 
 - Fatal Blow and Moon Dive share a group, and so do Shadow Slash and Ghost Claw.
   That agrees with what the owner knows: the same buff from two skills does not
   add up.
-- **For attack speed the files disagree with the owner's experience**, that BSR
-  adds to everything. By the files Ninja has +65% with BSR, not +80%.
+- **For attack speed our reading of the files is wrong for BSR.** From the game (the owner,
+  2026-12-26): BSR adds to a skill's attack speed; the class buff does not, and only the
+  biggest of the two counts; add-ons add
+  ([decision 0072](../../../specs/decisions/0072-class-buff-attack-speed-does-not-add.md)).
+  So Ninja has +80% with BSR. What in the files sets BSR apart is not known.
 - No web page was found that says whether BSR adds to a skill's attack speed
   (searched 2026-12-23). S42 was not read again for this.
-
-**To settle it:** one skill with a known time, such as Red Rain into Ninja Step,
-with Shadow Slash's buff up, without and with BSR. From 80.2 frames without it,
-68.9 are expected if they add up (+53% to +78%) and 75.3 if not (+63%). These
-use the recording of 2026-12-23, made with no crystals.
-
-| Combo C1, `computed` | They add up | BSR replaces |
-|---|---|---|
-| attack speed after Shadow Slash | +80% | +65% |
-| C1 with BSR | breaks at step 20: Shuriken Malice is ready in 0.33 s | 21 of 21 skills, 9.037 s, 118335 `%/s` |
-
-By `python scripts/research/dps_method.py C1 --rage`, and with `--replace`.
 
 ## Unknown
 

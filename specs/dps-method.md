@@ -261,9 +261,7 @@ AP +20 is up at the start with 6 s left.
 A combo that breaks only with Black Spirit's Rage: C1, at step 12. Shuriken
 Malice is ready in 0.105 s, since 3.895 s have passed since step 2 and its
 cooldown is 4 s. The first 11 skills: 4.114 s, 606446.14, 147419 `%/s`
-(`--rage`). By the other reading of the game's files (Open questions) it
-breaks later, at step 20: Shuriken Malice is ready in 0.148 s, and the first
-19 skills are 8.401 s, 1007392.57, 119909 `%/s` (`--rage --replace`).
+(`--rage`).
 
 ## Assumptions
 
@@ -280,7 +278,7 @@ breaks later, at step 20: Shuriken Malice is ready in 0.148 s, and the first
 | Accuracy | Every hit lands. An accuracy buff has no known value and adds nothing |
 | Hits of a skill cut short | Every use counts all its hits, also when the next skill cuts it short (see Open questions) |
 | Targets | One target. Hit and target caps not modelled |
-| Used on cooldown | Allowed when the game allows it (user, 2026-12-15; decision 0003, point 7). The use counts its reduced on-cooldown damage. Fox Claw of the Ninja has a figure: base 9396 with no crit bonus, 20021.47 per use (S01 row T35, `community`); the shares measured by the owner are in the pages of [Musa Succession](../docs/research/musa-succession/mechanics.md) and [Kunoichi](../docs/research/kunoichi-succession/mechanics.md) ([Awakening](../docs/research/kunoichi-awakening/mechanics.md)). Where no source or test gives that damage, the use is taken as not worth it: the generator and the suggestions do not offer it (user, 2026-12-26). The scripts do not apply this yet: they refuse a use inside its cooldown |
+| Used on cooldown | Allowed when the game allows it (user, 2026-12-15; decision 0003, point 7). The use counts its reduced on-cooldown damage, and does not start the cooldown again, for every class as far as the owner knows (2026-12-27; not built). Fox Claw of the Ninja has a figure: base 9396 with no crit bonus, 20021.47 per use (S01 row T35, `community`); the shares measured by the owner are in the pages of [Musa Succession](../docs/research/musa-succession/mechanics.md) and [Kunoichi](../docs/research/kunoichi-succession/mechanics.md) ([Awakening](../docs/research/kunoichi-awakening/mechanics.md)). Where no source or test gives that damage, the use is taken as not worth it: the generator and the suggestions do not offer it (user, 2026-12-26). The scripts do not apply this yet: they refuse a use inside its cooldown |
 | Damage over time | Poison and bleed not modelled |
 
 ### Buffs
@@ -306,7 +304,7 @@ combo apply, `docs/research/damage/buffs.json` for the two toggles
 | The toggles | Up for every step, with no length, start or cooldown |
 | Always on | The user can set any buff as up for the whole combo, in a loop too, even when no skill applies it |
 | Already up at the start | Or up with some seconds left. Not for a loop |
-| Adding up | The same buff from two skills does not add up: the higher counts. Black Spirit's Rage and the class buff add to everything (Open questions: the game's files disagree for attack speed) |
+| Adding up | The same buff from two skills does not add up: the higher counts. Black Spirit's Rage and the class buff add to everything (the class buff's attack speed will change: Open questions) |
 | Loops | A loop is scored in its steady state, each pass starting with the buffs left from the pass before. Its opening (first 10 s) is in the research loop search only, and the app does not show it (owner, 2026-12-22) |
 | Off | No buff gives damage; the damage is then the plain sum of the skills. Attack speed still shortens them, since it is time and not damage. The buffs a combo must keep up are still checked |
 | Not modelled | Heart Aiming's evasion debuff, Blade Spin's down attack buff. Openers have no bonus of their own |
@@ -661,13 +659,13 @@ The whole combo, 21 steps:
 
 ## Open questions
 
-- **Black Spirit's Rage and the class buff add to a skill's attack speed**
-  (decision 0055, point 6). Not tested in the game: in its files the three share
-  one stacking group, so only the highest would count: +65% with Black Spirit's
-  Rage, not +80%, and C1 would break at step 20 in place of step 12. For AP and critical rate the files agree
-  that they add up
-  ([class-buffs.md](../docs/research/damage/class-buffs.md)). A recording would
-  settle it.
+- **Attack speed of the class buff: answered, not built.** It does not add to that of a
+  skill's buff: the biggest counts. Black Spirit's Rage and an add-on do add (the owner,
+  2026-12-26;
+  [decision 0072](decisions/0072-class-buff-attack-speed-does-not-add.md)).
+  The app still adds the class buff, as decision 0055, point 6, says, so a combo with
+  the class buff on and a skill that gives attack speed is too fast. No figure of this
+  file changes: Succession Ninja's class buff gives no attack speed.
 - For a class from the game's files (decision 0057, `proposed`): how the app
   chooses how far a key is held in each combo, in place of the fixed choice
   (`held`) by damage for time; and when a summon's attacks land.

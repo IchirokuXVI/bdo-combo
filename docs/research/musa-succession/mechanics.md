@@ -65,6 +65,8 @@ The combo below was made before #118 and #119. With both, the best one of the ge
 
 So the time of the skill decides, not only the share that is lost. Blooming is worth it only when it is cut that early: followed by nothing that cuts it, it takes 1.25 s. The player of combo A uses Blooming four times.
 
+A use on cooldown does not start the cooldown again (the owner, 2026-12-26): the next full use comes when it would have come without it.
+
 ## Combos
 
 One player only. Searched: "musa succession pve combo 2026", GottzBDO, Qube Corner, KIMO and Tholwaldor (2022): keys in the picture only, no text. The class sheet has no Succession.
