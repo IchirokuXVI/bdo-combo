@@ -114,6 +114,7 @@ The first pass of the night of 2026-12-27, one row for each spec, in the order i
 | Striker Succession | done | files, S205 | what Roaring Tiger gains with 3 shards (question 45). 5368 has no time in our data. |
 | Wukong | done | the owner, files, S206 | which final versions exclude each other. Our best combo mixes rank III and final versions, which one player cannot have. |
 | Dosa Succession | done | the owner, files, S109 | nothing that changes damage in a loop. |
+| Hashashin Awakening | done | the owner, files, S207 | nothing to ask. 5598 counts 2640% in the app for 22 080%. |
 
 ## The first six
 
