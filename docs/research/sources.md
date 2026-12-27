@@ -197,6 +197,9 @@ Every video, used or waiting, with its creator's channel: [`videos.md`](videos.m
 | S180 | "BDO Woosa Succ PvE COMBO & ADDONS" | Borsty | Published 2025-09-28; read 2026-12-27 | E | https://www.youtube.com/watch?v=Id8Fp3h7dC0 | A combo of woosa-succession in keys. Description and transcript where there is one; footage not watched |
 | S181 | "Ultimate Dosa Awakening PvE Guide | Combos, Mobility & Mechanics [Black Desert 2026]" | SnowPierser | Published 2026-09-07; read 2026-12-27 | E | https://www.youtube.com/watch?v=mfQRDICR6NM | How a player of dosa-awakening sees the elements: buffs first, damage behind other classes. Description and transcript where there is one; footage not watched |
 | S182 | "BDO Dosa Awakening PvE COMBO & ADDONS" | Borsty | Published 2025-09-17; read 2026-12-27 | E | https://www.youtube.com/watch?v=JGL98XAes6M | A loop of dosa-awakening in keys. Description and transcript where there is one; footage not watched |
+| S183 | "Succession Dark Knight PvE Guide 2026 | Easy Combo & Skill Rotation | Black Desert Online" | Sonnico | Published 2026-10-28; read 2026-12-27 | E | https://www.youtube.com/watch?v=M4gTuQnOliA | Which skills start a fight in dark-knight-succession, and why there is no fixed order. Description and transcript where there is one; footage not watched |
+| S184 | "Succession Dark Knight PvE Combo Guide (2026) | Black Desert Online" | Kensei | Published 2026-06-29; read 2026-12-27 | E | https://www.youtube.com/watch?v=6fefW6F8QfU | That there is no fixed rotation; the combos are only in the picture. Description and transcript where there is one; footage not watched |
+| S185 | "BDO Dark Knight Succession PvE COMBO & ADDONS" | Borsty | Published 2025-09-24; read 2026-12-27 | E | https://www.youtube.com/watch?v=nHmg9nOWit0 | A combo of dark-knight-succession in keys. Description and transcript where there is one; footage not watched |
 
 ## Opened and not used
 

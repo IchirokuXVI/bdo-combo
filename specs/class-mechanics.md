@@ -30,6 +30,7 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Berserker Succession](#berserker-succession) | Bestial Rage; Prime: Berserk Form; Lava Piercer reset | draft, 2026-12-27 |
 | [Woosa Succession](#woosa-succession) | Storm Clouds; Cloud of Cloudrise; Rain's Thirst | draft, 2026-12-27 |
 | [Dosa Awakening](#dosa-awakening) | Elemental Circles | draft, 2026-12-27 |
+| [Dark Knight Succession](#dark-knight-succession) | Imperious Command | draft, 2026-12-27 |
 
 ## Exceptions that hold in one style only
 
@@ -50,8 +51,8 @@ A list of needs, not a design. The shared system is designed once the classes ar
 
 | no. | need | asked for by | expected |
 |---|---|---|---|
-| N1 | a mark with a time, given by a use off cooldown, by a hit, or by either | Kunoichi S, Musa S, Woosa S, Dosa A | Agent A |
-| N2 | a skill that asks for one or several marks: it does other damage (and may take another time), and it ends them | Kunoichi S, Woosa S, Dosa A | |
+| N1 | a mark with a time, given by a use off cooldown, by a hit, or by either | Kunoichi S, Musa S, Woosa S, Dosa A, Dark Knight S | Agent A |
+| N2 | a skill that asks for one or several marks: it does other damage (and may take another time), and it ends them | Kunoichi S, Woosa S, Dosa A, Dark Knight S | |
 | N3 | a level that hits raise, each level with its own time, and what it falls to | | Agent A |
 | N4 | a use on cooldown, with its own damage: free, or only with a mark. It does not start the cooldown again. A skill whose damage on cooldown is not known is not offered | Kunoichi S, only for the release of 4664, Ninja S, Musa S | |
 | N5 | extra hits that come by themselves when something with its own cooldown is ready | Musa S | |
@@ -60,10 +61,10 @@ A list of needs, not a design. The shared system is designed once the classes ar
 | N8 | a form: which skills it allows, what switches it, a buff while in it | Drakania A, Seraph | |
 | N9 | a skill that repeats the damage of the one before it | Agent A, Guardian S | |
 | N10 | a pick made before the fight that changes damage | Agent S, Seraph | Agent A and S |
-| N11 | what is up at the first step, and what a loop carries into its next pass | Kunoichi S, Musa S, Drakania A, Berserker S, Woosa S, Dosa A | all with a state |
+| N11 | what is up at the first step, and what a loop carries into its next pass | Kunoichi S, Musa S, Drakania A, Berserker S, Woosa S, Dosa A, Dark Knight S | all with a state |
 | N12 | the search tells combos apart by their state, and keeps one that is still building it | Kunoichi S, Musa S, Drakania A, Seraph, Dosa A | all with a state |
 | N13 | the builder says why a skill does its lower damage, or cannot be used | Kunoichi S, Musa S, Drakania A, Seraph | all; drawn and approved before it is built |
-| N14 | a skill that nothing starts from standing is not the first of a combo and does not come after a wait | Kunoichi S (3114), Ninja S, Musa S, Agent A, Agent S, Drakania A, Witch A, Maegu S, Guardian A, Guardian S, Seraph, Berserker S, Woosa S, Dosa A | flows of every class |
+| N14 | a skill that nothing starts from standing is not the first of a combo and does not come after a wait | Kunoichi S (3114), Ninja S, Musa S, Agent A, Agent S, Drakania A, Witch A, Maegu S, Guardian A, Guardian S, Seraph, Berserker S, Woosa S, Dosa A, Dark Knight S | flows of every class |
 | N15 | a movement skill with no damage as a step: its time, which skills it can cut short and after how many hits, and which follow it | Kunoichi S (920), Woosa S | most classes |
 | N16 | a skill cannot follow another while a skill with the same keys is looked at first and can be used: that one comes out. On cooldown it still does when the game lets it be used then (N4). Not when the player has locked it | Kunoichi S (4643 and 3114), Ninja S | every class: the client has the order for each piece |
 | N17 | a class and spec can leave a skill out of one style, in generated combos and in suggestions, while the other styles use it | Kunoichi S (4976 in Low APM) | unknown |
@@ -507,6 +508,31 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/dosa-awakenin
 **Needs**: N1, N2, N11, N12, N14.
 
 **Check**, combo A by hand, in a loop: Water, Water, Metal (1, water), Earth (2, metal), Fire (3, earth), Metal, Metal, Earth (4, metal), Fire (5, earth), Wood (6, fire), Fire, Wood (7, fire), then Water of the next pass (8, wood). 8 circles, 8 x 9725 = 77 800%, against the 14 the players count with second attacks. The sheet's 262 670% has 14.
+
+## Dark Knight Succession
+
+Status: draft, not accepted. Page: [mechanics.md](../docs/research/dark-knight-succession/mechanics.md).
+
+**Rule**
+
+| | |
+|---|---|
+| Mark | one on the enemy, 10 s. Each use of 3075, 2341, 3076, 4791, 4809, 4794 or 2346 puts it (515%, once for each swing) and starts its time again |
+| Explosion | 4801, 4798 or 4808 with a mark: 1029%, Critical Hit Rate 100%, once, and the mark is gone |
+
+**Simplification**
+
+| what | why it changes little |
+|---|---|
+| none is needed: the damage is fixed and small | 515% and 1029% against skills of 10 000 to 45 000% |
+
+**Data to add**: 515% on the seven, 1029% on the three.
+
+**At the start**: no mark. A loop carries it.
+
+**Needs**: N1, N2, N11, N14.
+
+**Check**, combo C: marks from 3075, 4809, 4794, 4791 (two swings): 5 x 515 = 2575%. 4808 explodes the mark of 4794, and 4798 finds none; 4801 finds none: 1029%. In a loop nothing more. 3604% of some 250 000%: 1.4%.
 
 ## Open questions
 
