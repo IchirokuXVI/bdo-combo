@@ -130,6 +130,7 @@ The first pass of the night of 2026-12-27, one row for each spec, in the order i
 | Tamer Succession | done | files, S216 | what Heuklang's 1219% is worth (question 47). |
 | Striker Awakening | partly | files, S125, S203, S223 | how much a shard adds (question 33), and how long Echo Spirit stays (question 34). 2481 has no time in our data. |
 | Mystic Awakening | done | files, S195, S224 | what 2671, 3069, 3057 and 3058 do with 3 shards (question 45). 2672 has no time in our data. |
+| Lahn Awakening | done | files, S226 | nothing: still no mechanic. |
 
 ## The first six
 
