@@ -134,7 +134,7 @@ mechanic (plan 25 lists 7, not 8) still have none. Figures to put right are in
 | Drakania Succession | done | files, the owner, S209, S210 | a combo of 2026 by name: both videos have no text. 6978 has no time in our data. |
 | Hashashin Awakening | done | the owner, files, S207 | nothing to ask. 5598 counts 9600% in the app (one small twister, 12 hits) for 22 080%. |
 | Hashashin Succession | done | the owner, files, S217 | nothing to ask. |
-| Wukong | done | the owner, files, S206 | which final versions exclude each other. Our best combo mixes rank III and final versions, which one player cannot have. |
+| Wukong | third look | the owner, files, S206, S231, S232, S244, S264, S265 | nothing that keeps it from being built. |
 | Mystic Succession | done | files, S211, S219, S220, S221 | the pieces of each skill, one by one; and whether Crouching Wolf leaves enough for the next spender (question 48). |
 | Striker Succession | third look | files, S205, S231, S232, S237, S253 | nothing that keeps it from being built. That the factor is 1.211 would still be good to test (question 45). |
 | Striker Awakening | third look | files, S125, S203, S223, S231, S232, S235, S236, S253, S270 | how much a shard adds to the three skills (question 33). It is in every combo, about every 6 s. |

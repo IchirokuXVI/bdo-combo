@@ -118,6 +118,29 @@ The combos of this page scored again with the app of 2026-12-27: A 9.93 s, 71 32
 
 Missing: which final versions exclude each other. Our best combo mixes rank III and final versions, which one player cannot have.
 
+## Third look, 2026-12-27
+
+The class sheets with their formulas and notes (S71), the official patch notes (S231), BDO Class Hub (S232) and guides. "Sheet" and "player" are claims of
+players, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| 9618, the gourd (C): 3668% x3 and 30% Do energy when it follows another skill; 3668% x5 and 50% from standing or a quick slot. The app counts 5 hits, always | tooltip; footage | 9618 ("x3 when comboed with other skills"); S265, text on screen, 2026-05-05 |
+| Its core Drain: Tusita's Gourd: 25% x2, 50% in any case, and from a distance too | player | S265; S264, 2026-05-12 |
+| Two uses fill the energy; Fighting Buddha is entered with Q, a skill that hits and is invincible, and kept for the whole hunt with a C now and then | player | S264. The same as the owner's answer of 2026-12-26 |
+| The energy goes only with empowered skills: 2.5% each | official; tooltip | S231 |
+| The spear's shadow and other extras add 31 to 259% to a row of the sheet; all its rows are in Fighting Buddha | sheet | S71, by Menzies |
+| Once Again! into Right Through You! every 3 s | player | S232 |
+| Upheaval jumps over an enemy when it is started too close | player | S265 |
+
+**D**, S265, 8 s, called its loop with the highest DPS, keys: W + C, S + C, C, SPACE, LMB held, S + RMB, S + LMB, Shift + LMB, Shift + C, LMB held, then a move to get behind (Shift + Q into W + RMB, Shift + Z or Shift + F). In numbers: 9611 Upheaval, 9608 Tormenting Spike, 9618, 9568 It Ain't Over Yet!, 9572 Once Again! and what follows it, 9540 Pierce Through!, 9553 Extend Longer!, 9544 Crush to Bits!, 9647 Heaven's Pivot, 9572.
+
+**E**, S265, 10 to 12 s: the same with RMB held after the first LMB, Shift + LMB held, and Shift + F at the end.
+
+**In the app**: it may mix versions that one player cannot have together, and counts the gourd 7336% too high inside a combo. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+
+Still missing: nothing that keeps it from being built.
+
 ## Open questions
 
 - How much Do energy a hit of a skill other than the gourd gives, and whether every empowered skill uses 2.5%.

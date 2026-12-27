@@ -1272,7 +1272,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/wukong-ascens
 
 | | |
 |---|---|
-| Do energy | 0 to 100%. C (9618) gives half of it or more (the owner); an empowered skill takes 2.5% |
+| Do energy | 0 to 100%. C (9618) gives half of it or more (the owner); 50% from standing and 30% right after another skill (S265, a player), where it also has 3 hits of its 5; an empowered skill takes 2.5% |
 | Fighting Buddha | while there is Do energy: 11 skills are empowered (9544 8334% x2 becomes 9626 9667% x2; 9608 10 551% x2 becomes 13 190% x2 and 3087% x4), AP +22 |
 | Final version | picked when learned: takes the place of rank III |
 | Hair (9601) | 10 s: a shadow adds 3087% a hit on some skills |
@@ -1285,7 +1285,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/wukong-ascens
 
 **Needs**: N7, N10, N11.
 
-**Check**: 20 empowered skills take 20 x 2.5 = 50%, what one C gives back at the least.
+**Check**: 12 empowered skills take 12 x 2.5 = 30%, what one C in the middle of a combo gives back (S265). From standing, or with the core Drain, it is 50%: 20 skills.
 
 ## Mystic Succession
 

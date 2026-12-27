@@ -69,6 +69,9 @@ because of a state. That is what most rows below come down to.
 |  | Fleche after Torrent or Hazy Path | no | a third of the damage for that pair | S71; a fault that may be put right |
 | Striker Succession | Roaring Tiger and Savage Fang with shards | partly | the stronger line in the data; N2, N3 for an exact count | x1.211 and x1.3 on the first attacks (S71) |
 |  | Prey Hunt | partly | N7 | counted for two of three skills already |
+| Wukong | Fighting Buddha | partly | N7, counted as always on | the versions are known; 12 empowered skills use what one C in a combo gives back |
+|  | Final version in place of rank III | no | N10 | which skills (files) |
+|  | The gourd out of another skill | partly | a version by the skill before it: N7 | 3 hits, not 5 |
 <!-- rows -->
 
 ## What is missing, the most asked for first
