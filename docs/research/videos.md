@@ -134,6 +134,9 @@ so each one stays here, also after its numbers are replaced. The source ids are 
 | Kthulupwns85 | <https://www.youtube.com/@Kthulupwns85> | [Succession Berserker PvE Guide September 2026](https://www.youtube.com/watch?v=rHTSjifLHTM) (S175) | 2026-09-17 | A combo of berserker-succession in keys, heard badly by the transcript | `berserker-succession/mechanics.md` |
 | nonreality | <https://www.youtube.com/@nonreality> | [Succession Berserker Updated PvE Guide! | Black Desert Online](https://www.youtube.com/watch?v=T41ntuG5U30) (S176) | 2023-10-01 | How players of berserker-succession stay in Beast Form; three years old | `berserker-succession/mechanics.md` |
 | Borsty | <https://www.youtube.com/@Borstynator> | [BDO Berserker succ PvE COMBO & ADDONS](https://www.youtube.com/watch?v=jPmY-kQBfjo) (S177) | 2025-09-21 | A combo of berserker-succession in keys | `berserker-succession/mechanics.md` |
+| YamBiYam | <https://www.youtube.com/@yambiyam3580> | [【검은사막】완벽한 육각형 전승 우사 | PVE 가이드 콤보 & 특화 | Succession Woosa | PVE Guide Combo & Addons](https://www.youtube.com/watch?v=-ZX-8ZNql7Y) (S178) | 2026-09-13 | Four combos of woosa-succession by skill name, in Korean | `woosa-succession/mechanics.md` |
+| Minessota | <https://www.youtube.com/@Minessotod> | [Succession Woosa PvE Guide & Addons | Black Desert](https://www.youtube.com/watch?v=pN8LMFxsl_g) (S179) | 2026-05-20 | Two combos of woosa-succession, with Cloudrise left early | `woosa-succession/mechanics.md` |
+| Borsty | <https://www.youtube.com/@Borstynator> | [BDO Woosa Succ PvE COMBO & ADDONS](https://www.youtube.com/watch?v=Id8Fp3h7dC0) (S180) | 2025-09-28 | A combo of woosa-succession in keys | `woosa-succession/mechanics.md` |
 
 ## To analyze
 

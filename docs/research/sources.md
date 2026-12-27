@@ -192,6 +192,9 @@ Every video, used or waiting, with its creator's channel: [`videos.md`](videos.m
 | S175 | "Succession Berserker PvE Guide September 2026" | Kthulupwns85 | Published 2026-09-17; read 2026-12-27 | E | https://www.youtube.com/watch?v=rHTSjifLHTM | A combo of berserker-succession in keys, heard badly by the transcript. Description and transcript where there is one; footage not watched |
 | S176 | "Succession Berserker Updated PvE Guide! | Black Desert Online" | nonreality | Published 2023-10-01; read 2026-12-27 | E | https://www.youtube.com/watch?v=T41ntuG5U30 | How players of berserker-succession stay in Beast Form; three years old. Description and transcript where there is one; footage not watched |
 | S177 | "BDO Berserker succ PvE COMBO & ADDONS" | Borsty | Published 2025-09-21; read 2026-12-27 | E | https://www.youtube.com/watch?v=jPmY-kQBfjo | A combo of berserker-succession in keys. Description and transcript where there is one; footage not watched |
+| S178 | "【검은사막】완벽한 육각형 전승 우사 | PVE 가이드 콤보 & 특화 | Succession Woosa | PVE Guide Combo & Addons" | YamBiYam | Published 2026-09-13; read 2026-12-27 | E | https://www.youtube.com/watch?v=-ZX-8ZNql7Y | Four combos of woosa-succession by skill name, in Korean. Description and transcript where there is one; footage not watched |
+| S179 | "Succession Woosa PvE Guide & Addons | Black Desert" | Minessota | Published 2026-05-20; read 2026-12-27 | E | https://www.youtube.com/watch?v=pN8LMFxsl_g | Two combos of woosa-succession, with Cloudrise left early. Description and transcript where there is one; footage not watched |
+| S180 | "BDO Woosa Succ PvE COMBO & ADDONS" | Borsty | Published 2025-09-28; read 2026-12-27 | E | https://www.youtube.com/watch?v=Id8Fp3h7dC0 | A combo of woosa-succession in keys. Description and transcript where there is one; footage not watched |
 
 ## Opened and not used
 

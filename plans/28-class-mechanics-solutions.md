@@ -91,6 +91,7 @@ The first pass of the night of 2026-12-27, one row for each spec, in the order i
 | Guardian Succession | done | S71, S146, S171, files | the time and the damage of 5063 Flow: Black Blood Eruption; 5204 counts 22 112% of 34 384%. |
 | Seraph Ascension | done | S71 (closed), S140, S141, S172, S173, S174, files | nothing that keeps it from being built. The owner can still try whether 9858 comes again before 8 s (question 29). |
 | Berserker Succession | done | S71, S175, S176, S177, files | why the app counts 113 225% for 5432 Prime: Raging Thunder, eight times its tooltip (14 259%): the rows of the sheet should be compared first. The reset of 5441 was not found in the files. |
+| Woosa Succession | done | S71, S178, S179, S180, files | how many of the 10 hits of a cloud and of the 7 of Cloudrise land on one enemy, and whether a cloud can be set off more than once in its 15 s (question 42). |
 
 ## The first six
 

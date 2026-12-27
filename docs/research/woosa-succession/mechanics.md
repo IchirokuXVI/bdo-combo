@@ -1,6 +1,6 @@
 # Woosa Succession: mechanics and combos
 
-Checked: 2026-12-26. Region: NA/EU. Patch: 2026-12-24 (client 3561).
+Checked: 2026-12-27. Region: NA/EU. Patch: 2026-12-24 (client 3561).
 Tooltips: S04 and the installed client, by [`game_files_tables.py`](../../../scripts/research/game_files_tables.py).
 Numbers of ours are `computed` by [`combo_compare.mjs`](../../../scripts/research/combo_compare.mjs) with the app's code.
 How to read this page: [class-mechanics.md](../class-mechanics.md). The combos are for comparing, not for the app.
@@ -59,7 +59,7 @@ Both are from the class sheet (S71), by its author; B is the one of the class's 
 
 **B**: 7633 Prime: Cloudrise III, 7610 Prime: Thunderstroke, 7627 Prime: Sagoonja: Plum III, 7624 Prime: Fan Kick IV, 7532 Chain: Fan Kick, 7609 Prime: Cloudcarve, 7608 Prime: Sagoonja: Chrysanth, 7616 Prime: Sagoonja: Orchid IV, 7607 Prime: Sagoonja: Bamboo, 7600 Absolute: Bamboo-zled, 7684 Prime: Flurry, 7679 Prime: Inkwrath, 7612 Prime: Wingbeat, 7620 Prime: Flutter Kick IV, 7611 Prime: Kaleidoscope Swirl.
 
-**Ours**, the best of the generator at 8 s, "Most damage", default Parameters: 7569 Absolute: Fandown, 7620 Prime: Flutter Kick IV, 7624 Prime: Fan Kick IV, 7679 Prime: Inkwrath, 7608 Prime: Sagoonja: Chrysanth, 7616 Prime: Sagoonja: Orchid IV, 7684 Prime: Flurry, 7627 Prime: Sagoonja: Plum III, 7611 Prime: Kaleidoscope Swirl, 7607 Prime: Sagoonja: Bamboo, 7609 Prime: Cloudcarve, 7610 Prime: Thunderstroke, 7620 Prime: Flutter Kick IV. 7.73 s, 573 031% damage, 74 104 %/s.
+**Ours**, the best of the generator at 8 s, "Most damage", default Parameters: 7569 Absolute: Fandown, 7620 Prime: Flutter Kick IV, 7624 Prime: Fan Kick IV, 7679 Prime: Inkwrath, 7608 Prime: Sagoonja: Chrysanth, 7616 Prime: Sagoonja: Orchid IV, 7684 Prime: Flurry, 7627 Prime: Sagoonja: Plum III, 7611 Prime: Kaleidoscope Swirl, 7607 Prime: Sagoonja: Bamboo, 7609 Prime: Cloudcarve, 7610 Prime: Thunderstroke, 7620 Prime: Flutter Kick IV. 7.73 s, 573 031% damage, 74 104 %/s (the same steps scored again on 2026-12-27).
 
 ## Differences
 
@@ -79,18 +79,35 @@ Skills whose largest use in the app is below the sum of their tooltip:
 | skill | tooltip, % | app at most, % | why |
 |---|---|---|---|
 | 7633 Prime: Cloudrise III | 41 618 | 36 416 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 7624 Prime: Fan Kick IV | 15 024 | 7 512 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 7517 Absolute: Fan Training | 8 224 | 4 112 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 | 7569 Absolute: Fandown | 8 614 | 5 742 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 7620 Prime: Flutter Kick IV | 16 500 | 8 250 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 7565 Absolute: Pummel | 8 768 | 4 384 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 7554 Absolute: Stave Strike | 8 478 | 2 826 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 7665 Thundercall | 3 807 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
 | 7612 Prime: Wingbeat | 32 542 | 10 848 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
+
+## Second look, 2026-12-27
+
+For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game's files, client 3561, by [`class_mechanics_facts.py`](../../../scripts/research/class_mechanics_facts.py) and one-off reads of the action file. "Player": what a player says, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| What a cloud of 7662 does when it is set off: 1120% x1, at most 10 hits, monster DP -20 and AP -20 for 10 s | files | script of 7662 Prime: Quiet Waters |
+| The skills that set it off carry `CLOUD_ATT_APPLY`: 7607, 7608, 7616, 7627, 7630, 7546 | files; tooltips | skill scripts |
+| The cloud of 7633 Cloudrise left early: 5202% x1, at most 7 hits, with its own Critical Hit Rate of 100%. Add-ons do not apply | files; tooltip | 7633 |
+| 7546 Flow: Stormbolt with Shift + RMB works while that cloud is out and for 3 s after Cloudrise (buff 28285) | files | ways into 7546, group 2199 |
+| Players start with Cloudrise and leave it at once (Shift + A or D), so its cloud works while they go on | players | S179, 2026-05-20; S71 |
+| The full animation of Souldance or Shift + Q is a loss | player | S179 |
+| Never first: 7517, 7532 Chain: Fan Kick, 7537, 7600 Bamboo-zled, 7601 Flourish, 7612 Wingbeat, 7722 | files | `class_mechanics_facts.py`, FIRST |
+
+**C**, YamBiYam, S178, by name (Korean, matched by the keys given beside them): 7633 Prime: Cloudrise, 7624 Prime: Fan Kick twice, 7610 Prime: Thunderstroke, 7627 Prime: Sagoonja: Plum, 7609 Prime: Cloudcarve and what follows it with F held, 7608 Prime: Sagoonja: Chrysanth, 7546 Flow: Stormbolt, 7624 again, 7607 Prime: Sagoonja: Bamboo and 7600, 7616 Prime: Sagoonja: Orchid, 7684 Prime: Flurry, 7679 Prime: Inkwrath, 7611 Prime: Kaleidoscope Swirl.
+
+The combos of this page scored again with the app of 2026-12-27: A 10.39 s, 62 294 %/s; B 12.05 s, 59 486 %/s; Ours 7.73 s, 74 104 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
+
+Missing: how many of the 10 hits of a cloud and of the 7 of Cloudrise land on one enemy, and whether a cloud can be set off more than once in its 15 s (question 42).
 
 ## Open questions
 
-- What a storm cloud does when one of the 6 skills sets it off.
+- What a storm cloud does was found in the files on 2026-12-27: 1120%, at most 10 hits. How many of the 10 land on one enemy is not known.
 - No second player with a name was found.
 
 For the game (a test by the owner):
