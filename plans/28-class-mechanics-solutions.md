@@ -87,7 +87,7 @@ mechanic (plan 25 lists 7, not 8) still have none. Figures to put right are in
 | Musa Succession | third look | S105, S155, owner's tests, files, S231, S232, S248 | the share on cooldown of 4767 and of the extra attack of 4744. Both are below the average of a good combo, so neither is asked. |
 | Agent Awakening | done | S71, S157, S158, S159, files | whether the level goes up once for each hit or once for each skill (9164 hits twice), which only moves the start by one skill; what Piercing Round is worth, see Agent Succession. |
 | Agent Succession | third look | S71, S160, S161, S162, files, S231, S232 | whether Last Words hits 3 or 4 times (question 49). |
-| Drakania Awakening | done | S71, S145, S163, S164, files | why 7048 counts twice the damage of the sheet; how many hits of 7040 reach one enemy (question 41). |
+| Drakania Awakening | third look | S71, S145, S163, S164, files, S231, S232, S242 | nothing that keeps it from being built. |
 | Witch Awakening | done | S71, S166, S167, S168, files | how often a Keeper's own attacks come: 2206 with each Voltaic Pulse by the sheet, the others unknown. |
 | Maegu Succession | done | S71, S169, files | nothing for the mechanic. |
 | Guardian Awakening | done | S112, S113, S170, files | nothing for the mechanic. 5174 Flow: Suppress after 5164 Searing Fang is a way our data does not have (combo A). |

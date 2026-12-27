@@ -351,7 +351,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/drakania-awak
 | the buff of the form is always on | every switch gives it for an hour |
 | the pain and burn of the spears are not counted | as every bleed |
 
-**Data to add**: the form each skill asks for and leaves; the buff of the form in the Parameters (its attack speed competes with other buffs of the same kind only if [decision 0072](decisions/0072-class-buff-attack-speed-does-not-add.md) says so); the way from the end of 7040 into 7034.
+**Data to add**: the second pair of hits of 7013 (F, Hexeblood) and of 7035 (F): 29 328% and 17 148%; the form each skill asks for and leaves; the buff of the form in the Parameters (its attack speed competes with other buffs of the same kind only if [decision 0072](decisions/0072-class-buff-attack-speed-does-not-add.md) says so); the way from the end of 7040 into 7034.
 
 **At the start**: the form the first skill asks for; Hexeblood when it asks for none, as when the trion is drawn. A loop must end in the form it starts in, or start with a skill that leads into its form.
 

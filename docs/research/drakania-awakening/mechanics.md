@@ -84,6 +84,29 @@ The combos of this page scored again with the app of 2026-12-27: A 12.53 s, 62 3
 
 Missing: why 7048 counts twice the damage of the sheet; how many hits of 7040 reach one enemy (question 41).
 
+## Third look, 2026-12-27
+
+The class sheets with their formulas and notes (S71), the official patch notes (S231), BDO Class Hub (S232) and guides. "Sheet" and "player" are claims of
+players, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| 7040 Sundering Roar of Dragonblood: 9623% x5, all 5 on one enemy | sheet | S71. It answers question 41, as we guessed |
+| 7013 Sundering Roar of Hexeblood: 7332% x4. The second pair comes with F held (the tooltip: "Hold F to perform attack 2"), from frame 30. The app has the first pair only: 14 664% of 29 328% | files; tooltip; sheet | `BT_Aro_Skill_FlameStrike_Flow`; S71 |
+| 7035 Crackling Flame of Dragonblood: 4287% x4 with F held; the app has 8 574% | files; sheet | `class_second_attacks.py`; S71 |
+| 7048 Legacy: 5119%, one attack. The 10 238% of the app only comes out of the two-spear stance | files; sheet | [class-data-figures.md](../class-data-figures.md) |
+| Legacy 4 to 2 s (2026-05-14); 7040 12 to 10 s (2026-07-02); damage last changed on 2026-08-20, and our tooltips are from after it | official | S231 |
+| Either form gives All AP +18 and attack speed +15% | official | S231, 2025-09-18 |
+| 7024 Tip of the Scale of Hexeblood starts at its third attack after 7017 Storm Maul's first | official | S231, 2026-03-12 |
+| The long combo with both forms does about 15% more than the short one | player | S232, by Quendya |
+| The first attack of 7028 (Dragonblood) and of 7031 is skipped when they come out of another skill: the sheet counts 4919% x4 and 5639% x2 | sheet | S71, its notes "2nd hit on" |
+
+**E**, TurcaoTTV, S242, keys from the description: S + E, S + LMB, S + F held, SPACE, S + F held, Shift + F, Shift + RMB held, S + LMB, Shift + E, Shift + Q with RMB held, Shift + LMB, RMB + LMB. In numbers (matched by us from the keys): 7036 Tectonic Slam (into Dragonblood), 7031 Savage Decree, 7040 Sundering Roar, 7034 Storm Piercer, 7048 Legacy (into Hexeblood), 7013 Sundering Roar with both attacks, 7019 Extinction, 6996 Spiteful Soul, 7014 Flow: Concealed Claw, 6999 Savage Decree, 7063 Flow: Obliterate, 7020 Doombringer (into Dragonblood), 7028 Spiteful Soul, 7024 Tip of the Scale, 7041 Flow: Cloud's Strife. No break by the rule of the draft.
+
+**In the app**: the forms are not known: it lets a skill of the wrong form follow, so its best combo may be one nobody can play. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+
+Still missing: nothing that keeps it from being built.
+
 ## Open questions
 
 - Question 41 of [class-mechanics.md](../class-mechanics.md): does Dragonblood's Sundering Roar hit one enemy 5 times?

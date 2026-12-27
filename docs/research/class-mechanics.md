@@ -188,7 +188,7 @@ For the owner, together. Each is a short test. A question that is answered stays
 
 | no. | class | what to do | what to look at | our guess | what changes |
 |---|---|---|---|---|---|
-| 41 | Drakania Awakening | 7040 Dragonblood Sundering Roar, once, on one scarecrow | how many hits it shows | 5 | the damage of 7040, up to 5 times |
+| 41 | Drakania Awakening | **Answered** by a class sheet (S71, 2026-12-27): 5, as guessed. No test needed. 7040 Dragonblood Sundering Roar, once, on one scarecrow | how many hits it shows | 5 | the damage of 7040, up to 5 times |
 | 42 | Woosa Succession | 7662 Prime: Quiet Waters for a cloud, then set it off; try to set it off again within 15 s | the number of hits of 1120%, and whether the second try gives more | 10, and no | up to 11 200% for each cloud; if yes, a cloud pays again in the same combo |
 | 43 | Dosa Awakening | let one circle go off on one scarecrow | how many hits the circle shows | all 5 | the damage of every circle, 8 of them in a loop |
 | 44 | Nova Awakening | Swooping Ring once on one enemy, then once on a pack of about 10 | how much Star's Breath each gives | the same: once a hit, not once an enemy | if 10 times, Accel is always on and only its versions count |

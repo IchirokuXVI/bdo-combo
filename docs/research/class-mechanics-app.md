@@ -23,6 +23,9 @@ because of a state. That is what most rows below come down to.
 | Agent Succession | Hexround: 15 hits, 30 with the class buff | partly | N6 | 27 270% or 54 540% (owner) |
 |  | Piercing or Explosive Round | partly | N10 | Piercing adds nothing beside Death Ring (computed); Explosive is +10% on 7985 and 7984 |
 |  | Mozambique Drill again on cooldown | no | N4 | 11 167% (S71) |
+| Drakania Awakening | two forms with their own skills | no | N8, N12, N13 | each skill's form and what switches it (files), confirmed by every guide |
+|  | second attack of 7013 and 7035 | partly | N18 | F held or pressed; 29 328% and 17 148% |
+|  | 7024 entered at its third attack | partly | N20 | only after 7017 or a move of the wings, which no combo uses |
 <!-- rows -->
 
 ## What is missing, the most asked for first
