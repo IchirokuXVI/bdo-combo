@@ -101,7 +101,6 @@ The first pass of the night of 2026-12-27, one row for each spec, in the order i
 | Wizard Succession | done | S71, S191, S192, files | nothing. |
 | Warrior Awakening | done | S134, S135, S193, files | nothing that changes damage. 1755 and 1768 count twice their tooltip in the app (20 172 for 10 086%, 20 356 for 10 178%): to check. |
 | Sorceress Succession | done | files, S194 | the damage of 4603 and 4840 with a shard. In our data 4604, 4840 and 1209 have no time or count nothing, and 4579, 4593, 4576, 4572 and 1356 differ from their tooltip: to check. |
-| Mystic Awakening | done | files, S195 | what 2671, 3069, 3057 and 3058 do with 3 shards (question 45). 2672 has no time in our data. |
 | Dark Knight Awakening | done | files, S196 | nothing that changes damage. 2394 counts 26 674% for a tooltip of 14 122% in the app: to check. |
 | Deadeye | done | files, S197 | how much magic Overcharge needs (its tooltip gives no number), and which ammo each figure of our data is for: 63 096% against 10 033% for Bulletstorm shows that lines of several versions are added together. |
 | Ranger Awakening | done | files, S198 | whether the seed attacks once or with each of the 6 skills (question 25), and how long it waits. |
@@ -130,6 +129,7 @@ The first pass of the night of 2026-12-27, one row for each spec, in the order i
 | Nova Succession | done | files, the sheet, S200, S222 | whether all 3 hits of Axian land on one enemy, and the combo of S222 in frames. The combos of S200 are in console keys, not matched to numbers. 5932 has no time in our data. |
 | Tamer Succession | done | files, S216 | what Heuklang's 1219% is worth (question 47). |
 | Striker Awakening | partly | files, S125, S203, S223 | how much a shard adds (question 33), and how long Echo Spirit stays (question 34). 2481 has no time in our data. |
+| Mystic Awakening | done | files, S195, S224 | what 2671, 3069, 3057 and 3058 do with 3 shards (question 45). 2672 has no time in our data. |
 
 ## The first six
 

@@ -38,7 +38,6 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Wizard Succession](#wizard-succession) | Quickened Spell, one Prime of each pair | draft, 2026-12-27 |
 | [Warrior Awakening](#warrior-awakening) | Burning Moxie, Executioner | draft, 2026-12-27 |
 | [Sorceress Succession](#sorceress-succession) | Shards of Darkness, Abyssal Vanguard | draft, 2026-12-27 |
-| [Mystic Awakening](#mystic-awakening) | Martial Spirit Shards, Prey Hunt | draft, 2026-12-27 |
 | [Dark Knight Awakening](#dark-knight-awakening) | none that matters: see Dark Knight Succession | draft, 2026-12-27 |
 | [Deadeye](#deadeye) | ammo, Switch 'N Load, Gunslinger's Standoff, Overcharge | draft, 2026-12-27 |
 | [Ranger Awakening](#ranger-awakening) | Seed of Nature | draft, 2026-12-27 |
@@ -67,6 +66,7 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Nova Succession](#nova-succession) | Thornwood Guards, Axian | draft, 2026-12-27 |
 | [Tamer Succession](#tamer-succession) | Heuklang | draft, 2026-12-27 |
 | [Striker Awakening](#striker-awakening) | Martial Spirit Shards, Prey Hunt, Echo Spirit | draft, 2026-12-27 |
+| [Mystic Awakening](#mystic-awakening) | Martial Spirit Shards, Prey Hunt | draft, 2026-12-27 |
 
 ## Exceptions that hold in one style only
 
@@ -763,35 +763,6 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/sorceress-suc
 
 **Check**: 4568 once: 10 taken, 2 hits x 5 = 10 earned. It counts 14 050%, not 14 050 / 1.4 = 10 036%.
 
-## Mystic Awakening
-
-Status: draft, not accepted. Page: [mechanics.md](../docs/research/mystic-awakening/mechanics.md).
-
-**Rule**
-
-| | |
-|---|---|
-| Shards | a counter of 0 to 30, 10 for a shard; hits fill it by 1 to 4 each |
-| With a shard | 2802 Rising Dragon + 12 597%; 2790 Sea Burial + 5038% x2; each takes 1 |
-| With 2 | 2786 Wave Orb is charged at once |
-| With 3 | 2671, 3069, 3057, 3058 do more, by an unknown amount; each takes 1 |
-| Prey Hunt (2673) | a buff of 30 s: Thunder Pound and Rage Hammer hit harder |
-
-**Simplification**
-
-| what | why it changes little |
-|---|---|
-| 2802 and 2790 always count with their shard | combo A spends 2 or 3 shards a pass and earns more than 22 pieces, with 2806 giving 30 more every 40 s |
-| the four skills that ask for 3 count plain, until question 45 is answered | they are pre-awakening skills, few in a combo |
-
-**Data to add**: the second line of 2802 and the third of 2790; a time for 2672.
-
-**At the start**: 3 shards.
-
-**Needs**: N11. N2 and N3 only if the simplification is refused.
-
-**Check**: 2802 counts 17 446 + 12 597 = 30 043%, the sum of its tooltip; 2790 counts 10 076 + 10 076 = 20 152%.
-
 ## Dark Knight Awakening
 
 Status: draft, not accepted. Page: [mechanics.md](../docs/research/dark-knight-awakening/mechanics.md).
@@ -1397,6 +1368,35 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/striker-awake
 **Needs**: N8 for Prey Hunt's versions, N7 for Echo Spirit, N11.
 
 **Check**: 3040 in Prey Hunt: 2 x 5381 = 10 762%, against 7380% without it.
+
+## Mystic Awakening
+
+Status: draft, not accepted. Page: [mechanics.md](../docs/research/mystic-awakening/mechanics.md).
+
+**Rule**
+
+| | |
+|---|---|
+| Shards | a counter of 0 to 30, 10 for a shard; hits fill it by 1 to 4 each |
+| With a shard | 2802 Rising Dragon + 12 597%; 2790 Sea Burial + 5038% x2; each takes 1 |
+| With 2 | 2786 Wave Orb is charged at once |
+| With 3 | 2671, 3069, 3057, 3058 do more, by an unknown amount; each takes 1 |
+| Prey Hunt (2673) | a buff of 30 s: Thunder Pound and Rage Hammer hit harder |
+
+**Simplification**
+
+| what | why it changes little |
+|---|---|
+| 2802 and 2790 always count with their shard | combo A spends 2 or 3 shards a pass and earns more than 22 pieces, with 2806 giving 30 more every 40 s |
+| the four skills that ask for 3 count plain, until question 45 is answered | they are pre-awakening skills, few in a combo |
+
+**Data to add**: the second line of 2802 and the third of 2790; a time for 2672.
+
+**At the start**: 3 shards.
+
+**Needs**: N11. N2 and N3 only if the simplification is refused.
+
+**Check**: 2802 counts 17 446 + 12 597 = 30 043%, the sum of its tooltip; 2790 counts 10 076 + 10 076 = 20 152%.
 
 ## Open questions
 

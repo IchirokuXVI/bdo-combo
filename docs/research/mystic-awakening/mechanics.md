@@ -47,7 +47,7 @@ A is from the class sheet (S71), B a second player.
 **B**: 2791 Rapid Stream IV, 2779 Tidal Burst IV, 2672 Crouching Wolf, 2797 Dragon's Pit, 2795 Spiral Torpedo III, 2790 Sea Burial III, 2802 Rising Dragon IV, 2798 Dragon Strike, 6765 Raging Wind, 6455 Gushing Waters, 6794 Earth Splitter, 2786 Wave Orb III, 2797 Dragon's Pit, 2787 Hurricane Kick, 3063 Absolute: Death Clout, 2689 Combo: Splinter Thud, 2690 Combo: Bolster Thump.
 The player wrote the names.
 
-**Ours**, the best of the generator at 9 s, "Most damage", default Parameters: 2786 Wave Orb III, 2802 Rising Dragon IV, 2795 Spiral Torpedo III, 6455 Gushing Waters, 2803 Hurricane Sweep, 2936 Iron Fist Fury, 2787 Hurricane Kick, 3063 Absolute: Death Clout, 6127 Elvia: Severed Fate, 2798 Dragon Strike, 6765 Raging Wind, 6794 Earth Splitter. 9.63 s, 645 895% damage, 67 091 %/s (the same steps scored again on 2026-12-27).
+**Ours**, the best of the generator at 9 s, "Most damage", default Parameters: 2786 Wave Orb III, 2802 Rising Dragon IV, 2795 Spiral Torpedo III, 6455 Gushing Waters, 2803 Hurricane Sweep, 2936 Iron Fist Fury, 2787 Hurricane Kick, 3063 Absolute: Death Clout, 6127 Elvia: Severed Fate, 2798 Dragon Strike, 6765 Raging Wind, 6794 Earth Splitter. 9.63 s, 645 895% damage, 67 091 %/s (the same steps scored again on 2026-12-27) (the same steps scored again on 2026-12-27).
 
 ## Differences
 
@@ -87,15 +87,21 @@ For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game
 
 | what | how sure | source |
 |---|---|---|
+| In 2017 Soul Basher did 70 to 80% more with a shard, and three small combos filled all three shards | player, out of date | S225, 2017-12-12: many patches old, so not used. That a shard is 10 pieces and that a dodge on cooldown costs 10 agrees with the files |
 | How many pieces of a shard each hit gives is in the tooltips: 2779 1 (4 hits) and 10 on the last, 2791 3, 2792 3, 2795 3, 2798 2, 2803 3, 2805 1, 6455 1 (4 hits), 6765 2, 6794 4; 2806 and 4058 give 30 at once. The page said that no tooltip gives it | tooltips | skill text, client 3561 |
 | 10 pieces are one shard | files | `sub resource(4,10,0)`; 2806 'fills' and gives 30, for 3 shards |
 | With 1 shard: 2802 gets a second line, 12 597%, and 2790 a third, 5038% x2 | files | attack lines of the versions that ask for the counter |
 | With 2 shards 2786 does the full charge (7339% x2) at once, and takes 20 | files | `sub resource(4,20)` |
 | 2671, 3069, 3057 and 3058 use line 2 with 3 shards and take 1. How much more it does is in no file and no tooltip | files | the damage of a line is not in the client's tables |
 | 2672 takes 1 shard; with 3 it gives Attack Speed +20% for 20 s | files | skill text of 2672 |
+| Crouching Wolf with 3 shards gives Attack Speed +20%, and is part of the start of each fight; the attack speed buffs of draughts and of the Black Spirit take its place, they do not add up | player | S224, 2025-10-21 |
+| In order of damage: Wave Orb, Rising Dragon, the Death Clout flow, Sea Burial, Earth Splitter. The first two and Sea Burial are those that a shard changes | player | S224, 2025-10-21 |
+| The Death Clout flow is a main weapon skill and one of the best, so an Awakening combo leaves its weapon for it | player | S224, 2025-10-21 |
 | Start of a pack with Shift+RMB, Space only for its attack speed | player | S195, 2025-09-22 |
 
 **C**, Borsty, S195, in keys: W+RMB, Shift+Q, RMB (held for 2 skills), LMB, S+RMB, LMB+RMB, a skill on the hotkey, LMB (held for 3), Space. W+F when AP +20 is wanted.
+
+**D**, Travesty, S224, 2025-10-21, by name: Rapid Stream (2 hits), Tidal Burst, Crouching Wolf; 2802 Rising Dragon, Spiral Torpedo; Flow: Gushing Water, Earth Splitter, 2786 Wave Orb, a Hurricane Kick on the hotkey, the Death Clout flow, 2790 Sea Burial; Spiral Torpedo, Tidal Burst, Flow: Dragon Strike, Flow: Raging Wind, the Death Clout flow, Hurricane Sweep; and again. Skills without a number are `unverified`.
 
 The combos of this page scored again with the app of 2026-12-27: A 18.66 s, 36 055 %/s (3 breaks); B 23.99 s, 29 569 %/s (3 breaks); Ours 9.63 s, 67 091 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
 
