@@ -43,13 +43,12 @@ The player wrote the names. Fillers: Obsidian Ashes, Corrupt Ground, Wrath of Ve
 | what | reason | what was checked |
 |---|---|---|
 | A, 2346 Flow: Termination: left out, no time in our data | `our data` | it has no time in `game-skills.json`: no attack or no start of its own was read, so no step can use it |
-| A, 2274 Succession: Flow: Ravage Rake: left out, no time in our data | `our data` | it has no time in `game-skills.json`: no attack or no start of its own was read, so no step can use it |
 | A, 3075 Absolute: Unveiled Dagger: cannot follow Prime: Kamasylvia Slash III (exit); put a wait before it | `not known` | the order of the combo is `unverified`, so this is a doubt, not an error |
 | B, 6768 Flow: Vedir Strike: left out, no time in our data | `our data` | it has no time in `game-skills.json`: no attack or no start of its own was read, so no step can use it |
 | 2415 Blooming Black Rose, row "Blooming Black Rose": sheet 13 558%, ours 23 244% | `cut short` | the sheet counts 2 of 2 hits of 6779%: its row leaves the skill early |
 | 2346 Flow: Termination, row "Flow Termination fast": sheet 10 706%, ours 10 706% | none any more | put right since the page was written (#118 to #128) |
 | 4791 Prime: Ravage Rake IV, row "Ravage Rake last 2 hits": sheet 16 304%, ours 22 418% | `our data` | the sheet counts 4 hits of 3057% (tooltip: 2) and 1 hits of 4076% (tooltip: 2); the app has fewer hits |
-| 2274 Succession: Flow: Ravage Rake, row "Flow Ravage Rake": sheet 16 304%, ours 0% | `our data` | the tooltip gives its damage as a multiple of another skill's, which the app does not work out |
+| 2274 Succession: Flow: Ravage Rake (3084 in our data), row "Flow Ravage Rake": sheet 16 304%, ours 16 304% | none any more | put right on 2026-12-27 |
 | 4801 Prime: Kamasylvia Slash III, row "Kamasylvia Slash Charged": sheet 30 186%, ours 30 186% | none any more | put right since the page was written (#118 to #128) |
 | 3075 Absolute: Unveiled Dagger, row "Ultimate Unveiled Dagger": sheet 4 458%, ours 2 972% | `our data` | the sheet counts 1.5 times the tooltip; the app has fewer hits |
 | A, time of a step: 6 of 15 within 10%; most apart: Spirit Legacy (sheet 0.72 s, ours 2.57 s), Kamasylvia Slash Charged (sheet 1.27 s, ours 1.66 s), Enforcement fast (sheet 0.35 s, ours 0.73 s), Ultimate Unveiled Dagger (sheet 0.25 s, ours 0.60 s) | `not known` | the order is `unverified`, and our time of a step depends on the next skill. The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 7 of the 9. All are in the table of times of the overview |
@@ -77,7 +76,7 @@ For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game
 
 **C**, Borsty, S185, keys matched by us: 3075 Absolute: Unveiled Dagger, 4812 Prime: Air Strike, 6768 Flow: Vedir Strike, 4809 Prime: Slanted Balance, 4810 Prime: Pervasive Darkness, 4821 Prime: Spirit Legacy, 2415 Blooming Black Rose, 4794 Prime: Enforcement, 4808 Prime: Lunacy of Vedir, 4798 Prime: Wheel of Fortune, 4801 Prime: Kamasylvia Slash charged, 4791 Prime: Ravage Rake (2).
 
-The combos of this page scored again with the app of 2026-12-27: A 11.46 s, 62 265 %/s (1 break); B 9.91 s, 63 333 %/s (1 break); Ours 9.39 s, 76 051 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
+The combos of this page scored again with the app of 2026-12-27: with 3084 for 2274, A 12.12 s, 62 089 %/s; B 10.53 s, 63 333 %/s; Ours 9.39 s, 76 051 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
 
 Missing: nothing for the mechanic. The time of 2274 Succession: Flow: Ravage Rake.
 

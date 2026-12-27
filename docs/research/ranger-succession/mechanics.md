@@ -17,7 +17,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | what it changes | 4 skills fire extra arrows, 953% x2 each time, Critical Hit Rate +10%: Penetrating Wind, Tearing Arrow, Razor Wind, Blasting Gust |
 | used up or runs out | - |
 | when it does not work | the skill is on cooldown |
-| what the app does today | not counted: only the attacks of the skill itself. The sheet adds 26 hits of 953% to Razor Wind, 10 to Tearing Arrow, 6 to Blasting Gust |
+| what the app does today | counted as part of the four skills: 26 hits of 953% in Razor Wind, 10 in Tearing Arrow, 6 in Blasting Gust, 2 in Penetrating Wind. The damage of 12 of the 26 is from the sheet |
 | source of each value | tooltip of 4107 |
 
 ### Spiritual Enhancement
@@ -59,12 +59,12 @@ Both are from the class sheet (S71), by its author: the same skills with and wit
 | 2857 Absolute: Will of the Wind, row "Will of the Wind (side, into shotgun)": sheet 10 225%, ours 8 470% | `not known` | no whole number of the tooltip's hits gives the sheet's figure |
 | 4117 Prime: Extreme Charging Wind, row "Extreme Charging Wind (all hits, with extra) into Binding Arrow": sheet 13 856%, ours 18 130% | `not known` | no whole number of the tooltip's hits gives the sheet's figure |
 | 4196 Prime: Tearing Arrow IV, row "Tearing Arrow (with spirit arrows)": sheet 35 765%, ours 35 765% | none any more | put right since the page was written (#118 to #128) |
-| 4193 Prime: Razor Wind IV, row "Razor Wind (with spirit arrows)": sheet 92 521%, ours 81 085% | `our data` | the sheet counts 13 hits of 5211%, and in A 26 hits of 953% of the Spirit Arrows; no damage of it was read for the app |
+| 4193 Prime: Razor Wind IV, row "Razor Wind (with spirit arrows)": sheet 92 521%, ours 92 521% | none any more | put right on 2026-12-27: the damage of 12 of its 26 arrows is the sheet's own, so this row is no check of them |
 | 4188 Prime: Ultimate: Blasting Gust, row "Ultimate Blasting Gust (full, with spirit arrows)": sheet 44 296%, ours 44 296% | none any more | put right since the page was written (#118 to #128) |
 | A, time of a step: 2 of 9 within 10%; most apart: Razor Wind (with spirit arrows) (sheet 1.98 s, ours 0.63 s), Ultimate Blasting Gust (full, with spirit arrows) (sheet 1.63 s, ours 0.75 s), Will of the Wind (side, into shotgun) (sheet 0.25 s, ours 0.80 s), Regeneration (sheet 0.62 s, ours 0.96 s) | `not known` | the order is `unverified`, and our time of a step depends on the next skill. The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 4 of the 7. All are in the table of times of the overview |
 | 4117 Prime: Extreme Charging Wind, row "Extreme Charging Wind (half hits, no extra) into Binding Arrow": sheet 4 220%, ours 18 130% | `not known` | no whole number of the tooltip's hits gives the sheet's figure |
 | 4196 Prime: Tearing Arrow IV, row "Tearing Arrow (no spirit arrows)": sheet 26 235%, ours 35 765% | `our data` | 5 hits of 5247% (at most 5); the sheet counts 5 hits of 5247%, and in A 10 hits of 953% of the Spirit Arrows; no damage of it was read for the app |
-| 4193 Prime: Razor Wind IV, row "Razor Wind (no spirit arrows)": sheet 67 743%, ours 81 085% | `our data` | the sheet counts 13 hits of 5211%, and in A 26 hits of 953% of the Spirit Arrows; no damage of it was read for the app |
+| 4193 Prime: Razor Wind IV, row "Razor Wind (no spirit arrows)": sheet 67 743%, ours 92 521% | `our data` | the sheet counts 13 hits of 5211%; ours always has the 26 hits of 953% of the Spirit Arrows |
 | 4188 Prime: Ultimate: Blasting Gust, row "Ultimate Blasting Gust (full, no spirit arrows)": sheet 38 578%, ours 44 296% | `our data` | 6 hits of 4425% (at most 6), 2 hits of 6014%; the sheet counts 6 hits of 4425% and 2 of 6014%, and in A 6 hits of 953% of the Spirit Arrows; no damage of it was read for the app |
 | B, time of a step: 2 of 9 within 10%; most apart: Razor Wind (no spirit arrows) (sheet 1.98 s, ours 0.63 s), Ultimate Blasting Gust (full, no spirit arrows) (sheet 1.63 s, ours 0.75 s), Will of the Wind (side, into shotgun) (sheet 0.25 s, ours 0.80 s), Regeneration (sheet 0.62 s, ours 0.96 s) | `not known` | the order is `unverified`, and our time of a step depends on the next skill. The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 4 of the 7. All are in the table of times of the overview |
 | 4188 Prime: Ultimate: Blasting Gust: in both combos, in none of our three | `our data` | no damage of it was read: the app counts 0 |
@@ -88,7 +88,7 @@ For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game
 
 | what | how sure | source |
 |---|---|---|
-| The app counts the arrows now, but only 14 of the 26 of 4193 | computed | 81 085 - 13 x 5211 = 14 x 953; `combo_compare.mjs list`, 2026-12-27; the page's 'not counted' is out of date |
+| The app counts all the arrows, the 26 of 4193 too | computed | 92 521 - 13 x 5211 = 26 x 953; `combo_compare.mjs list`, 2026-12-27 |
 | The extra arrows are attacks of 4107 itself, on the pieces of the four skills: 13 times in Razor Wind (26 hits), once in Penetrating Wind (2 hits) | files | events of 4107; the 26 are the sheet's number |
 | The pieces used on cooldown have none | files | no event of 4107 on the `_Cool` pieces; the tooltip says the same |
 | Call of the Earth: its buff 18806 is asked for by no skill and no attack. It calls a helper (60097), so the extra hits that its tooltip promises can only be that helper's | files | effects of 1377; ways in and conditions of every attack of the class |

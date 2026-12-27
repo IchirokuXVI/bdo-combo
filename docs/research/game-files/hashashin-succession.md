@@ -120,7 +120,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 5624 | Dual Glaives Training V | 0 | 1428% x1, 1428% x3, 1428% x1, 1428% x1, 1428% x3 | each tooltip line alone | 165, 163 |
 | 5665 | Prime: Piercing Tornado | 8 | 4174% x1 | same, with a key held or pressed | 304, 300 |
 | 5666 | Prime: Aal's Dominion | 6 | 7218% x2 | same | 138 |
-| 5667 | Prime: Aal's Breath | 20 | 800% x12 | within the tooltip's max, by its summon | 337 |
+| 5667 | Prime: Aal's Breath | 20 | 1840% x12 | within the tooltip's max, by its summon | 337 |
 | 5669 | Prime: Dune Slash | 7 | 5089% x1, 5089% x1, 5320% x2 | same | 297, 124, 142 |
 | 5670 | Prime: Binding Spirals | 10 | 3069% x1, 3069% x1, 3263% x2 | same | 219 |
 | 5673 | Prime: Purge III | 7 | 8576% x2 | same | 127, 136, 97, 131 |

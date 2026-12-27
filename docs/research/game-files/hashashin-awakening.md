@@ -96,7 +96,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 5548 | Absolute: Chosen Blade | 13 | 1757% x7 | same | 280, 236, 245 |
 | 5568 | Absolute: Quicksand | 12 | 1073% x11 | same | 322 |
 | 5589 | Absolute: Descent | 12 | 3090% x2, 3090% x2 | same | 221 |
-| 5598 | Absolute: Aal's Breath | 20 | 800% x12 | within the tooltip's max, by its summon | 305 |
+| 5598 | Absolute: Aal's Breath | 20 | 1840% x12 | within the tooltip's max, by its summon | 305 |
 | 5603 | Absolute: Haladie Assault | 6 | 1828% x2, 1828% x2 | same | 207 |
 | 5604 | Arid Assault | 13 | 1233% x3 | same | 255 |
 | 5609 | Absolute: Aal's Dominion | 6 | 2585% x2 | same | 144, 142 |

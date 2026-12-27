@@ -37,17 +37,14 @@ A and B are from the class sheet (S71), by two players; C is a third, from a vid
 **C**: 5212 Prime: Claw Reveal, 5197 Prime: Mountain Slam IV, 5200 Prime: Mutilation III, 5210 Prime: Black Blood Slaughter, 5190 Prime: Avalanche Strike III, 5208 Prime: Boulder Crush IV, 5193 Prime: Savage Hack III, 5124 Gate Crasher, 5204 Prime: Black Blood Circle IV.
 The player wrote keys; the numbers are ours, from the keys of `game-skills.json`. A/D+RMB has no skill in our data and is left out.
 
-**Ours**, the best of the generator at 9 s, "Most damage", default Parameters: 5212 Prime: Claw Reveal, 5190 Prime: Avalanche Strike III, 5200 Prime: Mutilation III, 5210 Prime: Black Blood Slaughter, 5124 Gate Crasher, 5193 Prime: Savage Hack III, 5212 Prime: Claw Reveal, 5197 Prime: Mountain Slam IV, 5190 Prime: Avalanche Strike III, 5204 Prime: Black Blood Circle IV. 8.72 s, 683 852% damage, 78 445 %/s (the same steps scored again on 2026-12-27).
+**Ours**, the best of the generator at 9 s, "Most damage", default Parameters: 5212 Prime: Claw Reveal, 5190 Prime: Avalanche Strike III, 5200 Prime: Mutilation III, 5210 Prime: Black Blood Slaughter, 5124 Gate Crasher, 5193 Prime: Savage Hack III, 5212 Prime: Claw Reveal, 5197 Prime: Mountain Slam IV, 5190 Prime: Avalanche Strike III, 5204 Prime: Black Blood Circle IV. 10.57 s, 717 276% damage, 67 854 %/s (the same steps scored again on 2026-12-27).
 
 ## Differences
 
 | what | reason | what was checked |
 |---|---|---|
-| A, 5063 Flow: Black Blood Eruption: left out, no time in our data | `our data` | no attack of it was read; the sheet has it at 33 168% |
-| A, 5212 Prime: Claw Reveal: cannot follow Prime: Black Blood Circle IV (exit); put a wait before it | `our data` | it comes after 5063 Flow: Black Blood Eruption, which our data has no time for |
-| B, 5190 Prime: Avalanche Strike III: cannot follow Prime: Black Blood Circle IV (exit); put a wait before it | `our data` | it comes after 5063 Flow: Black Blood Eruption, which our data has no time for |
-| 5204 Prime: Black Blood Circle IV, row "Black Blood Circle (Instant LMB) into Eruption": sheet 33 168%, ours 22 112% | `our data` | the sheet counts 3 of 3 hits of 11056%; the app has fewer hits |
-| 5063 Flow: Black Blood Eruption, row "Flow: Black Blood Eruption slower": sheet 33 168%, ours 0% | `not known` | no whole number of the tooltip's hits gives the sheet's figure |
+| 5204 Prime: Black Blood Circle IV, row "Black Blood Circle (Instant LMB) into Eruption": sheet 33 168%, ours 33 168%; sheet 1.42 s, ours 1.48 s | none any more | put right on 2026-12-27 |
+| 5063 Flow: Black Blood Eruption, row "Flow: Black Blood Eruption slower": sheet 33 168%, ours 33 168% | none any more | put right on 2026-12-27 |
 | 5208 Prime: Boulder Crush IV, row "Boulder Crush": sheet 44 760%, ours 44 760% | none any more | put right since the page was written (#118 to #128) |
 | A, time of a step: 4 of 8 within 10%; most apart: Mountain Slam fast (sheet 0.80 s, ours 1.32 s), Black Blood Circle (Instant LMB) into Eruption (sheet 1.42 s, ours 0.99 s), Gate Crasher fast with post cancel (sheet 0.93 s, ours 1.14 s), Claw Reveal faster (sheet 0.47 s, ours 0.60 s) | `not known` | the order is `unverified`, and our time of a step depends on the next skill. The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 3 of the 4. All are in the table of times of the overview |
 | B, time of a step: 2 of 11 within 10%; most apart: Mountain Slam fast (sheet 0.80 s, ours 3.65 s), Mountain Slam fast (sheet 0.80 s, ours 1.79 s), Gate Crasher fast with post cancel (sheet 0.93 s, ours 1.55 s), Avalanche Strike (sheet 0.85 s, ours 1.24 s) | `not known` | the order is `unverified`, and our time of a step depends on the next skill. The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 9 of the 9. All are in the table of times of the overview |
@@ -56,7 +53,7 @@ Skills whose largest use in the app is below the sum of their tooltip:
 
 | skill | tooltip, % | app at most, % | why |
 |---|---|---|---|
-| 5204 Prime: Black Blood Circle IV | 34 384 | 22 112 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
+| 5204 Prime: Black Blood Circle IV | 34 384 | 33 168 | let go at once, as the sheet does, it has none of the hits of 1216% of its charge |
 | 5062 Absolute: Chokeslam | 980 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
 
 ## Second look, 2026-12-27
@@ -70,12 +67,12 @@ For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game
 | Used on cooldown first: Mountain Slam (monster DP down), Black Blood Circle, Avalanche Strike. Then Claw Reveal, and Mutilation into Black Blood Slaughter. Boulder Crush and Savage Hack fill | player | S171 |
 | Gate Crasher does much, but its long start is cut only after Mountain Slam, Fierce Disdain, Avalanche Strike or Black Blood Slaughter | player | S171; the tooltip of 5124 says it comes out at once after certain skills |
 | A free order is better than a fixed loop | player | S171 |
-| 5063 Flow: Black Blood Eruption repeats the damage of 5204 and has no time in our data, so combos A and B miss it | tooltip; our data | 5063 |
+| 5063 Flow: Black Blood Eruption repeats the damage of 5204 | tooltip | 5063 |
 | Never first: 5015, 5044, 5102, 5141, 5210 Prime: Black Blood Slaughter | files | `class_mechanics_facts.py`, FIRST |
 
-The combos of this page scored again with the app of 2026-12-27: A 10.48 s, 61 958 %/s (2 breaks); B 19.75 s, 43 888 %/s (3 breaks); C 10.49 s, 60 255 %/s; Ours 8.72 s, 78 445 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
+The combos of this page scored again with the app of 2026-12-27: A 12.25 s, 63 936 %/s; B 16.33 s, 61 567 %/s (1 break); C 12.34 s, 53 915 %/s; Ours 10.57 s, 67 854 %/s. C and Ours end with 5204, whose last piece counts in full. Figures elsewhere on this page that name no date are of 2026-12-26.
 
-Missing: the time and the damage of 5063 Flow: Black Blood Eruption; 5204 counts 22 112% of 34 384%.
+Missing: nothing in our data.
 
 ## Open questions
 

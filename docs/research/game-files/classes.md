@@ -19,17 +19,17 @@ was tested with footage of Ninja and Kunoichi only. For Ranger Awakening, 29 of
 | [Agent Awakening](agent-awakening.md) | 56 | 40 | 40 | 40 | 2548 | 86 |
 | [Agent Succession](agent-succession.md) | 41 | 28 | 28 | 28 | 1143 | 1 |
 | [Witch Awakening](witch-awakening.md) | 65 | 37 | 37 | 36 | 847 | 46 |
-| [Guardian Awakening](guardian-awakening.md) | 68 | 50 | 50 | 49 | 2593 | 417 |
+| [Guardian Awakening](guardian-awakening.md) | 68 | 51 | 51 | 50 | 2624 | 421 |
 | [Maegu Succession](maegu-succession.md) | 43 | 30 | 30 | 30 | 1164 | 148 |
 | [Drakania Awakening](drakania-awakening.md) | 68 | 52 | 52 | 51 | 3612 | 884 |
 | [Seraph Ascension](seraph-ascension.md) | 64 | 49 | 49 | 49 | 5617 | 3010 |
 | [Dosa Awakening](dosa-awakening.md) | 65 | 52 | 51 | 52 | 2903 | 610 |
 | [Woosa Succession](woosa-succession.md) | 50 | 33 | 33 | 33 | 2120 | 142 |
 | [Berserker Succession](berserker-succession.md) | 49 | 40 | 39 | 39 | 1790 | 55 |
-| [Guardian Succession](guardian-succession.md) | 51 | 36 | 35 | 36 | 1644 | 251 |
+| [Guardian Succession](guardian-succession.md) | 51 | 37 | 37 | 37 | 1674 | 255 |
 | [Lahn Succession](lahn-succession.md) | 55 | 37 | 37 | 37 | 1445 | 107 |
 | [Witch Succession](witch-succession.md) | 67 | 40 | 39 | 40 | 2322 | 62 |
-| [Dark Knight Succession](dark-knight-succession.md) | 56 | 38 | 38 | 37 | 1445 | 53 |
+| [Dark Knight Succession](dark-knight-succession.md) | 56 | 40 | 40 | 39 | 1584 | 56 |
 | [Woosa Awakening](woosa-awakening.md) | 65 | 48 | 48 | 48 | 3274 | 133 |
 | [Musa Awakening](musa-awakening.md) | 70 | 55 | 55 | 55 | 2169 | 52 |
 | [Lahn Awakening](lahn-awakening.md) | 69 | 51 | 51 | 51 | 2111 | 105 |
@@ -40,12 +40,12 @@ was tested with footage of Ninja and Kunoichi only. For Ranger Awakening, 29 of
 | [Ranger Awakening](ranger-awakening.md) | 68 | 48 | 48 | 46 | 1661 | 166 |
 | [Sorceress Awakening](sorceress-awakening.md) | 71 | 49 | 48 | 48 | 1634 | 83 |
 | [Dark Knight Awakening](dark-knight-awakening.md) | 74 | 53 | 53 | 52 | 1928 | 42 |
-| [Sorceress Succession](sorceress-succession.md) | 55 | 38 | 38 | 38 | 1550 | 54 |
-| [Warrior Awakening](warrior-awakening.md) | 77 | 53 | 51 | 53 | 2269 | 57 |
-| [Shai Talent](shai-talent.md) | 48 | 20 | 20 | 20 | 502 | 0 |
+| [Sorceress Succession](sorceress-succession.md) | 55 | 39 | 39 | 39 | 1553 | 54 |
+| [Warrior Awakening](warrior-awakening.md) | 77 | 54 | 52 | 54 | 2325 | 59 |
+| [Shai Talent](shai-talent.md) | 49 | 21 | 21 | 21 | 555 | 0 |
 | [Nova Succession](nova-succession.md) | 58 | 36 | 36 | 36 | 2517 | 76 |
 | [Deadeye Ascension](deadeye-ascension.md) | 47 | 34 | 30 | 34 | 2171 | 280 |
-| [Wizard Awakening](wizard-awakening.md) | 66 | 39 | 38 | 38 | 857 | 60 |
+| [Wizard Awakening](wizard-awakening.md) | 66 | 39 | 39 | 38 | 857 | 60 |
 | [Striker Awakening](striker-awakening.md) | 75 | 61 | 61 | 61 | 4045 | 238 |
 | [Drakania Succession](drakania-succession.md) | 47 | 31 | 31 | 30 | 1998 | 327 |
 | [Maegu Awakening](maegu-awakening.md) | 58 | 44 | 44 | 44 | 3050 | 340 |
@@ -93,7 +93,7 @@ built last that skill is the class's own Abyssal Legacy skill, such as Morning F
 | `damage_of` | the skills whose damage this one does, below |
 | `hits_check` | how the attacks compare with the tooltip: below |
 | `version` of a hit, `versions` | Wukong only: a stronger version of the skill, with its own tooltip, does this hit's damage ([`effects.md`](effects.md), "Which damage an attack does") |
-| `lines` | the percentage of each line number, where the tooltip's order gives a line more attacks than its "max" allows and another order does not. Both Bitter Reigns of Nova: line 2 is the chain attack, which its buffs say too. Also where the attacks use lines 1, 3, ... off cooldown and 2, 4, ... only on it: each percentage is then there twice (`between` of `game_files_class.py`; 6 skills, such as Sah Spree of Sonan) |
+| `lines` | the percentage of each line number, where the tooltip's order gives a line more attacks than its "max" allows and another order does not. Both Bitter Reigns of Nova: line 2 is the chain attack, which its buffs say too. Also where a piece that repeats a counted number of times shows it (`by_loops`): Prime: Black Blood Circle's line 2 is its charge, 2 attacks in each of 7 rounds, "1216% x1, max 14 hits". Also where the attacks use lines 1, 3, ... off cooldown and 2, 4, ... only on it: each percentage is then there twice (`between` of `game_files_class.py`; 6 skills, such as Sah Spree of Sonan) |
 | `line_elsewhere` | a start with all the hits of the tooltip lacks one of its lines, and another piece of the class does it: another key (Prime: Divider's extra attack), form or ammo |
 | `part_of` | the skill is only a stronger version of another one, which the game plays by itself: its keys all say "Auto-activated when using ...", and its pieces hold the other skill's attacks beside its own (Carver: Typhoon) |
 | `keys` | the key lines of the tooltip, with the default keys |
@@ -126,7 +126,9 @@ meteors as long as the key is down: such a skill hits little or nothing when
 nothing is pressed. `held_route` of `game_files_class.py` goes over every way that
 stays inside the skill, the quickest first, with the frame each key is first
 taken at and as many rounds of a loop as the file says, and keeps the one with the
-most damage to one enemy. No percentage gets more hits than its tooltip's most. It is
+most damage to one enemy. No percentage gets more hits than its tooltip's most; where that leaves no way at all, the hits
+of all lines together must be as many as the tooltip's (Absolute: Meteor Shower: 3 and 1 for "x2" and "x2"). A charge that hits by
+itself (`by_loops`) is let go when that does the most damage for its time. The way is
 `better` when the start alone hits nothing, or when it does at least as much damage for its
 time before most of the skills both ways lead to, each up to its first way out after
 every attack. The file has both, so the choice can be made again. Checked against the sheets (S71):
@@ -140,10 +142,11 @@ a flow ("Flow: Foxflare Encore's damage 2972%" of Twirling Foxflare) and is a li
 that skill. A number such as "x1.5 x2" is a factor and the hits. An attack of a line past them all
 is that of a state, whose percentage the tooltip does not give: the last one stands
 for it, `unverified`. A tooltip with no number at all ("Applies Fatal Blow's damage and all
-effects") takes the attacks as they are; "all effects" also gives the other skill's critical
-hit rate. Where the Succession form of such a skill has no percentage either (94 Ultimate: Dark
+effects") takes the attacks as they are; "all effects", also on a line of its own, gives the other skill's critical
+hit rate too. Where the Succession form of such a skill has no percentage either (94 Ultimate: Dark
 Flame, form 4840 "Applies Dark Flame's damage x2"), the entry is what the form does: its keys,
-cooldown, tooltip and pieces, under the number of the skill.
+cooldown, tooltip and pieces, under the number of the skill. Where nothing leads to the form (1500 Ultimate: Shadow Eruption,
+form 4604), only its text is taken, and a version that spends a resource, such as a Shard of Darkness, comes after the plain one.
 
 **Two forms of which one comes.** "<Marg Effect> is empowered into <Marg's Rage> while
 Marg or Arne is summoned" (Witch and Wizard Awakening): the first section is
@@ -154,7 +157,8 @@ they share its 26052% (`shared`), as the sheet has it; `unverified` in the game.
 lines that never come together are left out of `damage`: Marni Rounds and the
 Cluster Bombs beside Regular Ammo (Deadeye), all but the last rank an effect goes
 by (Flow: Bite Off), "before fully charged" beside "when fully charged" (Wraith
-Round), and the maximum level beside the minimum (Aal's Breath).
+Round), and the minimum level beside the maximum (Aal's Breath: five twisters in one place always
+grow to the highest level; the owner, from the game, and S71).
 
 **A start in the middle.** Metal: Alloy's record names the piece of its attack, on the
 frame it lands. `game-skills.json` leaves out such a start when no skill leads to it.

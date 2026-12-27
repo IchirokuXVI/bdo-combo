@@ -309,6 +309,7 @@ def transitions(piece):
 
 
 BASIC = {}  # {piece name: skill numbers} of basic attacks, whose ways in name no skill: a script fills it first
+PRESSED = {}  # {piece name: skill} of a skill that is a key pressed during another one, which its ways in name instead: the same
 
 
 @functools.cache
@@ -316,7 +317,7 @@ def ways_out(piece):
     """({skill used: rows of transitions()}, all rows), kept: the same pieces are asked for many skills."""
     rows, by_skill = list(transitions(piece)), collections.defaultdict(list)
     for row in rows:
-        for skill in set(used_skill(row[3])) or BASIC.get(row[2], ()):
+        for skill in {PRESSED[row[2]]} if row[2] in PRESSED else set(used_skill(row[3])) or BASIC.get(row[2], ()):
             by_skill[skill].append(row)
     return dict(by_skill), rows
 
@@ -405,8 +406,9 @@ def last_frame(piece):
     return high
 
 
+@functools.cache
 def hits(piece):
-    """Attack events: dicts with frame, type, skill, line, flags, stop, slots (buffs used against
+    """Attack events, kept and so never to be changed: dicts with frame, type, skill, line, flags, stop, slots (buffs used against
     monsters), pvp (against players), condition. A buff on the player himself is an event with flag 1.
 
     `extra`: bit 16 at the end of the block with the size and place of an attack. Of the skills that have such
@@ -484,7 +486,7 @@ def next_skill(chart, pieces, skill, first_piece=None, class_no=None, speed=0.0,
     for index, a, b, target, rest, _ in follow_ups(chart, pieces, None if first_piece else skill, class_no, bool(first_piece)):
         end = last_frame(pieces[index])
         frame = end if 1 in rest[0] else a
-        need = [h["frame"] for h in landing(pieces[index], own, states(tuple(pieces[: index + 1]), own)[-1])]
+        need = [h["frame"] for h in landings(pieces, own)[index]]
         missing = wanted - landed_before(pieces, index, 0, own)
         if missing > len(need):
             continue
@@ -719,10 +721,21 @@ def landing(piece, own=None, state=None):
     return found
 
 
+@functools.cache
+def _landings(pieces, own, begins, how):
+    """`landings`, kept. `begins` and `how`, what PLAYER says that may change between two looks at one spec, are only its key."""
+    return [landing(p, own, state) for p, state in zip(pieces, states(pieces, own))]
+
+
+def landings(pieces, own):
+    """The attacks that land in each piece of a route: a route is asked for once for every skill it may lead to."""
+    return _landings(tuple(pieces), own, tuple(sorted(PLAYER["begins"].items(), key=str)), (PLAYER.get("any"), PLAYER["buffed"], PLAYER["one enemy"]))
+
+
 def landed_before(pieces, index, frame, own=None):
-    before = states(tuple(pieces[:index + 1]), own)
-    count = sum(1 for p, state in zip(pieces[:index], before) for h in landing(p, own, state) if h["frame"] <= last_frame(p))
-    return count + (sum(1 for h in landing(pieces[index], own, before[index]) if h["frame"] < frame) if index < len(pieces) else 0)
+    found = landings(pieces, own)
+    count = sum(1 for p, landed in zip(pieces[:index], found) for h in landed if h["frame"] <= last_frame(p))
+    return count + (sum(1 for h in found[index] if h["frame"] < frame) if index < len(pieces) else 0)
 
 
 def plain(text):

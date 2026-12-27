@@ -56,7 +56,6 @@ Skills whose largest use in the app is below the sum of their tooltip:
 
 | skill | tooltip, % | app at most, % | why |
 |---|---|---|---|
-| 3131 Absolute: Meteor Shower | 12 260 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
 | 3232 Absolute: Staff Attack | 5 667 | 1 889 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 
 ## Second look, 2026-12-27

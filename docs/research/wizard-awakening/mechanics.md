@@ -33,7 +33,7 @@ Both are from the class sheet (S71), by its author. No second player was found i
 
 **B**: 2231 Chilling Wave III, 2242 Hellfire IV, 2245 Bolide of Destruction III, 6464 Magma Bomb, 6770 Barrage of Water.
 
-**Ours**, the best of the generator at 9 s, "Most damage", default Parameters: 3141 Absolute: Concentrated Magic Arrow, 3144 Absolute: Dagger Stab, 2242 Hellfire IV, 2235 Cataclysm IV, 2238 Water Sphere III, 2247 Flow: Aqua Bomb, 2251 Torrential Cascade, 2245 Bolide of Destruction III, 6464 Magma Bomb, 4047 Lightning Spear, 854 Magic Arrow V, 2750 Sage's Rage, 2170 Rain of Fire, 3140 Absolute: Multiple Magic Arrows, 2242 Hellfire IV, 2231 Chilling Wave III, 2235 Cataclysm IV, 2212 Lava Field. 9.61 s, 758 964% damage, 78 994 %/s (the same steps scored again on 2026-12-27) (the same steps scored again on 2026-12-27).
+**Ours**, the best of the generator at 9 s, "Most damage", default Parameters: 3141 Absolute: Concentrated Magic Arrow, 3144 Absolute: Dagger Stab, 2242 Hellfire IV, 2235 Cataclysm IV, 2238 Water Sphere III, 2247 Flow: Aqua Bomb, 2251 Torrential Cascade, 2245 Bolide of Destruction III, 6464 Magma Bomb, 4047 Lightning Spear, 854 Magic Arrow V, 2750 Sage's Rage, 2170 Rain of Fire, 3140 Absolute: Multiple Magic Arrows, 2242 Hellfire IV, 2231 Chilling Wave III, 2235 Cataclysm IV, 2212 Lava Field. 9.61 s, 766 058% damage, 79 732 %/s (the same steps scored again on 2026-12-27) (the same steps scored again on 2026-12-27).
 
 ## Differences
 
@@ -44,7 +44,7 @@ Both are from the class sheet (S71), by its author. No second player was found i
 | 2231 Chilling Wave III, row "Chilling Wave": sheet 42 798%, ours 32 326% | `not known` | no whole number of the tooltip's hits gives the sheet's figure |
 | 2212 Lava Field, row "Lava Field": sheet 14 950%, ours 14 950% | none any more | put right since the page was written (#118 to #128) |
 | 2242 Hellfire IV, row "Hellfire (fast) into bolide/magma": sheet 24 181%, ours 24 181% | none any more | put right since the page was written (#118 to #128) |
-| 2245 Bolide of Destruction III, row "Bolide of Destruction (fast) into magma": sheet 22 942%, ours 20 404% | `our data` | the sheet counts every hit of the tooltip; the app has fewer hits |
+| 2245 Bolide of Destruction III, row "Bolide of Destruction (fast) into magma": sheet 22 942%, ours 22 942% | none any more | put right on 2026-12-27 |
 | 6464 Magma Bomb, row "Magma Bomb (fast)": sheet 25 106%, ours 12 590% | `not known` | no whole number of the tooltip's hits gives the sheet's figure |
 | 2235 Cataclysm IV, row "Cataclysm": sheet 22 952%, ours 22 952% | none any more | put right since the page was written (#118 to #128) |
 | 2228 Aqua Jail Explosion IV, row "Aqua Jail": sheet 26 154%, ours 26 154% | none any more | put right since the page was written (#118 to #128) |
@@ -55,7 +55,6 @@ Skills whose largest use in the app is below the sum of their tooltip:
 
 | skill | tooltip, % | app at most, % | why |
 |---|---|---|---|
-| 2245 Bolide of Destruction III | 22 942 | 20 404 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 2210 Flame Knot | 3 298 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
 
 ## Second look, 2026-12-27
@@ -71,7 +70,7 @@ For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game
 
 **C**, Borsty, S202, in keys: E whenever ready; Shift+F, W+F, S+LMB+RMB, Shift+RMB, RMB (held for 3 skills), Shift+LMB, Shift+Q, S+F.
 
-The combos of this page scored again with the app of 2026-12-27: A 9.81 s, 63 250 %/s (1 break); B 5.23 s, 56 640 %/s; Ours 9.61 s, 78 994 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
+The combos of this page scored again with the app of 2026-12-27: A 9.81 s, 63 973 %/s (1 break); B 5.23 s, 57 995 %/s; Ours 9.61 s, 79 732 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
 
 Missing: nothing.
 

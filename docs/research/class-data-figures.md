@@ -1,7 +1,7 @@
 # Figures of our data to put right
 
 Checked: 2026-12-27. Region: NA/EU. Patch: 2026-12-24 (client 3561).
-Nothing is changed in the data: this is the list, with the proof for each row.
+The figures of our data that are wrong, with the proof for each row. A row leaves the list when the data is put right.
 "App" is the most that one use counts, by [`combo_compare.mjs`](../../scripts/research/combo_compare.mjs) `list`.
 Compared with the tooltip, the action files of client 3561, the class sheets (S71) and Frame Atlas (S28, client 3444,
 so an older patch).
@@ -14,18 +14,14 @@ so an older patch).
 
 | spec | skill | app | should be | cause and proof |
 |---|---|---|---|---|
-| Nova Awakening | 5910 Accel: Royal Fencing: Fleche | 4 125% | 37 125% | its 9 attacks carry the number of 5904, so the app takes the tooltip's line once and drops "max 9 hits". Files: 1 + 7 + 1 attacks; the sheet has 9 |
-| Nova Awakening | 5911 Accel: Royal Fencing: Remise | 22 221% | 37 035% | the same cause, "max 3 hits". Files: 3 + 2 attacks; the sheet has 5 |
-| Guardian Succession | 5204 Prime: Black Blood Circle | 22 112% | 33 168% with LMB at once; up to 50 192% held | the two lines are swapped: the last three attacks are the ones that float, which the tooltip says of attack 2 (11 056%). The app counts two charging turns at 11 056% and no last attack. The sheet has 33 168% |
-| Ranger Succession | 4193 Prime: Razor Wind | 81 085% | 92 521% | 12 of the 13 shots fire a second Spirit Arrow under a hidden number, 4119, that our reading leaves out. 14 + 12 = 26 arrows, the sheet's figure. Files and Frame Atlas agree. That 4119 does the same 953% is taken from the sheet |
 | Woosa Succession | 7612 Prime: Wingbeat | 10 848% | 32 542% with SPACE held | the extra attack, 2 x 10 847%, is in the files (`Throw_Fan_C_Flow_Power_End`); our data has no way into it |
 | Corsair Awakening | 6695 Cap'n's Orders: Open Fire! | 19 394% | 45 256% with F held | the last attacks, 2 x 12 931%, are in the files (`Backstep_Up_Flow_Shoot`); our data has no way into them |
-| Witch Awakening | 3131 Absolute: Meteor Shower | 0% | 12 260% | its 4 attacks are in pieces that come after the keys are held; the two pieces we have hold none |
-| Hashashin, both | 5598, 5667 Aal's Breath | 9 600% | 22 080% | see the class pages: five twisters that meet grow to the large one, 12 x 1840% |
 | Wukong | 9608 Tormenting Spike, empowered | 26 380% | 38 728% if all land | the 4 hits of 3087% of version 9638 are in no attack we found. The tooltip has them, the files do not say when |
-| Wizard Awakening | 2245 Bolide of Destruction | 20 404% | 22 942% | the 3 hits of 846% on the ground are not among the attacks of its pieces; tooltip and sheet have them |
 | Witch Succession | 4950 Prime: Blizzard: Storm | 43 506% | up to 101 520% | the tooltip adds 18 hits of 3223%. The files show one line only, so which attacks they are is open |
-| Sorceress Succession | 4604 Ultimate: Shadow Eruption | 0% (played as 1500, 2 484%) | 15 054%, or 21 076% with a shard | the damage is that of 4568 Prime: Shadow Eruption (tooltip, official note of 2024-11-14); the sheet counts 3 hits |
+| Sorceress Succession | 1500 Ultimate: Shadow Eruption (4604), with a shard | 10 036% | 21 076% with a shard | without a shard it is right: the files and the tooltip have 2 hits of 5018%. The version that spends a shard has 3 hits, and the sheet counts them x1.4. That a normal rotation always has a shard is a rule of [`class-mechanics.md`](../../specs/class-mechanics.md) (`proposed`) |
+| Archer | 6763 Flow: Grand Bloom | 9 171% | open | the tooltip has a "max", which the app does not count, as it did not for Nova's 5910. But its attacks go in 7 directions, so how many reach one enemy is not known |
+
+Put right on 2026-12-27, with the cause: [`fixed-damage.md`](game-files/fixed-damage.md), "Second round".
 
 ## Attacks that ask for one more key press
 
@@ -83,15 +79,6 @@ Looked up in the action files and Frame Atlas on 2026-12-27. 6329 (Sage) and 970
 |---|---|
 | the skill does no damage at all: right as it is | 2672 Crouching Wolf (Mystic), 2481 Crouching Wolf (Striker), 3859 (Shai), 1209 (Sorceress) |
 | only its name is in the Succession; the game plays it under another number, which has a time. The combo should use that one | 2274 as 3084 (Dark Knight), 6978 as 6826 (Drakania), 5932 as 5830 (Nova), 5368 as 2490 (Striker), 4604 as 1500 and 4840 as 94, 4603 as 2883 (Sorceress) |
-| its damage is that of 5204 Prime: Black Blood Circle | 5063 (Guardian) |
-| **missing by mistake**: we read "nothing starts it". It starts with Q or E in part 1 of One-Two-Three (Frame Atlas: the stages `Boomerang_QTE`), and players' best combos rest on it | 4204 Go! (Shai), 9 x 6595% = 59 355% (S71) |
-
-Two of the numbers played in place of a name are likely too low in our data:
-
-| skill | app | the tooltip of the name | sheet (S71) |
-|---|---|---|---|
-| 1500 Ultimate: Shadow Eruption (Sorceress) | 2 x 1242% | "damage of Prime: Shadow Eruption", 2 x 5018% (official since 2024-11-14, S231) | 3 x 5018%, x1.4 with a shard: 21 076% |
-| 3084 Absolute: Flow: Ravage Rake (Dark Knight) | 2 x 1445 + 2 x 1590% | attacks 2 and 3 of 4791, 2 x 4076% | not looked up |
 
 ## Combos that the app allows and one player cannot do
 
