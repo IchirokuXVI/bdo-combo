@@ -48,6 +48,7 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Wizard Awakening](#wizard-awakening) | Keepers Marg and Arne | draft, 2026-12-27 |
 | [Striker Awakening](#striker-awakening) | Martial Spirit Shards, Prey Hunt, Echo Spirit | draft, 2026-12-27 |
 | [Maegu Awakening](#maegu-awakening) | Spiritforged, Twirling Crane | draft, 2026-12-27 |
+| [Striker Succession](#striker-succession) | Martial Spirit Shards, Prey Hunt | draft, 2026-12-27 |
 
 ## Exceptions that hold in one style only
 
@@ -75,10 +76,10 @@ A list of needs, not a design. The shared system is designed once the classes ar
 | N5 | extra hits that come by themselves when something with its own cooldown is ready | Musa S | |
 | N6 | a class buff toggle that also sets a state | Agent A, Agent S |  and S |
 | N7 | more hits of a skill while a state is on | Agent S, Berserker S, Woosa A, Striker A | |
-| N8 | a form: which skills it allows, what switches it, a buff while in it | Drakania A, Seraph, Nova A, Deadeye, Striker A, Maegu A | |
+| N8 | a form: which skills it allows, what switches it, a buff while in it | Drakania A, Seraph, Nova A, Deadeye, Striker A, Maegu A, Striker S | |
 | N9 | a skill that repeats the damage of the one before it | Agent A, Guardian S | |
 | N10 | a pick made before the fight that changes damage | Agent S, Seraph, Witch S, Wizard S | Agent A and S |
-| N11 | what is up at the first step, and what a loop carries into its next pass | Kunoichi S, Musa S, Drakania A, Berserker S, Woosa S, Dosa A, Dark Knight S, Nova A, Wizard S, Sorceress S, Mystic A, Deadeye, Nova S, Sorceress A, Striker A, Maegu A | all with a state |
+| N11 | what is up at the first step, and what a loop carries into its next pass | Kunoichi S, Musa S, Drakania A, Berserker S, Woosa S, Dosa A, Dark Knight S, Nova A, Wizard S, Sorceress S, Mystic A, Deadeye, Nova S, Sorceress A, Striker A, Maegu A, Striker S | all with a state |
 | N12 | the search tells combos apart by their state, and keeps one that is still building it | Kunoichi S, Musa S, Drakania A, Seraph, Dosa A, Nova A, Deadeye, Maegu A | all with a state |
 | N13 | the builder says why a skill does its lower damage, or cannot be used | Kunoichi S, Musa S, Drakania A, Seraph, Nova A | all; drawn and approved before it is built |
 | N14 | a skill that nothing starts from standing is not the first of a combo and does not come after a wait | Kunoichi S (3114), Ninja S, Musa S, Agent A, Agent S, Drakania A, Witch A, Maegu S, Guardian A, Guardian S, Seraph, Berserker S, Woosa S, Dosa A, Dark Knight S, Witch S, Woosa A, Shai, Sorceress A | flows of every class |
@@ -980,6 +981,29 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/maegu-awakeni
 **Needs**: N8, N11, N12.
 
 **Check**, by the sheet's factor: Encore 5 x 2972 = 14 860% plain, 18 575% Spiritforged.
+
+## Striker Succession
+
+Status: draft, not accepted. Page: [mechanics.md](../docs/research/striker-succession/mechanics.md).
+
+**Rule**
+
+| | |
+|---|---|
+| Shards | as in [Mystic Awakening](#mystic-awakening): 3 at most |
+| 2481 Crouching Wolf with 3 shards | becomes Prey Hunt (2482), 30 s |
+| Prey Hunt | 5358 5898% for 4213% a hit, 5372 charged at once (6528% x3), 4042 4214% for 3571% a hit |
+| 5357 Prime: Roaring Tiger with 3 | does more, by an amount **not known** |
+
+**Simplification**: Prey Hunt is always on. One Crouching Wolf in each pass of less than 30 s keeps it, and combo C has it. This is our answer to question 35, from the files and a player; the owner can confirm it.
+
+**Data to add**: the versions of 5358, 5372 and 4042 under Prey Hunt.
+
+**At the start**: 3 shards and Prey Hunt.
+
+**Needs**: N8, N11.
+
+**Check**: 4042 counts 4214% a hit and not 3571%, 1.18 times as much.
 
 ## Open questions
 

@@ -161,6 +161,7 @@ so each one stays here, also after its numbers are replaced. The source ids are 
 | Borsty | <https://www.youtube.com/@Borstynator> | [BDO Wizard Awakening PvE COMBO & ADDONS](https://www.youtube.com/watch?v=9eRmn_6a3w8) (S202) | 2025-10-02 | A combo of wizard-awakening in keys | `wizard-awakening/mechanics.md` |
 | divayn972 | <https://www.youtube.com/@divayn972> | [BDO Awakening Striker PVE guide 2025 after buff/New combo PS5 console](https://www.youtube.com/watch?v=_5eEFIdCcFI) (S203) | 2025-06-09 | What a shard adds, which skills get them, and a combo by name | `striker-awakening/mechanics.md` |
 | Borsty | <https://www.youtube.com/@Borstynator> | [BDO Maegu Awakening PvE COMBO & ADDONS](https://www.youtube.com/watch?v=m4izjqfV-FE) (S204) | 2025-10-06 | A combo of maegu-awakening in keys | `maegu-awakening/mechanics.md` |
+| Borsty | <https://www.youtube.com/@Borstynator> | [BDO Striker Succ PvE COMBO & ADDONS](https://www.youtube.com/watch?v=7270iG1wrHM) (S205) | 2025-09-27 | A combo of striker-succession by name | `striker-succession/mechanics.md` |
 
 ## To analyze
 

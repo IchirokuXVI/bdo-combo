@@ -219,6 +219,7 @@ Every video, used or waiting, with its creator's channel: [`videos.md`](videos.m
 | S202 | "BDO Wizard Awakening PvE COMBO & ADDONS" | Borsty | Published 2025-10-02; read 2026-12-27 | E | https://www.youtube.com/watch?v=9eRmn_6a3w8 | A combo of wizard-awakening in keys. Description and transcript where there is one; footage not watched |
 | S203 | "BDO Awakening Striker PVE guide 2025 after buff/New combo PS5 console" | divayn972 | Published 2025-06-09; read 2026-12-27 | E | https://www.youtube.com/watch?v=_5eEFIdCcFI | What a shard adds, which skills get them, and a combo by name. Description and transcript where there is one; footage not watched |
 | S204 | "BDO Maegu Awakening PvE COMBO & ADDONS" | Borsty | Published 2025-10-06; read 2026-12-27 | E | https://www.youtube.com/watch?v=m4izjqfV-FE | A combo of maegu-awakening in keys. Description and transcript where there is one; footage not watched |
+| S205 | "BDO Striker Succ PvE COMBO & ADDONS" | Borsty | Published 2025-09-27; read 2026-12-27 | E | https://www.youtube.com/watch?v=7270iG1wrHM | A combo of striker-succession by name. Description and transcript where there is one; footage not watched |
 
 ## Opened and not used
 

@@ -1,6 +1,6 @@
 # Striker Succession: mechanics and combos
 
-Checked: 2026-12-26. Region: NA/EU. Patch: 2026-12-24 (client 3561).
+Checked: 2026-12-27. Region: NA/EU. Patch: 2026-12-24 (client 3561).
 Tooltips: S04 and the installed client, by [`game_files_tables.py`](../../../scripts/research/game_files_tables.py).
 Numbers of ours are `computed` by [`combo_compare.mjs`](../../../scripts/research/combo_compare.mjs) with the app's code.
 How to read this page: [class-mechanics.md](../class-mechanics.md). The combos are for comparing, not for the app.
@@ -59,7 +59,7 @@ Both combos are from the class sheet (S71), whose names give the players.
 
 **B**: 5356 Prime: Adamantine IV, 5348 Prime: Crimson Fang IV, 2553 Flow: Deathstrike, 5357 Prime: Roaring Tiger, 5358 Prime: Wolf's Fang, 4042 Wolf's Explosive Fangs, 5372 Heart and Soul, 5338 Prime: Knee Hammer III, 5359 Prime: Rage Hammer, 5356 Prime: Adamantine IV, 5368 Succession: Flow: Savage Fang, 5348 Prime: Crimson Fang IV, 2553 Flow: Deathstrike, 2549 Combo: Venom Fang, 5357 Prime: Roaring Tiger.
 
-**Ours**, the best of the generator at 9 s, "Most damage", default Parameters: 5344 Prime: Hidden Claw III, 5348 Prime: Crimson Fang IV, 5338 Prime: Knee Hammer III, 5359 Prime: Rage Hammer, 5356 Prime: Adamantine IV, 5358 Prime: Wolf's Fang, 4042 Wolf's Explosive Fangs, 3034 Absolute: Mass Destruction, 6126 Elvia: Predatory Instincts, 3043 Absolute: Twisted Collision, 3037 Absolute: Taebaek Kick, 3052 Absolute: Explosive Blow, 5372 Heart and Soul, 5352 Prime: Fist Fury IV, 5356 Prime: Adamantine IV, 5348 Prime: Crimson Fang IV, 5338 Prime: Knee Hammer III, 5344 Prime: Hidden Claw III, 3030 Absolute: Heavy Fist, 5357 Prime: Roaring Tiger, 3034 Absolute: Mass Destruction. 8.58 s, 627 157% damage, 73 115 %/s.
+**Ours**, the best of the generator at 9 s, "Most damage", default Parameters: 5344 Prime: Hidden Claw III, 5348 Prime: Crimson Fang IV, 5338 Prime: Knee Hammer III, 5359 Prime: Rage Hammer, 5356 Prime: Adamantine IV, 5358 Prime: Wolf's Fang, 4042 Wolf's Explosive Fangs, 3034 Absolute: Mass Destruction, 6126 Elvia: Predatory Instincts, 3043 Absolute: Twisted Collision, 3037 Absolute: Taebaek Kick, 3052 Absolute: Explosive Blow, 5372 Heart and Soul, 5352 Prime: Fist Fury IV, 5356 Prime: Adamantine IV, 5348 Prime: Crimson Fang IV, 5338 Prime: Knee Hammer III, 5344 Prime: Hidden Claw III, 3030 Absolute: Heavy Fist, 5357 Prime: Roaring Tiger, 3034 Absolute: Mass Destruction. 15.18 s, 685 366% damage, 45 150 %/s (the same steps scored again on 2026-12-27).
 
 ## Differences
 
@@ -69,9 +69,9 @@ Both combos are from the class sheet (S71), whose names give the players.
 | A, 2549 Combo: Venom Fang: left out, no time in our data | `our data` | it has no time in `game-skills.json`: no attack or no start of its own was read, so no step can use it |
 | A, 4042 Wolf's Explosive Fangs: cannot follow Prime: Wolf's Fang (exit); put a wait before it | `not known` | both players go from Prime: Wolf's Fang to it; the way in may be through Discharge Energy |
 | B, 5368 Succession: Flow: Savage Fang: left out, no time in our data | `our data` | it has no time in `game-skills.json`: no attack or no start of its own was read, so no step can use it |
-| 2553 Flow: Deathstrike, row "Deathstrike Flow fast": sheet 21 728%, ours 0% | `our data` | the tooltip gives its damage as a multiple of another skill's, which the app does not work out |
-| 2549 Combo: Venom Fang, row "Venom Fang Flow fast": sheet 19 220%, ours 0% | `our data` | the tooltip gives its damage as a multiple of another skill's, which the app does not work out |
-| 5357 Prime: Roaring Tiger, row "Roaring Tiger fast": sheet 22 867%, ours 12 626% | `not known` | no whole number of the tooltip's hits gives the sheet's figure |
+| 2553 Flow: Deathstrike, row "Deathstrike Flow fast": sheet 21 728%, ours 6 518% | `our data` | the tooltip gives its damage as a multiple of another skill's, which the app does not work out |
+| 2549 Combo: Venom Fang, row "Venom Fang Flow fast": sheet 19 220%, ours 6 316% | `our data` | the tooltip gives its damage as a multiple of another skill's, which the app does not work out |
+| 5357 Prime: Roaring Tiger, row "Roaring Tiger fast": sheet 22 867%, ours 20 203% | `not known` | no whole number of the tooltip's hits gives the sheet's figure |
 | 4042 Wolf's Explosive Fangs, row "Wolf Explosive Fangs faster": sheet 16 856%, ours 14 284% | `our data` | the sheet counts 2 of 2 hits of 4214%, 2 of 2 hits of 4214%; the app has fewer hits |
 | 5341 Prime: Somersault III, row "Somersault+Rising": sheet 19 535%, ours 7 814% | `our data` | the sheet counts 5 hits of 3907% (tooltip: 2); the app has fewer hits |
 | A, time of a step: 0 of 10 within 10%; most apart: Roaring Tiger fast (sheet 0.53 s, ours 3.96 s), Wolf Fang fast (sheet 0.37 s, ours 1.45 s), Wolf Explosive Fangs faster (sheet 0.32 s, ours 1.11 s), Roaring Tiger fast (sheet 0.53 s, ours 0.84 s) | `not known` | the order is `unverified`, and our time of a step depends on the next skill. The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 8 of the 10. All are in the table of times of the overview |
@@ -87,16 +87,27 @@ Skills whose largest use in the app is below the sum of their tooltip:
 | 5352 Prime: Fist Fury IV | 13 860 | 4 620 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 5372 Heart and Soul | 33 296 | 19 584 | `charge`: the tooltip lists the damage before and after a full charge; one use has one of them |
 | 3030 Absolute: Heavy Fist | 6 680 | 1 670 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
-| 3034 Absolute: Mass Destruction | 1 104 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
 | 3042 Absolute: Massive Suppression | 4 215 | 0 | `our data`: no attack was read |
-| 5357 Prime: Roaring Tiger | 20 203 | 12 626 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
-| 3094 Absolute: Stalking Wolf | 10 930 | 3 644 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 | 3047 Absolute: Sweeping Kick | 6 396 | 3 198 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 3037 Absolute: Taebaek Kick | 12 376 | 6 188 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 3032 Absolute: Triple Flying Kick | 3 655 | 1 783 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 | 4042 Wolf's Explosive Fangs | 31 140 | 14 284 | `mechanic`: two lines are for Prey Hunt |
 | 5358 Prime: Wolf's Fang | 20 222 | 11 796 | `charge`: one line is before, one after the full charge |
-| 5360 Prime: Wolf's Hunger | 6 748 | 3 374 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
+
+## Second look, 2026-12-27
+
+For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game's files, client 3561, by [`class_mechanics_facts.py`](../../../scripts/research/class_mechanics_facts.py) and one-off reads of the action file. "Player": what a player says, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| Prey Hunt lasts 30 s, and Crouching Wolf, which turns into it with 3 shards, is in each pass of Borsty's combo | files, player | buff 9648; S205, 2025-09-27 |
+| Its versions: 5358 5898% for 4213% a hit, 5372 6528% x3, 4042 4214% for 3571% a hit | files | ways in that ask for the buff |
+| Flow: Bombardment stands between Flow: Deathstrike and Combo: Venom Fang | player | S205, 2025-09-27 |
+
+**C**, Borsty, S205, 2025-09-27, by name: Prime: Crimson Fang, Flow: Deathstrike, Flow: Bombardment, Combo: Venom Fang, Combo: Final Blow, 5357 Prime: Roaring Tiger, 5358 Prime: Wolf's Fang, 4042 Wolf's Explosive Fangs, Prime: Rampaging Predator, 5372 Heart and Soul, Prime: Rage Hammer, Prime: Adamantine, Flow: Savage Fang, Prime: Crimson Fang, Flow: Deathstrike, Flow: Bombardment, Combo: Venom Fang, Combo: Final Blow, Prime: Somersault, Prime: Skull Crusher, 2481 Crouching Wolf, and again.
+
+The combos of this page scored again with the app of 2026-12-27: A 15.18 s, 34 311 %/s (2 breaks); B 11.98 s, 43 224 %/s (2 breaks); Ours 15.18 s, 45 150 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
+
+Missing: what Roaring Tiger gains with 3 shards (question 45). 5368 has no time in our data.
 
 ## Open questions
 
