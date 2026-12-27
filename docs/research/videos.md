@@ -165,6 +165,8 @@ so each one stays here, also after its numbers are replaced. The source ids are 
 | Borsty | <https://www.youtube.com/@Borstynator> | [BDO Wukong PvE COMBO & ADDONS](https://www.youtube.com/watch?v=fTqO3uRRzXw) (S206) | 2025-10-08 | A combo of wukong in keys | `wukong-ascension/mechanics.md` |
 | Borsty | <https://www.youtube.com/@Borstynator> | [BDO Hashashin Awakening PvE COMBO & ADDONS](https://www.youtube.com/watch?v=qh6wswQSiAA) (S207) | 2025-09-23 | A combo of hashashin-awakening in keys, with the change of weapon | `hashashin-awakening/mechanics.md` |
 | Borsty | <https://www.youtube.com/@Borstynator> | [BDO Scholar PvE COMBO & ADDONS](https://www.youtube.com/watch?v=inam95FS9v0) (S208) | 2025-10-08 | A combo of scholar in keys | `scholar-ascension/mechanics.md` |
+| Kingkai | <https://www.youtube.com/@KINGKAI102> | [BDO | Drakania Succession | PVE Combo And Addons](https://www.youtube.com/watch?v=-RdQcyKrjzc) (S209) | 2026-02-16 | No text of the combo and no transcript: only its chapters. To be watched for a combo of drakania-succession of 2026 | `drakania-succession/mechanics.md` |
+| Kingkai | <https://www.youtube.com/@KINGKAI102> | [BDO | Drakania Succession Quick PVE Combo And Addons](https://www.youtube.com/watch?v=KIIZgcs0cvw) (S210) | 2025-06-01 | No text and no transcript: chapters on how the ions are built before the fight, and an endless combo | `drakania-succession/mechanics.md` |
 
 ## To analyze
 

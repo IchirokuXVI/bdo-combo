@@ -117,6 +117,7 @@ The first pass of the night of 2026-12-27, one row for each spec, in the order i
 | Hashashin Awakening | done | the owner, files, S207 | nothing to ask. 5598 counts 2640% in the app for 22 080%. |
 | Berserker Awakening | done | files, S139 | nothing. Combo A has two steps that the app does not let follow (1849 after 1829, 1848 after 2739). |
 | Scholar | done | files, S208 | nothing that changes a combo. |
+| Drakania Succession | done | files, the owner, S209, S210 | a combo of 2026 by name: both videos have no text. 6978 has no time, and 6917 counts its plain line (13 688 of 28 452%) in our data. |
 
 ## The first six
 

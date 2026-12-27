@@ -54,6 +54,7 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Hashashin Awakening](#hashashin-awakening) | Sand Twisters | draft, 2026-12-27 |
 | [Berserker Awakening](#berserker-awakening) | Titan Syndrome | draft, 2026-12-27 |
 | [Scholar](#scholar) | alchemic circle | draft, 2026-12-27 |
+| [Drakania Succession](#drakania-succession) | stored ions | draft, 2026-12-27 |
 
 ## Exceptions that hold in one style only
 
@@ -75,8 +76,8 @@ A list of needs, not a design. The shared system is designed once the classes ar
 | no. | need | asked for by | expected |
 |---|---|---|---|
 | N1 | a mark with a time, given by a use off cooldown, by a hit, or by either | Kunoichi S, Musa S, Woosa S, Dosa A, Dark Knight S, Woosa A, Hashashin A | Agent A |
-| N2 | a skill that asks for one or several marks: it does other damage (and may take another time), and it ends them | Kunoichi S, Woosa S, Dosa A, Dark Knight S, Witch S, Hashashin A | |
-| N3 | a level that hits raise, each level with its own time, and what it falls to | Dosa S | Agent A |
+| N2 | a skill that asks for one or several marks: it does other damage (and may take another time), and it ends them | Kunoichi S, Woosa S, Dosa A, Dark Knight S, Witch S, Hashashin A, Drakania S | |
+| N3 | a level that hits raise, each level with its own time, and what it falls to | Dosa S, Drakania S | Agent A |
 | N4 | a use on cooldown, with its own damage: free, or only with a mark. It does not start the cooldown again. A skill whose damage on cooldown is not known is not offered | Kunoichi S, only for the release of 4664, Ninja S, Musa S, Witch S, Sage A, Shai | |
 | N5 | extra hits that come by themselves when something with its own cooldown is ready | Musa S | |
 | N6 | a class buff toggle that also sets a state | Agent A, Agent S |  and S |
@@ -84,9 +85,9 @@ A list of needs, not a design. The shared system is designed once the classes ar
 | N8 | a form: which skills it allows, what switches it, a buff while in it | Drakania A, Seraph, Nova A, Deadeye, Striker A, Maegu A, Striker S, Wukong | |
 | N9 | a skill that repeats the damage of the one before it | Agent A, Guardian S | |
 | N10 | a pick made before the fight that changes damage | Agent S, Seraph, Witch S, Wizard S, Wukong | Agent A and S |
-| N11 | what is up at the first step, and what a loop carries into its next pass | Kunoichi S, Musa S, Drakania A, Berserker S, Woosa S, Dosa A, Dark Knight S, Nova A, Wizard S, Sorceress S, Mystic A, Deadeye, Nova S, Sorceress A, Striker A, Maegu A, Striker S, Wukong, Dosa S | all with a state |
-| N12 | the search tells combos apart by their state, and keeps one that is still building it | Kunoichi S, Musa S, Drakania A, Seraph, Dosa A, Nova A, Deadeye, Maegu A | all with a state |
-| N13 | the builder says why a skill does its lower damage, or cannot be used | Kunoichi S, Musa S, Drakania A, Seraph, Nova A | all; drawn and approved before it is built |
+| N11 | what is up at the first step, and what a loop carries into its next pass | Kunoichi S, Musa S, Drakania A, Berserker S, Woosa S, Dosa A, Dark Knight S, Nova A, Wizard S, Sorceress S, Mystic A, Deadeye, Nova S, Sorceress A, Striker A, Maegu A, Striker S, Wukong, Dosa S, Drakania S | all with a state |
+| N12 | the search tells combos apart by their state, and keeps one that is still building it | Kunoichi S, Musa S, Drakania A, Seraph, Dosa A, Nova A, Deadeye, Maegu A, Drakania S | all with a state |
+| N13 | the builder says why a skill does its lower damage, or cannot be used | Kunoichi S, Musa S, Drakania A, Seraph, Nova A, Drakania S | all; drawn and approved before it is built |
 | N14 | a skill that nothing starts from standing is not the first of a combo and does not come after a wait | Kunoichi S (3114), Ninja S, Musa S, Agent A, Agent S, Drakania A, Witch A, Maegu S, Guardian A, Guardian S, Seraph, Berserker S, Woosa S, Dosa A, Dark Knight S, Witch S, Woosa A, Shai, Sorceress A | flows of every class |
 | N15 | a movement skill with no damage as a step: its time, which skills it can cut short and after how many hits, and which follow it | Kunoichi S (920), Woosa S, Sage A | most classes |
 | N16 | a skill cannot follow another while a skill with the same keys is looked at first and can be used: that one comes out. On cooldown it still does when the game lets it be used then (N4). Not when the player has locked it | Kunoichi S (4643 and 3114), Ninja S | every class: the client has the order for each piece |
@@ -1111,6 +1112,29 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/scholar-ascen
 **Needs**: none.
 
 **Check**: a skill of 10 critical hits gains 300 of damage at most.
+
+## Drakania Succession
+
+Status: draft, not accepted. Page: [mechanics.md](../docs/research/drakania-succession/mechanics.md).
+
+**Rule**
+
+| | |
+|---|---|
+| Ions | a counter of 0 to 18 |
+| Give | 6921, 6923 9; 6919, 7046 6; 7067, 6911 3 |
+| Take 3 each, for the full charge at once | 6900 14 975% x2, 6917 14 226% x2, 6980 13 359% x2, 6904, 6908, 6981 |
+| Fewer than 3 | the plain line: 6900 7194% x2, 6917 6844% x2, 6980 7070% x2 |
+
+**Simplification**: none for the count: six skills spend 18 a pass and the givers give 9 + 9 + 6 + 6 at most, so a combo without them runs dry. A loop that uses 6921 and 6923 once each pays for all six.
+
+**Data to add**: both lines and both times of the six skills, and the ions of the six givers.
+
+**At the start**: 18 ions.
+
+**Needs**: N2, N3, N11, N12, N13.
+
+**Check**: 18 ions, the six skills once each: 0 left, all charged. 6921 and 6923 then give 18 again.
 
 ## Open questions
 
