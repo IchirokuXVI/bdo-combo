@@ -680,7 +680,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/sage-awakenin
 | the state is not kept: the time of a step is the one of the way from the skill before | that is where the client keeps the faster starts, and no combo leaves the state |
 | Reset (600 s) is left out | once in 10 minutes |
 
-**Data to add**: none.
+**Data to add**: the second set of attacks of 6323.
 
 **At the start**: nothing.
 

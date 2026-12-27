@@ -82,6 +82,28 @@ The combos of this page scored again with the app of 2026-12-27: A 15.09 s, 50 3
 
 Missing: how much faster a skill is after Bolt or Lightning Surge: the files show no number for it and no source gives one (old question 27).
 
+## Third look, 2026-12-27
+
+The class sheets with their formulas and notes (S71), the official patch notes (S231), BDO Class Hub (S232) and guides. "Sheet" and "player" are claims of
+players, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| Overcharged comes from using 6338 Bolt or Impaling Flash right after a lightning skill. The next skill comes out faster, with an extra effect, and uses it up; the next link gives it again | player | S253, in Japanese. It fits the tooltip of 6338 ("Using this skill after other skills will Overcharge it") |
+| No source says how much faster | nothing found | S231, S71, S232, S243, S246, S247, S253 read for it |
+| Skills comboed out of a skill used on cooldown do not get Overcharged | tooltip; files | 6336; `SAGE_AWAKEN_MECHANISM_COOL` |
+| On cooldown: 6336 Shock Relay 60%, 6332 Lightning Surge 100% of 5184% x2 at 70% | sheet | S71, by diego77b |
+| 6309 Spear Bolt and 6330 Aftershock: 2699% a hit, x1.15 and x1.3 with what stands before them | sheet | S71 |
+| Critical rate +30% and +50% of two skills do not add up; nor All AP +20 and +30. The highest counts | sheet | S71 |
+| 6323 Upsurge goes on into a second set of attacks: 51 945% where the app has 31 167% | files | [class-data-figures.md](../class-data-figures.md) |
+| 6307 Reset makes all skills ready; each of many skills takes 3 or 6 s off its 600 s | player; Frame Atlas | S246; S28 |
+
+**F**, patek, S254, 2026-02-08, keys: RMB, W + F, SPACE, S + F, S + RMB held, F, S + LMB, Shift + X held, Shift + RMB held, W + F, SPACE, RMB, Shift + F, and again.
+
+**In the app**: right in damage but for Upsurge; the time of a step after Bolt may be a little long. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+
+Still missing: how much faster a skill is when Overcharged (question 27). It can only be read from footage frame by frame or tested.
+
 ## Open questions
 
 - How much faster a skill is when Overcharged.

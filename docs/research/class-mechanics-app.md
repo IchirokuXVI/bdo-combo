@@ -43,6 +43,9 @@ because of a state. That is what most rows below come down to.
 | Nova Awakening | Accel: 7 skills change to another version | no | N8, N12, N13 | both versions' damage (S71) |
 |  | Star's Breath fills the bar | no | N3, only if Accel is not counted as always on | each skill's gain (S231). Two skills and Fuse Gravity bring back most of it |
 |  | All AP +40 of En Garde | partly | N6 | 30 s of 30 |
+| Sage Awakening | Overcharged | partly | the time of a step after Bolt | it changes no damage; one skill uses it up (S253) |
+|  | Bolt and three attacks on cooldown | no | N4, N15 | 60 and 70% (S71) |
+|  | Two buffs of the same kind | partly | the highest one counts, not the sum | S71. To be checked against `gameMethod.ts` when built |
 <!-- rows -->
 
 ## What is missing, the most asked for first

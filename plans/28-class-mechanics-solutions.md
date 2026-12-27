@@ -100,7 +100,7 @@ mechanic (plan 25 lists 7, not 8) still have none. Figures to put right are in
 | Witch Succession | done | S71, S186, S187, files | nothing for the mechanic. The damage of 4989 Meteor Shower: Focus and 4950 Blizzard: Storm (the app counts 0), and the time of 4964. |
 | Woosa Awakening | third look | S71, S188, files, S231, S232, S251, S252 | nothing that keeps it from being built. How many flowers stand before a pull is the player's matter. |
 | Nova Awakening | third look | S71, S189, files, S231, S232, S250 | nothing that keeps it from being built. |
-| Sage Awakening | done | S120, S152, S190, files | how much faster a skill is after Bolt or Lightning Surge: the files show no number for it and no source gives one (old question 27). |
+| Sage Awakening | third look | S120, S152, S190, files, S231, S232, S243, S246, S247, S253, S254 | how much faster a skill is when Overcharged (question 27). It can only be read from footage frame by frame or tested. |
 | Wizard Succession | done | S71, S191, S192, files | nothing. |
 | Warrior Awakening | done | S134, S135, S193, files | nothing that changes damage. |
 | Sorceress Succession | done | files, S194 | the damage of 4603 and 4840 with a shard. In our data 4604, 4840 and 1209 have no time or count nothing, and 4579, 4593, 4576, 4572 and 1356 differ from their tooltip: to check. |
