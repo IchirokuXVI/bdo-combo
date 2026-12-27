@@ -222,6 +222,7 @@ Every video, used or waiting, with its creator's channel: [`videos.md`](videos.m
 | S205 | "BDO Striker Succ PvE COMBO & ADDONS" | Borsty | Published 2025-09-27; read 2026-12-27 | E | https://www.youtube.com/watch?v=7270iG1wrHM | A combo of striker-succession by name. Description and transcript where there is one; footage not watched |
 | S206 | "BDO Wukong PvE COMBO & ADDONS" | Borsty | Published 2025-10-08; read 2026-12-27 | E | https://www.youtube.com/watch?v=fTqO3uRRzXw | A combo of wukong in keys. Description and transcript where there is one; footage not watched |
 | S207 | "BDO Hashashin Awakening PvE COMBO & ADDONS" | Borsty | Published 2025-09-23; read 2026-12-27 | E | https://www.youtube.com/watch?v=qh6wswQSiAA | A combo of hashashin-awakening in keys, with the change of weapon. Description and transcript where there is one; footage not watched |
+| S208 | "BDO Scholar PvE COMBO & ADDONS" | Borsty | Published 2025-10-08; read 2026-12-27 | E | https://www.youtube.com/watch?v=inam95FS9v0 | A combo of scholar in keys. Description and transcript where there is one; footage not watched |
 
 ## Opened and not used
 

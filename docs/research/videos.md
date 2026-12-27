@@ -164,6 +164,7 @@ so each one stays here, also after its numbers are replaced. The source ids are 
 | Borsty | <https://www.youtube.com/@Borstynator> | [BDO Striker Succ PvE COMBO & ADDONS](https://www.youtube.com/watch?v=7270iG1wrHM) (S205) | 2025-09-27 | A combo of striker-succession by name | `striker-succession/mechanics.md` |
 | Borsty | <https://www.youtube.com/@Borstynator> | [BDO Wukong PvE COMBO & ADDONS](https://www.youtube.com/watch?v=fTqO3uRRzXw) (S206) | 2025-10-08 | A combo of wukong in keys | `wukong-ascension/mechanics.md` |
 | Borsty | <https://www.youtube.com/@Borstynator> | [BDO Hashashin Awakening PvE COMBO & ADDONS](https://www.youtube.com/watch?v=qh6wswQSiAA) (S207) | 2025-09-23 | A combo of hashashin-awakening in keys, with the change of weapon | `hashashin-awakening/mechanics.md` |
+| Borsty | <https://www.youtube.com/@Borstynator> | [BDO Scholar PvE COMBO & ADDONS](https://www.youtube.com/watch?v=inam95FS9v0) (S208) | 2025-10-08 | A combo of scholar in keys | `scholar-ascension/mechanics.md` |
 
 ## To analyze
 

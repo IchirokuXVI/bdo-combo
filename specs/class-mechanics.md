@@ -53,6 +53,7 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Dosa Succession](#dosa-succession) | Fog, Warriors of Fog | draft, 2026-12-27 |
 | [Hashashin Awakening](#hashashin-awakening) | Sand Twisters | draft, 2026-12-27 |
 | [Berserker Awakening](#berserker-awakening) | Titan Syndrome | draft, 2026-12-27 |
+| [Scholar](#scholar) | alchemic circle | draft, 2026-12-27 |
 
 ## Exceptions that hold in one style only
 
@@ -1094,6 +1095,22 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/berserker-awa
 **Needs**: none of its own.
 
 **Check**: no combo of the page changes.
+
+## Scholar
+
+Status: draft, not accepted. Page: [mechanics.md](../docs/research/scholar-ascension/mechanics.md).
+
+**Rule**: a circle gives 30 fixed damage on critical hits for 10 s. The two weapons only decide what can follow, which the app already knows.
+
+**Simplification**: left out. It is on for the whole combo and the same for every critical hit, so it can only favour skills with many small hits, and by little.
+
+**Data to add**: none.
+
+**At the start**: nothing.
+
+**Needs**: none.
+
+**Check**: a skill of 10 critical hits gains 300 of damage at most.
 
 ## Open questions
 
