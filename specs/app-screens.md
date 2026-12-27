@@ -25,7 +25,7 @@ screen needs. Where a mock and a decision disagree, the decision wins.
 | Layout on the full screen | The layout and the play controls; the only way to see it on a phone. Also opened from a layout's card, with no play controls | 0013, 0017, 0054 |
 | Library (saved items) | What the user saved for one class; Class field in the header, filter by character; apply layout; create a new layout or combo; the state of the copy in the game's folder; Characters and Backups; the layouts saved in the game | 0012, 0032, 0033, 0034, 0054, 0069 |
 | Combo builder | Build a combo or edit an existing one, for any class; Combo, Parameters and Generator tabs; suggestions of what to add next; whole combos made from a few settings | 0013, 0016, 0039, 0040, 0053, 0058, 0059, 0060, 0064, 0066 |
-| Skills | Every skill of a class: damage, effects, frames, cancels, pieces and buffs, with the values we changed marked; and a page with all our changes. See "Skills" | 0047, 0048, 0049, 0056 |
+| Skills | Every skill of a class: damage, effects, frames, cancels, pieces and buffs, with the values we changed marked; and a page with every value that is not from the game's files. See "Skills" | 0047, 0048, 0049, 0056, 0078 |
 
 | Dialog | Asks |
 |---|---|
@@ -67,7 +67,7 @@ and its link say "Saved", its address stays `#/library`.
 | A mouse in a window as narrow as a phone | a click on the name opens the menu, as a tap does; pointing at it does not. Agent, 2026-12-24, from the build |
 | Way back from a saved item | "Back to Saved". "Save to Library" and the other texts keep "Library": Saved is in it |
 | Current section, combo pages | a ready-made combo or layout: Library, with Browse marked in the menu. A saved one: Library, with Saved marked |
-| Current section, "Our changes" | Skills. The page opens from the button on Skills, not from the navbar |
+| Current section, "Other sources" | Skills. The page opens from the button on Skills, not from the navbar |
 | Generator | its address is `#/builder/generator`, the Generator tab of the combo builder, as Parameters |
 | Combo, Parameters and Generator | also tabs inside the combo builder |
 
@@ -1082,11 +1082,12 @@ the mocks are examples; the app reads the real ones from the data files.
 | A cancel has its first frame, the hits landed by then, the frame after all hits, the start of the next skill, and its condition. A condition we cannot judge begins with "Not sure" | tabs |
 | Frames count 60 a second and are called estimated: they come from the files, not from footage | skill |
 | A changed value shows ours, the pencil, and "Read automatically: <value>" under it. A box under the figures says what was changed, why, both values and the source | skill |
+| A skill whose damage is in part from a class sheet has the same: ours, "Read automatically", and a box "From a class sheet: Spirit Arrows" with why, both values and the link. The combo builder says nothing of it ([decision 0076](decisions/0076-figures-only-a-class-sheet-has.md)). Owner, 2026-12-27 | skill |
 | A skill we left out shows why, the source, and a table beside the skill the app uses in its place. That skill has a line that links back. The Skills page is the one place that shows it: no combo or layout offers it. Owner, 2026-12-24 | skill |
-| "See our 4 changes" beside the title opens "Our changes": the changed values, then the skills left out, over all classes. The number is that of the entries of `overrides.json`, so of all classes; with none there is no button. Each part has a line of its own: "Values we corrected by hand, beside what was read." and "Skills that are still present in the game files but cannot be used anymore." A part with nothing in it does not show. "Back to skills" returns to the class and skill that were open | Skills, Our changes |
+| "Values from other sources" beside the title opens "Other sources", over all classes ([decision 0078](decisions/0078-values-from-other-sources.md)): the skills with a value of ours, the skills left out, the HP of monsters, and what other sites give or we chose as a whole. A part with no row is not there. Owner, 2026-12-27 | Skills, "Other sources" |
 | The texts never blame the game. For a changed value they say that the automatic reading did not work out how the skill behaves, and that we corrected it by hand. For a skill left out, only: "This skill is still present in the game files but it cannot be used anymore." What the app uses in its place is beside it, not in that text. Owner, 2026-12-24 | every text on a change |
 | When the tooltip and the files disagree, the skill still shows everything, with a short message that says what does not fit. When the files give more hits than the tooltip lists, the files count. Owner, 2026-12-24 | skill |
-| On a phone the list, the skill and "Our changes" are three pages. The cancels are rows, not a table, and each change is a list of labels and values | phone |
+| On a phone the list, the skill and "Other sources" are three pages. The cancels are rows, not a table, and each row of "Other sources" is a list of labels and values | phone |
 | Loading, failed, nothing found, no frames, a value we added, no cancels: the texts of mock 94 | Skills |
 
 Where each value comes from, and what the mocks do not say. Agent, 2026-12-24.
@@ -1096,8 +1097,9 @@ works it all out.
 
 | Detail | Rule |
 |---|---|
-| Address | `#/skills?class=Hashashin&spec=Succession&skill=5493`, and `#/skills/changes`. With no class: the first of the app's class list. With no skill, or one the class does not have: the first of the list on a computer, the list on a phone. Another skill is a step for Back, another class is not |
+| Address | `#/skills?class=Hashashin&spec=Succession&skill=5493`, and `#/skills/other-sources`. With no class: the first of the app's class list. With no skill, or one the class does not have: the first of the list on a computer, the list on a phone. Another skill is a step for Back, another class is not |
 | Damage, hits | the sum over `damage`; "both hits" for two. The row of the list has the same damage |
+| Hits a Succession passive adds | they count in the damage and the hits of the figures and of the row, as in the combo builder: 92,521% in 39 hits for Prime: Razor Wind IV. Those of the route the figures are of; with several starts that have the tooltip's hits, the best. One that needs a condition nobody could judge is left out. They are not in the table of hits nor in the timeline: under the table, "Not in the table: 26 hits of 953% from Succession: Feathers of Lemoria." for the start shown. Owner, 2026-12-27 |
 | More hits in the files than the tooltip lists | the route with the most attacks, the first of those (the starts, then the key held), has more than the sum over `damage`, and they do more damage: the damage and the hits of the figures and of the row are those of these attacks ([dps-method.md](dps-method.md), "A class from the game's files"). A message under the figures gives both numbers, in one of the two forms below. Not when `damage` is our own value |
 | That message, when the files have the `tooltip_hits` (a line stands for several attacks) | "The tooltip and the files do not agree." and, for Absolute: Splashin' Around, "The tooltip gives 12,798% in 6 hits; the hits read from the files add up to 17,064% in 8 with the key held. The figures above are from the files." "Hits in the tooltip" then reads "6, the files have 8" |
 | That message, for any other (nearly all have a "max" in a damage line) | "The tooltip and the files count the hits differently." and, for Violation III, "The tooltip gives 6,052% in 2 hits, not counting any "max" hits; the hits read from the files add up to 24,208% in 8. The figures above are from the files." "Hits in the tooltip" then reads "2 without any "max", the files have 8" |
@@ -1123,8 +1125,8 @@ works it all out.
 | Cancels from | one row for each start of the other skill, "Key held" included; the count is of different skills |
 | After all hits, with no way out there | a dash |
 | Conditions | "Not sure: only while <skill> is not learned", "needs Black Spirit's Rage", "needs stamina"; any other: "needs something we could not read". A cancel that needs several names them all, with a comma between |
-| A source | `user, <date>` reads "Our test in the game, <date>"; a link reads "Patch notes, read <date>" |
-| Not shown | `form`, `summons`, `passive_hits`, and the stronger `versions` of Wukong's skills: no mock draws them |
+| A source | `user, <date>` reads "Tested in-game by Ichiroku, <date>". A link is named by what it is, with who made it and its date: "Video by Kslpx, 2026-09-09", "Class sheet by Netherax, read <date>", "Patch notes, read <date>" |
+| Not shown | `form`, `summons`, and the stronger `versions` of Wukong's skills: no mock draws them |
 
 ## Open questions
 

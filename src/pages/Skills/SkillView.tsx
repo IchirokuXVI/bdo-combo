@@ -126,6 +126,7 @@ export function SkillView({
                   ]}
                   rows={skill.hits.map((hit) => ({ id: String(hit.no), cells: hit }))}
                 />
+                {skill.added && <p className={styles.note}>Not in the table: {skill.added}.</p>}
                 {skill.hitsInDoubt && (
                   <Message kind="information" title="The damage of each hit may be wrong.">
                     The hits of this skill as read do not add up to the damage of the tooltip.

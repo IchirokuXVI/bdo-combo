@@ -50,6 +50,7 @@ In a script:
 """
 import json
 import os
+import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -446,6 +447,9 @@ def monster_hp_problems():
         where = f"{at}: {m['zone']}, {m['name']}"
         if not m.get('one') or not m['hp'] > 0:
             out.append(f'{where}: needs one, and an hp over 0')
+        # The page "Other sources" of the app shows them. A test in the game: "user, <date>".
+        if not m.get('sources') or not all(re.match(r'^(https://\S+, by .+|user), \d{4}-\d\d-\d\d$', s) for s in m['sources']):
+            out.append(f'{where}: needs sources, each "<link>, by <creator>, <date>" or "user, <date>"')
         if (m['zone'], m['name']) in seen:
             out.append(f'{where}: there twice')
         seen.add((m['zone'], m['name']))
