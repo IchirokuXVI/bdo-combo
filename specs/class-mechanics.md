@@ -59,6 +59,7 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Archer](#archer) | Watcher, Breath of the Spirit | draft, 2026-12-27 |
 | [Ninja Awakening](#ninja-awakening) | Asura, stances | draft, 2026-12-27 |
 | [Warrior Succession](#warrior-succession) | none that matters: Warrior's Spirit is always on | draft, 2026-12-27 |
+| [Maehwa Succession](#maehwa-succession) | Red Petals and Red Blade, Tiger Blade | draft, 2026-12-27 |
 
 ## Exceptions that hold in one style only
 
@@ -86,10 +87,10 @@ A list of needs, not a design. The shared system is designed once the classes ar
 | N5 | extra hits that come by themselves when something with its own cooldown is ready | Musa S | |
 | N6 | a class buff toggle that also sets a state | Agent A, Agent S |  and S |
 | N7 | more hits of a skill while a state is on | Agent S, Berserker S, Woosa A, Striker A | |
-| N8 | a form: which skills it allows, what switches it, a buff while in it | Drakania A, Seraph, Nova A, Deadeye, Striker A, Maegu A, Striker S, Wukong | |
+| N8 | a form: which skills it allows, what switches it, a buff while in it | Drakania A, Seraph, Nova A, Deadeye, Striker A, Maegu A, Striker S, Wukong, Maehwa S | |
 | N9 | a skill that repeats the damage of the one before it | Agent A, Guardian S | |
 | N10 | a pick made before the fight that changes damage | Agent S, Seraph, Witch S, Wizard S, Wukong | Agent A and S |
-| N11 | what is up at the first step, and what a loop carries into its next pass | Kunoichi S, Musa S, Drakania A, Berserker S, Woosa S, Dosa A, Dark Knight S, Nova A, Wizard S, Sorceress S, Mystic A, Deadeye, Nova S, Sorceress A, Striker A, Maegu A, Striker S, Wukong, Dosa S, Drakania S, Mystic S | all with a state |
+| N11 | what is up at the first step, and what a loop carries into its next pass | Kunoichi S, Musa S, Drakania A, Berserker S, Woosa S, Dosa A, Dark Knight S, Nova A, Wizard S, Sorceress S, Mystic A, Deadeye, Nova S, Sorceress A, Striker A, Maegu A, Striker S, Wukong, Dosa S, Drakania S, Mystic S, Maehwa S | all with a state |
 | N12 | the search tells combos apart by their state, and keeps one that is still building it | Kunoichi S, Musa S, Drakania A, Seraph, Dosa A, Nova A, Deadeye, Maegu A, Drakania S, Mystic S | all with a state |
 | N13 | the builder says why a skill does its lower damage, or cannot be used | Kunoichi S, Musa S, Drakania A, Seraph, Nova A, Drakania S, Mystic S | all; drawn and approved before it is built |
 | N14 | a skill that nothing starts from standing is not the first of a combo and does not come after a wait | Kunoichi S (3114), Ninja S, Musa S, Agent A, Agent S, Drakania A, Witch A, Maegu S, Guardian A, Guardian S, Seraph, Berserker S, Woosa S, Dosa A, Dark Knight S, Witch S, Woosa A, Shai, Sorceress A | flows of every class |
@@ -1209,6 +1210,28 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/warrior-succe
 **Needs**: none.
 
 **Check**: Prime: Forward Slash 5049 + 3032 = 8081%, as the app counts.
+
+## Maehwa Succession
+
+Status: draft, not accepted. Page: [mechanics.md](../docs/research/maehwa-succession/mechanics.md).
+
+**Rule**
+
+| | |
+|---|---|
+| Petals | 0 to 3; 4687, 4177 and Chase give them |
+| Red Blade | the third petal starts it, 30 s; 4687 and 4177 start its time again |
+| With it | Prime: Carver, Divider, Decapitation, Red Moon and Blooming do their second set of attacks, and Carver is much faster |
+
+**Simplification**: Red Blade is always on: a buff of 30 s that its skills renew (the owner, 2026-12-26). Only the second set of attacks counts. Tiger Blade (150 s) and Blade of Maehwa (180 s) are left out.
+
+**Data to add**: damage and **time** of the second set for the five skills. The time matters as much: 4674 ends about 55 frames sooner.
+
+**At the start**: Red Blade is on: two dashes and S+LMB before the fight (S142, a player).
+
+**Needs**: N8, N11.
+
+**Check**: 4687 once in 30 s keeps it on: no pass of a combo is longer than 14 s here.
 
 ## Open questions
 
