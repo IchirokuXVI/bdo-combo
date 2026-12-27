@@ -8,7 +8,10 @@ and copies the icons those skills use to
     docs/research/ui-layout/icons/skills/<icon>.webp
 Shape and rules: specs/research-data-files.md, "skill-tooltips.json". It
 takes only what a kept page shows; it downloads nothing and computes no
-total. A value the page does not give is left out.
+total. A value the page does not give is left out. For an icon the site does
+not have it gives an empty box: that is no icon, and a version then takes the
+icon of the skill it is a version of. The game has no file for those icons
+either (client 3561, 2026-12-27).
 
 What it reads:
     docs/research/classes.md, docs/research/skill-classes.json
@@ -45,6 +48,7 @@ Run, from any folder (standard library only):
 """
 import argparse
 import datetime
+import hashlib
 import json
 import os
 import re
@@ -58,6 +62,8 @@ from skill_classes import DEFAULT_LISTS, DEFAULT_OUT as SKILL_CLASSES, ROOT, cla
 RESEARCH = os.path.join(ROOT, 'docs', 'research')
 ICONS = os.path.join(RESEARCH, 'ui-layout', 'icons', 'skills')
 FILE_NAME = 'skill-tooltips.json'
+# The site's empty box, by its MD5.
+EMPTY_BOX = 'f0dc39c58c77e2212f965e918c1c2023'
 REGION = 'NA/EU'
 SOURCE = 'S04'
 SUCCESSION_NAMES = ('Prime:', 'Succession:')
@@ -232,6 +238,23 @@ def icon_stem(tip):
     return os.path.splitext(os.path.basename(tip['icon']))[0] if tip.get('icon') else None
 
 
+def is_empty_box(path):
+    """Whether the picture is the empty box the site gives for an icon it does not have."""
+    with open(path, 'rb') as fh:
+        return hashlib.md5(fh.read()).hexdigest() == EMPTY_BOX
+
+
+def icon_of(skill, tips, lists):
+    """(stem, source path) of the skill's icon, or of the one it is a version of; (None, None) with none."""
+    for no in [skill['no']] + skill.get('base', []):
+        tip = tips.get(no)
+        stem = icon_stem(tip) if tip else None
+        source = os.path.join(lists, *tip['icon'].split('/')) if stem else None
+        if source and kept_as(source, 'icon') and not is_empty_box(source):
+            return stem, source
+    return None, None
+
+
 def build_class(cls, specs, table, tips, lists, date, partial):
     """{spec: file data}, the icons used {stem: source path}, pages not kept."""
     tops, ranks = class_rows(table, cls)
@@ -248,13 +271,9 @@ def build_class(cls, specs, table, tips, lists, date, partial):
             if not tip:
                 no_page.append(s['no'])
                 continue
-            stem = icon_stem(tip)
-            source = os.path.join(lists, *tip['icon'].split('/')) if stem else None
-            if source and kept_as(source, 'icon'):
-                if icons.setdefault(stem, source) != source:
-                    sys.exit('two icons named %s' % stem)
-            else:
-                stem = None
+            stem, source = icon_of(s, tips, lists)
+            if stem and icons.setdefault(stem, source) != source:
+                sys.exit('two icons named %s' % stem)
             skills[str(s['no'])] = entry_of(tip, sorted(ranks.get(s['no'], [])), stem)
             dates.append(date(s['no']))
         checked = max(dates) if dates else None

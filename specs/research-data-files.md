@@ -438,7 +438,7 @@ prints; a field the page does not give is left out.
 |---|---|---|
 | `name` | yes | as the tooltip prints it, with its rank (`Smokescreen V`) |
 | `ranks` | no | the numbers of the lower ranks of the same skill; they show this entry |
-| `icon` | no | the icon's file name without `.webp`, in `docs/research/ui-layout/icons/skills/`, as BDO Codex names it (`pnw_skill_2095`). Ranks and versions that share a picture share the file |
+| `icon` | no | the icon's file name without `.webp`, in `docs/research/ui-layout/icons/skills/`, as BDO Codex names it (`pnw_skill_2095`). Ranks and versions that share a picture share the file. Left out when Codex has only an empty box for it; a version then takes the icon of the skill it is a version of (4976 Prime: Ghost Step III has that of 920) |
 | `cooldown` | no | seconds (`1m 30s` → 90) |
 | `command` | no | the tooltip's key command, line by line, word for word |
 | `input` | no, only with `command` | the usual input, by the rule below |
