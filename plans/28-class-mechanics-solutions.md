@@ -135,6 +135,7 @@ The first pass of the night of 2026-12-27, one row for each spec, in the order i
 | Musa Awakening | done | files, S227 | nothing: still no mechanic. |
 | Kunoichi Awakening | done | the owner, files, S228 | nothing: still no mechanic. |
 | Valkyrie Awakening | done | files, S229 | nothing: still no mechanic. |
+| Valkyrie Succession | done | files, S132, S133 | nothing: still no mechanic. In our data 4220 counts 27 868% for a tooltip of 23 649%, and 4226 38 880% for 46 670%: to check. |
 
 ## The first six
 
