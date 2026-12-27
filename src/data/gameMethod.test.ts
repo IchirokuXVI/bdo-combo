@@ -6,12 +6,13 @@ import hashashinFile from '../../docs/research/hashashin-succession/game-skills.
 import kunoichiFile from '../../docs/research/kunoichi-awakening/game-skills.json'
 import kunoichiSuccessionFile from '../../docs/research/kunoichi-succession/game-skills.json'
 import musaFile from '../../docs/research/musa-succession/game-skills.json'
+import ninjaFile from '../../docs/research/ninja-succession/game-skills.json'
 import novaFile from '../../docs/research/nova-awakening/game-skills.json'
 import sageFile from '../../docs/research/sage-awakening/game-skills.json'
 import sorceressFile from '../../docs/research/sorceress-succession/game-skills.json'
 import tamerFile from '../../docs/research/tamer-awakening/game-skills.json'
 import { methodOptions } from './comboFigures.ts'
-import { buffAdds, scoreCombo, sourceData } from './dpsMethod.ts'
+import { buffAdds, scoreCombo, sourceData, type MethodOptions } from './dpsMethod.ts'
 import { gameSource } from './gameMethod.ts'
 import type { GameSkillsFile } from './gameSkills.ts'
 import { defaultParameters, type SkillAddOn } from './parameters.ts'
@@ -201,6 +202,31 @@ describe('leaving a skill after some of its hits (decision 0067)', () => {
     expect(up('2157:0 2128')).toEqual(['attack_speed:0.1:10'])
     expect(up('3112:0 2079')).toEqual([])
     expect(up('3112 2079')).toEqual(['monster_dp:-20:5'])
+  })
+})
+
+describe('the attack speed of the class buff (decision 0072)', () => {
+  /** The attack speed of the second skill, with these options. */
+  const second = (seq: string, of: ReturnType<typeof data>, options: MethodOptions) =>
+    scoreCombo(own(seq), of, options).steps[1].attackSpeed
+
+  it('counts the higher of the class buff and a skill\'s buff, and adds Black Spirit\'s Rage', () => {
+    // The worked example of 0072. Kunoichi Succession runs at 20% + 10% of
+    // her passives. Absolute: Shadow Slash gives +5%, the class buff +20%:
+    // +20% together, +45% with Black Spirit's Rage.
+    const kunoichi = data(kunoichiSuccessionFile, 'kunoichi-succession')
+    expect(second('3123 ~945', kunoichi, {})).toBeCloseTo(0.35, 9)
+    expect(second('3123 ~945', kunoichi, { classBuff: true })).toBeCloseTo(0.5, 9)
+    expect(second('3123 ~945', kunoichi, { classBuff: true, rage: true })).toBeCloseTo(0.75, 9)
+    // The same with the attack speed of "Used", which has the class buff in it.
+    expect(second('3123 ~945', kunoichi, { classBuff: true, usedAttackSpeed: 50 })).toBeCloseTo(0.5, 9)
+  })
+
+  it('counts a skill\'s buff in full beside a class buff with no attack speed', () => {
+    // Succession Ninja: 20% + 13% of the passives. Shadow Slash gives +15%,
+    // Prime: Malicious Cut no attack speed.
+    const ninja = data(ninjaFile, 'ninja-succession')
+    expect(second('4701 ~4721', ninja, { classBuff: true })).toBeCloseTo(0.48, 9)
   })
 })
 

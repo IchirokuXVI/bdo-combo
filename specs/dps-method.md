@@ -304,7 +304,7 @@ combo apply, `docs/research/damage/buffs.json` for the two toggles
 | The toggles | Up for every step, with no length, start or cooldown |
 | Always on | The user can set any buff as up for the whole combo, in a loop too, even when no skill applies it |
 | Already up at the start | Or up with some seconds left. Not for a loop |
-| Adding up | The same buff from two skills does not add up: the higher counts. Black Spirit's Rage and the class buff add to everything (the class buff's attack speed will change: Open questions) |
+| Adding up | The same buff from two skills does not add up: the higher counts. Black Spirit's Rage and the class buff add to everything, but for one value: the attack speed of the class buff does not add to that of a skill's buff, and the higher counts ([decision 0072](decisions/0072-class-buff-attack-speed-does-not-add.md)) |
 | Loops | A loop is scored in its steady state, each pass starting with the buffs left from the pass before. Its opening (first 10 s) is in the research loop search only, and the app does not show it (owner, 2026-12-22) |
 | Off | No buff gives damage; the damage is then the plain sum of the skills. Attack speed still shortens them, since it is time and not damage. The buffs a combo must keep up are still checked |
 | Not modelled | Heart Aiming's evasion debuff, Blade Spin's down attack buff. Openers have no bonus of their own |
@@ -329,9 +329,13 @@ every figure it shows is for 2220 AP in Hermesia at 63%.
 **Attack speed:**
 
 ```
-attack speed = 0.40 + the highest attack speed buff of a skill that is up
-               + 0.25 with Black Spirit's Rage + the class buff's
+attack speed = 0.40 + max(the highest attack speed buff of a skill that is up, the class buff's)
+               + 0.25 with Black Spirit's Rage
 ```
+
+Worked example ([decision 0072](decisions/0072-class-buff-attack-speed-does-not-add.md)): Kunoichi Succession with the class buff
+(+20%) and Absolute: Shadow Slash (+5%) has +20% of them, +45% with Black
+Spirit's Rage.
 
 Casting speed counts as attack speed everywhere (owner, 2026-12-24;
 [decision 0060](decisions/0060-class-passives-in-a-combo.md), point 3): the
@@ -368,14 +372,14 @@ build chose where the decisions are silent is
 | Critical | `p = min(1, skill crit bonus + critical rate + the class's always-on passives of critical rate + critical rate buffs)`; critical damage = `own + all special attack damage + critical damage buffs + all special buffs` |
 | Special attacks, in place of `back_gain` | `special = 1 + back share × (0.5 + own back + all special + back buffs) + down share × (0.5 + own down + all special + down buffs) + air share × (1.0 + own air + all special + air buffs)`; the gain is `special with the buffs / special without`. A buff of all special attack damage ("all special buffs") adds to the back, down and air buffs alike, and to critical damage ([decision 0070](decisions/0070-what-a-buff-counts-for.md), point 2). A buff that gives only down or air attack damage counts for nothing while the share of those hits is 0%, and is then in no list and never makes a combo "too slow". Shares over 100% together: back counts first, then down, then air |
 | Monster | A zone, or a custom DP with no cap: `net AP = total − (DP − debuffs)` |
-| Attack speed | `level + ticks + the class's own always-on passives (13% for Succession Ninja; [`class-passives.json`](../docs/research/damage/class-passives.json)) + the highest attack speed buff of a skill that is up + the toggles' + 10% while an attack speed add-on is up`. 50% for Succession Ninja with the default ticks, in place of 40% |
+| Attack speed | `level + ticks + the class's own always-on passives (13% for Succession Ninja; [`class-passives.json`](../docs/research/damage/class-passives.json)) + the higher of the class buff's and the highest attack speed buff of a skill that is up + Black Spirit's Rage's + 10% while an attack speed add-on is up`. 50% for Succession Ninja with the default ticks, in place of 40% |
 | Back attack damage | 27% with the default ticks, in place of `back_own` 10% |
 | Values | Zones, items, add-ons and levels: [`parameters.json`](../docs/research/damage/parameters.json). The skills that take add-ons and their tiers: [`addon-skills.json`](../docs/research/damage/addon-skills.json) |
 | Add-ons | One starts when the first hit of its skill lands, and counts for the skills that start after, for the seconds of the skill's tier. A use that lands no hit gives none. Where the data does not say when the hits land (`hits_under`, `summons`, and the footage data of `skills.json`), it starts with the use, when the use counts its damage ([decision 0070](decisions/0070-what-a-buff-counts-for.md), point 1). The same add-on from another skill renews it, with that skill's seconds. Its value adds to the skills' own buff. Carried into the next pass of a loop. One set as always on is up for the whole combo and counts once. |
 | What a use adds with a buff | the combo with that buff of that use, less the same combo without it; the buffs of its other uses stay (`buffAdds` of `dpsMethod.ts`; decision 0070, points 4 and 5). So a buff renewed early counts only from the moment the old one would have ended, and the seconds both cover count for neither use. For attack speed the figure is the change of `%/s`, with the damage beside it. None when the combo breaks, or a loop fails to start again, only with or only without it. The generator does not use it. Shown in the Timeline of the combo builder ([app-screens.md](app-screens.md), "Timeline") |
 | `%/s` | Counts the add-ons as buffs of the combo, always-on ones too. The user's own AP and special attack damage are not in it |
 | Damage | `%/s / 100 × net AP with no buff × special with no buff`, beside `%/s` in the combo builder and on a combo's page, when the user gave both AP and monster. None when the AP is not above the monster's DP |
-| Attack speed needed | Worked out for each combo over the whole percents from 0 to 100 of "Used" (0058, point 12): everything but what the combo's skills and their add-ons give. Highest: the highest at which nothing breaks. Lowest: the lowest from which, up to the highest, nothing breaks and every buff and add-on of the combo's skills is up at each step where it is up at the highest. Too fast: the figures are those at the highest that works |
+| Attack speed needed | Worked out for each combo over the whole percents from 0 to 100 of "Used" (0058, point 12): everything but what the combo's skills and their add-ons give. The class buff's is in it, so a skill's buff then gives only what it has over that. Highest: the highest at which nothing breaks. Lowest: the lowest from which, up to the highest, nothing breaks and every buff and add-on of the combo's skills is up at each step where it is up at the highest. Too fast: the figures are those at the highest that works |
 | Loop | The repeating pass, and the first pass beside it: the same steps scored as a combo that does not loop |
 
 Worked examples at the default stats of 0058, point 7 (2220 AP, critical rate
@@ -414,7 +418,7 @@ above. What differs is below; it follows
 |---|---|
 | Label | every time, and so every figure, is `estimated` (decision 0049). Only Ninja and three first skills of Kunoichi were checked against footage ([`check-ninja.md`](../docs/research/game-files/check-ninja.md)) |
 | Time of a stretch | the rule of [`timing.md`](../docs/research/game-files/timing.md), plain: no hit freeze, no speed change lost to a hit, nothing added per piece. It gives 60ths of a second at the use's attack speed, so `frames` is that time, with no `1.55 / (1 + attack speed)` and no `fixed` |
-| Attack speed | `0.20 + the class's always-on passives of attack and casting speed + the highest attack speed buff of a skill of the combo, or of a passive its skills set off, that is up + the toggles'`. 0.20 is attack speed level 5. The passives are in [`class-passives.json`](../docs/research/damage/class-passives.json) and count by [decision 0060](decisions/0060-class-passives-in-a-combo.md) ("Passives", below). Hashashin: 27%. No crystal or Vell's Heart is assumed: they are not known per class. Casting speed is worth the same as attack speed, from a passive, a skill's buff, Black Spirit's Rage or the class buff; one that gives both counts once. No class and spec has one source of attack speed only and another of casting speed only (`computed` over the 58 `game-skills.json` files, `class-passives.json` and `buffs.json`, 2026-12-24, Black Spirit's Rage left out) |
+| Attack speed | `0.20 + the class's always-on passives of attack and casting speed + the higher of the class buff's and the highest attack speed buff of a skill of the combo, or of a passive its skills set off, that is up + Black Spirit's Rage's`. 0.20 is attack speed level 5. The passives are in [`class-passives.json`](../docs/research/damage/class-passives.json) and count by [decision 0060](decisions/0060-class-passives-in-a-combo.md) ("Passives", below). Hashashin: 27%. No crystal or Vell's Heart is assumed: they are not known per class. Casting speed is worth the same as attack speed, from a passive, a skill's buff, Black Spirit's Rage or the class buff; one that gives both counts once. No class and spec has one source of attack speed only and another of casting speed only (`computed` over the 58 `game-skills.json` files, `class-passives.json` and `buffs.json`, 2026-12-24, Black Spirit's Rage left out) |
 | Which start a use plays | `a`, the start from standing, for the first skill of a combo and after a wait. Else the start that the way out of the skill before leads to. In a loop the first skill of each later pass begins from the way out of the last skill |
 | A use followed by a skill | plays to its way out into that skill: `after_hits` when there is one, else `both`, else `early`. A way out after the last piece takes the time to the end: the frame of the waiting pose is not in the file. This is a step with no number of hits, as every step the user adds |
 | A use left after some of its hits | a step with a number, such as `2157:1` ([decision 0067](decisions/0067-leaving-a-skill-after-some-of-its-hits.md)), plays to the first way out into the next skill at which exactly that many hits have landed: `early`, one of `between`, `both` or `after_hits`. Attacks at most 2 file frames apart land together and have one way out. A number the next skill does not allow counts as no number. The cooldown is the same, and starts with the use, however many hits land. A buff that an attack gives needs that attack; the others need no hit. In the app: `earlyWays` of `src/data/gameMethod.ts` |
@@ -464,7 +468,7 @@ one of them.
 | What counts | `all_ap`, `monster_dp`, `crit_rate`, `crit_damage`, `back_damage`, `down_damage`, `air_damage`, `special_damage`, `attack_speed`, and `casting_speed` as attack speed. Down, air and all special attack damage count as in "Parameters", above. A typed AP buff (`melee_ap`, `ranged_ap`, `magic_ap`) counts for every skill of the class, added to All AP: a ranged AP buff raised a kick, a bow skill and a sword skill alike (owner's test, 2026-12-24, [effects.md](../docs/research/game-files/effects.md), "Which skills a typed AP buff raises"). `accuracy` of a skill's buff gives nothing |
 | One effect | the buffs that give the same value for the same length are one effect, whichever skill applies it. It is named by what it gives: "All AP +20" |
 | When it is applied | at the start of the skill, as above. A buff that an attack gives to monsters (`buffs` of a hit) is applied only when such an attack has landed; one that attacks give only to players (`pvp`) never; any other when the skill is used |
-| Adding up | as above: the highest of the skills' buffs for each value, and the toggles add |
+| Adding up | as above: the highest of the skills' buffs for each value, and the toggles add, except the class buff's attack speed |
 | Black Spirit's Rage | from `buffs.json` only. The buffs of skill 3459 are skipped |
 | Checks, "Already up" | list the effects of the skills in the combo, not every buff of the class |
 
@@ -659,13 +663,6 @@ The whole combo, 21 steps:
 
 ## Open questions
 
-- **Attack speed of the class buff: answered, not built.** It does not add to that of a
-  skill's buff: the biggest counts. Black Spirit's Rage and an add-on do add (the owner,
-  2026-12-26;
-  [decision 0072](decisions/0072-class-buff-attack-speed-does-not-add.md)).
-  The app still adds the class buff, as decision 0055, point 6, says, so a combo with
-  the class buff on and a skill that gives attack speed is too fast. No figure of this
-  file changes: Succession Ninja's class buff gives no attack speed.
 - For a class from the game's files (decision 0057, `proposed`): how the app
   chooses how far a key is held in each combo, in place of the fixed choice
   (`held`) by damage for time; and when a summon's attacks land.

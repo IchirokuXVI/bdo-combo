@@ -891,6 +891,7 @@ export function rulesOf(
   /**
    * One value of every buff that is up: the highest of the skills' buffs,
    * plus each toggle's, plus the add-on's (0053, point 2; 0059, point 5).
+   * Not for attack speed: see `speedOf`.
    */
   const given = (up: ReadonlySet<string>, key: string) =>
     toggles.reduce((sum, toggle) => sum + (toggle[key] ?? 0), ofSkills(up, key)) + ofAddOns(up, key)
@@ -902,18 +903,23 @@ export function rulesOf(
     }
     return -(toggles.reduce((sum, toggle) => sum + (toggle.monster_dp ?? 0), lowest) + ofAddOns(up, 'monster_dp'))
   }
+  // 0072: the attack speed of the class buff and of a skill's buff do not add
+  // up, the higher counts. The class buff is up for every step, so a skill's
+  // buff gives only what it has over it.
+  const ofClassBuff = options.classBuff && data.classBuff ? withOneSpeed(data.classBuff) : {}
+  const speedOfSkills = (up: ReadonlySet<string>) =>
+    Math.max(0, ofSkills(up, 'attack_speed') - (ofClassBuff.attack_speed ?? 0))
   const speedOf = (up: ReadonlySet<string>) => {
     // 0058, points 12 and 14: "Used" has the toggles and an always-on add-on
     // in it; what the combo's skills give comes on top.
     if (options.usedAttackSpeed !== undefined) {
       return exact(
-        options.usedAttackSpeed / 100 +
-          ofSkills(up, 'attack_speed') +
-          ofAddOns(up, 'attack_speed', true),
+        options.usedAttackSpeed / 100 + speedOfSkills(up) + ofAddOns(up, 'attack_speed', true),
       )
     }
-    if (stats) return exact(stats.attackSpeed + source.passives + given(up, 'attack_speed'))
-    return exact(source.attackSpeed + given(up, 'attack_speed'))
+    const own = stats ? stats.attackSpeed + source.passives : source.attackSpeed
+    const ofToggles = toggles.reduce((sum, toggle) => sum + (toggle.attack_speed ?? 0), 0)
+    return exact(own + ofToggles + speedOfSkills(up) + ofAddOns(up, 'attack_speed'))
   }
   /**
    * `special` of 0053, point 1, with the buffs that are up, or with none:
