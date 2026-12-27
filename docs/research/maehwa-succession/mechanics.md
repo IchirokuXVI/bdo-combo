@@ -76,7 +76,7 @@ A and B are from the class sheet (S71); C is a second player, from a video older
 **C**: 4677 Prime: Carver IV, 4680 Prime: Blind Thrust IV, 4687 Prime: Decapitation IV, 4177 Prime: Dragon Bite, 4684 Prime: Red Moon III, 2746 Chaos: Crimson Gust, 4036 Decapitating Dragon, 4185 Prime: Whirlwind Cut, 4682 Prime: Divider III, 1545 Razorblade Corolla.
 The player wrote keys; the numbers are ours, from the keys of `game-skills.json`. "Hold for 2 Skills" is taken as 4687 then 4177, and 4185 then 4682: `unverified`.
 
-**Ours**, the best of the generator at 8 s, "Most damage", default Parameters: 4677 Prime: Carver IV, 4680 Prime: Blind Thrust IV, 1619 Backstab, 4181 Prime: Blind Slash, 4674 Prime: Blooming III, 1545 Razorblade Corolla, 6124 Elvia: Silent Blade's Light, 2746 Chaos: Crimson Gust, 4036 Decapitating Dragon, 4177 Prime: Dragon Bite, 4687 Prime: Decapitation IV, 4689 Prime: Petal Swirl, 3181 Absolute: Roundhouse Kick, 2822 Blooming Step, 4037 Decapitating Cyclone, 4680 Prime: Blind Thrust IV, 1619 Backstab. 7.62 s, 571 101% damage, 74 963 %/s (the same steps scored again on 2026-12-27).
+**Ours**, the best of the generator at 8 s, "Most damage", default Parameters: 4677 Prime: Carver IV, 4680 Prime: Blind Thrust IV, 1619 Backstab, 4181 Prime: Blind Slash, 4674 Prime: Blooming III, 1545 Razorblade Corolla, 6124 Elvia: Silent Blade's Light, 2746 Chaos: Crimson Gust, 4036 Decapitating Dragon, 4177 Prime: Dragon Bite, 4687 Prime: Decapitation IV, 4689 Prime: Petal Swirl, 3181 Absolute: Roundhouse Kick, 2822 Blooming Step, 4037 Decapitating Cyclone, 4680 Prime: Blind Thrust IV, 1619 Backstab. 7.62 s, 571 101% damage, 74 963 %/s (the same steps scored again on 2026-12-27) (the same steps scored again on 2026-12-27).
 
 ## Differences
 
@@ -115,7 +115,7 @@ For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game
 |---|---|---|
 | Red Blade is buff 18634, group 683. The versions with it have pieces of their own | files | pieces with `TWO` that ask for the buff |
 | 4687 with 2 petals or more goes to the version that starts Red Blade | files | `sub resource(4,2,0)`: the third petal is its own |
-| 4674 Prime: Carver ends its last attack at frame 27 to 29 with Red Blade, against 83 without | files | first frame of its third line |
+| 4674 Prime: Blooming ends its last attack at frame 27 to 29 with Red Blade, against 83 without | files | first frame of its third line |
 | Two dashes and S+LMB start the passive before the fight | player | S142, 2025-09-29 |
 | After Shift+Q, Shift+X and Shift+Z are used in turn, each with LMB | player | S142, 2025-09-29 |
 

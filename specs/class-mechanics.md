@@ -49,7 +49,6 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Archer](#archer) | Watcher, Breath of the Spirit | draft, 2026-12-27 |
 | [Ninja Awakening](#ninja-awakening) | Asura, stances | draft, 2026-12-27 |
 | [Warrior Succession](#warrior-succession) | none that matters: Warrior's Spirit is always on | draft, 2026-12-27 |
-| [Maehwa Succession](#maehwa-succession) | Red Petals and Red Blade, Tiger Blade | draft, 2026-12-27 |
 | [Corsair Awakening](#corsair-awakening) | Scallywags, secret weapon | draft, 2026-12-27 |
 | [Sage Succession](#sage-succession) | Overdrive, Reset, Dimensional Power | draft, 2026-12-27 |
 | [Maehwa Awakening](#maehwa-awakening) | General's Might | draft, 2026-12-27 |
@@ -67,6 +66,7 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Mystic Succession](#mystic-succession) | Martial Spirit Shards | draft, 2026-12-27 |
 | [Striker Succession](#striker-succession) | Martial Spirit Shards, Prey Hunt | draft, 2026-12-27 |
 | [Striker Awakening](#striker-awakening) | Martial Spirit Shards, Prey Hunt, Echo Spirit | draft, 2026-12-27 |
+| [Maehwa Succession](#maehwa-succession) | Red Petals and Red Blade, Tiger Blade | draft, 2026-12-27 |
 
 ## Exceptions that hold in one style only
 
@@ -994,28 +994,6 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/warrior-succe
 
 **Check**: Prime: Forward Slash 5049 + 3032 = 8081%, as the app counts.
 
-## Maehwa Succession
-
-Status: draft, not accepted. Page: [mechanics.md](../docs/research/maehwa-succession/mechanics.md).
-
-**Rule**
-
-| | |
-|---|---|
-| Petals | 0 to 3; 4687, 4177 and Chase give them |
-| Red Blade | the third petal starts it, 30 s; 4687 and 4177 start its time again |
-| With it | Prime: Carver, Divider, Decapitation, Red Moon and Blooming do their second set of attacks, and Carver is much faster |
-
-**Simplification**: Red Blade is always on: a buff of 30 s that its skills renew (the owner, 2026-12-26). Only the second set of attacks counts. Tiger Blade (150 s) and Blade of Maehwa (180 s) are left out.
-
-**Data to add**: damage and **time** of the second set for the five skills. The time matters as much: 4674 ends about 55 frames sooner.
-
-**At the start**: Red Blade is on: two dashes and S+LMB before the fight (S142, a player).
-
-**Needs**: N7, N11.
-
-**Check**: 4687 once in 30 s keeps it on: no pass of a combo is longer than 14 s here.
-
 ## Corsair Awakening
 
 Status: draft, not accepted. Page: [mechanics.md](../docs/research/corsair-awakening/mechanics.md).
@@ -1400,6 +1378,28 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/striker-awake
 **Needs**: N7 for Prey Hunt and Echo Spirit, N11.
 
 **Check**: 3040 in Prey Hunt: 2 x 5381 = 10 762%, against 7380% without it.
+
+## Maehwa Succession
+
+Status: draft, not accepted. Page: [mechanics.md](../docs/research/maehwa-succession/mechanics.md).
+
+**Rule**
+
+| | |
+|---|---|
+| Petals | 0 to 3; 4687, 4177 and Chase give them |
+| Red Blade | the third petal starts it, 30 s; 4687 and 4177 start its time again |
+| With it | Prime: Carver, Divider, Decapitation, Red Moon and Blooming do their second set of attacks, and Blooming is much faster |
+
+**Simplification**: Red Blade is always on: a buff of 30 s that its skills renew (the owner, 2026-12-26). Only the second set of attacks counts. Tiger Blade (150 s) and Blade of Maehwa (180 s) are left out.
+
+**Data to add**: damage and **time** of the second set for the five skills. The time matters as much: 4674 ends about 55 frames sooner.
+
+**At the start**: Red Blade is on: two dashes and S+LMB before the fight (S142, a player).
+
+**Needs**: N7, N11.
+
+**Check**: 4687 once in 30 s keeps it on: no pass of a combo is longer than 14 s here.
 
 ## Open questions
 

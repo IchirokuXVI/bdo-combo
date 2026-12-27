@@ -112,7 +112,6 @@ The first pass of the night of 2026-12-27, one row for each spec, in the order i
 | Archer | done | files, S111 | nothing that changes a normal combo. |
 | Ninja Awakening | done | files, S212 | the combo of the video of 2026-09-17, in frames. 2094 counts 25 304% in the app, which is the charged line without its second part (40 454% by the tooltip). |
 | Warrior Succession | done | files, S213 | nothing. |
-| Maehwa Succession | done | the owner, files, S142 | the damage of the second set of attacks for each skill, line by line; the sheet has it in its "Red" rows, whose sums are not always a whole number of hits. |
 | Corsair Awakening | done | the owner, files, S214 | whether calling the Duo again starts its 6 shots again (question 46). 6695 counts 19 394% of 45 256% in our data. |
 | Sage Succession | done | files, S215 | whether Form Recall is used many times in its 5 s; the guide S215 does not do it. |
 | Maehwa Awakening | done | files, S143 | nothing. The page says that 2063 counts 0; it counts 36 492% now, the charged line. |
@@ -137,6 +136,7 @@ The first pass of the night of 2026-12-27, one row for each spec, in the order i
 | Mystic Succession | done | files, S211, S219, S220, S221 | the pieces of each skill, one by one; and whether Crouching Wolf leaves enough for the next spender (question 48). |
 | Striker Succession | done | files, S205 | what Roaring Tiger gains with 3 shards (question 45). 5368 has no time in our data. |
 | Striker Awakening | partly | files, S125, S203, S223 | how much a shard adds (question 33), and how long Echo Spirit stays (question 34). 2481 has no time in our data. |
+| Maehwa Succession | done | the owner, files, S142 | the damage of the second set of attacks for each skill, line by line; the sheet has it in its "Red" rows, whose sums are not always a whole number of hits. |
 
 ## The first six
 
