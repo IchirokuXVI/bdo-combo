@@ -154,6 +154,7 @@ so each one stays here, also after its numbers are replaced. The source ids are 
 | Borsty | <https://www.youtube.com/@Borstynator> | [BDO Mystic Awakening PvE COMBO & ADDONS](https://www.youtube.com/watch?v=ffa1xMu6lYY) (S195) | 2025-09-22 | A combo of mystic-awakening in keys | `mystic-awakening/mechanics.md` |
 | Borsty | <https://www.youtube.com/@Borstynator> | [BDO Dark Knight Awakening PvE COMBO & ADDONS (Check Description)](https://www.youtube.com/watch?v=wCorYh9zR7M) (S196) | 2025-09-24 | A combo of dark-knight-awakening in keys, and which speed buff is no longer needed | `dark-knight-awakening/mechanics.md` |
 | Borsty | <https://www.youtube.com/@Borstynator> | [BDO Deadeye PvE COMBO & ADDONS](https://www.youtube.com/watch?v=8fB17ECFHKU) (S197) | 2025-09-19 | A combo of deadeye in keys | `deadeye-ascension/mechanics.md` |
+| Borsty | <https://www.youtube.com/@Borstynator> | [BDO Ranger Awakening PvE COMBO & ADDONS (check description)](https://www.youtube.com/watch?v=n1d_Zlp46Yg) (S198) | 2025-10-01 | A combo of ranger-awakening in keys | `ranger-awakening/mechanics.md` |
 
 ## To analyze
 

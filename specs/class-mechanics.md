@@ -41,6 +41,7 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Mystic Awakening](#mystic-awakening) | Martial Spirit Shards, Prey Hunt | draft, 2026-12-27 |
 | [Dark Knight Awakening](#dark-knight-awakening) | none that matters: see Dark Knight Succession | draft, 2026-12-27 |
 | [Deadeye](#deadeye) | ammo, Switch 'N Load, Gunslinger's Standoff, Overcharge | draft, 2026-12-27 |
+| [Ranger Awakening](#ranger-awakening) | Seed of Nature | draft, 2026-12-27 |
 
 ## Exceptions that hold in one style only
 
@@ -808,6 +809,27 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/deadeye-ascen
 **Needs**: N8, N11, N12, N19.
 
 **Check**: Bulletstorm, 8990, Bulletstorm: the second one is off cooldown. Bulletstorm, another skill, 8990: it is not.
+
+## Ranger Awakening
+
+Status: draft, not accepted. Page: [mechanics.md](../docs/research/ranger-awakening/mechanics.md).
+
+**Rule**
+
+| | |
+|---|---|
+| Regeneration (1897) | leaves a seed |
+| One of Wailing Wind, Elven Rage, Nature's Tremble, Wind Blade, Vine Knot, Spirit's Haven | the seed grows: 3092% x2, max 2 hits |
+
+**Simplification**: the seed's damage counts once, with 1897 itself. In every known combo one of the six follows, so there is nothing to track.
+
+**Data to add**: the seed counts 4 hits (12 368%), as the sheet does; the app has 2.
+
+**At the start**: nothing.
+
+**Needs**: N2 only if question 25 says that each of the six makes it attack.
+
+**Check**: 1897 then Wind Blade: 3092 x 2 x 2 = 12 368% from the seed, once.
 
 ## Open questions
 

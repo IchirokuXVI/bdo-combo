@@ -212,6 +212,7 @@ Every video, used or waiting, with its creator's channel: [`videos.md`](videos.m
 | S195 | "BDO Mystic Awakening PvE COMBO & ADDONS" | Borsty | Published 2025-09-22; read 2026-12-27 | E | https://www.youtube.com/watch?v=ffa1xMu6lYY | A combo of mystic-awakening in keys. Description and transcript where there is one; footage not watched |
 | S196 | "BDO Dark Knight Awakening PvE COMBO & ADDONS (Check Description)" | Borsty | Published 2025-09-24; read 2026-12-27 | E | https://www.youtube.com/watch?v=wCorYh9zR7M | A combo of dark-knight-awakening in keys, and which speed buff is no longer needed. Description and transcript where there is one; footage not watched |
 | S197 | "BDO Deadeye PvE COMBO & ADDONS" | Borsty | Published 2025-09-19; read 2026-12-27 | E | https://www.youtube.com/watch?v=8fB17ECFHKU | A combo of deadeye in keys. Description and transcript where there is one; footage not watched |
+| S198 | "BDO Ranger Awakening PvE COMBO & ADDONS (check description)" | Borsty | Published 2025-10-01; read 2026-12-27 | E | https://www.youtube.com/watch?v=n1d_Zlp46Yg | A combo of ranger-awakening in keys. Description and transcript where there is one; footage not watched |
 
 ## Opened and not used
 
