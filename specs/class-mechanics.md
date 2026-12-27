@@ -93,10 +93,10 @@ Dosa Succession alone.
 | N1 | something with a time: a mark on the enemy, a buff, or a helper on the ground. A use off cooldown, a hit, or either gives it | Kunoichi S, Musa S, Woosa S, Dosa A, Dark Knight S, Woosa A, Hashashin A, Corsair A, Hashashin S | |
 | N2 | a skill that asks for a mark, for several, or for enough of a counter (N3): it does other damage, may take another time, or sets off an attack of its own, and it uses up what it asked for | Kunoichi S, Woosa S, Dosa A, Dark Knight S, Witch S, Hashashin A, Drakania S, Mystic S, Hashashin S | |
 | N3 | a counter or a level that skills and hits raise: how much each gives, the most it holds, how much a skill takes, and, where it fades, the time of each level and what it falls to | Dosa S, Drakania S, Mystic S | |
-| N4 | a use on cooldown, with its own damage: free, or only with a mark. It does not start the cooldown again. A skill whose damage on cooldown is not known is not offered | Kunoichi S, only for the release of 4664, Ninja S, Musa S, Witch S, Sage A, Shai | |
-| N5 | extra hits that come by themselves when something with its own cooldown is ready | Musa S | |
-| N6 | a class buff toggle that also sets a state | Agent A, Agent S | |
-| N7 | another version of a skill while a state is on: more hits, other damage or another time. The state is a buff, or the skill before it (Maegu A) | Agent S, Berserker S, Woosa A, Striker A, Maegu A, Striker S, Wukong, Maehwa S | |
+| N4 | a use on cooldown, with its own damage: free, or only with a mark. It does not start the cooldown again. A skill whose damage on cooldown is not known is not offered | Kunoichi S, only for the release of 4664, Ninja S, Musa S, Witch S, Sage A, Shai, Agent S, Ranger A, Maehwa S | |
+| N5 | extra hits that come by themselves when something with its own cooldown is ready | Musa S, Corsair A | |
+| N6 | a class buff toggle that also sets a state | Agent A, Agent S, Nova A | |
+| N7 | another version of a skill while a state is on: more hits, other damage or another time. The state is a buff, or the skill before it (Maegu A) | Agent S, Berserker S, Woosa A, Striker A, Maegu A, Striker S, Wukong, Maehwa S, Drakania S, Corsair A | |
 | N8 | a form with its own list of skills: which it allows, what switches it, a buff while in it | Drakania A, Seraph, Nova A, Deadeye | |
 | N9 | a skill that repeats the damage of the one before it | Agent A, Guardian S | |
 | N10 | a pick made before the fight that changes damage | Agent S, Seraph, Witch S, Wizard S, Wukong | |
@@ -109,8 +109,12 @@ Dosa Succession alone.
 | N17 | a class and spec can leave a skill out of one style, in generated combos and in suggestions, while the other styles use it | Kunoichi S (4976 in Low APM) | unknown |
 | N18 | a skill that is tapped or held: the ways out of both, so a combo holds it only as long as it needs ([decision 0057](decisions/0057-scoring-a-class-from-the-game-files.md), point 2). On the Timeline its number of hits shows how long to hold | Kunoichi S (3123), Agent A, Drakania A, Witch A, Guardian A, Guardian S, Berserker S, Witch S | every class |
 | N19 | a cooldown that another skill shortens by some seconds, or ends | Wizard S, Deadeye | |
-| N20 | a skill entered at its second attack: the first one is skipped by the key, or by the skill before | Tamer S | |
-| N21 | a skill used a second time in a row at its full damage, before its cooldown counts; only the use after that is one on cooldown (N4) | Berserker S (5438) | a few classes: `class_second_attacks.py` lists them as AGAIN |
+| N20 | a skill entered at its second attack: the first one is skipped by the key, or by the skill before | Tamer S, Sorceress S, Mystic S, Drakania A | |
+| N21 | a skill used a second time in a row at its full damage, before its cooldown counts; only the use after that is one on cooldown (N4) | Berserker S (5438), Tamer A (2555) | a few classes: `class_second_attacks.py` lists them as AGAIN |
+
+**What the app can count today**, and which class waits for what, is in
+[class-mechanics-app.md](../docs/research/class-mechanics-app.md). Known shares of damage on cooldown are in
+[use-on-cooldown.md](../docs/research/damage/use-on-cooldown.md): the client's files have none.
 
 **N4, which skills.** The game's skill table says which skills can be used on cooldown
 (`usable_in_cooldown`, read by `game_files_tables.py`, not in `game-skills.json` yet). It

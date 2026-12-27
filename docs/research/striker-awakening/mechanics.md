@@ -132,7 +132,7 @@ players, not tested by us.
 | The amount is in no source: not in the tooltips, the official notes, the sheet, Frame Atlas or any guide read. The bonus was moved to these skills on 2025-04-24 | nothing found | S231, S71, S28, S235, S236, S253, S270 |
 | Prey Hunt needs 3 shards: attack speed +20%, 20 s by S235 and 30 s by our data. In a loop it is kept up always | player | S235 |
 | Under Prey Hunt the strongest are Wolf's Fang, Wolf's Explosive Fangs and Heart and Soul | player | S235 |
-| 6574 Endless Fight takes no shard since 2026-07-16; it comes only out of Fallout or a quick slot. Fallout, Endless Fight, Autumn Blaze is a fixed chain | official; sheet | S231; S71 |
+| 2560 Endless Fight takes no shard since 2026-07-16; it comes only out of Fallout or a quick slot. Fallout, Endless Fight, Autumn Blaze is a fixed chain | official; sheet | S231; S71 |
 | 2576 Spiral Cannon has a second attack: 15 946% where the app has 10 146%; 4042 with its last blow 31 140%, app 14 284% | files; sheet | [class-data-figures.md](../class-data-figures.md) |
 
 **D**, YuskeCodex, S236, 2026-12-20, keys: S + LMB, Shift + LMB, Shift + F, S + F, F, S + RMB, W + F, F, Shift + RMB, SPACE, S + LMB + RMB, LMB, S + F.

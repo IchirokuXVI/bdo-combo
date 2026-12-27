@@ -86,8 +86,36 @@ because of a state. That is what most rows below come down to.
 |  | Echo twice | no | N21 | 32 302% (files) |
 | Tamer Succession | Heuklang attacks with her | partly | the data: a fixed part of each skill | 4.3% of a combo (S71) |
 |  | Upward Claw from its second attack | no | N20 | only skill of the spec that needs it |
-<!-- rows -->
 
 ## What is missing, the most asked for first
 
-<!-- summary -->
+Counted from the table above: 27 specs, 71 mechanics. 4 are right today, 28 give a combo with a wrong figure, 39 cannot be counted.
+The size is our own estimate from the figures on each class's page (`computed`), not a measurement.
+
+**Only data is missing.** No new part of the app is needed: the line of the tooltip or the helper's hits become a fixed part of the skill.
+
+| what | specs | size |
+|---|---|---|
+| second attacks that ask for a key more | Drakania A, Woosa S, Sorceress S, Nova A, Sage A, Nova S, Striker A, Striker S, Maehwa S, Corsair A, Tamer A, and others in [class-data-figures.md](class-data-figures.md) | a skill up to 2 to 3 times stronger |
+| helpers that attack with her | Nova S, Corsair A, Tamer A, Tamer S | 4% of a combo (Tamer S) up to 11 892% with one skill (Nova S) |
+| flowers, as a part of the skill that plants them | Woosa A | 20% of a combo |
+| shards that are always there | Sorceress S, Sorceress A, Mystic A, Striker S | 2664 to 31 821% each time |
+| Go! of Shai, which has no figure at all | Shai | more than half of a combo |
+
+**A new part of the app is needed**, the most asked for first:
+
+| need | what the app must learn | specs | what is known | what is not |
+|---|---|---|---|---|
+| N7 | another version of a skill in a state | Woosa A, Striker A, Maegu A, Striker S, Wukong, Drakania S, Maehwa S, Corsair A | both versions, for all but Striker A. For Striker S, Wukong and Maehwa S the state can count as always on: then it is only data | how much a shard adds for Striker A (question 33) |
+| N4 | a use on cooldown | Ninja S, Musa S, Agent S, Sage A, Ranger A, Shai, Maehwa S | shares of 30 to 100% from sheets, those of Musa from the owner; see [use-on-cooldown.md](damage/use-on-cooldown.md) | the client's files have no share |
+| N1, N2 | something with a time on the ground or on the enemy, that a later skill uses | Musa S, Woosa S, Dosa A, Corsair A, and Woosa A for her extra flowers | what gives it, how long it stays, what it does | the size of a cloud's hit (question 42), a second call of the cannoneers (question 46) |
+| N3 | a counter that skills fill and use | Drakania S, Mystic S | who gives and who takes | how much each filler gives for Mystic S (question 48) |
+| N8 | forms with their own skills | Drakania A, Nova A, Deadeye | everything | |
+| N20 | a skill entered at its later hits | Sorceress S, Mystic S, Tamer S, and Drakania A in no known combo | which skills, by name | the times |
+| N21 | a skill twice in a row at full damage | Berserker S, Tamer A | both, with the time for Berserker S | |
+| N10 | a version picked before the fight | Agent S, Wukong | everything | |
+| N5 | extra hits by themselves | Musa S, Corsair A | everything | |
+| N19 | a cooldown that another skill ends | Deadeye | everything | |
+
+N12 and N13 (the search tells states apart, the builder says why a skill is weak) come with N1, N3, N7 and N8, so they are not counted apart.
+N6 and N15 are small: Nova A's and Agent S's class buff, and steps that only move her.
