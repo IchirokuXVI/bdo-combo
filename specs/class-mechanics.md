@@ -42,6 +42,7 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Dark Knight Awakening](#dark-knight-awakening) | none that matters: see Dark Knight Succession | draft, 2026-12-27 |
 | [Deadeye](#deadeye) | ammo, Switch 'N Load, Gunslinger's Standoff, Overcharge | draft, 2026-12-27 |
 | [Ranger Awakening](#ranger-awakening) | Seed of Nature | draft, 2026-12-27 |
+| [Shai](#shai) | Go! out of One-Two-Three | draft, 2026-12-27 |
 
 ## Exceptions that hold in one style only
 
@@ -65,7 +66,7 @@ A list of needs, not a design. The shared system is designed once the classes ar
 | N1 | a mark with a time, given by a use off cooldown, by a hit, or by either | Kunoichi S, Musa S, Woosa S, Dosa A, Dark Knight S, Woosa A | Agent A |
 | N2 | a skill that asks for one or several marks: it does other damage (and may take another time), and it ends them | Kunoichi S, Woosa S, Dosa A, Dark Knight S, Witch S | |
 | N3 | a level that hits raise, each level with its own time, and what it falls to | | Agent A |
-| N4 | a use on cooldown, with its own damage: free, or only with a mark. It does not start the cooldown again. A skill whose damage on cooldown is not known is not offered | Kunoichi S, only for the release of 4664, Ninja S, Musa S, Witch S, Sage A | |
+| N4 | a use on cooldown, with its own damage: free, or only with a mark. It does not start the cooldown again. A skill whose damage on cooldown is not known is not offered | Kunoichi S, only for the release of 4664, Ninja S, Musa S, Witch S, Sage A, Shai | |
 | N5 | extra hits that come by themselves when something with its own cooldown is ready | Musa S | |
 | N6 | a class buff toggle that also sets a state | Agent A, Agent S |  and S |
 | N7 | more hits of a skill while a state is on | Agent S, Berserker S, Woosa A | |
@@ -75,7 +76,7 @@ A list of needs, not a design. The shared system is designed once the classes ar
 | N11 | what is up at the first step, and what a loop carries into its next pass | Kunoichi S, Musa S, Drakania A, Berserker S, Woosa S, Dosa A, Dark Knight S, Nova A, Wizard S, Sorceress S, Mystic A, Deadeye | all with a state |
 | N12 | the search tells combos apart by their state, and keeps one that is still building it | Kunoichi S, Musa S, Drakania A, Seraph, Dosa A, Nova A, Deadeye | all with a state |
 | N13 | the builder says why a skill does its lower damage, or cannot be used | Kunoichi S, Musa S, Drakania A, Seraph, Nova A | all; drawn and approved before it is built |
-| N14 | a skill that nothing starts from standing is not the first of a combo and does not come after a wait | Kunoichi S (3114), Ninja S, Musa S, Agent A, Agent S, Drakania A, Witch A, Maegu S, Guardian A, Guardian S, Seraph, Berserker S, Woosa S, Dosa A, Dark Knight S, Witch S, Woosa A | flows of every class |
+| N14 | a skill that nothing starts from standing is not the first of a combo and does not come after a wait | Kunoichi S (3114), Ninja S, Musa S, Agent A, Agent S, Drakania A, Witch A, Maegu S, Guardian A, Guardian S, Seraph, Berserker S, Woosa S, Dosa A, Dark Knight S, Witch S, Woosa A, Shai | flows of every class |
 | N15 | a movement skill with no damage as a step: its time, which skills it can cut short and after how many hits, and which follow it | Kunoichi S (920), Woosa S, Sage A | most classes |
 | N16 | a skill cannot follow another while a skill with the same keys is looked at first and can be used: that one comes out. On cooldown it still does when the game lets it be used then (N4). Not when the player has locked it | Kunoichi S (4643 and 3114), Ninja S | every class: the client has the order for each piece |
 | N17 | a class and spec can leave a skill out of one style, in generated combos and in suggestions, while the other styles use it | Kunoichi S (4976 in Low APM) | unknown |
@@ -830,6 +831,28 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/ranger-awaken
 **Needs**: N2 only if question 25 says that each of the six makes it attack.
 
 **Check**: 1897 then Wind Blade: 3092 x 2 x 2 = 12 368% from the seed, once.
+
+## Shai
+
+Status: draft, not accepted. Page: [mechanics.md](../docs/research/shai-talent/mechanics.md).
+
+**Rule**
+
+| | |
+|---|---|
+| One-Two-Three (3866), first throw, then Go! (4204) | the third attack comes at once, 6595% up to 9 hits |
+| Cooldown | that of 3866 goes on |
+| We're Gonna Win! (6471) | changes how songs are aimed, not their damage: left out |
+
+**Simplification**: Go! is a flow of 3866, with its own damage and time, that starts after 1 hit (decision 0067).
+
+**Data to add**: damage and time of 4204; time of 3859.
+
+**At the start**: nothing.
+
+**Needs**: N4 (3866 on cooldown), N14.
+
+**Check**: 3866 left after its first throw, then 4204: the first throw, and 9 x 6595 = 59 355% if every hit lands.
 
 ## Open questions
 

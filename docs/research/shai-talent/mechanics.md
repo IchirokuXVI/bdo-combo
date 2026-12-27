@@ -1,6 +1,6 @@
 # Shai Talent: mechanics and combos
 
-Checked: 2026-12-26. Region: NA/EU. Patch: 2026-12-24 (client 3561).
+Checked: 2026-12-27. Region: NA/EU. Patch: 2026-12-24 (client 3561).
 Tooltips: S04 and the installed client, by [`game_files_tables.py`](../../../scripts/research/game_files_tables.py).
 Numbers of ours are `computed` by [`combo_compare.mjs`](../../../scripts/research/combo_compare.mjs) with the app's code.
 How to read this page: [class-mechanics.md](../class-mechanics.md). The combos are for comparing, not for the app.
@@ -50,7 +50,7 @@ A and B are from the class sheet (S71), by one author; C is from another player.
 **C**: 3859 Tuck-and-Roll, 3869 Hop-Three III, 3874 Kwik-Two V, 6767 Try This!, 4616 Twirl-Boom!, 3884 Eat This! VI, 3866 One-Two-Three V, 3878 Twirl-Three IV.
 The player wrote keys; the numbers are ours, from the keys of `game-skills.json`. Which skill Shift+LMB is, is `unverified` (6767 taken).
 
-**Ours**, the best of the generator at 9 s, "Most damage", default Parameters: 4616 Twirl-Boom!, 3869 Hop-Three III, 3878 Twirl-Three IV, 3874 Kwik-Two V, 3869 Hop-Three III, 3878 Twirl-Three IV, 4616 Twirl-Boom!, 3889 Go Away III. 8.93 s, 564 383% damage, 63 201 %/s.
+**Ours**, the best of the generator at 9 s, "Most damage", default Parameters: 4616 Twirl-Boom!, 3869 Hop-Three III, 3878 Twirl-Three IV, 3874 Kwik-Two V, 3869 Hop-Three III, 3878 Twirl-Three IV, 4616 Twirl-Boom!, 3889 Go Away III. 8.93 s, 564 383% damage, 63 201 %/s (the same steps scored again on 2026-12-27).
 
 ## Differences
 
@@ -63,6 +63,23 @@ The player wrote keys; the numbers are ours, from the keys of `game-skills.json`
 | A, time of a step: 0 of 2 within 10%; most apart: Kwik-Two (sheet 0.78 s, ours 1.09 s), Hop-Three (sheet 0.77 s, ours 0.96 s) | `not known` | The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 2 of the 2. All are in the table of times of the overview |
 | B, time of a step: 0 of 4 within 10%; most apart: Eat This! (sheet 0.43 s, ours 2.97 s), Kwik-Two (sheet 0.78 s, ours 1.09 s), Hop-Three (sheet 0.77 s, ours 0.96 s), Twirl-Boom! (sheet 0.43 s, ours 0.56 s) | `not known` | The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 4 of the 4. All are in the table of times of the overview |
 | 3866 One-Two-Three V: in all the combos, in none of our three | `our search` | it hits in our engine (cooldown 5 s, 21 574% a use), and our three combos leave it out: the search ranks others higher |
+
+## Second look, 2026-12-27
+
+For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game's files, client 3561, by [`class_mechanics_facts.py`](../../../scripts/research/class_mechanics_facts.py) and one-off reads of the action file. "Player": what a player says, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| 4204 used after the first throw of 3866 leads to pieces of their own (`QTE_`) that do the third attack, 6595%, up to 9 hits | files | attack line 3 of 3866 in the `QTE_` pieces |
+| Those pieces also exist in a version for the use on cooldown, so Go! does not clear the cooldown of 3866 | files | `_Cool` pieces beside them |
+| The first two throws can be repeated with W, LMB, RMB, without the wind-up and the third attack | player | S199, 2021-04-28, from before the change of 2021-05-26 that made the third attack much stronger: its author says it is then only for enemies in front. Likely out of date |
+| Space gives an AP buff once there are 30 leaf stacks, in a fight | player | S121, 2025-10-12 |
+
+**D**, Borsty, S121, in keys: W+F, S+LMB, S+RMB, Shift+LMB, Shift+Z, LMB+RMB, RMB (1 hit, then Q or E), Shift+RMB.
+
+The combos of this page scored again with the app of 2026-12-27: A 6.24 s, 35 575 %/s (2 breaks); B 22.19 s, 22 222 %/s (7 breaks); C 10.47 s, 46 716 %/s (1 break); Ours 8.93 s, 63 201 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
+
+Missing: the damage of a use of One-Two-Three on cooldown (question 31), and times for 3859 and 4204 in our data. The leaf stacks were not found in our data of the class: which skill Space is there is unverified.
 
 ## Open questions
 
