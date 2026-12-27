@@ -1,6 +1,6 @@
 # Kunoichi Awakening: mechanics and combos
 
-Checked: 2026-12-26. Region: NA/EU. Patch: 2026-12-24 (client 3561).
+Checked: 2026-12-27. Region: NA/EU. Patch: 2026-12-24 (client 3561).
 Tooltips: S04 and the installed client, by [`game_files_tables.py`](../../../scripts/research/game_files_tables.py).
 Numbers of ours are `computed` by [`combo_compare.mjs`](../../../scripts/research/combo_compare.mjs) with the app's code.
 How to read this page: [class-mechanics.md](../class-mechanics.md). The combos are for comparing, not for the app.
@@ -45,15 +45,15 @@ A and B are from the class sheet (S71), by one author; C is from another player.
 **C**: 2157 Half Moon Slash IV, 2128 Halo, 2158 Lunatic Discus, 2159 Flow: Pinwheel Fury, 2151 Chain Crash: Sah Chakram, 2124 Sah Spree of Sonan IV, 6453 Moon Storm, 2148 Lethal Spin Spree IV, 2149 Flow: Indignation, 2142 Lunar Dash III, 2143 Flow: Chakram Rise, 2127 Wheel of Wrath III.
 The player wrote keys; the numbers are ours, from the keys of `game-skills.json`.
 
-**Ours**, the best of the generator at 8 s, "Most damage", default Parameters: 2139 Sah Chakram Training V, 2127 Wheel of Wrath III, 2128 Halo, 6453 Moon Storm, 2162 Delighted Blast III, 2159 Flow: Pinwheel Fury, 2158 Lunatic Discus, 2152 Penumbral Blade, 2143 Flow: Chakram Rise, 2124 Sah Spree of Sonan IV, 2148 Lethal Spin Spree IV, 2149 Flow: Indignation, 2810 Ninjutsu: Heart Snatch, 3116 Absolute: Shadow Clone, 2754 Ninjutsu: Sinew Cut, 4030 Shackle Target, 2079 Hidden Dagger Jutsu, 3117 Absolute: Ghost Greeting, 3111 Absolute: Shadow Stomp. 7.63 s, 748 146% damage, 97 995 %/s.
+**Ours**, the best of the generator at 8 s, "Most damage", default Parameters: 2139 Sah Chakram Training V, 2127 Wheel of Wrath III, 2128 Halo, 6453 Moon Storm, 2162 Delighted Blast III, 2159 Flow: Pinwheel Fury, 2158 Lunatic Discus, 2152 Penumbral Blade, 2143 Flow: Chakram Rise, 2124 Sah Spree of Sonan IV, 2148 Lethal Spin Spree IV, 2149 Flow: Indignation, 2810 Ninjutsu: Heart Snatch, 3116 Absolute: Shadow Clone, 2754 Ninjutsu: Sinew Cut, 4030 Shackle Target, 2079 Hidden Dagger Jutsu, 3117 Absolute: Ghost Greeting, 3111 Absolute: Shadow Stomp. 8.36 s, 819 911% damage, 98 031 %/s (the same steps scored again on 2026-12-27).
 
 ## Differences
 
 | what | reason | what was checked |
 |---|---|---|
 | 2157 Half Moon Slash IV, row "Half Moon Slash into Halo but more realistic": sheet 2 781%, ours 5 562% | `not known` | the sheet counts every hit of the tooltip; the app counts more than that |
-| 2127 Wheel of Wrath III, row "Wheel of Wrath": sheet 20 088%, ours 10 044% | `our data` | the sheet counts 2 times the tooltip; the app has fewer hits |
-| 2124 Sah Spree of Sonan IV, row "Sah Spree of Sonan": sheet 27 508%, ours 15 460% | `not known` | no whole number of the tooltip's hits gives the sheet's figure |
+| 2127 Wheel of Wrath III, row "Wheel of Wrath": sheet 20 088%, ours 20 088% | none any more | put right since the page was written (#118 to #128) |
+| 2124 Sah Spree of Sonan IV, row "Sah Spree of Sonan": sheet 27 508%, ours 28 712% | `not known` | no whole number of the tooltip's hits gives the sheet's figure |
 | A, time of a step: 5 of 12 within 10%; most apart: Chain Crash (sheet 1.07 s, ours 1.87 s), Half Moon Slash into Halo but more realistic (sheet 0.08 s, ours 0.47 s), Wheel of Wrath (sheet 0.60 s, ours 0.25 s), Sah Spree of Sonan (sheet 1.00 s, ours 0.72 s) | `not known` | The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 4 of the 7. All are in the table of times of the overview |
 | B, time of a step: 3 of 8 within 10%; most apart: Lethal Spin Spree (sheet 1.23 s, ours 3.61 s), Half Moon Slash into Halo but more realistic (sheet 0.08 s, ours 0.47 s), Wheel of Wrath (sheet 0.60 s, ours 0.25 s), Halo (sheet 0.35 s, ours 0.21 s) | `not known` | The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 3 of the 5. All are in the table of times of the overview |
 
@@ -64,9 +64,22 @@ Skills whose largest use in the app is below the sum of their tooltip:
 | 3107 Absolute: Death's Descent | 3 724 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
 | 3118 Absolute: Ground Thrust | 4 500 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
 | 2139 Sah Chakram Training V | 6 120 | 2 040 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
-| 2124 Sah Spree of Sonan IV | 28 712 | 15 460 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 3105 Absolute: Throwing Kick | 3 240 | 1 080 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 | 3101 Absolute: Wind Slash | 18 992 | 7 122 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
+
+## Second look, 2026-12-27
+
+For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game's files, client 3561, by [`class_mechanics_facts.py`](../../../scripts/research/class_mechanics_facts.py) and one-off reads of the action file. "Player": what a player says, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| Read again: only movement skills ask for a buff | files | groups 530 and 531, ways into 920 |
+| Ghost Step is locked for PvE | player | S228, 2025-09-16. For the Succession the owner leaves it out of Low APM only |
+
+**C**, Borsty, S228, in keys: A/D+LMB, Space, Shift+F, LMB, F, S+LMB, S+E, Shift+LMB, W+RMB, Shift+RMB.
+
+The combos of this page scored again with the app of 2026-12-27: A 9.51 s, 84 847 %/s; B 7.08 s, 71 085 %/s; C 9.09 s, 81 758 %/s; Ours 8.36 s, 98 031 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
+
+Missing: nothing: still no mechanic.
 
 ## Open questions
 

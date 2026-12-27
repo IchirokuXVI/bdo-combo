@@ -133,6 +133,7 @@ The first pass of the night of 2026-12-27, one row for each spec, in the order i
 | Lahn Awakening | done | files, S226 | nothing: still no mechanic. |
 | Lahn Succession | done | files, S114 | nothing: still no mechanic. F is left after its first kick, which decision 0067 covers. |
 | Musa Awakening | done | files, S227 | nothing: still no mechanic. |
+| Kunoichi Awakening | done | the owner, files, S228 | nothing: still no mechanic. |
 
 ## The first six
 

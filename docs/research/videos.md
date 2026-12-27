@@ -183,6 +183,7 @@ so each one stays here, also after its numbers are replaced. The source ids are 
 | Travesty | <https://www.youtube.com/@Travesty> | [BDO 2025 Mystic PvE Combo Guide - Tenebraum Castle Grind Example](https://www.youtube.com/watch?v=dEAmieoQbJ0) (S224) | 2025-10-21 | A whole rotation of mystic-awakening by name, which skills matter most, and which buffs do not add up | `mystic-awakening/mechanics.md` |
 | Borsty | <https://www.youtube.com/@Borstynator> | [BDO Lahn Awakening PvE COMBO & ADDONS](https://www.youtube.com/watch?v=gwr1uTi8YWA) (S226) | 2025-10-05 | A combo of lahn-awakening in keys | `lahn-awakening/mechanics.md` |
 | Borsty | <https://www.youtube.com/@Borstynator> | [BDO Musa Awakening PvE Combo & Addons](https://www.youtube.com/watch?v=eg17DXrqmZ8) (S227) | 2025-09-14 | A combo of musa-awakening in keys | `musa-awakening/mechanics.md` |
+| Borsty | <https://www.youtube.com/@Borstynator> | [BDO Kunoichi Awakening PvE COMBO & ADDONS](https://www.youtube.com/watch?v=wqmUMxmiw2s) (S228) | 2025-09-16 | A combo of kunoichi-awakening in keys, with Ghost Step locked | `kunoichi-awakening/mechanics.md` |
 
 ## To analyze
 
