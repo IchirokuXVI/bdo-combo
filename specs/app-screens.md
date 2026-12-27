@@ -496,7 +496,7 @@ other tabs and are not asked again.
 
 | Part | Detail |
 |---|---|
-| Settings | one bar: Style (the same value as on the Combo tab), Start from, End the combo with its value beside it, and "Choose skills" with "2 excluded, 1 of 3 picked" under it |
+| Settings | one bar: Style (the same value as on the Combo tab; some classes have [an exception in one style](class-mechanics.md#exceptions-that-hold-in-one-style-only)), Start from, End the combo with its value beside it, and "Choose skills" with "2 excluded, 1 of 3 picked" under it |
 | Start from | "Nothing", or "Combo in the builder", whose steps stay as they are. The second cannot be chosen while the combo is empty ("It is empty") or has grey skills ("It has grey skills") |
 | End the combo | "After a time" (30 s at most), "At a total damage" or "When a monster dies". The last two need the AP ("Set your AP in Parameters"). A monster is one of the zone chosen in Parameters with a measured HP ([`monster-hp.json`](research-data-files.md)); with none, or in a zone whose blessing the app does not count, the choice says why it is not there |
 | A choice that cannot be used now | the first choice is used in its place, and the user's own is kept for when it can be (agent, 2026-12-26) |

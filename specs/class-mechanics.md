@@ -1,0 +1,160 @@
+# Class mechanics in a combo
+
+Status: draft. Each class below says whether the owner has accepted it.
+Last updated: 2026-12-27
+
+What each class and spec builds up, uses or switches, and how that counts in a combo
+([decision 0065](decisions/0065-class-mechanics-in-a-combo.md)). Nothing here is built
+yet. What was found, with its sources, is on the page of each spec,
+`docs/research/<class-spec>/mechanics.md`; the figures follow [dps-method.md](dps-method.md).
+
+| Rule for every class | |
+|---|---|
+| The simplest rule that gives the right figure | what a normal rotation always keeps up is counted as always on |
+| Skills | by number, never by name only |
+| Numbers | client 3561, patch 2026-12-24, NA/EU, unless a row says otherwise |
+
+| Class and spec | Mechanic | Status |
+|---|---|---|
+| [Kunoichi Succession](#kunoichi-succession) | the three jutsu and their release | accepted by the owner, 2026-12-27 |
+
+## Exceptions that hold in one style only
+
+A style ([decision 0064](decisions/0064-suggestions-and-the-combo-generator.md), point 4) works the
+same for every class but for the rows of this table. They are easy to overlook: read it before changing a
+style, the generator or the suggestions, and add a row for each new one.
+
+| Class and spec | Style | Exception | Why |
+|---|---|---|---|
+| Kunoichi Succession only | Low APM only | never uses 4976 Prime: Ghost Step III (920), in generated combos or suggestions. Most damage and Flow sequences may use it | it is one more press that only cuts another skill short, which Low APM is there to avoid. It saves more than the 0.15 s that style takes for each skill, so the search picks it unless it is left out: with the owner's setup at 10 s, three combos had 1, 1 and 3 of them (owner, 2026-12-27; `computed` with a trial of the app) |
+
+Whether another class gets the same exception is decided with that class, not taken from this row.
+
+## What the shared system must do
+
+A list of needs, not a design. The shared system is designed once the classes are solved.
+"Expected" are classes not solved yet.
+
+| no. | need | asked for by | expected |
+|---|---|---|---|
+| N1 | a mark with a time, given by a use off cooldown, by a hit, or by either | Kunoichi S | Musa S, Agent A |
+| N2 | a skill that asks for one or several marks: it does other damage (and may take another time), and it ends them | Kunoichi S | |
+| N3 | a level that hits raise, each level with its own time, and what it falls to | | Agent A |
+| N4 | a use on cooldown, with its own damage: free, or only with a mark. It does not start the cooldown again. A skill whose damage on cooldown is not known is not offered | Kunoichi S, only for the release of 4664 | Musa S, Ninja S |
+| N5 | extra hits that come by themselves when something with its own cooldown is ready | | Musa S |
+| N6 | a class buff toggle that also sets a state | | Agent A and S |
+| N7 | more hits of a skill while a state is on | | Agent S |
+| N8 | a form: which skills it allows, what switches it, a buff while in it | | Drakania A |
+| N9 | a skill that repeats the damage of the one before it | | Agent A |
+| N10 | a pick made before the fight that changes damage | | Agent A and S |
+| N11 | what is up at the first step, and what a loop carries into its next pass | Kunoichi S | all with a state |
+| N12 | the search tells combos apart by their state, and keeps one that is still building it | Kunoichi S | all with a state |
+| N13 | the builder says why a skill does its lower damage, or cannot be used | Kunoichi S | all; drawn and approved before it is built |
+| N14 | a skill that nothing starts from standing is not the first of a combo and does not come after a wait | Kunoichi S (3114) | flows of every class |
+| N15 | a movement skill with no damage as a step: its time, which skills it can cut short and after how many hits, and which follow it | Kunoichi S (920) | most classes |
+| N16 | a skill cannot follow another while a skill with the same keys is looked at first and can be used: that one comes out. On cooldown it still does when the game lets it be used then (N4). Not when the player has locked it | Kunoichi S (4643 and 3114) | every class: the client has the order for each piece |
+| N17 | a class and spec can leave a skill out of one style, in generated combos and in suggestions, while the other styles use it | Kunoichi S (4976 in Low APM) | unknown |
+| N18 | a skill that is tapped or held: the ways out of both, so a combo holds it only as long as it needs ([decision 0057](decisions/0057-scoring-a-class-from-the-game-files.md), point 2). On the Timeline its number of hits shows how long to hold | Kunoichi S (3123) | every class |
+
+**N4, which skills.** The game's skill table says which skills can be used on cooldown
+(`usable_in_cooldown`, read by `game_files_tables.py`, not in `game-skills.json` yet). It
+agrees with the tooltip's words "during cooldown" for 2163 of 2175 skills with a cooldown
+and a start, each counted once for each spec that has it (`computed` with a one-off script
+over the 58 files, 2026-12-27). Two of the 12 that differ are Prime: Blooming and Prime:
+Gale of Musa, which need Serene Mind on cooldown. The damage on cooldown is not in the table.
+
+**N12, today.** Of two combos with the same skills in another order and the same last skill,
+the search keeps only the better one (the `key` in `src/data/comboSearch.ts`). With marks the
+order decides what is still up, so the state must be part of that key.
+
+## Kunoichi Succession
+
+Status: accepted by the owner on 2026-12-27. Page: [mechanics.md](../docs/research/kunoichi-succession/mechanics.md).
+
+**Rule**
+
+| | |
+|---|---|
+| Marks | three jutsu, one of each at most. Ghost: 4650, 4660, 4661. Soul: 4640, 4654, 4659. Spirit: 4643, 4646, 4662 |
+| Given | when the skill is used off cooldown; no hit is needed, so a use left with 0 hits gives it too. A use on cooldown gives none |
+| Length | 30 s, started again by each use that gives it |
+| Release | 4664 Prime: Wheel of Wrath and 4663 Prime: Danse Macabre, used with all three up, do the damage of the release in place of the plain attack. With one or two up: the plain attack, and the marks stay |
+| Ends | a release ends all three. A use of 4664 left before its first hit ends none |
+| 4664 on cooldown | with all three up: the full release, and the cooldown is not started again. Without them: not offered |
+| 4663 on cooldown | cannot be used |
+| 3114 Absolute: Heart Aiming | needs Concealment. Only 3123 Absolute: Shadow Slash and 2754 Ninjutsu: Sinew Cut lead into it: never first, and never after a wait |
+| 2754 into 3114 | 0.45 s after Sinew Cut starts, when she stands concealed; the data has this time. LMB pressed sooner gives 4030 Shackle Target, so the builder says: hold the Concealment for a moment, or do not learn Shackle Target |
+| 4643 Prime: Fatal Blow III right after 3123 or 2754 | not possible unless 3114 is locked, also while it is on cooldown: both are LMB + RMB, she is concealed, and 3114 can be used on cooldown (weaker), so the game uses it. After a wait, only 3123 lets it: Sinew Cut keeps her concealed. The generator takes a skill excluded there as locked (owner, 2026-12-27; the client has the same order) |
+| 3123 Absolute: Shadow Slash | a tap is 1 hit; holding its keys goes on to a second. Every skill that can follow it can do so after 1 hit (owner, 2026-12-27; the client agrees) |
+| 4643 right after 2810 Ninjutsu: Heart Snatch or 2809 Assassin's Trail | not possible while 4030 Shackle Target is off cooldown, when that is learned (it cannot be used on cooldown): a combo with 4031, learned in its place, has none (owner, 2026-12-27) |
+| 920 Ghost Step (Succession's lists show it as 4976, Prime: Ghost Step III: the same keys, cooldown and text) | a movement skill with no damage. It is a step of its own that can cut another skill short, before or after its hits. The generator may use it like any skill, and the user changes the combo as they like. **Never in the style Low APM**: see [the exceptions](#exceptions-that-hold-in-one-style-only) (owner, 2026-12-27) |
+| A use left before its first hit | one of the nine skills, off cooldown, still gives its jutsu, also when Ghost Step cuts it short. The generator does this only with its switch "Cancels before the first hit" on, which stays off at first ([decision 0067](decisions/0067-leaving-a-skill-after-some-of-its-hits.md), point 4; owner, 2026-12-27) |
+
+**Simplification**
+
+| what | why it changes little |
+|---|---|
+| the release takes the time of the plain attack | from play (owner, 2026-12-27). By the files 4664 is 0.7 of a 60th of a second shorter and 4663 0.3 longer, at +47% |
+| on cooldown, no other skill is offered, and neither is 4664 without the jutsu | measured, none is worth its time (the page, "Skills used on cooldown") |
+| Concealment before the fight (922) to start with 3114 is not counted | one hit pair of 5296% at the start of a combo |
+| the bleeding of the release is not counted | as every bleed ([dps-method.md](dps-method.md)) |
+
+**Values**
+
+| skill | plain | release | source |
+|---|---|---|---|
+| 4664 | 3368% x2, then 3368% x2 = 13 472% | 4032% x2, then 10 478% x2 = 29 020% | tooltip; the owner measured all four on a scarecrow, off and on cooldown (2026-12-26) |
+| 4663 | 5152% x2 = 10 304% | 7484% x2 = 14 968% | tooltip |
+| the marks | | buffs 18679, 18680, 18681, groups 690, 691, 692, 30 s | client; the owner (2026-12-26) |
+
+**Data**
+
+| | |
+|---|---|
+| Already there | the marks (`buffs` of type 34, groups 690 to 692) on the nine skills, and what ends them (type 16) on 4663 and 4664 |
+| To add | the percentages of the release for each attack of 4663 and 4664, and the three groups it asks for |
+| | that a skill can be used on cooldown (N4), and that nothing starts it from standing (N14): both can be read from the client |
+| | the time of 920 Ghost Step and its links, both ways. The script below has them, read from the client; not those out of 3105, 3121, 3559 and 4031 |
+| | the ways out of 3123 after 1 hit: frame 23 of its second piece into 4654, 25 into the others that lack one. The data has them only after the second hit, as it keeps the held way (N18) |
+
+**At the start.** No jutsu is up at the first step. A loop carries what is left into its next
+pass, with its time. A loop that closes with a release carries none.
+
+**Needs**: N1, N2, N4, N11, N12, N13, N14, N15, N16, N17, N18.
+
+**Check**, `computed` with the parameters of a first visit (2220 AP in Hermesia, no toggles) by
+[`mechanics_kunoichi_succession.mjs`](../scripts/research/mechanics_kunoichi_succession.mjs),
+and the damage by hand. 4664 has a critical chance of 100%. When it is used, All AP +20 is up:
+
+- plain: 13 472 × 2.795 × 265 / 245 = 40 728
+- release: 29 020 × 2.795 × 265 / 245 = 87 732
+
+`4660 4640 4643 4664 4661 4659 4662 4664`: two rounds of Ghost, Soul, Spirit and a release.
+
+| step | today: start | damage | with the rule: start | damage |
+|---|---|---|---|---|
+| 4 4664 | 1.15 s | 40 728 | 1.15 s | 87 732 |
+| 8 4664 | 8.15 s, after a wait of 3.74 s | 40 728 | 4.18 s, on cooldown | 87 732 |
+| the whole combo | 9.75 s | 297 294, 30 498 %/s | 5.78 s | 391 302, 67 709 %/s |
+
+The damage grows by 2 × (87 732 − 40 728) = 94 008.
+
+| combo of the page | today | with the rule |
+|---|---|---|
+| A, of a player | 16.75 s, 30 359 %/s | 8.12 s, 80 011 %/s |
+| B, of a player | 18.55 s, 29 185 %/s | 8.94 s, 76 695 %/s |
+| ours, best of the generator at 16 s | 15.25 s, 79 681 %/s | 15.25 s, 83 741 %/s |
+| the best one found by changing combos step by step at 15.2 to 16 s, not by the generator, without Ghost Step | | 15.37 s, 87 525 %/s |
+| the same search with Ghost Step | | 15.24 s, 90 343 %/s, with five releases of 4664 and Ghost Step twice |
+
+Ghost Step: that last combo without its two Ghost Steps does the same damage in 15.78 s, 87 230 %/s, so they
+are worth 3.6%. Leaving a skill before its first hit added nothing to it. It does pay in the short
+combo above: with 4662 cut short by Ghost Step before it hits, 4.74 s and
+327 544, 69 135 %/s, 2.1% more a second for less damage in all.
+
+Measured: a hit of 3368% did 483.9, of 4032% 579.3 and of 10 478% 1505.6. That is 0.1437 for
+each percent in all three, so the release has no other bonus.
+
+## Open questions
+
+- None for Kunoichi Succession.
