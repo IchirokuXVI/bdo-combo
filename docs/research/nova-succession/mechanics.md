@@ -1,6 +1,6 @@
 # Nova Succession: mechanics and combos
 
-Checked: 2026-12-26. Region: NA/EU. Patch: 2026-12-24 (client 3561).
+Checked: 2026-12-27. Region: NA/EU. Patch: 2026-12-24 (client 3561).
 Tooltips: S04 and the installed client, by [`game_files_tables.py`](../../../scripts/research/game_files_tables.py).
 Numbers of ours are `computed` by [`combo_compare.mjs`](../../../scripts/research/combo_compare.mjs) with the app's code.
 How to read this page: [class-mechanics.md](../class-mechanics.md). The combos are for comparing, not for the app.
@@ -60,7 +60,7 @@ A is from the class sheet (S71), whose player is named in the row; B is from ano
 **B**: 5954 Prime: Icy Thorns IV, 5961 Prime: Quoratum's Ascension III, 5758 Absolute: Face the Darkness, 5935 Bitter Star, 5969 Prime: Frozen Darkness, 5964 Prime: Fianchetto III, 5958 Prime: Stamma's Mate IV, 5970 Prime: Frozen Earth.
 The player wrote keys; the numbers are ours, from the keys of `game-skills.json`. It says the skills locked at the start of the video must be locked.
 
-**Ours**, the best of the generator at 9 s, "Most damage", default Parameters: 5973 Succession: Vengeful Star, 5969 Prime: Frozen Darkness, 5964 Prime: Fianchetto III, 5954 Prime: Icy Thorns IV, 5859 Queen's Gambit, 5950 Prime: Bitter Reign IV, 5967 Prime: Entangling Icy Thorns III, 5958 Prime: Stamma's Mate IV, 5999 Prime: Storming Star. 8.84 s, 670 857% damage, 75 920 %/s.
+**Ours**, the best of the generator at 9 s, "Most damage", default Parameters: 5973 Succession: Vengeful Star, 5969 Prime: Frozen Darkness, 5964 Prime: Fianchetto III, 5954 Prime: Icy Thorns IV, 5859 Queen's Gambit, 5950 Prime: Bitter Reign IV, 5967 Prime: Entangling Icy Thorns III, 5958 Prime: Stamma's Mate IV, 5999 Prime: Storming Star. 8.84 s, 636 761% damage, 72 061 %/s (the same steps scored again on 2026-12-27) (the same steps scored again on 2026-12-27).
 
 ## Differences
 
@@ -83,16 +83,46 @@ Skills whose largest use in the app is below the sum of their tooltip:
 
 | skill | tooltip, % | app at most, % | why |
 |---|---|---|---|
-| 5747 Absolute: Chain Strike | 7 460 | 3 730 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 5813 Absolute: Countergambit | 6 696 | 3 348 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
-| 5829 Absolute: Flowing Star | 14 520 | 2 904 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 | 5877 Absolute: Punishing Trap | 3 144 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
-| 5961 Prime: Quoratum's Ascension III | 11 704 | 5 852 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 5974 Prime: Star's Call | 2 509 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
+
+## Second look, 2026-12-27
+
+For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game's files, client 3561, by [`class_mechanics_facts.py`](../../../scripts/research/class_mechanics_facts.py) and one-off reads of the action file. "Player": what a player says, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| There are two guards. 5988 has four effects: two that call the guards (60192, first and second), and two that make the first and the second one attack. A skill that gives an order fires both, and only if the guards are out | files | effects 18354, 18355, 8097 and 8098; the condition `summons out(60192)` on her attacks |
+| Two guards x 774% = 1548%, the sheet's figure for one order | computed | agrees with the sheet |
+| Axian does 868% a hit, up to 10 targets. The sheet's 2604% is 3 hits of it | files, computed | text of 5996: `SUCCESSION_ACIAN_DAM(868)`; 3 x 868 = 2604 |
+| Calling Axian needs guards that are out; the same keys send him away | files | ways into 5996 |
+| The fight opens with the buff of critical hits and casting speed, then seven skills in any order. The guards are not named | player | S200, 2026-03-02 |
+
+The combos of this page scored again with the app of 2026-12-27: A 11.36 s, 55 653 %/s (2 breaks); B 9.51 s, 43 861 %/s; Ours 8.84 s, 72 061 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
+
+Missing: whether all 3 hits of Axian land on one enemy, and the combo of S222 in frames. The combos of S200 are in console keys, not matched to numbers. 5932 has no time in our data.
+
+## Third look, 2026-12-27
+
+The class sheets with their formulas and notes (S71), the official patch notes (S231), BDO Class Hub (S232) and guides. "Sheet" and "player" are claims of
+players, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| The guards 774% a hit, Axian 868%. What each skill gives: Entangling Icy Thorns 774% x12 and Axian x3; Icy Prison x8 and x6; Queen's Gambit x12; Star's Call x6; Fianchetto x6; Storming Star x5; Stamma's Mate x3; Frozen Earth x2; Face the Darkness x2 | sheet | S71, by Vollkornbeet |
+| Part of the guards' damage was moved to her own skills; Frozen Earth, Queen's Gambit and Storming Star 11 to 10 s | official | S231, 2026-10-15 |
+| The guards cost no divine power and slow; Axian costs it, hits harder and has a crowd control | player | S253, 2022, perhaps out of date |
+| With much attack speed, three Star skills lose hits | sheet | S71 |
+| 5950 Prime: Bitter Reign has a second attack: 21 375% where the app has 12 386% | files | [class-data-figures.md](../class-data-figures.md) |
+
+**D**, "Strega", S71, by name: Rime Ice, Icy Thorns, Face the Darkness, Entangling Icy Thorns, Stamma's Mate, Frozen Darkness, Fianchetto, Storming Star, Quoratum's Ascension, Icy Thorns, Queen's Gambit.
+
+**In the app**: a combo can be made; the damage of the helpers is missing: up to 11 892% with one skill. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+
+Still missing: nothing that keeps it from being built.
 
 ## Open questions
 
-- How many guards a player has at once: the sheet's 1548% is two of 774%.
+- Answered by the files on 2026-12-27: two guards, both attack at each order.
 
 For the game (a test by the owner):
 

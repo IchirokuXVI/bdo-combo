@@ -1,6 +1,6 @@
 # Deadeye Ascension: mechanics and combos
 
-Checked: 2026-12-26. Region: NA/EU. Patch: 2026-12-24 (client 3561).
+Checked: 2026-12-27. Region: NA/EU. Patch: 2026-12-24 (client 3561).
 Tooltips: S04 and the installed client, by [`game_files_tables.py`](../../../scripts/research/game_files_tables.py).
 Numbers of ours are `computed` by [`combo_compare.mjs`](../../../scripts/research/combo_compare.mjs) with the app's code.
 How to read this page: [class-mechanics.md](../class-mechanics.md). The combos are for comparing, not for the app.
@@ -76,7 +76,7 @@ Rows 65 and 66 of the sheet are by the same authors; C is a second player.
 **C**: 8922 Absolute: Gunslinger's Entrance, 8941 Absolute: Hell's Spread, 8961 Absolute: Star-Spangled Barrage, 8937 Absolute: Ol' Switcheroo, 8915 Absolute: Quick Draw, 9050 Final Draw, 9052 Rainin' Bullets, 8945 Absolute: Run 'N Gun, 8968 Absolute: Mayhem, 8953 Absolute: Bulletstorm, 9054 Perfect Storm, 9010 Beautiful Demolition V.
 The player wrote keys; the numbers are ours, from the keys of `game-skills.json`. The video shows the same combo with Marni rounds.
 
-**Ours**, the best of the generator at 7 s, "Most damage", default Parameters: 8937 Absolute: Ol' Switcheroo, 8915 Absolute: Quick Draw, 8953 Absolute: Bulletstorm, 8961 Absolute: Star-Spangled Barrage, 8945 Absolute: Run 'N Gun. 6.93 s, 481 797% damage, 69 531 %/s.
+**Ours**, the best of the generator at 7 s, "Most damage", default Parameters: 8937 Absolute: Ol' Switcheroo, 8915 Absolute: Quick Draw, 8953 Absolute: Bulletstorm, 8961 Absolute: Star-Spangled Barrage, 8945 Absolute: Run 'N Gun. 6.93 s, 481 797% damage, 69 531 %/s (the same steps scored again on 2026-12-27).
 
 ## Differences
 
@@ -93,7 +93,7 @@ Skills whose largest use in the app is below the sum of their tooltip:
 |---|---|---|---|
 | 9010 Beautiful Demolition V | 30 353 | 24 744 | `mechanic`: ammo: the tooltip lists both kinds |
 | 9020 Bombs Burstin' in Air V | 46 528 | 24 618 | `mechanic`: ammo: the tooltip lists both kinds |
-| 8949 Absolute: Doom 'N Gloom | 36 649 | 16 796 | `mechanic`: Regular Ammo and Marni Rounds have their own lists |
+| 8949 Absolute: Doom 'N Gloom | 36 649 | 27 318 | `mechanic`: Regular Ammo and Marni Rounds have their own lists |
 | 8933 Absolute: Drop Cover | 17 052 | 8 184 | `mechanic`: Regular Ammo and Marni Rounds have their own lists |
 | 9050 Final Draw | 25 858 | 20 610 | `mechanic`: ammo: the tooltip lists both kinds |
 | 8964 Absolute: Flow: Evasive Fire | 12 911 | 7 747 | `mechanic`: Regular Ammo and Marni Rounds have their own lists |
@@ -105,7 +105,41 @@ Skills whose largest use in the app is below the sum of their tooltip:
 | 9000 Reach for the Sky V | 32 434 | 17 070 | `mechanic`: ammo: the tooltip lists both kinds |
 | 8911 Absolute: Revolver Mastery | 18 766 | 1 706 | `mechanic`: Regular Ammo and Marni Rounds have their own lists |
 | 8961 Absolute: Star-Spangled Barrage | 60 491 | 40 533 | `mechanic`: Regular Ammo and Marni Rounds have their own lists |
-| 8931 Absolute: Sunset Piercer | 13 614 | 0 | `our data`: no attack was read for it |
+
+## Second look, 2026-12-27
+
+For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game's files, client 3561, by [`class_mechanics_facts.py`](../../../scripts/research/class_mechanics_facts.py) and one-off reads of the action file. "Player": what a player says, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| Which ammo is in is a buff of 24 h (12801, group 2401). For 8941 line 1 is regular, line 2 Marni, lines 3 and 4 the same on cooldown | files | attack lines of 8941 and the ways that ask for the buff |
+| 8990 shortens a cooldown only straight out of one of 7 skills: by 10 s, or 20 s for 8931 | files | the `_Reloaded` versions of the seven |
+| 9043 lasts 30 s: AP +10, +26, +40, a level for each reset | files | buff 12904 and the levels of 9043 |
+
+**D**, Borsty, S197, in keys: W+RMB, RMB, Shift+RMB, S+LMB, S+F, Shift+X, Shift+Z, W+F, Shift+F, F.
+
+The combos of this page scored again with the app of 2026-12-27: A 9.83 s, 57 499 %/s; B 11.87 s, 63 659 %/s; C 18.12 s, 58 686 %/s; Ours 6.93 s, 69 531 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
+
+Missing: how much magic Overcharge needs (its tooltip gives no number), and which ammo each figure of our data is for: 63 096% against 10 033% for Bulletstorm shows that lines of several versions are added together.
+
+## Third look, 2026-12-27
+
+The class sheets with their formulas and notes (S71), the official patch notes (S231), BDO Class Hub (S232) and guides. "Sheet" and "player" are claims of
+players, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| Regular against Marni: Bulletstorm 5258 / 4775% x12, Perfect Storm 5684 / 4952% x12, Run 'N Gun 3734 / 3361% x8, Hell's Spread 5075% x6 / 6902% x4 | sheet; official | S71, by Ucazean and Truth758; the same as S231, 2026-06-25 |
+| Regular does the most on one enemy; Marni is for pulling and packs. The best combo of the sheet stays on Regular | player; sheet | S232; S71 |
+| 8990 Switch 'N Load takes 10 s off the cooldown of the skill before it, which is all of it | sheet; Frame Atlas | S71; S28 |
+| 9043 Gunslinger's Standoff: All AP +10, +26, +40, kept up by resets | sheet | S71 |
+| The shotgun's hits lower All DP by 30 | sheet | S71 |
+
+**D**, YamBiYam, S262, 2026-08-29, for one strong enemy, keys: RMB, Shift + RMB, S + LMB, S + F, Shift + X, W + F, Shift + F, F or C. For packs: RMB, Shift + RMB, F, Shift + F, F.
+
+**In the app**: a combo can be made, but one with both ammunitions mixed, and never with the same strong skill twice. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+
+Still missing: nothing that keeps it from being built.
 
 ## Open questions
 

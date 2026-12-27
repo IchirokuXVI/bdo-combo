@@ -1,6 +1,6 @@
 # Ranger Awakening: mechanics and combos
 
-Checked: 2026-12-26. Region: NA/EU. Patch: 2026-12-24 (client 3561).
+Checked: 2026-12-27. Region: NA/EU. Patch: 2026-12-24 (client 3561).
 Tooltips: S04 and the installed client, by [`game_files_tables.py`](../../../scripts/research/game_files_tables.py).
 Numbers of ours are `computed` by [`combo_compare.mjs`](../../../scripts/research/combo_compare.mjs) with the app's code.
 How to read this page: [class-mechanics.md](../class-mechanics.md). The combos are for comparing, not for the app.
@@ -33,15 +33,15 @@ Both are from the class sheet (S71), by its author. The sheet has two more (rows
 
 **B**: 1885 Breezy Blade III, 1893 Flow: Rushing Wind, 1860 Wailing Wind IV, 1861 Flow: Tempest, 2737 Squall Shot, 1895 Binding Arrow, 1897 Regeneration, 6758 Guardian Wind, 6451 Wind Blade, 1892 Nature's Tremble III, 1882 Elven Rage IV, 1896 Flow: Disillusion, 1878 Cold Blade IV, 1885 Breezy Blade III, 1893 Flow: Rushing Wind, 1889 Vine Knot, 1888 Waltz of Wind III.
 
-**Ours**, the best of the generator at 6 s, "Most damage", default Parameters: 1893 Flow: Rushing Wind, 1860 Wailing Wind IV, 1861 Flow: Tempest, 1897 Regeneration, 6758 Guardian Wind, 1878 Cold Blade IV, 6451 Wind Blade, 1892 Nature's Tremble III, 1882 Elven Rage IV, 1896 Flow: Disillusion, 2737 Squall Shot. 5.70 s, 603 521% damage, 105 880 %/s.
+**Ours**, the best of the generator at 6 s, "Most damage", default Parameters: 1893 Flow: Rushing Wind, 1860 Wailing Wind IV, 1861 Flow: Tempest, 1897 Regeneration, 6758 Guardian Wind, 1878 Cold Blade IV, 6451 Wind Blade, 1892 Nature's Tremble III, 1882 Elven Rage IV, 1896 Flow: Disillusion, 2737 Squall Shot. 5.70 s, 622 569% damage, 109 222 %/s (the same steps scored again on 2026-12-27) (the same steps scored again on 2026-12-27).
 
 ## Differences
 
 | what | reason | what was checked |
 |---|---|---|
-| 1897 Regeneration, row "Regeneration": sheet 33 592%, ours 27 408% | `our data` | 2 hits of 10612%, 4 hits of 3092% (at most 4); the sheet counts 2 hits of 10 612% and 4 of 3092% (the seed); the app has 2 of the seed |
+| 1897 Regeneration, row "Regeneration": sheet 33 592%, ours 33 592% | none any more | put right since the page was written (#118 to #128) |
 | A, time of a step: 9 of 12 within 10%; most apart: Binding Arrow into Quickslot (sheet 0.53 s, ours 1.87 s), Breezy Blade (postcancelled) (sheet 0.43 s, ours 0.51 s), Disillusion (sheet 0.42 s, ours 0.47 s) | `not known` | The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 3 of the 3. All are in the table of times of the overview |
-| 1878 Cold Blade IV, row "Cold Blade (postcancelled)": sheet 19 890%, ours 6 630% | `our data` | the sheet counts 3 times the tooltip; the app has fewer hits |
+| 1878 Cold Blade IV, row "Cold Blade (postcancelled)": sheet 19 890%, ours 19 890% | none any more | put right since the page was written (#118 to #128) |
 | B, time of a step: 11 of 17 within 10%; most apart: Waltz of Wind (postcancelled) from Vine Knot (sheet 0.35 s, ours 1.85 s), Cold Blade (postcancelled) (sheet 0.67 s, ours 0.25 s), Breezy Blade (postcancelled) (sheet 0.43 s, ours 0.51 s), Binding Arrow into Quickslot (sheet 0.53 s, ours 0.60 s) | `not known` | The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 5 of the 6. All are in the table of times of the overview |
 
 Skills whose largest use in the app is below the sum of their tooltip:
@@ -49,20 +49,45 @@ Skills whose largest use in the app is below the sum of their tooltip:
 | skill | tooltip, % | app at most, % | why |
 |---|---|---|---|
 | 2853 Absolute: Bow Skill | 16 986 | 3 708 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 2855 Absolute: Charging Wind | 10 766 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
+| 2855 Absolute: Charging Wind | 10 766 | 5 144 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
 | 2861 Absolute: Crescent Kick | 2 992 | 1 816 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 2867 Absolute: Dagger of Protection | 5 208 | 2 180 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 2854 Absolute: Dash Kick | 2 122 | 1 061 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
-| 2866 Absolute: Descending Current | 7 080 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
-| 2863 Absolute: Evasive Explosion Shot | 4 482 | 2 490 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 2819 Fury Arrow | 2 961 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
-| 1871 Kamasylven Sword Training V | 5 226 | 1 742 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
-| 2862 Absolute: Razor Wind | 2 096 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
-| 2864 Absolute: Round Kick | 3 615 | 2 410 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
+| 2867 Absolute: Dagger of Protection | 5 208 | 3 028 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 1872 Spirit's Shackles | 2 048 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
-| 2858 Absolute: Tearing Arrow | 3 922 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
 | 1448 Ultimate: Blasting Gust | 1 638 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
-| 4061 Will of Descending Wind | 6 310 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
+
+## Second look, 2026-12-27
+
+For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game's files, client 3561, by [`class_mechanics_facts.py`](../../../scripts/research/class_mechanics_facts.py) and one-off reads of the action file. "Player": what a player says, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| The app counts 4 hits of the seed now, 33 592% for 1897 in all, the sheet's figure; the page's 'half' is out of date | computed | `combo_compare.mjs list`, 2026-12-27 |
+| 1897 calls the seed as a helper (60196) of its own and sets buff 18807 | files | effects of 1897 |
+| No way into a skill asks for the seed: a skill is never different because of it, only the vines come | files | ways in of all her skills |
+| In every combo of this page, and in S198, one of the 6 skills follows 1897 | computed | the lists of the combos |
+
+**C**, Borsty, S198, in keys: W+F or S+F, F, LMB, RMB, Q, Space, Shift+F, Shift+LMB, 1897 on the hotkey, Shift+RMB (held for 2 skills), Shift+E, Shift+Q.
+
+The combos of this page scored again with the app of 2026-12-27: A 7.41 s, 90 256 %/s; B 9.68 s, 85 794 %/s; Ours 5.70 s, 109 222 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
+
+Missing: whether the seed attacks once or with each of the 6 skills (question 25), and how long it waits.
+
+## Third look, 2026-12-27
+
+The class sheets with their formulas and notes (S71), the official patch notes (S231), BDO Class Hub (S232) and guides. "Sheet" and "player" are claims of
+players, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| 1897 Regeneration: 10 612% x2 and the seed 3092% x4, counted once | sheet | S71, by Netherax and Doll. It answers question 25 as far as players go |
+| On cooldown: 1885 Breezy Blade 80%; 1860 Wailing Wind and 1888 Waltz of Wind lose nothing for their time | sheet | S71 |
+| Regeneration 11 to 7 s; Rushing Wind 4 to 3 s, not on cooldown any more; Elven Rage has all 3 hits | official | S231, 2026 |
+| The long loop starts with Regeneration and has one of the six skills that open the seed right after it | player | S232 |
+| A guide of 2026-10-27 in Korean could not be read: no usable transcript | nothing found | video mqwb47ZEVec |
+
+**In the app**: right, but for uses on cooldown. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+
+Still missing: the exact share on cooldown of 1860 and 1888.
 
 ## Open questions
 

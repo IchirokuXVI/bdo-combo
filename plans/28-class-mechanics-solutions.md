@@ -73,6 +73,74 @@ When both specs of a class, or two classes, have the same mechanic (Martial Spir
 Shards of Mystic and Striker, the Keepers of Witch and Wizard, Imperious Command of
 Dark Knight), solve it once at the first of them and only check the other.
 
+## Status
+
+The first pass of the night of 2026-12-27, one row for each spec, in the order it was done. All 58
+specs are through: Kunoichi Succession was solved before, 50 have a draft here, and the 7 without a
+mechanic (plan 25 lists 7, not 8) still have none. Figures to put right are in
+[`class-data-figures.md`](../docs/research/class-data-figures.md). "Done": a draft is in
+[`specs/class-mechanics.md`](../specs/class-mechanics.md); nothing is accepted.
+
+| spec | state | sources read | missing |
+|---|---|---|---|
+| Ninja Succession | third look | S01, S06, S12, S14 to S17 (read before), files, S231, S232 | the shares on cooldown of the other eight skills. They are worth little: players use only Fox Claw that way. |
+| Musa Succession | third look | S105, S155, owner's tests, files, S231, S232, S248 | the share on cooldown of 4767 and of the extra attack of 4744. Both are below the average of a good combo, so neither is asked. |
+| Agent Awakening | done | S71, S157, S158, S159, files | whether the level goes up once for each hit or once for each skill (9164 hits twice), which only moves the start by one skill; what Piercing Round is worth, see Agent Succession. |
+| Agent Succession | third look | S71, S160, S161, S162, files, S231, S232 | whether Last Words hits 3 or 4 times (question 49). |
+| Drakania Awakening | third look | S71, S145, S163, S164, files, S231, S232, S242 | nothing that keeps it from being built. |
+| Witch Awakening | done | S71, S166, S167, S168, files | how often a Keeper's own attacks come: 2206 with each Voltaic Pulse by the sheet, the others unknown. |
+| Maegu Succession | done | S71, S169, files | nothing for the mechanic. |
+| Guardian Awakening | done | S112, S113, S170, files | nothing for the mechanic. 5174 Flow: Suppress after 5164 Searing Fang is a way our data does not have (combo A). |
+| Guardian Succession | done | S71, S146, S171, files | the time and the damage of 5063 Flow: Black Blood Eruption; 5204 counts 22 112% of 34 384%. |
+| Seraph Ascension | done | S71 (closed), S140, S141, S172, S173, S174, files | nothing that keeps it from being built. The owner can still try whether 9858 comes again before 8 s (question 29). |
+| Berserker Succession | third look | S71, S175, S176, S177, files, S231, S232, S245 (no transcript) | nothing. What the plain Fierce Strike does without Beast Form does not matter, since it is always on. |
+| Woosa Succession | third look | S71, S178, S179, S180, files, S231, S232, S257, S269 | how big a hit of the cloud is next to one of hers (question 42): a guide says small, the sheet counts it in full. And whether one cloud can be set off twice. |
+| Dosa Awakening | third look | S71, S154, S181, S182, files, S231, S232, S249 | nothing that keeps it from being built. How often a second attack of a circle works is a matter of the player's timing. |
+| Dark Knight Succession | done | S71, S108, S183, S184, S185, files | nothing for the mechanic. The time of 2274 Succession: Flow: Ravage Rake. |
+| Witch Succession | done | S71, S186, S187, files | nothing for the mechanic. The damage of 4989 Meteor Shower: Focus and 4950 Blizzard: Storm (the app counts 0), and the time of 4964. |
+| Woosa Awakening | third look | S71, S188, files, S231, S232, S251, S252 | nothing that keeps it from being built. How many flowers stand before a pull is the player's matter. |
+| Nova Awakening | third look | S71, S189, files, S231, S232, S250 | nothing that keeps it from being built. |
+| Sage Awakening | third look | S120, S152, S190, files, S231, S232, S243, S246, S247, S253, S254, S263 | how much faster a skill is when Overcharged (question 27). It can only be read from footage frame by frame or tested. |
+| Wizard Succession | done | S71, S191, S192, files | nothing. |
+| Warrior Awakening | done | S134, S135, S193, files | nothing that changes damage. |
+| Sorceress Succession | third look | files, S194, S231, S232 | nothing that keeps it from being built. |
+| Dark Knight Awakening | done | files, S196 | nothing that changes damage. |
+| Deadeye | third look | files, S197, S231, S232, S262 | nothing that keeps it from being built. |
+| Shai | third look | files, S121, S199, S231, S232, S258, S259 | nothing that keeps it from being built. A check in the game that the second Go! has full damage would still be good (question 31). |
+| Sorceress Awakening | third look | files, S201, S122, S231, S232 | the shard attack of 1806. In no combo read. |
+| Maegu Awakening | third look | files, S204, the sheet, S231, S232, S266 | nothing that keeps it from being built. |
+| Dosa Succession | done | the owner, files, S109 | nothing that changes damage in a loop. |
+| Berserker Awakening | done | files, S139 | nothing. Combo A has two steps that the app does not let follow (1849 after 1829, 1848 after 2739). |
+| Scholar | done | files, S208 | nothing that changes a combo. |
+| Archer | done | files, S111 | nothing that changes a normal combo. |
+| Ninja Awakening | done | files, S212 | the combo of the video of 2026-09-17, in frames. 2094 counts 25 304% in the app, which is the charged line without its second part (40 454% by the tooltip). |
+| Warrior Succession | done | files, S213 | nothing. |
+| Corsair Awakening | third look | the owner, files, S214, S231, S232, S234, S239, S267 | whether calling the Duo again gives more shots (question 46). By S234 a call moves it, which speaks against it. |
+| Sage Succession | done | files, S215 | whether Form Recall is used many times in its 5 s; the guide S215 does not do it. |
+| Maehwa Awakening | done | files, S143 | nothing. The page says that 2063 counts 0; it counts 36 492% now, the charged line. |
+| Tamer Awakening | third look | files, S129, S231, S232, S240, S241 | how big one of Heuklang's hits is here. In Succession players count 4 to 5% of a combo. |
+| Nova Succession | third look | files, the sheet, S200, S222, S231, S232 | nothing that keeps it from being built. |
+| Tamer Succession | third look | files, S216, S231, S232 | nothing that keeps it from being built. |
+| Mystic Awakening | third look | files, S195, S224, S231, S232, S238, S255, S256 | the shard version of four pre-awakening skills (question 45). Since no player uses them in Awakening, it matters little here. |
+| Lahn Awakening | done | files, S226 | nothing: still no mechanic. |
+| Lahn Succession | done | files, S114 | nothing: still no mechanic. F is left after its first kick, which decision 0067 covers. |
+| Musa Awakening | done | files, S227 | nothing: still no mechanic. |
+| Kunoichi Awakening | done | the owner, files, S228 | nothing: still no mechanic. |
+| Valkyrie Awakening | done | files, S229 | nothing: still no mechanic. |
+| Valkyrie Succession | done | files, S132, S133 | nothing: still no mechanic. |
+| Corsair Succession | done | files, S230, S153 | nothing: still no mechanic. That 6700 and 6731 call helpers is not settled: neither guide uses them for that. |
+| Ranger Awakening | third look | files, S198, S231, S232 | the exact share on cooldown of 1860 and 1888. |
+| Wizard Awakening | done | files, S202 | nothing. |
+| Drakania Succession | third look | files, the owner, S209, S210, S231, S232, S260 | whether 6923 gives 9 or 6. A look at the ion bar in the game would tell; the tooltip is trusted. |
+| Hashashin Awakening | done | the owner, files, S207 | nothing to ask. 5598 counts 9600% in the app (one small twister, 12 hits) for 22 080%. |
+| Hashashin Succession | done | the owner, files, S217 | nothing to ask. |
+| Wukong | third look | the owner, files, S206, S231, S232, S244, S264, S265 | nothing that keeps it from being built. |
+| Mystic Succession | third look | files, S211, S219, S220, S221, S231, S232, S253 | which fillers give how much (question 48). |
+| Striker Succession | third look | files, S205, S231, S232, S237, S253 | nothing that keeps it from being built. That the factor is 1.211 would still be good to test (question 45). |
+| Striker Awakening | third look | files, S125, S203, S223, S231, S232, S235, S236, S253, S270 | how much a shard adds to the three skills (question 33). It is in every combo, about every 6 s. |
+| Maehwa Succession | third look | the owner, files, S142, S231, S232, S261, S268 | the times of the five skills in Red Blade as the app needs them; they are in the client's files, to be read when it is built. |
+| Ranger Succession | done | files, the sheet, S218 | what the helper of Call of the Earth does (question 26, narrowed): 60 s of cooldown, so little. |
+
 ## The first six
 
 The owner's order. "Known" is from the pages and from `game-skills.json`, client 3561.
@@ -243,6 +311,8 @@ same thing, and drop those nobody needs any more.
 2. For each solution: does the system hold it? A class it does not hold is named.
 
 ## Step 4: the plan to build it
+
+Written on 2026-12-27: [plan 30](30-build-class-mechanics.md). Step 3 is the first step of its part 5.
 
 A plan of its own, in small parts: the data, the scoring, the checks, then the search,
 then what the user sees. The first class to build is Kunoichi Succession: nearly

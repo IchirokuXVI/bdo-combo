@@ -1,6 +1,6 @@
 # Sage Succession: mechanics and combos
 
-Checked: 2026-12-26. Region: NA/EU. Patch: 2026-12-24 (client 3561).
+Checked: 2026-12-27. Region: NA/EU. Patch: 2026-12-24 (client 3561).
 Tooltips: S04 and the installed client, by [`game_files_tables.py`](../../../scripts/research/game_files_tables.py).
 Numbers of ours are `computed` by [`combo_compare.mjs`](../../../scripts/research/combo_compare.mjs) with the app's code.
 How to read this page: [class-mechanics.md](../class-mechanics.md). The combos are for comparing, not for the app.
@@ -61,7 +61,7 @@ The player wrote keys; the numbers are ours, from the keys of `game-skills.json`
 **B**: 6297 Prime: Illusion Expansion, 6277 Prime: Ator's Fist III, 6295 Prime: Spatial Collapse IV, 6191 Flow: Finishing Touch, 6283 Prime: Ator's Mark III, 6296 Prime: Void Gateways, 6230 Dimensional Compression, 6346 Prime: Rift Storm, 6287 Prime: Form Shift IV, 6229 Flow: Form Recall.
 The player wrote keys; the numbers are ours, from the keys of `game-skills.json`.
 
-**Ours**, the best of the generator at 11 s, "Most damage", default Parameters: 6297 Prime: Illusion Expansion, 6277 Prime: Ator's Fist III, 6287 Prime: Form Shift IV, 6280 Prime: Spatial Fissure III, 6283 Prime: Ator's Mark III, 6296 Prime: Void Gateways, 6295 Prime: Spatial Collapse IV, 6280 Prime: Spatial Fissure III, 6297 Prime: Illusion Expansion, 6277 Prime: Ator's Fist III. 10.75 s, 768 282% damage, 71 476 %/s.
+**Ours**, the best of the generator at 11 s, "Most damage", default Parameters: 6297 Prime: Illusion Expansion, 6277 Prime: Ator's Fist III, 6287 Prime: Form Shift IV, 6280 Prime: Spatial Fissure III, 6283 Prime: Ator's Mark III, 6296 Prime: Void Gateways, 6295 Prime: Spatial Collapse IV, 6280 Prime: Spatial Fissure III, 6297 Prime: Illusion Expansion, 6277 Prime: Ator's Fist III. 10.75 s, 768 282% damage, 71 476 %/s (the same steps scored again on 2026-12-27).
 
 ## Differences
 
@@ -77,6 +77,24 @@ Skills whose largest use in the app is below the sum of their tooltip:
 | skill | tooltip, % | app at most, % | why |
 |---|---|---|---|
 | 6153 Absolute: Kyve Mastery | 16 050 | 2 675 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
+
+## Second look, 2026-12-27
+
+For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game's files, client 3561, by [`class_mechanics_facts.py`](../../../scripts/research/class_mechanics_facts.py) and one-off reads of the action file. "Player": what a player says, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| Overdrive is Casting Speed +1% for each stack, 10 stacks, 10 s | files | buffs 18391 to 18400, group 2189 |
+| Dimensional Power lasts 5 s (buff 18388, group 2190); 6229 asks for it out of a change, a roll or a run, for 200 to 250 stamina a time | files | ways into 6229 |
+| The skill that lowers the enemies' Damage Reduction comes first, and its cooldown sets the length of the pass | player | S215, 2025-09-12 |
+| Reset is used right after the class buff, to have it twice | player | S215, 2025-09-12 |
+| Shift+RMB is never the first skill; Shift+F comes sooner for its AP +20 for those below the AP cap (the tooltip of 6297 says +15) | player, tooltip | S215, 2025-09-12; the tooltip is trusted for the number |
+
+**C**, Otterspace, S215, 2025-09-12, in keys: S+F, hold LMB for its flow, S+E, Shift+F, F, F, S+C, Shift+RMB, Shift+Q, W+RMB, Shift+LMB.
+
+The combos of this page scored again with the app of 2026-12-27: A 12.98 s, 60 514 %/s (1 break); B 11.97 s, 67 156 %/s; Ours 10.75 s, 71 476 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
+
+Missing: whether Form Recall is used many times in its 5 s; the guide S215 does not do it.
 
 ## Open questions
 

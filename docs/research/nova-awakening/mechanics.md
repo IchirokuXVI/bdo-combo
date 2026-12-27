@@ -1,6 +1,6 @@
 # Nova Awakening: mechanics and combos
 
-Checked: 2026-12-26. Region: NA/EU. Patch: 2026-12-24 (client 3561).
+Checked: 2026-12-27. Region: NA/EU. Patch: 2026-12-24 (client 3561).
 Tooltips: S04 and the installed client, by [`game_files_tables.py`](../../../scripts/research/game_files_tables.py).
 Numbers of ours are `computed` by [`combo_compare.mjs`](../../../scripts/research/combo_compare.mjs) with the app's code.
 How to read this page: [class-mechanics.md](../class-mechanics.md). The combos are for comparing, not for the app.
@@ -59,7 +59,7 @@ Both are from the class sheet (S71), by its author. Both are all in Accel. No se
 
 **B**: 5914 Accel: Star's Call, 7401 Accel: Frozen Ring, 5912 Accel: Swooping Ring, 5913 Royal Fencing: Lunge, 5913 Royal Fencing: Lunge, 5907 Starfall III, 5911 Accel: Royal Fencing: Remise, 5921 Royal Fencing: Riposte, 6469 Brutal Ring, 5881 Slicing Ring, 5910 Accel: Royal Fencing: Fleche.
 
-**Ours**, the best of the generator at 5 s, "Most damage", default Parameters: 5904 Royal Fencing: Fleche III, 5913 Royal Fencing: Lunge, 5907 Starfall III, 5921 Royal Fencing: Riposte, 5901 Royal Fencing: Remise III, 5894 Comet IV, 5912 Accel: Swooping Ring, 5911 Accel: Royal Fencing: Remise, 7401 Accel: Frozen Ring. 4.77 s, 466 635% damage, 97 917 %/s.
+**Ours**, the best of the generator at 5 s, "Most damage", default Parameters: 5904 Royal Fencing: Fleche III, 5913 Royal Fencing: Lunge, 5907 Starfall III, 5921 Royal Fencing: Riposte, 5901 Royal Fencing: Remise III, 5894 Comet IV, 5912 Accel: Swooping Ring, 5911 Accel: Royal Fencing: Remise, 7401 Accel: Frozen Ring. 6.42 s, 529 668% damage, 82 493 %/s (the same steps scored again on 2026-12-27).
 
 ## Differences
 
@@ -76,16 +76,47 @@ Skills whose largest use in the app is below the sum of their tooltip:
 
 | skill | tooltip, % | app at most, % | why |
 |---|---|---|---|
-| 5747 Absolute: Chain Strike | 7 460 | 3 730 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 5813 Absolute: Countergambit | 6 696 | 3 348 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
-| 5829 Absolute: Flowing Star | 14 520 | 2 904 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 | 5877 Absolute: Punishing Trap | 3 144 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
-| 5836 Absolute: Quoratum's Ascension | 6 328 | 3 164 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 5886 Royal Fencing: Attack V | 12 945 | 2 589 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
-| 5904 Royal Fencing: Fleche III | 14 661 | 9 774 | `not known`: the tooltip adds up lines that may not come in one use; not looked at further |
 | 5901 Royal Fencing: Remise III | 24 508 | 12 254 | `not known`: the tooltip adds up lines that may not come in one use; not looked at further |
-| 5921 Royal Fencing: Riposte | 23 248 | 11 464 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 | 5764 Absolute: Vengeful Star | 13 601 | 5 292 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
+
+## Second look, 2026-12-27
+
+For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game's files, client 3561, by [`class_mechanics_facts.py`](../../../scripts/research/class_mechanics_facts.py) and one-off reads of the action file. "Player": what a player says, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| Star's Breath for each hit, in %: Slicing Ring 3, Swooping Ring 4, Comet 1, Frozen Ring 4.8, Remise 2.6, Fleche 2, Starfall 4, Lunge 1.5, Star's Call 5, Riposte 2.8, Twisted Orbit 1, Brutal Ring 1.6, Royal Fencing 1.5. Combust Life gives 40 at once | files | `TRAN_ATT_RECOV` in the skill scripts, `USE_SKILL_SRP_RECOVER` of 5909 |
+| The Accel versions (5910, 5911, 5912, 5914, 7401) give none | files | the same scripts have no such line |
+| Accel is buff 18316, 30 s; En Garde has 30 s of cooldown. So Accel can be kept on if the bar is full again when it ends | files | buff 18316, group 2180 |
+| An Accel version starts only with the buff, and the plain version of the same skill only without it: a combo never has both, unless Accel starts or ends in it | files | conditions on group 2180 in the ways |
+| To fill the bar first: Frozen Ring, Brutal Ring, Slicing Ring, Star's Call, Combust Life; then the Accel combo | player | S189, 2025-09-30 |
+| Our best combo has plain Fleche and Remise beside Accel skills: it cannot be played as written | computed | order of the combo above |
+
+**C**, Borsty, S189, names by the player: Accel: Swooping Ring, Accel: Fleche, Lunge, Starfall, Accel: Remise, Riposte, Accel: Twisted Orbit, Accel: Star's Call, Accel: Frozen Ring, Frozen Ring, Brutal Ring, Slicing Ring. The plain Frozen Ring near the end is where Accel ends, or a second name for the same key: `unverified`.
+
+The combos of this page scored again with the app of 2026-12-27: A 5.95 s, 71 671 %/s; B 15.02 s, 40 985 %/s (1 break); Ours 6.42 s, 82 493 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
+
+Missing: whether a hit on 10 enemies gives Star's Breath once or 10 times. It decides whether Accel is always on (question 44).
+
+## Third look, 2026-12-27
+
+The class sheets with their formulas and notes (S71), the official patch notes (S231), BDO Class Hub (S232) and guides. "Sheet" and "player" are claims of
+players, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| Plain and Accel, as the sheet counts them: 5904 / 5910 Fleche 14 661 and 4125% x9; 5901 / 5911 Remise 6127% x5 and 7407% x5; 5918 / 5914 Star's Call 10 018% x3 and 10 832% x2; Frozen Ring 6847% x5 and 7225% x4; Swooping Ring 7770% x2 and 8710% x2 | sheet | S71, by hiLLo. On cooldown 40% |
+| Star's Breath for each hit, in %: Star's Call 5, Starfall 4, Slicing Ring 3, Fleche 2, Brutal Ring 1.6, Twisted Orbit 1. 5923 Fuse Gravity gives 25 at once | official | S231, 2025-04-30 and 2026-06-25 |
+| From under 15%, Star's Ring, Fuse Gravity, Star's Ring, 5909 Combust Life and Fuse Gravity fill it to about 90% | player | S232 |
+| A loop that never leaves Accel for long is played | player | S250, 2026-07-08 |
+| 5894 Comet and 5913 Lunge make 5880 Break Orbit ready again | official | S231, 2025-12-11 |
+| 5901 Remise plain has a second set of attacks: 24 508% where the app has 12 254% | files; sheet | [class-data-figures.md](../class-data-figures.md) |
+
+**In the app**: it mixes Accel and plain versions in one combo, which nobody can play, and leaves out 8 hits of 5910 and 2 of 5911. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+
+Still missing: nothing that keeps it from being built.
 
 ## Open questions
 

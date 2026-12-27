@@ -1,6 +1,6 @@
 # Scholar Ascension: mechanics and combos
 
-Checked: 2026-12-26. Region: NA/EU. Patch: 2026-12-24 (client 3561).
+Checked: 2026-12-27. Region: NA/EU. Patch: 2026-12-24 (client 3561).
 Tooltips: S04 and the installed client, by [`game_files_tables.py`](../../../scripts/research/game_files_tables.py).
 Numbers of ours are `computed` by [`combo_compare.mjs`](../../../scripts/research/combo_compare.mjs) with the app's code.
 How to read this page: [class-mechanics.md](../class-mechanics.md). The combos are for comparing, not for the app.
@@ -49,7 +49,7 @@ Both are from the class sheet (S71), whose author took A from an older sheet and
 
 **C**: 8027 Absolute: One Small Step, 8035 Absolute: Hammer in the Knee, 8174 Flow: Golden Blockade V, 8023 Absolute: Hammer Punch, 8019 Absolute: Drop Kick, 8141 Flow: Golden Vines V, 8154 Hammer Smash IV, 8077 Absolute: Hammer Throw, 8190 Flow: Golden Skyfall V, 8165 Hammerfall III, 8162 Hammer Spin IV, 8071 Absolute: Potential Energy, 8147 Flow: Golden Thunder, 8035 Absolute: Hammer in the Knee, 8174 Flow: Golden Blockade V.
 
-**Ours**, the best of the generator at 10 s, "Most damage", default Parameters: 8141 Flow: Golden Vines V, 8023 Absolute: Hammer Punch, 8031 Absolute: Gravity Anchor, 8158 Infinite Power IV, 8065 Absolute: Attraction, 8077 Absolute: Hammer Throw, 8190 Flow: Golden Skyfall V, 8165 Hammerfall III, 8023 Absolute: Hammer Punch, 8019 Absolute: Drop Kick, 8141 Flow: Golden Vines V, 8015 Absolute: Hammer Strike, 8040 Absolute: Gravity Field. 9.83 s, 926 552% damage, 94 293 %/s.
+**Ours**, the best of the generator at 10 s, "Most damage", default Parameters: 8141 Flow: Golden Vines V, 8023 Absolute: Hammer Punch, 8031 Absolute: Gravity Anchor, 8158 Infinite Power IV, 8065 Absolute: Attraction, 8077 Absolute: Hammer Throw, 8190 Flow: Golden Skyfall V, 8165 Hammerfall III, 8023 Absolute: Hammer Punch, 8019 Absolute: Drop Kick, 8141 Flow: Golden Vines V, 8015 Absolute: Hammer Strike, 8040 Absolute: Gravity Field. 9.83 s, 754 517% damage, 76 786 %/s (the same steps scored again on 2026-12-27).
 
 ## Differences
 
@@ -57,10 +57,10 @@ Both are from the class sheet (S71), whose author took A from an older sheet and
 |---|---|---|
 | A, 8147 Flow: Golden Thunder: left out, no time in our data | `our data` | it has no time in `game-skills.json`: no attack or no start of its own was read, so no step can use it |
 | B, 8184 Flow: Golden Wave V: cannot follow Absolute: Gravity Field (exit); put a wait before it | `not known` | ways into the skill in the action files; the player may press something in between |
-| 8147 Flow: Golden Thunder, row "Golden Thunder (30% Bonus)": sheet 19 298%, ours 0% | `our data` | the tooltip gives its damage as a multiple of another skill's, which the app does not work out |
-| 8040 Absolute: Gravity Field, row "Gravity Field": sheet 26 500%, ours 13 250% | `our data` | the sheet counts every hit of the tooltip; the app has fewer hits |
+| 8147 Flow: Golden Thunder, row "Golden Thunder (30% Bonus)": sheet 19 298%, ours 19 298% | none any more | put right since the page was written (#118 to #128) |
+| 8040 Absolute: Gravity Field, row "Gravity Field": sheet 26 500%, ours 26 500% | none any more | put right since the page was written (#118 to #128) |
 | A, time of a step: 4 of 5 within 10%; most apart: Gravity Field (sheet 1.03 s, ours 0.56 s) | `not known` | The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 0 of the 1. All are in the table of times of the overview |
-| 8158 Infinite Power IV, row "Infinite Power (after skills)": sheet 23 936%, ours 67 316% | `cut short` | the sheet counts 2 of 2 hits of 11968%: its row leaves the skill early |
+| 8158 Infinite Power IV, row "Infinite Power (after skills)": sheet 23 936%, ours 31 594% | `cut short` | the sheet counts 2 of 2 hits of 11968%: its row leaves the skill early |
 | B, time of a step: 2 of 5 within 10%; most apart: Hammer Spin (sheet 1.48 s, ours 3.41 s), Hammer Smash (sheet 1.72 s, ours 1.53 s), Hammer Punch (sheet 0.35 s, ours 0.39 s) | `not known` | The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 2 of the 3. All are in the table of times of the overview |
 | C, time of a step: 3 of 6 within 10%; most apart: One Small Step (sheet 0.73 s, ours 1.12 s), Hammer Spin (sheet 1.48 s, ours 1.74 s), Hammer Smash (sheet 1.72 s, ours 1.50 s) | `not known` | the order is `unverified`, and our time of a step depends on the next skill. The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 2 of the 3. All are in the table of times of the overview |
 
@@ -68,11 +68,22 @@ Skills whose largest use in the app is below the sum of their tooltip:
 
 | skill | tooltip, % | app at most, % | why |
 |---|---|---|---|
-| 8179 Flow: Golden Thorns V | 18 230 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
-| 8040 Absolute: Gravity Field | 26 500 | 13 250 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 8055 Absolute: Gravity Press | 14 320 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
 | 8169 Gravity's Grip | 3 772 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
-| 8011 Absolute: Hammer Mastery | 15 867 | 3 526 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
+
+## Second look, 2026-12-27
+
+For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game's files, client 3561, by [`class_mechanics_facts.py`](../../../scripts/research/class_mechanics_facts.py) and one-off reads of the action file. "Player": what a player says, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| The circle's +30 is a fixed amount of damage (buff type 1, -30 health) on a critical hit, 10 s: a number, not a share of the hit | files | 8122, group 2237. This answers what it is; whether the game shows it as a number of its own is still question 28 |
+| Against hits of hundreds in the combat analyzer it adds little | computed | one hit of the owner's Kunoichi was 254 to 928 |
+
+**D**, Borsty, S208, in keys: E, W+E, F (held for 2 skills), Shift+LMB, Shift+F, Space, S+RMB (held for 2), Shift+RMB, Shift+C.
+
+The combos of this page scored again with the app of 2026-12-27: A 11.02 s, 73 963 %/s; B 14.22 s, 79 912 %/s; C 15.10 s, 75 385 %/s; Ours 9.83 s, 76 786 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
+
+Missing: nothing that changes a combo.
 
 ## Open questions
 

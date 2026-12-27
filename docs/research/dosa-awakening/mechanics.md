@@ -1,6 +1,6 @@
 # Dosa Awakening: mechanics and combos
 
-Checked: 2026-12-26. Region: NA/EU. Patch: 2026-12-24 (client 3561).
+Checked: 2026-12-27. Region: NA/EU. Patch: 2026-12-24 (client 3561).
 Tooltips: S04 and the installed client, by [`game_files_tables.py`](../../../scripts/research/game_files_tables.py).
 Numbers of ours are `computed` by [`combo_compare.mjs`](../../../scripts/research/combo_compare.mjs) with the app's code.
 How to read this page: [class-mechanics.md](../class-mechanics.md). The combos are for comparing, not for the app.
@@ -49,7 +49,7 @@ The four combos are from the class sheet (S71), by two players, each with and wi
 
 **D**: 8769 Elements: Generate, 8806 Fire: Spread, 8805 Wood: Stake, 8789 Fire: Blaze IV, 8802 Fire: Burst, 8785 Wood: Bend IV, 8776 Sundering Sweep, 8801 Water: Weave IV, 8803 Water: Flood, 8809 Metal: Pour, 8793 Earth: Till IV, 8797 Metal: Temper IV, 8804 Metal: Alloy, 8808 Earth: Reap.
 
-**Ours**, the best of the generator at 13 s, "Most damage", default Parameters: 8806 Fire: Spread, 8789 Fire: Blaze IV, 8801 Water: Weave IV, 8809 Metal: Pour, 8797 Metal: Temper IV, 8793 Earth: Till IV, 8776 Sundering Sweep, 8761 Dual Slash, 8631 Morning Fog, 8670 Absolute: Taeguk, 8656 Absolute: Fogbloom, 8764 Reverse: Blade Waltz, 8678 Absolute: Cloud Shield. 12.36 s, 680 450% damage, 55 049 %/s.
+**Ours**, the best of the generator at 13 s, "Most damage", default Parameters: 8806 Fire: Spread, 8789 Fire: Blaze IV, 8801 Water: Weave IV, 8809 Metal: Pour, 8797 Metal: Temper IV, 8793 Earth: Till IV, 8776 Sundering Sweep, 8761 Dual Slash, 8631 Morning Fog, 8670 Absolute: Taeguk, 8656 Absolute: Fogbloom, 8764 Reverse: Blade Waltz, 8678 Absolute: Cloud Shield. 13.31 s, 709 809% damage, 53 330 %/s (the same steps scored again on 2026-12-27).
 
 ## Differences
 
@@ -65,12 +65,12 @@ The four combos are from the class sheet (S71), by two players, each with and wi
 | 8801+8803 Water: Weave IV, row "Water: Weave -> Water: Flood": sheet 28 257%, ours 17 451% | `our data` | the sheet counts 3 times the tooltip; the app has fewer hits |
 | 8809 Metal: Pour, row "Metal: Pour (Accel, skip 1st hit)": sheet 17 108%, ours 24 029% | `cut short` | the sheet counts 2 of 2 hits of 8554%: its row leaves the skill early |
 | 8797+8804 Metal: Temper IV, row "Metal: Temper -> Metal: Alloy": sheet 34 444%, ours 17 222% | `our data` | the sheet counts 2 times the tooltip; the app has fewer hits |
-| 8805 Wood: Stake, row "Wood: Stake - 2 Hit": sheet 19 639%, ours 7 210% | `our data` | the sheet counts 2 hits of 3605% (at most 2), 3 hits of 4143% (at most 3); the app has fewer hits |
+| 8805 Wood: Stake, row "Wood: Stake - 2 Hit": sheet 19 639%, ours 32 068% | `our data` | the sheet counts 2 hits of 3605% (at most 2), 3 hits of 4143% (at most 3); the app has fewer hits |
 | A, time of a step: 6 of 9 within 10%; most apart: Wood: Stake - 2 Hit (sheet 1.80 s, ours 3.37 s), Earth: Till into Nail Down (sheet 1.23 s, ours 1.54 s), Fire: Spread (sheet 0.55 s, ours 0.65 s) | `not known` | The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 3 of the 3. All are in the table of times of the overview |
-| 8776 Sundering Sweep, row "Sundering Sweep - 1 Hit": sheet 5 252%, ours 7 197% | `cut short` | the sheet counts 1 of 1 hits of 5252%: its row leaves the skill early |
+| 8776 Sundering Sweep, row "Sundering Sweep - 1 Hit": sheet 5 252%, ours 17 701% | `cut short` | the sheet counts 1 of 1 hits of 5252%: its row leaves the skill early |
 | B, time of a step: 5 of 8 within 10%; most apart: Earth: Reap (sheet 1.78 s, ours 4.10 s), Wood: Stake - 1 Hit (sheet 1.15 s, ours 1.00 s), Fire: Blaze (sheet 0.98 s, ours 0.87 s) | `not known` | The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 1 of the 3. All are in the table of times of the overview |
 | 8789+8802 Fire: Blaze IV, row "Fire: Blaze -> Fire: Burst": sheet 31 048%, ours 15 524% | `our data` | the sheet counts 2 times the tooltip; the app has fewer hits |
-| 8805 Wood: Stake, row "Wood: Stake - Full Cast": sheet 32 068%, ours 7 210% | `our data` | the sheet counts 2 hits of 3605% (tooltip: 1) and 3 hits of 4143% (tooltip: 1) and 3 hits of 4143% (tooltip: 1); the app has fewer hits |
+| 8805 Wood: Stake, row "Wood: Stake - Full Cast": sheet 32 068%, ours 32 068% | none any more | put right since the page was written (#118 to #128) |
 | C, time of a step: 5 of 8 within 10%; most apart: Wood: Stake - Full Cast (sheet 2.55 s, ours 3.37 s), Earth: Till into Nail Down (sheet 1.23 s, ours 1.54 s), Fire: Spread (sheet 0.55 s, ours 0.65 s) | `not known` | The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 3 of the 3. All are in the table of times of the overview |
 | D, time of a step: 5 of 7 within 10%; most apart: Earth: Reap (sheet 1.78 s, ours 4.10 s), Wood: Stake - Full Cast (sheet 2.55 s, ours 1.00 s) | `not known` | The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 1 of the 2. All are in the table of times of the overview |
 | 8785 Wood: Bend IV: in all the combos, in none of our three | `mechanic` | the players put it where its element generates; we do not count that |
@@ -81,12 +81,42 @@ Skills whose largest use in the app is below the sum of their tooltip:
 
 | skill | tooltip, % | app at most, % | why |
 |---|---|---|---|
-| 8642 Absolute: Blade Waltz | 18 702 | 12 468 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 8615 Absolute: Cloudveil | 9 048 | 4 524 | `not known`: the tooltip adds up lines that may not come in one use; not looked at further |
-| 8775 Enlightened Blade Mastery V | 7 488 | 1 872 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
-| 8635 Absolute: Fog Cleave | 9 108 | 6 408 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 8611 Absolute: Taehak Way of Hwando | 9 520 | 1 904 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
-| 8805 Wood: Stake | 11 891 | 7 210 | `our data`: only the first attack is counted |
+
+## Second look, 2026-12-27
+
+For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game's files, client 3561, by [`class_mechanics_facts.py`](../../../scripts/research/class_mechanics_facts.py) and one-off reads of the action file. "Player": what a player says, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| The circles are played for their buffs too: special attack damage, damage reduction, attack speed | player | S181, 2026-09-07; agrees with 8769 |
+| The class is 10 to 15% behind others in damage, and wants attack speed | player | S181, an impression |
+| 8806 Fire: Spread and 8809 Metal: Pour have an attack that asks whether their circle's object is out | files | objects 60080 and 60082 |
+| Three skills have the Iron Tiger, 1945% once: 8776, 8781, 8807. It is not an element and leaves no circle | tooltips | 8776, 8781, 8807 |
+| Many skills on the same keys as Succession ones: the weapon in hand decides, no conflict | files | `IsWeaponChange` |
+
+**E**, Borsty, S182, keys matched by us, the first two only once: 8781 Enlightened Haze, 8777 Winged Kick, then 8801 Water: Weave, 8803 Flood, 8797 Metal: Temper, 8804 Alloy, 8793 Earth: Till, 8789 Fire: Blaze, 8802 Burst, 8785 Wood: Bend, and again: each element sets off the circle of the one before it.
+
+The combos of this page scored again with the app of 2026-12-27: A 18.02 s, 38 884 %/s (1 break); B 16.35 s, 43 048 %/s (1 break); C 18.80 s, 39 033 %/s (1 break); D 17.13 s, 43 023 %/s (1 break); Ours 13.31 s, 53 330 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
+
+Missing: how many of the 5 hits of a circle land on one enemy (question 43); how many of the 14 circles of combo A are second attacks.
+
+## Third look, 2026-12-27
+
+The class sheets with their formulas and notes (S71), the official patch notes (S231), BDO Class Hub (S232) and guides. "Sheet" and "player" are claims of
+players, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| A circle is counted with all 5 hits, 9 725%, in every row of the sheet | sheet | S71, by Netherax, Aidex and Quadra. It answers question 43 as far as players go |
+| Circles in one pass: 14 in the combo "Aidex Quadra", 11 in "Sasa". By our rules the first gives 8, so 6 of its 14 are second attacks | sheet; computed | S71; the check in the spec |
+| A skill and its flow, as the sheet writes them: Temper into Alloy 8611% x4, Blaze into Burst 7762% x4, Weave into Flood 4016% x3 + 5403% x3, Till 7569% x6, Bend 4292% x7. The app has the same | sheet | S71 |
+| The order fire, wood, water, metal, earth sets off a circle at every step; each round starts with S + RMB | player | S249, 2026-11-24; S232, by Aidex |
+| All AP of an element skill: +20 to +22; earth into metal also gives All DP +20 | official | S231, 2026-02-12 |
+| 8719 is not in our data of this spec, and 8625's four attacks are 3004% each by the tooltip: neither is in a combo | our data | `game-skills.json` |
+
+**In the app**: the circles count nothing: 77 800% in a pass of combo A, and the All AP +22 is missing. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+
+Still missing: nothing that keeps it from being built. How often a second attack of a circle works is a matter of the player's timing.
 
 ## Open questions
 

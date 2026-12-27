@@ -1,6 +1,6 @@
 # Maegu Awakening: mechanics and combos
 
-Checked: 2026-12-26. Region: NA/EU. Patch: 2026-12-24 (client 3561).
+Checked: 2026-12-27. Region: NA/EU. Patch: 2026-12-24 (client 3561).
 Tooltips: S04 and the installed client, by [`game_files_tables.py`](../../../scripts/research/game_files_tables.py).
 Numbers of ours are `computed` by [`combo_compare.mjs`](../../../scripts/research/combo_compare.mjs) with the app's code.
 How to read this page: [class-mechanics.md](../class-mechanics.md). The combos are for comparing, not for the app.
@@ -59,7 +59,7 @@ Both are from the class sheet (S71), by its author; A is the longer, two rounds 
 
 **B**: 7365 Foxflare Ambush, 7353 Foxflare Fleche, 7363 Foxflare Stroke, 7336 Emberclaw Slash IV, 7366 Flow: Emberclaw Sweep, 7352 Foxflare Cleave, 7347 Twirling Rhapsody III, 7340 Twirling Foxflare IV, 7341 Flow: Foxflare Encore, 7350 Emberclaw Finale III, 7353 Foxflare Fleche, 7344 Emberclaw Crush III, 7355 Twirling Retreat, 7332 Emberclaw Torrent IV, 7352 Foxflare Cleave.
 
-**Ours**, the best of the generator at 16 s, "Most damage", default Parameters: 7366 Flow: Emberclaw Sweep, 7363 Foxflare Stroke, 7336 Emberclaw Slash IV, 7353 Foxflare Fleche, 7350 Emberclaw Finale III, 7364 Fan Kick, 7352 Foxflare Cleave, 7332 Emberclaw Torrent IV, 7347 Twirling Rhapsody III, 7344 Emberclaw Crush III, 7355 Twirling Retreat, 7363 Foxflare Stroke, 7387 Elvia: Twirling Bloom, 7340 Twirling Foxflare IV, 7353 Foxflare Fleche, 7364 Fan Kick, 7352 Foxflare Cleave, 7336 Emberclaw Slash IV, 7366 Flow: Emberclaw Sweep, 7332 Emberclaw Torrent IV, 7347 Twirling Rhapsody III, 7363 Foxflare Stroke, 7355 Twirling Retreat, 7350 Emberclaw Finale III, 7364 Fan Kick, 7353 Foxflare Fleche, 7245 Heavenly Return, 7196 Absolute: Spirit Swirl. 15.97 s, 1 182 720% damage, 74 082 %/s.
+**Ours**, the best of the generator at 16 s, "Most damage", default Parameters: 7366 Flow: Emberclaw Sweep, 7363 Foxflare Stroke, 7336 Emberclaw Slash IV, 7353 Foxflare Fleche, 7350 Emberclaw Finale III, 7364 Fan Kick, 7352 Foxflare Cleave, 7332 Emberclaw Torrent IV, 7347 Twirling Rhapsody III, 7344 Emberclaw Crush III, 7355 Twirling Retreat, 7363 Foxflare Stroke, 7387 Elvia: Twirling Bloom, 7340 Twirling Foxflare IV, 7353 Foxflare Fleche, 7364 Fan Kick, 7352 Foxflare Cleave, 7336 Emberclaw Slash IV, 7366 Flow: Emberclaw Sweep, 7332 Emberclaw Torrent IV, 7347 Twirling Rhapsody III, 7363 Foxflare Stroke, 7355 Twirling Retreat, 7350 Emberclaw Finale III, 7364 Fan Kick, 7353 Foxflare Fleche, 7245 Heavenly Return, 7196 Absolute: Spirit Swirl. 18.79 s, 1 332 095% damage, 70 884 %/s (the same steps scored again on 2026-12-27).
 
 ## Differences
 
@@ -75,8 +75,8 @@ Both are from the class sheet (S71), by its author; A is the longer, two rounds 
 | 7347 Twirling Rhapsody III, row "Twirling Rhapsody [Spiritforged]": sheet 14 106%, ours 10 449% | `mechanic` | x1.35: Spiritforged |
 | 7340+7341 Twirling Foxflare IV, row "Twirling Foxflare + Encore [Spiritforged]": sheet 31 310%, ours 12 735% | `mechanic` | 12 735% of Twirling Foxflare, and 18 575% of Encore: 5 hits of 2972%, x1.25 for Spiritforged; the app has nothing for Encore |
 | 7344 Emberclaw Crush III, row "Emberclaw Crush (2) from Fleche": sheet 16 520%, ours 22 026% | `cut short` | the sheet counts 2 of 2 hits of 8260%: its row leaves the skill early |
-| 7332 Emberclaw Torrent IV, row "Emberclaw Torrent (3)": sheet 16 274%, ours 18 988% | `cut short` | the sheet counts 2 of 2 hits of 8137%: its row leaves the skill early |
-| 7363 Foxflare Stroke, row "Foxflare Stroke [Spiritforged]": sheet 13 356%, ours 6 678% | `our data` | the sheet counts every hit of the tooltip; the app has fewer hits |
+| 7332 Emberclaw Torrent IV, row "Emberclaw Torrent (3)": sheet 16 274%, ours 35 262% | `cut short` | the sheet counts 2 of 2 hits of 8137%: its row leaves the skill early |
+| 7363 Foxflare Stroke, row "Foxflare Stroke [Spiritforged]": sheet 13 356%, ours 13 356% | none any more | put right since the page was written (#118 to #128) |
 | A, time of a step: 12 of 23 within 10%; most apart: Emberclaw Crush (sheet 0.92 s, ours 3.08 s), Foxflare Ambush [Spiritforged] (cancelled) (sheet 0.62 s, ours 1.95 s), Foxflare Cleave [Spiritforged] (sheet 0.40 s, ours 0.62 s), Foxflare Stroke [Spiritforged] (sheet 0.55 s, ours 0.37 s) | `not known` | The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 9 of the 11. All are in the table of times of the overview |
 | B, time of a step: 7 of 11 within 10%; most apart: Foxflare Cleave [Spiritforged] (sheet 0.40 s, ours 1.80 s), Foxflare Ambush [Spiritforged] (cancelled) (sheet 0.62 s, ours 0.76 s), Foxflare Stroke (1) [Spiritforged] (sheet 0.30 s, ours 0.37 s), Foxflare Cleave [Spiritforged] (sheet 0.40 s, ours 0.46 s) | `not known` | The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 4 of the 4. All are in the table of times of the overview |
 | 7364 Fan Kick: we repeat it, no player does | `our search` | cooldown 5 s, 6 848% a use: it is ready again within the combo, and the search takes it |
@@ -85,13 +85,41 @@ Skills whose largest use in the app is below the sum of their tooltip:
 
 | skill | tooltip, % | app at most, % | why |
 |---|---|---|---|
-| 7170 Absolute: Bared Claws | 2 952 | 1 476 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 7166 Absolute: Charm Mastery | 7 310 | 2 088 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
-| 7332 Emberclaw Torrent IV | 35 262 | 18 988 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 7364 Fan Kick | 15 978 | 6 848 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 7363 Foxflare Stroke | 13 356 | 6 678 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 7361 Foxtail Fans Mastery V | 8 072 | 2 018 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
-| 7222 Absolute: Lurking Claws | 7 770 | 2 590 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
+
+## Second look, 2026-12-27
+
+For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game's files, client 3561, by [`class_mechanics_facts.py`](../../../scripts/research/class_mechanics_facts.py) and one-off reads of the action file. "Player": what a player says, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| There is no table of the damage of a line in the client, so the added damage can only come from the sheet or from a test | files | checked for client 3561 |
+| Borsty's combo goes from an Emberclaw skill to a fan skill and back in the same pass | player | S204, 2025-10-06 |
+
+**C**, Borsty, S204, in keys: W+RMB, RMB, S+RMB, Q, LMB, S+F, Shift+Q, Shift+F, A/D+RMB, Shift+RMB, S+E, and again.
+
+The combos of this page scored again with the app of 2026-12-27: A 23.93 s, 56 153 %/s (1 break); B 11.39 s, 56 203 %/s; Ours 18.79 s, 70 884 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
+
+Missing: the factors, by a test (question 14).
+
+## Third look, 2026-12-27
+
+The class sheets with their formulas and notes (S71), the official patch notes (S231), BDO Class Hub (S232) and guides. "Sheet" and "player" are claims of
+players, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| Spiritforged damage: Cleave x1.45, Fleche and Ambush x1.4, Rhapsody x1.35, Encore x1.25; the same damage for Stroke, Fan Kick, Retreat and Twirling Foxflare | sheet | S71, by Netherax. It answers question 14 as far as players go |
+| It comes from Hazy Path, Foxflare Charge and the five Emberclaw skills; it is lost by a dash, by waiting and by changing weapon, and kept through skills on cooldown | player | S232; it agrees with our rule |
+| Each Spiritforged skill gives Magic AP, three times at most | player | S232 |
+| A fault of the game: Spiritforged Fleche does a third of its damage after Emberclaw Torrent or Hazy Path. Ambush cannot cut Encore short: 2 s more | sheet | S71 |
+| On cooldown Fleche, Rhapsody and Ambush do 50% | sheet | S71 |
+| Emberclaw Crush skips its first attack after many skills | sheet | S71 |
+| One fan skill with a slow start comes out at once after RMB | player | S266, 2026-08-25; the skill's name was unclear in the captions |
+
+**In the app**: a combo can be made; the fan skills count without Spiritforging, 25 to 45% too little. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+
+Still missing: nothing that keeps it from being built.
 
 ## Open questions
 

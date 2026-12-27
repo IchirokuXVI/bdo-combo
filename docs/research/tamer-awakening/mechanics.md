@@ -1,6 +1,6 @@
 # Tamer Awakening: mechanics and combos
 
-Checked: 2026-12-26. Region: NA/EU. Patch: 2026-12-24 (client 3561).
+Checked: 2026-12-27. Region: NA/EU. Patch: 2026-12-24 (client 3561).
 Tooltips: S04 and the installed client, by [`game_files_tables.py`](../../../scripts/research/game_files_tables.py).
 Numbers of ours are `computed` by [`combo_compare.mjs`](../../../scripts/research/combo_compare.mjs) with the app's code.
 How to read this page: [class-mechanics.md](../class-mechanics.md). The combos are for comparing, not for the app.
@@ -48,7 +48,7 @@ The player wrote keys; the numbers are ours, from the keys of `game-skills.json`
 **B**: 1932 Moonlight Strike III, 1912 Skybound Stab III, 1934 Flow: Ascension, 6454 Celestial Slam, 1921 Allround Spinner IV, 1939 Flow: Soaring Strike, 1940 Flow: Full Moon, 1929 Echo Pierce III, 2555 Legendary Beast Dance: Echo, 1916 Beast Rampage IV.
 The player wrote keys; the numbers are ours, from the keys of `game-skills.json`. "Hold Resonance: Azure Dragon stance active".
 
-**Ours**, the best of the generator at 9 s, "Most damage", default Parameters: 1934 Flow: Ascension, 2555 Legendary Beast Dance: Echo, 1927 Cloud Stomping, 1932 Moonlight Strike III, 1940 Flow: Full Moon, 2829 Jolt Stab, 4040 Breath Spike, 2923 Absolute: Flash Stance Shift, 1306 Dark Gaoler, 2931 Absolute: Upward Claw, 2921 Absolute: Flash, 1921 Allround Spinner IV, 1939 Flow: Soaring Strike, 1929 Echo Pierce III, 2555 Legendary Beast Dance: Echo, 2915 Absolute: Bolt Wave, 1932 Moonlight Strike III, 1940 Flow: Full Moon, 1927 Cloud Stomping, 2915 Absolute: Bolt Wave. 8.72 s, 932 575% damage, 106 995 %/s.
+**Ours**, the best of the generator at 9 s, "Most damage", default Parameters: 1934 Flow: Ascension, 2555 Legendary Beast Dance: Echo, 1927 Cloud Stomping, 1932 Moonlight Strike III, 1940 Flow: Full Moon, 2829 Jolt Stab, 4040 Breath Spike, 2923 Absolute: Flash Stance Shift, 1306 Dark Gaoler, 2931 Absolute: Upward Claw, 2921 Absolute: Flash, 1921 Allround Spinner IV, 1939 Flow: Soaring Strike, 1929 Echo Pierce III, 2555 Legendary Beast Dance: Echo, 2915 Absolute: Bolt Wave, 1932 Moonlight Strike III, 1940 Flow: Full Moon, 1927 Cloud Stomping, 2915 Absolute: Bolt Wave. 11.60 s, 942 433% damage, 81 234 %/s (the same steps scored again on 2026-12-27).
 
 ## Differences
 
@@ -64,15 +64,46 @@ Skills whose largest use in the app is below the sum of their tooltip:
 | skill | tooltip, % | app at most, % | why |
 |---|---|---|---|
 | 1909 Celestial Bo Staff Training V | 6 816 | 1 704 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
-| 6123 Elvia: Dizzying Frenzy | 11 845 | 8 817 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 2917 Absolute: Flurry of Kicks | 2 391 | 797 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 2914 Absolute: Leaf Slash | 11 312 | 1 616 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 | 1926 Legendary Beast Dance IV | 52 042 | 17 944 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 2555 Legendary Beast Dance: Echo | 32 302 | 16 152 | `not known`: the tooltip adds up lines that may not come in one use; not looked at further |
-| 2932 Absolute: Lightning of Earth | 6 435 | 2 957 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 2920 Absolute: Soaring Kick | 2 692 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
-| 2934 Absolute: Stretch Kick | 4 077 | 1 383 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 2931 Absolute: Upward Claw | 5 796 | 2 898 | `not known`: the tooltip adds up lines that may not come in one use; not looked at further |
+
+## Second look, 2026-12-27
+
+For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game's files, client 3561, by [`class_mechanics_facts.py`](../../../scripts/research/class_mechanics_facts.py) and one-off reads of the action file. "Player": what a player says, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| Echo does not use the resonance up: none of its effects takes a buff away, and the resonance lasts 1 hour. So it can be used again as soon as its 5 s are over | files | effects of 2555; its ways in ask for one of the buffs 8006 to 8009 |
+| Each beast has its own Echo, and out of the same place the ways are looked at in this order: Dragon, Turtle, Tiger, Bird | files | ways into 2555 |
+| The Azure Dragon is kept on | player | S129, 2025-10-07: its Echo gives Magic AP +28 |
+| Heuklang is two helpers: one that follows (60068) and one that attacks (60048); the text of the summon has 933 | files | effects of 1347 |
+
+**C**, Borsty, S129, in keys: W+F, F (held for 2 skills), Shift+F, Shift+RMB (held for 2), LMB, Space, Shift+Q, S+LMB (held for 2). The Azure Dragon resonance is kept on.
+
+The combos of this page scored again with the app of 2026-12-27: A 9.59 s, 74 349 %/s; B 8.31 s, 73 427 %/s; Ours 11.60 s, 81 234 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
+
+Missing: what Heuklang's 933% is worth against her own figures: the attack value of a helper is not in what we read (question 47).
+
+## Third look, 2026-12-27
+
+The class sheets with their formulas and notes (S71), the official patch notes (S231), BDO Class Hub (S232) and guides. "Sheet" and "player" are claims of
+players, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| 2555 Echo with the Dragon is used twice: 32 302%, where the app has one use. Also for its add-ons while it is on cooldown | files; player | [class-data-figures.md](../class-data-figures.md); S232 |
+| 1926 Legendary Beast Dance has further attacks: 52 042%, app 17 944% | files | the same page |
+| The resonance lasts 1 hour, so the choice is made once | tooltip; player | S232 |
+| Core: Skybound Stab, Ascension, Allround Spinner, Soaring Strike, with Echo as often as it is ready; opener Moonlight Strike into Flow: Full Moon | player | S240, 2025-05-02, before later changes |
+| Heuklang's skills changed on 2026-03-12. A larger change of the class is only on the Global Lab so far | official; player | S231; video 4Top4onCIYc, 2026-12-24 |
+| A Korean guide of 2026-11-15 has no speech and no written combo | nothing found | video b9Fq4N_Zo64 |
+
+**In the app**: right, but for Heuklang's hits and the second attacks. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+
+Still missing: how big one of Heuklang's hits is here. In Succession players count 4 to 5% of a combo.
 
 ## Open questions
 

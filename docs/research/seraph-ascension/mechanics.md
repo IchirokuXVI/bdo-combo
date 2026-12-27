@@ -1,6 +1,6 @@
 # Seraph Ascension: mechanics and combos
 
-Checked: 2026-12-26. Region: NA/EU. Patch: 2026-12-24 (client 3561).
+Checked: 2026-12-27. Region: NA/EU. Patch: 2026-12-24 (client 3561).
 Tooltips: S04 and the installed client, by [`game_files_tables.py`](../../../scripts/research/game_files_tables.py).
 Numbers of ours are `computed` by [`combo_compare.mjs`](../../../scripts/research/combo_compare.mjs) with the app's code.
 How to read this page: [class-mechanics.md](../class-mechanics.md). The combos are for comparing, not for the app.
@@ -78,7 +78,7 @@ The player wrote keys; the numbers are ours, from the keys of `game-skills.json`
 **C**: 9735 Absolute: Impelling Thrust, 9727 Absolute: Crossing Slash, 9731 Absolute: Impelling Surge, 9691 Absolute: Fling Kick, 9719 Absolute: Flow: Divine Opening, 9712 Absolute: Flow: Shouldersmite, 9707 Absolute: Combo: Crushing Descent, 9708 Combo: Bone Breaker, 9747 Absolute: Grave Sundering, 9739 Absolute: Culling the Dead, 9685 Absolute: Rising Slash, 9712 Absolute: Flow: Shouldersmite, 9707 Absolute: Combo: Crushing Descent, 9708 Combo: Bone Breaker.
 The player wrote keys; the numbers are ours, from the keys of `game-skills.json`.
 
-**Ours**, the best of the generator at 9 s, "Most damage", default Parameters: 9853 Impelling Crush, 9691 Absolute: Fling Kick, 9719 Absolute: Flow: Divine Opening, 9783 Sacra: Impelling Thrust III, 9855 Combo: Wrenching Impale, 9712 Absolute: Flow: Shouldersmite, 9707 Absolute: Combo: Crushing Descent, 9773 Sacra: Poena Divina IV, 9858 Sacra: Judgment of Justice, 9795 Sacra: Grave Sundering IV, 9858 Sacra: Judgment of Justice, 9783 Sacra: Impelling Thrust III, 9825 Purga: Piercing Despair IV, 9716 Absolute: Armor Crush. 8.88 s, 908 750% damage, 102 284 %/s.
+**Ours**, the best of the generator at 9 s, "Most damage", default Parameters: 9853 Impelling Crush, 9691 Absolute: Fling Kick, 9719 Absolute: Flow: Divine Opening, 9783 Sacra: Impelling Thrust III, 9855 Combo: Wrenching Impale, 9712 Absolute: Flow: Shouldersmite, 9707 Absolute: Combo: Crushing Descent, 9773 Sacra: Poena Divina IV, 9858 Sacra: Judgment of Justice, 9795 Sacra: Grave Sundering IV, 9858 Sacra: Judgment of Justice, 9783 Sacra: Impelling Thrust III, 9825 Purga: Piercing Despair IV, 9716 Absolute: Armor Crush. 8.88 s, 908 750% damage, 102 284 %/s (the same steps scored again on 2026-12-27).
 
 ## Differences
 
@@ -98,15 +98,36 @@ Skills whose largest use in the app is below the sum of their tooltip:
 |---|---|---|---|
 | 9679 Gallows Grip | 6 840 | 0 | `our data`: no attack was read |
 | 9676 Absolute: Goyen's Greatsword Arts | 7 976 | 1 994 | `variant`: basic attacks |
-| 9829 Purga: Bursting Rancor IV | 81 268 | 0 | `mechanic`: a charge, and in Purgatum only |
-| 9800 Purga: Enslar's Greatsword Arts III | 35 856 | 8 964 | `variant`: basic attacks |
-| 9809 Purga: Perpetual Persecution III | 30 018 | 15 372 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
+| 9829 Purga: Bursting Rancor IV | 81 268 | 45 012 | `mechanic`: a charge, and in Purgatum only |
+| 9800 Purga: Enslar's Greatsword Arts III | 35 856 | 26 892 | `variant`: basic attacks |
+
+## Second look, 2026-12-27
+
+For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game's files, client 3561, by [`class_mechanics_facts.py`](../../../scripts/research/class_mechanics_facts.py) and one-off reads of the action file. "Player": what a player says, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| Purgatum (buff 4558) closes these normal skills: 9682, 9685, 9688, 9691, 9695, 9699, 9716, 9723, 9727, 9731, 9739, 9743, 9747, 9836. It leaves 9735 Impelling Thrust, 9855 Wrenching Impale and the four skills of Shift + X and Shift + Z | files | `class_mechanics_facts.py`, group 2409 |
+| Sacramentum (buff 4568) replaces seven normal skills by their Sacra: version, on the same keys: 9723, 9727, 9731, 9735, 9739, 9743, 9747. All the others stay: 9682 to 9719 and the flows | files | group 2410; agrees with the owner (2026-12-26) |
+| Which form comes after absorbing the rage: 9769 or 9796, whichever is learned or picked; each ends the other | files; tooltip | 9769, 9796 |
+| 9856 to 9859 have no cooldown of their own: each comes out in place of 9850 to 9853 in its form. Every way into 9858 also asks for 9852, with its 8 s | files | ways into 9858; its row has no cooldown |
+| 9847 Sacra: Proclamatio: Back Attack Extra Damage +10% and Max HP for 30 s, every 180 s | tooltip | 9847 |
+| 9854 Focus: Crossing Slash changes PvP damage only: +25 | files | script of 9854, `PDKL_FUSION_PASSIVE(25)`; the other `PDKL` scripts raise PvP damage |
+| Unshakable Will: each step of the chain starts the attack speed again, 10% for 5 s, 10% for 10 s, then 15% for 10 s; every other greatsword skill keeps it going | files | events of 9849 |
+| The same combo is used in the normal form and in Sacramentum; there Poena Divina (Shift + E) is worth it every time | players | S172, S174 |
+| Few play Purgatum in PvE | player | S174, 2025-12-19; against it S140, of 2026-09-16, which has a combo for it |
+
+**D**, Daiquiri, S172, by name, normal form: 9735 Impelling Thrust, 9855 Wrenching Impale, 9727 Crossing Slash, 9691 Fling Kick, 9712 Shouldersmite, 9707 Crushing Descent, 9708 Bone Breaker, 9743 Horizon Slash, 9747 Grave Sundering, 9739 Culling the Dead, 9685 Rising Slash, 9712, 9707, 9708. In Sacramentum: 9719 Divine Opening after Fling Kick, and Poena Divina in the place of Culling the Dead.
+
+The combos of this page scored again with the app of 2026-12-27: A 12.42 s, 71 462 %/s; B 13.93 s, 62 804 %/s; C 11.69 s, 68 398 %/s; Ours 8.88 s, 102 284 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
+
+Missing: nothing that keeps it from being built. The owner can still try whether 9858 comes again before 8 s (question 29).
 
 ## Open questions
 
 - The note counts critical hits and the back attack in its damage; it was not compared with our base damage.
-- The cooldowns of 9858 and 9859.
-- Whether normal skills keep their normal damage in Purgatum too.
+- The cooldowns of 9858 and 9859 are those of 9852 and 9853, whose keys they use (files, 2026-12-27; not tested).
+- In Purgatum the normal skills do not come out, but for Impelling Thrust, Wrenching Impale and the skills of Shift + X and Shift + Z (files, 2026-12-27).
 
 For the game (a test by the owner):
 

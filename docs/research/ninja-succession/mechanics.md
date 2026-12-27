@@ -1,6 +1,6 @@
 # Ninja Succession: mechanics and combos
 
-Checked: 2026-12-26. Region: NA/EU. Patch: 2026-12-24 (client 3561).
+Checked: 2026-12-27. Region: NA/EU. Patch: 2026-12-24 (client 3561).
 Tooltips: S04 and the installed client, by [`game_files_tables.py`](../../../scripts/research/game_files_tables.py).
 Numbers of ours are `computed` by [`combo_compare.mjs`](../../../scripts/research/combo_compare.mjs) with the app's code.
 How to read this page: [class-mechanics.md](../class-mechanics.md). The combos are for comparing, not for the app.
@@ -52,7 +52,7 @@ in the client. Two small things:
 More, by three other players: `B2` (Leistar, adapted from A), `B3` (AdoSGames) and `B4` (Recknin Gaming)
 in `combos.md`. These were already in the repository before this page.
 
-**Ours**, the best of the generator at 9 s, "Most damage", default Parameters: 4719 Beheading the Dead (first hit), 4711 Shuriken Malice, 4723 Evasive Shuriken Malice, 4701 Shadow Slash, 4721 Fatal Blow, 4707 Blade Spin, 4720 Fox Claw, 4704 Black Moonlight, 4715 Shuriken Flight, 4038 Ghost Claw, 4701 Shadow Slash, 6796 Heart Aiming, 4711 Shuriken Malice, 3111 Shadow Stomp, 2811 Decapitation, 2756 Moon Dive, 2078 Cut Throat, 4724 Red Rain, 4720 Fox Claw, 4721 Fatal Blow, 4711 Shuriken Malice, 4723 Evasive Shuriken Malice. 8.85 s, 1 054 578% damage, 119 174 %/s.
+**Ours**, the best of the generator at 9 s, "Most damage", default Parameters: 4719 Beheading the Dead (first hit), 4711 Shuriken Malice, 4723 Evasive Shuriken Malice, 4701 Shadow Slash, 4721 Fatal Blow, 4707 Blade Spin, 4720 Fox Claw, 4704 Black Moonlight, 4715 Shuriken Flight, 4038 Ghost Claw, 4701 Shadow Slash, 6796 Heart Aiming, 4711 Shuriken Malice, 3111 Shadow Stomp, 2811 Decapitation, 2756 Moon Dive, 2078 Cut Throat, 4724 Red Rain, 4720 Fox Claw, 4721 Fatal Blow, 4711 Shuriken Malice, 4723 Evasive Shuriken Malice. 11.22 s, 1 101 151% damage, 98 152 %/s (the same steps scored again on 2026-12-27).
 
 ## Differences
 
@@ -65,6 +65,40 @@ in `combos.md`. These were already in the repository before this page.
 
 The skills below their tooltip are not listed: this spec has its own `skills.json`, checked skill by skill in
 [`skills.md`](skills.md), and `combo_compare.mjs scan` does not read it.
+
+## Second look, 2026-12-27
+
+For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game's files, client 3561, by [`class_mechanics_facts.py`](../../../scripts/research/class_mechanics_facts.py) and one-off reads of the action file. "Player": what a player says, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| 6796 Prime: Heart Aiming cannot start a combo: nothing leads into it from standing and it has no Quick Slot. In the client only 4701 Shadow Slash and a concealed stand lead to it, as for 3114 of Kunoichi Succession | files | `class_mechanics_facts.py`, FIRST; keys of 6796 |
+| The same for 945 Flow: Kick Down, 952 Flow: Fatal Blow Combo and 3118 Absolute: Ground Thrust | files | `class_mechanics_facts.py`, FIRST |
+| Usable on cooldown: 3105, 3106, 3112, 3113, 3117, 4701, 4720, 4721, 6797. Only Fox Claw's (4720) share is known, from a sheet: 9396% for 19 574%, 48% | files; sheet | `class_mechanics_facts.py`; `combos.md`, T35 of S01 |
+| Same first keys: 2078 Cut Throat and 3105 Throwing Kick (F); 2811 and 2812 (Shift + Z, one of the two can be learned) | files | `class_mechanics_facts.py`, KEYS |
+| The buffs 531 (Concealment) and 666 (Malicious Cut) are the only marks an attack or a way in asks for: 666 only for the poison | files | `class_mechanics_facts.py`, STATES |
+| 4701 Shadow Slash, 4721 Fatal Blow and 4720 Fox Claw are used off cooldown in all five written combos; only the freestyle of S14 uses Fox Claw again on cooldown, to reach Beheading faster | player | S01, S06, S12, S14, S16 |
+
+The combos of this page scored again with the app of 2026-12-27: A 10.95 s, 95 917 %/s; Ours 11.22 s, 98 152 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
+
+Missing: the shares on cooldown of the other eight skills; the tooltip damage of 3107 Death's Descent and 3118 Ground Thrust, which count 0 in the app and are in no combo.
+
+## Third look, 2026-12-27
+
+The class sheets with their formulas and notes (S71), the official patch notes (S231), BDO Class Hub (S232) and guides. "Sheet" and "player" are claims of
+players, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| 4720 Prime: Fox Claw on cooldown: attack 2 only, 3915% x4 at 60%: 9 396% | sheet | S71, S01 |
+| The game's files have no figure for any skill on cooldown, so the other eight can only be known by a test | files | [use-on-cooldown.md](../damage/use-on-cooldown.md) |
+| The spec is played freely, by priority, with no fixed order: strongest ready skill first. 945's attack after 4701 is cut after its first hit | player | S232, written by Elmermol |
+| 2078 Cut Throat: about 70% of its hits land on a pack | sheet | S71 |
+| Heart Aiming "from Malicious Cut or Fatal Blow" (S01, S232) means that those two cut it short, not that they lead into it: the files let it start only after 4701 or from Concealment | files | [cancels.md](cancels.md) |
+
+**In the app**: right, but for uses on cooldown. A free order by priority is what the generator already does. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+
+Still missing: the shares on cooldown of the other eight skills. They are worth little: players use only Fox Claw that way.
 
 ## Open questions
 

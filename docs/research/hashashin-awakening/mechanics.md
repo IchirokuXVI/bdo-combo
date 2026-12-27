@@ -1,6 +1,6 @@
 # Hashashin Awakening: mechanics and combos
 
-Checked: 2026-12-26. Region: NA/EU. Patch: 2026-12-24 (client 3561).
+Checked: 2026-12-27. Region: NA/EU. Patch: 2026-12-24 (client 3561).
 Tooltips: S04 and the installed client, by [`game_files_tables.py`](../../../scripts/research/game_files_tables.py).
 Numbers of ours are `computed` by [`combo_compare.mjs`](../../../scripts/research/combo_compare.mjs) with the app's code.
 How to read this page: [class-mechanics.md](../class-mechanics.md). The combos are for comparing, not for the app.
@@ -72,7 +72,7 @@ Both are from the class sheet (S71), by its author; the second is named there af
 
 **B**: 6470 Silent Breach, 5649 Crown Kick, 5640 Dune Slash III, 5641 Flow: Dune Strike, 5644 Collapse III, 5650 Piercing Fang, 5647 Serpent's Coil III, 5637 Flow: Condemnation, 5636 Ensnaring Sands IV, 5710 Prophecy Blade, 5487 Aal's Command.
 
-**Ours**, the best of the generator at 8 s, "Most damage", default Parameters: 5641 Flow: Dune Strike, 5644 Collapse III, 5649 Crown Kick, 5640 Dune Slash III, 5641 Flow: Dune Strike, 6470 Silent Breach, 5650 Piercing Fang, 5647 Serpent's Coil III, 5653 Flow: Voracity, 5636 Ensnaring Sands IV, 6470 Silent Breach, 6118 Sand Tornado. 7.88 s, 699 801% damage, 88 827 %/s.
+**Ours**, the best of the generator at 8 s, "Most damage", default Parameters: 5641 Flow: Dune Strike, 5644 Collapse III, 5649 Crown Kick, 5640 Dune Slash III, 5641 Flow: Dune Strike, 6470 Silent Breach, 5650 Piercing Fang, 5647 Serpent's Coil III, 5653 Flow: Voracity, 5636 Ensnaring Sands IV, 6470 Silent Breach, 6118 Sand Tornado. 10.41 s, 716 773% damage, 68 865 %/s (the same steps scored again on 2026-12-27) (the same steps scored again on 2026-12-27).
 
 ## Differences
 
@@ -93,9 +93,22 @@ Skills whose largest use in the app is below the sum of their tooltip:
 
 | skill | tooltip, % | app at most, % | why |
 |---|---|---|---|
-| 5624 Dual Glaives Training V | 12 852 | 1 428 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
-| 6118 Sand Tornado | 5 220 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
 | 5478 Absolute: Shamshir Training | 14 838 | 2 473 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
+
+## Second look, 2026-12-27
+
+For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game's files, client 3561, by [`class_mechanics_facts.py`](../../../scripts/research/class_mechanics_facts.py) and one-off reads of the action file. "Player": what a player says, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| All five together: 12 hits of 1840% in 4.2 s | files | `sandstormsprit.ai`; the table on the page of the Succession |
+| Aal's Breath is used whenever it is ready | player | S207, 2025-09-23 |
+
+**C**, Borsty, S207, in keys: Aal's Breath whenever ready, S+RMB, S+F, Shift+F, Space (held for 2 skills), S+RMB, a dash, Shift+RMB, Shift+LMB, LMB, Q. To change weapon: Aal's Breath, LMB, C.
+
+The combos of this page scored again with the app of 2026-12-27: A 11.09 s, 62 076 %/s; B 10.87 s, 60 031 %/s; Ours 10.41 s, 68 865 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
+
+Missing: nothing to ask. 5598 counts 9600% in the app (one small twister, 12 hits) for 22 080%.
 
 ## Open questions
 

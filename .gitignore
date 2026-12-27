@@ -34,3 +34,6 @@ storybook-static
 
 # Files downloaded by research scripts, kept on this computer only
 .cache
+
+# Compiled by Python when a research script runs
+__pycache__

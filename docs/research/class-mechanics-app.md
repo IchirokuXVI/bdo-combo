@@ -1,0 +1,121 @@
+# What the app can count of each class's mechanic
+
+Checked: 2026-12-27, with the app's code of that day (`src/data/dpsMethod.ts`, `gameMethod.ts`, `comboSearch.ts`).
+For the 27 specs whose mechanic was not clear enough to build, in the order of how much they are played. The other specs were ready
+after the second look: their drafts are in [`specs/class-mechanics.md`](../../specs/class-mechanics.md), which also has the list of needs (N1 to N21).
+
+**Today the generator and the builder can count:** cooldowns, the ways from one skill into another, leaving a skill after some of its hits,
+buffs and debuffs with a time, passives, the class buff and Black Spirit's Rage as switches, add-ons, zones, and skills that cannot be learned
+together. The builder uses the same method, so what the generator cannot count, the builder counts wrong too.
+
+**Neither can:** remember a state, a mark or a counter from one step to the next, use a skill on cooldown, or take another version of a skill
+because of a state. That is what most rows below come down to.
+
+"Can the app?": **yes** = right today; **partly** = the combo can be made, with a wrong figure; **no** = it cannot be made.
+
+| spec | mechanic | can the app? | what is missing | what was found about it |
+|---|---|---|---|---|
+| Ninja Succession | poison of 4693, Concealment | yes | nothing: neither changes a combo | a fixed 420 damage |
+|  | Fox Claw again on cooldown | no | N4 | 60% of its second attack, 9 396% (S71). Nothing for the other eight |
+| Musa Succession | Serene Mind | no | N1, N2, N4 | what gives it and what uses it up is known (files, owner) |
+|  | uses on cooldown | no | N4 | shares of 7 skills measured by the owner; 4767 not known, not worth a test |
+|  | Carver: Typhoon comes by itself every 8 s | no | N5 | 2 x 3196%, every 8 s |
+| Agent Succession | Hexround: 15 hits, 30 with the class buff | partly | N6 | 27 270% or 54 540% (owner) |
+|  | Piercing or Explosive Round | partly | N10 | Piercing adds nothing beside Death Ring (computed); Explosive is +10% on 7985 and 7984 |
+|  | Mozambique Drill again on cooldown | no | N4 | 11 167% (S71) |
+| Drakania Awakening | two forms with their own skills | no | N8, N12, N13 | each skill's form and what switches it (files), confirmed by every guide |
+|  | second attack of 7013 and 7035 | partly | N18 | F held or pressed; 29 328% and 17 148% |
+|  | 6992 entered at its third attack | partly | N20 | only after 7017 or a move of the wings, which no combo uses |
+| Berserker Succession | Bestial Rage | yes | nothing, when it counts as always on | given again every 13 to 20 s |
+|  | Tackling Rock twice in a row | no | N21 (new) | the second use has its full damage (files, S71): 25 160% in 31 frames |
+|  | Lava Piercer's reset | no | nothing: 212% | only a way to move |
+| Woosa Succession | Storm Clouds of 7662 | no | N1, N2 | 10 hits of 1120%, 15 s, one a place (files, S231, S71) |
+|  | Cloud of Cloudrise | partly | N1, N15 | 36 414%, while she already does the next skill |
+|  | Wingbeat's second attack | partly | N18 | 32 542% with SPACE |
+|  | Rain's Thirst | no | nothing: it depends on damage taken | 33% of it comes back, 12 s |
+| Dosa Awakening | Elemental Circles | no | N1, N2, N12 | 5 hits of 1945%, 10 s, two at most; one attack each (files, S71) |
+|  | a second attack of the same circle | no | nothing: leave it out | strict timing, perhaps a fault of the game; players count 6 in 14 |
+|  | All AP +22 after an element skill | partly | the buff in our data | 5 s, renewed by each skill |
+| Woosa Awakening | Flowers that attack later | partly | N1, or the data alone | their damage can be a fixed part of the skill that plants them: 20% of combo A |
+|  | Extra flowers of 7692 | no | N7 | 1537% x4 more after 4 skills off cooldown |
+|  | Second use of 7687 within 10 s | no | N7 | 3114% x2 |
+|  | Flowers planted before the pull | no | nothing: they count once | leave out of a loop |
+| Nova Awakening | Accel: 7 skills change to another version | no | N8, N12, N13 | both versions' damage (S71) |
+|  | Star's Breath fills the bar | no | N3, only if Accel is not counted as always on | each skill's gain (S231). Two skills and Fuse Gravity bring back most of it |
+|  | All AP +40 of En Garde | partly | N6 | 30 s of 30 |
+| Sage Awakening | Overcharged | partly | the time of a step after Bolt | it changes no damage; one skill uses it up (S253) |
+|  | Bolt and three attacks on cooldown | no | N4, N15 | 60 and 70% (S71) |
+|  | Two buffs of the same kind | yes | nothing: the app counts the highest one (`ofSkills` in `dpsMethod.ts`) | S71 counts the highest too |
+| Sorceress Succession | Shards that make a skill stronger | partly | the strong line in the data; N2, N3 only for an exact count | x1.4 on four skills (S71), and a normal rotation never runs out |
+|  | Second attacks of 4579, 4593, 4582 | partly | N18 | 29 516, 48 840 and 19 344% |
+|  | Entering a skill at its last hit | no | N20 | Turn-back Slash and Claws in combo D |
+| Mystic Awakening | Shards: 2802, 2790 and 2786 | partly | the shard line in the data | always there in a normal rotation |
+|  | Crouching Wolf needs 3 shards for its speed buff | no | N2, N3, or count it as always so | 30 s, once in each pass (S232, S255, S256) |
+|  | Four skills stronger with 3 shards | no | N2 | amount not known; not in any combo read |
+| Deadeye | Two ammunitions | no | N8, N12 | each skill's two lines (S71, S231) |
+|  | Switch 'N Load makes the last skill ready again | no | N19 | which seven skills, and that it must come straight after |
+| Ranger Awakening | The seed of Regeneration | yes | nothing | counted with the skill, as players do |
+|  | Breezy Blade and two others on cooldown | no | N4 | 80% for one, "no loss" for two (S71) |
+| Shai | Go! out of One-Two-Three | no | data of 4204; N14 | 59 355%, on one of seven throws (S71) |
+|  | One-Two-Three again before its cooldown ends | no | N4, with a share of 100% for Go! | three in a row at full damage (S71, S258) |
+|  | AP buff of songs over that of leaves | yes | nothing: the app counts the highest one | S259 |
+| Nova Succession | Guards and Axian attack with her | partly | the data: a fixed part of each skill | hits for each of nine skills (S71); always out |
+| Sorceress Awakening | Shards for one more charge or spin | partly | the stronger line in the data; N2, N3 only for an exact count | 49 861% for 1796, 38 262% for 1804 |
+|  | Ghosts of Blade of Darkness | partly | their real number of hits | a tenth of the tooltip by the sheet: about 5100% |
+| Striker Awakening | Shards make three skills stronger | no | N2, N3, or count them as always there | the amount is in no source: question 33 |
+|  | Prey Hunt | partly | N7 | the stronger version of four skills (files) |
+|  | Echo Spirit's extra hits | partly | N7 | hits known, its time not (question 34) |
+| Maegu Awakening | Spiritforging: another version after some skills | no | N7, N12 | factors of 5 skills (S71) |
+|  | Fleche after Torrent or Hazy Path | no | a third of the damage for that pair | S71; a fault that may be put right |
+| Striker Succession | Roaring Tiger and Savage Fang with shards | partly | the stronger line in the data; N2, N3 for an exact count | x1.211 and x1.3 on the first attacks (S71) |
+|  | Prey Hunt | partly | N7 | counted for two of three skills already |
+| Wukong | Fighting Buddha | partly | N7, counted as always on | the versions are known; 12 empowered skills use what one C in a combo gives back |
+|  | Final version in place of rank III | no | N10 | which skills (files) |
+|  | The gourd out of another skill | partly | a version by the skill before it: N7 | 3 hits, not 5 |
+| Drakania Succession | Ions | no | N2, N3, N12, N13 | who gives and who takes (tooltips, S71); only on hit (S260) |
+|  | Two waves or one | no | N7, by the counter | S260 |
+| Mystic Succession | Shards: a spender is strong only when they are full | partly | N2, N3, N12, N13 | both lines of each spender |
+|  | Entering a skill at its last hits | no | N20 | Fist Fury in combo D |
+| Maehwa Succession | Red Blade | no | N7, counted as always on | damage (S71) of the five skills; times in the files |
+|  | Four skills on cooldown | no | N4 | 30 to 47% (S71) |
+| Corsair Awakening | Helpers that attack once | partly | the data: a fixed part of the skill | 3924 or 5264% (tooltips, S71) |
+|  | Cannoneer Duo | no | N1, N5 | 22 152% in about 25 s for one call |
+|  | Secret weapon, one kind at a time | no | N7, or an average | S267 |
+| Tamer Awakening | The beast's resonance | yes | nothing | always the Dragon |
+|  | Heuklang attacks with her | partly | the data: a fixed part of each skill | small: see Tamer Succession |
+|  | Echo twice | no | N21 | 32 302% (files) |
+| Tamer Succession | Heuklang attacks with her | partly | the data: a fixed part of each skill | 4.3% of a combo (S71) |
+|  | Upward Claw from its second attack | no | N20 | only skill of the spec that needs it |
+
+## What is missing, the most asked for first
+
+Counted from the table above: 27 specs, 71 mechanics. 6 are right today, 26 give a combo with a wrong figure, 39 cannot be counted.
+The size is our own estimate from the figures on each class's page (`computed`), not a measurement.
+
+**Only data is missing.** No new part of the app is needed: the line of the tooltip or the helper's hits become a fixed part of the skill.
+
+| what | specs | size |
+|---|---|---|
+| second attacks that ask for a key more | Drakania A, Woosa S, Sorceress S, Nova A, Sage A, Nova S, Striker A, Striker S, Maehwa S, Corsair A, Tamer A, and others in [class-data-figures.md](class-data-figures.md) | a skill up to 2 to 3 times stronger |
+| helpers that attack with her | Nova S, Corsair A, Tamer A, Tamer S | 4% of a combo (Tamer S) up to 11 892% with one skill (Nova S) |
+| flowers, as a part of the skill that plants them | Woosa A | 20% of a combo |
+| shards that are always there | Sorceress S, Sorceress A, Mystic A, Striker S | 2664 to 31 821% each time |
+| Go! of Shai, which has no figure at all | Shai | more than half of a combo |
+
+**A new part of the app is needed**, the most asked for first:
+
+| need | what the app must learn | specs | what is known | what is not |
+|---|---|---|---|---|
+| N7 | another version of a skill in a state | Woosa A, Striker A, Maegu A, Striker S, Wukong, Drakania S, Maehwa S, Corsair A | both versions, for all but Striker A. For Striker S, Wukong and Maehwa S the state can count as always on: then it is only data | how much a shard adds for Striker A (question 33) |
+| N4 | a use on cooldown | Ninja S, Musa S, Agent S, Sage A, Ranger A, Shai, Maehwa S | shares of 30 to 100% from sheets, those of Musa from the owner; see [use-on-cooldown.md](damage/use-on-cooldown.md) | the client's files have no share |
+| N1, N2 | something with a time on the ground or on the enemy, that a later skill uses | Musa S, Woosa S, Dosa A, Corsair A, and Woosa A for her extra flowers | what gives it, how long it stays, what it does | the size of a cloud's hit (question 42), a second call of the cannoneers (question 46) |
+| N3 | a counter that skills fill and use | Drakania S, Mystic S | who gives and who takes | how much each filler gives for Mystic S (question 48) |
+| N8 | forms with their own skills | Drakania A, Nova A, Deadeye | everything | |
+| N20 | a skill entered at its later hits | Sorceress S, Mystic S, Tamer S, and Drakania A in no known combo | which skills, by name | the times |
+| N21 | a skill twice in a row at full damage | Berserker S, Tamer A | both, with the time for Berserker S | |
+| N10 | a version picked before the fight | Agent S, Wukong | everything | |
+| N5 | extra hits by themselves | Musa S, Corsair A | everything | |
+| N19 | a cooldown that another skill ends | Deadeye | everything | |
+
+N12 and N13 (the search tells states apart, the builder says why a skill is weak) come with N1, N3, N7 and N8, so they are not counted apart.
+N6 and N15 are small: Nova A's and Agent S's class buff, and steps that only move her.

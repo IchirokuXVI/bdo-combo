@@ -1,6 +1,6 @@
 # Wukong Ascension: mechanics and combos
 
-Checked: 2026-12-26. Region: NA/EU. Patch: 2026-12-24 (client 3561).
+Checked: 2026-12-27. Region: NA/EU. Patch: 2026-12-24 (client 3561).
 Tooltips: S04 and the installed client, by [`game_files_tables.py`](../../../scripts/research/game_files_tables.py).
 Numbers of ours are `computed` by [`combo_compare.mjs`](../../../scripts/research/combo_compare.mjs) with the app's code.
 How to read this page: [class-mechanics.md](../class-mechanics.md). The combos are for comparing, not for the app.
@@ -82,7 +82,7 @@ All in the Fighting Buddha state: the numbers here are of the plain skill, whose
 **D**: 9540 Pierce Through!, 9544 Crush to Bits!, 9553 Extend Longer!, 9568 It Ain't Over Yet!, 9522 Stretch Further!, 9557 Scorch It All!, 9549 Explode 'em All!, 9561 Impale Through!, 9572 Once Again!, 9647 Heaven's Pivot III, 9618 Unleashed: Tusita's Gourd, 9611 Upheaval III.
 The player wrote keys; the numbers are ours, from the keys of `game-skills.json`. S+C at the end has no skill in our data and is left out.
 
-**Ours**, the best of the generator at 8 s, "Most damage", default Parameters: 9517 To Shreds You Say?!, 9539 Pierce III, 9572 Once Again!, 9618 Unleashed: Tusita's Gourd, 9656 Right Through You!, 9571 Again III, 9647 Heaven's Pivot III, 9572 Once Again!, 9656 Right Through You!, 9539 Pierce III, 9571 Again III, 9512 Move Outta My Way!. 7.82 s, 563 547% damage, 72 101 %/s.
+**Ours**, the best of the generator at 8 s, "Most damage", default Parameters: 9517 To Shreds You Say?!, 9539 Pierce III, 9572 Once Again!, 9618 Unleashed: Tusita's Gourd, 9656 Right Through You!, 9571 Again III, 9647 Heaven's Pivot III, 9572 Once Again!, 9656 Right Through You!, 9539 Pierce III, 9571 Again III, 9512 Move Outta My Way!. 7.82 s, 613 203% damage, 78 454 %/s (the same steps scored again on 2026-12-27) (the same steps scored again on 2026-12-27) (the same steps scored again on 2026-12-27).
 
 ## Differences
 
@@ -100,9 +100,46 @@ Skills whose largest use in the app is below the sum of their tooltip:
 |---|---|---|---|
 | 9578 Gotcha II | 8 806 | 0 | `our data`: no attack was read |
 | 9579 Gotcha Now! | 12 366 | 0 | `our data`: no attack was read |
-| 9510 Absolute: Power Pole Mastery | 5 010 | 3 340 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 | 9564 Tusita's Gourd III | 15 400 | 11 000 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 | 9618 Unleashed: Tusita's Gourd | 29 344 | 18 340 | `mechanic`: the last hits come only when comboed |
+
+## Second look, 2026-12-27
+
+For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game's files, client 3561, by [`class_mechanics_facts.py`](../../../scripts/research/class_mechanics_facts.py) and one-off reads of the action file. "Player": what a player says, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| The app counts the empowered versions now: 19 334% for 9544 and 26 380% for 9608 | computed | `combo_compare.mjs list`, 2026-12-27; the page's 'not used' is out of date |
+| C, the gourd that fills the Do energy, is in each pass of Borsty's combo | player | S206, 2025-10-08; the owner says the same |
+
+**E**, Borsty, S206, in keys: W+RMB, S+RMB, S+LMB, C, Space, S+F, Shift+F, Shift+LMB, Shift+Q.
+
+The combos of this page scored again with the app of 2026-12-27: A 9.93 s, 71 321 %/s; B 11.61 s, 56 915 %/s; C 10.04 s, 53 729 %/s; D 13.66 s, 60 460 %/s; Ours 7.82 s, 78 454 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
+
+Missing: which final versions exclude each other. Our best combo mixes rank III and final versions, which one player cannot have.
+
+## Third look, 2026-12-27
+
+The class sheets with their formulas and notes (S71), the official patch notes (S231), BDO Class Hub (S232) and guides. "Sheet" and "player" are claims of
+players, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| 9618, the gourd (C): 3668% x3 and 30% Do energy when it follows another skill; 3668% x5 and 50% from standing or a quick slot. The app counts 5 hits, always | tooltip; footage | 9618 ("x3 when comboed with other skills"); S265, text on screen, 2026-05-05 |
+| Its core Drain: Tusita's Gourd: 25% x2, 50% in any case, and from a distance too | player | S265; S264, 2026-05-12 |
+| Two uses fill the energy; Fighting Buddha is entered with Q, a skill that hits and is invincible, and kept for the whole hunt with a C now and then | player | S264. The same as the owner's answer of 2026-12-26 |
+| The energy goes only with empowered skills: 2.5% each | official; tooltip | S231 |
+| The spear's shadow and other extras add 31 to 259% to a row of the sheet; all its rows are in Fighting Buddha | sheet | S71, by Menzies |
+| Once Again! into Right Through You! every 3 s | player | S232 |
+| Upheaval jumps over an enemy when it is started too close | player | S265 |
+
+**D**, S265, 8 s, called its loop with the highest DPS, keys: W + C, S + C, C, SPACE, LMB held, S + RMB, S + LMB, Shift + LMB, Shift + C, LMB held, then a move to get behind (Shift + Q into W + RMB, Shift + Z or Shift + F). In numbers: 9611 Upheaval, 9608 Tormenting Spike, 9618, 9568 It Ain't Over Yet!, 9572 Once Again! and what follows it, 9540 Pierce Through!, 9553 Extend Longer!, 9544 Crush to Bits!, 9647 Heaven's Pivot, 9572.
+
+**E**, S265, 10 to 12 s: the same with RMB held after the first LMB, Shift + LMB held, and Shift + F at the end.
+
+**In the app**: it may mix versions that one player cannot have together, and counts the gourd 7336% too high inside a combo. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+
+Still missing: nothing that keeps it from being built.
 
 ## Open questions
 

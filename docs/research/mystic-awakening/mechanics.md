@@ -1,6 +1,6 @@
 # Mystic Awakening: mechanics and combos
 
-Checked: 2026-12-26. Region: NA/EU. Patch: 2026-12-24 (client 3561).
+Checked: 2026-12-27. Region: NA/EU. Patch: 2026-12-24 (client 3561).
 Tooltips: S04 and the installed client, by [`game_files_tables.py`](../../../scripts/research/game_files_tables.py).
 Numbers of ours are `computed` by [`combo_compare.mjs`](../../../scripts/research/combo_compare.mjs) with the app's code.
 How to read this page: [class-mechanics.md](../class-mechanics.md). The combos are for comparing, not for the app.
@@ -47,7 +47,7 @@ A is from the class sheet (S71), B a second player.
 **B**: 2791 Rapid Stream IV, 2779 Tidal Burst IV, 2672 Crouching Wolf, 2797 Dragon's Pit, 2795 Spiral Torpedo III, 2790 Sea Burial III, 2802 Rising Dragon IV, 2798 Dragon Strike, 6765 Raging Wind, 6455 Gushing Waters, 6794 Earth Splitter, 2786 Wave Orb III, 2797 Dragon's Pit, 2787 Hurricane Kick, 3063 Absolute: Death Clout, 2689 Combo: Splinter Thud, 2690 Combo: Bolster Thump.
 The player wrote the names.
 
-**Ours**, the best of the generator at 9 s, "Most damage", default Parameters: 2786 Wave Orb III, 2802 Rising Dragon IV, 2795 Spiral Torpedo III, 6455 Gushing Waters, 2803 Hurricane Sweep, 2936 Iron Fist Fury, 2787 Hurricane Kick, 3063 Absolute: Death Clout, 6127 Elvia: Severed Fate, 2798 Dragon Strike, 6765 Raging Wind, 6794 Earth Splitter. 8.65 s, 588 072% damage, 68 003 %/s.
+**Ours**, the best of the generator at 9 s, "Most damage", default Parameters: 2786 Wave Orb III, 2802 Rising Dragon IV, 2795 Spiral Torpedo III, 6455 Gushing Waters, 2803 Hurricane Sweep, 2936 Iron Fist Fury, 2787 Hurricane Kick, 3063 Absolute: Death Clout, 6127 Elvia: Severed Fate, 2798 Dragon Strike, 6765 Raging Wind, 6794 Earth Splitter. 9.63 s, 645 895% damage, 67 091 %/s (the same steps scored again on 2026-12-27) (the same steps scored again on 2026-12-27).
 
 ## Differences
 
@@ -62,8 +62,8 @@ The player wrote the names.
 | B, 2787 Hurricane Kick: cannot follow Dragon's Pit (exit); put a wait before it | `not known` | ways into the skill in the action files; the player may press something in between |
 | 2802 Rising Dragon IV, row "Rising Dragon Cancel": sheet 30 043%, ours 17 446% | `mechanic` | every hit of the tooltip; the row counts the Sea Dragon effect |
 | 2786 Wave Orb III, row "Wave Orb -> Earthsplitter Cancel": sheet 26 735%, ours 34 074% | `mechanic` | 2 of 2 hits of 9698%, 1 of 2 hits of 7339%; the row counts the Sea Dragon effect |
-| 2689 Combo: Splinter Thud, row "Combo: Splinter Thud": sheet 13 248%, ours 0% | `our data` | the tooltip gives its damage as a multiple of another skill's, which the app does not work out |
-| 2690 Combo: Bolster Thump, row "Combo: Bolster Thump": sheet 13 248%, ours 0% | `our data` | the tooltip gives its damage as a multiple of another skill's, which the app does not work out |
+| 2689 Combo: Splinter Thud, row "Combo: Splinter Thud": sheet 13 248%, ours 13 248% | none any more | put right since the page was written (#118 to #128) |
+| 2690 Combo: Bolster Thump, row "Combo: Bolster Thump": sheet 13 248%, ours 13 248% | none any more | put right since the page was written (#118 to #128) |
 | 2790 Sea Burial III, row "Sea Burial": sheet 30 228%, ours 10 076% | `mechanic` | 1.5 times the tooltip; the row counts the Sea Dragon effect |
 | 3063 Absolute: Death Clout, row "Death Clout -> Splinter Thud": sheet 26 496%, ours 13 248% | `our data` | the sheet counts 2 times the tooltip; the app has fewer hits |
 | A, time of a step: 2 of 13 within 10%; most apart: Raging Wind (sheet 0.38 s, ours 3.96 s), Rising Dragon (sheet 0.73 s, ours 3.48 s), Earthsplitter Cancel (sheet 0.62 s, ours 1.16 s), Sea Burial (sheet 0.95 s, ours 1.26 s) | `not known` | the order is `unverified`, and our time of a step depends on the next skill. The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 10 of the 11. All are in the table of times of the overview |
@@ -74,20 +74,60 @@ Skills whose largest use in the app is below the sum of their tooltip:
 | skill | tooltip, % | app at most, % | why |
 |---|---|---|---|
 | 3261 Absolute: Binding Knee Strike | 3 301 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
-| 2772 Cestus Training V | 7 126 | 1 018 | `variant`: basic attacks |
-| 3064 Absolute: Elbow Edge | 5 082 | 1 694 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 3054 Absolute: Fist of True Strength | 3 604 | 1 802 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
-| 3053 Absolute: Heavy Fist | 9 436 | 4 044 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
-| 2803 Hurricane Sweep | 25 764 | 8 588 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
-| 2805 Infinite Fortitude | 3 359 | 1 569 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 2791 Rapid Stream IV | 10 512 | 7 008 | `not known`: the tooltip adds up lines that may not come in one use; not looked at further |
-| 3065 Absolute: Rib Crusher | 7 209 | 2 403 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 2802 Rising Dragon IV | 30 043 | 17 446 | `mechanic`: the rest is the Sea Dragon effect, which needs 1 shard |
 | 2790 Sea Burial III | 20 152 | 10 076 | `mechanic`: the rest is the Sea Dragon effect, which needs 1 shard |
-| 3058 Absolute: Soul Basher | 4 888 | 1 222 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 3057 Absolute: Sweeping Kick | 5 424 | 2 712 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 3055 Absolute: Triple Flying Kick | 3 368 | 1 774 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 | 2732 Wolf's Frenzy | 1 653 | 0 | `our data`: no attack was read |
+
+## Second look, 2026-12-27
+
+For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game's files, client 3561, by [`class_mechanics_facts.py`](../../../scripts/research/class_mechanics_facts.py) and one-off reads of the action file. "Player": what a player says, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| In 2017 Soul Basher did 70 to 80% more with a shard, and three small combos filled all three shards | player, out of date | S225, 2017-12-12: many patches old, so not used. That a shard is 10 pieces and that a dodge on cooldown costs 10 agrees with the files |
+| How many pieces of a shard each hit gives is in the tooltips: 2779 1 (4 hits) and 10 on the last, 2791 3, 2792 3, 2795 3, 2798 2, 2803 3, 2805 1, 6455 1 (4 hits), 6765 2, 6794 4; 2806 and 4058 give 30 at once. The page said that no tooltip gives it | tooltips | skill text, client 3561 |
+| 10 pieces are one shard | files | `sub resource(4,10,0)`; 2806 'fills' and gives 30, for 3 shards |
+| With 1 shard: 2802 gets a second line, 12 597%, and 2790 a third, 5038% x2 | files | attack lines of the versions that ask for the counter |
+| With 2 shards 2786 does the full charge (7339% x2) at once, and takes 20 | files | `sub resource(4,20)` |
+| 2671, 3069, 3057 and 3058 use line 2 with 3 shards and take 1. How much more it does is in no file and no tooltip | files | the damage of a line is not in the client's tables |
+| 2672 takes 1 shard; with 3 it gives Attack Speed +20% for 20 s | files | skill text of 2672 |
+| Crouching Wolf with 3 shards gives Attack Speed +20%, and is part of the start of each fight; the attack speed buffs of draughts and of the Black Spirit take its place, they do not add up | player | S224, 2025-10-21 |
+| In order of damage: Wave Orb, Rising Dragon, the Death Clout flow, Sea Burial, Earth Splitter. The first two and Sea Burial are those that a shard changes | player | S224, 2025-10-21 |
+| The Death Clout flow is a main weapon skill and one of the best, so an Awakening combo leaves its weapon for it | player | S224, 2025-10-21 |
+| Start of a pack with Shift+RMB, Space only for its attack speed | player | S195, 2025-09-22 |
+
+**C**, Borsty, S195, in keys: W+RMB, Shift+Q, RMB (held for 2 skills), LMB, S+RMB, LMB+RMB, a skill on the hotkey, LMB (held for 3), Space. W+F when AP +20 is wanted.
+
+**D**, Travesty, S224, 2025-10-21, by name: Rapid Stream (2 hits), Tidal Burst, Crouching Wolf; 2802 Rising Dragon, Spiral Torpedo; Flow: Gushing Water, Earth Splitter, 2786 Wave Orb, a Hurricane Kick on the hotkey, the Death Clout flow, 2790 Sea Burial; Spiral Torpedo, Tidal Burst, Flow: Dragon Strike, Flow: Raging Wind, the Death Clout flow, Hurricane Sweep; and again. Skills without a number are `unverified`.
+
+The combos of this page scored again with the app of 2026-12-27: A 18.66 s, 36 055 %/s (3 breaks); B 23.99 s, 29 569 %/s (3 breaks); Ours 9.63 s, 67 091 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
+
+Missing: what 2671, 3069, 3057 and 3058 do with 3 shards (question 45). 2672 has no time in our data.
+
+## Third look, 2026-12-27
+
+The class sheets with their formulas and notes (S71), the official patch notes (S231), BDO Class Hub (S232) and guides. "Sheet" and "player" are claims of
+players, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| Crouching Wolf with 3 shards gives attack speed +20%. Combos fill 3 shards for it before the pull, with Rapid Stream left after 1 hit and one more skill; when 3 are there already, those two are left out | player | S232; S255, 2026-12-07; S256, 2026-09-20 |
+| 2786 Wave Orb 34 074% and 2802 Rising Dragon 30 043%, both with the shard. 2790 Sea Burial 30 228%: 6 hits of 5038%, where the tooltip has 4 | sheet | S71. For 2790 we would trust the tooltip |
+| Thunder Pound into 3063 Death Clout, from behind, is the strongest part of the combo | player | S238 |
+| Hurricane Kick is used for All AP +32; Death Clout is cast as S + C, LMB, LMB, or as three LMB after Hurricane Kick | player | S255 |
+| Earth Splitter right after Wave Orb loses a hit | player | S232 |
+| No source gives the damage with 3 shards of 2671, 3069, 3057 and 3058. No combo read has any of the four | nothing found | S71, S231, S232, S238, S253, S255, S256 |
+
+**D**, S255, keys: W + RMB, Shift + Q, S + RMB, (S + C, LMB, LMB), W + F, LMB, LMB + RMB, Hurricane Kick from a quick slot, (LMB, LMB, LMB), F.
+
+**E**, S256, keys: Shift + LMB (1 hit), Shift + RMB, SPACE with 3 shards, Shift + Q, (W + F), LMB, S + RMB, LMB + RMB, S + C, LMB, LMB, W + RMB, RMB, RMB, Hurricane Kick from a quick slot, LMB, LMB, LMB.
+
+**In the app**: a combo can be made; 2802 lacks 12 597% and 2790 10 076% each time. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+
+Still missing: the shard version of four pre-awakening skills (question 45). Since no player uses them in Awakening, it matters little here.
 
 ## Open questions
 

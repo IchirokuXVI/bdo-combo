@@ -1,6 +1,6 @@
 # Berserker Awakening: mechanics and combos
 
-Checked: 2026-12-26. Region: NA/EU. Patch: 2026-12-24 (client 3561).
+Checked: 2026-12-27. Region: NA/EU. Patch: 2026-12-24 (client 3561).
 Tooltips: S04 and the installed client, by [`game_files_tables.py`](../../../scripts/research/game_files_tables.py).
 Numbers of ours are `computed` by [`combo_compare.mjs`](../../../scripts/research/combo_compare.mjs) with the app's code.
 How to read this page: [class-mechanics.md](../class-mechanics.md). The combos are for comparing, not for the app.
@@ -35,7 +35,7 @@ The player wrote keys; the numbers are ours, from the keys of `game-skills.json`
 **B**: 1826 Blasting IV, 1829 Ground Lifting III, 1848 Flame Pummel, 1836 Seismic Blast III, 1850 Flow: Scatter Shot, 1846 Flow: Slugfest, 1851 Flow: Ancient Wave, 1840 Titan Blow IV.
 The player wrote keys; the numbers are ours, from the keys of `game-skills.json`.
 
-**Ours**, the best of the generator at 12 s, "Most damage", default Parameters: 1843 Flame Buster III, 1822 Buster Training V, 1294 Shake Off IV, 1826 Blasting IV, 1836 Seismic Blast III, 1850 Flow: Scatter Shot, 1853 Flow: Split Shot, 1840 Titan Blow IV, 2808 Axe of Destruction, 2740 Feral Stampede, 4057 Frenzied Winds, 2893 Absolute: Headbutt, 1829 Ground Lifting III, 1833 Devastation IV, 1836 Seismic Blast III, 1850 Flow: Scatter Shot, 1853 Flow: Split Shot, 1840 Titan Blow IV, 4056 Frenzied Tyrant, 2899 Absolute: Elastic Force, 2898 Absolute: Raging Thunder. 11.44 s, 992 379% damage, 86 728 %/s.
+**Ours**, the best of the generator at 12 s, "Most damage", default Parameters: 1843 Flame Buster III, 1822 Buster Training V, 1294 Shake Off IV, 1826 Blasting IV, 1836 Seismic Blast III, 1850 Flow: Scatter Shot, 1853 Flow: Split Shot, 1840 Titan Blow IV, 2808 Axe of Destruction, 2740 Feral Stampede, 4057 Frenzied Winds, 2893 Absolute: Headbutt, 1829 Ground Lifting III, 1833 Devastation IV, 1836 Seismic Blast III, 1850 Flow: Scatter Shot, 1853 Flow: Split Shot, 1840 Titan Blow IV, 4056 Frenzied Tyrant, 2899 Absolute: Elastic Force, 2898 Absolute: Raging Thunder. 11.67 s, 1 007 660% damage, 86 369 %/s (the same steps scored again on 2026-12-27).
 
 ## Differences
 
@@ -53,23 +53,29 @@ Skills whose largest use in the app is below the sum of their tooltip:
 
 | skill | tooltip, % | app at most, % | why |
 |---|---|---|---|
-| 1826 Blasting IV | 11 304 | 3 768 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 1822 Buster Training V | 1 924 | 962 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
-| 2899 Absolute: Elastic Force | 6 864 | 1 373 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
-| 2739 Feral Rage | 7 825 | 4 298 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 2895 Absolute: Fierce Strike | 7 494 | 4 236 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 1848 Flame Pummel | 24 143 | 17 245 | `not known`: the tooltip adds up lines that may not come in one use; not looked at further |
-| 1851 Flow: Ancient Wave | 29 352 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
-| 1846 Flow: Slugfest | 31 218 | 13 340 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 2896 Absolute: Frenzied Destroyer | 5 126 | 986 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
+| 2739 Feral Rage | 7 825 | 5 069 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 6465 Giant Leap | 7 000 | 4 200 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 2897 Absolute: Predatory Hunt | 13 443 | 4 481 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 | 2901 Absolute: Rock Smash | 4 062 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
 | 1847 Rooting | 3 686 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
 | 2891 Absolute: Smack Down | 341 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
-| 2890 Absolute: Storming Beast | 3 617 | 2 193 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 1840 Titan Blow IV | 22 074 | 13 466 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 1845 Titan Step | 5 996 | 3 426 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
+
+## Second look, 2026-12-27
+
+For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game's files, client 3561, by [`class_mechanics_facts.py`](../../../scripts/research/class_mechanics_facts.py) and one-off reads of the action file. "Player": what a player says, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| Titan Syndrome is buff 1097, 30 s of 180. 1843 and 1853 have lines of their own that ask for it | files | attack line 3 of 1843 and 1853 |
+| Two combos are used in turn: the second has Frenzied Tyrant in place of two skills on cooldown | player | S139, 2025-09-21 |
+
+**C**, Borsty, S139, in keys: S+LMB, Space, Flame Pummel on the hotkey, S+Q, Shift+F, Shift+LMB, Shift+S+RMB, Shift+RMB.
+
+**D**, the second pass: S+LMB, Space, Flame Pummel, S+Q, Shift+F, Shift+LMB, Frenzied Tyrant on the hotkey, Q, LMB.
+
+The combos of this page scored again with the app of 2026-12-27: A 12.83 s, 52 306 %/s (2 breaks); B 7.53 s, 70 303 %/s; Ours 11.67 s, 86 369 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
+
+Missing: nothing. Combo A has two steps that the app does not let follow (1849 after 1829, 1848 after 2739).
 
 ## Open questions
 

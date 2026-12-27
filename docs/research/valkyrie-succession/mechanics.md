@@ -1,6 +1,6 @@
 # Valkyrie Succession: mechanics and combos
 
-Checked: 2026-12-26. Region: NA/EU. Patch: 2026-12-24 (client 3561).
+Checked: 2026-12-27. Region: NA/EU. Patch: 2026-12-24 (client 3561).
 Tooltips: S04 and the installed client, by [`game_files_tables.py`](../../../scripts/research/game_files_tables.py).
 Numbers of ours are `computed` by [`combo_compare.mjs`](../../../scripts/research/combo_compare.mjs) with the app's code.
 How to read this page: [class-mechanics.md](../class-mechanics.md). The combos are for comparing, not for the app.
@@ -24,7 +24,7 @@ The player wrote keys; the numbers are ours, from the keys of `game-skills.json`
 **B**: 4145 Prime: Counter, 4222 Prime: Shield Throw III, 4217 Prime: Celestial Spear III, 4152 Prime: Purificatione, 4220 Prime: Sword of Judgment IV, 7745 Prime: Severing Light, 4223 Prime: Glaring Slash IV, 4215 Prime: Judgment of Light III, 2748 Celestial Smite, 1984 Gladius Gloriae, 2815 Divine Slam, 4226 Prime: Divine Power IV.
 The player wrote keys; the numbers are ours, from the keys of `game-skills.json`.
 
-**Ours**, the best of the generator at 7 s, "Most damage", default Parameters: 7745 Prime: Severing Light, 4217 Prime: Celestial Spear III, 4222 Prime: Shield Throw III, 4152 Prime: Purificatione, 1984 Gladius Gloriae, 4223 Prime: Glaring Slash IV, 4220 Prime: Sword of Judgment IV, 4226 Prime: Divine Power IV, 6138 Elvia: Torn Wing, 2748 Celestial Smite, 2815 Divine Slam, 3211 Absolute: Flying Kick, 3212 Absolute: Double Flying Kick. 6.71 s, 616 167% damage, 91 824 %/s.
+**Ours**, the best of the generator at 7 s, "Most damage", default Parameters: 7745 Prime: Severing Light, 4217 Prime: Celestial Spear III, 4222 Prime: Shield Throw III, 4152 Prime: Purificatione, 1984 Gladius Gloriae, 4223 Prime: Glaring Slash IV, 4220 Prime: Sword of Judgment IV, 4226 Prime: Divine Power IV, 6138 Elvia: Torn Wing, 2748 Celestial Smite, 2815 Divine Slam, 3211 Absolute: Flying Kick, 3212 Absolute: Double Flying Kick. 6.71 s, 616 167% damage, 91 824 %/s (the same steps scored again on 2026-12-27).
 
 ## Differences
 
@@ -39,8 +39,26 @@ Skills whose largest use in the app is below the sum of their tooltip:
 | 3198 Absolute: Charging Slash | 3 222 | 2 148 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 | 4226 Prime: Divine Power IV | 46 670 | 38 880 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 3213 Absolute: Punishment | 3 655 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
-| 4220 Prime: Sword of Judgment IV | 23 649 | 19 430 | `not known`: the tooltip adds up lines that may not come in one use; not looked at further |
 | 3196 Absolute: Valkyrie Slash | 5 000 | 2 500 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
+
+## Second look, 2026-12-27
+
+For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game's files, client 3561, by [`class_mechanics_facts.py`](../../../scripts/research/class_mechanics_facts.py) and one-off reads of the action file. "Player": what a player says, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| Read again: no skill asks for a buff, a counter or a form | files | ways in and conditions of every attack |
+| The whole combo hangs on Critical Hit Rate +80% for 5 s, from 2748 Celestial Smite and 4217 Prime: Celestial Spear: the strong skills must fall in those 5 s, twice a loop | player, tooltip | S132; tooltips of 2748 and 4217. An ordinary buff, which the app counts by time |
+| The cooldown of 4220 Prime: Sword of Judgment went from 4 to 6 s on 2026-07-09, so only one full use fits in one buff; combos from before are out of date | player, files | S132; our data has the 6 s |
+| On cooldown 4220 does less, and players used it so before | player, tooltip | S132 |
+
+**C**, Still, S132, 2026, two loops in keys: W+C, S+E, S+LMB+RMB, S+RMB, LMB+RMB, Shift+Z, F, Shift+F, S+LMB, S+Q; and W+C, S+E, S+LMB+RMB, S+RMB, LMB+RMB, Shift+Z, Shift+C held, S+RMB, S+Q.
+
+**D**, Borsty, S133, 2025-10-09, in keys: S+LMB, S+Q, S+E, W+C, S+RMB, LMB+RMB, S+LMB+RMB, Shift+C (held for 2 skills), Shift+X, F, or Shift+Z, Shift+F in the next pass.
+
+The combos of this page scored again with the app of 2026-12-27: A 7.17 s, 69 920 %/s; B 11.92 s, 53 669 %/s; Ours 6.71 s, 91 824 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
+
+Missing: nothing: still no mechanic.
 
 ## Open questions
 

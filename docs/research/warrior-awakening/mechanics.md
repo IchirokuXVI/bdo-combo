@@ -1,6 +1,6 @@
 # Warrior Awakening: mechanics and combos
 
-Checked: 2026-12-26. Region: NA/EU. Patch: 2026-12-24 (client 3561).
+Checked: 2026-12-27. Region: NA/EU. Patch: 2026-12-24 (client 3561).
 Tooltips: S04 and the installed client, by [`game_files_tables.py`](../../../scripts/research/game_files_tables.py).
 Numbers of ours are `computed` by [`combo_compare.mjs`](../../../scripts/research/combo_compare.mjs) with the app's code.
 How to read this page: [class-mechanics.md](../class-mechanics.md). The combos are for comparing, not for the app.
@@ -48,7 +48,7 @@ The player wrote the names.
 **B**: 4839 Frenzied Strikes III, 1736 Solar Flare IV, 1737 Flow: Overwhelm, 1748 Flow: Armor Break, 1728 Balance Strike III, 1729 Flow: Hilt Strike, 6463 Chain: Heaven's Cleave, 1738 Flow: Slashing the Dead, 1758 Flow: Reckless Blow, 1762 Grave Digging IV.
 The player wrote the names. The first half of a loop of two; the second half ends with Ankle Break (1755), Pulverize (1753) and Tempest (1754).
 
-**Ours**, the best of the generator at 11 s, "Most damage", default Parameters: 1730 Flow: Knee Kick, 1748 Flow: Armor Break, 1728 Balance Strike III, 1729 Flow: Hilt Strike, 1722 Greatsword Training V, 1762 Grave Digging IV, 6463 Chain: Heaven's Cleave, 388 Severing Thrust, 2847 Absolute: Forward Slash, 6139 Elvia: Divided Will, 4839 Frenzied Strikes III, 1728 Balance Strike III, 1729 Flow: Hilt Strike, 1748 Flow: Armor Break, 1758 Flow: Reckless Blow, 1755 Flow: Ankle Break, 1736 Solar Flare IV, 1737 Flow: Overwhelm, 6463 Chain: Heaven's Cleave, 2733 Seismic Strike, 4054 Dusk Slash, 2844 Absolute: Shield Charge. 10.49 s, 1 003 252% damage, 95 612 %/s.
+**Ours**, the best of the generator at 11 s, "Most damage", default Parameters: 1730 Flow: Knee Kick, 1748 Flow: Armor Break, 1728 Balance Strike III, 1729 Flow: Hilt Strike, 1722 Greatsword Training V, 1762 Grave Digging IV, 6463 Chain: Heaven's Cleave, 388 Severing Thrust, 2847 Absolute: Forward Slash, 6139 Elvia: Divided Will, 4839 Frenzied Strikes III, 1728 Balance Strike III, 1729 Flow: Hilt Strike, 1748 Flow: Armor Break, 1758 Flow: Reckless Blow, 1755 Flow: Ankle Break, 1736 Solar Flare IV, 1737 Flow: Overwhelm, 6463 Chain: Heaven's Cleave, 2733 Seismic Strike, 4054 Dusk Slash, 2844 Absolute: Shield Charge. 10.72 s, 1 008 627% damage, 94 131 %/s (the same steps scored again on 2026-12-27).
 
 ## Differences
 
@@ -61,16 +61,28 @@ Skills whose largest use in the app is below the sum of their tooltip:
 
 | skill | tooltip, % | app at most, % | why |
 |---|---|---|---|
-| 2839 Absolute: Charging Slash | 9 226 | 4 613 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
-| 2835 Absolute: Charging Thrust | 2 818 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
 | 2843 Absolute: Counter | 7 612 | 2 872 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 | 1758 Flow: Reckless Blow | 40 410 | 25 202 | `charge`: the tooltip lists the damage before and after a full charge; one use has one of them |
-| 2734 Frenzied Spear | 7 134 | 1 584 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 1722 Greatsword Training V | 3 356 | 1 572 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 2833 Absolute: Heavy Strike | 4 006 | 1 602 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 2840 Absolute: Shield Strike | 3 529 | 1 764 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
+| 2833 Absolute: Heavy Strike | 4 006 | 3 204 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 2831 Absolute: Slash | 6 096 | 1 524 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 2852 Absolute: Take Down | 2 931 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
+
+## Second look, 2026-12-27
+
+For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game's files, client 3561, by [`class_mechanics_facts.py`](../../../scripts/research/class_mechanics_facts.py) and one-off reads of the action file. "Player": what a player says, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| Burning Moxie comes from nearly every attack of the greatsword: +10% with more than 1 enemy hit, +10% for 10 s or +15% with more than 5 | files | `targets(4,1,0)` and `targets(4,5,0)` on the events of 1763; buffs 22669, 22670, 22677 |
+| Its speed is in the group of the usual attack speed buffs (2027), so it does not add to another of them: the higher one counts | files | group 2027 |
+| Four flows are held out of the skill before: Flow: Ankle Break, Flow: Overwhelm and two more | player | S193, 2025-09-26: 'hold for 2 skills' |
+
+**C**, Borsty, S193, in keys: W+LMB, Space (held for 2 skills), W+RMB (held for 2), Shift+RMB, S+F, Shift+LMB, Shift+Q, LMB+RMB, S+LMB (held for 2).
+
+The combos of this page scored again with the app of 2026-12-27: A 13.13 s, 52 464 %/s; B 10.17 s, 51 480 %/s; Ours 10.72 s, 94 131 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
+
+Missing: nothing that changes damage.
 
 ## Open questions
 
