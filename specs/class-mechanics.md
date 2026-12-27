@@ -25,6 +25,7 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Witch Awakening](#witch-awakening) | Keepers Gorr and Tett | draft, 2026-12-27 |
 | [Maegu Succession](#maegu-succession) | Illusory double | draft, 2026-12-27 |
 | [Guardian Awakening](#guardian-awakening) | Flame of the Calling | draft, 2026-12-27 |
+| [Guardian Succession](#guardian-succession) | Flame of the Calling | draft, 2026-12-27 |
 
 ## Exceptions that hold in one style only
 
@@ -53,16 +54,16 @@ A list of needs, not a design. The shared system is designed once the classes ar
 | N6 | a class buff toggle that also sets a state | Agent A, Agent S |  and S |
 | N7 | more hits of a skill while a state is on | Agent S | |
 | N8 | a form: which skills it allows, what switches it, a buff while in it | Drakania A | |
-| N9 | a skill that repeats the damage of the one before it | Agent A | |
+| N9 | a skill that repeats the damage of the one before it | Agent A, Guardian S | |
 | N10 | a pick made before the fight that changes damage | Agent S | Agent A and S |
 | N11 | what is up at the first step, and what a loop carries into its next pass | Kunoichi S, Musa S, Drakania A | all with a state |
 | N12 | the search tells combos apart by their state, and keeps one that is still building it | Kunoichi S, Musa S, Drakania A | all with a state |
 | N13 | the builder says why a skill does its lower damage, or cannot be used | Kunoichi S, Musa S, Drakania A | all; drawn and approved before it is built |
-| N14 | a skill that nothing starts from standing is not the first of a combo and does not come after a wait | Kunoichi S (3114), Ninja S, Musa S, Agent A, Agent S, Drakania A, Witch A, Maegu S, Guardian A | flows of every class |
+| N14 | a skill that nothing starts from standing is not the first of a combo and does not come after a wait | Kunoichi S (3114), Ninja S, Musa S, Agent A, Agent S, Drakania A, Witch A, Maegu S, Guardian A, Guardian S | flows of every class |
 | N15 | a movement skill with no damage as a step: its time, which skills it can cut short and after how many hits, and which follow it | Kunoichi S (920) | most classes |
 | N16 | a skill cannot follow another while a skill with the same keys is looked at first and can be used: that one comes out. On cooldown it still does when the game lets it be used then (N4). Not when the player has locked it | Kunoichi S (4643 and 3114), Ninja S | every class: the client has the order for each piece |
 | N17 | a class and spec can leave a skill out of one style, in generated combos and in suggestions, while the other styles use it | Kunoichi S (4976 in Low APM) | unknown |
-| N18 | a skill that is tapped or held: the ways out of both, so a combo holds it only as long as it needs ([decision 0057](decisions/0057-scoring-a-class-from-the-game-files.md), point 2). On the Timeline its number of hits shows how long to hold | Kunoichi S (3123), Agent A, Drakania A, Witch A, Guardian A | every class |
+| N18 | a skill that is tapped or held: the ways out of both, so a combo holds it only as long as it needs ([decision 0057](decisions/0057-scoring-a-class-from-the-game-files.md), point 2). On the Timeline its number of hits shows how long to hold | Kunoichi S (3123), Agent A, Drakania A, Witch A, Guardian A, Guardian S | every class |
 
 **N4, which skills.** The game's skill table says which skills can be used on cooldown
 (`usable_in_cooldown`, read by `game_files_tables.py`, not in `game-skills.json` yet). It
@@ -370,6 +371,20 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/guardian-awak
 **Needs**: N14, N18.
 
 **Check**: a skill with Critical Hit Rate 50% of its own and 20% from gear: 70% before, 100% with it. With critical hits at 2.0 times the damage, that is 1.70 against 2.00: +17.6%. For a skill that has 100% by itself nothing changes.
+
+## Guardian Succession
+
+Status: draft, not accepted. Page: [mechanics.md](../docs/research/guardian-succession/mechanics.md).
+
+**Rule** and **simplification**: as [Guardian Awakening](#guardian-awakening): +50% Critical Hit Rate, always on.
+
+**Data to add**: the buff; the piece of 5063 Flow: Black Blood Eruption, which follows 5204 and repeats its damage.
+
+**At the start**: full. A loop carries it.
+
+**Needs**: N9 (5063), N14, N18.
+
+**Check**: as Guardian Awakening.
 
 ## Open questions
 
