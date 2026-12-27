@@ -167,6 +167,7 @@ so each one stays here, also after its numbers are replaced. The source ids are 
 | Borsty | <https://www.youtube.com/@Borstynator> | [BDO Scholar PvE COMBO & ADDONS](https://www.youtube.com/watch?v=inam95FS9v0) (S208) | 2025-10-08 | A combo of scholar in keys | `scholar-ascension/mechanics.md` |
 | Kingkai | <https://www.youtube.com/@KINGKAI102> | [BDO | Drakania Succession | PVE Combo And Addons](https://www.youtube.com/watch?v=-RdQcyKrjzc) (S209) | 2026-02-16 | No text of the combo and no transcript: only its chapters. To be watched for a combo of drakania-succession of 2026 | `drakania-succession/mechanics.md` |
 | Kingkai | <https://www.youtube.com/@KINGKAI102> | [BDO | Drakania Succession Quick PVE Combo And Addons](https://www.youtube.com/watch?v=KIIZgcs0cvw) (S210) | 2025-06-01 | No text and no transcript: chapters on how the ions are built before the fight, and an endless combo | `drakania-succession/mechanics.md` |
+| Borsty | <https://www.youtube.com/@Borstynator> | [BDO Mystic Succ PvE COMBO & ADDONS](https://www.youtube.com/watch?v=t9ZyJWUIpFw) (S211) | 2025-09-22 | A combo of mystic-succession in keys | `mystic-succession/mechanics.md` |
 
 ## To analyze
 
