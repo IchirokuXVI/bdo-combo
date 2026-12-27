@@ -179,6 +179,7 @@ so each one stays here, also after its numbers are replaced. The source ids are 
 | Rishn4 | <https://www.youtube.com/@Rishn4> | [FULL SUCCESSION MYSTIC PVE GUIDE!](https://www.youtube.com/watch?v=6XrhcW2p6QM) (S220) | 2025-09-16 | Which small combos fill the shards and why each is in the loop | `mystic-succession/mechanics.md` |
 | 아이스멜론 | <https://www.youtube.com/@icemelon1> | [[BDO/검은사막] 전승 미스틱 Combo / Succession Mystic PVE Combo](https://www.youtube.com/watch?v=FW-YIk8Q2cA) (S221) | 2025-05-08 | A combo by name in Korean, and the idea: fill the shards, then one of the three spenders | `mystic-succession/mechanics.md` |
 | StregaBDO | <https://www.youtube.com/@StregaBDO> | [Succession Nova PvE Guide October 2026 Buffs](https://www.youtube.com/watch?v=9eU-yzNyxo8) (S222) | 2026-10-18 | Only chapters, no text and no transcript: buffs, combo and how Axian is called for nova-succession after the buffs of October 2026. To be watched | `nova-succession/mechanics.md` |
+| Tikky | <https://www.youtube.com/@TikkyEZ> | [Awakening Striker PvE Guide | Combo, Add-ons & Mobility](https://www.youtube.com/watch?v=4pAjBUxrOHs) (S223) | 2026-10-11 | In what order the three skills of striker-awakening should get the shards | `striker-awakening/mechanics.md` |
 
 ## To analyze
 

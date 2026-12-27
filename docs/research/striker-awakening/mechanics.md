@@ -109,11 +109,13 @@ For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game
 | A shard adds about 20% to Skull Crusher, Rampaging Predator and Fallout, and Critical Hit Rate +30% for 10 s | player | S203, 2025-06-09. The page has another player's +30%; neither says how it was measured, so neither is used |
 | How much a shard adds is in no file: the versions with a shard use another line, whose damage the client does not hold | files | no table of the damage of a line |
 | The three skills that spend are used in every pass, and players say that the shards are there each time | player | S203, 2025-06-09 |
+| The shards go first to Skull Crusher, then to Rampaging Predator, then to Fallout | player | S223, 2026-10-11 |
+| Echo Spirit is mostly used to get behind the enemy, not in each pass | player | S223, 2026-10-11; combo C has it in each pass |
 | Prey Hunt is buff 9648 (group 557), 30 s, and changes 4042, 5372, 3040 and 3039 | files | ways in |
 
 **C**, Borsty, S125, 2025-09-27, by name: Ultimate Crush, Autumn Blaze, 2481 Crouching Wolf, Savage Somersault, 2573 Skull Crusher, Infernal Destruction, 3040 Absolute: Wolf's Fang, 4042 Wolf's Explosive Fangs, 5372 Heart and Soul, 2582 Rampaging Predator, Flow: Bite Off, 2648 Echo Spirit, Endless Explosion, 2643 Fallout.
 
-**D**, divayn972, S203, 2025-06-09, by name: Gardbrace Training for AP, Ultimate Crush, Autumn Blaze, 3040 Wolf's Fang, 4042 Wolf's Explosive Fangs, 5372 Heart and Soul, 2582 Rampaging Predator, Flow: Bite Off, 2573 Skull Crusher, Savage Somersault, Infernal Destruction, Battle Cry, 2643 Fallout, Endless Explosion.
+**E**, divayn972, S203, 2025-06-09, by name: Gardbrace Training for AP, Ultimate Crush, Autumn Blaze, 3040 Wolf's Fang, 4042 Wolf's Explosive Fangs, 5372 Heart and Soul, 2582 Rampaging Predator, Flow: Bite Off, 2573 Skull Crusher, Savage Somersault, Infernal Destruction, Battle Cry, 2643 Fallout, Endless Explosion.
 
 The combos of this page scored again with the app of 2026-12-27: A 16.07 s, 37 056 %/s (2 breaks); B 16.65 s, 44 836 %/s (2 breaks); Ours 32.08 s, 51 220 %/s (1 break). Figures elsewhere on this page that name no date are of 2026-12-26.
 

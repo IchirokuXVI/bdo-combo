@@ -108,7 +108,6 @@ The first pass of the night of 2026-12-27, one row for each spec, in the order i
 | Shai | done | files, S121, S199 | the damage of a use of One-Two-Three on cooldown (question 31), and times for 3859 and 4204 in our data. The leaf stacks were not found in our data of the class: which skill Space is there is unverified. |
 | Sorceress Awakening | done | files, S201, S122 | how much 1806 gains from a shard. In our data 1796 counts 18 040% of 49 861%, 1810 106 554% for 71 036%, and 2869 24 750% for 4950%: to check. |
 | Wizard Awakening | done | files, S202 | nothing to ask. The app adds both forms for 2242, 2235 and the explosion of Aqua Jail, so our best combo is too high. |
-| Striker Awakening | partly | files, S125, S203 | how much a shard adds (question 33), and how long Echo Spirit stays (question 34). 2481 has no time in our data. |
 | Maegu Awakening | done | files, S204, the sheet | the factors, by a test (question 14). In our data 7340, 7365 and 7388 count 3 times their tooltip: to check. |
 | Striker Succession | done | files, S205 | what Roaring Tiger gains with 3 shards (question 45). 5368 has no time in our data. |
 | Wukong | done | the owner, files, S206 | which final versions exclude each other. Our best combo mixes rank III and final versions, which one player cannot have. |
@@ -130,6 +129,7 @@ The first pass of the night of 2026-12-27, one row for each spec, in the order i
 | Mystic Succession | done | files, S211, S219, S220, S221 | the pieces of each skill, one by one; and whether Crouching Wolf leaves enough for the next spender (question 48). |
 | Nova Succession | done | files, the sheet, S200, S222 | whether all 3 hits of Axian land on one enemy, and the combo of S222 in frames. The combos of S200 are in console keys, not matched to numbers. 5932 has no time in our data. |
 | Tamer Succession | done | files, S216 | what Heuklang's 1219% is worth (question 47). |
+| Striker Awakening | partly | files, S125, S203, S223 | how much a shard adds (question 33), and how long Echo Spirit stays (question 34). 2481 has no time in our data. |
 
 ## The first six
 
