@@ -136,6 +136,7 @@ The first pass of the night of 2026-12-27, one row for each spec, in the order i
 | Kunoichi Awakening | done | the owner, files, S228 | nothing: still no mechanic. |
 | Valkyrie Awakening | done | files, S229 | nothing: still no mechanic. |
 | Valkyrie Succession | done | files, S132, S133 | nothing: still no mechanic. In our data 4220 counts 27 868% for a tooltip of 23 649%, and 4226 38 880% for 46 670%: to check. |
+| Corsair Succession | done | files, S230, S153 | nothing: still no mechanic. That 6700 and 6731 call helpers is not settled: neither guide uses them for that. |
 
 ## The first six
 

@@ -244,6 +244,7 @@ Every video, used or waiting, with its creator's channel: [`videos.md`](videos.m
 | S227 | "BDO Musa Awakening PvE Combo & Addons" | Borsty | Published 2025-09-14; read 2026-12-27 | E | https://www.youtube.com/watch?v=eg17DXrqmZ8 | A combo of musa-awakening in keys. Description and transcript where there is one; footage not watched |
 | S228 | "BDO Kunoichi Awakening PvE COMBO & ADDONS" | Borsty | Published 2025-09-16; read 2026-12-27 | E | https://www.youtube.com/watch?v=wqmUMxmiw2s | A combo of kunoichi-awakening in keys, with Ghost Step locked. Description and transcript where there is one; footage not watched |
 | S229 | "BDO Valkyrie Awakening PvE Combo & Addon" | Veilfeint | Published 2026-10-16; read 2026-12-27 | E | https://www.youtube.com/watch?v=kR622LzYmGk | A combo of valkyrie-awakening by name. Description and transcript where there is one; footage not watched |
+| S230 | "BDO CORSAIR SUCCESSION PVE COMBO GUIDE" | Craftloveh | Published 2026-05-08; read 2026-12-27 | E | https://www.youtube.com/watch?v=vPRocd98Nbo | A combo of corsair-succession in keys, and the skills used only to move. Description and transcript where there is one; footage not watched |
 
 ## Opened and not used
 
