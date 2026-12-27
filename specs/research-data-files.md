@@ -278,6 +278,7 @@ in `src/data/monsters.ts`.
 | `monsters` | yes | `zone` (its name in `parameters.json`), `name` (as listed), `one` (one of them, in a sentence: "a Sinner"), `hp` |
 | `average` | when several monsters share the HP | what it is the average of: "a pack", "both" |
 | `less_sure` | no | `true` when the research says so |
+| `sources` | yes | the videos the HP was read from, each `<link>, by <creator>, <date it was published>` as in [`videos.md`](../docs/research/videos.md), or `user, <date>` for a recording or test of the owner. "Other sources" shows them |
 | `blessing` | yes | the zones that need a blessing no figure counts. Their monsters are left out: the time would be about 4 times too long |
 
 `research_data.py` checks its shape and that every zone is in `parameters.json`.
@@ -531,8 +532,8 @@ the line ends into CRLF passes.
 
 The app reads these files through `src/data/gameSkills.ts`, one class and
 spec at a time, and never with the first page: the Skills page fetches the
-file of the class and spec it shows, "Our changes" those of the specs named in
-`overrides.json`, the combo builder that of the class and spec it shows, the page of a saved combo or layout that
+file of the class and spec it shows, "Other sources" those of the specs named in
+`overrides.json` and `sheet-figures.json`, the combo builder that of the class and spec it shows, the page of a saved combo or layout that
 of its item, the Library those of the saved combos, and the page of a
 ready-made layout that of the combo it plays. `src/data/gameTimes.ts` works
 out the times from the pieces and `src/data/gameMethod.ts` gives the DPS
@@ -727,7 +728,7 @@ The script joins the game's values with `overrides.json` (below) and `sheet-figu
 A `buffs` we set gets its `gives` from the type alone: the value is ours, so
 no tooltip line is asked for.
 
-No entry is a `set` or a `fill` today, so no skill has `changed`.
+One entry is a `set` today: Absolute: Descending Current of Ranger Awakening (2866).
 
 ## choices.json
 
@@ -747,8 +748,8 @@ written by hand: our own values, where the automatic reading did not work out ho
 never edited. The evidence for an entry is in
 `docs/research/game-files/corrections.md`.
 
-The app reads this file too, through `src/data/ourChanges.ts`: the Skills page
-counts its entries and "Our changes" lists them.
+The app reads this file too, through `src/data/ourChanges.ts`: "Other sources"
+lists its entries.
 
 Head: `checked`, `region`, `patch`. `overrides`: a list of entries.
 

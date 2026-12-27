@@ -103,5 +103,6 @@ Research findings are not specs. They live in
 | [0075](decisions/0075-changing-the-selected-skill.md) | The bar of the selected skill has its hits and Clone in place of Earlier and Later; how a skill is moved on a phone and with the keyboard | accepted |
 | [0076](decisions/0076-figures-only-a-class-sheet-has.md) | Damage that only a class sheet gives counts in the app; only the Skills page says where it is from | accepted |
 | [0077](decisions/0077-whole-pack-in-the-generator.md) | "When a monster dies" counts the whole pack: the HP of its toughest monster plus about 10%; bosses apart | accepted |
+| [0078](decisions/0078-values-from-other-sources.md) | One page, "Other sources", lists every value of the app that is not from the game's files, beside what was read, with its source | accepted |
 
 Template: [decisions/TEMPLATE.md](decisions/TEMPLATE.md)

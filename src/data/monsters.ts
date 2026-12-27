@@ -14,9 +14,11 @@ export type Monster = {
   /** What the HP is the average of: "a pack". */
   average?: string
   less_sure?: boolean
+  /** The videos the HP was read from, or our own test. */
+  sources: readonly string[]
 }
 
-const MONSTERS: readonly Monster[] = hpFile.monsters
+export const MONSTERS: readonly Monster[] = hpFile.monsters
 
 /** The monsters of a zone whose HP is known. */
 export const monstersOf = (zone: string): readonly Monster[] =>
