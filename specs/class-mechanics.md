@@ -43,6 +43,7 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Deadeye](#deadeye) | ammo, Switch 'N Load, Gunslinger's Standoff, Overcharge | draft, 2026-12-27 |
 | [Ranger Awakening](#ranger-awakening) | Seed of Nature | draft, 2026-12-27 |
 | [Shai](#shai) | Go! out of One-Two-Three | draft, 2026-12-27 |
+| [Nova Succession](#nova-succession) | Thornwood Guards, Axian | draft, 2026-12-27 |
 
 ## Exceptions that hold in one style only
 
@@ -73,7 +74,7 @@ A list of needs, not a design. The shared system is designed once the classes ar
 | N8 | a form: which skills it allows, what switches it, a buff while in it | Drakania A, Seraph, Nova A, Deadeye | |
 | N9 | a skill that repeats the damage of the one before it | Agent A, Guardian S | |
 | N10 | a pick made before the fight that changes damage | Agent S, Seraph, Witch S, Wizard S | Agent A and S |
-| N11 | what is up at the first step, and what a loop carries into its next pass | Kunoichi S, Musa S, Drakania A, Berserker S, Woosa S, Dosa A, Dark Knight S, Nova A, Wizard S, Sorceress S, Mystic A, Deadeye | all with a state |
+| N11 | what is up at the first step, and what a loop carries into its next pass | Kunoichi S, Musa S, Drakania A, Berserker S, Woosa S, Dosa A, Dark Knight S, Nova A, Wizard S, Sorceress S, Mystic A, Deadeye, Nova S | all with a state |
 | N12 | the search tells combos apart by their state, and keeps one that is still building it | Kunoichi S, Musa S, Drakania A, Seraph, Dosa A, Nova A, Deadeye | all with a state |
 | N13 | the builder says why a skill does its lower damage, or cannot be used | Kunoichi S, Musa S, Drakania A, Seraph, Nova A | all; drawn and approved before it is built |
 | N14 | a skill that nothing starts from standing is not the first of a combo and does not come after a wait | Kunoichi S (3114), Ninja S, Musa S, Agent A, Agent S, Drakania A, Witch A, Maegu S, Guardian A, Guardian S, Seraph, Berserker S, Woosa S, Dosa A, Dark Knight S, Witch S, Woosa A, Shai | flows of every class |
@@ -853,6 +854,27 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/shai-talent/m
 **Needs**: N4 (3866 on cooldown), N14.
 
 **Check**: 3866 left after its first throw, then 4204: the first throw, and 9 x 6595 = 59 355% if every hit lands.
+
+## Nova Succession
+
+Status: draft, not accepted. Page: [mechanics.md](../docs/research/nova-succession/mechanics.md).
+
+**Rule**
+
+| | |
+|---|---|
+| Thornwood Guards | called by 5988, 30 s, longer with each order. 13 skills give an order: each guard then attacks too |
+| Axian | called by 5996, 1 hour: attacks with 9 of those skills |
+
+**Simplification**: both are always out. Their damage is a fixed addition to each skill that gives an order, so nothing is tracked.
+
+**Data to add**: for each of the 13 skills, guards x hits x 774%, and Axian's part. The number of guards is **not known**: the sheet's 1548% is what two would do.
+
+**At the start**: guards and Axian are out.
+
+**Needs**: N11.
+
+**Check**, with two guards (`unverified`): a skill that orders one attack gains 2 x 774 = 1548%, the figure of the sheet.
 
 ## Open questions
 

@@ -1,6 +1,6 @@
 # Nova Succession: mechanics and combos
 
-Checked: 2026-12-26. Region: NA/EU. Patch: 2026-12-24 (client 3561).
+Checked: 2026-12-27. Region: NA/EU. Patch: 2026-12-24 (client 3561).
 Tooltips: S04 and the installed client, by [`game_files_tables.py`](../../../scripts/research/game_files_tables.py).
 Numbers of ours are `computed` by [`combo_compare.mjs`](../../../scripts/research/combo_compare.mjs) with the app's code.
 How to read this page: [class-mechanics.md](../class-mechanics.md). The combos are for comparing, not for the app.
@@ -60,7 +60,7 @@ A is from the class sheet (S71), whose player is named in the row; B is from ano
 **B**: 5954 Prime: Icy Thorns IV, 5961 Prime: Quoratum's Ascension III, 5758 Absolute: Face the Darkness, 5935 Bitter Star, 5969 Prime: Frozen Darkness, 5964 Prime: Fianchetto III, 5958 Prime: Stamma's Mate IV, 5970 Prime: Frozen Earth.
 The player wrote keys; the numbers are ours, from the keys of `game-skills.json`. It says the skills locked at the start of the video must be locked.
 
-**Ours**, the best of the generator at 9 s, "Most damage", default Parameters: 5973 Succession: Vengeful Star, 5969 Prime: Frozen Darkness, 5964 Prime: Fianchetto III, 5954 Prime: Icy Thorns IV, 5859 Queen's Gambit, 5950 Prime: Bitter Reign IV, 5967 Prime: Entangling Icy Thorns III, 5958 Prime: Stamma's Mate IV, 5999 Prime: Storming Star. 8.84 s, 670 857% damage, 75 920 %/s.
+**Ours**, the best of the generator at 9 s, "Most damage", default Parameters: 5973 Succession: Vengeful Star, 5969 Prime: Frozen Darkness, 5964 Prime: Fianchetto III, 5954 Prime: Icy Thorns IV, 5859 Queen's Gambit, 5950 Prime: Bitter Reign IV, 5967 Prime: Entangling Icy Thorns III, 5958 Prime: Stamma's Mate IV, 5999 Prime: Storming Star. 8.84 s, 636 761% damage, 72 061 %/s (the same steps scored again on 2026-12-27).
 
 ## Differences
 
@@ -83,12 +83,21 @@ Skills whose largest use in the app is below the sum of their tooltip:
 
 | skill | tooltip, % | app at most, % | why |
 |---|---|---|---|
-| 5747 Absolute: Chain Strike | 7 460 | 3 730 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 5813 Absolute: Countergambit | 6 696 | 3 348 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
-| 5829 Absolute: Flowing Star | 14 520 | 2 904 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 | 5877 Absolute: Punishing Trap | 3 144 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
-| 5961 Prime: Quoratum's Ascension III | 11 704 | 5 852 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 5974 Prime: Star's Call | 2 509 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
+
+## Second look, 2026-12-27
+
+For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game's files, client 3561, by [`class_mechanics_facts.py`](../../../scripts/research/class_mechanics_facts.py) and one-off reads of the action file. "Player": what a player says, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| The fight opens with the buff of critical hits and casting speed, then seven skills in any order | player | S200, 2026-03-02 |
+| The guide never names the guards: they come by themselves from the skills she uses | player | S200, 2026-03-02: absent, so only a hint that they need no care |
+| Each guard adds 774% for each hit of a skill that gives an order, and Axian 2604% for each order by the sheet | tooltips, sheet | 5988, 5996 |
+
+The combos of this page scored again with the app of 2026-12-27: A 11.36 s, 55 653 %/s (2 breaks); B 9.51 s, 43 861 %/s; Ours 8.84 s, 72 061 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
+
+Missing: how many guards stand at once and whether all attack (question 23), and what Axian does (question 24): both change the damage of nearly every skill. The video gives its combos in console keys only; they are not matched to numbers. 5932 has no time in our data.
 
 ## Open questions
 

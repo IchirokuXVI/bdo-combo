@@ -156,6 +156,7 @@ so each one stays here, also after its numbers are replaced. The source ids are 
 | Borsty | <https://www.youtube.com/@Borstynator> | [BDO Deadeye PvE COMBO & ADDONS](https://www.youtube.com/watch?v=8fB17ECFHKU) (S197) | 2025-09-19 | A combo of deadeye in keys | `deadeye-ascension/mechanics.md` |
 | Borsty | <https://www.youtube.com/@Borstynator> | [BDO Ranger Awakening PvE COMBO & ADDONS (check description)](https://www.youtube.com/watch?v=n1d_Zlp46Yg) (S198) | 2025-10-01 | A combo of ranger-awakening in keys | `ranger-awakening/mechanics.md` |
 | pallas | <https://www.youtube.com/@pallas_online> | [HOW TO DO THE 1-2-3 CANCEL, THE MOST IMPORTANT SHAI COMBO](https://www.youtube.com/watch?v=1tDSHP68nYo) (S199) | 2021-04-28 | The first two throws of One-Two-Three over and over | `shai-talent/mechanics.md` |
+| SuccubiViper | <https://www.youtube.com/@SuccubiViper> | [BDO Succession Nova PvE Beginners Guide | March 2026](https://www.youtube.com/watch?v=7MjkzJWIL0E) (S200) | 2026-03-02 | A combo of nova-succession in console keys, for beginners | `nova-succession/mechanics.md` |
 
 ## To analyze
 

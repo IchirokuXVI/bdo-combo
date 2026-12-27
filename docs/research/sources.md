@@ -214,6 +214,7 @@ Every video, used or waiting, with its creator's channel: [`videos.md`](videos.m
 | S197 | "BDO Deadeye PvE COMBO & ADDONS" | Borsty | Published 2025-09-19; read 2026-12-27 | E | https://www.youtube.com/watch?v=8fB17ECFHKU | A combo of deadeye in keys. Description and transcript where there is one; footage not watched |
 | S198 | "BDO Ranger Awakening PvE COMBO & ADDONS (check description)" | Borsty | Published 2025-10-01; read 2026-12-27 | E | https://www.youtube.com/watch?v=n1d_Zlp46Yg | A combo of ranger-awakening in keys. Description and transcript where there is one; footage not watched |
 | S199 | "HOW TO DO THE 1-2-3 CANCEL, THE MOST IMPORTANT SHAI COMBO" | pallas | Published 2021-04-28; read 2026-12-27 | E | https://www.youtube.com/watch?v=1tDSHP68nYo | The first two throws of One-Two-Three over and over. Description and transcript where there is one; footage not watched |
+| S200 | "BDO Succession Nova PvE Beginners Guide | March 2026" | SuccubiViper | Published 2026-03-02; read 2026-12-27 | E | https://www.youtube.com/watch?v=7MjkzJWIL0E | A combo of nova-succession in console keys, for beginners. Description and transcript where there is one; footage not watched |
 
 ## Opened and not used
 
