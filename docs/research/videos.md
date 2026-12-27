@@ -119,6 +119,9 @@ so each one stays here, also after its numbers are replaced. The source ids are 
 | Qube Corner | <https://www.youtube.com/@Qubecorner> | [BDO AGENT Succession PVE Combo | BLAST](https://www.youtube.com/watch?v=raPgjA8GOtw) (S160) | 2026-07-31 | A combo of agent-succession, from its description | `agent-succession/mechanics.md` |
 | Black Desert Online | <https://www.youtube.com/@BlackDesertOnline> | [Class Insights: Agent Succession (4K)](https://www.youtube.com/watch?v=K6A9ATL9Ptw) (S161) | 2026-08-07 | What the hexround does, by the makers of the game | `agent-succession/mechanics.md` |
 | Qube Corner | <https://www.youtube.com/@Qubecorner> | [BDO AGENT BEST TUNGRAD RUINS PVE COMBO | SUCCESSION](https://www.youtube.com/watch?v=LLDR8kjnGqM) (S162) | 2026-08-06 | Which of the two rounds a player of agent-succession takes, and why Run 'N Gun is used so often | `agent-succession/mechanics.md` |
+| Kthulupwns85 | <https://www.youtube.com/@Kthulupwns85> | [Awakening Drakania PvE Guide September 2026](https://www.youtube.com/watch?v=xAFODRawnPI) (S163) | 2026-09-17 | A combo of drakania-awakening and which form it starts in | `drakania-awakening/mechanics.md` |
+| Kingkai | <https://www.youtube.com/@KINGKAI102> | [BDO | Drakania Awakening Skill Buff | Quick PVE Combo and movement.](https://www.youtube.com/watch?v=GZt4DdOwgPg) (S164) | 2025-09-04 | The two halves of a combo of drakania-awakening, one for each form | `drakania-awakening/mechanics.md` |
+| Mister Z | <https://www.youtube.com/@ZackMisterZ> | [| BDO | Awakening Drakania PVE Combo | JULY 2026 |](https://www.youtube.com/watch?v=0jb2qFbLUgU) (S165) | 2026-07-25 | Nothing that could be read: the combo is only in the picture | `drakania-awakening/mechanics.md` |
 
 ## To analyze
 

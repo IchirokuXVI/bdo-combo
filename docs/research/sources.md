@@ -177,6 +177,9 @@ Every video, used or waiting, with its creator's channel: [`videos.md`](videos.m
 | S160 | "BDO AGENT Succession PVE Combo | BLAST" | Qube Corner | Published 2026-07-31; read 2026-12-27 | E | https://www.youtube.com/watch?v=raPgjA8GOtw | A combo of agent-succession, from its description. Description and transcript where there is one; footage not watched |
 | S161 | "Class Insights: Agent Succession (4K)" | Black Desert Online | Published 2026-08-07; read 2026-12-27 | E | https://www.youtube.com/watch?v=K6A9ATL9Ptw | What the hexround does, by the makers of the game. Description and transcript where there is one; footage not watched |
 | S162 | "BDO AGENT BEST TUNGRAD RUINS PVE COMBO | SUCCESSION" | Qube Corner | Published 2026-08-06; read 2026-12-27 | E | https://www.youtube.com/watch?v=LLDR8kjnGqM | Which of the two rounds a player of agent-succession takes, and why Run 'N Gun is used so often. Description and transcript where there is one; footage not watched |
+| S163 | "Awakening Drakania PvE Guide September 2026" | Kthulupwns85 | Published 2026-09-17; read 2026-12-27 | E | https://www.youtube.com/watch?v=xAFODRawnPI | A combo of drakania-awakening and which form it starts in. Description and transcript where there is one; footage not watched |
+| S164 | "BDO | Drakania Awakening Skill Buff | Quick PVE Combo and movement." | Kingkai | Published 2025-09-04; read 2026-12-27 | E | https://www.youtube.com/watch?v=GZt4DdOwgPg | The two halves of a combo of drakania-awakening, one for each form. Description and transcript where there is one; footage not watched |
+| S165 | "| BDO | Awakening Drakania PVE Combo | JULY 2026 |" | Mister Z | Published 2026-07-25; read 2026-12-27 | E | https://www.youtube.com/watch?v=0jb2qFbLUgU | Nothing that could be read: the combo is only in the picture. Description and transcript where there is one; footage not watched |
 
 ## Opened and not used
 

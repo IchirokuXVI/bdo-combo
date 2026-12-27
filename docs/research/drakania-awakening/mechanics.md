@@ -1,6 +1,6 @@
 # Drakania Awakening: mechanics and combos
 
-Checked: 2026-12-26. Region: NA/EU. Patch: 2026-12-24 (client 3561).
+Checked: 2026-12-27. Region: NA/EU. Patch: 2026-12-24 (client 3561).
 Tooltips: S04 and the installed client, by [`game_files_tables.py`](../../../scripts/research/game_files_tables.py).
 Numbers of ours are `computed` by [`combo_compare.mjs`](../../../scripts/research/combo_compare.mjs) with the app's code.
 How to read this page: [class-mechanics.md](../class-mechanics.md). The combos are for comparing, not for the app.
@@ -37,7 +37,7 @@ A and B are from the class sheet (S71), C from a video description, for a combo 
 **C**: 7036 Tectonic Slam, 7031 Savage Decree III, 7040 Sundering Roar IV, 7034 Storm Piercer III, 7048 Legacy, 7013 Sundering Roar IV, 7008 Crackling Flame, 7019 Extinction III, 6996 Spiteful Soul IV, 7014 Flow: Concealed Claw, 7063 Flow: Obliterate, 7020 Doombringer, 7031 Savage Decree III, 7028 Spiteful Soul IV, 7024 Tip of the Scale IV, 7041 Flow: Cloud's Strife, 7040 Sundering Roar IV, 7034 Storm Piercer III, 7019 Extinction III, 6996 Spiteful Soul IV, 7014 Flow: Concealed Claw.
 The player wrote keys; the numbers are ours, from the keys of `game-skills.json`. The keys mean another number in each form; ours follow the form each step leaves her in. One LMB before Shift+E is left out. The text says the combo is by Quendya.
 
-**Ours**, the best of the generator at 8 s, "Most damage", default Parameters: 7014 Flow: Concealed Claw, 7019 Extinction III, 7063 Flow: Obliterate, 7020 Doombringer, 7040 Sundering Roar IV, 7024 Tip of the Scale IV, 7041 Flow: Cloud's Strife, 7048 Legacy, 6983 Soaring Claw. 7.75 s, 503 142% damage, 64 948 %/s.
+**Ours**, the best of the generator at 8 s, "Most damage", default Parameters: 7014 Flow: Concealed Claw, 7019 Extinction III, 7063 Flow: Obliterate, 7020 Doombringer, 7040 Sundering Roar IV, 7024 Tip of the Scale IV, 7041 Flow: Cloud's Strife, 7048 Legacy, 6983 Soaring Claw. 8.27 s, 561 326% damage, 67 855 %/s (the same steps scored again on 2026-12-27).
 
 ## Differences
 
@@ -46,7 +46,7 @@ The player wrote keys; the numbers are ours, from the keys of `game-skills.json`
 | 7002, 7013, 6996, 6999, 6992, 7008 and 7036 are not in the skills the generator may use | `our data` | `skill-classes.json` gives each a `top`, the number of the other form, as if they were lower ranks |
 | A, 6983 Soaring Claw: cannot follow Sundering Roar IV (exit); put a wait before it | `not known` | ways into the skill in the action files; the player may press something in between |
 | B, 7034 Storm Piercer III: cannot follow Sundering Roar IV (exit); put a wait before it | `our data` | our data asks for a way in; the tooltip says to hold F after Sundering Roar in Dragonblood |
-| 7040 Sundering Roar IV, row "Sundering Roar (Dragon)": sheet 48 115%, ours 28 869% | `our data` | the sheet counts 5 hits of 9623% (at most 5); the app has fewer hits |
+| 7040 Sundering Roar IV, row "Sundering Roar (Dragon)": sheet 48 115%, ours 48 115% | none any more | put right since the page was written (#118 to #128) |
 | A, time of a step: 0 of 3 within 10%; most apart: Tip of the Scale after Refraction (Dragon) (sheet 0.57 s, ours 1.02 s), Sundering Roar (Dragon) (sheet 1.33 s, ours 0.96 s), Tectonic Slam (Dragon) (sheet 0.58 s, ours 0.68 s) | `not known` | The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 2 of the 3. All are in the table of times of the overview |
 | 7048 Legacy, row "Legacy": sheet 5 119%, ours 10 238% | `not known` | the sheet counts every hit of the tooltip; the app counts more than that |
 | B, time of a step: 1 of 2 within 10%; most apart: Tip of the Scale after Refraction (Dragon) (sheet 0.57 s, ours 1.02 s) | `not known` | The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 1 of the 1. All are in the table of times of the overview |
@@ -55,17 +55,35 @@ Skills whose largest use in the app is below the sum of their tooltip:
 
 | skill | tooltip, % | app at most, % | why |
 |---|---|---|---|
-| 6825 Absolute: Brimbolt Strike | 18 650 | 7 286 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
+| 6825 Absolute: Brimbolt Strike | 18 650 | 13 258 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 7035 Crackling Flame | 17 148 | 8 574 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 6831 Absolute: Eviscerate | 13 518 | 8 012 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
-| 6985 Eviscerating Wings | 1 397 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
+| 6831 Absolute: Eviscerate | 13 518 | 10 012 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 | 6988 Impale | 9 933 | 1 987 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 6863 Absolute: Omnislash | 8 596 | 5 730 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 7031 Savage Decree III | 15 054 | 11 278 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 6811 Absolute: Slayer Training | 10 116 | 1 686 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
-| 7028 Spiteful Soul IV | 25 040 | 19 676 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 7007 Trion Training V | 8 832 | 1 472 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
+
+## Second look, 2026-12-27
+
+For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game's files, client 3561, by [`class_mechanics_facts.py`](../../../scripts/research/class_mechanics_facts.py) and one-off reads of the action file. "Player": what a player says, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| The form is one variable of the client, `WhatForm`: 0 is Hexeblood, 1 is Dragonblood | files | ways into 6992 to 7041 |
+| Skills that ask for Hexeblood: 6992, 6996, 6999, 7002, 7008, 7013, 7014. For Dragonblood: 7024, 7028, 7031, 7034, 7035, 7040, 7041 | files | the ways into each ask `WhatForm` |
+| Skills that set Hexeblood: 7009, 7017, 7019, 7063 (and 7013, 7014, which need it already). Dragonblood: 7020, 7036, 7042 (and 7034, 7040). 7048 sets the other one | files | event that sets `WhatForm` |
+| Drawing the trion from the other weapon sets Hexeblood | files | `STANCE_CHANGE_BASIC_ARO` |
+| The two buffs of the form are given with every switch and last 3600 s: 12717 or 12718 attack speed, and AP by 12719 (Dragonblood) or 12723 (Hexeblood). So they are always on in a combo | files | buffs of 7048, groups 2314, 2315, 2322 |
+| 7034 Storm Piercer follows 7040 Sundering Roar with F, but only from the end piece of 7040 (`BT_Aro_Skill_FlameStrike_Att_End_Dragon`); with S + RMB from 365 other pieces | files | ways into 7034 |
+| 6988 Impale, 7007 and 7016 Fate Beckons work in both forms, with an attack of their own for each | files | attack events ask `WhatForm` |
+| The combo starts in Dragonblood (called blue), and Legacy is put on a Quick Slot to change with one key | player | S163, 2026-09-17 |
+| Sundering Roar in Dragonblood, then Tip of the Scale to get behind the enemy, then the Hexeblood half for back attacks | player | S164, 2025-09-04, before later changes to the class |
+| 7041 Flow: Cloud's Strife is never first | files | `class_mechanics_facts.py`, FIRST |
+
+**D**, Kthulupwns85, S163, from the transcript, matched by us in the form each step leaves her in (`unverified`): in Dragonblood 7024 Tip of the Scale, 7031 Savage Decree, 7019 Extinction (into Hexeblood), 7013 Sundering Roar, 6996 Spiteful Soul held, 7014 Flow: Concealed Claw, 7063 Flow: Obliterate, 7020 Doombringer (into Dragonblood), 7028 Spiteful Soul held, 7040 Sundering Roar, 7034 Storm Piercer.
+
+The combos of this page scored again with the app of 2026-12-27: A 12.53 s, 62 336 %/s (1 break); B 16.46 s, 60 794 %/s (1 break); C 18.30 s, 64 614 %/s (2 breaks); Ours 8.27 s, 67 855 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
+
+Missing: why 7048 counts twice the damage of the sheet; how many hits of 7040 reach one enemy (question 41).
 
 ## Open questions
 
-None.
+- Question 41 of [class-mechanics.md](../class-mechanics.md): does Dragonblood's Sundering Roar hit one enemy 5 times?

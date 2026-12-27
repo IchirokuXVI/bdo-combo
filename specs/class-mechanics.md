@@ -21,6 +21,7 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Musa Succession](#musa-succession) | Prime: Serene Mind; uses on cooldown | draft, 2026-12-27 |
 | [Agent Awakening](#agent-awakening) | Soul Snatch; Blink; Piercing or Explosive Round | draft, 2026-12-27 |
 | [Agent Succession](#agent-succession) | Gannicus's Gambit; Hexround Reaper; Piercing or Explosive Round | draft, 2026-12-27 |
+| [Drakania Awakening](#drakania-awakening) | Hexeblood and Dragonblood | draft, 2026-12-27 |
 
 ## Exceptions that hold in one style only
 
@@ -48,17 +49,17 @@ A list of needs, not a design. The shared system is designed once the classes ar
 | N5 | extra hits that come by themselves when something with its own cooldown is ready | Musa S | |
 | N6 | a class buff toggle that also sets a state | Agent A, Agent S |  and S |
 | N7 | more hits of a skill while a state is on | Agent S | |
-| N8 | a form: which skills it allows, what switches it, a buff while in it | | Drakania A |
+| N8 | a form: which skills it allows, what switches it, a buff while in it | Drakania A | |
 | N9 | a skill that repeats the damage of the one before it | Agent A | |
 | N10 | a pick made before the fight that changes damage | Agent S | Agent A and S |
-| N11 | what is up at the first step, and what a loop carries into its next pass | Kunoichi S, Musa S | all with a state |
-| N12 | the search tells combos apart by their state, and keeps one that is still building it | Kunoichi S, Musa S | all with a state |
-| N13 | the builder says why a skill does its lower damage, or cannot be used | Kunoichi S, Musa S | all; drawn and approved before it is built |
-| N14 | a skill that nothing starts from standing is not the first of a combo and does not come after a wait | Kunoichi S (3114), Ninja S, Musa S, Agent A, Agent S | flows of every class |
+| N11 | what is up at the first step, and what a loop carries into its next pass | Kunoichi S, Musa S, Drakania A | all with a state |
+| N12 | the search tells combos apart by their state, and keeps one that is still building it | Kunoichi S, Musa S, Drakania A | all with a state |
+| N13 | the builder says why a skill does its lower damage, or cannot be used | Kunoichi S, Musa S, Drakania A | all; drawn and approved before it is built |
+| N14 | a skill that nothing starts from standing is not the first of a combo and does not come after a wait | Kunoichi S (3114), Ninja S, Musa S, Agent A, Agent S, Drakania A | flows of every class |
 | N15 | a movement skill with no damage as a step: its time, which skills it can cut short and after how many hits, and which follow it | Kunoichi S (920) | most classes |
 | N16 | a skill cannot follow another while a skill with the same keys is looked at first and can be used: that one comes out. On cooldown it still does when the game lets it be used then (N4). Not when the player has locked it | Kunoichi S (4643 and 3114), Ninja S | every class: the client has the order for each piece |
 | N17 | a class and spec can leave a skill out of one style, in generated combos and in suggestions, while the other styles use it | Kunoichi S (4976 in Low APM) | unknown |
-| N18 | a skill that is tapped or held: the ways out of both, so a combo holds it only as long as it needs ([decision 0057](decisions/0057-scoring-a-class-from-the-game-files.md), point 2). On the Timeline its number of hits shows how long to hold | Kunoichi S (3123), Agent A | every class |
+| N18 | a skill that is tapped or held: the ways out of both, so a combo holds it only as long as it needs ([decision 0057](decisions/0057-scoring-a-class-from-the-game-files.md), point 2). On the Timeline its number of hits shows how long to hold | Kunoichi S (3123), Agent A, Drakania A | every class |
 
 **N4, which skills.** The game's skill table says which skills can be used on cooldown
 (`usable_in_cooldown`, read by `game_files_tables.py`, not in `game-skills.json` yet). It
@@ -270,6 +271,40 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/agent-success
 **Needs**: N6, N7, N10, N14.
 
 **Check**: 9967 with a critical chance and buffs left aside: 15 x 1818 = 27 270%, 30 x 1818 = 54 540%. In combo A (11.65 s, 920 052) 9967 does 63 003; with the toggle on, its own part doubles to 126 006, and the combo gains 63 003, 6.8%, beside what the buff does for the rest.
+
+## Drakania Awakening
+
+Status: draft, not accepted. Page: [mechanics.md](../docs/research/drakania-awakening/mechanics.md).
+
+**Rule**
+
+| form | skills that ask for it | skills that lead into it, from either form |
+|---|---|---|
+| Hexeblood | 6992 Tip of the Scale, 6996 Spiteful Soul, 6999 Savage Decree, 7002 Storm Piercer, 7008 Crackling Flame, 7013 Sundering Roar, 7014 Flow: Concealed Claw | 7009 Tectonic Slam, 7017 Storm Maul, 7019 Extinction, 7063 Flow: Obliterate |
+| Dragonblood | 7024 Tip of the Scale, 7028 Spiteful Soul, 7031 Savage Decree, 7034 Storm Piercer, 7035 Crackling Flame, 7040 Sundering Roar, 7041 Flow: Cloud's Strife | 7020 Doombringer, 7036 Tectonic Slam, 7042 Aerial Burst |
+
+| | |
+|---|---|
+| Any other skill | works in both forms and keeps the form |
+| 7048 Legacy | goes to the other form, also from within a skill. 2 s, usable on cooldown |
+| Buff of a form | All AP +18, attack speed +15%, always on (3600 s) |
+| Cooldowns | each version has its own (the owner) |
+| A skill in the wrong form | the other version comes out, so in the builder it is a break: "needs Dragonblood" |
+
+**Simplification**
+
+| what | why it changes little |
+|---|---|
+| the buff of the form is always on | every switch gives it for an hour |
+| the pain and burn of the spears are not counted | as every bleed |
+
+**Data to add**: the form each skill asks for and leaves; the buff of the form in the Parameters (its attack speed competes with other buffs of the same kind only if [decision 0072](decisions/0072-class-buff-attack-speed-does-not-add.md) says so); the way from the end of 7040 into 7034.
+
+**At the start**: the form the first skill asks for; Hexeblood when it asks for none, as when the trion is drawn. A loop must end in the form it starts in, or start with a skill that leads into its form.
+
+**Needs**: N8, N11, N12, N13, N14, N18.
+
+**Check**, by hand, the forms of combo B: 7024 D, 7036 D, 7031 D, 7028 D, 7041 D, 7040 D, 7034 D, 7048 to H, 7019 H, 7013 H, 7002 H, 6996 H, 7008 H, 7014 H, 7063 H, 7020 to D, 6983, 7046: no break. A: 7024 D, 7036 D, 7019 to H, 7013, 7002, 6996, 7008, 7014 H, 7063 H, 7020 to D, 7040 D: no break. C: 7036, 7031, 7040, 7034 D, 7048 to H, 7013, 7008, 7019, 6996, 7014, 7063 H, 7020 to D, 7031, 7028, 7024, 7041, 7040, 7034 D, 7019 to H, 6996, 7014 H: no break. 7013 right after 7024 is refused.
 
 ## Open questions
 
