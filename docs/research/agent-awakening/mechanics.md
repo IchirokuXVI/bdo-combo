@@ -93,7 +93,7 @@ For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game
 | 9167 Wraithfire: the Realm of the Dead (7558, a summon) comes only with buff 7524, the awakened scythe; without it the attack has the same time | files | attack events of 9167 |
 | 9138 Gannicus's Burden gives full Soul Snatch at once, and so do both Black Spirit's Rage skills | player | S158, S159; the tooltip says it for 9138 |
 | Every combo of the three guides has 9147, 9162 and 9164, each a snatching skill, so the scythe is awakened after about three hits and stays so: 30 s against combos of 9 to 12 s | player, `computed` | S157, S158, S159 |
-| Never first: 9137, 9140 Flow: Wraith Unbound, 9871, 9880. 9140 follows 9144, 9154, 9167 or 9169 with LMB | files; tooltip; player {E} | `class_mechanics_facts.py`, FIRST |
+| Never first: 9137, 9140 Flow: Wraith Unbound, 9871, 9880. 9140 follows 9144, 9154, 9167 or 9169 with LMB | files; tooltip; player, S159 | `class_mechanics_facts.py`, FIRST |
 | 9158 Death's Wake: its last attack (10 230% x2) needs Q or LMB held | tooltip; players | S157, S158, S159 |
 | 26 Succession skills share keys with an Awakening skill: the weapon in hand decides (`IsCheckUpper`), so they do not hide each other | files | `class_mechanics_facts.py` |
 
