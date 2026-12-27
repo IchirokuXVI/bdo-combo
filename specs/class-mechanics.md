@@ -49,6 +49,7 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Striker Awakening](#striker-awakening) | Martial Spirit Shards, Prey Hunt, Echo Spirit | draft, 2026-12-27 |
 | [Maegu Awakening](#maegu-awakening) | Spiritforged, Twirling Crane | draft, 2026-12-27 |
 | [Striker Succession](#striker-succession) | Martial Spirit Shards, Prey Hunt | draft, 2026-12-27 |
+| [Wukong](#wukong) | Fighting Buddha, final versions, hair | draft, 2026-12-27 |
 
 ## Exceptions that hold in one style only
 
@@ -76,10 +77,10 @@ A list of needs, not a design. The shared system is designed once the classes ar
 | N5 | extra hits that come by themselves when something with its own cooldown is ready | Musa S | |
 | N6 | a class buff toggle that also sets a state | Agent A, Agent S |  and S |
 | N7 | more hits of a skill while a state is on | Agent S, Berserker S, Woosa A, Striker A | |
-| N8 | a form: which skills it allows, what switches it, a buff while in it | Drakania A, Seraph, Nova A, Deadeye, Striker A, Maegu A, Striker S | |
+| N8 | a form: which skills it allows, what switches it, a buff while in it | Drakania A, Seraph, Nova A, Deadeye, Striker A, Maegu A, Striker S, Wukong | |
 | N9 | a skill that repeats the damage of the one before it | Agent A, Guardian S | |
-| N10 | a pick made before the fight that changes damage | Agent S, Seraph, Witch S, Wizard S | Agent A and S |
-| N11 | what is up at the first step, and what a loop carries into its next pass | Kunoichi S, Musa S, Drakania A, Berserker S, Woosa S, Dosa A, Dark Knight S, Nova A, Wizard S, Sorceress S, Mystic A, Deadeye, Nova S, Sorceress A, Striker A, Maegu A, Striker S | all with a state |
+| N10 | a pick made before the fight that changes damage | Agent S, Seraph, Witch S, Wizard S, Wukong | Agent A and S |
+| N11 | what is up at the first step, and what a loop carries into its next pass | Kunoichi S, Musa S, Drakania A, Berserker S, Woosa S, Dosa A, Dark Knight S, Nova A, Wizard S, Sorceress S, Mystic A, Deadeye, Nova S, Sorceress A, Striker A, Maegu A, Striker S, Wukong | all with a state |
 | N12 | the search tells combos apart by their state, and keeps one that is still building it | Kunoichi S, Musa S, Drakania A, Seraph, Dosa A, Nova A, Deadeye, Maegu A | all with a state |
 | N13 | the builder says why a skill does its lower damage, or cannot be used | Kunoichi S, Musa S, Drakania A, Seraph, Nova A | all; drawn and approved before it is built |
 | N14 | a skill that nothing starts from standing is not the first of a combo and does not come after a wait | Kunoichi S (3114), Ninja S, Musa S, Agent A, Agent S, Drakania A, Witch A, Maegu S, Guardian A, Guardian S, Seraph, Berserker S, Woosa S, Dosa A, Dark Knight S, Witch S, Woosa A, Shai, Sorceress A | flows of every class |
@@ -1004,6 +1005,29 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/striker-succe
 **Needs**: N8, N11.
 
 **Check**: 4042 counts 4214% a hit and not 3571%, 1.18 times as much.
+
+## Wukong
+
+Status: draft, not accepted. Page: [mechanics.md](../docs/research/wukong-ascension/mechanics.md).
+
+**Rule**
+
+| | |
+|---|---|
+| Do energy | 0 to 100%. C (9618) gives half of it or more (the owner); an empowered skill takes 2.5% |
+| Fighting Buddha | while there is Do energy: 11 skills are empowered (9544 8334% x2 becomes 9626 9667% x2; 9608 10 551% x2 becomes 13 190% x2 and 3087% x4), AP +22 |
+| Final version | picked when learned: takes the place of rank III |
+| Hair (9601) | 10 s: a shadow adds 3087% a hit on some skills |
+
+**Simplification**: Fighting Buddha is always on: with a C now and then it never ends (the owner, 2026-12-26). The empowered version is the only one that counts.
+
+**Data to add**: the empowered versions, which are in our data under `versions`; the final versions in the list of skills in place of rank III.
+
+**At the start**: full Do energy.
+
+**Needs**: N8, N10, N11.
+
+**Check**: 20 empowered skills take 20 x 2.5 = 50%, what one C gives back at the least.
 
 ## Open questions
 

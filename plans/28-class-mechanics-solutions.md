@@ -112,6 +112,7 @@ The first pass of the night of 2026-12-27, one row for each spec, in the order i
 | Striker Awakening | partly | files, S125, S203 | how much a shard adds (question 33), and how long Echo Spirit stays (question 34). 2481 has no time in our data. |
 | Maegu Awakening | done | files, S204, the sheet | the factors, by a test (question 14). In our data 7340, 7365 and 7388 count 3 times their tooltip: to check. |
 | Striker Succession | done | files, S205 | what Roaring Tiger gains with 3 shards (question 45). 5368 has no time in our data. |
+| Wukong | done | the owner, files, S206 | which final versions exclude each other. Our best combo mixes rank III and final versions, which one player cannot have. |
 
 ## The first six
 
