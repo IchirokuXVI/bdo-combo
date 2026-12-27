@@ -35,6 +35,7 @@ owner accepts a section; each section says whether it is accepted). Short, table
 | Values | each number and its source. Skill numbers, never names only |
 | Data | what `game-skills.json` already holds, and what must be added or read from the game's files |
 | At the start | what is up at the first step of a combo, and in the next pass of a loop |
+| By style | whether a skill must be left out of one style (Low APM, Flow sequences), as Ghost Step is for Kunoichi Succession in Low APM: a row in the spec's table "Exceptions that hold in one style only" |
 | Needs | the lines of "What the shared system must do" it uses |
 | Check | a worked example by hand: a short combo with its damage before and after, and a measured figure where there is one |
 
@@ -63,7 +64,7 @@ Succession, and Drakania Awakening once the +15% of her forms counts.
 3. **Write the solution**, as above.
 4. **Try it** on the two player combos of the page: work out the changed steps by hand
    or with a one-off script. The app's code is not changed.
-5. **Add its needs** to the list below, or reuse a line. A new line is a finding: say
+5. **Add its needs** to the list in `specs/class-mechanics.md`, or reuse a line. A new line is a finding: say
    which class forced it.
 6. **Show the owner** the solution in a few lines. The first six one at a time; later
    ones in groups of about five.
@@ -77,6 +78,9 @@ Dark Knight), solve it once at the first of them and only check the other.
 The owner's order. "Known" is from the pages and from `game-skills.json`, client 3561.
 
 ### 1. Kunoichi Succession
+
+Solved, and accepted by the owner on 2026-12-27: [`specs/class-mechanics.md`](../specs/class-mechanics.md#kunoichi-succession).
+The client has the release as pieces of its own. That may hold for other classes: look there first.
 
 | | |
 |---|---|
@@ -222,23 +226,9 @@ solved beside it. Otherwise go on.
 
 ## What the shared system must do
 
-A first list, from the first six only. It is a guess to be corrected in step 1, not a design.
-
-| no. | need | asked for by |
-|---|---|---|
-| N1 | a mark with a time, given by a use off cooldown, by a hit, or by either | Kunoichi S, Musa S, Agent A |
-| N2 | a skill that asks for one or several marks: other damage (and time), and it ends them | Kunoichi S |
-| N3 | a level that hits raise, each level with its own time, and what it falls to | Agent A |
-| N4 | a use on cooldown, with a share of the damage for each skill: free, or only with a mark. It does not start the cooldown again, in any class as far as the owner knows. Without a known share it is not offered (the owner, 2026-12-26) | Kunoichi S, Musa S, Ninja S |
-| N5 | extra hits that come by themselves when something with its own cooldown is ready | Musa S |
-| N6 | a class buff toggle that also sets a state | Agent A and S |
-| N7 | more hits of a skill while a state is on | Agent S |
-| N8 | a form: which skills it allows, what switches it, a buff while in it | Drakania A |
-| N9 | a skill that repeats the damage of the one before it | Agent A |
-| N10 | a pick made before the fight that changes damage | Agent A and S |
-| N11 | what is up at the first step, and what a loop carries into its next pass | all with a state |
-| N12 | the search keeps a combo that is still building a state, though it looks worse for now | all with a state |
-| N13 | the builder says why a skill does its lower damage, or cannot be used | all; drawn and approved before it is built |
+The list is in [`specs/class-mechanics.md`](../specs/class-mechanics.md), "What the shared
+system must do": the specs may not point at a plan. It began as a guess from the first six;
+each class solved in step 1 confirms its lines there or adds one.
 
 ## Step 2: keep the list true
 

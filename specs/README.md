@@ -12,6 +12,7 @@ Rules for writing and maintaining specs are in [`../AGENTS.md`](../AGENTS.md).
 | [ui-workflow.md](ui-workflow.md) | How a screen is designed, built in Storybook and changed | accepted |
 | [glossary.md](glossary.md) | BDO and project terms | draft |
 | [dps-method.md](dps-method.md) | The formula and assumptions used for every DPS number | accepted |
+| [class-mechanics.md](class-mechanics.md) | How what each class builds up, uses or switches counts in a combo, class by class, the exceptions that hold in one style only (Ghost Step in Low APM), and what the shared system must do. Not built | draft |
 | [ninja-succession-timings.md](ninja-succession-timings.md) | Succession Ninja skill times and link rules used to build combos | accepted |
 | [ninja-succession-strings.md](ninja-succession-strings.md) | Succession Ninja strings, openers (with the every-buff openers OP4 to OP6) and the community combo C1 | draft |
 | [research-data-files.md](research-data-files.md) | Shape of combos.json, skills.json, layouts.json, skill-classes.json, overrides.json, game-skills.json, skill-tooltips.json (`proposed`, decision 0044) and saved layout designs (version 2) | accepted |
@@ -98,6 +99,7 @@ Research findings are not specs. They live in
 | [0071](decisions/0071-ninja-from-the-game-files.md) | Succession Ninja is scored from the game's files, like every class; skills by number | proposed |
 | [0072](decisions/0072-class-buff-attack-speed-does-not-add.md) | The class buff's attack speed does not add to a skill's: the biggest counts. Black Spirit's Rage and add-ons add | accepted |
 | [0073](decisions/0073-dragging-a-skill-in-the-timeline.md) | The hits of a skill are changed by dragging it in the Timeline of the combo builder | proposed |
+| [0074](decisions/0074-generated-loops.md) | The generator makes loops: a switch, what is best, an opener that is in every pass, and nothing shown when none works without waits | accepted |
 | [0075](decisions/0075-changing-the-selected-skill.md) | The bar of the selected skill has its hits and Clone in place of Earlier and Later; how a skill is moved on a phone and with the keyboard | proposed |
 
 Template: [decisions/TEMPLATE.md](decisions/TEMPLATE.md)
