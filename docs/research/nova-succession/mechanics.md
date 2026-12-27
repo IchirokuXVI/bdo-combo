@@ -101,6 +101,25 @@ The combos of this page scored again with the app of 2026-12-27: A 11.36 s, 55 6
 
 Missing: whether all 3 hits of Axian land on one enemy, and the combo of S222 in frames. The combos of S200 are in console keys, not matched to numbers. 5932 has no time in our data.
 
+## Third look, 2026-12-27
+
+The class sheets with their formulas and notes (S71), the official patch notes (S231), BDO Class Hub (S232) and guides. "Sheet" and "player" are claims of
+players, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| The guards 774% a hit, Axian 868%. What each skill gives: Entangling Icy Thorns 774% x12 and Axian x3; Icy Prison x8 and x6; Queen's Gambit x12; Star's Call x6; Fianchetto x6; Storming Star x5; Stamma's Mate x3; Frozen Earth x2; Face the Darkness x2 | sheet | S71, by Vollkornbeet |
+| Part of the guards' damage was moved to her own skills; Frozen Earth, Queen's Gambit and Storming Star 11 to 10 s | official | S231, 2026-10-15 |
+| The guards cost no divine power and slow; Axian costs it, hits harder and has a crowd control | player | S253, 2022, perhaps out of date |
+| With much attack speed, three Star skills lose hits | sheet | S71 |
+| 5950 Prime: Bitter Reign has a second attack: 21 375% where the app has 12 386% | files | [class-data-figures.md](../class-data-figures.md) |
+
+**D**, "Strega", S71, by name: Rime Ice, Icy Thorns, Face the Darkness, Entangling Icy Thorns, Stamma's Mate, Frozen Darkness, Fianchetto, Storming Star, Quoratum's Ascension, Icy Thorns, Queen's Gambit.
+
+**In the app**: a combo can be made; the damage of the helpers is missing: up to 11 892% with one skill. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+
+Still missing: nothing that keeps it from being built.
+
 ## Open questions
 
 - Answered by the files on 2026-12-27: two guards, both attack at each order.

@@ -59,6 +59,7 @@ because of a state. That is what most rows below come down to.
 | Shai | Go! out of One-Two-Three | no | data of 4204; N14 | 59 355%, on one of seven throws (S71) |
 |  | One-Two-Three again before its cooldown ends | no | N4, with a share of 100% for Go! | three in a row at full damage (S71, S258) |
 |  | AP buff of songs over that of leaves | partly | the highest counts | S259 |
+| Nova Succession | Guards and Axian attack with her | partly | the data: a fixed part of each skill | hits for each of nine skills (S71); always out |
 <!-- rows -->
 
 ## What is missing, the most asked for first
