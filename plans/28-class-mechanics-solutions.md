@@ -108,7 +108,7 @@ mechanic (plan 25 lists 7, not 8) still have none. Figures to put right are in
 | Deadeye | third look | files, S197, S231, S232, S262 | nothing that keeps it from being built. |
 | Shai | third look | files, S121, S199, S231, S232, S258, S259 | nothing that keeps it from being built. A check in the game that the second Go! has full damage would still be good (question 31). |
 | Sorceress Awakening | third look | files, S201, S122, S231, S232 | the shard attack of 1806. In no combo read. |
-| Maegu Awakening | done | files, S204, the sheet | the factors, by a test (question 14). |
+| Maegu Awakening | third look | files, S204, the sheet, S231, S232, S266 | nothing that keeps it from being built. |
 | Dosa Succession | done | the owner, files, S109 | nothing that changes damage in a loop. |
 | Berserker Awakening | done | files, S139 | nothing. Combo A has two steps that the app does not let follow (1849 after 1829, 1848 after 2739). |
 | Scholar | done | files, S208 | nothing that changes a combo. |

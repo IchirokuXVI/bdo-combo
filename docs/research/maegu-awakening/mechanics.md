@@ -102,6 +102,25 @@ The combos of this page scored again with the app of 2026-12-27: A 23.93 s, 56 1
 
 Missing: the factors, by a test (question 14).
 
+## Third look, 2026-12-27
+
+The class sheets with their formulas and notes (S71), the official patch notes (S231), BDO Class Hub (S232) and guides. "Sheet" and "player" are claims of
+players, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| Spiritforged damage: Cleave x1.45, Fleche and Ambush x1.4, Rhapsody x1.35, Encore x1.25; the same damage for Stroke, Fan Kick, Retreat and Twirling Foxflare | sheet | S71, by Netherax. It answers question 14 as far as players go |
+| It comes from Hazy Path, Foxflare Charge and the five Emberclaw skills; it is lost by a dash, by waiting and by changing weapon, and kept through skills on cooldown | player | S232; it agrees with our rule |
+| Each Spiritforged skill gives Magic AP, three times at most | player | S232 |
+| A fault of the game: Spiritforged Fleche does a third of its damage after Emberclaw Torrent or Hazy Path. Ambush cannot cut Encore short: 2 s more | sheet | S71 |
+| On cooldown Fleche, Rhapsody and Ambush do 50% | sheet | S71 |
+| Emberclaw Crush skips its first attack after many skills | sheet | S71 |
+| One fan skill with a slow start comes out at once after RMB | player | S266, 2026-08-25; the skill's name was unclear in the captions |
+
+**In the app**: a combo can be made; the fan skills count without Spiritforging, 25 to 45% too little. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+
+Still missing: nothing that keeps it from being built.
+
 ## Open questions
 
 - The added damage: only the sheet gives it (x1.45 for Cleave).
