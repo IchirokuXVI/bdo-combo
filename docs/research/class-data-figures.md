@@ -1,58 +1,47 @@
 # Figures of our data to put right
 
 Checked: 2026-12-27. Region: NA/EU. Patch: 2026-12-24 (client 3561).
-Found while the class mechanics were looked at again ([class-mechanics.md](class-mechanics.md)). Nothing was changed: this is the list.
-"Tooltip" is the sum of every attack that the tooltip lists, "app" what one use counts, both by [`combo_compare.mjs`](../../scripts/research/combo_compare.mjs) `list`.
-A tooltip can list ways that exclude each other, so a difference is a reason to look, not proof.
+Nothing is changed in the data: this is the list, with the proof for each row.
+"App" is the most that one use counts, by [`combo_compare.mjs`](../../scripts/research/combo_compare.mjs) `list`.
+Compared with the tooltip, the action files of client 3561, the class sheets (S71) and Frame Atlas (S28, client 3444,
+so an older patch).
 
-| spec | skill | tooltip | app | what we think |
+**Correction.** The first version of this page, of the same day, listed 46 skills. It read a tooltip line such as
+"7069% x1, max 15 hits" as one hit, and so called right figures wrong: 5432 Prime: Raging Thunder is
+15 x 7069 + 2 x 3595 = 113 225%, as the app has it.
+
+## Wrong, and why
+
+| spec | skill | app | should be | cause and proof |
 |---|---|---|---|---|
-| berserker-succession | 5432 Prime: Raging Thunder III | 14 259% | 113 225% | eight times |
-| nova-awakening | 5910 Accel: Royal Fencing: Fleche | 4 125% | 4 125% | the sheet counts 9 hits, 37 125% |
-| nova-awakening | 5911 Accel: Royal Fencing: Remise | 22 221% | 22 221% | the sheet counts 37 035% |
-| nova-awakening | 5904 Royal Fencing: Fleche III | 14 661% | 34 209% | plain and Accel versions added? |
-| guardian-succession | 5208 Prime: Boulder Crush IV | 11 190% | 44 760% | four times |
-| guardian-succession | 5204 Prime: Black Blood Circle IV | 34 384% | 22 112% | to compare hit by hit |
-| guardian-awakening | 5164 Searing Fang III | 30 382% | 19 834% | to compare hit by hit |
-| seraph-ascension | 9829 Purga: Bursting Rancor IV | 81 268% | 45 012% | to compare hit by hit |
-| woosa-succession | 7630 Prime: Stormfall III | 23 898% | 80 688% | to compare hit by hit |
-| woosa-succession | 7608 Prime: Sagoonja: Chrysanth | 10 848% | 32 544% | three times |
-| woosa-succession | 7612 Prime: Wingbeat | 32 542% | 10 848% | a third |
-| woosa-awakening | 7696 Blooming Death IV | 19 140% | 43 065% | to compare hit by hit |
-| woosa-awakening | 7712 Mark of the Moon III | 13 611% | 42 074% | with its flower? |
-| agent-awakening | 9150 Violation III | 6 052% | 24 208% | four times |
-| agent-awakening | 9158 Death's Wake IV | 38 405% | 53 835% | to compare hit by hit |
-| agent-succession | 7967 Prime: Last Words IV | 32 760% | 43 680% | to compare hit by hit |
-| drakania-awakening | 7048 Legacy | 5 119% | 10 238% | the sheet counts 5119% |
-| wizard-succession | 4999 Prime: Voltaic Discharge: Diffuse | 13 874% | 41 622% | three times |
-| witch-succession | 4999 Prime: Voltaic Discharge: Diffuse | 13 874% | 41 622% | three times |
-| wizard-succession | 5308 Prime: Lightning III | 16 092% | 8 046% | half |
-| witch-awakening | 3131 Absolute: Meteor Shower | 12 260% | 0% | counts 0 |
-| sage-awakening | 6309 Spear Bolt III | 8 097% | 13 495% | to compare hit by hit |
-| sage-awakening | 6333 Impaling Flash | 4 225% | 12 675% | three times |
-| warrior-awakening | 1755 Flow: Ankle Break | 10 086% | 20 172% | twice |
-| warrior-awakening | 1768 Merciless IV | 10 178% | 20 356% | twice |
-| hashashin-awakening | 5598 Absolute: Aal's Breath | 9 600% | 9 600% | one small twister; 22 080% with all five together |
-| hashashin-succession | 5667 Prime: Aal's Breath | 9 600% | 9 600% | the same |
-| drakania-succession | 6917 Prime: Blazing Strike III | 42 140% | 13 688% | plain line |
-| drakania-succession | 6981 Prime: Ascent | 26 637% | 14 982% | without its third attack |
-| wukong-ascension | 9608 Tormenting Spike III | 21 102% | 26 380% | without the 4 hits of 3087%; the tooltip column is the plain version |
-| mystic-succession | 5404 Prime: Roaring Tiger | 39 630% | 12 518% | without shards |
-| mystic-succession | 5406 Prime: Rage Hammer | 40 614% | 12 452% | without shards |
-| mystic-awakening | 2802 Rising Dragon IV | 30 043% | 17 446% | without its shard |
-| mystic-awakening | 2790 Sea Burial III | 20 152% | 10 076% | without its shard |
-| ranger-succession | 4193 Prime: Razor Wind IV | 5 211% | 81 085% | 12 extra arrows missing; the sheet has 92 521% |
-| sorceress-awakening | 1796 Grim Reaper's Judgment IV | 49 861% | 18 040% | without its extra charge |
-| sorceress-awakening | 1810 Cartian's Nightmare IV | 71 036% | 106 554% | to compare hit by hit |
-| sorceress-awakening | 2869 Absolute: Black Wave | 4 950% | 24 750% | five times |
-| sorceress-succession | 4604 Succession: Ultimate: Shadow Eruption | - | 0% | no time |
-| dark-knight-awakening | 2394 Touch of Exploitation IV | 14 122% | 26 674% | to compare hit by hit |
-| maegu-awakening | 7340 Twirling Foxflare IV | 4 245% | 12 735% | three times |
-| maegu-awakening | 7365 Foxflare Ambush | 3 623% | 10 869% | three times |
-| maegu-awakening | 7388 Foxflare Fling | 4 757% | 14 271% | three times |
-| corsair-awakening | 6695 Cap'n's Orders: Open Fire! III | 45 256% | 19 394% | to compare hit by hit |
-| valkyrie-succession | 4220 Prime: Sword of Judgment IV | 23 649% | 27 868% | to compare hit by hit |
-| valkyrie-succession | 4226 Prime: Divine Power IV | 46 670% | 38 880% | to compare hit by hit |
+| Nova Awakening | 5910 Accel: Royal Fencing: Fleche | 4 125% | 37 125% | its 9 attacks carry the number of 5904, so the app takes the tooltip's line once and drops "max 9 hits". Files: 1 + 7 + 1 attacks; the sheet has 9 |
+| Nova Awakening | 5911 Accel: Royal Fencing: Remise | 22 221% | 37 035% | the same cause, "max 3 hits". Files: 3 + 2 attacks; the sheet has 5 |
+| Guardian Succession | 5204 Prime: Black Blood Circle | 22 112% | 33 168% with LMB at once; up to 50 192% held | the two lines are swapped: the last three attacks are the ones that float, which the tooltip says of attack 2 (11 056%). The app counts two charging turns at 11 056% and no last attack. The sheet has 33 168% |
+| Ranger Succession | 4193 Prime: Razor Wind | 81 085% | 92 521% | 12 of the 13 shots fire a second Spirit Arrow under a hidden number, 4119, that our reading leaves out. 14 + 12 = 26 arrows, the sheet's figure. Files and Frame Atlas agree. That 4119 does the same 953% is taken from the sheet |
+| Woosa Succession | 7612 Prime: Wingbeat | 10 848% | 32 542% with SPACE held | the extra attack, 2 x 10 847%, is in the files (`Throw_Fan_C_Flow_Power_End`); our data has no way into it |
+| Corsair Awakening | 6695 Cap'n's Orders: Open Fire! | 19 394% | 45 256% with F held | the last attacks, 2 x 12 931%, are in the files (`Backstep_Up_Flow_Shoot`); our data has no way into them |
+| Witch Awakening | 3131 Absolute: Meteor Shower | 0% | 12 260% | its 4 attacks are in pieces that come after the keys are held; the two pieces we have hold none |
+| Hashashin, both | 5598, 5667 Aal's Breath | 9 600% | 22 080% | see the class pages: five twisters that meet grow to the large one, 12 x 1840% |
+| Wukong | 9608 Tormenting Spike, empowered | 26 380% | 38 728% if all land | the 4 hits of 3087% of version 9638 are in no attack we found. The tooltip has them, the files do not say when |
+| Wizard Awakening | 2245 Bolide of Destruction | 20 404% | 22 942% | the 3 hits of 846% on the ground are not among the attacks of its pieces; tooltip and sheet have them |
+| Witch Succession | 4950 Prime: Blizzard: Storm | 43 506% | up to 101 520% | the tooltip adds 18 hits of 3223%. The files show one line only, so which attacks they are is open |
+| Sorceress Succession | 4604 Ultimate: Shadow Eruption | 0% | twice 4568 Prime: Shadow Eruption | the tooltip gives its damage as another skill's, and no attack in the files has its number |
+
+## Right, though they differ from the tooltip's sum
+
+| why | skills |
+|---|---|
+| two ways of using it that exclude each other, tapped, held or charged; the app counts the one it plays (need N18 of [`class-mechanics.md`](../../specs/class-mechanics.md)) | 5164 Searing Fang (held: 30 382%), 9158 Death's Wake (held: 74 295%), 5308 Prime: Lightning (held: 16 092%), 9829 Purga: Bursting Rancor (charged: 45 012%), 4226 Prime: Divine Power |
+| a mechanic of the class decides which line counts | 6917, 6981 (ions); 5404, 5406, 5408 (Martial Spirit, Mystic Succession); 2802, 2790 (the same, Awakening); 1796 (shard) |
+| the tooltip writes one line for several attacks, "Attacks 1 and 2" | 4220 Prime: Sword of Judgment: 2 x 4219 + 2 x 9715 = 27 868% |
+| two attacks in the files where the tooltip and the sheet have one | 7048 Legacy, only when it is entered from the two-spear stance (frames 9 and 14 of `LeftRightSpear`); 5119% otherwise |
+| "max N hits" | 5432, 5904, 5208, 7630, 7608, 7696, 7712, 9150, 7967, 4999, 6309, 6333, 1755, 1768, 1810, 2869, 2394, 7340, 7365, 7388 |
+
+## Not explained yet, found by the same scan
+
+Their attacks do not fit their tooltip (`hits_check`: "NOT EXPLAINED"): 2901 Rock Smash (0%), 8647 Winter Squall, 3055 Triple
+Flying Kick, 2843 Counter, 2851 Ground Roar. All are Absolute skills with little damage. For Deadeye's 8964, 8922, 8941 and
+9052 see the class page: their lines are for two kinds of ammo.
 
 ## No time in our data, though a player's combo uses it
 

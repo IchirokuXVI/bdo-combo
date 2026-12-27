@@ -30,7 +30,7 @@ A browser tool of an agent shows the page without pictures when it opens the fil
 it instead: python -m http.server 8767 --bind 127.0.0.1 --directory .cache/meter-videos
 
 Limits of the free API: 100 searches a day (each page is one) and 10,000 other requests.
-The script counts its own searches in usage.json and stops at 90 a day.
+The script counts its own searches in usage.json and stops at 100 a day, the most the API gives.
 
 Files written to --out:
     sheet.html    the stills. It checks all three of each video when it opens, some 18 a
@@ -58,7 +58,7 @@ VIDEOS = ROOT / "docs" / "research" / "videos.md"
 ICON = Path(__file__).with_name("meter_icon.js")
 WITHOUT = ROOT / "docs" / "research" / "damage" / "videos-without-meter.txt"
 API = "https://www.googleapis.com/youtube/v3/"
-SEARCHES_A_DAY = 90
+SEARCHES_A_DAY = 100
 SPOTS = ["Magaia Temple", "Aresion Temple", "Event Horizon", "Aphrodon Temple",
          "Scales of Judgment", "Hermesia"]
 QUERIES = [

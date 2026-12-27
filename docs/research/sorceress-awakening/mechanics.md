@@ -129,7 +129,7 @@ For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game
 
 The combos of this page scored again with the app of 2026-12-27: A 9.17 s, 63 179 %/s; B 8.85 s, 64 155 %/s (1 break); Ours 13.96 s, 69 029 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
 
-Missing: how much 1806 gains from a shard. In our data 1796 counts 18 040% of 49 861%, 1810 106 554% for 71 036%, and 2869 24 750% for 4950%: to check.
+Missing: how much 1806 gains from a shard. In our data 1796 counts 18 040% of 49 861% and that is the plain charge; 1810 and 2869 are right.
 
 ## Open questions
 

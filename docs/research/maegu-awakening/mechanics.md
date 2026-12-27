@@ -100,7 +100,7 @@ For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game
 
 The combos of this page scored again with the app of 2026-12-27: A 23.93 s, 56 153 %/s (1 break); B 11.39 s, 56 203 %/s; Ours 18.79 s, 70 884 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
 
-Missing: the factors, by a test (question 14). In our data 7340, 7365 and 7388 count 3 times their tooltip: to check.
+Missing: the factors, by a test (question 14).
 
 ## Open questions
 

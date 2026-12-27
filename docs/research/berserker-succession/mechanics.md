@@ -107,7 +107,7 @@ For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game
 
 The combos of this page scored again with the app of 2026-12-27: A 14.92 s, 50 980 %/s (1 break); B 43.44 s, 53 361 %/s (1 break); Ours 14.21 s, 84 211 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
 
-Missing: why the app counts 113 225% for 5432 Prime: Raging Thunder, eight times its tooltip (14 259%): the rows of the sheet should be compared first. The reset of 5441 was not found in the files.
+Missing: nothing for the damage: 5432 is 15 x 7069 + 2 x 3595 = 113 225%, as the app has it. The reset of 5441 was not found in the files.
 
 ## Open questions
 

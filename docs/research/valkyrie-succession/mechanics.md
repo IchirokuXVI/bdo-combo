@@ -58,7 +58,7 @@ For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game
 
 The combos of this page scored again with the app of 2026-12-27: A 7.17 s, 69 920 %/s; B 11.92 s, 53 669 %/s; Ours 6.71 s, 91 824 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
 
-Missing: nothing: still no mechanic. In our data 4220 counts 27 868% for a tooltip of 23 649%, and 4226 38 880% for 46 670%: to check.
+Missing: nothing: still no mechanic.
 
 ## Open questions
 

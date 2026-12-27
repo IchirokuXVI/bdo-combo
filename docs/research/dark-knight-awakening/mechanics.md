@@ -69,7 +69,7 @@ For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game
 
 The combos of this page scored again with the app of 2026-12-27: A 12.57 s, 56 824 %/s; B 10.64 s, 54 837 %/s; Ours 12.00 s, 77 774 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
 
-Missing: nothing that changes damage. 2394 counts 26 674% for a tooltip of 14 122% in the app: to check.
+Missing: nothing that changes damage.
 
 ## Open questions
 

@@ -89,7 +89,7 @@ For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game
 
 The combos of this page scored again with the app of 2026-12-27: A 9.57 s, 53 301 %/s (1 break); B 14.29 s, 58 453 %/s (1 break); Ours 6.66 s, 78 273 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
 
-Missing: whether calling the Duo again starts its 6 shots again (question 46). 6695 counts 19 394% of 45 256% in our data.
+Missing: whether calling the Duo again starts its 6 shots again (question 46). 6695 counts 19 394%; with F held it is 45 256%, a way our data does not have.
 
 ## Open questions
 

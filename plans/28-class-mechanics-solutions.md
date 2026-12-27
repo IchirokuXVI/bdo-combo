@@ -93,7 +93,7 @@ mechanic (plan 25 lists 7, not 8) still have none. Figures to put right are in
 | Guardian Awakening | done | S112, S113, S170, files | nothing for the mechanic. 5174 Flow: Suppress after 5164 Searing Fang is a way our data does not have (combo A). |
 | Guardian Succession | done | S71, S146, S171, files | the time and the damage of 5063 Flow: Black Blood Eruption; 5204 counts 22 112% of 34 384%. |
 | Seraph Ascension | done | S71 (closed), S140, S141, S172, S173, S174, files | nothing that keeps it from being built. The owner can still try whether 9858 comes again before 8 s (question 29). |
-| Berserker Succession | done | S71, S175, S176, S177, files | why the app counts 113 225% for 5432 Prime: Raging Thunder, eight times its tooltip (14 259%): the rows of the sheet should be compared first. The reset of 5441 was not found in the files. |
+| Berserker Succession | done | S71, S175, S176, S177, files | nothing for the damage: 5432 is 15 x 7069 + 2 x 3595 = 113 225%, as the app has it. The reset of 5441 was not found in the files. |
 | Woosa Succession | done | S71, S178, S179, S180, files | how many of the 10 hits of a cloud and of the 7 of Cloudrise land on one enemy, and whether a cloud can be set off more than once in its 15 s (question 42). |
 | Dosa Awakening | done | S71, S154, S181, S182, files | how many of the 5 hits of a circle land on one enemy (question 43); how many of the 14 circles of combo A are second attacks. |
 | Dark Knight Succession | done | S71, S108, S183, S184, S185, files | nothing for the mechanic. The time of 2274 Succession: Flow: Ravage Rake. |
@@ -102,20 +102,20 @@ mechanic (plan 25 lists 7, not 8) still have none. Figures to put right are in
 | Nova Awakening | done | S71, S189, files | whether a hit on 10 enemies gives Star's Breath once or 10 times. It decides whether Accel is always on (question 44). |
 | Sage Awakening | done | S120, S152, S190, files | how much faster a skill is after Bolt or Lightning Surge: the files show no number for it and no source gives one (old question 27). |
 | Wizard Succession | done | S71, S191, S192, files | nothing. |
-| Warrior Awakening | done | S134, S135, S193, files | nothing that changes damage. 1755 and 1768 count twice their tooltip in the app (20 172 for 10 086%, 20 356 for 10 178%): to check. |
+| Warrior Awakening | done | S134, S135, S193, files | nothing that changes damage. |
 | Sorceress Succession | done | files, S194 | the damage of 4603 and 4840 with a shard. In our data 4604, 4840 and 1209 have no time or count nothing, and 4579, 4593, 4576, 4572 and 1356 differ from their tooltip: to check. |
-| Dark Knight Awakening | done | files, S196 | nothing that changes damage. 2394 counts 26 674% for a tooltip of 14 122% in the app: to check. |
+| Dark Knight Awakening | done | files, S196 | nothing that changes damage. |
 | Deadeye | done | files, S197 | how much magic Overcharge needs (its tooltip gives no number), and which ammo each figure of our data is for: 63 096% against 10 033% for Bulletstorm shows that lines of several versions are added together. |
 | Shai | done | files, S121, S199 | the damage of a use of One-Two-Three on cooldown (question 31), and times for 3859 and 4204 in our data. The leaf stacks were not found in our data of the class: which skill Space is there is unverified. |
-| Sorceress Awakening | done | files, S201, S122 | how much 1806 gains from a shard. In our data 1796 counts 18 040% of 49 861%, 1810 106 554% for 71 036%, and 2869 24 750% for 4950%: to check. |
-| Maegu Awakening | done | files, S204, the sheet | the factors, by a test (question 14). In our data 7340, 7365 and 7388 count 3 times their tooltip: to check. |
+| Sorceress Awakening | done | files, S201, S122 | how much 1806 gains from a shard. In our data 1796 counts 18 040% of 49 861% and that is the plain charge; 1810 and 2869 are right. |
+| Maegu Awakening | done | files, S204, the sheet | the factors, by a test (question 14). |
 | Dosa Succession | done | the owner, files, S109 | nothing that changes damage in a loop. |
 | Berserker Awakening | done | files, S139 | nothing. Combo A has two steps that the app does not let follow (1849 after 1829, 1848 after 2739). |
 | Scholar | done | files, S208 | nothing that changes a combo. |
 | Archer | done | files, S111 | nothing that changes a normal combo. |
 | Ninja Awakening | done | files, S212 | the combo of the video of 2026-09-17, in frames. 2094 counts 25 304% in the app, which is the charged line without its second part (40 454% by the tooltip). |
 | Warrior Succession | done | files, S213 | nothing. |
-| Corsair Awakening | done | the owner, files, S214 | whether calling the Duo again starts its 6 shots again (question 46). 6695 counts 19 394% of 45 256% in our data. |
+| Corsair Awakening | done | the owner, files, S214 | whether calling the Duo again starts its 6 shots again (question 46). 6695 counts 19 394%; with F held it is 45 256%, a way our data does not have. |
 | Sage Succession | done | files, S215 | whether Form Recall is used many times in its 5 s; the guide S215 does not do it. |
 | Maehwa Awakening | done | files, S143 | nothing. The page says that 2063 counts 0; it counts 36 492% now, the charged line. |
 | Tamer Awakening | done | files, S129 | what Heuklang's 933% is worth against her own figures: the attack value of a helper is not in what we read (question 47). |
@@ -127,7 +127,7 @@ mechanic (plan 25 lists 7, not 8) still have none. Figures to put right are in
 | Musa Awakening | done | files, S227 | nothing: still no mechanic. |
 | Kunoichi Awakening | done | the owner, files, S228 | nothing: still no mechanic. |
 | Valkyrie Awakening | done | files, S229 | nothing: still no mechanic. |
-| Valkyrie Succession | done | files, S132, S133 | nothing: still no mechanic. In our data 4220 counts 27 868% for a tooltip of 23 649%, and 4226 38 880% for 46 670%: to check. |
+| Valkyrie Succession | done | files, S132, S133 | nothing: still no mechanic. |
 | Corsair Succession | done | files, S230, S153 | nothing: still no mechanic. That 6700 and 6731 call helpers is not settled: neither guide uses them for that. |
 | Ranger Awakening | done | files, S198 | whether the seed attacks once or with each of the 6 skills (question 25), and how long it waits. |
 | Wizard Awakening | done | files, S202 | nothing. |
