@@ -17,6 +17,9 @@ because of a state. That is what most rows below come down to.
 |---|---|---|---|---|
 | Ninja Succession | poison of 4693, Concealment | yes | nothing: neither changes a combo | a fixed 420 damage |
 |  | Fox Claw again on cooldown | no | N4 | 60% of its second attack, 9 396% (S71). Nothing for the other eight |
+| Musa Succession | Serene Mind | no | N1, N2, N4 | what gives it and what uses it up is known (files, owner) |
+|  | uses on cooldown | no | N4 | shares of 7 skills measured by the owner; 4767 not known, not worth a test |
+|  | Carver: Typhoon comes by itself every 8 s | no | N5 | 2 x 3196%, every 8 s |
 <!-- rows -->
 
 ## What is missing, the most asked for first

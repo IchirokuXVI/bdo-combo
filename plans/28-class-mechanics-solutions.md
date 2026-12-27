@@ -84,7 +84,7 @@ mechanic (plan 25 lists 7, not 8) still have none. Figures to put right are in
 | spec | state | sources read | missing |
 |---|---|---|---|
 | Ninja Succession | third look | S01, S06, S12, S14 to S17 (read before), files, S231, S232 | the shares on cooldown of the other eight skills. They are worth little: players use only Fox Claw that way. |
-| Musa Succession | done | S105, S155, owner's tests, files | the shares on cooldown of 4767 Prime: Crust Crusher and of the extra attack of 4744 Prime: Divider; the time of 1465 Blaze when it is cut. |
+| Musa Succession | third look | S105, S155, owner's tests, files, S231, S232, S248 | the share on cooldown of 4767 and of the extra attack of 4744. Both are below the average of a good combo, so neither is asked. |
 | Agent Awakening | done | S71, S157, S158, S159, files | whether the level goes up once for each hit or once for each skill (9164 hits twice), which only moves the start by one skill; what Piercing Round is worth, see Agent Succession. |
 | Agent Succession | done | S71, S160, S161, S162, files | why a hit of the hexround was the same with and without All AP +30 in the owner's test; what Piercing Round's monster DP -25 is worth beside Death Ring's. |
 | Drakania Awakening | done | S71, S145, S163, S164, files | why 7048 counts twice the damage of the sheet; how many hits of 7040 reach one enemy (question 41). |

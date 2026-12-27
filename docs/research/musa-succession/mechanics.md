@@ -123,6 +123,23 @@ The combos of this page scored again with the app of 2026-12-27: A 29.85 s, 19 7
 
 Missing: the shares on cooldown of 4767 Prime: Crust Crusher and of the extra attack of 4744 Prime: Divider; the time of 1465 Blaze when it is cut.
 
+## Third look, 2026-12-27
+
+The class sheets with their formulas and notes (S71), the official patch notes (S231), BDO Class Hub (S232) and guides. "Sheet" and "player" are claims of
+players, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| On 2026-07-02: Blaze 10 to 9 s, Blind Slash 8 to 6 s, Storm Slash 15 to 10 s; Retaliation follows Blaze with LMB held; Carver does 44.4% less on cooldown than before; Cyclone Slash 36% more on cooldown, and Typhoon's damage was made that of its extra attack | official | S231, 2026-07-02 |
+| The owner's shares are from after that change (2026-12-26), so they hold | our test | above |
+| The change made the pair Cyclone Slash into Blooming the centre of the combo | player | S248, 2026-07-17 |
+| Opener: Divider, Carver, Blooming, Gale, Backstep Slash, Gale, Mountain Divide, Storm Slash, Blooming and Cyclone Slash, Rising Storm and Blaze. After it: any skill that gives Serene Mind, then Blooming into Cyclone Slash, again and again. Gale for packs, Blooming for one enemy | player | S232, by ForestHunter |
+| No class sheet has this spec | sheet | S71 |
+
+**In the app**: no combo of today's players can be made: all of them use Blooming and Cyclone Slash on cooldown. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+
+Still missing: the share on cooldown of 4767 and of the extra attack of 4744. Both are below the average of a good combo, so neither is asked.
+
 ## Open questions
 
 - How much Prime: Crust Crusher does on cooldown with Serene Mind. Not worth a test: even its full damage is below the average of our combo.
