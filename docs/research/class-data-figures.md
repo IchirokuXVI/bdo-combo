@@ -32,20 +32,16 @@ A tooltip can list ways that exclude each other, so a difference is a reason to 
 | sage-awakening | 6333 Impaling Flash | 4 225% | 12 675% | three times |
 | warrior-awakening | 1755 Flow: Ankle Break | 10 086% | 20 172% | twice |
 | warrior-awakening | 1768 Merciless IV | 10 178% | 20 356% | twice |
-| wizard-awakening | 2242 Hellfire IV | 24 181% | 24 181% | both forms added |
-| wizard-awakening | 2235 Cataclysm IV | 22 952% | 22 952% | both forms added |
-| wizard-awakening | 2228 Aqua Jail Explosion IV | 26 154% | 26 154% | both forms added |
-| hashashin-awakening | 5598 Absolute: Aal's Breath | 9 600% | 9 600% | one hit of each level; 22 080% is right |
+| hashashin-awakening | 5598 Absolute: Aal's Breath | 9 600% | 9 600% | one small twister; 22 080% with all five together |
 | hashashin-succession | 5667 Prime: Aal's Breath | 9 600% | 9 600% | the same |
-| drakania-succession | 6900 Prime: Brimbolt Strike IV | 47 420% | 36 114% | plain line in part |
 | drakania-succession | 6917 Prime: Blazing Strike III | 42 140% | 13 688% | plain line |
+| drakania-succession | 6981 Prime: Ascent | 26 637% | 14 982% | without its third attack |
+| wukong-ascension | 9608 Tormenting Spike III | 21 102% | 26 380% | without the 4 hits of 3087%; the tooltip column is the plain version |
 | mystic-succession | 5404 Prime: Roaring Tiger | 39 630% | 12 518% | without shards |
 | mystic-succession | 5406 Prime: Rage Hammer | 40 614% | 12 452% | without shards |
-| mystic-succession | 5408 Prime: Wave Orb | 47 378% | 34 274% | without shards |
 | mystic-awakening | 2802 Rising Dragon IV | 30 043% | 17 446% | without its shard |
 | mystic-awakening | 2790 Sea Burial III | 20 152% | 10 076% | without its shard |
-| ranger-succession | 4193 Prime: Razor Wind IV | 5 211% | 81 085% | without the 26 extra arrows |
-| ranger-awakening | 1897 Regeneration | 33 592% | 33 592% | 2 of 4 hits of the seed |
+| ranger-succession | 4193 Prime: Razor Wind IV | 5 211% | 81 085% | 12 extra arrows missing; the sheet has 92 521% |
 | sorceress-awakening | 1796 Grim Reaper's Judgment IV | 49 861% | 18 040% | without its extra charge |
 | sorceress-awakening | 1810 Cartian's Nightmare IV | 71 036% | 106 554% | to compare hit by hit |
 | sorceress-awakening | 2869 Absolute: Black Wave | 4 950% | 24 750% | five times |

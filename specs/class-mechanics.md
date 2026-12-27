@@ -97,7 +97,7 @@ Dosa Succession alone.
 | N5 | extra hits that come by themselves when something with its own cooldown is ready | Musa S | |
 | N6 | a class buff toggle that also sets a state | Agent A, Agent S | |
 | N7 | another version of a skill while a state is on: more hits, other damage or another time. The state is a buff, or the skill before it (Maegu A) | Agent S, Berserker S, Woosa A, Striker A, Maegu A, Striker S, Wukong, Maehwa S | |
-| N8 | a form with its own list of skills: which it allows, what switches it, a buff while in it | Drakania A, Seraph, Nova A, Deadeye, Wukong | |
+| N8 | a form with its own list of skills: which it allows, what switches it, a buff while in it | Drakania A, Seraph, Nova A, Deadeye | |
 | N9 | a skill that repeats the damage of the one before it | Agent A, Guardian S | |
 | N10 | a pick made before the fight that changes damage | Agent S, Seraph, Witch S, Wizard S, Wukong | |
 | N11 | what is up at the first step, and what a loop carries into its next pass | Kunoichi S, Musa S, Drakania A, Berserker S, Woosa S, Dosa A, Dark Knight S, Nova A, Wizard S, Sorceress S, Mystic A, Deadeye, Nova S, Sorceress A, Striker A, Maegu A, Striker S, Wukong, Dosa S, Drakania S, Mystic S, Maehwa S, Corsair A, Tamer A, Tamer S | all with a state |
@@ -1128,7 +1128,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/tamer-success
 
 **At the start**: Heuklang is out.
 
-**Needs**: N11, and leaving out the **first** attack of a skill (4494), which decision 0067 does not cover: it leaves out the last.
+**Needs**: N11, N20: leaving out the **first** attack of a skill (4494), which decision 0067 does not cover: it leaves out the last.
 
 **Check**: 4490: 6 x 3929 = 23 574%, and 7 x 1219 = 8533% from him.
 

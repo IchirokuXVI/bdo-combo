@@ -75,7 +75,10 @@ Dark Knight), solve it once at the first of them and only check the other.
 
 ## Status
 
-The first pass of the night of 2026-12-27, one row for each spec, in the order it was done. "Done": a draft is in
+The first pass of the night of 2026-12-27, one row for each spec, in the order it was done. All 58
+specs are through: Kunoichi Succession was solved before, 50 have a draft here, and the 7 without a
+mechanic (plan 25 lists 7, not 8) still have none. Figures to put right are in
+[`class-data-figures.md`](../docs/research/class-data-figures.md). "Done": a draft is in
 [`specs/class-mechanics.md`](../specs/class-mechanics.md); nothing is accepted.
 
 | spec | state | sources read | missing |
