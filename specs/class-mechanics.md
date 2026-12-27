@@ -62,6 +62,7 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Maehwa Succession](#maehwa-succession) | Red Petals and Red Blade, Tiger Blade | draft, 2026-12-27 |
 | [Corsair Awakening](#corsair-awakening) | Scallywags, secret weapon | draft, 2026-12-27 |
 | [Sage Succession](#sage-succession) | Overdrive, Reset, Dimensional Power | draft, 2026-12-27 |
+| [Maehwa Awakening](#maehwa-awakening) | General's Might | draft, 2026-12-27 |
 
 ## Exceptions that hold in one style only
 
@@ -1293,6 +1294,22 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/sage-successi
 **Needs**: N14.
 
 **Check**: 5 skills x 2 = 10 stacks: from the sixth skill on the speed does not change.
+
+## Maehwa Awakening
+
+Status: draft, not accepted. Page: [mechanics.md](../docs/research/maehwa-awakening/mechanics.md).
+
+**Rule**: General's Might (2065) is the class buff, 30 s of 180: 2063 Petal Bloom is charged at once.
+
+**Simplification**: left out, as for other classes.
+
+**Data to add**: none.
+
+**At the start**: nothing.
+
+**Needs**: none of its own.
+
+**Check**: 2063 charged: 3 x 12 164 = 36 492%, as the app counts.
 
 ## Open questions
 
