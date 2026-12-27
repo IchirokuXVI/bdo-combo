@@ -97,6 +97,24 @@ The combos of this page scored again with the app of 2026-12-27: A 11.65 s, 78 9
 
 Missing: why a hit of the hexround was the same with and without All AP +30 in the owner's test; what Piercing Round's monster DP -25 is worth beside Death Ring's.
 
+## Third look, 2026-12-27
+
+The class sheets with their formulas and notes (S71), the official patch notes (S231), BDO Class Hub (S232) and guides. "Sheet" and "player" are claims of
+players, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| 7988 Prime: Mozambique Drill on cooldown: 2538% x2 and 10 152% x2 at 30%, 11 167% in all, without critical hits since 2026-08-06 | sheet; official | S71; S231 |
+| 7967 Prime: Last Words: the sheet counts 3 hits (32 760%) and notes that one of the tooltip's 4 does not come. The files have 4 attacks, at frames 30, 34, 35 and 36 | sheet against files | S71: question 49 |
+| Down Attack Extra Damage +70% of 9985 applies to 9985's own attacks, 9880 Bullet of Truth and 7991 Reaper's Mercy only. Bullet of Truth has 15 s of cooldown | official | S231, 2026-08-20 |
+| Piercing Round also works with 7986 Concealed Weapon. The skills of the Awakening's Rage do not fill the class gauge any more | official | S231, 2026-08-20 and 2026-12-24 |
+| Damage Reduction -25 of Piercing Round, 7975 Death Ring and 7981 are the same debuff. Combos have 7975 every 8 s and it lasts 10 s, so Piercing Round adds nothing: Explosive Round (+10% on two skills) would be worth more on one enemy, yet every guide takes Piercing | computed; player | tooltips; S162, S232 |
+| Players keep the debuff up with C, then W + E, RMB, W + LMB, S + F, S + E, Shift + F, A or D + LMB, Shift + LMB, Shift + C, Shift + X, S + LMB. A stored Death Ring is let go before the dash | player | S232 |
+
+**In the app**: the combo is right but for the class buff's 30 hits and one use on cooldown. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+
+Still missing: whether Last Words hits 3 or 4 times (question 49).
+
 ## Open questions
 
 - How long the hexround of 9967 stays out. How often 9985 attacks no longer depends on it ("Second look").

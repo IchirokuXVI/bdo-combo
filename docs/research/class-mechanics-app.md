@@ -20,6 +20,9 @@ because of a state. That is what most rows below come down to.
 | Musa Succession | Serene Mind | no | N1, N2, N4 | what gives it and what uses it up is known (files, owner) |
 |  | uses on cooldown | no | N4 | shares of 7 skills measured by the owner; 4767 not known, not worth a test |
 |  | Carver: Typhoon comes by itself every 8 s | no | N5 | 2 x 3196%, every 8 s |
+| Agent Succession | Hexround: 15 hits, 30 with the class buff | partly | N6 | 27 270% or 54 540% (owner) |
+|  | Piercing or Explosive Round | partly | N10 | Piercing adds nothing beside Death Ring (computed); Explosive is +10% on 7985 and 7984 |
+|  | Mozambique Drill again on cooldown | no | N4 | 11 167% (S71) |
 <!-- rows -->
 
 ## What is missing, the most asked for first

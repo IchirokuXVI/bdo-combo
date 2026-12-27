@@ -307,6 +307,8 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/agent-success
 | Piercing Round (9993) | monster DP -25 for 10 s on hits of 7987, 9936, 7988, 7986, off cooldown |
 | Explosive Round (9994) | skill damage +10% on 7985 and 7984; 7984 loses the bullets of its attack 4 |
 
+| 7988 on cooldown | 11 167%: its first attack in full, its second at 30%, no critical hits (S71, S231) |
+
 **Simplification**
 
 | what | why it changes little |
@@ -319,7 +321,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/agent-success
 
 **At the start**: nothing. A loop carries the debuffs, as every class.
 
-**Needs**: N6, N7, N10, N14.
+**Needs**: N4, N6, N7, N10, N14.
 
 **Check**: 9967 with a critical chance and buffs left aside: 15 x 1818 = 27 270%, 30 x 1818 = 54 540%. In combo A (11.65 s, 920 052) 9967 does 63 003; with the toggle on, its own part doubles to 126 006, and the combo gains 63 003, 6.8%, beside what the buff does for the rest.
 
