@@ -174,6 +174,7 @@ so each one stays here, also after its numbers are replaced. The source ids are 
 | Otterspace | <https://www.youtube.com/@0tterspace> | [The only PvE SUCC SAGE guide you'll ever need - Black Desert / BDO](https://www.youtube.com/watch?v=XMa0tu21i94) (S215) | 2025-09-12 | A whole combo of sage-succession, its bottleneck, and what Reset is for | `sage-succession/mechanics.md` |
 | Adoro | <https://www.youtube.com/@adoro3068> | [Bdo succ tamer pve guide](https://www.youtube.com/watch?v=9RCzCHi4jTY) (S216) | 2025-07-22 | Which skills of tamer-succession are worth it and which are filler, two shortcuts, and three combos | `tamer-succession/mechanics.md` |
 | Borsty | <https://www.youtube.com/@Borstynator> | [BDO Hashashin Succ PvE COMBO & ADDONS](https://www.youtube.com/watch?v=poFDhmO6HOU) (S217) | 2025-09-23 | A combo of hashashin-succession in keys | `hashashin-succession/mechanics.md` |
+| Borsty | <https://www.youtube.com/@Borstynator> | [BDO Ranger Succ PvE COMBO & ADDONS](https://www.youtube.com/watch?v=8KaJT_ND_TM) (S218) | 2025-10-01 | A combo of ranger-succession in keys | `ranger-succession/mechanics.md` |
 
 ## To analyze
 

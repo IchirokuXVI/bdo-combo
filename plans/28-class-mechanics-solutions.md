@@ -129,6 +129,7 @@ The first pass of the night of 2026-12-27, one row for each spec, in the order i
 | Tamer Awakening | done | files, S129 | what Heuklang's 933% is worth against her own figures: the attack value of a helper is not in what we read (question 47). |
 | Tamer Succession | done | files, S216 | what Heuklang's 933% is worth (question 47). |
 | Hashashin Succession | done | the owner, files, S217 | nothing to ask. |
+| Ranger Succession | done | files, the sheet, S218 | what the helper of Call of the Earth does (question 26, narrowed): 60 s of cooldown, so little. |
 
 ## The first six
 

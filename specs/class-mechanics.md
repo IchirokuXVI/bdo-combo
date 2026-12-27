@@ -66,6 +66,7 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Tamer Awakening](#tamer-awakening) | Resonance, Heuklang | draft, 2026-12-27 |
 | [Tamer Succession](#tamer-succession) | Heuklang | draft, 2026-12-27 |
 | [Hashashin Succession](#hashashin-succession) | Sand Twisters, as in the Awakening | draft, 2026-12-27 |
+| [Ranger Succession](#ranger-succession) | Spirit Arrows | draft, 2026-12-27 |
 
 ## Exceptions that hold in one style only
 
@@ -1372,6 +1373,29 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/hashashin-suc
 **Needs**: N1, N2.
 
 **Check**: combo B, 5667 then 5673 Prime: Purge: 22 080% more than the skills' own damage.
+
+## Ranger Succession
+
+Status: draft, not accepted. Page: [mechanics.md](../docs/research/ranger-succession/mechanics.md).
+
+**Rule**: off cooldown four skills fire extra arrows of 953%: 4193 Razor Wind 26, 4196 Tearing Arrow 10, 4188 Blasting Gust 6, 4199 Penetrating Wind 2.
+
+**Simplification**: they are part of the four skills. Call of the Earth is left out.
+
+**Data to add**
+
+| skill | added |
+|---|---|
+| 4193 | 26 x 953 = 24 778% |
+| 4196 | 10 x 953 = 9530% |
+| 4188 | 6 x 953 = 5718% |
+| 4199 | 2 x 953 = 1906% |
+
+**At the start**: nothing.
+
+**Needs**: none; N4 already keeps a use on cooldown apart.
+
+**Check**: combo A uses all four: 44 x 953 = 41 932% more, 5% of its 783 388%.
 
 ## Open questions
 
