@@ -99,6 +99,7 @@ The first pass of the night of 2026-12-27, one row for each spec, in the order i
 | Nova Awakening | done | S71, S189, files | whether a hit on 10 enemies gives Star's Breath once or 10 times. It decides whether Accel is always on (question 44). |
 | Sage Awakening | done | S120, S152, S190, files | how much faster a skill is after Bolt or Lightning Surge: the files show no number for it and no source gives one (old question 27). |
 | Wizard Succession | done | S71, S191, S192, files | nothing. |
+| Warrior Awakening | done | S134, S135, S193, files | nothing that changes damage. 1755 and 1768 count twice their tooltip in the app (20 172 for 10 086%, 20 356 for 10 178%): to check. |
 
 ## The first six
 

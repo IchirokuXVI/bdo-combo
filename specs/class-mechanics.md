@@ -36,6 +36,7 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Nova Awakening](#nova-awakening) | Accel | draft, 2026-12-27 |
 | [Sage Awakening](#sage-awakening) | Overcharged | draft, 2026-12-27 |
 | [Wizard Succession](#wizard-succession) | Quickened Spell, one Prime of each pair | draft, 2026-12-27 |
+| [Warrior Awakening](#warrior-awakening) | Burning Moxie, Executioner | draft, 2026-12-27 |
 
 ## Exceptions that hold in one style only
 
@@ -676,6 +677,32 @@ Each use takes the seconds off once, only while the skill of tier 3 is on cooldo
 **Needs**: N10, N11, N19.
 
 **Check**, combo A: 4999 at step 3, then Voltaic Pulse (6), Lightning (4), Lightning Storm (6), Residual Lightning (6): 22 s off, so 8 s must pass before its second use at step 13. The sheet's time between them is about 7 to 8 s: it fits. The app waits 22.77 s there: 35.72 s in place of about 13 s, so 24 652 %/s becomes about 68 000 %/s.
+
+## Warrior Awakening
+
+Status: draft, not accepted. Page: [mechanics.md](../docs/research/warrior-awakening/mechanics.md).
+
+**Rule**
+
+| | |
+|---|---|
+| Burning Moxie | Attack Speed +15% with a pack of more than 5, always on after the first attack |
+| Executioner | the class buff, 30 s: Reckless Blow (1758) has its full charge at once, 12 601% x2 |
+
+**Simplification**
+
+| what | why it changes little |
+|---|---|
+| Burning Moxie is an attack speed buff that is always on, if the owner wants it in Parameters | it only matters under the speed cap; the app already takes the speed at its cap of 47% |
+| Executioner is left out: the app takes the charge that is best | same damage, a little faster for 30 s |
+
+**Data to add**: none.
+
+**At the start**: nothing.
+
+**Needs**: none beyond what is built.
+
+**Check**, combo A: 1758 counts 25 202% = 2 x 12 601, the full charge. Nothing else depends on a state.
 
 ## Open questions
 
