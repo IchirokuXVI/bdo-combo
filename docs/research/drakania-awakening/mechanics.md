@@ -97,7 +97,7 @@ players, not tested by us.
 | 7048 Legacy: 5119%, one attack. The 10 238% of the app only comes out of the two-spear stance | files; sheet | [class-data-figures.md](../class-data-figures.md) |
 | Legacy 4 to 2 s (2026-05-14); 7040 12 to 10 s (2026-07-02); damage last changed on 2026-08-20, and our tooltips are from after it | official | S231 |
 | Either form gives All AP +18 and attack speed +15% | official | S231, 2025-09-18 |
-| 7024 Tip of the Scale of Hexeblood starts at its third attack after 7017 Storm Maul's first | official | S231, 2026-03-12 |
+| 6992 Tip of the Scale of Hexeblood starts at its third attack after 7017 Storm Maul's first | official | S231, 2026-03-12 |
 | The long combo with both forms does about 15% more than the short one | player | S232, by Quendya |
 | The first attack of 7028 (Dragonblood) and of 7031 is skipped when they come out of another skill: the sheet counts 4919% x4 and 5639% x2 | sheet | S71, its notes "2nd hit on" |
 

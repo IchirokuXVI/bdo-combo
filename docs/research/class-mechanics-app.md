@@ -25,7 +25,7 @@ because of a state. That is what most rows below come down to.
 |  | Mozambique Drill again on cooldown | no | N4 | 11 167% (S71) |
 | Drakania Awakening | two forms with their own skills | no | N8, N12, N13 | each skill's form and what switches it (files), confirmed by every guide |
 |  | second attack of 7013 and 7035 | partly | N18 | F held or pressed; 29 328% and 17 148% |
-|  | 7024 entered at its third attack | partly | N20 | only after 7017 or a move of the wings, which no combo uses |
+|  | 6992 entered at its third attack | partly | N20 | only after 7017 or a move of the wings, which no combo uses |
 | Berserker Succession | Bestial Rage | yes | nothing, when it counts as always on | given again every 13 to 20 s |
 |  | Tackling Rock twice in a row | no | N21 (new) | the second use has its full damage (files, S71): 25 160% in 31 frames |
 |  | Lava Piercer's reset | no | nothing: 212% | only a way to move |

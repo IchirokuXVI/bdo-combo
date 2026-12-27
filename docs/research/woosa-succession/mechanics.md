@@ -120,6 +120,7 @@ players, not tested by us.
 | Cloudrise's cloud attacks 20% faster when it is left by Flitting Step, Yangban Step or Wingbeat | official | S231, 2026-10-08 |
 | 7612 Prime: Wingbeat: 5424% x2 + 10 847% x2 with SPACE; the app has the first pair | files; sheet | [class-data-figures.md](../class-data-figures.md) |
 | Order: Cloudrise, Wingbeat, Thunderstroke, Plum, (Flurry), Fan Kick, Cloudcarve, Chrysanth, Bamboo, Orchid, Inkwrath, Kaleidoscope Swirl, Wingbeat, Stormfall | player | S232 |
+| A combo is started with a skill that makes a cloud (S + E), for its AP buff and for the cloud's Damage Reduction -20 and AP -20 | player | S257, 2026-11-25 |
 
 **In the app**: the clouds count nothing: about 45 000% in a pass of the combo. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
 
