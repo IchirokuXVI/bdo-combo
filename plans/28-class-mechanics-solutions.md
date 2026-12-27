@@ -120,7 +120,7 @@ mechanic (plan 25 lists 7, not 8) still have none. Figures to put right are in
 | Maehwa Awakening | done | files, S143 | nothing. The page says that 2063 counts 0; it counts 36 492% now, the charged line. |
 | Tamer Awakening | third look | files, S129, S231, S232, S240, S241 | how big one of Heuklang's hits is here. In Succession players count 4 to 5% of a combo. |
 | Nova Succession | third look | files, the sheet, S200, S222, S231, S232 | nothing that keeps it from being built. |
-| Tamer Succession | done | files, S216 | what Heuklang's 1219% is worth (question 47). |
+| Tamer Succession | third look | files, S216, S231, S232 | nothing that keeps it from being built. |
 | Mystic Awakening | third look | files, S195, S224, S231, S232, S238, S255, S256 | the shard version of four pre-awakening skills (question 45). Since no player uses them in Awakening, it matters little here. |
 | Lahn Awakening | done | files, S226 | nothing: still no mechanic. |
 | Lahn Succession | done | files, S114 | nothing: still no mechanic. F is left after its first kick, which decision 0067 covers. |

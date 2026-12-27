@@ -75,6 +75,23 @@ The combos of this page scored again with the app of 2026-12-27: A 8.78 s, 69 47
 
 Missing: what Heuklang's 1219% is worth (question 47).
 
+## Third look, 2026-12-27
+
+The class sheets with their formulas and notes (S71), the official patch notes (S231), BDO Class Hub (S232) and guides. "Sheet" and "player" are claims of
+players, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| Heuklang does 28 573% of a combo of 660 203%: 4.3%. His attacks cut each other short, so not all of them land | sheet | S71, by Captcha. It answers question 47 roughly |
+| 4494 Upward Claw from its second attack: 7784% x2 by the sheet, 13 420% in all by our spec | sheet | S71 |
+| Jolt Wave does 55% on cooldown | sheet | S71 |
+| The usual cancel is Bolt Wave, Legendary Beast's Power, Bolt Wave | sheet | S71 |
+| A Korean video of 2026-11-05 shows a combo on a DPS meter without words | nothing found | video nKrYcTKgh-o, noted for later |
+
+**In the app**: right, but for Heuklang: 4 to 5% too little. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+
+Still missing: nothing that keeps it from being built.
+
 ## Open questions
 
 - What 1219% of his is worth against her own figures: he may use another attack value.

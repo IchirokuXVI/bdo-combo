@@ -84,6 +84,8 @@ because of a state. That is what most rows below come down to.
 | Tamer Awakening | The beast's resonance | yes | nothing | always the Dragon |
 |  | Heuklang attacks with her | partly | the data: a fixed part of each skill | small: see Tamer Succession |
 |  | Echo twice | no | N21 | 32 302% (files) |
+| Tamer Succession | Heuklang attacks with her | partly | the data: a fixed part of each skill | 4.3% of a combo (S71) |
+|  | Upward Claw from its second attack | no | N20 | only skill of the spec that needs it |
 <!-- rows -->
 
 ## What is missing, the most asked for first
