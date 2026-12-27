@@ -94,6 +94,24 @@ The combos of this page scored again with the app of 2026-12-27: A 12.83 s, 48 5
 
 Missing: how many hits of a flower land on one enemy (the sheet counts all), and how long a flower waits with no enemy (question of plan 25).
 
+## Third look, 2026-12-27
+
+The class sheets with their formulas and notes (S71), the official patch notes (S231), BDO Class Hub (S232) and guides. "Sheet" and "player" are claims of
+players, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| Her damage depends on the flowers planted before the pull; they are 11 to 81% of the damage of a row | sheet | S71, by hadercy |
+| 7687 Perilous Waltz sets off the flowers near it of 7686 Life Lure, 7689 Seocheon Field and 7685 Bloomburst | official | S231, 2025-08-28 |
+| Flowers have critical rate +40% | official | S231, 2025-02-13 |
+| 7696 Blooming Death loses its first 2 hits from close by; 7692 after 7712 Mark of the Moon used fast skips 2 hits | sheet | S71 |
+| One skill (S + E) always counts as a back attack | player | S251, S252, both 2026 |
+| The order is short and the same in three guides: Shift + RMB, RMB, E, W + RMB, RMB, W + E, E, S + E, Shift + E, Shift + LMB, Shift + F | player | S232; close to S251, S252 |
+
+**In the app**: the flowers are counted with their skill for all but three skills, so a combo is about right. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+
+Still missing: nothing that keeps it from being built. How many flowers stand before a pull is the player's matter.
+
 ## Open questions
 
 - How long a flower stays, and how many at once.

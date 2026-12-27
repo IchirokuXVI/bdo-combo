@@ -36,6 +36,10 @@ because of a state. That is what most rows below come down to.
 | Dosa Awakening | Elemental Circles | no | N1, N2, N12 | 5 hits of 1945%, 10 s, two at most; one attack each (files, S71) |
 |  | a second attack of the same circle | no | nothing: leave it out | strict timing, perhaps a fault of the game; players count 6 in 14 |
 |  | All AP +22 after an element skill | partly | the buff in our data | 5 s, renewed by each skill |
+| Woosa Awakening | Flowers that attack later | partly | N1, or the data alone | their damage can be a fixed part of the skill that plants them: 20% of combo A |
+|  | Extra flowers of 7692 | no | N7 | 1537% x4 more after 4 skills off cooldown |
+|  | Second use of 7687 within 10 s | no | N7 | 3114% x2 |
+|  | Flowers planted before the pull | no | nothing: they count once | leave out of a loop |
 <!-- rows -->
 
 ## What is missing, the most asked for first
