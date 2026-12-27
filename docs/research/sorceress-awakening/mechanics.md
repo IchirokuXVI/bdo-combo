@@ -131,6 +131,24 @@ The combos of this page scored again with the app of 2026-12-27: A 9.17 s, 63 17
 
 Missing: how much 1806 gains from a shard. In our data 1796 counts 18 040% of 49 861% and that is the plain charge; 1810 and 2869 are right.
 
+## Third look, 2026-12-27
+
+The class sheets with their formulas and notes (S71), the official patch notes (S231), BDO Class Hub (S232) and guides. "Sheet" and "player" are claims of
+players, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| 1796 Grim Reaper's Judgment 10 607% x3 for the extra charge; with it all 49 861% | sheet; official | S71, by Doll; S231 |
+| 1810 Cartian's Nightmare 5074% x7 for each time it is held on, up to 3 | sheet | S71. 106 554% in the app is all three |
+| The ghosts of 1800 Blade of Darkness, 1419% x12 three times, hit so rarely that the sheet counts a tenth | sheet | S71 |
+| 1804 Violation 3644% x8 + 4555% x2: 38 262%, against 23 686% in the app | sheet | S71; the shard adds a spin |
+| 1356 Shard Explosion 2805, 6270, 10 395 or 15 180% for 1 to 4 shards | official | S231, 2025-03-20 |
+| Nothing on what 1806 Flow: Requiem gains from its shard | nothing found | S71, S231, S232, S253 |
+
+**In the app**: a combo can be made; 1796 lacks 31 821% each time and 1804 about 14 500%. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+
+Still missing: the shard attack of 1806. In no combo read.
+
 ## Open questions
 
 - That 10 of the counter are one shard.

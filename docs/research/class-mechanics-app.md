@@ -60,6 +60,8 @@ because of a state. That is what most rows below come down to.
 |  | One-Two-Three again before its cooldown ends | no | N4, with a share of 100% for Go! | three in a row at full damage (S71, S258) |
 |  | AP buff of songs over that of leaves | partly | the highest counts | S259 |
 | Nova Succession | Guards and Axian attack with her | partly | the data: a fixed part of each skill | hits for each of nine skills (S71); always out |
+| Sorceress Awakening | Shards for one more charge or spin | partly | the stronger line in the data; N2, N3 only for an exact count | 49 861% for 1796, 38 262% for 1804 |
+|  | Ghosts of Blade of Darkness | partly | their real number of hits | a tenth of the tooltip by the sheet: about 5100% |
 <!-- rows -->
 
 ## What is missing, the most asked for first

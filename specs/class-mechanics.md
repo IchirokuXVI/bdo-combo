@@ -858,7 +858,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/sorceress-awa
 | A shard is always there for 1796 and 1804 | nearly every hit gives fragments, and a pass has 2 or 3 skills that spend |
 | 1801 only comes after 1800, with its 3 blades | nothing else uses them |
 
-**Data to add**: the extra charge of 1796, the damage of 1801.
+**Data to add**: the extra charge of 1796, the extra spin of 1804 (38 262% by the sheet, S71), the damage of 1801.
 
 **At the start**: 4 shards.
 
