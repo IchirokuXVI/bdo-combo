@@ -189,6 +189,9 @@ Every video, used or waiting, with its creator's channel: [`videos.md`](videos.m
 | S172 | "BDO | Seraph Sacramentum - PVE Combo Guide |" | Daiquiri | Published 2026-02-07; read 2026-12-27 | E | https://www.youtube.com/watch?v=FA477yjXsIg | Two combos of seraph-ascension by skill name, normal and Sacramentum. Description and transcript where there is one; footage not watched |
 | S173 | "BDO Seraph Infinite PvE Rotation Guide" | DrunkFist | Published 2026-06-22; read 2026-12-27 | E | https://www.youtube.com/watch?v=hQTEReowAJc | A loop of seraph-ascension in keys. Description and transcript where there is one; footage not watched |
 | S174 | "BDO Seraph PvE COMBO & ADDONS" | Borsty | Published 2025-12-19; read 2026-12-27 | E | https://www.youtube.com/watch?v=AEac_ct5UxE | A combo of seraph-ascension for the normal form and Sacramentum. Description and transcript where there is one; footage not watched |
+| S175 | "Succession Berserker PvE Guide September 2026" | Kthulupwns85 | Published 2026-09-17; read 2026-12-27 | E | https://www.youtube.com/watch?v=rHTSjifLHTM | A combo of berserker-succession in keys, heard badly by the transcript. Description and transcript where there is one; footage not watched |
+| S176 | "Succession Berserker Updated PvE Guide! | Black Desert Online" | nonreality | Published 2023-10-01; read 2026-12-27 | E | https://www.youtube.com/watch?v=T41ntuG5U30 | How players of berserker-succession stay in Beast Form; three years old. Description and transcript where there is one; footage not watched |
+| S177 | "BDO Berserker succ PvE COMBO & ADDONS" | Borsty | Published 2025-09-21; read 2026-12-27 | E | https://www.youtube.com/watch?v=jPmY-kQBfjo | A combo of berserker-succession in keys. Description and transcript where there is one; footage not watched |
 
 ## Opened and not used
 
