@@ -44,6 +44,7 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Ranger Awakening](#ranger-awakening) | Seed of Nature | draft, 2026-12-27 |
 | [Shai](#shai) | Go! out of One-Two-Three | draft, 2026-12-27 |
 | [Nova Succession](#nova-succession) | Thornwood Guards, Axian | draft, 2026-12-27 |
+| [Sorceress Awakening](#sorceress-awakening) | Shards of Darkness, Grim Reaper, Blades of Darkness | draft, 2026-12-27 |
 
 ## Exceptions that hold in one style only
 
@@ -74,10 +75,10 @@ A list of needs, not a design. The shared system is designed once the classes ar
 | N8 | a form: which skills it allows, what switches it, a buff while in it | Drakania A, Seraph, Nova A, Deadeye | |
 | N9 | a skill that repeats the damage of the one before it | Agent A, Guardian S | |
 | N10 | a pick made before the fight that changes damage | Agent S, Seraph, Witch S, Wizard S | Agent A and S |
-| N11 | what is up at the first step, and what a loop carries into its next pass | Kunoichi S, Musa S, Drakania A, Berserker S, Woosa S, Dosa A, Dark Knight S, Nova A, Wizard S, Sorceress S, Mystic A, Deadeye, Nova S | all with a state |
+| N11 | what is up at the first step, and what a loop carries into its next pass | Kunoichi S, Musa S, Drakania A, Berserker S, Woosa S, Dosa A, Dark Knight S, Nova A, Wizard S, Sorceress S, Mystic A, Deadeye, Nova S, Sorceress A | all with a state |
 | N12 | the search tells combos apart by their state, and keeps one that is still building it | Kunoichi S, Musa S, Drakania A, Seraph, Dosa A, Nova A, Deadeye | all with a state |
 | N13 | the builder says why a skill does its lower damage, or cannot be used | Kunoichi S, Musa S, Drakania A, Seraph, Nova A | all; drawn and approved before it is built |
-| N14 | a skill that nothing starts from standing is not the first of a combo and does not come after a wait | Kunoichi S (3114), Ninja S, Musa S, Agent A, Agent S, Drakania A, Witch A, Maegu S, Guardian A, Guardian S, Seraph, Berserker S, Woosa S, Dosa A, Dark Knight S, Witch S, Woosa A, Shai | flows of every class |
+| N14 | a skill that nothing starts from standing is not the first of a combo and does not come after a wait | Kunoichi S (3114), Ninja S, Musa S, Agent A, Agent S, Drakania A, Witch A, Maegu S, Guardian A, Guardian S, Seraph, Berserker S, Woosa S, Dosa A, Dark Knight S, Witch S, Woosa A, Shai, Sorceress A | flows of every class |
 | N15 | a movement skill with no damage as a step: its time, which skills it can cut short and after how many hits, and which follow it | Kunoichi S (920), Woosa S, Sage A | most classes |
 | N16 | a skill cannot follow another while a skill with the same keys is looked at first and can be used: that one comes out. On cooldown it still does when the game lets it be used then (N4). Not when the player has locked it | Kunoichi S (4643 and 3114), Ninja S | every class: the client has the order for each piece |
 | N17 | a class and spec can leave a skill out of one style, in generated combos and in suggestions, while the other styles use it | Kunoichi S (4976 in Low APM) | unknown |
@@ -875,6 +876,35 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/nova-successi
 **Needs**: N11.
 
 **Check**, with two guards (`unverified`): a skill that orders one attack gains 2 x 774 = 1548%, the figure of the sheet.
+
+## Sorceress Awakening
+
+Status: draft, not accepted. Page: [mechanics.md](../docs/research/sorceress-awakening/mechanics.md).
+
+**Rule**
+
+| | |
+|---|---|
+| Shards | the counter of [Sorceress Succession](#sorceress-succession): 10 for a shard, 4 at most |
+| 1796 Grim Reaper's Judgment | takes a shard for one more charge, 10 607% x3 |
+| 1804 Violation, 1806 Flow: Requiem | take one too: one more spin, a stronger attack |
+| 1801 Flow: Cry of Darkness | one hit for each of the 3 blades of 1800 |
+| Grim Reaper (1792) | the class buff, 30 s: AP +45 |
+
+**Simplification**
+
+| what | why it changes little |
+|---|---|
+| A shard is always there for 1796 and 1804 | nearly every hit gives fragments, and a pass has 2 or 3 skills that spend |
+| 1801 only comes after 1800, with its 3 blades | nothing else uses them |
+
+**Data to add**: the extra charge of 1796, the damage of 1801.
+
+**At the start**: 4 shards.
+
+**Needs**: N11; N14 for 1801 and 1806.
+
+**Check**: 1796 with its charge: 18 040 + 3 x 10 607 = 49 861%, its tooltip.
 
 ## Open questions
 

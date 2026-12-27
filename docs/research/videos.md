@@ -157,6 +157,7 @@ so each one stays here, also after its numbers are replaced. The source ids are 
 | Borsty | <https://www.youtube.com/@Borstynator> | [BDO Ranger Awakening PvE COMBO & ADDONS (check description)](https://www.youtube.com/watch?v=n1d_Zlp46Yg) (S198) | 2025-10-01 | A combo of ranger-awakening in keys | `ranger-awakening/mechanics.md` |
 | pallas | <https://www.youtube.com/@pallas_online> | [HOW TO DO THE 1-2-3 CANCEL, THE MOST IMPORTANT SHAI COMBO](https://www.youtube.com/watch?v=1tDSHP68nYo) (S199) | 2021-04-28 | The first two throws of One-Two-Three over and over | `shai-talent/mechanics.md` |
 | SuccubiViper | <https://www.youtube.com/@SuccubiViper> | [BDO Succession Nova PvE Beginners Guide | March 2026](https://www.youtube.com/watch?v=7MjkzJWIL0E) (S200) | 2026-03-02 | A combo of nova-succession in console keys, for beginners | `nova-succession/mechanics.md` |
+| Zakkary | <https://www.youtube.com/@Zakkaryy> | [BDO | Awakening Sorceress | PvE Combo Guide](https://www.youtube.com/watch?v=da7856zEpkc) (S201) | 2026-04-28 | A whole combo of sorceress-awakening by name, with its cancels | `sorceress-awakening/mechanics.md` |
 
 ## To analyze
 
