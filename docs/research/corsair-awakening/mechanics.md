@@ -91,6 +91,28 @@ The combos of this page scored again with the app of 2026-12-27: A 9.57 s, 53 30
 
 Missing: whether calling the Duo again starts its 6 shots again (question 46). 6695 counts 19 394%; with F held it is 45 256%, a way our data does not have.
 
+## Third look, 2026-12-27
+
+The class sheets with their formulas and notes (S71), the official patch notes (S231), BDO Class Hub (S232) and guides. "Sheet" and "player" are claims of
+players, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| One pirate with a bomb comes with Wave-breaker, Wind-piercer and Sun-shielder; three with handcannons with Light 'em Up, Crow's Mark and Earth-render; the Cannoneer Duo with Open Fire!, No Mercy and Light 'em Up | player | S234 |
+| The Duo stays 60 s and attacks 5 times. A new call places it anew or turns its gun to the target | player | S234. The owner measured 12 hits, 6 pairs, on one call: we trust that |
+| 1962% x2 and 2632% x2 for each skill that calls, 1846% x2 for each shot of the Duo | sheet | S71, by Tyd and Sieg |
+| No Mercy, 6 s of cooldown, hands a secret weapon to one kind of helper at a time: bomb, then musket, then cannon, in turn | player | S267, 2026-10-27 |
+| 6695 Open Fire! has a second attack: 9697% x2 + 12 931% x2, 45 256% where the app has 19 394% | files; sheet | [class-data-figures.md](../class-data-figures.md); S71 |
+| Pirate's Life on cooldown does 30%, and a double use is not worth it | sheet; player | S71; S239 |
+| Family's Honor and the attack speed of 100% Rage do not add up | player | S232 |
+| Open Fire! 12 to 10 s, Suppress 5 to 6 s; Pirate's Life 5 to 4 s | official | S231, 2026-07-02 and 2025-09-18 |
+
+**D**, KIMO, S267, 2026-10-27, keys from one frame: F, Shift + E, S + LMB, S + Q, Shift + F then F held, (A, S or D + F), Shift + RMB, RMB, Shift + LMB, LMB, SPACE, Shift + Q, W + RMB, Shift + Z, RMB, Q.
+
+**In the app**: a combo can be made; the helpers count nothing, and Open Fire! less than half. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+
+Still missing: whether calling the Duo again gives more shots (question 46). By S234 a call moves it, which speaks against it.
+
 ## Open questions
 
 - Whether calling the Cannoneer Duo again while it fires starts its 6 shots again.

@@ -115,7 +115,7 @@ mechanic (plan 25 lists 7, not 8) still have none. Figures to put right are in
 | Archer | done | files, S111 | nothing that changes a normal combo. |
 | Ninja Awakening | done | files, S212 | the combo of the video of 2026-09-17, in frames. 2094 counts 25 304% in the app, which is the charged line without its second part (40 454% by the tooltip). |
 | Warrior Succession | done | files, S213 | nothing. |
-| Corsair Awakening | done | the owner, files, S214 | whether calling the Duo again starts its 6 shots again (question 46). 6695 counts 19 394%; with F held it is 45 256%, a way our data does not have. |
+| Corsair Awakening | third look | the owner, files, S214, S231, S232, S234, S239, S267 | whether calling the Duo again gives more shots (question 46). By S234 a call moves it, which speaks against it. |
 | Sage Succession | done | files, S215 | whether Form Recall is used many times in its 5 s; the guide S215 does not do it. |
 | Maehwa Awakening | done | files, S143 | nothing. The page says that 2063 counts 0; it counts 36 492% now, the charged line. |
 | Tamer Awakening | done | files, S129 | what Heuklang's 933% is worth against her own figures: the attack value of a helper is not in what we read (question 47). |
