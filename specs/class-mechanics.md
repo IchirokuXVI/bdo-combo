@@ -61,6 +61,7 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Warrior Succession](#warrior-succession) | none that matters: Warrior's Spirit is always on | draft, 2026-12-27 |
 | [Maehwa Succession](#maehwa-succession) | Red Petals and Red Blade, Tiger Blade | draft, 2026-12-27 |
 | [Corsair Awakening](#corsair-awakening) | Scallywags, secret weapon | draft, 2026-12-27 |
+| [Sage Succession](#sage-succession) | Overdrive, Reset, Dimensional Power | draft, 2026-12-27 |
 
 ## Exceptions that hold in one style only
 
@@ -94,7 +95,7 @@ A list of needs, not a design. The shared system is designed once the classes ar
 | N11 | what is up at the first step, and what a loop carries into its next pass | Kunoichi S, Musa S, Drakania A, Berserker S, Woosa S, Dosa A, Dark Knight S, Nova A, Wizard S, Sorceress S, Mystic A, Deadeye, Nova S, Sorceress A, Striker A, Maegu A, Striker S, Wukong, Dosa S, Drakania S, Mystic S, Maehwa S, Corsair A | all with a state |
 | N12 | the search tells combos apart by their state, and keeps one that is still building it | Kunoichi S, Musa S, Drakania A, Seraph, Dosa A, Nova A, Deadeye, Maegu A, Drakania S, Mystic S | all with a state |
 | N13 | the builder says why a skill does its lower damage, or cannot be used | Kunoichi S, Musa S, Drakania A, Seraph, Nova A, Drakania S, Mystic S | all; drawn and approved before it is built |
-| N14 | a skill that nothing starts from standing is not the first of a combo and does not come after a wait | Kunoichi S (3114), Ninja S, Musa S, Agent A, Agent S, Drakania A, Witch A, Maegu S, Guardian A, Guardian S, Seraph, Berserker S, Woosa S, Dosa A, Dark Knight S, Witch S, Woosa A, Shai, Sorceress A | flows of every class |
+| N14 | a skill that nothing starts from standing is not the first of a combo and does not come after a wait | Kunoichi S (3114), Ninja S, Musa S, Agent A, Agent S, Drakania A, Witch A, Maegu S, Guardian A, Guardian S, Seraph, Berserker S, Woosa S, Dosa A, Dark Knight S, Witch S, Woosa A, Shai, Sorceress A, Sage S | flows of every class |
 | N15 | a movement skill with no damage as a step: its time, which skills it can cut short and after how many hits, and which follow it | Kunoichi S (920), Woosa S, Sage A | most classes |
 | N16 | a skill cannot follow another while a skill with the same keys is looked at first and can be used: that one comes out. On cooldown it still does when the game lets it be used then (N4). Not when the player has locked it | Kunoichi S (4643 and 3114), Ninja S | every class: the client has the order for each piece |
 | N17 | a class and spec can leave a skill out of one style, in generated combos and in suggestions, while the other styles use it | Kunoichi S (4976 in Low APM) | unknown |
@@ -1264,6 +1265,34 @@ With the secret weapon (6700) each does 25 or 30% more, but for one time in four
 **Needs**: N1 for the time of the Duo, N11.
 
 **Check**: 6703, a Patraca, adds 2 x 1962 = 3924%; 6692 adds 2 x 2632 = 5264%; the Duo 12 x 1846 = 22 152%.
+
+## Sage Succession
+
+Status: draft, not accepted. Page: [mechanics.md](../docs/research/sage-succession/mechanics.md).
+
+**Rule**
+
+| | |
+|---|---|
+| Overdrive | Casting Speed +10%, always full after 5 skills |
+| Reset (6307) | 600 s, 3 s less for each Overdrive over 10 stacks |
+| Dimensional Power | 5 s in which 6229 Flow: Form Recall can be repeated |
+
+**Simplification**
+
+| what | why it changes little |
+|---|---|
+| Overdrive counts as always on, if the owner wants it in Parameters | 2 stacks a skill, 10 s: any combo keeps it. It only matters below the speed cap |
+| Reset is left out | even at 3 s less for each skill it is minutes, and it serves the class buff |
+| 6229 once after 6287 | no player that we read repeats it |
+
+**Data to add**: none.
+
+**At the start**: Overdrive full.
+
+**Needs**: N14.
+
+**Check**: 5 skills x 2 = 10 stacks: from the sixth skill on the speed does not change.
 
 ## Open questions
 
