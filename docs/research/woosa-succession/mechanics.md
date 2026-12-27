@@ -105,6 +105,26 @@ The combos of this page scored again with the app of 2026-12-27: A 10.39 s, 62 2
 
 Missing: how many of the 10 hits of a cloud and of the 7 of Cloudrise land on one enemy, and whether a cloud can be set off more than once in its 15 s (question 42).
 
+## Third look, 2026-12-27
+
+The class sheets with their formulas and notes (S71), the official patch notes (S231), BDO Class Hub (S232) and guides. "Sheet" and "player" are claims of
+players, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| 7662's cloud: the sheet counts all 10 hits of 1120%, over about 310 frames (5.2 s), not faster with attack speed | sheet | S71, by hadercy |
+| 7633's cloud: all 7 hits, 36 414%. It once hit up to 11 times by mistake, put right on 2026-10-08, so the makers mean every hit to land on one enemy | sheet; official | S71; S231 |
+| A new cloud in the same place replaces the old one; before 2026-10-08 they could lie on each other. So one cloud a place, and the two of Cloud Flower are put apart | official | S231, 2026-10-08 and 2026-11-26 |
+| The cloud: monster Damage Reduction -20 and AP -20. A debuff of 10 s, as others give | official | S231, 2026-04-30 |
+| 7546 Flow: Stormbolt works until Cloudrise's cloud is gone, also after Wingbeat. Players use it only while Cloudrise is on cooldown | official; sheet | S231, 2026-10-15; S71 |
+| Cloudrise's cloud attacks 20% faster when it is left by Flitting Step, Yangban Step or Wingbeat | official | S231, 2026-10-08 |
+| 7612 Prime: Wingbeat: 5424% x2 + 10 847% x2 with SPACE; the app has the first pair | files; sheet | [class-data-figures.md](../class-data-figures.md) |
+| Order: Cloudrise, Wingbeat, Thunderstroke, Plum, (Flurry), Fan Kick, Cloudcarve, Chrysanth, Bamboo, Orchid, Inkwrath, Kaleidoscope Swirl, Wingbeat, Stormfall | player | S232 |
+
+**In the app**: the clouds count nothing: about 45 000% in a pass of the combo. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+
+Still missing: whether the same cloud can be set off a second time (question 42, now only its second half). Guess: no, since every guide puts a cloud skill before each skill that sets one off.
+
 ## Open questions
 
 - What a storm cloud does was found in the files on 2026-12-27: 1120%, at most 10 hits. How many of the 10 land on one enemy is not known.

@@ -29,6 +29,10 @@ because of a state. That is what most rows below come down to.
 | Berserker Succession | Bestial Rage | yes | nothing, when it counts as always on | given again every 13 to 20 s |
 |  | Tackling Rock twice in a row | no | N21 (new) | the second use has its full damage (files, S71): 25 160% in 31 frames |
 |  | Lava Piercer's reset | no | nothing: 212% | only a way to move |
+| Woosa Succession | Storm Clouds of 7662 | no | N1, N2 | 10 hits of 1120%, 15 s, one a place (files, S231, S71) |
+|  | Cloud of Cloudrise | partly | N1, N15 | 36 414%, while she already does the next skill |
+|  | Wingbeat's second attack | partly | N18 | 32 542% with SPACE |
+|  | Rain's Thirst | no | nothing: it depends on damage taken | 33% of it comes back, 12 s |
 <!-- rows -->
 
 ## What is missing, the most asked for first

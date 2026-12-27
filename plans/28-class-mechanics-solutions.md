@@ -94,7 +94,7 @@ mechanic (plan 25 lists 7, not 8) still have none. Figures to put right are in
 | Guardian Succession | done | S71, S146, S171, files | the time and the damage of 5063 Flow: Black Blood Eruption; 5204 counts 22 112% of 34 384%. |
 | Seraph Ascension | done | S71 (closed), S140, S141, S172, S173, S174, files | nothing that keeps it from being built. The owner can still try whether 9858 comes again before 8 s (question 29). |
 | Berserker Succession | third look | S71, S175, S176, S177, files, S231, S232, S245 (no transcript) | nothing. What the plain Fierce Strike does without Beast Form does not matter, since it is always on. |
-| Woosa Succession | done | S71, S178, S179, S180, files | how many of the 10 hits of a cloud and of the 7 of Cloudrise land on one enemy, and whether a cloud can be set off more than once in its 15 s (question 42). |
+| Woosa Succession | third look | S71, S178, S179, S180, files, S231, S232 | whether the same cloud can be set off a second time (question 42, now only its second half). Guess: no, since every guide puts a cloud skill before each skill that sets one off. |
 | Dosa Awakening | done | S71, S154, S181, S182, files | how many of the 5 hits of a circle land on one enemy (question 43); how many of the 14 circles of combo A are second attacks. |
 | Dark Knight Succession | done | S71, S108, S183, S184, S185, files | nothing for the mechanic. The time of 2274 Succession: Flow: Ravage Rake. |
 | Witch Succession | done | S71, S186, S187, files | nothing for the mechanic. The damage of 4989 Meteor Shower: Focus and 4950 Blizzard: Storm (the app counts 0), and the time of 4964. |

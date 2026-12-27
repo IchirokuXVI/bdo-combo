@@ -519,13 +519,13 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/woosa-success
 | each skill that sets clouds off brings one attack of 11 200%, if a cloud skill came in the 15 s before it | combos have a cloud skill every 5 s, so all four Sagoonja have one |
 | the DP -20 of the clouds is the debuff already counted from other skills when of the same group | only the highest counts |
 
-**Data to add**: the attack of 7662; Cloudrise cut after its start, with the 7 hits of its cloud.
+**Data to add**: the second attack of 7612 (SPACE); the attack of 7662; Cloudrise cut after its start, with the 7 hits of its cloud.
 
 **At the start**: no cloud. A loop carries it.
 
 **Needs**: N1, N2, N11, N14, N15.
 
-**Check**: combo A has 7610 before 7627, and 7609 before 7608, 7616 and 7607: 4 attacks of clouds, 44 800%. If only half of the hits land, 22 400%. **Not to be built before question 42 is answered**: it moves the combo's damage by up to a sixth.
+**Check**: combo A has 7610 before 7627, and 7609 before 7608, 7616 and 7607: 4 attacks of clouds, 44 800%. A player's sheet counts all 10 hits too (S71). Whether one cloud can be set off twice is open (question 42); until then, once.
 
 ## Dosa Awakening
 
