@@ -39,7 +39,7 @@ Every charged skill at max ion output, from the stock.
 **C**: 6921 Prime: Skewer, 6923 Prime: Abyssal Fang, 6911 Prime: Brimbolt Raze III, 6918 Prime: Embers, 6983 Soaring Claw, 7046 Brimbolt Annihilation, 6917 Prime: Blazing Strike III, 6980 Prime: Sundering Claw, 6900 Prime: Brimbolt Strike IV, 6921 Prime: Skewer, 6908 Prime: Markthanan's Flourish IV, 6981 Prime: Ascent, 6919 Prime: Markthanan's Dominion.
 The player wrote keys; the numbers are ours, from the keys of `game-skills.json`.
 
-**Ours**, the best of the generator at 9 s, "Most damage", default Parameters: 6904 Prime: Eviscerate IV, 6918 Prime: Embers, 6911 Prime: Brimbolt Raze III, 7046 Brimbolt Annihilation, 6923 Prime: Abyssal Fang, 6919 Prime: Markthanan's Dominion, 6918 Prime: Embers, 6900 Prime: Brimbolt Strike IV, 6917 Prime: Blazing Strike III, 6982 Markthanan's Fang, 6983 Soaring Claw. 8.75 s, 524 807% damage, 59 989 %/s (the same steps scored again on 2026-12-27).
+**Ours**, the best of the generator at 9 s, "Most damage", default Parameters: 6904 Prime: Eviscerate IV, 6918 Prime: Embers, 6911 Prime: Brimbolt Raze III, 7046 Brimbolt Annihilation, 6923 Prime: Abyssal Fang, 6919 Prime: Markthanan's Dominion, 6918 Prime: Embers, 6900 Prime: Brimbolt Strike IV, 6917 Prime: Blazing Strike III, 6982 Markthanan's Fang, 6983 Soaring Claw. 8.75 s, 524 807% damage, 59 989 %/s (the same steps scored again on 2026-12-27) (the same steps scored again on 2026-12-27).
 
 ## Differences
 
@@ -74,7 +74,7 @@ For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game
 
 The combos of this page scored again with the app of 2026-12-27: A 10.52 s, 41 742 %/s (1 break); B 12.23 s, 38 984 %/s (1 break); C 12.90 s, 41 321 %/s; Ours 8.75 s, 59 989 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
 
-Missing: a combo of 2026 by name: both videos have no text. 6978 has no time, and 6917 counts its plain line (13 688 of 28 452%) in our data.
+Missing: a combo of 2026 by name: both videos have no text. 6978 has no time in our data.
 
 ## Open questions
 

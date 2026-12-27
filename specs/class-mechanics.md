@@ -48,7 +48,6 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Hashashin Awakening](#hashashin-awakening) | Sand Twisters | draft, 2026-12-27 |
 | [Berserker Awakening](#berserker-awakening) | Titan Syndrome | draft, 2026-12-27 |
 | [Scholar](#scholar) | alchemic circle | draft, 2026-12-27 |
-| [Drakania Succession](#drakania-succession) | stored ions | draft, 2026-12-27 |
 | [Archer](#archer) | Watcher, Breath of the Spirit | draft, 2026-12-27 |
 | [Ninja Awakening](#ninja-awakening) | Asura, stances | draft, 2026-12-27 |
 | [Warrior Succession](#warrior-succession) | none that matters: Warrior's Spirit is always on | draft, 2026-12-27 |
@@ -67,6 +66,7 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Ranger Awakening](#ranger-awakening) | Seed of Nature | draft, 2026-12-27 |
 | [Wizard Awakening](#wizard-awakening) | Keepers Marg and Arne | draft, 2026-12-27 |
 | [Wukong](#wukong) | Fighting Buddha, final versions, hair | draft, 2026-12-27 |
+| [Drakania Succession](#drakania-succession) | stored ions | draft, 2026-12-27 |
 
 ## Exceptions that hold in one style only
 
@@ -991,29 +991,6 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/scholar-ascen
 
 **Check**: a skill of 10 critical hits gains 300 of damage at most.
 
-## Drakania Succession
-
-Status: draft, not accepted. Page: [mechanics.md](../docs/research/drakania-succession/mechanics.md).
-
-**Rule**
-
-| | |
-|---|---|
-| Ions | a counter of 0 to 18 |
-| Give | 6921, 6923 9; 6919, 7046 6; 7067, 6911 3 |
-| Take 3 each, for the full charge at once | 6900 14 975% x2, 6917 14 226% x2, 6980 13 359% x2, 6904, 6908, 6981 |
-| Fewer than 3 | the plain line: 6900 7194% x2, 6917 6844% x2, 6980 7070% x2 |
-
-**Simplification**: none for the count: six skills spend 18 a pass and the givers give 9 + 9 + 6 + 6 at most, so a combo without them runs dry. A loop that uses 6921 and 6923 once each pays for all six.
-
-**Data to add**: both lines and both times of the six skills, and the ions of the six givers.
-
-**At the start**: 18 ions.
-
-**Needs**: N2, N3, N11, N12, N13.
-
-**Check**: 18 ions, the six skills once each: 0 left, all charged. 6921 and 6923 then give 18 again.
-
 ## Archer
 
 Status: draft, not accepted. Page: [mechanics.md](../docs/research/archer-ascension/mechanics.md).
@@ -1400,6 +1377,29 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/wukong-ascens
 **Needs**: N8, N10, N11.
 
 **Check**: 20 empowered skills take 20 x 2.5 = 50%, what one C gives back at the least.
+
+## Drakania Succession
+
+Status: draft, not accepted. Page: [mechanics.md](../docs/research/drakania-succession/mechanics.md).
+
+**Rule**
+
+| | |
+|---|---|
+| Ions | a counter of 0 to 18 |
+| Give | 6921, 6923 9; 6919, 7046 6; 7067, 6911 3 |
+| Take 3 each, for the full charge at once | 6900 14 975% x2, 6917 14 226% x2, 6980 13 359% x2, 6904, 6908, 6981 |
+| Fewer than 3 | the plain line: 6900 7194% x2, 6917 6844% x2, 6980 7070% x2 |
+
+**Simplification**: none for the count: six skills spend 18 a pass and the givers give 9 + 9 + 6 + 6 at most, so a combo without them runs dry. A loop that uses 6921 and 6923 once each pays for all six.
+
+**Data to add**: both lines and both times of the six skills, and the ions of the six givers. Today the app counts the full charge for 6900, 6980, 6904 and 6908, always; only the plain line for 6917; and 6981 without its 11 655%.
+
+**At the start**: 18 ions.
+
+**Needs**: N2, N3, N11, N12, N13.
+
+**Check**: 18 ions, the six skills once each: 0 left, all charged. 6921 and 6923 then give 18 again.
 
 ## Open questions
 
