@@ -67,6 +67,7 @@ import {
   comboOf,
   keepHits,
   matchesSearch,
+  cloneSkill,
   moveSkill,
   placeWaits,
   removeSkill,
@@ -91,7 +92,7 @@ import {
   type ScoredClass,
   type ScoredCombo,
 } from '../../data/comboFigures.ts'
-import { comboTimeline, type StepEnd } from '../../data/comboTimeline.ts'
+import { comboTimeline, stepEnds, type StepEnd } from '../../data/comboTimeline.ts'
 import { methodDataOf } from '../../data/gameMethod.ts'
 import {
   asSteps,
@@ -611,9 +612,15 @@ export function BuilderPage({
     change(snapshot({ steps: removeSkill(steps, at) }), `${name} removed`)
   }
 
-  /** A skill of the timeline was given another length: the hits it lands before the next one. */
+  /** The copy is the selected one then, to move or change it. */
+  function clone(at: number) {
+    const name = nameOf(steps[at].skill)
+    change(snapshot({ steps: cloneSkill(steps, at) }), `${name} cloned to step ${at + 2}`, at + 1)
+  }
+
+  /** A skill was given another length, in its bar or in the timeline: the hits it lands before the next one. */
   function changeHits(at: number, { hits, keeps }: StepEnd) {
-    const of = timeline?.steps.find((one) => one.at === at)?.hitsOf
+    const of = result?.steps[at].hits?.of
     const said = `${nameOf(steps[at].skill)} lands ${hits} of ${of} hits`
     change(snapshot({ steps: setHits(steps, at, keeps) }), said, at)
   }
@@ -751,6 +758,16 @@ export function BuilderPage({
     // A skill known by its number ends with what its tooltip says, and a full stop.
     return `${text}${text.endsWith('.') ? '' : '.'} Waits ${restart.toFixed(1)} s for the restart`
   }
+  /** The hits the step lands, and the other numbers it could; none where the data does not say. */
+  const hitsOf = (at: number) => {
+    const hits = result?.steps[at]?.hits
+    if (!hits || !data) return undefined
+    return {
+      landed: hits.times.length,
+      of: hits.of,
+      ends: stepEnds(at, result, steps, kept.loop, data),
+    }
+  }
   // An empty combo has its Checks too: which buffs are missing (decision 0063).
   const checks =
     data && skills
@@ -832,10 +849,9 @@ export function BuilderPage({
               : undefined
           }
           text={shownStep && shownAt !== undefined && skills ? shownText(shownAt) : undefined}
-          canEarlier={shownAt !== undefined && shownAt > 0}
-          canLater={shownAt !== undefined && shownAt < steps.length - 1}
-          onEarlier={() => selected !== undefined && move(selected, selected - 1)}
-          onLater={() => selected !== undefined && move(selected, selected + 1)}
+          hits={shownAt !== undefined ? hitsOf(shownAt) : undefined}
+          onHits={(end) => selected !== undefined && changeHits(selected, end)}
+          onClone={() => selected !== undefined && clone(selected)}
           onRemove={() => selected !== undefined && remove(selected)}
           drop={drag.state === 'none' ? undefined : drag.state === 'over-remove' ? 'over' : 'ready'}
           removeRef={removeRef}

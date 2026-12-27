@@ -187,9 +187,7 @@ export const BuildTheWorkedExample = meta.story({
     await expect(canvas.getByText('6.23 s')).toBeVisible()
 
     await userEvent.click(canvas.getByRole('button', { name: /^9\. Prime: Shadow Slash III/ }))
-    for (let i = 0; i < 5; i++) {
-      await userEvent.click(canvas.getByRole('button', { name: 'Earlier' }))
-    }
+    await userEvent.keyboard('{ArrowLeft>5/}')
     await expect(canvas.getByText('44,590')).toBeVisible()
     await expect(canvas.getByText('2.88 s')).toBeVisible()
     await expect(canvas.getByText('3 of 10')).toBeVisible()
@@ -303,8 +301,7 @@ export const LoopStartingUntimed = meta.story({
   play: async ({ canvas, userEvent }) => {
     // Any change writes the waits: Ninja Step moved later and back.
     await userEvent.click(canvas.getByRole('button', { name: /^1\. Ninja Step III/ }))
-    await userEvent.click(canvas.getByRole('button', { name: 'Later' }))
-    await userEvent.click(canvas.getByRole('button', { name: 'Earlier' }))
+    await userEvent.keyboard('{ArrowRight}{ArrowLeft}')
     await expect(canvas.getByText('A wait was added before the loop starts again.')).toBeVisible()
     await expect(
       canvas.getByRole('button', { name: 'Remove the wait before the loop starts again' }),
@@ -518,6 +515,41 @@ export const DragASkillInTheTimeline = meta.story({
     await expect(bar).toHaveAccessibleName(/2 of 2 hits$/)
     await expect(startsAt()).toBe(before)
     await expect(canvas.getByRole('button', { name: 'Undo' })).toBeDisabled()
+  },
+})
+
+/**
+ * The hits of the selected skill are chosen in its bar, with the timeline
+ * closed: Half Moon Slash lands 1 of its 2 before Halo. The timeline then
+ * shows the same.
+ */
+export const ChooseTheHitsOfASkill = DragASkillInTheTimeline.extend({
+  name: 'Choose the hits of a skill',
+  args: { timelineOpen: false },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: /^1\. Half Moon Slash/ }))
+    const hits = canvas.getByRole('combobox', { name: 'Hits' })
+    await expect(hits).toHaveTextContent('2 of 2')
+    await userEvent.click(hits)
+    await userEvent.click(canvas.getByRole('option', { name: /^1 of 2/ }))
+    await expect(hits).toHaveTextContent('1 of 2')
+    await userEvent.click(canvas.getByRole('button', { name: /^Timeline/ }))
+    await expect(canvas.getByRole('button', { name: /^Step 1, Half Moon Slash.*1 of 2 hits$/ })).toBeVisible()
+  },
+})
+
+/** Clone puts a copy right after the skill, selected, and one Undo takes it back. */
+export const CloneASkill = meta.story({
+  name: 'Clone a skill',
+  args: { initial: ninja(MOCK_5) },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: /^3\. Prime: Red Rain/ }))
+    await userEvent.click(canvas.getByRole('button', { name: 'Clone' }))
+    const copy = canvas.getByRole('button', { name: /^4\. Prime: Red Rain/ })
+    await expect(copy).toHaveAttribute('aria-pressed', 'true')
+    await expect(canvas.getByRole('button', { name: /^11\. Prime: Shuriken Malice IV/ })).toBeVisible()
+    await userEvent.click(canvas.getByRole('button', { name: 'Undo' }))
+    await expect(canvas.getByRole('button', { name: /^4\. Prime: Shuriken Flight IV/ })).toBeVisible()
   },
 })
 
