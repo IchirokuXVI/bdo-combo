@@ -43,7 +43,6 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Shai](#shai) | Go! out of One-Two-Three | draft, 2026-12-27 |
 | [Sorceress Awakening](#sorceress-awakening) | Shards of Darkness, Grim Reaper, Blades of Darkness | draft, 2026-12-27 |
 | [Maegu Awakening](#maegu-awakening) | Spiritforged, Twirling Crane | draft, 2026-12-27 |
-| [Striker Succession](#striker-succession) | Martial Spirit Shards, Prey Hunt | draft, 2026-12-27 |
 | [Dosa Succession](#dosa-succession) | Fog, Warriors of Fog | draft, 2026-12-27 |
 | [Berserker Awakening](#berserker-awakening) | Titan Syndrome | draft, 2026-12-27 |
 | [Scholar](#scholar) | alchemic circle | draft, 2026-12-27 |
@@ -67,6 +66,7 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Hashashin Succession](#hashashin-succession) | Sand Twisters, as in the Awakening | draft, 2026-12-27 |
 | [Wukong](#wukong) | Fighting Buddha, final versions, hair | draft, 2026-12-27 |
 | [Mystic Succession](#mystic-succession) | Martial Spirit Shards | draft, 2026-12-27 |
+| [Striker Succession](#striker-succession) | Martial Spirit Shards, Prey Hunt | draft, 2026-12-27 |
 
 ## Exceptions that hold in one style only
 
@@ -889,29 +889,6 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/maegu-awakeni
 
 **Check**, by the sheet's factor: Encore 5 x 2972 = 14 860% plain, 18 575% Spiritforged.
 
-## Striker Succession
-
-Status: draft, not accepted. Page: [mechanics.md](../docs/research/striker-succession/mechanics.md).
-
-**Rule**
-
-| | |
-|---|---|
-| Shards | as in [Mystic Awakening](#mystic-awakening): 3 at most |
-| 2481 Crouching Wolf with 3 shards | becomes Prey Hunt (2482), 30 s |
-| Prey Hunt | 5358 5898% for 4213% a hit, 5372 charged at once (6528% x3), 4042 4214% for 3571% a hit |
-| 5357 Prime: Roaring Tiger with 3 | does more, by an amount **not known** |
-
-**Simplification**: Prey Hunt is always on. One Crouching Wolf in each pass of less than 30 s keeps it, and combo C has it. This is our answer to question 35, from the files and a player; the owner can confirm it.
-
-**Data to add**: the versions of 5358, 5372 and 4042 under Prey Hunt.
-
-**At the start**: 3 shards and Prey Hunt.
-
-**Needs**: N7, N11.
-
-**Check**: 4042 counts 4214% a hit and not 3571%, 1.18 times as much.
-
 ## Dosa Succession
 
 Status: draft, not accepted. Page: [mechanics.md](../docs/research/dosa-succession/mechanics.md).
@@ -1400,6 +1377,29 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/mystic-succes
 **Needs**: N2, N3, N11, N12, N13.
 
 **Check**: Pansy's loop has 4 spenders with 2 or 3 skills before each: all strong, 2 x 27 112 + 34 274 + 28 162 = 116 660%. The app counts 5408 at its full 34 274% already, but 5404 and 5406 plain: 2 x 12 518 + 34 274 + 12 452 = 71 762%, so it is 44 898% short for one loop.
+
+## Striker Succession
+
+Status: draft, not accepted. Page: [mechanics.md](../docs/research/striker-succession/mechanics.md).
+
+**Rule**
+
+| | |
+|---|---|
+| Shards | as in [Mystic Awakening](#mystic-awakening): 3 at most |
+| 2481 Crouching Wolf with 3 shards | becomes Prey Hunt (2482), 30 s |
+| Prey Hunt | 5358 5898% for 4213% a hit, 5372 charged at once (6528% x3), 4042 4214% for 3571% a hit |
+| 5357 Prime: Roaring Tiger with 3 | does more, by an amount **not known** |
+
+**Simplification**: Prey Hunt is always on. One Crouching Wolf in each pass of less than 30 s keeps it, and combo C has it. This is our answer to question 35, from the files and a player; the owner can confirm it.
+
+**Data to add**: the version of 4042 under Prey Hunt (4214% a hit). The app counts those of 5358 and 5372 already.
+
+**At the start**: 3 shards and Prey Hunt.
+
+**Needs**: N7, N11.
+
+**Check**: 4042 counts 4214% a hit and not 3571%, 1.18 times as much.
 
 ## Open questions
 
