@@ -184,6 +184,7 @@ Every video, used or waiting, with its creator's channel: [`videos.md`](videos.m
 | S167 | "a PvE combo of witch-awakening" | bdo31 | Published 2025-04-03; read 2026-12-27 | E | https://www.youtube.com/watch?v=pjjwkuQo05I | A short combo of witch-awakening in keys. Description and transcript where there is one; footage not watched |
 | S168 | "BDO Witch Awakening PVE Combo UPDATED NEW August 2026" | Gaming With Bubbles | Published 2026-09-12; read 2026-12-27 | E | https://www.youtube.com/watch?v=7sNaR7HJFhk | A loop of witch-awakening. Description and transcript where there is one; footage not watched |
 | S169 | "Succession Maegu PvE Guide September 2026" | Kthulupwns85 | Published 2026-09-16; read 2026-12-27 | E | https://www.youtube.com/watch?v=tlqEGZnXSzs | What the double is for, and a combo of maegu-succession. Description and transcript where there is one; footage not watched |
+| S170 | "Awakening Guardian PVE Combo Guide 2026 | Skill Cancels & Infinite Combo | Black Desert Online" | NotEfficient | Published 2026-04-29; read 2026-12-27 | E | https://www.youtube.com/watch?v=-0ZZBLCOHzU | The cancels of guardian-awakening, which skills are slow after which, and what her critical rate reaches. Description and transcript where there is one; footage not watched |
 
 ## Opened and not used
 

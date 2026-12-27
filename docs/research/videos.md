@@ -126,6 +126,7 @@ so each one stays here, also after its numbers are replaced. The source ids are 
 | bdo31 | <https://www.youtube.com/@31bdo> | [a PvE combo of witch-awakening](https://www.youtube.com/watch?v=pjjwkuQo05I) (S167) | 2025-04-03 | A short combo of witch-awakening in keys | `witch-awakening/mechanics.md` |
 | Gaming With Bubbles | <https://www.youtube.com/@BubblesGaming101> | [BDO Witch Awakening PVE Combo UPDATED NEW August 2026](https://www.youtube.com/watch?v=7sNaR7HJFhk) (S168) | 2026-09-12 | A loop of witch-awakening | `witch-awakening/mechanics.md` |
 | Kthulupwns85 | <https://www.youtube.com/@Kthulupwns85> | [Succession Maegu PvE Guide September 2026](https://www.youtube.com/watch?v=tlqEGZnXSzs) (S169) | 2026-09-16 | What the double is for, and a combo of maegu-succession | `maegu-succession/mechanics.md` |
+| NotEfficient | <https://www.youtube.com/@NotEfficient> | [Awakening Guardian PVE Combo Guide 2026 | Skill Cancels & Infinite Combo | Black Desert Online](https://www.youtube.com/watch?v=-0ZZBLCOHzU) (S170) | 2026-04-29 | The cancels of guardian-awakening, which skills are slow after which, and what her critical rate reaches | `guardian-awakening/mechanics.md` |
 
 ## To analyze
 

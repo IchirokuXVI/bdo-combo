@@ -87,6 +87,7 @@ The first pass of the night of 2026-12-27, one row for each spec, in the order i
 | Drakania Awakening | done | S71, S145, S163, S164, files | why 7048 counts twice the damage of the sheet; how many hits of 7040 reach one enemy (question 41). |
 | Witch Awakening | done | S71, S166, S167, S168, files | how often a Keeper's own attacks come: 2206 with each Voltaic Pulse by the sheet, the others unknown. |
 | Maegu Succession | done | S71, S169, files | nothing for the mechanic. |
+| Guardian Awakening | done | S112, S113, S170, files | nothing for the mechanic. 5174 Flow: Suppress after 5164 Searing Fang is a way our data does not have (combo A). |
 
 ## The first six
 
