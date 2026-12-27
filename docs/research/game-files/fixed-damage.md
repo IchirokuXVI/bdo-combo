@@ -75,14 +75,13 @@ All `unverified`.
 |---|---|---|
 | Grabs count 0 | about 25, such as 5062 Absolute: Chokeslam, 9679 Gallows Grip | their attack comes only once an enemy is caught; the files cannot say when a monster is |
 | Need a state, a resource or a buff | 9139 To the Gallows, 1356 Shard Explosion, 3230 and 3231 Absolute: Charged Stub Arrow, among others | class mechanics, not part of this work |
-| 3131 Absolute: Meteor Shower counts 0 | Witch and Wizard Awakening | the files have 3 attacks of the first line, the tooltip 2, so the way is refused |
 | 4950 Prime: Blizzard: Storm | Witch and Wizard Succession | the second line (3223%) has no attack that was found, so Witch counts 43 506% and Wizard 101 520% |
 | 4909 Prime: Blooming Nether Flower, 49 815% | Lahn Succession | the sheet has 85 167%, which adds up both ways of ending it |
 | 2189 Fissure Wave, 26 052% | Witch Awakening | 3 attacks were found for 4 hits; they share the damage |
 | Musa's blades count 4 hits | 2007, 2023, 2025, 2026 | the sheet counts 3 |
 | Flows whose hits do not fit the tooltip | 2551, 2761, 2832, 5806, 6826, 7045 | the attacks found are more or fewer than "damage x N" |
 | A state's higher percentage | 7341 Flow: Foxflare Encore, Spiritforged | the files have it, the tooltip of the flow does not: 14 860% is the plain one (sheet 14 860 and 18 575) |
-| No start in the data | 9966, 3915, 2274, 8769, 6978, 5063, 2672, 5932, 3859, 4204, 1790, 4604, 1209, 2481, 5368 | buffs, moves and "Succession:" forms, with no attack of their own |
+| No start in the data | 9966, 3915, 2274, 8769, 6978, 2672, 5932, 3859, 1790, 4604, 1209, 2481, 5368 | buffs, moves and "Succession:" forms, with no attack of their own |
 | 3302 Absolute: Pendulum Kick II is not in Lahn Succession's list | Lahn Succession | joined to its base by name; a different cause |
 
 ## To record in the game
@@ -98,7 +97,6 @@ One use on a scarecrow, with the hits visible, answers each.
 | 2007 Crosscut (Musa Awakening) | 3 or 4 blades on one enemy? |
 | 2189 Fissure Wave with a Keeper out (Witch Awakening) | 3 or 4 hits, and of what size? |
 | 4978 Prime: Multiple Magic Arrows (Witch Succession) | 2 hits on one enemy, near and far? |
-| 3131 Absolute: Meteor Shower (Witch or Wizard Awakening) | how many hits before the fall, and in it? |
 | 2551 Combo: Hurricane (Striker), 2761 Scissor Kick (Mystic), 2832 Absolute: Charge Counter (Warrior), 5806 Mauling Star (Nova) | how many hits? |
 
 ## Second round, 2026-12-26
@@ -132,7 +130,36 @@ Looked at and left as they are:
 
 | skill | why |
 |---|---|
-| 5063 Flow: Black Blood Eruption (Guardian) | nothing in the class's file starts it: no way in, no piece, no attack |
 | 785 Flow: Sharp Counter (Valkyrie Succession) | only the older Just Counters lead to it; Prime: Just Counter does not. In Awakening it counts 2 hits, as before |
 | 2481 Crouching Wolf (Striker) | the explosion is 2482, and it needs Martial Spirits: class mechanics |
 | 5971 Prime: Icy Prison, 5990 Command: Opening (Nova) | the damage is that of a summon that must be out: class mechanics |
+
+## Second round, 2026-12-27
+
+Figures of the most one use counts, by `combo_compare.mjs` `list`, before and after. All 56 data files were built again; no skill
+outside this table changed its damage or its critical hit rate.
+
+| skill | before, % | now, % | cause | checked against |
+|---|---|---|---|---|
+| Nova Awakening 5910 Accel: Royal Fencing: Fleche | 4 125 | 37 125 | a "max N hits" was lost where the attacks have another skill's number | S71 |
+| Nova Awakening 5911 Accel: Royal Fencing: Remise | 22 221 | 37 035 | the same | S71 |
+| Nova Awakening 5917 Accel: Star's Ring | 5 690 | 11 380 | the same | tooltip and files |
+| Guardian Succession 5204 Prime: Black Blood Circle | 22 112 | 33 168 | the lines were in the tooltip's order. Line 2 is the charge, 2 attacks in each of 7 rounds, the "max 14 hits" of 1216%. Let go at once it does 3 x 11056%; into 5063 it takes 1.48 s, the sheet 1.42 s | S71 |
+| Scholar 8158 Infinite Power | 31 594 | 23 936 | the same rule: a charge that hits by itself is let go when that does the most for its time | S71 |
+| Guardian Succession 5063 Flow: Black Blood Eruption | none | 33 168 | "Inflicts Black Blood Circle's damage" was not read as another skill's damage | S71 |
+| Guardian Awakening 5063 | none | 7 410 | the same: 3 x 2470% | tooltip and files |
+| Hashashin 5598 and 5667 Aal's Breath | 9 600 | 22 080 | the least level was counted; five twisters in one place always make the large one, 12 x 1840% | the owner; S71 |
+| Wizard Awakening 2245 Bolide of Destruction | 20 404 | 22 942 | the part that comes while a Keeper is out is an event that asks for the Keeper's buff | S71 |
+| Witch Awakening 3131 Absolute: Meteor Shower | 0 | 12 260 | the files have 3 and 1 attacks where the tooltip says 2 and 2, so the way was refused; the sum of the hits decides now | tooltip |
+| Shai 4204 Go! | none | 59 355 | it starts with a key pressed during 3866, and the way names 3866 as the skill used | S71; Frame Atlas |
+| Sorceress Succession 1500 Ultimate: Shadow Eruption | 2 484 | 10 036 | only its Succession form's tooltip (4604) says that it does the damage of 4568: 2 x 5018% without a shard | tooltip and files |
+| Dark Knight Succession 3084 Absolute: Flow: Ravage Rake | 6 070 | 16 304 | the same (form 2274): 4 x 4076% | S71 |
+| Berserker Succession 389 Ultimate: Frenzied Destroyer | 9 804 | 33 732 | the same (form 1813): 6 x 5622% | S71 |
+| Ranger Succession 4193 Prime: Razor Wind | 81 085 | 92 521 | 12 of the 13 shots fire a second Spirit Arrow under a hidden number, 4119, with no damage in the files. The 953% is the class sheet's ([decision 0076](../../../specs/decisions/0076-figures-only-a-class-sheet-has.md)) | S71 only |
+
+Critical hit rate: "Applies all of Shield Charge's effects" on a line of its own now gives that skill's critical hit rate too, as
+"damage and all effects" did. Warrior 1000, 1330 and 2832: 0 to +100% (1330 in Succession +200%); Berserker 368: 0 to +25% in Awakening and
++100% in Succession. 1500 and 3084 have none now: the tooltips of their Succession forms list none, though their own did, `unverified` in the game.
+
+Known gap: Go! comes only out of One-Two-Three, but the app lets any skill be the first of a combo, so a combo of Shai may
+start with Go!. N14 of [`class-mechanics.md`](../../../specs/class-mechanics.md) (`proposed`) is the rule against it.

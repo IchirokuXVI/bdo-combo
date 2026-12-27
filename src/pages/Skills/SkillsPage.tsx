@@ -34,9 +34,8 @@ export type SkillsPageProps = {
   hrefOf: (no?: string) => string
   /** The column of the skill, to scroll to. */
   skillRef?: Ref<HTMLDivElement>
-  /** How many changes there are over all classes, and the address of their page. */
-  changes: number
-  changesHref: string
+  /** The address of the page with every value that is not from the game's files. */
+  sourcesHref: string
 }
 
 /**
@@ -54,8 +53,7 @@ export function SkillsPage({
   iconOf,
   hrefOf,
   skillRef,
-  changes,
-  changesHref,
+  sourcesHref,
 }: SkillsPageProps) {
   // Kept from skill to skill.
   const [speed, setSpeed] = useState(0)
@@ -82,11 +80,9 @@ export function SkillsPage({
           title="Skills"
           emblem={emblem}
           actions={
-            changes > 0 && (
-              <a className={styles.button} href={changesHref}>
-                See our {changes === 1 ? '1 change' : `${changes} changes`}
-              </a>
-            )
+            <a className={styles.button} href={sourcesHref}>
+              Values from other sources
+            </a>
           }
           fields={
             <ClassField

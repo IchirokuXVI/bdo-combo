@@ -17,6 +17,7 @@ It checks the skills that take add-ons (addon_skills.py writes it):
 It checks our own values over the game's files, and what is written from them
 (game_skills_build.py writes it):
   docs/research/game-files/overrides.json
+  docs/research/damage/sheet-figures.json
   docs/research/<class-spec>/game-skills.json
 Shapes: specs/research-data-files.md.
 
@@ -49,6 +50,7 @@ In a script:
 """
 import json
 import os
+import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -445,6 +447,9 @@ def monster_hp_problems():
         where = f"{at}: {m['zone']}, {m['name']}"
         if not m.get('one') or not m['hp'] > 0:
             out.append(f'{where}: needs one, and an hp over 0')
+        # The page "Other sources" of the app shows them. A test in the game: "user, <date>".
+        if not m.get('sources') or not all(re.match(r'^(https://\S+, by .+|user), \d{4}-\d\d-\d\d$', s) for s in m['sources']):
+            out.append(f'{where}: needs sources, each "<link>, by <creator>, <date>" or "user, <date>"')
         if (m['zone'], m['name']) in seen:
             out.append(f'{where}: there twice')
         seen.add((m['zone'], m['name']))
@@ -660,10 +665,10 @@ def _texts(value):
 
 
 def game_skill_problems():
-    """Problems in overrides.json and in every game-skills.json (fields: specs/research-data-files.md)."""
+    """Problems in overrides.json, in sheet-figures.json and in every game-skills.json (fields: specs/research-data-files.md)."""
     sys.dont_write_bytecode = True  # a check leaves no file behind
     import game_skills_build as build
-    out = build.override_problems()
+    out = build.override_problems() + build.sheet_problems()
     if out:
         return out  # the files below are written from it
     out = build.stale()
@@ -727,6 +732,10 @@ def game_skill_problems():
                 out += _route_problems(wr, route, s, skills)
             if 'form' in s and not (type(s['form'].get('no')) is int and isinstance(s['form'].get('name'), str) and isinstance(s['form'].get('damage'), list)):
                 out.append(f'{w}: form needs no, name and damage')
+            for f in s.get('sheet', []):
+                if set(f) != {'game', 'damage', 'what', 'why', 'source'} or not all(isinstance(f[k], str) and f[k] for k in ('what', 'why', 'source')) or not all(
+                        isinstance(f[k], list) and all(isinstance(h, list) and len(h) == 2 and _num(h[0]) and _num(h[1]) for h in f[k]) for k in ('game', 'damage')):
+                    out.append(f'{w}: a sheet entry is game and damage (lists of [percent, count]), what, why and source')
             for c in s.get('changed', []):
                 if set(c) != {'field', 'game', 'kind', 'why', 'source'} or c['field'] not in s or c['kind'] not in ('set', 'fill') or (
                         c['kind'] == 'fill' and c['game'] is not None) or not all(isinstance(c[k], str) and c[k] for k in ('why', 'source')):

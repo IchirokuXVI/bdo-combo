@@ -105,7 +105,7 @@ For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game
 
 **C**, Borsty, S177, keys matched by us: 5440 Prime: Predatory Hunt, 5421 Prime: Frenzied Destroyer, 389 Ultimate: Frenzied Destroyer, 5429 Prime: Beastly Wind Slash, 5425 Prime: Fierce Strike (4 hits), 5443 Prime: Ancient Wave, 5438 Prime: Tackling Rock (2), 5444 Prime: Devastation, 1392 Time to Rock, 121 Quaking Fury, 5432 Prime: Raging Thunder.
 
-The combos of this page scored again with the app of 2026-12-27: A 14.92 s, 50 980 %/s (1 break); B 43.44 s, 53 361 %/s (1 break); Ours 14.21 s, 84 211 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
+The combos of this page scored again with the app of 2026-12-27: A 14.92 s, 52 520 %/s (1 break); B 43.44 s, 54 196 %/s (1 break); Ours 14.21 s, 84 211 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
 
 Missing: nothing for the damage: 5432 is 15 x 7069 + 2 x 3595 = 113 225%, as the app has it. The reset of 5441 was not found in the files.
 

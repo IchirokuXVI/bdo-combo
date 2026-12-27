@@ -108,7 +108,7 @@ For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game
 
 The combos of this page scored again with the app of 2026-12-27: A 11.09 s, 62 076 %/s; B 10.87 s, 60 031 %/s; Ours 10.41 s, 68 865 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
 
-Missing: nothing to ask. 5598 counts 9600% in the app (one small twister, 12 hits) for 22 080%.
+Missing: nothing to ask. 5598 counts 22 080% in the app, the large twister.
 
 ## Open questions
 

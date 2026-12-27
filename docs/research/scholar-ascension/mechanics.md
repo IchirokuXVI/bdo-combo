@@ -49,7 +49,7 @@ Both are from the class sheet (S71), whose author took A from an older sheet and
 
 **C**: 8027 Absolute: One Small Step, 8035 Absolute: Hammer in the Knee, 8174 Flow: Golden Blockade V, 8023 Absolute: Hammer Punch, 8019 Absolute: Drop Kick, 8141 Flow: Golden Vines V, 8154 Hammer Smash IV, 8077 Absolute: Hammer Throw, 8190 Flow: Golden Skyfall V, 8165 Hammerfall III, 8162 Hammer Spin IV, 8071 Absolute: Potential Energy, 8147 Flow: Golden Thunder, 8035 Absolute: Hammer in the Knee, 8174 Flow: Golden Blockade V.
 
-**Ours**, the best of the generator at 10 s, "Most damage", default Parameters: 8141 Flow: Golden Vines V, 8023 Absolute: Hammer Punch, 8031 Absolute: Gravity Anchor, 8158 Infinite Power IV, 8065 Absolute: Attraction, 8077 Absolute: Hammer Throw, 8190 Flow: Golden Skyfall V, 8165 Hammerfall III, 8023 Absolute: Hammer Punch, 8019 Absolute: Drop Kick, 8141 Flow: Golden Vines V, 8015 Absolute: Hammer Strike, 8040 Absolute: Gravity Field. 9.83 s, 754 517% damage, 76 786 %/s (the same steps scored again on 2026-12-27).
+**Ours**, the best of the generator at 10 s, "Most damage", default Parameters: 8141 Flow: Golden Vines V, 8023 Absolute: Hammer Punch, 8031 Absolute: Gravity Anchor, 8158 Infinite Power IV, 8065 Absolute: Attraction, 8077 Absolute: Hammer Throw, 8190 Flow: Golden Skyfall V, 8165 Hammerfall III, 8023 Absolute: Hammer Punch, 8019 Absolute: Drop Kick, 8141 Flow: Golden Vines V, 8015 Absolute: Hammer Strike, 8040 Absolute: Gravity Field. 9.25 s, 783 035% damage, 84 648 %/s (the same steps scored again on 2026-12-27).
 
 ## Differences
 
@@ -60,7 +60,7 @@ Both are from the class sheet (S71), whose author took A from an older sheet and
 | 8147 Flow: Golden Thunder, row "Golden Thunder (30% Bonus)": sheet 19 298%, ours 19 298% | none any more | put right since the page was written (#118 to #128) |
 | 8040 Absolute: Gravity Field, row "Gravity Field": sheet 26 500%, ours 26 500% | none any more | put right since the page was written (#118 to #128) |
 | A, time of a step: 4 of 5 within 10%; most apart: Gravity Field (sheet 1.03 s, ours 0.56 s) | `not known` | The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 0 of the 1. All are in the table of times of the overview |
-| 8158 Infinite Power IV, row "Infinite Power (after skills)": sheet 23 936%, ours 31 594% | `cut short` | the sheet counts 2 of 2 hits of 11968%: its row leaves the skill early |
+| 8158 Infinite Power IV, row "Infinite Power (after skills)": sheet 23 936%, ours 23 936% | none any more | put right on 2026-12-27 |
 | B, time of a step: 2 of 5 within 10%; most apart: Hammer Spin (sheet 1.48 s, ours 3.41 s), Hammer Smash (sheet 1.72 s, ours 1.53 s), Hammer Punch (sheet 0.35 s, ours 0.39 s) | `not known` | The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 2 of the 3. All are in the table of times of the overview |
 | C, time of a step: 3 of 6 within 10%; most apart: One Small Step (sheet 0.73 s, ours 1.12 s), Hammer Spin (sheet 1.48 s, ours 1.74 s), Hammer Smash (sheet 1.72 s, ours 1.50 s) | `not known` | the order is `unverified`, and our time of a step depends on the next skill. The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 2 of the 3. All are in the table of times of the overview |
 
@@ -81,7 +81,7 @@ For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game
 
 **D**, Borsty, S208, in keys: E, W+E, F (held for 2 skills), Shift+LMB, Shift+F, Space, S+RMB (held for 2), Shift+RMB, Shift+C.
 
-The combos of this page scored again with the app of 2026-12-27: A 11.02 s, 73 963 %/s; B 14.22 s, 79 912 %/s; C 15.10 s, 75 385 %/s; Ours 9.83 s, 76 786 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
+The combos of this page scored again with the app of 2026-12-27: A 11.02 s, 73 963 %/s; B 14.22 s, 79 912 %/s; C 15.10 s, 75 385 %/s; Ours 9.25 s, 84 648 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
 
 Missing: nothing that changes a combo.
 

@@ -5,7 +5,7 @@ import { BrowseRoute } from './pages/Browse/BrowseRoute.tsx'
 import { BuilderRoute } from './pages/Builder/BuilderRoute.tsx'
 import { ComboRoute, SavedRoute } from './pages/Combo/ComboRoute.tsx'
 import { LibraryRoute } from './pages/Library/LibraryRoute.tsx'
-import { OurChangesRoute, SkillsRoute } from './pages/Skills/SkillsRoute.tsx'
+import { OtherSourcesRoute, SkillsRoute } from './pages/Skills/SkillsRoute.tsx'
 import { ScreenshotContext } from './components/Screenshot/screenshotContext.ts'
 import { startScreenshot, useScreenshot } from './data/screenshot.ts'
 import { startFound } from './data/foundCharacters.ts'
@@ -102,7 +102,9 @@ export default function App() {
           <Route path="generator" element={null} />
         </Route>
         <Route path="/skills" element={<SkillsRoute />} />
-        <Route path="/skills/changes" element={<OurChangesRoute />} />
+        <Route path="/skills/other-sources" element={<OtherSourcesRoute />} />
+        {/* The address until 2026-12-27. */}
+        <Route path="/skills/changes" element={<Navigate to="/skills/other-sources" replace />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </ScreenshotContext>

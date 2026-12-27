@@ -30,7 +30,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 708 the same; 0 only in the game, 1 only in ours |
 | key lines | 213 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 32 in both; 4 only here, 31 only in ours |
-| hits against the tooltip | 21 same; 13 same, with a key held or pressed; 3 same, with every max used; 1 each tooltip line alone; 1 same, line by line, over all its pieces; 1 not explained |
+| hits against the tooltip | 21 same; 12 same, with a key held or pressed; 3 same, with every max used; 1 within the tooltip's max; 1 each tooltip line alone; 1 same, line by line, over all its pieces; 1 not explained |
 | the time rule against the lengths stored in the class's file | 4186 of 4192 directly, 4 more when counted in steps of 1/100 s; 70 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 362 of 143029: word 216 256, word 11 101, kind 21 5 |
 
@@ -106,7 +106,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 |---|---|---|---|---|---|
 | 121 | Quaking Fury | 8 | 7533% x2 | same | 207 |
 | 368 | Flow: Windstorm | 6 | 8089% x2 | same | 136 |
-| 389 | Ultimate: Frenzied Destroyer | 6 | 2143% x2, 2759% x2 | same, with a key held or pressed | 183 |
+| 389 | Ultimate: Frenzied Destroyer | 6 | 5622% x6 | within the tooltip's max | 183 |
 | 1294 | Shake Off IV | 3 | 654% x1 | same | 75, 69, 59 |
 | 1392 | Time to Rock | 10 | 8136% x2 | same | 187, 172 |
 | 1822 | Buster Training V | 0 | 962% x1, 962% x1 | each tooltip line alone | 102, 96 |

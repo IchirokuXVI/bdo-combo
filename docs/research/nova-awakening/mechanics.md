@@ -59,16 +59,16 @@ Both are from the class sheet (S71), by its author. Both are all in Accel. No se
 
 **B**: 5914 Accel: Star's Call, 7401 Accel: Frozen Ring, 5912 Accel: Swooping Ring, 5913 Royal Fencing: Lunge, 5913 Royal Fencing: Lunge, 5907 Starfall III, 5911 Accel: Royal Fencing: Remise, 5921 Royal Fencing: Riposte, 6469 Brutal Ring, 5881 Slicing Ring, 5910 Accel: Royal Fencing: Fleche.
 
-**Ours**, the best of the generator at 5 s, "Most damage", default Parameters: 5904 Royal Fencing: Fleche III, 5913 Royal Fencing: Lunge, 5907 Starfall III, 5921 Royal Fencing: Riposte, 5901 Royal Fencing: Remise III, 5894 Comet IV, 5912 Accel: Swooping Ring, 5911 Accel: Royal Fencing: Remise, 7401 Accel: Frozen Ring. 6.42 s, 529 668% damage, 82 493 %/s (the same steps scored again on 2026-12-27).
+**Ours**, the best of the generator at 5 s, "Most damage", default Parameters: 5904 Royal Fencing: Fleche III, 5913 Royal Fencing: Lunge, 5907 Starfall III, 5921 Royal Fencing: Riposte, 5901 Royal Fencing: Remise III, 5894 Comet IV, 5912 Accel: Swooping Ring, 5911 Accel: Royal Fencing: Remise, 7401 Accel: Frozen Ring. 6.42 s, 577 833% damage, 89 995 %/s (the same steps scored again on 2026-12-27).
 
 ## Differences
 
 | what | reason | what was checked |
 |---|---|---|
 | B, 5913 Royal Fencing: Lunge: cannot follow Royal Fencing: Lunge (exit); put a wait before it | `our data` | the row is there twice, for the two attacks of a player who uses it again; our order has nothing between them |
-| 5911 Accel: Royal Fencing: Remise, row "Accel: Remise": sheet 37 035%, ours 22 221% | `our data` | the sheet counts 3 hits of 7407% (at most 3), 2 hits of 7407%; the app has fewer hits |
+| 5911 Accel: Royal Fencing: Remise, row "Accel: Remise": sheet 37 035%, ours 37 035% | none any more | put right on 2026-12-27 |
 | A, time of a step: 1 of 7 within 10%; most apart: Riposte (Cancel) (sheet 0.32 s, ours 1.10 s), Accel: Remise (sheet 1.12 s, ours 0.66 s), Accel: Frozen Ring (sheet 1.15 s, ours 1.27 s), Accel: Star's Call (sheet 0.77 s, ours 0.86 s) | `not known` | The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 4 of the 6. All are in the table of times of the overview |
-| 5910 Accel: Royal Fencing: Fleche, row "Accel: Fleche": sheet 37 125%, ours 4 125% | `our data` | the sheet counts 9 hits of 4125% (at most 9); the app has fewer hits |
+| 5910 Accel: Royal Fencing: Fleche, row "Accel: Fleche": sheet 37 125%, ours 37 125% | none any more | put right on 2026-12-27 |
 | B, time of a step: 3 of 11 within 10%; most apart: Accel: Fleche (sheet 1.53 s, ours 3.21 s), Lunge (sheet 0.25 s, ours 1.64 s), Accel: Remise (sheet 1.12 s, ours 0.66 s), Accel: Frozen Ring (sheet 1.15 s, ours 1.27 s) | `not known` | The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 6 of the 8. All are in the table of times of the overview |
 | 5914 Accel: Star's Call: in both combos, in none of our three | `our search` | it hits in our engine (cooldown 8 s, 21 664% a use), and our three combos leave it out: the search ranks others higher |
 
@@ -96,7 +96,7 @@ For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game
 
 **C**, Borsty, S189, names by the player: Accel: Swooping Ring, Accel: Fleche, Lunge, Starfall, Accel: Remise, Riposte, Accel: Twisted Orbit, Accel: Star's Call, Accel: Frozen Ring, Frozen Ring, Brutal Ring, Slicing Ring. The plain Frozen Ring near the end is where Accel ends, or a second name for the same key: `unverified`.
 
-The combos of this page scored again with the app of 2026-12-27: A 5.95 s, 71 671 %/s; B 15.02 s, 40 985 %/s (1 break); Ours 6.42 s, 82 493 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
+The combos of this page scored again with the app of 2026-12-27: A 5.95 s, 79 201 %/s; B 15.02 s, 50 611 %/s (1 break); Ours 6.42 s, 89 995 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
 
 Missing: whether a hit on 10 enemies gives Star's Breath once or 10 times. It decides whether Accel is always on (question 44).
 
@@ -114,7 +114,7 @@ players, not tested by us.
 | 5894 Comet and 5913 Lunge make 5880 Break Orbit ready again | official | S231, 2025-12-11 |
 | 5901 Remise plain has a second set of attacks: 24 508% where the app has 12 254% | files; sheet | [class-data-figures.md](../class-data-figures.md) |
 
-**In the app**: it mixes Accel and plain versions in one combo, which nobody can play, and leaves out 8 hits of 5910 and 2 of 5911. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+**In the app**: it mixes Accel and plain versions in one combo, which nobody can play. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
 
 Still missing: nothing that keeps it from being built.
 

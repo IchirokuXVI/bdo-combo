@@ -293,6 +293,14 @@
   height: var(--icon-control);
 }
 
+.source {
+  display: block;
+}
+
+.date {
+  white-space: nowrap;
+}
+
 .detail {
   display: block;
   color: var(--color-quiet-text);
