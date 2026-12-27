@@ -122,6 +122,25 @@ The combos of this page scored again with the app of 2026-12-27: A 9.83 s, 57 49
 
 Missing: how much magic Overcharge needs (its tooltip gives no number), and which ammo each figure of our data is for: 63 096% against 10 033% for Bulletstorm shows that lines of several versions are added together.
 
+## Third look, 2026-12-27
+
+The class sheets with their formulas and notes (S71), the official patch notes (S231), BDO Class Hub (S232) and guides. "Sheet" and "player" are claims of
+players, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| Regular against Marni: Bulletstorm 5258 / 4775% x12, Perfect Storm 5684 / 4952% x12, Run 'N Gun 3734 / 3361% x8, Hell's Spread 5075% x6 / 6902% x4 | sheet; official | S71, by Ucazean and Truth758; the same as S231, 2026-06-25 |
+| Regular does the most on one enemy; Marni is for pulling and packs. The best combo of the sheet stays on Regular | player; sheet | S232; S71 |
+| 8990 Switch 'N Load takes 10 s off the cooldown of the skill before it, which is all of it | sheet; Frame Atlas | S71; S28 |
+| 9043 Gunslinger's Standoff: All AP +10, +26, +40, kept up by resets | sheet | S71 |
+| The shotgun's hits lower All DP by 30 | sheet | S71 |
+
+**D**, YamBiYam, S262, 2026-08-29, for one strong enemy, keys: RMB, Shift + RMB, S + LMB, S + F, Shift + X, W + F, Shift + F, F or C. For packs: RMB, Shift + RMB, F, Shift + F, F.
+
+**In the app**: a combo can be made, but one with both ammunitions mixed, and never with the same strong skill twice. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+
+Still missing: nothing that keeps it from being built.
+
 ## Open questions
 
 - Which kind of ammo our data took for each skill. The sheet's combos A and B are for Regular Ammo by their names; for A it is `unverified`.

@@ -52,6 +52,8 @@ because of a state. That is what most rows below come down to.
 | Mystic Awakening | Shards: 2802, 2790 and 2786 | partly | the shard line in the data | always there in a normal rotation |
 |  | Crouching Wolf needs 3 shards for its speed buff | no | N2, N3, or count it as always so | 30 s, once in each pass (S232, S255, S256) |
 |  | Four skills stronger with 3 shards | no | N2 | amount not known; not in any combo read |
+| Deadeye | Two ammunitions | no | N8, N12 | each skill's two lines (S71, S231) |
+|  | Switch 'N Load makes the last skill ready again | no | N19 | which seven skills, and that it must come straight after |
 <!-- rows -->
 
 ## What is missing, the most asked for first
