@@ -115,6 +115,7 @@ The first pass of the night of 2026-12-27, one row for each spec, in the order i
 | Wukong | done | the owner, files, S206 | which final versions exclude each other. Our best combo mixes rank III and final versions, which one player cannot have. |
 | Dosa Succession | done | the owner, files, S109 | nothing that changes damage in a loop. |
 | Hashashin Awakening | done | the owner, files, S207 | nothing to ask. 5598 counts 2640% in the app for 22 080%. |
+| Berserker Awakening | done | files, S139 | nothing. Combo A has two steps that the app does not let follow (1849 after 1829, 1848 after 2739). |
 
 ## The first six
 

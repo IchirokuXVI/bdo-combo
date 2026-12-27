@@ -52,6 +52,7 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Wukong](#wukong) | Fighting Buddha, final versions, hair | draft, 2026-12-27 |
 | [Dosa Succession](#dosa-succession) | Fog, Warriors of Fog | draft, 2026-12-27 |
 | [Hashashin Awakening](#hashashin-awakening) | Sand Twisters | draft, 2026-12-27 |
+| [Berserker Awakening](#berserker-awakening) | Titan Syndrome | draft, 2026-12-27 |
 
 ## Exceptions that hold in one style only
 
@@ -1077,6 +1078,22 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/hashashin-awa
 **Needs**: N1, N2.
 
 **Check**: 12 x 1840 = 22 080%; 12 x 800 = 9600%.
+
+## Berserker Awakening
+
+Status: draft, not accepted. Page: [mechanics.md](../docs/research/berserker-awakening/mechanics.md).
+
+**Rule**: Titan Syndrome (1844) is the class buff, 30 s of 180: Melee AP +35, 1843 charged at once, 1853 loses nothing on cooldown.
+
+**Simplification**: left out, as the class buffs of 180 s of other classes. The app takes the charged line of 1843 already.
+
+**Data to add**: none.
+
+**At the start**: nothing.
+
+**Needs**: none of its own.
+
+**Check**: no combo of the page changes.
 
 ## Open questions
 
