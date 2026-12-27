@@ -33,7 +33,7 @@ Both are from the class sheet (S71), by its author. The sheet has two more (rows
 
 **B**: 1885 Breezy Blade III, 1893 Flow: Rushing Wind, 1860 Wailing Wind IV, 1861 Flow: Tempest, 2737 Squall Shot, 1895 Binding Arrow, 1897 Regeneration, 6758 Guardian Wind, 6451 Wind Blade, 1892 Nature's Tremble III, 1882 Elven Rage IV, 1896 Flow: Disillusion, 1878 Cold Blade IV, 1885 Breezy Blade III, 1893 Flow: Rushing Wind, 1889 Vine Knot, 1888 Waltz of Wind III.
 
-**Ours**, the best of the generator at 6 s, "Most damage", default Parameters: 1893 Flow: Rushing Wind, 1860 Wailing Wind IV, 1861 Flow: Tempest, 1897 Regeneration, 6758 Guardian Wind, 1878 Cold Blade IV, 6451 Wind Blade, 1892 Nature's Tremble III, 1882 Elven Rage IV, 1896 Flow: Disillusion, 2737 Squall Shot. 5.70 s, 622 569% damage, 109 222 %/s (the same steps scored again on 2026-12-27).
+**Ours**, the best of the generator at 6 s, "Most damage", default Parameters: 1893 Flow: Rushing Wind, 1860 Wailing Wind IV, 1861 Flow: Tempest, 1897 Regeneration, 6758 Guardian Wind, 1878 Cold Blade IV, 6451 Wind Blade, 1892 Nature's Tremble III, 1882 Elven Rage IV, 1896 Flow: Disillusion, 2737 Squall Shot. 5.70 s, 622 569% damage, 109 222 %/s (the same steps scored again on 2026-12-27) (the same steps scored again on 2026-12-27).
 
 ## Differences
 
@@ -61,6 +61,7 @@ For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game
 
 | what | how sure | source |
 |---|---|---|
+| The app counts 4 hits of the seed now, 33 592% for 1897 in all, the sheet's figure; the page's 'half' is out of date | computed | `combo_compare.mjs list`, 2026-12-27 |
 | 1897 calls the seed as a helper (60196) of its own and sets buff 18807 | files | effects of 1897 |
 | No way into a skill asks for the seed: a skill is never different because of it, only the vines come | files | ways in of all her skills |
 | In every combo of this page, and in S198, one of the 6 skills follows 1897 | computed | the lists of the combos |

@@ -103,7 +103,6 @@ The first pass of the night of 2026-12-27, one row for each spec, in the order i
 | Sorceress Succession | done | files, S194 | the damage of 4603 and 4840 with a shard. In our data 4604, 4840 and 1209 have no time or count nothing, and 4579, 4593, 4576, 4572 and 1356 differ from their tooltip: to check. |
 | Dark Knight Awakening | done | files, S196 | nothing that changes damage. 2394 counts 26 674% for a tooltip of 14 122% in the app: to check. |
 | Deadeye | done | files, S197 | how much magic Overcharge needs (its tooltip gives no number), and which ammo each figure of our data is for: 63 096% against 10 033% for Bulletstorm shows that lines of several versions are added together. |
-| Ranger Awakening | done | files, S198 | whether the seed attacks once or with each of the 6 skills (question 25), and how long it waits. |
 | Shai | done | files, S121, S199 | the damage of a use of One-Two-Three on cooldown (question 31), and times for 3859 and 4204 in our data. The leaf stacks were not found in our data of the class: which skill Space is there is unverified. |
 | Sorceress Awakening | done | files, S201, S122 | how much 1806 gains from a shard. In our data 1796 counts 18 040% of 49 861%, 1810 106 554% for 71 036%, and 2869 24 750% for 4950%: to check. |
 | Wizard Awakening | done | files, S202 | nothing to ask. The app adds both forms for 2242, 2235 and the explosion of Aqua Jail, so our best combo is too high. |
@@ -137,6 +136,7 @@ The first pass of the night of 2026-12-27, one row for each spec, in the order i
 | Valkyrie Awakening | done | files, S229 | nothing: still no mechanic. |
 | Valkyrie Succession | done | files, S132, S133 | nothing: still no mechanic. In our data 4220 counts 27 868% for a tooltip of 23 649%, and 4226 38 880% for 46 670%: to check. |
 | Corsair Succession | done | files, S230, S153 | nothing: still no mechanic. That 6700 and 6731 call helpers is not settled: neither guide uses them for that. |
+| Ranger Awakening | done | files, S198 | whether the seed attacks once or with each of the 6 skills (question 25), and how long it waits. |
 
 ## The first six
 

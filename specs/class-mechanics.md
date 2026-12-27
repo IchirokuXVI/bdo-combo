@@ -40,7 +40,6 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Sorceress Succession](#sorceress-succession) | Shards of Darkness, Abyssal Vanguard | draft, 2026-12-27 |
 | [Dark Knight Awakening](#dark-knight-awakening) | none that matters: see Dark Knight Succession | draft, 2026-12-27 |
 | [Deadeye](#deadeye) | ammo, Switch 'N Load, Gunslinger's Standoff, Overcharge | draft, 2026-12-27 |
-| [Ranger Awakening](#ranger-awakening) | Seed of Nature | draft, 2026-12-27 |
 | [Shai](#shai) | Go! out of One-Two-Three | draft, 2026-12-27 |
 | [Sorceress Awakening](#sorceress-awakening) | Shards of Darkness, Grim Reaper, Blades of Darkness | draft, 2026-12-27 |
 | [Wizard Awakening](#wizard-awakening) | Keepers Marg and Arne | draft, 2026-12-27 |
@@ -67,6 +66,7 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Tamer Succession](#tamer-succession) | Heuklang | draft, 2026-12-27 |
 | [Striker Awakening](#striker-awakening) | Martial Spirit Shards, Prey Hunt, Echo Spirit | draft, 2026-12-27 |
 | [Mystic Awakening](#mystic-awakening) | Martial Spirit Shards, Prey Hunt | draft, 2026-12-27 |
+| [Ranger Awakening](#ranger-awakening) | Seed of Nature | draft, 2026-12-27 |
 
 ## Exceptions that hold in one style only
 
@@ -83,20 +83,23 @@ Whether another class gets the same exception is decided with that class, not ta
 ## What the shared system must do
 
 A list of needs, not a design. The shared system is designed once the classes are solved.
-"Expected" are classes not solved yet.
+Read as a whole on 2026-12-27, after the first pass over every class: N7 now holds what stood under
+N7 and N8, and N2 and N3 also cover counters (shards, ions, petals). Most drafts need only N11, a fixed
+addition to a skill, or nothing: the counters (N2, N3) are for Drakania Succession, Mystic Succession and
+Dosa Succession alone.
 
 | no. | need | asked for by | expected |
 |---|---|---|---|
-| N1 | a mark with a time, given by a use off cooldown, by a hit, or by either | Kunoichi S, Musa S, Woosa S, Dosa A, Dark Knight S, Woosa A, Hashashin A, Corsair A, Hashashin S | Agent A |
-| N2 | a skill that asks for one or several marks: it does other damage (and may take another time), and it ends them | Kunoichi S, Woosa S, Dosa A, Dark Knight S, Witch S, Hashashin A, Drakania S, Mystic S, Hashashin S | |
-| N3 | a level that hits raise, each level with its own time, and what it falls to | Dosa S, Drakania S, Mystic S | Agent A |
+| N1 | something with a time: a mark on the enemy, a buff, or a helper on the ground. A use off cooldown, a hit, or either gives it | Kunoichi S, Musa S, Woosa S, Dosa A, Dark Knight S, Woosa A, Hashashin A, Corsair A, Hashashin S | |
+| N2 | a skill that asks for a mark, for several, or for enough of a counter (N3): it does other damage, may take another time, or sets off an attack of its own, and it uses up what it asked for | Kunoichi S, Woosa S, Dosa A, Dark Knight S, Witch S, Hashashin A, Drakania S, Mystic S, Hashashin S | |
+| N3 | a counter or a level that skills and hits raise: how much each gives, the most it holds, how much a skill takes, and, where it fades, the time of each level and what it falls to | Dosa S, Drakania S, Mystic S | |
 | N4 | a use on cooldown, with its own damage: free, or only with a mark. It does not start the cooldown again. A skill whose damage on cooldown is not known is not offered | Kunoichi S, only for the release of 4664, Ninja S, Musa S, Witch S, Sage A, Shai | |
 | N5 | extra hits that come by themselves when something with its own cooldown is ready | Musa S | |
-| N6 | a class buff toggle that also sets a state | Agent A, Agent S |  and S |
-| N7 | more hits of a skill while a state is on | Agent S, Berserker S, Woosa A, Striker A | |
-| N8 | a form: which skills it allows, what switches it, a buff while in it | Drakania A, Seraph, Nova A, Deadeye, Striker A, Maegu A, Striker S, Wukong, Maehwa S | |
+| N6 | a class buff toggle that also sets a state | Agent A, Agent S | |
+| N7 | another version of a skill while a state is on: more hits, other damage or another time. The state is a buff, or the skill before it (Maegu A) | Agent S, Berserker S, Woosa A, Striker A, Maegu A, Striker S, Wukong, Maehwa S | |
+| N8 | a form with its own list of skills: which it allows, what switches it, a buff while in it | Drakania A, Seraph, Nova A, Deadeye | |
 | N9 | a skill that repeats the damage of the one before it | Agent A, Guardian S | |
-| N10 | a pick made before the fight that changes damage | Agent S, Seraph, Witch S, Wizard S, Wukong | Agent A and S |
+| N10 | a pick made before the fight that changes damage | Agent S, Seraph, Witch S, Wizard S, Wukong | |
 | N11 | what is up at the first step, and what a loop carries into its next pass | Kunoichi S, Musa S, Drakania A, Berserker S, Woosa S, Dosa A, Dark Knight S, Nova A, Wizard S, Sorceress S, Mystic A, Deadeye, Nova S, Sorceress A, Striker A, Maegu A, Striker S, Wukong, Dosa S, Drakania S, Mystic S, Maehwa S, Corsair A, Tamer A, Tamer S | all with a state |
 | N12 | the search tells combos apart by their state, and keeps one that is still building it | Kunoichi S, Musa S, Drakania A, Seraph, Dosa A, Nova A, Deadeye, Maegu A, Drakania S, Mystic S | all with a state |
 | N13 | the builder says why a skill does its lower damage, or cannot be used | Kunoichi S, Musa S, Drakania A, Seraph, Nova A, Drakania S, Mystic S | all; drawn and approved before it is built |
@@ -807,27 +810,6 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/deadeye-ascen
 
 **Check**: Bulletstorm, 8990, Bulletstorm: the second one is off cooldown. Bulletstorm, another skill, 8990: it is not.
 
-## Ranger Awakening
-
-Status: draft, not accepted. Page: [mechanics.md](../docs/research/ranger-awakening/mechanics.md).
-
-**Rule**
-
-| | |
-|---|---|
-| Regeneration (1897) | leaves a seed |
-| One of Wailing Wind, Elven Rage, Nature's Tremble, Wind Blade, Vine Knot, Spirit's Haven | the seed grows: 3092% x2, max 2 hits |
-
-**Simplification**: the seed's damage counts once, with 1897 itself. In every known combo one of the six follows, so there is nothing to track.
-
-**Data to add**: the seed counts 4 hits (12 368%), as the sheet does; the app has 2.
-
-**At the start**: nothing.
-
-**Needs**: N2 only if question 25 says that each of the six makes it attack.
-
-**Check**: 1897 then Wind Blade: 3092 x 2 x 2 = 12 368% from the seed, once.
-
 ## Shai
 
 Status: draft, not accepted. Page: [mechanics.md](../docs/research/shai-talent/mechanics.md).
@@ -919,7 +901,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/maegu-awakeni
 
 **At the start**: not Spiritforged.
 
-**Needs**: N8, N11, N12.
+**Needs**: N7, N11, N12.
 
 **Check**, by the sheet's factor: Encore 5 x 2972 = 14 860% plain, 18 575% Spiritforged.
 
@@ -942,7 +924,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/striker-succe
 
 **At the start**: 3 shards and Prey Hunt.
 
-**Needs**: N8, N11.
+**Needs**: N7, N11.
 
 **Check**: 4042 counts 4214% a hit and not 3571%, 1.18 times as much.
 
@@ -965,7 +947,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/wukong-ascens
 
 **At the start**: full Do energy.
 
-**Needs**: N8, N10, N11.
+**Needs**: N7, N10, N11.
 
 **Check**: 20 empowered skills take 20 x 2.5 = 50%, what one C gives back at the least.
 
@@ -1137,7 +1119,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/maehwa-succes
 
 **At the start**: Red Blade is on: two dashes and S+LMB before the fight (S142, a player).
 
-**Needs**: N8, N11.
+**Needs**: N7, N11.
 
 **Check**: 4687 once in 30 s keeps it on: no pass of a combo is longer than 14 s here.
 
@@ -1365,7 +1347,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/striker-awake
 
 **At the start**: 3 shards.
 
-**Needs**: N8 for Prey Hunt's versions, N7 for Echo Spirit, N11.
+**Needs**: N7 for Prey Hunt and Echo Spirit, N11.
 
 **Check**: 3040 in Prey Hunt: 2 x 5381 = 10 762%, against 7380% without it.
 
@@ -1397,6 +1379,27 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/mystic-awaken
 **Needs**: N11. N2 and N3 only if the simplification is refused.
 
 **Check**: 2802 counts 17 446 + 12 597 = 30 043%, the sum of its tooltip; 2790 counts 10 076 + 10 076 = 20 152%.
+
+## Ranger Awakening
+
+Status: draft, not accepted. Page: [mechanics.md](../docs/research/ranger-awakening/mechanics.md).
+
+**Rule**
+
+| | |
+|---|---|
+| Regeneration (1897) | leaves a seed |
+| One of Wailing Wind, Elven Rage, Nature's Tremble, Wind Blade, Vine Knot, Spirit's Haven | the seed grows: 3092% x2, max 2 hits |
+
+**Simplification**: the seed's damage counts once, with 1897 itself. In every known combo one of the six follows, so there is nothing to track.
+
+**Data to add**: none. The app counts the 4 hits of the seed (12 368%) with 1897, as the sheet does.
+
+**At the start**: nothing.
+
+**Needs**: N2 only if question 25 says that each of the six makes it attack.
+
+**Check**: 1897 then Wind Blade: 3092 x 2 x 2 = 12 368% from the seed, once.
 
 ## Open questions
 

@@ -1,6 +1,6 @@
 # Class mechanics: what each class builds up, and how hard it looks
 
-Checked: 2026-12-26. Region: NA/EU. Patch: 2026-12-24 (client 3561).
+Checked: 2026-12-27 (the overview and the differences: 2026-12-26). Region: NA/EU. Patch: 2026-12-24 (client 3561).
 What it is for: to plan how the app counts class mechanics ([decision 0065](../../specs/decisions/0065-class-mechanics-in-a-combo.md)). It decides nothing.
 One page for each of the 58 specs, `<class-spec>/mechanics.md`, holds the values, the combos and their sources; this page sums them up.
 
@@ -10,6 +10,7 @@ One page for each of the 58 specs, `<class-spec>/mechanics.md`, holds the values
 - By kind: `state` 65, `cooldown` 19, `choice` 9, `form` 6, `toggle` 5, `mark` 5.
 - By difficulty: `none` 19, `shared` 27, `own` 12, `unknown` 0.
 - 134 combos of players; 2 specs have only one (Dosa Succession, Musa Succession): their pages say what was searched.
+- A second look at every spec on 2026-12-27 is on each page, with its draft in [`specs/class-mechanics.md`](../../specs/class-mechanics.md). Where it differs from the overview below, it is the newer one. The seven specs without a mechanic still have none.
 - Many differences are not mechanics but gaps in our data: 48 skills in the combos have no time (nearly all are flows), and 106 skills count 0 damage though their tooltip has some.
 
 ## How to read a page
@@ -160,25 +161,38 @@ For the owner, together. Each is a short test. A question that is answered stays
 16. Maehwa Succession: does Red Blade ever drop in a normal rotation at a spot, or do Decapitation and Dragon Bite always keep it on? **Answered**: no test needed: it is counted as a buff of 30 s that its skills renew (2026-12-26).
 17. Musa Succession: with Serene Mind on, how much less does Prime: Blooming do on cooldown than off it? **Answered**: it does 42% of its normal damage; Rising Storm: Blaze and Prime: Gale do 60% (2026-12-26).
 18. Musa Succession: can two skills be used on cooldown in one Serene Mind, or does the first end it? **Answered** by the tooltip: the first ends it (2026-12-26).
-19. Mystic: from no shards, how many skills does it take to have 3?
+19. Mystic: from no shards, how many skills does it take to have 3? **Answered** by two players (2026-12-27): three skills in a row, two right after a skill that spends. See Mystic Succession.
 20. Mystic Awakening: do shards fade when you stop fighting?
-21. Mystic Succession: how many Succession skills in a row until every hit gives a shard?
-22. Nova Awakening: from empty, how many skills fill Star's Breath, and can Accel be kept on without a break?
-23. Nova Succession: how many Thornwood Guards can be out at once, and do they all attack with each command?
-24. Nova Succession: does Axian do damage of his own, and how much against one of your skills?
+21. Mystic Succession: how many Succession skills in a row until every hit gives a shard? **Answered** by the same players (2026-12-27): hits that follow a spender without a break already give one more; 2 or 3 skills fill all three.
+22. Nova Awakening: from empty, how many skills fill Star's Breath, and can Accel be kept on without a break? **Narrowed** (2026-12-27): the files give the share of each hit; what is left is question 44.
+23. Nova Succession: how many Thornwood Guards can be out at once, and do they all attack with each command? **Answered** by the files (2026-12-27): two, and both attack at each order.
+24. Nova Succession: does Axian do damage of his own, and how much against one of your skills? **Answered** by the files (2026-12-27): yes, 868% a hit; the sheet counts 3 hits an order.
 25. Ranger Awakening: after Regeneration, does the seed attack once, or with each of Wailing Wind, Elven Rage and the others?
-26. Ranger Succession: with Call of the Earth on, do your skills show more hits? Which ones?
+26. Ranger Succession: with Call of the Earth on, do your skills show more hits? Which ones? **Narrowed** (2026-12-27): no attack and no skill asks for its buff, so extra hits can only be of the helper that it calls. Low value: 60 s of cooldown.
 27. Sage Awakening: which skills are visibly faster after Bolt, and does one skill use Overcharged up?
-28. Scholar: does Defense Nullifying Damage +30 show as a number in the fight, and once for each hit?
-29. Seraph: the cooldown of Sacra: and Purga: Judgment of Justice.
+28. Scholar: does Defense Nullifying Damage +30 show as a number in the fight, and once for each hit? **Narrowed** (2026-12-27): by the files it is a fixed 30 of damage on a critical hit. It changes little, so no test is needed.
+29. Seraph: the cooldown of Sacra: and Purga: Judgment of Justice. **Narrowed** (2026-12-27): by the files 9858 has no cooldown of its own but asks for 9852, so 8 s.
 30. Seraph: do skills of the normal form still work during Sacramentum, and with which damage? **Answered**: yes, with their normal damage (2026-12-26). The form adds no stacking buff that we could find; the one that stacks is Unshakable Will, with or without a form.
-31. Shai: after One-Two-Three (part 1) and Go!, can you use One-Two-Three again at full damage, or does it do its cooldown damage?
-32. Sorceress: how many Fragments make one Shard (watch the counter while using one skill)?
+31. Shai: after One-Two-Three (part 1) and Go!, can you use One-Two-Three again at full damage, or does it do its cooldown damage? **Narrowed** (2026-12-27): the files have a version of Go! for the use on cooldown, so the cooldown goes on. The damage of that use is still open.
+32. Sorceress: how many Fragments make one Shard (watch the counter while using one skill)? **Answered** by the files (2026-12-27): 10.
 33. Striker: what does Skull Crusher do with 2 shards against 0, on the same training dummy?
 34. Striker Awakening: how long does Echo Spirit stay?
-35. Striker Succession: can Prey Hunt be kept on all the time in a normal rotation?
-36. Tamer Awakening: after Legendary Beast Dance: Echo, can you use Echo again without another of the 8 skills?
+35. Striker Succession: can Prey Hunt be kept on all the time in a normal rotation? **Answered**, if you agree (2026-12-27): yes; it lasts 30 s, and a player has the skill that starts it once in each pass.
+36. Tamer Awakening: after Legendary Beast Dance: Echo, can you use Echo again without another of the 8 skills? **Answered** by the files (2026-12-27): yes, after its 5 s; Echo takes no resonance away.
 37. Wizard Succession: can Lightning (S+F) be used again within its 5 s, and does that use still take 4 s off Voltaic Discharge? This was asked for Fireball and Meteor Shower; the owner could not use skills on cooldown (2026-12-26), and Fireball's tooltip has no line about it. Until the test, we take it that a use on cooldown shortens nothing.
 38. Woosa Awakening: how long does a Sari Flower wait if no enemy comes, and is there a most?
 39. Woosa Succession: with a storm cloud out, how much more does Sagoonja: Plum do than without?
 40. Wukong: from full Do energy, how many empowered skills can you use before the Fighting Buddha state ends? **Answered**: 20 or more, and C fills half of it or more, so it can always be on (2026-12-26).
+
+**New on 2026-12-27**, from the first pass over every class. Each is one short test on a scarecrow, with the combat analyzer.
+
+| no. | class | what to do | what to look at | our guess | what changes |
+|---|---|---|---|---|---|
+| 41 | Drakania Awakening | 7040 Dragonblood Sundering Roar, once, on one scarecrow | how many hits it shows | 5 | the damage of 7040, up to 5 times |
+| 42 | Woosa Succession | 7662 Prime: Quiet Waters for a cloud, then set it off; try to set it off again within 15 s | the number of hits of 1120%, and whether the second try gives more | 10, and no | up to 11 200% for each cloud; if yes, a cloud pays again in the same combo |
+| 43 | Dosa Awakening | let one circle go off on one scarecrow | how many hits the circle shows | all 5 | the damage of every circle, 8 of them in a loop |
+| 44 | Nova Awakening | Swooping Ring once on one enemy, then once on a pack of about 10 | how much Star's Breath each gives | the same: once a hit, not once an enemy | if 10 times, Accel is always on and only its versions count |
+| 45 | Mystic and Striker | 3069 Roaring Tiger (Mystic) or 5357 Prime: Roaring Tiger (Striker Succession) with 0 shards, then with 3 | the damage of one critical hit, both times | a fifth to a third more: players say +20 and +30% for other skills | the shard version of nine or so skills. With question 33 it settles both classes |
+| 46 | Corsair Awakening | 6700 No Mercy, Scallywags!, wait 6 s, then 6700 again and stand still | how many hits the cannoneers do in all | 12 to 16: a new call only starts the time again | if 24, calling them often is worth 22 152% each time |
+| 47 | Tamer, either | 4486 Prime: Bolt Wave (or 1921 Allround Spinner in Awakening) with Heuklang out | the damage of one of his hits and of one of hers, both critical or both normal | his is less than a third of hers | 4000 to 9000% for each skill, or next to nothing if he uses a lower attack value |
+| 48 | Mystic Succession | fill 3 shards, then 5465 Crouching Wolf, then 5404 Prime: Roaring Tiger at once | the shards after Crouching Wolf, and the damage of one hit of 5404 | it is strong: the skills before gave more than was needed, or Crouching Wolf fills as it hits | whether Crouching Wolf costs a spender its 14 594% |
