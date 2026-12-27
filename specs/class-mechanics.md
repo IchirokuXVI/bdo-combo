@@ -17,6 +17,7 @@ yet. What was found, with its sources, is on the page of each spec,
 | Class and spec | Mechanic | Status |
 |---|---|---|
 | [Kunoichi Succession](#kunoichi-succession) | the three jutsu and their release | accepted by the owner, 2026-12-27 |
+| [Ninja Succession](#ninja-succession) | Shadow Blade's poison; Concealment | draft, 2026-12-27 |
 
 ## Exceptions that hold in one style only
 
@@ -40,7 +41,7 @@ A list of needs, not a design. The shared system is designed once the classes ar
 | N1 | a mark with a time, given by a use off cooldown, by a hit, or by either | Kunoichi S | Musa S, Agent A |
 | N2 | a skill that asks for one or several marks: it does other damage (and may take another time), and it ends them | Kunoichi S | |
 | N3 | a level that hits raise, each level with its own time, and what it falls to | | Agent A |
-| N4 | a use on cooldown, with its own damage: free, or only with a mark. It does not start the cooldown again. A skill whose damage on cooldown is not known is not offered | Kunoichi S, only for the release of 4664 | Musa S, Ninja S |
+| N4 | a use on cooldown, with its own damage: free, or only with a mark. It does not start the cooldown again. A skill whose damage on cooldown is not known is not offered | Kunoichi S, only for the release of 4664, Ninja S | Musa S |
 | N5 | extra hits that come by themselves when something with its own cooldown is ready | | Musa S |
 | N6 | a class buff toggle that also sets a state | | Agent A and S |
 | N7 | more hits of a skill while a state is on | | Agent S |
@@ -50,9 +51,9 @@ A list of needs, not a design. The shared system is designed once the classes ar
 | N11 | what is up at the first step, and what a loop carries into its next pass | Kunoichi S | all with a state |
 | N12 | the search tells combos apart by their state, and keeps one that is still building it | Kunoichi S | all with a state |
 | N13 | the builder says why a skill does its lower damage, or cannot be used | Kunoichi S | all; drawn and approved before it is built |
-| N14 | a skill that nothing starts from standing is not the first of a combo and does not come after a wait | Kunoichi S (3114) | flows of every class |
+| N14 | a skill that nothing starts from standing is not the first of a combo and does not come after a wait | Kunoichi S (3114), Ninja S | flows of every class |
 | N15 | a movement skill with no damage as a step: its time, which skills it can cut short and after how many hits, and which follow it | Kunoichi S (920) | most classes |
-| N16 | a skill cannot follow another while a skill with the same keys is looked at first and can be used: that one comes out. On cooldown it still does when the game lets it be used then (N4). Not when the player has locked it | Kunoichi S (4643 and 3114) | every class: the client has the order for each piece |
+| N16 | a skill cannot follow another while a skill with the same keys is looked at first and can be used: that one comes out. On cooldown it still does when the game lets it be used then (N4). Not when the player has locked it | Kunoichi S (4643 and 3114), Ninja S | every class: the client has the order for each piece |
 | N17 | a class and spec can leave a skill out of one style, in generated combos and in suggestions, while the other styles use it | Kunoichi S (4976 in Low APM) | unknown |
 | N18 | a skill that is tapped or held: the ways out of both, so a combo holds it only as long as it needs ([decision 0057](decisions/0057-scoring-a-class-from-the-game-files.md), point 2). On the Timeline its number of hits shows how long to hold | Kunoichi S (3123) | every class |
 
@@ -154,6 +155,28 @@ combo above: with 4662 cut short by Ghost Step before it hits, 4.74 s and
 
 Measured: a hit of 3368% did 483.9, of 4032% 579.3 and of 10 478% 1505.6. That is 0.1437 for
 each percent in all three, so the release has no other bonus.
+
+## Ninja Succession
+
+Status: draft, not accepted. Page: [mechanics.md](../docs/research/ninja-succession/mechanics.md).
+
+**Rule.** Nothing is built up that changes damage. The poison of 4693 is 140 a tick (420 while 4691 is on), a fixed number, so it is left out like every bleed. Concealment gives no damage.
+
+| | |
+|---|---|
+| 6796 Prime: Heart Aiming | only right after 4701 Prime: Shadow Slash, or from Concealment (1701, 700, 2755). Never first, never after a wait |
+| 945, 952, 3118 | never first: they follow another skill only |
+| 4720 Prime: Fox Claw on cooldown | allowed, at 9396% (48% of 19 574%), a figure of a player's sheet (S01, row T35), not measured by us. It loses the critical rate +50% |
+| Other skills on cooldown | not offered: their share is not known |
+| 4691 Prime: Malicious Cut | the class buff toggle; its poison is not counted |
+
+**Data to add**: that 6796, 945, 952 and 3118 never start a combo; the share of 4720 on cooldown.
+
+**At the start**: nothing is up. A loop carries nothing.
+
+**Needs**: N4, N14, N16.
+
+**Check**, `computed` by hand: 420 poison damage over 6 s is less than one hit of 3368% did on a scarecrow at Kunoichi's test (483.9). C1 does not change, since it has 4701 before 6796 and no use on cooldown.
 
 ## Open questions
 

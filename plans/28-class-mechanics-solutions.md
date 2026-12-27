@@ -73,6 +73,15 @@ When both specs of a class, or two classes, have the same mechanic (Martial Spir
 Shards of Mystic and Striker, the Keepers of Witch and Wizard, Imperious Command of
 Dark Knight), solve it once at the first of them and only check the other.
 
+## Status
+
+The first pass of the night of 2026-12-27, one row for each spec, in the order it was done. "Done": a draft is in
+[`specs/class-mechanics.md`](../specs/class-mechanics.md); nothing is accepted.
+
+| spec | state | sources read | missing |
+|---|---|---|---|
+| Ninja Succession | done | S01, S06, S12, S14 to S17 (read before), files | the shares on cooldown of the other eight skills; the tooltip damage of 3107 Death's Descent and 3118 Ground Thrust, which count 0 in the app and are in no combo. |
+
 ## The first six
 
 The owner's order. "Known" is from the pages and from `game-skills.json`, client 3561.
