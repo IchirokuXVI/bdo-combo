@@ -3,6 +3,7 @@ import {
   useEffect,
   useRef,
   useState,
+  type KeyboardEvent as ReactKeyboardEvent,
   type MouseEvent as ReactMouseEvent,
   type PointerEvent as ReactPointerEvent,
   type RefObject,
@@ -80,9 +81,10 @@ const MARK_AFTER = 2
  * The combo of the combo builder: a button for each skill with its start,
  * grey from the break on, the waits between them, and "Repeat" for a loop
  * (mocks 5, 20 to 22 and 60 to 68). Pressing a skill selects it; dragging it
- * with a mouse or pen moves it, and dropping it on the bar's Remove removes
- * it. Escape puts it back. Earlier, Later and Remove of `SelectedSkillBar`
- * do the same with the keyboard and on a phone, where there is no dragging.
+ * moves it, and dropping it on the Remove of `SelectedSkillBar` removes it.
+ * Escape puts it back. A finger drags only the selected skill, so a swipe
+ * over the others scrolls the page. The left and right arrow keys move the
+ * selected skill one place.
  */
 export function ComboStrip({
   steps,
@@ -173,8 +175,9 @@ export function ComboStrip({
 
   const press = (index: number) => (event: ReactPointerEvent<HTMLButtonElement>) => {
     dragged.current = false
-    // No dragging on a touch screen (decision 0039, point 6).
-    if (event.pointerType === 'touch' || event.button !== 0) return
+    if (event.button !== 0) return
+    // A swipe scrolls the page, but over the selected skill (decision 0075, point 4).
+    if (event.pointerType === 'touch' && index !== selected) return
     detach.current?.()
     const pointerId = event.pointerId
     update({
@@ -220,6 +223,19 @@ export function ComboStrip({
     const endsDrag = dragged.current && event.detail !== 0
     dragged.current = false
     if (!endsDrag) onSelect(index)
+  }
+
+  /** The left and right arrow keys: the selected skill one place earlier or later, with the focus on it. */
+  const moveByKey = (index: number) => (event: ReactKeyboardEvent) => {
+    const by = event.key === 'ArrowLeft' ? -1 : event.key === 'ArrowRight' ? 1 : 0
+    // With Alt or another key they are the browser's, such as Back.
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+    if (by === 0 || index !== selected || dragRef.current?.moving) return
+    event.preventDefault()
+    const to = index + by
+    if (to < 0 || to >= steps.length) return
+    onMove(index, to)
+    stepRefs.current.get(to)?.focus()
   }
 
   if (steps.length === 0) {
@@ -278,6 +294,7 @@ export function ComboStrip({
                 moving?.from === i ? styles.lifted : ''
               }`}
               onPointerDown={press(i)}
+              onKeyDown={moveByKey(i)}
               onClick={select(i)}
             >
               <span className={styles.readerOnly}>{label}</span>

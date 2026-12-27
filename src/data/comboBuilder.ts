@@ -242,13 +242,18 @@ export function setHits(
 }
 
 /**
- * Move the skill at `from` to `to` (Earlier, Later, or a drop). A wait
+ * Move the skill at `from` to `to` (a drop, or an arrow key). A wait
  * stays where it was: it belongs to the place, not to the skill.
  */
 export function moveSkill(steps: readonly BuildStep[], from: number, to: number): BuildStep[] {
   const moved = [...steps]
   moved.splice(to, 0, ...moved.splice(from, 1))
   return moved.map((step, i) => ({ ...step, wait: steps[i].wait }))
+}
+
+/** Put a copy of a skill right after it, with the hits it is set to. A wait before it is not copied. */
+export function cloneSkill(steps: readonly BuildStep[], at: number): BuildStep[] {
+  return [...steps.slice(0, at + 1), { ...steps[at], wait: false }, ...steps.slice(at + 1)]
 }
 
 /** Remove a skill; the wait before it goes too. */

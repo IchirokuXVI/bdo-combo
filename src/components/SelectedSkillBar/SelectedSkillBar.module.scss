@@ -1,7 +1,7 @@
 @use '../../styles/mixins' as *;
 
-// Mock 5: the buttons left at fixed widths, the text after them. On a phone
-// (mock 68) the text is above, and the three buttons share the row.
+// Mock 5: the controls left at fixed widths, the text after them. On a phone
+// the text is above, then the hits, then the two buttons share a row.
 .bar {
   display: flex;
   align-items: center;
@@ -56,9 +56,22 @@
   display: flex;
   flex: none;
   gap: var(--space-8);
+
+  @include phone {
+    flex-wrap: wrap;
+  }
 }
 
-.move,
+.hits {
+  flex: none;
+  width: var(--width-hits-field);
+
+  @include phone {
+    width: 100%;
+  }
+}
+
+.clone,
 .remove {
   display: flex;
 
@@ -73,8 +86,8 @@
   }
 }
 
-.move {
-  width: var(--width-move-button);
+.clone {
+  width: var(--width-clone-button);
 }
 
 // As wide as "Drop here to remove", so the bar does not move while dragging.
@@ -83,7 +96,7 @@
 }
 
 @include phone {
-  .move,
+  .clone,
   .remove {
     width: auto;
   }

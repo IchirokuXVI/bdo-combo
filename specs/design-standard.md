@@ -77,7 +77,7 @@ Weights: 400, 500, 600.
 | Face picture | 112 x 144; 88 x 113 on a phone; 28 x 36 in a row of a list |
 | Button of the folder bar, narrowest | 180 |
 | Toggle switch | track 44 x 24, knob 18 |
-| Combo builder | a step of the combo 60 wide, the drop mark 4; Earlier and Later 128, Remove 200; a row of the lists 270 at narrowest; the lists 560 and the side column 300 before they share a row; the search field 420 at most |
+| Combo builder | a step of the combo 60 wide, the drop mark 4; in the bar of the selected skill Hits 172 with its label, Clone 128, Remove 200, and on a phone Hits as wide as the bar with the two buttons under it; a row of the lists 270 at narrowest; the lists 560 and the side column 300 before they share a row; the search field 420 at most |
 | Generator | Style and Skills 224 wide, Start from 232, Generate combo 184; a result 166 high, 352 on a phone; the message 136 high on a phone; the column of excluded skills 380; a row of a skill 56 high; the progress bar 4 |
 | Button at the end of a suggestion | 44 wide, 56 on a phone |
 | Seconds field beside a tick box | 60 |

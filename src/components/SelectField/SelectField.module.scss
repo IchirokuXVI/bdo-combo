@@ -40,6 +40,11 @@
   }
 }
 
+// The label keeps its width, the box takes the rest.
+.alwaysBeside.fill .box {
+  flex: 1;
+}
+
 // A value wider than the field ends in dots.
 .dots .value .name {
   min-width: 0;

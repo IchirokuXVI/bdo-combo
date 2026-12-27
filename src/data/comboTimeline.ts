@@ -9,6 +9,7 @@ import {
   effectsOf,
   FRAME_RATE,
   type ComboResult,
+  type MethodData,
   type MethodOptions,
   type StepBuff,
   type StepResult,
@@ -166,6 +167,56 @@ const clipped = (spans: readonly Span[], axis: number): Span[] =>
   )
 
 /**
+ * The lengths a step can have before the next one, fewest hits first: those
+ * the game lets it be left at, less those at which the next skill is not
+ * ready yet. None when it can have only the one, as before a wait, where the
+ * skill is played in full (`keepHits`), or for the last skill.
+ */
+export function stepEnds(
+  at: number,
+  result: ComboResult,
+  steps: readonly BuildStep[],
+  loop: boolean,
+  data: MethodData,
+): readonly StepEnd[] | undefined {
+  const { source } = data
+  const live = result.steps.flatMap((step, i) =>
+    step.state === 'counted' ? [{ at: i, code: step.skill, start: step.start ?? 0 }] : [],
+  )
+  const n = live.findIndex((one) => one.at === at)
+  const step = live[n]
+  const repeats = loop && !result.break && !result.loopProblem
+  const next = live[n + 1] ?? (repeats ? live[0] : undefined)
+  if (!step || !next) return undefined
+  const last = n === live.length - 1
+  const { from, attackSpeed = 0 } = result.steps[at]
+  // When the next skill is ready; for the last one of a loop, when all of them are.
+  const ready = (last ? live : [next]).map(({ code }) => {
+    const cooldown = source.cooldown(code)
+    const same = live.filter((one) => source.whole(one.code) === source.whole(code))
+    const used = same.filter((one) => one.at <= at).at(-1)
+    if (cooldown === undefined || !used) return 0
+    return used.start + cooldown - (last ? same[0].start : 0)
+  })
+  const soonest = Math.max(...ready) - step.start
+  const ends = [undefined, ...source.leaves(step.code, from, next.code)]
+    .flatMap((keeps): StepEnd[] => {
+      const use = source.before(step.code, from, next.code, keeps)
+      if (!use?.hits) return []
+      const seconds = use.frames(attackSpeed) / FRAME_RATE
+      if (seconds < soonest - EPSILON) return []
+      // Only what the builder keeps: a loop's first pass starts from standing, and it must work there too.
+      if (keeps !== undefined && keepHits(setHits(steps, at, keeps), loop, data)[at].hits !== keeps) {
+        return []
+      }
+      const hits = use.hits.times(attackSpeed).length
+      return [{ hits, seconds, ...(keeps !== undefined && { keeps }) }]
+    })
+    .sort((a, b) => a.hits - b.hits)
+  return ends.length > 1 ? ends : undefined
+}
+
+/**
  * The timeline of a scored combo. None when nothing has a time to draw.
  * `used`: the attack speed of the figures with no buff of the combo, a whole
  * percent. `options`: those the combo was scored with.
@@ -221,44 +272,8 @@ export function comboTimeline(
     })
   }
   const live = drawn.filter(({ counted }) => counted)
-  for (const [n, step] of live.entries()) {
-    const next = live[n + 1] ?? (repeats ? live[0] : undefined)
-    const ends = next && endsOf(step, next, n === live.length - 1)
-    if (ends && ends.length > 1) step.ends = ends
-  }
+  for (const step of live) step.ends = stepEnds(step.at, result, steps, loop, data)
   const axis = Math.ceil(Math.max(end, grey) + ROOM_AFTER)
-
-  /**
-   * The lengths a step can have before the next one: those the game lets it
-   * be left at, less those at which the next skill is not ready yet. Only one
-   * before a wait: the skill is played in full (`keepHits`).
-   */
-  function endsOf(step: TimelineStep, next: TimelineStep, last: boolean): StepEnd[] {
-    const { from, attackSpeed = 0 } = result.steps[step.at]
-    // When the next skill is ready; for the last one of a loop, when all of them are.
-    const ready = (last ? live : [next]).map(({ code }) => {
-      const cooldown = source.cooldown(code)
-      const same = live.filter((one) => source.whole(one.code) === source.whole(code))
-      const used = same.filter((one) => one.at <= step.at).at(-1)
-      if (cooldown === undefined || !used) return 0
-      return used.start + cooldown - (last ? same[0].start : 0)
-    })
-    const soonest = Math.max(...ready) - step.start
-    return [undefined, ...source.leaves(step.code, from, next.code)]
-      .flatMap((keeps): StepEnd[] => {
-        const use = source.before(step.code, from, next.code, keeps)
-        if (!use?.hits) return []
-        const seconds = use.frames(attackSpeed) / FRAME_RATE
-        if (seconds < soonest - EPSILON) return []
-        // Only what the builder keeps: a loop's first pass starts from standing, and it must work there too.
-        if (keeps !== undefined && keepHits(setHits(steps, step.at, keeps), loop, data!)[step.at].hits !== keeps) {
-          return []
-        }
-        const hits = use.hits.times(attackSpeed).length
-        return [{ hits, seconds, ...(keeps !== undefined && { keeps }) }]
-      })
-      .sort((a, b) => a.hits - b.hits)
-  }
 
   const waits = live.flatMap(({ at, start }) => {
     const wait = waitOf(at)

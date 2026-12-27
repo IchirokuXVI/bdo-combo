@@ -349,12 +349,13 @@ comes before it. A string is added as its skills; it is not kept as a string.
 | Change | Result |
 |---|---|
 | Add a string or a skill | at the end |
-| Earlier, Later, or a drop | the skill moves one place, or to where it is dropped. A wait before it does not move with it |
+| Drag a skill, or press the left or right arrow key on the selected one | the skill moves to where it is dropped, or one place. A wait before it does not move with it. On a touch screen only the selected skill is dragged; a swipe over another one scrolls ([decision 0075](decisions/0075-changing-the-selected-skill.md)) |
+| Clone | a copy of the selected skill right after it, with the same number of hits when the skill after it allows that, without the wait before it. The copy is then the selected one |
 | Remove a skill | the wait before it goes too |
 | Remove a wait | only that wait |
 | Turn "Allow waits" off | every wait goes |
 | Reset combo | every step and every wait goes; class, Loop, Allow waits, the buffs and the combo it was opened from stay: the user is still changing that combo. No question: Undo takes it back. "Not available" while the combo is empty |
-| Drag a skill in the Timeline | it lands fewer or more of its hits before the next one (see "Timeline"); what comes after it starts sooner or later |
+| Choose Hits in the bar of the selected skill, or drag the skill in the Timeline | it lands fewer or more of its hits before the next one (see "Timeline"); what comes after it starts sooner or later |
 | Undo | takes back the last change of this table, or turning Loop or Allow waits on or off, one per press. "Not available" when nothing is left to take back. No Redo. Kept while the page is open, not after a reload; a class change empties it |
 
 After each change except "Remove a wait", with "Allow waits" on: a wait is
@@ -386,6 +387,13 @@ method:
 | no time | "No timings. It adds no time and no damage." |
 | any | the text of the rows above when the class has its times from the game's files; until they are fetched, "No timings for this class yet. It adds no time and no damage." Then, when the skill has tooltip data, what its tooltip says, each part as printed, ended with a full stop when it has no end of its own: "Cooldown 20 s.", its damage lines, its protections, its effects, its PvP lines (`proposed` [decision 0044](decisions/0044-tooltip-data-for-every-class.md), point 9). Flash Bondage of Ninja Awakening (S04, read 2026-12-21): "… Cooldown 20 s. Attack damage 1794% x2. Invincible while concealed after Grapple …" |
 | holds a loop's wait back to the start | ". Waits 6.8 s for the restart" after its text |
+
+The bar also has, at its left ([decision 0075](decisions/0075-changing-the-selected-skill.md)):
+
+| Part | Detail |
+|---|---|
+| Hits | a field with the number the skill lands, "2 of 4". Its list has the numbers the Timeline offers for the skill, fewest first, each with the time the skill then takes, "0.44 s". With only one number, as for the last skill or one before a wait, the field is "not available". A dash when the skill has no hits or its file does not say when they land |
+| Clone, Remove | "not available" with nothing selected |
 
 While a skill is dragged, the bar shows that skill, selected or not, and
 Remove reads "Drop here to remove" (mock 20).
@@ -660,7 +668,7 @@ What is written: [saved-data.md](saved-data.md), "Changing".
 | "Open in combo builder", on a combo's page | opens the builder with that combo, ready-made or saved: its class, steps, waits and Loop. It is the only way to start from another combo. Saving one opened from a ready-made combo leaves the ready-made one as it was: it still offers Save ([saved-data.md](saved-data.md), "The saved copy of a ready-made item"). "Allow waits" is on when the combo has a wait; "Buff damage bonus" stays as it was; no effect is up at the start. One our times cannot follow, such as B2, opens with its grey part. The question says "The combo in the combo builder has changes that are not saved. Opening "Community combo" replaces it.", with Cancel and Replace |
 | "New combo", in the Library | opens the builder with an empty combo. Its class and spec are those the Library shows. The question says "A new combo replaces it." in place of the second sentence, with Cancel and New combo |
 | A step the files do not know | a combo with such a step opens all the same. The step shows what is saved, its code or its number, counts as a skill with no timings, and can be moved or removed |
-| Phone | one column: the combo, then the lists, then Buffs and Checks. Skills move with Earlier and Later; there is no dragging |
+| Phone | one column: the combo, then the lists, then Buffs and Checks. A skill is selected with a tap, then dragged. The bar of the selected skill has its text, then Hits, then Clone and Remove side by side |
 
 ## Quick slot keys
 

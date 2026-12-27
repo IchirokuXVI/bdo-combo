@@ -35,6 +35,8 @@
   &[aria-pressed='true'] {
     border-color: var(--color-accent);
     background: var(--color-line);
+    // A finger drags the selected skill; over any other it scrolls the page.
+    touch-action: none;
   }
 
   &:focus-visible {
