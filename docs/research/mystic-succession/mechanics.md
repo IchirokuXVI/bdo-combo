@@ -33,7 +33,7 @@ Both are from the class sheet (S71); the name of B names a second player, Doll. 
 
 **B**: 3064 Absolute: Elbow Edge, 5408 Prime: Wave Orb, 2787 Hurricane Kick, 3063 Absolute: Death Clout, 5404 Prime: Roaring Tiger, 5398 Prime: Fist Fury IV, 5402 Prime: Thunder Pound IV, 3063 Absolute: Death Clout, 5406 Prime: Rage Hammer, 5403 Prime: Somersault, 5384 Prime: Tornado Kick III, 5394 Prime: Hidden Claw IV, 5404 Prime: Roaring Tiger.
 
-**Ours**, the best of the generator at 6 s, "Most damage", default Parameters: 5403 Prime: Somersault, 5394 Prime: Hidden Claw IV, 5404 Prime: Roaring Tiger, 2787 Hurricane Kick, 3063 Absolute: Death Clout, 3068 Absolute: Twisted Collision, 5407 Prime: Sea Burial, 5398 Prime: Fist Fury IV, 5408 Prime: Wave Orb, 5390 Prime: Soul Basher III. 6.28 s, 430 842% damage, 68 626 %/s (the same steps scored again on 2026-12-27).
+**Ours**, the best of the generator at 6 s, "Most damage", default Parameters: 5403 Prime: Somersault, 5394 Prime: Hidden Claw IV, 5404 Prime: Roaring Tiger, 2787 Hurricane Kick, 3063 Absolute: Death Clout, 3068 Absolute: Twisted Collision, 5407 Prime: Sea Burial, 5398 Prime: Fist Fury IV, 5408 Prime: Wave Orb, 5390 Prime: Soul Basher III. 6.28 s, 430 842% damage, 68 626 %/s (the same steps scored again on 2026-12-27) (the same steps scored again on 2026-12-27).
 
 ## Differences
 
@@ -77,16 +77,26 @@ For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game
 |---|---|---|
 | The three strong skills ask for 30 pieces and take all of them | files | `sub resource(4,30,0)` on 5406, 5404 and 5408 |
 | 5406 14 081% x2 for 6226% x2; 5404 13 556% x2 for 6259% x2; 5408 17 137% x2 for 6552% x2 | tooltips | 2.26, 2.17 and 2.62 times the plain skill (computed) |
+| From nothing, three skills in a row give 3 shards; right after a spender, two are enough, because hits that follow without a break give one more | player | S219, 2026-05-14. This answers questions 19 and 21, if the owner agrees |
+| Every spender of a loop is used with 3 shards; Roaring Tiger comes every second time, Wave Orb and Rage Hammer take turns in between | player | S219, 2026-05-14; S220, 2025-09-16 and S221, 2025-05-08 build the same way |
+| 5404 Roaring Tiger is the best for its time, 5408 Wave Orb hits hardest, 5406 Rage Hammer has the largest area | player | S219, 2026-05-14; the order of the damage agrees with the tooltips |
+| The small combos that fill the shards: the somersault kick held into Hidden Claw; Hurricane Kick and what follows it; Thunder Pound and its three held attacks; Soul Basher | player | S219, S220. S220: Hurricane Kick alone fills two |
+| Crouching Wolf with 3 shards gives Attack Speed +20%, once a loop. In S219 Roaring Tiger comes straight after it at full strength | player | S219; by the files Crouching Wolf takes 1 shard and Roaring Tiger asks for 3, so the two do not fit: see question 48 |
+| A dodge, or a skill that gives no shard, breaks the row: Sea Burial (W+RMB) gives none | player | S219, S220 |
 
 **C**, Borsty, S211, in keys: W+RMB, S+Q (held for 3 skills), Space, Shift+Q, RMB, LMB (held for 3), LMB+RMB, F (held for 2), S+F, S+C.
 
+**D**, Pansy, S219, 2026-05-14, a loop in keys: S+Q (somersault kick), S+LMB (Hidden Claw), Space (Crouching Wolf), LMB+RMB (5404 Roaring Tiger); RMB (Hurricane Kick), F (Tornado Kick), S+C (5408 Wave Orb); Shift+RMB (Thunder Pound), LMB held (its three attacks), LMB+RMB (5404); F, F, S+RMB, Shift+Q (5406 Rage Hammer); and again. At the very start W+RMB (Sea Burial) to close in.
+
+**E**, Rishn4, S220, 2025-09-16, in keys: Shift+RMB, S+Q held, Space, Shift+Q; Shift+RMB, RMB, LMB+RMB, W+RMB; Shift+RMB, LMB held, LMB+RMB.
+
 The combos of this page scored again with the app of 2026-12-27: A 8.76 s, 44 248 %/s; B 13.02 s, 42 384 %/s; Ours 6.28 s, 68 626 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
 
-Missing: how many skills it takes to have 3 shards (questions 19 and 21): it decides how many of the three strong skills in a pass are strong. The best gain of this night for one short test.
+Missing: the pieces of each skill, one by one; and whether Crouching Wolf leaves enough for the next spender (question 48).
 
 ## Open questions
 
-- How many Succession skills in a row it takes before hits give shards.
+- How many pieces of a shard each Succession skill gives: two players say that 2 or 3 skills in a row fill all three (second look, 2026-12-27).
 
 For the game (a test by the owner):
 

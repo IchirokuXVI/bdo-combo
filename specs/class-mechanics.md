@@ -55,7 +55,6 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Berserker Awakening](#berserker-awakening) | Titan Syndrome | draft, 2026-12-27 |
 | [Scholar](#scholar) | alchemic circle | draft, 2026-12-27 |
 | [Drakania Succession](#drakania-succession) | stored ions | draft, 2026-12-27 |
-| [Mystic Succession](#mystic-succession) | Martial Spirit Shards | draft, 2026-12-27 |
 | [Archer](#archer) | Watcher, Breath of the Spirit | draft, 2026-12-27 |
 | [Ninja Awakening](#ninja-awakening) | Asura, stances | draft, 2026-12-27 |
 | [Warrior Succession](#warrior-succession) | none that matters: Warrior's Spirit is always on | draft, 2026-12-27 |
@@ -67,6 +66,7 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Tamer Succession](#tamer-succession) | Heuklang | draft, 2026-12-27 |
 | [Hashashin Succession](#hashashin-succession) | Sand Twisters, as in the Awakening | draft, 2026-12-27 |
 | [Ranger Succession](#ranger-succession) | Spirit Arrows | draft, 2026-12-27 |
+| [Mystic Succession](#mystic-succession) | Martial Spirit Shards | draft, 2026-12-27 |
 
 ## Exceptions that hold in one style only
 
@@ -1149,28 +1149,6 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/drakania-succ
 
 **Check**: 18 ions, the six skills once each: 0 left, all charged. 6921 and 6923 then give 18 again.
 
-## Mystic Succession
-
-Status: draft, not accepted. Page: [mechanics.md](../docs/research/mystic-succession/mechanics.md).
-
-**Rule**
-
-| | |
-|---|---|
-| Shards | 0 to 30 pieces, 10 for a shard |
-| With 30 | 5406 14 081% x2, 5404 13 556% x2, 5408 17 137% x2: each takes all 30 |
-| With fewer | 6226% x2, 6259% x2, 6552% x2 |
-
-**Simplification**: not possible before questions 19 and 21. If a pass fills the shards three times, all three are always strong; if once, only 5408 should be, since it gains the most (21 170%).
-
-**Data to add**: both lines of the three skills, and the pieces that each skill gives.
-
-**At the start**: 3 shards.
-
-**Needs**: N2, N3, N11, N12, N13.
-
-**Check**: 5408 with 3 shards 34 274%, then 5406 at once: no shards, 12 452%.
-
 ## Archer
 
 Status: draft, not accepted. Page: [mechanics.md](../docs/research/archer-ascension/mechanics.md).
@@ -1396,6 +1374,29 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/ranger-succes
 **Needs**: none; N4 already keeps a use on cooldown apart.
 
 **Check**: combo A uses all four: 44 x 953 = 41 932% more, 5% of its 783 388%.
+
+## Mystic Succession
+
+Status: draft, not accepted. Page: [mechanics.md](../docs/research/mystic-succession/mechanics.md).
+
+**Rule**
+
+| | |
+|---|---|
+| Shards | 0 to 30 pieces, 10 for a shard |
+| Filled by | 3 filling skills in a row from nothing, 2 when they follow a spender at once (S219, a player) |
+| With 30 | 5404 13 556% x2, 5406 14 081% x2, 5408 17 137% x2: each takes all 30 |
+| With fewer | 6259% x2, 6226% x2, 6552% x2 |
+
+**Simplification**: a spender is strong when at least 2 filling skills stand between it and the spender before it, 3 if there is none before it. A wait or a dodge starts the count again. Which skills fill: all Succession attacks but Sea Burial and the spenders.
+
+**Data to add**: both lines of the three spenders, and which skills fill.
+
+**At the start**: a loop: 3 shards. A single combo: none.
+
+**Needs**: N2, N3, N11, N12, N13.
+
+**Check**: Pansy's loop has 4 spenders with 2 or 3 skills before each: all strong, 2 x 27 112 + 34 274 + 28 162 = 116 660%. Plain they are 50 592%, so the app is 66 068% short for one loop.
 
 ## Open questions
 

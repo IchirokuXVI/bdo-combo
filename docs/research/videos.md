@@ -175,6 +175,9 @@ so each one stays here, also after its numbers are replaced. The source ids are 
 | Adoro | <https://www.youtube.com/@adoro3068> | [Bdo succ tamer pve guide](https://www.youtube.com/watch?v=9RCzCHi4jTY) (S216) | 2025-07-22 | Which skills of tamer-succession are worth it and which are filler, two shortcuts, and three combos | `tamer-succession/mechanics.md` |
 | Borsty | <https://www.youtube.com/@Borstynator> | [BDO Hashashin Succ PvE COMBO & ADDONS](https://www.youtube.com/watch?v=poFDhmO6HOU) (S217) | 2025-09-23 | A combo of hashashin-succession in keys | `hashashin-succession/mechanics.md` |
 | Borsty | <https://www.youtube.com/@Borstynator> | [BDO Ranger Succ PvE COMBO & ADDONS](https://www.youtube.com/watch?v=8KaJT_ND_TM) (S218) | 2025-10-01 | A combo of ranger-succession in keys | `ranger-succession/mechanics.md` |
+| Pansy | <https://www.youtube.com/@imPansy> | [Ultimate Succ Mystic PVE Guide - Black Desert Online 2026](https://www.youtube.com/watch?v=JXCqn2VY8TY) (S219) | 2026-05-14 | How many skills fill the shards, in what order the three spenders come, and a whole loop of mystic-succession with its small combos | `mystic-succession/mechanics.md` |
+| Rishn4 | <https://www.youtube.com/@Rishn4> | [FULL SUCCESSION MYSTIC PVE GUIDE!](https://www.youtube.com/watch?v=6XrhcW2p6QM) (S220) | 2025-09-16 | Which small combos fill the shards and why each is in the loop | `mystic-succession/mechanics.md` |
+| 아이스멜론 | <https://www.youtube.com/@icemelon1> | [[BDO/검은사막] 전승 미스틱 Combo / Succession Mystic PVE Combo](https://www.youtube.com/watch?v=FW-YIk8Q2cA) (S221) | 2025-05-08 | A combo by name in Korean, and the idea: fill the shards, then one of the three spenders | `mystic-succession/mechanics.md` |
 
 ## To analyze
 
