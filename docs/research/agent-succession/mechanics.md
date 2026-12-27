@@ -1,6 +1,6 @@
 # Agent Succession: mechanics and combos
 
-Checked: 2026-12-26. Region: NA/EU. Patch: 2026-12-24 (client 3561).
+Checked: 2026-12-27. Region: NA/EU. Patch: 2026-12-24 (client 3561).
 Tooltips: S04 and the installed client, by [`game_files_tables.py`](../../../scripts/research/game_files_tables.py).
 Numbers of ours are `computed` by [`combo_compare.mjs`](../../../scripts/research/combo_compare.mjs) with the app's code.
 How to read this page: [class-mechanics.md](../class-mechanics.md). The combos are for comparing, not for the app.
@@ -17,7 +17,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | what it changes | 9967 Prime: Hexround: Engage attacks 3 more times while it is on (tooltip): 30 hits in place of 15 on one scarecrow, from one use. They come in groups of 5 in the same second, so an attack is likely 5 hits, and 3 attacks become 6 (the owner, from the game, 2026-12-26, Marni's Combat Analyzer: 2 490.2 damage in hits of 109.0 and critical hits of 251.4, which only 9 and 6 of them make; with the critical rate of the buff, 7 542.8 in critical hits of 251.4, so 30). A hit did the same damage with and without the buff, though the buff gives All AP +30: not explained |
 | used up or runs out | runs out |
 | when it does not work | on cooldown |
-| what the app does today | not counted: 9967 counts its first bullet, 1818% |
+| what the app does today | 15 hits, 27 270%, since #118; not the 30 of the class buff |
 | source of each value | tooltip of 9968; buff 4798 |
 
 ### Hexround Reaper
@@ -57,16 +57,16 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 
 **B**: 9967 Prime: Hexround: Engage, 7987 Prime: Run 'N Gun, 7975 Prime: Death Ring IV, 7971 Prime: Bulletstorm IV, 7978 Prime: Scatterin' Hell III, 9970 Sin, 7987 Prime: Run 'N Gun, 7967 Prime: Last Words IV, 7990 Prime: Obsidian Powder, 7987 Prime: Run 'N Gun, 7988 Prime: Mozambique Drill, 7985 Prime: Suppressive Shot.
 
-**Ours**, the best of the generator at 9 s, "Most damage", default Parameters: 7984 Prime: Reaper's Barrage III, 7988 Prime: Mozambique Drill, 7967 Prime: Last Words IV, 7975 Prime: Death Ring IV, 7971 Prime: Bulletstorm IV, 7978 Prime: Scatterin' Hell III, 7990 Prime: Obsidian Powder, 7984 Prime: Reaper's Barrage III, 9967 Prime: Hexround: Engage. 8.71 s, 788 225% damage, 90 483 %/s.
+**Ours**, the best of the generator at 9 s, "Most damage", default Parameters: 7984 Prime: Reaper's Barrage III, 7988 Prime: Mozambique Drill, 7967 Prime: Last Words IV, 7975 Prime: Death Ring IV, 7971 Prime: Bulletstorm IV, 7978 Prime: Scatterin' Hell III, 7990 Prime: Obsidian Powder, 7984 Prime: Reaper's Barrage III, 9967 Prime: Hexround: Engage. 11.36 s, 889 134% damage, 78 254 %/s (the same steps scored again on 2026-12-27).
 
 ## Differences
 
 | what | reason | what was checked |
 |---|---|---|
-| 9967 Prime: Hexround: Engage, row "Hexround: Engage": sheet 27 270%, ours 1 818% | `mechanic` | 15 hits of 1818% (at most 15); the sheet counts 15 hits of the hexround, ours one |
-| 7988 Prime: Mozambique Drill, row "Mozambique Drill (fast)": sheet 32 761%, ours 30 223% | `our data` | the sheet counts 2 hits of 2538% (at most 2), 2 hits of 10152%, 1 hits of 2836%, 1 hits of 4545%; the app has fewer hits |
+| 9967 Prime: Hexround: Engage, row "Hexround: Engage": sheet 27 270%, ours 27 270% | none any more | put right since the page was written (#118 to #128) |
+| 7988 Prime: Mozambique Drill, row "Mozambique Drill (fast)": sheet 32 761%, ours 32 761% | none any more | put right since the page was written (#118 to #128) |
 | 7967 Prime: Last Words IV, row "Last Words (precancelled)": sheet 32 760%, ours 43 680% | `not known` | the sheet counts every hit of the tooltip; the app counts more than that |
-| 7987 Prime: Run 'N Gun, row "Dash N Fire (fast)": sheet 10 234%, ours 6 026% | `our data` | the sheet counts 2 hits of 4208% (at most 2), 1 hits of 1818%; the app has fewer hits |
+| 7987 Prime: Run 'N Gun, row "Dash N Fire (fast)": sheet 10 234%, ours 10 234% | none any more | put right since the page was written (#118 to #128) |
 | 9970 Sin, row "Sin (fastest)": sheet 23 186%, ours 20 350% | `not known` | no whole number of the tooltip's hits gives the sheet's figure |
 | A, time of a step: 6 of 11 within 10%; most apart: Last Words (precancelled) (sheet 0.75 s, ours 2.24 s), Last Words (precancelled) (sheet 0.75 s, ours 0.92 s), Sin (fastest) (sheet 0.97 s, ours 1.12 s), Scatterin' Hell (sheet 0.92 s, ours 1.06 s) | `not known` | the order is `unverified`, and our time of a step depends on the next skill. The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 5 of the 5. All are in the table of times of the overview |
 | 7990 Prime: Obsidian Powder, row "Obsidian Powder (precancelled, skip last hit)": sheet 17 707%, ours 30 394% | `cut short` | the sheet counts 1 of 1 hits of 5020%, 1 of 2 hits of 12687%: its row leaves the skill early |
@@ -76,7 +76,28 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | 7984 Prime: Reaper's Barrage III: we repeat it, no player does | `our search` | cooldown 7 s, 38 939% a use: it is ready again within the combo, and the search takes it |
 | 9871 Absolute: Firearms Mastery: we repeat it, no player does | `our search` | cooldown 0 s, 3 572% a use: it is ready again within the combo, and the search takes it |
 
+## Second look, 2026-12-27
+
+For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game's files, client 3561, by [`class_mechanics_facts.py`](../../../scripts/research/class_mechanics_facts.py) and one-off reads of the action file. "Player": what a player says, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| 9985 Prime: Hexround Reaper is a passive: the hexround's extra attacks come with Reaper's Barrage, Run 'N Gun, Suppressive Shot, Mozambique Drill, Penance, Sin and the basic attack, off cooldown. Nothing says that 9967 must be out | tooltip | 9985 |
+| No attack of these skills, and no way into them, asks for a buff or a variable of the hexround | files | `class_mechanics_facts.py`, STATES: only the weapon in hand |
+| 9985 also gives Down Attack Extra Damage +70% for 1 s with 7991 Reaper's Mercy and 9880 Bullet of Truth | tooltip | 9985 |
+| The hexround of 9967 attacks only when enemies are near and ends when it moves too far away | tooltip | 9967 |
+| The makers describe two uses: it fires with the player's skills, and it can be sent after a target (9967) | official video | S161, 2026-08-07 |
+| Piercing Round is the one taken for PvE in the guides read, for both specs | player | S162; the guide S158 of agent-awakening |
+| Run 'N Gun is repeated in PvE for its add-ons, two in a row from one spot to the next, not for its damage | player | S162, 2026-08-06 |
+| 9880 Bullet of Truth, 9137 and 9871 are never first | files | `class_mechanics_facts.py`, FIRST |
+
+**C**, Qube Corner, S160, from the description: 9936 Flow: Dash 'N Fire (written "W+E (Engage)": more likely 7981 Demolition Operation), 7967 Last Words, 7975 Death Ring, 7971 Bulletstorm, 7990 Obsidian Powder, 7978 Scatterin' Hell, 7988 Mozambique Drill, 7984 Reaper's Barrage, 7989 Death Comes Spinnin', 9970 Sin or 9971 Penance, 9991 or 9992, 7985 Suppressive Shot, 7986 Concealed Weapon, 7991 Reaper's Mercy; 9967 only when it suits.
+
+The combos of this page scored again with the app of 2026-12-27: A 11.65 s, 78 957 %/s; B 14.17 s, 60 829 %/s; Ours 11.36 s, 78 254 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
+
+Missing: why a hit of the hexround was the same with and without All AP +30 in the owner's test; what Piercing Round's monster DP -25 is worth beside Death Ring's.
+
 ## Open questions
 
-- How long the hexround stays out, and how often 9985 makes it attack.
+- How long the hexround of 9967 stays out. How often 9985 attacks no longer depends on it ("Second look").
 - The footage has two more combos of this spec, in [dps-from-footage.md](../damage/dps-from-footage.md), "Combos in the videos". They were not needed here.

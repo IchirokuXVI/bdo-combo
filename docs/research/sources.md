@@ -174,6 +174,9 @@ Every video, used or waiting, with its creator's channel: [`videos.md`](videos.m
 | S157 | "The Only Agent Awakening PVE Combo You Need | BDO" | Caarl MMO | Published 2026-12-20; read 2026-12-27 | E | https://www.youtube.com/watch?v=UDopfLZPMiM | Three endless combos of agent-awakening, and how Blink must be pressed. Description and transcript where there is one; footage not watched |
 | S158 | "Awakening Agent Made EASY – 5 Minute PvE Guide | BDO" | Bushido | Published 2026-12-17; read 2026-12-27 | E | https://www.youtube.com/watch?v=P7FIjEXGyCY | A combo of agent-awakening, and its passive. Description and transcript where there is one; footage not watched |
 | S159 | "Agent Awakening BDO Guía en español | PvE/PvP | 2026" | Zephyroth | Published 2026-12-19; read 2026-12-27 | E | https://www.youtube.com/watch?v=fSOSLq4gBKo | Which skills awaken the scythe, a combo and its flows, in Spanish. Description and transcript where there is one; footage not watched |
+| S160 | "BDO AGENT Succession PVE Combo | BLAST" | Qube Corner | Published 2026-07-31; read 2026-12-27 | E | https://www.youtube.com/watch?v=raPgjA8GOtw | A combo of agent-succession, from its description. Description and transcript where there is one; footage not watched |
+| S161 | "Class Insights: Agent Succession (4K)" | Black Desert Online | Published 2026-08-07; read 2026-12-27 | E | https://www.youtube.com/watch?v=K6A9ATL9Ptw | What the hexround does, by the makers of the game. Description and transcript where there is one; footage not watched |
+| S162 | "BDO AGENT BEST TUNGRAD RUINS PVE COMBO | SUCCESSION" | Qube Corner | Published 2026-08-06; read 2026-12-27 | E | https://www.youtube.com/watch?v=LLDR8kjnGqM | Which of the two rounds a player of agent-succession takes, and why Run 'N Gun is used so often. Description and transcript where there is one; footage not watched |
 
 ## Opened and not used
 

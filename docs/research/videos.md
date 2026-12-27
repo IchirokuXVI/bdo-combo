@@ -116,6 +116,9 @@ so each one stays here, also after its numbers are replaced. The source ids are 
 | Caarl MMO | <https://www.youtube.com/@CaarlMMO> | [The Only Agent Awakening PVE Combo You Need | BDO](https://www.youtube.com/watch?v=UDopfLZPMiM) (S157) | 2026-12-20 | Three endless combos of agent-awakening, and how Blink must be pressed | `agent-awakening/mechanics.md` |
 | Bushido | <https://www.youtube.com/@bushido_maru> | [Awakening Agent Made EASY – 5 Minute PvE Guide | BDO](https://www.youtube.com/watch?v=P7FIjEXGyCY) (S158) | 2026-12-17 | A combo of agent-awakening, and its passive | `agent-awakening/mechanics.md` |
 | Zephyroth | <https://www.youtube.com/@Zephy_RT> | [Agent Awakening BDO Guía en español | PvE/PvP | 2026](https://www.youtube.com/watch?v=fSOSLq4gBKo) (S159) | 2026-12-19 | Which skills awaken the scythe, a combo and its flows, in Spanish | `agent-awakening/mechanics.md` |
+| Qube Corner | <https://www.youtube.com/@Qubecorner> | [BDO AGENT Succession PVE Combo | BLAST](https://www.youtube.com/watch?v=raPgjA8GOtw) (S160) | 2026-07-31 | A combo of agent-succession, from its description | `agent-succession/mechanics.md` |
+| Black Desert Online | <https://www.youtube.com/@BlackDesertOnline> | [Class Insights: Agent Succession (4K)](https://www.youtube.com/watch?v=K6A9ATL9Ptw) (S161) | 2026-08-07 | What the hexround does, by the makers of the game | `agent-succession/mechanics.md` |
+| Qube Corner | <https://www.youtube.com/@Qubecorner> | [BDO AGENT BEST TUNGRAD RUINS PVE COMBO | SUCCESSION](https://www.youtube.com/watch?v=LLDR8kjnGqM) (S162) | 2026-08-06 | Which of the two rounds a player of agent-succession takes, and why Run 'N Gun is used so often | `agent-succession/mechanics.md` |
 
 ## To analyze
 
