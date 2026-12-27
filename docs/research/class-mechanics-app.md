@@ -54,6 +54,8 @@ because of a state. That is what most rows below come down to.
 |  | Four skills stronger with 3 shards | no | N2 | amount not known; not in any combo read |
 | Deadeye | Two ammunitions | no | N8, N12 | each skill's two lines (S71, S231) |
 |  | Switch 'N Load makes the last skill ready again | no | N19 | which seven skills, and that it must come straight after |
+| Ranger Awakening | The seed of Regeneration | yes | nothing | counted with the skill, as players do |
+|  | Breezy Blade and two others on cooldown | no | N4 | 80% for one, "no loss" for two (S71) |
 <!-- rows -->
 
 ## What is missing, the most asked for first

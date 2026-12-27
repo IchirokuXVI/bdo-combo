@@ -129,7 +129,7 @@ mechanic (plan 25 lists 7, not 8) still have none. Figures to put right are in
 | Valkyrie Awakening | done | files, S229 | nothing: still no mechanic. |
 | Valkyrie Succession | done | files, S132, S133 | nothing: still no mechanic. |
 | Corsair Succession | done | files, S230, S153 | nothing: still no mechanic. That 6700 and 6731 call helpers is not settled: neither guide uses them for that. |
-| Ranger Awakening | done | files, S198 | whether the seed attacks once or with each of the 6 skills (question 25), and how long it waits. |
+| Ranger Awakening | third look | files, S198, S231, S232 | the exact share on cooldown of 1860 and 1888. |
 | Wizard Awakening | done | files, S202 | nothing. |
 | Drakania Succession | done | files, the owner, S209, S210 | a combo of 2026 by name: both videos have no text. 6978 has no time in our data. |
 | Hashashin Awakening | done | the owner, files, S207 | nothing to ask. 5598 counts 9600% in the app (one small twister, 12 hits) for 22 080%. |

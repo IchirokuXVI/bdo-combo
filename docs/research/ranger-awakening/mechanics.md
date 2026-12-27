@@ -72,6 +72,23 @@ The combos of this page scored again with the app of 2026-12-27: A 7.41 s, 90 25
 
 Missing: whether the seed attacks once or with each of the 6 skills (question 25), and how long it waits.
 
+## Third look, 2026-12-27
+
+The class sheets with their formulas and notes (S71), the official patch notes (S231), BDO Class Hub (S232) and guides. "Sheet" and "player" are claims of
+players, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| 1897 Regeneration: 10 612% x2 and the seed 3092% x4, counted once | sheet | S71, by Netherax and Doll. It answers question 25 as far as players go |
+| On cooldown: 1885 Breezy Blade 80%; 1860 Wailing Wind and 1888 Waltz of Wind lose nothing for their time | sheet | S71 |
+| Regeneration 11 to 7 s; Rushing Wind 4 to 3 s, not on cooldown any more; Elven Rage has all 3 hits | official | S231, 2026 |
+| The long loop starts with Regeneration and has one of the six skills that open the seed right after it | player | S232 |
+| A guide of 2026-10-27 in Korean could not be read: no usable transcript | nothing found | video mqwb47ZEVec |
+
+**In the app**: right, but for uses on cooldown. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+
+Still missing: the exact share on cooldown of 1860 and 1888.
+
 ## Open questions
 
 - How long the seed waits, and whether each of the 6 skills makes it attack again.
