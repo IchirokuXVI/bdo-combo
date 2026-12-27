@@ -45,7 +45,6 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Maegu Awakening](#maegu-awakening) | Spiritforged, Twirling Crane | draft, 2026-12-27 |
 | [Striker Succession](#striker-succession) | Martial Spirit Shards, Prey Hunt | draft, 2026-12-27 |
 | [Dosa Succession](#dosa-succession) | Fog, Warriors of Fog | draft, 2026-12-27 |
-| [Hashashin Awakening](#hashashin-awakening) | Sand Twisters | draft, 2026-12-27 |
 | [Berserker Awakening](#berserker-awakening) | Titan Syndrome | draft, 2026-12-27 |
 | [Scholar](#scholar) | alchemic circle | draft, 2026-12-27 |
 | [Archer](#archer) | Watcher, Breath of the Spirit | draft, 2026-12-27 |
@@ -67,6 +66,7 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Wizard Awakening](#wizard-awakening) | Keepers Marg and Arne | draft, 2026-12-27 |
 | [Wukong](#wukong) | Fighting Buddha, final versions, hair | draft, 2026-12-27 |
 | [Drakania Succession](#drakania-succession) | stored ions | draft, 2026-12-27 |
+| [Hashashin Awakening](#hashashin-awakening) | Sand Twisters | draft, 2026-12-27 |
 
 ## Exceptions that hold in one style only
 
@@ -937,28 +937,6 @@ A skill that gives fog raises the level by one and starts its time; at 4 it star
 
 **Check**: skills with fog at 0, 2, 4 and 6 s: levels 1, 2, 3, 4, then 20 s to the next one. At 0, 4 and 8 s: 1, 1, 1, since level 1 lasts 3 s.
 
-## Hashashin Awakening
-
-Status: draft, not accepted. Page: [mechanics.md](../docs/research/hashashin-awakening/mechanics.md).
-
-**Rule**
-
-| | |
-|---|---|
-| Aal's Breath (5598, in Succession 5667) | five twisters, 10 s |
-| Hourglass of Death, Purge or Arid Assault within the 10 s | all five become one of the highest level: 12 hits of 1840%, 22 080% |
-| None of them | at most 800% a hit, spread about |
-
-**Simplification**: Aal's Breath counts 22 080% when one of the three follows within 10 s, and 9600% (one small twister that stays on the enemy, as the sheet counts) when none does.
-
-**Data to add**: 22 080% for 5598 and 5667 in place of 2640%.
-
-**At the start**: no twister.
-
-**Needs**: N1, N2.
-
-**Check**: 12 x 1840 = 22 080%; 12 x 800 = 9600%.
-
 ## Berserker Awakening
 
 Status: draft, not accepted. Page: [mechanics.md](../docs/research/berserker-awakening/mechanics.md).
@@ -1400,6 +1378,28 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/drakania-succ
 **Needs**: N2, N3, N11, N12, N13.
 
 **Check**: 18 ions, the six skills once each: 0 left, all charged. 6921 and 6923 then give 18 again.
+
+## Hashashin Awakening
+
+Status: draft, not accepted. Page: [mechanics.md](../docs/research/hashashin-awakening/mechanics.md).
+
+**Rule**
+
+| | |
+|---|---|
+| Aal's Breath (5598, in Succession 5667) | five twisters, 10 s |
+| Hourglass of Death, Purge or Arid Assault within the 10 s | all five become one of the highest level: 12 hits of 1840%, 22 080% |
+| None of them | at most 800% a hit, spread about |
+
+**Simplification**: Aal's Breath counts 22 080% when one of the three follows within 10 s, and 9600% (one small twister that stays on the enemy, as the sheet counts) when none does.
+
+**Data to add**: 22 080% for 5598 and 5667 in place of the 9600% of today.
+
+**At the start**: no twister.
+
+**Needs**: N1, N2.
+
+**Check**: 12 x 1840 = 22 080%; 12 x 800 = 9600%.
 
 ## Open questions
 

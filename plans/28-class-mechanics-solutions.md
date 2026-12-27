@@ -108,7 +108,6 @@ The first pass of the night of 2026-12-27, one row for each spec, in the order i
 | Maegu Awakening | done | files, S204, the sheet | the factors, by a test (question 14). In our data 7340, 7365 and 7388 count 3 times their tooltip: to check. |
 | Striker Succession | done | files, S205 | what Roaring Tiger gains with 3 shards (question 45). 5368 has no time in our data. |
 | Dosa Succession | done | the owner, files, S109 | nothing that changes damage in a loop. |
-| Hashashin Awakening | done | the owner, files, S207 | nothing to ask. 5598 counts 2640% in the app for 22 080%. |
 | Berserker Awakening | done | files, S139 | nothing. Combo A has two steps that the app does not let follow (1849 after 1829, 1848 after 2739). |
 | Scholar | done | files, S208 | nothing that changes a combo. |
 | Archer | done | files, S111 | nothing that changes a normal combo. |
@@ -137,6 +136,7 @@ The first pass of the night of 2026-12-27, one row for each spec, in the order i
 | Wizard Awakening | done | files, S202 | nothing. |
 | Wukong | done | the owner, files, S206 | which final versions exclude each other. Our best combo mixes rank III and final versions, which one player cannot have. |
 | Drakania Succession | done | files, the owner, S209, S210 | a combo of 2026 by name: both videos have no text. 6978 has no time in our data. |
+| Hashashin Awakening | done | the owner, files, S207 | nothing to ask. 5598 counts 9600% in the app (one small twister, 12 hits) for 22 080%. |
 
 ## The first six
 

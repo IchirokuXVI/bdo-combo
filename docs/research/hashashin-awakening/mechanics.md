@@ -72,7 +72,7 @@ Both are from the class sheet (S71), by its author; the second is named there af
 
 **B**: 6470 Silent Breach, 5649 Crown Kick, 5640 Dune Slash III, 5641 Flow: Dune Strike, 5644 Collapse III, 5650 Piercing Fang, 5647 Serpent's Coil III, 5637 Flow: Condemnation, 5636 Ensnaring Sands IV, 5710 Prophecy Blade, 5487 Aal's Command.
 
-**Ours**, the best of the generator at 8 s, "Most damage", default Parameters: 5641 Flow: Dune Strike, 5644 Collapse III, 5649 Crown Kick, 5640 Dune Slash III, 5641 Flow: Dune Strike, 6470 Silent Breach, 5650 Piercing Fang, 5647 Serpent's Coil III, 5653 Flow: Voracity, 5636 Ensnaring Sands IV, 6470 Silent Breach, 6118 Sand Tornado. 10.41 s, 716 773% damage, 68 865 %/s (the same steps scored again on 2026-12-27).
+**Ours**, the best of the generator at 8 s, "Most damage", default Parameters: 5641 Flow: Dune Strike, 5644 Collapse III, 5649 Crown Kick, 5640 Dune Slash III, 5641 Flow: Dune Strike, 6470 Silent Breach, 5650 Piercing Fang, 5647 Serpent's Coil III, 5653 Flow: Voracity, 5636 Ensnaring Sands IV, 6470 Silent Breach, 6118 Sand Tornado. 10.41 s, 716 773% damage, 68 865 %/s (the same steps scored again on 2026-12-27) (the same steps scored again on 2026-12-27).
 
 ## Differences
 
@@ -108,7 +108,7 @@ For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game
 
 The combos of this page scored again with the app of 2026-12-27: A 11.09 s, 62 076 %/s; B 10.87 s, 60 031 %/s; Ours 10.41 s, 68 865 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
 
-Missing: nothing to ask. 5598 counts 2640% in the app for 22 080%.
+Missing: nothing to ask. 5598 counts 9600% in the app (one small twister, 12 hits) for 22 080%.
 
 ## Open questions
 
