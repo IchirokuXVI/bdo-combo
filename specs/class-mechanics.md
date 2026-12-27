@@ -63,6 +63,7 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Corsair Awakening](#corsair-awakening) | Scallywags, secret weapon | draft, 2026-12-27 |
 | [Sage Succession](#sage-succession) | Overdrive, Reset, Dimensional Power | draft, 2026-12-27 |
 | [Maehwa Awakening](#maehwa-awakening) | General's Might | draft, 2026-12-27 |
+| [Tamer Awakening](#tamer-awakening) | Resonance, Heuklang | draft, 2026-12-27 |
 
 ## Exceptions that hold in one style only
 
@@ -93,7 +94,7 @@ A list of needs, not a design. The shared system is designed once the classes ar
 | N8 | a form: which skills it allows, what switches it, a buff while in it | Drakania A, Seraph, Nova A, Deadeye, Striker A, Maegu A, Striker S, Wukong, Maehwa S | |
 | N9 | a skill that repeats the damage of the one before it | Agent A, Guardian S | |
 | N10 | a pick made before the fight that changes damage | Agent S, Seraph, Witch S, Wizard S, Wukong | Agent A and S |
-| N11 | what is up at the first step, and what a loop carries into its next pass | Kunoichi S, Musa S, Drakania A, Berserker S, Woosa S, Dosa A, Dark Knight S, Nova A, Wizard S, Sorceress S, Mystic A, Deadeye, Nova S, Sorceress A, Striker A, Maegu A, Striker S, Wukong, Dosa S, Drakania S, Mystic S, Maehwa S, Corsair A | all with a state |
+| N11 | what is up at the first step, and what a loop carries into its next pass | Kunoichi S, Musa S, Drakania A, Berserker S, Woosa S, Dosa A, Dark Knight S, Nova A, Wizard S, Sorceress S, Mystic A, Deadeye, Nova S, Sorceress A, Striker A, Maegu A, Striker S, Wukong, Dosa S, Drakania S, Mystic S, Maehwa S, Corsair A, Tamer A | all with a state |
 | N12 | the search tells combos apart by their state, and keeps one that is still building it | Kunoichi S, Musa S, Drakania A, Seraph, Dosa A, Nova A, Deadeye, Maegu A, Drakania S, Mystic S | all with a state |
 | N13 | the builder says why a skill does its lower damage, or cannot be used | Kunoichi S, Musa S, Drakania A, Seraph, Nova A, Drakania S, Mystic S | all; drawn and approved before it is built |
 | N14 | a skill that nothing starts from standing is not the first of a combo and does not come after a wait | Kunoichi S (3114), Ninja S, Musa S, Agent A, Agent S, Drakania A, Witch A, Maegu S, Guardian A, Guardian S, Seraph, Berserker S, Woosa S, Dosa A, Dark Knight S, Witch S, Woosa A, Shai, Sorceress A, Sage S | flows of every class |
@@ -1310,6 +1311,32 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/maehwa-awaken
 **Needs**: none of its own.
 
 **Check**: 2063 charged: 3 x 12 164 = 36 492%, as the app counts.
+
+## Tamer Awakening
+
+Status: draft, not accepted. Page: [mechanics.md](../docs/research/tamer-awakening/mechanics.md).
+
+**Rule**
+
+| | |
+|---|---|
+| Resonance | the last of 8 skills sets the beast, 1 hour. 2555 Echo asks for one: 8075% x2 for the Dragon, the Tiger or the Turtle, 4038% x4 for the Bird |
+| Heuklang | 933% for each hit, at the highest level, with the skills that have a Heuklang Effect, 2 to 8 hits |
+
+**Simplification**
+
+| what | why it changes little |
+|---|---|
+| Echo is always ready after its cooldown, and the Dragon is on | it is not used up, and all beasts do the same total: 16 150 or 16 152% |
+| Heuklang is always out and near: his hits are a fixed addition to each skill | 1 hour, and a fight stays in one place |
+
+**Data to add**: for each skill its number of Heuklang hits x 933%.
+
+**At the start**: the Dragon and Heuklang.
+
+**Needs**: N11.
+
+**Check**: Allround Spinner: 3 hits and a last of x2 = 5 x 933 = 4665% more.
 
 ## Open questions
 
