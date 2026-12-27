@@ -128,6 +128,9 @@ so each one stays here, also after its numbers are replaced. The source ids are 
 | Kthulupwns85 | <https://www.youtube.com/@Kthulupwns85> | [Succession Maegu PvE Guide September 2026](https://www.youtube.com/watch?v=tlqEGZnXSzs) (S169) | 2026-09-16 | What the double is for, and a combo of maegu-succession | `maegu-succession/mechanics.md` |
 | NotEfficient | <https://www.youtube.com/@NotEfficient> | [Awakening Guardian PVE Combo Guide 2026 | Skill Cancels & Infinite Combo | Black Desert Online](https://www.youtube.com/watch?v=-0ZZBLCOHzU) (S170) | 2026-04-29 | The cancels of guardian-awakening, which skills are slow after which, and what her critical rate reaches | `guardian-awakening/mechanics.md` |
 | BackstepSlash | <https://www.youtube.com/@BackstepSlash> | [Succession Guardian PvE Guide 2026](https://www.youtube.com/watch?v=DbDFvnKrZdA) (S171) | 2026-02-11 | What is used first and what is slow in guardian-succession | `guardian-succession/mechanics.md` |
+| Daiquiri | <https://www.youtube.com/@DaiquiriBDO> | [BDO | Seraph Sacramentum - PVE Combo Guide |](https://www.youtube.com/watch?v=FA477yjXsIg) (S172) | 2026-02-07 | Two combos of seraph-ascension by skill name, normal and Sacramentum | `seraph-ascension/mechanics.md` |
+| DrunkFist | <https://www.youtube.com/@DrunkFist_> | [BDO Seraph Infinite PvE Rotation Guide](https://www.youtube.com/watch?v=hQTEReowAJc) (S173) | 2026-06-22 | A loop of seraph-ascension in keys | `seraph-ascension/mechanics.md` |
+| Borsty | <https://www.youtube.com/@Borstynator> | [BDO Seraph PvE COMBO & ADDONS](https://www.youtube.com/watch?v=AEac_ct5UxE) (S174) | 2025-12-19 | A combo of seraph-ascension for the normal form and Sacramentum | `seraph-ascension/mechanics.md` |
 
 ## To analyze
 

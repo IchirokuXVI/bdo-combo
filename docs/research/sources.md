@@ -186,6 +186,9 @@ Every video, used or waiting, with its creator's channel: [`videos.md`](videos.m
 | S169 | "Succession Maegu PvE Guide September 2026" | Kthulupwns85 | Published 2026-09-16; read 2026-12-27 | E | https://www.youtube.com/watch?v=tlqEGZnXSzs | What the double is for, and a combo of maegu-succession. Description and transcript where there is one; footage not watched |
 | S170 | "Awakening Guardian PVE Combo Guide 2026 | Skill Cancels & Infinite Combo | Black Desert Online" | NotEfficient | Published 2026-04-29; read 2026-12-27 | E | https://www.youtube.com/watch?v=-0ZZBLCOHzU | The cancels of guardian-awakening, which skills are slow after which, and what her critical rate reaches. Description and transcript where there is one; footage not watched |
 | S171 | "Succession Guardian PvE Guide 2026" | BackstepSlash | Published 2026-02-11; read 2026-12-27 | E | https://www.youtube.com/watch?v=DbDFvnKrZdA | What is used first and what is slow in guardian-succession. Description and transcript where there is one; footage not watched |
+| S172 | "BDO | Seraph Sacramentum - PVE Combo Guide |" | Daiquiri | Published 2026-02-07; read 2026-12-27 | E | https://www.youtube.com/watch?v=FA477yjXsIg | Two combos of seraph-ascension by skill name, normal and Sacramentum. Description and transcript where there is one; footage not watched |
+| S173 | "BDO Seraph Infinite PvE Rotation Guide" | DrunkFist | Published 2026-06-22; read 2026-12-27 | E | https://www.youtube.com/watch?v=hQTEReowAJc | A loop of seraph-ascension in keys. Description and transcript where there is one; footage not watched |
+| S174 | "BDO Seraph PvE COMBO & ADDONS" | Borsty | Published 2025-12-19; read 2026-12-27 | E | https://www.youtube.com/watch?v=AEac_ct5UxE | A combo of seraph-ascension for the normal form and Sacramentum. Description and transcript where there is one; footage not watched |
 
 ## Opened and not used
 

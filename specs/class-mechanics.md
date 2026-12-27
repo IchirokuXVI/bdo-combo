@@ -26,6 +26,7 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Maegu Succession](#maegu-succession) | Illusory double | draft, 2026-12-27 |
 | [Guardian Awakening](#guardian-awakening) | Flame of the Calling | draft, 2026-12-27 |
 | [Guardian Succession](#guardian-succession) | Flame of the Calling | draft, 2026-12-27 |
+| [Seraph Ascension](#seraph-ascension) | Sacramentum and Purgatum; Unshakable Will; Sacra: Proclamatio; Focus: Crossing Slash | draft, 2026-12-27 |
 
 ## Exceptions that hold in one style only
 
@@ -53,13 +54,13 @@ A list of needs, not a design. The shared system is designed once the classes ar
 | N5 | extra hits that come by themselves when something with its own cooldown is ready | Musa S | |
 | N6 | a class buff toggle that also sets a state | Agent A, Agent S |  and S |
 | N7 | more hits of a skill while a state is on | Agent S | |
-| N8 | a form: which skills it allows, what switches it, a buff while in it | Drakania A | |
+| N8 | a form: which skills it allows, what switches it, a buff while in it | Drakania A, Seraph | |
 | N9 | a skill that repeats the damage of the one before it | Agent A, Guardian S | |
-| N10 | a pick made before the fight that changes damage | Agent S | Agent A and S |
+| N10 | a pick made before the fight that changes damage | Agent S, Seraph | Agent A and S |
 | N11 | what is up at the first step, and what a loop carries into its next pass | Kunoichi S, Musa S, Drakania A | all with a state |
-| N12 | the search tells combos apart by their state, and keeps one that is still building it | Kunoichi S, Musa S, Drakania A | all with a state |
-| N13 | the builder says why a skill does its lower damage, or cannot be used | Kunoichi S, Musa S, Drakania A | all; drawn and approved before it is built |
-| N14 | a skill that nothing starts from standing is not the first of a combo and does not come after a wait | Kunoichi S (3114), Ninja S, Musa S, Agent A, Agent S, Drakania A, Witch A, Maegu S, Guardian A, Guardian S | flows of every class |
+| N12 | the search tells combos apart by their state, and keeps one that is still building it | Kunoichi S, Musa S, Drakania A, Seraph | all with a state |
+| N13 | the builder says why a skill does its lower damage, or cannot be used | Kunoichi S, Musa S, Drakania A, Seraph | all; drawn and approved before it is built |
+| N14 | a skill that nothing starts from standing is not the first of a combo and does not come after a wait | Kunoichi S (3114), Ninja S, Musa S, Agent A, Agent S, Drakania A, Witch A, Maegu S, Guardian A, Guardian S, Seraph | flows of every class |
 | N15 | a movement skill with no damage as a step: its time, which skills it can cut short and after how many hits, and which follow it | Kunoichi S (920) | most classes |
 | N16 | a skill cannot follow another while a skill with the same keys is looked at first and can be used: that one comes out. On cooldown it still does when the game lets it be used then (N4). Not when the player has locked it | Kunoichi S (4643 and 3114), Ninja S | every class: the client has the order for each piece |
 | N17 | a class and spec can leave a skill out of one style, in generated combos and in suggestions, while the other styles use it | Kunoichi S (4976 in Low APM) | unknown |
@@ -385,6 +386,40 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/guardian-succ
 **Needs**: N9 (5063), N14, N18.
 
 **Check**: as Guardian Awakening.
+
+## Seraph Ascension
+
+Status: draft, not accepted. Page: [mechanics.md](../docs/research/seraph-ascension/mechanics.md).
+
+**Rule**
+
+| form | how | what it opens and closes |
+|---|---|---|
+| Normal | always | everything but Sacra: and Purga: |
+| Sacramentum | absorb 100% or 200% of Black Spirit's Rage; 60 s | Sacra: skills take the place of 9723, 9727, 9731, 9735, 9739, 9743, 9747 and of the skills on Shift + X and Shift + Z. The rest stays |
+| Purgatum | the same, the other pick; 60 s | Purga: skills, 9735 and 9855. Every other normal skill is closed |
+
+| | |
+|---|---|
+| Unshakable Will | attack speed +10%, +15% from the third step, 10 s; needs no form. The steps are ways between skills, which the engine knows |
+| 9856 to 9859 | the cooldown (8 s) of the skill whose key they use |
+
+**Simplification**
+
+| what | why it changes little |
+|---|---|
+| the form is picked before the combo and holds through it | 60 s against combos of 9 s |
+| Unshakable Will: attack speed +15%, always on | its three steps are in every combo read, twice each time round. The app has a limit for attack speed, so it changes the time, not the damage |
+| Proclamatio is a buff of 30 s, as any other | Back Attack Extra Damage only |
+| Focus: Crossing Slash is not counted | PvP only |
+
+**Data to add**: the form of each skill; the piece of 9708 (9503% x3); the cooldown of 9856 to 9859.
+
+**At the start**: the picked form.
+
+**Needs**: N8, N10, N12, N13, N14.
+
+**Check**: our own best combo today mixes both forms or takes Sacra: skills with none open. By the table: 9853 in Sacramentum becomes 9858's key and can not come as itself; 9783, 9855, 9773, 9795 are of Sacramentum; 9858 twice in 9 s is refused by the 8 s unless they are 8 s apart. Combo A: 9783, 9776, 9773, 9691, 9719, 9712, 9707, 9708, 9795, 9787, 9685: all open in Sacramentum.
 
 ## Open questions
 

@@ -89,6 +89,7 @@ The first pass of the night of 2026-12-27, one row for each spec, in the order i
 | Maegu Succession | done | S71, S169, files | nothing for the mechanic. |
 | Guardian Awakening | done | S112, S113, S170, files | nothing for the mechanic. 5174 Flow: Suppress after 5164 Searing Fang is a way our data does not have (combo A). |
 | Guardian Succession | done | S71, S146, S171, files | the time and the damage of 5063 Flow: Black Blood Eruption; 5204 counts 22 112% of 34 384%. |
+| Seraph Ascension | done | S71 (closed), S140, S141, S172, S173, S174, files | nothing that keeps it from being built. The owner can still try whether 9858 comes again before 8 s (question 29). |
 
 ## The first six
 
