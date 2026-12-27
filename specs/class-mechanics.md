@@ -43,7 +43,6 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Deadeye](#deadeye) | ammo, Switch 'N Load, Gunslinger's Standoff, Overcharge | draft, 2026-12-27 |
 | [Ranger Awakening](#ranger-awakening) | Seed of Nature | draft, 2026-12-27 |
 | [Shai](#shai) | Go! out of One-Two-Three | draft, 2026-12-27 |
-| [Nova Succession](#nova-succession) | Thornwood Guards, Axian | draft, 2026-12-27 |
 | [Sorceress Awakening](#sorceress-awakening) | Shards of Darkness, Grim Reaper, Blades of Darkness | draft, 2026-12-27 |
 | [Wizard Awakening](#wizard-awakening) | Keepers Marg and Arne | draft, 2026-12-27 |
 | [Striker Awakening](#striker-awakening) | Martial Spirit Shards, Prey Hunt, Echo Spirit | draft, 2026-12-27 |
@@ -67,6 +66,7 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Hashashin Succession](#hashashin-succession) | Sand Twisters, as in the Awakening | draft, 2026-12-27 |
 | [Ranger Succession](#ranger-succession) | Spirit Arrows | draft, 2026-12-27 |
 | [Mystic Succession](#mystic-succession) | Martial Spirit Shards | draft, 2026-12-27 |
+| [Nova Succession](#nova-succession) | Thornwood Guards, Axian | draft, 2026-12-27 |
 
 ## Exceptions that hold in one style only
 
@@ -879,27 +879,6 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/shai-talent/m
 
 **Check**: 3866 left after its first throw, then 4204: the first throw, and 9 x 6595 = 59 355% if every hit lands.
 
-## Nova Succession
-
-Status: draft, not accepted. Page: [mechanics.md](../docs/research/nova-succession/mechanics.md).
-
-**Rule**
-
-| | |
-|---|---|
-| Thornwood Guards | called by 5988, 30 s, longer with each order. 13 skills give an order: each guard then attacks too |
-| Axian | called by 5996, 1 hour: attacks with 9 of those skills |
-
-**Simplification**: both are always out. Their damage is a fixed addition to each skill that gives an order, so nothing is tracked.
-
-**Data to add**: for each of the 13 skills, guards x hits x 774%, and Axian's part. The number of guards is **not known**: the sheet's 1548% is what two would do.
-
-**At the start**: guards and Axian are out.
-
-**Needs**: N11.
-
-**Check**, with two guards (`unverified`): a skill that orders one attack gains 2 x 774 = 1548%, the figure of the sheet.
-
 ## Sorceress Awakening
 
 Status: draft, not accepted. Page: [mechanics.md](../docs/research/sorceress-awakening/mechanics.md).
@@ -1397,6 +1376,27 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/mystic-succes
 **Needs**: N2, N3, N11, N12, N13.
 
 **Check**: Pansy's loop has 4 spenders with 2 or 3 skills before each: all strong, 2 x 27 112 + 34 274 + 28 162 = 116 660%. Plain they are 50 592%, so the app is 66 068% short for one loop.
+
+## Nova Succession
+
+Status: draft, not accepted. Page: [mechanics.md](../docs/research/nova-succession/mechanics.md).
+
+**Rule**
+
+| | |
+|---|---|
+| Thornwood Guards | two, called by 5988, 30 s, longer with each order. 13 skills give an order: both guards attack, 774% a hit each |
+| Axian | called by 5996, 1 hour: attacks with 9 of those skills, 868% a hit, 3 hits by the sheet |
+
+**Simplification**: both are always out. Their damage is a fixed addition to each skill that gives an order, so nothing is tracked.
+
+**Data to add**: for each of the 13 skills, 1548% for each order (up to 9288% for three of them, by the sheet), and 2604% for Axian on nine of them.
+
+**At the start**: guards and Axian are out.
+
+**Needs**: N11.
+
+**Check**: a skill with one order gains 2 x 774 = 1548%, and 3 x 868 = 2604% from Axian if it is one of his nine.
 
 ## Open questions
 

@@ -106,7 +106,6 @@ The first pass of the night of 2026-12-27, one row for each spec, in the order i
 | Deadeye | done | files, S197 | how much magic Overcharge needs (its tooltip gives no number), and which ammo each figure of our data is for: 63 096% against 10 033% for Bulletstorm shows that lines of several versions are added together. |
 | Ranger Awakening | done | files, S198 | whether the seed attacks once or with each of the 6 skills (question 25), and how long it waits. |
 | Shai | done | files, S121, S199 | the damage of a use of One-Two-Three on cooldown (question 31), and times for 3859 and 4204 in our data. The leaf stacks were not found in our data of the class: which skill Space is there is unverified. |
-| Nova Succession | partly | files, S200 | how many guards stand at once and whether all attack (question 23), and what Axian does (question 24): both change the damage of nearly every skill. The video gives its combos in console keys only; they are not matched to numbers. 5932 has no time in our data. |
 | Sorceress Awakening | done | files, S201, S122 | how much 1806 gains from a shard. In our data 1796 counts 18 040% of 49 861%, 1810 106 554% for 71 036%, and 2869 24 750% for 4950%: to check. |
 | Wizard Awakening | done | files, S202 | nothing to ask. The app adds both forms for 2242, 2235 and the explosion of Aqua Jail, so our best combo is too high. |
 | Striker Awakening | partly | files, S125, S203 | how much a shard adds (question 33), and how long Echo Spirit stays (question 34). 2481 has no time in our data. |
@@ -130,6 +129,7 @@ The first pass of the night of 2026-12-27, one row for each spec, in the order i
 | Hashashin Succession | done | the owner, files, S217 | nothing to ask. |
 | Ranger Succession | done | files, the sheet, S218 | what the helper of Call of the Earth does (question 26, narrowed): 60 s of cooldown, so little. |
 | Mystic Succession | done | files, S211, S219, S220, S221 | the pieces of each skill, one by one; and whether Crouching Wolf leaves enough for the next spender (question 48). |
+| Nova Succession | done | files, the sheet, S200, S222 | whether all 3 hits of Axian land on one enemy, and the combo of S222 in frames. The combos of S200 are in console keys, not matched to numbers. 5932 has no time in our data. |
 
 ## The first six
 

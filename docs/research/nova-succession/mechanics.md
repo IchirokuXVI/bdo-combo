@@ -60,7 +60,7 @@ A is from the class sheet (S71), whose player is named in the row; B is from ano
 **B**: 5954 Prime: Icy Thorns IV, 5961 Prime: Quoratum's Ascension III, 5758 Absolute: Face the Darkness, 5935 Bitter Star, 5969 Prime: Frozen Darkness, 5964 Prime: Fianchetto III, 5958 Prime: Stamma's Mate IV, 5970 Prime: Frozen Earth.
 The player wrote keys; the numbers are ours, from the keys of `game-skills.json`. It says the skills locked at the start of the video must be locked.
 
-**Ours**, the best of the generator at 9 s, "Most damage", default Parameters: 5973 Succession: Vengeful Star, 5969 Prime: Frozen Darkness, 5964 Prime: Fianchetto III, 5954 Prime: Icy Thorns IV, 5859 Queen's Gambit, 5950 Prime: Bitter Reign IV, 5967 Prime: Entangling Icy Thorns III, 5958 Prime: Stamma's Mate IV, 5999 Prime: Storming Star. 8.84 s, 636 761% damage, 72 061 %/s (the same steps scored again on 2026-12-27).
+**Ours**, the best of the generator at 9 s, "Most damage", default Parameters: 5973 Succession: Vengeful Star, 5969 Prime: Frozen Darkness, 5964 Prime: Fianchetto III, 5954 Prime: Icy Thorns IV, 5859 Queen's Gambit, 5950 Prime: Bitter Reign IV, 5967 Prime: Entangling Icy Thorns III, 5958 Prime: Stamma's Mate IV, 5999 Prime: Storming Star. 8.84 s, 636 761% damage, 72 061 %/s (the same steps scored again on 2026-12-27) (the same steps scored again on 2026-12-27).
 
 ## Differences
 
@@ -91,17 +91,19 @@ For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game
 
 | what | how sure | source |
 |---|---|---|
-| The fight opens with the buff of critical hits and casting speed, then seven skills in any order | player | S200, 2026-03-02 |
-| The guide never names the guards: they come by themselves from the skills she uses | player | S200, 2026-03-02: absent, so only a hint that they need no care |
-| Each guard adds 774% for each hit of a skill that gives an order, and Axian 2604% for each order by the sheet | tooltips, sheet | 5988, 5996 |
+| There are two guards. 5988 has four effects: two that call the guards (60192, first and second), and two that make the first and the second one attack. A skill that gives an order fires both, and only if the guards are out | files | effects 18354, 18355, 8097 and 8098; the condition `summons out(60192)` on her attacks |
+| Two guards x 774% = 1548%, the sheet's figure for one order | computed | agrees with the sheet |
+| Axian does 868% a hit, up to 10 targets. The sheet's 2604% is 3 hits of it | files, computed | text of 5996: `SUCCESSION_ACIAN_DAM(868)`; 3 x 868 = 2604 |
+| Calling Axian needs guards that are out; the same keys send him away | files | ways into 5996 |
+| The fight opens with the buff of critical hits and casting speed, then seven skills in any order. The guards are not named | player | S200, 2026-03-02 |
 
 The combos of this page scored again with the app of 2026-12-27: A 11.36 s, 55 653 %/s (2 breaks); B 9.51 s, 43 861 %/s; Ours 8.84 s, 72 061 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
 
-Missing: how many guards stand at once and whether all attack (question 23), and what Axian does (question 24): both change the damage of nearly every skill. The video gives its combos in console keys only; they are not matched to numbers. 5932 has no time in our data.
+Missing: whether all 3 hits of Axian land on one enemy, and the combo of S222 in frames. The combos of S200 are in console keys, not matched to numbers. 5932 has no time in our data.
 
 ## Open questions
 
-- How many guards a player has at once: the sheet's 1548% is two of 774%.
+- Answered by the files on 2026-12-27: two guards, both attack at each order.
 
 For the game (a test by the owner):
 

@@ -236,6 +236,7 @@ Every video, used or waiting, with its creator's channel: [`videos.md`](videos.m
 | S219 | "Ultimate Succ Mystic PVE Guide - Black Desert Online 2026" | Pansy | Published 2026-05-14; read 2026-12-27 | E | https://www.youtube.com/watch?v=JXCqn2VY8TY | How many skills fill the shards, in what order the three spenders come, and a whole loop of mystic-succession with its small combos. Description and transcript where there is one; footage not watched |
 | S220 | "FULL SUCCESSION MYSTIC PVE GUIDE!" | Rishn4 | Published 2025-09-16; read 2026-12-27 | E | https://www.youtube.com/watch?v=6XrhcW2p6QM | Which small combos fill the shards and why each is in the loop. Description and transcript where there is one; footage not watched |
 | S221 | "[BDO/검은사막] 전승 미스틱 Combo / Succession Mystic PVE Combo" | 아이스멜론 | Published 2025-05-08; read 2026-12-27 | E | https://www.youtube.com/watch?v=FW-YIk8Q2cA | A combo by name in Korean, and the idea: fill the shards, then one of the three spenders. Description and transcript where there is one; footage not watched |
+| S222 | "Succession Nova PvE Guide October 2026 Buffs" | StregaBDO | Published 2026-10-18; read 2026-12-27 | E | https://www.youtube.com/watch?v=9eU-yzNyxo8 | Only chapters, no text and no transcript: buffs, combo and how Axian is called for nova-succession after the buffs of October 2026. To be watched. Description and transcript where there is one; footage not watched |
 
 ## Opened and not used
 
