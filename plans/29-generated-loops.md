@@ -3,8 +3,9 @@
 Written: 2026-12-27. This plan is disposable. Durable results go to `specs/`.
 Status: accepted by the owner on 2026-12-27, with
 [decision 0074](../specs/decisions/0074-generated-loops.md). Part A is built
-(2026-12-27, step 9 tried and left out, see "What part A found"). Part B waits
-for the mocks of step 10, frames 169 to 174 in Claude Design.
+(2026-12-27, step 9 tried and left out, see "What part A found"). Part B is built
+the same day, from mocks 169 to 174, approved by the owner. Left: the owner
+tries it in the app.
 
 Read `AGENTS.md` first, then decision 0074,
 [decision 0064](../specs/decisions/0064-suggestions-and-the-combo-generator.md),
@@ -64,7 +65,7 @@ Messages, to be approved with the mocks:
 
 | When | Text |
 |---|---|
-| Under the switch | "The last skill leads back into the first. A combo you start from is in every pass too." |
+| Under the switch | "The last skill leads back into the first." |
 | "At a total damage" and "When a monster dies", with Loop on | "A loop has no end" |
 | No loop from the combo in the builder | the messages below, with "or start from nothing" in place of "or exclude fewer skills" |
 | That combo is longer than the longest pass | "Your combo already lasts 12.4 s.", "Set a longer time, or start from nothing.", as today |
@@ -150,6 +151,26 @@ settings of the table above. DPS in `%/s`.
 - Not caught by a test: the shorter search above (a test would take seconds),
   and a loop checked on its first pass only, inside the
   search. The test of `placeWaits` covers the waits of later passes.
+
+## What part B found
+
+2026-12-27, `computed` in the built app, on one computer of 24 threads, one
+search at a time, default parameters:
+
+| Class, style | Combo, 30 s | Loop, 40 s | Times as long |
+|---|---|---|---|
+| Ninja Succession, Most damage | 7.0 s | 18.2 s | 2.6, over the 2 asked for |
+| Warrior Succession, Most damage | 8.5 s | 16.7 s | 2.0 |
+| Musa Succession, Low APM | 7.5 s | 13.7 s | 1.8 |
+
+- Before two changes the first two took 23.8 and 21.3 s. The search scores no
+  more loops once 80 of them hold (40 in the narrower searches) instead of 300
+  in all, and the search without waits leaves no skill early.
+- All 58 classes and specs after them, 40 s, waits allowed: 3 loops each, all
+  hold, none over 40 s, 99.97% of the DPS of before on average. Lower: Wizard
+  Awakening 99.2%, Woosa Awakening 99.5%.
+- "Usually less than 30 seconds" is true for these. The app uses at most 4
+  workers, so a computer with fewer cores takes longer; not measured.
 
 ## Done when
 

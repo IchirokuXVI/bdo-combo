@@ -76,10 +76,16 @@ const FULL_LOOKS = 4
 const REFERENCE: Width = { kept: 25, same: 6, moment: 0.05 }
 /** The same for loops, whose passes are longer: twice the moment takes half the time, and finds loops as good. */
 const LOOP_MOMENT = 0.1
-const GENERATE_LOOP: Width = { kept: 80, same: 12, moment: LOOP_MOMENT }
+const GENERATE_LOOP: LoopWidth = { kept: 80, same: 12, moment: LOOP_MOMENT, hold: 80 }
+/**
+ * Of the loops with the best estimates, how many that hold are scored: the best
+ * is among the first ones. Enough for the narrower searches.
+ */
+const HOLD = 40
+type LoopWidth = Width & { hold: number }
 
 /**
- * The loops of a search that are scored: those with the best estimates. The
+ * The most loops of a search that are scored: those with the best estimates. The
  * estimate is of a pass from a cold start; only the score of the repeating
  * pass decides (decision 0074, point 7).
  */
@@ -385,7 +391,7 @@ type Found = MadeCombo & { combo: Grown }
 /** Runs one search: `others` are combos that the ones it finds must still be able to differ from. */
 type Run = (
   by: Search,
-  width: Width,
+  width: Width & { hold?: number },
   others: readonly Found[],
   progress: (share: number) => void,
 ) => {
@@ -522,10 +528,14 @@ function loopRun(
       (share) => progress(share * 0.8),
     )
     trim()
-    const best = rated.flatMap((one, i) => {
-      progress(0.8 + (0.2 * i) / rated.length)
-      return settle(by, one) ?? []
-    })
+    const { hold = HOLD } = width
+    const best: Found[] = []
+    for (const one of rated) {
+      if (best.length === hold) break
+      progress(0.8 + (0.2 * best.length) / hold)
+      const found = settle(by, one)
+      if (found) best.push(found)
+    }
     return { best: best.sort((a, b) => b.value - a.value) }
   }
 }
@@ -792,19 +802,16 @@ function* searching(
  * the same search, so the second alone finds less for some classes: the
  * better combos of both count, and none is worse than without leaving early
  * (decision 0067, point 5). Loops with waits also without them, which leaves
- * the search more room: a loop with no wait can be the better one.
+ * the search more room: a loop with no wait can be the better one. That search leaves
+ * no skill early: with both it never found the best loop, and took as long.
  */
 export function* generating(
   input: GenerateInput,
 ): Generator<MakeRound, GeneratedCombos | NoCombo, (Made | NoCombo)[]> {
   const both = input.end.kind === 'loop' && input.waits && input.style !== 'flow'
-  const works = (both ? [false, true] : [false]).flatMap((noWaits) =>
-    [false, true].map((early) => ({
-      own: { ...(early && { early }), ...(noWaits && { noWaits }) },
-      work: searching(input),
-      jobs: 0,
-    })),
-  )
+  const ways: { early?: boolean; noWaits?: boolean }[] = [{}, { early: true }]
+  if (both) ways.push({ noWaits: true })
+  const works = ways.map((own) => ({ own, work: searching(input), jobs: 0 }))
   const found: (Made[] | NoCombo | undefined)[] = works.map(() => undefined)
   let answers: (Made | NoCombo)[] | undefined
   for (;;) {

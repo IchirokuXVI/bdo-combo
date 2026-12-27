@@ -12,8 +12,8 @@
     align-items: flex-start;
     justify-content: flex-end;
     gap: var(--space-4);
-    // The title and two lines under it.
-    min-height: calc(var(--text-22) * 1.2 + var(--space-4) + 2 * 1.35 * var(--text-14));
+    // The title and three lines under it.
+    min-height: calc(var(--text-22) * 1.2 + var(--space-4) + 3 * 1.35 * var(--text-14));
   }
 }
 
@@ -81,6 +81,38 @@
   @include phone {
     grid-template: 'figures' auto 'icons' auto 'about' auto 'buttons' auto / minmax(0, 1fr);
     padding: var(--space-16);
+  }
+}
+
+// Its six figures take the room of a row of icons on a phone.
+.loop {
+  .figures {
+    gap: var(--space-24);
+
+    // Labels of two lines there: six on one line are wider than the room.
+    @media (max-width: 1100px) {
+      align-items: flex-end;
+      gap: var(--space-12);
+
+      dt {
+        white-space: normal;
+      }
+    }
+
+    @include phone {
+      display: grid;
+      grid-template-columns: auto auto;
+      align-content: start;
+      justify-content: start;
+      gap: var(--space-4) var(--space-24);
+      height: calc(3 * (1.35 * var(--text-14) + 1.2 * var(--text-28)) + 2 * var(--space-4));
+    }
+  }
+
+  .icons {
+    @include phone {
+      --rows: 2;
+    }
   }
 }
 

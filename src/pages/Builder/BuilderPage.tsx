@@ -1,5 +1,5 @@
 import { ArrowArcLeftIcon, ArrowCounterClockwiseIcon } from '@phosphor-icons/react'
-import { useEffect, useId, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { Button } from '../../components/Button/Button.tsx'
 import { ClassField } from '../../components/ClassField/ClassField.tsx'
 import { CheckList } from '../../components/CheckList/CheckList.tsx'
@@ -65,6 +65,7 @@ import {
   addSkills,
   buildingOptions,
   comboOf,
+  hasGrey,
   keepHits,
   matchesSearch,
   moveSkill,
@@ -217,7 +218,7 @@ function builderExtra(
 
 /**
  * The combo builder (decisions 0016, 0039, 0040 and 0058; mocks 5, 20 to
- * 22, 60 to 68, 98, 101, 103, 112, 147 to 158 and 163 to 168): the panel with the combo's
+ * 22, 60 to 68, 98, 101, 103, 112, 147 to 158 and 163 to 174): the panel with the combo's
  * figures, then three tabs. Combo has the steps and their checks, the strings and
  * skills that can be added; Parameters has what the user set once for every
  * combo; Generator makes whole combos. Undo, Reset combo and Save are in the header. Every figure and
@@ -362,10 +363,11 @@ export function BuilderPage({
   // and the add-on rows.
   const folder = specFolder(kept)
   const of: ScoredClass = useMemo(() => ({ folder, skills: NO_SKILLS }), [folder])
-  const extra = useMemo(
-    () => builderExtra(kept.bonus, kept.effectsUp, kept.loop),
-    [kept.bonus, kept.effectsUp, kept.loop],
+  const extraOf = useCallback(
+    (loop: boolean) => builderExtra(kept.bonus, kept.effectsUp, loop),
+    [kept.bonus, kept.effectsUp],
   )
+  const extra = useMemo(() => extraOf(kept.loop), [extraOf, kept.loop])
   // With the user's parameters. When their attack speed is too fast, the
   // figures and the steps are those at the highest speed that works
   // (decision 0058, point 15).
@@ -394,9 +396,7 @@ export function BuilderPage({
     return picks?.filter((pick) => !pick.skills.some((skill) => out.has(skill)))
   }, [picks, learned, data])
   // The steps after a break are grey. A last skill that cannot end a combo is so only until one follows.
-  const grey =
-    result?.break !== undefined &&
-    !(result.break.kind === 'last' && result.break.step === steps.length)
+  const grey = result !== undefined && hasGrey(result, steps.length)
   // Skills that cannot be learned together: like grey ones, to fix before anything is added.
   const apart = useMemo(() => (skills ? notTogether(steps, skills) : []), [steps, skills])
   const asks =
@@ -594,10 +594,11 @@ export function BuilderPage({
     change(snapshot({ steps: next }), `${all.length} skills added`, selected)
   }
 
-  /** "Use this combo": its steps as they were found, with their waits. One Undo brings the old ones back. */
-  function takeGenerated(next: readonly BuildStep[]) {
+  /** "Use this combo": its steps as they were found, with their waits, and Loop on for a loop. One Undo brings the old ones back. */
+  function takeGenerated(next: readonly BuildStep[], loop: boolean) {
     const waits = kept.waits || next.some(({ wait }) => wait)
-    change(snapshot({ steps: next, waits }), 'The generated combo is in the builder', undefined, false)
+    const said = `The generated combo is in the builder${loop === kept.loop ? '' : `, Loop ${loop ? 'on' : 'off'}`}`
+    change(snapshot({ steps: next, waits, loop }), said, undefined, false)
   }
 
   function move(from: number, to: number) {
@@ -1060,12 +1061,10 @@ export function BuilderPage({
                     choices={game?.choices ?? NO_CHOICES}
                     codes={codes}
                     steps={steps}
-                    scored={scored}
-                    grey={grey}
                     loop={kept.loop}
                     waits={kept.waits}
                     parameters={parameters}
-                    extra={extra}
+                    extraOf={extraOf}
                     settings={settings}
                     onSettings={changeSettings}
                     search={generator}

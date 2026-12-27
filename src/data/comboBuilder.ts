@@ -93,6 +93,10 @@ export function buildingOptions(
   return scored ? { ...options, usedAttackSpeed: scored.speed } : options
 }
 
+/** Whether steps of a combo turn grey: those after a break, but not a last skill that only cannot end it. */
+export const hasGrey = ({ break: broken }: ComboResult, count: number) =>
+  broken !== undefined && !(broken.kind === 'last' && broken.step === count)
+
 /** Why a combo cannot be saved (app-screens.md, "Save combo not available"). */
 export type SaveProblem = 'empty' | 'grey' | 'loop'
 

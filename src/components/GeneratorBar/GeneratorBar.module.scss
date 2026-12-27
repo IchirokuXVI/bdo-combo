@@ -79,17 +79,28 @@
   }
 }
 
-.cancels {
+.switches {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--space-24);
   margin-top: var(--space-12);
 
-  // On a phone the help takes two lines: the same room with a shorter one.
-  @include phone {
-    min-height: calc(1.5 * (var(--text-16) + 2 * var(--text-14)));
-    margin-top: var(--space-16);
+  // The help of the second takes two lines: the same room with a shorter one.
+  @media (max-width: 1100px) {
+    > :last-child {
+      min-height: calc(1.5 * (var(--text-16) + 2 * var(--text-14)));
+    }
 
     > button {
       align-items: flex-start;
     }
+  }
+
+  @include phone {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-16);
+    margin-top: var(--space-16);
   }
 }
 

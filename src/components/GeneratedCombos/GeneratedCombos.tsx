@@ -1,10 +1,12 @@
 import { useId, useLayoutEffect, useRef, useState, type Ref } from 'react'
-import type { GeneratedItem } from '../../data/generatorView.ts'
+import { counted, type GeneratedItem } from '../../data/generatorView.ts'
 import { Button } from '../Button/Button.tsx'
 import { SkillIcon } from '../SkillIcon/SkillIcon.tsx'
 import styles from './GeneratedCombos.module.scss'
 
 export type GeneratedCombosProps = {
+  /** They are loops, or will be when there are none yet. */
+  loop?: boolean
   /** The combos found, best first. None before the first search. */
   items?: readonly GeneratedItem[]
   /** What they were made with: "Most damage, ends after 10 s, Magaia Temple, 2,220 AP". */
@@ -18,16 +20,26 @@ export type GeneratedCombosProps = {
   headingRef?: Ref<HTMLHeadingElement>
 }
 
-const PLACES = ['The best combo appears here.', 'A second combo that differs from it.', 'A third one.']
+const places = (one: string) => [
+  `The best ${one} appears here.`,
+  `A second ${one} that differs from it.`,
+  'A third one.',
+]
+const LINES = {
+  combo:
+    'Up to 3 appear here, best first. Using one replaces the skills in the builder, and Undo brings them back.',
+  loop: 'Up to 3 appear here, best first. Using one replaces the skills in the builder and turns its Loop switch on. Undo brings both back.',
+}
 
 /**
  * Up to 3 generated combos, each with its figures, its skills and "Use this
- * combo" (mocks 147 to 151 and 153). Three places of one size are there from
+ * combo" (mocks 147 to 151, 153 and 169 to 173). Three places of one size are there from
  * the start, so nothing moves when they are found.
  */
 export function GeneratedCombos({
+  loop = false,
   items,
-  line = 'Up to 3 appear here, best first. Using one replaces the skills in the builder, and Undo brings them back.',
+  line = LINES[loop ? 'loop' : 'combo'],
   stale = false,
   onDetails,
   onUse,
@@ -35,27 +47,28 @@ export function GeneratedCombos({
 }: GeneratedCombosProps) {
   const titleId = useId()
   const count = items?.length ?? 0
+  const all = places(loop ? 'loop' : 'combo')
   const empty = (at: number) =>
     !items
-      ? PLACES[at]
+      ? all[at]
       : at === count
-        ? `Only ${count} ${count === 1 ? 'combo was' : 'combos were'} found for these settings.`
+        ? `Only ${counted(count, loop)} ${count === 1 ? 'was' : 'were'} found for these settings.`
         : ''
   return (
     <section aria-labelledby={titleId}>
       <div className={styles.heading}>
         <h2 id={titleId} ref={headingRef} tabIndex={-1} className={styles.title}>
-          {items ? `${count} ${count === 1 ? 'combo' : 'combos'}` : 'Combos'}
+          {items ? counted(count, loop) : loop ? 'Loops' : 'Combos'}
         </h2>
         <p className={styles.line}>{line}</p>
       </div>
       <ol className={styles.list} aria-busy={stale}>
-        {PLACES.map((_, at) => {
+        {all.map((_, at) => {
           const item = items?.[at]
           return (
             <li
               key={at}
-              className={item ? `${styles.combo} ${stale ? styles.stale : ''}` : styles.place}
+              className={item ? `${styles.combo} ${item.loop ? styles.loop : ''} ${stale ? styles.stale : ''}` : styles.place}
               tabIndex={item ? -1 : undefined}
               inert={stale && item !== undefined}
             >
@@ -81,7 +94,7 @@ function Combo({
   item: GeneratedItem
   at: number
 } & Pick<GeneratedCombosProps, 'onDetails' | 'onUse'>) {
-  const name = `combo ${at + 1}`
+  const name = `${item.loop ? 'loop' : 'combo'} ${at + 1}`
   return (
     <>
       <dl className={styles.figures}>

@@ -14,6 +14,8 @@ export type GeneratorChoices = {
   style: Style
   start: StartFrom
   end: EndSetting
+  /** Loops are made: only after a time, that of their longest pass. */
+  loop: boolean
   /** Cancels before the first hit. Low APM never uses them, and shows the switch off. */
   noHits: boolean
 }
@@ -44,6 +46,8 @@ export type GeneratorBarProps = {
   onCancel: () => void
   /** Goes to the combos, on a phone. None while there are none. */
   onSee?: () => void
+  /** What `onSee` goes to. */
+  found?: 'combos' | 'loops'
 }
 
 const STARTS: Record<StartFrom, string> = {
@@ -58,7 +62,7 @@ const ENDS: readonly { value: EndKind; label: string }[] = [
 
 /**
  * The settings of the combo generator, "Generate combo", and the one place
- * where the tab says something (mocks 147 to 151, 153 and 163 to 165). It has one height
+ * where the tab says something (mocks 147 to 151, 153, 163 to 165 and 169 to 173). It has one height
  * whatever is chosen or said, so the combos under it stay in place.
  */
 export function GeneratorBar({
@@ -76,8 +80,9 @@ export function GeneratorBar({
   onGenerate,
   onCancel,
   onSee,
+  found = 'combos',
 }: GeneratorBarProps) {
-  const { style, start, end, noHits } = value
+  const { style, start, end, loop, noHits } = value
   const lowApm = style === 'low-apm'
   const working = share !== undefined
   const messageRef = useRef<HTMLDivElement>(null)
@@ -161,9 +166,9 @@ export function GeneratorBar({
                 labelHidden
                 label="Seconds"
                 unit="s"
-                value={end.seconds}
+                value={loop ? end.pass : end.seconds}
                 disabled={off}
-                onChange={(seconds) => changeEnd({ seconds })}
+                onChange={(typed) => changeEnd(loop ? { pass: typed } : { seconds: typed })}
               />
             )}
           </div>
@@ -181,7 +186,14 @@ export function GeneratorBar({
           )}
         </Setting>
       </div>
-      <div className={styles.cancels}>
+      <div className={styles.switches}>
+        <Toggle
+          label="Loop"
+          help={off ? undefined : 'The last skill leads back into the first.'}
+          checked={loop}
+          unavailable={off}
+          onChange={(next) => onChange({ ...value, loop: next })}
+        />
         <Toggle
           label="Cancels before the first hit"
           help={
@@ -250,7 +262,7 @@ export function GeneratorBar({
         {onSee && !working && (
           <div className={styles.see}>
             <Button kind="other" onClick={onSee}>
-              See the combos
+              See the {found}
             </Button>
           </div>
         )}

@@ -8,6 +8,7 @@ import { fromSeq, placeWaits, scoreBuilding } from '../../data/comboBuilder.ts'
 import { methodDataOf } from '../../data/gameMethod.ts'
 import { loadedGameSkills, loadGameSkills } from '../../data/gameSkills.ts'
 import { sourceFor } from '../../data/researchData.ts'
+import { DEFAULT_SETTINGS } from '../../data/generatorKept.ts'
 import type { Generate } from '../../data/searchWorkers.ts'
 import { seqInNumbers } from '../../data/skillCodes.ts'
 import { methodOptions } from '../../data/comboFigures.ts'
@@ -1002,19 +1003,19 @@ export const SuggestionsOnAPhone = meta.story({
 })
 
 /**
- * A search that finds the community combo and mock 5, and waits for the story
+ * A search that finds the community combo and mock 5, or what it is given, and waits for the story
  * before it is done: the search itself takes seconds, and has its own tests.
  */
-function searchUntilTold() {
+function searchUntilTold(finds: readonly string[] = [C1_SEQ, MOCK_5]) {
   let finish = () => {}
   const generate = fn<Generate>((_of, input, { progress, done }) => {
     progress(0.45)
     finish = () =>
       done({
         reached: true,
-        combos: [C1_SEQ, MOCK_5].map((seq) => {
+        combos: finds.map((seq) => {
           const steps = [...input.steps, ...fromSeq(seqInNumbers(seq))]
-          const result = scoreBuilding(steps, false, input.data, input.options)
+          const result = scoreBuilding(steps, input.end.kind === 'loop', input.data, input.options)
           return { steps, result, skillsPerSecond: 2, flows: 4, givesUp: 0 }
         }),
       })
@@ -1103,7 +1104,55 @@ export const PickASkillToLearn = meta.story({
   },
 })
 
-/** Mock 151: a loop has no generator, and the settings keep their place. */
-export const NoGeneratorForALoop = meta.story({
-  args: { tab: 'generator', initial: ninja(LOOP, { loop: true }) },
+const loopSearch = searchUntilTold([LOOP])
+
+/**
+ * Mock 169: a loop is asked for with the generator's own switch, and nothing
+ * moves. "Use this combo" turns Loop on in the builder, whose figures are then
+ * those of the result (dps-method.md, "Succession Ninja"), and one Undo takes
+ * back both the skills and the switch.
+ */
+export const GenerateAndUseALoop = meta.story({
+  args: { tab: 'generator', initial: ninja(MOCK_5, { up: false }), generate: loopSearch.generate },
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const before = places(canvasElement)
+    await userEvent.click(canvas.getByRole('switch', { name: 'Loop' }))
+    await userEvent.click(canvas.getByRole('button', { name: 'Generate combo' }))
+    await expect(loopSearch.generate.mock.lastCall![1].end).toEqual({ kind: 'loop', seconds: 40 })
+    loopSearch.finish()
+    await expect(await canvas.findByRole('heading', { name: '1 loop' })).toBeVisible()
+    await expect(places(canvasElement)).toEqual(before)
+
+    const panel = within(canvas.getByRole('region', { name: 'Your combo' }))
+    await userEvent.click(canvas.getByRole('button', { name: 'Use this combo: loop 1' }))
+    await expect(panel.getByText('DPS (%/s), repeating')).toBeVisible()
+    await expect(canvas.getAllByText('64,218')).toHaveLength(2)
+    await expect(canvas.getByRole('button', { name: 'In the builder' })).toBeDisabled()
+
+    await userEvent.click(canvas.getByRole('button', { name: 'Undo' }))
+    await expect(panel.queryByText('DPS (%/s), repeating')).toBeNull()
+    await expect(canvas.getByRole('button', { name: 'Use this combo: loop 1' })).toBeEnabled()
+    await expect(canvas.getByRole('button', { name: 'Undo' })).toBeDisabled()
+  },
+})
+
+const startSearch = searchUntilTold()
+
+/**
+ * Decision 0074, point 1: the Loop switch of the Combo tab does not matter to the
+ * generator. A loop can be the start of a combo that ends, without its wait back to the start.
+ */
+export const StartFromALoop = meta.story({
+  args: {
+    tab: 'generator',
+    initial: ninja(LOOP, { loop: true }),
+    generate: startSearch.generate,
+    settings: { ...DEFAULT_SETTINGS, start: 'builder' },
+  },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Generate combo' }))
+    const { steps } = startSearch.generate.mock.lastCall![1]
+    await expect(steps).toHaveLength(20)
+    await expect(steps.filter(({ wait }) => wait)).toEqual([])
+  },
 })

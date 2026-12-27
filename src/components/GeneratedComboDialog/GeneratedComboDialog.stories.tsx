@@ -18,6 +18,7 @@ const meta = preview.meta({
   args: {
     title: 'Combo 1',
     item: {
+      loop: false,
       figures: [],
       skills: [...SKILLS, ...SKILLS, ...SKILLS, ...SKILLS],
       learn: SKILLS.slice(2),
@@ -43,3 +44,17 @@ export const Used = meta.story({ args: { item: { ...Open.composed.args.item, use
 
 /** Mock 158. */
 export const Phone = meta.story({ globals: { viewport: { value: 'phone' } } })
+
+/** Mock 172: a loop, with a wait on the way and the one before it starts again. */
+export const Loop = meta.story({
+  args: {
+    title: 'Loop 1',
+    item: {
+      ...Open.composed.args.item,
+      loop: true,
+      skills: SKILLS.map((skill, i) => (i === 3 ? { ...skill, wait: 0.09 } : skill)),
+      restart: 0.32,
+      summary: '96,113 %/s repeating, 95,525 %/s first pass, 12.00 s, attack speed 43% to 54%',
+    },
+  },
+})

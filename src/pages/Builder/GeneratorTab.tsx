@@ -3,15 +3,14 @@ import { GeneratedComboDialog } from '../../components/GeneratedComboDialog/Gene
 import { GeneratedCombos } from '../../components/GeneratedCombos/GeneratedCombos.tsx'
 import { GeneratorBar } from '../../components/GeneratorBar/GeneratorBar.tsx'
 import { GeneratorSkillsDialog } from '../../components/GeneratorSkillsDialog/GeneratorSkillsDialog.tsx'
-import { together, type BuilderSkills } from '../../data/builderView.ts'
+import { restartStep, together, type BuilderSkills } from '../../data/builderView.ts'
 import { className } from '../../data/classLine.ts'
 import type { ClassSpec } from '../../data/classes.ts'
-import { buildingOptions, scoreBuilt, toSeq, type BuildStep } from '../../data/comboBuilder.ts'
+import { buildingOptions, hasGrey, scoreBuilt, toSeq, type BuildStep } from '../../data/comboBuilder.ts'
 import {
   monsterLine,
   type BuilderOptions,
   type ScoredClass,
-  type ScoredCombo,
 } from '../../data/comboFigures.ts'
 import {
   DEFAULT_EXCLUSIONS,
@@ -46,7 +45,7 @@ import type { useGenerator } from '../../data/useGenerator.ts'
 import styles from './GeneratorTab.module.scss'
 
 /** A search, with what tells whether its figures were for other parameters. */
-export type GeneratorAsked = Asked & { parameters: Parameters; extra: string }
+export type GeneratorAsked = Asked & { loop: boolean; parameters: Parameters; extra: string }
 
 export type GeneratorTabProps = {
   of: ClassSpec
@@ -61,19 +60,18 @@ export type GeneratorTabProps = {
   codes: readonly string[]
   /** The combo in the builder. */
   steps: readonly BuildStep[]
-  scored?: ScoredCombo
-  grey: boolean
+  /** The Loop switch of the Combo tab. The generator has its own (decision 0074, point 1). */
   loop: boolean
   waits: boolean
   parameters: Parameters
-  /** What the builder adds to the parameters. */
-  extra: BuilderOptions
+  /** What the builder adds to the parameters, for a combo or for a loop. */
+  extraOf: (loop: boolean) => BuilderOptions
   settings: GeneratorSettings
   onSettings: (settings: GeneratorSettings) => void
   /** The page keeps it, so a search goes on while another tab is open. */
   search: ReturnType<typeof useGenerator<GeneratorAsked>>
   /** "Use this combo". */
-  onUse: (steps: readonly BuildStep[]) => void
+  onUse: (steps: readonly BuildStep[], loop: boolean) => void
 }
 
 const NONE: readonly string[] = []
@@ -82,8 +80,8 @@ const same = (a: readonly BuildStep[], b: readonly BuildStep[]) =>
   toSeq(a) === toSeq(b)
 
 /**
- * The Generator tab of the combo builder (decision 0064; mocks 147 to 158 and 163 to 165):
- * the settings, then up to 3 combos the search makes from them. The stats,
+ * The Generator tab of the combo builder (decisions 0064 and 0074; mocks 147 to 158, 163 to 165
+ * and 169 to 174): the settings, then up to 3 combos or loops the search makes from them. The stats,
  * the monster and "Allow waits" are those of the other two tabs.
  */
 export function GeneratorTab({
@@ -95,12 +93,10 @@ export function GeneratorTab({
   choices,
   codes,
   steps,
-  scored,
-  grey,
-  loop,
+  loop: builderLoop,
   waits,
   parameters,
-  extra,
+  extraOf,
   settings,
   onSettings,
   search,
@@ -111,6 +107,8 @@ export function GeneratorTab({
   const headingRef = useRef<HTMLHeadingElement>(null)
   const { folder } = scoredAs
   const { found, state } = search
+  const { loop } = settings
+  const extra = useMemo(() => extraOf(loop), [extraOf, loop])
 
   const exclusions = settings.excluded[folder] ?? DEFAULT_EXCLUSIONS
   const picks = settings.picks[folder] ?? NONE
@@ -134,33 +132,45 @@ export function GeneratorTab({
   const changePicks = (next: readonly string[]) =>
     change({ picks: { ...settings.picks, [folder]: next } })
 
-  const end = useMemo(() => endView(settings.end, parameters), [settings.end, parameters])
-  const duration = scored?.result.duration
+  const end = useMemo(() => endView(settings.end, parameters, loop), [settings.end, parameters, loop])
+  // The combo in the builder as a start: one pass, whatever the Loop switch of its tab.
+  const begins = useMemo(() => {
+    if (!data || steps.length === 0) return undefined
+    const restart = restartStep(
+      scoreBuilt(steps, builderLoop, data, parameters, scoredAs, extraOf(builderLoop)).result,
+      builderLoop,
+    )
+    const own = steps.map((step, i) => (i === restart ? { ...step, wait: false } : step))
+    return { steps: own, scored: scoreBuilt(own, false, data, parameters, scoredAs, extra) }
+  }, [data, steps, builderLoop, parameters, scoredAs, extraOf, extra])
+  const duration = begins?.scored.result.duration
   const builder =
     steps.length === 0
       ? { unavailable: 'It is empty' }
-      : grey
+      : begins && hasGrey(begins.scored.result, steps.length)
         ? { unavailable: 'It has grey skills' }
         : {
             text: `${steps.length} ${steps.length === 1 ? 'skill' : 'skills'}${duration === undefined ? '' : `, ${seconds(duration)}`}`,
           }
   // A start or an end that cannot be used now is kept for when it can.
   const start = 'unavailable' in builder ? 'nothing' : settings.start
-  const extraKey = JSON.stringify(extra)
+  const extraKey = JSON.stringify(extraOf(found?.asked.loop ?? loop))
 
   const items = useMemo(() => {
     if (!found || !data || !skills) return undefined
+    const { asked } = found
     return found.combos.map((combo) =>
       generatedItem(
         combo,
-        scoreBuilt(combo.steps, false, data, parameters, scoredAs, extra),
-        found.asked.style,
+        scoreBuilt(combo.steps, asked.loop, data, parameters, scoredAs, extraOf(asked.loop)),
+        asked.loop,
+        asked.style,
         shownChoices,
         skills,
-        same(combo.steps, steps),
+        builderLoop === asked.loop && same(combo.steps, steps),
       ),
     )
-  }, [found, data, skills, parameters, scoredAs, extra, shownChoices, steps])
+  }, [found, data, skills, parameters, scoredAs, extraOf, shownChoices, steps, builderLoop])
 
   const off: Said | undefined = loading
     ? { kind: 'quiet', what: `Loading the skills of ${className(of)}.` }
@@ -170,13 +180,7 @@ export function GeneratorTab({
           what: 'No combos for this class yet.',
           text: 'Its skills have no times, so the app cannot tell what comes next.',
         }
-      : loop
-        ? {
-            kind: 'info',
-            what: 'Not available with Loop on.',
-            text: 'A loop ends where it starts, and the generator does not plan for that. Turn Loop off on the Combo tab.',
-          }
-        : undefined
+      : undefined
 
   function said(): Said {
     if (off) return off
@@ -200,7 +204,14 @@ export function GeneratorTab({
     const clash = start === 'builder' && skills ? together(steps, skills).flat() : []
     if (state.kind === 'made' && found && data) {
       const [first] = found.combos
-      const { result } = scoreBuilt(first.steps, false, data, parameters, scoredAs, extra)
+      const { result } = scoreBuilt(
+        first.steps,
+        found.asked.loop,
+        data,
+        parameters,
+        scoredAs,
+        extraOf(found.asked.loop),
+      )
       return foundSaid(found.combos.length, found.reached, result, data.source.estimated, found.asked)
     }
     return clash.length > 0 ? togetherSaid(clash) : READY
@@ -211,18 +222,23 @@ export function GeneratorTab({
     search.run(
       of,
       {
-        steps: start === 'builder' ? steps : [],
+        steps: start === 'builder' && begins ? begins.steps : [],
         skills: codes,
         waits,
         style: settings.style,
         noHits: settings.noHits,
         excluded: new Set([...excluded, ...locked.keys()]),
         data,
-        // From the combo in the builder: at the attack speed of the figures it shows.
-        options: buildingOptions(parameters, scoredAs, extra, start === 'builder' ? scored : undefined),
+        // From the combo in the builder: at the attack speed it works at.
+        options: buildingOptions(
+          parameters,
+          scoredAs,
+          extra,
+          start === 'builder' ? begins?.scored : undefined,
+        ),
         end: end.end,
       },
-      { style: settings.style, start, waits, end, parameters, extra: extraKey },
+      { loop, style: settings.style, start, waits, end, parameters, extra: JSON.stringify(extra) },
     )
   }
 
@@ -243,7 +259,7 @@ export function GeneratorTab({
   ).length
   const outs = timed.filter((code) => excluded.has(code) || locked.has(code)).length
   const details = detailsOf === undefined ? undefined : items?.[detailsOf]
-  const use = (at: number) => found && onUse(found.combos[at].steps)
+  const use = (at: number) => found && onUse(found.combos[at].steps, found.asked.loop)
 
   return (
     <div className={styles.tab}>
@@ -252,11 +268,13 @@ export function GeneratorTab({
           style: settings.style,
           start,
           end: { ...settings.end, kind: end.kind, monster: end.monster?.name ?? '' },
+          loop,
           noHits: settings.noHits,
         }}
-        onChange={({ style, start: from, end: to, noHits }) =>
+        onChange={({ style, start: from, end: to, loop: loops, noHits }) =>
           change({
             style,
+            loop: loops,
             noHits,
             // What was only put in the place of a choice that cannot be used is not kept.
             start: from === start ? settings.start : from,
@@ -279,8 +297,10 @@ export function GeneratorTab({
         onGenerate={end.end ? generate : undefined}
         onCancel={search.cancel}
         onSee={items && items.length > 0 ? see : undefined}
+        found={found?.asked.loop ? 'loops' : 'combos'}
       />
       <GeneratedCombos
+        loop={found ? found.asked.loop : loop}
         items={items}
         line={
           found && settingsLine(found.asked.style, found.asked.end, monsterLine(parameters))
@@ -317,7 +337,7 @@ export function GeneratorTab({
       )}
       {details && detailsOf !== undefined && (
         <GeneratedComboDialog
-          title={`Combo ${detailsOf + 1}`}
+          title={`${details.loop ? 'Loop' : 'Combo'} ${detailsOf + 1}`}
           item={details}
           onUse={() => {
             use(detailsOf)

@@ -27,6 +27,7 @@ community term differs, both are given.
 | `%/s` | Skill damage percent per second. See [`dps-method.md`](dps-method.md) |
 | Variant | One specific way of using a skill: normal, cancelled by a named skill, or entered through a flow. Each variant has its own time |
 | Combo | An ordered list of skill uses. Its DPS is total damage over total time |
+| Loop | A combo whose last skill leads back into its first, played again and again. One time through is a pass, with the wait back to the start. Its first pass starts with nothing up; the repeating pass is the one every later pass is like ([`dps-method.md`](dps-method.md), "Window"). The generator can make loops ([decision 0074](decisions/0074-generated-loops.md)) |
 | String | A short fixed sequence of at least two skills that recurs across combos or that a guide treats as a unit |
 | Compatible | String B is compatible after string A when every skill B needs is usable when A ends |
 | Style | What suggestions and generated combos aim for: Most damage, Flow sequences or Low APM ([decision 0064](decisions/0064-suggestions-and-the-combo-generator.md)). A class can have [an exception in one style](class-mechanics.md#exceptions-that-hold-in-one-style-only) |

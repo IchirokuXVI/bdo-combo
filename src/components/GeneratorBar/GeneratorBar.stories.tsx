@@ -18,14 +18,14 @@ function Controlled(props: GeneratorBarProps) {
   )
 }
 
-const end = { kind: 'time', seconds: '10', damage: '2,000,000', monster: 'Sinners' } as const
+const end = { kind: 'time', seconds: '10', pass: '40', damage: '2,000,000', monster: 'Sinners' } as const
 
 const meta = preview.meta({
   component: GeneratorBar,
   parameters: { layout: 'padded' },
   render: (args) => <Controlled {...args} />,
   args: {
-    value: { style: 'most-damage', start: 'nothing', end, noHits: false },
+    value: { style: 'most-damage', start: 'nothing', end, loop: false, noHits: false },
     onChange: fn(),
     builder: { text: '10 skills, 3.84 s' },
     endHelp: 'At most 30 s, with the skills it starts from.',
@@ -56,6 +56,7 @@ export const Ready = meta.story({
       style: 'most-damage',
       start: 'builder',
       end: { ...end, kind: 'monster', monster: 'Priest of the End' },
+      loop: false,
       noHits: true,
     })
     await userEvent.click(canvas.getByRole('button', { name: 'Choose skills' }))
@@ -68,7 +69,7 @@ export const Ready = meta.story({
 /** Mock 164: Low APM never leaves a skill before its first hit. The switch is off, and the user's choice is kept. */
 export const LowApm = meta.story({
   name: 'Low APM',
-  args: { value: { style: 'low-apm', start: 'nothing', end, noHits: true } },
+  args: { value: { style: 'low-apm', start: 'nothing', end, loop: false, noHits: true } },
   play: async ({ canvas, userEvent }) => {
     const cancels = canvas.getByRole('switch', { name: 'Cancels before the first hit' })
     await expect(cancels).toBeDisabled()
@@ -76,6 +77,29 @@ export const LowApm = meta.story({
     await userEvent.click(canvas.getByRole('combobox', { name: 'Style' }))
     await userEvent.click(canvas.getByRole('option', { name: /^Most damage/ }))
     await expect(cancels).toBeChecked()
+  },
+})
+
+/**
+ * Mock 171: with Loop on the value is the longest pass, kept apart from the time
+ * of a combo, which comes back when Loop is turned off.
+ */
+export const Loop = meta.story({
+  args: {
+    value: { style: 'most-damage', start: 'nothing', end, loop: true, noHits: false },
+    endHelp: 'The longest pass, waits included: at most 40 s.',
+    endReasons: { damage: 'A loop has no end', monster: 'A loop has no end' },
+  },
+  play: async ({ args, canvas, userEvent }) => {
+    const value = canvas.getByRole('textbox', { name: 'Seconds' })
+    await expect(value).toHaveValue('40')
+    await userEvent.clear(value)
+    await userEvent.type(value, '20')
+    await expect(args.onChange).toHaveBeenLastCalledWith(
+      expect.objectContaining({ loop: true, end: { ...end, pass: '20' } }),
+    )
+    await userEvent.click(canvas.getByRole('switch', { name: 'Loop' }))
+    await expect(value).toHaveValue('10')
   },
 })
 
@@ -125,8 +149,8 @@ export const NotAvailable = meta.story({
     off: true,
     said: {
       kind: 'info',
-      what: 'Not available with Loop on.',
-      text: 'A loop ends where it starts, and the generator does not plan for that. Turn Loop off on the Combo tab.',
+      what: 'No combos for this class yet.',
+      text: 'Its skills have no times, so the app cannot tell what comes next.',
     },
   },
 })
