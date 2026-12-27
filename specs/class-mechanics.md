@@ -62,11 +62,11 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Sage Succession](#sage-succession) | Overdrive, Reset, Dimensional Power | draft, 2026-12-27 |
 | [Maehwa Awakening](#maehwa-awakening) | General's Might | draft, 2026-12-27 |
 | [Tamer Awakening](#tamer-awakening) | Resonance, Heuklang | draft, 2026-12-27 |
-| [Tamer Succession](#tamer-succession) | Heuklang | draft, 2026-12-27 |
 | [Hashashin Succession](#hashashin-succession) | Sand Twisters, as in the Awakening | draft, 2026-12-27 |
 | [Ranger Succession](#ranger-succession) | Spirit Arrows | draft, 2026-12-27 |
 | [Mystic Succession](#mystic-succession) | Martial Spirit Shards | draft, 2026-12-27 |
 | [Nova Succession](#nova-succession) | Thornwood Guards, Axian | draft, 2026-12-27 |
+| [Tamer Succession](#tamer-succession) | Heuklang | draft, 2026-12-27 |
 
 ## Exceptions that hold in one style only
 
@@ -1299,22 +1299,6 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/tamer-awakeni
 
 **Check**: Allround Spinner: 3 hits and a last of x2 = 5 x 933 = 4665% more.
 
-## Tamer Succession
-
-Status: draft, not accepted. Page: [mechanics.md](../docs/research/tamer-succession/mechanics.md).
-
-**Rule**: Heuklang as in [Tamer Awakening](#tamer-awakening): 933% for each of his hits: 5 with 4500 Trample, 3 with 4486 Bolt Wave, 7 with 4490 Roaring, 6 with 4494 Upward Claw, 5 with 4779 Allround Spinner.
-
-**Simplification**: always out and near: a fixed addition to each skill.
-
-**Data to add**: his hits for each skill. The second attack of 4494 alone, 13 420% of 19 520%, as a way to use it.
-
-**At the start**: Heuklang is out.
-
-**Needs**: N11, and leaving out the **first** attack of a skill (4494), which decision 0067 does not cover: it leaves out the last.
-
-**Check**: 4490: 6 x 3929 = 23 574%, and 7 x 933 = 6531% from him.
-
 ## Hashashin Succession
 
 Status: draft, not accepted. Page: [mechanics.md](../docs/research/hashashin-succession/mechanics.md).
@@ -1397,6 +1381,22 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/nova-successi
 **Needs**: N11.
 
 **Check**: a skill with one order gains 2 x 774 = 1548%, and 3 x 868 = 2604% from Axian if it is one of his nine.
+
+## Tamer Succession
+
+Status: draft, not accepted. Page: [mechanics.md](../docs/research/tamer-succession/mechanics.md).
+
+**Rule**: Heuklang as in [Tamer Awakening](#tamer-awakening), but called by 4477 Prime: Summon Heuklang: 1219% for each of his hits: 5 with 4500 Trample, 3 with 4486 Bolt Wave, 7 with 4490 Roaring, 6 with 4494 Upward Claw, 5 with 4779 Allround Spinner.
+
+**Simplification**: always out and near: a fixed addition to each skill.
+
+**Data to add**: his hits for each skill. The second attack of 4494 alone, 13 420% of 19 520%, as a way to use it.
+
+**At the start**: Heuklang is out.
+
+**Needs**: N11, and leaving out the **first** attack of a skill (4494), which decision 0067 does not cover: it leaves out the last.
+
+**Check**: 4490: 6 x 3929 = 23 574%, and 7 x 1219 = 8533% from him.
 
 ## Open questions
 
