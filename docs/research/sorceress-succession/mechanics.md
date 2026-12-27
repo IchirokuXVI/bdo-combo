@@ -106,6 +106,24 @@ The combos of this page scored again with the app of 2026-12-27: A 6.60 s, 78 98
 
 Missing: the damage of 4603 and 4840 with a shard. In our data 4604, 4840 and 1209 have no time or count nothing, and 4579, 4593, 4576, 4572 and 1356 differ from their tooltip: to check.
 
+## Third look, 2026-12-27
+
+The class sheets with their formulas and notes (S71), the official patch notes (S231), BDO Class Hub (S232) and guides. "Sheet" and "player" are claims of
+players, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| With a shard x1.4: 4568 Prime: Shadow Eruption 5018% x2, 4604 5018% x3, Ultimate: Dark Flame 2826% x2 + 3768% x3, Rushing Crow 1600% x2 | sheet | S71, by Doll. Damage and number of hits rise with a shard by S231 (2024-08-08, 2024-11-14) |
+| Midnight Stinger does not use shards any more; its critical rate +40% is why it is used three times in a pass | official; player | S231; S232 |
+| 4576 Claws of Darkness is left after 1 hit; 4579, 4593 and 4582 have a second attack with a key | player; files | S232; [class-data-figures.md](../class-data-figures.md) |
+| 4572 Dream of Doom and 4593 Bloody Calamity take turns | player | S232 |
+
+**D**, Doll, S71, by name: Violation, Bloody Calamity, Imminent Doom, Midnight Stinger, Shadow Eruption, Shadow Ignition (1 hit), Turn-back Slash (last hit), Abyssal Flame, Darkness Released, Crow Flare, Ultimate: Shadow Eruption, Engulfing Shadow, Midnight Stinger, Claws of Darkness (last hit), Dark Flame with its Ultimate, Crow Flare, Midnight Stinger, Shadow Hellfire, Black Wave, Crow Flare, Midnight Stinger.
+
+**In the app**: a combo can be made; the strong skills count without their shard, 4014% or more too little each time. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+
+Still missing: nothing that keeps it from being built.
+
 ## Open questions
 
 - How much stronger 4603 and 4840 are with a shard.

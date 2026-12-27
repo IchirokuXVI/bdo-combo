@@ -46,6 +46,9 @@ because of a state. That is what most rows below come down to.
 | Sage Awakening | Overcharged | partly | the time of a step after Bolt | it changes no damage; one skill uses it up (S253) |
 |  | Bolt and three attacks on cooldown | no | N4, N15 | 60 and 70% (S71) |
 |  | Two buffs of the same kind | partly | the highest one counts, not the sum | S71. To be checked against `gameMethod.ts` when built |
+| Sorceress Succession | Shards that make a skill stronger | partly | the strong line in the data; N2, N3 only for an exact count | x1.4 on four skills (S71), and a normal rotation never runs out |
+|  | Second attacks of 4579, 4593, 4582 | partly | N18 | 29 516, 48 840 and 19 344% |
+|  | Entering a skill at its last hit | no | N20 | Turn-back Slash and Claws in combo D |
 <!-- rows -->
 
 ## What is missing, the most asked for first

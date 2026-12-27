@@ -103,7 +103,7 @@ mechanic (plan 25 lists 7, not 8) still have none. Figures to put right are in
 | Sage Awakening | third look | S120, S152, S190, files, S231, S232, S243, S246, S247, S253, S254 | how much faster a skill is when Overcharged (question 27). It can only be read from footage frame by frame or tested. |
 | Wizard Succession | done | S71, S191, S192, files | nothing. |
 | Warrior Awakening | done | S134, S135, S193, files | nothing that changes damage. |
-| Sorceress Succession | done | files, S194 | the damage of 4603 and 4840 with a shard. In our data 4604, 4840 and 1209 have no time or count nothing, and 4579, 4593, 4576, 4572 and 1356 differ from their tooltip: to check. |
+| Sorceress Succession | third look | files, S194, S231, S232 | nothing that keeps it from being built. |
 | Dark Knight Awakening | done | files, S196 | nothing that changes damage. |
 | Deadeye | done | files, S197 | how much magic Overcharge needs (its tooltip gives no number), and which ammo each figure of our data is for: 63 096% against 10 033% for Bulletstorm shows that lines of several versions are added together. |
 | Shai | done | files, S121, S199 | the damage of a use of One-Two-Three on cooldown (question 31), and times for 3859 and 4204 in our data. The leaf stacks were not found in our data of the class: which skill Space is there is unverified. |
