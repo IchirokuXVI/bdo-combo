@@ -31,6 +31,7 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Woosa Succession](#woosa-succession) | Storm Clouds; Cloud of Cloudrise; Rain's Thirst | draft, 2026-12-27 |
 | [Dosa Awakening](#dosa-awakening) | Elemental Circles | draft, 2026-12-27 |
 | [Dark Knight Succession](#dark-knight-succession) | Imperious Command | draft, 2026-12-27 |
+| [Witch Succession](#witch-succession) | Elemental arrows, one Prime of each pair | draft, 2026-12-27 |
 
 ## Exceptions that hold in one style only
 
@@ -52,23 +53,23 @@ A list of needs, not a design. The shared system is designed once the classes ar
 | no. | need | asked for by | expected |
 |---|---|---|---|
 | N1 | a mark with a time, given by a use off cooldown, by a hit, or by either | Kunoichi S, Musa S, Woosa S, Dosa A, Dark Knight S | Agent A |
-| N2 | a skill that asks for one or several marks: it does other damage (and may take another time), and it ends them | Kunoichi S, Woosa S, Dosa A, Dark Knight S | |
+| N2 | a skill that asks for one or several marks: it does other damage (and may take another time), and it ends them | Kunoichi S, Woosa S, Dosa A, Dark Knight S, Witch S | |
 | N3 | a level that hits raise, each level with its own time, and what it falls to | | Agent A |
-| N4 | a use on cooldown, with its own damage: free, or only with a mark. It does not start the cooldown again. A skill whose damage on cooldown is not known is not offered | Kunoichi S, only for the release of 4664, Ninja S, Musa S | |
+| N4 | a use on cooldown, with its own damage: free, or only with a mark. It does not start the cooldown again. A skill whose damage on cooldown is not known is not offered | Kunoichi S, only for the release of 4664, Ninja S, Musa S, Witch S | |
 | N5 | extra hits that come by themselves when something with its own cooldown is ready | Musa S | |
 | N6 | a class buff toggle that also sets a state | Agent A, Agent S |  and S |
 | N7 | more hits of a skill while a state is on | Agent S, Berserker S | |
 | N8 | a form: which skills it allows, what switches it, a buff while in it | Drakania A, Seraph | |
 | N9 | a skill that repeats the damage of the one before it | Agent A, Guardian S | |
-| N10 | a pick made before the fight that changes damage | Agent S, Seraph | Agent A and S |
+| N10 | a pick made before the fight that changes damage | Agent S, Seraph, Witch S | Agent A and S |
 | N11 | what is up at the first step, and what a loop carries into its next pass | Kunoichi S, Musa S, Drakania A, Berserker S, Woosa S, Dosa A, Dark Knight S | all with a state |
 | N12 | the search tells combos apart by their state, and keeps one that is still building it | Kunoichi S, Musa S, Drakania A, Seraph, Dosa A | all with a state |
 | N13 | the builder says why a skill does its lower damage, or cannot be used | Kunoichi S, Musa S, Drakania A, Seraph | all; drawn and approved before it is built |
-| N14 | a skill that nothing starts from standing is not the first of a combo and does not come after a wait | Kunoichi S (3114), Ninja S, Musa S, Agent A, Agent S, Drakania A, Witch A, Maegu S, Guardian A, Guardian S, Seraph, Berserker S, Woosa S, Dosa A, Dark Knight S | flows of every class |
+| N14 | a skill that nothing starts from standing is not the first of a combo and does not come after a wait | Kunoichi S (3114), Ninja S, Musa S, Agent A, Agent S, Drakania A, Witch A, Maegu S, Guardian A, Guardian S, Seraph, Berserker S, Woosa S, Dosa A, Dark Knight S, Witch S | flows of every class |
 | N15 | a movement skill with no damage as a step: its time, which skills it can cut short and after how many hits, and which follow it | Kunoichi S (920), Woosa S | most classes |
 | N16 | a skill cannot follow another while a skill with the same keys is looked at first and can be used: that one comes out. On cooldown it still does when the game lets it be used then (N4). Not when the player has locked it | Kunoichi S (4643 and 3114), Ninja S | every class: the client has the order for each piece |
 | N17 | a class and spec can leave a skill out of one style, in generated combos and in suggestions, while the other styles use it | Kunoichi S (4976 in Low APM) | unknown |
-| N18 | a skill that is tapped or held: the ways out of both, so a combo holds it only as long as it needs ([decision 0057](decisions/0057-scoring-a-class-from-the-game-files.md), point 2). On the Timeline its number of hits shows how long to hold | Kunoichi S (3123), Agent A, Drakania A, Witch A, Guardian A, Guardian S, Berserker S | every class |
+| N18 | a skill that is tapped or held: the ways out of both, so a combo holds it only as long as it needs ([decision 0057](decisions/0057-scoring-a-class-from-the-game-files.md), point 2). On the Timeline its number of hits shows how long to hold | Kunoichi S (3123), Agent A, Drakania A, Witch A, Guardian A, Guardian S, Berserker S, Witch S | every class |
 
 **N4, which skills.** The game's skill table says which skills can be used on cooldown
 (`usable_in_cooldown`, read by `game_files_tables.py`, not in `game-skills.json` yet). It
@@ -533,6 +534,34 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/dark-knight-s
 **Needs**: N1, N2, N11, N14.
 
 **Check**, combo C: marks from 3075, 4809, 4794, 4791 (two swings): 5 x 515 = 2575%. 4808 explodes the mark of 4794, and 4798 finds none; 4801 finds none: 1029%. In a loop nothing more. 3604% of some 250 000%: 1.4%.
+
+## Witch Succession
+
+Status: draft, not accepted. Page: [mechanics.md](../docs/research/witch-succession/mechanics.md).
+
+**Rule**
+
+| | |
+|---|---|
+| Arrows after a skill of an element | 4978 straight out of a fire, ice, lightning or earth Prime: the attack of the element, 10 410% x2, comes at once |
+| Arrows after anything else | the plain arrows, then the extra attack only while the key is held |
+| Arrows on cooldown (3 s) | the cooldown attack, no element |
+| Pairs | one Prime of each pair in the whole combo (decision 0066) |
+
+**Simplification**
+
+| what | why it changes little |
+|---|---|
+| the four elements count the same | only the effect on the enemy differs, not the damage |
+| the extra attack always counts when 4978 is ready | nearly every step of this class is a Prime of an element |
+
+**Data to add**: the element of each Prime; 4964 in place of 4963 in the compared combos.
+
+**At the start**: 4978 first is the plain one.
+
+**Needs**: N2, N4, N10, N14, N18.
+
+**Check**, combo B: 4978 comes after 4964 (lightning) and 5306 (ice), more than 3 s apart: 2 x 20 820 = 41 640% by the sheet, 2 x 21 204 = 42 408% in the app. The same rule in both.
 
 ## Open questions
 

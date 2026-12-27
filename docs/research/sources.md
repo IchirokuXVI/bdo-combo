@@ -200,6 +200,8 @@ Every video, used or waiting, with its creator's channel: [`videos.md`](videos.m
 | S183 | "Succession Dark Knight PvE Guide 2026 | Easy Combo & Skill Rotation | Black Desert Online" | Sonnico | Published 2026-10-28; read 2026-12-27 | E | https://www.youtube.com/watch?v=M4gTuQnOliA | Which skills start a fight in dark-knight-succession, and why there is no fixed order. Description and transcript where there is one; footage not watched |
 | S184 | "Succession Dark Knight PvE Combo Guide (2026) | Black Desert Online" | Kensei | Published 2026-06-29; read 2026-12-27 | E | https://www.youtube.com/watch?v=6fefW6F8QfU | That there is no fixed rotation; the combos are only in the picture. Description and transcript where there is one; footage not watched |
 | S185 | "BDO Dark Knight Succession PvE COMBO & ADDONS" | Borsty | Published 2025-09-24; read 2026-12-27 | E | https://www.youtube.com/watch?v=nHmg9nOWit0 | A combo of dark-knight-succession in keys. Description and transcript where there is one; footage not watched |
+| S186 | "Succession Witch PvE Guide September 2026" | Kthulupwns85 | Published 2026-09-17; read 2026-12-27 | E | https://www.youtube.com/watch?v=k3W1CxgZz6U | How Multiple Magic Arrows is woven in, and what starts a fight in witch-succession. Description and transcript where there is one; footage not watched |
+| S187 | "BDO Witch Succ PvE COMBO & ADDONS" | Borsty | Published 2025-10-11; read 2026-12-27 | E | https://www.youtube.com/watch?v=GuJ1v21zh0o | A combo of witch-succession in keys. Description and transcript where there is one; footage not watched |
 
 ## Opened and not used
 

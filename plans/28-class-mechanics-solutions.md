@@ -94,6 +94,7 @@ The first pass of the night of 2026-12-27, one row for each spec, in the order i
 | Woosa Succession | done | S71, S178, S179, S180, files | how many of the 10 hits of a cloud and of the 7 of Cloudrise land on one enemy, and whether a cloud can be set off more than once in its 15 s (question 42). |
 | Dosa Awakening | done | S71, S154, S181, S182, files | how many of the 5 hits of a circle land on one enemy (question 43); how many of the 14 circles of combo A are second attacks. |
 | Dark Knight Succession | done | S71, S108, S183, S184, S185, files | nothing for the mechanic. The time of 2274 Succession: Flow: Ravage Rake. |
+| Witch Succession | done | S71, S186, S187, files | nothing for the mechanic. The damage of 4989 Meteor Shower: Focus and 4950 Blizzard: Storm (the app counts 0), and the time of 4964. |
 
 ## The first six
 
