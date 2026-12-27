@@ -184,6 +184,7 @@ so each one stays here, also after its numbers are replaced. The source ids are 
 | Borsty | <https://www.youtube.com/@Borstynator> | [BDO Lahn Awakening PvE COMBO & ADDONS](https://www.youtube.com/watch?v=gwr1uTi8YWA) (S226) | 2025-10-05 | A combo of lahn-awakening in keys | `lahn-awakening/mechanics.md` |
 | Borsty | <https://www.youtube.com/@Borstynator> | [BDO Musa Awakening PvE Combo & Addons](https://www.youtube.com/watch?v=eg17DXrqmZ8) (S227) | 2025-09-14 | A combo of musa-awakening in keys | `musa-awakening/mechanics.md` |
 | Borsty | <https://www.youtube.com/@Borstynator> | [BDO Kunoichi Awakening PvE COMBO & ADDONS](https://www.youtube.com/watch?v=wqmUMxmiw2s) (S228) | 2025-09-16 | A combo of kunoichi-awakening in keys, with Ghost Step locked | `kunoichi-awakening/mechanics.md` |
+| Veilfeint | <https://www.youtube.com/@Veilfeint> | [BDO Valkyrie Awakening PvE Combo & Addon](https://www.youtube.com/watch?v=kR622LzYmGk) (S229) | 2026-10-16 | A combo of valkyrie-awakening by name | `valkyrie-awakening/mechanics.md` |
 
 ## To analyze
 
