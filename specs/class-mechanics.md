@@ -56,7 +56,6 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Maehwa Awakening](#maehwa-awakening) | General's Might | draft, 2026-12-27 |
 | [Tamer Awakening](#tamer-awakening) | Resonance, Heuklang | draft, 2026-12-27 |
 | [Ranger Succession](#ranger-succession) | Spirit Arrows | draft, 2026-12-27 |
-| [Mystic Succession](#mystic-succession) | Martial Spirit Shards | draft, 2026-12-27 |
 | [Nova Succession](#nova-succession) | Thornwood Guards, Axian | draft, 2026-12-27 |
 | [Tamer Succession](#tamer-succession) | Heuklang | draft, 2026-12-27 |
 | [Striker Awakening](#striker-awakening) | Martial Spirit Shards, Prey Hunt, Echo Spirit | draft, 2026-12-27 |
@@ -67,6 +66,7 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Hashashin Awakening](#hashashin-awakening) | Sand Twisters | draft, 2026-12-27 |
 | [Hashashin Succession](#hashashin-succession) | Sand Twisters, as in the Awakening | draft, 2026-12-27 |
 | [Wukong](#wukong) | Fighting Buddha, final versions, hair | draft, 2026-12-27 |
+| [Mystic Succession](#mystic-succession) | Martial Spirit Shards | draft, 2026-12-27 |
 
 ## Exceptions that hold in one style only
 
@@ -1163,29 +1163,6 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/ranger-succes
 
 **Check**: combo A uses all four: 44 x 953 = 41 932% more, 5% of its 783 388%.
 
-## Mystic Succession
-
-Status: draft, not accepted. Page: [mechanics.md](../docs/research/mystic-succession/mechanics.md).
-
-**Rule**
-
-| | |
-|---|---|
-| Shards | 0 to 30 pieces, 10 for a shard |
-| Filled by | 3 filling skills in a row from nothing, 2 when they follow a spender at once (S219, a player) |
-| With 30 | 5404 13 556% x2, 5406 14 081% x2, 5408 17 137% x2: each takes all 30 |
-| With fewer | 6259% x2, 6226% x2, 6552% x2 |
-
-**Simplification**: a spender is strong when at least 2 filling skills stand between it and the spender before it, 3 if there is none before it. A wait or a dodge starts the count again. Which skills fill: all Succession attacks but Sea Burial and the spenders.
-
-**Data to add**: both lines of the three spenders, and which skills fill.
-
-**At the start**: a loop: 3 shards. A single combo: none.
-
-**Needs**: N2, N3, N11, N12, N13.
-
-**Check**: Pansy's loop has 4 spenders with 2 or 3 skills before each: all strong, 2 x 27 112 + 34 274 + 28 162 = 116 660%. Plain they are 50 592%, so the app is 66 068% short for one loop.
-
 ## Nova Succession
 
 Status: draft, not accepted. Page: [mechanics.md](../docs/research/nova-succession/mechanics.md).
@@ -1400,6 +1377,29 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/wukong-ascens
 **Needs**: N7, N10, N11.
 
 **Check**: 20 empowered skills take 20 x 2.5 = 50%, what one C gives back at the least.
+
+## Mystic Succession
+
+Status: draft, not accepted. Page: [mechanics.md](../docs/research/mystic-succession/mechanics.md).
+
+**Rule**
+
+| | |
+|---|---|
+| Shards | 0 to 30 pieces, 10 for a shard |
+| Filled by | 3 filling skills in a row from nothing, 2 when they follow a spender at once (S219, a player) |
+| With 30 | 5404 13 556% x2, 5406 14 081% x2, 5408 17 137% x2: each takes all 30 |
+| With fewer | 6259% x2, 6226% x2, 6552% x2 |
+
+**Simplification**: a spender is strong when at least 2 filling skills stand between it and the spender before it, 3 if there is none before it. A wait or a dodge starts the count again. Which skills fill: all Succession attacks but Sea Burial and the spenders.
+
+**Data to add**: both lines of the three spenders, and which skills fill.
+
+**At the start**: a loop: 3 shards. A single combo: none.
+
+**Needs**: N2, N3, N11, N12, N13.
+
+**Check**: Pansy's loop has 4 spenders with 2 or 3 skills before each: all strong, 2 x 27 112 + 34 274 + 28 162 = 116 660%. The app counts 5408 at its full 34 274% already, but 5404 and 5406 plain: 2 x 12 518 + 34 274 + 12 452 = 71 762%, so it is 44 898% short for one loop.
 
 ## Open questions
 

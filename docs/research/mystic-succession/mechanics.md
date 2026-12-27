@@ -33,7 +33,7 @@ Both are from the class sheet (S71); the name of B names a second player, Doll. 
 
 **B**: 3064 Absolute: Elbow Edge, 5408 Prime: Wave Orb, 2787 Hurricane Kick, 3063 Absolute: Death Clout, 5404 Prime: Roaring Tiger, 5398 Prime: Fist Fury IV, 5402 Prime: Thunder Pound IV, 3063 Absolute: Death Clout, 5406 Prime: Rage Hammer, 5403 Prime: Somersault, 5384 Prime: Tornado Kick III, 5394 Prime: Hidden Claw IV, 5404 Prime: Roaring Tiger.
 
-**Ours**, the best of the generator at 6 s, "Most damage", default Parameters: 5403 Prime: Somersault, 5394 Prime: Hidden Claw IV, 5404 Prime: Roaring Tiger, 2787 Hurricane Kick, 3063 Absolute: Death Clout, 3068 Absolute: Twisted Collision, 5407 Prime: Sea Burial, 5398 Prime: Fist Fury IV, 5408 Prime: Wave Orb, 5390 Prime: Soul Basher III. 6.28 s, 430 842% damage, 68 626 %/s (the same steps scored again on 2026-12-27) (the same steps scored again on 2026-12-27).
+**Ours**, the best of the generator at 6 s, "Most damage", default Parameters: 5403 Prime: Somersault, 5394 Prime: Hidden Claw IV, 5404 Prime: Roaring Tiger, 2787 Hurricane Kick, 3063 Absolute: Death Clout, 3068 Absolute: Twisted Collision, 5407 Prime: Sea Burial, 5398 Prime: Fist Fury IV, 5408 Prime: Wave Orb, 5390 Prime: Soul Basher III. 6.28 s, 430 842% damage, 68 626 %/s (the same steps scored again on 2026-12-27) (the same steps scored again on 2026-12-27) (the same steps scored again on 2026-12-27).
 
 ## Differences
 
@@ -75,6 +75,7 @@ For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game
 
 | what | how sure | source |
 |---|---|---|
+| The app counts 5408 with 3 shards always, and 5404 and 5406 never | computed | 34 274, 12 518 and 12 452%, `combo_compare.mjs list`, 2026-12-27 |
 | The three strong skills ask for 30 pieces and take all of them | files | `sub resource(4,30,0)` on 5406, 5404 and 5408 |
 | 5406 14 081% x2 for 6226% x2; 5404 13 556% x2 for 6259% x2; 5408 17 137% x2 for 6552% x2 | tooltips | 2.26, 2.17 and 2.62 times the plain skill (computed) |
 | From nothing, three skills in a row give 3 shards; right after a spender, two are enough, because hits that follow without a break give one more | player | S219, 2026-05-14. This answers questions 19 and 21, if the owner agrees |
