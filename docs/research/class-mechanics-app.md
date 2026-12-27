@@ -62,6 +62,9 @@ because of a state. That is what most rows below come down to.
 | Nova Succession | Guards and Axian attack with her | partly | the data: a fixed part of each skill | hits for each of nine skills (S71); always out |
 | Sorceress Awakening | Shards for one more charge or spin | partly | the stronger line in the data; N2, N3 only for an exact count | 49 861% for 1796, 38 262% for 1804 |
 |  | Ghosts of Blade of Darkness | partly | their real number of hits | a tenth of the tooltip by the sheet: about 5100% |
+| Striker Awakening | Shards make three skills stronger | no | N2, N3, or count them as always there | the amount is in no source: question 33 |
+|  | Prey Hunt | partly | N7 | the stronger version of four skills (files) |
+|  | Echo Spirit's extra hits | partly | N7 | hits known, its time not (question 34) |
 <!-- rows -->
 
 ## What is missing, the most asked for first

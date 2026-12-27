@@ -121,6 +121,26 @@ The combos of this page scored again with the app of 2026-12-27: A 16.07 s, 37 0
 
 Missing: how much a shard adds (question 33), and how long Echo Spirit stays (question 34). 2481 has no time in our data.
 
+## Third look, 2026-12-27
+
+The class sheets with their formulas and notes (S71), the official patch notes (S231), BDO Class Hub (S232) and guides. "Sheet" and "player" are claims of
+players, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| A shard is taken by 2573 Skull Crusher, 2582 Rampaging Predator and 2643 Fallout, each only when 2 are held. In that order of worth | tooltip; player | S235, 2026-09-19; S223, 2026-10-11 |
+| The amount is in no source: not in the tooltips, the official notes, the sheet, Frame Atlas or any guide read. The bonus was moved to these skills on 2025-04-24 | nothing found | S231, S71, S28, S235, S236, S253, S270 |
+| Prey Hunt needs 3 shards: attack speed +20%, 20 s by S235 and 30 s by our data. In a loop it is kept up always | player | S235 |
+| Under Prey Hunt the strongest are Wolf's Fang, Wolf's Explosive Fangs and Heart and Soul | player | S235 |
+| 6574 Endless Fight takes no shard since 2026-07-16; it comes only out of Fallout or a quick slot. Fallout, Endless Fight, Autumn Blaze is a fixed chain | official; sheet | S231; S71 |
+| 2576 Spiral Cannon has a second attack: 15 946% where the app has 10 146%; 4042 with its last blow 31 140%, app 14 284% | files; sheet | [class-data-figures.md](../class-data-figures.md) |
+
+**D**, YuskeCodex, S236, 2026-12-20, keys: S + LMB, Shift + LMB, Shift + F, S + F, F, S + RMB, W + F, F, Shift + RMB, SPACE, S + LMB + RMB, LMB, S + F.
+
+**In the app**: a combo can be made; the shard and Prey Hunt versions are not counted. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+
+Still missing: how much a shard adds to the three skills (question 33). It is in every combo, about every 6 s.
+
 ## Open questions
 
 - How much the shard versions add: only a player's +30% was found.

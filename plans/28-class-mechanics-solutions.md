@@ -137,7 +137,7 @@ mechanic (plan 25 lists 7, not 8) still have none. Figures to put right are in
 | Wukong | done | the owner, files, S206 | which final versions exclude each other. Our best combo mixes rank III and final versions, which one player cannot have. |
 | Mystic Succession | done | files, S211, S219, S220, S221 | the pieces of each skill, one by one; and whether Crouching Wolf leaves enough for the next spender (question 48). |
 | Striker Succession | done | files, S205 | what Roaring Tiger gains with 3 shards (question 45). 5368 has no time in our data. |
-| Striker Awakening | partly | files, S125, S203, S223 | how much a shard adds (question 33), and how long Echo Spirit stays (question 34). 2481 has no time in our data. |
+| Striker Awakening | third look | files, S125, S203, S223, S231, S232, S235, S236, S253, S270 | how much a shard adds to the three skills (question 33). It is in every combo, about every 6 s. |
 | Maehwa Succession | done | the owner, files, S142 | the damage of the second set of attacks for each skill, line by line; the sheet has it in its "Red" rows, whose sums are not always a whole number of hits. |
 | Ranger Succession | done | files, the sheet, S218 | what the helper of Call of the Earth does (question 26, narrowed): 60 s of cooldown, so little. |
 
