@@ -25,7 +25,39 @@ so an older patch).
 | Wukong | 9608 Tormenting Spike, empowered | 26 380% | 38 728% if all land | the 4 hits of 3087% of version 9638 are in no attack we found. The tooltip has them, the files do not say when |
 | Wizard Awakening | 2245 Bolide of Destruction | 20 404% | 22 942% | the 3 hits of 846% on the ground are not among the attacks of its pieces; tooltip and sheet have them |
 | Witch Succession | 4950 Prime: Blizzard: Storm | 43 506% | up to 101 520% | the tooltip adds 18 hits of 3223%. The files show one line only, so which attacks they are is open |
-| Sorceress Succession | 4604 Ultimate: Shadow Eruption | 0% | twice 4568 Prime: Shadow Eruption | the tooltip gives its damage as another skill's, and no attack in the files has its number |
+| Sorceress Succession | 4604 Ultimate: Shadow Eruption | 0% (played as 1500, 2 484%) | 15 054%, or 21 076% with a shard | the damage is that of 4568 Prime: Shadow Eruption (tooltip, official note of 2024-11-14); the sheet counts 3 hits |
+
+## Attacks that ask for one more key press
+
+Found on 2026-12-27 in the action files by [`class_second_attacks.py`](../../scripts/research/class_second_attacks.py), for the 27 specs looked at a third time.
+The skill has a second attack that comes with a held key or one more press, and the app counts the first one only (needs N18 and, for 5438, N21 of
+[`class-mechanics.md`](../../specs/class-mechanics.md)). "Sheet": S71 counts it too, so players do use it.
+Not proof for each row: some of these attacks are slow, and leaving after the first may be the better play.
+
+| spec | skill | app | with it | how it comes | sheet |
+|---|---|---|---|---|---|
+| Berserker Succession | 5438 Prime: Tackling Rock | 12 580% | 25 160% | W + F again from frame 21: a second use with its **normal** damage; only a third one is a use on cooldown | yes, "2 use", 31 frames |
+| Berserker Succession | 5435 Prime: Fearsome Tyrant | 42 124% | 60 178% | goes on by itself | not looked up |
+| Corsair Awakening | 6695 Cap'n's Orders: Open Fire! | 19 394% | 45 256% | F held | yes |
+| Drakania Awakening | 7013 Sundering Roar (Hexeblood) | 14 664% | 29 328% | F from frame 30, in Hexeblood only | yes, 7332% x4 |
+| Drakania Awakening | 7035 Crackling Flame (Dragonblood) | 8 574% | 17 148% | F held | yes, 4287% x4 |
+| Maehwa Succession | 4677 Prime: Carver | 11 230% | 16 848% | Shift + LMB from frame 18 | the Red one, yes |
+| Maehwa Succession | 4177 Prime: Dragon Bite | 3 686% | 11 668% | LMB | no |
+| Musa Succession | 4748 Prime: Dragon Bite | 6 106% | 12 090% | held | no: players leave it out |
+| Mystic Succession | 5387 Prime: Sweeping Kick | 7 320% | 14 640% | S + F again from frame 21 | not looked up |
+| Nova Awakening | 5901 Royal Fencing: Remise | 12 254% | 24 508% | LMB from frame 16 | yes, 6127% x5 |
+| Nova Succession | 5950 Prime: Bitter Reign | 12 386% | 21 375% | LMB from frame 53 | not looked up |
+| Sage Awakening | 6323 Upsurge | 31 167% | 51 945% | LMB | not looked up |
+| Sorceress Succession | 4593 Prime: Bloody Calamity | 39 072% | 48 840% | goes on by itself | not looked up |
+| Sorceress Succession | 4582 Prime: Black Wave | 10 416% | 19 344% | F | not looked up |
+| Striker Awakening | 2576 Spiral Cannon | 10 146% | 15 946% | goes on by itself | no sheet |
+| Striker, both | 4042 Wolf's Explosive Fangs | 14 284% | 31 140% | goes on by itself | 4214% x4 in Succession |
+| Striker Succession | 5352 Prime: Fist Fury | 4 620% | 13 860% | S + RMB from frame 17 | not looked up |
+| Tamer Awakening | 1926 Legendary Beast Dance | 17 944% | 52 042% | goes on by itself | no sheet |
+| Tamer Awakening | 2555 Legendary Beast Dance: Echo | 16 152% | 32 302% | goes on by itself; the second half is for Heuklang in his dragon form, `unverified` | no sheet |
+| Woosa Succession | 7612 Prime: Wingbeat | 10 848% | 32 542% | SPACE | yes, both attacks |
+| Woosa Succession | 7620 Prime: Flutter Kick | 8 250% | 16 500% | RMB from frame 18 | not looked up |
+| Wukong | 9618 Unleashed: Tusita's Gourd | 18 340% | 29 344% | only with a skill learned (9660) | the short one, 11 004% |
 
 ## Right, though they differ from the tooltip's sum
 
@@ -45,19 +77,21 @@ Flying Kick, 2843 Counter, 2851 Ground Roar. All are Absolute skills with little
 
 ## No time in our data, though a player's combo uses it
 
-| spec | skills |
+Looked up in the action files and Frame Atlas on 2026-12-27. 6329 (Sage) and 9708 (Seraph) were on this list and are right now.
+
+| why | skills |
 |---|---|
-| Dark Knight Succession | 2274 |
-| Drakania Succession | 6978 |
-| Guardian Succession | 5063 |
-| Mystic Awakening | 2672 |
-| Nova Succession | 5932 |
-| Sage Awakening | 6329 |
-| Seraph | 9708 |
-| Shai | 3859, 4204 |
-| Sorceress Succession | 1209, 4604 |
-| Striker Awakening | 2481 |
-| Striker Succession | 5368 |
+| the skill does no damage at all: right as it is | 2672 Crouching Wolf (Mystic), 2481 Crouching Wolf (Striker), 3859 (Shai), 1209 (Sorceress) |
+| only its name is in the Succession; the game plays it under another number, which has a time. The combo should use that one | 2274 as 3084 (Dark Knight), 6978 as 6826 (Drakania), 5932 as 5830 (Nova), 5368 as 2490 (Striker), 4604 as 1500 and 4840 as 94, 4603 as 2883 (Sorceress) |
+| its damage is that of 5204 Prime: Black Blood Circle | 5063 (Guardian) |
+| **missing by mistake**: we read "nothing starts it". It starts with Q or E in part 1 of One-Two-Three (Frame Atlas: the stages `Boomerang_QTE`), and players' best combos rest on it | 4204 Go! (Shai), 9 x 6595% = 59 355% (S71) |
+
+Two of the numbers played in place of a name are likely too low in our data:
+
+| skill | app | the tooltip of the name | sheet (S71) |
+|---|---|---|---|
+| 1500 Ultimate: Shadow Eruption (Sorceress) | 2 x 1242% | "damage of Prime: Shadow Eruption", 2 x 5018% (official since 2024-11-14, S231) | 3 x 5018%, x1.4 with a shard: 21 076% |
+| 3084 Absolute: Flow: Ravage Rake (Dark Knight) | 2 x 1445 + 2 x 1590% | attacks 2 and 3 of 4791, 2 x 4076% | not looked up |
 
 ## Combos that the app allows and one player cannot do
 
