@@ -57,6 +57,7 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Drakania Succession](#drakania-succession) | stored ions | draft, 2026-12-27 |
 | [Mystic Succession](#mystic-succession) | Martial Spirit Shards | draft, 2026-12-27 |
 | [Archer](#archer) | Watcher, Breath of the Spirit | draft, 2026-12-27 |
+| [Ninja Awakening](#ninja-awakening) | Asura, stances | draft, 2026-12-27 |
 
 ## Exceptions that hold in one style only
 
@@ -1175,6 +1176,22 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/archer-ascens
 **Needs**: none of its own.
 
 **Check**: 3941 held to its full charge does the same 22 608% without Watcher; it only takes longer.
+
+## Ninja Awakening
+
+Status: draft, not accepted. Page: [mechanics.md](../docs/research/ninja-awakening/mechanics.md).
+
+**Rule**: Asura (2109) is the class buff, 30 s of 180: AP +20, and 2094 charged at once.
+
+**Simplification**: left out, as for other classes. Stances are only ways from one skill into the next, which the app knows.
+
+**Data to add**: none.
+
+**At the start**: nothing.
+
+**Needs**: none of its own.
+
+**Check**: no combo of the page changes.
 
 ## Open questions
 

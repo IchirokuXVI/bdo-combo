@@ -226,6 +226,7 @@ Every video, used or waiting, with its creator's channel: [`videos.md`](videos.m
 | S209 | "BDO | Drakania Succession | PVE Combo And Addons" | Kingkai | Published 2026-02-16; read 2026-12-27 | E | https://www.youtube.com/watch?v=-RdQcyKrjzc | No text of the combo and no transcript: only its chapters. To be watched for a combo of drakania-succession of 2026. Description and transcript where there is one; footage not watched |
 | S210 | "BDO | Drakania Succession Quick PVE Combo And Addons" | Kingkai | Published 2025-06-01; read 2026-12-27 | E | https://www.youtube.com/watch?v=KIIZgcs0cvw | No text and no transcript: chapters on how the ions are built before the fight, and an endless combo. Description and transcript where there is one; footage not watched |
 | S211 | "BDO Mystic Succ PvE COMBO & ADDONS" | Borsty | Published 2025-09-22; read 2026-12-27 | E | https://www.youtube.com/watch?v=t9ZyJWUIpFw | A combo of mystic-succession in keys. Description and transcript where there is one; footage not watched |
+| S212 | "Awakening Ninja PvE Guide September 2026" | Kthulupwns85 | Published 2026-09-17; read 2026-12-27 | E | https://www.youtube.com/watch?v=_oL0opA-W50 | Which skills give speed and AP in ninja-awakening. The combo itself is only shown, not said. Description and transcript where there is one; footage not watched |
 
 ## Opened and not used
 
