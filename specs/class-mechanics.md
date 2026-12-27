@@ -64,6 +64,7 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Sage Succession](#sage-succession) | Overdrive, Reset, Dimensional Power | draft, 2026-12-27 |
 | [Maehwa Awakening](#maehwa-awakening) | General's Might | draft, 2026-12-27 |
 | [Tamer Awakening](#tamer-awakening) | Resonance, Heuklang | draft, 2026-12-27 |
+| [Tamer Succession](#tamer-succession) | Heuklang | draft, 2026-12-27 |
 
 ## Exceptions that hold in one style only
 
@@ -94,7 +95,7 @@ A list of needs, not a design. The shared system is designed once the classes ar
 | N8 | a form: which skills it allows, what switches it, a buff while in it | Drakania A, Seraph, Nova A, Deadeye, Striker A, Maegu A, Striker S, Wukong, Maehwa S | |
 | N9 | a skill that repeats the damage of the one before it | Agent A, Guardian S | |
 | N10 | a pick made before the fight that changes damage | Agent S, Seraph, Witch S, Wizard S, Wukong | Agent A and S |
-| N11 | what is up at the first step, and what a loop carries into its next pass | Kunoichi S, Musa S, Drakania A, Berserker S, Woosa S, Dosa A, Dark Knight S, Nova A, Wizard S, Sorceress S, Mystic A, Deadeye, Nova S, Sorceress A, Striker A, Maegu A, Striker S, Wukong, Dosa S, Drakania S, Mystic S, Maehwa S, Corsair A, Tamer A | all with a state |
+| N11 | what is up at the first step, and what a loop carries into its next pass | Kunoichi S, Musa S, Drakania A, Berserker S, Woosa S, Dosa A, Dark Knight S, Nova A, Wizard S, Sorceress S, Mystic A, Deadeye, Nova S, Sorceress A, Striker A, Maegu A, Striker S, Wukong, Dosa S, Drakania S, Mystic S, Maehwa S, Corsair A, Tamer A, Tamer S | all with a state |
 | N12 | the search tells combos apart by their state, and keeps one that is still building it | Kunoichi S, Musa S, Drakania A, Seraph, Dosa A, Nova A, Deadeye, Maegu A, Drakania S, Mystic S | all with a state |
 | N13 | the builder says why a skill does its lower damage, or cannot be used | Kunoichi S, Musa S, Drakania A, Seraph, Nova A, Drakania S, Mystic S | all; drawn and approved before it is built |
 | N14 | a skill that nothing starts from standing is not the first of a combo and does not come after a wait | Kunoichi S (3114), Ninja S, Musa S, Agent A, Agent S, Drakania A, Witch A, Maegu S, Guardian A, Guardian S, Seraph, Berserker S, Woosa S, Dosa A, Dark Knight S, Witch S, Woosa A, Shai, Sorceress A, Sage S | flows of every class |
@@ -103,6 +104,7 @@ A list of needs, not a design. The shared system is designed once the classes ar
 | N17 | a class and spec can leave a skill out of one style, in generated combos and in suggestions, while the other styles use it | Kunoichi S (4976 in Low APM) | unknown |
 | N18 | a skill that is tapped or held: the ways out of both, so a combo holds it only as long as it needs ([decision 0057](decisions/0057-scoring-a-class-from-the-game-files.md), point 2). On the Timeline its number of hits shows how long to hold | Kunoichi S (3123), Agent A, Drakania A, Witch A, Guardian A, Guardian S, Berserker S, Witch S | every class |
 | N19 | a cooldown that another skill shortens by some seconds, or ends | Wizard S, Deadeye | |
+| N20 | a skill entered at its second attack: the first one is skipped by the key, or by the skill before | Tamer S | |
 
 **N4, which skills.** The game's skill table says which skills can be used on cooldown
 (`usable_in_cooldown`, read by `game_files_tables.py`, not in `game-skills.json` yet). It
@@ -1337,6 +1339,22 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/tamer-awakeni
 **Needs**: N11.
 
 **Check**: Allround Spinner: 3 hits and a last of x2 = 5 x 933 = 4665% more.
+
+## Tamer Succession
+
+Status: draft, not accepted. Page: [mechanics.md](../docs/research/tamer-succession/mechanics.md).
+
+**Rule**: Heuklang as in [Tamer Awakening](#tamer-awakening): 933% for each of his hits: 5 with 4500 Trample, 3 with 4486 Bolt Wave, 7 with 4490 Roaring, 6 with 4494 Upward Claw, 5 with 4779 Allround Spinner.
+
+**Simplification**: always out and near: a fixed addition to each skill.
+
+**Data to add**: his hits for each skill. The second attack of 4494 alone, 13 420% of 19 520%, as a way to use it.
+
+**At the start**: Heuklang is out.
+
+**Needs**: N11, and leaving out the **first** attack of a skill (4494), which decision 0067 does not cover: it leaves out the last.
+
+**Check**: 4490: 6 x 3929 = 23 574%, and 7 x 933 = 6531% from him.
 
 ## Open questions
 

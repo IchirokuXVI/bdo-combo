@@ -1,6 +1,6 @@
 # Tamer Succession: mechanics and combos
 
-Checked: 2026-12-26. Region: NA/EU. Patch: 2026-12-24 (client 3561).
+Checked: 2026-12-27. Region: NA/EU. Patch: 2026-12-24 (client 3561).
 Tooltips: S04 and the installed client, by [`game_files_tables.py`](../../../scripts/research/game_files_tables.py).
 Numbers of ours are `computed` by [`combo_compare.mjs`](../../../scripts/research/combo_compare.mjs) with the app's code.
 How to read this page: [class-mechanics.md](../class-mechanics.md). The combos are for comparing, not for the app.
@@ -35,7 +35,7 @@ The player wrote keys; the numbers are ours, from the keys of `game-skills.json`
 **B**: 4486 Prime: Bolt Wave IV, 4507 Prime: Lightning of Earth, 4494 Prime: Upward Claw IV, 2921 Absolute: Flash, 1306 Dark Gaoler, 4503 Prime: Surging Tide III, 4504 Prime: Throat-Burn, 4506 Prime: Fearful Trembling, 4490 Prime: Roaring IV, 4486 Prime: Bolt Wave IV, 4779 Prime: Allround Spinner.
 The player wrote keys; the numbers are ours, from the keys of `game-skills.json`.
 
-**Ours**, the best of the generator at 9 s, "Most damage", default Parameters: 2922 Absolute: Flash Pole Thrust, 4486 Prime: Bolt Wave IV, 4500 Prime: Trample III, 4486 Prime: Bolt Wave IV, 2921 Absolute: Flash, 1306 Dark Gaoler, 4486 Prime: Bolt Wave IV, 4494 Prime: Upward Claw IV, 4490 Prime: Roaring IV, 4486 Prime: Bolt Wave IV, 4505 Prime: Jolt Wave, 2829 Jolt Stab, 4040 Breath Spike, 2923 Absolute: Flash Stance Shift, 4486 Prime: Bolt Wave IV, 4503 Prime: Surging Tide III, 4486 Prime: Bolt Wave IV, 4507 Prime: Lightning of Earth, 4486 Prime: Bolt Wave IV, 4504 Prime: Throat-Burn, 4486 Prime: Bolt Wave IV, 2921 Absolute: Flash, 4486 Prime: Bolt Wave IV, 4494 Prime: Upward Claw IV. 8.72 s, 814 163% damage, 93 392 %/s.
+**Ours**, the best of the generator at 9 s, "Most damage", default Parameters: 2922 Absolute: Flash Pole Thrust, 4486 Prime: Bolt Wave IV, 4500 Prime: Trample III, 4486 Prime: Bolt Wave IV, 2921 Absolute: Flash, 1306 Dark Gaoler, 4486 Prime: Bolt Wave IV, 4494 Prime: Upward Claw IV, 4490 Prime: Roaring IV, 4486 Prime: Bolt Wave IV, 4505 Prime: Jolt Wave, 2829 Jolt Stab, 4040 Breath Spike, 2923 Absolute: Flash Stance Shift, 4486 Prime: Bolt Wave IV, 4503 Prime: Surging Tide III, 4486 Prime: Bolt Wave IV, 4507 Prime: Lightning of Earth, 4486 Prime: Bolt Wave IV, 4504 Prime: Throat-Burn, 4486 Prime: Bolt Wave IV, 2921 Absolute: Flash, 4486 Prime: Bolt Wave IV, 4494 Prime: Upward Claw IV. 10.41 s, 927 790% damage, 89 096 %/s (the same steps scored again on 2026-12-27).
 
 ## Differences
 
@@ -50,13 +50,29 @@ Skills whose largest use in the app is below the sum of their tooltip:
 
 | skill | tooltip, % | app at most, % | why |
 |---|---|---|---|
-| 6123 Elvia: Dizzying Frenzy | 11 845 | 8 817 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 2917 Absolute: Flurry of Kicks | 2 391 | 797 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 4505 Prime: Jolt Wave | 14 540 | 7 270 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 | 2914 Absolute: Leaf Slash | 11 312 | 1 616 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 | 2920 Absolute: Soaring Kick | 2 692 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
-| 2934 Absolute: Stretch Kick | 4 077 | 1 383 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 4494 Prime: Upward Claw IV | 19 520 | 13 420 | `not known`: the tooltip adds up lines that may not come in one use; not looked at further |
+
+## Second look, 2026-12-27
+
+For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game's files, client 3561, by [`class_mechanics_facts.py`](../../../scripts/research/class_mechanics_facts.py) and one-off reads of the action file. "Player": what a player says, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| Heuklang is called once an hour and needs no orders in PvE | player | S216, 2025-07-22 |
+| Bolt Wave is used three times a pass, also on cooldown: it is the second best damage for its time and keeps its add-ons on | player | S216, 2025-07-22; 4486 has no cooldown by its tooltip |
+| Upward Claw is worth it only when its first attack is skipped | player | S216, 2025-07-22: 4494 is 3050% x2, then 6710% x2 |
+| Dark Gaoler is the best damage for its time when its end is cut | player | S216, 2025-07-22 |
+| Prime: Trample (AP), Fearful Trembling and Allround Spinner are filler: too slow for their damage | player | S216, 2025-07-22 |
+| Jolt Stab leads into another skill of the two choices with S+LMB after its second hit | player | S216, 2025-07-22; the transcript says 'burst spike', 4040 Breath Spike by its sound, unverified |
+
+**C**, Adoro, S216, 2025-07-22, in keys: Shift+LMB, W+RMB, S+RMB, S+LMB (3 times), Shift+LMB, Shift+RMB, Shift+C, Shift+F, F, Shift+LMB, Shift+Z, S+LMB, S+RMB. By name: 4486 Prime: Bolt Wave, 4507 Lightning of Earth, 4494 Upward Claw, 2921 Flash, 4486, 4504 Throat-Burn, 4490 Roaring, 4503 Surging Tide, 1306 Dark Gaoler, 4486, 2829 Jolt Stab and what follows it, 4494.
+
+**D**, the same guide, for the Tungrad Ruins: W+C, Space, Shift+LMB, W+RMB, Shift+RMB, Shift+C; or W+C, Space, Shift+LMB, S+LMB, Shift+F, F.
+
+The combos of this page scored again with the app of 2026-12-27: A 8.78 s, 69 476 %/s; B 8.60 s, 65 005 %/s; Ours 10.41 s, 89 096 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
+
+Missing: what Heuklang's 933% is worth (question 47).
 
 ## Open questions
 

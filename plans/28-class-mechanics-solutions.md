@@ -127,6 +127,7 @@ The first pass of the night of 2026-12-27, one row for each spec, in the order i
 | Sage Succession | done | files, S215 | whether Form Recall is used many times in its 5 s; the guide S215 does not do it. |
 | Maehwa Awakening | done | files, S143 | nothing. The page says that 2063 counts 0; it counts 36 492% now, the charged line. |
 | Tamer Awakening | done | files, S129 | what Heuklang's 933% is worth against her own figures: the attack value of a helper is not in what we read (question 47). |
+| Tamer Succession | done | files, S216 | what Heuklang's 933% is worth (question 47). |
 
 ## The first six
 

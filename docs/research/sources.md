@@ -230,6 +230,7 @@ Every video, used or waiting, with its creator's channel: [`videos.md`](videos.m
 | S213 | "BDO Warrior Succ PvE COMBO & ADDONS" | Borsty | Published 2025-09-26; read 2026-12-27 | E | https://www.youtube.com/watch?v=_LPc-pq6tjU | A combo of warrior-succession in keys. Description and transcript where there is one; footage not watched |
 | S214 | "BDO Corsair Awakening PvE COMBO & ADDONS" | Borsty | Published 2025-09-20; read 2026-12-27 | E | https://www.youtube.com/watch?v=ya-g24DSisY | A combo of corsair-awakening in keys. Description and transcript where there is one; footage not watched |
 | S215 | "The only PvE SUCC SAGE guide you'll ever need - Black Desert / BDO" | Otterspace | Published 2025-09-12; read 2026-12-27 | E | https://www.youtube.com/watch?v=XMa0tu21i94 | A whole combo of sage-succession, its bottleneck, and what Reset is for. Description and transcript where there is one; footage not watched |
+| S216 | "Bdo succ tamer pve guide" | Adoro | Published 2025-07-22; read 2026-12-27 | E | https://www.youtube.com/watch?v=9RCzCHi4jTY | Which skills of tamer-succession are worth it and which are filler, two shortcuts, and three combos. Description and transcript where there is one; footage not watched |
 
 ## Opened and not used
 
