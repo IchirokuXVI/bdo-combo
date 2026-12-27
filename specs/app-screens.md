@@ -359,7 +359,11 @@ comes before it. A string is added as its skills; it is not kept as a string.
 
 After each change except "Remove a wait", with "Allow waits" on: a wait is
 written before every step that a wait fixes, from the first step to the
-last, and a wait of 0 s that no longer fixes anything is taken away. After
+last, and a wait of 0 s that no longer fixes anything is taken away. A loop
+can need waits only because a later pass is faster than the first, its buffs
+being up already: those are written one after the other, and only when the
+loop then starts again on every pass
+([decision 0074](decisions/0074-generated-loops.md), point 4). After
 "Remove a wait" nothing is added, so the combo turns grey there until the
 next change.
 
@@ -550,7 +554,7 @@ Succession and 3121 (Absolute: Black Moonlight) for Awakening; Ninja Step is
 
 | Rule | Detail |
 |---|---|
-| Loop on | the last skill must be allowed before the first, and every cooldown met on every pass. With waits allowed, a wait back to the start is written on the first step that has a time |
+| Loop on | the last skill must be allowed before the first, and every cooldown met on every pass. With waits allowed, a wait back to the start is written on the first step that has a time, and one before each step that a later pass reaches too soon |
 | A loop that breaks at its restart | no skill turns grey. Checks says "Problem: loop" with the reason (a loop that can start again has no row, decision 0063); the figures are those of one pass; it cannot be saved while Loop is on |
 | "Already up when the combo starts" | "not available" while Loop is on |
 | "Buff damage bonus", "Already up" | kept with the combo being built, not saved with the combo. Cards and pages show the bonus on and nothing up |

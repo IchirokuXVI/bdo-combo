@@ -149,6 +149,9 @@ export function noComboSaid(problem: NoCombo, { start, end }: Asked): Said {
       return end.end?.kind === 'time'
         ? said(`No combo ends within ${shortSeconds(end.end.seconds)}.`, 'Set a longer time.')
         : said('No combo was found.', `${LOOSEN}.`)
+    case 'no-loop':
+      // The tab does not ask for loops yet (plan 29, part B).
+      return said('No loop was found.', `${LOOSEN}.`)
   }
 }
 

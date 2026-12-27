@@ -4,7 +4,7 @@
 import { describe, expect, test } from 'vitest'
 import kunoichiFile from '../../docs/research/kunoichi-awakening/game-skills.json'
 import combosFile from '../../docs/research/ninja-succession/combos.json'
-import { fromSeq, keepHits, pickRow, placeWaits, toSeq } from './comboBuilder.ts'
+import { fromSeq, keepHits, pickRow, placeWaits, scoreBuilding, toSeq } from './comboBuilder.ts'
 import { methodData, sourceData } from './dpsMethod.ts'
 import { gameSource } from './gameMethod.ts'
 import type { GameSkillsFile } from './gameSkills.ts'
@@ -20,6 +20,17 @@ describe('the combo builder', () => {
     // The second Shadow Slash is on cooldown at step 4 (dps-method.md).
     const steps = placeWaits(fromSeq('SS FB RR SS SF FC BH BM GC M'), false, data)
     expect(toSeq(steps)).toBe('SS FB RR ~SS SF FC BH BM GC M')
+  })
+
+  test('a loop also gets the wait that only its second pass needs', () => {
+    // Moon Dive (12 s) must wait to start again. The attack speed of Ghost Claw
+    // is then still up, so the second pass is faster: Malice (4 s) starts at
+    // 0.917 s and again at 4.850 s, 0.067 s too soon.
+    const steps = placeWaits(fromSeq('MD CT M RR EM SM SS BM GC M'), true, data)
+    expect(toSeq(steps)).toBe('~MD CT M RR EM SM SS BM GC ~M')
+    const { loopProblem, steps: scored } = scoreBuilding(steps, true, data)
+    expect(loopProblem).toBeUndefined()
+    expect(scored.at(-1)!.wait).toBeCloseTo(4 - (4.85 - 0.917), 2)
   })
 
   test('a skill that cuts the last skill short shows its time less what that skill loses', () => {

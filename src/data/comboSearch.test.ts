@@ -99,6 +99,46 @@ test('a combo that ends at a damage ends with the first skill that reaches it', 
   expect(before.passDamage).toBeLessThan(hitPoints)
 })
 
+describe('a generated loop (decision 0074)', () => {
+  // Few skills and short passes keep each search under 2 s.
+  const few = { ...input, skills: 'SS FB RR SF FC BH BM GC M EM DC'.split(' '), waits: true }
+  const loops = (asked: Partial<SearchInput>, seconds: number) =>
+    generateCombos({ ...few, ...asked, end: { kind: 'loop', seconds } })
+
+  test('begins with the combo in the builder, restarts on every pass, and has the figures the builder shows', () => {
+    const start = ['SS', 'FB', 'M']
+    const made = loops({ steps: fromSeq(start.join(' ')) }, 12)
+    if ('problem' in made) throw new Error(made.problem)
+    for (const { steps, result } of made.combos) {
+      expect(steps.slice(0, 3).map(({ skill }) => skill)).toEqual(start)
+      const shown = scoreBuilding(steps, true, data, options)
+      expect(shown.break ?? shown.loopProblem).toBeUndefined()
+      expect(shown.duration).toBeLessThanOrEqual(12 + 1e-9)
+      expect(result.dps).toBeCloseTo(shown.dps!, 6)
+      expect(result.duration).toBeCloseTo(shown.duration!, 9)
+    }
+  })
+
+  test('is not made when it would need waits and they are not allowed', () => {
+    expect(loops({}, 10)).toHaveProperty('combos')
+    expect(loops({ waits: false }, 10)).toEqual({ problem: 'no-loop' })
+  })
+
+  test('is not shown again started from another skill', () => {
+    const made = loops({}, 5)
+    if ('problem' in made) throw new Error(made.problem)
+    const turns = (skills: string[]) => skills.map((_, i) => [...skills.slice(i), ...skills.slice(0, i)])
+    const [one, ...others] = made.combos.map(({ steps }) => turns(steps.map(({ skill }) => skill)))
+    expect(others.length).toBeGreaterThan(0)
+    // The skills in the same places, in the turn that lines up the most.
+    const alike = (a: string[][], b: string[][]) =>
+      Math.max(...a.flatMap((x) => b.map((y) => x.filter((skill, i) => skill === y[i]).length)))
+    for (const other of others) {
+      expect(alike(one, other) / Math.max(one.length, other.length)).toBeLessThanOrEqual(2 / 3)
+    }
+  })
+})
+
 describe('skills of which only one can be learned (decision 0066)', () => {
   const fromFiles = (file: unknown, folder: string) => {
     const { skills } = file as GameSkillsFile

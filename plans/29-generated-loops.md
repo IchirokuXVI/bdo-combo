@@ -2,7 +2,9 @@
 
 Written: 2026-12-27. This plan is disposable. Durable results go to `specs/`.
 Status: accepted by the owner on 2026-12-27, with
-[decision 0074](../specs/decisions/0074-generated-loops.md). Not built yet.
+[decision 0074](../specs/decisions/0074-generated-loops.md). Part A is built
+(2026-12-27, step 9 tried and left out, see "What part A found"). Part B waits
+for the mocks of step 10, frames 169 to 174 in Claude Design.
 
 Read `AGENTS.md` first, then decision 0074,
 [decision 0064](../specs/decisions/0064-suggestions-and-the-combo-generator.md),
@@ -108,13 +110,54 @@ turned on and a wait back to the start:
 - Time, on one thread: about 5 to 11 s for one search with waits when little else
   ran, and up to 34 s with 17 searches at once.
 
+## What part A found
+
+2026-12-27, `computed` by throwaway scripts on the built search, with the
+settings of the table above. DPS in `%/s`.
+
+| Class | Loop, 40 s, prototype | Built | Built / prototype |
+|---|---|---|---|
+| Ninja Succession | 98,244 | 104,112 | 106.0% |
+| Kunoichi Succession | 72,337 | 75,208 | 104.0% |
+| Witch Awakening | 66,294 | 66,278 | 100.0% |
+| Lahn Succession | 83,275 | 87,540 | 105.1% |
+| Musa Succession | 75,493 | 74,391 | 98.5%, under the 99% asked for |
+| Warrior Succession | 96,637 | 95,979 | 99.3% |
+
+- Musa: other widths of the search gave 72,300 to 74,700, up and down with no
+  pattern. No width was picked to pass this one check.
+- All 58 classes and specs, 40 s, waits allowed: 3 loops or fewer for each, all
+  hold, and no pass, the first included, is over 40 s.
+- 40 s, no waits: a loop for all 58 too, unlike the prototype (Ninja Succession
+  103,945, Musa Succession 74,386, Kunoichi Succession 71,727, Agent Succession
+  85,163). Poor ones: Valkyrie Awakening, 2 skills over and over (20,909 against
+  99,029 with waits), and Tamer Succession (72,257 against 93,784). So "No loop
+  without waits found." is rare, and the check for it needs a short pass or many
+  skills excluded.
+- When no loop holds, the search runs again with half the longest pass, down to
+  5 s. Without it Agent Succession had none at 40 s, though one of 8.27 s fits:
+  300 longer ones were rated better, and all broke on a later pass.
+- 5 classes at 15 s with Flow sequences, Low APM, cancels before the first hit,
+  no waits, and from 3 skills: all hold, and those from the 3 skills begin with
+  them. Witch Awakening has none from its 3 skills at 15 s.
+- The same settings twice gave the same loops on these 5 classes.
+- Step 9, steering: six ways to rank were tried on 15 classes. Each lowered the
+  total, and 8 to 13 classes lost more than 1%. Left out.
+- Time on one thread, against a combo of 30 s with the same settings: 1.6 to 2.3
+  times (Ninja 2.33, Warrior 2.06). To be measured in the app in part B, where
+  the work is shared between workers. The line "usually less than 30 seconds"
+  has to be true for loops too, or change.
+- Not caught by a test: the shorter search above (a test would take seconds),
+  and a loop checked on its first pass only, inside the
+  search. The test of `placeWaits` covers the waits of later passes.
+
 ## Done when
 
 | Check | Pass |
 |---|---|
 | Every generated loop, all 58 classes, scored with `scoreBuilding` and Loop on | no break and no loop problem, and no pass over the longest allowed |
 | The six classes above, 40 s, waits allowed | each at least 99% of its "Loop, 40 s" |
-| Allow waits off, Ninja Succession | the message of point 5, and no combo |
+| Allow waits off, and no loop fits (a short pass) | the message of point 5, and no combo |
 | From a combo in the builder | every loop begins with its skills in their order, and its figures count them in every pass |
 | The same settings twice | the same loops |
 | "Use this combo", then Undo | the old steps and the old Loop switch |
