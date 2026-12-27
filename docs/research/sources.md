@@ -170,6 +170,10 @@ Every video, used or waiting, with its creator's channel: [`videos.md`](videos.m
 | S153 | "BDO Corsair Succ PvE COMBO & ADDONS" | Borsty | Published 2025-09-20 | E | https://www.youtube.com/watch?v=GCvA7l5RqbU | A PvE combo of corsair-succession, written in the description; only the description was read |
 | S154 | "Dosa Awakening: Elements: Generate passive bug" | Aidex | Published 2025-10-08, read 2026-12-26 | F | https://www.naeu.playblackdesert.com/en-US/Forum/ForumTopic/Detail?_topicNo=69642 | That a circle of dosa-awakening can be started again, and the time window for it |
 | S155 | "Succession Musa Infinite PVE COMBO Guide For Beginners 2026" | GottzBDO | Published 2026-10-19; read 2026-12-27 | E | https://www.youtube.com/watch?v=A-WXTc5j8vQ | How Serene Mind is used, and two endless combos of musa-succession. Description and transcript where there is one; footage not watched |
+| S156 | "Awakening Agent PvE Guide BDO" | TheStreetBDO | Published 2026-12-13; read 2026-12-27 | E | https://www.youtube.com/watch?v=SbV7UVi1Ydk | Nothing that could be read: it has no transcript, only a list of its parts. Description and transcript where there is one; footage not watched |
+| S157 | "The Only Agent Awakening PVE Combo You Need | BDO" | Caarl MMO | Published 2026-12-20; read 2026-12-27 | E | https://www.youtube.com/watch?v=UDopfLZPMiM | Three endless combos of agent-awakening, and how Blink must be pressed. Description and transcript where there is one; footage not watched |
+| S158 | "Awakening Agent Made EASY – 5 Minute PvE Guide | BDO" | Bushido | Published 2026-12-17; read 2026-12-27 | E | https://www.youtube.com/watch?v=P7FIjEXGyCY | A combo of agent-awakening, and its passive. Description and transcript where there is one; footage not watched |
+| S159 | "Agent Awakening BDO Guía en español | PvE/PvP | 2026" | Zephyroth | Published 2026-12-19; read 2026-12-27 | E | https://www.youtube.com/watch?v=fSOSLq4gBKo | Which skills awaken the scythe, a combo and its flows, in Spanish. Description and transcript where there is one; footage not watched |
 
 ## Opened and not used
 

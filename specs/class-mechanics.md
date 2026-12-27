@@ -19,6 +19,7 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Kunoichi Succession](#kunoichi-succession) | the three jutsu and their release | accepted by the owner, 2026-12-27 |
 | [Ninja Succession](#ninja-succession) | Shadow Blade's poison; Concealment | draft, 2026-12-27 |
 | [Musa Succession](#musa-succession) | Prime: Serene Mind; uses on cooldown | draft, 2026-12-27 |
+| [Agent Awakening](#agent-awakening) | Soul Snatch; Blink; Piercing or Explosive Round | draft, 2026-12-27 |
 
 ## Exceptions that hold in one style only
 
@@ -44,19 +45,19 @@ A list of needs, not a design. The shared system is designed once the classes ar
 | N3 | a level that hits raise, each level with its own time, and what it falls to | | Agent A |
 | N4 | a use on cooldown, with its own damage: free, or only with a mark. It does not start the cooldown again. A skill whose damage on cooldown is not known is not offered | Kunoichi S, only for the release of 4664, Ninja S, Musa S | |
 | N5 | extra hits that come by themselves when something with its own cooldown is ready | Musa S | |
-| N6 | a class buff toggle that also sets a state | | Agent A and S |
+| N6 | a class buff toggle that also sets a state | Agent A |  and S |
 | N7 | more hits of a skill while a state is on | | Agent S |
 | N8 | a form: which skills it allows, what switches it, a buff while in it | | Drakania A |
-| N9 | a skill that repeats the damage of the one before it | | Agent A |
+| N9 | a skill that repeats the damage of the one before it | Agent A | |
 | N10 | a pick made before the fight that changes damage | | Agent A and S |
 | N11 | what is up at the first step, and what a loop carries into its next pass | Kunoichi S, Musa S | all with a state |
 | N12 | the search tells combos apart by their state, and keeps one that is still building it | Kunoichi S, Musa S | all with a state |
 | N13 | the builder says why a skill does its lower damage, or cannot be used | Kunoichi S, Musa S | all; drawn and approved before it is built |
-| N14 | a skill that nothing starts from standing is not the first of a combo and does not come after a wait | Kunoichi S (3114), Ninja S, Musa S | flows of every class |
+| N14 | a skill that nothing starts from standing is not the first of a combo and does not come after a wait | Kunoichi S (3114), Ninja S, Musa S, Agent A | flows of every class |
 | N15 | a movement skill with no damage as a step: its time, which skills it can cut short and after how many hits, and which follow it | Kunoichi S (920) | most classes |
 | N16 | a skill cannot follow another while a skill with the same keys is looked at first and can be used: that one comes out. On cooldown it still does when the game lets it be used then (N4). Not when the player has locked it | Kunoichi S (4643 and 3114), Ninja S | every class: the client has the order for each piece |
 | N17 | a class and spec can leave a skill out of one style, in generated combos and in suggestions, while the other styles use it | Kunoichi S (4976 in Low APM) | unknown |
-| N18 | a skill that is tapped or held: the ways out of both, so a combo holds it only as long as it needs ([decision 0057](decisions/0057-scoring-a-class-from-the-game-files.md), point 2). On the Timeline its number of hits shows how long to hold | Kunoichi S (3123) | every class |
+| N18 | a skill that is tapped or held: the ways out of both, so a combo holds it only as long as it needs ([decision 0057](decisions/0057-scoring-a-class-from-the-game-files.md), point 2). On the Timeline its number of hits shows how long to hold | Kunoichi S (3123), Agent A | every class |
 
 **N4, which skills.** The game's skill table says which skills can be used on cooldown
 (`usable_in_cooldown`, read by `game_files_tables.py`, not in `game-skills.json` yet). It
@@ -210,6 +211,35 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/musa-successi
 **Needs**: N1, N4, N5, N11, N12, N13, N14.
 
 **Check**, by hand from the owner's shares: Carver, first use: 6060 + 2 x 3196 = 12 452%, again 6 to 8 s later 6060%. Cyclone Slash then Blooming, both on cooldown: 12 784 x 0.585 + 24 466 x 0.42 = 7 479 + 10 276 = 17 755% before buffs, in 0.53 s.
+
+## Agent Awakening
+
+Status: draft, not accepted. Page: [mechanics.md](../docs/research/agent-awakening/mechanics.md).
+
+**Rule**
+
+| | |
+|---|---|
+| Soul Snatch | level 1, 2 (20 s each), then awakened (30 s; buffs 7518, 7523, 7524, group 2418). Each hit of 9147, 9162, 9164, 9166 or 9169 raises it by one and starts the time again. 9138 awakens at once. When the time ends it falls to nothing |
+| Awakened changes | 9167 Wraithfire adds the Realm of the Dead: 28 180% of its 37 228%. 9144 Wraith Round fires at full charge without the charge. 9139 does 8411% x2 for 1502% x2 |
+| 9966 Blink | right after 9164 only: 16312% x2 again, 32 624%, critical hit rate as 9164. The next skill can start after 0.69 to 0.76 s (37% attack speed). Cooldown 14 s |
+
+**Simplification**
+
+| what | why it changes little |
+|---|---|
+| the scythe is counted as always awakened | three hits open it and every combo has three snatching skills or more; the class buff opens it at once. What is counted too much: the Realm of the Dead of a Wraithfire used before the third hit, once in a fight |
+| 9139 To the Gallows is left out | about 7 200 %/s even awakened (`computed`) |
+| 9141 March of the Dead | moves only, no damage |
+| Piercing or Explosive Round | as Agent Succession: only the pistol skills |
+
+**Data to add**: 9966 as a step with the hits of 9164, only after 9164; 9144 at full charge without the charge; the last attack of 9158 as held.
+
+**At the start**: awakened (above). A loop carries it.
+
+**Needs**: N6, N9, N14, N18. N3 is not needed with this simplification.
+
+**Check**, by hand from the pieces: 9164 then 9966 is 65 248%, as the player's sheet counts the pair (S71). Combo A in the app today waits 5.12 s for a second 9164; with Blink that step takes about 0.7 s, so 19.00 s becomes about 12.6 s for the same damage: 847 933 in 19.00 s is 44 634 %/s, in 12.6 s about 67 000 %/s.
 
 ## Open questions
 

@@ -1,6 +1,6 @@
 # Agent Awakening: mechanics and combos
 
-Checked: 2026-12-26. Region: NA/EU. Patch: 2026-12-24 (client 3561).
+Checked: 2026-12-27. Region: NA/EU. Patch: 2026-12-24 (client 3561).
 Tooltips: S04 and the installed client, by [`game_files_tables.py`](../../../scripts/research/game_files_tables.py).
 Numbers of ours are `computed` by [`combo_compare.mjs`](../../../scripts/research/combo_compare.mjs) with the app's code.
 How to read this page: [class-mechanics.md](../class-mechanics.md). The combos are for comparing, not for the app.
@@ -30,7 +30,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | what it changes | Blink does the damage of 9164 a second time, at the point where it hit |
 | used up or runs out | used at once |
 | when it does not work | Blink on cooldown |
-| what the app does today | Blink has no damage and no time, so it can not be in a combo |
+| what the app does today | Blink has no damage and no time, so it can not be in a combo; its time and its two hits are known since 2026-12-27, see "Second look" |
 | source of each value | tooltip of 9164; the sheet counts 65 248% for the pair, twice 32 624% |
 
 ### Piercing Round or Explosive Round
@@ -57,7 +57,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 
 **B**: 9936 Flow: Dash 'N Fire, 9906 Absolute: Last Words, 9928 Absolute: Death Ring, 9924 Absolute: Mayhem, 9169 Ashen Execution, 9158 Death's Wake IV, 9150 Violation III, 9966 Blink, 9164 Grim Reaper's Judgment, 9164 Grim Reaper's Judgment, 9154 Wraith Hunt IV, 9147 Wraith's Lament III, 9167 Wraithfire.
 
-**Ours**, the best of the generator at 9 s, "Most damage", default Parameters: 9168 Reaper's Due, 9147 Wraith's Lament III, 9162 The Silent Acres IV, 9158 Death's Wake IV, 9164 Grim Reaper's Judgment, 9171 Death's Clutches, 9150 Violation III, 9167 Wraithfire, 9168 Reaper's Due, 9139 To the Gallows. 8.77 s, 777 196% damage, 88 634 %/s.
+**Ours**, the best of the generator at 9 s, "Most damage", default Parameters: 9168 Reaper's Due, 9147 Wraith's Lament III, 9162 The Silent Acres IV, 9158 Death's Wake IV, 9164 Grim Reaper's Judgment, 9171 Death's Clutches, 9150 Violation III, 9167 Wraithfire, 9168 Reaper's Due, 9139 To the Gallows. 8.77 s, 806 098% damage, 91 931 %/s (the same steps scored again on 2026-12-27).
 
 ## Differences
 
@@ -66,9 +66,9 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | A, 9966 Blink: left out, no time in our data | `our data` | it has no time in `game-skills.json`: no attack or no start of its own was read, so no step can use it |
 | A, 9164 Grim Reaper's Judgment: cannot follow Grim Reaper's Judgment (exit); put a wait before it | `mechanic` | it stands for Blink, which repeats this skill |
 | B, 9936 Flow: Dash 'N Fire: left out, no time in our data | `our data` | it has no time in `game-skills.json`: no attack or no start of its own was read, so no step can use it |
-| 9167 Wraithfire, row "Aw: Wraithfire": sheet 37 228%, ours 28 180% | `mechanic` | 2 hits of 3942%, 4 hits of 3016% (at most 4), 4 hits of 4320%; the sheet counts the Realm of the Dead of the awakened scythe |
+| 9167 Wraithfire, row "Aw: Wraithfire": sheet 37 228%, ours 37 228% | none any more | put right since the page was written (#118 to #128) |
 | A, time of a step: 5 of 7 within 10%; most apart: Violation pre- & postcancelled (fast) (sheet 0.83 s, ours 2.69 s), Violation pre- & postcancelled (fast) (sheet 0.83 s, ours 1.05 s) | `not known` | The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 2 of the 2. All are in the table of times of the overview |
-| 9936 Flow: Dash 'N Fire, row "Dash N Fire": sheet 4 576%, ours 0% | `our data` | the tooltip gives its damage as a multiple of another skill's, which the app does not work out |
+| 9936 Flow: Dash 'N Fire, row "Dash N Fire": sheet 4 576%, ours 4 576% | none any more | put right since the page was written (#118 to #128) |
 | 9906 Absolute: Last Words, row "Last Words (precancelled)": sheet 21 090%, ours 28 120% | `not known` | the sheet counts every hit of the tooltip; the app counts more than that |
 | B, time of a step: 4 of 9 within 10%; most apart: Aw: Wraithfire (sheet 1.12 s, ours 3.20 s), Last Words (precancelled) (sheet 0.75 s, ours 1.20 s), Violation pre- & postcancelled (fast) (sheet 0.83 s, ours 1.05 s), Mayhem into Ashen Execution (sheet 0.73 s, ours 0.92 s) | `not known` | The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 5 of the 5. All are in the table of times of the overview |
 | 9154 Wraith Hunt IV: in both combos, in none of our three | `our search` | it hits in our engine (cooldown 6 s, 24 396% a use), and our three combos leave it out: the search ranks others higher |
@@ -78,9 +78,32 @@ Skills whose largest use in the app is below the sum of their tooltip:
 
 | skill | tooltip, % | app at most, % | why |
 |---|---|---|---|
-| 9888 Absolute: Reaper's Barrage | 18 450 | 4 100 | `variant`: a different attack for each use |
 | 9139 To the Gallows | 19 826 | 0 | `mechanic`: 8411% x2 needs the awakened scythe; that the plain 1502% x2 counts 0 too is `our data` |
-| 9137 Wraith Scythe Mastery V | 24 336 | 1 872 | `variant`: basic attacks in several directions |
+
+## Second look, 2026-12-27
+
+For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game's files, client 3561, by [`class_mechanics_facts.py`](../../../scripts/research/class_mechanics_facts.py) and one-off reads of the action file. "Player": what a player says, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| Blink after 9164: Shift + E leads to a waiting piece only out of 9164's own pieces; LMB then plays a piece with the two hits of 9164 (16312% x2). So 9966 is worth 32 624% and must follow 9164 straight away | files | `BT_ARO_SKILL_TELEPORTATION_SA_START`, `_SA_SUS`, `_SA_SUS_ATT` |
+| Its time at 37% attack speed: LMB at once 0 s, 0.34 s to the point, the hits 0.04 s later, the next skill from 0.69 s (Reaper's Due, Reap, To the Gallows) or 0.76 s (the others). The waiting piece lasts 1.43 s at most, and without LMB it ends with no hit | files, `computed` | the same pieces |
+| Shift + E must be pressed at once after LMB + RMB, or the slash does not come | player | S157; agrees with the files |
+| 9139 To the Gallows awakened: 2.33 s from its start until another skill can follow, for 16 822%: about 7 200 %/s, a fifth of the average of a combo. It is never worth a step | files, `computed` | `BT_ARO_SKILL_Grab_START`, `_POWER_ATT` |
+| 9167 Wraithfire: the Realm of the Dead (7558, a summon) comes only with buff 7524, the awakened scythe; without it the attack has the same time | files | attack events of 9167 |
+| 9138 Gannicus's Burden gives full Soul Snatch at once, and so do both Black Spirit's Rage skills | player | S158, S159; the tooltip says it for 9138 |
+| Every combo of the three guides has 9147, 9162 and 9164, each a snatching skill, so the scythe is awakened after about three hits and stays so: 30 s against combos of 9 to 12 s | player, `computed` | S157, S158, S159 |
+| Never first: 9137, 9140 Flow: Wraith Unbound, 9871, 9880. 9140 follows 9144, 9154, 9167 or 9169 with LMB | files; tooltip; player {E} | `class_mechanics_facts.py`, FIRST |
+| 9158 Death's Wake: its last attack (10 230% x2) needs Q or LMB held | tooltip; players | S157, S158, S159 |
+| 26 Succession skills share keys with an Awakening skill: the weapon in hand decides (`IsCheckUpper`), so they do not hide each other | files | `class_mechanics_facts.py` |
+
+**C**, Caarl MMO, S157, the first combo, matched by us: 9167 Wraithfire, 9140 Flow: Wraith Unbound, 9147 Wraith's Lament, 9164 Grim Reaper's Judgment, 9966 Blink, 9162 The Silent Acres, 9171 Death's Clutches, 9150 Violation, 9158 Death's Wake; to go round again 9144 Wraith Round and 9170 Vengeful Slash.
+
+**D**, Bushido, S158: 9171 Death's Clutches, 9144 Wraith Round, 9167 Wraithfire, 9140 Flow: Wraith Unbound, 9147 Wraith's Lament, 9164 Grim Reaper's Judgment, 9158 Death's Wake, 9169 Ashen Execution, 9140 Flow: Wraith Unbound, then freely 9162 and 9150.
+
+The combos of this page scored again with the app of 2026-12-27: A 19.00 s, 44 634 %/s (2 breaks); B 21.61 s, 44 675 %/s (2 breaks); Ours 8.77 s, 91 931 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
+
+Missing: whether the level goes up once for each hit or once for each skill (9164 hits twice), which only moves the start by one skill; what Piercing Round is worth, see Agent Succession.
 
 ## Open questions
 

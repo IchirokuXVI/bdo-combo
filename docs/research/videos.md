@@ -112,6 +112,10 @@ so each one stays here, also after its numbers are replaced. The source ids are 
 | Zjester00 | <https://www.youtube.com/@zjester00> | [Black Desert Online: Sage Awakening PvE COMBO](https://www.youtube.com/watch?v=ERd67Hbo-4s) (S152) | 2026-02-27 | A PvE combo of sage-awakening, from its description | `sage-awakening/mechanics.md` |
 | 낙동강효리알 | <https://www.youtube.com/channel/UCpvD8dxqpMpi3z0J_HcDy0A> | [검은사막전승위치 제피로스 사냥dps](https://www.youtube.com/watch?v=9Gi9Lu3P4vw) (S92) | 2026-08-20 | Monster HP and DPS at Zephyros Castle | `damage/zone-monsters.md`, `damage/dps-from-footage.md` |
 | GottzBDO | <https://www.youtube.com/@GottzBDO> | [Succession Musa Infinite PVE COMBO Guide For Beginners 2026](https://www.youtube.com/watch?v=A-WXTc5j8vQ) (S155) | 2026-10-19 | How Serene Mind is used, and two endless combos of musa-succession | `musa-succession/mechanics.md` |
+| TheStreetBDO | <https://www.youtube.com/@TheStreetBDO> | [Awakening Agent PvE Guide BDO](https://www.youtube.com/watch?v=SbV7UVi1Ydk) (S156) | 2026-12-13 | Nothing that could be read: it has no transcript, only a list of its parts | `agent-awakening/mechanics.md` |
+| Caarl MMO | <https://www.youtube.com/@CaarlMMO> | [The Only Agent Awakening PVE Combo You Need | BDO](https://www.youtube.com/watch?v=UDopfLZPMiM) (S157) | 2026-12-20 | Three endless combos of agent-awakening, and how Blink must be pressed | `agent-awakening/mechanics.md` |
+| Bushido | <https://www.youtube.com/@bushido_maru> | [Awakening Agent Made EASY – 5 Minute PvE Guide | BDO](https://www.youtube.com/watch?v=P7FIjEXGyCY) (S158) | 2026-12-17 | A combo of agent-awakening, and its passive | `agent-awakening/mechanics.md` |
+| Zephyroth | <https://www.youtube.com/@Zephy_RT> | [Agent Awakening BDO Guía en español | PvE/PvP | 2026](https://www.youtube.com/watch?v=fSOSLq4gBKo) (S159) | 2026-12-19 | Which skills awaken the scythe, a combo and its flows, in Spanish | `agent-awakening/mechanics.md` |
 
 ## To analyze
 
