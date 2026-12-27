@@ -1,6 +1,6 @@
 # Sage Awakening: mechanics and combos
 
-Checked: 2026-12-26. Region: NA/EU. Patch: 2026-12-24 (client 3561).
+Checked: 2026-12-27. Region: NA/EU. Patch: 2026-12-24 (client 3561).
 Tooltips: S04 and the installed client, by [`game_files_tables.py`](../../../scripts/research/game_files_tables.py).
 Numbers of ours are `computed` by [`combo_compare.mjs`](../../../scripts/research/combo_compare.mjs) with the app's code.
 How to read this page: [class-mechanics.md](../class-mechanics.md). The combos are for comparing, not for the app.
@@ -48,7 +48,7 @@ The player wrote keys; the numbers are ours, from the keys of `game-skills.json`
 **B**: 6336 Shock Relay, 6337 Radiant Annihilation, 6335 Chain Lightning, 6327 Lightning Prison IV, 6329 Flow: Interrogate, 6309 Spear Bolt III, 6312 Enlightening Bolt III, 6323 Upsurge IV, 6331 Ator's Spear.
 The player wrote the names.
 
-**Ours**, the best of the generator at 14 s, "Most damage", default Parameters: 6352 Kibelius Training V, 6336 Shock Relay, 6309 Spear Bolt III, 6332 Lightning Surge, 6312 Enlightening Bolt III, 6323 Upsurge IV, 6331 Ator's Spear, 6335 Chain Lightning, 6336 Shock Relay, 6337 Radiant Annihilation, 6340 Ator's Palm, 6230 Dimensional Compression, 6332 Lightning Surge, 6336 Shock Relay, 6331 Ator's Spear, 6327 Lightning Prison IV, 6323 Upsurge IV, 6336 Shock Relay, 6312 Enlightening Bolt III, 6337 Radiant Annihilation, 6339 Ator's Illusion, 6228 Absolute: Form Shift. 13.31 s, 1 114 147% damage, 83 700 %/s.
+**Ours**, the best of the generator at 14 s, "Most damage", default Parameters: 6352 Kibelius Training V, 6336 Shock Relay, 6309 Spear Bolt III, 6332 Lightning Surge, 6312 Enlightening Bolt III, 6323 Upsurge IV, 6331 Ator's Spear, 6335 Chain Lightning, 6336 Shock Relay, 6337 Radiant Annihilation, 6340 Ator's Palm, 6230 Dimensional Compression, 6332 Lightning Surge, 6336 Shock Relay, 6331 Ator's Spear, 6327 Lightning Prison IV, 6323 Upsurge IV, 6336 Shock Relay, 6312 Enlightening Bolt III, 6337 Radiant Annihilation, 6339 Ator's Illusion, 6228 Absolute: Form Shift. 13.31 s, 1 114 147% damage, 83 700 %/s (the same steps scored again on 2026-12-27).
 
 ## Differences
 
@@ -64,6 +64,23 @@ Skills whose largest use in the app is below the sum of their tooltip:
 | 6153 Absolute: Kyve Mastery | 16 050 | 2 675 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 | 6334 Seize | 2 196 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
 | 6323 Upsurge IV | 51 945 | 31 167 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
+
+## Second look, 2026-12-27
+
+For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game's files, client 3561, by [`class_mechanics_facts.py`](../../../scripts/research/class_mechanics_facts.py) and one-off reads of the action file. "Player": what a player says, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| No buff and no counter of the client stands for Overcharged. What is there: the ways out of some actions lead to other starts of the next skill (`_C`, `_NoSpear`), whose first attack comes at the same frame in those we looked at | files | ways into 6331, 6335, 6337 and 6338 |
+| 6338 Bolt starts from inside other skills whether it is on cooldown or not | files | `usable_in_cooldown` of 6338 |
+| Shock Relay comes twice in a round, between two groups of skills | player | S120 (combo A), 2025-09-25; S190, 2025-11-26, starts with Shift+E and Space instead |
+| The 2nd and 3rd attacks of 6330 take the damage of Spear Bolt | tooltip | 2026-12-24 |
+
+**C**, Minessota, S190, in keys: Shift+E, Space, RMB, S+RMB, S+LMB, F, S+F, W+F, W+Q, RMB, Shift+RMB, Shift+LMB, Shift+F, Shift+X, LMB, Shift+Q.
+
+The combos of this page scored again with the app of 2026-12-27: A 15.09 s, 50 330 %/s; B 9.38 s, 54 815 %/s; Ours 13.31 s, 83 700 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
+
+Missing: how much faster a skill is after Bolt or Lightning Surge: the files show no number for it and no source gives one (old question 27).
 
 ## Open questions
 

@@ -146,6 +146,7 @@ so each one stays here, also after its numbers are replaced. The source ids are 
 | Borsty | <https://www.youtube.com/@Borstynator> | [BDO Witch Succ PvE COMBO & ADDONS](https://www.youtube.com/watch?v=GuJ1v21zh0o) (S187) | 2025-10-11 | A combo of witch-succession in keys | `witch-succession/mechanics.md` |
 | Borsty | <https://www.youtube.com/@Borstynator> | [BDO Woosa Awakening PvE COMBO & ADDONS](https://www.youtube.com/watch?v=7J0sNmRip1M) (S188) | 2025-09-28 | A combo of woosa-awakening in keys | `woosa-awakening/mechanics.md` |
 | Borsty | <https://www.youtube.com/@Borstynator> | [BDO Nova Awakening PvE COMBO & ADDONS](https://www.youtube.com/watch?v=_vWkLAQM9aY) (S189) | 2025-09-30 | A combo of nova-awakening by name, and what fills Star's Breath before a fight | `nova-awakening/mechanics.md` |
+| Minessota | <https://www.youtube.com/@Minessotod> | [Awakening Sage PvE Combos & Addons | Black Desert Online](https://www.youtube.com/watch?v=wzPjOYFJk34) (S190) | 2025-11-26 | A combo of sage-awakening in keys | `sage-awakening/mechanics.md` |
 
 ## To analyze
 
