@@ -1,6 +1,6 @@
 # 0075: The selected skill has its hits and Clone in its bar, not Earlier and Later
 
-Status: proposed
+Status: accepted
 Date: 2026-12-27
 Decided by: project owner asked for it (chat, 2026-12-27): points 1 to 3. The
 agent chose the points marked "agent"
