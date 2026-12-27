@@ -65,6 +65,7 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Maehwa Awakening](#maehwa-awakening) | General's Might | draft, 2026-12-27 |
 | [Tamer Awakening](#tamer-awakening) | Resonance, Heuklang | draft, 2026-12-27 |
 | [Tamer Succession](#tamer-succession) | Heuklang | draft, 2026-12-27 |
+| [Hashashin Succession](#hashashin-succession) | Sand Twisters, as in the Awakening | draft, 2026-12-27 |
 
 ## Exceptions that hold in one style only
 
@@ -85,8 +86,8 @@ A list of needs, not a design. The shared system is designed once the classes ar
 
 | no. | need | asked for by | expected |
 |---|---|---|---|
-| N1 | a mark with a time, given by a use off cooldown, by a hit, or by either | Kunoichi S, Musa S, Woosa S, Dosa A, Dark Knight S, Woosa A, Hashashin A, Corsair A | Agent A |
-| N2 | a skill that asks for one or several marks: it does other damage (and may take another time), and it ends them | Kunoichi S, Woosa S, Dosa A, Dark Knight S, Witch S, Hashashin A, Drakania S, Mystic S | |
+| N1 | a mark with a time, given by a use off cooldown, by a hit, or by either | Kunoichi S, Musa S, Woosa S, Dosa A, Dark Knight S, Woosa A, Hashashin A, Corsair A, Hashashin S | Agent A |
+| N2 | a skill that asks for one or several marks: it does other damage (and may take another time), and it ends them | Kunoichi S, Woosa S, Dosa A, Dark Knight S, Witch S, Hashashin A, Drakania S, Mystic S, Hashashin S | |
 | N3 | a level that hits raise, each level with its own time, and what it falls to | Dosa S, Drakania S, Mystic S | Agent A |
 | N4 | a use on cooldown, with its own damage: free, or only with a mark. It does not start the cooldown again. A skill whose damage on cooldown is not known is not offered | Kunoichi S, only for the release of 4664, Ninja S, Musa S, Witch S, Sage A, Shai | |
 | N5 | extra hits that come by themselves when something with its own cooldown is ready | Musa S | |
@@ -1355,6 +1356,22 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/tamer-success
 **Needs**: N11, and leaving out the **first** attack of a skill (4494), which decision 0067 does not cover: it leaves out the last.
 
 **Check**: 4490: 6 x 3929 = 23 574%, and 7 x 933 = 6531% from him.
+
+## Hashashin Succession
+
+Status: draft, not accepted. Page: [mechanics.md](../docs/research/hashashin-succession/mechanics.md).
+
+**Rule**: that of [Hashashin Awakening](#hashashin-awakening), with 5667 for 5598. 5702 Succession: Arid Assault on cooldown takes every AP buff away: it is not offered on cooldown.
+
+**Simplification**: the same.
+
+**Data to add**: 22 080% for 5667.
+
+**At the start**: no twister.
+
+**Needs**: N1, N2.
+
+**Check**: combo B, 5667 then 5673 Prime: Purge: 22 080% more than the skills' own damage.
 
 ## Open questions
 

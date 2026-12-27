@@ -1,6 +1,6 @@
 # Hashashin Succession: mechanics and combos
 
-Checked: 2026-12-26. Region: NA/EU. Patch: 2026-12-24 (client 3561).
+Checked: 2026-12-27. Region: NA/EU. Patch: 2026-12-24 (client 3561).
 Tooltips: S04 and the installed client, by [`game_files_tables.py`](../../../scripts/research/game_files_tables.py).
 Numbers of ours are `computed` by [`combo_compare.mjs`](../../../scripts/research/combo_compare.mjs) with the app's code.
 How to read this page: [class-mechanics.md](../class-mechanics.md). The combos are for comparing, not for the app.
@@ -72,7 +72,7 @@ Both are from the class sheet (S71), by its author. The sheet has a third with A
 
 **B**: 5673 Prime: Purge III, 5676 Prime: Sand Slicer III, 5679 Prime: Ridge Reaver III, 5669 Prime: Dune Slash, 5666 Prime: Aal's Dominion, 5691 Prime: Descent IV, 5710 Prophecy Blade, 5487 Aal's Command.
 
-**Ours**, the best of the generator at 8 s, "Most damage", default Parameters: 5666 Prime: Aal's Dominion, 5487 Aal's Command, 5676 Prime: Sand Slicer III, 5669 Prime: Dune Slash, 5679 Prime: Ridge Reaver III, 5673 Prime: Purge III, 5683 Prime: Chosen Blade IV, 5691 Prime: Descent IV, 5676 Prime: Sand Slicer III, 5665 Prime: Piercing Tornado, 5666 Prime: Aal's Dominion, 6137 Elvia: Twisted Authority, 6118 Sand Tornado. 7.82 s, 713 796% damage, 91 320 %/s.
+**Ours**, the best of the generator at 8 s, "Most damage", default Parameters: 5666 Prime: Aal's Dominion, 5487 Aal's Command, 5676 Prime: Sand Slicer III, 5669 Prime: Dune Slash, 5679 Prime: Ridge Reaver III, 5673 Prime: Purge III, 5683 Prime: Chosen Blade IV, 5691 Prime: Descent IV, 5676 Prime: Sand Slicer III, 5665 Prime: Piercing Tornado, 5666 Prime: Aal's Dominion, 6137 Elvia: Twisted Authority, 6118 Sand Tornado. 10.35 s, 730 768% damage, 70 629 %/s (the same steps scored again on 2026-12-27).
 
 ## Differences
 
@@ -88,8 +88,22 @@ Skills whose largest use in the app is below the sum of their tooltip:
 
 | skill | tooltip, % | app at most, % | why |
 |---|---|---|---|
-| 6118 Sand Tornado | 5 220 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
 | 5478 Absolute: Shamshir Training | 14 838 | 2 473 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
+
+## Second look, 2026-12-27
+
+For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game's files, client 3561, by [`class_mechanics_facts.py`](../../../scripts/research/class_mechanics_facts.py) and one-off reads of the action file. "Player": what a player says, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| The twisters are those of the Awakening, with the same levels and times | files | 5667 and 5598 call the same helper |
+| Aal's Breath opens the combo and is used whenever it is ready | player | S217, 2025-09-23 |
+
+**C**, Borsty, S217, in keys: Aal's Breath, W+F, Shift+F, LMB, Shift+LMB, Shift+RMB, C, Space, S+RMB, Shift+Q, LMB, Shift+X, RMB, then Shift+C or Shift+E, one in each pass.
+
+The combos of this page scored again with the app of 2026-12-27: A 12.59 s, 59 392 %/s; B 8.68 s, 58 809 %/s; Ours 10.35 s, 70 629 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
+
+Missing: nothing to ask.
 
 ## Open questions
 
