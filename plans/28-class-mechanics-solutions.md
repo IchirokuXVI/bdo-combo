@@ -110,6 +110,7 @@ The first pass of the night of 2026-12-27, one row for each spec, in the order i
 | Sorceress Awakening | done | files, S201, S122 | how much 1806 gains from a shard. In our data 1796 counts 18 040% of 49 861%, 1810 106 554% for 71 036%, and 2869 24 750% for 4950%: to check. |
 | Wizard Awakening | done | files, S202 | nothing to ask. The app adds both forms for 2242, 2235 and the explosion of Aqua Jail, so our best combo is too high. |
 | Striker Awakening | partly | files, S125, S203 | how much a shard adds (question 33), and how long Echo Spirit stays (question 34). 2481 has no time in our data. |
+| Maegu Awakening | done | files, S204, the sheet | the factors, by a test (question 14). In our data 7340, 7365 and 7388 count 3 times their tooltip: to check. |
 
 ## The first six
 

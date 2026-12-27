@@ -47,6 +47,7 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Sorceress Awakening](#sorceress-awakening) | Shards of Darkness, Grim Reaper, Blades of Darkness | draft, 2026-12-27 |
 | [Wizard Awakening](#wizard-awakening) | Keepers Marg and Arne | draft, 2026-12-27 |
 | [Striker Awakening](#striker-awakening) | Martial Spirit Shards, Prey Hunt, Echo Spirit | draft, 2026-12-27 |
+| [Maegu Awakening](#maegu-awakening) | Spiritforged, Twirling Crane | draft, 2026-12-27 |
 
 ## Exceptions that hold in one style only
 
@@ -74,11 +75,11 @@ A list of needs, not a design. The shared system is designed once the classes ar
 | N5 | extra hits that come by themselves when something with its own cooldown is ready | Musa S | |
 | N6 | a class buff toggle that also sets a state | Agent A, Agent S |  and S |
 | N7 | more hits of a skill while a state is on | Agent S, Berserker S, Woosa A, Striker A | |
-| N8 | a form: which skills it allows, what switches it, a buff while in it | Drakania A, Seraph, Nova A, Deadeye, Striker A | |
+| N8 | a form: which skills it allows, what switches it, a buff while in it | Drakania A, Seraph, Nova A, Deadeye, Striker A, Maegu A | |
 | N9 | a skill that repeats the damage of the one before it | Agent A, Guardian S | |
 | N10 | a pick made before the fight that changes damage | Agent S, Seraph, Witch S, Wizard S | Agent A and S |
-| N11 | what is up at the first step, and what a loop carries into its next pass | Kunoichi S, Musa S, Drakania A, Berserker S, Woosa S, Dosa A, Dark Knight S, Nova A, Wizard S, Sorceress S, Mystic A, Deadeye, Nova S, Sorceress A, Striker A | all with a state |
-| N12 | the search tells combos apart by their state, and keeps one that is still building it | Kunoichi S, Musa S, Drakania A, Seraph, Dosa A, Nova A, Deadeye | all with a state |
+| N11 | what is up at the first step, and what a loop carries into its next pass | Kunoichi S, Musa S, Drakania A, Berserker S, Woosa S, Dosa A, Dark Knight S, Nova A, Wizard S, Sorceress S, Mystic A, Deadeye, Nova S, Sorceress A, Striker A, Maegu A | all with a state |
+| N12 | the search tells combos apart by their state, and keeps one that is still building it | Kunoichi S, Musa S, Drakania A, Seraph, Dosa A, Nova A, Deadeye, Maegu A | all with a state |
 | N13 | the builder says why a skill does its lower damage, or cannot be used | Kunoichi S, Musa S, Drakania A, Seraph, Nova A | all; drawn and approved before it is built |
 | N14 | a skill that nothing starts from standing is not the first of a combo and does not come after a wait | Kunoichi S (3114), Ninja S, Musa S, Agent A, Agent S, Drakania A, Witch A, Maegu S, Guardian A, Guardian S, Seraph, Berserker S, Woosa S, Dosa A, Dark Knight S, Witch S, Woosa A, Shai, Sorceress A | flows of every class |
 | N15 | a movement skill with no damage as a step: its time, which skills it can cut short and after how many hits, and which follow it | Kunoichi S (920), Woosa S, Sage A | most classes |
@@ -951,6 +952,34 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/striker-awake
 **Needs**: N8 for Prey Hunt's versions, N7 for Echo Spirit, N11.
 
 **Check**: 3040 in Prey Hunt: 2 x 5381 = 10 762%, against 7380% without it.
+
+## Maegu Awakening
+
+Status: draft, not accepted. Page: [mechanics.md](../docs/research/maegu-awakening/mechanics.md).
+
+**Rule**: the version of a fan skill is chosen by the skill before it. Out of an Emberclaw skill (7332, 7336, 7344, 7350, 7366) or 7354 or 7356 it is Spiritforged, and so is the fan skill after that one. A break in the chain ends it.
+
+| skill of the fans | Spiritforged, by the sheet |
+|---|---|
+| Fleche, Ambush | x1.4 |
+| Cleave | x1.45 |
+| Rhapsody | x1.35 |
+| Encore | x1.25 |
+
+**Simplification**
+
+| what | why it changes little |
+|---|---|
+| A fan skill is Spiritforged when an Emberclaw skill stands before it with nothing but fan skills in between, and no wait | that is the chain itself, read from the order of the steps |
+| Twirling Crane is AP +12, always on | hits of the fan skills renew it |
+
+**Data to add**: a Spiritforged version of 8 skills: damage and time.
+
+**At the start**: not Spiritforged.
+
+**Needs**: N8, N11, N12.
+
+**Check**, by the sheet's factor: Encore 5 x 2972 = 14 860% plain, 18 575% Spiritforged.
 
 ## Open questions
 
