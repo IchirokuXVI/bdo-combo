@@ -45,6 +45,7 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Shai](#shai) | Go! out of One-Two-Three | draft, 2026-12-27 |
 | [Nova Succession](#nova-succession) | Thornwood Guards, Axian | draft, 2026-12-27 |
 | [Sorceress Awakening](#sorceress-awakening) | Shards of Darkness, Grim Reaper, Blades of Darkness | draft, 2026-12-27 |
+| [Wizard Awakening](#wizard-awakening) | Keepers Marg and Arne | draft, 2026-12-27 |
 
 ## Exceptions that hold in one style only
 
@@ -905,6 +906,22 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/sorceress-awa
 **Needs**: N11; N14 for 1801 and 1806.
 
 **Check**: 1796 with its charge: 18 040 + 3 x 10 607 = 49 861%, its tooltip.
+
+## Wizard Awakening
+
+Status: draft, not accepted. Page: [mechanics.md](../docs/research/wizard-awakening/mechanics.md).
+
+**Rule**: a keeper is always out. 2242 Hellfire does 2380% x4 and not x2, 2235 Cataclysm x3 and not x2, 2245 Bolide of Destruction 846% x3 more, and 2228 Aqua Jail explodes with its strong form.
+
+**Simplification**: only the strong forms exist for the app. Which keeper is out does not matter.
+
+**Data to correct**: 2242, 2235 and 2228 count the strong form **and** the plain one today; only the strong one is right.
+
+**At the start**: a keeper is out.
+
+**Needs**: N10, if the plain form should ever be shown; else none.
+
+**Check**: the effect of Hellfire counts 4 x 2380 = 9520%, not 6 x 2380 = 14 280%.
 
 ## Open questions
 
