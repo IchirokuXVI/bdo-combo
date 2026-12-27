@@ -1,6 +1,6 @@
 # Dosa Succession: mechanics and combos
 
-Checked: 2026-12-26. Region: NA/EU. Patch: 2026-12-24 (client 3561).
+Checked: 2026-12-27. Region: NA/EU. Patch: 2026-12-24 (client 3561).
 Tooltips: S04 and the installed client, by [`game_files_tables.py`](../../../scripts/research/game_files_tables.py).
 Numbers of ours are `computed` by [`combo_compare.mjs`](../../../scripts/research/combo_compare.mjs) with the app's code.
 How to read this page: [class-mechanics.md](../class-mechanics.md). The combos are for comparing, not for the app.
@@ -44,7 +44,7 @@ The class sheet has only Awakening. One player; a second (Antido, a video of 202
 **A**: 8715 Prime: Flow: Blinding Slash, 8713 Prime: Cloud General, 8656 Absolute: Fogbloom, 8714 Prime: Cloudveil, 8733 Prime: Summer Breeze IV, 8737 Prime: Taeguk IV, 8767 Prime: Four Seasons, 8714 Prime: Cloudveil, 8738 Prime: Autumnal Blitz, 8729 Prime: Winter Squall IV, 8714 Prime: Cloudveil, 8739 Prime: Spring Frost, 8631 Morning Fog.
 The player wrote keys; the numbers are ours, from the keys of `game-skills.json`. C and W+RMB only at the start, "for passive stacking". Which skill F and E are is `unverified`.
 
-**Ours**, the best of the generator at 16 s, "Most damage", default Parameters: 8686 Absolute: Airy Piercer, 8725 Prime: Fog Cleave III, 8733 Prime: Summer Breeze IV, 8722 Prime: Flow: Twin Slash III, 8719 Prime: Flow: Rising Slash III, 8678 Absolute: Cloud Shield, 8737 Prime: Taeguk IV, 8767 Prime: Four Seasons, 8722 Prime: Flow: Twin Slash III, 8725 Prime: Fog Cleave III, 8729 Prime: Winter Squall IV, 8722 Prime: Flow: Twin Slash III, 8761 Dual Slash, 8714 Prime: Cloudveil, 8733 Prime: Summer Breeze IV, 8722 Prime: Flow: Twin Slash III, 8719 Prime: Flow: Rising Slash III, 8678 Absolute: Cloud Shield. 15.91 s, 1 177 053% damage, 73 989 %/s.
+**Ours**, the best of the generator at 16 s, "Most damage", default Parameters: 8686 Absolute: Airy Piercer, 8725 Prime: Fog Cleave III, 8733 Prime: Summer Breeze IV, 8722 Prime: Flow: Twin Slash III, 8719 Prime: Flow: Rising Slash III, 8678 Absolute: Cloud Shield, 8737 Prime: Taeguk IV, 8767 Prime: Four Seasons, 8722 Prime: Flow: Twin Slash III, 8725 Prime: Fog Cleave III, 8729 Prime: Winter Squall IV, 8722 Prime: Flow: Twin Slash III, 8761 Dual Slash, 8714 Prime: Cloudveil, 8733 Prime: Summer Breeze IV, 8722 Prime: Flow: Twin Slash III, 8719 Prime: Flow: Rising Slash III, 8678 Absolute: Cloud Shield. 17.46 s, 1 307 144% damage, 74 859 %/s (the same steps scored again on 2026-12-27).
 
 ## Differences
 
@@ -64,10 +64,22 @@ Skills whose largest use in the app is below the sum of their tooltip:
 
 | skill | tooltip, % | app at most, % | why |
 |---|---|---|---|
-| 8642 Absolute: Blade Waltz | 18 702 | 12 468 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 8714 Prime: Cloudveil | 39 696 | 19 848 | `not known`: the tooltip adds up lines that may not come in one use; not looked at further |
-| 8725 Prime: Fog Cleave III | 25 464 | 17 871 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 8611 Absolute: Taehak Way of Hwando | 9 520 | 1 904 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
+
+## Second look, 2026-12-27
+
+For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game's files, client 3561, by [`class_mechanics_facts.py`](../../../scripts/research/class_mechanics_facts.py) and one-off reads of the action file. "Player": what a player says, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| Each hit that gives fog sets the next level, and at level 4 sets level 4 again: 20 s | files | buffs 10465 to 10468, group 2348, each with the condition that the level before is on |
+| Two skills are used only at the start, to raise the fog | player | S109, 2025-09-17; the owner says that the order at the start matters |
+| During 8711, 8713 calls two more: an archer (10469) and a spearman (10470) | files | effects of 8713 |
+
+**B**, Borsty, S109, in keys: F, then C and W+RMB only at the start, RMB, Shift+RMB, Shift+Q, Shift+C, RMB, Shift+E, Shift+F, RMB, Shift+LMB, E, and again.
+
+The combos of this page scored again with the app of 2026-12-27: A 19.05 s, 60 455 %/s; Ours 17.46 s, 74 859 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
+
+Missing: nothing that changes damage in a loop.
 
 ## Open questions
 

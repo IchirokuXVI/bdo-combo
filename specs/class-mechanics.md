@@ -50,6 +50,7 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Maegu Awakening](#maegu-awakening) | Spiritforged, Twirling Crane | draft, 2026-12-27 |
 | [Striker Succession](#striker-succession) | Martial Spirit Shards, Prey Hunt | draft, 2026-12-27 |
 | [Wukong](#wukong) | Fighting Buddha, final versions, hair | draft, 2026-12-27 |
+| [Dosa Succession](#dosa-succession) | Fog, Warriors of Fog | draft, 2026-12-27 |
 
 ## Exceptions that hold in one style only
 
@@ -72,7 +73,7 @@ A list of needs, not a design. The shared system is designed once the classes ar
 |---|---|---|---|
 | N1 | a mark with a time, given by a use off cooldown, by a hit, or by either | Kunoichi S, Musa S, Woosa S, Dosa A, Dark Knight S, Woosa A | Agent A |
 | N2 | a skill that asks for one or several marks: it does other damage (and may take another time), and it ends them | Kunoichi S, Woosa S, Dosa A, Dark Knight S, Witch S | |
-| N3 | a level that hits raise, each level with its own time, and what it falls to | | Agent A |
+| N3 | a level that hits raise, each level with its own time, and what it falls to | Dosa S | Agent A |
 | N4 | a use on cooldown, with its own damage: free, or only with a mark. It does not start the cooldown again. A skill whose damage on cooldown is not known is not offered | Kunoichi S, only for the release of 4664, Ninja S, Musa S, Witch S, Sage A, Shai | |
 | N5 | extra hits that come by themselves when something with its own cooldown is ready | Musa S | |
 | N6 | a class buff toggle that also sets a state | Agent A, Agent S |  and S |
@@ -80,7 +81,7 @@ A list of needs, not a design. The shared system is designed once the classes ar
 | N8 | a form: which skills it allows, what switches it, a buff while in it | Drakania A, Seraph, Nova A, Deadeye, Striker A, Maegu A, Striker S, Wukong | |
 | N9 | a skill that repeats the damage of the one before it | Agent A, Guardian S | |
 | N10 | a pick made before the fight that changes damage | Agent S, Seraph, Witch S, Wizard S, Wukong | Agent A and S |
-| N11 | what is up at the first step, and what a loop carries into its next pass | Kunoichi S, Musa S, Drakania A, Berserker S, Woosa S, Dosa A, Dark Knight S, Nova A, Wizard S, Sorceress S, Mystic A, Deadeye, Nova S, Sorceress A, Striker A, Maegu A, Striker S, Wukong | all with a state |
+| N11 | what is up at the first step, and what a loop carries into its next pass | Kunoichi S, Musa S, Drakania A, Berserker S, Woosa S, Dosa A, Dark Knight S, Nova A, Wizard S, Sorceress S, Mystic A, Deadeye, Nova S, Sorceress A, Striker A, Maegu A, Striker S, Wukong, Dosa S | all with a state |
 | N12 | the search tells combos apart by their state, and keeps one that is still building it | Kunoichi S, Musa S, Drakania A, Seraph, Dosa A, Nova A, Deadeye, Maegu A | all with a state |
 | N13 | the builder says why a skill does its lower damage, or cannot be used | Kunoichi S, Musa S, Drakania A, Seraph, Nova A | all; drawn and approved before it is built |
 | N14 | a skill that nothing starts from standing is not the first of a combo and does not come after a wait | Kunoichi S (3114), Ninja S, Musa S, Agent A, Agent S, Drakania A, Witch A, Maegu S, Guardian A, Guardian S, Seraph, Berserker S, Woosa S, Dosa A, Dark Knight S, Witch S, Woosa A, Shai, Sorceress A | flows of every class |
@@ -1028,6 +1029,31 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/wukong-ascens
 **Needs**: N8, N10, N11.
 
 **Check**: 20 empowered skills take 20 x 2.5 = 50%, what one C gives back at the least.
+
+## Dosa Succession
+
+Status: draft, not accepted. Page: [mechanics.md](../docs/research/dosa-succession/mechanics.md).
+
+**Rule**
+
+| level of fog | lasts | All AP | Critical Hit Rate |
+|---|---|---|---|
+| 1 | 3 s | +20 | +7% |
+| 2 | 6 s | +20 | +12% |
+| 3 | 10 s | +20 | +28% |
+| 4 | 20 s | +20 | +42% |
+
+A skill that gives fog raises the level by one and starts its time; at 4 it starts the 20 s again. When the time runs out there is no fog.
+
+**Simplification**: in a loop the fog is always at level 4 (the owner). A single pass without fog before it starts at 0 and climbs.
+
+**Data to add**: which skills give fog, and at which hit.
+
+**At the start**: a loop: level 4. A single combo: none.
+
+**Needs**: N3, N11.
+
+**Check**: skills with fog at 0, 2, 4 and 6 s: levels 1, 2, 3, 4, then 20 s to the next one. At 0, 4 and 8 s: 1, 1, 1, since level 1 lasts 3 s.
 
 ## Open questions
 
