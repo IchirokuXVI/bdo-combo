@@ -131,6 +131,7 @@ The first pass of the night of 2026-12-27, one row for each spec, in the order i
 | Striker Awakening | partly | files, S125, S203, S223 | how much a shard adds (question 33), and how long Echo Spirit stays (question 34). 2481 has no time in our data. |
 | Mystic Awakening | done | files, S195, S224 | what 2671, 3069, 3057 and 3058 do with 3 shards (question 45). 2672 has no time in our data. |
 | Lahn Awakening | done | files, S226 | nothing: still no mechanic. |
+| Lahn Succession | done | files, S114 | nothing: still no mechanic. F is left after its first kick, which decision 0067 covers. |
 
 ## The first six
 
