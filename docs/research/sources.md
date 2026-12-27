@@ -241,6 +241,7 @@ Every video, used or waiting, with its creator's channel: [`videos.md`](videos.m
 | S224 | "BDO 2025 Mystic PvE Combo Guide - Tenebraum Castle Grind Example" | Travesty | Published 2025-10-21; read 2026-12-27 | E | https://www.youtube.com/watch?v=dEAmieoQbJ0 | A whole rotation of mystic-awakening by name, which skills matter most, and which buffs do not add up. Description and transcript where there is one; footage not watched |
 | S225 | How to efficiently use the Mystic's Martial Spirit Shards! | Inven Global, Soojong Lee | 2017-12-12; read 2026-12-27 | E | https://www.invenglobal.com/articles/3769/how-to-efficiently-use-the-mystics-martial-spirit-shards | How the shards worked at the release of the class; far out of date for numbers |
 | S226 | "BDO Lahn Awakening PvE COMBO & ADDONS" | Borsty | Published 2025-10-05; read 2026-12-27 | E | https://www.youtube.com/watch?v=gwr1uTi8YWA | A combo of lahn-awakening in keys. Description and transcript where there is one; footage not watched |
+| S227 | "BDO Musa Awakening PvE Combo & Addons" | Borsty | Published 2025-09-14; read 2026-12-27 | E | https://www.youtube.com/watch?v=eg17DXrqmZ8 | A combo of musa-awakening in keys. Description and transcript where there is one; footage not watched |
 
 ## Opened and not used
 
