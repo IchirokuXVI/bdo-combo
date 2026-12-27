@@ -33,6 +33,7 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Dark Knight Succession](#dark-knight-succession) | Imperious Command | draft, 2026-12-27 |
 | [Witch Succession](#witch-succession) | Elemental arrows, one Prime of each pair | draft, 2026-12-27 |
 | [Woosa Awakening](#woosa-awakening) | Sari Flowers | draft, 2026-12-27 |
+| [Nova Awakening](#nova-awakening) | Accel | draft, 2026-12-27 |
 
 ## Exceptions that hold in one style only
 
@@ -60,12 +61,12 @@ A list of needs, not a design. The shared system is designed once the classes ar
 | N5 | extra hits that come by themselves when something with its own cooldown is ready | Musa S | |
 | N6 | a class buff toggle that also sets a state | Agent A, Agent S |  and S |
 | N7 | more hits of a skill while a state is on | Agent S, Berserker S, Woosa A | |
-| N8 | a form: which skills it allows, what switches it, a buff while in it | Drakania A, Seraph | |
+| N8 | a form: which skills it allows, what switches it, a buff while in it | Drakania A, Seraph, Nova A | |
 | N9 | a skill that repeats the damage of the one before it | Agent A, Guardian S | |
 | N10 | a pick made before the fight that changes damage | Agent S, Seraph, Witch S | Agent A and S |
-| N11 | what is up at the first step, and what a loop carries into its next pass | Kunoichi S, Musa S, Drakania A, Berserker S, Woosa S, Dosa A, Dark Knight S | all with a state |
-| N12 | the search tells combos apart by their state, and keeps one that is still building it | Kunoichi S, Musa S, Drakania A, Seraph, Dosa A | all with a state |
-| N13 | the builder says why a skill does its lower damage, or cannot be used | Kunoichi S, Musa S, Drakania A, Seraph | all; drawn and approved before it is built |
+| N11 | what is up at the first step, and what a loop carries into its next pass | Kunoichi S, Musa S, Drakania A, Berserker S, Woosa S, Dosa A, Dark Knight S, Nova A | all with a state |
+| N12 | the search tells combos apart by their state, and keeps one that is still building it | Kunoichi S, Musa S, Drakania A, Seraph, Dosa A, Nova A | all with a state |
+| N13 | the builder says why a skill does its lower damage, or cannot be used | Kunoichi S, Musa S, Drakania A, Seraph, Nova A | all; drawn and approved before it is built |
 | N14 | a skill that nothing starts from standing is not the first of a combo and does not come after a wait | Kunoichi S (3114), Ninja S, Musa S, Agent A, Agent S, Drakania A, Witch A, Maegu S, Guardian A, Guardian S, Seraph, Berserker S, Woosa S, Dosa A, Dark Knight S, Witch S, Woosa A | flows of every class |
 | N15 | a movement skill with no damage as a step: its time, which skills it can cut short and after how many hits, and which follow it | Kunoichi S (920), Woosa S | most classes |
 | N16 | a skill cannot follow another while a skill with the same keys is looked at first and can be used: that one comes out. On cooldown it still does when the game lets it be used then (N4). Not when the player has locked it | Kunoichi S (4643 and 3114), Ninja S | every class: the client has the order for each piece |
@@ -590,6 +591,33 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/woosa-awakeni
 **Needs**: N1, N7, N14.
 
 **Check**, combo A, flowers only: 7690 6 x 1827 = 10 962, 7685 7 x 1537 = 10 759, 7686 6 x 3005 = 18 030, 7689 4 x 1537 = 6148 (the sheet counts two flowers: 12 296). Sum 45 899% of the sheet's 230 214%: 20%.
+
+## Nova Awakening
+
+Status: draft, not accepted. Page: [mechanics.md](../docs/research/nova-awakening/mechanics.md).
+
+**Rule**
+
+| | |
+|---|---|
+| Accel | from En Garde (5908), 30 s: All AP +40, Casting Speed +15%, and each of 7 skills is its Accel version |
+| Without Accel | the 7 are their plain versions |
+| To enter | Star's Breath full and En Garde off its 30 s cooldown |
+
+**Simplification**
+
+| what | why it changes little |
+|---|---|
+| Accel counts as always on | cooldown and length are the same 30 s, players fill the bar before the pull, and all three combos read are in Accel |
+| Star's Breath is not counted | it only decides whether Accel can start again |
+
+**Data to add**: which 7 are one skill in two versions, and that a combo takes the Accel ones; all 9 hits of 5910 (the app has 1) and 5 of 5911 (the app has 3), as the sheet counts.
+
+**At the start**: in Accel, as an option of the combo that can be turned off.
+
+**Needs**: N8, N11, N12, N13.
+
+**Check**, combo A, all in Accel. Remise 5 x 7407 = 37 035% where the app has 22 221%: the sum goes from 144 827% to 159 641%, 10% more, before the AP +40.
 
 ## Open questions
 

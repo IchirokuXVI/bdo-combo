@@ -96,6 +96,7 @@ The first pass of the night of 2026-12-27, one row for each spec, in the order i
 | Dark Knight Succession | done | S71, S108, S183, S184, S185, files | nothing for the mechanic. The time of 2274 Succession: Flow: Ravage Rake. |
 | Witch Succession | done | S71, S186, S187, files | nothing for the mechanic. The damage of 4989 Meteor Shower: Focus and 4950 Blizzard: Storm (the app counts 0), and the time of 4964. |
 | Woosa Awakening | done | S71, S188, files | how many hits of a flower land on one enemy (the sheet counts all), and how long a flower waits with no enemy (question of plan 25). |
+| Nova Awakening | done | S71, S189, files | whether a hit on 10 enemies gives Star's Breath once or 10 times. It decides whether Accel is always on (question 44). |
 
 ## The first six
 

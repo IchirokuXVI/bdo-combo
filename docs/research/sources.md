@@ -203,6 +203,7 @@ Every video, used or waiting, with its creator's channel: [`videos.md`](videos.m
 | S186 | "Succession Witch PvE Guide September 2026" | Kthulupwns85 | Published 2026-09-17; read 2026-12-27 | E | https://www.youtube.com/watch?v=k3W1CxgZz6U | How Multiple Magic Arrows is woven in, and what starts a fight in witch-succession. Description and transcript where there is one; footage not watched |
 | S187 | "BDO Witch Succ PvE COMBO & ADDONS" | Borsty | Published 2025-10-11; read 2026-12-27 | E | https://www.youtube.com/watch?v=GuJ1v21zh0o | A combo of witch-succession in keys. Description and transcript where there is one; footage not watched |
 | S188 | "BDO Woosa Awakening PvE COMBO & ADDONS" | Borsty | Published 2025-09-28; read 2026-12-27 | E | https://www.youtube.com/watch?v=7J0sNmRip1M | A combo of woosa-awakening in keys. Description and transcript where there is one; footage not watched |
+| S189 | "BDO Nova Awakening PvE COMBO & ADDONS" | Borsty | Published 2025-09-30; read 2026-12-27 | E | https://www.youtube.com/watch?v=_vWkLAQM9aY | A combo of nova-awakening by name, and what fills Star's Breath before a fight. Description and transcript where there is one; footage not watched |
 
 ## Opened and not used
 
