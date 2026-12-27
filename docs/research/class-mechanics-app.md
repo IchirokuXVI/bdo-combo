@@ -76,6 +76,8 @@ because of a state. That is what most rows below come down to.
 |  | Two waves or one | no | N7, by the counter | S260 |
 | Mystic Succession | Shards: a spender is strong only when they are full | partly | N2, N3, N12, N13 | both lines of each spender |
 |  | Entering a skill at its last hits | no | N20 | Fist Fury in combo D |
+| Maehwa Succession | Red Blade | no | N7, counted as always on | damage (S71) of the five skills; times in the files |
+|  | Four skills on cooldown | no | N4 | 30 to 47% (S71) |
 <!-- rows -->
 
 ## What is missing, the most asked for first

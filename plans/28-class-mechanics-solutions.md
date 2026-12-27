@@ -138,7 +138,7 @@ mechanic (plan 25 lists 7, not 8) still have none. Figures to put right are in
 | Mystic Succession | third look | files, S211, S219, S220, S221, S231, S232, S253 | which fillers give how much (question 48). |
 | Striker Succession | third look | files, S205, S231, S232, S237, S253 | nothing that keeps it from being built. That the factor is 1.211 would still be good to test (question 45). |
 | Striker Awakening | third look | files, S125, S203, S223, S231, S232, S235, S236, S253, S270 | how much a shard adds to the three skills (question 33). It is in every combo, about every 6 s. |
-| Maehwa Succession | done | the owner, files, S142 | the damage of the second set of attacks for each skill, line by line; the sheet has it in its "Red" rows, whose sums are not always a whole number of hits. |
+| Maehwa Succession | third look | the owner, files, S142, S231, S232, S261, S268 | the times of the five skills in Red Blade as the app needs them; they are in the client's files, to be read when it is built. |
 | Ranger Succession | done | files, the sheet, S218 | what the helper of Call of the Earth does (question 26, narrowed): 60 s of cooldown, so little. |
 
 ## The first six

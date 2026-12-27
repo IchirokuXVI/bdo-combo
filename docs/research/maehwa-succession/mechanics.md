@@ -125,6 +125,26 @@ The combos of this page scored again with the app of 2026-12-27: A 13.28 s, 41 2
 
 Missing: the damage of the second set of attacks for each skill, line by line; the sheet has it in its "Red" rows, whose sums are not always a whole number of hits.
 
+## Third look, 2026-12-27
+
+The class sheets with their formulas and notes (S71), the official patch notes (S231), BDO Class Hub (S232) and guides. "Sheet" and "player" are claims of
+players, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| Red Blade changes 4674 Blooming, Divider, Decapitation and Red Moon: a second set of attacks, a shorter time, more damage and more life back; its AP buff comes with it. Once on it never has to end | player | S268, 2026-10-22; it agrees with the owner |
+| Before a hunt: Chase twice, then Divider | player | S268; S232 |
+| In Red Blade: Blooming 15 316% x2; Divider 4017% a hit, up to 12; Carver 2809% x2 + 5615% x2; Red Moon 4977% x4 + 7467% x2; Decapitation 5464% x2 | sheet | S71, by Netherax |
+| Red Moon, its follow-up and Decapitation run on with LMB held: about 91 000% in all, from behind when possible. Decapitation is used twice in a pass | player | S268 |
+| On cooldown: Carver 33%, Decapitation 37%, Petal Swirl 30%, Blind Thrust 47% | sheet | S71 |
+| Three loops on a DPS meter, 2026-09-16: two at 3500 to 3600 and one at 3900. The last is harder and did worse in a hunt; the creator plays the second | player | S261 |
+| Blooming 15 to 12 s, and with LMB after Decapitating Dragon; Blind Slash 8 to 7 s; Crimson Gust 15 to 9 s | official | S231, 2026 |
+| 4677 Carver and 4177 Dragon Bite have a second attack: 16 848 and 11 668%, app 11 230 and 3686% | files | [class-data-figures.md](../class-data-figures.md) |
+
+**In the app**: a combo can be made with the plain skills, which no player uses: lower damage and longer times. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+
+Still missing: the times of the five skills in Red Blade as the app needs them; they are in the client's files, to be read when it is built.
+
 ## Open questions
 
 - How the figures of the "Red" rows of the sheet are made: they are not always a whole number of the tooltip's hits.
