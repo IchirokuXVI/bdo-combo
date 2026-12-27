@@ -8,13 +8,15 @@
 // combo; it cannot prove the best.
 import {
   addSequence,
+  keepHits,
+  placeWaits,
   scoreBuilding,
   type BuildStep,
   type Pick,
   type Sequence,
 } from './comboBuilder.ts'
 import { FRAME_RATE, type ComboResult, type MethodData, type MethodOptions } from './dpsMethod.ts'
-import { growerOf, sequenceOf, type Grower, type Grown } from './growingCombo.ts'
+import { growerOf, sequenceOf, type Grower, type Grown, type Pass } from './growingCombo.ts'
 
 /** "Most damage", "Flow sequences" and "Low APM". */
 export type Style = 'most-damage' | 'flow' | 'low-apm'
@@ -41,6 +43,8 @@ export const STYLE_WORTH: Readonly<Record<Style, Worth>> = {
 
 /** The longest generated combo, seconds. */
 export const LONGEST = 30
+/** The longest pass of a generated loop, seconds (decision 0074, point 1). */
+export const LONGEST_LOOP = 40
 /** Seconds the suggestions look ahead. */
 export const LOOK_AHEAD = 4
 /** The most suggestions, and the most skills of the sequence of one. */
@@ -70,6 +74,25 @@ const LIGHT: Width = { kept: 12, same: 4, moment: 0.05 }
 const FULL_LOOKS = 4
 /** For the damage a second a style is counted in, and to compare a style with. */
 const REFERENCE: Width = { kept: 25, same: 6, moment: 0.05 }
+/** The same for loops, whose passes are longer: twice the moment takes half the time, and finds loops as good. */
+const LOOP_MOMENT = 0.1
+const GENERATE_LOOP: LoopWidth = { kept: 80, same: 12, moment: LOOP_MOMENT, hold: 80 }
+/**
+ * Of the loops with the best estimates, how many that hold are scored: the best
+ * is among the first ones. Enough for the narrower searches.
+ */
+const HOLD = 40
+type LoopWidth = Width & { hold: number }
+
+/**
+ * The most loops of a search that are scored: those with the best estimates. The
+ * estimate is of a pass from a cold start; only the score of the repeating
+ * pass decides (decision 0074, point 7).
+ */
+const SCORED = 300
+
+/** With no loop found, the shortest longest pass tried in its place, in seconds. */
+const SHORTEST_TRY = 5
 
 /** What the suggestions and the generator both need. */
 export type SearchInput = {
@@ -98,6 +121,8 @@ export type End =
   | { kind: 'time'; seconds: number }
   /** At a total damage in hit points, or when a monster with that HP dies. */
   | { kind: 'damage'; hitPoints: number }
+  /** It never does: a loop whose passes last at most that (decision 0074). */
+  | { kind: 'loop'; seconds: number }
 
 type Search = {
   grower: Grower
@@ -227,11 +252,12 @@ const othersOf = (choices: MethodData['source']['choices']) =>
 /** What a search is made with, and the combo it starts from. `grey`: a step of that combo breaks. */
 function prepare(
   { steps, skills, waits, style, excluded, noHits, data, options }: SearchInput,
-  early = false,
+  { early = false, loop = false } = {},
 ) {
   const timed = skills.filter((skill) => data.source.hasTime(skill))
   const all = [...new Set([...timed, ...steps.map(({ skill }) => skill)])]
-  const grower = growerOf(data, options, all)
+  // Nothing is up already when a loop starts: its passes go on for ever.
+  const grower = growerOf(data, loop ? { ...options, effectsUp: undefined } : options, all)
   const apart = othersOf(data.source.choices)
   const barred = new Set(steps.flatMap(({ skill }) => apart.get(skill) ?? []))
   const search: Search = {
@@ -288,6 +314,8 @@ export type NoCombo =
   | { problem: 'too-long'; seconds: number }
   /** Nothing can follow the combo in the builder. */
   | { problem: 'nothing-follows' }
+  /** No loop starts again on every pass, within the longest pass and with the waits allowed. */
+  | { problem: 'no-loop' }
 
 export type GeneratedCombos = {
   /** Best first, up to 3. */
@@ -307,18 +335,35 @@ function differs(a: readonly BuildStep[], b: readonly BuildStep[]): boolean {
   return other * 3 >= length
 }
 
+/** Whether two loops differ, whatever skill each is started from: the same loop from another skill is the same loop. */
+function differsTurned(a: readonly BuildStep[], b: readonly BuildStep[]): boolean {
+  const turns = (steps: readonly BuildStep[]) =>
+    steps.map((_, i) => [...steps.slice(i), ...steps.slice(0, i)])
+  // Loops of the same length line up in every way when one of them is turned.
+  const others = a.length === b.length ? [b] : turns(b)
+  return turns(a).every((one) => others.every((other) => differs(one, other)))
+}
+
 export type GenerateInput = SearchInput & { end: End }
+
+/** Whether two generated combos can be shown together: only the skills added to the combo they start from count. */
+function apart({ steps, end }: GenerateInput, a: MadeCombo, b: MadeCombo): boolean {
+  const compare = end.kind === 'loop' && steps.length === 0 ? differsTurned : differs
+  return compare(a.steps.slice(steps.length), b.steps.slice(steps.length))
+}
 
 /**
  * A part of the work for whole combos: one search, which can run beside the
  * others. `picks`: skills of open choices, whose others it leaves out.
- * `early`: skills may be left after some of their hits. `most`: how many
+ * `early`: skills may be left after some of their hits. `noWaits`: without
+ * the waits the user allows. `most`: how many
  * combos. `usual`: the damage a second of the best Most damage combo, once
  * the first search of a style has found it.
  */
 export type MakeJob = {
   picks: readonly string[]
   early?: boolean
+  noWaits?: boolean
   light?: boolean
   most: number
   usual?: number
@@ -340,6 +385,185 @@ type MadeCombo = {
 /** What one search found, best first. `reached`: as in `GeneratedCombos`. */
 export type Made = { combos: MadeCombo[]; reached: boolean; usual?: number }
 
+/** A combo a search found, as it grew. */
+type Found = MadeCombo & { combo: Grown }
+
+/** Runs one search: `others` are combos that the ones it finds must still be able to differ from. */
+type Run = (
+  by: Search,
+  width: Width & { hold?: number },
+  others: readonly Found[],
+  progress: (share: number) => void,
+) => {
+  /** Those that end the way asked, best first. */
+  best: Found[]
+  nearest?: Found
+}
+
+/**
+ * The runs of a search for loops of at most `until` seconds (decision 0074).
+ * Combos are kept as for any other end; each one met is rated as a loop by
+ * its first pass, and the best of those are scored.
+ */
+function loopRun(
+  { steps, data, options }: GenerateInput,
+  roots: readonly Root[],
+  base: Grown | undefined,
+  until: number,
+): Run {
+  const { hasTime } = data.source
+  // A wait before the first skill is that of a restart: a loop made from the combo has its own.
+  const firstOf = (all: readonly BuildStep[]) => all.findIndex(({ skill }) => hasTime(skill))
+  const start = steps.map((step, i) => (i === firstOf(steps) ? { ...step, wait: false } : step))
+  type Rated = { combo: Grown; pass: Pass; value: number }
+
+  /** The ways `combo` can start again. */
+  const passesOf = ({ grower, waits, early }: Search, combo: Grown): Pass[] => {
+    const plainly = grower.again(combo, false)
+    // A wait only where it needs one, as `next` does.
+    const ways = [plainly ?? (waits ? grower.again(combo, true) : undefined)]
+    if (early) {
+      for (const hits of grower.leaves(combo, combo.first.skill)) {
+        if (hits > 0 || early === 'no-hits') ways.push(grower.again(combo, false, hits))
+      }
+    }
+    return ways.filter((pass) => pass !== undefined && pass.duration <= until + EPSILON) as Pass[]
+  }
+  /** The seconds a style gives a whole pass. */
+  const styledPass = (
+    { worth }: { worth: Worth },
+    { count }: Grown,
+    { flows, saved }: { flows: number; saved: number },
+  ) =>
+    worth.press * count + worth.flow * flows + worth.cancel * saved
+
+  /** At least what `combo` is worth as a loop: most are far below those kept, and need no closer look. */
+  const mostOf = ({ worth, rate }: Search, combo: Grown) => {
+    const links = Math.max(0, worth.flow) + Math.max(0, worth.cancel)
+    const styled = styledPass({ worth }, combo, combo) + links
+    return ((combo.end?.damage ?? Infinity) + rate * styled) / Math.max(combo.start, combo.ready)
+  }
+
+  /** The loop as the builder shows it, with the waits its later passes need; none when it does not hold. */
+  const settle = (by: Search, { combo, pass }: Rated): Found | undefined => {
+    let made = addSequence(start, sequenceOf(combo, base))
+    const first = firstOf(made)
+    made = made.map((step, i) => ({
+      ...step,
+      ...(i === first && pass.wait && { wait: true }),
+      ...(i === made.length - 1 && pass.leaves !== undefined && { hits: pass.leaves }),
+    }))
+    if (by.waits) made = keepHits(placeWaits(made, true, data, options), true, data)
+    const result = scoreBuilding(made, true, data, options)
+    const { duration, dps, firstPass } = result
+    if (result.break || result.loopProblem || duration === undefined || dps === undefined) return undefined
+    if (Math.max(duration, firstPass?.duration ?? 0) > until + EPSILON) return undefined
+    // The waits put in later take links away.
+    const last = made.at(-1)?.hits
+    const whole = by.grower.addAll(undefined, made)
+    const again = whole && (by.grower.again(whole, made[first].wait, last) ?? by.grower.again(whole, true))
+    const links = again ?? pass
+    const styled = styledPass(by, combo, links)
+    return {
+      combo,
+      steps: made,
+      value: dps + (by.rate * styled) / duration,
+      rate: dps,
+      flows: links.flows,
+      styled,
+      duration,
+    }
+  }
+
+  return (by, width, others, progress) => {
+    const avoid = others.map(({ combo }) => sequenceOf(combo, base).steps.map(({ skill }) => skill))
+    /** For each of `others` and each turn of it, the skills in the same place. */
+    const shared = new WeakMap<Grown, number[][]>()
+    const sharedOf = (combo: Grown): number[][] => {
+      const known = shared.get(combo)
+      if (known) return known
+      const place = combo.count - (base?.count ?? 0) - 1
+      const before = combo.parent && combo.parent !== base ? sharedOf(combo.parent) : undefined
+      const same = avoid.map((skills, n) =>
+        // From the combo in the builder they all begin the same way: no turns.
+        Array.from({ length: base ? 1 : skills.length }, (_, turn) => {
+          const other = base ? skills[place] : skills[(place + turn) % skills.length]
+          return (before?.[n][turn] ?? 0) + (other === combo.skill ? 1 : 0)
+        }),
+      )
+      shared.set(combo, same)
+      return same
+    }
+    const tooAlike = (combo: Grown) =>
+      combo !== base &&
+      sharedOf(combo).some((turns, n) => turns.some((count) => count * 3 > avoid[n].length * 2))
+
+    let rated: Rated[] = []
+    let least = -Infinity
+    const trim = () => {
+      rated.sort((a, b) => b.value - a.value)
+      rated = rated.slice(0, SCORED)
+      if (rated.length === SCORED) least = rated[SCORED - 1].value
+    }
+    explore(
+      by,
+      roots,
+      base,
+      until,
+      width,
+      (combo) => {
+        // Its skills are never ready again soon enough, whatever comes next.
+        if (combo.ready > until + EPSILON) return false
+        if (avoid.length > 0 && tooAlike(combo)) return false
+        if (combo === base || mostOf(by, combo) <= least) return true
+        let best: Rated | undefined
+        for (const pass of passesOf(by, combo)) {
+          const value = (pass.damage + by.rate * styledPass(by, combo, pass)) / pass.duration
+          if (value > (best?.value ?? least)) best = { combo, pass, value }
+        }
+        if (best) rated.push(best)
+        if (rated.length >= SCORED * 4) trim()
+        return true
+      },
+      (share) => progress(share * 0.8),
+    )
+    trim()
+    const { hold = HOLD } = width
+    const best: Found[] = []
+    for (const one of rated) {
+      if (best.length === hold) break
+      progress(0.8 + (0.2 * best.length) / hold)
+      const found = settle(by, one)
+      if (found) best.push(found)
+    }
+    return { best: best.sort((a, b) => b.value - a.value) }
+  }
+}
+
+/**
+ * `loopRun`, and again with half the longest pass while no loop is found:
+ * those rated best can all be long ones that a later pass breaks, with a short
+ * one that holds under them (Agent Succession without waits).
+ */
+function loopRuns(
+  input: GenerateInput,
+  roots: readonly Root[],
+  base: Grown | undefined,
+  until: number,
+): Run {
+  return (by, width, others, progress) => {
+    let found = loopRun(input, roots, base, until)(by, width, others, progress)
+    for (
+      let shorter = until / 2;
+      found.best.length === 0 && shorter >= SHORTEST_TRY && shorter > (base?.start ?? 0);
+      shorter /= 2
+    ) {
+      found = loopRun(input, roots, base, shorter)(by, width, others, () => {})
+    }
+    return found
+  }
+}
+
 /** Runs one search. */
 export function makeCombos(
   input: GenerateInput,
@@ -347,9 +571,14 @@ export function makeCombos(
   onProgress?: (share: number) => void,
 ): Made | NoCombo {
   const { end } = input
-  const { search: open, base, grey } = prepare(input, job.early)
+  const loop = end.kind === 'loop'
+  const { search: open, base, grey } = prepare(input, { early: job.early, loop })
   const without = new Set(job.picks.flatMap((skill) => open.apart.get(skill) ?? []))
-  const search = { ...open, skills: open.skills.filter((skill) => !without.has(skill)) }
+  const search = {
+    ...open,
+    skills: open.skills.filter((skill) => !without.has(skill)),
+    waits: open.waits && !job.noWaits,
+  }
   if (grey) return { problem: 'grey' }
   if (search.skills.length === 0) return { problem: 'no-skills' }
 
@@ -357,11 +586,15 @@ export function makeCombos(
   let goal = Infinity
   let until = LONGEST
   if (end.kind === 'time') until = Math.min(end.seconds, LONGEST)
+  else if (loop) until = Math.min(end.seconds, LONGEST_LOOP)
   else {
     if (!perPercent) return { problem: 'no-hit-points' }
     goal = end.hitPoints / perPercent
   }
-  if (base?.end && (base.end.duration >= until - EPSILON || base.end.damage >= goal)) {
+  if (loop && base && (base.end?.duration ?? base.start) > until + EPSILON) {
+    return { problem: 'already', duration: base.end?.duration ?? base.start }
+  }
+  if (!loop && base?.end && (base.end.duration >= until - EPSILON || base.end.damage >= goal)) {
     return { problem: 'already', duration: base.end.duration }
   }
 
@@ -375,18 +608,19 @@ export function makeCombos(
   /** The place of a combo's last skill among the added ones, from 0. */
   const placeOf = (combo: Grown) => combo.count - (base?.count ?? 0) - 1
 
-  /**
-   * Runs one search: the combos that end the way asked, best first, the best
-   * one of each beginning. `others`: only combos that can still differ from
-   * these.
-   */
-  const run = (
-    by: Search,
-    width: Width,
-    others: readonly Grown[],
-    progress: (share: number) => void,
-  ) => {
-    const avoid = others.map((other) => sequenceOf(other, base).steps.map(({ skill }) => skill))
+  const rateOf = (combo: Grown) => combo.end!.damage / combo.end!.duration
+  const foundOf = (by: Search, combo: Grown, value: number): Found => ({
+    combo,
+    steps: addSequence(input.steps, sequenceOf(combo, base)),
+    value,
+    rate: rateOf(combo),
+    flows: combo.flows,
+    styled: styled(by, combo, base),
+    duration: combo.end!.duration,
+  })
+  /** The runs for a combo that ends: of each beginning, only the best one. */
+  const comboRun: Run = (by, width, others, progress) => {
+    const avoid = others.map(({ combo: other }) => sequenceOf(other, base).steps.map(({ skill }) => skill))
     /** How many skills are in the same place as in each of `others`. */
     const shared = new WeakMap<Grown, number[]>()
     const tooAlike = (combo: Grown) => {
@@ -435,13 +669,19 @@ export function makeCombos(
       },
       progress,
     )
-    return { best: [...best.values()].sort((a, b) => b.value - a.value), nearest }
+    return {
+      best: [...best.values()]
+        .map(({ combo, value }) => foundOf(by, combo, value))
+        .sort((a, b) => b.value - a.value),
+      nearest: nearest && foundOf(by, nearest, 0),
+    }
   }
+  const run = loop ? loopRuns(input, roots, base, until) : comboRun
 
-  const rateOf = (combo: Grown) => combo.end!.damage / combo.end!.duration
   // The Most damage combos come first: a style is counted in their damage, and compared with them.
   const asksUsual = input.style !== 'most-damage' && job.usual === undefined
-  const width = job.light ? LIGHT : GENERATE
+  const asLoop = (width: Width): Width => (loop ? { ...width, moment: LOOP_MOMENT } : width)
+  const width = job.light ? asLoop(LIGHT) : loop ? GENERATE_LOOP : GENERATE
   // The parts of the work, by the combos each run keeps.
   const work = [asksUsual ? REFERENCE.kept : 0, width.kept, ...Array(job.most - 1).fill(OTHERS.kept)]
   const total = work.reduce((sum, part) => sum + part, 0)
@@ -451,46 +691,35 @@ export function makeCombos(
   }
   let { usual } = job
   if (asksUsual) {
-    const reference = run(plain(search), REFERENCE, [], progressOf(0))
-    const combo = reference.best[0]?.combo ?? reference.nearest
-    usual = combo && rateOf(combo)
+    const reference = run(plain(search), asLoop(REFERENCE), [], progressOf(0))
+    usual = (reference.best[0] ?? reference.nearest)?.rate
   }
   const by = usual === undefined ? search : { ...search, rate: usual }
-  const enough = ({ combo }: { combo: Grown }) => keepsEnough(rateOf(combo), usual)
+  const enough = ({ rate }: Found) => keepsEnough(rate, usual)
   const main = run(by, width, [], progressOf(1))
   const { nearest } = main
   const best = main.best.some(enough) ? main.best.filter(enough) : main.best
 
   if (best.length === 0) {
-    if (!nearest?.end) return { problem: 'nothing-follows' }
+    if (loop) return { problem: 'no-loop' }
+    if (!nearest) return { problem: 'nothing-follows' }
     // Still going when the longest combo ends: it is only a matter of time.
-    if (end.kind === 'damage' && nearest.end.duration >= until * NEAR) {
-      return { problem: 'too-long', seconds: goal / rateOf(nearest) }
+    if (end.kind === 'damage' && nearest.duration >= until * NEAR) {
+      return { problem: 'too-long', seconds: goal / nearest.rate }
     }
   }
-  const chosen: Grown[] = [best[0]?.combo ?? nearest!]
-  const values = new Map(best.map(({ combo, value }) => [combo, value]))
+  const chosen: Found[] = [best[0] ?? nearest!]
   // The best of a search all begin much alike, so each other combo has a search of its own.
   while (best.length > 0 && chosen.length < job.most) {
-    const more = run(by, OTHERS, chosen, progressOf(chosen.length + 1)).best.filter(enough)
+    const more = run(by, asLoop(OTHERS), chosen, progressOf(chosen.length + 1)).best.filter(enough)
     const found = [...more, ...best]
     found.sort((a, b) => b.value - a.value)
-    const other = found.find(({ combo }) =>
-      chosen.every((one) => differs(sequenceOf(combo, base).steps, sequenceOf(one, base).steps)),
-    )
+    const other = found.find((one) => chosen.every((before) => apart(input, one, before)))
     if (!other) break
-    chosen.push(other.combo)
-    values.set(other.combo, other.value)
+    chosen.push(other)
   }
   onProgress?.(1)
-  const combos = chosen.map((combo): MadeCombo => ({
-    steps: addSequence(input.steps, sequenceOf(combo, base)),
-    value: values.get(combo) ?? 0,
-    rate: rateOf(combo),
-    flows: combo.flows,
-    styled: styled(by, combo, base),
-    duration: combo.end!.duration,
-  }))
+  const combos = chosen.map(({ combo: _combo, ...made }): MadeCombo => made)
   // A later search can find a better one than the first.
   combos.sort((a, b) => b.value - a.value)
   return { combos, reached: best.length > 0, usual }
@@ -521,9 +750,10 @@ function* searching(
     jobs: [{ picks: [], most: RESULTS }],
     until: choices.length > 0 ? 0.3 : 1,
   }
-  if ('problem' in first) return first
-  const { usual } = first
-  const all = [first]
+  // Another skill of a choice can make a loop hold where the first ones did not.
+  if ('problem' in first && !(first.problem === 'no-loop' && choices.length > 0)) return first
+  const usual = 'problem' in first ? undefined : first.usual
+  const all = 'problem' in first ? [] : [first]
 
   if (choices.length > 0) {
     /** What the best combo of a search is worth: nothing when it does not end the way asked. */
@@ -538,7 +768,7 @@ function* searching(
         if (!('problem' in made)) all.push(made)
       }
     }
-    const used = new Set(first.combos[0].steps.map(({ skill }) => skill))
+    const used = new Set(all[0]?.combos[0].steps.map(({ skill }) => skill))
     const looks = choices.flat().filter((skill) => !used.has(skill))
     const light = looks.map((skill): MakeJob => ({ picks: [skill], light: true, most: 1, usual }))
     keep(light, yield { jobs: light, until: 0.6 })
@@ -563,7 +793,7 @@ function* searching(
     }
   }
 
-  return all
+  return all.length > 0 || !('problem' in first) ? all : first
 }
 
 /**
@@ -571,12 +801,17 @@ function* searching(
  * landing all it can, and with skills left early. More to choose from crowds
  * the same search, so the second alone finds less for some classes: the
  * better combos of both count, and none is worse than without leaving early
- * (decision 0067, point 5).
+ * (decision 0067, point 5). Loops with waits also without them, which leaves
+ * the search more room: a loop with no wait can be the better one. That search leaves
+ * no skill early: with both it never found the best loop, and took as long.
  */
 export function* generating(
   input: GenerateInput,
 ): Generator<MakeRound, GeneratedCombos | NoCombo, (Made | NoCombo)[]> {
-  const works = [false, true].map((early) => ({ early, work: searching(input), jobs: 0 }))
+  const both = input.end.kind === 'loop' && input.waits && input.style !== 'flow'
+  const ways: { early?: boolean; noWaits?: boolean }[] = [{}, { early: true }]
+  if (both) ways.push({ noWaits: true })
+  const works = ways.map((own) => ({ own, work: searching(input), jobs: 0 }))
   const found: (Made[] | NoCombo | undefined)[] = works.map(() => undefined)
   let answers: (Made | NoCombo)[] | undefined
   for (;;) {
@@ -592,15 +827,15 @@ export function* generating(
         continue
       }
       one.jobs = step.value.jobs.length
-      round.jobs.push(...step.value.jobs.map((job) => (one.early ? { ...job, early: true } : job)))
+      round.jobs.push(...step.value.jobs.map((job) => ({ ...job, ...one.own })))
       round.until = Math.min(round.until, step.value.until)
     }
     if (round.jobs.length === 0) break
     answers = yield round
   }
-  const [usual, early] = found as (Made[] | NoCombo)[]
-  if ('problem' in usual) return 'problem' in early ? usual : chosenOf(input, early)
-  return chosenOf(input, 'problem' in early ? usual : [...usual, ...early])
+  const all = found as (Made[] | NoCombo)[]
+  const made = all.flatMap((one) => ('problem' in one ? [] : one))
+  return made.length > 0 ? chosenOf(input, made) : (all[0] as NoCombo)
 }
 
 /** The combos to show of everything the searches found. */
@@ -608,13 +843,12 @@ function chosenOf(input: GenerateInput, all: readonly Made[]): GeneratedCombos {
   const rates = all.flatMap(({ usual }) => usual ?? [])
   const usual = rates.length > 0 ? Math.max(...rates) : undefined
   const reached = all.some((made) => made.reached)
-  const added = ({ steps }: MadeCombo) => steps.slice(input.steps.length)
   const [first] = all
   let found = (
     reached ? all.filter((made) => made.reached).flatMap(({ combos }) => combos) : first.combos
   ).map((combo) =>
     // A style is counted in the damage of its own search: here all in the same.
-    input.end.kind === 'time' && usual !== undefined
+    input.end.kind !== 'damage' && usual !== undefined
       ? { ...combo, value: combo.rate + (usual * combo.styled) / combo.duration }
       : combo,
   )
@@ -624,11 +858,11 @@ function chosenOf(input: GenerateInput, all: readonly Made[]): GeneratedCombos {
   const chosen: MadeCombo[] = []
   for (const combo of [...found].sort((a, b) => b.value - a.value)) {
     if (chosen.length === RESULTS) break
-    if (chosen.every((one) => differs(added(combo), added(one)))) chosen.push(combo)
+    if (chosen.every((one) => apart(input, combo, one))) chosen.push(combo)
   }
   const top = usual === undefined ? 0 : Math.max(usual, ...chosen.map(({ rate }) => rate))
   const combos = chosen.map(({ steps, rate, flows }): Generated => {
-    const result = scoreBuilding(steps, false, input.data, input.options)
+    const result = scoreBuilding(steps, input.end.kind === 'loop', input.data, input.options)
     return {
       steps,
       result,
@@ -640,7 +874,7 @@ function chosenOf(input: GenerateInput, all: readonly Made[]): GeneratedCombos {
   return { combos, reached }
 }
 
-/** Whole combos for these settings, worked out here and now. Never for a loop. */
+/** Whole combos for these settings, worked out here and now. */
 export function generateCombos(input: GenerateInput): GeneratedCombos | NoCombo {
   const work = generating(input)
   let step = work.next()
@@ -736,7 +970,7 @@ const NOTHING: Sequence = { steps: [] }
 export function suggesterOf(input: SuggestInput): Suggester | undefined {
   const { picks, excluded, rest: { steps: rest, leaves } = NOTHING } = input
   const skills = picks.filter(({ kind }) => kind === 'skill').map(({ id }) => id)
-  const { search, base, grey } = prepare({ ...input, skills }, true)
+  const { search, base, grey } = prepare({ ...input, skills }, { early: true })
   if (grey) return undefined
   const ready = base ? search.grower.soonest(base) : { time: 0, damage: 0 }
   const until = (base?.end?.duration ?? ready.time) + LOOK_AHEAD

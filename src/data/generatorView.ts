@@ -1,9 +1,10 @@
 // What the Generator tab shows, from what the search found (decision 0064;
 // app-screens.md, "Generator tab"). Every figure is that of the builder once
 // the combo is used. No component.
+import { restartStep } from './builderView.ts'
 import type { ScoredCombo } from './comboFigures.ts'
 import { speedsText } from './comboFigures.ts'
-import { LONGEST, type End, type Generated, type NoCombo, type Style } from './comboSearch.ts'
+import { LONGEST, LONGEST_LOOP, type End, type Generated, type NoCombo, type Style } from './comboSearch.ts'
 import { listed, seconds, wholeNumber } from './format.ts'
 import type { GameChoice } from './gameSkills.ts'
 import type { EndKind, EndSetting, StartFrom } from './generatorKept.ts'
@@ -49,11 +50,29 @@ export type EndView = {
   end?: End
   /** What to type, when `end` is missing. */
   asks?: Said
-  /** "ends after 10 s", for the line over the combos. */
+  /** "ends after 10 s", "loop of at most 40 s", for the line over the combos. */
   text: string
 }
 
-export function endView(setting: EndSetting, parameters: Parameters): EndView {
+const NO_END = 'A loop has no end'
+
+/** `loop`: loops are made, which only have a longest pass (decision 0074, point 1). */
+export function endView(setting: EndSetting, parameters: Parameters, loop: boolean): EndView {
+  if (loop) {
+    const pass = typedNumber(setting.pass)
+    const usable = pass !== undefined && pass > 0 && pass <= LONGEST_LOOP
+    return {
+      kind: 'time',
+      reasons: { damage: NO_END, monster: NO_END },
+      monsters: [],
+      help: `The longest pass, waits included: at most ${LONGEST_LOOP} s.`,
+      end: usable ? { kind: 'loop', seconds: pass } : undefined,
+      asks: usable
+        ? undefined
+        : { kind: 'info', what: 'Type a time.', text: `A pass of a loop lasts ${LONGEST_LOOP} s at most.` },
+      text: usable ? `loop of at most ${shortSeconds(pass)}` : '',
+    }
+  }
   const { gaveApAndMonster } = statRows(parameters, { folder: '', classAttackSpeed: 0 })
   const zone = zoneOf(parameters)
   const noAp = typedNumber(parameters.typed.ap) === undefined
@@ -115,7 +134,7 @@ export type Asked = { style: Style; start: StartFrom; waits: boolean; end: EndVi
 const LOOSEN = 'Exclude fewer skills'
 
 /** Why there is no combo, and what to do. */
-export function noComboSaid(problem: NoCombo, { start, end }: Asked): Said {
+export function noComboSaid(problem: NoCombo, { style, start, waits, end }: Asked): Said {
   const { monster } = end
   const said = (what: string, text: string): Said => ({ kind: 'info', what, text })
   switch (problem.problem) {
@@ -149,8 +168,32 @@ export function noComboSaid(problem: NoCombo, { start, end }: Asked): Said {
       return end.end?.kind === 'time'
         ? said(`No combo ends within ${shortSeconds(end.end.seconds)}.`, 'Set a longer time.')
         : said('No combo was found.', `${LOOSEN}.`)
+    case 'no-loop': {
+      const loosen = start === 'builder' ? 'start from nothing' : 'exclude fewer skills'
+      if (style === 'flow') {
+        return said(
+          'No loop without waits found.',
+          `Flow sequences never waits. Choose another style, or ${loosen}.`,
+        )
+      }
+      if (!waits) {
+        return said(
+          'No loop without waits found.',
+          `Turn on Allow waits on the Combo tab, or ${loosen}.`,
+        )
+      }
+      const longest = end.end?.kind === 'loop' ? end.end.seconds : LONGEST_LOOP
+      return said(
+        `No loop within ${shortSeconds(longest)} found.`,
+        longest < LONGEST_LOOP ? `Set a longer time, or ${loosen}.` : `${capital(loosen)}.`,
+      )
+    }
   }
 }
+
+/** "3 combos", "1 loop". */
+export const counted = (count: number, loop: boolean) =>
+  `${count} ${loop ? 'loop' : 'combo'}${count === 1 ? '' : 's'}`
 
 /** What was found. `first`: the figures of the first combo. */
 export function foundSaid(
@@ -185,7 +228,7 @@ export function foundSaid(
       : `The best does ${wholeNumber(first.dps ?? 0)} %/s.`
   return {
     kind: 'quiet',
-    what: `${count} ${count === 1 ? 'combo' : 'combos'} found.`,
+    what: `${counted(count, end.end?.kind === 'loop')} found.`,
     text: estimated
       ? `${result} The times are estimates, so a combo may not work in game as shown.`
       : result,
@@ -196,23 +239,44 @@ type Icon = { code: string; src?: string }
 
 /** One generated combo, as shown. */
 export type GeneratedItem = {
+  /** It is a loop: its figures are those of the repeating pass, then the first. */
+  loop: boolean
   figures: readonly { label: string; value: string }[]
-  /** Its skills, in order. */
-  skills: readonly (Icon & { name: string; seconds?: number })[]
+  /** Its skills, in order. `wait`: seconds waited before one, but for the restart of a loop. */
+  skills: readonly (Icon & { name: string; seconds?: number; wait?: number })[]
+  /** The seconds a loop waits before it starts again, if it does. */
+  restart?: number
   /** Its skills that exclude another one: the user must have learned these. */
   learn: readonly (Icon & { name: string })[]
   /** The line under the icons: what the style gives up, how many skills, which to learn. */
   about: string
   /** The line under the title of its details. */
   summary: string
-  /** The builder has these steps now. */
+  /** The builder has these steps now, and its Loop switch fits them. */
   used: boolean
 }
 
-/** `scored`: the combo as the builder scores it with the parameters of now. */
+/** A wait too short to read is none. */
+const shownWait = (wait: number | undefined) => (wait !== undefined && wait >= 0.005 ? wait : undefined)
+
+/** ", first hit", for a skill left early (decision 0067). */
+const hitsText = (hits: number | undefined) =>
+  hits === undefined ? '' : hits === 0 ? ', no hits' : hits === 1 ? ', first hit' : `, ${hits} hits`
+
+/** How a loop waits: at its restart, and on the way. */
+function waitsLine(all: number, restart: number | undefined): string {
+  if (shownWait(all) === undefined) return 'Starts again without a wait.'
+  if (restart === undefined) return `Waits ${seconds(all)} in all, none of it before it starts again.`
+  return shownWait(all - restart) === undefined
+    ? `Waits ${seconds(restart)} before it starts again.`
+    : `Waits ${seconds(all)} in all, ${seconds(restart)} of it before it starts again.`
+}
+
+/** `scored`: the combo as the builder scores it with the parameters of now, with Loop on for a loop. */
 export function generatedItem(
   { steps, flows, givesUp }: Generated,
   scored: ScoredCombo,
+  loop: boolean,
   style: Style,
   choices: readonly GameChoice[],
   skills: { nameOf: (code: string) => string; iconOf: (code: string) => string | undefined },
@@ -232,27 +296,51 @@ export function generatedItem(
     .map(named)
   const speed = speedsText(speeds)
   const gives = Math.round(givesUp * 100)
+  const restartAt = restartStep(result, loop)
+  const restart = shownWait(restartAt === undefined ? undefined : result.steps[restartAt]?.wait)
+  const waited = result.steps.reduce((sum, { wait = 0 }) => sum + wait, 0)
   const about = [
     style === 'flow' && `${flows} Flow ${flows === 1 ? 'skill' : 'skills'}.`,
     style !== 'most-damage' && gives > 0 && `Gives up about ${gives}% of the DPS of Most damage.`,
     `${steps.length} ${steps.length === 1 ? 'skill' : 'skills'}.`,
+    loop && waitsLine(waited, restart),
     learn.length > 0 && `Learn ${learn.map(({ name }) => name).join(', ')}.`,
   ]
+  const rate = {
+    label: 'Skills a second',
+    value: (duration > 0 ? result.counted / duration : 0).toFixed(1),
+  }
+  const pass =
+    scored.damage && result.passDamage !== undefined
+      ? [{ label: 'Damage of one pass', value: wholeNumber(result.passDamage) }]
+      : []
+  const firstDps = loop ? result.firstPass?.dps : undefined
   return {
+    loop,
     figures: [
-      { label: 'DPS (%/s)', value: wholeNumber(dps) },
-      { label: 'Duration', value: seconds(duration) },
-      { label: 'Skills a second', value: (duration > 0 ? result.counted / duration : 0).toFixed(1) },
-      ...(scored.damage && result.passDamage !== undefined
-        ? [{ label: 'Damage of one pass', value: wholeNumber(result.passDamage) }]
+      { label: loop ? 'DPS (%/s), repeating' : 'DPS (%/s)', value: wholeNumber(dps) },
+      ...(firstDps !== undefined
+        ? [{ label: 'DPS (%/s), first pass', value: wholeNumber(firstDps) }]
         : []),
+      { label: loop ? 'Duration, repeating' : 'Duration', value: seconds(duration) },
+      ...(loop ? [...pass, rate] : [rate, ...pass]),
       ...(speed ? [{ label: 'Attack speed needed', value: speed }] : []),
     ],
-    skills: steps.map(({ skill }, i) => ({ ...named(skill), seconds: result.steps[i]?.seconds })),
+    skills: steps.map(({ skill, hits }, i) => {
+      const one = named(skill)
+      return {
+        ...one,
+        name: `${one.name}${hitsText(hits)}`,
+        seconds: result.steps[i]?.seconds,
+        wait: i === restartAt ? undefined : shownWait(result.steps[i]?.wait),
+      }
+    }),
+    restart,
     learn,
     about: about.filter(Boolean).join(' '),
     summary: [
-      `${wholeNumber(dps)} %/s`,
+      `${wholeNumber(dps)} %/s${loop ? ' repeating' : ''}`,
+      firstDps !== undefined && `${wholeNumber(firstDps)} %/s first pass`,
       seconds(duration),
       speed && `attack speed ${speed.charAt(0).toLowerCase()}${speed.slice(1)}`,
     ]

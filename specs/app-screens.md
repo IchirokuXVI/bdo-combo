@@ -360,7 +360,11 @@ comes before it. A string is added as its skills; it is not kept as a string.
 
 After each change except "Remove a wait", with "Allow waits" on: a wait is
 written before every step that a wait fixes, from the first step to the
-last, and a wait of 0 s that no longer fixes anything is taken away. After
+last, and a wait of 0 s that no longer fixes anything is taken away. A loop
+can need waits only because a later pass is faster than the first, its buffs
+being up already: those are written one after the other, and only when the
+loop then starts again on every pass
+([decision 0074](decisions/0074-generated-loops.md), point 4). After
 "Remove a wait" nothing is added, so the combo turns grey there until the
 next change.
 
@@ -493,40 +497,46 @@ until the owner accepts the build.
 
 ### Generator
 
-The third tab of the combo builder: up to 3 whole combos from a few settings. How
-they are searched, the styles and the ends are in
-[decision 0064](decisions/0064-suggestions-and-the-combo-generator.md); the
-skills to learn in
+The third tab of the combo builder: up to 3 whole combos or loops from a few
+settings. How they are searched, the styles and the ends are in
+[decision 0064](decisions/0064-suggestions-and-the-combo-generator.md), loops in
+[0074](decisions/0074-generated-loops.md); the skills to learn in
 [0066](decisions/0066-skills-that-cannot-be-learned-together.md). Mocks 147 to
-151, 153 to 158 and 163 to 165, approved by the owner on 2026-12-26. Built; the mocks stay
+151, 153 to 158 and 163 to 165, approved by the owner on 2026-12-26, and 169 to
+174 for loops, approved on 2026-12-27. Built; the mocks stay
 until the owner accepts the build. Parameters, buffs and "Allow waits" are those of the
 other tabs and are not asked again.
 
 | Part | Detail |
 |---|---|
 | Settings | one bar: Style (the same value as on the Combo tab; some classes have [an exception in one style](class-mechanics.md#exceptions-that-hold-in-one-style-only)), Start from, End the combo with its value beside it, and "Choose skills" with "2 excluded, 1 of 3 picked" under it |
-| Start from | "Nothing", or "Combo in the builder", whose steps stay as they are. The second cannot be chosen while the combo is empty ("It is empty") or has grey skills ("It has grey skills") |
+| Start from | "Nothing", or "Combo in the builder", whose steps stay as they are. It can be a loop too, whatever its own Loop switch says: a combo that ends begins without its wait back to the start. The second cannot be chosen while the combo is empty ("It is empty") or has grey skills ("It has grey skills") |
 | End the combo | "After a time" (30 s at most), "At a total damage" or "When a monster dies". The last two need the AP ("Set your AP in Parameters"). A monster is one of the zone chosen in Parameters with a measured HP ([`monster-hp.json`](research-data-files.md)); with none, or in a zone whose blessing the app does not count, the choice says why it is not there |
 | A choice that cannot be used now | the first choice is used in its place, and the user's own is kept for when it can be (agent, 2026-12-26) |
+| Loop | a switch under the settings, off at first: loops are made. "The last skill leads back into the first." It is the generator's own, not the Loop switch of the Combo tab. While it is on, "End the combo" is "After a time", the other two say "A loop has no end", and the value is the longest pass, 40 s at most and 40 s at first: "The longest pass, waits included: at most 40 s." It is kept apart from the time of a combo, and the user's own end comes back when Loop is turned off |
+| A result that is a loop | is called a loop ("3 loops", "Loop 1"). Its figures are those the builder shows with Loop on: DPS of the repeating pass, then of the first pass, duration of the repeating pass, damage of one pass, skills a second, attack speed. The line under its icons also says how it waits: "Starts again without a wait.", "Waits 0.48 s before it starts again." or "Waits 0.60 s in all, 0.48 s of it before it starts again." |
 | Skills left early | a combo may leave a skill after some of its hits ([decision 0067](decisions/0067-leaving-a-skill-after-some-of-its-hits.md)); the step keeps that number in the builder until the skill after it does not allow it. Suggestions do the same |
-| Cancels before the first hit | a switch under the settings, off at first: combos may use a skill only for its buff and leave it with 0 hits ([decision 0067](decisions/0067-leaving-a-skill-after-some-of-its-hits.md), point 4). "Uses a skill only for its buff and leaves it at once. Hard to time in the game." It counts for the suggestions too. In Low APM it is off and cannot be used, "Low APM never uses them.", and the user's choice is kept for the other styles. Where a skill can only be left before its first hit, a combo may hold it so with the switch off too |
+| Cancels before the first hit | a switch beside Loop, under it on a phone, off at first: combos may use a skill only for its buff and leave it with 0 hits ([decision 0067](decisions/0067-leaving-a-skill-after-some-of-its-hits.md), point 4). "Uses a skill only for its buff and leaves it at once. Hard to time in the game." It counts for the suggestions too. In Low APM it is off and cannot be used, "Low APM never uses them.", and the user's choice is kept for the other styles. Where a skill can only be left before its first hit, a combo may hold it so with the switch off too |
 | Messages | one place, always of the same height: what to expect, progress with Cancel, what was found, or what is wrong. The focus goes there when Generate combo or Cancel is pressed. On a phone it is under the button, with "See the combos" once there are some; the page never scrolls by itself |
 | Every result says | "The times are estimates, so a combo may not work in game as shown.", in one message with the DPS of the best one: every class has times from the game's files (agent, 2026-12-26: mock 151 has it apart) |
-| Results | three places of one size, there before the first search. Each has its figures, icons in order (one line, three on a phone; the rest is "+34"), the skills to learn, "Details" and "Use this combo". For Flow sequences and Low APM also about how much DPS it gives up against Most damage |
+| Results | three places of one size, there before the first search. Each has its figures, icons in order (one line, three on a phone, two for a loop; the rest is "+34"), the skills to learn, "Details" and "Use this combo". For Flow sequences and Low APM also about how much DPS it gives up against Most damage |
 | While it searches | the combos of the search before stay, dimmed, and cannot be pressed. The search goes on while another tab is open; leaving the builder or changing the class stops it |
-| Use this combo | puts its skills and waits in the builder; one Undo brings the old ones back, so it asks nothing. The button is then "In the builder" while the builder has exactly those steps |
+| Use this combo | puts its skills and waits in the builder, and turns the Loop switch of the Combo tab on for a loop and off for a combo; one Undo brings back the old skills and the old switch, so it asks nothing. The button is then "In the builder" while the builder has exactly those steps and that switch |
 | Figures of the results | those the builder would show now. When the parameters or buffs changed since the search, the message says that other combos may be better now (agent, 2026-12-26) |
-| Details | a window with the figures, the skills to learn, and every skill in order with its time |
+| Details | a window with the figures, the skills to learn, and every skill in order with its time and, when it is left early, its hits ("Shadow Slash, first hit"). A wait has a row of its own; the wait back to the start of a loop is the last, "Wait, then start again" |
 | Choose skills | a window that keeps its height. "Learn one of each": both skills of each choice side by side; a press picks one, a press on the picked one takes the pick back, "Clear picks" takes back all. "Excluded": the cooldown option, a search field, and each skill with a time, with a tick. A pick locks the other skill there. A skill that is ticked keeps its place until the window is opened again. On a phone the two are tabs of the window |
 | Save combo | an outlined button on this tab, of the same width: the main one is "Generate combo" |
 | Height | that of the page, the settings and the results is the same before, during and after a search ([decision 0063](decisions/0063-builder-side-column-stays.md)) |
 
 | No combos because | Text |
 |---|---|
-| Loop is on | "Not available with Loop on.", "A loop ends where it starts, and the generator does not plan for that. Turn Loop off on the Combo tab." |
 | the class has no times | "No combos for this class yet.", "Its skills have no times, so the app cannot tell what comes next." While its files are on their way: "Loading the skills of Kunoichi, Awakening." |
-| nothing is typed as the end | "Type a time.", "A generated combo lasts 30 s at most." |
-| none ends the way asked | the nearest one is shown, with what stopped it and what to change |
+| nothing is typed as the end | "Type a time.", "A generated combo lasts 30 s at most."; with Loop on "A pass of a loop lasts 40 s at most." |
+| none ends the way asked | the nearest one is shown, with what stopped it and what to change; never for a loop |
+| no loop, with Allow waits off | "No loop without waits found.", "Turn on Allow waits on the Combo tab, or exclude fewer skills." From the combo in the builder the end of this and of the next two is "or start from nothing." |
+| no loop, with Flow sequences | "No loop without waits found.", "Flow sequences never waits. Choose another style, or exclude fewer skills." |
+| no loop, with waits allowed | "No loop within 20 s found.", "Set a longer time, or exclude fewer skills." At 40 s only "Exclude fewer skills." or "Start from nothing." |
+| the combo in the builder is longer than the longest pass | "Your combo already lasts 12.4 s.", "Set a longer time, or start from nothing." |
 | the search failed | "The search stopped before it finished.", "Generate the combo again. Your settings are still here." |
 
 ### Which skills a class and spec has
@@ -558,7 +568,7 @@ Succession and 3121 (Absolute: Black Moonlight) for Awakening; Ninja Step is
 
 | Rule | Detail |
 |---|---|
-| Loop on | the last skill must be allowed before the first, and every cooldown met on every pass. With waits allowed, a wait back to the start is written on the first step that has a time |
+| Loop on | the last skill must be allowed before the first, and every cooldown met on every pass. With waits allowed, a wait back to the start is written on the first step that has a time, and one before each step that a later pass reaches too soon |
 | A loop that breaks at its restart | no skill turns grey. Checks says "Problem: loop" with the reason (a loop that can start again has no row, decision 0063); the figures are those of one pass; it cannot be saved while Loop is on |
 | "Already up when the combo starts" | "not available" while Loop is on |
 | "Buff damage bonus", "Already up" | kept with the combo being built, not saved with the combo. Cards and pages show the bonus on and nothing up |

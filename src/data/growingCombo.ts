@@ -2,7 +2,7 @@
 // adding a skill costs the same whatever the length of the combo, where
 // `scoreCombo` works out the whole combo again. Every rule and figure is that
 // of `rulesOf` (dpsMethod.ts), so both give the same start, damage and
-// duration. Never a loop.
+// duration. It is one pass from a cold start; `again` ends it as a loop's does.
 import type { BuildStep, Sequence } from './comboBuilder.ts'
 import {
   effectsOf,
@@ -15,6 +15,8 @@ import {
 
 /** A link counts for the style "Flow sequences" once in so many links (decision 0064, point 4). */
 const REPEAT = 8
+/** Seconds compared as `scoreCombo` compares them. */
+const EPSILON = 1e-9
 
 /** A combo up to one skill, and the combo before it. Never changed once made. */
 export type Grown = {
@@ -33,6 +35,12 @@ export type Grown = {
   /** When each buff last started, before this skill applies its own. */
   started: ReadonlyMap<string, number>
   lastUse: ReadonlyMap<string, number>
+  /** When each skill was first used. */
+  firstUse: ReadonlyMap<string, number>
+  /** Its first skill: this one, for a combo of one. */
+  first: Grown
+  /** How long a pass must last at least, for every skill to be ready again in the next one. */
+  ready: number
   /** Damage of the skills before it, `%`. */
   before: number
   /** Skills with a time so far, this one too. */
@@ -46,6 +54,19 @@ export type Grown = {
   saved: number
   /** The combo's duration and damage if it ends here. None: it cannot be the last skill. */
   end?: { duration: number; damage: number }
+}
+
+/** One pass of a loop, from a cold start. */
+export type Pass = {
+  duration: number
+  damage: number
+  /** As in `Grown`, with the link from the last skill to the first. */
+  flows: number
+  saved: number
+  /** The first skill waits before it starts again. */
+  wait: boolean
+  /** The hits the last skill lands, when it is left early for the first. */
+  leaves?: number
 }
 
 export type Grower = {
@@ -67,6 +88,12 @@ export type Grower = {
   leaves: (combo: Grown, skill: string) => readonly number[]
   /** The combo with these steps added; none when one cannot follow. A step with no time is left out, as the method does. */
   addAll: (combo: Grown | undefined, steps: readonly BuildStep[]) => Grown | undefined
+  /**
+   * The combo as one pass of a loop: its last skill leads into its first, or
+   * is played in full before a wait. None when the first cannot follow, or
+   * a skill is not ready again by then and there is no wait.
+   */
+  again: (combo: Grown, wait: boolean, leaves?: number) => Pass | undefined
   /** The codes of the buffs that the last skill applies or renews. */
   applies: (combo: Grown) => readonly string[]
   /** The buffs of the combo that are up when it ends, and when each runs out if nothing renews it. */
@@ -130,7 +157,7 @@ function remembering(source: MethodSource): MethodSource {
   }
 }
 
-/** A combo made by `add`. `lastUse` is made when it is asked for: most combos of a search are dropped before. */
+/** A combo made by `add`. `lastUse` and what a loop needs are made when they are asked for: most combos of a search are dropped before. */
 class Added implements Grown {
   readonly parent: Grown['parent']
   readonly skill: string
@@ -147,13 +174,26 @@ class Added implements Grown {
   readonly flows: number
   readonly saved: number
   readonly end: Grown['end']
+  readonly first: Grown
+  /** Its cooldown, seconds. */
+  private readonly cooldown: number | undefined
   /** The name its cooldown is kept under. */
   private readonly key: string
   private uses: Map<string, number> | undefined
+  private firsts: ReadonlyMap<string, number> | undefined
+  private pass: number | undefined
 
-  constructor(key: string, of: Omit<Grown, 'lastUse'>) {
+  constructor(
+    key: string,
+    cooldown: number | undefined,
+    of: Omit<Grown, 'lastUse' | 'firstUse' | 'first' | 'ready'>,
+  ) {
     this.key = key
+    this.cooldown = cooldown
     this.uses = undefined
+    this.firsts = undefined
+    this.pass = undefined
+    this.first = of.parent?.first ?? this
     this.parent = of.parent
     this.skill = of.skill
     this.wait = of.wait
@@ -173,6 +213,23 @@ class Added implements Grown {
 
   get lastUse(): ReadonlyMap<string, number> {
     return (this.uses ??= new Map(this.parent?.lastUse).set(this.key, this.start))
+  }
+
+  get firstUse(): ReadonlyMap<string, number> {
+    const before = this.parent?.firstUse
+    return (this.firsts ??= before?.has(this.key)
+      ? before
+      : new Map(before).set(this.key, this.start))
+  }
+
+  get ready(): number {
+    // Only the skill used last can move it: its last use is later than before.
+    return (this.pass ??= Math.max(
+      this.parent?.ready ?? 0,
+      this.cooldown === undefined
+        ? 0
+        : this.start + this.cooldown - (this.parent?.firstUse.get(this.key) ?? this.start),
+    ))
   }
 }
 
@@ -285,7 +342,7 @@ export function growerOf(
     const counts = combo && !wait && (source.base(skill) ?? 0) > 0 && !repeats(combo, skill)
     const link = counts ? source.link(combo.skill, combo.from, skill, left) : undefined
     const last = source.atEnd(skill, from)
-    return new Added(rules.keyOf(skill), {
+    return new Added(rules.keyOf(skill), rules.cooldownOf(rules.keyOf(skill)), {
       parent: combo,
       skill,
       wait,
@@ -307,6 +364,27 @@ export function growerOf(
     })
   }
 
+  const again: Grower['again'] = (combo, wait, left) => {
+    const { skill: first } = combo.first
+    if (source.entryBreak(first, combo.skill, wait)) return undefined
+    const use = wait
+      ? source.inFull(combo.skill, combo.from)
+      : source.before(combo.skill, combo.from, first, left)
+    if (!use) return undefined
+    const end = combo.start + rules.toSeconds(use, combo.speed)
+    if (!wait && end < combo.ready - EPSILON) return undefined
+    const counts = !wait && (source.base(first) ?? 0) > 0 && !repeats(combo, first)
+    const link = counts ? source.link(combo.skill, combo.from, first, left) : undefined
+    return {
+      duration: Math.max(end, combo.ready),
+      damage: combo.before + damageOf(combo.skill, use, combo.up),
+      flows: combo.flows + (link?.flow ? 1 : 0),
+      saved: combo.saved + (link?.saves ?? 0),
+      wait,
+      ...(left !== undefined && { leaves: left }),
+    }
+  }
+
   const ways = new Map<string, Use | undefined>()
   /** The way out that lands the most, and of those the soonest. */
   const wayOf = ({ skill, from, speed }: Grown) => {
@@ -326,6 +404,7 @@ export function growerOf(
 
   return {
     add,
+    again,
     leaves: (combo, skill) => leaves(combo.skill, combo.from, skill),
     addAll: (combo, steps) => {
       let grown = combo

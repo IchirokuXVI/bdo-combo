@@ -140,5 +140,6 @@ app is called "BDO Combo": a temporary name, subject to change (owner,
   pressed the moment they are ready, or fixed blocks of four or five
   skills (`docs/research/ninja-succession/freestyle.md`). The generator
   makes whole combos for a goal
-  ([decision 0064](decisions/0064-suggestions-and-the-combo-generator.md)); a
+  ([decision 0064](decisions/0064-suggestions-and-the-combo-generator.md)) and
+  loops ([decision 0074](decisions/0074-generated-loops.md)); a
   filler phase that goes on for as long as a boss lives is not designed yet.

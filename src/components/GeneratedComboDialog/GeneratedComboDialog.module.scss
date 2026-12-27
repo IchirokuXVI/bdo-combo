@@ -64,6 +64,16 @@
   }
 }
 
+.wait {
+  color: var(--color-quiet-text);
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
 .place {
   flex: none;
   width: var(--space-24);

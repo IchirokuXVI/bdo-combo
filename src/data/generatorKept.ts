@@ -2,7 +2,7 @@
 // browser (decision 0064, point 3; saved-data.md, "Where it is kept"). They
 // are not a record: neither export nor the folder has them. No component.
 import { skillNumber } from './skillCodes.ts'
-import { DEFAULT_EXCLUSIONS, STYLE_WORTH, type Exclusions, type Style } from './comboSearch.ts'
+import { DEFAULT_EXCLUSIONS, LONGEST_LOOP, STYLE_WORTH, type Exclusions, type Style } from './comboSearch.ts'
 
 /** Local storage. One entry: with two tabs, the last change wins. */
 const KEY = 'bdo-combo:generator'
@@ -15,6 +15,8 @@ export type EndKind = 'time' | 'damage' | 'monster'
 export type EndSetting = {
   kind: EndKind
   seconds: string
+  /** The longest pass of a loop, seconds: apart from the time of a combo (decision 0074, point 1). */
+  pass: string
   damage: string
   /** The name of a monster; one the zone does not have counts as its first. */
   monster: string
@@ -24,6 +26,8 @@ export type GeneratorSettings = {
   style: Style
   start: StartFrom
   end: EndSetting
+  /** Loops are made: the generator's own switch, not that of the Combo tab (decision 0074). */
+  loop: boolean
   /** Skills may be left before their first hit, only for a buff (decision 0067, point 4). */
   noHits: boolean
   /** Whether the block "Suggestions" is open, for every class. */
@@ -37,7 +41,8 @@ export type GeneratorSettings = {
 export const DEFAULT_SETTINGS: GeneratorSettings = {
   style: 'most-damage',
   start: 'nothing',
-  end: { kind: 'time', seconds: '10', damage: '2,000,000', monster: '' },
+  end: { kind: 'time', seconds: '10', pass: String(LONGEST_LOOP), damage: '2,000,000', monster: '' },
+  loop: false,
   noHits: false,
   suggestions: true,
   excluded: {},
@@ -69,13 +74,14 @@ function readExclusions(value: Record<string, unknown>): Exclusions {
 function readEnd(value: unknown): EndSetting {
   const { end } = DEFAULT_SETTINGS
   if (!isRecord(value)) return end
-  const text = (key: 'seconds' | 'damage' | 'monster') => {
+  const text = (key: 'seconds' | 'pass' | 'damage' | 'monster') => {
     const kept = value[key]
     return typeof kept === 'string' ? kept : end[key]
   }
   return {
     kind: ENDS.includes(value.kind) ? (value.kind as EndKind) : end.kind,
     seconds: text('seconds'),
+    pass: text('pass'),
     damage: text('damage'),
     monster: text('monster'),
   }
@@ -90,7 +96,7 @@ export function readSettings(): GeneratorSettings {
     return DEFAULT_SETTINGS
   }
   if (!isRecord(stored)) return DEFAULT_SETTINGS
-  const { style, start, end, noHits, suggestions, excluded, picks } = stored
+  const { style, start, end, loop, noHits, suggestions, excluded, picks } = stored
   return {
     style:
       typeof style === 'string' && Object.hasOwn(STYLE_WORTH, style)
@@ -98,6 +104,7 @@ export function readSettings(): GeneratorSettings {
         : DEFAULT_SETTINGS.style,
     start: start === 'builder' ? 'builder' : DEFAULT_SETTINGS.start,
     end: readEnd(end),
+    loop: loop === true,
     noHits: noHits === true,
     suggestions: suggestions !== false,
     excluded: Object.fromEntries(

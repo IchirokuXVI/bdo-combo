@@ -93,6 +93,10 @@ export function buildingOptions(
   return scored ? { ...options, usedAttackSpeed: scored.speed } : options
 }
 
+/** Whether steps of a combo turn grey: those after a break, but not a last skill that only cannot end it. */
+export const hasGrey = ({ break: broken }: ComboResult, count: number) =>
+  broken !== undefined && !(broken.kind === 'last' && broken.step === count)
+
 /** Why a combo cannot be saved (app-screens.md, "Save combo not available"). */
 export type SaveProblem = 'empty' | 'grey' | 'loop'
 
@@ -135,7 +139,9 @@ function noWorse(a: ComboResult, b: ComboResult): boolean {
 /**
  * With "Allow waits" on, after each change but "Remove a wait": a wait
  * before every step a wait fixes, from the first step to the last, and a
- * wait of 0 s that fixes nothing taken away.
+ * wait of 0 s that fixes nothing taken away. A loop can also need one only
+ * because a later pass is faster than the first; those are written only
+ * when the loop then holds.
  */
 export function placeWaits(
   steps: readonly BuildStep[],
@@ -155,14 +161,18 @@ export function placeWaits(
     result = triedResult
   }
   if (loop && !result.break && result.loopProblem) {
-    const at = result.loopProblem.step - 1
-    if (!current[at].wait) {
-      const tried = current.map((step, i) => (i === at ? { ...step, wait: true } : step))
-      const triedResult = scoreBuilding(tried, loop, data, options)
-      if (!triedResult.loopProblem && !triedResult.break) {
-        current = tried
-        result = triedResult
-      }
+    // One wait can uncover the next step that is not ready, in this pass or a later one.
+    let tried = current
+    let triedResult = result
+    while (triedResult.loopProblem && !triedResult.break) {
+      const at = triedResult.loopProblem.step - 1
+      if (tried[at].wait) break
+      tried = tried.map((step, i) => (i === at ? { ...step, wait: true } : step))
+      triedResult = scoreBuilding(tried, loop, data, options)
+    }
+    if (!triedResult.loopProblem && !triedResult.break) {
+      current = tried
+      result = triedResult
     }
   }
   for (let i = 0; i < current.length; i++) {
