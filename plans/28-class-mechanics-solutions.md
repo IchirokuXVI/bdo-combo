@@ -93,7 +93,7 @@ mechanic (plan 25 lists 7, not 8) still have none. Figures to put right are in
 | Guardian Awakening | done | S112, S113, S170, files | nothing for the mechanic. 5174 Flow: Suppress after 5164 Searing Fang is a way our data does not have (combo A). |
 | Guardian Succession | done | S71, S146, S171, files | the time and the damage of 5063 Flow: Black Blood Eruption; 5204 counts 22 112% of 34 384%. |
 | Seraph Ascension | done | S71 (closed), S140, S141, S172, S173, S174, files | nothing that keeps it from being built. The owner can still try whether 9858 comes again before 8 s (question 29). |
-| Berserker Succession | done | S71, S175, S176, S177, files | nothing for the damage: 5432 is 15 x 7069 + 2 x 3595 = 113 225%, as the app has it. The reset of 5441 was not found in the files. |
+| Berserker Succession | third look | S71, S175, S176, S177, files, S231, S232, S245 (no transcript) | nothing. What the plain Fierce Strike does without Beast Form does not matter, since it is always on. |
 | Woosa Succession | done | S71, S178, S179, S180, files | how many of the 10 hits of a cloud and of the 7 of Cloudrise land on one enemy, and whether a cloud can be set off more than once in its 15 s (question 42). |
 | Dosa Awakening | done | S71, S154, S181, S182, files | how many of the 5 hits of a circle land on one enemy (question 43); how many of the 14 circles of combo A are second attacks. |
 | Dark Knight Succession | done | S71, S108, S183, S184, S185, files | nothing for the mechanic. The time of 2274 Succession: Flow: Ravage Rake. |

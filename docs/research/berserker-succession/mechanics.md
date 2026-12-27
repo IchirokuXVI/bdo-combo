@@ -109,6 +109,25 @@ The combos of this page scored again with the app of 2026-12-27: A 14.92 s, 50 9
 
 Missing: nothing for the damage: 5432 is 15 x 7069 + 2 x 3595 = 113 225%, as the app has it. The reset of 5441 was not found in the files.
 
+## Third look, 2026-12-27
+
+The class sheets with their formulas and notes (S71), the official patch notes (S231), BDO Class Hub (S232) and guides. "Sheet" and "player" are claims of
+players, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| 5438 Prime: Tackling Rock can be used twice in a row at full damage: 2 x (2096 + 5242 x2) = 25 160%. From frame 21 of the first, W + F leads to a second animation with the normal attacks; only the next one after it is a use on cooldown | files; sheet | `BT_UP_skill_DashAttack_Attack_R_2_3LV`; S71, 31 frames for both |
+| 5425 Prime: Fierce Strike held: 4539% x8 (36 312%). The official text of 2026-08-20 says Beast Form "4539% x2, max 4 hits": the same 8 hits | sheet; official | S71; S231. The app has 34 610% |
+| 368 Flow: Windstorm 8089% x2; 5429 after it 8089% x3; 5432 Raging Thunder 7069% x15 + 3595% x2 | sheet | S71; the app has the same |
+| 2808 Axe of Destruction does twice as much on a large enemy, so it is for giants only | sheet; player | S71; S232, by Choice |
+| The core of the combo comes back every 6 s: 389 Ultimate: Frenzied Destroyer, 368 Windstorm, 5441 into 5429, 5438 twice, 5425, and 5432 when it is ready | sheet | S71 |
+| Beast Form goes on when Berserk Form ends, and Berserk Form gives Bestial Rage too | official | S231, 2025-07-31 |
+| 5441 Lava Piercer is ready again when it is comboed into Shake Off or Evasion | tooltip; official | 5441; S231, 2025-07-31 |
+
+**In the app**: almost right: only the second Tackling Rock is missing, 12 580% every 6 s. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+
+Still missing: nothing. What the plain Fierce Strike does without Beast Form does not matter, since it is always on.
+
 ## Open questions
 
 None.

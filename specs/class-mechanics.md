@@ -481,6 +481,8 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/berserker-suc
 | Berserk Form | Critical Hit Rate +30% for 30 s: a buff of 180 s, as others |
 | Lava Piercer | ready again after 1294 or an evasion. 212%: only a way to move |
 
+| 5438 Prime: Tackling Rock | a second use right after the first has its full damage: 2 x 12 580%. The third is on cooldown |
+
 **Simplification**
 
 | what | why it changes little |
@@ -492,7 +494,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/berserker-suc
 
 **At the start**: on, when the combo has one of the seven skills. A loop carries it.
 
-**Needs**: N7, N11, N14, N18.
+**Needs**: N7, N11, N14, N18, N21.
 
 **Check**: 4 x 6383 = 25 532% plain; 25 532 + 2 x 4539 = 34 610% with one extra attack, 43 688% with both.
 
