@@ -217,6 +217,7 @@ Every video, used or waiting, with its creator's channel: [`videos.md`](videos.m
 | S200 | "BDO Succession Nova PvE Beginners Guide | March 2026" | SuccubiViper | Published 2026-03-02; read 2026-12-27 | E | https://www.youtube.com/watch?v=7MjkzJWIL0E | A combo of nova-succession in console keys, for beginners. Description and transcript where there is one; footage not watched |
 | S201 | "BDO | Awakening Sorceress | PvE Combo Guide" | Zakkary | Published 2026-04-28; read 2026-12-27 | E | https://www.youtube.com/watch?v=da7856zEpkc | A whole combo of sorceress-awakening by name, with its cancels. Description and transcript where there is one; footage not watched |
 | S202 | "BDO Wizard Awakening PvE COMBO & ADDONS" | Borsty | Published 2025-10-02; read 2026-12-27 | E | https://www.youtube.com/watch?v=9eRmn_6a3w8 | A combo of wizard-awakening in keys. Description and transcript where there is one; footage not watched |
+| S203 | "BDO Awakening Striker PVE guide 2025 after buff/New combo PS5 console" | divayn972 | Published 2025-06-09; read 2026-12-27 | E | https://www.youtube.com/watch?v=_5eEFIdCcFI | What a shard adds, which skills get them, and a combo by name. Description and transcript where there is one; footage not watched |
 
 ## Opened and not used
 

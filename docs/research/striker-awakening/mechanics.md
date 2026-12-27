@@ -1,6 +1,6 @@
 # Striker Awakening: mechanics and combos
 
-Checked: 2026-12-26. Region: NA/EU. Patch: 2026-12-24 (client 3561).
+Checked: 2026-12-27. Region: NA/EU. Patch: 2026-12-24 (client 3561).
 Tooltips: S04 and the installed client, by [`game_files_tables.py`](../../../scripts/research/game_files_tables.py).
 Numbers of ours are `computed` by [`combo_compare.mjs`](../../../scripts/research/combo_compare.mjs) with the app's code.
 How to read this page: [class-mechanics.md](../class-mechanics.md). The combos are for comparing, not for the app.
@@ -86,21 +86,38 @@ Skills whose largest use in the app is below the sum of their tooltip:
 | skill | tooltip, % | app at most, % | why |
 |---|---|---|---|
 | 3035 Absolute: Ankle Hook | 8 884 | 5 266 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 3049 Absolute: Fist Fury | 7 440 | 2 480 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 2642 Gardbrace Training V | 5 850 | 1 170 | `variant`: basic attacks |
+| 3049 Absolute: Fist Fury | 7 440 | 4 960 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 5372 Heart and Soul | 33 296 | 19 584 | `charge`: the tooltip lists the damage before and after a full charge; one use has one of them |
 | 3030 Absolute: Heavy Fist | 6 680 | 1 670 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
-| 3034 Absolute: Mass Destruction | 1 104 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
 | 3042 Absolute: Massive Suppression | 4 215 | 0 | `our data`: no attack was read |
 | 3039 Absolute: Rage Hammer | 13 464 | 6 120 | `mechanic`: one line is for Prey Hunt |
 | 2576 Spiral Cannon III | 15 946 | 10 146 | `not known`: the tooltip adds up lines that may not come in one use; not looked at further |
-| 3094 Absolute: Stalking Wolf | 10 930 | 3 644 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 | 3047 Absolute: Sweeping Kick | 6 396 | 3 198 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 3037 Absolute: Taebaek Kick | 12 376 | 6 188 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 3032 Absolute: Triple Flying Kick | 3 655 | 1 783 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 | 4042 Wolf's Explosive Fangs | 31 140 | 14 284 | `mechanic`: two lines are for Prey Hunt |
 | 3040 Absolute: Wolf's Fang | 21 832 | 11 070 | `mechanic`: one line is for Prey Hunt |
 | 3050 Absolute: Wolf's Hunger | 7 860 | 0 | `our data`: no attack was read |
+
+## Second look, 2026-12-27
+
+For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game's files, client 3561, by [`class_mechanics_facts.py`](../../../scripts/research/class_mechanics_facts.py) and one-off reads of the action file. "Player": what a player says, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| The skills that ask for 2 shards ask for 20 pieces, those that ask for 3 for 30 | files | `sub resource(4,20,0)` for 2643, 2582, 2573; `(4,30,0)` for 2481, 2482, 2490, 3037, 3047, 3048 |
+| A shard adds about 20% to Skull Crusher, Rampaging Predator and Fallout, and Critical Hit Rate +30% for 10 s | player | S203, 2025-06-09. The page has another player's +30%; neither says how it was measured, so neither is used |
+| How much a shard adds is in no file: the versions with a shard use another line, whose damage the client does not hold | files | no table of the damage of a line |
+| The three skills that spend are used in every pass, and players say that the shards are there each time | player | S203, 2025-06-09 |
+| Prey Hunt is buff 9648 (group 557), 30 s, and changes 4042, 5372, 3040 and 3039 | files | ways in |
+
+**C**, Borsty, S125, 2025-09-27, by name: Ultimate Crush, Autumn Blaze, 2481 Crouching Wolf, Savage Somersault, 2573 Skull Crusher, Infernal Destruction, 3040 Absolute: Wolf's Fang, 4042 Wolf's Explosive Fangs, 5372 Heart and Soul, 2582 Rampaging Predator, Flow: Bite Off, 2648 Echo Spirit, Endless Explosion, 2643 Fallout.
+
+**D**, divayn972, S203, 2025-06-09, by name: Gardbrace Training for AP, Ultimate Crush, Autumn Blaze, 3040 Wolf's Fang, 4042 Wolf's Explosive Fangs, 5372 Heart and Soul, 2582 Rampaging Predator, Flow: Bite Off, 2573 Skull Crusher, Savage Somersault, Infernal Destruction, Battle Cry, 2643 Fallout, Endless Explosion.
+
+The combos of this page scored again with the app of 2026-12-27: A 16.07 s, 37 056 %/s (2 breaks); B 16.65 s, 44 836 %/s (2 breaks); Ours 32.08 s, 51 220 %/s (1 break). Figures elsewhere on this page that name no date are of 2026-12-26.
+
+Missing: how much a shard adds (question 33), and how long Echo Spirit stays (question 34). 2481 has no time in our data.
 
 ## Open questions
 

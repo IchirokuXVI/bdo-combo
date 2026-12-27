@@ -46,6 +46,7 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Nova Succession](#nova-succession) | Thornwood Guards, Axian | draft, 2026-12-27 |
 | [Sorceress Awakening](#sorceress-awakening) | Shards of Darkness, Grim Reaper, Blades of Darkness | draft, 2026-12-27 |
 | [Wizard Awakening](#wizard-awakening) | Keepers Marg and Arne | draft, 2026-12-27 |
+| [Striker Awakening](#striker-awakening) | Martial Spirit Shards, Prey Hunt, Echo Spirit | draft, 2026-12-27 |
 
 ## Exceptions that hold in one style only
 
@@ -72,11 +73,11 @@ A list of needs, not a design. The shared system is designed once the classes ar
 | N4 | a use on cooldown, with its own damage: free, or only with a mark. It does not start the cooldown again. A skill whose damage on cooldown is not known is not offered | Kunoichi S, only for the release of 4664, Ninja S, Musa S, Witch S, Sage A, Shai | |
 | N5 | extra hits that come by themselves when something with its own cooldown is ready | Musa S | |
 | N6 | a class buff toggle that also sets a state | Agent A, Agent S |  and S |
-| N7 | more hits of a skill while a state is on | Agent S, Berserker S, Woosa A | |
-| N8 | a form: which skills it allows, what switches it, a buff while in it | Drakania A, Seraph, Nova A, Deadeye | |
+| N7 | more hits of a skill while a state is on | Agent S, Berserker S, Woosa A, Striker A | |
+| N8 | a form: which skills it allows, what switches it, a buff while in it | Drakania A, Seraph, Nova A, Deadeye, Striker A | |
 | N9 | a skill that repeats the damage of the one before it | Agent A, Guardian S | |
 | N10 | a pick made before the fight that changes damage | Agent S, Seraph, Witch S, Wizard S | Agent A and S |
-| N11 | what is up at the first step, and what a loop carries into its next pass | Kunoichi S, Musa S, Drakania A, Berserker S, Woosa S, Dosa A, Dark Knight S, Nova A, Wizard S, Sorceress S, Mystic A, Deadeye, Nova S, Sorceress A | all with a state |
+| N11 | what is up at the first step, and what a loop carries into its next pass | Kunoichi S, Musa S, Drakania A, Berserker S, Woosa S, Dosa A, Dark Knight S, Nova A, Wizard S, Sorceress S, Mystic A, Deadeye, Nova S, Sorceress A, Striker A | all with a state |
 | N12 | the search tells combos apart by their state, and keeps one that is still building it | Kunoichi S, Musa S, Drakania A, Seraph, Dosa A, Nova A, Deadeye | all with a state |
 | N13 | the builder says why a skill does its lower damage, or cannot be used | Kunoichi S, Musa S, Drakania A, Seraph, Nova A | all; drawn and approved before it is built |
 | N14 | a skill that nothing starts from standing is not the first of a combo and does not come after a wait | Kunoichi S (3114), Ninja S, Musa S, Agent A, Agent S, Drakania A, Witch A, Maegu S, Guardian A, Guardian S, Seraph, Berserker S, Woosa S, Dosa A, Dark Knight S, Witch S, Woosa A, Shai, Sorceress A | flows of every class |
@@ -922,6 +923,34 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/wizard-awaken
 **Needs**: N10, if the plain form should ever be shown; else none.
 
 **Check**: the effect of Hellfire counts 4 x 2380 = 9520%, not 6 x 2380 = 14 280%.
+
+## Striker Awakening
+
+Status: draft, not accepted. Page: [mechanics.md](../docs/research/striker-awakening/mechanics.md).
+
+**Rule**
+
+| | |
+|---|---|
+| Shards | the counter of [Mystic Awakening](#mystic-awakening): 10 for a shard, 3 at most |
+| With 2 | 2643 Fallout, 2582 Rampaging Predator and 2573 Skull Crusher do more, by an amount **not known**; each takes 1 |
+| With 3 | 2482 starts Prey Hunt, 30 s: 3040 5381% x2 for 3690% x2, 4042 4214% for 3571% a hit, 3039 3672% for 3060%, 5372 charged at once |
+| Echo Spirit (2648) | more hits: 2582 1226% x5, 2573 1132% x3, 6458 943% x2 |
+
+**Simplification**
+
+| what | why it changes little |
+|---|---|
+| Shards are always there for the three skills that spend | a player says so of the full combo (S203) |
+| Prey Hunt and Echo Spirit are buffs of a fixed time that their skills renew | combo C has both skills in each pass |
+
+**Data to add**: the shard versions of 2643, 2582 and 2573, once question 33 is answered; the Prey Hunt versions of the four skills.
+
+**At the start**: 3 shards.
+
+**Needs**: N8 for Prey Hunt's versions, N7 for Echo Spirit, N11.
+
+**Check**: 3040 in Prey Hunt: 2 x 5381 = 10 762%, against 7380% without it.
 
 ## Open questions
 
