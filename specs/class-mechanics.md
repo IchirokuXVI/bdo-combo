@@ -1321,7 +1321,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/striker-succe
 | Shards | as in [Mystic Awakening](#mystic-awakening): 3 at most |
 | 2481 Crouching Wolf with 3 shards | becomes Prey Hunt (2482), 30 s |
 | Prey Hunt | 5358 5898% for 4213% a hit, 5372 charged at once (6528% x3), 4042 4214% for 3571% a hit |
-| 5357 Prime: Roaring Tiger with 3 | does more, by an amount **not known** |
+| 5357 Prime: Roaring Tiger with 3 | 6313% x2 at 1.211 and 7577%: 22 867%, by a player's sheet (S71) |
 
 **Simplification**: Prey Hunt is always on. One Crouching Wolf in each pass of less than 30 s keeps it, and combo C has it. This is our answer to question 35, from the files and a player; the owner can confirm it.
 

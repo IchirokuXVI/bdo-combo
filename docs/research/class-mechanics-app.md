@@ -67,6 +67,8 @@ because of a state. That is what most rows below come down to.
 |  | Echo Spirit's extra hits | partly | N7 | hits known, its time not (question 34) |
 | Maegu Awakening | Spiritforging: another version after some skills | no | N7, N12 | factors of 5 skills (S71) |
 |  | Fleche after Torrent or Hazy Path | no | a third of the damage for that pair | S71; a fault that may be put right |
+| Striker Succession | Roaring Tiger and Savage Fang with shards | partly | the stronger line in the data; N2, N3 for an exact count | x1.211 and x1.3 on the first attacks (S71) |
+|  | Prey Hunt | partly | N7 | counted for two of three skills already |
 <!-- rows -->
 
 ## What is missing, the most asked for first

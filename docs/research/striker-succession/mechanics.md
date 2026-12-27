@@ -109,6 +109,22 @@ The combos of this page scored again with the app of 2026-12-27: A 15.18 s, 34 3
 
 Missing: what Roaring Tiger gains with 3 shards (question 45). 5368 has no time in our data.
 
+## Third look, 2026-12-27
+
+The class sheets with their formulas and notes (S71), the official patch notes (S231), BDO Class Hub (S232) and guides. "Sheet" and "player" are claims of
+players, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| 5357 Prime: Roaring Tiger with 3 shards: 6313% x2 at x1.211, and 7577%: 22 867% where the app has 20 203% | sheet | S71, by Doll. It answers question 45 for this spec as far as players go |
+| Succession: Flow: Savage Fang with a shard: 3647% x2 at x1.3, and 3647% x3: 20 423%. It takes 10 pieces, which must be there again before Roaring Tiger | sheet | S71 |
+| Roaring Tiger is done only with full shards | player | S237, 2026-07-17 |
+| Crouching Wolf with 3 shards for the attack speed; Infernal Destruction is left after 2 spins; Skull Crusher is not worth its time | player | S232 |
+
+**In the app**: a combo can be made; Roaring Tiger lacks 2664% with shards. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+
+Still missing: nothing that keeps it from being built. That the factor is 1.211 would still be good to test (question 45).
+
 ## Open questions
 
 - How much Roaring Tiger gains with shards.
