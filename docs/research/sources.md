@@ -286,6 +286,7 @@ Every video, used or waiting, with its creator's channel: [`videos.md`](videos.m
 | S269 | "26년 12월 기준 전승 우사 가이드!! [콤보랑 특화설정 있어용~]" | 토친 | Published 2026-12-10; read 2026-12-27 | E | https://www.youtube.com/watch?v=mFEBfOWGADs | Which clouds matter, and the combo (woosa-succession). Captions; the rest not watched |
 | S270 | "Raskkul's Awakening Striker Guide / Part 1: Introduction, Toolkit, Fundamentals & Mindset" | Raskkul | Published 2026-05-21; read 2026-12-27 | E | https://www.youtube.com/watch?v=Lx1U_0CZwh0 | Toolkit, mostly for PvP; nothing on the amount of the shards (striker-awakening). Transcript; the rest not watched |
 | S271 | "My Awakening Mystic PVE Combo" | TekkenAsuka_BDO | Published 2026-06-30; read 2026-12-27 | E | https://www.youtube.com/watch?v=_qmMrDiv7r0 | A combo with the buffs of each skill (mystic-awakening). Description only; the rest not watched |
+| S272 | Recording of Succession Kunoichi at Aetherion Castle, then Nymphamaré Castle, with the whole window of Marni's Combat Analyzer open | The project owner | Recorded 2026-12-27, EU | E | Not published (owner's local file, 2026-12-27 17-54-03.mp4) | HP of the monsters of both spots, and the DPS (damage/zone-monsters.md, damage/dps-from-footage.md) |
 
 ## Opened and not used
 

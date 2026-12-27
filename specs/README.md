@@ -101,5 +101,6 @@ Research findings are not specs. They live in
 | [0073](decisions/0073-dragging-a-skill-in-the-timeline.md) | The hits of a skill are changed by dragging it in the Timeline of the combo builder | proposed |
 | [0074](decisions/0074-generated-loops.md) | The generator makes loops: a switch, what is best, an opener that is in every pass, and nothing shown when none works without waits | accepted |
 | [0075](decisions/0075-changing-the-selected-skill.md) | The bar of the selected skill has its hits and Clone in place of Earlier and Later; how a skill is moved on a phone and with the keyboard | accepted |
+| [0077](decisions/0077-whole-pack-in-the-generator.md) | "When a monster dies" counts the whole pack: the HP of its toughest monster plus about 10%; bosses apart | proposed |
 
 Template: [decisions/TEMPLATE.md](decisions/TEMPLATE.md)

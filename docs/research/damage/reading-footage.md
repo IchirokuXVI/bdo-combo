@@ -1,6 +1,6 @@
 # Reading monster HP and DPS from a video
 
-Checked: 2026-12-25. For whoever reads the next video, a person or an AI agent. The steps
+Checked: 2026-12-25; "One monster at a time" and "A recording of the owner" 2026-12-27. For whoever reads the next video, a person or an AI agent. The steps
 are those used for the videos in [`zone-monsters.md`](zone-monsters.md), "From the
 analyzer".
 
@@ -188,6 +188,30 @@ check only, and first look for a phase where allies do the killing (Magaia Templ
 - **Damage the analyzer does not count:** monsters that explode or walk into a hazard. The
   pack comes out low. Write that HP as "at least".
 - When you cannot split it, write the average and say so.
+
+**One monster at a time**, the best way when the player can do it (the owner at Nymphamaré
+Castle, 2026-12-27): reset the analyzer, kill one pack, then choose one monster in the list of
+its whole window. It numbers them ("Coral Naga Trickster 1") and shows the damage dealt to that
+one, hit by hit.
+
+- The last hit is counted whole. HP is between the damage dealt without the last hit and the
+  damage dealt.
+- The highest number of each kind says how many of it a pack has.
+
+### 6b. A recording of the owner
+
+It is a file, so no browser: `ffmpeg` cuts the parts out. What helped with the one of
+2026-12-27 (3440 x 1440, S272):
+
+- The analyzer's whole window was open, at x 30 to 660, y 440 to 1380. Read DMG dealt, not DPS x
+  seconds.
+- Check a blurred total: DMG dealt / DPS must give the seconds on the clock.
+- The picture is blurred while the camera moves. Take several frames of a second and keep the
+  sharpest.
+- The large quest counter that shows up at the top centre (x 1665, y 200, 125 x 28) can be read;
+  the small ones at the side cannot be read reliably.
+- Where monsters can die by themselves, compare kills and damage wave by wave, and leave out the
+  waves with kills and no damage.
 
 ### 7. Work out the DPS of the player
 

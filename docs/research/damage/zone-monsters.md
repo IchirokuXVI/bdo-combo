@@ -1,6 +1,6 @@
 # Monsters of each zone, and their HP
 
-Checked: 2026-12-25. Region: NA/EU install, client 3561. **Read again once the
+Checked: 2026-12-25; Nymphamaré and Aetherion Castle 2026-12-27. Region: NA/EU install, client 3561. **Read again once the
 update of 2026-12-31 is live.**
 
 Findings, not decisions. The table and the counts are `computed` by
@@ -8,8 +8,10 @@ Findings, not decisions. The table and the counts are `computed` by
 row says otherwise. How the files are opened:
 [`access.md`](../game-files/access.md). Asked for by the owner on 2026-12-25.
 
-The HP read from videos is also data the app reads:
-[`monster-hp.json`](monster-hp.json). Change both together.
+The HP read from footage is also data the app reads:
+[`monster-hp.json`](monster-hp.json). Change both together. Not in it yet: the single
+Coral Nagas and Aetherion Castle, found 2026-12-27, which wait for the choice of a whole pack
+([decision 0077](../../../specs/decisions/0077-whole-pack-in-the-generator.md), proposed).
 
 ## Result
 
@@ -87,7 +89,12 @@ The readings: [`meter-readings/`](meter-readings/). The videos and who made them
 | Orbita Castle | normal monsters of the single packs, average | about 2.3 million | 2 videos, 2 classes; 1 pack of 8 counted, and the owner says 8 |
 | Orbita Castle | Titan, the last boss | about 18 million (17 to 19) | 2 fights, 2 classes, from its health bar |
 | Orbita Castle | Gravekeeper Golem | about 7 million, less sure | 1 video, from short pieces of its health bar |
-| Nymphamaré Castle | Coral Nagas, average of a pack | about 1.93 million | 2 videos, 2 classes; packs of 8, counted by the game |
+| Nymphamaré Castle | Coral Nagas, average of a pack | about 1.88 million | the owner's recording, 22 packs; 2 videos, 2 other classes, agree |
+| Nymphamaré Castle | Coral Naga Chief Shaman, 1 in a pack | about 2.4 million (2.39 to 2.42) | the owner's recording: the damage to one of them |
+| Nymphamaré Castle | Coral Naga Lookout, 2 in a pack | about 1.87 million (1.84 to 1.90) | the same |
+| Nymphamaré Castle | Coral Naga Trickster, 5 in a pack | about 1.8 million (1.77 to 1.83) | the same |
+| Aetherion Castle | Darktouched Spirit Knight, Spirit Shaman and Young Spirit, average | about 2.0 million (2.0 to 2.06) | the owner's recording: 88 kills counted by the game |
+| Aetherion Castle | Possessed Muraka | about 12 million (10.7 to 13), less sure | the same recording, 1 fight |
 | Tenebraum Castle | Remnants of the Architect, Seer and Watcher, average | about 2.15 million | 1 video; 7 kills in each of 2 packs |
 | Tenebraum Castle | Manticore | about 9 million, less sure | the same video; the rest of a pack with it |
 | Jade Starlight Forest | average of everything, elites included | about 0.83 million | 1 video; 403 kills counted by the game |
@@ -517,9 +524,39 @@ Titan.
 
 ### From the analyzer: Nymphamaré Castle
 
-**A Coral Naga has about 1.93 million**, average of a pack. Both videos show the game's own
-counter of kills. It goes up by 8 with each pack, and a pack takes the same for both classes.
-Both are from after the HP -10% of 2026-06-18.
+| monster | in a pack | damage dealt to one | its last hit | HP |
+|---|---|---|---|---|
+| Coral Naga Chief Shaman | 1 | 2,419,152 | about 32,000 | **about 2.4 million** (2.39 to 2.42) |
+| Coral Naga Lookout | 2 | 1,898,505 | 55,903 | **about 1.87 million** (1.84 to 1.90) |
+| Coral Naga Trickster | 5 | 1,862,916 | 96,774 | **about 1.8 million** (1.77 to 1.86; to 1.83 by the packs) |
+
+**A pack is always these 8, and has about 15 million**: 1.88 million each on average.
+
+Source: the owner's recording (S272), Succession Kunoichi, total AP 1,797, EU, 2026-12-27
+(`measured`). The owner reset the analyzer before a pack, killed it, then chose one monster
+of each kind in the analyzer's list, which shows the damage dealt to that one alone.
+
+- **The analyzer counts the last hit whole**, also the part beyond the HP. So the HP is at most
+  the damage dealt, and more than the damage without the last hit. The middle is used here.
+- One monster of each kind was read. The packs check the three together: by the table above
+  the HP of a pack is 14.9 to 15.5 million, and a pack cannot have more than the least damage
+  that killed one, 15.2 million. That leaves 14.9 to 15.2, so a Trickster has at most
+  1.83 million (`computed`).
+- Who is in a pack: the analyzer numbers each monster of a kind. At pack 16 it was at Chief
+  Shaman 16, Lookout about 32 and Trickster about 80. The game's counter goes up by 8 a pack.
+- These 8 are always together, and the Chief Shaman always has the most HP. Source: the owner,
+  2026-12-27. So a pack is dead once each monster took about 2.4 million.
+- The Coral Naga Frontliner (elite) and the Coral Dreamfish were not met.
+
+| reset | packs | damage, million | a pack, million |
+|---|---|---|---|
+| 1 | 2 | 31.17 | 15.6 |
+| 2 | 19, in 5:11 | 295.04 | 15.53 on average, 15.2 to 15.9 |
+| 3 | 1 | 15.72 | 15.72, the one read monster by monster |
+
+**Two videos agree.** Both are from after the HP -10% of 2026-06-18. Their average was taken
+as 1.93 million until 2026-12-27; that counted the part of each last hit beyond the HP, about
+0.06 million a monster here.
 
 | video | class | read | packs of 8, million | average, million |
 |---|---|---|---|---|
@@ -530,7 +567,41 @@ Both are from after the HP -10% of 2026-06-18.
   million with the Ninja (1.95). (`computed`)
 - The rest of the Ninja's video, read only now and then, gives less: 155 kills for 241 million
   (1.56). Why was not looked into.
-- Trickster, Lookout and Chief Shaman were not told apart.
+- Trickster, Lookout and Chief Shaman were not told apart in these two.
+
+### From the analyzer: Aetherion Castle
+
+| monster | HP | from |
+|---|---|---|
+| Darktouched Spirit Knight, Spirit Shaman, Young Spirit, average | **about 2.0 million** (2.0 to 2.06) | 88 kills in waves with nothing else going on |
+| Possessed Muraka (elite) | **about 12 million, less sure** (10.7 to 13) | one fight |
+
+Source: the owner's recording (S272), the same player and day as at Nymphamaré Castle
+(`measured`). The damage is the analyzer's own total, the kills are the game's counter
+"Defeat 2,000 monsters". Readings:
+[`aetherion-castle-owner-2026-12-27.txt`](meter-readings/aetherion-castle-owner-2026-12-27.txt).
+
+| part of the recording | kills | damage, million | each, million |
+|---|---|---|---|
+| four waves from 2:17 | 35 | 71.87 | 2.053 |
+| six waves, 5:15 to 7:19 | 53 | 109.03 | 2.057 |
+
+- A wave is 9 monsters, three of each kind, for about 18.5 million; some have 8, for about 16.3.
+- 2.06 counts the last hits whole. At Nymphamaré that is about 0.06 million a monster for the
+  same player, so 2.0 is used here (`computed`).
+- The three kinds were not told apart. One monster of each chosen in the analyzer's list, as at
+  Nymphamaré Castle, would do it.
+- **Left out: where monsters die by themselves.** The game says that unstable spirits begin to
+  die; they count as kills and take no damage from the player. This is at 1:52 to 2:17, 4:00 to
+  4:16 and 4:50 to 5:01.
+- **Left out: the mechanic with the crowd**, 7:32 to 8:00. The hits of the Black Spirit's
+  Energy are 0.7 to 1.6 million each on monsters that may be nearly dead: 110 to 120 million of
+  damage that says nothing about HP.
+- **Possessed Muraka:** the last 10.7 million went to it alone, so it has about that at least
+  (its last hit, counted whole, was not read). Before that, for 17 s, Knights were hit too; its
+  part of that is an estimate from the lines of the log, 0.5 to 2 million. Its health bar could
+  not be read.
+- The Mutated Muraka and the boss, the Darktouched Root Spirit, were not met.
 
 ### From footage: Magaia Temple
 

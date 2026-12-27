@@ -1,13 +1,13 @@
 {
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "region": "NA/EU",
   "patch": "live as of 2026-12-24",
-  "source": "zone-monsters.md, \"From the analyzer\": public videos with Marni's Combat Analyzer",
+  "source": "zone-monsters.md, \"From the analyzer\": public videos and the owner's recording with Marni's Combat Analyzer",
   "monsters": [
     { "zone": "Orbita Castle", "name": "Normal monsters", "one": "a normal monster", "hp": 2300000, "average": "the normal monsters" },
     { "zone": "Orbita Castle", "name": "Titan", "one": "Titan", "hp": 18000000 },
     { "zone": "Orbita Castle", "name": "Gravekeeper Golem", "one": "a Gravekeeper Golem", "hp": 7000000, "less_sure": true },
-    { "zone": "Nymphamare Castle", "name": "Coral Nagas", "one": "a Coral Naga", "hp": 1930000, "average": "a pack" },
+    { "zone": "Nymphamare Castle", "name": "Coral Nagas", "one": "a Coral Naga", "hp": 1880000, "average": "a pack" },
     { "zone": "Tenebraum Castle", "name": "Remnants", "one": "a Remnant", "hp": 2150000, "average": "the three kinds" },
     { "zone": "Tenebraum Castle", "name": "Manticore", "one": "a Manticore", "hp": 9000000, "less_sure": true },
     { "zone": "Jade Starlight Forest", "name": "Any monster", "one": "a monster", "hp": 830000, "average": "every monster, elites too" },
