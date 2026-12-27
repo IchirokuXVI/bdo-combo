@@ -39,6 +39,7 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Warrior Awakening](#warrior-awakening) | Burning Moxie, Executioner | draft, 2026-12-27 |
 | [Sorceress Succession](#sorceress-succession) | Shards of Darkness, Abyssal Vanguard | draft, 2026-12-27 |
 | [Mystic Awakening](#mystic-awakening) | Martial Spirit Shards, Prey Hunt | draft, 2026-12-27 |
+| [Dark Knight Awakening](#dark-knight-awakening) | none that matters: see Dark Knight Succession | draft, 2026-12-27 |
 
 ## Exceptions that hold in one style only
 
@@ -762,6 +763,22 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/mystic-awaken
 **Needs**: N11. N2 and N3 only if the simplification is refused.
 
 **Check**: 2802 counts 17 446 + 12 597 = 30 043%, the sum of its tooltip; 2790 counts 10 076 + 10 076 = 20 152%.
+
+## Dark Knight Awakening
+
+Status: draft, not accepted. Page: [mechanics.md](../docs/research/dark-knight-awakening/mechanics.md).
+
+**Rule**: the mark of [Dark Knight Succession](#dark-knight-succession), with the same numbers.
+
+**Simplification**: left out. No combo that we have uses a skill that marks or explodes. If one does, the rule of the Succession holds without a change.
+
+**Data to add**: none.
+
+**At the start**: nothing.
+
+**Needs**: none of its own.
+
+**Check**: combos A and B hold 0 marks and 0 explosions, so they lose nothing.
 
 ## Open questions
 

@@ -1,6 +1,6 @@
 # Dark Knight Awakening: mechanics and combos
 
-Checked: 2026-12-26. Region: NA/EU. Patch: 2026-12-24 (client 3561).
+Checked: 2026-12-27. Region: NA/EU. Patch: 2026-12-24 (client 3561).
 Tooltips: S04 and the installed client, by [`game_files_tables.py`](../../../scripts/research/game_files_tables.py).
 Numbers of ours are `computed` by [`combo_compare.mjs`](../../../scripts/research/combo_compare.mjs) with the app's code.
 How to read this page: [class-mechanics.md](../class-mechanics.md). The combos are for comparing, not for the app.
@@ -37,7 +37,7 @@ The player wrote keys; the numbers are ours, from the keys of `game-skills.json`
 **B**: 2405 Spirit Hunt III, 2401 Spirit Legacy III, 6460 Dark Nebula, 2420 Cluster of Despair, 2402 Seed of Catastrophe IV, 2414 Flow: Root of Catastrophe, 2408 Shattering Darkness III, 2413 Flow: Bombardment, 2419 Soul Snatch, 2421 Grip of Grudge, 2394 Touch of Exploitation IV, 2398 Spirit Blaze IV.
 The player wrote the names. The last one only with Black Spirit's Rage on.
 
-**Ours**, the best of the generator at 12 s, "Most damage", default Parameters: 2401 Spirit Legacy III, 6460 Dark Nebula, 2408 Shattering Darkness III, 2405 Spirit Hunt III, 2402 Seed of Catastrophe IV, 2414 Flow: Root of Catastrophe, 2413 Flow: Bombardment, 2420 Cluster of Despair, 6128 Elvia: Scorched Faith, 2419 Soul Snatch, 2421 Grip of Grudge, 2757 Shadow Strike, 2415 Blooming Black Rose, 2418 Trap of Vedir, 2401 Spirit Legacy III, 6460 Dark Nebula, 2408 Shattering Darkness III, 2402 Seed of Catastrophe IV, 2414 Flow: Root of Catastrophe, 2413 Flow: Bombardment. 12.00 s, 933 264% damage, 77 774 %/s.
+**Ours**, the best of the generator at 12 s, "Most damage", default Parameters: 2401 Spirit Legacy III, 6460 Dark Nebula, 2408 Shattering Darkness III, 2405 Spirit Hunt III, 2402 Seed of Catastrophe IV, 2414 Flow: Root of Catastrophe, 2413 Flow: Bombardment, 2420 Cluster of Despair, 6128 Elvia: Scorched Faith, 2419 Soul Snatch, 2421 Grip of Grudge, 2757 Shadow Strike, 2415 Blooming Black Rose, 2418 Trap of Vedir, 2401 Spirit Legacy III, 6460 Dark Nebula, 2408 Shattering Darkness III, 2402 Seed of Catastrophe IV, 2414 Flow: Root of Catastrophe, 2413 Flow: Bombardment. 12.00 s, 933 264% damage, 77 774 %/s (the same steps scored again on 2026-12-27).
 
 ## Differences
 
@@ -53,12 +53,23 @@ Skills whose largest use in the app is below the sum of their tooltip:
 | 6769 Flow: Dark Execution | 11 536 | 8 652 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 3088 Absolute: Kamasylvia Slash | 15 240 | 9 144 | `charge`: the tooltip lists the damage before and after a full charge; one use has one of them |
 | 3072 Absolute: Kriegsmesser Training | 8 220 | 2 055 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
-| 3092 Absolute: Nocturne | 2 217 | 0 | `our data`: no attack was read |
-| 3083 Absolute: Ravage Rake | 4 863 | 1 945 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 2398 Spirit Blaze IV | 10 516 | 5 258 | `our data`: only one of its two lines is counted |
-| 2394 Touch of Exploitation IV | 14 122 | 6 276 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 2417 Twilight Dash | 13 374 | 7 038 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 | 2390 Vediant Training V | 7 470 | 1 245 | `variant`: basic attacks |
+
+## Second look, 2026-12-27
+
+For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game's files, client 3561, by [`class_mechanics_facts.py`](../../../scripts/research/class_mechanics_facts.py) and one-off reads of the action file. "Player": what a player says, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| Imperious Command is the same passive as in Succession (2378: 515% to mark, 1029% to explode) | files | skill 2378, one number for both specs |
+| The skills that mark and explode are used with the kriegsmesser. None of combos A and B of this page has one | computed | the lists of the passive against the combos |
+| Shift+Z for attack speed is no longer needed, since W+RMB gives it | player | S196, 2025-09-24 |
+
+**C**, Borsty, S196, in keys: W+RMB, Shift+RMB, RMB, Shift+Q, Shift+LMB (held for 3 skills), Shift+E (held for 2), S+LMB, Space, Shift+F.
+
+The combos of this page scored again with the app of 2026-12-27: A 12.57 s, 56 824 %/s; B 10.64 s, 54 837 %/s; Ours 12.00 s, 77 774 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
+
+Missing: nothing that changes damage. 2394 counts 26 674% for a tooltip of 14 122% in the app: to check.
 
 ## Open questions
 

@@ -210,6 +210,7 @@ Every video, used or waiting, with its creator's channel: [`videos.md`](videos.m
 | S193 | "BDO Warrior Awakening PvE COMBO & ADDONS" | Borsty | Published 2025-09-26; read 2026-12-27 | E | https://www.youtube.com/watch?v=3psxFwVYp6w | A combo of warrior-awakening in keys. Description and transcript where there is one; footage not watched |
 | S194 | "BDO Perfected Succession Sorceress PVE Guide" | Purpale Slushii | Published 2025-09-21; read 2026-12-27 | E | https://www.youtube.com/watch?v=HHPNlB3lnXI | How shards are earned and spent, and which skills give them back. Description and transcript where there is one; footage not watched |
 | S195 | "BDO Mystic Awakening PvE COMBO & ADDONS" | Borsty | Published 2025-09-22; read 2026-12-27 | E | https://www.youtube.com/watch?v=ffa1xMu6lYY | A combo of mystic-awakening in keys. Description and transcript where there is one; footage not watched |
+| S196 | "BDO Dark Knight Awakening PvE COMBO & ADDONS (Check Description)" | Borsty | Published 2025-09-24; read 2026-12-27 | E | https://www.youtube.com/watch?v=wCorYh9zR7M | A combo of dark-knight-awakening in keys, and which speed buff is no longer needed. Description and transcript where there is one; footage not watched |
 
 ## Opened and not used
 
