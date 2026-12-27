@@ -38,6 +38,7 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Wizard Succession](#wizard-succession) | Quickened Spell, one Prime of each pair | draft, 2026-12-27 |
 | [Warrior Awakening](#warrior-awakening) | Burning Moxie, Executioner | draft, 2026-12-27 |
 | [Sorceress Succession](#sorceress-succession) | Shards of Darkness, Abyssal Vanguard | draft, 2026-12-27 |
+| [Mystic Awakening](#mystic-awakening) | Martial Spirit Shards, Prey Hunt | draft, 2026-12-27 |
 
 ## Exceptions that hold in one style only
 
@@ -68,7 +69,7 @@ A list of needs, not a design. The shared system is designed once the classes ar
 | N8 | a form: which skills it allows, what switches it, a buff while in it | Drakania A, Seraph, Nova A | |
 | N9 | a skill that repeats the damage of the one before it | Agent A, Guardian S | |
 | N10 | a pick made before the fight that changes damage | Agent S, Seraph, Witch S, Wizard S | Agent A and S |
-| N11 | what is up at the first step, and what a loop carries into its next pass | Kunoichi S, Musa S, Drakania A, Berserker S, Woosa S, Dosa A, Dark Knight S, Nova A, Wizard S, Sorceress S | all with a state |
+| N11 | what is up at the first step, and what a loop carries into its next pass | Kunoichi S, Musa S, Drakania A, Berserker S, Woosa S, Dosa A, Dark Knight S, Nova A, Wizard S, Sorceress S, Mystic A | all with a state |
 | N12 | the search tells combos apart by their state, and keeps one that is still building it | Kunoichi S, Musa S, Drakania A, Seraph, Dosa A, Nova A | all with a state |
 | N13 | the builder says why a skill does its lower damage, or cannot be used | Kunoichi S, Musa S, Drakania A, Seraph, Nova A | all; drawn and approved before it is built |
 | N14 | a skill that nothing starts from standing is not the first of a combo and does not come after a wait | Kunoichi S (3114), Ninja S, Musa S, Agent A, Agent S, Drakania A, Witch A, Maegu S, Guardian A, Guardian S, Seraph, Berserker S, Woosa S, Dosa A, Dark Knight S, Witch S, Woosa A | flows of every class |
@@ -732,6 +733,35 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/sorceress-suc
 **Needs**: N2 and N3 only if the simplification is refused; N11.
 
 **Check**: 4568 once: 10 taken, 2 hits x 5 = 10 earned. It counts 14 050%, not 14 050 / 1.4 = 10 036%.
+
+## Mystic Awakening
+
+Status: draft, not accepted. Page: [mechanics.md](../docs/research/mystic-awakening/mechanics.md).
+
+**Rule**
+
+| | |
+|---|---|
+| Shards | a counter of 0 to 30, 10 for a shard; hits fill it by 1 to 4 each |
+| With a shard | 2802 Rising Dragon + 12 597%; 2790 Sea Burial + 5038% x2; each takes 1 |
+| With 2 | 2786 Wave Orb is charged at once |
+| With 3 | 2671, 3069, 3057, 3058 do more, by an unknown amount; each takes 1 |
+| Prey Hunt (2673) | a buff of 30 s: Thunder Pound and Rage Hammer hit harder |
+
+**Simplification**
+
+| what | why it changes little |
+|---|---|
+| 2802 and 2790 always count with their shard | combo A spends 2 or 3 shards a pass and earns more than 22 pieces, with 2806 giving 30 more every 40 s |
+| the four skills that ask for 3 count plain, until question 45 is answered | they are pre-awakening skills, few in a combo |
+
+**Data to add**: the second line of 2802 and the third of 2790; a time for 2672.
+
+**At the start**: 3 shards.
+
+**Needs**: N11. N2 and N3 only if the simplification is refused.
+
+**Check**: 2802 counts 17 446 + 12 597 = 30 043%, the sum of its tooltip; 2790 counts 10 076 + 10 076 = 20 152%.
 
 ## Open questions
 

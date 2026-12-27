@@ -151,6 +151,7 @@ so each one stays here, also after its numbers are replaced. The source ids are 
 | Louisasa | <https://www.youtube.com/@louisasa219> | [BDO Succession Wizard PvE Optimized Infinite Combo V2](https://www.youtube.com/watch?v=Ux4ihAYY7OQ) (S192) | 2026-03-12 | An endless combo of wizard-succession built on the shorter cooldowns | `wizard-succession/mechanics.md` |
 | Borsty | <https://www.youtube.com/@Borstynator> | [BDO Warrior Awakening PvE COMBO & ADDONS](https://www.youtube.com/watch?v=3psxFwVYp6w) (S193) | 2025-09-26 | A combo of warrior-awakening in keys | `warrior-awakening/mechanics.md` |
 | Purpale Slushii | <https://www.youtube.com/@purpaleslushii> | [BDO Perfected Succession Sorceress PVE Guide](https://www.youtube.com/watch?v=HHPNlB3lnXI) (S194) | 2025-09-21 | How shards are earned and spent, and which skills give them back | `sorceress-succession/mechanics.md` |
+| Borsty | <https://www.youtube.com/@Borstynator> | [BDO Mystic Awakening PvE COMBO & ADDONS](https://www.youtube.com/watch?v=ffa1xMu6lYY) (S195) | 2025-09-22 | A combo of mystic-awakening in keys | `mystic-awakening/mechanics.md` |
 
 ## To analyze
 
