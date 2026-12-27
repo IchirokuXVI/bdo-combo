@@ -169,6 +169,7 @@ so each one stays here, also after its numbers are replaced. The source ids are 
 | Kingkai | <https://www.youtube.com/@KINGKAI102> | [BDO | Drakania Succession Quick PVE Combo And Addons](https://www.youtube.com/watch?v=KIIZgcs0cvw) (S210) | 2025-06-01 | No text and no transcript: chapters on how the ions are built before the fight, and an endless combo | `drakania-succession/mechanics.md` |
 | Borsty | <https://www.youtube.com/@Borstynator> | [BDO Mystic Succ PvE COMBO & ADDONS](https://www.youtube.com/watch?v=t9ZyJWUIpFw) (S211) | 2025-09-22 | A combo of mystic-succession in keys | `mystic-succession/mechanics.md` |
 | Kthulupwns85 | <https://www.youtube.com/@Kthulupwns85> | [Awakening Ninja PvE Guide September 2026](https://www.youtube.com/watch?v=_oL0opA-W50) (S212) | 2026-09-17 | Which skills give speed and AP in ninja-awakening. The combo itself is only shown, not said | `ninja-awakening/mechanics.md` |
+| Borsty | <https://www.youtube.com/@Borstynator> | [BDO Warrior Succ PvE COMBO & ADDONS](https://www.youtube.com/watch?v=_LPc-pq6tjU) (S213) | 2025-09-26 | A combo of warrior-succession in keys | `warrior-succession/mechanics.md` |
 
 ## To analyze
 

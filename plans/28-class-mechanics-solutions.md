@@ -121,6 +121,7 @@ The first pass of the night of 2026-12-27, one row for each spec, in the order i
 | Mystic Succession | partly | files, S211 | how many skills it takes to have 3 shards (questions 19 and 21): it decides how many of the three strong skills in a pass are strong. The best gain of this night for one short test. |
 | Archer | done | files, S111 | nothing that changes a normal combo. |
 | Ninja Awakening | done | files, S212 | the combo of the video of 2026-09-17, in frames. 2094 counts 25 304% in the app, which is the charged line without its second part (40 454% by the tooltip). |
+| Warrior Succession | done | files, S213 | nothing. |
 
 ## The first six
 

@@ -58,6 +58,7 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Mystic Succession](#mystic-succession) | Martial Spirit Shards | draft, 2026-12-27 |
 | [Archer](#archer) | Watcher, Breath of the Spirit | draft, 2026-12-27 |
 | [Ninja Awakening](#ninja-awakening) | Asura, stances | draft, 2026-12-27 |
+| [Warrior Succession](#warrior-succession) | none that matters: Warrior's Spirit is always on | draft, 2026-12-27 |
 
 ## Exceptions that hold in one style only
 
@@ -1192,6 +1193,22 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/ninja-awakeni
 **Needs**: none of its own.
 
 **Check**: no combo of the page changes.
+
+## Warrior Succession
+
+Status: draft, not accepted. Page: [mechanics.md](../docs/research/warrior-succession/mechanics.md).
+
+**Rule**: Warrior's Spirit (4062) adds 3032% to Slash, Prime: Forward Slash and Deep Ground Slash, always.
+
+**Simplification**: it is part of those skills. Already so in the app.
+
+**Data to add**: none.
+
+**At the start**: nothing.
+
+**Needs**: none.
+
+**Check**: Prime: Forward Slash 5049 + 3032 = 8081%, as the app counts.
 
 ## Open questions
 
