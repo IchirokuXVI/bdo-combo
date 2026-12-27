@@ -103,6 +103,7 @@ The first pass of the night of 2026-12-27, one row for each spec, in the order i
 | Sorceress Succession | done | files, S194 | the damage of 4603 and 4840 with a shard. In our data 4604, 4840 and 1209 have no time or count nothing, and 4579, 4593, 4576, 4572 and 1356 differ from their tooltip: to check. |
 | Mystic Awakening | done | files, S195 | what 2671, 3069, 3057 and 3058 do with 3 shards (question 45). 2672 has no time in our data. |
 | Dark Knight Awakening | done | files, S196 | nothing that changes damage. 2394 counts 26 674% for a tooltip of 14 122% in the app: to check. |
+| Deadeye | done | files, S197 | how much magic Overcharge needs (its tooltip gives no number), and which ammo each figure of our data is for: 63 096% against 10 033% for Bulletstorm shows that lines of several versions are added together. |
 
 ## The first six
 
