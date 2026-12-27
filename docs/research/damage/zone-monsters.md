@@ -11,7 +11,7 @@ row says otherwise. How the files are opened:
 The HP read from footage is also data the app reads:
 [`monster-hp.json`](monster-hp.json). Change both together. Not in it yet: the single
 Coral Nagas and Aetherion Castle, found 2026-12-27, which wait for the choice of a whole pack
-([decision 0077](../../../specs/decisions/0077-whole-pack-in-the-generator.md), proposed).
+([decision 0077](../../../specs/decisions/0077-whole-pack-in-the-generator.md), not built yet).
 
 ## Result
 

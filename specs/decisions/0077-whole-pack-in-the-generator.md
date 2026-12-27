@@ -1,9 +1,9 @@
 # 0077: "When a monster dies" counts the whole pack
 
-Status: proposed
+Status: accepted
 Date: 2026-12-27
-Decided by: project owner (points 1 to 3, in chat, 2026-12-27); the agent wrote
-the record, which waits for the owner to accept it
+Decided by: project owner (points 1 to 3, in chat); the agent proposed the
+points marked "agent", and the owner accepted the whole record on 2026-12-27
 
 ## Context
 
@@ -23,7 +23,11 @@ of its monsters says little: the pack is dead when the toughest one is.
 2. **The damage it needs** is the HP of the toughest monster of the pack, plus
    about 10%. The extra is there because the HP is an estimate and because the
    player can miss attacks.
-3. **Bosses and other monsters** can be shown apart in the same list.
+3. **Bosses and other monsters** can be shown apart in the same list. They get
+   the 10% too, for the same reasons (agent).
+4. **When only the average of a pack is known**, as in most zones, the damage is
+   that average plus 10%, until the HP of the toughest monster is measured
+   (agent). It may fall short of the toughest one.
 
 Worked example, Nymphamaré Castle (`computed`):
 
@@ -38,7 +42,7 @@ Worked example, Nymphamaré Castle (`computed`):
 
 - One choice for each monster of a pack: the toughest decides when the pack is
   dead, so the others are never the useful choice.
-- The average HP of a pack, as `monster-hp.json` has now: the toughest monster
+- The average HP of a pack where the toughest is known: the toughest monster
   would still be alive.
 - The HP with nothing added: a missed attack, or an HP read a little low, would
   leave it alive.
@@ -54,9 +58,3 @@ Worked example, Nymphamaré Castle (`computed`):
   (the name of the chosen monster is kept in the browser) change with it.
 - A new recording should show the HP of each kind in a pack, not only the
   average.
-
-## Open questions
-
-- Most zones have only the average of a pack, so the HP of the toughest is not
-  known. Is the average plus 10% used there until it is measured?
-- Do bosses and other monsters shown apart get the 10% too?
