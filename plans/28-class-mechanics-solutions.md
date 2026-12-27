@@ -85,6 +85,7 @@ The first pass of the night of 2026-12-27, one row for each spec, in the order i
 | Agent Awakening | done | S71, S157, S158, S159, files | whether the level goes up once for each hit or once for each skill (9164 hits twice), which only moves the start by one skill; what Piercing Round is worth, see Agent Succession. |
 | Agent Succession | done | S71, S160, S161, S162, files | why a hit of the hexround was the same with and without All AP +30 in the owner's test; what Piercing Round's monster DP -25 is worth beside Death Ring's. |
 | Drakania Awakening | done | S71, S145, S163, S164, files | why 7048 counts twice the damage of the sheet; how many hits of 7040 reach one enemy (question 41). |
+| Witch Awakening | done | S71, S166, S167, S168, files | how often a Keeper's own attacks come: 2206 with each Voltaic Pulse by the sheet, the others unknown. |
 
 ## The first six
 

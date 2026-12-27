@@ -180,6 +180,9 @@ Every video, used or waiting, with its creator's channel: [`videos.md`](videos.m
 | S163 | "Awakening Drakania PvE Guide September 2026" | Kthulupwns85 | Published 2026-09-17; read 2026-12-27 | E | https://www.youtube.com/watch?v=xAFODRawnPI | A combo of drakania-awakening and which form it starts in. Description and transcript where there is one; footage not watched |
 | S164 | "BDO | Drakania Awakening Skill Buff | Quick PVE Combo and movement." | Kingkai | Published 2025-09-04; read 2026-12-27 | E | https://www.youtube.com/watch?v=GZt4DdOwgPg | The two halves of a combo of drakania-awakening, one for each form. Description and transcript where there is one; footage not watched |
 | S165 | "| BDO | Awakening Drakania PVE Combo | JULY 2026 |" | Mister Z | Published 2026-07-25; read 2026-12-27 | E | https://www.youtube.com/watch?v=0jb2qFbLUgU | Nothing that could be read: the combo is only in the picture. Description and transcript where there is one; footage not watched |
+| S166 | "Awakening Witch PVE Guide in 2026" | Lacrimabulum | Published 2026-08-22; read 2026-12-27 | E | https://www.youtube.com/watch?v=c_HKFEO-ves | The order of worth of the skills of witch-awakening, measured by the player, and how each is cut. Description and transcript where there is one; footage not watched |
+| S167 | "a PvE combo of witch-awakening" | bdo31 | Published 2025-04-03; read 2026-12-27 | E | https://www.youtube.com/watch?v=pjjwkuQo05I | A short combo of witch-awakening in keys. Description and transcript where there is one; footage not watched |
+| S168 | "BDO Witch Awakening PVE Combo UPDATED NEW August 2026" | Gaming With Bubbles | Published 2026-09-12; read 2026-12-27 | E | https://www.youtube.com/watch?v=7sNaR7HJFhk | A loop of witch-awakening. Description and transcript where there is one; footage not watched |
 
 ## Opened and not used
 

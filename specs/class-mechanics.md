@@ -22,6 +22,7 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Agent Awakening](#agent-awakening) | Soul Snatch; Blink; Piercing or Explosive Round | draft, 2026-12-27 |
 | [Agent Succession](#agent-succession) | Gannicus's Gambit; Hexround Reaper; Piercing or Explosive Round | draft, 2026-12-27 |
 | [Drakania Awakening](#drakania-awakening) | Hexeblood and Dragonblood | draft, 2026-12-27 |
+| [Witch Awakening](#witch-awakening) | Keepers Gorr and Tett | draft, 2026-12-27 |
 
 ## Exceptions that hold in one style only
 
@@ -55,11 +56,11 @@ A list of needs, not a design. The shared system is designed once the classes ar
 | N11 | what is up at the first step, and what a loop carries into its next pass | Kunoichi S, Musa S, Drakania A | all with a state |
 | N12 | the search tells combos apart by their state, and keeps one that is still building it | Kunoichi S, Musa S, Drakania A | all with a state |
 | N13 | the builder says why a skill does its lower damage, or cannot be used | Kunoichi S, Musa S, Drakania A | all; drawn and approved before it is built |
-| N14 | a skill that nothing starts from standing is not the first of a combo and does not come after a wait | Kunoichi S (3114), Ninja S, Musa S, Agent A, Agent S, Drakania A | flows of every class |
+| N14 | a skill that nothing starts from standing is not the first of a combo and does not come after a wait | Kunoichi S (3114), Ninja S, Musa S, Agent A, Agent S, Drakania A, Witch A | flows of every class |
 | N15 | a movement skill with no damage as a step: its time, which skills it can cut short and after how many hits, and which follow it | Kunoichi S (920) | most classes |
 | N16 | a skill cannot follow another while a skill with the same keys is looked at first and can be used: that one comes out. On cooldown it still does when the game lets it be used then (N4). Not when the player has locked it | Kunoichi S (4643 and 3114), Ninja S | every class: the client has the order for each piece |
 | N17 | a class and spec can leave a skill out of one style, in generated combos and in suggestions, while the other styles use it | Kunoichi S (4976 in Low APM) | unknown |
-| N18 | a skill that is tapped or held: the ways out of both, so a combo holds it only as long as it needs ([decision 0057](decisions/0057-scoring-a-class-from-the-game-files.md), point 2). On the Timeline its number of hits shows how long to hold | Kunoichi S (3123), Agent A, Drakania A | every class |
+| N18 | a skill that is tapped or held: the ways out of both, so a combo holds it only as long as it needs ([decision 0057](decisions/0057-scoring-a-class-from-the-game-files.md), point 2). On the Timeline its number of hits shows how long to hold | Kunoichi S (3123), Agent A, Drakania A, Witch A | every class |
 
 **N4, which skills.** The game's skill table says which skills can be used on cooldown
 (`usable_in_cooldown`, read by `game_files_tables.py`, not in `game-skills.json` yet). It
@@ -305,6 +306,32 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/drakania-awak
 **Needs**: N8, N11, N12, N13, N14, N18.
 
 **Check**, by hand, the forms of combo B: 7024 D, 7036 D, 7031 D, 7028 D, 7041 D, 7040 D, 7034 D, 7048 to H, 7019 H, 7013 H, 7002 H, 6996 H, 7008 H, 7014 H, 7063 H, 7020 to D, 6983, 7046: no break. A: 7024 D, 7036 D, 7019 to H, 7013, 7002, 6996, 7008, 7014 H, 7063 H, 7020 to D, 7040 D: no break. C: 7036, 7031, 7040, 7034 D, 7048 to H, 7013, 7008, 7019, 6996, 7014, 7063 H, 7020 to D, 7031, 7028, 7024, 7041, 7040, 7034 D, 7019 to H, 6996, 7014 H: no break. 7013 right after 7024 is refused.
+
+## Witch Awakening
+
+Status: draft, not accepted. Page: [mechanics.md](../docs/research/witch-awakening/mechanics.md).
+
+**Rule**
+
+| | |
+|---|---|
+| Keeper | one of two, 1 hour, 6 s to call. With either out, 2189 has its stronger hits. The other four skills always use them |
+| Keeper's own attack | with Tett out, 2196 brings 2136% x3 (the player's sheet and the files). Not counted until a test shows how often |
+
+**Simplification**
+
+| what | why it changes little |
+|---|---|
+| a Keeper is always out | nobody plays without one, and it lasts an hour. This is what the app counts today, so nothing has to be built |
+| the Keeper's own attacks are left out | 6408% at each Voltaic Pulse is about 4% of combo A's damage before critical hits |
+
+**Data to add**: none now; 2206 later as extra hits of 2196.
+
+**At the start**: a Keeper is out.
+
+**Needs**: N14, N18 (2189 and 2199 held).
+
+**Check**: 2182 is 7714 x 3 + 2652 x 2 = 28 446%, and 2192 is 8283 x 2 + 2563 x 4 = 26 818%: both the figure of the player's sheet and of the app.
 
 ## Open questions
 
