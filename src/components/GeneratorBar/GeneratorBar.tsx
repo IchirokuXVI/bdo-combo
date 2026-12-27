@@ -30,7 +30,7 @@ export type GeneratorBarProps = {
   endHelp: string
   /** Why a way to end cannot be used. */
   endReasons: Partial<Record<EndKind, string>>
-  /** The names of the monsters of the zone. */
+  /** The names of the monsters of the zone, "Whole pack" first where they come in one. */
   monsters: readonly string[]
   /** "2 excluded, 1 of 3 picked". */
   skills: string

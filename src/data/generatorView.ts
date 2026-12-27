@@ -8,7 +8,7 @@ import { LONGEST, LONGEST_LOOP, type End, type Generated, type NoCombo, type Sty
 import { listed, seconds, wholeNumber } from './format.ts'
 import type { GameChoice } from './gameSkills.ts'
 import type { EndKind, EndSetting, StartFrom } from './generatorKept.ts'
-import { monstersOf, needsBlessing, type Monster } from './monsters.ts'
+import { damageNeeded, EXTRA, monstersOf, needsBlessing, type Monster } from './monsters.ts'
 import { statRows, typedNumber, zoneOf, type Parameters } from './parameters.ts'
 
 /** The styles, as listed, each with what it does. */
@@ -90,13 +90,14 @@ export function endView(setting: EndSetting, parameters: Parameters, loop: boole
   const base = { kind, reasons, monsters }
   if (kind === 'monster') {
     const monster = monsters.find(({ name }) => name === setting.monster) ?? monsters[0]
-    const { average, hp, less_sure } = monster
-    const about = `about ${millions(hp)} HP`
+    const { average, toughest, less_sure } = monster
+    const hitPoints = damageNeeded(monster)
+    const hp = toughest ? 'HP of the toughest' : average ? `Average HP of ${average}` : 'HP'
     return {
       ...base,
       monster,
-      help: `${monster.zone}. ${average ? `Average of ${average}, ${about}` : capital(about)}, from public videos${less_sure ? ', less sure' : ''}.`,
-      end: { kind: 'damage', hitPoints: hp },
+      help: `${monster.zone}. ${hp} plus ${EXTRA}%: about ${millions(hitPoints)}. From videos${less_sure ? ', less sure' : ''}.`,
+      end: { kind: 'damage', hitPoints },
       text: `until ${monster.one} dies`,
     }
   }

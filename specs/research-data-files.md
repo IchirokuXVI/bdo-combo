@@ -245,20 +245,27 @@ has the same numbers there.
 ## monster-hp.json
 
 For "When a monster dies" of the combo generator
-([decision 0064](decisions/0064-suggestions-and-the-combo-generator.md), point 3).
+([decision 0064](decisions/0064-suggestions-and-the-combo-generator.md), point 3, and
+[decision 0077](decisions/0077-whole-pack-in-the-generator.md)).
 Typed by hand from the table "From the analyzer" of
 [zone-monsters.md](../docs/research/damage/zone-monsters.md), which says how each
 HP was read and how sure it is. A range there is its middle here. The app reads it
-in `src/data/monsters.ts`.
+in `src/data/monsters.ts`, which adds the 10% of decision 0077: the HP here is the
+one measured.
 
 | field | required | values |
 |---|---|---|
-| `monsters` | yes | `zone` (its name in `parameters.json`), `name` (as listed), `one` (one of them, in a sentence: "a Sinner"), `hp` |
-| `average` | when several monsters share the HP | what it is the average of: "a pack", "both" |
+| `monsters` | yes | a pack or one other monster each: `zone` (its name in `parameters.json`) and `hp`, with the fields below |
+| `pack` | for a pack | `true`: monsters that always come together. The app lists it as "Whole pack". One for each zone, before its other monsters |
+| `name`, `one` | for all but a pack | as listed, and in a sentence: "Manticore", "a Manticore" |
+| `toughest` | for a pack whose toughest monster is known | the name of that monster: `hp` is its HP |
+| `average` | when several monsters share the HP, and for every pack with no `toughest` | what `hp` is the average of: "the pack", "both", "everything" |
 | `less_sure` | no | `true` when the research says so |
 | `blessing` | yes | the zones that need a blessing no figure counts. Their monsters are left out: the time would be about 4 times too long |
 
 `research_data.py` checks its shape and that every zone is in `parameters.json`.
+
+An average of everything in a zone, elites or towers too, is not a pack.
 
 ## addon-skills.json
 

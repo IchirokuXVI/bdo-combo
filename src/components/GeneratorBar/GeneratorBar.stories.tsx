@@ -18,7 +18,7 @@ function Controlled(props: GeneratorBarProps) {
   )
 }
 
-const end = { kind: 'time', seconds: '10', pass: '40', damage: '2,000,000', monster: 'Sinners' } as const
+const end = { kind: 'time', seconds: '10', pass: '40', damage: '2,000,000', monster: 'Whole pack' } as const
 
 const meta = preview.meta({
   component: GeneratorBar,
@@ -30,7 +30,7 @@ const meta = preview.meta({
     builder: { text: '10 skills, 3.84 s' },
     endHelp: 'At most 30 s, with the skills it starts from.',
     endReasons: {},
-    monsters: ['Sinners', 'Priest of the End'],
+    monsters: ['Whole pack', 'Priest of the End'],
     skills: '2 excluded, 1 of 3 picked',
     onSkills: fn(),
     said: READY,
@@ -63,6 +63,20 @@ export const Ready = meta.story({
     await expect(args.onSkills).toHaveBeenCalled()
     await userEvent.click(canvas.getByRole('button', { name: 'Generate combo' }))
     await expect(args.onGenerate).toHaveBeenCalled()
+  },
+})
+
+/** Decision 0077: the monsters of a pack are one choice, before the boss. */
+export const WholePack = meta.story({
+  args: {
+    value: {
+      style: 'most-damage',
+      start: 'nothing',
+      end: { ...end, kind: 'monster' },
+      loop: false,
+      noHits: false,
+    },
+    endHelp: 'Magaia Temple. Average HP of the pack plus 10%: about 2.73 million. From videos.',
   },
 })
 

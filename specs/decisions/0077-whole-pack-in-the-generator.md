@@ -49,12 +49,10 @@ Worked example, Nymphamaré Castle (`computed`):
 
 ## Consequences
 
-- Not built. Until it is, `monster-hp.json` keeps its shape and one average for
-  a pack.
-- When it is built: `monster-hp.json` needs to say which entries are a pack and
-  the HP of its toughest monster;
+- Built on 2026-12-27. `monster-hp.json` says which entries are a pack and
+  whether its HP is that of its toughest monster or an average;
   [research-data-files.md](../research-data-files.md),
   [app-screens.md](../app-screens.md) and [saved-data.md](../saved-data.md)
-  (the name of the chosen monster is kept in the browser) change with it.
+  (the name of the chosen monster is kept in the browser) changed with it.
 - A new recording should show the HP of each kind in a pack, not only the
   average.

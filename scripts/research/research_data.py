@@ -442,12 +442,20 @@ def monster_hp_problems():
     zones = {z['name'] for z in _load(os.path.join(RESEARCH, 'damage', 'parameters.json'))['zones']}
     seen = set()
     for m in f['monsters']:
-        where = f"{at}: {m['zone']}, {m['name']}"
-        if not m.get('one') or not m['hp'] > 0:
-            out.append(f'{where}: needs one, and an hp over 0')
-        if (m['zone'], m['name']) in seen:
+        pack, name = m.get('pack'), m.get('name', 'whole pack')
+        where = f"{at}: {m['zone']}, {name}"
+        if not m['hp'] > 0:
+            out.append(f'{where}: needs an hp over 0')
+        if pack:
+            if 'name' in m or 'one' in m or bool(m.get('toughest')) == bool(m.get('average')):
+                out.append(f'{where}: a pack has toughest or average, and no name nor one')
+            if any(zone == m['zone'] for zone, _ in seen):
+                out.append(f'{where}: a zone has one pack, before its other monsters')
+        elif not m.get('name') or not m.get('one') or 'toughest' in m:
+            out.append(f'{where}: a monster has name and one, and no toughest')
+        if (m['zone'], name) in seen:
             out.append(f'{where}: there twice')
-        seen.add((m['zone'], m['name']))
+        seen.add((m['zone'], name))
     measured = {zone for zone, _ in seen}
     out += [f'{at}: {z}: not a zone of damage/parameters.json'
             for z in sorted((measured | set(f['blessing'])) - zones)]
