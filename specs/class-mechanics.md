@@ -42,7 +42,6 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Deadeye](#deadeye) | ammo, Switch 'N Load, Gunslinger's Standoff, Overcharge | draft, 2026-12-27 |
 | [Shai](#shai) | Go! out of One-Two-Three | draft, 2026-12-27 |
 | [Sorceress Awakening](#sorceress-awakening) | Shards of Darkness, Grim Reaper, Blades of Darkness | draft, 2026-12-27 |
-| [Wizard Awakening](#wizard-awakening) | Keepers Marg and Arne | draft, 2026-12-27 |
 | [Maegu Awakening](#maegu-awakening) | Spiritforged, Twirling Crane | draft, 2026-12-27 |
 | [Striker Succession](#striker-succession) | Martial Spirit Shards, Prey Hunt | draft, 2026-12-27 |
 | [Wukong](#wukong) | Fighting Buddha, final versions, hair | draft, 2026-12-27 |
@@ -67,6 +66,7 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Striker Awakening](#striker-awakening) | Martial Spirit Shards, Prey Hunt, Echo Spirit | draft, 2026-12-27 |
 | [Mystic Awakening](#mystic-awakening) | Martial Spirit Shards, Prey Hunt | draft, 2026-12-27 |
 | [Ranger Awakening](#ranger-awakening) | Seed of Nature | draft, 2026-12-27 |
+| [Wizard Awakening](#wizard-awakening) | Keepers Marg and Arne | draft, 2026-12-27 |
 
 ## Exceptions that hold in one style only
 
@@ -861,22 +861,6 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/sorceress-awa
 
 **Check**: 1796 with its charge: 18 040 + 3 x 10 607 = 49 861%, its tooltip.
 
-## Wizard Awakening
-
-Status: draft, not accepted. Page: [mechanics.md](../docs/research/wizard-awakening/mechanics.md).
-
-**Rule**: a keeper is always out. 2242 Hellfire does 2380% x4 and not x2, 2235 Cataclysm x3 and not x2, 2245 Bolide of Destruction 846% x3 more, and 2228 Aqua Jail explodes with its strong form.
-
-**Simplification**: only the strong forms exist for the app. Which keeper is out does not matter.
-
-**Data to correct**: 2242, 2235 and 2228 count the strong form **and** the plain one today; only the strong one is right.
-
-**At the start**: a keeper is out.
-
-**Needs**: N10, if the plain form should ever be shown; else none.
-
-**Check**: the effect of Hellfire counts 4 x 2380 = 9520%, not 6 x 2380 = 14 280%.
-
 ## Maegu Awakening
 
 Status: draft, not accepted. Page: [mechanics.md](../docs/research/maegu-awakening/mechanics.md).
@@ -1400,6 +1384,22 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/ranger-awaken
 **Needs**: N2 only if question 25 says that each of the six makes it attack.
 
 **Check**: 1897 then Wind Blade: 3092 x 2 x 2 = 12 368% from the seed, once.
+
+## Wizard Awakening
+
+Status: draft, not accepted. Page: [mechanics.md](../docs/research/wizard-awakening/mechanics.md).
+
+**Rule**: a keeper is always out. 2242 Hellfire does 2380% x4 and not x2, 2235 Cataclysm x3 and not x2, 2245 Bolide of Destruction 846% x3 more, and 2228 Aqua Jail explodes with its strong form.
+
+**Simplification**: only the strong forms exist for the app. Which keeper is out does not matter.
+
+**Data to add**: none for 2242 and 2235: the app counts their strong form alone. 2228 is to be compared hit by hit.
+
+**At the start**: a keeper is out.
+
+**Needs**: N10, if the plain form should ever be shown; else none.
+
+**Check**: the effect of Hellfire counts 4 x 2380 = 9520%, and the app has it so.
 
 ## Open questions
 

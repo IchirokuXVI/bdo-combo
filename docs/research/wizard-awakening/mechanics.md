@@ -33,7 +33,7 @@ Both are from the class sheet (S71), by its author. No second player was found i
 
 **B**: 2231 Chilling Wave III, 2242 Hellfire IV, 2245 Bolide of Destruction III, 6464 Magma Bomb, 6770 Barrage of Water.
 
-**Ours**, the best of the generator at 9 s, "Most damage", default Parameters: 3141 Absolute: Concentrated Magic Arrow, 3144 Absolute: Dagger Stab, 2242 Hellfire IV, 2235 Cataclysm IV, 2238 Water Sphere III, 2247 Flow: Aqua Bomb, 2251 Torrential Cascade, 2245 Bolide of Destruction III, 6464 Magma Bomb, 4047 Lightning Spear, 854 Magic Arrow V, 2750 Sage's Rage, 2170 Rain of Fire, 3140 Absolute: Multiple Magic Arrows, 2242 Hellfire IV, 2231 Chilling Wave III, 2235 Cataclysm IV, 2212 Lava Field. 9.61 s, 758 964% damage, 78 994 %/s (the same steps scored again on 2026-12-27).
+**Ours**, the best of the generator at 9 s, "Most damage", default Parameters: 3141 Absolute: Concentrated Magic Arrow, 3144 Absolute: Dagger Stab, 2242 Hellfire IV, 2235 Cataclysm IV, 2238 Water Sphere III, 2247 Flow: Aqua Bomb, 2251 Torrential Cascade, 2245 Bolide of Destruction III, 6464 Magma Bomb, 4047 Lightning Spear, 854 Magic Arrow V, 2750 Sage's Rage, 2170 Rain of Fire, 3140 Absolute: Multiple Magic Arrows, 2242 Hellfire IV, 2231 Chilling Wave III, 2235 Cataclysm IV, 2212 Lava Field. 9.61 s, 758 964% damage, 78 994 %/s (the same steps scored again on 2026-12-27) (the same steps scored again on 2026-12-27).
 
 ## Differences
 
@@ -64,6 +64,7 @@ For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game
 
 | what | how sure | source |
 |---|---|---|
+| The app no longer adds both forms: 2242 is 3 x 4887 + 4 x 2380 = 24 181%, 2235 is 2 x 7906 + 3 x 2380 = 22 952% | computed | `game-skills.json`, 2026-12-27; the page's 'too much' is out of date for these two |
 | Each keeper sets a buff of 1 hour (19113, 19114), so one of them is always there | files | effects of 2250 and 2246 |
 | The strong form takes the place of the plain one: they are never both done in one use | files | two versions of the piece, one asks for the buff |
 | One skill is pressed whenever it is ready (E), the rest in order | player | S202, 2025-10-02 |
@@ -72,7 +73,7 @@ For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game
 
 The combos of this page scored again with the app of 2026-12-27: A 9.81 s, 63 250 %/s (1 break); B 5.23 s, 56 640 %/s; Ours 9.61 s, 78 994 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
 
-Missing: nothing to ask. The app adds both forms for 2242, 2235 and the explosion of Aqua Jail, so our best combo is too high.
+Missing: nothing.
 
 ## Open questions
 

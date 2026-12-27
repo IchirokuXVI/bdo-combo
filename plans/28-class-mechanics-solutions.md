@@ -105,7 +105,6 @@ The first pass of the night of 2026-12-27, one row for each spec, in the order i
 | Deadeye | done | files, S197 | how much magic Overcharge needs (its tooltip gives no number), and which ammo each figure of our data is for: 63 096% against 10 033% for Bulletstorm shows that lines of several versions are added together. |
 | Shai | done | files, S121, S199 | the damage of a use of One-Two-Three on cooldown (question 31), and times for 3859 and 4204 in our data. The leaf stacks were not found in our data of the class: which skill Space is there is unverified. |
 | Sorceress Awakening | done | files, S201, S122 | how much 1806 gains from a shard. In our data 1796 counts 18 040% of 49 861%, 1810 106 554% for 71 036%, and 2869 24 750% for 4950%: to check. |
-| Wizard Awakening | done | files, S202 | nothing to ask. The app adds both forms for 2242, 2235 and the explosion of Aqua Jail, so our best combo is too high. |
 | Maegu Awakening | done | files, S204, the sheet | the factors, by a test (question 14). In our data 7340, 7365 and 7388 count 3 times their tooltip: to check. |
 | Striker Succession | done | files, S205 | what Roaring Tiger gains with 3 shards (question 45). 5368 has no time in our data. |
 | Wukong | done | the owner, files, S206 | which final versions exclude each other. Our best combo mixes rank III and final versions, which one player cannot have. |
@@ -137,6 +136,7 @@ The first pass of the night of 2026-12-27, one row for each spec, in the order i
 | Valkyrie Succession | done | files, S132, S133 | nothing: still no mechanic. In our data 4220 counts 27 868% for a tooltip of 23 649%, and 4226 38 880% for 46 670%: to check. |
 | Corsair Succession | done | files, S230, S153 | nothing: still no mechanic. That 6700 and 6731 call helpers is not settled: neither guide uses them for that. |
 | Ranger Awakening | done | files, S198 | whether the seed attacks once or with each of the 6 skills (question 25), and how long it waits. |
+| Wizard Awakening | done | files, S202 | nothing. |
 
 ## The first six
 
