@@ -87,6 +87,24 @@ The combos of this page scored again with the app of 2026-12-27: A 9.59 s, 74 34
 
 Missing: what Heuklang's 933% is worth against her own figures: the attack value of a helper is not in what we read (question 47).
 
+## Third look, 2026-12-27
+
+The class sheets with their formulas and notes (S71), the official patch notes (S231), BDO Class Hub (S232) and guides. "Sheet" and "player" are claims of
+players, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| 2555 Echo with the Dragon is used twice: 32 302%, where the app has one use. Also for its add-ons while it is on cooldown | files; player | [class-data-figures.md](../class-data-figures.md); S232 |
+| 1926 Legendary Beast Dance has further attacks: 52 042%, app 17 944% | files | the same page |
+| The resonance lasts 1 hour, so the choice is made once | tooltip; player | S232 |
+| Core: Skybound Stab, Ascension, Allround Spinner, Soaring Strike, with Echo as often as it is ready; opener Moonlight Strike into Flow: Full Moon | player | S240, 2025-05-02, before later changes |
+| Heuklang's skills changed on 2026-03-12. A larger change of the class is only on the Global Lab so far | official; player | S231; video 4Top4onCIYc, 2026-12-24 |
+| A Korean guide of 2026-11-15 has no speech and no written combo | nothing found | video b9Fq4N_Zo64 |
+
+**In the app**: right, but for Heuklang's hits and the second attacks. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+
+Still missing: how big one of Heuklang's hits is here. In Succession players count 4 to 5% of a combo.
+
 ## Open questions
 
 - What 933% of his is worth against her own figures: he may use another attack value.

@@ -81,6 +81,9 @@ because of a state. That is what most rows below come down to.
 | Corsair Awakening | Helpers that attack once | partly | the data: a fixed part of the skill | 3924 or 5264% (tooltips, S71) |
 |  | Cannoneer Duo | no | N1, N5 | 22 152% in about 25 s for one call |
 |  | Secret weapon, one kind at a time | no | N7, or an average | S267 |
+| Tamer Awakening | The beast's resonance | yes | nothing | always the Dragon |
+|  | Heuklang attacks with her | partly | the data: a fixed part of each skill | small: see Tamer Succession |
+|  | Echo twice | no | N21 | 32 302% (files) |
 <!-- rows -->
 
 ## What is missing, the most asked for first

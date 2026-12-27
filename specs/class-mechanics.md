@@ -1096,7 +1096,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/tamer-awakeni
 
 **At the start**: the Dragon and Heuklang.
 
-**Needs**: N11.
+**Needs**: N11, N21.
 
 **Check**: Allround Spinner: 3 hits and a last of x2 = 5 x 933 = 4665% more.
 

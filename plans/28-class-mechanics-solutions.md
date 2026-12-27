@@ -118,7 +118,7 @@ mechanic (plan 25 lists 7, not 8) still have none. Figures to put right are in
 | Corsair Awakening | third look | the owner, files, S214, S231, S232, S234, S239, S267 | whether calling the Duo again gives more shots (question 46). By S234 a call moves it, which speaks against it. |
 | Sage Succession | done | files, S215 | whether Form Recall is used many times in its 5 s; the guide S215 does not do it. |
 | Maehwa Awakening | done | files, S143 | nothing. The page says that 2063 counts 0; it counts 36 492% now, the charged line. |
-| Tamer Awakening | done | files, S129 | what Heuklang's 933% is worth against her own figures: the attack value of a helper is not in what we read (question 47). |
+| Tamer Awakening | third look | files, S129, S231, S232, S240, S241 | how big one of Heuklang's hits is here. In Succession players count 4 to 5% of a combo. |
 | Nova Succession | third look | files, the sheet, S200, S222, S231, S232 | nothing that keeps it from being built. |
 | Tamer Succession | done | files, S216 | what Heuklang's 1219% is worth (question 47). |
 | Mystic Awakening | third look | files, S195, S224, S231, S232, S238, S255, S256 | the shard version of four pre-awakening skills (question 45). Since no player uses them in Awakening, it matters little here. |
