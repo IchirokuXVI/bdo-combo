@@ -95,6 +95,26 @@ The combos of this page scored again with the app of 2026-12-27: A 8.76 s, 44 24
 
 Missing: the pieces of each skill, one by one; and whether Crouching Wolf leaves enough for the next spender (question 48).
 
+## Third look, 2026-12-27
+
+The class sheets with their formulas and notes (S71), the official patch notes (S231), BDO Class Hub (S232) and guides. "Sheet" and "player" are claims of
+players, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| With full shards 5404 Roaring Tiger 13 556% x2, 5408 Wave Orb 17 137% x2, 5406 Rage Hammer 14 081% x2 | tooltip; sheet; official | S71, by Doll and McPero; the same lines in S231 (2025-04-03, lower then) |
+| 5408 has the effect also when it is charged by holding, without shards. So it always counts in full | official | S231, 2025-04-03 |
+| Soul Basher and Tornado Kick together fill 3 shards for Roaring Tiger | player | S232 |
+| Raging Wolf gives 3 shards at once, every minute | official | S231 |
+| Hidden Claw cannot be used on cooldown any more, and Thunder Pound has 5 s for 3 s | official | S231, 2026-05-21 |
+| Nothing on whether Roaring Tiger right after Crouching Wolf is strong: one of Class Hub's orders has them so | nothing found | S71, S232, S253 |
+
+**D**, Doll, S71, by name: Elbow Edge, Wave Orb (cut), Hurricane Kick, Death Clout, Roaring Tiger (cut), Fist Fury (last 2 hits), Thunder Pound (short), Death Clout, Rage Hammer (cut), Somersault, Tornado Kick, Hidden Claw (short), Roaring Tiger (cut).
+
+**In the app**: a combo can be made; two of the three strongest skills count less than half. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+
+Still missing: which fillers give how much (question 48).
+
 ## Open questions
 
 - How many pieces of a shard each Succession skill gives: two players say that 2 or 3 skills in a row fill all three (second look, 2026-12-27).

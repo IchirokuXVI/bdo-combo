@@ -74,6 +74,8 @@ because of a state. That is what most rows below come down to.
 |  | The gourd out of another skill | partly | a version by the skill before it: N7 | 3 hits, not 5 |
 | Drakania Succession | Ions | no | N2, N3, N12, N13 | who gives and who takes (tooltips, S71); only on hit (S260) |
 |  | Two waves or one | no | N7, by the counter | S260 |
+| Mystic Succession | Shards: a spender is strong only when they are full | partly | N2, N3, N12, N13 | both lines of each spender |
+|  | Entering a skill at its last hits | no | N20 | Fist Fury in combo D |
 <!-- rows -->
 
 ## What is missing, the most asked for first
