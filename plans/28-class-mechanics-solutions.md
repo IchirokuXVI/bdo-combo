@@ -98,6 +98,7 @@ The first pass of the night of 2026-12-27, one row for each spec, in the order i
 | Woosa Awakening | done | S71, S188, files | how many hits of a flower land on one enemy (the sheet counts all), and how long a flower waits with no enemy (question of plan 25). |
 | Nova Awakening | done | S71, S189, files | whether a hit on 10 enemies gives Star's Breath once or 10 times. It decides whether Accel is always on (question 44). |
 | Sage Awakening | done | S120, S152, S190, files | how much faster a skill is after Bolt or Lightning Surge: the files show no number for it and no source gives one (old question 27). |
+| Wizard Succession | done | S71, S191, S192, files | nothing. |
 
 ## The first six
 

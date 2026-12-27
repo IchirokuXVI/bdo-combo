@@ -35,6 +35,7 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Woosa Awakening](#woosa-awakening) | Sari Flowers | draft, 2026-12-27 |
 | [Nova Awakening](#nova-awakening) | Accel | draft, 2026-12-27 |
 | [Sage Awakening](#sage-awakening) | Overcharged | draft, 2026-12-27 |
+| [Wizard Succession](#wizard-succession) | Quickened Spell, one Prime of each pair | draft, 2026-12-27 |
 
 ## Exceptions that hold in one style only
 
@@ -64,8 +65,8 @@ A list of needs, not a design. The shared system is designed once the classes ar
 | N7 | more hits of a skill while a state is on | Agent S, Berserker S, Woosa A | |
 | N8 | a form: which skills it allows, what switches it, a buff while in it | Drakania A, Seraph, Nova A | |
 | N9 | a skill that repeats the damage of the one before it | Agent A, Guardian S | |
-| N10 | a pick made before the fight that changes damage | Agent S, Seraph, Witch S | Agent A and S |
-| N11 | what is up at the first step, and what a loop carries into its next pass | Kunoichi S, Musa S, Drakania A, Berserker S, Woosa S, Dosa A, Dark Knight S, Nova A | all with a state |
+| N10 | a pick made before the fight that changes damage | Agent S, Seraph, Witch S, Wizard S | Agent A and S |
+| N11 | what is up at the first step, and what a loop carries into its next pass | Kunoichi S, Musa S, Drakania A, Berserker S, Woosa S, Dosa A, Dark Knight S, Nova A, Wizard S | all with a state |
 | N12 | the search tells combos apart by their state, and keeps one that is still building it | Kunoichi S, Musa S, Drakania A, Seraph, Dosa A, Nova A | all with a state |
 | N13 | the builder says why a skill does its lower damage, or cannot be used | Kunoichi S, Musa S, Drakania A, Seraph, Nova A | all; drawn and approved before it is built |
 | N14 | a skill that nothing starts from standing is not the first of a combo and does not come after a wait | Kunoichi S (3114), Ninja S, Musa S, Agent A, Agent S, Drakania A, Witch A, Maegu S, Guardian A, Guardian S, Seraph, Berserker S, Woosa S, Dosa A, Dark Knight S, Witch S, Woosa A | flows of every class |
@@ -73,6 +74,7 @@ A list of needs, not a design. The shared system is designed once the classes ar
 | N16 | a skill cannot follow another while a skill with the same keys is looked at first and can be used: that one comes out. On cooldown it still does when the game lets it be used then (N4). Not when the player has locked it | Kunoichi S (4643 and 3114), Ninja S | every class: the client has the order for each piece |
 | N17 | a class and spec can leave a skill out of one style, in generated combos and in suggestions, while the other styles use it | Kunoichi S (4976 in Low APM) | unknown |
 | N18 | a skill that is tapped or held: the ways out of both, so a combo holds it only as long as it needs ([decision 0057](decisions/0057-scoring-a-class-from-the-game-files.md), point 2). On the Timeline its number of hits shows how long to hold | Kunoichi S (3123), Agent A, Drakania A, Witch A, Guardian A, Guardian S, Berserker S, Witch S | every class |
+| N19 | a cooldown that another skill shortens by some seconds, or ends | Wizard S | |
 
 **N4, which skills.** The game's skill table says which skills can be used on cooldown
 (`usable_in_cooldown`, read by `game_files_tables.py`, not in `game-skills.json` yet). It
@@ -645,6 +647,35 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/sage-awakenin
 **Needs**: N4, N15.
 
 **Check**, combo A: no step changes its damage. The app gives 15.09 s; if a test shows a skill faster after Bolt, only that time changes.
+
+## Wizard Succession
+
+Status: draft, not accepted. Page: [mechanics.md](../docs/research/wizard-succession/mechanics.md).
+
+**Rule**
+
+| skill of tier 3, 30 s | made shorter by |
+|---|---|
+| Meteor Shower (4944, 4945) | 4 s: Fireball. 6 s: Fireball Explosion, Bolide, Rain of Fire |
+| Voltaic Discharge (4998, 4999) | 4 s: Lightning. 6 s: Lightning Storm, Residual Lightning, Voltaic Pulse |
+| Earthquake (4959, 4960) | 3 s: Earth Arrow, Earth's Response. 6 s: Equilibrium Break |
+| Blizzard (4949, 4950) | 2 s: Freezing. 5 s: Frigid Fog, Aqua Jail Explosion |
+
+Each use takes the seconds off once, only while the skill of tier 3 is on cooldown. One Prime of each pair (decision 0066).
+
+**Simplification**
+
+| what | why it changes little |
+|---|---|
+| none: the seconds are exact and decide how often the strongest skills come | 30 s becomes 9 to 14 s |
+
+**Data to add**: the table above.
+
+**At the start**: every skill of tier 3 is ready. In a loop the seconds taken off in the last round count.
+
+**Needs**: N10, N11, N19.
+
+**Check**, combo A: 4999 at step 3, then Voltaic Pulse (6), Lightning (4), Lightning Storm (6), Residual Lightning (6): 22 s off, so 8 s must pass before its second use at step 13. The sheet's time between them is about 7 to 8 s: it fits. The app waits 22.77 s there: 35.72 s in place of about 13 s, so 24 652 %/s becomes about 68 000 %/s.
 
 ## Open questions
 

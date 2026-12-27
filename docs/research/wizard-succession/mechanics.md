@@ -1,6 +1,6 @@
 # Wizard Succession: mechanics and combos
 
-Checked: 2026-12-26. Region: NA/EU. Patch: 2026-12-24 (client 3561).
+Checked: 2026-12-27. Region: NA/EU. Patch: 2026-12-24 (client 3561).
 Tooltips: S04 and the installed client, by [`game_files_tables.py`](../../../scripts/research/game_files_tables.py).
 Numbers of ours are `computed` by [`combo_compare.mjs`](../../../scripts/research/combo_compare.mjs) with the app's code.
 How to read this page: [class-mechanics.md](../class-mechanics.md). The combos are for comparing, not for the app.
@@ -46,7 +46,7 @@ Both are from the class sheet (S71): its author names A "with Discharge reset", 
 
 **B**: 4963 Prime: Voltaic Pulse, 4960 Prime: Earthquake: Destruction, 4961 Prime: Equilibrium Break, 4945 Prime: Meteor Shower: Focus, 5314 Prime: Earth Arrow III, 4991 Prime: Fireball III, 4995 Prime: Fireball Explosion: Spread III, 5306 Prime: Frigid Fog: Control III, 4999 Prime: Voltaic Discharge: Diffuse, 5308 Prime: Lightning III, 4955 Prime: Lightning Storm: Strike, 5312 Prime: Residual Lightning: High Voltage III, 5314 Prime: Earth Arrow III, 4991 Prime: Fireball III, 2170 Rain of Fire.
 
-**Ours**, the best of the generator at 10 s, "Most damage", default Parameters: 4047 Lightning Spear, 4940 Succession: Magic Arrow, 2750 Sage's Rage, 4993 Prime: Fireball Explosion: Areal III, 5306 Prime: Frigid Fog: Control III, 4998 Prime: Voltaic Discharge: Focus, 4960 Prime: Earthquake: Destruction, 4999 Prime: Voltaic Discharge: Diffuse, 4963 Prime: Voltaic Pulse, 4995 Prime: Fireball Explosion: Spread III, 4961 Prime: Equilibrium Break, 4993 Prime: Fireball Explosion: Areal III, 5306 Prime: Frigid Fog: Control III, 2750 Sage's Rage, 4940 Succession: Magic Arrow. 9.79 s, 797 261% damage, 81 456 %/s.
+**Ours**, the best of the generator at 10 s, "Most damage", default Parameters: 4047 Lightning Spear, 4940 Succession: Magic Arrow, 2750 Sage's Rage, 4993 Prime: Fireball Explosion: Areal III, 5306 Prime: Frigid Fog: Control III, 4998 Prime: Voltaic Discharge: Focus, 4960 Prime: Earthquake: Destruction, 4999 Prime: Voltaic Discharge: Diffuse, 4963 Prime: Voltaic Pulse, 4995 Prime: Fireball Explosion: Spread III, 4961 Prime: Equilibrium Break, 4993 Prime: Fireball Explosion: Areal III, 5306 Prime: Frigid Fog: Control III, 2750 Sage's Rage, 4940 Succession: Magic Arrow. 9.79 s, 797 261% damage, 81 456 %/s (the same steps scored again on 2026-12-27).
 
 ## Differences
 
@@ -57,7 +57,7 @@ Both are from the class sheet (S71): its author names A "with Discharge reset", 
 | A, 4963 Prime: Voltaic Pulse: cannot follow Prime: Meteor Shower: Focus (exit); put a wait before it | `not known` | ways into the skill in the action files; the player may press something in between |
 | A, 4999 Prime: Voltaic Discharge: Diffuse: on cooldown, ready in 20.44 s; put a wait before it | `mechanic` | its second use rests on the shorter cooldown: Voltaic Pulse, Lightning, Lightning Storm and Residual Lightning come between, 4 skills of its element: 22 of its 30 s |
 | B, 5314 Prime: Earth Arrow III: cannot follow Prime: Meteor Shower: Focus (exit); put a wait before it | `not known` | the order of the combo is `unverified`, so this is a doubt, not an error |
-| 4945 Prime: Meteor Shower: Focus, row "Prime Meteor": sheet 45 024%, ours 0% | `our data` | the sheet counts every hit of the tooltip; the app has fewer hits |
+| 4945 Prime: Meteor Shower: Focus, row "Prime Meteor": sheet 45 024%, ours 45 024% | none any more | put right since the page was written (#118 to #128) |
 | A, time of a step: 5 of 13 within 10%; most apart: Prime Voltaic Discharge Diffuse (sheet 1.17 s, ours 3.10 s), Prime Meteor (sheet 0.85 s, ours 2.77 s), Rain of fire (sheet 1.13 s, ours 2.67 s), Prime Voltaic Pulse (sheet 0.72 s, ours 1.37 s) | `not known` | The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 8 of the 8. All are in the table of times of the overview |
 | B, time of a step: 8 of 15 within 10%; most apart: Rain of fire (sheet 1.13 s, ours 3.03 s), Prime Meteor (sheet 0.85 s, ours 2.44 s), Prime Earth Arrow (sheet 0.47 s, ours 1.26 s), Prime Voltaic Pulse (sheet 0.72 s, ours 1.37 s) | `not known` | the order is `unverified`, and our time of a step depends on the next skill. The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 7 of the 7. All are in the table of times of the overview |
 | 4955 Prime: Lightning Storm: Strike: in both combos, in none of our three | `our search` | it hits in our engine (cooldown 7 s, 15 584% a use), and our three combos leave it out: the search ranks others higher |
@@ -73,15 +73,26 @@ Skills whose largest use in the app is below the sum of their tooltip:
 | skill | tooltip, % | app at most, % | why |
 |---|---|---|---|
 | 4965 Prime: Aqua Jail Explosion | 34 698 | 17 352 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
-| 4950 Prime: Blizzard: Storm | 24 172 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
-| 5302 Prime: Freeze III | 16 270 | 6 530 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 5308 Prime: Lightning III | 16 092 | 8 046 | `not known`: the tooltip adds up lines that may not come in one use; not looked at further |
-| 4954 Prime: Lightning Storm: High Voltage | 18 532 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
-| 4944 Prime: Meteor Shower: Areal | 27 054 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
-| 4945 Prime: Meteor Shower: Focus | 45 024 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
 | 4972 Prime: Multiple Magic Arrows | 20 460 | 10 230 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
-| 5310 Prime: Residual Lightning: Combo III | 16 646 | 10 976 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 3232 Absolute: Staff Attack | 5 667 | 1 889 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
+
+## Second look, 2026-12-27
+
+For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game's files, client 3561, by [`class_mechanics_facts.py`](../../../scripts/research/class_mechanics_facts.py) and one-off reads of the action file. "Player": what a player says, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| The seconds are arguments of the passives: fire 4 and 6, ice 2 and 5, lightning 4 and 6, earth 3 and 6 | files | `SUCCESSION_MAGE_ELEMENT_FIRE2(4,6)` and the like in 4982 to 4985: they agree with the tooltips |
+| The endless combo is ordered so that Meteor Shower, Earthquake and Voltaic Discharge keep coming back | player | S192, 2026-03-12 |
+| The first hit of Fireball Explosion is cancelled to save time | player | S192, 2026-03-12: S+F |
+| With the Black Spirit's Rage, Blizzard and Lightning Spear take turns | player | S192, 2026-03-12 |
+
+**C**, Louisasa, S192, in keys: W+C, Shift+F, S+C, S+LMB+RMB, LMB+RMB, S+LMB, RMB, S+Q, Shift+RMB, S+F (first hit cancelled), RMB, RMB, LMB+RMB, S+LMB, F.
+**D**, Borsty, S191, in keys: W+C, S+C, S+LMB+RMB, Shift+F, Shift+RMB, Shift+LMB+RMB, S+F, RMB (2), S+Q, S+LMB, RMB, F, LMB+RMB, A or D+LMB; Shift+RMB and Shift+LMB+RMB take turns.
+
+The combos of this page scored again with the app of 2026-12-27: A 35.72 s, 24 652 %/s (1 break); B 12.37 s, 68 886 %/s; Ours 9.79 s, 81 456 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
+
+Missing: nothing.
 
 ## Open questions
 
