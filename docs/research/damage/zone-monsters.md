@@ -9,9 +9,10 @@ row says otherwise. How the files are opened:
 [`access.md`](../game-files/access.md). Asked for by the owner on 2026-12-25.
 
 The HP read from footage is also data the app reads:
-[`monster-hp.json`](monster-hp.json). Change both together. Not in it yet: the single
-Coral Nagas and Aetherion Castle, found 2026-12-27, which wait for the choice of a whole pack
-([decision 0077](../../../specs/decisions/0077-whole-pack-in-the-generator.md), not built yet).
+[`monster-hp.json`](monster-hp.json). Change both together. It has one HP for a whole
+pack, that of its toughest monster where it is known
+([decision 0077](../../../specs/decisions/0077-whole-pack-in-the-generator.md)), so the Coral
+Naga Lookout and Trickster are only here.
 
 ## Result
 

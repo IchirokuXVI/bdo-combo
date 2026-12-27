@@ -119,7 +119,11 @@ export const MONSTER_ROWS: readonly MonsterSourceRow[] = MONSTERS.map((monster) 
   inApp: {
     text: monster.hp.toLocaleString('en-US'),
     detail:
-      [monster.average && `average of ${monster.average}`, monster.less_sure && 'less sure']
+      [
+        monster.toughest && `the toughest, ${monster.toughest}`,
+        monster.average && `average of ${monster.average}`,
+        monster.less_sure && 'less sure',
+      ]
         .filter(Boolean)
         .join(', ') || undefined,
   },

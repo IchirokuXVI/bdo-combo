@@ -18,7 +18,7 @@ export type EndSetting = {
   /** The longest pass of a loop, seconds: apart from the time of a combo (decision 0074, point 1). */
   pass: string
   damage: string
-  /** The name of a monster; one the zone does not have counts as its first. */
+  /** The name of a monster; one the zone does not have counts as its first, the pack where there is one. */
   monster: string
 }
 
