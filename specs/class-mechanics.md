@@ -44,7 +44,6 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Sorceress Awakening](#sorceress-awakening) | Shards of Darkness, Grim Reaper, Blades of Darkness | draft, 2026-12-27 |
 | [Maegu Awakening](#maegu-awakening) | Spiritforged, Twirling Crane | draft, 2026-12-27 |
 | [Striker Succession](#striker-succession) | Martial Spirit Shards, Prey Hunt | draft, 2026-12-27 |
-| [Wukong](#wukong) | Fighting Buddha, final versions, hair | draft, 2026-12-27 |
 | [Dosa Succession](#dosa-succession) | Fog, Warriors of Fog | draft, 2026-12-27 |
 | [Hashashin Awakening](#hashashin-awakening) | Sand Twisters | draft, 2026-12-27 |
 | [Berserker Awakening](#berserker-awakening) | Titan Syndrome | draft, 2026-12-27 |
@@ -67,6 +66,7 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Mystic Awakening](#mystic-awakening) | Martial Spirit Shards, Prey Hunt | draft, 2026-12-27 |
 | [Ranger Awakening](#ranger-awakening) | Seed of Nature | draft, 2026-12-27 |
 | [Wizard Awakening](#wizard-awakening) | Keepers Marg and Arne | draft, 2026-12-27 |
+| [Wukong](#wukong) | Fighting Buddha, final versions, hair | draft, 2026-12-27 |
 
 ## Exceptions that hold in one style only
 
@@ -97,7 +97,7 @@ Dosa Succession alone.
 | N5 | extra hits that come by themselves when something with its own cooldown is ready | Musa S | |
 | N6 | a class buff toggle that also sets a state | Agent A, Agent S | |
 | N7 | another version of a skill while a state is on: more hits, other damage or another time. The state is a buff, or the skill before it (Maegu A) | Agent S, Berserker S, Woosa A, Striker A, Maegu A, Striker S, Wukong, Maehwa S | |
-| N8 | a form with its own list of skills: which it allows, what switches it, a buff while in it | Drakania A, Seraph, Nova A, Deadeye | |
+| N8 | a form with its own list of skills: which it allows, what switches it, a buff while in it | Drakania A, Seraph, Nova A, Deadeye, Wukong | |
 | N9 | a skill that repeats the damage of the one before it | Agent A, Guardian S | |
 | N10 | a pick made before the fight that changes damage | Agent S, Seraph, Witch S, Wizard S, Wukong | |
 | N11 | what is up at the first step, and what a loop carries into its next pass | Kunoichi S, Musa S, Drakania A, Berserker S, Woosa S, Dosa A, Dark Knight S, Nova A, Wizard S, Sorceress S, Mystic A, Deadeye, Nova S, Sorceress A, Striker A, Maegu A, Striker S, Wukong, Dosa S, Drakania S, Mystic S, Maehwa S, Corsair A, Tamer A, Tamer S | all with a state |
@@ -912,29 +912,6 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/striker-succe
 
 **Check**: 4042 counts 4214% a hit and not 3571%, 1.18 times as much.
 
-## Wukong
-
-Status: draft, not accepted. Page: [mechanics.md](../docs/research/wukong-ascension/mechanics.md).
-
-**Rule**
-
-| | |
-|---|---|
-| Do energy | 0 to 100%. C (9618) gives half of it or more (the owner); an empowered skill takes 2.5% |
-| Fighting Buddha | while there is Do energy: 11 skills are empowered (9544 8334% x2 becomes 9626 9667% x2; 9608 10 551% x2 becomes 13 190% x2 and 3087% x4), AP +22 |
-| Final version | picked when learned: takes the place of rank III |
-| Hair (9601) | 10 s: a shadow adds 3087% a hit on some skills |
-
-**Simplification**: Fighting Buddha is always on: with a C now and then it never ends (the owner, 2026-12-26). The empowered version is the only one that counts.
-
-**Data to add**: the empowered versions, which are in our data under `versions`; the final versions in the list of skills in place of rank III.
-
-**At the start**: full Do energy.
-
-**Needs**: N7, N10, N11.
-
-**Check**: 20 empowered skills take 20 x 2.5 = 50%, what one C gives back at the least.
-
 ## Dosa Succession
 
 Status: draft, not accepted. Page: [mechanics.md](../docs/research/dosa-succession/mechanics.md).
@@ -1400,6 +1377,29 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/wizard-awaken
 **Needs**: N10, if the plain form should ever be shown; else none.
 
 **Check**: the effect of Hellfire counts 4 x 2380 = 9520%, and the app has it so.
+
+## Wukong
+
+Status: draft, not accepted. Page: [mechanics.md](../docs/research/wukong-ascension/mechanics.md).
+
+**Rule**
+
+| | |
+|---|---|
+| Do energy | 0 to 100%. C (9618) gives half of it or more (the owner); an empowered skill takes 2.5% |
+| Fighting Buddha | while there is Do energy: 11 skills are empowered (9544 8334% x2 becomes 9626 9667% x2; 9608 10 551% x2 becomes 13 190% x2 and 3087% x4), AP +22 |
+| Final version | picked when learned: takes the place of rank III |
+| Hair (9601) | 10 s: a shadow adds 3087% a hit on some skills |
+
+**Simplification**: Fighting Buddha is always on: with a C now and then it never ends (the owner, 2026-12-26). The empowered version is the only one that counts.
+
+**Data to add**: the 4 hits of 3087% of the empowered 9608, which the app leaves out (it counts 26 380% of 38 728%); the final versions in the list of skills in place of rank III. The app already counts the empowered versions of 9544 and 9608.
+
+**At the start**: full Do energy.
+
+**Needs**: N8, N10, N11.
+
+**Check**: 20 empowered skills take 20 x 2.5 = 50%, what one C gives back at the least.
 
 ## Open questions
 

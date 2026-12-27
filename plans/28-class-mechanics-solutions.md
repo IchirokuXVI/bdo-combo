@@ -107,7 +107,6 @@ The first pass of the night of 2026-12-27, one row for each spec, in the order i
 | Sorceress Awakening | done | files, S201, S122 | how much 1806 gains from a shard. In our data 1796 counts 18 040% of 49 861%, 1810 106 554% for 71 036%, and 2869 24 750% for 4950%: to check. |
 | Maegu Awakening | done | files, S204, the sheet | the factors, by a test (question 14). In our data 7340, 7365 and 7388 count 3 times their tooltip: to check. |
 | Striker Succession | done | files, S205 | what Roaring Tiger gains with 3 shards (question 45). 5368 has no time in our data. |
-| Wukong | done | the owner, files, S206 | which final versions exclude each other. Our best combo mixes rank III and final versions, which one player cannot have. |
 | Dosa Succession | done | the owner, files, S109 | nothing that changes damage in a loop. |
 | Hashashin Awakening | done | the owner, files, S207 | nothing to ask. 5598 counts 2640% in the app for 22 080%. |
 | Berserker Awakening | done | files, S139 | nothing. Combo A has two steps that the app does not let follow (1849 after 1829, 1848 after 2739). |
@@ -137,6 +136,7 @@ The first pass of the night of 2026-12-27, one row for each spec, in the order i
 | Corsair Succession | done | files, S230, S153 | nothing: still no mechanic. That 6700 and 6731 call helpers is not settled: neither guide uses them for that. |
 | Ranger Awakening | done | files, S198 | whether the seed attacks once or with each of the 6 skills (question 25), and how long it waits. |
 | Wizard Awakening | done | files, S202 | nothing. |
+| Wukong | done | the owner, files, S206 | which final versions exclude each other. Our best combo mixes rank III and final versions, which one player cannot have. |
 
 ## The first six
 
