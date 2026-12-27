@@ -32,6 +32,7 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Dosa Awakening](#dosa-awakening) | Elemental Circles | draft, 2026-12-27 |
 | [Dark Knight Succession](#dark-knight-succession) | Imperious Command | draft, 2026-12-27 |
 | [Witch Succession](#witch-succession) | Elemental arrows, one Prime of each pair | draft, 2026-12-27 |
+| [Woosa Awakening](#woosa-awakening) | Sari Flowers | draft, 2026-12-27 |
 
 ## Exceptions that hold in one style only
 
@@ -52,20 +53,20 @@ A list of needs, not a design. The shared system is designed once the classes ar
 
 | no. | need | asked for by | expected |
 |---|---|---|---|
-| N1 | a mark with a time, given by a use off cooldown, by a hit, or by either | Kunoichi S, Musa S, Woosa S, Dosa A, Dark Knight S | Agent A |
+| N1 | a mark with a time, given by a use off cooldown, by a hit, or by either | Kunoichi S, Musa S, Woosa S, Dosa A, Dark Knight S, Woosa A | Agent A |
 | N2 | a skill that asks for one or several marks: it does other damage (and may take another time), and it ends them | Kunoichi S, Woosa S, Dosa A, Dark Knight S, Witch S | |
 | N3 | a level that hits raise, each level with its own time, and what it falls to | | Agent A |
 | N4 | a use on cooldown, with its own damage: free, or only with a mark. It does not start the cooldown again. A skill whose damage on cooldown is not known is not offered | Kunoichi S, only for the release of 4664, Ninja S, Musa S, Witch S | |
 | N5 | extra hits that come by themselves when something with its own cooldown is ready | Musa S | |
 | N6 | a class buff toggle that also sets a state | Agent A, Agent S |  and S |
-| N7 | more hits of a skill while a state is on | Agent S, Berserker S | |
+| N7 | more hits of a skill while a state is on | Agent S, Berserker S, Woosa A | |
 | N8 | a form: which skills it allows, what switches it, a buff while in it | Drakania A, Seraph | |
 | N9 | a skill that repeats the damage of the one before it | Agent A, Guardian S | |
 | N10 | a pick made before the fight that changes damage | Agent S, Seraph, Witch S | Agent A and S |
 | N11 | what is up at the first step, and what a loop carries into its next pass | Kunoichi S, Musa S, Drakania A, Berserker S, Woosa S, Dosa A, Dark Knight S | all with a state |
 | N12 | the search tells combos apart by their state, and keeps one that is still building it | Kunoichi S, Musa S, Drakania A, Seraph, Dosa A | all with a state |
 | N13 | the builder says why a skill does its lower damage, or cannot be used | Kunoichi S, Musa S, Drakania A, Seraph | all; drawn and approved before it is built |
-| N14 | a skill that nothing starts from standing is not the first of a combo and does not come after a wait | Kunoichi S (3114), Ninja S, Musa S, Agent A, Agent S, Drakania A, Witch A, Maegu S, Guardian A, Guardian S, Seraph, Berserker S, Woosa S, Dosa A, Dark Knight S, Witch S | flows of every class |
+| N14 | a skill that nothing starts from standing is not the first of a combo and does not come after a wait | Kunoichi S (3114), Ninja S, Musa S, Agent A, Agent S, Drakania A, Witch A, Maegu S, Guardian A, Guardian S, Seraph, Berserker S, Woosa S, Dosa A, Dark Knight S, Witch S, Woosa A | flows of every class |
 | N15 | a movement skill with no damage as a step: its time, which skills it can cut short and after how many hits, and which follow it | Kunoichi S (920), Woosa S | most classes |
 | N16 | a skill cannot follow another while a skill with the same keys is looked at first and can be used: that one comes out. On cooldown it still does when the game lets it be used then (N4). Not when the player has locked it | Kunoichi S (4643 and 3114), Ninja S | every class: the client has the order for each piece |
 | N17 | a class and spec can leave a skill out of one style, in generated combos and in suggestions, while the other styles use it | Kunoichi S (4976 in Low APM) | unknown |
@@ -562,6 +563,33 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/witch-success
 **Needs**: N2, N4, N10, N14, N18.
 
 **Check**, combo B: 4978 comes after 4964 (lightning) and 5306 (ice), more than 3 s apart: 2 x 20 820 = 41 640% by the sheet, 2 x 21 204 = 42 408% in the app. The same rule in both.
+
+## Woosa Awakening
+
+Status: draft, not accepted. Page: [mechanics.md](../docs/research/woosa-awakening/mechanics.md).
+
+**Rule**
+
+| | |
+|---|---|
+| Flower | the skill that plants it has the damage of the flower too: all its hits |
+| 7692 | 7705, 7687, 7701 and 7712 used off cooldown plant one more: 1537% x4 |
+| 7687 | a second use within 10 s: 3114% x2 |
+
+**Simplification**
+
+| what | why it changes little |
+|---|---|
+| a flower goes off at once | with a pack around it does; the delay moves damage by a second or two, not away |
+| the waiting time and a most number of flowers are left out | they matter only for flowers planted before the fight |
+
+**Data to add**: all 6 hits of 7690's flower (the app has 1); the flowers of 7692; the second use of 7687.
+
+**At the start**: no flowers. Flowers planted before the pull are worth much (rows 10 and 13 of the sheet), but only once: leave them out of a loop.
+
+**Needs**: N1, N7, N14.
+
+**Check**, combo A, flowers only: 7690 6 x 1827 = 10 962, 7685 7 x 1537 = 10 759, 7686 6 x 3005 = 18 030, 7689 4 x 1537 = 6148 (the sheet counts two flowers: 12 296). Sum 45 899% of the sheet's 230 214%: 20%.
 
 ## Open questions
 

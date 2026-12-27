@@ -144,6 +144,7 @@ so each one stays here, also after its numbers are replaced. The source ids are 
 | Borsty | <https://www.youtube.com/@Borstynator> | [BDO Dark Knight Succession PvE COMBO & ADDONS](https://www.youtube.com/watch?v=nHmg9nOWit0) (S185) | 2025-09-24 | A combo of dark-knight-succession in keys | `dark-knight-succession/mechanics.md` |
 | Kthulupwns85 | <https://www.youtube.com/@Kthulupwns85> | [Succession Witch PvE Guide September 2026](https://www.youtube.com/watch?v=k3W1CxgZz6U) (S186) | 2026-09-17 | How Multiple Magic Arrows is woven in, and what starts a fight in witch-succession | `witch-succession/mechanics.md` |
 | Borsty | <https://www.youtube.com/@Borstynator> | [BDO Witch Succ PvE COMBO & ADDONS](https://www.youtube.com/watch?v=GuJ1v21zh0o) (S187) | 2025-10-11 | A combo of witch-succession in keys | `witch-succession/mechanics.md` |
+| Borsty | <https://www.youtube.com/@Borstynator> | [BDO Woosa Awakening PvE COMBO & ADDONS](https://www.youtube.com/watch?v=7J0sNmRip1M) (S188) | 2025-09-28 | A combo of woosa-awakening in keys | `woosa-awakening/mechanics.md` |
 
 ## To analyze
 
