@@ -110,6 +110,7 @@ Dosa Succession alone.
 | N18 | a skill that is tapped or held: the ways out of both, so a combo holds it only as long as it needs ([decision 0057](decisions/0057-scoring-a-class-from-the-game-files.md), point 2). On the Timeline its number of hits shows how long to hold | Kunoichi S (3123), Agent A, Drakania A, Witch A, Guardian A, Guardian S, Berserker S, Witch S | every class |
 | N19 | a cooldown that another skill shortens by some seconds, or ends | Wizard S, Deadeye | |
 | N20 | a skill entered at its second attack: the first one is skipped by the key, or by the skill before | Tamer S | |
+| N21 | a skill used a second time in a row at its full damage, before its cooldown counts; only the use after that is one on cooldown (N4) | Berserker S (5438) | a few classes: `class_second_attacks.py` lists them as AGAIN |
 
 **N4, which skills.** The game's skill table says which skills can be used on cooldown
 (`usable_in_cooldown`, read by `game_files_tables.py`, not in `game-skills.json` yet). It
@@ -220,7 +221,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/ninja-success
 |---|---|
 | 6796 Prime: Heart Aiming | only right after 4701 Prime: Shadow Slash, or from Concealment (1701, 700, 2755). Never first, never after a wait |
 | 945, 952, 3118 | never first: they follow another skill only |
-| 4720 Prime: Fox Claw on cooldown | allowed, at 9396% (48% of 19 574%), a figure of a player's sheet (S01, row T35), not measured by us. It loses the critical rate +50% |
+| 4720 Prime: Fox Claw on cooldown | allowed, at 9396%: its second attack only, 3915% x4, at 60%. A figure of players' sheets (S01, S71), not measured by us. It loses the critical rate +50% |
 | Other skills on cooldown | not offered: their share is not known |
 | 4691 Prime: Malicious Cut | the class buff toggle; its poison is not counted |
 

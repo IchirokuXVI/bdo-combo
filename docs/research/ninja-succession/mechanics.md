@@ -83,6 +83,23 @@ The combos of this page scored again with the app of 2026-12-27: A 10.95 s, 95 9
 
 Missing: the shares on cooldown of the other eight skills; the tooltip damage of 3107 Death's Descent and 3118 Ground Thrust, which count 0 in the app and are in no combo.
 
+## Third look, 2026-12-27
+
+The class sheets with their formulas and notes (S71), the official patch notes (S231), BDO Class Hub (S232) and guides. "Sheet" and "player" are claims of
+players, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| 4720 Prime: Fox Claw on cooldown: attack 2 only, 3915% x4 at 60%: 9 396% | sheet | S71, S01 |
+| The game's files have no figure for any skill on cooldown, so the other eight can only be known by a test | files | [use-on-cooldown.md](../damage/use-on-cooldown.md) |
+| The spec is played freely, by priority, with no fixed order: strongest ready skill first. 945's attack after 4701 is cut after its first hit | player | S232, written by Elmermol |
+| 2078 Cut Throat: about 70% of its hits land on a pack | sheet | S71 |
+| Heart Aiming "from Malicious Cut or Fatal Blow" (S01, S232) means that those two cut it short, not that they lead into it: the files let it start only after 4701 or from Concealment | files | [cancels.md](cancels.md) |
+
+**In the app**: right, but for uses on cooldown. A free order by priority is what the generator already does. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+
+Still missing: the shares on cooldown of the other eight skills. They are worth little: players use only Fox Claw that way.
+
 ## Open questions
 
 None new. Those of the times and cancels are in `combos.md` and `cancels.md`.

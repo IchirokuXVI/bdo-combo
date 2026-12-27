@@ -83,7 +83,7 @@ mechanic (plan 25 lists 7, not 8) still have none. Figures to put right are in
 
 | spec | state | sources read | missing |
 |---|---|---|---|
-| Ninja Succession | done | S01, S06, S12, S14 to S17 (read before), files | the shares on cooldown of the other eight skills; the tooltip damage of 3107 Death's Descent and 3118 Ground Thrust, which count 0 in the app and are in no combo. |
+| Ninja Succession | third look | S01, S06, S12, S14 to S17 (read before), files, S231, S232 | the shares on cooldown of the other eight skills. They are worth little: players use only Fox Claw that way. |
 | Musa Succession | done | S105, S155, owner's tests, files | the shares on cooldown of 4767 Prime: Crust Crusher and of the extra attack of 4744 Prime: Divider; the time of 1465 Blaze when it is cut. |
 | Agent Awakening | done | S71, S157, S158, S159, files | whether the level goes up once for each hit or once for each skill (9164 hits twice), which only moves the start by one skill; what Piercing Round is worth, see Agent Succession. |
 | Agent Succession | done | S71, S160, S161, S162, files | why a hit of the hexround was the same with and without All AP +30 in the owner's test; what Piercing Round's monster DP -25 is worth beside Death Ring's. |

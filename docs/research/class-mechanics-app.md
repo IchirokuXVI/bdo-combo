@@ -1,0 +1,24 @@
+# What the app can count of each class's mechanic
+
+Checked: 2026-12-27, with the app's code of that day (`src/data/dpsMethod.ts`, `gameMethod.ts`, `comboSearch.ts`).
+For the 27 specs whose mechanic was not clear enough to build, in the order of how much they are played. The other specs were ready
+after the second look: their drafts are in [`specs/class-mechanics.md`](../../specs/class-mechanics.md), which also has the list of needs (N1 to N21).
+
+**Today the generator and the builder can count:** cooldowns, the ways from one skill into another, leaving a skill after some of its hits,
+buffs and debuffs with a time, passives, the class buff and Black Spirit's Rage as switches, add-ons, zones, and skills that cannot be learned
+together. The builder uses the same method, so what the generator cannot count, the builder counts wrong too.
+
+**Neither can:** remember a state, a mark or a counter from one step to the next, use a skill on cooldown, or take another version of a skill
+because of a state. That is what most rows below come down to.
+
+"Can the app?": **yes** = right today; **partly** = the combo can be made, with a wrong figure; **no** = it cannot be made.
+
+| spec | mechanic | can the app? | what is missing | what was found about it |
+|---|---|---|---|---|
+| Ninja Succession | poison of 4693, Concealment | yes | nothing: neither changes a combo | a fixed 420 damage |
+|  | Fox Claw again on cooldown | no | N4 | 60% of its second attack, 9 396% (S71). Nothing for the other eight |
+<!-- rows -->
+
+## What is missing, the most asked for first
+
+<!-- summary -->
