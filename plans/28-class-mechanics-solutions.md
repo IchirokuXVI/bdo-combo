@@ -86,6 +86,7 @@ The first pass of the night of 2026-12-27, one row for each spec, in the order i
 | Agent Succession | done | S71, S160, S161, S162, files | why a hit of the hexround was the same with and without All AP +30 in the owner's test; what Piercing Round's monster DP -25 is worth beside Death Ring's. |
 | Drakania Awakening | done | S71, S145, S163, S164, files | why 7048 counts twice the damage of the sheet; how many hits of 7040 reach one enemy (question 41). |
 | Witch Awakening | done | S71, S166, S167, S168, files | how often a Keeper's own attacks come: 2206 with each Voltaic Pulse by the sheet, the others unknown. |
+| Maegu Succession | done | S71, S169, files | nothing for the mechanic. |
 
 ## The first six
 

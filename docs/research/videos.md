@@ -125,6 +125,7 @@ so each one stays here, also after its numbers are replaced. The source ids are 
 | Lacrimabulum | <https://www.youtube.com/@Lacrima_ch> | [Awakening Witch PVE Guide in 2026](https://www.youtube.com/watch?v=c_HKFEO-ves) (S166) | 2026-08-22 | The order of worth of the skills of witch-awakening, measured by the player, and how each is cut | `witch-awakening/mechanics.md` |
 | bdo31 | <https://www.youtube.com/@31bdo> | [a PvE combo of witch-awakening](https://www.youtube.com/watch?v=pjjwkuQo05I) (S167) | 2025-04-03 | A short combo of witch-awakening in keys | `witch-awakening/mechanics.md` |
 | Gaming With Bubbles | <https://www.youtube.com/@BubblesGaming101> | [BDO Witch Awakening PVE Combo UPDATED NEW August 2026](https://www.youtube.com/watch?v=7sNaR7HJFhk) (S168) | 2026-09-12 | A loop of witch-awakening | `witch-awakening/mechanics.md` |
+| Kthulupwns85 | <https://www.youtube.com/@Kthulupwns85> | [Succession Maegu PvE Guide September 2026](https://www.youtube.com/watch?v=tlqEGZnXSzs) (S169) | 2026-09-16 | What the double is for, and a combo of maegu-succession | `maegu-succession/mechanics.md` |
 
 ## To analyze
 
