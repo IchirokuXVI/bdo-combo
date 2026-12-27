@@ -52,14 +52,14 @@ What the buffs give together, beside the level, passives and ticks:
 
 ## Consequences
 
-- **Not built yet.** `given` and `usedAttackSpeed` in `src/data/dpsMethod.ts` add the
-  class buff today. With this record a skill's buff adds only what it has over the class
-  buff's. `dps_method.py` needs the same; its `--replace` is another rule (Black
-  Spirit's Rage replaces too), which the owner's answer rules out, so it goes.
+- In the app and in `dps_method.py` a skill's buff adds only what it has over the class
+  buff's (`speedOf` in `src/data/dpsMethod.ts`). The `--replace` of `dps_method.py` was
+  another rule (Black Spirit's Rage replaces too), which the owner's answer rules out, so
+  it is gone.
 - Only combos with the class buff toggle on change. 32 of the 57 class buffs give attack
   or casting speed, and at least 21 of those specs also have a skill that does
   (`computed` with a one-off script over `buffs.json` and `game-skills.json`).
 - With the class buff on, a skill used only for a smaller attack speed is worth less.
   The generator sees that by itself.
-- When it is built, "Buffs", "Parameters" and "A class from the game's files" in
-  [`dps-method.md`](../dps-method.md) change. Decision 0055 has a line that points here.
+- "Buffs", "Parameters" and "A class from the game's files" in
+  [`dps-method.md`](../dps-method.md) say it. Decision 0055 has a line that points here.
