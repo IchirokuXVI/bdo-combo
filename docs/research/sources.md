@@ -195,6 +195,8 @@ Every video, used or waiting, with its creator's channel: [`videos.md`](videos.m
 | S178 | "【검은사막】완벽한 육각형 전승 우사 | PVE 가이드 콤보 & 특화 | Succession Woosa | PVE Guide Combo & Addons" | YamBiYam | Published 2026-09-13; read 2026-12-27 | E | https://www.youtube.com/watch?v=-ZX-8ZNql7Y | Four combos of woosa-succession by skill name, in Korean. Description and transcript where there is one; footage not watched |
 | S179 | "Succession Woosa PvE Guide & Addons | Black Desert" | Minessota | Published 2026-05-20; read 2026-12-27 | E | https://www.youtube.com/watch?v=pN8LMFxsl_g | Two combos of woosa-succession, with Cloudrise left early. Description and transcript where there is one; footage not watched |
 | S180 | "BDO Woosa Succ PvE COMBO & ADDONS" | Borsty | Published 2025-09-28; read 2026-12-27 | E | https://www.youtube.com/watch?v=Id8Fp3h7dC0 | A combo of woosa-succession in keys. Description and transcript where there is one; footage not watched |
+| S181 | "Ultimate Dosa Awakening PvE Guide | Combos, Mobility & Mechanics [Black Desert 2026]" | SnowPierser | Published 2026-09-07; read 2026-12-27 | E | https://www.youtube.com/watch?v=mfQRDICR6NM | How a player of dosa-awakening sees the elements: buffs first, damage behind other classes. Description and transcript where there is one; footage not watched |
+| S182 | "BDO Dosa Awakening PvE COMBO & ADDONS" | Borsty | Published 2025-09-17; read 2026-12-27 | E | https://www.youtube.com/watch?v=JGL98XAes6M | A loop of dosa-awakening in keys. Description and transcript where there is one; footage not watched |
 
 ## Opened and not used
 

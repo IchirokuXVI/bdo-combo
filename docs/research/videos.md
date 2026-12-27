@@ -137,6 +137,8 @@ so each one stays here, also after its numbers are replaced. The source ids are 
 | YamBiYam | <https://www.youtube.com/@yambiyam3580> | [【검은사막】완벽한 육각형 전승 우사 | PVE 가이드 콤보 & 특화 | Succession Woosa | PVE Guide Combo & Addons](https://www.youtube.com/watch?v=-ZX-8ZNql7Y) (S178) | 2026-09-13 | Four combos of woosa-succession by skill name, in Korean | `woosa-succession/mechanics.md` |
 | Minessota | <https://www.youtube.com/@Minessotod> | [Succession Woosa PvE Guide & Addons | Black Desert](https://www.youtube.com/watch?v=pN8LMFxsl_g) (S179) | 2026-05-20 | Two combos of woosa-succession, with Cloudrise left early | `woosa-succession/mechanics.md` |
 | Borsty | <https://www.youtube.com/@Borstynator> | [BDO Woosa Succ PvE COMBO & ADDONS](https://www.youtube.com/watch?v=Id8Fp3h7dC0) (S180) | 2025-09-28 | A combo of woosa-succession in keys | `woosa-succession/mechanics.md` |
+| SnowPierser | <https://www.youtube.com/@snowpierser> | [Ultimate Dosa Awakening PvE Guide | Combos, Mobility & Mechanics [Black Desert 2026]](https://www.youtube.com/watch?v=mfQRDICR6NM) (S181) | 2026-09-07 | How a player of dosa-awakening sees the elements: buffs first, damage behind other classes | `dosa-awakening/mechanics.md` |
+| Borsty | <https://www.youtube.com/@Borstynator> | [BDO Dosa Awakening PvE COMBO & ADDONS](https://www.youtube.com/watch?v=JGL98XAes6M) (S182) | 2025-09-17 | A loop of dosa-awakening in keys | `dosa-awakening/mechanics.md` |
 
 ## To analyze
 

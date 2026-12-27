@@ -29,6 +29,7 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Seraph Ascension](#seraph-ascension) | Sacramentum and Purgatum; Unshakable Will; Sacra: Proclamatio; Focus: Crossing Slash | draft, 2026-12-27 |
 | [Berserker Succession](#berserker-succession) | Bestial Rage; Prime: Berserk Form; Lava Piercer reset | draft, 2026-12-27 |
 | [Woosa Succession](#woosa-succession) | Storm Clouds; Cloud of Cloudrise; Rain's Thirst | draft, 2026-12-27 |
+| [Dosa Awakening](#dosa-awakening) | Elemental Circles | draft, 2026-12-27 |
 
 ## Exceptions that hold in one style only
 
@@ -49,8 +50,8 @@ A list of needs, not a design. The shared system is designed once the classes ar
 
 | no. | need | asked for by | expected |
 |---|---|---|---|
-| N1 | a mark with a time, given by a use off cooldown, by a hit, or by either | Kunoichi S, Musa S, Woosa S | Agent A |
-| N2 | a skill that asks for one or several marks: it does other damage (and may take another time), and it ends them | Kunoichi S, Woosa S | |
+| N1 | a mark with a time, given by a use off cooldown, by a hit, or by either | Kunoichi S, Musa S, Woosa S, Dosa A | Agent A |
+| N2 | a skill that asks for one or several marks: it does other damage (and may take another time), and it ends them | Kunoichi S, Woosa S, Dosa A | |
 | N3 | a level that hits raise, each level with its own time, and what it falls to | | Agent A |
 | N4 | a use on cooldown, with its own damage: free, or only with a mark. It does not start the cooldown again. A skill whose damage on cooldown is not known is not offered | Kunoichi S, only for the release of 4664, Ninja S, Musa S | |
 | N5 | extra hits that come by themselves when something with its own cooldown is ready | Musa S | |
@@ -59,10 +60,10 @@ A list of needs, not a design. The shared system is designed once the classes ar
 | N8 | a form: which skills it allows, what switches it, a buff while in it | Drakania A, Seraph | |
 | N9 | a skill that repeats the damage of the one before it | Agent A, Guardian S | |
 | N10 | a pick made before the fight that changes damage | Agent S, Seraph | Agent A and S |
-| N11 | what is up at the first step, and what a loop carries into its next pass | Kunoichi S, Musa S, Drakania A, Berserker S, Woosa S | all with a state |
-| N12 | the search tells combos apart by their state, and keeps one that is still building it | Kunoichi S, Musa S, Drakania A, Seraph | all with a state |
+| N11 | what is up at the first step, and what a loop carries into its next pass | Kunoichi S, Musa S, Drakania A, Berserker S, Woosa S, Dosa A | all with a state |
+| N12 | the search tells combos apart by their state, and keeps one that is still building it | Kunoichi S, Musa S, Drakania A, Seraph, Dosa A | all with a state |
 | N13 | the builder says why a skill does its lower damage, or cannot be used | Kunoichi S, Musa S, Drakania A, Seraph | all; drawn and approved before it is built |
-| N14 | a skill that nothing starts from standing is not the first of a combo and does not come after a wait | Kunoichi S (3114), Ninja S, Musa S, Agent A, Agent S, Drakania A, Witch A, Maegu S, Guardian A, Guardian S, Seraph, Berserker S, Woosa S | flows of every class |
+| N14 | a skill that nothing starts from standing is not the first of a combo and does not come after a wait | Kunoichi S (3114), Ninja S, Musa S, Agent A, Agent S, Drakania A, Witch A, Maegu S, Guardian A, Guardian S, Seraph, Berserker S, Woosa S, Dosa A | flows of every class |
 | N15 | a movement skill with no damage as a step: its time, which skills it can cut short and after how many hits, and which follow it | Kunoichi S (920), Woosa S | most classes |
 | N16 | a skill cannot follow another while a skill with the same keys is looked at first and can be used: that one comes out. On cooldown it still does when the game lets it be used then (N4). Not when the player has locked it | Kunoichi S (4643 and 3114), Ninja S | every class: the client has the order for each piece |
 | N17 | a class and spec can leave a skill out of one style, in generated combos and in suggestions, while the other styles use it | Kunoichi S (4976 in Low APM) | unknown |
@@ -478,6 +479,34 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/woosa-success
 **Needs**: N1, N2, N11, N14, N15.
 
 **Check**: combo A has 7610 before 7627, and 7609 before 7608, 7616 and 7607: 4 attacks of clouds, 44 800%. If only half of the hits land, 22 400%. **Not to be built before question 42 is answered**: it moves the combo's damage by up to a sixth.
+
+## Dosa Awakening
+
+Status: draft, not accepted. Page: [mechanics.md](../docs/research/dosa-awakening/mechanics.md).
+
+**Rule**
+
+| | |
+|---|---|
+| Circle | each skill of an element leaves one of its element: 2 at most, 10 s. A second of the same place replaces the first |
+| Set off | wood sets off fire, fire earth, earth metal, metal water, water wood: 1945%, 5 hits in 2.0 s, 9725%. Then the circle is gone |
+| Element skill | All AP +22 for 5 s |
+
+**Simplification**
+
+| what | why it changes little |
+|---|---|
+| a circle attacks once | the second attack is a trick with strict timing, perhaps a fault of the game |
+| a flow (Flood, Alloy, Burst) counts as a skill of its element that renews the circle | it comes at once after its skill, from the same place |
+| All AP +22 always on | an element skill comes every 1 to 2 s |
+
+**Data to add**: the element of each skill; the attack of the circle.
+
+**At the start**: no circle. A loop carries the last two.
+
+**Needs**: N1, N2, N11, N12, N14.
+
+**Check**, combo A by hand, in a loop: Water, Water, Metal (1, water), Earth (2, metal), Fire (3, earth), Metal, Metal, Earth (4, metal), Fire (5, earth), Wood (6, fire), Fire, Wood (7, fire), then Water of the next pass (8, wood). 8 circles, 8 x 9725 = 77 800%, against the 14 the players count with second attacks. The sheet's 262 670% has 14.
 
 ## Open questions
 
