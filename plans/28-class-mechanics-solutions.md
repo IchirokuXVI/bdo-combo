@@ -312,6 +312,8 @@ same thing, and drop those nobody needs any more.
 
 ## Step 4: the plan to build it
 
+Written on 2026-12-27: [plan 30](30-build-class-mechanics.md). Step 3 is the first step of its part 5.
+
 A plan of its own, in small parts: the data, the scoring, the checks, then the search,
 then what the user sees. The first class to build is Kunoichi Succession: nearly
 everything about it was tested in the game.

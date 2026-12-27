@@ -109,7 +109,7 @@ Dosa Succession alone.
 | N17 | a class and spec can leave a skill out of one style, in generated combos and in suggestions, while the other styles use it | Kunoichi S (4976 in Low APM) | unknown |
 | N18 | a skill that is tapped or held: the ways out of both, so a combo holds it only as long as it needs ([decision 0057](decisions/0057-scoring-a-class-from-the-game-files.md), point 2). On the Timeline its number of hits shows how long to hold | Kunoichi S (3123), Agent A, Drakania A, Witch A, Guardian A, Guardian S, Berserker S, Witch S | every class |
 | N19 | a cooldown that another skill shortens by some seconds, or ends | Wizard S, Deadeye | |
-| N20 | a skill entered at its second attack: the first one is skipped by the key, or by the skill before | Tamer S, Sorceress S, Mystic S, Drakania A | |
+| N20 | a skill entered at its second attack: the first one is skipped by the key, or by the skill before | Tamer S, Sorceress S, Mystic S | |
 | N21 | a skill used a second time in a row at its full damage, before its cooldown counts; only the use after that is one on cooldown (N4) | Berserker S (5438), Tamer A (2555) | a few classes: `class_second_attacks.py` lists them as AGAIN |
 
 **What the app can count today**, and which class waits for what, is in
@@ -662,7 +662,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/nova-awakenin
 
 **At the start**: in Accel, as an option of the combo that can be turned off.
 
-**Needs**: N8, N11, N12, N13.
+**Needs**: N6, N8, N11, N12, N13.
 
 **Check**, combo A, all in Accel. Remise 5 x 7407 = 37 035% where the app has 22 221%: the sum goes from 144 827% to 159 641%, 10% more, before the AP +40.
 
@@ -771,7 +771,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/sorceress-suc
 
 **At the start**: 4 shards, by Dark Trade before the fight (S194, a player).
 
-**Needs**: N2 and N3 only if the simplification is refused; N11.
+**Needs**: N2 and N3 only if the simplification is refused; N11, N20.
 
 **Check**: 4568 once: 10 taken, 2 hits x 5 = 10 earned. It counts 14 050%, not 14 050 / 1.4 = 10 036%.
 
@@ -1030,7 +1030,7 @@ With the secret weapon (6700) each does 25 or 30% more, but for one time in four
 
 **At the start**: no helper.
 
-**Needs**: N1 for the time of the Duo, N11.
+**Needs**: N1 for the time of the Duo, N5 for its shots, N7 for the secret weapon, N11.
 
 **Check**: 6703, a Patraca, adds 2 x 1962 = 3924%; 6692 adds 2 x 2632 = 5264%; the Duo 12 x 1846 = 22 152%.
 
@@ -1187,7 +1187,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/ranger-awaken
 
 **At the start**: nothing.
 
-**Needs**: N2 only if question 25 says that each of the six makes it attack.
+**Needs**: N4. N2 only if question 25 says that each of the six makes it attack.
 
 **Check**: 1897 then Wind Blade: 3092 x 2 x 2 = 12 368% from the seed, once.
 
@@ -1226,7 +1226,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/drakania-succ
 
 **At the start**: 18 ions.
 
-**Needs**: N2, N3, N11, N12, N13.
+**Needs**: N2, N3, N7, N11, N12, N13.
 
 **Check**: 18 ions, the six skills once each: 0 left, all charged. 6921 and 6923 then give 18 again.
 
@@ -1310,7 +1310,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/mystic-succes
 
 **At the start**: a loop: 3 shards. A single combo: none.
 
-**Needs**: N2, N3, N11, N12, N13.
+**Needs**: N2, N3, N11, N12, N13, N20.
 
 **Check**: Pansy's loop has 4 spenders with 2 or 3 skills before each: all strong, 2 x 27 112 + 34 274 + 28 162 = 116 660%. The app counts 5408 at its full 34 274% already, but 5404 and 5406 plain: 2 x 12 518 + 34 274 + 12 452 = 71 762%, so it is 44 898% short for one loop.
 
@@ -1383,7 +1383,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/maehwa-succes
 
 **At the start**: Red Blade is on: two dashes and S+LMB before the fight (S142, a player).
 
-**Needs**: N7, N11.
+**Needs**: N4, N7, N11.
 
 **Check**: 4687 once in 30 s keeps it on: no pass of a combo is longer than 14 s here.
 
