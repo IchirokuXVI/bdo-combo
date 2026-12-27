@@ -53,7 +53,6 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Sage Succession](#sage-succession) | Overdrive, Reset, Dimensional Power | draft, 2026-12-27 |
 | [Maehwa Awakening](#maehwa-awakening) | General's Might | draft, 2026-12-27 |
 | [Tamer Awakening](#tamer-awakening) | Resonance, Heuklang | draft, 2026-12-27 |
-| [Ranger Succession](#ranger-succession) | Spirit Arrows | draft, 2026-12-27 |
 | [Nova Succession](#nova-succession) | Thornwood Guards, Axian | draft, 2026-12-27 |
 | [Tamer Succession](#tamer-succession) | Heuklang | draft, 2026-12-27 |
 | [Mystic Awakening](#mystic-awakening) | Martial Spirit Shards, Prey Hunt | draft, 2026-12-27 |
@@ -67,6 +66,7 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Striker Succession](#striker-succession) | Martial Spirit Shards, Prey Hunt | draft, 2026-12-27 |
 | [Striker Awakening](#striker-awakening) | Martial Spirit Shards, Prey Hunt, Echo Spirit | draft, 2026-12-27 |
 | [Maehwa Succession](#maehwa-succession) | Red Petals and Red Blade, Tiger Blade | draft, 2026-12-27 |
+| [Ranger Succession](#ranger-succession) | Spirit Arrows | draft, 2026-12-27 |
 
 ## Exceptions that hold in one style only
 
@@ -1095,29 +1095,6 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/tamer-awakeni
 
 **Check**: Allround Spinner: 3 hits and a last of x2 = 5 x 933 = 4665% more.
 
-## Ranger Succession
-
-Status: draft, not accepted. Page: [mechanics.md](../docs/research/ranger-succession/mechanics.md).
-
-**Rule**: off cooldown four skills fire extra arrows of 953%: 4193 Razor Wind 26, 4196 Tearing Arrow 10, 4188 Blasting Gust 6, 4199 Penetrating Wind 2.
-
-**Simplification**: they are part of the four skills. Call of the Earth is left out.
-
-**Data to add**
-
-| skill | added |
-|---|---|
-| 4193 | 26 x 953 = 24 778% |
-| 4196 | 10 x 953 = 9530% |
-| 4188 | 6 x 953 = 5718% |
-| 4199 | 2 x 953 = 1906% |
-
-**At the start**: nothing.
-
-**Needs**: none; N4 already keeps a use on cooldown apart.
-
-**Check**: combo A uses all four: 44 x 953 = 41 932% more, 5% of its 783 388%.
-
 ## Nova Succession
 
 Status: draft, not accepted. Page: [mechanics.md](../docs/research/nova-succession/mechanics.md).
@@ -1400,6 +1377,29 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/maehwa-succes
 **Needs**: N7, N11.
 
 **Check**: 4687 once in 30 s keeps it on: no pass of a combo is longer than 14 s here.
+
+## Ranger Succession
+
+Status: draft, not accepted. Page: [mechanics.md](../docs/research/ranger-succession/mechanics.md).
+
+**Rule**: off cooldown four skills fire extra arrows of 953%: 4193 Razor Wind 26, 4196 Tearing Arrow 10, 4188 Blasting Gust 6, 4199 Penetrating Wind 2.
+
+**Simplification**: they are part of the four skills. Call of the Earth is left out.
+
+**Data to add**: 12 more arrows for 4193, 11 436%. The app counts the others already:
+
+| skill | arrows | in the app |
+|---|---|---|
+| 4193 | 26 x 953 = 24 778% | 14 of them: 81 085% for the sheet's 92 521% |
+| 4196 | 10 x 953 = 9530% | all: 35 765% |
+| 4188 | 6 x 953 = 5718% | all: 44 296% |
+| 4199 | 2 x 953 = 1906% | all: 16 228% |
+
+**At the start**: nothing.
+
+**Needs**: none; N4 already keeps a use on cooldown apart.
+
+**Check**: 4193: 13 x 5211 + 26 x 953 = 92 521%, the sheet's figure; the app has 81 085%, 11 436% less.
 
 ## Open questions
 

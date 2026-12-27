@@ -46,7 +46,7 @@ Both are from the class sheet (S71), by its author: the same skills with and wit
 
 **B**: 4236 Prime: Regeneration, 2857 Absolute: Will of the Wind, 4117 Prime: Extreme Charging Wind, 1895 Binding Arrow, 4199 Prime: Penetrating Wind IV, 4196 Prime: Tearing Arrow IV, 4193 Prime: Razor Wind IV, 2737 Squall Shot, 4188 Prime: Ultimate: Blasting Gust.
 
-**Ours**, the best of the generator at 8 s, "Most damage", default Parameters: 2857 Absolute: Will of the Wind, 4187 Prime: Blasting Gust III, 4117 Prime: Extreme Charging Wind, 1895 Binding Arrow, 4199 Prime: Penetrating Wind IV, 2737 Squall Shot, 4236 Prime: Regeneration, 4235 Prime: Nature's Tremble, 6134 Elvia: Distorted Commune, 2738 Tearing Shot, 4118 Prime: Evasive Explosion Shot, 4117 Prime: Extreme Charging Wind, 321 Evasive Landing Shot III, 2860 Absolute: Evasive Shot, 4196 Prime: Tearing Arrow IV, 2860 Absolute: Evasive Shot, 2868 Absolute: Pinpoint, 4187 Prime: Blasting Gust III. 10.34 s, 712 391% damage, 68 871 %/s (the same steps scored again on 2026-12-27).
+**Ours**, the best of the generator at 8 s, "Most damage", default Parameters: 2857 Absolute: Will of the Wind, 4187 Prime: Blasting Gust III, 4117 Prime: Extreme Charging Wind, 1895 Binding Arrow, 4199 Prime: Penetrating Wind IV, 2737 Squall Shot, 4236 Prime: Regeneration, 4235 Prime: Nature's Tremble, 6134 Elvia: Distorted Commune, 2738 Tearing Shot, 4118 Prime: Evasive Explosion Shot, 4117 Prime: Extreme Charging Wind, 321 Evasive Landing Shot III, 2860 Absolute: Evasive Shot, 4196 Prime: Tearing Arrow IV, 2860 Absolute: Evasive Shot, 2868 Absolute: Pinpoint, 4187 Prime: Blasting Gust III. 10.34 s, 712 391% damage, 68 871 %/s (the same steps scored again on 2026-12-27) (the same steps scored again on 2026-12-27).
 
 ## Differences
 
@@ -88,6 +88,7 @@ For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game
 
 | what | how sure | source |
 |---|---|---|
+| The app counts the arrows now, but only 14 of the 26 of 4193 | computed | 81 085 - 13 x 5211 = 14 x 953; `combo_compare.mjs list`, 2026-12-27; the page's 'not counted' is out of date |
 | The extra arrows are attacks of 4107 itself, on the pieces of the four skills: 13 times in Razor Wind (26 hits), once in Penetrating Wind (2 hits) | files | events of 4107; the 26 are the sheet's number |
 | The pieces used on cooldown have none | files | no event of 4107 on the `_Cool` pieces; the tooltip says the same |
 | Call of the Earth: its buff 18806 is asked for by no skill and no attack. It calls a helper (60097), so the extra hits that its tooltip promises can only be that helper's | files | effects of 1377; ways in and conditions of every attack of the class |
