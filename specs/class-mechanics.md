@@ -57,7 +57,6 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Ranger Succession](#ranger-succession) | Spirit Arrows | draft, 2026-12-27 |
 | [Nova Succession](#nova-succession) | Thornwood Guards, Axian | draft, 2026-12-27 |
 | [Tamer Succession](#tamer-succession) | Heuklang | draft, 2026-12-27 |
-| [Striker Awakening](#striker-awakening) | Martial Spirit Shards, Prey Hunt, Echo Spirit | draft, 2026-12-27 |
 | [Mystic Awakening](#mystic-awakening) | Martial Spirit Shards, Prey Hunt | draft, 2026-12-27 |
 | [Ranger Awakening](#ranger-awakening) | Seed of Nature | draft, 2026-12-27 |
 | [Wizard Awakening](#wizard-awakening) | Keepers Marg and Arne | draft, 2026-12-27 |
@@ -67,6 +66,7 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Wukong](#wukong) | Fighting Buddha, final versions, hair | draft, 2026-12-27 |
 | [Mystic Succession](#mystic-succession) | Martial Spirit Shards | draft, 2026-12-27 |
 | [Striker Succession](#striker-succession) | Martial Spirit Shards, Prey Hunt | draft, 2026-12-27 |
+| [Striker Awakening](#striker-awakening) | Martial Spirit Shards, Prey Hunt, Echo Spirit | draft, 2026-12-27 |
 
 ## Exceptions that hold in one style only
 
@@ -1177,34 +1177,6 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/tamer-success
 
 **Check**: 4490: 6 x 3929 = 23 574%, and 7 x 1219 = 8533% from him.
 
-## Striker Awakening
-
-Status: draft, not accepted. Page: [mechanics.md](../docs/research/striker-awakening/mechanics.md).
-
-**Rule**
-
-| | |
-|---|---|
-| Shards | the counter of [Mystic Awakening](#mystic-awakening): 10 for a shard, 3 at most |
-| With 2 | 2643 Fallout, 2582 Rampaging Predator and 2573 Skull Crusher do more, by an amount **not known**; each takes 1 |
-| With 3 | 2482 starts Prey Hunt, 30 s: 3040 5381% x2 for 3690% x2, 4042 4214% for 3571% a hit, 3039 3672% for 3060%, 5372 charged at once |
-| Echo Spirit (2648) | more hits: 2582 1226% x5, 2573 1132% x3, 6458 943% x2 |
-
-**Simplification**
-
-| what | why it changes little |
-|---|---|
-| Shards are always there for the three skills that spend | a player says so of the full combo (S203) |
-| Prey Hunt and Echo Spirit are buffs of a fixed time that their skills renew | combo C has both skills in each pass |
-
-**Data to add**: the shard versions of 2643, 2582 and 2573, once question 33 is answered; the Prey Hunt versions of the four skills.
-
-**At the start**: 3 shards.
-
-**Needs**: N7 for Prey Hunt and Echo Spirit, N11.
-
-**Check**: 3040 in Prey Hunt: 2 x 5381 = 10 762%, against 7380% without it.
-
 ## Mystic Awakening
 
 Status: draft, not accepted. Page: [mechanics.md](../docs/research/mystic-awakening/mechanics.md).
@@ -1400,6 +1372,34 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/striker-succe
 **Needs**: N7, N11.
 
 **Check**: 4042 counts 4214% a hit and not 3571%, 1.18 times as much.
+
+## Striker Awakening
+
+Status: draft, not accepted. Page: [mechanics.md](../docs/research/striker-awakening/mechanics.md).
+
+**Rule**
+
+| | |
+|---|---|
+| Shards | the counter of [Mystic Awakening](#mystic-awakening): 10 for a shard, 3 at most |
+| With 2 | 2643 Fallout, 2582 Rampaging Predator and 2573 Skull Crusher do more, by an amount **not known**; each takes 1 |
+| With 3 | 2482 starts Prey Hunt, 30 s: 3040 5381% x2 for 3690% x2, 4042 4214% for 3571% a hit, 3039 3672% for 3060%, 5372 charged at once |
+| Echo Spirit (2648) | more hits: 2582 1226% x5, 2573 1132% x3, 6458 943% x2 |
+
+**Simplification**
+
+| what | why it changes little |
+|---|---|
+| Shards are always there for the three skills that spend | a player says so of the full combo (S203) |
+| Prey Hunt and Echo Spirit are buffs of a fixed time that their skills renew | combo C has both skills in each pass |
+
+**Data to add**: the shard versions of 2643, 2582 and 2573, once question 33 is answered; the Prey Hunt versions of 3040, 4042 and 3039; the app counts 5372 charged already.
+
+**At the start**: 3 shards.
+
+**Needs**: N7 for Prey Hunt and Echo Spirit, N11.
+
+**Check**: 3040 in Prey Hunt: 2 x 5381 = 10 762%, against 7380% without it.
 
 ## Open questions
 
