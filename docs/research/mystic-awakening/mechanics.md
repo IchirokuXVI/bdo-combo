@@ -107,6 +107,28 @@ The combos of this page scored again with the app of 2026-12-27: A 18.66 s, 36 0
 
 Missing: what 2671, 3069, 3057 and 3058 do with 3 shards (question 45). 2672 has no time in our data.
 
+## Third look, 2026-12-27
+
+The class sheets with their formulas and notes (S71), the official patch notes (S231), BDO Class Hub (S232) and guides. "Sheet" and "player" are claims of
+players, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| Crouching Wolf with 3 shards gives attack speed +20%. Combos fill 3 shards for it before the pull, with Rapid Stream left after 1 hit and one more skill; when 3 are there already, those two are left out | player | S232; S255, 2026-12-07; S256, 2026-09-20 |
+| 2786 Wave Orb 34 074% and 2802 Rising Dragon 30 043%, both with the shard. 2790 Sea Burial 30 228%: 6 hits of 5038%, where the tooltip has 4 | sheet | S71. For 2790 we would trust the tooltip |
+| Thunder Pound into 3063 Death Clout, from behind, is the strongest part of the combo | player | S238 |
+| Hurricane Kick is used for All AP +32; Death Clout is cast as S + C, LMB, LMB, or as three LMB after Hurricane Kick | player | S255 |
+| Earth Splitter right after Wave Orb loses a hit | player | S232 |
+| No source gives the damage with 3 shards of 2671, 3069, 3057 and 3058. No combo read has any of the four | nothing found | S71, S231, S232, S238, S253, S255, S256 |
+
+**D**, S255, keys: W + RMB, Shift + Q, S + RMB, (S + C, LMB, LMB), W + F, LMB, LMB + RMB, Hurricane Kick from a quick slot, (LMB, LMB, LMB), F.
+
+**E**, S256, keys: Shift + LMB (1 hit), Shift + RMB, SPACE with 3 shards, Shift + Q, (W + F), LMB, S + RMB, LMB + RMB, S + C, LMB, LMB, W + RMB, RMB, RMB, Hurricane Kick from a quick slot, LMB, LMB, LMB.
+
+**In the app**: a combo can be made; 2802 lacks 12 597% and 2790 10 076% each time. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+
+Still missing: the shard version of four pre-awakening skills (question 45). Since no player uses them in Awakening, it matters little here.
+
 ## Open questions
 
 - How many shards each skill gives: the tooltips name the skills that spend, not how much the others give.

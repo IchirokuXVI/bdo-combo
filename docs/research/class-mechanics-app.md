@@ -49,6 +49,9 @@ because of a state. That is what most rows below come down to.
 | Sorceress Succession | Shards that make a skill stronger | partly | the strong line in the data; N2, N3 only for an exact count | x1.4 on four skills (S71), and a normal rotation never runs out |
 |  | Second attacks of 4579, 4593, 4582 | partly | N18 | 29 516, 48 840 and 19 344% |
 |  | Entering a skill at its last hit | no | N20 | Turn-back Slash and Claws in combo D |
+| Mystic Awakening | Shards: 2802, 2790 and 2786 | partly | the shard line in the data | always there in a normal rotation |
+|  | Crouching Wolf needs 3 shards for its speed buff | no | N2, N3, or count it as always so | 30 s, once in each pass (S232, S255, S256) |
+|  | Four skills stronger with 3 shards | no | N2 | amount not known; not in any combo read |
 <!-- rows -->
 
 ## What is missing, the most asked for first

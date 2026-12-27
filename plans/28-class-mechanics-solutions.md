@@ -121,7 +121,7 @@ mechanic (plan 25 lists 7, not 8) still have none. Figures to put right are in
 | Tamer Awakening | done | files, S129 | what Heuklang's 933% is worth against her own figures: the attack value of a helper is not in what we read (question 47). |
 | Nova Succession | done | files, the sheet, S200, S222 | whether all 3 hits of Axian land on one enemy, and the combo of S222 in frames. The combos of S200 are in console keys, not matched to numbers. 5932 has no time in our data. |
 | Tamer Succession | done | files, S216 | what Heuklang's 1219% is worth (question 47). |
-| Mystic Awakening | done | files, S195, S224 | what 2671, 3069, 3057 and 3058 do with 3 shards (question 45). 2672 has no time in our data. |
+| Mystic Awakening | third look | files, S195, S224, S231, S232, S238, S255, S256 | the shard version of four pre-awakening skills (question 45). Since no player uses them in Awakening, it matters little here. |
 | Lahn Awakening | done | files, S226 | nothing: still no mechanic. |
 | Lahn Succession | done | files, S114 | nothing: still no mechanic. F is left after its first kick, which decision 0067 covers. |
 | Musa Awakening | done | files, S227 | nothing: still no mechanic. |
