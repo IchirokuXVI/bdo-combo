@@ -33,6 +33,9 @@ because of a state. That is what most rows below come down to.
 |  | Cloud of Cloudrise | partly | N1, N15 | 36 414%, while she already does the next skill |
 |  | Wingbeat's second attack | partly | N18 | 32 542% with SPACE |
 |  | Rain's Thirst | no | nothing: it depends on damage taken | 33% of it comes back, 12 s |
+| Dosa Awakening | Elemental Circles | no | N1, N2, N12 | 5 hits of 1945%, 10 s, two at most; one attack each (files, S71) |
+|  | a second attack of the same circle | no | nothing: leave it out | strict timing, perhaps a fault of the game; players count 6 in 14 |
+|  | All AP +22 after an element skill | partly | the buff in our data | 5 s, renewed by each skill |
 <!-- rows -->
 
 ## What is missing, the most asked for first

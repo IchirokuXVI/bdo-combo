@@ -100,6 +100,24 @@ The combos of this page scored again with the app of 2026-12-27: A 18.02 s, 38 8
 
 Missing: how many of the 5 hits of a circle land on one enemy (question 43); how many of the 14 circles of combo A are second attacks.
 
+## Third look, 2026-12-27
+
+The class sheets with their formulas and notes (S71), the official patch notes (S231), BDO Class Hub (S232) and guides. "Sheet" and "player" are claims of
+players, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| A circle is counted with all 5 hits, 9 725%, in every row of the sheet | sheet | S71, by Netherax, Aidex and Quadra. It answers question 43 as far as players go |
+| Circles in one pass: 14 in the combo "Aidex Quadra", 11 in "Sasa". By our rules the first gives 8, so 6 of its 14 are second attacks | sheet; computed | S71; the check in the spec |
+| A skill and its flow, as the sheet writes them: Temper into Alloy 8611% x4, Blaze into Burst 7762% x4, Weave into Flood 4016% x3 + 5403% x3, Till 7569% x6, Bend 4292% x7. The app has the same | sheet | S71 |
+| The order fire, wood, water, metal, earth sets off a circle at every step; each round starts with S + RMB | player | S249, 2026-11-24; S232, by Aidex |
+| All AP of an element skill: +20 to +22; earth into metal also gives All DP +20 | official | S231, 2026-02-12 |
+| 8719 is not in our data of this spec, and 8625's four attacks are 3004% each by the tooltip: neither is in a combo | our data | `game-skills.json` |
+
+**In the app**: the circles count nothing: 77 800% in a pass of combo A, and the All AP +22 is missing. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+
+Still missing: nothing that keeps it from being built. How often a second attack of a circle works is a matter of the player's timing.
+
 ## Open questions
 
 - How many of the 14 circles of combo A are second attacks of the same circle.
