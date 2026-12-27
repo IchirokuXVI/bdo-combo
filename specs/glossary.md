@@ -29,7 +29,7 @@ community term differs, both are given.
 | Combo | An ordered list of skill uses. Its DPS is total damage over total time |
 | String | A short fixed sequence of at least two skills that recurs across combos or that a guide treats as a unit |
 | Compatible | String B is compatible after string A when every skill B needs is usable when A ends |
-| Style | What suggestions and generated combos aim for: Most damage, Flow sequences or Low APM ([decision 0064](decisions/0064-suggestions-and-the-combo-generator.md)) |
+| Style | What suggestions and generated combos aim for: Most damage, Flow sequences or Low APM ([decision 0064](decisions/0064-suggestions-and-the-combo-generator.md)). A class can have [an exception in one style](class-mechanics.md#exceptions-that-hold-in-one-style-only) |
 | APM | Actions per minute. In the app one use of a skill is one action: keys held or pressed several times inside a skill are not known |
 | Suggestion | A skill or string that the combo builder offers to add next, with what could follow it |
 | Freestyle | A long combo built by chaining strings by priority instead of following a fixed list |
