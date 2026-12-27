@@ -121,6 +121,10 @@ players, not tested by us.
 | 7612 Prime: Wingbeat: 5424% x2 + 10 847% x2 with SPACE; the app has the first pair | files; sheet | [class-data-figures.md](../class-data-figures.md) |
 | Order: Cloudrise, Wingbeat, Thunderstroke, Plum, (Flurry), Fan Kick, Cloudcarve, Chrysanth, Bamboo, Orchid, Inkwrath, Kaleidoscope Swirl, Wingbeat, Stormfall | player | S232 |
 | A combo is started with a skill that makes a cloud (S + E), for its AP buff and for the cloud's Damage Reduction -20 and AP -20 | player | S257, 2026-11-25 |
+| The cloud of the passive is a summon, and its real share of the damage is said to be small; 7633's cloud is a skill of its own and does much more. A guide's claim against the sheet's, which counts both in full. No test of either is known; the size of one hit would settle it | player | S269, 2026-12-10, against S71 |
+| Three clouds in one combo: one from 7633 and two from the passive. Each is set off once, by the next skill of the other kind (Butterfly then Plum, Thunderstroke then Orchid). Nobody tries to set one off twice | player | S269 |
+| 7633 is left after its first hit, by a dodge or by Wingbeat with SPACE; done to its end it costs far too much time | player | S269 |
+| The strong skill of over 80 000% (7630) takes long to land all its hits, so it is done from behind at the end | player | S269 |
 
 **In the app**: the clouds count nothing: about 45 000% in a pass of the combo. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
 

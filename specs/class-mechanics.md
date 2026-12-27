@@ -525,7 +525,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/woosa-success
 
 **Needs**: N1, N2, N11, N14, N15.
 
-**Check**: combo A has 7610 before 7627, and 7609 before 7608, 7616 and 7607: 4 attacks of clouds, 44 800%. A player's sheet counts all 10 hits too (S71). Whether one cloud can be set off twice is open (question 42); until then, once.
+**Check**: combo A has 7610 before 7627, and 7609 before 7608, 7616 and 7607: 4 attacks of clouds, 44 800%. A player's sheet counts all 10 hits too (S71). A guide says the cloud does little because it is a summon (S269), so **not to be built before question 42 is answered**: up to a sixth of the combo depends on it. Whether one cloud can be set off twice is part of that question; until then, once.
 
 ## Dosa Awakening
 
