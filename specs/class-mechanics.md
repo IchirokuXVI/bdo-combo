@@ -55,7 +55,6 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Sage Succession](#sage-succession) | Overdrive, Reset, Dimensional Power | draft, 2026-12-27 |
 | [Maehwa Awakening](#maehwa-awakening) | General's Might | draft, 2026-12-27 |
 | [Tamer Awakening](#tamer-awakening) | Resonance, Heuklang | draft, 2026-12-27 |
-| [Hashashin Succession](#hashashin-succession) | Sand Twisters, as in the Awakening | draft, 2026-12-27 |
 | [Ranger Succession](#ranger-succession) | Spirit Arrows | draft, 2026-12-27 |
 | [Mystic Succession](#mystic-succession) | Martial Spirit Shards | draft, 2026-12-27 |
 | [Nova Succession](#nova-succession) | Thornwood Guards, Axian | draft, 2026-12-27 |
@@ -67,6 +66,7 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Wukong](#wukong) | Fighting Buddha, final versions, hair | draft, 2026-12-27 |
 | [Drakania Succession](#drakania-succession) | stored ions | draft, 2026-12-27 |
 | [Hashashin Awakening](#hashashin-awakening) | Sand Twisters | draft, 2026-12-27 |
+| [Hashashin Succession](#hashashin-succession) | Sand Twisters, as in the Awakening | draft, 2026-12-27 |
 
 ## Exceptions that hold in one style only
 
@@ -1140,22 +1140,6 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/tamer-awakeni
 
 **Check**: Allround Spinner: 3 hits and a last of x2 = 5 x 933 = 4665% more.
 
-## Hashashin Succession
-
-Status: draft, not accepted. Page: [mechanics.md](../docs/research/hashashin-succession/mechanics.md).
-
-**Rule**: that of [Hashashin Awakening](#hashashin-awakening), with 5667 for 5598. 5702 Succession: Arid Assault on cooldown takes every AP buff away: it is not offered on cooldown.
-
-**Simplification**: the same.
-
-**Data to add**: 22 080% for 5667.
-
-**At the start**: no twister.
-
-**Needs**: N1, N2.
-
-**Check**: combo B, 5667 then 5673 Prime: Purge: 22 080% more than the skills' own damage.
-
 ## Ranger Succession
 
 Status: draft, not accepted. Page: [mechanics.md](../docs/research/ranger-succession/mechanics.md).
@@ -1400,6 +1384,22 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/hashashin-awa
 **Needs**: N1, N2.
 
 **Check**: 12 x 1840 = 22 080%; 12 x 800 = 9600%.
+
+## Hashashin Succession
+
+Status: draft, not accepted. Page: [mechanics.md](../docs/research/hashashin-succession/mechanics.md).
+
+**Rule**: that of [Hashashin Awakening](#hashashin-awakening), with 5667 for 5598. 5702 Succession: Arid Assault on cooldown takes every AP buff away: it is not offered on cooldown.
+
+**Simplification**: the same.
+
+**Data to add**: 22 080% for 5667 in place of 9600%.
+
+**At the start**: no twister.
+
+**Needs**: N1, N2.
+
+**Check**: combo B, 5667 then 5673 Prime: Purge: 22 080% from the twisters.
 
 ## Open questions
 

@@ -72,7 +72,7 @@ Both are from the class sheet (S71), by its author. The sheet has a third with A
 
 **B**: 5673 Prime: Purge III, 5676 Prime: Sand Slicer III, 5679 Prime: Ridge Reaver III, 5669 Prime: Dune Slash, 5666 Prime: Aal's Dominion, 5691 Prime: Descent IV, 5710 Prophecy Blade, 5487 Aal's Command.
 
-**Ours**, the best of the generator at 8 s, "Most damage", default Parameters: 5666 Prime: Aal's Dominion, 5487 Aal's Command, 5676 Prime: Sand Slicer III, 5669 Prime: Dune Slash, 5679 Prime: Ridge Reaver III, 5673 Prime: Purge III, 5683 Prime: Chosen Blade IV, 5691 Prime: Descent IV, 5676 Prime: Sand Slicer III, 5665 Prime: Piercing Tornado, 5666 Prime: Aal's Dominion, 6137 Elvia: Twisted Authority, 6118 Sand Tornado. 10.35 s, 730 768% damage, 70 629 %/s (the same steps scored again on 2026-12-27).
+**Ours**, the best of the generator at 8 s, "Most damage", default Parameters: 5666 Prime: Aal's Dominion, 5487 Aal's Command, 5676 Prime: Sand Slicer III, 5669 Prime: Dune Slash, 5679 Prime: Ridge Reaver III, 5673 Prime: Purge III, 5683 Prime: Chosen Blade IV, 5691 Prime: Descent IV, 5676 Prime: Sand Slicer III, 5665 Prime: Piercing Tornado, 5666 Prime: Aal's Dominion, 6137 Elvia: Twisted Authority, 6118 Sand Tornado. 10.35 s, 730 768% damage, 70 629 %/s (the same steps scored again on 2026-12-27) (the same steps scored again on 2026-12-27).
 
 ## Differences
 
