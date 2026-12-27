@@ -82,7 +82,7 @@ All in the Fighting Buddha state: the numbers here are of the plain skill, whose
 **D**: 9540 Pierce Through!, 9544 Crush to Bits!, 9553 Extend Longer!, 9568 It Ain't Over Yet!, 9522 Stretch Further!, 9557 Scorch It All!, 9549 Explode 'em All!, 9561 Impale Through!, 9572 Once Again!, 9647 Heaven's Pivot III, 9618 Unleashed: Tusita's Gourd, 9611 Upheaval III.
 The player wrote keys; the numbers are ours, from the keys of `game-skills.json`. S+C at the end has no skill in our data and is left out.
 
-**Ours**, the best of the generator at 8 s, "Most damage", default Parameters: 9517 To Shreds You Say?!, 9539 Pierce III, 9572 Once Again!, 9618 Unleashed: Tusita's Gourd, 9656 Right Through You!, 9571 Again III, 9647 Heaven's Pivot III, 9572 Once Again!, 9656 Right Through You!, 9539 Pierce III, 9571 Again III, 9512 Move Outta My Way!. 7.82 s, 613 203% damage, 78 454 %/s (the same steps scored again on 2026-12-27) (the same steps scored again on 2026-12-27).
+**Ours**, the best of the generator at 8 s, "Most damage", default Parameters: 9517 To Shreds You Say?!, 9539 Pierce III, 9572 Once Again!, 9618 Unleashed: Tusita's Gourd, 9656 Right Through You!, 9571 Again III, 9647 Heaven's Pivot III, 9572 Once Again!, 9656 Right Through You!, 9539 Pierce III, 9571 Again III, 9512 Move Outta My Way!. 7.82 s, 613 203% damage, 78 454 %/s (the same steps scored again on 2026-12-27) (the same steps scored again on 2026-12-27) (the same steps scored again on 2026-12-27).
 
 ## Differences
 

@@ -63,10 +63,10 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Mystic Awakening](#mystic-awakening) | Martial Spirit Shards, Prey Hunt | draft, 2026-12-27 |
 | [Ranger Awakening](#ranger-awakening) | Seed of Nature | draft, 2026-12-27 |
 | [Wizard Awakening](#wizard-awakening) | Keepers Marg and Arne | draft, 2026-12-27 |
-| [Wukong](#wukong) | Fighting Buddha, final versions, hair | draft, 2026-12-27 |
 | [Drakania Succession](#drakania-succession) | stored ions | draft, 2026-12-27 |
 | [Hashashin Awakening](#hashashin-awakening) | Sand Twisters | draft, 2026-12-27 |
 | [Hashashin Succession](#hashashin-succession) | Sand Twisters, as in the Awakening | draft, 2026-12-27 |
+| [Wukong](#wukong) | Fighting Buddha, final versions, hair | draft, 2026-12-27 |
 
 ## Exceptions that hold in one style only
 
@@ -1317,29 +1317,6 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/wizard-awaken
 
 **Check**: the effect of Hellfire counts 4 x 2380 = 9520%, and the app has it so.
 
-## Wukong
-
-Status: draft, not accepted. Page: [mechanics.md](../docs/research/wukong-ascension/mechanics.md).
-
-**Rule**
-
-| | |
-|---|---|
-| Do energy | 0 to 100%. C (9618) gives half of it or more (the owner); an empowered skill takes 2.5% |
-| Fighting Buddha | while there is Do energy: 11 skills are empowered (9544 8334% x2 becomes 9626 9667% x2; 9608 10 551% x2 becomes 13 190% x2 and 3087% x4), AP +22 |
-| Final version | picked when learned: takes the place of rank III |
-| Hair (9601) | 10 s: a shadow adds 3087% a hit on some skills |
-
-**Simplification**: Fighting Buddha is always on: with a C now and then it never ends (the owner, 2026-12-26). The empowered version is the only one that counts.
-
-**Data to add**: the 4 hits of 3087% of the empowered 9608, which the app leaves out (it counts 26 380% of 38 728%); the final versions in the list of skills in place of rank III. The app already counts the empowered versions of 9544 and 9608.
-
-**At the start**: full Do energy.
-
-**Needs**: N8, N10, N11.
-
-**Check**: 20 empowered skills take 20 x 2.5 = 50%, what one C gives back at the least.
-
 ## Drakania Succession
 
 Status: draft, not accepted. Page: [mechanics.md](../docs/research/drakania-succession/mechanics.md).
@@ -1400,6 +1377,29 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/hashashin-suc
 **Needs**: N1, N2.
 
 **Check**: combo B, 5667 then 5673 Prime: Purge: 22 080% from the twisters.
+
+## Wukong
+
+Status: draft, not accepted. Page: [mechanics.md](../docs/research/wukong-ascension/mechanics.md).
+
+**Rule**
+
+| | |
+|---|---|
+| Do energy | 0 to 100%. C (9618) gives half of it or more (the owner); an empowered skill takes 2.5% |
+| Fighting Buddha | while there is Do energy: 11 skills are empowered (9544 8334% x2 becomes 9626 9667% x2; 9608 10 551% x2 becomes 13 190% x2 and 3087% x4), AP +22 |
+| Final version | picked when learned: takes the place of rank III |
+| Hair (9601) | 10 s: a shadow adds 3087% a hit on some skills |
+
+**Simplification**: Fighting Buddha is always on: with a C now and then it never ends (the owner, 2026-12-26). The empowered version is the only one that counts.
+
+**Data to add**: the 4 hits of 3087% of the empowered 9608, which the app leaves out (it counts 26 380% of 38 728%); the final versions in the list of skills in place of rank III. The app already counts the empowered versions of 9544 and 9608.
+
+**At the start**: full Do energy.
+
+**Needs**: N7, N10, N11.
+
+**Check**: 20 empowered skills take 20 x 2.5 = 50%, what one C gives back at the least.
 
 ## Open questions
 
