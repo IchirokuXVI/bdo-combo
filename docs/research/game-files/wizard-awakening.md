@@ -13,8 +13,8 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 |---|---|
 | active skills | 66 |
 | with damage | 39 |
-| hits explained | 38 |
-| hits not explained | 1 |
+| hits explained | 39 |
+| hits not explained | 0 |
 | with ways into other skills | 38 |
 | starts | 48 |
 | pairs "start of A into B" with a way in | 857 |
@@ -30,7 +30,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 598 the same; 0 only in the game, 0 only in ours |
 | key lines | 218 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 38 in both; 1 only here, 24 only in ours |
-| hits against the tooltip | 25 same; 7 same, with a key held or pressed; 2 same, line by line; 2 same, line by line, on one enemy; 1 within the tooltip's max, by its summon; 1 same, with every max used; 1 not explained |
+| hits against the tooltip | 25 same; 7 same, with a key held or pressed; 3 same, line by line; 2 same, line by line, on one enemy; 1 within the tooltip's max, by its summon; 1 same, with every max used |
 | the time rule against the lengths stored in the class's file | 4331 of 4335 directly, 4 more when counted in steps of 1/100 s; 64 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 31832 of 122373: kind 21 30425, kind 26 729, word 246 381, word 216 297 |
 
@@ -63,7 +63,6 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 2253 | Flow: Fire Breath Marg | damage only in ours | | in no skill window of the game, and no key starts it; no attack in the class's file has its number |
 | 6771 | Flame's Calling | damage only in ours | | no key starts it: Magma Bomb does; in the data under `called`, hits within the tooltip's max |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
-| 2245 | Bolide of Destruction III | hits | tooltip 10202% x2, 846% x3; found 10202%: 2; 846%: none | **unexplained** |
 
 Conditions that could not be judged, by the pairs that need them: `not learned(2170)` 23; `buff(1001,0,0)` 20; `buff(59493,0,0)` 17.
 
@@ -102,7 +101,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 2235 | Cataclysm IV | 6 | 7906% x2, 2380% x3 | same, line by line | 225 |
 | 2238 | Water Sphere III | 5 | 3714% x2 | same | 191 |
 | 2242 | Hellfire IV | 6 | 4887% x3, 2380% x2, 2380% x2 | same, line by line | 231, 3 |
-| 2245 | Bolide of Destruction III | 11 | 10202% x2, 846% x3 | not explained | 323, 282 |
+| 2245 | Bolide of Destruction III | 11 | 10202% x2, 846% x3 | same, line by line | 323, 282 |
 | 2247 | Flow: Aqua Bomb | 5 | 5878% x2 | same | 155 |
 | 2251 | Torrential Cascade | 6 | 6554% x2 | same | 373, 323 |
 | 2750 | Sage's Rage | 7 | 2958% x2 | same | 154 |

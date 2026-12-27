@@ -1,0 +1,14 @@
+{
+  "checked": "2026-12-27",
+  "region": "NA/EU",
+  "patch": "live as of 2026-12-24, client 3561",
+  "figures": [
+    {
+      "spec": "ranger-succession", "skill": 4193, "start": "a",
+      "pieces": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "passive": 4107, "had": 1, "percent": 953,
+      "what": "Spirit Arrows",
+      "why": "In Succession this skill also fires 26 Spirit Arrows. The game files do not give the damage of 12 of them, so the app uses the value of the class sheet by Netherax. It is an estimate until someone measures it in the game.",
+      "source": "https://docs.google.com/spreadsheets/d/1MyBXqTFjZbnlP8lNftKal7voThRUJbPRe9ymram9qA0/edit, by Netherax, read 2026-12-25", "client": 3561
+    }
+  ]
+}

@@ -9,7 +9,9 @@ import hashashinFile from '../../docs/research/hashashin-succession/game-skills.
 import kunoichiFile from '../../docs/research/kunoichi-awakening/game-skills.json'
 import musaFile from '../../docs/research/musa-succession/game-skills.json'
 import rangerFile from '../../docs/research/ranger-awakening/game-skills.json'
+import rangerSuccessionFile from '../../docs/research/ranger-succession/game-skills.json'
 import sorceressFile from '../../docs/research/sorceress-succession/game-skills.json'
+import warriorFile from '../../docs/research/warrior-succession/game-skills.json'
 import type { GameSkillsFile } from './gameSkills.ts'
 import { leftOut } from './ourChanges.ts'
 import { groupFirst, skillDetails, skillRows } from './skillPage.ts'
@@ -22,6 +24,8 @@ const dosa = dosaFile as unknown as GameSkillsFile
 const kunoichi = kunoichiFile as unknown as GameSkillsFile
 const musa = musaFile as unknown as GameSkillsFile
 const sorceress = sorceressFile as unknown as GameSkillsFile
+const rangerSuccession = rangerSuccessionFile as unknown as GameSkillsFile
+const warrior = warriorFile as unknown as GameSkillsFile
 const HOURGLASS = '5493'
 
 describe('the list of skills', () => {
@@ -115,6 +119,27 @@ describe('a skill with more hits in the files than its tooltip lists', () => {
     const { figures, inconsistent } = skillDetails(agent, '9150', 0)!
     expect(figures.slice(0, 2).map(({ value }) => value)).toEqual(['24,208%', '8'])
     expect(inconsistent!.text).toMatch(/6,052% in 2 hits.* 24,208% in 8/)
+  })
+})
+
+describe('a skill that a Succession passive adds hits to', () => {
+  test('has them in its damage and hits, from the best of its starts, and in its row', () => {
+    // Absolute: Deep Ground Slash (2850): 2 x 3525 = 7050. One of its starts
+    // also has the 3032 of Succession: Warrior's Spirit: 10082 in 3 hits.
+    const { figures } = skillDetails(warrior, '2850', 0)!
+    expect(figures.slice(0, 2).map(({ value }) => value)).toEqual(['10,082%', '3'])
+    const row = skillRows(warrior, () => undefined).find(({ no }) => no === '2850')!
+    expect(row.line).toMatch(/^10,082%, /)
+  })
+
+  test('has what was read beside it when a class sheet gives some of them', () => {
+    // Prime: Razor Wind IV (4193): 13 x 5211 + 26 x 953 = 92521 (decision
+    // 0076). The files give 14 of the 26: 67743 + 14 x 953 = 81085.
+    const { figures } = skillDetails(rangerSuccession, '4193', 0)!
+    expect(figures.slice(0, 2).map(({ value, read }) => [value, read])).toEqual([
+      ['92,521%', '81,085%'],
+      ['39', '27'],
+    ])
   })
 })
 

@@ -16,9 +16,9 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | hits explained | 40 |
 | hits not explained | 0 |
 | with ways into other skills | 39 |
-| starts | 64 |
-| pairs "start of A into B" with a way in | 1611 |
-| of them only with a condition that could not be judged | 57 |
+| starts | 63 |
+| pairs "start of A into B" with a way in | 1584 |
+| of them only with a condition that could not be judged | 56 |
 
 ## Checks
 
@@ -77,7 +77,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 
 Left out of the table: 2 lines that differ by an "x" the website dropped.
 
-Conditions that could not be judged, by the pairs that need them: `not learned(2415)` 57.
+Conditions that could not be judged, by the pairs that need them: `not learned(2415)` 56.
 
 ## Succession forms
 
@@ -127,7 +127,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 3076 | Absolute: Hidden Strike | 4 | 2276% x1 | same | 190, 196 |
 | 3077 | Absolute: Shadow Bullet | 4 | 1444% x1 | same | 180 |
 | 3078 | Absolute: Darkness Burst | 0 | 2444% x1 | same | 144, 211 |
-| 3084 | Absolute: Flow: Ravage Rake | 7 | 1445% x2, 1590% x2 | same | 248, 248 |
+| 3084 | Absolute: Flow: Ravage Rake | 7 | 4076% x4 | same | 248 |
 | 3087 | Absolute: Split Second | 3 | 2322% x1 | same | 160 |
 | 3091 | Absolute: Corrupt Ground | 20 | 5425% x2 | same | 283 |
 | 3559 | Godslayer: Force Palm | 120 | 16889% x1, 16889% x2 | same | 482 |

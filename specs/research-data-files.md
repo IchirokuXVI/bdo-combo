@@ -1,4 +1,4 @@
-# Research data files: combos.json, skills.json, buffs.json, class-passives.json, zones.json, parameters.json, monster-hp.json, addon-skills.json, layouts.json, skill-classes.json and skill-tooltips.json
+# Research data files: combos.json, skills.json, buffs.json, class-passives.json, sheet-figures.json, zones.json, parameters.json, monster-hp.json, addon-skills.json, layouts.json, skill-classes.json and skill-tooltips.json
 
 Status: accepted
 Last updated: 2026-12-24
@@ -19,6 +19,7 @@ written (marked **added**). Links are many-to-many:
 | [`../docs/research/ninja-succession/skills.json`](../docs/research/ninja-succession/skills.json) | Succession Ninja skill data: hits, crit bonus, cooldowns, inputs, frames, link pairs, effects |
 | [`../docs/research/damage/buffs.json`](../docs/research/damage/buffs.json) | Black Spirit's Rage and the class buff of each class and spec: what each gives |
 | [`../docs/research/damage/class-passives.json`](../docs/research/damage/class-passives.json) | The passives of each class and spec that change a skill's percent: critical hits, special attack damage, attack and casting speed |
+| [`../docs/research/damage/sheet-figures.json`](../docs/research/damage/sheet-figures.json) | Damage that only a class sheet gives ([decision 0076](decisions/0076-figures-only-a-class-sheet-has.md)) |
 | [`../docs/research/damage/zones.json`](../docs/research/damage/zones.json) | Zones: the monsters' damage reduction, the AP cap, the recommended total AP |
 | [`../docs/research/damage/parameters.json`](../docs/research/damage/parameters.json) | What the Parameters view counts: more zones, items, lightstone sets, add-ons, levels |
 | [`../docs/research/damage/monster-hp.json`](../docs/research/damage/monster-hp.json) | The HP of monsters, measured from public videos and the owner's recordings |
@@ -210,6 +211,27 @@ is not in it.
 | `when` | no | when it works, in words |
 | `note` | with `counted` | the reason |
 
+## sheet-figures.json
+
+[`sheet-figures.json`](../docs/research/damage/sheet-figures.json), written by
+hand: attacks whose damage only a class sheet gives
+([decision 0076](decisions/0076-figures-only-a-class-sheet-has.md)).
+`game_skills_build.py` puts them in `passive_hits` of `game-skills.json`, at frame 0
+of each piece, and an entry in `sheet` of the skill. Head: `checked`, `region`,
+`patch`. `figures`: a list, every field required.
+
+| field | values |
+|---|---|
+| `spec`, `skill`, `start` | the class and spec folder, the skill number, and the start (`a`) of its `game-skills.json` |
+| `pieces` | the places of the pieces that get one attack more, from 0 |
+| `passive` | the skill number the attacks count under |
+| `had` | how many attacks of `passive` the files give each of those pieces. Another number is an error: a patch, or a better reading, changed them |
+| `percent` | the damage of one attack |
+| `what` | what they are: "Spirit Arrows" |
+| `why` | the text of the note, for a user |
+| `source` | the link of the sheet, then ", by <author>, read <date>" |
+| `client` | the client version it was checked against |
+
 ## zones.json
 
 | field | required | values |
@@ -261,6 +283,7 @@ one measured.
 | `toughest` | for a pack whose toughest monster is known | the name of that monster: `hp` is its HP |
 | `average` | when several monsters share the HP, and for every pack with no `toughest` | what `hp` is the average of: "the pack", "both", "everything" |
 | `less_sure` | no | `true` when the research says so |
+| `sources` | yes | the videos the HP was read from, each `<link>, by <creator>, <date it was published>` as in [`videos.md`](../docs/research/videos.md), or `user, <date>` for a recording or test of the owner. "Other sources" shows them |
 | `blessing` | yes | the zones that need a blessing no figure counts. Their monsters are left out: the time would be about 4 times too long |
 
 `research_data.py` checks its shape and that every zone is in `parameters.json`.
@@ -516,8 +539,8 @@ the line ends into CRLF passes.
 
 The app reads these files through `src/data/gameSkills.ts`, one class and
 spec at a time, and never with the first page: the Skills page fetches the
-file of the class and spec it shows, "Our changes" those of the specs named in
-`overrides.json`, the combo builder that of the class and spec it shows, the page of a saved combo or layout that
+file of the class and spec it shows, "Other sources" those of the specs named in
+`overrides.json` and `sheet-figures.json`, the combo builder that of the class and spec it shows, the page of a saved combo or layout that
 of its item, the Library those of the saved combos, and the page of a
 ready-made layout that of the combo it plays. `src/data/gameTimes.ts` works
 out the times from the pieces and `src/data/gameMethod.ts` gives the DPS
@@ -562,12 +585,12 @@ No combo or layout offers it; the Skills page shows it, with why
 | `name` | yes | as the game prints it. `""` when the game has none (Dosa, 8830) |
 | `cooldown` | yes | seconds |
 | `mp`, `stamina`, `hp` | yes | what a use costs |
-| `damage` | yes | `[percent, hits]` for each damage line of the tooltip, in its order, without a line that another form of the skill takes the place of (Witch and Wizard). For a skill with `summons`, the most hits of a line with a "max". With `damage_of`, what its attacks add up to. `[]`: no damage |
+| `damage` | yes | `[percent, hits]` for each damage line of the tooltip, in its order, without a line that another form of the skill takes the place of (Witch and Wizard). For a skill with `summons`, and one with `hits_under` that has as many attacks, the most hits of a line with a "max". With `damage_of`, what its attacks add up to. `[]`: no damage |
 | `lines` | no | the percentage of each line number of the attacks, line 1 first, where the tooltip's order gives a line more attacks than its "max" allows and another order does not, or where the lines used on cooldown stand between the others (each percentage then twice) |
 | `line_elsewhere` | no | `true`: a start has as many attacks as `tooltip_hits` but none of some damage line, and another piece of the class does that line: another key, form or ammo |
 | `part_of` | no | the skill the game plays this one with, by itself: its keys all say "Auto-activated when using ...", and its pieces hold that skill's attacks too. Never a step of a combo |
 | `damage_of` | no | skill numbers: the tooltip gives this skill's damage as theirs, and its attacks have their numbers. Each attack then has its `percent` |
-| `crit` | yes | the skill's own Critical Hit Rate bonus in points: 100 is +100%. For a skill that applies "all effects" of another one (`damage_of`), that skill's |
+| `crit` | yes | the skill's own Critical Hit Rate bonus in points: 100 is +100%. For a skill that applies "all effects" of another one, in one sentence with the damage or on a line of its own (`damage_of`), that skill's |
 | `damage_without_hits` | no | percentages of tooltip lines that give no number of hits |
 | `tooltip_hits` | yes | the hits the tooltip promises. A line the tooltip repeats counts each time, so for 70 skills it is more than the sum over `damage` |
 | `quick_slot_only` | yes | `true`: no key starts it |
@@ -582,6 +605,7 @@ No combo or layout offers it; the Skills page shows it, with why
 | `form` | no | what the skill becomes in Succession: `no`, `name`, `damage`, `hits_check`, and a route (`pieces`, `cuts`) when it has attacks of its own. Its damage counts in place of the skill's |
 | `summons` | no | `{character, pieces}`: attacks of what the skill calls. A piece as below; frames count from when it appears |
 | `changed` | no | one entry for each field we changed, below |
+| `sheet` | no | attacks whose damage only a class sheet gives: `what` they are, `game` (the damage of those the files give, `[percent, hits]`), `damage` (the same with the sheet's), `why`, `source`, from `sheet-figures.json`. They are already in `passive_hits`; this says where they are from |
 
 ### A buff
 
@@ -701,7 +725,7 @@ game-skills.json").
 
 ### `changed` and `ignored`
 
-The script joins the game's values with `overrides.json` (below).
+The script joins the game's values with `overrides.json` (below) and `sheet-figures.json` (above).
 
 | part | fields |
 |---|---|
@@ -711,7 +735,7 @@ The script joins the game's values with `overrides.json` (below).
 A `buffs` we set gets its `gives` from the type alone: the value is ours, so
 no tooltip line is asked for.
 
-No entry is a `set` or a `fill` today, so no skill has `changed`.
+One entry is a `set` today: Absolute: Descending Current of Ranger Awakening (2866).
 
 ## choices.json
 
@@ -731,8 +755,8 @@ written by hand: our own values, where the automatic reading did not work out ho
 never edited. The evidence for an entry is in
 `docs/research/game-files/corrections.md`.
 
-The app reads this file too, through `src/data/ourChanges.ts`: the Skills page
-counts its entries and "Our changes" lists them.
+The app reads this file too, through `src/data/ourChanges.ts`: "Other sources"
+lists its entries.
 
 Head: `checked`, `region`, `patch`. `overrides`: a list of entries.
 

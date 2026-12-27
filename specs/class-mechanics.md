@@ -431,11 +431,11 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/guardian-succ
 
 **Rule** and **simplification**: as [Guardian Awakening](#guardian-awakening): +50% Critical Hit Rate, always on.
 
-**Data to add**: the buff; the piece of 5063 Flow: Black Blood Eruption, which follows 5204 and repeats its damage.
+**Data to add**: the buff.
 
 **At the start**: full. A loop carries it.
 
-**Needs**: N9 (5063), N14, N18.
+**Needs**: N14, N18.
 
 **Check**: as Guardian Awakening.
 
@@ -658,7 +658,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/nova-awakenin
 | Accel counts as always on | cooldown and length are the same 30 s, players fill the bar before the pull, and all three combos read are in Accel |
 | Star's Breath is not counted | it only decides whether Accel can start again |
 
-**Data to add**: which 7 are one skill in two versions, and that a combo takes the Accel ones; all 9 hits of 5910 (the app has 1) and 5 of 5911 (the app has 3), as the sheet counts.
+**Data to add**: which 7 are one skill in two versions, and that a combo takes the Accel ones.
 
 **At the start**: in Accel, as an option of the combo that can be turned off.
 
@@ -767,7 +767,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/sorceress-suc
 | A normal rotation always has a shard, so 4568, 4595 and 4604 count their strong version always | 4568 pays for itself, and at least 8 skills of the rotation give fragments (S194) |
 | 1356 and the absorptions are left out | they spend what the strong versions need |
 
-**Data to add**: the strong lines of 4568, 4595, 4603, 4604 and 4840, and a time for 4604.
+**Data to add**: the strong lines of 4568, 4595, 4603, 4604 and 4840.
 
 **At the start**: 4 shards, by Dark Trade before the fight (S194, a player).
 
@@ -833,7 +833,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/shai-talent/m
 
 **Simplification**: Go! is a flow of 3866, with its own damage and time, that starts after 1 hit (decision 0067).
 
-**Data to add**: that 4204 has its full damage also when 3866 is on cooldown (S71, S258, players); damage and time of 4204; time of 3859.
+**Data to add**: that 4204 has its full damage also when 3866 is on cooldown (S71, S258, players); time of 3859.
 
 **At the start**: nothing.
 
@@ -1244,7 +1244,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/hashashin-awa
 
 **Simplification**: Aal's Breath counts 22 080% when one of the three follows within 10 s, and 9600% (one small twister that stays on the enemy, as the sheet counts) when none does.
 
-**Data to add**: 22 080% for 5598 and 5667 in place of the 9600% of today.
+**Data to add**: none. The app counts 22 080% for 5598 and 5667.
 
 **At the start**: no twister.
 
@@ -1260,7 +1260,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/hashashin-suc
 
 **Simplification**: the same.
 
-**Data to add**: 22 080% for 5667 in place of 9600%.
+**Data to add**: none.
 
 **At the start**: no twister.
 
@@ -1395,11 +1395,12 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/ranger-succes
 
 **Simplification**: they are part of the four skills. Call of the Earth is left out.
 
-**Data to add**: 12 more arrows for 4193, 11 436%. The app counts the others already:
+**Data to add**: none. The app counts all of them; the damage of 12 arrows of 4193 is the class sheet's
+([decision 0076](decisions/0076-figures-only-a-class-sheet-has.md)):
 
 | skill | arrows | in the app |
 |---|---|---|
-| 4193 | 26 x 953 = 24 778% | 14 of them: 81 085% for the sheet's 92 521% |
+| 4193 | 26 x 953 = 24 778% | all: 92 521%, the sheet's figure |
 | 4196 | 10 x 953 = 9530% | all: 35 765% |
 | 4188 | 6 x 953 = 5718% | all: 44 296% |
 | 4199 | 2 x 953 = 1906% | all: 16 228% |
@@ -1408,7 +1409,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/ranger-succes
 
 **Needs**: none; N4 already keeps a use on cooldown apart.
 
-**Check**: 4193: 13 x 5211 + 26 x 953 = 92 521%, the sheet's figure; the app has 81 085%, 11 436% less.
+**Check**: 4193: 13 x 5211 + 26 x 953 = 92 521%, the sheet's figure and the app's.
 
 ## Open questions
 

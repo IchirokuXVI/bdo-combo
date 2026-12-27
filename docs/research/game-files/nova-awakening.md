@@ -119,13 +119,13 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 5901 | Royal Fencing: Remise III | 6 | 6127% x1, 6127% x1, 6127% x2 | same, with a key held or pressed | 117 |
 | 5904 | Royal Fencing: Fleche III | 6 | 4887% x1, 4887% x1, 4887% x1 | same, with every max used | 119 |
 | 5907 | Starfall III | 8 | 10355% x2 | same | 206, 194 |
-| 5910 | Accel: Royal Fencing: Fleche | 6 | 4125% x1 | same, with a key held or pressed | 293 |
-| 5911 | Accel: Royal Fencing: Remise | 6 | 7407% x1, 7407% x2 | same | 152 |
+| 5910 | Accel: Royal Fencing: Fleche | 6 | 4125% x9 | same, with a key held or pressed | 293 |
+| 5911 | Accel: Royal Fencing: Remise | 6 | 7407% x3, 7407% x2 | same | 152 |
 | 5912 | Accel: Swooping Ring | 7 | 8710% x2 | same | 143, 125, 132, 143 |
 | 5913 | Royal Fencing: Lunge | 5 | 5332% x2 | same | 135, 143 |
 | 5914 | Accel: Star's Call | 8 | 10832% x2 | same | 90, 92 |
 | 5916 | Star's Ring | 10 | 1128% x2, 1128% x2 | same | 118, 98 |
-| 5917 | Accel: Star's Ring | 10 | 2845% x1, 2845% x1 | same | 118, 104 |
+| 5917 | Accel: Star's Ring | 10 | 2845% x2, 2845% x2 | same | 118, 104 |
 | 5918 | Star's Call | 8 | 10018% x2, 10018% x1 | same | 235, 171, 230 |
 | 5921 | Royal Fencing: Riposte | 6 | 5892% x1, 5892% x1, 5732% x2 | same, with a key held or pressed | 100, 121 |
 | 5922 | Twisted Orbit | 3 | 6595% x1 | same | 119, 146 |

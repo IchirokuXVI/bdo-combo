@@ -17,7 +17,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | what it changes | with a shard: 4568 Shadow Eruption 14 050% (1.4 times), 4604 Ultimate: Shadow Eruption 21 076% (2.1 times), 4595 Rushing Crow (1.4 times); 4603 Beak Kick and 4840 Ultimate: Dark Flame are stronger too. 1356 Shard Explosion does 2805 to 15 180% for 1 to 4 shards. Absorbed shards give All AP +10, +20, +30 for 20 s |
 | used up or runs out | used up, one at a time |
 | when it does not work | no shard: the plain skill comes |
-| what the app does today | the plain versions; 4604, 4840 and 1356 are not counted |
+| what the app does today | the plain versions; 4604 counts as 1500, 2 x 5018%; 4840 and 1356 are not counted |
 | source of each value | tooltips of 5705, 1046, 1356, 4568, 4604; `sub resource(4,10,0)` in the ways in; buffs 28711 to 28713; the sheet for the factors |
 
 ### Grim Reaper / Abyssal Vanguard
@@ -63,7 +63,6 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 
 | what | reason | what was checked |
 |---|---|---|
-| A, 4604 Succession: Ultimate: Shadow Eruption: left out, no time in our data | `our data` | it has no time in `game-skills.json`: no attack or no start of its own was read, so no step can use it |
 | B, 1209 Imminent Doom: left out, no time in our data | `our data` | it has no time in `game-skills.json`: no attack or no start of its own was read, so no step can use it |
 | B, 4840 Succession: Ultimate: Dark Flame: left out, no time in our data | `our data` | it has no time in `game-skills.json`: no attack or no start of its own was read, so no step can use it |
 | B, 4592 Prime: Midnight Stinger: on cooldown, ready in 0.37 s; put a wait before it | `not known` | the cooldown of the tooltip, against our times of the steps before it; the player may be slower than our times |
@@ -71,7 +70,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | 4568 Prime: Shadow Eruption IV, row "Shadow Eruption precancelled": sheet 14 050%, ours 10 036% | `mechanic` | 1.4 times the tooltip; the sheet counts it with a shard |
 | 4596 Prime: Turn-back Slash, row "Turn Back Slash Last Hit faster": sheet 9 020%, ours 12 860% | `cut short` | the sheet counts 2 of 2 hits of 4510%: its row leaves the skill early |
 | 4582 Prime: Black Wave III, row "Black Wave fast": sheet 40 176%, ours 10 416% | `our data` | the sheet counts 6 hits of 5208% (at most 6), 3 hits of 2976%; the app has fewer hits |
-| 4604 Succession: Ultimate: Shadow Eruption, row "Ultimate Shadow Eruption fast cancelled": sheet 21 076%, ours 0% | `mechanic` | the sheet counts it with a shard |
+| 4604 Succession: Ultimate: Shadow Eruption (1500 in our data), row "Ultimate Shadow Eruption fast cancelled": sheet 21 076%, ours 10 036% | `mechanic` | the sheet counts it with a shard: 3 hits in place of 2, x1.4 |
 | 2735 Shadow Ignition, row "Shadow Ignition 1 Hit base": sheet 8 036%, ours 14 424% | `cut short` | the sheet counts 2 of 2 hits of 4018%: its row leaves the skill early |
 | A, time of a step: 6 of 13 within 10%; most apart: Black Wave fast (sheet 1.63 s, ours 0.28 s), Shadow Hellfire (sheet 0.57 s, ours 0.96 s), Bloody Calamity faster (sheet 0.50 s, ours 0.18 s), Shadow Ignition 1 Hit base (sheet 0.15 s, ours 0.44 s) | `not known` | the order is `unverified`, and our time of a step depends on the next skill. The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 4 of the 7. All are in the table of times of the overview |
 | 4594+4840 Prime: Dark Flame, row "Dark Flame + Ultimate DF fast": sheet 36 926%, ours 7 536% | `our data` | the sheet counts 2.8 times the tooltip; the app has fewer hits |
@@ -102,9 +101,9 @@ For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game
 | Dark Trade from a quick slot gives 40 fragments: a fight can start with 4 shards | player | S194, 2025-09-21 |
 | Skills that give fragments back: Shadow Eruption, Bloody Calamity, Hellfire, Darkness Released, Engulfing Shadow, Ignition, Abyssal Flame, Dream of Doom | player | S194, 2025-09-21 |
 
-The combos of this page scored again with the app of 2026-12-27: A 6.60 s, 78 989 %/s (1 break); B 10.74 s, 59 875 %/s (4 breaks); Ours 6.22 s, 95 676 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
+The combos of this page scored again with the app of 2026-12-27: with 1500 for 4604 and 94 for 4840, A 7.01 s, 78 397 %/s; B 9.84 s, 72 997 %/s (2 breaks); Ours 6.22 s, 95 676 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
 
-Missing: the damage of 4603 and 4840 with a shard. In our data 4604, 4840 and 1209 have no time or count nothing, and 4579, 4593, 4576, 4572 and 1356 differ from their tooltip: to check.
+Missing: the damage of 4603 and 4840 with a shard. In our data 4840 and 1209 have no time or count nothing, and 4579, 4593, 4576, 4572 and 1356 differ from their tooltip: to check.
 
 ## Third look, 2026-12-27
 

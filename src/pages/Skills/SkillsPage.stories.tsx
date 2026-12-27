@@ -5,6 +5,7 @@ import corsairFile from '../../../docs/research/corsair-awakening/game-skills.js
 import hashashinFile from '../../../docs/research/hashashin-succession/game-skills.json'
 import strikerFile from '../../../docs/research/striker-awakening/game-skills.json'
 import rangerFile from '../../../docs/research/ranger-awakening/game-skills.json'
+import rangerSuccessionFile from '../../../docs/research/ranger-succession/game-skills.json'
 import preview from '../../../.storybook/preview'
 import type { ClassSpec } from '../../data/classes.ts'
 import type { GameChanged, GameSkill, GameSkillsFile } from '../../data/gameSkills.ts'
@@ -52,8 +53,7 @@ const meta = preview.meta({
     // The page fetches the names of the icons; here some skills show their number.
     iconOf: (no) => SKILL_ICON_URLS[`pam_skill_${no}`] ?? SKILL_ICON_URLS[`pew_skill_${no}`],
     hrefOf: (no) => `#skill-${no ?? ''}`,
-    changes: 3,
-    changesHref: '#changes',
+    sourcesHref: '#sources',
   },
   render: (args) => <WithAddress {...args} />,
 })
@@ -173,6 +173,16 @@ export const AddedValue = meta.story({
         source: 'user, 2026-12-24',
       } as GameChanged,
     ),
+  },
+})
+
+/** Prime: Razor Wind IV: a passive adds hits to it, and the damage of some is only in a class sheet. */
+export const FromAClassSheet = meta.story({
+  name: 'From a class sheet',
+  args: {
+    of: { class: 'Ranger', spec: 'Succession' },
+    file: rangerSuccessionFile as unknown as GameSkillsFile,
+    skill: '4193',
   },
 })
 

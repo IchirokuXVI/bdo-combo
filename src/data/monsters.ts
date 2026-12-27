@@ -17,11 +17,13 @@ export type Monster = {
   /** What the HP is the average of: "the pack". */
   average?: string
   less_sure?: boolean
+  /** The videos the HP was read from, or our own test. */
+  sources: readonly string[]
 }
 
 /** Monsters that always come together count as one: the pack is dead when its toughest one is. */
 const PACK = { name: 'Whole pack', one: 'the whole pack' }
-const MONSTERS: readonly Monster[] = hpFile.monsters.map((entry) =>
+export const MONSTERS: readonly Monster[] = hpFile.monsters.map((entry) =>
   entry.name === undefined ? { ...entry, ...PACK } : entry,
 )
 

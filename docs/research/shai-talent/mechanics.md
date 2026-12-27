@@ -30,7 +30,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | what it changes | the 3rd attack of One-Two-Three again, max 9 hits, before the skill ends |
 | used up or runs out | - |
 | when it does not work | after another part |
-| what the app does today | not counted: 4204 has no damage of its own in our data |
+| what the app does today | 4204 counts 9 x 6595% = 59 355%, out of 3866 only. The app also lets it be the first skill of a combo, which the game does not (N14 of [`class-mechanics.md`](../../../specs/class-mechanics.md)) |
 | source of each value | tooltip of 4204; notes of the sheet |
 
 ## Combos
@@ -56,10 +56,9 @@ The player wrote keys; the numbers are ours, from the keys of `game-skills.json`
 
 | what | reason | what was checked |
 |---|---|---|
-| "One-Two-Three Part 1 -> Go!", three times in a row, is the heart of both combos of the sheet; the app cannot do it | `our data` | 4204 Go! has no damage in our data, and no way back into 3866 |
+| "One-Two-Three Part 1 -> Go!", three times in a row, is the heart of both combos of the sheet; the app can do it once | `our engine` | after the first time 3866 is on cooldown, ready in 2.31 s, and the app does not use a skill on cooldown (N4) |
 | A, 3859 Tuck-and-Roll: left out, no time in our data | `our data` | it has no time in `game-skills.json`: no attack or no start of its own was read, so no step can use it |
-| A, 4204 Go!: left out, no time in our data | `our data` | it has no time in `game-skills.json`: no attack or no start of its own was read, so no step can use it |
-| B, 3866 One-Two-Three V: cannot follow One-Two-Three V (exit); put a wait before it | `our data` | the players use its first part three times in a row through Go!, which our data has no way for |
+| B, 3866 One-Two-Three V: on cooldown, ready in 2.31 s; put a wait before it (three times) | `our engine` | the players use its first part three times in a row through Go! |
 | A, time of a step: 0 of 2 within 10%; most apart: Kwik-Two (sheet 0.78 s, ours 1.09 s), Hop-Three (sheet 0.77 s, ours 0.96 s) | `not known` | The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 2 of the 2. All are in the table of times of the overview |
 | B, time of a step: 0 of 4 within 10%; most apart: Eat This! (sheet 0.43 s, ours 2.97 s), Kwik-Two (sheet 0.78 s, ours 1.09 s), Hop-Three (sheet 0.77 s, ours 0.96 s), Twirl-Boom! (sheet 0.43 s, ours 0.56 s) | `not known` | The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 4 of the 4. All are in the table of times of the overview |
 | 3866 One-Two-Three V: in all the combos, in none of our three | `our search` | it hits in our engine (cooldown 5 s, 21 574% a use), and our three combos leave it out: the search ranks others higher |
@@ -77,9 +76,9 @@ For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game
 
 **D**, Borsty, S121, in keys: W+F, S+LMB, S+RMB, Shift+LMB, Shift+Z, LMB+RMB, RMB (1 hit, then Q or E), Shift+RMB.
 
-The combos of this page scored again with the app of 2026-12-27: A 6.24 s, 35 575 %/s (2 breaks); B 22.19 s, 22 222 %/s (7 breaks); C 10.47 s, 46 716 %/s (1 break); Ours 8.93 s, 63 201 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
+The combos of this page scored again with the app of 2026-12-27: A 7.57 s, 53 000 %/s (1 break); B 23.77 s, 42 827 %/s (4 breaks); C 10.47 s, 46 716 %/s (1 break); Ours 8.93 s, 63 201 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
 
-Missing: the damage of a use of One-Two-Three on cooldown (question 31), and times for 3859 and 4204 in our data. The leaf stacks were not found in our data of the class: which skill Space is there is unverified.
+Missing: the damage of a use of One-Two-Three on cooldown (question 31), and a time for 3859 in our data. The leaf stacks were not found in our data of the class: which skill Space is there is unverified.
 
 ## Third look, 2026-12-27
 

@@ -68,8 +68,6 @@ A part of [class-mechanics.md](class-mechanics.md): every row of the pages whose
 | Guardian Awakening | 5157 Glorious Advance IV: tooltip 29178, ours 9726 | lines of the tooltip that no attack we read does, or that come in another way of using it |
 | Guardian Awakening | 5113 Absolute: Savage Hack: tooltip 8240, ours 4120 | lines of the tooltip that no attack we read does, or that come in another way of using it |
 | Guardian Awakening | 5161 Scornful Slash IV: tooltip 27936, ours 13968 | lines of the tooltip that no attack we read does, or that come in another way of using it |
-| Guardian Succession | 5063 Flow: Black Blood Eruption, row "Flow: Black Blood Eruption slower": sheet 33 168%, ours 0% | no whole number of the tooltip's hits gives the sheet's figure |
-| Guardian Succession | 5204 Prime: Black Blood Circle IV: tooltip 34384, ours 22112 | lines of the tooltip that no attack we read does, or that come in another way of using it |
 | Guardian Succession | 5044 Absolute: Fervor: tooltip 7320, ours 1464 | lines of the tooltip that no attack we read does, or that come in another way of using it |
 | Guardian Succession | 5040 Absolute: Frenzy: tooltip 3476, ours 1738 | lines of the tooltip that no attack we read does, or that come in another way of using it |
 | Guardian Succession | 5215 Prime: Infernal Nemesis: tooltip 6980, ours 3490 | lines of the tooltip that no attack we read does, or that come in another way of using it |
@@ -223,7 +221,6 @@ A part of [class-mechanics.md](class-mechanics.md): every row of the pages whose
 | Wizard Awakening | B, 2245 Bolide of Destruction III: cannot follow Hellfire IV (exit); put a wait before it | the order of the combo is `unverified`, so this is a doubt, not an error |
 | Wizard Awakening | 2231 Chilling Wave III, row "Chilling Wave": sheet 42 798%, ours 32 326% | no whole number of the tooltip's hits gives the sheet's figure |
 | Wizard Awakening | 6464 Magma Bomb, row "Magma Bomb (fast)": sheet 25 106%, ours 12 590% | no whole number of the tooltip's hits gives the sheet's figure |
-| Wizard Awakening | 2245 Bolide of Destruction III: tooltip 22942, ours 20404 | lines of the tooltip that no attack we read does, or that come in another way of using it |
 | Wizard Succession | A, 4963 Prime: Voltaic Pulse: cannot follow Prime: Meteor Shower: Focus (exit); put a wait before it | ways into the skill in the action files; the player may press something in between |
 | Wizard Succession | B, 5314 Prime: Earth Arrow III: cannot follow Prime: Meteor Shower: Focus (exit); put a wait before it | the order of the combo is `unverified`, so this is a doubt, not an error |
 | Wizard Succession | 5302 Prime: Freeze III: tooltip 16270, ours 6530 | lines of the tooltip that no attack we read does, or that come in another way of using it |

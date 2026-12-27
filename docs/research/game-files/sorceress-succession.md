@@ -16,9 +16,9 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | hits explained | 39 |
 | hits not explained | 0 |
 | with ways into other skills | 39 |
-| starts | 61 |
-| pairs "start of A into B" with a way in | 1581 |
-| of them only with a condition that could not be judged | 55 |
+| starts | 60 |
+| pairs "start of A into B" with a way in | 1553 |
+| of them only with a condition that could not be judged | 54 |
 
 ## Checks
 
@@ -76,7 +76,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 
 Left out of the table: 4 lines that differ by an "x" the website dropped.
 
-Conditions that could not be judged, by the pairs that need them: `not learned(379)` 52; `guard gauge(2,100,0)` 3.
+Conditions that could not be judged, by the pairs that need them: `not learned(379)` 51; `guard gauge(2,100,0)` 3.
 
 ## Succession forms
 
@@ -113,7 +113,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 582 | Storming Crow II | 0 | 1969% x1 | same | 90 |
 | 1356 | Shard Explosion | 30 | 2805% x1, 6270% x1, 10395% x1, 15180% x1 | same, with a key held or pressed | 102 |
 | 1413 | Flow of Darkness II | 0 | 1796% x1 | same | 87 |
-| 1500 | Ultimate: Shadow Eruption | 9 | 1242% x2 | same | 114, 94, 126 |
+| 1500 | Ultimate: Shadow Eruption | 9 | 5018% x2 | same | 94, 126 |
 | 1779 | Scythe Training V | 0 | 947% x1, 947% x1, 1421% x1, 947% x1, 947% x1, 1421% x1, 603% x2, 947% x1 | same, with a key held or pressed | 190 |
 | 1783 | Cartian's Protection | 6 | 2006% x2 | same | 246 |
 | 1789 | Soul Harvest | 5 | 3602% x2, 4829% x2 | same | 150 |

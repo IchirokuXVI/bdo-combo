@@ -3,7 +3,7 @@ import { ChangedMark } from '../ChangedMark/ChangedMark.tsx'
 import styles from './ChangeBox.module.scss'
 
 export type ChangeBoxProps = {
-  /** "Changed by us: damage", "Left out by us", "Added by us: cooldown". */
+  /** "Changed by us: damage", "Left out by us", "Added by us: cooldown", "From a class sheet: Spirit Arrows". */
   title: string
   /** Why, in a sentence or two. */
   children: ReactNode
@@ -14,7 +14,7 @@ export type ChangeBoxProps = {
 /**
  * The details of something we corrected by hand, under the figures of a
  * skill (mocks 91 and 92): what, why, both values and the source. The list
- * of every correction is a `FactTable` on "Our changes".
+ * of all of them is a `FactTable` on "Other sources".
  */
 export function ChangeBox({ title, children, facts }: ChangeBoxProps) {
   return (

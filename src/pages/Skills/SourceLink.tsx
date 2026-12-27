@@ -1,11 +1,22 @@
 import type { SourceText } from '../../data/ourChanges.ts'
+import styles from './SkillsPage.module.scss'
 
-/** Where a correction comes from: patch notes are a link, a test is words. */
+/** Where a value comes from: anything on the web is a link, a test in the game is words. */
 export function SourceLink({ source }: { source: SourceText }) {
-  if (!source.href) return source.text
+  const text = (
+    <>
+      {source.text}
+      {source.date && (
+        <>
+          , <span className={styles.date}>{source.date}</span>
+        </>
+      )}
+    </>
+  )
+  if (!source.href) return text
   return (
     <a href={source.href} target="_blank" rel="noreferrer">
-      {source.text}
+      {text}
     </a>
   )
 }

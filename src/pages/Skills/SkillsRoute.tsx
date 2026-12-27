@@ -1,17 +1,16 @@
 import { useEffect, useRef } from 'react'
 import { useNavigationType, useSearchParams } from 'react-router'
-import { changeRows } from '../../data/changeRows.ts'
 import { CLASS_SPECS, type ClassSpec } from '../../data/classes.ts'
 import { useSkillFiles } from '../../data/gameSkills.ts'
 import { keepSearch, lastSearch } from '../../data/lastSearch.ts'
-import { OVERRIDES, specOf } from '../../data/ourChanges.ts'
-import { readFrom } from '../../data/skillPage.ts'
+import { MONSTER_ROWS, SITE_ROWS, SOURCED_SPECS, skillSourceRows } from '../../data/otherSources.ts'
+import { OVERRIDES } from '../../data/ourChanges.ts'
 import { loadedSkillInfo, useSkillInfo } from '../../data/skillInfo.ts'
-import { OurChangesPage } from './OurChangesPage.tsx'
+import { OtherSourcesPage } from './OtherSourcesPage.tsx'
 import { SkillsPage } from './SkillsPage.tsx'
 
 const base = import.meta.env.BASE_URL
-const CHANGES_HREF = `${base}#/skills/changes`
+const SOURCES_HREF = `${base}#/skills/other-sources`
 
 const searchOf = (of: ClassSpec, skill?: string) => {
   const params = new URLSearchParams({ class: of.class, spec: of.spec })
@@ -71,37 +70,32 @@ export function SkillsRoute() {
       iconOf={(no) => iconOf(of, no)}
       hrefOf={(no) => hrefOf(of, no)}
       skillRef={column}
-      changes={OVERRIDES.overrides.length}
-      changesHref={CHANGES_HREF}
+      sourcesHref={SOURCES_HREF}
     />
   )
 }
 
-/** The classes and specs with a change: their files have the names of its skills. */
-const CHANGED = CLASS_SPECS.filter((of) =>
-  OVERRIDES.overrides.some((entry) => specOf(entry) === of),
-)
-const CHANGED_CLASSES = [...new Set(CHANGED.map((of) => of.class))]
+const SOURCED_CLASSES = [...new Set(SOURCED_SPECS.map((of) => of.class))]
 
-/** "Our changes" with the real data, at `#/skills/changes`. */
-export function OurChangesRoute() {
-  const { files, failed, retry } = useSkillFiles(CHANGED)
-  useSkillInfo(CHANGED_CLASSES)
+/** "Other sources" with the real data, at `#/skills/other-sources`. */
+export function OtherSourcesRoute() {
+  const { files, failed, retry } = useSkillFiles(SOURCED_SPECS)
+  useSkillInfo(SOURCED_CLASSES)
   const ready = files.every((file) => file !== undefined)
-  const changes = ready
-    ? changeRows(OVERRIDES.overrides, (of) => files[CHANGED.indexOf(of)])
+  const skills = ready
+    ? skillSourceRows(OVERRIDES.overrides, (of) => files[SOURCED_SPECS.indexOf(of)])
     : undefined
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [])
-  const client = Math.max(...OVERRIDES.overrides.map((entry) => entry.client))
 
   return (
-    <OurChangesPage
-      changes={changes}
+    <OtherSourcesPage
+      skills={skills}
       failed={failed}
       onRetry={retry}
-      read={readFrom(client, OVERRIDES.region, OVERRIDES.checked)}
+      monsters={MONSTER_ROWS}
+      sites={SITE_ROWS}
       backHref={`${base}#/skills${lastSearch('skills')}`}
       iconOf={iconOf}
       hrefOf={hrefOf}

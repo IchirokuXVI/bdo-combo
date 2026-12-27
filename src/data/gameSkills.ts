@@ -157,6 +157,19 @@ export type GameSkill = {
   versions?: Readonly<Record<string, unknown>>
   /** One entry for each field that holds our own value (decision 0056). */
   changed?: readonly GameChanged[]
+  /** Attacks whose damage only a class sheet gives (decision 0076). They are in the pieces like any other. */
+  sheet?: readonly GameSheetFigure[]
+}
+
+/** Attacks whose damage comes in part from a class sheet. */
+export type GameSheetFigure = {
+  /** "Spirit Arrows". */
+  what: string
+  /** Those the files give, and all of them with the sheet's. */
+  game: readonly GameDamage[]
+  damage: readonly GameDamage[]
+  why: string
+  source: string
 }
 
 /** A field of a skill with our own value: what the files say of it, and why ours is there. */
@@ -204,6 +217,8 @@ export type GameSkillsFile = {
    */
   ignored: Readonly<Record<string, IgnoredSkill>>
   choices: readonly GameChoice[]
+  /** The Succession passives that `passive_hits` name, by number. */
+  passives?: Readonly<Record<string, { name: string }>>
   /** Skill number, as text → the skill. */
   skills: Readonly<Record<string, GameSkill>>
 }
