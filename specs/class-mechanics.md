@@ -18,6 +18,7 @@ yet. What was found, with its sources, is on the page of each spec,
 |---|---|---|
 | [Kunoichi Succession](#kunoichi-succession) | the three jutsu and their release | accepted by the owner, 2026-12-27 |
 | [Ninja Succession](#ninja-succession) | Shadow Blade's poison; Concealment | draft, 2026-12-27 |
+| [Musa Succession](#musa-succession) | Prime: Serene Mind; uses on cooldown | draft, 2026-12-27 |
 
 ## Exceptions that hold in one style only
 
@@ -38,20 +39,20 @@ A list of needs, not a design. The shared system is designed once the classes ar
 
 | no. | need | asked for by | expected |
 |---|---|---|---|
-| N1 | a mark with a time, given by a use off cooldown, by a hit, or by either | Kunoichi S | Musa S, Agent A |
+| N1 | a mark with a time, given by a use off cooldown, by a hit, or by either | Kunoichi S, Musa S | Agent A |
 | N2 | a skill that asks for one or several marks: it does other damage (and may take another time), and it ends them | Kunoichi S | |
 | N3 | a level that hits raise, each level with its own time, and what it falls to | | Agent A |
-| N4 | a use on cooldown, with its own damage: free, or only with a mark. It does not start the cooldown again. A skill whose damage on cooldown is not known is not offered | Kunoichi S, only for the release of 4664, Ninja S | Musa S |
-| N5 | extra hits that come by themselves when something with its own cooldown is ready | | Musa S |
+| N4 | a use on cooldown, with its own damage: free, or only with a mark. It does not start the cooldown again. A skill whose damage on cooldown is not known is not offered | Kunoichi S, only for the release of 4664, Ninja S, Musa S | |
+| N5 | extra hits that come by themselves when something with its own cooldown is ready | Musa S | |
 | N6 | a class buff toggle that also sets a state | | Agent A and S |
 | N7 | more hits of a skill while a state is on | | Agent S |
 | N8 | a form: which skills it allows, what switches it, a buff while in it | | Drakania A |
 | N9 | a skill that repeats the damage of the one before it | | Agent A |
 | N10 | a pick made before the fight that changes damage | | Agent A and S |
-| N11 | what is up at the first step, and what a loop carries into its next pass | Kunoichi S | all with a state |
-| N12 | the search tells combos apart by their state, and keeps one that is still building it | Kunoichi S | all with a state |
-| N13 | the builder says why a skill does its lower damage, or cannot be used | Kunoichi S | all; drawn and approved before it is built |
-| N14 | a skill that nothing starts from standing is not the first of a combo and does not come after a wait | Kunoichi S (3114), Ninja S | flows of every class |
+| N11 | what is up at the first step, and what a loop carries into its next pass | Kunoichi S, Musa S | all with a state |
+| N12 | the search tells combos apart by their state, and keeps one that is still building it | Kunoichi S, Musa S | all with a state |
+| N13 | the builder says why a skill does its lower damage, or cannot be used | Kunoichi S, Musa S | all; drawn and approved before it is built |
+| N14 | a skill that nothing starts from standing is not the first of a combo and does not come after a wait | Kunoichi S (3114), Ninja S, Musa S | flows of every class |
 | N15 | a movement skill with no damage as a step: its time, which skills it can cut short and after how many hits, and which follow it | Kunoichi S (920) | most classes |
 | N16 | a skill cannot follow another while a skill with the same keys is looked at first and can be used: that one comes out. On cooldown it still does when the game lets it be used then (N4). Not when the player has locked it | Kunoichi S (4643 and 3114), Ninja S | every class: the client has the order for each piece |
 | N17 | a class and spec can leave a skill out of one style, in generated combos and in suggestions, while the other styles use it | Kunoichi S (4976 in Low APM) | unknown |
@@ -177,6 +178,38 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/ninja-success
 **Needs**: N4, N14, N16.
 
 **Check**, `computed` by hand: 420 poison damage over 6 s is less than one hit of 3368% did on a scarecrow at Kunoichi's test (483.9). C1 does not change, since it has 4701 before 6796 and no use on cooldown.
+
+## Musa Succession
+
+Status: draft, not accepted. Page: [mechanics.md](../docs/research/musa-succession/mechanics.md).
+
+**Rule**
+
+| | |
+|---|---|
+| Mark | Serene Mind, 7 s, one at a time (buff 18627, group 682). A new one starts the time again |
+| Given by a hit, off cooldown | 4744, 4748, 4759, 4765, 4757, 4756, 4762, 3165, 3154 (third attack), 424 |
+| Given by the use, off cooldown | 4768, 2743, 3173 |
+| Used up | by a use **on cooldown** of 4758 Prime: Blooming, 4755 Prime: Gale, 1465 Rising Storm: Blaze or 4767 Prime: Crust Crusher. A use off cooldown leaves it (a player's claim, S155) |
+| On cooldown with Serene Mind | 4758 42%, 4755 60%, 1465 60% of the normal damage. 4767 not known: not offered |
+| On cooldown without it | 4762 58.5%, 4744 45%, 4756 40%, 4752 34% |
+| The cooldown | a use on cooldown does not start it again, and gives no Serene Mind |
+| 1278 Carver: Typhoon | 2 hits of 3196% come with 4756 Carver by themselves when 1278 is ready (8 s, its own) |
+
+**Simplification**
+
+| what | why it changes little |
+|---|---|
+| Tiger Blade (1289) is not modelled | Serene Mind does not work with it, and no combo has it |
+| all shares on cooldown but those of 4758 and 4762 may be left out of the search | the page works out that none of the others is above the average of a good combo |
+
+**Data to add**: Serene Mind on the giving skills, with "on a hit" or "at the use"; the shares above; 1278 as hits of 4756 with a cooldown of 8 s; the start list of N14.
+
+**At the start**: no Serene Mind, 1278 ready. A loop carries both.
+
+**Needs**: N1, N4, N5, N11, N12, N13, N14.
+
+**Check**, by hand from the owner's shares: Carver, first use: 6060 + 2 x 3196 = 12 452%, again 6 to 8 s later 6060%. Cyclone Slash then Blooming, both on cooldown: 12 784 x 0.585 + 24 466 x 0.42 = 7 479 + 10 276 = 17 755% before buffs, in 0.53 s.
 
 ## Open questions
 

@@ -111,6 +111,7 @@ so each one stays here, also after its numbers are replaced. The source ids are 
 | Zenkins | <https://www.youtube.com/@zenkins778> | [BDO - Awakening Mystic PVE Infinite Combo](https://www.youtube.com/watch?v=tAhIoaRIinY) (S115) | 2026-08-07 | A PvE combo of mystic-awakening, from its description | `mystic-awakening/mechanics.md` |
 | Zjester00 | <https://www.youtube.com/@zjester00> | [Black Desert Online: Sage Awakening PvE COMBO](https://www.youtube.com/watch?v=ERd67Hbo-4s) (S152) | 2026-02-27 | A PvE combo of sage-awakening, from its description | `sage-awakening/mechanics.md` |
 | 낙동강효리알 | <https://www.youtube.com/channel/UCpvD8dxqpMpi3z0J_HcDy0A> | [검은사막전승위치 제피로스 사냥dps](https://www.youtube.com/watch?v=9Gi9Lu3P4vw) (S92) | 2026-08-20 | Monster HP and DPS at Zephyros Castle | `damage/zone-monsters.md`, `damage/dps-from-footage.md` |
+| GottzBDO | <https://www.youtube.com/@GottzBDO> | [Succession Musa Infinite PVE COMBO Guide For Beginners 2026](https://www.youtube.com/watch?v=A-WXTc5j8vQ) (S155) | 2026-10-19 | How Serene Mind is used, and two endless combos of musa-succession | `musa-succession/mechanics.md` |
 
 ## To analyze
 

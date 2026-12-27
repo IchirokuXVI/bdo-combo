@@ -81,6 +81,7 @@ The first pass of the night of 2026-12-27, one row for each spec, in the order i
 | spec | state | sources read | missing |
 |---|---|---|---|
 | Ninja Succession | done | S01, S06, S12, S14 to S17 (read before), files | the shares on cooldown of the other eight skills; the tooltip damage of 3107 Death's Descent and 3118 Ground Thrust, which count 0 in the app and are in no combo. |
+| Musa Succession | done | S105, S155, owner's tests, files | the shares on cooldown of 4767 Prime: Crust Crusher and of the extra attack of 4744 Prime: Divider; the time of 1465 Blaze when it is cut. |
 
 ## The first six
 

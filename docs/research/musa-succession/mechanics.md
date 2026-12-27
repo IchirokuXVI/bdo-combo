@@ -1,6 +1,6 @@
 # Musa Succession: mechanics and combos
 
-Checked: 2026-12-26. Region: NA/EU. Patch: 2026-12-24 (client 3561).
+Checked: 2026-12-27. Region: NA/EU. Patch: 2026-12-24 (client 3561).
 Tooltips: S04 and the installed client, by [`game_files_tables.py`](../../../scripts/research/game_files_tables.py).
 Numbers of ours are `computed` by [`combo_compare.mjs`](../../../scripts/research/combo_compare.mjs) with the app's code.
 How to read this page: [class-mechanics.md](../class-mechanics.md). The combos are for comparing, not for the app.
@@ -78,7 +78,7 @@ One player only. Searched: "musa succession pve combo 2026", GottzBDO, Qube Corn
 **A**: 3165 Absolute: Blind Thrust, 4755 Prime: Gale III, 4758 Prime: Blooming, 4744 Prime: Divider IV, 4758 Prime: Blooming, 424 Mountain Divide, 4759 Prime: Blind Slash, 4752 Prime: Rising Storm IV, 4756 Prime: Carver, 4758 Prime: Blooming, 4748 Prime: Dragon Bite IV, 4758 Prime: Blooming, 4765 Prime: Backstep Slash III, 4752 Prime: Rising Storm IV.
 The player wrote keys; the numbers are ours, from the keys of `game-skills.json`. Which skill SPACE and Shift+F are is `unverified` (3165 and 424 taken).
 
-**Ours**, the best of the generator at 16 s, "Most damage", default Parameters: 4744 Prime: Divider IV, 4752 Prime: Rising Storm IV, 4756 Prime: Carver, 4758 Prime: Blooming, 4755 Prime: Gale III, 4762 Prime: Cyclone Slash III, 3165 Absolute: Blind Thrust, 3153 Absolute: Slice, 4748 Prime: Dragon Bite IV, 4759 Prime: Blind Slash, 6122 Elvia: Immovable Path, 2817 Pouncing Dragon, 4028 Gale Slash, 4744 Prime: Divider IV, 4757 Prime: Retaliation, 424 Mountain Divide, 4029 Storm Slash, 2818 Quick Shot, 4756 Prime: Carver, 4752 Prime: Rising Storm IV, 4748 Prime: Dragon Bite IV, 3165 Absolute: Blind Thrust, 3166 Absolute: Nemesis Slash, 4759 Prime: Blind Slash, 4744 Prime: Divider IV, 4767 Prime: Crust Crusher, 4755 Prime: Gale III, 4762 Prime: Cyclone Slash III, 4758 Prime: Blooming, 4765 Prime: Backstep Slash III, 1454 Arrow Grapple III, 3153 Absolute: Slice, 2817 Pouncing Dragon, 4744 Prime: Divider IV, 4748 Prime: Dragon Bite IV, 4756 Prime: Carver, 3165 Absolute: Blind Thrust, 4752 Prime: Rising Storm IV. 15.72 s, 1 388 489% damage, 88 313 %/s.
+**Ours**, the best of the generator at 16 s, "Most damage", default Parameters: 4744 Prime: Divider IV, 4752 Prime: Rising Storm IV, 4756 Prime: Carver, 4758 Prime: Blooming, 4755 Prime: Gale III, 4762 Prime: Cyclone Slash III, 3165 Absolute: Blind Thrust, 3153 Absolute: Slice, 4748 Prime: Dragon Bite IV, 4759 Prime: Blind Slash, 6122 Elvia: Immovable Path, 2817 Pouncing Dragon, 4028 Gale Slash, 4744 Prime: Divider IV, 4757 Prime: Retaliation, 424 Mountain Divide, 4029 Storm Slash, 2818 Quick Shot, 4756 Prime: Carver, 4752 Prime: Rising Storm IV, 4748 Prime: Dragon Bite IV, 3165 Absolute: Blind Thrust, 3166 Absolute: Nemesis Slash, 4759 Prime: Blind Slash, 4744 Prime: Divider IV, 4767 Prime: Crust Crusher, 4755 Prime: Gale III, 4762 Prime: Cyclone Slash III, 4758 Prime: Blooming, 4765 Prime: Backstep Slash III, 1454 Arrow Grapple III, 3153 Absolute: Slice, 2817 Pouncing Dragon, 4744 Prime: Divider IV, 4748 Prime: Dragon Bite IV, 4756 Prime: Carver, 3165 Absolute: Blind Thrust, 4752 Prime: Rising Storm IV. 15.72 s, 1 259 891% damage, 80 134 %/s (the same steps scored again on 2026-12-27).
 
 ## Differences
 
@@ -98,14 +98,33 @@ Skills whose largest use in the app is below the sum of their tooltip:
 | 3230 Absolute: Charged Stub Arrow | 4 710 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
 | 4748 Prime: Dragon Bite IV | 12 090 | 6 106 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 3164 Absolute: Dragon Claw | 10 452 | 3 852 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 4768 Prime: Flame Rush | 2 004 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
-| 3168 Absolute: Lunar Slash | 7 512 | 3 756 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 | 4757 Prime: Retaliation | 15 772 | 7 886 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 | 3153 Absolute: Slice | 10 335 | 2 385 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 | 1451 Ultimate: Nemesis Slash | 13 104 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
+
+## Second look, 2026-12-27
+
+For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game's files, client 3561, by [`class_mechanics_facts.py`](../../../scripts/research/class_mechanics_facts.py) and one-off reads of the action file. "Player": what a player says, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| Serene Mind comes when the hit lands (it asks "hit connected"), and at the use, without a hit, for 4768 Flame Rush, 2743 and 3173 Musa Spirit | files | attack events of 4740 |
+| What gives it, by number: 4744 Divider, 4748 Dragon Bite, 4759 Blind Slash, 4765 Backstep Slash, 4757 Retaliation, 4756 Carver, 4768 Flame Rush, 4762 Cyclone Slash, 3165 Blind Thrust, 3154 Whirlwind Cut (its third attack), 424 Mountain Divide; at the use 2743, 3173. The Absolutes of the same names are replaced by the Primes in Succession | tooltip | 4740 |
+| A use of Prime: Blooming **off** cooldown does not take Serene Mind away; only a use on cooldown does | player | S155, 2026-10-19. It agrees with the owner's test, where Cyclone Slash gave it before a use on cooldown |
+| Of the four skills, only Blooming is worth using on cooldown; the pair is Cyclone Slash, then Blooming, reached with LMB from Carver or Blind Slash | player | S155; the same as our table above |
+| Dragon Bite is mostly left out; Backstep Slash only to move | player | S155 |
+| 424 Mountain Divide is used from Rising Storm: Blaze through 4029 Storm Slash or Retaliation, then into 2817 Pouncing Dragon | player | S155 |
+| Never first: 202, 1278, 1454, 1465 Blaze, 3164, 3165, 3166, 3168, 3230, 4757, 4762 Cyclone Slash. After a wait too | files | `class_mechanics_facts.py`, FIRST |
+| 4756 Prime: Carver: the tooltip's second 3030% x2 is another line, and Carver: Typhoon (1278) adds 2 x 3196% when ready | files; owner | the text above |
+
+**C**, GottzBDO, S155, the first of two endless combos, from the transcript (names matched by us, `unverified`): 4744 Prime: Divider, 4755 Prime: Gale, 4762 Prime: Cyclone Slash, 4758 Prime: Blooming, 4762 Cyclone Slash (on cooldown), 4758 Blooming (on cooldown), 4756 Prime: Carver, 4762 Cyclone Slash (on cooldown), 4758 Blooming (on cooldown), 4759 Prime: Blind Slash, 4762 Cyclone Slash (on cooldown), 4758 Blooming (on cooldown), 4748 Prime: Dragon Bite, 4755 Gale (on cooldown), 4762 Cyclone Slash, 4752 Prime: Rising Storm, 1465 Blaze, 4029 Storm Slash or 4757 Retaliation, 424 Mountain Divide, 2817 Pouncing Dragon. In the second pass Divider comes first again. The second combo starts with Rising Storm and Blaze.
+
+The combos of this page scored again with the app of 2026-12-27: A 29.85 s, 19 788 %/s (3 breaks); Ours 15.72 s, 80 134 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
+
+Missing: the shares on cooldown of 4767 Prime: Crust Crusher and of the extra attack of 4744 Prime: Divider; the time of 1465 Blaze when it is cut.
 
 ## Open questions
 
 - How much Prime: Crust Crusher does on cooldown with Serene Mind. Not worth a test: even its full damage is below the average of our combo.
 - How much the extra attack of Prime: Divider (7547%) does on cooldown: only its first 4 hits were measured. It has a damage line of its own.
-- No second player was found.
+- A second player was found on 2026-12-27: combo C, under "Second look".
