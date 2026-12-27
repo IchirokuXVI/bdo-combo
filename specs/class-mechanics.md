@@ -56,6 +56,7 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Scholar](#scholar) | alchemic circle | draft, 2026-12-27 |
 | [Drakania Succession](#drakania-succession) | stored ions | draft, 2026-12-27 |
 | [Mystic Succession](#mystic-succession) | Martial Spirit Shards | draft, 2026-12-27 |
+| [Archer](#archer) | Watcher, Breath of the Spirit | draft, 2026-12-27 |
 
 ## Exceptions that hold in one style only
 
@@ -1158,6 +1159,22 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/mystic-succes
 **Needs**: N2, N3, N11, N12, N13.
 
 **Check**: 5408 with 3 shards 34 274%, then 5406 at once: no shards, 12 452%.
+
+## Archer
+
+Status: draft, not accepted. Page: [mechanics.md](../docs/research/archer-ascension/mechanics.md).
+
+**Rule**: Watcher (3915) is the class buff, 30 s of 180: AP +20, Critical Hit Rate +100%, and 3941 and 3932 charged at once.
+
+**Simplification**: left out, as the class buffs of 180 s of other classes. Breath of the Spirit is left out: it adds no attack.
+
+**Data to add**: the lines of 3941 and 3932, plain and full.
+
+**At the start**: nothing.
+
+**Needs**: none of its own.
+
+**Check**: 3941 held to its full charge does the same 22 608% without Watcher; it only takes longer.
 
 ## Open questions
 

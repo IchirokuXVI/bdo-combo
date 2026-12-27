@@ -1,6 +1,6 @@
 # Archer Ascension: mechanics and combos
 
-Checked: 2026-12-26. Region: NA/EU. Patch: 2026-12-24 (client 3561).
+Checked: 2026-12-27. Region: NA/EU. Patch: 2026-12-24 (client 3561).
 Tooltips: S04 and the installed client, by [`game_files_tables.py`](../../../scripts/research/game_files_tables.py).
 Numbers of ours are `computed` by [`combo_compare.mjs`](../../../scripts/research/combo_compare.mjs) with the app's code.
 How to read this page: [class-mechanics.md](../class-mechanics.md). The combos are for comparing, not for the app.
@@ -48,7 +48,7 @@ The player wrote the names. "RMB hold: 2x Flows & Righteous Smite (when availabl
 **B**: 3947 Glissade, 3353 Absolute: Gaping Darkness, 3457 Absolute: Covering Fire, 3946 Full Bloom III, 3926 Uproot III, 3937 Radiant Explosion IV, 6762 Marked Bloom, 3919 Spear of Sylvia IV, 3932 Luthraghon's Call IV, 3922 Flow: Echoes of the Call, 3927 Flow: Light's Trail, 3946 Full Bloom III.
 The player wrote keys; the numbers are ours, from the keys of `game-skills.json`.
 
-**Ours**, the best of the generator at 15 s, "Most damage", default Parameters: 3353 Absolute: Gaping Darkness, 3947 Glissade, 3926 Uproot III, 3937 Radiant Explosion IV, 3946 Full Bloom III, 3457 Absolute: Covering Fire, 3422 Absolute: Bolt of Radiance, 3372 Absolute: Earth Shatter, 6762 Marked Bloom, 3919 Spear of Sylvia IV, 3947 Glissade, 3937 Radiant Explosion IV, 3342 Absolute: Meteor Dive, 3926 Uproot III, 3946 Full Bloom III, 3353 Absolute: Gaping Darkness, 3372 Absolute: Earth Shatter, 6762 Marked Bloom, 3919 Spear of Sylvia IV, 3947 Glissade, 3457 Absolute: Covering Fire, 6129 Elvia: Resenting Arrow. 14.35 s, 1 369 495% damage, 95 430 %/s.
+**Ours**, the best of the generator at 15 s, "Most damage", default Parameters: 3353 Absolute: Gaping Darkness, 3947 Glissade, 3926 Uproot III, 3937 Radiant Explosion IV, 3946 Full Bloom III, 3457 Absolute: Covering Fire, 3422 Absolute: Bolt of Radiance, 3372 Absolute: Earth Shatter, 6762 Marked Bloom, 3919 Spear of Sylvia IV, 3947 Glissade, 3937 Radiant Explosion IV, 3342 Absolute: Meteor Dive, 3926 Uproot III, 3946 Full Bloom III, 3353 Absolute: Gaping Darkness, 3372 Absolute: Earth Shatter, 6762 Marked Bloom, 3919 Spear of Sylvia IV, 3947 Glissade, 3457 Absolute: Covering Fire, 6129 Elvia: Resenting Arrow. 14.35 s, 1 369 495% damage, 95 430 %/s (the same steps scored again on 2026-12-27).
 
 ## Differences
 
@@ -68,16 +68,28 @@ Skills whose largest use in the app is below the sum of their tooltip:
 |---|---|---|---|
 | 3427 Breath of the Spirit | 4 000 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
 | 6129 Elvia: Resenting Arrow | 17 976 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
-| 3914 Greatbow Training X | 6 718 | 2 033 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
-| 3932 Luthraghon's Call IV | 26 982 | 0 | `our data`: the attacks behind the charge were not read |
-| 3941 Piercing Light III | 38 552 | 0 | `our data`: the attacks behind the charge were not read |
-| 3938 Shadebound Beam | 5 822 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
+| 3914 Greatbow Training X | 6 718 | 2 917 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
+| 3941 Piercing Light III | 38 552 | 22 608 | `our data`: the attacks behind the charge were not read |
 | 3338 Absolute: Spirit Arrow | 18 148 | 1 396 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 | 3453 Absolute: Storm of Light | 7 756 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
 | 3926 Uproot III | 22 422 | 14 268 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 3440 Absolute: Verdure Clout | 15 448 | 5 150 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 3426 Absolute: Winged Strike | 11 052 | 5 526 | `not known`: the tooltip adds up lines that may not come in one use; not looked at further |
 | 3437 Absolute: Wrath of Nature | 15 952 | 10 634 | `charge`: the tooltip lists the damage before and after a full charge; one use has one of them |
+
+## Second look, 2026-12-27
+
+For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game's files, client 3561, by [`class_mechanics_facts.py`](../../../scripts/research/class_mechanics_facts.py) and one-off reads of the action file. "Player": what a player says, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| Watcher lasts 30 s of 180: AP +20, accuracy, Critical Hit Rate +100%, and +10% to the damage of back, down, air and critical hits | files | buff 12772, group 604, and the effects of 3915 |
+| 3941 and 3932 use line 2 while it is on: 11 304% x2 and 7438% x2, up to 4 hits | files | ways in that ask for the buff |
+| Breath of the Spirit gives small damage over time or a slow, not a new attack | files | effects of 3447 and 3431 |
+
+**C**, Borsty, S111, in keys: W+RMB, W+E, A/D+F, Shift+E, S+F, Shift+LMB, S+Q, Q, Shift+RMB, RMB (held for 3 skills), Shift+E.
+
+The combos of this page scored again with the app of 2026-12-27: A 15.07 s, 73 886 %/s (1 break); B 12.48 s, 88 002 %/s (1 break); Ours 14.35 s, 95 430 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
+
+Missing: nothing that changes a normal combo.
 
 ## Open questions
 
