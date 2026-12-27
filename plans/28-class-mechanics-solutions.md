@@ -131,7 +131,7 @@ mechanic (plan 25 lists 7, not 8) still have none. Figures to put right are in
 | Corsair Succession | done | files, S230, S153 | nothing: still no mechanic. That 6700 and 6731 call helpers is not settled: neither guide uses them for that. |
 | Ranger Awakening | third look | files, S198, S231, S232 | the exact share on cooldown of 1860 and 1888. |
 | Wizard Awakening | done | files, S202 | nothing. |
-| Drakania Succession | done | files, the owner, S209, S210 | a combo of 2026 by name: both videos have no text. 6978 has no time in our data. |
+| Drakania Succession | third look | files, the owner, S209, S210, S231, S232, S260 | whether 6923 gives 9 or 6. A look at the ion bar in the game would tell; the tooltip is trusted. |
 | Hashashin Awakening | done | the owner, files, S207 | nothing to ask. 5598 counts 9600% in the app (one small twister, 12 hits) for 22 080%. |
 | Hashashin Succession | done | the owner, files, S217 | nothing to ask. |
 | Wukong | third look | the owner, files, S206, S231, S232, S244, S264, S265 | nothing that keeps it from being built. |

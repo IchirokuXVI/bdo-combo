@@ -72,6 +72,8 @@ because of a state. That is what most rows below come down to.
 | Wukong | Fighting Buddha | partly | N7, counted as always on | the versions are known; 12 empowered skills use what one C in a combo gives back |
 |  | Final version in place of rank III | no | N10 | which skills (files) |
 |  | The gourd out of another skill | partly | a version by the skill before it: N7 | 3 hits, not 5 |
+| Drakania Succession | Ions | no | N2, N3, N12, N13 | who gives and who takes (tooltips, S71); only on hit (S260) |
+|  | Two waves or one | no | N7, by the counter | S260 |
 <!-- rows -->
 
 ## What is missing, the most asked for first

@@ -76,6 +76,25 @@ The combos of this page scored again with the app of 2026-12-27: A 10.52 s, 41 7
 
 Missing: a combo of 2026 by name: both videos have no text. 6978 has no time in our data.
 
+## Third look, 2026-12-27
+
+The class sheets with their formulas and notes (S71), the official patch notes (S231), BDO Class Hub (S232) and guides. "Sheet" and "player" are claims of
+players, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| Ions given: Skewer 9; Fang and Annihilation 6; Dominion 6, or 1 a hit when left early; Raze 3. The skills that spend take 3 | sheet | S71, by Menzies. Our spec has 9 for 6923 from its tooltip |
+| A skill gives its ions only when it hits something; W + RMB is the one that gives them in the air too | player | S260, 2026-10-14, in Thai |
+| The first pass of a combo may run short of ions; after that they are enough | player | S260 |
+| Without ions the skill on S + C ends after its first wave; with them it has two. Shift + RMB held releases twice | player | S260 |
+| The slow charge of these skills is skipped when they come right after another skill | player | S260; it agrees with the draft |
+| Damage of nearly all her skills went up on 2026-11-19; Markthanan's Heart also works for those who spend ions since 2026-03-26 | official | S231 |
+| The sheet is from before 2026-11-19, so its figures are out of date | sheet | S71: Brimbolt Strike 143.88 plain, 299.5 + 61.64 with ions |
+
+**In the app**: a combo can be made; it counts the full charge for four skills even with no ions left. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+
+Still missing: whether 6923 gives 9 or 6. A look at the ion bar in the game would tell; the tooltip is trusted.
+
 ## Open questions
 
 - A and B are from the Global Lab: the numbers may have changed on the live server.
