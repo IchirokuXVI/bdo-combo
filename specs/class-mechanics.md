@@ -37,6 +37,7 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Sage Awakening](#sage-awakening) | Overcharged | draft, 2026-12-27 |
 | [Wizard Succession](#wizard-succession) | Quickened Spell, one Prime of each pair | draft, 2026-12-27 |
 | [Warrior Awakening](#warrior-awakening) | Burning Moxie, Executioner | draft, 2026-12-27 |
+| [Sorceress Succession](#sorceress-succession) | Shards of Darkness, Abyssal Vanguard | draft, 2026-12-27 |
 
 ## Exceptions that hold in one style only
 
@@ -67,7 +68,7 @@ A list of needs, not a design. The shared system is designed once the classes ar
 | N8 | a form: which skills it allows, what switches it, a buff while in it | Drakania A, Seraph, Nova A | |
 | N9 | a skill that repeats the damage of the one before it | Agent A, Guardian S | |
 | N10 | a pick made before the fight that changes damage | Agent S, Seraph, Witch S, Wizard S | Agent A and S |
-| N11 | what is up at the first step, and what a loop carries into its next pass | Kunoichi S, Musa S, Drakania A, Berserker S, Woosa S, Dosa A, Dark Knight S, Nova A, Wizard S | all with a state |
+| N11 | what is up at the first step, and what a loop carries into its next pass | Kunoichi S, Musa S, Drakania A, Berserker S, Woosa S, Dosa A, Dark Knight S, Nova A, Wizard S, Sorceress S | all with a state |
 | N12 | the search tells combos apart by their state, and keeps one that is still building it | Kunoichi S, Musa S, Drakania A, Seraph, Dosa A, Nova A | all with a state |
 | N13 | the builder says why a skill does its lower damage, or cannot be used | Kunoichi S, Musa S, Drakania A, Seraph, Nova A | all; drawn and approved before it is built |
 | N14 | a skill that nothing starts from standing is not the first of a combo and does not come after a wait | Kunoichi S (3114), Ninja S, Musa S, Agent A, Agent S, Drakania A, Witch A, Maegu S, Guardian A, Guardian S, Seraph, Berserker S, Woosa S, Dosa A, Dark Knight S, Witch S, Woosa A | flows of every class |
@@ -703,6 +704,34 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/warrior-awake
 **Needs**: none beyond what is built.
 
 **Check**, combo A: 1758 counts 25 202% = 2 x 12 601, the full charge. Nothing else depends on a state.
+
+## Sorceress Succession
+
+Status: draft, not accepted. Page: [mechanics.md](../docs/research/sorceress-succession/mechanics.md).
+
+**Rule**
+
+| | |
+|---|---|
+| Shards | a counter of 0 to 40, 10 for a shard. Hits add to it; the strong version of a skill takes 10 |
+| Strong versions | 4568 14 050%, 4604 21 076%, 4595 x1.4: they come out when 10 or more are there |
+| Shard Explosion (1356) | takes all of them: 2805, 6270, 10 395 or 15 180% for 1 to 4 |
+| Abyssal Vanguard (4564) | the class buff, 30 s: All AP +45 and 30 fragments |
+
+**Simplification**
+
+| what | why it changes little |
+|---|---|
+| A normal rotation always has a shard, so 4568, 4595 and 4604 count their strong version always | 4568 pays for itself, and at least 8 skills of the rotation give fragments (S194) |
+| 1356 and the absorptions are left out | they spend what the strong versions need |
+
+**Data to add**: the strong lines of 4568, 4595, 4603, 4604 and 4840, and a time for 4604.
+
+**At the start**: 4 shards, by Dark Trade before the fight (S194, a player).
+
+**Needs**: N2 and N3 only if the simplification is refused; N11.
+
+**Check**: 4568 once: 10 taken, 2 hits x 5 = 10 earned. It counts 14 050%, not 14 050 / 1.4 = 10 036%.
 
 ## Open questions
 

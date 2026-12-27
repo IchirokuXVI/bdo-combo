@@ -1,6 +1,6 @@
 # Sorceress Succession: mechanics and combos
 
-Checked: 2026-12-26. Region: NA/EU. Patch: 2026-12-24 (client 3561).
+Checked: 2026-12-27. Region: NA/EU. Patch: 2026-12-24 (client 3561).
 Tooltips: S04 and the installed client, by [`game_files_tables.py`](../../../scripts/research/game_files_tables.py).
 Numbers of ours are `computed` by [`combo_compare.mjs`](../../../scripts/research/combo_compare.mjs) with the app's code.
 How to read this page: [class-mechanics.md](../class-mechanics.md). The combos are for comparing, not for the app.
@@ -57,7 +57,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 
 **B**: 4597 Prime: Violation, 4593 Prime: Bloody Calamity, 1209 Imminent Doom, 4592 Prime: Midnight Stinger, 4568 Prime: Shadow Eruption IV, 2735 Shadow Ignition, 4596 Prime: Turn-back Slash, 4579 Prime: Abyssal Flame III, 200 Prime: Darkness Released, 4585 Prime: Crow Flare III, 4604 Succession: Ultimate: Shadow Eruption, 2813 Engulfing Shadow, 4592 Prime: Midnight Stinger, 4576 Prime: Claws of Darkness IV, 4594 Prime: Dark Flame, 4840 Succession: Ultimate: Dark Flame, 4585 Prime: Crow Flare III, 4592 Prime: Midnight Stinger, 4035 Shadow Hellfire, 4582 Prime: Black Wave III, 4585 Prime: Crow Flare III, 4592 Prime: Midnight Stinger.
 
-**Ours**, the best of the generator at 6 s, "Most damage", default Parameters: 4579 Prime: Abyssal Flame III, 200 Prime: Darkness Released, 4592 Prime: Midnight Stinger, 4576 Prime: Claws of Darkness IV, 2813 Engulfing Shadow, 4597 Prime: Violation, 4593 Prime: Bloody Calamity, 2735 Shadow Ignition, 4596 Prime: Turn-back Slash, 4568 Prime: Shadow Eruption IV, 2736 Crow Nightmare, 4585 Prime: Crow Flare III, 4592 Prime: Midnight Stinger, 4035 Shadow Hellfire, 4582 Prime: Black Wave III, 2814 Abyssal Blow. 5.75 s, 513 395% damage, 89 287 %/s.
+**Ours**, the best of the generator at 6 s, "Most damage", default Parameters: 4579 Prime: Abyssal Flame III, 200 Prime: Darkness Released, 4592 Prime: Midnight Stinger, 4576 Prime: Claws of Darkness IV, 2813 Engulfing Shadow, 4597 Prime: Violation, 4593 Prime: Bloody Calamity, 2735 Shadow Ignition, 4596 Prime: Turn-back Slash, 4568 Prime: Shadow Eruption IV, 2736 Crow Nightmare, 4585 Prime: Crow Flare III, 4592 Prime: Midnight Stinger, 4035 Shadow Hellfire, 4582 Prime: Black Wave III, 2814 Abyssal Blow. 6.22 s, 595 299% damage, 95 676 %/s (the same steps scored again on 2026-12-27).
 
 ## Differences
 
@@ -67,7 +67,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | B, 1209 Imminent Doom: left out, no time in our data | `our data` | it has no time in `game-skills.json`: no attack or no start of its own was read, so no step can use it |
 | B, 4840 Succession: Ultimate: Dark Flame: left out, no time in our data | `our data` | it has no time in `game-skills.json`: no attack or no start of its own was read, so no step can use it |
 | B, 4592 Prime: Midnight Stinger: on cooldown, ready in 0.37 s; put a wait before it | `not known` | the cooldown of the tooltip, against our times of the steps before it; the player may be slower than our times |
-| 4593 Prime: Bloody Calamity, row "Bloody Calamity faster": sheet 29 304%, ours 19 536% | `our data` | the sheet counts 2 of 2 hits of 9768%, 1 of 1 hits of 9768%; the app has fewer hits |
+| 4593 Prime: Bloody Calamity, row "Bloody Calamity faster": sheet 29 304%, ours 39 072% | `our data` | the sheet counts 2 of 2 hits of 9768%, 1 of 1 hits of 9768%; the app has fewer hits |
 | 4568 Prime: Shadow Eruption IV, row "Shadow Eruption precancelled": sheet 14 050%, ours 10 036% | `mechanic` | 1.4 times the tooltip; the sheet counts it with a shard |
 | 4596 Prime: Turn-back Slash, row "Turn Back Slash Last Hit faster": sheet 9 020%, ours 12 860% | `cut short` | the sheet counts 2 of 2 hits of 4510%: its row leaves the skill early |
 | 4582 Prime: Black Wave III, row "Black Wave fast": sheet 40 176%, ours 10 416% | `our data` | the sheet counts 6 hits of 5208% (at most 6), 3 hits of 2976%; the app has fewer hits |
@@ -83,11 +83,28 @@ Skills whose largest use in the app is below the sum of their tooltip:
 |---|---|---|---|
 | 4579 Prime: Abyssal Flame III | 29 516 | 18 474 | `charge`: the tooltip lists the damage before and after a full charge; one use has one of them |
 | 4582 Prime: Black Wave III | 19 344 | 10 416 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 4593 Prime: Bloody Calamity | 48 840 | 19 536 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
-| 4594 Prime: Dark Flame | 13 188 | 7 536 | `not known`: the tooltip adds up lines that may not come in one use; not looked at further |
-| 2878 Absolute: Dark Split | 11 682 | 1 298 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 4572 Prime: Dream of Doom IV | 32 876 | 0 | `charge`: its attack is behind a charge; ours reads 0, which is `our data` too |
+| 4593 Prime: Bloody Calamity | 48 840 | 39 072 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
+| 2878 Absolute: Dark Split | 11 682 | 9 086 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
+| 4572 Prime: Dream of Doom IV | 32 876 | 20 230 | `charge`: its attack is behind a charge; ours reads 0, which is `our data` too |
 | 1356 Shard Explosion | 34 650 | 0 | `mechanic`: it needs shards |
+
+## Second look, 2026-12-27
+
+For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game's files, client 3561, by [`class_mechanics_facts.py`](../../../scripts/research/class_mechanics_facts.py) and one-off reads of the action file. "Player": what a player says, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| One shard is 10 of the counter: the strong versions ask for 10 and take 10 (4568, 4595, 4604) | files | `sub resource(4,10,0)` on the ways in; S194 says the same of Ultimate: Dark Flame, which takes 10 |
+| The strong versions are lines of their own: 4568 Shadow Eruption 14 050% (1.4 times the plain one), 4604 Ultimate: Shadow Eruption 21 076% (2.1 times), 4595 Rushing Crow 1.4 times | files for the version, sheet for the factor | action pieces with `_P`; the sheet |
+| 4568 earns 5 for each hit and 4603 and 4595 earn 2 each; 4572 gives 13 or 20, 1789 gives 5, 200 gives 4 (tooltips). The passive 4591 adds 2 for each absorption | files, tooltips | ATT_COUNT_FRAGMENTS in the skill text |
+| 4568 does 2 hits, so it earns 10: the shard it spends comes back | computed | 2 x 5 = 10 |
+| Out of stamina, a dodge spends 10 fragments by itself | player | S194, 2025-09-21 |
+| Dark Trade from a quick slot gives 40 fragments: a fight can start with 4 shards | player | S194, 2025-09-21 |
+| Skills that give fragments back: Shadow Eruption, Bloody Calamity, Hellfire, Darkness Released, Engulfing Shadow, Ignition, Abyssal Flame, Dream of Doom | player | S194, 2025-09-21 |
+
+The combos of this page scored again with the app of 2026-12-27: A 6.60 s, 78 989 %/s (1 break); B 10.74 s, 59 875 %/s (4 breaks); Ours 6.22 s, 95 676 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
+
+Missing: the damage of 4603 and 4840 with a shard. In our data 4604, 4840 and 1209 have no time or count nothing, and 4579, 4593, 4576, 4572 and 1356 differ from their tooltip: to check.
 
 ## Open questions
 
