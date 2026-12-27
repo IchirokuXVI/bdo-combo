@@ -100,6 +100,24 @@ The combos of this page scored again with the app of 2026-12-27: A 5.95 s, 71 67
 
 Missing: whether a hit on 10 enemies gives Star's Breath once or 10 times. It decides whether Accel is always on (question 44).
 
+## Third look, 2026-12-27
+
+The class sheets with their formulas and notes (S71), the official patch notes (S231), BDO Class Hub (S232) and guides. "Sheet" and "player" are claims of
+players, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| Plain and Accel, as the sheet counts them: 5904 / 5910 Fleche 14 661 and 4125% x9; 5901 / 5911 Remise 6127% x5 and 7407% x5; 5918 / 5914 Star's Call 10 018% x3 and 10 832% x2; Frozen Ring 6847% x5 and 7225% x4; Swooping Ring 7770% x2 and 8710% x2 | sheet | S71, by hiLLo. On cooldown 40% |
+| Star's Breath for each hit, in %: Star's Call 5, Starfall 4, Slicing Ring 3, Fleche 2, Brutal Ring 1.6, Twisted Orbit 1. 5923 Fuse Gravity gives 25 at once | official | S231, 2025-04-30 and 2026-06-25 |
+| From under 15%, Star's Ring, Fuse Gravity, Star's Ring, 5909 Combust Life and Fuse Gravity fill it to about 90% | player | S232 |
+| A loop that never leaves Accel for long is played | player | S250, 2026-07-08 |
+| 5894 Comet and 5913 Lunge make 5880 Break Orbit ready again | official | S231, 2025-12-11 |
+| 5901 Remise plain has a second set of attacks: 24 508% where the app has 12 254% | files; sheet | [class-data-figures.md](../class-data-figures.md) |
+
+**In the app**: it mixes Accel and plain versions in one combo, which nobody can play, and leaves out 8 hits of 5910 and 2 of 5911. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+
+Still missing: nothing that keeps it from being built.
+
 ## Open questions
 
 - How much Star's Breath each hit gives.

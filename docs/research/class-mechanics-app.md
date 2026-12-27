@@ -40,6 +40,9 @@ because of a state. That is what most rows below come down to.
 |  | Extra flowers of 7692 | no | N7 | 1537% x4 more after 4 skills off cooldown |
 |  | Second use of 7687 within 10 s | no | N7 | 3114% x2 |
 |  | Flowers planted before the pull | no | nothing: they count once | leave out of a loop |
+| Nova Awakening | Accel: 7 skills change to another version | no | N8, N12, N13 | both versions' damage (S71) |
+|  | Star's Breath fills the bar | no | N3, only if Accel is not counted as always on | each skill's gain (S231). Two skills and Fuse Gravity bring back most of it |
+|  | All AP +40 of En Garde | partly | N6 | 30 s of 30 |
 <!-- rows -->
 
 ## What is missing, the most asked for first

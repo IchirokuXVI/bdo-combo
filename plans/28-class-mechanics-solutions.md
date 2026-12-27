@@ -99,7 +99,7 @@ mechanic (plan 25 lists 7, not 8) still have none. Figures to put right are in
 | Dark Knight Succession | done | S71, S108, S183, S184, S185, files | nothing for the mechanic. The time of 2274 Succession: Flow: Ravage Rake. |
 | Witch Succession | done | S71, S186, S187, files | nothing for the mechanic. The damage of 4989 Meteor Shower: Focus and 4950 Blizzard: Storm (the app counts 0), and the time of 4964. |
 | Woosa Awakening | third look | S71, S188, files, S231, S232, S251, S252 | nothing that keeps it from being built. How many flowers stand before a pull is the player's matter. |
-| Nova Awakening | done | S71, S189, files | whether a hit on 10 enemies gives Star's Breath once or 10 times. It decides whether Accel is always on (question 44). |
+| Nova Awakening | third look | S71, S189, files, S231, S232, S250 | nothing that keeps it from being built. |
 | Sage Awakening | done | S120, S152, S190, files | how much faster a skill is after Bolt or Lightning Surge: the files show no number for it and no source gives one (old question 27). |
 | Wizard Succession | done | S71, S191, S192, files | nothing. |
 | Warrior Awakening | done | S134, S135, S193, files | nothing that changes damage. |
