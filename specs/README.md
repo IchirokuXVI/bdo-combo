@@ -98,5 +98,6 @@ Research findings are not specs. They live in
 | [0071](decisions/0071-ninja-from-the-game-files.md) | Succession Ninja is scored from the game's files, like every class; skills by number | proposed |
 | [0072](decisions/0072-class-buff-attack-speed-does-not-add.md) | The class buff's attack speed does not add to a skill's: the biggest counts. Black Spirit's Rage and add-ons add | accepted |
 | [0073](decisions/0073-dragging-a-skill-in-the-timeline.md) | The hits of a skill are changed by dragging it in the Timeline of the combo builder | proposed |
+| [0074](decisions/0074-generated-loops.md) | The generator makes loops: a switch, what is best, an opener that is in every pass, and nothing shown when none works without waits | accepted |
 
 Template: [decisions/TEMPLATE.md](decisions/TEMPLATE.md)
