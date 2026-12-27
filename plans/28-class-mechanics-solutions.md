@@ -106,7 +106,7 @@ mechanic (plan 25 lists 7, not 8) still have none. Figures to put right are in
 | Sorceress Succession | third look | files, S194, S231, S232 | nothing that keeps it from being built. |
 | Dark Knight Awakening | done | files, S196 | nothing that changes damage. |
 | Deadeye | third look | files, S197, S231, S232, S262 | nothing that keeps it from being built. |
-| Shai | done | files, S121, S199 | the damage of a use of One-Two-Three on cooldown (question 31), and times for 3859 and 4204 in our data. The leaf stacks were not found in our data of the class: which skill Space is there is unverified. |
+| Shai | third look | files, S121, S199, S231, S232, S258, S259 | nothing that keeps it from being built. A check in the game that the second Go! has full damage would still be good (question 31). |
 | Sorceress Awakening | done | files, S201, S122 | how much 1806 gains from a shard. In our data 1796 counts 18 040% of 49 861% and that is the plain charge; 1810 and 2869 are right. |
 | Maegu Awakening | done | files, S204, the sheet | the factors, by a test (question 14). |
 | Dosa Succession | done | the owner, files, S109 | nothing that changes damage in a loop. |

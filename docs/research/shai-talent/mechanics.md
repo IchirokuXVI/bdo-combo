@@ -81,6 +81,26 @@ The combos of this page scored again with the app of 2026-12-27: A 6.24 s, 35 57
 
 Missing: the damage of a use of One-Two-Three on cooldown (question 31), and times for 3859 and 4204 in our data. The leaf stacks were not found in our data of the class: which skill Space is there is unverified.
 
+## Third look, 2026-12-27
+
+The class sheets with their formulas and notes (S71), the official patch notes (S231), BDO Class Hub (S232) and guides. "Sheet" and "player" are claims of
+players, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| 4204 Go! 6595% x9 (59 355%), only during the first part of 3866 One-Two-Three, which does 3082% x7 by the sheet | sheet | S71 |
+| One-Two-Three into Go! three times, in 388 to 405 frames, all three at full damage, though 3866 has 5 s of cooldown | sheet | S71. It answers question 31 as far as players go |
+| With Eat This! locked, Go! can be repeated without any key to cancel; before, each needed one | player | S258, 2026-09-29 |
+| Combo: Tuck-and-Roll, Hop-Three, Kwik-Two, then One-Two-Three into Go! as often as wanted | player | S258; the same in S71 |
+| Another player has no fixed order: whatever is ready, and Tuck-and-Roll often for attack speed +20% | player | S259, 2026-07-28 |
+| The songs' AP buff (+40) and Outta My Way! (+32 with 3 leaves) do not add up: the songs' one counts | player | S259 |
+| Damage Reduction -20 of her skill does not add up with that of add-ons | player, after tests | S258 |
+| At most 30 Florin's Leaves; songs and Sun's Fury every 60 s | official; player | S231; S232 |
+
+**In the app**: no combo of today's players can be made: Go! has no damage in our data and it is more than half of theirs. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+
+Still missing: nothing that keeps it from being built. A check in the game that the second Go! has full damage would still be good (question 31).
+
 ## Open questions
 
 - Whether Go! resets the cooldown of One-Two-Three.

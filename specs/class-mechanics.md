@@ -829,7 +829,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/shai-talent/m
 
 **Simplification**: Go! is a flow of 3866, with its own damage and time, that starts after 1 hit (decision 0067).
 
-**Data to add**: damage and time of 4204; time of 3859.
+**Data to add**: that 4204 has its full damage also when 3866 is on cooldown (S71, S258, players); damage and time of 4204; time of 3859.
 
 **At the start**: nothing.
 
