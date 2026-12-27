@@ -228,6 +228,7 @@ Every video, used or waiting, with its creator's channel: [`videos.md`](videos.m
 | S211 | "BDO Mystic Succ PvE COMBO & ADDONS" | Borsty | Published 2025-09-22; read 2026-12-27 | E | https://www.youtube.com/watch?v=t9ZyJWUIpFw | A combo of mystic-succession in keys. Description and transcript where there is one; footage not watched |
 | S212 | "Awakening Ninja PvE Guide September 2026" | Kthulupwns85 | Published 2026-09-17; read 2026-12-27 | E | https://www.youtube.com/watch?v=_oL0opA-W50 | Which skills give speed and AP in ninja-awakening. The combo itself is only shown, not said. Description and transcript where there is one; footage not watched |
 | S213 | "BDO Warrior Succ PvE COMBO & ADDONS" | Borsty | Published 2025-09-26; read 2026-12-27 | E | https://www.youtube.com/watch?v=_LPc-pq6tjU | A combo of warrior-succession in keys. Description and transcript where there is one; footage not watched |
+| S214 | "BDO Corsair Awakening PvE COMBO & ADDONS" | Borsty | Published 2025-09-20; read 2026-12-27 | E | https://www.youtube.com/watch?v=ya-g24DSisY | A combo of corsair-awakening in keys. Description and transcript where there is one; footage not watched |
 
 ## Opened and not used
 

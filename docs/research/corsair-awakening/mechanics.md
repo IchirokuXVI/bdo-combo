@@ -1,6 +1,6 @@
 # Corsair Awakening: mechanics and combos
 
-Checked: 2026-12-26. Region: NA/EU. Patch: 2026-12-24 (client 3561).
+Checked: 2026-12-27. Region: NA/EU. Patch: 2026-12-24 (client 3561).
 Tooltips: S04 and the installed client, by [`game_files_tables.py`](../../../scripts/research/game_files_tables.py).
 Numbers of ours are `computed` by [`combo_compare.mjs`](../../../scripts/research/combo_compare.mjs) with the app's code.
 How to read this page: [class-mechanics.md](../class-mechanics.md). The combos are for comparing, not for the app.
@@ -46,7 +46,7 @@ Both are from the class sheet (S71), by two authors together. A second player wa
 
 **B**: 6706 Close Quarters: Charge, 6678 Close Quarters: Suppress IV, 6704 Pirate's Life For Me, 6702 Ocean's Allure, 6695 Cap'n's Orders: Open Fire! III, 6692 Crow's Mark III, 6703 Wind-piercer Patraca, 6682 Surface-slicer Patraca, 6698 Flow: Earth-render Patraca, 6689 Sun-shielder Patraca III, 6681 Spare No Quarter! IV, 6704 Pirate's Life For Me, 6702 Ocean's Allure, 6720 Wave Blast, 6736 Vigor Rush, 6701 Light 'Em Up.
 
-**Ours**, the best of the generator at 7 s, "Most damage", default Parameters: 6706 Close Quarters: Charge, 6704 Pirate's Life For Me, 6703 Wind-piercer Patraca, 6702 Ocean's Allure, 6692 Crow's Mark III, 6720 Wave Blast, 6736 Vigor Rush, 6518 Absolute: Crashing Wave, 6535 Absolute: Squall, 6581 Absolute: Wave Pout, 6665 Absolute: Tide's Kiss. 6.66 s, 521 574% damage, 78 273 %/s.
+**Ours**, the best of the generator at 7 s, "Most damage", default Parameters: 6706 Close Quarters: Charge, 6704 Pirate's Life For Me, 6703 Wind-piercer Patraca, 6702 Ocean's Allure, 6692 Crow's Mark III, 6720 Wave Blast, 6736 Vigor Rush, 6518 Absolute: Crashing Wave, 6535 Absolute: Squall, 6581 Absolute: Wave Pout, 6665 Absolute: Tide's Kiss. 6.66 s, 521 574% damage, 78 273 %/s (the same steps scored again on 2026-12-27).
 
 ## Differences
 
@@ -61,7 +61,7 @@ Both are from the class sheet (S71), by two authors together. A second player wa
 | 6701 Light 'Em Up, row "Light them Up ( no canon dmg )": sheet 15 280%, ours 6 092% | `mechanic` | the sheet counts every hit of the tooltip, and 9 188% of the scallywags |
 | 6695 Cap'n's Orders: Open Fire! III, row "Cap's Orders with follow up": sheet 48 948%, ours 19 394% | `mechanic` | the sheet counts every hit of the tooltip, and 3 692% of the scallywags |
 | A, time of a step: 4 of 10 within 10%; most apart: Vigor Rush ( after wave blast swap ) (sheet 0.50 s, ours 2.19 s), pirate's life crouching 2 (sheet 0.70 s, ours 1.96 s), Cap's Orders with follow up (sheet 1.72 s, ours 1.04 s), Closer Quarter: charge (sheet 0.67 s, ours 0.50 s) | `not known` | the order is `unverified`, and our time of a step depends on the next skill. The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 4 of the 6. All are in the table of times of the overview |
-| 6678 Close Quarters: Suppress IV, row "Closer Quarter Supress ( First part only )": sheet 7 158%, ours 11 158% | `not known` | no whole number of the tooltip's hits gives the sheet's figure |
+| 6678 Close Quarters: Suppress IV, row "Closer Quarter Supress ( First part only )": sheet 7 158%, ours 18 596% | `not known` | no whole number of the tooltip's hits gives the sheet's figure |
 | 6703 Wind-piercer Patraca, row "Wind piercer patraca ( after crows )": sheet 21 970%, ours 18 046% | `mechanic` | the sheet counts every hit of the tooltip, and 3 924% of the scallywags |
 | 6682 Surface-slicer Patraca, row "Surface slicer patraca ( after wind piercer )": sheet 18 968%, ours 15 044% | `mechanic` | the sheet counts every hit of the tooltip, and 3 924% of the scallywags |
 | B, time of a step: 5 of 14 within 10%; most apart: Vigor Rush ( after wave blast swap ) (sheet 0.50 s, ours 2.19 s), Crows's Mark Standing (sheet 0.70 s, ours 1.50 s), Light them Up ( no canon dmg ) (sheet 0.50 s, ours 1.07 s), Cap's Orders with follow up (sheet 1.72 s, ours 1.38 s) | `not known` | The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 7 of the 9. All are in the table of times of the overview |
@@ -73,10 +73,23 @@ Skills whose largest use in the app is below the sum of their tooltip:
 | skill | tooltip, % | app at most, % | why |
 |---|---|---|---|
 | 6695 Cap'n's Orders: Open Fire! III | 45 256 | 19 394 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 6674 Close Quarters: Basic V | 14 721 | 2 103 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
-| 6678 Close Quarters: Suppress IV | 18 596 | 11 158 | `not known`: the tooltip adds up lines that may not come in one use; not looked at further |
 | 6696 Heart-catcher Patraca | 1 664 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
-| 6487 Absolute: Splashin' Around | 12 798 | 2 133 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
+
+## Second look, 2026-12-27
+
+For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game's files, client 3561, by [`class_mechanics_facts.py`](../../../scripts/research/class_mechanics_facts.py) and one-off reads of the action file. "Player": what a player says, not tested by us.
+
+| what | how sure | source |
+|---|---|---|
+| 6700 changes the weapon: the text of the skill gives +25% for the Cap'n, +30% for the Trio, +25% for the Duo | files | CRIO_MODE in the text of 6700 |
+| 6695 also calls an anchor (helper 60197) | files | effects of 6695 |
+| 6704 (F) and 6706 are used twice in a pass | player | S214, 2025-09-20: F twice; the match with 6704 is by its key |
+
+**C**, Borsty, S214, in keys: Shift+Z, RMB, a skill on the hotkey, Shift+E, S+LMB, Shift+F, F, Space, RMB, LMB, Shift+RMB, Shift+LMB, F, Space, and again.
+
+The combos of this page scored again with the app of 2026-12-27: A 9.57 s, 53 301 %/s (1 break); B 14.29 s, 58 453 %/s (1 break); Ours 6.66 s, 78 273 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
+
+Missing: whether calling the Duo again starts its 6 shots again (question 46). 6695 counts 19 394% of 45 256% in our data.
 
 ## Open questions
 

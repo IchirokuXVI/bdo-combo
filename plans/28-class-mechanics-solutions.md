@@ -123,6 +123,7 @@ The first pass of the night of 2026-12-27, one row for each spec, in the order i
 | Ninja Awakening | done | files, S212 | the combo of the video of 2026-09-17, in frames. 2094 counts 25 304% in the app, which is the charged line without its second part (40 454% by the tooltip). |
 | Warrior Succession | done | files, S213 | nothing. |
 | Maehwa Succession | done | the owner, files, S142 | the damage of the second set of attacks for each skill, line by line; the sheet has it in its "Red" rows, whose sums are not always a whole number of hits. |
+| Corsair Awakening | done | the owner, files, S214 | whether calling the Duo again starts its 6 shots again (question 46). 6695 counts 19 394% of 45 256% in our data. |
 
 ## The first six
 

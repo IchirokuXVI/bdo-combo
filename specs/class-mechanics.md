@@ -60,6 +60,7 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Ninja Awakening](#ninja-awakening) | Asura, stances | draft, 2026-12-27 |
 | [Warrior Succession](#warrior-succession) | none that matters: Warrior's Spirit is always on | draft, 2026-12-27 |
 | [Maehwa Succession](#maehwa-succession) | Red Petals and Red Blade, Tiger Blade | draft, 2026-12-27 |
+| [Corsair Awakening](#corsair-awakening) | Scallywags, secret weapon | draft, 2026-12-27 |
 
 ## Exceptions that hold in one style only
 
@@ -80,7 +81,7 @@ A list of needs, not a design. The shared system is designed once the classes ar
 
 | no. | need | asked for by | expected |
 |---|---|---|---|
-| N1 | a mark with a time, given by a use off cooldown, by a hit, or by either | Kunoichi S, Musa S, Woosa S, Dosa A, Dark Knight S, Woosa A, Hashashin A | Agent A |
+| N1 | a mark with a time, given by a use off cooldown, by a hit, or by either | Kunoichi S, Musa S, Woosa S, Dosa A, Dark Knight S, Woosa A, Hashashin A, Corsair A | Agent A |
 | N2 | a skill that asks for one or several marks: it does other damage (and may take another time), and it ends them | Kunoichi S, Woosa S, Dosa A, Dark Knight S, Witch S, Hashashin A, Drakania S, Mystic S | |
 | N3 | a level that hits raise, each level with its own time, and what it falls to | Dosa S, Drakania S, Mystic S | Agent A |
 | N4 | a use on cooldown, with its own damage: free, or only with a mark. It does not start the cooldown again. A skill whose damage on cooldown is not known is not offered | Kunoichi S, only for the release of 4664, Ninja S, Musa S, Witch S, Sage A, Shai | |
@@ -90,7 +91,7 @@ A list of needs, not a design. The shared system is designed once the classes ar
 | N8 | a form: which skills it allows, what switches it, a buff while in it | Drakania A, Seraph, Nova A, Deadeye, Striker A, Maegu A, Striker S, Wukong, Maehwa S | |
 | N9 | a skill that repeats the damage of the one before it | Agent A, Guardian S | |
 | N10 | a pick made before the fight that changes damage | Agent S, Seraph, Witch S, Wizard S, Wukong | Agent A and S |
-| N11 | what is up at the first step, and what a loop carries into its next pass | Kunoichi S, Musa S, Drakania A, Berserker S, Woosa S, Dosa A, Dark Knight S, Nova A, Wizard S, Sorceress S, Mystic A, Deadeye, Nova S, Sorceress A, Striker A, Maegu A, Striker S, Wukong, Dosa S, Drakania S, Mystic S, Maehwa S | all with a state |
+| N11 | what is up at the first step, and what a loop carries into its next pass | Kunoichi S, Musa S, Drakania A, Berserker S, Woosa S, Dosa A, Dark Knight S, Nova A, Wizard S, Sorceress S, Mystic A, Deadeye, Nova S, Sorceress A, Striker A, Maegu A, Striker S, Wukong, Dosa S, Drakania S, Mystic S, Maehwa S, Corsair A | all with a state |
 | N12 | the search tells combos apart by their state, and keeps one that is still building it | Kunoichi S, Musa S, Drakania A, Seraph, Dosa A, Nova A, Deadeye, Maegu A, Drakania S, Mystic S | all with a state |
 | N13 | the builder says why a skill does its lower damage, or cannot be used | Kunoichi S, Musa S, Drakania A, Seraph, Nova A, Drakania S, Mystic S | all; drawn and approved before it is built |
 | N14 | a skill that nothing starts from standing is not the first of a combo and does not come after a wait | Kunoichi S (3114), Ninja S, Musa S, Agent A, Agent S, Drakania A, Witch A, Maegu S, Guardian A, Guardian S, Seraph, Berserker S, Woosa S, Dosa A, Dark Knight S, Witch S, Woosa A, Shai, Sorceress A | flows of every class |
@@ -1232,6 +1233,37 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/maehwa-succes
 **Needs**: N8, N11.
 
 **Check**: 4687 once in 30 s keeps it on: no pass of a combo is longer than 14 s here.
+
+## Corsair Awakening
+
+Status: draft, not accepted. Page: [mechanics.md](../docs/research/corsair-awakening/mechanics.md).
+
+**Rule**
+
+| helper | called by | its damage |
+|---|---|---|
+| Actin' Cap'n | the 5 Patraca skills | 1962% x2, once |
+| Trio | 6692, 6698, Entangling Vortex | 2632% x2, once |
+| Cannoneer Duo | 6700, 6695 | 1846% x2, 6 shots in about 25 s |
+| all three | 6701 | |
+
+With the secret weapon (6700) each does 25 or 30% more, but for one time in four.
+
+**Simplification**
+
+| what | why it changes little |
+|---|---|
+| The Cap'n and the Trio are a fixed addition to the skill that calls them | each attacks once and leaves |
+| The Duo does 22 152% for each 25 s, whoever calls it | a new call while it fires is taken to add nothing |
+| The secret weapon is left out or an average: + 0.75 x 25% = 18.75% | it fails one time in four |
+
+**Data to add**: 3924% to each Patraca skill, 5264% to each caller of the Trio.
+
+**At the start**: no helper.
+
+**Needs**: N1 for the time of the Duo, N11.
+
+**Check**: 6703, a Patraca, adds 2 x 1962 = 3924%; 6692 adds 2 x 2632 = 5264%; the Duo 12 x 1846 = 22 152%.
 
 ## Open questions
 
