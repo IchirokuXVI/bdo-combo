@@ -1,0 +1,9 @@
+# Aetherion Castle, the owner's recording (S272), Kunoichi, Succession, total AP 1,797, EU, recorded and read 2026-12-27.
+# Not one value a second, so not for footage_packs.py. Read by hand from the analyzer's whole window (DMG dealt).
+# The analyzer starts at about second 17 of the recording.
+# Quest counter 'Defeat 2,000 monsters' and DMG dealt in million, between waves:
+#   1542 112.56 (second 137), 1551 130.92, 1560 149.2, 1569 168.10, 1577 184.43;
+#   1625 232.69, 1634 251.42 (the count is less sure, not used);
+#   1674 279.62 (second 315), 1683 299, 1692 316.70, 1701 335.66, 1710 353.76, 1719 372.40, 1727 388.646 (second 439).
+# Not used, spirits die by themselves: seconds 112 to 137, 240 to 256, 290 to 301. The mechanic with the crowd: 452 to 480.
+# Possessed Muraka: seconds 499 to 539; the only target from second 517, at 546.03, to its death at 556.743.

@@ -1,6 +1,6 @@
 # DPS of each class, from footage
 
-Checked: 2026-12-25. Region: servers of the videos, not always said. Patch: each video's date.
+Checked: 2026-12-25; the two rows of the owner 2026-12-27. Region: servers of the videos, not always said. Patch: each video's date.
 
 What players really do, read from Marni's Combat Analyzer in their videos as in
 [`reading-footage.md`](reading-footage.md). It is here to compare later with what the app
@@ -44,6 +44,8 @@ gives for the same class, AP and combo. All `measured`; the videos are in
 | kEHqich_aNc | 2026-08-19 | Mystic | Awakening | 1,732 to 1,762 | Nymphamaré Castle | 8:47, and to 59 min now and then | 1.00 after 6:09; 0.89 after 14:28; 0.88 after 29:25; 0.87 near 59 min | 1.7 to 2.2 | not seen | not readable: no skill names on screen |
 | yiw0z__bjkA | 2026-08-10 | Ninja | Awakening | 381 displayed, total not shown | Nymphamaré Castle | 9:06, and to 15:31 now and then | 0.77 after 8:54; 0.70 after 15:31 | 0.9 to 1.3 | not seen | below |
 | 55oMy_LWl34 | 2026-08-11 | Seraph | not said | 1,981 to 1,983 | Gavinya Coastal Cliff | 4:53, every 3 to 6 s, and to 58:40 now and then | 0.81 after 4:53; 0.79 after 19:55; 0.77 after 58:40 | about 0.8 | Volcano Golem 0.43 | not readable: no skill names on screen |
+| the owner's recording (S272) | 2026-12-27 | Kunoichi | Succession | 1,797 | Nymphamaré Castle | 5:11 | 0.95 after 5:11 | not worked out | not worked out | not read |
+| the owner's recording (S272) | 2026-12-27 | Kunoichi | Succession | 1,797 | Aetherion Castle | about 8:43 | 0.91 after 7:06, before the mechanic with the crowd; about 1.06 at the end, with it | not worked out | Possessed Muraka about 0.5 | not read |
 
 - **Average DPS** is what the analyzer shows: walking and waiting count.
 - **On a pack** is from the first hit on a pack to the last, on all its monsters together.
@@ -51,6 +53,19 @@ gives for the same class, AP and combo. All `measured`; the videos are in
   the app, which works out one monster.
 - Two rows can be compared only at the same spot: the AP, the monster's DP and the
   blessing change the figure by many times.
+- **Each zone has its own AP cap**, and AP over it counts for only 5%. This is part of why one
+  player has a different DPS in two zones (the owner, 2026-12-27, about the two rows of S272).
+  For those rows (`computed`, [`damage-formula.md`](damage-formula.md), "The formula"; zones from
+  `parameters.json`; no debuffs; the AP was read at Nymphamaré and taken as the same at Aetherion):
+
+  | zone | total AP | cap | counted | damage reduction | net AP |
+  |---|---|---|---|---|---|
+  | Nymphamaré Castle | 1,797 | 1,690 | 1,695.4 | 1,450 | 245.4 |
+  | Aetherion Castle | 1,797 | 1,595 | 1,605.1 | 1,355 | 250.1 |
+
+  The player is over both caps, so a hit does only about 2% more at Aetherion. Without caps it
+  would be 27% more (442 against 347). The cap does not explain the rest: the 0.91 before the
+  mechanic is under the 0.95 of Nymphamaré, and the 1.06 at the end has the mechanic's crowd in it.
 
 ## Combos in the videos
 

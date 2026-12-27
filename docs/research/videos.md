@@ -243,7 +243,7 @@ show it at another moment. How to find more:
 [`damage/reading-footage.md`](damage/reading-footage.md), "Find a video".
 
 **No video found yet** of Aetherion Castle, Orzekea or Star's End with the meter on, and one
-of Sycraia (lower). 20, 26, 23 and 23 videos of them were checked.
+of Sycraia (lower). Aetherion Castle was read from the owner's own recording instead (S272). 20, 26, 23 and 23 videos of them were checked.
 
 Search only from **2026-08-06**: the day [Marni's Combat Analyzer came to NA/EU](https://www.naeu.playblackdesert.com/en-US/News/Detail?groupContentNo=10422&countryType=en-US).
 
