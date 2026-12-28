@@ -124,7 +124,7 @@ players, not tested by us.
 | Beast Form goes on when Berserk Form ends, and Berserk Form gives Bestial Rage too | official | S231, 2025-07-31 |
 | 5441 Lava Piercer is ready again when it is comboed into Shake Off or Evasion | tooltip; official | 5441; S231, 2025-07-31 |
 
-**In the app**: almost right: only the second Tackling Rock is missing, 12 580% every 6 s. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+**In the app**: right: Tackling Rock can be used twice in a row since 2026-12-28. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
 
 Still missing: nothing. What the plain Fierce Strike does without Beast Form does not matter, since it is always on.
 

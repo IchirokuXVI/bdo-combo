@@ -455,7 +455,7 @@ one of them.
 | More hits than the tooltip lists | A line can stand for several attacks (`damage` has it once, `tooltip_hits` counts each), or give the fewest hits and a "max" the data does not keep. The files count (owner, 2026-12-24). The use counts the attacks it has landed, as always; the whole skill does the sum over the attacks of the route with the most of them, the first of those, starts before `continues`, when they are more than `damage` adds up to and do more damage. Ghost Claw: "3140% x2, 4711% x2" is 15702, its 6 attacks do 25124. Violation III: "3026% x1, max 4 hits" twice is 6052, its 8 attacks do 24208. Not for a skill of the rows below on `hits_under` and `summons`, a Wukong skill with `versions`, one whose attacks are counted "on one enemy", one whose `hits_check` starts with `NO`, or one whose `damage` is our own value |
 | `form` with pieces | every use plays the form's route, from whatever start, and its attacks do their `percent`. With no pieces the form changes nothing |
 | `hits_under`, or `summons` | the pieces do not say what the attacks do, or when a summon's land. The use counts the tooltip's damage in full, a line with a "max" at its most when the attacks are as many (Accel: Royal Fencing: Fleche: 9 × 4125 = 37125) (`damage` of the `form` when it has one) when it plays to its end or leaves by a way out after every attack, and nothing when it leaves by an `early` one |
-| A key held or pressed on | How far a key is held depends on what the combo needs from the skill (decision 0057, point 2, `proposed`); that is not built, and one fixed choice for each start stands in. A start marked `held` is the skill played on with its keys, up to the most hits its tooltip gives. The data has it in place of the plain start when the plain start hits nothing, or when it does at least as much damage for its time before most of the skills both lead to, each up to its first way out after every attack (`computed` by `game_files_class.py`). A charge that hits by itself is let go when that does the most damage for its time (Infinite Power IV: 23936, as in S71). Prime: Razor Wind: 13 arrows, 67743%, where its start alone fires none. Prime: Pendulum Kick keeps its first kick: the three together do less for their time. `continues`, the held way of a skill whose starts all stay plain, is not played |
+| A key held or pressed on | How far a key is held depends on what the combo needs from the skill (decision 0057, point 2, `proposed`): see "Both ways of a skill". Of a use that says nothing, one fixed choice for each start decides. A start marked `held` is the skill played on with its keys, up to the most hits its tooltip gives. The data has it in place of the plain start when the plain start hits nothing, or when it does at least as much damage for its time before most of the skills both lead to, each up to its first way out after every attack (`computed` by `game_files_class.py`). A charge that hits by itself is let go when that does the most damage for its time (Infinite Power IV: 23936, as in S71). Prime: Razor Wind: 13 arrows, 67743%, where its start alone fires none. Prime: Pendulum Kick keeps its first kick: the three together do less for their time. A further attack that asks for one more key press is never the fixed choice, unless the start alone does no damage. `continues`, the held way of a skill whose starts all stay plain, is not played |
 | `damage_of` | the skill does another skill's damage ("applies Fan Kick's damage x3"). Each attack has its `percent`, and `damage` is what those of the first start add up to. Flow: Foxflare Encore: 5 attacks of 2972%. A tooltip that gives no number of hits ("Applies Fatal Blow's damage and all effects") does each attack its pieces have; "all effects", or a line "Applies all of Shield Charge's effects", gives it the other skill's critical bonus too. Where only the tooltip of its Succession form says so, that counts in place of the skill's own lines: Absolute: Flow: Ravage Rake, 4 × 4076 = 16304, as in S71. Flow: Fatal Blow Combo after Prime: Fatal Blow III: 2 more hits of 4565%, 18260% with the skill's own, as measured (owner, 2026-12-26). It has its own cooldown |
 | Two forms, of which one comes | Witch and Wizard Awakening: a line that is "empowered into" another while a Keeper is out is not in `damage`. A Keeper is taken as out: Equilibrium Break is 7714% x3 and 2652% x2, 28446% |
 | A line with a "max", of a skill with `summons` | counts at its most: Toxic Flood, "635% x1, max 23 hits", is 14605%. Of lines that never come together one counts: Regular Ammo, not Marni Rounds; the last rank an effect goes by; the full charge; the highest level of Aal's Breath, 12 × 1840 = 22080 (owner, 2026-12-27) |
@@ -547,6 +547,26 @@ was read as its first ("Lines on cooldown between the others", above).
 Worked example, Tamer Awakening, 1921 Allround Spinner: 6 × 5309 = 31 854, and
 5 hits of Heuklang: 5 × 933 = 4665, so 36 519. Left after 3 of its hits:
 3 × 5309 + floor(5 × 3 / 6) × 933 = 15 927 + 1866 = 17 793.
+
+### Both ways of a skill
+
+[Decision 0057](decisions/0057-scoring-a-class-from-the-game-files.md), point 2 (`proposed`). A start with a way with its key held, or
+pressed once more, and one without has both in the data: the start's own, which a step with no number plays, and `also`.
+
+| what | rule |
+|---|---|
+| the numbers a step can have before a skill | those the start's own way can be left after ("A use left after some of its hits"), and those `also` can be left after, all its hits included, less the number the start's own way lands by itself |
+| a number both ways can land | the quicker of the two at the attack speed with no buff |
+| `of`, the most hits, as in "2 of 4" | the hits of the way with the most |
+| `hits_under` or `summons` | no numbers: the pieces do not say when the hits land. `also` is played only into a skill that the start's own way does not lead to |
+| before a wait, and as the last skill | the start's own way |
+
+Worked example, Drakania Awakening, 7013 Sundering Roar, 7332% a hit, before 6992 at +20% attack speed (`computed`,
+`src/data/bothWays.test.ts`): tapped 2 hits, 14 664%, 99.4 frames; with F pressed again 4 hits, 29 328%, 127.6 frames.
+
+A skill of kind `again` in `steps.json` right after itself, with no wait, is not held back by its cooldown and does its full damage. Its
+second use begins from a start that has no way out into itself, so a third one waits. Berserker Succession, 5438 Prime: Tackling Rock:
+2 × (2096 + 2 × 5242) = 25 160%, the second 16.4 frames after the first.
 
 ### What can start a combo
 
@@ -730,9 +750,8 @@ The whole combo, 21 steps:
 
 ## Open questions
 
-- For a class from the game's files (decision 0057, `proposed`): how the app
-  chooses how far a key is held in each combo, in place of the fixed choice
-  (`held`) by damage for time; and when a summon's attacks land.
+- For a class from the game's files (decision 0057, `proposed`): when a
+  summon's attacks land.
   The order of a skill's lines is partly worked out in the app from the counts
   of its hits, where `game-skills.json` has no `lines`.
 - The damage of three skills needs a test in the game, and others are known to

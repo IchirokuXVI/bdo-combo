@@ -786,7 +786,19 @@ def too_many(counts, most):
     return sum(counts.values()) > most[None] if None in most else any(c > most[p] for p, c in counts.items())
 
 
-def held_route(n, first, by_sum=False, ends=None):
+def attacks_next(name, own):
+    """Does this piece, or the one it goes on to, attack under one of these numbers?"""
+    for _ in range(2):
+        if name not in chart.by_name or is_wait(name):
+            return False
+        piece = chart.by_name[name][0]
+        if any(is_attack(h) and h["skill"] in own for h in hits(piece)):
+            return True
+        name = own_next(piece)
+    return False
+
+
+def held_route(n, first, by_sum=False, ends=None, pressed=False):
     """The pieces of the way through a skill that does the most damage to one enemy, the quickest of those, or None.
 
     From a start's first piece, over every way that stays inside the skill: a key held or pressed (at the first
@@ -794,7 +806,8 @@ def held_route(n, first, by_sum=False, ends=None):
     A way with more hits of a percentage than the tooltip's most is not taken. The quickest ways are looked at first.
     Of a skill with a form for when a Keeper is out, only a way that asks for the Keeper's buff will do.
     `by_sum`: only the hits of all lines together may not pass the tooltip's: Absolute: Meteor Shower has 3 attacks of one line and 1 of the
-    other, where the tooltip says 2 and 2. `ends`, a list, gets every way that ends: (damage, time of its last hit, pieces)."""
+    other, where the tooltip says 2 and 2. `ends`, a list, gets every way that ends: (damage, time of its last hit, pieces).
+    `pressed`: also the ways that ask for one more key press for a further attack, which the file keeps with those into other skills."""
     own, most = numbers_of(n), most_of(n)
     past = (lambda c: sum(c.values()) > sum(most.values())) if by_sum else lambda c: too_many(c, most)
     waiting, seen, best, order = [(0.0, 0, first, 1, (), (), PLAYER["begins"], 0.0)], set(), None, 0
@@ -830,6 +843,11 @@ def held_route(n, first, by_sum=False, ends=None):
                     continue
                 a, b = max(a, piece.start), min(b, last)
                 ways += [(f, target, keeper) for f in [a, *(h["frame"] + 0.01 for h in found if h["frame"] >= a)] if f <= b]
+        for first_frame, last_frame_of, target, rest, shared in ways_out(piece)[1] if pressed else ():
+            if shared is None or target == name or used_skill(rest) or re.search("_Cool|Party|WALL|STANCE", target) or not attacks_next(target, own) or not can_go(rest, n, after, plays):
+                continue
+            a, b = max(first_frame, piece.start), min(last_frame_of, last)
+            ways += [(f, target, False) for f in [a, *(h["frame"] + 0.01 for h in found if h["frame"] >= a)] if f <= b]
         if natural != name:
             if not forced:
                 ways.append((last, natural, False))
@@ -1017,6 +1035,7 @@ for spec, numbers in specs.items():
     PLAYED_AS.clear()
     # Skills with no damage that are steps of a combo: steps.json, by hand. One may be played under the number of another.
     moves = {e["skill"]: e.get("played_as", e["skill"]) for e in BY_HAND["steps"] if e["kind"] == "move" and e["spec"] == f"{result['class'].lower().replace(' ', '-')}-{spec}"}
+    again = {e["skill"]: set() for e in BY_HAND["steps"] if e["kind"] == "again" and e["spec"] == f"{result['class'].lower().replace(' ', '-')}-{spec}"}
     numbers = [*numbers, *(n for n in moves if n not in numbers)]
     PLAYED_AS.update({n: m for n, m in moves.items() if n != m})
     if spec == "succession":
@@ -1066,7 +1085,8 @@ for spec, numbers in specs.items():
         own, cuts = own or numbers_of(n), {}
         groups = groups_of(pieces, own)
         for other in damaging:
-            if other == n:
+            # Into itself: only a second use at full damage, and not out of that second use.
+            if other == n and (n not in again or pieces[0].name in again[n]):
                 continue
             way_into = lambda wanted: next_skill(chart, pieces, as_played(other), first_piece(other) if other in quick_only else None, CLASS, 0.0, 0.0, wanted, own, doubts)  # noqa: E731,B023
             ways = {key: way for key, wanted in (("early", 0), ("after_hits", None)) if (way := way_into(wanted))}
@@ -1081,6 +1101,8 @@ for spec, numbers in specs.items():
                     between.append(way)
             if between:
                 cuts[other]["between"] = [as_cut(way) for way in between]
+            if other == n:
+                again[n] |= {way[3] for way in ways.values()}
             for way in (*ways.values(), *between):
                 if way[3] not in data[other]["starts"]:
                     data[other]["starts"][way[3]] = None
@@ -1144,6 +1166,13 @@ for spec, numbers in specs.items():
                     # A charge that hits by itself: the way with the most damage for its time, which may be to let go of it at once.
                     value, landed, path = max(ends, key=lambda x: (x[0] / max(x[1], 1), x[0]))
                     found = value, -landed, path
+                # One more key press for a further attack. It is never the way a use is played unless asked for: that would change
+                # what a combo made before means. So it is looked at only where the start alone is played.
+                asked = False
+                if not has_forms(n) and not by_loops(n) and not (found and found[0] > plain_worth + 0.5 and (not plain_worth or as_fast(found[0], left_at(found[2], cuts_of(n, tuple(found[2]))), plain_worth, left_at(pieces, v["cuts"])))):
+                    more = held_route(n, first, pressed=True)
+                    if more and more[0] > max(plain_worth, found[0] if found else 0) + 0.5:
+                        found, asked = more, True
                 if not found and has_forms(n) and not summons_of(n):  # the form has the pieces of the plain skill
                     found = plain_worth, 0, tuple(pieces)
                 if not found or not has_forms(n) and (too_many(counts, most) or found[0] <= plain_worth + 0.5):
@@ -1153,7 +1182,7 @@ for spec, numbers in specs.items():
                 if v["cuts"] and not cuts:
                     continue
                 PLAYER["begins"] = begins.get(n, {})
-                better = has_forms(n) or bool(summons_of(n)) or not plain_worth or as_fast(found[0], left_at(path, cuts), plain_worth, left_at(pieces, v["cuts"]))
+                better = not plain_worth or not asked and (has_forms(n) or bool(summons_of(n)) or as_fast(found[0], left_at(path, cuts), plain_worth, left_at(pieces, v["cuts"])))
                 v["held"] = {"pieces": pieces_data(n, path), "cuts": cuts, "better": better}
                 hit = [h for p in v["held"]["pieces"] for h in p.get("hits", [])]
                 if has_forms(n) and not summons_of(n) and 0 < len(hit) < tooltip_hits(n):

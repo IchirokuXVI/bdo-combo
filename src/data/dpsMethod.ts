@@ -190,6 +190,8 @@ export type MethodSource = {
   ) => readonly string[]
   /** Whether the skill comes out while it is on cooldown. */
   usableOnCooldown: (skill: string) => boolean
+  /** Whether the skill, begun from `from`, leads into a second use of itself at its full damage. */
+  again: (skill: string, from: string | undefined) => boolean
   /** Whether a style of the generator and the suggestions leaves the skill out. */
   leftOut: (skill: string, style: string) => boolean
   /**
@@ -198,8 +200,16 @@ export type MethodSource = {
    * number `next` does not allow: it lands every hit it can before `next`.
    */
   before: (skill: string, from: string | undefined, next: string, hits?: number) => Use | undefined
-  /** The other numbers of hits, 0 included, that `skill` can be left after for `next`. */
-  leaves: (skill: string, from: string | undefined, next: string) => readonly number[]
+  /**
+   * The other numbers of hits, 0 included, that `skill` can land before `next`: left early, or
+   * played the other way, its key held or not. `own`: without those of the other way.
+   */
+  leaves: (
+    skill: string,
+    from: string | undefined,
+    next: string,
+    own?: boolean,
+  ) => readonly number[]
   /** The use played in full before a wait; none when it cannot. */
   inFull: (skill: string, from: string | undefined) => Use | undefined
   /** The use as the last skill of a combo; none when it cannot be. */
@@ -678,6 +688,7 @@ export function footageSource(
     needs: () => [],
     behind: () => [],
     usableOnCooldown: () => false,
+    again: () => false,
     leftOut: () => false,
     // The footage does not say when the hits land.
     leaves: () => [],
@@ -1214,7 +1225,10 @@ export function rulesOf(
         const more = Math.max(0, cooldown - (start - last))
         wait += more
         start += more
-      } else if (start - last < cooldown - EPSILON) {
+      } else if (
+        start - last < cooldown - EPSILON &&
+        !(prev?.skill === skill && source.again(skill, prev.from))
+      ) {
         return { broken: { kind: 'cooldown', skill, ready: cooldown - (start - last) } }
       }
     }

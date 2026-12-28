@@ -23,41 +23,46 @@ Put right on 2026-12-27, with the cause: [`fixed-damage.md`](game-files/fixed-da
 
 ## Attacks that ask for one more key press
 
-Found on 2026-12-27 in the action files by [`class_second_attacks.py`](../../scripts/research/class_second_attacks.py), for the 27 specs looked at a third time.
-The skill has a second attack that comes with a held key or one more press, and the app counts the first one only (needs N18 and, for 5438, N21 of
-[`class-mechanics.md`](../../specs/class-mechanics.md)). "Sheet": S71 counts it too, so players do use it.
-Not proof for each row: some of these attacks are slow, and leaving after the first may be the better play.
+A skill can have a further attack that comes with a held key or one more press ([`class_second_attacks.py`](../../scripts/research/class_second_attacks.py)
+lists them). Since 2026-12-28 the app has both ways of such a skill, each with its own times and ways out, and a combo asks for one by its number of
+hits ([`dps-method.md`](../../specs/dps-method.md), "Both ways of a skill"). "Before" is what the app counted until then. The times are those
+to the quickest way out at +20% attack speed, in frames of 1/60 s (`computed`).
 
-| spec | skill | app | with it | how it comes | sheet |
-|---|---|---|---|---|---|
-| Berserker Succession | 5438 Prime: Tackling Rock | 12 580% | 25 160% | W + F again from frame 21: a second use with its **normal** damage; only a third one is a use on cooldown | yes, "2 use", 31 frames |
-| Berserker Succession | 5435 Prime: Fearsome Tyrant | 42 124% | 60 178% | goes on by itself | not looked up |
-| Corsair Awakening | 6695 Cap'n's Orders: Open Fire! | 19 394% | 45 256% | F held | yes |
-| Drakania Awakening | 7013 Sundering Roar (Hexeblood) | 14 664% | 29 328% | F from frame 30, in Hexeblood only | yes, 7332% x4 |
-| Drakania Awakening | 7035 Crackling Flame (Dragonblood) | 8 574% | 17 148% | F held | yes, 4287% x4 |
-| Maehwa Succession | 4677 Prime: Carver | 11 230% | 16 848% | Shift + LMB from frame 18 | the Red one, yes |
-| Maehwa Succession | 4177 Prime: Dragon Bite | 3 686% | 11 668% | LMB | no |
-| Musa Succession | 4748 Prime: Dragon Bite | 6 106% | 12 090% | held | no: players leave it out |
-| Mystic Succession | 5387 Prime: Sweeping Kick | 7 320% | 14 640% | S + F again from frame 21 | not looked up |
-| Nova Awakening | 5901 Royal Fencing: Remise | 12 254% | 24 508% | LMB from frame 16 | yes, 6127% x5 |
-| Nova Succession | 5950 Prime: Bitter Reign | 12 386% | 21 375% | LMB from frame 53 | not looked up |
-| Sage Awakening | 6323 Upsurge | 31 167% | 51 945% | LMB | not looked up |
-| Sorceress Succession | 4593 Prime: Bloody Calamity | 39 072% | 48 840% | goes on by itself | not looked up |
-| Sorceress Succession | 4582 Prime: Black Wave | 10 416% | 19 344% | F | not looked up |
-| Striker Awakening | 2576 Spiral Cannon | 10 146% | 15 946% | goes on by itself | no sheet |
-| Striker, both | 4042 Wolf's Explosive Fangs | 14 284% | 31 140% | goes on by itself | 4214% x4 in Succession |
-| Striker Succession | 5352 Prime: Fist Fury | 4 620% | 13 860% | S + RMB from frame 17 | not looked up |
-| Tamer Awakening | 1926 Legendary Beast Dance | 17 944% | 52 042% | goes on by itself | no sheet |
-| Tamer Awakening | 2555 Legendary Beast Dance: Echo | 16 152% | 32 302% | goes on by itself; the second half is for Heuklang in his dragon form, `unverified` | no sheet |
-| Woosa Succession | 7612 Prime: Wingbeat | 10 848% | 32 542% | SPACE | yes, both attacks |
-| Woosa Succession | 7620 Prime: Flutter Kick | 8 250% | 16 500% | RMB from frame 18 | not looked up |
-| Wukong | 9618 Unleashed: Tusita's Gourd | 18 340% | 29 344% | only with a skill learned (9660) | the short one, 11 004% |
+| spec | skill | before | with the further attack |
+|---|---|---|---|
+| Berserker Succession | 5438 Prime: Tackling Rock | 12 580% | twice in a row, 25 160%: a second use with its normal damage |
+| Berserker Succession | 5435 Prime: Fearsome Tyrant | 42 124% in 29 | 60 178% in 144 |
+| Corsair Awakening | 6695 Cap'n's Orders: Open Fire! | 19 394% in 70 | 45 256% in 117 |
+| Drakania Awakening | 7013 Sundering Roar (Hexeblood) | 14 664% in 37 | 29 328% in 70 |
+| Drakania Awakening | 7035 Crackling Flame (Dragonblood) | 8 574% in 24 | 17 148% in 60 |
+| Maehwa Succession | 4677 Prime: Carver | 11 230% in 35 | 16 848% in 43 |
+| Mystic Succession | 5387 Prime: Sweeping Kick | 7 320% in 30 | 14 640% in 65 |
+| Nova Awakening | 5901 Royal Fencing: Remise | 12 254% in 29 | 30 635% in 86 |
+| Sorceress Succession | 4582 Prime: Black Wave | 10 416% in 20 | 40 176% in 108, and 20 832% in 61 |
+| Striker Awakening | 2576 Spiral Cannon | 10 146% in 33 | 15 946% in 62 |
+| Striker Succession | 5352 Prime: Fist Fury | 4 620% in 13 | 13 860% in 39, 23 100% in 85 |
+| Woosa Succession | 7612 Prime: Wingbeat | 10 848% in 58 | 32 542% in 101 |
+| Woosa Succession | 7620 Prime: Flutter Kick | 8 250% in 17 | 16 500% in 58 |
+
+Also with both ways now: 5164 Searing Fang (30 382% held), 9158 Death's Wake (74 295%), 5308 Prime: Lightning (16 092%), 4226 Prime: Divine Power (38 880%).
+
+Not in the app:
+
+| spec | skill | app | tooltip | why |
+|---|---|---|---|---|
+| Maehwa Succession | 4177 Prime: Dragon Bite | 3 686% | 11 668% | the files have a way from its second attack, but none we read leads there from the way a player starts it. No sheet counts it |
+| Musa Succession | 4748 Prime: Dragon Bite | 6 106% | 12 090% | the same; players leave it out |
+| Nova Succession | 5950 Prime: Bitter Reign | 12 386% | 21 375% | LMB from frame 53 leads to an attack of its third line, with more hits than the tooltip gives that line on our count |
+| Sorceress Succession | 4593 Prime: Bloody Calamity | 39 072% | 48 840% | a fifth hit that goes on by itself; not found on one enemy |
+
+Right as they were, though the tooltip adds up more: 6323 Upsurge (the last attack is one of two, never both), 4042 Wolf's Explosive Fangs (without or with Martial
+Spirit), 1926 and 2555 of Tamer Awakening (a line for each beast), 9618 Tusita's Gourd (more only with 9660 learned).
 
 ## Right, though they differ from the tooltip's sum
 
 | why | skills |
 |---|---|
-| two ways of using it that exclude each other, tapped, held or charged; the app counts the one it plays (need N18 of [`class-mechanics.md`](../../specs/class-mechanics.md)) | 5164 Searing Fang (held: 30 382%), 9158 Death's Wake (held: 74 295%), 5308 Prime: Lightning (held: 16 092%), 9829 Purga: Bursting Rancor (charged: 45 012%), 4226 Prime: Divine Power |
+| two ways of using it that exclude each other, tapped, held or charged; the app has both, and a use plays one | 5164 Searing Fang, 9158 Death's Wake, 5308 Prime: Lightning, 9829 Purga: Bursting Rancor (charged: 45 012%), 4226 Prime: Divine Power |
 | a mechanic of the class decides which line counts | 6917, 6981 (ions); 5404, 5406, 5408 (Martial Spirit, Mystic Succession); 2802, 2790 (the same, Awakening); 1796 (shard) |
 | the tooltip writes one line for several attacks, "Attacks 1 and 2" | 4220 Prime: Sword of Judgment: 2 x 4219 + 2 x 9715 = 27 868% |
 | two attacks in the files where the tooltip and the sheet have one | 7048 Legacy, only when it is entered from the two-spear stance (frames 9 and 14 of `LeftRightSpear`); 5119% otherwise |

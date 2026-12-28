@@ -397,7 +397,7 @@ The bar also has, at its left ([decision 0075](decisions/0075-changing-the-selec
 
 | Part | Detail |
 |---|---|
-| Hits | a field with the number the skill lands, "2 of 4". Its list has the numbers the Timeline offers for the skill, fewest first, each with the time the skill then takes, "0.44 s". With only one number, as for the last skill or one before a wait, the field is "not available". A dash when the skill has no hits or its file does not say when they land |
+| Hits | a field with the number the skill lands, "2 of 4". Its list has the numbers the Timeline offers for the skill, those of its key held or pressed once more included, fewest first, each with the time the skill then takes, "0.44 s". With only one number, as for the last skill or one before a wait, the field is "not available". A dash when the skill has no hits or its file does not say when they land |
 | Clone, Remove | "not available" with nothing selected |
 
 While a skill is dragged, the bar shows that skill, selected or not, and

@@ -29,10 +29,18 @@ The rules, with their numbers and a worked example, are in
    attack has landed when there is one, else by the first way out. A key is held
    or pressed on only as far as needed to reach the point of the skill that the
    combo needs: it depends on the combo, not on the skill alone (the owner,
-   2026-12-26). **Not built yet:** the data has one way for each start, the same
-   in every combo. Until then it stands in with a fixed choice: the key is held,
-   up to the most hits of the tooltip, when the skill hits nothing without it or
-   does at least as much damage for its time with it.
+   2026-12-26). Both ways are in the data, each with its own times and ways out,
+   and a step asks for one by its number of hits, as a step left early does
+   ([decision 0067](0067-leaving-a-skill-after-some-of-its-hits.md), point 7).
+   The generator and the suggestions choose, and search without this choice too,
+   so no result is worse for it. A step with no number is played by a fixed
+   choice: the key is held, up to the most hits of the tooltip, when the skill
+   hits nothing without it or does at least as much damage for its time with it.
+   A further attack that asks for one more key press is not the fixed choice, so
+   a combo saved before keeps its figures.
+   A skill of the list in `steps.json` (kind `again`) can be used **a second
+   time in a row at its full damage** although it is on cooldown; the cooldown
+   counts from that second use, and a third in a row waits for it.
 3. **A pair with no way out breaks** the combo. A pair whose ways all need a
    condition nobody could judge is allowed and counted as "not sure".
 4. **An attack does the percentage of its line.** The lines follow the
@@ -80,9 +88,7 @@ The rules, with their numbers and a worked example, are in
   on the page of a saved combo and on the cards.
 - A saved combo of such a class may now show a break where it showed only the
   number of its skills. It still opens.
-- Until point 2 is built, the app cannot take the short way in one place of a
-  combo and the long one in another. It needs both ways in `game-skills.json`
-  and a change in `src/`. Figures of combos that cut such a skill short, or hold
-  it longer, are off until then.
+- A combo can take the short way of a skill in one place and the long one in
+  another (built on 2026-12-28, plan 30). `game-skills.json` holds both.
 - `dps-method.md`, `app-screens.md` and `research-data-files.md` say all of it;
   `dps_method.py` does not score these classes.
