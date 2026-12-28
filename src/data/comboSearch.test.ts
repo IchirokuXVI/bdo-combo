@@ -163,7 +163,8 @@ describe('skills of which only one can be learned (decision 0066)', () => {
       )
       expect(together).toEqual([])
     }
-  })
+    // About 0.7 s, but over 5 s on a slow computer.
+  }, 20_000)
 
   test('are not suggested beside each other, also when the one in the combo has no time', () => {
     // Prime: Fireball Explosion: Areal III excludes Spread III (4995); Sage's
