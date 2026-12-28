@@ -236,6 +236,8 @@ folder → its lists. A folder with nothing is left out.
 | `added` | `not_into` | no | the hits are lost when one of these skills comes straight after. Only for hits that ask for nothing up |
 | `stronger` | `by` | yes | the factor on each of the skill's own hits: 1.4 |
 | `stronger` | `starts` | no | as for `added` |
+| `crits` | `skill`, `what`, `why`, `tooltip` | yes | as above: a skill whose tooltip gives its critical bonus to some of its hits only. Only for a skill that has all or none of its hits, and once for each |
+| `crits` | `percents`, `crit` | yes | the damage of the hits without that bonus, as in the tooltip; their own critical hit bonus, 0 to 1 |
 | `left_out` | `skills`, `what`, `why` | yes | what these skills do that is not counted, for the user to read in Checks |
 
 A skill is in `stronger` once, and in `added` once for each `what`.

@@ -163,8 +163,11 @@ export type MethodSource = {
   hasTime: (skill: string) => boolean
   /** `base` of the skill played in full; none for a skill with no entry. */
   base: (skill: string) => number | undefined
-  /** The skill's own Critical Hit Rate bonus, 0 to 1. */
-  critBonus: (skill: string) => number
+  /**
+   * The skill's own Critical Hit Rate bonus, 0 to 1, for each share of its damage. One share of 1,
+   * but for a skill with a bonus on some of its hits only.
+   */
+  crits: (skill: string) => readonly { share: number; bonus: number }[]
   /** Which typed AP buff counts for it, besides All AP: one type, `every` for all three, or none. */
   apType: (skill: string) => SkillEntry['type'] | 'every' | undefined
   /** The skill a cooldown is kept for: the skill it is a part of, or itself. */
@@ -573,6 +576,10 @@ function critical(base: number, critBonus: number, critRate: number, critDamage:
   return base * (1 + (critDamage - 1) * p)
 }
 
+/** The same for a whole skill, each share of its damage with its own bonus. */
+const criticalOf = (base: number, crits: ReturnType<MethodSource['crits']>, critRate: number, critDamage: number) =>
+  crits.reduce((sum, { share, bonus }) => sum + critical(base * share, bonus, critRate, critDamage), 0)
+
 /** `skill_damage` of one use: tooltip percentages with the expected crit. */
 export function skillDamage(
   entry: SkillEntry,
@@ -709,7 +716,7 @@ export function footageSource(
     effects: () => skillData.effects,
     hasTime: (skill) => hasTime(skillData, skill),
     base: (skill) => skills[skill] && baseOf(skills[skill].hits),
-    critBonus: (skill) => skills[skill]?.crit_bonus ?? 0,
+    crits: (skill) => [{ share: 1, bonus: skills[skill]?.crit_bonus ?? 0 }],
     apType: (skill) => skills[skill]?.type,
     whole: (skill) => parts[skill] ?? skill,
     cooldown: (skill) => skills[parts[skill] ?? skill]?.cooldown ?? undefined,
@@ -1078,7 +1085,7 @@ export function rulesOf(
   const withCrits = (skill: string, use: Use, up: ReadonlySet<string>, rate: number, damage: number) =>
     use.under
       ? use.under(up).reduce((sum, { base, crit }) => sum + critical(base, crit, rate, damage), 0)
-      : critical(use.base, source.critBonus(skill), rate, damage)
+      : criticalOf(use.base, source.crits(skill), rate, damage)
   /** `skill_damage` of one use with no buff. */
   const plainOf = (skill: string, use: Use, up: ReadonlySet<string>) =>
     withCrits(skill, use, up, critRate, critDamage)
@@ -1380,7 +1387,7 @@ function score(
       const base = source.base(step.skill)
       return base === undefined
         ? undefined
-        : critical(base, source.critBonus(step.skill), rules.critRate, rules.critDamage)
+        : criticalOf(base, source.crits(step.skill), rules.critRate, rules.critDamage)
     })
     const damage = plain.some((value) => value !== undefined)
       ? plain.reduce<number>((sum, value) => sum + (value ?? 0), 0)

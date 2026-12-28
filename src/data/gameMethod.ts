@@ -533,6 +533,23 @@ export function gameSource(file: GameSkillsFile, learned: readonly string[] = []
     }
   }
 
+  const critsKnown = new Map<string, ReturnType<MethodSource['crits']>>()
+  const critsOf = (number: string) => {
+    const known = critsKnown.get(number)
+    if (known) return known
+    const skill = skills[number]
+    const bonus = (skill?.crit ?? 0) / 100
+    const own = (mechanics?.crits ?? []).find((one) => String(one.skill) === number)
+    const share =
+      own && skill
+        ? tooltipDamage(skill.damage?.filter(([percent]) => own.percents.includes(percent))) /
+          tooltipDamage(skill.damage)
+        : 0
+    const made = own && share > 0 ? [{ share, bonus: own.crit }, { share: 1 - share, bonus }] : [{ share: 1, bonus }]
+    critsKnown.set(number, made)
+    return made
+  }
+
   const listed = new Map<string, number | undefined>()
   /** The shortest time from standing before another skill; with no way out, to its end. */
   const listFrames = (number: string) => {
@@ -576,7 +593,7 @@ export function gameSource(file: GameSkillsFile, learned: readonly string[] = []
       const own = filesDamage(skill)?.damage ?? tooltipDamage(skill.form?.damage ?? skill.damage)
       return own * strengthOf(mechanics, number) + addedBy(number, undefined, 1, 1)
     },
-    critBonus: (number) => (skills[number]?.crit ?? 0) / 100,
+    crits: critsOf,
     // A typed AP buff of a class's own skill raises every skill of the class
     // (dps-method.md, "A class from the game's files").
     apType: () => 'every',

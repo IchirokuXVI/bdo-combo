@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import agentFile from '../../docs/research/agent-awakening/game-skills.json'
 import corsairFile from '../../docs/research/corsair-awakening/game-skills.json'
 import mysticFile from '../../docs/research/mystic-awakening/game-skills.json'
 import novaFile from '../../docs/research/nova-succession/game-skills.json'
@@ -52,5 +53,13 @@ describe('what a class\'s mechanic adds to a skill', () => {
     const sorceress = source(sorceressAwakeningFile)
     expect(sorceress.before('1800', 'a', '1791')?.base).toBe(14086)
     expect(sorceress.before('1800', 'a', '1801')?.base).toBe(10374)
+  })
+
+  it('gives a critical bonus only to the hits that the tooltip gives it to', () => {
+    // dps-method.md, "What a class adds". Agent Awakening, 9167 Wraithfire: 2 x 3942 = 7884 without it, and
+    // the Realm of the Dead, 4 x 3016 + 4 x 4320 = 29344, with +100%.
+    const [own, realm] = source(agentFile).crits('9167')
+    expect([own.share * 37228, own.bonus]).toEqual([expect.closeTo(7884, 6), 0])
+    expect([realm.share * 37228, realm.bonus]).toEqual([expect.closeTo(29344, 6), 1])
   })
 })

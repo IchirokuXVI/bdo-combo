@@ -291,7 +291,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/agent-awakeni
 | | |
 |---|---|
 | Soul Snatch | level 1, 2 (20 s each), then awakened (30 s; buffs 7518, 7523, 7524, group 2418). Each hit of 9147, 9162, 9164, 9166 or 9169 raises it by one and starts the time again. 9138 awakens at once. When the time ends it falls to nothing |
-| Awakened changes | 9167 Wraithfire adds the Realm of the Dead: 28 180% of its 37 228%. 9144 Wraith Round fires at full charge without the charge. 9139 does 8411% x2 for 1502% x2 |
+| Awakened changes | 9167 Wraithfire adds the Realm of the Dead: 29 344% of its 37 228%, and only that has its Critical Hit Rate +100% (owner's hit log, 2026-12-28). 9144 Wraith Round fires at full charge without the charge. 9139 does 8411% x2 for 1502% x2 |
 | 9966 Blink | right after 9164 only: 16312% x2 again, 32 624%, critical hit rate as 9164. The next skill can start after 0.69 to 0.76 s (37% attack speed). Cooldown 14 s |
 
 **Simplification**

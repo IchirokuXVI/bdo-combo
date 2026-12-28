@@ -4,6 +4,9 @@
  "patch": "live as of 2026-12-24, client 3561",
  "specs": {
   "agent-awakening": {
+   "crits": [
+    {"skill": 9167, "what": "Its own two hits", "percents": [3942], "crit": 0, "tooltip": 9167, "why": "The tooltip gives Critical Hit Rate +100% to the Realm of the Dead only. In the owner's hit log of 2026-12-28 these hits are mostly not critical."}
+   ],
    "learned": [
     {"skill": 9993, "line": "Changes 4 skills: monster DP −25 for 10 s", "gives": {"skills": [9884, 9936, 9875, 9879], "seconds": 10, "gives": {"monster_dp": -25}}, "why": "Its hits lower the monster's damage reduction by 25 for 10 s, off cooldown. Only the highest such debuff counts."},
     {"skill": 9994, "line": "Changes 2 skills: damage +10%", "stronger": [{"skill": 9898, "what": "Explosive Round", "by": 1.1, "why": "+10%."}, {"skill": 9888, "what": "Explosive Round", "by": 1.1, "why": "+10%."}], "why": "The tooltip gives +10% to both. Reaper's Barrage loses the bullets of its attack 4 for a stronger explosion; how much is not said, so it counts as +10% too."}

@@ -638,8 +638,22 @@ def class_mechanics_problems():
             out.append(f'{at}: {spec}: no such class and spec'); continue
         skills = _load(os.path.join(RESEARCH, spec, 'game-skills.json'))['skills']
         tooltips = _load(os.path.join(RESEARCH, spec, TOOLTIPS))['skills']
-        out += [f'{at}: {spec}: unknown kind {k}' for k in set(kinds) - {'added', 'stronger', 'states', 'gives', 'versions', 'forms', 'in_form', 'to_form', 'shortens', 'restarts', 'groups', 'left_out', 'learned', 'shown'}]
+        out += [f'{at}: {spec}: unknown kind {k}' for k in set(kinds) - {'added', 'crits', 'stronger', 'states', 'gives', 'versions', 'forms', 'in_form', 'to_form', 'shortens', 'restarts', 'groups', 'left_out', 'learned', 'shown'}]
         out += class_states_problems(f'{at}: {spec}', kinds, skills, tooltips)
+        rows = kinds.get('crits', [])
+        for r in rows:
+            w = f"{at}: {spec} {r.get('skill')}: crits"
+            if {'skill', 'what', 'why', 'percents', 'crit', 'tooltip'} ^ set(r):
+                out.append(f'{w}: needs skill, what, why, percents, crit and tooltip, and no other field'); continue
+            skill = skills.get(str(r['skill']), {})
+            if [o.get('skill') for o in rows].count(r['skill']) > 1 or not _num(r['crit']) or not 0 <= r['crit'] <= 1:
+                out.append(f'{w}: once for a skill, with crit a number from 0 to 1')
+            # The share of these lines holds for a whole use only: not for a skill that can be left after some hits.
+            if not skill.get('starts') or 'summons' not in skill and 'hits_under' not in skill:
+                out.append(f'{w}: only for a skill that can be used and has all or none of its hits')
+            for lines, whose in ((skill.get('damage', []), 'the skill'), ([[d['percent']] for d in tooltips.get(str(r['tooltip']), {}).get('damage', [])], 'the tooltip')):
+                if not r['percents'] or set(r['percents']) - {line[0] for line in lines}:
+                    out.append(f"{w}: {whose} does not have every one of {r['percents']}")
         for kind, values in (('added', {'percent', 'hits'}), ('stronger', {'by'})):
             rows = kinds.get(kind, [])
             keys = [(r.get('skill'), (r.get('what'), json.dumps([r.get('with'), r.get('without'), r.get('on_cooldown')])) if kind == 'added' else '') for r in rows]

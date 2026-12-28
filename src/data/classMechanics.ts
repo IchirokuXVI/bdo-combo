@@ -136,6 +136,15 @@ export type Addition = Sourced & Asks & {
   tooltip?: number
 }
 
+/** Damage lines of a skill whose critical hit bonus is not the skill's: the tooltip gives that to its other hits only. */
+export type OwnCrit = Sourced & {
+  /** The lines, by the damage of one hit. */
+  percents: readonly number[]
+  /** Their critical hit bonus, 0 to 1. */
+  crit: number
+  tooltip?: number
+}
+
 /** A stronger version of the skill's own hits: always on, or in the starts that some skills lead into. */
 export type Stronger = Sourced & { by: number; starts?: readonly string[] }
 
@@ -176,6 +185,7 @@ export type ClassMechanics = {
   shown?: Shown
   added?: readonly Addition[]
   stronger?: readonly Stronger[]
+  crits?: readonly OwnCrit[]
   states?: readonly StateData[]
   groups?: readonly StateGroup[]
   gives?: readonly GiveData[]
