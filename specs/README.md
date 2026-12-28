@@ -105,5 +105,6 @@ Research findings are not specs. They live in
 | [0077](decisions/0077-whole-pack-in-the-generator.md) | "When a monster dies" counts the whole pack: the HP of its toughest monster plus about 10%; bosses apart | accepted |
 | [0078](decisions/0078-values-from-other-sources.md) | One page, "Other sources", lists every value of the app that is not from the game's files, beside what was read, with its source | accepted |
 | [0079](decisions/0079-what-can-start-a-combo.md) | What can start a combo or follow a wait, an automatic wait of 20 frames, and skills that share their keys: the builder warns, the generator keeps to the rules | proposed |
+| [0080](decisions/0080-a-file-for-what-a-class-adds.md) | What a class's mechanic adds to a skill is in a file of its own | proposed |
 
 Template: [decisions/TEMPLATE.md](decisions/TEMPLATE.md)

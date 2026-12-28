@@ -11,6 +11,7 @@ import rangerFile from '../../docs/research/ranger-awakening/game-skills.json'
 import rangerSuccessionFile from '../../docs/research/ranger-succession/game-skills.json'
 import sorceressFile from '../../docs/research/sorceress-succession/game-skills.json'
 import strikerFile from '../../docs/research/striker-succession/game-skills.json'
+import tamerFile from '../../docs/research/tamer-awakening/game-skills.json'
 import warriorFile from '../../docs/research/warrior-succession/game-skills.json'
 import type { GameSkillsFile } from './gameSkills.ts'
 import { leftOut } from './ourChanges.ts'
@@ -25,6 +26,7 @@ const musa = musaFile as unknown as GameSkillsFile
 const sorceress = sorceressFile as unknown as GameSkillsFile
 const rangerSuccession = rangerSuccessionFile as unknown as GameSkillsFile
 const striker = strikerFile as unknown as GameSkillsFile
+const tamer = tamerFile as unknown as GameSkillsFile
 const warrior = warriorFile as unknown as GameSkillsFile
 const HOURGLASS = '5493'
 
@@ -173,5 +175,17 @@ describe('a skill with more attacks in the files than hits on one enemy', () => 
     const { hits, into } = skillDetails(ranger, '2866', 0, 'held')!
     expect(hits).toEqual([])
     expect(new Set(into.map(({ landed }) => landed))).toEqual(new Set(['None', 'All']))
+  })
+})
+
+describe('a skill that its class adds hits to', () => {
+  test('counts them in its figures as the combo builder does, beside what was read, with their source', () => {
+    // Tamer Awakening, Allround Spinner (1921): 6 x 5309 = 31854, and 5 hits of Heuklang at 933%: 36519.
+    const { figures, changes } = skillDetails(tamer, '1921', 0)!
+    expect(figures.slice(0, 2)).toMatchObject([
+      { value: '36,519%', read: '31,854%' },
+      { value: '11', read: '6' },
+    ])
+    expect(changes).toMatchObject([{ title: 'Added by us: Heuklang', ours: '5 hits of 933%' }])
   })
 })

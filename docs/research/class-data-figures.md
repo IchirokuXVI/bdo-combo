@@ -16,9 +16,7 @@ so an older patch).
 |---|---|---|---|---|
 | Woosa Succession | 7612 Prime: Wingbeat | 10 848% | 32 542% with SPACE held | the extra attack, 2 x 10 847%, is in the files (`Throw_Fan_C_Flow_Power_End`); our data has no way into it |
 | Corsair Awakening | 6695 Cap'n's Orders: Open Fire! | 19 394% | 45 256% with F held | the last attacks, 2 x 12 931%, are in the files (`Backstep_Up_Flow_Shoot`); our data has no way into them |
-| Wukong | 9608 Tormenting Spike, empowered | 26 380% | 38 728% if all land | the 4 hits of 3087% of version 9638 are in no attack we found. The tooltip has them, the files do not say when |
 | Witch Succession | 4950 Prime: Blizzard: Storm | 43 506% | up to 101 520% | the tooltip adds 18 hits of 3223%. The files show one line only, so which attacks they are is open |
-| Sorceress Succession | 1500 Ultimate: Shadow Eruption (4604), with a shard | 10 036% | 21 076% with a shard | without a shard it is right: the files and the tooltip have 2 hits of 5018%. The version that spends a shard has 3 hits, and the sheet counts them x1.4. That a normal rotation always has a shard is a rule of [`class-mechanics.md`](../../specs/class-mechanics.md) (`proposed`) |
 | Archer | 6763 Flow: Grand Bloom | 9 171% | open | the tooltip has a "max", which the app does not count, as it did not for Nova's 5910. But its attacks go in 7 directions, so how many reach one enemy is not known |
 
 Put right on 2026-12-27, with the cause: [`fixed-damage.md`](game-files/fixed-damage.md), "Second round".

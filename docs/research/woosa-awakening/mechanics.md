@@ -108,7 +108,7 @@ players, not tested by us.
 | One skill (S + E) always counts as a back attack | player | S251, S252, both 2026 |
 | The order is short and the same in three guides: Shift + RMB, RMB, E, W + RMB, RMB, W + E, E, S + E, Shift + E, Shift + LMB, Shift + F | player | S232; close to S251, S252 |
 
-**In the app**: the flowers are counted with their skill for all but three skills, so a combo is about right. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+**In the app**: the flowers are counted with the skill that plants them, those of the Sari Flower too since 2026-12-28. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
 
 Still missing: nothing that keeps it from being built. How many flowers stand before a pull is the player's matter.
 

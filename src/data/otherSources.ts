@@ -5,6 +5,7 @@
 // and what other sites give in parameters.json and buffs.json.
 import sheetFile from '../../docs/research/damage/sheet-figures.json'
 import stepsFile from '../../docs/research/game-files/steps.json'
+import { CLASS_MECHANICS } from './classMechanics.ts'
 import { CLASS_SPECS, type ClassSpec } from './classes.ts'
 import { MOVE_WAIT } from './dpsMethod.ts'
 import type { GameSkillsFile } from './gameSkills.ts'
@@ -12,7 +13,7 @@ import { MONSTERS } from './monsters.ts'
 import { OVERRIDES, sourceText, specOf, type Override, type SourceText } from './ourChanges.ts'
 import { PARAMETERS } from './parameterTicks.ts'
 import { TYPICAL, TYPICAL_ZONE } from './parameters.ts'
-import { cooldownText, damageLines, fieldText, nameOf } from './skillPage.ts'
+import { cooldownText, damageLines, fieldText, mechanicTexts, nameOf } from './skillPage.ts'
 
 /** A value, and a quiet line under it. */
 export type SourcedValue = { text: string; detail?: string }
@@ -44,9 +45,16 @@ export type SiteRow = {
   sources: readonly SourceText[]
 }
 
+/** What a class's mechanic adds that only a class sheet gives: the folder and skill of each. */
+const MECHANICS = Object.entries(CLASS_MECHANICS).flatMap(([spec, { added = [], stronger = [] }]) =>
+  [...new Set([...stronger, ...added].filter(({ source }) => source).map(({ skill }) => skill))].map(
+    (skill) => ({ spec, skill }),
+  ),
+)
+
 /** The classes and specs whose files the rows of skills need. */
 export const SOURCED_SPECS: readonly ClassSpec[] = CLASS_SPECS.filter((of) =>
-  [...OVERRIDES.overrides, ...sheetFile.figures].some((entry) => specOf(entry) === of),
+  [...OVERRIDES.overrides, ...sheetFile.figures, ...MECHANICS].some((entry) => specOf(entry) === of),
 )
 
 const FIELDS: Readonly<Record<string, string>> = { crit: 'Critical hit rate', mp: 'MP', hp: 'HP' }
@@ -107,6 +115,27 @@ export function skillSourceRows(
         inApp: { text: damageLines(damage), detail: what },
         why,
         sources: [sourceText(source)],
+      })
+    }
+  }
+  for (const { spec, skill } of MECHANICS) {
+    const of = specOf({ spec })
+    const file = fileOf(of)
+    const no = String(skill)
+    if (!file) continue
+    for (const { title, why, ours, read, source } of mechanicTexts(file, no)) {
+      // One whose damage the tooltip gives is not from another source.
+      if (!source.href) continue
+      const what = title.replace(/^[^:]+: /, '')
+      values.push({
+        id: `${spec} ${no} ${title}`,
+        no,
+        of,
+        name: nameOf(file.skills[no], no),
+        read: { text: read, detail: what },
+        inApp: { text: ours, detail: what },
+        why,
+        sources: [source],
       })
     }
   }

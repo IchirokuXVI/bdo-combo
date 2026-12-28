@@ -116,7 +116,7 @@ players, not tested by us.
 
 **D**, "Strega", S71, by name: Rime Ice, Icy Thorns, Face the Darkness, Entangling Icy Thorns, Stamma's Mate, Frozen Darkness, Fianchetto, Storming Star, Quoratum's Ascension, Icy Thorns, Queen's Gambit.
 
-**In the app**: a combo can be made; the damage of the helpers is missing: up to 11 892% with one skill. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+**In the app**: right since 2026-12-28: the guards' and Axian's hits count, the guards' by the tooltip. The sheet gives other numbers of hits for some. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
 
 Still missing: nothing that keeps it from being built.
 

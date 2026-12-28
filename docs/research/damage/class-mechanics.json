@@ -1,0 +1,84 @@
+{
+ "checked": "2026-12-28",
+ "region": "NA/EU",
+ "patch": "live as of 2026-12-24, client 3561",
+ "specs": {
+  "corsair-awakening": {
+   "added": [
+    {"skill": 6682, "what": "Actin' Cap'n", "percent": 1962, "hits": 2, "tooltip": 6715, "why": "The Actin' Cap'n comes with this skill, attacks once and leaves."},
+    {"skill": 6689, "what": "Actin' Cap'n", "percent": 1962, "hits": 2, "tooltip": 6715, "why": "The Actin' Cap'n comes with this skill, attacks once and leaves."},
+    {"skill": 6697, "what": "Actin' Cap'n", "percent": 1962, "hits": 2, "tooltip": 6715, "why": "The Actin' Cap'n comes with this skill, attacks once and leaves."},
+    {"skill": 6703, "what": "Actin' Cap'n", "percent": 1962, "hits": 2, "tooltip": 6715, "why": "The Actin' Cap'n comes with this skill, attacks once and leaves."},
+    {"skill": 7402, "what": "Actin' Cap'n", "percent": 1962, "hits": 2, "tooltip": 6715, "why": "The Actin' Cap'n comes with this skill, attacks once and leaves."},
+    {"skill": 6701, "what": "Actin' Cap'n", "percent": 1962, "hits": 2, "tooltip": 6715, "why": "The Actin' Cap'n comes with this skill, attacks once and leaves."},
+    {"skill": 6692, "what": "Scallywag Trio", "percent": 2632, "hits": 2, "tooltip": 6715, "why": "The Scallywag Trio comes with this skill, attacks once and leaves."},
+    {"skill": 6698, "what": "Scallywag Trio", "percent": 2632, "hits": 2, "tooltip": 6715, "why": "The Scallywag Trio comes with this skill, attacks once and leaves."},
+    {"skill": 6707, "what": "Scallywag Trio", "percent": 2632, "hits": 2, "tooltip": 6715, "why": "The Scallywag Trio comes with this skill, attacks once and leaves."},
+    {"skill": 6701, "what": "Scallywag Trio", "percent": 2632, "hits": 2, "tooltip": 6715, "why": "The Scallywag Trio comes with this skill, attacks once and leaves."}
+   ]
+  },
+  "mystic-awakening": {
+   "added": [
+    {"skill": 2790, "what": "Sea Dragon", "percent": 5038, "hits": 2, "tooltip": 2790, "why": "A normal rotation always has a Martial Spirit Shard, and with one the skill adds the Sea Dragon."},
+    {"skill": 2802, "what": "Sea Dragon", "percent": 12597, "hits": 1, "tooltip": 2802, "why": "A normal rotation always has a Martial Spirit Shard, and with one the skill adds the Sea Dragon."}
+   ]
+  },
+  "nova-succession": {
+   "added": [
+    {"skill": 5958, "what": "Thornwood Guards", "percent": 774, "hits": 6, "tooltip": 5988, "why": "Both guards are always out, and each attacks with this skill: 3 hits each."},
+    {"skill": 5964, "what": "Thornwood Guards", "percent": 774, "hits": 6, "tooltip": 5988, "why": "Both guards are always out, and each attacks with this skill: 3 hits each."},
+    {"skill": 5967, "what": "Thornwood Guards", "percent": 774, "hits": 4, "tooltip": 5988, "why": "Both guards are always out, and each attacks with this skill: 2 hits each."},
+    {"skill": 5969, "what": "Thornwood Guards", "percent": 774, "hits": 4, "tooltip": 5988, "why": "Both guards are always out, and each attacks with this skill: 2 hits each."},
+    {"skill": 5970, "what": "Thornwood Guards", "percent": 774, "hits": 2, "tooltip": 5988, "why": "Both guards are always out, and each attacks with this skill: 1 hit each."},
+    {"skill": 5974, "what": "Thornwood Guards", "percent": 774, "hits": 12, "tooltip": 5988, "why": "Both guards are always out, and each attacks with this skill: 2 x 3 hits each."},
+    {"skill": 5975, "what": "Thornwood Guards", "percent": 774, "hits": 8, "tooltip": 5988, "why": "Both guards are always out, and each attacks with this skill: 4 hits each."},
+    {"skill": 5999, "what": "Thornwood Guards", "percent": 774, "hits": 6, "tooltip": 5988, "why": "Both guards are always out, and each attacks with this skill: 3 hits each."},
+    {"skill": 5859, "what": "Thornwood Guards", "percent": 774, "hits": 8, "tooltip": 5988, "why": "Both guards are always out, and each attacks with this skill: 3 hits and 1 more each."},
+    {"skill": 5758, "what": "Thornwood Guards", "percent": 774, "hits": 2, "tooltip": 5988, "starts": ["b", "c"], "why": "Both guards are always out. The tooltip of this skill does not name them; the class sheet counts 2 hits.", "source": "https://docs.google.com/spreadsheets/d/1szPUxJEWCS9EO1lReNvPuYlb20xTsEL9bp1vEwZ-3hE/edit, by Vollkornbeet, read 2026-12-27"},
+    {"skill": 5958, "what": "Axian", "percent": 868, "hits": 3, "tooltip": 5996, "starts": ["a"], "why": "Axian is always out and attacks with this skill. The game does not say how many hits land; the class sheet counts 3.", "source": "https://docs.google.com/spreadsheets/d/1szPUxJEWCS9EO1lReNvPuYlb20xTsEL9bp1vEwZ-3hE/edit, by Vollkornbeet, read 2026-12-27"},
+    {"skill": 5964, "what": "Axian", "percent": 868, "hits": 3, "tooltip": 5996, "starts": ["a", "b", "d"], "why": "Axian is always out and attacks with this skill. The game does not say how many hits land; the class sheet counts 3.", "source": "https://docs.google.com/spreadsheets/d/1szPUxJEWCS9EO1lReNvPuYlb20xTsEL9bp1vEwZ-3hE/edit, by Vollkornbeet, read 2026-12-27"},
+    {"skill": 5967, "what": "Axian", "percent": 868, "hits": 3, "tooltip": 5996, "starts": ["a", "b"], "why": "Axian is always out and attacks with this skill. The game does not say how many hits land; the class sheet counts 3.", "source": "https://docs.google.com/spreadsheets/d/1szPUxJEWCS9EO1lReNvPuYlb20xTsEL9bp1vEwZ-3hE/edit, by Vollkornbeet, read 2026-12-27"},
+    {"skill": 5969, "what": "Axian", "percent": 868, "hits": 3, "tooltip": 5996, "starts": ["a"], "why": "Axian is always out and attacks with this skill. The game does not say how many hits land; the class sheet counts 3.", "source": "https://docs.google.com/spreadsheets/d/1szPUxJEWCS9EO1lReNvPuYlb20xTsEL9bp1vEwZ-3hE/edit, by Vollkornbeet, read 2026-12-27"},
+    {"skill": 5970, "what": "Axian", "percent": 868, "hits": 3, "tooltip": 5996, "why": "Axian is always out and attacks with this skill. The game does not say how many hits land; the class sheet counts 3.", "source": "https://docs.google.com/spreadsheets/d/1szPUxJEWCS9EO1lReNvPuYlb20xTsEL9bp1vEwZ-3hE/edit, by Vollkornbeet, read 2026-12-27"},
+    {"skill": 5999, "what": "Axian", "percent": 868, "hits": 3, "tooltip": 5996, "why": "Axian is always out and attacks with this skill. The game does not say how many hits land; the class sheet counts 3.", "source": "https://docs.google.com/spreadsheets/d/1szPUxJEWCS9EO1lReNvPuYlb20xTsEL9bp1vEwZ-3hE/edit, by Vollkornbeet, read 2026-12-27"},
+    {"skill": 5859, "what": "Axian", "percent": 868, "hits": 3, "tooltip": 5996, "why": "Axian is always out and attacks with this skill. The game does not say how many hits land; the class sheet counts 3.", "source": "https://docs.google.com/spreadsheets/d/1szPUxJEWCS9EO1lReNvPuYlb20xTsEL9bp1vEwZ-3hE/edit, by Vollkornbeet, read 2026-12-27"}
+   ]
+  },
+  "sorceress-succession": {
+   "stronger": [
+    {"skill": 94, "what": "Shard of Darkness", "by": 1.4, "why": "A normal rotation always has a Shard of Darkness. With one the skill does more damage; the game does not say how much, so this is the factor of the class sheet.", "source": "https://docs.google.com/spreadsheets/d/1O7LeCvIbPpzyrf8vIlteJwKlz_vtrYqjBHNIDGhVsrU/edit, by Doll, read 2026-12-25"},
+    {"skill": 1500, "what": "Shard of Darkness", "by": 1.4, "why": "A normal rotation always has a Shard of Darkness. With one the skill does more damage; the game does not say how much, so this is the factor of the class sheet.", "source": "https://docs.google.com/spreadsheets/d/1O7LeCvIbPpzyrf8vIlteJwKlz_vtrYqjBHNIDGhVsrU/edit, by Doll, read 2026-12-25"},
+    {"skill": 4568, "what": "Shard of Darkness", "by": 1.4, "why": "A normal rotation always has a Shard of Darkness. With one the skill does more damage; the game does not say how much, so this is the factor of the class sheet.", "source": "https://docs.google.com/spreadsheets/d/1O7LeCvIbPpzyrf8vIlteJwKlz_vtrYqjBHNIDGhVsrU/edit, by Doll, read 2026-12-25"},
+    {"skill": 4595, "what": "Shard of Darkness", "by": 1.4, "why": "A normal rotation always has a Shard of Darkness. With one the skill does more damage; the game does not say how much, so this is the factor of the class sheet.", "source": "https://docs.google.com/spreadsheets/d/1O7LeCvIbPpzyrf8vIlteJwKlz_vtrYqjBHNIDGhVsrU/edit, by Doll, read 2026-12-25"}
+   ],
+   "added": [
+    {"skill": 1500, "what": "Shard of Darkness", "percent": 7025.2, "hits": 1, "why": "With a Shard of Darkness the skill has one more hit, by its tooltip; the damage of it is from the class sheet.", "source": "https://docs.google.com/spreadsheets/d/1O7LeCvIbPpzyrf8vIlteJwKlz_vtrYqjBHNIDGhVsrU/edit, by Doll, read 2026-12-25"}
+   ]
+  },
+  "tamer-awakening": {
+   "added": [
+    {"skill": 1916, "what": "Heuklang", "percent": 933, "hits": 2, "tooltip": 1347, "why": "Heuklang is always out and near, and attacks with this skill."},
+    {"skill": 1921, "what": "Heuklang", "percent": 933, "hits": 5, "tooltip": 1347, "why": "Heuklang is always out and near, and attacks with this skill."},
+    {"skill": 1926, "what": "Heuklang", "percent": 933, "hits": 3, "tooltip": 1347, "why": "Heuklang is always out and near, and attacks with this skill."},
+    {"skill": 1935, "what": "Heuklang", "percent": 933, "hits": 10, "tooltip": 1347, "why": "Heuklang is always out and near, and attacks with this skill."},
+    {"skill": 2924, "what": "Heuklang", "percent": 933, "hits": 8, "tooltip": 1347, "why": "Heuklang is always out and near, and attacks with this skill."},
+    {"skill": 2928, "what": "Heuklang", "percent": 933, "hits": 7, "tooltip": 1347, "why": "Heuklang is always out and near, and attacks with this skill."},
+    {"skill": 2929, "what": "Heuklang", "percent": 933, "hits": 11, "tooltip": 1347, "why": "Heuklang is always out and near, and attacks with this skill."},
+    {"skill": 2930, "what": "Heuklang", "percent": 933, "hits": 2, "tooltip": 1347, "why": "Heuklang is always out and near, and attacks with this skill."}
+   ]
+  },
+  "woosa-awakening": {
+   "added": [
+    {"skill": 7687, "what": "Sari Flower", "percent": 1537, "hits": 4, "tooltip": 7692, "why": "Flow: Bloom plants one more flower when this skill is used off cooldown, and with enemies around it goes off at once."},
+    {"skill": 7701, "what": "Sari Flower", "percent": 1537, "hits": 4, "tooltip": 7692, "why": "Flow: Bloom plants one more flower when this skill is used off cooldown, and with enemies around it goes off at once."},
+    {"skill": 7705, "what": "Sari Flower", "percent": 1537, "hits": 4, "tooltip": 7692, "why": "Flow: Bloom plants one more flower when this skill is used off cooldown, and with enemies around it goes off at once."},
+    {"skill": 7712, "what": "Sari Flower", "percent": 1537, "hits": 4, "tooltip": 7692, "why": "Flow: Bloom plants one more flower when this skill is used off cooldown, and with enemies around it goes off at once."}
+   ]
+  },
+  "wukong-ascension": {
+   "added": [
+    {"skill": 9608, "what": "Shadow", "percent": 3087, "hits": 4, "tooltip": 9638, "why": "Fighting Buddha is always on, and with it the skill has a Shadow Effect too."}
+   ]
+  }
+ }
+}

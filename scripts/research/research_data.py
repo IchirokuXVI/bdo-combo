@@ -18,6 +18,7 @@ It checks our own values over the game's files, and what is written from them
 (game_skills_build.py writes it):
   docs/research/game-files/overrides.json
   docs/research/damage/sheet-figures.json
+  docs/research/damage/class-mechanics.json
   docs/research/<class-spec>/game-skills.json
 Shapes: specs/research-data-files.md.
 
@@ -511,9 +512,43 @@ def addon_skills_problems():
     return out
 
 
+def class_mechanics_problems():
+    """Problems in damage/class-mechanics.json (fields: specs/research-data-files.md)."""
+    at = 'damage/class-mechanics.json'
+    f = _load(os.path.join(RESEARCH, 'damage', 'class-mechanics.json'))
+    out = [f'{at}: no {k!r}' for k in ('checked', 'region', 'patch', 'specs') if not f.get(k)]
+    for spec, kinds in f['specs'].items():
+        if not os.path.isfile(os.path.join(RESEARCH, spec, 'game-skills.json')):
+            out.append(f'{at}: {spec}: no such class and spec'); continue
+        skills = _load(os.path.join(RESEARCH, spec, 'game-skills.json'))['skills']
+        tooltips = _load(os.path.join(RESEARCH, spec, TOOLTIPS))['skills']
+        out += [f'{at}: {spec}: unknown kind {k}' for k in set(kinds) - {'added', 'stronger'}]
+        for kind, values in (('added', {'percent', 'hits'}), ('stronger', {'by'})):
+            rows = kinds.get(kind, [])
+            keys = [(r.get('skill'), r.get('what') if kind == 'added' else '') for r in rows]
+            out += [f'{at}: {spec} {k[0]}: {kind} there twice' for k in sorted({k for k in keys if keys.count(k) > 1})]
+            for r in rows:
+                w = f"{at}: {spec} {r.get('skill')}, {r.get('what')}"
+                needs = {'skill', 'what', 'why', *values}
+                if needs - set(r) or set(r) - needs - {'source'} - ({'starts', 'tooltip'} if kind == 'added' else set()):
+                    out.append(f'{w}: needs {sorted(needs)}'); continue
+                if not all(_num(r[v]) and r[v] > 0 for v in values) or type(r.get('hits', 1)) is not int:
+                    out.append(f'{w}: {sorted(values)} must be numbers above 0, and hits a whole one')
+                starts = skills.get(str(r['skill']), {}).get('starts', {})
+                if not starts or 'starts' in r and not (r['starts'] and set(r['starts']) <= set(starts)):
+                    out.append(f'{w}: no skill of the spec that can be used, or not its starts')
+                if 'source' in r and not re.match(r'^(https://\S+, by .+, read|user,) \d{4}-\d\d-\d\d$', r['source']):
+                    out.append(f'{w}: source must be the link of a sheet, ", by <author>" and ", read <date>", or "user, <date>"')
+                if 'tooltip' not in r and 'source' not in r:
+                    out.append(f'{w}: needs tooltip or source')
+                if 'tooltip' in r and r['percent'] not in [d['percent'] for d in tooltips.get(str(r['tooltip']), {}).get('damage', [])]:
+                    out.append(f"{w}: the tooltip of {r['tooltip']} has no {r['percent']}%")
+    return out
+
+
 def damage_problems():
     """Problems in the files of docs/research/damage/."""
-    out = parameters_problems() + monster_hp_problems() + addon_skills_problems()
+    out = parameters_problems() + monster_hp_problems() + addon_skills_problems() + class_mechanics_problems()
     names = ('buffs.json', 'zones.json', 'class-passives.json')
     buffs, zones, passives = files = [_load(os.path.join(RESEARCH, 'damage', f)) for f in names]
     for name, f in zip(names, files):

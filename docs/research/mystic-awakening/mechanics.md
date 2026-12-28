@@ -125,7 +125,7 @@ players, not tested by us.
 
 **E**, S256, keys: Shift + LMB (1 hit), Shift + RMB, SPACE with 3 shards, Shift + Q, (W + F), LMB, S + RMB, LMB + RMB, S + C, LMB, LMB, W + RMB, RMB, RMB, Hurricane Kick from a quick slot, LMB, LMB, LMB.
 
-**In the app**: a combo can be made; 2802 lacks 12 597% and 2790 10 076% each time. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+**In the app**: right since 2026-12-28: the shard of 2802 and 2790 counts. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
 
 Still missing: the shard version of four pre-awakening skills (question 45). Since no player uses them in Awakening, it matters little here.
 

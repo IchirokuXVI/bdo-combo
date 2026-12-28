@@ -11,6 +11,7 @@ import {
   type SourceEffect,
   type Use,
 } from './dpsMethod.ts'
+import { additionsOf, landedOf, strengthOf } from './classMechanics.ts'
 import { givesText } from './format.ts'
 import type {
   GameCut,
@@ -69,6 +70,8 @@ type Landed = { piece: number; frame: number; damage: number; buffs: readonly nu
 /** A route with what the method needs of it, worked out once. */
 type Played = {
   route: GameRoute
+  /** Its letter; none for the Succession form's. */
+  start?: string
   /** The attacks of `hits`, in playing order. */
   hits: readonly Landed[]
   /** The attacks a Succession passive adds, on top. */
@@ -229,9 +232,10 @@ const wayOut = (cuts: GameCuts | undefined): GameCut | undefined =>
 /** The game-file data of one class and spec as a source. */
 export function gameSource(file: GameSkillsFile): MethodSource {
   const skills = file.skills
+  const folder = specFolder(file)
   // 0060, point 6: the class's always-on attack and casting speed adds to
   // the 20% of the level, for every time of this source.
-  const passives = passivesOf(specFolder(file))
+  const passives = passivesOf(folder)
   const attackSpeed = exact(GAME_ATTACK_SPEED + passives.passives)
   // Black Spirit's Rage comes from buffs.json, never from a skill's own list.
   const rage = String(BUFFS.rage.skill)
@@ -260,11 +264,12 @@ export function gameSource(file: GameSkillsFile): MethodSource {
         ? { pieces: form.pieces!, cuts: form.cuts! }
         : (skill.starts[start] ?? Object.values(skill.starts)[0]),
       form !== undefined,
+      form ? undefined : start,
     )
     played.set(key, made)
     return made
   }
-  const playedOf = (skill: GameSkill, route: GameRoute, form: boolean): Played => {
+  const playedOf = (skill: GameSkill, route: GameRoute, form: boolean, start?: string): Played => {
     const damages = attackDamages(skill, route.pieces, form ? [] : linesOf(skill))
     const oneEnemy = skill.hits_check?.includes('on one enemy') ?? false
     const hits: Landed[] = []
@@ -292,12 +297,13 @@ export function gameSource(file: GameSkillsFile): MethodSource {
         : undefined
     return {
       route,
+      start,
       hits,
       added,
       onHit: byTooltip(skill) ? new Set() : onHit,
       together,
       groups: groupsOf(route.pieces),
-      ...(route.also && { also: playedOf(skill, route.also, form) }),
+      ...(route.also && { also: playedOf(skill, route.also, form, start) }),
     }
   }
   /** The route a use plays before `next`. */
@@ -337,6 +343,17 @@ export function gameSource(file: GameSkillsFile): MethodSource {
     )
   }
 
+  /**
+   * What the class's mechanic adds to a use (decision 0080): `landed` of the skill's own `of`
+   * hits have landed, all or none of them for a skill whose pieces do not say when.
+   */
+  const addedBy = (number: string, start: string | undefined, landed: number, of: number) =>
+    sum(
+      additionsOf(folder, number)
+        .filter(({ starts }) => !starts || start === undefined || starts.includes(start))
+        .map(({ percent, hits }) => percent * landedOf(hits, landed, of)),
+    )
+
   /** One use: its route, left by a way out of `cuts`, or played to its end with none. */
   const ending = (
     number: string,
@@ -357,7 +374,7 @@ export function gameSource(file: GameSkillsFile): MethodSource {
     const added = line.added.filter(before)
     // Every attack has landed: at the end, and at a way out that comes after them.
     const whole = !cut || !(cuts?.early === cut)
-    const base = byTooltip(skill)
+    const own = byTooltip(skill)
       ? whole
         ? tooltipDamage(skill.form?.damage ?? skill.damage)
         : 0
@@ -365,6 +382,11 @@ export function gameSource(file: GameSkillsFile): MethodSource {
           ? line.together
           : sum(landed.map(({ damage }) => damage))) +
         sum(added.map(({ damage }) => damage))
+    const base =
+      own * strengthOf(folder, number) +
+      (byTooltip(skill)
+        ? addedBy(number, line.start, whole ? 1 : 0, 1)
+        : addedBy(number, line.start, landed.length, line.hits.length))
     const first = firstOf(landed[0], added[0])
     const given = new Set(landed.flatMap(({ buffs }) => buffs))
     const applies = buffEffects(number).flatMap((effect, place) =>
@@ -438,7 +460,9 @@ export function gameSource(file: GameSkillsFile): MethodSource {
     hasTime: (number) => routeOf(number, undefined) !== undefined,
     base: (number) => {
       const skill = skills[number]
-      return skill && (filesDamage(skill)?.damage ?? tooltipDamage(skill.form?.damage ?? skill.damage))
+      if (!skill) return undefined
+      const own = filesDamage(skill)?.damage ?? tooltipDamage(skill.form?.damage ?? skill.damage)
+      return own * strengthOf(folder, number) + addedBy(number, undefined, 1, 1)
     },
     critBonus: (number) => (skills[number]?.crit ?? 0) / 100,
     // A typed AP buff of a class's own skill raises every skill of the class
