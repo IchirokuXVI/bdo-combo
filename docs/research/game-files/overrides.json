@@ -637,6 +637,12 @@
       "client": 3561
     },
     {
+      "spec": "agent-awakening", "skill": 9906, "kind": "set", "field": "damage",
+      "was": [[7030, 1], [7030, 2]], "value": [[7030, 3]],
+      "why": "It hits one enemy 3 times, as its tooltip says. The game files have a fourth attack that does not land.",
+      "source": "user, 2026-12-28", "client": 3561
+    },
+    {
       "spec": "sorceress-awakening", "skill": 1800, "kind": "set", "field": "damage",
       "was": [[5187, 2], [928, 12]], "value": [[5187, 2]],
       "why": "Its blades land 4 hits of 928% on one enemy, not 12. They count apart, since Flow: Cry of Darkness takes them away.",

@@ -76,6 +76,12 @@ def specs():
             yield f"{data['class'].lower().replace(' ', '-')}-{spec}", path.name, data, spec, skills
 
 
+def lands_more(skill):
+    """Whether every start of the skill lands more attacks than its damage lines have hits."""
+    landed = [sum(h['frame'] <= p['end'] for p in s['pieces'] for h in p.get('hits', [])) for s in skill.get('starts', {}).values()]
+    return bool(landed) and min(landed) > sum(hits for _, hits in skill['damage'])
+
+
 def overrides():
     return json.loads(OVERRIDES.read_text(encoding='utf-8')) if OVERRIDES.is_file() else {'overrides': []}
 
@@ -260,8 +266,8 @@ def build(folder, data, spec, skills, entries, choices, figures=(), steps=()):
                     game = buffs_out(game, skill['tooltip'])
                 changed.append({'field': e['field'], 'game': game, 'kind': e['kind'], 'why': e['why'], 'source': e['source']})
         out[number] = skill_out(number, skill, ignored, led)
-        if 'on one enemy' in skill.get('hits_check', '') and any(c['field'] == 'damage' for c in changed):
-            # Our damage is of a skill whose attacks were counted wrong (Descending Current): it counts in full, not by them.
+        if any(c['field'] == 'damage' for c in changed) and ('on one enemy' in skill.get('hits_check', '') or lands_more(skill)):
+            # Our damage is of a skill whose attacks were counted wrong (Descending Current, Last Words): it counts in full, not by them.
             out[number]['hits_under'] = int(number)
         if any(c['field'] == 'buffs' for c in changed):
             out[number]['buffs'] = buffs_out(skill['buffs'], None)

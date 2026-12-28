@@ -18,6 +18,7 @@ game's value; nothing in them is changed by hand. Whoever builds the app's own v
 | Striker Awakening | 3050 Absolute: Wolf's Hunger | 5 attacks, each at "an enemy to go to"; the files do not say if it goes back to the same one | **5 hits on one enemy**, 7860% | the owner, 2026-12-28 |
 | Mystic, both | 2732 Wolf's Frenzy | the same; the tooltip says 1653% x1, "max 5 hits" | **5 hits on one enemy**, 8265% | the owner, 2026-12-28 |
 | all | the 23 grabs of [`fixed-damage.md`](fixed-damage.md), "Third round" | two ways out, "caught" and "nobody caught"; not said if a monster can be caught | **a monster is never caught**: the damage on a caught enemy never counts | the owner, 2026-12-28 |
+| Agent Awakening | 9906 Absolute: Last Words | tooltip 7030% x1 and x2, so 3 hits; 4 attacks in the files, each of 7030% | **3 hits on one enemy**, 21090% | the owner, 2026-12-28: 3 hits in Marni's Combat Analyzer on a scarecrow; the class sheet by [Menzies](https://docs.google.com/spreadsheets/d/1ivq1hc1d991tM8UjEHbIcyYisEdKiEDaM1QUcJlj6GY/edit), read 2026-12-28, has 21090% too. Which of the 4 does not land is not known |
 | Sorceress Awakening | 1800 Blade of Darkness | tooltip 928% x1, "max 12 hits per Blade of Darkness"; each blade hits every half second for 6 s, and flies on | **4 hits on one enemy**, and none when 1801 Flow: Cry of Darkness comes straight after | the owner, 2026-12-28 |
 
 Seven more Succession versions have lost their pointer, all without damage, so nothing

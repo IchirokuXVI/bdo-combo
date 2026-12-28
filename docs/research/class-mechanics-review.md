@@ -5,7 +5,6 @@ A part of [class-mechanics.md](class-mechanics.md): every row of the pages whose
 
 | spec | what | what was looked at |
 |---|---|---|
-| Agent Awakening | 9906 Absolute: Last Words, row "Last Words (precancelled)": sheet 21 090%, ours 28 120% | the sheet counts every hit of the tooltip; the app counts more than that |
 | Agent Succession | 7967 Prime: Last Words IV, row "Last Words (precancelled)": sheet 32 760%, ours 43 680% | the sheet counts every hit of the tooltip; the app counts more than that |
 | Agent Succession | 9970 Sin, row "Sin (fastest)": sheet 23 186%, ours 20 350% | no whole number of the tooltip's hits gives the sheet's figure |
 | Archer Ascension | A, 3948 Righteous Smite: cannot follow Luthraghon's Call IV (exit); put a wait before it | ways into the skill in the action files; the player may press something in between |
