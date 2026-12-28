@@ -1,18 +1,15 @@
 import { expect, test } from 'vitest'
-import combosFile from '../../docs/research/ninja-succession/combos.json'
-import { researchedSkills } from './builderView.ts'
+import kunoichiFile from '../../docs/research/kunoichi-awakening/game-skills.json'
 import { fromSeq, scoreBuilding } from './comboBuilder.ts'
 import { comboTimeline } from './comboTimeline.ts'
-import { methodData } from './dpsMethod.ts'
-import { sourceFor, type CombosFile } from './researchData.ts'
-import { NINJA_SUCCESSION_SKILLS } from './skillData.ts'
+import { sourceData } from './dpsMethod.ts'
+import { FOOTAGE_DATA, FOOTAGE_SKILLS } from './footageSamples.ts'
+import { gameSource } from './gameMethod.ts'
+import type { GameSkillsFile } from './gameSkills.ts'
 
-const file = combosFile as CombosFile
-const data = methodData(NINJA_SUCCESSION_SKILLS, file.skills, 'ninja-succession')
-const skills = researchedSkills(sourceFor('Ninja', 'Succession'), data)
 const timelineOf = (seq: string, loop = false) => {
   const steps = fromSeq(seq)
-  return comboTimeline(scoreBuilding(steps, loop, data), steps, loop, skills, 40)!
+  return comboTimeline(scoreBuilding(steps, loop, FOOTAGE_DATA), steps, loop, FOOTAGE_SKILLS, 40)!
 }
 
 // The loop of the owner's mock: 14.817 s, `computed` with dps_method.py.
@@ -44,4 +41,43 @@ test('the closest call of a loop counts the use in the next pass', () => {
   expect(loop.end).toBeCloseTo(6, 9)
   expect(loop.closest).toMatchObject({ name: 'Fatal Blow', step: 2, nextPass: true })
   expect(loop.closest!.spare).toBeCloseTo(0, 9)
+})
+
+// Decision 0070, point 5. In the community combo Fatal Blow gives Melee AP at
+// 0.590 s and Moon Dive again at 6.641 s, 6.1 s later. Shadow Slash gives
+// attack speed until 10.793 s, past the end at 9.341 s, so Ghost Claw's adds
+// nothing. In the loop it is up until 10.535 s, after the last skill starts
+// (8.683 s) and before the pass ends (14.817 s).
+test('a buff says who gives it again, or why it adds nothing', () => {
+  const notes = (timeline: ReturnType<typeof timelineOf>, step: number) =>
+    timeline.details(step - 1, 'seconds').adds.map(({ value, note }) => `${value}: ${note}`)
+  const combo = timelineOf('BH1 M FB SS HA EM BS FC BM GC SF M ST CT DC MD SM FB RR M EM')
+  expect(notes(combo, 3)[0]).toMatch(/ damage: .*\. Moon Dive gives it again after 6\.1 s$/)
+  expect(notes(combo, 10)).toEqual(['Adds nothing: Already up until the combo ends'])
+  expect(notes(combo, 16)).toEqual(['Adds nothing: Already up until Fatal Blow gives it again'])
+  const loop = timelineOf('~M FB SS HA EM BS FC BM GC SF M ST CT DC MD SM FB RR M EM', true)
+  expect(notes(loop, 9)).toEqual(['Adds nothing: Already up for the skills after it'])
+  expect(notes(loop, 18)[0]).toMatch(/ damage: .*\. Lasts into the next pass$/)
+})
+
+// Decision 0073. Half Moon Slash (2157) has 2 hits and can be left after 0 or
+// 1 of them into Halo (2128); Wheel of Wrath (2127) has 4 and can be left
+// after 0 or 2 into Half Moon Slash (game-skills.json).
+test('a skill can have the lengths at which the next one can start, and no other', () => {
+  const kunoichi = sourceData(gameSource(kunoichiFile as unknown as GameSkillsFile), 'kunoichi-awakening')
+  const lengths = (seq: string, step: number) => {
+    const steps = fromSeq(seq)
+    const result = scoreBuilding(steps, false, kunoichi)
+    const { ends } = comboTimeline(result, steps, false, { ...FOOTAGE_SKILLS, data: kunoichi }, 40)!.steps[step - 1]
+    return ends?.map(({ hits }) => hits)
+  }
+  expect(lengths('2157 2128', 1)).toEqual([0, 1, 2])
+  // It keeps the longer ones to go back to.
+  expect(lengths('2157:1 2128', 1)).toEqual([0, 1, 2])
+  // A skill before a wait, and the last one, are played in full.
+  expect(lengths('2157 ~2128', 1)).toBeUndefined()
+  expect(lengths('2157 2128', 2)).toBeUndefined()
+  // Half Moon Slash is ready 3 s after its first use: only after all 4 hits.
+  expect(lengths('2158 2148 2127 2157', 3)).toEqual([0, 2, 4])
+  expect(lengths('2157 2158 2148 2127 2157', 4)).toBeUndefined()
 })

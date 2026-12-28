@@ -200,7 +200,8 @@ Every screen and scale is allowed (0041, row 5). Only 3440 × 1440 at scale
 
 ## The skills of the slots
 
-In `characterFile.ts`. `skills` is the `skills` of the layout's `combos.json`.
+In `characterFile.ts`. `skills` is what `knownNotes` of `skillCodes.ts` gives for the
+layout's class and spec: skill number → its `note_no`.
 
 | Function | Line | Written |
 |---|---|---|
@@ -259,9 +260,8 @@ there.
 
 | The slot's `skill` | Number |
 |---|---|
-| a code of `combos.json` | its `no`; in a quick slot its `quick_no` when it has one ([research-data-files.md](research-data-files.md)) |
-| only digits (a class with no data, [decision 0027](decisions/0027-combos-and-layouts-without-skill-data.md)) | that number, as it is |
-| a code with no `no` | none: the slot cannot be written (0041, row 2) |
+| only digits, as every skill of the app ([decision 0071](decisions/0071-ninja-from-the-game-files.md), `proposed`) | that number, as it is |
+| anything else, such as a code the app does not know | none: the slot cannot be written (0041, row 2) |
 
 No skill number is typed into `src/`. `skillsWithNoNumber(slots, kind,
 skills)` lists the skills of a layout that stop a choice, and
@@ -406,8 +406,8 @@ The dialog does not say the first and third rows any more (owner,
 | A screen other than 3440 × 1440, or a scale other than 1.00 | the rule was fitted on one screen and one scale. How the scale changes a box is taken from the research layout manager |
 | Quick slots 11 to 20: `Index` 110 and 101 to 109, `QuickSlot10` to `QuickSlot19` | fitted by the order of the lines; not confirmed in game |
 | A quick slot that holds something else than a skill, and gets a skill from the layout | only `QuickEmpty` and `QuickSlotSkillData` are in `format.md`. The app keeps `Position`, `KeyboardKey` and `Memo` of any `Quick…` line, and refuses a line without the first two |
-| A skill number of a class with no research, in a quick slot | the app does not know which skills of such a class the game allows there, and lets the user choose any ([decision 0042](decisions/0042-skills-in-a-layout-of-any-class.md), row 3). What the game does with a skill it does not allow there is not known |
-| The numbers of Ankle Cutter, Ghost Step and Alert Stance | not in `combos.json`: [quickslot-skills.md](../docs/research/ninja-succession/quickslot-skills.md), "The number written into a slot" |
+| A skill number with no tooltip data, in a quick slot | the app does not know whether the game allows it there, and lets the user choose it ([decision 0042](decisions/0042-skills-in-a-layout-of-any-class.md), row 3). What the game does with a skill it does not allow there is not known |
+| The numbers of Ankle Cutter (3112), Ghost Step (920) and Alert Stance (6797) | from the game's skill table; not seen written into a slot by the game yet ([quickslot-skills.md](../docs/research/ninja-succession/quickslot-skills.md), "The number written into a slot") |
 | A tab that dies in the middle of a write | Chromium writes through a temporary file beside the target, `gamevariable.xml.crswap`, and can leave it there. Whether the game minds such a file in its folder is not known. The game file itself is then as it was |
 | Whether the game reads `Pos*`, `RelativePos*` or both | open in `format.md`; the app writes both, in step |
 

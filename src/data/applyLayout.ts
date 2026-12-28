@@ -32,7 +32,7 @@ export type ApplyChoices = {
   quick: boolean
 }
 
-/** The layout to apply, with the skills of its class and spec (`skills` of its combos.json). */
+/** The layout to apply, with what is known of the numbers of its skills (`knownNotes`). */
 export type ApplyLayout = { layout: Layout; skills: Skills }
 
 export type GameTexts = { account: string; character?: string }
@@ -106,7 +106,7 @@ export function applyFacts({ layout, skills }: ApplyLayout): ApplyFacts {
 /**
  * Why a layout cannot be applied at all: a skill in two or more cooldown
  * slots (decision 0012, point 6), as the Library's card says it (mock 32).
- * `numbers` names the skill numbers of a class with no combos.json.
+ * `numbers` names the skill numbers.
  */
 export function cannotApply(
   { layout, skills }: ApplyLayout,
@@ -114,7 +114,9 @@ export function cannotApply(
 ): string | undefined {
   const twice = duplicates({ cd: layout.cd, qs: layout.qs })
   if (twice.length === 0) return undefined
-  const names = twice.map(({ skill }) => skillName({ file: { skills }, names: numbers }, skill))
+  const names = twice.map(
+    ({ skill }) => numbers?.[skill] ?? skillName({ file: { skills } }, skill),
+  )
   const [{ slots }] = twice
   if (names.length === 1) {
     return `${names[0]} is in ${slots.length === 2 ? 'two' : slots.length} cooldown slots.`

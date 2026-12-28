@@ -1,33 +1,36 @@
 import { useState } from 'react'
-import { expect, fn, within } from 'storybook/test'
+import { expect, fireEvent, fn, within } from 'storybook/test'
 import preview from '../../../.storybook/preview'
-import combosFile from '../../../docs/research/ninja-succession/combos.json'
+import { NINJA_SPEC } from '../../data/ninjaLoaded.ts'
 import { emptyBuilder, type KeptBuilder } from '../../data/builderKept.ts'
 import type { ClassSpec } from '../../data/classes.ts'
-import { fromSeq, placeWaits } from '../../data/comboBuilder.ts'
-import { methodData } from '../../data/dpsMethod.ts'
+import { fromSeq, placeWaits, scoreBuilding } from '../../data/comboBuilder.ts'
+import { methodDataOf } from '../../data/gameMethod.ts'
 import { loadedGameSkills, loadGameSkills } from '../../data/gameSkills.ts'
-import type { CombosFile } from '../../data/researchData.ts'
+import { sourceFor } from '../../data/researchData.ts'
+import { DEFAULT_SETTINGS } from '../../data/generatorKept.ts'
+import type { Generate } from '../../data/searchWorkers.ts'
+import { seqInNumbers } from '../../data/skillCodes.ts'
 import { methodOptions } from '../../data/comboFigures.ts'
 import { defaultParameters, type Parameters } from '../../data/parameters.ts'
 import { RAGE_TICK, setTick } from '../../data/parameterTicks.ts'
 import { fixedParameters } from '../../data/parametersKept.ts'
-import { NINJA_SUCCESSION_SKILLS } from '../../data/skillData.ts'
 import { loadedSkillInfo, loadSkillInfo } from '../../data/skillInfo.ts'
 import { loadSkillTable } from '../../data/skillVersions.ts'
 import { useParameters } from '../../data/useParameters.ts'
 import { BuilderPage, type BuilderPageProps, type BuilderSaving } from './BuilderPage.tsx'
 
-const file = combosFile as CombosFile
-const data = methodData(NINJA_SUCCESSION_SKILLS, file.skills, 'ninja-succession')
-const NINJA = { folder: 'ninja-succession', skills: file.skills }
+const data = methodDataOf(sourceFor(NINJA_SPEC.class, NINJA_SPEC.spec))!
+const NINJA = { folder: 'ninja-succession', skills: {} }
 
 /** Mock 5 and the first worked example of plan 13: Melee AP +20 up for 6 s. */
 const MOCK_5 = 'SS FB RR SF FC BH BM GC SS M'
-const AP_UP = { AP: { up: true, seconds: '6' } }
-/** The community combo: it works up to 43% attack speed (dps-method.md, "Parameters"). */
+/** The code of Melee AP +20 for 10 s (`effectCode` of gameMethod.ts). */
+const MELEE_AP = 'melee_ap:20:10'
+const AP_UP = { [MELEE_AP]: { up: true, seconds: '6' } }
+/** The community combo: it works up to 46% attack speed (dps-method.md, "Succession Ninja"). */
 const C1_SEQ = 'BH1 M FB SS HA EM BS FC BM GC SF M ST CT DC MD SM FB RR M EM'
-/** The loop of dps-method.md, "Parameters". */
+/** The loop of dps-method.md, "Succession Ninja". */
 const LOOP = '~M FB SS HA EM BS FC BM GC SF M ST CT DC MD SM FB RR M EM'
 
 /** The parameters of a first visit, with Black Spirit's Rage ticked: 75% attack speed for Succession Ninja. */
@@ -38,12 +41,13 @@ const withRage = (parameters = defaultParameters()): Parameters => ({
 
 /**
  * A kept Ninja combo, with its waits written as the builder writes them at
- * the parameters of a first visit.
+ * the parameters of a first visit. `seq` has the codes of combos.json, which
+ * a reader knows the skills by; the combo has their numbers.
  */
 function ninja(seq: string, { loop = false, waits = false, up = true } = {}): KeptBuilder {
-  let steps = fromSeq(seq)
+  let steps = fromSeq(seqInNumbers(seq))
   if (waits) {
-    const extra = loop || !up ? {} : { effectsUp: { AP: 6 } }
+    const extra = loop || !up ? {} : { effectsUp: { [MELEE_AP]: 6 } }
     steps = placeWaits(steps, loop, data, methodOptions(defaultParameters(), NINJA, extra))
   }
   return { ...emptyBuilder(), steps, loop, waits, effectsUp: up ? AP_UP : {} }
@@ -76,7 +80,7 @@ function Builder({ parameters: first, onParameters, tab: firstTab, onTab, ...pag
 }
 
 /**
- * Reads what the builder fetches for a class with no combos.json, before the
+ * Reads what the builder fetches for another class, before the
  * story is drawn. The story then waits for the files themselves, not for a
  * text to appear, and a file that cannot be read fails it at once.
  */
@@ -106,6 +110,9 @@ const opened: BuilderSaving['opened'] = (from) =>
       ? { name: 'Highest DPS, single pass', saved: false }
       : undefined
 type Saved = ReturnType<BuilderSaving['onSave']>
+
+/** For what the search of the suggestions finds: it runs for real, and takes over 1 s on a slow computer. */
+const SEARCHED = { timeout: 5000 }
 
 const meta = preview.meta({
   component: BuilderPage,
@@ -138,11 +145,11 @@ export const Empty = meta.story({
     await expect(save).toHaveAccessibleDescription('Add a skill first.')
     await expect(canvas.getByText('No skills yet')).toBeVisible()
 
-    await userEvent.click(row(canvas.getByRole('list', { name: 'Single skills' }), 'Fatal Blow'))
-    await expect(canvas.getByRole('button', { name: /^1\. Fatal Blow/ })).toBeVisible()
-    await expect(canvas.getByRole('status')).toHaveTextContent('Fatal Blow added')
+    await userEvent.click(row(canvas.getByRole('list', { name: 'Single skills' }), 'Prime: Fatal Blow'))
+    await expect(canvas.getByRole('button', { name: /^1\. Prime: Fatal Blow/ })).toBeVisible()
+    await expect(canvas.getByRole('status')).toHaveTextContent('Prime: Fatal Blow added')
     await expect(args.onKeep).toHaveBeenLastCalledWith(
-      expect.objectContaining({ steps: [{ skill: 'FB', wait: false }] }),
+      expect.objectContaining({ steps: [{ skill: '4721', wait: false }] }),
     )
 
     await userEvent.click(canvas.getByRole('button', { name: 'Undo' }))
@@ -154,12 +161,9 @@ export const Empty = meta.story({
 /**
  * Plan 13, check of part B: mock 5 built by pressing rows, with Melee AP +20
  * up for 6 s; the second Shadow Slash moved to step 4 (mock 21); then waits
- * allowed (mock 63). The figures are those of the worked examples of
- * dps-method.md ("Where a combo breaks") at the parameters of a first visit
- * (decision 0058: attack speed 50% in place of 40%), `computed` on
- * 2026-12-25 with `python scripts/research/dps_method.py "<combo>"
- * --parameters --have AP=6`: 106,924 over 5.229 s; broken at step 4, 74,895
- * over 1.608 s; with a wait of 1.392 s, 82,760 over 6.756 s.
+ * allowed (mock 63). The figures are those of dps-method.md, "Succession
+ * Ninja", at the parameters of a first visit: 91,058 over 6.234 s; broken at
+ * step 4, 44,590 over 2.882 s; with a wait of 0.118 s, 76,540 over 7.416 s.
  */
 export const BuildTheWorkedExample = meta.story({
   name: 'Build the worked example',
@@ -167,39 +171,37 @@ export const BuildTheWorkedExample = meta.story({
   play: async ({ canvas, userEvent }) => {
     const singles = canvas.getByRole('list', { name: 'Single skills' })
     for (const name of [
-      'Shadow Slash',
-      'Fatal Blow',
-      'Red Rain',
-      'Shuriken Flight',
-      'Fox Claw',
-      'Beheading the Dead',
-      'Black Moonlight',
+      'Prime: Shadow Slash III',
+      'Prime: Fatal Blow',
+      'Prime: Red Rain',
+      'Prime: Shuriken Flight IV',
+      'Prime: Fox Claw',
+      'Prime: Beheading the Dead IV',
+      'Prime: Black Moonlight III',
       'Ghost Claw',
-      'Shadow Slash',
-      'Shuriken Malice',
+      'Prime: Shadow Slash III',
+      'Prime: Shuriken Malice IV',
     ]) {
       await userEvent.click(row(singles, name))
     }
-    await expect(canvas.getByText('106,924')).toBeVisible()
-    await expect(canvas.getByText('5.23 s')).toBeVisible()
+    await expect(canvas.getByText('91,058')).toBeVisible()
+    await expect(canvas.getByText('6.23 s')).toBeVisible()
 
-    await userEvent.click(canvas.getByRole('button', { name: /^9\. Shadow Slash/ }))
-    for (let i = 0; i < 5; i++) {
-      await userEvent.click(canvas.getByRole('button', { name: 'Earlier' }))
-    }
-    await expect(canvas.getByText('74,895')).toBeVisible()
-    await expect(canvas.getByText('1.61 s')).toBeVisible()
+    await userEvent.click(canvas.getByRole('button', { name: /^9\. Prime: Shadow Slash III/ }))
+    await userEvent.keyboard('{ArrowLeft>5/}')
+    await expect(canvas.getByText('44,590')).toBeVisible()
+    await expect(canvas.getByText('2.88 s')).toBeVisible()
     await expect(canvas.getByText('3 of 10')).toBeVisible()
     await expect(canvas.getByText('The combo breaks at step 4.')).toBeVisible()
 
     await userEvent.click(canvas.getByRole('switch', { name: 'Allow waits' }))
-    await expect(canvas.getByText('1.4 s')).toBeVisible()
-    await expect(canvas.getByText('82,760')).toBeVisible()
-    await expect(canvas.getByText('6.76 s')).toBeVisible()
+    await expect(canvas.getByText('0.1 s')).toBeVisible()
+    await expect(canvas.getByText('76,540')).toBeVisible()
+    await expect(canvas.getByText('7.42 s')).toBeVisible()
     await expect(canvas.getByText('A wait was added before step 4.')).toBeVisible()
 
     await userEvent.click(canvas.getByRole('button', { name: 'Undo' }))
-    await expect(canvas.getByText('74,895')).toBeVisible()
+    await expect(canvas.getByText('44,590')).toBeVisible()
     await expect(canvas.getByRole('switch', { name: 'Allow waits' })).not.toBeChecked()
   },
 })
@@ -217,8 +219,8 @@ export const ResetAndUndo = meta.story({
     await expect(canvas.getByRole('button', { name: 'Reset combo' })).toBeDisabled()
 
     await userEvent.click(canvas.getByRole('button', { name: 'Undo' }))
-    await expect(canvas.getByRole('button', { name: /^10\. Shuriken Malice/ })).toBeVisible()
-    await expect(canvas.getByText('106,924')).toBeVisible()
+    await expect(canvas.getByRole('button', { name: /^10\. Prime: Shuriken Malice IV/ })).toBeVisible()
+    await expect(canvas.getByText('91,058')).toBeVisible()
     await expect(canvas.getByRole('button', { name: 'Undo' })).toBeDisabled()
   },
 })
@@ -229,7 +231,7 @@ export const ChangeTheClass = meta.story({
   loaders: withDataOf({ class: 'Kunoichi', spec: 'Awakening' }),
   args: { initial: ninja(MOCK_5) },
   play: async ({ canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole('button', { name: /^3\. Red Rain/ }))
+    await userEvent.click(canvas.getByRole('button', { name: /^3\. Prime: Red Rain/ }))
     await userEvent.click(canvas.getByRole('button', { name: 'Remove' }))
     const field = canvas.getByRole('combobox', { name: 'Class' })
     await userEvent.click(field)
@@ -237,7 +239,7 @@ export const ChangeTheClass = meta.story({
     const dialog = canvas.getByRole('dialog', { name: 'Replace the combo you are building?' })
     await userEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }))
     await expect(field).toHaveTextContent('Ninja, Succession')
-    await expect(canvas.getByRole('button', { name: /^9\. Shuriken Malice/ })).toBeVisible()
+    await expect(canvas.getByRole('button', { name: /^9\. Prime: Shuriken Malice IV/ })).toBeVisible()
 
     await userEvent.click(field)
     await userEvent.click(canvas.getByRole('option', { name: 'Kunoichi, Awakening' }))
@@ -262,12 +264,12 @@ export const OpenTheTimeline = meta.story({
     await userEvent.click(row)
     await expect(args.onTimeline).toHaveBeenLastCalledWith(true)
 
-    await userEvent.click(canvas.getByRole('button', { name: /^Step 3, Red Rain/ }))
-    await expect(canvas.getByRole('button', { name: /^3\. Red Rain/ })).toHaveAttribute(
+    await userEvent.click(canvas.getByRole('button', { name: /^Step 3, Prime: Red Rain/ }))
+    await expect(canvas.getByRole('button', { name: /^3\. Prime: Red Rain/ })).toHaveAttribute(
       'aria-pressed',
       'true',
     )
-    await userEvent.click(canvas.getByRole('button', { name: /^5\. Fox Claw/ }))
+    await userEvent.click(canvas.getByRole('button', { name: /^5\. Prime: Fox Claw/ }))
     await expect(canvas.getByText('Step 5 of 10')).toBeVisible()
   },
 })
@@ -299,17 +301,15 @@ export const LoopStartingUntimed = meta.story({
   args: { initial: { ...ninja(`NS ${MOCK_5}`, { loop: true }), waits: true } },
   play: async ({ canvas, userEvent }) => {
     // Any change writes the waits: Ninja Step moved later and back.
-    await userEvent.click(canvas.getByRole('button', { name: /^1\. Ninja Step/ }))
-    await userEvent.click(canvas.getByRole('button', { name: 'Later' }))
-    await userEvent.click(canvas.getByRole('button', { name: 'Earlier' }))
+    await userEvent.click(canvas.getByRole('button', { name: /^1\. Ninja Step III/ }))
+    await userEvent.keyboard('{ArrowRight}{ArrowLeft}')
     await expect(canvas.getByText('A wait was added before the loop starts again.')).toBeVisible()
     await expect(
       canvas.getByRole('button', { name: 'Remove the wait before the loop starts again' }),
     ).toBeVisible()
-    await userEvent.click(canvas.getByRole('button', { name: /^2\. Shadow Slash/ }))
-    // 0.172 s at +65%: the 50% of a first visit and the 15% of the loop's own
-    // buff (`dps_method.py --loop "~SS FB RR SF FC BH BM GC SS M" --parameters --table`).
-    await expect(canvas.getByText(/^Takes 0\.17 s\. Waits \d+\.\d s for the restart$/)).toBeVisible()
+    await userEvent.click(canvas.getByRole('button', { name: /^2\. Prime: Shadow Slash III/ }))
+    // 0.433 s at +65%: the 50% of a first visit and the 15% of the loop's own buff.
+    await expect(canvas.getByText(/^Takes 0\.43 s.* Waits \d+\.\d s for the restart/)).toBeVisible()
   },
 })
 
@@ -324,7 +324,7 @@ export const LoopThatCannotRestart = meta.story({
   },
 })
 
-/** Mock 63: waits on, a wait of 1.2 s before step 4. */
+/** Mock 63: waits on, a wait before step 4. */
 export const WaitsOn = meta.story({
   name: 'Waits on',
   args: { initial: ninja('SS FB RR SS SF FC BH BM GC M', { waits: true }) },
@@ -341,27 +341,27 @@ export const FortySkills = meta.story({
   },
 })
 
-/** Mock 65: Ninja Step and Ankle Cutter have no timings and change no figure. */
+/** Mock 65: Ninja Step and Target Chase have no timings and change no figure. */
 export const SkillsWithNoTimings = meta.story({
   name: 'Skills with no timings',
-  args: { initial: ninja('SS FB RR SF NS FC BH BM GC SS M AC') },
+  args: { initial: ninja('SS FB RR SF NS FC BH BM GC SS M TC') },
 })
 
 /**
  * Only skills with no timings: the number of skills for a figure, with
- * Buffs, Checks and "Allow waits" as in any combo. Checks says which buffs
- * are missing, and nothing about the timing (decision 0063).
+ * Buffs, Checks and "Allow waits" as in any combo. Such skills give no buff
+ * to check, and Checks says nothing about the timing (decision 0063).
  */
 export const OnlySkillsWithNoTimings = meta.story({
   name: 'Only skills with no timings',
-  args: { initial: ninja('NS AC', { up: false }) },
+  args: { initial: ninja('NS TC', { up: false }) },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('heading', { name: 'Buffs' })).toBeVisible()
     await expect(canvas.getByRole('switch', { name: 'Allow waits' })).toBeVisible()
     await expect(
       canvas.getByText('2 skills have no timings. They add no time and no damage.'),
     ).toBeVisible()
-    await expect(canvas.getAllByText('Never applied.')).toHaveLength(3)
+    await expect(canvas.queryByText('Never applied.')).toBeNull()
     await expect(canvas.queryByText(/^Every skill is ready/)).toBeNull()
     await expect(canvas.getByRole('button', { name: /^Timeline/ })).toBeVisible()
   },
@@ -379,10 +379,10 @@ export const FirstSkillMovesNothing = meta.story({
     const before = top()
     const add = (name: string) =>
       userEvent.click(row(canvas.getByRole('list', { name: 'Single skills' }), name))
-    await add('Ankle Cutter')
-    await expect(canvas.getByRole('button', { name: /^1\. Ankle Cutter/ })).toBeVisible()
+    await add('Ninja Step III')
+    await expect(canvas.getByRole('button', { name: /^1\. Ninja Step III/ })).toBeVisible()
     await expect(top()).toBe(before)
-    await add('Shadow Slash')
+    await add('Prime: Shadow Slash III')
     await expect(canvas.getByText('DPS (%/s)')).toBeVisible()
     await expect(top()).toBe(before)
   },
@@ -475,6 +475,85 @@ export const TimelineOfAClassFromTheGameFiles = AClassFromTheGameFiles.extend({
   args: { timelineOpen: true },
 })
 
+/**
+ * A skill dragged shorter in the timeline: Half Moon Slash lands 1 of its 2
+ * hits before Halo, which starts sooner. One Undo takes the drag back.
+ */
+export const DragASkillInTheTimeline = meta.story({
+  name: 'Drag a skill in the timeline',
+  loaders: withDataOf({ class: 'Kunoichi', spec: 'Awakening' }),
+  args: {
+    timelineOpen: true,
+    initial: {
+      ...emptyBuilder({ class: 'Kunoichi', spec: 'Awakening' }),
+      steps: fromSeq('2157 2128 6453 2158 2152 2143 2124 2148'),
+    },
+  },
+  play: async ({ args, canvas, userEvent }) => {
+    const bar = canvas.getByRole('button', { name: /^Step 1, Half Moon Slash/ })
+    const next = canvas.getByRole('button', { name: /^Step 2, Halo/ })
+    const startsAt = () => next.getAttribute('aria-label')
+    const before = startsAt()
+    await expect(bar).toHaveAccessibleName(/2 of 2 hits$/)
+
+    // To the end of its first hit: past the middle between 1 hit and 2, short of 0 hits.
+    const { x, y, width, height } = bar.getBoundingClientRect()
+    const at = (clientX: number) => ({ pointerId: 1, button: 0, clientX, clientY: y + height - 12 })
+    await fireEvent.pointerDown(bar, at(x + width))
+    await fireEvent.pointerMove(bar, at(x + width * 0.3))
+    await expect(bar).toHaveAccessibleName(/1 of 2 hits$/)
+    await expect(startsAt()).not.toBe(before)
+    // Not a change of the combo until it is let go.
+    await expect(canvas.getByRole('button', { name: 'Undo' })).toBeDisabled()
+    await fireEvent.pointerUp(bar, at(x + width * 0.3))
+    await expect(args.onKeep).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        steps: expect.arrayContaining([{ skill: '2157', wait: false, hits: 1 }]),
+      }),
+    )
+
+    await userEvent.click(canvas.getByRole('button', { name: 'Undo' }))
+    await expect(bar).toHaveAccessibleName(/2 of 2 hits$/)
+    await expect(startsAt()).toBe(before)
+    await expect(canvas.getByRole('button', { name: 'Undo' })).toBeDisabled()
+  },
+})
+
+/**
+ * The hits of the selected skill are chosen in its bar, with the timeline
+ * closed: Half Moon Slash lands 1 of its 2 before Halo. The timeline then
+ * shows the same.
+ */
+export const ChooseTheHitsOfASkill = DragASkillInTheTimeline.extend({
+  name: 'Choose the hits of a skill',
+  args: { timelineOpen: false },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: /^1\. Half Moon Slash/ }))
+    const hits = canvas.getByRole('combobox', { name: 'Hits' })
+    await expect(hits).toHaveTextContent('2 of 2')
+    await userEvent.click(hits)
+    await userEvent.click(canvas.getByRole('option', { name: /^1 of 2/ }))
+    await expect(hits).toHaveTextContent('1 of 2')
+    await userEvent.click(canvas.getByRole('button', { name: /^Timeline/ }))
+    await expect(canvas.getByRole('button', { name: /^Step 1, Half Moon Slash.*1 of 2 hits$/ })).toBeVisible()
+  },
+})
+
+/** Clone puts a copy right after the skill, selected, and one Undo takes it back. */
+export const CloneASkill = meta.story({
+  name: 'Clone a skill',
+  args: { initial: ninja(MOCK_5) },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: /^3\. Prime: Red Rain/ }))
+    await userEvent.click(canvas.getByRole('button', { name: 'Clone' }))
+    const copy = canvas.getByRole('button', { name: /^4\. Prime: Red Rain/ })
+    await expect(copy).toHaveAttribute('aria-pressed', 'true')
+    await expect(canvas.getByRole('button', { name: /^11\. Prime: Shuriken Malice IV/ })).toBeVisible()
+    await userEvent.click(canvas.getByRole('button', { name: 'Undo' }))
+    await expect(canvas.getByRole('button', { name: /^4\. Prime: Shuriken Flight IV/ })).toBeVisible()
+  },
+})
+
 /** Mock 67: the longest skill name of the table, Wizard. */
 export const LongestName = meta.story({
   name: 'Longest skill name',
@@ -506,18 +585,18 @@ export const DragASkillThatIsNotSelected = meta.story({
     }
     const bar = within(canvas.getByRole('toolbar', { name: 'Selected skill' }))
     await expect(bar.getByText('No skill selected')).toBeVisible()
-    const dragged = canvas.getByRole('button', { name: /^9\. Shadow Slash/ })
-    const to = centre(canvas.getByRole('button', { name: /^4\. Shuriken Flight/ }))
+    const dragged = canvas.getByRole('button', { name: /^9\. Prime: Shadow Slash III/ })
+    const to = centre(canvas.getByRole('button', { name: /^4\. Prime: Shuriken Flight IV/ }))
     await userEvent.pointer([
       { keys: '[MouseLeft>]', target: dragged, coords: centre(dragged) },
       { coords: to },
     ])
-    await expect(bar.getByText('9. Shadow Slash')).toBeVisible()
+    await expect(bar.getByText('9. Prime: Shadow Slash III')).toBeVisible()
     const remove = bar.getByRole('button', { name: 'Drop here to remove' })
     await expect(remove).toBeEnabled()
     await userEvent.pointer([{ coords: centre(remove) }, { keys: '[/MouseLeft]', coords: centre(remove) }])
-    await expect(canvas.getByRole('status')).toHaveTextContent('Shadow Slash removed')
-    await expect(canvas.getByRole('button', { name: /^9\. Shuriken Malice/ })).toBeVisible()
+    await expect(canvas.getByRole('status')).toHaveTextContent('Prime: Shadow Slash III removed')
+    await expect(canvas.getByRole('button', { name: /^9\. Prime: Shuriken Malice IV/ })).toBeVisible()
   },
 })
 
@@ -533,7 +612,7 @@ export const SaveANewCombo = meta.story({
     const dialog = within(canvas.getByRole('dialog', { name: 'Save combo' }))
     await userEvent.click(dialog.getByRole('button', { name: 'Save to Library' }))
     await expect(args.saving.onSave).toHaveBeenCalledWith(
-      expect.objectContaining({ steps: fromSeq(MOCK_5), loop: false }),
+      expect.objectContaining({ steps: fromSeq(seqInNumbers(MOCK_5)), loop: false }),
       { name: 'New combo', characters: [], of: undefined },
     )
     await expect(canvas.queryByRole('dialog')).toBeNull()
@@ -561,11 +640,11 @@ export const SaveChangesOfASavedCombo = meta.story({
   },
   play: async ({ args, canvas, userEvent }) => {
     await expect(canvas.getByRole('button', { name: 'Saved' })).toBeDisabled()
-    await userEvent.click(canvas.getByRole('button', { name: /^10\. Shuriken Malice/ }))
+    await userEvent.click(canvas.getByRole('button', { name: /^10\. Prime: Shuriken Malice IV/ }))
     await userEvent.click(canvas.getByRole('button', { name: 'Remove' }))
     await userEvent.click(canvas.getByRole('button', { name: 'Save changes' }))
     await expect(args.saving.onSave).toHaveBeenCalledWith(
-      expect.objectContaining({ from: SAVED, steps: fromSeq(MOCK_5).slice(0, 9) }),
+      expect.objectContaining({ from: SAVED, steps: fromSeq(seqInNumbers(MOCK_5)).slice(0, 9) }),
       undefined,
     )
     await expect(canvas.queryByRole('dialog')).toBeNull()
@@ -678,8 +757,8 @@ export const OpenedWithUnknownSteps = meta.story({
 
 /**
  * Mocks 98 and 101: the Parameters tab, under the same panel. The figures
- * are those of dps-method.md ("Parameters") at a first visit: 106,487 over
- * 5.229 s, at any attack speed, and no damage, since no AP is typed.
+ * are those of dps-method.md ("Succession Ninja") at a first visit: 90,594 over
+ * 6.234 s, at any attack speed, and no damage, since no AP is typed.
  */
 export const ParametersTabOpen = meta.story({
   name: 'Parameters tab',
@@ -689,8 +768,8 @@ export const ParametersTabOpen = meta.story({
       'aria-selected',
       'true',
     )
-    await expect(canvas.getByText('106,487')).toBeVisible()
-    await expect(canvas.getByText('5.23 s')).toBeVisible()
+    await expect(canvas.getByText('90,594')).toBeVisible()
+    await expect(canvas.getByText('6.23 s')).toBeVisible()
     await expect(canvas.getByText('Any')).toBeVisible()
     await expect(canvas.getByText('Hermesia Castle, 2,220 AP')).toBeVisible()
     await expect(canvas.queryByText('Damage per second')).toBeNull()
@@ -718,28 +797,27 @@ export const ChangeTab = meta.story({
   name: 'Change tab, then Undo',
   args: { initial: ninja(MOCK_5) },
   play: async ({ args, canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole('button', { name: /^10\. Shuriken Malice/ }))
+    await userEvent.click(canvas.getByRole('button', { name: /^10\. Prime: Shuriken Malice IV/ }))
     await userEvent.click(canvas.getByRole('button', { name: 'Remove' }))
     await expect(canvas.getByRole('list', { name: 'Skills of the combo' }).children).toHaveLength(9)
 
     await userEvent.click(canvas.getByRole('tab', { name: 'Parameters' }))
     await expect(args.onTab).toHaveBeenLastCalledWith('parameters')
-    await expect(canvas.queryByRole('button', { name: /^9\. Shadow Slash/ })).toBeNull()
+    await expect(canvas.queryByRole('button', { name: /^9\. Prime: Shadow Slash III/ })).toBeNull()
     await expect(canvas.getByRole('list', { name: 'Skills of the combo' }).children).toHaveLength(9)
 
     await userEvent.click(canvas.getByRole('tab', { name: 'Combo' }))
-    await expect(canvas.getByRole('button', { name: /^9\. Shadow Slash/ })).toBeVisible()
+    await expect(canvas.getByRole('button', { name: /^9\. Prime: Shadow Slash III/ })).toBeVisible()
     await userEvent.click(canvas.getByRole('button', { name: 'Undo' }))
-    await expect(canvas.getByRole('button', { name: /^10\. Shuriken Malice/ })).toBeVisible()
+    await expect(canvas.getByRole('button', { name: /^10\. Prime: Shuriken Malice IV/ })).toBeVisible()
   },
 })
 
 /**
- * A tick in Parameters changes the panel. C1 works up to 43% attack speed.
- * With attack speed level 3 the user has 42%, and C1 fits: 109,698
- * (`dps_method.py C1 --parameters --used 42`). With Black Spirit's Rage
- * ticked the user has 67%: the figures are those at 43% with the Rage up,
- * 116,722 (`--rage --used 43`), and the panel says so. The tick is the
+ * A tick in Parameters changes the panel. C1 works up to 46% attack speed.
+ * With attack speed level 3 the user has 42%, and C1 fits: 93,580. With Black
+ * Spirit's Rage ticked the user has 67%: the figures are those at 46% with
+ * the Rage up, 101,841, and the panel says so (dps-method.md, "Succession Ninja"). The tick is the
  * Parameters tab's own.
  */
 export const ATickChangesTheFigures = meta.story({
@@ -750,17 +828,17 @@ export const ATickChangesTheFigures = meta.story({
     tab: 'parameters',
   },
   play: async ({ canvas, userEvent }) => {
-    await expect(canvas.getByText('109,698')).toBeVisible()
+    await expect(canvas.getByText('93,580')).toBeVisible()
     await expect(canvas.queryByText('Too fast for this combo.')).toBeNull()
     await userEvent.click(canvas.getByRole('checkbox', { name: "Black Spirit's Rage" }))
-    await expect(canvas.getByText('116,722')).toBeVisible()
+    await expect(canvas.getByText('101,841')).toBeVisible()
     await expect(canvas.getByText('Too fast for this combo.')).toBeVisible()
   },
 })
 
 /**
  * Mock 112, too fast: C1 with Black Spirit's Rage ticked. The user has 75%,
- * Shuriken Malice in step 12 is not ready, and the figures are for 43%. No
+ * Shuriken Malice in step 20 is not ready, and the figures are for 46%. No
  * step is grey, and the combo can still be saved (decision 0058, points 15
  * and 16).
  */
@@ -771,11 +849,11 @@ export const TooFast = meta.story({
     await expect(canvas.getByText('Too fast for this combo.')).toBeVisible()
     await expect(
       canvas.getByText(
-        'At your 75% attack speed, Shuriken Malice in step 12 is not ready yet. The figures are for 43%.',
+        'At your 75% attack speed, Prime: Shuriken Malice IV in step 20 is not ready yet. The figures are for 46%.',
       ),
     ).toBeVisible()
-    await expect(canvas.getByText('Up to 43%')).toBeVisible()
-    await expect(canvas.getByText('9.16 s')).toBeVisible()
+    await expect(canvas.getByText('Up to 46%')).toBeVisible()
+    await expect(canvas.getByText('10.95 s')).toBeVisible()
     await expect(canvas.queryByText('Skills counted')).toBeNull()
     await expect(canvas.getByRole('button', { name: 'Save combo' })).toBeEnabled()
   },
@@ -789,19 +867,19 @@ export const TooFastOnAPhone = meta.story({
 
 /**
  * Mock 112, a loop: the repeating pass, then the first pass. The figures of
- * dps-method.md ("Parameters"): 64,941 over 14.668 s, the first pass
- * 103,580, at 29% to 43% attack speed.
+ * dps-method.md ("Succession Ninja"): 64,218 over 14.840 s, the first pass
+ * 95,133, at 45% to 46% attack speed.
  */
 export const LoopWithItsFirstPass = meta.story({
   name: 'Loop with its first pass',
   args: { initial: ninja(LOOP, { loop: true }) },
   play: async ({ canvas }) => {
-    await expect(canvas.getByText('64,941')).toBeVisible()
+    await expect(canvas.getByText('64,218')).toBeVisible()
     await expect(canvas.getByText('DPS (%/s), repeating')).toBeVisible()
-    await expect(canvas.getByText('103,580')).toBeVisible()
+    await expect(canvas.getByText('95,133')).toBeVisible()
     await expect(canvas.getByText('DPS (%/s), first pass')).toBeVisible()
-    await expect(canvas.getByText('14.67 s')).toBeVisible()
-    await expect(canvas.getByText('29% to 43%')).toBeVisible()
+    await expect(canvas.getByText('14.84 s')).toBeVisible()
+    await expect(canvas.getByText('45% to 46%')).toBeVisible()
   },
 })
 
@@ -817,19 +895,18 @@ const typedAndChosen = (): Parameters => {
 
 /**
  * Mock 98: with the AP typed and a zone chosen, the damage shows beside the
- * skill percent. C1, at the 43% it works up to:
- * 110,404 / 100 x (2,220 - 1,975) x 1.5775 = 426,698 a second
- * (dps-method.md, "Parameters"), and 3,909,333 over its 9.162 s
- * (`dps_method.py C1 --parameters --used 43`).
+ * skill percent. C1, at the 46% it works up to:
+ * 95,917 / 100 x (2,220 - 1,975) x 1.5775 = 370,708 a second, and 4,058,083
+ * over its 10.947 s (dps-method.md, "Succession Ninja").
  */
 export const DamageShown = meta.story({
   name: 'Damage shown',
   args: { initial: ninja(C1_SEQ, { up: false }), parameters: typedAndChosen() },
   play: async ({ canvas }) => {
-    await expect(canvas.getByText('110,404')).toBeVisible()
-    await expect(canvas.getByText('426,698')).toBeVisible()
+    await expect(canvas.getByText('95,917')).toBeVisible()
+    await expect(canvas.getByText('370,708')).toBeVisible()
     await expect(canvas.getByText('Damage per second')).toBeVisible()
-    await expect(canvas.getByText('3,909,333')).toBeVisible()
+    await expect(canvas.getByText('4,058,083')).toBeVisible()
     await expect(canvas.getByText('Damage of one pass')).toBeVisible()
   },
 })
@@ -838,4 +915,303 @@ export const DamageShownOnAPhone = meta.story({
   name: 'Damage shown, on a phone',
   globals: { viewport: { value: 'phone' } },
   args: { initial: ninja(C1_SEQ, { up: false }), parameters: typedAndChosen() },
+})
+
+/** The combo of mock 144. */
+const MOCK_144 = 'BH1 M FB SS HA EM BS FC BM GC'
+/** Where a part is on the page, however far it is scrolled. */
+const topOf = (part: HTMLElement) => part.getBoundingClientRect().top + window.scrollY
+
+/**
+ * Mocks 144 and 146: adding a suggestion adds its first skill and keeps the
+ * rest of its sequence first. "Add all" is one change, which one Undo takes
+ * back. Nothing under the suggestions
+ * moves.
+ */
+export const AddSuggestions = meta.story({
+  name: 'Add suggestions',
+  args: { initial: ninja(MOCK_144, { up: false }) },
+  play: async ({ args, canvas, userEvent }) => {
+    const steps = () => canvas.getByRole('list', { name: 'Skills of the combo' }).children.length
+    const lists = canvas.getByRole('heading', { name: 'Strings' })
+    const top = topOf(lists)
+    const [first] = await canvas.findAllByRole('button', { name: /Best over the next 4 s/ }, SEARCHED)
+    await expect(topOf(lists)).toBe(top)
+
+    await userEvent.click(first)
+    await expect(steps()).toBe(11)
+    await canvas.findByRole('button', { name: /Next in the sequence you started/ }, SEARCHED)
+    await expect(topOf(lists)).toBe(top)
+
+    await userEvent.click(canvas.getAllByRole('button', { name: /^Show what follows/ })[0])
+    await userEvent.click(canvas.getByRole('button', { name: 'Add all 3' }))
+    await expect(steps()).toBe(14)
+    await expect(args.onKeep).toHaveBeenCalled()
+    await userEvent.click(canvas.getByRole('button', { name: 'Undo' }))
+    await expect(steps()).toBe(11)
+  },
+})
+
+/** An empty combo has suggestions to start with, and the lists under them stay in place. */
+export const StartFromASuggestion = meta.story({
+  name: 'Start from a suggestion',
+  play: async ({ canvas, userEvent }) => {
+    const lists = canvas.getByRole('heading', { name: 'Strings' })
+    const [first] = await canvas.findAllByRole('button', { name: /Best over the first 4 s/ }, SEARCHED)
+    await expect(canvas.getByText('Start with')).toBeVisible()
+    const room = topOf(lists)
+    await userEvent.click(first)
+    await canvas.findByRole('button', { name: /^1\. / })
+    await canvas.findByRole('button', { name: /Next in the sequence you started|Best over the next/ }, SEARCHED)
+    await expect(topOf(lists)).toBe(room)
+  },
+})
+
+/** Skills that cannot be learned together: no suggestions until one is removed. */
+export const NoSuggestionsUntilFixed = meta.story({
+  name: 'No suggestions until the skills are fixed',
+  args: {
+    initial: {
+      ...emptyBuilder({ class: 'Wizard', spec: 'Succession' }),
+      // Meteor Shower: Areal and Meteor Shower: Focus.
+      steps: [
+        { skill: '4944', wait: false },
+        { skill: '4945', wait: false },
+      ],
+    },
+  },
+  play: async ({ canvas, userEvent }) => {
+    await expect(await canvas.findByText('Fix the skills of the combo first')).toBeVisible()
+    await userEvent.click(canvas.getByRole('button', { name: /^2\. Prime: Meteor Shower: Focus/ }))
+    await userEvent.click(canvas.getByRole('button', { name: /^Remove/ }))
+    await canvas.findByRole('button', { name: /Best over the next 4 s/ }, SEARCHED)
+  },
+})
+
+/** "Do not suggest again" takes a skill out, for this class, until "Suggest again". */
+export const DoNotSuggestAgain = meta.story({
+  name: 'Do not suggest again',
+  args: { initial: ninja(MOCK_144, { up: false }), onSettings: fn() },
+  play: async ({ args, canvas, userEvent }) => {
+    const best = await canvas.findByRole('button', { name: /Best right now/ }, SEARCHED)
+    const name = /^Add (.+?) Best/.exec(best.textContent)![1]
+    await canvas.findByRole('button', { name: /Best over the next 4 s/ }, SEARCHED)
+    await userEvent.click(canvas.getByRole('button', { name: `Show what follows ${name}` }))
+    await userEvent.click(canvas.getByRole('button', { name: 'Do not suggest again' }))
+    await expect(args.onSettings).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        excluded: { 'ninja-succession': expect.objectContaining({ added: [expect.any(String)] }) },
+      }),
+    )
+    const excluded = await canvas.findByRole('button', { name: /excluded skill/ }, SEARCHED)
+    await expect(canvas.queryByRole('button', { name: `Show what follows ${name}` })).toBeNull()
+
+    await userEvent.click(excluded)
+    await userEvent.click(canvas.getByRole('button', { name: `Suggest again: ${name}` }))
+    await canvas.findByRole('button', { name: `Show what follows ${name}` }, SEARCHED)
+  },
+})
+
+/** A loop has no suggestions, and says so in their place. */
+export const NoSuggestionsForALoop = meta.story({
+  name: 'No suggestions for a loop',
+  args: { initial: ninja(MOCK_144, { up: false }) },
+  play: async ({ canvas, userEvent }) => {
+    const lists = canvas.getByRole('heading', { name: 'Strings' })
+    const top = topOf(lists)
+    await canvas.findByRole('button', { name: /Best over the next 4 s/ }, SEARCHED)
+    await userEvent.click(canvas.getByRole('switch', { name: 'Loop' }))
+    await expect(canvas.getByText('Not available with Loop on')).toBeVisible()
+    await expect(canvas.queryByRole('button', { name: /Best over the next 4 s/ })).toBeNull()
+    await expect(topOf(lists)).toBe(top)
+  },
+})
+
+/** Mock 152: on a phone, before the lists. */
+export const SuggestionsOnAPhone = meta.story({
+  name: 'Suggestions on a phone',
+  args: { initial: ninja(MOCK_144, { up: false }) },
+  globals: { viewport: { value: 'phone' } },
+})
+
+/**
+ * A search that finds the community combo and mock 5, or what it is given, and waits for the story
+ * before it is done: the search itself takes seconds, and has its own tests.
+ */
+function searchUntilTold(finds: readonly string[] = [C1_SEQ, MOCK_5]) {
+  let finish = () => {}
+  const generate = fn<Generate>((_of, input, { progress, done }) => {
+    progress(0.45)
+    finish = () =>
+      done({
+        reached: true,
+        combos: finds.map((seq) => {
+          const steps = [...input.steps, ...fromSeq(seqInNumbers(seq))]
+          const result = scoreBuilding(steps, input.end.kind === 'loop', input.data, input.options)
+          return { steps, result, skillsPerSecond: 2, flows: 4, givesUp: 0 }
+        }),
+      })
+    return () => {}
+  })
+  return { generate, finish: () => finish() }
+}
+
+/** Where the settings and the three places of the combos are, and how high the page is. */
+const places = (canvasElement: HTMLElement) =>
+  [
+    within(canvasElement).getByRole('region', { name: 'Settings of the generator' }),
+    ...canvasElement.querySelectorAll('section > ol[aria-busy] > li'),
+    canvasElement.ownerDocument.documentElement,
+  ].map((element) => {
+    const { top, height } = element.getBoundingClientRect()
+    return [Math.round(top + window.scrollY), Math.round(height)]
+  })
+
+const search = searchUntilTold()
+
+/**
+ * Mocks 147 and 148: nothing moves while combos are looked for or when they are
+ * found. The figures of the first are those the panel shows once it is used, and
+ * one Undo brings back what was there.
+ */
+export const GenerateAndUse = meta.story({
+  args: { tab: 'generator', initial: ninja(MOCK_5, { up: false }), generate: search.generate },
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const before = places(canvasElement)
+    await expect(before).toHaveLength(5)
+    await userEvent.click(canvas.getByRole('button', { name: 'Generate combo' }))
+    await expect(canvas.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '45')
+    await expect(places(canvasElement)).toEqual(before)
+
+    search.finish()
+    await expect(await canvas.findByRole('heading', { name: '2 combos' })).toBeVisible()
+    await expect(places(canvasElement)).toEqual(before)
+    await expect(canvas.getByText('Only 2 combos were found for these settings.')).toBeVisible()
+
+    const panel = within(canvas.getByRole('region', { name: 'Your combo' }))
+    // C1 with the parameters of a first visit (dps-method.md, "Succession Ninja").
+    await expect(panel.queryByText('95,917')).toBeNull()
+    await userEvent.click(canvas.getByRole('button', { name: 'Use this combo: combo 1' }))
+    await expect(panel.getByText('95,917')).toBeVisible()
+    await expect(canvas.getByRole('button', { name: 'In the builder' })).toBeDisabled()
+    await userEvent.click(canvas.getByRole('button', { name: 'Undo' }))
+    await expect(panel.queryByText('95,917')).toBeNull()
+    await expect(canvas.getByRole('button', { name: 'Use this combo: combo 1' })).toBeEnabled()
+  },
+})
+
+const phoneSearch = searchUntilTold()
+
+/** Mock 153: the same on a phone, where a button goes to the combos. */
+export const GenerateOnAPhone = meta.story({
+  globals: { viewport: { value: 'phone' } },
+  args: { tab: 'generator', generate: phoneSearch.generate },
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const before = places(canvasElement)
+    await userEvent.click(canvas.getByRole('button', { name: 'Generate combo' }))
+    await expect(places(canvasElement)).toEqual(before)
+    phoneSearch.finish()
+    const see = await canvas.findByRole('button', { name: 'See the combos' })
+    await expect(places(canvasElement)).toEqual(before)
+    await userEvent.click(see)
+    await expect(canvas.getByRole('heading', { name: '2 combos' })).toHaveFocus()
+  },
+})
+
+const pickSearch = searchUntilTold()
+
+/** Decision 0066, point 5: a pick leaves the other skill of its choice out of what the search may use. */
+export const PickASkillToLearn = meta.story({
+  args: { tab: 'generator', generate: pickSearch.generate },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Choose skills' }))
+    await userEvent.click(canvas.getByRole('button', { name: /^Ghost Slash/ }))
+    await expect(canvas.getByText('You learn Ghost Slash')).toBeVisible()
+    await userEvent.click(canvas.getByRole('button', { name: 'Close' }))
+    await expect(canvas.getByText('1 excluded, 1 of 3 picked')).toBeVisible()
+    await userEvent.click(canvas.getByRole('button', { name: 'Generate combo' }))
+    const { excluded } = pickSearch.generate.mock.lastCall![1]
+    // Ghost Claw is out, Ghost Slash is not.
+    await expect(['4038', '4039'].filter((skill) => excluded.has(skill))).toEqual(['4038'])
+  },
+})
+
+/**
+ * A learned skill that changes others (mocks 177 and 179): with no pick the
+ * better one for the combo counts, and a pick counts in the Combo tab too.
+ */
+export const PickARound = meta.story({
+  loaders: withDataOf({ class: 'Agent', spec: 'Succession' }),
+  args: {
+    initial: {
+      ...emptyBuilder({ class: 'Agent', spec: 'Succession' }),
+      steps: fromSeq('7988 7967 7975 7971'),
+    },
+  },
+  play: async ({ canvas, userEvent }) => {
+    await expect(
+      await canvas.findByText(/^Counts Piercing Round, the better one for this combo\. /),
+    ).toBeVisible()
+    await userEvent.click(canvas.getByRole('tab', { name: 'Generator' }))
+    await userEvent.click(canvas.getByRole('button', { name: 'Choose skills' }))
+    await userEvent.click(canvas.getByRole('button', { name: /^Explosive Round/ }))
+    await userEvent.click(canvas.getByRole('button', { name: 'Close' }))
+    await userEvent.click(canvas.getByRole('tab', { name: 'Combo' }))
+    await expect(
+      canvas.getByText('Counts Explosive Round, your pick in Skills of the generator.'),
+    ).toBeVisible()
+  },
+})
+
+const loopSearch = searchUntilTold([LOOP])
+
+/**
+ * Mock 169: a loop is asked for with the generator's own switch, and nothing
+ * moves. "Use this combo" turns Loop on in the builder, whose figures are then
+ * those of the result (dps-method.md, "Succession Ninja"), and one Undo takes
+ * back both the skills and the switch.
+ */
+export const GenerateAndUseALoop = meta.story({
+  args: { tab: 'generator', initial: ninja(MOCK_5, { up: false }), generate: loopSearch.generate },
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const before = places(canvasElement)
+    await userEvent.click(canvas.getByRole('switch', { name: 'Loop' }))
+    await userEvent.click(canvas.getByRole('button', { name: 'Generate combo' }))
+    await expect(loopSearch.generate.mock.lastCall![1].end).toEqual({ kind: 'loop', seconds: 40 })
+    loopSearch.finish()
+    await expect(await canvas.findByRole('heading', { name: '1 loop' })).toBeVisible()
+    await expect(places(canvasElement)).toEqual(before)
+
+    const panel = within(canvas.getByRole('region', { name: 'Your combo' }))
+    await userEvent.click(canvas.getByRole('button', { name: 'Use this combo: loop 1' }))
+    await expect(panel.getByText('DPS (%/s), repeating')).toBeVisible()
+    await expect(canvas.getAllByText('64,218')).toHaveLength(2)
+    await expect(canvas.getByRole('button', { name: 'In the builder' })).toBeDisabled()
+
+    await userEvent.click(canvas.getByRole('button', { name: 'Undo' }))
+    await expect(panel.queryByText('DPS (%/s), repeating')).toBeNull()
+    await expect(canvas.getByRole('button', { name: 'Use this combo: loop 1' })).toBeEnabled()
+    await expect(canvas.getByRole('button', { name: 'Undo' })).toBeDisabled()
+  },
+})
+
+const startSearch = searchUntilTold()
+
+/**
+ * Decision 0074, point 1: the Loop switch of the Combo tab does not matter to the
+ * generator. A loop can be the start of a combo that ends, without its wait back to the start.
+ */
+export const StartFromALoop = meta.story({
+  args: {
+    tab: 'generator',
+    initial: ninja(LOOP, { loop: true }),
+    generate: startSearch.generate,
+    settings: { ...DEFAULT_SETTINGS, start: 'builder' },
+  },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Generate combo' }))
+    const { steps } = startSearch.generate.mock.lastCall![1]
+    await expect(steps).toHaveLength(20)
+    await expect(steps.filter(({ wait }) => wait)).toEqual([])
+  },
 })

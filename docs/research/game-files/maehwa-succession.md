@@ -1,6 +1,6 @@
 # Maehwa Succession from the game's files
 
-Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`maehwa-succession.json`](maehwa-succession.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -12,13 +12,13 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | | |
 |---|---|
 | active skills | 57 |
-| with damage | 39 |
-| hits explained | 39 |
+| with damage | 41 |
+| hits explained | 41 |
 | hits not explained | 0 |
-| with ways into other skills | 39 |
-| starts | 56 |
-| pairs "start of A into B" with a way in | 1354 |
-| of them only with a condition that could not be judged | 58 |
+| with ways into other skills | 41 |
+| starts | 61 |
+| pairs "start of A into B" with a way in | 1488 |
+| of them only with a condition that could not be judged | 64 |
 
 ## Checks
 
@@ -30,8 +30,8 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 778 the same; 2 only in the game, 4 only in ours |
 | key lines | 267 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 36 in both; 2 only here, 45 only in ours |
-| hits against the tooltip | 28 same; 5 same, with a key held or pressed; 2 same, line by line, over all its versions; 2 same, line by line, over all its pieces; 1 each tooltip line alone; 1 within the tooltip's max |
-| the time rule against the lengths stored in the class's file | 4118 of 4122 directly, 4 more when counted in steps of 1/100 s; 90 with slow motion left out |
+| hits against the tooltip | 30 same; 5 same, with a key held or pressed; 2 same, line by line, over all its versions; 2 same, line by line, over all its pieces; 1 each tooltip line alone; 1 within the tooltip's max |
+| the time rule against the lengths stored in the class's file | 4172 of 4176 directly, 4 more when counted in steps of 1/100 s; 90 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 35444 of 253475: kind 21 35217, word 216 221, word 75 6 |
 
 ## Differences
@@ -90,7 +90,7 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 
 Left out of the table: 2 lines that differ by an "x" the website dropped.
 
-Conditions that could not be judged, by the pairs that need them: `not learned(1545)` 52; `hit connected` 3; `buff(6556,0,0)` 3.
+Conditions that could not be judged, by the pairs that need them: `not learned(1545)` 57; `hit connected` 4; `buff(6556,0,0)` 3.
 
 ## Left out
 
@@ -111,8 +111,10 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 
 | skill | name | cooldown | damage | hits | frames of each start |
 |---|---|---|---|---|---|
+| 1520 | Ultimate: Whirlwind Cut | 7 | 3317% x4 | same | 198, 197 |
 | 1521 | Whirlwind Cut: Cyclone | 0 | 2806% x1 | same | 218 |
 | 1526 | Retaliation: Decapitation | 50 | 2438% x1 | same | 255 |
+| 1538 | Carver: Typhoon | 6 | 5615% x2 | same | 398, 353 |
 | 1545 | Razorblade Corolla | 7 | 2709% x2, 5417% x2 | same | 224, 203 |
 | 1566 | Ultimate: Nemesis Slash | 20 | 682% x3, 957% x3 | same, line by line, over all its versions | 181 |
 | 1571 | Arrow Grapple III | 6 | 2076% x2 | same | 122 |
@@ -121,7 +123,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 2746 | Chaos: Crimson Gust | 9 | 4370% x3 | same | 259 |
 | 2821 | Blooming Stride | 15 | 3984% x3 | same | 104 |
 | 2822 | Blooming Step | 15 | 3906% x3 | same | 99 |
-| 3175 | Absolute: Slice | 0 | 2385% x1, 2385% x1, 2385% x1 | each tooltip line alone | 290, 263, 268, 212, 287 |
+| 3175 | Absolute: Slice | 0 | 2385% x1, 2385% x1, 2385% x1 | each tooltip line alone | 290, 212, 263, 268 |
 | 3177 | Absolute: Retaliation | 15 | 2228% x1 | same | 270 |
 | 3178 | Absolute: Upper Kick | 7 | 1276% x1 | same | 92, 80 |
 | 3179 | Absolute: Blunt Kick | 7 | 1440% x1 | same | 94 |
@@ -131,7 +133,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 3186 | Absolute: Dragon Claw | 5 | 1926% x2, 1650% x2 | same, line by line, over all its pieces | 62 |
 | 3188 | Absolute: Nemesis Slash | 13 | 918% x2 | same | 212 |
 | 3190 | Absolute: Lunar Slash | 7 | 1878% x2, 1878% x2 | same, with a key held or pressed | 118 |
-| 3192 | Absolute: Cyclone Slash | 9 | 954% x1, 1444% x2 | same | 230, 181 |
+| 3192 | Absolute: Cyclone Slash | 9 | 954% x1, 1444% x2 | same | 230, 224, 181 |
 | 3195 | Absolute: Backstep Slash | 5 | 1114% x2 | same | 119 |
 | 3559 | Godslayer: Force Palm | 120 | 16889% x1, 16889% x2 | same | 506 |
 | 4036 | Decapitating Dragon | 9 | 5066% x1, 6322% x2 | same | 285, 248 |
@@ -143,7 +145,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 4244 | Prime: Charged Stub Arrow | 0 | 3194% x2 | same, with a key held or pressed | 106 |
 | 4674 | Prime: Blooming III | 12 | 6810% x1, 7208% x2 | same | 317 |
 | 4677 | Prime: Carver IV | 6 | 2809% x2, 5615% x2 | same, with a key held or pressed | 220, 341 |
-| 4680 | Prime: Blind Thrust IV | 6 | 2535% x2 | same | 146 |
+| 4680 | Prime: Blind Thrust IV | 6 | 2535% x2 | same | 146, 97 |
 | 4682 | Prime: Divider III | 5 | 2015% x2, 2687% x2 | same, with a key held or pressed | 206 |
 | 4684 | Prime: Red Moon III | 7 | 3317% x2, 3317% x2, 3317% x4, 3317% x2 | same | 415 |
 | 4687 | Prime: Decapitation IV | 7 | 2732% x2, 5464% x2 | same | 273, 247 |

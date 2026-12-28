@@ -1,13 +1,16 @@
 # DPS method
 
 Status: accepted
-Last updated: 2026-12-25
+Last updated: 2026-12-26
 
 The one formula and assumption set behind every DPS number in this project.
 Damage follows the convention of the community DPS sheets (Quiw's
 Succession Ninja sheet and the cross-class DPS Summary sheet), so our
-damage per skill can be compared with theirs. Times are our own
-([`ninja-succession-timings.md`](ninja-succession-timings.md)). Sources:
+damage per skill can be compared with theirs. The app takes the times of every
+class from the game's files ("A class from the game's files", below). The
+worked examples of this file use the times of Succession Ninja in footage
+([`ninja-succession-timings.md`](ninja-succession-timings.md)), unless they
+say otherwise. Sources:
 [`../docs/research/sources.md`](../docs/research/sources.md) S01 and S03.
 Terms: [`glossary.md`](glossary.md).
 
@@ -15,8 +18,9 @@ What buffs do follows
 [decision 0053](decisions/0053-turning-buffs-into-damage.md) and
 [decision 0055](decisions/0055-what-each-buff-does-to-a-combo.md). The app (`src/data/dpsMethod.ts`) and
 `scripts/research/dps_method.py` both follow this spec and give the same
-figures; the figures here come from the script. A class with no `skills.json`
-is scored from the game's files: "A class from the game's files", below. The search scripts
+figures from the same data; the figures here come from the script, which reads
+the footage data of `skills.json`. The app reads no `skills.json`
+([decision 0071](decisions/0071-ninja-from-the-game-files.md), `proposed`). The search scripts
 (`ninja_*_search.py`) do not follow "Buffs" yet: they count no damage from any
 buff and time every skill at +55% attack speed, so their figures are those of
 this spec with buffs off and the attack speed buff always on.
@@ -153,8 +157,8 @@ Decided by the owner (2026-12-21,
 point 7), following
 [decision 0027](decisions/0027-combos-and-layouts-without-skill-data.md).
 What a step has no data for is left out for that step only. A skill has a
-time when `skills.json` gives it one before some follower, in full, or at the
-end; it has damage when it has `hits`.
+time when `game-skills.json` gives it a start (in `skills.json`: a time before
+some follower, in full, or at the end); it has damage when it has hits.
 
 | The step has | Time and rules | Damage |
 |---|---|---|
@@ -167,7 +171,7 @@ end; it has damage when it has `hits`.
 |---|---|
 | a time for every step | the figures |
 | a time for some steps | the figures of those steps, "Skills" counting every step, and one line in Checks, on the combo's page and under the figures of its card: "2 skills have no timings. They add no time and no damage." |
-| a time for no step, or a class with no `skills.json` and no `game-skills.json` that the app has fetched | the number of skills only |
+| a time for no step, or a class whose `game-skills.json` the app has not fetched | the number of skills only |
 
 The rules the timings spec gives for movement skills (which skills each cuts
 short, the entries they open) are not applied until they are measured.
@@ -188,16 +192,17 @@ once the screens are built
 ([decision 0027](decisions/0027-combos-and-layouts-without-skill-data.md),
 point 5).
 
-The combos listed today (`combos.json`, checked 2026-12-23; the damage of B1 to
-B4 is the plain sum of `skills.md` Table 2):
+The combos listed today (`combos.json`), as the app shows them with the
+parameters of a first visit, `computed` 2026-12-26 from `game-skills.json`
+("Succession Ninja", below; the damage of B1 to B4 is the plain sum):
 
 | Combo | Source | Timings | Damage | DPS and duration |
 |---|---|---|---|---|
-| C1 | `computed` | on | 1011503.08 with buffs | 108286 `%/s`, 9.341 s |
-| B1 | S06 | off | 878113.77 | none |
-| B2 | S12 | off | 921883.47 | none |
-| B3 | S14 | off | 759442.26 | none |
-| B4 | S16 | off | 836669.30 | none |
+| C1 | `computed` | on | 1049990.76 with buffs | 95917 `%/s` at 46%, 10.947 s |
+| B1 | S06 | off | 934562.78 | none |
+| B2 | S12 | off | 989272.11 | none |
+| B3 | S14 | off | 781321.52 | none |
+| B4 | S16 | off | 842288.44 | none |
 
 A missing figure counts as 0 when combos are put in order (user,
 2026-12-18).
@@ -214,6 +219,7 @@ step, in this order; steps with no time are skipped, as above.
 | Exit | the skill before has no time before this one: no `times` entry for the pair and no `frames` | "Red Rain cannot follow Decapitation" |
 | After a wait | the skill before has neither `whole` nor `frames`, so it cannot play in full | "Cannot wait after Heart Aiming" |
 | Last skill | the last skill has no time when nothing follows it: no `whole`, `end` or `frames` | "Heart Aiming cannot be the last skill" |
+| Form | the class is in a form in which the skill does not come out ("What a class builds up") | "Sundering Roar IV needs Hexeblood" |
 | Cooldown | the skill, or the skill it is a part of, started less than its cooldown ago | "Shadow Slash: ready in 1.4 s" |
 
 - The first step that fails is the break. That step and every step after it
@@ -233,6 +239,10 @@ step, in this order; steps with no time are skipped, as above.
 - A pair that is not in `pairs.strong`, and whose first skill is not in
   `pairs.any_after`, is "not seen in footage": it takes the "anything else"
   time, and the combo builder counts such pairs.
+- Skills of which a character can learn only one
+  ([decision 0066](decisions/0066-skills-that-cannot-be-learned-together.md)) are no
+  break: a combo with two of them keeps its figures, and Checks says so. Generated
+  combos and suggestions never have two.
 - A use inside its own cooldown is a break. The reduced damage of a use
   during its cooldown (decision 0003, point 7) is not applied yet.
 
@@ -252,9 +262,7 @@ AP +20 is up at the start with 6 s left.
 A combo that breaks only with Black Spirit's Rage: C1, at step 12. Shuriken
 Malice is ready in 0.105 s, since 3.895 s have passed since step 2 and its
 cooldown is 4 s. The first 11 skills: 4.114 s, 606446.14, 147419 `%/s`
-(`--rage`). By the other reading of the game's files (Open questions) it
-breaks later, at step 20: Shuriken Malice is ready in 0.148 s, and the first
-19 skills are 8.401 s, 1007392.57, 119909 `%/s` (`--rage --replace`).
+(`--rage`).
 
 ## Assumptions
 
@@ -271,7 +279,7 @@ breaks later, at step 20: Shuriken Malice is ready in 0.148 s, and the first
 | Accuracy | Every hit lands. An accuracy buff has no known value and adds nothing |
 | Hits of a skill cut short | Every use counts all its hits, also when the next skill cuts it short (see Open questions) |
 | Targets | One target. Hit and target caps not modelled |
-| Used on cooldown | Allowed when the game allows it (user, 2026-12-15; decision 0003, point 7). The use counts its reduced on-cooldown damage. Only Fox Claw has a figure: base 9396 with no crit bonus, 20021.47 per use (S01 row T35, `community`). Where no source gives that damage, it is `unverified`. The scripts do not apply this yet: they refuse a use inside its cooldown |
+| Used on cooldown | Allowed when the game allows it (user, 2026-12-15; decision 0003, point 7). The use counts its reduced on-cooldown damage, and does not start the cooldown again, for every class as far as the owner knows (2026-12-27; not built). Fox Claw of the Ninja has a figure: base 9396 with no crit bonus, 20021.47 per use (S01 row T35, `community`); the shares measured by the owner are in the pages of [Musa Succession](../docs/research/musa-succession/mechanics.md) and [Kunoichi](../docs/research/kunoichi-succession/mechanics.md) ([Awakening](../docs/research/kunoichi-awakening/mechanics.md)). Where no source or test gives that damage, the use is taken as not worth it: the generator and the suggestions do not offer it (user, 2026-12-26). The scripts do not apply this yet: they refuse a use inside its cooldown |
 | Damage over time | Poison and bleed not modelled |
 
 ### Buffs
@@ -291,13 +299,13 @@ combo apply, `docs/research/damage/buffs.json` for the two toggles
 
 | Rule | Detail |
 |---|---|
-| Start | A buff starts when the skill that applies it starts |
+| Start | A buff starts when the skill that applies it starts; an add-on with its first hit ("Parameters", below) |
 | Length | It is up for a skill that starts less than 10 s later. Using a skill that applies it again restarts the 10 s |
 | Who gains | The skills that start after the applying skill. That skill itself does not gain from its own buff. What is up when a use starts holds for all of it |
 | The toggles | Up for every step, with no length, start or cooldown |
 | Always on | The user can set any buff as up for the whole combo, in a loop too, even when no skill applies it |
 | Already up at the start | Or up with some seconds left. Not for a loop |
-| Adding up | The same buff from two skills does not add up: the higher counts. Black Spirit's Rage and the class buff add to everything (Open questions: the game's files disagree for attack speed) |
+| Adding up | The same buff from two skills does not add up: the higher counts. Black Spirit's Rage and the class buff add to everything, but for one value: the attack speed of the class buff does not add to that of a skill's buff, and the higher counts ([decision 0072](decisions/0072-class-buff-attack-speed-does-not-add.md)) |
 | Loops | A loop is scored in its steady state, each pass starting with the buffs left from the pass before. Its opening (first 10 s) is in the research loop search only, and the app does not show it (owner, 2026-12-22) |
 | Off | No buff gives damage; the damage is then the plain sum of the skills. Attack speed still shortens them, since it is time and not damage. The buffs a combo must keep up are still checked |
 | Not modelled | Heart Aiming's evasion debuff, Blade Spin's down attack buff. Openers have no bonus of their own |
@@ -322,9 +330,13 @@ every figure it shows is for 2220 AP in Hermesia at 63%.
 **Attack speed:**
 
 ```
-attack speed = 0.40 + the highest attack speed buff of a skill that is up
-               + 0.25 with Black Spirit's Rage + the class buff's
+attack speed = 0.40 + max(the highest attack speed buff of a skill that is up, the class buff's)
+               + 0.25 with Black Spirit's Rage
 ```
+
+Worked example ([decision 0072](decisions/0072-class-buff-attack-speed-does-not-add.md)): Kunoichi Succession with the class buff
+(+20%) and Absolute: Shadow Slash (+5%) has +20% of them, +45% with Black
+Spirit's Rage.
 
 Casting speed counts as attack speed everywhere (owner, 2026-12-24;
 [decision 0060](decisions/0060-class-passives-in-a-combo.md), point 3): the
@@ -348,7 +360,8 @@ and loops with random stats and add-ons, compared with a one-off script on
 (`src/data/comboFigures.ts`, for the builder, the cards and a combo's page).
 The worked examples of this file outside this section keep the fixed stats of
 "Constants", which `dps_method.py` with no flag and the app's tests still use;
-with the default parameters the app shows the figures of this section. What the
+the figures of this section use the footage data too. What the app shows for
+Succession Ninja is in "Succession Ninja", below. What the
 build chose where the decisions are silent is
 [decision 0061](decisions/0061-what-the-build-of-parameters-chose.md)
 (`proposed`).
@@ -357,16 +370,17 @@ build chose where the decisions are silent is
 |---|---|
 | Whose stats | The user's, one set for every combo and every figure. An empty field uses the typical value of 0058, point 7. `src/data/parameters.ts` turns what the user set into the stats |
 | Stats | Used = typed + ticks + level. AP is typed with gear and crystals, before consumables |
-| Critical | `p = min(1, skill crit bonus + critical rate + the class's always-on passives of critical rate + critical rate buffs)`; critical damage = `own + all special attack damage + critical damage buffs` |
-| Special attacks, in place of `back_gain` | `special = 1 + back share × (0.5 + own back + all special + back buffs) + down share × (0.5 + own down + all special + down buffs) + air share × (1.0 + own air + all special + air buffs)`; the gain is `special with the buffs / special without`. Shares over 100% together: back counts first, then down, then air |
+| Critical | `p = min(1, skill crit bonus + critical rate + the class's always-on passives of critical rate + critical rate buffs)`; critical damage = `own + all special attack damage + critical damage buffs + all special buffs` |
+| Special attacks, in place of `back_gain` | `special = 1 + back share × (0.5 + own back + all special + back buffs) + down share × (0.5 + own down + all special + down buffs) + air share × (1.0 + own air + all special + air buffs)`; the gain is `special with the buffs / special without`. A buff of all special attack damage ("all special buffs") adds to the back, down and air buffs alike, and to critical damage ([decision 0070](decisions/0070-what-a-buff-counts-for.md), point 2). A buff that gives only down or air attack damage counts for nothing while the share of those hits is 0%, and is then in no list and never makes a combo "too slow". Shares over 100% together: back counts first, then down, then air |
 | Monster | A zone, or a custom DP with no cap: `net AP = total − (DP − debuffs)` |
-| Attack speed | `level + ticks + the class's own always-on passives (13% for Succession Ninja; [`class-passives.json`](../docs/research/damage/class-passives.json)) + the highest attack speed buff of a skill that is up + the toggles' + 10% while an attack speed add-on is up`. 50% for Succession Ninja with the default ticks, in place of 40% |
+| Attack speed | `level + ticks + the class's own always-on passives (13% for Succession Ninja; [`class-passives.json`](../docs/research/damage/class-passives.json)) + the higher of the class buff's and the highest attack speed buff of a skill that is up + Black Spirit's Rage's + 10% while an attack speed add-on is up`. 50% for Succession Ninja with the default ticks, in place of 40% |
 | Back attack damage | 27% with the default ticks, in place of `back_own` 10% |
 | Values | Zones, items, add-ons and levels: [`parameters.json`](../docs/research/damage/parameters.json). The skills that take add-ons and their tiers: [`addon-skills.json`](../docs/research/damage/addon-skills.json) |
-| Add-ons | One starts with the use of its skill and counts for the skills that start after it, for the seconds of the skill's tier. The same add-on from another skill renews it, with that skill's seconds. Its value adds to the skills' own buff. Carried into the next pass of a loop. One set as always on is up for the whole combo and counts once |
+| Add-ons | One starts when the first hit of its skill lands, and counts for the skills that start after, for the seconds of the skill's tier. A use that lands no hit gives none. Where the data does not say when the hits land (`hits_under`, `summons`, and the footage data of `skills.json`), it starts with the use, when the use counts its damage ([decision 0070](decisions/0070-what-a-buff-counts-for.md), point 1). The same add-on from another skill renews it, with that skill's seconds. Its value adds to the skills' own buff. Carried into the next pass of a loop. One set as always on is up for the whole combo and counts once. |
+| What a use adds with a buff | the combo with that buff of that use, less the same combo without it; the buffs of its other uses stay (`buffAdds` of `dpsMethod.ts`; decision 0070, points 4 and 5). So a buff renewed early counts only from the moment the old one would have ended, and the seconds both cover count for neither use. For attack speed the figure is the change of `%/s`, with the damage beside it. None when the combo breaks, or a loop fails to start again, only with or only without it. The generator does not use it. Shown in the Timeline of the combo builder ([app-screens.md](app-screens.md), "Timeline") |
 | `%/s` | Counts the add-ons as buffs of the combo, always-on ones too. The user's own AP and special attack damage are not in it |
 | Damage | `%/s / 100 × net AP with no buff × special with no buff`, beside `%/s` in the combo builder and on a combo's page, when the user gave both AP and monster. None when the AP is not above the monster's DP |
-| Attack speed needed | Worked out for each combo over the whole percents from 0 to 100 of "Used" (0058, point 12): everything but what the combo's skills and their add-ons give. Highest: the highest at which nothing breaks. Lowest: the lowest from which, up to the highest, nothing breaks and every buff and add-on of the combo's skills is up at each step where it is up at the highest. Too fast: the figures are those at the highest that works |
+| Attack speed needed | Worked out for each combo over the whole percents from 0 to 100 of "Used" (0058, point 12): everything but what the combo's skills and their add-ons give. The class buff's is in it, so a skill's buff then gives only what it has over that. Highest: the highest at which nothing breaks. Lowest: the lowest from which, up to the highest, nothing breaks and every buff and add-on of the combo's skills is up at each step where it is up at the highest. Too fast: the figures are those at the highest that works |
 | Loop | The repeating pass, and the first pass beside it: the same steps scored as a combo that does not loop |
 
 Worked examples at the default stats of 0058, point 7 (2220 AP, critical rate
@@ -392,12 +406,10 @@ needed is 42% to 100%, where the screen says "Any".
 
 ## A class from the game's files
 
-A class and spec with no `skills.json` is scored from its `game-skills.json`
-([research-data-files.md](research-data-files.md), "game-skills.json"): every
-class and spec but Succession Ninja, which keeps its footage times and never
-reads that file
-([decision 0049](decisions/0049-times-and-links-from-the-game-files.md),
-point 2). The formulas, the window, the checks and the rules for buffs are those
+The app scores every class and spec from its `game-skills.json`
+([research-data-files.md](research-data-files.md), "game-skills.json"),
+Succession Ninja too
+([decision 0071](decisions/0071-ninja-from-the-game-files.md), `proposed`). The formulas, the window, the checks and the rules for buffs are those
 above. What differs is below; it follows
 [decision 0057](decisions/0057-scoring-a-class-from-the-game-files.md)
 (`proposed`). In the app: `src/data/gameMethod.ts` and `src/data/gameTimes.ts`.
@@ -405,16 +417,20 @@ above. What differs is below; it follows
 
 | Topic | Rule |
 |---|---|
-| Label | every time, and so every figure, is `estimated` (decision 0049). Nothing was checked against footage but three first skills of Kunoichi |
+| Label | every time, and so every figure, is `estimated` (decision 0049). Only Ninja and three first skills of Kunoichi were checked against footage ([`check-ninja.md`](../docs/research/game-files/check-ninja.md)) |
 | Time of a stretch | the rule of [`timing.md`](../docs/research/game-files/timing.md), plain: no hit freeze, no speed change lost to a hit, nothing added per piece. It gives 60ths of a second at the use's attack speed, so `frames` is that time, with no `1.55 / (1 + attack speed)` and no `fixed` |
-| Attack speed | `0.20 + the class's always-on passives of attack and casting speed + the highest attack speed buff of a skill of the combo, or of a passive its skills set off, that is up + the toggles'`. 0.20 is attack speed level 5. The passives are in [`class-passives.json`](../docs/research/damage/class-passives.json) and count by [decision 0060](decisions/0060-class-passives-in-a-combo.md) ("Passives", below). Hashashin: 27%. No crystal or Vell's Heart is assumed: they are not known per class. Casting speed is worth the same as attack speed, from a passive, a skill's buff, Black Spirit's Rage or the class buff; one that gives both counts once. No class and spec has one source of attack speed only and another of casting speed only (`computed` over the 58 `game-skills.json` files, `class-passives.json` and `buffs.json`, 2026-12-24, Black Spirit's Rage left out) |
+| Attack speed | `0.20 + the class's always-on passives of attack and casting speed + the higher of the class buff's and the highest attack speed buff of a skill of the combo, or of a passive its skills set off, that is up + Black Spirit's Rage's`. 0.20 is attack speed level 5. The passives are in [`class-passives.json`](../docs/research/damage/class-passives.json) and count by [decision 0060](decisions/0060-class-passives-in-a-combo.md) ("Passives", below). Hashashin: 27%. No crystal or Vell's Heart is assumed: they are not known per class. Casting speed is worth the same as attack speed, from a passive, a skill's buff, Black Spirit's Rage or the class buff; one that gives both counts once. No class and spec has one source of attack speed only and another of casting speed only (`computed` over the 58 `game-skills.json` files, `class-passives.json` and `buffs.json`, 2026-12-24, Black Spirit's Rage left out) |
 | Which start a use plays | `a`, the start from standing, for the first skill of a combo and after a wait. Else the start that the way out of the skill before leads to. In a loop the first skill of each later pass begins from the way out of the last skill |
-| A use followed by a skill | plays to its way out into that skill: `after_hits` when there is one, else `both`, else `early`. A way out after the last piece takes the time to the end: the frame of the waiting pose is not in the file |
+| A use followed by a skill | plays to its way out into that skill: `after_hits` when there is one, else `both`, else `early`. A way out after the last piece takes the time to the end: the frame of the waiting pose is not in the file. This is a step with no number of hits, as every step the user adds |
+| A use left after some of its hits | a step with a number, such as `2157:1` ([decision 0067](decisions/0067-leaving-a-skill-after-some-of-its-hits.md)), plays to the first way out into the next skill at which exactly that many hits have landed: `early`, one of `between`, `both` or `after_hits`. Attacks at most 2 file frames apart land together and have one way out. A number the next skill does not allow counts as no number. The cooldown is the same, and starts with the use, however many hits land. A buff that an attack gives needs that attack; the others need no hit. In the app: `earlyWays` of `src/data/gameMethod.ts` |
+| A use left with 0 hits by its number | takes at least 5 frames of 1/60 s (`LEAST_WITH_NO_HIT`; the owner has not settled the number). A step with no number whose only way out is before any hit takes the time of the file, as before |
+| Skills with `hits_under` or `summons` | are never left early by a number: the file does not say when their hits land |
 | A use before a wait, or the last one | plays every piece to its `end` |
 | No way out into the next skill | the Exit check fails: "Prime: Purge III cannot follow Sand Tornado". The files give no way from a skill into itself, so the same skill twice in a row breaks |
 | A way out with `unsure` | allowed, and counted as "not sure" (decision 0048, point 4) |
+| Played by itself with another skill (`part_of`) | never a step: the combo builder, the generator and the suggestions do not offer it, and in a saved combo it is a step with no time ("What is shown when data is missing"). Carver: Typhoon (1278) of Musa: Carver does its hits by itself when it is ready, every 8 s. **Not counted yet:** Prime: Carver always counts 6060, where it does 12452 with Typhoon ready (owner, 2026-12-26). When it is ready is a state of the combo, for the engine of [decision 0065](decisions/0065-class-mechanics-in-a-combo.md) |
 | No time | a skill with no `starts`, or with no entry in the file: "What is shown when data is missing" |
-| The other checks | First skill, Entry, After a wait and Last skill never fail: the file has no such rule. Cooldown uses `cooldown` of the file; `cooldowns_cut` is not applied |
+| The other checks | First skill, Entry, After a wait and Last skill never fail; where the game may not let a skill come out there is a warning ("What can start a combo", below). Cooldown uses `cooldown` of the file; `cooldowns_cut` is not applied |
 | Critical bonus | `crit / 100` |
 | Timings off | the plain sum uses the damage lines of the tooltip; for a skill with more hits in the files than those lines add up to, the damage of the files ("More hits than the tooltip lists", below) |
 
@@ -428,27 +444,32 @@ one of them.
 |---|---|
 | with `line` n | the percentage of line n: the n-th different percentage of `damage`. A line past them repeats them |
 | with `percent` (line 255, or a Wukong `version`) | the sum of `percent`. Line 255 with none: nothing, it only gives a buff |
-| of `passive_hits` | the sum of its `percent`, on top, when it comes before the way out. One with `needs` is left out |
-| marked `extra`, or the second and later ones marked `aimed`, in a skill whose `hits_check` says "on one enemy" | nothing |
+| of `passive_hits` | the sum of its `percent`, on top, when it comes before the way out. One with `needs` is left out. The damage of some is from a class sheet ([decision 0076](decisions/0076-figures-only-a-class-sheet-has.md)) and counts the same |
+| marked `extra`, or the second and later ones marked `aimed`, in a skill whose `hits_check` says "on one enemy" (every skill with `extra` attacks in a start, but those whose check starts with `NO`) | nothing |
 
 | Case | Rule |
 |---|---|
-| The order of the lines | When the hits of a start that has all `tooltip_hits` give other counts than the tooltip promises for each percentage, and another order of the percentages gives those counts, that order is used for the skill. Prime: Black Moonlight III says "2535% x1, 8449% x3" and has one attack of line 2 and three of line 1: line 1 is 8449% |
-| Every attack landed, and they are as many as the lines of `damage` promise | `base` is the sum of `percent × hits` over `damage`, whatever the lines say. Prime: Divider IV has four attacks of line 1 for "2905% x2, 7547% x2": 20904 |
+| The order of the lines | `lines` of the skill, when it has them: the tooltip's order would give a line more attacks than its "max" allows. Absolute: Bitter Reign says "1688% x2, 3375% x2, 451% x1, max 3 hits" and has three attacks of line 2, with the knockback of the chain attack: line 2 is 451%, so its first press is 2 × 1688 + 3 × 451 = 4729. A charge counts with all its rounds: Prime: Black Blood Circle IV says "1216% x1, max 14 hits, 11056% x3" and line 2 has 2 attacks in each of 7 rounds, so line 2 is 1216%, and let go at once the skill does 3 × 11056 = 33168, as in S71. Else, when the hits of a start that has all `tooltip_hits` give other counts than the tooltip promises for each percentage, and another order of the percentages gives those counts, that order is used for the skill. Prime: Black Moonlight III says "2535% x1, 8449% x3" and has one attack of line 2 and three of line 1: line 1 is 8449% |
+| Lines on cooldown between the others | `lines` too: where a skill's attacks use lines 1, 3, ... off cooldown and 2, 4, ... only on it, the first ones are the tooltip's percentages in order. Sah Spree of Sonan IV, "3865% x2, 3865% x2, 6626% x2": lines 1 and 3 off cooldown, 2 and 4 on it, so line 3, the last attack, is 6626% and the skill held to its end does 4 × 3865 + 2 × 6626 = 28712, as measured (owner, 2026-12-26) |
+| Every attack landed, and they are as many as the lines of `damage` promise | `base` is the sum of `percent × hits` over `damage`, whatever the lines say: the files then never do some line of the tooltip, so its lines cannot be told apart. Explosive Jolt has three attacks of line 1 for "2606% x1, 5241% x2", and no attack of the class has line 2: 13088, `unverified` in the game |
+| The same, but a line that the start lacks is done elsewhere (`line_elsewhere`) | that line is another key press, form or ammo, so each attack does its own line. Prime: Divider IV has four attacks of line 1 for "2905% x2, 7547% x2", and its extra attack of line 2 needs one more press: 4 × 2905 = 11620, as measured (owner, 2026-12-26: four equal hits) |
 | More hits than the tooltip lists | A line can stand for several attacks (`damage` has it once, `tooltip_hits` counts each), or give the fewest hits and a "max" the data does not keep. The files count (owner, 2026-12-24). The use counts the attacks it has landed, as always; the whole skill does the sum over the attacks of the route with the most of them, the first of those, starts before `continues`, when they are more than `damage` adds up to and do more damage. Ghost Claw: "3140% x2, 4711% x2" is 15702, its 6 attacks do 25124. Violation III: "3026% x1, max 4 hits" twice is 6052, its 8 attacks do 24208. Not for a skill of the rows below on `hits_under` and `summons`, a Wukong skill with `versions`, one whose attacks are counted "on one enemy", one whose `hits_check` starts with `NO`, or one whose `damage` is our own value |
 | `form` with pieces | every use plays the form's route, from whatever start, and its attacks do their `percent`. With no pieces the form changes nothing |
-| `hits_under`, or `summons` | the pieces do not say what the attacks do, or when a summon's land. The use counts the tooltip's damage in full (`damage` of the `form` when it has one) when it plays to its end or leaves by a way out after every attack, and nothing when it leaves by an `early` one |
-| `continues` | not played: a use is the skill with no key held on. A skill that lands all its hits only with a key held (665 skills) counts the hits of its start |
+| `hits_under`, or `summons` | the pieces do not say what the attacks do, or when a summon's land. The use counts the tooltip's damage in full, a line with a "max" at its most when the attacks are as many (Accel: Royal Fencing: Fleche: 9 × 4125 = 37125) (`damage` of the `form` when it has one) when it plays to its end or leaves by a way out after every attack, and nothing when it leaves by an `early` one |
+| A key held or pressed on | How far a key is held depends on what the combo needs from the skill (decision 0057, point 2, `proposed`): see "Both ways of a skill". Of a use that says nothing, one fixed choice for each start decides. A start marked `held` is the skill played on with its keys, up to the most hits its tooltip gives. The data has it in place of the plain start when the plain start hits nothing, or when it does at least as much damage for its time before most of the skills both lead to, each up to its first way out after every attack (`computed` by `game_files_class.py`). A charge that hits by itself is let go when that does the most damage for its time (Infinite Power IV: 23936, as in S71). Prime: Razor Wind: 13 arrows, 67743%, where its start alone fires none. Prime: Pendulum Kick keeps its first kick: the three together do less for their time. A further attack that asks for one more key press is never the fixed choice, unless the start alone does no damage. `continues`, the held way of a skill whose starts all stay plain, is not played |
+| `damage_of` | the skill does another skill's damage ("applies Fan Kick's damage x3"). Each attack has its `percent`, and `damage` is what those of the first start add up to. Flow: Foxflare Encore: 5 attacks of 2972%. A tooltip that gives no number of hits ("Applies Fatal Blow's damage and all effects") does each attack its pieces have; "all effects", or a line "Applies all of Shield Charge's effects", gives it the other skill's critical bonus too. Where only the tooltip of its Succession form says so, that counts in place of the skill's own lines: Absolute: Flow: Ravage Rake, 4 × 4076 = 16304, as in S71. Flow: Fatal Blow Combo after Prime: Fatal Blow III: 2 more hits of 4565%, 18260% with the skill's own, as measured (owner, 2026-12-26). It has its own cooldown |
+| Two forms, of which one comes | Witch and Wizard Awakening: a line that is "empowered into" another while a Keeper is out is not in `damage`. A Keeper is taken as out: Equilibrium Break is 7714% x3 and 2652% x2, 28446% |
+| A line with a "max", of a skill with `summons` | counts at its most: Toxic Flood, "635% x1, max 23 hits", is 14605%. Of lines that never come together one counts: Regular Ammo, not Marni Rounds; the last rank an effect goes by; the full charge; the highest level of Aal's Breath, 12 × 1840 = 22080 (owner, 2026-12-27) |
 | `damage_without_hits`, `called` | no damage |
 
 **Buffs.** Only a buff with `gives` and a length counts, for its own `seconds`.
 
 | Rule | Detail |
 |---|---|
-| What counts | `all_ap`, `monster_dp`, `crit_rate`, `crit_damage`, `back_damage`, `attack_speed`, and `casting_speed` as attack speed. A typed AP buff (`melee_ap`, `ranged_ap`, `magic_ap`) counts for every skill of the class, added to All AP: a ranged AP buff raised a kick, a bow skill and a sword skill alike (owner's test, 2026-12-24, [effects.md](../docs/research/game-files/effects.md), "Which skills a typed AP buff raises"). `accuracy`, `down_damage`, `air_damage` and `special_damage` of a skill's buff give nothing |
+| What counts | `all_ap`, `monster_dp`, `crit_rate`, `crit_damage`, `back_damage`, `down_damage`, `air_damage`, `special_damage`, `attack_speed`, and `casting_speed` as attack speed. Down, air and all special attack damage count as in "Parameters", above. A typed AP buff (`melee_ap`, `ranged_ap`, `magic_ap`) counts for every skill of the class, added to All AP: a ranged AP buff raised a kick, a bow skill and a sword skill alike (owner's test, 2026-12-24, [effects.md](../docs/research/game-files/effects.md), "Which skills a typed AP buff raises"). `accuracy` of a skill's buff gives nothing |
 | One effect | the buffs that give the same value for the same length are one effect, whichever skill applies it. It is named by what it gives: "All AP +20" |
 | When it is applied | at the start of the skill, as above. A buff that an attack gives to monsters (`buffs` of a hit) is applied only when such an attack has landed; one that attacks give only to players (`pvp`) never; any other when the skill is used |
-| Adding up | as above: the highest of the skills' buffs for each value, and the toggles add |
+| Adding up | as above: the highest of the skills' buffs for each value, and the toggles add, except the class buff's attack speed |
 | Black Spirit's Rage | from `buffs.json` only. The buffs of skill 3459 are skipped |
 | Checks, "Already up" | list the effects of the skills in the combo, not every buff of the class |
 
@@ -480,6 +501,16 @@ gives +7%, so the attack speed is 27%. Each time is file frames / speed × 2 / 1
 Every skill has a critical chance of 100%. Duration 324.912 / 60 =
 5.415 s, damage 199456.11, 36833 `%/s`.
 
+Back attack damage +5% as an add-on in the same combo, `computed` by hand on
+2026-12-26 and held by the same test file. It adds
+`0.75 × 0.05 / (1 + 0.75 × 0.6)` = 2.586%. The first hit of 5493 is at frame 10 of
+its fourth piece: (28.1 / 1.2 + 31.2 + 18 / 1.2 + 9.3 / 1.35 + 10 / 2) / 30 / 1.27 = 2.139 s.
+
+| The add-on | Up | Gains |
+|---|---|---|
+| on 5493, for 1 s | 2.139 s to 3.139 s | 5673 (starts at 2.327 s) and 5679 (2.782 s), not 5666 (3.382 s) |
+| and on 5673 too, for 10 s | the second from the first hit of 5673 | all three. 5493 adds the gain of 5673, 1341.03; 5673 adds that of 5666, 1213.87; the gain of 5679, which both cover, counts for neither |
+
 A passive that stacks, Guardian Awakening, `5180 5168 5123`, held by the same
 test file. Dragon's Calling gives critical rate +5% a stack for 20 s; Scalding
 Thorn (5180) and Infernal Steps (5168) give 2 stacks each.
@@ -487,8 +518,8 @@ Thorn (5180) and Infernal Steps (5168) give 2 stacks each.
 | step | stacks up | damage |
 |---|---|---|
 | 5180 | 0 | 4599 × 2 × (1 + 1.795 × 0.63) = 19599.56 |
-| 5168 | 2 | 1847 × 2 × 2.795 = 10324.73: its own critical +50% makes it 100% |
-| 5123 | 4 | 1548 × (1 + 1.795 × (0.63 + 0.20)) = 3854.29 |
+| 5168 | 2 | 1847 × 6 × 2.795 = 30974.19: `held`, 3 times 2 hits; its own critical +50% makes it 100% |
+| 5123 | 4 | 1548 × 3 × (1 + 1.795 × (0.63 + 0.20)) = 11562.86: `held`, 3 axes |
 
 Check of the hits, `computed` on 2026-12-24 with a one-off script over the 58
 files: of the 1434 skills whose `hits_check` is "same", 1427 played to their
@@ -496,7 +527,179 @@ end from one of their starts give the sum of `percent × hits` over `damage`
 (1400 from start `a`). The other 7: in 5 the tooltip repeats a line that
 `damage` has once, and the pieces count more (Ghost Claw 25124 and Prime: Dark
 Frenzy 31308, as `skills.md` has them, and Razorblade Corolla); in 1 a passive
-adds an attack (Prime: Forward Slash III); 1 is not explained (Flame Pummel).
+adds an attack (Prime: Forward Slash III); 1 was Flame Pummel, whose third line
+was read as its first ("Lines on cooldown between the others", above).
+
+### What a class adds
+
+[Decision 0080](decisions/0080-a-file-for-what-a-class-adds.md) (`proposed`). Values:
+[`class-mechanics.json`](../docs/research/damage/class-mechanics.json). `base` of a use is
+
+`stronger × the damage of its own hits + the sum over the additions of percent × landed`
+
+| Case | Rule |
+|---|---|
+| Hits added by a helper or a shard | land spread over the skill's own: `landed = floor(added hits × n / N)` when n of its N own hits have landed; all of them when the skill plays in full. A skill with `hits_under` or `summons` has all or none |
+| `starts` | the hits come only when the skill begins from one of these |
+| `left_early` | the hits come only when the skill is left before its first own hit, all of them: a cloud that goes on by itself. The generator then offers that entry, as it does for a buff |
+| A stronger version, always on or only from some `starts` | a factor on the own hits, not on the additions |
+| Critical hits and buffs | those of the skill, for the additions too |
+| Is the helper there? | always, from the first skill |
+
+Worked example, Tamer Awakening, 1921 Allround Spinner: 6 × 5309 = 31 854, and
+5 hits of Heuklang: 5 × 933 = 4665, so 36 519. Left after 3 of its hits:
+3 × 5309 + floor(5 × 3 / 6) × 933 = 15 927 + 1866 = 17 793.
+
+### What a class builds up
+
+[Decision 0081](decisions/0081-what-a-class-builds-up.md) (`proposed`). Values: the lists `states`, `gives` and `versions` of
+[`class-mechanics.json`](../docs/research/damage/class-mechanics.json); the rule of each class: [class-mechanics.md](class-mechanics.md).
+
+| what | rule |
+|---|---|
+| when a state begins | when the skill that gives it starts, as a buff does. A use on cooldown gives none, unless the file says so |
+| when it ends | after its seconds; when it is used up; at a wait longer than 0 s, for one with `wait_ends` |
+| the version of a use | the first in the file whose states are up when the use starts. None: the usual damage. One with no state after it is what the skill does when they are not up |
+| a counter | a state with a `most`: each skill in `gives` adds its amount up to it, a version asks for a number of it, and `takes` some. What the use gives comes after what it takes |
+| two states of a group are up and a third is given | the one given first ends |
+| the version of a skill from some `starts` only | counts when the skill begins from one of these |
+| what a version uses up | from the start of the use, and nothing when the use is left before its first hit |
+| a use on cooldown | only with a version for it (`on_cooldown`). It gives none of the skill's buffs and has none of the critical hit bonus that its tooltip marks "Nullified during cooldown", and none of the hits that are always added. It does not start the cooldown again. After a written wait the skill is ready again instead, unless it does as much on cooldown |
+| the next pass of a loop | carries what is up, with the time that is left. A skill that does as much on cooldown never holds the pass up |
+| the first step | nothing is up, but what has a `start` |
+
+Worked example, Kunoichi Succession, `4660 4640 4643 4664 4661 4659 4662 4664` (`computed`, `src/data/classStates.test.ts`): each 4664 Wheel of
+Wrath is used with Ghost, Soul and Spirit up, so it does 2 x 4032 + 2 x 10 478 = 29 020% in place of 13 472%: 87 732 with crits and buffs. The second starts at 4.18 s,
+3.03 s after the first, on cooldown. In all 391 302 in 5.78 s.
+
+**Forms** (decision 0081, point 8; the lists `forms`, `in_form` and `to_form`). Exactly one form is on at each step.
+
+| what | rule |
+|---|---|
+| at the first step | every form is possible, or only the one with `start` |
+| a skill in `in_form` | comes out only in those forms. When none of the possible ones is among them the combo breaks there: "Sundering Roar IV needs Hexeblood". Else the others are ruled out, from the first step on |
+| a skill in `to_form` | leads into that form from any other, once it is used; with no form named, into the next of the list |
+| the next pass of a loop | the form after the last skill must be the one the pass starts in. Else the loop has a problem: its first skill "needs" that form |
+| a condition (`with`) | can name a form, with 1 |
+
+Worked example, Drakania Awakening (`src/data/classStates.test.ts`): 7024 Tip of the Scale is a Dragonblood skill, so 7013 Sundering Roar right after it
+is refused; after 7024, 7036 and 7019 Extinction, which leads into Hexeblood, it comes out.
+
+**Cooldowns another skill ends** (point 9; the list `shortens`). A use of the skill moves the last use of each of the others back by the seconds given. With
+`right_after`, only of the skill just before it, with no wait between. Deadeye: `8953 8990 8953` has no break, though 8953 Bulletstorm has a cooldown of 7 s
+and is used again after 2.99 s; `8953 8961 8990 8953` breaks. 8990 also swaps the ammunition, so the second Bulletstorm does 90.81% of the first.
+In a loop, what is taken off a skill before its first use in a pass counts for its use in the pass before. Wizard Succession: 4999 Voltaic Discharge has a
+cooldown of 30 s; with 4963 (6 s) and 5308 (4 s) a loop of the three takes 20 s, wherever 4999 stands in it.
+
+### Both ways of a skill
+
+[Decision 0057](decisions/0057-scoring-a-class-from-the-game-files.md), point 2 (`proposed`). A start with a way with its key held, or
+pressed once more, and one without has both in the data: the start's own, which a step with no number plays, and `also`.
+
+| what | rule |
+|---|---|
+| the numbers a step can have before a skill | those the start's own way can be left after ("A use left after some of its hits"), and those `also` can be left after, all its hits included, less the number the start's own way lands by itself |
+| a number both ways can land | the quicker of the two at the attack speed with no buff |
+| `of`, the most hits, as in "2 of 4" | the hits of the way with the most |
+| `hits_under` or `summons` | no numbers: the pieces do not say when the hits land. `also` is played only into a skill that the start's own way does not lead to |
+| before a wait, and as the last skill | the start's own way |
+
+Worked example, Drakania Awakening, 7013 Sundering Roar, 7332% a hit, before 6992 at +20% attack speed (`computed`,
+`src/data/bothWays.test.ts`): tapped 2 hits, 14 664%, 99.4 frames; with F pressed again 4 hits, 29 328%, 127.6 frames.
+
+A skill of kind `again` in `steps.json` right after itself, with no wait, is not held back by its cooldown and does its full damage. Its
+second use begins from a start that has no way out into itself, so a third one waits. Berserker Succession, 5438 Prime: Tackling Rock:
+2 × (2096 + 2 × 5242) = 25 160%, the second 16.4 frames after the first.
+
+A skill can also begin at a later attack, without its first hits. The skill before decides that, not the combo: each way out in the data names the
+start it leads to, and the app plays the one the files give (`computed`): 4494 Upward Claw after 4507 Lightning of Earth is 2 x 6710 = 13 420% and
+not 19 520%; 4596 Turn-back Slash after 2735 Shadow Ignition is 2 x 4510 = 9020%, what the class sheet counts for its "Last Hit faster".
+
+### What can start a combo
+
+[Decision 0079](decisions/0079-what-can-start-a-combo.md) (`proposed`). Each
+skill has one of these, read from the game's files by
+[`game_files_starts.py`](../scripts/research/game_files_starts.py):
+
+| `begins` | The skill begins | First in a combo | After a skill that does not lead into it, or after a wait |
+|---|---|---|---|
+| none | from standing, or from a Quick Slot | yes | after a wait |
+| `moving` | only out of a step, a run, a sprint, a jump, a dodge or a guard | yes, with no wait | a wait of 20 frames (`MOVE_WAIT`) is added before it. It is not written in the combo (`~`). The skill before plays in full |
+| `after` | only out of another skill, or when a guard blocks a hit | a warning | a warning after a wait; with no wait the Exit check fails, as for every skill |
+
+- A written wait before a `moving` skill lasts at least 20 frames.
+- A written wait of 0 s, where the skill before leads into this one until its
+  end, is no wait here: the skill follows. The way out must be in the last
+  piece of the skill before.
+- In a loop the skill before the first one is the last one. A loop whose last
+  skill leads into its first has no warning for its first pass.
+- `needs`: one of these skills must have been used before it, in this pass or,
+  for a loop that repeats, the one before. How long ago does not matter: how
+  long the blades and the cloud stay is not known.
+- The generator and the suggestions make no step with a warning. "Flow
+  sequences" also has no step with an automatic wait.
+
+Worked example, Dark Knight Succession, 4811 Prime: Nocturne, then 3074
+Absolute: Sudden Attack ("LMB after sprinting"), which no skill leads into:
+3074 starts 20 / 60 = 0.333 s after the end of 4811.
+
+### Skills that share their keys
+
+The game looks at the ways out of a skill in a fixed order and takes the first
+one whose keys and conditions are met. `behind` of a way out lists the skills
+with the same keys that come first there; `behind` of a skill does so from
+standing. A skill is blocked when one of them
+
+- is not the skill itself, and can come out: in the builder, the combo uses
+  it; in the generator and the suggestions, the user has not excluded it and
+  the combo has none that is learned in its place; and
+- is off cooldown at that moment, or has `usable_on_cooldown`.
+
+A pair in which one of the two fits a Quick Slot is not in the data: the
+player can use that one from the slot. A way out that hangs on a state, or on
+the item in the second hand, blocks nothing.
+
+Worked example, Dosa Succession: after 8656 Absolute: Fogbloom, RMB is
+8719 Prime: Flow: Rising Slash III when it is ready, and 8714 Prime: Cloudveil
+while it is on its cooldown of 4 s (tested by the owner, 2026-12-27).
+
+## Succession Ninja
+
+What the app shows for Succession Ninja, from its `game-skills.json`, by the
+rules of "A class from the game's files" and "Parameters". `computed`
+2026-12-26 by the app, and again with a one-off Python script over
+`game_skills_times.py`: the same figures. Stats: the default ones of 0058,
+point 7, so attack speed 50%: 20% level 5, 13% passives, the rest ticks and
+the add-on that is always on. Melee AP +20 not up at the start, unless said.
+
+| Combo | `%/s` | Duration | Damage | Attack speed needed |
+|---|---|---|---|---|
+| `SS FB RR SF FC BH BM GC SS M` | 90594 | 6.234 s | 564755.50 | any |
+| the same, melee AP up for 6 s at the start | 91058 | 6.234 s | 567647.89 | |
+| `SS FB RR SS SF FC BH BM GC M`, melee AP up | 44590 | 2.882 s | 128511.20 | breaks at step 4: Shadow Slash is ready in 0.118 s; 3 of 10 skills count |
+| the same, a wait before step 4 | 76540 | 7.416 s | 567647.89 | |
+| C1 | 95917 at 46% | 10.947 s | 1049990.76 | up to 46%. At the default 50%, and at 75%, Shuriken Malice in step 20 is not ready |
+| C1, attack speed 42% (level 3) | 93580 | 11.220 s | | |
+| C1 with Black Spirit's Rage | 101841 at 46% | 10.947 s | 1114835.66 | up to 46% |
+| `~M FB SS HA EM BS FC BM GC SF M ST CT DC MD SM FB RR M EM`, a loop | 64218 at 46% | 14.840 s | 953022.15 | 45% to 46% |
+| the same, first pass | 95133 at 46% | | | |
+
+C1 in damage, 2220 AP on Hermesia Castle: `95917.14 / 100 × 245 × 1.5775 =
+370708` a second, 4058083 over one pass.
+
+Why C1 is lower than with the footage data (110404 at 43%, 9.162 s): a skill
+whose step has no number of hits lands all of them before the next one starts
+([decision 0067](decisions/0067-leaving-a-skill-after-some-of-its-hits.md)),
+and the steps of C1 have none. So "Beheading, first hit" is the whole skill and
+Shadow Slash does both hits in 32 frames in place of 9; and the plain time rule
+makes Blade Spin 5 to 8 frames slower than footage
+([`check-ninja.md`](../docs/research/game-files/check-ninja.md)).
+
+A skill left early, Kunoichi Awakening, `computed` with the app: Half Moon Slash
+(2157) into Halo (2128) lands 2 hits; `2157:1 2128` lands 1, 2781%. It always
+crits here, `min(1, 0.50 + 0.63) = 1`, so as the first step it does
+`2781 × 2.795 = 7772.9`. Absolute: Shadow Slash (3123) into Absolute: Heart Aiming
+(3114) lands 2 hits, 3296%; `3123:1 3114` lands 1, 1648%, half the damage.
 
 ## Worked examples
 
@@ -594,18 +797,12 @@ The whole combo, 21 steps:
 
 ## Open questions
 
-- **Black Spirit's Rage and the class buff add to a skill's attack speed**
-  (decision 0055, point 6). Not tested in the game: in its files the three share
-  one stacking group, so only the highest would count: +65% with Black Spirit's
-  Rage, not +80%, and C1 would break at step 20 in place of step 12. For AP and critical rate the files agree
-  that they add up
-  ([class-buffs.md](../docs/research/damage/class-buffs.md)). A recording would
-  settle it.
-- For a class from the game's files (decision 0057, `proposed`): whether a
-  use holds its key on (`continues`), which would give 665 skills their full
-  hits and a longer time; and when a summon's attacks land.
-  The order of a skill's lines is worked out in the app from the counts of its
-  hits; the research could write it into `game-skills.json` instead.
+- For a class from the game's files (decision 0057, `proposed`): when a
+  summon's attacks land.
+  The order of a skill's lines is partly worked out in the app from the counts
+  of its hits, where `game-skills.json` has no `lines`.
+- The damage of three skills needs a test in the game, and others are known to
+  be off: [to-test.md](../docs/research/game-files/to-test.md).
 - Whether Ninja's shuriken skills count as melee. The class does; no source
   was found for the single skills, so their `type` is `unverified`.
 - Skill times above +65% attack speed: none was recorded.

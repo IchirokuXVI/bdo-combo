@@ -1,7 +1,7 @@
 import { ArrowArcLeftIcon, ArrowCounterClockwiseIcon } from '@phosphor-icons/react'
-import { useEffect, useId, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { Button } from '../../components/Button/Button.tsx'
-import { ClassIcon } from '../../components/ClassIcon/ClassIcon.tsx'
+import { ClassField } from '../../components/ClassField/ClassField.tsx'
 import { CheckList } from '../../components/CheckList/CheckList.tsx'
 import { ComboFigures, type Figures } from '../../components/ComboFigures/ComboFigures.tsx'
 import { ComboStrip, type StripDrag } from '../../components/ComboStrip/ComboStrip.tsx'
@@ -21,35 +21,54 @@ import {
   type SaveCharacter,
   type SaveValues,
 } from '../../components/SaveDialog/SaveDialog.tsx'
-import { SelectField } from '../../components/SelectField/SelectField.tsx'
 import { SelectedSkillBar } from '../../components/SelectedSkillBar/SelectedSkillBar.tsx'
 import { SkillIcon } from '../../components/SkillIcon/SkillIcon.tsx'
 import { StableLabel } from '../../components/StableLabel/StableLabel.tsx'
+import { Suggestions, type SuggestionsState } from '../../components/Suggestions/Suggestions.tsx'
 import { Tabs } from '../../components/Tabs/Tabs.tsx'
 import { TextField } from '../../components/TextField/TextField.tsx'
 import { Toggle } from '../../components/Toggle/Toggle.tsx'
 import { emptyBuilder, type KeptBuilder } from '../../data/builderKept.ts'
 import {
+  DEFAULT_EXCLUSIONS,
+  exclude,
+  excludedSkills,
+  notLearned,
+  suggestAgain,
+  type Exclusions,
+} from '../../data/comboSearch.ts'
+import { effectsOf, type MethodOptions } from '../../data/dpsMethod.ts'
+import { DEFAULT_SETTINGS, type GeneratorSettings } from '../../data/generatorKept.ts'
+import { SEARCH, type Generate, type Suggest } from '../../data/searchWorkers.ts'
+import { excludedItem, suggestionItem } from '../../data/suggestionView.ts'
+import { useGenerator } from '../../data/useGenerator.ts'
+import { useSuggestions, type SuggestRequest } from '../../data/useSuggestions.ts'
+import {
   breakMessage,
   buffName,
   builderChecks,
   checksWithNoData,
+  notTogether,
   effectName,
   givesText,
   pickListRows,
-  researchedSkills,
   restartStep,
   stepText,
   stripSteps,
   waitMessage,
   type BuilderSkills,
 } from '../../data/builderView.ts'
-import { CLASS_SPECS, type ClassSpec } from '../../data/classes.ts'
+import type { ClassSpec } from '../../data/classes.ts'
+import { className } from '../../data/classLine.ts'
 import {
+  addSequence,
   addSkills,
   buildingOptions,
   comboOf,
+  hasGrey,
+  keepHits,
   matchesSearch,
+  cloneSkill,
   moveSkill,
   placeWaits,
   removeSkill,
@@ -57,12 +76,13 @@ import {
   saveProblem,
   scoreBuilding,
   scoreBuilt,
-  skillPicks,
+  setHits,
   stringPicks,
   withoutWaits,
   type BuildStep,
   type Pick as Entry,
   type SaveProblem,
+  type Sequence,
 } from '../../data/comboBuilder.ts'
 import {
   ADD_ON_SKILLS,
@@ -71,15 +91,25 @@ import {
   speedsText,
   type BuilderOptions,
   type ScoredClass,
+  type ScoredCombo,
 } from '../../data/comboFigures.ts'
-import { comboTimeline } from '../../data/comboTimeline.ts'
+import { comboTimeline, stepEnds, type StepEnd } from '../../data/comboTimeline.ts'
 import { methodDataOf } from '../../data/gameMethod.ts'
-import { specFolder, specKey, useGameSkills, withoutIgnored } from '../../data/gameSkills.ts'
+import {
+  asSteps,
+  hasGameSkills,
+  specFolder,
+  specKey,
+  useGameSkills,
+  withoutIgnored,
+  type GameChoice,
+} from '../../data/gameSkills.ts'
 import { stepNames, type Parameters as UserParameters } from '../../data/parameters.ts'
 import { sourceFor, type ComboSource } from '../../data/researchData.ts'
 import { useSkillInfo } from '../../data/skillInfo.ts'
 import { classSkills, loadSkillTable, type SkillTable } from '../../data/skillVersions.ts'
 import styles from './BuilderPage.module.scss'
+import { GeneratorTab, type GeneratorAsked } from './GeneratorTab.tsx'
 import { ParametersTab, type TabCombo } from './ParametersTab.tsx'
 
 /** What Undo brings back (decision 0040, point 3). */
@@ -111,8 +141,8 @@ export type BuilderSaving = {
   ) => { from: string } | { notSaved: NotSavedReason }
 }
 
-/** The two tabs of the builder, under the panel with the figures (mock 98). */
-export type BuilderTab = 'combo' | 'parameters'
+/** The tabs of the builder, under the panel with the figures (mocks 98 and 147). */
+export type BuilderTab = 'combo' | 'parameters' | 'generator'
 
 export type BuilderPageProps = {
   /** The combo as it was kept in this browser, opened from a page, or an empty one. */
@@ -136,22 +166,25 @@ export type BuilderPageProps = {
   timelineOpen?: boolean
   /** Called when the user opens or closes the timeline. */
   onTimeline?: (open: boolean) => void
-  /** Where the classes with research are. */
+  /** The style, the excluded skills, and whether the suggestions are open. The route keeps them. */
+  settings?: GeneratorSettings
+  /** Called with the settings as they are after each change. */
+  onSettings?: (settings: GeneratorSettings) => void
+  /** Finds what to add next: the app's workers, unless a story gives its own. */
+  suggest?: Suggest
+  /** Makes whole combos: the app's workers, unless a story gives its own. */
+  generate?: Generate
+  /** Where the ready-made combos and strings are. */
   sources?: readonly ComboSource[]
-  /** The table of every skill, for a class without research. */
+  /** The table of every skill. */
   loadTable?: () => Promise<SkillTable>
 }
 
-const classValue = (of: ClassSpec) => `${of.class}|${of.spec}`
-const className = (of: ClassSpec) => `${of.class}, ${of.spec}`
 const NO_STEPS: readonly BuildStep[] = []
-const NO_CLASSES: readonly string[] = []
+const NO_REST: Sequence = { steps: [] }
+const NO_PICKS: readonly string[] = []
 const NO_SKILLS: ScoredClass['skills'] = {}
-const CLASS_OPTIONS = CLASS_SPECS.map((of) => ({
-  value: classValue(of),
-  label: className(of),
-  picture: <ClassIcon class={of.class} />,
-}))
+const NO_CHOICES: readonly GameChoice[] = []
 
 /** What screen readers hear of a Save that is not available (decision 0040, point 6). */
 const SAVE_REASONS: Record<SaveProblem, string> = {
@@ -186,10 +219,10 @@ function builderExtra(
 
 /**
  * The combo builder (decisions 0016, 0039, 0040 and 0058; mocks 5, 20 to
- * 22, 60 to 68, 98, 101, 103 and 112): the panel with the combo's figures,
- * then two tabs. Combo has the steps and their checks, the strings and
+ * 22, 60 to 68, 98, 101, 103, 112, 147 to 158 and 163 to 174): the panel with the combo's
+ * figures, then three tabs. Combo has the steps and their checks, the strings and
  * skills that can be added; Parameters has what the user set once for every
- * combo. Undo, Reset combo and Save are in the header. Every figure and
+ * combo; Generator makes whole combos. Undo, Reset combo and Save are in the header. Every figure and
  * every rule comes from `comboBuilder.ts`, worked out with the parameters;
  * this page only keeps the state.
  */
@@ -203,6 +236,10 @@ export function BuilderPage({
   onTab,
   timelineOpen: firstOpen = false,
   onTimeline,
+  settings: firstSettings = DEFAULT_SETTINGS,
+  onSettings,
+  suggest = SEARCH.suggest,
+  generate = SEARCH.generate,
   sources,
   loadTable = loadSkillTable,
 }: BuilderPageProps) {
@@ -217,6 +254,13 @@ export function BuilderPage({
   const [table, setTable] = useState<SkillTable>()
   const [justSaved, setJustSaved] = useState(false)
   const [timelineOpen, setTimelineOpen] = useState(firstOpen)
+  // The length a skill is dragged to in the timeline, before it is let go: only the timeline shows it.
+  const [tried, setTried] = useState<{ at: number; end: StepEnd }>()
+  const [settings, setSettings] = useState(firstSettings)
+  // Here, not in its tab: a search goes on while another tab is open.
+  const generator = useGenerator<GeneratorAsked>(generate)
+  // What is left of the sequence of a suggestion after its first skill was added.
+  const [rest, setRest] = useState(NO_REST)
   const [naming, setNaming] = useState(false)
   const [notSaved, setNotSaved] = useState<NotSavedReason>()
   const removeRef = useRef<HTMLSpanElement>(null)
@@ -241,17 +285,27 @@ export function BuilderPage({
   }, [])
   const saveReasonId = useId()
 
-  const source = sourceFor(kept.class, kept.spec, sources)
-  const researched = source.folder !== ''
-  // A class without research: what its tooltips say, once it is fetched.
-  useSkillInfo(researched ? NO_CLASSES : [kept.class])
+  const looked = sourceFor(kept.class, kept.spec, sources)
+  // What the tooltips of its class say, once they are fetched.
+  useSkillInfo([kept.class])
   // Its times, from the game's files (decision 0049), once they are fetched.
-  useGameSkills(researched ? NO_CLASSES : [specKey(kept)])
-  const data = methodDataOf(source)
+  useGameSkills([specKey(kept)])
+  // A new source comes each time: the same one is used until a file arrives.
+  const { info, game } = looked
+  const source = useMemo(
+    () => ({ ...sourceFor(kept.class, kept.spec, sources), info, game }),
+    [kept.class, kept.spec, sources, info, game],
+  )
+  // The class and spec of the combo: it names the class buff, the passives
+  // and the add-on rows.
+  const folder = specFolder(kept)
+  // With the skills the user learns; where one that changes others is not picked, `scored` finds the better one.
+  const learned = settings.picks[folder] ?? NO_PICKS
+  const picked = methodDataOf(source, learned)
 
-  // The table is large: it is loaded only for a class without research.
+  // The table is large: it is loaded once, when the builder opens.
   useEffect(() => {
-    if (researched || table) return
+    if (table) return
     let gone = false
     void loadTable().then((loaded) => {
       if (!gone) setTable(loaded)
@@ -259,47 +313,31 @@ export function BuilderPage({
     return () => {
       gone = true
     }
-  }, [researched, table, loadTable])
+  }, [table, loadTable])
 
   // Without the skills the game's files ignore (decision 0056): the skill the game uses instead.
-  const game = source.game
+  // And without those the game plays by itself with another skill.
   const tableSkills = useMemo(
     () =>
-      !researched && table
-        ? withoutIgnored(classSkills(table, kept.class, kept.spec), game)
+      table
+        ? asSteps(withoutIgnored(classSkills(table, kept.class, kept.spec), game), game)
         : undefined,
-    [researched, table, kept.class, kept.spec, game],
+    [table, kept.class, kept.spec, game],
   )
 
-  const skills: BuilderSkills | undefined = useMemo(() => {
-    if (researched) return researchedSkills(source, data)
-    if (!tableSkills) return undefined
-    // Every skill of the table: an opened combo may hold one the lists leave out.
-    const names = new Map(table?.skills.map((entry) => [String(entry.no), entry.name]))
-    for (const entry of tableSkills) names.set(String(entry.no), entry.name)
-    const info = source.info
-    return {
-      source,
-      data,
-      nameOf: (code) => names.get(code) ?? code,
-      iconOf: (code) => info?.[code]?.iconUrl,
-      infoOf: (code) => info?.[code],
-    }
-  }, [researched, source, data, table, tableSkills])
-
-  const strings: readonly Entry[] = useMemo(
-    () => (researched ? stringPicks(source.file) : []),
-    [researched, source.file],
+  const strings: readonly Entry[] = useMemo(() => stringPicks(source.file), [source.file])
+  const singles: readonly Entry[] | undefined = useMemo(
+    () =>
+      tableSkills?.map((entry) => ({
+        id: String(entry.no),
+        kind: 'skill' as const,
+        name: entry.name,
+        skills: [String(entry.no)],
+      })),
+    [tableSkills],
   )
-  const singles: readonly Entry[] | undefined = useMemo(() => {
-    if (researched) return skillPicks(source.file, data)
-    return tableSkills?.map((entry) => ({
-      id: String(entry.no),
-      kind: 'skill' as const,
-      name: entry.name,
-      skills: [String(entry.no)],
-    }))
-  }, [researched, source.file, data, tableSkills])
+
+  const codes = useMemo(() => singles?.map(({ id }) => id) ?? [], [singles])
 
   // A kept step the table does not have starts an empty combo. One opened
   // from a combo keeps every step: it shows what is saved.
@@ -312,23 +350,41 @@ export function BuilderPage({
 
   useEffect(() => onKeep({ ...kept, steps }), [kept, steps, onKeep])
 
-  // The class and spec of the combo: it names the class buff, the passives
-  // and the add-on rows, also for a class with no combos.json.
-  const folder = specFolder(kept)
-  const codes = researched ? source.file.skills : NO_SKILLS
-  const of: ScoredClass = useMemo(() => ({ folder, skills: codes }), [folder, codes])
-  const extra = useMemo(
-    () => builderExtra(kept.bonus, kept.effectsUp, kept.loop),
-    [kept.bonus, kept.effectsUp, kept.loop],
+  const of: ScoredClass = useMemo(() => ({ folder, skills: NO_SKILLS }), [folder])
+  const extraOf = useCallback(
+    (loop: boolean) => builderExtra(kept.bonus, kept.effectsUp, loop),
+    [kept.bonus, kept.effectsUp],
   )
+  const extra = useMemo(() => extraOf(kept.loop), [extraOf, kept.loop])
   // With the user's parameters. When their attack speed is too fast, the
   // figures and the steps are those at the highest speed that works
   // (decision 0058, point 15).
-  const scored =
-    data && steps.length > 0
-      ? scoreBuilt(steps, kept.loop, data, parameters, of, extra)
-      : undefined
+  // The same object until something changes: the suggestions are asked for again when it does.
+  const scored = useMemo(
+    () =>
+      picked && steps.length > 0
+        ? scoreBuilt(steps, kept.loop, picked, parameters, of, extra)
+        : undefined,
+    [steps, kept.loop, picked, parameters, of, extra],
+  )
+  const data = scored?.data ?? (picked?.open ? picked.learn?.(picked.open.slice(0, 1)) : picked)
   const result = scored?.result
+
+  const skills: BuilderSkills | undefined = useMemo(() => {
+    if (!tableSkills) return undefined
+    // Every skill of the table: an opened combo may hold one the lists leave out.
+    const names = new Map(table?.skills.map((entry) => [String(entry.no), entry.name]))
+    for (const entry of tableSkills) names.set(String(entry.no), entry.name)
+    const info = source.info
+    return {
+      source,
+      data,
+      nameOf: (code) => names.get(code) ?? code,
+      iconOf: (code) => info?.[code]?.iconUrl,
+      infoOf: (code) => info?.[code],
+    }
+  }, [source, data, table, tableSkills])
+
   // The lists and the written waits, at the attack speed of the figures shown.
   const options = useMemo(
     () => buildingOptions(parameters, of, extra, scored),
@@ -336,27 +392,169 @@ export function BuilderPage({
   )
   const nameOf = (code: string) => skills?.nameOf(code) ?? code
 
-  /**
-   * One change of the combo, which Undo takes back. With "Allow waits" on,
-   * the waits are written after it, unless it removed one.
-   */
-  function change(next: Snapshot, said: string, select?: number, place = true) {
+  const picks = useMemo(() => (singles ? [...strings, ...singles] : undefined), [strings, singles])
+  const exclusions = settings.excluded[folder] ?? DEFAULT_EXCLUSIONS
+  // Without what the picks of the generator leave out: those are not even listed as excluded.
+  const suggestible = useMemo(() => {
+    const out = notLearned(learned, data?.source.choices ?? [])
+    return picks?.filter((pick) => !pick.skills.some((skill) => out.has(skill)))
+  }, [picks, learned, data])
+  // The steps after a break are grey. A last skill that cannot end a combo is so only until one follows.
+  const grey = result !== undefined && hasGrey(result, steps.length)
+  // Skills that cannot be learned together: like grey ones, to fix before anything is added.
+  const apart = useMemo(() => (skills ? notTogether(steps, skills) : []), [steps, skills])
+  const asks =
+    tab === 'combo' && settings.suggestions && !kept.loop && !grey && apart.length === 0
+  const request: SuggestRequest | undefined = useMemo(
+    () =>
+      asks && data && suggestible
+        ? {
+            of: { class: kept.class, spec: kept.spec },
+            input: {
+              steps,
+              picks: suggestible,
+              rest,
+              waits: kept.waits,
+              style: settings.style,
+              noHits: settings.noHits,
+              excluded: new Set(excludedSkills(exclusions, suggestible.map(({ id }) => id), data)),
+              data,
+              options,
+            },
+          }
+        : undefined,
+    [
+      asks,
+      data,
+      suggestible,
+      kept.class,
+      kept.spec,
+      kept.waits,
+      steps,
+      rest,
+      settings.style,
+      settings.noHits,
+      exclusions,
+      options,
+    ],
+  )
+  const { now: bestNow, found, failed } = useSuggestions(request, suggest)
+  const itemOf = useMemo(() => {
+    if (!skills || !data) return undefined
+    return (suggestion: Parameters<typeof suggestionItem>[0]) =>
+      suggestionItem(
+        suggestion,
+        steps,
+        result,
+        { ...skills, data },
+        (next) => scoreBuilt(next, false, data, parameters, of, extra).result,
+      )
+  }, [skills, data, result, steps, parameters, of, extra])
+  const suggestionItems = useMemo(
+    () => (itemOf && found ? found.rows.map(itemOf) : undefined),
+    [itemOf, found],
+  )
+  const nowItem = useMemo(() => (itemOf && bestNow ? itemOf(bestNow) : undefined), [itemOf, bestNow])
+
+  function changeSettings(next: GeneratorSettings) {
+    setSettings(next)
+    onSettings?.(next)
+  }
+
+  const changeExclusions = (next: Exclusions) =>
+    changeSettings({ ...settings, excluded: { ...settings.excluded, [folder]: next } })
+
+  /** What the block "Suggestions" shows: its rows, or why it has none. */
+  function suggestionsState(): SuggestionsState {
+    // The files of the class are still on their way.
+    if (!skills || (!data && hasGameSkills(kept))) {
+      return { kind: 'working', text: `Loading the skills of ${className(kept)}` }
+    }
+    if (!data) {
+      return {
+        kind: 'none',
+        title: 'No suggestions for this class yet',
+        text: 'Its skills have no times, so the app cannot tell what comes next.',
+      }
+    }
+    if (kept.loop) {
+      return {
+        kind: 'none',
+        title: 'Not available with Loop on',
+        text: 'A loop ends where it starts, and suggestions do not plan for that. Turn Loop off to see them.',
+      }
+    }
+    if (grey) {
+      return {
+        kind: 'none',
+        title: 'Fix the grey skills first',
+        text: 'Suggestions need the time at which the combo ends.',
+      }
+    }
+    if (apart.length > 0) {
+      return { kind: 'none', title: 'Fix the skills of the combo first', text: apart.join(' ') }
+    }
+    if (failed) {
+      return {
+        kind: 'none',
+        title: 'The suggestions could not be worked out',
+        text: 'Change the combo, or reload the page, to try again.',
+      }
+    }
+    if (!suggestionItems) return { kind: 'working', text: 'Looking 4 s ahead', now: nowItem }
+    if (suggestionItems.length === 0 && steps.length === 0) {
+      return {
+        kind: 'none',
+        title: 'No skill to start with',
+        text: 'Every skill with a time is excluded.',
+      }
+    }
+    if (suggestionItems.length === 0) {
+      return {
+        kind: 'none',
+        title: `No skill can follow ${nameOf(steps.at(-1)!.skill)} now`,
+        text: `Everything is on cooldown or excluded.${kept.waits ? '' : ' Turn on Allow waits to see what comes next.'}`,
+      }
+    }
+    return { kind: 'found', items: suggestionItems }
+  }
+
+  /** The steps of a combo after a change, with the waits and the hits they then have. */
+  function placedSteps(next: Snapshot, place = true): BuildStep[] {
+    if (!data) return [...next.steps]
     let placed = next.steps
-    const nextExtra = builderExtra(kept.bonus, kept.effectsUp, next.loop)
-    if (place && next.waits && data) {
+    if (place && next.waits) {
       // At the attack speed of the combo after the change, not of the one before.
+      const nextExtra = builderExtra(kept.bonus, kept.effectsUp, next.loop)
       const after = scoreBuilt(next.steps, next.loop, data, parameters, of, nextExtra)
       const at = buildingOptions(parameters, of, nextExtra, after)
       placed = placeWaits(next.steps, next.loop, data, at)
     }
+    return keepHits(placed, next.loop, data)
+  }
+
+  /**
+   * One change of the combo, which Undo takes back. With "Allow waits" on,
+   * the waits are written after it, unless it removed one.
+   */
+  function change(
+    next: Snapshot,
+    said: string,
+    select?: number,
+    place = true,
+    left: Sequence = NO_REST,
+  ) {
+    const placed = placedSteps(next, place)
     setHistory((now) => [...now, { steps, loop: kept.loop, waits: kept.waits }])
     setKept((now) => ({ ...now, ...next, steps: placed }))
     setSelected(select)
+    setRest(left)
     setJustSaved(false)
     setNotSaved(undefined)
     // The first wait the builder wrote for this change (mock 63).
     const at = placed.findIndex((step, i) => step.wait && !next.steps[i]?.wait)
     if (at >= 0 && data) {
+      const nextExtra = builderExtra(kept.bonus, kept.effectsUp, next.loop)
       const after = scoreBuilt(placed, next.loop, data, parameters, of, nextExtra).result
       const written = waitMessage(at + 1, after.steps[at].wait ?? 0)
       // On a loop's first step with a time it is the wait back to the start.
@@ -379,10 +577,32 @@ export function BuilderPage({
     ...changed,
   })
 
-  function add(id: string) {
-    const pick = [...strings, ...(singles ?? [])].find((one) => one.id === id)
+  /** `sequence`: the skills of a suggestion, those of the pick first. */
+  function add(id: string, sequence: Sequence = rest) {
+    const pick = picks?.find((one) => one.id === id)
     if (!pick) return
-    change(snapshot({ steps: addSkills(steps, pick.skills) }), `${pick.name} added`, selected)
+    // The rest of a sequence stays the first suggestion while its skills are added, from any list.
+    const { length } = pick.skills
+    const goesOn = pick.skills.every((skill, i) => skill === sequence.steps[i]?.skill)
+    const begun = { steps: withoutWaits(sequence.steps.slice(0, length)), leaves: sequence.leaves }
+    const left = goesOn
+      ? { steps: sequence.steps.slice(length), leaves: begun.steps[length - 1].hits }
+      : NO_REST
+    const next = snapshot({ steps: goesOn ? addSequence(steps, begun) : addSkills(steps, pick.skills) })
+    change(next, `${pick.name} added`, selected, true, left)
+  }
+
+  /** "Add all 4": one change, which one Undo takes back. */
+  function addAll({ steps: all, leaves }: Sequence) {
+    const next = addSequence(steps, { steps: withoutWaits(all), leaves })
+    change(snapshot({ steps: next }), `${all.length} skills added`, selected)
+  }
+
+  /** "Use this combo": its steps as they were found, with their waits, and Loop on for a loop. One Undo brings the old ones back. */
+  function takeGenerated(next: readonly BuildStep[], loop: boolean) {
+    const waits = kept.waits || next.some(({ wait }) => wait)
+    const said = `The generated combo is in the builder${loop === kept.loop ? '' : `, Loop ${loop ? 'on' : 'off'}`}`
+    change(snapshot({ steps: next, waits, loop }), said, undefined, false)
   }
 
   function move(from: number, to: number) {
@@ -396,12 +616,26 @@ export function BuilderPage({
     change(snapshot({ steps: removeSkill(steps, at) }), `${name} removed`)
   }
 
+  /** The copy is the selected one then, to move or change it. */
+  function clone(at: number) {
+    const name = nameOf(steps[at].skill)
+    change(snapshot({ steps: cloneSkill(steps, at) }), `${name} cloned to step ${at + 2}`, at + 1)
+  }
+
+  /** A skill was given another length, in its bar or in the timeline: the hits it lands before the next one. */
+  function changeHits(at: number, { hits, keeps }: StepEnd) {
+    const of = result?.steps[at].hits?.of
+    const said = `${nameOf(steps[at].skill)} lands ${hits} of ${of} hits`
+    change(snapshot({ steps: setHits(steps, at, keeps) }), said, at)
+  }
+
   function undo() {
     const last = history.at(-1)
     if (!last) return
     setHistory((now) => now.slice(0, -1))
     setKept((now) => ({ ...now, ...last }))
     setSelected(undefined)
+    setRest(NO_REST)
     setNotice(undefined)
     setJustSaved(false)
     setNotSaved(undefined)
@@ -427,9 +661,7 @@ export function BuilderPage({
     else setNaming(true)
   }
 
-  function chooseClass(value: string) {
-    const of = CLASS_SPECS.find((one) => classValue(one) === value)
-    if (!of || classValue(of) === classValue(kept)) return
+  function chooseClass(of: ClassSpec) {
     // An empty combo never asks: nothing would be lost.
     if (steps.length > 0 && saving.unsaved({ ...kept, steps })) setAsking(of)
     else switchClass(of)
@@ -440,6 +672,8 @@ export function BuilderPage({
     setKept((now) => ({ ...emptyBuilder(of), loop: now.loop, bonus: now.bonus }))
     setHistory([])
     setSelected(undefined)
+    setRest(NO_REST)
+    generator.clear()
     setNotice(undefined)
     setJustSaved(false)
     setNotSaved(undefined)
@@ -501,7 +735,7 @@ export function BuilderPage({
   )
 
   const effects: EffectUp[] = (
-    data?.source.effects(steps.map(({ skill }) => skill)) ?? []
+    data ? effectsOf(data.source, steps.map(({ skill }) => skill), options) : []
   ).map((effect) => {
     const up = kept.effectsUp[effect.code]
     const name = effectName(effect.name)
@@ -528,6 +762,16 @@ export function BuilderPage({
     // A skill known by its number ends with what its tooltip says, and a full stop.
     return `${text}${text.endsWith('.') ? '' : '.'} Waits ${restart.toFixed(1)} s for the restart`
   }
+  /** The hits the step lands, and the other numbers it could; none where the data does not say. */
+  const hitsOf = (at: number) => {
+    const hits = result?.steps[at]?.hits
+    if (!hits || !data) return undefined
+    return {
+      landed: hits.times.length,
+      of: hits.of,
+      ends: stepEnds(at, result, steps, kept.loop, data),
+    }
+  }
   // An empty combo has its Checks too: which buffs are missing (decision 0063).
   const checks =
     data && skills
@@ -537,12 +781,22 @@ export function BuilderPage({
           kept.loop,
           skills,
           scored?.speed,
+          scored?.better,
         )
       : checksWithNoData(steps.length)
   // With a time for no step there is nothing to draw; its row stays (decision 0063).
+  const timelineOf = (drawn: readonly BuildStep[], from: ScoredCombo, at: MethodOptions) =>
+    skills && comboTimeline(from.result, drawn, kept.loop, skills, from.speed, at)
+  /** The timeline while a skill is dragged: the combo as it would be with that length. */
+  const triedTimeline = () => {
+    if (!tried || !data) return undefined
+    const placed = placedSteps(snapshot({ steps: setHits(steps, tried.at, tried.end.keeps) }))
+    const after = scoreBuilt(placed, kept.loop, data, parameters, of, extra)
+    return timelineOf(placed, after, buildingOptions(parameters, of, extra, after))
+  }
   const timeline =
-    timelineOpen && scored && skills && scored.result.untimed < steps.length
-      ? comboTimeline(scored.result, steps, kept.loop, skills, scored.speed, options)
+    timelineOpen && scored && scored.result.untimed < steps.length
+      ? (triedTimeline() ?? timelineOf(steps, scored, options))
       : undefined
 
   // What each tick and add-on adds is worked out for this combo. None for an
@@ -556,12 +810,21 @@ export function BuilderPage({
   const addOnIcon = (no: number) => {
     const skill = ADD_ON_SKILLS.classes[folder]?.find((one) => one.no === no)
     if (!skill || !skills) return undefined
-    for (const code of stepNames(codes)(skill)) {
+    for (const code of stepNames(NO_SKILLS)(skill)) {
       const src = skills.iconOf(code)
       if (src) return <SkillIcon code={code} src={src} size="fill" />
     }
     return undefined
   }
+
+  const suggestions = suggestionsState()
+  const sequenceOf = (id: string): Sequence | undefined => {
+    const row = [...(found?.rows ?? []), ...(bestNow ? [bestNow] : [])].find(
+      ({ pick }) => pick.id === id,
+    )
+    return row && { steps: row.sequence, leaves: row.leaves }
+  }
+  const excludedOnes = found && skills ? found.excluded : []
 
   const comboTab = (
     <>
@@ -591,10 +854,9 @@ export function BuilderPage({
               : undefined
           }
           text={shownStep && shownAt !== undefined && skills ? shownText(shownAt) : undefined}
-          canEarlier={shownAt !== undefined && shownAt > 0}
-          canLater={shownAt !== undefined && shownAt < steps.length - 1}
-          onEarlier={() => selected !== undefined && move(selected, selected - 1)}
-          onLater={() => selected !== undefined && move(selected, selected + 1)}
+          hits={shownAt !== undefined ? hitsOf(shownAt) : undefined}
+          onHits={(end) => selected !== undefined && changeHits(selected, end)}
+          onClone={() => selected !== undefined && clone(selected)}
           onRemove={() => selected !== undefined && remove(selected)}
           drop={drag.state === 'none' ? undefined : drag.state === 'over-remove' ? 'over' : 'ready'}
           removeRef={removeRef}
@@ -627,15 +889,38 @@ export function BuilderPage({
               onTimeline?.(open)
             }}
           >
-            <ComboTimeline timeline={timeline} selected={selected} onSelect={setSelected} />
+            <ComboTimeline
+              timeline={timeline}
+              selected={selected}
+              onSelect={setSelected}
+              onHits={changeHits}
+              onTry={setTried}
+            />
           </Disclosure>
         </div>
       </section>
       <div className={styles.columns}>
         <div className={styles.lists}>
+          <div className={styles.suggestions}>
+            <Suggestions
+              open={settings.suggestions}
+              onOpen={(suggestions) => changeSettings({ ...settings, suggestions })}
+              style={settings.style}
+              onStyle={(style) => changeSettings({ ...settings, style })}
+              state={suggestions}
+              starts={steps.length === 0}
+              excluded={skills ? excludedOnes.map((one) => excludedItem(one, skills)) : []}
+              excludedStrings={excludedOnes.some(({ pick }) => pick.kind === 'string')}
+              estimated={data?.source.estimated}
+              onAdd={(id) => add(id, sequenceOf(id))}
+              onAddAll={(id) => addAll(sequenceOf(id) ?? NO_REST)}
+              onExclude={(id) => changeExclusions(exclude(exclusions, id))}
+              onSuggestAgain={(id) => changeExclusions(suggestAgain(exclusions, id))}
+            />
+          </div>
           <div className={styles.search}>
             <TextField
-              label={researched ? 'Search strings and skills' : 'Search skills'}
+              label={strings.length > 0 ? 'Search strings and skills' : 'Search skills'}
               value={search}
               onChange={setSearch}
             />
@@ -644,15 +929,15 @@ export function BuilderPage({
             <p className={styles.loading}>Loading the skills of {className(kept)}…</p>
           ) : (
             <>
-              {researched && (
+              {strings.length > 0 && (
                 <>
                   <h2 className={styles.heading}>Strings</h2>
                   <Rows label="Strings" rows={stringRows} onAdd={add} />
                 </>
               )}
-              <h2 className={styles.heading}>{researched ? 'Single skills' : 'Skills'}</h2>
+              <h2 className={styles.heading}>{strings.length > 0 ? 'Single skills' : 'Skills'}</h2>
               <Rows
-                label={researched ? 'Single skills' : 'Skills'}
+                label={strings.length > 0 ? 'Single skills' : 'Skills'}
                 rows={singleRows}
                 onAdd={add}
               />
@@ -688,11 +973,7 @@ export function BuilderPage({
     <>
       <PageHeader
         title="Combo builder"
-        emblem={
-          <span className={styles.emblem}>
-            <Emblem symbol="builder" />
-          </span>
-        }
+        emblem={<Emblem symbol="builder" />}
         actions={
           <>
             {history.length > 0 ? (
@@ -727,24 +1008,16 @@ export function BuilderPage({
             ) : nothingToSave ? (
               <Button kind="unavailable">{saveLabel}</Button>
             ) : (
-              <Button kind="main" onClick={pressSave}>
-                {saveLabel}
-              </Button>
+              // The main button of the Generator tab is "Generate combo" (mock 147).
+              <span className={tab === 'generator' ? styles.asWideAsMain : styles.asIs}>
+                <Button kind={tab === 'generator' ? 'other' : 'main'} onClick={pressSave}>
+                  {saveLabel}
+                </Button>
+              </span>
             )}
           </>
         }
-        fields={
-          <SelectField
-            label="Class"
-            beside
-            fill
-            search="Search classes"
-            pictures
-            options={CLASS_OPTIONS}
-            value={classValue(kept)}
-            onChange={chooseClass}
-          />
-        }
+        fields={<ClassField value={kept} onChange={chooseClass} />}
         details={
           opened && (changes ? `Changing "${opened.name}".` : `Started from "${opened.name}".`)
         }
@@ -779,7 +1052,7 @@ export function BuilderPage({
           <Tabs
             label="Combo builder"
             current={tab}
-            onChange={(id) => onTab(id === 'parameters' ? 'parameters' : 'combo')}
+            onChange={(id) => onTab(id as BuilderTab)}
             tabs={[
               { id: 'combo', label: 'Combo', content: comboTab },
               {
@@ -792,6 +1065,30 @@ export function BuilderPage({
                     of={of}
                     combo={tabCombo}
                     icon={addOnIcon}
+                  />
+                ),
+              },
+              {
+                id: 'generator',
+                label: 'Generator',
+                content: (
+                  <GeneratorTab
+                    of={kept}
+                    scoredAs={of}
+                    skills={skills}
+                    data={picked}
+                    loading={!skills || (!data && hasGameSkills(kept))}
+                    choices={game?.choices ?? NO_CHOICES}
+                    codes={codes}
+                    steps={steps}
+                    loop={kept.loop}
+                    waits={kept.waits}
+                    parameters={parameters}
+                    extraOf={extraOf}
+                    settings={settings}
+                    onSettings={changeSettings}
+                    search={generator}
+                    onUse={takeGenerated}
                   />
                 ),
               },

@@ -56,3 +56,15 @@ export const LongestText = meta.story({
       'Freestyle: strings in rows, grouped by role, with the ones for single targets at the right side',
   },
 })
+
+/** Mock 148: a number with what it counts, under the heading of its row. */
+export const WithAUnit = meta.story({
+  name: 'With a unit',
+  args: { label: 'Seconds', labelHidden: true, unit: 's', value: '10' },
+})
+
+/** Mock 151: it keeps its value. */
+export const NotAvailable = meta.story({
+  name: 'Not available',
+  args: { label: 'Seconds', unit: 's', value: '10', disabled: true },
+})

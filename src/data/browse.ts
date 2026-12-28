@@ -9,11 +9,11 @@ import type { CardNumber } from '../components/Card/Card.tsx'
 import type { BrowseItem } from '../pages/Browse/BrowsePage.tsx'
 import { CLASS_PASSIVES } from './classPassives.ts'
 import { scoreWith, shortSpeedsText, speedMessage, type ScoredCombo } from './comboFigures.ts'
-import { parseSeq, type ComboInput } from './dpsMethod.ts'
+import type { ComboInput } from './dpsMethod.ts'
 import { givesText } from './format.ts'
 import { methodDataOf } from './gameMethod.ts'
-import { specFolder } from './gameSkills.ts'
-import { skillIcon } from './icons.ts'
+import { specFolder, specKey } from './gameSkills.ts'
+import { parseSeq, skillsOfSeq } from './seq.ts'
 import { loadedSkillInfo } from './skillInfo.ts'
 import { slotName } from './layoutEditing.ts'
 import { asDrawn } from './layoutSpacing.ts'
@@ -23,11 +23,10 @@ import { ADD_ONS } from './parameterTicks.ts'
 import { defaultParameters, type Parameters } from './parameters.ts'
 import {
   COMBO_SOURCES,
-  isResearched,
   LAYOUTS,
   SAVED_FOLDER,
   skillName,
-  sourceFor,
+  withFetched,
   type ComboSource,
   type Layout,
   type LayoutSlot,
@@ -39,13 +38,12 @@ import {
  * with no skill is hidden in game, so a card leaves it out.
  */
 function usedSlots(layout: Layout): MiniatureSlot[] {
-  // A skill number has its icon in its class's tooltip data, once fetched.
   const known = loadedSkillInfo(layout.class)
   return (['cd', 'qs'] as const).flatMap((kind) =>
     layout[kind].flatMap(({ slot, skill, dx, dy }) =>
       skill === null
         ? []
-        : [{ name: slotName(kind, slot), skill, icon: skillIcon(skill) ?? known?.[skill]?.iconUrl, dx, dy }],
+        : [{ name: slotName(kind, slot), skill, icon: known?.[skill]?.iconUrl, dx, dy }],
     ),
   )
 }
@@ -76,7 +74,7 @@ export function itemPath(kind: 'combo' | 'layout', id: string): string {
 
 /** Steps of a sequence. A wait (`~X`) belongs to its skill, X: not a step. */
 export function skillCount(seq: string): number {
-  return seq.split(/\s+/).filter((step) => step !== '' && step !== '~').length
+  return parseSeq(seq).length
 }
 
 /**
@@ -106,7 +104,7 @@ export function comboScore(
 function buffName(source: ComboSource, seq: string, code: string): string {
   const folder = specFolder(source)
   const effect = methodDataOf({ ...source, folder })
-    ?.source.effects(parseSeq(seq).map(({ skill }) => skill))
+    ?.source.effects(skillsOfSeq(seq))
     .find((one) => one.code === code)
   if (effect) return effect.name.charAt(0).toUpperCase() + effect.name.slice(1)
   const addOn = ADD_ONS.find(({ kind }) => kind === code)
@@ -160,16 +158,15 @@ export function comboNumbers(figures: {
 }
 
 /**
- * The classes with no combos.json among the ready-made layouts: the classes
- * whose tooltip data a page that shows them needs (`useSkillInfo`).
+ * The classes of the ready-made combos and layouts: those whose tooltip data
+ * a page that shows them needs (`useSkillInfo`).
  */
-export const NUMBER_CLASSES: readonly string[] = [
-  ...new Set(
-    LAYOUTS.layouts
-      .filter((one) => !isResearched(sourceFor(one.class, one.spec)))
-      .map((one) => one.class),
-  ),
+export const READY_MADE_CLASSES: readonly string[] = [
+  ...new Set([...COMBO_SOURCES, ...LAYOUTS.layouts].map((one) => one.class)),
 ]
+
+/** The classes and specs of the ready-made combos: a card's figures need their game-file data (`useGameSkills`). */
+export const READY_MADE_SPECS: readonly string[] = COMBO_SOURCES.map(specKey)
 
 /**
  * Every item Browse lists: combos and loops not set aside (`adopted` is not
@@ -187,7 +184,7 @@ export function browseItems(
   const { layouts, links } = layoutsFile
   const layoutById = new Map(layouts.map((layout) => [layout.id, layout]))
 
-  const combos = sources.flatMap((source) => {
+  const combos = sources.map(withFetched).flatMap((source) => {
     return source.file.combos
       .filter(
         (entry) =>

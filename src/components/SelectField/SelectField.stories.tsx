@@ -316,7 +316,7 @@ export const SearchNoMatch = meta.story({
   },
 })
 
-/** Mock 77, panel 7: a class only, as on Browse. "All classes" has no icon and keeps the room of one. */
+/** A class only, with no spec. "All classes" has no icon and keeps the room of one. */
 export const SearchClassOnly = meta.story({
   name: 'Search, class only',
   args: {

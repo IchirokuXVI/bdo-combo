@@ -12,21 +12,29 @@ import {
 } from './comboFigures.ts'
 import {
   FRAME_RATE,
+  MOVE_WAIT,
   scoreCombo,
   type ComboBreak,
   type ComboInput,
   type ComboResult,
+  type ComboWarning,
   type MethodData,
   type MethodOptions,
 } from './dpsMethod.ts'
 import type { Parameters } from './parameters.ts'
 import type { CombosFile } from './researchData.ts'
+import { parseSeq, toSeq, type SeqStep } from './seq.ts'
+
+export { toSeq }
 
 /** Seconds compared as `scoreCombo` compares them. */
 const EPSILON = 1e-9
 
-/** One step of the combo being built: a skill, and whether a wait comes before it. */
-export type BuildStep = { skill: string; wait: boolean }
+/**
+ * One step of the combo being built: a skill, whether a wait comes before
+ * it, and the hits it lands when the next skill cuts it short early.
+ */
+export type BuildStep = SeqStep
 
 /** The combo being built, as far as the rules need it. */
 export type Building = {
@@ -36,32 +44,23 @@ export type Building = {
   waits: boolean
 }
 
-/** The steps as a `seq`: `~X` is a wait before X. */
-export function toSeq(steps: readonly BuildStep[]): string {
-  return steps.map(({ skill, wait }) => (wait ? `~${skill}` : skill)).join(' ')
-}
-
 /** The steps of a `seq`. */
-export function fromSeq(seq: string): BuildStep[] {
-  return seq
-    .split(/\s+/)
-    .filter((step) => step !== '' && step !== '~')
-    .map((step) => ({ skill: step.replace(/^~/, ''), wait: step.startsWith('~') }))
-}
+export const fromSeq: (seq: string) => BuildStep[] = parseSeq
 
 /** The combo being built as the method takes it. Its source is the user: timings are on. */
 export function comboOf(steps: readonly BuildStep[], loop: boolean): ComboInput {
   return { seq: toSeq(steps), kind: loop ? 'loop' : 'combo', source: 'user' }
 }
 
-/** The figures of the combo being built. Timings are on: it is the user's own. */
+/** The figures of the combo being built. Timings are on: it is the user's own. `comesOut`: as in `scoreCombo`. */
 export function scoreBuilding(
   steps: readonly BuildStep[],
   loop: boolean,
   data: MethodData,
   options: MethodOptions = {},
+  comesOut?: (skill: string) => boolean,
 ): ComboResult {
-  return scoreCombo(comboOf(steps, loop), data, { ...options, timings: true })
+  return scoreCombo(comboOf(steps, loop), data, { ...options, timings: true }, comesOut)
 }
 
 /**
@@ -97,6 +96,10 @@ export function buildingOptions(
   return scored ? { ...options, usedAttackSpeed: scored.speed } : options
 }
 
+/** Whether steps of a combo turn grey: those after a break, but not a last skill that only cannot end it. */
+export const hasGrey = ({ break: broken }: ComboResult, count: number) =>
+  broken !== undefined && !(broken.kind === 'last' && broken.step === count)
+
 /** Why a combo cannot be saved (app-screens.md, "Save combo not available"). */
 export type SaveProblem = 'empty' | 'grey' | 'loop'
 
@@ -130,16 +133,19 @@ function later(a: ComboResult, b: ComboResult): boolean {
   return a.break !== undefined && b.break.step > a.break.step
 }
 
-/** Whether `b` is at least as good as `a`: it breaks no earlier, and a loop that restarts still does. */
+/** Whether `b` is at least as good as `a`: it breaks no earlier, warns of no more, and a loop that restarts still does. */
 function noWorse(a: ComboResult, b: ComboResult): boolean {
   if (b.break && (!a.break || b.break.step < a.break.step)) return false
+  if (b.warnings.length > a.warnings.length) return false
   return !(b.loopProblem && !a.loopProblem)
 }
 
 /**
  * With "Allow waits" on, after each change but "Remove a wait": a wait
  * before every step a wait fixes, from the first step to the last, and a
- * wait of 0 s that fixes nothing taken away.
+ * wait of 0 s that fixes nothing taken away. A loop can also need one only
+ * because a later pass is faster than the first; those are written only
+ * when the loop then holds.
  */
 export function placeWaits(
   steps: readonly BuildStep[],
@@ -159,18 +165,24 @@ export function placeWaits(
     result = triedResult
   }
   if (loop && !result.break && result.loopProblem) {
-    const at = result.loopProblem.step - 1
-    if (!current[at].wait) {
-      const tried = current.map((step, i) => (i === at ? { ...step, wait: true } : step))
-      const triedResult = scoreBuilding(tried, loop, data, options)
-      if (!triedResult.loopProblem && !triedResult.break) {
-        current = tried
-        result = triedResult
-      }
+    // One wait can uncover the next step that is not ready, in this pass or a later one.
+    let tried = current
+    let triedResult = result
+    while (triedResult.loopProblem && !triedResult.break) {
+      const at = triedResult.loopProblem.step - 1
+      if (tried[at].wait) break
+      tried = tried.map((step, i) => (i === at ? { ...step, wait: true } : step))
+      triedResult = scoreBuilding(tried, loop, data, options)
+    }
+    if (!triedResult.loopProblem && !triedResult.break) {
+      current = tried
+      result = triedResult
     }
   }
   for (let i = 0; i < current.length; i++) {
-    if (!current[i].wait || (result.steps[i].wait ?? 0) > EPSILON) continue
+    // One that begins out of a step or a run waits that long with no wait written.
+    const own = data.source.begins(current[i].skill) === 'moving' ? MOVE_WAIT : 0
+    if (!current[i].wait || (result.steps[i].wait ?? 0) > own + EPSILON) continue
     const tried = current.map((step, n) => (n === i ? { ...step, wait: false } : step))
     const triedResult = scoreBuilding(tried, loop, data, options)
     if (noWorse(result, triedResult)) {
@@ -187,14 +199,77 @@ export function addSkills(steps: readonly BuildStep[], skills: readonly string[]
 }
 
 /**
- * Move the skill at `from` to `to` (Earlier, Later, or a drop). A wait
+ * Add the steps of a suggestion or a part of one. `leaves`: the hits the
+ * last step so far lands before them, when they cut it short early.
+ */
+export function addSequence(
+  steps: readonly BuildStep[],
+  { steps: added, leaves }: Sequence,
+): BuildStep[] {
+  const last = steps.at(-1)
+  if (!last || added.length === 0) return [...steps, ...added]
+  const { hits: _hits, ...whole } = last
+  return [...steps.slice(0, -1), leaves === undefined ? whole : { ...whole, hits: leaves }, ...added]
+}
+
+/** Steps to add to a combo, and the hits the step before them lands, when that is left early. */
+export type Sequence = { steps: readonly BuildStep[]; leaves?: number }
+
+/**
+ * Each step left early goes back to all its hits when the step after it does
+ * not allow its number, or there is none (decision 0067, point 6). A step
+ * with no time is left out, as the method does.
+ */
+export function keepHits(steps: readonly BuildStep[], loop: boolean, data: MethodData): BuildStep[] {
+  if (steps.every(({ hits }) => hits === undefined)) return [...steps]
+  const { source } = data
+  const timed = steps.flatMap(({ skill }, at) => (source.hasTime(skill) ? [at] : []))
+  const kept = [...steps]
+  let from: string | undefined
+  for (const [n, at] of timed.entries()) {
+    const step = steps[at]
+    const next = steps[timed[n + 1] ?? (loop ? timed[0] : -1)]
+    const { hits, ...whole } = step
+    const allowed =
+      hits !== undefined &&
+      next !== undefined &&
+      !next.wait &&
+      source.leaves(step.skill, from, next.skill).includes(hits)
+    if (hits !== undefined && !allowed) kept[at] = whole
+    from = next && !next.wait ? source.before(step.skill, from, next.skill, hits)?.into : undefined
+  }
+  return kept
+}
+
+/**
+ * Set the hits a step lands before the next skill cuts it short. None: all
+ * it can land before that skill.
+ */
+export function setHits(
+  steps: readonly BuildStep[],
+  at: number,
+  hits: number | undefined,
+): BuildStep[] {
+  return steps.map((step, i) => {
+    if (i !== at) return step
+    const { hits: _hits, ...whole } = step
+    return hits === undefined ? whole : { ...whole, hits }
+  })
+}
+
+/**
+ * Move the skill at `from` to `to` (a drop, or an arrow key). A wait
  * stays where it was: it belongs to the place, not to the skill.
  */
 export function moveSkill(steps: readonly BuildStep[], from: number, to: number): BuildStep[] {
-  const skills = steps.map(({ skill }) => skill)
-  const [moved] = skills.splice(from, 1)
-  skills.splice(to, 0, moved)
-  return steps.map(({ wait }, i) => ({ skill: skills[i], wait }))
+  const moved = [...steps]
+  moved.splice(to, 0, ...moved.splice(from, 1))
+  return moved.map((step, i) => ({ ...step, wait: steps[i].wait }))
+}
+
+/** Put a copy of a skill right after it, with the hits it is set to. A wait before it is not copied. */
+export function cloneSkill(steps: readonly BuildStep[], at: number): BuildStep[] {
+  return [...steps.slice(0, at + 1), { ...steps[at], wait: false }, ...steps.slice(at + 1)]
 }
 
 /** Remove a skill; the wait before it goes too. */
@@ -209,7 +284,7 @@ export function removeWait(steps: readonly BuildStep[], at: number): BuildStep[]
 
 /** Turn "Allow waits" off: every wait goes. */
 export function withoutWaits(steps: readonly BuildStep[]): BuildStep[] {
-  return steps.map(({ skill }) => ({ skill, wait: false }))
+  return steps.map((step) => ({ ...step, wait: false }))
 }
 
 /** A string or a single skill of the lists. */
@@ -225,7 +300,9 @@ export type Pick = {
 export type PickRow = Pick & {
   /** Why it cannot be added; none when it can. */
   reason?: ComboBreak
-  /** Seconds of waits it would add, with waits on; none when it adds none. */
+  /** Set when it can be added, but the game may not let it come out. */
+  warning?: ComboWarning
+  /** Seconds of waits it would add; none when it adds none. */
   wait?: number
   /** Its time, seconds; none: "No timings". */
   seconds?: number
@@ -292,11 +369,13 @@ export function pickRow(
   // A last skill that cannot end a combo is grey only until a skill follows.
   if (broken && broken.step > before && !(broken.kind === 'last' && broken.step === steps.length)) {
     row.reason = broken
-  } else if (building.waits) {
+  } else {
+    row.warning = result.warnings.find(({ step }) => step > before)
+    // The first step of a loop holds the wait of its restart, which no row speaks of unless it is written.
     const added = result.steps.slice(before).reduce((sum, step, i) => {
-      return steps[before + i].wait ? sum + (step.wait ?? 0) : sum
+      return before + i > 0 || steps[i].wait ? sum + (step.wait ?? 0) : sum
     }, 0)
-    if (steps.slice(before).some(({ wait }) => wait)) row.wait = added
+    if (added > EPSILON || steps.slice(before).some(({ wait }) => wait)) row.wait = added
   }
 
   if (pick.kind === 'string') {
@@ -340,6 +419,26 @@ export function breakText(broken: ComboBreak, nameOf: (code: string) => string):
       return `${name} cannot be the last skill`
     case 'cooldown':
       return `${name}: ready in ${(broken.ready ?? 0).toFixed(1)} s`
+    case 'form':
+      return `${name} needs ${broken.form ?? ''}`
+  }
+}
+
+/** The words of a step the game may not let come out (dps-method.md, "What can start a combo"). */
+export function warningText(warning: ComboWarning, nameOf: (code: string) => string): string {
+  const name = nameOf(warning.skill)
+  const by = nameOf(warning.by ?? '')
+  switch (warning.kind) {
+    case 'first':
+      return `${name} cannot be the first skill`
+    case 'after-wait':
+      return `${name} cannot start after a wait`
+    case 'needs':
+      return `${name} needs ${by} before it`
+    case 'keys':
+      return warning.before === undefined
+        ? `${name} cannot start here, because ${by} has the same keys and comes out first`
+        : `${name} cannot follow ${nameOf(warning.before)}, because ${by} has the same keys and comes out first`
   }
 }
 

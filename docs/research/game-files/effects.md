@@ -26,6 +26,19 @@ A skill can be used during its cooldown when its record says so; then
 `COOLTIME_DAM()` reads "Damage reduced during cooldown". The size of that
 reduction is not in the text.
 
+Nor is it in the other files we extracted (looked for on 2026-12-26, client
+3561). An attack on cooldown differs from the normal one by the number of its
+damage line: for 4752 Prime: Rising Storm that is the only difference that
+matters (line 2 for line 1). No table with the damage of each line was found:
+the normal percentages are only in the tooltip's text (`DAM_ATT_2(5570,3);`),
+and the lines for cooldown have no text. The fields of the records of 4752 and
+4758 that we do not name hold no such ratio either. The ratio differs by skill
+(34%, 42% and 60% were measured, see
+[Musa Succession](../musa-succession/mechanics.md)), so it has to be measured
+in the game or taken from a player's sheet.
+
+Frame Atlas (S28, build of 2026-09-13, read 2026-12-26) does not have it either. Its builder marks a use inside the cooldown as a problem and still counts the full tooltip damage: Prime: Blooming, Dragon Bite, Prime: Blooming gives 24 466% both times, where the owner measured 42% for the second. The same for Prime: Gale, Prime: Rising Storm and Rising Storm: Blaze.
+
 Stacking: buffs with the same `group` share one place and the higher `level`
 stays. This is the program's reading of the fields; it was not tested in game.
 
@@ -221,6 +234,10 @@ which of them count for one enemy (client 3554):
   has 17, and its tooltip says it "prioritizes and targets max 17 targets". One is taken to
   reach one enemy. This is the weaker rule: Absolute: Atomagia and Thundercall allow
   several hits on one enemy.
+
+Since 2026-12-26 every skill with `extra` attacks in a start counts them as nothing for one enemy, also
+where each line of the tooltip is met: Prime: Multiple Magic Arrows (Witch, 4978) fires 9 arrows, 7 of them extra, and does
+10410% x2, 20820%, as the community sheet has it.
 
 What an extra attack is for is not in the files. The rule was made from the tooltips and
 then predicted Sage's Thunder, 2 of 7, before it was tested in the game: 2. Multiple Magic Arrows, also 2 of 7, was tested too: 2. One skill does

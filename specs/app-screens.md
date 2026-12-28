@@ -1,7 +1,7 @@
 # App screens
 
 Status: accepted
-Last updated: 2026-12-25
+Last updated: 2026-12-26
 
 What each screen holds. The rules come from decisions
 [0010](decisions/0010-local-app-with-shipped-content.md) to
@@ -20,12 +20,12 @@ screen needs. Where a mock and a decision disagree, the decision wins.
 
 | Screen | Holds | Decision |
 |---|---|---|
-| Browse (landing page) | Cards of combos and layouts; class filter, loops-only filter, order by DPS or duration; save button; full screen of a layout | 0011, 0012, 0054 |
+| Browse (landing page) | Cards of the combos and layouts of one class; Class field in the header, loops-only filter, order by DPS or duration; save button; full screen of a layout | 0011, 0012, 0054, 0069 |
 | Combo and layout page | Layout or placeholder, showing every slot and able to zoom and move, its controls and menu; Combo tab and Layout tab; quickslot keys; building a layout; opening the combo in the builder | 0013, 0014, 0015, 0020, 0030, 0037 |
 | Layout on the full screen | The layout and the play controls; the only way to see it on a phone. Also opened from a layout's card, with no play controls | 0013, 0017, 0054 |
-| Library (saved items) | Everything the user saved; filter by class and character; apply layout; create a new layout or combo; the state of the copy in the game's folder; Characters and Backups; the layouts saved in the game | 0012, 0032, 0033, 0034, 0054 |
-| Combo builder | Build a combo or edit an existing one, for any class; Combo tab and Parameters tab | 0013, 0016, 0039, 0040, 0053, 0058, 0059, 0060 |
-| Skills | Every skill of a class: damage, effects, frames, cancels, pieces and buffs, with the values we changed marked; and a page with all our changes. See "Skills" | 0047, 0048, 0049, 0056 |
+| Library (saved items) | What the user saved for one class; Class field in the header, filter by character; apply layout; create a new layout or combo; the state of the copy in the game's folder; Characters and Backups; the layouts saved in the game | 0012, 0032, 0033, 0034, 0054, 0069 |
+| Combo builder | Build a combo or edit an existing one, for any class; Combo, Parameters and Generator tabs; suggestions of what to add next; whole combos made from a few settings | 0013, 0016, 0039, 0040, 0053, 0058, 0059, 0060, 0064, 0066 |
+| Skills | Every skill of a class: damage, effects, frames, cancels, pieces and buffs, with the values we changed marked; and a page with every value that is not from the game's files. See "Skills" | 0047, 0048, 0049, 0056, 0078 |
 
 | Dialog | Asks |
 |---|---|
@@ -59,7 +59,7 @@ and its link say "Saved", its address stays `#/library`.
 
 | Detail | Rule |
 |---|---|
-| The app's name | opens Browse, with no filter. Asked for by the owner on 2026-12-25 |
+| The app's name | opens Browse, with no filter, on the class shown last. Asked for by the owner on 2026-12-25 |
 | Number of saved items | on the link: "Saved (4)", and "Saved" when there are none. Not on "Library" |
 | Parameters | its address is `#/builder/parameters`, the Parameters tab of the combo builder. The tab and the navbar's link open the same address; changing tab keeps the combo and Undo |
 | Opening a menu | with a mouse, by pointing at the name; with the keyboard, when the focus reaches the name. On a phone, and with a finger on any screen, a tap on the name opens the menu and does not leave the page; a second tap closes it |
@@ -67,8 +67,9 @@ and its link say "Saved", its address stays `#/library`.
 | A mouse in a window as narrow as a phone | a click on the name opens the menu, as a tap does; pointing at it does not. Agent, 2026-12-24, from the build |
 | Way back from a saved item | "Back to Saved". "Save to Library" and the other texts keep "Library": Saved is in it |
 | Current section, combo pages | a ready-made combo or layout: Library, with Browse marked in the menu. A saved one: Library, with Saved marked |
-| Current section, "Our changes" | Skills. The page opens from the button on Skills, not from the navbar |
-| Combo and Parameters | also tabs inside the combo builder |
+| Current section, "Other sources" | Skills. The page opens from the button on Skills, not from the navbar |
+| Generator | its address is `#/builder/generator`, the Generator tab of the combo builder, as Parameters |
+| Combo, Parameters and Generator | also tabs inside the combo builder |
 
 ## Spacing and the grid
 
@@ -152,31 +153,33 @@ Also from building it (agent, 2026-12-19):
 From [decision 0027](decisions/0027-combos-and-layouts-without-skill-data.md),
 point 1, and
 [decision 0042](decisions/0042-skills-in-a-layout-of-any-class.md), which
-the owner accepted on 2026-12-22. A class with no research is one with no `combos.json`, such as
-"Kunoichi, Awakening" or "Ninja, Awakening". The window is the one of mocks
-30 and 33; no mock draws it for such a class.
+the owner accepted on 2026-12-22. Since
+[decision 0071](decisions/0071-ninja-from-the-game-files.md) (`proposed`) these are the
+rules for every class and spec, Succession Ninja too. The window is the one of
+mocks 30 and 33.
 
 | Detail | Rule |
 |---|---|
 | Which skills the window lists | those the combo builder lists for the class and spec ("Which skills a class and spec has"): one row for each skill of `skill-classes.json`, in the builder's order |
 | A row | the skill's name, with its icon, and the slots it is already in. A skill with no tooltip data ([research-data-files.md](research-data-files.md), "skill-tooltips.json") has its number where the icon would be. The search matches the name |
-| What the slot saves | the skill number, as text ([saved-data.md](saved-data.md)). A layout holds only codes or only numbers, never both |
+| What the slot saves | the skill number, as text ([saved-data.md](saved-data.md)). A layout with the codes the app once had for Succession Ninja is converted as it is read |
+| A cooldown slot | every skill of the class, also one with no cooldown. The game's own window does not list those, but written into the game's files some of them do show (the owner's tests; which ones is `unverified`), so none is left out (owner, 2026-12-28) |
 | A quick slot | only the skills whose tooltip says they can go in a quick slot, with "Only skills that work from a quick slot are listed." (`proposed` [decision 0044](decisions/0044-tooltip-data-for-every-class.md), point 10). A skill with no tooltip data is listed too, and the line then says "Choose the skill this slot shows. The app does not know which of these the game allows in a quick slot." So it is until the tooltips are read, and for a class with none |
 | A class with no skill in the table | "No skills for this class yet.", and no line about quick slots |
 | Until the table is read | "Reading the skills of this class", with no search field and no line about quick slots |
 | The table could not be read | in place of the list: "The skills of this class could not be read." with "Check your connection, then try again. If it keeps failing, reload the page." and the button "Try again", which reads it again; while it does, "Reading the skills of this class". The slots keep showing their numbers. A read that failed is not kept, so opening the page again also tries again |
-| What a slot shows | the name from `skill-classes.json`, wherever a skill's name shows: the list of slots, the box beside a slot, every message, the windows of a slot and what screen readers hear of the picture. With no name in the table, the number. The picture, the cards and the full screen draw the skill's icon, and the number where a skill has none. The input and the cooldown are the tooltip's (`skill-tooltips.json`: `input`, `cooldown`), shown where a skill with research shows its own; none for a skill with no tooltip data |
-| What screen readers hear of a slot with no icon | the code or number that is drawn, after the slot's name: "C1, 2124, Sah Spree of Sonan IV", and "C19, BO, Boss Slaughter" for a skill with research whose icon is missing. On a button the name so holds what is drawn on it. Not said again when the number is all there is: "C1, 2124". The same in the list of slots, where such a skill has its number as its name and an empty box beside it, so the number is there once |
+| What a slot shows | the name from `skill-classes.json`, wherever a skill's name shows: the list of slots, the box beside a slot, every message, the windows of a slot and what screen readers hear of the picture. With no name in the table, the number. The picture, the cards and the full screen draw the skill's icon, and the number where a skill has none. The input and the cooldown are the tooltip's (`skill-tooltips.json`: `input`, `cooldown`), none for a skill with no tooltip data |
+| What screen readers hear of a slot with no icon | the number that is drawn, after the slot's name: "C1, 2124, Sah Spree of Sonan IV". On a button the name so holds what is drawn on it. Not said again when the number is all there is: "C1, 2124". The same in the list of slots, where such a skill has its number as its name and an empty box beside it, so the number is there once |
 | The same skill in two cooldown slots | found by the number: "Sah Spree of Sonan IV is in cooldown slots C1 and C2." The Library's card names it too |
 | Step of a combo and slot of a layout | a step lights the first slot that holds the same number |
 | Applying such a layout | the number is written as it is ([applying-a-layout.md](applying-a-layout.md), "The number of a skill") |
-| When the table is read | for the page of a saved item of such a class, and for the Library when it has a layout of such a class with the same skill in two cooldown slots. Never with every page |
+| When the table is read | for the combo builder, for the page of a combo or a layout, and for the Library when it has a layout with the same skill in two cooldown slots. Never with every page |
 
 Worked example, from `skill-classes.json` read on 2026-12-20. In a layout of
 "Ninja, Awakening", searching "black moonlight" finds one row, "Absolute:
 Black Moonlight", and choosing it saves `"3121"` in the slot. In a layout of
-"Ninja, Succession" the same search finds "Black Moonlight" and saves `BM`:
-that class has a `combos.json`.
+"Ninja, Succession" the same search finds "Prime: Black Moonlight III" and
+saves `"4704"`.
 
 ## Screenshots to take
 
@@ -262,7 +265,7 @@ can still change.
 | The arrow keys move the selected slot, one grid line for each press ([decision 0035](decisions/0035-arrow-keys-move-a-slot.md)) | layout editing |
 | The layout options have a switch that shows a text on each skill of the picture: what to press for it, or the user's own note. Owner, 2026-12-19 | layout options, layout view |
 | While the layout is unlocked, the user can choose which input a skill shows, or write any note in its place; it does not have to be a keybind. The text is set for the skill, not the slot: a skill in two cooldown slots shows the same text in both. Owner, 2026-12-19 | layout editing |
-| The text of a skill in a cooldown slot, on the picture and in the list of slots, is the first of these that exists: what the layout sets (its `inputs`), how the skill is pressed in the combo shown (the link's `inputs`), its usual input (`input` in `skills.json`), as if no skill came before it. What the layout sets shows with every combo. An input is drawn short, "S+LMB" and "SFT+E", and saved long; the user's own note is drawn as written ([decision 0051](decisions/0051-full-screen-fills-the-window-and-short-inputs.md), points 2 and 3). Applying the layout writes them into the game as drawn ([decision 0052](decisions/0052-apply-writes-short-inputs.md)) | layout view, Layout tab |
+| The text of a skill in a cooldown slot, on the picture and in the list of slots, is the first of these that exists: what the layout sets (its `inputs`), how the skill is pressed in the combo shown (the link's `inputs`), its usual input (the tooltip's, or ours over it: `input` in [research-data-files.md](research-data-files.md), "combos.json"), as if no skill came before it. What the layout sets shows with every combo. An input is drawn short, "S+LMB" and "SFT+E", and saved long; the user's own note is drawn as written ([decision 0051](decisions/0051-full-screen-fills-the-window-and-short-inputs.md), points 2 and 3). Applying the layout writes them into the game as drawn ([decision 0052](decisions/0052-apply-writes-short-inputs.md)) | layout view, Layout tab |
 | The switch is "Show skill inputs", under View grid, and on the full screen's bar left of "Show the whole screen". Off at the start, works while locked, not saved. Turning it on sets Rows to 25% when it is lower; turning it off puts Rows back, unless the user changed Rows in between. "Use text" in "Text for <skill>" turns it on the same way ([decision 0046](decisions/0046-whole-screen-view-and-texts-at-every-zoom.md), point 6). Owner, 2026-12-20, mock 53, and 2026-12-22 | layout options, full screen |
 | The texts look as close to the game's as they can: one line centred under the icon, in the game's size and place (`docs/research/ui-file/format.md`, "Input guide"), growing and shrinking with the picture. A text is never cut or wrapped; it may cover other texts, and it is under the icons and names of the slots it reaches, as in the game: there the icons of a row cover the texts of the row above. With rows at 25% a text is clear of the next icon; at 20% they touch. Owner, 2026-12-20 and 2026-12-22 | layout view |
 | A slot's name is at the bottom centre of its slot, with the texts on or off: the text starts under it, so its own text never covers it. It grows and shrinks with the picture, 12 px on the 50 px slot at UI scale 1.00, and so does the "2x" of a skill in several slots ([decision 0051](decisions/0051-full-screen-fills-the-window-and-short-inputs.md), point 4). Owner asked for the top or the bottom, 2026-12-20; bottom centre: agent | layout view |
@@ -277,8 +280,12 @@ can still change.
 | "Order by" is one field (the design standard's Field) offering DPS and Duration. Each option starts with an arrow icon for the order now: down for highest or longest first, up for the other way; screen readers hear it in words ("DPS, highest first"). Choosing the option already chosen turns the order round; choosing the other keeps the direction. It starts on DPS, highest first. Owner, 2026-12-18 | Browse |
 | A combo with no DPS or no duration is ordered as if that figure were 0: last with the highest first, first when the order is turned round. Owner, 2026-12-18 | Browse |
 | A combo with times and no damage shows its duration and no DPS. A community combo (B1 to B4) has its timings off for now, so it counts as a combo with no times. A combo with damage and no times shows the number of skills on its card; its own page shows its total damage and the share of each skill ([dps-method.md](dps-method.md), "What is shown when data is missing"). Owner, 2026-12-18 | Browse, combo page |
-| The Class field lists every class of the game ([classes.md](../docs/research/classes.md)), not only the classes with content | Browse |
-| Every Class field has the search field of the design standard's Field ("Search classes") and the class's icon before each name ([classes.md](../docs/research/classes.md), "Class icons"); "All classes" has no icon and stays first. Owner, 2026-12-22, mocks 76 and 77 | Browse, Library, Characters, New layout, combo builder |
+| The Class field is in the page header, under the title line, with what the page holds in quiet text at its right; on a phone both are in the panel of the header, the text under the field. It lists every class of the game with its specs ([classes.md](../docs/research/classes.md)), not only those with content. Owner, 2026-12-26 | Browse, Library |
+| The page shows the combos and layouts of that class and spec only. Browse and the Library share it: it is in the address (`class=Ninja&spec=Succession`), else it is the one either of them showed last in this browser, else "Ninja, Succession". An address with no spec opens the first spec of the class. Agent, 2026-12-26 | Browse, Library |
+| A class with nothing on Browse: "No combos for Warrior, Succession yet" (or "loops", "layouts"), then "So far there are only combos for Succession Ninja.". "Clear filters" shows only while Loops only is on, and keeps the class. Mock 12. Agent, 2026-12-26 | Browse |
+| A class with nothing saved, while others have something: "Nothing saved for Warrior, Succession yet", "You have saved items for Succession Ninja.", and Go to Browse (mock 159). With nothing saved at all: mock 14. Agent, 2026-12-26 | Library |
+| The Character field lists the characters of the class shown. Another class sets it back to "All characters"; another spec of the same class keeps it. "Clear filters" keeps the class. Agent, 2026-12-26 | Library |
+| Every Class field has the search field of the design standard's Field ("Search classes") and the class's icon before each name ([classes.md](../docs/research/classes.md), "Class icons"). No list has "All classes" ([decision 0069](decisions/0069-one-class-at-a-time.md)). Owner, 2026-12-22, mocks 76 and 77 | Browse, Library, Skills, Characters, New layout, combo builder |
 | The Browse filters are kept in the address, so Back and a reload keep them ([decision 0029](decisions/0029-react-router-with-hash-addresses.md)) | Browse |
 | The page's addresses: `#/combo/ninja-succession/C1` for a combo, `#/layout/ninja-succession:c1` for a layout; `?tab=layout` keeps the tab, so Back and a reload keep it. An unknown combo or layout goes to Browse. Owner, 2026-12-18 | combo page |
 | A combo's page starts with the layout on its card, a layout's page with the combo of its first link ([saved-data.md](saved-data.md), "Which link comes first"; in `layouts.json`, the order of the file). Picking another is Change layout or Change combo. Owner, 2026-12-18 | combo page |
@@ -292,13 +299,13 @@ can still change.
 | Full screen is a view over the whole window inside the app, closed with Close or Escape, not the browser's full screen mode. The layout takes all the room above the bar, whatever its shape, with no scroll ([decision 0051](decisions/0051-full-screen-fills-the-window-and-short-inputs.md), point 1). Owner, 2026-12-18 and 2026-12-23 | full screen |
 | Share is "not available" until it is built. Owner, 2026-12-18. "Open in combo builder" shows where the page has a combo, on a combo's page and on a layout's: a layout with no combo has no such button, as mock 36 | combo page |
 | A combo with a time for some of its skills says so under its figures: "2 skills have no timings. They add no time and no damage." ([dps-method.md](dps-method.md), "What is shown when data is missing") | Combo tab |
-| A combo or a layout of skill numbers (a class with no research) shows each skill by its name in `skill-classes.json`, which is loaded only when it is needed ("Skills in a layout of a class with no research", "When the table is read"). Until it is loaded, and for a number it does not have, the number shows ([decision 0027](decisions/0027-combos-and-layouts-without-skill-data.md)). The rest is in "Skills in a layout of a class with no research" | page of a saved item |
+| A combo or a layout shows each skill by its name in `skill-classes.json`, which is loaded only when it is needed ("Skills in a layout of a class with no research", "When the table is read"). Until it is loaded, and for a number it does not have, the number shows ([decision 0027](decisions/0027-combos-and-layouts-without-skill-data.md)). The rest is in "Skills in a layout of a class with no research" | page of a saved item |
 | A loop saved from the combo builder is scored as any loop of our own ([dps-method.md](dps-method.md), "Window"), so its page, and its card in Change combo, show its DPS and duration. B3 and B4 keep their timings off | combo page, Change combo |
 | The number on a used icon is its cooldown's seconds left, rounded up. Mock 2 at 2.40 s: Beheading the Dead started at 0.00 s with a 10 s cooldown, 7.60 s left, shows 8; Shuriken Malice started at 0.24 s with 4 s, 1.84 s left, shows 2 | layout view |
 | The change after each step's "Combo DPS so far" is `so_far(n) / so_far(n − 1) − 1`, one decimal, with its sign; step 1 has none. C1, step 2: 111,413 / 147,230 − 1 = −24.3% ([dps-method.md](dps-method.md), "Worked examples") | Combo tab |
-| The Press column, and "press" beside Now, take the link's `inputs` first, then `input` from `skills.json`; `quick slot` is shown as "Quick slot". A note set in the layout never shows there | Combo tab, under the layout |
+| The Press column, and "press" beside Now, take the link's `inputs` first, then its usual input, as above; `quick slot` is shown as "Quick slot". A note set in the layout never shows there | Combo tab, under the layout |
 | The slot a step lights comes from the link's `steps`. With none, it is the first slot that holds the skill or the skill it is a part of (`BH1` is in the slot of `BH`). A step with no slot lights nothing | layout view |
-| A skill with no entry in `skills.json` shows its name only, with no input or cooldown ([decision 0027](decisions/0027-combos-and-layouts-without-skill-data.md)) | Layout tab |
+| A skill with no tooltip data shows its name only, with no input or cooldown ([decision 0027](decisions/0027-combos-and-layouts-without-skill-data.md)) | Layout tab |
 | A combo's page has the class line with no count of layouts ("Ninja, Succession. Combo"), as mock 2 | combo page |
 | The current step (amber icon, amber bar, marked row) is shown once playing has started: while playing, or after the position moved past 0 s. Now and Next always show. Agent, 2026-12-18, from the build | combo page, full screen |
 | The bar under a combo with no layout has only the play controls; a layout with no combo, only the layout's. Agent, 2026-12-18, from the build. The buttons at the right end of the bar do not move when the layout is unlocked or locked. Owner, 2026-12-23 | combo page |
@@ -306,9 +313,9 @@ can still change.
 | The view buttons are icon buttons, "Show the whole screen" (arrows out) then "Show every slot" (arrows in), left of Unlock, and left of Close on the full screen. "+N outside" sits in the layout view's top right corner. A view is at most 7680 px and at least 240 px of the screen wide. Agent, 2026-12-18, from the build | layout view, full screen |
 | The damage chart shows only when every step has a time and damage. With damage and no DPS, the steps table shows each step's share instead of the DPS so far, and the total is labelled "Total damage, without buffs" ([dps-method.md](dps-method.md)). Agent, 2026-12-18, from the build | Combo tab |
 | Back to Browse opens Browse with the filters it had last in this browser tab; a combo's address does not carry them. Agent, 2026-12-18, from the build | combo page |
-| A class has the specs Succession and Awakening, except Archer, Scholar, Deadeye, Wukong and Seraph (Ascension) and Shai (Talent, which decision 0005 does not name), from [classes.md](../docs/research/classes.md). The Class field of New layout starts on the class the Library is filtered by, else on "Ninja, Succession". Agent, 2026-12-19, from the build | New layout |
+| A class has the specs Succession and Awakening, except Archer, Scholar, Deadeye, Wukong and Seraph (Ascension) and Shai (Talent, which decision 0005 does not name), from [classes.md](../docs/research/classes.md). The Class field of New layout starts on the class and spec the Library shows. Agent, 2026-12-19, from the build | New layout |
 | With no character of the item's class to pick, the Save, Edit and New layout dialogs leave the question about characters out. With no character that has a record, the Library's Character field offers "All characters" only ("Characters" below). Agent, 2026-12-19, from the build | Save, Library |
-| The Library's address is `#/library?show=combos&class=Ninja&character=<id>`, with only what differs from All. Agent, 2026-12-19, from the build | Library |
+| The Library's address is `#/library?class=Ninja&spec=Succession&show=combos&character=<id>`, with only the filters that differ from All. Agent, 2026-12-19, from the build | Library |
 | "Apply layout" opens the Apply layout dialog for the item's layout; for a combo, the layout on its card. A combo with no layout says "No layout to apply" at the same width, "not available". The rest is in "Applying a layout" below | Library |
 | Remove says "Its layouts stay in the Library" ("Its combos" for a layout) when the item is linked to a saved one, else "Nothing else is removed". Agent, 2026-12-19, from the build | Library |
 | A change the browser refuses keeps its dialog open with "Not saved" and why: no room left, storage turned off, or the item removed in another tab. Agent, 2026-12-19, from the build | Save, Edit, New layout, Remove |
@@ -331,9 +338,9 @@ when data is missing".
 |---|---|
 | Class field | every class with its specs, as "Ninja, Succession", the same as in New layout. It starts on "Ninja, Succession". A combo opened from its page sets it |
 | Changing the class | empties the combo, after "Replace the combo you are building?" when it has changes that are not saved |
-| A class with no `skills.json` and a `game-skills.json` (every class and spec but Succession Ninja) | the whole page, as a class with a `skills.json`: figures, Checks, Buffs and "Allow waits", from the game's files ([dps-method.md](dps-method.md), "A class from the game's files"; decisions 0049 and 0057, `proposed`). The file of that class and spec is fetched when the builder shows it |
-| A class with neither, and one whose `game-skills.json` is not fetched yet or could not be | the same page, with less on it: the number of skills only. Buffs, Checks, "Allow waits" and the row "Timeline" stay, so changing the class does not make them come and go; Buffs has nothing to tick, and Checks only counts the skills ("3 skills have no timings. They add no time and no damage."), or says "Nothing to check yet" for an empty combo ([decision 0063](decisions/0063-builder-side-column-stays.md)). Loop still works: it only says what kind of combo it is. Nothing says that a fetch failed; the next page that needs the file fetches again |
-| A combo of a class with a `skills.json`, with skills and a time for none of them | the number of skills only, with Buffs, Checks, "Allow waits" and the row "Timeline" as in any combo (decision 0063). The same for a class from the game's files |
+| A class with a `game-skills.json` (every class and spec) | the whole page: figures, Checks, Buffs and "Allow waits", from the game's files ([dps-method.md](dps-method.md), "A class from the game's files"; decisions 0049 and 0057, `proposed`). The file of that class and spec is fetched when the builder shows it |
+| A class whose `game-skills.json` is not fetched yet or could not be | the same page, with less on it: the number of skills only. Buffs, Checks, "Allow waits" and the row "Timeline" stay, so changing the class does not make them come and go; Buffs has nothing to tick, and Checks only counts the skills ("3 skills have no timings. They add no time and no damage."), or says "Nothing to check yet" for an empty combo ([decision 0063](decisions/0063-builder-side-column-stays.md)). Loop still works: it only says what kind of combo it is. Nothing says that a fetch failed; the next page that needs the file fetches again |
+| A combo with skills and a time for none of them | the number of skills only, with Buffs, Checks, "Allow waits" and the row "Timeline" as in any combo (decision 0063) |
 
 ### Changing a combo
 
@@ -343,16 +350,22 @@ comes before it. A string is added as its skills; it is not kept as a string.
 | Change | Result |
 |---|---|
 | Add a string or a skill | at the end |
-| Earlier, Later, or a drop | the skill moves one place, or to where it is dropped. A wait before it does not move with it |
+| Drag a skill, or press the left or right arrow key on the selected one | the skill moves to where it is dropped, or one place. A wait before it does not move with it. On a touch screen only the selected skill is dragged; a swipe over another one scrolls ([decision 0075](decisions/0075-changing-the-selected-skill.md)) |
+| Clone | a copy of the selected skill right after it, with the same number of hits when the skill after it allows that, without the wait before it. The copy is then the selected one |
 | Remove a skill | the wait before it goes too |
 | Remove a wait | only that wait |
 | Turn "Allow waits" off | every wait goes |
 | Reset combo | every step and every wait goes; class, Loop, Allow waits, the buffs and the combo it was opened from stay: the user is still changing that combo. No question: Undo takes it back. "Not available" while the combo is empty |
+| Choose Hits in the bar of the selected skill, or drag the skill in the Timeline | it lands fewer or more of its hits before the next one (see "Timeline"); what comes after it starts sooner or later |
 | Undo | takes back the last change of this table, or turning Loop or Allow waits on or off, one per press. "Not available" when nothing is left to take back. No Redo. Kept while the page is open, not after a reload; a class change empties it |
 
 After each change except "Remove a wait", with "Allow waits" on: a wait is
 written before every step that a wait fixes, from the first step to the
-last, and a wait of 0 s that no longer fixes anything is taken away. After
+last, and a wait of 0 s that no longer fixes anything is taken away. A loop
+can need waits only because a later pass is faster than the first, its buffs
+being up already: those are written one after the other, and only when the
+loop then starts again on every pass
+([decision 0074](decisions/0074-generated-loops.md), point 4). After
 "Remove a wait" nothing is added, so the combo turns grey there until the
 next change.
 
@@ -377,8 +390,15 @@ method:
 | before a wait | never "cut short": it plays in full before the wait |
 | grey | the same, with the time it would take where it stands: "Takes 0.19 s" (mock 21). "Not counted." when it has no such time, as a skill that cannot be the last one |
 | no time | "No timings. It adds no time and no damage." |
-| of a class with no `combos.json`, known by its number | the text of the rows above when the class has its times from the game's files; until they are fetched, "No timings for this class yet. It adds no time and no damage." Then, when the skill has tooltip data, what its tooltip says, each part as printed, ended with a full stop when it has no end of its own: "Cooldown 20 s.", its damage lines, its protections, its effects, its PvP lines (`proposed` [decision 0044](decisions/0044-tooltip-data-for-every-class.md), point 9). Flash Bondage of Ninja Awakening (S04, read 2026-12-21): "… Cooldown 20 s. Attack damage 1794% x2. Invincible while concealed after Grapple …" |
+| any | the text of the rows above when the class has its times from the game's files; until they are fetched, "No timings for this class yet. It adds no time and no damage." Then, when the skill has tooltip data, what its tooltip says, each part as printed, ended with a full stop when it has no end of its own: "Cooldown 20 s.", its damage lines, its protections, its effects, its PvP lines (`proposed` [decision 0044](decisions/0044-tooltip-data-for-every-class.md), point 9). Flash Bondage of Ninja Awakening (S04, read 2026-12-21): "… Cooldown 20 s. Attack damage 1794% x2. Invincible while concealed after Grapple …" |
 | holds a loop's wait back to the start | ". Waits 6.8 s for the restart" after its text |
+
+The bar also has, at its left ([decision 0075](decisions/0075-changing-the-selected-skill.md)):
+
+| Part | Detail |
+|---|---|
+| Hits | a field with the number the skill lands, "2 of 4". Its list has the numbers the Timeline offers for the skill, those of its key held or pressed once more included, fewest first, each with the time the skill then takes, "0.44 s". With only one number, as for the last skill or one before a wait, the field is "not available". A dash when the skill has no hits or its file does not say when they land |
+| Clone, Remove | "not available" with nothing selected |
 
 While a skill is dragged, the bar shows that skill, selected or not, and
 Remove reads "Drop here to remove" (mock 20).
@@ -392,12 +412,18 @@ The first row of Checks, "timing", is there only when the combo breaks
 | breaks on a cooldown | "Shadow Slash is used again before it is ready." (mock 21) |
 | breaks on another check | the words of the break (dps-method.md, "Where a combo breaks") with a full stop: "Fox Claw cannot follow Shuriken Malice." |
 
+A row "Problem: skills" is there for each choice of which the combo has two or more
+skills, with a time or not
+([decision 0066](decisions/0066-skills-that-cannot-be-learned-together.md)):
+"Dominion Slash and Prophecy Blade cannot be learned together. Use only one of
+them." No skill turns grey, and the combo can be saved.
+
 "3 of 10 Skills counted" takes the steps counted from the DPS method: a
 skill with no time is not one of them.
 
 | Part | Detail |
 |---|---|
-| Header | Undo, Reset combo, Save combo; the Class field under the title, its label beside it. On a phone one panel: Class, then Undo and Reset combo side by side, then Save combo; the emblem is smaller, so the title stays on one line (mock 68) |
+| Header | Undo, Reset combo, Save combo; the Class field under the title, its label beside it. On a phone one panel: Class, then Undo and Reset combo side by side, then Save combo (mock 68) |
 | Save combo "not available" | while the combo is empty, has grey skills, or is a loop that cannot start again. No reason on the screen; screen readers hear it as the button's description: "Add a skill first.", "Some skills are not counted.", "The loop cannot start again." |
 | Search | "Search strings and skills"; "Search skills" for a class with no strings. A list with no match says "None has that name." |
 | Changing the class | "Replace the combo you are building?", "Changing the class to Kunoichi, Awakening empties it. Undo cannot bring it back.", Cancel and Change class |
@@ -435,12 +461,91 @@ passives for a class from the game's files. A row does not follow the attack
 speed the combo has where the skill would go; the selected step's "Takes"
 does.
 
+### Suggestions
+
+What to add next, on the Combo tab, between the combo and the lists. What is
+suggested, the styles and the excluded skills are in
+[decision 0064](decisions/0064-suggestions-and-the-combo-generator.md). Mocks
+144 to 146 and 152, approved by the owner on 2026-12-26. Built; the mocks stay
+until the owner accepts the build.
+
+| Part | Detail |
+|---|---|
+| Rows | up to 5. First the best over the next 4 s, or the rest of the sequence the user began; then the best right now, the one that renews the buff that ends first, and the next best. One that is two of these is there once, with both labels: "Best over the next 4 s, and best right now" |
+| A row | its icons and name; in bold why it is there; then facts of the score: "Renews the DP debuff and Melee AP +20", "Adds a wait of 1.4 s". With none of these, its input, or "4 skills" for a string. Then the icons of what follows |
+| An empty combo | the same rows, for what to start with: "Start with" in place of "Add next", "Best over the first 4 s" in place of "Best over the next 4 s" ([decision 0068](decisions/0068-suggestions-to-start-a-combo.md)) |
+| "Sequence" and "DPS" | how much longer the whole sequence makes the combo; the DPS of the combo at the end of the 4 s when the sequence is followed. On a phone only the DPS |
+| A press on a row | adds that skill or string only. The rest of its sequence is then first, "Next in the sequence you started", while its skills are added in order, from any list. Another change, or Undo, ends it |
+| Details of a row | each skill with its input and time, what the sequence adds, the DPS the combo then has (the figures the panel shows once it is added), "Add Fatal Blow", "Add all 4" (one change: one Undo takes it back) and "Do not suggest again" |
+| Opening the details | the pointer resting on the row but not on the button at its end, or a press of that button. Open already, they stay while the pointer crosses the button. Escape, a press outside, or the pointer or the focus leaving closes them; opened with the button, the pointer leaving does not. With no room at the right of the row, as on a phone, only the button opens them, under the row |
+| On a phone | the button at the end of a row is 56 px wide, its icon still 16, and the DPS is in one place in every row, at the right and at mid height |
+| Skills that cannot be learned together | a skill, string or sequence with one that the combo excludes is not listed at all, neither here nor under the excluded skills ([decision 0066](decisions/0066-skills-that-cannot-be-learned-together.md)). The same for one that a pick of the Generator tab leaves out |
+| Excluded skills | "1 excluded skill would be here" opens a list with the cooldown and DPS of each, "Add" and "Suggest again". No line when there is none. "Do not suggest again" on a string excludes that string, not its skills (agent, 2026-12-26) |
+| Height | the same with rows, while it works, and with a message in their place, so the lists under it stay in place ([decision 0063](decisions/0063-builder-side-column-stays.md), point 4). A box with a message is as high as the rows, where mock 146 has a lower one (agent, 2026-12-26) |
+| While it works | "Best right now" is there at once, in the second place; the first says "Looking 4 s ahead" |
+| Closed | "Up to 5 skills or strings to add next". It stays closed for every class |
+| Class from the game's files | "The times of this class are estimates from the game's files, so the order may be wrong." |
+
+| No rows because | Text |
+|---|---|
+| the combo is empty, and every skill with a time is excluded | "No skill to start with", "Every skill with a time is excluded." |
+| Loop is on | "Not available with Loop on", "A loop ends where it starts, and suggestions do not plan for that. Turn Loop off to see them." |
+| a skill is grey | "Fix the grey skills first", "Suggestions need the time at which the combo ends." |
+| two of its skills cannot be learned together | "Fix the skills of the combo first", then what Checks says: "Ghost Slash and Ghost Claw cannot be learned together. Use only one of them." ([decision 0068](decisions/0068-suggestions-to-start-a-combo.md)) |
+| nothing can follow | "No skill can follow Ghost Claw now", "Everything is on cooldown or excluded. Turn on Allow waits to see what comes next."; the last sentence only while it is off |
+| the class has no times | "No suggestions for this class yet", "Its skills have no times, so the app cannot tell what comes next." While its files are on their way: "Loading the skills of Kunoichi, Awakening" |
+| the search failed | "The suggestions could not be worked out", "Change the combo, or reload the page, to try again." |
+
+### Generator
+
+The third tab of the combo builder: up to 3 whole combos or loops from a few
+settings. How they are searched, the styles and the ends are in
+[decision 0064](decisions/0064-suggestions-and-the-combo-generator.md), loops in
+[0074](decisions/0074-generated-loops.md); the skills to learn in
+[0066](decisions/0066-skills-that-cannot-be-learned-together.md). Mocks 147 to
+151, 153 to 158 and 163 to 165, approved by the owner on 2026-12-26, and 169 to
+174 for loops, approved on 2026-12-27, and 179 to 182 for learned skills that change others, approved on 2026-12-28. Built; the mocks stay
+until the owner accepts the build. Parameters, buffs and "Allow waits" are those of the
+other tabs and are not asked again.
+
+| Part | Detail |
+|---|---|
+| Settings | one bar: Style (the same value as on the Combo tab; some classes have [an exception in one style](class-mechanics.md#exceptions-that-hold-in-one-style-only)), Start from, End the combo with its value beside it, and "Choose skills" with "2 excluded, 1 of 3 picked" under it |
+| Start from | "Nothing", or "Combo in the builder", whose steps stay as they are. It can be a loop too, whatever its own Loop switch says: a combo that ends begins without its wait back to the start. The second cannot be chosen while the combo is empty ("It is empty") or has grey skills ("It has grey skills") |
+| End the combo | "After a time" (30 s at most), "At a total damage" or "When a monster dies". The last two need the AP ("Set your AP in Parameters"). The monsters are those of the zone chosen in Parameters with a measured HP ([`monster-hp.json`](research-data-files.md)). Those that always come together are one choice, "Whole pack", the first of the list; bosses and others are apart, after it ([decision 0077](decisions/0077-whole-pack-in-the-generator.md); mock 149 is from before it). The combo ends once its damage reaches that HP, the toughest monster's or the average of a pack, plus 10%, and the help says so: "Nymphamare Castle. HP of the toughest plus 10%: about 2.64 million. From videos." With no measured HP, or in a zone whose blessing the app does not count, the choice says why it is not there |
+| A choice that cannot be used now | the first choice is used in its place, and the user's own is kept for when it can be (agent, 2026-12-26) |
+| Loop | a switch under the settings, off at first: loops are made. "The last skill leads back into the first." It is the generator's own, not the Loop switch of the Combo tab. While it is on, "End the combo" is "After a time", the other two say "A loop has no end", and the value is the longest pass, 40 s at most and 40 s at first: "The longest pass, waits included: at most 40 s." It is kept apart from the time of a combo, and the user's own end comes back when Loop is turned off |
+| A result that is a loop | is called a loop ("3 loops", "Loop 1"). Its figures are those the builder shows with Loop on: DPS of the repeating pass, then of the first pass, duration of the repeating pass, damage of one pass, skills a second, attack speed. The line under its icons also says how it waits: "Starts again without a wait.", "Waits 0.48 s before it starts again." or "Waits 0.60 s in all, 0.48 s of it before it starts again." |
+| Skills left early | a combo may leave a skill after some of its hits ([decision 0067](decisions/0067-leaving-a-skill-after-some-of-its-hits.md)); the step keeps that number in the builder until the skill after it does not allow it. Suggestions do the same |
+| Cancels before the first hit | a switch beside Loop, under it on a phone, off at first: combos may use a skill only for its buff and leave it with 0 hits ([decision 0067](decisions/0067-leaving-a-skill-after-some-of-its-hits.md), point 4). "Uses a skill only for its buff and leaves it at once. Hard to time in the game." It counts for the suggestions too. In Low APM it is off and cannot be used, "Low APM never uses them.", and the user's choice is kept for the other styles. Where a skill can only be left before its first hit, a combo may hold it so with the switch off too |
+| Messages | one place, always of the same height: what to expect, progress with Cancel, what was found, or what is wrong. The focus goes there when Generate combo or Cancel is pressed. On a phone it is under the button, with "See the combos" once there are some; the page never scrolls by itself |
+| Every result says | "The times are estimates, so a combo may not work in game as shown.", in one message with the DPS of the best one: every class has times from the game's files (agent, 2026-12-26: mock 151 has it apart) |
+| Results | three places of one size, there before the first search. Each has its figures, icons in order (one line, three on a phone, two for a loop; the rest is "+34"), the skills to learn, "Details" and "Use this combo". For Flow sequences and Low APM also about how much DPS it gives up against Most damage |
+| While it searches | the combos of the search before stay, dimmed, and cannot be pressed. The search goes on while another tab is open; leaving the builder or changing the class stops it |
+| Use this combo | puts its skills and waits in the builder, and turns the Loop switch of the Combo tab on for a loop and off for a combo; one Undo brings back the old skills and the old switch, so it asks nothing. The button is then "In the builder" while the builder has exactly those steps and that switch |
+| Figures of the results | those the builder would show now. When the parameters or buffs changed since the search, the message says that other combos may be better now (agent, 2026-12-26) |
+| Details | a window with the figures, the skills to learn, and every skill in order with its time and, when it is left early, its hits ("Shadow Slash, first hit"). A wait has a row of its own; the wait back to the start of a loop is the last, "Wait, then start again" |
+| Choose skills | a window that keeps its height. "Learn one of each": both skills of each choice side by side; a press picks one, a press on the picked one takes the pick back, "Clear picks" takes back all. "Excluded": the cooldown option, a search field, and each skill with a time, with a tick. A pick locks the other skill there. A skill that is ticked keeps its place until the window is opened again. On a phone the two are tabs of the window |
+| A learned skill that changes others | a skill that no combo uses, such as Agent's rounds, says what it changes: "Changes 4 skills: monster DP −25 for 10 s". One that is a form is in the first group, "Form", "The combo starts in it". A pick counts in the Combo tab too, and the window says so. With no pick the better one for each combo counts, here, in the builder, on cards and on pages; the window "Details" lists it with the skills to learn. A form with no pick is the one the skills of the combo need |
+| Save combo | an outlined button on this tab, of the same width: the main one is "Generate combo" |
+| Height | that of the page, the settings and the results is the same before, during and after a search ([decision 0063](decisions/0063-builder-side-column-stays.md)) |
+
+| No combos because | Text |
+|---|---|
+| the class has no times | "No combos for this class yet.", "Its skills have no times, so the app cannot tell what comes next." While its files are on their way: "Loading the skills of Kunoichi, Awakening." |
+| nothing is typed as the end | "Type a time.", "A generated combo lasts 30 s at most."; with Loop on "A pass of a loop lasts 40 s at most." |
+| none ends the way asked | the nearest one is shown, with what stopped it and what to change; never for a loop |
+| no loop, with Allow waits off | "No loop without waits found.", "Turn on Allow waits on the Combo tab, or exclude fewer skills." From the combo in the builder the end of this and of the next two is "or start from nothing." |
+| no loop, with Flow sequences | "No loop without waits found.", "Flow sequences never waits. Choose another style, or exclude fewer skills." |
+| no loop, with waits allowed | "No loop within 20 s found.", "Set a longer time, or exclude fewer skills." At 40 s only "Exclude fewer skills." or "Start from nothing." |
+| the combo in the builder is longer than the longest pass | "Your combo already lasts 12.4 s.", "Set a longer time, or start from nothing." |
+| the search failed | "The search stopped before it finished.", "Generate the combo again. Your settings are still here." |
+
 ### Which skills a class and spec has
 
 | The class has | Skills | A step is saved as |
 |---|---|---|
-| a `combos.json` (Succession Ninja) | every skill code of the file, in its order: the skills with a time, then the others | its code |
-| none | from `skill-classes.json`, one row for each skill, below. By name, with the icon and the input of its tooltip when the class has a `skill-tooltips.json` ([research-data-files.md](research-data-files.md)); with no icon otherwise. A skill that `ignored` of the class's `game-skills.json` names is not listed: the skill the game uses in its place (`use`) is, once (Hashashin Succession: Absolute: Hourglass of Death, 5493, for the removed 7152). A listed skill with no entry or no start in that file says "No timings" | its skill number, as text ([decision 0027](decisions/0027-combos-and-layouts-without-skill-data.md), point 3) |
+| every class and spec | from `skill-classes.json`, one row for each skill, below. By name, with the icon and the input of its tooltip when the class has a `skill-tooltips.json` ([research-data-files.md](research-data-files.md)); with no icon otherwise. A skill that `ignored` of the class's `game-skills.json` names is not listed: the skill the game uses in its place (`use`) is, once (Hashashin Succession: Absolute: Hourglass of Death, 5493, for the removed 7152). A skill with `part_of` in that file is not listed: the game plays it by itself with another one (Musa's Carver: Typhoon). A listed skill with no entry or no start in that file says "No timings" | its skill number, as text ([decision 0027](decisions/0027-combos-and-layouts-without-skill-data.md), point 3) |
 
 A skill is one name without its rank number and without `Prime:`,
 `Succession:` or `Absolute:` in front. Its row is the first version that
@@ -454,8 +559,7 @@ exists, at its highest rank
 | Ascension, Talent | as Awakening | none exist |
 
 Skills whose name starts with `Black Spirit:` are left out. A Prime with no
-base is a skill of its own, for Succession only. A combo holds only codes or
-only numbers, never both. A version whose base is an Awakening skill
+base is a skill of its own, for Succession only. A version whose base is an Awakening skill
 (Warrior's Prime: Solar Flare) is listed for Succession, and its base for
 Awakening. Worked example, Ninja, from `skill-classes.json` read on
 2026-12-20: Black Moonlight is 4704 (Prime: Black Moonlight III) for
@@ -466,18 +570,15 @@ Succession and 3121 (Absolute: Black Moonlight) for Awakening; Ninja Step is
 
 | Rule | Detail |
 |---|---|
-| Loop on | the last skill must be allowed before the first, and every cooldown met on every pass. With waits allowed, a wait back to the start is written on the first step that has a time |
+| Loop on | the last skill must be allowed before the first, and every cooldown met on every pass. With waits allowed, a wait back to the start is written on the first step that has a time, and one before each step that a later pass reaches too soon |
 | A loop that breaks at its restart | no skill turns grey. Checks says "Problem: loop" with the reason (a loop that can start again has no row, decision 0063); the figures are those of one pass; it cannot be saved while Loop is on |
 | "Already up when the combo starts" | "not available" while Loop is on |
 | "Buff damage bonus", "Already up" | kept with the combo being built, not saved with the combo. Cards and pages show the bonus on and nothing up |
 | "Buff damage bonus" off | no buff gives damage; attack speed still makes skills shorter ([dps-method.md](dps-method.md), "Buffs") |
-| A row of "Already up" | the buff's name from `skills.json`, and what it gives when the name does not say it: "Melee AP +20"; "DP debuff", "Monster DP −20". For a class from the game's files: one row for each buff the skills of the combo apply, named by what it gives ("All AP +20"; two that give the same for another length say it, "All AP +20 (30 s)"). An empty combo has no row |
+| A row of "Already up" | one row for each buff the skills of the combo apply, named by what it gives ("All AP +20"; two that give the same for another length say it, "All AP +20 (30 s)"). An empty combo has no row |
 
-Checks has one row for each effect of `skills.json` (for a class from the
-game's files: each effect that skills of the combo with a time apply). The
-rows are always there, met or not, also for an empty combo and for one whose
-skills have no times (decision 0063). An empty combo of a class from the
-game's files has no row to show, and says "Nothing to check yet", "Add a
+Checks has one row for each effect that skills of the combo with a time
+apply, met or not. An empty combo has no row to show, and says "Nothing to check yet", "Add a
 skill to see its timing and buffs." A row gives the longest time
 between two skills that apply it, counting the time from the start with the
 seconds left, and for a loop the time round the restart.
@@ -489,25 +590,52 @@ seconds left, and for a loop the time round the restart.
 | Problem | never applied, and not up at the start | "Never applied." |
 
 A buff that drops does not turn skills grey and does not stop Save. Checks
-also counts the links not seen in footage ("2 links were not seen in
-footage. Their times are estimates.") and the skills with no timings.
+also counts the skills with no timings.
 
-For a class from the game's files Checks has two more rows, after the
+Checks has these rows too, before the effects:
+
+| Row | When | Words |
+|---|---|---|
+| "Problem: timing", for a form | a skill that the form does not have | "Sundering Roar IV needs Dragonblood. Legacy leads into it." |
+| "Lower damage" | a skill does less than it could: one row for each skill and reason, with its steps. Not for a skill of the other form or with the other ammo, which is another way to play | "Step 4, Prime: Wheel of Wrath does 13,472%, not 29,020%: Spirit is not up." "Step 3, Prime: Roaring Tiger does its normal damage: 2 of 3 Martial Spirit Shards." "Step 6, Shock Relay does 60% of its damage: it is used on cooldown." |
+| "Learned skills" | a learned skill that changes others counts, or is the form the combo starts in | picked: "Counts Piercing Round, your pick in Skills of the generator.", "The combo starts in Sacramentum, your pick in Skills of the generator." Not picked: "Counts Piercing Round, the better one for this combo. Explosive Round does 1.6% less.", or "Piercing Round and Explosive Round do the same for this combo." |
+
+For a class from the game's files Checks has three more rows, after the
 effects, with no "OK" or "Problem":
 
 | Row | When | Words |
 |---|---|---|
 | "Estimated times" | once a skill of the combo has a time | "Times are estimates from the game's files, at attack speed +44%." The speed is that of the figures shown: "Used" of Parameters, here 27% from the level and the default ticks, Hashashin's 7% and the add-on that is always on ([dps-method.md](dps-method.md)) |
+| "Not counted" | a skill of the combo does something we know of but cannot count: `left_out` of [`class-mechanics.json`](research-data-files.md#class-mechanicsjson) | "Storm clouds. It is not known how many hits of a storm cloud land on one enemy, so none is counted." |
 | "Pairs not sure" | a counted skill leaves into the next one by a way with `unsure` | "1 pair is not sure." or "3 pairs are not sure." |
 
 The page of a combo and the cards do not say either.
+
+A step that the game may not let come out there ([dps-method.md](dps-method.md),
+"What can start a combo" and "Skills that share their keys") has a row
+"Problem: step 4" with one of these texts, then "It is counted all the same."
+The step does not turn grey and Save works. In the lists of skills a row that
+would be such a step says the same text on its line and can be added:
+
+| When | Words |
+|---|---|
+| the first skill | "Go! cannot be the first skill" |
+| after a wait | "Go! cannot start after a wait" |
+| before the skill it needs | "Flow: Cry of Darkness needs Blade of Darkness before it" |
+| the same keys, after a skill | "Prime: Cloudveil cannot follow Absolute: Fogbloom, because Prime: Flow: Rising Slash III has the same keys and comes out first" |
+| the same keys, from standing | "X cannot start here, because Z has the same keys and comes out first" |
+
+A skill that waits by itself (0.3 s) has that wait in the strip and in the
+Timeline like any wait, with no button to remove it: it goes with the skill.
+"Allow waits" does not change it.
 
 ### Timeline
 
 What happens at every moment of the combo being built. The owner chose its
 place on 2026-12-24: collapsed under the combo, not a tab, a switch or a
 dialog. On 2026-12-25 the owner decided that a combo's own page does not show
-it: the damage chart there is enough. Mocks 133 to 136. Built; the mocks stay
+it: the damage chart there is enough. Mocks 133 to 136, 166 to 168 for the hits, and 160 to 162 for
+"What its buffs add"; 175 to 178 for what a class builds up, approved by the owner on 2026-12-28. Built; the mocks stay
 until the owner accepts the build. Every time and figure is the DPS method's
 ([dps-method.md](dps-method.md)), at the attack speed of the figures shown.
 
@@ -516,9 +644,16 @@ until the owner accepts the build. Every time and figure is the DPS method's
 | Place | a row "Timeline" in the panel of the combo, under its icons and messages, on the Combo tab. Closed on a first visit; the browser remembers whether it was left open ([saved-data.md](saved-data.md)). Always there, so nothing under it moves ([decision 0063](decisions/0063-builder-side-column-stays.md)). Opened with no skill that has a time, it says "Add a skill that has a time, and the timeline shows here." |
 | Selected skill | the same one as in the combo above: pressing a skill in either selects it in both. With none selected, the first one is shown |
 | Details | a box with the skill, its input, "Prev. step" and "Next step", and: Starts at, Takes (cut short by what, and its time in full), Attack speed, Gain from buffs (each buff that is up, with the seconds it has left), Damage, Skill DPS, Cooldown (when it is ready and used again), Combo DPS so far. A grey skill says why it is not counted and the time it would take |
+| What its buffs add | the last row of the box: "The combo with each buff, less the combo without it" ([decision 0070](decisions/0070-what-a-buff-counts-for.md), points 4 and 5). One place for each buff that lasts a time and that this use gives, with its seconds: "+51,173 damage", "5.1% of the combo". A buff that changes how long the combo takes shows the change of the combo's `%/s` instead, "+3,776 %/s", with its damage beside it: "Same damage, in less time". Then who gives the buff again before it ends, "Moon Dive gives it again after 6.1 s", or "Lasts into the next pass" in a loop |
+| What its buffs add, no figure | "Adds nothing" with the reason: "Already up until the combo ends", "Already up until Moon Dive gives it again", "Already up for the skills after it", "No skill starts while it is up" or "No skill gains from it". "Not known" when the combo without the buff breaks or repeats in another way, or the combo has no damage figures. "This skill gives no buff." and "This skill is not counted, so its buffs add nothing." The row is always there, with room for the skill of the combo that gives the most buffs, so what is under it stays in place |
 | Skills | one bar for each skill, as wide as its time, with a cut corner when the next skill cuts it short. A wait is hatched; a loop's wait back to the start is at the end. Grey skills are dashed, one after the other where they would stand. A skill with no timings is not drawn; a line over the box counts them |
+| Hits | a small mark under the bar at each moment a hit lands, in the accent colour for the selected skill; none for a hit lost to a cancel. Damage in the box adds "6 of 8 hits". No marks and no number for a skill whose file does not say when its hits land (`hits_under`, `summons`), nor for one that is not counted. Hits that a Succession passive adds are not among them. Mocks 166 to 168, approved by the owner on 2026-12-26 |
+| Changing the hits of a skill | its bar is dragged to the left or right (owner, 2026-12-26; [decision 0073](decisions/0073-dragging-a-skill-in-the-timeline.md)). It stops only where the next skill can cut it short after another number of hits, 0 included, and at the end it has with all of them: never shorter or longer than the game allows, and not where the next skill is still on cooldown. While it is dragged the timeline shows the combo with that length, on the same scale, with a mark at each place it can end and "4 of 8 hits, 0.53 s" at the end it has. The rest of the page follows when it is let go: one change, which one Undo takes back; Escape gives the length back. Two lines at the right end of a bar mark a skill that can be dragged. With the focus on it, the left and right arrow keys do the same, one length at a time. On a touch screen only the selected skill is dragged; a swipe over another one scrolls. Not for the last skill, one before a wait, a grey one, or one whose file does not say when its hits land: they have one length |
 | Attack speed | with the buffs that are up |
-| Buffs | the effects of Checks, with the same longest gap; "Drops: longest gap 12.1 s" when it lasts less than that, "Never applied". Then the skill add-ons and passives that skills of the combo set off, with how long they last. What is always on has no lane; when it changes damage, the box says "Buffs that are always on" |
+| Buffs | the effects of Checks, with the same longest gap; "Drops: longest gap 12.1 s" when it lasts less than that, "Never applied". Then the skill add-ons and passives that skills of the combo set off, with how long they last. An add-on is drawn from the first hit of its skill, not from the start of the skill, and the line over the lanes then says so ([decision 0070](decisions/0070-what-a-buff-counts-for.md)). A buff of down or air attack damage has no lane while the share of such hits is 0%, as it has no row in Checks and "Already up". What is always on has no lane; when it changes damage, the box says "Buffs that are always on" |
+| Built up | only for a class and spec that builds something up or has forms ([decision 0081](decisions/0081-what-a-class-builds-up.md)), between Buffs and Cooldowns: one lane for each state, under a line that says how long it lasts. A line with the icon of the skill that gives it, a bar while it is up, a ring where a skill uses it up; "Up for 5.7 s, used twice". Something there can be more of has a bar as high as the count, with its number: "12 of 18 at the end" when a fight starts with it, "Used up 2 times" when not. The form has a bar at all times with its name and the skill that led into it, "Dragonblood, by Legacy"; "Changes 2 times". The row is called "Form", for Deadeye "Ammo". The class buff has no lane: Parameters has it |
+| What is built up | a row of the box, over "What its buffs add", for the same classes. "When the skill starts": the form and since when; "This use", what the skill does with what is up and what it would do otherwise ("Normal attack", "Tooltip 13,472%. A release, with all three up, does 29,020%"), or what it gives; then each state, "Up", "29.2 s left", or "Not up" with the skills that give it. There is room for every place of it, so nothing moves from step to step |
+| Used on cooldown | a hollow line in Cooldowns, for a use while the skill is on cooldown. It does not start the cooldown again and is not in "Closest"; with no other second use that says "No skill is used twice off cooldown." The list "How to read it" names this line and the ring only when the combo has one |
 | Cooldowns | one lane for each skill, a part of a skill in the lane of its skill; a dotted line while it is ready and not used. "Only skills used more than once" leaves the others out. "Closest: Shuriken Malice is ready 0.02 s before step 20." is the use with the least time to spare; in a loop the next pass counts too |
 | Damage | the damage of each skill, and the combo's `%/s` up to the end of each one |
 | Loop | the pass that repeats, with the buffs and cooldowns left from the pass before. The line at the end says "Repeats at 14.49 s" |
@@ -573,9 +708,9 @@ What is written: [saved-data.md](saved-data.md), "Changing".
 | Changes that are not saved | the steps, with their waits, or Loop differ from the combo it was opened from. Opened from none, or from a combo that is no longer there: it has a step |
 | "Replace the combo you are building?" | asked before the combo is replaced, only when it has changes that are not saved: changing the class, "Open in combo builder", "New combo". Cancel keeps it. An empty combo never asks, also after Reset combo of an opened one |
 | "Open in combo builder", on a combo's page | opens the builder with that combo, ready-made or saved: its class, steps, waits and Loop. It is the only way to start from another combo. Saving one opened from a ready-made combo leaves the ready-made one as it was: it still offers Save ([saved-data.md](saved-data.md), "The saved copy of a ready-made item"). "Allow waits" is on when the combo has a wait; "Buff damage bonus" stays as it was; no effect is up at the start. One our times cannot follow, such as B2, opens with its grey part. The question says "The combo in the combo builder has changes that are not saved. Opening "Community combo" replaces it.", with Cancel and Replace |
-| "New combo", in the Library | opens the builder with an empty combo. Its class is the one the Library is filtered by, with its first spec, else "Ninja, Succession". The question says "A new combo replaces it." in place of the second sentence, with Cancel and New combo |
+| "New combo", in the Library | opens the builder with an empty combo. Its class and spec are those the Library shows. The question says "A new combo replaces it." in place of the second sentence, with Cancel and New combo |
 | A step the files do not know | a combo with such a step opens all the same. The step shows what is saved, its code or its number, counts as a skill with no timings, and can be moved or removed |
-| Phone | one column: the combo, then the lists, then Buffs and Checks. Skills move with Earlier and Later; there is no dragging |
+| Phone | one column: the combo, then the lists, then Buffs and Checks. A skill is selected with a tap, then dragged. The bar of the selected skill has its text, then Hits, then Clone and Remove side by side |
 
 ## Quick slot keys
 
@@ -802,7 +937,7 @@ and saved is worked out by `src/data/gameLayouts.ts` and `layoutSpacing.ts`.
 | When `GameOption.txt` has no size of the screen, the places cannot be worked out: "The layouts could not be read", "GameOption.txt does not say the size of the screen." Agent, 2026-12-24 | Library |
 | The view of the big preview grows down until the notes of the slots it shows fit. Agent, 2026-12-24 | Library |
 | A layout from the game opens on every slot, with its notes. A layout's card opens on the whole screen, on a phone on every slot, and has the switch "Show skill inputs", off at the start, which raises Rows to 25% as on the layout's page. Agent, 2026-12-24 | full screen |
-| "Only the places" shows a Class field under it, as in New layout (mock 87). It starts on the class and spec of the character chosen, else on the class the Library is filtered by, else on "Choose a class", and Save to Library is "not available" until one is chosen. The characters listed follow it. Owner, 2026-12-23 | Save |
+| "Only the places" shows a Class field under it, as in New layout (mock 87). It starts on the class and spec of the character chosen, else on the class and spec the Library shows. The characters listed follow it. Owner, 2026-12-23 | Save |
 | The copy looks as the layout does in the game: the gaps between its slots are kept, also those of a spacing it was applied with, and the app remembers them as its spacing ("The spacing a saved layout remembers"). Owner, 2026-12-23 | Save |
 | An item in a quick slot shows as an empty tile named "Item" | Library, full screen |
 | A slot that shows and has no skill, or holds an item, is saved with no skill, so the copy keeps every place | Save |
@@ -979,11 +1114,12 @@ the mocks are examples; the app reads the real ones from the data files.
 | A cancel has its first frame, the hits landed by then, the frame after all hits, the start of the next skill, and its condition. A condition we cannot judge begins with "Not sure" | tabs |
 | Frames count 60 a second and are called estimated: they come from the files, not from footage | skill |
 | A changed value shows ours, the pencil, and "Read automatically: <value>" under it. A box under the figures says what was changed, why, both values and the source | skill |
+| A skill whose damage is in part from a class sheet has the same: ours, "Read automatically", and a box "From a class sheet: Spirit Arrows" with why, both values and the link. The combo builder says nothing of it ([decision 0076](decisions/0076-figures-only-a-class-sheet-has.md)). Owner, 2026-12-27 | skill |
 | A skill we left out shows why, the source, and a table beside the skill the app uses in its place. That skill has a line that links back. The Skills page is the one place that shows it: no combo or layout offers it. Owner, 2026-12-24 | skill |
-| "See our 4 changes" beside the title opens "Our changes": the changed values, then the skills left out, over all classes. The number is that of the entries of `overrides.json`, so of all classes; with none there is no button. Each part has a line of its own: "Values we corrected by hand, beside what was read." and "Skills that are still present in the game files but cannot be used anymore." A part with nothing in it does not show. "Back to skills" returns to the class and skill that were open | Skills, Our changes |
+| "Values from other sources" beside the title opens "Other sources", over all classes ([decision 0078](decisions/0078-values-from-other-sources.md)): the skills with a value of ours, the skills left out, the HP of monsters (as measured, without the 10% of [decision 0077](decisions/0077-whole-pack-in-the-generator.md)), and what other sites give or we chose as a whole. A part with no row is not there. Owner, 2026-12-27 | Skills, "Other sources" |
 | The texts never blame the game. For a changed value they say that the automatic reading did not work out how the skill behaves, and that we corrected it by hand. For a skill left out, only: "This skill is still present in the game files but it cannot be used anymore." What the app uses in its place is beside it, not in that text. Owner, 2026-12-24 | every text on a change |
 | When the tooltip and the files disagree, the skill still shows everything, with a short message that says what does not fit. When the files give more hits than the tooltip lists, the files count. Owner, 2026-12-24 | skill |
-| On a phone the list, the skill and "Our changes" are three pages. The cancels are rows, not a table, and each change is a list of labels and values | phone |
+| On a phone the list, the skill and "Other sources" are three pages. The cancels are rows, not a table, and each row of "Other sources" is a list of labels and values | phone |
 | Loading, failed, nothing found, no frames, a value we added, no cancels: the texts of mock 94 | Skills |
 
 Where each value comes from, and what the mocks do not say. Agent, 2026-12-24.
@@ -993,8 +1129,9 @@ works it all out.
 
 | Detail | Rule |
 |---|---|
-| Address | `#/skills?class=Hashashin&spec=Succession&skill=5493`, and `#/skills/changes`. With no class: the first of the app's class list. With no skill, or one the class does not have: the first of the list on a computer, the list on a phone. Another skill is a step for Back, another class is not |
+| Address | `#/skills?class=Hashashin&spec=Succession&skill=5493`, and `#/skills/other-sources`. With no class: the first of the app's class list. With no skill, or one the class does not have: the first of the list on a computer, the list on a phone. Another skill is a step for Back, another class is not |
 | Damage, hits | the sum over `damage`; "both hits" for two. The row of the list has the same damage |
+| Hits a Succession passive adds | they count in the damage and the hits of the figures and of the row, as in the combo builder: 92,521% in 39 hits for Prime: Razor Wind IV. Those of the route the figures are of; with several starts that have the tooltip's hits, the best. One that needs a condition nobody could judge is left out. They are not in the table of hits nor in the timeline: under the table, "Not in the table: 26 hits of 953% from Succession: Feathers of Lemoria." for the start shown. Owner, 2026-12-27 |
 | More hits in the files than the tooltip lists | the route with the most attacks, the first of those (the starts, then the key held), has more than the sum over `damage`, and they do more damage: the damage and the hits of the figures and of the row are those of these attacks ([dps-method.md](dps-method.md), "A class from the game's files"). A message under the figures gives both numbers, in one of the two forms below. Not when `damage` is our own value |
 | That message, when the files have the `tooltip_hits` (a line stands for several attacks) | "The tooltip and the files do not agree." and, for Absolute: Splashin' Around, "The tooltip gives 12,798% in 6 hits; the hits read from the files add up to 17,064% in 8 with the key held. The figures above are from the files." "Hits in the tooltip" then reads "6, the files have 8" |
 | That message, for any other (nearly all have a "max" in a damage line) | "The tooltip and the files count the hits differently." and, for Violation III, "The tooltip gives 6,052% in 2 hits, not counting any "max" hits; the hits read from the files add up to 24,208% in 8. The figures above are from the files." "Hits in the tooltip" then reads "2 without any "max", the files have 8" |
@@ -1003,7 +1140,7 @@ works it all out.
 | Effects | the lines of `tooltip`, in its order; "->" is written "then" |
 | Icon | from `skill-tooltips.json`; without one, the skill number |
 | Table of hits | the attacks of the start shown, the damage as the DPS method gives it. No table when the attacks cannot be told apart: more of them than hits on one enemy, damage of another skill, of a stronger version, or a `hits_check` that starts with `NO` |
-| Hits that do not add up | when a start, or the route with the key held, has as many attacks as the tooltip has hits and their lines add up to another damage (Prime: Divider IV), and the row above on more hits does not apply: the table of every start shows, with "The damage of each hit may be wrong." and "The hits of this skill as read do not add up to the damage of the tooltip." under it. The figures stay the tooltip's, as the DPS method counts them |
+| Hits that do not add up | when a start, or the route with the key held, has as many attacks as the tooltip has hits and their lines add up to another damage (Elvia: Unbalanced Eye), no line that is missing belongs to another way of using the skill (`line_elsewhere`, as for Prime: Divider IV), and the row above on more hits does not apply: the table of every start shows, with "The damage of each hit may be wrong." and "The hits of this skill as read do not add up to the damage of the tooltip." under it. The figures stay the tooltip's, as the DPS method counts them |
 | Hits landed, when the files have more attacks than hits on one enemy | "None", "Some" or "All" in place of "0 of 2" |
 | What a hit or a buff gives | `gives`; crowd control (type 14) by its kind, for the kinds named in [effects.md](../docs/research/game-files/effects.md); else "Not known: effect type 31". Kinds 2 and 22 have only a candidate there, so they show as not known. Owner, 2026-12-24 |
 | When a buff is given | by the hits that name it; "On use" when no hit does, and "Not known" for crowd control no hit names |
@@ -1020,8 +1157,8 @@ works it all out.
 | Cancels from | one row for each start of the other skill, "Key held" included; the count is of different skills |
 | After all hits, with no way out there | a dash |
 | Conditions | "Not sure: only while <skill> is not learned", "needs Black Spirit's Rage", "needs stamina"; any other: "needs something we could not read". A cancel that needs several names them all, with a comma between |
-| A source | `user, <date>` reads "Our test in the game, <date>"; a link reads "Patch notes, read <date>" |
-| Not shown | `form`, `summons`, `passive_hits`, and the stronger `versions` of Wukong's skills: no mock draws them |
+| A source | `user, <date>` reads "Tested in-game by Ichiroku, <date>". A link is named by what it is, with who made it and its date: "Video by Kslpx, 2026-09-09", "Class sheet by Netherax, read <date>", "Patch notes, read <date>" |
+| Not shown | `form`, `summons`, and the stronger `versions` of Wukong's skills: no mock draws them |
 
 ## Open questions
 
@@ -1059,10 +1196,6 @@ works it all out.
   - When the table is read. Default: only for the page of such an item, and
     for the Library when a card names such a skill (row 8). The other
     option reads it with every page.
-  - A class that later gets its `combos.json`: its saved layouts and combos
-    hold numbers, and the class then has codes. They must be converted, or
-    still open, before that research ships (owner, 2026-12-22;
-    [saved-data.md](saved-data.md), "Old formats"). Not built yet.
   - No mock draws the window for such a class. Default: mocks 30 and 33,
     with the number in place of the icon. The other option: a drawing first.
 

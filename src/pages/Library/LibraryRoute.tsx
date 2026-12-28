@@ -24,6 +24,7 @@ import {
   type FolderState,
 } from '../../data/gameFolder.ts'
 import type { Character } from '../../data/knownCharacters.ts'
+import { keepClass, shownClass } from '../../data/lastClass.ts'
 import { keepSearch } from '../../data/lastSearch.ts'
 import { lastSpacing } from '../../data/lastSpacing.ts'
 import {
@@ -54,23 +55,27 @@ import { LibraryPage, type LibraryFilters, type LibraryItem } from './LibraryPag
 
 const classes: readonly string[] = CLASSES
 
-/** Reads the filters from the address (`#/library?show=layouts&class=Ninja&character=<id>`). */
+/** Reads the filters from the address (`#/library?show=layouts&class=Ninja&spec=Succession&character=<id>`). */
 function readFilters(params: URLSearchParams, characters: readonly Character[]): LibraryFilters {
   const show = params.get('show')
-  const chosen = params.get('class') ?? ''
+  const { class: name, spec } = shownClass(params)
   const character = params.get('character') ?? ''
   return {
+    class: name,
+    spec,
     show: show === 'combos' || show === 'layouts' ? show : 'all',
-    class: classes.includes(chosen) ? chosen : '',
-    character: characters.some(({ id, saved }) => saved && id === character) ? character : '',
+    character: characters.some(
+      (one) => one.saved && one.id === character && one.classes.includes(name),
+    )
+      ? character
+      : '',
   }
 }
 
-/** Writes only what differs from the default, so the Library with no filter is `#/library`. */
+/** Writes the class, and of the filters only what differs from the default. */
 function writeFilters(filters: LibraryFilters): URLSearchParams {
-  const params = new URLSearchParams()
+  const params = new URLSearchParams({ class: filters.class, spec: filters.spec })
   if (filters.show !== 'all') params.set('show', filters.show)
-  if (filters.class !== '') params.set('class', filters.class)
   if (filters.character !== '') params.set('character', filters.character)
   return params
 }
@@ -113,13 +118,15 @@ export function LibraryRoute() {
     folder.kind,
     records,
     characters,
-    filters.class,
+    filters,
     (id) => navigate(itemPath('layout', id)),
   )
   const applying = ({ recordId }: LibraryItem) =>
     applyingOf(layoutToApply(records, recordId), characters)
   const search = writeFilters(filters).toString()
   useEffect(() => keepSearch('library', search), [search])
+  const { class: name, spec } = filters
+  useEffect(() => keepClass({ class: name, spec }), [name, spec])
   return (
     <LibraryPage
       items={items}

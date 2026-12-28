@@ -7,7 +7,7 @@ import layoutsFile from '../../docs/research/ui-layout/layouts.json'
 import { loadedGameSkills, type GameSkillsFile } from './gameSkills.ts'
 import type { Spacing } from './layoutEditing.ts'
 import type { SlotKeys } from './quickSlotKeys.ts'
-import { NINJA_SUCCESSION_SKILLS, type SkillDataFile } from './skillData.ts'
+import { keysInNumbers, seqInNumbers, slotsInNumbers, withOwnInputs } from './skillCodes.ts'
 import { loadedSkillInfo, type ClassInfo } from './skillInfo.ts'
 
 export type ComboKind = 'string' | 'combo' | 'loop'
@@ -16,7 +16,7 @@ export type ComboEntry = {
   id: string
   kind: ComboKind
   name: string
-  /** Skill codes separated by spaces; `~X` is a wait before X. */
+  /** Skill numbers separated by spaces, codes in combos.json; `~X` is a wait before X. */
   seq: string
   /** Source ids, `computed: <script>`, `user, <date>` or `agent, <date>`. */
   source: string
@@ -42,9 +42,12 @@ export type SkillCode = {
   quick_no?: number
   /** The number the game keeps the skill's input guide text under, when it is known and not `no`. */
   note_no?: number
+  /** The usual input, only where it is written over the tooltip's (decision 0071). */
+  input?: string
 }
 
 export type CombosFile = {
+  /** Code → skill, as combos.json has them. None in the app: it knows a skill by its number (decision 0071). */
   skills: Readonly<Record<string, SkillCode>>
   combos: readonly ComboEntry[]
 }
@@ -101,28 +104,24 @@ export type ComboSource = {
   class: string
   spec: string
   file: CombosFile
-  /** Its skills.json: times from footage (decision 0031). */
-  skillData?: SkillDataFile
   /**
-   * Its game-skills.json, for a class with no skills.json, once that file is
-   * fetched: times, hits and links from the game's files (decision 0049).
-   * A class with neither has no DPS (decision 0027).
+   * Its game-skills.json, once that file is fetched: times, hits and links
+   * from the game's files (decision 0049). None: no DPS (decision 0027).
    */
   game?: GameSkillsFile
   /**
-   * Skill number → name, for the saved combos and layouts of a class with
-   * no combos.json: from skill-classes.json, once that table is loaded.
+   * Skill number → name, for the saved combos and layouts: from
+   * skill-classes.json, once that table is loaded.
    */
   names?: Readonly<Record<string, string>>
   /**
-   * The skills of a class with no combos.json, one for each skill
+   * The skills of the class and spec, one for each skill
    * (app-screens.md, "Which skills a class and spec has"): what a slot of
    * a layout can be given. From skill-classes.json, once it is loaded.
    */
   listed?: readonly { no: number; name: string }[]
   /**
-   * Skill number → what its tooltip says, for a class with no combos.json:
-   * icon, cooldown, input, damage lines, effects and protections. From the
+   * Skill number → what its tooltip says: icon, cooldown, input, damage lines, effects and protections. From the
    * class's skill-tooltips.json files, once they are fetched.
    */
   info?: ClassInfo
@@ -141,44 +140,64 @@ export function skillName(
   )
 }
 
+/** The classes and specs with ready-made combos and strings. */
 export const COMBO_SOURCES: readonly ComboSource[] = [
   {
     // docs/research/ninja-succession/combos.json
     folder: 'ninja-succession',
     class: 'Ninja',
     spec: 'Succession',
-    file: ninjaSuccessionFile as CombosFile,
-    skillData: NINJA_SUCCESSION_SKILLS,
+    file: {
+      skills: {},
+      combos: (ninjaSuccessionFile as CombosFile).combos.map((entry) => ({
+        ...entry,
+        seq: seqInNumbers(entry.seq),
+      })),
+    },
   },
 ]
 
-export const LAYOUTS: LayoutsFile = layoutsFile as LayoutsFile
+const inNumbers = <T extends { inputs?: Readonly<Record<string, string>> }>(one: T): T =>
+  one.inputs ? { ...one, inputs: keysInNumbers(one.inputs) } : one
+
+// docs/research/ui-layout/layouts.json
+const { layouts, links } = layoutsFile as LayoutsFile
+export const LAYOUTS: LayoutsFile = {
+  layouts: layouts.map((layout) => ({
+    ...inNumbers(layout),
+    cd: slotsInNumbers(layout.cd),
+    qs: slotsInNumbers(layout.qs),
+  })),
+  links: links.map(inNumbers),
+}
 
 /** The folder name saved combos go by, where a ready-made one has its file's. */
 export const SAVED_FOLDER = 'saved'
 
-/** Whether the class and spec has a combos.json: its skills have codes, and not only numbers. */
-export const isResearched = (source: ComboSource) => Object.keys(source.file.skills).length > 0
-
 /**
- * The skills of a class and spec. A class the app has no data for gets a
- * source with none: its skills are shown by their ID (decision 0027), with
- * what their tooltips say once that is fetched (`useSkillInfo`), and with
- * the times of the game's files once those are (`useGameSkills`).
+ * A source with what is fetched of its class and spec by now: what the
+ * tooltips say (`useSkillInfo`), and the times of the game's files
+ * (`useGameSkills`). Until then its skills are shown by their number
+ * (decision 0027).
  */
+export const withFetched = (source: ComboSource): ComboSource => ({
+  ...source,
+  info: withOwnInputs(source, loadedSkillInfo(source.class)),
+  game: loadedGameSkills(source),
+})
+
+/** The source of a class and spec: with no combos when there are no ready-made ones. */
 export function sourceFor(
   className: string,
   spec: string,
   sources: readonly ComboSource[] = COMBO_SOURCES,
 ): ComboSource {
-  return (
+  return withFetched(
     sources.find((source) => source.class === className && source.spec === spec) ?? {
       folder: '',
       class: className,
       spec,
       file: { skills: {}, combos: [] },
-      info: loadedSkillInfo(className),
-      game: loadedGameSkills({ class: className, spec }),
-    }
+    },
   )
 }

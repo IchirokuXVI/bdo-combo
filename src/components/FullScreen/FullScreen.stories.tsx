@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { expect, fn } from 'storybook/test'
 import preview from '../../../.storybook/preview'
+import '../../data/ninjaLoaded.ts'
 import { comboPageData, playAt } from '../../data/comboPage.ts'
 import { LayoutView, type LayoutViewView } from '../LayoutView/LayoutView.tsx'
 import { PlayBar } from '../PlayBar/PlayBar.tsx'

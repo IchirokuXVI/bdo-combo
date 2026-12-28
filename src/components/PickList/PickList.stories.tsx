@@ -1,22 +1,22 @@
 import { expect, fn } from 'storybook/test'
 import preview from '../../../.storybook/preview'
-import combosFile from '../../../docs/research/ninja-succession/combos.json'
-import { pickListRows, researchedSkills } from '../../data/builderView.ts'
+import { pickListRows } from '../../data/builderView.ts'
 import {
   fromSeq,
   placeWaits,
   skillPicks,
   stringPicks,
 } from '../../data/comboBuilder.ts'
-import { methodData } from '../../data/dpsMethod.ts'
-import { COMBO_SOURCES, type CombosFile } from '../../data/researchData.ts'
-import { NINJA_SUCCESSION_SKILLS } from '../../data/skillData.ts'
+import {
+  FOOTAGE_DATA as data,
+  FOOTAGE_SKILLS as skills,
+  FOOTAGE_SOURCE,
+} from '../../data/footageSamples.ts'
 import { PickList } from './PickList.tsx'
 
-// The real rows, worked out by the app, with Melee AP +20 up for 6 s.
-const file = combosFile as CombosFile
-const data = methodData(NINJA_SUCCESSION_SKILLS, file.skills)
-const skills = researchedSkills(COMBO_SOURCES[0], data)
+// The real rows, worked out by the app, with Melee AP +20 up for 6 s,
+// from the footage samples.
+const { file } = FOOTAGE_SOURCE
 const options = { effectsUp: { AP: 6 } }
 function rows(seq: string, kind: 'string' | 'skill', waits = false) {
   let steps = fromSeq(seq)

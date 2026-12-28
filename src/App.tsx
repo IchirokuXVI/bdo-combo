@@ -5,7 +5,7 @@ import { BrowseRoute } from './pages/Browse/BrowseRoute.tsx'
 import { BuilderRoute } from './pages/Builder/BuilderRoute.tsx'
 import { ComboRoute, SavedRoute } from './pages/Combo/ComboRoute.tsx'
 import { LibraryRoute } from './pages/Library/LibraryRoute.tsx'
-import { OurChangesRoute, SkillsRoute } from './pages/Skills/SkillsRoute.tsx'
+import { OtherSourcesRoute, SkillsRoute } from './pages/Skills/SkillsRoute.tsx'
 import { ScreenshotContext } from './components/Screenshot/screenshotContext.ts'
 import { startScreenshot, useScreenshot } from './data/screenshot.ts'
 import { startFound } from './data/foundCharacters.ts'
@@ -21,6 +21,7 @@ const paths = {
   saved: '/library',
   combo: '/builder',
   parameters: '/builder/parameters',
+  generator: '/builder/generator',
   skills: '/skills',
 } as const
 
@@ -37,7 +38,11 @@ function navbarSections(saved: number): NavbarSection[] {
     },
     {
       ...link('combo', 'Combo builder'),
-      pages: [link('combo', 'Combo'), link('parameters', 'Parameters')],
+      pages: [
+        link('combo', 'Combo'),
+        link('parameters', 'Parameters'),
+        link('generator', 'Generator'),
+      ],
     },
     link('skills', 'Skills'),
   ]
@@ -91,12 +96,15 @@ export default function App() {
         <Route path="/layout/:id" element={<ComboRoute kind="layout" />} />
         <Route path="/library" element={<LibraryRoute />} />
         <Route path="/saved/:id" element={<SavedRoute />} />
-        {/* One route for both tabs: the builder keeps its combo and Undo between them. */}
+        {/* One route for the three tabs: the builder keeps its combo and Undo between them. */}
         <Route path="/builder" element={<BuilderRoute />}>
           <Route path="parameters" element={null} />
+          <Route path="generator" element={null} />
         </Route>
         <Route path="/skills" element={<SkillsRoute />} />
-        <Route path="/skills/changes" element={<OurChangesRoute />} />
+        <Route path="/skills/other-sources" element={<OtherSourcesRoute />} />
+        {/* The address until 2026-12-27. */}
+        <Route path="/skills/changes" element={<Navigate to="/skills/other-sources" replace />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </ScreenshotContext>

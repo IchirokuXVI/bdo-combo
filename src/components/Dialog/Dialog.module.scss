@@ -42,6 +42,36 @@
   }
 }
 
+// One height whatever is in it; the content takes what the title leaves.
+.panel.tall {
+  display: flex;
+  flex-direction: column;
+  height: calc(100dvh - 2 * var(--space-48));
+
+  > :last-child {
+    flex: 1;
+    min-height: 0;
+  }
+
+  @include phone {
+    height: 100dvh;
+    border: 0;
+    border-radius: 0;
+  }
+}
+
+.dialog:has(> .tall) {
+  @include phone {
+    padding: 0;
+  }
+}
+
+.notOnPhone {
+  @include phone {
+    display: none;
+  }
+}
+
 .heading {
   display: flex;
   align-items: center;

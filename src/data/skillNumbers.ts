@@ -4,7 +4,7 @@
 import type { SlotKind } from './layoutEditing.ts'
 import type { LayoutSlot, SkillCode } from './researchData.ts'
 
-/** The skills of a class and spec: `skills` of its combos.json. */
+/** Skills by their number or code, with what the app knows of the numbers of each. */
 export type Skills = Readonly<Record<string, SkillCode>>
 
 /**

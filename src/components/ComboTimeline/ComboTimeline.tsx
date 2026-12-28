@@ -1,10 +1,22 @@
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import {
+  Fragment,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type PointerEvent as ReactPointerEvent,
+  type ReactNode,
+} from 'react'
 import {
   closestText,
   lengthText,
   momentText,
   type ComboTimelineData,
   type Span,
+  type StepEnd,
+  type Fact,
   type TimelineStep,
   type TimeUnit,
 } from '../../data/comboTimeline.ts'
@@ -23,7 +35,40 @@ export type ComboTimelineProps = {
   selected?: number
   /** Called with the step the user presses, here or with Prev. step and Next step. */
   onSelect: (at: number) => void
+  /**
+   * Called when the user lets go of a skill dragged to another length, or
+   * presses an arrow key on it: the step, and its new end. Without it no
+   * skill can be dragged.
+   */
+  onHits?: (at: number, end: StepEnd) => void
+  /**
+   * Called while a skill is dragged, for the `timeline` to show the combo with
+   * that length, and with nothing when the drag ends.
+   */
+  onTry?: (tried?: { at: number; end: StepEnd }) => void
 }
+
+/** A skill being dragged to another length. What it started with stays: the timeline changes meanwhile. */
+type Drag = {
+  at: number
+  pointerId: number
+  /** Where the pointer went down, px. */
+  x: number
+  perSecond: number
+  axis: number
+  start: number
+  first: StepEnd
+  ends: readonly StepEnd[]
+  /** The end it has now. */
+  end: StepEnd
+  /** No room for its text at the right of its end, in the part in view. */
+  flip: boolean
+  /** The pointer went far enough: a press that moves less only selects. */
+  moving: boolean
+}
+
+/** The end a step has now. */
+const endOf = ({ ends, hits }: TimelineStep) => ends?.find((end) => end.hits === hits.length)
 
 const onPhone = () => window.matchMedia('(max-width: 767px)').matches
 
@@ -33,6 +78,12 @@ const ZOOM = { min: 100, max: 600, step: 100, phone: 300 }
 const ICON_ROOM = 27
 /** The narrowest bar its number fits in. */
 const NUMBER_ROOM = 14
+/** The narrowest bar the marks of a skill that can be dragged fit in, beside its number. */
+const GRIP_ROOM = 30
+/** The room the text of a skill being dragged needs: "10 of 12 hits, 1.20 s". */
+const DRAG_TEXT_ROOM = 150
+/** How far the pointer goes before a press is a drag, px. */
+const DRAG_DISTANCE = 4
 /** The narrowest stretch its attack speed fits over. */
 const SPEED_ROOM = 40
 /** Seconds between two marks of the axis, and the room their text needs. */
@@ -55,14 +106,26 @@ const UNITS = [
  * the cooldowns and the damage, with a box for the details of one step. For
  * the combo builder only; a combo's page has `DamageChart`. Everything it
  * draws comes from `comboTimeline`.
+ *
+ * With `onHits`, a skill that the next one can cut short after another number
+ * of hits is dragged to that length, or changed with the left and right arrow
+ * keys. It stops only at the lengths the game allows (`TimelineStep.ends`).
  */
-export function ComboTimeline({ timeline, selected, onSelect }: ComboTimelineProps) {
+export function ComboTimeline({ timeline, selected, onSelect, onHits, onTry }: ComboTimelineProps) {
   const [unit, setUnit] = useState<TimeUnit>('seconds')
   const [zoom, setZoom] = useState(() => (onPhone() ? ZOOM.phone : ZOOM.min))
   const [reusedOnly, setReusedOnly] = useState(false)
   const [width, setWidth] = useState(0)
   const scrollRef = useRef<HTMLDivElement>(null)
   const trackRef = useRef<HTMLDivElement>(null)
+  const [drag, setDrag] = useState<Drag>()
+  // The latest one: the pointer can move twice between two draws.
+  const dragRef = useRef<Drag>(undefined)
+  const updateDrag = (next: Drag | undefined) => {
+    dragRef.current = next
+    setDrag(next)
+  }
+  const moving = drag?.moving ? drag : undefined
 
   const drawn = timeline !== undefined
   useLayoutEffect(() => {
@@ -77,24 +140,49 @@ export function ComboTimeline({ timeline, selected, onSelect }: ComboTimelinePro
 
   const at = timeline ? Math.min(selected ?? 0, timeline.skills - 1) : 0
   const current = timeline?.steps.find((step) => step.at === at)
-  const axis = timeline?.axis ?? 1
+  // The scale stays while a skill is dragged, so its end stays under the pointer.
+  const axis = moving?.axis ?? timeline?.axis ?? 1
 
   // A step chosen outside the part in view is brought into it.
   const start = current?.start
   useEffect(() => {
     const scroll = scrollRef.current
-    if (!scroll || start === undefined || width === 0) return
+    if (!scroll || start === undefined || width === 0 || dragRef.current) return
     const x = (start / axis) * width
     if (x < scroll.scrollLeft || x > scroll.scrollLeft + scroll.clientWidth - END_ROOM) {
       scroll.scrollLeft = x - scroll.clientWidth / 3
     }
   }, [start, axis, width])
 
+  /** The drag is over; `keep`: with the length it has now. */
+  function endDrag(keep: boolean) {
+    const now = dragRef.current
+    if (!now) return
+    updateDrag(undefined)
+    if (!now.moving) return
+    onTry?.()
+    if (keep && now.end !== now.first) onHits?.(now.at, now.end)
+  }
+
+  // Escape gives the skill its length back.
+  const dragging = moving !== undefined
+  useEffect(() => {
+    if (!dragging) return
+    const key = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      event.preventDefault()
+      updateDrag(undefined)
+      onTry?.()
+    }
+    window.addEventListener('keydown', key)
+    return () => window.removeEventListener('keydown', key)
+  }, [dragging, onTry])
+
   if (!timeline) {
     return <p className={styles.empty}>Add a skill that has a time, and the timeline shows here.</p>
   }
 
-  const { steps, buffs, end, soFar, damage, closest } = timeline
+  const { steps, buffs, built, end, soFar, damage } = timeline
   const perSecond = width / axis
   const place = (seconds: number) => `${(seconds / axis) * 100}%`
   const span = ({ from, to }: { from: number; to: number }): CSSProperties => ({
@@ -130,6 +218,57 @@ export function ComboTimeline({ timeline, selected, onSelect }: ComboTimelinePro
   const rows = iconRows(steps, perSecond)
 
   const speeds = speedTexts(timeline.speeds, perSecond)
+
+  const press = (step: TimelineStep) => (event: ReactPointerEvent<HTMLButtonElement>) => {
+    const first = endOf(step)
+    if (!onHits || !step.ends || !first || event.button !== 0) return
+    // On a touch screen a swipe scrolls the lanes, but over the selected skill.
+    if (event.pointerType === 'touch' && step.at !== at) return
+    event.currentTarget.setPointerCapture(event.pointerId)
+    updateDrag({
+      at: step.at,
+      pointerId: event.pointerId,
+      x: event.clientX,
+      perSecond,
+      axis,
+      start: step.start,
+      first,
+      ends: step.ends,
+      end: first,
+      flip: false,
+      moving: false,
+    })
+  }
+
+  const move = (event: ReactPointerEvent<HTMLButtonElement>) => {
+    const now = dragRef.current
+    if (!now || event.pointerId !== now.pointerId) return
+    const far = event.clientX - now.x
+    if (!now.moving && Math.abs(far) < DRAG_DISTANCE) return
+    if (!now.moving && now.at !== selected) onSelect(now.at)
+    const end = nearestEnd(now.ends, now.first.seconds + far / now.perSecond)
+    if (now.moving && end === now.end) return
+    const scroll = scrollRef.current
+    const room = scroll
+      ? scroll.clientWidth + scroll.scrollLeft - (now.start + end.seconds) * now.perSecond
+      : Infinity
+    updateDrag({ ...now, end, flip: room < DRAG_TEXT_ROOM, moving: true })
+    if (end !== now.end) onTry?.({ at: now.at, end })
+  }
+
+  const release = (event: ReactPointerEvent<HTMLButtonElement>) => {
+    if (event.pointerId === dragRef.current?.pointerId) endDrag(event.type === 'pointerup')
+  }
+
+  /** The left and right arrow keys: one length shorter or longer. */
+  const changeByKey = (step: TimelineStep) => (event: ReactKeyboardEvent) => {
+    const by = event.key === 'ArrowLeft' ? -1 : event.key === 'ArrowRight' ? 1 : 0
+    const now = endOf(step)
+    if (by === 0 || !onHits || !step.ends || !now || dragRef.current) return
+    event.preventDefault()
+    const next = step.ends[step.ends.indexOf(now) + by]
+    if (next) onHits(step.at, next)
+  }
 
   return (
     <div className={styles.timeline}>
@@ -195,6 +334,37 @@ export function ComboTimeline({ timeline, selected, onSelect }: ComboTimelinePro
             </div>
           ))}
         </dl>
+        {built && (
+          <div className={styles.adds}>
+            <div className={styles.addsTitle}>
+              <div className={styles.strong}>What is built up</div>
+              <div className={styles.quiet}>When the skill starts</div>
+            </div>
+            <div className={styles.addsList}>
+              <Room places={built.places} />
+              {box.built && box.built.length > 0 ? (
+                <Facts facts={box.built} />
+              ) : (
+                <div className={styles.quiet}>{box.noAdds}</div>
+              )}
+            </div>
+          </div>
+        )}
+        <div className={styles.adds}>
+          <div className={styles.addsTitle}>
+            <div className={styles.strong}>What its buffs add</div>
+            <div className={styles.quiet}>The combo with each buff, less the combo without it</div>
+          </div>
+          <div className={styles.addsList}>
+            {/* Keeps room for the step that gives the most buffs: what is under the box stays in place. */}
+            <Room places={Math.max(1, timeline.mostAdds)} />
+            {box.noAdds ? (
+              <div className={styles.quiet}>{box.noAdds}</div>
+            ) : (
+              <Facts facts={box.adds} />
+            )}
+          </div>
+        </div>
       </section>
 
       <div className={styles.lanes}>
@@ -207,6 +377,10 @@ export function ComboTimeline({ timeline, selected, onSelect }: ComboTimelinePro
           <Label lane={styles.group} title="Buffs" />
           {buffs.map(({ code, name, note, problem }) => (
             <Label key={code} lane={styles.buff} title={name} note={note} strong={problem} />
+          ))}
+          {built && <Label lane={styles.group} title="Built up" />}
+          {built?.rows.map(({ id, name, note }) => (
+            <Label key={id} lane={styles.buff} title={name} note={note} />
           ))}
           <Label lane={styles.group} title="Cooldowns" />
           {cooldowns.map(({ code, name, icon, cooldown }) => (
@@ -247,6 +421,7 @@ export function ComboTimeline({ timeline, selected, onSelect }: ComboTimelinePro
                 '--apart': place(apart),
               } as CSSProperties
             }
+            data-dragging={dragging || undefined}
           >
             {current && (
               <div
@@ -272,26 +447,56 @@ export function ComboTimeline({ timeline, selected, onSelect }: ComboTimelinePro
             </div>
 
             <div className={`${styles.lane} ${styles.skills}`}>
-              {steps.map((step, n) => (
-                <button
-                  key={step.at}
-                  type="button"
-                  aria-pressed={step.at === at}
-                  aria-label={`Step ${step.at + 1}, ${step.name}, starts at ${momentText(step.start, unit)}, takes ${lengthText(step.seconds, unit)}${step.counted ? '' : ', not counted'}`}
-                  className={`${styles.step} ${step.counted ? '' : styles.grey} ${step.full === undefined ? '' : styles.short}`}
-                  style={{ left: place(step.start), width: place(step.seconds) }}
-                  onClick={() => onSelect(step.at)}
-                >
-                  {rows[n] !== undefined && (
-                    <span className={`${styles.stepIcon} ${rows[n] === 1 ? styles.upper : ''}`}>
-                      <SkillIcon code={step.code} src={step.icon} size="fill" />
+              {steps.map((step, n) => {
+                const canDrag = onHits !== undefined && step.ends !== undefined
+                const hits =
+                  canDrag && step.hitsOf !== undefined
+                    ? `, ${hitsText(step.hits.length, step.hitsOf)}`
+                    : ''
+                return (
+                  <button
+                    key={step.at}
+                    type="button"
+                    aria-pressed={step.at === at}
+                    aria-label={`Step ${step.at + 1}, ${step.name}, starts at ${momentText(step.start, unit)}, takes ${lengthText(step.seconds, unit)}${hits}${step.counted ? '' : ', not counted'}`}
+                    title={
+                      canDrag
+                        ? 'Drag, or press the left and right arrow keys, to change its hits'
+                        : undefined
+                    }
+                    className={`${styles.step} ${step.counted ? '' : styles.grey} ${step.full === undefined ? '' : styles.short} ${canDrag ? styles.canDrag : ''}`}
+                    style={{ left: place(step.start), width: place(step.seconds) }}
+                    onClick={() => onSelect(step.at)}
+                    onPointerDown={press(step)}
+                    onPointerMove={move}
+                    onPointerUp={release}
+                    onPointerCancel={release}
+                    onKeyDown={changeByKey(step)}
+                  >
+                    {rows[n] !== undefined && (
+                      <span className={`${styles.stepIcon} ${rows[n] === 1 ? styles.upper : ''}`}>
+                        <SkillIcon code={step.code} src={step.icon} size="fill" />
+                      </span>
+                    )}
+                    <span className={styles.bar}>
+                      {step.seconds * perSecond >= NUMBER_ROOM && step.at + 1}
+                      {canDrag && step.seconds * perSecond >= GRIP_ROOM && (
+                        <span className={styles.grip} />
+                      )}
                     </span>
-                  )}
-                  <span className={styles.bar}>
-                    {step.seconds * perSecond >= NUMBER_ROOM && step.at + 1}
-                  </span>
-                </button>
-              ))}
+                  </button>
+                )
+              })}
+              {steps.flatMap((step) =>
+                step.hits.map((hit, n) => (
+                  <span
+                    key={`${step.at} ${n}`}
+                    aria-hidden="true"
+                    className={`${styles.hit} ${step.at === at ? styles.hitNow : ''}`}
+                    style={{ left: place(hit) }}
+                  />
+                )),
+              )}
               {timeline.waits.map((wait) => (
                 <div key={wait.from} className={styles.wait} style={span(wait)}>
                   <span>
@@ -300,6 +505,26 @@ export function ComboTimeline({ timeline, selected, onSelect }: ComboTimelinePro
                   </span>
                 </div>
               ))}
+              {moving && current && (
+                <>
+                  {moving.ends.map(({ hits, seconds }) => (
+                    <span
+                      key={hits}
+                      aria-hidden="true"
+                      className={styles.stop}
+                      style={{ left: place(current.start + seconds) }}
+                    />
+                  ))}
+                  <span
+                    aria-hidden="true"
+                    className={`${styles.dragText} ${moving.flip ? styles.flip : ''}`}
+                    style={{ left: place(current.start + current.seconds) }}
+                  >
+                    {current.hitsOf !== undefined && `${hitsText(current.hits.length, current.hitsOf)}, `}
+                    {lengthText(current.seconds, unit)}
+                  </span>
+                </>
+              )}
               {current?.full !== undefined && (
                 <div
                   aria-hidden="true"
@@ -325,30 +550,61 @@ export function ComboTimeline({ timeline, selected, onSelect }: ComboTimelinePro
             </div>
 
             <Heading>
-              {timeline.buffSeconds === undefined
-                ? 'Each lasts from the start of the skill that applies it. That skill does not gain from it.'
-                : `Each lasts ${timeline.buffSeconds} s from the start of the skill that applies it. That skill does not gain from it.`}
+              {`Each lasts${timeline.buffSeconds === undefined ? '' : ` ${timeline.buffSeconds} s`} from the start of the skill that applies it${
+                timeline.fromFirstHit ? ', an add-on from its first hit' : ''
+              }. That skill does not gain from it.`}
             </Heading>
             {buffs.map(({ code, spans, marks }) => (
               <div key={code} aria-hidden="true" className={`${styles.lane} ${styles.buff}`}>
                 {spans.map((one) => (
                   <Bar key={one.from} span={one} style={span(one)} />
                 ))}
-                {marks.map((mark) => {
-                  const by = steps.find((step) => step.at === mark.at)!
+                {marks.map((mark) => (
+                  <Mark
+                    key={mark.at}
+                    by={steps.find((step) => step.at === mark.at)!}
+                    left={place(mark.start)}
+                  />
+                ))}
+              </div>
+            ))}
+
+            {built && <Heading>{built.about}</Heading>}
+            {built?.rows.map(({ id, spans, marks }) => (
+              <div key={id} aria-hidden="true" className={`${styles.lane} ${styles.buff}`}>
+                {spans.map(({ from, to, text, share, used }) => {
+                  const left = place(from)
+                  const cut = Math.min(to, axis)
                   return (
-                    <span
-                      key={mark.at}
-                      title={`${by.name}, step ${mark.at + 1}`}
-                      className={styles.mark}
-                      style={{ left: place(mark.start) }}
-                    >
-                      <span className={styles.markIcon}>
-                        <SkillIcon code={by.code} src={by.icon} size="fill" />
-                      </span>
-                    </span>
+                    <Fragment key={from}>
+                      <div
+                        className={`${styles.laneBar} ${text === undefined ? '' : styles.stretch}`}
+                        style={
+                          {
+                            ...span({ from, to: cut }),
+                            ...(share !== undefined && { '--count': share }),
+                          } as CSSProperties
+                        }
+                      />
+                      {text !== undefined && (
+                        <span
+                          className={styles.stretchText}
+                          style={{ left, maxWidth: place(cut - from) }}
+                        >
+                          {text}
+                        </span>
+                      )}
+                      {used && <span className={styles.usedUp} style={{ left: place(cut) }} />}
+                    </Fragment>
                   )
                 })}
+                {marks.map((mark) => (
+                  <Mark
+                    key={mark.at}
+                    by={steps.find((step) => step.at === mark.at)!}
+                    left={place(mark.start)}
+                  />
+                ))}
               </div>
             ))}
 
@@ -358,7 +614,7 @@ export function ComboTimeline({ timeline, selected, onSelect }: ComboTimelinePro
                 checked={reusedOnly}
                 onChange={setReusedOnly}
               />
-              <span>{closestText(closest, unit)}</span>
+              <span>{closestText(timeline, unit)}</span>
             </Heading>
             {cooldowns.map(({ code, spans, ready, uses, early }) => (
               <div key={code} aria-hidden="true" className={`${styles.lane} ${styles.cooldown}`}>
@@ -368,8 +624,12 @@ export function ComboTimeline({ timeline, selected, onSelect }: ComboTimelinePro
                 {spans.map((one) => (
                   <Bar key={one.from} span={one} style={span(one)} />
                 ))}
-                {uses.map((use) => (
-                  <span key={use} className={styles.use} style={{ left: place(use) }} />
+                {uses.map(({ at: use, again }) => (
+                  <span
+                    key={use}
+                    className={`${styles.use} ${again ? styles.useAgain : ''}`}
+                    style={{ left: place(use) }}
+                  />
                 ))}
                 {early !== undefined && (
                   <span
@@ -438,6 +698,14 @@ export function ComboTimeline({ timeline, selected, onSelect }: ComboTimelinePro
             ['legendWait', 'Wait'],
             ['legendGrey', 'Not counted'],
             ['legendUse', 'A skill is used'],
+            ['legendHit', 'A hit lands'],
+            ...(cooldowns.some(({ uses }) => uses.some(({ again }) => again))
+              ? ([['legendAgain', 'Used on cooldown']] as const)
+              : []),
+            ...(built?.rows.some(({ spans }) => spans.some(({ used }) => used))
+              ? ([['legendUsed', 'Used up by a skill']] as const)
+              : []),
+            ...(onHits ? ([['legendDrag', 'Drag to change its hits']] as const) : []),
             ['legendReady', 'Ready, not used yet'],
             ['legendCurrent', 'Selected step'],
           ] as const
@@ -451,6 +719,15 @@ export function ComboTimeline({ timeline, selected, onSelect }: ComboTimelinePro
     </div>
   )
 }
+
+/** "1 of 2 hits". */
+const hitsText = (hits: number, of: number) => `${hits} of ${of} ${of === 1 ? 'hit' : 'hits'}`
+
+/** The end closest to this many seconds; of two as close, the one with more hits. */
+const nearestEnd = (ends: readonly StepEnd[], seconds: number): StepEnd =>
+  ends.reduce((best, end) =>
+    Math.abs(end.seconds - seconds) <= Math.abs(best.seconds - seconds) ? end : best,
+  )
 
 /**
  * The row of each step's icon: 0 over its bar, 1 above that when it would
@@ -504,6 +781,43 @@ function Heading({ children }: { children: ReactNode }) {
     <div className={`${styles.lane} ${styles.group}`}>
       <div className={styles.headingText}>{children}</div>
     </div>
+  )
+}
+
+/** Named figures with a line of words, side by side. */
+function Facts({ facts }: { facts: readonly Fact[] }) {
+  return (
+    <dl className={styles.facts}>
+      {facts.map(({ label, value, note }) => (
+        <div key={label}>
+          <dt>{label}</dt>
+          <dd className={styles.value}>{value}</dd>
+          <dd className={styles.quiet}>{note}</dd>
+        </div>
+      ))}
+    </dl>
+  )
+}
+
+/** Keeps the height that so many figures need. */
+function Room({ places }: { places: number }) {
+  return (
+    <div aria-hidden="true" className={`${styles.facts} ${styles.room}`}>
+      {Array.from({ length: places }, (_, n) => (
+        <div key={n} />
+      ))}
+    </div>
+  )
+}
+
+/** Where a skill sets off a buff, or builds something up: a line and its icon. */
+function Mark({ by, left }: { by: TimelineStep; left: string }) {
+  return (
+    <span title={`${by.name}, step ${by.at + 1}`} className={styles.mark} style={{ left }}>
+      <span className={styles.markIcon}>
+        <SkillIcon code={by.code} src={by.icon} size="fill" />
+      </span>
+    </span>
   )
 }
 

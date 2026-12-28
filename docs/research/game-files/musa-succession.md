@@ -1,6 +1,6 @@
 # Musa Succession from the game's files
 
-Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`musa-succession.json`](musa-succession.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -12,13 +12,13 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | | |
 |---|---|
 | active skills | 57 |
-| with damage | 38 |
-| hits explained | 38 |
+| with damage | 41 |
+| hits explained | 41 |
 | hits not explained | 0 |
-| with ways into other skills | 38 |
-| starts | 55 |
-| pairs "start of A into B" with a way in | 1277 |
-| of them only with a condition that could not be judged | 52 |
+| with ways into other skills | 41 |
+| starts | 61 |
+| pairs "start of A into B" with a way in | 1490 |
+| of them only with a condition that could not be judged | 58 |
 
 ## Checks
 
@@ -30,8 +30,8 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 698 the same; 3 only in the game, 3 only in ours |
 | key lines | 246 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 35 in both; 3 only here, 40 only in ours |
-| hits against the tooltip | 26 same; 4 same, with a key held or pressed; 3 each tooltip line alone; 3 same, line by line, over all its pieces; 1 same, line by line, over all its versions; 1 same, with every max used |
-| the time rule against the lengths stored in the class's file | 4068 of 4072 directly, 4 more when counted in steps of 1/100 s; 56 with slow motion left out |
+| hits against the tooltip | 27 same; 4 same, with a key held or pressed; 3 each tooltip line alone; 3 same, line by line, over all its pieces; 1 same, line by line, over all its versions; 1 other hits than the tooltip's; 1 same, with every max used; 1 same, on one enemy |
+| the time rule against the lengths stored in the class's file | 4122 of 4126 directly, 4 more when counted in steps of 1/100 s; 56 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 30565 of 197102: kind 21 30107, word 216 456, word 246 2 |
 
 ## Differences
@@ -84,7 +84,7 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 
 Left out of the table: 3 lines that differ by an "x" the website dropped.
 
-Conditions that could not be judged, by the pairs that need them: `not learned(424)` 50; `hit connected` 2.
+Conditions that could not be judged, by the pairs that need them: `not learned(424)` 56; `hit connected` 2.
 
 4740 Prime: Serene Mind (no damage line) adds attacks to: Prime: Flame Rush.
 
@@ -107,10 +107,13 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | skill | name | cooldown | damage | hits | frames of each start |
 |---|---|---|---|---|---|
 | 202 | Whirlwind Cut: Cyclone | 15 | 2015% x2 | same | 137 |
-| 424 | Mountain Divide | 9 | 6846% x2 | same | 291, 179 |
+| 424 | Mountain Divide | 9 | 6846% x2 | same | 291, 179, 269 |
 | 1270 | Retaliation: Decapitation | 50 | 1218% x2 | same | 195, 142 |
+| 1278 | Carver: Typhoon | 8 | 3196% x2 | same | 119, 91 |
 | 1451 | Ultimate: Nemesis Slash | 0 | 1248% x3, 3120% x3 | same, line by line, over all its versions | 98 |
 | 1454 | Arrow Grapple III | 10 | 2074% x2 | same | 123 |
+| 1462 | Stub Arrow: Evasive Shot | 8 | 1103% x2 | same | 98, 103 |
+| 1465 | Rising Storm: Blaze | 9 | 5570% x4 | other hits than the tooltip's | 174 |
 | 1989 | Counter Assassination | 7 | 722% x2, 722% x2 | same, with a key held or pressed | 246 |
 | 1999 | Crescent Blade Training V | 0 | 1514% x1, 1514% x1, 1514% x1, 1514% x1, 1514% x1 | each tooltip line alone | 212, 272 |
 | 2744 | Steel Gale | 15 | 1908% x4 | same | 108 |
@@ -122,14 +125,14 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 3157 | Absolute: Blunt Kick | 7 | 720% x2 | same | 94 |
 | 3158 | Absolute: Sweep Kick | 7 | 968% x2 | same | 88 |
 | 3159 | Absolute: Roundhouse Kick | 7 | 1544% x2 | same | 86 |
-| 3161 | Absolute: Stub Arrow | 14 | 1103% x2 | same | 97, 83, 68, 97 |
+| 3161 | Absolute: Stub Arrow | 14 | 1103% x2 | same | 97, 83, 68 |
 | 3164 | Absolute: Dragon Claw | 5 | 1926% x2, 3300% x2 | same, line by line, over all its pieces | 62 |
 | 3165 | Absolute: Blind Thrust | 6 | 2350% x2 | same | 97, 140 |
 | 3166 | Absolute: Nemesis Slash | 8 | 2562% x2 | same | 127 |
 | 3168 | Absolute: Lunar Slash | 7 | 1878% x2, 1878% x2 | same, with a key held or pressed | 118 |
 | 3230 | Absolute: Charged Stub Arrow | 6 | 2355% x2 | same, with a key held or pressed | 137 |
 | 3559 | Godslayer: Force Palm | 120 | 16889% x1, 16889% x2 | same | 487 |
-| 4028 | Gale Slash | 10 | 3051% x2, 3051% x2 | same | 219, 175 |
+| 4028 | Gale Slash | 10 | 3051% x2, 3051% x2 | same, on one enemy | 219, 175 |
 | 4029 | Storm Slash | 10 | 3821% x4 | same | 167 |
 | 4744 | Prime: Divider IV | 4 | 2905% x2, 7547% x2 | same | 147 |
 | 4748 | Prime: Dragon Bite IV | 3 | 3053% x2, 1088% x1, 1632% x3 | same, line by line, over all its pieces | 89, 89 |
@@ -142,5 +145,5 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 4762 | Prime: Cyclone Slash III | 9 | 3196% x2, 3196% x2 | same | 141, 100, 112 |
 | 4765 | Prime: Backstep Slash III | 5 | 3909% x2 | same | 137 |
 | 4767 | Prime: Crust Crusher | 14 | 7983% x2 | same | 203 |
-| 4768 | Prime: Flame Rush | 5 | 1002% x2 | same, with a key held or pressed | 187 |
+| 4768 | Prime: Flame Rush | 5 | 1002% x2 | same, with a key held or pressed | 187, 174 |
 | 6122 | Elvia: Immovable Path | 15 | 7830% x3 | same | 217 |

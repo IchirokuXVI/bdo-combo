@@ -1,18 +1,16 @@
 import preview from '../../../.storybook/preview'
 import hashashinFile from '../../../docs/research/hashashin-succession/game-skills.json'
-import combosFile from '../../../docs/research/ninja-succession/combos.json'
-import { builderChecks, researchedSkills, type BuilderSkills } from '../../data/builderView.ts'
+import { builderChecks, type BuilderSkills } from '../../data/builderView.ts'
 import { fromSeq, placeWaits, scoreBuilding } from '../../data/comboBuilder.ts'
-import { methodData, sourceData } from '../../data/dpsMethod.ts'
+import { sourceData } from '../../data/dpsMethod.ts'
 import { gameSource } from '../../data/gameMethod.ts'
 import type { GameSkillsFile } from '../../data/gameSkills.ts'
-import { COMBO_SOURCES, sourceFor, type CombosFile } from '../../data/researchData.ts'
-import { NINJA_SUCCESSION_SKILLS } from '../../data/skillData.ts'
+import { sourceFor } from '../../data/researchData.ts'
+import { FOOTAGE_DATA as data, FOOTAGE_SKILLS as skills } from '../../data/footageSamples.ts'
 import { CheckList } from './CheckList.tsx'
 
-// The real checks, worked out by the app, with Melee AP +20 up for 6 s.
-const data = methodData(NINJA_SUCCESSION_SKILLS, (combosFile as CombosFile).skills)
-const skills = researchedSkills(COMBO_SOURCES[0], data)
+// The real checks, worked out by the app, with Melee AP +20 up for 6 s,
+// from the footage samples.
 function checks(seq: string, { loop = false, waits = false } = {}) {
   let steps = fromSeq(seq)
   if (waits) steps = placeWaits(steps, loop, data, { effectsUp: { AP: 6 } })
@@ -75,6 +73,12 @@ export const FromTheGameFiles = meta.story({
 export const PairNotSure = meta.story({
   name: 'A pair that is not sure',
   args: { checks: fileChecks('5493 5516 5673') },
+})
+
+/** Two Rabam skills of one choice: the character can learn only one (decision 0066). */
+export const LearnedTogether = meta.story({
+  name: 'Skills that cannot be learned together',
+  args: { checks: fileChecks('5711 5673 5710') },
 })
 
 /** An empty combo: no buff is applied yet, but Melee AP +20 is up at the start (decision 0063). */

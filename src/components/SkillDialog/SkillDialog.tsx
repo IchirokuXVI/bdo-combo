@@ -12,7 +12,7 @@ import styles from './SkillDialog.module.scss'
 
 /** A skill a slot can show. */
 export type SkillChoice = {
-  /** What the slot saves: the skill's code, or its number as text for a class with no research. */
+  /** What the slot saves: the skill's number, as text. */
   code: string
   name: string
   /** Without it the code is drawn in its place. */
@@ -55,9 +55,9 @@ function whereIs(code: string, slot: string, slots: readonly MiniatureSlot[]) {
 /**
  * Chooses the skill of one slot of an unlocked layout, or takes the slot away
  * (mocks 30 and 33): a search, a map with the slot marked, and every skill
- * that fits the slot, with the slots it is already in. For a class the app
- * has no research for, it lists every skill by name and says that it does
- * not know which of them fit a quick slot. While those skills are read it
+ * that fits the slot, with the slots it is already in. Where the tooltips do
+ * not say which skills fit a quick slot, it lists them all and says that it
+ * does not know. While those skills are read it
  * says so, and when that failed it offers to try again.
  */
 export function SkillDialog({

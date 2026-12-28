@@ -8,22 +8,6 @@
   outline: none;
 }
 
-// On a phone the two smaller buttons share a row (mock 50).
-.actions {
-  display: contents;
-
-  @include phone {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-8);
-    width: 100%;
-
-    > :last-child {
-      grid-column: 1 / -1;
-    }
-  }
-}
-
 .folder {
   display: flex;
   flex-direction: column;

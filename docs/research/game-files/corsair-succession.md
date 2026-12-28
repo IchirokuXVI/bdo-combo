@@ -1,6 +1,6 @@
 # Corsair Succession from the game's files
 
-Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`corsair-succession.json`](corsair-succession.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -12,13 +12,13 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | | |
 |---|---|
 | active skills | 51 |
-| with damage | 34 |
-| hits explained | 34 |
+| with damage | 37 |
+| hits explained | 37 |
 | hits not explained | 0 |
-| with ways into other skills | 34 |
-| starts | 64 |
-| pairs "start of A into B" with a way in | 1674 |
-| of them only with a condition that could not be judged | 171 |
+| with ways into other skills | 37 |
+| starts | 74 |
+| pairs "start of A into B" with a way in | 2090 |
+| of them only with a condition that could not be judged | 268 |
 
 ## Checks
 
@@ -30,8 +30,8 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 642 the same; 0 only in the game, 0 only in ours |
 | key lines | 203 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 31 in both; 3 only here, 33 only in ours |
-| hits against the tooltip | 25 same; 6 same, with every max used; 3 same, with a key held or pressed |
-| the time rule against the lengths stored in the class's file | 4265 of 4269 directly, 4 more when counted in steps of 1/100 s; 95 with slow motion left out |
+| hits against the tooltip | 27 same; 6 same, with every max used; 3 same, with a key held or pressed; 1 within the tooltip's max |
+| the time rule against the lengths stored in the class's file | 4319 of 4323 directly, 4 more when counted in steps of 1/100 s; 95 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 31394 of 137607: kind 21 31030, word 216 355, word 82 45 |
 
 ## Differences
@@ -75,11 +75,11 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 6674 | Close Quarters: Basic V | damage only here | | in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out |
 | 6724 | Elvia: Dark Mists | damage only here | | in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out |
 
-Conditions that could not be judged, by the pairs that need them: `kind21?(1,0,0)` 114; `not learned(6736)` 57.
+Conditions that could not be judged, by the pairs that need them: `kind21?(1,0,0)` 202; `not learned(6736)` 66.
 
 Leaps, taken to land on level ground: 6640 Prime: Wipe Out III.
 
-6624 Prime: Heirloom of the Crow (no damage line) adds attacks to: Absolute: Splashin' Around, Absolute: Whirlpool, Absolute: Crashing Wave, Absolute: Squall, Absolute: Tidal Slash, Absolute: Sea Prowler, Prime: Wave Lash IV, Prime: Storming Gale IV, Prime: Ocean Melancholy IV, Prime: Wipe Out III, Prime: Storm Surge III, Prime: Ocean's Pearl III, Prime: Whirling Slash, Prime: Wave Pout, Rising Whirlpool, Wave Blast, Prime: Cap'n's Orders: Open Fire!, Prime: Ocean's Allure, Vigor Rush.
+6624 Prime: Heirloom of the Crow (no damage line) adds attacks to: Absolute: Whirlpool, Absolute: Crashing Wave, Absolute: Squall, Absolute: Tidal Slash, Flow: Raging Torrent III, Absolute: Sea Prowler, Prime: Wave Lash IV, Prime: Storming Gale IV, Prime: Ocean Melancholy IV, Prime: Wipe Out III, Prime: Storm Surge III, Prime: Ocean's Pearl III, Prime: Whirling Slash, Prime: Wave Pout, Rising Whirlpool, Wave Blast, Prime: Cap'n's Orders: Open Fire!, Prime: Ocean's Allure, Vigor Rush.
 
 ## Left out
 
@@ -102,10 +102,12 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 3559 | Godslayer: Force Palm | 120 | 16889% x1, 16889% x2 | same | 489 |
 | 6487 | Absolute: Splashin' Around | 0 | 2133% x1, 2133% x1, 2133% x1, 2133% x1, 2133% x1, 2133% x1 | same, with a key held or pressed | 143 |
 | 6496 | Absolute: Wave Breaker | 0 | 3000% x1 | same | 178, 146, 186 |
-| 6502 | Absolute: Whirlpool | 7 | 2228% x1, 2228% x2 | same, with a key held or pressed | 158, 144 |
+| 6502 | Absolute: Whirlpool | 7 | 2228% x1, 2228% x2 | same, with a key held or pressed | 158, 157, 144 |
 | 6518 | Absolute: Crashing Wave | 8 | 4883% x1, 3807% x2, 7614% x1 | same | 238, 195, 232 |
+| 6525 | Mareca Swing | 4 | 2133% x1 | same | 230, 202, 202, 220 |
 | 6535 | Absolute: Squall | 5 | 5866% x2 | same | 115 |
 | 6545 | Absolute: Tidal Slash | 5 | 2481% x2 | same | 163, 147 |
+| 6548 | Flow: Raging Torrent III | 6 | 2481% x4 | same | 125, 98 |
 | 6554 | Absolute: Sea Prowler | 5 | 3408% x1 | same | 150, 172 |
 | 6629 | Prime: Wave Lash IV | 9 | 5181% x2, 5181% x1 | same | 146, 178, 163 |
 | 6633 | Prime: Storming Gale IV | 7 | 4225% x2, 4225% x1 | same | 146, 130 |
@@ -117,8 +119,9 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 6648 | Prime: Mareca: Spiral Soak | 10 | 9186% x1, 15310% x2 | same, with every max used | 188, 169, 160, 102 |
 | 6649 | Prime: Mareca: Jet Stream | 20 | 3821% x5, 5411% x2, 5411% x2 | same | 277, 277 |
 | 6650 | Prime: Mareca: Whale Song | 12 | 3903% x3, 9757% x2 | same | 203, 141 |
-| 6651 | Prime: Whirling Slash | 5 | 1975% x2, 6568% x1 | same | 200, 177, 210 |
+| 6651 | Prime: Whirling Slash | 5 | 1975% x2, 6568% x1 | same | 200, 177, 200, 210 |
 | 6652 | Prime: Wave Pout | 6 | 9086% x2 | same | 118, 110, 104 |
+| 6658 | Flow: After the Storm | 7 | 4058% x4 | within the tooltip's max | 187, 151 |
 | 6665 | Absolute: Tide's Kiss | 6 | 7236% x2 | same | 77 |
 | 6668 | Absolute: Overflow | 6 | 6372% x1 | same, with every max used | 155 |
 | 6674 | Close Quarters: Basic V | 0 | 2103% x1, 2103% x1, 2103% x1, 2103% x1, 2103% x1, 2103% x1, 2103% x1 | same, with a key held or pressed | 115, 138 |

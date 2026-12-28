@@ -6,8 +6,10 @@ summary) and S71 (the class sheets it links to), in [sources.md](sources.md).
 
 What it is for: a reference to look things up in and to compare our figures
 with. The owner decided on 2026-12-25 that the combos are **not** imported into
-the app. No combo or time of these sheets is copied here, except the examples
-under "Our times against theirs"; if the sheets are closed, they are gone.
+the app. This page copies none of their combos or times, except the examples
+under "Our times against theirs". For each spec, up to four combos, most of them
+from these sheets, are written out in `<class-spec>/mechanics.md`, to compare
+our figures with; [class-mechanics.md](class-mechanics.md) lists those pages.
 
 The counts and comparisons on this page are `computed` on 2026-12-25 from the
 sheets' own Excel export, by one-off scripts that were not kept. "How to read

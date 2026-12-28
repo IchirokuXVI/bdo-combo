@@ -5,8 +5,7 @@
 // every one of them is an estimate (decision 0049).
 //
 // The files are many and large: the one of a class and spec is fetched the
-// first time a page needs it, and kept. Succession Ninja has its times from
-// footage (`skills.json`), so only the Skills page fetches its file.
+// first time a page needs it, and kept.
 
 import { useEffect, useSyncExternalStore } from 'react'
 import type { ClassSpec } from './classes.ts'
@@ -25,6 +24,8 @@ export type GameBuff = {
   level: number
   /** What it gives, one field. None: it counts for nothing. */
   gives?: Gives
+  /** Not in the files: any hit gives it, as a learned skill makes it do (`withGiven`). */
+  on_hit?: true
 }
 
 /** An attack of a piece. */
@@ -92,17 +93,34 @@ export type GameCut =
   | readonly [number, number, string, number]
   | readonly [number, number, string, number, readonly string[]]
 
-/** The ways out into one skill: the first, and the first after every attack has landed. */
-export type GameCuts = { both?: GameCut; early?: GameCut; after_hits?: GameCut }
+/**
+ * The ways out into one skill: the first, the first after every attack has
+ * landed, and between them the first after each other group of attacks.
+ */
+export type GameCuts = {
+  both?: GameCut
+  early?: GameCut
+  between?: readonly GameCut[]
+  after_hits?: GameCut
+  /** The skills the game looks at first that have the same keys: one that can be used comes out in place of this one. */
+  behind?: readonly number[]
+}
+
+/** How a skill begins when no skill leads into it and it does not begin from standing. */
+export type Begins = 'moving' | 'after'
 
 /** The pieces in playing order, and the ways out into each other skill, by its number. */
 export type GameRoute = {
   pieces: readonly GamePiece[]
   cuts: Readonly<Record<string, GameCuts>>
+  /** On a start: the other way of playing it, with the key held or without, with its own ways out (decision 0057, point 2). */
+  also?: GameRoute
 }
 
 export type GameSkill = {
   name: string
+  /** The skill the game plays this one with, by itself: it is never a step of its own. */
+  part_of?: number
   /** Seconds. */
   cooldown: number
   /** What a use costs. */
@@ -111,11 +129,32 @@ export type GameSkill = {
   hp: number
   /** `[percent, hits]` for each damage line of the tooltip. */
   damage: readonly GameDamage[]
+  /** The percentage of each line number of the attacks, line 1 first, where it is not the tooltip's order. */
+  lines?: readonly number[]
+  /**
+   * A start with all the tooltip's hits lacks a damage line that other attacks of the class do:
+   * a key, a form or an ammo of its own. Its attacks then do what their lines say.
+   */
+  line_elsewhere?: true
   /** The skill's own Critical Hit Rate bonus in points: 100 is +100%. */
   crit: number
   /** The hits the tooltip promises. A line it repeats counts each time, so it can be more than `damage` adds up to. */
   tooltip_hits: number
   quick_slot_only: boolean
+  /** It can be used while it is on cooldown. */
+  usable_on_cooldown?: true
+  /**
+   * How it begins when no skill leads into it: `moving` only out of a step, a
+   * run, a jump, a dodge or a guard, `after` only out of another skill. None: from
+   * standing, or from a Quick Slot.
+   */
+  begins?: Begins
+  /** From standing, as `behind` of a way out. */
+  behind?: readonly number[]
+  /** One of these must have been used before it, however long ago. */
+  needs?: readonly number[]
+  /** The styles of the generator and the suggestions that leave it out. */
+  not_in?: readonly string[]
   /** The key lines and the other lines of the tooltip, in the game's order. */
   keys: readonly string[]
   tooltip: readonly string[]
@@ -141,6 +180,19 @@ export type GameSkill = {
   versions?: Readonly<Record<string, unknown>>
   /** One entry for each field that holds our own value (decision 0056). */
   changed?: readonly GameChanged[]
+  /** Attacks whose damage only a class sheet gives (decision 0076). They are in the pieces like any other. */
+  sheet?: readonly GameSheetFigure[]
+}
+
+/** Attacks whose damage comes in part from a class sheet. */
+export type GameSheetFigure = {
+  /** "Spirit Arrows". */
+  what: string
+  /** Those the files give, and all of them with the sheet's. */
+  game: readonly GameDamage[]
+  damage: readonly GameDamage[]
+  why: string
+  source: string
 }
 
 /** A field of a skill with our own value: what the files say of it, and why ours is there. */
@@ -166,6 +218,15 @@ export type IgnoredSkill = {
   tooltip: readonly string[]
 }
 
+/**
+ * Skills of which a character can learn only one (decision 0066). One that is
+ * not in `skills` is a passive, which no combo uses.
+ */
+export type GameChoice = {
+  kind: 'rabam' | 'prime' | 'core' | 'other'
+  skills: readonly { no: number; name: string }[]
+}
+
 export type GameSkillsFile = {
   client: number
   checked: string
@@ -178,6 +239,9 @@ export type GameSkillsFile = {
    * `skills`: no combo or layout offers it, only the Skills page shows it.
    */
   ignored: Readonly<Record<string, IgnoredSkill>>
+  choices: readonly GameChoice[]
+  /** The Succession passives that `passive_hits` name, by number. */
+  passives?: Readonly<Record<string, { name: string }>>
   /** Skill number, as text → the skill. */
   skills: Readonly<Record<string, GameSkill>>
 }
@@ -202,12 +266,13 @@ export function withoutIgnored<Row extends { no: number; name: string }>(
   })
 }
 
+/** Those of the skills that can be a step of a combo: without the ones the game plays by itself with another. */
+export const asSteps = <Row extends { no: number }>(rows: readonly Row[], file: GameSkillsFile | undefined) =>
+  rows.filter(({ no }) => file?.skills[String(no)]?.part_of === undefined)
+
 const files = import.meta.glob<GameSkillsFile>('../../docs/research/*/game-skills.json', {
   import: 'default',
 })
-
-/** Its times come from footage (decision 0049, point 2): no combo needs its file. */
-const FROM_FOOTAGE = 'ninja-succession'
 
 /** `Dark Knight`, `Succession` → `dark-knight-succession`, the folder of its files. */
 export const specFolder = (of: ClassSpec) =>
@@ -278,17 +343,15 @@ export function useGameSkills(specs: readonly string[]): number {
   useEffect(() => {
     for (const one of wanted === '' ? [] : wanted.split('\n')) {
       const [className, spec] = one.split('|')
-      const of = { class: className, spec }
-      if (specFolder(of) !== FROM_FOOTAGE) void loadGameSkills(of)
+      void loadGameSkills({ class: className, spec })
     }
   }, [wanted])
   return useSyncExternalStore(subscribe, () => version)
 }
 
 /**
- * The files of these classes and specs for the Skills pages, Succession
- * Ninja's too: each file once it is there, and whether one could not be
- * fetched.
+ * The files of these classes and specs for the Skills pages: each file once
+ * it is there, and whether one could not be fetched.
  */
 export function useSkillFiles(specs: readonly ClassSpec[]) {
   const wanted = specs.map(specKey).join('\n')

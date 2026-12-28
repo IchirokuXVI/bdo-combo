@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { expect, fireEvent, fn, waitFor, within } from 'storybook/test'
 import preview from '../../../.storybook/preview'
+import { SKILL_TABLE } from '../../data/ninjaLoaded.ts'
 import type { NotSavedReason } from '../../components/NotSavedMessage/NotSavedMessage.tsx'
 import { sampleScreenshot } from '../../components/Screenshot/sampleScreenshot.ts'
 import { ScreenshotContext } from '../../components/Screenshot/screenshotContext.ts'
@@ -141,16 +142,16 @@ const meta = preview.meta({
 })
 
 /**
- * Mocks 2 and 112, stopped, with the parameters of a first visit: 110,404
- * %/s, 9.16 s, attack speed up to 43%, and "Hermesia Castle, 2,220 AP" under
+ * Mocks 2 and 112, stopped, with the parameters of a first visit: 95,917
+ * %/s, 10.95 s, attack speed up to 46%, and "Hermesia Castle, 2,220 AP" under
  * them. The first visit has 50%, so it says that this is too fast. No damage: the user gave neither AP nor monster. Every slot in view.
  */
 export const C1ComboTab = meta.story({ name: 'C1, Combo tab' })
 
 /**
  * Mock 112: with Black Spirit's Rage ticked the user has 75% attack speed
- * and C1 works up to 43%. The figures, the chart and the steps are those at
- * 43%, and the message names the skill that is not ready.
+ * and C1 works up to 46%. The figures, the chart and the steps are those at
+ * 46%, and the message names the skill that is not ready.
  */
 export const TooFast = meta.story({
   name: 'Too fast for the combo',
@@ -164,8 +165,8 @@ export const TooFastPhone = meta.story({
 })
 
 /**
- * AP typed (2,117, so 2,220 used) and Hermesia Castle chosen: 426,698
- * damage a second beside the skill percent (dps-method.md, "Parameters").
+ * AP typed (2,117, so 2,220 used) and Hermesia Castle chosen: 370,708
+ * damage a second beside the skill percent (dps-method.md, "Succession Ninja").
  * The chart and the steps stay in `%/s` (decision 0058, point 17).
  */
 export const WithDamage = meta.story({
@@ -182,7 +183,7 @@ export const WithDamagePhone = meta.story({
 /** Mock 3: C1 to C20 and Q1 to Q20. A ready-made layout has no keys. */
 export const C1LayoutTab = meta.story({ name: 'C1, Layout tab', args: { tab: 'layout' } })
 
-/** Mock 2 at 2.40 s: Fox Claw lit, its row marked, the cooldowns of the skills before. */
+/** Mock 2 at 2.40 s: Heart Aiming lit, its row marked, the cooldowns of the skills before. */
 export const PlayingAt240 = meta.story({ name: 'Playing at 2.40 s', args: { startTime: 2.4 } })
 
 /**
@@ -304,15 +305,15 @@ function built(seq: string, loop = false): Partial<ComboPageProps> {
  */
 export const SavedComboWithUntimedSkills = meta.story({
   name: 'Saved combo, skills with no timings',
-  args: built('SS FB RR SF NS FC BH BM GC SS M AC'),
+  args: built('SS FB RR SF NS FC BH BM GC SS M TC'),
 })
 
 const loop = '~M FB SS HA EM BS FC BM GC SF M ST CT DC MD SM FB RR M EM'
 
 /**
  * A loop saved from the builder is scored: the repeating pass first, with
- * its wait back to the start (64,941 %/s over 14.67 s), then its first pass
- * (103,580 %/s), as mock 112. It works from 29% to 43% attack speed.
+ * its wait back to the start (64,218 %/s over 14.84 s), then its first pass
+ * (95,133 %/s), as mock 112. It works from 45% to 46% attack speed.
  */
 export const SavedLoop = meta.story({ name: 'Saved loop', args: built(loop, true) })
 
@@ -326,14 +327,14 @@ export const SavedLoopPhone = meta.story({
 export const MoveToAStep = meta.story({
   name: 'Move to a step',
   play: async ({ canvas }) => {
-    // Step 9, Black Moonlight, is being pressed at 2.80 s and is in C10 (`cd9`).
+    // Step 9, Black Moonlight, is being pressed at 4.10 s and is in C10 (`cd9`).
     fireEvent.change(canvas.getByRole('slider', { name: 'Position in the combo' }), {
-      target: { value: '2.8' },
+      target: { value: '4.1' },
     })
-    await expect(canvas.getByRole('img', { name: 'C10, Black Moonlight, pressed now' })).toBeVisible()
+    await expect(canvas.getByRole('img', { name: 'C10, Prime: Black Moonlight III, pressed now' })).toBeVisible()
     const rows = canvas.getAllByRole('row').filter((row) => row.getAttribute('aria-current') === 'step')
     await expect(rows).toHaveLength(1)
-    await expect(rows[0]).toHaveTextContent('Black Moonlight')
+    await expect(rows[0]).toHaveTextContent('Prime: Black Moonlight III')
   },
 })
 
@@ -365,8 +366,8 @@ export const FullScreenAndBack = meta.story({
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Full screen' }))
     const dialog = canvas.getByRole('dialog', { name: `${c1.layout!.name}, full screen` })
-    // C1 takes 9.16 s at the default parameters (dps-method.md, "Parameters").
-    await expect(dialog).toHaveTextContent('2.40 / 9.16 s')
+    // C1 takes 10.95 s at the default parameters (dps-method.md, "Succession Ninja").
+    await expect(dialog).toHaveTextContent('2.40 / 10.95 s')
     await userEvent.keyboard('{Escape}')
     await expect(canvas.queryByRole('dialog')).toBeNull()
     await expect(canvas.getByRole('button', { name: 'Full screen' })).toHaveFocus()
@@ -466,11 +467,11 @@ function SavedLayout(
   props: ComboPageProps & {
     records: readonly SavedRecord[]
     full?: boolean
-    /** The table of every skill, for a layout of a class with no research. */
+    /** The table of every skill. */
     table?: SkillTable
   },
 ) {
-  const { records: start, full, table, ...rest } = props
+  const { records: start, full, table = SKILL_TABLE, ...rest } = props
   const [records, setRecords] = useState(start)
   const { id } = start[0]
   const page = useSavedPage(
@@ -515,7 +516,7 @@ export const Unlocked = meta.story({
 
 // Story data: Red Rain in C1 too.
 const twice = [
-  ...changeSlots(copy, copy[0].id, setSkill(shipped, 'C1', 'RR'), make.now),
+  ...changeSlots(copy, copy[0].id, setSkill(shipped, 'C1', '4724'), make.now),
   ...copy.slice(1),
 ]
 
@@ -596,12 +597,12 @@ export const AddASlotAndSave = meta.story({
     await expect(add).toHaveAccessibleName('Add a quick slot, 14 of 20 used')
 
     await userEvent.click(canvas.getByRole('button', { name: 'Choose skill' }))
-    await userEvent.click(canvas.getByRole('button', { name: /^Red Rain/ }))
-    await expect(canvas.getByRole('group', { name: /^Slot Q/ })).toHaveTextContent('Red Rain')
+    await userEvent.click(canvas.getByRole('button', { name: /^Prime: Red Rain/ }))
+    await expect(canvas.getByRole('group', { name: /^Slot Q/ })).toHaveTextContent('Prime: Red Rain')
     await userEvent.click(canvas.getByRole('button', { name: 'Save changes' }))
     await expect(canvas.getByRole('button', { name: 'Saved' })).toBeVisible()
     await userEvent.click(canvas.getByRole('button', { name: 'Lock' }))
-    await expect(canvas.getByRole('img', { name: /^Q\d+, Red Rain$/ })).toBeVisible()
+    await expect(canvas.getByRole('img', { name: /^Q\d+, Prime: Red Rain$/ })).toBeVisible()
     await expect(canvas.getByRole('button', { name: 'Edit' })).toBeVisible()
   },
 })
@@ -612,7 +613,7 @@ export const ChangesNotSaved = meta.story({
   args: onLayoutTab,
   render: (args) => <SavedLayout {...args} records={copy} full />,
   play: async ({ canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole('button', { name: /^C16 Beheading the Dead/ }))
+    await userEvent.click(canvas.getByRole('button', { name: /^C16 Prime: Beheading the Dead IV/ }))
     await userEvent.click(canvas.getByRole('button', { name: 'Remove slot' }))
     await userEvent.click(canvas.getByRole('button', { name: 'Save changes' }))
     await expect(canvas.getByRole('alert')).toHaveTextContent('Not saved')
@@ -630,7 +631,7 @@ export const ShowSkillInputs = meta.story({
     await userEvent.click(options)
     await userEvent.click(canvas.getByRole('switch', { name: 'Show skill inputs' }))
     await userEvent.click(options)
-    await expect(canvas.getByRole('img', { name: 'C10, Black Moonlight, LMB' })).toBeVisible()
+    await expect(canvas.getByRole('img', { name: 'C10, Prime: Black Moonlight III, LMB' })).toBeVisible()
   },
 })
 
@@ -666,26 +667,26 @@ export const ChangeASkillsText = meta.story({
   render: (args) => <SavedLayout {...args} records={copy} />,
   play: async ({ canvas, userEvent }) => {
     const confirm = () => userEvent.click(canvas.getByRole('button', { name: 'Use text' }))
-    await userEvent.click(canvas.getByRole('button', { name: /^C10, Black Moonlight/ }))
+    await userEvent.click(canvas.getByRole('button', { name: /^C10, Prime: Black Moonlight III/ }))
     await userEvent.click(canvas.getByRole('button', { name: 'LMB, change the text' }))
     await userEvent.click(canvas.getByRole('radio', { name: /^SFT\+C/ }))
     await confirm()
     await expect(
-      canvas.getByRole('button', { name: 'C10, Black Moonlight, SFT+C' }),
+      canvas.getByRole('button', { name: 'C10, Prime: Black Moonlight III, SFT+C' }),
     ).toBeVisible()
 
     await userEvent.click(canvas.getByRole('button', { name: 'SFT+C, change the text' }))
     await userEvent.type(canvas.getByRole('textbox', { name: 'Note' }), 'After Fox Claw')
     await confirm()
     await expect(
-      canvas.getByRole('button', { name: 'C10, Black Moonlight, After Fox Claw' }),
+      canvas.getByRole('button', { name: 'C10, Prime: Black Moonlight III, After Fox Claw' }),
     ).toBeVisible()
     await userEvent.click(canvas.getByRole('button', { name: 'Save changes' }))
 
     await userEvent.click(canvas.getByRole('button', { name: 'After Fox Claw, change the text' }))
     await userEvent.clear(canvas.getByRole('textbox', { name: 'Note' }))
     await confirm()
-    await expect(canvas.getByRole('button', { name: 'C10, Black Moonlight, LMB' })).toBeVisible()
+    await expect(canvas.getByRole('button', { name: 'C10, Prime: Black Moonlight III, LMB' })).toBeVisible()
     await userEvent.click(canvas.getByRole('button', { name: 'Save changes' }))
     await expect(canvas.getByRole('button', { name: 'Saved' })).toBeVisible()
   },
@@ -706,9 +707,9 @@ export const SetTheKeys = meta.story({
     await press('Set key of Q7')
     await press('8')
     await press('Use key')
-    await expect(canvas.getByRole('button', { name: 'Q7, Target Chase, 8' })).toBeVisible()
+    await expect(canvas.getByRole('button', { name: 'Q7, Target Chase III, 8' })).toBeVisible()
 
-    await press('Q8, Ninja Step')
+    await press('Q8, Ninja Step III')
     await press('Set key')
     await pressSwitch('Use ALT combination')
     await press('ALT + 8')
@@ -716,14 +717,14 @@ export const SetTheKeys = meta.story({
     await press('Save changes')
     await press('Layout options')
     await pressSwitch('Show skill inputs')
-    await expect(canvas.getByRole('button', { name: 'Q7, Target Chase, 8' })).toBeVisible()
-    await expect(canvas.getByRole('button', { name: 'Q8, Ninja Step, ALT + 8' })).toBeVisible()
+    await expect(canvas.getByRole('button', { name: 'Q7, Target Chase III, 8' })).toBeVisible()
+    await expect(canvas.getByRole('button', { name: 'Q8, Ninja Step III, ALT + 8' })).toBeVisible()
 
     await press('ALT + 8, change the key of Q8')
     await pressSwitch('Use ALT combination')
     await press('Use key')
-    await expect(canvas.getByRole('button', { name: 'Q8, Ninja Step, 8' })).toBeVisible()
-    await expect(canvas.getByRole('button', { name: 'Q7, Target Chase' })).toBeVisible()
+    await expect(canvas.getByRole('button', { name: 'Q8, Ninja Step III, 8' })).toBeVisible()
+    await expect(canvas.getByRole('button', { name: 'Q7, Target Chase III' })).toBeVisible()
   },
 })
 

@@ -1,7 +1,7 @@
 # Succession Ninja: skill times and link rules
 
 Status: accepted
-Last updated: 2026-12-24
+Last updated: 2026-12-26
 
 The skill times and the rules for linking skills that strings and combos
 are built from. Region NA/EU, PvE, footage published 2025-12-28 to
@@ -18,7 +18,9 @@ Evidence is in `../docs/research/ninja-succession/`:
 game's files yet. Links and times may
 ([decision 0049](decisions/0049-times-and-links-from-the-game-files.md)): this
 class passed its check with the owner's recordings, not with the videos S06
-and S12. A time taken from the files will be marked as such here.
+and S12. The app no longer uses these times: it takes those of every class from
+the files ([decision 0071](decisions/0071-ninja-from-the-game-files.md),
+`proposed`). The search scripts and the strings below still use them.
 
 ## How a time is chosen
 
@@ -221,7 +223,7 @@ Boss Slaughter sat in the movement column of the user's layout E, whose
 note `ninja-l2.md` was removed on 2026-12-16 and is in git history); the others deal none (`../docs/research/ninja-succession/skill-list.md`).
 They are not part of any string or search. Until they are measured, the
 combo builder lets them be placed anywhere, with no time, no damage and no
-link rule: they are left out of the times and the DPS
+link rule, when it reads this data: they are left out of the times and the DPS
 ([decision 0039](decisions/0039-how-the-combo-builder-checks-a-combo.md),
 point 7; `dps-method.md`, "What is shown when data is missing"). The rules
 below are not applied until then. The research combo builder

@@ -1,4 +1,5 @@
 import preview from '../../../.storybook/preview'
+import '../../data/ninjaLoaded.ts'
 import { miniature } from '../../data/browse.ts'
 import { LAYOUTS, type Layout } from '../../data/researchData.ts'
 import { LayoutMiniature } from './LayoutMiniature.tsx'
@@ -62,14 +63,14 @@ export const NoLayout = meta.story({
   args: { layout: null, label: '' },
 })
 
-/** Ankle Cutter (`AC`) has no icon in the app: its code is drawn. */
+/** A skill number the app knows nothing of has no icon: the number is drawn. */
 export const SlotWithNoIcon = meta.story({
   name: 'Slot with no icon',
   args: {
     label: 'Two slots',
     layout: miniature({
       ...c1,
-      cd: [c1.cd[0], { slot: 19, skill: 'AC', dx: -400, dy: -175 }],
+      cd: [c1.cd[0], { slot: 19, skill: '999999', dx: -400, dy: -175 }],
       qs: [],
     }),
   },

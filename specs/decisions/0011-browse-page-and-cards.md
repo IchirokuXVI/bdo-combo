@@ -3,6 +3,7 @@
 Status: accepted
 Date: 2026-12-16
 Decided by: project owner
+Point 2 changed by [0069](0069-one-class-at-a-time.md), 2026-12-26: one class at a time, chosen in the page header
 
 ## Context
 

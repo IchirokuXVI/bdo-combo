@@ -1,7 +1,7 @@
 import { CornersOutIcon } from '@phosphor-icons/react'
 import { useState } from 'react'
 import { Button } from '../../components/Button/Button.tsx'
-import { ClassIcon } from '../../components/ClassIcon/ClassIcon.tsx'
+import { ClassField } from '../../components/ClassField/ClassField.tsx'
 import { Card, type CardNumber } from '../../components/Card/Card.tsx'
 import { ComboFilters } from '../../components/ComboFilters/ComboFilters.tsx'
 import { Emblem } from '../../components/Emblem/Emblem.tsx'
@@ -19,9 +19,9 @@ import {
   type SaveCharacter,
   type SaveValues,
 } from '../../components/SaveDialog/SaveDialog.tsx'
-import { SelectField } from '../../components/SelectField/SelectField.tsx'
 import { StableLabel } from '../../components/StableLabel/StableLabel.tsx'
-import { classLine } from '../../data/classLine.ts'
+import type { ClassSpec } from '../../data/classes.ts'
+import { classLine, className, classNames } from '../../data/classLine.ts'
 import { filteredCombos, type ComboFilterValues } from '../../data/comboOrder.ts'
 import styles from './BrowsePage.module.scss'
 
@@ -57,19 +57,13 @@ export type ShownLayout = {
 
 export type BrowseShow = 'combos' | 'layouts'
 
-/** Order and loops only are for combos. */
-export type BrowseFilters = ComboFilterValues & {
-  show: BrowseShow
-  /** A class name, or `''` for all classes. */
-  class: string
-}
+/** The class and spec shown, one at a time. Order and loops only are for combos. */
+export type BrowseFilters = ClassSpec & ComboFilterValues & { show: BrowseShow }
 
 export type BrowsePageProps = {
   items: readonly BrowseItem[]
   /** What the full screen of a layout's card shows. */
   layoutOf: (item: BrowseItem) => ShownLayout | undefined
-  /** Every class of the game, for the Class field. */
-  classes: readonly string[]
   filters: BrowseFilters
   onFiltersChange: (filters: BrowseFilters) => void
   /** The keys of the items already in the Library. */
@@ -89,14 +83,9 @@ const showOptions = [
 
 const saveLabels = ['Save', 'Saved'] as const
 
-function listWords(names: readonly string[]) {
-  if (names.length <= 1) return names.join('')
-  return `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`
-}
-
 /**
- * The landing page: every combo and layout the app ships, as cards,
- * filtered by list, class and loops only (mocks 1, 11, 12 and 15). It takes
+ * The landing page: the combos and layouts the app ships for one class and
+ * spec, as cards, filtered by list and loops only (mocks 12, 85, 137 and 139). It takes
  * its items and filters from outside and reports changes. Save asks for a name
  * and characters; on an item already in the Library it says "Saved" and opens
  * the saved copy (decision 0034).
@@ -104,7 +93,6 @@ function listWords(names: readonly string[]) {
 export function BrowsePage({
   items,
   layoutOf,
-  classes,
   filters,
   onFiltersChange,
   saved,
@@ -115,24 +103,26 @@ export function BrowsePage({
   const [saving, setSaving] = useState<BrowseItem | null>(null)
   const [fullScreen, setFullScreen] = useState<{ item: BrowseItem; layout: ShownLayout }>()
   const combos = filters.show === 'combos'
-  const filtered = items.filter(
-    (item) =>
-      (combos ? item.kind !== 'layout' : item.kind === 'layout') &&
-      (filters.class === '' || item.class === filters.class),
+  const listed = items.filter((item) => (item.kind === 'layout') !== combos)
+  const all = combos ? filteredCombos(listed, filters) : listed
+  const shown = all.filter(
+    (item) => item.class === filters.class && item.spec === filters.spec,
   )
-  const shown = combos ? filteredCombos(filtered, filters) : filtered
-
-  const withContent = classes.filter((name) =>
-    items.some((item) => item.class === name),
-  )
-  const noun = !combos ? 'layouts' : filters.loopsOnly ? 'loops' : 'combos'
+  const loopsOnly = combos && filters.loopsOnly
+  const noun = !combos ? 'layouts' : loopsOnly ? 'loops' : 'combos'
 
   return (
     <>
       <PageHeader
         title="Combos and layouts"
         emblem={<Emblem symbol="browse" />}
-        details="Ready to use. Save the ones you want to keep."
+        fields={
+          <ClassField
+            value={filters}
+            onChange={(of) => onFiltersChange({ ...filters, ...of })}
+            note="Ready to use. Save the ones you want to keep."
+          />
+        }
       />
       <main className={styles.page}>
         <div className={styles.filters}>
@@ -141,21 +131,6 @@ export function BrowsePage({
             options={showOptions}
             value={filters.show}
             onChange={(id) => onFiltersChange({ ...filters, show: id as BrowseShow })}
-          />
-          <SelectField
-            label="Class"
-            search="Search classes"
-            pictures
-            options={[
-              { value: '', label: 'All classes' },
-              ...classes.map((name) => ({
-                value: name,
-                label: name,
-                picture: <ClassIcon class={name} />,
-              })),
-            ]}
-            value={filters.class}
-            onChange={(value) => onFiltersChange({ ...filters, class: value })}
           />
           {combos && (
             <ComboFilters
@@ -219,23 +194,21 @@ export function BrowsePage({
         ) : (
           <div className={styles.empty}>
             <h2 className={styles.emptyTitle}>
-              {filters.class === ''
-                ? `No ${noun} yet`
-                : `No ${noun} for ${filters.class} yet`}
+              No {noun} for {className(filters)} yet
             </h2>
-            {withContent.length > 0 && (
+            {all.length > 0 && (
               <p className={styles.emptyText}>
-                {withContent.length === 1
-                  ? `${withContent[0]} is the only class with combos and layouts so far.`
-                  : `${listWords(withContent)} are the only classes with combos and layouts so far.`}
+                So far there are only {noun} for {classNames(all)}.
               </p>
             )}
-            <Button
-              kind="other"
-              onClick={() => onFiltersChange({ ...filters, class: '', loopsOnly: false })}
-            >
-              Clear filters
-            </Button>
+            {loopsOnly && (
+              <Button
+                kind="other"
+                onClick={() => onFiltersChange({ ...filters, loopsOnly: false })}
+              >
+                Clear filters
+              </Button>
+            )}
           </div>
         )}
       </main>

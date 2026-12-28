@@ -114,6 +114,47 @@
   }
 }
 
+// The last row of the box: what the combo gains from the buffs of the step.
+.adds {
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-8) var(--space-32);
+  min-width: 0;
+  padding-top: var(--space-16);
+  border-top: var(--line-1) solid var(--color-border);
+}
+
+.addsTitle {
+  flex: 1 1 var(--width-slot-box);
+  min-width: 0;
+  max-width: var(--width-slot-box);
+}
+
+.addsList {
+  display: grid;
+  flex: 999 1 var(--width-details);
+  min-width: 0;
+
+  @include phone {
+    flex-basis: 100%;
+  }
+
+  > * {
+    grid-area: 1 / 1;
+  }
+}
+
+// One place: a line for the buff, its figure, and two lines of words.
+.room {
+  visibility: hidden;
+
+  > div {
+    height: calc(3 * 1.3 * var(--text-14) + 1.3 * var(--text-18));
+  }
+}
+
 // The names stay while the track beside them scrolls. A lane has the same
 // height on both sides.
 .lanes {
@@ -149,6 +190,11 @@
     transparent var(--line-1)
   );
   background-size: var(--apart) 100%;
+
+  // The scale stays while a skill is dragged: what goes past the end shows once it is let go.
+  &[data-dragging] {
+    overflow-x: clip;
+  }
 }
 
 .label,
@@ -282,7 +328,7 @@
 .step {
   position: absolute;
   top: 0;
-  bottom: 0;
+  bottom: var(--space-16);
   z-index: 2;
   min-width: var(--line-3);
   padding: 0;
@@ -328,6 +374,55 @@
   .grey[aria-pressed='true'] > & {
     border-color: var(--color-accent);
   }
+}
+
+// The next skill can cut it short after another number of hits.
+.canDrag {
+  cursor: ew-resize;
+
+  &[aria-pressed='true'] {
+    touch-action: pan-y;
+  }
+}
+
+@mixin grip {
+  position: absolute;
+  top: var(--space-8);
+  right: var(--space-4);
+  box-sizing: border-box;
+  width: var(--space-4);
+  height: var(--space-12);
+  border: solid var(--color-page);
+  border-width: 0 var(--line-1);
+}
+
+.grip {
+  @include grip;
+}
+
+// Where the dragged skill can end: over its bar, clear of the hits under it.
+.stop {
+  position: absolute;
+  bottom: calc(var(--space-16) + var(--space-8) + var(--space-32));
+  z-index: 4;
+  width: var(--line-2);
+  height: var(--space-8);
+  background: var(--color-text);
+  pointer-events: none;
+}
+
+.dragText {
+  position: absolute;
+  bottom: calc(2 * var(--space-32) + var(--space-4));
+  z-index: 4;
+  padding: var(--space-4) var(--space-8);
+  border-radius: var(--corner-panel);
+  background: var(--color-text);
+  color: var(--color-page);
+  font-weight: var(--weight-600);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
 }
 
 .timeline {
@@ -387,7 +482,7 @@
 .wait {
   @include hatched;
   position: absolute;
-  bottom: var(--space-8);
+  bottom: calc(var(--space-16) + var(--space-8));
   display: flex;
   align-items: center;
   height: var(--space-32);
@@ -401,9 +496,24 @@
   }
 }
 
+// Right under the bar of its skill, over the line of the skill's time in full.
+.hit {
+  position: absolute;
+  bottom: calc(var(--space-12) + var(--line-1));
+  z-index: 2;
+  width: var(--line-2);
+  height: var(--space-8);
+  background: var(--color-text);
+  pointer-events: none;
+}
+
+.hitNow {
+  background: var(--color-accent);
+}
+
 .full {
   position: absolute;
-  bottom: 0;
+  bottom: var(--space-4);
   z-index: 3;
   box-sizing: border-box;
   height: var(--space-8);
@@ -467,6 +577,40 @@
   }
 }
 
+// With words on it: a form, or a count, as high as the count.
+.stretch {
+  height: calc(var(--line-3) + var(--count, 0.75) * var(--space-12));
+  border-right: var(--line-2) solid var(--color-panel);
+}
+
+.stretchText {
+  position: absolute;
+  top: 0;
+  box-sizing: border-box;
+  padding-left: var(--space-8);
+  overflow: hidden;
+  line-height: calc(var(--height-timeline-buff) / 2);
+  white-space: nowrap;
+}
+
+@mixin ring {
+  box-sizing: border-box;
+  width: var(--space-12);
+  height: var(--space-12);
+  border: var(--line-2) solid var(--color-text);
+  border-radius: 50%;
+  background: var(--color-panel);
+}
+
+// On the end of the bar: a skill uses up what was there.
+.usedUp {
+  @include ring;
+  position: absolute;
+  bottom: var(--space-4);
+  z-index: 1;
+  translate: -50% 0;
+}
+
 .open {
   border-right: var(--line-2) dotted var(--color-panel);
 }
@@ -498,6 +642,14 @@
   bottom: var(--space-4);
   width: var(--line-3);
   background: var(--color-text);
+}
+
+// Used while it is on cooldown: a hollow line.
+.useAgain {
+  box-sizing: border-box;
+  width: calc(var(--line-3) + var(--line-2));
+  border: var(--line-1) solid var(--color-text);
+  background: var(--color-panel);
 }
 
 // Beside the line where the counted combo ends: it is always there.
@@ -605,6 +757,39 @@
 .legendCurrent {
   width: var(--line-2);
   background: var(--color-accent);
+}
+
+.legendHit {
+  flex: none;
+  width: var(--line-2);
+  height: var(--space-8);
+  background: var(--color-text);
+}
+
+.legendAgain {
+  flex: none;
+  box-sizing: border-box;
+  width: calc(var(--line-3) + var(--line-2));
+  height: var(--space-16);
+  border: var(--line-1) solid var(--color-text);
+}
+
+.legendUsed {
+  @include ring;
+  flex: none;
+}
+
+.legendDrag {
+  @include sample;
+  position: relative;
+  height: var(--space-16);
+  background: var(--color-quiet-text);
+
+  &::after {
+    @include grip;
+    content: '';
+    top: var(--line-2);
+  }
 }
 
 .legendReady {

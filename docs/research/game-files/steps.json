@@ -1,0 +1,176 @@
+{
+  "checked": "2026-12-28",
+  "region": "NA/EU",
+  "patch": "client 3561",
+  "steps": [
+    {
+      "spec": "drakania-succession",
+      "skill": 6900,
+      "kind": "always_full",
+      "amount": 18,
+      "why": "The six skills that spend ions are read with ions stored: they come out at max output, with no charge. class-mechanics.json has what they do without.",
+      "source": "the installed client 3561: the ways in that ask for 3 ions"
+    },
+    {
+      "spec": "mystic-succession",
+      "skill": 5404,
+      "kind": "always_full",
+      "amount": 30,
+      "why": "The three skills that spend shards are read with all three: they come out in their stronger version. class-mechanics.json has what they do without.",
+      "source": "the installed client 3561: the ways in that ask for 30 pieces, 10 for a shard"
+    },
+    {
+      "spec": "maehwa-succession",
+      "skill": 4674,
+      "kind": "always_up",
+      "buff": 18634,
+      "why": "Red Blade, 30 s, is counted as always on: its skills renew it. With it Blooming comes out in a third of the time.",
+      "source": "user, 2026-12-26"
+    },
+    {
+      "spec": "kunoichi-succession",
+      "skill": 4976,
+      "kind": "move",
+      "played_as": 920,
+      "why": "Ghost Step does no damage, but it is a step of a combo: it leaves a skill early, and a jutsu can follow it.",
+      "source": "owner, 2026-12-27"
+    },
+    {
+      "spec": "agent-awakening",
+      "skill": 9966,
+      "kind": "move",
+      "repeats": 9164,
+      "why": "Blink, right after Grim Reaper's Judgment and with LMB, does the two hits of that skill once more.",
+      "source": "game files: BT_ARO_SKILL_TELEPORTATION_SA_SUS_ATT, client 3561"
+    },
+    {
+      "spec": "deadeye-ascension",
+      "skill": 8990,
+      "kind": "move",
+      "why": "Switch 'N Load does no damage. It swaps the ammunition, and straight after seven skills it makes that skill ready again.",
+      "source": "tooltip of 8989; game files, the pieces named _Reloaded, client 3561"
+    },
+    {
+      "spec": "deadeye-ascension",
+      "skill": 8990,
+      "kind": "never_up",
+      "buff": 12801,
+      "why": "The attacks and times are those of Regular Ammo. What Marni Rounds change is in damage/class-mechanics.json.",
+      "source": "game files: buff 12801, client 3561"
+    },
+    {
+      "spec": "woosa-succession",
+      "skill": 7585,
+      "kind": "move",
+      "why": "Flitting Step does no damage. The players use it to go from one skill to the next, and Stormbolt can follow it.",
+      "source": "owner, 2026-12-28"
+    },
+    {
+      "spec": "woosa-succession",
+      "skill": 7586,
+      "kind": "move",
+      "why": "Chain: Flitting Step, the second one, as Flitting Step.",
+      "source": "owner, 2026-12-28"
+    },
+    {
+      "spec": "woosa-succession",
+      "skill": 7588,
+      "kind": "move",
+      "why": "Yangban Step does no damage. The players use it to go from one skill to the next, and Stormbolt can follow it.",
+      "source": "owner, 2026-12-28"
+    },
+    {
+      "spec": "shai-talent",
+      "skill": 3859,
+      "kind": "move",
+      "why": "Tuck-and-Roll does no damage. It is in every combo of the players, for its attack speed.",
+      "source": "https://docs.google.com/spreadsheets/d/12-yER4G7AE9dXPWOweShstTw_2RB7AYeqHKxZfCaQmo/edit, by Resto, read 2026-12-25"
+    },
+    {
+      "spec": "sage-awakening",
+      "skill": 6338,
+      "kind": "move",
+      "why": "Bolt does no damage. The players use it to leave a skill early.",
+      "source": "owner, 2026-12-28"
+    },
+    {
+      "spec": "kunoichi-succession",
+      "skill": 4976,
+      "kind": "not_in",
+      "styles": [
+        "low-apm"
+      ],
+      "why": "Ghost Step between two jutsu is what the Low APM style leaves out.",
+      "source": "owner, 2026-12-27"
+    },
+    {
+      "spec": "kunoichi-succession",
+      "skill": 3114,
+      "kind": "begins",
+      "begins": "after",
+      "why": "Heart Aiming needs the concealment that Shadow Slash or Sinew Cut gives: it follows one of them, and never a wait.",
+      "source": "owner, 2026-12-27"
+    },
+    {
+      "spec": "kunoichi-awakening",
+      "skill": 3114,
+      "kind": "begins",
+      "begins": "after",
+      "why": "Heart Aiming needs the concealment that Shadow Slash or Sinew Cut gives: it follows one of them, and never a wait.",
+      "source": "the owner's rule for the same skill of Kunoichi Succession (2026-12-27), taken over by us, 2026-12-28"
+    },
+    {
+      "spec": "ninja-awakening",
+      "skill": 3114,
+      "kind": "begins",
+      "begins": "after",
+      "why": "Heart Aiming needs concealment, which Shadow Slash and Cut Throat give: it follows one of them, and never a wait.",
+      "source": "the owner's rule for the same skill of Kunoichi Succession (2026-12-27), taken over by us, 2026-12-28"
+    },
+    {
+      "spec": "ninja-succession",
+      "skill": 6796,
+      "kind": "begins",
+      "begins": "after",
+      "why": "Prime: Heart Aiming needs concealment, which Shadow Slash and Cut Throat give: it follows one of them, and never a wait.",
+      "source": "the owner's rule for the same skill of Kunoichi Succession (2026-12-27), taken over by us, 2026-12-28"
+    },
+    {
+      "spec": "sorceress-awakening",
+      "skill": 1801,
+      "kind": "needs",
+      "of": [
+        1800
+      ],
+      "why": "It throws the three blades that Blade of Darkness (1800) summons. They stay out for a while, how long is not known.",
+      "source": "owner, 2026-12-28"
+    },
+    {
+      "spec": "woosa-awakening",
+      "skill": 7546,
+      "kind": "needs",
+      "of": [
+        7583
+      ],
+      "why": "It strikes the storm cloud that Cloudrise makes. The cloud stays out for a while, how long is not known.",
+      "source": "owner, 2026-12-28"
+    },
+    {
+      "spec": "woosa-succession",
+      "skill": 7546,
+      "kind": "needs",
+      "of": [
+        7633
+      ],
+      "why": "It strikes the storm cloud that Cloudrise makes. The cloud stays out for a while, how long is not known.",
+      "source": "owner, 2026-12-28"
+    },
+    {
+      "spec": "berserker-succession",
+      "skill": 5438,
+      "kind": "again",
+      "why": "W + F during it leads to a second animation with the attacks of a normal use. Only the use after that one is a use on cooldown.",
+      "source": "the game's files, client 3561; the class sheet S71 counts 25 160% for the two, 2026-12-27"
+    }
+  ]
+}

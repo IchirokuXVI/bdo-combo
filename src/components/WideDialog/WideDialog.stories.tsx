@@ -41,3 +41,13 @@ export const OpenAndClose = meta.story({
     await expect(canvas.queryByRole('dialog')).toBeNull()
   },
 })
+
+/** Mock 154: as high as the window whatever is in it. */
+export const Tall = meta.story({ args: { tall: true, details: 'Wizard, Succession' } })
+
+/** Mock 156: the whole screen. */
+export const TallOnAPhone = meta.story({
+  name: 'Tall on a phone',
+  globals: { viewport: { value: 'phone' } },
+  args: { tall: true, details: 'Wizard, Succession' },
+})

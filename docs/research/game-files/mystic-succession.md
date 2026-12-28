@@ -1,6 +1,6 @@
 # Mystic Succession from the game's files
 
-Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`mystic-succession.json`](mystic-succession.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -12,13 +12,13 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | | |
 |---|---|
 | active skills | 62 |
-| with damage | 40 |
-| hits explained | 39 |
+| with damage | 49 |
+| hits explained | 48 |
 | hits not explained | 1 |
-| with ways into other skills | 40 |
-| starts | 108 |
-| pairs "start of A into B" with a way in | 2754 |
-| of them only with a condition that could not be judged | 101 |
+| with ways into other skills | 49 |
+| starts | 127 |
+| pairs "start of A into B" with a way in | 3319 |
+| of them only with a condition that could not be judged | 120 |
 
 ## Checks
 
@@ -30,8 +30,8 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 756 the same; 2 only in the game, 2 only in ours |
 | key lines | 214 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 38 in both; 2 only here, 31 only in ours |
-| hits against the tooltip | 23 same; 11 same, with a key held or pressed; 2 same, line by line; 1 same, with every max used; 1 each tooltip line alone; 1 not explained; 1 same, line by line, over all its pieces |
-| the time rule against the lengths stored in the class's file | 4644 of 4648 directly, 4 more when counted in steps of 1/100 s; 109 with slow motion left out |
+| hits against the tooltip | 32 same; 11 same, with a key held or pressed; 2 same, line by line; 1 same, with every max used; 1 each tooltip line alone; 1 not explained; 1 same, line by line, over all its pieces |
+| the time rule against the lengths stored in the class's file | 4698 of 4702 directly, 4 more when counted in steps of 1/100 s; 109 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 45136 of 294038: kind 21 44265, word 246 468, word 216 403 |
 
 ## Differences
@@ -75,9 +75,9 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 
 Left out of the table: 2 lines that differ by an "x" the website dropped.
 
-Conditions that could not be judged, by the pairs that need them: `not learned(2787)` 95; `sub resource(4,30,0)` 6.
+Conditions that could not be judged, by the pairs that need them: `not learned(2787)` 114; `sub resource(4,30,0)` 6.
 
-Leaps, taken to land on level ground: 3068 Absolute: Twisted Collision.
+Leaps, taken to land on level ground: 2712 Flow: Fatal Smash III, 2713 Flow: Strikethrough, 2716 Flow: Landslide III, 3068 Absolute: Twisted Collision.
 
 ## Succession forms
 
@@ -116,7 +116,16 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 2671 | Flow: Savage Fang | 7 | 1551% x2 | same | 370, 372, 202 |
 | 2673 | Flow: Prey Hunt | 0 | 967% x2 | same | 134 |
 | 2679 | Flow: Blowdrive | 5 | 796% x2 | same | 189, 206 |
+| 2684 | Combo: Hurricane | 3 | 2577.5% x2 | same | 85, 44 |
 | 2685 | Flow: Recoil Slam | 3 | 1146% x2 | same | 157, 255, 166 |
+| 2686 | Flow: Bombardment | 3 | 1146% x2 | same | 266, 266 |
+| 2689 | Combo: Splinter Thud | 3 | 6624% x2 | same | 265, 263 |
+| 2690 | Combo: Bolster Thump | 3 | 6624% x2 | same | 206, 376 |
+| 2705 | Dash Buster | 3 | 4997% x1 | same | 164 |
+| 2712 | Flow: Fatal Smash III | 5 | 1990% x2 | same | 245, 264 |
+| 2713 | Flow: Strikethrough | 6 | 1990% x2 | same | 221 |
+| 2716 | Flow: Landslide III | 5 | 1990% x3 | same | 481, 399 |
+| 2717 | Flow: Sky Rammer | 7 | 1990% x2 | same | 299 |
 | 2732 | Wolf's Frenzy | 24 | 1653% x1 | same, with a key held or pressed | 191, 177 |
 | 2772 | Cestus Training V | 0 | 1018% x2, 1018% x1, 1018% x1, 1018% x1, 1018% x1, 1018% x1 | same, with a key held or pressed | 222, 323 |
 | 2774 | Unbridled Wrath | 10 | 5402% x2 | same | 229, 241 |
@@ -132,7 +141,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 3060 | Absolute: Martial Deva | 5 | 915% x2 | same | 252, 345 |
 | 3063 | Absolute: Death Clout | 3 | 6624% x2 | same | 181, 352 |
 | 3064 | Absolute: Elbow Edge | 5 | 1694% x1, 1694% x2 | same, with a key held or pressed | 187, 169 |
-| 3065 | Absolute: Rib Crusher | 0 | 2403% x1, 2403% x2 | same, with a key held or pressed | 286 |
+| 3065 | Absolute: Rib Crusher | 0 | 2403% x1, 2403% x2 | same, with a key held or pressed | 286, 362 |
 | 3068 | Absolute: Twisted Collision | 5 | 1990% x2 | same | 238, 235 |
 | 3258 | Absolute: Mass Destruction | 5 | 4480% x1 | same | 182, 188, 188 |
 | 3261 | Absolute: Binding Knee Strike | 15 | 3301% x1 | same, with a key held or pressed | 36, 185 |
@@ -143,7 +152,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 5387 | Prime: Sweeping Kick III | 5 | 3660% x2, 3660% x2 | same, with a key held or pressed | 307, 299, 156, 163 |
 | 5390 | Prime: Soul Basher III | 3 | 3272% x1, 3272% x3, 5222% x2 | same, with a key held or pressed | 68, 68 |
 | 5394 | Prime: Hidden Claw IV | 4 | 4949% x1, 3660% x1, 3660% x2 | same | 348, 169, 162, 408 |
-| 5398 | Prime: Fist Fury IV | 5 | 3846% x1, 3846% x2 | same, with a key held or pressed | 254, 241, 376, 227, 282, 360 |
+| 5398 | Prime: Fist Fury IV | 5 | 3846% x1, 3846% x2 | same, with a key held or pressed | 254, 241, 266, 376, 227, 282, 343, 360, 236 |
 | 5402 | Prime: Thunder Pound IV | 5 | 2062% x7, 2062% x2 | same | 238, 303 |
 | 5403 | Prime: Somersault | 8 | 4997% x2 | same | 388, 394 |
 | 5404 | Prime: Roaring Tiger | 5 | 6259% x2, 13556% x2 | same, line by line, over all its pieces | 351, 366, 350, 329 |

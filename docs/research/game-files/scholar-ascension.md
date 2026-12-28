@@ -1,6 +1,6 @@
 # Scholar Ascension from the game's files
 
-Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`scholar-ascension.json`](scholar-ascension.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -12,13 +12,13 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | | |
 |---|---|
 | active skills | 52 |
-| with damage | 37 |
-| hits explained | 37 |
+| with damage | 40 |
+| hits explained | 40 |
 | hits not explained | 0 |
-| with ways into other skills | 37 |
-| starts | 94 |
-| pairs "start of A into B" with a way in | 2589 |
-| of them only with a condition that could not be judged | 0 |
+| with ways into other skills | 39 |
+| starts | 101 |
+| pairs "start of A into B" with a way in | 2974 |
+| of them only with a condition that could not be judged | 98 |
 
 ## Checks
 
@@ -30,8 +30,8 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 502 the same; 0 only in the game, 0 only in ours |
 | key lines | 121 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 36 in both; 1 only here, 14 only in ours |
-| hits against the tooltip | 25 same; 6 same, with every max used; 5 same, with a key held or pressed; 1 within the tooltip's max |
-| the time rule against the lengths stored in the class's file | 4299 of 4303 directly, 4 more when counted in steps of 1/100 s; 34 with slow motion left out |
+| hits against the tooltip | 28 same; 6 same, with every max used; 5 same, with a key held or pressed; 1 within the tooltip's max |
+| the time rule against the lengths stored in the class's file | 4353 of 4357 directly, 4 more when counted in steps of 1/100 s; 34 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 5578 of 42881: kind 21 5494, word 216 59, word 78 25 |
 
 ## Differences
@@ -54,7 +54,9 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 8076 | Hammer Throw III | damage only in ours | | replaced here by 8077 Absolute: Hammer Throw |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
 
-Leaps, taken to land on level ground: 8027 Absolute: One Small Step, 8168 One Giant Leap III, 8214 Flow: Gold Continuum.
+Conditions that could not be judged, by the pairs that need them: `kind21?(1,0,0)` 98.
+
+Leaps, taken to land on level ground: 8027 Absolute: One Small Step, 8056 Flow: Gravity Storm, 8057 Flow: Repulsion, 8168 One Giant Leap III, 8214 Flow: Gold Continuum.
 
 ## Left out
 
@@ -85,6 +87,8 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 8040 | Absolute: Gravity Field | 8 | 6625% x2, 6625% x2 | same, with a key held or pressed | 142, 126, 126, 142 |
 | 8050 | Absolute: Home Run | 13 | 14047% x2 | same | 251, 220, 242 |
 | 8055 | Absolute: Gravity Press | 20 | 7160% x2 | same, with a key held or pressed | 157 |
+| 8056 | Flow: Gravity Storm | 5 | 5664% x2 | same | 196, 196 |
+| 8057 | Flow: Repulsion | 5 | 5664% x2 | same | 262, 227 |
 | 8063 | Absolute: Hammerdown | 6 | 2020% x1, 4535% x2 | same | 161, 161 |
 | 8065 | Absolute: Attraction | 2 | 5664% x2 | same | 184, 184, 184 |
 | 8071 | Absolute: Potential Energy | 10 | 7584% x2, 7584% x2 | same | 246, 236, 246, 236 |
@@ -93,8 +97,9 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 8136 | Flow: Golden Trajectory V | 0 | 11376% x2 | same | 228 |
 | 8141 | Flow: Golden Vines V | 6 | 9318% x2 | same | 242 |
 | 8146 | Flow: Golden Pillar V | 4 | 8568% x2 | same | 222 |
+| 8147 | Flow: Golden Thunder | 6 | 9649% x2 | same | 230, 230 |
 | 8154 | Hammer Smash IV | 9 | 7140% x2, 12594% x2 | same | 318, 313, 293, 293, 318 |
-| 8158 | Infinite Power IV | 8 | 11968% x2, 16829% x2, 3829% x1 | within the tooltip's max | 273, 140, 220, 146, 231, 231 |
+| 8158 | Infinite Power IV | 8 | 11968% x2, 16829% x2, 3829% x1 | within the tooltip's max | 273, 140, 220, 146, 231, 231, 143 |
 | 8162 | Hammer Spin IV | 10 | 6193% x2, 6193% x2, 8663% x2 | same | 307, 295, 307, 295, 307 |
 | 8165 | Hammerfall III | 11 | 5922% x2, 5922% x2, 9333% x2 | same | 308, 293, 308, 293, 308 |
 | 8168 | One Giant Leap III | 8 | 9649% x2 | same | 338, 338, 322 |

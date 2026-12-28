@@ -8,7 +8,7 @@ Where the design and a spec disagree, the spec wins.
 ## Reading it
 
 - **To look at it:** open a page in a browser. Make the window 1440 px wide,
-  390 for the phone pages (15, 16, 25, 50, 51, 52, 59, 68, 72, 75, 95, 96, 97, 103, 136, 139, 143), 844 x 390 for page 26,
+  390 for the phone pages (15, 16, 25, 50, 51, 52, 59, 68, 72, 75, 95, 96, 97, 103, 136, 139, 143, 152, 153, 156, 157, 158, 162, 165, 168, 173, 178, 181, 182), 820 for 174, 844 x 390 for page 26,
   or 1920 for pages 78 to 82.
 - **To build from it:** read the page's HTML. Spacing and layout are in the
   styles; shared values are in
@@ -16,8 +16,8 @@ Where the design and a spec disagree, the spec wins.
   components from it, do not paste its markup
   ([ui-workflow.md](../../specs/ui-workflow.md)).
 
-The pages are still: buttons do nothing, except a few in 78 to 84 and
-88 to 97 that open another of these pages. Read the specs below for what they
+The pages are still: buttons do nothing, except a few in 78 to 84,
+88 to 97, 144 to 158, 163, 165, 169, 170 and 173 that open another of these pages. Read the specs below for what they
 do. The fonts load from Google Fonts, so without internet the text looks
 different. The game pictures are in
 [`docs/research/ui-layout/`](../research/ui-layout/).
@@ -119,11 +119,85 @@ a message that the page already shows above the timeline. Only the part from
 a shortened copy of older screens. Their figures are at 40% attack speed; the
 app's follow the parameters.
 
+Screens 160 to 162 add the row "What its buffs add" to the box of that
+timeline: with Fatal Blow selected, its states, and on a phone. Approved by
+the owner on 2026-12-26 and built the same day; they stay here until the owner
+accepts the build. For that box they win over 134 to 136. Screen 161 is not a
+page of the app: it collects the states. Its add-ons and its last two states
+are samples; the other figures were computed with the app's method.
+
+Screens 163 to 168 are leaving a skill after some of its hits
+([decision 0067](../../specs/decisions/0067-leaving-a-skill-after-some-of-its-hits.md)),
+approved by the owner on 2026-12-26 and built the same day; they stay here
+until the owner accepts the build. Screens 163 to 165 add the switch "Cancels
+before the first hit" to the settings of the generator, and win over 147 to 151
+and 153 for that bar; their combos are those of 148. Screen 164 is not a page
+of the app: it collects the states. Screens 166 to 168 add a mark for each hit
+to the timeline, and win over 134 to 136 and 160 to 162 for its lane "Skills",
+its legend and the Damage of its box. Their combo and figures come from the app.
+
+Screens 169 to 174 are loops in the generator
+([decision 0074](../../specs/decisions/0074-generated-loops.md)), approved by the
+owner on 2026-12-27, without a second sentence that was under the switch, and
+built the same day; they stay here until the owner accepts the build. They add
+the switch "Loop" and a result that is a loop, and win over 147 to 151, 153, 163
+and 165 for the settings. Screen 171 is not a page of the app: it collects the
+states and the messages. Screens 172 and 174 show the details twice: opened, and
+at the end of the list. The loops and their figures come from the app's search.
+
 Screens 137 to 139 are the cards of Browse, all of one size, approved by the
 owner on 2026-12-25 and built the same day; they stay here until the owner
 accepts the build. They win over screen 112, and over 1, 11, 15 and 85, for
 the card. Screen 138 is not a page of the app: it collects the states, with
 the details of the warning icon open. "42–72%" and "42–100%" are examples.
+
+On 2026-12-26 the owner asked for the Class field in the page header of
+Browse and Saved, as in the combo builder and Skills, with one class shown at
+a time ([decision 0069](../../specs/decisions/0069-one-class-at-a-time.md)).
+Every screen that shows one of those pages was changed: 1, 4, 6 to 8, 11, 12,
+14, 15, 32, 34, 35, 38 to 41, 43 to 52, 58, 59, 69, 70, 72, 75, 77 to 81, 83 to 85,
+87, 126, 127, 132, 137 and 139. Screen 159 is new: Saved, for a class with
+nothing while another class has saved items. Built the same day; the owner has
+not approved the changed screens yet.
+
+The same day the owner asked for one size of the page title on every page. On
+every phone screen with a page header (15, 16, 25, 50 to 52, 59, 68, 72, 75, 95 to 97, 103,
+132, 136, 139, 143, 152, 153 and 156 to 158) the title is now 28 px and the
+emblem has the smaller size that only the combo builder had.
+
+Screens 144 to 158 are the suggestions of the combo builder and its generator,
+approved by the owner on 2026-12-26. The suggestions (144, 145, 146, 152) are
+built and wait for the owner's acceptance, with what the owner changed later that
+day: the details open with the pointer on the row but not on the button at its end,
+and on a phone that button is wider. The generator is built and waits for it too; its
+screens were designed again the same day, so that nothing changes height while it is used, and
+approved with the owner's text for how long a search takes. Screen 144 is the Combo
+tab with the suggestions (point at one to see what follows it), 145 the same
+with one open, 152 the same on a phone. Screens 147 to 150 are the Generator
+tab: before a search, with combos of 10 s, until a monster dies, and from the
+combo in the builder; 153 is a phone. Screen 154 is its window of skills, with
+the 14 choices of Wizard Succession, and 155 the details of a combo; 156 to 158 are
+the same on a phone, where the window has two tabs. Screens 146 and 151 are not pages of the
+app: they collect the states. On the Combo tab only the block "Suggestions" and
+the third tab are the target; the rest is a copy of the page as built. The
+menu "Combo builder" gets a third entry, "Generator". On the Generator tab
+"Generate combo" is the main button, so "Save combo" is an outlined one there.
+The figure of a suggestion is the DPS over the next 4 s when its sequence is
+followed; "Combo DPS (%/s) goes to" is that of the whole combo after its
+sequence. The combos and figures were computed for Magaia Temple and 2,220 AP,
+for 144 to 146 and 152 by a prototype that is not in the repository, for the others
+by the search of the app, except where a page says sample. Those of Wizard are
+estimates.
+The choices "Margin" in 151 wait for a recording.
+
+Screens 175 to 182 are what a class builds up and the learned skills that change
+others, approved by the owner on 2026-12-28 and built the same day; they stay here until
+the owner accepts the build. 175 and 176 are the Timeline of Kunoichi Succession
+with a skill that does less and with a release, 178 the same on a phone. 177 is not a
+page of the app: it collects the rows of forms and counts, and the texts of
+Checks. 179 and 180 are the window of skills for Agent Succession and Seraph, 181 and
+182 on a phone. Only the rows "Built up" and "What is built up", the new texts of
+Checks and the window are the target; the rest is a copy of the page as built.
 
 Screens 125 to 132 are the navbar with sections and menus, approved by the
 owner on 2026-12-24 and built. They have the numbers they have in Claude
@@ -154,7 +228,7 @@ Every screen also needs [app-screens.md](../../specs/app-screens.md),
 
 | Area | Screens | Decisions |
 |---|---|---|
-| Browse | 1, 11, 12, 15, 85, 137 to 139 | 0011, 0012, 0054, 0058 |
+| Browse | 1, 11, 12, 15, 85, 137 to 139 | 0011, 0012, 0054, 0058, 0069 |
 | Combo page, Combo tab | 2, 13, 16 | 0013, 0020 |
 | Combo page, Layout tab | 3, 25 | 0013, 0014, 0015 |
 | Building and editing a layout | 19, 29, 30, 31, 33, 36, 37 | 0007, 0014, 0015, 0020 |
@@ -162,7 +236,7 @@ Every screen also needs [app-screens.md](../../specs/app-screens.md),
 | Skill inputs and notes | 53 | 0009, 0015 |
 | Quick slot keys | 54, 55, 56, 57 | 0014, 0037 |
 | Full screen and screenshots | 23, 24, 26, 82 | 0013, 0017, 0054 |
-| Library | 4, 14, 32, 34, 35 | 0012, 0020 |
+| Library | 4, 14, 32, 34, 35, 159 | 0012, 0020, 0069 |
 | Saving and unlocking | 6, 18 | 0012, 0015 |
 | Copying to the game's folder | 38, 39, 40, 41, 42 | 0032, 0033 |
 | Characters | 43, 44, 45, 52, 58, 59 | 0033, 0034, 0038 |
@@ -174,8 +248,10 @@ Every screen also needs [app-screens.md](../../specs/app-screens.md),
 | Changing the combo or the layout | 9, 17 | 0013 |
 | Combo builder | 5, 20, 21, 22, 60 to 68, 76 | 0013, 0016, 0039, 0040 |
 | Combo builder, Parameters | 98 to 103, 112 | 0053, 0058, 0059 |
-| Combo builder, timeline | 133 to 136 | 0016, 0039, 0062 |
-| Class list | 76, 77 | 0005 |
+| Combo builder, timeline | 133 to 136, 160 to 162, 166 to 168, 175 to 178 | 0016, 0039, 0062, 0067, 0070, 0081 |
+| Combo builder, suggestions | 144, 145, 146, 152 | 0003, 0039, 0058, 0062 |
+| Combo builder, generator | 147 to 151, 153 to 158, 163 to 165, 169 to 174, 179 to 182 | 0003, 0039, 0058, 0062, 0063, 0064, 0066, 0067, 0074 |
+| Class list | 76, 77 | 0005, 0069 |
 | Navbar | 125 to 128, 130 to 132 | 0019, 0029 |
 | Skills | 88 to 97, 140 to 143 | 0047, 0048, 0049, 0056 |
 | Design standard | 27 | 0019 |

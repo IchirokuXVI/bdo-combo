@@ -6,6 +6,7 @@ and cancels.md. Client 3554.
 """
 
 import collections
+import copy
 import functools
 import operator
 import pickle
@@ -62,6 +63,18 @@ class Chart:
             same.sort(key=lambda piece: piece.package != self.main)
         self.by_name, self.to_skill = dict(self.by_name), {}
 
+    def turn(self, buffs):
+        """Read the file as if these buffs were always up: a piece that turns into another one at once while one of
+        them is, and for no other reason, is that other piece, under its own name and skill."""
+        for name, same in self.by_name.items():
+            for n, piece in enumerate(same):
+                onto = next((t[0] for _, t in piece.own_transitions() for s in t[2] if window(s)[0] == 0 and not s[0] and [
+                    unpack(c)[:2] for c in window(s)[2][1]] in [[(30, buff)] for buff in buffs]), None)
+                if onto in self.by_name and self.by_name[onto][0].package == piece.package:
+                    turned = copy.copy(self.by_name[onto][0])
+                    turned.name, turned.skill = name, piece.skill
+                    self.pieces[self.pieces.index(piece)] = same[n] = turned
+
     def transition(self, i):
         """A way out by its number. A target called SKILL_n is no piece: n is the skill used, and the target is the
         piece its record starts with (TABLES has it), or, where the file lacks that piece, the record of the skill
@@ -86,6 +99,8 @@ def switched_off(transition, groups):
 
 
 class Piece:
+    left = None  # the frame a copy of the piece is left at, when a key ends it early: `last_frame`
+
     def __init__(self, chart, package, action, tables):
         self.chart, self.package, self.action, self.branches = chart, package, action, tables[2]
         e = self.element = action.get("element") or chart.shared["groups"][action["element_group_key"]][action["element_index"]]
@@ -260,7 +275,7 @@ WORDS = {
 }
 KINDS = {
     0: "frame", 1: "loop", 3: "loop count", 5: "variable", 8: "HP rate", 9: "MP rate", 11: "MP", 12: "stamina",
-    13: "wears slot", 14: "not wears slot", 17: "learned", 18: "usable", 19: "not learned", 20: "not usable", 24: "quick slot number",
+    13: "wears slot", 14: "not wears slot", 17: "learned", 18: "usable", 19: "not learned", 20: "not usable", 21: "weight level", 24: "quick slot number",
     25: "uses skill", 27: "quick slot", 30: "buff", 31: "not buff", 35: "class", 37: "navi", 38: "not navi",
     44: "targets", 45: "rage points", 52: "mount MP", 55: "mount skill", 75: "weapon", 78: "sub resource", 87: "guard gauge", 111: "height",
     48: "mount cannon balls", 57: "mount type", 69: "endurance", 88: "summons out", 89: "common gauge", 97: "quest", 99: "mount action",
@@ -307,15 +322,36 @@ def transitions(piece):
 
 
 BASIC = {}  # {piece name: skill numbers} of basic attacks, whose ways in name no skill: a script fills it first
+PRESSED = {}  # {piece name: skill} of a skill that is a key pressed during another one, which its ways in name instead: the same
+
+
+NEVER_UP = set()  # buffs that the data is read without (steps.json): Marni Rounds of Deadeye
+ALWAYS_UP = set()  # buffs that the data is read with (steps.json): Red Blade of Maehwa Succession
+asks_never = lambda rest: any(c[0] == 30 and unpack(c)[1] in NEVER_UP or c[0] == 31 and unpack(c)[1] in ALWAYS_UP for c in rest[1])  # noqa: E731
+FULL = {"most": 0}  # how much of a counter the data is read with (steps.json): the ions of Drakania Succession
+
+
+def is_always(condition):
+    """Is it met because the data is read with a buff up, or with a full counter? ("At least so much of the counter.")"""
+    kind, first, value, _ = unpack(condition)
+    return kind == 30 and first in ALWAYS_UP or kind == 78 and first == 4 and value <= FULL["most"]
+
+
+asks_always = lambda rest: any(is_always(c) for c in rest[1])  # noqa: E731
 
 
 @functools.cache
 def ways_out(piece):
     """({skill used: rows of transitions()}, all rows), kept: the same pieces are asked for many skills."""
-    rows, by_skill = list(transitions(piece)), collections.defaultdict(list)
+    rows, by_skill = [row for row in transitions(piece) if not asks_never(row[3])], collections.defaultdict(list)
     for row in rows:
-        for skill in set(used_skill(row[3])) or BASIC.get(row[2], ()):
+        for skill in {PRESSED[row[2]]} if row[2] in PRESSED else set(used_skill(row[3])) or BASIC.get(row[2], ()):
             by_skill[skill].append(row)
+    if ALWAYS_UP or FULL["most"]:  # a way that asks for such a buff, or for the counter, wins over the plain ways into the same skill that open no sooner
+        for skill, ways in by_skill.items():
+            first = min((row[0] for row in ways if asks_always(row[3])), default=None)
+            if first is not None:
+                by_skill[skill] = [row for row in ways if asks_always(row[3]) or row[0] < first]
     return dict(by_skill), rows
 
 
@@ -331,7 +367,7 @@ def used_skill(rest):
 def own_next(piece):
     """The piece that follows when nothing is pressed: the first own transition on "end"."""
     for _, t in piece.own_transitions():
-        if any(s[0] == [1] and not [c for c in s[1] if c[0] != 18] for s in t[2]):
+        if any(s[0] == [1] and not [c for c in s[1] if c[0] != 18 and not is_always(c)] for s in t[2]):
             return t[0]
     return None
 
@@ -388,6 +424,8 @@ def leaves_on_hit(piece):
 @functools.cache
 def last_frame(piece):
     """The frame a piece ends at when nothing cuts it, also when the file says -1."""
+    if piece.left is not None:
+        return piece.left
     if leaves_on_hit(piece):
         first = [h["frame"] for h in hits(piece) if h["flags"] & 512]
         if first:
@@ -401,8 +439,9 @@ def last_frame(piece):
     return high
 
 
+@functools.cache
 def hits(piece):
-    """Attack events: dicts with frame, type, skill, line, flags, stop, slots (buffs used against
+    """Attack events, kept and so never to be changed: dicts with frame, type, skill, line, flags, stop, slots (buffs used against
     monsters), pvp (against players), condition. A buff on the player himself is an event with flag 1.
 
     `extra`: bit 16 at the end of the block with the size and place of an attack. Of the skills that have such
@@ -480,7 +519,7 @@ def next_skill(chart, pieces, skill, first_piece=None, class_no=None, speed=0.0,
     for index, a, b, target, rest, _ in follow_ups(chart, pieces, None if first_piece else skill, class_no, bool(first_piece)):
         end = last_frame(pieces[index])
         frame = end if 1 in rest[0] else a
-        need = [h["frame"] for h in landing(pieces[index], own, states(tuple(pieces[: index + 1]), own)[-1])]
+        need = [h["frame"] for h in landings(pieces, own)[index]]
         missing = wanted - landed_before(pieces, index, 0, own)
         if missing > len(need):
             continue
@@ -523,7 +562,7 @@ def doubts(pieces, rest):
     """The conditions of a way out that hang on something the files do not settle, as text.
 
     Taken as true: keys, costs, skills off cooldown, passives and class (looked
-    up in PLAYER), content that is open, no buff on but those of the route. A variable counts as 0,
+    up in PLAYER), not carrying too much, content that is open, no buff on but those of the route. A variable counts as 0,
     or as what every way into the first skill asks for (PLAYER["begins"]),
     unless a piece of the route sets it.
     """
@@ -533,7 +572,7 @@ def doubts(pieces, rest):
         if kind in (17, 19) and PLAYER["knows"] is not None and not _met(c, None):
             out.append(f"{KINDS[kind]}({first})")
             continue
-        if kind in (0, 11, 12, 13, 17, 18, 19, 24, 25, 27, 35, 116, 127, 128):
+        if kind in (0, 11, 12, 13, 17, 18, 19, 21, 24, 25, 27, 35, 116, 127, 128) or is_always(c):
             continue
         if kind in (30, 31) and PLAYER["knows"] is not None:
             on, off = buffs_on(tuple(pieces), tuple(PLAYER["begins"].items()))
@@ -552,7 +591,7 @@ def doubts(pieces, rest):
 def buffs_on(pieces, begins):
     """Buffs the player may have at the end of a route: those he starts with and those its pieces give, and of these
     the ones a later event may take away."""
-    on, off = {k[1] for k, _ in begins if k[0] == "buff"}, set()
+    on, off = {k[1] for k, _ in begins if k[0] == "buff"} | ALWAYS_UP, set()
     for h in (h for piece in pieces for h in hits(piece) if h["flags"] == 1 and h["frame"] >= piece.start):
         for given_now, number in given(h) if open_for(h["sets"], h["skill"]) else ():
             group = TABLES["buffs"][number]["group"] if given_now else number
@@ -616,6 +655,8 @@ def _met(condition, own):
     """Is one condition of an event true? Kinds that are not known count as not met."""
     kind = condition[0]
     op, value = unpack(condition)[1:3]
+    if is_always(condition):
+        return True
     if PLAYER.get("any"):
         return not (kind == 20 and is_own(op, own))
     if kind in (17, 18, 19, 20):
@@ -715,10 +756,21 @@ def landing(piece, own=None, state=None):
     return found
 
 
+@functools.cache
+def _landings(pieces, own, begins, how):
+    """`landings`, kept. `begins` and `how`, what PLAYER says that may change between two looks at one spec, are only its key."""
+    return [landing(p, own, state) for p, state in zip(pieces, states(pieces, own))]
+
+
+def landings(pieces, own):
+    """The attacks that land in each piece of a route: a route is asked for once for every skill it may lead to."""
+    return _landings(tuple(pieces), own, tuple(sorted(PLAYER["begins"].items(), key=str)), (PLAYER.get("any"), PLAYER["buffed"], PLAYER["one enemy"]))
+
+
 def landed_before(pieces, index, frame, own=None):
-    before = states(tuple(pieces[:index + 1]), own)
-    count = sum(1 for p, state in zip(pieces[:index], before) for h in landing(p, own, state) if h["frame"] <= last_frame(p))
-    return count + (sum(1 for h in landing(pieces[index], own, before[index]) if h["frame"] < frame) if index < len(pieces) else 0)
+    found = landings(pieces, own)
+    count = sum(1 for p, landed in zip(pieces[:index], found) for h in landed if h["frame"] <= last_frame(p))
+    return count + (sum(1 for h in found[index] if h["frame"] < frame) if index < len(pieces) else 0)
 
 
 def plain(text):

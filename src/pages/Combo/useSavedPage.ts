@@ -44,7 +44,7 @@ function withDraft(records: readonly SavedRecord[], { id, slots }: Draft) {
  * show them. None when there is no such item. `save` writes the slots of a
  * layout and returns why it could not; the changes stay then. `partner` is the
  * id of the layout or combo shown with it, when not the one it starts with.
- * `table` names the skills of a class with no research. The combo's figures
+ * `table` names the skills. The combo's figures
  * are those with `parameters`.
  */
 export function useSavedPage(

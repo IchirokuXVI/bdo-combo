@@ -1,7 +1,7 @@
 # Glossary
 
 Status: draft
-Last updated: 2026-12-24
+Last updated: 2026-12-26
 
 Terms as this project uses them. Game terms follow in-game tooltips; where a
 community term differs, both are given.
@@ -27,14 +27,18 @@ community term differs, both are given.
 | `%/s` | Skill damage percent per second. See [`dps-method.md`](dps-method.md) |
 | Variant | One specific way of using a skill: normal, cancelled by a named skill, or entered through a flow. Each variant has its own time |
 | Combo | An ordered list of skill uses. Its DPS is total damage over total time |
+| Loop | A combo whose last skill leads back into its first, played again and again. One time through is a pass, with the wait back to the start. Its first pass starts with nothing up; the repeating pass is the one every later pass is like ([`dps-method.md`](dps-method.md), "Window"). The generator can make loops ([decision 0074](decisions/0074-generated-loops.md)) |
 | String | A short fixed sequence of at least two skills that recurs across combos or that a guide treats as a unit |
 | Compatible | String B is compatible after string A when every skill B needs is usable when A ends |
+| Style | What suggestions and generated combos aim for: Most damage, Flow sequences or Low APM ([decision 0064](decisions/0064-suggestions-and-the-combo-generator.md)). A class can have [an exception in one style](class-mechanics.md#exceptions-that-hold-in-one-style-only) |
+| APM | Actions per minute. In the app one use of a skill is one action: keys held or pressed several times inside a skill are not known |
+| Suggestion | A skill or string that the combo builder offers to add next, with what could follow it |
 | Freestyle | A long combo built by chaining strings by priority instead of following a fixed list |
 | UI layout | A saved arrangement of the game interface; specs also call it a UI design. Independent of combos; a combo can have several layouts and a layout can serve several combos. See [decision 0009](decisions/0009-combos-and-layouts-many-to-many.md) |
 | Window | The span of time a combo's DPS is measured over |
 | Best frames | The time of a skill use as measured: the second-fastest clean observation of that variant ([decision 0003](decisions/0003-combo-build-rules.md)) |
 | Whole-skill time | The time of a skill played to its end, with nothing cutting it short. Used before a wait and for the last skill of a combo |
-| Wait | A pause inside a combo until the next skill is off cooldown. The skill before it plays in full. Written `~` before the skill; it may be 0 frames |
+| Wait | A pause inside a combo until the next skill is off cooldown. The skill before it plays in full. Written `~` before the skill; it may be 0 frames. An automatic wait of 20 frames, which is not written, comes before a skill that begins out of a step, a run, a jump, a dodge or a guard when no skill leads into it ([`dps-method.md`](dps-method.md), "What can start a combo") |
 | Effect | A buff on the player or a debuff on the target that a skill applies for a set time. What each gives, and what that is worth, is in [`dps-method.md`](dps-method.md) |
 | Class buff | The long buff of a class and spec, about 30 s every 3 minutes (Succession Ninja: Prime: Malicious Cut). The user turns it on for a whole combo |
 | Black Spirit's Rage (BSR) | A buff any class can use when its rage is full. Here always the 100% one; the user turns it on for a whole combo |

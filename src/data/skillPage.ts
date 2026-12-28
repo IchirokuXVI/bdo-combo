@@ -2,9 +2,10 @@
 // game-skills.json of its class and spec (app-screens.md, "Skills"). The
 // frames are those of `gameTimes.ts`, 60 a second, rounded; the damage of an
 // attack is the DPS method's (`gameMethod.ts`). No component works any of it out.
+import { additionsOf, strongerOf, type Addition, type Stronger } from './classMechanics.ts'
 import { givesText } from './format.ts'
-import { attackDamages, filesDamage, hitsKnown, type FilesDamage } from './gameMethod.ts'
-import { landingHits } from './gameSkills.ts'
+import { attackDamages, filesDamage, hitsKnown, lacksLine, type FilesDamage } from './gameMethod.ts'
+import { landingHits, specFolder } from './gameSkills.ts'
 import type {
   GameBuff,
   GameChange,
@@ -25,9 +26,78 @@ const percent = (value: number) => `${number(value)}%`
 const totalDamage = (lines: readonly GameDamage[]) =>
   lines.reduce((sum, [each, hits]) => sum + each * hits, 0)
 const totalHits = (lines: readonly GameDamage[]) => lines.reduce((sum, [, hits]) => sum + hits, 0)
-/** The damage and the number of all hits of a skill: the tooltip's, or the files' when they give more hits. */
-const allHits = (skill: GameSkill) =>
-  filesDamage(skill) ?? { damage: totalDamage(skill.damage), hits: totalHits(skill.damage) }
+
+/** The attacks a Succession passive adds to a route, that surely land: passive, percentage. */
+const addedHits = (route: GameRoute) =>
+  route.pieces
+    .flatMap((piece) => piece.passive_hits ?? [])
+    .filter((hit) => hit.needs === undefined)
+    .map((hit) => ({ passive: hit.skill, damage: hit.percent.reduce((sum, one) => sum + one, 0) }))
+    .filter(({ damage }) => damage > 0)
+
+/** Those of the route the figures are of: the one with the files' hits, or the best with all the tooltip's. */
+function addedToFigures(skill: GameSkill) {
+  if (skill.damage.length === 0 || !hitsKnown(skill)) return []
+  const files = filesDamage(skill)
+  const routes = routesOf(skill)
+  if (files) return addedHits(routes[files.from === 'held' ? routes.length - 1 : files.from - 1].route)
+  const damageOf = (hits: ReturnType<typeof addedHits>) =>
+    hits.reduce((sum, hit) => sum + hit.damage, 0)
+  return routes
+    .filter(({ route }) => hitsOf(route).length === totalHits(skill.damage))
+    .map(({ route }) => addedHits(route))
+    .reduce((best, hits) => (damageOf(hits) > damageOf(best) ? hits : best), [])
+}
+
+/** What the mechanic of its class makes of a skill (decision 0080). */
+type Mechanic = { stronger?: Stronger; added: readonly Addition[] }
+const mechanicOf = (file: GameSkillsFile, no: string): Mechanic => ({
+  stronger: strongerOf(specFolder(file), no),
+  added: additionsOf(specFolder(file), no),
+})
+/**
+ * What of it the figures count: they are of one use, played in full. Of what
+ * comes only in some starts of the skill, the most that one start brings.
+ */
+const always = ({ stronger, added }: Mechanic): Mechanic => {
+  const most = added
+    .filter((one) => one.starts)
+    .reduce<Addition | undefined>((best, one) => (best && best.percent * best.hits >= one.percent * one.hits ? best : one), undefined)
+  return {
+    ...(stronger && !stronger.starts && { stronger }),
+    added: added.filter((one) => !one.left_early && (!one.starts || one === most)),
+  }
+}
+
+/**
+ * The damage and the number of all hits of a skill: the tooltip's, or the
+ * files' when they give more hits, those a Succession passive adds, and
+ * what its class adds.
+ */
+function allHits(skill: GameSkill, mechanic: Mechanic): { damage: number; hits: number } {
+  const { damage, hits } = filesDamage(skill) ?? {
+    damage: totalDamage(skill.damage),
+    hits: totalHits(skill.damage),
+  }
+  const added = addedToFigures(skill)
+  return {
+    damage:
+      added.reduce((sum, hit) => sum + hit.damage, damage) * (mechanic.stronger?.by ?? 1) +
+      mechanic.added.reduce((sum, { percent: each, hits: count }) => sum + each * count, 0),
+    hits: mechanic.added.reduce((sum, one) => sum + one.hits, hits + added.length),
+  }
+}
+
+/** "26 hits of 953% from Succession: Feathers of Lemoria". None: no passive adds any. */
+function addedText(file: GameSkillsFile, added: ReturnType<typeof addedHits>): string | undefined {
+  const counts = new Map<string, number>()
+  for (const { passive, damage } of added) {
+    const from = `${percent(damage)} from ${nameOf(file.passives?.[passive], String(passive))}`
+    counts.set(from, (counts.get(from) ?? 0) + 1)
+  }
+  if (counts.size === 0) return undefined
+  return [...counts].map(([from, count]) => `${hitsText(count)} of ${from}`).join(' and ')
+}
 
 /** "2360% x2, 2360% x1": the damage lines as the tooltip gives them. */
 export const damageLines = (lines: readonly GameDamage[]) =>
@@ -63,7 +133,7 @@ export function skillRows(
     ...Object.entries(file.skills).map(([no, skill]) => ({
       no,
       name: nameOf(skill, no),
-      line: `${skill.damage.length > 0 ? percent(allHits(skill).damage) : 'No damage'}, ${cooldownText(skill.cooldown)}`,
+      line: `${skill.damage.length > 0 ? percent(allHits(skill, always(mechanicOf(file, no))).damage) : 'No damage'}, ${cooldownText(skill.cooldown)}`,
       mark: skill.changed ? ('Changed' as const) : undefined,
       damaged: skill.damage.length > 0,
     })),
@@ -98,25 +168,35 @@ const pvpShare = (tooltip: readonly string[]) =>
 
 const NO_VALUE = 'no value'
 
-function figures(skill: GameSkill): Figure[] {
+function figures(skill: GameSkill, all: Mechanic): Figure[] {
+  const mechanic = always(all)
   const read = (field: string, text: (value: never) => string) => {
     const change = skill.changed?.find((one) => one.field === field)
     if (!change) return undefined
     return change.game === null ? NO_VALUE : text(change.game as never)
   }
-  const { damage, hits } = allHits(skill)
+  const { damage, hits } = allHits(skill, mechanic)
+  const without = allHits(skill, { added: [] })
+  const more = mechanic.stronger !== undefined || mechanic.added.length > 0
+  // Without what only a class sheet gives.
+  const sheet = (of: (lines: readonly GameDamage[]) => number) =>
+    (skill.sheet ?? []).reduce((sum, one) => sum + of(one.damage) - of(one.game), 0)
   const pvp = pvpShare(skill.tooltip)
   const shown: (Figure | false)[] = [
     hits > 0 && {
       label: hits === 1 ? 'Damage' : hits === 2 ? 'Damage, both hits' : 'Damage, all hits',
       value: percent(damage),
       main: true,
-      read: read('damage', (lines: readonly GameDamage[]) => percent(totalDamage(lines))),
+      read:
+        read('damage', (lines: readonly GameDamage[]) => percent(totalDamage(lines))) ??
+        (skill.sheet || more ? percent(without.damage - sheet(totalDamage)) : undefined),
     },
     hits > 0 && {
       label: 'Hits',
       value: String(hits),
-      read: read('damage', (lines: readonly GameDamage[]) => String(totalHits(lines))),
+      read:
+        read('damage', (lines: readonly GameDamage[]) => String(totalHits(lines))) ??
+        (skill.sheet || mechanic.added.length > 0 ? String(without.hits - sheet(totalHits)) : undefined),
     },
     {
       label: 'Cooldown',
@@ -180,6 +260,43 @@ const changeTexts = (skill: GameSkill): ChangeText[] =>
     read: fieldText(field, game),
     source: sourceText(source),
   }))
+
+/** Damage that only a class sheet gives (decision 0076). */
+const sheetTexts = (skill: GameSkill): ChangeText[] =>
+  (skill.sheet ?? []).map(({ what, game, damage, why, source }) => ({
+    title: `From a class sheet: ${what}`,
+    why,
+    ours: damageLines(damage),
+    read: damageLines(game),
+    source: sourceText(source),
+  }))
+
+/** What the mechanic of the class adds, in words (decision 0080). */
+export function mechanicTexts(file: GameSkillsFile, no: string): ChangeText[] {
+  const { stronger, added } = mechanicOf(file, no)
+  const title = ({ what, source }: Addition | Stronger) =>
+    `${source ? 'From a class sheet' : 'Added by us'}: ${what}`
+  return [
+    ...(stronger
+      ? [
+          {
+            title: title(stronger),
+            why: stronger.why,
+            ours: `${plain(stronger.by)} times the damage of each hit`,
+            read: NO_VALUE,
+            source: sourceText(stronger.source ?? ''),
+          },
+        ]
+      : []),
+    ...added.map((one) => ({
+      title: title(one),
+      why: one.why,
+      ours: `${hitsText(one.hits)} of ${plain(one.percent)}%`,
+      read: NO_VALUE,
+      source: one.source ? sourceText(one.source) : { text: 'The tooltips of the game' },
+    })),
+  ]
+}
 
 /** Crowd control, buff type 14, by its kind (game-files/effects.md). */
 const CONTROL: Readonly<Record<number, string>> = {
@@ -423,13 +540,15 @@ export type HitRow = { no: number; damage: string; frame: number; gives: string 
 
 /**
  * Whether the damage lines of the attacks add up to the tooltip's damage
- * wherever a route has as many attacks as the tooltip has hits. Else the
- * damage of each hit may be wrong, and only what all do together is known.
+ * wherever a route has as many attacks as the tooltip has hits and none of
+ * its lines comes from another way of using the skill. Else the damage of
+ * each hit may be wrong, and only what all do together is known.
  */
 const linesAddUp = (skill: GameSkill) =>
   routesOf(skill).every(({ route }) => {
     const hits = hitsOf(route)
     if (hits.length !== totalHits(skill.damage) || hits.some((hit) => hit.percent)) return true
+    if (lacksLine(skill, route.pieces)) return true
     const together = attackDamages(skill, route.pieces).reduce((sum, damage) => sum + damage, 0)
     return Math.abs(together - totalDamage(skill.damage)) < 0.5
   })
@@ -438,13 +557,14 @@ const linesAddUp = (skill: GameSkill) =>
 export type SkillNote = { title: string; text: string }
 
 /** What the page says of a skill whose figures are the files' and not the tooltip's. */
-function inconsistentNote(skill: GameSkill): SkillNote | undefined {
+function inconsistentNote(file: GameSkillsFile, skill: GameSkill): SkillNote | undefined {
   const files = filesDamage(skill)
   if (!files) return undefined
   const tooltip = `The tooltip gives ${percent(totalDamage(skill.damage))} in ${hitsText(totalHits(skill.damage))}`
+  const added = addedText(file, addedToFigures(skill))
   const from =
     files.from === 'held' ? ' with the key held' : files.from > 1 ? ` from Start ${files.from}` : ''
-  const read = `the hits read from the files add up to ${percent(files.damage)} in ${files.hits}${from}. The figures above are from the files.`
+  const read = `the hits read from the files add up to ${percent(files.damage)} in ${files.hits}${from}. The figures above are from the files${added ? `, with ${added}` : ''}.`
   return withoutMax(skill, files)
     ? {
         title: 'The tooltip and the files count the hits differently.',
@@ -615,6 +735,8 @@ export type SkillDetails = {
   takes: string
   others: string
   hits: readonly HitRow[]
+  /** Hits of the start that a passive adds, which `hits` does not have: "26 hits of 953% from …". */
+  added?: string
   /** The hits do not add up to the tooltip's damage: that of each may be wrong. */
   hitsInDoubt: boolean
   timeline?: Timeline
@@ -659,9 +781,9 @@ export function skillDetails(
     no,
     name: nameOf(skill, no),
     keys: keysLine(skill.keys, no),
-    figures: figures(skill),
-    inconsistent: inconsistentNote(skill),
-    changes: changeTexts(skill),
+    figures: figures(skill, mechanicOf(file, no)),
+    inconsistent: inconsistentNote(file, skill),
+    changes: [...changeTexts(skill), ...sheetTexts(skill), ...mechanicTexts(file, no)],
     standsFor: Object.entries(file.ignored).flatMap(([gone, { name, use }]) =>
       String(use) === no ? [{ no: gone, name: name || gone }] : [],
     ),
@@ -670,6 +792,7 @@ export function skillDetails(
     start: shown?.id ?? '',
     ...startTexts(nameOf(skill, no), starts, shown, landing.length === 0 && skill.damage.length > 0),
     hits,
+    added: chosen && addedText(file, addedHits(chosen.route)),
     hitsInDoubt: hits.length > 0 && !filesDamage(skill) && !linesAddUp(skill),
     timeline:
       chosen && shown

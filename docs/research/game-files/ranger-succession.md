@@ -1,6 +1,6 @@
 # Ranger Succession from the game's files
 
-Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`ranger-succession.json`](ranger-succession.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -12,13 +12,13 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | | |
 |---|---|
 | active skills | 51 |
-| with damage | 33 |
-| hits explained | 33 |
+| with damage | 36 |
+| hits explained | 36 |
 | hits not explained | 0 |
-| with ways into other skills | 33 |
-| starts | 55 |
-| pairs "start of A into B" with a way in | 1015 |
-| of them only with a condition that could not be judged | 125 |
+| with ways into other skills | 35 |
+| starts | 63 |
+| pairs "start of A into B" with a way in | 1217 |
+| of them only with a condition that could not be judged | 146 |
 
 ## Checks
 
@@ -30,8 +30,8 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 594 the same; 16 only in the game, 16 only in ours |
 | key lines | 215 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 30 in both; 3 only here, 28 only in ours |
-| hits against the tooltip | 14 same, with a key held or pressed; 12 same; 3 same, with every max used; 2 within the tooltip's max, on one enemy; 2 same, line by line |
-| the time rule against the lengths stored in the class's file | 4212 of 4216 directly, 4 more when counted in steps of 1/100 s; 40 with slow motion left out |
+| hits against the tooltip | 14 same; 14 same, with a key held or pressed; 3 same, with every max used; 2 within the tooltip's max, on one enemy; 2 same, line by line; 1 within the tooltip's max |
+| the time rule against the lengths stored in the class's file | 4266 of 4270 directly, 4 more when counted in steps of 1/100 s; 40 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 5534 of 141038: kind 21 4031, word 216 1501, word 246 2 |
 
 ## Differences
@@ -72,9 +72,9 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 
 Left out of the table: 16 lines that differ by an "x" the website dropped.
 
-Conditions that could not be judged, by the pairs that need them: `rage points(4,10000,0)` 43; `endurance(0,2,0)` 39; `not learned(1895)` 38; `hit connected` 5.
+Conditions that could not be judged, by the pairs that need them: `rage points(4,10000,0)` 50; `endurance(0,2,0)` 46; `not learned(1895)` 45; `hit connected` 5.
 
-4107 Succession: Feathers of Lemoria (953% x2) adds attacks to: Prime: Ultimate: Blasting Gust, Prime: Razor Wind IV, Prime: Tearing Arrow IV, Prime: Penetrating Wind IV.
+4107 Succession: Feathers of Lemoria (953% x2) adds attacks to: Prime: Penetrating Wind IV.
 
 ## Left out
 
@@ -101,7 +101,9 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 |---|---|---|---|---|---|
 | 321 | Evasive Landing Shot III | 5 | 2436% x2 | same | 96 |
 | 375 | Ultimate: Charging Wind | 5 | 395% x1, 813% x2 | within the tooltip's max, on one enemy | 114 |
+| 382 | Flow: Air Explosion Shot | 12 | 1836% x2 | same | 88 |
 | 1390 | Moving Shot III | 0 | 1072% x1 | same | 40 |
+| 1416 | Flow: Bypassing Wind | 6 | 3076% x2 | same | 62, 85, 104, 62 |
 | 1871 | Kamasylven Sword Training V | 0 | 871% x1, 871% x1, 871% x1, 871% x1, 871% x1, 871% x1 | same, with a key held or pressed | 127, 247 |
 | 1872 | Spirit's Shackles | 15 | 1024% x2 | same, with a key held or pressed | 29 |
 | 1895 | Binding Arrow | 7 | 6413% x2, 2584% x2 | same, line by line | 201, 165 |
@@ -121,13 +123,14 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 4060 | Wind Explosion Shot | 20 | 3306% x2, 2067% x1 | same, with every max used | 106, 69 |
 | 4061 | Will of Descending Wind | 15 | 3155% x2 | same, with a key held or pressed | 140 |
 | 4117 | Prime: Extreme Charging Wind | 3 | 1238% x1, 1504% x3 | within the tooltip's max, on one enemy | 113 |
-| 4118 | Prime: Evasive Explosion Shot | 7 | 1836% x2, 1836% x2, 1469% x2 | same, with a key held or pressed | 90, 136, 97, 88, 108 |
+| 4118 | Prime: Evasive Explosion Shot | 7 | 1836% x2, 1836% x2, 1469% x2 | same, with a key held or pressed | 90, 136, 97, 108, 88, 97 |
+| 4134 | Prime: Ultimate: Descending Current | 9 | 4018% x8 | within the tooltip's max | 114 |
 | 4186 | Prime: Charging Wind III | 5 | 3076% x2, 13864% x2 | same, line by line | 128 |
 | 4187 | Prime: Blasting Gust III | 7 | 3195% x2 | same | 88, 61, 46 |
 | 4188 | Prime: Ultimate: Blasting Gust | 8 | 4425% x1, 6014% x2 | same, with a key held or pressed | 64, 45 |
 | 4190 | Prime: Descending Current III | 9 | 4018% x2 | same, with a key held or pressed | 143 |
 | 4193 | Prime: Razor Wind IV | 7 | 5211% x1 | same, with a key held or pressed | 56 |
-| 4196 | Prime: Tearing Arrow IV | 7 | 5247% x1 | same, with a key held or pressed | 116, 91 |
+| 4196 | Prime: Tearing Arrow IV | 7 | 5247% x1 | same, with a key held or pressed | 116, 91, 68 |
 | 4199 | Prime: Penetrating Wind IV | 7 | 7161% x2 | same | 77, 77, 100, 77 |
 | 4235 | Prime: Nature's Tremble | 7 | 6770% x2 | same | 206, 190 |
 | 4236 | Prime: Regeneration | 7 | 8127% x2 | same | 191 |

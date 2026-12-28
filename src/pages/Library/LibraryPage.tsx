@@ -12,7 +12,7 @@ import {
   type ImportRefusal,
 } from '../../components/BackupsDialog/BackupsDialog.tsx'
 import { Button } from '../../components/Button/Button.tsx'
-import { ClassIcon } from '../../components/ClassIcon/ClassIcon.tsx'
+import { ClassField } from '../../components/ClassField/ClassField.tsx'
 import { Card } from '../../components/Card/Card.tsx'
 import type { CharacterValues } from '../../components/CharacterCard/CharacterCard.tsx'
 import {
@@ -55,7 +55,8 @@ import {
 import { SelectField } from '../../components/SelectField/SelectField.tsx'
 import { StableLabel } from '../../components/StableLabel/StableLabel.tsx'
 import { WrongFolderDialog } from '../../components/WrongFolderDialog/WrongFolderDialog.tsx'
-import { characterLine, classLine } from '../../data/classLine.ts'
+import type { ClassSpec } from '../../data/classes.ts'
+import { characterLine, classLine, className, classNames } from '../../data/classLine.ts'
 import { useFromFolder } from '../../data/fromFolder.ts'
 import type { ChooseResult } from '../../data/gameFolder.ts'
 import { nameOrClass, pickable, type Character } from '../../data/knownCharacters.ts'
@@ -77,10 +78,9 @@ export type LibraryItem = BrowseItem & {
 
 export type LibraryShow = 'all' | 'combos' | 'layouts'
 
-export type LibraryFilters = {
+/** The class and spec shown, one at a time, and the filters of its items. */
+export type LibraryFilters = ClassSpec & {
   show: LibraryShow
-  /** A class name, or `''` for all classes. */
-  class: string
   /** A character's id, or `''` for all characters. */
   character: string
 }
@@ -146,7 +146,7 @@ export type LibraryPageProps = {
    * with a record, each with the class and spec that count for it.
    */
   characters: readonly Character[]
-  /** Every class of the game, for the Class field. */
+  /** Every class of the game, for the Class field of Characters. */
   classes: readonly string[]
   /** Every class with each of its specs, for a new layout. */
   classSpecs: readonly SaveClass[]
@@ -253,18 +253,9 @@ function takenOff(names: readonly string[]): string {
     : `It is taken off ${names.length} saved items: ${list}. ${names.length === 2 ? 'Both' : 'All'} stay in the Library.`
 }
 
-/** The class a new layout starts on: the one filtered by, or the first with skill data. */
-function startClass(classSpecs: readonly SaveClass[], chosen: string): SaveClass {
-  return (
-    classSpecs.find((one) => one.class === chosen) ??
-    classSpecs.find((one) => one.class === 'Ninja' && one.spec === 'Succession') ??
-    classSpecs[0]
-  )
-}
-
 /**
- * Everything the user saved, as cards in rows, filtered by list, class and
- * character (mocks 4, 14, 32 and 34), under the layouts of the game while its
+ * What the user saved for one class and spec, as cards in rows, filtered by
+ * list and character (mocks 14, 32, 34 and 159), under the layouts of the game while its
  * folder is connected (mocks 78 to 81). Each can be opened, edited and removed,
  * its layout applied to the game, and an empty layout created. It takes its items and filters from outside and
  * reports changes.
@@ -333,10 +324,11 @@ export function LibraryPage({
     if (removed > 0) main.current?.focus()
   }, [removed])
 
-  const shown = items.filter(
+  const of: ClassSpec = { class: filters.class, spec: filters.spec }
+  const ofClass = items.filter((item) => item.class === of.class && item.spec === of.spec)
+  const shown = ofClass.filter(
     (item) =>
       (filters.show === 'all' || (filters.show === 'layouts') === (item.kind === 'layout')) &&
-      (filters.class === '' || item.class === filters.class) &&
       (filters.character === '' || item.characterIds.includes(filters.character)),
   )
 
@@ -345,16 +337,29 @@ export function LibraryPage({
       <PageHeader
         title="Saved"
         emblem={<Emblem symbol="library" />}
-        details={
-          <>
-            <span className={styles.notPhone}>
-              The combos and layouts you saved. They are stored on this PC.
-            </span>
-            <span className={styles.phoneOnly}>They are stored in this browser.</span>
-          </>
+        fields={
+          <ClassField
+            value={of}
+            // An item has only characters of its own class.
+            onChange={(next) =>
+              onFiltersChange({
+                ...filters,
+                ...next,
+                character: next.class === of.class ? filters.character : '',
+              })
+            }
+            note={
+              <>
+                <span className={styles.notPhone}>
+                  The combos and layouts you saved. They are stored on this PC.
+                </span>
+                <span className={styles.phoneOnly}>They are stored in this browser.</span>
+              </>
+            }
+          />
         }
         actions={
-          <div className={styles.actions}>
+          <>
             <Button kind="other" onClick={() => setOpen({ dialog: 'characters' })}>
               Characters
             </Button>
@@ -382,11 +387,11 @@ export function LibraryPage({
                   onSelect: () =>
                     newCombo.unsaved()
                       ? setOpen({ dialog: 'new combo' })
-                      : newCombo.onOpen(startClass(classSpecs, filters.class)),
+                      : newCombo.onOpen(of),
                 },
               ]}
             />
-          </div>
+          </>
         }
       />
       <main ref={main} tabIndex={-1} className={styles.page}>
@@ -442,26 +447,11 @@ export function LibraryPage({
             onChange={(id) => onFiltersChange({ ...filters, show: id as LibraryShow })}
           />
           <SelectField
-            label="Class"
-            search="Search classes"
-            pictures
-            options={[
-              { value: '', label: 'All classes' },
-              ...classes.map((name) => ({
-                value: name,
-                label: name,
-                picture: <ClassIcon class={name} />,
-              })),
-            ]}
-            value={filters.class}
-            onChange={(value) => onFiltersChange({ ...filters, class: value })}
-          />
-          <SelectField
             label="Character"
             options={[
               { value: '', label: 'All characters' },
               ...characters
-                .filter(({ saved }) => saved)
+                .filter((one) => one.saved && one.classes.includes(of.class))
                 .map((one) => ({ value: one.id, label: nameOrClass(one) })),
             ]}
             value={filters.character}
@@ -586,12 +576,22 @@ export function LibraryPage({
           </div>
         )}
 
-        {items.length > 0 && shown.length === 0 && (
+        {items.length > 0 && ofClass.length === 0 && (
+          <div className={styles.empty}>
+            <h2 className={styles.emptyTitle}>Nothing saved for {className(of)} yet</h2>
+            <p className={styles.emptyText}>You have saved items for {classNames(items)}.</p>
+            <Button kind="other" onClick={onGoToBrowse}>
+              Go to Browse
+            </Button>
+          </div>
+        )}
+
+        {ofClass.length > 0 && shown.length === 0 && (
           <div className={styles.empty}>
             <h2 className={styles.emptyTitle}>No saved {nouns[filters.show]} match the filters</h2>
             <Button
               kind="other"
-              onClick={() => onFiltersChange({ show: 'all', class: '', character: '' })}
+              onClick={() => onFiltersChange({ ...of, show: 'all', character: '' })}
             >
               Clear filters
             </Button>
@@ -677,7 +677,7 @@ export function LibraryPage({
           task={{
             kind: 'new layout',
             classes: classSpecs,
-            start: startClass(classSpecs, filters.class),
+            start: of,
           }}
           characters={pickable(characters)}
           onSave={onCreateLayout}
@@ -691,7 +691,7 @@ export function LibraryPage({
           action="New combo"
           onAction={() => {
             close()
-            newCombo.onOpen(startClass(classSpecs, filters.class))
+            newCombo.onOpen(of)
           }}
           onClose={close}
         />

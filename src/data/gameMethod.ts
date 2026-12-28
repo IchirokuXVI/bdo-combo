@@ -4,7 +4,6 @@
 // the interface `scoreCombo` works with. Every time is an estimate.
 import {
   exact,
-  methodData,
   passivesOf,
   sourceData,
   type MethodData,
@@ -12,6 +11,8 @@ import {
   type SourceEffect,
   type Use,
 } from './dpsMethod.ts'
+import { additionsOf, CLASS_MECHANICS, countsWhenLearned, landedOf, leftOutOf, strengthOf, withLearned, type ClassMechanics } from './classMechanics.ts'
+import { conditionalOf, holdsWith, isConditional, ON_COOLDOWN, statesOf, versionOf } from './classStates.ts'
 import { givesText } from './format.ts'
 import type {
   GameCut,
@@ -37,6 +38,16 @@ export const GAME_ATTACK_SPEED = 0.2
 /** The start of a skill used from standing: the first of a combo, and after a wait. */
 const STANDING = 'a'
 
+/**
+ * The least time of a use left with no hit landed, in 60ths of a second. In
+ * the files most of these ways out are open from the frame the skill starts,
+ * so it would take no time. The owner has not settled the number (decision
+ * 0067, point 4).
+ */
+export const LEAST_WITH_NO_HIT = 5
+/** Attacks at most this many file frames apart land together: a skill is not left between them (0067, point 3). */
+const TOGETHER = 2
+
 /** What the method counts of what a buff gives; any other field counts for nothing. */
 const COUNTED = [
   'all_ap',
@@ -47,6 +58,9 @@ const COUNTED = [
   'crit_rate',
   'crit_damage',
   'back_damage',
+  'down_damage',
+  'air_damage',
+  'special_damage',
   'attack_speed',
   'casting_speed',
 ]
@@ -57,6 +71,8 @@ type Landed = { piece: number; frame: number; damage: number; buffs: readonly nu
 /** A route with what the method needs of it, worked out once. */
 type Played = {
   route: GameRoute
+  /** Its letter; none for the Succession form's. */
+  start?: string
   /** The attacks of `hits`, in playing order. */
   hits: readonly Landed[]
   /** The attacks a Succession passive adds, on top. */
@@ -64,10 +80,17 @@ type Played = {
   /** Places in the skill's buffs that an attack gives; any other is given when the skill is used. */
   onHit: ReadonlySet<number>
   /**
-   * Set when the attacks are as many as the lines of the tooltip promise, each once: the
-   * tooltip's sum, which all of them together do, whatever line each has in the files.
+   * Set when the attacks are as many as the lines of the tooltip promise, each once, and none
+   * of those lines belongs to another way of using the skill: the tooltip's sum, which all of
+   * them together do, whatever line each has in the files.
    */
   together?: number
+  /** How many attacks the other way of playing the start has. */
+  other?: number
+  /** How many attacks have landed after each group of them. */
+  groups: ReadonlySet<number>
+  /** The other way of playing the start: with the key held or pressed again, or without. */
+  also?: Played
 }
 
 const sum = (values: readonly number[]) => values.reduce((total, value) => total + value, 0)
@@ -89,9 +112,10 @@ function orders<T>(list: readonly T[]): T[][] {
  * hits then come out as other counts than the tooltip promises for each
  * percentage, and another order gives those counts: Prime: Black Moonlight
  * says "2535% x1, 8449% x3" and has one attack of line 2 and three of line
- * 1, so its line 1 is 8449%.
+ * 1, so its line 1 is 8449%. An order the file gives (`lines`) wins.
  */
-function linesOf(skill: GameSkill): number[] {
+function linesOf(skill: GameSkill): readonly number[] {
+  if (skill.lines) return skill.lines
   const tooltip = [...new Set(skill.damage.map(([percent]) => percent))]
   if (tooltip.length < 2 || tooltip.length > 5) return tooltip
   const promised = new Map<number, number>()
@@ -108,6 +132,17 @@ function linesOf(skill: GameSkill): number[] {
     return orders(tooltip).find(fits) ?? tooltip
   }
   return tooltip
+}
+
+/**
+ * Whether a damage line of the tooltip that these pieces lack comes from another way of using
+ * the skill, so that they never do the tooltip's sum: Prime: Divider's extra attack needs one
+ * more key press.
+ */
+export function lacksLine(skill: GameSkill, pieces: readonly GamePiece[]): boolean {
+  if (!skill.line_elsewhere) return false
+  const { length } = linesOf(skill)
+  return new Set(pieces.flatMap(landingHits).map(({ line }) => (line - 1) % length)).size < length
 }
 
 /** The percentage each attack of these pieces does, in playing order; 0 for one that does none to one enemy. */
@@ -165,19 +200,65 @@ export function filesDamage(skill: GameSkill): FilesDamage | undefined {
   return { damage, hits, from: at < starts.length ? at + 1 : 'held' }
 }
 
+/** Skill numbers as the method names them. */
+const texts = (numbers: readonly number[] = []): readonly string[] => numbers.map(String)
+
 /** The code of an effect: what it gives and for how long, `all_ap:20:10`. */
 const effectCode = (field: string, value: number, seconds: number) => `${field}:${value}:${seconds}`
 
-/** The way out the method takes: after every attack has landed, else the first. */
+/** The one of two attacks that comes first. */
+const firstOf = <Hit extends { piece: number; frame: number }>(a: Hit | undefined, b: Hit | undefined) =>
+  a && b ? (b.piece < a.piece || (b.piece === a.piece && b.frame < a.frame) ? b : a) : (a ?? b)
+
+/** How many of these attacks have landed after each group that lands together. */
+function groupsOf(pieces: readonly GamePiece[]): Set<number> {
+  const groups = new Set<number>()
+  let at = 0
+  let before: number | undefined
+  let landed = 0
+  for (const piece of pieces) {
+    for (const { frame } of landingHits(piece)) {
+      const now = at + frame - piece.start
+      if (before !== undefined && now - before > TOGETHER + 1e-6) groups.add(landed)
+      before = now
+      landed += 1
+    }
+    at += piece.end - piece.start
+  }
+  return groups.add(landed)
+}
+
+/** The way out the method takes unless a use is left early: after every attack has landed, else the first. */
 const wayOut = (cuts: GameCuts | undefined): GameCut | undefined =>
   cuts && (cuts.after_hits ?? cuts.both ?? cuts.early)
 
-/** The game-file data of one class and spec as a source. */
-export function gameSource(file: GameSkillsFile): MethodSource {
-  const skills = file.skills
+/** The skills with the buffs that the learned ones make them give on a hit. */
+function withGiven(
+  skills: GameSkillsFile['skills'],
+  mechanics: ClassMechanics | undefined,
+  learned: readonly string[],
+): GameSkillsFile['skills'] {
+  const changed = { ...skills }
+  for (const { skill, gives } of mechanics?.learned ?? []) {
+    if (!gives || !learned.includes(String(skill))) continue
+    for (const number of gives.skills) {
+      const one = changed[number]
+      if (!one) continue
+      const buff = { type: 0, params: [], group: 0, level: 0, on_hit: true as const, seconds: gives.seconds, gives: gives.gives }
+      changed[number] = { ...one, buffs: [...(one.buffs ?? []), buff] }
+    }
+  }
+  return changed
+}
+
+/** The game-file data of one class and spec as a source. `learned`: skills learned that change others. */
+export function gameSource(file: GameSkillsFile, learned: readonly string[] = []): MethodSource {
+  const folder = specFolder(file)
+  const skills = learned.length > 0 ? withGiven(file.skills, CLASS_MECHANICS[folder], learned) : file.skills
+  const mechanics = withLearned(CLASS_MECHANICS[folder], learned)
   // 0060, point 6: the class's always-on attack and casting speed adds to
   // the 20% of the level, for every time of this source.
-  const passives = passivesOf(specFolder(file))
+  const passives = passivesOf(folder)
   const attackSpeed = exact(GAME_ATTACK_SPEED + passives.passives)
   // Black Spirit's Rage comes from buffs.json, never from a skill's own list.
   const rage = String(BUFFS.rage.skill)
@@ -193,15 +274,25 @@ export function gameSource(file: GameSkillsFile): MethodSource {
   /** The route a use plays: the Succession form's when it has one, else the start it was led into. */
   const routeOf = (number: string, from: string | undefined): Played | undefined => {
     const skill = skills[number]
-    if (!skill || Object.keys(skill.starts).length === 0) return undefined
+    // One the game plays by itself with another skill is no use of its own: a saved combo that holds it goes on without it.
+    if (!skill || skill.part_of !== undefined || Object.keys(skill.starts).length === 0) return undefined
     const form = skill.form?.pieces && skill.form.cuts ? skill.form : undefined
     const start = from !== undefined && skill.starts[from] ? from : STANDING
     const key = `${number} ${form ? 'form' : start}`
     const known = played.get(key)
     if (known) return known
-    const route: GameRoute | undefined = form
-      ? { pieces: form.pieces!, cuts: form.cuts! }
-      : (skill.starts[start] ?? Object.values(skill.starts)[0])
+    const made = playedOf(
+      skill,
+      form
+        ? { pieces: form.pieces!, cuts: form.cuts! }
+        : (skill.starts[start] ?? Object.values(skill.starts)[0]),
+      form !== undefined,
+      form ? undefined : start,
+    )
+    played.set(key, made)
+    return made
+  }
+  const playedOf = (skill: GameSkill, route: GameRoute, form: boolean, start?: string): Played => {
     const damages = attackDamages(skill, route.pieces, form ? [] : linesOf(skill))
     const oneEnemy = skill.hits_check?.includes('on one enemy') ?? false
     const hits: Landed[] = []
@@ -221,12 +312,47 @@ export function gameSource(file: GameSkillsFile): MethodSource {
     }
     const counted = !oneEnemy && route.pieces.every((piece) => landingHits(piece).every((hit) => !hit.percent))
     const together =
-      counted && hits.length === skill.tooltip_hits && hits.length === tooltipHits(skill.damage)
+      counted &&
+      hits.length === skill.tooltip_hits &&
+      hits.length === tooltipHits(skill.damage) &&
+      !lacksLine(skill, route.pieces)
         ? tooltipDamage(skill.damage)
         : undefined
-    const made: Played = { route, hits, added, onHit: byTooltip(skill) ? new Set() : onHit, together }
-    played.set(key, made)
-    return made
+    // The other way comes with its own hits, and each knows how many the other has.
+    const also = route.also && playedOf(skill, route.also, form, start)
+    const other = also && !byTooltip(skill) ? also.hits.length : undefined
+    return {
+      route,
+      start,
+      hits,
+      other,
+      added,
+      onHit: byTooltip(skill) ? new Set() : onHit,
+      together,
+      groups: groupsOf(route.pieces),
+      ...(also && { also: { ...also, other: hits.length } }),
+    }
+  }
+  /**
+   * The route a use plays before `next`: the usual one when it leads there, else the other one.
+   * With `hits`, the one that lands so many (decision 0057, point 2), and of two the quicker.
+   */
+  const routeInto = (
+    number: string,
+    from: string | undefined,
+    next: string,
+    hits?: number,
+  ): Played | undefined => {
+    const line = routeOf(number, from)
+    const { also } = line ?? {}
+    if (!line || !also?.route.cuts[next]) return line
+    if (!line.route.cuts[next]) return also
+    if (hits === undefined || !otherWays(number, line, next).includes(hits)) return line
+    const timeOf = (one: Played) => {
+      const cut = waysOut(number, one, one.route.cuts[next]).find((way) => way[3] === hits)
+      return cut ? routeTime(one.route.pieces, attackSpeed, cut) : Infinity
+    }
+    return timeOf(also) < timeOf(line) ? also : line
   }
 
   /** The effects a buff list gives, by the place of each buff. */
@@ -247,33 +373,152 @@ export function gameSource(file: GameSkillsFile): MethodSource {
     return made
   }
 
-  /** One use: the route from `from`, left by `cut`, or played to its end with none. */
-  const ending = (number: string, from: string | undefined, cuts?: GameCuts): Use | undefined => {
+  /**
+   * The ways out into a skill that the method does not take by itself, by the
+   * hits landed (decision 0067, points 1 and 3). None for a skill whose
+   * pieces do not say when its hits land.
+   */
+  const earlyWays = (number: string, line: Played, cuts: GameCuts): readonly GameCut[] => {
+    if (byTooltip(skills[number])) return []
+    const usual = wayOut(cuts)
+    return [...(cuts.early ? [cuts.early] : []), ...(cuts.between ?? [])].filter(
+      (cut) => cut[3] !== usual?.[3] && (cut[3] === 0 || line.groups.has(cut[3])),
+    )
+  }
+
+  /**
+   * What the class's mechanic adds to a use (decision 0080): `landed` of the skill's own `of`
+   * hits have landed, all or none of them for a skill whose pieces do not say when.
+   */
+  const addedBy = (number: string, start: string | undefined, landed: number, of: number) =>
+    sum(
+      additionsOf(mechanics, number)
+        .filter(({ starts }) => !starts || start === undefined || starts.includes(start))
+        .map(({ percent, hits, left_early: early }) =>
+          early ? (landed === 0 && of > 0 ? percent * hits : 0) : percent * landedOf(hits, landed, of),
+        ),
+    )
+
+  /** The skills whose damage depends on what the class has built up (decision 0081). */
+  const changed = new Set(
+    [
+      ...(mechanics?.versions ?? []),
+      ...(mechanics?.added ?? []).filter(isConditional),
+    ].map(({ skill }) => String(skill)),
+  )
+  /**
+   * A use's damage with this up. `own`: the skill's own hits as they usually are; `attacks`: which of
+   * them have landed, by place, of how many; `more`: what is always added.
+   */
+  const partsWith = (
+    number: string,
+    start: string | undefined,
+    { own, landed, damages, more }: { own: number; landed: number; damages: readonly number[]; more: number },
+    up: ReadonlySet<string>,
+  ) => {
+    const holds = holdsWith(mechanics!, up)
+    const usual = (skills[number].crit ?? 0) / 100
+    const version = versionOf(mechanics!, number, holds, start)
+    const { percents, by = 1, no_crit: never } = version ?? {}
+    // A start with fewer attacks than the version has the last ones.
+    const skipped = percents ? percents.length - damages.length : 0
+    const base = !percents
+      ? own * by
+      : byTooltip(skills[number])
+        ? sum(percents) * landed
+        : sum(damages.slice(0, landed).map((damage, n) => percents[n + skipped] ?? damage))
+    return [
+      // What is always added comes only off cooldown.
+      { base: base + (up.has(ON_COOLDOWN) ? 0 : more), crit: never ? -Infinity : (version?.crit ?? usual) },
+      ...conditionalOf(mechanics!, number, holds)
+        .filter(({ starts }) => !starts || start === undefined || starts.includes(start))
+        .map(({ percent, hits, crit = usual }) => ({
+          base: percent * landedOf(hits, landed, damages.length),
+          crit,
+        })),
+    ]
+  }
+
+  /** Every way out into a skill, once for each number of hits. */
+  const waysOut = (number: string, line: Played, cuts: GameCuts): readonly GameCut[] => {
+    const usual = wayOut(cuts)
+    return [...(usual ? [usual] : []), ...earlyWays(number, line, cuts)]
+  }
+  /** The numbers of hits that the other way of the start can land before `next`, and the usual way out does not. */
+  const otherWays = (number: string, line: Played, next: string): readonly number[] => {
+    const cuts = line.also?.route.cuts[next]
+    if (!line.also || !cuts || byTooltip(skills[number])) return []
+    const usual = wayOut(line.route.cuts[next])?.[3]
+    return waysOut(number, line.also, cuts).flatMap((way) => (way[3] === usual ? [] : [way[3]]))
+  }
+
+  /** One use: its route, left by a way out of `cuts`, or played to its end with none. */
+  const ending = (
+    number: string,
+    line: Played | undefined,
+    cuts?: GameCuts,
+    left?: number,
+  ): Use | undefined => {
     const skill = skills[number]
-    const line = routeOf(number, from)
     if (!skill || !line) return undefined
-    const cut = wayOut(cuts)
+    const early =
+      cuts && left !== undefined ? earlyWays(number, line, cuts).find((way) => way[3] === left) : undefined
+    const cut = early ?? wayOut(cuts)
+    // Only a way out that was chosen: one that is the only way into the next skill takes the time of the files.
+    const least = early?.[3] === 0 ? LEAST_WITH_NO_HIT : 0
     const landed = cut ? line.hits.slice(0, cut[3]) : line.hits
     const before = (hit: { piece: number; frame: number }) =>
       !cut || hit.piece < cut[0] || (hit.piece === cut[0] && hit.frame < cut[1])
+    const added = line.added.filter(before)
     // Every attack has landed: at the end, and at a way out that comes after them.
     const whole = !cut || !(cuts?.early === cut)
-    const base = byTooltip(skill)
+    const own = byTooltip(skill)
       ? whole
         ? tooltipDamage(skill.form?.damage ?? skill.damage)
         : 0
       : (line.together !== undefined && landed.length === line.hits.length
           ? line.together
           : sum(landed.map(({ damage }) => damage))) +
-        sum(line.added.filter(before).map(({ damage }) => damage))
+        sum(added.map(({ damage }) => damage))
+    const strong = own * strengthOf(mechanics, number, line.start)
+    const more = byTooltip(skill)
+      ? addedBy(number, line.start, whole ? 1 : 0, 1)
+      : addedBy(number, line.start, landed.length, line.hits.length)
+    const base = strong + more
+    // One whose pieces do not say when its hits land has them all at once.
+    const attacks = byTooltip(skill)
+      ? { landed: whole ? 1 : 0, damages: [strong] }
+      : { landed: landed.length, damages: line.hits.map(({ damage }) => damage) }
+    const first = firstOf(landed[0], added[0])
     const given = new Set(landed.flatMap(({ buffs }) => buffs))
+    const hit = byTooltip(skill) ? whole && base > 0 : landed.length > 0
     const applies = buffEffects(number).flatMap((effect, place) =>
-      effect && (line.onHit.has(place) ? given.has(place) : true) ? [effect.code] : [],
+      effect && (skill.buffs?.[place].on_hit ? hit : line.onHit.has(place) ? given.has(place) : true)
+        ? [effect.code]
+        : [],
     )
     return {
-      frames: (attackSpeed) => routeTime(line.route.pieces, attackSpeed, cut),
+      frames: (attackSpeed) => Math.max(least, routeTime(line.route.pieces, attackSpeed, cut)),
       base,
+      ...(changed.has(number) && {
+        under: (up) => partsWith(number, line.start, { own: strong, more, ...attacks }, up),
+        start: line.start,
+      }),
       applies: [...new Set(applies)],
+      // 0070, point 1: where the pieces do not say when the attacks land, with the use when it counts their damage.
+      firstHit: byTooltip(skill)
+        ? base > 0
+          ? () => 0
+          : undefined
+        : first && ((attackSpeed) => routeTime(line.route.pieces, attackSpeed, [first.piece, first.frame, '', 0])),
+      ...(!byTooltip(skill) &&
+        line.hits.length > 0 && {
+          hits: {
+            times: (attackSpeed) =>
+              landed.map(({ piece, frame }) => routeTime(line.route.pieces, attackSpeed, [piece, frame, '', 0])),
+            of: Math.max(line.hits.length, line.other ?? 0),
+          },
+        }),
       // 0060, point 7: a passive starts once an attack of the skill has
       // landed, or with the use when the skill has none. Where the pieces do
       // not say when the attacks land, they have when the use counts their damage.
@@ -324,7 +569,9 @@ export function gameSource(file: GameSkillsFile): MethodSource {
     hasTime: (number) => routeOf(number, undefined) !== undefined,
     base: (number) => {
       const skill = skills[number]
-      return skill && (filesDamage(skill)?.damage ?? tooltipDamage(skill.form?.damage ?? skill.damage))
+      if (!skill) return undefined
+      const own = filesDamage(skill)?.damage ?? tooltipDamage(skill.form?.damage ?? skill.damage)
+      return own * strengthOf(mechanics, number) + addedBy(number, undefined, 1, 1)
     },
     critBonus: (number) => (skills[number]?.crit ?? 0) / 100,
     // A typed AP buff of a class's own skill raises every skill of the class
@@ -333,46 +580,115 @@ export function gameSource(file: GameSkillsFile): MethodSource {
     whole: (number) => number,
     cooldown: (number) => skills[number]?.cooldown,
     entryBreak: () => undefined,
-    before: (number, from, next) => {
-      const cuts = routeOf(number, from)?.route.cuts[next]
-      return cuts && wayOut(cuts) ? ending(number, from, cuts) : undefined
+    begins: (number) => skills[number]?.begins,
+    // A way out stays open until its piece ends (docs/research/game-files/cancels.md).
+    openAtEnd: (number, from, next) => {
+      const line = routeInto(number, from, next)
+      const cuts = line?.route.cuts[next]
+      const last = cuts?.after_hits ?? cuts?.both ?? cuts?.between?.at(-1) ?? cuts?.early
+      return line !== undefined && last !== undefined && last[0] >= line.route.pieces.length - 1
     },
-    inFull: (number, from) => ending(number, from),
-    atEnd: (number, from) => ending(number, from),
+    needs: (number) => texts(skills[number]?.needs),
+    behind: (number, from, next) =>
+      texts(
+        number === undefined
+          ? skills[next]?.behind
+          : routeInto(number, from, next)?.route.cuts[next]?.behind,
+      ),
+    usableOnCooldown: (number) => skills[number]?.usable_on_cooldown ?? false,
+    states: (classBuff) => statesOf(mechanics, classBuff),
+    mechanics,
+    notCounted: (numbers) => leftOutOf(folder, numbers),
+    leftOut: (number, style) => skills[number]?.not_in?.includes(style) ?? false,
+    before: (number, from, next, hits) => {
+      const line = routeInto(number, from, next, hits)
+      const cuts = line?.route.cuts[next]
+      return cuts && wayOut(cuts) ? ending(number, line, cuts, hits) : undefined
+    },
+    leaves: (number, from, next, own) => {
+      const line = routeInto(number, from, next)
+      const cuts = line?.route.cuts[next]
+      if (!line || !cuts) return []
+      return [
+        ...new Set([
+          ...earlyWays(number, line, cuts).map((cut) => cut[3]),
+          ...(own ? [] : otherWays(number, line, next)),
+        ]),
+      ]
+    },
+    again: (number, from) => routeOf(number, from)?.route.cuts[number] !== undefined,
+    inFull: (number, from) => ending(number, routeOf(number, from)),
+    atEnd: (number, from) => ending(number, routeOf(number, from)),
     listFrames,
     listFramesBefore: (number, next) => {
-      const cuts = routeOf(number, undefined)?.route.cuts[next]
-      return cuts && ending(number, undefined, cuts)?.frames(attackSpeed)
+      const line = routeInto(number, undefined, next)
+      const cuts = line?.route.cuts[next]
+      return cuts && ending(number, line, cuts)?.frames(attackSpeed)
     },
     shorterBefore: () => undefined,
+    link: (number, from, next, hits) => {
+      const line = routeInto(number, from, next, hits)
+      const cuts = line?.route.cuts[next]
+      const early =
+        line && cuts && hits !== undefined
+          ? earlyWays(number, line, cuts).find((way) => way[3] === hits)
+          : undefined
+      const cut = early ?? wayOut(cuts)
+      const flow = (cut !== undefined && cut[2] !== STANDING) || /\bFlow:/.test(skills[next]?.name ?? '')
+      if (!line || !cut || cut[3] < line.hits.length) return { flow, saves: 0 }
+      const whole = routeTime(line.route.pieces, attackSpeed)
+      const taken = routeTime(line.route.pieces, attackSpeed, cut)
+      return { flow, saves: whole > 0 ? Math.max(0, 1 - taken / whole) : 0 }
+    },
     input: () => undefined,
+    choices: file.choices.map(({ skills }) => skills.map(({ no }) => String(no))),
   }
 }
 
-/** By the file the data is made from, then by the folder: worked out once. */
-const made = new WeakMap<object, Map<string, MethodData>>()
+/** By the file the data is made from and what is learned: worked out once. */
+const made = new WeakMap<GameSkillsFile, Map<string, MethodData>>()
 
 /**
- * What `scoreCombo` works with for a class and spec: its skills.json when it
- * has one, else its game-skills.json once that is fetched, else nothing: the
- * class then has no figures (decision 0027).
+ * What `scoreCombo` works with for a class and spec: its game-skills.json
+ * once that is fetched, else nothing: the class then has no figures
+ * (decision 0027). `picks`: the skills the user learns of those that cannot be
+ * learned together; only one that changes others or starts a form counts here.
  */
-export function methodDataOf(source: ComboSource): MethodData | undefined {
-  if (!source.skillData && !source.game) return undefined
-  // A source is made anew each time it is asked for: the data is kept by its file, which is
-  // not. For a skills.json that is the skills of its combos.json, which give it its parts.
-  const file = source.skillData ? source.file.skills : source.game!
-  const ofFile = made.get(file) ?? new Map<string, MethodData>()
-  made.set(file, ofFile)
+export function methodDataOf(
+  source: ComboSource,
+  picks: readonly string[] = [],
+): MethodData | undefined {
   // The folder of the class and spec, not the source's own: a saved combo's
   // source is `saved`, and it has the passives, Black Spirit's Rage and the
   // class buff of its class all the same.
-  const folder = specFolder(source)
-  const known = ofFile.get(folder)
+  return source.game && dataOf(source.game, specFolder(source), picks)
+}
+
+function dataOf(game: GameSkillsFile, folder: string, picks: readonly string[]): MethodData {
+  const listed = CLASS_MECHANICS[specFolder(game)]?.learned ?? []
+  const learned = listed.flatMap((one) =>
+    picks.includes(String(one.skill)) && (countsWhenLearned(one) || one.form !== undefined)
+      ? [String(one.skill)]
+      : [],
+  )
+  // A source is made anew each time it is asked for: the data is kept by its file, which is not.
+  const byPicks = made.get(game) ?? new Map<string, MethodData>()
+  made.set(game, byPicks)
+  const key = learned.join(' ')
+  const known = byPicks.get(key)
   if (known) return known
-  const data = source.skillData
-    ? methodData(source.skillData, source.file.skills, folder)
-    : sourceData(gameSource(source.game!), folder)
-  ofFile.set(folder, data)
+  const learn = (skills: readonly string[]) => dataOf(game, folder, [...learned, ...skills])
+  const counts = new Set(listed.filter(countsWhenLearned).map(({ skill }) => skill))
+  const open = game.choices.find(
+    ({ skills }) =>
+      skills.some(({ no }) => counts.has(no)) && !skills.some(({ no }) => learned.includes(String(no))),
+  )
+  const data: MethodData = {
+    ...sourceData(gameSource(game, learned), folder),
+    learned,
+    learn,
+    ...(open && { open: open.skills.map(({ no }) => String(no)) }),
+  }
+  byPicks.set(key, data)
   return data
 }

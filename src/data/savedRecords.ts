@@ -3,7 +3,9 @@
 // storage and no component. The rules: specs/saved-data.md.
 import type { LayoutSlots } from './layoutEditing.ts'
 import { canBeSet, sameKey, type SlotKey } from './quickSlotKeys.ts'
+import { keysInNumbers, seqInNumbers, slotsInNumbers } from './skillCodes.ts'
 import type { ComboEntry, Layout, LayoutSlot, Link } from './researchData.ts'
+import { skillsOfSeq } from './seq.ts'
 
 export const RECORD_FORMAT = 'bdo-combo-item'
 /** The version this app writes. */
@@ -194,6 +196,37 @@ const DATA_CHECKS: Record<RecordKind, (data: Json) => boolean> = {
 }
 
 /**
+ * A record with the skill codes of Succession Ninja, which the app had before
+ * decision 0071, as skill numbers. Its time stays: nothing the user made
+ * changed (specs/saved-data.md, "Old formats").
+ */
+function inNumbers(record: SavedRecord): SavedRecord {
+  if (isLive(record, 'combo')) {
+    const { entry } = record.data
+    return { ...record, data: { ...record.data, entry: { ...entry, seq: seqInNumbers(entry.seq) } } }
+  }
+  if (isLive(record, 'layout')) {
+    const { entry } = record.data
+    return {
+      ...record,
+      data: {
+        ...record.data,
+        entry: {
+          ...entry,
+          ...(entry.inputs && { inputs: keysInNumbers(entry.inputs) }),
+          cd: slotsInNumbers(entry.cd),
+          qs: slotsInNumbers(entry.qs),
+        },
+      },
+    }
+  }
+  if (isLive(record, 'link') && record.data.inputs) {
+    return { ...record, data: { ...record.data, inputs: keysInNumbers(record.data.inputs) } }
+  }
+  return record
+}
+
+/**
  * Turns unknown text into a record of the current version, or says why it
  * cannot. Every way a record comes in goes through here.
  */
@@ -222,7 +255,7 @@ export function readRecord(text: string): ReadResult {
     record.deletedAt !== undefined
       ? isTime(record.deletedAt) && record.data === undefined
       : isObject(record.data) && DATA_CHECKS[record.kind as RecordKind](record.data)
-  return valid ? { ok: true, record: value as SavedRecord } : damaged
+  return valid ? { ok: true, record: inNumbers(value as SavedRecord) } : damaged
 }
 
 // ----------------------------------------------------- making and changing
@@ -366,7 +399,7 @@ export function saveLayout(
 
 /** A combo as the combo builder holds it. */
 export type BuiltCombo = {
-  /** Skill codes or numbers separated by spaces; `~X` is a wait before X. */
+  /** Skill numbers separated by spaces; `~X` is a wait before X. */
   seq: string
   loop: boolean
 }
@@ -422,13 +455,8 @@ export function changeBuilt(
     data: { ...saved.data, entry: builtEntry(combo, now) },
   }
 
-  const skillsOf = (seq: string) =>
-    seq
-      .split(/\s+/)
-      .filter((step) => step !== '' && step !== '~')
-      .map((step) => step.replace(/^~/, ''))
-  const was = skillsOf(saved.data.entry.seq)
-  const is = skillsOf(combo.seq)
+  const was = skillsOfSeq(saved.data.entry.seq)
+  const is = skillsOfSeq(combo.seq)
   /** Step numbers count from 1. */
   const same = (step: number) => is[step - 1] !== undefined && is[step - 1] === was[step - 1]
   const links = records

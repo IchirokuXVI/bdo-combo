@@ -117,7 +117,7 @@ export type SkillAddOn = {
   kind: AddOnKind
   /**
    * The steps that give it, as the combo names them: skill codes (`SS`), or
-   * skill numbers as text for a class with no combos.json. A part of a skill
+   * skill numbers as text in the app. A part of a skill
    * (`BH1`) has the add-ons of its skill.
    */
   skills: readonly string[]

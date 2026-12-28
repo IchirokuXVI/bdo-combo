@@ -1,5 +1,7 @@
-// Skill icons, bundled by Vite from where the research keeps them; nothing
-// is copied. A skill code with no file has no icon, and the app shows the
+// Icons by the skill codes of Succession Ninja's combos.json, for the samples of
+// tests and stories; the app has every icon by skill number (skillInfo.ts).
+// Bundled by Vite from where the research keeps them; nothing is copied. A
+// skill code with no file has no icon, and the app shows the
 // code instead (decision 0027).
 const files = import.meta.glob<string>(
   '../../docs/research/ui-layout/icons/*.webp',

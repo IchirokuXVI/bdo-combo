@@ -82,7 +82,10 @@ export function Tabs({ label, tabs, defaultTab, current: fromPage, onChange }: T
               aria-selected={selected}
               aria-controls={selected ? `${baseId}-panel` : undefined}
               tabIndex={selected ? 0 : -1}
-              className={tab.short ? `${styles.tab} ${styles.tight}` : styles.tab}
+              // Three names in full fit at 360 px this way.
+              className={
+                tab.short || tabs.length > 2 ? `${styles.tab} ${styles.tight}` : styles.tab
+              }
               onClick={() => choose(tab.id)}
             >
               {tab.short ? (

@@ -1,10 +1,8 @@
 import preview from '../../../.storybook/preview'
-import combosFile from '../../../docs/research/ninja-succession/combos.json'
+import '../../data/ninjaLoaded.ts'
 import { fromSeq, scoreBuilding } from '../../data/comboBuilder.ts'
 import { comboPageData } from '../../data/comboPage.ts'
-import { methodData } from '../../data/dpsMethod.ts'
-import type { CombosFile } from '../../data/researchData.ts'
-import { NINJA_SUCCESSION_SKILLS } from '../../data/skillData.ts'
+import { FOOTAGE_DATA } from '../../data/footageSamples.ts'
 import { ComboFigures } from './ComboFigures.tsx'
 
 // The real figures, worked out by the app (dps-method.md).
@@ -12,7 +10,7 @@ const figures = (id: string) => comboPageData('ninja-succession', id)!.combo!.fi
 
 const meta = preview.meta({ component: ComboFigures })
 
-/** C1 with the default parameters: 110,404 %/s over 9.16 s, up to 43%. */
+/** C1 with the default parameters: 95,917 %/s over 10.95 s, up to 46%. */
 export const C1 = meta.story({ args: { figures: figures('C1') } })
 
 /** A community combo has its timings off: total damage without buffs, and skills. */
@@ -31,7 +29,7 @@ export const B3Loop = meta.story({
 const broken = scoreBuilding(
   fromSeq('SS FB RR SS SF FC BH BM GC M'),
   false,
-  methodData(NINJA_SUCCESSION_SKILLS, (combosFile as CombosFile).skills),
+  FOOTAGE_DATA,
   { effectsUp: { AP: 6 } },
 )
 

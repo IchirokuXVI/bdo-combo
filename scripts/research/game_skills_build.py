@@ -5,9 +5,15 @@ spec, docs/research/<class-spec>/game-skills.json, and join nothing themselves
 (decisions 0048 and 0056). This script makes those files from
   docs/research/game-files/<class>-<spec>.json   what the scripts read from the game (never edited)
   docs/research/game-files/overrides.json        our own values, written by hand
+  docs/research/game-files/choices.json          skills of which only one can be learned (game_files_choices.py)
+  docs/research/game-files/steps.json            when a skill can be a step, where the files do not say, written by hand
+  docs/research/damage/sheet-figures.json        damage that only a class sheet gives, written by hand (decision 0076)
 It keeps only what the app reads, gives the buffs it can name a `gives`, puts
 our values in place of the game's with an entry in `changed`, and leaves an
-ignored skill out of `skills` and out of everything that leads to it.
+ignored skill out of `skills` and out of everything that leads to it. A start
+whose way with the key held is the better one (`held`, `better` in the data
+file) is written as that way, marked `held`; the other way, with its own pieces and
+ways out, is under `also`.
 Fields: specs/research-data-files.md, "game-skills.json". How a buff gets its
 `gives`: docs/research/game-files/effects.md, "What a buff type gives".
 
@@ -15,7 +21,7 @@ How to run (standard library only), from any folder:
     python scripts/research/game_skills_build.py            # write the 58 files
     python scripts/research/game_skills_build.py --check    # exit 1 when a file on disk is not what would be written
     python scripts/research/game_skills_build.py --buffs    # the counts of the table in effects.md
-research_data.py calls override_problems() and stale() of this file.
+research_data.py calls override_problems(), step_problems(), sheet_problems() and stale() of this file.
 """
 import collections
 import json
@@ -26,8 +32,11 @@ from pathlib import Path
 RESEARCH = Path(__file__).resolve().parents[2] / 'docs/research'
 GAME = RESEARCH / 'game-files'
 OVERRIDES = GAME / 'overrides.json'
+CHOICES = GAME / 'choices.json'
+STEPS = GAME / 'steps.json'
+SHEET = RESEARCH / 'damage/sheet-figures.json'
 NAME = 'game-skills.json'
-NOT_DATA = ('differences', 'overrides')  # .json files of the folder that are not skill data
+NOT_DATA = ('choices', 'differences', 'overrides', 'steps')  # .json files of the folder that are not skill data
 REGION = 'NA/EU'
 KINDS = ('set', 'fill', 'ignore')
 # The fields an entry may set or fill: whole fields of a skill, never a piece, a frame or a way out (0056, point 6).
@@ -137,34 +146,68 @@ def piece_out(piece, gone):
 
 
 def route_out(pieces, cuts, gone):
-    """Pieces in playing order, and the cuts into each other skill."""
+    """Pieces in playing order, and the cuts into each other skill. "between" stands between the two it lies between."""
     out = {}
     for other, cut in cuts.items():
         if other in gone:
             continue
-        out[other] = {'both': cut['early']} if cut.get('early') == cut.get('after_hits') else dict(cut)
+        out[other] = {'both': cut['early']} if cut.get('early') == cut.get('after_hits') else {k: cut[k] for k in ('early', 'between', 'after_hits') if k in cut}
+        if behind := [n for n in cut.get('behind', []) if str(n) not in gone]:
+            out[other]['behind'] = behind
     return {'pieces': [piece_out(p, gone) for p in pieces], 'cuts': out}
 
 
-def skill_out(skill, gone):
+def start_out(start, gone):
+    """A start with both its ways: as it is best played, with its keys held or pressed on when that way is the better one,
+    and under `also` the other one (decision 0057, point 2)."""
+    held = start.get('held')
+    if not held:
+        return route_out(start['pieces'], start['cuts'], gone)
+    best, other = (held, start) if held['better'] else (start, held)
+    out = {**route_out(best['pieces'], best['cuts'], gone), **({'held': True} if held['better'] else {})}
+    also = route_out(other['pieces'], other['cuts'], gone)
+    return {**out, 'also': also} if also['cuts'] else out
+
+
+def led_to(skills):
+    """{(skill, start)} some skill goes to."""
+    routes = [r for s in skills.values() for v in s['starts'].values() for r in (v, v.get('held', {}))]
+    routes += [{'cuts': s[k]} for s in skills.values() for k in ('continues_cuts',) if k in s] + [s.get('form', {}) for s in skills.values()]
+    ways = lambda cut: [*(cut[key] for key in ('early', 'after_hits') if key in cut), *cut.get('between', [])]  # noqa: E731
+    return {(other, way[2]) for r in routes for other, cut in r.get('cuts', {}).items() for way in ways(cut)}
+
+
+def is_middle(name, starts):
+    """Is a start no skill goes to only the later part of another one? Metal: Alloy's record names the piece of its attack, on the frame it
+    lands: the skill begins with the piece before it, where Metal: Temper leads to."""
+    first = starts[name]['pieces'][0]
+    return any(h['frame'] <= first['start'] for h in first.get('hits', [])) and any(
+        all(p.get(k) == first.get(k) for k in ('start', 'end', 'speed', 'hits')) for other, s in starts.items() if other != name for p in s['pieces'][1:])
+
+
+def skill_out(number, skill, gone, led):
     """One skill with the game's values, as game-skills.json has it."""
     out = {k: skill[k] for k in ('name', 'cooldown', 'mp', 'stamina', 'hp', 'damage', 'crit') if k in skill}
-    for k in ('damage_without_hits', 'tooltip_hits', 'quick_slot_only'):
+    for k in ('part_of', 'lines', 'line_elsewhere', 'damage_without_hits', 'damage_of', 'tooltip_hits', 'quick_slot_only', 'usable_on_cooldown', 'begins'):
         if k in skill:
             out[k] = skill[k]
+    if behind := [n for n in skill.get('behind', []) if str(n) not in gone]:
+        out['behind'] = behind
     out['keys'], out['tooltip'] = skill['keys'], skill['tooltip']
     out['buffs'] = buffs_out(skill['buffs'], skill['tooltip'])
-    apart = [n for n in skill.get('not_with', []) if str(n) not in gone]
-    if apart:
-        out['not_with'] = apart
     for k in ('hits_check', 'hits_under'):
         if k in skill and str(skill[k]) not in gone:
             out[k] = skill[k]
     versions = {n: {'name': v['name'], 'damage': v['damage']} for n, v in skill.get('versions', {}).items() if n not in gone}
     if versions:
         out['versions'] = versions
-    out['starts'] = {name: route_out(s['pieces'], s['cuts'], gone) for name, s in skill['starts'].items()}
-    if 'continues' in skill:
+    out['starts'] = {name: start_out(s, gone) for name, s in skill['starts'].items() if (number, name) in led or not is_middle(name, skill['starts'])}
+    # The key held on, of a skill no start of which is written so: the way with the most attacks.
+    slower = [] if any('held' in s for s in out['starts'].values()) else [s['held'] for s in skill['starts'].values() if 'held' in s]
+    if slower:
+        most = max(slower, key=lambda r: sum(len(p.get('hits', [])) for p in r['pieces']))
+        out['continues'] = route_out(most['pieces'], most['cuts'], gone)
+    elif 'continues' in skill:
         out['continues'] = route_out(skill['continues'], skill['continues_cuts'], gone)
     form = skill.get('form')
     if form and str(form['no']) not in gone:
@@ -177,7 +220,24 @@ def skill_out(skill, gone):
     return out
 
 
-def build(folder, data, spec, skills, entries):
+def choices_out(choices, gone):
+    """The choices of a class and spec, without the ignored skills. One skill left is no choice."""
+    kept = [{**c, 'skills': [s for s in c['skills'] if str(s['no']) not in gone]} for c in choices]
+    return [c for c in kept if len(c['skills']) > 1]
+
+
+def add_sheet(skill, figure):
+    """Put the attacks of a sheet figure on the pieces of a skill, and say on the skill that they are the sheet's."""
+    count = lambda: whole([[p, n] for p, n in collections.Counter(  # noqa: E731
+        sum(h['percent']) for p in skill['starts'][figure['start']]['pieces'] for h in p.get('passive_hits', []) if h['skill'] == figure['passive']).items()])
+    game = count()
+    for place in figure['pieces']:
+        piece = skill['starts'][figure['start']]['pieces'][place]
+        piece['passive_hits'] = piece['passive_hits'] + [{'frame': 0, 'skill': figure['passive'], 'percent': [figure['percent']]}]
+    skill.setdefault('sheet', []).append({'game': game, 'damage': count(), **{k: figure[k] for k in ('what', 'why', 'source')}})
+
+
+def build(folder, data, spec, skills, entries, choices, figures=(), steps=()):
     """The text of one game-skills.json."""
     mine = [e for e in entries if e['spec'] == folder]
     ignored = {}
@@ -187,7 +247,7 @@ def build(folder, data, spec, skills, entries):
             # `attacks`: only a record of `removed` has it. The page Skills shows an ignored skill beside the one in use.
             ignored[str(e['skill'])] = {'name': record['name'], **({'use': e['use']} if 'use' in e else {}), 'why': e['why'], 'source': e['source'],
                                         **{k: record[k] for k in ('attacks', 'keys', 'tooltip') if k in record}}
-    out = {}
+    out, led = {}, led_to(skills)
     for number, skill in skills.items():
         if number in ignored:
             continue
@@ -199,13 +259,23 @@ def build(folder, data, spec, skills, entries):
                 if e['field'] == 'buffs':
                     game = buffs_out(game, skill['tooltip'])
                 changed.append({'field': e['field'], 'game': game, 'kind': e['kind'], 'why': e['why'], 'source': e['source']})
-        out[number] = skill_out(skill, ignored)
+        out[number] = skill_out(number, skill, ignored, led)
+        if 'on one enemy' in skill.get('hits_check', '') and any(c['field'] == 'damage' for c in changed):
+            # Our damage is of a skill whose attacks were counted wrong (Descending Current): it counts in full, not by them.
+            out[number]['hits_under'] = int(number)
         if any(c['field'] == 'buffs' for c in changed):
             out[number]['buffs'] = buffs_out(skill['buffs'], None)
         if changed:
             out[number]['changed'] = changed
+        for e in steps:
+            if e['spec'] == folder and str(e['skill']) == number and e['kind'] in STEP_KINDS:
+                out[number][e['kind']] = e[STEP_KINDS[e['kind']]]
+        for figure in figures:
+            if figure['spec'] == folder and str(figure['skill']) == number:
+                add_sheet(out[number], figure)
     head = {'client': data['client'], 'checked': data['checked'], 'region': REGION, 'patch': f"client {data['client']}",
-            'class': data['class'], 'spec': spec.capitalize(), 'ignored': ignored}
+            'class': data['class'], 'spec': spec.capitalize(), 'ignored': ignored,
+            'choices': choices_out(choices, ignored)}
     passives = {n: p for n, p in data.get('passives', {}).items() if n not in ignored and any(
         h['skill'] == int(n) for s in out.values() for r in [*s['starts'].values(), s.get('continues', {}), s.get('form', {})]
         for p in r.get('pieces', []) for h in p.get('passive_hits', []))}
@@ -218,6 +288,45 @@ def build(folder, data, spec, skills, entries):
     dump = lambda value: json.dumps(whole(value), separators=(',', ':'), ensure_ascii=False)  # noqa: E731
     # One skill a line, so a change shows in a diff.
     return dump(head)[:-1] + ',"skills":{\n' + ',\n'.join(f'"{n}":{dump(s)}' for n, s in out.items()) + '\n}}\n'
+
+
+# The kinds of steps.json that are a field of the skill here, with their value; "move" and "again" are for game_files_class.py.
+STEP_KINDS = {'begins': 'begins', 'needs': 'of', 'not_in': 'styles'}
+STYLES = ('low-apm', 'high-apm', 'flow')
+
+
+def steps_file():
+    return json.loads(STEPS.read_text(encoding='utf-8'))
+
+
+def step_problems():
+    """Every problem in steps.json: its shape, and entries about skills the data files do not have."""
+    where = 'game-files/steps.json'
+    try:
+        file = steps_file()
+    except (OSError, ValueError) as error:
+        return [f'{where}: cannot be read ({error})']
+    out = [f'{where}: no {k!r}' for k in ('checked', 'region', 'patch', 'steps') if k not in file]
+    known, seen = {folder: skills for folder, _, _, _, skills in specs()}, set()
+    for i, e in enumerate(file.get('steps', [])):
+        w, kind = f"{where}: entry {i + 1} ({e.get('spec')} {e.get('skill')} {e.get('kind')})", e.get('kind')
+        value = {'move': None, 'again': None, 'never_up': 'buff', 'always_up': 'buff', 'always_full': 'amount', **STEP_KINDS}.get(kind, '')
+        if value == '':
+            out.append(f"{w}: kind must be one of {('move', 'again', 'never_up', 'always_up', 'always_full', *STEP_KINDS)}")
+            continue
+        needs = {'spec', 'skill', 'kind', 'why', 'source', *([value] if value else [])}
+        if needs - set(e) or set(e) - needs - ({'played_as', 'repeats'} if kind == 'move' else set()):
+            out.append(f'{w}: a {kind} entry needs {sorted(needs)}')
+            continue
+        if (e['spec'], e['skill'], kind) in seen:
+            out.append(f'{w}: a second entry of this kind for the skill')
+        seen.add((e['spec'], e['skill'], kind))
+        skills = known.get(e['spec'], {})
+        if missing := [n for n in (e['skill'], *e.get('of', []), *([e['repeats']] if 'repeats' in e else [])) if not skills.get(str(n), {}).get('starts')]:
+            out.append(f'{w}: no skill with a start in the data file: {missing}')
+        if kind == 'begins' and e['begins'] not in ('moving', 'after') or kind == 'not_in' and not set(e['styles']) <= set(STYLES):
+            out.append(f'{w}: {value} has a value that is not known')
+    return out
 
 
 def override_problems():
@@ -293,10 +402,48 @@ def override_problems():
     return out
 
 
+def sheet_figures():
+    return json.loads(SHEET.read_text(encoding='utf-8'))['figures']
+
+
+def sheet_problems():
+    """Every problem in sheet-figures.json: its shape, and the figures the game's files have passed (decision 0076, point 4)."""
+    where = 'damage/sheet-figures.json'
+    try:
+        file = json.loads(SHEET.read_text(encoding='utf-8'))
+    except (OSError, ValueError) as error:
+        return [f'{where}: cannot be read ({error})']
+    out = [f'{where}: no {k!r}' for k in ('checked', 'region', 'patch', 'figures') if k not in file]
+    known = {folder: skills for folder, _, _, _, skills in specs()}
+    kinds = {'spec': str, 'skill': int, 'start': str, 'pieces': list, 'passive': int, 'had': int, 'percent': (int, float),
+             'what': str, 'why': str, 'source': str, 'client': int}
+    seen = set()
+    for i, f in enumerate(file.get('figures', [])):
+        w = f"{where}: figure {i + 1} ({f.get('spec')} {f.get('skill')})"
+        if set(f) != set(kinds) or not all(isinstance(f[k], kind) and f[k] for k, kind in kinds.items()) or not all(type(p) is int for p in f['pieces']):
+            out.append(f'{w}: needs {sorted(kinds)}, each with a value of its kind')
+            continue
+        if not re.match(r'^https://\S+, by .+, read \d{4}-\d\d-\d\d$', f['source']):
+            out.append(f'{w}: source must be the link of the sheet, ", by <author>" and ", read <date>"')
+        start = known.get(f['spec'], {}).get(str(f['skill']), {}).get('starts', {}).get(f['start'])
+        if start is None:
+            out.append(f'{w}: the figure is about nothing: the class and spec, the skill or the start is not in the data files')
+            continue
+        pieces = start_out(start, ())['pieces']
+        for place in f['pieces']:
+            key = (f['spec'], f['skill'], f['start'], place)
+            found = [h for h in pieces[place].get('passive_hits', []) if h['skill'] == f['passive']] if 0 <= place < len(pieces) else []
+            if key in seen or len(found) != f['had']:
+                out.append(f"{w}: piece {place} has {len(found)} attacks of {f['passive']} in the files, not {f['had']}, or is there twice: look again, then correct or remove the figure")
+            seen.add(key)
+    return out
+
+
 def texts():
     """{folder: the text its game-skills.json must have}."""
-    entries = overrides()['overrides']
-    return {folder: build(folder, data, spec, skills, entries) for folder, _, data, spec, skills in specs()}
+    entries, figures, steps = overrides()['overrides'], sheet_figures(), steps_file()['steps']
+    choices = json.loads(CHOICES.read_text(encoding='utf-8'))['choices']
+    return {folder: build(folder, data, spec, skills, entries, choices[folder], figures, steps) for folder, _, data, spec, skills in specs()}
 
 
 def stale():
@@ -358,7 +505,7 @@ if __name__ == '__main__':
     if '--buffs' in sys.argv:
         buff_counts()
         sys.exit(0)
-    found = override_problems()
+    found = override_problems() + step_problems() + sheet_problems()
     if not found and '--check' in sys.argv:
         found = stale()
     for line in found:

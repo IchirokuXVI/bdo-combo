@@ -15,8 +15,9 @@ import type { MonsterFieldProps, MonsterZone } from '../components/MonsterField/
 import type { StatGroup, StatRow as ShownStat } from '../components/StatRows/StatRows.tsx'
 import { CLASS_PASSIVES, type ClassPassive } from './classPassives.ts'
 import { ADD_ON_SKILLS, scoreWith, type BuilderOptions, type ScoredClass } from './comboFigures.ts'
-import { parseSeq, passivesOf, type ComboInput, type MethodData } from './dpsMethod.ts'
+import { passivesOf, type ComboInput, type MethodData } from './dpsMethod.ts'
 import { wholeNumber } from './format.ts'
+import { skillsOfSeq } from './seq.ts'
 import {
   ADD_ONS,
   CLASS_BUFF_TICK,
@@ -512,7 +513,7 @@ export function addOnSkills(
   icon?: (no: number) => ReactNode,
 ): AddOnSkillOption[] {
   const stepsOf = stepNames(of.skills)
-  const used = combo ? parseSeq(combo.input.seq).map(({ skill }) => skill) : []
+  const used = combo ? skillsOfSeq(combo.input.seq) : []
   const known: readonly AddOnSkill[] = ADD_ON_SKILLS.classes[of.folder] ?? []
   const options = known.map((skill) => {
     const steps = stepsOf(skill)

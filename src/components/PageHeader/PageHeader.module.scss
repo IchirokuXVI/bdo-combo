@@ -46,6 +46,8 @@
   @include phone {
     align-self: center;
     padding-top: 0;
+    // Smaller on every page, so the title fits beside it on one line.
+    zoom: 0.62;
   }
 }
 
@@ -62,7 +64,8 @@
   text-shadow: 0 var(--line-2) 0 color-mix(in srgb, var(--color-black) 80%, transparent);
 
   @include phone {
-    font-size: var(--text-40);
+    // One size on every page: "Combos and layouts" fits on one line at 360 px.
+    font-size: var(--text-28);
     white-space: normal;
     overflow-wrap: anywhere;
   }

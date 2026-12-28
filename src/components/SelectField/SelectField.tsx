@@ -43,8 +43,8 @@ export type SelectFieldProps = {
   placeholder?: string
   /** As wide as the place it is in, instead of its longest option. */
   fill?: boolean
-  /** The label left of the box, as the combo builder's Class; above it on a phone. */
-  beside?: boolean
+  /** The label left of the box, as the combo builder's Class; above it on a phone, unless `always`. */
+  beside?: boolean | 'always'
   /**
    * Not available: it shows its value, or the placeholder saying why, and
    * cannot be opened. Such as Spec while no class is chosen.
@@ -340,7 +340,10 @@ export function SelectField({
         onClick={() => choose(index)}
       >
         {content}
+        {/* The spaces are not seen: they part the words for tools that read the text. */}
+        {option.detail && ' '}
         {option.detail && <span className={styles.detail}>{option.detail}</span>}
+        {option.unavailable && ' '}
         {option.unavailable && <span className={styles.detail}>{option.unavailable}</span>}
         {/* In every row, so the list is as wide whichever is chosen. */}
         <CheckIcon className={styles.check} weight="bold" aria-hidden />
@@ -353,7 +356,7 @@ export function SelectField({
       className={[
         styles.field,
         fill && styles.fill,
-        beside && styles.beside,
+        beside && (beside === 'always' ? styles.alwaysBeside : styles.beside),
         dots && styles.dots,
         listAcross && styles.across,
       ]

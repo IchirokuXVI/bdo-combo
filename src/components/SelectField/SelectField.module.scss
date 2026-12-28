@@ -15,6 +15,12 @@
   }
 }
 
+.alwaysBeside {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-8);
+}
+
 .fill {
   min-width: 0;
 
@@ -32,6 +38,11 @@
   .value {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+// The label keeps its width, the box takes the rest.
+.alwaysBeside.fill .box {
+  flex: 1;
 }
 
 // A value wider than the field ends in dots.

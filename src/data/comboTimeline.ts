@@ -3,9 +3,20 @@
 // the words of each step. No formula here: the times, the figures and the
 // buffs are those of `scoreCombo`, so the timeline agrees with the figures
 // and with Checks.
-import { breakText, type BuildStep } from './comboBuilder.ts'
-import type { ComboResult, MethodOptions, StepBuff, StepResult } from './dpsMethod.ts'
+import { ON_COOLDOWN } from './classStates.ts'
+import { breakText, comboOf, keepHits, setHits, type BuildStep } from './comboBuilder.ts'
+import {
+  buffAdds,
+  effectsOf,
+  FRAME_RATE,
+  type ComboResult,
+  type MethodData,
+  type MethodOptions,
+  type StepBuff,
+  type StepResult,
+} from './dpsMethod.ts'
 import { change, damagePercent, noTimings, share, wholeNumber } from './format.ts'
+import { builtAbout, builtFacts, builtPlaces, builtRows, type BuiltRow } from './builtUp.ts'
 import { buffName, restartStep, type BuilderSkills } from './builderView.ts'
 
 const EPSILON = 1e-9
@@ -14,6 +25,14 @@ const ROOM_AFTER = 0.2
 
 /** A stretch of time. `open`: it goes on past the end of the axis. */
 export type Span = { from: number; to: number; open?: boolean }
+
+/** A length a step can have: the next skill cuts it short after this many hits. */
+export type StepEnd = {
+  hits: number
+  seconds: number
+  /** What the step keeps (`SeqStep.hits`): none for the end it has when nobody chooses one. */
+  keeps?: number
+}
 
 export type TimelineStep = {
   /** Its place in the combo, from 0. */
@@ -27,6 +46,15 @@ export type TimelineStep = {
   counted: boolean
   /** Cut short by the next skill: its time in full. */
   full?: number
+  /** When each hit it lands does so, seconds from the start of the combo. None where the data does not say. */
+  hits: readonly number[]
+  /** How many hits the skill has. None where the data does not say when they land. */
+  hitsOf?: number
+  /**
+   * The lengths the user can give it, fewest hits first, the one it has
+   * among them (decision 0073). None when it can have only the one.
+   */
+  ends?: readonly StepEnd[]
 }
 
 export type BuffLane = {
@@ -48,8 +76,8 @@ export type CooldownLane = {
   spans: readonly Span[]
   /** Ready and not used yet, before its next use. */
   ready: readonly Span[]
-  /** When it is used. */
-  uses: readonly number[]
+  /** When it is used. `again`: on cooldown, which does not start it again. */
+  uses: readonly { at: number; again?: true }[]
   /** Where the combo uses it before it is ready. */
   early?: number
   reused: boolean
@@ -74,14 +102,20 @@ export type ComboTimelineData = {
   /** The attack speed along the combo, whole percents. */
   speeds: readonly { from: number; to: number; percent: number }[]
   buffs: readonly BuffLane[]
+  /** What the class builds up and uses up, or the form it is in. None for a class with neither. */
+  built?: { about: string; rows: readonly BuiltRow[]; /** The most places the box needs for it. */ places: number }
   /** How long the buffs last, when all last the same. */
   buffSeconds?: number
+  /** A buff that is drawn starts after its skill does: an add-on, with the first hit. */
+  fromFirstHit: boolean
   cooldowns: readonly CooldownLane[]
   /** The use that comes soonest after its skill is ready. */
   closest?: { name: string; spare: number; step: number; nextPass: boolean }
   damage: readonly { at: number; start: number; seconds: number; damage: number }[]
   /** Combo `%/s` at the end of each counted step. */
   soFar: readonly { at: number; end: number; dps: number }[]
+  /** The most places a step needs under "What its buffs add", so the row can keep room for them. */
+  mostAdds: number
   /** What the box says of a step. */
   details: (at: number, unit: TimeUnit) => StepDetails
 }
@@ -93,6 +127,12 @@ export type StepDetails = {
   place: string
   input: string
   facts: readonly Fact[]
+  /** What is built up when the step starts. None for a class that builds nothing up. */
+  built?: readonly Fact[]
+  /** What the combo gains from each buff the step gives (decision 0070, points 4 and 5). */
+  adds: readonly Fact[]
+  /** Why there is none. */
+  noAdds?: string
 }
 
 /** `2.67 s`, or `160.4 frames`: how long something takes. */
@@ -131,6 +171,56 @@ const clipped = (spans: readonly Span[], axis: number): Span[] =>
       ? []
       : [{ from: Math.max(0, from), to: Math.min(axis, to), ...(to > axis && { open: true }) }],
   )
+
+/**
+ * The lengths a step can have before the next one, fewest hits first: those
+ * the game lets it be left at, less those at which the next skill is not
+ * ready yet. None when it can have only the one, as before a wait, where the
+ * skill is played in full (`keepHits`), or for the last skill.
+ */
+export function stepEnds(
+  at: number,
+  result: ComboResult,
+  steps: readonly BuildStep[],
+  loop: boolean,
+  data: MethodData,
+): readonly StepEnd[] | undefined {
+  const { source } = data
+  const live = result.steps.flatMap((step, i) =>
+    step.state === 'counted' ? [{ at: i, code: step.skill, start: step.start ?? 0 }] : [],
+  )
+  const n = live.findIndex((one) => one.at === at)
+  const step = live[n]
+  const repeats = loop && !result.break && !result.loopProblem
+  const next = live[n + 1] ?? (repeats ? live[0] : undefined)
+  if (!step || !next) return undefined
+  const last = n === live.length - 1
+  const { from, attackSpeed = 0 } = result.steps[at]
+  // When the next skill is ready; for the last one of a loop, when all of them are.
+  const ready = (last ? live : [next]).map(({ code }) => {
+    const cooldown = source.cooldown(code)
+    const same = live.filter((one) => source.whole(one.code) === source.whole(code))
+    const used = same.filter((one) => one.at <= at).at(-1)
+    if (cooldown === undefined || !used) return 0
+    return used.start + cooldown - (last ? same[0].start : 0)
+  })
+  const soonest = Math.max(...ready) - step.start
+  const ends = [undefined, ...source.leaves(step.code, from, next.code)]
+    .flatMap((keeps): StepEnd[] => {
+      const use = source.before(step.code, from, next.code, keeps)
+      if (!use?.hits) return []
+      const seconds = use.frames(attackSpeed) / FRAME_RATE
+      if (seconds < soonest - EPSILON) return []
+      // Only what the builder keeps: a loop's first pass starts from standing, and it must work there too.
+      if (keeps !== undefined && keepHits(setHits(steps, at, keeps), loop, data)[at].hits !== keeps) {
+        return []
+      }
+      const hits = use.hits.times(attackSpeed).length
+      return [{ hits, seconds, ...(keeps !== undefined && { keeps }) }]
+    })
+    .sort((a, b) => a.hits - b.hits)
+  return ends.length > 1 ? ends : undefined
+}
 
 /**
  * The timeline of a scored combo. None when nothing has a time to draw.
@@ -172,6 +262,7 @@ export function comboTimeline(
       counted &&
       next !== undefined &&
       !steps[next].wait &&
+      waitOf(next) <= EPSILON &&
       step.full !== undefined &&
       seconds < step.full - EPSILON
     drawn.push({
@@ -183,9 +274,12 @@ export function comboTimeline(
       seconds,
       counted,
       ...(isCut && { full: step.full }),
+      hits: (step.hits?.times ?? []).map((time) => start + time),
+      ...(step.hits && { hitsOf: step.hits.of }),
     })
   }
   const live = drawn.filter(({ counted }) => counted)
+  for (const step of live) step.ends = stepEnds(step.at, result, steps, loop, data)
   const axis = Math.ceil(Math.max(end, grey) + ROOM_AFTER)
 
   const waits = live.flatMap(({ at, start }) => {
@@ -208,13 +302,15 @@ export function comboTimeline(
   // Buffs: those Checks lists, then the add-ons and passives that skills of
   // this combo set off. What is up at the first step was there before it.
   type Event = { at?: number; start: number; seconds: number }
-  const effects = source.effects(steps.map(({ skill }) => skill))
+  const effects = effectsOf(source, steps.map(({ skill }) => skill), options)
   const events = new Map<string, Event[]>(effects.map(({ code }) => [code, []]))
   const note = (buff: StepBuff, event: Omit<Event, 'seconds'>) => {
     if (buff.seconds === undefined) return
     const code = plainCode(buff.code)
     if (!events.has(code)) events.set(code, [])
-    events.get(code)!.push({ ...event, seconds: buff.seconds })
+    // An add-on starts with the first hit of its skill (decision 0070).
+    const start = event.start + (buff.after ?? 0)
+    events.get(code)!.push({ ...event, start, seconds: buff.seconds })
   }
   for (const buff of live[0] ? (result.steps[live[0].at].up ?? []) : []) note(buff, { start: 0 })
   for (const { at, start } of live) {
@@ -257,8 +353,14 @@ export function comboTimeline(
   const early =
     broken?.kind === 'cooldown' ? drawn.find(({ at }) => at === broken.step - 1) : undefined
   let closest: ComboTimelineData['closest']
-  const cooldowns = [...lanes].map(([key, own]): CooldownLane => {
-    const cooldown = source.cooldown(own[0].code)!
+  const again = (step: TimelineStep) => result.steps[step.at].built?.up.has(ON_COOLDOWN) ?? false
+  const cooldowns = [...lanes].map(([key, all]): CooldownLane => {
+    const cooldown = source.cooldown(all[0].code)!
+    // One used on cooldown neither waits for it nor starts it again.
+    const own = all.filter((step) => !again(step))
+    const onIt = (repeats ? [0, 1] : [0]).flatMap((pass) =>
+      all.filter(again).map((step) => ({ at: step.start + pass * end, again: true as const })),
+    )
     const uses = (repeats ? [-1, 0, 1] : [0]).flatMap((pass) =>
       own.map((step) => ({ step, pass, start: step.start + pass * end })),
     )
@@ -284,11 +386,16 @@ export function comboTimeline(
       cooldown,
       spans: clipped(uses.map(({ start }) => ({ from: start, to: start + cooldown })), axis),
       ready: clipped(ready.filter(({ from, to }) => to - from > EPSILON), axis),
-      uses: uses.flatMap(({ start }) => (start >= -EPSILON && start < axis ? [start] : [])),
+      uses: [...uses.map(({ start }) => ({ at: start })), ...onIt].filter(
+        ({ at }) => at >= -EPSILON && at < axis,
+      ),
       ...(early && source.whole(early.code) === key && { early: early.start }),
-      reused: own.length > 1,
+      reused: all.length > 1,
     }
   })
+
+  const builtNote = builtAbout(source)
+  const counted = live.map(({ at, start }) => ({ at, start, wait: waitOf(at) }))
 
   const scoredAt = (at: number): StepResult => result.steps[at]
   const soFar = live.flatMap(({ at, start, seconds }) => {
@@ -303,6 +410,104 @@ export function comboTimeline(
     ...(options.alwaysOnAddOns ?? []).map(({ gives }) => gives),
   ].some((gives) => Object.keys(gives).some((key) => !/^(attack|casting)_speed$/.test(key)))
 
+  // Every buff that a use gives, with when it starts and ends by itself.
+  type Given = { at: number; code: string; from: number; to: number; seconds: number }
+  const given = live.flatMap(({ at, start }): Given[] =>
+    (scoredAt(at).applies ?? []).flatMap(({ code, seconds, after = 0 }) =>
+      seconds === undefined
+        ? []
+        : [{ at, code, from: start + after, to: start + after + seconds, seconds }],
+    ),
+  )
+  /** The same buff in the pass before and in the next one, when the combo repeats. */
+  const passes = repeats ? [-1, 0, 1] : [0]
+
+  /** What the combo gains from one buff of one use, in words. */
+  function addsOf(buff: Given, unit: TimeUnit): Fact {
+    const { at, code, from, to } = buff
+    const label = `${buffName(plainCode(code), data!, steps)} for ${buff.seconds} s`
+    const adds = buffAdds(comboOf(steps, loop), data!, options, { step: at, code })
+    if (!adds) {
+      return {
+        label,
+        value: 'Not known',
+        note:
+          result.damage === undefined
+            ? 'This combo has no damage figures'
+            : loop
+              ? 'Without it, the loop does not repeat the same way'
+              : 'Without it, the combo breaks at another skill',
+      }
+    }
+
+    const others = given
+      .filter((one) => one.code === code)
+      .flatMap((one) =>
+        passes.map((pass) => ({
+          at: one.at,
+          pass,
+          from: one.from + pass * end,
+          to: one.to + pass * end,
+        })),
+      )
+    const next = others
+      .filter((one) => one.from > from + EPSILON && one.from < to - EPSILON)
+      .sort((a, b) => a.from - b.from)[0]
+    // A skill that gives its own buff again is told apart by its step.
+    const nextName =
+      next &&
+      (next.pass === 1
+        ? 'The next pass'
+        : steps[next.at].skill === steps[at].skill
+          ? `Step ${next.at + 1}`
+          : nameOf(steps[next.at].skill))
+
+    if (Math.abs(adds.damage) < 0.5 && Math.abs(adds.dps) < 0.5) {
+      const upTo = Math.max(
+        from,
+        ...others.filter((one) => one.from < from - EPSILON).map((one) => one.to),
+      )
+      const last = Math.min(to, next?.from ?? Infinity, repeats ? Infinity : end)
+      const startsIn = (since: number) =>
+        live.some(({ start }) =>
+          passes.some((pass) => {
+            const starts = start + pass * end
+            return starts > from + EPSILON && starts >= since - EPSILON && starts < last - EPSILON
+          }),
+        )
+      const note =
+        upTo > from && upTo >= last - EPSILON
+          ? nextName && last === next.from
+            ? `Already up until ${nextName === 'The next pass' ? 'the next pass' : nextName} gives it again`
+            : 'Already up until the combo ends'
+          : startsIn(upTo)
+            ? 'No skill gains from it'
+            : startsIn(from)
+              ? 'Already up for the skills after it'
+              : 'No skill starts while it is up'
+      return { label, value: 'Adds nothing', note }
+    }
+
+    const after = nextName
+      ? `. ${nextName} gives it again after ${
+          unit === 'frames' ? lengthText(next.from - from, unit) : `${(next.from - from).toFixed(1)} s`
+        }`
+      : repeats && to > end + EPSILON
+        ? '. Lasts into the next pass'
+        : ''
+    const damage = `${signed(adds.damage)} damage`
+    if (Math.abs(adds.seconds) > EPSILON) {
+      const same = Math.abs(adds.damage) < 0.5 ? 'Same damage' : damage
+      return {
+        label,
+        value: `${signed(adds.dps)} %/s`,
+        note: `${same}, in ${adds.seconds < 0 ? 'less' : 'more'} time${after}`,
+      }
+    }
+    const part = `${((adds.damage / result.damage!) * 100).toFixed(1)}% of the combo`
+    return { label, value: damage, note: `${part}${after}` }
+  }
+
   function details(at: number, unit: TimeUnit): StepDetails {
     const { skill } = steps[at]
     const input = source.input(skill) ?? skills.infoOf?.(skill)?.input
@@ -312,11 +517,17 @@ export function comboTimeline(
       icon: skills.iconOf(skill),
       place: `Step ${at + 1} of ${steps.length}`,
       input: !input ? '' : input === 'quick slot' ? 'On a quick slot' : `Press ${input}`,
+      ...(builtNote !== undefined && { built: builtFacts(source, result, counted, at, nameOf) }),
     }
     const step = drawn.find((one) => one.at === at)
     if (!step) {
       const text = 'It has no timings: it adds no time and no damage'
-      return { ...about, facts: [{ label: 'Counted', value: 'No', note: text }] }
+      return {
+        ...about,
+        facts: [{ label: 'Counted', value: 'No', note: text }],
+        adds: [],
+        noAdds: NOT_COUNTED,
+      }
     }
     const scored = scoredAt(at)
     const cooldown = source.cooldown(skill)
@@ -340,6 +551,8 @@ export function comboTimeline(
           },
           { label: 'Cooldown', value: cooldownText, note: '' },
         ],
+        adds: [],
+        noAdds: NOT_COUNTED,
       }
     }
 
@@ -349,7 +562,7 @@ export function comboTimeline(
     const takes =
       step.full !== undefined && next
         ? `Cut short by ${next.name}, ${lengthText(step.full, unit)} in full`
-        : next && steps[next.at].wait
+        : next && (steps[next.at].wait || waitOf(next.at) > EPSILON)
           ? 'In full, before the wait'
           : next
             ? 'Not cut short'
@@ -386,7 +599,12 @@ export function comboTimeline(
       {
         label: 'Damage',
         value: damagePercent(scored.damage ?? 0),
-        note: scored.share === undefined ? '' : `${share(scored.share)} of the combo`,
+        note: [
+          ...(scored.share === undefined ? [] : [`${share(scored.share)} of the combo`]),
+          ...(scored.hits
+            ? [`${scored.hits.times.length} of ${scored.hits.of} ${scored.hits.of === 1 ? 'hit' : 'hits'}`]
+            : []),
+        ].join('. '),
       },
       {
         label: 'Skill DPS (%/s)',
@@ -421,7 +639,13 @@ export function comboTimeline(
               : `${change(scored.comboDps / before - 1)} from the skill before`,
       },
     ]
-    return { ...about, facts }
+    const adds = given.filter((one) => one.at === at).map((buff) => addsOf(buff, unit))
+    return {
+      ...about,
+      facts,
+      adds,
+      ...(adds.length === 0 && { noAdds: 'This skill gives no buff.' }),
+    }
   }
 
   return {
@@ -434,7 +658,13 @@ export function comboTimeline(
     waits,
     speeds,
     buffs,
+    ...(builtNote !== undefined && {
+      built: { about: builtNote, rows: builtRows(source, result, counted, end, nameOf), places: builtPlaces(source) },
+    }),
     ...(lengths.size === 1 && { buffSeconds: [...lengths][0] }),
+    fromFirstHit: live.some(({ at }) =>
+      (result.steps[at].applies ?? []).some(({ after }) => (after ?? 0) > EPSILON),
+    ),
     cooldowns,
     closest,
     damage: live.map(({ at, start, seconds }) => ({
@@ -444,15 +674,29 @@ export function comboTimeline(
       damage: scoredAt(at).damage ?? 0,
     })),
     soFar,
+    mostAdds: Math.max(
+      0,
+      ...live.map(({ at }) => given.filter((one) => one.at === at).length),
+    ),
     details,
   }
 }
 
+const NOT_COUNTED = 'This skill is not counted, so its buffs add nothing.'
+/** `+51,173`, or `-1,200`. */
+const signed = (value: number) => `${value < 0 ? '-' : '+'}${wholeNumber(Math.abs(value))}`
 const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
 
 /** "Closest: Shuriken Malice is ready 0.10 s before step 20." */
-export function closestText(closest: ComboTimelineData['closest'], unit: TimeUnit): string {
-  if (!closest) return 'No skill is used twice.'
+export function closestText(
+  { closest, cooldowns }: Pick<ComboTimelineData, 'closest' | 'cooldowns'>,
+  unit: TimeUnit,
+): string {
+  if (!closest) {
+    return cooldowns.some(({ uses }) => uses.some(({ again }) => again))
+      ? 'No skill is used twice off cooldown.'
+      : 'No skill is used twice.'
+  }
   const when =
     closest.spare < 0.005 ? 'just in time for' : `${lengthText(closest.spare, unit)} before`
   return `Closest: ${closest.name} is ready ${when} step ${closest.step}${

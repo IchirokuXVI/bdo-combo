@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { expect, fireEvent, fn, waitFor } from 'storybook/test'
 import preview from '../../../.storybook/preview'
+import '../../data/ninjaLoaded.ts'
 import { comboPageData, playAt } from '../../data/comboPage.ts'
 import type { Spacing } from '../LayoutView/LayoutView.tsx'
 import { PlayBar, type BarEditing, type LayoutControls, type PlayControls } from './PlayBar.tsx'
@@ -70,7 +71,7 @@ export const ViewButtons = meta.story({
   },
 })
 
-/** Mock 2 at 2.40 s: Fox Claw, then Black Moonlight. */
+/** Mock 2 at 2.40 s: Heart Aiming, then Evasive Shuriken Malice. */
 export const Playing = meta.story({ args: { play: play(2.4, true) } })
 
 /** A community combo has its timings off: it cannot be played, and Now and Next show its first two skills. */
@@ -198,11 +199,11 @@ export const PlayAndMove = meta.story({
     await userEvent.click(canvas.getByRole('button', { name: 'Pause' }))
     await expect(canvas.getByRole('button', { name: 'Play' })).toBeVisible()
 
-    // Step 9, Black Moonlight, starts at 2.69 s (mock 2); Ghost Claw follows.
-    fireEvent.change(slider, { target: { value: '2.8' } })
-    await expect(canvas.getByText('Black Moonlight')).toBeVisible()
+    // Step 9, Black Moonlight, starts at 4.03 s; Ghost Claw follows.
+    fireEvent.change(slider, { target: { value: '4.1' } })
+    await expect(canvas.getByText('Prime: Black Moonlight III')).toBeVisible()
     await expect(canvas.getByText('Next').parentElement).toHaveTextContent('Next Ghost Claw')
     fireEvent.change(slider, { target: { value: '0' } })
-    await expect(canvas.getByText('Next').parentElement).toHaveTextContent('Next Shuriken Malice')
+    await expect(canvas.getByText('Next').parentElement).toHaveTextContent('Next Prime: Shuriken Malice IV')
   },
 })

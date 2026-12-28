@@ -1,12 +1,12 @@
 import { useMemo, useState, type Ref } from 'react'
 import { Button } from '../../components/Button/Button.tsx'
-import { ClassIcon } from '../../components/ClassIcon/ClassIcon.tsx'
+import { ClassField } from '../../components/ClassField/ClassField.tsx'
 import { Emblem } from '../../components/Emblem/Emblem.tsx'
 import { Message } from '../../components/Message/Message.tsx'
 import { PageHeader } from '../../components/PageHeader/PageHeader.tsx'
-import { SelectField } from '../../components/SelectField/SelectField.tsx'
 import { SkillList } from '../../components/SkillList/SkillList.tsx'
-import { CLASS_SPECS, type ClassSpec } from '../../data/classes.ts'
+import type { ClassSpec } from '../../data/classes.ts'
+import { className } from '../../data/classLine.ts'
 import { specKey, type GameSkillsFile } from '../../data/gameSkills.ts'
 import { leftOut } from '../../data/ourChanges.ts'
 import { leftOutDetails, readFrom, skillDetails, skillRows } from '../../data/skillPage.ts'
@@ -34,17 +34,9 @@ export type SkillsPageProps = {
   hrefOf: (no?: string) => string
   /** The column of the skill, to scroll to. */
   skillRef?: Ref<HTMLDivElement>
-  /** How many changes there are over all classes, and the address of their page. */
-  changes: number
-  changesHref: string
+  /** The address of the page with every value that is not from the game's files. */
+  sourcesHref: string
 }
-
-const className = (of: ClassSpec) => `${of.class}, ${of.spec}`
-const CLASS_OPTIONS = CLASS_SPECS.map((of) => ({
-  value: specKey(of),
-  label: className(of),
-  picture: <ClassIcon class={of.class} />,
-}))
 
 /**
  * The Skills page (mocks 88 to 92, 94 to 96): what the app knows of every
@@ -61,8 +53,7 @@ export function SkillsPage({
   iconOf,
   hrefOf,
   skillRef,
-  changes,
-  changesHref,
+  sourcesHref,
 }: SkillsPageProps) {
   // Kept from skill to skill.
   const [speed, setSpeed] = useState(0)
@@ -89,35 +80,16 @@ export function SkillsPage({
           title="Skills"
           emblem={emblem}
           actions={
-            changes > 0 && (
-              <a className={styles.button} href={changesHref}>
-                See our {changes === 1 ? '1 change' : `${changes} changes`}
-              </a>
-            )
+            <a className={styles.button} href={sourcesHref}>
+              Values from other sources
+            </a>
           }
           fields={
-            <div className={styles.fields}>
-              <div className={styles.class}>
-                <SelectField
-                  label="Class"
-                  beside
-                  fill
-                  search="Search classes"
-                  pictures
-                  options={CLASS_OPTIONS}
-                  value={specKey(of)}
-                  onChange={(value) => {
-                    const next = CLASS_SPECS.find((one) => specKey(one) === value)
-                    if (next && value !== specKey(of)) onClassChange(next)
-                  }}
-                />
-              </div>
-              {file && (
-                <span className={styles.read}>
-                  {readFrom(file.client, file.region, file.checked)}
-                </span>
-              )}
-            </div>
+            <ClassField
+              value={of}
+              onChange={onClassChange}
+              note={file && readFrom(file.client, file.region, file.checked)}
+            />
           }
         />
       </div>

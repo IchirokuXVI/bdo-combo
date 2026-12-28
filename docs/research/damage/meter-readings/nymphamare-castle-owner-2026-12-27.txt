@@ -1,0 +1,12 @@
+# Nymphamaré Castle, the owner's recording (S272), Kunoichi, Succession, total AP 1,797, EU, recorded and read 2026-12-27.
+# Not one value a second, so not for footage_packs.py. Read by hand from the analyzer's whole window (DMG dealt).
+# Reset 1, from second 742 of the recording: 2 packs, 31,171,244.
+# Reset 2, from second 778: DMG dealt after each pack, million. The last value is after two packs (18 and 19), at 5:11:
+#   15.3496, 30.7209, 46.5639, 61.9019, 77.6297, 93.1707, 108.5756, 124.3658, 139.825, 155.7155, 171.1367, 186.7534,
+#   202.163, 217.5934, 233.399, 248.915, 264.6375, 295.0378.
+#   Between the last two values it showed about 279.97, while the packs may have overlapped.
+# Reset 3, about second 1092: 1 pack, 15,715,024.0. One monster of each kind chosen in the list:
+#   Coral Naga Chief Shaman 1: 2,419,152.0, last hit about 32,023.
+#   Coral Naga Lookout 1: 1,898,504.8, last hit 55,903.3.
+#   Coral Naga Trickster 1: 1,862,916.2, last hit 96,773.5.
+# Quest counter: +8 a pack, 2351 to 2391 over 5 packs.

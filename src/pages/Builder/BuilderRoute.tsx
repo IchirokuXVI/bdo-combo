@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useLocation, useMatch, useNavigate } from 'react-router'
+import { useLocation, useNavigate } from 'react-router'
 import {
   keepBuilder,
   openedBuilder,
@@ -8,31 +8,36 @@ import {
 } from '../../data/builderKept.ts'
 import { hasUnsavedChanges, openedCombo } from '../../data/builtCombo.ts'
 import { keepTimelineOpen, readTimelineOpen } from '../../data/comboTimeline.ts'
+import { keepSettings, readSettings } from '../../data/generatorKept.ts'
 import { useCharacters } from '../../data/foundCharacters.ts'
 import { pickable } from '../../data/knownCharacters.ts'
 import { saveBuiltCombo } from '../../data/savedActions.ts'
 import { useSaved } from '../../data/savedStore.ts'
 import { useParameters } from '../../data/useParameters.ts'
-import { BuilderPage } from './BuilderPage.tsx'
+import { BuilderPage, type BuilderTab } from './BuilderPage.tsx'
 
-/** Hash addresses (decision 0029): the Combo tab, and the Parameters tab under it. */
-const COMBO = '/builder'
-const PARAMETERS = '/builder/parameters'
+/** Hash addresses (decision 0029): the Combo tab, and the other two under it. */
+const PATHS: Record<BuilderTab, string> = {
+  combo: '/builder',
+  parameters: '/builder/parameters',
+  generator: '/builder/generator',
+}
+const TABS = Object.keys(PATHS) as BuilderTab[]
 
 /**
  * The combo builder with the combo and the parameters kept in this browser.
- * Its Combo tab is at `#/builder` and its Parameters tab at
- * `#/builder/parameters`: one route shows both, so going from one to the
- * other, by the tab or by the navbar, keeps the combo and what Undo
+ * Its Combo tab is at `#/builder`, its Parameters tab at
+ * `#/builder/parameters` and its Generator tab at `#/builder/generator`: one
+ * route shows all three, so going from one to another, by the tab or by the navbar, keeps the combo and what Undo
  * remembers. A combo that comes with the navigation, from "Open in combo
  * builder" or "New combo", takes the place of the kept one.
  */
 export function BuilderRoute() {
   const { pathname, search, state } = useLocation()
   const navigate = useNavigate()
-  const onParameters = useMatch(PARAMETERS) !== null
   const [parameters, keepParameters] = useParameters()
   const [timelineOpen] = useState(readTimelineOpen)
+  const [settings] = useState(readSettings)
   const { records } = useSaved()
   const known = useCharacters(records)
   const [initial] = useState(() => {
@@ -51,10 +56,12 @@ export function BuilderRoute() {
       onKeep={keepBuilder}
       parameters={parameters}
       onParameters={keepParameters}
-      tab={onParameters ? 'parameters' : 'combo'}
-      onTab={(tab) => navigate(tab === 'parameters' ? PARAMETERS : COMBO)}
+      tab={TABS.find((tab) => PATHS[tab] === pathname) ?? 'combo'}
+      onTab={(tab) => navigate(PATHS[tab])}
       timelineOpen={timelineOpen}
       onTimeline={keepTimelineOpen}
+      settings={settings}
+      onSettings={keepSettings}
       saving={{
         characters: pickable(known),
         opened: (from) => openedCombo(from, records),

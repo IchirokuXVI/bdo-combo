@@ -1,6 +1,6 @@
 # Archer Ascension from the game's files
 
-Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`archer-ascension.json`](archer-ascension.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -12,13 +12,13 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | | |
 |---|---|
 | active skills | 64 |
-| with damage | 45 |
-| hits explained | 45 |
+| with damage | 50 |
+| hits explained | 50 |
 | hits not explained | 0 |
-| with ways into other skills | 44 |
-| starts | 84 |
-| pairs "start of A into B" with a way in | 2412 |
-| of them only with a condition that could not be judged | 37 |
+| with ways into other skills | 49 |
+| starts | 108 |
+| pairs "start of A into B" with a way in | 3338 |
+| of them only with a condition that could not be judged | 39 |
 
 ## Checks
 
@@ -30,8 +30,8 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 604 the same; 0 only in the game, 0 only in ours |
 | key lines | 206 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 43 in both; 1 only here, 16 only in ours |
-| hits against the tooltip | 23 same; 7 same, with every max used; 7 same, with a key held or pressed; 2 same, line by line, over all its pieces; 1 each tooltip line alone, over all its pieces; 1 same, line by line, over all its versions; 1 same, line by line, on one enemy; 1 within the tooltip's max; 1 same, line by line; 1 within the tooltip's max, by its summon |
-| the time rule against the lengths stored in the class's file | 4124 of 4128 directly, 4 more when counted in steps of 1/100 s; 58 with slow motion left out |
+| hits against the tooltip | 27 same; 7 same, with every max used; 7 same, with a key held or pressed; 2 same, line by line, over all its pieces; 2 within the tooltip's max; 1 each tooltip line alone, over all its pieces; 1 same, line by line, over all its versions; 1 same, line by line, on one enemy; 1 same, line by line; 1 within the tooltip's max, by its summon |
+| the time rule against the lengths stored in the class's file | 4178 of 4182 directly, 4 more when counted in steps of 1/100 s; 58 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 9 of 80501: kind 21 5, word 75 4 |
 
 ## Differences
@@ -56,7 +56,7 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 3452 | Storm of Light V | damage only in ours | | replaced here by 3453 Absolute: Storm of Light |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
 
-Conditions that could not be judged, by the pairs that need them: `not learned(3404)` 37.
+Conditions that could not be judged, by the pairs that need them: `not learned(3404)` 39.
 
 ## Left out
 
@@ -88,6 +88,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 3366 | Ensnare III | 6 | 712% x2, 1069% x2 | same | 350 |
 | 3372 | Absolute: Earth Shatter | 5 | 6829% x3 | same | 400, 390 |
 | 3376 | Absolute: Volant Kick | 3 | 1485% x2 | same | 286 |
+| 3380 | Absolute: Purging Shot | 3 | 2475% x2 | same | 396, 390 |
 | 3404 | Double Tap | 10 | 2345% x2, 7815% x2 | same | 495 |
 | 3409 | Absolute: Ascending Spirit | 6 | 2113% x1 | same, with every max used | 384 |
 | 3413 | Absolute: Vine Cutter | 6 | 1133% x2 | same | 254 |
@@ -100,26 +101,30 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 3453 | Absolute: Storm of Light | 60 | 3878% x2 | same, line by line, over all its pieces | 284 |
 | 3457 | Absolute: Covering Fire | 5 | 7032% x2 | same, line by line, on one enemy | 231, 183 |
 | 3559 | Godslayer: Force Palm | 120 | 16889% x1, 16889% x2 | same | 438 |
-| 3914 | Greatbow Training X | 0 | 884% x1, 884% x1, 1149% x1, 884% x2, 1149% x1, 884% x1 | same, with a key held or pressed | 112 |
+| 3914 | Greatbow Training X | 0 | 884% x1, 884% x1, 1149% x1, 884% x2, 1149% x1, 884% x1 | same, with a key held or pressed | 112, 142, 172, 112, 140, 127, 108, 64 |
 | 3919 | Spear of Sylvia IV | 6 | 10568% x2 | same | 156, 117, 99 |
-| 3923 | Righteous Fire | 0 | 743% x1 | same | 52, 381, 207, 52, 202, 365, 111, 119, 502, 72, 141, 205, 42, 427, 62, 44, 106, 119 |
+| 3922 | Flow: Echoes of the Call | 0 | 7438% x8 | within the tooltip's max | 236 |
+| 3923 | Righteous Fire | 0 | 743% x1 | same | 52, 381, 207, 52, 196, 329, 202, 365, 111, 119, 502, 138, 72, 141, 205, 42, 427, 104, 104, 62, 44, 108, 113, 106, 119 |
 | 3926 | Uproot III | 7 | 7134% x2, 4077% x2 | same, with a key held or pressed | 380 |
+| 3927 | Flow: Light's Trail | 8 | 10513% x2 | same | 366 |
+| 3928 | Low Sweep | 3 | 4077% x2 | same | 346 |
 | 3932 | Luthraghon's Call IV | 7 | 6053% x2, 7438% x2 | within the tooltip's max | 199, 162, 131, 104 |
 | 3933 | Ultimate: Zephyr Leap | 6 | 3591% x2 | same | 407, 287 |
 | 3937 | Radiant Explosion IV | 6 | 10513% x2 | same | 146, 161 |
 | 3938 | Shadebound Beam | 90 | 2911% x2 | same, with a key held or pressed | 115 |
 | 3941 | Piercing Light III | 15 | 7972% x2, 11304% x2 | same, line by line | 142 |
+| 3942 | Light's Path | 0 | 1591.2% x1 | same | 124, 99, 99, 136 |
 | 3943 | Tactical Strike | 9 | 2214% x2 | same | 122, 112, 113 |
 | 3946 | Full Bloom III | 7 | 6802% x2, 1545% x1 | same, with every max used | 169 |
 | 3947 | Glissade | 6 | 4287% x2, 4287% x1 | same, with every max used | 134 |
-| 3948 | Righteous Smite | 20 | 16024% x2 | same | 486 |
+| 3948 | Righteous Smite | 20 | 16024% x2 | same | 486, 460 |
 | 3969 | Radiant Storm | 14 | 4773% x1 | same, with a key held or pressed | 359 |
 | 3970 | Deadly Explosion | 19 | 2233% x1 | same, with every max used | 332 |
 | 3981 | Ultimate: Verdure Clout | 13 | 2689% x2, 4034% x2 | same | 193 |
 | 3982 | Radiant Ensnare | 12 | 1352% x2, 2072% x2 | same | 201 |
 | 4050 | Nature Shattering Arrow | 20 | 3689% x1, 3597% x2 | same, with every max used | 411 |
 | 4051 | Earth's Judgment | 12 | 3141% x2 | same | 347 |
-| 4851 | Sunfall | 10 | 3205% x1 | within the tooltip's max, by its summon | 352, 390 |
+| 4851 | Sunfall | 10 | 3205% x6 | within the tooltip's max, by its summon | 352, 390 |
 | 6129 | Elvia: Resenting Arrow | 15 | 1498% x2, 1498% x2, 5992% x2 | same, with a key held or pressed | 26 |
 | 6466 | Mountain Breeze | 8 | 4597% x2 | same | 177 |
 | 6762 | Marked Bloom | 6 | 10591% x2 | same | 136 |

@@ -1,6 +1,6 @@
 # Valkyrie Awakening from the game's files
 
-Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`valkyrie-awakening.json`](valkyrie-awakening.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -12,13 +12,13 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | | |
 |---|---|
 | active skills | 76 |
-| with damage | 48 |
-| hits explained | 48 |
+| with damage | 53 |
+| hits explained | 53 |
 | hits not explained | 0 |
-| with ways into other skills | 48 |
-| starts | 91 |
-| pairs "start of A into B" with a way in | 2055 |
-| of them only with a condition that could not be judged | 53 |
+| with ways into other skills | 53 |
+| starts | 98 |
+| pairs "start of A into B" with a way in | 2293 |
+| of them only with a condition that could not be judged | 59 |
 
 ## Checks
 
@@ -30,8 +30,8 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 670 the same; 0 only in the game, 0 only in ours |
 | key lines | 229 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 47 in both; 1 only here, 22 only in ours |
-| hits against the tooltip | 35 same; 6 same, with a key held or pressed; 3 same, with every max used; 1 each tooltip line alone; 1 same, line by line, by its summon; 1 same, line by line; 1 same, line by line, over all its versions |
-| the time rule against the lengths stored in the class's file | 4174 of 4178 directly, 4 more when counted in steps of 1/100 s; 50 with slow motion left out |
+| hits against the tooltip | 38 same; 6 same, with a key held or pressed; 3 same, with every max used; 1 within the tooltip's max, on one enemy; 1 within the tooltip's max; 1 each tooltip line alone; 1 same, line by line, by its summon; 1 same, line by line; 1 same, line by line, over all its versions |
+| the time rule against the lengths stored in the class's file | 4228 of 4232 directly, 4 more when counted in steps of 1/100 s; 50 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 6181 of 142193: kind 21 5861, word 216 320 |
 
 ## Differences
@@ -62,7 +62,7 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 1499 | Shield Strike III | damage only in ours | | replaced here by 3203 Absolute: Shield Strike |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
 
-Conditions that could not be judged, by the pairs that need them: `not learned(1984)` 53.
+Conditions that could not be judged, by the pairs that need them: `not learned(1984)` 59.
 
 Leaps, taken to land on level ground: 1977 Sanctitas de Enslar III.
 
@@ -85,8 +85,12 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 |---|---|---|---|---|---|
 | 719 | Shield Counter | 4 | 1187% x1 | same | 122 |
 | 726 | Ultimate: Flurry of Kicks | 0 | 832% x1 | same | 93 |
+| 730 | Shield Push | 0 | 1716% x1 | same | 124 |
 | 743 | Ultimate: Divine Power | 16 | 2277% x4 | same | 146 |
 | 753 | Ultimate: Righteous Charge | 8 | 5158% x1 | same | 140 |
+| 784 | Flow: Spinning Shield | 0 | 1241% x4 | within the tooltip's max, on one enemy | 165, 224, 224 |
+| 785 | Flow: Sharp Counter | 0 | 1340% x2 | within the tooltip's max | 115 |
+| 1483 | Ultimate: Severing Light | 0 | 3501% x2 | same | 185 |
 | 1954 | Lancia Training V | 0 | 1121% x1, 1121% x1, 1121% x1, 1121% x1, 1121% x1 | each tooltip line alone | 268, 255, 221, 201 |
 | 1957 | Purificatione III | 6 | 5036% x1, 5036% x2 | same | 105, 82 |
 | 1961 | Castigatio IV | 4 | 6559% x1 | same | 114, 87 |
@@ -98,6 +102,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 1977 | Sanctitas de Enslar III | 9 | 3767% x1, 9416% x2 | same | 407, 407, 411 |
 | 1978 | Blitz Stab | 7 | 8568% x2 | same | 304, 308, 285 |
 | 1979 | Ultimate: Blitz Stab | 7 | 8568% x2 | same | 182, 194 |
+| 1981 | Flow: Lucem Fluxum | 8 | 6998% x2 | same | 221 |
 | 1982 | Flow: Divina Vult | 0 | 9020% x2 | same | 115, 124 |
 | 1983 | Terra Sancta | 9 | 12216% x2 | same | 139, 129 |
 | 1984 | Gladius Gloriae | 8 | 7201% x3 | same | 259, 150, 150 |
@@ -117,7 +122,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 3207 | Absolute: Judgment of Light | 15 | 4547% x3 | same | 292 |
 | 3208 | Absolute: Counter | 6 | 788% x2, 681% x2 | same, with a key held or pressed | 160 |
 | 3209 | Absolute: Sharp Light | 9 | 1148% x2 | same | 129 |
-| 3210 | Absolute: Flurry of Kicks | 6 | 1455% x1 | same | 102, 126, 93, 93 |
+| 3210 | Absolute: Flurry of Kicks | 6 | 1455% x1 | same | 102, 93, 126, 93 |
 | 3211 | Absolute: Flying Kick | 5 | 1311% x2 | same | 140, 92 |
 | 3212 | Absolute: Double Flying Kick | 7 | 1254% x2 | same | 53 |
 | 3213 | Absolute: Punishment | 15 | 3655% x1 | same, with a key held or pressed | 94 |

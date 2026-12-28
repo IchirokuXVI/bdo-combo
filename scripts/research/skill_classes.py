@@ -13,6 +13,7 @@ What it reads:
                                     class when the site did not know the
                                     type word. Each row names its class.
     <lists>/skill-<number>.html     skill pages, when there are any
+    docs/research/game-files/*.json which skills are a last rank
 How it decides (docs/research/skill-classes.md has the evidence):
     classes     every class whose list has the number
     left out    a skill of every class: its icon is in the common folder,
@@ -29,7 +30,13 @@ skills a class and spec has"):
     top         on a lower rank: the number of the highest rank of the
                 skill (same name without the rank number, same classes).
                 The highest rank is the one with the largest number
-                after the name (I, II, ... X).
+                after the name (I, II, ... X), except that a skill of the
+                game-file data (docs/research/game-files) is never a lower
+                rank: that data has each skill once, at its last rank. So
+                two skills of one name and class (Wukong's forms, and
+                Drakania's two halberd forms) stay apart. A lower rank of
+                such a name goes with the skill whose numbers it follows
+                on from, else with the highest one.
     base        on the highest rank of a "Prime:", "Succession:" or
                 "Absolute:" skill: the highest ranks of the skills it is a
                 version of. A base is a skill with none of those prefixes
@@ -68,6 +75,7 @@ Run, from any folder (standard library only):
 --no-write        do not write the table
 """
 import argparse
+import glob
 import html
 import json
 import os
@@ -78,6 +86,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 CLASSES_MD = os.path.join(ROOT, 'docs', 'research', 'classes.md')
 DEFAULT_LISTS = os.path.join(ROOT, '.cache', 'codex-skill-lists')
 DEFAULT_OUT = os.path.join(ROOT, 'docs', 'research', 'skill-classes.json')
+GAME_FILES = os.path.join(ROOT, 'docs', 'research', 'game-files')
 COMMON_ICON = '/00_common/'
 EVERY_LIST_FROM = 10  # "in every list read" means little with a few lists
 SUCCESSION_NAMES = ('Prime:', 'Succession:')
@@ -102,8 +111,18 @@ def rank_number(name):
                for i, v in enumerate(letters))
 
 
-def versions(kept):
-    """({lower rank: highest rank}, {version: [bases]}, {class: [versions with no base]})."""
+def last_ranks():
+    """The numbers of the game-file data's skills: each is the last rank of a skill of its own."""
+    out = set()
+    for path in glob.glob(os.path.join(GAME_FILES, '*.json')):
+        with open(path, encoding='utf-8') as fh:
+            out |= {int(n) for skills in json.load(fh).get('specs', {}).values() for n in skills}
+    return out
+
+
+def versions(kept, last=frozenset()):
+    """({lower rank: highest rank}, {version: [bases]}, {class: [versions with no base]}).
+    `last`: numbers that are never a lower rank."""
     groups = {}
     for n, s in kept.items():
         groups.setdefault((RANK.sub('', s['name']), tuple(s['classes'])), []).append(n)
@@ -111,10 +130,16 @@ def versions(kept):
     highest = []
     for numbers in groups.values():
         best = max(numbers, key=lambda n: (rank_number(kept[n]['name']), n))
-        highest.append(best)
+        own = sorted(n for n in numbers if n in last)
+        if own:
+            best = max(own, key=lambda n: (rank_number(kept[n]['name']), n))
+        highest += own or [best]
         for n in numbers:
-            if n != best:
-                top[n] = best
+            if n in own or n == best:
+                continue
+            # Ranks of one skill mostly have numbers in a row.
+            row = [m for m in own if all(k in numbers for k in range(min(n, m), max(n, m)))]
+            top[n] = min(row, key=lambda m: abs(m - n)) if row else best
     bases_by_name = {}
     for n in highest:
         name = RANK.sub('', kept[n]['name'])
@@ -351,7 +376,7 @@ def main():
             shown = ', '.join(f'{n} {skills[n]["name"]}' for n in notes[key][:12])
             print(f'  {len(notes[key])} {label}: {shown}{" ..." if len(notes[key]) > 12 else ""}')
 
-    top, base, unmatched = versions(kept)
+    top, base, unmatched = versions(kept, last_ranks())
     print(f'{len(top)} lower ranks; {len(base)} versions with a base; with none, per class '
           f'(Prime or Succession / Absolute):')
     for cls in order:

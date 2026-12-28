@@ -135,11 +135,12 @@ for number in {c for c, _ in out["windows"]}:
 def summoned(data, row):
     """(AI script, model path) of one record of characterstatic.dbss. The
     program does not read client 3554's version (numbers are 4 bytes now), so
-    only these two texts are taken: 289 bytes after the two scripts in front."""
+    only these two texts are taken: 305 bytes after the two scripts in front
+    in client 3561 (289 in client 3554)."""
     at = row.offset + 9
     for width in (2, 2):
         at += 8 + width * struct.unpack_from("<Q", data, at)[0]
-    at, texts = at + 289, []
+    at, texts = at + 305, []
     for _ in range(2):
         count = struct.unpack_from("<Q", data, at)[0]
         if count > 300 or at + 8 + count > row.offset + row.size:

@@ -1,6 +1,6 @@
 # Drakania Succession from the game's files
 
-Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`drakania-succession.json`](drakania-succession.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -12,13 +12,13 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | | |
 |---|---|
 | active skills | 47 |
-| with damage | 30 |
-| hits explained | 30 |
+| with damage | 31 |
+| hits explained | 31 |
 | hits not explained | 0 |
 | with ways into other skills | 30 |
-| starts | 85 |
-| pairs "start of A into B" with a way in | 1918 |
-| of them only with a condition that could not be judged | 315 |
+| starts | 88 |
+| pairs "start of A into B" with a way in | 1998 |
+| of them only with a condition that could not be judged | 327 |
 
 ## Checks
 
@@ -30,8 +30,8 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 686 the same; 0 only in the game, 0 only in ours |
 | key lines | 195 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 27 in both; 3 only here, 32 only in ours |
-| hits against the tooltip | 19 same; 3 same, line by line; 2 same, with a key held or pressed; 2 within the tooltip's max; 2 same, with every max used; 1 within the tooltip's max, by its summon; 1 each tooltip line alone |
-| the time rule against the lengths stored in the class's file | 4493 of 4497 directly, 4 more when counted in steps of 1/100 s; 87 with slow motion left out |
+| hits against the tooltip | 19 same; 3 same, line by line; 2 same, with a key held or pressed; 2 within the tooltip's max; 2 same, with every max used; 1 other hits than the tooltip's; 1 within the tooltip's max, by its summon; 1 each tooltip line alone |
+| the time rule against the lengths stored in the class's file | 4547 of 4551 directly, 4 more when counted in steps of 1/100 s; 87 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 27264 of 159808: kind 21 26888, word 216 324, word 75 52 |
 
 ## Differences
@@ -74,9 +74,9 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 7007 | Trion Training V | damage only here | | in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out |
 | 7064 | Elvia: Edict Unbound | damage only here | | in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out |
 
-Conditions that could not be judged, by the pairs that need them: `kind21?(1,0,0)` 239; `not learned(7046)` 76.
+Conditions that could not be judged, by the pairs that need them: `kind21?(1,0,0)` 248; `not learned(7046)` 79.
 
-Leaps, taken to land on level ground: 6843 Absolute: Flow: Markthanan's Claws.
+Leaps, taken to land on level ground: 6826 Flow: Brimbolt Wave, 6843 Absolute: Flow: Markthanan's Claws.
 
 ## Succession forms
 
@@ -86,7 +86,7 @@ A "Succession: ..." skill that nothing starts: the skill of the same name does i
 |---|---|---|---|---|
 | 6932 | Absolute: Azure Onslaught | 7067 Succession: Azure Onslaught | 3032% x2 | same |
 
-6922 Prime: Dragonborn Constitution (no damage line) adds attacks to: Prime: Brimbolt Strike IV, Prime: Eviscerate IV, Prime: Markthanan's Flourish IV, Prime: Brimbolt Raze III, Prime: Omnislash III, Prime: Blazing Strike III, Prime: Embers, Prime: Markthanan's Dominion, Prime: Markthanan's Scale, Prime: Skewer, Prime: Abyssal Fang, Prime: Sundering Claw, Prime: Ascent, Brimbolt Annihilation.
+6922 Prime: Dragonborn Constitution (no damage line) adds attacks to: Flow: Brimbolt Wave, Prime: Brimbolt Strike IV, Prime: Eviscerate IV, Prime: Markthanan's Flourish IV, Prime: Brimbolt Raze III, Prime: Omnislash III, Prime: Blazing Strike III, Prime: Embers, Prime: Markthanan's Dominion, Prime: Markthanan's Scale, Prime: Skewer, Prime: Abyssal Fang, Prime: Sundering Claw, Prime: Ascent, Brimbolt Annihilation.
 
 ## Left out
 
@@ -111,15 +111,16 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 3559 | Godslayer: Force Palm | 120 | 16889% x1, 16889% x2 | same | 484 |
 | 6811 | Absolute: Slayer Training | 0 | 1686% x1, 1686% x1, 1686% x1, 1686% x1, 1686% x1, 1686% x1 | same, with a key held or pressed | 167, 180, 229, 204, 193, 259 |
 | 6819 | Absolute: Soaring Assault | 0 | 1550% x2, 1550% x2 | same | 236 |
+| 6826 | Flow: Brimbolt Wave | 0 | 7194% x2, 3082% x2 | other hits than the tooltip's | 256, 246, 243 |
 | 6843 | Absolute: Flow: Markthanan's Claws | 5 | 2583% x2 | same | 259 |
 | 6871 | Absolute: Flow: Asphyxiate | 4 | 2204% x2 | same | 220, 233 |
 | 6891 | Absolute: Dragon's Maw | 8 | 2296% x2, 2296% x2 | same | 243, 229 |
-| 6895 | Absolute: Markthanan's Breath | 7 | 2430% x1 | within the tooltip's max, by its summon | 228, 199 |
+| 6895 | Absolute: Markthanan's Breath | 7 | 2430% x3 | within the tooltip's max, by its summon | 228, 199 |
 | 6900 | Prime: Brimbolt Strike IV | 10 | 7194% x2, 14975% x2, 3082% x1 | within the tooltip's max | 372, 225, 243, 222, 239 |
-| 6904 | Prime: Eviscerate IV | 8 | 3448% x1, 3448% x2, 4824% x1, 4824% x2 | within the tooltip's max | 142, 301, 189, 282, 207 |
+| 6904 | Prime: Eviscerate IV | 8 | 3448% x1, 3448% x2, 4824% x1, 4824% x2 | within the tooltip's max | 142, 301, 189, 207, 282 |
 | 6908 | Prime: Markthanan's Flourish IV | 8 | 2289% x2, 6869% x2, 6719% x2, 9273% x2 | same, line by line | 535, 319, 326, 511 |
 | 6911 | Prime: Brimbolt Raze III | 6 | 7087% x2 | same | 243, 207, 202, 217, 189, 201 |
-| 6914 | Prime: Omnislash III | 5 | 3090% x2, 4120% x1, 4120% x2 | same, with a key held or pressed | 214, 202, 250, 224, 182, 236, 197 |
+| 6914 | Prime: Omnislash III | 5 | 3090% x2, 4120% x1, 4120% x2 | same, with a key held or pressed | 214, 202, 250, 182, 224, 236, 197 |
 | 6917 | Prime: Blazing Strike III | 8 | 6844% x2, 14226% x2 | same, line by line | 387, 341, 354 |
 | 6918 | Prime: Embers | 3 | 5979% x1, 5979% x1 | same | 212, 212, 212 |
 | 6919 | Prime: Markthanan's Dominion | 9 | 7493% x3, 2099% x2 | same | 418, 390, 352 |

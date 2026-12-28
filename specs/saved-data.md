@@ -1,7 +1,7 @@
 # Saved data
 
 Status: draft
-Last updated: 2026-12-25
+Last updated: 2026-12-26
 
 The shape of everything the user saves, and the rules for reading, changing
 and comparing it. From decisions
@@ -26,6 +26,7 @@ browser's storage), `src/data/snapshots.ts` (files with many records),
 | local storage | `bdo-combo:screenshot` | the picture behind every layout: `none`, `own <image id>`, `app <resolution>` for one of the app's screenshots (`app 2560x1440`), or no entry for Automatic; not a record |
 | local storage | `bdo-combo:key-character` | the character whose keys the key picker shows: its number, or no entry for "No character"; not a record. Import my keybinds starts on it and does not change it |
 | local storage | `bdo-combo:library-character` | the character whose skills the layouts from the game show in the Library ([decision 0054](decisions/0054-layouts-from-the-game-in-the-library.md)): its number, or no entry while none is chosen; not a record. A number the folder no longer has counts as none |
+| local storage | `bdo-combo:class` | the class and spec Browse or the Library showed last, as `{"class": "Ninja", "spec": "Succession"}` ([decision 0069](decisions/0069-one-class-at-a-time.md)); not a record |
 | local storage | `bdo-combo:keyboard` | the keyboard drawn to set the key of a quick slot: `qwerty`, `azerty`, `qwertz`, or no entry for Automatic; not a record |
 | IndexedDB `bdo-combo`, store `remembered` | `screenshot <image id>` | the user's image, its smaller copy and its size; not a record, so neither export nor the folder has it |
 | the same store | `folder`, `lastCopy` | the folder the user chose, and when the two sides were last the same; not records |
@@ -33,6 +34,7 @@ browser's storage), `src/data/snapshots.ts` (files with many records),
 | local storage | `bdo-combo:builder` | the combo being built: class and spec, the steps as a `seq` with its `~`, Loop, Allow waits, Buff damage bonus, the effects up with their seconds left as typed, and `from`: the id of the combo it was opened from (`ninja-succession/C1`, `saved/<record id>`), and after it is saved the id of its record. Not a record, so neither export nor the folder has it. An entry that cannot be read starts an empty combo; one that names a skill the files do not have keeps its class with no steps, unless it has a `from`: a combo opened from another keeps every step ([app-screens.md](app-screens.md), "Saving and opening"). Undo is not kept ([decision 0040](decisions/0040-undo-and-reset-in-the-combo-builder.md)) |
 | local storage | `bdo-combo:parameters` | the parameters of the combo builder, one set for every combo ([decision 0058](decisions/0058-parameters-typed-before-consumables.md), point 10): the stats as typed, the attack speed and critical hit rate levels, the monster (`{"zone": "Hermesia Castle"}`, `{"dp": 1900}`, or none), the ids of the ticks of "Equipment and buffs", the add-ons that are always on, and the six add-on rows of each class and spec folder, each with the planner's skill number and up to two add-ons. Not a record, so neither export nor the folder has it. Each part that cannot be read falls back alone to its default and the rest is kept: a zone the files no longer have leaves no monster, a tick or add-on that no longer exists is dropped, a level that is not 0 to 5 is 5. An entry that cannot be read at all starts with the defaults. The ids of the ticks are in `src/data/parameterTicks.ts` and are never renamed. With two tabs, the last change wins, and the other tab follows. Every page that shows a combo's figure reads it |
 | local storage | `bdo-combo:timeline` | `open` while the timeline of the combo builder is left open, no entry when it is closed ([app-screens.md](app-screens.md), "Timeline"). Not a record |
+| local storage | `bdo-combo:generator` | the settings of the suggestions and of the Generator tab of the combo builder ([decision 0064](decisions/0064-suggestions-and-the-combo-generator.md), point 3): `style` (`most-damage`, `flow` or `low-apm`), `suggestions` (`false` while the block is closed), and `excluded`, by class and spec folder: `byCooldown`, `seconds`, and `added` and `removed` with skill codes or numbers, and ids of strings in `added`; `start` (`nothing` or `builder`); `end`, with `kind` (`time`, `damage` or `monster`), `seconds`, `pass` (the longest pass of a loop) and `damage` as typed, and the name of the `monster`, as listed ("Whole pack" for a pack; a name the zone does not have, such as one from before [decision 0077](decisions/0077-whole-pack-in-the-generator.md), counts as the first of its list); `loop`, `true` while the generator makes loops ([decision 0074](decisions/0074-generated-loops.md)); `noHits`, `true` while "Cancels before the first hit" is on; `picks`, by class and spec folder, the numbers of the skills to learn ([decision 0066](decisions/0066-skills-that-cannot-be-learned-together.md), point 5). The combos it found are not kept. Not a record. Each part that cannot be read falls back alone to its default: Most damage, open, cooldowns of 60 s or more excluded, from nothing, 10 s, no loops, a pass of 40 s, no cancels before the first hit, no picks. With two tabs, the last change wins |
 | session storage | `bdo-combo:search:browse`, `bdo-combo:search:library` | the last filters of the page, for the back link; not a record |
 | session storage | `bdo-combo:spacing` | the Rows and Columns spacing the layout view had last in this tab, as `{"rows": 20, "columns": 20}`; Apply layout starts on it, unless the layout has its own, saved (`spacing`, above) or worked out from its places. Not a record |
 
@@ -56,7 +58,7 @@ browser's storage), `src/data/snapshots.ts` (files with many records),
 | `class`, `spec` | yes | not empty; they need no data in the app ([decision 0027](decisions/0027-combos-and-layouts-without-skill-data.md)) |
 | `from` | no | the ready-made item it was copied from: `ninja-succession/C1`, `ninja-succession:c1`. Also on a combo saved from the combo builder that was opened from a ready-made one; see "The saved copy of a ready-made item" |
 | `characters` | yes | ids of character records, none or more |
-| `entry` | yes | of a combo: its entry in `combos.json` without `id` and `name`; `kind` is `combo` or `loop`. One saved from the combo builder has only `kind`, `seq` and `source`; in its `seq` a wait (`~`) may stand before any step, and a step may be a skill number. Of a layout: `cd`, `qs` and the optional `inputs` of `layouts.json`, where the `skill` of a slot may also be `null`: no skill chosen yet, or a skill number of `skill-classes.json`, written as text (`"3121"`), for a class with no `combos.json` ([decision 0042](decisions/0042-skills-in-a-layout-of-any-class.md)); a layout holds only codes or only numbers, never both; the optional `keys`, see "The keys of quick slots"; and the optional `spacing`, on a layout saved from the game and on one whose spacing the app worked out: `{"rows": 25, "columns": 0}`, each a whole number from 0 to 100 in steps of 5, written also when both are 0. Left out means not known, and the app works it out from the places. The `dx` and `dy` of such a layout may have decimals ([app-screens.md](app-screens.md), "The spacing a saved layout remembers"). Other fields: [research-data-files.md](research-data-files.md) |
+| `entry` | yes | of a combo: its entry in `combos.json` without `id` and `name`; `kind` is `combo` or `loop`. One saved from the combo builder has only `kind`, `seq` and `source`; in its `seq` a wait (`~`) may stand before any step, and a step may be a skill number. `2157:1` is a skill left after 1 hit, `~2157:1` the same after a wait; a number can also ask for the other way of a skill, its key held or not ([decision 0057](decisions/0057-scoring-a-class-from-the-game-files.md), point 2) ([decision 0067](decisions/0067-leaving-a-skill-after-some-of-its-hits.md)); with no number it lands all the hits it can before the next skill. The number stays as saved, and counts only while the next skill allows it. An older version of the app cannot read it. Of a layout: `cd`, `qs` and the optional `inputs` of `layouts.json`, where the `skill` of a slot may also be `null`: no skill chosen yet, or a skill number of `skill-classes.json`, written as text (`"3121"`), for a class with no `combos.json` ([decision 0042](decisions/0042-skills-in-a-layout-of-any-class.md)); a layout holds only codes or only numbers, never both; the optional `keys`, see "The keys of quick slots"; and the optional `spacing`, on a layout saved from the game and on one whose spacing the app worked out: `{"rows": 25, "columns": 0}`, each a whole number from 0 to 100 in steps of 5, written also when both are 0. Left out means not known, and the app works it out from the places. The `dx` and `dy` of such a layout may have decimals ([app-screens.md](app-screens.md), "The spacing a saved layout remembers"). Other fields: [research-data-files.md](research-data-files.md) |
 
 ### `data` of a link
 
@@ -333,22 +335,16 @@ again for another skill.
 
 Skill numbers in place of codes (owner, 2026-12-22: "We will need to address
 the skill number to code when researching classes, so layouts don't break").
-A class with no `combos.json` saves skill numbers in its combos and layouts
-([decision 0042](decisions/0042-skills-in-a-layout-of-any-class.md)). Before
-the research of such a class ships, that is before its `combos.json` is on
-`main`, one of these must be true for every saved combo and layout of the
-class that holds numbers:
+Since [decision 0071](decisions/0071-ninja-from-the-game-files.md)
+(`proposed`) the app knows every skill of every class by its number, so a
+class that gets a `combos.json` changes nothing in saved items: its codes are
+turned into numbers as that file is read.
 
-| Way | Needs |
-|---|---|
-| converted | each number becomes the code of its skill, by the `no` and `quick_no` of the new `combos.json`. A number with no code stays a number |
-| still opens | the app shows, edits and applies an item that holds numbers in a class that has codes, also one that mixes both |
-
-This holds also while the rules above have not started. Not built yet: no
-class with saved numbers has got its `combos.json`.
-
-## Open questions
-
-- Which of the two ways of "Old formats", "Skill numbers in place of
-  codes", is built: the converter, or items with numbers that still open.
-  To decide when the first class with saved numbers is researched.
+Before it, the app saved the codes of Succession Ninja. They are converted
+each time a record is read (`inNumbers` in `savedRecords.ts`), the `updatedAt`
+kept: the `seq` of a combo, the `skill` of each slot and the keys of `inputs`
+of a layout and of a link. `BM` becomes `4704`; a part of a skill (`BH1`)
+becomes its skill, 4719. A code the app does not know stays as it is. The
+combo kept in the builder and the skills left out in the generator are
+converted the same way. A folder's file keeps the codes until its record is
+saved again.

@@ -1,25 +1,40 @@
 import { useRef, useState } from 'react'
-import { expect, fn } from 'storybook/test'
+import { expect, fireEvent, fn } from 'storybook/test'
 import preview from '../../../.storybook/preview'
-import combosFile from '../../../docs/research/ninja-succession/combos.json'
-import { stripSteps, researchedSkills } from '../../data/builderView.ts'
+import darkKnightFile from '../../../docs/research/dark-knight-succession/game-skills.json'
+import { stripSteps } from '../../data/builderView.ts'
 import { fromSeq, placeWaits, scoreBuilding } from '../../data/comboBuilder.ts'
-import { methodData } from '../../data/dpsMethod.ts'
-import { COMBO_SOURCES, type CombosFile } from '../../data/researchData.ts'
-import { NINJA_SUCCESSION_SKILLS } from '../../data/skillData.ts'
+import { sourceData } from '../../data/dpsMethod.ts'
+import { FOOTAGE_DATA as data, FOOTAGE_SKILLS as skills } from '../../data/footageSamples.ts'
+import { gameSource } from '../../data/gameMethod.ts'
+import type { GameSkillsFile } from '../../data/gameSkills.ts'
+import { sourceFor } from '../../data/researchData.ts'
+import { SKILL_ICON_URLS } from '../../data/skillIconUrls.ts'
 import { SelectedSkillBar } from '../SelectedSkillBar/SelectedSkillBar.tsx'
 import { ComboStrip, type ComboStripProps, type StripDrag } from './ComboStrip.tsx'
 
 // The real steps, scored by the app (dps-method.md), with Melee AP +20 up
-// for 6 s as in mock 5.
-const data = methodData(NINJA_SUCCESSION_SKILLS, (combosFile as CombosFile).skills)
-const skills = researchedSkills(COMBO_SOURCES[0], data)
+// for 6 s as in mock 5, from the footage samples.
 function steps(seq: string, { loop = false, waits = false } = {}) {
   let built = fromSeq(seq)
   if (waits) built = placeWaits(built, loop, data, { effectsUp: { AP: 6 } })
   const result = scoreBuilding(built, loop, data, loop ? {} : { effectsUp: { AP: 6 } })
   return stripSteps(built, result, skills)
 }
+
+const darkKnight = darkKnightFile as unknown as GameSkillsFile
+const darkKnightSteps = (() => {
+  const of = {
+    source: sourceFor('Dark Knight', 'Succession'),
+    data: sourceData(gameSource(darkKnight), 'dark-knight-succession'),
+  }
+  const built = fromSeq('4811 3074')
+  return stripSteps(built, scoreBuilding(built, false, of.data), {
+    ...of,
+    nameOf: (code) => darkKnight.skills[code].name,
+    iconOf: (code) => SKILL_ICON_URLS[code],
+  })
+})()
 
 const MOCK_5 = 'SS FB RR SF FC BH BM GC SS M'
 
@@ -68,6 +83,18 @@ export const Wait = meta.story({
     await expect(canvas.getByText('1.3 s')).toBeVisible()
     await userEvent.click(canvas.getByRole('button', { name: 'Remove the wait before step 4' }))
     await expect(args.onRemoveWait).toHaveBeenCalledWith(3)
+  },
+})
+
+/**
+ * Dark Knight Succession: Absolute: Sudden Attack begins out of a sprint, so
+ * it waits 0.3 s by itself. That wait is the skill's own: it has no button.
+ */
+export const WaitOfTheSkill = meta.story({
+  args: { steps: darkKnightSteps },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByText('0.3 s')).toBeVisible()
+    await expect(canvas.queryByRole('button', { name: /^Remove the wait/ })).toBeNull()
   },
 })
 
@@ -120,7 +147,7 @@ export const Longest = meta.story({
   },
 })
 
-/** Mock 68: on a phone the steps keep their columns; there is no dragging. */
+/** Mock 68: on a phone the steps keep their columns. */
 export const Phone = meta.story({
   globals: { viewport: { value: 'phone' } },
   args: { selected: 6 },
@@ -139,10 +166,8 @@ function WithBar(props: ComboStripProps) {
       <SelectedSkillBar
         title={shown === undefined ? undefined : `${shown + 1}. ${props.steps[shown].name}`}
         text={shown === undefined ? undefined : 'Takes 0.19 s'}
-        canEarlier
-        canLater
-        onEarlier={fn()}
-        onLater={fn()}
+        onHits={fn()}
+        onClone={fn()}
         onRemove={fn()}
         drop={drag.state === 'none' ? undefined : drag.state === 'over-remove' ? 'over' : 'ready'}
         removeRef={removeRef}
@@ -261,6 +286,44 @@ export const KeyboardAfterADrop = meta.story({
     canvas.getByRole('button', { name: /^3\. Red Rain/ }).focus()
     await userEvent.keyboard('{Enter}')
     await expect(args.onSelect).toHaveBeenCalledWith(2)
+  },
+})
+
+/** The arrow keys move the selected skill one place, and the focus goes with it. */
+export const MoveWithTheKeys = meta.story({
+  name: 'Move with the keys',
+  args: { selected: 8 },
+  play: async ({ args, canvas, userEvent }) => {
+    // Another skill than the selected one does not move.
+    canvas.getByRole('button', { name: /^3\. Red Rain/ }).focus()
+    await userEvent.keyboard('{ArrowLeft}')
+    await expect(args.onMove).not.toHaveBeenCalled()
+
+    canvas.getByRole('button', { name: /^9\. Shadow Slash/ }).focus()
+    await userEvent.keyboard('{ArrowLeft}')
+    await expect(args.onMove).toHaveBeenCalledWith(8, 7)
+    await expect(canvas.getByRole('button', { name: /^8\. / })).toHaveFocus()
+  },
+})
+
+/** On a touch screen only the selected skill is dragged: a swipe over another one scrolls. */
+export const DragOnAPhone = meta.story({
+  name: 'Drag on a phone',
+  args: { selected: 8 },
+  globals: { viewport: { value: 'phone' } },
+  play: async ({ args, canvas }) => {
+    const to = centre(canvas.getByRole('button', { name: /^4\. Shuriken Flight/ }))
+    const swipe = async (skill: HTMLElement) => {
+      const from = centre(skill)
+      const touch = { pointerId: 1, pointerType: 'touch', button: 0 }
+      await fireEvent.pointerDown(skill, { ...touch, clientX: from.x, clientY: from.y })
+      await fireEvent.pointerMove(skill, { ...touch, clientX: to.x - 20, clientY: to.y })
+      await fireEvent.pointerUp(skill, { ...touch, clientX: to.x - 20, clientY: to.y })
+    }
+    await swipe(canvas.getByRole('button', { name: /^7\. Black Moonlight/ }))
+    await expect(args.onMove).not.toHaveBeenCalled()
+    await swipe(canvas.getByRole('button', { name: /^9\. Shadow Slash/ }))
+    await expect(args.onMove).toHaveBeenCalledWith(8, 3)
   },
 })
 

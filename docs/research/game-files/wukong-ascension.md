@@ -1,6 +1,6 @@
 # Wukong Ascension from the game's files
 
-Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` by
+Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`wukong-ascension.json`](wukong-ascension.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -12,13 +12,13 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | | |
 |---|---|
 | active skills | 59 |
-| with damage | 43 |
-| hits explained | 43 |
+| with damage | 46 |
+| hits explained | 46 |
 | hits not explained | 0 |
-| with ways into other skills | 43 |
-| starts | 205 |
-| pairs "start of A into B" with a way in | 8370 |
-| of them only with a condition that could not be judged | 406 |
+| with ways into other skills | 46 |
+| starts | 209 |
+| pairs "start of A into B" with a way in | 8563 |
+| of them only with a condition that could not be judged | 414 |
 
 ## Checks
 
@@ -29,9 +29,9 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | cooldowns | 65 of 65 |
 | tooltip lines | 538 the same; 0 only in the game, 0 only in ours |
 | key lines | 117 the same; 0 only in the game, 0 only in ours |
-| skills with damage | 31 in both; 12 only here, 21 only in ours |
-| hits against the tooltip | 36 same; 3 same, with a key held or pressed; 2 each tooltip line alone; 2 same, line by line |
-| the time rule against the lengths stored in the class's file | 3789 of 3793 directly, 4 more when counted in steps of 1/100 s; 19 with slow motion left out |
+| skills with damage | 31 in both; 13 only here, 21 only in ours |
+| hits against the tooltip | 39 same; 3 same, with a key held or pressed; 2 each tooltip line alone; 2 same, line by line |
+| the time rule against the lengths stored in the class's file | 3843 of 3847 directly, 4 more when counted in steps of 1/100 s; 19 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 16521 of 204237: kind 21 16521 |
 
 ## Differences
@@ -64,6 +64,7 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 9536 | Hold It Right There! | damage only here | | one of two skills of this name; ours has only 9622 |
 | 9540 | Pierce Through! | damage only here | | one of two skills of this name; ours has only 9624 |
 | 9544 | Crush to Bits! | damage only here | | one of two skills of this name; ours has only 9626 |
+| 9545 | Ignite! | damage only here | | one of two skills of this name; ours has only 9627 |
 | 9553 | Extend Longer! | damage only here | | one of two skills of this name; ours has only 9629 |
 | 9557 | Scorch It All! | damage only here | | one of two skills of this name; ours has only 9631 |
 | 9561 | Impale Through! | damage only here | | one of two skills of this name; ours has only 9633 |
@@ -72,7 +73,7 @@ Checked: 2026-12-24. Client 3554, EU install. Region: NA/EU client. `computed` b
 | 9611 | Upheaval III | damage only here | | one of two skills of this name; ours has only 9641 |
 | 9614 | Buddha's Finger III | damage only here | | one of two skills of this name; ours has only 9644 |
 
-Conditions that could not be judged, by the pairs that need them: `sub resource(4,40,0)` 200; `buff(12889,0,0) and sub resource(4,1,0)` 200; `not buff(12889,0,0) and sub resource(4,40,0)` 3; `sub resource(4,1,0)` 2; `not buff(12889,0,0) and not buff(13262,0,0) and sub resource(4,40,0)` 1.
+Conditions that could not be judged, by the pairs that need them: `sub resource(4,40,0)` 204; `buff(12889,0,0) and sub resource(4,1,0)` 204; `not buff(12889,0,0) and sub resource(4,40,0)` 3; `sub resource(4,1,0)` 2; `not buff(12889,0,0) and not buff(13262,0,0) and sub resource(4,40,0)` 1.
 
 Leaps, taken to land on level ground: 9614 Buddha's Finger III, 9658 Soaring Nimbus.
 
@@ -105,24 +106,26 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 9512 | Move Outta My Way! | 3 | 4488% x1, 4488% x1 | same | 167, 131, 131 |
 | 9516 | To Shreds II | 5 | 2776% x1, 2776% x1 | same | 185, 159 |
 | 9517 | To Shreds You Say?! | 5 | 5551% x1, 5551% x1 | same | 185, 159 |
-| 9521 | Stretch III | 8 | 4055% x1, 4055% x2 | same | 256, 243, 229, 210, 225, 229, 225, 243 |
-| 9522 | Stretch Further! | 7 | 6758% x1, 6758% x2 | same | 256, 243, 229, 210, 225, 229, 225, 243 |
+| 9521 | Stretch III | 8 | 4055% x1, 4055% x2 | same | 256, 243, 229, 210, 229, 225, 225, 243 |
+| 9522 | Stretch Further! | 7 | 6758% x1, 6758% x2 | same | 256, 243, 229, 210, 229, 225, 225, 243 |
 | 9530 | Smash III | 7 | 2826% x2 | same | 245, 250, 288, 230, 288 |
 | 9531 | Smash 'em Flat! | 7 | 4246% x2 | same | 245, 250, 288, 230, 288 |
+| 9532 | Burn to Ash! | 7 | 2826% x3 | same | 208, 170 |
 | 9535 | Hold It III | 6 | 3127% x2 | same | 205, 203, 199, 199, 203, 198 |
 | 9536 | Hold It Right There! | 6 | 5212% x2 | same | 205, 203, 199, 199, 203, 198 |
 | 9539 | Pierce III | 5 | 4824% x2 | same | 313, 288, 306, 260, 288, 278, 272, 290 |
 | 9540 | Pierce Through! | 5 | 8040% x2 | same | 313, 288, 306, 260, 288, 278, 272, 290 |
-| 9543 | Crush III | 9 | 5833% x2 | same | 158, 184, 155, 155, 155, 155, 184 |
-| 9544 | Crush to Bits! | 8 | 8334% x2 | same | 158, 184, 155, 155, 155, 155, 184 |
-| 9548 | Explode III | 9 | 2945% x5, 3731% x2 | same | 403, 397, 386, 403 |
-| 9549 | Explode 'em All! | 8 | 4208% x5, 5330% x2 | same | 403, 397, 386, 403 |
+| 9543 | Crush III | 9 | 5833% x2 | same | 158, 184, 155, 155, 155, 155 |
+| 9544 | Crush to Bits! | 8 | 8334% x2 | same | 158, 184, 155, 155, 155, 155 |
+| 9545 | Ignite! | 0 | 5833% x3 | same | 212, 212 |
+| 9548 | Explode III | 9 | 2945% x5, 3731% x2 | same | 403, 397, 403, 386 |
+| 9549 | Explode 'em All! | 8 | 4208% x5, 5330% x2 | same | 403, 397, 403, 386 |
 | 9552 | Extend III | 6 | 4802% x2 | same | 222, 235, 215, 235, 215, 223 |
 | 9553 | Extend Longer! | 6 | 8981% x2 | same | 222, 235, 215, 235, 215, 223 |
 | 9556 | Scorch III | 10 | 3459% x5, 4913% x1 | same | 268, 251, 239, 239, 243, 251, 243, 255 |
 | 9557 | Scorch It All! | 10 | 4940% x5, 7019% x1 | same | 268, 251, 239, 239, 243, 251, 243, 255 |
-| 9560 | Impale III | 9 | 8034% x2 | same | 295, 283, 265, 279, 269, 263, 279, 283, 259 |
-| 9561 | Impale Through! | 8 | 13390% x2 | same | 295, 283, 265, 279, 269, 263, 279, 283, 259 |
+| 9560 | Impale III | 9 | 8034% x2 | same | 295, 283, 265, 279, 263, 269, 283, 279, 259 |
+| 9561 | Impale Through! | 8 | 13390% x2 | same | 295, 283, 265, 279, 263, 269, 283, 279, 259 |
 | 9564 | Tusita's Gourd III | 5 | 2200% x5, 2200% x2 | each tooltip line alone | 296, 222, 230, 180, 238, 239, 247 |
 | 9567 | It Ain't Over III | 5 | 4823% x2 | same | 193, 225, 225, 193, 225, 193 |
 | 9568 | It Ain't Over Yet! | 5 | 8039% x2 | same | 193, 225, 225, 193, 225, 193 |
@@ -136,9 +139,10 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 9611 | Upheaval III | 8 | 9053% x2 | same | 341, 334, 315, 335, 315 |
 | 9614 | Buddha's Finger III | 5 | 7400% x1, 7400% x1 | same | 272 |
 | 9618 | Unleashed: Tusita's Gourd | 5 | 3668% x5, 3668% x3 | each tooltip line alone | 296, 222, 230, 209, 238, 239, 247 |
-| 9647 | Heaven's Pivot III | 8 | 12758% x2, 3087% x1 | same, line by line | 304, 273, 263 |
+| 9627 | Ignite! | 0 | 9667% x3 | same | 230 |
+| 9647 | Heaven's Pivot III | 8 | 12758% x2, 3087% x6 | same, line by line | 304, 273, 263 |
 | 9655 | Taste This! | 7 | 4137% x2, 4137% x1, 4137% x2 | same | 226, 217, 226 |
-| 9656 | Right Through You! | 3 | 3762% x5 | same | 169, 169, 180 |
+| 9656 | Right Through You! | 3 | 3762% x5 | same | 169, 180, 169, 180 |
 | 9657 | Behind You! | 7 | 4087% x2 | same | 222, 228 |
 | 9658 | Soaring Nimbus | 21 | 7665% x3 | same | 485 |
 | 9659 | Fighting Buddha: Incomplete | 300 | 5008% x4 | same | 284 |

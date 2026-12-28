@@ -73,7 +73,8 @@
   --height-face-list: 36px;
 
   // Combo builder (mocks 5 and 60 to 68)
-  --width-move-button: 128px;
+  --width-hits-field: 172px;
+  --width-clone-button: 128px;
   --width-remove-button: 200px;
   --width-strip-step: 60px;
   --width-drop-mark: 4px;
@@ -82,6 +83,27 @@
   --width-search-field: 420px;
   --width-builder-lists: 560px;
   --width-builder-side: 300px;
+  --width-suggestion-details: 316px;
+  --width-suggestion-then: 128px;
+  --width-suggestion-dps: 88px;
+  --icon-suggestion-then: 24px;
+  --height-suggestion: 60px;
+  --height-suggestion-phone: 104px;
+  --width-suggestion-more-phone: 56px;
+
+  // Combo generator (mocks 147 to 158 and 169 to 174)
+  --width-generator-style: 224px;
+  --width-generator-start: 232px;
+  --width-generator-button: 184px;
+  --width-generator-details: 96px;
+  --width-generator-use: 152px;
+  --width-generator-excluded: 380px;
+  --width-generator-value-phone: 112px;
+  --height-generator-message-phone: 136px;
+  --height-generated: 166px;
+  --height-generated-phone: 370px;
+  --height-skill-row: 56px;
+  --height-progress: 4px;
 
   // Skills (mocks 88 to 97)
   --width-skill-list: 296px;
@@ -100,7 +122,7 @@
   --width-timeline-labels-phone: 120px;
   --width-timeline-fact: 200px;
   --height-timeline-axis: 28px;
-  --height-timeline-skills: 100px;
+  --height-timeline-skills: 116px;
   --height-timeline-buff: 40px;
   --height-timeline-cooldown: 28px;
   --height-timeline-damage: 72px;

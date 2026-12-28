@@ -14,7 +14,8 @@ export type CheckListProps = { checks: readonly Check[] }
 
 /**
  * The rows of Checks in the combo builder: each buff, the timing and the
- * loop when they are a problem (decision 0063), and the counts of links not
+ * loop when they are a problem (decision 0063), skills that cannot be learned
+ * together (decision 0066), and the counts of links not
  * seen in footage and of skills with no timings;
  * for a class from the game's files, that its times are estimates and the
  * pairs that are not sure (app-screens.md, "Loops and buffs"). Each row says "OK" or "Problem" in
@@ -24,7 +25,7 @@ export function CheckList({ checks }: CheckListProps) {
   return (
     <ul className={styles.list}>
       {checks.map((check) => (
-        <li key={check.title} className={styles.row}>
+        <li key={`${check.title} ${check.text}`} className={styles.row}>
           <strong className={styles.title}>
             {check.state === 'ok' ? 'OK: ' : check.state === 'problem' ? 'Problem: ' : ''}
             {check.title}

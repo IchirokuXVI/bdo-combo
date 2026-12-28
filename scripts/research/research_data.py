@@ -11,12 +11,14 @@ It also checks the tooltip data of every class, which the scripts here do
 not read (class_skill_data.py writes it):
   docs/research/<class-spec>/skill-tooltips.json
 and the buffs and zones of docs/research/damage/ (buffs.json,
-class-passives.json, zones.json, parameters.json).
+class-passives.json, zones.json, parameters.json, monster-hp.json).
 It checks the skills that take add-ons (addon_skills.py writes it):
   docs/research/damage/addon-skills.json
 It checks our own values over the game's files, and what is written from them
 (game_skills_build.py writes it):
   docs/research/game-files/overrides.json
+  docs/research/damage/sheet-figures.json
+  docs/research/damage/class-mechanics.json
   docs/research/<class-spec>/game-skills.json
 Shapes: specs/research-data-files.md.
 
@@ -49,6 +51,7 @@ In a script:
 """
 import json
 import os
+import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -189,6 +192,10 @@ def problems():
                 out.append(f'{cls}: {code}: quick_no is only for a quickslot skill whose no differs')
             if 'note_no' in s and s.get('no') in (None, s['note_no']):
                 out.append(f'{cls}: {code}: note_no is only for a skill whose no differs')
+            if 'of' not in s and 'no' not in s:
+                out.append(f'{cls}: {code}: no "no": the app knows a skill by its number')
+            if 'input' in s and s['input'] != skill_data(cls)['skills'].get(code, {}).get('input'):
+                out.append(f'{cls}: {code}: input is not the one of skills.json')
         ids = [c['id'] for c in f['combos']]
         for x in sorted({i for i in ids if ids.count(i) > 1}):
             out.append(f'{cls}: combo id {x} used twice')
@@ -430,6 +437,39 @@ def parameters_problems():
     return out
 
 
+def monster_hp_problems():
+    """Problems in damage/monster-hp.json (fields: specs/research-data-files.md)."""
+    at = 'damage/monster-hp.json'
+    f = _load(os.path.join(RESEARCH, 'damage', 'monster-hp.json'))
+    out = [f'{at}: no {k!r}' for k in ('checked', 'region', 'patch', 'source') if not f.get(k)]
+    zones = {z['name'] for z in _load(os.path.join(RESEARCH, 'damage', 'parameters.json'))['zones']}
+    seen = set()
+    for m in f['monsters']:
+        pack, name = m.get('pack'), m.get('name', 'whole pack')
+        where = f"{at}: {m['zone']}, {name}"
+        if not m['hp'] > 0:
+            out.append(f'{where}: needs an hp over 0')
+        if pack:
+            if 'name' in m or 'one' in m or bool(m.get('toughest')) == bool(m.get('average')):
+                out.append(f'{where}: a pack has toughest or average, and no name nor one')
+            if any(zone == m['zone'] for zone, _ in seen):
+                out.append(f'{where}: a zone has one pack, before its other monsters')
+        elif not m.get('name') or not m.get('one') or 'toughest' in m:
+            out.append(f'{where}: a monster has name and one, and no toughest')
+        # The page "Other sources" of the app shows them. A test in the game: "user, <date>".
+        if not m.get('sources') or not all(re.match(r'^(https://\S+, by .+|user), \d{4}-\d\d-\d\d$', s) for s in m['sources']):
+            out.append(f'{where}: needs sources, each "<link>, by <creator>, <date>" or "user, <date>"')
+        if (m['zone'], name) in seen:
+            out.append(f'{where}: there twice')
+        seen.add((m['zone'], name))
+    measured = {zone for zone, _ in seen}
+    out += [f'{at}: {z}: not a zone of damage/parameters.json'
+            for z in sorted((measured | set(f['blessing'])) - zones)]
+    out += [f'{at}: {z}: needs a blessing, so its monsters are left out'
+            for z in sorted(measured & set(f['blessing']))]
+    return out
+
+
 def addon_skills_problems():
     """Problems in damage/addon-skills.json (fields: specs/research-data-files.md)."""
     at = 'damage/addon-skills.json'
@@ -472,9 +512,154 @@ def addon_skills_problems():
     return out
 
 
+ASKS = ('with', 'without', 'on_cooldown')
+MECHANIC_SOURCE = re.compile(r'^(https://\S+, by .+, read|user,) \d{4}-\d\d-\d\d$')
+MECHANIC_SOURCE_IS = 'source must be the link of a sheet, ", by <author>" and ", read <date>", or "user, <date>"'
+
+
+def class_states_problems(at, kinds, skills, tooltips):
+    """Problems in what a class builds up: the lists states, gives and versions, its forms, and what an addition asks for."""
+    states = {s.get('id'): s for s in kinds.get('states', [])}
+    out = [f'{at}: a state is there twice'] if len(states) < len(kinds.get('states', [])) else []
+    forms = {f.get('id'): f for f in kinds.get('forms', [])}
+    if len(forms) < len(kinds.get('forms', [])) or len(forms) == 1 or set(forms) & set(states):
+        out.append(f'{at}: forms: two or more, each once, and no name of a state')
+    for i, f in forms.items():
+        if {'id', 'name', 'why'} - set(f) or set(f) - {'id', 'name', 'why', 'start', 'only'} or f.get('start', True) is not True:
+            out.append(f'{at}: form {i}: needs id, name and why; start is true')
+    usable = lambda numbers: bool(numbers) and all(skills.get(str(n), {}).get('starts') for n in numbers)  # noqa: E731
+    asking = [n for r in kinds.get('in_form', []) for n in r.get('skills', [])]
+    leading = [n for r in kinds.get('to_form', []) for n in r.get('skills', [])]
+    if len(set(asking)) < len(asking) or len(set(leading)) < len(leading):
+        out.append(f'{at}: in_form, to_form: a skill is there twice')
+    for r in kinds.get('in_form', []):
+        if set(r) != {'forms', 'skills'} or not r['forms'] or set(r['forms']) - set(forms) or not usable(r['skills']):
+            out.append(f"{at}: in_form {r.get('skills')}: needs forms of the class and skills that can be used")
+    for r in kinds.get('to_form', []):
+        if set(r) - {'form', 'skills'} or r.get('form', next(iter(forms), None)) not in forms or not usable(r.get('skills')):
+            out.append(f"{at}: to_form {r.get('skills')}: needs skills that can be used, and a form of the class or none")
+    for r in kinds.get('shortens', []):
+        w = f"{at}: shortens {r.get('skill')}"
+        if {'skill', 'of', 'seconds', 'why'} - set(r) or set(r) - {'skill', 'of', 'seconds', 'why', 'right_after', 'source'}:
+            out.append(f'{w}: needs skill, of, seconds and why, and no unknown field'); continue
+        if not usable([r['skill'], *r['of']]) or not _num(r['seconds']) or r['seconds'] <= 0 or r.get('right_after', True) is not True:
+            out.append(f'{w}: skills that can be used, seconds above 0, and right_after is true')
+        if 'source' in r and not MECHANIC_SOURCE.match(r['source']):
+            out.append(f'{w}: {MECHANIC_SOURCE_IS}')
+    for i, s in states.items():
+        if {'id', 'name', 'why'} - set(s) or set(s) - {'id', 'name', 'why', 'seconds', 'most', 'start', 'class_buff', 'wait_ends', 'worth', 'units', 'when_up', 'given_by'}:
+            out.append(f'{at}: state {i}: needs id, name and why, and no unknown field')
+        if s.get('start', 0) > s.get('most', 1) or not all(_num(s.get(k, 1)) and s.get(k, 1) > 0 for k in ('seconds', 'most', 'start', 'worth')):
+            out.append(f'{at}: state {i}: seconds, most, start and worth are above 0, and start is not above most')
+        if ('units' in s) != ('most' in s):
+            out.append(f'{at}: state {i}: units goes with most')
+    states = {**states, **{i: {} for i in forms}}  # a condition names either
+    used = set()
+    for kind in ('gives', 'versions', 'added'):
+        rows = kinds.get(kind, [])
+        for r in rows:
+            numbers = r.get('skills') if kind == 'gives' else [r.get('skill')]
+            w = f"{at}: {kind} {numbers}"
+            asked = {**r.get('with', {}), **r.get('takes', {})}
+            named = {*asked, *r.get('without', []), *([r.get('state')] if kind == 'gives' else [])}
+            used |= named
+            if named - set(states):
+                out.append(f'{w}: no such state {sorted(map(str, named - set(states)))}'); continue
+            if any(type(v) is not int or not 0 < v <= states[k].get('most', 1) for k, v in asked.items()):
+                out.append(f'{w}: asks for more of a state than there can be')
+            if r.get('on_cooldown', 'only') not in ('only', 'either'):
+                out.append(f'{w}: on_cooldown is only or either')
+            if not numbers or any(not skills.get(str(n), {}).get('starts') for n in numbers):
+                out.append(f'{w}: no skill of the spec that can be used')
+            if kind == 'gives' and (set(r) - {'state', 'skills', 'amount', 'on', *ASKS} or r.get('on', 'hit') != 'hit'):
+                out.append(f'{w}: an unknown field, or on is not hit')
+            if kind != 'versions':
+                continue
+            if {'skill', 'what', 'why'} - set(r) or set(r) - {'skill', 'what', 'why', 'source', 'tooltip', 'percents', 'by', 'crit', 'no_crit', 'takes', 'starts', *ASKS}:
+                out.append(f'{w}: needs skill, what and why, and no unknown field')
+            starts = [set(skills.get(str(n), {}).get('starts', {})) for n in numbers]
+            if 'starts' in r and (not r['starts'] or set(r['starts']) - starts[0]):
+                out.append(f'{w}: starts are those of the skill')
+            before = any(o.get('skill') == r.get('skill') and set(o) & {*ASKS} for o in rows[:rows.index(r)])
+            if 'percents' in r and 'by' in r or not (set(r) & {*ASKS} or before):
+                out.append(f'{w}: has percents or by, not both, and asks for something, unless a version before it does')
+            if 'tooltip' not in r and 'source' not in r:
+                out.append(f'{w}: needs tooltip or source')
+            if 'source' in r and not MECHANIC_SOURCE.match(r['source']):
+                out.append(f'{w}: {MECHANIC_SOURCE_IS}')
+            lines = [d['percent'] for d in tooltips.get(str(r.get('tooltip')), {}).get('damage', [])]
+            if 'tooltip' in r and set(r.get('percents', [])) - {0, *lines}:  # 0: that attack does not come
+                out.append(f"{w}: the tooltip of {r['tooltip']} does not have every one of {r['percents']}")
+            # A skill that needs a state for it (Serene Mind) has no way in of its own on cooldown, nor has one that always may (Bolt).
+            if r.get('on_cooldown') == 'only' and not r.get('with') and not all(skills[str(n)].get('usable_on_cooldown') for n in numbers):
+                out.append(f'{w}: the game does not let it be used on cooldown')
+            lost = any(e.startswith('Critical Hit Rate') and 'Nullified during cooldown' in e for n in numbers for e in tooltips.get(str(n), {}).get('effects', []))
+            if kind == 'versions' and r.get('on_cooldown') == 'only' and lost and 'crit' not in r and not r.get('no_crit'):
+                out.append(f'{w}: its tooltip takes a critical bonus away on cooldown: say in crit what is left')
+    shown = kinds.get('shown')
+    rows = forms or any(not s.get('class_buff') for s in states.values())
+    if bool(shown) != bool(rows) or shown and (set(shown) - {'about', 'forms'} or not shown.get('about') or 'forms' in shown and not forms):
+        out.append(f'{at}: shown: needs about, in a class and spec with states or forms, and only there; forms names their row')
+    for r in kinds.get('learned', []):
+        w = f"{at}: learned {r.get('skill')}"
+        if {'skill', 'line', 'why'} - set(r) or set(r) - {'skill', 'line', 'why', 'source', 'form', 'gives', 'stronger', 'versions'}:
+            out.append(f'{w}: needs skill, line and why, and no unknown field'); continue
+        if str(r['skill']) not in tooltips or r.get('form', next(iter(forms), None)) not in {*forms, None}:
+            out.append(f'{w}: no such skill of the spec, or no such form')
+        if 'gives' in r and (set(r['gives']) != {'skills', 'seconds', 'gives'} or not usable(r['gives']['skills']) or not r['gives']['seconds'] > 0):
+            out.append(f'{w}: gives needs skills that can be used, seconds above 0 and gives')
+        for kind, value in (('stronger', 'by'), ('versions', 'percents')):
+            for one in r.get(kind, []):
+                if set(one) != {'skill', 'what', 'why', value} or not usable([one['skill']]):
+                    out.append(f"{w}: {kind} {one.get('skill')}: needs skill, what, why and {value}")
+    for g in kinds.get('groups', []):
+        if set(g) != {'states', 'most', 'why'} or type(g['most']) is not int or not 0 < g['most'] < len(g['states']) or set(g['states']) - set(states):
+            out.append(f"{at}: group {g.get('states')}: needs states of the class, why, and most, below their number")
+    for r in kinds.get('left_out', []):
+        if set(r) != {'skills', 'what', 'why'} or not usable(r['skills']):
+            out.append(f"{at}: left_out {r.get('what')}: needs what, why, and skills that can be used")
+    out += [f'{at}: nothing uses the state {i}' for i in sorted(set(states) - used - set(forms))]
+    return out
+
+
+def class_mechanics_problems():
+    """Problems in damage/class-mechanics.json (fields: specs/research-data-files.md)."""
+    at = 'damage/class-mechanics.json'
+    f = _load(os.path.join(RESEARCH, 'damage', 'class-mechanics.json'))
+    out = [f'{at}: no {k!r}' for k in ('checked', 'region', 'patch', 'specs') if not f.get(k)]
+    for spec, kinds in f['specs'].items():
+        if not os.path.isfile(os.path.join(RESEARCH, spec, 'game-skills.json')):
+            out.append(f'{at}: {spec}: no such class and spec'); continue
+        skills = _load(os.path.join(RESEARCH, spec, 'game-skills.json'))['skills']
+        tooltips = _load(os.path.join(RESEARCH, spec, TOOLTIPS))['skills']
+        out += [f'{at}: {spec}: unknown kind {k}' for k in set(kinds) - {'added', 'stronger', 'states', 'gives', 'versions', 'forms', 'in_form', 'to_form', 'shortens', 'groups', 'left_out', 'learned', 'shown'}]
+        out += class_states_problems(f'{at}: {spec}', kinds, skills, tooltips)
+        for kind, values in (('added', {'percent', 'hits'}), ('stronger', {'by'})):
+            rows = kinds.get(kind, [])
+            keys = [(r.get('skill'), (r.get('what'), json.dumps([r.get('with'), r.get('without'), r.get('on_cooldown')])) if kind == 'added' else '') for r in rows]
+            out += [f'{at}: {spec} {k[0]}: {kind} there twice' for k in sorted({k for k in keys if keys.count(k) > 1})]
+            for r in rows:
+                w = f"{at}: {spec} {r.get('skill')}, {r.get('what')}"
+                needs = {'skill', 'what', 'why', *values}
+                if needs - set(r) or set(r) - needs - {'source'} - ({'starts', 'tooltip', 'crit', 'takes', 'left_early', *ASKS} if kind == 'added' else {'starts'}):
+                    out.append(f'{w}: needs {sorted(needs)}'); continue
+                if not all(_num(r[v]) and r[v] > 0 for v in values) or type(r.get('hits', 1)) is not int:
+                    out.append(f'{w}: {sorted(values)} must be numbers above 0, and hits a whole one')
+                starts = skills.get(str(r['skill']), {}).get('starts', {})
+                if not starts or 'starts' in r and not (r['starts'] and set(r['starts']) <= set(starts)):
+                    out.append(f'{w}: no skill of the spec that can be used, or not its starts')
+                if 'source' in r and not MECHANIC_SOURCE.match(r['source']):
+                    out.append(f'{w}: {MECHANIC_SOURCE_IS}')
+                if 'tooltip' not in r and 'source' not in r:
+                    out.append(f'{w}: needs tooltip or source')
+                if 'tooltip' in r and r['percent'] not in [d['percent'] for d in tooltips.get(str(r['tooltip']), {}).get('damage', [])]:
+                    out.append(f"{w}: the tooltip of {r['tooltip']} has no {r['percent']}%")
+    return out
+
+
 def damage_problems():
     """Problems in the files of docs/research/damage/."""
-    out = parameters_problems() + addon_skills_problems()
+    out = parameters_problems() + monster_hp_problems() + addon_skills_problems() + class_mechanics_problems()
     names = ('buffs.json', 'zones.json', 'class-passives.json')
     buffs, zones, passives = files = [_load(os.path.join(RESEARCH, 'damage', f)) for f in names]
     for name, f in zip(names, files):
@@ -610,13 +795,21 @@ def _route_problems(w, route, skill, skills):
                 out.append(f'{wp}: cooldowns_cut needs frame, skill and seconds')
     for other, cut in cuts.items():
         wc = f'{w}, cut into {other}'
+        if 'behind' in cut:
+            if not _behind(cut['behind'], other, skills):
+                out.append(f'{wc}: behind must be a list of other skills')
+            cut = {k: v for k, v in cut.items() if k != 'behind'}
         if other not in skills:
             out.append(f'{wc}: no such skill in skills')
             continue
-        if not cut or (set(cut) != {'both'} and set(cut) - {'early', 'after_hits'}):
-            out.append(f'{wc}: needs both, or early and after_hits')
+        if not cut or (set(cut) != {'both'} and set(cut) - {'early', 'between', 'after_hits'}):
+            out.append(f'{wc}: needs both, or early, between and after_hits')
             continue
-        for key, c in cut.items():
+        between = cut.get('between', [])
+        landed = [c[3] for c in [cut.get('early'), *between, cut.get('after_hits')] if c]
+        if 'between' in cut and (not between or 'early' not in cut or landed != sorted(set(landed))):
+            out.append(f'{wc}: between must hold cuts with more hits than early, each more than the one before, and fewer than after_hits')
+        for key, c in [*((k, c) for k, c in cut.items() if k != 'between'), *(('between', c) for c in between)]:
             if not (isinstance(c, list) and len(c) in (4, 5) and type(c[0]) is int and 0 <= c[0] <= len(pieces) and _num(c[1])
                     and isinstance(c[2], str) and type(c[3]) is int and (len(c) == 4 or (c[4] and _texts(c[4])))):
                 out.append(f'{wc}: {key} must be [piece, frame, start, hits] with a piece of this start, and may end with a list of texts')
@@ -625,22 +818,26 @@ def _route_problems(w, route, skill, skills):
     return out
 
 
+def _behind(value, no, skills):
+    return isinstance(value, list) and value and all(type(v) is int and str(v) in skills and str(v) != no for v in value)
+
+
 def _texts(value):
     return isinstance(value, list) and all(isinstance(v, str) for v in value)
 
 
 def game_skill_problems():
-    """Problems in overrides.json and in every game-skills.json (fields: specs/research-data-files.md)."""
+    """Problems in overrides.json, in sheet-figures.json and in every game-skills.json (fields: specs/research-data-files.md)."""
     sys.dont_write_bytecode = True  # a check leaves no file behind
     import game_skills_build as build
-    out = build.override_problems()
+    out = build.override_problems() + build.sheet_problems() + build.step_problems()
     if out:
         return out  # the files below are written from it
     out = build.stale()
     for folder in sorted(d for d in os.listdir(RESEARCH) if os.path.isfile(os.path.join(RESEARCH, d, GAME_SKILLS))):
         where = f'{folder}/{GAME_SKILLS}'
         f = _load(os.path.join(RESEARCH, folder, GAME_SKILLS))
-        missing = [k for k in ('client', 'checked', 'region', 'patch', 'class', 'spec', 'ignored', 'skills') if k not in f]
+        missing = [k for k in ('client', 'checked', 'region', 'patch', 'class', 'spec', 'ignored', 'choices', 'skills') if k not in f]
         if missing:
             out.append(f'{where}: no {missing}'); continue
         if (f['class'] + '-' + f['spec']).lower().replace(' ', '-') != folder:
@@ -655,6 +852,18 @@ def game_skill_problems():
                 out.append(f'{where}: ignored {no} needs name, why, source, keys and tooltip, and may have use and attacks')
             elif 'use' in g and str(g['use']) not in skills:
                 out.append(f"{where}: ignored {no}: use names {g['use']}, which is not in skills")
+        chosen = []
+        for i, c in enumerate(f['choices']):
+            rows = c.get('skills')
+            if set(c) != {'kind', 'skills'} or c['kind'] not in ('rabam', 'prime', 'core', 'other') or not isinstance(rows, list) or len(rows) < 2 or not all(
+                    set(r) == {'no', 'name'} and type(r['no']) is int and isinstance(r['name'], str) and r['name'] for r in rows):
+                out.append(f'{where}: choice {i + 1} needs a kind (rabam, prime, core, other) and two or more skills, each with no and name'); continue
+            chosen += [str(r['no']) for r in rows]
+            # A passive is in no combo, so it is not in skills. The name must still be that of the skill.
+            out += [f"{where}: choice {i + 1}: {r['no']} is {skills[str(r['no'])]['name']!r} in skills" for r in rows
+                    if str(r['no']) in skills and skills[str(r['no'])]['name'] != r['name']]
+        out += [f'{where}: {no} is in more than one choice' for no in sorted({n for n in chosen if chosen.count(n) > 1})]
+        out += [f'{where}: {no} is ignored and in choices' for no in chosen if no in f['ignored']]
         for no, s in skills.items():
             w = f'{where}: {no}'
             if not no.isdigit() or not isinstance(s.get('name'), str):  # Dosa's 8830 has no name in the game: ''
@@ -679,14 +888,24 @@ def game_skill_problems():
                     out += gives_problems(wb, b['gives'])
                     if b['seconds'] <= 0:
                         out.append(f'{wb}: gives only on a buff with a length')
-            if any(str(n) not in skills for n in s.get('not_with', [])):
-                out.append(f'{w}: not_with names a skill that is not in skills')
             routes = [(f'{w}, start {k}', r) for k, r in s['starts'].items()]
+            routes += [(f'{w}, start {k}, also', r['also']) for k, r in s['starts'].items() if 'also' in r]
             routes += [(f'{w}, {k}', s[k]) for k in ('continues', 'form') if k in s and (k != 'form' or 'pieces' in s[k])]
             for wr, route in routes:
                 out += _route_problems(wr, route, s, skills)
+            if s.get('begins', 'moving') not in ('moving', 'after') or s.get('usable_on_cooldown', True) is not True:
+                out.append(f'{w}: begins must be moving or after, and usable_on_cooldown true')
+            for k in ('behind', 'needs'):
+                if k in s and not _behind(s[k], no, skills):
+                    out.append(f'{w}: {k} must be a list of other skills')
+            if 'not_in' in s and not _texts(s['not_in']):
+                out.append(f'{w}: not_in must be a list of texts')
             if 'form' in s and not (type(s['form'].get('no')) is int and isinstance(s['form'].get('name'), str) and isinstance(s['form'].get('damage'), list)):
                 out.append(f'{w}: form needs no, name and damage')
+            for f in s.get('sheet', []):
+                if set(f) != {'game', 'damage', 'what', 'why', 'source'} or not all(isinstance(f[k], str) and f[k] for k in ('what', 'why', 'source')) or not all(
+                        isinstance(f[k], list) and all(isinstance(h, list) and len(h) == 2 and _num(h[0]) and _num(h[1]) for h in f[k]) for k in ('game', 'damage')):
+                    out.append(f'{w}: a sheet entry is game and damage (lists of [percent, count]), what, why and source')
             for c in s.get('changed', []):
                 if set(c) != {'field', 'game', 'kind', 'why', 'source'} or c['field'] not in s or c['kind'] not in ('set', 'fill') or (
                         c['kind'] == 'fill' and c['game'] is not None) or not all(isinstance(c[k], str) and c[k] for k in ('why', 'source')):

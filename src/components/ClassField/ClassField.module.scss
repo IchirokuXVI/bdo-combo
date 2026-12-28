@@ -1,0 +1,25 @@
+@use '../../styles/mixins' as *;
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8) var(--space-24);
+  min-width: 0;
+}
+
+.field {
+  min-width: 0;
+
+  @include phone {
+    width: 100%;
+  }
+}
+
+.note {
+  color: var(--color-quiet-text);
+
+  @include phone {
+    font-size: var(--text-14);
+  }
+}

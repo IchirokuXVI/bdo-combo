@@ -7,13 +7,13 @@ import type { GamePlace } from './accountFile.ts'
 import type { CharacterSlots } from './characterFile.ts'
 import type { ClassSpec } from './classes.ts'
 import { drawnInputs } from './comboPage.ts'
-import { skillIcon } from './icons.ts'
 import { drawnAt, savedAt, slotName, type LayoutSlots, type Spacing } from './layoutEditing.ts'
 import { findSpacing, withSpacing } from './layoutSpacing.ts'
 import { isSavedId } from './links.ts'
 import type { IconPosition } from './miniatureView.ts'
 import { canBeSet, keyLabel, sameKey, type SlotKey } from './quickSlotKeys.ts'
-import { isResearched, sourceFor, type Layout, type LayoutSlot } from './researchData.ts'
+import type { Layout, LayoutSlot } from './researchData.ts'
+import { knownNotes } from './skillCodes.ts'
 import type { ClassInfo } from './skillInfo.ts'
 import type { SkillTable, SkillTableEntry } from './skillVersions.ts'
 
@@ -42,17 +42,6 @@ function sameSkill(a: number, b: number, { info, table }: NumberData): boolean {
   return a === b || top(a) === top(b) || (info?.[a] !== undefined && info[a] === info[b])
 }
 
-/** The code of a skill number in a class and spec with a combos.json; none when it has no such skill. */
-function codeOf(number: number, of: ClassSpec, data: NumberData): string | undefined {
-  const skills = Object.entries(sourceFor(of.class, of.spec).file.skills).filter(
-    ([, skill]) => skill.of === undefined,
-  )
-  const has = (same: (one: number) => boolean) =>
-    skills.find(([, { no, quick_no }]) => [no, quick_no].some((one) => one !== undefined && same(one)))
-  // Its own number first: a rank of it may be another skill's number.
-  return (has((one) => one === number) ?? has((one) => sameSkill(one, number, data)))?.[0]
-}
-
 /**
  * The character's note for a skill. The game keeps it under a base number
  * (format.md, "Input guide text"): the one in the app's files, else the skill
@@ -64,8 +53,12 @@ function noteOf(
   { notes }: CharacterSlots,
   data: NumberData,
 ): string | undefined {
-  const code = of && codeOf(number, of, data)
-  const listed = of && code ? sourceFor(of.class, of.spec).file.skills[code].note_no : undefined
+  const known = of ? Object.values(knownNotes(of)) : []
+  // Its own number first: a rank of it may be another skill's number.
+  const listed = (
+    known.find(({ no }) => no === number) ??
+    known.find(({ no }) => no !== undefined && sameSkill(no, number, data))
+  )?.note_no
   const top = rowOf(number, data.table)?.top ?? number
   const family = [number, ...(rowOf(top, data.table)?.base ?? [])]
   const kept =
@@ -100,18 +93,14 @@ export function gameSlots(
     const content = contentOf(place, slots)
     if (content === undefined) return { ...at, hotkey, tile: { text: '', label: 'Empty' } }
     if (content === 'item') return { ...at, hotkey, tile: { text: 'Item', label: 'Item' } }
-    const code = of && codeOf(content, of, data)
-    const skill = code ?? String(content)
+    const skill = String(content)
     return {
       ...at,
       hotkey,
       skill,
       skillName:
-        (of && code && sourceFor(of.class, of.spec).file.skills[code].name) ||
-        data.info?.[content]?.name ||
-        rowOf(content, data.table)?.name ||
-        skill,
-      icon: data.info?.[content]?.iconUrl ?? skillIcon(skill),
+        data.info?.[content]?.name || rowOf(content, data.table)?.name || skill,
+      icon: data.info?.[content]?.iconUrl,
       text: kind === 'cd' ? noteOf(content, of, slots, data) : undefined,
     }
   })
@@ -183,16 +172,13 @@ function otherSkills(
   slots: CharacterSlots,
   data: NumberData,
 ): number {
-  const { skills } = sourceFor(layout.class, layout.spec).file
   return places.filter((place) => {
     const own = layout[place.kind].find(({ slot }) => slot === place.slot)
     if (!own) return false
     const content = contentOf(place, slots)
     const held = typeof content === 'number' ? content : undefined
     if (own.skill === null || held === undefined) return (own.skill === null) !== (held === undefined)
-    const known = skills[own.skill]
-    const numbers = known ? [known.no, known.quick_no] : [Number(own.skill)]
-    return !numbers.some((one) => one !== undefined && sameSkill(one, held, data))
+    return !sameSkill(Number(own.skill), held, data)
   }).length
 }
 
@@ -262,8 +248,6 @@ export type GameCopy = {
   slots: LayoutSlots
   /** The quick slots whose item is left out: "Q14". */
   items: readonly string[]
-  /** How many skills are left out because the class and spec has no such skill in the app. */
-  unknown: number
 }
 
 /**
@@ -277,9 +261,7 @@ export function gameCopy(
   slots: CharacterSlots | undefined,
   data: NumberData,
 ): GameCopy {
-  const researched = isResearched(sourceFor(of.class, of.spec))
   const items: string[] = []
-  let unknown = 0
   const skillOf = (place: GamePlace): string | null => {
     const content = slots && contentOf(place, slots)
     if (content === undefined) return null
@@ -287,11 +269,7 @@ export function gameCopy(
       items.push(slotName(place.kind, place.slot))
       return null
     }
-    // A layout holds only codes or only numbers, never both.
-    if (!researched) return String(content)
-    const code = codeOf(content, of, data)
-    if (code === undefined) unknown++
-    return code ?? null
+    return String(content)
   }
   const spacing = findSpacing(places)
   const ofKind = (kind: GamePlace['kind']): LayoutSlot[] =>
@@ -314,7 +292,6 @@ export function gameCopy(
       qs,
     },
     items,
-    unknown,
   }
 }
 

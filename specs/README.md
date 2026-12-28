@@ -12,6 +12,7 @@ Rules for writing and maintaining specs are in [`../AGENTS.md`](../AGENTS.md).
 | [ui-workflow.md](ui-workflow.md) | How a screen is designed, built in Storybook and changed | accepted |
 | [glossary.md](glossary.md) | BDO and project terms | draft |
 | [dps-method.md](dps-method.md) | The formula and assumptions used for every DPS number | accepted |
+| [class-mechanics.md](class-mechanics.md) | How what each class builds up, uses or switches counts in a combo, class by class, the exceptions that hold in one style only (Ghost Step in Low APM), and what the shared system must do. Not built | draft |
 | [ninja-succession-timings.md](ninja-succession-timings.md) | Succession Ninja skill times and link rules used to build combos | accepted |
 | [ninja-succession-strings.md](ninja-succession-strings.md) | Succession Ninja strings, openers (with the every-buff openers OP4 to OP6) and the community combo C1 | draft |
 | [research-data-files.md](research-data-files.md) | Shape of combos.json, skills.json, layouts.json, skill-classes.json, overrides.json, game-skills.json, skill-tooltips.json (`proposed`, decision 0044) and saved layout designs (version 2) | accepted |
@@ -88,5 +89,23 @@ Research findings are not specs. They live in
 | [0061](decisions/0061-what-the-build-of-parameters-chose.md) | What the build of Parameters chose where decisions and mocks are silent: add-on rows by class, waits, what a tick adds, the first pass, the lowest speed | proposed |
 | [0062](decisions/0062-no-time-margin.md) | No time margin on skill times, for now | accepted |
 | [0063](decisions/0063-builder-side-column-stays.md) | The combo builder keeps its parts in place: Buffs, Checks, "Allow waits" and Timeline always show | accepted |
+| [0064](decisions/0064-suggestions-and-the-combo-generator.md) | Suggestions and the combo generator: the styles, where a combo ends, excluded skills, which links | accepted |
+| [0065](decisions/0065-class-mechanics-in-a-combo.md) | Class mechanics (states, forms, ammo) count in a combo: one engine with a small part for each class, researched before it is built | accepted |
+| [0066](decisions/0066-skills-that-cannot-be-learned-together.md) | Skills that cannot be learned together: a combo uses only one of them, and the user can pick which in the generator | accepted |
+| [0067](decisions/0067-leaving-a-skill-after-some-of-its-hits.md) | Leaving a skill after some of its hits: one entry for each number of hits, 0 included, on one cooldown | accepted |
+| [0068](decisions/0068-suggestions-to-start-a-combo.md) | Suggestions to start a combo: an empty combo gets them too, and none are shown while the combo has a problem to fix | proposed |
+| [0069](decisions/0069-one-class-at-a-time.md) | Every page has the Class field in its header, and Browse and Saved show one class at a time | accepted |
+| [0070](decisions/0070-what-a-buff-counts-for.md) | What a buff counts for: an add-on needs a hit, down, air and special attack buffs of skills count, and what a use adds with its buff | accepted |
+| [0071](decisions/0071-ninja-from-the-game-files.md) | Succession Ninja is scored from the game's files, like every class; skills by number | proposed |
+| [0072](decisions/0072-class-buff-attack-speed-does-not-add.md) | The class buff's attack speed does not add to a skill's: the biggest counts. Black Spirit's Rage and add-ons add | accepted |
+| [0073](decisions/0073-dragging-a-skill-in-the-timeline.md) | The hits of a skill are changed by dragging it in the Timeline of the combo builder | proposed |
+| [0074](decisions/0074-generated-loops.md) | The generator makes loops: a switch, what is best, an opener that is in every pass, and nothing shown when none works without waits | accepted |
+| [0075](decisions/0075-changing-the-selected-skill.md) | The bar of the selected skill has its hits and Clone in place of Earlier and Later; how a skill is moved on a phone and with the keyboard | accepted |
+| [0076](decisions/0076-figures-only-a-class-sheet-has.md) | Damage that only a class sheet gives counts in the app; only the Skills page says where it is from | accepted |
+| [0077](decisions/0077-whole-pack-in-the-generator.md) | "When a monster dies" counts the whole pack: the HP of its toughest monster plus about 10%; bosses apart | accepted |
+| [0078](decisions/0078-values-from-other-sources.md) | One page, "Other sources", lists every value of the app that is not from the game's files, beside what was read, with its source | accepted |
+| [0079](decisions/0079-what-can-start-a-combo.md) | What can start a combo or follow a wait, an automatic wait of 20 frames, and skills that share their keys: the builder warns, the generator keeps to the rules | proposed |
+| [0080](decisions/0080-a-file-for-what-a-class-adds.md) | What a class's mechanic adds to a skill is in a file of its own | proposed |
+| [0081](decisions/0081-what-a-class-builds-up.md) | What a class builds up is a state, with versions of the skills that use it, also on cooldown | proposed |
 
 Template: [decisions/TEMPLATE.md](decisions/TEMPLATE.md)

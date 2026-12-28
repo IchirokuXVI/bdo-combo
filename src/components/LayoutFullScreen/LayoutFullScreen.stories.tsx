@@ -1,5 +1,6 @@
 import { expect, fn } from 'storybook/test'
 import preview from '../../../.storybook/preview'
+import '../../data/ninjaLoaded.ts'
 import { layoutPageData } from '../../data/comboPage.ts'
 import { LayoutFullScreen } from './LayoutFullScreen.tsx'
 

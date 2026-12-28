@@ -11,7 +11,6 @@ and for the parameters damage/parameters.json and damage/addon-skills.json.
     python scripts/research/dps_method.py C1 --rage --classbuff   # the two toggles
     ... --always AS,DP    up for the whole combo      --nobuffs   no damage from buffs
     ... --ap 2400 --zone event-horizon --crit 0.7
-    ... --replace         Rage's and the class buff's speed replace a skill's in place of adding to it
     ... --table           every step, as markdown
 
 The parameters (decisions 0058 and 0059). With none of these flags the stats
@@ -66,7 +65,7 @@ def addon_skill(code):
 
 class Options:
     def __init__(self, **given):
-        self.rage = self.classbuff = self.nobuffs = self.replace = False
+        self.rage = self.classbuff = self.nobuffs = False
         self.always, self.have = (), {}
         self.ap, self.zone, self.crit = None, None, CRIT_RATE
         self.stats, self.addons, self.alwayson, self.used = None, (), (), None
@@ -89,7 +88,8 @@ class Options:
             self.place = min(ZONES['zones'], key=lambda z: abs(z['recommended_ap'] - self.ap))
             self.ap = None
         self.total = self.ap if self.ap is not None else self.place['recommended_ap']
-        self.toggles = ([BUFFS['rage']['gives']] if self.rage else []) + ([BUFFS['class_buffs'][SPEC]['gives']] if self.classbuff else [])
+        self.class_gives = BUFFS['class_buffs'][SPEC]['gives'] if self.classbuff else {}
+        self.toggles = ([BUFFS['rage']['gives']] if self.rage else []) + [self.class_gives]
 
 
 def addon(up, key):
@@ -99,11 +99,14 @@ def addon(up, key):
 
 def given(up, o, key):
     """One value from every buff that is up: the highest of the skills' buffs, plus the add-on's, plus each toggle's."""
-    skill = max((e['gives'].get(key, 0) for e in EFFECTS if e['code'] in up), default=0)
-    toggles = [t.get(key, 0) for t in o.toggles]
-    if o.replace and key == 'attack_speed':
-        return max([skill] + toggles) + addon(up, key)
-    return skill + addon(up, key) + sum(toggles)
+    skill = skill_speed(up, o) if key == 'attack_speed' else max((e['gives'].get(key, 0) for e in EFFECTS if e['code'] in up), default=0)
+    return skill + addon(up, key) + sum(t.get(key, 0) for t in o.toggles)
+
+
+def skill_speed(up, o):
+    """What a skill's attack speed buff gives over the class buff's: the two do not add up, the higher counts (decision 0072)."""
+    skill = max((e['gives'].get('attack_speed', 0) for e in EFFECTS if e['code'] in up), default=0)
+    return max(0, skill - o.class_gives.get('attack_speed', 0))
 
 
 def net_ap(ap, place, shred=0):
@@ -168,8 +171,7 @@ def damage(code, up, o):
 def speed(up, o):
     """The attack speed of a use. With the new options it is rounded, since 0.13 + 0.2 + 0.17 is not exactly 0.5."""
     if o.used is not None:  # "Used" as given, and only what the combo's skills give on top: their buffs and their add-ons
-        skill = max((e['gives'].get('attack_speed', 0) for e in EFFECTS if e['code'] in up), default=0)
-        return round(o.used / 100 + skill + (0 if 'attack_speed' in o.alwayson else addon(up, 'attack_speed')), 9)
+        return round(o.used / 100 + skill_speed(up, o) + (0 if 'attack_speed' in o.alwayson else addon(up, 'attack_speed')), 9)
     if o.stats is None:
         return LEVEL + PASSIVES + given(up, o, 'attack_speed')
     return round(o.stats['attack_speed'] + CLASS_PASSIVES + given(up, o, 'attack_speed'), 9)
@@ -206,6 +208,12 @@ def entry_ok(code, prev, waited):
     return SKILLS[code].get('after_wait', False) if waited and after else prev in after or PARTS.get(prev) in after
 
 
+def worth(kind, o):
+    """Whether an add-on can be worth something: down or air attack damage only when some hits are such attacks (decision 0070, point 2)."""
+    share = {'down_damage': 'down_share', 'air_damage': 'air_share'}.get(kind)
+    return share is None or o.stats is not None and o.stats[share] > 0
+
+
 def walk(seq, o, started):
     """One pass: steps (code, start, up, wait, frames) and the reason it stops, or None.
     started: {effect: start, add-on kind: (start, seconds)}; up holds effect codes and add-on kinds."""
@@ -230,11 +238,12 @@ def walk(seq, o, started):
             now += wait
         up = {e['code'] for e in EFFECTS if e['code'] in o.always
               or e['code'] in started and now - started[e['code']] < e['seconds'] - EPS}
-        up |= {k for k in ADDONS if k in o.alwayson or k in started and now - started[k][0] < started[k][1] - EPS}
+        up |= {k for k in ADDONS if worth(k, o) and (k in o.alwayson or k in started and now - started[k][0] < started[k][1] - EPS)}
         for e in EFFECTS:
             if code in e['by']:
                 started[e['code']] = now
-        mine = addon_skill(code) if o.addons else None
+        # no time of a hit is known here: an add-on starts with the use, when the use has a hit (decision 0070, point 1)
+        mine = addon_skill(code) if o.addons and SKILLS[code]['hits'] else None
         for no, kinds in o.addons:  # the same kind from a later skill renews the time, with the seconds of that skill's tier
             if mine and mine['no'] == no:
                 for k in kinds:
@@ -360,7 +369,7 @@ def table(result):
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('combo')
-    for flag in ('loop', 'rage', 'classbuff', 'nobuffs', 'replace', 'table'):
+    for flag in ('loop', 'rage', 'classbuff', 'nobuffs', 'table'):
         ap.add_argument('--' + flag, action='store_true')
     ap.add_argument('--always', default='', type=lambda x: tuple(filter(None, x.split(','))))
     ap.add_argument('--have', default='', type=lambda x: {k: float(v) for k, v in (p.split('=') for p in x.split(',') if p)})

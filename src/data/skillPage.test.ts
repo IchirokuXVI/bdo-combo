@@ -4,11 +4,15 @@
 import { describe, expect, test } from 'vitest'
 import agentFile from '../../docs/research/agent-awakening/game-skills.json'
 import corsairFile from '../../docs/research/corsair-awakening/game-skills.json'
-import dosaFile from '../../docs/research/dosa-awakening/game-skills.json'
 import hashashinFile from '../../docs/research/hashashin-succession/game-skills.json'
 import kunoichiFile from '../../docs/research/kunoichi-awakening/game-skills.json'
 import musaFile from '../../docs/research/musa-succession/game-skills.json'
 import rangerFile from '../../docs/research/ranger-awakening/game-skills.json'
+import rangerSuccessionFile from '../../docs/research/ranger-succession/game-skills.json'
+import sorceressFile from '../../docs/research/sorceress-succession/game-skills.json'
+import strikerFile from '../../docs/research/striker-succession/game-skills.json'
+import tamerFile from '../../docs/research/tamer-awakening/game-skills.json'
+import warriorFile from '../../docs/research/warrior-succession/game-skills.json'
 import type { GameSkillsFile } from './gameSkills.ts'
 import { leftOut } from './ourChanges.ts'
 import { groupFirst, skillDetails, skillRows } from './skillPage.ts'
@@ -17,9 +21,13 @@ const agent = agentFile as unknown as GameSkillsFile
 const corsair = corsairFile as unknown as GameSkillsFile
 const hashashin = hashashinFile as unknown as GameSkillsFile
 const ranger = rangerFile as unknown as GameSkillsFile
-const dosa = dosaFile as unknown as GameSkillsFile
 const kunoichi = kunoichiFile as unknown as GameSkillsFile
 const musa = musaFile as unknown as GameSkillsFile
+const sorceress = sorceressFile as unknown as GameSkillsFile
+const rangerSuccession = rangerSuccessionFile as unknown as GameSkillsFile
+const striker = strikerFile as unknown as GameSkillsFile
+const tamer = tamerFile as unknown as GameSkillsFile
+const warrior = warriorFile as unknown as GameSkillsFile
 const HOURGLASS = '5493'
 
 describe('the list of skills', () => {
@@ -46,7 +54,8 @@ describe('a cancel into another skill', () => {
     // Piercing Tornado: from the start of piece 3, 60 × (28.1 / 1.2 + 31.2) / 30
     // = 109.2, before both hits; or from frame 12.01 of piece 4, after both:
     // + 60 × (18 / 1.2 + 9.3 / 1.35 + 10 / 2 + 2.01 / 1.2) / 30 = 166.4.
-    const tornado = skillDetails(hashashin, HOURGLASS, 0)!.into[0]
+    const { into } = skillDetails(hashashin, HOURGLASS, 0)!
+    const tornado = into.find(({ name }) => name === 'Prime: Piercing Tornado')
     expect(tornado).toMatchObject({
       name: 'Prime: Piercing Tornado',
       frame: 109,
@@ -83,11 +92,12 @@ describe('an attack the files list after the end of its piece', () => {
 
 describe('a skill whose attacks do not add up to its tooltip', () => {
   test('has its table of hits, marked as in doubt, and the damage of the tooltip', () => {
-    // Prime: Divider IV: "2905% x2, 7547% x2", 20904, and four attacks of 2905.
-    const { hits, hitsInDoubt, figures } = skillDetails(musa, '4744', 0)!
-    expect(hits.map(({ damage }) => damage)).toEqual(['2,905%', '2,905%', '2,905%', '2,905%'])
+    // Absolute: Dark Split: 1298% x1, 2596% x1 and twice 3894% x1, 11682. Its
+    // attacks are two of the first line, one of the second and one of the third.
+    const { hits, hitsInDoubt, figures } = skillDetails(sorceress, '2878', 0)!
+    expect(hits.map(({ damage }) => damage)).toEqual(['1,298%', '1,298%', '2,596%', '3,894%'])
     expect(hitsInDoubt).toBe(true)
-    expect(figures[0].value).toBe('20,904%')
+    expect(figures[0].value).toBe('11,682%')
   })
 })
 
@@ -114,24 +124,46 @@ describe('a skill with more hits in the files than its tooltip lists', () => {
   })
 })
 
+describe('a skill that a Succession passive adds hits to', () => {
+  test('has them in its damage and hits, from the best of its starts, and in its row', () => {
+    // Absolute: Deep Ground Slash (2850): 2 x 3525 = 7050. One of its starts
+    // also has the 3032 of Succession: Warrior's Spirit: 10082 in 3 hits.
+    const { figures } = skillDetails(warrior, '2850', 0)!
+    expect(figures.slice(0, 2).map(({ value }) => value)).toEqual(['10,082%', '3'])
+    const row = skillRows(warrior, () => undefined).find(({ no }) => no === '2850')!
+    expect(row.line).toMatch(/^10,082%, /)
+  })
+
+  test('has what was read beside it when a class sheet gives some of them', () => {
+    // Prime: Razor Wind IV (4193): 13 x 5211 + 26 x 953 = 92521 (decision
+    // 0076). The files give 14 of the 26: 67743 + 14 x 953 = 81085.
+    const { figures } = skillDetails(rangerSuccession, '4193', 0)!
+    expect(figures.slice(0, 2).map(({ value, read }) => [value, read])).toEqual([
+      ['92,521%', '81,085%'],
+      ['39', '27'],
+    ])
+  })
+})
+
 describe('a cancel that needs several conditions', () => {
   test('names them all', () => {
-    // Dosa Awakening, Deep Haze (8638) into Flow: Virga Shaft (8665):
-    // "kind21?(1,0,0)" and "not learned(8777)", which is Winged Kick.
-    const { into } = skillDetails(dosa, '8638', 0)!
-    expect(into.find(({ no }) => no === '8665')!.condition).toBe(
-      'Not sure: needs something we could not read, only while Winged Kick is not learned',
+    // Striker Succession, Absolute: Martial Deva (3036) into Flow: Prey Hunt
+    // (2482): "sub resource(4,30,0)", the shards the app does not count, and
+    // "not learned(5330)", which is Prime: Discharge Energy.
+    const { into } = skillDetails(striker, '3036', 0)!
+    expect(into.find(({ no }) => no === '2482')!.condition).toBe(
+      'Not sure: only while Prime: Discharge Energy is not learned, needs something we could not read',
     )
   })
 })
 
 describe('the skills a skill can be cancelled from', () => {
   test('are found from every start of the others, and from their route with the key held', () => {
-    // Sand Tornado reaches Hourglass of Death only with the key held. The
-    // other 25 do from a start (counted in the file).
-    const { from, fromSkills } = skillDetails(hashashin, HOURGLASS, 0)!
-    expect(fromSkills).toBe(26)
-    expect(from.filter(({ name }) => name === 'Sand Tornado').map((one) => one.from)).toEqual([
+    // Prime: Divider IV reaches Arrow Grapple III only with the key held. The
+    // other 10 do from a start (counted in the file).
+    const { from, fromSkills } = skillDetails(musa, '1454', 0)!
+    expect(fromSkills).toBe(11)
+    expect(from.filter(({ name }) => name === 'Prime: Divider IV').map((one) => one.from)).toEqual([
       'Key held',
     ])
   })
@@ -139,9 +171,21 @@ describe('the skills a skill can be cancelled from', () => {
 
 describe('a skill with more attacks in the files than hits on one enemy', () => {
   test('has no count of the hits landed and no table of hits', () => {
-    // Absolute: Descending Current: 3 hits in its tooltip, more attacks in the files.
+    // Absolute: Descending Current: 5 hits by our own value, more attacks in the files.
     const { hits, into } = skillDetails(ranger, '2866', 0, 'held')!
     expect(hits).toEqual([])
     expect(new Set(into.map(({ landed }) => landed))).toEqual(new Set(['None', 'All']))
+  })
+})
+
+describe('a skill that its class adds hits to', () => {
+  test('counts them in its figures as the combo builder does, beside what was read, with their source', () => {
+    // Tamer Awakening, Allround Spinner (1921): 6 x 5309 = 31854, and 5 hits of Heuklang at 933%: 36519.
+    const { figures, changes } = skillDetails(tamer, '1921', 0)!
+    expect(figures.slice(0, 2)).toMatchObject([
+      { value: '36,519%', read: '31,854%' },
+      { value: '11', read: '6' },
+    ])
+    expect(changes).toMatchObject([{ title: 'Added by us: Heuklang', ours: '5 hits of 933%' }])
   })
 })

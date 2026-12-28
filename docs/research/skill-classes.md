@@ -63,9 +63,9 @@ limits is taken as not Awakening without a page (`unverified`).
 | Kept | 7,550 |
 | Of several classes | 368 |
 | Succession | 1,006 |
-| Skill pages kept | 942 |
-| Awakening | 1,122: 33 (Lahn, Maegu) to 54 (Drakania) in each of the 26 classes with an Awakening, none of several classes, none in the six classes without one |
-| Neither | 5,422, of which 556 `Absolute:` |
+| Skill pages kept | 4,267 (942 when the counts of 2026-12-20 were made) |
+| Awakening | 1,125 (1,122 with 942 pages): 33 (Lahn, Maegu) to 54 (Drakania) in each of the 26 classes with an Awakening, none of several classes, none in the six classes without one |
+| Neither | 5,419, of which 556 `Absolute:` |
 
 ## Versions of a skill
 
@@ -76,15 +76,23 @@ as `top` and `base` (`research-data-files.md`).
 
 | Field | Rule | Example |
 |---|---|---|
-| `top` | on a lower rank: the highest rank of the same skill (same name without the rank number, same classes). The highest rank has the largest numeral | 4702 and 4703, Prime: Black Moonlight I and II, have `top` 4704, Prime: Black Moonlight III |
+| `top` | on a lower rank: the highest rank of the same skill (same name without the rank number, same classes). The highest rank has the largest numeral. A skill of the game-file data is never a lower rank: that data has each skill once, at its last rank (2026-12-26) | 4702 and 4703, Prime: Black Moonlight I and II, have `top` 4704, Prime: Black Moonlight III |
 | `base` | on the highest rank of a `Prime:`, `Succession:` or `Absolute:` skill: the highest ranks of the skills it is a version of. A base has none of those prefixes nor `Black Spirit:`, shares a class, and its name without the rank is the version's name without prefix and rank, or ends with `: ` and that name | 3121 Absolute: Black Moonlight and 4704 have `base` [1658], Ninjutsu: Black Moonlight V |
 
 | Count | Value |
 |---|---|
-| Lower ranks (`top`) | 3,948 |
-| Highest ranks | 3,602, of which 1,076 versions |
-| Versions with a base | 930; 158 of them with two or more (one for each class, or a base of each spec) |
+| Lower ranks (`top`) | 3,937 |
+| Highest ranks | 3,613, of which 1,077 versions |
+| Versions with a base | 931; 159 of them with two or more (one for each class, or a base of each spec) |
 | Versions whose base is an Awakening skill | 49: 47 `Prime:`, 2 `Absolute:` (Warrior's Prime: Solar Flare, whose base Solar Flare IV is Awakening by its page) |
+
+Two skills of one name and class are not two ranks of one skill. Until
+2026-12-26 one of the two got the other as its `top`, and the app left it out:
+7 skills with damage of Drakania Awakening (6992, 6996, 6999, 7002, 7008,
+7013, 7036: one form of the halberd), 11 of Wukong (9522, 9536, 9540, 9544,
+9553, 9557, 9561, 9568, 9608, 9611, 9614) and 3301 Absolute: Pendulum Kick of
+Lahn Awakening. No other class had it on a skill with damage (`computed`: the
+skills of each `game-skills.json` against the app's list).
 
 Versions with no base, by class (`Prime:` or `Succession:` / `Absolute:`),
 of the versions each class has. With no base, the builder lists such a
