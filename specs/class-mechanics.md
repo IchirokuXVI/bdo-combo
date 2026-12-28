@@ -125,6 +125,7 @@ Dosa Succession alone.
 | N19 | a cooldown that another skill shortens by some seconds, or ends | Wizard S, Deadeye | |
 | N20 | **built**: a skill entered at a later attack. The skill before decides it, by the way the game's files give (`start` in [`dps-method.md`](dps-method.md), "Both ways of a skill") | Tamer S, Sorceress S, Mystic S | |
 | N21 | **built**: a skill used a second time in a row at its full damage, before its cooldown counts; only the use after that is one on cooldown (N4) | Berserker S (5438). Tamer A (2555) only if a test shows it | a few classes: `class_second_attacks.py` lists them as AGAIN |
+| N22 | **built** (`proposed`, 2026-12-28): a cooldown that starts with a later skill: the last arrow of a skill that loads several | Maehwa S | unknown |
 
 **What the app can count today**, and which class waits for what, is in
 [class-mechanics-app.md](../docs/research/class-mechanics-app.md). Known shares of damage on cooldown are in
@@ -871,7 +872,8 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/sorceress-awa
 | Shards | the counter of [Sorceress Succession](#sorceress-succession): 10 for a shard, 4 at most |
 | 1796 Grim Reaper's Judgment | takes a shard for one more charge, 10 607% x3 |
 | 1804 Violation, 1806 Flow: Requiem | take one too: one more spin, a stronger attack |
-| 1801 Flow: Cry of Darkness | one hit for each of the 3 blades of 1800 |
+| 1800 Blade of Darkness | leaves 3 blades for 6 s, which hit one enemy 4 times, 928% each. None of the 4 when 1801 comes straight after (measured 2026-12-28) |
+| 1801 Flow: Cry of Darkness | makes the 3 blades explode, 2 hits of 1398% each: 8 388%. Without them it does nothing |
 | Grim Reaper (1792) | the class buff, 30 s: AP +45 |
 
 **Simplification**
@@ -881,13 +883,13 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/sorceress-awa
 | A shard is always there for 1796 and 1804 | nearly every hit gives fragments, and a pass has 2 or 3 skills that spend |
 | 1801 only comes after 1800, with its 3 blades | nothing else uses them |
 
-**Data to add**: the extra charge of 1796, the extra spin of 1804 (38 262% by the sheet, S71), the damage of 1801.
+**Data to add**: the extra charge of 1796, the extra spin of 1804 (38 262% by the sheet, S71).
 
 **At the start**: 4 shards.
 
-**Needs**: N11; N14 for 1801 and 1806.
+**Needs**: N11; N14 for 1806.
 
-**Check**: 1796 with its charge: 18 040 + 3 x 10 607 = 49 861%, its tooltip.
+**Check**: 1796 with its charge: 18 040 + 3 x 10 607 = 49 861%, its tooltip. 1800 then 1801: 2 x 5187 + 6 x 1398 = 18 762%.
 
 ## Maegu Awakening
 
@@ -1409,15 +1411,18 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/maehwa-succes
 | Red Blade | the third petal starts it, 30 s; 4687 and 4177 start its time again |
 | With it | Prime: Carver, Divider, Decapitation, Red Moon and Blooming do their second set of attacks, and Blooming is much faster |
 
+| Arrows | 3183 Absolute: Stub Arrow loads three and fires a charged shot of its own, 2 × 3194%. Each 4244 Prime: Charged Stub Arrow uses one, for the same damage. 3183 loads again only when none is left, 14 s after the last (measured 2026-12-28) |
+
 **Simplification**: Red Blade is always on: a buff of 30 s that its skills renew (the owner, 2026-12-26). Only the second set of attacks counts. Tiger Blade (150 s) and Blade of Maehwa (180 s) are left out.
 
 **Data**: added 2026-12-28: damage and time of the second set. The time matters as much: 4674 ends about 55 frames sooner.
 
-**At the start**: Red Blade is on: two dashes and S+LMB before the fight (S142, a player).
+**At the start**: Red Blade is on: two dashes and S+LMB before the fight (S142, a player). No arrow is on the bow (`proposed`).
 
-**Needs**: N4, N7, N11.
+**Needs**: N3, N4, N7, N11, N22.
 
-**Check**: 4687 once in 30 s keeps it on: no pass of a combo is longer than 14 s here.
+**Check**: 4687 once in 30 s keeps it on: no pass of a combo is longer than 14 s here. `3183 4244 4244 4244` is 4 × 6388 = 25 552%, a fourth 4244 is refused, and after a wait 3183
+comes 14 s after the last 4244.
 
 ## Ranger Succession
 

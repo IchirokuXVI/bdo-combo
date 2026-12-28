@@ -78,7 +78,7 @@ One player only. Searched: "musa succession pve combo 2026", GottzBDO, Qube Corn
 **A**: 3165 Absolute: Blind Thrust, 4755 Prime: Gale III, 4758 Prime: Blooming, 4744 Prime: Divider IV, 4758 Prime: Blooming, 424 Mountain Divide, 4759 Prime: Blind Slash, 4752 Prime: Rising Storm IV, 4756 Prime: Carver, 4758 Prime: Blooming, 4748 Prime: Dragon Bite IV, 4758 Prime: Blooming, 4765 Prime: Backstep Slash III, 4752 Prime: Rising Storm IV.
 The player wrote keys; the numbers are ours, from the keys of `game-skills.json`. Which skill SPACE and Shift+F are is `unverified` (3165 and 424 taken).
 
-**Ours**, the best of the generator at 16 s, "Most damage", default Parameters: 4744 Prime: Divider IV, 4752 Prime: Rising Storm IV, 4756 Prime: Carver, 4758 Prime: Blooming, 4755 Prime: Gale III, 4762 Prime: Cyclone Slash III, 3165 Absolute: Blind Thrust, 3153 Absolute: Slice, 4748 Prime: Dragon Bite IV, 4759 Prime: Blind Slash, 6122 Elvia: Immovable Path, 2817 Pouncing Dragon, 4028 Gale Slash, 4744 Prime: Divider IV, 4757 Prime: Retaliation, 424 Mountain Divide, 4029 Storm Slash, 2818 Quick Shot, 4756 Prime: Carver, 4752 Prime: Rising Storm IV, 4748 Prime: Dragon Bite IV, 3165 Absolute: Blind Thrust, 3166 Absolute: Nemesis Slash, 4759 Prime: Blind Slash, 4744 Prime: Divider IV, 4767 Prime: Crust Crusher, 4755 Prime: Gale III, 4762 Prime: Cyclone Slash III, 4758 Prime: Blooming, 4765 Prime: Backstep Slash III, 1454 Arrow Grapple III, 3153 Absolute: Slice, 2817 Pouncing Dragon, 4744 Prime: Divider IV, 4748 Prime: Dragon Bite IV, 4756 Prime: Carver, 3165 Absolute: Blind Thrust, 4752 Prime: Rising Storm IV. 15.72 s, 1 259 891% damage, 80 134 %/s (the same steps scored again on 2026-12-27).
+**Ours**, the best of the generator at 16 s, "Most damage", default Parameters: 4756 Prime: Carver, 4758 Prime: Blooming, 4756 Prime: Carver, 4758 Prime: Blooming, 4755 Prime: Gale III, 4762 Prime: Cyclone Slash III, 4758 Prime: Blooming, 4752 Prime: Rising Storm IV, 424 Mountain Divide, 4029 Storm Slash, 4758 Prime: Blooming, 4756 Prime: Carver, 3165 Absolute: Blind Thrust, 4758 Prime: Blooming, 4756 Prime: Carver, 4748 Prime: Dragon Bite IV, 4755 Prime: Gale III, 4762 Prime: Cyclone Slash III, 4759 Prime: Blind Slash, 4758 Prime: Blooming, 4756 Prime: Carver, 4755 Prime: Gale III, 4744 Prime: Divider IV, 4755 Prime: Gale III, 4762 Prime: Cyclone Slash III, 4756 Prime: Carver, 4748 Prime: Dragon Bite IV, 4755 Prime: Gale III, 4762 Prime: Cyclone Slash III, 4758 Prime: Blooming, 4755 Prime: Gale III, 4762 Prime: Cyclone Slash III, 4758 Prime: Blooming, 4752 Prime: Rising Storm IV, 424 Mountain Divide, 4759 Prime: Blind Slash, 4758 Prime: Blooming, 4756 Prime: Carver, 4758 Prime: Blooming, 4756 Prime: Carver, 4748 Prime: Dragon Bite IV, 4755 Prime: Gale III, 4762 Prime: Cyclone Slash III, 2817 Pouncing Dragon. 15.34 s, 1 431 095% damage, 93 313 %/s (made again on 2026-12-28, without Elvia skills, decision 0083).
 
 ## Differences
 
@@ -95,12 +95,12 @@ Skills whose largest use in the app is below the sum of their tooltip:
 | skill | tooltip, % | app at most, % | why |
 |---|---|---|---|
 | 4756 Prime: Carver | 12 120 | 6 060 | `not known`: the tooltip adds up lines that may not come in one use; not looked at further |
-| 3230 Absolute: Charged Stub Arrow | 4 710 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
+| 3230 Absolute: Charged Stub Arrow | 4 710 | 4 710 | counted in full since 2026-12-28, only out of Stub Arrow |
 | 4748 Prime: Dragon Bite IV | 12 090 | 6 106 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 3164 Absolute: Dragon Claw | 10 452 | 3 852 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 4757 Prime: Retaliation | 15 772 | 7 886 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 | 3153 Absolute: Slice | 10 335 | 2 385 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
-| 1451 Ultimate: Nemesis Slash | 13 104 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
+| 1451 Ultimate: Nemesis Slash | 13 104 | 9 360 | right: its 3 attacks of 3120%, right after Nemesis Slash, confirmed in the game (the owner, 2026-12-28). The tooltip's 1248% x3 is for the rank before |
 
 ## Second look, 2026-12-27
 

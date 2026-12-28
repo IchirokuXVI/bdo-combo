@@ -160,9 +160,10 @@ describe('a cancel that needs several conditions', () => {
 describe('the skills a skill can be cancelled from', () => {
   test('are found from every start of the others, and from their route with the key held', () => {
     // Prime: Divider IV reaches Arrow Grapple III only with the key held. The
-    // other 10 do from a start (counted in the file).
+    // other 11 do from a start (counted in the file): Absolute: Charged Stub
+    // Arrow too, since its shot was read.
     const { from, fromSkills } = skillDetails(musa, '1454', 0)!
-    expect(fromSkills).toBe(11)
+    expect(fromSkills).toBe(12)
     expect(from.filter(({ name }) => name === 'Prime: Divider IV').map((one) => one.from)).toEqual([
       'Key held',
     ])

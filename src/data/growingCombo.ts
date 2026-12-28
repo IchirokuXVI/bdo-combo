@@ -188,7 +188,7 @@ function remembering(source: MethodSource): MethodSource {
 }
 
 const NONE: ReadonlyMap<string, number> = new Map()
-const NOTHING_SOONER: readonly (readonly [skill: string, seconds: number])[] = []
+const NOTHING_SOONER: readonly (readonly [skill: string, seconds: number | undefined])[] = []
 
 /** A combo made by `add`. `lastUse` and what a loop needs are made when they are asked for: most combos of a search are dropped before. */
 class Added implements Grown {
@@ -216,10 +216,10 @@ class Added implements Grown {
   private readonly again: boolean
   /** It never holds up the next pass of a loop, as it can be used on cooldown for as much. */
   private readonly free: boolean
-  /** The cooldowns that end sooner by this use: the name each is kept under, and by how many seconds. */
-  private readonly sooner: readonly (readonly [key: string, seconds: number])[]
+  /** The cooldowns that end sooner by this use: the name each is kept under, and by how many seconds; none: it starts again. */
+  private readonly sooner: readonly (readonly [key: string, seconds: number | undefined])[]
   private readonly cooldownOf: (key: string) => number | undefined
-  /** A cooldown of the combo has ended sooner than its use says. */
+  /** A cooldown of the combo ends at another time than its use says. */
   private readonly moved: boolean
   private uses: Map<string, number> | undefined
   private firsts: ReadonlyMap<string, number> | undefined
@@ -269,7 +269,7 @@ class Added implements Grown {
     if (!this.again) uses.set(this.key, this.start)
     for (const [key, seconds] of this.sooner) {
       const used = uses.get(key)
-      if (used !== undefined) uses.set(key, used - seconds)
+      if (used !== undefined) uses.set(key, seconds === undefined ? this.start : used - seconds)
     }
     return (this.uses = uses)
   }
@@ -287,7 +287,7 @@ class Added implements Grown {
     let seconds = 0
     if (!this.moved) return seconds
     for (let one = this.parent; one instanceof Added && one.moved; one = one.parent) {
-      for (const [key, off] of one.sooner) if (key === this.key) seconds += off
+      for (const [key, off = 0] of one.sooner) if (key === this.key) seconds += off
     }
     return seconds
   }

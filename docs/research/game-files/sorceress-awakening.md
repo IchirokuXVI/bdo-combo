@@ -13,12 +13,12 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 |---|---|
 | active skills | 71 |
 | with damage | 49 |
-| hits explained | 48 |
-| hits not explained | 1 |
+| hits explained | 49 |
+| hits not explained | 0 |
 | with ways into other skills | 48 |
-| starts | 68 |
-| pairs "start of A into B" with a way in | 1634 |
-| of them only with a condition that could not be judged | 83 |
+| starts | 69 |
+| pairs "start of A into B" with a way in | 1655 |
+| of them only with a condition that could not be judged | 85 |
 
 ## Checks
 
@@ -30,9 +30,9 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 637 the same; 4 only in the game, 4 only in ours |
 | key lines | 236 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 47 in both; 1 only here, 18 only in ours |
-| hits against the tooltip | 33 same; 7 same, with a key held or pressed; 3 same, with every max used; 2 same, line by line; 1 within the tooltip's max, by its summon; 1 within the tooltip's max; 1 no attack found; 1 same, line by line, over all its pieces |
+| hits against the tooltip | 34 same; 7 same, with a key held or pressed; 3 same, with every max used; 2 same, line by line; 1 within the tooltip's max, by its summon; 1 within the tooltip's max; 1 same, line by line, over all its pieces |
 | the time rule against the lengths stored in the class's file | 4419 of 4423 directly, 4 more when counted in steps of 1/100 s; 40 with slow motion left out |
-| ways into a skill, on foot, with a condition that has no name | 9548 of 141024: kind 21 4065, word 60 3661, word 82 1512, word 216 309, word 246 1 |
+| ways into a skill, on foot, with a condition that has no name | 5483 of 141024: word 60 3661, word 82 1512, word 216 309, word 246 1 |
 
 ## Differences
 
@@ -57,11 +57,10 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 1418 | Rushing Crow II | damage only in ours | | replaced here by 2887 Absolute: Rushing Crow |
 | 1432 | Absolute Darkness III | damage only in ours | | replaced here by 2888 Absolute: Absolute Darkness |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
-| 1801 | Flow: Cry of Darkness | hits | tooltip 1398% x2; found 1398%: none | **unexplained** |
 
 Left out of the table: 4 lines that differ by an "x" the website dropped.
 
-Conditions that could not be judged, by the pairs that need them: `not learned(379)` 42; `summons out(60126,2,0)` 21; `guard gauge(2,100,0)` 20.
+Conditions that could not be judged, by the pairs that need them: `not learned(379)` 42; `summons out(60126,2,0)` 22; `guard gauge(2,100,0)` 21.
 
 ## Left out
 
@@ -73,10 +72,6 @@ Conditions that could not be judged, by the pairs that need them: `not learned(3
 - 2: a core: one is chosen, and none is taken as chosen
 
 Rage skills ("Black Spirit: ..."), not in this data: 3500 Black Spirit: Bloody Calamity, 3501 Black Spirit: Absolute: Bloody Calamity, 3503 Black Spirit: Cartian's Nightmare I.
-
-## Notes
-
-- Flow: Cry of Darkness makes the summoned Blades of Darkness explode (1398% x2 for each). Those attacks are not found: neither in the class's file nor under a summon.
 
 ## Skills with damage
 
@@ -97,12 +92,12 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 1782 | Turn-back Slash III | 5 | 2032% x2, 5082% x2 | same | 142, 106 |
 | 1783 | Cartian's Protection | 6 | 2006% x2 | same | 246 |
 | 1784 | Flow: Vile Plan | 5 | 2432% x2, 4863% x2 | same | 125, 156 |
-| 1788 | Dead Hunt IV | 6 | 2561% x2, 2561% x2, 2561% x1, 2561% x2 | same, with a key held or pressed | 176, 169 |
+| 1788 | Dead Hunt IV | 6 | 2561% x2, 2561% x2, 2561% x1, 2561% x2 | same, with a key held or pressed | 176, 169, 188 |
 | 1789 | Soul Harvest | 5 | 3602% x2, 4829% x2 | same | 150, 153 |
 | 1791 | Wings of the Crow | 4 | 3767% x2 | same | 111 |
 | 1796 | Grim Reaper's Judgment IV | 8 | 9020% x2, 10607% x3 | same, line by line | 268 |
 | 1800 | Blade of Darkness | 8 | 5187% x2, 928% x12 | within the tooltip's max | 227, 177 |
-| 1801 | Flow: Cry of Darkness | 2 | 1398% x2 | no attack found | 170 |
+| 1801 | Flow: Cry of Darkness | 2 | 1398% x6 | same | 170 |
 | 1804 | Violation III | 6 | 3644% x4, 4555% x2 | same | 214, 187 |
 | 1805 | Nightmare | 20 | 553% x2 | same, with a key held or pressed | 397 |
 | 1810 | Cartian's Nightmare IV | 15 | 5074% x7, 5074% x7 | same, with a key held or pressed | 313 |

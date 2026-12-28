@@ -267,7 +267,7 @@ def time_to(piece, frame, speed=0.0, stops=False, lands=False):
 WORDS = {
     1: "end", 2: "upper end", 8: "hit connected", 10: "blocked", 22: "A", 23: "D", 24: "Q", 25: "W", 26: "E",
     27: "R", 28: "autorun", 29: "S", 30: "F", 31: "Z", 32: "X", 33: "C", 34: "V", 36: "Tab", 37: "Shift", 39: "Space", 40: "LMB", 41: "RMB",
-    7: "action failed", 45: "A twice", 46: "D twice", 48: "W twice", 52: "S twice", 69: "Q pressed", 71: "E pressed",
+    7: "action failed", 11: "enemy caught", 13: "nobody caught", 16: "nobody held", 241: "enemy to go to", 45: "A twice", 46: "D twice", 48: "W twice", 52: "S twice", 69: "Q pressed", 71: "E pressed",
     83: "Space pressed", 84: "LMB pressed", 85: "RMB pressed",
     89: "not A", 90: "not D", 91: "not Q", 92: "not W", 93: "not E", 96: "not S", 97: "not F", 98: "not Z", 99: "not X", 100: "not C", 104: "not Shift",
     106: "not Space", 107: "not LMB", 108: "not RMB", 112: "low wall", 114: "mid wall", 116: "air", 117: "ground",
@@ -322,6 +322,7 @@ def transitions(piece):
 
 
 BASIC = {}  # {piece name: skill numbers} of basic attacks, whose ways in name no skill: a script fills it first
+TAKES = {}  # {piece name: the piece a tap of the key leaves it for, before its end}: a script fills it first, by hand
 PRESSED = {}  # {piece name: skill} of a skill that is a key pressed during another one, which its ways in name instead: the same
 
 
@@ -373,9 +374,12 @@ def own_next(piece):
 
 
 def on_landing(piece):
-    """The piece that follows once the character is back on the ground, or None."""
+    """The piece that follows once the character is back on the ground, or None. The way may ask for a rank of the skill (Absolute: Ground Thrust)."""
     for _, t in piece.own_transitions():
         for short, wide in t[2]:
+            asked = [c for c in wide if c[0] == 17]
+            if asked and all(_met(c, None) for c in asked):
+                wide = [c for c in wide if c[0] != 17]
             if set(short) <= {1, 117} and (117 in short and not wide or wide and all(unpack(c)[:2] == (111, 5) for c in wide)):  # height at most
                 return t[0]
     return None
@@ -406,11 +410,42 @@ def route(chart, name, limit=12):
         piece = chart.by_name[name][0]
         if any(p is piece for p in out):
             break
+        if name in TAKES:
+            left = copy.copy(piece)
+            left.left = min(a for a, _, target, _, _ in transitions(piece) if target == TAKES[name])
+            out.append(left)
+            name = TAKES[name]
+            continue
         out.append(piece)
         if is_wait(name):  # the waiting pose: any skill can start from it
             break
-        name = leaves_on_hit(piece) or goes_on(piece)
+        name = follows(piece)
     return out
+
+
+def follows(piece):
+    """The piece that follows when nothing is pressed. One enemy is in reach, and a grab catches nobody.
+
+    A skill that goes from enemy to enemy (Wolf's Hunger) does all its attacks on that one (the owner, from the game, 2026-12-28)."""
+    if after := goes_to_enemy(piece):
+        return after
+    return leaves_on_hit(piece) or (missed[0] if (missed := misses(piece)) else uses_at_end(piece) or goes_on(piece))
+
+
+def uses_at_end(piece):
+    """The piece that a first piece goes on to by using a skill the character has, or None. That of Soul Raid (Lahn) has no other
+    way at its end. That of Hellfire (Wizard) waits otherwise, but uses the skill with the awakening weapon on (13)."""
+    after = goes_on(piece)
+    if after and not is_wait(after):
+        return None
+    asked = ({13, 25},) if after else ({25}, {13, 25})
+    return next((t[0] for _, t in piece.own_transitions() if t[0] in piece.chart.by_name and any(
+        s[0] == [1] and {c[0] for c in s[1]} in asked and all(c[0] == 13 or unpack(c)[1] in PLAYER["has"] for c in s[1]) for s in t[2])), None)
+
+
+def goes_to_enemy(piece):
+    """The piece that follows when there is an enemy to go to, or None."""
+    return next((t[0] for _, t in piece.own_transitions() if t[0] in piece.chart.by_name and any(241 in s[0] and set(s[0]) <= {1, 241} for s in t[2])), None)
 
 
 def leaves_on_hit(piece):
@@ -418,6 +453,23 @@ def leaves_on_hit(piece):
     for _, t in piece.own_transitions():
         if any(s[0] == [8] and not s[1] for s in t[2]):
             return t[0]
+    return None
+
+
+@functools.cache
+def misses(piece):
+    """(the piece that follows a grab that caught nobody, the frame it is left at or None for its end), or None.
+
+    A grab asks its catch for "enemy caught", and has a way of its own for "nobody caught". A monster is never caught (the owner,
+    from the game, 2026-12-28), so the damage on a caught enemy never counts. A piece that only has
+    the second way holds an enemy caught before."""
+    if not any(11 in s[0] for _, t in piece.own_transitions() for s in t[2]):
+        return None
+    for _, t in piece.own_transitions():
+        for s in t[2]:
+            first, _, (short, wide) = window(s)
+            if t[0] in piece.chart.by_name and set(short) & {13, 16} and set(short) <= {1, 13, 16, 117} and all(unpack(c)[:2] == (111, 5) for c in wide):
+                return t[0], None if 1 in short else max(first, piece.start)
     return None
 
 
@@ -430,6 +482,8 @@ def last_frame(piece):
         first = [h["frame"] for h in hits(piece) if h["flags"] & 512]
         if first:
             return min(first)
+    elif (missed := misses(piece)) and missed[1] is not None:
+        return missed[1]
     if piece.end > piece.start:
         return piece.end
     low, high = piece.start, piece.start + 2000.0
@@ -437,6 +491,14 @@ def last_frame(piece):
         middle = (low + high) / 2
         low, high = (middle, high) if time_to(piece, middle) < piece.length * 2 else (low, middle)
     return high
+
+
+ORDERED = {}  # {piece: attacks} its order sets off: those of what another skill has called. A script fills it before it asks for hits
+
+
+def orders(piece):
+    """The frames at which a piece sends what is called to the target."""
+    return [at for _, at, kind, _, fields, _ in piece.events() if kind == 0x14 and fields and fields[0] == "HandleTakeTarget"]
 
 
 @functools.cache
@@ -461,6 +523,8 @@ def hits(piece):
             "flags": u32(first), "stop": hit_stop(fields), "slots": [b for b in last[10:20] if b != 0xFF],
             "pvp": [b for b in last[21:31] if b != 0xFF], "sets": sets, "asks": sets, "function": function,
         })
+    if piece.name in ORDERED:
+        out += [{**h, "frame": at} for at in orders(piece) for h in ORDERED[piece.name]]
     return out
 
 
@@ -626,17 +690,25 @@ def given(h):
     return [(True, number) if b["effect_type"] != 16 else (False, b["param_1"]) for number, b in buffs if b]
 
 
+EMPTIED = -99  # what an event takes from the class's counter to empty it
+
+
 def change_variables(state, piece, own, until=None):
     """The game's variables and the player's buffs after a piece, or up to a frame of it: {name: value} and
     {("buff", number): 1}. Event 0x1C holds the name of a variable, a number and what to do with it: 0 set,
     1 add, 2 take away. One the state does not hold is 0. A buff replaces others of its group; how long it
-    lasts is not looked at."""
+    lasts is not looked at. Event 0x58 adds a signed number to the class's counter: "counter" is in the state once a piece has
+    emptied it, so only a skill that counts its own shots is read so (Ultimate: Blasting Gust)."""
     state = dict(state)
     for _, at, kind, sets, fields, _ in piece.events():
         PLAYER["variables"] = state
         if kind == 0x1C and at >= piece.start and (until is None or at <= until) and open_for(sets, own):
             number, how = u32(fields[1]), fields[1][4]
             state[fields[0]] = number if not how else state.get(fields[0], 0) + (number if how == 1 else -number)
+        if kind == 0x58 and at >= piece.start and (until is None or at <= until) and not gated(sets):
+            number = struct.unpack_from("<i", fields[0])[0]
+            if number <= EMPTIED or "counter" in state:
+                state["counter"] = max(0, state.get("counter", 0) + number)
     for h in hits(piece):
         if h["flags"] == 1 and h["frame"] >= piece.start and (until is None or h["frame"] <= until):
             PLAYER["variables"] = state
@@ -651,6 +723,14 @@ def change_variables(state, piece, own, until=None):
 COMPARE = (operator.eq, operator.ne, operator.gt, operator.lt, operator.ge, operator.le)
 
 
+AFTER = {}  # {skill the game starts by itself: the skills it comes out of} (Ultimate: Nemesis Slash): a script fills it
+
+
+def follows_by_itself(number, own):
+    """Does a skill of `own` come out of this one with no key? The use of this one then still goes on, so what asks for it is met."""
+    return own is not None and number in PLAYER["has"] and any(number in AFTER.get(n, ()) for n in (own if isinstance(own, (set, frozenset)) else (own,)))
+
+
 def _met(condition, own):
     """Is one condition of an event true? Kinds that are not known count as not met."""
     kind = condition[0]
@@ -662,9 +742,9 @@ def _met(condition, own):
     if kind in (17, 18, 19, 20):
         number = op  # these four hold the skill number first
         if kind == 18:
-            return is_own(number, own) or number in LEARNED
+            return is_own(number, own) or number in LEARNED or follows_by_itself(number, own)
         if kind == 20:
-            return not is_own(number, own) and number not in LEARNED
+            return not is_own(number, own) and number not in LEARNED and not follows_by_itself(number, own)
         if PLAYER["knows"] is None:
             return kind == 17
         return (number in PLAYER["knows"]) == (kind == 17)

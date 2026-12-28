@@ -18,7 +18,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | with ways into other skills | 39 |
 | starts | 101 |
 | pairs "start of A into B" with a way in | 2974 |
-| of them only with a condition that could not be judged | 98 |
+| of them only with a condition that could not be judged | 0 |
 
 ## Checks
 
@@ -32,7 +32,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | skills with damage | 36 in both; 1 only here, 14 only in ours |
 | hits against the tooltip | 28 same; 6 same, with every max used; 5 same, with a key held or pressed; 1 within the tooltip's max |
 | the time rule against the lengths stored in the class's file | 4353 of 4357 directly, 4 more when counted in steps of 1/100 s; 34 with slow motion left out |
-| ways into a skill, on foot, with a condition that has no name | 5578 of 42881: kind 21 5494, word 216 59, word 78 25 |
+| ways into a skill, on foot, with a condition that has no name | 84 of 42881: word 216 59, word 78 25 |
 
 ## Differences
 
@@ -53,8 +53,6 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 8070 | Potential Energy V | damage only in ours | | replaced here by 8071 Absolute: Potential Energy |
 | 8076 | Hammer Throw III | damage only in ours | | replaced here by 8077 Absolute: Hammer Throw |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
-
-Conditions that could not be judged, by the pairs that need them: `kind21?(1,0,0)` 98.
 
 Leaps, taken to land on level ground: 8027 Absolute: One Small Step, 8056 Flow: Gravity Storm, 8057 Flow: Repulsion, 8168 One Giant Leap III, 8214 Flow: Gold Continuum.
 
@@ -103,7 +101,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 8162 | Hammer Spin IV | 10 | 6193% x2, 6193% x2, 8663% x2 | same | 307, 295, 307, 295, 307 |
 | 8165 | Hammerfall III | 11 | 5922% x2, 5922% x2, 9333% x2 | same | 308, 293, 308, 293, 308 |
 | 8168 | One Giant Leap III | 8 | 9649% x2 | same | 338, 338, 322 |
-| 8169 | Gravity's Grip | 15 | 1886% x2 | same, with a key held or pressed | 274, 274 |
+| 8169 | Gravity's Grip | 15 | 1886% x2 | same, with a key held or pressed | 254, 254 |
 | 8174 | Flow: Golden Blockade V | 0 | 9767% x2 | same | 186 |
 | 8179 | Flow: Golden Thorns V | 0 | 9115% x2 | same, with a key held or pressed | 157 |
 | 8184 | Flow: Golden Wave V | 8 | 8234% x2, 8234% x2 | same | 374 |

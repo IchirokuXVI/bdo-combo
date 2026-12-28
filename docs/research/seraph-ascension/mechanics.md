@@ -96,7 +96,7 @@ Skills whose largest use in the app is below the sum of their tooltip:
 
 | skill | tooltip, % | app at most, % | why |
 |---|---|---|---|
-| 9679 Gallows Grip | 6 840 | 0 | `our data`: no attack was read |
+| 9679 Gallows Grip | 6 840 | 0 | `mechanic`: a grab. Its damage comes only on a caught enemy, and a monster is never caught (the owner, 2026-12-28; decision 0082) |
 | 9676 Absolute: Goyen's Greatsword Arts | 7 976 | 1 994 | `variant`: basic attacks |
 | 9829 Purga: Bursting Rancor IV | 81 268 | 45 012 | `mechanic`: a charge, and in Purgatum only |
 | 9800 Purga: Enslar's Greatsword Arts III | 35 856 | 26 892 | `variant`: basic attacks |

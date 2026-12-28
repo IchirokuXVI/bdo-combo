@@ -16,9 +16,9 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | hits explained | 50 |
 | hits not explained | 0 |
 | with ways into other skills | 49 |
-| starts | 108 |
-| pairs "start of A into B" with a way in | 3338 |
-| of them only with a condition that could not be judged | 39 |
+| starts | 112 |
+| pairs "start of A into B" with a way in | 3468 |
+| of them only with a condition that could not be judged | 41 |
 
 ## Checks
 
@@ -32,7 +32,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | skills with damage | 43 in both; 1 only here, 16 only in ours |
 | hits against the tooltip | 27 same; 7 same, with every max used; 7 same, with a key held or pressed; 2 same, line by line, over all its pieces; 2 within the tooltip's max; 1 each tooltip line alone, over all its pieces; 1 same, line by line, over all its versions; 1 same, line by line, on one enemy; 1 same, line by line; 1 within the tooltip's max, by its summon |
 | the time rule against the lengths stored in the class's file | 4178 of 4182 directly, 4 more when counted in steps of 1/100 s; 58 with slow motion left out |
-| ways into a skill, on foot, with a condition that has no name | 9 of 80501: kind 21 5, word 75 4 |
+| ways into a skill, on foot, with a condition that has no name | 4 of 80501: word 75 4 |
 
 ## Differences
 
@@ -56,7 +56,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 3452 | Storm of Light V | damage only in ours | | replaced here by 3453 Absolute: Storm of Light |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
 
-Conditions that could not be judged, by the pairs that need them: `not learned(3404)` 39.
+Conditions that could not be judged, by the pairs that need them: `not learned(3404)` 41.
 
 ## Left out
 
@@ -101,10 +101,10 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 3453 | Absolute: Storm of Light | 60 | 3878% x2 | same, line by line, over all its pieces | 284 |
 | 3457 | Absolute: Covering Fire | 5 | 7032% x2 | same, line by line, on one enemy | 231, 183 |
 | 3559 | Godslayer: Force Palm | 120 | 16889% x1, 16889% x2 | same | 438 |
-| 3914 | Greatbow Training X | 0 | 884% x1, 884% x1, 1149% x1, 884% x2, 1149% x1, 884% x1 | same, with a key held or pressed | 112, 142, 172, 112, 140, 127, 108, 64 |
+| 3914 | Greatbow Training X | 0 | 884% x1, 884% x1, 1149% x1, 884% x2, 1149% x1, 884% x1 | same, with a key held or pressed | 112, 142, 172, 112, 140, 127, 108, 64, 108, 64 |
 | 3919 | Spear of Sylvia IV | 6 | 10568% x2 | same | 156, 117, 99 |
 | 3922 | Flow: Echoes of the Call | 0 | 7438% x8 | within the tooltip's max | 236 |
-| 3923 | Righteous Fire | 0 | 743% x1 | same | 52, 381, 207, 52, 196, 329, 202, 365, 111, 119, 502, 138, 72, 141, 205, 42, 427, 104, 104, 62, 44, 108, 113, 106, 119 |
+| 3923 | Righteous Fire | 0 | 743% x1 | same | 52, 381, 207, 52, 196, 329, 202, 365, 111, 119, 502, 138, 72, 141, 205, 42, 427, 104, 104, 62, 44, 108, 113, 226, 328, 106, 119 |
 | 3926 | Uproot III | 7 | 7134% x2, 4077% x2 | same, with a key held or pressed | 380 |
 | 3927 | Flow: Light's Trail | 8 | 10513% x2 | same | 366 |
 | 3928 | Low Sweep | 3 | 4077% x2 | same | 346 |

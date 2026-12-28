@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import corsairFile from '../../docs/research/corsair-awakening/game-skills.json'
 import mysticFile from '../../docs/research/mystic-awakening/game-skills.json'
 import novaFile from '../../docs/research/nova-succession/game-skills.json'
+import sorceressAwakeningFile from '../../docs/research/sorceress-awakening/game-skills.json'
 import sorceressFile from '../../docs/research/sorceress-succession/game-skills.json'
 import tamerFile from '../../docs/research/tamer-awakening/game-skills.json'
 import { gameSource } from './gameMethod.ts'
@@ -43,5 +44,13 @@ describe('what a class\'s mechanic adds to a skill', () => {
     const nova = source(novaFile)
     expect(nova.atEnd('5967', 'a')?.base).toBe(30018 + 3096 + 2604)
     expect(nova.atEnd('5967', 'c')?.base).toBe(30018 + 3096)
+  })
+
+  it('is lost when the skill that takes it away comes straight after', () => {
+    // Sorceress Awakening, measured by the owner on 2026-12-28: 1800 hits 2 x 5187 and its blades 4 x 928,
+    // 14086. With 1801 straight after no blade hits: 10374.
+    const sorceress = source(sorceressAwakeningFile)
+    expect(sorceress.before('1800', 'a', '1791')?.base).toBe(14086)
+    expect(sorceress.before('1800', 'a', '1801')?.base).toBe(10374)
   })
 })

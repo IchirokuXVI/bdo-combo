@@ -13,12 +13,12 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 |---|---|
 | active skills | 57 |
 | with damage | 41 |
-| hits explained | 41 |
-| hits not explained | 0 |
+| hits explained | 40 |
+| hits not explained | 1 |
 | with ways into other skills | 41 |
-| starts | 61 |
-| pairs "start of A into B" with a way in | 1488 |
-| of them only with a condition that could not be judged | 64 |
+| starts | 63 |
+| pairs "start of A into B" with a way in | 1598 |
+| of them only with a condition that could not be judged | 67 |
 
 ## Checks
 
@@ -30,9 +30,9 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 778 the same; 2 only in the game, 4 only in ours |
 | key lines | 267 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 36 in both; 2 only here, 45 only in ours |
-| hits against the tooltip | 30 same; 5 same, with a key held or pressed; 2 same, line by line, over all its versions; 2 same, line by line, over all its pieces; 1 each tooltip line alone; 1 within the tooltip's max |
+| hits against the tooltip | 29 same; 4 same, with a key held or pressed; 3 same, line by line, over all its pieces; 2 same, line by line, over all its versions; 1 each tooltip line alone; 1 within the tooltip's max; 1 not explained |
 | the time rule against the lengths stored in the class's file | 4172 of 4176 directly, 4 more when counted in steps of 1/100 s; 90 with slow motion left out |
-| ways into a skill, on foot, with a condition that has no name | 35444 of 253475: kind 21 35217, word 216 221, word 75 6 |
+| ways into a skill, on foot, with a condition that has no name | 227 of 253475: word 216 221, word 75 6 |
 
 ## Differences
 
@@ -87,10 +87,11 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 6792 | Red: Decapitation IV | damage only in ours | | in no skill window of the game, and no key starts it; no attack in the class's file has its number |
 | 2039 | Kerispear Training V | damage only here | | in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
+| 4674 | Prime: Blooming III | hits | tooltip 6810% x1, 7208% x2; found 6810%: 2; 7208%: none | **unexplained** |
 
 Left out of the table: 2 lines that differ by an "x" the website dropped.
 
-Conditions that could not be judged, by the pairs that need them: `not learned(1545)` 57; `hit connected` 4; `buff(6556,0,0)` 3.
+Conditions that could not be judged, by the pairs that need them: `not learned(1545)` 59; `hit connected` 5; `buff(6556,0,0)` 3.
 
 ## Left out
 
@@ -129,7 +130,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 3179 | Absolute: Blunt Kick | 7 | 1440% x1 | same | 94 |
 | 3180 | Absolute: Sweep Kick | 7 | 1935% x1 | same | 88 |
 | 3181 | Absolute: Roundhouse Kick | 7 | 3092% x1 | same | 86 |
-| 3183 | Absolute: Stub Arrow | 14 | 1103% x2 | same | 97, 83, 77, 68 |
+| 3183 | Absolute: Stub Arrow | 14 | 3194% x2 | same | 77, 77, 103 |
 | 3186 | Absolute: Dragon Claw | 5 | 1926% x2, 1650% x2 | same, line by line, over all its pieces | 62 |
 | 3188 | Absolute: Nemesis Slash | 13 | 918% x2 | same | 212 |
 | 3190 | Absolute: Lunar Slash | 7 | 1878% x2, 1878% x2 | same, with a key held or pressed | 118 |
@@ -138,17 +139,17 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 3559 | Godslayer: Force Palm | 120 | 16889% x1, 16889% x2 | same | 506 |
 | 4036 | Decapitating Dragon | 9 | 5066% x1, 6322% x2 | same | 285, 248 |
 | 4037 | Decapitating Cyclone | 9 | 3787% x1, 3787% x1, 3274% x2 | same | 285, 254 |
-| 4177 | Prime: Dragon Bite | 3 | 1843% x2, 1336% x1, 3323% x2 | same, line by line, over all its pieces | 91 |
+| 4177 | Prime: Dragon Bite | 3 | 1843% x2, 1336% x1, 3323% x2 | same, line by line, over all its pieces | 91, 91 |
 | 4181 | Prime: Blind Slash | 7 | 5514% x2 | same | 106 |
 | 4185 | Prime: Whirlwind Cut | 5 | 1766% x2, 1766% x2, 1766% x1 | within the tooltip's max | 253 |
 | 4243 | Prime: Blade of Maehwa | 180 | 422% x1 | same, line by line, over all its versions | 62 |
-| 4244 | Prime: Charged Stub Arrow | 0 | 3194% x2 | same, with a key held or pressed | 106 |
-| 4674 | Prime: Blooming III | 12 | 6810% x1, 7208% x2 | same | 317 |
-| 4677 | Prime: Carver IV | 6 | 2809% x2, 5615% x2 | same, with a key held or pressed | 220, 341 |
+| 4244 | Prime: Charged Stub Arrow | 0 | 3194% x2 | same | 68, 106 |
+| 4674 | Prime: Blooming III | 12 | 6810% x1, 7208% x2 | not explained | 153, 119 |
+| 4677 | Prime: Carver IV | 6 | 2809% x2, 5615% x2 | same, with a key held or pressed | 116, 341 |
 | 4680 | Prime: Blind Thrust IV | 6 | 2535% x2 | same | 146, 97 |
-| 4682 | Prime: Divider III | 5 | 2015% x2, 2687% x2 | same, with a key held or pressed | 206 |
-| 4684 | Prime: Red Moon III | 7 | 3317% x2, 3317% x2, 3317% x4, 3317% x2 | same | 415 |
-| 4687 | Prime: Decapitation IV | 7 | 2732% x2, 5464% x2 | same | 273, 247 |
+| 4682 | Prime: Divider III | 5 | 2015% x2, 2687% x2 | same, with a key held or pressed | 136 |
+| 4684 | Prime: Red Moon III | 7 | 3317% x2, 3317% x2, 3317% x4, 3317% x2 | same, line by line, over all its pieces | 339 |
+| 4687 | Prime: Decapitation IV | 7 | 2732% x2, 5464% x2 | same | 142, 247 |
 | 4688 | Prime: Frostfeint | 4 | 2425% x2 | same | 222, 216 |
 | 4689 | Prime: Petal Swirl | 7 | 5080% x2 | same | 395, 375 |
 | 6124 | Elvia: Silent Blade's Light | 15 | 8050% x3 | same | 398 |

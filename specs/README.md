@@ -107,5 +107,7 @@ Research findings are not specs. They live in
 | [0079](decisions/0079-what-can-start-a-combo.md) | What can start a combo or follow a wait, an automatic wait of 20 frames, and skills that share their keys: the builder warns, the generator keeps to the rules | proposed |
 | [0080](decisions/0080-a-file-for-what-a-class-adds.md) | What a class's mechanic adds to a skill is in a file of its own | proposed |
 | [0081](decisions/0081-what-a-class-builds-up.md) | What a class builds up is a state, with versions of the skills that use it, also on cooldown | proposed |
+| [0082](decisions/0082-what-counts-when-nothing-is-caught.md) | A grab never catches a monster, and a skill that goes from enemy to enemy does all its attacks on one | proposed |
+| [0083](decisions/0083-elvia-skills-are-left-out.md) | Elvia skills are left out, for all classes | proposed |
 
 Template: [decisions/TEMPLATE.md](decisions/TEMPLATE.md)

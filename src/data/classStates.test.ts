@@ -5,6 +5,7 @@ import drakaniaFile from '../../docs/research/drakania-awakening/game-skills.jso
 import drakaniaSuccessionFile from '../../docs/research/drakania-succession/game-skills.json'
 import kunoichiFile from '../../docs/research/kunoichi-succession/game-skills.json'
 import maeguFile from '../../docs/research/maegu-awakening/game-skills.json'
+import maehwaFile from '../../docs/research/maehwa-succession/game-skills.json'
 import musaFile from '../../docs/research/musa-succession/game-skills.json'
 import mysticFile from '../../docs/research/mystic-succession/game-skills.json'
 import wizardFile from '../../docs/research/wizard-succession/game-skills.json'
@@ -124,6 +125,18 @@ describe('a cooldown that another skill ends', () => {
       scoreCombo({ seq, kind: 'loop', source: 'ours' }, wizard, optionsOf('wizard-succession')).duration
     expect(passOf('~4999 4963 5308')).toBeCloseTo(30 - 6 - 4, 6)
     expect(passOf('~4963 4999 5308')).toBeCloseTo(30 - 6 - 4, 6)
+  })
+})
+
+describe('the arrows of Stub Arrow', () => {
+  // class-mechanics.md, "Maehwa Succession", Check: recorded by the owner, 2026-12-28.
+  it('are three charged shots, and the last one starts the cooldown', () => {
+    const maehwa = dataOf(maehwaFile, 'maehwa-succession')
+    const scoreMaehwa = (seq: string) =>
+      scoreCombo({ seq, kind: 'combo', source: 'ours' }, maehwa, optionsOf('maehwa-succession'))
+    expect(scoreMaehwa('3183 4244 4244 4244 4244').break).toMatchObject({ step: 5, kind: 'form', skill: '4244' })
+    const { steps } = scoreMaehwa('3183 4244 4244 4244 ~3183')
+    expect(steps[4].start! - steps[3].start!).toBeCloseTo(14, 6)
   })
 })
 

@@ -48,7 +48,7 @@ The player wrote the names. "RMB hold: 2x Flows & Righteous Smite (when availabl
 **B**: 3947 Glissade, 3353 Absolute: Gaping Darkness, 3457 Absolute: Covering Fire, 3946 Full Bloom III, 3926 Uproot III, 3937 Radiant Explosion IV, 6762 Marked Bloom, 3919 Spear of Sylvia IV, 3932 Luthraghon's Call IV, 3922 Flow: Echoes of the Call, 3927 Flow: Light's Trail, 3946 Full Bloom III.
 The player wrote keys; the numbers are ours, from the keys of `game-skills.json`.
 
-**Ours**, the best of the generator at 15 s, "Most damage", default Parameters: 3353 Absolute: Gaping Darkness, 3947 Glissade, 3926 Uproot III, 3937 Radiant Explosion IV, 3946 Full Bloom III, 3457 Absolute: Covering Fire, 3422 Absolute: Bolt of Radiance, 3372 Absolute: Earth Shatter, 6762 Marked Bloom, 3919 Spear of Sylvia IV, 3947 Glissade, 3937 Radiant Explosion IV, 3342 Absolute: Meteor Dive, 3926 Uproot III, 3946 Full Bloom III, 3353 Absolute: Gaping Darkness, 3372 Absolute: Earth Shatter, 6762 Marked Bloom, 3919 Spear of Sylvia IV, 3947 Glissade, 3457 Absolute: Covering Fire, 6129 Elvia: Resenting Arrow. 14.35 s, 1 369 495% damage, 95 430 %/s (the same steps scored again on 2026-12-27).
+**Ours**, the best of the generator at 15 s, "Most damage", default Parameters: 3914 Greatbow Training X, 3353 Absolute: Gaping Darkness, 3947 Glissade, 3928 Low Sweep, 3932 Luthraghon's Call IV, 3922 Flow: Echoes of the Call, 3926 Uproot III, 3937 Radiant Explosion IV, 3946 Full Bloom III, 3353 Absolute: Gaping Darkness, 3372 Absolute: Earth Shatter, 4851 Sunfall, 3947 Glissade, 3457 Absolute: Covering Fire, 6762 Marked Bloom, 3928 Low Sweep, 3932 Luthraghon's Call IV, 3922 Flow: Echoes of the Call, 3926 Uproot III, 3937 Radiant Explosion IV, 3946 Full Bloom III, 3947 Glissade, 3426 Absolute: Winged Strike, 3923 Righteous Fire. 14.30 s, 1 809 113% damage, 126 472 %/s (made again on 2026-12-28, without Elvia skills, decision 0083).
 
 ## Differences
 
@@ -66,8 +66,7 @@ Skills whose largest use in the app is below the sum of their tooltip:
 
 | skill | tooltip, % | app at most, % | why |
 |---|---|---|---|
-| 3427 Breath of the Spirit | 4 000 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
-| 6129 Elvia: Resenting Arrow | 17 976 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
+| 3427 Breath of the Spirit | 4 000 | 0 | `mechanic`: its attacks come with Exhale (3431) and a direction key |
 | 3914 Greatbow Training X | 6 718 | 2 917 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 | 3941 Piercing Light III | 38 552 | 22 608 | `our data`: the attacks behind the charge were not read |
 | 3338 Absolute: Spirit Arrow | 18 148 | 1 396 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |

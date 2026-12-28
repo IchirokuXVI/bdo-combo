@@ -388,12 +388,14 @@ export function gameSource(file: GameSkillsFile, learned: readonly string[] = []
 
   /**
    * What the class's mechanic adds to a use (decision 0080): `landed` of the skill's own `of`
-   * hits have landed, all or none of them for a skill whose pieces do not say when.
+   * hits have landed, all or none of them for a skill whose pieces do not say when. `next`: the skill
+   * straight after it, which can take some of them away.
    */
-  const addedBy = (number: string, start: string | undefined, landed: number, of: number) =>
+  const addedBy = (number: string, start: string | undefined, landed: number, of: number, next?: string) =>
     sum(
       additionsOf(mechanics, number)
         .filter(({ starts }) => !starts || start === undefined || starts.includes(start))
+        .filter(({ not_into: lost }) => next === undefined || !lost?.includes(Number(next)))
         .map(({ percent, hits, left_early: early }) =>
           early ? (landed === 0 && of > 0 ? percent * hits : 0) : percent * landedOf(hits, landed, of),
         ),
@@ -452,12 +454,13 @@ export function gameSource(file: GameSkillsFile, learned: readonly string[] = []
     return waysOut(number, line.also, cuts).flatMap((way) => (way[3] === usual ? [] : [way[3]]))
   }
 
-  /** One use: its route, left by a way out of `cuts`, or played to its end with none. */
+  /** One use: its route, left by a way out of `cuts` into `next`, or played to its end with none. */
   const ending = (
     number: string,
     line: Played | undefined,
     cuts?: GameCuts,
     left?: number,
+    next?: string,
   ): Use | undefined => {
     const skill = skills[number]
     if (!skill || !line) return undefined
@@ -482,8 +485,8 @@ export function gameSource(file: GameSkillsFile, learned: readonly string[] = []
         sum(added.map(({ damage }) => damage))
     const strong = own * strengthOf(mechanics, number, line.start)
     const more = byTooltip(skill)
-      ? addedBy(number, line.start, whole ? 1 : 0, 1)
-      : addedBy(number, line.start, landed.length, line.hits.length)
+      ? addedBy(number, line.start, whole ? 1 : 0, 1, next)
+      : addedBy(number, line.start, landed.length, line.hits.length, next)
     const base = strong + more
     // One whose pieces do not say when its hits land has them all at once.
     const attacks = byTooltip(skill)
@@ -603,7 +606,7 @@ export function gameSource(file: GameSkillsFile, learned: readonly string[] = []
     before: (number, from, next, hits) => {
       const line = routeInto(number, from, next, hits)
       const cuts = line?.route.cuts[next]
-      return cuts && wayOut(cuts) ? ending(number, line, cuts, hits) : undefined
+      return cuts && wayOut(cuts) ? ending(number, line, cuts, hits, next) : undefined
     },
     leaves: (number, from, next, own) => {
       const line = routeInto(number, from, next)

@@ -35,7 +35,7 @@ The player wrote keys; the numbers are ours, from the keys of `game-skills.json`
 **B**: 6457 Flow: To Ashes, 5157 Glorious Advance IV, 5167 God Incinerator III, 5179 Fireborne Rupture, 5172 Cleansing Flame IV, 5177 Dragon's Maw III, 5164 Searing Fang III, 5161 Scornful Slash IV, 5180 Scalding Thorn.
 The player wrote the names.
 
-**Ours**, the best of the generator at 11 s, "Most damage", default Parameters: 6457 Flow: To Ashes, 5157 Glorious Advance IV, 5167 God Incinerator III, 5179 Fireborne Rupture, 6131 Elvia: Steadfast Corruption, 5161 Scornful Slash IV, 5172 Cleansing Flame IV, 5177 Dragon's Maw III, 5164 Searing Fang III, 5157 Glorious Advance IV, 5180 Scalding Thorn, 5179 Fireborne Rupture, 5167 God Incinerator III, 5099 Juggernaut III. 11.57 s, 906 586% damage, 78 364 %/s (the same steps scored again on 2026-12-27).
+**Ours**, the best of the generator at 11 s, "Most damage", default Parameters: 6457 Flow: To Ashes, 5157 Glorious Advance IV, 5179 Fireborne Rupture, 5172 Cleansing Flame IV, 5177 Dragon's Maw III, 5180 Scalding Thorn, 5167 God Incinerator III, 5179 Fireborne Rupture, 5161 Scornful Slash IV, 5164 Searing Fang III, 5172 Cleansing Flame IV, 6457 Flow: To Ashes, 5157 Glorious Advance IV, 5099 Juggernaut III. 10.97 s, 806 453% damage, 73 526 %/s (made again on 2026-12-28, without Elvia skills, decision 0083).
 
 ## Differences
 
@@ -49,9 +49,9 @@ Skills whose largest use in the app is below the sum of their tooltip:
 |---|---|---|---|
 | 5050 Absolute: Avalanche Strike | 9 140 | 3 324 | `charge`: the tooltip lists the damage before and after a full charge; one use has one of them |
 | 5117 Absolute: Boulder Crush | 11 610 | 3 870 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 5062 Absolute: Chokeslam | 980 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
+| 5062 Absolute: Chokeslam | 980 | 0 | `mechanic`: a grab. Its damage comes only on a caught enemy, and a monster is never caught (the owner, 2026-12-28; decision 0082) |
 | 5151 Jordun Training V | 10 168 | 2 747 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
-| 5178 Neck Impaler | 1 194 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
+| 5178 Neck Impaler | 1 194 | 1 194 | `mechanic`: a grab, which never catches a monster (the owner, 2026-12-28). The attack it makes when nobody is caught counts (decision 0082) |
 | 5164 Searing Fang III | 30 382 | 19 834 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 
 ## Second look, 2026-12-27

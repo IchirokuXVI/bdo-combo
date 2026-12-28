@@ -233,6 +233,7 @@ folder → its lists. A folder with nothing is left out.
 | `added` | `tooltip` | no | the skill whose tooltip has `percent` |
 | `added` | `starts` | no | the starts of the skill that bring them. Left out: every one |
 | `added` | `left_early` | no | `true`: the hits come when the skill is left before its first own hit, and only then |
+| `added` | `not_into` | no | the hits are lost when one of these skills comes straight after. Only for hits that ask for nothing up |
 | `stronger` | `by` | yes | the factor on each of the skill's own hits: 1.4 |
 | `stronger` | `starts` | no | as for `added` |
 | `left_out` | `skills`, `what`, `why` | yes | what these skills do that is not counted, for the user to read in Checks |
@@ -265,6 +266,7 @@ What a class builds up:
 | `to_form` | `skills`, `form` | `skills` | the skills that lead into the form; `form` left out: into the next one of the list |
 | `shortens` | `skill`, `of`, `seconds`, `why` | yes | the cooldowns that a use of `skill` ends sooner, and by how much |
 | `shortens` | `right_after` | no | `true`: only that of the skill it comes straight after |
+| `restarts` | `skill`, `of`, `why` | yes | the cooldowns that start again with a use of `skill`: that of the skill that loaded the arrows, by each arrow |
 | `gives`, `versions`, `added` | `with` | no | state → the least there must be of it; or a form → 1 |
 | `gives`, `versions`, `added` | `without` | no | states of which none may be up |
 | `gives`, `versions`, `added` | `on_cooldown` | no | `only`: when the skill is used on cooldown. `either`: then too, and nobody waits for the cooldown. Left out: only off cooldown |
@@ -841,16 +843,19 @@ Head: `checked`, `region`, `patch`. `steps`: a list of entries with `spec`,
 
 | `kind` | value | meaning |
 |---|---|---|
-| `move` | `played_as`, if it differs; `repeats`, if it attacks | a movement skill with no damage that is a step, with its time and its ways in and out. `played_as`: the skill number its pieces use (4976 of Kunoichi Succession plays 920). `repeats`: the skill whose attacks it does once more (Blink, 9966 of Agent Awakening: 9164) |
+| `move` | `played_as`, if it differs; `repeats`, if it attacks | a movement skill with no damage that is a step, with its time and its ways in and out. `played_as`: the skill number its pieces use (4976 of Kunoichi Succession plays 920). `repeats`: the skill whose attacks it does once more (Blink, 9966 of Agent Awakening: 9164; the second spear of Celestial Spear, 775 of Valkyrie) |
 | `never_up` | `buff` | the class file is read as if this buff were never on: no way in and no piece that asks for it. Deadeye is read with Regular Ammo |
 | `always_up` | `buff` | the file of this spec is read as if this buff were always on: a piece that turns into another one at its first frame with it is that one, and no way in or out that the buff rules out is left. Maehwa Succession is read with Red Blade |
 | `always_full` | `amount` | the file of this spec is read as if so much of the class's counter were always there: the ways and pieces that ask for it are taken. Drakania Succession (18 ions) and Mystic Succession (30 pieces of shards); what they do without is a version in `class-mechanics.json` |
+| `holds` | `buff`; `variables`, if its ways ask for one | this skill is read as used with the buff on, as the skill all its ways in come out of gives it: Charged Stub Arrow, with the arrows of Stub Arrow. With `variables` (name → value) the ways into it from any skill count as met: whether the player has it is then a rule of `class-mechanics.json` |
+| `own_pieces` | `pieces` | these pieces are the skill's own, though the ways into them name another skill: the shot of the last arrow |
+| `goes_on` | `from`, `to`, `repeats` | the skill begins with the piece `from`, and a tap of its key leaves that one for `to`, which has the attacks of the skill `repeats`: the first shot of Stub Arrow. The skill then has that one's damage and critical hit bonus, and `damage_of` names it |
 | `begins` | `begins` | `moving` or `after`, over what the script read |
 | `needs` | `of` | one of these skills must have been used before |
 | `not_in` | `styles` | styles that never use it: `low-apm` |
-| `again` | none | used a second time right after itself it does its full damage, and only the use after that is one on cooldown. The skill then has a way out into itself, to a start of its own that has none |
+| `again` | none | used a second time right after itself it does its full damage, and only the use after that is one on cooldown. The skill then has a way out into itself, to a start of its own that has none. One that also `holds` `variables` can go on for as long as it has them |
 
-`game_files_class.py` reads the `move`, `again`, `never_up`, `always_up` and `always_full` entries, `game_skills_build.py` the
+`game_files_class.py` reads the `move`, `again`, `never_up`, `always_up`, `holds`, `own_pieces`, `goes_on` and `always_full` entries, `game_skills_build.py` the
 others. `research_data.py` checks the shape and that each skill has a start.
 
 ## overrides.json
@@ -870,12 +875,12 @@ Head: `checked`, `region`, `patch`. `overrides`: a list of entries.
 |---|---|---|
 | `spec` | yes | the class and spec it is about, as its folder is named (`hashashin-succession`, `ninja-succession`). For every class but Ninja and Kunoichi that is the data file's name without `.json` |
 | `skill` | yes | the skill number. For `ignore`: a skill of the spec, or one in `removed` of the data file |
-| `kind` | yes | `set`: our value replaces the game's. `fill`: the files give none (`null`), we give one. `ignore`: the skill is still in the game's files but cannot be used anymore |
+| `kind` | yes | `set`: our value replaces the game's. `fill`: the files give none (`null`), we give one. `ignore`: the app leaves the skill out: it cannot be used anymore, another version takes its place, or it needs a buff nobody can count on ([decision 0083](decisions/0083-elvia-skills-are-left-out.md), `proposed`) |
 | `field` | `set`, `fill` | a field of the skill, whole: `name`, `cooldown`, `mp`, `stamina`, `hp`, `damage`, `crit`, `buffs`. Never one place inside a list, and never a piece, a frame or a way out (decision 0056, point 6) |
 | `value` | `set`, `fill` | our value, in the shape the field has in the data file. `buffs` keeps the places of the game's list, since hits name them: as many buffs or more |
 | `was` | `set`, `ignore` | the game's value when the entry was written: the field's for `set`; `damage` and `cooldown` of the skill for `ignore` |
 | `use` | no, `ignore` only | the number of the skill the game uses in its place: a skill of the spec that is not ignored |
-| `why` | yes | one or two sentences a user can read. For `ignore`: exactly "This skill is still present in the game files but it cannot be used anymore." |
+| `why` | yes | one or two sentences a user can read. For a skill that cannot be used anymore: exactly "This skill is still present in the game files but it cannot be used anymore." |
 | `source` | yes | a link with the date it was read, or `user, <date>` for the owner's test in the game |
 | `client` | yes | the client version it was checked against |
 

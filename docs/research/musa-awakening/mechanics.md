@@ -27,7 +27,7 @@ Both combos are from the class sheet (S71), whose names give the players.
 
 **B**: 2028 Musa's Resolve, 2003 Spinner IV, 2014 Searing Slam III, 2007 Crosscut IV, 2025 Flow: Backflow, 2026 Inferno Slash, 2021 Flow: Dash Slash, 2022 Twister, 2020 Pyrostorm III, 2023 One Step Back, 2011 Crust Crusher IV, 4029 Storm Slash, 424 Mountain Divide.
 
-**Ours**, the best of the generator at 9 s, "Most damage", default Parameters: 2028 Musa's Resolve, 2007 Crosscut IV, 2025 Flow: Backflow, 2014 Searing Slam III, 2026 Inferno Slash, 2021 Flow: Dash Slash, 2003 Spinner IV, 2022 Twister, 2020 Pyrostorm III, 1989 Counter Assassination, 2017 Projection III, 2023 One Step Back, 2818 Quick Shot, 424 Mountain Divide, 4029 Storm Slash, 6122 Elvia: Immovable Path, 2007 Crosscut IV, 2022 Twister, 2817 Pouncing Dragon. 10.20 s, 973 371% damage, 95 422 %/s (the same steps scored again on 2026-12-27).
+**Ours**, the best of the generator at 9 s, "Most damage", default Parameters: 2028 Musa's Resolve, 2025 Flow: Backflow, 2014 Searing Slam III, 2007 Crosscut IV, 2020 Pyrostorm III, 2026 Inferno Slash, 2021 Flow: Dash Slash, 2023 One Step Back, 2022 Twister, 2003 Spinner IV, 2011 Crust Crusher IV, 2017 Projection III, 2024 Flow: Double Down, 2014 Searing Slam III, 2025 Flow: Backflow, 2817 Pouncing Dragon. 8.91 s, 938 102% damage, 105 287 %/s (made again on 2026-12-28, without Elvia skills, decision 0083).
 
 ## Differences
 
@@ -47,7 +47,7 @@ Skills whose largest use in the app is below the sum of their tooltip:
 | skill | tooltip, % | app at most, % | why |
 |---|---|---|---|
 | 3160 Absolute: Carver | 3 450 | 2 300 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 3230 Absolute: Charged Stub Arrow | 4 710 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
+| 3230 Absolute: Charged Stub Arrow | 4 710 | 4 710 | counted in full since 2026-12-28, only out of Stub Arrow |
 | 1989 Counter Assassination | 2 888 | 1 444 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 1999 Crescent Blade Training V | 7 570 | 1 514 | `variant`: basic attacks |
 | 3162 Absolute: Divider | 6 552 | 2 502 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
@@ -55,7 +55,7 @@ Skills whose largest use in the app is below the sum of their tooltip:
 | 3164 Absolute: Dragon Claw | 10 452 | 3 852 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 3153 Absolute: Slice | 10 335 | 2 385 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 | 2003 Spinner IV | 33 848 | 22 584 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 1451 Ultimate: Nemesis Slash | 13 104 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
+| 1451 Ultimate: Nemesis Slash | 13 104 | 9 360 | right: its 3 attacks of 3120%, right after Nemesis Slash, confirmed in the game (the owner, 2026-12-28). The tooltip's 1248% x3 is for the rank before |
 
 ## Second look, 2026-12-27
 

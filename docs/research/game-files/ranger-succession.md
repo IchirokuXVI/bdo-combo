@@ -32,7 +32,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | skills with damage | 30 in both; 3 only here, 28 only in ours |
 | hits against the tooltip | 14 same; 14 same, with a key held or pressed; 3 same, with every max used; 2 within the tooltip's max, on one enemy; 2 same, line by line; 1 within the tooltip's max |
 | the time rule against the lengths stored in the class's file | 4266 of 4270 directly, 4 more when counted in steps of 1/100 s; 40 with slow motion left out |
-| ways into a skill, on foot, with a condition that has no name | 5534 of 141038: kind 21 4031, word 216 1501, word 246 2 |
+| ways into a skill, on foot, with a condition that has no name | 1503 of 141038: word 216 1501, word 246 2 |
 
 ## Differences
 
@@ -105,7 +105,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 1390 | Moving Shot III | 0 | 1072% x1 | same | 40 |
 | 1416 | Flow: Bypassing Wind | 6 | 3076% x2 | same | 62, 85, 104, 62 |
 | 1871 | Kamasylven Sword Training V | 0 | 871% x1, 871% x1, 871% x1, 871% x1, 871% x1, 871% x1 | same, with a key held or pressed | 127, 247 |
-| 1872 | Spirit's Shackles | 15 | 1024% x2 | same, with a key held or pressed | 29 |
+| 1872 | Spirit's Shackles | 15 | 1024% x2 | same, with a key held or pressed | 47 |
 | 1895 | Binding Arrow | 7 | 6413% x2, 2584% x2 | same, line by line | 201, 165 |
 | 2737 | Squall Shot | 8 | 8346% x2 | same, with every max used | 96 |
 | 2738 | Tearing Shot | 8 | 4719% x2 | same | 71 |

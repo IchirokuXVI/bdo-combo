@@ -13,12 +13,12 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 |---|---|
 | active skills | 64 |
 | with damage | 52 |
-| hits explained | 51 |
-| hits not explained | 1 |
+| hits explained | 52 |
+| hits not explained | 0 |
 | with ways into other skills | 50 |
 | starts | 88 |
-| pairs "start of A into B" with a way in | 2287 |
-| of them only with a condition that could not be judged | 42 |
+| pairs "start of A into B" with a way in | 2288 |
+| of them only with a condition that could not be judged | 41 |
 
 ## Checks
 
@@ -30,9 +30,9 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 700 the same; 0 only in the game, 1 only in ours |
 | key lines | 228 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 45 in both; 1 only here, 21 only in ours |
-| hits against the tooltip | 27 same; 16 same, with a key held or pressed; 2 same, line by line, over all its pieces; 2 same, with every max used; 1 within the tooltip's max; 1 each tooltip line alone; 1 same, line by line; 1 within the tooltip's max, on one enemy; 1 not explained |
+| hits against the tooltip | 28 same; 16 same, with a key held or pressed; 2 same, line by line, over all its pieces; 2 same, with every max used; 1 within the tooltip's max; 1 each tooltip line alone; 1 same, line by line; 1 within the tooltip's max, on one enemy |
 | the time rule against the lengths stored in the class's file | 4186 of 4192 directly, 4 more when counted in steps of 1/100 s; 70 with slow motion left out |
-| ways into a skill, on foot, with a condition that has no name | 362 of 143029: word 216 256, word 11 101, kind 21 5 |
+| ways into a skill, on foot, with a condition that has no name | 256 of 143029: word 216 256 |
 
 ## Differences
 
@@ -61,10 +61,9 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 1424 | Ire of Beast III | damage only in ours | | replaced here by 2906 Absolute: Ire of Beast |
 | 1427 | Beast Roar III | damage only in ours | | replaced here by 2907 Absolute: Beast Roar |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
-| 2901 | Absolute: Rock Smash | hits | tooltip 1751% x2, 560% x1; found 1751%: 1, 2, 5, 7; 560%: none | **unexplained** |
 | | 2 pieces | time rule | largest: 2.4 of 30 per second | of the party skill or a film: no skill with damage uses them |
 
-Conditions that could not be judged, by the pairs that need them: `not learned(1392)` 41; `word11?` 1.
+Conditions that could not be judged, by the pairs that need them: `not learned(1392)` 41.
 
 Leaps, taken to land on level ground: 2897 Absolute: Predatory Hunt, 6465 Giant Leap.
 
@@ -107,7 +106,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 1844 | Titan Syndrome | 180 | 125% x1 | same | 351 |
 | 1845 | Titan Step | 5 | 1285% x2, 1713% x2 | same, line by line | 133, 211 |
 | 1846 | Flow: Slugfest | 6 | 2668% x9, 3603% x2 | same, line by line, over all its pieces | 74 |
-| 1847 | Rooting | 35 | 1843% x2 | same, with a key held or pressed | 45 |
+| 1847 | Rooting | 35 | 1843% x2 | same, with a key held or pressed | 68 |
 | 1848 | Flame Pummel | 6 | 3449% x1, 6898% x1, 6898% x2 | same | 370, 365, 337 |
 | 1849 | Flow: Earth Dividing | 10 | 6256% x3 | same | 197 |
 | 1850 | Flow: Scatter Shot | 6 | 7400% x2, 3510% x1 | within the tooltip's max, on one enemy | 242, 203, 203 |
@@ -121,7 +120,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 2808 | Axe of Destruction | 10 | 5993% x2 | same, with every max used | 104 |
 | 2889 | Absolute: Fearsome Tyrant | 45 | 1823% x5 | same | 225, 112 |
 | 2890 | Absolute: Storming Beast | 0 | 2193% x1, 1424% x1 | same, with a key held or pressed | 80, 52, 56, 106 |
-| 2891 | Absolute: Smack Down | 15 | 341% x1 | same, with a key held or pressed | 88 |
+| 2891 | Absolute: Smack Down | 15 | 341% x1 | same | 125 |
 | 2892 | Absolute: Undertaker | 0 | 1878% x1 | same | 158 |
 | 2893 | Absolute: Headbutt | 0 | 2252% x2, 4505% x1 | same | 86, 73 |
 | 2894 | Absolute: Tackling Rock | 4 | 1756% x1 | same, with a key held or pressed | 69, 46 |
@@ -131,7 +130,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 2898 | Absolute: Raging Thunder | 14 | 1571% x1, 1571% x2 | same | 56, 36 |
 | 2899 | Absolute: Elastic Force | 0 | 1373% x1, 1373% x1, 1373% x1, 2745% x1 | same, with a key held or pressed | 59, 56 |
 | 2900 | Falling Rock IV | 0 | 4481% x2 | same | 122 |
-| 2901 | Absolute: Rock Smash | 25 | 1751% x2, 560% x1 | not explained | 100 |
+| 2901 | Absolute: Rock Smash | 25 | 1751% x2, 560% x1 | same, with a key held or pressed | 68 |
 | 2902 | Absolute: Weakling Hunt | 5 | 2628% x2 | same | 113 |
 | 2903 | Absolute: Corpse Storm | 20 | 2103% x1, 2103% x1, 1607% x2 | same | 215 |
 | 2904 | Absolute: Beastly Wind Slash | 0 | 3058% x1, 3058% x2 | same | 161 |

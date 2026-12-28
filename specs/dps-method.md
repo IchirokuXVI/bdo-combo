@@ -446,6 +446,8 @@ one of them.
 | with `percent` (line 255, or a Wukong `version`) | the sum of `percent`. Line 255 with none: nothing, it only gives a buff |
 | of `passive_hits` | the sum of its `percent`, on top, when it comes before the way out. One with `needs` is left out. The damage of some is from a class sheet ([decision 0076](decisions/0076-figures-only-a-class-sheet-has.md)) and counts the same |
 | marked `extra`, or the second and later ones marked `aimed`, in a skill whose `hits_check` says "on one enemy" (every skill with `extra` attacks in a start, but those whose check starts with `NO`) | nothing |
+| on a caught enemy | nothing: a grab never catches a monster, so the route is the one of a miss ([decision 0082](decisions/0082-what-counts-when-nothing-is-caught.md), `proposed`) |
+| on the next enemy, of a skill that goes from one to the next | all of it: every attack lands on the one enemy there is (the same decision) |
 
 | Case | Rule |
 |---|---|
@@ -542,6 +544,7 @@ was read as its first ("Lines on cooldown between the others", above).
 | Hits added by a helper or a shard | land spread over the skill's own: `landed = floor(added hits × n / N)` when n of its N own hits have landed; all of them when the skill plays in full. A skill with `hits_under` or `summons` has all or none |
 | `starts` | the hits come only when the skill begins from one of these |
 | `left_early` | the hits come only when the skill is left before its first own hit, all of them: a cloud that goes on by itself. The generator then offers that entry, as it does for a buff |
+| `not_into` (`proposed`, 2026-12-28) | the hits do not come when one of these skills comes straight after, as it takes away what lands them. Sorceress Awakening, 1800: 2 × 5187 + 4 × 928 = 14 086, and 10 374 with 1801 next |
 | A stronger version, always on or only from some `starts` | a factor on the own hits, not on the additions |
 | Critical hits and buffs | those of the skill, for the additions too |
 | Is the helper there? | always, from the first skill |
@@ -590,6 +593,10 @@ is refused; after 7024, 7036 and 7019 Extinction, which leads into Hexeblood, it
 and is used again after 2.99 s; `8953 8961 8990 8953` breaks. 8990 also swaps the ammunition, so the second Bulletstorm does 90.81% of the first.
 In a loop, what is taken off a skill before its first use in a pass counts for its use in the pass before. Wizard Succession: 4999 Voltaic Discharge has a
 cooldown of 30 s; with 4963 (6 s) and 5308 (4 s) a loop of the three takes 20 s, wherever 4999 stands in it.
+
+**A cooldown that starts with a later skill** (the list `restarts`, `proposed`, 2026-12-28). A use of the skill makes its own start the last use of each of the
+others that has been used. Maehwa Succession: 3183 Absolute: Stub Arrow (14 s) loads three arrows, and in `3183 4244 4244 4244 ~3183` the second one starts 14 s
+after the third 4244. The arrows are forms: no arrow, 3, 2, 1, and each use of either skill leads into the next.
 
 ### Both ways of a skill
 

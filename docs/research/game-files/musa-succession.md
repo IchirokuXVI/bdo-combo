@@ -16,8 +16,8 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | hits explained | 41 |
 | hits not explained | 0 |
 | with ways into other skills | 41 |
-| starts | 61 |
-| pairs "start of A into B" with a way in | 1490 |
+| starts | 62 |
+| pairs "start of A into B" with a way in | 1438 |
 | of them only with a condition that could not be judged | 58 |
 
 ## Checks
@@ -32,7 +32,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | skills with damage | 35 in both; 3 only here, 40 only in ours |
 | hits against the tooltip | 27 same; 4 same, with a key held or pressed; 3 each tooltip line alone; 3 same, line by line, over all its pieces; 1 same, line by line, over all its versions; 1 other hits than the tooltip's; 1 same, with every max used; 1 same, on one enemy |
 | the time rule against the lengths stored in the class's file | 4122 of 4126 directly, 4 more when counted in steps of 1/100 s; 56 with slow motion left out |
-| ways into a skill, on foot, with a condition that has no name | 30565 of 197102: kind 21 30107, word 216 456, word 246 2 |
+| ways into a skill, on foot, with a condition that has no name | 458 of 197102: word 216 456, word 246 2 |
 
 ## Differences
 
@@ -114,7 +114,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 1454 | Arrow Grapple III | 10 | 2074% x2 | same | 123 |
 | 1462 | Stub Arrow: Evasive Shot | 8 | 1103% x2 | same | 98, 103 |
 | 1465 | Rising Storm: Blaze | 9 | 5570% x4 | other hits than the tooltip's | 174 |
-| 1989 | Counter Assassination | 7 | 722% x2, 722% x2 | same, with a key held or pressed | 246 |
+| 1989 | Counter Assassination | 7 | 722% x2, 722% x2 | same, with a key held or pressed | 246, 229 |
 | 1999 | Crescent Blade Training V | 0 | 1514% x1, 1514% x1, 1514% x1, 1514% x1, 1514% x1 | each tooltip line alone | 212, 272 |
 | 2744 | Steel Gale | 15 | 1908% x4 | same | 108 |
 | 2817 | Pouncing Dragon | 8 | 3886% x2, 3886% x2 | same | 101 |

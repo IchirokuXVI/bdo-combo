@@ -16,59 +16,59 @@ was tested with footage of Ninja and Kunoichi only. For Ranger Awakening, 29 of
 
 | spec | active skills | with damage | hits explained | with ways into other skills | pairs with a way in | of them unsure |
 |---|---|---|---|---|---|---|
-| [Agent Awakening](agent-awakening.md) | 56 | 40 | 40 | 40 | 2548 | 86 |
+| [Agent Awakening](agent-awakening.md) | 56 | 40 | 40 | 40 | 2671 | 86 |
 | [Agent Succession](agent-succession.md) | 41 | 28 | 28 | 28 | 1143 | 1 |
 | [Witch Awakening](witch-awakening.md) | 65 | 37 | 37 | 36 | 847 | 46 |
-| [Guardian Awakening](guardian-awakening.md) | 68 | 51 | 51 | 50 | 2624 | 421 |
+| [Guardian Awakening](guardian-awakening.md) | 68 | 51 | 51 | 50 | 2624 | 123 |
 | [Maegu Succession](maegu-succession.md) | 43 | 30 | 30 | 30 | 1164 | 148 |
-| [Drakania Awakening](drakania-awakening.md) | 68 | 52 | 52 | 51 | 3612 | 884 |
-| [Seraph Ascension](seraph-ascension.md) | 64 | 49 | 49 | 49 | 5617 | 3010 |
+| [Drakania Awakening](drakania-awakening.md) | 68 | 52 | 52 | 51 | 3612 | 405 |
+| [Seraph Ascension](seraph-ascension.md) | 64 | 49 | 49 | 49 | 5617 | 2906 |
 | [Dosa Awakening](dosa-awakening.md) | 65 | 52 | 51 | 52 | 2903 | 610 |
 | [Woosa Succession](woosa-succession.md) | 50 | 33 | 33 | 33 | 2120 | 142 |
-| [Berserker Succession](berserker-succession.md) | 49 | 40 | 39 | 39 | 1790 | 55 |
-| [Guardian Succession](guardian-succession.md) | 51 | 37 | 37 | 37 | 1674 | 255 |
+| [Berserker Succession](berserker-succession.md) | 49 | 40 | 40 | 39 | 1823 | 55 |
+| [Guardian Succession](guardian-succession.md) | 51 | 37 | 37 | 37 | 1674 | 70 |
 | [Lahn Succession](lahn-succession.md) | 55 | 37 | 37 | 37 | 1445 | 107 |
 | [Witch Succession](witch-succession.md) | 67 | 40 | 39 | 40 | 2322 | 62 |
 | [Dark Knight Succession](dark-knight-succession.md) | 56 | 40 | 40 | 39 | 1584 | 56 |
 | [Woosa Awakening](woosa-awakening.md) | 65 | 48 | 48 | 48 | 3274 | 133 |
-| [Musa Awakening](musa-awakening.md) | 70 | 55 | 55 | 55 | 2169 | 52 |
-| [Lahn Awakening](lahn-awakening.md) | 69 | 51 | 51 | 51 | 2111 | 105 |
+| [Musa Awakening](musa-awakening.md) | 70 | 55 | 55 | 55 | 2079 | 52 |
+| [Lahn Awakening](lahn-awakening.md) | 69 | 51 | 51 | 51 | 2169 | 52 |
 | [Nova Awakening](nova-awakening.md) | 70 | 50 | 50 | 50 | 2878 | 297 |
-| [Sage Awakening](sage-awakening.md) | 56 | 43 | 43 | 43 | 2314 | 83 |
+| [Sage Awakening](sage-awakening.md) | 56 | 43 | 43 | 43 | 2414 | 83 |
 | [Wizard Succession](wizard-succession.md) | 67 | 40 | 40 | 40 | 2076 | 58 |
-| [Mystic Awakening](mystic-awakening.md) | 76 | 62 | 61 | 61 | 4874 | 245 |
+| [Mystic Awakening](mystic-awakening.md) | 76 | 62 | 61 | 61 | 4900 | 246 |
 | [Ranger Awakening](ranger-awakening.md) | 68 | 48 | 48 | 46 | 1661 | 166 |
-| [Sorceress Awakening](sorceress-awakening.md) | 71 | 49 | 48 | 48 | 1634 | 83 |
+| [Sorceress Awakening](sorceress-awakening.md) | 71 | 49 | 49 | 48 | 1655 | 85 |
 | [Dark Knight Awakening](dark-knight-awakening.md) | 74 | 53 | 53 | 52 | 1928 | 42 |
 | [Sorceress Succession](sorceress-succession.md) | 55 | 39 | 39 | 39 | 1553 | 54 |
 | [Warrior Awakening](warrior-awakening.md) | 77 | 54 | 52 | 54 | 2325 | 59 |
 | [Shai Talent](shai-talent.md) | 49 | 21 | 21 | 21 | 555 | 0 |
-| [Nova Succession](nova-succession.md) | 58 | 36 | 36 | 36 | 2517 | 76 |
+| [Nova Succession](nova-succession.md) | 58 | 36 | 36 | 36 | 2795 | 82 |
 | [Deadeye Ascension](deadeye-ascension.md) | 47 | 34 | 30 | 34 | 2171 | 280 |
-| [Wizard Awakening](wizard-awakening.md) | 66 | 39 | 39 | 38 | 857 | 60 |
-| [Striker Awakening](striker-awakening.md) | 75 | 61 | 61 | 61 | 4045 | 238 |
+| [Wizard Awakening](wizard-awakening.md) | 66 | 39 | 39 | 38 | 839 | 59 |
+| [Striker Awakening](striker-awakening.md) | 75 | 61 | 61 | 61 | 4070 | 239 |
 | [Drakania Succession](drakania-succession.md) | 47 | 31 | 31 | 30 | 1998 | 327 |
 | [Maegu Awakening](maegu-awakening.md) | 58 | 44 | 44 | 44 | 3050 | 340 |
-| [Berserker Awakening](berserker-awakening.md) | 64 | 52 | 51 | 50 | 2287 | 42 |
+| [Berserker Awakening](berserker-awakening.md) | 64 | 52 | 52 | 50 | 2288 | 41 |
 | [Wukong Ascension](wukong-ascension.md) | 59 | 46 | 46 | 46 | 8563 | 414 |
 | [Dosa Succession](dosa-succession.md) | 48 | 37 | 37 | 37 | 2220 | 451 |
-| [Scholar Ascension](scholar-ascension.md) | 52 | 40 | 40 | 39 | 2974 | 98 |
-| [Maehwa Succession](maehwa-succession.md) | 57 | 41 | 41 | 41 | 1488 | 64 |
-| [Hashashin Awakening](hashashin-awakening.md) | 63 | 45 | 45 | 44 | 2612 | 243 |
-| [Valkyrie Awakening](valkyrie-awakening.md) | 76 | 53 | 53 | 53 | 2293 | 59 |
-| [Archer Ascension](archer-ascension.md) | 64 | 50 | 50 | 49 | 3338 | 39 |
+| [Scholar Ascension](scholar-ascension.md) | 52 | 40 | 40 | 39 | 2974 | 0 |
+| [Maehwa Succession](maehwa-succession.md) | 57 | 41 | 40 | 41 | 1598 | 67 |
+| [Hashashin Awakening](hashashin-awakening.md) | 63 | 45 | 45 | 44 | 2612 | 146 |
+| [Valkyrie Awakening](valkyrie-awakening.md) | 76 | 54 | 54 | 54 | 2327 | 60 |
+| [Archer Ascension](archer-ascension.md) | 64 | 50 | 50 | 49 | 3468 | 41 |
 | [Warrior Succession](warrior-succession.md) | 59 | 41 | 40 | 41 | 2063 | 66 |
-| [Striker Succession](striker-succession.md) | 62 | 47 | 47 | 47 | 2781 | 203 |
-| [Mystic Succession](mystic-succession.md) | 62 | 49 | 48 | 49 | 3319 | 120 |
-| [Maehwa Awakening](maehwa-awakening.md) | 74 | 54 | 54 | 53 | 1891 | 88 |
-| [Corsair Awakening](corsair-awakening.md) | 66 | 51 | 51 | 51 | 3106 | 278 |
+| [Striker Succession](striker-succession.md) | 62 | 47 | 47 | 47 | 2809 | 205 |
+| [Mystic Succession](mystic-succession.md) | 62 | 49 | 48 | 49 | 3420 | 118 |
+| [Maehwa Awakening](maehwa-awakening.md) | 74 | 54 | 54 | 53 | 1938 | 90 |
+| [Corsair Awakening](corsair-awakening.md) | 66 | 51 | 51 | 51 | 3106 | 71 |
 | [Sage Succession](sage-succession.md) | 42 | 29 | 29 | 29 | 1086 | 86 |
-| [Valkyrie Succession](valkyrie-succession.md) | 65 | 40 | 40 | 40 | 2053 | 68 |
-| [Tamer Awakening](tamer-awakening.md) | 78 | 55 | 54 | 55 | 1854 | 210 |
-| [Tamer Succession](tamer-succession.md) | 65 | 42 | 41 | 42 | 1194 | 163 |
+| [Valkyrie Succession](valkyrie-succession.md) | 65 | 41 | 41 | 41 | 2116 | 70 |
+| [Tamer Awakening](tamer-awakening.md) | 78 | 55 | 54 | 55 | 1874 | 119 |
+| [Tamer Succession](tamer-succession.md) | 65 | 42 | 41 | 42 | 1194 | 71 |
 | [Ranger Succession](ranger-succession.md) | 51 | 36 | 36 | 35 | 1217 | 146 |
 | [Corsair Succession](corsair-succession.md) | 51 | 37 | 37 | 37 | 2090 | 268 |
-| [Musa Succession](musa-succession.md) | 57 | 41 | 41 | 41 | 1490 | 58 |
+| [Musa Succession](musa-succession.md) | 57 | 41 | 41 | 41 | 1438 | 58 |
 | [Hashashin Succession](hashashin-succession.md) | 45 | 31 | 31 | 30 | 1399 | 53 |
 
 "Unsure": every way from that start into the other skill needs a condition that

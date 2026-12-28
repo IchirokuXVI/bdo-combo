@@ -17,8 +17,8 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | hits not explained | 1 |
 | with ways into other skills | 55 |
 | starts | 90 |
-| pairs "start of A into B" with a way in | 1854 |
-| of them only with a condition that could not be judged | 210 |
+| pairs "start of A into B" with a way in | 1874 |
+| of them only with a condition that could not be judged | 119 |
 
 ## Checks
 
@@ -32,7 +32,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | skills with damage | 53 in both; 1 only here, 22 only in ours |
 | hits against the tooltip | 32 same; 7 same, with a key held or pressed; 6 same, line by line, over all its versions; 3 each tooltip line alone; 3 same, with every max used; 2 within the tooltip's max, over all its versions; 1 not explained; 1 same, line by line |
 | the time rule against the lengths stored in the class's file | 4483 of 4487 directly, 4 more when counted in steps of 1/100 s; 64 with slow motion left out |
-| ways into a skill, on foot, with a condition that has no name | 18442 of 144012: kind 21 14710, word 60 1731, word 246 1680, word 216 321 |
+| ways into a skill, on foot, with a condition that has no name | 3732 of 144012: word 60 1731, word 246 1680, word 216 321 |
 
 ## Differences
 
@@ -66,7 +66,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
 | 1238 | Heuklang: Lightning of Earth | hits | tooltip 1739% x2, 3618% x3; found 1739%: 3; 3618%: none | **unexplained** |
 
-Conditions that could not be judged, by the pairs that need them: `kind21?(1,0,0)` 92; `word216?` 48; `not learned(1306)` 40; `buff(8009,0,0)` 30.
+Conditions that could not be judged, by the pairs that need them: `word216?` 48; `not learned(1306)` 40; `buff(8009,0,0)` 31.
 
 Leaps, taken to land on level ground: 1938 Skyreach.
 
@@ -114,7 +114,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 1926 | Legendary Beast Dance IV | 4 | 4486% x4, 4486% x4, 8077% x2 | each tooltip line alone | 249, 141, 236, 143 |
 | 1927 | Cloud Stomping | 7 | 5665% x1, 3776% x1 | same, with a key held or pressed | 202, 171 |
 | 1929 | Echo Pierce III | 6 | 5028% x2 | same | 131, 8 |
-| 1932 | Moonlight Strike III | 4 | 4758% x2 | same | 114, 2 |
+| 1932 | Moonlight Strike III | 4 | 4758% x2 | same | 114, 116 |
 | 1934 | Flow: Ascension | 3 | 6576% x2 | same | 137 |
 | 1935 | Heuklang: Howling | 10 | 531% x4, 6086% x2 | same | 171 |
 | 1937 | Flow: Intimidation | 6 | 4516% x2 | same | 163 |
@@ -131,7 +131,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 2916 | Absolute: Jolt Wave | 0 | 1770% x2 | same | 206 |
 | 2917 | Absolute: Flurry of Kicks | 0 | 797% x1, 797% x2 | same, with a key held or pressed | 83 |
 | 2918 | Absolute: Evasive Attack | 0 | 2125% x1 | same | 119 |
-| 2920 | Absolute: Soaring Kick | 15 | 1346% x2 | same, with a key held or pressed | 66, 214 |
+| 2920 | Absolute: Soaring Kick | 15 | 1346% x2 | same, with a key held or pressed | 56, 204 |
 | 2921 | Absolute: Flash | 6 | 3030% x2 | same | 137 |
 | 2922 | Absolute: Flash Pole Thrust | 0 | 3384% x2 | same | 135 |
 | 2923 | Absolute: Flash Stance Shift | 0 | 3511% x2 | same | 114 |

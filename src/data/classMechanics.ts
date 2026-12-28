@@ -85,6 +85,9 @@ export type Shortens = {
   source?: string
 }
 
+/** A skill whose use starts other skills' cooldowns again: the last arrow of a skill that loads several. */
+export type Restarts = { skill: number; of: readonly number[]; why: string; source?: string }
+
 /** Skills that give a state, when they are used or once a hit has landed. */
 export type GiveData = Asks & {
   state: string
@@ -127,6 +130,8 @@ export type Addition = Sourced & Asks & {
   starts?: readonly string[]
   /** They come when the skill is left before its first own hit, and only then: a cloud that goes on alone. */
   left_early?: true
+  /** They are lost when one of these skills comes straight after: it takes away what would land them. */
+  not_into?: readonly number[]
   /** The skill whose tooltip gives `percent`. */
   tooltip?: number
 }
@@ -179,6 +184,7 @@ export type ClassMechanics = {
   in_form?: readonly InForm[]
   to_form?: readonly ToForm[]
   shortens?: readonly Shortens[]
+  restarts?: readonly Restarts[]
   left_out?: readonly LeftOut[]
 }
 

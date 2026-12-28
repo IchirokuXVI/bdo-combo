@@ -18,7 +18,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | with ways into other skills | 49 |
 | starts | 133 |
 | pairs "start of A into B" with a way in | 5617 |
-| of them only with a condition that could not be judged | 3010 |
+| of them only with a condition that could not be judged | 2906 |
 
 ## Checks
 
@@ -32,7 +32,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | skills with damage | 47 in both; 1 only here, 20 only in ours |
 | hits against the tooltip | 42 same; 3 same, with a key held or pressed; 2 same, with every max used; 1 each tooltip line alone; 1 same, line by line |
 | the time rule against the lengths stored in the class's file | 3943 of 3947 directly, 4 more when counted in steps of 1/100 s; 19 with slow motion left out |
-| ways into a skill, on foot, with a condition that has no name | 13347 of 140952: kind 21 13347 |
+| ways into a skill, on foot, with a condition that has no name | 0 of 140952 |
 
 ## Differences
 
@@ -60,7 +60,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 9838 | Hand of Elion | damage only in ours | | a passive that no piece uses: only its tooltip is in the files |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
 
-Conditions that could not be judged, by the pairs that need them: `buff(4558,0,0)` 1267; `buff(4568,0,0)` 830; `not buff(4558,0,0)` 274; `buff(4588,0,0)` 136; `not buff(4568,0,0)` 126; `kind21?(1,0,0)` 104; `buff(4598,0,0)` 68; `buff(4603,0,0)` 68; `not learned(9784)` 33; `not buff(4568,0,0) and not usable(9796,0,0) and rage mode and rage points(4,10000,0) and rage skill usable(9723,0,0)` 30; `rage mode and rage points(4,20000,0) and rage skill usable(9747,0,0)` 26; `kind21?(1,0,0) and not buff(4558,0,0)` 20; 4 more.
+Conditions that could not be judged, by the pairs that need them: `buff(4558,0,0)` 1267; `buff(4568,0,0)` 830; `not buff(4558,0,0)` 294; `buff(4588,0,0)` 136; `not buff(4568,0,0)` 126; `buff(4598,0,0)` 68; `buff(4603,0,0)` 68; `not learned(9784)` 33; `not buff(4568,0,0) and not usable(9796,0,0) and rage mode and rage points(4,10000,0) and rage skill usable(9723,0,0)` 30; `rage mode and rage points(4,20000,0) and rage skill usable(9747,0,0)` 26; `buff(4558,0,0) and rage mode and rage points(4,20000,0) and rage skill usable(9829,0,0)` 14; `buff(4568,0,0) and rage mode and rage points(4,10000,0) and rage skill usable(9723,0,0)` 7; 2 more.
 
 Leaps, taken to land on level ground: 9739 Absolute: Culling the Dead, 9787 Sacra: Culling the Dead IV, 9833 Purga: Raining Curses IV, 9851 Horizon Cleave.
 
@@ -87,7 +87,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 |---|---|---|---|---|---|
 | 3559 | Godslayer: Force Palm | 120 | 16889% x1, 16889% x2 | same | 524 |
 | 9676 | Absolute: Goyen's Greatsword Arts | 0 | 1994% x1, 1994% x1, 1994% x1, 1994% x1 | same, with a key held or pressed | 253 |
-| 9679 | Gallows Grip | 15 | 3420% x2 | same, with a key held or pressed | 131, 175 |
+| 9679 | Gallows Grip | 15 | 3420% x2 | same, with a key held or pressed | 118, 162 |
 | 9682 | Absolute: Line Breaker | 8 | 5339% x1, 5339% x2 | same | 271 |
 | 9685 | Absolute: Rising Slash | 8 | 6034% x2 | same | 238 |
 | 9688 | Absolute: Oblique Rising Slash | 8 | 5094% x2 | same | 192 |

@@ -18,7 +18,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | with ways into other skills | 37 |
 | starts | 68 |
 | pairs "start of A into B" with a way in | 1674 |
-| of them only with a condition that could not be judged | 255 |
+| of them only with a condition that could not be judged | 70 |
 
 ## Checks
 
@@ -32,7 +32,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | skills with damage | 32 in both; 2 only here, 32 only in ours |
 | hits against the tooltip | 22 same; 9 same, with a key held or pressed; 2 each tooltip line alone; 2 other hits than the tooltip's; 1 within the tooltip's max; 1 same, with every max used |
 | the time rule against the lengths stored in the class's file | 4105 of 4109 directly, 4 more when counted in steps of 1/100 s; 85 with slow motion left out |
-| ways into a skill, on foot, with a condition that has no name | 22307 of 154360: kind 21 21819, word 216 488 |
+| ways into a skill, on foot, with a condition that has no name | 488 of 154360: word 216 488 |
 
 ## Differences
 
@@ -73,7 +73,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
 | 5151 | Jordun Training V | damage only here | | in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out |
 
-Conditions that could not be judged, by the pairs that need them: `kind21?(1,0,0)` 185; `not learned(5124)` 60; `loop count(4,1,0)` 6; `kind21?(1,0,0) and loop count(4,1,0)` 2; `buff(59493,0,0)` 2.
+Conditions that could not be judged, by the pairs that need them: `not learned(5124)` 60; `loop count(4,1,0)` 8; `buff(59493,0,0)` 2.
 
 Leaps, taken to land on level ground: 5059 Absolute: Omua's Objurgation, 6115 Sturdy Smite.
 
@@ -115,7 +115,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 5040 | Absolute: Frenzy | 5 | 869% x2, 869% x2 | same, with a key held or pressed | 110 |
 | 5044 | Absolute: Fervor | 5 | 1464% x1, 1464% x1, 1464% x1, 1464% x2 | same, with a key held or pressed | 98 |
 | 5059 | Absolute: Omua's Objurgation | 7 | 4524% x2 | same | 192, 274, 180, 176, 274, 156, 179 |
-| 5062 | Absolute: Chokeslam | 15 | 490% x2 | same, with a key held or pressed | 121 |
+| 5062 | Absolute: Chokeslam | 15 | 490% x2 | same, with a key held or pressed | 99 |
 | 5063 | Flow: Black Blood Eruption | 9 | 11056% x3 | other hits than the tooltip's | 196 |
 | 5077 | Absolute: Torso Ripper | 7 | 3211% x1 | same, with a key held or pressed | 323, 296, 343 |
 | 5099 | Juggernaut III | 12 | 1342% x1 | same | 83, 83, 10 |

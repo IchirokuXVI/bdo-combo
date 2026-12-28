@@ -69,10 +69,10 @@ Skills whose largest use in the app is below the sum of their tooltip:
 
 | skill | tooltip, % | app at most, % | why |
 |---|---|---|---|
-| 3107 Absolute: Death's Descent | 3 724 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
+| 3107 Absolute: Death's Descent | 3 724 | 3 724 | `mechanic`: a grab, which never catches a monster (the owner, 2026-12-28). The attack it makes when nobody is caught counts (decision 0082) |
 | 2094 Drastic Measure III | 40 454 | 25 304 | `charge`: the tooltip lists the damage before and after a full charge; one use has one of them |
-| 2095 Flash Bondage | 3 588 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
-| 3118 Absolute: Ground Thrust | 4 500 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
+| 2095 Flash Bondage | 3 588 | 1 794 | `mechanic`: a grab, which never catches a monster (the owner, 2026-12-28). The attack it makes when nobody is caught counts (decision 0082) |
+| 3118 Absolute: Ground Thrust | 4 500 | 4 500 | counted in full since 2026-12-28 |
 | 2091 Sudden Decapitation IV | 78 830 | 30 515 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 2087 Sura Katana Training V | 11 484 | 1 813 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 | 3102 Absolute: Wind Slash | 7 910 | 1 582 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |

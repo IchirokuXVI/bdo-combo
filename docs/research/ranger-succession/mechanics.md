@@ -48,7 +48,7 @@ Both are from the class sheet (S71), by its author: the same skills with and wit
 
 The order of both is **wrong as written**: SPACE after 2857 Absolute: Will of the Wind makes the character jump, and 4117 does not come out (tested by the owner, 2026-12-28; the files have no such way either). The order was read from a formula. Will of the Wind, Regeneration, Extreme Charging Wind has both ways in the files.
 
-**Ours**, the best of the generator at 8 s, "Most damage", default Parameters: 2857 Absolute: Will of the Wind, 4187 Prime: Blasting Gust III, 4117 Prime: Extreme Charging Wind, 1895 Binding Arrow, 4199 Prime: Penetrating Wind IV, 2737 Squall Shot, 4236 Prime: Regeneration, 4235 Prime: Nature's Tremble, 6134 Elvia: Distorted Commune, 2738 Tearing Shot, 4118 Prime: Evasive Explosion Shot, 4117 Prime: Extreme Charging Wind, 321 Evasive Landing Shot III, 2860 Absolute: Evasive Shot, 4196 Prime: Tearing Arrow IV, 2860 Absolute: Evasive Shot, 2868 Absolute: Pinpoint, 4187 Prime: Blasting Gust III. 10.34 s, 712 391% damage, 68 871 %/s (the same steps scored again on 2026-12-27) (the same steps scored again on 2026-12-27).
+**Ours**, the best of the generator at 8 s, "Most damage", default Parameters: 2857 Absolute: Will of the Wind, 4236 Prime: Regeneration, 4117 Prime: Extreme Charging Wind, 1895 Binding Arrow, 4199 Prime: Penetrating Wind IV, 1416 Flow: Bypassing Wind, 4196 Prime: Tearing Arrow IV, 4193 Prime: Razor Wind IV, 4117 Prime: Extreme Charging Wind, 2860 Absolute: Evasive Shot, 2737 Squall Shot. 7.67 s, 765 691% damage, 99 887 %/s (made again on 2026-12-28, without Elvia skills, decision 0083).
 
 ## Differences
 

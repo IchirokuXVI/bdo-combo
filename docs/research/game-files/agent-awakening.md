@@ -17,7 +17,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | hits not explained | 0 |
 | with ways into other skills | 40 |
 | starts | 123 |
-| pairs "start of A into B" with a way in | 2548 |
+| pairs "start of A into B" with a way in | 2671 |
 | of them only with a condition that could not be judged | 86 |
 
 ## Checks
@@ -32,7 +32,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | skills with damage | 37 in both; 1 only here, 17 only in ours |
 | hits against the tooltip | 22 same; 12 same, with every max used; 3 same, line by line; 2 same, with a key held or pressed; 1 within the tooltip's max |
 | the time rule against the lengths stored in the class's file | 3952 of 3958 directly, 6 more when counted in steps of 1/100 s; 21 with slow motion left out |
-| ways into a skill, on foot, with a condition that has no name | 13386 of 101159: kind 21 12992, word 216 394 |
+| ways into a skill, on foot, with a condition that has no name | 394 of 101159: word 216 394 |
 
 ## Differences
 
@@ -81,7 +81,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 |---|---|---|---|---|---|
 | 3559 | Godslayer: Force Palm | 120 | 16889% x1, 16889% x2 | same | 437 |
 | 9137 | Wraith Scythe Mastery V | 0 | 1872% x1, 1872% x1, 1872% x1, 1872% x1, 1872% x1, 1872% x1, 1872% x2, 1872% x1, 1872% x1, 1872% x1, 1872% x2 | same, with a key held or pressed | 145, 162 |
-| 9139 | To the Gallows | 15 | 1502% x2, 8411% x2 | same, line by line | 29, 29 |
+| 9139 | To the Gallows | 15 | 1502% x2, 8411% x2 | same, line by line | 173, 173 |
 | 9140 | Flow: Wraith Unbound | 6 | 10020% x2 | same | 348, 304 |
 | 9144 | Wraith Round III | 9 | 1522% x1, 1522% x1, 3821% x4, 3821% x2 | same, line by line | 473, 440, 424, 424, 457, 440, 457, 392 |
 | 9147 | Wraith's Lament III | 8 | 15023% x2 | same | 314, 287, 295, 292, 287 |

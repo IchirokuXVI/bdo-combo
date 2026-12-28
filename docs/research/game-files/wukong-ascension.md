@@ -32,7 +32,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | skills with damage | 31 in both; 13 only here, 21 only in ours |
 | hits against the tooltip | 39 same; 3 same, with a key held or pressed; 2 each tooltip line alone; 2 same, line by line |
 | the time rule against the lengths stored in the class's file | 3843 of 3847 directly, 4 more when counted in steps of 1/100 s; 19 with slow motion left out |
-| ways into a skill, on foot, with a condition that has no name | 16521 of 204237: kind 21 16521 |
+| ways into a skill, on foot, with a condition that has no name | 0 of 204237 |
 
 ## Differences
 
@@ -131,8 +131,8 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 9568 | It Ain't Over Yet! | 5 | 8039% x2 | same | 193, 225, 225, 193, 225, 193 |
 | 9571 | Again III | 3 | 4334% x3 | same | 209, 187, 187, 209 |
 | 9572 | Once Again! | 3 | 6192% x3 | same | 209, 187, 187, 209 |
-| 9578 | Gotcha II | 16 | 1776% x1, 3515% x2 | same, with a key held or pressed | 173, 177, 173, 177 |
-| 9579 | Gotcha Now! | 15 | 2324% x1, 5021% x2 | same, with a key held or pressed | 173, 177, 173, 177 |
+| 9578 | Gotcha II | 16 | 1776% x1, 3515% x2 | same, with a key held or pressed | 162, 166, 162, 166 |
+| 9579 | Gotcha Now! | 15 | 2324% x1, 5021% x2 | same, with a key held or pressed | 162, 166, 162, 166 |
 | 9603 | Strike 'Em! | 0 | 8306% x2, 2161% x1 | same, line by line | 240 |
 | 9605 | Fighting Buddha | 30 | 5233% x5 | same | 509 |
 | 9608 | Tormenting Spike III | 8 | 10551% x2 | same | 310, 302, 302, 403, 243, 403, 343 |

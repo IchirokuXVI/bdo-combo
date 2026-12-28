@@ -48,7 +48,7 @@ The player wrote the names.
 **B**: 4839 Frenzied Strikes III, 1736 Solar Flare IV, 1737 Flow: Overwhelm, 1748 Flow: Armor Break, 1728 Balance Strike III, 1729 Flow: Hilt Strike, 6463 Chain: Heaven's Cleave, 1738 Flow: Slashing the Dead, 1758 Flow: Reckless Blow, 1762 Grave Digging IV.
 The player wrote the names. The first half of a loop of two; the second half ends with Ankle Break (1755), Pulverize (1753) and Tempest (1754).
 
-**Ours**, the best of the generator at 11 s, "Most damage", default Parameters: 1730 Flow: Knee Kick, 1748 Flow: Armor Break, 1728 Balance Strike III, 1729 Flow: Hilt Strike, 1722 Greatsword Training V, 1762 Grave Digging IV, 6463 Chain: Heaven's Cleave, 388 Severing Thrust, 2847 Absolute: Forward Slash, 6139 Elvia: Divided Will, 4839 Frenzied Strikes III, 1728 Balance Strike III, 1729 Flow: Hilt Strike, 1748 Flow: Armor Break, 1758 Flow: Reckless Blow, 1755 Flow: Ankle Break, 1736 Solar Flare IV, 1737 Flow: Overwhelm, 6463 Chain: Heaven's Cleave, 2733 Seismic Strike, 4054 Dusk Slash, 2844 Absolute: Shield Charge. 10.72 s, 1 008 627% damage, 94 131 %/s (the same steps scored again on 2026-12-27).
+**Ours**, the best of the generator at 11 s, "Most damage", default Parameters: 1730 Flow: Knee Kick, 1748 Flow: Armor Break, 1728 Balance Strike III, 1729 Flow: Hilt Strike, 1722 Greatsword Training V, 1762 Grave Digging IV, 1738 Flow: Slashing the Dead, 1737 Flow: Overwhelm, 6463 Chain: Heaven's Cleave, 1753 Pulverize III, 1754 Flow: Tempest, 1755 Flow: Ankle Break, 1748 Flow: Armor Break, 1768 Merciless IV, 1736 Solar Flare IV, 1728 Balance Strike III, 1729 Flow: Hilt Strike, 4839 Frenzied Strikes III, 1738 Flow: Slashing the Dead, 1737 Flow: Overwhelm, 6463 Chain: Heaven's Cleave, 388 Severing Thrust, 2843 Absolute: Counter, 2844 Absolute: Shield Charge. 10.92 s, 1 098 042% damage, 100 527 %/s (made again on 2026-12-28, without Elvia skills, decision 0083).
 
 ## Differences
 
@@ -66,7 +66,7 @@ Skills whose largest use in the app is below the sum of their tooltip:
 | 1722 Greatsword Training V | 3 356 | 1 572 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 2833 Absolute: Heavy Strike | 4 006 | 3 204 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 2831 Absolute: Slash | 6 096 | 1 524 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 2852 Absolute: Take Down | 2 931 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
+| 2852 Absolute: Take Down | 2 931 | 0 | `mechanic`: a grab. Its damage comes only on a caught enemy, and a monster is never caught (the owner, 2026-12-28; decision 0082) |
 
 ## Second look, 2026-12-27
 
