@@ -680,7 +680,7 @@ No combo or layout offers it; the Skills page shows it, with why
 | `tooltip` | yes | the other lines of the tooltip, in its order, protections among them; no damage line. May be empty |
 | `buffs` | yes | a list of buffs, below. A hit names a buff by its place in this list, from 0 |
 | `hits_check` | no, on a skill with damage | how the attacks in the pieces compare with the tooltip, in the words of [`classes.md`](../docs/research/game-files/classes.md). One that starts with `NO` is not explained: the app counts the hits the pieces give and says "estimated" |
-| `hits_under` | no | the skill whose number, and so whose damage and buffs, every attack of this one carries. Its own number: `damage` is our value, of a skill counted "on one enemy", and counts in full in place of the attacks |
+| `hits_under` | no | the skill whose number, and so whose damage and buffs, every attack of this one carries. Its own number: `damage` is our value, of a skill counted "on one enemy" or one whose every start lands more attacks than our value has hits (Absolute: Last Words), and counts in full in place of the attacks |
 | `versions` | no | Wukong: skill number → `name`, `damage` of a stronger version that does the damage of the hits with `version` |
 | `starts` | yes | start (`a`, `b`, …) → a route, below: the ways the skill can begin. `{}`: a skill with no damage, which has no time |
 | `continues` | no | a route: the pieces when a key is held or pressed on, for a skill that does more damage so and no start of which is `held` |
@@ -901,11 +901,12 @@ when the game has passed it:
 | the skill or the field is not in the data file, or no data file has the class and spec | the entry is about nothing |
 | `value` equals the files' value | the entry is not needed |
 
-The file has seven entries. Three are `ignore`: the Succession versions of
-`corrections.md` that cannot be used anymore. The fourth sets the `damage` of
-Ranger's Descending Current to the 5 hits the owner measured. Its pieces stay
+Among its entries: three `ignore` the Succession versions of
+`corrections.md` that cannot be used anymore. One sets the `damage` of
+Ranger's Descending Current to the 5 hits the owner measured, one that of
+Agent's Absolute: Last Words to its 3. Their pieces stay
 as the files give them (decision 0056, point 6). Two set the `damage` of Striker's Explosive Jolt, in each spec, to the 3 equal
-hits the owner measured: its tooltip is wrong. The last sets that of Striker's Endless Explosion to its 8 hits.
+hits the owner measured: its tooltip is wrong. One sets that of Striker's Endless Explosion to its 8 hits.
 
 Example (client 3554, owner's test of 2026-12-24):
 
