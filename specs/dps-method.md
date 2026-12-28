@@ -433,7 +433,7 @@ above. What differs is below; it follows
 | Played by itself with another skill (`part_of`) | never a step: the combo builder, the generator and the suggestions do not offer it, and in a saved combo it is a step with no time ("What is shown when data is missing"). Carver: Typhoon (1278) of Musa: Carver does its hits by itself when it is ready, every 8 s. **Not counted yet:** Prime: Carver always counts 6060, where it does 12452 with Typhoon ready (owner, 2026-12-26). When it is ready is a state of the combo, for the engine of [decision 0065](decisions/0065-class-mechanics-in-a-combo.md) |
 | No time | a skill with no `starts`, or with no entry in the file: "What is shown when data is missing" |
 | The other checks | First skill, Entry, After a wait and Last skill never fail; where the game may not let a skill come out there is a warning ("What can start a combo", below). Cooldown uses `cooldown` of the file; `cooldowns_cut` is not applied |
-| Critical bonus | `crit / 100` |
+| Critical bonus | `crit / 100`, but for the hits in `crits` ("What a class adds") |
 | Timings off | the plain sum uses the damage lines of the tooltip; for a skill with more hits in the files than those lines add up to, the damage of the files ("More hits than the tooltip lists", below) |
 
 **Hits.** `base` of a use is the sum over the attacks it has landed
@@ -549,6 +549,7 @@ was read as its first ("Lines on cooldown between the others", above).
 | `not_into` (`proposed`, 2026-12-28) | the hits do not come when one of these skills comes straight after, as it takes away what lands them. Sorceress Awakening, 1800: 2 × 5187 + 4 × 928 = 14 086, and 10 374 with 1801 next |
 | A stronger version, always on or only from some `starts` | a factor on the own hits, not on the additions |
 | Critical hits and buffs | those of the skill, for the additions too |
+| `crits`: a critical bonus on some of the hits only | those named in the file have their own bonus, the rest the skill's, each with its own `p`. Agent Awakening, 9167 Wraithfire: 7884% without a bonus and 29 344% with +100%. At `crit_rate` 0.63 and `crit_damage` 2.795: 7884 × 2.13085 + 29 344 × 2.795 = 98 816.1, not 104 052.3 |
 | Is the helper there? | always, from the first skill |
 
 Worked example, Tamer Awakening, 1921 Allround Spinner: 6 × 5309 = 31 854, and
