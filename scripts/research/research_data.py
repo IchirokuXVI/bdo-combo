@@ -525,7 +525,7 @@ def class_states_problems(at, kinds, skills, tooltips):
     if len(forms) < len(kinds.get('forms', [])) or len(forms) == 1 or set(forms) & set(states):
         out.append(f'{at}: forms: two or more, each once, and no name of a state')
     for i, f in forms.items():
-        if {'id', 'name', 'why'} - set(f) or set(f) - {'id', 'name', 'why', 'start'} or f.get('start', True) is not True:
+        if {'id', 'name', 'why'} - set(f) or set(f) - {'id', 'name', 'why', 'start', 'only'} or f.get('start', True) is not True:
             out.append(f'{at}: form {i}: needs id, name and why; start is true')
     usable = lambda numbers: bool(numbers) and all(skills.get(str(n), {}).get('starts') for n in numbers)  # noqa: E731
     asking = [n for r in kinds.get('in_form', []) for n in r.get('skills', [])]
@@ -547,10 +547,12 @@ def class_states_problems(at, kinds, skills, tooltips):
         if 'source' in r and not MECHANIC_SOURCE.match(r['source']):
             out.append(f'{w}: {MECHANIC_SOURCE_IS}')
     for i, s in states.items():
-        if {'id', 'name', 'why'} - set(s) or set(s) - {'id', 'name', 'why', 'seconds', 'most', 'start', 'class_buff', 'wait_ends'}:
+        if {'id', 'name', 'why'} - set(s) or set(s) - {'id', 'name', 'why', 'seconds', 'most', 'start', 'class_buff', 'wait_ends', 'worth', 'units', 'when_up', 'given_by'}:
             out.append(f'{at}: state {i}: needs id, name and why, and no unknown field')
-        if s.get('start', 0) > s.get('most', 1) or not all(_num(s.get(k, 1)) and s.get(k, 1) > 0 for k in ('seconds', 'most', 'start')):
-            out.append(f'{at}: state {i}: seconds, most and start are above 0, and start is not above most')
+        if s.get('start', 0) > s.get('most', 1) or not all(_num(s.get(k, 1)) and s.get(k, 1) > 0 for k in ('seconds', 'most', 'start', 'worth')):
+            out.append(f'{at}: state {i}: seconds, most, start and worth are above 0, and start is not above most')
+        if ('units' in s) != ('most' in s):
+            out.append(f'{at}: state {i}: units goes with most')
     states = {**states, **{i: {} for i in forms}}  # a condition names either
     used = set()
     for kind in ('gives', 'versions', 'added'):
@@ -594,6 +596,22 @@ def class_states_problems(at, kinds, skills, tooltips):
             lost = any(e.startswith('Critical Hit Rate') and 'Nullified during cooldown' in e for n in numbers for e in tooltips.get(str(n), {}).get('effects', []))
             if kind == 'versions' and r.get('on_cooldown') == 'only' and lost and 'crit' not in r and not r.get('no_crit'):
                 out.append(f'{w}: its tooltip takes a critical bonus away on cooldown: say in crit what is left')
+    shown = kinds.get('shown')
+    rows = forms or any(not s.get('class_buff') for s in states.values())
+    if bool(shown) != bool(rows) or shown and (set(shown) - {'about', 'forms'} or not shown.get('about') or 'forms' in shown and not forms):
+        out.append(f'{at}: shown: needs about, in a class and spec with states or forms, and only there; forms names their row')
+    for r in kinds.get('learned', []):
+        w = f"{at}: learned {r.get('skill')}"
+        if {'skill', 'line', 'why'} - set(r) or set(r) - {'skill', 'line', 'why', 'source', 'form', 'gives', 'stronger', 'versions'}:
+            out.append(f'{w}: needs skill, line and why, and no unknown field'); continue
+        if str(r['skill']) not in tooltips or r.get('form', next(iter(forms), None)) not in {*forms, None}:
+            out.append(f'{w}: no such skill of the spec, or no such form')
+        if 'gives' in r and (set(r['gives']) != {'skills', 'seconds', 'gives'} or not usable(r['gives']['skills']) or not r['gives']['seconds'] > 0):
+            out.append(f'{w}: gives needs skills that can be used, seconds above 0 and gives')
+        for kind, value in (('stronger', 'by'), ('versions', 'percents')):
+            for one in r.get(kind, []):
+                if set(one) != {'skill', 'what', 'why', value} or not usable([one['skill']]):
+                    out.append(f"{w}: {kind} {one.get('skill')}: needs skill, what, why and {value}")
     for g in kinds.get('groups', []):
         if set(g) != {'states', 'most', 'why'} or type(g['most']) is not int or not 0 < g['most'] < len(g['states']) or set(g['states']) - set(states):
             out.append(f"{at}: group {g.get('states')}: needs states of the class, why, and most, below their number")
@@ -614,7 +632,7 @@ def class_mechanics_problems():
             out.append(f'{at}: {spec}: no such class and spec'); continue
         skills = _load(os.path.join(RESEARCH, spec, 'game-skills.json'))['skills']
         tooltips = _load(os.path.join(RESEARCH, spec, TOOLTIPS))['skills']
-        out += [f'{at}: {spec}: unknown kind {k}' for k in set(kinds) - {'added', 'stronger', 'states', 'gives', 'versions', 'forms', 'in_form', 'to_form', 'shortens', 'groups', 'left_out'}]
+        out += [f'{at}: {spec}: unknown kind {k}' for k in set(kinds) - {'added', 'stronger', 'states', 'gives', 'versions', 'forms', 'in_form', 'to_form', 'shortens', 'groups', 'left_out', 'learned', 'shown'}]
         out += class_states_problems(f'{at}: {spec}', kinds, skills, tooltips)
         for kind, values in (('added', {'percent', 'hits'}), ('stronger', {'by'})):
             rows = kinds.get(kind, [])

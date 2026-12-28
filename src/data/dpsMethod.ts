@@ -16,7 +16,8 @@
 //
 // Not built here (out of scope, see the spec): the on-cooldown damage of a
 // skill, the first 10 s of a loop, a displayed AP in place of the total.
-import { isState, ON_COOLDOWN, type ClassStates } from './classStates.ts'
+import { isState, ON_COOLDOWN, type ClassStates, type StateNow } from './classStates.ts'
+import type { ClassMechanics } from './classMechanics.ts'
 import { countedPassives, PASSIVE, withOneSpeed, type TimedPassive } from './classPassives.ts'
 import type { AddOnKind, Monster, SkillAddOn, Stats } from './parameters.ts'
 import type { ComboKind, SkillCode } from './researchData.ts'
@@ -202,6 +203,8 @@ export type MethodSource = {
   again: (skill: string, from: string | undefined) => boolean
   /** What the class builds up and uses up; none when nothing. `classBuff`: its toggle is on. */
   states: (classBuff: boolean) => ClassStates | undefined
+  /** The values behind `states`, with what is learned; none when the class has none. */
+  mechanics?: ClassMechanics
   /** Whether a style of the generator and the suggestions leaves the skill out. */
   leftOut: (skill: string, style: string) => boolean
   /** What these skills do that no figure counts, for a user to read. */
@@ -251,6 +254,15 @@ export type MethodData = {
   /** What the class buff gives. None when the class and spec has no known one. */
   classBuff?: Gives
   zones: ZonesFile
+  /** The learned skills it counts: those that change others, or the form a combo starts in. */
+  learned?: readonly string[]
+  /**
+   * The skills of a choice that change others, while none is learned: the better one for a combo counts
+   * (`scoreWith`). This data counts neither.
+   */
+  open?: readonly string[]
+  /** The same data with these learned too. */
+  learn?: (skills: readonly string[]) => MethodData
 }
 
 /**
@@ -407,7 +419,20 @@ export type StepBuff = {
   after?: number
 }
 
+/** What the class has built up at a step (decision 0081). */
+export type StepBuilt = {
+  /** The codes of the states and the form that are up when it starts, and `ON_COOLDOWN`. */
+  up: ReadonlySet<string>
+  /** The states when it starts, and once it has used some up and given some. */
+  before: readonly StateNow[]
+  after: readonly StateNow[]
+  /** The codes after it: the form it leads into. */
+  ended: ReadonlySet<string>
+}
+
 export type StepResult = {
+  /** Counted steps of a class that builds something up, or that has other damage on cooldown. */
+  built?: StepBuilt
   skill: string
   /** With timings on. */
   state?: StepState
@@ -1615,11 +1640,12 @@ function score(
   // end of the counted steps.
   const renewals = new Map<string, number[]>(effects.map((e) => [e.code, []]))
   const atEnd = new Map(before)
-  const stepBuffs: { up: StepBuff[]; applies: StepBuff[] }[] = []
+  const stepBuffs: Pick<StepResult, 'up' | 'applies' | 'built'>[] = []
   for (const w of counted) {
     const { start, up, use } = w
     if (w.wait > EPSILON) states?.wait(atEnd)
     const upNow = buffsAt(atEnd, start, up)
+    const built = states && { up: new Set([...up].filter(isState)), before: states.now(atEnd, start) }
     for (const effect of effects) {
       if (use?.applies.includes(effect.code)) renewals.get(effect.code)!.push(start)
     }
@@ -1631,7 +1657,11 @@ function score(
         ? { ...buff, seconds: exact(buff.seconds - after), after }
         : buff,
     )
-    stepBuffs.push({ up: upNow, applies })
+    stepBuffs.push({
+      up: upNow,
+      applies,
+      ...(built && { built: { ...built, after: states.now(atEnd, start), ended: new Set([...atEnd.keys()].filter(isState)) } }),
+    })
   }
   const endSpeed = speedOf(upAt(atEnd, duration))
 

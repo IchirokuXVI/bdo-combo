@@ -43,6 +43,14 @@ export type StateData = {
   class_buff?: boolean
   /** A wait ends it. */
   wait_ends?: boolean
+  /** How many one of it stands for, to show: a level of 3 ions. Left out: 1. */
+  worth?: number
+  /** For one there can be more of: "ions". */
+  units?: string
+  /** Why a skill does less while it is up: "Carver: Typhoon is on cooldown". Left out: that it is up. */
+  when_up?: string
+  /** What gives it, in place of the names of the skills. */
+  given_by?: string
 }
 
 /**
@@ -56,6 +64,8 @@ export type FormData = {
   why: string
   /** Every combo starts in it. */
   start?: true
+  /** What to say of a skill that only this form has. Left out: that only the form has it. */
+  only?: string
 }
 
 /** Skills that only come out in one of these forms. */
@@ -130,7 +140,35 @@ export type StateGroup = { states: readonly string[]; most: number; why: string 
 /** Something these skills do that is not counted, for a user to read in Checks. */
 export type LeftOut = { skills: readonly number[]; what: string; why: string }
 
+/**
+ * A skill that is learned in place of another, before the fight, and that changes others, or is the form a
+ * combo starts in (decision 0066). Its lists count only when it is learned.
+ */
+export type Learned = {
+  skill: number
+  /** What it does, for a user who chooses: "Changes 2 skills: damage +10%". */
+  line: string
+  why: string
+  source?: string
+  /** The form a combo starts in with it. */
+  form?: string
+  /** A buff that these skills then give on a hit. */
+  gives?: { skills: readonly number[]; seconds: number; gives: Readonly<Record<string, number>> }
+  stronger?: readonly Stronger[]
+  versions?: readonly Version[]
+}
+
+/** How the Timeline shows what a class builds up. */
+export type Shown = {
+  /** What the rows are about: "A jutsu lasts 30 s, or until a skill uses it up." */
+  about: string
+  /** The name of the row of the forms: "Ammo". Left out: "Form". */
+  forms?: string
+}
+
 export type ClassMechanics = {
+  learned?: readonly Learned[]
+  shown?: Shown
   added?: readonly Addition[]
   stronger?: readonly Stronger[]
   states?: readonly StateData[]
@@ -147,16 +185,42 @@ export type ClassMechanics = {
 // docs/research/damage/class-mechanics.json
 export const CLASS_MECHANICS = mechanicsFile.specs as unknown as Readonly<Record<string, ClassMechanics>>
 
+/** A class and spec by its folder, or its lists as they are with what is learned. */
+type Of = string | ClassMechanics | undefined
+const listsOf = (of: Of) => (typeof of === 'string' ? CLASS_MECHANICS[of] : of)
+
+/** Whether a learned skill changes the damage, or only the form a combo starts in or nothing that counts. */
+export const countsWhenLearned = ({ gives, stronger, versions }: Learned) =>
+  gives !== undefined || stronger !== undefined || versions !== undefined
+
+/** The lists with these skills learned. */
+export function withLearned(
+  mechanics: ClassMechanics | undefined,
+  skills: readonly string[],
+): ClassMechanics | undefined {
+  const learned = (mechanics?.learned ?? []).filter(({ skill }) => skills.includes(String(skill)))
+  if (!mechanics || learned.length === 0) return mechanics
+  const form = learned.find((one) => one.form !== undefined)?.form
+  return {
+    ...mechanics,
+    stronger: [...(mechanics.stronger ?? []), ...learned.flatMap(({ stronger = [] }) => stronger)],
+    versions: [...(mechanics.versions ?? []), ...learned.flatMap(({ versions = [] }) => versions)],
+    ...(form !== undefined && {
+      forms: mechanics.forms?.map((one) => (one.id === form ? { ...one, start: true as const } : one)),
+    }),
+  }
+}
+
 /** What is always added to one use of a skill of this class and spec. */
-export function additionsOf(folder: string, skill: string): readonly Addition[] {
-  return (CLASS_MECHANICS[folder]?.added ?? []).filter(
+export function additionsOf(of: Of, skill: string): readonly Addition[] {
+  return (listsOf(of)?.added ?? []).filter(
     (one) => String(one.skill) === skill && !one.with && !one.without && !one.on_cooldown,
   )
 }
 
 /** The stronger version of the skill's own hits, if it has one: always on, or only in some starts. */
-export function strongerOf(folder: string, skill: string): Stronger | undefined {
-  return (CLASS_MECHANICS[folder]?.stronger ?? []).find((one) => String(one.skill) === skill)
+export function strongerOf(of: Of, skill: string): Stronger | undefined {
+  return (listsOf(of)?.stronger ?? []).find((one) => String(one.skill) === skill)
 }
 
 /** Whether something that only some starts of a skill have counts for this one. */
@@ -164,8 +228,8 @@ export const inStart = ({ starts }: { starts?: readonly string[] }, start: strin
   !starts || (start !== undefined && starts.includes(start))
 
 /** How many times as much each own hit of the skill does, in this start. */
-export function strengthOf(folder: string, skill: string, start?: string) {
-  const stronger = strongerOf(folder, skill)
+export function strengthOf(of: Of, skill: string, start?: string) {
+  const stronger = strongerOf(of, skill)
   return stronger && inStart(stronger, start) ? stronger.by : 1
 }
 

@@ -94,7 +94,7 @@ export function GeneratorSkillsDialog({
             <span className={styles.count}>
               {picked} of {choices} picked.{' '}
             </span>
-            For the others the search finds the best skill.
+            For the others the search finds the best skill. Your picks count in the Combo tab too.
           </p>
           <div className={styles.scroll} role="region" aria-label="Skills to learn" tabIndex={0}>
             {groups.map((group) => (

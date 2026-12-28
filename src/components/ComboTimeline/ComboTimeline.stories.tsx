@@ -1,10 +1,22 @@
 import { useState } from 'react'
 import { expect, fireEvent, fn, waitFor } from 'storybook/test'
 import preview from '../../../.storybook/preview'
+import deadeyeFile from '../../../docs/research/deadeye-ascension/game-skills.json'
+import deadeyeTooltips from '../../../docs/research/deadeye-ascension/skill-tooltips.json'
+import drakaniaFile from '../../../docs/research/drakania-awakening/game-skills.json'
+import drakaniaTooltips from '../../../docs/research/drakania-awakening/skill-tooltips.json'
+import drakaniaSuccessionFile from '../../../docs/research/drakania-succession/game-skills.json'
+import drakaniaSuccessionTooltips from '../../../docs/research/drakania-succession/skill-tooltips.json'
 import hashashinFile from '../../../docs/research/hashashin-succession/game-skills.json'
 import hashashinTooltips from '../../../docs/research/hashashin-succession/skill-tooltips.json'
 import kunoichiFile from '../../../docs/research/kunoichi-awakening/game-skills.json'
 import kunoichiTooltips from '../../../docs/research/kunoichi-awakening/skill-tooltips.json'
+import kunoichiSuccessionFile from '../../../docs/research/kunoichi-succession/game-skills.json'
+import kunoichiSuccessionTooltips from '../../../docs/research/kunoichi-succession/skill-tooltips.json'
+import musaFile from '../../../docs/research/musa-succession/game-skills.json'
+import musaTooltips from '../../../docs/research/musa-succession/skill-tooltips.json'
+import mysticFile from '../../../docs/research/mystic-succession/game-skills.json'
+import mysticTooltips from '../../../docs/research/mystic-succession/skill-tooltips.json'
 import type { BuilderSkills } from '../../data/builderView.ts'
 import {
   buildingOptions,
@@ -67,22 +79,30 @@ function withAddOns() {
 const WITH_HITS =
   '2157:1 2128 6453 2158 2152 2143 2124 2148:6 2149 2159 2127 2162 2810 3117 3111 3116 2754 4030 2079 2152 2143 2124:4 2128 6453 3127'
 
-function withHits(steps: readonly BuildStep[] = fromSeq(WITH_HITS)) {
-  const info = classInfo([kunoichiTooltips as unknown as SkillInfoFile], SKILL_ICON_URLS)
-  const folder = 'kunoichi-awakening'
-  const data = sourceData(gameSource(kunoichiFile as unknown as GameSkillsFile), folder)
-  const ofKunoichi: BuilderSkills = {
-    source: sourceFor('Kunoichi', 'Awakening'),
+/** A combo of a class from the game's files, at the parameters of a first visit. */
+function ofClass(
+  steps: readonly BuildStep[],
+  of: { class: string; spec: string; folder: string },
+  file: unknown,
+  tooltips: unknown,
+) {
+  const info = classInfo([tooltips as SkillInfoFile], SKILL_ICON_URLS)
+  const as = { folder: of.folder, skills: {} }
+  const data = sourceData(gameSource(file as GameSkillsFile), of.folder)
+  const skillsOf: BuilderSkills = {
+    source: sourceFor(of.class, of.spec),
     data,
     nameOf: (code: string) => info[code]?.name ?? code,
     iconOf: (code: string) => info[code]?.iconUrl,
   }
-  const as = { folder, skills: {} }
   const parameters = defaultParameters()
   const scored = scoreBuilt(steps, false, data, parameters, as)
   const options = buildingOptions(parameters, as, {}, scored)
-  return comboTimeline(scored.result, steps, false, ofKunoichi, scored.speed, options)
+  return comboTimeline(scored.result, steps, false, skillsOf, scored.speed, options)
 }
+
+const withHits = (steps: readonly BuildStep[] = fromSeq(WITH_HITS)) =>
+  ofClass(steps, { class: 'Kunoichi', spec: 'Awakening', folder: 'kunoichi-awakening' }, kunoichiFile, kunoichiTooltips)
 
 /** The community combo with two add-ons on Fatal Blow. */
 function withNinjaAddOns() {
@@ -164,6 +184,97 @@ export const Hits = meta.story({ args: { timeline: withHits(), selected: 7 } })
 export const HitsOnAPhone = Hits.extend({
   name: 'Hits on a phone',
   globals: { viewport: { value: 'phone' } },
+})
+
+/**
+ * Mocks 175 and 176: Kunoichi Succession builds up Ghost, Soul and Spirit. The
+ * selected skill came without Spirit; the later one uses up all three.
+ */
+export const BuiltUp = meta.story({
+  name: 'What a class builds up',
+  args: {
+    timeline: ofClass(
+      fromSeq('4650 4640 4664 4643 4654 4664'),
+      { class: 'Kunoichi', spec: 'Succession', folder: 'kunoichi-succession' },
+      kunoichiSuccessionFile,
+      kunoichiSuccessionTooltips,
+    ),
+    selected: 2,
+  },
+})
+
+/** Mock 178. */
+export const BuiltUpOnAPhone = BuiltUp.extend({
+  name: 'What a class builds up, on a phone',
+  globals: { viewport: { value: 'phone' } },
+})
+
+/** Mock 177: one form is always on, and Legacy leads into the other. */
+export const Forms = meta.story({
+  args: {
+    timeline: ofClass(
+      fromSeq('7063 7019 6996 6999 7048 7040 7036 7048 7013'),
+      { class: 'Drakania', spec: 'Awakening', folder: 'drakania-awakening' },
+      drakaniaFile,
+      drakaniaTooltips,
+    ),
+    selected: 5,
+  },
+})
+
+/** Mock 177: the ammo of Deadeye is a form too, with its own name for the row. */
+export const Ammo = meta.story({
+  args: {
+    timeline: ofClass(
+      fromSeq('8911 9050 8937 8990 8945 8915'),
+      { class: 'Deadeye', spec: 'Ascension', folder: 'deadeye-ascension' },
+      deadeyeFile,
+      deadeyeTooltips,
+    ),
+    selected: 4,
+  },
+})
+
+/** Mock 177: a count that starts full. A bar is as high as the count. */
+export const CountThatStartsFull = meta.story({
+  name: 'A count that starts full',
+  args: {
+    timeline: ofClass(
+      fromSeq('6904 6917 6923 6900 6911 6908 6919 6980'),
+      { class: 'Drakania', spec: 'Succession', folder: 'drakania-succession' },
+      drakaniaSuccessionFile,
+      drakaniaSuccessionTooltips,
+    ),
+    selected: 3,
+  },
+})
+
+/** Mock 177: a count that starts empty, and is used up when it is full. */
+export const CountThatStartsEmpty = meta.story({
+  name: 'A count that starts empty',
+  args: {
+    timeline: ofClass(
+      fromSeq('5403 5384 5394 5404 2787 5398 5408 5390'),
+      { class: 'Mystic', spec: 'Succession', folder: 'mystic-succession' },
+      mysticFile,
+      mysticTooltips,
+    ),
+    selected: 3,
+  },
+})
+
+/** Musa Succession uses skills on cooldown: hollow lines in Cooldowns. */
+export const UsedOnCooldown = meta.story({
+  name: 'Used on cooldown',
+  args: {
+    timeline: ofClass(
+      fromSeq('4756 4758 4756 4758 4755 4762'),
+      { class: 'Musa', spec: 'Succession', folder: 'musa-succession' },
+      musaFile,
+      musaTooltips,
+    ),
+    selected: 3,
+  },
 })
 
 /** Presses in the middle of a bar and moves `px` to the side, without letting go. */

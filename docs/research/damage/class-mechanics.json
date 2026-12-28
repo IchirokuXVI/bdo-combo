@@ -3,7 +3,17 @@
  "region": "NA/EU",
  "patch": "live as of 2026-12-24, client 3561",
  "specs": {
+  "agent-awakening": {
+   "learned": [
+    {"skill": 9993, "line": "Changes 4 skills: monster DP −25 for 10 s", "gives": {"skills": [9884, 9936, 9875, 9879], "seconds": 10, "gives": {"monster_dp": -25}}, "why": "Its hits lower the monster's damage reduction by 25 for 10 s, off cooldown. Only the highest such debuff counts."},
+    {"skill": 9994, "line": "Changes 2 skills: damage +10%", "stronger": [{"skill": 9898, "what": "Explosive Round", "by": 1.1, "why": "+10%."}, {"skill": 9888, "what": "Explosive Round", "by": 1.1, "why": "+10%."}], "why": "The tooltip gives +10% to both. Reaper's Barrage loses the bullets of its attack 4 for a stronger explosion; how much is not said, so it counts as +10% too."}
+   ]
+  },
   "agent-succession": {
+   "learned": [
+    {"skill": 9993, "line": "Changes 4 skills: monster DP −25 for 10 s", "gives": {"skills": [7987, 9936, 7988, 7986], "seconds": 10, "gives": {"monster_dp": -25}}, "why": "Its hits lower the monster's damage reduction by 25 for 10 s, off cooldown. Only the highest such debuff counts."},
+    {"skill": 9994, "line": "Changes 2 skills: damage +10%", "versions": [{"skill": 7985, "what": "Explosive Round", "percents": [8833, 8833, 4545], "why": "+10% on its own two hits, not on that of the hexround."}, {"skill": 7984, "what": "Explosive Round", "percents": [3432, 3432, 3432, 3432, 3432, 11052.8, 11052.8, 1818, 1818, 4545], "why": "+10% on its own hits, not on those of the hexround."}], "why": "The tooltip gives +10% to both. Reaper's Barrage loses the bullets of its attack 4 for a stronger explosion; how much is not said, so it counts as +10% too."}
+   ],
    "states": [
     {"id": "gambit", "name": "Prime: Gannicus's Gambit", "class_buff": true, "why": "The class buff."}
    ],
@@ -13,6 +23,7 @@
    ]
   },
   "berserker-succession": {
+   "shown": {"about": "Bestial Rage lasts 20 s from the last skill that gave it."},
    "states": [
     {"id": "bestial-rage", "name": "Bestial Rage", "seconds": 20, "start": 1, "why": "Seven skills give it for 20 s. A fight starts with it: the skills that give it can be used before."}
    ],
@@ -24,8 +35,9 @@
    ]
   },
   "corsair-awakening": {
+   "shown": {"about": "The Duo fires for 10 s. A new call only moves it."},
    "states": [
-    {"id": "duo", "name": "Cannoneer Duo", "seconds": 10, "why": "The Duo is firing. A new call moves it, and gives no more shots."}
+    {"id": "duo", "name": "Cannoneer Duo", "seconds": 10, "why": "The Duo is firing. A new call moves it, and gives no more shots.", "when_up": "the Cannoneer Duo is firing already"}
    ],
    "gives": [
     {"state": "duo", "skills": [6695, 6701], "without": ["duo"]}
@@ -54,6 +66,7 @@
    ]
   },
   "dark-knight-succession": {
+   "shown": {"about": "A mark lasts 10 s, or until a skill makes it explode."},
    "states": [
     {"id": "mark", "name": "Mark", "seconds": 10, "why": "Seven skills brand the enemy for 10 s, and three make the mark explode."}
    ],
@@ -75,6 +88,7 @@
    ]
   },
   "deadeye-ascension": {
+   "shown": {"about": "The ammo that is loaded. Switch 'N Load changes it.", "forms": "Ammo"},
    "forms": [
     {"id": "regular", "name": "Regular Ammo", "start": true, "why": "A combo starts with Regular Ammo loaded: it does the most on one enemy."},
     {"id": "marni", "name": "Marni Rounds", "why": "Switch 'N Load puts them in, and takes them out again."}
@@ -120,10 +134,11 @@
    ]
   },
   "dosa-awakening": {
+   "shown": {"about": "A circle lasts 10 s, or until the next element uses it. Two at most."},
    "states": [
     {"id": "wood", "name": "Wood circle", "seconds": 10, "why": "A Wood skill leaves an Elemental Circle for 10 s."},
     {"id": "fire", "name": "Fire circle", "seconds": 10, "why": "A Fire skill leaves an Elemental Circle for 10 s."},
-    {"id": "earth", "name": "Earth circle", "seconds": 10, "why": "A Earth skill leaves an Elemental Circle for 10 s."},
+    {"id": "earth", "name": "Earth circle", "seconds": 10, "why": "An Earth skill leaves an Elemental Circle for 10 s."},
     {"id": "metal", "name": "Metal circle", "seconds": 10, "why": "A Metal skill leaves an Elemental Circle for 10 s."},
     {"id": "water", "name": "Water circle", "seconds": 10, "why": "A Water skill leaves an Elemental Circle for 10 s."}
    ],
@@ -154,6 +169,7 @@
    ]
   },
   "drakania-awakening": {
+   "shown": {"about": "The form the character is in. A skill leads into the other one."},
    "forms": [
     {"id": "hexeblood", "name": "Hexeblood", "why": "Tectonic Slam, Storm Maul, Extinction and Flow: Obliterate lead into it, and Legacy goes to the other form."},
     {"id": "dragonblood", "name": "Dragonblood", "why": "Doombringer, Tectonic Slam and Aerial Burst lead into it, and Legacy goes to the other form."}
@@ -169,8 +185,9 @@
    ]
   },
   "drakania-succession": {
+   "shown": {"about": "Up to 18. Some skills give them, others take 3 for full damage."},
    "states": [
-    {"id": "ions", "name": "3 ions", "most": 6, "start": 6, "why": "Up to 18 ions can be stored, and each use at max output takes 3. A fight starts with all of them."}
+    {"id": "ions", "name": "Ions", "most": 6, "start": 6, "why": "Up to 18 ions can be stored, and each use at max output takes 3. A fight starts with all of them.", "worth": 3, "units": "ions"}
    ],
    "gives": [
     {"state": "ions", "skills": [6921, 6923], "amount": 3, "on": "hit"},
@@ -193,6 +210,7 @@
    ]
   },
   "hashashin-awakening": {
+   "shown": {"about": "The twisters last 10 s, or until a skill makes them one."},
    "states": [
     {"id": "twisters", "name": "Sand Twisters", "seconds": 10, "why": "Aal's Breath leaves five twisters for 10 s."}
    ],
@@ -209,6 +227,7 @@
    ]
   },
   "hashashin-succession": {
+   "shown": {"about": "The twisters last 10 s, or until a skill makes them one."},
    "states": [
     {"id": "twisters", "name": "Sand Twisters", "seconds": 10, "why": "Aal's Breath leaves five twisters for 10 s."}
    ],
@@ -225,6 +244,7 @@
    ]
   },
   "kunoichi-succession": {
+   "shown": {"about": "A jutsu lasts 30 s, or until a skill uses it up."},
    "states": [
     {"id": "ghost", "name": "Ghost", "seconds": 30, "why": "A jutsu lasts 30 s from the last skill that gave it."},
     {"id": "soul", "name": "Soul", "seconds": 30, "why": "A jutsu lasts 30 s from the last skill that gave it."},
@@ -263,9 +283,10 @@
    ]
   },
   "musa-succession": {
+   "shown": {"about": "Serene Mind lasts 7 s, or until a skill used on cooldown uses it up."},
    "states": [
     {"id": "serene-mind", "name": "Serene Mind", "seconds": 7, "why": "Prime: Serene Mind lasts 7 s and is ended by the skill used on cooldown with it."},
-    {"id": "typhoon", "name": "Carver: Typhoon on cooldown", "seconds": 8, "why": "Carver: Typhoon has a cooldown of 8 s of its own, longer than that of Prime: Carver."}
+    {"id": "typhoon", "name": "Typhoon's cooldown", "seconds": 8, "why": "Carver: Typhoon has a cooldown of 8 s of its own, longer than that of Prime: Carver.", "when_up": "Carver: Typhoon is on cooldown"}
    ],
    "gives": [
     {"state": "serene-mind", "skills": [4744, 4748, 4759, 4765, 4757, 4756, 4762, 3165, 3154, 424], "on": "hit"},
@@ -292,8 +313,9 @@
    ]
   },
   "mystic-succession": {
+   "shown": {"about": "Up to 3, one from each skill of the row. A wait ends the row."},
    "states": [
-    {"id": "shards", "name": "Martial Spirit Shard", "most": 3, "wait_ends": true, "why": "Skills used one after another fill the shards. A wait starts the row again."}
+    {"id": "shards", "name": "Martial Spirit Shard", "most": 3, "wait_ends": true, "why": "Skills used one after another fill the shards. A wait starts the row again.", "units": "shards", "given_by": "The next skill of the row gives one more"}
    ],
    "gives": [
     {"state": "shards", "skills": [2787, 5384, 5387, 5390, 5394, 5398, 5402, 5403, 5405], "on": "hit"},
@@ -315,9 +337,10 @@
    ]
   },
   "nova-awakening": {
+   "shown": {"about": "En Garde starts Accel. Seven skills are then another version."},
    "forms": [
     {"id": "accel", "name": "Accel", "why": "En Garde starts it for 30 s. Seven skills are then another version of themselves."},
-    {"id": "plain", "name": "no Accel", "why": "Without En Garde the plain versions come out."}
+    {"id": "plain", "name": "no Accel", "why": "Without En Garde the plain versions come out.", "only": "Without Accel this version comes out"}
    ],
    "in_form": [
     {"forms": ["accel"], "skills": [5879, 5910, 5911, 5912, 5914, 5917, 7401]},
@@ -363,6 +386,12 @@
    ]
   },
   "seraph-ascension": {
+   "shown": {"about": "The form the combo starts in. It holds for 60 s."},
+   "learned": [
+    {"skill": 9769, "line": "60 s. Opens 9 skills, closes 10", "form": "sacramentum", "why": "A combo starts in Sacramentum: the pick is made before the fight, and holds for 60 s."},
+    {"skill": 9796, "line": "60 s. Opens 12 skills, closes nearly all others", "form": "purgatum", "why": "A combo starts in Purgatum: the pick is made before the fight, and holds for 60 s."},
+    {"skill": 9854, "line": "Changes 2 skills: +25% when charged. Not counted yet", "why": "Crossing Slash and Sacra: Crossing Slash can be charged. The time a charge takes is not known."}
+   ],
    "forms": [
     {"id": "normal", "name": "the normal form", "why": "Without Sacramentum or Purgatum."},
     {"id": "sacramentum", "name": "Sacramentum", "why": "60 s from absorbing the Black Spirit's Rage. The Sacra: skills take the place of some skills."},
@@ -393,6 +422,7 @@
    ]
   },
   "striker-awakening": {
+   "shown": {"about": "Prey Hunt lasts 30 s from its last use."},
    "states": [
     {"id": "prey-hunt", "name": "Prey Hunt", "seconds": 30, "why": "Flow: Prey Hunt lasts 30 s."}
    ],
@@ -413,6 +443,7 @@
    ]
   },
   "striker-succession": {
+   "shown": {"about": "Prey Hunt lasts 30 s from its last use."},
    "states": [
     {"id": "prey-hunt", "name": "Prey Hunt", "seconds": 30, "start": 1, "why": "Flow: Prey Hunt lasts 30 s. A fight starts with it."}
    ],
@@ -468,6 +499,7 @@
    ]
   },
   "woosa-awakening": {
+   "shown": {"about": "For 10 s after Perilous Waltz it can be used once more."},
    "states": [
     {"id": "waltz", "name": "Perilous Waltz once more", "seconds": 10, "why": "For 10 s after Perilous Waltz it can be used once more."}
    ],

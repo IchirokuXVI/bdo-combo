@@ -8,7 +8,7 @@ Where the design and a spec disagree, the spec wins.
 ## Reading it
 
 - **To look at it:** open a page in a browser. Make the window 1440 px wide,
-  390 for the phone pages (15, 16, 25, 50, 51, 52, 59, 68, 72, 75, 95, 96, 97, 103, 136, 139, 143, 152, 153, 156, 157, 158, 162, 165, 168, 173), 820 for 174, 844 x 390 for page 26,
+  390 for the phone pages (15, 16, 25, 50, 51, 52, 59, 68, 72, 75, 95, 96, 97, 103, 136, 139, 143, 152, 153, 156, 157, 158, 162, 165, 168, 173, 178, 181, 182), 820 for 174, 844 x 390 for page 26,
   or 1920 for pages 78 to 82.
 - **To build from it:** read the page's HTML. Spacing and layout are in the
   styles; shared values are in
@@ -190,6 +190,15 @@ by the search of the app, except where a page says sample. Those of Wizard are
 estimates.
 The choices "Margin" in 151 wait for a recording.
 
+Screens 175 to 182 are what a class builds up and the learned skills that change
+others, approved by the owner on 2026-12-28 and built the same day; they stay here until
+the owner accepts the build. 175 and 176 are the Timeline of Kunoichi Succession
+with a skill that does less and with a release, 178 the same on a phone. 177 is not a
+page of the app: it collects the rows of forms and counts, and the texts of
+Checks. 179 and 180 are the window of skills for Agent Succession and Seraph, 181 and
+182 on a phone. Only the rows "Built up" and "What is built up", the new texts of
+Checks and the window are the target; the rest is a copy of the page as built.
+
 Screens 125 to 132 are the navbar with sections and menus, approved by the
 owner on 2026-12-24 and built. They have the numbers they have in Claude
 Design; 104 to 111 and 113 to 124 are not in this folder. Screen 125 is not a
@@ -239,9 +248,9 @@ Every screen also needs [app-screens.md](../../specs/app-screens.md),
 | Changing the combo or the layout | 9, 17 | 0013 |
 | Combo builder | 5, 20, 21, 22, 60 to 68, 76 | 0013, 0016, 0039, 0040 |
 | Combo builder, Parameters | 98 to 103, 112 | 0053, 0058, 0059 |
-| Combo builder, timeline | 133 to 136, 160 to 162, 166 to 168 | 0016, 0039, 0062, 0067, 0070 |
+| Combo builder, timeline | 133 to 136, 160 to 162, 166 to 168, 175 to 178 | 0016, 0039, 0062, 0067, 0070, 0081 |
 | Combo builder, suggestions | 144, 145, 146, 152 | 0003, 0039, 0058, 0062 |
-| Combo builder, generator | 147 to 151, 153 to 158, 163 to 165, 169 to 174 | 0003, 0039, 0058, 0062, 0063, 0064, 0066, 0067, 0074 |
+| Combo builder, generator | 147 to 151, 153 to 158, 163 to 165, 169 to 174, 179 to 182 | 0003, 0039, 0058, 0062, 0063, 0064, 0066, 0067, 0074 |
 | Class list | 76, 77 | 0005, 0069 |
 | Navbar | 125 to 128, 130 to 132 | 0019, 0029 |
 | Skills | 88 to 97, 140 to 143 | 0047, 0048, 0049, 0056 |

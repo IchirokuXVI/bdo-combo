@@ -13,6 +13,8 @@ import {
   type Pick,
 } from './comboBuilder.ts'
 import type { ComboResult, MethodData, MethodOptions } from './dpsMethod.ts'
+import { leadsInto, learnedChecks, lowerDamage } from './builtUp.ts'
+import type { ScoredCombo } from './comboFigures.ts'
 import { givesText, listed, noTimings } from './format.ts'
 
 export { givesText }
@@ -233,7 +235,9 @@ export const notTogether = (steps: readonly BuildStep[], skills: BuilderSkills):
  * The rows of Checks (app-screens.md, "Loops and buffs"; decision 0063):
  * every buff, met or not; the timing, the loop, steps the game may not let
  * come out and skills that cannot be learned together (decision 0066) only
- * when they are a problem. `speed`: the attack speed of "Used" the figures are for, a whole
+ * when they are a problem; each skill that does less than it could, and the
+ * learned skill that counts. `better`: it was chosen for the user
+ * (`ScoredCombo`). `speed`: the attack speed of "Used" the figures are for, a whole
  * percent; left out, the source's own with no buff up.
  */
 export function builderChecks(
@@ -242,16 +246,21 @@ export function builderChecks(
   loop: boolean,
   skills: BuilderSkills,
   speed?: number,
+  better?: ScoredCombo['better'],
 ): Check[] {
   const checks: Check[] = []
   if (result.break) {
+    const leads =
+      result.break.kind === 'form' && skills.data
+        ? leadsInto(skills.data.source, result.break.form, skills.nameOf)
+        : undefined
     checks.push({
       state: 'problem',
       title: 'timing',
       text:
         result.break.kind === 'cooldown'
           ? `${skills.nameOf(result.break.skill)} is used again before it is ready.`
-          : `${breakText(result.break, skills.nameOf)}.`,
+          : `${breakText(result.break, skills.nameOf)}.${leads ? ` ${leads}` : ''}`,
     })
   }
   if (loop && result.loopProblem) {
@@ -272,6 +281,10 @@ export function builderChecks(
   const codes = steps.map(({ skill }) => skill)
   for (const text of notTogether(steps, skills)) {
     checks.push({ state: 'problem', title: 'skills', text })
+  }
+  if (source) checks.push(...lowerDamage(source, result, skills.nameOf))
+  if (source && steps.length > 0) {
+    checks.push(...learnedChecks(source, skills.data?.learned ?? [], better, skills.nameOf))
   }
   const effects = source?.effects(codes) ?? []
   // A buff given only by skills with no time has no row: they are left out of every check.

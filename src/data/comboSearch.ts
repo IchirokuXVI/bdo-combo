@@ -394,7 +394,7 @@ function apart({ steps, end }: GenerateInput, a: MadeCombo, b: MadeCombo): boole
  * others. `picks`: skills of open choices, whose others it leaves out.
  * `early`: skills may be left after some of their hits. `bothWays`: and played
  * the other way, held or tapped. `noWaits`: without
- * the waits the user allows. `most`: how many
+ * the waits the user allows. `learned`: with these, of a choice the user left open. `most`: how many
  * combos. `usual`: the damage a second of the best Most damage combo, once
  * the first search of a style has found it.
  */
@@ -403,6 +403,8 @@ export type MakeJob = {
   early?: boolean
   bothWays?: boolean
   noWaits?: boolean
+  /** Skills learned that change others (`MethodData.learned`). */
+  learned?: readonly string[]
   light?: boolean
   most: number
   usual?: number
@@ -614,12 +616,17 @@ function loopRuns(
   }
 }
 
+/** The same work with these skills learned too. */
+const learning = <Input extends { data: MethodData }>(input: Input, learned: readonly string[] = []): Input =>
+  learned.length > 0 && input.data.learn ? { ...input, data: input.data.learn(learned) } : input
+
 /** Runs one search. */
 export function makeCombos(
-  input: GenerateInput,
+  asked: GenerateInput,
   job: MakeJob,
   onProgress?: (share: number) => void,
 ): Made | NoCombo {
+  const input = learning(asked, job.learned)
   const { end } = input
   const loop = end.kind === 'loop'
   const { search: open, base, grey } = prepare(input, { early: job.early, bothWays: job.bothWays, loop })
@@ -860,12 +867,16 @@ export function* generating(
   input: GenerateInput,
 ): Generator<MakeRound, GeneratedCombos | NoCombo, (Made | NoCombo)[]> {
   const both = input.end.kind === 'loop' && input.waits && input.style !== 'flow'
-  const ways: { early?: boolean; bothWays?: boolean; noWaits?: boolean }[] = [
+  const ways: Omit<MakeJob, 'picks' | 'light' | 'most' | 'usual'>[] = [
     {},
     { early: true, bothWays: true },
   ]
   if (both) ways.push({ noWaits: true })
-  const works = ways.map((own) => ({ own, work: searching(input), jobs: 0 }))
+  // A learned skill that changes others is in no combo: each is a search of its own.
+  const { open } = input.data
+  const works = (open ? open.flatMap((skill) => ways.map((way) => ({ ...way, learned: [skill] }))) : ways).map(
+    (own) => ({ own, work: searching(learning(input, own.learned)), jobs: 0 }),
+  )
   const found: (Made[] | NoCombo | undefined)[] = works.map(() => undefined)
   let answers: (Made | NoCombo)[] | undefined
   for (;;) {
@@ -916,7 +927,9 @@ function chosenOf(input: GenerateInput, all: readonly Made[]): GeneratedCombos {
   }
   const top = usual === undefined ? 0 : Math.max(usual, ...chosen.map(({ rate }) => rate))
   const combos = chosen.map(({ steps, rate, flows }): Generated => {
-    const result = scoreBuilding(steps, input.end.kind === 'loop', input.data, input.options)
+    const [result] = (input.data.open?.map((skill) => learning(input, [skill])) ?? [input])
+      .map(({ data }) => scoreBuilding(steps, input.end.kind === 'loop', data, input.options))
+      .sort((a, b) => (b.dps ?? 0) - (a.dps ?? 0))
     return {
       steps,
       result,

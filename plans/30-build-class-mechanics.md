@@ -1,7 +1,7 @@
 # Plan 30: build the class mechanics
 
 Written: 2026-12-27. This plan is disposable. Durable results go to `specs/`.
-Status: proposed. Parts 1 to 5 are built; 3b needed no code: the files already give the later starts. Part 6 is drawn as mocks 175 to 182, not approved and not built.
+Status: proposed. All six parts are built; 3b needed no code: the files already give the later starts. Mocks 175 to 182 of part 6 were approved by the owner on 2026-12-28.
 
 It is step 4 of [plan 28](28-class-mechanics-solutions.md): what the research found becomes figures, combos and
 suggestions that are right. Read `AGENTS.md` first, then decision

@@ -94,6 +94,10 @@ export type ScoredCombo = {
   early?: ComboBreak
   /** Too slow: the buff that runs out, and before which step (from 1). */
   runsOut?: { buff: string; step: number }
+  /** What the figures are worked out with: with the better learned skill where none is picked. */
+  data: MethodData
+  /** The learned skill counted because the user picked none, and how much less each other one does, a share. */
+  better?: { skill: string; others: readonly { skill: string; less: number }[] }
   /** Whether damage is shown beside `%/s`: the user gave both AP and monster (0058, point 11). */
   damage: boolean
 }
@@ -145,6 +149,17 @@ export function scoreWith(
   of: ScoredClass,
   extra: BuilderOptions = {},
 ): ScoredCombo {
+  const { open, learn } = data
+  if (open && learn) {
+    const ways = open.map((skill) => ({ skill, scored: scoreWith(combo, learn([skill]), parameters, of, extra) }))
+    const worth = ({ scored: { result } }: (typeof ways)[number]) => result.dps ?? 0
+    // Of two as good, the first.
+    const best = ways.reduce((a, b) => (worth(b) > worth(a) ? b : a))
+    const others = ways
+      .filter((way) => way !== best)
+      .map((way) => ({ skill: way.skill, less: worth(best) > 0 ? 1 - worth(way) / worth(best) : 0 }))
+    return { ...best.scored, better: { skill: best.skill, others } }
+  }
   const byData = cache.get(parameters) ?? new WeakMap<MethodData, Map<string, ScoredCombo>>()
   cache.set(parameters, byData)
   const byKey = byData.get(data) ?? new Map<string, ScoredCombo>()
@@ -160,7 +175,7 @@ export function scoreWith(
   const own = scoreCombo(combo, data, options)
   const speeds = speedsOf(combo, data, options)
   const damage = statRows(parameters, { folder: of.folder, classAttackSpeed: 0 }).gaveApAndMonster
-  let made: ScoredCombo
+  let made: Omit<ScoredCombo, 'data'>
   if (!speeds) {
     made = { result: own, used, speed: used, fit: 'none', damage }
   } else if (
@@ -191,8 +206,9 @@ export function scoreWith(
   } else {
     made = { result: own, speeds, used, speed: used, fit: 'fits', damage }
   }
-  byKey.set(key, made)
-  return made
+  const kept = { ...made, data }
+  byKey.set(key, kept)
+  return kept
 }
 
 /** "Attack speed needed" (0058, point 12): "42% to 72%", "Up to 50%" or "Any". None when no speed works. */

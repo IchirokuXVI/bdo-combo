@@ -296,7 +296,12 @@ export function BuilderPage({
     () => ({ ...sourceFor(kept.class, kept.spec, sources), info, game }),
     [kept.class, kept.spec, sources, info, game],
   )
-  const data = methodDataOf(source)
+  // The class and spec of the combo: it names the class buff, the passives
+  // and the add-on rows.
+  const folder = specFolder(kept)
+  // With the skills the user learns; where one that changes others is not picked, `scored` finds the better one.
+  const learned = settings.picks[folder] ?? NO_PICKS
+  const picked = methodDataOf(source, learned)
 
   // The table is large: it is loaded once, when the builder opens.
   useEffect(() => {
@@ -319,21 +324,6 @@ export function BuilderPage({
         : undefined,
     [table, kept.class, kept.spec, game],
   )
-
-  const skills: BuilderSkills | undefined = useMemo(() => {
-    if (!tableSkills) return undefined
-    // Every skill of the table: an opened combo may hold one the lists leave out.
-    const names = new Map(table?.skills.map((entry) => [String(entry.no), entry.name]))
-    for (const entry of tableSkills) names.set(String(entry.no), entry.name)
-    const info = source.info
-    return {
-      source,
-      data,
-      nameOf: (code) => names.get(code) ?? code,
-      iconOf: (code) => info?.[code]?.iconUrl,
-      infoOf: (code) => info?.[code],
-    }
-  }, [source, data, table, tableSkills])
 
   const strings: readonly Entry[] = useMemo(() => stringPicks(source.file), [source.file])
   const singles: readonly Entry[] | undefined = useMemo(
@@ -360,9 +350,6 @@ export function BuilderPage({
 
   useEffect(() => onKeep({ ...kept, steps }), [kept, steps, onKeep])
 
-  // The class and spec of the combo: it names the class buff, the passives
-  // and the add-on rows.
-  const folder = specFolder(kept)
   const of: ScoredClass = useMemo(() => ({ folder, skills: NO_SKILLS }), [folder])
   const extraOf = useCallback(
     (loop: boolean) => builderExtra(kept.bonus, kept.effectsUp, loop),
@@ -375,12 +362,29 @@ export function BuilderPage({
   // The same object until something changes: the suggestions are asked for again when it does.
   const scored = useMemo(
     () =>
-      data && steps.length > 0
-        ? scoreBuilt(steps, kept.loop, data, parameters, of, extra)
+      picked && steps.length > 0
+        ? scoreBuilt(steps, kept.loop, picked, parameters, of, extra)
         : undefined,
-    [steps, kept.loop, data, parameters, of, extra],
+    [steps, kept.loop, picked, parameters, of, extra],
   )
+  const data = scored?.data ?? (picked?.open ? picked.learn?.(picked.open.slice(0, 1)) : picked)
   const result = scored?.result
+
+  const skills: BuilderSkills | undefined = useMemo(() => {
+    if (!tableSkills) return undefined
+    // Every skill of the table: an opened combo may hold one the lists leave out.
+    const names = new Map(table?.skills.map((entry) => [String(entry.no), entry.name]))
+    for (const entry of tableSkills) names.set(String(entry.no), entry.name)
+    const info = source.info
+    return {
+      source,
+      data,
+      nameOf: (code) => names.get(code) ?? code,
+      iconOf: (code) => info?.[code]?.iconUrl,
+      infoOf: (code) => info?.[code],
+    }
+  }, [source, data, table, tableSkills])
+
   // The lists and the written waits, at the attack speed of the figures shown.
   const options = useMemo(
     () => buildingOptions(parameters, of, extra, scored),
@@ -390,7 +394,6 @@ export function BuilderPage({
 
   const picks = useMemo(() => (singles ? [...strings, ...singles] : undefined), [strings, singles])
   const exclusions = settings.excluded[folder] ?? DEFAULT_EXCLUSIONS
-  const learned = settings.picks[folder] ?? NO_PICKS
   // Without what the picks of the generator leave out: those are not even listed as excluded.
   const suggestible = useMemo(() => {
     const out = notLearned(learned, data?.source.choices ?? [])
@@ -778,6 +781,7 @@ export function BuilderPage({
           kept.loop,
           skills,
           scored?.speed,
+          scored?.better,
         )
       : checksWithNoData(steps.length)
   // With a time for no step there is nothing to draw; its row stays (decision 0063).
@@ -1072,7 +1076,7 @@ export function BuilderPage({
                     of={kept}
                     scoredAs={of}
                     skills={skills}
-                    data={data}
+                    data={picked}
                     loading={!skills || (!data && hasGameSkills(kept))}
                     choices={game?.choices ?? NO_CHOICES}
                     codes={codes}

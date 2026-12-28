@@ -24,6 +24,8 @@ export type GameBuff = {
   level: number
   /** What it gives, one field. None: it counts for nothing. */
   gives?: Gives
+  /** Not in the files: any hit gives it, as a learned skill makes it do (`withGiven`). */
+  on_hit?: true
 }
 
 /** An attack of a piece. */

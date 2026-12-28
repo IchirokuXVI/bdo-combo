@@ -56,19 +56,25 @@ the engine must do.
    Checks shows them.
 14. Where a class has no such list, nothing is worked out and every figure is the
    same as before.
+15. A **learned** skill that changes others is in the same file: what it makes
+   stronger, which buff it adds, or the form a combo starts in. It counts when
+   the user picks it (decision 0066, point 5). With no pick, each of its choice
+   is worked out and the better one for the combo counts.
 
 ## Alternatives considered
 
 - Code for each class: 50 class specs, and every patch would change code.
 - A state as a buff with a time only: it cannot be used up, nor counted.
 - A form that the user picks before the combo: one more setting, and wrong as
-  soon as a combo changes form. Where a pick matters beyond the combo, it is
-  still to be drawn (need N10).
+  soon as a combo changes form. Where a pick is
+  made before the fight, as for Seraph, it is one of the skills to learn.
 - A version of a skill as a skill of its own: the user would have to choose
   between two entries of the same skill, and a saved combo would hold a number
   that no skill has.
 
 ## Consequences
 
-The search looks at more combos for a class with states. A screen that says
-which state is up, and why a skill does less, is still to be drawn and approved.
+The search looks at more combos for a class with states. The
+Timeline says which state is up and Checks why a skill does less (mocks 175 to
+182). A class with a choice of learned skills that change others takes one search
+for each of them while none is picked.
