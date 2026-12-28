@@ -113,7 +113,7 @@ Dosa Succession alone.
 | N7 | another version of a skill while a state is on: more hits, other damage or another time. The state is a buff, or the skill before it (Maegu A) | Agent S, Berserker S, Woosa A, Striker A, Maegu A, Striker S, Wukong, Maehwa S, Drakania S, Corsair A | |
 | N8 | a form with its own list of skills: which it allows, what switches it, a buff while in it | Drakania A, Seraph, Nova A, Deadeye | |
 | N9 | a skill that repeats the damage of the one before it | Agent A, Guardian S | |
-| N10 | a pick made before the fight that changes damage | Agent S, Seraph, Witch S, Wizard S, Wukong | |
+| N10 | a pick made before the fight that changes damage. It is made with the skills that exclude each other (owner, 2026-12-28; [decision 0066](decisions/0066-skills-that-cannot-be-learned-together.md)) | Agent S, Seraph, Witch S, Wizard S, Wukong | |
 | N11 | what is up at the first step, and what a loop carries into its next pass | Kunoichi S, Musa S, Drakania A, Berserker S, Woosa S, Dosa A, Dark Knight S, Nova A, Wizard S, Sorceress S, Mystic A, Deadeye, Nova S, Sorceress A, Striker A, Maegu A, Striker S, Wukong, Dosa S, Drakania S, Mystic S, Maehwa S, Corsair A, Tamer A, Tamer S | all with a state |
 | N12 | the search tells combos apart by their state, and keeps one that is still building it | Kunoichi S, Musa S, Drakania A, Seraph, Dosa A, Nova A, Deadeye, Maegu A, Drakania S, Mystic S | all with a state |
 | N13 | the builder says why a skill does its lower damage, or cannot be used | Kunoichi S, Musa S, Drakania A, Seraph, Nova A, Drakania S, Mystic S | all; drawn and approved before it is built |
@@ -830,7 +830,9 @@ So after one reset the next skills do the damage of Marni Rounds, until 8990 is 
 
 **Data to add**: for each skill the line of Regular and that of Marni, apart; the ones on cooldown apart.
 
-**At the start**: Regular Ammo. A loop must end with it.
+**At the start**: Regular Ammo. A loop must end with it. Started with Marni Rounds the best combo of 10 s does 1.7% less and the best loop of 14 s at most 2.5% less (`computed` with a one-off run of the generator, 2026-12-28).
+
+**On the screen**: a stance, as the forms of Drakania (owner, 2026-12-28).
 
 **Needs**: N8, N11, N12, N19.
 
