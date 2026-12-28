@@ -83,6 +83,7 @@ base = lambda n: re.sub(r" [IVX]+$", "", name_of(n))  # noqa: E731
 # 1. Which skills: the ways out that use them, by class condition.
 spends = {}  # {(skill, piece): does every way of the skill into the piece spend a resource, such as a Shard of Darkness}
 begins = {}  # {skill: {variable or buff: value}} that every way into it asks for: the form of Drakania or Seraph
+sent = collections.defaultdict(set)  # {piece: the characters that must be out for a way into it}
 uses, starts, seen = collections.defaultdict(collections.Counter), collections.defaultdict(collections.Counter), set()
 # Skills the game starts by itself out of another one, with no key: the way names it as the skill used, or only asks for it to be
 # learned (Ultimate: Nemesis Slash of Musa). Their attacks may ask for the skill they come out of, whose use still goes on.
@@ -106,6 +107,7 @@ for piece in chart.pieces:
             for s in t[2]:
                 if game_files_lib.asks_never(s):
                     continue
+                sent[t[0]] |= {unpack(c)[1] for c in s[1] if c[0] == 88}
                 # A key pressed during another skill (Shai's Go! during One-Two-Three): the way names that skill as the one used, asks
                 # this one, which starts nothing by itself, to be usable, and leads to a piece that is this one's.
                 if piece.package == chart.main and used_skill(s) and t[0] in chart.by_name:
@@ -122,6 +124,16 @@ for piece in chart.pieces:
                     if not wanted or wanted[0] == CLASS:
                         starts[n][t[0]] += 1
                         spends[n, t[0]] = spends.get((n, t[0]), True) and any(c[0] == 78 for c in s[1])
+# An order to what another skill has called (Flow: Cry of Darkness) makes each of those that are out explode once.
+calls = lambda n, k: sum(tables["buffs"].get(b, {}).get("effect_type") == 18 and tables["buffs"][b]["param_1"] == k for b in S[n, 1]["buffs"])  # noqa: E731
+exploding = {}  # {piece: how many of them explode}
+for piece in chart.pieces:
+    if piece.package == chart.main and sent.get(piece.name) and game_files_lib.orders(piece):
+        for k in sent[piece.name]:
+            name, out = tables["summons"].get(k, ("",))[0], max(calls(n, k) for n, rank in S if rank == 1)
+            if out and (cache / f"{name}.pickle").exists():
+                game_files_lib.ORDERED[piece.name] = [h for p in Chart(cache, name).pieces if p.name == "ATTACK_BOMB" for h in hits(p)] * out
+                exploding[piece.name] = out
 # The class's own skill window says which skills it has; the last rank is the one in use.
 WINDOW = {ranks[-1]: part for part in ("combat", "awakening", "enhanced") for _, ranks in tables["windows"][CLASS, part]}
 RANKS = {ranks[-1]: ranks for part in ("combat", "awakening", "enhanced") for _, ranks in tables["windows"][CLASS, part]}
@@ -1370,6 +1382,9 @@ for spec, numbers in specs.items():
             how = "same" if least in totals else "within the tooltip's max" if any(least < x <= most for x in totals) else "other hits than the tooltip's"
             data[n]["damage"] = [[x, count] for x, count in collections.Counter(h["percent"][0] for h in landed[0] if not h.get("extra")).items()]
             data[n]["tooltip_hits"] = sum(x[1] for x in data[n]["damage"])
+        out = max((exploding.get(p["name"], 0) for x in shown for p in x["pieces"]), default=0)
+        if out and least * out in map(len, landed):  # the tooltip has the hits of one: "x2 per Blade of Darkness"
+            how, data[n]["damage"] = "same", [[float(x[0]), x[1] * x[3] * out] for x in damage_lines(n)]
         if any(h.get("extra") for x in landed for h in x) and "on one enemy" not in how and "NO" not in how:
             how += ", on one enemy"  # extra attacks never reach the enemy the others hit
         if n in held:

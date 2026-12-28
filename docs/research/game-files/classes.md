@@ -38,7 +38,7 @@ was tested with footage of Ninja and Kunoichi only. For Ranger Awakening, 29 of
 | [Wizard Succession](wizard-succession.md) | 67 | 40 | 40 | 40 | 2076 | 58 |
 | [Mystic Awakening](mystic-awakening.md) | 76 | 62 | 61 | 61 | 4900 | 246 |
 | [Ranger Awakening](ranger-awakening.md) | 68 | 48 | 48 | 46 | 1661 | 166 |
-| [Sorceress Awakening](sorceress-awakening.md) | 71 | 49 | 48 | 48 | 1634 | 83 |
+| [Sorceress Awakening](sorceress-awakening.md) | 71 | 49 | 49 | 48 | 1655 | 85 |
 | [Dark Knight Awakening](dark-knight-awakening.md) | 74 | 53 | 53 | 52 | 1928 | 42 |
 | [Sorceress Succession](sorceress-succession.md) | 55 | 39 | 39 | 39 | 1553 | 54 |
 | [Warrior Awakening](warrior-awakening.md) | 77 | 54 | 52 | 54 | 2325 | 59 |

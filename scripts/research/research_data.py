@@ -641,13 +641,15 @@ def class_mechanics_problems():
             for r in rows:
                 w = f"{at}: {spec} {r.get('skill')}, {r.get('what')}"
                 needs = {'skill', 'what', 'why', *values}
-                if needs - set(r) or set(r) - needs - {'source'} - ({'starts', 'tooltip', 'crit', 'takes', 'left_early', *ASKS} if kind == 'added' else {'starts'}):
+                if needs - set(r) or set(r) - needs - {'source'} - ({'starts', 'tooltip', 'crit', 'takes', 'left_early', 'not_into', *ASKS} if kind == 'added' else {'starts'}):
                     out.append(f'{w}: needs {sorted(needs)}'); continue
                 if not all(_num(r[v]) and r[v] > 0 for v in values) or type(r.get('hits', 1)) is not int:
                     out.append(f'{w}: {sorted(values)} must be numbers above 0, and hits a whole one')
                 starts = skills.get(str(r['skill']), {}).get('starts', {})
                 if not starts or 'starts' in r and not (r['starts'] and set(r['starts']) <= set(starts)):
                     out.append(f'{w}: no skill of the spec that can be used, or not its starts')
+                if 'not_into' in r and not (r['not_into'] and all(str(s) in skills for s in r['not_into']) and not set(r) & set(ASKS)):
+                    out.append(f'{w}: not_into names skills of the spec, on hits that ask for nothing')
                 if 'source' in r and not MECHANIC_SOURCE.match(r['source']):
                     out.append(f'{w}: {MECHANIC_SOURCE_IS}')
                 if 'tooltip' not in r and 'source' not in r:

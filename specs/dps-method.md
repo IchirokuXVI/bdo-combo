@@ -544,6 +544,7 @@ was read as its first ("Lines on cooldown between the others", above).
 | Hits added by a helper or a shard | land spread over the skill's own: `landed = floor(added hits × n / N)` when n of its N own hits have landed; all of them when the skill plays in full. A skill with `hits_under` or `summons` has all or none |
 | `starts` | the hits come only when the skill begins from one of these |
 | `left_early` | the hits come only when the skill is left before its first own hit, all of them: a cloud that goes on by itself. The generator then offers that entry, as it does for a buff |
+| `not_into` (`proposed`, 2026-12-28) | the hits do not come when one of these skills comes straight after, as it takes away what lands them. Sorceress Awakening, 1800: 2 × 5187 + 4 × 928 = 14 086, and 10 374 with 1801 next |
 | A stronger version, always on or only from some `starts` | a factor on the own hits, not on the additions |
 | Critical hits and buffs | those of the skill, for the additions too |
 | Is the helper there? | always, from the first skill |

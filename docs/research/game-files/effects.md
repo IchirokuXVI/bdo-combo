@@ -129,6 +129,10 @@ Another skill can call it: Agent's passive Prime: Hexround Reaper gives such a
 buff during Mozambique Drill, and its summon does the "Split attack" and "Focused
 attack" of that skill's tooltip. Those percentages have no line number.
 
+A skill can also give an order to what is out: an event of type 0x14 with the name `HandleTakeTarget`. Only Flow: Cry of Darkness
+(1801) has one. Each of the 3 blades of Blade of Darkness (3 buffs of type 18 for one character) then plays its piece `ATTACK_BOMB`, 2
+hits. The attacks count at the frame of the order, so a use left before it does nothing. Fits the game (the owner, 2026-12-28).
+
 ## Attacks for one kind of target
 
 An attack event's flags say whom it is for: 512 for enemies around, 16 and

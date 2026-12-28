@@ -127,6 +127,8 @@ export type Addition = Sourced & Asks & {
   starts?: readonly string[]
   /** They come when the skill is left before its first own hit, and only then: a cloud that goes on alone. */
   left_early?: true
+  /** They are lost when one of these skills comes straight after: it takes away what would land them. */
+  not_into?: readonly number[]
   /** The skill whose tooltip gives `percent`. */
   tooltip?: number
 }

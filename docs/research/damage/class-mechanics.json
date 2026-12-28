@@ -410,6 +410,22 @@
     {"skill": 3866, "what": "On cooldown", "on_cooldown": "only", "starts": ["a", "b", "c", "d"], "by": 1, "source": "https://docs.google.com/spreadsheets/d/12-yER4G7AE9dXPWOweShstTw_2RB7AYeqHKxZfCaQmo/edit, by Resto, read 2026-12-25", "why": "Its first throw into Go! can be used again and again: the class sheet counts all of its damage each time."}
    ]
   },
+  "sorceress-awakening": {
+   "shown": {"about": "The blades stay 6 s, or until Flow: Cry of Darkness sets them off."},
+   "states": [
+    {"id": "blades", "name": "Blades of Darkness", "seconds": 6, "why": "Blade of Darkness leaves three blades for 6 s."}
+   ],
+   "gives": [
+    {"state": "blades", "skills": [1800], "on": "hit"}
+   ],
+   "added": [
+    {"skill": 1800, "what": "Blades", "percent": 928, "hits": 4, "not_into": [1801], "tooltip": 1800, "source": "user, 2026-12-28", "why": "The three blades fly on: 4 of their hits land on one enemy. Flow: Cry of Darkness straight after sets them off before any does."}
+   ],
+   "versions": [
+    {"skill": 1801, "what": "Blades out", "with": {"blades": 1}, "takes": {"blades": 1}, "by": 1, "source": "user, 2026-12-28", "why": "It sets off the three blades of Blade of Darkness, 2 hits each."},
+    {"skill": 1801, "what": "No blades out", "without": ["blades"], "percents": [0, 0, 0, 0, 0, 0], "tooltip": 1801, "why": "There is nothing to set off."}
+   ]
+  },
   "sorceress-succession": {
    "stronger": [
     {"skill": 94, "what": "Shard of Darkness", "by": 1.4, "why": "A normal rotation always has a Shard of Darkness. With one the skill does more damage; the game does not say how much, so this is the factor of the class sheet.", "source": "https://docs.google.com/spreadsheets/d/1O7LeCvIbPpzyrf8vIlteJwKlz_vtrYqjBHNIDGhVsrU/edit, by Doll, read 2026-12-25"},

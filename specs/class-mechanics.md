@@ -871,7 +871,8 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/sorceress-awa
 | Shards | the counter of [Sorceress Succession](#sorceress-succession): 10 for a shard, 4 at most |
 | 1796 Grim Reaper's Judgment | takes a shard for one more charge, 10 607% x3 |
 | 1804 Violation, 1806 Flow: Requiem | take one too: one more spin, a stronger attack |
-| 1801 Flow: Cry of Darkness | one hit for each of the 3 blades of 1800 |
+| 1800 Blade of Darkness | leaves 3 blades for 6 s, which hit one enemy 4 times, 928% each. None of the 4 when 1801 comes straight after (measured 2026-12-28) |
+| 1801 Flow: Cry of Darkness | makes the 3 blades explode, 2 hits of 1398% each: 8 388%. Without them it does nothing |
 | Grim Reaper (1792) | the class buff, 30 s: AP +45 |
 
 **Simplification**
@@ -881,13 +882,13 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/sorceress-awa
 | A shard is always there for 1796 and 1804 | nearly every hit gives fragments, and a pass has 2 or 3 skills that spend |
 | 1801 only comes after 1800, with its 3 blades | nothing else uses them |
 
-**Data to add**: the extra charge of 1796, the extra spin of 1804 (38 262% by the sheet, S71), the damage of 1801.
+**Data to add**: the extra charge of 1796, the extra spin of 1804 (38 262% by the sheet, S71).
 
 **At the start**: 4 shards.
 
-**Needs**: N11; N14 for 1801 and 1806.
+**Needs**: N11; N14 for 1806.
 
-**Check**: 1796 with its charge: 18 040 + 3 x 10 607 = 49 861%, its tooltip.
+**Check**: 1796 with its charge: 18 040 + 3 x 10 607 = 49 861%, its tooltip. 1800 then 1801: 2 x 5187 + 6 x 1398 = 18 762%.
 
 ## Maegu Awakening
 

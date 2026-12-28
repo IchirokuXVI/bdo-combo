@@ -39,12 +39,12 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 |---|---|
 | kind | `state` |
 | built by, how much | 1800 calls 3 blades |
-| most, and how long | `unverified` |
-| what it changes | 1801 Flow: Cry of Darkness hits once for each blade |
-| used up or runs out | used by 1801 |
+| most, and how long | 3, for 6 s (180 frames in the files) |
+| what it changes | the blades hit 4 times on one enemy, 928% each. 1801 Flow: Cry of Darkness makes each explode: 6 hits of 1398% in all |
+| used up or runs out | used by 1801: straight after 1800, before any of the 4 hits |
 | when it does not work | no blade left |
-| what the app does today | 1801 counts 0 |
-| source of each value | tooltips of 1800 and 1801 |
+| what the app does today | this, since 2026-12-28 |
+| source of each value | the owner's test, 2026-12-28 ([`fixed-damage.md`](../game-files/fixed-damage.md), "The blades of Sorceress, measured"); files |
 
 ### Nightmare and Requiem
 
@@ -87,7 +87,7 @@ The player wrote the names. It says to press Space on Grim Reaper's Judgment: th
 **B**: 1791 Wings of the Crow, 1790 Shadow Leap, 1782 Turn-back Slash III, 1789 Soul Harvest, 1784 Flow: Vile Plan, 1804 Violation III, 6452 Flow: Soul Reaper, 1800 Blade of Darkness, 1412 Swirling Darkness III, 1796 Grim Reaper's Judgment IV, 2813 Engulfing Shadow, 4035 Shadow Hellfire, 2735 Shadow Ignition.
 The player wrote keys; the numbers are ours, from the keys of `game-skills.json`. "Space for extra charge" on Grim Reaper's Judgment.
 
-**Ours**, the best of the generator at 10 s, "Most damage", default Parameters: 1791 Wings of the Crow, 1412 Swirling Darkness III, 1800 Blade of Darkness, 1789 Soul Harvest, 1784 Flow: Vile Plan, 1801 Flow: Cry of Darkness, 1783 Cartian's Protection, 2736 Crow Nightmare, 2813 Engulfing Shadow, 2885 Absolute: Midnight Stinger, 2871 Absolute: Shadow Eruption, 6452 Flow: Soul Reaper, 1804 Violation III, 1782 Turn-back Slash III, 347 Sinister Omen, 1789 Soul Harvest, 1784 Flow: Vile Plan, 2885 Absolute: Midnight Stinger, 4035 Shadow Hellfire, 1413 Flow of Darkness II, 1791 Wings of the Crow, 1412 Swirling Darkness III, 1800 Blade of Darkness, 2885 Absolute: Midnight Stinger. 9.98 s, 820 989% damage, 82 251 %/s (made again on 2026-12-28, without Elvia skills, decision 0083).
+**Ours**, the best of the generator at 10 s, "Most damage", default Parameters: 1791 Wings of the Crow, 1412 Swirling Darkness III, 1800 Blade of Darkness, 1789 Soul Harvest, 1784 Flow: Vile Plan, 6452 Flow: Soul Reaper, 1804 Violation III, 1801 Flow: Cry of Darkness, 1783 Cartian's Protection, 1782 Turn-back Slash III, 2736 Crow Nightmare, 2813 Engulfing Shadow, 4035 Shadow Hellfire, 1789 Soul Harvest, 1784 Flow: Vile Plan, 347 Sinister Omen, 1791 Wings of the Crow, 1412 Swirling Darkness III, 1800 Blade of Darkness, 2885 Absolute: Midnight Stinger. 9.95 s, 788 892% damage, 79 317 %/s (made again on 2026-12-28, with the blades as the owner measured them).
 
 ## Differences
 
@@ -105,7 +105,6 @@ Skills whose largest use in the app is below the sum of their tooltip:
 | 2875 Absolute: Abyssal Flame | 3 368 | 2 526 | `charge`: the tooltip lists the damage before and after a full charge; one use has one of them |
 | 2886 Absolute: Bloody Calamity | 15 356 | 8 376 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 | 2878 Absolute: Dark Split | 11 682 | 9 086 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 1801 Flow: Cry of Darkness | 2 796 | 0 | `mechanic`: it needs the blades of 1800 |
 | 1796 Grim Reaper's Judgment IV | 49 861 | 18 040 | `mechanic`: the attack is behind a charge and shards; none was read |
 | 1779 Scythe Training V | 8 783 | 947 | `variant`: basic attacks |
 | 1356 Shard Explosion | 34 650 | 0 | `mechanic`: it needs shards |
@@ -126,7 +125,7 @@ For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game
 
 **D**, Borsty, S122, 2025-09-19, by name: 1791 Wings of the Crow, 1788 Dead Hunt, Soul Harvest, 1804 Violation, Turn-back Slash, 1796 Grim Reaper, 6452 Flow: Soul Reaper, Swirling Darkness, 1800 Blade of Darkness, 2735 Shadow Ignition, 2813 Engulfing Shadow, 4035 Shadow Hellfire.
 
-The combos of this page scored again with the app of 2026-12-27: A 9.17 s, 63 179 %/s; B 8.85 s, 64 155 %/s (1 break); Ours, made again on 2026-12-28, 9.97 s, 88 554 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
+The combos of this page scored again with the app of 2026-12-27: A 9.17 s, 63 179 %/s; B 8.85 s, 64 155 %/s (1 break); Ours, made again on 2026-12-28, 9.95 s, 79 317 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
 
 Missing: how much 1806 gains from a shard. In our data 1796 counts 18 040% of 49 861% and that is the plain charge; 1810 and 2869 are right.
 

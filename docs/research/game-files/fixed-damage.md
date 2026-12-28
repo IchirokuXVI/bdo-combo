@@ -74,7 +74,7 @@ All `unverified`.
 | what | skills | why |
 |---|---|---|
 | Grabs count 0 | the 17 of "Third round" | right: their attack comes only once an enemy is caught, and a monster never is (the owner, 2026-12-28) |
-| Need a state, a resource or a buff | 1356 Shard Explosion, 1801 Flow: Cry of Darkness, 4244 Prime: Charged Stub Arrow | "Third round" |
+| Need a state, a resource or a buff | 1356 Shard Explosion, 4244 Prime: Charged Stub Arrow | "Third round" |
 | 4950 Prime: Blizzard: Storm | Witch and Wizard Succession | the second line (3223%) has no attack that was found, so Witch counts 43 506% and Wizard 101 520% |
 | 4909 Prime: Blooming Nether Flower, 49 815% | Lahn Succession | the sheet has 85 167%, which adds up both ways of ending it |
 | 2189 Fissure Wave, 26 052% | Witch Awakening | 3 attacks were found for 4 hits; they share the damage |
@@ -180,6 +180,19 @@ one use counts, by `combo_compare.mjs` `list`. All data files were built again; 
 | 3230, 3231 Absolute: Charged Stub Arrow | Musa, both; Maehwa Awakening | 4 710 | 4 710 | it is let go of only with arrows on the bow, which Stub Arrow puts there: `holds` of `steps.json`. It comes only out of Stub Arrow |
 | 1451 Ultimate: Nemesis Slash | Musa, both | 9 360 | 13 104 | 3 x 3120%. It follows Absolute: Nemesis Slash (3166) with no key, and its attacks ask for that skill. The other line, 3 x 1248%, is for the rank before. Confirmed in the game, below |
 | 1566 Ultimate: Nemesis Slash | Maehwa, both | 2 871 | 4 917 | the same after 3188: 3 x 957% |
+| 1801 Flow: Cry of Darkness | Sorceress Awakening | 8 388 | 2 796 | it has no attack of its own: at frame 15 it orders the blades of 1800 to explode, 2 hits each. The tooltip has the hits of one blade. Without blades it counts 0. Confirmed in the game, below |
+
+**The blades of Sorceress, measured.** The owner, 2026-12-28, Marni's Combat Analyzer on one scarecrow. By the 5187% of Blade of Darkness (756.2, critical) a
+normal hit is 0.0600 for each 1% and a critical one 0.1458.
+
+| sequence | Blade of Darkness, 5187% | its blades, 928% | Cry of Darkness, 1398% |
+|---|---|---|---|
+| 1800 alone | 2 hits | **4 hits**, 55.6 each | - |
+| 1800, at once 1801 | 2 hits | **none** | **6 hits**, 83.8 each |
+
+In both a hit of 57 more is in the total that is in none of the pictures. So 1800 counts 10 374 + 4 x 928 = 14 086% (21 510% before, with the 12 hits of the
+tooltip's "max 12"), and 10 374% when 1801 comes straight after. The class sheet counts a tenth of 36 hits, 3.6 (S71). The 4 hits are of one use at one distance.
+Where another skill comes between 1800 and 1801 the app counts both, the 4 hits and the 6: how many of the 4 land before the blades explode is `unverified`.
 
 **Nemesis Slash of Musa, measured.** The owner, 2026-12-28, Marni's Combat Analyzer on a scarecrow, no key after Nemesis Slash. All critical:
 Absolute: Blind Thrust 328.5 twice, Absolute: Nemesis Slash 358.1 twice, Ultimate: Nemesis Slash 436.1 three times. By the 2562% of
@@ -213,7 +226,7 @@ monster is never caught (the owner, 2026-12-28), so 0 is right. Their time is no
 | 3427 Breath of the Spirit (Archer) | its attacks come with Exhale (3431), which is no step in the app |
 | 1356 Shard Explosion (Sorceress, both) | needs shards, which our draft rule keeps for other skills |
 | 6129 Elvia: Resenting Arrow (Archer) | left out with every Elvia skill ([decision 0083](../../../specs/decisions/0083-elvia-skills-are-left-out.md), `proposed`): the files let it go on only with the Blessing of the Elvia Spirits |
-| 1801 Flow: Cry of Darkness, 4244 Prime: Charged Stub Arrow | not settled: [`to-test.md`](to-test.md) |
+| 4244 Prime: Charged Stub Arrow | not settled: [`to-test.md`](to-test.md) |
 
 **The same fault in another skill.** 775 Ultimate: Celestial Spear (Valkyrie, both) does the 2 hits of Celestial Spear once more, with no key,
 every 15 s, and had no damage. It is a step now: 2 052% in Awakening. In Succession the data has it
@@ -279,6 +292,9 @@ best combos are the same; neither Wolf skill is in one. These changed:
 
 The best combos of Kunoichi Awakening, Warrior Awakening and Woosa Succession had no Elvia skill. The search does not try every combo: it keeps the 60
 best at every moment, and with fewer skills it keeps others. The old combo of Kunoichi is still possible, so there the search now misses 1.7%.
+
+**After the test of the blades, 2026-12-28**: only Sorceress Awakening changed, 82 251 to 79 317 %/s (-3.57%). Blade of Darkness counts 14 086% in place of 21 510%, twice
+in the combo. Flow: Cry of Darkness was in it for 0 s and no damage; now it comes 2.7 s after the blades, takes 0.12 s and does its 8 388%.
 
 **Combos that end on a skill with no damage.** The way out is in the game's files, so the game allows it. But it is worth it only by the way
 we count: the last skill counts with its whole time, so a short skill after it takes away the end of its animation. In a fight another

@@ -635,6 +635,12 @@
       "why": "It needs a buff that only Elvia gives, and that is not always up there.",
       "source": "user, 2026-12-28",
       "client": 3561
+    },
+    {
+      "spec": "sorceress-awakening", "skill": 1800, "kind": "set", "field": "damage",
+      "was": [[5187, 2], [928, 12]], "value": [[5187, 2]],
+      "why": "Its blades land 4 hits of 928% on one enemy, not 12. They count apart, since Flow: Cry of Darkness takes them away.",
+      "source": "user, 2026-12-28", "client": 3561
     }
   ]
 }

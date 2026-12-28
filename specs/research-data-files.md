@@ -233,6 +233,7 @@ folder → its lists. A folder with nothing is left out.
 | `added` | `tooltip` | no | the skill whose tooltip has `percent` |
 | `added` | `starts` | no | the starts of the skill that bring them. Left out: every one |
 | `added` | `left_early` | no | `true`: the hits come when the skill is left before its first own hit, and only then |
+| `added` | `not_into` | no | the hits are lost when one of these skills comes straight after. Only for hits that ask for nothing up |
 | `stronger` | `by` | yes | the factor on each of the skill's own hits: 1.4 |
 | `stronger` | `starts` | no | as for `added` |
 | `left_out` | `skills`, `what`, `why` | yes | what these skills do that is not counted, for the user to read in Checks |

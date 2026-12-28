@@ -24,7 +24,6 @@ Found 2026-12-28 ([`fixed-damage.md`](fixed-damage.md), "Third round"). One use,
 | test | what to do | what to look at | what changes |
 |---|---|---|---|
 | 4244 Prime: Charged Stub Arrow (Maehwa Succession) | hold SHIFT + RMB and let go, as often as the game allows without a wait | how many charged shots come before the cooldown, and the hits of each | the number becomes the most shots for a cooldown of Stub Arrow, 6 388% each. Now it counts 0 |
-| 1801 Flow: Cry of Darkness (Sorceress Awakening) | twice, on one enemy. A: SHIFT + RMB (Blade of Darkness) alone, and wait until the blades are gone. B: SHIFT + RMB, then at once SHIFT + SPACE with the enemy targeted | the number of hits in A and in B, and the hits named Cry of Darkness | 6 hits of Cry of Darkness: it counts 8 388%. 2: 2 796%. If the blades hit less often in B, Blade of Darkness loses those hits when 1801 follows |
 
 ## Left unchanged
 

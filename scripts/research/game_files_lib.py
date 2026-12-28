@@ -486,6 +486,14 @@ def last_frame(piece):
     return high
 
 
+ORDERED = {}  # {piece: attacks} its order sets off: those of what another skill has called. A script fills it before it asks for hits
+
+
+def orders(piece):
+    """The frames at which a piece sends what is called to the target."""
+    return [at for _, at, kind, _, fields, _ in piece.events() if kind == 0x14 and fields and fields[0] == "HandleTakeTarget"]
+
+
 @functools.cache
 def hits(piece):
     """Attack events, kept and so never to be changed: dicts with frame, type, skill, line, flags, stop, slots (buffs used against
@@ -508,6 +516,8 @@ def hits(piece):
             "flags": u32(first), "stop": hit_stop(fields), "slots": [b for b in last[10:20] if b != 0xFF],
             "pvp": [b for b in last[21:31] if b != 0xFF], "sets": sets, "asks": sets, "function": function,
         })
+    if piece.name in ORDERED:
+        out += [{**h, "frame": at} for at in orders(piece) for h in ORDERED[piece.name]]
     return out
 
 
