@@ -279,7 +279,17 @@ class Added implements Grown {
     if (this.free) return before ?? NONE
     return (this.firsts ??= before?.has(this.key)
       ? before
-      : new Map(before).set(this.key, this.start))
+      : new Map(before).set(this.key, this.start + this.early()))
+  }
+
+  /** What was taken off its cooldown before its first use: it counts for the pass before. */
+  private early(): number {
+    let seconds = 0
+    if (!this.moved) return seconds
+    for (let one = this.parent; one instanceof Added && one.moved; one = one.parent) {
+      for (const [key, off] of one.sooner) if (key === this.key) seconds += off
+    }
+    return seconds
   }
 
   get ready(): number {
@@ -379,12 +389,12 @@ export function growerOf(
   const leaves = withOwn((skill, from, next, own) =>
     source
       .leaves(skill, from, next, own)
-      .filter(
-        (hits) =>
-          hits > 0 ||
-          rules.states?.givesUnhit(skill) ||
-          source.before(skill, from, next, 0)?.applies.some((code) => counted.has(code)),
-      ),
+      .filter((hits) => {
+        if (hits > 0 || rules.states?.givesUnhit(skill)) return true
+        // A buff that counts, or an attack that comes only when the skill is left so early.
+        const use = source.before(skill, from, next, 0)
+        return use !== undefined && (use.base > 0 || use.applies.some((code) => counted.has(code)))
+      }),
   )
 
   /**

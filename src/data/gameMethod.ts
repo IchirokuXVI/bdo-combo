@@ -11,8 +11,8 @@ import {
   type SourceEffect,
   type Use,
 } from './dpsMethod.ts'
-import { additionsOf, CLASS_MECHANICS, landedOf, strengthOf, type ClassMechanics } from './classMechanics.ts'
-import { conditionalOf, holdsWith, isConditional, statesOf, versionOf } from './classStates.ts'
+import { additionsOf, CLASS_MECHANICS, landedOf, leftOutOf, strengthOf, type ClassMechanics } from './classMechanics.ts'
+import { conditionalOf, holdsWith, isConditional, ON_COOLDOWN, statesOf, versionOf } from './classStates.ts'
 import { givesText } from './format.ts'
 import type {
   GameCut,
@@ -375,7 +375,9 @@ export function gameSource(file: GameSkillsFile): MethodSource {
     sum(
       additionsOf(folder, number)
         .filter(({ starts }) => !starts || start === undefined || starts.includes(start))
-        .map(({ percent, hits }) => percent * landedOf(hits, landed, of)),
+        .map(({ percent, hits, left_early: early }) =>
+          early ? (landed === 0 && of > 0 ? percent * hits : 0) : percent * landedOf(hits, landed, of),
+        ),
     )
 
   /** The skills whose damage depends on what the class has built up (decision 0081). */
@@ -397,7 +399,7 @@ export function gameSource(file: GameSkillsFile): MethodSource {
   ) => {
     const holds = holdsWith(mechanics!, up)
     const usual = (skills[number].crit ?? 0) / 100
-    const version = versionOf(mechanics!, number, holds)
+    const version = versionOf(mechanics!, number, holds, start)
     const { percents, by = 1, no_crit: never } = version ?? {}
     // A start with fewer attacks than the version has the last ones.
     const skipped = percents ? percents.length - damages.length : 0
@@ -407,7 +409,8 @@ export function gameSource(file: GameSkillsFile): MethodSource {
         ? sum(percents) * landed
         : sum(damages.slice(0, landed).map((damage, n) => percents[n + skipped] ?? damage))
     return [
-      { base: base + more, crit: never ? -Infinity : (version?.crit ?? usual) },
+      // What is always added comes only off cooldown.
+      { base: base + (up.has(ON_COOLDOWN) ? 0 : more), crit: never ? -Infinity : (version?.crit ?? usual) },
       ...conditionalOf(mechanics!, number, holds)
         .filter(({ starts }) => !starts || start === undefined || starts.includes(start))
         .map(({ percent, hits, crit = usual }) => ({
@@ -458,7 +461,7 @@ export function gameSource(file: GameSkillsFile): MethodSource {
           ? line.together
           : sum(landed.map(({ damage }) => damage))) +
         sum(added.map(({ damage }) => damage))
-    const strong = own * strengthOf(folder, number)
+    const strong = own * strengthOf(folder, number, line.start)
     const more = byTooltip(skill)
       ? addedBy(number, line.start, whole ? 1 : 0, 1)
       : addedBy(number, line.start, landed.length, line.hits.length)
@@ -571,6 +574,7 @@ export function gameSource(file: GameSkillsFile): MethodSource {
       ),
     usableOnCooldown: (number) => skills[number]?.usable_on_cooldown ?? false,
     states: (classBuff) => statesOf(mechanics, classBuff),
+    notCounted: (numbers) => leftOutOf(folder, numbers),
     leftOut: (number, style) => skills[number]?.not_in?.includes(style) ?? false,
     before: (number, from, next, hits) => {
       const line = routeInto(number, from, next, hits)

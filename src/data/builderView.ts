@@ -312,6 +312,9 @@ export function builderChecks(
       text: result.unsure === 1 ? '1 pair is not sure.' : `${result.unsure} pairs are not sure.`,
     })
   }
+  for (const { what, why } of source?.notCounted(codes) ?? []) {
+    checks.push({ title: 'Not counted', text: `${what}. ${why}` })
+  }
   if (result.untimed > 0) {
     checks.push({
       title: 'Skills with no timings',

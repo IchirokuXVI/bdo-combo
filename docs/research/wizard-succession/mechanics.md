@@ -17,7 +17,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | what it changes | the cooldown is shorter. Fire (Meteor Shower): -4 s for Fireball, -6 s for Fireball Explosion, Bolide or Rain of Fire. Lightning (Voltaic Discharge): -4 s for Lightning, -6 s for Lightning Storm, Residual Lightning or Voltaic Pulse. Earth (Earthquake): -3 s for Earth Arrow or Earth's Response, -6 s for Equilibrium Break. Ice (Blizzard): -2 s for Freezing, -5 s for Frigid Fog or Aqua Jail Explosion |
 | used up or runs out | - |
 | when it does not work | the skill of tier 3 is ready |
-| what the app does today | not counted: a skill of tier 3 waits its 30 s |
+| what the app does | counted since 2026-12-28, also from one pass of a loop to the next. Combo A gives 65 591 %/s against 24 652 before: 4999 comes again after 8 s in place of 30 |
 | source of each value | tooltips of 4981, 4982, 4983, 4984 and 4985 |
 
 ### One Prime of each pair

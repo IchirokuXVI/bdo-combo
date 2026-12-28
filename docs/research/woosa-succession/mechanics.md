@@ -17,7 +17,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | what it changes | 6 skills set the clouds off: the four Prime: Sagoonja (Plum, Orchid, Chrysanth, Bamboo), Prime: Stormfall and Flow: Stormbolt |
 | used up or runs out | a new cloud ends the effect of the one before |
 | when it does not work | no cloud |
-| what the app does today | not counted. How much a cloud does with these skills is not in their tooltips. Flitting Step (7585, 7586) and Yangban Step (7588) are steps since 2026-12-28, with their time only |
+| what the app does | not counted, and Checks says so once a combo has a skill that sets clouds off. How much a cloud does with these skills is not in their tooltips (question 42). Flitting Step (7585, 7586) and Yangban Step (7588) are steps since 2026-12-28, with their time only |
 | source of each value | tooltips of 7662, 7607, 7608, 7616, 7627, 7630 and 7546 |
 
 ### Cloud of Cloudrise
@@ -30,7 +30,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | what it changes | the cloud goes on alone: 5202% x1, max 7 hits |
 | used up or runs out | runs out |
 | when it does not work | the whole skill is used |
-| what the app does today | not counted: see "Cloudrise" in the differences |
+| what the app does | counted since 2026-12-28: 7633 left before its first hit leaves 7 x 5202% behind, with critical hits certain. The step before the next skill then takes the least time of a use with no hit, 5 frames, or what the files give |
 | source of each value | tooltip of 7633 |
 
 ### Rain's Thirst
@@ -126,7 +126,7 @@ players, not tested by us.
 | 7633 is left after its first hit, by a dodge or by Wingbeat with SPACE; done to its end it costs far too much time | player | S269 |
 | The strong skill of over 80 000% (7630) takes long to land all its hits, so it is done from behind at the end | player | S269 |
 
-**In the app**: the clouds count nothing: about 45 000% in a pass of the combo. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+**In the app**: the storm clouds count nothing: about 45 000% in a pass of the combo. The cloud of Cloudrise counts. The generator uses it only with "leave a skill with no hit" on: 84 297 %/s in place of 75 026 at 10 s (`computed`, 2026-12-28). The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
 
 Still missing: whether the same cloud can be set off a second time (question 42, now only its second half). Guess: no, since every guide puts a cloud skill before each skill that sets one off.
 

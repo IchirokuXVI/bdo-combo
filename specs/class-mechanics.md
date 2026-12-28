@@ -76,7 +76,9 @@ nothing built: their figures were right.
 
 **Built** on 2026-12-28 with states and versions
 ([decision 0081](decisions/0081-what-a-class-builds-up.md), `proposed`): Kunoichi Succession, Ninja Succession, Musa Succession, Agent Succession but for the pick
-of its rounds (N10), Agent Awakening, Drakania Awakening, Nova Awakening, Seraph and Deadeye.
+of its rounds (N10), Agent Awakening, Drakania Awakening, Nova Awakening, Seraph, Deadeye,
+Berserker Succession, Woosa Succession but for its storm clouds, Dosa Awakening, Dark Knight Succession, Woosa Awakening,
+Sage Awakening, Wizard Succession, Shai and Maegu Awakening. Witch Succession needs nothing built.
 
 ## Exceptions that hold in one style only
 
@@ -499,12 +501,12 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/berserker-suc
 
 | what | why it changes little |
 |---|---|
-| Bestial Rage is always on | 5440 every 13 s or 5435 every 20 s keep it, and combos have them. A combo with none of the seven skills has the plain Fierce Strike |
+| 5442 does not give it in the app: it has no start in our data | 5440 every 13 s or 5435 every 20 s keep it, and combos have them |
 | the reset of 5441 is left out | 212% |
 
-**Data to add**: nothing for a combo with Beast Form: the app counts 34 610% for 5425 today, which is 4 x 6383 + 2 x 4539, so with one of the two extra pairs. Without any of the seven skills it should be 25 532%.
+**Data**: 5425 has 34 610% with Bestial Rage, which is 4 x 6383 + 2 x 4539, so with one of the two extra pairs, and 25 532% without.
 
-**At the start**: on, when the combo has one of the seven skills. A loop carries it.
+**At the start**: on: the skills that give it can be used before the fight. A combo that never gives it again loses it after 20 s, and a loop without any of them has it only in its first pass.
 
 **Needs**: N7, N11, N14, N18, N21.
 
@@ -531,7 +533,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/woosa-success
 | each skill that sets clouds off brings one attack of 11 200%, if a cloud skill came in the 15 s before it | combos have a cloud skill every 5 s, so all four Sagoonja have one |
 | the DP -20 of the clouds is the debuff already counted from other skills when of the same group | only the highest counts |
 
-**Data to add**: the second attack of 7612 (SPACE); the attack of 7662; Cloudrise cut after its start, with the 7 hits of its cloud.
+**Data to add**: the attack of the storm clouds. Until then none is counted, and Checks says so ("Not counted").
 
 **At the start**: no cloud. A loop carries it.
 
@@ -557,9 +559,8 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/dosa-awakenin
 |---|---|
 | a circle attacks once | the second attack is a trick with strict timing, perhaps a fault of the game |
 | a flow (Flood, Alloy, Burst) counts as a skill of its element that renews the circle | it comes at once after its skill, from the same place |
-| All AP +22 always on | an element skill comes every 1 to 2 s |
 
-**Data to add**: the element of each skill; the attack of the circle.
+**Not counted**: the All AP +22 ([decision 0060](decisions/0060-class-passives-in-a-combo.md), point 1).
 
 **At the start**: no circle. A loop carries the last two.
 
@@ -584,7 +585,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/dark-knight-s
 |---|---|
 | none is needed: the damage is fixed and small | 515% and 1029% against skills of 10 000 to 45 000% |
 
-**Data to add**: 515% on the seven, 1029% on the three.
+**Data**: the swings that mark: 3 for 4791, or 2 out of the skills that lead into its second attack; 1 for the six others.
 
 **At the start**: no mark. A loop carries it.
 
@@ -612,7 +613,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/witch-success
 | the four elements count the same | only the effect on the enemy differs, not the damage |
 | the extra attack always counts when 4978 is ready | nearly every step of this class is a Prime of an element |
 
-**Data to add**: the element of each Prime; 4964 in place of 4963 in the compared combos.
+**Data**: the files have a start of 4978 of its own out of a Prime of an element, so no state is needed. To add: 4964 in place of 4963 in the compared combos.
 
 **At the start**: 4978 first is the plain one.
 
@@ -639,7 +640,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/woosa-awakeni
 | a flower goes off at once | with a pack around it does; the delay moves damage by a second or two, not away |
 | the waiting time and a most number of flowers are left out | they matter only for flowers planted before the fight |
 
-**Data**: 7690 counts all 6 hits of its flower, and the flowers of 7692 were added on 2026-12-28. **To add**: the second use of 7687.
+**Data**: 7690 counts all 6 hits of its flower, and the flowers of 7692 were added on 2026-12-28. The second use of 7687 takes the time of the first.
 
 **At the start**: no flowers. Flowers planted before the pull are worth much (rows 10 and 13 of the sheet), but only once: leave them out of a loop.
 
@@ -684,6 +685,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/sage-awakenin
 |---|---|
 | Overcharged | changes time only, never damage. It comes from using one skill after another, so a combo without waits always has it |
 | 6338 Bolt | may be used on cooldown |
+| 6336 Shock Relay, 6332 Lightning Surge | may be used on cooldown, for 60% and 70% of their damage (class sheet, S71) |
 
 **Simplification**
 
@@ -692,7 +694,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/sage-awakenin
 | the state is not kept: the time of a step is the one of the way from the skill before | that is where the client keeps the faster starts, and no combo leaves the state |
 | Reset (600 s) is left out | once in 10 minutes |
 
-**Data to add**: the second set of attacks of 6323.
+**Data**: the last attack of 6323 is one of two, by its way in, never both: right as it is.
 
 **At the start**: nothing.
 
@@ -721,13 +723,13 @@ Each use takes the seconds off once, only while the skill of tier 3 is on cooldo
 |---|---|
 | none: the seconds are exact and decide how often the strongest skills come | 30 s becomes 9 to 14 s |
 
-**Data to add**: the table above.
+**Data**: the table above.
 
 **At the start**: every skill of tier 3 is ready. In a loop the seconds taken off in the last round count.
 
 **Needs**: N10, N11, N19.
 
-**Check**, combo A: 4999 at step 3, then Voltaic Pulse (6), Lightning (4), Lightning Storm (6), Residual Lightning (6): 22 s off, so 8 s must pass before its second use at step 13. The sheet's time between them is about 7 to 8 s: it fits. The app waits 22.77 s there: 35.72 s in place of about 13 s, so 24 652 %/s becomes about 68 000 %/s.
+**Check**, combo A: 4999 at step 3, then Voltaic Pulse (6), Lightning (4), Lightning Storm (6), Residual Lightning (6): 22 s off, so 8 s must pass before its second use at step 13. The sheet's time between them is about 7 to 8 s: it fits. The app waits 22.77 s there: 35.72 s in place of about 13 s, so 24 652 %/s becomes 65 591 %/s (`computed`, 2026-12-28).
 
 ## Warrior Awakening
 
@@ -844,7 +846,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/shai-talent/m
 
 **Simplification**: Go! is a flow of 3866, with its own damage and time, that starts after 1 hit (decision 0067).
 
-**Data to add**: that 4204 has its full damage also when 3866 is on cooldown (S71, S258, players); time of 3859.
+**Data**: 3866 used on cooldown has its full damage for its first throw, and so has 4204 after it (S71, S258, players). Out of 4204 the files lead only into the second throw of 3866: another skill must come between.
 
 **At the start**: nothing.
 
@@ -898,10 +900,10 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/maegu-awakeni
 
 | what | why it changes little |
 |---|---|
-| A fan skill is Spiritforged when an Emberclaw skill stands before it with nothing but fan skills in between, and no wait | that is the chain itself, read from the order of the steps |
-| Twirling Crane is AP +12, always on | hits of the fan skills renew it |
+| A fan skill is Spiritforged when the skill before leads into its Spiritforged start in the files | the files keep the chain themselves: those starts are reached from the Emberclaw skills, Hazy Path and Spiritforged fan skills |
+| Twirling Crane, AP +12, is not counted | [decision 0060](decisions/0060-class-passives-in-a-combo.md), point 1 |
 
-**Data to add**: a Spiritforged version of 8 skills: damage and time.
+**Data**: the factors above. The time of a Spiritforged start is in the files.
 
 **At the start**: not Spiritforged.
 

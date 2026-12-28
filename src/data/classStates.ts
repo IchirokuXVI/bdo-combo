@@ -11,6 +11,7 @@
 // may have started in which one it is in now (by its place in the list), or `-`
 // where a skill could not have come out. So nothing has to say which form a
 // combo starts in: its skills do.
+import { inStart } from './classMechanics.ts'
 import type { Addition, Asks, ClassMechanics, FormData, GiveData, Version } from './classMechanics.ts'
 
 const STATE = 'state:'
@@ -59,7 +60,7 @@ export type ClassStates = {
    * Whether the skill can be used on cooldown with this up, which does not start the cooldown again.
    * `either`: it then does the same as off cooldown, so nobody waits for it.
    */
-  onCooldown: (skill: string, up: ReadonlySet<string>) => 'either' | 'only' | undefined
+  onCooldown: (skill: string, up: ReadonlySet<string>, start?: string) => 'either' | 'only' | undefined
   /** Whether a use of the skill gives a state although none of its hits lands. */
   givesUnhit: (skill: string) => boolean
   /** The form it asks for, when it cannot come out in the one that is on. */
@@ -78,7 +79,10 @@ export const versionOf = (
   { versions = [] }: ClassMechanics,
   skill: string,
   holds: (asks: Asks) => boolean,
-): Version | undefined => versions.find((one) => String(one.skill) === skill && holds(one))
+  /** The start of the skill; left out where it is the same for all of them. */
+  start?: string,
+): Version | undefined =>
+  versions.find((one) => String(one.skill) === skill && holds(one) && (start === undefined || inStart(one, start)))
 
 /** The hits that come with the skill only with this up. */
 export const conditionalOf = (
@@ -155,7 +159,7 @@ export function statesOf(
   classBuff: boolean,
 ): ClassStates | undefined {
   if (!mechanics) return undefined
-  const { states = [], gives = [], versions = [], added = [], forms = [], shortens = [] } = mechanics
+  const { states = [], groups = [], gives = [], versions = [], added = [], forms = [], shortens = [] } = mechanics
   const conditional = [...versions, ...added.filter(isConditional)]
   if (states.length + conditional.length + forms.length + shortens.length === 0) return undefined
   const changesForm = formsOf(mechanics, forms)
@@ -228,15 +232,26 @@ export function statesOf(
         if ((give.on === 'hit' && landed === false) || !holds(give)) continue
         const state = byId.get(give.state)!
         set(started, state, (levelAt(started, state, at)?.level ?? 0) + (give.amount ?? 1), at)
+        for (const { states: ids, most } of groups) {
+          if (!ids.includes(give.state)) continue
+          const out = ids
+            .map((id) => byId.get(id)!)
+            .flatMap((one) => {
+              const now = levelAt(started, one, at)
+              return now ? [{ one, since: now.since }] : []
+            })
+            .sort((a, b) => b.since - a.since)
+          for (const { one } of out.slice(most)) set(started, one, 0, 0)
+        }
       }
     },
     wait: (started) => {
       for (const state of kept) if (state.wait_ends) set(started, state, 0, 0)
     },
-    onCooldown: (skill, up) => {
+    onCooldown: (skill, up, start) => {
       if (!again.has(skill)) return undefined
       const then = up.has(ON_COOLDOWN) ? up : new Set([...up, ON_COOLDOWN])
-      const cooldown = versionOf(mechanics, skill, holdsOf(then))?.on_cooldown
+      const cooldown = versionOf(mechanics, skill, holdsOf(then), start)?.on_cooldown
       return cooldown === 'no' ? undefined : cooldown
     },
     givesUnhit: (skill) =>

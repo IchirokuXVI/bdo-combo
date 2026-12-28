@@ -541,7 +541,8 @@ was read as its first ("Lines on cooldown between the others", above).
 |---|---|
 | Hits added by a helper or a shard | land spread over the skill's own: `landed = floor(added hits × n / N)` when n of its N own hits have landed; all of them when the skill plays in full. A skill with `hits_under` or `summons` has all or none |
 | `starts` | the hits come only when the skill begins from one of these |
-| A stronger version that is always on | a factor on the own hits, not on the additions |
+| `left_early` | the hits come only when the skill is left before its first own hit, all of them: a cloud that goes on by itself. The generator then offers that entry, as it does for a buff |
+| A stronger version, always on or only from some `starts` | a factor on the own hits, not on the additions |
 | Critical hits and buffs | those of the skill, for the additions too |
 | Is the helper there? | always, from the first skill |
 
@@ -559,8 +560,10 @@ Worked example, Tamer Awakening, 1921 Allround Spinner: 6 × 5309 = 31 854, and
 | when a state begins | when the skill that gives it starts, as a buff does. A use on cooldown gives none, unless the file says so |
 | when it ends | after its seconds; when it is used up; at a wait, for one with `wait_ends` |
 | the version of a use | the first in the file whose states are up when the use starts. None: the usual damage |
+| two states of a group are up and a third is given | the one given first ends |
+| the version of a skill from some `starts` only | counts when the skill begins from one of these |
 | what a version uses up | from the start of the use, and nothing when the use is left before its first hit |
-| a use on cooldown | only with a version for it (`on_cooldown`). It does not start the cooldown again. After a written wait the skill is ready again instead, unless it does as much on cooldown |
+| a use on cooldown | only with a version for it (`on_cooldown`). It gives none of the skill's buffs ("Nullified during cooldown" in the tooltips) and none of the hits that are always added. It does not start the cooldown again. After a written wait the skill is ready again instead, unless it does as much on cooldown |
 | the next pass of a loop | carries what is up, with the time that is left. A skill that does as much on cooldown never holds the pass up |
 | the first step | nothing is up, but what has a `start` |
 
@@ -584,6 +587,8 @@ is refused; after 7024, 7036 and 7019 Extinction, which leads into Hexeblood, it
 **Cooldowns another skill ends** (point 9; the list `shortens`). A use of the skill moves the last use of each of the others back by the seconds given. With
 `right_after`, only of the skill just before it, with no wait between. Deadeye: `8953 8990 8953` has no break, though 8953 Bulletstorm has a cooldown of 7 s
 and is used again after 2.99 s; `8953 8961 8990 8953` breaks. 8990 also swaps the ammunition, so the second Bulletstorm does 90.81% of the first.
+In a loop, what is taken off a skill before its first use in a pass counts for its use in the pass before. Wizard Succession: 4999 Voltaic Discharge has a
+cooldown of 30 s; with 4963 (6 s) and 5308 (4 s) a loop of the three takes 20 s, wherever 4999 stands in it.
 
 ### Both ways of a skill
 

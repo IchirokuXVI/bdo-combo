@@ -17,7 +17,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | what it changes | another attack of 10 410% x2 and an effect by element: fire a wider area, lightning faster, ice and earth an effect on the enemy |
 | used up or runs out | 4978 itself |
 | when it does not work | 4978 is on cooldown, or the skill before is not a Succession skill |
-| what the app does today | counted after any skill, and too high: 63 036% for a use, where the sheet has 20 820% |
+| what the app does | right since 2026-12-27: the attack of the element out of a skill of an element, 21 204% for a use, where the sheet has 20 820%. The files have a start of its own for it, so no state is needed |
 | source of each value | tooltips of 4935 and 4978 |
 
 ### Elemental Flow

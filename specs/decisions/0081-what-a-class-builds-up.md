@@ -31,7 +31,7 @@ the engine must do.
    for states in the same way. The first version that fits counts. A use left
    before its first hit uses nothing up.
 5. A skill can be **used on cooldown** only when it has a version for it. It
-   does not start the cooldown again. Without such a version nothing changes:
+   does not start the cooldown again, and gives none of the skill's buffs. Without such a version nothing changes:
    the skill waits or the combo breaks.
 6. A state that is up is in the same set as the buffs that are up. So a loop
    carries it from pass to pass as it does a buff, and the damage of a step sees
@@ -47,7 +47,14 @@ the engine must do.
    form it starts in.
 9. A skill can **shorten** the cooldown of others by some seconds, for one of
    them only when it comes straight after it.
-10. Where a class has no such list, nothing is worked out and every figure is the
+10. **Groups**: of some states only so many can be up at once, and one more ends
+   the oldest: Dosa's two circles.
+11. A version, or a stronger skill, can hold for some **starts** of the skill
+   only, where the game's files tell the two apart by the skill before.
+12. An addition can come only when the skill is **left before its first hit**.
+13. What we know a skill does and do not count is **left out** in words, and
+   Checks shows them.
+14. Where a class has no such list, nothing is worked out and every figure is the
    same as before.
 
 ## Alternatives considered

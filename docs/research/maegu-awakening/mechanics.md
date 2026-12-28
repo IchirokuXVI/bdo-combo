@@ -17,7 +17,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | what it changes | for 8 skills of the fans: more damage (Ambush, Cleave, Fleche, Encore, Rhapsody), faster (Ambush, Stroke, Foxflare, Encore) or a wider area; the sheet counts x1.4 for Fleche and Ambush, x1.45 for Cleave, x1.35 for Rhapsody and x1.25 for Encore (18 575% against 5 hits of 2972%), and x1 for the others; the tooltip has no figure |
 | used up or runs out | not used up: a Spiritforged fan skill leads to the Spiritforged version of the next one. It is lost when the chain breaks (standing, walking, a dodge, a basic attack or a plain fan skill in between), until the next Emberclaw skill. Exception: a second Cleave right after a Spiritforged Cleave is a plain one |
 | when it does not work | no Emberclaw skill, or a break, before the skill |
-| what the app does today | not counted as a state: the app has one time and one damage for each skill |
+| what the app does | counted since 2026-12-28 for the five skills of which the sheet gives a factor. No state is kept: the files have a start of its own for the Spiritforged version, which the skills of the chain lead into |
 | source of each value | tooltips of 7340, 7341, 7347, 7350, 7352, 7353, 7355, 7363, 7364 and 7365; passive 7322; start and end: the ways into 7347, 7352 and 7353 in `pkowaction_noweapon` of the installed client (2026-12-26); in every action that offers both versions the strong one is listed first. The files give the strong version a damage line of its own, but not its figure: the figures are those of the sheet |
 
 ### Twirling Crane
@@ -117,7 +117,7 @@ players, not tested by us.
 | Emberclaw Crush skips its first attack after many skills | sheet | S71 |
 | One fan skill with a slow start comes out at once after RMB | player | S266, 2026-08-25; the skill's name was unclear in the captions |
 
-**In the app**: a combo can be made; the fan skills count without Spiritforging, 25 to 45% too little. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+**In the app**: since 2026-12-28 the fan skills count with Spiritforging, by the starts of the files and the factors of the sheet. Combo A gives 61 479 %/s against 56 153, B 61 110 against 56 203, and the best of the generator at 10 s 78 570 against 73 985 (`computed`). The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
 
 Still missing: nothing that keeps it from being built.
 

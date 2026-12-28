@@ -17,7 +17,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | what it changes | a skill makes the circle of the element it feeds "generate": wood sets off a fire circle, fire an earth one, earth a metal one, metal a water one, water a wood one. That is an attack of 1945%, max 5 hits, and an effect (wood into fire: All Special Attack Extra Damage +2%; metal into water: Damage Reduction Rate +10%). Every elemental skill also gives All AP +22 for 5 s |
 | used up or runs out | by the files a circle generates once: it attacks for 2.0 s, then goes. A second skill of the right element during that time can start it again, see below |
 | when it does not work | no enemy near the circle, or the wrong element |
-| what the app does today | not counted: a combo gets no circle damage and no AP |
+| what the app does | the circles count since 2026-12-28: 9725% each, two out at most, for 10 s, and one attack each. The All AP +22 does not count ([decision 0060](../../../specs/decisions/0060-class-passives-in-a-combo.md), point 1) |
 | source of each value | tooltip of 8769; order and end of a circle: `prsa_summon_awaken.ai` of the installed client |
 
 **How often a circle generates**, by the files (2026-12-26):
@@ -114,7 +114,7 @@ players, not tested by us.
 | All AP of an element skill: +20 to +22; earth into metal also gives All DP +20 | official | S231, 2026-02-12 |
 | 8719 is not in our data of this spec, and 8625's four attacks are 3004% each by the tooltip: neither is in a combo | our data | `game-skills.json` |
 
-**In the app**: the circles count nothing: 77 800% in a pass of combo A, and the All AP +22 is missing. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+**In the app**: the circles count since 2026-12-28: combo A in a loop sets off 8, 77 800%, as worked out by hand. Combo A gives 46 935 %/s against 38 884 before, and the best of the generator at 10 s 62 220 against 55 404 (`computed`). The All AP +22 is missing. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
 
 Still missing: nothing that keeps it from being built. How often a second attack of a circle works is a matter of the player's timing.
 
