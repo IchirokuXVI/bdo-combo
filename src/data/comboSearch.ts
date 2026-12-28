@@ -845,12 +845,12 @@ function* searching(
 }
 
 /**
- * The work for whole combos, done three times at the same time: with every
- * skill landing all it can, with skills left early, and with both ways of a
- * skill, held and tapped, on top of that. More to choose from crowds the same
- * search, so the last alone finds less for some classes: the better combos of
- * all count, and none is worse than without the new choices (decision 0067,
- * point 5; decision 0057, point 2). Loops with waits also without them, which leaves
+ * The work for whole combos, done twice at the same time: with every skill
+ * landing all it can, and with skills left early or played the other way, held
+ * or tapped. More to choose from crowds the same search, so the second alone
+ * finds less for some classes: the better combos of both count, and none is
+ * worse than without these choices (decision 0067, point 5; decision 0057,
+ * point 2). Loops with waits also without them, which leaves
  * the search more room: a loop with no wait can be the better one. That search leaves
  * no skill early: with both it never found the best loop, and took as long.
  */
@@ -860,7 +860,6 @@ export function* generating(
   const both = input.end.kind === 'loop' && input.waits && input.style !== 'flow'
   const ways: { early?: boolean; bothWays?: boolean; noWaits?: boolean }[] = [
     {},
-    { early: true },
     { early: true, bothWays: true },
   ]
   if (both) ways.push({ noWaits: true })
@@ -1099,14 +1098,10 @@ export function suggesterOf(input: SuggestInput): Suggester | undefined {
     look: ({ picks: among, second, rate }) => {
       const by = rate === undefined ? plain(search) : { ...search, rate }
       const best = among.map((at) => ({ combo: roots.get(at)![0], value: -Infinity }))
-      // Three times, as `generating` does: with every hit, with skills left early, and with both ways of each.
-      for (const [early, bothWays] of [
-        [undefined, false],
-        [search.early, false],
-        [search.early, true],
-      ] as const) {
+      // Twice, as `generating` does: with every hit, and with skills left early or played the other way.
+      for (const early of [undefined, search.early]) {
         explore(
-          { ...by, early, bothWays },
+          { ...by, early },
           among.flatMap((at, group) =>
             (early ? roots.get(at)! : roots.get(at)!.slice(0, 1)).map((combo) => ({ combo, group })),
           ),
