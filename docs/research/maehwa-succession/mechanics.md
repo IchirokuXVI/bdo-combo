@@ -46,6 +46,19 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | what the app does today | not counted |
 | source of each value | tooltip of 4243 |
 
+### Arrows of the bow
+
+| field | value |
+|---|---|
+| kind | `counter` |
+| built by, how much | 3183 Absolute: Stub Arrow loads 3, and fires a charged shot that takes none |
+| most, and how long | 3, for 150 s in the files (the tooltip says 180) |
+| what it changes | 4244 Prime: Charged Stub Arrow comes out only with an arrow, 2 x 3194% |
+| used up or runs out | one for each 4244. The last starts the 14 s cooldown of 3183, which cannot load before |
+| when it does not work | the next charged shot begins only after the bow's end move |
+| what the app does | counted since 2026-12-28; a combo starts with no arrow on the bow |
+| source of each value | measured by the owner, 2026-12-28 ([fixed-damage.md](../game-files/fixed-damage.md), "Third round"); buffs 6556, 6552 and 6551 |
+
 ### Maehwa's Will
 
 | field | value |
@@ -101,7 +114,6 @@ Skills whose largest use in the app is below the sum of their tooltip:
 |---|---|---|---|
 | 4243 Prime: Blade of Maehwa | 422 | 0 | `mechanic`: its 422% goes to other skills |
 | 4677 Prime: Carver IV | 16 848 | 11 230 | `mechanic`: the second set of attacks needs Red Blade or the Tiger Blade |
-| 4244 Prime: Charged Stub Arrow | 6 388 | 0 | `mechanic`: it asks for 1 to 3 arrows of Stub Arrow; how many shots a cooldown gives is not known |
 | 4177 Prime: Dragon Bite | 11 668 | 3 686 | `mechanic`: two of its lines need the Tiger Blade |
 | 3186 Absolute: Dragon Claw | 7 152 | 3 852 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 3175 Absolute: Slice | 7 155 | 2 385 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |

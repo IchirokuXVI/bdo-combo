@@ -594,6 +594,10 @@ and is used again after 2.99 s; `8953 8961 8990 8953` breaks. 8990 also swaps th
 In a loop, what is taken off a skill before its first use in a pass counts for its use in the pass before. Wizard Succession: 4999 Voltaic Discharge has a
 cooldown of 30 s; with 4963 (6 s) and 5308 (4 s) a loop of the three takes 20 s, wherever 4999 stands in it.
 
+**A cooldown that starts with a later skill** (the list `restarts`, `proposed`, 2026-12-28). A use of the skill makes its own start the last use of each of the
+others that has been used. Maehwa Succession: 3183 Absolute: Stub Arrow (14 s) loads three arrows, and in `3183 4244 4244 4244 ~3183` the second one starts 14 s
+after the third 4244. The arrows are forms: no arrow, 3, 2, 1, and each use of either skill leads into the next.
+
 ### Both ways of a skill
 
 [Decision 0057](decisions/0057-scoring-a-class-from-the-game-files.md), point 2 (`proposed`). A start with a way with its key held, or

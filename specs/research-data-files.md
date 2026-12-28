@@ -266,6 +266,7 @@ What a class builds up:
 | `to_form` | `skills`, `form` | `skills` | the skills that lead into the form; `form` left out: into the next one of the list |
 | `shortens` | `skill`, `of`, `seconds`, `why` | yes | the cooldowns that a use of `skill` ends sooner, and by how much |
 | `shortens` | `right_after` | no | `true`: only that of the skill it comes straight after |
+| `restarts` | `skill`, `of`, `why` | yes | the cooldowns that start again with a use of `skill`: that of the skill that loaded the arrows, by each arrow |
 | `gives`, `versions`, `added` | `with` | no | state → the least there must be of it; or a form → 1 |
 | `gives`, `versions`, `added` | `without` | no | states of which none may be up |
 | `gives`, `versions`, `added` | `on_cooldown` | no | `only`: when the skill is used on cooldown. `either`: then too, and nobody waits for the cooldown. Left out: only off cooldown |
@@ -846,13 +847,15 @@ Head: `checked`, `region`, `patch`. `steps`: a list of entries with `spec`,
 | `never_up` | `buff` | the class file is read as if this buff were never on: no way in and no piece that asks for it. Deadeye is read with Regular Ammo |
 | `always_up` | `buff` | the file of this spec is read as if this buff were always on: a piece that turns into another one at its first frame with it is that one, and no way in or out that the buff rules out is left. Maehwa Succession is read with Red Blade |
 | `always_full` | `amount` | the file of this spec is read as if so much of the class's counter were always there: the ways and pieces that ask for it are taken. Drakania Succession (18 ions) and Mystic Succession (30 pieces of shards); what they do without is a version in `class-mechanics.json` |
-| `holds` | `buff` | this skill is read as used with the buff on, as the skill all its ways in come out of gives it: Charged Stub Arrow, with the arrows of Stub Arrow |
+| `holds` | `buff`; `variables`, if its ways ask for one | this skill is read as used with the buff on, as the skill all its ways in come out of gives it: Charged Stub Arrow, with the arrows of Stub Arrow. With `variables` (name → value) the ways into it from any skill count as met: whether the player has it is then a rule of `class-mechanics.json` |
+| `own_pieces` | `pieces` | these pieces are the skill's own, though the ways into them name another skill: the shot of the last arrow |
+| `goes_on` | `from`, `to`, `repeats` | the skill begins with the piece `from`, and a tap of its key leaves that one for `to`, which has the attacks of the skill `repeats`: the first shot of Stub Arrow. The skill then has that one's damage and critical hit bonus, and `damage_of` names it |
 | `begins` | `begins` | `moving` or `after`, over what the script read |
 | `needs` | `of` | one of these skills must have been used before |
 | `not_in` | `styles` | styles that never use it: `low-apm` |
-| `again` | none | used a second time right after itself it does its full damage, and only the use after that is one on cooldown. The skill then has a way out into itself, to a start of its own that has none |
+| `again` | none | used a second time right after itself it does its full damage, and only the use after that is one on cooldown. The skill then has a way out into itself, to a start of its own that has none. One that also `holds` `variables` can go on for as long as it has them |
 
-`game_files_class.py` reads the `move`, `again`, `never_up`, `always_up`, `holds` and `always_full` entries, `game_skills_build.py` the
+`game_files_class.py` reads the `move`, `again`, `never_up`, `always_up`, `holds`, `own_pieces`, `goes_on` and `always_full` entries, `game_skills_build.py` the
 others. `research_data.py` checks the shape and that each skill has a start.
 
 ## overrides.json

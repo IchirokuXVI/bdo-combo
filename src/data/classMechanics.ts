@@ -85,6 +85,9 @@ export type Shortens = {
   source?: string
 }
 
+/** A skill whose use starts other skills' cooldowns again: the last arrow of a skill that loads several. */
+export type Restarts = { skill: number; of: readonly number[]; why: string; source?: string }
+
 /** Skills that give a state, when they are used or once a hit has landed. */
 export type GiveData = Asks & {
   state: string
@@ -181,6 +184,7 @@ export type ClassMechanics = {
   in_form?: readonly InForm[]
   to_form?: readonly ToForm[]
   shortens?: readonly Shortens[]
+  restarts?: readonly Restarts[]
   left_out?: readonly LeftOut[]
 }
 

@@ -11,19 +11,12 @@ One use, off cooldown, with the hits read one by one in the combat analyzer.
 Compare critical hits only with critical hits, and normal ones with normal ones.
 Until a test says otherwise the app counts the figure of "counted now".
 Tested and closed: Explosive Jolt of Striker, whose tooltip is wrong, and Endless Explosion of Striker Awakening, 8 hits ([`corrections.md`](corrections.md));
-Ultimate: Nemesis Slash of Musa, 3 hits of 3120% as the files have it ([`fixed-damage.md`](fixed-damage.md), "Third round").
+Ultimate: Nemesis Slash of Musa, 3 hits of 3120% as the files have it, the blades of Sorceress Awakening and the bow of Maehwa Succession
+([`fixed-damage.md`](fixed-damage.md), "Third round").
 
 | class and spec | skill | keys | in the files | counted now | if the test shows | then |
 |---|---|---|---|---|---|---|
 | Witch, both | 2169 Earthen Eruption, "2452% x3, 3538% x4, 4046% x3" | F, played to its end | the last three attacks have lines 3, 2 and 2; another start of the skill has line 3 three times | 33646 | hits 9 and 10 weaker than hit 8 | 32630 |
-
-## Skills that count 0, or part of their damage
-
-Found 2026-12-28 ([`fixed-damage.md`](fixed-damage.md), "Third round"). One use, off cooldown, on one enemy.
-
-| test | what to do | what to look at | what changes |
-|---|---|---|---|
-| 4244 Prime: Charged Stub Arrow (Maehwa Succession) | hold SHIFT + RMB and let go, as often as the game allows without a wait | how many charged shots come before the cooldown, and the hits of each | the number becomes the most shots for a cooldown of Stub Arrow, 6 388% each. Now it counts 0 |
 
 ## Left unchanged
 

@@ -53,7 +53,7 @@ was tested with footage of Ninja and Kunoichi only. For Ranger Awakening, 29 of
 | [Wukong Ascension](wukong-ascension.md) | 59 | 46 | 46 | 46 | 8563 | 414 |
 | [Dosa Succession](dosa-succession.md) | 48 | 37 | 37 | 37 | 2220 | 451 |
 | [Scholar Ascension](scholar-ascension.md) | 52 | 40 | 40 | 39 | 2974 | 0 |
-| [Maehwa Succession](maehwa-succession.md) | 57 | 41 | 40 | 41 | 1539 | 67 |
+| [Maehwa Succession](maehwa-succession.md) | 57 | 41 | 40 | 41 | 1598 | 67 |
 | [Hashashin Awakening](hashashin-awakening.md) | 63 | 45 | 45 | 44 | 2612 | 146 |
 | [Valkyrie Awakening](valkyrie-awakening.md) | 76 | 54 | 54 | 54 | 2327 | 60 |
 | [Archer Ascension](archer-ascension.md) | 64 | 50 | 50 | 49 | 3468 | 41 |

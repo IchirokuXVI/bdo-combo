@@ -299,6 +299,10 @@ def steps_file():
     return json.loads(STEPS.read_text(encoding='utf-8'))
 
 
+# What an entry of steps.json may have besides.
+OPTIONAL = {'move': {'played_as', 'repeats'}, 'holds': {'variables'}, 'goes_on': {'from', 'repeats'}}
+
+
 def step_problems():
     """Every problem in steps.json: its shape, and entries about skills the data files do not have."""
     where = 'game-files/steps.json'
@@ -310,12 +314,12 @@ def step_problems():
     known, seen = {folder: skills for folder, _, _, _, skills in specs()}, set()
     for i, e in enumerate(file.get('steps', [])):
         w, kind = f"{where}: entry {i + 1} ({e.get('spec')} {e.get('skill')} {e.get('kind')})", e.get('kind')
-        value = {'move': None, 'again': None, 'never_up': 'buff', 'always_up': 'buff', 'holds': 'buff', 'always_full': 'amount', **STEP_KINDS}.get(kind, '')
+        value = {'move': None, 'again': None, 'never_up': 'buff', 'always_up': 'buff', 'holds': 'buff', 'always_full': 'amount', 'own_pieces': 'pieces', 'goes_on': 'to', **STEP_KINDS}.get(kind, '')
         if value == '':
-            out.append(f"{w}: kind must be one of {('move', 'again', 'never_up', 'always_up', 'holds', 'always_full', *STEP_KINDS)}")
+            out.append(f"{w}: kind must be one of {('move', 'again', 'never_up', 'always_up', 'holds', 'always_full', 'own_pieces', 'goes_on', *STEP_KINDS)}")
             continue
         needs = {'spec', 'skill', 'kind', 'why', 'source', *([value] if value else [])}
-        if needs - set(e) or set(e) - needs - ({'played_as', 'repeats'} if kind == 'move' else set()):
+        if needs - set(e) or set(e) - needs - OPTIONAL.get(kind, set()):
             out.append(f'{w}: a {kind} entry needs {sorted(needs)}')
             continue
         if (e['spec'], e['skill'], kind) in seen:

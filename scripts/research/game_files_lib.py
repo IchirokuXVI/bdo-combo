@@ -322,6 +322,7 @@ def transitions(piece):
 
 
 BASIC = {}  # {piece name: skill numbers} of basic attacks, whose ways in name no skill: a script fills it first
+TAKES = {}  # {piece name: the piece a tap of the key leaves it for, before its end}: a script fills it first, by hand
 PRESSED = {}  # {piece name: skill} of a skill that is a key pressed during another one, which its ways in name instead: the same
 
 
@@ -409,6 +410,12 @@ def route(chart, name, limit=12):
         piece = chart.by_name[name][0]
         if any(p is piece for p in out):
             break
+        if name in TAKES:
+            left = copy.copy(piece)
+            left.left = min(a for a, _, target, _, _ in transitions(piece) if target == TAKES[name])
+            out.append(left)
+            name = TAKES[name]
+            continue
         out.append(piece)
         if is_wait(name):  # the waiting pose: any skill can start from it
             break

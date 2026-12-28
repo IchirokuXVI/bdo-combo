@@ -74,7 +74,7 @@ All `unverified`.
 | what | skills | why |
 |---|---|---|
 | Grabs count 0 | the 17 of "Third round" | right: their attack comes only once an enemy is caught, and a monster never is (the owner, 2026-12-28) |
-| Need a state, a resource or a buff | 1356 Shard Explosion, 4244 Prime: Charged Stub Arrow | "Third round" |
+| Needs a resource | 1356 Shard Explosion | "Third round" |
 | 4950 Prime: Blizzard: Storm | Witch and Wizard Succession | the second line (3223%) has no attack that was found, so Witch counts 43 506% and Wizard 101 520% |
 | 4909 Prime: Blooming Nether Flower, 49 815% | Lahn Succession | the sheet has 85 167%, which adds up both ways of ending it |
 | 2189 Fissure Wave, 26 052% | Witch Awakening | 3 attacks were found for 4 hits; they share the damage |
@@ -181,6 +181,7 @@ one use counts, by `combo_compare.mjs` `list`. All data files were built again; 
 | 1451 Ultimate: Nemesis Slash | Musa, both | 9 360 | 13 104 | 3 x 3120%. It follows Absolute: Nemesis Slash (3166) with no key, and its attacks ask for that skill. The other line, 3 x 1248%, is for the rank before. Confirmed in the game, below |
 | 1566 Ultimate: Nemesis Slash | Maehwa, both | 2 871 | 4 917 | the same after 3188: 3 x 957% |
 | 1801 Flow: Cry of Darkness | Sorceress Awakening | 8 388 | 2 796 | it has no attack of its own: at frame 15 it orders the blades of 1800 to explode, 2 hits each. The tooltip has the hits of one blade. Without blades it counts 0. Confirmed in the game, below |
+| 4244 Prime: Charged Stub Arrow | Maehwa Succession | 6 388 | 6 388 | the same as 3230: it needs an arrow on the bow. Its ways in name Stub Arrow as the skill used, so only one was known. 3 for each Stub Arrow (3183), which counts 6 388 in place of 2 206. Measured in the game, below |
 
 **The blades of Sorceress, measured.** The owner, 2026-12-28, Marni's Combat Analyzer on one scarecrow. By the 5187% of Blade of Darkness (756.2, critical) a
 normal hit is 0.0600 for each 1% and a critical one 0.1458.
@@ -200,6 +201,21 @@ Nemesis Slash they are 2350%, 2562% and 3120%, the percentages of the files. The
 fits three of them. Maehwa's 1566 has the same pieces and is not measured.
 A second Blind Thrust, 1 s later and on cooldown, hit for 328.5 twice again: **it loses no damage on cooldown**. The app does not count such a
 use yet: it asks for a wait until the cooldown ends ([`dps-method.md`](../../../specs/dps-method.md), "Used on cooldown").
+
+**The bow of Maehwa Succession, measured.** The owner, 2026-12-28, a recording of two runs with Marni's Combat Analyzer on one scarecrow: SHIFT + RMB, let go,
+again and again until the cooldown. The rows of 40.0 are the bleed of the tooltip.
+
+| run | hits of Prime: Charged Stub Arrow | shots | total | the shots come at |
+|---|---|---|---|---|
+| 1 | 8 of 467.6, critical | **4** | 3 940.8 = 8 x 467.6 + 5 x 40.0 | 0, 1.4, 2.4 and 4.4 s |
+| 2 | 8 of 467.6, critical | **4** | 3 820.8 = 8 x 467.6 + 2 x 40.0 | 0, 1.3, 2.5 and 3.7 s |
+
+- 467.6 / 0.1464 = 3194%, the tooltip's figure. A shot is 2 hits, 6 388%, and a whole use of the bow 25 552%.
+- The first press loads three arrows and fires a charged shot that takes none of them: with 4244 learned, Stub Arrow's first piece goes on to that shot in place of
+  its own 2 x 1103%. The icon of the buff shows 3 arrows after it, then 2, 1 and none.
+- The cooldown of 14 s starts with the last arrow, not with the first shot. The tooltip of Stub Arrow says so too.
+- A press 0.2 s after the first shot, held until 0.65 s (run 2) or 0.85 s (run 1) after it, did nothing and took no arrow. In the files the next charged shot
+  begins only when the bow's end move is over, 1.13 s after a shot begins, less with Attack Speed. Other skills may follow after 0.33 s.
 
 **Grabs that also attack when nobody is caught.** They count that attack
 ([decision 0082](../../../specs/decisions/0082-what-counts-when-nothing-is-caught.md), `proposed`).
@@ -226,7 +242,6 @@ monster is never caught (the owner, 2026-12-28), so 0 is right. Their time is no
 | 3427 Breath of the Spirit (Archer) | its attacks come with Exhale (3431), which is no step in the app |
 | 1356 Shard Explosion (Sorceress, both) | needs shards, which our draft rule keeps for other skills |
 | 6129 Elvia: Resenting Arrow (Archer) | left out with every Elvia skill ([decision 0083](../../../specs/decisions/0083-elvia-skills-are-left-out.md), `proposed`): the files let it go on only with the Blessing of the Elvia Spirits |
-| 4244 Prime: Charged Stub Arrow | not settled: [`to-test.md`](to-test.md) |
 
 **The same fault in another skill.** 775 Ultimate: Celestial Spear (Valkyrie, both) does the 2 hits of Celestial Spear once more, with no key,
 every 15 s, and had no damage. It is a step now: 2 052% in Awakening. In Succession the data has it
@@ -295,6 +310,9 @@ best at every moment, and with fewer skills it keeps others. The old combo of Ku
 
 **After the test of the blades, 2026-12-28**: only Sorceress Awakening changed, 82 251 to 79 317 %/s (-3.57%). Blade of Darkness counts 14 086% in place of 21 510%, twice
 in the combo. Flow: Cry of Darkness was in it for 0 s and no damage; now it comes 2.7 s after the blades, takes 0.12 s and does its 8 388%.
+
+**After the recording of the bow, 2026-12-28**: only Maehwa Succession changed, 84 742 to 85 098 %/s (+0.42%). Its best combo now has Stub Arrow and the three
+arrows, each to fill a short gap between two stronger skills.
 
 **Combos that end on a skill with no damage.** The way out is in the game's files, so the game allows it. But it is worth it only by the way
 we count: the last skill counts with its whole time, so a short skill after it takes away the end of its animation. In a fight another

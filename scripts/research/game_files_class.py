@@ -76,6 +76,12 @@ game_files_lib.NEVER_UP.update(e["buff"] for e in BY_HAND["steps"] if e["kind"] 
 game_files_lib.ALWAYS_UP.update(e["buff"] for e in BY_HAND["steps"] if e["kind"] == "always_up" and e["spec"] == f"{CLASS_NAME}-{ONLY}")
 game_files_lib.FULL["most"] = max((e["amount"] for e in BY_HAND["steps"] if e["kind"] == "always_full" and e["spec"] == f"{CLASS_NAME}-{ONLY}"), default=0)
 chart.turn(game_files_lib.ALWAYS_UP)
+of_spec = lambda kind: [e for e in BY_HAND["steps"] if e["kind"] == kind and e["spec"] == f"{CLASS_NAME}-{ONLY}"]  # noqa: E731
+# A piece that a tap of the key leaves for one with another skill's attacks (the first shot of Stub Arrow is a charged one).
+GOES_ON = {e["skill"]: e for e in of_spec("goes_on")}
+game_files_lib.TAKES.update({e["from"]: e["to"] for e in GOES_ON.values()})
+# Pieces that are a skill's own, though the ways into them name another skill as the one used.
+game_files_lib.PRESSED.update({name: e["skill"] for e in of_spec("own_pieces") for name in e["pieces"]})
 S, LINES = tables["skills"], tables["lines"]
 name_of = lambda n: plain(tables["text"].get((10, n, 0, 0, 0)))  # noqa: E731
 base = lambda n: re.sub(r" [IVX]+$", "", name_of(n))  # noqa: E731
@@ -112,7 +118,7 @@ for piece in chart.pieces:
                 # this one, which starts nothing by itself, to be usable, and leads to a piece that is this one's.
                 if piece.package == chart.main and used_skill(s) and t[0] in chart.by_name:
                     own = chart.by_name[t[0]][0].skill
-                    if own not in used_skill(s) and any(c[0] == 18 and unpack(c)[1] == own for c in s[1]) and not S.get((own, 1), {"action": "-"})["action"]:
+                    if own not in used_skill(s) and any(c[0] in (17, 18) and unpack(c)[1] == own for c in s[1]) and not S.get((own, 1), {"action": "-"})["action"]:
                         game_files_lib.PRESSED[t[0]] = own
                 wanted = [v for op, v, _ in terms(s, 35) if op == 0]
                 values = {(game_files_lib.VARIABLES.get(unpack(c)[1]), unpack(c)[3]) for c in s[1] if c[0] == 5 and unpack(c)[2] == 0 and unpack(c)[3]}
@@ -160,8 +166,9 @@ uses, starts = dict(uses), dict(starts)  # so that a look-up adds nothing
 # Used with a buff on that no way in asks for, as the skill all of them come out of gives it: steps.json, by hand.
 for e in BY_HAND["steps"]:
     if e["kind"] == "holds" and e["spec"].rsplit("-", 1)[0] == CLASS_NAME and e["spec"].endswith(ONLY or ""):
-        begins[e["skill"]] = begins.get(e["skill"], set()) | {(("buff", e["buff"]), 1)}
+        begins[e["skill"]] = begins.get(e["skill"], set()) | {(("buff", e["buff"]), 1)} | set(e.get("variables", {}).items())
 begins = {n: dict(v) for n, v in begins.items() if v}
+HOLDS = {e["skill"]: begins[e["skill"]] for e in of_spec("holds") if "variables" in e}
 quick_only = {n for n in WINDOW if (n, 1) in S and n not in uses and S[n, 1]["action"] in chart.by_name}
 skills = {n for n in WINDOW if (n, 1) in S and (n in quick_only or n in uses and (uses[n][CLASS] or uses[n][None]))}
 # Skills no key starts: a piece of another skill gives them (an event with flag 1), and their summon does the damage.
@@ -465,6 +472,8 @@ for n in sorted(skills):
 def first_piece(n):
     """The piece a skill starts with. The skill's own record names one, at times of an earlier rank, and so do
     the ways out that use it: the first of them whose pieces hit under this skill's number, or simply the first."""
+    if n in GOES_ON:
+        return GOES_ON[n]["from"]
     rows = [name for name, _ in starts.get(as_played(n), collections.Counter()).most_common()]
     # Pieces on a horse, or with another weapon, are in other packages of the file.
     # Of a skill with its form's text (`TEXT_OF`), the version that spends a resource comes last: nothing says that the player has it.
@@ -1130,10 +1139,12 @@ for spec, numbers in specs.items():
         groups = groups_of(pieces, own)
         for other in damaging:
             # Into itself: only a second use at full damage, and not out of that second use.
-            if other == n and (n not in again or pieces[0].name in again[n]):
+            if other == n and (n not in again or pieces[0].name in again[n] and n not in HOLDS):
                 continue
+            # A skill used with something the one before may not give: whether it is there is a rule of the app, not of the way.
+            PLAYER["begins"] = {**begins.get(n, {}), **HOLDS.get(other, {})}
             way_into = lambda wanted: next_skill(chart, pieces, as_played(other), first_piece(other) if other in quick_only else None, CLASS, 0.0, 0.0, wanted, own, doubts)  # noqa: E731,B023
-            ways = {key: way for key, wanted in (("early", 0), ("after_hits", None)) if (way := way_into(wanted))}
+            ways = {key: way for key, wanted in (("early", None if REPEATS.get(n) == other else 0), ("after_hits", None)) if (way := way_into(wanted))}
             if not ways:
                 continue
             cuts[other] = {key: as_cut(way) for key, way in ways.items()}

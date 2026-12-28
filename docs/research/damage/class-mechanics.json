@@ -275,6 +275,23 @@
    ]
   },
   "maehwa-succession": {
+   "shown": {"about": "The arrows on the bow. Stub Arrow loads three, and each Prime: Charged Stub Arrow uses one.", "forms": "Arrows"},
+   "forms": [
+    {"id": "empty", "name": "no arrows", "start": true, "why": "Stub Arrow loads three arrows and fires a charged shot of its own.", "only": "It loads three arrows, so none may be left"},
+    {"id": "three", "name": "3 arrows", "why": "Each Prime: Charged Stub Arrow uses one arrow."},
+    {"id": "two", "name": "2 arrows", "why": "Each Prime: Charged Stub Arrow uses one arrow."},
+    {"id": "one", "name": "1 arrow", "why": "The last arrow starts the cooldown of Stub Arrow."}
+   ],
+   "in_form": [
+    {"forms": ["empty"], "skills": [3183]},
+    {"forms": ["three", "two", "one"], "skills": [4244]}
+   ],
+   "to_form": [
+    {"skills": [3183, 4244]}
+   ],
+   "restarts": [
+    {"skill": 4244, "of": [3183], "source": "user, 2026-12-28", "why": "The cooldown of Stub Arrow starts with the last arrow."}
+   ],
    "versions": [
     {"skill": 4677, "what": "On cooldown", "on_cooldown": "only", "by": 0.33, "source": "https://docs.google.com/spreadsheets/d/14RzMwNcl-bTS_s8tSJC6g6BolCmAtue5Pc0_SSx7jWI/edit, by Netherax, read 2026-12-25", "why": "Damage reduced during cooldown (tooltip). The class sheet counts 33%."},
     {"skill": 4680, "what": "On cooldown", "on_cooldown": "only", "by": 0.47, "crit": 1, "source": "https://docs.google.com/spreadsheets/d/14RzMwNcl-bTS_s8tSJC6g6BolCmAtue5Pc0_SSx7jWI/edit, by Netherax, read 2026-12-25", "why": "Damage reduced during cooldown (tooltip). The class sheet counts 47%."},

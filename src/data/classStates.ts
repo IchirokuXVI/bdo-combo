@@ -93,8 +93,11 @@ export type ClassStates = {
   refused: (skill: string, up: ReadonlySet<string>) => string | undefined
   /** The form a loop must end in, when it ends in another. `ended`: what is up after its last skill. */
   notClosed: (ended: Iterable<string>) => string | undefined
-  /** The skills whose cooldown ends sooner by a use of this one, and by how many seconds. `after`: what it comes straight after. */
-  shortens: (skill: string, after: string | undefined) => readonly (readonly [skill: string, seconds: number])[]
+  /**
+   * The skills whose cooldown ends sooner by a use of this one, and by how many seconds; no seconds: it starts
+   * again with this use. `after`: what it comes straight after.
+   */
+  shortens: (skill: string, after: string | undefined) => readonly (readonly [skill: string, seconds: number | undefined])[]
   /** How much of each state is up, and the form as one more, of which there is 1. */
   held: (up: ReadonlySet<string>) => readonly { id: string; level: number }[]
   /** What is up at `at`, for the Timeline; no form, which `upForm` has. */
@@ -193,9 +196,9 @@ export function statesOf(
   classBuff: boolean,
 ): ClassStates | undefined {
   if (!mechanics) return undefined
-  const { states = [], groups = [], gives = [], versions = [], added = [], forms = [], shortens = [] } = mechanics
+  const { states = [], groups = [], gives = [], versions = [], added = [], forms = [], shortens = [], restarts = [] } = mechanics
   const conditional = [...versions, ...added.filter(isConditional)]
-  if (states.length + conditional.length + forms.length + shortens.length === 0) return undefined
+  if (states.length + conditional.length + forms.length + shortens.length + restarts.length === 0) return undefined
   const changesForm = formsOf(mechanics, forms)
 
   const kept = states.map((state) => {
@@ -301,8 +304,8 @@ export function statesOf(
       if (form === undefined || [...form].some((now, first) => now === String(first))) return undefined
       return forms[[...form].findIndex((now) => now !== NOT)]?.name
     },
-    shortens: (skill, after) =>
-      shortens
+    shortens: (skill, after) => [
+      ...shortens
         .filter((one) => String(one.skill) === skill)
         .flatMap(({ of, seconds, right_after: right }) =>
           of
@@ -310,6 +313,10 @@ export function statesOf(
             .filter((one) => !right || one === after)
             .map((one) => [one, seconds] as const),
         ),
+      ...restarts
+        .filter((one) => String(one.skill) === skill)
+        .flatMap(({ of }) => of.map((one) => [String(one), undefined] as const)),
+    ],
     now: (started, at) =>
       kept.flatMap((state): StateNow[] => {
         const up = state.class_buff ? undefined : levelAt(started, state, at)

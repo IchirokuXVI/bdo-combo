@@ -546,6 +546,12 @@ def class_states_problems(at, kinds, skills, tooltips):
             out.append(f'{w}: skills that can be used, seconds above 0, and right_after is true')
         if 'source' in r and not MECHANIC_SOURCE.match(r['source']):
             out.append(f'{w}: {MECHANIC_SOURCE_IS}')
+    for r in kinds.get('restarts', []):
+        w = f"{at}: restarts {r.get('skill')}"
+        if {'skill', 'of', 'why'} - set(r) or set(r) - {'skill', 'of', 'why', 'source'} or not usable([r['skill'], *r['of']]):
+            out.append(f'{w}: needs skill, of and why, no unknown field, and skills that can be used'); continue
+        if 'source' in r and not MECHANIC_SOURCE.match(r['source']):
+            out.append(f'{w}: {MECHANIC_SOURCE_IS}')
     for i, s in states.items():
         if {'id', 'name', 'why'} - set(s) or set(s) - {'id', 'name', 'why', 'seconds', 'most', 'start', 'class_buff', 'wait_ends', 'worth', 'units', 'when_up', 'given_by'}:
             out.append(f'{at}: state {i}: needs id, name and why, and no unknown field')
@@ -632,7 +638,7 @@ def class_mechanics_problems():
             out.append(f'{at}: {spec}: no such class and spec'); continue
         skills = _load(os.path.join(RESEARCH, spec, 'game-skills.json'))['skills']
         tooltips = _load(os.path.join(RESEARCH, spec, TOOLTIPS))['skills']
-        out += [f'{at}: {spec}: unknown kind {k}' for k in set(kinds) - {'added', 'stronger', 'states', 'gives', 'versions', 'forms', 'in_form', 'to_form', 'shortens', 'groups', 'left_out', 'learned', 'shown'}]
+        out += [f'{at}: {spec}: unknown kind {k}' for k in set(kinds) - {'added', 'stronger', 'states', 'gives', 'versions', 'forms', 'in_form', 'to_form', 'shortens', 'restarts', 'groups', 'left_out', 'learned', 'shown'}]
         out += class_states_problems(f'{at}: {spec}', kinds, skills, tooltips)
         for kind, values in (('added', {'percent', 'hits'}), ('stronger', {'by'})):
             rows = kinds.get(kind, [])

@@ -125,6 +125,7 @@ Dosa Succession alone.
 | N19 | a cooldown that another skill shortens by some seconds, or ends | Wizard S, Deadeye | |
 | N20 | **built**: a skill entered at a later attack. The skill before decides it, by the way the game's files give (`start` in [`dps-method.md`](dps-method.md), "Both ways of a skill") | Tamer S, Sorceress S, Mystic S | |
 | N21 | **built**: a skill used a second time in a row at its full damage, before its cooldown counts; only the use after that is one on cooldown (N4) | Berserker S (5438). Tamer A (2555) only if a test shows it | a few classes: `class_second_attacks.py` lists them as AGAIN |
+| N22 | **built** (`proposed`, 2026-12-28): a cooldown that starts with a later skill: the last arrow of a skill that loads several | Maehwa S | unknown |
 
 **What the app can count today**, and which class waits for what, is in
 [class-mechanics-app.md](../docs/research/class-mechanics-app.md). Known shares of damage on cooldown are in
@@ -1410,15 +1411,18 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/maehwa-succes
 | Red Blade | the third petal starts it, 30 s; 4687 and 4177 start its time again |
 | With it | Prime: Carver, Divider, Decapitation, Red Moon and Blooming do their second set of attacks, and Blooming is much faster |
 
+| Arrows | 3183 Absolute: Stub Arrow loads three and fires a charged shot of its own, 2 × 3194%. Each 4244 Prime: Charged Stub Arrow uses one, for the same damage. 3183 loads again only when none is left, 14 s after the last (measured 2026-12-28) |
+
 **Simplification**: Red Blade is always on: a buff of 30 s that its skills renew (the owner, 2026-12-26). Only the second set of attacks counts. Tiger Blade (150 s) and Blade of Maehwa (180 s) are left out.
 
 **Data**: added 2026-12-28: damage and time of the second set. The time matters as much: 4674 ends about 55 frames sooner.
 
-**At the start**: Red Blade is on: two dashes and S+LMB before the fight (S142, a player).
+**At the start**: Red Blade is on: two dashes and S+LMB before the fight (S142, a player). No arrow is on the bow (`proposed`).
 
-**Needs**: N4, N7, N11.
+**Needs**: N3, N4, N7, N11, N22.
 
-**Check**: 4687 once in 30 s keeps it on: no pass of a combo is longer than 14 s here.
+**Check**: 4687 once in 30 s keeps it on: no pass of a combo is longer than 14 s here. `3183 4244 4244 4244` is 4 × 6388 = 25 552%, a fourth 4244 is refused, and after a wait 3183
+comes 14 s after the last 4244.
 
 ## Ranger Succession
 

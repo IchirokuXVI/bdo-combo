@@ -17,7 +17,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | hits not explained | 1 |
 | with ways into other skills | 41 |
 | starts | 63 |
-| pairs "start of A into B" with a way in | 1539 |
+| pairs "start of A into B" with a way in | 1598 |
 | of them only with a condition that could not be judged | 67 |
 
 ## Checks
@@ -30,7 +30,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 778 the same; 2 only in the game, 4 only in ours |
 | key lines | 267 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 36 in both; 2 only here, 45 only in ours |
-| hits against the tooltip | 28 same; 5 same, with a key held or pressed; 3 same, line by line, over all its pieces; 2 same, line by line, over all its versions; 1 each tooltip line alone; 1 within the tooltip's max; 1 not explained |
+| hits against the tooltip | 29 same; 4 same, with a key held or pressed; 3 same, line by line, over all its pieces; 2 same, line by line, over all its versions; 1 each tooltip line alone; 1 within the tooltip's max; 1 not explained |
 | the time rule against the lengths stored in the class's file | 4172 of 4176 directly, 4 more when counted in steps of 1/100 s; 90 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 227 of 253475: word 216 221, word 75 6 |
 
@@ -130,7 +130,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 3179 | Absolute: Blunt Kick | 7 | 1440% x1 | same | 94 |
 | 3180 | Absolute: Sweep Kick | 7 | 1935% x1 | same | 88 |
 | 3181 | Absolute: Roundhouse Kick | 7 | 3092% x1 | same | 86 |
-| 3183 | Absolute: Stub Arrow | 14 | 1103% x2 | same | 97, 83, 77, 68 |
+| 3183 | Absolute: Stub Arrow | 14 | 3194% x2 | same | 77, 77, 103 |
 | 3186 | Absolute: Dragon Claw | 5 | 1926% x2, 1650% x2 | same, line by line, over all its pieces | 62 |
 | 3188 | Absolute: Nemesis Slash | 13 | 918% x2 | same | 212 |
 | 3190 | Absolute: Lunar Slash | 7 | 1878% x2, 1878% x2 | same, with a key held or pressed | 118 |
@@ -143,7 +143,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 4181 | Prime: Blind Slash | 7 | 5514% x2 | same | 106 |
 | 4185 | Prime: Whirlwind Cut | 5 | 1766% x2, 1766% x2, 1766% x1 | within the tooltip's max | 253 |
 | 4243 | Prime: Blade of Maehwa | 180 | 422% x1 | same, line by line, over all its versions | 62 |
-| 4244 | Prime: Charged Stub Arrow | 0 | 3194% x2 | same, with a key held or pressed | 106 |
+| 4244 | Prime: Charged Stub Arrow | 0 | 3194% x2 | same | 68, 106 |
 | 4674 | Prime: Blooming III | 12 | 6810% x1, 7208% x2 | not explained | 153, 119 |
 | 4677 | Prime: Carver IV | 6 | 2809% x2, 5615% x2 | same, with a key held or pressed | 116, 341 |
 | 4680 | Prime: Blind Thrust IV | 6 | 2535% x2 | same | 146, 97 |

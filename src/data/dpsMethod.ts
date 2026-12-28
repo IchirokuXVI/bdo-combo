@@ -1471,7 +1471,9 @@ function score(
       const direct = wait > EPSILON || !prev ? undefined : sequence[prev.i].skill
       for (const [skill, seconds] of states?.shortens(sequence[i].skill, direct) ?? []) {
         const used = lastUse.get(keyOf(skill))
-        if (used !== undefined) lastUse.set(keyOf(skill), used - seconds)
+        if (seconds === undefined) {
+          if (used !== undefined) lastUse.set(keyOf(skill), start)
+        } else if (used !== undefined) lastUse.set(keyOf(skill), used - seconds)
         else early.set(keyOf(skill), (early.get(keyOf(skill)) ?? 0) + seconds)
       }
       // One that does as much on cooldown need not be ready again in the next pass of a loop.

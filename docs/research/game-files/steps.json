@@ -189,6 +189,40 @@
       "source": "the installed client 3561: the ways out of its charge ask for this buff, and only the reload of Stub Arrow gives it"
     },
     {
+      "spec": "maehwa-succession",
+      "skill": 4244,
+      "kind": "holds",
+      "buff": 6556,
+      "variables": {"UpperArrowCount": 3},
+      "why": "Stub Arrow puts three arrows on the bow for 150 s, and each charged shot takes one. It is let go of only with arrows.",
+      "source": "the installed client 3561: the ways out of its charge; user, 2026-12-28, a recording"
+    },
+    {
+      "spec": "maehwa-succession",
+      "skill": 4244,
+      "kind": "again",
+      "why": "Each arrow on the bow is one more use at full damage. It has no cooldown of its own: the last arrow starts that of Stub Arrow.",
+      "source": "user, 2026-12-28, a recording: four charged shots of 2 hits, then the cooldown"
+    },
+    {
+      "spec": "maehwa-succession",
+      "skill": 4244,
+      "kind": "own_pieces",
+      "pieces": ["BT_skill_SPShotBow_Fire_Last_3Lv"],
+      "why": "The shot of the last arrow. The files name Stub Arrow as the skill used, whose cooldown it starts, and the game counts it as Prime: Charged Stub Arrow.",
+      "source": "the installed client 3561; user, 2026-12-28, a recording"
+    },
+    {
+      "spec": "maehwa-succession",
+      "skill": 3183,
+      "kind": "goes_on",
+      "from": "BT_skill_ShotBow_StartShoot",
+      "to": "BT_UP_skill_SPShotBow3_FireN",
+      "repeats": 4244,
+      "why": "With Prime: Charged Stub Arrow learned, the use that puts the three arrows on the bow ends in a charged shot, which takes none of them.",
+      "source": "the installed client 3561: the first way out of BT_skill_ShotBow_StartShoot; user, 2026-12-28, a recording"
+    },
+    {
       "spec": "maehwa-awakening",
       "skill": 3231,
       "kind": "holds",
