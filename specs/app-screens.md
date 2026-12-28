@@ -672,6 +672,10 @@ build chose where they are silent is
 [0058](decisions/0058-parameters-typed-before-consumables.md) and
 [0059](decisions/0059-how-skill-add-ons-count.md).
 
+**Accepted on 2026-12-28 and not built yet:** gear and reforge stones as ticks, and
+typed stats as the game's window shows them (screens 183 to 185,
+[decision 0084](decisions/0084-gear-as-ticks.md)). The table below is what is built.
+
 | Part | Detail |
 |---|---|
 | Place | a second tab of the combo builder, after Combo. The panel with the figures is above both tabs, and stays in view on a wide window while the parameters change |
