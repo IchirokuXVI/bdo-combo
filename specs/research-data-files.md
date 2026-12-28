@@ -871,12 +871,12 @@ Head: `checked`, `region`, `patch`. `overrides`: a list of entries.
 |---|---|---|
 | `spec` | yes | the class and spec it is about, as its folder is named (`hashashin-succession`, `ninja-succession`). For every class but Ninja and Kunoichi that is the data file's name without `.json` |
 | `skill` | yes | the skill number. For `ignore`: a skill of the spec, or one in `removed` of the data file |
-| `kind` | yes | `set`: our value replaces the game's. `fill`: the files give none (`null`), we give one. `ignore`: the skill is still in the game's files but cannot be used anymore |
+| `kind` | yes | `set`: our value replaces the game's. `fill`: the files give none (`null`), we give one. `ignore`: the app leaves the skill out: it cannot be used anymore, another version takes its place, or it needs a buff nobody can count on ([decision 0083](decisions/0083-elvia-skills-are-left-out.md), `proposed`) |
 | `field` | `set`, `fill` | a field of the skill, whole: `name`, `cooldown`, `mp`, `stamina`, `hp`, `damage`, `crit`, `buffs`. Never one place inside a list, and never a piece, a frame or a way out (decision 0056, point 6) |
 | `value` | `set`, `fill` | our value, in the shape the field has in the data file. `buffs` keeps the places of the game's list, since hits name them: as many buffs or more |
 | `was` | `set`, `ignore` | the game's value when the entry was written: the field's for `set`; `damage` and `cooldown` of the skill for `ignore` |
 | `use` | no, `ignore` only | the number of the skill the game uses in its place: a skill of the spec that is not ignored |
-| `why` | yes | one or two sentences a user can read. For `ignore`: exactly "This skill is still present in the game files but it cannot be used anymore." |
+| `why` | yes | one or two sentences a user can read. For a skill that cannot be used anymore: exactly "This skill is still present in the game files but it cannot be used anymore." |
 | `source` | yes | a link with the date it was read, or `user, <date>` for the owner's test in the game |
 | `client` | yes | the client version it was checked against |
 

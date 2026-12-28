@@ -73,7 +73,7 @@ Skills whose largest use in the app is below the sum of their tooltip:
 | skill | tooltip, % | app at most, % | why |
 |---|---|---|---|
 | 6695 Cap'n's Orders: Open Fire! III | 45 256 | 19 394 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 6696 Heart-catcher Patraca | 1 664 | 0 | `our data`: a grab. Its damage comes only on a caught enemy, and the files do not say if a monster is caught (decision 0082) |
+| 6696 Heart-catcher Patraca | 1 664 | 0 | `mechanic`: a grab. Its damage comes only on a caught enemy, and a monster is never caught (the owner, 2026-12-28; decision 0082) |
 
 ## Second look, 2026-12-27
 

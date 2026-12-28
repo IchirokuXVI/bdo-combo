@@ -99,7 +99,7 @@ Skills whose largest use in the app is below the sum of their tooltip:
 | skill | tooltip, % | app at most, % | why |
 |---|---|---|---|
 | 9578 Gotcha II | 8 806 | 0 | `our data`: no attack was read |
-| 9579 Gotcha Now! | 12 366 | 0 | `our data`: a grab. Its damage comes only on a caught enemy, and the files do not say if a monster is caught (decision 0082) |
+| 9579 Gotcha Now! | 12 366 | 0 | `mechanic`: a grab. Its damage comes only on a caught enemy, and a monster is never caught (the owner, 2026-12-28; decision 0082) |
 | 9564 Tusita's Gourd III | 15 400 | 11 000 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 | 9618 Unleashed: Tusita's Gourd | 29 344 | 18 340 | `mechanic`: the last hits come only when comboed |
 

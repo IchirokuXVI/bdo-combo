@@ -73,8 +73,8 @@ All `unverified`.
 
 | what | skills | why |
 |---|---|---|
-| Grabs count 0 | the 17 of "Third round" | their attack comes only once an enemy is caught; the files cannot say when a monster is |
-| Need a state, a resource or a buff | 1356 Shard Explosion, 1801 Flow: Cry of Darkness, 4244 Prime: Charged Stub Arrow, 6129 Elvia: Resenting Arrow | "Third round" |
+| Grabs count 0 | the 17 of "Third round" | right: their attack comes only once an enemy is caught, and a monster never is (the owner, 2026-12-28) |
+| Need a state, a resource or a buff | 1356 Shard Explosion, 1801 Flow: Cry of Darkness, 4244 Prime: Charged Stub Arrow | "Third round" |
 | 4950 Prime: Blizzard: Storm | Witch and Wizard Succession | the second line (3223%) has no attack that was found, so Witch counts 43 506% and Wizard 101 520% |
 | 4909 Prime: Blooming Nether Flower, 49 815% | Lahn Succession | the sheet has 85 167%, which adds up both ways of ending it |
 | 2189 Fissure Wave, 26 052% | Witch Awakening | 3 attacks were found for 4 hits; they share the damage |
@@ -175,8 +175,8 @@ one use counts, by `combo_compare.mjs` `list`. All data files were built again; 
 |---|---|---|---|---|
 | 3118 Absolute: Ground Thrust | Kunoichi and Ninja, both | 4 500 | 4 500 | the way to its landing also asks for the skill to be learned, and was refused |
 | 1448 Ultimate: Blasting Gust | Ranger Awakening | 4 213 | 1 638 | it counts its own shots: 6 of 515%, then one of 1123%. The tooltip lists one shot of each |
-| 3050 Absolute: Wolf's Hunger | Striker Awakening | 1 572 | 7 860 | it goes to an enemy first, and that way was not known. One of its 5 attacks counts on one enemy |
-| 2732 Wolf's Frenzy | Mystic, both | 1 653 | 1 653 | the same |
+| 3050 Absolute: Wolf's Hunger | Striker Awakening | 7 860 | 7 860 | it goes to an enemy first, and that way was not known. 5 hits on one enemy (the owner, 2026-12-28) |
+| 2732 Wolf's Frenzy | Mystic, both | 8 265 | 1 653 | the same, 5 hits (the owner, 2026-12-28). The tooltip's "max 5 hits" is not in its sum |
 | 3230, 3231 Absolute: Charged Stub Arrow | Musa, both; Maehwa Awakening | 4 710 | 4 710 | it is let go of only with arrows on the bow, which Stub Arrow puts there: `holds` of `steps.json`. It comes only out of Stub Arrow |
 | 1451 Ultimate: Nemesis Slash | Musa, both | 9 360 | 13 104 | 3 x 3120%. It follows Absolute: Nemesis Slash (3166) with no key, and its attacks ask for that skill. The other line, 3 x 1248%, is for the rank before |
 | 1566 Ultimate: Nemesis Slash | Maehwa, both | 2 871 | 4 917 | the same after 3188: 3 x 957% |
@@ -194,8 +194,8 @@ one use counts, by `combo_compare.mjs` `list`. All data files were built again; 
 | 2891 Absolute: Smack Down | Berserker, both | 341 | 341 |
 
 **Grabs that do nothing when nobody is caught.** They stay at 0: 1872, 2210, 2852, 2920, 3042, 3213, 3261, 3292, 4070, 5062, 5877, 6334,
-6696, 8169, 9139, 9579 and 9679. Each was checked in the files: its attacks are only in pieces that ask for a caught enemy. Their time
-is now that of a miss.
+6696, 8169, 9139, 9579 and 9679. Each was checked in the files: its attacks are only in pieces that ask for a caught enemy, and a
+monster is never caught (the owner, 2026-12-28), so 0 is right. Their time is now that of a miss.
 
 **The rest stay at 0.**
 
@@ -205,7 +205,8 @@ is now that of a miss.
 | 4243 Prime: Blade of Maehwa | a buff; its 422% comes with other skills |
 | 3427 Breath of the Spirit (Archer) | its attacks come with Exhale (3431), which is no step in the app |
 | 1356 Shard Explosion (Sorceress, both) | needs shards, which our draft rule keeps for other skills |
-| 1801 Flow: Cry of Darkness, 4244 Prime: Charged Stub Arrow, 6129 Elvia: Resenting Arrow | not settled: [`to-test.md`](to-test.md) |
+| 6129 Elvia: Resenting Arrow (Archer) | left out with every Elvia skill ([decision 0083](../../../specs/decisions/0083-elvia-skills-are-left-out.md), `proposed`): the files let it go on only with the Blessing of the Elvia Spirits |
+| 1801 Flow: Cry of Darkness, 4244 Prime: Charged Stub Arrow | not settled: [`to-test.md`](to-test.md) |
 
 **The same fault in another skill.** 775 Ultimate: Celestial Spear (Valkyrie, both) does the 2 hits of Celestial Spear once more, with no key,
 every 15 s, and had no damage. It is a step now: 2 052% in Awakening. In Succession the data has it
@@ -226,7 +227,7 @@ a use took almost no time.
 2212 Lava Field (Wizard Awakening), start `b`, still ends after 0.27 s: it is cast while walking, and the files give its end for the upper
 body only. Not settled.
 
-**The best combos of 10 s**, all 58 classes and specs, `computed` by `combo_compare.mjs generate all 10`. 53 are the same to the last digit.
+**The best combos of 10 s**, before the owner's answers of the same day (below), all 58 classes and specs, `computed` by `combo_compare.mjs generate all 10`. 53 are the same to the last digit.
 
 | spec | before, %/s | now, %/s | why |
 |---|---|---|---|
@@ -239,7 +240,41 @@ body only. Not settled.
 None of the skills that count now is in a best combo. The search takes as long as before: 6 specs, old and new data one after the other,
 within 0.7 s of each other at 8 to 19 s each.
 
+**After the owner's answers of 2026-12-28**: Elvia skills are left out
+([decision 0083](../../../specs/decisions/0083-elvia-skills-are-left-out.md), `proposed`), and the two Wolf skills count 5 hits. 35 of the 58
+best combos are the same; neither Wolf skill is in one. These changed:
+
+| spec | with Elvia skills, %/s | without, %/s | change |
+|---|---|---|---|
+| Archer Ascension | 126 642 | 121 681 | -3.92% |
+| Dark Knight Awakening | 76 276 | 74 803 | -1.93% |
+| Dark Knight Succession | 79 572 | 78 445 | -1.42% |
+| Guardian Awakening | 77 016 | 74 925 | -2.72% |
+| Hashashin Awakening | 88 849 | 87 921 | -1.04% |
+| Hashashin Succession | 98 531 | 97 290 | -1.26% |
+| Kunoichi Awakening | 105 785 | 104 006 | -1.68% |
+| Lahn Awakening | 82 618 | 82 020 | -0.72% |
+| Maehwa Awakening | 105 029 | 103 605 | -1.36% |
+| Maehwa Succession | 86 583 | 84 742 | -2.13% |
+| Musa Awakening | 114 598 | 109 775 | -4.21% |
+| Musa Succession | 90 747 | 89 465 | -1.41% |
+| Mystic Awakening | 81 941 | 80 443 | -1.83% |
+| Ranger Awakening | 108 847 | 104 705 | -3.81% |
+| Ranger Succession | 98 677 | 97 706 | -0.98% |
+| Sorceress Awakening | 88 554 | 82 251 | -7.12% |
+| Sorceress Succession | 97 852 | 95 055 | -2.86% |
+| Striker Awakening | 99 643 | 98 225 | -1.42% |
+| Valkyrie Awakening | 99 285 | 94 932 | -4.38% |
+| Valkyrie Succession | 86 234 | 82 008 | -4.90% |
+| Warrior Awakening | 99 189 | 99 903 | +0.72% |
+| Witch Awakening | 63 204 | 62 217 | -1.56% |
+| Woosa Succession | 74 918 | 75 026 | +0.14% |
+
+The best combos of Kunoichi Awakening, Warrior Awakening and Woosa Succession had no Elvia skill. The search does not try every combo: it keeps the 60
+best at every moment, and with fewer skills it keeps others. The old combo of Kunoichi is still possible, so there the search now misses 1.7%.
+
 **Combos that end on a skill with no damage.** The way out is in the game's files, so the game allows it. But it is worth it only by the way
 we count: the last skill counts with its whole time, so a short skill after it takes away the end of its animation. In a fight another
-skill with damage does that. Now the best combos of Archer (6129), Deadeye (8990) and Kunoichi Succession (4976) still end so. With a rule that the last
-skill must do damage they would have 114 544 for 126 642, 74 458 for 76 791 and 100 506 for 106 735 %/s. The search is not changed.
+skill with damage does that. Now the best combos of Deadeye (8990), Kunoichi Succession (4976) and Lahn Awakening (3292) end so. With a rule that the last
+skill must do damage, Deadeye would have 74 458 for 76 791 %/s and Kunoichi Succession 100 506 for 106 735; Lahn was not tried. The search is not
+changed.

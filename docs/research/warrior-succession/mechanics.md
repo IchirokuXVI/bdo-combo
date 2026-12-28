@@ -53,7 +53,7 @@ Skills whose largest use in the app is below the sum of their tooltip:
 |---|---|---|---|
 | 4069 Prime: Counter | 21 372 | 10 686 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 | 2831 Absolute: Slash | 6 096 | 4 556 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 4070 Prime: Take Down | 3 676 | 0 | `our data`: a grab. Its damage comes only on a caught enemy, and the files do not say if a monster is caught (decision 0082) |
+| 4070 Prime: Take Down | 3 676 | 0 | `mechanic`: a grab. Its damage comes only on a caught enemy, and a monster is never caught (the owner, 2026-12-28; decision 0082) |
 
 ## Second look, 2026-12-27
 

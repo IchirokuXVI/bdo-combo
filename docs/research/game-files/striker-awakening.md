@@ -30,7 +30,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 801 the same; 0 only in the game, 0 only in ours |
 | key lines | 256 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 49 in both; 1 only here, 24 only in ours |
-| hits against the tooltip | 35 same; 11 same, line by line; 8 same, with a key held or pressed; 3 same, line by line, over all its pieces; 1 other hits than the tooltip's; 1 same, with every max used; 1 same, line by line, by its summon; 1 each tooltip line alone |
+| hits against the tooltip | 36 same; 11 same, line by line; 8 same, with a key held or pressed; 2 same, line by line, over all its pieces; 1 other hits than the tooltip's; 1 same, with every max used; 1 same, line by line, by its summon; 1 each tooltip line alone |
 | the time rule against the lengths stored in the class's file | 4788 of 4795 directly, 6 more when counted in steps of 1/100 s; 93 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 422 of 287131: word 216 420, word 246 2 |
 
@@ -137,7 +137,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 3047 | Absolute: Sweeping Kick | 5 | 1599% x2, 1599% x2 | same, with a key held or pressed | 179, 157, 179 |
 | 3048 | Absolute: Roaring Tiger | 5 | 3810% x2 | same | 323, 323, 215 |
 | 3049 | Absolute: Fist Fury | 0 | 2480% x1, 2480% x2 | each tooltip line alone | 341, 343, 361, 361, 491 |
-| 3050 | Absolute: Wolf's Hunger | 12 | 1572% x1, 1572% x2, 1572% x2 | same, line by line, over all its pieces | 228 |
+| 3050 | Absolute: Wolf's Hunger | 12 | 1572% x1, 1572% x2, 1572% x2 | same | 488 |
 | 3051 | Absolute: Crimson Fang | 4 | 954% x2 | same | 278, 483 |
 | 3052 | Absolute: Explosive Blow | 3 | 3158% x2 | same | 386, 386, 259 |
 | 3094 | Absolute: Stalking Wolf | 6 | 1656% x2, 1822% x2, 1987% x2 | same, with a key held or pressed | 317, 282 |

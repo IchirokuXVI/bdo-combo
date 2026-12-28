@@ -853,7 +853,7 @@ def held_route(n, first, by_sum=False, ends=None, pressed=False):
         found = [h for h in on_one(landing(piece, own, state)) if h["frame"] <= last]
         after = change_variables(state, piece, own)
         PLAYER["variables"] = {}
-        natural, reached = follows(piece, "reached" in state)
+        natural = follows(piece)
         ways, forced, loops = [], False, False
         for _, t in piece.own_transitions():
             target = t[0]
@@ -905,7 +905,7 @@ def held_route(n, first, by_sum=False, ends=None, pressed=False):
                     best = value, -landed, whole
                 continue
             order += 1
-            heapq.heappush(waiting, (start, order, target, plays + 1 if target == name else 1, tuple(sorted(total.items())), onto, {**(after if frame >= last else change_variables(state, piece, own, frame)), **({"keeper": 1} if keeper else {}), **({"reached": 1} if reached and target == natural else {})}, landed))
+            heapq.heappush(waiting, (start, order, target, plays + 1 if target == name else 1, tuple(sorted(total.items())), onto, {**(after if frame >= last else change_variables(state, piece, own, frame)), **({"keeper": 1} if keeper else {})}, landed))
         if ended and counts and not has_forms(n) and (best is None or (worth(dict(counts), most), -done) > best[:2]):
             best = worth(dict(counts), most), -done, path  # a loop with no end of its own, held for the tooltip's most
     return best

@@ -57,7 +57,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 
 **B**: 9936 Flow: Dash 'N Fire, 9906 Absolute: Last Words, 9928 Absolute: Death Ring, 9924 Absolute: Mayhem, 9169 Ashen Execution, 9158 Death's Wake IV, 9150 Violation III, 9966 Blink, 9164 Grim Reaper's Judgment, 9164 Grim Reaper's Judgment, 9154 Wraith Hunt IV, 9147 Wraith's Lament III, 9167 Wraithfire.
 
-**Ours**, the best of the generator at 9 s, "Most damage", default Parameters: 9168 Reaper's Due, 9147 Wraith's Lament III, 9162 The Silent Acres IV, 9158 Death's Wake IV, 9164 Grim Reaper's Judgment, 9171 Death's Clutches, 9150 Violation III, 9167 Wraithfire, 9168 Reaper's Due, 9139 To the Gallows. 8.77 s, 806 098% damage, 91 931 %/s (the same steps scored again on 2026-12-27).
+**Ours**, the best of the generator at 9 s, "Most damage", default Parameters: 9168 Reaper's Due, 9147 Wraith's Lament III, 9167 Wraithfire, 9150 Violation III, 9158 Death's Wake IV, 9164 Grim Reaper's Judgment, 9966 Blink, 9970 Sin, 9906 Absolute: Last Words, 9891 Absolute: Spin Kick. 8.67 s, 819 877% damage, 94 520 %/s (made again on 2026-12-28, without To the Gallows, whose time was put right).
 
 ## Differences
 
@@ -78,7 +78,7 @@ Skills whose largest use in the app is below the sum of their tooltip:
 
 | skill | tooltip, % | app at most, % | why |
 |---|---|---|---|
-| 9139 To the Gallows | 19 826 | 0 | `our data`: a grab. Its 1502% x2, or 8411% x2 with the awakened scythe, comes only on a caught enemy, and the files do not say if a monster is caught (decision 0082) |
+| 9139 To the Gallows | 19 826 | 0 | `mechanic`: a grab. Its 1502% x2, or 8411% x2 with the awakened scythe, comes only on a caught enemy, and a monster is never caught (the owner, 2026-12-28; decision 0082) |
 
 ## Second look, 2026-12-27
 

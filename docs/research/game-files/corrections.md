@@ -14,6 +14,10 @@ game's value; nothing in them is changed by hand. Whoever builds the app's own v
 | Ranger Awakening | 2866 Absolute: Descending Current | tooltip 2360% x2 and x1, so 3 hits; 19 or more attacks in the files | **5 hits on one enemy** | measured by the owner: always 5 |
 | Striker, both | 4043 Explosive Jolt | tooltip 2606% x1 and 5241% x2, 13088%; its 3 attacks are all of the first line | **3 hits of 2606%**, 7818%: the tooltip is wrong | measured by the owner: 3 equal hits, in two uses |
 | Striker Awakening | 2579 Endless Explosion III | "Attacks 1, 2, and 3 damage 3199% x2" was read as 2 hits in all | **8 hits of 3199%**, 2 for each of its 4 attacks: 30120% with the 4 hits of the Echo Spirit Effect, 17324% before | measured by the owner; the 8 attacks are in the files |
+| every class with an Elvia skill, 51 classes and specs | the 27 skills named "Elvia: ..." | damage, cooldown 12 or 15 s | **ignore them completely**: they need a buff that only Elvia gives, and that is not always up there | the owner, 2026-12-28 ([decision 0083](../../../specs/decisions/0083-elvia-skills-are-left-out.md)) |
+| Striker Awakening | 3050 Absolute: Wolf's Hunger | 5 attacks, each at "an enemy to go to"; the files do not say if it goes back to the same one | **5 hits on one enemy**, 7860% | the owner, 2026-12-28 |
+| Mystic, both | 2732 Wolf's Frenzy | the same; the tooltip says 1653% x1, "max 5 hits" | **5 hits on one enemy**, 8265% | the owner, 2026-12-28 |
+| all | the 23 grabs of [`fixed-damage.md`](fixed-damage.md), "Third round" | two ways out, "caught" and "nobody caught"; not said if a monster can be caught | **a monster is never caught**: the damage on a caught enemy never counts | the owner, 2026-12-28 |
 
 Seven more Succession versions have lost their pointer, all without damage, so nothing
 has to be overwritten for them: Berserker's Flow: Windstorm (1814) and Falling Rock
@@ -66,9 +70,6 @@ all critical. On the same character a critical hit gave 0.1464 of its percentage
 normal one 0.0600 (from 6313% and 7577% of Prime: Roaring Tiger), so all the hits are
 2606%, as the attacks in the files. The 5241% of the tooltip comes out in no hit. No need
 to test it again unless a patch changes the skill.
-
-Elvia: Unbalanced Eye (Wizard, 6141) has the same pattern and is not tested:
-[`to-test.md`](to-test.md).
 
 ## Endless Explosion: 4 attacks of 2 hits
 

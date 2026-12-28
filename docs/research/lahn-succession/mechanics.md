@@ -27,7 +27,7 @@ The player wrote keys; the numbers are ours, from the keys of `game-skills.json`
 **C**: 4919 Prime: Bleeding Hearts, 4913 Prime: Pendulum Kick IV, 4905 Prime: Cymbidium IV, 4917 Prime: Blade Dance, 4909 Prime: Blooming Nether Flower IV, 4898 Prime: Crescent Barrage III, 7154 Fatal Attraction.
 The player wrote keys; the numbers are ours, from the keys of `game-skills.json`. A/D+RMB at the start is left out.
 
-**Ours**, the best of the generator at 9 s, "Most damage", default Parameters: 4914 Prime: Salp'uri Purge, 4913 Prime: Pendulum Kick IV, 4905 Prime: Cymbidium IV, 3315 Absolute: Eye of the Phoenix, 3317 Absolute: Dismemberment, 7154 Fatal Attraction, 4909 Prime: Blooming Nether Flower IV, 6125 Elvia: Hastened Expiration, 3325 Eyes of Blood, 3324 Phoenix Chase, 4919 Prime: Bleeding Hearts, 4917 Prime: Blade Dance, 4913 Prime: Pendulum Kick IV, 4905 Prime: Cymbidium IV, 3310 Absolute: Coax. 15.36 s, 987 542% damage, 64 299 %/s (the same steps scored again on 2026-12-27).
+**Ours**, the best of the generator at 9 s, "Most damage", default Parameters: 4914 Prime: Salp'uri Purge, 4913 Prime: Pendulum Kick IV, 4905 Prime: Cymbidium IV, 4917 Prime: Blade Dance, 4898 Prime: Crescent Barrage III, 7154 Fatal Attraction, 4909 Prime: Blooming Nether Flower IV. 8.96 s, 687 266% damage, 76 706 %/s (made again on 2026-12-28, without Elvia skills, decision 0083).
 
 ## Differences
 

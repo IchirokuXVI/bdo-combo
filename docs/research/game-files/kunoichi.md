@@ -84,7 +84,8 @@ Opened only after `ec19dd8`.
 
 Elvia: Melting Moon is in the awakening window and plays an awakening piece. It
 costs no skill points, so the data gives it to both specs
-([`classes.md`](classes.md), "Awakening skills in Succession").
+([`classes.md`](classes.md), "Awakening skills in Succession"). The app leaves it out
+([decision 0083](../../../specs/decisions/0083-elvia-skills-are-left-out.md)).
 
 ### Footage of Succession
 
@@ -248,7 +249,6 @@ The full list:
    the runes ready and without.
 4. Both specs: Hidden Dagger Jutsu, Wheel of Wrath and Flow: Pinwheel Fury on
    one dummy with damage numbers on, to count the hits.
-5. The Elvia skill in Succession: can it be used at all?
 
 ## Succession: skills with damage
 

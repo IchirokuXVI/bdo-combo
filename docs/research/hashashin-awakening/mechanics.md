@@ -72,7 +72,7 @@ Both are from the class sheet (S71), by its author; the second is named there af
 
 **B**: 6470 Silent Breach, 5649 Crown Kick, 5640 Dune Slash III, 5641 Flow: Dune Strike, 5644 Collapse III, 5650 Piercing Fang, 5647 Serpent's Coil III, 5637 Flow: Condemnation, 5636 Ensnaring Sands IV, 5710 Prophecy Blade, 5487 Aal's Command.
 
-**Ours**, the best of the generator at 8 s, "Most damage", default Parameters: 6470 Silent Breach, 5649 Crown Kick, 5640 Dune Slash III, 5641 Flow: Dune Strike, 5644 Collapse III (2 hits), 5632 Sin Splitter IV, 5650 Piercing Fang, 5647 Serpent's Coil III (4 hits), 5653 Flow: Voracity, 5636 Ensnaring Sands IV (1 hit), 6470 Silent Breach, 5711 Dominion Slash (2 hits), 5487 Aal's Command, 6137 Elvia: Twisted Authority, 5649 Crown Kick. 7.99 s, 691 299% damage, 86 515 %/s (made again on 2026-12-28: the game does not allow the start or a step of the earlier one, decision 0079).
+**Ours**, the best of the generator at 8 s, "Most damage", default Parameters: 5640 Dune Slash III, 5641 Flow: Dune Strike, 5644 Collapse III, 6470 Silent Breach, 5649 Crown Kick, 5650 Piercing Fang, 5647 Serpent's Coil III, 5653 Flow: Voracity, 5636 Ensnaring Sands IV, 6470 Silent Breach, 5710 Prophecy Blade, 5487 Aal's Command, 5516 Absolute: Haladie Throw. 7.70 s, 654 684% damage, 85 062 %/s (made again on 2026-12-28, without Elvia skills, decision 0083).
 
 ## Differences
 

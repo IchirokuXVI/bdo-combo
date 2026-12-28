@@ -404,7 +404,7 @@ def is_wait(name):
 
 def route(chart, name, limit=12):
     """The pieces of a skill in playing order, from its first one until waiting."""
-    out, reached = [], False
+    out = []
     while name and name in chart.by_name and len(out) < limit:
         piece = chart.by_name[name][0]
         if any(p is piece for p in out):
@@ -412,17 +412,17 @@ def route(chart, name, limit=12):
         out.append(piece)
         if is_wait(name):  # the waiting pose: any skill can start from it
             break
-        name, reached = follows(piece, reached)
+        name = follows(piece)
     return out
 
 
-def follows(piece, reached=False):
-    """(the piece that follows when nothing is pressed, has the skill gone to its enemy). One enemy is in reach, and a grab catches nobody.
+def follows(piece):
+    """The piece that follows when nothing is pressed. One enemy is in reach, and a grab catches nobody.
 
-    `reached`: a skill that goes from enemy to enemy (Wolf's Hunger) has been at the one there is, so its way to the next is closed."""
-    if not reached and (after := goes_to_enemy(piece)):
-        return after, True
-    return leaves_on_hit(piece) or (missed[0] if (missed := misses(piece)) else uses_at_end(piece) or goes_on(piece)), reached
+    A skill that goes from enemy to enemy (Wolf's Hunger) does all its attacks on that one (the owner, from the game, 2026-12-28)."""
+    if after := goes_to_enemy(piece):
+        return after
+    return leaves_on_hit(piece) or (missed[0] if (missed := misses(piece)) else uses_at_end(piece) or goes_on(piece))
 
 
 def uses_at_end(piece):
@@ -453,8 +453,8 @@ def leaves_on_hit(piece):
 def misses(piece):
     """(the piece that follows a grab that caught nobody, the frame it is left at or None for its end), or None.
 
-    A grab asks its catch for "enemy caught", and has a way of its own for "nobody caught". The game's files do not say
-    whether a monster is caught, so no grab of ours catches: its damage on a caught enemy never counts. A piece that only has
+    A grab asks its catch for "enemy caught", and has a way of its own for "nobody caught". A monster is never caught (the owner,
+    from the game, 2026-12-28), so the damage on a caught enemy never counts. A piece that only has
     the second way holds an enemy caught before."""
     if not any(11 in s[0] for _, t in piece.own_transitions() for s in t[2]):
         return None

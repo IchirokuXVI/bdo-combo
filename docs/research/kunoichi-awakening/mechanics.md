@@ -61,7 +61,7 @@ Skills whose largest use in the app is below the sum of their tooltip:
 
 | skill | tooltip, % | app at most, % | why |
 |---|---|---|---|
-| 3107 Absolute: Death's Descent | 3 724 | 3 724 | `our data`: a grab. Only the attack it makes when nobody is caught counts (decision 0082) |
+| 3107 Absolute: Death's Descent | 3 724 | 3 724 | `mechanic`: a grab, which never catches a monster (the owner, 2026-12-28). The attack it makes when nobody is caught counts (decision 0082) |
 | 3118 Absolute: Ground Thrust | 4 500 | 4 500 | counted in full since 2026-12-28 |
 | 2139 Sah Chakram Training V | 6 120 | 2 040 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 | 3101 Absolute: Wind Slash | 18 992 | 7 122 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |

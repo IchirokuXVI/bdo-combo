@@ -27,7 +27,7 @@ Both combos are from the class sheet (S71), whose names give the players.
 
 **B**: 2028 Musa's Resolve, 2003 Spinner IV, 2014 Searing Slam III, 2007 Crosscut IV, 2025 Flow: Backflow, 2026 Inferno Slash, 2021 Flow: Dash Slash, 2022 Twister, 2020 Pyrostorm III, 2023 One Step Back, 2011 Crust Crusher IV, 4029 Storm Slash, 424 Mountain Divide.
 
-**Ours**, the best of the generator at 9 s, "Most damage", default Parameters: 2028 Musa's Resolve, 2007 Crosscut IV, 2025 Flow: Backflow, 2014 Searing Slam III, 2026 Inferno Slash, 2021 Flow: Dash Slash, 2003 Spinner IV, 2022 Twister, 2020 Pyrostorm III, 1989 Counter Assassination, 2017 Projection III, 2023 One Step Back, 2818 Quick Shot, 424 Mountain Divide, 4029 Storm Slash, 6122 Elvia: Immovable Path, 2007 Crosscut IV, 2022 Twister, 2817 Pouncing Dragon. 10.20 s, 973 371% damage, 95 422 %/s (the same steps scored again on 2026-12-27).
+**Ours**, the best of the generator at 9 s, "Most damage", default Parameters: 2028 Musa's Resolve, 2025 Flow: Backflow, 2014 Searing Slam III, 2007 Crosscut IV, 2020 Pyrostorm III, 2026 Inferno Slash, 2021 Flow: Dash Slash, 2023 One Step Back, 2022 Twister, 2003 Spinner IV, 2011 Crust Crusher IV, 2017 Projection III, 2024 Flow: Double Down, 2014 Searing Slam III, 2025 Flow: Backflow, 2817 Pouncing Dragon. 8.91 s, 938 102% damage, 105 287 %/s (made again on 2026-12-28, without Elvia skills, decision 0083).
 
 ## Differences
 

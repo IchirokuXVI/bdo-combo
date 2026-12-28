@@ -446,7 +446,8 @@ one of them.
 | with `percent` (line 255, or a Wukong `version`) | the sum of `percent`. Line 255 with none: nothing, it only gives a buff |
 | of `passive_hits` | the sum of its `percent`, on top, when it comes before the way out. One with `needs` is left out. The damage of some is from a class sheet ([decision 0076](decisions/0076-figures-only-a-class-sheet-has.md)) and counts the same |
 | marked `extra`, or the second and later ones marked `aimed`, in a skill whose `hits_check` says "on one enemy" (every skill with `extra` attacks in a start, but those whose check starts with `NO`) | nothing |
-| on a caught enemy, or on the next enemy of a skill that goes from one to the next | nothing: the route is the one of a grab that catches nobody ([decision 0082](decisions/0082-what-counts-when-nothing-is-caught.md), `proposed`) |
+| on a caught enemy | nothing: a grab never catches a monster, so the route is the one of a miss ([decision 0082](decisions/0082-what-counts-when-nothing-is-caught.md), `proposed`) |
+| on the next enemy, of a skill that goes from one to the next | all of it: every attack lands on the one enemy there is (the same decision) |
 
 | Case | Rule |
 |---|---|

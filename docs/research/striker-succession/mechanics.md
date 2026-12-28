@@ -61,7 +61,7 @@ The order of A is **wrong as written**: after 2553 Flow: Deathstrike, LMB gives 
 
 **B**: 5356 Prime: Adamantine IV, 5348 Prime: Crimson Fang IV, 2553 Flow: Deathstrike, 5357 Prime: Roaring Tiger, 5358 Prime: Wolf's Fang, 4042 Wolf's Explosive Fangs, 5372 Heart and Soul, 5338 Prime: Knee Hammer III, 5359 Prime: Rage Hammer, 5356 Prime: Adamantine IV, 5368 Succession: Flow: Savage Fang, 5348 Prime: Crimson Fang IV, 2553 Flow: Deathstrike, 2549 Combo: Venom Fang, 5357 Prime: Roaring Tiger.
 
-**Ours**, the best of the generator at 9 s, "Most damage", default Parameters: 5344 Prime: Hidden Claw III, 5348 Prime: Crimson Fang IV, 5338 Prime: Knee Hammer III, 5359 Prime: Rage Hammer, 5356 Prime: Adamantine IV, 5358 Prime: Wolf's Fang, 4042 Wolf's Explosive Fangs, 3034 Absolute: Mass Destruction, 6126 Elvia: Predatory Instincts, 3043 Absolute: Twisted Collision, 3037 Absolute: Taebaek Kick, 3052 Absolute: Explosive Blow, 5372 Heart and Soul, 5352 Prime: Fist Fury IV, 5356 Prime: Adamantine IV, 5348 Prime: Crimson Fang IV, 5338 Prime: Knee Hammer III, 5344 Prime: Hidden Claw III, 3030 Absolute: Heavy Fist, 5357 Prime: Roaring Tiger, 3034 Absolute: Mass Destruction. 15.18 s, 685 366% damage, 45 150 %/s (the same steps scored again on 2026-12-27) (the same steps scored again on 2026-12-27).
+**Ours**, the best of the generator at 9 s, "Most damage", default Parameters: 5338 Prime: Knee Hammer III, 5344 Prime: Hidden Claw III, 5358 Prime: Wolf's Fang, 4042 Wolf's Explosive Fangs, 5372 Heart and Soul, 5356 Prime: Adamantine IV, 5348 Prime: Crimson Fang IV, 2553 Flow: Deathstrike, 3052 Absolute: Explosive Blow, 2549 Combo: Venom Fang, 5352 Prime: Fist Fury IV, 5357 Prime: Roaring Tiger, 5338 Prime: Knee Hammer III, 5359 Prime: Rage Hammer, 5356 Prime: Adamantine IV, 5348 Prime: Crimson Fang IV, 2553 Flow: Deathstrike, 2482 Flow: Prey Hunt. 8.63 s, 662 414% damage, 76 747 %/s (made again on 2026-12-28, without Elvia skills, decision 0083).
 
 ## Differences
 
@@ -89,7 +89,7 @@ Skills whose largest use in the app is below the sum of their tooltip:
 | 5352 Prime: Fist Fury IV | 13 860 | 4 620 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 5372 Heart and Soul | 33 296 | 19 584 | `charge`: the tooltip lists the damage before and after a full charge; one use has one of them |
 | 3030 Absolute: Heavy Fist | 6 680 | 1 670 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
-| 3042 Absolute: Massive Suppression | 4 215 | 0 | `our data`: a grab. Its damage comes only on a caught enemy, and the files do not say if a monster is caught (decision 0082) |
+| 3042 Absolute: Massive Suppression | 4 215 | 0 | `mechanic`: a grab. Its damage comes only on a caught enemy, and a monster is never caught (the owner, 2026-12-28; decision 0082) |
 | 3047 Absolute: Sweeping Kick | 6 396 | 3 198 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 3032 Absolute: Triple Flying Kick | 3 655 | 1 783 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 | 4042 Wolf's Explosive Fangs | 31 140 | 14 284 | `mechanic`: two lines are for Prey Hunt |

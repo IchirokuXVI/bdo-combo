@@ -24,7 +24,7 @@ The player wrote keys; the numbers are ours, from the keys of `game-skills.json`
 **B**: 3281 Flailing Blades, 3286 Deadly Dance III, 3270 Earthly Pain, 3291 Blood Moon Twist, 3275 Flow: Mangler, 3297 Bleeding Hearts, 3274 Taunting Death IV, 3296 Bridled Despair IV, 3289 Tailspin III, 6456 Binding Chains, 3294 Eradication III, 3279 Furor IV.
 The player wrote keys and Korean names; the numbers are ours. Without Fatal Attraction. Two flows with no number of ours are left out.
 
-**Ours**, the best of the generator at 9 s, "Most damage", default Parameters: 3297 Bleeding Hearts, 3281 Flailing Blades, 3294 Eradication III, 3289 Tailspin III, 3290 Flow: Vice, 3291 Blood Moon Twist, 6456 Binding Chains, 7154 Fatal Attraction, 6125 Elvia: Hastened Expiration, 3325 Eyes of Blood, 3296 Bridled Despair IV, 3275 Flow: Mangler, 3286 Deadly Dance III, 3297 Bleeding Hearts, 3274 Taunting Death IV, 3294 Eradication III, 3307 Absolute: Cymbidium. 10.49 s, 820 388% damage, 78 238 %/s (the same steps scored again on 2026-12-27).
+**Ours**, the best of the generator at 9 s, "Most damage", default Parameters: 3281 Flailing Blades, 3294 Eradication III, 3289 Tailspin III, 3290 Flow: Vice, 3291 Blood Moon Twist, 3270 Earthly Pain, 3297 Bleeding Hearts, 3274 Taunting Death IV, 3296 Bridled Despair IV, 3275 Flow: Mangler, 3294 Eradication III, 3286 Deadly Dance III, 6456 Binding Chains, 7154 Fatal Attraction. 8.95 s, 741 984% damage, 82 903 %/s (made again on 2026-12-28, without Elvia skills, decision 0083).
 
 ## Differences
 
@@ -41,7 +41,7 @@ Skills whose largest use in the app is below the sum of their tooltip:
 | 3294 Eradication III | 21 626 | 9 594 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 | 3300 Absolute: Moon Slash | 32 751 | 11 759 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 | 3323 Absolute: Moondance | 14 201 | 1 291 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
-| 3292 Soul Raid | 4 258 | 0 | `our data`: a grab. Its damage comes only on a caught enemy, and the files do not say if a monster is caught (decision 0082) |
+| 3292 Soul Raid | 4 258 | 0 | `mechanic`: a grab. Its damage comes only on a caught enemy, and a monster is never caught (the owner, 2026-12-28; decision 0082) |
 | 3321 Absolute: Spring Breeze | 6 675 | 4 005 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
 
 ## Second look, 2026-12-27

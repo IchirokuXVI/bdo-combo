@@ -24,7 +24,7 @@ The player wrote keys; the numbers are ours, from the keys of `game-skills.json`
 **B**: 4145 Prime: Counter, 4222 Prime: Shield Throw III, 4217 Prime: Celestial Spear III, 4152 Prime: Purificatione, 4220 Prime: Sword of Judgment IV, 7745 Prime: Severing Light, 4223 Prime: Glaring Slash IV, 4215 Prime: Judgment of Light III, 2748 Celestial Smite, 1984 Gladius Gloriae, 2815 Divine Slam, 4226 Prime: Divine Power IV.
 The player wrote keys; the numbers are ours, from the keys of `game-skills.json`.
 
-**Ours**, the best of the generator at 7 s, "Most damage", default Parameters: 7745 Prime: Severing Light, 4217 Prime: Celestial Spear III, 4222 Prime: Shield Throw III, 4152 Prime: Purificatione, 1984 Gladius Gloriae, 4223 Prime: Glaring Slash IV, 4220 Prime: Sword of Judgment IV, 4226 Prime: Divine Power IV, 6138 Elvia: Torn Wing, 2748 Celestial Smite, 2815 Divine Slam, 3211 Absolute: Flying Kick, 3212 Absolute: Double Flying Kick. 6.71 s, 616 167% damage, 91 824 %/s (the same steps scored again on 2026-12-27).
+**Ours**, the best of the generator at 7 s, "Most damage", default Parameters: 7745 Prime: Severing Light, 2748 Celestial Smite, 4152 Prime: Purificatione, 1984 Gladius Gloriae, 4223 Prime: Glaring Slash IV, 4220 Prime: Sword of Judgment IV, 4226 Prime: Divine Power IV, 3199 Absolute: Sideways Cut, 4217 Prime: Celestial Spear III, 4222 Prime: Shield Throw III, 2815 Divine Slam, 4145 Prime: Counter, 3199 Absolute: Sideways Cut, 3211 Absolute: Flying Kick, 3212 Absolute: Double Flying Kick. 6.66 s, 573 762% damage, 86 171 %/s (made again on 2026-12-28, without Elvia skills, decision 0083).
 
 ## Differences
 
@@ -38,7 +38,7 @@ Skills whose largest use in the app is below the sum of their tooltip:
 |---|---|---|---|
 | 3198 Absolute: Charging Slash | 3 222 | 2 148 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 | 4226 Prime: Divine Power IV | 46 670 | 38 880 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 3213 Absolute: Punishment | 3 655 | 0 | `our data`: a grab. Its damage comes only on a caught enemy, and the files do not say if a monster is caught (decision 0082) |
+| 3213 Absolute: Punishment | 3 655 | 0 | `mechanic`: a grab. Its damage comes only on a caught enemy, and a monster is never caught (the owner, 2026-12-28; decision 0082) |
 | 3196 Absolute: Valkyrie Slash | 5 000 | 2 500 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 
 ## Second look, 2026-12-27

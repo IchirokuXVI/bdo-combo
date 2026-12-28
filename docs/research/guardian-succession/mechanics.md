@@ -54,7 +54,7 @@ Skills whose largest use in the app is below the sum of their tooltip:
 | skill | tooltip, % | app at most, % | why |
 |---|---|---|---|
 | 5204 Prime: Black Blood Circle IV | 34 384 | 33 168 | let go at once, as the sheet does, it has none of the hits of 1216% of its charge |
-| 5062 Absolute: Chokeslam | 980 | 0 | `our data`: a grab. Its damage comes only on a caught enemy, and the files do not say if a monster is caught (decision 0082) |
+| 5062 Absolute: Chokeslam | 980 | 0 | `mechanic`: a grab. Its damage comes only on a caught enemy, and a monster is never caught (the owner, 2026-12-28; decision 0082) |
 
 ## Second look, 2026-12-27
 

@@ -14,7 +14,6 @@ Tested and closed: Explosive Jolt of Striker, whose tooltip is wrong, and Endles
 
 | class and spec | skill | keys | in the files | counted now | if the test shows | then |
 |---|---|---|---|---|---|---|
-| Wizard, both | 6141 Elvia: Unbalanced Eye, "3870% x2, 7740% x2" | quick slot | 4 attacks of line 1; no attack of the class has line 2 | 23220 | 4 equal hits | 15480 |
 | Witch, both | 2169 Earthen Eruption, "2452% x3, 3538% x4, 4046% x3" | F, played to its end | the last three attacks have lines 3, 2 and 2; another start of the skill has line 3 three times | 33646 | hits 9 and 10 weaker than hit 8 | 32630 |
 
 ## Skills that count 0, or part of their damage
@@ -23,13 +22,9 @@ Found 2026-12-28 ([`fixed-damage.md`](fixed-damage.md), "Third round"). One use,
 
 | test | what to do | what to look at | what changes |
 |---|---|---|---|
-| Does a grab catch a monster? The most important one: it decides 23 skills | Striker 3042 Absolute: Massive Suppression (E), or Nova 5877 Absolute: Punishing Trap (↑ + E), once on a scarecrow and once on a normal monster | does it do damage? | damage on the monster: every grab counts its damage on a caught enemy, and its longer time. None: they stay as they are |
-| 6129 Elvia: Resenting Arrow (Archer) | use it without the Blessing of the Elvia Spirits, then with it | does it do damage each time? | both: it counts 17 976%. Only with the blessing: you choose if the app takes the blessing as always on. Neither: it stays 0 |
-| 3050 Absolute: Wolf's Hunger (Striker Awakening, SHIFT + F) | use it on one scarecrow with no other enemy near | the number of hits | 1: stays 1 572%. 5: it counts 7 860% |
-| 2732 Wolf's Frenzy (Mystic, SHIFT + F) | the same | the number of hits | 1: stays 1 653%. More: 1 653% for each |
-| 1451 Ultimate: Nemesis Slash (Musa) | Blind Thrust, then SPACE, and press nothing after it | the hits after the first 2 | 3 stronger hits: right as it is. None: 1451 goes back to 0 |
+| 1451 Ultimate: Nemesis Slash (Musa) | ↑ + SPACE (Blind Thrust), then SPACE once (Nemesis Slash), then press nothing | the hits of that second SPACE, all critical or all normal: first 2 of Absolute: Nemesis Slash (2562%), then 3 a little stronger, 1.22 times as much (3120%) | 5 hits: right as it is. Only 2: 1451 goes back to 0. 3 more that are weaker, about half (1248%): it counts 3 744%, not 9 360% |
 | 4244 Prime: Charged Stub Arrow (Maehwa Succession) | hold SHIFT + RMB and let go, as often as the game allows without a wait | how many charged shots come before the cooldown, and the hits of each | the number becomes the most shots for a cooldown of Stub Arrow, 6 388% each. Now it counts 0 |
-| 1801 Flow: Cry of Darkness (Sorceress Awakening) | Blade of Darkness, then at once SHIFT + SPACE on one enemy | the number of hits of 1801, and if the blades go on hitting after it | 6 hits: it counts 8 388%. 2: 2 796%. If the blades stop, Blade of Darkness loses their later hits |
+| 1801 Flow: Cry of Darkness (Sorceress Awakening) | twice, on one enemy. A: SHIFT + RMB (Blade of Darkness) alone, and wait until the blades are gone. B: SHIFT + RMB, then at once SHIFT + SPACE with the enemy targeted | the number of hits in A and in B, and the hits named Cry of Darkness | 6 hits of Cry of Darkness: it counts 8 388%. 2: 2 796%. If the blades hit less often in B, Blade of Darkness loses those hits when 1801 follows |
 
 ## Left unchanged
 

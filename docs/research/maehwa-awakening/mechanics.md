@@ -37,7 +37,7 @@ A and B are from the class sheet (S71); C is a second player, from a video older
 **C**: 2049 Oppression, 2064 Ice Fang, 6461 Flow: Frostflower, 2056 Frost Pillars III, 2057 Flow: Tip of an Iceberg, 2053 Petal Swirl IV, 2047 Moonrise IV, 2063 Petal Bloom III, 1545 Razorblade Corolla, 2746 Chaos: Crimson Gust, 4036 Decapitating Dragon.
 The player wrote keys; the numbers are ours, from the keys of `game-skills.json`. A held LMB (two skills) after S+F has no sure number and is left out.
 
-**Ours**, the best of the generator at 9 s, "Most damage", default Parameters: 2049 Oppression, 2064 Ice Fang, 2053 Petal Swirl IV, 6461 Flow: Frostflower, 2043 Tenacious Edge IV, 2746 Chaos: Crimson Gust, 4036 Decapitating Dragon, 1545 Razorblade Corolla, 6124 Elvia: Silent Blade's Light, 2047 Moonrise IV, 2056 Frost Pillars III, 2031 Chain: Moonrise, 2070 Flow: Cloud Stab, 2049 Oppression, 2064 Ice Fang, 2053 Petal Swirl IV, 2043 Tenacious Edge IV. 8.90 s, 857 490% damage, 96 393 %/s (the same steps scored again on 2026-12-27).
+**Ours**, the best of the generator at 9 s, "Most damage", default Parameters: 2049 Oppression, 2064 Ice Fang, 2053 Petal Swirl IV, 6461 Flow: Frostflower, 2043 Tenacious Edge IV, 2063 Petal Bloom III, 2057 Flow: Tip of an Iceberg, 2047 Moonrise IV, 2070 Flow: Cloud Stab, 2746 Chaos: Crimson Gust, 4036 Decapitating Dragon, 1545 Razorblade Corolla, 2031 Chain: Moonrise, 2070 Flow: Cloud Stab, 2049 Oppression, 2043 Tenacious Edge IV. 8.66 s, 869 413% damage, 100 409 %/s (made again on 2026-12-28, without Elvia skills, decision 0083).
 
 ## Differences
 

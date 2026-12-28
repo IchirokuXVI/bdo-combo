@@ -176,6 +176,465 @@
       "was": 0.0, "value": 8.0,
       "why": "It starts the cooldown of Impelling Crush, whose key it uses, and waits for it.",
       "source": "game files, client 3561", "client": 3561
+    },
+    {
+      "spec": "archer-ascension",
+      "skill": 6129,
+      "kind": "ignore",
+      "was": { "damage": [[1498.0, 2], [1498.0, 2], [5992.0, 2]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "berserker-awakening",
+      "skill": 6130,
+      "kind": "ignore",
+      "was": { "damage": [[3742.0, 1], [3742.0, 3]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "berserker-succession",
+      "skill": 6130,
+      "kind": "ignore",
+      "was": { "damage": [[3742.0, 1], [3742.0, 3]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "corsair-awakening",
+      "skill": 6724,
+      "kind": "ignore",
+      "was": { "damage": [[11790.0, 1], [11790.0, 1]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "corsair-succession",
+      "skill": 6724,
+      "kind": "ignore",
+      "was": { "damage": [[11790.0, 1], [11790.0, 1]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "dark-knight-awakening",
+      "skill": 6128,
+      "kind": "ignore",
+      "was": { "damage": [[4698.0, 1]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "dark-knight-succession",
+      "skill": 6128,
+      "kind": "ignore",
+      "was": { "damage": [[4698.0, 1]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "drakania-awakening",
+      "skill": 7064,
+      "kind": "ignore",
+      "was": { "damage": [[13205.0, 1], [13205.0, 1]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "drakania-succession",
+      "skill": 7064,
+      "kind": "ignore",
+      "was": { "damage": [[13205.0, 1], [13205.0, 1]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "guardian-awakening",
+      "skill": 6131,
+      "kind": "ignore",
+      "was": { "damage": [[5016.0, 5]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "guardian-succession",
+      "skill": 6131,
+      "kind": "ignore",
+      "was": { "damage": [[5016.0, 5]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "hashashin-awakening",
+      "skill": 6137,
+      "kind": "ignore",
+      "was": { "damage": [[11790.0, 2]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "hashashin-succession",
+      "skill": 6137,
+      "kind": "ignore",
+      "was": { "damage": [[11790.0, 2]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "kunoichi-succession",
+      "skill": 6132,
+      "kind": "ignore",
+      "was": { "damage": [[4699.0, 5]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "kunoichi-awakening",
+      "skill": 6132,
+      "kind": "ignore",
+      "was": { "damage": [[4699.0, 5]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "lahn-awakening",
+      "skill": 6125,
+      "kind": "ignore",
+      "was": { "damage": [[3020.0, 2], [3020.0, 2]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "lahn-succession",
+      "skill": 6125,
+      "kind": "ignore",
+      "was": { "damage": [[3020.0, 2], [3020.0, 2]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "maegu-awakening",
+      "skill": 7387,
+      "kind": "ignore",
+      "was": { "damage": [[9060.0, 2]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "maegu-succession",
+      "skill": 7387,
+      "kind": "ignore",
+      "was": { "damage": [[9060.0, 2]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "maehwa-awakening",
+      "skill": 6124,
+      "kind": "ignore",
+      "was": { "damage": [[8050.0, 3]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "maehwa-succession",
+      "skill": 6124,
+      "kind": "ignore",
+      "was": { "damage": [[8050.0, 3]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "musa-awakening",
+      "skill": 6122,
+      "kind": "ignore",
+      "was": { "damage": [[7830.0, 3]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "musa-succession",
+      "skill": 6122,
+      "kind": "ignore",
+      "was": { "damage": [[7830.0, 3]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "mystic-awakening",
+      "skill": 6127,
+      "kind": "ignore",
+      "was": { "damage": [[11018.0, 2]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "mystic-succession",
+      "skill": 6127,
+      "kind": "ignore",
+      "was": { "damage": [[11018.0, 2]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "ninja-succession",
+      "skill": 6133,
+      "kind": "ignore",
+      "was": { "damage": [[3356.0, 2], [3356.0, 1]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "ninja-awakening",
+      "skill": 6133,
+      "kind": "ignore",
+      "was": { "damage": [[3356.0, 2], [3356.0, 1]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "nova-awakening",
+      "skill": 5998,
+      "kind": "ignore",
+      "was": { "damage": [[7860.0, 3]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "nova-succession",
+      "skill": 5998,
+      "kind": "ignore",
+      "was": { "damage": [[7860.0, 3]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "ranger-awakening",
+      "skill": 6134,
+      "kind": "ignore",
+      "was": { "damage": [[3715.0, 1]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "ranger-succession",
+      "skill": 6134,
+      "kind": "ignore",
+      "was": { "damage": [[3715.0, 1]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "sage-awakening",
+      "skill": 6360,
+      "kind": "ignore",
+      "was": { "damage": [[3642.0, 4], [3642.0, 2]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "sage-succession",
+      "skill": 6360,
+      "kind": "ignore",
+      "was": { "damage": [[3642.0, 4], [3642.0, 2]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "scholar-ascension",
+      "skill": 8215,
+      "kind": "ignore",
+      "was": { "damage": [[8781.0, 2]], "cooldown": 12.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "shai-talent",
+      "skill": 6135,
+      "kind": "ignore",
+      "was": { "damage": [[5484.0, 5]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "sorceress-awakening",
+      "skill": 6136,
+      "kind": "ignore",
+      "was": { "damage": [[7455.0, 3]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "sorceress-succession",
+      "skill": 6136,
+      "kind": "ignore",
+      "was": { "damage": [[7455.0, 3]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "striker-awakening",
+      "skill": 6126,
+      "kind": "ignore",
+      "was": { "damage": [[7486.0, 3]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "striker-succession",
+      "skill": 6126,
+      "kind": "ignore",
+      "was": { "damage": [[7486.0, 3]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "tamer-awakening",
+      "skill": 6123,
+      "kind": "ignore",
+      "was": { "damage": [[827.0, 1], [5509.0, 2]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "tamer-succession",
+      "skill": 6123,
+      "kind": "ignore",
+      "was": { "damage": [[827.0, 1], [5509.0, 2]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "valkyrie-awakening",
+      "skill": 6138,
+      "kind": "ignore",
+      "was": { "damage": [[5623.0, 1]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "valkyrie-succession",
+      "skill": 6138,
+      "kind": "ignore",
+      "was": { "damage": [[5623.0, 1]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "warrior-awakening",
+      "skill": 6139,
+      "kind": "ignore",
+      "was": { "damage": [[7793.0, 3]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "warrior-succession",
+      "skill": 6139,
+      "kind": "ignore",
+      "was": { "damage": [[7793.0, 3]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "witch-awakening",
+      "skill": 6140,
+      "kind": "ignore",
+      "was": { "damage": [[4590.0, 5]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "witch-succession",
+      "skill": 6140,
+      "kind": "ignore",
+      "was": { "damage": [[4590.0, 5]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "wizard-awakening",
+      "skill": 6141,
+      "kind": "ignore",
+      "was": { "damage": [[3870.0, 2], [7740.0, 2]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "wizard-succession",
+      "skill": 6141,
+      "kind": "ignore",
+      "was": { "damage": [[3870.0, 2], [7740.0, 2]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "woosa-awakening",
+      "skill": 7744,
+      "kind": "ignore",
+      "was": { "damage": [[5376.0, 1], [5376.0, 2]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "woosa-succession",
+      "skill": 7744,
+      "kind": "ignore",
+      "was": { "damage": [[5376.0, 1], [5376.0, 2]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
     }
   ]
 }

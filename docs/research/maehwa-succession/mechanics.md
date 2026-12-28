@@ -76,7 +76,7 @@ A and B are from the class sheet (S71); C is a second player, from a video older
 **C**: 4677 Prime: Carver IV, 4680 Prime: Blind Thrust IV, 4687 Prime: Decapitation IV, 4177 Prime: Dragon Bite, 4684 Prime: Red Moon III, 2746 Chaos: Crimson Gust, 4036 Decapitating Dragon, 4185 Prime: Whirlwind Cut, 4682 Prime: Divider III, 1545 Razorblade Corolla.
 The player wrote keys; the numbers are ours, from the keys of `game-skills.json`. "Hold for 2 Skills" is taken as 4687 then 4177, and 4185 then 4682: `unverified`.
 
-**Ours**, the best of the generator at 8 s, "Most damage", default Parameters: 4677 Prime: Carver IV, 4680 Prime: Blind Thrust IV, 1619 Backstab, 4181 Prime: Blind Slash, 4674 Prime: Blooming III, 1545 Razorblade Corolla, 6124 Elvia: Silent Blade's Light, 2746 Chaos: Crimson Gust, 4036 Decapitating Dragon, 4177 Prime: Dragon Bite, 4687 Prime: Decapitation IV, 4689 Prime: Petal Swirl, 3181 Absolute: Roundhouse Kick, 2822 Blooming Step, 4037 Decapitating Cyclone, 4680 Prime: Blind Thrust IV, 1619 Backstab. 7.62 s, 571 101% damage, 74 963 %/s (the same steps scored again on 2026-12-27) (the same steps scored again on 2026-12-27).
+**Ours**, the best of the generator at 8 s, "Most damage", default Parameters: 4680 Prime: Blind Thrust IV, 1619 Backstab, 4181 Prime: Blind Slash, 4677 Prime: Carver IV, 4674 Prime: Blooming III, 3181 Absolute: Roundhouse Kick, 4684 Prime: Red Moon III, 2746 Chaos: Crimson Gust, 4036 Decapitating Dragon, 1545 Razorblade Corolla, 4177 Prime: Dragon Bite, 4687 Prime: Decapitation IV, 4689 Prime: Petal Swirl, 4682 Prime: Divider III, 4680 Prime: Blind Thrust IV, 1619 Backstab. 7.66 s, 648 296% damage, 84 582 %/s (made again on 2026-12-28, without Elvia skills, decision 0083).
 
 ## Differences
 
