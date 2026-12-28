@@ -582,7 +582,7 @@ def doubts(pieces, rest):
 def buffs_on(pieces, begins):
     """Buffs the player may have at the end of a route: those he starts with and those its pieces give, and of these
     the ones a later event may take away."""
-    on, off = {k[1] for k, _ in begins if k[0] == "buff"}, set()
+    on, off = {k[1] for k, _ in begins if k[0] == "buff"} | ALWAYS_UP, set()
     for h in (h for piece in pieces for h in hits(piece) if h["flags"] == 1 and h["frame"] >= piece.start):
         for given_now, number in given(h) if open_for(h["sets"], h["skill"]) else ():
             group = TABLES["buffs"][number]["group"] if given_now else number

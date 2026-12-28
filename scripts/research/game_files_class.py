@@ -752,7 +752,7 @@ def can_go(rest, n, state, plays):
         elif kind == 25:
             good = a == n
         elif kind in (30, 31):
-            good = (("buff", a) in state or has_forms(n)) == (kind == 30)
+            good = (("buff", a) in state or a in game_files_lib.ALWAYS_UP or has_forms(n)) == (kind == 30)
         else:
             good = kind in (18, 24, 27, 44, 75, 115, 116, 127, 128)
         if not good:

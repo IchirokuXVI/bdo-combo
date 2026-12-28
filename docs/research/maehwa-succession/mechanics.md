@@ -141,7 +141,7 @@ players, not tested by us.
 | Blooming 15 to 12 s, and with LMB after Decapitating Dragon; Blind Slash 8 to 7 s; Crimson Gust 15 to 9 s | official | S231, 2026 |
 | 4677 Carver and 4177 Dragon Bite have a second attack: 16 848 and 11 668%, app 11 230 and 3686% | files | [class-data-figures.md](../class-data-figures.md) |
 
-**In the app**: since 2026-12-28 a combo is made of the skills as they are with Red Blade on: Blooming does 30 632% and is over at frame 29, not 83. The four skills of the sheet can be used on cooldown for 30 to 47%. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+**In the app**: since 2026-12-28 a combo is made of the skills as they are with Red Blade on: Blooming does 30 632% and its last hit lands at frame 29, not 91. The best of the generator at 10 s gives 86 583 %/s against 77 311 (`computed`). The four skills of the sheet can be used on cooldown for 30 to 47%. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
 
 Still missing: the times of the five skills in Red Blade as the app needs them; they are in the client's files, to be read when it is built.
 
