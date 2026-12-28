@@ -119,7 +119,7 @@ players, not tested by us.
 
 **D**, Doll, S71, by name: Violation, Bloody Calamity, Imminent Doom, Midnight Stinger, Shadow Eruption, Shadow Ignition (1 hit), Turn-back Slash (last hit), Abyssal Flame, Darkness Released, Crow Flare, Ultimate: Shadow Eruption, Engulfing Shadow, Midnight Stinger, Claws of Darkness (last hit), Dark Flame with its Ultimate, Crow Flare, Midnight Stinger, Shadow Hellfire, Black Wave, Crow Flare, Midnight Stinger.
 
-**In the app**: a combo can be made; the strong skills count without their shard, 4014% or more too little each time. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+**In the app**: the strong skills count with their shard since 2026-12-28, but for 4603, whose shard has no figure. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
 
 Still missing: nothing that keeps it from being built.
 

@@ -100,7 +100,7 @@ players, not tested by us.
 | Heuklang's skills changed on 2026-03-12. A larger change of the class is only on the Global Lab so far | official; player | S231; video 4Top4onCIYc, 2026-12-24 |
 | A Korean guide of 2026-11-15 has no speech and no written combo | nothing found | video b9Fq4N_Zo64 |
 
-**In the app**: right, but for Heuklang's hits and the second attacks. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+**In the app**: right, but for the second attacks. Heuklang's hits count since 2026-12-28. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
 
 Still missing: how big one of Heuklang's hits is here. In Succession players count 4 to 5% of a combo.
 

@@ -89,7 +89,7 @@ because of a state. That is what most rows below come down to.
 
 ## What is missing, the most asked for first
 
-Counted from the table above: 27 specs, 71 mechanics. 6 are right today, 26 give a combo with a wrong figure, 39 cannot be counted.
+Counted on 2026-12-27, before plan 30 was built: 27 specs, 71 mechanics. 6 are right today, 26 give a combo with a wrong figure, 39 cannot be counted.
 The size is our own estimate from the figures on each class's page (`computed`), not a measurement.
 
 **Only data is missing.** No new part of the app is needed: the line of the tooltip or the helper's hits become a fixed part of the skill.
@@ -97,9 +97,8 @@ The size is our own estimate from the figures on each class's page (`computed`),
 | what | specs | size |
 |---|---|---|
 | second attacks that ask for a key more | Drakania A, Woosa S, Sorceress S, Nova A, Sage A, Nova S, Striker A, Striker S, Maehwa S, Corsair A, Tamer A, and others in [class-data-figures.md](class-data-figures.md) | a skill up to 2 to 3 times stronger |
-| helpers that attack with her | Nova S, Corsair A, Tamer A, Tamer S | 4% of a combo (Tamer S) up to 11 892% with one skill (Nova S) |
-| flowers, as a part of the skill that plants them | Woosa A | 20% of a combo |
-| shards that are always there | Sorceress S, Sorceress A, Mystic A, Striker S | 4263 to 31 821% each time |
+| helpers that attack with her | Tamer S. Nova S, Corsair A and Tamer A are built | 4% of a combo |
+| shards that are always there | Sorceress A, Striker S. Sorceress S and Mystic A are built | 4263 to 31 821% each time |
 | Go! of Shai, which has no figure at all | Shai | more than half of a combo |
 
 **A new part of the app is needed**, the most asked for first:

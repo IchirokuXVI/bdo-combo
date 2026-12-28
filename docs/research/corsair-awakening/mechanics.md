@@ -109,7 +109,7 @@ players, not tested by us.
 
 **D**, KIMO, S267, 2026-10-27, keys from one frame: F, Shift + E, S + LMB, S + Q, Shift + F then F held, (A, S or D + F), Shift + RMB, RMB, Shift + LMB, LMB, SPACE, Shift + Q, W + RMB, Shift + Z, RMB, Q.
 
-**In the app**: a combo can be made; the helpers count nothing, and Open Fire! less than half. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+**In the app**: the Cap'n and the Trio count since 2026-12-28; Open Fire! still counts less than half. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
 
 Still missing: whether calling the Duo again gives more shots (question 46). By S234 a call moves it, which speaks against it.
 
