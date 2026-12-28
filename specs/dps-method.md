@@ -568,6 +568,10 @@ A skill of kind `again` in `steps.json` right after itself, with no wait, is not
 second use begins from a start that has no way out into itself, so a third one waits. Berserker Succession, 5438 Prime: Tackling Rock:
 2 × (2096 + 2 × 5242) = 25 160%, the second 16.4 frames after the first.
 
+A skill can also begin at a later attack, without its first hits. The skill before decides that, not the combo: each way out in the data names the
+start it leads to, and the app plays the one the files give (`computed`): 4494 Upward Claw after 4507 Lightning of Earth is 2 x 6710 = 13 420% and
+not 19 520%; 4596 Turn-back Slash after 2735 Shadow Ignition is 2 x 4510 = 9020%, what the class sheet counts for its "Last Hit faster".
+
 ### What can start a combo
 
 [Decision 0079](decisions/0079-what-can-start-a-combo.md) (`proposed`). Each
