@@ -256,7 +256,7 @@ What a class builds up:
 | `versions` | `skill`, `what`, `why`, `source`, `tooltip` | as above | `tooltip` has every one of `percents` |
 | `versions` | `percents` or `by` | no | the damage of each attack in playing order (a start with fewer has the last ones), or a factor on each. Neither: the usual damage. The first version that fits counts, so one after a version that asks for something may ask for nothing: it is what the skill does without |
 | `versions` | `starts` | no | the starts of the skill that have it. Left out: every one |
-| `versions` | `crit`, `no_crit` | no | its own critical hit bonus, 0 to 1, in place of the skill's; `true`: never a critical hit |
+| `versions` | `crit`, `no_crit` | no | its own critical hit bonus, 0 to 1, in place of the skill's; `true`: never a critical hit. A version on cooldown needs one of the two when the tooltip takes a critical bonus away on cooldown |
 | `versions`, `added` | `takes` | no | state → how much of it is used up once a hit has landed |
 | `added` | `crit` | no | the critical hit bonus of those hits, in place of the skill's |
 | `forms` | `id`, `name`, `why` | yes | as for `states`; two or more, in the order `to_form` goes through them |

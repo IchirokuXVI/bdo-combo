@@ -44,6 +44,7 @@ a skill because of a state ([decision 0081](../../specs/decisions/0081-what-a-cl
 | Nova Awakening | Accel: 7 skills change to another version | yes, since 2026-12-28 | nothing | both versions' damage (S71) |
 |  | Star's Breath fills the bar | no | N3, only if Accel is not counted as always on | each skill's gain (S231). Two skills and Fuse Gravity bring back most of it |
 |  | All AP +40 of En Garde | partly | N6 | 30 s of 30 |
+|  | Lunge on cooldown | yes, since 2026-12-28 | nothing | 40% (S71) |
 | Sage Awakening | Overcharged | partly | the time of a step after Bolt | it changes no damage; one skill uses it up (S253) |
 |  | Bolt and two attacks on cooldown | yes, since 2026-12-28 | nothing | 60 and 70% (S71). The last attack of 6323 is one of two, never both |
 |  | Two buffs of the same kind | yes | nothing: the app counts the highest one (`ofSkills` in `dpsMethod.ts`) | S71 counts the highest too |
@@ -66,6 +67,7 @@ a skill because of a state ([decision 0081](../../specs/decisions/0081-what-a-cl
 |  | Prey Hunt | yes, since 2026-12-28 | nothing | the stronger version of four skills (files) |
 |  | Echo Spirit's extra hits | partly | N7 | hits known, its time not (question 34) |
 | Maegu Awakening | Spiritforging: another version after some skills | yes, since 2026-12-28 | nothing | factors of 5 skills (S71) |
+|  | Three skills on cooldown | yes, since 2026-12-28 | nothing | 50% (S71) |
 |  | Fleche after Torrent or Hazy Path | no | a third of the damage for that pair | S71; a fault that may be put right |
 | Striker Succession | Roaring Tiger and Savage Fang with shards | yes, since 2026-12-28 | nothing | Roaring Tiger x1.211 on all 3 hits, measured by the owner (2026-12-28); Savage Fang x1.3 on the first attacks (S71) |
 |  | Prey Hunt | yes, since 2026-12-28 | nothing | counted for two of three skills already |
@@ -81,11 +83,13 @@ a skill because of a state ([decision 0081](../../specs/decisions/0081-what-a-cl
 | Corsair Awakening | Helpers that attack once | yes, since 2026-12-28 | nothing | 3924 or 5264% (tooltips, S71) |
 |  | Cannoneer Duo | yes, since 2026-12-28 | nothing | 22 152% in about 25 s for one call |
 |  | Secret weapon, one kind at a time | no | N7, or an average | S267 |
+|  | Pirate's Life on cooldown, also in Succession | yes, since 2026-12-28 | nothing | 30% (S71) |
 | Tamer Awakening | The beast's resonance | yes | nothing | always the Dragon |
 |  | Heuklang attacks with her | yes, since 2026-12-28 | nothing: every hit of the tooltip counts | about 2.5% of a combo |
 |  | Echo twice | no | a test: the 32 302% are the lines of two beasts, not two uses | the files have no second use of it that is not one on cooldown |
 | Tamer Succession | Heuklang attacks with her | no | a test: how many of his hits land | 4.3% of a combo (S71); every hit of the tooltip would be 28% |
 |  | Upward Claw from its second attack | yes | nothing | after Lightning of Earth, as in combos A, B and C: 13 420% |
+|  | Jolt Wave on cooldown | yes, since 2026-12-28 | nothing | 55% (S71) |
 
 ## What is missing, the most asked for first
 
@@ -106,7 +110,7 @@ The size is our own estimate from the figures on each class's page (`computed`),
 | need | what the app must learn | specs | what is known | what is not |
 |---|---|---|---|---|
 | N7 | another version of a skill in a state | Striker A, Striker S, Wukong, Drakania S, Maehwa S, Corsair A | both versions. For Striker S, Wukong and Maehwa S the state can count as always on: then it is only data | nothing |
-| N4 | a use on cooldown | Ranger A, Maehwa S. Built: Ninja S, Musa S, Agent S, Sage A, Shai | shares of 30 to 100% from sheets, those of Musa from the owner; see [use-on-cooldown.md](damage/use-on-cooldown.md) | the client's files have no share |
+| N4 | a use on cooldown | Built: Ninja S, Musa S, Agent S, Sage A, Shai, Ranger A, Maehwa S, Maegu A, Nova A, Tamer S, both Corsairs | shares of 30 to 100% from sheets, those of Musa from the owner; see [use-on-cooldown.md](damage/use-on-cooldown.md) | the client's files have no share |
 | N1, N2 | something with a time on the ground or on the enemy, that a later skill uses | Corsair A. Built: Musa S, Dosa A, and Woosa S but for its storm clouds | what gives it, how long it stays, what it does | the size of a cloud's hit (question 42), a second call of the cannoneers (question 46) |
 | N3 | a counter that skills fill and use | Drakania S, Mystic S | who gives and who takes | how much each filler gives for Mystic S (question 48) |
 | N8 | forms with their own skills | built: Drakania A, Nova A, Seraph, Deadeye | everything | |

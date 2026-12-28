@@ -60,7 +60,10 @@ after those of the tooltip), so the server knows its damage and the client does 
 ## What is lost besides the damage
 
 A tooltip marks it line by line with "(Nullified during cooldown)": buffs, debuffs, recovery, crit bonus, extra attacks, and for
-Striker's Fallout the use of a Martial Spirit Shard. The app has to drop these too.
+Striker's Fallout the use of a Martial Spirit Shard. The app drops them too: buffs and extra attacks always, a critical bonus by the `crit` of the row in
+[`class-mechanics.json`](class-mechanics.json), which `research_data.py` asks for.
+
+**In the app** since 2026-12-28: every row above with a share of its own. Not the "at most" rows.
 
 ## No figure anywhere
 

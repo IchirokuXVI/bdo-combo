@@ -591,6 +591,9 @@ def class_states_problems(at, kinds, skills, tooltips):
             # A skill that needs a state for it (Serene Mind) has no way in of its own on cooldown, nor has one that always may (Bolt).
             if r.get('on_cooldown') == 'only' and not r.get('with') and not all(skills[str(n)].get('usable_on_cooldown') for n in numbers):
                 out.append(f'{w}: the game does not let it be used on cooldown')
+            lost = any(e.startswith('Critical Hit Rate') and 'Nullified during cooldown' in e for n in numbers for e in tooltips.get(str(n), {}).get('effects', []))
+            if kind == 'versions' and r.get('on_cooldown') == 'only' and lost and 'crit' not in r and not r.get('no_crit'):
+                out.append(f'{w}: its tooltip takes a critical bonus away on cooldown: say in crit what is left')
     for g in kinds.get('groups', []):
         if set(g) != {'states', 'most', 'why'} or type(g['most']) is not int or not 0 < g['most'] < len(g['states']) or set(g['states']) - set(states):
             out.append(f"{at}: group {g.get('states')}: needs states of the class, why, and most, below their number")

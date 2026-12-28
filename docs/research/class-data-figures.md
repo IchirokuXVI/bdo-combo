@@ -64,7 +64,7 @@ Spirit), 1926 and 2555 of Tamer Awakening (a line for each beast), 9618 Tusita's
 | a mechanic of the class decides which line counts, and the app follows it since 2026-12-28 | 6900, 6917, 6980, 6904, 6908, 6981 (ions); 5404, 5406, 5408 (Martial Spirit, Mystic Succession); 2802, 2790 (the same, Awakening); 1796 (shard, the plain line) |
 | the tooltip writes one line for several attacks, "Attacks 1 and 2" | 4220 Prime: Sword of Judgment: 2 x 4219 + 2 x 9715 = 27 868% |
 | two attacks in the files where the tooltip and the sheet have one | 7048 Legacy, only when it is entered from the two-spear stance (frames 9 and 14 of `LeftRightSpear`); 5119% otherwise |
-| "max N hits" | 5432, 5904, 5208, 7630, 7608, 7696, 7712, 9150, 7967, 4999, 6309, 6333, 1755, 1768, 1810, 2869, 2394, 7340, 7365, 7388 |
+| "max N hits": the app counts every one of the N. 7712: 2 x 4949 + 6 x 3713 + 2 x 4949 = 42 074% | 5432, 5904, 5208, 7630, 7608, 7696, 7712, 9150, 7967, 4999, 6309, 6333, 1755, 1768, 1810, 2869, 2394, 7340, 7365, 7388 |
 
 ## Not explained yet, found by the same scan
 

@@ -673,6 +673,8 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/nova-awakenin
 
 **At the start**: in Accel, as an option of the combo that can be turned off.
 
+**On cooldown**: 5913 Lunge may be used for 40% of its damage, by the sheet (S71).
+
 **Needs**: N6, N8, N11, N12, N13.
 
 **Check**, combo A, all in Accel. Remise 5 x 7407 = 37 035% where the app has 22 221%: the sum goes from 144 827% to 159 641%, 10% more, before the AP +40.
@@ -909,6 +911,8 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/maegu-awakeni
 
 **At the start**: not Spiritforged.
 
+**On cooldown**: 7347, 7353 and 7365 may be used for 50% of their damage, by the sheet (S71). A Spiritforged one is that share of the Spiritforged damage: the state is kept through skills on cooldown (S232, a player).
+
 **Needs**: N7, N11, N12.
 
 **Check**, by the sheet's factor: Encore 5 x 2972 = 14 860% plain, 18 575% Spiritforged.
@@ -1045,6 +1049,8 @@ With the secret weapon (6700) each does 25 or 30% more, but for one time in four
 
 **At the start**: no helper.
 
+**On cooldown**: 6704 Pirate's Life For Me may be used for 30% of its damage, by the sheet (S71), here and in Succession.
+
 **Needs**: N1 for the time of the Duo, N5 for its shots, N7 for the secret weapon, N11.
 
 **Check**: 6703, a Patraca, adds 2 x 1962 = 3924%; 6692 adds 2 x 2632 = 5264%; 6695 adds 4 x 1846 = 7384% for the Duo, all of whose shots are 12 x 1846 = 22 152%.
@@ -1158,6 +1164,8 @@ short, so that is far too much. Until a test says how many land, he is left out:
 **Data to add**: his hits for each skill, once it is known how many land.
 
 **At the start**: Heuklang is out.
+
+**On cooldown**: 4505 Jolt Wave may be used for 55% of its damage, by the sheet (S71).
 
 **Needs**: N11. Upward Claw (4494) begins at its second attack after 4507 and 4779, as the files have it: 13 420%.
 

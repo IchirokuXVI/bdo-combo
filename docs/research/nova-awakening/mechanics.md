@@ -114,7 +114,7 @@ players, not tested by us.
 | 5894 Comet and 5913 Lunge make 5880 Break Orbit ready again | official | S231, 2025-12-11 |
 | 5901 Remise plain has a second set of attacks: 24 508% where the app has 12 254% | files; sheet | [class-data-figures.md](../class-data-figures.md) |
 
-**In the app**: since 2026-12-28 no combo mixes Accel and plain versions. The best of the generator at 10 s is all in Accel, as those of the players: 98 858 %/s, against 98 580 for the one before, which mixed them. The search keeps only its best combos at each step, so leaving some out can also lead it to a better one (`computed`). The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+**In the app**: since 2026-12-28 no combo mixes Accel and plain versions. The best of the generator at 10 s is all in Accel, as those of the players: 98 858 %/s, against 98 580 for the one before, which mixed them. The search keeps only its best combos at each step, so leaving some out can also lead it to a better one (`computed`). Lunge can be used on cooldown, for 40%: the best loop of 14 s at most gives 100 779 %/s against 100 229, and no combo of 10 s gains (`computed`). The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
 
 Still missing: nothing that keeps it from being built.
 
