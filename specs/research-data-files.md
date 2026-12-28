@@ -254,7 +254,13 @@ What a class builds up:
 | `versions` | `crit`, `no_crit` | no | its own critical hit bonus, 0 to 1, in place of the skill's; `true`: never a critical hit |
 | `versions`, `added` | `takes` | no | state → how much of it is used up once a hit has landed |
 | `added` | `crit` | no | the critical hit bonus of those hits, in place of the skill's |
-| `gives`, `versions`, `added` | `with` | no | state → the least there must be of it |
+| `forms` | `id`, `name`, `why` | yes | as for `states`; two or more, in the order `to_form` goes through them |
+| `forms` | `start` | no | `true`: every combo starts in it |
+| `in_form` | `forms`, `skills` | yes | the skills that come out only in one of these forms |
+| `to_form` | `skills`, `form` | `skills` | the skills that lead into the form; `form` left out: into the next one of the list |
+| `shortens` | `skill`, `of`, `seconds`, `why` | yes | the cooldowns that a use of `skill` ends sooner, and by how much |
+| `shortens` | `right_after` | no | `true`: only that of the skill it comes straight after |
+| `gives`, `versions`, `added` | `with` | no | state → the least there must be of it; or a form → 1 |
 | `gives`, `versions`, `added` | `without` | no | states of which none may be up |
 | `gives`, `versions`, `added` | `on_cooldown` | no | `only`: when the skill is used on cooldown. `either`: then too, and nobody waits for the cooldown. Left out: only off cooldown |
 
@@ -815,12 +821,13 @@ Head: `checked`, `region`, `patch`. `steps`: a list of entries with `spec`,
 | `kind` | value | meaning |
 |---|---|---|
 | `move` | `played_as`, if it differs; `repeats`, if it attacks | a movement skill with no damage that is a step, with its time and its ways in and out. `played_as`: the skill number its pieces use (4976 of Kunoichi Succession plays 920). `repeats`: the skill whose attacks it does once more (Blink, 9966 of Agent Awakening: 9164) |
+| `never_up` | `buff` | the class file is read as if this buff were never on: no way in and no piece that asks for it. Deadeye is read with Regular Ammo |
 | `begins` | `begins` | `moving` or `after`, over what the script read |
 | `needs` | `of` | one of these skills must have been used before |
 | `not_in` | `styles` | styles that never use it: `low-apm` |
 | `again` | none | used a second time right after itself it does its full damage, and only the use after that is one on cooldown. The skill then has a way out into itself, to a start of its own that has none |
 
-`game_files_class.py` reads the `move` and `again` entries, `game_skills_build.py` the
+`game_files_class.py` reads the `move`, `again` and `never_up` entries, `game_skills_build.py` the
 others. `research_data.py` checks the shape and that each skill has a start.
 
 ## overrides.json

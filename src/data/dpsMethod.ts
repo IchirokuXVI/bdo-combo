@@ -352,6 +352,7 @@ export type BreakKind =
   | 'wait'
   | 'last'
   | 'cooldown'
+  | 'form'
 
 export type ComboBreak = {
   /** The step, counted from 1. At a loop's restart: the first step. */
@@ -362,6 +363,8 @@ export type ComboBreak = {
   before?: string
   /** Seconds until it is ready, for `cooldown`. */
   ready?: number
+  /** The name of the form it needs, for `form`: at a loop's restart, the one the loop must end in. */
+  form?: string
 }
 
 /**
@@ -1242,6 +1245,8 @@ export function rulesOf(
       start = prev.start + toSeconds(use, prev.speed) + wait
       from = use.into
     }
+    const form = states && upAfter && states.refused(skill, upAfter(use, start, wait > EPSILON))
+    if (form) return { broken: { kind: 'form', skill, form } }
     const cooldown = cooldownOf(skill)
     const last = lastUse.get(keyOf(skill))
     if (last !== undefined && cooldown !== undefined) {
@@ -1429,6 +1434,11 @@ function score(
       const up = upAt(started, start)
       if (again) up.add(ON_COOLDOWN)
       else lastUse.set(key, start)
+      const direct = wait > EPSILON || !prev ? undefined : sequence[prev.i].skill
+      for (const [skill, seconds] of states?.shortens(sequence[i].skill, direct) ?? []) {
+        const used = lastUse.get(keyOf(skill))
+        if (used !== undefined) lastUse.set(keyOf(skill), used - seconds)
+      }
       // One that does as much on cooldown need not be ready again in the next pass of a loop.
       const free = again || states?.onCooldown(sequence[i].skill, up) === 'either'
       if (!free && !firstUse.has(key)) firstUse.set(key, start)
@@ -1462,6 +1472,15 @@ function score(
       return { problem, structural: true, wait: 0 }
     }
     const end = last.start + toSeconds(use, last.speed) + least
+    if (states) {
+      const ended = new Map(started)
+      apply(ended, last, use)
+      const form = states.notClosed(ended.keys())
+      if (form) {
+        const problem: ComboBreak = { step: first.i + 1, kind: 'form', skill: firstStep.skill, form }
+        return { problem, structural: true, wait: 0 }
+      }
+    }
     let needed = 0
     let late: string | undefined
     for (const [key, used] of lastUse) {

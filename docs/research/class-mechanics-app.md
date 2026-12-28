@@ -24,7 +24,7 @@ a skill because of a state ([decision 0081](../../specs/decisions/0081-what-a-cl
 | Agent Succession | Hexround: 15 hits, 30 with the class buff | yes, since 2026-12-28 | nothing | 27 270% or 54 540% (owner) |
 |  | Piercing or Explosive Round | partly | N10 | Piercing adds nothing beside Death Ring (computed); Explosive is +10% on 7985 and 7984 |
 |  | Mozambique Drill again on cooldown | yes, since 2026-12-28 | nothing | 11 167% (S71) |
-| Drakania Awakening | two forms with their own skills | no | N8, N12, N13 | each skill's form and what switches it (files), confirmed by every guide |
+| Drakania Awakening | two forms with their own skills | yes, since 2026-12-28 | nothing | each skill's form and what switches it (files), confirmed by every guide |
 |  | second attack of 7013 and 7035 | yes, since 2026-12-28 | nothing | F held or pressed; 29 328% and 17 148% |
 |  | 6992 entered at its third attack | yes | nothing | after 7017, 7019, 7009 and 7045, and at its fourth after 6999, 7002 and 7014, as the files have it. No known combo uses it |
 | Berserker Succession | Bestial Rage | yes | nothing, when it counts as always on | given again every 13 to 20 s |
@@ -41,7 +41,7 @@ a skill because of a state ([decision 0081](../../specs/decisions/0081-what-a-cl
 |  | Extra flowers of 7692 | yes, since 2026-12-28 | nothing | 1537% x4 more with 4 skills off cooldown |
 |  | Second use of 7687 within 10 s | no | N7 | 3114% x2 |
 |  | Flowers planted before the pull | no | nothing: they count once | leave out of a loop |
-| Nova Awakening | Accel: 7 skills change to another version | no | N8, N12, N13 | both versions' damage (S71) |
+| Nova Awakening | Accel: 7 skills change to another version | yes, since 2026-12-28 | nothing | both versions' damage (S71) |
 |  | Star's Breath fills the bar | no | N3, only if Accel is not counted as always on | each skill's gain (S231). Two skills and Fuse Gravity bring back most of it |
 |  | All AP +40 of En Garde | partly | N6 | 30 s of 30 |
 | Sage Awakening | Overcharged | partly | the time of a step after Bolt | it changes no damage; one skill uses it up (S253) |
@@ -53,8 +53,8 @@ a skill because of a state ([decision 0081](../../specs/decisions/0081-what-a-cl
 | Mystic Awakening | Shards: 2802, 2790 and 2786 | yes, since 2026-12-28 | nothing | always there in a normal rotation |
 |  | Crouching Wolf needs 3 shards for its speed buff | no | N2, N3, or count it as always so | 30 s, once in each pass (S232, S255, S256) |
 |  | Four skills stronger with 3 shards | no | N2 | amount not known; not in any combo read |
-| Deadeye | Two ammunitions | no | N8, N12 | each skill's two lines (S71, S231) |
-|  | Switch 'N Load makes the last skill ready again | no | N19 | which seven skills, and that it must come straight after |
+| Deadeye | Two ammunitions | yes, since 2026-12-28 | nothing | each skill's two lines (S71, S231) |
+|  | Switch 'N Load makes the last skill ready again | yes, since 2026-12-28 | nothing | which seven skills, and that it must come straight after |
 | Ranger Awakening | The seed of Regeneration | yes | nothing | counted with the skill, as players do |
 |  | Breezy Blade and two others on cooldown | no | N4 | 80% for one, "no loss" for two (S71) |
 | Shai | One-Two-Three again before its cooldown ends | no | N4, with a share of 100% for Go! | three in a row at full damage (S71, S258) |

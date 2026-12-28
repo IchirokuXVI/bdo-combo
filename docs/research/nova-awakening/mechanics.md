@@ -17,7 +17,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | what it changes | All AP +40, Casting Speed +15%, and 7 skills become their Accel version: Break Orbit, Twisted Orbit, Remise, Fleche, Swooping Ring, Star's Ring, Star's Call |
 | used up or runs out | runs out |
 | when it does not work | Star's Breath is not full (the client asks for 1000 of the class counter), or En Garde is on cooldown |
-| what the app does today | not checked: the app lets an Accel skill be used at any time, and the AP is an effect of En Garde itself |
+| what the app does | since 2026-12-28 a combo has either the Accel skills or their plain versions. The AP is still an effect of En Garde itself |
 | source of each value | tooltip of 5908; buff 18316 in group 2180; `sub resource(4,1000,0)` of 5908 |
 
 ### Stars
@@ -114,7 +114,7 @@ players, not tested by us.
 | 5894 Comet and 5913 Lunge make 5880 Break Orbit ready again | official | S231, 2025-12-11 |
 | 5901 Remise plain has a second set of attacks: 24 508% where the app has 12 254% | files; sheet | [class-data-figures.md](../class-data-figures.md) |
 
-**In the app**: it mixes Accel and plain versions in one combo, which nobody can play. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+**In the app**: since 2026-12-28 no combo mixes Accel and plain versions. The best of the generator at 10 s is all in Accel, as those of the players: 98 858 %/s, against 98 580 for the one before, which mixed them. The search keeps only its best combos at each step, so leaving some out can also lead it to a better one (`computed`). The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
 
 Still missing: nothing that keeps it from being built.
 

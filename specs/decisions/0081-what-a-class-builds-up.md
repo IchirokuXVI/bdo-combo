@@ -17,8 +17,10 @@ the engine must do.
 ## Decision
 
 1. The values are in `class-mechanics.json`
-   ([decision 0080](0080-a-file-for-what-a-class-adds.md)), in three more lists
-   for a class and spec: **states**, **gives** and **versions**.
+   ([decision 0080](0080-a-file-for-what-a-class-adds.md)), in more lists
+   for a class and spec: **states**, **gives** and **versions**; **forms** with
+   what each skill asks of them and does to them; and what **shortens** a
+   cooldown.
 2. A **state** has a name, how long it lasts (or no end), the most there can be
    of it, and how much there is at the first step of a combo. A counter is a
    state of which there can be more than one.
@@ -37,13 +39,24 @@ the engine must do.
 7. **The search** keeps two combos apart when their states differ, and counts a
    state that is up for the damage it will add once it is used, so that a combo
    is not dropped while it builds one up.
-8. Where a class has no such list, nothing is worked out and every figure is the
+8. A **form** is one of a list of which exactly one is on: Hexeblood or
+   Dragonblood, Accel or not, the kind of ammunition. Nobody has to say which one
+   a combo starts in: any that lets all its skills come out, unless the class
+   always starts in one. A skill that cannot come out in the form that is on
+   breaks the combo: "Sundering Roar needs Hexeblood". A loop must end in the
+   form it starts in.
+9. A skill can **shorten** the cooldown of others by some seconds, for one of
+   them only when it comes straight after it.
+10. Where a class has no such list, nothing is worked out and every figure is the
    same as before.
 
 ## Alternatives considered
 
 - Code for each class: 50 class specs, and every patch would change code.
 - A state as a buff with a time only: it cannot be used up, nor counted.
+- A form that the user picks before the combo: one more setting, and wrong as
+  soon as a combo changes form. Where a pick matters beyond the combo, it is
+  still to be drawn (need N10).
 - A version of a skill as a skill of its own: the user would have to choose
   between two entries of the same skill, and a saved combo would hold a number
   that no skill has.

@@ -20,6 +20,21 @@
       "source": "game files: BT_ARO_SKILL_TELEPORTATION_SA_SUS_ATT, client 3561"
     },
     {
+      "spec": "deadeye-ascension",
+      "skill": 8990,
+      "kind": "move",
+      "why": "Switch 'N Load does no damage. It swaps the ammunition, and straight after seven skills it makes that skill ready again.",
+      "source": "tooltip of 8989; game files, the pieces named _Reloaded, client 3561"
+    },
+    {
+      "spec": "deadeye-ascension",
+      "skill": 8990,
+      "kind": "never_up",
+      "buff": 12801,
+      "why": "The attacks and times are those of Regular Ammo. What Marni Rounds change is in damage/class-mechanics.json.",
+      "source": "game files: buff 12801, client 3561"
+    },
+    {
       "spec": "woosa-succession",
       "skill": 7585,
       "kind": "move",

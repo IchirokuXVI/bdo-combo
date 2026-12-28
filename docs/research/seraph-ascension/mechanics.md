@@ -17,7 +17,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | what it changes | each form opens its own skills, "Sacra:" and "Purga:". In Sacramentum the normal skills still work, with their normal damage (the owner). No buff that stacks was found for either form: buffs 4568 and 4558 only mark the form, and the tooltips of 9769 and 9796 name only the skills and Black Spirit's Rage. The attack speed that stacks is Unshakable Will, below, which needs no form. For Purgatum the owner was not asked; combo B uses normal skills in it |
 | used up or runs out | runs out, or ends on a mount or with another weapon; one ends the other |
 | when it does not work | without 100% Black Spirit's Rage. Sacra: and Purga: skills never go together: Purgatum closes the Sacramentum skills (tooltip of 9796) |
-| what the app does today | the skills of the three forms are all open at the same time, so our combos mix Sacra: with Purga: |
+| what the app does | since 2026-12-28 a combo has the skills of one form only. Best of the generator at 10 s: 101 188 %/s, in Sacramentum; the one before, 106 818 %/s, mixed the forms (`computed`) |
 | source of each value | tooltips of 9769 and 9796; the owner, from the game, 2026-12-26; buffs 4568 (group 2410) and 4558 (group 2409) |
 
 ### Unshakable Will

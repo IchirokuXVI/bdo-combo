@@ -419,6 +419,8 @@ export function breakText(broken: ComboBreak, nameOf: (code: string) => string):
       return `${name} cannot be the last skill`
     case 'cooldown':
       return `${name}: ready in ${(broken.ready ?? 0).toFixed(1)} s`
+    case 'form':
+      return `${name} needs ${broken.form ?? ''}`
   }
 }
 

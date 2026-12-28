@@ -219,6 +219,7 @@ step, in this order; steps with no time are skipped, as above.
 | Exit | the skill before has no time before this one: no `times` entry for the pair and no `frames` | "Red Rain cannot follow Decapitation" |
 | After a wait | the skill before has neither `whole` nor `frames`, so it cannot play in full | "Cannot wait after Heart Aiming" |
 | Last skill | the last skill has no time when nothing follows it: no `whole`, `end` or `frames` | "Heart Aiming cannot be the last skill" |
+| Form | the class is in a form in which the skill does not come out ("What a class builds up") | "Sundering Roar IV needs Hexeblood" |
 | Cooldown | the skill, or the skill it is a part of, started less than its cooldown ago | "Shadow Slash: ready in 1.4 s" |
 
 - The first step that fails is the break. That step and every step after it
@@ -566,6 +567,23 @@ Worked example, Tamer Awakening, 1921 Allround Spinner: 6 × 5309 = 31 854, and
 Worked example, Kunoichi Succession, `4660 4640 4643 4664 4661 4659 4662 4664` (`computed`, `src/data/classStates.test.ts`): each 4664 Wheel of
 Wrath is used with Ghost, Soul and Spirit up, so it does 2 x 4032 + 2 x 10 478 = 29 020% in place of 13 472%: 87 732 with crits and buffs. The second starts at 4.18 s,
 3.03 s after the first, on cooldown. In all 391 302 in 5.78 s.
+
+**Forms** (decision 0081, point 8; the lists `forms`, `in_form` and `to_form`). Exactly one form is on at each step.
+
+| what | rule |
+|---|---|
+| at the first step | every form is possible, or only the one with `start` |
+| a skill in `in_form` | comes out only in those forms. When none of the possible ones is among them the combo breaks there: "Sundering Roar IV needs Hexeblood". Else the others are ruled out, from the first step on |
+| a skill in `to_form` | leads into that form from any other, once it is used; with no form named, into the next of the list |
+| the next pass of a loop | the form after the last skill must be the one the pass starts in. Else the loop has a problem: its first skill "needs" that form |
+| a condition (`with`) | can name a form, with 1 |
+
+Worked example, Drakania Awakening (`src/data/classStates.test.ts`): 7024 Tip of the Scale is a Dragonblood skill, so 7013 Sundering Roar right after it
+is refused; after 7024, 7036 and 7019 Extinction, which leads into Hexeblood, it comes out.
+
+**Cooldowns another skill ends** (point 9; the list `shortens`). A use of the skill moves the last use of each of the others back by the seconds given. With
+`right_after`, only of the skill just before it, with no wait between. Deadeye: `8953 8990 8953` has no break, though 8953 Bulletstorm has a cooldown of 7 s
+and is used again after 2.99 s; `8953 8961 8990 8953` breaks. 8990 also swaps the ammunition, so the second Bulletstorm does 90.81% of the first.
 
 ### Both ways of a skill
 

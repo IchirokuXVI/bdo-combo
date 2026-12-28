@@ -19,7 +19,7 @@ type Sourced = {
  * off cooldown.
  */
 export type Asks = {
-  /** States, each with the least there must be of it. */
+  /** States, each with the least there must be of it; or a form that is on, with 1. */
   with?: Readonly<Record<string, number>>
   /** States of which none may be up. */
   without?: readonly string[]
@@ -43,6 +43,36 @@ export type StateData = {
   class_buff?: boolean
   /** A wait ends it. */
   wait_ends?: boolean
+}
+
+/**
+ * One of the forms of a class, of which exactly one is on: Hexeblood and Dragonblood, two kinds of ammunition.
+ * A combo starts in the one its skills ask for, or in the one with `start`.
+ */
+export type FormData = {
+  id: string
+  /** For a user to read: "Dragonblood". */
+  name: string
+  why: string
+  /** Every combo starts in it. */
+  start?: true
+}
+
+/** Skills that only come out in one of these forms. */
+export type InForm = { forms: readonly string[]; skills: readonly number[] }
+
+/** Skills that lead into a form from any other. `form` left out: into the next one of the list. */
+export type ToForm = { form?: string; skills: readonly number[] }
+
+/** A skill that brings the end of other skills' cooldowns nearer. */
+export type Shortens = {
+  skill: number
+  of: readonly number[]
+  seconds: number
+  /** Only for the skill it comes straight after. */
+  right_after?: true
+  why: string
+  source?: string
 }
 
 /** Skills that give a state, when they are used or once a hit has landed. */
@@ -96,6 +126,10 @@ export type ClassMechanics = {
   states?: readonly StateData[]
   gives?: readonly GiveData[]
   versions?: readonly Version[]
+  forms?: readonly FormData[]
+  in_form?: readonly InForm[]
+  to_form?: readonly ToForm[]
+  shortens?: readonly Shortens[]
 }
 
 // docs/research/damage/class-mechanics.json

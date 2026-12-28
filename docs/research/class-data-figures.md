@@ -87,7 +87,5 @@ Looked up in the action files and Frame Atlas on 2026-12-27. 6329 (Sage) and 970
 
 | spec | what |
 |---|---|
-| Seraph | our best combo mixes the skills of its forms |
-| Nova Awakening | it mixes plain and Accel versions |
 | Wukong | it mixes rank III and final versions |
 | Witch Succession | the combos of the page use 4963, the number of the Wizard; the Witch's is 4964 |

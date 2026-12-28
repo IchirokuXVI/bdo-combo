@@ -26,6 +26,66 @@
     {"skill": 6701, "what": "Scallywag Trio", "percent": 2632, "hits": 2, "tooltip": 6715, "why": "The Scallywag Trio comes with this skill, attacks once and leaves."}
    ]
   },
+  "deadeye-ascension": {
+   "forms": [
+    {"id": "regular", "name": "Regular Ammo", "start": true, "why": "A combo starts with Regular Ammo loaded: it does the most on one enemy."},
+    {"id": "marni", "name": "Marni Rounds", "why": "Switch 'N Load puts them in, and takes them out again."}
+   ],
+   "to_form": [
+    {"skills": [8990]}
+   ],
+   "shortens": [
+    {"skill": 8990, "of": [8953, 8968, 8945, 9051, 9054, 9055], "seconds": 10, "right_after": true, "why": "Straight after one of these skills Switch 'N Load makes it ready again."},
+    {"skill": 8990, "of": [8931], "seconds": 20, "right_after": true, "why": "Straight after Sunset Piercer Switch 'N Load makes it ready again."}
+   ],
+   "versions": [
+    {"skill": 8911, "what": "Marni Rounds", "with": {"marni": 1}, "by": 0.5, "tooltip": 8911, "why": "With Marni Rounds loaded it does the damage of the tooltip's list for them. Counted as a share of its damage with Regular Ammo, on one enemy."},
+    {"skill": 8915, "what": "Marni Rounds", "with": {"marni": 1}, "by": 0.8809, "tooltip": 8915, "why": "With Marni Rounds loaded it does the damage of the tooltip's list for them. Counted as a share of its damage with Regular Ammo, on one enemy."},
+    {"skill": 8922, "what": "Marni Rounds", "with": {"marni": 1}, "by": 1.0866, "tooltip": 8922, "why": "With Marni Rounds loaded it does the damage of the tooltip's list for them. Counted as a share of its damage with Regular Ammo, on one enemy."},
+    {"skill": 8927, "what": "Marni Rounds", "with": {"marni": 1}, "by": 0.8899, "tooltip": 8927, "why": "With Marni Rounds loaded it does the damage of the tooltip's list for them. Counted as a share of its damage with Regular Ammo, on one enemy."},
+    {"skill": 8931, "what": "Marni Rounds", "with": {"marni": 1}, "by": 0.9075, "tooltip": 8931, "why": "With Marni Rounds loaded it does the damage of the tooltip's list for them. Counted as a share of its damage with Regular Ammo, on one enemy."},
+    {"skill": 8933, "what": "Marni Rounds", "with": {"marni": 1}, "by": 0.9229, "tooltip": 8933, "why": "With Marni Rounds loaded it does the damage of the tooltip's list for them. Counted as a share of its damage with Regular Ammo, on one enemy."},
+    {"skill": 8937, "what": "Marni Rounds", "with": {"marni": 1}, "by": 0.9102, "tooltip": 8937, "why": "With Marni Rounds loaded it does the damage of the tooltip's list for them. Counted as a share of its damage with Regular Ammo, on one enemy."},
+    {"skill": 8941, "what": "Marni Rounds", "with": {"marni": 1}, "by": 0.9067, "tooltip": 8941, "why": "With Marni Rounds loaded it does 6902% x4, in place of 5075% x6 with Regular Ammo. Counted as that share, on one enemy.", "source": "https://docs.google.com/spreadsheets/d/1U5QqG_3qP_9v9yb4hdPayKf_ZQDiGlaEryyK89DNiXU/edit, by Ucazean and Truth758, read 2026-12-25"},
+    {"skill": 8945, "what": "Marni Rounds", "with": {"marni": 1}, "by": 0.9001, "tooltip": 8945, "why": "With Marni Rounds loaded it does the damage of the tooltip's list for them. Counted as a share of its damage with Regular Ammo, on one enemy."},
+    {"skill": 8949, "what": "Marni Rounds", "with": {"marni": 1}, "by": 1.5116, "tooltip": 8949, "why": "With Marni Rounds loaded it does the damage of the tooltip's list for them. Counted as a share of its damage with Regular Ammo, on one enemy."},
+    {"skill": 8953, "what": "Marni Rounds", "with": {"marni": 1}, "by": 0.9081, "tooltip": 8953, "why": "With Marni Rounds loaded it does the damage of the tooltip's list for them. Counted as a share of its damage with Regular Ammo, on one enemy."},
+    {"skill": 8957, "what": "Marni Rounds", "with": {"marni": 1}, "by": 0.7899, "tooltip": 8957, "why": "With Marni Rounds loaded it does the damage of the tooltip's list for them. Counted as a share of its damage with Regular Ammo, on one enemy."},
+    {"skill": 8961, "what": "Marni Rounds", "with": {"marni": 1}, "by": 0.4924, "tooltip": 8961, "why": "With Marni Rounds loaded it does the damage of the tooltip's list for them. Counted as a share of its damage with Regular Ammo, on one enemy."},
+    {"skill": 8964, "what": "Marni Rounds", "with": {"marni": 1}, "by": 1.5002, "tooltip": 8964, "why": "With Marni Rounds loaded it does the damage of the tooltip's list for them. Counted as a share of its damage with Regular Ammo, on one enemy."},
+    {"skill": 8968, "what": "Marni Rounds", "with": {"marni": 1}, "by": 0.9, "tooltip": 8968, "why": "With Marni Rounds loaded it does the damage of the tooltip's list for them. Counted as a share of its damage with Regular Ammo, on one enemy."},
+    {"skill": 8995, "what": "Marni Rounds", "with": {"marni": 1}, "by": 1.1223, "tooltip": 8995, "why": "With Marni Rounds loaded it does the damage of the tooltip's list for them. Counted as a share of its damage with Regular Ammo, on one enemy."},
+    {"skill": 9000, "what": "Marni Rounds", "with": {"marni": 1}, "by": 0.9001, "tooltip": 9000, "why": "With Marni Rounds loaded it does the damage of the tooltip's list for them. Counted as a share of its damage with Regular Ammo, on one enemy."},
+    {"skill": 9005, "what": "Marni Rounds", "with": {"marni": 1}, "by": 1.0605, "tooltip": 9005, "why": "With Marni Rounds loaded it does the damage of the tooltip's list for them. Counted as a share of its damage with Regular Ammo, on one enemy."},
+    {"skill": 9010, "what": "Marni Rounds", "with": {"marni": 1}, "by": 0.9067, "tooltip": 9010, "why": "With Marni Rounds loaded it does the damage of the tooltip's list for them. Counted as a share of its damage with Regular Ammo, on one enemy."},
+    {"skill": 9015, "what": "Marni Rounds", "with": {"marni": 1}, "by": 1.1429, "tooltip": 9015, "why": "With Marni Rounds loaded it does the damage of the tooltip's list for them. Counted as a share of its damage with Regular Ammo, on one enemy."},
+    {"skill": 9020, "what": "Marni Rounds", "with": {"marni": 1}, "by": 0.89, "tooltip": 9020, "why": "With Marni Rounds loaded it does the damage of the tooltip's list for them. Counted as a share of its damage with Regular Ammo, on one enemy."},
+    {"skill": 9042, "what": "Marni Rounds", "with": {"marni": 1}, "by": 1.0812, "tooltip": 9042, "why": "With Marni Rounds loaded it does the damage of the tooltip's list for them. Counted as a share of its damage with Regular Ammo, on one enemy."},
+    {"skill": 9048, "what": "Marni Rounds", "with": {"marni": 1}, "by": 1.1449, "tooltip": 9048, "why": "With Marni Rounds loaded it does the damage of the tooltip's list for them. Counted as a share of its damage with Regular Ammo, on one enemy."},
+    {"skill": 9050, "what": "Marni Rounds", "with": {"marni": 1}, "by": 0.882, "tooltip": 9050, "why": "With Marni Rounds loaded it does the damage of the tooltip's list for them. Counted as a share of its damage with Regular Ammo, on one enemy."},
+    {"skill": 9051, "what": "Marni Rounds", "with": {"marni": 1}, "by": 0.8899, "tooltip": 9051, "why": "With Marni Rounds loaded it does the damage of the tooltip's list for them. Counted as a share of its damage with Regular Ammo, on one enemy."},
+    {"skill": 9052, "what": "Marni Rounds", "with": {"marni": 1}, "by": 1.6463, "tooltip": 9052, "why": "With Marni Rounds loaded it does the damage of the tooltip's list for them. Counted as a share of its damage with Regular Ammo, on one enemy."},
+    {"skill": 9053, "what": "Marni Rounds", "with": {"marni": 1}, "by": 1.7002, "tooltip": 9053, "why": "With Marni Rounds loaded it does the damage of the tooltip's list for them. Counted as a share of its damage with Regular Ammo, on one enemy."},
+    {"skill": 9054, "what": "Marni Rounds", "with": {"marni": 1}, "by": 0.8712, "tooltip": 9054, "why": "With Marni Rounds loaded it does the damage of the tooltip's list for them. Counted as a share of its damage with Regular Ammo, on one enemy."},
+    {"skill": 9055, "what": "Marni Rounds", "with": {"marni": 1}, "by": 0.8811, "tooltip": 9055, "why": "With Marni Rounds loaded it does the damage of the tooltip's list for them. Counted as a share of its damage with Regular Ammo, on one enemy."},
+    {"skill": 9056, "what": "Marni Rounds", "with": {"marni": 1}, "by": 0.8801, "tooltip": 9056, "why": "With Marni Rounds loaded it does the damage of the tooltip's list for them. Counted as a share of its damage with Regular Ammo, on one enemy."}
+   ]
+  },
+  "drakania-awakening": {
+   "forms": [
+    {"id": "hexeblood", "name": "Hexeblood", "why": "Tectonic Slam, Storm Maul, Extinction and Flow: Obliterate lead into it, and Legacy goes to the other form."},
+    {"id": "dragonblood", "name": "Dragonblood", "why": "Doombringer, Tectonic Slam and Aerial Burst lead into it, and Legacy goes to the other form."}
+   ],
+   "in_form": [
+    {"forms": ["hexeblood"], "skills": [6992, 6996, 6999, 7002, 7008, 7013, 7014]},
+    {"forms": ["dragonblood"], "skills": [7024, 7028, 7031, 7034, 7035, 7040, 7041]}
+   ],
+   "to_form": [
+    {"form": "hexeblood", "skills": [7009, 7017, 7019, 7063]},
+    {"form": "dragonblood", "skills": [7020, 7036, 7042]},
+    {"skills": [7048]}
+   ]
+  },
   "kunoichi-succession": {
    "states": [
     {"id": "ghost", "name": "Ghost", "seconds": 30, "why": "A jutsu lasts 30 s from the last skill that gave it."},
@@ -76,6 +136,16 @@
     {"skill": 4720, "what": "On cooldown", "on_cooldown": "only", "percents": [0, 0, 2349, 2349, 2349, 2349], "crit": 0, "source": "https://docs.google.com/spreadsheets/d/16gRpqVjWOtEVIynHLjGMCjB12iYGMuafR6AXXXThS7c/edit?usp=sharing, by Quiw, read 2026-12-25", "why": "On cooldown only attack 2 lands, with 60% of its damage and without the skill's critical hit bonus."}
    ]
   },
+  "nova-awakening": {
+   "forms": [
+    {"id": "accel", "name": "Accel", "why": "En Garde starts it for 30 s. Seven skills are then another version of themselves."},
+    {"id": "plain", "name": "no Accel", "why": "Without En Garde the plain versions come out."}
+   ],
+   "in_form": [
+    {"forms": ["accel"], "skills": [5879, 5910, 5911, 5912, 5914, 5917, 7401]},
+    {"forms": ["plain"], "skills": [5890, 5901, 5904, 5916, 5918, 5922]}
+   ]
+  },
   "nova-succession": {
    "added": [
     {"skill": 5958, "what": "Thornwood Guards", "percent": 774, "hits": 6, "tooltip": 5988, "why": "Both guards are always out, and each attacks with this skill: 3 hits each."},
@@ -95,6 +165,20 @@
     {"skill": 5970, "what": "Axian", "percent": 868, "hits": 3, "tooltip": 5996, "why": "Axian is always out and attacks with this skill. The game does not say how many hits land; the class sheet counts 3.", "source": "https://docs.google.com/spreadsheets/d/1szPUxJEWCS9EO1lReNvPuYlb20xTsEL9bp1vEwZ-3hE/edit, by Vollkornbeet, read 2026-12-27"},
     {"skill": 5999, "what": "Axian", "percent": 868, "hits": 3, "tooltip": 5996, "why": "Axian is always out and attacks with this skill. The game does not say how many hits land; the class sheet counts 3.", "source": "https://docs.google.com/spreadsheets/d/1szPUxJEWCS9EO1lReNvPuYlb20xTsEL9bp1vEwZ-3hE/edit, by Vollkornbeet, read 2026-12-27"},
     {"skill": 5859, "what": "Axian", "percent": 868, "hits": 3, "tooltip": 5996, "why": "Axian is always out and attacks with this skill. The game does not say how many hits land; the class sheet counts 3.", "source": "https://docs.google.com/spreadsheets/d/1szPUxJEWCS9EO1lReNvPuYlb20xTsEL9bp1vEwZ-3hE/edit, by Vollkornbeet, read 2026-12-27"}
+   ]
+  },
+  "seraph-ascension": {
+   "forms": [
+    {"id": "normal", "name": "the normal form", "why": "Without Sacramentum or Purgatum."},
+    {"id": "sacramentum", "name": "Sacramentum", "why": "60 s from absorbing the Black Spirit's Rage. The Sacra: skills take the place of some skills."},
+    {"id": "purgatum", "name": "Purgatum", "why": "60 s from absorbing the Black Spirit's Rage. It closes nearly every other skill."}
+   ],
+   "in_form": [
+    {"forms": ["normal"], "skills": [9723, 9727, 9731, 9739, 9743, 9747, 9850, 9851, 9852, 9853]},
+    {"forms": ["normal", "purgatum"], "skills": [9735]},
+    {"forms": ["normal", "sacramentum"], "skills": [9682, 9685, 9688, 9691, 9695, 9699, 9703, 9707, 9708, 9712, 9716, 9719, 9836]},
+    {"forms": ["sacramentum"], "skills": [9773, 9776, 9780, 9783, 9787, 9791, 9795, 9856, 9858]},
+    {"forms": ["purgatum"], "skills": [9800, 9803, 9806, 9809, 9813, 9817, 9821, 9825, 9829, 9833, 9857, 9859]}
    ]
   },
   "sorceress-succession": {

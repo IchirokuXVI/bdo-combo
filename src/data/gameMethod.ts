@@ -395,7 +395,7 @@ export function gameSource(file: GameSkillsFile): MethodSource {
     { own, landed, damages, more }: { own: number; landed: number; damages: readonly number[]; more: number },
     up: ReadonlySet<string>,
   ) => {
-    const holds = holdsWith(mechanics!.states ?? [], up)
+    const holds = holdsWith(mechanics!, up)
     const usual = (skills[number].crit ?? 0) / 100
     const version = versionOf(mechanics!, number, holds)
     const { percents, by = 1, no_crit: never } = version ?? {}

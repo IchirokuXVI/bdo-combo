@@ -76,7 +76,7 @@ nothing built: their figures were right.
 
 **Built** on 2026-12-28 with states and versions
 ([decision 0081](decisions/0081-what-a-class-builds-up.md), `proposed`): Kunoichi Succession, Ninja Succession, Musa Succession, Agent Succession but for the pick
-of its rounds (N10), and Agent Awakening.
+of its rounds (N10), Agent Awakening, Drakania Awakening, Nova Awakening, Seraph and Deadeye.
 
 ## Exceptions that hold in one style only
 
@@ -816,12 +816,15 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/deadeye-ascen
 
 | what | why it changes little |
 |---|---|
-| Combos are scored with one ammo at a time | both combos of the sheet stay on Regular |
+| Marni Rounds do a share of the damage with Regular Ammo, in the same time | the pieces of both have the same length for the eight skills that were compared |
 | 9043 is left out, as the class buffs of 180 s are for other classes | up for a sixth of the time |
+
+Every use of 8990 swaps the ammunition, also the one that makes a skill ready again (files: its pieces `_Reloaded` put buff 12801 in, or take it out).
+So after one reset the next skills do the damage of Marni Rounds, until 8990 is used again.
 
 **Data to add**: for each skill the line of Regular and that of Marni, apart; the ones on cooldown apart.
 
-**At the start**: Regular Ammo.
+**At the start**: Regular Ammo. A loop must end with it.
 
 **Needs**: N8, N11, N12, N19.
 

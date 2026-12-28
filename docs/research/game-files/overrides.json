@@ -44,6 +44,30 @@
       "was": [[3199, 2], [3199, 2], [1132, 4]], "value": [[3199, 6], [3199, 2], [1132, 4]],
       "why": "Each of its 4 attacks hits twice, 8 hits of 3199% in all. The tooltip writes attacks 1, 2 and 3 as one line.",
       "source": "user, 2026-12-28", "client": 3561
+    },
+    {
+      "spec": "seraph-ascension", "skill": 9856, "kind": "set", "field": "cooldown",
+      "was": 0.0, "value": 8.0,
+      "why": "It starts the cooldown of Horizon Whirl, whose key it uses, and waits for it.",
+      "source": "game files, client 3561", "client": 3561
+    },
+    {
+      "spec": "seraph-ascension", "skill": 9857, "kind": "set", "field": "cooldown",
+      "was": 0.0, "value": 8.0,
+      "why": "It starts the cooldown of Horizon Cleave, whose key it uses, and waits for it.",
+      "source": "game files, client 3561", "client": 3561
+    },
+    {
+      "spec": "seraph-ascension", "skill": 9858, "kind": "set", "field": "cooldown",
+      "was": 0.0, "value": 8.0,
+      "why": "It starts the cooldown of Iudicium, whose key it uses, and waits for it.",
+      "source": "game files, client 3561", "client": 3561
+    },
+    {
+      "spec": "seraph-ascension", "skill": 9859, "kind": "set", "field": "cooldown",
+      "was": 0.0, "value": 8.0,
+      "why": "It starts the cooldown of Impelling Crush, whose key it uses, and waits for it.",
+      "source": "game files, client 3561", "client": 3561
     }
   ]
 }

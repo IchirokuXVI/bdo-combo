@@ -188,6 +188,7 @@ function remembering(source: MethodSource): MethodSource {
 }
 
 const NONE: ReadonlyMap<string, number> = new Map()
+const NOTHING_SOONER: readonly (readonly [skill: string, seconds: number])[] = []
 
 /** A combo made by `add`. `lastUse` and what a loop needs are made when they are asked for: most combos of a search are dropped before. */
 class Added implements Grown {
@@ -215,6 +216,11 @@ class Added implements Grown {
   private readonly again: boolean
   /** It never holds up the next pass of a loop, as it can be used on cooldown for as much. */
   private readonly free: boolean
+  /** The cooldowns that end sooner by this use: the name each is kept under, and by how many seconds. */
+  private readonly sooner: readonly (readonly [key: string, seconds: number])[]
+  private readonly cooldownOf: (key: string) => number | undefined
+  /** A cooldown of the combo has ended sooner than its use says. */
+  private readonly moved: boolean
   private uses: Map<string, number> | undefined
   private firsts: ReadonlyMap<string, number> | undefined
   private pass: number | undefined
@@ -225,9 +231,14 @@ class Added implements Grown {
     of: Omit<Grown, 'lastUse' | 'firstUse' | 'first' | 'ready'>,
     again: boolean,
     free: boolean,
+    sooner: Added['sooner'],
+    cooldownOf: Added['cooldownOf'],
   ) {
     this.again = again
     this.free = free
+    this.sooner = sooner
+    this.cooldownOf = cooldownOf
+    this.moved = sooner.length > 0 || (of.parent instanceof Added && of.parent.moved)
     this.key = key
     this.cooldown = cooldown
     this.uses = undefined
@@ -252,8 +263,15 @@ class Added implements Grown {
   }
 
   get lastUse(): ReadonlyMap<string, number> {
-    if (this.again && this.parent) return this.parent.lastUse
-    return (this.uses ??= new Map(this.parent?.lastUse).set(this.key, this.start))
+    if (this.again && this.parent && this.sooner.length === 0) return this.parent.lastUse
+    if (this.uses) return this.uses
+    const uses = new Map(this.parent?.lastUse)
+    if (!this.again) uses.set(this.key, this.start)
+    for (const [key, seconds] of this.sooner) {
+      const used = uses.get(key)
+      if (used !== undefined) uses.set(key, used - seconds)
+    }
+    return (this.uses = uses)
   }
 
   get firstUse(): ReadonlyMap<string, number> {
@@ -265,6 +283,16 @@ class Added implements Grown {
   }
 
   get ready(): number {
+    if (this.moved) {
+      if (this.pass !== undefined) return this.pass
+      let ready = 0
+      for (const [key, used] of this.lastUse) {
+        const first = this.firstUse.get(key)
+        const cooldown = this.cooldownOf(key)
+        if (first !== undefined && cooldown !== undefined) ready = Math.max(ready, used + cooldown - first)
+      }
+      return (this.pass = ready)
+    }
     if (this.again) return this.parent?.ready ?? 0
     const first = this.parent?.firstUse.get(this.key)
     // Only the skill used last can move it: its last use is later than before.
@@ -443,6 +471,10 @@ export function growerOf(
     const counts = combo && !wait && next.wait === 0 && (source.base(skill) ?? 0) > 0 && !repeats(combo, skill)
     const link = counts ? source.link(combo.skill, combo.from, skill, left) : undefined
     const last = source.atEnd(skill, from)
+    const direct = next.wait > EPSILON ? undefined : combo?.skill
+    const sooner = (rules.states?.shortens(skill, direct) ?? NOTHING_SOONER).map(
+      ([one, seconds]) => [rules.keyOf(one), seconds] as const,
+    )
     return new Added(rules.keyOf(skill), rules.cooldownOf(rules.keyOf(skill)), {
       parent: combo,
       skill,
@@ -462,7 +494,7 @@ export function growerOf(
         duration: start + rules.toSeconds(last, speed),
         damage: before + damageOf(skill, last, up),
       },
-    }, again, free)
+    }, again, free, sooner, rules.cooldownOf)
   }
 
   const again: Grower['again'] = (combo, wait, left) => {
@@ -470,6 +502,7 @@ export function growerOf(
     if (source.entryBreak(first, combo.skill, wait)) return undefined
     const { use, least } = rules.leading({ skill: combo.skill, from: combo.from, hits: left }, first, wait)
     if (!use) return undefined
+    if (rules.states?.notClosed(afterOf(combo, use).started.keys())) return undefined
     const end = combo.start + rules.toSeconds(use, combo.speed) + least
     if (!wait && end < combo.ready - EPSILON) return undefined
     const counts = !wait && least === 0 && (source.base(first) ?? 0) > 0 && !repeats(combo, first)
