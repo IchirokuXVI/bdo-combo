@@ -4,6 +4,22 @@
   "patch": "client 3561",
   "steps": [
     {
+      "spec": "drakania-succession",
+      "skill": 6900,
+      "kind": "always_full",
+      "amount": 18,
+      "why": "The six skills that spend ions are read with ions stored: they come out at max output, with no charge. class-mechanics.json has what they do without.",
+      "source": "the installed client 3561: the ways in that ask for 3 ions"
+    },
+    {
+      "spec": "mystic-succession",
+      "skill": 5404,
+      "kind": "always_full",
+      "amount": 30,
+      "why": "The three skills that spend shards are read with all three: they come out in their stronger version. class-mechanics.json has what they do without.",
+      "source": "the installed client 3561: the ways in that ask for 30 pieces, 10 for a shard"
+    },
+    {
       "spec": "maehwa-succession",
       "skill": 4674,
       "kind": "always_up",

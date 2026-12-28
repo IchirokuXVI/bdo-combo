@@ -480,6 +480,7 @@ export function gameSource(file: GameSkillsFile): MethodSource {
       base,
       ...(changed.has(number) && {
         under: (up) => partsWith(number, line.start, { own: strong, more, ...attacks }, up),
+        start: line.start,
       }),
       applies: [...new Set(applies)],
       // 0070, point 1: where the pieces do not say when the attacks land, with the use when it counts their damage.

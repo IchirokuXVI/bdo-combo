@@ -43,6 +43,14 @@
     {"skill": 6701, "what": "Scallywag Trio", "percent": 2632, "hits": 2, "tooltip": 6715, "why": "The Scallywag Trio comes with this skill, attacks once and leaves."},
     {"skill": 6695, "what": "Cannoneer Duo", "without": ["duo"], "percent": 1846, "hits": 4, "crit": 0, "tooltip": 6715, "why": "The Duo fires one shot of 2 hits every 5 s after it is called. The two shots before it can be called again count."},
     {"skill": 6701, "what": "Cannoneer Duo", "without": ["duo"], "percent": 1846, "hits": 4, "crit": 0, "tooltip": 6715, "why": "The Duo fires one shot of 2 hits every 5 s after it is called. The two shots before it can be called again count."}
+   ],
+   "versions": [
+    {"skill": 6704, "what": "On cooldown", "on_cooldown": "only", "by": 0.3, "crit": 0, "source": "https://docs.google.com/spreadsheets/d/1Ldnomp2_T3w2Fc7d2KvqsH-9v5qWBSam3V-Qk2aHkyc/edit, by Tyd / Sieg, read 2026-12-25", "why": "Damage reduced during cooldown (tooltip). The class sheet counts 30%."}
+   ]
+  },
+  "corsair-succession": {
+   "versions": [
+    {"skill": 6704, "what": "On cooldown", "on_cooldown": "only", "by": 0.3, "crit": 0, "source": "https://docs.google.com/spreadsheets/d/1rRm5LJ3HAAXcNsOslLMWbkyz1njnioJDMRBq568lvE8/edit, by Tyd / Resto, read 2026-12-25", "why": "Damage reduced during cooldown (tooltip). The class sheet counts 30%."}
    ]
   },
   "dark-knight-succession": {
@@ -160,6 +168,30 @@
     {"skills": [7048]}
    ]
   },
+  "drakania-succession": {
+   "states": [
+    {"id": "ions", "name": "3 ions", "most": 6, "start": 6, "why": "Up to 18 ions can be stored, and each use at max output takes 3. A fight starts with all of them."}
+   ],
+   "gives": [
+    {"state": "ions", "skills": [6921, 6923], "amount": 3, "on": "hit"},
+    {"state": "ions", "skills": [6919, 7046], "amount": 2, "on": "hit"},
+    {"state": "ions", "skills": [6911]}
+   ],
+   "versions": [
+    {"skill": 6900, "what": "Max ion output", "with": {"ions": 1}, "takes": {"ions": 1}, "by": 1, "tooltip": 6900, "why": "Max output takes 3 ions.", "starts": ["b", "c", "d", "e"]},
+    {"skill": 6900, "what": "Without ions", "percents": [7194, 7194, 0, 0], "tooltip": 6900, "why": "Fewer than 3 ions are stored: it comes out with its normal damage.", "starts": ["b", "c", "d", "e"]},
+    {"skill": 6917, "what": "Max ion output", "with": {"ions": 1}, "takes": {"ions": 1}, "by": 1, "tooltip": 6917, "why": "Max output takes 3 ions."},
+    {"skill": 6917, "what": "Without ions", "percents": [6844, 6844], "tooltip": 6917, "why": "Fewer than 3 ions are stored: it comes out with its normal damage."},
+    {"skill": 6980, "what": "Max ion output", "with": {"ions": 1}, "takes": {"ions": 1}, "by": 1, "tooltip": 6980, "why": "Max output takes 3 ions.", "starts": ["b", "c"]},
+    {"skill": 6980, "what": "Without ions", "percents": [7070, 7070], "tooltip": 6980, "why": "Fewer than 3 ions are stored: it comes out with its normal damage.", "starts": ["b", "c"]},
+    {"skill": 6904, "what": "Max ion output", "with": {"ions": 1}, "takes": {"ions": 1}, "by": 1, "tooltip": 6904, "why": "Max output takes 3 ions.", "starts": ["a", "c"]},
+    {"skill": 6904, "what": "Without ions", "percents": [3448, 3448, 3448, 3448], "tooltip": 6904, "why": "Fewer than 3 ions are stored: it comes out with its normal damage.", "starts": ["a", "c"]},
+    {"skill": 6908, "what": "Max ion output", "with": {"ions": 1}, "takes": {"ions": 1}, "by": 1, "tooltip": 6908, "why": "Max output takes 3 ions.", "starts": ["b", "c"]},
+    {"skill": 6908, "what": "Without ions", "percents": [2289, 2289, 6869, 6869], "tooltip": 6908, "why": "Fewer than 3 ions are stored: it comes out with its normal damage.", "starts": ["b", "c"]},
+    {"skill": 6981, "what": "Max ion output", "with": {"ions": 1}, "takes": {"ions": 1}, "by": 1, "tooltip": 6981, "why": "Max output takes 3 ions."},
+    {"skill": 6981, "what": "Without ions", "percents": [7491, 7491, 0, 0], "tooltip": 6981, "why": "Fewer than 3 ions are stored: it comes out with its normal damage."}
+   ]
+  },
   "hashashin-awakening": {
    "states": [
     {"id": "twisters", "name": "Sand Twisters", "seconds": 10, "why": "Aal's Breath leaves five twisters for 10 s."}
@@ -215,14 +247,19 @@
     {"skill": 7352, "what": "Spiritforged", "by": 1.45, "starts": ["b", "c"], "source": "https://docs.google.com/spreadsheets/d/15VdYHURgGFxA362i7KboJRaaU-qNLtmObP3j2MShM0w/edit, by Netherax, read 2026-12-25", "why": "Straight out of an Emberclaw skill, Foxflare Charge, Hazy Path or a Spiritforged fan skill it comes out stronger. The game's files have a start of its own for it, without its damage."},
     {"skill": 7347, "what": "Spiritforged", "by": 1.35, "starts": ["e", "f"], "source": "https://docs.google.com/spreadsheets/d/15VdYHURgGFxA362i7KboJRaaU-qNLtmObP3j2MShM0w/edit, by Netherax, read 2026-12-25", "why": "Straight out of an Emberclaw skill, Foxflare Charge, Hazy Path or a Spiritforged fan skill it comes out stronger. The game's files have a start of its own for it, without its damage."},
     {"skill": 7341, "what": "Spiritforged", "by": 1.25, "starts": ["b", "c"], "source": "https://docs.google.com/spreadsheets/d/15VdYHURgGFxA362i7KboJRaaU-qNLtmObP3j2MShM0w/edit, by Netherax, read 2026-12-25", "why": "Straight out of an Emberclaw skill, Foxflare Charge, Hazy Path or a Spiritforged fan skill it comes out stronger. The game's files have a start of its own for it, without its damage."}
+   ],
+   "versions": [
+    {"skill": 7347, "what": "On cooldown", "on_cooldown": "only", "by": 0.5, "crit": 0, "source": "https://docs.google.com/spreadsheets/d/15VdYHURgGFxA362i7KboJRaaU-qNLtmObP3j2MShM0w/edit, by Netherax, read 2026-12-25", "why": "Damage reduced during cooldown (tooltip). The class sheet counts 50%."},
+    {"skill": 7353, "what": "On cooldown", "on_cooldown": "only", "by": 0.5, "crit": 0, "source": "https://docs.google.com/spreadsheets/d/15VdYHURgGFxA362i7KboJRaaU-qNLtmObP3j2MShM0w/edit, by Netherax, read 2026-12-25", "why": "Damage reduced during cooldown (tooltip). The class sheet counts 50%."},
+    {"skill": 7365, "what": "On cooldown", "on_cooldown": "only", "by": 0.5, "crit": 0, "source": "https://docs.google.com/spreadsheets/d/15VdYHURgGFxA362i7KboJRaaU-qNLtmObP3j2MShM0w/edit, by Netherax, read 2026-12-25", "why": "Damage reduced during cooldown (tooltip). The class sheet counts 50%."}
    ]
   },
   "maehwa-succession": {
    "versions": [
     {"skill": 4677, "what": "On cooldown", "on_cooldown": "only", "by": 0.33, "source": "https://docs.google.com/spreadsheets/d/14RzMwNcl-bTS_s8tSJC6g6BolCmAtue5Pc0_SSx7jWI/edit, by Netherax, read 2026-12-25", "why": "Damage reduced during cooldown (tooltip). The class sheet counts 33%."},
-    {"skill": 4680, "what": "On cooldown", "on_cooldown": "only", "by": 0.47, "source": "https://docs.google.com/spreadsheets/d/14RzMwNcl-bTS_s8tSJC6g6BolCmAtue5Pc0_SSx7jWI/edit, by Netherax, read 2026-12-25", "why": "Damage reduced during cooldown (tooltip). The class sheet counts 47%."},
+    {"skill": 4680, "what": "On cooldown", "on_cooldown": "only", "by": 0.47, "crit": 1, "source": "https://docs.google.com/spreadsheets/d/14RzMwNcl-bTS_s8tSJC6g6BolCmAtue5Pc0_SSx7jWI/edit, by Netherax, read 2026-12-25", "why": "Damage reduced during cooldown (tooltip). The class sheet counts 47%."},
     {"skill": 4687, "what": "On cooldown", "on_cooldown": "only", "by": 0.37, "source": "https://docs.google.com/spreadsheets/d/14RzMwNcl-bTS_s8tSJC6g6BolCmAtue5Pc0_SSx7jWI/edit, by Netherax, read 2026-12-25", "why": "Damage reduced during cooldown (tooltip). The class sheet counts 37%."},
-    {"skill": 4689, "what": "On cooldown", "on_cooldown": "only", "by": 0.3, "source": "https://docs.google.com/spreadsheets/d/14RzMwNcl-bTS_s8tSJC6g6BolCmAtue5Pc0_SSx7jWI/edit, by Netherax, read 2026-12-25", "why": "Damage reduced during cooldown (tooltip). The class sheet counts 30%."}
+    {"skill": 4689, "what": "On cooldown", "on_cooldown": "only", "by": 0.3, "crit": 0, "source": "https://docs.google.com/spreadsheets/d/14RzMwNcl-bTS_s8tSJC6g6BolCmAtue5Pc0_SSx7jWI/edit, by Netherax, read 2026-12-25", "why": "Damage reduced during cooldown (tooltip). The class sheet counts 30%."}
    ]
   },
   "musa-succession": {
@@ -254,6 +291,24 @@
     {"skill": 2802, "what": "Sea Dragon", "percent": 12597, "hits": 1, "tooltip": 2802, "why": "A normal rotation always has a Martial Spirit Shard, and with one the skill adds the Sea Dragon."}
    ]
   },
+  "mystic-succession": {
+   "states": [
+    {"id": "shards", "name": "Martial Spirit Shard", "most": 3, "wait_ends": true, "why": "Skills used one after another fill the shards. A wait starts the row again."}
+   ],
+   "gives": [
+    {"state": "shards", "skills": [2787, 5384, 5387, 5390, 5394, 5398, 5402, 5403, 5405], "on": "hit"},
+    {"state": "shards", "skills": [5404, 5406, 5408], "with": {"shards": 3}, "on": "hit"},
+    {"state": "shards", "skills": [4058], "amount": 3}
+   ],
+   "versions": [
+    {"skill": 5404, "what": "3 Martial Spirit Shards", "with": {"shards": 3}, "takes": {"shards": 3}, "by": 1, "tooltip": 5404, "why": "It takes all 3 Martial Spirit Shards.", "starts": ["b", "c", "d", "e"]},
+    {"skill": 5404, "what": "Without 3 shards", "percents": [6259, 6259], "tooltip": 5404, "why": "It needs 3 Martial Spirit Shards: with fewer it does its normal damage.", "starts": ["b", "c", "d", "e"]},
+    {"skill": 5406, "what": "3 Martial Spirit Shards", "with": {"shards": 3}, "takes": {"shards": 3}, "tooltip": 5406, "why": "It takes all 3 Martial Spirit Shards.", "starts": ["b", "c"], "percents": [14081, 14081]},
+    {"skill": 5406, "what": "Without 3 shards", "percents": [6226, 6226], "tooltip": 5406, "why": "It needs 3 Martial Spirit Shards: with fewer it does its normal damage.", "starts": ["b", "c"]},
+    {"skill": 5408, "what": "3 Martial Spirit Shards", "with": {"shards": 3}, "takes": {"shards": 3}, "by": 1, "tooltip": 5408, "why": "It takes all 3 Martial Spirit Shards.", "starts": ["c", "d", "a", "b", "e"]},
+    {"skill": 5408, "what": "Without 3 shards", "percents": [6552, 6552], "tooltip": 5408, "why": "It needs 3 Martial Spirit Shards: with fewer it does its normal damage.", "starts": ["c", "d"]}
+   ]
+  },
   "ninja-succession": {
    "versions": [
     {"skill": 4720, "what": "On cooldown", "on_cooldown": "only", "percents": [0, 0, 2349, 2349, 2349, 2349], "crit": 0, "source": "https://docs.google.com/spreadsheets/d/16gRpqVjWOtEVIynHLjGMCjB12iYGMuafR6AXXXThS7c/edit?usp=sharing, by Quiw, read 2026-12-25", "why": "On cooldown only attack 2 lands, with 60% of its damage and without the skill's critical hit bonus."}
@@ -267,6 +322,9 @@
    "in_form": [
     {"forms": ["accel"], "skills": [5879, 5910, 5911, 5912, 5914, 5917, 7401]},
     {"forms": ["plain"], "skills": [5890, 5901, 5904, 5916, 5918, 5922]}
+   ],
+   "versions": [
+    {"skill": 5913, "what": "On cooldown", "on_cooldown": "only", "by": 0.4, "crit": 0.5, "source": "https://docs.google.com/spreadsheets/d/1zex7GRixYp50rnSsM4WQmBSRgZiY934bJS4KpXB5OFI/edit, by hiLLo, read 2026-12-25", "why": "Damage reduced during cooldown (tooltip). The class sheet counts 40%."}
    ]
   },
   "nova-succession": {
@@ -292,16 +350,16 @@
   },
   "ranger-awakening": {
    "versions": [
-    {"skill": 1885, "what": "On cooldown", "on_cooldown": "only", "by": 0.8, "source": "https://docs.google.com/spreadsheets/d/1rJPVBi5ukSGs3ZX4iZo4BwTP-bhYvlglH3xDZTzyxWs/edit, by Netherax / Doll, read 2026-12-25", "why": "Damage reduced during cooldown (tooltip). The class sheet counts 80%."},
-    {"skill": 1860, "what": "On cooldown", "on_cooldown": "only", "by": 1, "source": "https://docs.google.com/spreadsheets/d/1rJPVBi5ukSGs3ZX4iZo4BwTP-bhYvlglH3xDZTzyxWs/edit, by Netherax / Doll, read 2026-12-25", "why": "Damage reduced during cooldown (tooltip). The class sheet counts 100%."},
+    {"skill": 1885, "what": "On cooldown", "on_cooldown": "only", "by": 0.8, "crit": 0, "source": "https://docs.google.com/spreadsheets/d/1rJPVBi5ukSGs3ZX4iZo4BwTP-bhYvlglH3xDZTzyxWs/edit, by Netherax / Doll, read 2026-12-25", "why": "Damage reduced during cooldown (tooltip). The class sheet counts 80%."},
+    {"skill": 1860, "what": "On cooldown", "on_cooldown": "only", "by": 1, "crit": 0, "source": "https://docs.google.com/spreadsheets/d/1rJPVBi5ukSGs3ZX4iZo4BwTP-bhYvlglH3xDZTzyxWs/edit, by Netherax / Doll, read 2026-12-25", "why": "Damage reduced during cooldown (tooltip). The class sheet counts 100%."},
     {"skill": 1888, "what": "On cooldown", "on_cooldown": "only", "by": 1, "source": "https://docs.google.com/spreadsheets/d/1rJPVBi5ukSGs3ZX4iZo4BwTP-bhYvlglH3xDZTzyxWs/edit, by Netherax / Doll, read 2026-12-25", "why": "Damage reduced during cooldown (tooltip). The class sheet counts 100%."}
    ]
   },
   "sage-awakening": {
    "versions": [
     {"skill": 6338, "what": "On cooldown", "on_cooldown": "either", "by": 1, "tooltip": 6338, "why": "Bolt can be used on cooldown while Overcharged, which skills used one after another always give."},
-    {"skill": 6336, "what": "On cooldown", "on_cooldown": "only", "by": 0.6, "source": "https://docs.google.com/spreadsheets/d/1wfGEFL6V1ejeGtLWNzwJesnmbyFt2px9uMATMP7YoWo/edit, by diego77b, read 2026-12-25", "why": "Damage reduced during cooldown (tooltip). The class sheet counts 60%."},
-    {"skill": 6332, "what": "On cooldown", "on_cooldown": "only", "by": 0.7, "source": "https://docs.google.com/spreadsheets/d/1wfGEFL6V1ejeGtLWNzwJesnmbyFt2px9uMATMP7YoWo/edit, by diego77b, read 2026-12-25", "why": "Damage reduced during cooldown (tooltip). The class sheet counts 70%."}
+    {"skill": 6336, "what": "On cooldown", "on_cooldown": "only", "by": 0.6, "crit": 1, "source": "https://docs.google.com/spreadsheets/d/1wfGEFL6V1ejeGtLWNzwJesnmbyFt2px9uMATMP7YoWo/edit, by diego77b, read 2026-12-25", "why": "Damage reduced during cooldown (tooltip). The class sheet counts 60%."},
+    {"skill": 6332, "what": "On cooldown", "on_cooldown": "only", "by": 0.7, "crit": 0.5, "source": "https://docs.google.com/spreadsheets/d/1wfGEFL6V1ejeGtLWNzwJesnmbyFt2px9uMATMP7YoWo/edit, by diego77b, read 2026-12-25", "why": "Damage reduced during cooldown (tooltip). The class sheet counts 70%."}
    ]
   },
   "seraph-ascension": {
@@ -381,6 +439,11 @@
     {"skill": 2930, "what": "Heuklang", "percent": 933, "hits": 2, "tooltip": 1347, "why": "Heuklang is always out and near, and attacks with this skill."}
    ]
   },
+  "tamer-succession": {
+   "versions": [
+    {"skill": 4505, "what": "On cooldown", "on_cooldown": "only", "by": 0.55, "crit": 0, "source": "https://docs.google.com/spreadsheets/d/17dZv53ouniMhIBX9oTCphvT_ezjCICWX9C1Zdi-sDzc/edit, by Captcha, read 2026-12-25", "why": "Damage reduced during cooldown (tooltip). The class sheet counts 55%."}
+   ]
+  },
   "wizard-succession": {
    "shortens": [
     {"skill": 4991, "of": [4944, 4945], "seconds": 4, "why": "Each use takes 4 s off the cooldown of Meteor Shower."},
@@ -412,7 +475,7 @@
     {"state": "waltz", "skills": [7687], "without": ["waltz"]}
    ],
    "versions": [
-    {"skill": 7687, "what": "Second use", "with": {"waltz": 1}, "on_cooldown": "only", "takes": {"waltz": 1}, "percents": [3114, 3114, 0], "tooltip": 7687, "why": "The second use does attack 2: 2 hits of 3114%."}
+    {"skill": 7687, "what": "Second use", "with": {"waltz": 1}, "on_cooldown": "only", "takes": {"waltz": 1}, "percents": [3114, 3114, 0], "crit": 0.5, "tooltip": 7687, "why": "The second use does attack 2: 2 hits of 3114%. It keeps the critical bonus: the files have another, weaker attack for a use on cooldown."}
    ],
    "added": [
     {"skill": 7687, "what": "Sari Flower", "percent": 1537, "hits": 4, "tooltip": 7692, "why": "Flow: Bloom plants one more flower when this skill is used off cooldown, and with enemies around it goes off at once."},

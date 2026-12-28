@@ -554,7 +554,8 @@ def class_states_problems(at, kinds, skills, tooltips):
     states = {**states, **{i: {} for i in forms}}  # a condition names either
     used = set()
     for kind in ('gives', 'versions', 'added'):
-        for r in kinds.get(kind, []):
+        rows = kinds.get(kind, [])
+        for r in rows:
             numbers = r.get('skills') if kind == 'gives' else [r.get('skill')]
             w = f"{at}: {kind} {numbers}"
             asked = {**r.get('with', {}), **r.get('takes', {})}
@@ -575,10 +576,11 @@ def class_states_problems(at, kinds, skills, tooltips):
             if {'skill', 'what', 'why'} - set(r) or set(r) - {'skill', 'what', 'why', 'source', 'tooltip', 'percents', 'by', 'crit', 'no_crit', 'takes', 'starts', *ASKS}:
                 out.append(f'{w}: needs skill, what and why, and no unknown field')
             starts = [set(skills.get(str(n), {}).get('starts', {})) for n in numbers]
-            if 'starts' in r and (not r['starts'] or set(r['starts']) - starts[0] or 'takes' in r):
-                out.append(f'{w}: starts are those of the skill, and such a version takes nothing')
-            if 'percents' in r and 'by' in r or not (set(r) & {*ASKS}):
-                out.append(f'{w}: has percents or by, not both, and asks for something')
+            if 'starts' in r and (not r['starts'] or set(r['starts']) - starts[0]):
+                out.append(f'{w}: starts are those of the skill')
+            before = any(o.get('skill') == r.get('skill') and set(o) & {*ASKS} for o in rows[:rows.index(r)])
+            if 'percents' in r and 'by' in r or not (set(r) & {*ASKS} or before):
+                out.append(f'{w}: has percents or by, not both, and asks for something, unless a version before it does')
             if 'tooltip' not in r and 'source' not in r:
                 out.append(f'{w}: needs tooltip or source')
             if 'source' in r and not MECHANIC_SOURCE.match(r['source']):
@@ -589,6 +591,9 @@ def class_states_problems(at, kinds, skills, tooltips):
             # A skill that needs a state for it (Serene Mind) has no way in of its own on cooldown, nor has one that always may (Bolt).
             if r.get('on_cooldown') == 'only' and not r.get('with') and not all(skills[str(n)].get('usable_on_cooldown') for n in numbers):
                 out.append(f'{w}: the game does not let it be used on cooldown')
+            lost = any(e.startswith('Critical Hit Rate') and 'Nullified during cooldown' in e for n in numbers for e in tooltips.get(str(n), {}).get('effects', []))
+            if kind == 'versions' and r.get('on_cooldown') == 'only' and lost and 'crit' not in r and not r.get('no_crit'):
+                out.append(f'{w}: its tooltip takes a critical bonus away on cooldown: say in crit what is left')
     for g in kinds.get('groups', []):
         if set(g) != {'states', 'most', 'why'} or type(g['most']) is not int or not 0 < g['most'] < len(g['states']) or set(g['states']) - set(states):
             out.append(f"{at}: group {g.get('states')}: needs states of the class, why, and most, below their number")

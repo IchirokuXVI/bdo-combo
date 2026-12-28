@@ -1,7 +1,7 @@
 # Plan 30: build the class mechanics
 
 Written: 2026-12-27. This plan is disposable. Durable results go to `specs/`.
-Status: proposed. Parts 1 to 4 and 5a to 5e are built; 3b needed no code: the files already give the later starts.
+Status: proposed. Parts 1 to 5 are built; 3b needed no code: the files already give the later starts. Part 6 is drawn as mocks 175 to 182, not approved and not built.
 
 It is step 4 of [plan 28](28-class-mechanics-solutions.md): what the research found becomes figures, combos and
 suggestions that are right. Read `AGENTS.md` first, then decision
@@ -161,7 +161,7 @@ Draw them in Claude Design and get them approved before building ([ui-workflow.m
 |---|---|
 | Why a skill does less, or cannot be used: "needs all three jutsu", "used on cooldown", "only in Hexeblood" (N13) | the builder's Timeline and its Checks |
 | Which state is up at each step | the Timeline |
-| The pick made before the fight: Agent's rounds, Witch's and Wizard's Primes, Wukong's and Seraph's versions (N10) | Parameters, or the Generator's exclusive skills ([decision 0066](../specs/decisions/0066-skills-that-cannot-be-learned-together.md)) |
+| The pick made before the fight: Agent's rounds, Witch's and Wizard's Primes, Wukong's and Seraph's versions (N10) | the exclusive skills of the Generator (owner, 2026-12-28; [decision 0066](../specs/decisions/0066-skills-that-cannot-be-learned-together.md)), not Parameters |
 
 ## Questions that hold something back
 

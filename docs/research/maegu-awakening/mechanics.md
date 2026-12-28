@@ -68,7 +68,7 @@ Both are from the class sheet (S71), by its author; A is the longer, two rounds 
 | The sheet counts every fan skill as Spiritforged, ours never | `mechanic` | its table "Spiritforge Damage Bonus" (x1.35 to x1.45) |
 | 7353 Foxflare Fleche does a third of its damage after Emberclaw Torrent or Hazy Path | `not known` | a note of the sheet calls it a bug of the game; not looked for in the client |
 | A, 7341 Flow: Foxflare Encore: left out, no time in our data | `our data` | it has no time in `game-skills.json`: no attack or no start of its own was read, so no step can use it |
-| A, 7353 Foxflare Fleche: on cooldown, ready in 0.03 s; put a wait before it | `not known` | the cooldown of the tooltip, against our times of the steps before it; the player may be slower than our times |
+| A, 7353 Foxflare Fleche: on cooldown, ready in 0.03 s; put a wait before it | `not known` | the cooldown of the tooltip, against our times of the steps before it; the player may be slower than our times. Since 2026-12-28 the app takes it as a use on cooldown, with no wait |
 | 7365 Foxflare Ambush, row "Foxflare Ambush [Spiritforged] (cancelled)": sheet 15 217%, ours 10 869% | `mechanic` | x1.4: Spiritforged |
 | 7353 Foxflare Fleche, row "Foxflare Fleche [Spiritforged]": sheet 8 523%, ours 6 088% | `mechanic` | 1.4 times the tooltip; x1.4: Spiritforged |
 | 7352 Foxflare Cleave, row "Foxflare Cleave [Spiritforged]": sheet 12 360%, ours 8 524% | `mechanic` | x1.45: Spiritforged |
@@ -117,7 +117,7 @@ players, not tested by us.
 | Emberclaw Crush skips its first attack after many skills | sheet | S71 |
 | One fan skill with a slow start comes out at once after RMB | player | S266, 2026-08-25; the skill's name was unclear in the captions |
 
-**In the app**: since 2026-12-28 the fan skills count with Spiritforging, by the starts of the files and the factors of the sheet. Combo A gives 61 479 %/s against 56 153, B 61 110 against 56 203, and the best of the generator at 10 s 78 570 against 73 985 (`computed`). The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+**In the app**: since 2026-12-28 the fan skills count with Spiritforging, by the starts of the files and the factors of the sheet. Combo A gives 61 479 %/s against 56 153, B 61 110 against 56 203, and the best of the generator at 10 s 78 570 against 73 985 (`computed`). Later the same day Fleche, Rhapsody and Ambush could also be used on cooldown, for 50%: the best at 10 s gives 80 828 %/s against 78 570, with Fleche five times, and combo A, whose third Fleche needed a wait before, 57 763 against 54 134 (`computed`). The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
 
 Still missing: nothing that keeps it from being built.
 

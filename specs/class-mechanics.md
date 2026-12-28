@@ -79,7 +79,8 @@ nothing built: their figures were right.
 of its rounds (N10), Agent Awakening, Drakania Awakening, Nova Awakening, Seraph, Deadeye,
 Berserker Succession, Woosa Succession but for its storm clouds, Dosa Awakening, Dark Knight Succession, Woosa Awakening,
 Sage Awakening, Wizard Succession, Shai, Maegu Awakening, Corsair Awakening but for its secret weapon, Ranger Awakening,
-both Hashashin, both Striker, Maehwa Succession and Wukong. Witch Succession and Guardian Succession need nothing built.
+both Hashashin, both Striker, Maehwa Succession, Wukong, Drakania Succession and Mystic Succession. Dosa Succession's fog
+was built before, as a passive with levels ([decision 0060](decisions/0060-class-passives-in-a-combo.md), point 8). Witch Succession and Guardian Succession need nothing built.
 
 ## Exceptions that hold in one style only
 
@@ -105,14 +106,14 @@ Dosa Succession alone.
 |---|---|---|---|
 | N1 | **built** ([decision 0081](decisions/0081-what-a-class-builds-up.md), as N2, N3, N4, N7, N11 and N12): something with a time: a mark on the enemy, a buff, or a helper on the ground. A use off cooldown, a hit, or either gives it | Kunoichi S, Musa S, Woosa S, Dosa A, Dark Knight S, Woosa A, Hashashin A, Corsair A, Hashashin S | |
 | N2 | a skill that asks for a mark, for several, or for enough of a counter (N3): it does other damage, may take another time, or sets off an attack of its own, and it uses up what it asked for | Kunoichi S, Woosa S, Dosa A, Dark Knight S, Witch S, Hashashin A, Drakania S, Mystic S, Hashashin S | |
-| N3 | a counter or a level that skills and hits raise: how much each gives, the most it holds, how much a skill takes, and, where it fades, the time of each level and what it falls to | Dosa S, Drakania S, Mystic S | |
+| N3 | **built**: a counter or a level that skills and hits raise: how much each gives, the most it holds, how much a skill takes, and, where it fades, the time of each level and what it falls to | Dosa S, Drakania S, Mystic S | |
 | N4 | a use on cooldown, with its own damage: free, or only with a mark. It does not start the cooldown again. A skill whose damage on cooldown is not known is not offered | Kunoichi S, only for the release of 4664, Ninja S, Musa S, Witch S, Sage A, Shai, Agent S, Ranger A, Maehwa S | |
 | N5 | extra hits that come by themselves when something with its own cooldown is ready | Musa S, Corsair A | |
 | N6 | a class buff toggle that also sets a state | Agent A, Agent S, Nova A | |
 | N7 | another version of a skill while a state is on: more hits, other damage or another time. The state is a buff, or the skill before it (Maegu A) | Agent S, Berserker S, Woosa A, Striker A, Maegu A, Striker S, Wukong, Maehwa S, Drakania S, Corsair A | |
 | N8 | a form with its own list of skills: which it allows, what switches it, a buff while in it | Drakania A, Seraph, Nova A, Deadeye | |
 | N9 | a skill that repeats the damage of the one before it | Agent A, Guardian S | |
-| N10 | a pick made before the fight that changes damage | Agent S, Seraph, Witch S, Wizard S, Wukong | |
+| N10 | a pick made before the fight that changes damage. It is made with the skills that exclude each other (owner, 2026-12-28; [decision 0066](decisions/0066-skills-that-cannot-be-learned-together.md)) | Agent S, Seraph, Witch S, Wizard S, Wukong | |
 | N11 | what is up at the first step, and what a loop carries into its next pass | Kunoichi S, Musa S, Drakania A, Berserker S, Woosa S, Dosa A, Dark Knight S, Nova A, Wizard S, Sorceress S, Mystic A, Deadeye, Nova S, Sorceress A, Striker A, Maegu A, Striker S, Wukong, Dosa S, Drakania S, Mystic S, Maehwa S, Corsair A, Tamer A, Tamer S | all with a state |
 | N12 | the search tells combos apart by their state, and keeps one that is still building it | Kunoichi S, Musa S, Drakania A, Seraph, Dosa A, Nova A, Deadeye, Maegu A, Drakania S, Mystic S | all with a state |
 | N13 | the builder says why a skill does its lower damage, or cannot be used | Kunoichi S, Musa S, Drakania A, Seraph, Nova A, Drakania S, Mystic S | all; drawn and approved before it is built |
@@ -672,6 +673,8 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/nova-awakenin
 
 **At the start**: in Accel, as an option of the combo that can be turned off.
 
+**On cooldown**: 5913 Lunge may be used for 40% of its damage, by the sheet (S71).
+
 **Needs**: N6, N8, N11, N12, N13.
 
 **Check**, combo A, all in Accel. Remise 5 x 7407 = 37 035% where the app has 22 221%: the sum goes from 144 827% to 159 641%, 10% more, before the AP +40.
@@ -827,7 +830,9 @@ So after one reset the next skills do the damage of Marni Rounds, until 8990 is 
 
 **Data to add**: for each skill the line of Regular and that of Marni, apart; the ones on cooldown apart.
 
-**At the start**: Regular Ammo. A loop must end with it.
+**At the start**: Regular Ammo. A loop must end with it. Started with Marni Rounds the best combo of 10 s does 1.7% less and the best loop of 14 s at most 2.5% less (`computed` with a one-off run of the generator, 2026-12-28).
+
+**On the screen**: a stance, as the forms of Drakania (owner, 2026-12-28).
 
 **Needs**: N8, N11, N12, N19.
 
@@ -908,6 +913,8 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/maegu-awakeni
 
 **At the start**: not Spiritforged.
 
+**On cooldown**: 7347, 7353 and 7365 may be used for 50% of their damage, by the sheet (S71). A Spiritforged one is that share of the Spiritforged damage: the state is kept through skills on cooldown (S232, a player).
+
 **Needs**: N7, N11, N12.
 
 **Check**, by the sheet's factor: Encore 5 x 2972 = 14 860% plain, 18 575% Spiritforged.
@@ -929,7 +936,7 @@ A skill that gives fog raises the level by one and starts its time; at 4 it star
 
 **Simplification**: in a loop the fog is always at level 4 (the owner). A single pass without fog before it starts at 0 and climbs.
 
-**Data to add**: which skills give fog, and at which hit.
+**Data**: which skills give fog is in [`class-passives.json`](../docs/research/damage/class-passives.json). Its AP is not counted (decision 0060, point 1).
 
 **At the start**: a loop: level 4. A single combo: none.
 
@@ -1043,6 +1050,8 @@ With the secret weapon (6700) each does 25 or 30% more, but for one time in four
 **Data**: added 2026-12-28: 3924% to 6682, 6689, 6697, 6703 and 7402, 5264% to 6692, 6698 and 6707, both to 6701. The Duo is built since then: 7384%, its first two shots, for a call, and nothing for a call within 10 s of the one before. The secret weapon is not.
 
 **At the start**: no helper.
+
+**On cooldown**: 6704 Pirate's Life For Me may be used for 30% of its damage, by the sheet (S71), here and in Succession.
 
 **Needs**: N1 for the time of the Duo, N5 for its shots, N7 for the secret weapon, N11.
 
@@ -1158,6 +1167,8 @@ short, so that is far too much. Until a test says how many land, he is left out:
 
 **At the start**: Heuklang is out.
 
+**On cooldown**: 4505 Jolt Wave may be used for 55% of its damage, by the sheet (S71).
+
 **Needs**: N11. Upward Claw (4494) begins at its second attack after 4507 and 4779, as the files have it: 13 420%.
 
 **Check**: 4490: 6 x 3929 = 23 574%, and 7 x 1219 = 8533% from him.
@@ -1243,7 +1254,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/drakania-succ
 
 **Simplification**: none for the count: six skills spend 18 a pass and the givers give 9 + 9 + 6 + 6 at most, so a combo without them runs dry. A loop that uses 6921 and 6923 once each pays for all six.
 
-**Data to add**: both lines and both times of the six skills, and the ions of the six givers. Today the app counts the full charge for 6900, 6980, 6904 and 6908, always; only the plain line for 6917; and 6981 without its 11 655%.
+**Data**: added 2026-12-28: both lines of the six skills, and the ions of five givers; 7067 is not in our data. The way in takes the same time with ions or without. A start that charges in full does the full damage and takes no ion.
 
 **At the start**: 18 ions.
 
@@ -1327,13 +1338,13 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/mystic-succes
 
 **Simplification**: a spender is strong when at least 2 filling skills stand between it and the spender before it, 3 if there is none before it. A wait or a dodge starts the count again. Which skills fill: all Succession attacks but Sea Burial and the spenders.
 
-**Data to add**: both lines of the three spenders, and which skills fill.
+**Data**: added 2026-12-28: both lines of the three spenders. 9 skills fill: the 8 whose tooltip says "Recovers Martial Spirits per attack" (5384, 5387, 5390, 5394, 5398, 5402, 5403, 5405) and 2787 Hurricane Kick, which a player's loop needs. 5408 charged by holding its key is strong with no shard. 4058 Raging Wolf gives all 3.
 
 **At the start**: a loop: 3 shards. A single combo: none.
 
 **Needs**: N2, N3, N11, N12, N13.
 
-**Check**: Pansy's loop has 4 spenders with 2 or 3 skills before each: all strong, 2 x 27 112 + 34 274 + 28 162 = 116 660%. The app counts 5408 at its full 34 274% already, but 5404 and 5406 plain: 2 x 12 518 + 34 274 + 12 452 = 71 762%, so it is 44 898% short for one loop.
+**Check**: Pansy's loop has 4 spenders with 2 or 3 skills before each: all strong, 2 x 27 112 + 34 274 + 28 162 = 116 660%. In the app since 2026-12-28 (`src/data/classStates.test.ts`).
 
 ## Striker Succession
 

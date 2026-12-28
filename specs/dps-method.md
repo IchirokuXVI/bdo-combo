@@ -558,12 +558,13 @@ Worked example, Tamer Awakening, 1921 Allround Spinner: 6 × 5309 = 31 854, and
 | what | rule |
 |---|---|
 | when a state begins | when the skill that gives it starts, as a buff does. A use on cooldown gives none, unless the file says so |
-| when it ends | after its seconds; when it is used up; at a wait, for one with `wait_ends` |
-| the version of a use | the first in the file whose states are up when the use starts. None: the usual damage |
+| when it ends | after its seconds; when it is used up; at a wait longer than 0 s, for one with `wait_ends` |
+| the version of a use | the first in the file whose states are up when the use starts. None: the usual damage. One with no state after it is what the skill does when they are not up |
+| a counter | a state with a `most`: each skill in `gives` adds its amount up to it, a version asks for a number of it, and `takes` some. What the use gives comes after what it takes |
 | two states of a group are up and a third is given | the one given first ends |
 | the version of a skill from some `starts` only | counts when the skill begins from one of these |
 | what a version uses up | from the start of the use, and nothing when the use is left before its first hit |
-| a use on cooldown | only with a version for it (`on_cooldown`). It gives none of the skill's buffs ("Nullified during cooldown" in the tooltips) and none of the hits that are always added. It does not start the cooldown again. After a written wait the skill is ready again instead, unless it does as much on cooldown |
+| a use on cooldown | only with a version for it (`on_cooldown`). It gives none of the skill's buffs and has none of the critical hit bonus that its tooltip marks "Nullified during cooldown", and none of the hits that are always added. It does not start the cooldown again. After a written wait the skill is ready again instead, unless it does as much on cooldown |
 | the next pass of a loop | carries what is up, with the time that is left. A skill that does as much on cooldown never holds the pass up |
 | the first step | nothing is up, but what has a `start` |
 

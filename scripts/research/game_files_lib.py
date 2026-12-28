@@ -328,7 +328,16 @@ PRESSED = {}  # {piece name: skill} of a skill that is a key pressed during anot
 NEVER_UP = set()  # buffs that the data is read without (steps.json): Marni Rounds of Deadeye
 ALWAYS_UP = set()  # buffs that the data is read with (steps.json): Red Blade of Maehwa Succession
 asks_never = lambda rest: any(c[0] == 30 and unpack(c)[1] in NEVER_UP or c[0] == 31 and unpack(c)[1] in ALWAYS_UP for c in rest[1])  # noqa: E731
-asks_always = lambda rest: any(c[0] == 30 and unpack(c)[1] in ALWAYS_UP for c in rest[1])  # noqa: E731
+FULL = {"most": 0}  # how much of a counter the data is read with (steps.json): the ions of Drakania Succession
+
+
+def is_always(condition):
+    """Is it met because the data is read with a buff up, or with a full counter? ("At least so much of the counter.")"""
+    kind, first, value, _ = unpack(condition)
+    return kind == 30 and first in ALWAYS_UP or kind == 78 and first == 4 and value <= FULL["most"]
+
+
+asks_always = lambda rest: any(is_always(c) for c in rest[1])  # noqa: E731
 
 
 @functools.cache
@@ -338,7 +347,7 @@ def ways_out(piece):
     for row in rows:
         for skill in {PRESSED[row[2]]} if row[2] in PRESSED else set(used_skill(row[3])) or BASIC.get(row[2], ()):
             by_skill[skill].append(row)
-    if ALWAYS_UP:  # a way that asks for such a buff wins over the plain ways into the same skill that open no sooner
+    if ALWAYS_UP or FULL["most"]:  # a way that asks for such a buff, or for the counter, wins over the plain ways into the same skill that open no sooner
         for skill, ways in by_skill.items():
             first = min((row[0] for row in ways if asks_always(row[3])), default=None)
             if first is not None:
@@ -358,7 +367,7 @@ def used_skill(rest):
 def own_next(piece):
     """The piece that follows when nothing is pressed: the first own transition on "end"."""
     for _, t in piece.own_transitions():
-        if any(s[0] == [1] and not [c for c in s[1] if c[0] != 18] for s in t[2]):
+        if any(s[0] == [1] and not [c for c in s[1] if c[0] != 18 and not is_always(c)] for s in t[2]):
             return t[0]
     return None
 
@@ -563,7 +572,7 @@ def doubts(pieces, rest):
         if kind in (17, 19) and PLAYER["knows"] is not None and not _met(c, None):
             out.append(f"{KINDS[kind]}({first})")
             continue
-        if kind in (0, 11, 12, 13, 17, 18, 19, 21, 24, 25, 27, 35, 116, 127, 128):
+        if kind in (0, 11, 12, 13, 17, 18, 19, 21, 24, 25, 27, 35, 116, 127, 128) or is_always(c):
             continue
         if kind in (30, 31) and PLAYER["knows"] is not None:
             on, off = buffs_on(tuple(pieces), tuple(PLAYER["begins"].items()))
@@ -646,6 +655,8 @@ def _met(condition, own):
     """Is one condition of an event true? Kinds that are not known count as not met."""
     kind = condition[0]
     op, value = unpack(condition)[1:3]
+    if is_always(condition):
+        return True
     if PLAYER.get("any"):
         return not (kind == 20 and is_own(op, own))
     if kind in (17, 18, 19, 20):

@@ -86,7 +86,7 @@ players, not tested by us.
 | The usual cancel is Bolt Wave, Legendary Beast's Power, Bolt Wave | sheet | S71 |
 | A Korean video of 2026-11-05 shows a combo on a DPS meter without words | nothing found | video nKrYcTKgh-o, noted for later |
 
-**In the app**: right, but for Heuklang: 4 to 5% too little. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+**In the app**: right, but for Heuklang: 4 to 5% too little. Jolt Wave can be used on cooldown, for 55%: the best loop of 14 s at most gives 92 073 %/s against 91 933, and no combo of 10 s gains (`computed`). The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
 
 Still missing: nothing that keeps it from being built.
 
