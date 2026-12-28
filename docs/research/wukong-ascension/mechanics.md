@@ -17,7 +17,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | what it changes | 11 skills get an empowered version with its own damage (9544 Crush to Bits! 8334% x2 becomes 9626 with 9667% x2; 9608 Tormenting Spike 10 551% x2 becomes 13 190% x2 and 3087% x4), All AP +22 for 10 s on their hits |
 | used up or runs out | an empowered skill uses 2.5% of the Do energy (tooltips of 9603, 9627 and 9647; the others were not read), so about 40 skills from full (`computed`: 100 / 2.5); the way in asks for at least 1 |
 | when it does not work | no Do energy left; 9605 also waits while the buff of 9659 is on |
-| what the app does today | the plain versions are counted; the empowered numbers are in `game-skills.json` under `versions`, not used |
+| what the app does | counted since 2026-12-27: a start out of another skill has the empowered numbers. Fighting Buddha is taken as always on |
 | source of each value | tooltips of 9603, 9604, 9605, 9618, 9627, 9647, 9659; the owner, from the game, 2026-12-26; buff 12889; `sub resource(4,40,0)` and `(4,1,0)` in the ways in |
 
 ### Final version of a skill
@@ -30,7 +30,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | what it changes | Crush to Bits!, Pierce Through!, It Ain't Over Yet! and others take the place of rank III and do up to 1.9 times as much (9552 Extend III 4802% x2, 9553 Extend Longer! 8981% x2); the gourd is Unleashed (9618) or Drain (9660) |
 | used up or runs out | - |
 | when it does not work | which ones exclude each other is `unverified` |
-| what the app does today | both can be scored; the list of skills offers rank III for eight of them, not the final version: see Differences |
+| what the app does | since 2026-12-28 only the final version is in the lists: the 15 skills with one of the same keys show it in their place |
 | source of each value | tooltips; `combo_compare.mjs list` |
 
 ### Wukong's Hair
@@ -137,7 +137,7 @@ players, not tested by us.
 
 **E**, S265, 10 to 12 s: the same with RMB held after the first LMB, Shift + LMB held, and Shift + F at the end.
 
-**In the app**: it may mix versions that one player cannot have together, and counts the gourd 7336% too high inside a combo. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+**In the app**: since 2026-12-28 a combo has final versions only, and the gourd has 3 hits out of another skill, 5 from standing. The best of the generator at 10 s gives 93 232 %/s against 93 429 with the mix (`computed`). The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
 
 Still missing: nothing that keeps it from being built.
 

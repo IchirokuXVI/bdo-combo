@@ -4,6 +4,96 @@
   "patch": "live as of 2026-12-24, client 3554",
   "overrides": [
     {
+      "spec": "wukong-ascension", "skill": 9511, "kind": "ignore",
+      "was": {"damage": [[1346, 1], [1346, 1]], "cooldown": 3}, "use": 9512,
+      "why": "Its last version, Move Outta My Way!, takes its place on the same keys.",
+      "source": "https://docs.google.com/spreadsheets/d/1v31Ydgz07e0MzI7GyZyQpTRiH9Pv3r4rEaqiEUU_Dtc/edit, by Menzies, read 2026-12-25; the keys of both tooltips", "client": 3561
+    },
+    {
+      "spec": "wukong-ascension", "skill": 9516, "kind": "ignore",
+      "was": {"damage": [[2776, 1], [2776, 1]], "cooldown": 5}, "use": 9517,
+      "why": "Its last version, To Shreds You Say?!, takes its place on the same keys.",
+      "source": "https://docs.google.com/spreadsheets/d/1v31Ydgz07e0MzI7GyZyQpTRiH9Pv3r4rEaqiEUU_Dtc/edit, by Menzies, read 2026-12-25; the keys of both tooltips", "client": 3561
+    },
+    {
+      "spec": "wukong-ascension", "skill": 9521, "kind": "ignore",
+      "was": {"damage": [[4055, 1], [4055, 2]], "cooldown": 8}, "use": 9522,
+      "why": "Its last version, Stretch Further!, takes its place on the same keys.",
+      "source": "https://docs.google.com/spreadsheets/d/1v31Ydgz07e0MzI7GyZyQpTRiH9Pv3r4rEaqiEUU_Dtc/edit, by Menzies, read 2026-12-25; the keys of both tooltips", "client": 3561
+    },
+    {
+      "spec": "wukong-ascension", "skill": 9530, "kind": "ignore",
+      "was": {"damage": [[2826, 2]], "cooldown": 7}, "use": 9531,
+      "why": "Its last version, Smash 'em Flat!, takes its place on the same keys.",
+      "source": "https://docs.google.com/spreadsheets/d/1v31Ydgz07e0MzI7GyZyQpTRiH9Pv3r4rEaqiEUU_Dtc/edit, by Menzies, read 2026-12-25; the keys of both tooltips", "client": 3561
+    },
+    {
+      "spec": "wukong-ascension", "skill": 9535, "kind": "ignore",
+      "was": {"damage": [[3127, 2]], "cooldown": 6}, "use": 9536,
+      "why": "Its last version, Hold It Right There!, takes its place on the same keys.",
+      "source": "https://docs.google.com/spreadsheets/d/1v31Ydgz07e0MzI7GyZyQpTRiH9Pv3r4rEaqiEUU_Dtc/edit, by Menzies, read 2026-12-25; the keys of both tooltips", "client": 3561
+    },
+    {
+      "spec": "wukong-ascension", "skill": 9539, "kind": "ignore",
+      "was": {"damage": [[4824, 2]], "cooldown": 5}, "use": 9540,
+      "why": "Its last version, Pierce Through!, takes its place on the same keys.",
+      "source": "https://docs.google.com/spreadsheets/d/1v31Ydgz07e0MzI7GyZyQpTRiH9Pv3r4rEaqiEUU_Dtc/edit, by Menzies, read 2026-12-25; the keys of both tooltips", "client": 3561
+    },
+    {
+      "spec": "wukong-ascension", "skill": 9543, "kind": "ignore",
+      "was": {"damage": [[5833, 2]], "cooldown": 9}, "use": 9544,
+      "why": "Its last version, Crush to Bits!, takes its place on the same keys.",
+      "source": "https://docs.google.com/spreadsheets/d/1v31Ydgz07e0MzI7GyZyQpTRiH9Pv3r4rEaqiEUU_Dtc/edit, by Menzies, read 2026-12-25; the keys of both tooltips", "client": 3561
+    },
+    {
+      "spec": "wukong-ascension", "skill": 9548, "kind": "ignore",
+      "was": {"damage": [[2945, 5], [3731, 2]], "cooldown": 9}, "use": 9549,
+      "why": "Its last version, Explode 'em All!, takes its place on the same keys.",
+      "source": "https://docs.google.com/spreadsheets/d/1v31Ydgz07e0MzI7GyZyQpTRiH9Pv3r4rEaqiEUU_Dtc/edit, by Menzies, read 2026-12-25; the keys of both tooltips", "client": 3561
+    },
+    {
+      "spec": "wukong-ascension", "skill": 9552, "kind": "ignore",
+      "was": {"damage": [[4802, 2]], "cooldown": 6}, "use": 9553,
+      "why": "Its last version, Extend Longer!, takes its place on the same keys.",
+      "source": "https://docs.google.com/spreadsheets/d/1v31Ydgz07e0MzI7GyZyQpTRiH9Pv3r4rEaqiEUU_Dtc/edit, by Menzies, read 2026-12-25; the keys of both tooltips", "client": 3561
+    },
+    {
+      "spec": "wukong-ascension", "skill": 9556, "kind": "ignore",
+      "was": {"damage": [[3459, 5], [4913, 1]], "cooldown": 10}, "use": 9557,
+      "why": "Its last version, Scorch It All!, takes its place on the same keys.",
+      "source": "https://docs.google.com/spreadsheets/d/1v31Ydgz07e0MzI7GyZyQpTRiH9Pv3r4rEaqiEUU_Dtc/edit, by Menzies, read 2026-12-25; the keys of both tooltips", "client": 3561
+    },
+    {
+      "spec": "wukong-ascension", "skill": 9560, "kind": "ignore",
+      "was": {"damage": [[8034, 2]], "cooldown": 9}, "use": 9561,
+      "why": "Its last version, Impale Through!, takes its place on the same keys.",
+      "source": "https://docs.google.com/spreadsheets/d/1v31Ydgz07e0MzI7GyZyQpTRiH9Pv3r4rEaqiEUU_Dtc/edit, by Menzies, read 2026-12-25; the keys of both tooltips", "client": 3561
+    },
+    {
+      "spec": "wukong-ascension", "skill": 9564, "kind": "ignore",
+      "was": {"damage": [[2200, 5], [2200, 2]], "cooldown": 5}, "use": 9618,
+      "why": "Its last version, Unleashed: Tusita's Gourd, takes its place on the same keys.",
+      "source": "https://docs.google.com/spreadsheets/d/1v31Ydgz07e0MzI7GyZyQpTRiH9Pv3r4rEaqiEUU_Dtc/edit, by Menzies, read 2026-12-25; the keys of both tooltips", "client": 3561
+    },
+    {
+      "spec": "wukong-ascension", "skill": 9567, "kind": "ignore",
+      "was": {"damage": [[4823, 2]], "cooldown": 5}, "use": 9568,
+      "why": "Its last version, It Ain't Over Yet!, takes its place on the same keys.",
+      "source": "https://docs.google.com/spreadsheets/d/1v31Ydgz07e0MzI7GyZyQpTRiH9Pv3r4rEaqiEUU_Dtc/edit, by Menzies, read 2026-12-25; the keys of both tooltips", "client": 3561
+    },
+    {
+      "spec": "wukong-ascension", "skill": 9571, "kind": "ignore",
+      "was": {"damage": [[4334, 3]], "cooldown": 3}, "use": 9572,
+      "why": "Its last version, Once Again!, takes its place on the same keys.",
+      "source": "https://docs.google.com/spreadsheets/d/1v31Ydgz07e0MzI7GyZyQpTRiH9Pv3r4rEaqiEUU_Dtc/edit, by Menzies, read 2026-12-25; the keys of both tooltips", "client": 3561
+    },
+    {
+      "spec": "wukong-ascension", "skill": 9578, "kind": "ignore",
+      "was": {"damage": [[1776, 1], [3515, 2]], "cooldown": 16}, "use": 9579,
+      "why": "Its last version, Gotcha Now!, takes its place on the same keys.",
+      "source": "https://docs.google.com/spreadsheets/d/1v31Ydgz07e0MzI7GyZyQpTRiH9Pv3r4rEaqiEUU_Dtc/edit, by Menzies, read 2026-12-25; the keys of both tooltips", "client": 3561
+    },
+    {
       "spec": "maehwa-succession", "skill": 4674, "kind": "set", "field": "damage",
       "was": [[6810, 1], [7208, 2]], "value": [[6810, 1], [7208, 2], [15316, 2]],
       "why": "Red Blade is counted as always on. Its version, Red: Blooming, does 15316% x2.",

@@ -1304,7 +1304,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/wukong-ascens
 
 **Simplification**: Fighting Buddha is always on: with a C now and then it never ends (the owner, 2026-12-26). The empowered version is the only one that counts.
 
-**Data**: the 4 hits of 3087% of the empowered 9608 were added on 2026-12-28 (38 728%). **To add**: the final versions in the list of skills in place of rank III. The app already counts the empowered versions of 9544 and 9608.
+**Data**: the 4 hits of 3087% of the empowered 9608 were added on 2026-12-28 (38 728%). Since then the final versions stand in the list of skills in place of rank III, 15 of them, all the ones with the same keys. The app already counts the empowered versions of 9544 and 9608.
 
 **At the start**: full Do energy.
 
