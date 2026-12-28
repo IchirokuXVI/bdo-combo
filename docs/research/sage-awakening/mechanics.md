@@ -17,7 +17,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | what it changes | 6338 Bolt can be used on cooldown; skills after Bolt or 6332 Lightning Surge are faster; how much faster is not in the tooltip |
 | used up or runs out | `unverified` |
 | when it does not work | 6336 Shock Relay and 6332 Lightning Surge used on cooldown |
-| what the app does today | not counted: the time of a step is the plain one |
+| what the app does | the damage is right: it is the same. The time of a step is the one of the way in from the skill before |
 | source of each value | tooltips of 6269, 6332, 6336 and 6338 |
 
 ### Reset
@@ -72,7 +72,7 @@ For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game
 | what | how sure | source |
 |---|---|---|
 | No buff and no counter of the client stands for Overcharged. What is there: the ways out of some actions lead to other starts of the next skill (`_C`, `_NoSpear`), whose first attack comes at the same frame in those we looked at | files | ways into 6331, 6335, 6337 and 6338 |
-| 6338 Bolt starts from inside other skills whether it is on cooldown or not. In the app it is a step since 2026-12-28, only off cooldown | files | `usable_in_cooldown` of 6338 |
+| 6338 Bolt starts from inside other skills whether it is on cooldown or not. In the app it is a step since 2026-12-28, on cooldown too | files | `usable_in_cooldown` of 6338 |
 | Shock Relay comes twice in a round, between two groups of skills | player | S120 (combo A), 2025-09-25; S190, 2025-11-26, starts with Shift+E and Space instead |
 | The 2nd and 3rd attacks of 6330 take the damage of Spear Bolt | tooltip | 2026-12-24 |
 
@@ -101,7 +101,7 @@ players, not tested by us.
 
 **F**, patek, S254, 2026-02-08, keys: RMB, W + F, SPACE, S + F, S + RMB held, F, S + LMB, Shift + X held, Shift + RMB held, W + F, SPACE, RMB, Shift + F, and again.
 
-**In the app**: right in damage but for Upsurge; the time of a step after Bolt may be a little long. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+**In the app**: right in damage. Since 2026-12-28 Bolt can be used on cooldown, and so can Shock Relay at 60% and Lightning Surge at 70%, as the sheet counts them: the best of the generator at 10 s gives 92 355 %/s against 86 212 (`computed`). The time of a step after Bolt may be a little long. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
 
 Still missing: how much faster a skill is when Overcharged (question 27). It can only be read from footage frame by frame or tested.
 

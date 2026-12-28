@@ -1,8 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import deadeyeFile from '../../docs/research/deadeye-ascension/game-skills.json'
+import dosaFile from '../../docs/research/dosa-awakening/game-skills.json'
 import drakaniaFile from '../../docs/research/drakania-awakening/game-skills.json'
 import kunoichiFile from '../../docs/research/kunoichi-succession/game-skills.json'
+import maeguFile from '../../docs/research/maegu-awakening/game-skills.json'
 import musaFile from '../../docs/research/musa-succession/game-skills.json'
+import wizardFile from '../../docs/research/wizard-succession/game-skills.json'
+import woosaFile from '../../docs/research/woosa-succession/game-skills.json'
 import { buildingOptions, fromSeq } from './comboBuilder.ts'
 import { scoreCombo, sourceData } from './dpsMethod.ts'
 import { gameSource } from './gameMethod.ts'
@@ -109,5 +113,68 @@ describe('a cooldown that another skill ends', () => {
     // It swapped the ammunition too: 4775% a hit for 5258%.
     expect(steps[2].damage! / steps[0].damage!).toBeCloseTo(4775 / 5258, 3)
     expect(scoreDeadeye('8953 8961 8990 8953').break).toMatchObject({ step: 4, kind: 'cooldown', skill: '8953' })
+  })
+
+  it('ends sooner by each use, also by those of the next pass of a loop', () => {
+    // class-mechanics.md, "Wizard Succession": Lightning 4 s and Voltaic Pulse 6 s off the 30 s of Voltaic Discharge.
+    const wizard = dataOf(wizardFile, 'wizard-succession')
+    const passOf = (seq: string) =>
+      scoreCombo({ seq, kind: 'loop', source: 'ours' }, wizard, optionsOf('wizard-succession')).duration
+    expect(passOf('~4999 4963 5308')).toBeCloseTo(30 - 6 - 4, 6)
+    expect(passOf('~4963 4999 5308')).toBeCloseTo(30 - 6 - 4, 6)
+  })
+})
+
+describe('states of which only two can be up', () => {
+  // class-mechanics.md, "Dosa Awakening", Check: combo A of the class in a loop sets off 8 circles of 9725%.
+  it('ends the oldest, and each is set off once by the skill it feeds', () => {
+    const dosa = dataOf(dosaFile, 'dosa-awakening')
+    const combo = '~8801 8803 8809 8808 8806 8797 8804 8793 8807 8789 8785 8806 8805'
+    const options = optionsOf('dosa-awakening')
+    const { steps } = scoreCombo({ seq: combo, kind: 'loop', source: 'ours' }, dosa, options)
+    const plain = scoreCombo(
+      { seq: combo, kind: 'loop', source: 'ours' },
+      { ...dosa, source: { ...dosa.source, states: () => undefined } },
+      options,
+    )
+    // The usual critical hits of a skill with no bonus: 63%, dps-method.md.
+    const circle = 9725 * 2.13085
+    const setOff = steps.flatMap(({ damage }, i) => {
+      const more = damage! - plain.steps[i].damage!
+      return more > 1 ? [[i + 1, Number((more / circle).toFixed(3))]] : []
+    })
+    expect(setOff).toEqual([1, 3, 4, 5, 8, 10, 11, 13].map((step) => [step, 1]))
+
+    // Water, earth and wood leave three circles, none of which the next feeds: metal then finds no water.
+    const last = (seq: string, data = dosa) =>
+      scoreCombo({ seq, kind: 'combo', source: 'ours' }, data, options).steps.at(-1)!.damage!
+    const without = { ...dosa, source: { ...dosa.source, states: () => undefined } }
+    expect(last('8810 8797') - last('8810 8797', without)).toBeCloseTo(circle, 0)
+    expect(last('8810 8808 8785 8797') - last('8810 8808 8785 8797', without)).toBe(0)
+  })
+})
+
+describe('a skill left before its first hit', () => {
+  // class-mechanics.md, "Woosa Succession": the cloud of Cloudrise, 7 x 5202% = 36 414%, goes on alone.
+  it('leaves behind what comes only then', () => {
+    const woosa = dataOf(woosaFile, 'woosa-succession')
+    const damageOf = (seq: string) =>
+      scoreCombo({ seq, kind: 'combo', source: 'ours' }, woosa, optionsOf('woosa-succession')).steps[0]
+        .damage!
+    // Its critical hits are certain: 2.79500 times as much, dps-method.md.
+    expect(damageOf('7633:0 7585')).toBeCloseTo(36414 * 2.795, 0)
+    expect(damageOf('7633:7 7585')).toBeCloseTo((5 * 4370 + 2 * 7283) * 2.795, 0)
+  })
+})
+
+describe('a stronger start', () => {
+  // class-mechanics.md, "Maegu Awakening", Check: Encore 14 860% plain, 18 575% out of an Emberclaw skill.
+  it('counts only when the skill before leads into it', () => {
+    const maegu = dataOf(maeguFile, 'maegu-awakening')
+    const encore = (seq: string) =>
+      scoreCombo({ seq, kind: 'combo', source: 'ours' }, maegu, optionsOf('maegu-awakening')).steps.at(-1)!
+        .damage!
+    expect(encore('7340 7341')).toBeCloseTo(14860 * 2.13085, 0)
+    expect(encore('7350 7340 7341')).toBeCloseTo(18575 * 2.13085, 0)
   })
 })

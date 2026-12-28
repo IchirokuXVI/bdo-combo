@@ -12,6 +12,17 @@
     {"skill": 7988, "what": "On cooldown", "on_cooldown": "only", "percents": [2538, 2538, 3045.6, 3045.6], "no_crit": true, "source": "https://docs.google.com/spreadsheets/d/1aXRP-lma2jCV_EC_lciF_V78UG5PZYEfJX1pXUwBxKA/edit, by Netherax, read 2026-12-25", "why": "On cooldown attack 1 does all of its damage and attack 2 does 30%, without critical hits."}
    ]
   },
+  "berserker-succession": {
+   "states": [
+    {"id": "bestial-rage", "name": "Bestial Rage", "seconds": 20, "start": 1, "why": "Seven skills give it for 20 s. A fight starts with it: the skills that give it can be used before."}
+   ],
+   "gives": [
+    {"state": "bestial-rage", "skills": [5411, 5435, 5440, 2905, 2906, 2907]}
+   ],
+   "versions": [
+    {"skill": 5425, "what": "Without Bestial Rage", "without": ["bestial-rage"], "by": 0.737706, "tooltip": 5425, "why": "The attack of the Beast Form, 2 hits of 4539%, comes only with Bestial Rage."}
+   ]
+  },
   "corsair-awakening": {
    "added": [
     {"skill": 6682, "what": "Actin' Cap'n", "percent": 1962, "hits": 2, "tooltip": 6715, "why": "The Actin' Cap'n comes with this skill, attacks once and leaves."},
@@ -24,6 +35,27 @@
     {"skill": 6698, "what": "Scallywag Trio", "percent": 2632, "hits": 2, "tooltip": 6715, "why": "The Scallywag Trio comes with this skill, attacks once and leaves."},
     {"skill": 6707, "what": "Scallywag Trio", "percent": 2632, "hits": 2, "tooltip": 6715, "why": "The Scallywag Trio comes with this skill, attacks once and leaves."},
     {"skill": 6701, "what": "Scallywag Trio", "percent": 2632, "hits": 2, "tooltip": 6715, "why": "The Scallywag Trio comes with this skill, attacks once and leaves."}
+   ]
+  },
+  "dark-knight-succession": {
+   "states": [
+    {"id": "mark", "name": "Mark", "seconds": 10, "why": "Seven skills brand the enemy for 10 s, and three make the mark explode."}
+   ],
+   "gives": [
+    {"state": "mark", "skills": [3075, 2341, 3076, 4791, 4809, 4794, 2346], "on": "hit"}
+   ],
+   "added": [
+    {"skill": 3075, "what": "Mark Branded", "percent": 515, "hits": 1, "crit": 0, "tooltip": 2378, "why": "It brands the enemy."},
+    {"skill": 2341, "what": "Mark Branded", "percent": 515, "hits": 1, "crit": 0, "tooltip": 2378, "why": "It brands the enemy."},
+    {"skill": 3076, "what": "Mark Branded", "percent": 515, "hits": 1, "crit": 0, "tooltip": 2378, "why": "It brands the enemy."},
+    {"skill": 4791, "what": "Mark Branded", "percent": 515, "hits": 3, "crit": 0, "tooltip": 2378, "why": "Each swing of it brands the enemy.", "starts": ["a", "c"]},
+    {"skill": 4791, "what": "Mark Branded, 2 swings", "percent": 515, "hits": 2, "crit": 0, "tooltip": 2378, "why": "Each swing of it brands the enemy.", "starts": ["b"]},
+    {"skill": 4809, "what": "Mark Branded", "percent": 515, "hits": 1, "crit": 0, "tooltip": 2378, "why": "It brands the enemy."},
+    {"skill": 4794, "what": "Mark Branded", "percent": 515, "hits": 1, "crit": 0, "tooltip": 2378, "why": "It brands the enemy."},
+    {"skill": 2346, "what": "Mark Branded", "percent": 515, "hits": 1, "crit": 0, "tooltip": 2378, "why": "It brands the enemy."},
+    {"skill": 4801, "what": "Mark Explosion", "with": {"mark": 1}, "takes": {"mark": 1}, "percent": 1029, "hits": 1, "crit": 1, "tooltip": 2378, "why": "It makes the mark on the enemy explode."},
+    {"skill": 4798, "what": "Mark Explosion", "with": {"mark": 1}, "takes": {"mark": 1}, "percent": 1029, "hits": 1, "crit": 1, "tooltip": 2378, "why": "It makes the mark on the enemy explode."},
+    {"skill": 4808, "what": "Mark Explosion", "with": {"mark": 1}, "takes": {"mark": 1}, "percent": 1029, "hits": 1, "crit": 1, "tooltip": 2378, "why": "It makes the mark on the enemy explode."}
    ]
   },
   "deadeye-ascension": {
@@ -71,6 +103,40 @@
     {"skill": 9056, "what": "Marni Rounds", "with": {"marni": 1}, "by": 0.8801, "tooltip": 9056, "why": "With Marni Rounds loaded it does the damage of the tooltip's list for them. Counted as a share of its damage with Regular Ammo, on one enemy."}
    ]
   },
+  "dosa-awakening": {
+   "states": [
+    {"id": "wood", "name": "Wood circle", "seconds": 10, "why": "A Wood skill leaves an Elemental Circle for 10 s."},
+    {"id": "fire", "name": "Fire circle", "seconds": 10, "why": "A Fire skill leaves an Elemental Circle for 10 s."},
+    {"id": "earth", "name": "Earth circle", "seconds": 10, "why": "A Earth skill leaves an Elemental Circle for 10 s."},
+    {"id": "metal", "name": "Metal circle", "seconds": 10, "why": "A Metal skill leaves an Elemental Circle for 10 s."},
+    {"id": "water", "name": "Water circle", "seconds": 10, "why": "A Water skill leaves an Elemental Circle for 10 s."}
+   ],
+   "groups": [
+    {"states": ["wood", "fire", "earth", "metal", "water"], "most": 2, "why": "Two circles at once: one more ends the oldest."}
+   ],
+   "gives": [
+    {"state": "wood", "skills": [8785, 8805]},
+    {"state": "fire", "skills": [8789, 8802, 8806]},
+    {"state": "earth", "skills": [8793, 8808]},
+    {"state": "metal", "skills": [8797, 8804, 8809]},
+    {"state": "water", "skills": [8801, 8803, 8810]}
+   ],
+   "added": [
+    {"skill": 8785, "what": "The Fire circle generates", "with": {"fire": 1}, "takes": {"fire": 1}, "percent": 1945, "hits": 5, "crit": 0, "tooltip": 8769, "why": "A Wood skill sets off a Fire circle that is out, once: 5 hits."},
+    {"skill": 8805, "what": "The Fire circle generates", "with": {"fire": 1}, "takes": {"fire": 1}, "percent": 1945, "hits": 5, "crit": 0, "tooltip": 8769, "why": "A Wood skill sets off a Fire circle that is out, once: 5 hits."},
+    {"skill": 8789, "what": "The Earth circle generates", "with": {"earth": 1}, "takes": {"earth": 1}, "percent": 1945, "hits": 5, "crit": 0, "tooltip": 8769, "why": "A Fire skill sets off a Earth circle that is out, once: 5 hits."},
+    {"skill": 8802, "what": "The Earth circle generates", "with": {"earth": 1}, "takes": {"earth": 1}, "percent": 1945, "hits": 5, "crit": 0, "tooltip": 8769, "why": "A Fire skill sets off a Earth circle that is out, once: 5 hits."},
+    {"skill": 8806, "what": "The Earth circle generates", "with": {"earth": 1}, "takes": {"earth": 1}, "percent": 1945, "hits": 5, "crit": 0, "tooltip": 8769, "why": "A Fire skill sets off a Earth circle that is out, once: 5 hits."},
+    {"skill": 8793, "what": "The Metal circle generates", "with": {"metal": 1}, "takes": {"metal": 1}, "percent": 1945, "hits": 5, "crit": 0, "tooltip": 8769, "why": "A Earth skill sets off a Metal circle that is out, once: 5 hits."},
+    {"skill": 8808, "what": "The Metal circle generates", "with": {"metal": 1}, "takes": {"metal": 1}, "percent": 1945, "hits": 5, "crit": 0, "tooltip": 8769, "why": "A Earth skill sets off a Metal circle that is out, once: 5 hits."},
+    {"skill": 8797, "what": "The Water circle generates", "with": {"water": 1}, "takes": {"water": 1}, "percent": 1945, "hits": 5, "crit": 0, "tooltip": 8769, "why": "A Metal skill sets off a Water circle that is out, once: 5 hits."},
+    {"skill": 8804, "what": "The Water circle generates", "with": {"water": 1}, "takes": {"water": 1}, "percent": 1945, "hits": 5, "crit": 0, "tooltip": 8769, "why": "A Metal skill sets off a Water circle that is out, once: 5 hits."},
+    {"skill": 8809, "what": "The Water circle generates", "with": {"water": 1}, "takes": {"water": 1}, "percent": 1945, "hits": 5, "crit": 0, "tooltip": 8769, "why": "A Metal skill sets off a Water circle that is out, once: 5 hits."},
+    {"skill": 8801, "what": "The Wood circle generates", "with": {"wood": 1}, "takes": {"wood": 1}, "percent": 1945, "hits": 5, "crit": 0, "tooltip": 8769, "why": "A Water skill sets off a Wood circle that is out, once: 5 hits."},
+    {"skill": 8803, "what": "The Wood circle generates", "with": {"wood": 1}, "takes": {"wood": 1}, "percent": 1945, "hits": 5, "crit": 0, "tooltip": 8769, "why": "A Water skill sets off a Wood circle that is out, once: 5 hits."},
+    {"skill": 8810, "what": "The Wood circle generates", "with": {"wood": 1}, "takes": {"wood": 1}, "percent": 1945, "hits": 5, "crit": 0, "tooltip": 8769, "why": "A Water skill sets off a Wood circle that is out, once: 5 hits."}
+   ]
+  },
   "drakania-awakening": {
    "forms": [
     {"id": "hexeblood", "name": "Hexeblood", "why": "Tectonic Slam, Storm Maul, Extinction and Flow: Obliterate lead into it, and Legacy goes to the other form."},
@@ -100,6 +166,15 @@
    "versions": [
     {"skill": 4664, "what": "Release", "with": {"ghost": 1, "soul": 1, "spirit": 1}, "on_cooldown": "either", "percents": [4032, 4032, 10478, 10478], "takes": {"ghost": 1, "soul": 1, "spirit": 1}, "tooltip": 4664, "why": "Used with all three jutsu up it does the damage of the release, and ends them. It can then be used on cooldown too, and does not start it again."},
     {"skill": 4663, "what": "Release", "with": {"ghost": 1, "soul": 1, "spirit": 1}, "percents": [7484, 7484], "takes": {"ghost": 1, "soul": 1, "spirit": 1}, "tooltip": 4663, "why": "Used with all three jutsu up it does the damage of the release, and ends them."}
+   ]
+  },
+  "maegu-awakening": {
+   "stronger": [
+    {"skill": 7353, "what": "Spiritforged", "by": 1.4, "starts": ["b", "c"], "source": "https://docs.google.com/spreadsheets/d/15VdYHURgGFxA362i7KboJRaaU-qNLtmObP3j2MShM0w/edit, by Netherax, read 2026-12-25", "why": "Straight out of an Emberclaw skill, Foxflare Charge, Hazy Path or a Spiritforged fan skill it comes out stronger. The game's files have a start of its own for it, without its damage."},
+    {"skill": 7365, "what": "Spiritforged", "by": 1.4, "starts": ["c"], "source": "https://docs.google.com/spreadsheets/d/15VdYHURgGFxA362i7KboJRaaU-qNLtmObP3j2MShM0w/edit, by Netherax, read 2026-12-25", "why": "Straight out of an Emberclaw skill, Foxflare Charge, Hazy Path or a Spiritforged fan skill it comes out stronger. The game's files have a start of its own for it, without its damage."},
+    {"skill": 7352, "what": "Spiritforged", "by": 1.45, "starts": ["b", "c"], "source": "https://docs.google.com/spreadsheets/d/15VdYHURgGFxA362i7KboJRaaU-qNLtmObP3j2MShM0w/edit, by Netherax, read 2026-12-25", "why": "Straight out of an Emberclaw skill, Foxflare Charge, Hazy Path or a Spiritforged fan skill it comes out stronger. The game's files have a start of its own for it, without its damage."},
+    {"skill": 7347, "what": "Spiritforged", "by": 1.35, "starts": ["e", "f"], "source": "https://docs.google.com/spreadsheets/d/15VdYHURgGFxA362i7KboJRaaU-qNLtmObP3j2MShM0w/edit, by Netherax, read 2026-12-25", "why": "Straight out of an Emberclaw skill, Foxflare Charge, Hazy Path or a Spiritforged fan skill it comes out stronger. The game's files have a start of its own for it, without its damage."},
+    {"skill": 7341, "what": "Spiritforged", "by": 1.25, "starts": ["b", "c"], "source": "https://docs.google.com/spreadsheets/d/15VdYHURgGFxA362i7KboJRaaU-qNLtmObP3j2MShM0w/edit, by Netherax, read 2026-12-25", "why": "Straight out of an Emberclaw skill, Foxflare Charge, Hazy Path or a Spiritforged fan skill it comes out stronger. The game's files have a start of its own for it, without its damage."}
    ]
   },
   "musa-succession": {
@@ -167,6 +242,13 @@
     {"skill": 5859, "what": "Axian", "percent": 868, "hits": 3, "tooltip": 5996, "why": "Axian is always out and attacks with this skill. The game does not say how many hits land; the class sheet counts 3.", "source": "https://docs.google.com/spreadsheets/d/1szPUxJEWCS9EO1lReNvPuYlb20xTsEL9bp1vEwZ-3hE/edit, by Vollkornbeet, read 2026-12-27"}
    ]
   },
+  "sage-awakening": {
+   "versions": [
+    {"skill": 6338, "what": "On cooldown", "on_cooldown": "either", "by": 1, "tooltip": 6338, "why": "Bolt can be used on cooldown while Overcharged, which skills used one after another always give."},
+    {"skill": 6336, "what": "On cooldown", "on_cooldown": "only", "by": 0.6, "source": "https://docs.google.com/spreadsheets/d/1wfGEFL6V1ejeGtLWNzwJesnmbyFt2px9uMATMP7YoWo/edit, by diego77b, read 2026-12-25", "why": "Damage reduced during cooldown (tooltip). The class sheet counts 60%."},
+    {"skill": 6332, "what": "On cooldown", "on_cooldown": "only", "by": 0.7, "source": "https://docs.google.com/spreadsheets/d/1wfGEFL6V1ejeGtLWNzwJesnmbyFt2px9uMATMP7YoWo/edit, by diego77b, read 2026-12-25", "why": "Damage reduced during cooldown (tooltip). The class sheet counts 70%."}
+   ]
+  },
   "seraph-ascension": {
    "forms": [
     {"id": "normal", "name": "the normal form", "why": "Without Sacramentum or Purgatum."},
@@ -179,6 +261,11 @@
     {"forms": ["normal", "sacramentum"], "skills": [9682, 9685, 9688, 9691, 9695, 9699, 9703, 9707, 9708, 9712, 9716, 9719, 9836]},
     {"forms": ["sacramentum"], "skills": [9773, 9776, 9780, 9783, 9787, 9791, 9795, 9856, 9858]},
     {"forms": ["purgatum"], "skills": [9800, 9803, 9806, 9809, 9813, 9817, 9821, 9825, 9829, 9833, 9857, 9859]}
+   ]
+  },
+  "shai-talent": {
+   "versions": [
+    {"skill": 3866, "what": "On cooldown", "on_cooldown": "only", "starts": ["a", "b", "c", "d"], "by": 1, "source": "https://docs.google.com/spreadsheets/d/12-yER4G7AE9dXPWOweShstTw_2RB7AYeqHKxZfCaQmo/edit, by Resto, read 2026-12-25", "why": "Its first throw into Go! can be used again and again: the class sheet counts all of its damage each time."}
    ]
   },
   "sorceress-succession": {
@@ -204,12 +291,52 @@
     {"skill": 2930, "what": "Heuklang", "percent": 933, "hits": 2, "tooltip": 1347, "why": "Heuklang is always out and near, and attacks with this skill."}
    ]
   },
+  "wizard-succession": {
+   "shortens": [
+    {"skill": 4991, "of": [4944, 4945], "seconds": 4, "why": "Each use takes 4 s off the cooldown of Meteor Shower."},
+    {"skill": 4993, "of": [4944, 4945], "seconds": 6, "why": "Each use takes 6 s off the cooldown of Meteor Shower."},
+    {"skill": 4995, "of": [4944, 4945], "seconds": 6, "why": "Each use takes 6 s off the cooldown of Meteor Shower."},
+    {"skill": 4967, "of": [4944, 4945], "seconds": 6, "why": "Each use takes 6 s off the cooldown of Meteor Shower."},
+    {"skill": 2170, "of": [4944, 4945], "seconds": 6, "why": "Each use takes 6 s off the cooldown of Meteor Shower."},
+    {"skill": 5308, "of": [4998, 4999], "seconds": 4, "why": "Each use takes 4 s off the cooldown of Voltaic Discharge."},
+    {"skill": 4954, "of": [4998, 4999], "seconds": 6, "why": "Each use takes 6 s off the cooldown of Voltaic Discharge."},
+    {"skill": 4955, "of": [4998, 4999], "seconds": 6, "why": "Each use takes 6 s off the cooldown of Voltaic Discharge."},
+    {"skill": 5310, "of": [4998, 4999], "seconds": 6, "why": "Each use takes 6 s off the cooldown of Voltaic Discharge."},
+    {"skill": 5312, "of": [4998, 4999], "seconds": 6, "why": "Each use takes 6 s off the cooldown of Voltaic Discharge."},
+    {"skill": 4963, "of": [4998, 4999], "seconds": 6, "why": "Each use takes 6 s off the cooldown of Voltaic Discharge."},
+    {"skill": 5314, "of": [4959, 4960], "seconds": 3, "why": "Each use takes 3 s off the cooldown of Earthquake."},
+    {"skill": 4957, "of": [4959, 4960], "seconds": 3, "why": "Each use takes 3 s off the cooldown of Earthquake."},
+    {"skill": 4958, "of": [4959, 4960], "seconds": 3, "why": "Each use takes 3 s off the cooldown of Earthquake."},
+    {"skill": 4961, "of": [4959, 4960], "seconds": 6, "why": "Each use takes 6 s off the cooldown of Earthquake."},
+    {"skill": 5302, "of": [4949, 4950], "seconds": 2, "why": "Each use takes 2 s off the cooldown of Blizzard."},
+    {"skill": 5304, "of": [4949, 4950], "seconds": 5, "why": "Each use takes 5 s off the cooldown of Blizzard."},
+    {"skill": 5306, "of": [4949, 4950], "seconds": 5, "why": "Each use takes 5 s off the cooldown of Blizzard."},
+    {"skill": 4965, "of": [4949, 4950], "seconds": 5, "why": "Each use takes 5 s off the cooldown of Blizzard."}
+   ]
+  },
   "woosa-awakening": {
+   "states": [
+    {"id": "waltz", "name": "Perilous Waltz once more", "seconds": 10, "why": "For 10 s after Perilous Waltz it can be used once more."}
+   ],
+   "gives": [
+    {"state": "waltz", "skills": [7687], "without": ["waltz"]}
+   ],
+   "versions": [
+    {"skill": 7687, "what": "Second use", "with": {"waltz": 1}, "on_cooldown": "only", "takes": {"waltz": 1}, "percents": [3114, 3114, 0], "tooltip": 7687, "why": "The second use does attack 2: 2 hits of 3114%."}
+   ],
    "added": [
     {"skill": 7687, "what": "Sari Flower", "percent": 1537, "hits": 4, "tooltip": 7692, "why": "Flow: Bloom plants one more flower when this skill is used off cooldown, and with enemies around it goes off at once."},
     {"skill": 7701, "what": "Sari Flower", "percent": 1537, "hits": 4, "tooltip": 7692, "why": "Flow: Bloom plants one more flower when this skill is used off cooldown, and with enemies around it goes off at once."},
     {"skill": 7705, "what": "Sari Flower", "percent": 1537, "hits": 4, "tooltip": 7692, "why": "Flow: Bloom plants one more flower when this skill is used off cooldown, and with enemies around it goes off at once."},
     {"skill": 7712, "what": "Sari Flower", "percent": 1537, "hits": 4, "tooltip": 7692, "why": "Flow: Bloom plants one more flower when this skill is used off cooldown, and with enemies around it goes off at once."}
+   ]
+  },
+  "woosa-succession": {
+   "added": [
+    {"skill": 7633, "what": "The cloud goes on alone", "percent": 5202, "hits": 7, "left_early": true, "tooltip": 7633, "why": "Left early with Flitting Step, Yangban Step or Wingbeat, Cloudrise leaves its cloud behind, which attacks by itself."}
+   ],
+   "left_out": [
+    {"skills": [7607, 7608, 7616, 7627, 7630, 7546], "what": "Storm clouds", "why": "It is not known how many hits of a storm cloud land on one enemy, so none is counted."}
    ]
   },
   "wukong-ascension": {

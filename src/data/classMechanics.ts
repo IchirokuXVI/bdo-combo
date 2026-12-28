@@ -100,6 +100,8 @@ export type Version = Sourced &
     takes?: Readonly<Record<string, number>>
     /** The skill whose tooltip gives `percents`. */
     tooltip?: number
+    /** The starts of the skill that have it. Left out: every one. */
+    starts?: readonly string[]
   }
 
 /** Hits that land together with the skill's own. */
@@ -113,27 +115,37 @@ export type Addition = Sourced & Asks & {
   hits: number
   /** The starts of the skill that bring them. Left out: every one. */
   starts?: readonly string[]
+  /** They come when the skill is left before its first own hit, and only then: a cloud that goes on alone. */
+  left_early?: true
   /** The skill whose tooltip gives `percent`. */
   tooltip?: number
 }
 
-/** A stronger version of the skill's own hits that is always on. */
-export type Stronger = Sourced & { by: number }
+/** A stronger version of the skill's own hits: always on, or in the starts that some skills lead into. */
+export type Stronger = Sourced & { by: number; starts?: readonly string[] }
+
+/** States of which only so many can be up: one more ends the oldest. */
+export type StateGroup = { states: readonly string[]; most: number; why: string }
+
+/** Something these skills do that is not counted, for a user to read in Checks. */
+export type LeftOut = { skills: readonly number[]; what: string; why: string }
 
 export type ClassMechanics = {
   added?: readonly Addition[]
   stronger?: readonly Stronger[]
   states?: readonly StateData[]
+  groups?: readonly StateGroup[]
   gives?: readonly GiveData[]
   versions?: readonly Version[]
   forms?: readonly FormData[]
   in_form?: readonly InForm[]
   to_form?: readonly ToForm[]
   shortens?: readonly Shortens[]
+  left_out?: readonly LeftOut[]
 }
 
 // docs/research/damage/class-mechanics.json
-export const CLASS_MECHANICS = mechanicsFile.specs as Readonly<Record<string, ClassMechanics>>
+export const CLASS_MECHANICS = mechanicsFile.specs as unknown as Readonly<Record<string, ClassMechanics>>
 
 /** What is always added to one use of a skill of this class and spec. */
 export function additionsOf(folder: string, skill: string): readonly Addition[] {
@@ -142,13 +154,24 @@ export function additionsOf(folder: string, skill: string): readonly Addition[] 
   )
 }
 
-/** The stronger version of the skill's own hits that counts, if it has one. */
+/** The stronger version of the skill's own hits, if it has one: always on, or only in some starts. */
 export function strongerOf(folder: string, skill: string): Stronger | undefined {
   return (CLASS_MECHANICS[folder]?.stronger ?? []).find((one) => String(one.skill) === skill)
 }
 
-/** How many times as much each own hit of the skill does. */
-export const strengthOf = (folder: string, skill: string) => strongerOf(folder, skill)?.by ?? 1
+/** Whether something that only some starts of a skill have counts for this one. */
+export const inStart = ({ starts }: { starts?: readonly string[] }, start: string | undefined) =>
+  !starts || (start !== undefined && starts.includes(start))
+
+/** How many times as much each own hit of the skill does, in this start. */
+export function strengthOf(folder: string, skill: string, start?: string) {
+  const stronger = strongerOf(folder, skill)
+  return stronger && inStart(stronger, start) ? stronger.by : 1
+}
+
+/** What the combo's skills do that is not counted (research-data-files.md, `left_out`). */
+export const leftOutOf = (folder: string, skills: readonly string[]): readonly LeftOut[] =>
+  (CLASS_MECHANICS[folder]?.left_out ?? []).filter((one) => one.skills.some((skill) => skills.includes(String(skill))))
 
 /** How many of `hits` added hits have landed after `landed` of the skill's own `of`: they are spread over them. */
 export const landedOf = (hits: number, landed: number, of: number) =>

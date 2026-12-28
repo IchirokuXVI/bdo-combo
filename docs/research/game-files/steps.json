@@ -56,6 +56,13 @@
       "source": "owner, 2026-12-28"
     },
     {
+      "spec": "shai-talent",
+      "skill": 3859,
+      "kind": "move",
+      "why": "Tuck-and-Roll does no damage. It is in every combo of the players, for its attack speed.",
+      "source": "https://docs.google.com/spreadsheets/d/12-yER4G7AE9dXPWOweShstTw_2RB7AYeqHKxZfCaQmo/edit, by Resto, read 2026-12-25"
+    },
+    {
       "spec": "sage-awakening",
       "skill": 6338,
       "kind": "move",

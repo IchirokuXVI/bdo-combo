@@ -55,6 +55,19 @@ const mechanicOf = (file: GameSkillsFile, no: string): Mechanic => ({
   stronger: strongerOf(specFolder(file), no),
   added: additionsOf(specFolder(file), no),
 })
+/**
+ * What of it the figures count: they are of one use, played in full. Of what
+ * comes only in some starts of the skill, the most that one start brings.
+ */
+const always = ({ stronger, added }: Mechanic): Mechanic => {
+  const most = added
+    .filter((one) => one.starts)
+    .reduce<Addition | undefined>((best, one) => (best && best.percent * best.hits >= one.percent * one.hits ? best : one), undefined)
+  return {
+    ...(stronger && !stronger.starts && { stronger }),
+    added: added.filter((one) => !one.left_early && (!one.starts || one === most)),
+  }
+}
 
 /**
  * The damage and the number of all hits of a skill: the tooltip's, or the
@@ -120,7 +133,7 @@ export function skillRows(
     ...Object.entries(file.skills).map(([no, skill]) => ({
       no,
       name: nameOf(skill, no),
-      line: `${skill.damage.length > 0 ? percent(allHits(skill, mechanicOf(file, no)).damage) : 'No damage'}, ${cooldownText(skill.cooldown)}`,
+      line: `${skill.damage.length > 0 ? percent(allHits(skill, always(mechanicOf(file, no))).damage) : 'No damage'}, ${cooldownText(skill.cooldown)}`,
       mark: skill.changed ? ('Changed' as const) : undefined,
       damaged: skill.damage.length > 0,
     })),
@@ -155,7 +168,8 @@ const pvpShare = (tooltip: readonly string[]) =>
 
 const NO_VALUE = 'no value'
 
-function figures(skill: GameSkill, mechanic: Mechanic): Figure[] {
+function figures(skill: GameSkill, all: Mechanic): Figure[] {
+  const mechanic = always(all)
   const read = (field: string, text: (value: never) => string) => {
     const change = skill.changed?.find((one) => one.field === field)
     if (!change) return undefined

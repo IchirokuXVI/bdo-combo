@@ -572,8 +572,11 @@ def class_states_problems(at, kinds, skills, tooltips):
                 out.append(f'{w}: an unknown field, or on is not hit')
             if kind != 'versions':
                 continue
-            if {'skill', 'what', 'why'} - set(r) or set(r) - {'skill', 'what', 'why', 'source', 'tooltip', 'percents', 'by', 'crit', 'no_crit', 'takes', *ASKS}:
+            if {'skill', 'what', 'why'} - set(r) or set(r) - {'skill', 'what', 'why', 'source', 'tooltip', 'percents', 'by', 'crit', 'no_crit', 'takes', 'starts', *ASKS}:
                 out.append(f'{w}: needs skill, what and why, and no unknown field')
+            starts = [set(skills.get(str(n), {}).get('starts', {})) for n in numbers]
+            if 'starts' in r and (not r['starts'] or set(r['starts']) - starts[0] or 'takes' in r):
+                out.append(f'{w}: starts are those of the skill, and such a version takes nothing')
             if 'percents' in r and 'by' in r or not (set(r) & {*ASKS}):
                 out.append(f'{w}: has percents or by, not both, and asks for something')
             if 'tooltip' not in r and 'source' not in r:
@@ -581,11 +584,17 @@ def class_states_problems(at, kinds, skills, tooltips):
             if 'source' in r and not MECHANIC_SOURCE.match(r['source']):
                 out.append(f'{w}: {MECHANIC_SOURCE_IS}')
             lines = [d['percent'] for d in tooltips.get(str(r.get('tooltip')), {}).get('damage', [])]
-            if 'tooltip' in r and set(r.get('percents', [])) - set(lines):
+            if 'tooltip' in r and set(r.get('percents', [])) - {0, *lines}:  # 0: that attack does not come
                 out.append(f"{w}: the tooltip of {r['tooltip']} does not have every one of {r['percents']}")
-            # A skill that needs a state for it (Serene Mind) has no way in of its own on cooldown.
-            if r.get('on_cooldown') and not r.get('with') and not all(skills[str(n)].get('usable_on_cooldown') for n in numbers):
+            # A skill that needs a state for it (Serene Mind) has no way in of its own on cooldown, nor has one that always may (Bolt).
+            if r.get('on_cooldown') == 'only' and not r.get('with') and not all(skills[str(n)].get('usable_on_cooldown') for n in numbers):
                 out.append(f'{w}: the game does not let it be used on cooldown')
+    for g in kinds.get('groups', []):
+        if set(g) != {'states', 'most', 'why'} or type(g['most']) is not int or not 0 < g['most'] < len(g['states']) or set(g['states']) - set(states):
+            out.append(f"{at}: group {g.get('states')}: needs states of the class, why, and most, below their number")
+    for r in kinds.get('left_out', []):
+        if set(r) != {'skills', 'what', 'why'} or not usable(r['skills']):
+            out.append(f"{at}: left_out {r.get('what')}: needs what, why, and skills that can be used")
     out += [f'{at}: nothing uses the state {i}' for i in sorted(set(states) - used - set(forms))]
     return out
 
@@ -600,7 +609,7 @@ def class_mechanics_problems():
             out.append(f'{at}: {spec}: no such class and spec'); continue
         skills = _load(os.path.join(RESEARCH, spec, 'game-skills.json'))['skills']
         tooltips = _load(os.path.join(RESEARCH, spec, TOOLTIPS))['skills']
-        out += [f'{at}: {spec}: unknown kind {k}' for k in set(kinds) - {'added', 'stronger', 'states', 'gives', 'versions', 'forms', 'in_form', 'to_form', 'shortens'}]
+        out += [f'{at}: {spec}: unknown kind {k}' for k in set(kinds) - {'added', 'stronger', 'states', 'gives', 'versions', 'forms', 'in_form', 'to_form', 'shortens', 'groups', 'left_out'}]
         out += class_states_problems(f'{at}: {spec}', kinds, skills, tooltips)
         for kind, values in (('added', {'percent', 'hits'}), ('stronger', {'by'})):
             rows = kinds.get(kind, [])
@@ -609,7 +618,7 @@ def class_mechanics_problems():
             for r in rows:
                 w = f"{at}: {spec} {r.get('skill')}, {r.get('what')}"
                 needs = {'skill', 'what', 'why', *values}
-                if needs - set(r) or set(r) - needs - {'source'} - ({'starts', 'tooltip', 'crit', 'takes', *ASKS} if kind == 'added' else set()):
+                if needs - set(r) or set(r) - needs - {'source'} - ({'starts', 'tooltip', 'crit', 'takes', 'left_early', *ASKS} if kind == 'added' else {'starts'}):
                     out.append(f'{w}: needs {sorted(needs)}'); continue
                 if not all(_num(r[v]) and r[v] > 0 for v in values) or type(r.get('hits', 1)) is not int:
                     out.append(f'{w}: {sorted(values)} must be numbers above 0, and hits a whole one')

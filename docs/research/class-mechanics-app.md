@@ -27,25 +27,25 @@ a skill because of a state ([decision 0081](../../specs/decisions/0081-what-a-cl
 | Drakania Awakening | two forms with their own skills | yes, since 2026-12-28 | nothing | each skill's form and what switches it (files), confirmed by every guide |
 |  | second attack of 7013 and 7035 | yes, since 2026-12-28 | nothing | F held or pressed; 29 328% and 17 148% |
 |  | 6992 entered at its third attack | yes | nothing | after 7017, 7019, 7009 and 7045, and at its fourth after 6999, 7002 and 7014, as the files have it. No known combo uses it |
-| Berserker Succession | Bestial Rage | yes | nothing, when it counts as always on | given again every 13 to 20 s |
+| Berserker Succession | Bestial Rage | yes, since 2026-12-28 | nothing | given again every 13 to 20 s |
 |  | Tackling Rock twice in a row | yes, since 2026-12-28 | nothing | the second use has its full damage (files, S71): 25 160% in 31 frames |
 |  | Lava Piercer's reset | no | nothing: 212% | only a way to move |
-| Woosa Succession | Storm Clouds of 7662 | no | N1, N2 | 10 hits of 1120%, 15 s, one a place (files, S231, S71) |
-|  | Cloud of Cloudrise | partly | N1 | 36 414%, while she already does the next skill |
+| Woosa Succession | Storm Clouds of 7662 | no, and Checks says so | how many hits land (question 42) | 10 hits of 1120%, 15 s, one a place (files, S231, S71) |
+|  | Cloud of Cloudrise | yes, since 2026-12-28 | nothing | 36 414%, while she already does the next skill |
 |  | Wingbeat's second attack | yes, since 2026-12-28 | nothing | 32 542% with SPACE |
 |  | Rain's Thirst | no | nothing: it depends on damage taken | 33% of it comes back, 12 s |
-| Dosa Awakening | Elemental Circles | no | N1, N2, N12 | 5 hits of 1945%, 10 s, two at most; one attack each (files, S71) |
+| Dosa Awakening | Elemental Circles | yes, since 2026-12-28 | nothing | 5 hits of 1945%, 10 s, two at most; one attack each (files, S71) |
 |  | a second attack of the same circle | no | nothing: leave it out | strict timing, perhaps a fault of the game; players count 6 in 14 |
 |  | All AP +22 after an element skill | partly | the buff in our data | 5 s, renewed by each skill |
-| Woosa Awakening | Flowers that attack later | partly | N1, or the data alone | their damage can be a fixed part of the skill that plants them: 20% of combo A |
+| Woosa Awakening | Flowers that attack later | yes, since 2026-12-28 | nothing | their damage can be a fixed part of the skill that plants them: 20% of combo A |
 |  | Extra flowers of 7692 | yes, since 2026-12-28 | nothing | 1537% x4 more with 4 skills off cooldown |
-|  | Second use of 7687 within 10 s | no | N7 | 3114% x2 |
+|  | Second use of 7687 within 10 s | yes, since 2026-12-28 | nothing | 3114% x2 |
 |  | Flowers planted before the pull | no | nothing: they count once | leave out of a loop |
 | Nova Awakening | Accel: 7 skills change to another version | yes, since 2026-12-28 | nothing | both versions' damage (S71) |
 |  | Star's Breath fills the bar | no | N3, only if Accel is not counted as always on | each skill's gain (S231). Two skills and Fuse Gravity bring back most of it |
 |  | All AP +40 of En Garde | partly | N6 | 30 s of 30 |
 | Sage Awakening | Overcharged | partly | the time of a step after Bolt | it changes no damage; one skill uses it up (S253) |
-|  | Bolt and three attacks on cooldown | no | N4 | 60 and 70% (S71) |
+|  | Bolt and two attacks on cooldown | yes, since 2026-12-28 | nothing | 60 and 70% (S71). The last attack of 6323 is one of two, never both |
 |  | Two buffs of the same kind | yes | nothing: the app counts the highest one (`ofSkills` in `dpsMethod.ts`) | S71 counts the highest too |
 | Sorceress Succession | Shards that make a skill stronger | yes, since 2026-12-28, but for 4603 | N2, N3 only for an exact count | x1.4 on four skills (S71), and a normal rotation never runs out |
 |  | Second attacks of 4579, 4593, 4582 | 4582, since 2026-12-28 | the fifth hit of 4593 and the second attack of 4579 are not read | 29 516, 48 840 and 40 176% |
@@ -57,7 +57,7 @@ a skill because of a state ([decision 0081](../../specs/decisions/0081-what-a-cl
 |  | Switch 'N Load makes the last skill ready again | yes, since 2026-12-28 | nothing | which seven skills, and that it must come straight after |
 | Ranger Awakening | The seed of Regeneration | yes | nothing | counted with the skill, as players do |
 |  | Breezy Blade and two others on cooldown | no | N4 | 80% for one, "no loss" for two (S71) |
-| Shai | One-Two-Three again before its cooldown ends | no | N4, with a share of 100% for Go! | three in a row at full damage (S71, S258) |
+| Shai | One-Two-Three again before its cooldown ends | yes, since 2026-12-28 | nothing | three in a row at full damage (S71, S258) |
 |  | AP buff of songs over that of leaves | yes | nothing: the app counts the highest one | S259 |
 | Nova Succession | Guards and Axian attack with her | yes, since 2026-12-28 | a test: the tooltip and S71 give other numbers of hits | always out |
 | Sorceress Awakening | Shards for one more charge or spin | partly | the stronger line in the data; N2, N3 only for an exact count | 49 861% for 1796, 38 262% for 1804 |
@@ -65,7 +65,7 @@ a skill because of a state ([decision 0081](../../specs/decisions/0081-what-a-cl
 | Striker Awakening | Shards make three skills stronger | no | N2, N3, or count them as always there | Skull Crusher x1.24, Rampaging Predator x1.30, Fallout x1.20, measured by the owner (2026-12-28) |
 |  | Prey Hunt | partly | N7 | the stronger version of four skills (files) |
 |  | Echo Spirit's extra hits | partly | N7 | hits known, its time not (question 34) |
-| Maegu Awakening | Spiritforging: another version after some skills | no | N7, N12 | factors of 5 skills (S71) |
+| Maegu Awakening | Spiritforging: another version after some skills | yes, since 2026-12-28 | nothing | factors of 5 skills (S71) |
 |  | Fleche after Torrent or Hazy Path | no | a third of the damage for that pair | S71; a fault that may be put right |
 | Striker Succession | Roaring Tiger and Savage Fang with shards | partly | the stronger line in the data; N2, N3 for an exact count | Roaring Tiger x1.211 on all 3 hits, measured by the owner (2026-12-28); Savage Fang x1.3 on the first attacks (S71) |
 |  | Prey Hunt | partly | N7 | counted for two of three skills already |
@@ -99,20 +99,20 @@ The size is our own estimate from the figures on each class's page (`computed`),
 | second attacks that ask for a key more | Drakania A, Woosa S, Sorceress S, Nova A, Sage A, Nova S, Striker A, Striker S, Maehwa S, Corsair A, Tamer A, and others in [class-data-figures.md](class-data-figures.md) | a skill up to 2 to 3 times stronger |
 | helpers that attack with her | Tamer S. Nova S, Corsair A and Tamer A are built | 4% of a combo |
 | shards that are always there | Sorceress A, Striker S. Sorceress S and Mystic A are built | 4263 to 31 821% each time |
-| Go! of Shai, which has no figure at all | Shai | more than half of a combo |
+| Go! of Shai | Shai: built | more than half of a combo |
 
 **A new part of the app is needed**, the most asked for first:
 
 | need | what the app must learn | specs | what is known | what is not |
 |---|---|---|---|---|
-| N7 | another version of a skill in a state | Woosa A, Striker A, Maegu A, Striker S, Wukong, Drakania S, Maehwa S, Corsair A | both versions. For Striker S, Wukong and Maehwa S the state can count as always on: then it is only data | nothing |
-| N4 | a use on cooldown | Ninja S, Musa S, Agent S, Sage A, Ranger A, Shai, Maehwa S | shares of 30 to 100% from sheets, those of Musa from the owner; see [use-on-cooldown.md](damage/use-on-cooldown.md) | the client's files have no share |
-| N1, N2 | something with a time on the ground or on the enemy, that a later skill uses | Musa S, Woosa S, Dosa A, Corsair A, and Woosa A for her extra flowers | what gives it, how long it stays, what it does | the size of a cloud's hit (question 42), a second call of the cannoneers (question 46) |
+| N7 | another version of a skill in a state | Striker A, Striker S, Wukong, Drakania S, Maehwa S, Corsair A | both versions. For Striker S, Wukong and Maehwa S the state can count as always on: then it is only data | nothing |
+| N4 | a use on cooldown | Ranger A, Maehwa S. Built: Ninja S, Musa S, Agent S, Sage A, Shai | shares of 30 to 100% from sheets, those of Musa from the owner; see [use-on-cooldown.md](damage/use-on-cooldown.md) | the client's files have no share |
+| N1, N2 | something with a time on the ground or on the enemy, that a later skill uses | Corsair A. Built: Musa S, Dosa A, and Woosa S but for its storm clouds | what gives it, how long it stays, what it does | the size of a cloud's hit (question 42), a second call of the cannoneers (question 46) |
 | N3 | a counter that skills fill and use | Drakania S, Mystic S | who gives and who takes | how much each filler gives for Mystic S (question 48) |
-| N8 | forms with their own skills | Drakania A, Nova A, Deadeye | everything | |
+| N8 | forms with their own skills | built: Drakania A, Nova A, Seraph, Deadeye | everything | |
 | N10 | a version picked before the fight | Agent S, Wukong | everything | |
-| N5 | extra hits by themselves | Musa S, Corsair A | everything | |
-| N19 | a cooldown that another skill ends | Deadeye | everything | |
+| N5 | extra hits by themselves | Corsair A. Built: Musa S | everything | |
+| N19 | a cooldown that another skill ends | built: Deadeye, Wizard S | everything | |
 
 N12 and N13 (the search tells states apart, the builder says why a skill is weak) come with N1, N3, N7 and N8, so they are not counted apart.
 N6 is small: Nova A's and Agent S's class buff.

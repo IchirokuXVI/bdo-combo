@@ -17,7 +17,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | what it changes | each explodes by itself, after a time or when an enemy is near: 3005% x6 (Life Lure), 1537% x4 (Seocheon Field), 1537% x7 (Bloomburst), 1827% x6 (Bloom Deluge), Critical Hit Rate +40% (7692) |
 | used up or runs out | the explosion; 7687 Perilous Waltz makes those of three skills explode at once |
 | when it does not work | no enemy near |
-| what the app does today | counted as an attack of the skill that plants them: every hit for Life Lure and Bloomburst; for Seocheon Field one flower where the sheet has two; for Bloom Deluge 1 hit of 6 |
+| what the app does | counted as an attack of the skill that plants them: every hit for Life Lure, Bloomburst and Bloom Deluge; for Seocheon Field one flower where the sheet has two |
 | source of each value | tooltips of 7685 to 7692 |
 
 ### Second Perilous Waltz
@@ -30,7 +30,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | what it changes | it can be used once more |
 | used up or runs out | the second use |
 | when it does not work | the 10 s are over |
-| what the app does today | not counted |
+| what the app does | counted since 2026-12-28: within 10 s it can be used once more, on cooldown, for 3114% x2 |
 | source of each value | tooltip of 7687; buffs 12381 and 12382 in groups 2335 and 2336 |
 
 ## Combos
@@ -108,7 +108,7 @@ players, not tested by us.
 | One skill (S + E) always counts as a back attack | player | S251, S252, both 2026 |
 | The order is short and the same in three guides: Shift + RMB, RMB, E, W + RMB, RMB, W + E, E, S + E, Shift + E, Shift + LMB, Shift + F | player | S232; close to S251, S252 |
 
-**In the app**: the flowers are counted with the skill that plants them, those of the Sari Flower too since 2026-12-28. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+**In the app**: the flowers are counted with the skill that plants them, those of the Sari Flower too since 2026-12-28, and so is the second use of Perilous Waltz. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
 
 Still missing: nothing that keeps it from being built. How many flowers stand before a pull is the player's matter.
 

@@ -202,6 +202,8 @@ export type MethodSource = {
   states: (classBuff: boolean) => ClassStates | undefined
   /** Whether a style of the generator and the suggestions leaves the skill out. */
   leftOut: (skill: string, style: string) => boolean
+  /** What these skills do that no figure counts, for a user to read. */
+  notCounted: (skills: readonly string[]) => readonly { what: string; why: string }[]
   /**
    * The use cut short by `next`; none when `next` cannot follow. `hits`: it
    * is left once it has landed that many (decision 0067). Left out, or a
@@ -702,6 +704,7 @@ export function footageSource(
     again: () => false,
     states: () => undefined,
     leftOut: () => false,
+    notCounted: () => [],
     // The footage does not say when the hits land.
     leaves: () => [],
     before: (skill, _from, next) => ending(skill, framesBefore(skillData, skill, next), next),
@@ -1118,7 +1121,8 @@ export function rulesOf(
     /** The codes it applies or renews. */
     const applied = new Set<string>()
     states?.use(started, { skill, at, up, landed: use.landed })
-    for (const code of use.applies) {
+    // The buffs of a skill are "nullified during cooldown".
+    for (const code of up?.has(ON_COOLDOWN) ? [] : use.applies) {
       if (code === without || !lengths.has(code)) continue
       started.set(code, at)
       applied.add(code)
@@ -1251,7 +1255,7 @@ export function rulesOf(
     const last = lastUse.get(keyOf(skill))
     if (last !== undefined && cooldown !== undefined) {
       if (states && upAfter && start - last < cooldown - EPSILON) {
-        const again = states.onCooldown(skill, upAfter(use, start, wait > EPSILON))
+        const again = states.onCooldown(skill, upAfter(use, start, wait > EPSILON), from)
         // After a written wait it is ready again, unless it does as much on cooldown.
         if (again && (again === 'either' || !afterWait)) return { use, start, wait, from, again: true }
       }
@@ -1396,6 +1400,7 @@ function score(
     walked: Walked[]
     broken?: ComboBreak
     lastUse: Map<string, number>
+    /** By when, from the start of the pass, each cooldown must be over: its first use, later by what is taken off before it. */
     firstUse: Map<string, number>
   }
   /** The step applies its buffs, but the one left out for `buffAdds`. */
@@ -1410,6 +1415,8 @@ function score(
     const walked: Walked[] = []
     const lastUse = new Map<string, number>()
     const firstUse = new Map<string, number>()
+    /** What a skill takes off the cooldown of one that this pass has not used yet: it counts for the pass before. */
+    const early = new Map<string, number>()
     for (const [j, i] of timedAt.entries()) {
       const prev = walked[j - 1]
       const begun = prev && { ...prev, skill: sequence[prev.i].skill, hits: sequence[prev.i].hits }
@@ -1438,10 +1445,11 @@ function score(
       for (const [skill, seconds] of states?.shortens(sequence[i].skill, direct) ?? []) {
         const used = lastUse.get(keyOf(skill))
         if (used !== undefined) lastUse.set(keyOf(skill), used - seconds)
+        else early.set(keyOf(skill), (early.get(keyOf(skill)) ?? 0) + seconds)
       }
       // One that does as much on cooldown need not be ready again in the next pass of a loop.
       const free = again || states?.onCooldown(sequence[i].skill, up) === 'either'
-      if (!free && !firstUse.has(key)) firstUse.set(key, start)
+      if (!free && !firstUse.has(key)) firstUse.set(key, start + (early.get(key) ?? 0))
       walked.push({ i, start, wait, up, speed: speedOf(up), from })
     }
     return { walked, lastUse, firstUse }

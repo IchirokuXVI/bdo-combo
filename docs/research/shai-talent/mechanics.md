@@ -17,7 +17,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | what it changes | her songs change: an area in front or at the aim; Forest's Echo, Earth's Tremble and Sun's Fury let her move |
 | used up or runs out | using it again |
 | when it does not work | - |
-| what the app does today | not counted; the damage is the same |
+| what the app does | not counted; the damage is the same |
 | source of each value | tooltip of 6471; buff 18483 in group 2186 |
 
 ### Go! repeats One-Two-Three
@@ -56,7 +56,7 @@ The player wrote keys; the numbers are ours, from the keys of `game-skills.json`
 
 | what | reason | what was checked |
 |---|---|---|
-| "One-Two-Three Part 1 -> Go!", three times in a row, is the heart of both combos of the sheet; the app can do it once | `our engine` | after the first time 3866 is on cooldown, ready in 2.31 s, and the app does not use a skill on cooldown (N4) |
+| "One-Two-Three Part 1 -> Go!", three times in a row, is the heart of both combos of the sheet; the app can do it once | `our engine` | after the first time 3866 is on cooldown, ready in 2.31 s, and the app did not use a skill on cooldown (N4). It does since 2026-12-28 |
 | A, 3859 Tuck-and-Roll: left out, no time in our data | `our data` | it has no time in `game-skills.json`: no attack or no start of its own was read, so no step can use it |
 | B, 3866 One-Two-Three V: on cooldown, ready in 2.31 s; put a wait before it (three times) | `our engine` | the players use its first part three times in a row through Go! |
 | A, time of a step: 0 of 2 within 10%; most apart: Kwik-Two (sheet 0.78 s, ours 1.09 s), Hop-Three (sheet 0.77 s, ours 0.96 s) | `not known` | The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 2 of the 2. All are in the table of times of the overview |
@@ -96,7 +96,7 @@ players, not tested by us.
 | Damage Reduction -20 of her skill does not add up with that of add-ons | player, after tests | S258 |
 | At most 30 Florin's Leaves; songs and Sun's Fury every 60 s | official; player | S231; S232 |
 
-**In the app**: no combo of today's players can be made: Go! has no damage in our data and it is more than half of theirs. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+**In the app**: since 2026-12-28 Go! has its damage, and One-Two-Three can be used again on cooldown at its full damage, as the sheet counts it. Out of Go! itself the files lead into its second throw only, so another skill comes between two of its first throws. Combo B gives 44 495 %/s, and the best of the generator at 10 s 79 494 against 69 931 (`computed`). The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
 
 Still missing: nothing that keeps it from being built. A check in the game that the second Go! has full damage would still be good (question 31).
 

@@ -591,12 +591,13 @@ seconds left, and for a loop the time round the restart.
 A buff that drops does not turn skills grey and does not stop Save. Checks
 also counts the skills with no timings.
 
-For a class from the game's files Checks has two more rows, after the
+For a class from the game's files Checks has three more rows, after the
 effects, with no "OK" or "Problem":
 
 | Row | When | Words |
 |---|---|---|
 | "Estimated times" | once a skill of the combo has a time | "Times are estimates from the game's files, at attack speed +44%." The speed is that of the figures shown: "Used" of Parameters, here 27% from the level and the default ticks, Hashashin's 7% and the add-on that is always on ([dps-method.md](dps-method.md)) |
+| "Not counted" | a skill of the combo does something we know of but cannot count: `left_out` of [`class-mechanics.json`](research-data-files.md#class-mechanicsjson) | "Storm clouds. It is not known how many hits of a storm cloud land on one enemy, so none is counted." |
 | "Pairs not sure" | a counted skill leaves into the next one by a way with `unsure` | "1 pair is not sure." or "3 pairs are not sure." |
 
 The page of a combo and the cards do not say either.

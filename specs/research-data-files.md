@@ -232,7 +232,10 @@ folder → its lists. A folder with nothing is left out.
 | `added` | `percent`, `hits` | yes | the damage of one added hit, final, and how many of them |
 | `added` | `tooltip` | no | the skill whose tooltip has `percent` |
 | `added` | `starts` | no | the starts of the skill that bring them. Left out: every one |
+| `added` | `left_early` | no | `true`: the hits come when the skill is left before its first own hit, and only then |
 | `stronger` | `by` | yes | the factor on each of the skill's own hits: 1.4 |
+| `stronger` | `starts` | no | as for `added` |
+| `left_out` | `skills`, `what`, `why` | yes | what these skills do that is not counted, for the user to read in Checks |
 
 A skill is in `stronger` once, and in `added` once for each `what`.
 
@@ -246,11 +249,13 @@ What a class builds up:
 | `states` | `start` | no | how much there is at the first step of a combo. Left out: none |
 | `states` | `class_buff` | no | `true`: it is up while the class buff is, and only then |
 | `states` | `wait_ends` | no | `true`: a wait ends it |
+| `groups` | `states`, `most`, `why` | yes | states of which only `most` can be up at once: one more ends the oldest |
 | `gives` | `state`, `skills` | yes | the state, and the numbers of the skills that give it |
 | `gives` | `amount` | no | how much each use gives. Left out: 1 |
 | `gives` | `on` | no | `hit`: once a hit has landed. Left out: when the skill is used |
 | `versions` | `skill`, `what`, `why`, `source`, `tooltip` | as above | `tooltip` has every one of `percents` |
 | `versions` | `percents` or `by` | no | the damage of each attack in playing order (a start with fewer has the last ones), or a factor on each. Neither: the usual damage |
+| `versions` | `starts` | no | the starts of the skill that have it. Left out: every one. Such a version uses nothing up |
 | `versions` | `crit`, `no_crit` | no | its own critical hit bonus, 0 to 1, in place of the skill's; `true`: never a critical hit |
 | `versions`, `added` | `takes` | no | state → how much of it is used up once a hit has landed |
 | `added` | `crit` | no | the critical hit bonus of those hits, in place of the skill's |

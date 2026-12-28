@@ -19,7 +19,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | what it changes | Kamasylvia Slash, Wheel of Fortune or Lunacy of Vedir makes it explode: 1029% with Critical Hit Rate 100% |
 | used up or runs out | by the explosion, which comes once: the next one needs a mark from another skill, never from the one that explodes it (the owner). Else it runs out |
 | when it does not work | no mark on the enemy |
-| what the app does today | not counted |
+| what the app does | counted since 2026-12-28: 515% for each swing that marks, and 1029% for the explosion |
 | source of each value | tooltips of 2378 and 4973; the owner, from the game, 2026-12-26; the attacks of 2378 in `darkelfaction_noweapon`, by [`game_files_attack_events.py`](../../../scripts/research/game_files_attack_events.py) |
 
 ## Combos

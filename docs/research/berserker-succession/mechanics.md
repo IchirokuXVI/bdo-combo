@@ -17,7 +17,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | what it changes | five skills change to Beast Form: 5425 Prime: Fierce Strike adds 4539% x2, max 4 hits; 5459 Weakling Hunt, 5441 Lava Piercer and 5443 Prime: Ancient Wave move otherwise |
 | used up or runs out | runs out; the skills that give it start it again. It can be counted like any buff of 20 s that those skills renew, so whether a rotation keeps it on comes out of the combo (the owner, 2026-12-26) |
 | when it does not work | - |
-| what the app does today | since 2026-12-26 the form with Beast Form is always counted: 34 610% for 5425 (4 x 6383 + 2 x 4539), also in a combo that has no skill that gives it. In our data only 5411 and 5442 carry the buff (group 732); 5435, 5440, 2905, 2906 and 2907 give it by the tooltip alone |
+| what the app does | since 2026-12-28 Bestial Rage is a state of 20 s: 34 610% for 5425 with it (4 x 6383 + 2 x 4539), 25 532% without. A combo starts with it; 5411, 5435, 5440, 2905, 2906 and 2907 give it again. 5442 does too, but it has no start in our data |
 | source of each value | tooltips of 5411, 5442, 5425; buff 19525 in group 732 |
 
 ### Prime: Berserk Form
