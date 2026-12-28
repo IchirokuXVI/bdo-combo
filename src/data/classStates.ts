@@ -29,6 +29,24 @@ const codeOf = (id: string, level: number) => `${STATE}${id}:${level}`
 export const isState = (code: string) =>
   code.startsWith(STATE) || code.startsWith(FORM) || code === ON_COOLDOWN
 
+/**
+ * The form that is on, by its place in the list. `start`: the form the combo started in; left out, the
+ * only one that is left, else the first.
+ */
+export function formAt(up: Iterable<string>, start?: number): number | undefined {
+  const now = formOf(up)
+  if (now === undefined) return undefined
+  const place = now[start ?? startOf(up)!]
+  return place === undefined || place === NOT ? undefined : Number(place)
+}
+
+/** The form a combo started in, by its place: the first of those from which every skill so far could come out. */
+export function startOf(up: Iterable<string>): number | undefined {
+  const now = formOf(up)
+  const start = now === undefined ? -1 : [...now].findIndex((one) => one !== NOT)
+  return start < 0 ? undefined : start
+}
+
 const formOf = (up: Iterable<string>) => {
   for (const code of up) if (code.startsWith(FORM)) return code.slice(FORM.length)
   return undefined
@@ -79,8 +97,13 @@ export type ClassStates = {
   shortens: (skill: string, after: string | undefined) => readonly (readonly [skill: string, seconds: number])[]
   /** How much of each state is up, and the form as one more, of which there is 1. */
   held: (up: ReadonlySet<string>) => readonly { id: string; level: number }[]
+  /** What is up at `at`, for the Timeline; no form, which `upForm` has. */
+  now: (started: ReadonlyMap<string, number>, at: number) => readonly StateNow[]
   spends: readonly Spend[]
 }
+
+/** A state as it is at a moment: how much there is of it, and for how long yet. */
+export type StateNow = { id: string; level: number; left?: number }
 
 /** The version of the skill that this up gives; none: it does its plain damage. */
 export const versionOf = (
@@ -103,6 +126,9 @@ export const conditionalOf = (
 /** Whether it depends on what is up. */
 export const isConditional = (asks: Asks) =>
   asks.with !== undefined || asks.without !== undefined || asks.on_cooldown !== undefined
+
+/** The code of so much of a state, in the set of what is up. */
+export const stateCode = codeOf
 
 /** What is up, as conditions ask for it. */
 export function holdsWith(
@@ -284,6 +310,13 @@ export function statesOf(
             .filter((one) => !right || one === after)
             .map((one) => [one, seconds] as const),
         ),
+    now: (started, at) =>
+      kept.flatMap((state): StateNow[] => {
+        const up = state.class_buff ? undefined : levelAt(started, state, at)
+        if (!up) return []
+        const { seconds } = state
+        return [{ id: state.id, level: up.level, ...(seconds !== undefined && { left: up.since + seconds - at }) }]
+      }),
     held: (up) => [
       ...kept.flatMap(({ id, codes }) => {
         const level = codes.findLastIndex((code) => up.has(code)) + 1

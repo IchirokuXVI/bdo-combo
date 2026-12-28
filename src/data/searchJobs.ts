@@ -17,7 +17,14 @@ export type SearchTask =
   | { kind: 'make'; input: Omit<GenerateInput, 'data'>; job: MakeJob }
 
 /** `search`: the same for every job of one search, so a worker prepares it once. */
-export type SearchRequest = { id: number; search: number; of: ClassSpec; task: SearchTask }
+export type SearchRequest = {
+  id: number
+  search: number
+  of: ClassSpec
+  /** `MethodData.learned` of the page's data. */
+  learned: readonly string[]
+  task: SearchTask
+}
 
 export type SearchReply =
   | { id: number; kind: 'looks'; looks: Look[] }

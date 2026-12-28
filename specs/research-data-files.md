@@ -269,6 +269,22 @@ What a class builds up:
 | `gives`, `versions`, `added` | `without` | no | states of which none may be up |
 | `gives`, `versions`, `added` | `on_cooldown` | no | `only`: when the skill is used on cooldown. `either`: then too, and nobody waits for the cooldown. Left out: only off cooldown |
 
+What a learned skill changes, and what the screens say:
+
+| list | field | required | values |
+|---|---|---|---|
+| `learned` | `skill`, `line`, `why` | yes | the number of a skill of `choices` in `game-skills.json`; what it does, for the window of skills |
+| `learned` | `form` | no | the form a combo starts in with it |
+| `learned` | `gives` | no | `skills`, `seconds`, `gives`: a buff that these skills then give on a hit |
+| `learned` | `stronger`, `versions` | no | as the lists above, only with it |
+| `shown` | `about` | with a state or a form | one line over the rows of the Timeline. It is no list but one object |
+| `shown` | `forms` | no | the name of the row of the forms. Left out: "Form" |
+| `states` | `units` | with `most` | what is counted: "ions" |
+| `states` | `worth` | no | how many one of it stands for: 3 for a level of 3 ions. Left out: 1 |
+| `states` | `when_up` | no | why a skill does less while it is up: "Carver: Typhoon is on cooldown" |
+| `states` | `given_by` | no | what gives it, in place of the names of the skills |
+| `forms` | `only` | no | what to say of a skill that only this form has |
+
 Of the versions of a skill the first that fits counts.
 `research_data.py` checks the shape, that the skill and its starts are there, and
 that the named tooltip still has the percentage.

@@ -253,6 +253,8 @@ export function GeneratorTab({
     iconOf: (code: string) => skills?.iconOf(code),
     cooldown: (code: string) => data?.source.cooldown(code),
     hasTime: (code: string) => data?.source.hasTime(code) ?? false,
+    learned: (code: string) =>
+      data?.source.mechanics?.learned?.find(({ skill }) => String(skill) === code),
   }
   const picked = shownChoices.filter((choice) =>
     choice.skills.some(({ no }) => picks.includes(String(no))),

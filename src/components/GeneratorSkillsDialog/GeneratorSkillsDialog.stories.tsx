@@ -91,6 +91,44 @@ export const Open = meta.story({
   },
 })
 
+/** Mocks 179 and 180: a skill that no combo uses says what it changes, and a form is the first group. */
+export const WhatASkillChanges = meta.story({
+  name: 'What a skill changes',
+  args: {
+    of: 'Sample class, Ascension',
+    picked: 1,
+    groups: [
+      {
+        title: 'Form',
+        note: 'The combo starts in it',
+        choices: [
+          [
+            { code: 'a', name: 'Sacramentum', line: '60 s. Opens 9 skills, closes 10', state: 'picked' },
+            { code: 'b', name: 'Purgatum', line: 'Not learned', state: 'not learned' },
+          ],
+        ],
+      },
+      {
+        title: 'Rabam skills',
+        note: '2 pairs',
+        choices: [
+          pair('Thunder', 1),
+          [
+            { code: 'c', name: 'Piercing Round', line: 'Changes 4 skills: monster DP −25 for 10 s', state: 'open' },
+            { code: 'd', name: 'Explosive Round', line: 'Changes 2 skills: damage +10%', state: 'open' },
+          ],
+        ],
+      },
+    ],
+  },
+})
+
+/** Mocks 181 and 182. */
+export const WhatASkillChangesOnAPhone = WhatASkillChanges.extend({
+  name: 'What a skill changes, on a phone',
+  globals: { viewport: { value: 'phone' } },
+})
+
 /** Mocks 156 and 157: one side at a time. */
 export const Phone = meta.story({
   globals: { viewport: { value: 'phone' } },

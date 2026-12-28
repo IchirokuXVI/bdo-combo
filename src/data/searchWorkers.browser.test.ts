@@ -67,3 +67,28 @@ test('the workers generate what the page would work out itself, in several round
   expect(made).toEqual(generateCombos(input))
   expect(shares).toEqual([...shares].sort((a, b) => a - b))
 })
+
+test('the workers count the learned skills the user picks', async () => {
+  const of = { class: 'Agent', spec: 'Succession' }
+  await loadGameSkills(of)
+  // Piercing Round makes four skills lower the monster's DP, so they come first. No combo has it: only the data knows.
+  const data = methodDataOf(sourceFor(of.class, of.spec), ['9993'])!
+  const input = {
+    steps: [],
+    skills: '7978 7984 7985 7987 7988 7971'.split(' '),
+    waits: false,
+    style: 'most-damage' as const,
+    excluded: new Set<string>(),
+    data,
+    options: methodOptions(defaultParameters(), { folder: 'agent-succession', skills: {} }),
+    end: { kind: 'time' as const, seconds: 5 },
+  }
+  const made = await new Promise<GeneratedCombos | NoCombo>((resolve, reject) => {
+    SEARCH.generate(of, input, {
+      progress: () => {},
+      done: resolve,
+      failed: () => reject(new Error('failed')),
+    })
+  })
+  expect(made).toEqual(generateCombos(input))
+})

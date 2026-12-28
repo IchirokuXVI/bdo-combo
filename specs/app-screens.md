@@ -504,7 +504,7 @@ settings. How they are searched, the styles and the ends are in
 [0074](decisions/0074-generated-loops.md); the skills to learn in
 [0066](decisions/0066-skills-that-cannot-be-learned-together.md). Mocks 147 to
 151, 153 to 158 and 163 to 165, approved by the owner on 2026-12-26, and 169 to
-174 for loops, approved on 2026-12-27. Built; the mocks stay
+174 for loops, approved on 2026-12-27, and 179 to 182 for learned skills that change others, approved on 2026-12-28. Built; the mocks stay
 until the owner accepts the build. Parameters, buffs and "Allow waits" are those of the
 other tabs and are not asked again.
 
@@ -526,6 +526,7 @@ other tabs and are not asked again.
 | Figures of the results | those the builder would show now. When the parameters or buffs changed since the search, the message says that other combos may be better now (agent, 2026-12-26) |
 | Details | a window with the figures, the skills to learn, and every skill in order with its time and, when it is left early, its hits ("Shadow Slash, first hit"). A wait has a row of its own; the wait back to the start of a loop is the last, "Wait, then start again" |
 | Choose skills | a window that keeps its height. "Learn one of each": both skills of each choice side by side; a press picks one, a press on the picked one takes the pick back, "Clear picks" takes back all. "Excluded": the cooldown option, a search field, and each skill with a time, with a tick. A pick locks the other skill there. A skill that is ticked keeps its place until the window is opened again. On a phone the two are tabs of the window |
+| A learned skill that changes others | a skill that no combo uses, such as Agent's rounds, says what it changes: "Changes 4 skills: monster DP −25 for 10 s". One that is a form is in the first group, "Form", "The combo starts in it". A pick counts in the Combo tab too, and the window says so. With no pick the better one for each combo counts, here, in the builder, on cards and on pages; the window "Details" lists it with the skills to learn. A form with no pick is the one the skills of the combo need |
 | Save combo | an outlined button on this tab, of the same width: the main one is "Generate combo" |
 | Height | that of the page, the settings and the results is the same before, during and after a search ([decision 0063](decisions/0063-builder-side-column-stays.md)) |
 
@@ -591,6 +592,14 @@ seconds left, and for a loop the time round the restart.
 A buff that drops does not turn skills grey and does not stop Save. Checks
 also counts the skills with no timings.
 
+Checks has these rows too, before the effects:
+
+| Row | When | Words |
+|---|---|---|
+| "Problem: timing", for a form | a skill that the form does not have | "Sundering Roar IV needs Dragonblood. Legacy leads into it." |
+| "Lower damage" | a skill does less than it could: one row for each skill and reason, with its steps. Not for a skill of the other form or with the other ammo, which is another way to play | "Step 4, Prime: Wheel of Wrath does 13,472%, not 29,020%: Spirit is not up." "Step 3, Prime: Roaring Tiger does its normal damage: 2 of 3 Martial Spirit Shards." "Step 6, Shock Relay does 60% of its damage: it is used on cooldown." |
+| "Learned skills" | a learned skill that changes others counts, or is the form the combo starts in | picked: "Counts Piercing Round, your pick in Skills of the generator.", "The combo starts in Sacramentum, your pick in Skills of the generator." Not picked: "Counts Piercing Round, the better one for this combo. Explosive Round does 1.6% less.", or "Piercing Round and Explosive Round do the same for this combo." |
+
 For a class from the game's files Checks has three more rows, after the
 effects, with no "OK" or "Problem":
 
@@ -626,7 +635,7 @@ What happens at every moment of the combo being built. The owner chose its
 place on 2026-12-24: collapsed under the combo, not a tab, a switch or a
 dialog. On 2026-12-25 the owner decided that a combo's own page does not show
 it: the damage chart there is enough. Mocks 133 to 136, 166 to 168 for the hits, and 160 to 162 for
-"What its buffs add". Built; the mocks stay
+"What its buffs add"; 175 to 178 for what a class builds up, approved by the owner on 2026-12-28. Built; the mocks stay
 until the owner accepts the build. Every time and figure is the DPS method's
 ([dps-method.md](dps-method.md)), at the attack speed of the figures shown.
 
@@ -642,6 +651,9 @@ until the owner accepts the build. Every time and figure is the DPS method's
 | Changing the hits of a skill | its bar is dragged to the left or right (owner, 2026-12-26; [decision 0073](decisions/0073-dragging-a-skill-in-the-timeline.md)). It stops only where the next skill can cut it short after another number of hits, 0 included, and at the end it has with all of them: never shorter or longer than the game allows, and not where the next skill is still on cooldown. While it is dragged the timeline shows the combo with that length, on the same scale, with a mark at each place it can end and "4 of 8 hits, 0.53 s" at the end it has. The rest of the page follows when it is let go: one change, which one Undo takes back; Escape gives the length back. Two lines at the right end of a bar mark a skill that can be dragged. With the focus on it, the left and right arrow keys do the same, one length at a time. On a touch screen only the selected skill is dragged; a swipe over another one scrolls. Not for the last skill, one before a wait, a grey one, or one whose file does not say when its hits land: they have one length |
 | Attack speed | with the buffs that are up |
 | Buffs | the effects of Checks, with the same longest gap; "Drops: longest gap 12.1 s" when it lasts less than that, "Never applied". Then the skill add-ons and passives that skills of the combo set off, with how long they last. An add-on is drawn from the first hit of its skill, not from the start of the skill, and the line over the lanes then says so ([decision 0070](decisions/0070-what-a-buff-counts-for.md)). A buff of down or air attack damage has no lane while the share of such hits is 0%, as it has no row in Checks and "Already up". What is always on has no lane; when it changes damage, the box says "Buffs that are always on" |
+| Built up | only for a class and spec that builds something up or has forms ([decision 0081](decisions/0081-what-a-class-builds-up.md)), between Buffs and Cooldowns: one lane for each state, under a line that says how long it lasts. A line with the icon of the skill that gives it, a bar while it is up, a ring where a skill uses it up; "Up for 5.7 s, used twice". Something there can be more of has a bar as high as the count, with its number: "12 of 18 at the end" when a fight starts with it, "Used up 2 times" when not. The form has a bar at all times with its name and the skill that led into it, "Dragonblood, by Legacy"; "Changes 2 times". The row is called "Form", for Deadeye "Ammo". The class buff has no lane: Parameters has it |
+| What is built up | a row of the box, over "What its buffs add", for the same classes. "When the skill starts": the form and since when; "This use", what the skill does with what is up and what it would do otherwise ("Normal attack", "Tooltip 13,472%. A release, with all three up, does 29,020%"), or what it gives; then each state, "Up", "29.2 s left", or "Not up" with the skills that give it. There is room for every place of it, so nothing moves from step to step |
+| Used on cooldown | a hollow line in Cooldowns, for a use while the skill is on cooldown. It does not start the cooldown again and is not in "Closest"; with no other second use that says "No skill is used twice off cooldown." The list "How to read it" names this line and the ring only when the combo has one |
 | Cooldowns | one lane for each skill, a part of a skill in the lane of its skill; a dotted line while it is ready and not used. "Only skills used more than once" leaves the others out. "Closest: Shuriken Malice is ready 0.02 s before step 20." is the use with the least time to spare; in a loop the next pass counts too |
 | Damage | the damage of each skill, and the combo's `%/s` up to the end of each one |
 | Loop | the pass that repeats, with the buffs and cooldowns left from the pass before. The line at the end says "Repeats at 14.49 s" |

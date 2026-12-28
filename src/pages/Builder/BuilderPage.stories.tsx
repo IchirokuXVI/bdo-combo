@@ -1136,6 +1136,33 @@ export const PickASkillToLearn = meta.story({
   },
 })
 
+/**
+ * A learned skill that changes others (mocks 177 and 179): with no pick the
+ * better one for the combo counts, and a pick counts in the Combo tab too.
+ */
+export const PickARound = meta.story({
+  loaders: withDataOf({ class: 'Agent', spec: 'Succession' }),
+  args: {
+    initial: {
+      ...emptyBuilder({ class: 'Agent', spec: 'Succession' }),
+      steps: fromSeq('7988 7967 7975 7971'),
+    },
+  },
+  play: async ({ canvas, userEvent }) => {
+    await expect(
+      await canvas.findByText(/^Counts Piercing Round, the better one for this combo\. /),
+    ).toBeVisible()
+    await userEvent.click(canvas.getByRole('tab', { name: 'Generator' }))
+    await userEvent.click(canvas.getByRole('button', { name: 'Choose skills' }))
+    await userEvent.click(canvas.getByRole('button', { name: /^Explosive Round/ }))
+    await userEvent.click(canvas.getByRole('button', { name: 'Close' }))
+    await userEvent.click(canvas.getByRole('tab', { name: 'Combo' }))
+    await expect(
+      canvas.getByText('Counts Explosive Round, your pick in Skills of the generator.'),
+    ).toBeVisible()
+  },
+})
+
 const loopSearch = searchUntilTold([LOOP])
 
 /**

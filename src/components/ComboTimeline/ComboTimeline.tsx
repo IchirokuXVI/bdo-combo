@@ -1,4 +1,5 @@
 import {
+  Fragment,
   useEffect,
   useLayoutEffect,
   useRef,
@@ -15,6 +16,7 @@ import {
   type ComboTimelineData,
   type Span,
   type StepEnd,
+  type Fact,
   type TimelineStep,
   type TimeUnit,
 } from '../../data/comboTimeline.ts'
@@ -180,7 +182,7 @@ export function ComboTimeline({ timeline, selected, onSelect, onHits, onTry }: C
     return <p className={styles.empty}>Add a skill that has a time, and the timeline shows here.</p>
   }
 
-  const { steps, buffs, end, soFar, damage, closest } = timeline
+  const { steps, buffs, built, end, soFar, damage } = timeline
   const perSecond = width / axis
   const place = (seconds: number) => `${(seconds / axis) * 100}%`
   const span = ({ from, to }: { from: number; to: number }): CSSProperties => ({
@@ -332,6 +334,22 @@ export function ComboTimeline({ timeline, selected, onSelect, onHits, onTry }: C
             </div>
           ))}
         </dl>
+        {built && (
+          <div className={styles.adds}>
+            <div className={styles.addsTitle}>
+              <div className={styles.strong}>What is built up</div>
+              <div className={styles.quiet}>When the skill starts</div>
+            </div>
+            <div className={styles.addsList}>
+              <Room places={built.places} />
+              {box.built && box.built.length > 0 ? (
+                <Facts facts={box.built} />
+              ) : (
+                <div className={styles.quiet}>{box.noAdds}</div>
+              )}
+            </div>
+          </div>
+        )}
         <div className={styles.adds}>
           <div className={styles.addsTitle}>
             <div className={styles.strong}>What its buffs add</div>
@@ -339,23 +357,11 @@ export function ComboTimeline({ timeline, selected, onSelect, onHits, onTry }: C
           </div>
           <div className={styles.addsList}>
             {/* Keeps room for the step that gives the most buffs: what is under the box stays in place. */}
-            <div aria-hidden="true" className={`${styles.facts} ${styles.room}`}>
-              {Array.from({ length: Math.max(1, timeline.mostAdds) }, (_, n) => (
-                <div key={n} />
-              ))}
-            </div>
+            <Room places={Math.max(1, timeline.mostAdds)} />
             {box.noAdds ? (
               <div className={styles.quiet}>{box.noAdds}</div>
             ) : (
-              <dl className={styles.facts}>
-                {box.adds.map(({ label, value, note }) => (
-                  <div key={label}>
-                    <dt>{label}</dt>
-                    <dd className={styles.value}>{value}</dd>
-                    <dd className={styles.quiet}>{note}</dd>
-                  </div>
-                ))}
-              </dl>
+              <Facts facts={box.adds} />
             )}
           </div>
         </div>
@@ -371,6 +377,10 @@ export function ComboTimeline({ timeline, selected, onSelect, onHits, onTry }: C
           <Label lane={styles.group} title="Buffs" />
           {buffs.map(({ code, name, note, problem }) => (
             <Label key={code} lane={styles.buff} title={name} note={note} strong={problem} />
+          ))}
+          {built && <Label lane={styles.group} title="Built up" />}
+          {built?.rows.map(({ id, name, note }) => (
+            <Label key={id} lane={styles.buff} title={name} note={note} />
           ))}
           <Label lane={styles.group} title="Cooldowns" />
           {cooldowns.map(({ code, name, icon, cooldown }) => (
@@ -549,21 +559,52 @@ export function ComboTimeline({ timeline, selected, onSelect, onHits, onTry }: C
                 {spans.map((one) => (
                   <Bar key={one.from} span={one} style={span(one)} />
                 ))}
-                {marks.map((mark) => {
-                  const by = steps.find((step) => step.at === mark.at)!
+                {marks.map((mark) => (
+                  <Mark
+                    key={mark.at}
+                    by={steps.find((step) => step.at === mark.at)!}
+                    left={place(mark.start)}
+                  />
+                ))}
+              </div>
+            ))}
+
+            {built && <Heading>{built.about}</Heading>}
+            {built?.rows.map(({ id, spans, marks }) => (
+              <div key={id} aria-hidden="true" className={`${styles.lane} ${styles.buff}`}>
+                {spans.map(({ from, to, text, share, used }) => {
+                  const left = place(from)
+                  const cut = Math.min(to, axis)
                   return (
-                    <span
-                      key={mark.at}
-                      title={`${by.name}, step ${mark.at + 1}`}
-                      className={styles.mark}
-                      style={{ left: place(mark.start) }}
-                    >
-                      <span className={styles.markIcon}>
-                        <SkillIcon code={by.code} src={by.icon} size="fill" />
-                      </span>
-                    </span>
+                    <Fragment key={from}>
+                      <div
+                        className={`${styles.laneBar} ${text === undefined ? '' : styles.stretch}`}
+                        style={
+                          {
+                            ...span({ from, to: cut }),
+                            ...(share !== undefined && { '--count': share }),
+                          } as CSSProperties
+                        }
+                      />
+                      {text !== undefined && (
+                        <span
+                          className={styles.stretchText}
+                          style={{ left, maxWidth: place(cut - from) }}
+                        >
+                          {text}
+                        </span>
+                      )}
+                      {used && <span className={styles.usedUp} style={{ left: place(cut) }} />}
+                    </Fragment>
                   )
                 })}
+                {marks.map((mark) => (
+                  <Mark
+                    key={mark.at}
+                    by={steps.find((step) => step.at === mark.at)!}
+                    left={place(mark.start)}
+                  />
+                ))}
               </div>
             ))}
 
@@ -573,7 +614,7 @@ export function ComboTimeline({ timeline, selected, onSelect, onHits, onTry }: C
                 checked={reusedOnly}
                 onChange={setReusedOnly}
               />
-              <span>{closestText(closest, unit)}</span>
+              <span>{closestText(timeline, unit)}</span>
             </Heading>
             {cooldowns.map(({ code, spans, ready, uses, early }) => (
               <div key={code} aria-hidden="true" className={`${styles.lane} ${styles.cooldown}`}>
@@ -583,8 +624,12 @@ export function ComboTimeline({ timeline, selected, onSelect, onHits, onTry }: C
                 {spans.map((one) => (
                   <Bar key={one.from} span={one} style={span(one)} />
                 ))}
-                {uses.map((use) => (
-                  <span key={use} className={styles.use} style={{ left: place(use) }} />
+                {uses.map(({ at: use, again }) => (
+                  <span
+                    key={use}
+                    className={`${styles.use} ${again ? styles.useAgain : ''}`}
+                    style={{ left: place(use) }}
+                  />
                 ))}
                 {early !== undefined && (
                   <span
@@ -654,6 +699,12 @@ export function ComboTimeline({ timeline, selected, onSelect, onHits, onTry }: C
             ['legendGrey', 'Not counted'],
             ['legendUse', 'A skill is used'],
             ['legendHit', 'A hit lands'],
+            ...(cooldowns.some(({ uses }) => uses.some(({ again }) => again))
+              ? ([['legendAgain', 'Used on cooldown']] as const)
+              : []),
+            ...(built?.rows.some(({ spans }) => spans.some(({ used }) => used))
+              ? ([['legendUsed', 'Used up by a skill']] as const)
+              : []),
             ...(onHits ? ([['legendDrag', 'Drag to change its hits']] as const) : []),
             ['legendReady', 'Ready, not used yet'],
             ['legendCurrent', 'Selected step'],
@@ -730,6 +781,43 @@ function Heading({ children }: { children: ReactNode }) {
     <div className={`${styles.lane} ${styles.group}`}>
       <div className={styles.headingText}>{children}</div>
     </div>
+  )
+}
+
+/** Named figures with a line of words, side by side. */
+function Facts({ facts }: { facts: readonly Fact[] }) {
+  return (
+    <dl className={styles.facts}>
+      {facts.map(({ label, value, note }) => (
+        <div key={label}>
+          <dt>{label}</dt>
+          <dd className={styles.value}>{value}</dd>
+          <dd className={styles.quiet}>{note}</dd>
+        </div>
+      ))}
+    </dl>
+  )
+}
+
+/** Keeps the height that so many figures need. */
+function Room({ places }: { places: number }) {
+  return (
+    <div aria-hidden="true" className={`${styles.facts} ${styles.room}`}>
+      {Array.from({ length: places }, (_, n) => (
+        <div key={n} />
+      ))}
+    </div>
+  )
+}
+
+/** Where a skill sets off a buff, or builds something up: a line and its icon. */
+function Mark({ by, left }: { by: TimelineStep; left: string }) {
+  return (
+    <span title={`${by.name}, step ${by.at + 1}`} className={styles.mark} style={{ left }}>
+      <span className={styles.markIcon}>
+        <SkillIcon code={by.code} src={by.icon} size="fill" />
+      </span>
+    </span>
   )
 }
 

@@ -11,7 +11,7 @@ import {
   type SourceEffect,
   type Use,
 } from './dpsMethod.ts'
-import { additionsOf, CLASS_MECHANICS, landedOf, leftOutOf, strengthOf, type ClassMechanics } from './classMechanics.ts'
+import { additionsOf, CLASS_MECHANICS, countsWhenLearned, landedOf, leftOutOf, strengthOf, withLearned, type ClassMechanics } from './classMechanics.ts'
 import { conditionalOf, holdsWith, isConditional, ON_COOLDOWN, statesOf, versionOf } from './classStates.ts'
 import { givesText } from './format.ts'
 import type {
@@ -232,11 +232,30 @@ function groupsOf(pieces: readonly GamePiece[]): Set<number> {
 const wayOut = (cuts: GameCuts | undefined): GameCut | undefined =>
   cuts && (cuts.after_hits ?? cuts.both ?? cuts.early)
 
-/** The game-file data of one class and spec as a source. */
-export function gameSource(file: GameSkillsFile): MethodSource {
-  const skills = file.skills
+/** The skills with the buffs that the learned ones make them give on a hit. */
+function withGiven(
+  skills: GameSkillsFile['skills'],
+  mechanics: ClassMechanics | undefined,
+  learned: readonly string[],
+): GameSkillsFile['skills'] {
+  const changed = { ...skills }
+  for (const { skill, gives } of mechanics?.learned ?? []) {
+    if (!gives || !learned.includes(String(skill))) continue
+    for (const number of gives.skills) {
+      const one = changed[number]
+      if (!one) continue
+      const buff = { type: 0, params: [], group: 0, level: 0, on_hit: true as const, seconds: gives.seconds, gives: gives.gives }
+      changed[number] = { ...one, buffs: [...(one.buffs ?? []), buff] }
+    }
+  }
+  return changed
+}
+
+/** The game-file data of one class and spec as a source. `learned`: skills learned that change others. */
+export function gameSource(file: GameSkillsFile, learned: readonly string[] = []): MethodSource {
   const folder = specFolder(file)
-  const mechanics: ClassMechanics | undefined = CLASS_MECHANICS[folder]
+  const skills = learned.length > 0 ? withGiven(file.skills, CLASS_MECHANICS[folder], learned) : file.skills
+  const mechanics = withLearned(CLASS_MECHANICS[folder], learned)
   // 0060, point 6: the class's always-on attack and casting speed adds to
   // the 20% of the level, for every time of this source.
   const passives = passivesOf(folder)
@@ -373,7 +392,7 @@ export function gameSource(file: GameSkillsFile): MethodSource {
    */
   const addedBy = (number: string, start: string | undefined, landed: number, of: number) =>
     sum(
-      additionsOf(folder, number)
+      additionsOf(mechanics, number)
         .filter(({ starts }) => !starts || start === undefined || starts.includes(start))
         .map(({ percent, hits, left_early: early }) =>
           early ? (landed === 0 && of > 0 ? percent * hits : 0) : percent * landedOf(hits, landed, of),
@@ -461,7 +480,7 @@ export function gameSource(file: GameSkillsFile): MethodSource {
           ? line.together
           : sum(landed.map(({ damage }) => damage))) +
         sum(added.map(({ damage }) => damage))
-    const strong = own * strengthOf(folder, number, line.start)
+    const strong = own * strengthOf(mechanics, number, line.start)
     const more = byTooltip(skill)
       ? addedBy(number, line.start, whole ? 1 : 0, 1)
       : addedBy(number, line.start, landed.length, line.hits.length)
@@ -472,8 +491,11 @@ export function gameSource(file: GameSkillsFile): MethodSource {
       : { landed: landed.length, damages: line.hits.map(({ damage }) => damage) }
     const first = firstOf(landed[0], added[0])
     const given = new Set(landed.flatMap(({ buffs }) => buffs))
+    const hit = byTooltip(skill) ? whole && base > 0 : landed.length > 0
     const applies = buffEffects(number).flatMap((effect, place) =>
-      effect && (line.onHit.has(place) ? given.has(place) : true) ? [effect.code] : [],
+      effect && (skill.buffs?.[place].on_hit ? hit : line.onHit.has(place) ? given.has(place) : true)
+        ? [effect.code]
+        : [],
     )
     return {
       frames: (attackSpeed) => Math.max(least, routeTime(line.route.pieces, attackSpeed, cut)),
@@ -549,7 +571,7 @@ export function gameSource(file: GameSkillsFile): MethodSource {
       const skill = skills[number]
       if (!skill) return undefined
       const own = filesDamage(skill)?.damage ?? tooltipDamage(skill.form?.damage ?? skill.damage)
-      return own * strengthOf(folder, number) + addedBy(number, undefined, 1, 1)
+      return own * strengthOf(mechanics, number) + addedBy(number, undefined, 1, 1)
     },
     critBonus: (number) => (skills[number]?.crit ?? 0) / 100,
     // A typed AP buff of a class's own skill raises every skill of the class
@@ -575,6 +597,7 @@ export function gameSource(file: GameSkillsFile): MethodSource {
       ),
     usableOnCooldown: (number) => skills[number]?.usable_on_cooldown ?? false,
     states: (classBuff) => statesOf(mechanics, classBuff),
+    mechanics,
     notCounted: (numbers) => leftOutOf(folder, numbers),
     leftOut: (number, style) => skills[number]?.not_in?.includes(style) ?? false,
     before: (number, from, next, hits) => {
@@ -622,24 +645,50 @@ export function gameSource(file: GameSkillsFile): MethodSource {
   }
 }
 
-/** By the file the data is made from: worked out once. */
-const made = new WeakMap<GameSkillsFile, MethodData>()
+/** By the file the data is made from and what is learned: worked out once. */
+const made = new WeakMap<GameSkillsFile, Map<string, MethodData>>()
 
 /**
  * What `scoreCombo` works with for a class and spec: its game-skills.json
  * once that is fetched, else nothing: the class then has no figures
- * (decision 0027).
+ * (decision 0027). `picks`: the skills the user learns of those that cannot be
+ * learned together; only one that changes others or starts a form counts here.
  */
-export function methodDataOf(source: ComboSource): MethodData | undefined {
-  const { game } = source
-  if (!game) return undefined
-  // A source is made anew each time it is asked for: the data is kept by its file, which is not.
-  const known = made.get(game)
-  if (known) return known
+export function methodDataOf(
+  source: ComboSource,
+  picks: readonly string[] = [],
+): MethodData | undefined {
   // The folder of the class and spec, not the source's own: a saved combo's
   // source is `saved`, and it has the passives, Black Spirit's Rage and the
   // class buff of its class all the same.
-  const data = sourceData(gameSource(game), specFolder(source))
-  made.set(game, data)
+  return source.game && dataOf(source.game, specFolder(source), picks)
+}
+
+function dataOf(game: GameSkillsFile, folder: string, picks: readonly string[]): MethodData {
+  const listed = CLASS_MECHANICS[specFolder(game)]?.learned ?? []
+  const learned = listed.flatMap((one) =>
+    picks.includes(String(one.skill)) && (countsWhenLearned(one) || one.form !== undefined)
+      ? [String(one.skill)]
+      : [],
+  )
+  // A source is made anew each time it is asked for: the data is kept by its file, which is not.
+  const byPicks = made.get(game) ?? new Map<string, MethodData>()
+  made.set(game, byPicks)
+  const key = learned.join(' ')
+  const known = byPicks.get(key)
+  if (known) return known
+  const learn = (skills: readonly string[]) => dataOf(game, folder, [...learned, ...skills])
+  const counts = new Set(listed.filter(countsWhenLearned).map(({ skill }) => skill))
+  const open = game.choices.find(
+    ({ skills }) =>
+      skills.some(({ no }) => counts.has(no)) && !skills.some(({ no }) => learned.includes(String(no))),
+  )
+  const data: MethodData = {
+    ...sourceData(gameSource(game, learned), folder),
+    learned,
+    learn,
+    ...(open && { open: open.skills.map(({ no }) => String(no)) }),
+  }
+  byPicks.set(key, data)
   return data
 }

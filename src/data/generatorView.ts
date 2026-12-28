@@ -1,6 +1,7 @@
 // What the Generator tab shows, from what the search found (decision 0064;
 // app-screens.md, "Generator tab"). Every figure is that of the builder once
 // the combo is used. No component.
+import type { Learned } from './classMechanics.ts'
 import { restartStep } from './builderView.ts'
 import type { ScoredCombo } from './comboFigures.ts'
 import { speedsText } from './comboFigures.ts'
@@ -238,6 +239,9 @@ export function foundSaid(
 
 type Icon = { code: string; src?: string }
 
+/** Two learned skills that differ by less do the same: 0.05% of the damage. */
+export const SAME_DAMAGE = 0.0005
+
 /** One generated combo, as shown. */
 export type GeneratedItem = {
   /** It is a loop: its figures are those of the repeating pass, then the first. */
@@ -291,9 +295,12 @@ export function generatedItem(
     name: shortName(skills.nameOf(code)),
   })
   const uses = new Set(steps.map(({ skill }) => skill))
+  // One that changes others is in no combo; its figures count it, unless the other does as much.
+  const same = scored.better?.others.every(({ less }) => less < SAME_DAMAGE)
+  const counted = new Set(same ? [] : scored.data.learned)
   const learn = pickable(choices)
     .flatMap((choice) => choice.skills.map(({ no }) => String(no)))
-    .filter((code) => uses.has(code))
+    .filter((code) => uses.has(code) || counted.has(code))
     .map(named)
   const speed = speedsText(speeds)
   const gives = Math.round(givesUp * 100)
@@ -380,6 +387,8 @@ type Lookup = {
   iconOf: (code: string) => string | undefined
   cooldown: (code: string) => number | undefined
   hasTime: (code: string) => boolean
+  /** What a skill changes once it is learned. */
+  learned: (code: string) => Learned | undefined
 }
 
 /** "Learn one of each". `excluded`: without what the picks leave out. */
@@ -387,22 +396,32 @@ export function choiceGroups(
   choices: readonly GameChoice[],
   picks: readonly string[],
   excluded: ReadonlySet<string>,
-  { iconOf, cooldown, hasTime }: Lookup,
+  { iconOf, cooldown, hasTime, learned }: Lookup,
 ): ChoiceGroup[] {
-  return GROUPS.flatMap(([kind, title]) => {
-    const here = choices.filter((choice) => choice.kind === kind)
+  const isForm = ({ skills }: GameChoice) => skills.some(({ no }) => learned(String(no))?.form !== undefined)
+  const groups = [
+    // The form decides which of the other skills there are: it is first.
+    { title: 'Form', note: 'The combo starts in it', here: choices.filter(isForm) },
+    ...GROUPS.map(([kind, title]) => {
+      const here = choices.filter((choice) => choice.kind === kind && !isForm(choice))
+      return { title, note: `${here.length} ${here.length === 1 ? 'pair' : 'pairs'}`, here }
+    }),
+  ]
+  return groups.flatMap(({ title, note, here }) => {
     if (here.length === 0) return []
     return [
       {
         title,
-        note: `${here.length} ${here.length === 1 ? 'pair' : 'pairs'}`,
+        note,
         choices: here.map(({ skills }) => {
           const picked = skills.some(({ no }) => picks.includes(String(no)))
           return skills.map(({ no, name }): ChoiceSkill => {
             const code = String(no)
             const own = picks.includes(code)
-            // A passive has neither, and no combo has it.
-            const fact = hasTime(code) || cooldown(code) ? cooldownLine(cooldown(code)) : 'Not in combos'
+            // A passive has neither, and no combo has it: it says what it changes.
+            const fact =
+              learned(code)?.line ??
+              (hasTime(code) || cooldown(code) ? cooldownLine(cooldown(code)) : 'Not in combos')
             const line = excluded.has(code) ? `${fact}, excluded` : fact
             return {
               code,

@@ -10,9 +10,9 @@ import type { SearchReply, SearchRequest } from './searchJobs.ts'
 
 const reply = (message: SearchReply) => self.postMessage(message)
 
-async function dataOf(of: ClassSpec): Promise<MethodData> {
+async function dataOf(of: ClassSpec, learned: readonly string[]): Promise<MethodData> {
   await loadGameSkills(of)
-  const data = methodDataOf(sourceFor(of.class, of.spec))
+  const data = methodDataOf(sourceFor(of.class, of.spec), learned)
   if (!data) throw new Error(`No skill data for ${of.class}, ${of.spec}`)
   return data
 }
@@ -20,8 +20,8 @@ async function dataOf(of: ClassSpec): Promise<MethodData> {
 /** The search of the last job: the next one is most often of the same. */
 let last: { search: number; suggester: Suggester | undefined } | undefined
 
-async function run({ id, search, of, task }: SearchRequest) {
-  const data = await dataOf(of)
+async function run({ id, search, of, learned, task }: SearchRequest) {
+  const data = await dataOf(of, learned)
   if (task.kind === 'look') {
     if (last?.search !== search) last = { search, suggester: suggesterOf({ ...task.input, data }) }
     reply({ id, kind: 'looks', looks: last.suggester?.look(task.job) ?? [] })

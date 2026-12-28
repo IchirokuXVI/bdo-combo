@@ -160,7 +160,7 @@ export function searchWorkers(start = startWorker, size?: number) {
       for (const [n, job] of step.value.entries()) {
         const task: SearchTask = { kind: 'look', input, job }
         suggestions.run({
-          request: { id: ++ids, search, of, task },
+          request: { id: ++ids, search, of, learned: data.learned ?? [], task },
           done: (reply) => {
             if (!isCurrent()) return
             if (reply.kind !== 'looks') {
@@ -187,7 +187,7 @@ export function searchWorkers(start = startWorker, size?: number) {
   const generate: Generate = (of, input, on) => {
     generator.stop()
     const id = ++ids
-    const { data: _data, ...plain } = input
+    const { data, ...plain } = input
     const work = generating(input)
     let before = 0
     const goOn = (found?: (Made | NoCombo)[]) => {
@@ -207,7 +207,7 @@ export function searchWorkers(start = startWorker, size?: number) {
       let left = jobs.length
       for (const [n, job] of jobs.entries()) {
         generator.run({
-          request: { id: ++ids, search: id, of, task: { kind: 'make', input: plain, job } },
+          request: { id: ++ids, search: id, of, learned: data.learned ?? [], task: { kind: 'make', input: plain, job } },
           onProgress: (share) => tell(n, share),
           done: (reply) => {
             if (reply.kind !== 'made') {

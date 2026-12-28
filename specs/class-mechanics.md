@@ -113,7 +113,7 @@ Dosa Succession alone.
 | N7 | another version of a skill while a state is on: more hits, other damage or another time. The state is a buff, or the skill before it (Maegu A) | Agent S, Berserker S, Woosa A, Striker A, Maegu A, Striker S, Wukong, Maehwa S, Drakania S, Corsair A | |
 | N8 | a form with its own list of skills: which it allows, what switches it, a buff while in it | Drakania A, Seraph, Nova A, Deadeye | |
 | N9 | a skill that repeats the damage of the one before it | Agent A, Guardian S | |
-| N10 | a pick made before the fight that changes damage. It is made with the skills that exclude each other (owner, 2026-12-28; [decision 0066](decisions/0066-skills-that-cannot-be-learned-together.md)) | Agent S, Seraph, Witch S, Wizard S, Wukong | |
+| N10 | **built** for Agent and Seraph: a pick made before the fight that changes damage. It is made with the skills that exclude each other (owner, 2026-12-28; [decision 0066](decisions/0066-skills-that-cannot-be-learned-together.md)) | Agent S, Seraph, Witch S, Wizard S, Wukong | |
 | N11 | what is up at the first step, and what a loop carries into its next pass | Kunoichi S, Musa S, Drakania A, Berserker S, Woosa S, Dosa A, Dark Knight S, Nova A, Wizard S, Sorceress S, Mystic A, Deadeye, Nova S, Sorceress A, Striker A, Maegu A, Striker S, Wukong, Dosa S, Drakania S, Mystic S, Maehwa S, Corsair A, Tamer A, Tamer S | all with a state |
 | N12 | the search tells combos apart by their state, and keeps one that is still building it | Kunoichi S, Musa S, Drakania A, Seraph, Dosa A, Nova A, Deadeye, Maegu A, Drakania S, Mystic S | all with a state |
 | N13 | the builder says why a skill does its lower damage, or cannot be used | Kunoichi S, Musa S, Drakania A, Seraph, Nova A, Drakania S, Mystic S | all; drawn and approved before it is built |
@@ -321,7 +321,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/agent-success
 | 9967 Prime: Hexround: Engage | 15 hits of 1818%, 27 270%. With the class buff 9968 on: 30 hits, 54 540% (the owner counted both) |
 | Extra attacks of 9985 | always there, off cooldown: 1818% with 7987, 2836% and 4545% with 7988, 4545% with 7985, 1818% x2 and 4545% with 7984. They do not need the hexround of 9967 to be out (tooltip and files; not tested) |
 | Piercing Round (9993) | monster DP -25 for 10 s on hits of 7987, 9936, 7988, 7986, off cooldown |
-| Explosive Round (9994) | skill damage +10% on 7985 and 7984; 7984 loses the bullets of its attack 4 |
+| Explosive Round (9994) | skill damage +10% on 7985 and 7984, not on the hits of the hexround. 7984 loses the bullets of its attack 4 for a stronger explosion; how much stronger is not known, so both count as they are, with +10% (`unverified`) |
 
 | 7988 on cooldown | 11 167%: its first attack in full, its second at 30%, no critical hits (S71, S231) |
 

@@ -577,6 +577,40 @@
   }
 }
 
+// With words on it: a form, or a count, as high as the count.
+.stretch {
+  height: calc(var(--line-3) + var(--count, 0.75) * var(--space-12));
+  border-right: var(--line-2) solid var(--color-panel);
+}
+
+.stretchText {
+  position: absolute;
+  top: 0;
+  box-sizing: border-box;
+  padding-left: var(--space-8);
+  overflow: hidden;
+  line-height: calc(var(--height-timeline-buff) / 2);
+  white-space: nowrap;
+}
+
+@mixin ring {
+  box-sizing: border-box;
+  width: var(--space-12);
+  height: var(--space-12);
+  border: var(--line-2) solid var(--color-text);
+  border-radius: 50%;
+  background: var(--color-panel);
+}
+
+// On the end of the bar: a skill uses up what was there.
+.usedUp {
+  @include ring;
+  position: absolute;
+  bottom: var(--space-4);
+  z-index: 1;
+  translate: -50% 0;
+}
+
 .open {
   border-right: var(--line-2) dotted var(--color-panel);
 }
@@ -608,6 +642,14 @@
   bottom: var(--space-4);
   width: var(--line-3);
   background: var(--color-text);
+}
+
+// Used while it is on cooldown: a hollow line.
+.useAgain {
+  box-sizing: border-box;
+  width: calc(var(--line-3) + var(--line-2));
+  border: var(--line-1) solid var(--color-text);
+  background: var(--color-panel);
 }
 
 // Beside the line where the counted combo ends: it is always there.
@@ -722,6 +764,19 @@
   width: var(--line-2);
   height: var(--space-8);
   background: var(--color-text);
+}
+
+.legendAgain {
+  flex: none;
+  box-sizing: border-box;
+  width: calc(var(--line-3) + var(--line-2));
+  height: var(--space-16);
+  border: var(--line-1) solid var(--color-text);
+}
+
+.legendUsed {
+  @include ring;
+  flex: none;
 }
 
 .legendDrag {

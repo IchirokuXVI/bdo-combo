@@ -22,7 +22,7 @@ a skill because of a state ([decision 0081](../../specs/decisions/0081-what-a-cl
 |  | uses on cooldown | yes, since 2026-12-28 | nothing | shares of 7 skills measured by the owner; 4767 not known, not worth a test |
 |  | Carver: Typhoon comes by itself every 8 s | yes, since 2026-12-28 | nothing | 2 x 3196%, every 8 s |
 | Agent Succession | Hexround: 15 hits, 30 with the class buff | yes, since 2026-12-28 | nothing | 27 270% or 54 540% (owner) |
-|  | Piercing or Explosive Round | partly | N10 | Piercing adds nothing beside Death Ring (computed); Explosive is +10% on 7985 and 7984 |
+|  | Piercing or Explosive Round | yes, since 2026-12-28 | nothing; how much stronger the explosion of 7984 gets is not known | with Piercing Round the best combo of 10 s does 3.1% more than with neither (`computed` with the generator of the app): its debuff comes earlier than that of Death Ring |
 |  | Mozambique Drill again on cooldown | yes, since 2026-12-28 | nothing | 11 167% (S71) |
 | Drakania Awakening | two forms with their own skills | yes, since 2026-12-28 | nothing | each skill's form and what switches it (files), confirmed by every guide |
 |  | second attack of 7013 and 7035 | yes, since 2026-12-28 | nothing | F held or pressed; 29 328% and 17 148% |
