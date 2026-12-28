@@ -145,6 +145,8 @@ type Search = {
   learned: (skill: string) => boolean
   /** Whether a skill may be left after some of its hits: `no-hits` also after none. */
   early?: 'hits' | 'no-hits'
+  /** Whether a skill may also be played the other way, its key held or not. */
+  bothWays?: boolean
   worth: Worth
   /** The damage a second that `worth` is counted in. */
   rate: number
@@ -182,10 +184,10 @@ function next(search: Search, combo: Grown | undefined, skill: string) {
 
 /** The combo with one more skill, once for each other number of hits its last skill can be left after. */
 function nextEarly(search: Search, combo: Grown, skill: string): Grown[] {
-  const { grower, apart, barred, early } = search
+  const { grower, apart, barred, early, bothWays } = search
   if (!early || barred.has(skill)) return []
   if (apart.get(skill)?.some((other) => combo.lastUse.has(other))) return []
-  return grower.leaves(combo, skill).flatMap((hits) => {
+  return grower.leaves(combo, skill, !bothWays).flatMap((hits) => {
     if (hits === 0 && early !== 'no-hits') return []
     return sound(search, grower.add(combo, skill, false, hits)) ?? []
   })
@@ -280,7 +282,7 @@ const othersOf = (choices: MethodData['source']['choices']) =>
 /** What a search is made with, and the combo it starts from. `grey`: a step of that combo breaks. */
 function prepare(
   { steps, skills, waits, style, excluded, noHits, data, options }: SearchInput,
-  { early = false, loop = false } = {},
+  { early = false, bothWays = false, loop = false } = {},
 ) {
   const timed = skills.filter((skill) => data.source.hasTime(skill))
   const all = [...new Set([...timed, ...steps.map(({ skill }) => skill)])]
@@ -299,6 +301,7 @@ function prepare(
     moves: style !== 'flow',
     learned: (skill) => !excluded.has(skill) && !barred.has(skill),
     early: !early ? undefined : noHits && style !== 'low-apm' ? 'no-hits' : 'hits',
+    bothWays,
     worth: STYLE_WORTH[style],
     rate: 0,
   }
@@ -387,7 +390,8 @@ function apart({ steps, end }: GenerateInput, a: MadeCombo, b: MadeCombo): boole
 /**
  * A part of the work for whole combos: one search, which can run beside the
  * others. `picks`: skills of open choices, whose others it leaves out.
- * `early`: skills may be left after some of their hits. `noWaits`: without
+ * `early`: skills may be left after some of their hits. `bothWays`: and played
+ * the other way, held or tapped. `noWaits`: without
  * the waits the user allows. `most`: how many
  * combos. `usual`: the damage a second of the best Most damage combo, once
  * the first search of a style has found it.
@@ -395,6 +399,7 @@ function apart({ steps, end }: GenerateInput, a: MadeCombo, b: MadeCombo): boole
 export type MakeJob = {
   picks: readonly string[]
   early?: boolean
+  bothWays?: boolean
   noWaits?: boolean
   light?: boolean
   most: number
@@ -454,12 +459,12 @@ function loopRun(
 
   /** The ways `combo` can start again. */
   const passesOf = (search: Search, combo: Grown): Pass[] => {
-    const { grower, waits, early, moves } = search
+    const { grower, waits, early, bothWays, moves } = search
     const plainly = grower.again(combo, false)
     // A wait only where it needs one, as `next` does.
     const ways = [plainly ?? (waits ? grower.again(combo, true) : undefined)]
     if (early) {
-      for (const hits of grower.leaves(combo, combo.first.skill)) {
+      for (const hits of grower.leaves(combo, combo.first.skill, !bothWays)) {
         if (hits > 0 || early === 'no-hits') ways.push(grower.again(combo, false, hits))
       }
     }
@@ -615,7 +620,7 @@ export function makeCombos(
 ): Made | NoCombo {
   const { end } = input
   const loop = end.kind === 'loop'
-  const { search: open, base, grey } = prepare(input, { early: job.early, loop })
+  const { search: open, base, grey } = prepare(input, { early: job.early, bothWays: job.bothWays, loop })
   const without = new Set(job.picks.flatMap((skill) => open.apart.get(skill) ?? []))
   const search = {
     ...open,
@@ -840,11 +845,12 @@ function* searching(
 }
 
 /**
- * The work for whole combos, done twice at the same time: with every skill
- * landing all it can, and with skills left early. More to choose from crowds
- * the same search, so the second alone finds less for some classes: the
- * better combos of both count, and none is worse than without leaving early
- * (decision 0067, point 5). Loops with waits also without them, which leaves
+ * The work for whole combos, done three times at the same time: with every
+ * skill landing all it can, with skills left early, and with both ways of a
+ * skill, held and tapped, on top of that. More to choose from crowds the same
+ * search, so the last alone finds less for some classes: the better combos of
+ * all count, and none is worse than without the new choices (decision 0067,
+ * point 5; decision 0057, point 2). Loops with waits also without them, which leaves
  * the search more room: a loop with no wait can be the better one. That search leaves
  * no skill early: with both it never found the best loop, and took as long.
  */
@@ -852,7 +858,11 @@ export function* generating(
   input: GenerateInput,
 ): Generator<MakeRound, GeneratedCombos | NoCombo, (Made | NoCombo)[]> {
   const both = input.end.kind === 'loop' && input.waits && input.style !== 'flow'
-  const ways: { early?: boolean; noWaits?: boolean }[] = [{}, { early: true }]
+  const ways: { early?: boolean; bothWays?: boolean; noWaits?: boolean }[] = [
+    {},
+    { early: true },
+    { early: true, bothWays: true },
+  ]
   if (both) ways.push({ noWaits: true })
   const works = ways.map((own) => ({ own, work: searching(input), jobs: 0 }))
   const found: (Made[] | NoCombo | undefined)[] = works.map(() => undefined)
@@ -1013,7 +1023,7 @@ const NOTHING: Sequence = { steps: [] }
 export function suggesterOf(input: SuggestInput): Suggester | undefined {
   const { picks, excluded, rest: { steps: rest, leaves } = NOTHING } = input
   const skills = picks.filter(({ kind }) => kind === 'skill').map(({ id }) => id)
-  const { search, base, grey } = prepare({ ...input, skills }, { early: true })
+  const { search, base, grey } = prepare({ ...input, skills }, { early: true, bothWays: true })
   if (grey) return undefined
   const ready = base ? search.grower.soonest(base) : { time: 0, damage: 0 }
   const until = (base?.end?.duration ?? ready.time) + LOOK_AHEAD
@@ -1089,10 +1099,14 @@ export function suggesterOf(input: SuggestInput): Suggester | undefined {
     look: ({ picks: among, second, rate }) => {
       const by = rate === undefined ? plain(search) : { ...search, rate }
       const best = among.map((at) => ({ combo: roots.get(at)![0], value: -Infinity }))
-      // Twice, as `generating` does: with every hit, and with skills left early.
-      for (const early of [undefined, search.early]) {
+      // Three times, as `generating` does: with every hit, with skills left early, and with both ways of each.
+      for (const [early, bothWays] of [
+        [undefined, false],
+        [search.early, false],
+        [search.early, true],
+      ] as const) {
         explore(
-          { ...by, early },
+          { ...by, early, bothWays },
           among.flatMap((at, group) =>
             (early ? roots.get(at)! : roots.get(at)!.slice(0, 1)).map((combo) => ({ combo, group })),
           ),

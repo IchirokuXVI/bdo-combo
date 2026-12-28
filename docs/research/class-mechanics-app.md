@@ -25,14 +25,14 @@ because of a state. That is what most rows below come down to.
 |  | Piercing or Explosive Round | partly | N10 | Piercing adds nothing beside Death Ring (computed); Explosive is +10% on 7985 and 7984 |
 |  | Mozambique Drill again on cooldown | no | N4 | 11 167% (S71) |
 | Drakania Awakening | two forms with their own skills | no | N8, N12, N13 | each skill's form and what switches it (files), confirmed by every guide |
-|  | second attack of 7013 and 7035 | partly | N18 | F held or pressed; 29 328% and 17 148% |
+|  | second attack of 7013 and 7035 | yes, since 2026-12-28 | nothing | F held or pressed; 29 328% and 17 148% |
 |  | 6992 entered at its third attack | partly | N20 | only after 7017 or a move of the wings, which no combo uses |
 | Berserker Succession | Bestial Rage | yes | nothing, when it counts as always on | given again every 13 to 20 s |
-|  | Tackling Rock twice in a row | no | N21 (new) | the second use has its full damage (files, S71): 25 160% in 31 frames |
+|  | Tackling Rock twice in a row | yes, since 2026-12-28 | nothing | the second use has its full damage (files, S71): 25 160% in 31 frames |
 |  | Lava Piercer's reset | no | nothing: 212% | only a way to move |
 | Woosa Succession | Storm Clouds of 7662 | no | N1, N2 | 10 hits of 1120%, 15 s, one a place (files, S231, S71) |
 |  | Cloud of Cloudrise | partly | N1 | 36 414%, while she already does the next skill |
-|  | Wingbeat's second attack | partly | N18 | 32 542% with SPACE |
+|  | Wingbeat's second attack | yes, since 2026-12-28 | nothing | 32 542% with SPACE |
 |  | Rain's Thirst | no | nothing: it depends on damage taken | 33% of it comes back, 12 s |
 | Dosa Awakening | Elemental Circles | no | N1, N2, N12 | 5 hits of 1945%, 10 s, two at most; one attack each (files, S71) |
 |  | a second attack of the same circle | no | nothing: leave it out | strict timing, perhaps a fault of the game; players count 6 in 14 |
@@ -48,7 +48,7 @@ because of a state. That is what most rows below come down to.
 |  | Bolt and three attacks on cooldown | no | N4 | 60 and 70% (S71) |
 |  | Two buffs of the same kind | yes | nothing: the app counts the highest one (`ofSkills` in `dpsMethod.ts`) | S71 counts the highest too |
 | Sorceress Succession | Shards that make a skill stronger | yes, since 2026-12-28, but for 4603 | N2, N3 only for an exact count | x1.4 on four skills (S71), and a normal rotation never runs out |
-|  | Second attacks of 4579, 4593, 4582 | partly | N18 | 29 516, 48 840 and 19 344% |
+|  | Second attacks of 4579, 4593, 4582 | 4582, since 2026-12-28 | the fifth hit of 4593 and the second attack of 4579 are not read | 29 516, 48 840 and 40 176% |
 |  | Entering a skill at its last hit | no | N20 | Turn-back Slash and Claws in combo D |
 | Mystic Awakening | Shards: 2802, 2790 and 2786 | yes, since 2026-12-28 | nothing | always there in a normal rotation |
 |  | Crouching Wolf needs 3 shards for its speed buff | no | N2, N3, or count it as always so | 30 s, once in each pass (S232, S255, S256) |
@@ -83,7 +83,7 @@ because of a state. That is what most rows below come down to.
 |  | Secret weapon, one kind at a time | no | N7, or an average | S267 |
 | Tamer Awakening | The beast's resonance | yes | nothing | always the Dragon |
 |  | Heuklang attacks with her | yes, since 2026-12-28 | nothing: every hit of the tooltip counts | about 2.5% of a combo |
-|  | Echo twice | no | N21 | 32 302% (files) |
+|  | Echo twice | no | a test: the 32 302% are the lines of two beasts, not two uses | the files have no second use of it that is not one on cooldown |
 | Tamer Succession | Heuklang attacks with her | no | a test: how many of his hits land | 4.3% of a combo (S71); every hit of the tooltip would be 28% |
 |  | Upward Claw from its second attack | no | N20 | only skill of the spec that needs it |
 
@@ -111,7 +111,6 @@ The size is our own estimate from the figures on each class's page (`computed`),
 | N3 | a counter that skills fill and use | Drakania S, Mystic S | who gives and who takes | how much each filler gives for Mystic S (question 48) |
 | N8 | forms with their own skills | Drakania A, Nova A, Deadeye | everything | |
 | N20 | a skill entered at its later hits | Sorceress S, Mystic S, Tamer S, and Drakania A in no known combo | which skills, by name | the times |
-| N21 | a skill twice in a row at full damage | Berserker S, Tamer A | both, with the time for Berserker S | |
 | N10 | a version picked before the fight | Agent S, Wukong | everything | |
 | N5 | extra hits by themselves | Musa S, Corsair A | everything | |
 | N19 | a cooldown that another skill ends | Deadeye | everything | |

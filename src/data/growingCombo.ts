@@ -86,8 +86,9 @@ export type Grower = {
    * The other numbers of hits the last skill can be left after for `skill`.
    * 0 only when it gives a buff that counts without hitting: else it is no
    * more than a free bridge between two skills (decision 0067, point 4).
+   * `own`: without those that ask for the other way of playing it, held or tapped.
    */
-  leaves: (combo: Grown, skill: string) => readonly number[]
+  leaves: (combo: Grown, skill: string, own?: boolean) => readonly number[]
   /** The combo with these steps added; none when one cannot follow. A step with no time is left out, as the method does. */
   addAll: (combo: Grown | undefined, steps: readonly BuildStep[]) => Grown | undefined
   /**
@@ -132,6 +133,13 @@ function once<Value>(make: (skill: string, from: string | undefined, next: strin
   }
 }
 
+/** The same for `leaves`, with and without the other way of playing the skill. */
+function withOwn(make: MethodSource['leaves']): MethodSource['leaves'] {
+  const all = once((skill, from, next) => make(skill, from, next))
+  const mine = once((skill, from, next) => make(skill, from, next, true))
+  return (skill, from, next, own) => (own ? mine : all)(skill, from, next)
+}
+
 /** A source that remembers each use and its times. */
 function remembering(source: MethodSource): MethodSource {
   const known = (timeOf: (speed: number) => number) => {
@@ -161,7 +169,7 @@ function remembering(source: MethodSource): MethodSource {
     base: (skill) => base(skill, undefined),
     before: (skill, from, next, hits) =>
       hits === undefined ? before(skill, from, next) : early(skill, from, next)(hits),
-    leaves: once(source.leaves),
+    leaves: withOwn(source.leaves),
     behind: (skill, from, next) => behind(skill ?? '', from, next),
     openAtEnd: (skill, from, next) => openAtEnd(skill, from, next),
     inFull: once((skill, from) => timed(source.inFull(skill, from))),
@@ -287,9 +295,9 @@ export function growerOf(
   }
 
   const counted = new Set(effects.map(({ code }) => code))
-  const leaves = once((skill, from, next) =>
+  const leaves = withOwn((skill, from, next, own) =>
     source
-      .leaves(skill, from, next)
+      .leaves(skill, from, next, own)
       .filter(
         (hits) =>
           hits > 0 || source.before(skill, from, next, 0)?.applies.some((code) => counted.has(code)),
@@ -434,7 +442,7 @@ export function growerOf(
     again,
     sound,
     soundAgain,
-    leaves: (combo, skill) => leaves(combo.skill, combo.from, skill),
+    leaves: (combo, skill, own) => leaves(combo.skill, combo.from, skill, own),
     addAll: (combo, steps) => {
       let grown = combo
       let left: number | undefined

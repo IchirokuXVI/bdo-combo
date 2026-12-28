@@ -84,9 +84,11 @@ type Played = {
    * them together do, whatever line each has in the files.
    */
   together?: number
+  /** How many attacks the other way of playing the start has. */
+  other?: number
   /** How many attacks have landed after each group of them. */
   groups: ReadonlySet<number>
-  /** The other way of playing the start, for the skills that only it leads to. */
+  /** The other way of playing the start: with the key held or pressed again, or without. */
   also?: Played
 }
 
@@ -295,21 +297,41 @@ export function gameSource(file: GameSkillsFile): MethodSource {
       !lacksLine(skill, route.pieces)
         ? tooltipDamage(skill.damage)
         : undefined
+    // The other way comes with its own hits, and each knows how many the other has.
+    const also = route.also && playedOf(skill, route.also, form, start)
+    const other = also && !byTooltip(skill) ? also.hits.length : undefined
     return {
       route,
       start,
       hits,
+      other,
       added,
       onHit: byTooltip(skill) ? new Set() : onHit,
       together,
       groups: groupsOf(route.pieces),
-      ...(route.also && { also: playedOf(skill, route.also, form, start) }),
+      ...(also && { also: { ...also, other: hits.length } }),
     }
   }
-  /** The route a use plays before `next`. */
-  const routeInto = (number: string, from: string | undefined, next: string): Played | undefined => {
+  /**
+   * The route a use plays before `next`: the usual one when it leads there, else the other one.
+   * With `hits`, the one that lands so many (decision 0057, point 2), and of two the quicker.
+   */
+  const routeInto = (
+    number: string,
+    from: string | undefined,
+    next: string,
+    hits?: number,
+  ): Played | undefined => {
     const line = routeOf(number, from)
-    return line?.also && !line.route.cuts[next] && line.also.route.cuts[next] ? line.also : line
+    const { also } = line ?? {}
+    if (!line || !also?.route.cuts[next]) return line
+    if (!line.route.cuts[next]) return also
+    if (hits === undefined || !otherWays(number, line, next).includes(hits)) return line
+    const timeOf = (one: Played) => {
+      const cut = waysOut(number, one, one.route.cuts[next]).find((way) => way[3] === hits)
+      return cut ? routeTime(one.route.pieces, attackSpeed, cut) : Infinity
+    }
+    return timeOf(also) < timeOf(line) ? also : line
   }
 
   /** The effects a buff list gives, by the place of each buff. */
@@ -353,6 +375,19 @@ export function gameSource(file: GameSkillsFile): MethodSource {
         .filter(({ starts }) => !starts || start === undefined || starts.includes(start))
         .map(({ percent, hits }) => percent * landedOf(hits, landed, of)),
     )
+
+  /** Every way out into a skill, once for each number of hits. */
+  const waysOut = (number: string, line: Played, cuts: GameCuts): readonly GameCut[] => {
+    const usual = wayOut(cuts)
+    return [...(usual ? [usual] : []), ...earlyWays(number, line, cuts)]
+  }
+  /** The numbers of hits that the other way of the start can land before `next`, and the usual way out does not. */
+  const otherWays = (number: string, line: Played, next: string): readonly number[] => {
+    const cuts = line.also?.route.cuts[next]
+    if (!line.also || !cuts || byTooltip(skills[number])) return []
+    const usual = wayOut(line.route.cuts[next])?.[3]
+    return waysOut(number, line.also, cuts).flatMap((way) => (way[3] === usual ? [] : [way[3]]))
+  }
 
   /** One use: its route, left by a way out of `cuts`, or played to its end with none. */
   const ending = (
@@ -407,7 +442,7 @@ export function gameSource(file: GameSkillsFile): MethodSource {
           hits: {
             times: (attackSpeed) =>
               landed.map(({ piece, frame }) => routeTime(line.route.pieces, attackSpeed, [piece, frame, '', 0])),
-            of: line.hits.length,
+            of: Math.max(line.hits.length, line.other ?? 0),
           },
         }),
       // 0060, point 7: a passive starts once an attack of the skill has
@@ -489,15 +524,22 @@ export function gameSource(file: GameSkillsFile): MethodSource {
     usableOnCooldown: (number) => skills[number]?.usable_on_cooldown ?? false,
     leftOut: (number, style) => skills[number]?.not_in?.includes(style) ?? false,
     before: (number, from, next, hits) => {
-      const line = routeInto(number, from, next)
+      const line = routeInto(number, from, next, hits)
       const cuts = line?.route.cuts[next]
       return cuts && wayOut(cuts) ? ending(number, line, cuts, hits) : undefined
     },
-    leaves: (number, from, next) => {
+    leaves: (number, from, next, own) => {
       const line = routeInto(number, from, next)
       const cuts = line?.route.cuts[next]
-      return line && cuts ? earlyWays(number, line, cuts).map((cut) => cut[3]) : []
+      if (!line || !cuts) return []
+      return [
+        ...new Set([
+          ...earlyWays(number, line, cuts).map((cut) => cut[3]),
+          ...(own ? [] : otherWays(number, line, next)),
+        ]),
+      ]
     },
+    again: (number, from) => routeOf(number, from)?.route.cuts[number] !== undefined,
     inFull: (number, from) => ending(number, routeOf(number, from)),
     atEnd: (number, from) => ending(number, routeOf(number, from)),
     listFrames,
@@ -508,7 +550,7 @@ export function gameSource(file: GameSkillsFile): MethodSource {
     },
     shorterBefore: () => undefined,
     link: (number, from, next, hits) => {
-      const line = routeInto(number, from, next)
+      const line = routeInto(number, from, next, hits)
       const cuts = line?.route.cuts[next]
       const early =
         line && cuts && hits !== undefined

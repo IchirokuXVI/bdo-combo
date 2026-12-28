@@ -12,8 +12,8 @@ It keeps only what the app reads, gives the buffs it can name a `gives`, puts
 our values in place of the game's with an entry in `changed`, and leaves an
 ignored skill out of `skills` and out of everything that leads to it. A start
 whose way with the key held is the better one (`held`, `better` in the data
-file) is written as that way, marked `held`; the skills that only the other way
-leads to are under `also`, with its pieces.
+file) is written as that way, marked `held`; the other way, with its own pieces and
+ways out, is under `also`.
 Fields: specs/research-data-files.md, "game-skills.json". How a buff gets its
 `gives`: docs/research/game-files/effects.md, "What a buff type gives".
 
@@ -158,14 +158,14 @@ def route_out(pieces, cuts, gone):
 
 
 def start_out(start, gone):
-    """A start as it is best played: with its keys held or pressed on when that way is the better one. `also`: the other
-    way, with the skills that only it leads to."""
+    """A start with both its ways: as it is best played, with its keys held or pressed on when that way is the better one,
+    and under `also` the other one (decision 0057, point 2)."""
     held = start.get('held')
     if not held:
         return route_out(start['pieces'], start['cuts'], gone)
     best, other = (held, start) if held['better'] else (start, held)
     out = {**route_out(best['pieces'], best['cuts'], gone), **({'held': True} if held['better'] else {})}
-    also = route_out(other['pieces'], {n: cut for n, cut in other['cuts'].items() if n not in best['cuts']}, gone)
+    also = route_out(other['pieces'], other['cuts'], gone)
     return {**out, 'also': also} if also['cuts'] else out
 
 
@@ -290,7 +290,7 @@ def build(folder, data, spec, skills, entries, choices, figures=(), steps=()):
     return dump(head)[:-1] + ',"skills":{\n' + ',\n'.join(f'"{n}":{dump(s)}' for n, s in out.items()) + '\n}}\n'
 
 
-# The kinds of steps.json that are a field of the skill here, with their value; "move" is for game_files_class.py.
+# The kinds of steps.json that are a field of the skill here, with their value; "move" and "again" are for game_files_class.py.
 STEP_KINDS = {'begins': 'begins', 'needs': 'of', 'not_in': 'styles'}
 STYLES = ('low-apm', 'high-apm', 'flow')
 
@@ -310,9 +310,9 @@ def step_problems():
     known, seen = {folder: skills for folder, _, _, _, skills in specs()}, set()
     for i, e in enumerate(file.get('steps', [])):
         w, kind = f"{where}: entry {i + 1} ({e.get('spec')} {e.get('skill')} {e.get('kind')})", e.get('kind')
-        value = {'move': None, **STEP_KINDS}.get(kind, '')
+        value = {'move': None, 'again': None, **STEP_KINDS}.get(kind, '')
         if value == '':
-            out.append(f"{w}: kind must be one of {('move', *STEP_KINDS)}")
+            out.append(f"{w}: kind must be one of {('move', 'again', *STEP_KINDS)}")
             continue
         needs = {'spec', 'skill', 'kind', 'why', 'source', *([value] if value else [])}
         if needs - set(e) or set(e) - needs - ({'played_as'} if kind == 'move' else set()):

@@ -113,10 +113,10 @@ Dosa Succession alone.
 | N15 | a movement skill with no damage as a step: its time, which skills it can cut short and after how many hits, and which follow it. Built 2026-12-28 for the three classes named here | Kunoichi S (920), Woosa S, Sage A | most classes |
 | N16 | a skill cannot follow another while a skill with the same keys is looked at first and can be used: that one comes out. On cooldown it still does when the game lets it be used then (N4). Not when the player has locked it, nor when one of the two fits a Quick Slot. Built 2026-12-28 ([dps-method.md](dps-method.md), "Skills that share their keys") | Kunoichi S, Ninja S | every class: the client has the order for each piece |
 | N17 | a class and spec can leave a skill out of one style, in generated combos and in suggestions, while the other styles use it. Built 2026-12-28 for 4976 | Kunoichi S (4976 in Low APM) | unknown |
-| N18 | a skill that is tapped or held: the ways out of both, so a combo holds it only as long as it needs ([decision 0057](decisions/0057-scoring-a-class-from-the-game-files.md), point 2). On the Timeline its number of hits shows how long to hold | Kunoichi S (3123), Agent A, Drakania A, Witch A, Guardian A, Guardian S, Berserker S, Witch S | every class |
+| N18 | **built**: a skill that is tapped or held: the ways out of both, so a combo holds it only as long as it needs ([decision 0057](decisions/0057-scoring-a-class-from-the-game-files.md), point 2). On the Timeline its number of hits shows how long to hold | Kunoichi S (3123), Agent A, Drakania A, Witch A, Guardian A, Guardian S, Berserker S, Witch S | every class |
 | N19 | a cooldown that another skill shortens by some seconds, or ends | Wizard S, Deadeye | |
 | N20 | a skill entered at its second attack: the first one is skipped by the key, or by the skill before | Tamer S, Sorceress S, Mystic S | |
-| N21 | a skill used a second time in a row at its full damage, before its cooldown counts; only the use after that is one on cooldown (N4) | Berserker S (5438), Tamer A (2555) | a few classes: `class_second_attacks.py` lists them as AGAIN |
+| N21 | **built**: a skill used a second time in a row at its full damage, before its cooldown counts; only the use after that is one on cooldown (N4) | Berserker S (5438). Tamer A (2555) only if a test shows it | a few classes: `class_second_attacks.py` lists them as AGAIN |
 
 **What the app can count today**, and which class waits for what, is in
 [class-mechanics-app.md](../docs/research/class-mechanics-app.md). Known shares of damage on cooldown are in
@@ -1105,7 +1105,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/tamer-awakeni
 
 **At the start**: the Dragon and Heuklang.
 
-**Needs**: N11, N21.
+**Needs**: N11.
 
 **Check**: Allround Spinner: 3 hits and a last of x2 = 5 x 933 = 4665% more.
 

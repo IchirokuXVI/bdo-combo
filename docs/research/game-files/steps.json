@@ -110,6 +110,13 @@
       ],
       "why": "It strikes the storm cloud that Cloudrise makes. The cloud stays out for a while, how long is not known.",
       "source": "owner, 2026-12-28"
+    },
+    {
+      "spec": "berserker-succession",
+      "skill": 5438,
+      "kind": "again",
+      "why": "W + F during it leads to a second animation with the attacks of a normal use. Only the use after that one is a use on cooldown.",
+      "source": "the game's files, client 3561; the class sheet S71 counts 25 160% for the two, 2026-12-27"
     }
   ]
 }

@@ -111,7 +111,7 @@ export type Begins = 'moving' | 'after'
 export type GameRoute = {
   pieces: readonly GamePiece[]
   cuts: Readonly<Record<string, GameCuts>>
-  /** On a start: the way with the key held, or without, that is not the better one, with the skills that only it leads to. */
+  /** On a start: the other way of playing it, with the key held or without, with its own ways out (decision 0057, point 2). */
   also?: GameRoute
 }
 

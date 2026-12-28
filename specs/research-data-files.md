@@ -663,8 +663,8 @@ given when the skill is used.
 | field | required | values |
 |---|---|---|
 | `pieces` | yes | the pieces in playing order, below |
-| `cuts` | yes | skill number → the ways out into that skill, below. A skill that is not here cannot follow |
-| `also` | no | on a start with a way with its keys held and one without, of which the file keeps the better: the other one, as a route, with only the ways out into skills that the kept one does not lead to |
+| `cuts` | yes | skill number → the ways out into that skill, below. A skill that is not here cannot follow. The skill itself is here only when it can be used twice in a row at full damage (`again` of `steps.json`) |
+| `also` | no | on a start with a way with its keys held, or pressed once more, and one without: the one that is not the start's own, as a route with its own pieces and ways out. A combo asks for it by its number of hits: [`dps-method.md`](dps-method.md), "Both ways of a skill" |
 | `held` | no | `true` on a start that is written with its keys held or pressed on: [`dps-method.md`](dps-method.md), "A key held or pressed on". A piece may then come several times, and `end` is the frame the key ends it at |
 
 ### A piece
@@ -793,8 +793,9 @@ Head: `checked`, `region`, `patch`. `steps`: a list of entries with `spec`,
 | `begins` | `begins` | `moving` or `after`, over what the script read |
 | `needs` | `of` | one of these skills must have been used before |
 | `not_in` | `styles` | styles that never use it: `low-apm` |
+| `again` | none | used a second time right after itself it does its full damage, and only the use after that is one on cooldown. The skill then has a way out into itself, to a start of its own that has none |
 
-`game_files_class.py` reads the `move` entries, `game_skills_build.py` the
+`game_files_class.py` reads the `move` and `again` entries, `game_skills_build.py` the
 others. `research_data.py` checks the shape and that each skill has a start.
 
 ## overrides.json
