@@ -17,13 +17,13 @@ a skill because of a state ([decision 0081](../../specs/decisions/0081-what-a-cl
 | spec | mechanic | can the app? | what is missing | what was found about it |
 |---|---|---|---|---|
 | Ninja Succession | poison of 4693, Concealment | yes | nothing: neither changes a combo | a fixed 420 damage |
-|  | Fox Claw again on cooldown | no | N4 | 60% of its second attack, 9 396% (S71). Nothing for the other eight |
-| Musa Succession | Serene Mind | no | N1, N2, N4 | what gives it and what uses it up is known (files, owner) |
-|  | uses on cooldown | no | N4 | shares of 7 skills measured by the owner; 4767 not known, not worth a test |
-|  | Carver: Typhoon comes by itself every 8 s | no | N5 | 2 x 3196%, every 8 s |
-| Agent Succession | Hexround: 15 hits, 30 with the class buff | partly | N6 | 27 270% or 54 540% (owner) |
+|  | Fox Claw again on cooldown | yes, since 2026-12-28 | nothing | 60% of its second attack, 9 396% (S71). Nothing for the other eight |
+| Musa Succession | Serene Mind | yes, since 2026-12-28 | nothing | what gives it and what uses it up is known (files, owner) |
+|  | uses on cooldown | yes, since 2026-12-28 | nothing | shares of 7 skills measured by the owner; 4767 not known, not worth a test |
+|  | Carver: Typhoon comes by itself every 8 s | yes, since 2026-12-28 | nothing | 2 x 3196%, every 8 s |
+| Agent Succession | Hexround: 15 hits, 30 with the class buff | yes, since 2026-12-28 | nothing | 27 270% or 54 540% (owner) |
 |  | Piercing or Explosive Round | partly | N10 | Piercing adds nothing beside Death Ring (computed); Explosive is +10% on 7985 and 7984 |
-|  | Mozambique Drill again on cooldown | no | N4 | 11 167% (S71) |
+|  | Mozambique Drill again on cooldown | yes, since 2026-12-28 | nothing | 11 167% (S71) |
 | Drakania Awakening | two forms with their own skills | no | N8, N12, N13 | each skill's form and what switches it (files), confirmed by every guide |
 |  | second attack of 7013 and 7035 | yes, since 2026-12-28 | nothing | F held or pressed; 29 328% and 17 148% |
 |  | 6992 entered at its third attack | yes | nothing | after 7017, 7019, 7009 and 7045, and at its fourth after 6999, 7002 and 7014, as the files have it. No known combo uses it |

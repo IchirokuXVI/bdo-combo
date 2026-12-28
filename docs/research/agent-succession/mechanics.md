@@ -17,7 +17,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | what it changes | 9967 Prime: Hexround: Engage attacks 3 more times while it is on (tooltip): 30 hits in place of 15 on one scarecrow, from one use. They come in groups of 5 in the same second, so an attack is likely 5 hits, and 3 attacks become 6 (the owner, from the game, 2026-12-26, Marni's Combat Analyzer: 2 490.2 damage in hits of 109.0 and critical hits of 251.4, which only 9 and 6 of them make; with the critical rate of the buff, 7 542.8 in critical hits of 251.4, so 30). A hit did the same damage with and without the buff, though the buff gives All AP +30: not explained |
 | used up or runs out | runs out |
 | when it does not work | on cooldown |
-| what the app does today | 15 hits, 27 270%, since #118; not the 30 of the class buff |
+| what the app does | 15 hits, 27 270%, and 30 with the class buff ticked, since 2026-12-28 |
 | source of each value | tooltip of 9968; buff 4798 |
 
 ### Hexround Reaper
@@ -111,7 +111,7 @@ players, not tested by us.
 | Damage Reduction -25 of Piercing Round, 7975 Death Ring and 7981 are the same debuff. Combos have 7975 every 8 s and it lasts 10 s, so Piercing Round adds nothing: Explosive Round (+10% on two skills) would be worth more on one enemy, yet every guide takes Piercing | computed; player | tooltips; S162, S232 |
 | Players keep the debuff up with C, then W + E, RMB, W + LMB, S + F, S + E, Shift + F, A or D + LMB, Shift + LMB, Shift + C, Shift + X, S + LMB. A stored Death Ring is let go before the dash | player | S232 |
 
-**In the app**: the combo is right but for the class buff's 30 hits and one use on cooldown. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+**In the app**: right since 2026-12-28, also for the class buff's 30 hits and the use of 7988 on cooldown. The pick of Piercing or Explosive Round is not built. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
 
 Still missing: whether Last Words hits 3 or 4 times (question 49).
 

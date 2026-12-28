@@ -17,7 +17,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | what it changes | 1465 Rising Storm: Blaze, 4755 Prime: Gale, 4767 Prime: Crust Crusher and 4758 Prime: Blooming can be used while on cooldown |
 | used up or runs out | one skill used under the buff ends it (tooltip of 4740), so one use on cooldown for each Serene Mind; or runs out after 7 s |
 | when it does not work | the giving skill is itself on cooldown; with the Tiger Blade drawn; the damage of the skill used this way is reduced. The files have a version of its own for the use on cooldown, with the same number of hits and its own damage lines, but not the figures. Measured by the owner on a scarecrow (2026-12-26): **42%** of the normal damage for 4758 Prime: Blooming (10 276% for 24 466%, `computed`) and **60%** for 1465 Rising Storm: Blaze (13 368% for 22 280%, `computed`) and for 4755 Prime: Gale (10 639% for 17 732%, `computed`) |
-| what the app does today | not counted: those skills wait their full cooldown |
+| what the app does | counted since 2026-12-28, but for 4767 Prime: Crust Crusher, whose share is not known. Before: those skills waited their full cooldown |
 | source of each value | tooltips of 4740, 4755, 4758, 4767; buff 18627 in group 682 |
 
 How the 42% was measured: Prime: Blooming, Dragon Bite, then Blooming again on cooldown, within 4 s. Damage of one critical hit in the game's combat analyzer:
@@ -136,7 +136,7 @@ players, not tested by us.
 | Opener: Divider, Carver, Blooming, Gale, Backstep Slash, Gale, Mountain Divide, Storm Slash, Blooming and Cyclone Slash, Rising Storm and Blaze. After it: any skill that gives Serene Mind, then Blooming into Cyclone Slash, again and again. Gale for packs, Blooming for one enemy | player | S232, by ForestHunter |
 | No class sheet has this spec | sheet | S71 |
 
-**In the app**: no combo of today's players can be made: all of them use Blooming and Cyclone Slash on cooldown. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+**In the app**: since 2026-12-28 combos A and C go through with no wait and no break: A 10.29 s, 45 448 %/s, C 12.84 s, 57 712 %/s, against 90 747 %/s for the best of the generator at 10 s (`computed`, `combo_compare.mjs`). Theirs is lower mostly by time: Blooming followed by a skill that does not cut it takes 1.25 s instead of 0.29 s. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
 
 Still missing: the share on cooldown of 4767 and of the extra attack of 4744. Both are below the average of a good combo, so neither is asked.
 

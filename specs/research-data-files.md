@@ -814,7 +814,7 @@ Head: `checked`, `region`, `patch`. `steps`: a list of entries with `spec`,
 
 | `kind` | value | meaning |
 |---|---|---|
-| `move` | `played_as`, if it differs | a movement skill with no damage that is a step, with its time and its ways in and out. `played_as`: the skill number its pieces use (4976 of Kunoichi Succession plays 920) |
+| `move` | `played_as`, if it differs; `repeats`, if it attacks | a movement skill with no damage that is a step, with its time and its ways in and out. `played_as`: the skill number its pieces use (4976 of Kunoichi Succession plays 920). `repeats`: the skill whose attacks it does once more (Blink, 9966 of Agent Awakening: 9164) |
 | `begins` | `begins` | `moving` or `after`, over what the script read |
 | `needs` | `of` | one of these skills must have been used before |
 | `not_in` | `styles` | styles that never use it: `low-apm` |

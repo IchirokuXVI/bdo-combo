@@ -315,14 +315,14 @@ def step_problems():
             out.append(f"{w}: kind must be one of {('move', 'again', *STEP_KINDS)}")
             continue
         needs = {'spec', 'skill', 'kind', 'why', 'source', *([value] if value else [])}
-        if needs - set(e) or set(e) - needs - ({'played_as'} if kind == 'move' else set()):
+        if needs - set(e) or set(e) - needs - ({'played_as', 'repeats'} if kind == 'move' else set()):
             out.append(f'{w}: a {kind} entry needs {sorted(needs)}')
             continue
         if (e['spec'], e['skill'], kind) in seen:
             out.append(f'{w}: a second entry of this kind for the skill')
         seen.add((e['spec'], e['skill'], kind))
         skills = known.get(e['spec'], {})
-        if missing := [n for n in (e['skill'], *e.get('of', [])) if not skills.get(str(n), {}).get('starts')]:
+        if missing := [n for n in (e['skill'], *e.get('of', []), *([e['repeats']] if 'repeats' in e else [])) if not skills.get(str(n), {}).get('starts')]:
             out.append(f'{w}: no skill with a start in the data file: {missing}')
         if kind == 'begins' and e['begins'] not in ('moving', 'after') or kind == 'not_in' and not set(e['styles']) <= set(STYLES):
             out.append(f'{w}: {value} has a value that is not known')

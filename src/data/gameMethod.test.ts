@@ -121,10 +121,11 @@ describe('a class from the game\'s files', () => {
 
   it('goes on without a skill the game plays by itself with another', () => {
     // Musa: Carver: Typhoon (1278) comes with Prime: Carver, "3030% x2" and
-    // critical +50%, so it is no step: 2 x 3030 x 2.795 = 16937.7 for Carver.
+    // critical +50%, so it is no step. The first Carver has its 2 hits of 3196%
+    // (class-mechanics.md, "Musa Succession"): (2 x 3030 + 2 x 3196) x 2.795 = 34803.34.
     const result = scoreCombo(own('4756 1278'), data(musaFile, 'musa-succession'))
     expect(result.break).toBeUndefined()
-    expect(result.damage).toBeCloseTo(16937.7, 3)
+    expect(result.damage).toBeCloseTo(34803.34, 3)
     // Nor can a combo be made of it.
     expect(gameSource(musaFile as unknown as GameSkillsFile).hasTime('1278')).toBe(false)
   })

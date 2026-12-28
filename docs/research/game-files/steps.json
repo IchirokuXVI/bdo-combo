@@ -12,6 +12,14 @@
       "source": "owner, 2026-12-27"
     },
     {
+      "spec": "agent-awakening",
+      "skill": 9966,
+      "kind": "move",
+      "repeats": 9164,
+      "why": "Blink, right after Grim Reaper's Judgment and with LMB, does the two hits of that skill once more.",
+      "source": "game files: BT_ARO_SKILL_TELEPORTATION_SA_SUS_ATT, client 3561"
+    },
+    {
       "spec": "woosa-succession",
       "skill": 7585,
       "kind": "move",

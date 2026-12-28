@@ -96,7 +96,7 @@ players, not tested by us.
 | 2078 Cut Throat: about 70% of its hits land on a pack | sheet | S71 |
 | Heart Aiming "from Malicious Cut or Fatal Blow" (S01, S232) means that those two cut it short, not that they lead into it: the files let it start only after 4701 or from Concealment | files | [cancels.md](cancels.md) |
 
-**In the app**: right, but for uses on cooldown. A free order by priority is what the generator already does. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+**In the app**: right. Fox Claw can be used again on cooldown since 2026-12-28, with 9 396%; no other skill can, as its share is not known. A free order by priority is what the generator already does. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
 
 Still missing: the shares on cooldown of the other eight skills. They are worth little: players use only Fox Claw that way.
 
