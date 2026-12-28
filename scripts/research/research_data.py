@@ -512,6 +512,53 @@ def addon_skills_problems():
     return out
 
 
+ASKS = ('with', 'without', 'on_cooldown')
+
+
+def class_states_problems(at, kinds, skills, tooltips):
+    """Problems in what a class builds up: the lists states, gives and versions, and what an addition asks for."""
+    states = {s.get('id'): s for s in kinds.get('states', [])}
+    out = [f'{at}: a state is there twice'] if len(states) < len(kinds.get('states', [])) else []
+    for i, s in states.items():
+        if {'id', 'name', 'why'} - set(s) or set(s) - {'id', 'name', 'why', 'seconds', 'most', 'start', 'class_buff', 'wait_ends'}:
+            out.append(f'{at}: state {i}: needs id, name and why, and no unknown field')
+        if s.get('start', 0) > s.get('most', 1) or not all(_num(s.get(k, 1)) and s.get(k, 1) > 0 for k in ('seconds', 'most', 'start')):
+            out.append(f'{at}: state {i}: seconds, most and start are above 0, and start is not above most')
+    used = set()
+    for kind in ('gives', 'versions', 'added'):
+        for r in kinds.get(kind, []):
+            numbers = r.get('skills') if kind == 'gives' else [r.get('skill')]
+            w = f"{at}: {kind} {numbers}"
+            asked = {**r.get('with', {}), **r.get('takes', {})}
+            named = {*asked, *r.get('without', []), *([r.get('state')] if kind == 'gives' else [])}
+            used |= named
+            if named - set(states):
+                out.append(f'{w}: no such state {sorted(map(str, named - set(states)))}'); continue
+            if any(type(v) is not int or not 0 < v <= states[k].get('most', 1) for k, v in asked.items()):
+                out.append(f'{w}: asks for more of a state than there can be')
+            if r.get('on_cooldown', 'only') not in ('only', 'either'):
+                out.append(f'{w}: on_cooldown is only or either')
+            if not numbers or any(not skills.get(str(n), {}).get('starts') for n in numbers):
+                out.append(f'{w}: no skill of the spec that can be used')
+            if kind == 'gives' and (set(r) - {'state', 'skills', 'amount', 'on', *ASKS} or r.get('on', 'hit') != 'hit'):
+                out.append(f'{w}: an unknown field, or on is not hit')
+            if kind != 'versions':
+                continue
+            if {'skill', 'what', 'why'} - set(r) or set(r) - {'skill', 'what', 'why', 'source', 'tooltip', 'percents', 'by', 'crit', 'no_crit', 'takes', *ASKS}:
+                out.append(f'{w}: needs skill, what and why, and no unknown field')
+            if 'percents' in r and 'by' in r or not (set(r) & {*ASKS}):
+                out.append(f'{w}: has percents or by, not both, and asks for something')
+            if 'tooltip' not in r and 'source' not in r:
+                out.append(f'{w}: needs tooltip or source')
+            lines = [d['percent'] for d in tooltips.get(str(r.get('tooltip')), {}).get('damage', [])]
+            if 'tooltip' in r and set(r.get('percents', [])) - set(lines):
+                out.append(f"{w}: the tooltip of {r['tooltip']} does not have every one of {r['percents']}")
+            if r.get('on_cooldown') and not all(skills[str(n)].get('usable_on_cooldown') for n in numbers):
+                out.append(f'{w}: the game does not let it be used on cooldown')
+    out += [f'{at}: nothing uses the state {i}' for i in sorted(set(states) - used)]
+    return out
+
+
 def class_mechanics_problems():
     """Problems in damage/class-mechanics.json (fields: specs/research-data-files.md)."""
     at = 'damage/class-mechanics.json'
@@ -522,15 +569,16 @@ def class_mechanics_problems():
             out.append(f'{at}: {spec}: no such class and spec'); continue
         skills = _load(os.path.join(RESEARCH, spec, 'game-skills.json'))['skills']
         tooltips = _load(os.path.join(RESEARCH, spec, TOOLTIPS))['skills']
-        out += [f'{at}: {spec}: unknown kind {k}' for k in set(kinds) - {'added', 'stronger'}]
+        out += [f'{at}: {spec}: unknown kind {k}' for k in set(kinds) - {'added', 'stronger', 'states', 'gives', 'versions'}]
+        out += class_states_problems(f'{at}: {spec}', kinds, skills, tooltips)
         for kind, values in (('added', {'percent', 'hits'}), ('stronger', {'by'})):
             rows = kinds.get(kind, [])
-            keys = [(r.get('skill'), r.get('what') if kind == 'added' else '') for r in rows]
+            keys = [(r.get('skill'), (r.get('what'), json.dumps([r.get('with'), r.get('without'), r.get('on_cooldown')])) if kind == 'added' else '') for r in rows]
             out += [f'{at}: {spec} {k[0]}: {kind} there twice' for k in sorted({k for k in keys if keys.count(k) > 1})]
             for r in rows:
                 w = f"{at}: {spec} {r.get('skill')}, {r.get('what')}"
                 needs = {'skill', 'what', 'why', *values}
-                if needs - set(r) or set(r) - needs - {'source'} - ({'starts', 'tooltip'} if kind == 'added' else set()):
+                if needs - set(r) or set(r) - needs - {'source'} - ({'starts', 'tooltip', 'crit', 'takes', *ASKS} if kind == 'added' else set()):
                     out.append(f'{w}: needs {sorted(needs)}'); continue
                 if not all(_num(r[v]) and r[v] > 0 for v in values) or type(r.get('hits', 1)) is not int:
                     out.append(f'{w}: {sorted(values)} must be numbers above 0, and hits a whole one')

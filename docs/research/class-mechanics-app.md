@@ -9,8 +9,8 @@ what can start a combo or follow a wait, skills that share their keys, movement 
 buffs and debuffs with a time, passives, the class buff and Black Spirit's Rage as switches, add-ons, zones, and skills that cannot be learned
 together. The builder uses the same method, so what the generator cannot count, the builder counts wrong too.
 
-**Neither can:** remember a state, a mark or a counter from one step to the next, use a skill on cooldown, or take another version of a skill
-because of a state. That is what most rows below come down to.
+**Both can since 2026-12-28:** remember a state, a mark or a counter from one step to the next, use a skill on cooldown, and take another version of
+a skill because of a state ([decision 0081](../../specs/decisions/0081-what-a-class-builds-up.md)). A class needs its values for it; the rows below say which have them.
 
 "Can the app?": **yes** = right today; **partly** = the combo can be made, with a wrong figure; **no** = it cannot be made.
 

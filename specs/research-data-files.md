@@ -215,8 +215,9 @@ is not in it.
 ## class-mechanics.json
 
 [`class-mechanics.json`](../docs/research/damage/class-mechanics.json), written by
-hand: what the mechanic of a class adds to a skill and is always there
-([decision 0080](decisions/0080-a-file-for-what-a-class-adds.md), `proposed`). The rule
+hand: what the mechanic of a class adds to a skill
+([decision 0080](decisions/0080-a-file-for-what-a-class-adds.md)), and what a class builds up and uses
+([decision 0081](decisions/0081-what-a-class-builds-up.md)), both `proposed`. The rule
 of each class is in [class-mechanics.md](class-mechanics.md); how it counts is in
 [dps-method.md](dps-method.md), "What a class adds". The app reads it in
 `src/data/classMechanics.ts`. Head: `checked`, `region`, `patch`. `specs`: class and spec
@@ -234,6 +235,30 @@ folder → its lists. A folder with nothing is left out.
 | `stronger` | `by` | yes | the factor on each of the skill's own hits: 1.4 |
 
 A skill is in `stronger` once, and in `added` once for each `what`.
+
+What a class builds up:
+
+| list | field | required | values |
+|---|---|---|---|
+| `states` | `id`, `name`, `why` | yes | the name the other lists use; the name and the reason for a user |
+| `states` | `seconds` | no | how long it lasts from the last time it was given. Left out: it never runs out |
+| `states` | `most` | no | the most there can be of it. Left out: 1 |
+| `states` | `start` | no | how much there is at the first step of a combo. Left out: none |
+| `states` | `class_buff` | no | `true`: it is up while the class buff is, and only then |
+| `states` | `wait_ends` | no | `true`: a wait ends it |
+| `gives` | `state`, `skills` | yes | the state, and the numbers of the skills that give it |
+| `gives` | `amount` | no | how much each use gives. Left out: 1 |
+| `gives` | `on` | no | `hit`: once a hit has landed. Left out: when the skill is used |
+| `versions` | `skill`, `what`, `why`, `source`, `tooltip` | as above | `tooltip` has every one of `percents` |
+| `versions` | `percents` or `by` | no | the damage of each attack in playing order (a start with fewer has the last ones), or a factor on each. Neither: the usual damage |
+| `versions` | `crit`, `no_crit` | no | its own critical hit bonus, 0 to 1, in place of the skill's; `true`: never a critical hit |
+| `versions`, `added` | `takes` | no | state → how much of it is used up once a hit has landed |
+| `added` | `crit` | no | the critical hit bonus of those hits, in place of the skill's |
+| `gives`, `versions`, `added` | `with` | no | state → the least there must be of it |
+| `gives`, `versions`, `added` | `without` | no | states of which none may be up |
+| `gives`, `versions`, `added` | `on_cooldown` | no | `only`: when the skill is used on cooldown. `either`: then too, and nobody waits for the cooldown. Left out: only off cooldown |
+
+Of the versions of a skill the first that fits counts.
 `research_data.py` checks the shape, that the skill and its starts are there, and
 that the named tooltip still has the percentage.
 

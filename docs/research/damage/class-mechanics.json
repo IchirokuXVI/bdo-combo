@@ -17,6 +17,22 @@
     {"skill": 6701, "what": "Scallywag Trio", "percent": 2632, "hits": 2, "tooltip": 6715, "why": "The Scallywag Trio comes with this skill, attacks once and leaves."}
    ]
   },
+  "kunoichi-succession": {
+   "states": [
+    {"id": "ghost", "name": "Ghost", "seconds": 30, "why": "A jutsu lasts 30 s from the last skill that gave it."},
+    {"id": "soul", "name": "Soul", "seconds": 30, "why": "A jutsu lasts 30 s from the last skill that gave it."},
+    {"id": "spirit", "name": "Spirit", "seconds": 30, "why": "A jutsu lasts 30 s from the last skill that gave it."}
+   ],
+   "gives": [
+    {"state": "ghost", "skills": [4650, 4660, 4661]},
+    {"state": "soul", "skills": [4640, 4654, 4659]},
+    {"state": "spirit", "skills": [4643, 4646, 4662]}
+   ],
+   "versions": [
+    {"skill": 4664, "what": "Release", "with": {"ghost": 1, "soul": 1, "spirit": 1}, "on_cooldown": "either", "percents": [4032, 4032, 10478, 10478], "takes": {"ghost": 1, "soul": 1, "spirit": 1}, "tooltip": 4664, "why": "Used with all three jutsu up it does the damage of the release, and ends them. It can then be used on cooldown too, and does not start it again."},
+    {"skill": 4663, "what": "Release", "with": {"ghost": 1, "soul": 1, "spirit": 1}, "percents": [7484, 7484], "takes": {"ghost": 1, "soul": 1, "spirit": 1}, "tooltip": 4663, "why": "Used with all three jutsu up it does the damage of the release, and ends them."}
+   ]
+  },
   "mystic-awakening": {
    "added": [
     {"skill": 2790, "what": "Sea Dragon", "percent": 5038, "hits": 2, "tooltip": 2790, "why": "A normal rotation always has a Martial Spirit Shard, and with one the skill adds the Sea Dragon."},

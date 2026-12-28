@@ -239,7 +239,8 @@ function explore(
     const { time, damage } = search.grower.soonest(combo)
     // Always a later moment than the combo it comes from, so that skills that take no time end too.
     const at = Math.max(earliest, Math.floor((time - from) / width.moment))
-    const value = (damage + search.rate * styled(search, combo, since)) / Math.max(time, width.moment)
+    const worth = damage + search.grower.held(combo) + search.rate * styled(search, combo, since)
+    const value = worth / Math.max(time, width.moment)
     ;(moments[at] ??= []).push({ combo, group, value })
   }
   for (const { combo, group } of roots) if (found(combo, group)) place(combo, group, 0)
@@ -256,8 +257,9 @@ function explore(
       const last = `${group} ${combo.skill}`
       const withLast = ofLast.get(last) ?? 0
       if (inGroup === width.kept || withLast === width.same) continue
-      // The same skills in another order, with the same last one: the better order is enough.
-      const key = `${last} ${combo.count} ${[...combo.lastUse.keys()].sort().join(' ')}`
+      // The same skills in another order, with the same last one: the better order is enough,
+      // unless the class has built up something else (decision 0081).
+      const key = `${last} ${combo.count} ${[...combo.lastUse.keys()].sort().join(' ')} ${search.grower.states(combo)}`
       if (seen.has(key)) continue
       seen.add(key)
       kept.set(group, inGroup + 1)

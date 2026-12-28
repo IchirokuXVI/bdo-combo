@@ -548,6 +548,25 @@ Worked example, Tamer Awakening, 1921 Allround Spinner: 6 × 5309 = 31 854, and
 5 hits of Heuklang: 5 × 933 = 4665, so 36 519. Left after 3 of its hits:
 3 × 5309 + floor(5 × 3 / 6) × 933 = 15 927 + 1866 = 17 793.
 
+### What a class builds up
+
+[Decision 0081](decisions/0081-what-a-class-builds-up.md) (`proposed`). Values: the lists `states`, `gives` and `versions` of
+[`class-mechanics.json`](../docs/research/damage/class-mechanics.json); the rule of each class: [class-mechanics.md](class-mechanics.md).
+
+| what | rule |
+|---|---|
+| when a state begins | when the skill that gives it starts, as a buff does. A use on cooldown gives none, unless the file says so |
+| when it ends | after its seconds; when it is used up; at a wait, for one with `wait_ends` |
+| the version of a use | the first in the file whose states are up when the use starts. None: the usual damage |
+| what a version uses up | from the start of the use, and nothing when the use is left before its first hit |
+| a use on cooldown | only with a version for it (`on_cooldown`). It does not start the cooldown again. After a written wait the skill is ready again instead, unless it does as much on cooldown |
+| the next pass of a loop | carries what is up, with the time that is left. A skill that does as much on cooldown never holds the pass up |
+| the first step | nothing is up, but what has a `start` |
+
+Worked example, Kunoichi Succession, `4660 4640 4643 4664 4661 4659 4662 4664` (`computed`, `src/data/classStates.test.ts`): each 4664 Wheel of
+Wrath is used with Ghost, Soul and Spirit up, so it does 2 x 4032 + 2 x 10 478 = 29 020% in place of 13 472%: 87 732 with crits and buffs. The second starts at 4.18 s,
+3.03 s after the first, on cooldown. In all 391 302 in 5.78 s.
+
 ### Both ways of a skill
 
 [Decision 0057](decisions/0057-scoring-a-class-from-the-game-files.md), point 2 (`proposed`). A start with a way with its key held, or
