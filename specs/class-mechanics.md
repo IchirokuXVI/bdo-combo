@@ -115,7 +115,7 @@ Dosa Succession alone.
 | N17 | a class and spec can leave a skill out of one style, in generated combos and in suggestions, while the other styles use it. Built 2026-12-28 for 4976 | Kunoichi S (4976 in Low APM) | unknown |
 | N18 | **built**: a skill that is tapped or held: the ways out of both, so a combo holds it only as long as it needs ([decision 0057](decisions/0057-scoring-a-class-from-the-game-files.md), point 2). On the Timeline its number of hits shows how long to hold | Kunoichi S (3123), Agent A, Drakania A, Witch A, Guardian A, Guardian S, Berserker S, Witch S | every class |
 | N19 | a cooldown that another skill shortens by some seconds, or ends | Wizard S, Deadeye | |
-| N20 | a skill entered at its second attack: the first one is skipped by the key, or by the skill before | Tamer S, Sorceress S, Mystic S | |
+| N20 | **built**: a skill entered at a later attack. The skill before decides it, by the way the game's files give (`start` in [`dps-method.md`](dps-method.md), "Both ways of a skill") | Tamer S, Sorceress S, Mystic S | |
 | N21 | **built**: a skill used a second time in a row at its full damage, before its cooldown counts; only the use after that is one on cooldown (N4) | Berserker S (5438). Tamer A (2555) only if a test shows it | a few classes: `class_second_attacks.py` lists them as AGAIN |
 
 **What the app can count today**, and which class waits for what, is in
@@ -776,7 +776,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/sorceress-suc
 
 **At the start**: 4 shards, by Dark Trade before the fight (S194, a player).
 
-**Needs**: N2 and N3 only if the simplification is refused; N11, N20.
+**Needs**: N2 and N3 only if the simplification is refused; N11.
 
 **Check**: 4568 once: 10 taken, 2 hits x 5 = 10 earned. It counts 14 050%, not 14 050 / 1.4 = 10 036%.
 
@@ -1145,11 +1145,11 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/tamer-success
 best one gained 28% (`computed`, 2026-12-28). The sheet has him at 4.3% of a combo and says that his attacks cut each other
 short, so that is far too much. Until a test says how many land, he is left out: 4 to 5% too little.
 
-**Data to add**: his hits for each skill, once it is known how many land. The second attack of 4494 alone, 13 420% of 19 520%, as a way to use it.
+**Data to add**: his hits for each skill, once it is known how many land.
 
 **At the start**: Heuklang is out.
 
-**Needs**: N11, N20: leaving out the **first** attack of a skill (4494), which decision 0067 does not cover: it leaves out the last.
+**Needs**: N11. Upward Claw (4494) begins at its second attack after 4507 and 4779, as the files have it: 13 420%.
 
 **Check**: 4490: 6 x 3929 = 23 574%, and 7 x 1219 = 8533% from him.
 
@@ -1322,7 +1322,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/mystic-succes
 
 **At the start**: a loop: 3 shards. A single combo: none.
 
-**Needs**: N2, N3, N11, N12, N13, N20.
+**Needs**: N2, N3, N11, N12, N13.
 
 **Check**: Pansy's loop has 4 spenders with 2 or 3 skills before each: all strong, 2 x 27 112 + 34 274 + 28 162 = 116 660%. The app counts 5408 at its full 34 274% already, but 5404 and 5406 plain: 2 x 12 518 + 34 274 + 12 452 = 71 762%, so it is 44 898% short for one loop.
 

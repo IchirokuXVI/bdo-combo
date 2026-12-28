@@ -26,7 +26,7 @@ because of a state. That is what most rows below come down to.
 |  | Mozambique Drill again on cooldown | no | N4 | 11 167% (S71) |
 | Drakania Awakening | two forms with their own skills | no | N8, N12, N13 | each skill's form and what switches it (files), confirmed by every guide |
 |  | second attack of 7013 and 7035 | yes, since 2026-12-28 | nothing | F held or pressed; 29 328% and 17 148% |
-|  | 6992 entered at its third attack | partly | N20 | only after 7017 or a move of the wings, which no combo uses |
+|  | 6992 entered at its third attack | yes | nothing | after 7017, 7019, 7009 and 7045, and at its fourth after 6999, 7002 and 7014, as the files have it. No known combo uses it |
 | Berserker Succession | Bestial Rage | yes | nothing, when it counts as always on | given again every 13 to 20 s |
 |  | Tackling Rock twice in a row | yes, since 2026-12-28 | nothing | the second use has its full damage (files, S71): 25 160% in 31 frames |
 |  | Lava Piercer's reset | no | nothing: 212% | only a way to move |
@@ -49,7 +49,7 @@ because of a state. That is what most rows below come down to.
 |  | Two buffs of the same kind | yes | nothing: the app counts the highest one (`ofSkills` in `dpsMethod.ts`) | S71 counts the highest too |
 | Sorceress Succession | Shards that make a skill stronger | yes, since 2026-12-28, but for 4603 | N2, N3 only for an exact count | x1.4 on four skills (S71), and a normal rotation never runs out |
 |  | Second attacks of 4579, 4593, 4582 | 4582, since 2026-12-28 | the fifth hit of 4593 and the second attack of 4579 are not read | 29 516, 48 840 and 40 176% |
-|  | Entering a skill at its last hit | no | N20 | Turn-back Slash and Claws in combo D |
+|  | Entering a skill at its last hit | yes | nothing | Turn-back Slash after Shadow Ignition or Crow Flare, Claws after Midnight Stinger, as in combo D: the files give the start |
 | Mystic Awakening | Shards: 2802, 2790 and 2786 | yes, since 2026-12-28 | nothing | always there in a normal rotation |
 |  | Crouching Wolf needs 3 shards for its speed buff | no | N2, N3, or count it as always so | 30 s, once in each pass (S232, S255, S256) |
 |  | Four skills stronger with 3 shards | no | N2 | amount not known; not in any combo read |
@@ -75,7 +75,7 @@ because of a state. That is what most rows below come down to.
 | Drakania Succession | Ions | no | N2, N3, N12, N13 | who gives and who takes (tooltips, S71); only on hit (S260) |
 |  | Two waves or one | no | N7, by the counter | S260 |
 | Mystic Succession | Shards: a spender is strong only when they are full | partly | N2, N3, N12, N13 | both lines of each spender |
-|  | Entering a skill at its last hits | no | N20 | Fist Fury in combo D |
+|  | Entering a skill at its last hits | yes | nothing | Fist Fury after Roaring Tiger, as in combo D: the files give the start |
 | Maehwa Succession | Red Blade | no | N7, counted as always on | damage (S71) of the five skills; times in the files |
 |  | Four skills on cooldown | no | N4 | 30 to 47% (S71) |
 | Corsair Awakening | Helpers that attack once | yes, since 2026-12-28 | nothing | 3924 or 5264% (tooltips, S71) |
@@ -85,7 +85,7 @@ because of a state. That is what most rows below come down to.
 |  | Heuklang attacks with her | yes, since 2026-12-28 | nothing: every hit of the tooltip counts | about 2.5% of a combo |
 |  | Echo twice | no | a test: the 32 302% are the lines of two beasts, not two uses | the files have no second use of it that is not one on cooldown |
 | Tamer Succession | Heuklang attacks with her | no | a test: how many of his hits land | 4.3% of a combo (S71); every hit of the tooltip would be 28% |
-|  | Upward Claw from its second attack | no | N20 | only skill of the spec that needs it |
+|  | Upward Claw from its second attack | yes | nothing | after Lightning of Earth, as in combos A, B and C: 13 420% |
 
 ## What is missing, the most asked for first
 
@@ -110,7 +110,6 @@ The size is our own estimate from the figures on each class's page (`computed`),
 | N1, N2 | something with a time on the ground or on the enemy, that a later skill uses | Musa S, Woosa S, Dosa A, Corsair A, and Woosa A for her extra flowers | what gives it, how long it stays, what it does | the size of a cloud's hit (question 42), a second call of the cannoneers (question 46) |
 | N3 | a counter that skills fill and use | Drakania S, Mystic S | who gives and who takes | how much each filler gives for Mystic S (question 48) |
 | N8 | forms with their own skills | Drakania A, Nova A, Deadeye | everything | |
-| N20 | a skill entered at its later hits | Sorceress S, Mystic S, Tamer S, and Drakania A in no known combo | which skills, by name | the times |
 | N10 | a version picked before the fight | Agent S, Wukong | everything | |
 | N5 | extra hits by themselves | Musa S, Corsair A | everything | |
 | N19 | a cooldown that another skill ends | Deadeye | everything | |
