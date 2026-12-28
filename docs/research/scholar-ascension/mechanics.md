@@ -49,7 +49,7 @@ Both are from the class sheet (S71), whose author took A from an older sheet and
 
 **C**: 8027 Absolute: One Small Step, 8035 Absolute: Hammer in the Knee, 8174 Flow: Golden Blockade V, 8023 Absolute: Hammer Punch, 8019 Absolute: Drop Kick, 8141 Flow: Golden Vines V, 8154 Hammer Smash IV, 8077 Absolute: Hammer Throw, 8190 Flow: Golden Skyfall V, 8165 Hammerfall III, 8162 Hammer Spin IV, 8071 Absolute: Potential Energy, 8147 Flow: Golden Thunder, 8035 Absolute: Hammer in the Knee, 8174 Flow: Golden Blockade V.
 
-**Ours**, the best of the generator at 10 s, "Most damage", default Parameters: 8141 Flow: Golden Vines V, 8023 Absolute: Hammer Punch, 8031 Absolute: Gravity Anchor, 8158 Infinite Power IV, 8065 Absolute: Attraction, 8077 Absolute: Hammer Throw, 8190 Flow: Golden Skyfall V, 8165 Hammerfall III, 8023 Absolute: Hammer Punch, 8019 Absolute: Drop Kick, 8141 Flow: Golden Vines V, 8015 Absolute: Hammer Strike, 8040 Absolute: Gravity Field. 9.25 s, 783 035% damage, 84 648 %/s (the same steps scored again on 2026-12-27).
+**Ours**, the best of the generator at 10 s, "Most damage", default Parameters: 8023 Absolute: Hammer Punch, 8035 Absolute: Hammer in the Knee, 8174 Flow: Golden Blockade V, 8154 Hammer Smash IV (2 hits), 8131 Core Fusion, 8158 Infinite Power IV, 8077 Absolute: Hammer Throw, 8190 Flow: Golden Skyfall V, 8165 Hammerfall III, 8023 Absolute: Hammer Punch, 8019 Absolute: Drop Kick, 8141 Flow: Golden Vines V, 8015 Absolute: Hammer Strike, 8040 Absolute: Gravity Field. 9.97 s, 866 610% damage, 86 900 %/s (made again on 2026-12-28: the game does not allow the start or a step of the earlier one, decision 0079).
 
 ## Differences
 
@@ -81,7 +81,7 @@ For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game
 
 **D**, Borsty, S208, in keys: E, W+E, F (held for 2 skills), Shift+LMB, Shift+F, Space, S+RMB (held for 2), Shift+RMB, Shift+C.
 
-The combos of this page scored again with the app of 2026-12-27: A 11.02 s, 73 963 %/s; B 14.22 s, 79 912 %/s; C 15.10 s, 75 385 %/s; Ours 9.25 s, 84 648 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
+The combos of this page scored again with the app of 2026-12-27: A 11.02 s, 73 963 %/s; B 14.22 s, 79 912 %/s; C 15.10 s, 75 385 %/s; Ours, made again on 2026-12-28, 9.97 s, 86 900 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
 
 Missing: nothing that changes a combo.
 

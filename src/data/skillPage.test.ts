@@ -4,13 +4,13 @@
 import { describe, expect, test } from 'vitest'
 import agentFile from '../../docs/research/agent-awakening/game-skills.json'
 import corsairFile from '../../docs/research/corsair-awakening/game-skills.json'
-import dosaFile from '../../docs/research/dosa-awakening/game-skills.json'
 import hashashinFile from '../../docs/research/hashashin-succession/game-skills.json'
 import kunoichiFile from '../../docs/research/kunoichi-awakening/game-skills.json'
 import musaFile from '../../docs/research/musa-succession/game-skills.json'
 import rangerFile from '../../docs/research/ranger-awakening/game-skills.json'
 import rangerSuccessionFile from '../../docs/research/ranger-succession/game-skills.json'
 import sorceressFile from '../../docs/research/sorceress-succession/game-skills.json'
+import strikerFile from '../../docs/research/striker-succession/game-skills.json'
 import warriorFile from '../../docs/research/warrior-succession/game-skills.json'
 import type { GameSkillsFile } from './gameSkills.ts'
 import { leftOut } from './ourChanges.ts'
@@ -20,11 +20,11 @@ const agent = agentFile as unknown as GameSkillsFile
 const corsair = corsairFile as unknown as GameSkillsFile
 const hashashin = hashashinFile as unknown as GameSkillsFile
 const ranger = rangerFile as unknown as GameSkillsFile
-const dosa = dosaFile as unknown as GameSkillsFile
 const kunoichi = kunoichiFile as unknown as GameSkillsFile
 const musa = musaFile as unknown as GameSkillsFile
 const sorceress = sorceressFile as unknown as GameSkillsFile
 const rangerSuccession = rangerSuccessionFile as unknown as GameSkillsFile
+const striker = strikerFile as unknown as GameSkillsFile
 const warrior = warriorFile as unknown as GameSkillsFile
 const HOURGLASS = '5493'
 
@@ -145,11 +145,12 @@ describe('a skill that a Succession passive adds hits to', () => {
 
 describe('a cancel that needs several conditions', () => {
   test('names them all', () => {
-    // Dosa Awakening, Deep Haze (8638) into Flow: Virga Shaft (8665):
-    // "kind21?(1,0,0)" and "not learned(8777)", which is Winged Kick.
-    const { into } = skillDetails(dosa, '8638', 0)!
-    expect(into.find(({ no }) => no === '8665')!.condition).toBe(
-      'Not sure: needs something we could not read, only while Winged Kick is not learned',
+    // Striker Succession, Absolute: Martial Deva (3036) into Flow: Prey Hunt
+    // (2482): "sub resource(4,30,0)", the shards the app does not count, and
+    // "not learned(5330)", which is Prime: Discharge Energy.
+    const { into } = skillDetails(striker, '3036', 0)!
+    expect(into.find(({ no }) => no === '2482')!.condition).toBe(
+      'Not sure: only while Prime: Discharge Energy is not learned, needs something we could not read',
     )
   })
 })

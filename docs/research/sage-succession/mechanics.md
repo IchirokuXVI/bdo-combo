@@ -55,8 +55,8 @@ Both are from videos, by two players. The class has no sheet of this spec in the
 | **A** | BDO - Sage Succession - Orbita Castle - 14.6k/h - 5 Titans + 3 Pillars | Briexdon | S118, [video](https://www.youtube.com/watch?v=OyqbZiNAys4), description | 2026-04-07 | not given | not given | sure: written by the player |
 | **B** | BDO Sage Succ PvE COMBO & ADDONS | Borsty | S119, [video](https://www.youtube.com/watch?v=K7QXzM8trBw), description | 2025-09-25 | not given | not given | sure: written by the player |
 
-**A**: 6295 Prime: Spatial Collapse IV, 6191 Flow: Finishing Touch, 6297 Prime: Illusion Expansion, 6277 Prime: Ator's Fist III, 6192 Flow: Illusion Detonation, 6296 Prime: Void Gateways, 6283 Prime: Ator's Mark III, 6340 Ator's Palm, 6344 Void Blast, 6346 Prime: Rift Storm, 6280 Prime: Spatial Fissure III.
-The player wrote keys; the numbers are ours, from the keys of `game-skills.json`.
+**A**: 6295 Prime: Spatial Collapse IV, 6191 Flow: Finishing Touch, 6297 Prime: Illusion Expansion, 6192 Flow: Illusion Detonation, 6277 Prime: Ator's Fist III, 6296 Prime: Void Gateways, 6283 Prime: Ator's Mark III, 6340 Ator's Palm, 6344 Void Blast, 6346 Prime: Rift Storm, 6280 Prime: Spatial Fissure III.
+The player wrote keys; the numbers are ours, from the keys of `game-skills.json`. After Illusion Expansion the first F is Illusion Detonation and the second Ator's Fist (tested by the owner, 2026-12-28, as the files say; this page had them the other way round).
 
 **B**: 6297 Prime: Illusion Expansion, 6277 Prime: Ator's Fist III, 6295 Prime: Spatial Collapse IV, 6191 Flow: Finishing Touch, 6283 Prime: Ator's Mark III, 6296 Prime: Void Gateways, 6230 Dimensional Compression, 6346 Prime: Rift Storm, 6287 Prime: Form Shift IV, 6229 Flow: Form Recall.
 The player wrote keys; the numbers are ours, from the keys of `game-skills.json`.

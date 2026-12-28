@@ -256,6 +256,7 @@ export function comboTimeline(
       counted &&
       next !== undefined &&
       !steps[next].wait &&
+      waitOf(next) <= EPSILON &&
       step.full !== undefined &&
       seconds < step.full - EPSILON
     drawn.push({
@@ -543,7 +544,7 @@ export function comboTimeline(
     const takes =
       step.full !== undefined && next
         ? `Cut short by ${next.name}, ${lengthText(step.full, unit)} in full`
-        : next && steps[next.at].wait
+        : next && (steps[next.at].wait || waitOf(next.at) > EPSILON)
           ? 'In full, before the wait'
           : next
             ? 'Not cut short'

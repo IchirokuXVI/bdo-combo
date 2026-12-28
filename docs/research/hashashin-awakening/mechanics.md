@@ -72,7 +72,7 @@ Both are from the class sheet (S71), by its author; the second is named there af
 
 **B**: 6470 Silent Breach, 5649 Crown Kick, 5640 Dune Slash III, 5641 Flow: Dune Strike, 5644 Collapse III, 5650 Piercing Fang, 5647 Serpent's Coil III, 5637 Flow: Condemnation, 5636 Ensnaring Sands IV, 5710 Prophecy Blade, 5487 Aal's Command.
 
-**Ours**, the best of the generator at 8 s, "Most damage", default Parameters: 5641 Flow: Dune Strike, 5644 Collapse III, 5649 Crown Kick, 5640 Dune Slash III, 5641 Flow: Dune Strike, 6470 Silent Breach, 5650 Piercing Fang, 5647 Serpent's Coil III, 5653 Flow: Voracity, 5636 Ensnaring Sands IV, 6470 Silent Breach, 6118 Sand Tornado. 10.41 s, 716 773% damage, 68 865 %/s (the same steps scored again on 2026-12-27) (the same steps scored again on 2026-12-27).
+**Ours**, the best of the generator at 8 s, "Most damage", default Parameters: 6470 Silent Breach, 5649 Crown Kick, 5640 Dune Slash III, 5641 Flow: Dune Strike, 5644 Collapse III (2 hits), 5632 Sin Splitter IV, 5650 Piercing Fang, 5647 Serpent's Coil III (4 hits), 5653 Flow: Voracity, 5636 Ensnaring Sands IV (1 hit), 6470 Silent Breach, 5711 Dominion Slash (2 hits), 5487 Aal's Command, 6137 Elvia: Twisted Authority, 5649 Crown Kick. 7.99 s, 691 299% damage, 86 515 %/s (made again on 2026-12-28: the game does not allow the start or a step of the earlier one, decision 0079).
 
 ## Differences
 
@@ -85,9 +85,7 @@ Both are from the class sheet (S71), by its author; the second is named there af
 | A, time of a step: 5 of 13 within 10%; most apart: Flow: Dune Strike Fast (sheet 0.38 s, ours 2.27 s), Serpent's Coil Fast (sheet 2.30 s, ours 0.44 s), Prophecy Blade Cancel (sheet 0.36 s, ours 1.70 s), Aal's Command Short (sheet 0.46 s, ours 1.61 s) | `not known` | The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 6 of the 8. All are in the table of times of the overview |
 | 5636 Ensnaring Sands IV, row "Ensnaring Sands Short Fastest": sheet 32 348%, ours 39 160% | `cut short` | the sheet counts 2 of 2 hits of 3406%, 4 of 6 hits of 3406%, 2 of 2 hits of 5956%: its row leaves the skill early |
 | B, time of a step: 3 of 11 within 10%; most apart: Aal's Command Short (sheet 0.46 s, ours 2.69 s), Serpent's Coil Fast (sheet 2.30 s, ours 0.44 s), Prophecy Blade Cancel (sheet 0.36 s, ours 1.70 s), Ensnaring Sands Short Fastest (sheet 1.35 s, ours 1.98 s) | `not known` | The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 5 of the 8. All are in the table of times of the overview |
-| 5487 Aal's Command: in both combos, in none of our three | `our search` | it hits in our engine (cooldown 7 s, 24 616% a use), and our three combos leave it out: the search ranks others higher |
 | 5637 Flow: Condemnation: in both combos, in none of our three | `our search` | it hits in our engine (cooldown 7 s, 18 810% a use), and our three combos leave it out: the search ranks others higher |
-| 5710 Prophecy Blade: in both combos, in none of our three | `our search` | it hits in our engine (cooldown 7 s, 26 003% a use), and our three combos leave it out: the search ranks others higher |
 
 Skills whose largest use in the app is below the sum of their tooltip:
 
@@ -106,7 +104,7 @@ For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game
 
 **C**, Borsty, S207, in keys: Aal's Breath whenever ready, S+RMB, S+F, Shift+F, Space (held for 2 skills), S+RMB, a dash, Shift+RMB, Shift+LMB, LMB, Q. To change weapon: Aal's Breath, LMB, C.
 
-The combos of this page scored again with the app of 2026-12-27: A 11.09 s, 62 076 %/s; B 10.87 s, 60 031 %/s; Ours 10.41 s, 68 865 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
+The combos of this page scored again with the app of 2026-12-27: A 11.09 s, 62 076 %/s; B 10.87 s, 60 031 %/s; Ours, made again on 2026-12-28, 7.99 s, 86 515 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
 
 Missing: nothing to ask. 5598 counts 22 080% in the app, the large twister.
 

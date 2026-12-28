@@ -530,8 +530,8 @@ with our own values over them
 
 [`game_skills_build.py`](../scripts/research/game_skills_build.py) writes
 them, never a hand. It reads `docs/research/game-files/<class>-<spec>.json`
-(`ninja.json` and `kunoichi.json` hold two specs each), `overrides.json` and
-`choices.json`.
+(`ninja.json` and `kunoichi.json` hold two specs each), `overrides.json`,
+`choices.json` and `steps.json`.
 `--check` exits 1 when a file is not what it would write; `research_data.py`
 runs that check and checks the shape. The app and the research scripts join
 nothing themselves. The check compares the lines, so a checkout that turns
@@ -603,6 +603,11 @@ No combo or layout offers it; the Skills page shows it, with why
 | `starts` | yes | start (`a`, `b`, …) → a route, below: the ways the skill can begin. `{}`: a skill with no damage, which has no time |
 | `continues` | no | a route: the pieces when a key is held or pressed on, for a skill that does more damage so and no start of which is `held` |
 | `form` | no | what the skill becomes in Succession: `no`, `name`, `damage`, `hits_check`, and a route (`pieces`, `cuts`) when it has attacks of its own. Its damage counts in place of the skill's |
+| `begins` | no | `moving`: only out of a step, a run, a sprint, a jump, a dodge or a guard. `after`: only out of another skill. Missing: from standing or from a Quick Slot ([dps-method.md](dps-method.md), "What can start a combo") |
+| `needs` | no | skill numbers: one of them must have been used before, from `steps.json` |
+| `behind` | no | skill numbers: skills with the same keys that the game looks at first from standing ([dps-method.md](dps-method.md), "Skills that share their keys"). Only pairs in which neither fits a Quick Slot |
+| `usable_on_cooldown` | no | `true`: the game lets it be used on cooldown (`usable_in_cooldown` of its table). The damage it then does is not in the files |
+| `not_in` | no | the styles that never use it, from `steps.json`: `low-apm` |
 | `summons` | no | `{character, pieces}`: attacks of what the skill calls. A piece as below; frames count from when it appears |
 | `changed` | no | one entry for each field we changed, below |
 | `sheet` | no | attacks whose damage only a class sheet gives: `what` they are, `game` (the damage of those the files give, `[percent, hits]`), `damage` (the same with the sheet's), `why`, `source`, from `sheet-figures.json`. They are already in `passive_hits`; this says where they are from |
@@ -633,6 +638,7 @@ given when the skill is used.
 |---|---|---|
 | `pieces` | yes | the pieces in playing order, below |
 | `cuts` | yes | skill number → the ways out into that skill, below. A skill that is not here cannot follow |
+| `also` | no | on a start with a way with its keys held and one without, of which the file keeps the better: the other one, as a route, with only the ways out into skills that the kept one does not lead to |
 | `held` | no | `true` on a start that is written with its keys held or pressed on: [`dps-method.md`](dps-method.md), "A key held or pressed on". A piece may then come several times, and `end` is the frame the key ends it at |
 
 ### A piece
@@ -670,14 +676,15 @@ given when the skill is used.
 | `{"early": cut, "after_hits": cut}` | the first way out, and the first after every attack has landed |
 | `{"early": cut}` | no way out after every attack |
 | `"between": [cut, ...]`, beside `early` | the ways out after more hits than `early` and fewer than all: one for each number of hits, in order. Left out when there is none |
+| `"behind": [number, ...]`, beside any of them | skills with the same keys that the game looks at first there, as `behind` of a skill |
 
 A way out stays open once it is open, so a skill can also be left after any
 number of hits from `early` on (owner, 2026-12-26;
 [decision 0067](decisions/0067-leaving-a-skill-after-some-of-its-hits.md)).
 Attacks at most 2 frames apart land together and have one way out. The 58 files
-hold 18,535 cuts in `between` (`computed` with `game_skills_build.py`).
+hold 19,131 cuts in `between` (`computed` with `game_skills_build.py`).
 
-A cut is a list, not named fields, to keep 168,000 of them small:
+A cut is a list, not named fields, to keep 170,000 of them small:
 
 | place | name in decision 0048 | values |
 |---|---|---|
@@ -735,7 +742,7 @@ The script joins the game's values with `overrides.json` (below) and `sheet-figu
 A `buffs` we set gets its `gives` from the type alone: the value is ours, so
 no tooltip line is asked for.
 
-One entry is a `set` today: Absolute: Descending Current of Ranger Awakening (2866).
+Four entries are a `set` today: Absolute: Descending Current of Ranger Awakening (2866), Explosive Jolt of both Striker specs (4043) and Endless Explosion III of Striker Awakening (2579).
 
 ## choices.json
 
@@ -746,6 +753,23 @@ game's files, never by hand: `client`, `checked`, `region`, and `choices`, the
 folder of each class and spec → its `choices` as in `game-skills.json`. The Rabam
 skills come from the game's own table, the others from the tooltips that name each
 other. Client 3554: 225 choices for the 58 classes and specs.
+
+## steps.json
+
+[`docs/research/game-files/steps.json`](../docs/research/game-files/steps.json),
+written by hand: what the files do not say about how a skill can be a step.
+Head: `checked`, `region`, `patch`. `steps`: a list of entries with `spec`,
+`skill`, `kind`, `why`, `source`, and the value of the kind:
+
+| `kind` | value | meaning |
+|---|---|---|
+| `move` | `played_as`, if it differs | a movement skill with no damage that is a step, with its time and its ways in and out. `played_as`: the skill number its pieces use (4976 of Kunoichi Succession plays 920) |
+| `begins` | `begins` | `moving` or `after`, over what the script read |
+| `needs` | `of` | one of these skills must have been used before |
+| `not_in` | `styles` | styles that never use it: `low-apm` |
+
+`game_files_class.py` reads the `move` entries, `game_skills_build.py` the
+others. `research_data.py` checks the shape and that each skill has a start.
 
 ## overrides.json
 
@@ -788,10 +812,11 @@ when the game has passed it:
 | the skill or the field is not in the data file, or no data file has the class and spec | the entry is about nothing |
 | `value` equals the files' value | the entry is not needed |
 
-The file has four entries. Three are `ignore`: the Succession versions of
+The file has seven entries. Three are `ignore`: the Succession versions of
 `corrections.md` that cannot be used anymore. The fourth sets the `damage` of
 Ranger's Descending Current to the 5 hits the owner measured. Its pieces stay
-as the files give them (decision 0056, point 6).
+as the files give them (decision 0056, point 6). Two set the `damage` of Striker's Explosive Jolt, in each spec, to the 3 equal
+hits the owner measured: its tooltip is wrong. The last sets that of Striker's Endless Explosion to its 8 hits.
 
 Example (client 3554, owner's test of 2026-12-24):
 

@@ -429,7 +429,7 @@ above. What differs is below; it follows
 | A way out with `unsure` | allowed, and counted as "not sure" (decision 0048, point 4) |
 | Played by itself with another skill (`part_of`) | never a step: the combo builder, the generator and the suggestions do not offer it, and in a saved combo it is a step with no time ("What is shown when data is missing"). Carver: Typhoon (1278) of Musa: Carver does its hits by itself when it is ready, every 8 s. **Not counted yet:** Prime: Carver always counts 6060, where it does 12452 with Typhoon ready (owner, 2026-12-26). When it is ready is a state of the combo, for the engine of [decision 0065](decisions/0065-class-mechanics-in-a-combo.md) |
 | No time | a skill with no `starts`, or with no entry in the file: "What is shown when data is missing" |
-| The other checks | First skill, Entry, After a wait and Last skill never fail: the file has no such rule. Cooldown uses `cooldown` of the file; `cooldowns_cut` is not applied |
+| The other checks | First skill, Entry, After a wait and Last skill never fail; where the game may not let a skill come out there is a warning ("What can start a combo", below). Cooldown uses `cooldown` of the file; `cooldowns_cut` is not applied |
 | Critical bonus | `crit / 100` |
 | Timings off | the plain sum uses the damage lines of the tooltip; for a skill with more hits in the files than those lines add up to, the damage of the files ("More hits than the tooltip lists", below) |
 
@@ -528,6 +528,54 @@ end from one of their starts give the sum of `percent × hits` over `damage`
 Frenzy 31308, as `skills.md` has them, and Razorblade Corolla); in 1 a passive
 adds an attack (Prime: Forward Slash III); 1 was Flame Pummel, whose third line
 was read as its first ("Lines on cooldown between the others", above).
+
+### What can start a combo
+
+[Decision 0079](decisions/0079-what-can-start-a-combo.md) (`proposed`). Each
+skill has one of these, read from the game's files by
+[`game_files_starts.py`](../scripts/research/game_files_starts.py):
+
+| `begins` | The skill begins | First in a combo | After a skill that does not lead into it, or after a wait |
+|---|---|---|---|
+| none | from standing, or from a Quick Slot | yes | after a wait |
+| `moving` | only out of a step, a run, a sprint, a jump, a dodge or a guard | yes, with no wait | a wait of 20 frames (`MOVE_WAIT`) is added before it. It is not written in the combo (`~`). The skill before plays in full |
+| `after` | only out of another skill, or when a guard blocks a hit | a warning | a warning after a wait; with no wait the Exit check fails, as for every skill |
+
+- A written wait before a `moving` skill lasts at least 20 frames.
+- A written wait of 0 s, where the skill before leads into this one until its
+  end, is no wait here: the skill follows. The way out must be in the last
+  piece of the skill before.
+- In a loop the skill before the first one is the last one. A loop whose last
+  skill leads into its first has no warning for its first pass.
+- `needs`: one of these skills must have been used before it, in this pass or,
+  for a loop that repeats, the one before. How long ago does not matter: how
+  long the blades and the cloud stay is not known.
+- The generator and the suggestions make no step with a warning. "Flow
+  sequences" also has no step with an automatic wait.
+
+Worked example, Dark Knight Succession, 4811 Prime: Nocturne, then 3074
+Absolute: Sudden Attack ("LMB after sprinting"), which no skill leads into:
+3074 starts 20 / 60 = 0.333 s after the end of 4811.
+
+### Skills that share their keys
+
+The game looks at the ways out of a skill in a fixed order and takes the first
+one whose keys and conditions are met. `behind` of a way out lists the skills
+with the same keys that come first there; `behind` of a skill does so from
+standing. A skill is blocked when one of them
+
+- is not the skill itself, and can come out: in the builder, the combo uses
+  it; in the generator and the suggestions, the user has not excluded it and
+  the combo has none that is learned in its place; and
+- is off cooldown at that moment, or has `usable_on_cooldown`.
+
+A pair in which one of the two fits a Quick Slot is not in the data: the
+player can use that one from the slot. A way out that hangs on a state, or on
+the item in the second hand, blocks nothing.
+
+Worked example, Dosa Succession: after 8656 Absolute: Fogbloom, RMB is
+8719 Prime: Flow: Rising Slash III when it is ready, and 8714 Prime: Cloudveil
+while it is on its cooldown of 4 s (tested by the owner, 2026-12-27).
 
 ## Succession Ninja
 

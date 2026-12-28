@@ -33,7 +33,7 @@ Both are from the class sheet (S71), by its author. The sheet has two more (rows
 
 **B**: 1885 Breezy Blade III, 1893 Flow: Rushing Wind, 1860 Wailing Wind IV, 1861 Flow: Tempest, 2737 Squall Shot, 1895 Binding Arrow, 1897 Regeneration, 6758 Guardian Wind, 6451 Wind Blade, 1892 Nature's Tremble III, 1882 Elven Rage IV, 1896 Flow: Disillusion, 1878 Cold Blade IV, 1885 Breezy Blade III, 1893 Flow: Rushing Wind, 1889 Vine Knot, 1888 Waltz of Wind III.
 
-**Ours**, the best of the generator at 6 s, "Most damage", default Parameters: 1893 Flow: Rushing Wind, 1860 Wailing Wind IV, 1861 Flow: Tempest, 1897 Regeneration, 6758 Guardian Wind, 1878 Cold Blade IV, 6451 Wind Blade, 1892 Nature's Tremble III, 1882 Elven Rage IV, 1896 Flow: Disillusion, 2737 Squall Shot. 5.70 s, 622 569% damage, 109 222 %/s (the same steps scored again on 2026-12-27) (the same steps scored again on 2026-12-27).
+**Ours**, the best of the generator at 6 s, "Most damage", default Parameters: 1871 Kamasylven Sword Training V, 1897 Regeneration, 1885 Breezy Blade III, 1893 Flow: Rushing Wind, 1860 Wailing Wind IV, 1861 Flow: Tempest, 1878 Cold Blade IV (4 hits), 6451 Wind Blade, 1892 Nature's Tremble III, 1882 Elven Rage IV, 1896 Flow: Disillusion, 2737 Squall Shot. 5.85 s, 647 227% damage, 110 731 %/s (made again on 2026-12-28: the game does not allow the start or a step of the earlier one, decision 0079).
 
 ## Differences
 
@@ -68,7 +68,7 @@ For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game
 
 **C**, Borsty, S198, in keys: W+F or S+F, F, LMB, RMB, Q, Space, Shift+F, Shift+LMB, 1897 on the hotkey, Shift+RMB (held for 2 skills), Shift+E, Shift+Q.
 
-The combos of this page scored again with the app of 2026-12-27: A 7.41 s, 90 256 %/s; B 9.68 s, 85 794 %/s; Ours 5.70 s, 109 222 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
+The combos of this page scored again with the app of 2026-12-27: A 7.41 s, 90 256 %/s; B 9.68 s, 85 794 %/s; Ours, made again on 2026-12-28, 5.85 s, 110 731 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
 
 Missing: whether the seed attacks once or with each of the 6 skills (question 25), and how long it waits.
 

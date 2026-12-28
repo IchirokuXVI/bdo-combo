@@ -262,7 +262,7 @@ WORDS = {
 }
 KINDS = {
     0: "frame", 1: "loop", 3: "loop count", 5: "variable", 8: "HP rate", 9: "MP rate", 11: "MP", 12: "stamina",
-    13: "wears slot", 14: "not wears slot", 17: "learned", 18: "usable", 19: "not learned", 20: "not usable", 24: "quick slot number",
+    13: "wears slot", 14: "not wears slot", 17: "learned", 18: "usable", 19: "not learned", 20: "not usable", 21: "weight level", 24: "quick slot number",
     25: "uses skill", 27: "quick slot", 30: "buff", 31: "not buff", 35: "class", 37: "navi", 38: "not navi",
     44: "targets", 45: "rage points", 52: "mount MP", 55: "mount skill", 75: "weapon", 78: "sub resource", 87: "guard gauge", 111: "height",
     48: "mount cannon balls", 57: "mount type", 69: "endurance", 88: "summons out", 89: "common gauge", 97: "quest", 99: "mount action",
@@ -529,7 +529,7 @@ def doubts(pieces, rest):
     """The conditions of a way out that hang on something the files do not settle, as text.
 
     Taken as true: keys, costs, skills off cooldown, passives and class (looked
-    up in PLAYER), content that is open, no buff on but those of the route. A variable counts as 0,
+    up in PLAYER), not carrying too much, content that is open, no buff on but those of the route. A variable counts as 0,
     or as what every way into the first skill asks for (PLAYER["begins"]),
     unless a piece of the route sets it.
     """
@@ -539,7 +539,7 @@ def doubts(pieces, rest):
         if kind in (17, 19) and PLAYER["knows"] is not None and not _met(c, None):
             out.append(f"{KINDS[kind]}({first})")
             continue
-        if kind in (0, 11, 12, 13, 17, 18, 19, 24, 25, 27, 35, 116, 127, 128):
+        if kind in (0, 11, 12, 13, 17, 18, 19, 21, 24, 25, 27, 35, 116, 127, 128):
             continue
         if kind in (30, 31) and PLAYER["knows"] is not None:
             on, off = buffs_on(tuple(pieces), tuple(PLAYER["begins"].items()))

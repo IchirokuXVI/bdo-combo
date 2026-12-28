@@ -103,10 +103,10 @@ Dosa Succession alone.
 | N11 | what is up at the first step, and what a loop carries into its next pass | Kunoichi S, Musa S, Drakania A, Berserker S, Woosa S, Dosa A, Dark Knight S, Nova A, Wizard S, Sorceress S, Mystic A, Deadeye, Nova S, Sorceress A, Striker A, Maegu A, Striker S, Wukong, Dosa S, Drakania S, Mystic S, Maehwa S, Corsair A, Tamer A, Tamer S | all with a state |
 | N12 | the search tells combos apart by their state, and keeps one that is still building it | Kunoichi S, Musa S, Drakania A, Seraph, Dosa A, Nova A, Deadeye, Maegu A, Drakania S, Mystic S | all with a state |
 | N13 | the builder says why a skill does its lower damage, or cannot be used | Kunoichi S, Musa S, Drakania A, Seraph, Nova A, Drakania S, Mystic S | all; drawn and approved before it is built |
-| N14 | a skill that nothing starts from standing is not the first of a combo and does not come after a wait | Kunoichi S (3114), Ninja S, Musa S, Agent A, Agent S, Drakania A, Witch A, Maegu S, Guardian A, Guardian S, Seraph, Berserker S, Woosa S, Dosa A, Dark Knight S, Witch S, Woosa A, Shai, Sorceress A, Sage S | flows of every class |
-| N15 | a movement skill with no damage as a step: its time, which skills it can cut short and after how many hits, and which follow it | Kunoichi S (920), Woosa S, Sage A | most classes |
-| N16 | a skill cannot follow another while a skill with the same keys is looked at first and can be used: that one comes out. On cooldown it still does when the game lets it be used then (N4). Not when the player has locked it | Kunoichi S (4643 and 3114), Ninja S | every class: the client has the order for each piece |
-| N17 | a class and spec can leave a skill out of one style, in generated combos and in suggestions, while the other styles use it | Kunoichi S (4976 in Low APM) | unknown |
+| N14 | a skill that nothing starts from standing is not the first of a combo and does not come after a wait. Built 2026-12-28 ([dps-method.md](dps-method.md), "What can start a combo"): a warning in the builder; a skill that begins out of a step, a run, a jump, a dodge or a guard waits 20 frames instead ([decision 0079](decisions/0079-what-can-start-a-combo.md)) | Kunoichi S (3114), Ninja S, Musa S, Agent A, Agent S, Drakania A, Witch A, Maegu S, Guardian A, Guardian S, Seraph, Berserker S, Woosa S, Dosa A, Dark Knight S, Witch S, Woosa A, Shai, Sorceress A, Sage S | flows of every class |
+| N15 | a movement skill with no damage as a step: its time, which skills it can cut short and after how many hits, and which follow it. Built 2026-12-28 for the three classes named here | Kunoichi S (920), Woosa S, Sage A | most classes |
+| N16 | a skill cannot follow another while a skill with the same keys is looked at first and can be used: that one comes out. On cooldown it still does when the game lets it be used then (N4). Not when the player has locked it, nor when one of the two fits a Quick Slot. Built 2026-12-28 ([dps-method.md](dps-method.md), "Skills that share their keys") | Kunoichi S, Ninja S | every class: the client has the order for each piece |
+| N17 | a class and spec can leave a skill out of one style, in generated combos and in suggestions, while the other styles use it. Built 2026-12-28 for 4976 | Kunoichi S (4976 in Low APM) | unknown |
 | N18 | a skill that is tapped or held: the ways out of both, so a combo holds it only as long as it needs ([decision 0057](decisions/0057-scoring-a-class-from-the-game-files.md), point 2). On the Timeline its number of hits shows how long to hold | Kunoichi S (3123), Agent A, Drakania A, Witch A, Guardian A, Guardian S, Berserker S, Witch S | every class |
 | N19 | a cooldown that another skill shortens by some seconds, or ends | Wizard S, Deadeye | |
 | N20 | a skill entered at its second attack: the first one is skipped by the key, or by the skill before | Tamer S, Sorceress S, Mystic S | |
@@ -117,7 +117,7 @@ Dosa Succession alone.
 [use-on-cooldown.md](../docs/research/damage/use-on-cooldown.md): the client's files have none.
 
 **N4, which skills.** The game's skill table says which skills can be used on cooldown
-(`usable_in_cooldown`, read by `game_files_tables.py`, not in `game-skills.json` yet). It
+(`usable_in_cooldown`, read by `game_files_tables.py`; `usable_on_cooldown` in `game-skills.json`). It
 agrees with the tooltip's words "during cooldown" for 2163 of 2175 skills with a cooldown
 and a start, each counted once for each spec that has it (`computed` with a one-off script
 over the 58 files, 2026-12-27). Two of the 12 that differ are Prime: Blooming and Prime:
@@ -144,9 +144,8 @@ Status: accepted by the owner on 2026-12-27. Page: [mechanics.md](../docs/resear
 | 4663 on cooldown | cannot be used |
 | 3114 Absolute: Heart Aiming | needs Concealment. Only 3123 Absolute: Shadow Slash and 2754 Ninjutsu: Sinew Cut lead into it: never first, and never after a wait |
 | 2754 into 3114 | 0.45 s after Sinew Cut starts, when she stands concealed; the data has this time. LMB pressed sooner gives 4030 Shackle Target, so the builder says: hold the Concealment for a moment, or do not learn Shackle Target |
-| 4643 Prime: Fatal Blow III right after 3123 or 2754 | not possible unless 3114 is locked, also while it is on cooldown: both are LMB + RMB, she is concealed, and 3114 can be used on cooldown (weaker), so the game uses it. After a wait, only 3123 lets it: Sinew Cut keeps her concealed. The generator takes a skill excluded there as locked (owner, 2026-12-27; the client has the same order) |
+| 4643 Prime: Fatal Blow III right after 3123, 2754, 2809 or 2810 | always possible. 3114 or 4030 has the same keys there and comes out first, but 4643 fits a Quick Slot (owner, 2026-12-27, in place of the rule of the same day that did not allow it) |
 | 3123 Absolute: Shadow Slash | a tap is 1 hit; holding its keys goes on to a second. Every skill that can follow it can do so after 1 hit (owner, 2026-12-27; the client agrees) |
-| 4643 right after 2810 Ninjutsu: Heart Snatch or 2809 Assassin's Trail | not possible while 4030 Shackle Target is off cooldown, when that is learned (it cannot be used on cooldown): a combo with 4031, learned in its place, has none (owner, 2026-12-27) |
 | 920 Ghost Step (Succession's lists show it as 4976, Prime: Ghost Step III: the same keys, cooldown and text) | a movement skill with no damage. It is a step of its own that can cut another skill short, before or after its hits. The generator may use it like any skill, and the user changes the combo as they like. **Never in the style Low APM**: see [the exceptions](#exceptions-that-hold-in-one-style-only) (owner, 2026-12-27) |
 | A use left before its first hit | one of the nine skills, off cooldown, still gives its jutsu, also when Ghost Step cuts it short. The generator does this only with its switch "Cancels before the first hit" on, which stays off at first ([decision 0067](decisions/0067-leaving-a-skill-after-some-of-its-hits.md), point 4; owner, 2026-12-27) |
 
@@ -173,9 +172,9 @@ Status: accepted by the owner on 2026-12-27. Page: [mechanics.md](../docs/resear
 |---|---|
 | Already there | the marks (`buffs` of type 34, groups 690 to 692) on the nine skills, and what ends them (type 16) on 4663 and 4664 |
 | To add | the percentages of the release for each attack of 4663 and 4664, and the three groups it asks for |
-| | that a skill can be used on cooldown (N4), and that nothing starts it from standing (N14): both can be read from the client |
-| | the time of 920 Ghost Step and its links, both ways. The script below has them, read from the client; not those out of 3105, 3121, 3559 and 4031 |
 | | the ways out of 3123 after 1 hit: frame 23 of its second piece into 4654, 25 into the others that lack one. The data has them only after the second hit, as it keeps the held way (N18) |
+| Added 2026-12-28 | that a skill can be used on cooldown, and what can start it (N14) |
+| | the time of 920 Ghost Step and its links, both ways, under 4976 |
 
 **At the start.** No jutsu is up at the first step. A loop carries what is left into its next
 pass, with its time. A loop that closes with a release carries none.
@@ -224,12 +223,12 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/ninja-success
 | | |
 |---|---|
 | 6796 Prime: Heart Aiming | only right after 4701 Prime: Shadow Slash, or from Concealment (1701, 700, 2755). Never first, never after a wait |
-| 945, 952, 3118 | never first: they follow another skill only |
+| 945, 952, 3118 | 952 follows 4721 only. 945 comes out of Sky Stepping and 3118 out of a double jump, so they wait 20 frames, or are first |
 | 4720 Prime: Fox Claw on cooldown | allowed, at 9396%: its second attack only, 3915% x4, at 60%. A figure of players' sheets (S01, S71), not measured by us. It loses the critical rate +50% |
 | Other skills on cooldown | not offered: their share is not known |
 | 4691 Prime: Malicious Cut | the class buff toggle; its poison is not counted |
 
-**Data to add**: that 6796, 945, 952 and 3118 never start a combo; the share of 4720 on cooldown.
+**Data to add**: the share of 4720 on cooldown.
 
 **At the start**: nothing is up. A loop carries nothing.
 
@@ -1325,7 +1324,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/striker-succe
 | Shards | as in [Mystic Awakening](#mystic-awakening): 3 at most |
 | 2481 Crouching Wolf with 3 shards | becomes Prey Hunt (2482), 30 s |
 | Prey Hunt | 5358 5898% for 4213% a hit, 5372 charged at once (6528% x3), 4042 4214% for 3571% a hit |
-| 5357 Prime: Roaring Tiger with 3 | 6313% x2 at 1.211 and 7577%: 22 867%, by a player's sheet (S71) |
+| 5357 Prime: Roaring Tiger with 3 | all 3 hits at 1.211: 7647% x2 and 9175%, 24 466% (measured by the owner, 2026-12-28) |
 
 **Simplification**: Prey Hunt is always on. One Crouching Wolf in each pass of less than 30 s keeps it, and combo C has it. This is our answer to question 35, from the files and a player; the owner can confirm it.
 
@@ -1346,7 +1345,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/striker-awake
 | | |
 |---|---|
 | Shards | the counter of [Mystic Awakening](#mystic-awakening): 10 for a shard, 3 at most |
-| With 2 | 2643 Fallout, 2582 Rampaging Predator and 2573 Skull Crusher do more, by an amount **not known**; each takes 1 |
+| With 2 | 2643 Fallout, 2582 Rampaging Predator and 2573 Skull Crusher do more; each takes 1. 2573 at 1.24, its extra attack too: 6850% x2 and 8883% x2. 2582 at 1.30: 8726% x2. 2643 at 1.20: 7949% x2 (measured by the owner, 2026-12-28). The Echo Spirit Effect gains nothing |
 | With 3 | 2482 starts Prey Hunt, 30 s: 3040 5381% x2 for 3690% x2, 4042 4214% for 3571% a hit, 3039 3672% for 3060%, 5372 charged at once |
 | Echo Spirit (2648) | more hits: 2582 1226% x5, 2573 1132% x3, 6458 943% x2 |
 
@@ -1357,7 +1356,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/striker-awake
 | Shards are always there for the three skills that spend | a player says so of the full combo (S203) |
 | Prey Hunt and Echo Spirit are buffs of a fixed time that their skills renew | combo C has both skills in each pass |
 
-**Data to add**: the shard versions of 2643, 2582 and 2573, once question 33 is answered; the Prey Hunt versions of 3040, 4042 and 3039; the app counts 5372 charged already.
+**Data to add**: the shard versions of 2643, 2582 and 2573; the Prey Hunt versions of 3040, 4042 and 3039; the app counts 5372 charged already.
 
 **At the start**: 3 shards.
 

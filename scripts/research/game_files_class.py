@@ -23,6 +23,10 @@ The cuts into a skill are "early", the first way out, "after_hits", the first af
 Hits are checked line by line: line n of an attack is the n-th different
 damage percentage of the tooltip (docs/research/game-files/effects.md).
 
+"begins" of a skill says how it begins when no skill leads into it, unless from standing, and "behind" of the cuts into a
+skill, or of the skill itself, those that take its keys (game_files_starts.py). A skill with no damage has starts only when steps.json names it
+as a step that moves.
+
 "held" of a start is the way that does the most damage to one enemy by holding or
 pressing the skill's keys, up to the tooltip's most hits (`held_route`): its pieces, each with the frame it is left
 at, and its cuts. "better": true when the start alone hits nothing, or the held way does at least as much damage
@@ -51,6 +55,7 @@ import sys
 from pathlib import Path
 
 import game_files_lib
+import game_files_starts
 from game_files_tooltips import key_lines
 from game_files_lib import (CLASS_FILES, COMPARE, LEARNED, PLAYER, VARIABLES, Chart, _met, asks_variables, buff_damage, buffs_on, change_variables, describe, doubts, gated, goes_on, hits, is_attack, is_own, is_wait, landing, last_frame, leaves_on_hit, next_skill, open_for, own_next, plain, route, states,
                             terms, time_at, time_to, tooltip, u32, unpack, used_skill, ways_out, window)
@@ -968,6 +973,9 @@ def why_not(n, spec, data):
 
 
 is_prime_name = lambda n: name_of(n).startswith(("Prime:", "Succession:"))  # noqa: E731
+RESEARCH = Path(__file__).resolve().parents[2] / "docs/research/game-files"
+BY_HAND = json.loads((RESEARCH / "steps.json").read_text(encoding="utf-8"))
+CHOICES = json.loads((RESEARCH / "choices.json").read_text(encoding="utf-8"))["choices"]
 result = {"client": 3561, "checked": "2026-12-26", "file": file_name, "class": tables["text"][21, CLASS, 0, 0, 0], "called": {}, "specs": {}}
 for spec, numbers in specs.items():
     if ONLY and spec != ONLY:
@@ -987,6 +995,17 @@ for spec, numbers in specs.items():
     PLAYER["has"] = {n for n in PLAYER["knows"] & set(RANKS) if re.sub(" [IVX]+$", "", name_of(n)) not in absolute}
     PLAYER["succession"] = spec == "succession"
     PLAYER["knows"] |= {*FORMS.values(), *ADDED} if spec == "succession" else set()
+    # What every way into a skill of the spec asks to have learned, the player has: "Succession: Vengeful Star" asks for
+    # the Absolute it replaces.
+    asked_of = collections.defaultdict(list)
+    for piece in chart.pieces:
+        if piece.package == chart.main:
+            for n, ways in ways_out(piece)[0].items():
+                if n in numbers:
+                    asked_of[n] += [{unpack(c)[1] for c in rest[1] if c[0] == 17} for _, _, _, rest, _ in ways if not any(op == 0 and v != CLASS for op, v, _ in terms(rest, 35))]
+    also_known = {m: n for n, asked in asked_of.items() if asked for m in set.intersection(*asked) - PLAYER["knows"] - PLAYER["cores"] if m in ranks}
+    print("known, as every way into another skill asks for it", {f"{m} {name_of(m)}": f"{n} {name_of(n)}" for m, n in also_known.items()})
+    PLAYER["knows"] |= set(also_known)
     # The passive of Succession counts as usable too: Drakania's Azure Onslaught then hits with another line.
     (LEARNED.add if spec == "succession" and PASSIVE else LEARNED.discard)(PASSIVE)
     numbers_of.cache_clear()
@@ -996,6 +1015,10 @@ for spec, numbers in specs.items():
     buffs_on.cache_clear()
     LENT.clear()
     PLAYED_AS.clear()
+    # Skills with no damage that are steps of a combo: steps.json, by hand. One may be played under the number of another.
+    moves = {e["skill"]: e.get("played_as", e["skill"]) for e in BY_HAND["steps"] if e["kind"] == "move" and e["spec"] == f"{result['class'].lower().replace(' ', '-')}-{spec}"}
+    numbers = [*numbers, *(n for n in moves if n not in numbers)]
+    PLAYED_AS.update({n: m for n, m in moves.items() if n != m})
     if spec == "succession":
         PLAYED_AS.update({n: m for n, m in FORMS.items() if not damage_lines(n) and not damage_lines(m) and m in starts and any(lends(x) for x in tooltip(S[m, 1]["script"], LINES))})
     first_piece.cache_clear()
@@ -1016,7 +1039,7 @@ for spec, numbers in specs.items():
     pieces_of.cache_clear()
     numbers_of.cache_clear()
     active = [n for n in numbers if first_piece(n) and n not in CALLED]
-    damaging = [n for n in active if tooltip_hits(n) or n in LENT]
+    damaging = [n for n in active if tooltip_hits(n) or n in LENT or n in moves]
     data = {}
     for n in active:
         s = S[as_played(n), 1]
@@ -1027,6 +1050,7 @@ for spec, numbers in specs.items():
             "crit": critical(n),
             **({"damage_without_hits": bare} if (bare := [float(m[1]) for x in tooltip(s["script"], LINES) if (m := re.search(r"attack damage ([\d.]+)%$", x))]) else {}),
             "tooltip_hits": tooltip_hits(n), "quick_slot_only": n in quick_only,
+            **({"usable_on_cooldown": True} if s["usable_in_cooldown"] else {}),
             "buffs": [{"type": b["effect_type"], "params": [b[f"param_{i}"] for i in range(1, 5)], "ms": b["duration_ms"], "group": b["group"], "level": b["level"]} for b in kept],
             "keys": key_lines(tables["keys"].get(as_played(n), "")), "tooltip": other_lines(as_played(n)),
             **({"not_with": sorted(not_with[n] & set(numbers))} if not_with.get(n, set()) & set(numbers) else {}),
@@ -1201,6 +1225,13 @@ for spec, numbers in specs.items():
             fill_starts()
     while any(v is None or "held" not in v for n in damaging for v in data[n]["starts"].values()):
         fill_held()
+    # Whose piece a skill can begin with: one it replaces, or the one it charges (Charged Stub Arrow: Stub Arrow).
+    its_own = lambda n: {m for m in skills if n in replaced_by.get(m, ()) or bare_name(n) == "Charged " + bare_name(m)}  # noqa: E731
+    poses = game_files_starts.poses_of(chart, damaging, first_piece, route)
+    for n, how in game_files_starts.begins(chart, CLASS, data, damaging, as_played, quick_only, poses, begins, lambda n: (n, 1) in S and bool(damage_lines(n)), its_own).items():
+        data[n]["begins"] = how
+    choices = [[s["no"] for s in c["skills"]] for c in CHOICES.get(f"{result['class'].lower().replace(' ', '-')}-{spec}", [])]
+    print("shared keys", game_files_starts.add_behind(chart, CLASS, data, damaging, as_played, quick_only, poses, choices, begins))
     result["specs"][spec] = data
     by = collections.defaultdict(set)
     for n in active:
@@ -1336,7 +1367,7 @@ for data in result["specs"].values():
         name_piece = lambda x: ids.setdefault(x, str(len(ids) + 1))  # noqa: E731
         shown = {}
         named = lambda m, v: [v[0], v[1], letters.get((m, v[2]), "a"), *v[3:]]  # noqa: E731
-        letter = lambda all_cuts: {m: {k: [named(m, x) for x in v] if k == "between" else named(m, v) for k, v in c.items()} for m, c in all_cuts.items()}  # noqa: E731,B023
+        letter = lambda all_cuts: {m: {k: v if k == "behind" else [named(m, x) for x in v] if k == "between" else named(m, v) for k, v in c.items()} for m, c in all_cuts.items()}  # noqa: E731,B023
         for first, start in d["starts"].items():
             for p in start["pieces"]:
                 p["id"] = name_piece(p.pop("name"))

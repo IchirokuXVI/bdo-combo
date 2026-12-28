@@ -48,14 +48,13 @@ The player wrote keys; the numbers are ours, from the keys of `game-skills.json`
 **B**: 1932 Moonlight Strike III, 1912 Skybound Stab III, 1934 Flow: Ascension, 6454 Celestial Slam, 1921 Allround Spinner IV, 1939 Flow: Soaring Strike, 1940 Flow: Full Moon, 1929 Echo Pierce III, 2555 Legendary Beast Dance: Echo, 1916 Beast Rampage IV.
 The player wrote keys; the numbers are ours, from the keys of `game-skills.json`. "Hold Resonance: Azure Dragon stance active".
 
-**Ours**, the best of the generator at 9 s, "Most damage", default Parameters: 1934 Flow: Ascension, 2555 Legendary Beast Dance: Echo, 1927 Cloud Stomping, 1932 Moonlight Strike III, 1940 Flow: Full Moon, 2829 Jolt Stab, 4040 Breath Spike, 2923 Absolute: Flash Stance Shift, 1306 Dark Gaoler, 2931 Absolute: Upward Claw, 2921 Absolute: Flash, 1921 Allround Spinner IV, 1939 Flow: Soaring Strike, 1929 Echo Pierce III, 2555 Legendary Beast Dance: Echo, 2915 Absolute: Bolt Wave, 1932 Moonlight Strike III, 1940 Flow: Full Moon, 1927 Cloud Stomping, 2915 Absolute: Bolt Wave. 11.60 s, 942 433% damage, 81 234 %/s (the same steps scored again on 2026-12-27).
+**Ours**, the best of the generator at 9 s, "Most damage", default Parameters: 1932 Moonlight Strike III, 1940 Flow: Full Moon, 2555 Legendary Beast Dance: Echo, 2915 Absolute: Bolt Wave, 2921 Absolute: Flash, 1306 Dark Gaoler, 2829 Jolt Stab, 4040 Breath Spike, 2923 Absolute: Flash Stance Shift, 1921 Allround Spinner IV, 1939 Flow: Soaring Strike, 1927 Cloud Stomping, 1932 Moonlight Strike III, 1940 Flow: Full Moon, 1929 Echo Pierce III, 2555 Legendary Beast Dance: Echo, 2915 Absolute: Bolt Wave, 2921 Absolute: Flash, 2922 Absolute: Flash Pole Thrust, 2923 Absolute: Flash Stance Shift, 2931 Absolute: Upward Claw. 8.62 s, 877 744% damage, 101 883 %/s (made again on 2026-12-28: the game does not allow the start or a step of the earlier one, decision 0079).
 
 ## Differences
 
 | what | reason | what was checked |
 |---|---|---|
 | Our three combos have over 105 000 %/s, among the most of any spec; the two of the players give 68 816 and 71 828 in the same engine | `our search` | skills of the shortsword with little or no cooldown (2915, 2829, 2923, 2921) fill every gap; neither player uses them. Whether they are as fast in the game is not checked |
-| 6454 Celestial Slam: in both combos, in none of our three | `our search` | it hits in our engine (cooldown 6 s, 19 048% a use), and our three combos leave it out: the search ranks others higher |
 | 1916 Beast Rampage IV: in both combos, in none of our three | `our search` | it hits in our engine (cooldown 4 s, 15 484% a use), and our three combos leave it out: the search ranks others higher |
 | 2915 Absolute: Bolt Wave: we repeat it, no player does | `our search` | cooldown 0 s, 1 450% a use: it is ready again within the combo, and the search takes it |
 
@@ -83,7 +82,7 @@ For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game
 
 **C**, Borsty, S129, in keys: W+F, F (held for 2 skills), Shift+F, Shift+RMB (held for 2), LMB, Space, Shift+Q, S+LMB (held for 2). The Azure Dragon resonance is kept on.
 
-The combos of this page scored again with the app of 2026-12-27: A 9.59 s, 74 349 %/s; B 8.31 s, 73 427 %/s; Ours 11.60 s, 81 234 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
+The combos of this page scored again with the app of 2026-12-27: A 9.59 s, 74 349 %/s; B 8.31 s, 73 427 %/s; Ours, made again on 2026-12-28, 8.62 s, 101 883 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
 
 Missing: what Heuklang's 933% is worth against her own figures: the attack value of a helper is not in what we read (question 47).
 

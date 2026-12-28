@@ -163,6 +163,7 @@ mocks 30 and 33.
 | Which skills the window lists | those the combo builder lists for the class and spec ("Which skills a class and spec has"): one row for each skill of `skill-classes.json`, in the builder's order |
 | A row | the skill's name, with its icon, and the slots it is already in. A skill with no tooltip data ([research-data-files.md](research-data-files.md), "skill-tooltips.json") has its number where the icon would be. The search matches the name |
 | What the slot saves | the skill number, as text ([saved-data.md](saved-data.md)). A layout with the codes the app once had for Succession Ninja is converted as it is read |
+| A cooldown slot | every skill of the class, also one with no cooldown. The game's own window does not list those, but written into the game's files some of them do show (the owner's tests; which ones is `unverified`), so none is left out (owner, 2026-12-28) |
 | A quick slot | only the skills whose tooltip says they can go in a quick slot, with "Only skills that work from a quick slot are listed." (`proposed` [decision 0044](decisions/0044-tooltip-data-for-every-class.md), point 10). A skill with no tooltip data is listed too, and the line then says "Choose the skill this slot shows. The app does not know which of these the game allows in a quick slot." So it is until the tooltips are read, and for a class with none |
 | A class with no skill in the table | "No skills for this class yet.", and no line about quick slots |
 | Until the table is read | "Reading the skills of this class", with no search field and no line about quick slots |
@@ -599,6 +600,24 @@ effects, with no "OK" or "Problem":
 | "Pairs not sure" | a counted skill leaves into the next one by a way with `unsure` | "1 pair is not sure." or "3 pairs are not sure." |
 
 The page of a combo and the cards do not say either.
+
+A step that the game may not let come out there ([dps-method.md](dps-method.md),
+"What can start a combo" and "Skills that share their keys") has a row
+"Problem: step 4" with one of these texts, then "It is counted all the same."
+The step does not turn grey and Save works. In the lists of skills a row that
+would be such a step says the same text on its line and can be added:
+
+| When | Words |
+|---|---|
+| the first skill | "Go! cannot be the first skill" |
+| after a wait | "Go! cannot start after a wait" |
+| before the skill it needs | "Flow: Cry of Darkness needs Blade of Darkness before it" |
+| the same keys, after a skill | "Prime: Cloudveil cannot follow Absolute: Fogbloom, because Prime: Flow: Rising Slash III has the same keys and comes out first" |
+| the same keys, from standing | "X cannot start here, because Z has the same keys and comes out first" |
+
+A skill that waits by itself (0.3 s) has that wait in the strip and in the
+Timeline like any wait, with no button to remove it: it goes with the skill.
+"Allow waits" does not change it.
 
 ### Timeline
 
@@ -1108,7 +1127,7 @@ works it all out.
 | Effects | the lines of `tooltip`, in its order; "->" is written "then" |
 | Icon | from `skill-tooltips.json`; without one, the skill number |
 | Table of hits | the attacks of the start shown, the damage as the DPS method gives it. No table when the attacks cannot be told apart: more of them than hits on one enemy, damage of another skill, of a stronger version, or a `hits_check` that starts with `NO` |
-| Hits that do not add up | when a start, or the route with the key held, has as many attacks as the tooltip has hits and their lines add up to another damage (Explosive Jolt), no line that is missing belongs to another way of using the skill (`line_elsewhere`, as for Prime: Divider IV), and the row above on more hits does not apply: the table of every start shows, with "The damage of each hit may be wrong." and "The hits of this skill as read do not add up to the damage of the tooltip." under it. The figures stay the tooltip's, as the DPS method counts them |
+| Hits that do not add up | when a start, or the route with the key held, has as many attacks as the tooltip has hits and their lines add up to another damage (Elvia: Unbalanced Eye), no line that is missing belongs to another way of using the skill (`line_elsewhere`, as for Prime: Divider IV), and the row above on more hits does not apply: the table of every start shows, with "The damage of each hit may be wrong." and "The hits of this skill as read do not add up to the damage of the tooltip." under it. The figures stay the tooltip's, as the DPS method counts them |
 | Hits landed, when the files have more attacks than hits on one enemy | "None", "Some" or "All" in place of "0 of 2" |
 | What a hit or a buff gives | `gives`; crowd control (type 14) by its kind, for the kinds named in [effects.md](../docs/research/game-files/effects.md); else "Not known: effect type 31". Kinds 2 and 22 have only a candidate there, so they show as not known. Owner, 2026-12-24 |
 | When a buff is given | by the hits that name it; "On use" when no hit does, and "Not known" for crowd control no hit names |

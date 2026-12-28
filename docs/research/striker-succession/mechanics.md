@@ -14,7 +14,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | kind | `state` |
 | built by, how much | certain skill hits |
 | most, and how long | 3 shards; the counter is 10 for a shard |
-| what it changes | with 3, 5357 Prime: Roaring Tiger does more (how much: `unverified`) and 2481 Crouching Wolf turns into Prey Hunt |
+| what it changes | with 3, 5357 Prime: Roaring Tiger does 1.211 times as much, all 3 hits (measured, below) and 2481 Crouching Wolf turns into Prey Hunt |
 | used up or runs out | 1 by Roaring Tiger |
 | when it does not work | fewer than 3 |
 | what the app does today | the plain skill is counted |
@@ -57,6 +57,8 @@ Both combos are from the class sheet (S71), whose names give the players.
 
 **A**: 5362 Prime: Skull Crusher, 5348 Prime: Crimson Fang IV, 2553 Flow: Deathstrike, 2549 Combo: Venom Fang, 5357 Prime: Roaring Tiger, 5358 Prime: Wolf's Fang, 4042 Wolf's Explosive Fangs, 5372 Heart and Soul, 5359 Prime: Rage Hammer, 5356 Prime: Adamantine IV, 2553 Flow: Deathstrike, 2549 Combo: Venom Fang, 5341 Prime: Somersault III, 5357 Prime: Roaring Tiger.
 
+The order of A is **wrong as written**: after 2553 Flow: Deathstrike, LMB gives 3052 Absolute: Explosive Blow, and only the next LMB gives 2549 Combo: Venom Fang. The combo does not work without it (tested by the owner, 2026-12-28; the files say the same). Put 3052 between them, both times. B goes from 2553 to 2549 once too.
+
 **B**: 5356 Prime: Adamantine IV, 5348 Prime: Crimson Fang IV, 2553 Flow: Deathstrike, 5357 Prime: Roaring Tiger, 5358 Prime: Wolf's Fang, 4042 Wolf's Explosive Fangs, 5372 Heart and Soul, 5338 Prime: Knee Hammer III, 5359 Prime: Rage Hammer, 5356 Prime: Adamantine IV, 5368 Succession: Flow: Savage Fang, 5348 Prime: Crimson Fang IV, 2553 Flow: Deathstrike, 2549 Combo: Venom Fang, 5357 Prime: Roaring Tiger.
 
 **Ours**, the best of the generator at 9 s, "Most damage", default Parameters: 5344 Prime: Hidden Claw III, 5348 Prime: Crimson Fang IV, 5338 Prime: Knee Hammer III, 5359 Prime: Rage Hammer, 5356 Prime: Adamantine IV, 5358 Prime: Wolf's Fang, 4042 Wolf's Explosive Fangs, 3034 Absolute: Mass Destruction, 6126 Elvia: Predatory Instincts, 3043 Absolute: Twisted Collision, 3037 Absolute: Taebaek Kick, 3052 Absolute: Explosive Blow, 5372 Heart and Soul, 5352 Prime: Fist Fury IV, 5356 Prime: Adamantine IV, 5348 Prime: Crimson Fang IV, 5338 Prime: Knee Hammer III, 5344 Prime: Hidden Claw III, 3030 Absolute: Heavy Fist, 5357 Prime: Roaring Tiger, 3034 Absolute: Mass Destruction. 15.18 s, 685 366% damage, 45 150 %/s (the same steps scored again on 2026-12-27) (the same steps scored again on 2026-12-27).
@@ -71,7 +73,7 @@ Both combos are from the class sheet (S71), whose names give the players.
 | B, 5368 Succession: Flow: Savage Fang: left out, no time in our data | `our data` | it has no time in `game-skills.json`: no attack or no start of its own was read, so no step can use it |
 | 2553 Flow: Deathstrike, row "Deathstrike Flow fast": sheet 21 728%, ours 6 518% | `our data` | the tooltip gives its damage as a multiple of another skill's, which the app does not work out |
 | 2549 Combo: Venom Fang, row "Venom Fang Flow fast": sheet 19 220%, ours 6 316% | `our data` | the tooltip gives its damage as a multiple of another skill's, which the app does not work out |
-| 5357 Prime: Roaring Tiger, row "Roaring Tiger fast": sheet 22 867%, ours 20 203% | `not known` | no whole number of the tooltip's hits gives the sheet's figure |
+| 5357 Prime: Roaring Tiger, row "Roaring Tiger fast": sheet 22 867%, ours 20 203% | `our data` | the sheet has 3 shards, x1.211 on the first two hits; measured, the third has it too: 24 466% |
 | 4042 Wolf's Explosive Fangs, row "Wolf Explosive Fangs faster": sheet 16 856%, ours 14 284% | `our data` | the sheet counts 2 of 2 hits of 4214%, 2 of 2 hits of 4214%; the app has fewer hits |
 | 5341 Prime: Somersault III, row "Somersault+Rising": sheet 19 535%, ours 7 814% | `our data` | the sheet counts 5 hits of 3907% (tooltip: 2); the app has fewer hits |
 | A, time of a step: 0 of 10 within 10%; most apart: Roaring Tiger fast (sheet 0.53 s, ours 3.96 s), Wolf Fang fast (sheet 0.37 s, ours 1.45 s), Wolf Explosive Fangs faster (sheet 0.32 s, ours 1.11 s), Roaring Tiger fast (sheet 0.53 s, ours 0.84 s) | `not known` | the order is `unverified`, and our time of a step depends on the next skill. The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 8 of the 10. All are in the table of times of the overview |
@@ -121,13 +123,24 @@ players, not tested by us.
 | Roaring Tiger is done only with full shards | player | S237, 2026-07-17 |
 | Crouching Wolf with 3 shards for the attack speed; Infernal Destruction is left after 2 spins; Skull Crusher is not worth its time | player | S232 |
 
-**In the app**: a combo can be made; Roaring Tiger lacks 2664% with shards. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+**In the app**: a combo can be made; Roaring Tiger lacks 4263% with shards. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
 
-Still missing: nothing that keeps it from being built. That the factor is 1.211 would still be good to test (question 45).
+Still missing: nothing that keeps it from being built. The factor 1.211 is measured (below).
+
+## Measured by the owner
+
+2026-12-28, Marni's Combat Analyzer on a scarecrow.
+
+| what | without 3 shards | with 3 | so |
+|---|---|---|---|
+| 5357 Prime: Roaring Tiger, hits 1 and 2 (6313%) | 924.2 critical | 1119.5 critical, 458.8 normal | x1.211: 7647% each |
+| the same, hit 3 (7577%) | 454.6 normal | 550.5 normal | x1.211: 9175% |
+
+24 466% with 3 shards, against 20 203%. The sheet (S71) gives it to the first two hits only, 22 867%.
+
+4043 Explosive Jolt: 3 equal hits of 2606%, its tooltip is wrong ([corrections.md](../game-files/corrections.md)).
 
 ## Open questions
-
-- How much Roaring Tiger gains with shards.
 
 For the game (a test by the owner):
 

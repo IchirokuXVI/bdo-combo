@@ -649,6 +649,10 @@ def _route_problems(w, route, skill, skills):
                 out.append(f'{wp}: cooldowns_cut needs frame, skill and seconds')
     for other, cut in cuts.items():
         wc = f'{w}, cut into {other}'
+        if 'behind' in cut:
+            if not _behind(cut['behind'], other, skills):
+                out.append(f'{wc}: behind must be a list of other skills')
+            cut = {k: v for k, v in cut.items() if k != 'behind'}
         if other not in skills:
             out.append(f'{wc}: no such skill in skills')
             continue
@@ -668,6 +672,10 @@ def _route_problems(w, route, skill, skills):
     return out
 
 
+def _behind(value, no, skills):
+    return isinstance(value, list) and value and all(type(v) is int and str(v) in skills and str(v) != no for v in value)
+
+
 def _texts(value):
     return isinstance(value, list) and all(isinstance(v, str) for v in value)
 
@@ -676,7 +684,7 @@ def game_skill_problems():
     """Problems in overrides.json, in sheet-figures.json and in every game-skills.json (fields: specs/research-data-files.md)."""
     sys.dont_write_bytecode = True  # a check leaves no file behind
     import game_skills_build as build
-    out = build.override_problems() + build.sheet_problems()
+    out = build.override_problems() + build.sheet_problems() + build.step_problems()
     if out:
         return out  # the files below are written from it
     out = build.stale()
@@ -735,9 +743,17 @@ def game_skill_problems():
                     if b['seconds'] <= 0:
                         out.append(f'{wb}: gives only on a buff with a length')
             routes = [(f'{w}, start {k}', r) for k, r in s['starts'].items()]
+            routes += [(f'{w}, start {k}, also', r['also']) for k, r in s['starts'].items() if 'also' in r]
             routes += [(f'{w}, {k}', s[k]) for k in ('continues', 'form') if k in s and (k != 'form' or 'pieces' in s[k])]
             for wr, route in routes:
                 out += _route_problems(wr, route, s, skills)
+            if s.get('begins', 'moving') not in ('moving', 'after') or s.get('usable_on_cooldown', True) is not True:
+                out.append(f'{w}: begins must be moving or after, and usable_on_cooldown true')
+            for k in ('behind', 'needs'):
+                if k in s and not _behind(s[k], no, skills):
+                    out.append(f'{w}: {k} must be a list of other skills')
+            if 'not_in' in s and not _texts(s['not_in']):
+                out.append(f'{w}: not_in must be a list of texts')
             if 'form' in s and not (type(s['form'].get('no')) is int and isinstance(s['form'].get('name'), str) and isinstance(s['form'].get('damage'), list)):
                 out.append(f'{w}: form needs no, name and damage')
             for f in s.get('sheet', []):

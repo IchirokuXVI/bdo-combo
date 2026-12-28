@@ -17,7 +17,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | what it changes | 6 skills set the clouds off: the four Prime: Sagoonja (Plum, Orchid, Chrysanth, Bamboo), Prime: Stormfall and Flow: Stormbolt |
 | used up or runs out | a new cloud ends the effect of the one before |
 | when it does not work | no cloud |
-| what the app does today | not counted. How much a cloud does with these skills is not in their tooltips |
+| what the app does today | not counted. How much a cloud does with these skills is not in their tooltips. Flitting Step (7585, 7586) and Yangban Step (7588) are steps since 2026-12-28, with their time only |
 | source of each value | tooltips of 7662, 7607, 7608, 7616, 7627, 7630 and 7546 |
 
 ### Cloud of Cloudrise

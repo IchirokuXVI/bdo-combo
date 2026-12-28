@@ -1,7 +1,7 @@
 # Plan 30: build the class mechanics
 
 Written: 2026-12-27. This plan is disposable. Durable results go to `specs/`.
-Status: proposed. Nothing in it is built.
+Status: proposed. Parts 1 and 4 are built.
 
 It is step 4 of [plan 28](28-class-mechanics-solutions.md): what the research found becomes figures, combos and
 suggestions that are right. Read `AGENTS.md` first, then decision
@@ -105,6 +105,10 @@ combo is worse than before.
 
 ## Part 4: what can start a combo
 
+Built 2026-12-28, before parts 2 and 3, on `feat/combo-starts`. The rules the owner chose differ from points 1 and 2 below: a skill
+that needs a step, a run, a jump, a dodge or a guard gets a wait of 20 frames, the builder warns and does not refuse, and a skill that fits a
+Quick Slot is never blocked by its keys ([decision 0079](../specs/decisions/0079-what-can-start-a-combo.md), `proposed`).
+
 1. N14: read from the files which skills nothing starts from standing. Such a skill is not first and does not follow a wait.
    Compare the result with the skills that the drafts name, and with the first skill of every player combo on the class pages.
 2. N16: the order in which the game checks the ways out, so a skill that shares its keys with an earlier one is not offered.
@@ -167,7 +171,6 @@ None of them stops a part. Build with the value in the last column and change it
 | question | holds back | until then |
 |---|---|---|
 | 42: the cloud's hit | the size of Woosa Succession's Storm Clouds, up to a sixth of a combo | leave the cloud out, and say so in Checks |
-| 33: Skull Crusher with shards | Striker Awakening's three skills | the plain line |
 | 49: Last Words | 10 920% of Agent Succession | 4 hits, as the tooltip and the files |
 | 46: a second call of the cannoneers | Corsair Awakening | one call at a time |
 | 48: Roaring Tiger after Crouching Wolf | Mystic Succession's counter | strong, the best guess of the question |

@@ -30,7 +30,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | what it changes | the 3rd attack of One-Two-Three again, max 9 hits, before the skill ends |
 | used up or runs out | - |
 | when it does not work | after another part |
-| what the app does today | 4204 counts 9 x 6595% = 59 355%, out of 3866 only. The app also lets it be the first skill of a combo, which the game does not (N14 of [`class-mechanics.md`](../../../specs/class-mechanics.md)) |
+| what the app does today | 4204 counts 9 x 6595% = 59 355%, out of 3866 only. The generator never starts a combo with it or puts it after a wait; the builder warns ([`dps-method.md`](../../../specs/dps-method.md), "What can start a combo") |
 | source of each value | tooltip of 4204; notes of the sheet |
 
 ## Combos

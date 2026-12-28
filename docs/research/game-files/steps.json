@@ -1,0 +1,115 @@
+{
+  "checked": "2026-12-28",
+  "region": "NA/EU",
+  "patch": "client 3561",
+  "steps": [
+    {
+      "spec": "kunoichi-succession",
+      "skill": 4976,
+      "kind": "move",
+      "played_as": 920,
+      "why": "Ghost Step does no damage, but it is a step of a combo: it leaves a skill early, and a jutsu can follow it.",
+      "source": "owner, 2026-12-27"
+    },
+    {
+      "spec": "woosa-succession",
+      "skill": 7585,
+      "kind": "move",
+      "why": "Flitting Step does no damage. The players use it to go from one skill to the next, and Stormbolt can follow it.",
+      "source": "owner, 2026-12-28"
+    },
+    {
+      "spec": "woosa-succession",
+      "skill": 7586,
+      "kind": "move",
+      "why": "Chain: Flitting Step, the second one, as Flitting Step.",
+      "source": "owner, 2026-12-28"
+    },
+    {
+      "spec": "woosa-succession",
+      "skill": 7588,
+      "kind": "move",
+      "why": "Yangban Step does no damage. The players use it to go from one skill to the next, and Stormbolt can follow it.",
+      "source": "owner, 2026-12-28"
+    },
+    {
+      "spec": "sage-awakening",
+      "skill": 6338,
+      "kind": "move",
+      "why": "Bolt does no damage. The players use it to leave a skill early.",
+      "source": "owner, 2026-12-28"
+    },
+    {
+      "spec": "kunoichi-succession",
+      "skill": 4976,
+      "kind": "not_in",
+      "styles": [
+        "low-apm"
+      ],
+      "why": "Ghost Step between two jutsu is what the Low APM style leaves out.",
+      "source": "owner, 2026-12-27"
+    },
+    {
+      "spec": "kunoichi-succession",
+      "skill": 3114,
+      "kind": "begins",
+      "begins": "after",
+      "why": "Heart Aiming needs the concealment that Shadow Slash or Sinew Cut gives: it follows one of them, and never a wait.",
+      "source": "owner, 2026-12-27"
+    },
+    {
+      "spec": "kunoichi-awakening",
+      "skill": 3114,
+      "kind": "begins",
+      "begins": "after",
+      "why": "Heart Aiming needs the concealment that Shadow Slash or Sinew Cut gives: it follows one of them, and never a wait.",
+      "source": "the owner's rule for the same skill of Kunoichi Succession (2026-12-27), taken over by us, 2026-12-28"
+    },
+    {
+      "spec": "ninja-awakening",
+      "skill": 3114,
+      "kind": "begins",
+      "begins": "after",
+      "why": "Heart Aiming needs concealment, which Shadow Slash and Cut Throat give: it follows one of them, and never a wait.",
+      "source": "the owner's rule for the same skill of Kunoichi Succession (2026-12-27), taken over by us, 2026-12-28"
+    },
+    {
+      "spec": "ninja-succession",
+      "skill": 6796,
+      "kind": "begins",
+      "begins": "after",
+      "why": "Prime: Heart Aiming needs concealment, which Shadow Slash and Cut Throat give: it follows one of them, and never a wait.",
+      "source": "the owner's rule for the same skill of Kunoichi Succession (2026-12-27), taken over by us, 2026-12-28"
+    },
+    {
+      "spec": "sorceress-awakening",
+      "skill": 1801,
+      "kind": "needs",
+      "of": [
+        1800
+      ],
+      "why": "It throws the three blades that Blade of Darkness (1800) summons. They stay out for a while, how long is not known.",
+      "source": "owner, 2026-12-28"
+    },
+    {
+      "spec": "woosa-awakening",
+      "skill": 7546,
+      "kind": "needs",
+      "of": [
+        7583
+      ],
+      "why": "It strikes the storm cloud that Cloudrise makes. The cloud stays out for a while, how long is not known.",
+      "source": "owner, 2026-12-28"
+    },
+    {
+      "spec": "woosa-succession",
+      "skill": 7546,
+      "kind": "needs",
+      "of": [
+        7633
+      ],
+      "why": "It strikes the storm cloud that Cloudrise makes. The cloud stays out for a while, how long is not known.",
+      "source": "owner, 2026-12-28"
+    }
+  ]
+}

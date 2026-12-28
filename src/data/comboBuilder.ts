@@ -12,10 +12,12 @@ import {
 } from './comboFigures.ts'
 import {
   FRAME_RATE,
+  MOVE_WAIT,
   scoreCombo,
   type ComboBreak,
   type ComboInput,
   type ComboResult,
+  type ComboWarning,
   type MethodData,
   type MethodOptions,
 } from './dpsMethod.ts'
@@ -50,14 +52,15 @@ export function comboOf(steps: readonly BuildStep[], loop: boolean): ComboInput 
   return { seq: toSeq(steps), kind: loop ? 'loop' : 'combo', source: 'user' }
 }
 
-/** The figures of the combo being built. Timings are on: it is the user's own. */
+/** The figures of the combo being built. Timings are on: it is the user's own. `comesOut`: as in `scoreCombo`. */
 export function scoreBuilding(
   steps: readonly BuildStep[],
   loop: boolean,
   data: MethodData,
   options: MethodOptions = {},
+  comesOut?: (skill: string) => boolean,
 ): ComboResult {
-  return scoreCombo(comboOf(steps, loop), data, { ...options, timings: true })
+  return scoreCombo(comboOf(steps, loop), data, { ...options, timings: true }, comesOut)
 }
 
 /**
@@ -130,9 +133,10 @@ function later(a: ComboResult, b: ComboResult): boolean {
   return a.break !== undefined && b.break.step > a.break.step
 }
 
-/** Whether `b` is at least as good as `a`: it breaks no earlier, and a loop that restarts still does. */
+/** Whether `b` is at least as good as `a`: it breaks no earlier, warns of no more, and a loop that restarts still does. */
 function noWorse(a: ComboResult, b: ComboResult): boolean {
   if (b.break && (!a.break || b.break.step < a.break.step)) return false
+  if (b.warnings.length > a.warnings.length) return false
   return !(b.loopProblem && !a.loopProblem)
 }
 
@@ -176,7 +180,9 @@ export function placeWaits(
     }
   }
   for (let i = 0; i < current.length; i++) {
-    if (!current[i].wait || (result.steps[i].wait ?? 0) > EPSILON) continue
+    // One that begins out of a step or a run waits that long with no wait written.
+    const own = data.source.begins(current[i].skill) === 'moving' ? MOVE_WAIT : 0
+    if (!current[i].wait || (result.steps[i].wait ?? 0) > own + EPSILON) continue
     const tried = current.map((step, n) => (n === i ? { ...step, wait: false } : step))
     const triedResult = scoreBuilding(tried, loop, data, options)
     if (noWorse(result, triedResult)) {
@@ -294,7 +300,9 @@ export type Pick = {
 export type PickRow = Pick & {
   /** Why it cannot be added; none when it can. */
   reason?: ComboBreak
-  /** Seconds of waits it would add, with waits on; none when it adds none. */
+  /** Set when it can be added, but the game may not let it come out. */
+  warning?: ComboWarning
+  /** Seconds of waits it would add; none when it adds none. */
   wait?: number
   /** Its time, seconds; none: "No timings". */
   seconds?: number
@@ -361,11 +369,13 @@ export function pickRow(
   // A last skill that cannot end a combo is grey only until a skill follows.
   if (broken && broken.step > before && !(broken.kind === 'last' && broken.step === steps.length)) {
     row.reason = broken
-  } else if (building.waits) {
+  } else {
+    row.warning = result.warnings.find(({ step }) => step > before)
+    // The first step of a loop holds the wait of its restart, which no row speaks of unless it is written.
     const added = result.steps.slice(before).reduce((sum, step, i) => {
-      return steps[before + i].wait ? sum + (step.wait ?? 0) : sum
+      return before + i > 0 || steps[i].wait ? sum + (step.wait ?? 0) : sum
     }, 0)
-    if (steps.slice(before).some(({ wait }) => wait)) row.wait = added
+    if (added > EPSILON || steps.slice(before).some(({ wait }) => wait)) row.wait = added
   }
 
   if (pick.kind === 'string') {
@@ -409,6 +419,24 @@ export function breakText(broken: ComboBreak, nameOf: (code: string) => string):
       return `${name} cannot be the last skill`
     case 'cooldown':
       return `${name}: ready in ${(broken.ready ?? 0).toFixed(1)} s`
+  }
+}
+
+/** The words of a step the game may not let come out (dps-method.md, "What can start a combo"). */
+export function warningText(warning: ComboWarning, nameOf: (code: string) => string): string {
+  const name = nameOf(warning.skill)
+  const by = nameOf(warning.by ?? '')
+  switch (warning.kind) {
+    case 'first':
+      return `${name} cannot be the first skill`
+    case 'after-wait':
+      return `${name} cannot start after a wait`
+    case 'needs':
+      return `${name} needs ${by} before it`
+    case 'keys':
+      return warning.before === undefined
+        ? `${name} cannot start here, because ${by} has the same keys and comes out first`
+        : `${name} cannot follow ${nameOf(warning.before)}, because ${by} has the same keys and comes out first`
   }
 }
 

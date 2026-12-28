@@ -24,14 +24,13 @@ The player wrote keys; the numbers are ours, from the keys of `game-skills.json`
 **B**: 1957 Purificatione III, 1978 Blitz Stab, 6459 Divina Inpulsa, 1966 Sacrum Ferit IV, 1981 Flow: Lucem Fluxum, 1961 Castigatio IV, 1983 Terra Sancta, 2815 Divine Slam, 1984 Gladius Gloriae, 1985 Promptness, 1971 Verdict: Lancia Iustitiae IV, 2748 Celestial Smite.
 The player wrote keys; the numbers are ours, from the keys of `game-skills.json`. It turns between Shift+Z, F and Shift+X, LMB.
 
-**Ours**, the best of the generator at 7 s, "Most damage", default Parameters: 1979 Ultimate: Blitz Stab, 6459 Divina Inpulsa, 1966 Sacrum Ferit IV, 1985 Promptness, 1957 Purificatione III, 1961 Castigatio IV, 1983 Terra Sancta, 1978 Blitz Stab, 3218 Absolute: Celestial Spear, 2815 Divine Slam, 1984 Gladius Gloriae, 6138 Elvia: Torn Wing, 6459 Divina Inpulsa, 2748 Celestial Smite, 3211 Absolute: Flying Kick, 3212 Absolute: Double Flying Kick. 6.84 s, 653 018% damage, 95 431 %/s (the same steps scored again on 2026-12-27).
+**Ours**, the best of the generator at 7 s, "Most damage", default Parameters: 6138 Elvia: Torn Wing, 6459 Divina Inpulsa, 1966 Sacrum Ferit IV, 1978 Blitz Stab, 1979 Ultimate: Blitz Stab, 1985 Promptness, 1957 Purificatione III, 1971 Verdict: Lancia Iustitiae IV (3 hits), 1982 Flow: Divina Vult, 1961 Castigatio IV, 1983 Terra Sancta, 2748 Celestial Smite, 2815 Divine Slam, 3211 Absolute: Flying Kick, 3212 Absolute: Double Flying Kick. 6.87 s, 644 887% damage, 93 885 %/s (made again on 2026-12-28: the game does not allow the start or a step of the earlier one, decision 0079).
 
 ## Differences
 
 | what | reason | what was checked |
 |---|---|---|
 | A, 1981 Flow: Lucem Fluxum: left out, no time in our data | `our data` | it has no time in `game-skills.json`: no attack or no start of its own was read, so no step can use it |
-| 1971 Verdict: Lancia Iustitiae IV: in both combos, in none of our three | `our search` | it hits in our engine (cooldown 9 s, 53 698% a use), and our three combos leave it out: the search ranks others higher |
 
 Skills whose largest use in the app is below the sum of their tooltip:
 
@@ -57,7 +56,7 @@ For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game
 
 **C**, Veilfeint, S229, 2026-10-16, by name: 1977 Sanctitas de Enslar, 1957 Purificatione, 1978 Blitz Stab, 1979 Ultimate: Blitz Stab, 1966 Sacrum Ferit, its flow, 1985 Promptness, 6459 Divina Inpulsa, 1971 Verdict: Lancia Iustitiae, 1961 Castigatio, 1983 Terra Sancta.
 
-The combos of this page scored again with the app of 2026-12-27: A 10.62 s, 50 047 %/s (1 break); B 9.81 s, 67 790 %/s; Ours 6.84 s, 95 431 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
+The combos of this page scored again with the app of 2026-12-27: A 10.62 s, 50 047 %/s (1 break); B 9.81 s, 67 790 %/s; Ours, made again on 2026-12-28, 6.87 s, 93 885 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
 
 Missing: nothing: still no mechanic.
 
