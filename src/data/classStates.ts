@@ -6,9 +6,17 @@
 // A state that is up is a code in the set of what is up at a step, as a buff
 // is: `state:ghost:1`, the number being how much of it there is. So the
 // damage, the search and what a loop carries see it with no rule of their own.
-import type { Addition, Asks, ClassMechanics, GiveData, StateData, Version } from './classMechanics.ts'
+//
+// A form is one of a list, and always on. `form:1-` says for each form a combo
+// may have started in which one it is in now (by its place in the list), or `-`
+// where a skill could not have come out. So nothing has to say which form a
+// combo starts in: its skills do.
+import type { Addition, Asks, ClassMechanics, FormData, GiveData, Version } from './classMechanics.ts'
 
 const STATE = 'state:'
+const FORM = 'form:'
+/** In a form code: a start from which a skill of the combo could not have come out. */
+const NOT = '-'
 /** In the set of what is up at a step that is used on cooldown. */
 export const ON_COOLDOWN = 'on-cooldown'
 /** Seconds compared as `scoreCombo` compares them. */
@@ -17,7 +25,13 @@ const EPSILON = 1e-9
 const codeOf = (id: string, level: number) => `${STATE}${id}:${level}`
 
 /** Whether a code of what is up is one of these and no buff. */
-export const isState = (code: string) => code.startsWith(STATE) || code === ON_COOLDOWN
+export const isState = (code: string) =>
+  code.startsWith(STATE) || code.startsWith(FORM) || code === ON_COOLDOWN
+
+const formOf = (up: Iterable<string>) => {
+  for (const code of up) if (code.startsWith(FORM)) return code.slice(FORM.length)
+  return undefined
+}
 
 /** One use of a skill, as the states need it. */
 export type StateUse = {
@@ -48,7 +62,13 @@ export type ClassStates = {
   onCooldown: (skill: string, up: ReadonlySet<string>) => 'either' | 'only' | undefined
   /** Whether a use of the skill gives a state although none of its hits lands. */
   givesUnhit: (skill: string) => boolean
-  /** How much of each state is up. */
+  /** The form it asks for, when it cannot come out in the one that is on. */
+  refused: (skill: string, up: ReadonlySet<string>) => string | undefined
+  /** The form a loop must end in, when it ends in another. `ended`: what is up after its last skill. */
+  notClosed: (ended: Iterable<string>) => string | undefined
+  /** The skills whose cooldown ends sooner by a use of this one, and by how many seconds. `after`: what it comes straight after. */
+  shortens: (skill: string, after: string | undefined) => readonly (readonly [skill: string, seconds: number])[]
+  /** How much of each state is up, and the form as one more, of which there is 1. */
   held: (up: ReadonlySet<string>) => readonly { id: string; level: number }[]
   spends: readonly Spend[]
 }
@@ -73,8 +93,16 @@ export const isConditional = (asks: Asks) =>
   asks.with !== undefined || asks.without !== undefined || asks.on_cooldown !== undefined
 
 /** What is up, as conditions ask for it. */
-export function holdsWith(states: readonly StateData[], up: ReadonlySet<string>) {
+export function holdsWith(
+  { states = [], forms = [] }: Pick<ClassMechanics, 'states' | 'forms'>,
+  up: ReadonlySet<string>,
+) {
   const levelOf = (id: string) => {
+    const form = forms.findIndex((one) => one.id === id)
+    if (form >= 0) {
+      const now = [...(formOf(up) ?? '')].filter((one) => one !== NOT)
+      return now.length > 0 && now.every((one) => one === String(form)) ? 1 : 0
+    }
     const most = states.find((one) => one.id === id)?.most ?? 1
     for (let level = most; level > 0; level--) if (up.has(codeOf(id, level))) return level
     return 0
@@ -86,15 +114,51 @@ export function holdsWith(states: readonly StateData[], up: ReadonlySet<string>)
     without.every((id) => levelOf(id) === 0)
 }
 
+/** What each skill asks of the form and does to it, as the characters of a form code. */
+function formsOf({ in_form: asked = [], to_form: leads = [] }: ClassMechanics, forms: readonly FormData[]) {
+  const placeOf = (id: string) => String(forms.findIndex((one) => one.id === id))
+  const asks = new Map(
+    asked.flatMap(({ forms: open, skills }) =>
+      skills.map((skill) => [String(skill), { open: open.map(placeOf), ids: open }] as const),
+    ),
+  )
+  const into = new Map(
+    leads.flatMap(({ form, skills }) =>
+      skills.map((skill) => [String(skill), form === undefined ? undefined : placeOf(form)] as const),
+    ),
+  )
+  const fitting = (skill: string, form: string) => {
+    const open = asks.get(skill)?.open
+    return open ? [...form].map((now) => (open.includes(now) ? now : NOT)) : [...form]
+  }
+  return {
+    has: (skill: string) => asks.has(skill) || into.has(skill),
+    asks: (skill: string) => asks.has(skill),
+    /** Whether the skill can come out in one of the forms that may be on. */
+    fits: (skill: string, form: string) => fitting(skill, form).some((now) => now !== NOT),
+    /** The names of the forms it asks for. */
+    askedBy: (skill: string) =>
+      asks.get(skill)!.ids.map((id) => forms.find((one) => one.id === id)!.name).join(' or '),
+    after: (skill: string, form: string) =>
+      fitting(skill, form)
+        .map((now) => {
+          if (now === NOT || !into.has(skill)) return now
+          return into.get(skill) ?? String((Number(now) + 1) % forms.length)
+        })
+        .join(''),
+  }
+}
+
 /** The states of a class and spec; none when it builds nothing up. `classBuff`: its toggle is on. */
 export function statesOf(
   mechanics: ClassMechanics | undefined,
   classBuff: boolean,
 ): ClassStates | undefined {
   if (!mechanics) return undefined
-  const { states = [], gives = [], versions = [], added = [] } = mechanics
+  const { states = [], gives = [], versions = [], added = [], forms = [], shortens = [] } = mechanics
   const conditional = [...versions, ...added.filter(isConditional)]
-  if (states.length === 0 && conditional.length === 0) return undefined
+  if (states.length + conditional.length + forms.length + shortens.length === 0) return undefined
+  const changesForm = formsOf(mechanics, forms)
 
   const kept = states.map((state) => {
     const most = state.most ?? 1
@@ -109,7 +173,7 @@ export function statesOf(
     for (const skill of give.skills) givesOf.set(String(skill), [...(givesOf.get(String(skill)) ?? []), give])
   }
   const byId = new Map(kept.map((state) => [state.id, state]))
-  const holdsOf = (up: ReadonlySet<string>) => holdsWith(states, up)
+  const holdsOf = (up: ReadonlySet<string>) => holdsWith(mechanics, up)
 
   /** How much of a state there is at `at`, and since when. `started` holds one code of each state, that of its level. */
   const levelAt = (started: ReadonlyMap<string, number>, { codes, seconds }: Kept, at: number) => {
@@ -128,14 +192,24 @@ export function statesOf(
   return {
     begin: (started) => {
       for (const state of kept) if (state.start) set(started, state, state.start, 0)
+      const first = forms.some(({ start }) => start)
+      if (forms.length > 0) {
+        started.set(FORM + forms.map(({ start }, n) => (first && !start ? NOT : n)).join(''), 0)
+      }
     },
     addUp: (started, at, up) => {
       for (const state of kept) {
         const level = state.class_buff ? (classBuff ? state.most : 0) : (levelAt(started, state, at)?.level ?? 0)
         if (level > 0) up.add(state.codes[level - 1])
       }
+      if (forms.length > 0) up.add(FORM + (formOf(started.keys()) ?? ''))
     },
     use: (started, { skill, at, up = new Set(), landed }) => {
+      const form = changesForm.has(skill) ? formOf(started.keys()) : undefined
+      if (form !== undefined) {
+        started.delete(FORM + form)
+        started.set(FORM + changesForm.after(skill, form), at)
+      }
       const given = givesOf.get(skill) ?? []
       if (given.length === 0 && !changes.has(skill)) return
       const holds = holdsOf(up)
@@ -167,11 +241,32 @@ export function statesOf(
     },
     givesUnhit: (skill) =>
       givesOf.get(skill)?.some(({ on }) => on !== 'hit') ?? false,
-    held: (up) =>
-      kept.flatMap(({ id, codes }) => {
+    refused: (skill, up) => {
+      if (!changesForm.asks(skill)) return undefined
+      const form = formOf(up)
+      return form === undefined || changesForm.fits(skill, form) ? undefined : changesForm.askedBy(skill)
+    },
+    notClosed: (ended) => {
+      const form = formOf(ended)
+      if (form === undefined || [...form].some((now, first) => now === String(first))) return undefined
+      return forms[[...form].findIndex((now) => now !== NOT)]?.name
+    },
+    shortens: (skill, after) =>
+      shortens
+        .filter((one) => String(one.skill) === skill)
+        .flatMap(({ of, seconds, right_after: right }) =>
+          of
+            .map(String)
+            .filter((one) => !right || one === after)
+            .map((one) => [one, seconds] as const),
+        ),
+    held: (up) => [
+      ...kept.flatMap(({ id, codes }) => {
         const level = codes.findLastIndex((code) => up.has(code)) + 1
         return level > 0 ? [{ id, level }] : []
       }),
+      ...(forms.length > 0 ? [{ id: FORM + formOf(up), level: 1 }] : []),
+    ],
     spends: conditional.flatMap(({ skill, takes, with: asked = {}, on_cooldown: cooldown }) => {
       // A use on cooldown is one more use, not a stronger one: what it adds is not known before its time is.
       if (!takes || cooldown === 'only') return []

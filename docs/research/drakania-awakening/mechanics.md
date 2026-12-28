@@ -17,7 +17,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | what it changes | seven skills have one version for each form, with its own number, damage and cooldown: Sundering Roar 7013 (7332% x4, 6 s) in Hexeblood, 7040 (9623% a hit, 10 s) in Dragonblood; also Tip of the Scale 6992 and 7024, Spiteful Soul 6996 and 7028, Savage Decree 6999 and 7031, Storm Piercer 7002 and 7034, Crackling Flame 7008 and 7035, Tectonic Slam 7009 and 7036. Going into a form gives All AP +18 and Attack Speed +15% |
 | used up or runs out | another switch |
 | when it does not work | a skill of the other form cannot be used; and not every skill exists in both forms (the owner). The two versions of a skill do not share a cooldown: each has its own (the owner) |
-| what the app does today | the list of skills has one of each two (the Dragonblood one, but the Hexeblood Tectonic Slam), and does not ask for the form |
+| what the app does | counted since 2026-12-28: a skill of the wrong form breaks the combo. Before, the form was not asked for |
 | source of each value | keys in the tooltips ("in Hexeblood", "Switch to Dragonblood when performed"); the rows of the sheet; the owner, from the game, 2026-12-26; buffs of groups 2314, 2315, 2322 |
 
 ## Combos
@@ -103,7 +103,7 @@ players, not tested by us.
 
 **E**, TurcaoTTV, S242, keys from the description: S + E, S + LMB, S + F held, SPACE, S + F held, Shift + F, Shift + RMB held, S + LMB, Shift + E, Shift + Q with RMB held, Shift + LMB, RMB + LMB. In numbers (matched by us from the keys): 7036 Tectonic Slam (into Dragonblood), 7031 Savage Decree, 7040 Sundering Roar, 7034 Storm Piercer, 7048 Legacy (into Hexeblood), 7013 Sundering Roar with both attacks, 7019 Extinction, 6996 Spiteful Soul, 7014 Flow: Concealed Claw, 6999 Savage Decree, 7063 Flow: Obliterate, 7020 Doombringer (into Dragonblood), 7028 Spiteful Soul, 7024 Tip of the Scale, 7041 Flow: Cloud's Strife. No break by the rule of the draft.
 
-**In the app**: the forms are not known: it lets a skill of the wrong form follow, so its best combo may be one nobody can play. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+**In the app**: since 2026-12-28 a skill comes out only in its form, and a loop ends in the form it starts in. The three combos of this page have no skill of the wrong form, so their figures stay. The best of the generator at 10 s is 79 696 %/s; the one before, 80 506 %/s, mixed the forms (`computed`). The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
 
 Still missing: nothing that keeps it from being built.
 

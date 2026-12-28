@@ -312,10 +312,14 @@ BASIC = {}  # {piece name: skill numbers} of basic attacks, whose ways in name n
 PRESSED = {}  # {piece name: skill} of a skill that is a key pressed during another one, which its ways in name instead: the same
 
 
+NEVER_UP = set()  # buffs that the data is read without (steps.json): Marni Rounds of Deadeye
+asks_never = lambda rest: any(c[0] == 30 and unpack(c)[1] in NEVER_UP for c in rest[1])  # noqa: E731
+
+
 @functools.cache
 def ways_out(piece):
     """({skill used: rows of transitions()}, all rows), kept: the same pieces are asked for many skills."""
-    rows, by_skill = list(transitions(piece)), collections.defaultdict(list)
+    rows, by_skill = [row for row in transitions(piece) if not asks_never(row[3])], collections.defaultdict(list)
     for row in rows:
         for skill in {PRESSED[row[2]]} if row[2] in PRESSED else set(used_skill(row[3])) or BASIC.get(row[2], ()):
             by_skill[skill].append(row)

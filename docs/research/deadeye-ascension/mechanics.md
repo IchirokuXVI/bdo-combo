@@ -17,7 +17,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | what it changes | nearly every skill has two lists of damage, one for each kind, and its own action |
 | used up or runs out | 8990 again, or 8900 Evasion |
 | when it does not work | - |
-| what the app does today | one of the two is counted for each skill, whichever our reading took; both are not told apart |
+| what the app does | since 2026-12-28 every skill is counted with Regular Ammo, and as a share of it while Marni Rounds are loaded |
 | source of each value | tooltips; buff 12801 in group 2401, ended by 8990 and 8900; the actions with `_Marni` in their name |
 
 ### Reset by Switch 'N Load
@@ -30,7 +30,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | what it changes | that skill is ready again: its cooldown goes down by 10 s (20 s for Sunset Piercer), more than it has. During 9043 all seven are ready again |
 | used up or runs out | at once |
 | when it does not work | 8990 on its own cooldown (5 s); 8990 used some time later or after another skill: that is a plain reload, which resets nothing (action files, 2026-12-26) |
-| what the app does today | not counted: every skill waits its full cooldown |
+| what the app does | counted since 2026-12-28. Each use of Switch 'N Load swaps the ammunition as well, also when it makes a skill ready again (files), so a reset costs about 10% on the skills after it |
 | source of each value | tooltip of 8989 The Good, the Bad, the Ugly; the actions named `_Reloaded` in `pwgeaction_noweapon`: each can only be entered from the end of its own skill, and each lowers the cooldown of that skill |
 
 ### Gunslinger's Standoff
@@ -137,7 +137,7 @@ players, not tested by us.
 
 **D**, YamBiYam, S262, 2026-08-29, for one strong enemy, keys: RMB, Shift + RMB, S + LMB, S + F, Shift + X, W + F, Shift + F, F or C. For packs: RMB, Shift + RMB, F, Shift + F, F.
 
-**In the app**: a combo can be made, but one with both ammunitions mixed, and never with the same strong skill twice. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+**In the app**: since 2026-12-28 a combo starts with Regular Ammo, and the same strong skill can come twice with Switch 'N Load between. The best of the generator at 10 s is 76 791 %/s, against 73 688 before: Switch 'N Load is now a step with its ways in, and its pieces are those of Regular Ammo (`computed`). The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
 
 Still missing: nothing that keeps it from being built.
 

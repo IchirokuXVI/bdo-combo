@@ -310,9 +310,9 @@ def step_problems():
     known, seen = {folder: skills for folder, _, _, _, skills in specs()}, set()
     for i, e in enumerate(file.get('steps', [])):
         w, kind = f"{where}: entry {i + 1} ({e.get('spec')} {e.get('skill')} {e.get('kind')})", e.get('kind')
-        value = {'move': None, 'again': None, **STEP_KINDS}.get(kind, '')
+        value = {'move': None, 'again': None, 'never_up': 'buff', **STEP_KINDS}.get(kind, '')
         if value == '':
-            out.append(f"{w}: kind must be one of {('move', 'again', *STEP_KINDS)}")
+            out.append(f"{w}: kind must be one of {('move', 'again', 'never_up', *STEP_KINDS)}")
             continue
         needs = {'spec', 'skill', 'kind', 'why', 'source', *([value] if value else [])}
         if needs - set(e) or set(e) - needs - ({'played_as', 'repeats'} if kind == 'move' else set()):

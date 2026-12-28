@@ -69,6 +69,10 @@ game_files_lib.VARIABLES.update(tables["variables"])
 game_files_lib.TABLES.update({k: tables[k] for k in ("skills", "buffs")})
 PLAYER["class"] = CLASS
 chart = Chart(cache, file_name)
+RESEARCH = Path(__file__).resolve().parents[2] / "docs/research/game-files"
+BY_HAND = json.loads((RESEARCH / "steps.json").read_text(encoding="utf-8"))
+CLASS_NAME = tables["text"][21, CLASS, 0, 0, 0].lower().replace(" ", "-")
+game_files_lib.NEVER_UP.update(e["buff"] for e in BY_HAND["steps"] if e["kind"] == "never_up" and e["spec"].rsplit("-", 1)[0] == CLASS_NAME)
 S, LINES = tables["skills"], tables["lines"]
 name_of = lambda n: plain(tables["text"].get((10, n, 0, 0, 0)))  # noqa: E731
 base = lambda n: re.sub(r" [IVX]+$", "", name_of(n))  # noqa: E731
@@ -84,6 +88,8 @@ for piece in chart.pieces:
                 continue
             seen.add(index)
             for s in t[2]:
+                if game_files_lib.asks_never(s):
+                    continue
                 # A key pressed during another skill (Shai's Go! during One-Two-Three): the way names that skill as the one used, asks
                 # this one, which starts nothing by itself, to be usable, and leads to a piece that is this one's.
                 if piece.package == chart.main and used_skill(s) and t[0] in chart.by_name:
@@ -996,8 +1002,6 @@ def why_not(n, spec, data):
 
 
 is_prime_name = lambda n: name_of(n).startswith(("Prime:", "Succession:"))  # noqa: E731
-RESEARCH = Path(__file__).resolve().parents[2] / "docs/research/game-files"
-BY_HAND = json.loads((RESEARCH / "steps.json").read_text(encoding="utf-8"))
 CHOICES = json.loads((RESEARCH / "choices.json").read_text(encoding="utf-8"))["choices"]
 result = {"client": 3561, "checked": "2026-12-26", "file": file_name, "class": tables["text"][21, CLASS, 0, 0, 0], "called": {}, "specs": {}}
 for spec, numbers in specs.items():
