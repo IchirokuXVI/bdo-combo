@@ -935,7 +935,7 @@ export const AddSuggestions = meta.story({
     const steps = () => canvas.getByRole('list', { name: 'Skills of the combo' }).children.length
     const lists = canvas.getByRole('heading', { name: 'Strings' })
     const top = topOf(lists)
-    const [first] = await canvas.findAllByRole('button', { name: /Best over the next 4 s/ })
+    const [first] = await canvas.findAllByRole('button', { name: /Best over the next 4 s/ }, SEARCHED)
     await expect(topOf(lists)).toBe(top)
 
     await userEvent.click(first)
@@ -957,7 +957,7 @@ export const StartFromASuggestion = meta.story({
   name: 'Start from a suggestion',
   play: async ({ canvas, userEvent }) => {
     const lists = canvas.getByRole('heading', { name: 'Strings' })
-    const [first] = await canvas.findAllByRole('button', { name: /Best over the first 4 s/ })
+    const [first] = await canvas.findAllByRole('button', { name: /Best over the first 4 s/ }, SEARCHED)
     await expect(canvas.getByText('Start with')).toBeVisible()
     const room = topOf(lists)
     await userEvent.click(first)
