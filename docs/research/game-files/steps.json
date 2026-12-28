@@ -4,6 +4,14 @@
   "patch": "client 3561",
   "steps": [
     {
+      "spec": "maehwa-succession",
+      "skill": 4674,
+      "kind": "always_up",
+      "buff": 18634,
+      "why": "Red Blade, 30 s, is counted as always on: its skills renew it. With it Blooming comes out in a third of the time.",
+      "source": "user, 2026-12-26"
+    },
+    {
       "spec": "kunoichi-succession",
       "skill": 4976,
       "kind": "move",

@@ -24,6 +24,12 @@
    ]
   },
   "corsair-awakening": {
+   "states": [
+    {"id": "duo", "name": "Cannoneer Duo", "seconds": 10, "why": "The Duo is firing. A new call moves it, and gives no more shots."}
+   ],
+   "gives": [
+    {"state": "duo", "skills": [6695, 6701], "without": ["duo"]}
+   ],
    "added": [
     {"skill": 6682, "what": "Actin' Cap'n", "percent": 1962, "hits": 2, "tooltip": 6715, "why": "The Actin' Cap'n comes with this skill, attacks once and leaves."},
     {"skill": 6689, "what": "Actin' Cap'n", "percent": 1962, "hits": 2, "tooltip": 6715, "why": "The Actin' Cap'n comes with this skill, attacks once and leaves."},
@@ -34,7 +40,9 @@
     {"skill": 6692, "what": "Scallywag Trio", "percent": 2632, "hits": 2, "tooltip": 6715, "why": "The Scallywag Trio comes with this skill, attacks once and leaves."},
     {"skill": 6698, "what": "Scallywag Trio", "percent": 2632, "hits": 2, "tooltip": 6715, "why": "The Scallywag Trio comes with this skill, attacks once and leaves."},
     {"skill": 6707, "what": "Scallywag Trio", "percent": 2632, "hits": 2, "tooltip": 6715, "why": "The Scallywag Trio comes with this skill, attacks once and leaves."},
-    {"skill": 6701, "what": "Scallywag Trio", "percent": 2632, "hits": 2, "tooltip": 6715, "why": "The Scallywag Trio comes with this skill, attacks once and leaves."}
+    {"skill": 6701, "what": "Scallywag Trio", "percent": 2632, "hits": 2, "tooltip": 6715, "why": "The Scallywag Trio comes with this skill, attacks once and leaves."},
+    {"skill": 6695, "what": "Cannoneer Duo", "without": ["duo"], "percent": 1846, "hits": 4, "crit": 0, "tooltip": 6715, "why": "The Duo fires one shot of 2 hits every 5 s after it is called. The two shots before it can be called again count."},
+    {"skill": 6701, "what": "Cannoneer Duo", "without": ["duo"], "percent": 1846, "hits": 4, "crit": 0, "tooltip": 6715, "why": "The Duo fires one shot of 2 hits every 5 s after it is called. The two shots before it can be called again count."}
    ]
   },
   "dark-knight-succession": {
@@ -152,6 +160,38 @@
     {"skills": [7048]}
    ]
   },
+  "hashashin-awakening": {
+   "states": [
+    {"id": "twisters", "name": "Sand Twisters", "seconds": 10, "why": "Aal's Breath leaves five twisters for 10 s."}
+   ],
+   "gives": [
+    {"state": "twisters", "skills": [5598]}
+   ],
+   "added": [
+    {"skill": 5493, "what": "Sand Twisters become one", "with": {"twisters": 1}, "takes": {"twisters": 1}, "percent": 1040, "hits": 12, "crit": 0, "source": "user, 2026-12-26", "why": "It joins the five twisters into one of the highest level: 12 hits of 1840% in place of 800%."},
+    {"skill": 5511, "what": "Sand Twisters become one", "with": {"twisters": 1}, "takes": {"twisters": 1}, "percent": 1040, "hits": 12, "crit": 0, "source": "user, 2026-12-26", "why": "It joins the five twisters into one of the highest level: 12 hits of 1840% in place of 800%."},
+    {"skill": 5604, "what": "Sand Twisters become one", "with": {"twisters": 1}, "takes": {"twisters": 1}, "percent": 1040, "hits": 12, "crit": 0, "source": "user, 2026-12-26", "why": "It joins the five twisters into one of the highest level: 12 hits of 1840% in place of 800%."}
+   ],
+   "stronger": [
+    {"skill": 5598, "what": "Sand Twisters", "by": 0.43478261, "source": "user, 2026-12-26", "why": "Five twisters apart: one stays on the enemy, 12 hits of 800%."}
+   ]
+  },
+  "hashashin-succession": {
+   "states": [
+    {"id": "twisters", "name": "Sand Twisters", "seconds": 10, "why": "Aal's Breath leaves five twisters for 10 s."}
+   ],
+   "gives": [
+    {"state": "twisters", "skills": [5667]}
+   ],
+   "added": [
+    {"skill": 5493, "what": "Sand Twisters become one", "with": {"twisters": 1}, "takes": {"twisters": 1}, "percent": 1040, "hits": 12, "crit": 0, "source": "user, 2026-12-26", "why": "It joins the five twisters into one of the highest level: 12 hits of 1840% in place of 800%."},
+    {"skill": 5673, "what": "Sand Twisters become one", "with": {"twisters": 1}, "takes": {"twisters": 1}, "percent": 1040, "hits": 12, "crit": 0, "source": "user, 2026-12-26", "why": "It joins the five twisters into one of the highest level: 12 hits of 1840% in place of 800%."},
+    {"skill": 5604, "what": "Sand Twisters become one", "with": {"twisters": 1}, "takes": {"twisters": 1}, "percent": 1040, "hits": 12, "crit": 0, "source": "user, 2026-12-26", "why": "It joins the five twisters into one of the highest level: 12 hits of 1840% in place of 800%."}
+   ],
+   "stronger": [
+    {"skill": 5667, "what": "Sand Twisters", "by": 0.43478261, "source": "user, 2026-12-26", "why": "Five twisters apart: one stays on the enemy, 12 hits of 800%."}
+   ]
+  },
   "kunoichi-succession": {
    "states": [
     {"id": "ghost", "name": "Ghost", "seconds": 30, "why": "A jutsu lasts 30 s from the last skill that gave it."},
@@ -175,6 +215,14 @@
     {"skill": 7352, "what": "Spiritforged", "by": 1.45, "starts": ["b", "c"], "source": "https://docs.google.com/spreadsheets/d/15VdYHURgGFxA362i7KboJRaaU-qNLtmObP3j2MShM0w/edit, by Netherax, read 2026-12-25", "why": "Straight out of an Emberclaw skill, Foxflare Charge, Hazy Path or a Spiritforged fan skill it comes out stronger. The game's files have a start of its own for it, without its damage."},
     {"skill": 7347, "what": "Spiritforged", "by": 1.35, "starts": ["e", "f"], "source": "https://docs.google.com/spreadsheets/d/15VdYHURgGFxA362i7KboJRaaU-qNLtmObP3j2MShM0w/edit, by Netherax, read 2026-12-25", "why": "Straight out of an Emberclaw skill, Foxflare Charge, Hazy Path or a Spiritforged fan skill it comes out stronger. The game's files have a start of its own for it, without its damage."},
     {"skill": 7341, "what": "Spiritforged", "by": 1.25, "starts": ["b", "c"], "source": "https://docs.google.com/spreadsheets/d/15VdYHURgGFxA362i7KboJRaaU-qNLtmObP3j2MShM0w/edit, by Netherax, read 2026-12-25", "why": "Straight out of an Emberclaw skill, Foxflare Charge, Hazy Path or a Spiritforged fan skill it comes out stronger. The game's files have a start of its own for it, without its damage."}
+   ]
+  },
+  "maehwa-succession": {
+   "versions": [
+    {"skill": 4677, "what": "On cooldown", "on_cooldown": "only", "by": 0.33, "source": "https://docs.google.com/spreadsheets/d/14RzMwNcl-bTS_s8tSJC6g6BolCmAtue5Pc0_SSx7jWI/edit, by Netherax, read 2026-12-25", "why": "Damage reduced during cooldown (tooltip). The class sheet counts 33%."},
+    {"skill": 4680, "what": "On cooldown", "on_cooldown": "only", "by": 0.47, "source": "https://docs.google.com/spreadsheets/d/14RzMwNcl-bTS_s8tSJC6g6BolCmAtue5Pc0_SSx7jWI/edit, by Netherax, read 2026-12-25", "why": "Damage reduced during cooldown (tooltip). The class sheet counts 47%."},
+    {"skill": 4687, "what": "On cooldown", "on_cooldown": "only", "by": 0.37, "source": "https://docs.google.com/spreadsheets/d/14RzMwNcl-bTS_s8tSJC6g6BolCmAtue5Pc0_SSx7jWI/edit, by Netherax, read 2026-12-25", "why": "Damage reduced during cooldown (tooltip). The class sheet counts 37%."},
+    {"skill": 4689, "what": "On cooldown", "on_cooldown": "only", "by": 0.3, "source": "https://docs.google.com/spreadsheets/d/14RzMwNcl-bTS_s8tSJC6g6BolCmAtue5Pc0_SSx7jWI/edit, by Netherax, read 2026-12-25", "why": "Damage reduced during cooldown (tooltip). The class sheet counts 30%."}
    ]
   },
   "musa-succession": {
@@ -242,6 +290,13 @@
     {"skill": 5859, "what": "Axian", "percent": 868, "hits": 3, "tooltip": 5996, "why": "Axian is always out and attacks with this skill. The game does not say how many hits land; the class sheet counts 3.", "source": "https://docs.google.com/spreadsheets/d/1szPUxJEWCS9EO1lReNvPuYlb20xTsEL9bp1vEwZ-3hE/edit, by Vollkornbeet, read 2026-12-27"}
    ]
   },
+  "ranger-awakening": {
+   "versions": [
+    {"skill": 1885, "what": "On cooldown", "on_cooldown": "only", "by": 0.8, "source": "https://docs.google.com/spreadsheets/d/1rJPVBi5ukSGs3ZX4iZo4BwTP-bhYvlglH3xDZTzyxWs/edit, by Netherax / Doll, read 2026-12-25", "why": "Damage reduced during cooldown (tooltip). The class sheet counts 80%."},
+    {"skill": 1860, "what": "On cooldown", "on_cooldown": "only", "by": 1, "source": "https://docs.google.com/spreadsheets/d/1rJPVBi5ukSGs3ZX4iZo4BwTP-bhYvlglH3xDZTzyxWs/edit, by Netherax / Doll, read 2026-12-25", "why": "Damage reduced during cooldown (tooltip). The class sheet counts 100%."},
+    {"skill": 1888, "what": "On cooldown", "on_cooldown": "only", "by": 1, "source": "https://docs.google.com/spreadsheets/d/1rJPVBi5ukSGs3ZX4iZo4BwTP-bhYvlglH3xDZTzyxWs/edit, by Netherax / Doll, read 2026-12-25", "why": "Damage reduced during cooldown (tooltip). The class sheet counts 100%."}
+   ]
+  },
   "sage-awakening": {
    "versions": [
     {"skill": 6338, "what": "On cooldown", "on_cooldown": "either", "by": 1, "tooltip": 6338, "why": "Bolt can be used on cooldown while Overcharged, which skills used one after another always give."},
@@ -277,6 +332,41 @@
    ],
    "added": [
     {"skill": 1500, "what": "Shard of Darkness", "percent": 7025.2, "hits": 1, "why": "With a Shard of Darkness the skill has one more hit, by its tooltip; the damage of it is from the class sheet.", "source": "https://docs.google.com/spreadsheets/d/1O7LeCvIbPpzyrf8vIlteJwKlz_vtrYqjBHNIDGhVsrU/edit, by Doll, read 2026-12-25"}
+   ]
+  },
+  "striker-awakening": {
+   "states": [
+    {"id": "prey-hunt", "name": "Prey Hunt", "seconds": 30, "why": "Flow: Prey Hunt lasts 30 s."}
+   ],
+   "gives": [
+    {"state": "prey-hunt", "skills": [2482]}
+   ],
+   "versions": [
+    {"skill": 3040, "what": "Prey Hunt", "with": {"prey-hunt": 1}, "percents": [3690, 5381, 5381], "tooltip": 3040, "why": "Flow: Prey Hunt lasts 30 s."},
+    {"skill": 4042, "what": "Prey Hunt", "with": {"prey-hunt": 1}, "percents": [4214, 4214, 4214, 4214], "tooltip": 4042, "why": "Flow: Prey Hunt lasts 30 s."},
+    {"skill": 3039, "what": "Prey Hunt", "with": {"prey-hunt": 1}, "percents": [3672, 3672], "tooltip": 3039, "why": "Flow: Prey Hunt lasts 30 s."},
+    {"skill": 5372, "what": "Prey Hunt", "with": {"prey-hunt": 1}, "starts": ["b", "d"], "by": 1.428238, "tooltip": 5372, "why": "Charged at once in Prey Hunt: 3 hits of 6528%."},
+    {"skill": 2579, "what": "On cooldown", "on_cooldown": "only", "by": 0.6, "source": "user, 2026-12-28", "why": "Measured by the owner: 60% of its damage is left."}
+   ],
+   "stronger": [
+    {"skill": 2573, "what": "With a Martial Spirit Shard", "by": 1.211664, "source": "user, 2026-12-28", "why": "Its own hits do 1.24 times as much, 6850% x2 and 8883% x2. The Echo Spirit Effect stays the same. A normal rotation always has a shard."},
+    {"skill": 2582, "what": "With a Martial Spirit Shard", "by": 1.205994, "source": "user, 2026-12-28", "why": "Its own hits do 1.3 times as much, 8726% x2. The Echo Spirit Effect stays the same. A normal rotation always has a shard."},
+    {"skill": 2643, "what": "With a Martial Spirit Shard", "by": 1.2, "source": "user, 2026-12-28", "why": "7949% x2. A normal rotation always has a shard."}
+   ]
+  },
+  "striker-succession": {
+   "states": [
+    {"id": "prey-hunt", "name": "Prey Hunt", "seconds": 30, "start": 1, "why": "Flow: Prey Hunt lasts 30 s. A fight starts with it."}
+   ],
+   "gives": [
+    {"state": "prey-hunt", "skills": [2482]}
+   ],
+   "versions": [
+    {"skill": 4042, "what": "Prey Hunt", "with": {"prey-hunt": 1}, "percents": [4214, 4214, 4214, 4214], "tooltip": 4042, "why": "Flow: Prey Hunt lasts 30 s."},
+    {"skill": 5372, "what": "Prey Hunt", "with": {"prey-hunt": 1}, "starts": ["b", "d"], "by": 1.428238, "tooltip": 5372, "why": "Charged at once in Prey Hunt: 3 hits of 6528%."}
+   ],
+   "stronger": [
+    {"skill": 5357, "what": "With a Martial Spirit Shard", "by": 1.211, "source": "user, 2026-12-28", "why": "All 3 hits do 1.211 times as much, 24 466%. A normal rotation always has 3 shards."}
    ]
   },
   "tamer-awakening": {

@@ -78,7 +78,8 @@ nothing built: their figures were right.
 ([decision 0081](decisions/0081-what-a-class-builds-up.md), `proposed`): Kunoichi Succession, Ninja Succession, Musa Succession, Agent Succession but for the pick
 of its rounds (N10), Agent Awakening, Drakania Awakening, Nova Awakening, Seraph, Deadeye,
 Berserker Succession, Woosa Succession but for its storm clouds, Dosa Awakening, Dark Knight Succession, Woosa Awakening,
-Sage Awakening, Wizard Succession, Shai and Maegu Awakening. Witch Succession needs nothing built.
+Sage Awakening, Wizard Succession, Shai, Maegu Awakening, Corsair Awakening but for its secret weapon, Ranger Awakening,
+both Hashashin, both Striker, Maehwa Succession and Wukong. Witch Succession and Guardian Succession need nothing built.
 
 ## Exceptions that hold in one style only
 
@@ -441,7 +442,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/guardian-succ
 
 **Rule** and **simplification**: as [Guardian Awakening](#guardian-awakening): +50% Critical Hit Rate, always on.
 
-**Data to add**: the buff.
+**Data**: the buff is in [`class-passives.json`](../docs/research/damage/class-passives.json).
 
 **At the start**: full. A loop carries it.
 
@@ -1036,16 +1037,16 @@ With the secret weapon (6700) each does 25 or 30% more, but for one time in four
 | what | why it changes little |
 |---|---|
 | The Cap'n and the Trio are a fixed addition to the skill that calls them | each attacks once and leaves |
-| The Duo does 22 152% for each 25 s, whoever calls it | a new call while it fires is taken to add nothing |
+| A call of the Duo counts its first two shots, 4 x 1846 = 7384%, and one within 10 s of the last call counts none | it is called again every 10 s or so: 7384% each time is close to 22 152% in 25 s, and a combo of 10 s does not get the shots of 25 s |
 | The secret weapon is left out or an average: + 0.75 x 25% = 18.75% | it fails one time in four |
 
-**Data**: added 2026-12-28: 3924% to 6682, 6689, 6697, 6703 and 7402, 5264% to 6692, 6698 and 6707, both to 6701. The Duo and the secret weapon are not built.
+**Data**: added 2026-12-28: 3924% to 6682, 6689, 6697, 6703 and 7402, 5264% to 6692, 6698 and 6707, both to 6701. The Duo is built since then: 7384%, its first two shots, for a call, and nothing for a call within 10 s of the one before. The secret weapon is not.
 
 **At the start**: no helper.
 
 **Needs**: N1 for the time of the Duo, N5 for its shots, N7 for the secret weapon, N11.
 
-**Check**: 6703, a Patraca, adds 2 x 1962 = 3924%; 6692 adds 2 x 2632 = 5264%; the Duo 12 x 1846 = 22 152%.
+**Check**: 6703, a Patraca, adds 2 x 1962 = 3924%; 6692 adds 2 x 2632 = 5264%; 6695 adds 4 x 1846 = 7384% for the Duo, all of whose shots are 12 x 1846 = 22 152%.
 
 ## Sage Succession
 
@@ -1264,7 +1265,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/hashashin-awa
 
 **Simplification**: Aal's Breath counts 22 080% when one of the three follows within 10 s, and 9600% (one small twister that stays on the enemy, as the sheet counts) when none does.
 
-**Data to add**: none. The app counts 22 080% for 5598 and 5667.
+**Data**: added 2026-12-28: 9600% for 5598 and 5667, and 12 480% more for the skill that joins the twisters.
 
 **At the start**: no twister.
 
@@ -1349,7 +1350,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/striker-succe
 
 **Simplification**: Prey Hunt is always on. One Crouching Wolf in each pass of less than 30 s keeps it, and combo C has it. This is our answer to question 35, from the files and a player; the owner can confirm it.
 
-**Data to add**: the version of 4042 under Prey Hunt (4214% a hit). The app counts those of 5358 and 5372 already.
+**Data**: added 2026-12-28: the version of 4042 under Prey Hunt (4214% a hit), 5372 charged in every start, and the shards of 5357.
 
 **At the start**: 3 shards and Prey Hunt.
 
@@ -1377,7 +1378,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/striker-awake
 | Shards are always there for the three skills that spend | a player says so of the full combo (S203) |
 | Prey Hunt and Echo Spirit are buffs of a fixed time that their skills renew | combo C has both skills in each pass |
 
-**Data to add**: the shard versions of 2643, 2582 and 2573; the Prey Hunt versions of 3040, 4042 and 3039; the app counts 5372 charged already.
+**Data**: added 2026-12-28: the shard versions of 2643, 2582 and 2573, and the Prey Hunt versions of 3040, 4042, 3039 and 5372. Prey Hunt is not up at the start: 2482 has a start, and a combo can begin with it.
 
 **At the start**: 3 shards.
 
@@ -1399,7 +1400,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/maehwa-succes
 
 **Simplification**: Red Blade is always on: a buff of 30 s that its skills renew (the owner, 2026-12-26). Only the second set of attacks counts. Tiger Blade (150 s) and Blade of Maehwa (180 s) are left out.
 
-**Data to add**: damage and **time** of the second set for the five skills. The time matters as much: 4674 ends about 55 frames sooner.
+**Data**: added 2026-12-28: damage and time of the second set. The time matters as much: 4674 ends about 55 frames sooner.
 
 **At the start**: Red Blade is on: two dashes and S+LMB before the fight (S142, a player).
 

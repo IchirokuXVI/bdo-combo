@@ -17,7 +17,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | what it changes | it grows and attacks, 3092% x2, max 2 hits, when one of 6 skills is used: Wailing Wind, Elven Rage, Nature's Tremble, Wind Blade, Vine Knot, Spirit's Haven |
 | used up or runs out | the skill that makes it grow |
 | when it does not work | the enemy is not where the seed is |
-| what the app does today | half: the app counts 2 hits of the seed, the sheet 4 |
+| what the app does | right: the 4 hits of the seed, 12 368%, count with 1897, as in the sheet |
 | source of each value | tooltip of 1897 |
 
 ## Combos
@@ -85,7 +85,7 @@ players, not tested by us.
 | The long loop starts with Regeneration and has one of the six skills that open the seed right after it | player | S232 |
 | A guide of 2026-10-27 in Korean could not be read: no usable transcript | nothing found | video mqwb47ZEVec |
 
-**In the app**: right, but for uses on cooldown. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+**In the app**: right. Since 2026-12-28 1885, 1860 and 1888 can be used on cooldown, for the share the sheet gives. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
 
 Still missing: the exact share on cooldown of 1860 and 1888.
 

@@ -17,7 +17,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | what it changes | with 3 petals, Prime: Carver, Divider, Decapitation, Red Moon or Blooming starts Red Blade, which counts as holding the Tiger Blade: those skills get their second set of attacks |
 | used up or runs out | runs out; 4687 and 4177 start its time again |
 | when it does not work | Chase makes no petal with the Tiger Blade drawn |
-| what the app does today | not counted: a skill has its plain attacks |
+| what the app does | not counted one by one: with Red Blade always on, nothing asks for them |
 | source of each value | tooltips of 4687, 4177; buff 18634 in group 683; `sub resource(4,2,0)` in the ways in of 4687 |
 
 ### Tiger Blade
@@ -30,7 +30,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | what it changes | the same second set of attacks, Attack Speed +23% |
 | used up or runs out | runs out; 4684 Prime: Red Moon puts it away |
 | when it does not work | - |
-| what the app does today | not counted; skills of 60 s or more are left out at first |
+| what the app does | counted as always on since 2026-12-28: the files are read with the buff up, so 4674, 4682 and 4684 have their Red pieces, damage and times |
 | source of each value | tooltip of 1554 |
 
 ### Prime: Blade of Maehwa
@@ -123,7 +123,7 @@ For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game
 
 The combos of this page scored again with the app of 2026-12-27: A 13.28 s, 41 244 %/s; B 7.97 s, 35 360 %/s; C 9.37 s, 44 814 %/s; Ours 7.62 s, 74 963 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
 
-Missing: the damage of the second set of attacks for each skill, line by line; the sheet has it in its "Red" rows, whose sums are not always a whole number of hits.
+The damage of the second set of attacks is in tooltips of its own, "Red:" and the name of the skill: 2034 Blooming 15 316% x2, 6788 Red Moon 4977% x4 and 7467% x2, 6785 Divider 4017% a hit, 13 at most (read 2026-12-28). Carver and Decapitation do the same numbers as without it.
 
 ## Third look, 2026-12-27
 
@@ -141,7 +141,7 @@ players, not tested by us.
 | Blooming 15 to 12 s, and with LMB after Decapitating Dragon; Blind Slash 8 to 7 s; Crimson Gust 15 to 9 s | official | S231, 2026 |
 | 4677 Carver and 4177 Dragon Bite have a second attack: 16 848 and 11 668%, app 11 230 and 3686% | files | [class-data-figures.md](../class-data-figures.md) |
 
-**In the app**: a combo can be made with the plain skills, which no player uses: lower damage and longer times. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+**In the app**: since 2026-12-28 a combo is made of the skills as they are with Red Blade on: Blooming does 30 632% and is over at frame 29, not 83. The four skills of the sheet can be used on cooldown for 30 to 47%. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
 
 Still missing: the times of the five skills in Red Blade as the app needs them; they are in the client's files, to be read when it is built.
 

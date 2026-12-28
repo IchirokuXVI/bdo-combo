@@ -17,7 +17,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | what it changes | with 2 or more: 2643 Fallout, 2582 Rampaging Predator, 2573 Skull Crusher do more (by 24%, 30% and 20% in the order 2573, 2582, 2643: measured, below). With 3: 3048 Roaring Tiger, 3045 Rock Smash, 2490 Savage Fang, 3047 Sweeping Kick, 3037 Taebaek Kick do more, and 2481 Crouching Wolf gives Attack Speed +20% for 20 s. Each of these also gives Critical Hit Rate +30% for 10 s (2546) |
 | used up or runs out | 1 for each use |
 | when it does not work | too few shards |
-| what the app does today | the plain skill is counted |
+| what the app does | counted as always there since 2026-12-28, on the own hits only: the Echo Spirit Effect gains nothing (measured by the owner) |
 | source of each value | tooltips of 2424, 2546, 2573, 2582, 2643, 2481; `sub resource(4,20,0)` and `(4,30,0)` in the ways in; the +30% from S124 |
 
 ### Prey Hunt
@@ -30,7 +30,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | what it changes | 3040 Wolf's Fang 5381% x2 for 3690% x2, 4042 Wolf's Explosive Fangs 4214% for 3571% a hit, 3039 Rage Hammer 3672% for 3060%, 5372 Heart and Soul is charged at once (6528% x3) |
 | used up or runs out | runs out |
 | when it does not work | fewer than 3 shards |
-| what the app does today | the plain skill is counted |
+| what the app does | a state of 30 s since 2026-12-28, which 2482 gives: 3040, 4042, 3039 and 5372 have their stronger version with it. A combo starts without it |
 | source of each value | tooltips of 2482, 3039, 3040, 4042, 5372; buff 9648 in group 557 |
 
 ### Echo Spirit
@@ -43,7 +43,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | what it changes | more hits on skills with an Echo Spirit Effect: 2582 1226% x5, 2573 1132% x3, 6458 943% x2 |
 | used up or runs out | - |
 | when it does not work | no spirit called |
-| what the app does today | not known |
+| what the app does | its extra hits are counted always, as how long it stays is not known (question 34) |
 | source of each value | tooltip of 2648 |
 
 ## Combos
@@ -132,7 +132,7 @@ players, not tested by us.
 
 **D**, YuskeCodex, S236, 2026-12-20, keys: S + LMB, Shift + LMB, Shift + F, S + F, F, S + RMB, W + F, F, Shift + RMB, SPACE, S + LMB + RMB, LMB, S + F.
 
-**In the app**: a combo can be made; the shard and Prey Hunt versions are not counted. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+**In the app**: the shard and Prey Hunt versions count since 2026-12-28, and 2579 can be used on cooldown for 60%. 2481 has no start in our data, so the generator has no Crouching Wolf that becomes 2482 by itself. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
 
 How much a shard adds is measured (below).
 

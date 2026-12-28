@@ -17,7 +17,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | what it changes | Critical Hit Rate +5% for each stack on the enemy; her own +1 (one-handed) or +2 (two-handed) for each hit, 20 s |
 | used up or runs out | runs out |
 | when it does not work | the skill is on cooldown |
-| what the app does today | not counted, but with a high critical rate it changes little |
+| what the app does | counted as in the Awakening: 5% for each stack, 50% at most, from [`class-passives.json`](../damage/class-passives.json) |
 | source of each value | tooltips of 5053 and 5227; buffs 18837 to 18844 and more in group 696 |
 
 ## Combos

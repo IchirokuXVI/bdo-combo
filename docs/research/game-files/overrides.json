@@ -4,6 +4,24 @@
   "patch": "live as of 2026-12-24, client 3554",
   "overrides": [
     {
+      "spec": "maehwa-succession", "skill": 4674, "kind": "set", "field": "damage",
+      "was": [[6810, 1], [7208, 2]], "value": [[6810, 1], [7208, 2], [15316, 2]],
+      "why": "Red Blade is counted as always on. Its version, Red: Blooming, does 15316% x2.",
+      "source": "user, 2026-12-26", "client": 3561
+    },
+    {
+      "spec": "maehwa-succession", "skill": 4684, "kind": "set", "field": "damage",
+      "was": [[3317, 2], [3317, 2], [3317, 4], [3317, 2]], "value": [[3317, 2], [4977, 4], [7467, 2]],
+      "why": "Red Blade is counted as always on. Its version, Red: Red Moon, does 4977% x4 and 7467% x2.",
+      "source": "user, 2026-12-26", "client": 3561
+    },
+    {
+      "spec": "maehwa-succession", "skill": 4682, "kind": "set", "field": "damage",
+      "was": [[2015, 2], [2687, 2]], "value": [[2015, 2], [2687, 2], [4017, 13]],
+      "why": "Red Blade is counted as always on. Its version, Red: Divider, does 4017% a hit, at most 13.",
+      "source": "user, 2026-12-26", "client": 3561
+    },
+    {
       "spec": "hashashin-succession", "skill": 7152, "kind": "ignore",
       "was": { "damage": [[100.0, 2]], "cooldown": 13.0 }, "use": 5493,
       "why": "This skill is still present in the game files but it cannot be used anymore.",
