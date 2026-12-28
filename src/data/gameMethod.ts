@@ -11,7 +11,8 @@ import {
   type SourceEffect,
   type Use,
 } from './dpsMethod.ts'
-import { additionsOf, landedOf, strengthOf } from './classMechanics.ts'
+import { additionsOf, CLASS_MECHANICS, landedOf, strengthOf, type ClassMechanics } from './classMechanics.ts'
+import { conditionalOf, holdsWith, isConditional, statesOf, versionOf } from './classStates.ts'
 import { givesText } from './format.ts'
 import type {
   GameCut,
@@ -235,6 +236,7 @@ const wayOut = (cuts: GameCuts | undefined): GameCut | undefined =>
 export function gameSource(file: GameSkillsFile): MethodSource {
   const skills = file.skills
   const folder = specFolder(file)
+  const mechanics: ClassMechanics | undefined = CLASS_MECHANICS[folder]
   // 0060, point 6: the class's always-on attack and casting speed adds to
   // the 20% of the level, for every time of this source.
   const passives = passivesOf(folder)
@@ -376,6 +378,43 @@ export function gameSource(file: GameSkillsFile): MethodSource {
         .map(({ percent, hits }) => percent * landedOf(hits, landed, of)),
     )
 
+  /** The skills whose damage depends on what the class has built up (decision 0081). */
+  const changed = new Set(
+    [
+      ...(mechanics?.versions ?? []),
+      ...(mechanics?.added ?? []).filter(isConditional),
+    ].map(({ skill }) => String(skill)),
+  )
+  /**
+   * A use's damage with this up. `own`: the skill's own hits as they usually are; `attacks`: which of
+   * them have landed, by place, of how many; `more`: what is always added.
+   */
+  const partsWith = (
+    number: string,
+    start: string | undefined,
+    { own, landed, damages, more }: { own: number; landed: number; damages: readonly number[]; more: number },
+    up: ReadonlySet<string>,
+  ) => {
+    const holds = holdsWith(mechanics!.states ?? [], up)
+    const usual = (skills[number].crit ?? 0) / 100
+    const version = versionOf(mechanics!, number, holds)
+    const { percents, by = 1, no_crit: never } = version ?? {}
+    // A start with fewer attacks than the version has the last ones.
+    const skipped = percents ? percents.length - damages.length : 0
+    const base = percents
+      ? sum(damages.slice(0, landed).map((damage, n) => percents[n + skipped] ?? damage))
+      : own * by
+    return [
+      { base: base + more, crit: never ? -Infinity : (version?.crit ?? usual) },
+      ...conditionalOf(mechanics!, number, holds)
+        .filter(({ starts }) => !starts || start === undefined || starts.includes(start))
+        .map(({ percent, hits, crit = usual }) => ({
+          base: percent * landedOf(hits, landed, damages.length),
+          crit,
+        })),
+    ]
+  }
+
   /** Every way out into a skill, once for each number of hits. */
   const waysOut = (number: string, line: Played, cuts: GameCuts): readonly GameCut[] => {
     const usual = wayOut(cuts)
@@ -417,11 +456,15 @@ export function gameSource(file: GameSkillsFile): MethodSource {
           ? line.together
           : sum(landed.map(({ damage }) => damage))) +
         sum(added.map(({ damage }) => damage))
-    const base =
-      own * strengthOf(folder, number) +
-      (byTooltip(skill)
-        ? addedBy(number, line.start, whole ? 1 : 0, 1)
-        : addedBy(number, line.start, landed.length, line.hits.length))
+    const strong = own * strengthOf(folder, number)
+    const more = byTooltip(skill)
+      ? addedBy(number, line.start, whole ? 1 : 0, 1)
+      : addedBy(number, line.start, landed.length, line.hits.length)
+    const base = strong + more
+    // One whose pieces do not say when its hits land has them all at once.
+    const attacks = byTooltip(skill)
+      ? { landed: whole ? 1 : 0, damages: [strong] }
+      : { landed: landed.length, damages: line.hits.map(({ damage }) => damage) }
     const first = firstOf(landed[0], added[0])
     const given = new Set(landed.flatMap(({ buffs }) => buffs))
     const applies = buffEffects(number).flatMap((effect, place) =>
@@ -430,6 +473,9 @@ export function gameSource(file: GameSkillsFile): MethodSource {
     return {
       frames: (attackSpeed) => Math.max(least, routeTime(line.route.pieces, attackSpeed, cut)),
       base,
+      ...(changed.has(number) && {
+        under: (up) => partsWith(number, line.start, { own: strong, more, ...attacks }, up),
+      }),
       applies: [...new Set(applies)],
       // 0070, point 1: where the pieces do not say when the attacks land, with the use when it counts their damage.
       firstHit: byTooltip(skill)
@@ -522,6 +568,7 @@ export function gameSource(file: GameSkillsFile): MethodSource {
           : routeInto(number, from, next)?.route.cuts[next]?.behind,
       ),
     usableOnCooldown: (number) => skills[number]?.usable_on_cooldown ?? false,
+    states: (classBuff) => statesOf(mechanics, classBuff),
     leftOut: (number, style) => skills[number]?.not_in?.includes(style) ?? false,
     before: (number, from, next, hits) => {
       const line = routeInto(number, from, next, hits)

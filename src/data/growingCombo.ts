@@ -4,6 +4,7 @@
 // of `rulesOf` (dpsMethod.ts), so both give the same start, damage and
 // duration. It is one pass from a cold start; `again` ends it as a loop's does.
 import type { BuildStep, Sequence } from './comboBuilder.ts'
+import { ON_COOLDOWN } from './classStates.ts'
 import {
   effectsOf,
   rulesOf,
@@ -114,6 +115,13 @@ export type Grower = {
    * skills it can be followed by with every hit it can land, and its damage by then.
    */
   soonest: (combo: Grown) => { time: number; damage: number }
+  /**
+   * What the class has built up when the combo is ready for another skill, as the damage it will add
+   * once it is used up, so that a combo is not dropped before that (decision 0081). 0 for most classes.
+   */
+  held: (combo: Grown) => number
+  /** The states up when its last skill began, as a text: two combos that differ in it are not the same. */
+  states: (combo: Grown) => string
   inHitPoints: (percent: number | undefined) => number | undefined
 }
 
@@ -179,6 +187,8 @@ function remembering(source: MethodSource): MethodSource {
   }
 }
 
+const NONE: ReadonlyMap<string, number> = new Map()
+
 /** A combo made by `add`. `lastUse` and what a loop needs are made when they are asked for: most combos of a search are dropped before. */
 class Added implements Grown {
   readonly parent: Grown['parent']
@@ -201,6 +211,10 @@ class Added implements Grown {
   private readonly cooldown: number | undefined
   /** The name its cooldown is kept under. */
   private readonly key: string
+  /** It is used on cooldown, which it does not start again. */
+  private readonly again: boolean
+  /** It never holds up the next pass of a loop, as it can be used on cooldown for as much. */
+  private readonly free: boolean
   private uses: Map<string, number> | undefined
   private firsts: ReadonlyMap<string, number> | undefined
   private pass: number | undefined
@@ -209,7 +223,11 @@ class Added implements Grown {
     key: string,
     cooldown: number | undefined,
     of: Omit<Grown, 'lastUse' | 'firstUse' | 'first' | 'ready'>,
+    again: boolean,
+    free: boolean,
   ) {
+    this.again = again
+    this.free = free
     this.key = key
     this.cooldown = cooldown
     this.uses = undefined
@@ -234,23 +252,27 @@ class Added implements Grown {
   }
 
   get lastUse(): ReadonlyMap<string, number> {
+    if (this.again && this.parent) return this.parent.lastUse
     return (this.uses ??= new Map(this.parent?.lastUse).set(this.key, this.start))
   }
 
   get firstUse(): ReadonlyMap<string, number> {
     const before = this.parent?.firstUse
+    if (this.free) return before ?? NONE
     return (this.firsts ??= before?.has(this.key)
       ? before
       : new Map(before).set(this.key, this.start))
   }
 
   get ready(): number {
+    if (this.again) return this.parent?.ready ?? 0
+    const first = this.parent?.firstUse.get(this.key)
     // Only the skill used last can move it: its last use is later than before.
     return (this.pass ??= Math.max(
       this.parent?.ready ?? 0,
-      this.cooldown === undefined
+      this.cooldown === undefined || (this.free && first === undefined)
         ? 0
-        : this.start + this.cooldown - (this.parent?.firstUse.get(this.key) ?? this.start),
+        : this.start + this.cooldown - (first ?? this.start),
     ))
   }
 }
@@ -273,15 +295,46 @@ export function growerOf(
   const source = remembering(data.source)
   const effects = effectsOf(source, skills, options)
   const rules = rulesOf({ ...data, source }, options, effects)
+  // What one of each state is worth: the most that a skill gains by using it up, shared out over all it takes.
+  const worth = new Map<string, number>()
+  for (const { skill, takes, up } of rules.states?.spends ?? []) {
+    const use = source.atEnd(skill, undefined)
+    if (!use) continue
+    const gain = rules.damageOf(skill, use, up) - rules.damageOf(skill, use, new Set())
+    const amount = Object.values(takes).reduce((sum, one) => sum + one, 0)
+    for (const id of Object.keys(takes)) worth.set(id, Math.max(worth.get(id) ?? 0, gain / amount))
+  }
+
   /** What is up, once for each set of buffs, with what it gives: most combos of a search share it. */
-  type Up = { up: ReadonlySet<string>; speed: number; damages: Map<Use, number> }
+  type Up = {
+    up: ReadonlySet<string>
+    speed: number
+    damages: Map<Use, number>
+    /** As the functions `held` and `states` of a combo with it. */
+    held: number
+    states: string
+  }
   const ups = new Map<string, Up>()
+  /** The same by the set itself, which most ask with again. */
+  const bySet = new WeakMap<ReadonlySet<string>, Up>()
   const upOf = (up: ReadonlySet<string>): Up => {
+    let made = bySet.get(up)
+    if (!made) bySet.set(up, (made = madeOf(up)))
+    return made
+  }
+  const madeOf = (up: ReadonlySet<string>): Up => {
     let key = ''
     for (const code of up) key += `${code} `
     const known = ups.get(key)
     if (known) return known
-    const made = { up, speed: rules.speedOf(up), damages: new Map<Use, number>() }
+    const levels = rules.states?.held(up) ?? []
+    const made: Up = {
+      up,
+      speed: rules.speedOf(up),
+      damages: new Map(),
+      held: levels.reduce((sum, { id, level }) => sum + level * (worth.get(id) ?? 0), 0),
+      states: levels.map(({ id, level }) => `${id}:${level}`).join(' '),
+    }
     ups.set(key, made)
     return made
   }
@@ -300,7 +353,9 @@ export function growerOf(
       .leaves(skill, from, next, own)
       .filter(
         (hits) =>
-          hits > 0 || source.before(skill, from, next, 0)?.applies.some((code) => counted.has(code)),
+          hits > 0 ||
+          rules.states?.givesUnhit(skill) ||
+          source.before(skill, from, next, 0)?.applies.some((code) => counted.has(code)),
       ),
   )
 
@@ -338,11 +393,33 @@ export function growerOf(
   /** Before the first skill: what the user set as up already. */
   const atStart = (): After => {
     const started = new Map<string, number>()
+    rules.states?.begin(started)
     for (const effect of effects) {
       const left = options.effectsUp?.[effect.code]
       if (left !== undefined && left > 0) started.set(effect.code, left - effect.seconds)
     }
     return { started, ups: new Map() }
+  }
+
+  /** What `After` leaves once a wait has ended some of it. */
+  const waits = new WeakMap<After, After>()
+  const waitedOf = (after: After): After => {
+    if (!rules.states) return after
+    let known = waits.get(after)
+    if (!known) {
+      const started = new Map(after.started)
+      rules.states.wait(started)
+      waits.set(after, (known = { started, ups: new Map() }))
+    }
+    return known
+  }
+  /** What is up at `start`, after the use before it, and a wait or none. */
+  const upAfter = (combo: Grown | undefined, use: Use | undefined, start: number, waited: boolean) => {
+    const plain = combo && use ? afterOf(combo, use) : atStart()
+    const after = waited ? waitedOf(plain) : plain
+    let then = after.ups.get(start)
+    if (!then) after.ups.set(start, (then = upOf(rules.upAt(after.started, start))))
+    return { ...then, started: after.started }
   }
 
   const add: Grower['add'] = (combo, skill, wait = false, left) => {
@@ -353,14 +430,16 @@ export function growerOf(
       from: combo.from,
       hits: left,
     }
-    const next = rules.follow(combo?.lastUse ?? new Map(), prev, { skill, wait })
+    const next = rules.follow(combo?.lastUse ?? new Map(), prev, { skill, wait }, undefined, (use, start, waited) =>
+      upAfter(combo, use, start, waited).up,
+    )
     if ('broken' in next) return undefined
     const { use, start, from } = next
-    const { started, ups: known } = combo && use ? afterOf(combo, use) : atStart()
     const before = combo && use ? combo.before + damageOf(combo.skill, use, combo.up) : 0
-    let then = known.get(start)
-    if (!then) known.set(start, (then = upOf(rules.upAt(started, start))))
-    const { up, speed } = then
+    const { started, up: plainly, speed } = upAfter(combo, use, start, next.wait > EPSILON)
+    const again = next.again === true
+    const up = again ? upOf(new Set([...plainly, ON_COOLDOWN])).up : plainly
+    const free = again || rules.states?.onCooldown(skill, up) === 'either'
     const counts = combo && !wait && next.wait === 0 && (source.base(skill) ?? 0) > 0 && !repeats(combo, skill)
     const link = counts ? source.link(combo.skill, combo.from, skill, left) : undefined
     const last = source.atEnd(skill, from)
@@ -383,7 +462,7 @@ export function growerOf(
         duration: start + rules.toSeconds(last, speed),
         damage: before + damageOf(skill, last, up),
       },
-    })
+    }, again, free)
   }
 
   const again: Grower['again'] = (combo, wait, left) => {
@@ -440,6 +519,13 @@ export function growerOf(
   return {
     add,
     again,
+    held: (combo) => {
+      if (worth.size === 0) return 0
+      const way = wayOf(combo)
+      if (!way) return 0
+      return upAfter(combo, way, combo.start + rules.toSeconds(way, combo.speed), false).held
+    },
+    states: ({ up }) => (rules.states ? upOf(up).states : ''),
     sound,
     soundAgain,
     leaves: (combo, skill, own) => leaves(combo.skill, combo.from, skill, own),

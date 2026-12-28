@@ -46,8 +46,8 @@ export type SiteRow = {
 }
 
 /** What a class's mechanic adds that only a class sheet gives: the folder and skill of each. */
-const MECHANICS = Object.entries(CLASS_MECHANICS).flatMap(([spec, { added = [], stronger = [] }]) =>
-  [...new Set([...stronger, ...added].filter(({ source }) => source).map(({ skill }) => skill))].map(
+const MECHANICS = Object.entries(CLASS_MECHANICS).flatMap(([spec, { added = [], stronger = [], versions = [] }]) =>
+  [...new Set([...stronger, ...added, ...versions].filter(({ source }) => source).map(({ skill }) => skill))].map(
     (skill) => ({ spec, skill }),
   ),
 )

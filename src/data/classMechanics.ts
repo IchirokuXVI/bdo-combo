@@ -14,8 +14,70 @@ type Sourced = {
   source?: string
 }
 
+/**
+ * What must be up for a version, an addition or a gift to count (decision 0081). All left out: always,
+ * off cooldown.
+ */
+export type Asks = {
+  /** States, each with the least there must be of it. */
+  with?: Readonly<Record<string, number>>
+  /** States of which none may be up. */
+  without?: readonly string[]
+  /** `only`: when the skill is used on cooldown. `either`: then too. Left out: only off cooldown. */
+  on_cooldown?: 'no' | 'only' | 'either'
+}
+
+/** What a class builds up: a mark, a counter, or something with a time. */
+export type StateData = {
+  id: string
+  /** For a user to read: "Ghost". */
+  name: string
+  why: string
+  /** How long it lasts from the last time it was given. Left out: it never runs out. */
+  seconds?: number
+  /** The most there can be of it. Left out: 1. */
+  most?: number
+  /** How much there is at the first step of a combo. Left out: none. */
+  start?: number
+  /** It is up while the class buff is, and only then. */
+  class_buff?: boolean
+  /** A wait ends it. */
+  wait_ends?: boolean
+}
+
+/** Skills that give a state, when they are used or once a hit has landed. */
+export type GiveData = Asks & {
+  state: string
+  skills: readonly number[]
+  /** Left out: 1. */
+  amount?: number
+  /** Left out: when it is used. */
+  on?: 'hit'
+}
+
+/** Other damage of a skill's own hits while something is up. The first of a skill that fits counts. */
+export type Version = Sourced &
+  Asks & {
+    /** The damage of each attack, in playing order. A start with fewer attacks has the last ones. */
+    percents?: readonly number[]
+    /** Or: how many times as much each does. */
+    by?: number
+    /** The skill's own critical hit bonus in it, 0 to 1. Left out: the usual one. */
+    crit?: number
+    /** It never lands a critical hit. */
+    no_crit?: boolean
+    /** What it uses up once a hit has landed. */
+    takes?: Readonly<Record<string, number>>
+    /** The skill whose tooltip gives `percents`. */
+    tooltip?: number
+  }
+
 /** Hits that land together with the skill's own. */
-export type Addition = Sourced & {
+export type Addition = Sourced & Asks & {
+  /** What they use up. */
+  takes?: Readonly<Record<string, number>>
+  /** Their own critical hit bonus, 0 to 1. Left out: the skill's. */
+  crit?: number
   /** The damage of one of them, final. */
   percent: number
   hits: number
@@ -31,14 +93,19 @@ export type Stronger = Sourced & { by: number }
 export type ClassMechanics = {
   added?: readonly Addition[]
   stronger?: readonly Stronger[]
+  states?: readonly StateData[]
+  gives?: readonly GiveData[]
+  versions?: readonly Version[]
 }
 
 // docs/research/damage/class-mechanics.json
 export const CLASS_MECHANICS = mechanicsFile.specs as Readonly<Record<string, ClassMechanics>>
 
-/** What is added to one use of a skill of this class and spec. */
+/** What is always added to one use of a skill of this class and spec. */
 export function additionsOf(folder: string, skill: string): readonly Addition[] {
-  return (CLASS_MECHANICS[folder]?.added ?? []).filter((one) => String(one.skill) === skill)
+  return (CLASS_MECHANICS[folder]?.added ?? []).filter(
+    (one) => String(one.skill) === skill && !one.with && !one.without && !one.on_cooldown,
+  )
 }
 
 /** The stronger version of the skill's own hits that counts, if it has one. */

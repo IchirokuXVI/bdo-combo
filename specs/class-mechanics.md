@@ -74,6 +74,9 @@ Sorceress Succession's shard, and the Shadow Effect of Wukong's 9608. Dark Knigh
 Scholar, Archer, Ninja Awakening, Warrior Succession, Maehwa Awakening, Wizard Awakening and Ranger Succession need
 nothing built: their figures were right.
 
+**Built** on 2026-12-28 with states and versions
+([decision 0081](decisions/0081-what-a-class-builds-up.md), `proposed`): Kunoichi Succession.
+
 ## Exceptions that hold in one style only
 
 A style ([decision 0064](decisions/0064-suggestions-and-the-combo-generator.md), point 4) works the
@@ -96,7 +99,7 @@ Dosa Succession alone.
 
 | no. | need | asked for by | expected |
 |---|---|---|---|
-| N1 | something with a time: a mark on the enemy, a buff, or a helper on the ground. A use off cooldown, a hit, or either gives it | Kunoichi S, Musa S, Woosa S, Dosa A, Dark Knight S, Woosa A, Hashashin A, Corsair A, Hashashin S | |
+| N1 | **built** ([decision 0081](decisions/0081-what-a-class-builds-up.md), as N2, N3, N4, N7, N11 and N12): something with a time: a mark on the enemy, a buff, or a helper on the ground. A use off cooldown, a hit, or either gives it | Kunoichi S, Musa S, Woosa S, Dosa A, Dark Knight S, Woosa A, Hashashin A, Corsair A, Hashashin S | |
 | N2 | a skill that asks for a mark, for several, or for enough of a counter (N3): it does other damage, may take another time, or sets off an attack of its own, and it uses up what it asked for | Kunoichi S, Woosa S, Dosa A, Dark Knight S, Witch S, Hashashin A, Drakania S, Mystic S, Hashashin S | |
 | N3 | a counter or a level that skills and hits raise: how much each gives, the most it holds, how much a skill takes, and, where it fades, the time of each level and what it falls to | Dosa S, Drakania S, Mystic S | |
 | N4 | a use on cooldown, with its own damage: free, or only with a mark. It does not start the cooldown again. A skill whose damage on cooldown is not known is not offered | Kunoichi S, only for the release of 4664, Ninja S, Musa S, Witch S, Sage A, Shai, Agent S, Ranger A, Maehwa S | |
@@ -129,9 +132,8 @@ and a start, each counted once for each spec that has it (`computed` with a one-
 over the 58 files, 2026-12-27). Two of the 12 that differ are Prime: Blooming and Prime:
 Gale of Musa, which need Serene Mind on cooldown. The damage on cooldown is not in the table.
 
-**N12, today.** Of two combos with the same skills in another order and the same last skill,
-the search keeps only the better one (the `key` in `src/data/comboSearch.ts`). With marks the
-order decides what is still up, so the state must be part of that key.
+**N12.** Of two combos with the same skills in another order and the same last skill, the search
+keeps only the better one, unless what is built up differs (the `key` in `src/data/comboSearch.ts`).
 
 ## Kunoichi Succession
 
