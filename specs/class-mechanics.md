@@ -4,8 +4,7 @@ Status: draft. Each class below says whether the owner has accepted it.
 Last updated: 2026-12-27
 
 What each class and spec builds up, uses or switches, and how that counts in a combo
-([decision 0065](decisions/0065-class-mechanics-in-a-combo.md)). Nothing here is built
-yet. What was found, with its sources, is on the page of each spec,
+([decision 0065](decisions/0065-class-mechanics-in-a-combo.md)). What is built is said below. What was found, with its sources, is on the page of each spec,
 `docs/research/<class-spec>/mechanics.md`; the figures follow [dps-method.md](dps-method.md).
 
 | Rule for every class | |
@@ -67,6 +66,13 @@ yet. What was found, with its sources, is on the page of each spec,
 | [Striker Awakening](#striker-awakening) | Martial Spirit Shards, Prey Hunt, Echo Spirit | draft, 2026-12-27 |
 | [Maehwa Succession](#maehwa-succession) | Red Petals and Red Blade, Tiger Blade | draft, 2026-12-27 |
 | [Ranger Succession](#ranger-succession) | Spirit Arrows | draft, 2026-12-27 |
+
+**Built** on 2026-12-28 with the values of [`class-mechanics.json`](../docs/research/damage/class-mechanics.json)
+([decision 0080](decisions/0080-a-file-for-what-a-class-adds.md), `proposed`): all of Warrior, Mystic, Nova Succession,
+Tamer Awakening's Heuklang, Corsair Awakening's Cap'n and Trio, Woosa Awakening's flowers of 7692,
+Sorceress Succession's shard, and the Shadow Effect of Wukong's 9608. Dark Knight Awakening, Berserker Awakening,
+Scholar, Archer, Ninja Awakening, Warrior Succession, Maehwa Awakening, Wizard Awakening and Ranger Succession need
+nothing built: their figures were right.
 
 ## Exceptions that hold in one style only
 
@@ -630,7 +636,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/woosa-awakeni
 | a flower goes off at once | with a pack around it does; the delay moves damage by a second or two, not away |
 | the waiting time and a most number of flowers are left out | they matter only for flowers planted before the fight |
 
-**Data to add**: all 6 hits of 7690's flower (the app has 1); the flowers of 7692; the second use of 7687.
+**Data**: 7690 counts all 6 hits of its flower, and the flowers of 7692 were added on 2026-12-28. **To add**: the second use of 7687.
 
 **At the start**: no flowers. Flowers planted before the pull are worth much (rows 10 and 13 of the sheet), but only once: leave them out of a loop.
 
@@ -766,7 +772,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/sorceress-suc
 | A normal rotation always has a shard, so 4568, 4595 and 4604 count their strong version always | 4568 pays for itself, and at least 8 skills of the rotation give fragments (S194) |
 | 1356 and the absorptions are left out | they spend what the strong versions need |
 
-**Data to add**: the strong lines of 4568, 4595, 4603, 4604 and 4840.
+**Data**: added 2026-12-28 for 4568, 4595, 4604 (played as 1500) and 4840 (played as 94), x1.4 by the sheet, and one hit more for 4604. How much more 4603 (played as 2883) does with a shard is not known, so it counts plain.
 
 **At the start**: 4 shards, by Dark Trade before the fight (S194, a player).
 
@@ -1025,7 +1031,7 @@ With the secret weapon (6700) each does 25 or 30% more, but for one time in four
 | The Duo does 22 152% for each 25 s, whoever calls it | a new call while it fires is taken to add nothing |
 | The secret weapon is left out or an average: + 0.75 x 25% = 18.75% | it fails one time in four |
 
-**Data to add**: 3924% to each Patraca skill, 5264% to each caller of the Trio.
+**Data**: added 2026-12-28: 3924% to 6682, 6689, 6697, 6703 and 7402, 5264% to 6692, 6698 and 6707, both to 6701. The Duo and the secret weapon are not built.
 
 **At the start**: no helper.
 
@@ -1095,7 +1101,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/tamer-awakeni
 | Echo is always ready after its cooldown, and the Dragon is on | it is not used up, and all beasts do the same total: 16 150 or 16 152% |
 | Heuklang is always out and near: his hits are a fixed addition to each skill | 1 hour, and a fight stays in one place |
 
-**Data to add**: for each skill its number of Heuklang hits x 933%.
+**Data**: added 2026-12-28, by the tooltip of each: 1916 2, 1921 5, 1926 3 (the Dragon), 1935 10, 2924 8, 2928 7, 2929 11, 2930 2.
 
 **At the start**: the Dragon and Heuklang.
 
@@ -1111,18 +1117,21 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/nova-successi
 
 | | |
 |---|---|
-| Thornwood Guards | two, called by 5988, 30 s, longer with each order. 13 skills give an order: both guards attack, 774% a hit each |
-| Axian | called by 5996, 1 hour: attacks with 9 of those skills, 868% a hit, 3 hits by the sheet |
+| Thornwood Guards | two, called by 5988, 30 s, longer with each order. A skill that gives an order makes both guards attack, 774% a hit each |
+| Hits of each guard, by the tooltip | 5970 1; 5967, 5969 2; 5958, 5964, 5999 3; 5859, 5975 4; 5974 6. 5758 has 2 of both together by the sheet, out of two of its three starts |
+| Axian | called by 5996, 1 hour: attacks with nine skills, 868% a hit, 3 hits by the sheet. Seven of them can be used in a combo: 5958, 5964, 5967, 5969, 5970, 5999, 5859. In the files 5958, 5964, 5967 and 5969 order him only from some of their starts |
 
 **Simplification**: both are always out. Their damage is a fixed addition to each skill that gives an order, so nothing is tracked.
 
-**Data to add**: for each of the 13 skills, 1548% for each order (up to 9288% for three of them, by the sheet), and 2604% for Axian on nine of them.
+**Data**: added 2026-12-28. The sheet has other numbers of guard hits: 12 for 5967 and 5859, 6 for 5974 and 5964, 5 for
+5999, 3 for 5958, 2 for 5970. The tooltip comes first ([decision 0076](decisions/0076-figures-only-a-class-sheet-has.md),
+point 3); a test in the game settles it. Not counted: Damage Reduction -20 for 10 s on the hits of both.
 
 **At the start**: guards and Axian are out.
 
 **Needs**: N11.
 
-**Check**: a skill with one order gains 2 x 774 = 1548%, and 3 x 868 = 2604% from Axian if it is one of his nine.
+**Check**: 5970 with one hit of each guard gains 2 x 774 = 1548%, and 3 x 868 = 2604% from Axian. 5967 has 2 x 5034 + 2 x 9975 = 30 018% of its own, 4 x 774 = 3096% from the guards and 2604% from Axian: 35 718%.
 
 ## Tamer Succession
 
@@ -1132,7 +1141,11 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/tamer-success
 
 **Simplification**: always out and near: a fixed addition to each skill.
 
-**Data to add**: his hits for each skill. The second attack of 4494 alone, 13 420% of 19 520%, as a way to use it.
+**Not built.** With all the hits of each tooltip the generator made combos of Bolt Wave, 3 hits of him at each press, and the
+best one gained 28% (`computed`, 2026-12-28). The sheet has him at 4.3% of a combo and says that his attacks cut each other
+short, so that is far too much. Until a test says how many land, he is left out: 4 to 5% too little.
+
+**Data to add**: his hits for each skill, once it is known how many land. The second attack of 4494 alone, 13 420% of 19 520%, as a way to use it.
 
 **At the start**: Heuklang is out.
 
@@ -1161,7 +1174,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/mystic-awaken
 | 2802 and 2790 always count with their shard | combo A spends 2 or 3 shards a pass and earns more than 22 pieces, with 2806 giving 30 more every 40 s |
 | the four skills that ask for 3 count plain, until question 45 is answered | they are pre-awakening skills, few in a combo |
 
-**Data to add**: the second line of 2802 and the third of 2790; a time for 2672.
+**Data**: the lines of 2802 and 2790 were added on 2026-12-28. 2672 does no damage and has no time, so it is no step.
 
 **At the start**: 3 shards.
 
@@ -1282,7 +1295,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/wukong-ascens
 
 **Simplification**: Fighting Buddha is always on: with a C now and then it never ends (the owner, 2026-12-26). The empowered version is the only one that counts.
 
-**Data to add**: the 4 hits of 3087% of the empowered 9608, which the app leaves out (it counts 26 380% of 38 728%); the final versions in the list of skills in place of rank III. The app already counts the empowered versions of 9544 and 9608.
+**Data**: the 4 hits of 3087% of the empowered 9608 were added on 2026-12-28 (38 728%). **To add**: the final versions in the list of skills in place of rank III. The app already counts the empowered versions of 9544 and 9608.
 
 **At the start**: full Do energy.
 

@@ -2,9 +2,10 @@
 // game-skills.json of its class and spec (app-screens.md, "Skills"). The
 // frames are those of `gameTimes.ts`, 60 a second, rounded; the damage of an
 // attack is the DPS method's (`gameMethod.ts`). No component works any of it out.
+import { additionsOf, strongerOf, type Addition, type Stronger } from './classMechanics.ts'
 import { givesText } from './format.ts'
 import { attackDamages, filesDamage, hitsKnown, lacksLine, type FilesDamage } from './gameMethod.ts'
-import { landingHits } from './gameSkills.ts'
+import { landingHits, specFolder } from './gameSkills.ts'
 import type {
   GameBuff,
   GameChange,
@@ -48,19 +49,29 @@ function addedToFigures(skill: GameSkill) {
     .reduce((best, hits) => (damageOf(hits) > damageOf(best) ? hits : best), [])
 }
 
+/** What the mechanic of its class makes of a skill (decision 0080). */
+type Mechanic = { stronger?: Stronger; added: readonly Addition[] }
+const mechanicOf = (file: GameSkillsFile, no: string): Mechanic => ({
+  stronger: strongerOf(specFolder(file), no),
+  added: additionsOf(specFolder(file), no),
+})
+
 /**
  * The damage and the number of all hits of a skill: the tooltip's, or the
- * files' when they give more hits, and those a Succession passive adds.
+ * files' when they give more hits, those a Succession passive adds, and
+ * what its class adds.
  */
-function allHits(skill: GameSkill): { damage: number; hits: number } {
+function allHits(skill: GameSkill, mechanic: Mechanic): { damage: number; hits: number } {
   const { damage, hits } = filesDamage(skill) ?? {
     damage: totalDamage(skill.damage),
     hits: totalHits(skill.damage),
   }
   const added = addedToFigures(skill)
   return {
-    damage: added.reduce((sum, hit) => sum + hit.damage, damage),
-    hits: hits + added.length,
+    damage:
+      added.reduce((sum, hit) => sum + hit.damage, damage) * (mechanic.stronger?.by ?? 1) +
+      mechanic.added.reduce((sum, { percent: each, hits: count }) => sum + each * count, 0),
+    hits: mechanic.added.reduce((sum, one) => sum + one.hits, hits + added.length),
   }
 }
 
@@ -109,7 +120,7 @@ export function skillRows(
     ...Object.entries(file.skills).map(([no, skill]) => ({
       no,
       name: nameOf(skill, no),
-      line: `${skill.damage.length > 0 ? percent(allHits(skill).damage) : 'No damage'}, ${cooldownText(skill.cooldown)}`,
+      line: `${skill.damage.length > 0 ? percent(allHits(skill, mechanicOf(file, no)).damage) : 'No damage'}, ${cooldownText(skill.cooldown)}`,
       mark: skill.changed ? ('Changed' as const) : undefined,
       damaged: skill.damage.length > 0,
     })),
@@ -144,13 +155,15 @@ const pvpShare = (tooltip: readonly string[]) =>
 
 const NO_VALUE = 'no value'
 
-function figures(skill: GameSkill): Figure[] {
+function figures(skill: GameSkill, mechanic: Mechanic): Figure[] {
   const read = (field: string, text: (value: never) => string) => {
     const change = skill.changed?.find((one) => one.field === field)
     if (!change) return undefined
     return change.game === null ? NO_VALUE : text(change.game as never)
   }
-  const { damage, hits } = allHits(skill)
+  const { damage, hits } = allHits(skill, mechanic)
+  const without = allHits(skill, { added: [] })
+  const more = mechanic.stronger !== undefined || mechanic.added.length > 0
   // Without what only a class sheet gives.
   const sheet = (of: (lines: readonly GameDamage[]) => number) =>
     (skill.sheet ?? []).reduce((sum, one) => sum + of(one.damage) - of(one.game), 0)
@@ -162,14 +175,14 @@ function figures(skill: GameSkill): Figure[] {
       main: true,
       read:
         read('damage', (lines: readonly GameDamage[]) => percent(totalDamage(lines))) ??
-        (skill.sheet && percent(damage - sheet(totalDamage))),
+        (skill.sheet || more ? percent(without.damage - sheet(totalDamage)) : undefined),
     },
     hits > 0 && {
       label: 'Hits',
       value: String(hits),
       read:
         read('damage', (lines: readonly GameDamage[]) => String(totalHits(lines))) ??
-        (skill.sheet && String(hits - sheet(totalHits))),
+        (skill.sheet || mechanic.added.length > 0 ? String(without.hits - sheet(totalHits)) : undefined),
     },
     {
       label: 'Cooldown',
@@ -243,6 +256,33 @@ const sheetTexts = (skill: GameSkill): ChangeText[] =>
     read: damageLines(game),
     source: sourceText(source),
   }))
+
+/** What the mechanic of the class adds, in words (decision 0080). */
+export function mechanicTexts(file: GameSkillsFile, no: string): ChangeText[] {
+  const { stronger, added } = mechanicOf(file, no)
+  const title = ({ what, source }: Addition | Stronger) =>
+    `${source ? 'From a class sheet' : 'Added by us'}: ${what}`
+  return [
+    ...(stronger
+      ? [
+          {
+            title: title(stronger),
+            why: stronger.why,
+            ours: `${plain(stronger.by)} times the damage of each hit`,
+            read: NO_VALUE,
+            source: sourceText(stronger.source ?? ''),
+          },
+        ]
+      : []),
+    ...added.map((one) => ({
+      title: title(one),
+      why: one.why,
+      ours: `${hitsText(one.hits)} of ${plain(one.percent)}%`,
+      read: NO_VALUE,
+      source: one.source ? sourceText(one.source) : { text: 'The tooltips of the game' },
+    })),
+  ]
+}
 
 /** Crowd control, buff type 14, by its kind (game-files/effects.md). */
 const CONTROL: Readonly<Record<number, string>> = {
@@ -727,9 +767,9 @@ export function skillDetails(
     no,
     name: nameOf(skill, no),
     keys: keysLine(skill.keys, no),
-    figures: figures(skill),
+    figures: figures(skill, mechanicOf(file, no)),
     inconsistent: inconsistentNote(file, skill),
-    changes: [...changeTexts(skill), ...sheetTexts(skill)],
+    changes: [...changeTexts(skill), ...sheetTexts(skill), ...mechanicTexts(file, no)],
     standsFor: Object.entries(file.ignored).flatMap(([gone, { name, use }]) =>
       String(use) === no ? [{ no: gone, name: name || gone }] : [],
     ),

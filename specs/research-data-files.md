@@ -1,4 +1,4 @@
-# Research data files: combos.json, skills.json, buffs.json, class-passives.json, sheet-figures.json, zones.json, parameters.json, monster-hp.json, addon-skills.json, layouts.json, skill-classes.json and skill-tooltips.json
+# Research data files: combos.json, skills.json, buffs.json, class-passives.json, class-mechanics.json, sheet-figures.json, zones.json, parameters.json, monster-hp.json, addon-skills.json, layouts.json, skill-classes.json and skill-tooltips.json
 
 Status: accepted
 Last updated: 2026-12-24
@@ -19,6 +19,7 @@ written (marked **added**). Links are many-to-many:
 | [`../docs/research/ninja-succession/skills.json`](../docs/research/ninja-succession/skills.json) | Succession Ninja skill data: hits, crit bonus, cooldowns, inputs, frames, link pairs, effects |
 | [`../docs/research/damage/buffs.json`](../docs/research/damage/buffs.json) | Black Spirit's Rage and the class buff of each class and spec: what each gives |
 | [`../docs/research/damage/class-passives.json`](../docs/research/damage/class-passives.json) | The passives of each class and spec that change a skill's percent: critical hits, special attack damage, attack and casting speed |
+| [`../docs/research/damage/class-mechanics.json`](../docs/research/damage/class-mechanics.json) | What the mechanic of a class adds to a skill: helpers' hits, stronger versions ([decision 0080](decisions/0080-a-file-for-what-a-class-adds.md), `proposed`) |
 | [`../docs/research/damage/sheet-figures.json`](../docs/research/damage/sheet-figures.json) | Damage that only a class sheet gives ([decision 0076](decisions/0076-figures-only-a-class-sheet-has.md)) |
 | [`../docs/research/damage/zones.json`](../docs/research/damage/zones.json) | Zones: the monsters' damage reduction, the AP cap, the recommended total AP |
 | [`../docs/research/damage/parameters.json`](../docs/research/damage/parameters.json) | What the Parameters view counts: more zones, items, lightstone sets, add-ons, levels |
@@ -210,6 +211,31 @@ is not in it.
 | `counted` | no | `false`: no figure counts it; `note` says why |
 | `when` | no | when it works, in words |
 | `note` | with `counted` | the reason |
+
+## class-mechanics.json
+
+[`class-mechanics.json`](../docs/research/damage/class-mechanics.json), written by
+hand: what the mechanic of a class adds to a skill and is always there
+([decision 0080](decisions/0080-a-file-for-what-a-class-adds.md), `proposed`). The rule
+of each class is in [class-mechanics.md](class-mechanics.md); how it counts is in
+[dps-method.md](dps-method.md), "What a class adds". The app reads it in
+`src/data/classMechanics.ts`. Head: `checked`, `region`, `patch`. `specs`: class and spec
+folder → its lists. A folder with nothing is left out.
+
+| list | field | required | values |
+|---|---|---|---|
+| both | `skill` | yes | the number of a skill with a start in `game-skills.json` |
+| both | `what` | yes | whose attack it is, or what makes the skill stronger: "Heuklang" |
+| both | `why` | yes | the reason, for a user |
+| both | `source` | when `tooltip` is missing, or gives only a part of the value | the link of the class sheet, then ", by <author>, read <date>"; or `user, <date>` |
+| `added` | `percent`, `hits` | yes | the damage of one added hit, final, and how many of them |
+| `added` | `tooltip` | no | the skill whose tooltip has `percent` |
+| `added` | `starts` | no | the starts of the skill that bring them. Left out: every one |
+| `stronger` | `by` | yes | the factor on each of the skill's own hits: 1.4 |
+
+A skill is in `stronger` once, and in `added` once for each `what`.
+`research_data.py` checks the shape, that the skill and its starts are there, and
+that the named tooltip still has the percentage.
 
 ## sheet-figures.json
 

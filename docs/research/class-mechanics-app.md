@@ -38,7 +38,7 @@ because of a state. That is what most rows below come down to.
 |  | a second attack of the same circle | no | nothing: leave it out | strict timing, perhaps a fault of the game; players count 6 in 14 |
 |  | All AP +22 after an element skill | partly | the buff in our data | 5 s, renewed by each skill |
 | Woosa Awakening | Flowers that attack later | partly | N1, or the data alone | their damage can be a fixed part of the skill that plants them: 20% of combo A |
-|  | Extra flowers of 7692 | no | N7 | 1537% x4 more after 4 skills off cooldown |
+|  | Extra flowers of 7692 | yes, since 2026-12-28 | nothing | 1537% x4 more with 4 skills off cooldown |
 |  | Second use of 7687 within 10 s | no | N7 | 3114% x2 |
 |  | Flowers planted before the pull | no | nothing: they count once | leave out of a loop |
 | Nova Awakening | Accel: 7 skills change to another version | no | N8, N12, N13 | both versions' damage (S71) |
@@ -47,10 +47,10 @@ because of a state. That is what most rows below come down to.
 | Sage Awakening | Overcharged | partly | the time of a step after Bolt | it changes no damage; one skill uses it up (S253) |
 |  | Bolt and three attacks on cooldown | no | N4 | 60 and 70% (S71) |
 |  | Two buffs of the same kind | yes | nothing: the app counts the highest one (`ofSkills` in `dpsMethod.ts`) | S71 counts the highest too |
-| Sorceress Succession | Shards that make a skill stronger | partly | the strong line in the data; N2, N3 only for an exact count | x1.4 on four skills (S71), and a normal rotation never runs out |
+| Sorceress Succession | Shards that make a skill stronger | yes, since 2026-12-28, but for 4603 | N2, N3 only for an exact count | x1.4 on four skills (S71), and a normal rotation never runs out |
 |  | Second attacks of 4579, 4593, 4582 | partly | N18 | 29 516, 48 840 and 19 344% |
 |  | Entering a skill at its last hit | no | N20 | Turn-back Slash and Claws in combo D |
-| Mystic Awakening | Shards: 2802, 2790 and 2786 | partly | the shard line in the data | always there in a normal rotation |
+| Mystic Awakening | Shards: 2802, 2790 and 2786 | yes, since 2026-12-28 | nothing | always there in a normal rotation |
 |  | Crouching Wolf needs 3 shards for its speed buff | no | N2, N3, or count it as always so | 30 s, once in each pass (S232, S255, S256) |
 |  | Four skills stronger with 3 shards | no | N2 | amount not known; not in any combo read |
 | Deadeye | Two ammunitions | no | N8, N12 | each skill's two lines (S71, S231) |
@@ -59,7 +59,7 @@ because of a state. That is what most rows below come down to.
 |  | Breezy Blade and two others on cooldown | no | N4 | 80% for one, "no loss" for two (S71) |
 | Shai | One-Two-Three again before its cooldown ends | no | N4, with a share of 100% for Go! | three in a row at full damage (S71, S258) |
 |  | AP buff of songs over that of leaves | yes | nothing: the app counts the highest one | S259 |
-| Nova Succession | Guards and Axian attack with her | partly | the data: a fixed part of each skill | hits for each of nine skills (S71); always out |
+| Nova Succession | Guards and Axian attack with her | yes, since 2026-12-28 | a test: the tooltip and S71 give other numbers of hits | always out |
 | Sorceress Awakening | Shards for one more charge or spin | partly | the stronger line in the data; N2, N3 only for an exact count | 49 861% for 1796, 38 262% for 1804 |
 |  | Ghosts of Blade of Darkness | partly | their real number of hits | a tenth of the tooltip by the sheet: about 5100% |
 | Striker Awakening | Shards make three skills stronger | no | N2, N3, or count them as always there | Skull Crusher x1.24, Rampaging Predator x1.30, Fallout x1.20, measured by the owner (2026-12-28) |
@@ -78,13 +78,13 @@ because of a state. That is what most rows below come down to.
 |  | Entering a skill at its last hits | no | N20 | Fist Fury in combo D |
 | Maehwa Succession | Red Blade | no | N7, counted as always on | damage (S71) of the five skills; times in the files |
 |  | Four skills on cooldown | no | N4 | 30 to 47% (S71) |
-| Corsair Awakening | Helpers that attack once | partly | the data: a fixed part of the skill | 3924 or 5264% (tooltips, S71) |
+| Corsair Awakening | Helpers that attack once | yes, since 2026-12-28 | nothing | 3924 or 5264% (tooltips, S71) |
 |  | Cannoneer Duo | no | N1, N5 | 22 152% in about 25 s for one call |
 |  | Secret weapon, one kind at a time | no | N7, or an average | S267 |
 | Tamer Awakening | The beast's resonance | yes | nothing | always the Dragon |
-|  | Heuklang attacks with her | partly | the data: a fixed part of each skill | small: see Tamer Succession |
+|  | Heuklang attacks with her | yes, since 2026-12-28 | nothing: every hit of the tooltip counts | about 2.5% of a combo |
 |  | Echo twice | no | N21 | 32 302% (files) |
-| Tamer Succession | Heuklang attacks with her | partly | the data: a fixed part of each skill | 4.3% of a combo (S71) |
+| Tamer Succession | Heuklang attacks with her | no | a test: how many of his hits land | 4.3% of a combo (S71); every hit of the tooltip would be 28% |
 |  | Upward Claw from its second attack | no | N20 | only skill of the spec that needs it |
 
 ## What is missing, the most asked for first

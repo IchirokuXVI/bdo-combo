@@ -529,6 +529,25 @@ Frenzy 31308, as `skills.md` has them, and Razorblade Corolla); in 1 a passive
 adds an attack (Prime: Forward Slash III); 1 was Flame Pummel, whose third line
 was read as its first ("Lines on cooldown between the others", above).
 
+### What a class adds
+
+[Decision 0080](decisions/0080-a-file-for-what-a-class-adds.md) (`proposed`). Values:
+[`class-mechanics.json`](../docs/research/damage/class-mechanics.json). `base` of a use is
+
+`stronger × the damage of its own hits + the sum over the additions of percent × landed`
+
+| Case | Rule |
+|---|---|
+| Hits added by a helper or a shard | land spread over the skill's own: `landed = floor(added hits × n / N)` when n of its N own hits have landed; all of them when the skill plays in full. A skill with `hits_under` or `summons` has all or none |
+| `starts` | the hits come only when the skill begins from one of these |
+| A stronger version that is always on | a factor on the own hits, not on the additions |
+| Critical hits and buffs | those of the skill, for the additions too |
+| Is the helper there? | always, from the first skill |
+
+Worked example, Tamer Awakening, 1921 Allround Spinner: 6 × 5309 = 31 854, and
+5 hits of Heuklang: 5 × 933 = 4665, so 36 519. Left after 3 of its hits:
+3 × 5309 + floor(5 × 3 / 6) × 933 = 15 927 + 1866 = 17 793.
+
 ### What can start a combo
 
 [Decision 0079](decisions/0079-what-can-start-a-combo.md) (`proposed`). Each
