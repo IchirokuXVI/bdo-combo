@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import kunoichiFile from '../../docs/research/kunoichi-succession/game-skills.json'
+import musaFile from '../../docs/research/musa-succession/game-skills.json'
 import { buildingOptions, fromSeq } from './comboBuilder.ts'
 import { scoreCombo, sourceData } from './dpsMethod.ts'
 import { gameSource } from './gameMethod.ts'
@@ -7,15 +8,14 @@ import type { GameSkillsFile } from './gameSkills.ts'
 import { growerOf } from './growingCombo.ts'
 import { defaultParameters } from './parameters.ts'
 
-const kunoichi = sourceData(
-  gameSource(kunoichiFile as unknown as GameSkillsFile),
-  'kunoichi-succession',
-)
-// The parameters of a first visit, as the worked example of the spec.
-const options = {
-  ...buildingOptions(defaultParameters(), { folder: 'kunoichi-succession', skills: {} }, {}, undefined),
+const dataOf = (file: unknown, folder: string) => sourceData(gameSource(file as GameSkillsFile), folder)
+// The parameters of a first visit, as the worked examples of the spec.
+const optionsOf = (folder: string) => ({
+  ...buildingOptions(defaultParameters(), { folder, skills: {} }, {}, undefined),
   timings: true,
-}
+})
+const kunoichi = dataOf(kunoichiFile, 'kunoichi-succession')
+const options = optionsOf('kunoichi-succession')
 const score = (seq: string, kind: 'combo' | 'loop' = 'combo') =>
   scoreCombo({ seq, kind, source: 'ours' }, kunoichi, options)
 
@@ -52,5 +52,25 @@ describe('what a class builds up', () => {
     expect(shown.break).toBeUndefined()
     expect(grown?.end?.damage).toBeCloseTo(shown.damage!, 6)
     expect(grown?.end?.duration).toBeCloseTo(shown.duration!, 9)
+  })
+})
+
+describe('a use on cooldown', () => {
+  // class-mechanics.md, "Musa Succession", Check.
+  const musa = dataOf(musaFile, 'musa-succession')
+  const scoreMusa = (seq: string) =>
+    scoreCombo({ seq, kind: 'combo', source: 'ours' }, musa, optionsOf('musa-succession'))
+
+  it('does its share of the damage, once for each state that allows it', () => {
+    // Carver gives Serene Mind, off cooldown only: Blooming can be used on cooldown once.
+    const { steps, break: broken } = scoreMusa('4756 4758 4756 4758 4756 4758')
+    expect(steps[3].damage! / steps[1].damage!).toBeCloseTo(0.42, 4)
+    expect(broken).toMatchObject({ step: 6, kind: 'cooldown', skill: '4758' })
+  })
+
+  it('has the hits with a cooldown of their own only when that is over', () => {
+    // Typhoon is ready every 8 s, Carver every 6 s: 12452%, then 6060% with the first one's DP -20 (265 / 245).
+    const { steps } = scoreMusa('4756 ~4756')
+    expect(steps[0].damage! / steps[1].damage!).toBeCloseTo((12452 / 6060) * (245 / 265), 4)
   })
 })

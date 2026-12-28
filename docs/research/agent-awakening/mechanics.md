@@ -30,7 +30,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | what it changes | Blink does the damage of 9164 a second time, at the point where it hit |
 | used up or runs out | used at once |
 | when it does not work | Blink on cooldown |
-| what the app does today | Blink has no damage and no time, so it can not be in a combo; its time and its two hits are known since 2026-12-27, see "Second look" |
+| what the app does | Blink is a step since 2026-12-28, with the two hits of 9164 when it comes straight after it |
 | source of each value | tooltip of 9164; the sheet counts 65 248% for the pair, twice 32 624% |
 
 ### Piercing Round or Explosive Round
@@ -100,6 +100,10 @@ For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game
 **C**, Caarl MMO, S157, the first combo, matched by us: 9167 Wraithfire, 9140 Flow: Wraith Unbound, 9147 Wraith's Lament, 9164 Grim Reaper's Judgment, 9966 Blink, 9162 The Silent Acres, 9171 Death's Clutches, 9150 Violation, 9158 Death's Wake; to go round again 9144 Wraith Round and 9170 Vengeful Slash.
 
 **D**, Bushido, S158: 9171 Death's Clutches, 9144 Wraith Round, 9167 Wraithfire, 9140 Flow: Wraith Unbound, 9147 Wraith's Lament, 9164 Grim Reaper's Judgment, 9158 Death's Wake, 9169 Ashen Execution, 9140 Flow: Wraith Unbound, then freely 9162 and 9150.
+
+Scored with the app of 2026-12-28, which has Blink (`computed`, `combo_compare.mjs`): A 10.65 s, 81 016 %/s; B 13.37 s, 72 225 %/s; the best of
+the generator at 10 s 99 526 %/s. The sheet writes "Blink, Grim, Grim"; in the files the first Grim Reaper's Judgment comes before Blink and the second is
+Blink's own, so the order entered is 9164, 9966.
 
 The combos of this page scored again with the app of 2026-12-27: A 19.00 s, 44 634 %/s (2 breaks); B 21.61 s, 44 675 %/s (2 breaks); Ours 8.77 s, 91 931 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
 

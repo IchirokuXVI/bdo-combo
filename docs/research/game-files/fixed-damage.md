@@ -81,7 +81,7 @@ All `unverified`.
 | Musa's blades count 4 hits | 2007, 2023, 2025, 2026 | the sheet counts 3 |
 | Flows whose hits do not fit the tooltip | 2551, 2761, 2832, 5806, 6826, 7045 | the attacks found are more or fewer than "damage x N" |
 | A state's higher percentage | 7341 Flow: Foxflare Encore, Spiritforged | the files have it, the tooltip of the flow does not: 14 860% is the plain one (sheet 14 860 and 18 575) |
-| No start in the data | 9966, 3915, 2274, 8769, 6978, 2672, 5932, 3859, 1790, 4604, 1209, 2481, 5368 | buffs, moves and "Succession:" forms, with no attack of their own |
+| No start in the data | 9966 (a step since 2026-12-28), 3915, 2274, 8769, 6978, 2672, 5932, 3859, 1790, 4604, 1209, 2481, 5368 | buffs, moves and "Succession:" forms, with no attack of their own |
 | 3302 Absolute: Pendulum Kick II is not in Lahn Succession's list | Lahn Succession | joined to its base by name; a different cause |
 
 ## To record in the game

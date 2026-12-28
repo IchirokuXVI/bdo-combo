@@ -148,6 +148,8 @@ SPEC_SKILLS = {n for n in {u32(c, 4) for c in asked if c[0] in (17, 19)} if name
 
 # {skill: the skills whose damage it does}, filled for each spec: "All damage applies Fan Kick's attack 2 damage x3".
 LENT = {}
+# {skill: the skill whose attacks it plays once more}, of steps.json, by hand, filled for each spec.
+REPEATS = {}
 LENDS = re.compile(r"damage (?:\()?x ?([\d.]+)(?: to x ?[\d.]+\))?(?: x ?(\d+))?(?:.*?max (\d+) (?:hits|times))?", re.I)
 
 
@@ -171,6 +173,9 @@ text_of = lambda n: tooltip(S[TEXT_OF.get(n, as_played(n)), 1]["script"], LINES)
 def lent_lines(n):
     """[(times the other skill's damage, hits, most hits)] of a tooltip that gives a skill's damage as another's."""
     out = []
+    if n in REPEATS:  # Blink: its tooltip says nothing, and its attacks are those of the skill before it
+        count = sum(hit * times for _, hit, _, times in damage_lines(REPEATS[n]))
+        return [(1.0, count, count)]
     for x in text_of(n):
         if m := LENDS_ONE.search(x):
             out.append((1.0, int(m[1]), int(m[1])))
@@ -469,7 +474,7 @@ def pieces_of(n):
 def critical(n):
     """The critical hit rate of a skill's attacks: its tooltip's, or the other skill's for one that applies all its effects."""
     lines = text_of(n)
-    if n in LENT and any(LENDS_EFFECTS.search(x) or (m := LENDS_ALL.search(x) or LENDS_ONE.search(x)) and m[m.lastindex or 0] == "effects" for x in lines):
+    if n in REPEATS or n in LENT and any(LENDS_EFFECTS.search(x) or (m := LENDS_ALL.search(x) or LENDS_ONE.search(x)) and m[m.lastindex or 0] == "effects" for x in lines):
         lines = tooltip(S[min(LENT[n] - {n}), 1]["script"], LINES)
     return sum(int(m[1]) for x in lines if (m := re.match(r"Critical Hit Rate \+(\d+)%", x)))
 
@@ -717,7 +722,7 @@ def factors(n):
 
 
 # Words of a way's conditions a player can meet: the end of the piece, keys held, pressed or let go, a hit that connects, the ground.
-MEETS = {1, 8, 117, 328, 329, *range(22, 54), 69, 71, 83, 84, 85, *range(89, 109)}
+MEETS = {1, 8, 117, 328, 329, 369, *range(22, 54), 69, 71, 83, 84, 85, *range(89, 109)}
 
 
 def can_go(rest, n, state, plays):
@@ -1038,6 +1043,8 @@ for spec, numbers in specs.items():
     again = {e["skill"]: set() for e in BY_HAND["steps"] if e["kind"] == "again" and e["spec"] == f"{result['class'].lower().replace(' ', '-')}-{spec}"}
     numbers = [*numbers, *(n for n in moves if n not in numbers)]
     PLAYED_AS.update({n: m for n, m in moves.items() if n != m})
+    REPEATS.clear()
+    REPEATS.update({e["skill"]: e["repeats"] for e in BY_HAND["steps"] if e["skill"] in moves and "repeats" in e})
     if spec == "succession":
         PLAYED_AS.update({n: m for n, m in FORMS.items() if not damage_lines(n) and not damage_lines(m) and m in starts and any(lends(x) for x in tooltip(S[m, 1]["script"], LINES))})
     first_piece.cache_clear()
@@ -1054,6 +1061,7 @@ for spec, numbers in specs.items():
     print("does the damage its form's tooltip says", {f"{n} {name_of(n)}": text_of(n)[0] for n in TEXT_OF})
     lines_of.cache_clear()
     LENT.update({n: found for n in numbers if (found := lenders(n, set(numbers)))})
+    LENT.update({n: frozenset({n, m}) for n, m in REPEATS.items()})
     first_piece.cache_clear()
     pieces_of.cache_clear()
     numbers_of.cache_clear()

@@ -75,7 +75,8 @@ Scholar, Archer, Ninja Awakening, Warrior Succession, Maehwa Awakening, Wizard A
 nothing built: their figures were right.
 
 **Built** on 2026-12-28 with states and versions
-([decision 0081](decisions/0081-what-a-class-builds-up.md), `proposed`): Kunoichi Succession.
+([decision 0081](decisions/0081-what-a-class-builds-up.md), `proposed`): Kunoichi Succession, Ninja Succession, Musa Succession, Agent Succession but for the pick
+of its rounds (N10), and Agent Awakening.
 
 ## Exceptions that hold in one style only
 

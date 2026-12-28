@@ -3,6 +3,15 @@
  "region": "NA/EU",
  "patch": "live as of 2026-12-24, client 3561",
  "specs": {
+  "agent-succession": {
+   "states": [
+    {"id": "gambit", "name": "Prime: Gannicus's Gambit", "class_buff": true, "why": "The class buff."}
+   ],
+   "versions": [
+    {"skill": 9967, "what": "Class buff", "with": {"gambit": 1}, "by": 2, "source": "user, 2026-12-26", "why": "With the class buff on the hexround attacks 3 more times: 30 hits in place of 15."},
+    {"skill": 7988, "what": "On cooldown", "on_cooldown": "only", "percents": [2538, 2538, 3045.6, 3045.6], "no_crit": true, "source": "https://docs.google.com/spreadsheets/d/1aXRP-lma2jCV_EC_lciF_V78UG5PZYEfJX1pXUwBxKA/edit, by Netherax, read 2026-12-25", "why": "On cooldown attack 1 does all of its damage and attack 2 does 30%, without critical hits."}
+   ]
+  },
   "corsair-awakening": {
    "added": [
     {"skill": 6682, "what": "Actin' Cap'n", "percent": 1962, "hits": 2, "tooltip": 6715, "why": "The Actin' Cap'n comes with this skill, attacks once and leaves."},
@@ -33,10 +42,38 @@
     {"skill": 4663, "what": "Release", "with": {"ghost": 1, "soul": 1, "spirit": 1}, "percents": [7484, 7484], "takes": {"ghost": 1, "soul": 1, "spirit": 1}, "tooltip": 4663, "why": "Used with all three jutsu up it does the damage of the release, and ends them."}
    ]
   },
+  "musa-succession": {
+   "states": [
+    {"id": "serene-mind", "name": "Serene Mind", "seconds": 7, "why": "Prime: Serene Mind lasts 7 s and is ended by the skill used on cooldown with it."},
+    {"id": "typhoon", "name": "Carver: Typhoon on cooldown", "seconds": 8, "why": "Carver: Typhoon has a cooldown of 8 s of its own, longer than that of Prime: Carver."}
+   ],
+   "gives": [
+    {"state": "serene-mind", "skills": [4744, 4748, 4759, 4765, 4757, 4756, 4762, 3165, 3154, 424], "on": "hit"},
+    {"state": "serene-mind", "skills": [4768]},
+    {"state": "typhoon", "skills": [4756], "without": ["typhoon"], "on": "hit"}
+   ],
+   "versions": [
+    {"skill": 4758, "what": "On cooldown", "with": {"serene-mind": 1}, "on_cooldown": "only", "by": 0.42, "takes": {"serene-mind": 1}, "source": "user, 2026-12-26", "why": "Prime: Serene Mind lets it be used on cooldown once, with less damage. The share was measured on a scarecrow."},
+    {"skill": 4755, "what": "On cooldown", "with": {"serene-mind": 1}, "on_cooldown": "only", "by": 0.6, "takes": {"serene-mind": 1}, "source": "user, 2026-12-26", "why": "Prime: Serene Mind lets it be used on cooldown once, with less damage. The share was measured on a scarecrow."},
+    {"skill": 1465, "what": "On cooldown", "with": {"serene-mind": 1}, "on_cooldown": "only", "by": 0.6, "takes": {"serene-mind": 1}, "source": "user, 2026-12-26", "why": "Prime: Serene Mind lets it be used on cooldown once, with less damage. The share was measured on a scarecrow."},
+    {"skill": 4762, "what": "On cooldown", "on_cooldown": "only", "by": 0.585, "crit": 0, "source": "user, 2026-12-26", "why": "Damage reduced during cooldown (tooltip). The share was measured on a scarecrow."},
+    {"skill": 4744, "what": "On cooldown", "on_cooldown": "only", "by": 0.45, "source": "user, 2026-12-26", "why": "Damage reduced during cooldown (tooltip). The share was measured on a scarecrow."},
+    {"skill": 4756, "what": "On cooldown", "on_cooldown": "only", "by": 0.4, "source": "user, 2026-12-26", "why": "Damage reduced during cooldown (tooltip). The share was measured on a scarecrow."},
+    {"skill": 4752, "what": "On cooldown", "on_cooldown": "only", "by": 0.34, "crit": 0, "source": "user, 2026-12-26", "why": "Damage reduced during cooldown (tooltip). The share was measured on a scarecrow."}
+   ],
+   "added": [
+    {"skill": 4756, "what": "Carver: Typhoon", "without": ["typhoon"], "percent": 3196, "hits": 2, "crit": 0.5, "tooltip": 4762, "why": "Carver: Typhoon comes by itself with Prime: Carver when it is ready: 2 hits of Cyclone Slash's damage, with the critical hit rate of its extra attack."}
+   ]
+  },
   "mystic-awakening": {
    "added": [
     {"skill": 2790, "what": "Sea Dragon", "percent": 5038, "hits": 2, "tooltip": 2790, "why": "A normal rotation always has a Martial Spirit Shard, and with one the skill adds the Sea Dragon."},
     {"skill": 2802, "what": "Sea Dragon", "percent": 12597, "hits": 1, "tooltip": 2802, "why": "A normal rotation always has a Martial Spirit Shard, and with one the skill adds the Sea Dragon."}
+   ]
+  },
+  "ninja-succession": {
+   "versions": [
+    {"skill": 4720, "what": "On cooldown", "on_cooldown": "only", "percents": [0, 0, 2349, 2349, 2349, 2349], "crit": 0, "source": "https://docs.google.com/spreadsheets/d/16gRpqVjWOtEVIynHLjGMCjB12iYGMuafR6AXXXThS7c/edit?usp=sharing, by Quiw, read 2026-12-25", "why": "On cooldown only attack 2 lands, with 60% of its damage and without the skill's critical hit bonus."}
    ]
   },
   "nova-succession": {

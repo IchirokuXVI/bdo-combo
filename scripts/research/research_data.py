@@ -513,6 +513,8 @@ def addon_skills_problems():
 
 
 ASKS = ('with', 'without', 'on_cooldown')
+MECHANIC_SOURCE = re.compile(r'^(https://\S+, by .+, read|user,) \d{4}-\d\d-\d\d$')
+MECHANIC_SOURCE_IS = 'source must be the link of a sheet, ", by <author>" and ", read <date>", or "user, <date>"'
 
 
 def class_states_problems(at, kinds, skills, tooltips):
@@ -550,10 +552,13 @@ def class_states_problems(at, kinds, skills, tooltips):
                 out.append(f'{w}: has percents or by, not both, and asks for something')
             if 'tooltip' not in r and 'source' not in r:
                 out.append(f'{w}: needs tooltip or source')
+            if 'source' in r and not MECHANIC_SOURCE.match(r['source']):
+                out.append(f'{w}: {MECHANIC_SOURCE_IS}')
             lines = [d['percent'] for d in tooltips.get(str(r.get('tooltip')), {}).get('damage', [])]
             if 'tooltip' in r and set(r.get('percents', [])) - set(lines):
                 out.append(f"{w}: the tooltip of {r['tooltip']} does not have every one of {r['percents']}")
-            if r.get('on_cooldown') and not all(skills[str(n)].get('usable_on_cooldown') for n in numbers):
+            # A skill that needs a state for it (Serene Mind) has no way in of its own on cooldown.
+            if r.get('on_cooldown') and not r.get('with') and not all(skills[str(n)].get('usable_on_cooldown') for n in numbers):
                 out.append(f'{w}: the game does not let it be used on cooldown')
     out += [f'{at}: nothing uses the state {i}' for i in sorted(set(states) - used)]
     return out
@@ -585,8 +590,8 @@ def class_mechanics_problems():
                 starts = skills.get(str(r['skill']), {}).get('starts', {})
                 if not starts or 'starts' in r and not (r['starts'] and set(r['starts']) <= set(starts)):
                     out.append(f'{w}: no skill of the spec that can be used, or not its starts')
-                if 'source' in r and not re.match(r'^(https://\S+, by .+, read|user,) \d{4}-\d\d-\d\d$', r['source']):
-                    out.append(f'{w}: source must be the link of a sheet, ", by <author>" and ", read <date>", or "user, <date>"')
+                if 'source' in r and not MECHANIC_SOURCE.match(r['source']):
+                    out.append(f'{w}: {MECHANIC_SOURCE_IS}')
                 if 'tooltip' not in r and 'source' not in r:
                     out.append(f'{w}: needs tooltip or source')
                 if 'tooltip' in r and r['percent'] not in [d['percent'] for d in tooltips.get(str(r['tooltip']), {}).get('damage', [])]:

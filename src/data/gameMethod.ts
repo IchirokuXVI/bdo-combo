@@ -401,9 +401,11 @@ export function gameSource(file: GameSkillsFile): MethodSource {
     const { percents, by = 1, no_crit: never } = version ?? {}
     // A start with fewer attacks than the version has the last ones.
     const skipped = percents ? percents.length - damages.length : 0
-    const base = percents
-      ? sum(damages.slice(0, landed).map((damage, n) => percents[n + skipped] ?? damage))
-      : own * by
+    const base = !percents
+      ? own * by
+      : byTooltip(skills[number])
+        ? sum(percents) * landed
+        : sum(damages.slice(0, landed).map((damage, n) => percents[n + skipped] ?? damage))
     return [
       { base: base + more, crit: never ? -Infinity : (version?.crit ?? usual) },
       ...conditionalOf(mechanics!, number, holds)

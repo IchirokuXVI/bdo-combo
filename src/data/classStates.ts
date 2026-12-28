@@ -172,10 +172,10 @@ export function statesOf(
         const level = codes.findLastIndex((code) => up.has(code)) + 1
         return level > 0 ? [{ id, level }] : []
       }),
-    spends: conditional.flatMap(({ skill, takes, with: asked = {} }) =>
-      takes
-        ? [{ skill: String(skill), takes, up: new Set(Object.entries(asked).map(([id, level]) => codeOf(id, level))) }]
-        : [],
-    ),
+    spends: conditional.flatMap(({ skill, takes, with: asked = {}, on_cooldown: cooldown }) => {
+      // A use on cooldown is one more use, not a stronger one: what it adds is not known before its time is.
+      if (!takes || cooldown === 'only') return []
+      return [{ skill: String(skill), takes, up: new Set(Object.entries(asked).map(([id, level]) => codeOf(id, level))) }]
+    }),
   }
 }
