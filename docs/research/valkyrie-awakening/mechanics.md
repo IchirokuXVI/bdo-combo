@@ -40,7 +40,7 @@ Skills whose largest use in the app is below the sum of their tooltip:
 | 3208 Absolute: Counter | 2 938 | 1 576 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 1974 Hastiludium III | 29 330 | 8 346 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 | 1954 Lancia Training V | 5 605 | 1 121 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
-| 3213 Absolute: Punishment | 3 655 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
+| 3213 Absolute: Punishment | 3 655 | 0 | `our data`: a grab. Its damage comes only on a caught enemy, and the files do not say if a monster is caught (decision 0082) |
 | 1966 Sacrum Ferit IV | 20 440 | 10 220 | `not known`: the tooltip adds up lines that may not come in one use; not looked at further |
 | 3202 Absolute: Sword of Judgment | 13 592 | 11 078 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 3196 Absolute: Valkyrie Slash | 5 000 | 2 500 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |

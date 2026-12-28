@@ -57,7 +57,7 @@ from pathlib import Path
 import game_files_lib
 import game_files_starts
 from game_files_tooltips import key_lines
-from game_files_lib import (CLASS_FILES, COMPARE, LEARNED, PLAYER, VARIABLES, Chart, _met, asks_variables, buff_damage, buffs_on, change_variables, describe, doubts, gated, goes_on, hits, is_attack, is_own, is_wait, landing, last_frame, leaves_on_hit, next_skill, open_for, own_next, plain, route, states,
+from game_files_lib import (CLASS_FILES, COMPARE, LEARNED, PLAYER, VARIABLES, Chart, _met, asks_variables, buff_damage, buffs_on, change_variables, describe, doubts, gated, follows, goes_on, hits, is_attack, is_own, is_wait, landing, last_frame, next_skill, open_for, own_next, plain, route, states,
                             terms, time_at, time_to, tooltip, u32, unpack, used_skill, ways_out, window)
 
 cache, CLASS, target = Path(sys.argv[1]), int(sys.argv[2]), Path(sys.argv[3])
@@ -84,6 +84,19 @@ base = lambda n: re.sub(r" [IVX]+$", "", name_of(n))  # noqa: E731
 spends = {}  # {(skill, piece): does every way of the skill into the piece spend a resource, such as a Shard of Darkness}
 begins = {}  # {skill: {variable or buff: value}} that every way into it asks for: the form of Drakania or Seraph
 uses, starts, seen = collections.defaultdict(collections.Counter), collections.defaultdict(collections.Counter), set()
+# Skills the game starts by itself out of another one, with no key: the way names it as the skill used, or only asks for it to be
+# learned (Ultimate: Nemesis Slash of Musa). Their attacks may ask for the skill they come out of, whose use still goes on.
+by_itself = lambda n: (n, 1) in S and bool(keys := key_lines(tables["keys"].get(n, ""))) and all(x.startswith("Auto-activated") for x in keys)  # noqa: E731
+for piece in chart.pieces:
+    for _, t in piece.own_transitions() if piece.package == chart.main else ():
+        for s in t[2]:
+            if set(s[0]) <= {1, 8} and t[0] in chart.by_name:
+                learned = [unpack(c)[1] for c in s[1] if c[0] == 17]
+                if not used_skill(s) and len(learned) == 1 and by_itself(learned[0]):
+                    game_files_lib.PRESSED[t[0]] = learned[0]
+                for n in {game_files_lib.PRESSED[t[0]]} if t[0] in game_files_lib.PRESSED else set(used_skill(s)):
+                    if piece.skill and piece.skill != n and by_itself(n):
+                        game_files_lib.AFTER.setdefault(n, set()).add(piece.skill)
 for piece in chart.pieces:
     for records in [piece.own_transitions()] + [f[3] for f in piece.functions()]:
         for index, t in records:
@@ -132,6 +145,10 @@ for n in list(uses):
         if any(n in ways_out(p)[0] for p in chart.pieces if p.package == chart.main) and any(re.search(r"damage [\d.]+%", x) for x in tooltip(S[n, 1]["script"], LINES)):
             WINDOW[n], RANKS[n] = "none", [n]
 uses, starts = dict(uses), dict(starts)  # so that a look-up adds nothing
+# Used with a buff on that no way in asks for, as the skill all of them come out of gives it: steps.json, by hand.
+for e in BY_HAND["steps"]:
+    if e["kind"] == "holds" and e["spec"].rsplit("-", 1)[0] == CLASS_NAME and e["spec"].endswith(ONLY or ""):
+        begins[e["skill"]] = begins.get(e["skill"], set()) | {(("buff", e["buff"]), 1)}
 begins = {n: dict(v) for n, v in begins.items() if v}
 quick_only = {n for n in WINDOW if (n, 1) in S and n not in uses and S[n, 1]["action"] in chart.by_name}
 skills = {n for n in WINDOW if (n, 1) in S and (n in quick_only or n in uses and (uses[n][CLASS] or uses[n][None]))}
@@ -755,7 +772,7 @@ def can_go(rest, n, state, plays):
         elif kind in (30, 31):
             good = (("buff", a) in state or has_forms(n)) == (kind == 30)
         else:
-            good = kind in (18, 24, 27, 44, 75, 115, 116, 127, 128)
+            good = kind in (18, 24, 27, 44, 75, 115, 116, 127, 128) or kind == 78 and a < 6 and "counter" in state and COMPARE[a](state["counter"], b)
         if not good and not game_files_lib.is_always(c):
             return False
     return True
@@ -836,7 +853,7 @@ def held_route(n, first, by_sum=False, ends=None, pressed=False):
         found = [h for h in on_one(landing(piece, own, state)) if h["frame"] <= last]
         after = change_variables(state, piece, own)
         PLAYER["variables"] = {}
-        natural = leaves_on_hit(piece) or goes_on(piece)
+        natural, reached = follows(piece, "reached" in state)
         ways, forced, loops = [], False, False
         for _, t in piece.own_transitions():
             target = t[0]
@@ -888,7 +905,7 @@ def held_route(n, first, by_sum=False, ends=None, pressed=False):
                     best = value, -landed, whole
                 continue
             order += 1
-            heapq.heappush(waiting, (start, order, target, plays + 1 if target == name else 1, tuple(sorted(total.items())), onto, {**(after if frame >= last else change_variables(state, piece, own, frame)), **({"keeper": 1} if keeper else {})}, landed))
+            heapq.heappush(waiting, (start, order, target, plays + 1 if target == name else 1, tuple(sorted(total.items())), onto, {**(after if frame >= last else change_variables(state, piece, own, frame)), **({"keeper": 1} if keeper else {}), **({"reached": 1} if reached and target == natural else {})}, landed))
         if ended and counts and not has_forms(n) and (best is None or (worth(dict(counts), most), -done) > best[:2]):
             best = worth(dict(counts), most), -done, path  # a loop with no end of its own, held for the tooltip's most
     return best
@@ -1051,7 +1068,7 @@ for spec, numbers in specs.items():
     numbers = [*numbers, *(n for n in moves if n not in numbers)]
     PLAYED_AS.update({n: m for n, m in moves.items() if n != m})
     REPEATS.clear()
-    REPEATS.update({e["skill"]: e["repeats"] for e in BY_HAND["steps"] if e["skill"] in moves and "repeats" in e})
+    REPEATS.update({e["skill"]: e["repeats"] for e in BY_HAND["steps"] if "repeats" in e and e["spec"] == f"{result['class'].lower().replace(' ', '-')}-{spec}"})
     if spec == "succession":
         PLAYED_AS.update({n: m for n, m in FORMS.items() if not damage_lines(n) and not damage_lines(m) and m in starts and any(lends(x) for x in tooltip(S[m, 1]["script"], LINES))})
     first_piece.cache_clear()

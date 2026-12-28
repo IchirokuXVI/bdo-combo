@@ -68,7 +68,7 @@ Spirit), 1926 and 2555 of Tamer Awakening (a line for each beast), 9618 Tusita's
 
 ## Not explained yet, found by the same scan
 
-Their attacks do not fit their tooltip (`hits_check`: "NOT EXPLAINED"): 2901 Rock Smash (0%), 8647 Winter Squall, 3055 Triple
+Their attacks do not fit their tooltip (`hits_check`: "NOT EXPLAINED"): 8647 Winter Squall, 3055 Triple
 Flying Kick, 2843 Counter, 2851 Ground Roar. All are Absolute skills with little damage. For Deadeye's 8964, 8922, 8941 and
 9052 see the class page: their lines are for two kinds of ammo.
 

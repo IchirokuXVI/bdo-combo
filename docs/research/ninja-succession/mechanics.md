@@ -81,7 +81,7 @@ For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game
 
 The combos of this page scored again with the app of 2026-12-27: A 10.95 s, 95 917 %/s; Ours 11.22 s, 98 152 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
 
-Missing: the shares on cooldown of the other eight skills; the tooltip damage of 3107 Death's Descent and 3118 Ground Thrust, which count 0 in the app and are in no combo.
+Missing: the shares on cooldown of the other eight skills. (3107 Death's Descent and 3118 Ground Thrust count since 2026-12-28.)
 
 ## Third look, 2026-12-27
 

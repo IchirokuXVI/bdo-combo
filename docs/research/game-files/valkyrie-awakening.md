@@ -12,13 +12,13 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | | |
 |---|---|
 | active skills | 76 |
-| with damage | 53 |
-| hits explained | 53 |
+| with damage | 54 |
+| hits explained | 54 |
 | hits not explained | 0 |
-| with ways into other skills | 53 |
-| starts | 98 |
-| pairs "start of A into B" with a way in | 2293 |
-| of them only with a condition that could not be judged | 59 |
+| with ways into other skills | 54 |
+| starts | 99 |
+| pairs "start of A into B" with a way in | 2327 |
+| of them only with a condition that could not be judged | 60 |
 
 ## Checks
 
@@ -30,9 +30,9 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 670 the same; 0 only in the game, 0 only in ours |
 | key lines | 229 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 47 in both; 1 only here, 22 only in ours |
-| hits against the tooltip | 38 same; 6 same, with a key held or pressed; 3 same, with every max used; 1 within the tooltip's max, on one enemy; 1 within the tooltip's max; 1 each tooltip line alone; 1 same, line by line, by its summon; 1 same, line by line; 1 same, line by line, over all its versions |
+| hits against the tooltip | 39 same; 6 same, with a key held or pressed; 3 same, with every max used; 1 within the tooltip's max, on one enemy; 1 within the tooltip's max; 1 each tooltip line alone; 1 same, line by line, by its summon; 1 same, line by line; 1 same, line by line, over all its versions |
 | the time rule against the lengths stored in the class's file | 4228 of 4232 directly, 4 more when counted in steps of 1/100 s; 50 with slow motion left out |
-| ways into a skill, on foot, with a condition that has no name | 6181 of 142193: kind 21 5861, word 216 320 |
+| ways into a skill, on foot, with a condition that has no name | 320 of 142193: word 216 320 |
 
 ## Differences
 
@@ -62,7 +62,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 1499 | Shield Strike III | damage only in ours | | replaced here by 3203 Absolute: Shield Strike |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
 
-Conditions that could not be judged, by the pairs that need them: `not learned(1984)` 59.
+Conditions that could not be judged, by the pairs that need them: `not learned(1984)` 60.
 
 Leaps, taken to land on level ground: 1977 Sanctitas de Enslar III.
 
@@ -88,6 +88,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 730 | Shield Push | 0 | 1716% x1 | same | 124 |
 | 743 | Ultimate: Divine Power | 16 | 2277% x4 | same | 146 |
 | 753 | Ultimate: Righteous Charge | 8 | 5158% x1 | same | 140 |
+| 775 | Ultimate: Celestial Spear | 15 | 1026% x2 | same | 64 |
 | 784 | Flow: Spinning Shield | 0 | 1241% x4 | within the tooltip's max, on one enemy | 165, 224, 224 |
 | 785 | Flow: Sharp Counter | 0 | 1340% x2 | within the tooltip's max | 115 |
 | 1483 | Ultimate: Severing Light | 0 | 3501% x2 | same | 185 |
@@ -99,7 +100,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 1967 | Wave of Light | 20 | 854% x4 | same, line by line, by its summon | 434 |
 | 1971 | Verdict: Lancia Iustitiae IV | 9 | 5706% x6, 9731% x2 | same | 372 |
 | 1974 | Hastiludium III | 7 | 2981% x2, 4173% x2, 7511% x2 | same, line by line | 279, 255 |
-| 1977 | Sanctitas de Enslar III | 9 | 3767% x1, 9416% x2 | same | 407, 407, 411 |
+| 1977 | Sanctitas de Enslar III | 9 | 3767% x1, 9416% x2 | same | 407, 411, 407 |
 | 1978 | Blitz Stab | 7 | 8568% x2 | same | 304, 308, 285 |
 | 1979 | Ultimate: Blitz Stab | 7 | 8568% x2 | same | 182, 194 |
 | 1981 | Flow: Lucem Fluxum | 8 | 6998% x2 | same | 221 |
@@ -125,7 +126,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 3210 | Absolute: Flurry of Kicks | 6 | 1455% x1 | same | 102, 93, 126, 93 |
 | 3211 | Absolute: Flying Kick | 5 | 1311% x2 | same | 140, 92 |
 | 3212 | Absolute: Double Flying Kick | 7 | 1254% x2 | same | 53 |
-| 3213 | Absolute: Punishment | 15 | 3655% x1 | same, with a key held or pressed | 94 |
+| 3213 | Absolute: Punishment | 15 | 3655% x1 | same, with a key held or pressed | 103 |
 | 3214 | Absolute: Divine Power | 9 | 1892% x2 | same | 119 |
 | 3217 | Absolute: Glaring Slash | 0 | 1988% x2 | same | 125, 149 |
 | 3218 | Absolute: Celestial Spear | 7 | 1026% x2 | same | 89, 77, 91 |

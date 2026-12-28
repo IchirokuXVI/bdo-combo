@@ -60,14 +60,14 @@ Skills whose largest use in the app is below the sum of their tooltip:
 | skill | tooltip, % | app at most, % | why |
 |---|---|---|---|
 | 3182 Absolute: Carver | 7 384 | 4 700 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 3231 Absolute: Charged Stub Arrow | 4 710 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
+| 3231 Absolute: Charged Stub Arrow | 4 710 | 4 710 | counted in full since 2026-12-28, only out of Stub Arrow |
 | 3184 Absolute: Divider | 6 552 | 2 502 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 3185 Absolute: Dragon Bite | 10 990 | 1 768 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 3186 Absolute: Dragon Claw | 7 152 | 3 852 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 2039 Kerispear Training V | 7 272 | 1 818 | `variant`: basic attacks |
 | 2063 Petal Bloom III | 55 632 | 36 492 | `our data`: the attacks of the charge were not read |
 | 3175 Absolute: Slice | 7 155 | 2 385 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
-| 1566 Ultimate: Nemesis Slash | 4 917 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
+| 1566 Ultimate: Nemesis Slash | 4 917 | 2 871 | counted since 2026-12-28: its 3 attacks of 957%, right after Nemesis Slash |
 | 3176 Absolute: Whirlwind Cut | 5 372 | 2 686 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 
 ## Second look, 2026-12-27

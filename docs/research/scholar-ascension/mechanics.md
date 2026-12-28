@@ -68,7 +68,7 @@ Skills whose largest use in the app is below the sum of their tooltip:
 
 | skill | tooltip, % | app at most, % | why |
 |---|---|---|---|
-| 8169 Gravity's Grip | 3 772 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
+| 8169 Gravity's Grip | 3 772 | 0 | `our data`: a grab. Its damage comes only on a caught enemy, and the files do not say if a monster is caught (decision 0082) |
 
 ## Second look, 2026-12-27
 

@@ -84,7 +84,7 @@ Skills whose largest use in the app is below the sum of their tooltip:
 | 3049 Absolute: Fist Fury | 7 440 | 4 960 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 5372 Heart and Soul | 33 296 | 19 584 | `charge`: the tooltip lists the damage before and after a full charge; one use has one of them |
 | 3030 Absolute: Heavy Fist | 6 680 | 1 670 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
-| 3042 Absolute: Massive Suppression | 4 215 | 0 | `our data`: no attack was read |
+| 3042 Absolute: Massive Suppression | 4 215 | 0 | `our data`: a grab. Its damage comes only on a caught enemy, and the files do not say if a monster is caught (decision 0082) |
 | 3039 Absolute: Rage Hammer | 13 464 | 6 120 | `mechanic`: one line is for Prey Hunt |
 | 2576 Spiral Cannon III | 15 946 | 10 146 | `not known`: the tooltip adds up lines that may not come in one use; not looked at further |
 | 3047 Absolute: Sweeping Kick | 6 396 | 3 198 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
@@ -92,7 +92,7 @@ Skills whose largest use in the app is below the sum of their tooltip:
 | 3032 Absolute: Triple Flying Kick | 3 655 | 1 783 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 | 4042 Wolf's Explosive Fangs | 31 140 | 14 284 | `mechanic`: two lines are for Prey Hunt |
 | 3040 Absolute: Wolf's Fang | 21 832 | 11 070 | `mechanic`: one line is for Prey Hunt |
-| 3050 Absolute: Wolf's Hunger | 7 860 | 0 | `our data`: no attack was read |
+| 3050 Absolute: Wolf's Hunger | 7 860 | 1 572 | `our data`: it goes from enemy to enemy; one of its 5 attacks counts on one enemy (decision 0082) |
 
 ## Second look, 2026-12-27
 

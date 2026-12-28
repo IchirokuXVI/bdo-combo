@@ -16,9 +16,9 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | hits explained | 36 |
 | hits not explained | 0 |
 | with ways into other skills | 36 |
-| starts | 81 |
-| pairs "start of A into B" with a way in | 2517 |
-| of them only with a condition that could not be judged | 76 |
+| starts | 87 |
+| pairs "start of A into B" with a way in | 2795 |
+| of them only with a condition that could not be judged | 82 |
 
 ## Checks
 
@@ -30,9 +30,9 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 828 the same; 0 only in the game, 1 only in ours |
 | key lines | 211 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 33 in both; 2 only here, 32 only in ours |
-| hits against the tooltip | 14 same; 12 same, with every max used; 7 same, with a key held or pressed; 2 within the tooltip's max; 1 each tooltip line alone |
+| hits against the tooltip | 14 same; 13 same, with every max used; 7 same, with a key held or pressed; 1 within the tooltip's max; 1 each tooltip line alone |
 | the time rule against the lengths stored in the class's file | 4146 of 4150 directly, 4 more when counted in steps of 1/100 s; 32 with slow motion left out |
-| ways into a skill, on foot, with a condition that has no name | 46735 of 239717: kind 21 23157, kind 26 20144, word 47 2680, kind 10 426, word 216 328, word 82 16 |
+| ways into a skill, on foot, with a condition that has no name | 23594 of 239717: kind 26 20144, word 47 2680, kind 10 426, word 216 328, word 82 16 |
 
 ## Differences
 
@@ -75,7 +75,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
 | 5886 | Royal Fencing: Attack V | damage only here | | in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out |
 
-Conditions that could not be judged, by the pairs that need them: `not learned(5859)` 76.
+Conditions that could not be judged, by the pairs that need them: `not learned(5859)` 82.
 
 ## Succession forms
 
@@ -122,7 +122,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 5830 | Absolute: Command: Rime Ice | 4 | 2807% x2, 2807% x2 | same | 139, 139 |
 | 5833 | Absolute: Icy Kiss | 3 | 1972% x2 | same | 106 |
 | 5859 | Queen's Gambit | 10 | 8308% x1, 8308% x2 | same, with a key held or pressed | 279, 267 |
-| 5877 | Absolute: Punishing Trap | 17 | 1572% x2 | same, with a key held or pressed | 154, 122, 135, 93 |
+| 5877 | Absolute: Punishing Trap | 17 | 1572% x2 | same, with a key held or pressed | 136, 122, 129, 93 |
 | 5886 | Royal Fencing: Attack V | 0 | 2589% x1, 2589% x1, 2589% x1, 2589% x1, 2589% x1 | same, with a key held or pressed | 166 |
 | 5933 | Quoratum's Closing | 8 | 1011% x2 | same | 148 |
 | 5934 | Frozen Chain | 8 | 1935% x1, 3868% x2 | same, with every max used | 178 |
@@ -138,7 +138,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 5967 | Prime: Entangling Icy Thorns III | 7 | 5034% x1, 9975% x2 | same, with every max used | 216, 158, 212 |
 | 5969 | Prime: Frozen Darkness | 7 | 8397% x2, 1632% x1 | same, with every max used | 216, 184, 197, 202, 182 |
 | 5970 | Prime: Frozen Earth | 10 | 7132% x5 | same | 280 |
-| 5973 | Succession: Vengeful Star | 5 | 3314% x2, 3314% x2, 3314% x2, 689% x1 | within the tooltip's max | 153 |
+| 5973 | Succession: Vengeful Star | 5 | 3314% x2, 3314% x2, 3314% x2, 689% x1 | same, with every max used | 153, 167, 141, 146, 203, 179, 221 |
 | 5974 | Prime: Star's Call | 10 | 2509% x1 | same, with a key held or pressed | 136 |
 | 5975 | Prime: Swooping Ring | 8 | 6787% x2 | same | 168 |
 | 5998 | Elvia: Distorted Eternity | 15 | 7860% x3 | same | 173 |

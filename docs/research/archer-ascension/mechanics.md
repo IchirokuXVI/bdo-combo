@@ -66,8 +66,8 @@ Skills whose largest use in the app is below the sum of their tooltip:
 
 | skill | tooltip, % | app at most, % | why |
 |---|---|---|---|
-| 3427 Breath of the Spirit | 4 000 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
-| 6129 Elvia: Resenting Arrow | 17 976 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
+| 3427 Breath of the Spirit | 4 000 | 0 | `mechanic`: its attacks come with Exhale (3431) and a direction key |
+| 6129 Elvia: Resenting Arrow | 17 976 | 0 | `mechanic`: the files let it go on only with the Blessing of the Elvia Spirits; not settled |
 | 3914 Greatbow Training X | 6 718 | 2 917 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 | 3941 Piercing Light III | 38 552 | 22 608 | `our data`: the attacks behind the charge were not read |
 | 3338 Absolute: Spirit Arrow | 18 148 | 1 396 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |

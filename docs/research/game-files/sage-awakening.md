@@ -17,7 +17,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | hits not explained | 0 |
 | with ways into other skills | 43 |
 | starts | 100 |
-| pairs "start of A into B" with a way in | 2314 |
+| pairs "start of A into B" with a way in | 2414 |
 | of them only with a condition that could not be judged | 83 |
 
 ## Checks
@@ -32,7 +32,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | skills with damage | 38 in both; 1 only here, 14 only in ours |
 | hits against the tooltip | 31 same; 3 same, with every max used; 2 each tooltip line alone; 2 same, line by line; 2 same, with a key held or pressed; 1 within the tooltip's max, by its summon; 1 within the tooltip's max; 1 same, line by line, by its summon |
 | the time rule against the lengths stored in the class's file | 4276 of 4280 directly, 4 more when counted in steps of 1/100 s; 45 with slow motion left out |
-| ways into a skill, on foot, with a condition that has no name | 4323 of 59483: kind 21 3629, word 216 694 |
+| ways into a skill, on foot, with a condition that has no name | 694 of 59483: word 216 694 |
 
 ## Differences
 
@@ -104,7 +104,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 6331 | Ator's Spear | 5 | 6287% x2 | same | 183, 158, 158 |
 | 6332 | Lightning Surge | 5 | 5184% x2 | same | 181, 155, 155 |
 | 6333 | Impaling Flash | 8 | 4225% x1 | same, with every max used | 233 |
-| 6334 | Seize | 18 | 1098% x2 | same, with a key held or pressed | 182, 182, 182, 182 |
+| 6334 | Seize | 18 | 1098% x2 | same, with a key held or pressed | 172, 172, 172, 172 |
 | 6335 | Chain Lightning | 7 | 4271% x3 | same | 221, 213, 199 |
 | 6336 | Shock Relay | 3 | 5369% x2 | same | 194 |
 | 6337 | Radiant Annihilation | 7 | 4350% x1, 2665% x3, 3465% x2 | same, line by line | 116, 106 |

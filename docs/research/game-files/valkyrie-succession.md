@@ -12,13 +12,13 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | | |
 |---|---|
 | active skills | 65 |
-| with damage | 40 |
-| hits explained | 40 |
+| with damage | 41 |
+| hits explained | 41 |
 | hits not explained | 0 |
-| with ways into other skills | 40 |
-| starts | 77 |
-| pairs "start of A into B" with a way in | 2053 |
-| of them only with a condition that could not be judged | 68 |
+| with ways into other skills | 41 |
+| starts | 79 |
+| pairs "start of A into B" with a way in | 2116 |
+| of them only with a condition that could not be judged | 70 |
 
 ## Checks
 
@@ -30,9 +30,9 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 666 the same; 0 only in the game, 0 only in ours |
 | key lines | 220 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 34 in both; 3 only here, 33 only in ours |
-| hits against the tooltip | 30 same; 4 same, with a key held or pressed; 3 same, with every max used; 1 within the tooltip's max; 1 each tooltip line alone; 1 same, line by line |
+| hits against the tooltip | 31 same; 4 same, with a key held or pressed; 3 same, with every max used; 1 within the tooltip's max; 1 each tooltip line alone; 1 same, line by line |
 | the time rule against the lengths stored in the class's file | 4228 of 4232 directly, 4 more when counted in steps of 1/100 s; 50 with slow motion left out |
-| ways into a skill, on foot, with a condition that has no name | 6181 of 142193: kind 21 5861, word 216 320 |
+| ways into a skill, on foot, with a condition that has no name | 320 of 142193: word 216 320 |
 
 ## Differences
 
@@ -75,7 +75,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 1962 | Vindicta | damage only here | | in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
 
-Conditions that could not be judged, by the pairs that need them: `not learned(1984)` 68.
+Conditions that could not be judged, by the pairs that need them: `not learned(1984)` 70.
 
 ## Succession forms
 
@@ -108,6 +108,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 730 | Shield Push | 0 | 1716% x1 | same | 124 |
 | 743 | Ultimate: Divine Power | 16 | 2277% x4 | same | 146, 211, 276 |
 | 753 | Ultimate: Righteous Charge | 8 | 5158% x1 | same | 140 |
+| 775 | Ultimate: Celestial Spear | 15 | 2298% x2 | same | 64, 64 |
 | 784 | Flow: Spinning Shield | 0 | 5385% x4 | within the tooltip's max | 182, 182 |
 | 1483 | Ultimate: Severing Light | 0 | 5439% x2 | same | 188 |
 | 1954 | Lancia Training V | 0 | 1121% x1, 1121% x1, 1121% x1, 1121% x1, 1121% x1 | each tooltip line alone | 268, 221, 255 |
@@ -125,7 +126,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 3210 | Absolute: Flurry of Kicks | 6 | 1455% x1 | same | 102, 126, 93, 93 |
 | 3211 | Absolute: Flying Kick | 5 | 1311% x2 | same | 140, 92 |
 | 3212 | Absolute: Double Flying Kick | 7 | 1254% x2 | same | 53 |
-| 3213 | Absolute: Punishment | 15 | 3655% x1 | same, with a key held or pressed | 94 |
+| 3213 | Absolute: Punishment | 15 | 3655% x1 | same, with a key held or pressed | 103 |
 | 3220 | Absolute: Ultimate Righteous Charge | 7 | 6068% x1 | same | 140, 140 |
 | 3559 | Godslayer: Force Palm | 120 | 16889% x1, 16889% x2 | same | 502 |
 | 4052 | Shining Judgment of Light | 20 | 1810% x1, 3102% x2 | same, with every max used | 263, 215 |
@@ -137,7 +138,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 4153 | Prime: Sanctitas de Enslar | 9 | 2435% x1, 6089% x2 | same | 253, 260 |
 | 4215 | Prime: Judgment of Light III | 13 | 8753% x2, 8753% x2 | same | 299, 260, 269 |
 | 4217 | Prime: Celestial Spear III | 7 | 2298% x2 | same | 89, 77 |
-| 4220 | Prime: Sword of Judgment IV | 6 | 4219% x1, 9715% x2 | same, with a key held or pressed | 176, 205, 225, 138 |
+| 4220 | Prime: Sword of Judgment IV | 6 | 4219% x1, 9715% x2 | same, with a key held or pressed | 176, 225, 205, 138 |
 | 4222 | Prime: Shield Throw III | 7 | 5385% x1 | same, with every max used | 167, 167, 140, 160 |
 | 4223 | Prime: Glaring Slash IV | 6 | 6134% x3 | same | 159 |
 | 4226 | Prime: Divine Power IV | 10 | 3895% x2, 9720% x4 | same, line by line | 138, 211 |

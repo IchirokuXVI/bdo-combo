@@ -78,7 +78,7 @@ Skills whose largest use in the app is below the sum of their tooltip:
 
 | skill | tooltip, % | app at most, % | why |
 |---|---|---|---|
-| 9139 To the Gallows | 19 826 | 0 | `mechanic`: 8411% x2 needs the awakened scythe; that the plain 1502% x2 counts 0 too is `our data` |
+| 9139 To the Gallows | 19 826 | 0 | `our data`: a grab. Its 1502% x2, or 8411% x2 with the awakened scythe, comes only on a caught enemy, and the files do not say if a monster is caught (decision 0082) |
 
 ## Second look, 2026-12-27
 
@@ -111,4 +111,4 @@ Missing: whether the level goes up once for each hit or once for each skill (916
 
 ## Open questions
 
-- 9139 To the Gallows: our three combos end with it though it counts 0. Its plain 1502% x2 is missing from the app.
+- 9139 To the Gallows: our three combos ended with it though it counts 0, until its time was put right on 2026-12-28. Its plain 1502% x2 comes only on a caught enemy.

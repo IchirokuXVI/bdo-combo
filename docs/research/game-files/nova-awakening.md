@@ -32,7 +32,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | skills with damage | 48 in both; 1 only here, 21 only in ours |
 | hits against the tooltip | 28 same; 11 same, with a key held or pressed; 10 same, with every max used; 1 within the tooltip's max |
 | the time rule against the lengths stored in the class's file | 4146 of 4150 directly, 4 more when counted in steps of 1/100 s; 32 with slow motion left out |
-| ways into a skill, on foot, with a condition that has no name | 46735 of 239717: kind 21 23157, kind 26 20144, word 47 2680, kind 10 426, word 216 328, word 82 16 |
+| ways into a skill, on foot, with a condition that has no name | 23594 of 239717: kind 26 20144, word 47 2680, kind 10 426, word 216 328, word 82 16 |
 
 ## Differences
 
@@ -109,7 +109,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 5836 | Absolute: Quoratum's Ascension | 4 | 1582% x2, 1582% x2 | same, with a key held or pressed | 128, 121, 126 |
 | 5859 | Queen's Gambit | 10 | 8308% x1, 8308% x2 | same, with a key held or pressed | 279, 267 |
 | 5865 | Absolute: Icy Prison | 6 | 880% x2 | same | 150 |
-| 5877 | Absolute: Punishing Trap | 17 | 1572% x2 | same, with a key held or pressed | 154, 135 |
+| 5877 | Absolute: Punishing Trap | 17 | 1572% x2 | same, with a key held or pressed | 136, 129 |
 | 5879 | Accel: Twisted Orbit | 3 | 7869% x1 | same | 119, 146 |
 | 5881 | Slicing Ring | 8 | 7530% x3 | same | 164, 145 |
 | 5886 | Royal Fencing: Attack V | 0 | 2589% x1, 2589% x1, 2589% x1, 2589% x1, 2589% x1 | same, with a key held or pressed | 166, 107 |

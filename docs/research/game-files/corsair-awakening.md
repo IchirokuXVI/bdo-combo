@@ -18,7 +18,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | with ways into other skills | 51 |
 | starts | 107 |
 | pairs "start of A into B" with a way in | 3106 |
-| of them only with a condition that could not be judged | 278 |
+| of them only with a condition that could not be judged | 71 |
 
 ## Checks
 
@@ -32,7 +32,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | skills with damage | 47 in both; 1 only here, 22 only in ours |
 | hits against the tooltip | 34 same; 7 same, with a key held or pressed; 7 same, with every max used; 1 within the tooltip's max; 1 same, line by line, over all its pieces; 1 same, line by line |
 | the time rule against the lengths stored in the class's file | 4319 of 4323 directly, 4 more when counted in steps of 1/100 s; 95 with slow motion left out |
-| ways into a skill, on foot, with a condition that has no name | 31394 of 137607: kind 21 31030, word 216 355, word 82 45 |
+| ways into a skill, on foot, with a condition that has no name | 400 of 137607: word 216 355, word 82 45 |
 
 ## Differences
 
@@ -62,7 +62,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 6715 | Code of the Scallywags | damage only in ours | | in no skill window of the game, and no key starts it; no attack in the class's file has its number |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
 
-Conditions that could not be judged, by the pairs that need them: `kind21?(1,0,0)` 207; `not learned(6736)` 61; `height(3,1202702336,0)` 10.
+Conditions that could not be judged, by the pairs that need them: `not learned(6736)` 61; `height(3,1202702336,0)` 10.
 
 Leaps, taken to land on level ground: 6586 Absolute: Wipe Out, 6697 Wave-breaker Patraca, 7402 Tide-splitter Patraca.
 
@@ -116,7 +116,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 6689 | Sun-shielder Patraca III | 8 | 8884% x2 | same | 246, 246, 227 |
 | 6692 | Crow's Mark III | 7 | 8886% x2 | same | 219, 158, 138 |
 | 6695 | Cap'n's Orders: Open Fire! III | 10 | 9697% x2, 12931% x2 | same, line by line, over all its pieces | 175, 147 |
-| 6696 | Heart-catcher Patraca | 17 | 1664% x1 | same, with a key held or pressed | 127, 127 |
+| 6696 | Heart-catcher Patraca | 17 | 1664% x1 | same, with a key held or pressed | 109, 109 |
 | 6697 | Wave-breaker Patraca | 5 | 2714% x2 | same | 101, 101, 101, 109, 102 |
 | 6698 | Flow: Earth-render Patraca | 6 | 8154% x2 | same | 140 |
 | 6701 | Light 'Em Up | 9 | 3046% x2 | same | 88 |

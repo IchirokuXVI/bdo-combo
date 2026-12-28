@@ -49,9 +49,9 @@ Skills whose largest use in the app is below the sum of their tooltip:
 |---|---|---|---|
 | 5050 Absolute: Avalanche Strike | 9 140 | 3 324 | `charge`: the tooltip lists the damage before and after a full charge; one use has one of them |
 | 5117 Absolute: Boulder Crush | 11 610 | 3 870 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 5062 Absolute: Chokeslam | 980 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
+| 5062 Absolute: Chokeslam | 980 | 0 | `our data`: a grab. Its damage comes only on a caught enemy, and the files do not say if a monster is caught (decision 0082) |
 | 5151 Jordun Training V | 10 168 | 2 747 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
-| 5178 Neck Impaler | 1 194 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
+| 5178 Neck Impaler | 1 194 | 1 194 | `our data`: a grab. Only the attack it makes when nobody is caught counts (decision 0082) |
 | 5164 Searing Fang III | 30 382 | 19 834 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 
 ## Second look, 2026-12-27

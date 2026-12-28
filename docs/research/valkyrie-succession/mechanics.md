@@ -38,7 +38,7 @@ Skills whose largest use in the app is below the sum of their tooltip:
 |---|---|---|---|
 | 3198 Absolute: Charging Slash | 3 222 | 2 148 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 | 4226 Prime: Divine Power IV | 46 670 | 38 880 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 3213 Absolute: Punishment | 3 655 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
+| 3213 Absolute: Punishment | 3 655 | 0 | `our data`: a grab. Its damage comes only on a caught enemy, and the files do not say if a monster is caught (decision 0082) |
 | 3196 Absolute: Valkyrie Slash | 5 000 | 2 500 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 
 ## Second look, 2026-12-27

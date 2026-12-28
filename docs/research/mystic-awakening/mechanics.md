@@ -73,13 +73,13 @@ Skills whose largest use in the app is below the sum of their tooltip:
 
 | skill | tooltip, % | app at most, % | why |
 |---|---|---|---|
-| 3261 Absolute: Binding Knee Strike | 3 301 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
+| 3261 Absolute: Binding Knee Strike | 3 301 | 0 | `our data`: a grab. Its damage comes only on a caught enemy, and the files do not say if a monster is caught (decision 0082) |
 | 3054 Absolute: Fist of True Strength | 3 604 | 1 802 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 | 2802 Rising Dragon IV | 30 043 | 17 446 | `mechanic`: the rest is the Sea Dragon effect, which needs 1 shard |
 | 2790 Sea Burial III | 20 152 | 10 076 | `mechanic`: the rest is the Sea Dragon effect, which needs 1 shard |
 | 3057 Absolute: Sweeping Kick | 5 424 | 2 712 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 3055 Absolute: Triple Flying Kick | 3 368 | 1 774 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
-| 2732 Wolf's Frenzy | 1 653 | 0 | `our data`: no attack was read |
+| 2732 Wolf's Frenzy | 1 653 | 1 653 | counted in full since 2026-12-28: one attack on one enemy |
 
 ## Second look, 2026-12-27
 

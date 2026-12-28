@@ -66,7 +66,7 @@ Skills whose largest use in the app is below the sum of their tooltip:
 | 1722 Greatsword Training V | 3 356 | 1 572 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 2833 Absolute: Heavy Strike | 4 006 | 3 204 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 2831 Absolute: Slash | 6 096 | 1 524 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 2852 Absolute: Take Down | 2 931 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
+| 2852 Absolute: Take Down | 2 931 | 0 | `our data`: a grab. Its damage comes only on a caught enemy, and the files do not say if a monster is caught (decision 0082) |
 
 ## Second look, 2026-12-27
 

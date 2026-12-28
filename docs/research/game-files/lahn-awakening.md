@@ -17,8 +17,8 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | hits not explained | 0 |
 | with ways into other skills | 51 |
 | starts | 85 |
-| pairs "start of A into B" with a way in | 2111 |
-| of them only with a condition that could not be judged | 105 |
+| pairs "start of A into B" with a way in | 2169 |
+| of them only with a condition that could not be judged | 52 |
 
 ## Checks
 
@@ -32,7 +32,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | skills with damage | 47 in both; 2 only here, 25 only in ours |
 | hits against the tooltip | 33 same; 11 same, with a key held or pressed; 4 same, with every max used; 3 each tooltip line alone |
 | the time rule against the lengths stored in the class's file | 4371 of 4376 directly, 4 more when counted in steps of 1/100 s; 63 with slow motion left out |
-| ways into a skill, on foot, with a condition that has no name | 43008 of 170944: kind 21 42681, word 216 314, word 75 13 |
+| ways into a skill, on foot, with a condition that has no name | 327 of 170944: word 216 314, word 75 13 |
 
 ## Differences
 
@@ -69,7 +69,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 
 Left out of the table: 1 lines that differ by an "x" the website dropped.
 
-Conditions that could not be judged, by the pairs that need them: `kind21?(1,0,0)` 53; `not learned(7154)` 52.
+Conditions that could not be judged, by the pairs that need them: `not learned(7154)` 52.
 
 Leaps, taken to land on level ground: 3004 Morning Dew III, 3312 Absolute: Fragrant Stigma, 3321 Absolute: Spring Breeze, 3322 Absolute: Ethereal Dance, 3326 Cymbidium Trail.
 
@@ -101,13 +101,13 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 3279 | Furor IV | 7 | 3763% x2 | same | 257 |
 | 3280 | Flow: Dancing with Death | 7 | 3763% x4 | same | 268 |
 | 3281 | Flailing Blades | 5 | 4132% x1 | same, with every max used | 264, 258 |
-| 3286 | Deadly Dance III | 8 | 4074% x1 | same, with every max used | 244, 7, 240 |
+| 3286 | Deadly Dance III | 8 | 4074% x1 | same, with every max used | 244, 251, 240 |
 | 3289 | Tailspin III | 10 | 6265% x1, 6265% x3 | same, with a key held or pressed | 165, 435 |
 | 3290 | Flow: Vice | 10 | 7748% x2 | same | 265 |
 | 3291 | Blood Moon Twist | 7 | 7518% x2 | same | 323, 291 |
-| 3292 | Soul Raid | 15 | 2129% x2 | same, with a key held or pressed | 110, 7, 110 |
+| 3292 | Soul Raid | 15 | 2129% x2 | same, with a key held or pressed | 91, 97, 91 |
 | 3294 | Eradication III | 5 | 4797% x2, 6016% x2 | same, with a key held or pressed | 290, 290 |
-| 3296 | Bridled Despair IV | 7 | 4587% x3, 4587% x1 | same, with a key held or pressed | 366, 366, 7 |
+| 3296 | Bridled Despair IV | 7 | 4587% x3, 4587% x1 | same, with a key held or pressed | 366, 366, 373 |
 | 3297 | Bleeding Hearts | 7 | 4515% x3, 4233% x2 | same | 277, 270 |
 | 3300 | Absolute: Moon Slash | 0 | 2857% x2, 2857% x2, 2857% x3, 3188% x1, 3188% x1, 3188% x2 | each tooltip line alone | 194, 184, 323 |
 | 3301 | Absolute: Pendulum Kick | 4 | 1266% x2 | same | 254, 278 |
