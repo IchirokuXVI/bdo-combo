@@ -79,7 +79,8 @@ nothing built: their figures were right.
 of its rounds (N10), Agent Awakening, Drakania Awakening, Nova Awakening, Seraph, Deadeye,
 Berserker Succession, Woosa Succession but for its storm clouds, Dosa Awakening, Dark Knight Succession, Woosa Awakening,
 Sage Awakening, Wizard Succession, Shai, Maegu Awakening, Corsair Awakening but for its secret weapon, Ranger Awakening,
-both Hashashin, both Striker, Maehwa Succession and Wukong. Witch Succession and Guardian Succession need nothing built.
+both Hashashin, both Striker, Maehwa Succession, Wukong, Drakania Succession and Mystic Succession. Dosa Succession's fog
+was built before, as a passive with levels ([decision 0060](decisions/0060-class-passives-in-a-combo.md), point 8). Witch Succession and Guardian Succession need nothing built.
 
 ## Exceptions that hold in one style only
 
@@ -105,7 +106,7 @@ Dosa Succession alone.
 |---|---|---|---|
 | N1 | **built** ([decision 0081](decisions/0081-what-a-class-builds-up.md), as N2, N3, N4, N7, N11 and N12): something with a time: a mark on the enemy, a buff, or a helper on the ground. A use off cooldown, a hit, or either gives it | Kunoichi S, Musa S, Woosa S, Dosa A, Dark Knight S, Woosa A, Hashashin A, Corsair A, Hashashin S | |
 | N2 | a skill that asks for a mark, for several, or for enough of a counter (N3): it does other damage, may take another time, or sets off an attack of its own, and it uses up what it asked for | Kunoichi S, Woosa S, Dosa A, Dark Knight S, Witch S, Hashashin A, Drakania S, Mystic S, Hashashin S | |
-| N3 | a counter or a level that skills and hits raise: how much each gives, the most it holds, how much a skill takes, and, where it fades, the time of each level and what it falls to | Dosa S, Drakania S, Mystic S | |
+| N3 | **built**: a counter or a level that skills and hits raise: how much each gives, the most it holds, how much a skill takes, and, where it fades, the time of each level and what it falls to | Dosa S, Drakania S, Mystic S | |
 | N4 | a use on cooldown, with its own damage: free, or only with a mark. It does not start the cooldown again. A skill whose damage on cooldown is not known is not offered | Kunoichi S, only for the release of 4664, Ninja S, Musa S, Witch S, Sage A, Shai, Agent S, Ranger A, Maehwa S | |
 | N5 | extra hits that come by themselves when something with its own cooldown is ready | Musa S, Corsair A | |
 | N6 | a class buff toggle that also sets a state | Agent A, Agent S, Nova A | |
@@ -929,7 +930,7 @@ A skill that gives fog raises the level by one and starts its time; at 4 it star
 
 **Simplification**: in a loop the fog is always at level 4 (the owner). A single pass without fog before it starts at 0 and climbs.
 
-**Data to add**: which skills give fog, and at which hit.
+**Data**: which skills give fog is in [`class-passives.json`](../docs/research/damage/class-passives.json). Its AP is not counted (decision 0060, point 1).
 
 **At the start**: a loop: level 4. A single combo: none.
 
@@ -1243,7 +1244,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/drakania-succ
 
 **Simplification**: none for the count: six skills spend 18 a pass and the givers give 9 + 9 + 6 + 6 at most, so a combo without them runs dry. A loop that uses 6921 and 6923 once each pays for all six.
 
-**Data to add**: both lines and both times of the six skills, and the ions of the six givers. Today the app counts the full charge for 6900, 6980, 6904 and 6908, always; only the plain line for 6917; and 6981 without its 11 655%.
+**Data**: added 2026-12-28: both lines of the six skills, and the ions of five givers; 7067 is not in our data. The way in takes the same time with ions or without. A start that charges in full does the full damage and takes no ion.
 
 **At the start**: 18 ions.
 
@@ -1327,13 +1328,13 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/mystic-succes
 
 **Simplification**: a spender is strong when at least 2 filling skills stand between it and the spender before it, 3 if there is none before it. A wait or a dodge starts the count again. Which skills fill: all Succession attacks but Sea Burial and the spenders.
 
-**Data to add**: both lines of the three spenders, and which skills fill.
+**Data**: added 2026-12-28: both lines of the three spenders. 9 skills fill: the 8 whose tooltip says "Recovers Martial Spirits per attack" (5384, 5387, 5390, 5394, 5398, 5402, 5403, 5405) and 2787 Hurricane Kick, which a player's loop needs. 5408 charged by holding its key is strong with no shard. 4058 Raging Wolf gives all 3.
 
 **At the start**: a loop: 3 shards. A single combo: none.
 
 **Needs**: N2, N3, N11, N12, N13.
 
-**Check**: Pansy's loop has 4 spenders with 2 or 3 skills before each: all strong, 2 x 27 112 + 34 274 + 28 162 = 116 660%. The app counts 5408 at its full 34 274% already, but 5404 and 5406 plain: 2 x 12 518 + 34 274 + 12 452 = 71 762%, so it is 44 898% short for one loop.
+**Check**: Pansy's loop has 4 spenders with 2 or 3 skills before each: all strong, 2 x 27 112 + 34 274 + 28 162 = 116 660%. In the app since 2026-12-28 (`src/data/classStates.test.ts`).
 
 ## Striker Succession
 

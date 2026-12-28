@@ -14,8 +14,6 @@ so an older patch).
 
 | spec | skill | app | should be | cause and proof |
 |---|---|---|---|---|
-| Woosa Succession | 7612 Prime: Wingbeat | 10 848% | 32 542% with SPACE held | the extra attack, 2 x 10 847%, is in the files (`Throw_Fan_C_Flow_Power_End`); our data has no way into it |
-| Corsair Awakening | 6695 Cap'n's Orders: Open Fire! | 19 394% | 45 256% with F held | the last attacks, 2 x 12 931%, are in the files (`Backstep_Up_Flow_Shoot`); our data has no way into them |
 | Witch Succession | 4950 Prime: Blizzard: Storm | 43 506% | up to 101 520% | the tooltip adds 18 hits of 3223%. The files show one line only, so which attacks they are is open |
 | Archer | 6763 Flow: Grand Bloom | 9 171% | open | the tooltip has a "max", which the app does not count, as it did not for Nova's 5910. But its attacks go in 7 directions, so how many reach one enemy is not known |
 
@@ -63,7 +61,7 @@ Spirit), 1926 and 2555 of Tamer Awakening (a line for each beast), 9618 Tusita's
 | why | skills |
 |---|---|
 | two ways of using it that exclude each other, tapped, held or charged; the app has both, and a use plays one | 5164 Searing Fang, 9158 Death's Wake, 5308 Prime: Lightning, 9829 Purga: Bursting Rancor (charged: 45 012%), 4226 Prime: Divine Power |
-| a mechanic of the class decides which line counts | 6917, 6981 (ions); 5404, 5406, 5408 (Martial Spirit, Mystic Succession); 2802, 2790 (the same, Awakening); 1796 (shard) |
+| a mechanic of the class decides which line counts, and the app follows it since 2026-12-28 | 6900, 6917, 6980, 6904, 6908, 6981 (ions); 5404, 5406, 5408 (Martial Spirit, Mystic Succession); 2802, 2790 (the same, Awakening); 1796 (shard, the plain line) |
 | the tooltip writes one line for several attacks, "Attacks 1 and 2" | 4220 Prime: Sword of Judgment: 2 x 4219 + 2 x 9715 = 27 868% |
 | two attacks in the files where the tooltip and the sheet have one | 7048 Legacy, only when it is entered from the two-spear stance (frames 9 and 14 of `LeftRightSpear`); 5119% otherwise |
 | "max N hits" | 5432, 5904, 5208, 7630, 7608, 7696, 7712, 9150, 7967, 4999, 6309, 6333, 1755, 1768, 1810, 2869, 2394, 7340, 7365, 7388 |
@@ -87,5 +85,4 @@ Looked up in the action files and Frame Atlas on 2026-12-27. 6329 (Sage) and 970
 
 | spec | what |
 |---|---|
-| Wukong | it mixes rank III and final versions |
 | Witch Succession | the combos of the page use 4963, the number of the Wizard; the Witch's is 4964 |

@@ -42,10 +42,18 @@ export type StateUse = {
   up?: ReadonlySet<string>
   /** `false`: it has attacks and none has landed. */
   landed?: boolean
+  /** The start of the skill it is. Left out for a skill with no version. */
+  start?: string
 }
 
 /** Something that uses a state up, for the worth of building it. */
-export type Spend = { skill: string; takes: Readonly<Record<string, number>>; up: ReadonlySet<string> }
+export type Spend = {
+  skill: string
+  takes: Readonly<Record<string, number>>
+  up: ReadonlySet<string>
+  /** A start that does. Left out: every one. */
+  start?: string
+}
 
 export type ClassStates = {
   /** Adds what is up at the first step of a combo. */
@@ -208,7 +216,7 @@ export function statesOf(
       }
       if (forms.length > 0) up.add(FORM + (formOf(started.keys()) ?? ''))
     },
-    use: (started, { skill, at, up = new Set(), landed }) => {
+    use: (started, { skill, at, up = new Set(), landed, start }) => {
       const form = changesForm.has(skill) ? formOf(started.keys()) : undefined
       if (form !== undefined) {
         started.delete(FORM + form)
@@ -217,10 +225,11 @@ export function statesOf(
       const given = givesOf.get(skill) ?? []
       if (given.length === 0 && !changes.has(skill)) return
       const holds = holdsOf(up)
-      const version = versionOf(mechanics, skill, holds)
+      const version = versionOf(mechanics, skill, holds, start)
       // A use left before its first hit uses nothing up.
       if (landed !== false) {
-        for (const { takes = {} } of [...(version ? [version] : []), ...conditionalOf(mechanics, skill, holds)]) {
+        const more = conditionalOf(mechanics, skill, holds).filter((one) => start === undefined || inStart(one, start))
+        for (const { takes = {} } of [...(version ? [version] : []), ...more]) {
           for (const [id, amount] of Object.entries(takes)) {
             const state = byId.get(id)!
             const now = levelAt(started, state, at)
@@ -282,10 +291,10 @@ export function statesOf(
       }),
       ...(forms.length > 0 ? [{ id: FORM + formOf(up), level: 1 }] : []),
     ],
-    spends: conditional.flatMap(({ skill, takes, with: asked = {}, on_cooldown: cooldown }) => {
+    spends: conditional.flatMap(({ skill, takes, with: asked = {}, on_cooldown: cooldown, starts }) => {
       // A use on cooldown is one more use, not a stronger one: what it adds is not known before its time is.
       if (!takes || cooldown === 'only') return []
-      return [{ skill: String(skill), takes, up: new Set(Object.entries(asked).map(([id, level]) => codeOf(id, level))) }]
+      return [{ skill: String(skill), takes, up: new Set(Object.entries(asked).map(([id, level]) => codeOf(id, level))), start: starts?.[0] }]
     }),
   }
 }

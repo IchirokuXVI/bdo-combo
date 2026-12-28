@@ -85,6 +85,8 @@ export type Use = {
    * with its own critical hit bonus. None: always `base`.
    */
   under?: (up: ReadonlySet<string>) => readonly { base: number; crit: number }[]
+  /** The start of the skill it is, for one that has `under`: some versions are only in some starts. */
+  start?: string
   /** The codes of the effects it applies. */
   applies: readonly string[]
   /**
@@ -1120,7 +1122,7 @@ export function rulesOf(
   ) => {
     /** The codes it applies or renews. */
     const applied = new Set<string>()
-    states?.use(started, { skill, at, up, landed: use.landed })
+    states?.use(started, { skill, at, up, landed: use.landed, start: use.start })
     // The buffs of a skill are "nullified during cooldown".
     for (const code of up?.has(ON_COOLDOWN) ? [] : use.applies) {
       if (code === without || !lengths.has(code)) continue

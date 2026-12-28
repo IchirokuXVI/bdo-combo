@@ -335,8 +335,8 @@ export function growerOf(
   const rules = rulesOf({ ...data, source }, options, effects)
   // What one of each state is worth: the most that a skill gains by using it up, shared out over all it takes.
   const worth = new Map<string, number>()
-  for (const { skill, takes, up } of rules.states?.spends ?? []) {
-    const use = source.atEnd(skill, undefined)
+  for (const { skill, takes, up, start } of rules.states?.spends ?? []) {
+    const use = source.atEnd(skill, start)
     if (!use) continue
     const gain = rules.damageOf(skill, use, up) - rules.damageOf(skill, use, new Set())
     const amount = Object.values(takes).reduce((sum, one) => sum + one, 0)

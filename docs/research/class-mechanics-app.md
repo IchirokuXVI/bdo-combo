@@ -72,9 +72,9 @@ a skill because of a state ([decision 0081](../../specs/decisions/0081-what-a-cl
 | Wukong | Fighting Buddha | partly | N7, counted as always on | the versions are known; 12 empowered skills use what one C in a combo gives back |
 |  | Final version in place of rank III | yes, since 2026-12-28 | nothing | 15 skills with the same keys (tooltips) |
 |  | The gourd out of another skill | yes | nothing: it has a start of its own | 3 hits, not 5 |
-| Drakania Succession | Ions | no | N2, N3, N12, N13 | who gives and who takes (tooltips, S71); only on hit (S260) |
+| Drakania Succession | Ions | yes, since 2026-12-28 | nothing | who gives and who takes (tooltips, S71); only on hit (S260) |
 |  | Two waves or one | no | N7, by the counter | S260 |
-| Mystic Succession | Shards: a spender is strong only when they are full | partly | N2, N3, N12, N13 | both lines of each spender |
+| Mystic Succession | Shards: a spender is strong only when they are full | yes, since 2026-12-28 | nothing | both lines of each spender |
 |  | Entering a skill at its last hits | yes | nothing | Fist Fury after Roaring Tiger, as in combo D: the files give the start |
 | Maehwa Succession | Red Blade | yes, since 2026-12-28 | nothing | damage (S71) of the five skills; times in the files |
 |  | Four skills on cooldown | yes, since 2026-12-28 | nothing | 30 to 47% (S71) |

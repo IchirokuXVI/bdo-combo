@@ -160,6 +160,30 @@
     {"skills": [7048]}
    ]
   },
+  "drakania-succession": {
+   "states": [
+    {"id": "ions", "name": "3 ions", "most": 6, "start": 6, "why": "Up to 18 ions can be stored, and each use at max output takes 3. A fight starts with all of them."}
+   ],
+   "gives": [
+    {"state": "ions", "skills": [6921, 6923], "amount": 3, "on": "hit"},
+    {"state": "ions", "skills": [6919, 7046], "amount": 2, "on": "hit"},
+    {"state": "ions", "skills": [6911]}
+   ],
+   "versions": [
+    {"skill": 6900, "what": "Max ion output", "with": {"ions": 1}, "takes": {"ions": 1}, "by": 1, "tooltip": 6900, "why": "Max output takes 3 ions.", "starts": ["b", "c", "d", "e"]},
+    {"skill": 6900, "what": "Without ions", "percents": [7194, 7194, 0, 0], "tooltip": 6900, "why": "Fewer than 3 ions are stored: it comes out with its normal damage.", "starts": ["b", "c", "d", "e"]},
+    {"skill": 6917, "what": "Max ion output", "with": {"ions": 1}, "takes": {"ions": 1}, "by": 1, "tooltip": 6917, "why": "Max output takes 3 ions."},
+    {"skill": 6917, "what": "Without ions", "percents": [6844, 6844], "tooltip": 6917, "why": "Fewer than 3 ions are stored: it comes out with its normal damage."},
+    {"skill": 6980, "what": "Max ion output", "with": {"ions": 1}, "takes": {"ions": 1}, "by": 1, "tooltip": 6980, "why": "Max output takes 3 ions.", "starts": ["b", "c"]},
+    {"skill": 6980, "what": "Without ions", "percents": [7070, 7070], "tooltip": 6980, "why": "Fewer than 3 ions are stored: it comes out with its normal damage.", "starts": ["b", "c"]},
+    {"skill": 6904, "what": "Max ion output", "with": {"ions": 1}, "takes": {"ions": 1}, "by": 1, "tooltip": 6904, "why": "Max output takes 3 ions.", "starts": ["a", "c"]},
+    {"skill": 6904, "what": "Without ions", "percents": [3448, 3448, 3448, 3448], "tooltip": 6904, "why": "Fewer than 3 ions are stored: it comes out with its normal damage.", "starts": ["a", "c"]},
+    {"skill": 6908, "what": "Max ion output", "with": {"ions": 1}, "takes": {"ions": 1}, "by": 1, "tooltip": 6908, "why": "Max output takes 3 ions.", "starts": ["b", "c"]},
+    {"skill": 6908, "what": "Without ions", "percents": [2289, 2289, 6869, 6869], "tooltip": 6908, "why": "Fewer than 3 ions are stored: it comes out with its normal damage.", "starts": ["b", "c"]},
+    {"skill": 6981, "what": "Max ion output", "with": {"ions": 1}, "takes": {"ions": 1}, "by": 1, "tooltip": 6981, "why": "Max output takes 3 ions."},
+    {"skill": 6981, "what": "Without ions", "percents": [7491, 7491, 0, 0], "tooltip": 6981, "why": "Fewer than 3 ions are stored: it comes out with its normal damage."}
+   ]
+  },
   "hashashin-awakening": {
    "states": [
     {"id": "twisters", "name": "Sand Twisters", "seconds": 10, "why": "Aal's Breath leaves five twisters for 10 s."}
@@ -252,6 +276,24 @@
    "added": [
     {"skill": 2790, "what": "Sea Dragon", "percent": 5038, "hits": 2, "tooltip": 2790, "why": "A normal rotation always has a Martial Spirit Shard, and with one the skill adds the Sea Dragon."},
     {"skill": 2802, "what": "Sea Dragon", "percent": 12597, "hits": 1, "tooltip": 2802, "why": "A normal rotation always has a Martial Spirit Shard, and with one the skill adds the Sea Dragon."}
+   ]
+  },
+  "mystic-succession": {
+   "states": [
+    {"id": "shards", "name": "Martial Spirit Shard", "most": 3, "wait_ends": true, "why": "Skills used one after another fill the shards. A wait starts the row again."}
+   ],
+   "gives": [
+    {"state": "shards", "skills": [2787, 5384, 5387, 5390, 5394, 5398, 5402, 5403, 5405], "on": "hit"},
+    {"state": "shards", "skills": [5404, 5406, 5408], "with": {"shards": 3}, "on": "hit"},
+    {"state": "shards", "skills": [4058], "amount": 3}
+   ],
+   "versions": [
+    {"skill": 5404, "what": "3 Martial Spirit Shards", "with": {"shards": 3}, "takes": {"shards": 3}, "by": 1, "tooltip": 5404, "why": "It takes all 3 Martial Spirit Shards.", "starts": ["b", "c", "d", "e"]},
+    {"skill": 5404, "what": "Without 3 shards", "percents": [6259, 6259], "tooltip": 5404, "why": "It needs 3 Martial Spirit Shards: with fewer it does its normal damage.", "starts": ["b", "c", "d", "e"]},
+    {"skill": 5406, "what": "3 Martial Spirit Shards", "with": {"shards": 3}, "takes": {"shards": 3}, "tooltip": 5406, "why": "It takes all 3 Martial Spirit Shards.", "starts": ["b", "c"], "percents": [14081, 14081]},
+    {"skill": 5406, "what": "Without 3 shards", "percents": [6226, 6226], "tooltip": 5406, "why": "It needs 3 Martial Spirit Shards: with fewer it does its normal damage.", "starts": ["b", "c"]},
+    {"skill": 5408, "what": "3 Martial Spirit Shards", "with": {"shards": 3}, "takes": {"shards": 3}, "by": 1, "tooltip": 5408, "why": "It takes all 3 Martial Spirit Shards.", "starts": ["c", "d", "a", "b", "e"]},
+    {"skill": 5408, "what": "Without 3 shards", "percents": [6552, 6552], "tooltip": 5408, "why": "It needs 3 Martial Spirit Shards: with fewer it does its normal damage.", "starts": ["c", "d"]}
    ]
   },
   "ninja-succession": {

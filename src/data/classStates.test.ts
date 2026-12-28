@@ -2,9 +2,11 @@ import { describe, expect, it } from 'vitest'
 import deadeyeFile from '../../docs/research/deadeye-ascension/game-skills.json'
 import dosaFile from '../../docs/research/dosa-awakening/game-skills.json'
 import drakaniaFile from '../../docs/research/drakania-awakening/game-skills.json'
+import drakaniaSuccessionFile from '../../docs/research/drakania-succession/game-skills.json'
 import kunoichiFile from '../../docs/research/kunoichi-succession/game-skills.json'
 import maeguFile from '../../docs/research/maegu-awakening/game-skills.json'
 import musaFile from '../../docs/research/musa-succession/game-skills.json'
+import mysticFile from '../../docs/research/mystic-succession/game-skills.json'
 import wizardFile from '../../docs/research/wizard-succession/game-skills.json'
 import woosaFile from '../../docs/research/woosa-succession/game-skills.json'
 import { buildingOptions, fromSeq } from './comboBuilder.ts'
@@ -176,5 +178,39 @@ describe('a stronger start', () => {
         .damage!
     expect(encore('7340 7341')).toBeCloseTo(14860 * 2.13085, 0)
     expect(encore('7350 7340 7341')).toBeCloseTo(18575 * 2.13085, 0)
+  })
+})
+
+describe('a counter', () => {
+  // class-mechanics.md, "Drakania Succession", Check: 18 ions pay for six skills, and Skewer and Abyssal Fang give 18 again.
+  it('runs dry after what it can pay for, and is filled again', () => {
+    const drakania = dataOf(drakaniaSuccessionFile, 'drakania-succession')
+    const lastOf = (seq: string) =>
+      scoreCombo({ seq, kind: 'combo', source: 'ours' }, drakania, optionsOf('drakania-succession')).steps.at(-1)!
+        .damage!
+    // Its critical hits are certain: 2.79500 times as much, dps-method.md.
+    expect(lastOf('6981 6917 6980 6904 6908 6900 ~6917')).toBeCloseTo(2 * 6844 * 2.795, 0)
+    expect(lastOf('6981 6917 6980 6904 6908 6900 6921 6923 ~6917')).toBeCloseTo(2 * 14226 * 2.795, 0)
+  })
+
+  // class-mechanics.md, "Mystic Succession", Check: the loop of a player has four strong spenders.
+  it('needs three fillers from nothing and two after a skill that used it up, and a wait ends it', () => {
+    const mystic = dataOf(mysticFile, 'mystic-succession')
+    const plain = { ...mystic, source: { ...mystic.source, states: () => undefined } }
+    const damageOf = (seq: string, kind: 'combo' | 'loop', data = mystic) =>
+      scoreCombo({ seq, kind, source: 'ours' }, data, optionsOf('mystic-succession')).steps.map(
+        ({ damage }) => damage!,
+      )
+    // With nothing built up each does its lower damage.
+    const loop = '~5403 5394 5404 2787 5384 5408 5402 5394 5404 5390 5398 5406'
+    const [counted, lower] = [damageOf(loop, 'loop'), damageOf(loop, 'loop', plain)]
+    expect([2, 5, 8, 11].map((n) => counted[n] / lower[n])).toEqual(
+      [13556 / 6259, 17137 / 6552, 13556 / 6259, 14081 / 6226].map((share) => expect.closeTo(share, 6)),
+    )
+    const share = (seq: string) => damageOf(seq, 'combo').at(-1)! / damageOf(seq, 'combo', plain).at(-1)!
+    expect(share('5384 5387 5404')).toBeCloseTo(1, 6)
+    expect(share('5384 5387 5390 5404')).toBeCloseTo(13556 / 6259, 6)
+    expect(share('5384 5387 5390 5404 5398 5408')).toBeCloseTo(1, 6)
+    expect(share('5384 5387 5390 ~5384 5404')).toBeCloseTo(1, 6)
   })
 })

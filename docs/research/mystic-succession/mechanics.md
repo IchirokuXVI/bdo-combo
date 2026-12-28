@@ -17,7 +17,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | what it changes | with 3, 5406 Prime: Rage Hammer does 14 081% x2 for 6226% x2, 5404 Prime: Roaring Tiger 13 556% x2 for 6259% x2, 5408 Prime: Wave Orb 17 137% x2 for 6552% x2 and charges faster. 5465 Crouching Wolf gives Attack Speed +20% for 10 s in place of +10% |
 | used up or runs out | all 3 at once by the three skills, 1 by Crouching Wolf |
 | when it does not work | fewer than 3: the plain skill |
-| what the app does today | the plain skill is counted: 12 452, 12 518 and 13 104% |
+| what the app does | counted since 2026-12-28: 9 skills give a shard each once they hit, a spender needs 3, takes them and leaves one, and a wait ends the row. A combo starts with none |
 | source of each value | tooltips of 5457, 5404, 5406, 5408, 5465; `sub resource(4,30,0)` in the ways in |
 
 ## Combos
@@ -39,20 +39,18 @@ Both are from the class sheet (S71); the name of B names a second player, Doll. 
 
 | what | reason | what was checked |
 |---|---|---|
+| Since 2026-12-28, with the shards: A does 434 956% (sheet 563 595%), and its last skill starts at 5.91 s (sheet: 5.93 s in all) | `mechanic` | `computed` with the app's method, critical hits and buffs included. The sheet has all three spenders strong. By our rule 5408 has no shards at the start, and 5404 has two after 2787 and 5384: with 3063 and 3064 as fillers, or a start with all three, they would be (question 48) |
 | A, 2787 Hurricane Kick: cannot follow Prime: Wave Orb (exit); put a wait before it | `not known` | ways into the skill in the action files; the player may press something in between |
 | 3064 Absolute: Elbow Edge, row "Elbow Edge": sheet 4 332%, ours 5 082% | `not known` | no whole number of the tooltip's hits gives the sheet's figure |
 | 5408 Prime: Wave Orb, row "Wave Orb Cancel": sheet 34 274%, ours 34 274% | none any more | put right since the page was written (#118 to #128) |
-| 5404 Prime: Roaring Tiger, row "Roaring Tiger Cancel": sheet 27 112%, ours 12 518% | `mechanic` | 2 of 2 hits of 13556%; the row counts the enhanced attack that spends 3 shards |
 | 5398 Prime: Fist Fury IV, row "Fist Fury Last 2 hits": sheet 15 384%, ours 26 922% | `our data` | the sheet counts 4 hits of 3846% (at most 5); the app has fewer hits |
 | 5402 Prime: Thunder Pound IV, row "Thunderpound Short": sheet 14 434%, ours 18 558% | `cut short` | the sheet counts 7 of 7 hits of 2062%: its row leaves the skill early |
 | 3063 Absolute: Death Clout, row "Death Clout Flow Full": sheet 39 744%, ours 13 248% | `our data` | the sheet counts 3 times the tooltip; the app has fewer hits |
-| 5406 Prime: Rage Hammer, row "Rage Hammer Cancel": sheet 28 162%, ours 12 452% | `mechanic` | 2 of 2 hits of 14081%; the row counts the enhanced attack that spends 3 shards |
 | A, time of a step: 0 of 9 within 10%; most apart: Rage Hammer Cancel (sheet 0.65 s, ours 2.85 s), Wave Orb Cancel (sheet 0.48 s, ours 1.64 s), Thunderpound Short (sheet 0.70 s, ours 1.35 s), Death Clout Flow Full (sheet 1.10 s, ours 0.60 s) | `not known` | The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 6 of the 9. All are in the table of times of the overview |
 | 5394 Prime: Hidden Claw IV, row "Hidden Claw Short": sheet 14 640%, ours 21 960% | `cut short` | the sheet counts 4 hits of 3660% (at most 4): its row leaves the skill early |
 | B, time of a step: 0 of 13 within 10%; most apart: Roaring Tiger Cancel (sheet 0.35 s, ours 4.02 s), Wave Orb Cancel (sheet 0.48 s, ours 1.66 s), Thunderpound Short (sheet 0.70 s, ours 1.37 s), Death Clout Flow Full (sheet 1.10 s, ours 0.60 s) | `not known` | The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 8 of the 13. All are in the table of times of the overview |
 | 3064 Absolute: Elbow Edge: in both combos, in none of our three | `our search` | it hits in our engine (cooldown 5 s, 1 694% a use), and our three combos leave it out: the search ranks others higher |
 | 5402 Prime: Thunder Pound IV: in both combos, in none of our three | `our search` | it hits in our engine (cooldown 5 s, 18 558% a use), and our three combos leave it out: the search ranks others higher |
-| 5406 Prime: Rage Hammer: in both combos, in none of our three | `mechanic` | we count it without shards, at less than half |
 | 5384 Prime: Tornado Kick III: in both combos, in none of our three | `our search` | it hits in our engine (cooldown 5 s, 14 578% a use), and our three combos leave it out: the search ranks others higher |
 
 Skills whose largest use in the app is below the sum of their tooltip:
@@ -75,7 +73,7 @@ For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game
 
 | what | how sure | source |
 |---|---|---|
-| The app counts 5408 with 3 shards always, and 5404 and 5406 never | computed | 34 274, 12 518 and 12 452%, `combo_compare.mjs list`, 2026-12-27 |
+| The app counted 5408 with 3 shards always, and 5404 and 5406 never, until 2026-12-28 | computed | 34 274, 12 518 and 12 452%, `combo_compare.mjs list`, 2026-12-27 |
 | The three strong skills ask for 30 pieces and take all of them | files | `sub resource(4,30,0)` on 5406, 5404 and 5408 |
 | 5406 14 081% x2 for 6226% x2; 5404 13 556% x2 for 6259% x2; 5408 17 137% x2 for 6552% x2 | tooltips | 2.26, 2.17 and 2.62 times the plain skill (computed) |
 | From nothing, three skills in a row give 3 shards; right after a spender, two are enough, because hits that follow without a break give one more | player | S219, 2026-05-14. This answers questions 19 and 21, if the owner agrees |
@@ -111,7 +109,7 @@ players, not tested by us.
 
 **D**, Doll, S71, by name: Elbow Edge, Wave Orb (cut), Hurricane Kick, Death Clout, Roaring Tiger (cut), Fist Fury (last 2 hits), Thunder Pound (short), Death Clout, Rage Hammer (cut), Somersault, Tornado Kick, Hidden Claw (short), Roaring Tiger (cut).
 
-**In the app**: a combo can be made; two of the three strongest skills count less than half. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+**In the app**: right since 2026-12-28, but for what question 48 asks. The loop of Pansy has its four strong spenders. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
 
 Still missing: which fillers give how much (question 48).
 

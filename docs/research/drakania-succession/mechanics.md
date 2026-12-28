@@ -17,7 +17,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | what it changes | with 3 or more, 6 skills go at max ion output at once, without the charge: 6900 Brimbolt Strike 14 975% x2 for 7194% x2, 6917 Blazing Strike 14 226% x2 for 6844% x2, 6980 Sundering Claw 13 359% x2 for 7070% x2, 6904 Eviscerate, 6908 Markthanan's Flourish, 6981 Ascent |
 | used up or runs out | 3 for each use |
 | when it does not work | fewer than 3: the skill has to be charged; Skewer and Abyssal Fang store nothing on cooldown |
-| what the app does today | not known: which of the two damages is counted differs by skill (13 688 of 42 140% for 6917, 36 114 of 47 420% for 6900) |
+| what the app does | counted since 2026-12-28: a use at max output takes 3 ions, and with fewer the skill does its lower damage. A combo starts with 18 |
 | source of each value | tooltips; `sub resource(4,3,0)` in the ways in |
 
 ## Combos
@@ -45,10 +45,8 @@ The player wrote keys; the numbers are ours, from the keys of `game-skills.json`
 
 | what | reason | what was checked |
 |---|---|---|
-| The sheet has these combos at 8.4 to 8.6 s, ours needs 10.5 to 12.2 s for the same skills | `mechanic` | the players skip the charge with stored ions; our times are likely those with a charge, `unverified` |
+| Since 2026-12-28, with the ions and with 6826 for 6978: A does 728 486% (sheet 692 039%) and its last skill starts at 8.64 s (sheet: 8.58 s in all); B does 766 284% (673 366%), at 9.33 s (8.39 s) | none for A; `not known` for B | `computed` with the app's method, critical hits and buffs included. In B we count all five hits of 6919 |
 | A, 6978 Succession: Flow: Brimbolt Wave: left out, no time in our data | `our data` | it has no time in `game-skills.json`: no attack or no start of its own was read, so no step can use it |
-| 6980 Prime: Sundering Claw: in all the combos, in none of our three | `mechanic` | ions are not known to us, and it takes its charge in our times |
-| 6908 Prime: Markthanan's Flourish IV: in all the combos, in none of our three | `mechanic` | ions are not known to us, and it takes its charge in our times |
 
 Skills whose largest use in the app is below the sum of their tooltip:
 
@@ -91,7 +89,7 @@ players, not tested by us.
 | Damage of nearly all her skills went up on 2026-11-19; Markthanan's Heart also works for those who spend ions since 2026-03-26 | official | S231 |
 | The sheet is from before 2026-11-19, so its figures are out of date | sheet | S71: Brimbolt Strike 143.88 plain, 299.5 + 61.64 with ions |
 
-**In the app**: a combo can be made; it counts the full charge for four skills even with no ions left. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+**In the app**: right since 2026-12-28: six skills at max output, then Skewer, Abyssal Fang, Markthanan's Dominion or Brimbolt Annihilation must store ions again. A start that charges in full needs none. 6978 has no start in our data, so A and B are rescored without it. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
 
 Still missing: whether 6923 gives 9 or 6. A look at the ion bar in the game would tell; the tooltip is trusted.
 

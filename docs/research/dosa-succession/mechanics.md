@@ -17,7 +17,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | what it changes | All AP +20 at every level; Critical Hit Rate +7, +12, +28, +42%. From level 2, three skills also lower Damage Reduction by 20, for 5 s, from level 4 for 10 s |
 | used up or runs out | runs out; at level 4 every skill that gives fog starts the 20 s again. The lower levels are much shorter, so a combo that starts without fog must raise it quickly, in a precise order (the owner, from the game, 2026-12-26) |
 | when it does not work | - |
-| what the app does today | not counted |
+| what the app does | the Critical Hit Rate of each level counts, for its seconds, from [`class-passives.json`](../damage/class-passives.json) (decision 0060, point 8). All AP +20 does not (point 1), and 8711 has no start in our data |
 | source of each value | tooltips of 8745, 8714, 8719, 8725; buffs 10465 to 10468 in group 2348; the owner |
 
 ### Warriors of Fog
@@ -30,7 +30,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | what it changes | more attacks of 973% of the general's |
 | used up or runs out | runs out |
 | when it does not work | few targets near: fewer hits |
-| what the app does today | not counted |
+| what the app does | not counted: 8711 has no start in our data, and how many warriors reach one enemy is not known |
 | source of each value | tooltips of 8711 and 8713 |
 
 ## Combos
