@@ -92,7 +92,7 @@ Heart Aiming was tested as 3123 Absolute: Shadow Slash, Heart Aiming, Fatal Blow
 
 The owner unlearned Shackle Target to do it consistently. The client also lists Space for Heart Aiming, from the same moment; not tried.
 
-Ghost Step (920) into the next skill takes 8 to 12.2 frames of 1/60 s at +47% (`computed` from the client, forward, sideways and back). It is a movement skill with no damage, a cooldown of 1 s and a cost of 200 stamina, and has no start in `game-skills.json`. It can cut most skills short right after their last hit, sooner than the next skill could, and several before their first hit. Leaving Shadow Explosion by it before it hits, only for the Spirit, takes 0.22 to 0.29 s; the owner does this when a little damage is missing (2026-12-27).
+Ghost Step (920) into the next skill takes 8 to 12.2 frames of 1/60 s at +47% (`computed` from the client, forward, sideways and back). It is a movement skill with no damage, a cooldown of 1 s and a cost of 200 stamina, and is a step of the app since 2026-12-28, as 4976 Ghost Step ([`steps.json`](../game-files/steps.json)). It can cut most skills short right after their last hit, sooner than the next skill could, and several before their first hit. Leaving Shadow Explosion by it before it hits, only for the Spirit, takes 0.22 to 0.29 s; the owner does this when a little damage is missing (2026-12-27).
 
 What it is worth (`computed`, `improve` of the script below, combos of 15.2 to 16 s): the best combo found with it does 90 343 %/s in 15.24 s, the same one without its two Ghost Steps 87 230 in 15.78 s, 3.6% less. They come after hits: leaving a skill before its first hit added nothing at this length. In no combo of these searches did Heart Aiming follow Sinew Cut. Stamina is not looked at.
 

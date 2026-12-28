@@ -100,12 +100,19 @@ export type GameCuts = {
   early?: GameCut
   between?: readonly GameCut[]
   after_hits?: GameCut
+  /** The skills the game looks at first that have the same keys: one that can be used comes out in place of this one. */
+  behind?: readonly number[]
 }
+
+/** How a skill begins when no skill leads into it and it does not begin from standing. */
+export type Begins = 'moving' | 'after'
 
 /** The pieces in playing order, and the ways out into each other skill, by its number. */
 export type GameRoute = {
   pieces: readonly GamePiece[]
   cuts: Readonly<Record<string, GameCuts>>
+  /** On a start: the way with the key held, or without, that is not the better one, with the skills that only it leads to. */
+  also?: GameRoute
 }
 
 export type GameSkill = {
@@ -132,6 +139,20 @@ export type GameSkill = {
   /** The hits the tooltip promises. A line it repeats counts each time, so it can be more than `damage` adds up to. */
   tooltip_hits: number
   quick_slot_only: boolean
+  /** It can be used while it is on cooldown. */
+  usable_on_cooldown?: true
+  /**
+   * How it begins when no skill leads into it: `moving` only out of a step, a
+   * run, a jump, a dodge or a guard, `after` only out of another skill. None: from
+   * standing, or from a Quick Slot.
+   */
+  begins?: Begins
+  /** From standing, as `behind` of a way out. */
+  behind?: readonly number[]
+  /** One of these must have been used before it, however long ago. */
+  needs?: readonly number[]
+  /** The styles of the generator and the suggestions that leave it out. */
+  not_in?: readonly string[]
   /** The key lines and the other lines of the tooltip, in the game's order. */
   keys: readonly string[]
   tooltip: readonly string[]

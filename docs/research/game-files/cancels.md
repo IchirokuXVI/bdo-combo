@@ -108,8 +108,18 @@ skills would lose ways in, most of them all.
 Condition kind 21, always with the values 1, 0, 0, has no name in the files. In
 the classes looked at (Agent, Drakania, Guardian, Kunoichi, Witch: 435 to 581
 condition sets each) nearly all of its sets lead to a roll, an evade, a step, a
-dash or a jump over a wall. It may ask that the character is free to move:
-`unverified`. A cut that hangs on it is kept and marked.
+dash or a jump over a wall. Frame Atlas names it `weight_level`, 1 on each of
+the 22 skills of our data that ask for it (read 2026-12-27): the character does
+not carry too much. The owner could use those skills after others with nothing
+special done (2026-12-27). It counts as always met, so a cut that hangs on it
+has no mark since 2026-12-28.
+
+## Until when a way out is open
+
+Between 83 and 99% of the ways into a skill have no last frame, so they stay
+open until their piece ends; most of the others close earlier (six specs looked at:
+Kunoichi, Dosa and Musa Succession, Valkyrie and Agent Awakening, Shai; `computed` with
+`ways_out` of `game_files_lib.py`, one-off, 2026-12-28).
 
 ## Open questions
 

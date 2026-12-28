@@ -3,9 +3,9 @@ import { expect, fireEvent, fn, within } from 'storybook/test'
 import agentFile from '../../../docs/research/agent-awakening/game-skills.json'
 import corsairFile from '../../../docs/research/corsair-awakening/game-skills.json'
 import hashashinFile from '../../../docs/research/hashashin-succession/game-skills.json'
-import strikerFile from '../../../docs/research/striker-awakening/game-skills.json'
 import rangerFile from '../../../docs/research/ranger-awakening/game-skills.json'
 import rangerSuccessionFile from '../../../docs/research/ranger-succession/game-skills.json'
+import wizardFile from '../../../docs/research/wizard-awakening/game-skills.json'
 import preview from '../../../.storybook/preview'
 import type { ClassSpec } from '../../data/classes.ts'
 import type { GameChanged, GameSkill, GameSkillsFile } from '../../data/gameSkills.ts'
@@ -186,13 +186,13 @@ export const FromAClassSheet = meta.story({
   },
 })
 
-/** Explosive Jolt: the damage of its hits does not add up to the tooltip's. */
+/** Elvia: Unbalanced Eye: the damage of its hits does not add up to the tooltip's. */
 export const HitsInDoubt = meta.story({
   name: 'Hits in doubt',
   args: {
-    of: { class: 'Striker', spec: 'Awakening' },
-    file: strikerFile as unknown as GameSkillsFile,
-    skill: '4043',
+    of: { class: 'Wizard', spec: 'Awakening' },
+    file: wizardFile as unknown as GameSkillsFile,
+    skill: '6141',
   },
 })
 

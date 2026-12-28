@@ -72,7 +72,7 @@ For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game
 | what | how sure | source |
 |---|---|---|
 | No buff and no counter of the client stands for Overcharged. What is there: the ways out of some actions lead to other starts of the next skill (`_C`, `_NoSpear`), whose first attack comes at the same frame in those we looked at | files | ways into 6331, 6335, 6337 and 6338 |
-| 6338 Bolt starts from inside other skills whether it is on cooldown or not | files | `usable_in_cooldown` of 6338 |
+| 6338 Bolt starts from inside other skills whether it is on cooldown or not. In the app it is a step since 2026-12-28, only off cooldown | files | `usable_in_cooldown` of 6338 |
 | Shock Relay comes twice in a round, between two groups of skills | player | S120 (combo A), 2025-09-25; S190, 2025-11-26, starts with Shift+E and Space instead |
 | The 2nd and 3rd attacks of 6330 take the damage of Spear Bolt | tooltip | 2026-12-24 |
 

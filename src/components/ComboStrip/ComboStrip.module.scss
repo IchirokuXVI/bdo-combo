@@ -101,6 +101,12 @@
   padding-top: var(--space-4);
 }
 
+// The skill's own wait has no button under its text.
+.waitFixed {
+  justify-content: center;
+  padding-top: 0;
+}
+
 .waitSeconds {
   display: block;
   font-weight: var(--weight-600);

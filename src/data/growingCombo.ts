@@ -22,9 +22,9 @@ const EPSILON = 1e-9
 export type Grown = {
   parent?: Grown
   skill: string
-  /** A wait comes before it. */
+  /** A wait is written before it. */
   wait: boolean
-  /** Seconds of that wait. */
+  /** Seconds waited before it: also with none written, for a skill that begins out of a step or a run. */
   waited: number
   /** The hits the skill before it lands, when it is left early for this one (decision 0067). */
   leaves?: number
@@ -63,8 +63,10 @@ export type Pass = {
   /** As in `Grown`, with the link from the last skill to the first. */
   flows: number
   saved: number
-  /** The first skill waits before it starts again. */
+  /** A wait is written before the first skill, which starts it again. */
   wait: boolean
+  /** Seconds waited before the first skill starts again, as in `Grown`. */
+  waited: number
   /** The hits the last skill lands, when it is left early for the first. */
   leaves?: number
 }
@@ -94,6 +96,14 @@ export type Grower = {
    * a skill is not ready again by then and there is no wait.
    */
   again: (combo: Grown, wait: boolean, leaves?: number) => Pass | undefined
+  /**
+   * Whether the game lets the last skill come out (dps-method.md, "What can
+   * start a combo" and "Skills that share their keys"). `comesOut`: whether a
+   * skill can take its keys at all.
+   */
+  sound: (combo: Grown, comesOut: (skill: string) => boolean) => boolean
+  /** The same of its first skill, when `pass` starts it again. */
+  soundAgain: (combo: Grown, pass: Pass, comesOut: (skill: string) => boolean) => boolean
   /** The codes of the buffs that the last skill applies or renews. */
   applies: (combo: Grown) => readonly string[]
   /** The buffs of the combo that are up when it ends, and when each runs out if nothing renews it. */
@@ -143,6 +153,8 @@ function remembering(source: MethodSource): MethodSource {
     }
   })
   const link = once((skill, from, next) => source.link(skill, from, next))
+  const behind = once((skill, from, next) => source.behind(skill || undefined, from, next))
+  const openAtEnd = once(source.openAtEnd)
   const base = once((skill) => source.base(skill))
   return {
     ...source,
@@ -150,6 +162,8 @@ function remembering(source: MethodSource): MethodSource {
     before: (skill, from, next, hits) =>
       hits === undefined ? before(skill, from, next) : early(skill, from, next)(hits),
     leaves: once(source.leaves),
+    behind: (skill, from, next) => behind(skill ?? '', from, next),
+    openAtEnd: (skill, from, next) => openAtEnd(skill, from, next),
     inFull: once((skill, from) => timed(source.inFull(skill, from))),
     atEnd: once((skill, from) => timed(source.atEnd(skill, from))),
     link: (skill, from, next, hits) =>
@@ -339,7 +353,7 @@ export function growerOf(
     let then = known.get(start)
     if (!then) known.set(start, (then = upOf(rules.upAt(started, start))))
     const { up, speed } = then
-    const counts = combo && !wait && (source.base(skill) ?? 0) > 0 && !repeats(combo, skill)
+    const counts = combo && !wait && next.wait === 0 && (source.base(skill) ?? 0) > 0 && !repeats(combo, skill)
     const link = counts ? source.link(combo.skill, combo.from, skill, left) : undefined
     const last = source.atEnd(skill, from)
     return new Added(rules.keyOf(skill), rules.cooldownOf(rules.keyOf(skill)), {
@@ -367,13 +381,11 @@ export function growerOf(
   const again: Grower['again'] = (combo, wait, left) => {
     const { skill: first } = combo.first
     if (source.entryBreak(first, combo.skill, wait)) return undefined
-    const use = wait
-      ? source.inFull(combo.skill, combo.from)
-      : source.before(combo.skill, combo.from, first, left)
+    const { use, least } = rules.leading({ skill: combo.skill, from: combo.from, hits: left }, first, wait)
     if (!use) return undefined
-    const end = combo.start + rules.toSeconds(use, combo.speed)
+    const end = combo.start + rules.toSeconds(use, combo.speed) + least
     if (!wait && end < combo.ready - EPSILON) return undefined
-    const counts = !wait && (source.base(first) ?? 0) > 0 && !repeats(combo, first)
+    const counts = !wait && least === 0 && (source.base(first) ?? 0) > 0 && !repeats(combo, first)
     const link = counts ? source.link(combo.skill, combo.from, first, left) : undefined
     return {
       duration: Math.max(end, combo.ready),
@@ -381,9 +393,24 @@ export function growerOf(
       flows: combo.flows + (link?.flow ? 1 : 0),
       saved: combo.saved + (link?.saves ?? 0),
       wait,
+      waited: least + Math.max(0, combo.ready - end),
       ...(left !== undefined && { leaves: left }),
     }
   }
+
+  const nothing: ReadonlyMap<string, number> = new Map()
+  const sound: Grower['sound'] = ({ parent, skill, start, wait, waited }, comesOut) =>
+    rules.doubtOf(
+      parent?.lastUse ?? nothing,
+      { skill, start, prev: parent, wait, waited },
+      comesOut,
+    ) === undefined
+  const soundAgain: Grower['soundAgain'] = (combo, { duration, wait, waited }, comesOut) =>
+    rules.doubtOf(
+      combo.lastUse,
+      { skill: combo.first.skill, start: duration, prev: combo, wait, waited },
+      comesOut,
+    ) === undefined
 
   const ways = new Map<string, Use | undefined>()
   /** The way out that lands the most, and of those the soonest. */
@@ -405,6 +432,8 @@ export function growerOf(
   return {
     add,
     again,
+    sound,
+    soundAgain,
     leaves: (combo, skill) => leaves(combo.skill, combo.from, skill),
     addAll: (combo, steps) => {
       let grown = combo

@@ -1,9 +1,15 @@
 import { useRef, useState } from 'react'
 import { expect, fireEvent, fn } from 'storybook/test'
 import preview from '../../../.storybook/preview'
+import darkKnightFile from '../../../docs/research/dark-knight-succession/game-skills.json'
 import { stripSteps } from '../../data/builderView.ts'
 import { fromSeq, placeWaits, scoreBuilding } from '../../data/comboBuilder.ts'
+import { sourceData } from '../../data/dpsMethod.ts'
 import { FOOTAGE_DATA as data, FOOTAGE_SKILLS as skills } from '../../data/footageSamples.ts'
+import { gameSource } from '../../data/gameMethod.ts'
+import type { GameSkillsFile } from '../../data/gameSkills.ts'
+import { sourceFor } from '../../data/researchData.ts'
+import { SKILL_ICON_URLS } from '../../data/skillIconUrls.ts'
 import { SelectedSkillBar } from '../SelectedSkillBar/SelectedSkillBar.tsx'
 import { ComboStrip, type ComboStripProps, type StripDrag } from './ComboStrip.tsx'
 
@@ -15,6 +21,20 @@ function steps(seq: string, { loop = false, waits = false } = {}) {
   const result = scoreBuilding(built, loop, data, loop ? {} : { effectsUp: { AP: 6 } })
   return stripSteps(built, result, skills)
 }
+
+const darkKnight = darkKnightFile as unknown as GameSkillsFile
+const darkKnightSteps = (() => {
+  const of = {
+    source: sourceFor('Dark Knight', 'Succession'),
+    data: sourceData(gameSource(darkKnight), 'dark-knight-succession'),
+  }
+  const built = fromSeq('4811 3074')
+  return stripSteps(built, scoreBuilding(built, false, of.data), {
+    ...of,
+    nameOf: (code) => darkKnight.skills[code].name,
+    iconOf: (code) => SKILL_ICON_URLS[code],
+  })
+})()
 
 const MOCK_5 = 'SS FB RR SF FC BH BM GC SS M'
 
@@ -63,6 +83,18 @@ export const Wait = meta.story({
     await expect(canvas.getByText('1.3 s')).toBeVisible()
     await userEvent.click(canvas.getByRole('button', { name: 'Remove the wait before step 4' }))
     await expect(args.onRemoveWait).toHaveBeenCalledWith(3)
+  },
+})
+
+/**
+ * Dark Knight Succession: Absolute: Sudden Attack begins out of a sprint, so
+ * it waits 0.3 s by itself. That wait is the skill's own: it has no button.
+ */
+export const WaitOfTheSkill = meta.story({
+  args: { steps: darkKnightSteps },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByText('0.3 s')).toBeVisible()
+    await expect(canvas.queryByRole('button', { name: /^Remove the wait/ })).toBeNull()
   },
 })
 

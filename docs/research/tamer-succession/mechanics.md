@@ -35,7 +35,7 @@ The player wrote keys; the numbers are ours, from the keys of `game-skills.json`
 **B**: 4486 Prime: Bolt Wave IV, 4507 Prime: Lightning of Earth, 4494 Prime: Upward Claw IV, 2921 Absolute: Flash, 1306 Dark Gaoler, 4503 Prime: Surging Tide III, 4504 Prime: Throat-Burn, 4506 Prime: Fearful Trembling, 4490 Prime: Roaring IV, 4486 Prime: Bolt Wave IV, 4779 Prime: Allround Spinner.
 The player wrote keys; the numbers are ours, from the keys of `game-skills.json`.
 
-**Ours**, the best of the generator at 9 s, "Most damage", default Parameters: 2922 Absolute: Flash Pole Thrust, 4486 Prime: Bolt Wave IV, 4500 Prime: Trample III, 4486 Prime: Bolt Wave IV, 2921 Absolute: Flash, 1306 Dark Gaoler, 4486 Prime: Bolt Wave IV, 4494 Prime: Upward Claw IV, 4490 Prime: Roaring IV, 4486 Prime: Bolt Wave IV, 4505 Prime: Jolt Wave, 2829 Jolt Stab, 4040 Breath Spike, 2923 Absolute: Flash Stance Shift, 4486 Prime: Bolt Wave IV, 4503 Prime: Surging Tide III, 4486 Prime: Bolt Wave IV, 4507 Prime: Lightning of Earth, 4486 Prime: Bolt Wave IV, 4504 Prime: Throat-Burn, 4486 Prime: Bolt Wave IV, 2921 Absolute: Flash, 4486 Prime: Bolt Wave IV, 4494 Prime: Upward Claw IV. 10.41 s, 927 790% damage, 89 096 %/s (the same steps scored again on 2026-12-27) (the same steps scored again on 2026-12-27).
+**Ours**, the best of the generator at 9 s, "Most damage", default Parameters: 4486 Prime: Bolt Wave IV, 4500 Prime: Trample III, 4486 Prime: Bolt Wave IV, 2921 Absolute: Flash, 2922 Absolute: Flash Pole Thrust, 4486 Prime: Bolt Wave IV, 4504 Prime: Throat-Burn, 1306 Dark Gaoler, 4486 Prime: Bolt Wave IV, 4507 Prime: Lightning of Earth, 4486 Prime: Bolt Wave IV, 4505 Prime: Jolt Wave, 2829 Jolt Stab, 4040 Breath Spike, 2923 Absolute: Flash Stance Shift, 4486 Prime: Bolt Wave IV, 4500 Prime: Trample III, 4486 Prime: Bolt Wave IV, 4494 Prime: Upward Claw IV, 4486 Prime: Bolt Wave IV, 2921 Absolute: Flash, 4490 Prime: Roaring IV. 8.68 s, 808 685% damage, 93 209 %/s (made again on 2026-12-28: the game does not allow the start or a step of the earlier one, decision 0079).
 
 ## Differences
 
@@ -43,8 +43,6 @@ The player wrote keys; the numbers are ours, from the keys of `game-skills.json`
 |---|---|---|
 | 4779 Prime: Allround Spinner: in both combos, in none of our three | `our search` | it hits in our engine (cooldown 9 s, 28 532% a use), and our three combos leave it out: the search ranks others higher |
 | 4506 Prime: Fearful Trembling: in both combos, in none of our three | `our search` | it hits in our engine (cooldown 10 s, 21 816% a use), and our three combos leave it out: the search ranks others higher |
-| 2923 Absolute: Flash Stance Shift: we repeat it, no player does | `our search` | cooldown 0 s, 7 022% a use: it is ready again within the combo, and the search takes it |
-| 2922 Absolute: Flash Pole Thrust: we repeat it, no player does | `our search` | cooldown 0 s, 6 768% a use: it is ready again within the combo, and the search takes it |
 
 Skills whose largest use in the app is below the sum of their tooltip:
 
@@ -71,7 +69,7 @@ For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game
 
 **D**, the same guide, for the Tungrad Ruins: W+C, Space, Shift+LMB, W+RMB, Shift+RMB, Shift+C; or W+C, Space, Shift+LMB, S+LMB, Shift+F, F.
 
-The combos of this page scored again with the app of 2026-12-27: A 8.78 s, 69 476 %/s; B 8.60 s, 65 005 %/s; Ours 10.41 s, 89 096 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
+The combos of this page scored again with the app of 2026-12-27: A 8.78 s, 69 476 %/s; B 8.60 s, 65 005 %/s; Ours, made again on 2026-12-28, 8.68 s, 93 209 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
 
 Missing: what Heuklang's 1219% is worth (question 47).
 

@@ -59,7 +59,7 @@ Both are from the class sheet (S71), by its author; A is the longer, two rounds 
 
 **B**: 7365 Foxflare Ambush, 7353 Foxflare Fleche, 7363 Foxflare Stroke, 7336 Emberclaw Slash IV, 7366 Flow: Emberclaw Sweep, 7352 Foxflare Cleave, 7347 Twirling Rhapsody III, 7340 Twirling Foxflare IV, 7341 Flow: Foxflare Encore, 7350 Emberclaw Finale III, 7353 Foxflare Fleche, 7344 Emberclaw Crush III, 7355 Twirling Retreat, 7332 Emberclaw Torrent IV, 7352 Foxflare Cleave.
 
-**Ours**, the best of the generator at 16 s, "Most damage", default Parameters: 7366 Flow: Emberclaw Sweep, 7363 Foxflare Stroke, 7336 Emberclaw Slash IV, 7353 Foxflare Fleche, 7350 Emberclaw Finale III, 7364 Fan Kick, 7352 Foxflare Cleave, 7332 Emberclaw Torrent IV, 7347 Twirling Rhapsody III, 7344 Emberclaw Crush III, 7355 Twirling Retreat, 7363 Foxflare Stroke, 7387 Elvia: Twirling Bloom, 7340 Twirling Foxflare IV, 7353 Foxflare Fleche, 7364 Fan Kick, 7352 Foxflare Cleave, 7336 Emberclaw Slash IV, 7366 Flow: Emberclaw Sweep, 7332 Emberclaw Torrent IV, 7347 Twirling Rhapsody III, 7363 Foxflare Stroke, 7355 Twirling Retreat, 7350 Emberclaw Finale III, 7364 Fan Kick, 7353 Foxflare Fleche, 7245 Heavenly Return, 7196 Absolute: Spirit Swirl. 18.79 s, 1 332 095% damage, 70 884 %/s (the same steps scored again on 2026-12-27).
+**Ours**, the best of the generator at 16 s, "Most damage", default Parameters: 7350 Emberclaw Finale III, 7363 Foxflare Stroke, 7353 Foxflare Fleche, 7336 Emberclaw Slash IV, 7340 Twirling Foxflare IV, 7341 Flow: Foxflare Encore, 7364 Fan Kick, 7355 Twirling Retreat, 7365 Foxflare Ambush, 7347 Twirling Rhapsody III, 7344 Emberclaw Crush III, 7332 Emberclaw Torrent IV, 7363 Foxflare Stroke, 7353 Foxflare Fleche, 7352 Foxflare Cleave, 7364 Fan Kick, 7336 Emberclaw Slash IV, 7340 Twirling Foxflare IV, 7341 Flow: Foxflare Encore, 7355 Twirling Retreat, 7350 Emberclaw Finale III, 7347 Twirling Rhapsody III, 7363 Foxflare Stroke, 7353 Foxflare Fleche, 7245 Heavenly Return, 7196 Absolute: Spirit Swirl. 15.44 s, 1 175 298% damage, 76 111 %/s (made again on 2026-12-28: the game does not allow the start or a step of the earlier one, decision 0079).
 
 ## Differences
 
@@ -98,7 +98,7 @@ For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game
 
 **C**, Borsty, S204, in keys: W+RMB, RMB, S+RMB, Q, LMB, S+F, Shift+Q, Shift+F, A/D+RMB, Shift+RMB, S+E, and again.
 
-The combos of this page scored again with the app of 2026-12-27: A 23.93 s, 56 153 %/s (1 break); B 11.39 s, 56 203 %/s; Ours 18.79 s, 70 884 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
+The combos of this page scored again with the app of 2026-12-27: A 23.93 s, 56 153 %/s (1 break); B 11.39 s, 56 203 %/s; Ours, made again on 2026-12-28, 15.44 s, 76 111 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
 
 Missing: the factors, by a test (question 14).
 

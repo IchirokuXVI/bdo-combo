@@ -6,12 +6,14 @@ spec, docs/research/<class-spec>/game-skills.json, and join nothing themselves
   docs/research/game-files/<class>-<spec>.json   what the scripts read from the game (never edited)
   docs/research/game-files/overrides.json        our own values, written by hand
   docs/research/game-files/choices.json          skills of which only one can be learned (game_files_choices.py)
+  docs/research/game-files/steps.json            when a skill can be a step, where the files do not say, written by hand
   docs/research/damage/sheet-figures.json        damage that only a class sheet gives, written by hand (decision 0076)
 It keeps only what the app reads, gives the buffs it can name a `gives`, puts
 our values in place of the game's with an entry in `changed`, and leaves an
 ignored skill out of `skills` and out of everything that leads to it. A start
 whose way with the key held is the better one (`held`, `better` in the data
-file) is written as that way, marked `held`.
+file) is written as that way, marked `held`; the skills that only the other way
+leads to are under `also`, with its pieces.
 Fields: specs/research-data-files.md, "game-skills.json". How a buff gets its
 `gives`: docs/research/game-files/effects.md, "What a buff type gives".
 
@@ -19,7 +21,7 @@ How to run (standard library only), from any folder:
     python scripts/research/game_skills_build.py            # write the 58 files
     python scripts/research/game_skills_build.py --check    # exit 1 when a file on disk is not what would be written
     python scripts/research/game_skills_build.py --buffs    # the counts of the table in effects.md
-research_data.py calls override_problems(), sheet_problems() and stale() of this file.
+research_data.py calls override_problems(), step_problems(), sheet_problems() and stale() of this file.
 """
 import collections
 import json
@@ -31,9 +33,10 @@ RESEARCH = Path(__file__).resolve().parents[2] / 'docs/research'
 GAME = RESEARCH / 'game-files'
 OVERRIDES = GAME / 'overrides.json'
 CHOICES = GAME / 'choices.json'
+STEPS = GAME / 'steps.json'
 SHEET = RESEARCH / 'damage/sheet-figures.json'
 NAME = 'game-skills.json'
-NOT_DATA = ('choices', 'differences', 'overrides')  # .json files of the folder that are not skill data
+NOT_DATA = ('choices', 'differences', 'overrides', 'steps')  # .json files of the folder that are not skill data
 REGION = 'NA/EU'
 KINDS = ('set', 'fill', 'ignore')
 # The fields an entry may set or fill: whole fields of a skill, never a piece, a frame or a way out (0056, point 6).
@@ -149,22 +152,28 @@ def route_out(pieces, cuts, gone):
         if other in gone:
             continue
         out[other] = {'both': cut['early']} if cut.get('early') == cut.get('after_hits') else {k: cut[k] for k in ('early', 'between', 'after_hits') if k in cut}
+        if behind := [n for n in cut.get('behind', []) if str(n) not in gone]:
+            out[other]['behind'] = behind
     return {'pieces': [piece_out(p, gone) for p in pieces], 'cuts': out}
 
 
 def start_out(start, gone):
-    """A start as it is best played: with its keys held or pressed on when that way is the better one."""
+    """A start as it is best played: with its keys held or pressed on when that way is the better one. `also`: the other
+    way, with the skills that only it leads to."""
     held = start.get('held')
-    if held and held['better']:
-        return {**route_out(held['pieces'], held['cuts'], gone), 'held': True}
-    return route_out(start['pieces'], start['cuts'], gone)
+    if not held:
+        return route_out(start['pieces'], start['cuts'], gone)
+    best, other = (held, start) if held['better'] else (start, held)
+    out = {**route_out(best['pieces'], best['cuts'], gone), **({'held': True} if held['better'] else {})}
+    also = route_out(other['pieces'], {n: cut for n, cut in other['cuts'].items() if n not in best['cuts']}, gone)
+    return {**out, 'also': also} if also['cuts'] else out
 
 
 def led_to(skills):
     """{(skill, start)} some skill goes to."""
     routes = [r for s in skills.values() for v in s['starts'].values() for r in (v, v.get('held', {}))]
     routes += [{'cuts': s[k]} for s in skills.values() for k in ('continues_cuts',) if k in s] + [s.get('form', {}) for s in skills.values()]
-    ways = lambda cut: [*(way for key, way in cut.items() if key != 'between'), *cut.get('between', [])]  # noqa: E731
+    ways = lambda cut: [*(cut[key] for key in ('early', 'after_hits') if key in cut), *cut.get('between', [])]  # noqa: E731
     return {(other, way[2]) for r in routes for other, cut in r.get('cuts', {}).items() for way in ways(cut)}
 
 
@@ -179,9 +188,11 @@ def is_middle(name, starts):
 def skill_out(number, skill, gone, led):
     """One skill with the game's values, as game-skills.json has it."""
     out = {k: skill[k] for k in ('name', 'cooldown', 'mp', 'stamina', 'hp', 'damage', 'crit') if k in skill}
-    for k in ('part_of', 'lines', 'line_elsewhere', 'damage_without_hits', 'damage_of', 'tooltip_hits', 'quick_slot_only'):
+    for k in ('part_of', 'lines', 'line_elsewhere', 'damage_without_hits', 'damage_of', 'tooltip_hits', 'quick_slot_only', 'usable_on_cooldown', 'begins'):
         if k in skill:
             out[k] = skill[k]
+    if behind := [n for n in skill.get('behind', []) if str(n) not in gone]:
+        out['behind'] = behind
     out['keys'], out['tooltip'] = skill['keys'], skill['tooltip']
     out['buffs'] = buffs_out(skill['buffs'], skill['tooltip'])
     for k in ('hits_check', 'hits_under'):
@@ -226,7 +237,7 @@ def add_sheet(skill, figure):
     skill.setdefault('sheet', []).append({'game': game, 'damage': count(), **{k: figure[k] for k in ('what', 'why', 'source')}})
 
 
-def build(folder, data, spec, skills, entries, choices, figures=()):
+def build(folder, data, spec, skills, entries, choices, figures=(), steps=()):
     """The text of one game-skills.json."""
     mine = [e for e in entries if e['spec'] == folder]
     ignored = {}
@@ -256,6 +267,9 @@ def build(folder, data, spec, skills, entries, choices, figures=()):
             out[number]['buffs'] = buffs_out(skill['buffs'], None)
         if changed:
             out[number]['changed'] = changed
+        for e in steps:
+            if e['spec'] == folder and str(e['skill']) == number and e['kind'] in STEP_KINDS:
+                out[number][e['kind']] = e[STEP_KINDS[e['kind']]]
         for figure in figures:
             if figure['spec'] == folder and str(figure['skill']) == number:
                 add_sheet(out[number], figure)
@@ -274,6 +288,45 @@ def build(folder, data, spec, skills, entries, choices, figures=()):
     dump = lambda value: json.dumps(whole(value), separators=(',', ':'), ensure_ascii=False)  # noqa: E731
     # One skill a line, so a change shows in a diff.
     return dump(head)[:-1] + ',"skills":{\n' + ',\n'.join(f'"{n}":{dump(s)}' for n, s in out.items()) + '\n}}\n'
+
+
+# The kinds of steps.json that are a field of the skill here, with their value; "move" is for game_files_class.py.
+STEP_KINDS = {'begins': 'begins', 'needs': 'of', 'not_in': 'styles'}
+STYLES = ('low-apm', 'high-apm', 'flow')
+
+
+def steps_file():
+    return json.loads(STEPS.read_text(encoding='utf-8'))
+
+
+def step_problems():
+    """Every problem in steps.json: its shape, and entries about skills the data files do not have."""
+    where = 'game-files/steps.json'
+    try:
+        file = steps_file()
+    except (OSError, ValueError) as error:
+        return [f'{where}: cannot be read ({error})']
+    out = [f'{where}: no {k!r}' for k in ('checked', 'region', 'patch', 'steps') if k not in file]
+    known, seen = {folder: skills for folder, _, _, _, skills in specs()}, set()
+    for i, e in enumerate(file.get('steps', [])):
+        w, kind = f"{where}: entry {i + 1} ({e.get('spec')} {e.get('skill')} {e.get('kind')})", e.get('kind')
+        value = {'move': None, **STEP_KINDS}.get(kind, '')
+        if value == '':
+            out.append(f"{w}: kind must be one of {('move', *STEP_KINDS)}")
+            continue
+        needs = {'spec', 'skill', 'kind', 'why', 'source', *([value] if value else [])}
+        if needs - set(e) or set(e) - needs - ({'played_as'} if kind == 'move' else set()):
+            out.append(f'{w}: a {kind} entry needs {sorted(needs)}')
+            continue
+        if (e['spec'], e['skill'], kind) in seen:
+            out.append(f'{w}: a second entry of this kind for the skill')
+        seen.add((e['spec'], e['skill'], kind))
+        skills = known.get(e['spec'], {})
+        if missing := [n for n in (e['skill'], *e.get('of', [])) if not skills.get(str(n), {}).get('starts')]:
+            out.append(f'{w}: no skill with a start in the data file: {missing}')
+        if kind == 'begins' and e['begins'] not in ('moving', 'after') or kind == 'not_in' and not set(e['styles']) <= set(STYLES):
+            out.append(f'{w}: {value} has a value that is not known')
+    return out
 
 
 def override_problems():
@@ -388,9 +441,9 @@ def sheet_problems():
 
 def texts():
     """{folder: the text its game-skills.json must have}."""
-    entries, figures = overrides()['overrides'], sheet_figures()
+    entries, figures, steps = overrides()['overrides'], sheet_figures(), steps_file()['steps']
     choices = json.loads(CHOICES.read_text(encoding='utf-8'))['choices']
-    return {folder: build(folder, data, spec, skills, entries, choices[folder], figures) for folder, _, data, spec, skills in specs()}
+    return {folder: build(folder, data, spec, skills, entries, choices[folder], figures, steps) for folder, _, data, spec, skills in specs()}
 
 
 def stale():
@@ -452,7 +505,7 @@ if __name__ == '__main__':
     if '--buffs' in sys.argv:
         buff_counts()
         sys.exit(0)
-    found = override_problems() + sheet_problems()
+    found = override_problems() + step_problems() + sheet_problems()
     if not found and '--check' in sys.argv:
         found = stale()
     for line in found:

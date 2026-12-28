@@ -53,10 +53,10 @@ The player wrote the names.
 
 | what | reason | what was checked |
 |---|---|---|
-| A, 3063 Absolute: Death Clout: cannot follow Earth Splitter (exit); put a wait before it | `not known` | the order of the combo is `unverified`, so this is a doubt, not an error |
+| A, 3063 Absolute: Death Clout: cannot follow Earth Splitter | the order was read wrong | tested by the owner, 2026-12-28: LMB after Earth Splitter, with Gushing Waters on cooldown, gives normal attacks and no skill. The files have no way either: Death Clout follows Thunder Pound, Adamantine, Hurricane Kick and Flow: Bombardment, and comes out of S + C (2762, the change to the main weapon, no damage), then LMB. The order was read from a formula, which has no S + C, so that is probably what is missing (`unverified`; S255 below writes it as S + C, LMB, LMB). In the app Death Clout has an automatic wait there (decision 0079) |
 | A, 2689 Combo: Splinter Thud: left out, no time in our data | `our data` | it has no time in `game-skills.json`: no attack or no start of its own was read, so no step can use it |
 | A, 2690 Combo: Bolster Thump: left out, no time in our data | `our data` | it has no time in `game-skills.json`: no attack or no start of its own was read, so no step can use it |
-| A, 3063 Absolute: Death Clout: cannot follow Raging Wind (exit); put a wait before it | `not known` | the order of the combo is `unverified`, so this is a doubt, not an error |
+| A, 3063 Absolute: Death Clout: cannot follow Raging Wind | the order was read wrong | not tested; the same as after Earth Splitter in the files |
 | B, 2672 Crouching Wolf: left out, no time in our data | `our data` | it has no time in `game-skills.json`: no attack or no start of its own was read, so no step can use it |
 | B, 2797 Dragon's Pit: on cooldown, ready in 5.70 s; put a wait before it | `not known` | the cooldown of the tooltip, against our times of the steps before it; the player may be slower than our times |
 | B, 2787 Hurricane Kick: cannot follow Dragon's Pit (exit); put a wait before it | `not known` | ways into the skill in the action files; the player may press something in between |

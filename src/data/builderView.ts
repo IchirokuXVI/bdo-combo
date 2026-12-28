@@ -7,6 +7,7 @@ import type { PickListRow } from '../components/PickList/PickList.tsx'
 import {
   breakText,
   pickRow,
+  warningText,
   type BuildStep,
   type Building,
   type Pick,
@@ -44,13 +45,16 @@ export function stripSteps(
 ): StripStep[] {
   return steps.map((step, i) => {
     const scored = result?.steps[i]
+    // A skill that begins out of a step or a run waits with no wait written.
+    const own = !step.wait && (scored?.wait ?? 0) > 0
     return {
       code: step.skill,
       name: skills.nameOf(step.skill),
       icon: skills.iconOf(step.skill),
       start: scored?.state === 'counted' ? scored.start : undefined,
       state: result ? scored?.state : undefined,
-      wait: step.wait ? (scored?.wait ?? 0) : undefined,
+      wait: step.wait || own ? (scored?.wait ?? 0) : undefined,
+      ...(own && { fixedWait: true }),
     }
   })
 }
@@ -117,7 +121,7 @@ function timeText(
   if (next < 0 && building?.loop && !result.break && !result.loopProblem) {
     next = result.steps.findIndex((_, at) => timed(at))
   }
-  const cut = next >= 0 && !building?.steps[next]?.wait
+  const cut = next >= 0 && !building?.steps[next]?.wait && !result.steps[next].wait
   if (scored.full === undefined || !cut || seconds >= scored.full - 1e-9) return text
   const by = skills.nameOf(result.steps[next].skill)
   return `${text}, cut short by ${by} (${scored.full.toFixed(2)} s in full)`
@@ -157,6 +161,7 @@ export function pickListRows(
     const row = pickRow(building, pick, skills.data, options)
     let line: string | undefined
     if (row.reason) line = breakText(row.reason, skills.nameOf)
+    else if (row.warning) line = warningText(row.warning, skills.nameOf)
     else if (row.wait !== undefined) line = `Adds a wait of ${tenths(row.wait)} s`
     else if (pick.kind === 'string') line = `${pick.skills.length} skills`
     else {
@@ -226,8 +231,9 @@ export const notTogether = (steps: readonly BuildStep[], skills: BuilderSkills):
 
 /**
  * The rows of Checks (app-screens.md, "Loops and buffs"; decision 0063):
- * every buff, met or not; the timing, the loop and skills that cannot be
- * learned together (decision 0066) only when they are a problem. `speed`: the attack speed of "Used" the figures are for, a whole
+ * every buff, met or not; the timing, the loop, steps the game may not let
+ * come out and skills that cannot be learned together (decision 0066) only
+ * when they are a problem. `speed`: the attack speed of "Used" the figures are for, a whole
  * percent; left out, the source's own with no buff up.
  */
 export function builderChecks(
@@ -253,6 +259,13 @@ export function builderChecks(
       state: 'problem',
       title: 'loop',
       text: `It cannot start again: ${breakText(result.loopProblem, skills.nameOf)}. The figures are those of one pass.`,
+    })
+  }
+  for (const warning of result.warnings) {
+    checks.push({
+      state: 'problem',
+      title: `step ${warning.step}`,
+      text: `${warningText(warning, skills.nameOf)}. It is counted all the same.`,
     })
   }
   const source = skills.data?.source

@@ -26,6 +26,8 @@ export type StripStep = {
   state?: 'counted' | 'not-counted' | 'no-timings'
   /** Seconds waited before this step, when a wait stands before it. */
   wait?: number
+  /** The skill itself needs that wait: it cannot be removed. */
+  fixedWait?: boolean
 }
 
 /** What a drag is doing, for the bar's Remove (mock 20). */
@@ -253,6 +255,28 @@ export function ComboStrip({
   const restartAt = loop ? steps.findIndex((step) => step.state !== 'no-timings') : -1
   const restartWait = restartAt >= 0 ? steps[restartAt].wait : undefined
 
+  /** A wait before the step at `at`. `before`: what it stands before, for the name of its button. */
+  const waitItem = (at: number, before: string) => (
+    <li
+      key={`wait-${at}`}
+      className={`${styles.wait} ${steps[at].fixedWait ? styles.waitFixed : ''}`}
+    >
+      <span className={styles.waitText}>
+        Wait <strong className={styles.waitSeconds}>{steps[at].wait!.toFixed(1)} s</strong>
+      </span>
+      {!steps[at].fixedWait && (
+        <button
+          type="button"
+          className={styles.waitRemove}
+          aria-label={`Remove the wait before ${before}`}
+          onClick={() => onRemoveWait(at)}
+        >
+          <XIcon weight="bold" aria-hidden />
+        </button>
+      )}
+    </li>
+  )
+
   return (
     <ol ref={listRef} className={styles.strip}>
       {steps.map((step, i) => {
@@ -267,21 +291,7 @@ export function ComboStrip({
         }`
         const showWait = step.wait !== undefined && i !== restartAt
         return [
-          showWait && (
-            <li key={`wait-${i}`} className={styles.wait}>
-              <span className={styles.waitText}>
-                Wait <strong className={styles.waitSeconds}>{step.wait!.toFixed(1)} s</strong>
-              </span>
-              <button
-                type="button"
-                className={styles.waitRemove}
-                aria-label={`Remove the wait before step ${i + 1}`}
-                onClick={() => onRemoveWait(i)}
-              >
-                <XIcon weight="bold" aria-hidden />
-              </button>
-            </li>
-          ),
+          showWait && waitItem(i, `step ${i + 1}`),
           <li key={`step-${i}`} className={`${styles.item} ${grey ? styles.grey : ''}`}>
             <button
               type="button"
@@ -310,21 +320,7 @@ export function ComboStrip({
           </li>,
         ]
       })}
-      {restartWait !== undefined && (
-        <li className={styles.wait}>
-          <span className={styles.waitText}>
-            Wait <strong className={styles.waitSeconds}>{restartWait.toFixed(1)} s</strong>
-          </span>
-          <button
-            type="button"
-            className={styles.waitRemove}
-            aria-label="Remove the wait before the loop starts again"
-            onClick={() => onRemoveWait(restartAt)}
-          >
-            <XIcon weight="bold" aria-hidden />
-          </button>
-        </li>
-      )}
+      {restartWait !== undefined && waitItem(restartAt, 'the loop starts again')}
       {loop && (
         <li className={styles.back}>
           <ArrowCounterClockwiseIcon weight="bold" aria-hidden />

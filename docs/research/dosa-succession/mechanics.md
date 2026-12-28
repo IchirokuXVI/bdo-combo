@@ -41,10 +41,12 @@ The class sheet has only Awakening. One player; a second (Antido, a video of 202
 |---|---|---|---|---|---|---|---|
 | **A** | BDO Dosa Succ PvE COMBO & ADDONS | Borsty | S109, [video](https://www.youtube.com/watch?v=NeyRMtFlm3A), description | 2025-09-17 | not given | not given | sure: written by the player |
 
-**A**: 8715 Prime: Flow: Blinding Slash, 8713 Prime: Cloud General, 8656 Absolute: Fogbloom, 8714 Prime: Cloudveil, 8733 Prime: Summer Breeze IV, 8737 Prime: Taeguk IV, 8767 Prime: Four Seasons, 8714 Prime: Cloudveil, 8738 Prime: Autumnal Blitz, 8729 Prime: Winter Squall IV, 8714 Prime: Cloudveil, 8739 Prime: Spring Frost, 8631 Morning Fog.
-The player wrote keys; the numbers are ours, from the keys of `game-skills.json`. C and W+RMB only at the start, "for passive stacking". Which skill F and E are is `unverified`.
+**A**: 8618 Absolute: Downpour, 8713 Prime: Cloud General, 8656 Absolute: Fogbloom, 8714 Prime: Cloudveil, 8733 Prime: Summer Breeze IV, 8737 Prime: Taeguk IV, 8767 Prime: Four Seasons, 8714 Prime: Cloudveil, 8738 Prime: Autumnal Blitz, 8729 Prime: Winter Squall IV, 8714 Prime: Cloudveil, 8739 Prime: Spring Frost, 8631 Morning Fog.
+The player wrote keys; the numbers are ours, from the keys of `game-skills.json`. C and W+RMB only at the start, "for passive stacking". F from standing is 8618 Absolute: Downpour (tested by the owner, 2026-12-28, as the files say; this page had 8715 Prime: Flow: Blinding Slash). Which skill E is is `unverified`.
 
-**Ours**, the best of the generator at 16 s, "Most damage", default Parameters: 8686 Absolute: Airy Piercer, 8725 Prime: Fog Cleave III, 8733 Prime: Summer Breeze IV, 8722 Prime: Flow: Twin Slash III, 8719 Prime: Flow: Rising Slash III, 8678 Absolute: Cloud Shield, 8737 Prime: Taeguk IV, 8767 Prime: Four Seasons, 8722 Prime: Flow: Twin Slash III, 8725 Prime: Fog Cleave III, 8729 Prime: Winter Squall IV, 8722 Prime: Flow: Twin Slash III, 8761 Dual Slash, 8714 Prime: Cloudveil, 8733 Prime: Summer Breeze IV, 8722 Prime: Flow: Twin Slash III, 8719 Prime: Flow: Rising Slash III, 8678 Absolute: Cloud Shield. 17.46 s, 1 307 144% damage, 74 859 %/s (the same steps scored again on 2026-12-27).
+Tested by the owner, 2026-12-28: after 8656 Absolute: Fogbloom, RMB alone gives 8719 Prime: Flow: Rising Slash while it is unlocked and ready, not 8714 Prime: Cloudveil. Both have the same key there, and the files check Rising Slash first. Neither fits a Quick Slot. So the first RMB of A, written here as Cloudveil, is Rising Slash for a player who has it unlocked; which one the later two are depends on its cooldown of 4 s and is `unverified`.
+
+**Ours**, the best of the generator at 16 s, "Most damage", default Parameters: 8722 Prime: Flow: Twin Slash III, 8737 Prime: Taeguk IV, 8767 Prime: Four Seasons, 8678 Absolute: Cloud Shield, 8722 Prime: Flow: Twin Slash III, 8719 Prime: Flow: Rising Slash III, 8729 Prime: Winter Squall IV, 8733 Prime: Summer Breeze IV, 8715 Prime: Flow: Blinding Slash, 8722 Prime: Flow: Twin Slash III, 8719 Prime: Flow: Rising Slash III, 8761 Dual Slash, 8714 Prime: Cloudveil, 8722 Prime: Flow: Twin Slash III, 8626 Chain: Ricochet, 8678 Absolute: Cloud Shield. 15.93 s, 1 185 979% damage, 74 452 %/s (made again on 2026-12-28: the game does not allow the start or a step of the earlier one, decision 0079).
 
 ## Differences
 
@@ -55,7 +57,6 @@ The player wrote keys; the numbers are ours, from the keys of `game-skills.json`
 | 8631 Morning Fog: in the combo, in none of our three | `our search` | it hits in our engine (cooldown 10 s, 27 291% a use), and our three combos leave it out: the search ranks others higher |
 | 8713 Prime: Cloud General: in the combo, in none of our three | `mechanic` | the warriors it calls are not counted |
 | 8739 Prime: Spring Frost: in the combo, in none of our three | `our search` | it hits in our engine (cooldown 10 s, 32 695% a use), and our three combos leave it out: the search ranks others higher |
-| 8725 Prime: Fog Cleave III: we repeat it, no player does | `our search` | cooldown 6 s, 17 871% a use: it is ready again within the combo, and the search takes it |
 | 8678 Absolute: Cloud Shield: we repeat it, no player does | `our search` | cooldown 10 s, 15 204% a use: it is ready again within the combo, and the search takes it |
 | 8722 Prime: Flow: Twin Slash III: we repeat it, no player does | `our search` | cooldown 3 s, 19 344% a use |
 | 8719 Prime: Flow: Rising Slash III: we repeat it, no player does | `our search` | cooldown 4 s, 29 392% a use |
@@ -77,7 +78,7 @@ For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game
 
 **B**, Borsty, S109, in keys: F, then C and W+RMB only at the start, RMB, Shift+RMB, Shift+Q, Shift+C, RMB, Shift+E, Shift+F, RMB, Shift+LMB, E, and again.
 
-The combos of this page scored again with the app of 2026-12-27: A 19.05 s, 60 455 %/s; Ours 17.46 s, 74 859 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
+The combos of this page scored again with the app of 2026-12-27: A 19.05 s, 60 455 %/s; Ours, made again on 2026-12-28, 15.93 s, 74 452 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
 
 Missing: nothing that changes damage in a loop.
 

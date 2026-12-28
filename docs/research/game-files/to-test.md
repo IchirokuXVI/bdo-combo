@@ -10,10 +10,10 @@ Figures are the damage of one use, `computed` by the app's code from
 One use, off cooldown, with the hits read one by one in the combat analyzer.
 Compare critical hits only with critical hits, and normal ones with normal ones.
 Until a test says otherwise the app counts the figure of "counted now".
+Tested and closed: Explosive Jolt of Striker, whose tooltip is wrong, and Endless Explosion of Striker Awakening, 8 hits ([`corrections.md`](corrections.md)).
 
 | class and spec | skill | keys | in the files | counted now | if the test shows | then |
 |---|---|---|---|---|---|---|
-| Striker, both | 4043 Explosive Jolt, "2606% x1, 5241% x2" | quick slot, or LMB after Combo: Final Blow or Roaring Tiger | 3 attacks of line 1; no attack of the class has line 2. The buffs of the last two are those of "attack 2" | 13088 | 3 equal hits | 7818 |
 | Wizard, both | 6141 Elvia: Unbalanced Eye, "3870% x2, 7740% x2" | quick slot | 4 attacks of line 1; no attack of the class has line 2 | 23220 | 4 equal hits | 15480 |
 | Witch, both | 2169 Earthen Eruption, "2452% x3, 3538% x4, 4046% x3" | F, played to its end | the last three attacks have lines 3, 2 and 2; another start of the skill has line 3 three times | 33646 | hits 9 and 10 weaker than hit 8 | 32630 |
 
@@ -21,7 +21,6 @@ Until a test says otherwise the app counts the figure of "counted now".
 
 | class and spec | skill | what is wrong or not known | what it needs |
 |---|---|---|---|
-| Striker Awakening | 2579 Endless Explosion III | counts 17324, the sum of its tooltip lines, because it has a summon. "Attacks 1, 2, and 3 damage 3199% x2" is one line there, but its start has 8 attacks of 3199%: with the 4 hits of 1132% of the Echo Spirit that is 30120. Probably too low | the rule for a skill with `summons` to count a line once for each attack it names |
 | Musa Succession | 4756 Prime: Carver | counts 6060 always; 12452 when 1278 Carver: Typhoon is ready, every 8 s (measured by the owner, 2026-12-26) | the engine of [decision 0065](../../../specs/decisions/0065-class-mechanics-in-a-combo.md) |
 | Musa Awakening | 3160 Absolute: Carver | the same passive adds 2 hits of 1263%; not measured | the same engine |
 

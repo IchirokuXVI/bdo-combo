@@ -4,7 +4,9 @@
 // class sheet in `sheet` of its skill, the monsters' HP in monster-hp.json,
 // and what other sites give in parameters.json and buffs.json.
 import sheetFile from '../../docs/research/damage/sheet-figures.json'
+import stepsFile from '../../docs/research/game-files/steps.json'
 import { CLASS_SPECS, type ClassSpec } from './classes.ts'
+import { MOVE_WAIT } from './dpsMethod.ts'
 import type { GameSkillsFile } from './gameSkills.ts'
 import { MONSTERS } from './monsters.ts'
 import { OVERRIDES, sourceText, specOf, type Override, type SourceText } from './ourChanges.ts'
@@ -133,6 +135,9 @@ const page = (text: string, href: string, read?: string): SourceText => ({
   date: read && `read ${read}`,
 })
 
+/** The skills of a class and spec whose place in a combo is our rule. */
+const LINKED = stepsFile.steps.filter(({ kind }) => kind === 'needs' || kind === 'begins').length
+
 /** What is taken from other sites and sheets as a whole: a line for each set (sources.md has them all). */
 export const SITE_ROWS: readonly SiteRow[] = [
   {
@@ -177,6 +182,18 @@ export const SITE_ROWS: readonly SiteRow[] = [
     detail: `${TYPICAL.ap.toLocaleString('en-US')} AP, ${TYPICAL_ZONE} and ${TYPICAL.backShare}% of the hits from behind, until you enter yours`,
     usedIn: 'Parameters',
     sources: [{ text: 'Our own choice', date: '2026-12-24' }],
+  },
+  {
+    what: 'Wait before a skill that needs a step, a run or a jump',
+    detail: `${MOVE_WAIT.toFixed(2)} s, an estimate`,
+    usedIn: 'Combo builder',
+    sources: [{ text: 'Our own choice', date: '2026-12-27' }],
+  },
+  {
+    what: 'Skills that need another skill before them',
+    detail: `${LINKED} skills, where the game's files do not say it`,
+    usedIn: 'Combo builder',
+    sources: [{ text: 'Our own choice', date: '2026-12-28' }],
   },
   {
     what: "Black Spirit's Rage and the class buffs",

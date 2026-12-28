@@ -14,7 +14,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | kind | `state` |
 | built by, how much | certain skill hits (2424 names no amount) |
 | most, and how long | 3 shards; the counter is 10 for a shard |
-| what it changes | with 2 or more: 2643 Fallout, 2582 Rampaging Predator, 2573 Skull Crusher do more (a player writes +30%, `unverified`). With 3: 3048 Roaring Tiger, 3045 Rock Smash, 2490 Savage Fang, 3047 Sweeping Kick, 3037 Taebaek Kick do more, and 2481 Crouching Wolf gives Attack Speed +20% for 20 s. Each of these also gives Critical Hit Rate +30% for 10 s (2546) |
+| what it changes | with 2 or more: 2643 Fallout, 2582 Rampaging Predator, 2573 Skull Crusher do more (by 24%, 30% and 20% in the order 2573, 2582, 2643: measured, below). With 3: 3048 Roaring Tiger, 3045 Rock Smash, 2490 Savage Fang, 3047 Sweeping Kick, 3037 Taebaek Kick do more, and 2481 Crouching Wolf gives Attack Speed +20% for 20 s. Each of these also gives Critical Hit Rate +30% for 10 s (2546) |
 | used up or runs out | 1 for each use |
 | when it does not work | too few shards |
 | what the app does today | the plain skill is counted |
@@ -61,7 +61,7 @@ The player wrote the names. The first of three combos, for consoles. Battle Cry 
 **B**: 2565 Ultimate Crush IV, 6458 Autumn Blaze, 2481 Crouching Wolf, 2649 Savage Somersault, 2573 Skull Crusher IV, 2569 Infernal Destruction IV, 3040 Absolute: Wolf's Fang, 4042 Wolf's Explosive Fangs, 5372 Heart and Soul, 2582 Rampaging Predator III, 2650 Flow: Bite Off, 2648 Echo Spirit, 2579 Endless Explosion III, 2643 Fallout.
 The player wrote the names.
 
-**Ours**, the best of the generator at 16 s, "Most damage", default Parameters: 2565 Ultimate Crush IV, 2579 Endless Explosion III, 2650 Flow: Bite Off, 3041 Absolute: Somersault, 2569 Infernal Destruction IV, 3037 Absolute: Taebaek Kick, 2573 Skull Crusher IV, 2582 Rampaging Predator III, 6458 Autumn Blaze, 2576 Spiral Cannon III, 2644 Flow: Crosswind, 2649 Savage Somersault, 2643 Fallout, 2560 Endless Fight, 2579 Endless Explosion III, 2565 Ultimate Crush IV, 2647 Battle Cry, 6126 Elvia: Predatory Instincts, 3043 Absolute: Twisted Collision, 3037 Absolute: Taebaek Kick, 2573 Skull Crusher IV, 3041 Absolute: Somersault, 2569 Infernal Destruction IV, 3034 Absolute: Mass Destruction, 2582 Rampaging Predator III, 2650 Flow: Bite Off, 2579 Endless Explosion III, 2565 Ultimate Crush IV, 2643 Fallout, 6458 Autumn Blaze, 2576 Spiral Cannon III, 2644 Flow: Crosswind, 2649 Savage Somersault, 3043 Absolute: Twisted Collision. 15.43 s, 1 625 688% damage, 105 379 %/s.
+**Ours**, the best of the generator at 16 s, "Most damage", default Parameters: 2649 Savage Somersault, 3041 Absolute: Somersault, 2569 Infernal Destruction IV, 3037 Absolute: Taebaek Kick, 2573 Skull Crusher IV, 3051 Absolute: Crimson Fang, 5372 Heart and Soul, 6126 Elvia: Predatory Instincts, 2579 Endless Explosion III, 2582 Rampaging Predator III, 2650 Flow: Bite Off, 2565 Ultimate Crush IV, 2643 Fallout, 6458 Autumn Blaze, 2576 Spiral Cannon III, 2644 Flow: Crosswind, 2649 Savage Somersault, 2573 Skull Crusher IV, 2579 Endless Explosion III, 2647 Battle Cry, 2582 Rampaging Predator III, 3041 Absolute: Somersault, 2569 Infernal Destruction IV, 3037 Absolute: Taebaek Kick, 3052 Absolute: Explosive Blow, 2549 Combo: Venom Fang, 2551 Combo: Hurricane. 15.31 s, 1 417 830% damage, 92 638 %/s (made again on 2026-12-28: the game does not allow the start or a step of the earlier one, decision 0079).
 
 ## Differences
 
@@ -73,13 +73,8 @@ The player wrote the names.
 | B, 3040 Absolute: Wolf's Fang: cannot follow Infernal Destruction IV (exit); put a wait before it | `not known` | ways into the skill in the action files; the player may press something in between |
 | 3040 Absolute: Wolf's Fang: in both combos, in none of our three | `mechanic` | its larger attack is for Prey Hunt, which we do not count |
 | 4042 Wolf's Explosive Fangs: in both combos, in none of our three | `mechanic` | it does more in Prey Hunt, which we do not count |
-| 3043 Absolute: Twisted Collision: we repeat it, no player does | `our search` | cooldown 5 s, 3 980% a use: it is ready again within the combo, and the search takes it |
-| 3048 Absolute: Roaring Tiger: we repeat it, no player does | `our search` | cooldown 5 s, 7 620% a use: it is ready again within the combo, and the search takes it |
 | 3037 Absolute: Taebaek Kick: we repeat it, no player does | `our search` | cooldown 3 s, 6 188% a use: it is ready again within the combo, and the search takes it |
 | 3041 Absolute: Somersault: we repeat it, no player does | `our search` | cooldown 8 s, 4 096% a use: it is ready again within the combo, and the search takes it |
-| 2644 Flow: Crosswind: we repeat it, no player does | `our search` | cooldown 10 s, 9 600% a use: it is ready again within the combo, and the search takes it |
-| 2576 Spiral Cannon III: we repeat it, no player does | `our search` | cooldown 6 s, 10 146% a use: it is ready again within the combo, and the search takes it |
-| 3034 Absolute: Mass Destruction: we repeat it, no player does | `our data` | 0% in ours: it is used only to reach the next skill |
 
 Skills whose largest use in the app is below the sum of their tooltip:
 
@@ -117,9 +112,9 @@ For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game
 
 **E**, divayn972, S203, 2025-06-09, by name: Gardbrace Training for AP, Ultimate Crush, Autumn Blaze, 3040 Wolf's Fang, 4042 Wolf's Explosive Fangs, 5372 Heart and Soul, 2582 Rampaging Predator, Flow: Bite Off, 2573 Skull Crusher, Savage Somersault, Infernal Destruction, Battle Cry, 2643 Fallout, Endless Explosion.
 
-The combos of this page scored again with the app of 2026-12-27: A 16.07 s, 37 056 %/s (2 breaks); B 16.65 s, 44 836 %/s (2 breaks); Ours 32.08 s, 51 220 %/s (1 break). Figures elsewhere on this page that name no date are of 2026-12-26.
+The combos of this page scored again with the app of 2026-12-27: A 16.07 s, 37 056 %/s (2 breaks); B 16.65 s, 44 836 %/s (2 breaks); Ours, made again on 2026-12-28, 15.31 s, 92 638 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
 
-Missing: how much a shard adds (question 33), and how long Echo Spirit stays (question 34). 2481 has no time in our data.
+Missing: how long Echo Spirit stays (question 34). 2481 has no time in our data.
 
 ## Third look, 2026-12-27
 
@@ -139,14 +134,31 @@ players, not tested by us.
 
 **In the app**: a combo can be made; the shard and Prey Hunt versions are not counted. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
 
-Still missing: how much a shard adds to the three skills (question 33). It is in every combo, about every 6 s.
+How much a shard adds is measured (below).
+
+## Measured by the owner
+
+2026-12-28, Marni's Combat Analyzer on a scarecrow, all critical; F not held where it does not say so.
+
+| what | too few shards | with shards | so |
+|---|---|---|---|
+| 2573 Skull Crusher, its 2 hits (5524%) | 808.7 | 1002.8 | x1.24: 6850% each |
+| the same on another character, F held | 805.3 | 998.7 | x1.24 |
+| its extra attack, F held, 2 hits (7164%) | 1044.5 | 1295.1 | x1.24: 8883% each |
+| 2582 Rampaging Predator, 2 hits (6712%) | 978.6 | 1272.2 | x1.30: 8726% each |
+| 2643 Fallout, 2 hits (6624%) | 965.7 | 1158.9 | x1.20: 7949% each |
+| the Echo Spirit Effect of Skull Crusher (1132%) | 165.7, 1 hit | 165.7, 1 hit | no gain |
+
+2579 Endless Explosion: 4 attacks of 2 hits, all of 3199% (468.3 critical, 191.9 normal); used again on cooldown, 60% of it (280.9 critical).
+
+The hits of 30.0 that Rampaging Predator leaves every 3 s are its bleeding, not a use on cooldown. The tooltip gives the Echo Spirit Effect 3 hits.
+
+4043 Explosive Jolt: 3 equal hits of 2606%, its tooltip is wrong ([corrections.md](../game-files/corrections.md)).
 
 ## Open questions
 
-- How much the shard versions add: only a player's +30% was found.
 - How long Echo Spirit stays.
 
 For the game (a test by the owner):
 
-- Striker: what does Skull Crusher do with 2 shards against 0, on the same training dummy?
 - Striker Awakening: how long does Echo Spirit stay?

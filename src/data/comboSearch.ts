@@ -15,7 +15,13 @@ import {
   type Pick,
   type Sequence,
 } from './comboBuilder.ts'
-import { FRAME_RATE, type ComboResult, type MethodData, type MethodOptions } from './dpsMethod.ts'
+import {
+  FRAME_RATE,
+  type ComboResult,
+  type ComboWarning,
+  type MethodData,
+  type MethodOptions,
+} from './dpsMethod.ts'
 import { growerOf, sequenceOf, type Grower, type Grown, type Pass } from './growingCombo.ts'
 
 /** "Most damage", "Flow sequences" and "Low APM". */
@@ -133,6 +139,10 @@ type Search = {
   /** The skills it may add. */
   skills: readonly string[]
   waits: boolean
+  /** Whether a skill that begins out of a step or a run may follow one that does not lead into it: it takes a short wait. */
+  moves: boolean
+  /** Whether a skill can take the keys of another one, whatever the combo holds: not one the user excludes. */
+  learned: (skill: string) => boolean
   /** Whether a skill may be left after some of its hits: `no-hits` also after none. */
   early?: 'hits' | 'no-hits'
   worth: Worth
@@ -146,10 +156,28 @@ const styled = ({ worth }: Search, combo: Grown, since?: Grown) =>
   worth.flow * (combo.flows - (since?.flows ?? 0)) +
   worth.cancel * (combo.saved - (since?.saved ?? 0))
 
+/**
+ * Whether a skill can come out in place of another one with the same keys in
+ * this combo: the character has it, so the combo uses no other skill of its choice.
+ */
+const comesOut =
+  ({ learned, apart }: Search, combo: Grown) =>
+  (skill: string) =>
+    learned(skill) && !apart.get(skill)?.some((other) => combo.lastUse.has(other))
+
+/** The combo when the game lets its last skill come out there, else none. */
+const sound = (search: Search, combo: Grown | undefined) =>
+  combo && (search.moves || combo.wait || combo.waited === 0) && search.grower.sound(combo, comesOut(search, combo))
+    ? combo
+    : undefined
+
 /** The combo with one more skill, with a wait before it where one is needed and allowed. */
-function next({ grower, waits, apart, barred }: Search, combo: Grown | undefined, skill: string) {
+function next(search: Search, combo: Grown | undefined, skill: string) {
+  const { grower, waits, apart, barred } = search
   if (barred.has(skill) || apart.get(skill)?.some((other) => combo?.lastUse.has(other))) return undefined
-  return grower.add(combo, skill) ?? (waits && combo ? grower.add(combo, skill, true) : undefined)
+  const grown = grower.add(combo, skill)
+  if (grown) return sound(search, grown)
+  return waits && combo ? sound(search, grower.add(combo, skill, true)) : undefined
 }
 
 /** The combo with one more skill, once for each other number of hits its last skill can be left after. */
@@ -159,7 +187,7 @@ function nextEarly(search: Search, combo: Grown, skill: string): Grown[] {
   if (apart.get(skill)?.some((other) => combo.lastUse.has(other))) return []
   return grower.leaves(combo, skill).flatMap((hits) => {
     if (hits === 0 && early !== 'no-hits') return []
-    return grower.add(combo, skill, false, hits) ?? []
+    return sound(search, grower.add(combo, skill, false, hits)) ?? []
   })
 }
 
@@ -170,7 +198,7 @@ function nextAll(search: Search, combo: Grown | undefined, { steps, leaves }: Se
   for (const { skill, hits } of steps) {
     const early =
       left !== undefined && grown && !search.barred.has(skill)
-        ? search.grower.add(grown, skill, false, left)
+        ? sound(search, search.grower.add(grown, skill, false, left))
         : undefined
     grown = early ?? next(search, grown, skill)
     if (!grown) return undefined
@@ -264,8 +292,12 @@ function prepare(
     grower,
     apart,
     barred,
-    skills: timed.filter((skill) => !excluded.has(skill) && !barred.has(skill)),
+    skills: timed.filter(
+      (skill) => !excluded.has(skill) && !barred.has(skill) && !data.source.leftOut(skill, style),
+    ),
     waits: waits && style !== 'flow',
+    moves: style !== 'flow',
+    learned: (skill) => !excluded.has(skill) && !barred.has(skill),
     early: !early ? undefined : noHits && style !== 'low-apm' ? 'no-hits' : 'hits',
     worth: STYLE_WORTH[style],
     rate: 0,
@@ -416,9 +448,13 @@ function loopRun(
   const firstOf = (all: readonly BuildStep[]) => all.findIndex(({ skill }) => hasTime(skill))
   const start = steps.map((step, i) => (i === firstOf(steps) ? { ...step, wait: false } : step))
   type Rated = { combo: Grown; pass: Pass; value: number }
+  // Where the game may not let a skill of the combo in the builder come out: the user put it there.
+  const warned = ({ step, kind }: ComboWarning) => `${step} ${kind}`
+  const own = new Set(scoreBuilding(start, false, data, options).warnings.map(warned))
 
   /** The ways `combo` can start again. */
-  const passesOf = ({ grower, waits, early }: Search, combo: Grown): Pass[] => {
+  const passesOf = (search: Search, combo: Grown): Pass[] => {
+    const { grower, waits, early, moves } = search
     const plainly = grower.again(combo, false)
     // A wait only where it needs one, as `next` does.
     const ways = [plainly ?? (waits ? grower.again(combo, true) : undefined)]
@@ -427,7 +463,13 @@ function loopRun(
         if (hits > 0 || early === 'no-hits') ways.push(grower.again(combo, false, hits))
       }
     }
-    return ways.filter((pass) => pass !== undefined && pass.duration <= until + EPSILON) as Pass[]
+    return ways.filter(
+      (pass) =>
+        pass &&
+        pass.duration <= until + EPSILON &&
+        (moves || pass.wait || pass.waited === 0) &&
+        grower.soundAgain(combo, pass, comesOut(search, combo)),
+    ) as Pass[]
   }
   /** The seconds a style gives a whole pass. */
   const styledPass = (
@@ -454,9 +496,10 @@ function loopRun(
       ...(i === made.length - 1 && pass.leaves !== undefined && { hits: pass.leaves }),
     }))
     if (by.waits) made = keepHits(placeWaits(made, true, data, options), true, data)
-    const result = scoreBuilding(made, true, data, options)
+    const result = scoreBuilding(made, true, data, options, comesOut(by, combo))
     const { duration, dps, firstPass } = result
     if (result.break || result.loopProblem || duration === undefined || dps === undefined) return undefined
+    if (result.warnings.some((warning) => !own.has(warned(warning)))) return undefined
     if (Math.max(duration, firstPass?.duration ?? 0) > until + EPSILON) return undefined
     // The waits put in later take links away.
     const last = made.at(-1)?.hits

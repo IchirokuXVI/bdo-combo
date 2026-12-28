@@ -50,6 +50,12 @@ const PASSES = 50
 /** Seconds compared as the research scripts compare them. */
 const EPSILON = 1e-9
 /**
+ * dps-method.md, "What can start a combo": the seconds that go by before a
+ * skill that begins only out of a step, a run, a jump, a dodge or a guard, when
+ * no skill leads into it. The owner's number (2026-12-28), not measured.
+ */
+export const MOVE_WAIT = 20 / FRAME_RATE
+/**
  * The class and spec the footage data is of: the only one with a skills.json
  * (decision 0049, point 2). Its passives are read from class-passives.json.
  */
@@ -162,6 +168,30 @@ export type MethodSource = {
     before: string,
     afterWait: boolean,
   ) => Omit<ComboBreak, 'step'> | undefined
+  /**
+   * How the skill begins when no skill leads into it (dps-method.md, "What
+   * can start a combo"): `moving` only out of a step, a run, a jump or a
+   * dodge, `after` only out of another skill. None: from standing.
+   */
+  begins: (skill: string) => 'moving' | 'after' | undefined
+  /** Whether `skill`, played to its end, still leads into `next`. */
+  openAtEnd: (skill: string, from: string | undefined, next: string) => boolean
+  /** Skills of which one must have been used before this one, however long ago. */
+  needs: (skill: string) => readonly string[]
+  /**
+   * The skills with the same keys as `next` that the game looks at first
+   * when `skill` goes on ("Skills that share their keys"). `skill` left out:
+   * from standing.
+   */
+  behind: (
+    skill: string | undefined,
+    from: string | undefined,
+    next: string,
+  ) => readonly string[]
+  /** Whether the skill comes out while it is on cooldown. */
+  usableOnCooldown: (skill: string) => boolean
+  /** Whether a style of the generator and the suggestions leaves the skill out. */
+  leftOut: (skill: string, style: string) => boolean
   /**
    * The use cut short by `next`; none when `next` cannot follow. `hits`: it
    * is left once it has landed that many (decision 0067). Left out, or a
@@ -317,6 +347,24 @@ export type ComboBreak = {
 }
 
 /**
+ * A step that is counted, but that the game may not let come out (dps-method.md,
+ * "What can start a combo" and "Skills that share their keys"). `first` and
+ * `after-wait`: it begins only out of another skill. `needs`: none of the
+ * skills it needs is used before it. `keys`: `by` has the same keys and comes
+ * out in its place.
+ */
+export type ComboWarning = {
+  /** The step, counted from 1. */
+  step: number
+  kind: 'first' | 'after-wait' | 'needs' | 'keys'
+  skill: string
+  /** The skill before it, for `keys`. None: from standing. */
+  before?: string
+  /** For `keys`: the skill that comes out. For `needs`: one it needs. */
+  by?: string
+}
+
+/**
  * `counted`: timed and before the break. `not-counted`: from the break on
  * (grey). `no-timings`: a step with no time, never grey.
  */
@@ -402,6 +450,8 @@ export type ComboResult = {
   timed: boolean
   /** The first step that fails, with timings on. */
   break?: ComboBreak
+  /** Counted steps the game may not let come out, at most one for each step. With timings on. */
+  warnings: ComboWarning[]
   /** Steps counted for the figures. */
   counted: number
   /** Steps with no time, with timings on. */
@@ -622,6 +672,13 @@ export function footageSource(
       const named = after.includes(before) || after.includes(parts[before] ?? before)
       return named ? undefined : { kind: 'entry', skill, before }
     },
+    openAtEnd: () => false,
+    // The entry rules above say it all.
+    begins: () => undefined,
+    needs: () => [],
+    behind: () => [],
+    usableOnCooldown: () => false,
+    leftOut: () => false,
     // The footage does not say when the hits land.
     leaves: () => [],
     before: (skill, _from, next) => ending(skill, framesBefore(skillData, skill, next), next),
@@ -649,13 +706,18 @@ export function footageSource(
   }
 }
 
-/** A combo's figures, as dps-method.md works them out. */
+/**
+ * A combo's figures, as dps-method.md works them out. `comesOut`: which
+ * skills can take the keys of another one, for `warnings`; left out, those
+ * of the combo.
+ */
 export function scoreCombo(
   combo: ComboInput,
   data: MethodData,
   options: MethodOptions = {},
+  comesOut?: (skill: string) => boolean,
 ): ComboResult {
-  return score(combo, data, options).result
+  return score(combo, data, options, undefined, comesOut).result
 }
 
 /**
@@ -804,6 +866,18 @@ export type Follows = {
   /** Seconds waited, over the use before played in full. */
   wait: number
   from?: string
+}
+
+/** What is asked of a step that is counted: could the game give another skill, or none? */
+export type Asked = {
+  skill: string
+  start: number
+  /** The use before it. None: it is the first. */
+  prev?: Pick<Begun, 'skill' | 'from'>
+  /** A wait is written between them. */
+  wait: boolean
+  /** Seconds waited between them, written or not. */
+  waited: number
 }
 
 /** The rules of the method for one player and these effects. */
@@ -1058,6 +1132,53 @@ export function rulesOf(
       return [{ code, seconds: exact(since + length - at) }]
     })
   /**
+   * How a use ends before `skill`, and the least wait between the two: some,
+   * when `skill` begins out of a step or a run and the use before does not
+   * lead into it. No use: it cannot follow.
+   */
+  const leading = (
+    prev: Pick<Begun, 'skill' | 'from' | 'hits'>,
+    skill: string,
+    wait: boolean,
+  ): { use?: Use; least: number } => {
+    const moving = source.begins(skill) === 'moving'
+    const direct = wait ? undefined : source.before(prev.skill, prev.from, skill, prev.hits)
+    if (direct || !(wait || moving)) return { use: direct, least: 0 }
+    return { use: source.inFull(prev.skill, prev.from), least: moving ? MOVE_WAIT : 0 }
+  }
+  /**
+   * Why the game may not let a step come out that `follow` allows. `lastUse`:
+   * when each skill was last used before it. `comesOut`: whether a skill can
+   * take the keys of another one at all.
+   */
+  const doubtOf = (
+    lastUse: ReadonlyMap<string, number>,
+    { skill, start, prev, wait, waited }: Asked,
+    comesOut: (skill: string) => boolean,
+  ): Omit<ComboWarning, 'step'> | undefined => {
+    // A written wait of 0 s only lets the use before it play in full.
+    const follows =
+      waited <= EPSILON && (!wait || (prev && source.openAtEnd(prev.skill, prev.from, skill)))
+    const direct = follows ? prev : undefined
+    if (!direct && source.begins(skill) === 'after') {
+      return { kind: prev ? 'after-wait' : 'first', skill }
+    }
+    const needs = source.needs(skill)
+    if (needs.length > 0 && !needs.some((one) => lastUse.has(keyOf(one)))) {
+      return { kind: 'needs', skill, by: needs[0] }
+    }
+    const by = source.behind(direct?.skill, direct?.from, skill).find((one) => {
+      if (!comesOut(one)) return false
+      const last = lastUse.get(keyOf(one))
+      const cooldown = cooldownOf(one)
+      if (last === undefined || cooldown === undefined || source.usableOnCooldown(one)) return true
+      return start - last >= cooldown - EPSILON
+    })
+    return by === undefined
+      ? undefined
+      : { kind: 'keys', skill, ...(direct && { before: direct.skill }), by }
+  }
+  /**
    * How a step follows the use before it, or why it cannot: the entry and
    * exit rules, the wait, and the cooldown. `lastUse`: when each skill was
    * last used. Nothing is changed.
@@ -1075,23 +1196,24 @@ export function rulesOf(
     let start = 0
     let from = first
     let use: Use | undefined
+    let wait = 0
     if (prev) {
-      use = afterWait
-        ? source.inFull(prev.skill, prev.from)
-        : source.before(prev.skill, prev.from, skill, prev.hits)
+      const led = leading(prev, skill, afterWait)
+      use = led.use
       if (use === undefined) {
         return { broken: { kind: afterWait ? 'wait' : 'exit', skill, before: prev.skill } }
       }
-      start = prev.start + toSeconds(use, prev.speed)
-      from = afterWait ? undefined : use.into
+      wait = led.least
+      start = prev.start + toSeconds(use, prev.speed) + wait
+      from = use.into
     }
     const cooldown = cooldownOf(skill)
     const last = lastUse.get(keyOf(skill))
-    let wait = 0
     if (last !== undefined && cooldown !== undefined) {
       if (afterWait) {
-        wait = Math.max(0, cooldown - (start - last))
-        start += wait
+        const more = Math.max(0, cooldown - (start - last))
+        wait += more
+        start += more
       } else if (start - last < cooldown - EPSILON) {
         return { broken: { kind: 'cooldown', skill, ready: cooldown - (start - last) } }
       }
@@ -1120,7 +1242,9 @@ export function rulesOf(
     upAt,
     apply,
     buffsAt,
+    leading,
     follow,
+    doubtOf,
     /** A damage in `%` as hit points; none without `stats`, or too weak. */
     inHitPoints,
   }
@@ -1155,12 +1279,13 @@ export function buffAdds(
   }
 }
 
-/** `without`: a buff that its use does not give, for `buffAdds`. */
+/** `without`: a buff that its use does not give, for `buffAdds`. `comesOut`: as in `scoreCombo`. */
 function score(
   combo: ComboInput,
   data: MethodData,
   options: MethodOptions,
   without?: BuffOfUse,
+  comesOut?: (skill: string) => boolean,
 ): Scored {
   const { source } = data
   const sequence = parseSeq(combo.seq)
@@ -1190,6 +1315,7 @@ function score(
       steps,
       damage,
       timed: false,
+      warnings: [],
       counted: sequence.length,
       untimed: 0,
       unseen: 0,
@@ -1267,9 +1393,11 @@ function score(
     const firstStep = sequence[first.i]
     const lastSkill = sequence[last.i].skill
     const rule = source.entryBreak(firstStep.skill, lastSkill, firstStep.wait)
-    const use = firstStep.wait
-      ? source.inFull(lastSkill, last.from)
-      : source.before(lastSkill, last.from, firstStep.skill, sequence[last.i].hits)
+    const { use, least } = rules.leading(
+      { skill: lastSkill, from: last.from, hits: sequence[last.i].hits },
+      firstStep.skill,
+      firstStep.wait,
+    )
     if (rule) return { problem: { step: first.i + 1, ...rule }, structural: true, wait: 0 }
     if (use === undefined) {
       const problem: ComboBreak = {
@@ -1280,7 +1408,7 @@ function score(
       }
       return { problem, structural: true, wait: 0 }
     }
-    const end = last.start + toSeconds(use, last.speed)
+    const end = last.start + toSeconds(use, last.speed) + least
     let needed = 0
     let late: string | undefined
     for (const [key, used] of lastUse) {
@@ -1294,14 +1422,14 @@ function score(
     }
     if (firstStep.wait) {
       const wait = Math.max(0, needed - end)
-      return { end: end + wait, wait, use }
+      return { end: end + wait, wait: least + wait, use }
     }
     if (end < needed - EPSILON) {
       const skill = sequence[walked.find(({ i }) => keyOf(sequence[i].skill) === late)!.i].skill
       const problem: ComboBreak = { step: first.i + 1, kind: 'cooldown', skill, ready: needed - end }
-      return { problem, end, wait: 0, use }
+      return { problem, end, wait: least, use }
     }
-    return { end, wait: 0, use }
+    return { end, wait: least, use }
   }
 
   // What is up at the start: nothing for a loop, whose passes start with
@@ -1457,6 +1585,39 @@ function score(
 
   const { inHitPoints } = rules
 
+  // Steps that are counted, but that the game may not let come out: in the
+  // first pass of a loop, which starts from nothing, and in one that repeats.
+  const usedSkills = new Set(sequence.map(({ skill }) => skill))
+  const takesKeys = comesOut ?? ((skill: string) => usedSkills.has(skill))
+  const warnings = new Map<number, ComboWarning>()
+  const warnOf = (pass: readonly Walked[], repeats: boolean) => {
+    // When each skill was last used: in the pass before, for one that repeats.
+    const lastUse = new Map<string, number>()
+    if (repeats) for (const { i, start } of pass) lastUse.set(keyOf(sequence[i].skill), start - duration)
+    for (const [n, w] of pass.entries()) {
+      const { skill, wait } = sequence[w.i]
+      const before = pass[n - 1] ?? (repeats ? pass[pass.length - 1] : undefined)
+      const waited = n > 0 ? w.wait : repeats ? restartWait : 0
+      const doubt = rules.doubtOf(
+        lastUse,
+        {
+          skill,
+          start: w.start,
+          prev: before && { skill: sequence[before.i].skill, from: before.from },
+          wait: before !== undefined && wait,
+          waited,
+        },
+        takesKeys,
+      )
+      // A loop whose last skill leads into its first begins like that: only its first pass has no skill before it.
+      const leads = loopEnd !== undefined && n === 0 && !repeats && doubt?.kind === 'first'
+      if (doubt && !leads && !warnings.has(w.i)) warnings.set(w.i, { step: w.i + 1, ...doubt })
+      lastUse.set(keyOf(skill), w.start)
+    }
+  }
+  if (loopEnd !== undefined) warnOf(cold.walked, false)
+  warnOf(counted, loopEnd !== undefined)
+
   // The first pass of a loop (0059, point 8): nothing is up when it starts,
   // and it has no wait to start again. It is the same steps scored as a
   // combo that does not loop, so its last skill ends as a combo's does.
@@ -1541,6 +1702,7 @@ function score(
     dps,
     timed: true,
     break: lastBreak,
+    warnings: [...warnings.values()].sort((a, b) => a.step - b.step),
     counted: counted.length,
     untimed: sequence.length - timedAt.length,
     unseen,

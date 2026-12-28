@@ -8,7 +8,7 @@ gives no figure. The figures below are the share that is **left**, for PvE.
 
 | Source | What it is | How sure |
 |---|---|---|
-| owner | the owner's tests, on the pages of Musa Succession and both Kunoichi | our own test: wins |
+| owner | the owner's tests, on the pages of Musa Succession, both Kunoichi and Striker Awakening | our own test: wins |
 | S71 | the class sheets multiply the damage on cooldown by a figure | a player's claim; most do not say how it was measured |
 | S231 | official patch notes, mostly 2025-02-13: "Reduced damage by X% when used during cooldown" | official, but it only gives **the most that can be left**, see below |
 
@@ -50,6 +50,7 @@ after those of the tooltip), so the server knows its damage and the client does 
 | Dosa Succession | 8714 Prime: Cloudveil | at most 54% | S231 |
 | Lahn Awakening | 3279 Furor 69.6%, 3289 Tailspin 79.1% | at most | S231 2025-02-13 |
 | Sorceress Succession | 4594 Prime: Dark Flame | at most 62.6% | S231 2025-02-13 |
+| Striker Awakening | 2579 Endless Explosion | 60% | owner (2026-12-28) |
 | Striker Awakening | 2643 Fallout | at most 75.8% | S231 |
 | Tamer Succession | 4497 Prime: Void Lightning | at most 41.7% | S231 2025-02-13 |
 | Tamer Awakening | 2555 Echo 76.7%, 1916 Beast Rampage and 1937 Flow: Intimidation 58.7% | at most | S231 2025-02-13 |

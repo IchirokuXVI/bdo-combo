@@ -26,6 +26,24 @@
       "was": [[2360, 2], [2360, 1]], "value": [[2360, 2], [2360, 3]],
       "why": "It hits one enemy 5 times, not the 3 times its tooltip says.",
       "source": "user, 2026-12-24", "client": 3561
+    },
+    {
+      "spec": "striker-awakening", "skill": 4043, "kind": "set", "field": "damage",
+      "was": [[2606, 1], [5241, 2]], "value": [[2606, 3]],
+      "why": "It hits 3 times for the same damage, 2606% each: the tooltip is wrong about its second attack.",
+      "source": "user, 2026-12-28", "client": 3561
+    },
+    {
+      "spec": "striker-succession", "skill": 4043, "kind": "set", "field": "damage",
+      "was": [[2606, 1], [5241, 2]], "value": [[2606, 3]],
+      "why": "It hits 3 times for the same damage, 2606% each: the tooltip is wrong about its second attack.",
+      "source": "user, 2026-12-28", "client": 3561
+    },
+    {
+      "spec": "striker-awakening", "skill": 2579, "kind": "set", "field": "damage",
+      "was": [[3199, 2], [3199, 2], [1132, 4]], "value": [[3199, 6], [3199, 2], [1132, 4]],
+      "why": "Each of its 4 attacks hits twice, 8 hits of 3199% in all. The tooltip writes attacks 1, 2 and 3 as one line.",
+      "source": "user, 2026-12-28", "client": 3561
     }
   ]
 }

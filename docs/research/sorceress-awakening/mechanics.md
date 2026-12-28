@@ -87,7 +87,7 @@ The player wrote the names. It says to press Space on Grim Reaper's Judgment: th
 **B**: 1791 Wings of the Crow, 1790 Shadow Leap, 1782 Turn-back Slash III, 1789 Soul Harvest, 1784 Flow: Vile Plan, 1804 Violation III, 6452 Flow: Soul Reaper, 1800 Blade of Darkness, 1412 Swirling Darkness III, 1796 Grim Reaper's Judgment IV, 2813 Engulfing Shadow, 4035 Shadow Hellfire, 2735 Shadow Ignition.
 The player wrote keys; the numbers are ours, from the keys of `game-skills.json`. "Space for extra charge" on Grim Reaper's Judgment.
 
-**Ours**, the best of the generator at 10 s, "Most damage", default Parameters: 1801 Flow: Cry of Darkness, 2885 Absolute: Midnight Stinger, 6136 Elvia: Belated Awareness, 1789 Soul Harvest, 1784 Flow: Vile Plan, 1412 Swirling Darkness III, 1804 Violation III, 1782 Turn-back Slash III, 1800 Blade of Darkness, 2885 Absolute: Midnight Stinger, 2736 Crow Nightmare, 2735 Shadow Ignition, 2813 Engulfing Shadow, 4035 Shadow Hellfire, 2869 Absolute: Black Wave, 1791 Wings of the Crow, 1801 Flow: Cry of Darkness, 1789 Soul Harvest, 1784 Flow: Vile Plan, 6452 Flow: Soul Reaper, 1788 Dead Hunt IV, 1804 Violation III, 1782 Turn-back Slash III, 2885 Absolute: Midnight Stinger. 13.96 s, 963 635% damage, 69 029 %/s (the same steps scored again on 2026-12-27).
+**Ours**, the best of the generator at 10 s, "Most damage", default Parameters: 1791 Wings of the Crow, 1412 Swirling Darkness III, 1800 Blade of Darkness, 1789 Soul Harvest, 1784 Flow: Vile Plan, 6136 Elvia: Belated Awareness, 1783 Cartian's Protection, 2736 Crow Nightmare, 2813 Engulfing Shadow, 2885 Absolute: Midnight Stinger, 2871 Absolute: Shadow Eruption, 6452 Flow: Soul Reaper, 1804 Violation III, 1782 Turn-back Slash III, 1789 Soul Harvest, 1784 Flow: Vile Plan, 2885 Absolute: Midnight Stinger, 4035 Shadow Hellfire, 2880 Absolute: Darkness Released, 1791 Wings of the Crow, 1412 Swirling Darkness III, 1800 Blade of Darkness, 2885 Absolute: Midnight Stinger. 9.97 s, 883 084% damage, 88 554 %/s (made again on 2026-12-28: the game does not allow the start or a step of the earlier one, decision 0079).
 
 ## Differences
 
@@ -97,7 +97,6 @@ The player wrote keys; the numbers are ours, from the keys of `game-skills.json`
 | B, 1790 Shadow Leap: left out, no time in our data | `our data` | it has no time in `game-skills.json`: no attack or no start of its own was read, so no step can use it |
 | B, 2813 Engulfing Shadow: cannot follow Grim Reaper's Judgment IV (exit); put a wait before it | `our data` | 1796 has no end in our data |
 | 2885 Absolute: Midnight Stinger: we repeat it, no player does | `our search` | cooldown 2 s, 1522% a use: it fills time |
-| 1801 Flow: Cry of Darkness: we repeat it, no player does | `our data` | 0% in ours: it is used only to reach the next skill |
 
 Skills whose largest use in the app is below the sum of their tooltip:
 
@@ -127,7 +126,7 @@ For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game
 
 **D**, Borsty, S122, 2025-09-19, by name: 1791 Wings of the Crow, 1788 Dead Hunt, Soul Harvest, 1804 Violation, Turn-back Slash, 1796 Grim Reaper, 6452 Flow: Soul Reaper, Swirling Darkness, 1800 Blade of Darkness, 2735 Shadow Ignition, 2813 Engulfing Shadow, 4035 Shadow Hellfire.
 
-The combos of this page scored again with the app of 2026-12-27: A 9.17 s, 63 179 %/s; B 8.85 s, 64 155 %/s (1 break); Ours 13.96 s, 69 029 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
+The combos of this page scored again with the app of 2026-12-27: A 9.17 s, 63 179 %/s; B 8.85 s, 64 155 %/s (1 break); Ours, made again on 2026-12-28, 9.97 s, 88 554 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
 
 Missing: how much 1806 gains from a shard. In our data 1796 counts 18 040% of 49 861% and that is the plain charge; 1810 and 2869 are right.
 
