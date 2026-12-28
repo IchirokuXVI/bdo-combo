@@ -6,6 +6,7 @@ and cancels.md. Client 3554.
 """
 
 import collections
+import copy
 import functools
 import operator
 import pickle
@@ -61,6 +62,18 @@ class Chart:
         for same in self.by_name.values():
             same.sort(key=lambda piece: piece.package != self.main)
         self.by_name, self.to_skill = dict(self.by_name), {}
+
+    def turn(self, buffs):
+        """Read the file as if these buffs were always up: a piece that turns into another one at once while one of
+        them is, and for no other reason, is that other piece, under its own name and skill."""
+        for name, same in self.by_name.items():
+            for n, piece in enumerate(same):
+                onto = next((t[0] for _, t in piece.own_transitions() for s in t[2] if window(s)[0] == 0 and not s[0] and [
+                    unpack(c)[:2] for c in window(s)[2][1]] in [[(30, buff)] for buff in buffs]), None)
+                if onto in self.by_name and self.by_name[onto][0].package == piece.package:
+                    turned = copy.copy(self.by_name[onto][0])
+                    turned.name, turned.skill = name, piece.skill
+                    self.pieces[self.pieces.index(piece)] = same[n] = turned
 
     def transition(self, i):
         """A way out by its number. A target called SKILL_n is no piece: n is the skill used, and the target is the
@@ -313,7 +326,9 @@ PRESSED = {}  # {piece name: skill} of a skill that is a key pressed during anot
 
 
 NEVER_UP = set()  # buffs that the data is read without (steps.json): Marni Rounds of Deadeye
-asks_never = lambda rest: any(c[0] == 30 and unpack(c)[1] in NEVER_UP for c in rest[1])  # noqa: E731
+ALWAYS_UP = set()  # buffs that the data is read with (steps.json): Red Blade of Maehwa Succession
+asks_never = lambda rest: any(c[0] == 30 and unpack(c)[1] in NEVER_UP or c[0] == 31 and unpack(c)[1] in ALWAYS_UP for c in rest[1])  # noqa: E731
+asks_always = lambda rest: any(c[0] == 30 and unpack(c)[1] in ALWAYS_UP for c in rest[1])  # noqa: E731
 
 
 @functools.cache
@@ -323,6 +338,11 @@ def ways_out(piece):
     for row in rows:
         for skill in {PRESSED[row[2]]} if row[2] in PRESSED else set(used_skill(row[3])) or BASIC.get(row[2], ()):
             by_skill[skill].append(row)
+    if ALWAYS_UP:  # a way that asks for such a buff wins over the plain ways into the same skill that open no sooner
+        for skill, ways in by_skill.items():
+            first = min((row[0] for row in ways if asks_always(row[3])), default=None)
+            if first is not None:
+                by_skill[skill] = [row for row in ways if asks_always(row[3]) or row[0] < first]
     return dict(by_skill), rows
 
 
@@ -562,7 +582,7 @@ def doubts(pieces, rest):
 def buffs_on(pieces, begins):
     """Buffs the player may have at the end of a route: those he starts with and those its pieces give, and of these
     the ones a later event may take away."""
-    on, off = {k[1] for k, _ in begins if k[0] == "buff"}, set()
+    on, off = {k[1] for k, _ in begins if k[0] == "buff"} | ALWAYS_UP, set()
     for h in (h for piece in pieces for h in hits(piece) if h["flags"] == 1 and h["frame"] >= piece.start):
         for given_now, number in given(h) if open_for(h["sets"], h["skill"]) else ():
             group = TABLES["buffs"][number]["group"] if given_now else number

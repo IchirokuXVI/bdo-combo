@@ -56,30 +56,30 @@ a skill because of a state ([decision 0081](../../specs/decisions/0081-what-a-cl
 | Deadeye | Two ammunitions | yes, since 2026-12-28 | nothing | each skill's two lines (S71, S231) |
 |  | Switch 'N Load makes the last skill ready again | yes, since 2026-12-28 | nothing | which seven skills, and that it must come straight after |
 | Ranger Awakening | The seed of Regeneration | yes | nothing | counted with the skill, as players do |
-|  | Breezy Blade and two others on cooldown | no | N4 | 80% for one, "no loss" for two (S71) |
+|  | Breezy Blade and two others on cooldown | yes, since 2026-12-28 | nothing | 80% for one, "no loss" for two (S71) |
 | Shai | One-Two-Three again before its cooldown ends | yes, since 2026-12-28 | nothing | three in a row at full damage (S71, S258) |
 |  | AP buff of songs over that of leaves | yes | nothing: the app counts the highest one | S259 |
 | Nova Succession | Guards and Axian attack with her | yes, since 2026-12-28 | a test: the tooltip and S71 give other numbers of hits | always out |
 | Sorceress Awakening | Shards for one more charge or spin | partly | the stronger line in the data; N2, N3 only for an exact count | 49 861% for 1796, 38 262% for 1804 |
 |  | Ghosts of Blade of Darkness | partly | their real number of hits | a tenth of the tooltip by the sheet: about 5100% |
-| Striker Awakening | Shards make three skills stronger | no | N2, N3, or count them as always there | Skull Crusher x1.24, Rampaging Predator x1.30, Fallout x1.20, measured by the owner (2026-12-28) |
-|  | Prey Hunt | partly | N7 | the stronger version of four skills (files) |
+| Striker Awakening | Shards make three skills stronger | yes, since 2026-12-28 | nothing | Skull Crusher x1.24, Rampaging Predator x1.30, Fallout x1.20, measured by the owner (2026-12-28) |
+|  | Prey Hunt | yes, since 2026-12-28 | nothing | the stronger version of four skills (files) |
 |  | Echo Spirit's extra hits | partly | N7 | hits known, its time not (question 34) |
 | Maegu Awakening | Spiritforging: another version after some skills | yes, since 2026-12-28 | nothing | factors of 5 skills (S71) |
 |  | Fleche after Torrent or Hazy Path | no | a third of the damage for that pair | S71; a fault that may be put right |
-| Striker Succession | Roaring Tiger and Savage Fang with shards | partly | the stronger line in the data; N2, N3 for an exact count | Roaring Tiger x1.211 on all 3 hits, measured by the owner (2026-12-28); Savage Fang x1.3 on the first attacks (S71) |
-|  | Prey Hunt | partly | N7 | counted for two of three skills already |
+| Striker Succession | Roaring Tiger and Savage Fang with shards | yes, since 2026-12-28 | nothing | Roaring Tiger x1.211 on all 3 hits, measured by the owner (2026-12-28); Savage Fang x1.3 on the first attacks (S71) |
+|  | Prey Hunt | yes, since 2026-12-28 | nothing | counted for two of three skills already |
 | Wukong | Fighting Buddha | partly | N7, counted as always on | the versions are known; 12 empowered skills use what one C in a combo gives back |
-|  | Final version in place of rank III | no | N10 | which skills (files) |
-|  | The gourd out of another skill | partly | a version by the skill before it: N7 | 3 hits, not 5 |
+|  | Final version in place of rank III | yes, since 2026-12-28 | nothing | 15 skills with the same keys (tooltips) |
+|  | The gourd out of another skill | yes | nothing: it has a start of its own | 3 hits, not 5 |
 | Drakania Succession | Ions | no | N2, N3, N12, N13 | who gives and who takes (tooltips, S71); only on hit (S260) |
 |  | Two waves or one | no | N7, by the counter | S260 |
 | Mystic Succession | Shards: a spender is strong only when they are full | partly | N2, N3, N12, N13 | both lines of each spender |
 |  | Entering a skill at its last hits | yes | nothing | Fist Fury after Roaring Tiger, as in combo D: the files give the start |
-| Maehwa Succession | Red Blade | no | N7, counted as always on | damage (S71) of the five skills; times in the files |
-|  | Four skills on cooldown | no | N4 | 30 to 47% (S71) |
+| Maehwa Succession | Red Blade | yes, since 2026-12-28 | nothing | damage (S71) of the five skills; times in the files |
+|  | Four skills on cooldown | yes, since 2026-12-28 | nothing | 30 to 47% (S71) |
 | Corsair Awakening | Helpers that attack once | yes, since 2026-12-28 | nothing | 3924 or 5264% (tooltips, S71) |
-|  | Cannoneer Duo | no | N1, N5 | 22 152% in about 25 s for one call |
+|  | Cannoneer Duo | yes, since 2026-12-28 | nothing | 22 152% in about 25 s for one call |
 |  | Secret weapon, one kind at a time | no | N7, or an average | S267 |
 | Tamer Awakening | The beast's resonance | yes | nothing | always the Dragon |
 |  | Heuklang attacks with her | yes, since 2026-12-28 | nothing: every hit of the tooltip counts | about 2.5% of a combo |

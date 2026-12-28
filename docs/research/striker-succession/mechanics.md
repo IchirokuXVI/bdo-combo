@@ -30,7 +30,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | what it changes | 5358 Prime: Wolf's Fang and 5372 Heart and Soul are charged at once (5898% for 4213% a hit; 6528% x3), 4042 Wolf's Explosive Fangs 4214% for 3571% a hit; Critical Hit Rate +30% for 10 s on use (2546) |
 | used up or runs out | runs out |
 | when it does not work | fewer than 3 shards |
-| what the app does today | 4042 is counted without it |
+| what the app does | 4042 is counted with it since 2026-12-28, and so are 5358 and 5372. It is up at the start; 2482 gives it again |
 | source of each value | tooltips of 2482, 2546, 5358, 5372, 4042; buff 9648 |
 
 ### Prime: Discharge Energy
@@ -123,7 +123,7 @@ players, not tested by us.
 | Roaring Tiger is done only with full shards | player | S237, 2026-07-17 |
 | Crouching Wolf with 3 shards for the attack speed; Infernal Destruction is left after 2 spins; Skull Crusher is not worth its time | player | S232 |
 
-**In the app**: a combo can be made; Roaring Tiger lacks 4263% with shards. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+**In the app**: right since 2026-12-28: Roaring Tiger has its shards, x1.211 on all 3 hits, and 4042 its version of Prey Hunt. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
 
 Still missing: nothing that keeps it from being built. The factor 1.211 is measured (below).
 

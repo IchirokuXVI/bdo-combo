@@ -17,7 +17,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | what it changes | each attacks by itself: 800% x1, max 12 hits, at the lowest level, 1840% x1, max 12 hits, at the highest |
 | used up or runs out | they move with Hourglass of Death, Purge and Arid Assault; those that meet become one of a higher level, which ends after its 12 hits |
 | when it does not work | no enemy where they are |
-| what the app does today | counted as one hit of each level (2 640% a use). The sheet of the Awakening counts 9600% for one twister at the lowest level with every hit, 28 800% for three; that of the Succession 22 080% (12 hits of the highest level) |
+| what the app does | since 2026-12-28 5598 counts 9600%, one small twister that stays on the enemy, and Hourglass of Death, Purge or Arid Assault within 10 s adds 12 480%, which makes the 22 080% of the largest one |
 | source of each value | tooltip of 5598 |
 
 **One big twister or five small ones** (2026-12-26). There are three levels, and all five in one place always give the highest (the owner, from the game). By `sandstormsprit.ai` and its attacks in the installed client, for the version with 5 twisters:
@@ -106,7 +106,7 @@ For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game
 
 The combos of this page scored again with the app of 2026-12-27: A 11.09 s, 62 076 %/s; B 10.87 s, 60 031 %/s; Ours, made again on 2026-12-28, 7.99 s, 86 515 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
 
-Missing: nothing to ask. 5598 counts 22 080% in the app, the large twister.
+Missing: nothing to ask. 5598 counted 22 080% in the app, the large twister, whatever came after it, until 2026-12-28.
 
 ## Open questions
 

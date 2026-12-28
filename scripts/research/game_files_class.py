@@ -73,6 +73,8 @@ RESEARCH = Path(__file__).resolve().parents[2] / "docs/research/game-files"
 BY_HAND = json.loads((RESEARCH / "steps.json").read_text(encoding="utf-8"))
 CLASS_NAME = tables["text"][21, CLASS, 0, 0, 0].lower().replace(" ", "-")
 game_files_lib.NEVER_UP.update(e["buff"] for e in BY_HAND["steps"] if e["kind"] == "never_up" and e["spec"].rsplit("-", 1)[0] == CLASS_NAME)
+game_files_lib.ALWAYS_UP.update(e["buff"] for e in BY_HAND["steps"] if e["kind"] == "always_up" and e["spec"] == f"{CLASS_NAME}-{ONLY}")
+chart.turn(game_files_lib.ALWAYS_UP)
 S, LINES = tables["skills"], tables["lines"]
 name_of = lambda n: plain(tables["text"].get((10, n, 0, 0, 0)))  # noqa: E731
 base = lambda n: re.sub(r" [IVX]+$", "", name_of(n))  # noqa: E731
@@ -750,7 +752,7 @@ def can_go(rest, n, state, plays):
         elif kind == 25:
             good = a == n
         elif kind in (30, 31):
-            good = (("buff", a) in state or has_forms(n)) == (kind == 30)
+            good = (("buff", a) in state or a in game_files_lib.ALWAYS_UP or has_forms(n)) == (kind == 30)
         else:
             good = kind in (18, 24, 27, 44, 75, 115, 116, 127, 128)
         if not good:

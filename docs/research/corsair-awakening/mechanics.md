@@ -30,7 +30,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | what it changes | their attacks do 25% (Cap'n, Duo) or 30% (Trio) more |
 | used up or runs out | 6700 again changes it |
 | when it does not work | one time in four the weapon of the Trio or the Duo fails (the tooltip's "technical" issues): the attack comes later and without the bonus (`pfw_crio.ai`) |
-| what the app does today | not counted |
+| what the app does | counted since 2026-12-28: the first two shots, 4 x 1846%, with each call. A call within 10 s of the one before gives none. A fixed time of 25 s for all six shots would pay for shots that land after the combo is over |
 | source of each value | tooltip of 6700 |
 
 ## Combos
@@ -109,7 +109,7 @@ players, not tested by us.
 
 **D**, KIMO, S267, 2026-10-27, keys from one frame: F, Shift + E, S + LMB, S + Q, Shift + F then F held, (A, S or D + F), Shift + RMB, RMB, Shift + LMB, LMB, SPACE, Shift + Q, W + RMB, Shift + Z, RMB, Q.
 
-**In the app**: the Cap'n and the Trio count since 2026-12-28, and Open Fire! has its second shot. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+**In the app**: the Cap'n, the Trio and the Duo count since 2026-12-28, and Open Fire! has its second shot. The secret weapon is left out. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
 
 Still missing: whether calling the Duo again gives more shots (question 46). By S234 a call moves it, which speaks against it.
 

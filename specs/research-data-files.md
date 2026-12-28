@@ -827,12 +827,13 @@ Head: `checked`, `region`, `patch`. `steps`: a list of entries with `spec`,
 |---|---|---|
 | `move` | `played_as`, if it differs; `repeats`, if it attacks | a movement skill with no damage that is a step, with its time and its ways in and out. `played_as`: the skill number its pieces use (4976 of Kunoichi Succession plays 920). `repeats`: the skill whose attacks it does once more (Blink, 9966 of Agent Awakening: 9164) |
 | `never_up` | `buff` | the class file is read as if this buff were never on: no way in and no piece that asks for it. Deadeye is read with Regular Ammo |
+| `always_up` | `buff` | the file of this spec is read as if this buff were always on: a piece that turns into another one at its first frame with it is that one, and no way in or out that the buff rules out is left. Maehwa Succession is read with Red Blade |
 | `begins` | `begins` | `moving` or `after`, over what the script read |
 | `needs` | `of` | one of these skills must have been used before |
 | `not_in` | `styles` | styles that never use it: `low-apm` |
 | `again` | none | used a second time right after itself it does its full damage, and only the use after that is one on cooldown. The skill then has a way out into itself, to a start of its own that has none |
 
-`game_files_class.py` reads the `move`, `again` and `never_up` entries, `game_skills_build.py` the
+`game_files_class.py` reads the `move`, `again`, `never_up` and `always_up` entries, `game_skills_build.py` the
 others. `research_data.py` checks the shape and that each skill has a start.
 
 ## overrides.json
