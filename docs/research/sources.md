@@ -287,6 +287,8 @@ Every video, used or waiting, with its creator's channel: [`videos.md`](videos.m
 | S270 | "Raskkul's Awakening Striker Guide / Part 1: Introduction, Toolkit, Fundamentals & Mindset" | Raskkul | Published 2026-05-21; read 2026-12-27 | E | https://www.youtube.com/watch?v=Lx1U_0CZwh0 | Toolkit, mostly for PvP; nothing on the amount of the shards (striker-awakening). Transcript; the rest not watched |
 | S271 | "My Awakening Mystic PVE Combo" | TekkenAsuka_BDO | Published 2026-06-30; read 2026-12-27 | E | https://www.youtube.com/watch?v=_qmMrDiv7r0 | A combo with the buffs of each skill (mystic-awakening). Description only; the rest not watched |
 | S272 | Recording of Succession Kunoichi at Aetherion Castle, then Nymphamaré Castle, with the whole window of Marni's Combat Analyzer open | The project owner | Recorded 2026-12-27, EU | E | Not published (owner's local file, 2026-12-27 17-54-03.mp4) | HP of the monsters of both spots, and the DPS (damage/zone-monsters.md, damage/dps-from-footage.md) |
+| S273 | Screenshots of the stats windows, crystals and item tooltips of an Agent, level 62, and what the owner said of them | The project owner | 2026-12-28, EU | E | Not published (they show the chat) | Which gear gives the critical hit, special attack and level values of a character (damage/parameters.md) |
+| S274 | Adventurer's Guide, Sovereign Weapons | Pearl Abyss | Read 2026-12-28 | A | https://www.naeu.playblackdesert.com/en-US/Wiki?wikiNo=415 | Effects of the Reforge Stones and HAN Reforge Stones, and how many a weapon takes |
 
 ## Opened and not used
 

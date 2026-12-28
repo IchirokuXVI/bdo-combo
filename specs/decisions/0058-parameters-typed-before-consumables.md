@@ -3,6 +3,7 @@
 Status: accepted
 Date: 2026-12-24
 Decided by: project owner (review of mocks 98 to 103 and 112)
+Points 2, 5 and 7 changed by [0084](0084-gear-as-ticks.md), 2026-12-28: a typed stat replaces class passives and ticked gear, other defaults
 
 ## Context
 

@@ -109,5 +109,6 @@ Research findings are not specs. They live in
 | [0081](decisions/0081-what-a-class-builds-up.md) | What a class builds up is a state, with versions of the skills that use it, also on cooldown | proposed |
 | [0082](decisions/0082-what-counts-when-nothing-is-caught.md) | A grab never catches a monster, and a skill that goes from enemy to enemy does all its attacks on one | proposed |
 | [0083](decisions/0083-elvia-skills-are-left-out.md) | Elvia skills are left out, for all classes | proposed |
+| [0084](decisions/0084-gear-as-ticks.md) | Gear and reforge stones are ticks, the crit add-on is always on, Unyielding Might is a passive, and no stat has a hidden default | accepted |
 
 Template: [decisions/TEMPLATE.md](decisions/TEMPLATE.md)
