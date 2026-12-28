@@ -100,7 +100,7 @@ Skills whose largest use in the app is below the sum of their tooltip:
 | 3164 Absolute: Dragon Claw | 10 452 | 3 852 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 4757 Prime: Retaliation | 15 772 | 7 886 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 | 3153 Absolute: Slice | 10 335 | 2 385 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
-| 1451 Ultimate: Nemesis Slash | 13 104 | 9 360 | counted since 2026-12-28: its 3 attacks of 3120%, right after Nemesis Slash |
+| 1451 Ultimate: Nemesis Slash | 13 104 | 9 360 | right: its 3 attacks of 3120%, right after Nemesis Slash, confirmed in the game (the owner, 2026-12-28). The tooltip's 1248% x3 is for the rank before |
 
 ## Second look, 2026-12-27
 

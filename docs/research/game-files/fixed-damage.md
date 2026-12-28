@@ -178,8 +178,15 @@ one use counts, by `combo_compare.mjs` `list`. All data files were built again; 
 | 3050 Absolute: Wolf's Hunger | Striker Awakening | 7 860 | 7 860 | it goes to an enemy first, and that way was not known. 5 hits on one enemy (the owner, 2026-12-28) |
 | 2732 Wolf's Frenzy | Mystic, both | 8 265 | 1 653 | the same, 5 hits (the owner, 2026-12-28). The tooltip's "max 5 hits" is not in its sum |
 | 3230, 3231 Absolute: Charged Stub Arrow | Musa, both; Maehwa Awakening | 4 710 | 4 710 | it is let go of only with arrows on the bow, which Stub Arrow puts there: `holds` of `steps.json`. It comes only out of Stub Arrow |
-| 1451 Ultimate: Nemesis Slash | Musa, both | 9 360 | 13 104 | 3 x 3120%. It follows Absolute: Nemesis Slash (3166) with no key, and its attacks ask for that skill. The other line, 3 x 1248%, is for the rank before |
+| 1451 Ultimate: Nemesis Slash | Musa, both | 9 360 | 13 104 | 3 x 3120%. It follows Absolute: Nemesis Slash (3166) with no key, and its attacks ask for that skill. The other line, 3 x 1248%, is for the rank before. Confirmed in the game, below |
 | 1566 Ultimate: Nemesis Slash | Maehwa, both | 2 871 | 4 917 | the same after 3188: 3 x 957% |
+
+**Nemesis Slash of Musa, measured.** The owner, 2026-12-28, Marni's Combat Analyzer on a scarecrow, no key after Nemesis Slash. All critical:
+Absolute: Blind Thrust 328.5 twice, Absolute: Nemesis Slash 358.1 twice, Ultimate: Nemesis Slash 436.1 three times. By the 2562% of
+Nemesis Slash they are 2350%, 2562% and 3120%, the percentages of the files. The total of 3 527.0
+fits three of them. Maehwa's 1566 has the same pieces and is not measured.
+A second Blind Thrust, 1 s later and on cooldown, hit for 328.5 twice again: **it loses no damage on cooldown**. The app does not count such a
+use yet: it asks for a wait until the cooldown ends ([`dps-method.md`](../../../specs/dps-method.md), "Used on cooldown").
 
 **Grabs that also attack when nobody is caught.** They count that attack
 ([decision 0082](../../../specs/decisions/0082-what-counts-when-nothing-is-caught.md), `proposed`).

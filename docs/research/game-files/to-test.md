@@ -10,7 +10,8 @@ Figures are the damage of one use, `computed` by the app's code from
 One use, off cooldown, with the hits read one by one in the combat analyzer.
 Compare critical hits only with critical hits, and normal ones with normal ones.
 Until a test says otherwise the app counts the figure of "counted now".
-Tested and closed: Explosive Jolt of Striker, whose tooltip is wrong, and Endless Explosion of Striker Awakening, 8 hits ([`corrections.md`](corrections.md)).
+Tested and closed: Explosive Jolt of Striker, whose tooltip is wrong, and Endless Explosion of Striker Awakening, 8 hits ([`corrections.md`](corrections.md));
+Ultimate: Nemesis Slash of Musa, 3 hits of 3120% as the files have it ([`fixed-damage.md`](fixed-damage.md), "Third round").
 
 | class and spec | skill | keys | in the files | counted now | if the test shows | then |
 |---|---|---|---|---|---|---|
@@ -22,7 +23,6 @@ Found 2026-12-28 ([`fixed-damage.md`](fixed-damage.md), "Third round"). One use,
 
 | test | what to do | what to look at | what changes |
 |---|---|---|---|
-| 1451 Ultimate: Nemesis Slash (Musa) | ↑ + SPACE (Blind Thrust), then SPACE once (Nemesis Slash), then press nothing | the hits of that second SPACE, all critical or all normal: first 2 of Absolute: Nemesis Slash (2562%), then 3 a little stronger, 1.22 times as much (3120%) | 5 hits: right as it is. Only 2: 1451 goes back to 0. 3 more that are weaker, about half (1248%): it counts 3 744%, not 9 360% |
 | 4244 Prime: Charged Stub Arrow (Maehwa Succession) | hold SHIFT + RMB and let go, as often as the game allows without a wait | how many charged shots come before the cooldown, and the hits of each | the number becomes the most shots for a cooldown of Stub Arrow, 6 388% each. Now it counts 0 |
 | 1801 Flow: Cry of Darkness (Sorceress Awakening) | twice, on one enemy. A: SHIFT + RMB (Blade of Darkness) alone, and wait until the blades are gone. B: SHIFT + RMB, then at once SHIFT + SPACE with the enemy targeted | the number of hits in A and in B, and the hits named Cry of Darkness | 6 hits of Cry of Darkness: it counts 8 388%. 2: 2 796%. If the blades hit less often in B, Blade of Darkness loses those hits when 1801 follows |
 
@@ -44,7 +44,7 @@ starts them by itself, but the app lets a combo begin with them.
 | Maehwa, both | 1619 Backstab | follows Blind Thrust with no key, once a hit has connected |
 | Maehwa, both | 1521 Whirlwind Cut: Cyclone | not settled: no piece of its own was found |
 | Maehwa, both | 1520 Ultimate: Whirlwind Cut | no problem: a way into it asks for D + LMB, so it is a key press |
-| Musa, both | 1451 Ultimate: Nemesis Slash | the same as 1566 |
+| Musa, both | 1451 Ultimate: Nemesis Slash | the same as 1566. Confirmed in the game: 3 hits of 3120% after the 2 of Nemesis Slash (the owner, 2026-12-28) |
 | Archer | 4851 Sunfall | follows Earth Shatter with no key and holds its attacks, but it can also go in a quick slot |
 | Valkyrie, both | 1483 Ultimate: Severing Light | follows Severing Light with no key |
 | Valkyrie, both | 775 Ultimate: Celestial Spear | follows Celestial Spear with no key and does its two hits once more. A step since 2026-12-28, only right after that skill |
