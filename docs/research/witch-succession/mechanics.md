@@ -102,6 +102,8 @@ The combos of this page scored again with the app of 2026-12-27: A 11.94 s, 59 8
 
 Missing: nothing for the mechanic. The damage of 4989 Meteor Shower: Focus and 4950 Blizzard: Storm (the app counts 0), and the time of 4964.
 
+**Buffs, 2026-12-29** (`computed`): the magic damage reduction of 4957, 4958, 4962, 4966 and 5314 (-20) counts ([decision 0086](../../../specs/decisions/0086-magic-damage-reduction.md)). Combo A does 62 751 %/s, against 58 194 before, and B 65 258, against 61 005. Best of the generator at 10 s: 86 399 %/s, against 82 303 before. [How it was found](../game-files/uncounted-buffs.md).
+
 ## Open questions
 
 - Whether 4978 on cooldown is still used by the players: A has it three times in 8.4 s, and its cooldown is 3 s.

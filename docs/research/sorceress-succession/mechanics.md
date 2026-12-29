@@ -123,6 +123,8 @@ players, not tested by us.
 
 Still missing: nothing that keeps it from being built.
 
+**Buffs, 2026-12-29** (`computed`): the magic damage reduction of 4595 and 4597 (-20) counts ([decision 0086](../../../specs/decisions/0086-magic-damage-reduction.md)). Combo A does 81 285 %/s, against 76 190 before, and B 62 264, against 57 855. Best of the generator at 10 s: 96 270 %/s, against 91 165 before. [How it was found](../game-files/uncounted-buffs.md).
+
 ## Open questions
 
 - How much stronger 4603 and 4840 are with a shard.

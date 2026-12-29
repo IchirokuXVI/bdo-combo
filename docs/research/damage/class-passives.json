@@ -16,9 +16,11 @@
    {"skill": 4856, "name": "Unyielding Might", "ranks": 1, "gives": {"special_damage": 0.01}, "always": true}
   ],
   "berserker-awakening": [
+   {"skill": 329, "name": "Claw Scar", "ranks": 1, "gives": {"monster_dp": -20}, "seconds": 10, "always": false, "when": "on hits of Fierce Strike", "by": {"2895": 1}},
    {"skill": 4856, "name": "Unyielding Might", "ranks": 1, "gives": {"special_damage": 0.01}, "always": true}
   ],
   "berserker-succession": [
+   {"skill": 329, "name": "Claw Scar", "ranks": 1, "gives": {"monster_dp": -20}, "seconds": 10, "always": false, "when": "on hits of Fierce Strike", "by": {"5425": 1}},
    {"skill": 5417, "name": "Prime: Seizing Fear V", "ranks": 5, "gives": {"crit_rate": 0.03}, "always": true},
    {"skill": 4856, "name": "Unyielding Might", "ranks": 1, "gives": {"special_damage": 0.01}, "always": true}
   ],
@@ -38,11 +40,12 @@
    {"skill": 4856, "name": "Unyielding Might", "ranks": 1, "gives": {"special_damage": 0.01}, "always": true}
   ],
   "dosa-awakening": [
+   {"skill": 8769, "name": "Elements: Generate", "ranks": 1, "gives": {"all_ap": 22}, "seconds": 5, "always": false, "when": "using an elemental skill", "by": {"8785": 1, "8789": 1, "8793": 1, "8797": 1, "8801": 1, "8805": 1, "8806": 1, "8808": 1, "8809": 1, "8810": 1}},
    {"skill": 8769, "name": "Elements: Generate", "ranks": 1, "gives": {"special_damage": 0.02}, "seconds": 10, "always": false, "counted": false, "note": "a Fire skill near an Elemental Circle; the tooltip says \"on nearby allies\", so whether Dosa gets it is not known"},
    {"skill": 4856, "name": "Unyielding Might", "ranks": 1, "gives": {"special_damage": 0.01}, "always": true}
   ],
   "dosa-succession": [
-   {"skill": 8745, "name": "Prime: Unsa's Heir", "ranks": 1, "gives": {"crit_rate": 0.42}, "seconds": 20, "always": false, "levels": [{"gives": {"crit_rate": 0.07}, "seconds": 3}, {"gives": {"crit_rate": 0.12}, "seconds": 6}, {"gives": {"crit_rate": 0.28}, "seconds": 10}, {"gives": {"crit_rate": 0.42}, "seconds": 20}], "when": "on the last attack of the listed skills: each weave of fog is one level higher", "by": {"8622": 1, "8626": 1, "8630": 1, "8639": 1, "8642": 1, "8656": 1, "8678": 1, "8713": 1, "8714": 1, "8716": 1, "8719": 1, "8725": 1}},
+   {"skill": 8745, "name": "Prime: Unsa's Heir", "ranks": 1, "gives": {"all_ap": 20, "crit_rate": 0.42}, "seconds": 20, "always": false, "levels": [{"gives": {"crit_rate": 0.07, "all_ap": 20}, "seconds": 3}, {"gives": {"crit_rate": 0.12, "all_ap": 20}, "seconds": 6}, {"gives": {"all_ap": 20, "crit_rate": 0.28}, "seconds": 10}, {"gives": {"all_ap": 20, "crit_rate": 0.42}, "seconds": 20}], "when": "on the last attack of the listed skills: each weave of fog is one level higher", "by": {"8622": 1, "8626": 1, "8630": 1, "8639": 1, "8642": 1, "8656": 1, "8678": 1, "8713": 1, "8714": 1, "8716": 1, "8719": 1, "8725": 1}},
    {"skill": 4856, "name": "Unyielding Might", "ranks": 1, "gives": {"special_damage": 0.01}, "always": true}
   ],
   "drakania-awakening": [
@@ -98,14 +101,17 @@
   ],
   "maehwa-succession": [
    {"skill": 1617, "name": "Force of the Sword", "ranks": 1, "gives": {"crit_rate": 0.05}, "always": true},
+   {"skill": 4170, "name": "Succession: Maehwa's Conviction", "ranks": 1, "gives": {"all_ap": 24}, "seconds": 30, "always": false, "counted": false, "note": "game files only: no tooltip says that it gives AP"},
    {"skill": 4856, "name": "Unyielding Might", "ranks": 1, "gives": {"special_damage": 0.01}, "always": true}
   ],
   "musa-awakening": [
    {"skill": 407, "name": "Force of the Sword", "ranks": 1, "gives": {"crit_rate": 0.05}, "always": true},
+   {"skill": 423, "name": "Ultimate: Gale", "ranks": 1, "gives": {"all_ap": 20}, "seconds": 10, "always": false, "when": "using Gale", "by": {"3172": 1}},
    {"skill": 4856, "name": "Unyielding Might", "ranks": 1, "gives": {"special_damage": 0.01}, "always": true}
   ],
   "musa-succession": [
    {"skill": 407, "name": "Force of the Sword", "ranks": 1, "gives": {"crit_rate": 0.05}, "always": true},
+   {"skill": 423, "name": "Ultimate: Gale", "ranks": 1, "gives": {"all_ap": 20}, "seconds": 10, "always": false, "when": "using Gale", "by": {"4755": 1}},
    {"skill": 4739, "name": "Prime: Wanderer's Blade V", "ranks": 5, "gives": {"crit_rate": 0.1}, "always": true},
    {"skill": 4856, "name": "Unyielding Might", "ranks": 1, "gives": {"special_damage": 0.01}, "always": true}
   ],
@@ -170,20 +176,22 @@
    {"skill": 4856, "name": "Unyielding Might", "ranks": 1, "gives": {"special_damage": 0.01}, "always": true}
   ],
   "striker-awakening": [
-   {"skill": 2546, "name": "Bloody Fang", "ranks": 1, "gives": {"crit_rate": 0.3}, "seconds": 10, "always": false, "when": "using Flow: Prey Hunt in Succession, or a skill that uses up Martial Spirits for more damage", "counted": false, "note": "which skills set it off is not known"},
+   {"skill": 2546, "name": "Bloody Fang", "ranks": 1, "gives": {"crit_rate": 0.3}, "seconds": 10, "always": false, "when": "using Flow: Prey Hunt in Succession, or a skill that uses up Martial Spirits for more damage", "by": {"2490": 1, "2573": 1, "2582": 1, "2643": 1, "3047": 1, "3048": 1}, "spends": "shards"},
    {"skill": 4849, "name": "Mountain Aura XXI", "ranks": 21, "gives": {"crit_rate": 0.2}, "always": true},
    {"skill": 4856, "name": "Unyielding Might", "ranks": 1, "gives": {"special_damage": 0.01}, "always": true}
   ],
   "striker-succession": [
-   {"skill": 2546, "name": "Bloody Fang", "ranks": 1, "gives": {"crit_rate": 0.3}, "seconds": 10, "always": false, "when": "using Flow: Prey Hunt in Succession, or a skill that uses up Martial Spirits for more damage", "by": {"2482": 1}},
+   {"skill": 2546, "name": "Bloody Fang", "ranks": 1, "gives": {"crit_rate": 0.3}, "seconds": 10, "always": false, "when": "using Flow: Prey Hunt in Succession, or a skill that uses up Martial Spirits for more damage", "by": {"2482": 1, "2490": 1, "3047": 1, "5357": 1}, "spends": "shards"},
    {"skill": 4849, "name": "Mountain Aura XXI", "ranks": 21, "gives": {"crit_rate": 0.2}, "always": true},
    {"skill": 5335, "name": "Prime: Hidden Predator V", "ranks": 5, "gives": {"crit_rate": 0.05}, "always": true},
    {"skill": 4856, "name": "Unyielding Might", "ranks": 1, "gives": {"special_damage": 0.01}, "always": true}
   ],
   "tamer-awakening": [
+   {"skill": 361, "name": "Sharpening Claws", "ranks": 1, "gives": {"magic_ap": 22}, "seconds": 10, "always": false, "when": "on hits of Flash Stance Shift", "by": {"2923": 1}},
    {"skill": 4856, "name": "Unyielding Might", "ranks": 1, "gives": {"special_damage": 0.01}, "always": true}
   ],
   "tamer-succession": [
+   {"skill": 361, "name": "Sharpening Claws", "ranks": 1, "gives": {"magic_ap": 22}, "seconds": 10, "always": false, "when": "on hits of Flash Stance Shift", "by": {"2923": 1}},
    {"skill": 4856, "name": "Unyielding Might", "ranks": 1, "gives": {"special_damage": 0.01}, "always": true}
   ],
   "valkyrie-awakening": [
@@ -192,6 +200,7 @@
   ],
   "valkyrie-succession": [
    {"skill": 717, "name": "Noble Vow", "ranks": 1, "gives": {"casting_speed": 0.1}, "always": true},
+   {"skill": 4135, "name": "Succession: Valkyrie's Vow", "ranks": 1, "gives": {"melee_ap": 36}, "seconds": 10, "always": false, "counted": false, "note": "Shield Chase (1483) has it as a buff of its own (overrides.json)"},
    {"skill": 4856, "name": "Unyielding Might", "ranks": 1, "gives": {"special_damage": 0.01}, "always": true}
   ],
   "warrior-awakening": [

@@ -24,7 +24,7 @@
       "skill": 9605,
       "kind": "always_up",
       "buff": 12889,
-      "lends": {"type": 39, "line": "All AP +22 for 10 sec on hits", "skills": [9522, 9536, 9540, 9544, 9553, 9557, 9561, 9568, 9603, 9608, 9611, 9614, 9627]},
+      "lends": {"type": 39, "line": "All AP +22 for 10 sec on hits", "skills": [9522, 9536, 9540, 9544, 9553, 9557, 9561, 9568, 9603, 9608, 9611, 9614, 9627, 9647]},
       "why": "Fighting Buddha is counted as always on: a combo that uses up its Do energy is not valid. With it 11 skills come out in their stronger version.",
       "source": "user, 2026-12-28"
     },

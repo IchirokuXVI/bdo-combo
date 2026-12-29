@@ -182,6 +182,8 @@ Skills whose largest use in the app is below the sum of their tooltip:
 | 4664 Prime: Wheel of Wrath | 42 492 | 13 472 | `mechanic`: the release with the three jutsu |
 | 3101 Absolute: Wind Slash | 18 992 | 7 122 | `variant`: attacks in several directions, one a use |
 
+**Buffs, 2026-12-29** (`computed`): 2809 gives its monster DP -10 for 10 s. The best of the generator at 10 s stays as it was. [How it was found](../game-files/uncounted-buffs.md).
+
 ## Open questions
 
 - None on the jutsu.

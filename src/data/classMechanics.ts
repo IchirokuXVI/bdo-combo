@@ -97,14 +97,18 @@ export type Restarts = { skill: number; of: readonly number[]; why: string; sour
 export type GiveData = Asks & {
   state: string
   skills: readonly number[]
-  /** Left out: 1. */
-  amount?: number
+  /** Left out: 1. A list, with `each-hit` only: that of each hit in playing order, the last one for any more. */
+  amount?: number | readonly number[]
   /** Left out: when it is used. `each-hit`: `amount` for every hit that lands. */
   on?: 'hit' | 'each-hit'
+  /** The starts of the skill that give it. Left out: every one. */
+  starts?: readonly string[]
+  /** Only while no version of the skill counts: the plain skill gives it, the stronger one does not. */
+  plain?: true
 }
 
-/** Skills that take so much of a state with every use, from its start. */
-export type CostData = { state: string; skills: readonly number[]; amount: number }
+/** Skills that take so much of a state with every use, from its start. `needed`: with less they cannot come out. */
+export type CostData = { state: string; skills: readonly number[]; amount: number; needed?: true }
 
 /** Other damage of a skill's own hits while something is up. The first of a skill that fits counts. */
 export type Version = Sourced &

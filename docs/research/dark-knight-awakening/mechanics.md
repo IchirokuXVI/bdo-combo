@@ -71,6 +71,8 @@ The combos of this page scored again with the app of 2026-12-27: A 12.57 s, 56 8
 
 Missing: nothing that changes damage.
 
+**Buffs, 2026-12-29** (`computed`): 6768 gives the monster DP -20 of 3079, and 2341 Attack Speed +10%. The best of the generator at 10 s stays as it was. [How it was found](../game-files/uncounted-buffs.md).
+
 ## Open questions
 
 None.

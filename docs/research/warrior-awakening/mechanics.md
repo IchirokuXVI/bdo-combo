@@ -84,6 +84,8 @@ The combos of this page scored again with the app of 2026-12-27: A 13.13 s, 52 4
 
 Missing: nothing that changes damage.
 
+**Buffs, 2026-12-29** (`computed`): 6463 gives its All AP +32 for 10 s. Combo A does 53 284 %/s, against 50 028 before, and B 51 554, against 49 077. Best of the generator at 10 s: 97 237 %/s, against 95 510 before. [How it was found](../game-files/uncounted-buffs.md).
+
 ## Open questions
 
 - Whether the app should count Burning Moxie as always on: with a pack of more than 5 it is.

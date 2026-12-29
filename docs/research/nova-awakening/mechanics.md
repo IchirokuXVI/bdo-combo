@@ -116,6 +116,8 @@ players, not tested by us.
 
 **In the app**: since 2026-12-28 no combo mixes Accel and plain versions. The best of the generator at 10 s is all in Accel, as those of the players: 98 858 %/s, against 98 580 for the one before, which mixed them. The search keeps only its best combos at each step, so leaving some out can also lead it to a better one (`computed`). Lunge can be used on cooldown, for 40%: the best loop of 14 s at most gives 100 779 %/s against 100 229, and no combo of 10 s gains (`computed`). The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
 
+**Buffs, 2026-12-29** (`computed`): 5910 gives the monster DP -20 of 5904. The best of the generator at 10 s stays as it was. [How it was found](../game-files/uncounted-buffs.md).
+
 Still missing: nothing that keeps it from being built.
 
 ## Open questions

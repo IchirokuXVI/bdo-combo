@@ -72,6 +72,8 @@ The combos of this page scored again with the app of 2026-12-27: A 13.68 s, 69 8
 
 Missing: nothing: still no mechanic.
 
+**Buffs, 2026-12-29** (`computed`): the All AP +20 that 3172 sets off (Ultimate: Gale, 423) counts ([decision 0087](../../../specs/decisions/0087-ap-and-monster-dp-of-passives.md)). No combo of this page changes, nor the best of the generator, 106 810 %/s at 10 s. [How it was found](../game-files/uncounted-buffs.md).
+
 ## Open questions
 
 - None of the mechanics; only the way from Crust Crusher to Storm Slash.

@@ -8,6 +8,7 @@ import maeguFile from '../../docs/research/maegu-awakening/game-skills.json'
 import maehwaFile from '../../docs/research/maehwa-succession/game-skills.json'
 import musaFile from '../../docs/research/musa-succession/game-skills.json'
 import mysticFile from '../../docs/research/mystic-succession/game-skills.json'
+import strikerFile from '../../docs/research/striker-succession/game-skills.json'
 import wizardFile from '../../docs/research/wizard-succession/game-skills.json'
 import woosaFile from '../../docs/research/woosa-succession/game-skills.json'
 import wukongFile from '../../docs/research/wukong-ascension/game-skills.json'
@@ -152,6 +153,38 @@ describe('a state that may never run out', () => {
   })
 })
 
+describe('the shards of Striker', () => {
+  // class-mechanics.md, "Striker Succession", Check.
+  const striker = dataOf(strikerFile, 'striker-succession')
+  const scoreStriker = (seq: string) =>
+    scoreCombo({ seq, kind: 'combo', source: 'ours' }, striker, optionsOf('striker-succession'))
+
+  it('are all taken by Prey Hunt, so Roaring Tiger straight after it is the plain one', () => {
+    const { steps } = scoreStriker('2482 ~5357')
+    expect(steps[1].damage).toBeCloseTo(20203 * 2.795, -1)
+  })
+
+  it('must be 3 for Prey Hunt, or the combo breaks there', () => {
+    expect(scoreStriker('2482 ~2482').break).toEqual({
+      step: 2,
+      kind: 'empty',
+      skill: '2482',
+      state: 'Martial Spirit fragment',
+      needed: 30,
+    })
+  })
+
+  it('fill by the fragments of each hit: 5 uses of Adamantine for all 3, as the owner counted', () => {
+    const uses = (times: number) => `2482${' ~5356'.repeat(times)} ~2482`
+    expect(scoreStriker(uses(4)).break).toMatchObject({ skill: '2482', kind: 'empty' })
+    expect(scoreStriker(uses(5)).break).toBeUndefined()
+  })
+
+  it('are 3 again after Savage Fang, which takes one and gives one back', () => {
+    expect(scoreStriker('~2490 ~2482').break).toBeUndefined()
+  })
+})
+
 describe('the arrows of Stub Arrow', () => {
   // class-mechanics.md, "Maehwa Succession", Check: recorded by the owner, 2026-12-28.
   it('are three charged shots, and the last one starts the cooldown', () => {
@@ -176,19 +209,21 @@ describe('states of which only two can be up', () => {
       { ...dosa, source: { ...dosa.source, states: () => undefined } },
       options,
     )
-    // The usual critical hits of a skill with no bonus: 63%, dps-method.md.
+    // The usual critical hits of a skill with no bonus: 63%, dps-method.md. All AP +22 of Elements: Generate is up at
+    // each but the first, (245 + 22) / 245 = 1.090: it was last given at 12.37 s, for 5 s, in a pass of 18.02 s.
     const circle = 9725 * 2.13085
     const setOff = steps.flatMap(({ damage }, i) => {
       const more = damage! - plain.steps[i].damage!
       return more > 1 ? [[i + 1, Number((more / circle).toFixed(3))]] : []
     })
-    expect(setOff).toEqual([1, 3, 4, 5, 8, 10, 11, 13].map((step) => [step, 1]))
+    expect(setOff).toEqual([1, 3, 4, 5, 8, 10, 11, 13].map((step) => [step, step === 1 ? 1 : 1.09]))
 
     // Water, earth and wood leave three circles, none of which the next feeds: metal then finds no water.
     const last = (seq: string, data = dosa) =>
       scoreCombo({ seq, kind: 'combo', source: 'ours' }, data, options).steps.at(-1)!.damage!
     const without = { ...dosa, source: { ...dosa.source, states: () => undefined } }
-    expect(last('8810 8797') - last('8810 8797', without)).toBeCloseTo(circle, 0)
+    // 8810 gives the All AP +22 before it.
+    expect(last('8810 8797') - last('8810 8797', without)).toBeCloseTo((circle * 267) / 245, 0)
     expect(last('8810 8808 8785 8797') - last('8810 8808 8785 8797', without)).toBe(0)
   })
 })

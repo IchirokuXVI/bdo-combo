@@ -94,6 +94,8 @@ The combos of this page scored again with the app of 2026-12-27: A 35.72 s, 24 6
 
 Missing: nothing.
 
+**Buffs, 2026-12-29** (`computed`): the magic damage reduction of 4957, 4958, 4961, 4965 and 5314 (-20) counts ([decision 0086](../../../specs/decisions/0086-magic-damage-reduction.md)). Combo A does 67 993 %/s, against 63 861 before, and B 70 757, against 66 704. Best of the generator at 10 s: 89 003 %/s, against 84 878 before. [How it was found](../game-files/uncounted-buffs.md).
+
 ## Open questions
 
 - Whether a skill used on cooldown makes the other shorter too. Taken as no for now, `unverified`: the owner's judgement on 2026-12-26, to be tested later. Trying the class that day, the owner could not use skills on cooldown. The tooltip of Fireball (4991) has no line about a use on cooldown, which agrees; those of Lightning (5308) and Earth's Response: Flow (4957) say "Damage reduced during cooldown", so the question is left for these two.

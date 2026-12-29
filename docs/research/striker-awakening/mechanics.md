@@ -12,12 +12,12 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | field | value |
 |---|---|
 | kind | `state` |
-| built by, how much | certain skill hits (2424 names no amount) |
+| built by, how much | each hit gives 1 to 4 fragments, by the game's files ([`game_files_shards.py`](../../../scripts/research/game_files_shards.py)); the amounts are in [class-mechanics.md](../../../specs/class-mechanics.md) |
 | most, and how long | 3 shards; the counter is 10 for a shard |
-| what it changes | with 2 or more: 2643 Fallout, 2582 Rampaging Predator, 2573 Skull Crusher do more (by 24%, 30% and 20% in the order 2573, 2582, 2643: measured, below). With 3: 3048 Roaring Tiger, 3045 Rock Smash, 2490 Savage Fang, 3047 Sweeping Kick, 3037 Taebaek Kick do more, and 2481 Crouching Wolf gives Attack Speed +20% for 20 s. Each of these also gives Critical Hit Rate +30% for 10 s (2546) |
-| used up or runs out | 1 for each use |
+| what it changes | with 2 or more: 2643 Fallout, 2582 Rampaging Predator, 2573 Skull Crusher do more (by 24%, 30% and 20% in the order 2573, 2582, 2643: measured, below). With 3: 3048 Roaring Tiger, 2490 Savage Fang, 3047 Sweeping Kick, 3037 Taebaek Kick do more, and 2481 Crouching Wolf gives Attack Speed +20% for 20 s. Each of these also gives Critical Hit Rate +30% for 10 s (2546) |
+| used up or runs out | 1 for each use, 3 by Prey Hunt. 3045 Rock Smash takes none, though its tooltip says 1 (tested by the owner in Succession, 2026-12-29) |
 | when it does not work | too few shards |
-| what the app does | counted as always there since 2026-12-28, on the own hits only: the Echo Spirit Effect gains nothing (measured by the owner) |
+| what the app does | counts them since 2026-12-29, on the own hits only: the Echo Spirit Effect gains nothing (measured by the owner) |
 | source of each value | tooltips of 2424, 2546, 2573, 2582, 2643, 2481; `sub resource(4,20,0)` and `(4,30,0)` in the ways in; the +30% from S124 |
 
 ### Prey Hunt
@@ -132,6 +132,8 @@ players, not tested by us.
 **D**, YuskeCodex, S236, 2026-12-20, keys: S + LMB, Shift + LMB, Shift + F, S + F, F, S + RMB, W + F, F, Shift + RMB, SPACE, S + LMB + RMB, LMB, S + F.
 
 **In the app**: the shard and Prey Hunt versions count since 2026-12-28, and 2579 can be used on cooldown for 60%. 2481 has no start in our data, so the generator has no Crouching Wolf that becomes 2482 by itself. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+
+**Buffs, 2026-12-29** (`computed`): 2573, 2582 and 2643 set off Bloody Fang (Critical Hit Rate +30% for 10 s), 2482 gives Attack Speed +20% for 20 s, and 2514 and 2553 the monster DP of their base skills. Combo A does 40 340 %/s, against 39 317 before, and B 48 741, against 47 862. Best of the generator at 10 s: 112 495 %/s, against 94 438 before. The shards are counted since the same day, by the fragments of each hit ([class-mechanics.md](../../../specs/class-mechanics.md)): the best is then 105 776, and A, B, C and E stay as they were with the first count, when E went from 41 814 to 40 848. [How it was found](../game-files/uncounted-buffs.md).
 
 How much a shard adds is measured (below).
 

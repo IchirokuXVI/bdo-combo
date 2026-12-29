@@ -56,6 +56,7 @@ const COUNTED = [
   'ranged_ap',
   'magic_ap',
   'monster_dp',
+  'monster_magic_dp',
   'crit_rate',
   'crit_damage',
   'back_damage',

@@ -215,6 +215,9 @@ const share = (value: number) => `+${plain(percentOf(value))}%`
 /** In the order of the mock's lines: AP first, then what changes a skill's percent. */
 const GIVES_WORDS: readonly (readonly [string, string, (value: number) => string])[] = [
   ['all_ap', 'AP', points],
+  ['melee_ap', 'Melee AP', points],
+  ['ranged_ap', 'Ranged AP', points],
+  ['magic_ap', 'Magic AP', points],
   ['monster_ap', 'AP', points],
   ['monster_dp', 'Monster DP', points],
   ['special_damage', 'All special attack damage', share],
@@ -615,6 +618,7 @@ function passiveGives(passive: ClassPassive): string {
   return GIVES_WORDS.filter(([field]) => field in passive.gives)
     .map(([field, name, text]) => {
       const values = levels.map((level) => text(level.gives[field] ?? 0))
+      if (values.every((one) => one === values[0])) return `${name} ${values[0]}`
       return levels.length > LEVELS_LISTED
         ? `${name} ${values[0]} to ${values[values.length - 1]}, in ${levels.length} levels`
         : `${name} ${values.join(', ')}`
@@ -648,8 +652,9 @@ function passiveWhen(passive: ClassPassive, parameters: Parameters): string {
 
 /** Every passive the data has for the class and spec, counted or not. */
 export function passiveRows(parameters: Parameters, folder: string): PassiveRow[] {
-  return (CLASS_PASSIVES.specs[folder] ?? []).map((passive) => ({
-    id: String(passive.skill),
+  return (CLASS_PASSIVES.specs[folder] ?? []).map((passive, n) => ({
+    // Dosa's Elements: Generate is there twice: only one of the two counts.
+    id: `${passive.skill}:${n}`,
     name: passive.name,
     gives: passiveGives(passive),
     when: passiveWhen(passive, parameters),

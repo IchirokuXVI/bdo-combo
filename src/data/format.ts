@@ -76,6 +76,7 @@ const GIVES: Readonly<Record<string, readonly [string, (value: number) => string
   ranged_ap: ['Ranged AP', pointsText],
   magic_ap: ['Magic AP', pointsText],
   monster_dp: ['Monster DP', pointsText],
+  monster_magic_dp: ['Monster magic DP', pointsText],
   crit_rate: ['Critical rate', shareText],
   crit_damage: ['Critical damage', shareText],
   back_damage: ['Back attack damage', shareText],

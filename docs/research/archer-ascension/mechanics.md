@@ -90,6 +90,8 @@ The combos of this page scored again with the app of 2026-12-27: A 15.07 s, 73 8
 
 Missing: nothing that changes a normal combo.
 
+**Buffs, 2026-12-29** (`computed`): 4851 gives its monster DP -15 for 10 s. The best of the generator at 10 s stays as it was. [How it was found](../game-files/uncounted-buffs.md).
+
 ## Open questions
 
 - What each direction of Breath of the Spirit gives.

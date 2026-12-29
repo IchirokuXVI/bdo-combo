@@ -378,6 +378,8 @@ export type ComboBreak = {
   ready?: number
   /** The name of the state it runs out of, for `empty`. */
   state?: string
+  /** For `empty`: how much of it the skill needs to come out. Left out: it takes the last of it. */
+  needed?: number
   /** The name of the form it needs, for `form`: at a loop's restart, the one the loop must end in. */
   form?: string
 }
@@ -1023,13 +1025,22 @@ export function rulesOf(
    */
   const given = (up: ReadonlySet<string>, key: string) =>
     toggles.reduce((sum, toggle) => sum + (toggle[key] ?? 0), ofSkills(up, key)) + ofAddOns(up, key)
-  /** How far the buffs that are up lower the monster's damage reduction: a skill's and an add-on's add up. */
-  const shredOf = (up: ReadonlySet<string>) => {
+  /** One value below 0 of the skills' buffs and the passives that are up: the one that lowers the most. */
+  const lowestOf = (up: ReadonlySet<string>, key: string) => {
     let lowest = 0
-    for (const effect of effects) {
-      if (up.has(effect.code)) lowest = Math.min(lowest, effect.gives.monster_dp ?? 0)
+    for (const one of [...effects, ...levels]) {
+      if (up.has(one.code)) lowest = Math.min(lowest, one.gives[key] ?? 0)
     }
-    return -(toggles.reduce((sum, toggle) => sum + (toggle.monster_dp ?? 0), lowest) + ofAddOns(up, 'monster_dp'))
+    return lowest
+  }
+  /**
+   * How far the buffs that are up lower the monster's damage reduction: a
+   * skill's and an add-on's add up, and so do the reduction of all damage and
+   * that of magic damage, which only classes of magic damage lower (0086).
+   */
+  const shredOf = (up: ReadonlySet<string>) => {
+    const ofBuffs = lowestOf(up, 'monster_dp') + lowestOf(up, 'monster_magic_dp')
+    return -(toggles.reduce((sum, toggle) => sum + (toggle.monster_dp ?? 0), ofBuffs) + ofAddOns(up, 'monster_dp'))
   }
   // 0072: the attack speed of the class buff and of a skill's buff do not add
   // up, the higher counts. The class buff is up for every step, so a skill's
@@ -1140,7 +1151,7 @@ export function rulesOf(
   ) => {
     /** The codes it applies or renews. */
     const applied = new Set<string>()
-    states?.use(started, { skill, at, up, landed: use.landed, hits: use.landings, start: use.start })
+    const taken = states?.use(started, { skill, at, up, landed: use.landed, hits: use.landings, start: use.start })
     // The buffs of a skill are "nullified during cooldown".
     for (const code of up?.has(ON_COOLDOWN) ? [] : use.applies) {
       if (code === without || !lengths.has(code)) continue
@@ -1150,6 +1161,7 @@ export function rulesOf(
     for (const [n, passive] of timedPassives.entries()) {
       const climbs = passive.by[skill] ?? passive.by[keyOf(skill)]
       if (climbs === undefined || use.landed === false) continue
+      if (passive.spends !== undefined && !taken?.has(passive.spends)) continue
       if (without?.startsWith(`${passive.code}:`)) continue
       // 0060, point 8: it climbs from the highest level still up, each level
       // with its own length; at the highest a use only renews it. `started`
@@ -1272,7 +1284,10 @@ export function rulesOf(
     const form = states && upAfter && states.refused(skill, upAfter(use, start, wait > EPSILON))
     if (form) return { broken: { kind: 'form', skill, form } }
     const state = states && upAfter && states.empties(skill, upAfter(use, start, wait > EPSILON))
-    if (state) return { broken: { kind: 'empty', skill, state } }
+    if (state) {
+      const needed = states.needed(skill)
+      return { broken: { kind: 'empty', skill, state, ...(needed !== undefined && { needed }) } }
+    }
     const cooldown = cooldownOf(skill)
     const last = lastUse.get(keyOf(skill))
     if (last !== undefined && cooldown !== undefined) {

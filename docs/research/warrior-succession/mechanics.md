@@ -70,6 +70,8 @@ The combos of this page scored again with the app of 2026-12-27: A 9.92 s, 59 00
 
 Missing: nothing.
 
+**Buffs, 2026-12-29** (`computed`): 1330 gives the Critical Hit Rate +100% for 3 s of 4064. The best of the generator at 10 s stays as it was. [How it was found](../game-files/uncounted-buffs.md).
+
 ## Open questions
 
 - No second player was found.

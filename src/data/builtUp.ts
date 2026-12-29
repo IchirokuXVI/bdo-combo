@@ -290,7 +290,9 @@ function takesText(states: readonly StateData[], takes: Readonly<Record<string, 
   const taken = Object.entries(takes).map(([id, level]) => ({ state: states.find((one) => one.id === id)!, level }))
   if (taken.length > 1) return `It uses up ${allOf(taken.map(({ state }) => state.name))}`
   const [{ state, level }] = taken
-  return state.units ? `It takes ${amountOf(state, level)} ${state.units}` : `It uses up ${state.name}`
+  if (!state.units) return `It uses up ${state.name}`
+  const amount = amountOf(state, level)
+  return `It takes ${amount} ${amount === 1 ? state.units.replace(/s$/, '') : state.units}`
 }
 
 /** The skills that give a state, for a user who misses it. */
@@ -338,7 +340,10 @@ function factOfUse(source: MethodSource, skill: string, from: string | undefined
   const strong = use?.counts.find((one) => Object.keys(one.with ?? {}).length > 0 || !one.without)
   if (use && strong && !states.find((one) => strong.with?.[one.id])?.class_buff) {
     const uses = strong.takes ? `. ${takesText(states, strong.takes)}` : ''
-    return { label, value: strong.what, note: `Tooltip ${damagePercent(use.percent)}, not ${damagePercent(use.usual)}${uses}` }
+    // A version with the usual damage: it does more in the game, but how much is not known.
+    const more =
+      Math.abs(use.percent - use.usual) < SAME ? '. How much more it does is not known' : `, not ${damagePercent(use.usual)}`
+    return { label, value: strong.what, note: `Tooltip ${damagePercent(use.percent)}${more}${uses}` }
   }
   if (use?.best) {
     const asked = [...versions].find((one) => String(one.skill) === skill && one.what === use.best!.what)
@@ -449,11 +454,20 @@ function whyText(mechanics: ClassMechanics, missing: readonly Missing[], nameOf:
   const [{ state, need, have, up }] = missing
   if (up) return `${state.when_up ?? `${state.name} is up`}.`
   if (state.units && state.start) {
-    // It starts full: the one that gives the most is the way back.
-    const most = [...(mechanics.gives ?? [])]
+    // It starts full: the one that gives the most, and takes none, is the way back.
+    const takers = new Set((mechanics.versions ?? []).filter(({ takes }) => takes?.[state.id]).map(({ skill }) => skill))
+    const [most] = (mechanics.gives ?? [])
       .filter((one) => one.state === state.id)
-      .sort((a, b) => (b.amount ?? 1) - (a.amount ?? 1))[0]
-    const back = most ? ` ${nameOf(String(most.skills.at(-1)))} gives ${amountOf(state, most.amount ?? 1)}.` : ''
+      .map(({ skills, amount = 1, on }) => ({
+        skill: skills.findLast((skill) => !takers.has(skill)),
+        on,
+        amount: Math.max(...[amount].flat()),
+      }))
+      .filter(({ skill }) => skill !== undefined)
+      .sort((a, b) => b.amount - a.amount)
+    const back = most
+      ? ` ${nameOf(String(most.skill))} gives ${amountOf(state, most.amount)}${most.on === 'each-hit' ? ' a hit' : ''}.`
+      : ''
     return `fewer than ${amountOf(state, need)} ${state.units} are stored.${back}`
   }
   if (state.units) return `${amountOf(state, have)} of ${amountOf(state, need)} ${state.name}s.`

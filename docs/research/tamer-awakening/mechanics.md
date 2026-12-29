@@ -102,6 +102,8 @@ players, not tested by us.
 
 **In the app**: right, but for the second attacks. Heuklang's hits count since 2026-12-28. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
 
+**Buffs, 2026-12-29** (`computed`): 1937 gives the monster DP -25 of 1916. The best of the generator at 10 s stays as it was. [How it was found](../game-files/uncounted-buffs.md).
+
 Still missing: how big one of Heuklang's hits is here. In Succession players count 4 to 5% of a combo.
 
 ## Open questions

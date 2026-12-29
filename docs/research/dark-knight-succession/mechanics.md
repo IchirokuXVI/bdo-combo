@@ -80,6 +80,8 @@ The combos of this page scored again with the app of 2026-12-27: with 3084 for 2
 
 Missing: nothing for the mechanic. The time of 2274 Succession: Flow: Ravage Rake.
 
+**Buffs, 2026-12-29** (`computed`): 6768 gives the monster DP -20 of 4812, and 2341 Attack Speed +10%. The best of the generator at 10 s stays as it was. [How it was found](../game-files/uncounted-buffs.md).
+
 ## Open questions
 
 None.

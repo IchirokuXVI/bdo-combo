@@ -383,7 +383,7 @@ def _num(x, none_ok=False):
     return (x is None and none_ok) or (isinstance(x, (int, float)) and not isinstance(x, bool))
 
 
-GIVES = ('all_ap', 'melee_ap', 'ranged_ap', 'magic_ap', 'monster_dp', 'crit_rate', 'crit_damage', 'back_damage',
+GIVES = ('all_ap', 'melee_ap', 'ranged_ap', 'magic_ap', 'monster_dp', 'monster_magic_dp', 'crit_rate', 'crit_damage', 'back_damage',
          'down_damage', 'air_damage', 'special_damage', 'attack_speed', 'casting_speed', 'accuracy')
 
 
@@ -393,12 +393,13 @@ def gives_problems(where, gives):
         return [f'{where}: gives must name at least one value']
     out = []
     for k, v in gives.items():
-        points = k.endswith('_ap') or k == 'accuracy'
+        below = k.endswith('_dp')
+        points = k.endswith('_ap') or k == 'accuracy' or below
         if k not in GIVES:
             out.append(f'{where}: gives has an unknown field {k}')
-        elif not _num(v) or (v >= 0 if k == 'monster_dp' else v <= 0):
-            out.append(f"{where}: {k} must be a number {'below' if k == 'monster_dp' else 'above'} 0")
-        elif not points and k != 'monster_dp' and v > 1:
+        elif not _num(v) or (v >= 0 if below else v <= 0):
+            out.append(f"{where}: {k} must be a number {'below' if below else 'above'} 0")
+        elif not points and v > 1:
             out.append(f'{where}: {k} is a share, from 0 to 1')
     return out
 
@@ -574,7 +575,7 @@ def class_states_problems(at, kinds, skills, tooltips):
     if len(set(costing)) < len(costing):
         out.append(f'{at}: costs: a skill is there twice')
     for r in kinds.get('costs', []):
-        if set(r) != {'state', 'skills', 'amount'} or r['state'] not in states or not usable(r['skills']) or type(r['amount']) is not int or not 0 < r['amount'] <= states[r['state']].get('most', 1):
+        if set(r) - {'needed'} != {'state', 'skills', 'amount'} or r.get('needed', True) is not True or r['state'] not in states or not usable(r['skills']) or type(r['amount']) is not int or not 0 < r['amount'] <= states[r['state']].get('most', 1):
             out.append(f"{at}: costs {r.get('skills')}: needs a state of the class, skills that can be used, and amount, no more than there can be"); continue
         used.add(r['state'])
     for kind in ('gives', 'versions', 'added'):
@@ -593,8 +594,13 @@ def class_states_problems(at, kinds, skills, tooltips):
                 out.append(f'{w}: on_cooldown is only or either')
             if not numbers or any(not skills.get(str(n), {}).get('starts') for n in numbers):
                 out.append(f'{w}: no skill of the spec that can be used')
-            if kind == 'gives' and (set(r) - {'state', 'skills', 'amount', 'on', *ASKS} or r.get('on', 'hit') not in ('hit', 'each-hit')):
+            if kind == 'gives' and (set(r) - {'state', 'skills', 'amount', 'on', 'starts', 'plain', *ASKS} or r.get('on', 'hit') not in ('hit', 'each-hit') or r.get('plain', True) is not True):
                 out.append(f'{w}: an unknown field, or on is not hit or each-hit')
+            amounts = r.get('amount', 1)
+            if kind == 'gives' and (not amounts or isinstance(amounts, list) and r.get('on') != 'each-hit' or any(type(a) is not int or a < 0 for a in (amounts if isinstance(amounts, list) else [amounts])) or isinstance(amounts, list) and not any(amounts)):
+                out.append(f'{w}: amount is a whole number above 0, or with each-hit a list with one of them')
+            if kind == 'gives' and 'starts' in r and (not r['starts'] or any(set(r['starts']) - set(skills.get(str(n), {}).get('starts', {})) for n in numbers)):
+                out.append(f'{w}: starts are those of each skill')
             if kind != 'versions':
                 continue
             if {'skill', 'what', 'why'} - set(r) or set(r) - {'skill', 'what', 'why', 'source', 'tooltip', 'percents', 'by', 'crit', 'no_crit', 'takes', 'starts', *ASKS}:

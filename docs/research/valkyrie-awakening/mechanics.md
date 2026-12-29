@@ -60,6 +60,8 @@ The combos of this page scored again with the app of 2026-12-27: A 10.62 s, 50 0
 
 Missing: nothing: still no mechanic.
 
+**Buffs, 2026-12-29** (`computed`): 1967 gives its monster DP -20 for 10 s. Best of the generator at 10 s: 96 860 %/s, against 95 145 before. [How it was found](../game-files/uncounted-buffs.md).
+
 ## Open questions
 
 None.

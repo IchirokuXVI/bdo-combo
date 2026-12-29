@@ -126,6 +126,8 @@ players, not tested by us.
 
 **In the app**: right: Tackling Rock can be used twice in a row since 2026-12-28. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
 
+**Buffs, 2026-12-29** (`computed`): 368 Flow: Windstorm gives the monster DP -20 of 5429, and 389 the Melee AP +32 of 5421. Combo A does 51 464 %/s, against 50 713 before, and B 51 158, against 50 640. The monster DP -20 that hits of 5425 set off (329) counts too ([decision 0087](../../../specs/decisions/0087-ap-and-monster-dp-of-passives.md)) and changes no combo here. The best of the generator at 10 s stays as it was. [How it was found](../game-files/uncounted-buffs.md).
+
 Still missing: nothing. What the plain Fierce Strike does without Beast Form does not matter, since it is always on.
 
 ## Open questions

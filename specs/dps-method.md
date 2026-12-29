@@ -483,7 +483,8 @@ one of them.
 
 | Rule | Detail |
 |---|---|
-| What counts | `all_ap`, `monster_dp`, `crit_rate`, `crit_damage`, `back_damage`, `down_damage`, `air_damage`, `special_damage`, `attack_speed`, and `casting_speed` as attack speed. Down, air and all special attack damage count as in "Parameters", above. A typed AP buff (`melee_ap`, `ranged_ap`, `magic_ap`) counts for every skill of the class, added to All AP: a ranged AP buff raised a kick, a bow skill and a sword skill alike (owner's test, 2026-12-24, [effects.md](../docs/research/game-files/effects.md), "Which skills a typed AP buff raises"). `accuracy` of a skill's buff gives nothing |
+| What counts | `all_ap`, `monster_dp`, `monster_magic_dp`, `crit_rate`, `crit_damage`, `back_damage`, `down_damage`, `air_damage`, `special_damage`, `attack_speed`, and `casting_speed` as attack speed. Down, air and all special attack damage count as in "Parameters", above. A typed AP buff (`melee_ap`, `ranged_ap`, `magic_ap`) counts for every skill of the class, added to All AP: a ranged AP buff raised a kick, a bow skill and a sword skill alike (owner's test, 2026-12-24, [effects.md](../docs/research/game-files/effects.md), "Which skills a typed AP buff raises"). `accuracy` of a skill's buff gives nothing |
+| Magic damage reduction | `monster_magic_dp` lowers the monster's reduction for every skill of the class, as `monster_dp` does. The highest of each counts, and the two add up, as the game keeps them in different groups ([decision 0086](decisions/0086-magic-damage-reduction.md)) |
 | One effect | the buffs that give the same value for the same length are one effect, whichever skill applies it. It is named by what it gives: "All AP +20" |
 | When it is applied | at the start of the skill, as above. A buff that an attack gives to monsters (`buffs` of a hit) is applied only when such an attack has landed; one that attacks give only to players (`pvp`) never; any other when the skill is used |
 | Adding up | as above: the highest of the skills' buffs for each value, and the toggles add, except the class buff's attack speed |
@@ -497,7 +498,8 @@ above: Checks and "Already up" do not show them.
 | Passive | Counts |
 |---|---|
 | Always on | its attack speed, or casting speed, adds to the attack speed above; its critical rate adds to the critical rate in every step. With "Parameters" both are part of the stat, and a typed stat replaces them; without, they add to the 20% above and to the 63% of "Constants". All special attack damage (Unyielding Might, every class) counts only with "Parameters". Casting speed is worth the same as attack speed, and a passive that gives both counts once |
-| For a time | as a buff of the skills in its `by`. It starts with the skill once one of its attacks has landed, or with the use when the skill has none; for a skill with `hits_under` or `summons`, when the use counts its damage. It counts for the skills that start after, for its own `seconds`. Beside a skill's buff of the same value the higher counts |
+| For a time | as a buff of the skills in its `by`. It starts with the skill once one of its attacks has landed, or with the use when the skill has none; for a skill with `hits_under` or `summons`, when the use counts its damage. It counts for the skills that start after, for its own `seconds`. Beside a skill's buff of the same value the higher counts. AP and monster DP count here too ([decision 0087](decisions/0087-ap-and-monster-dp-of-passives.md)); those of a passive that is always on are in the typed AP |
+| With `spends` | only a use that uses up some of that state of the class sets it off ("What a class builds up", below) |
 | With `levels` | a use climbs `by[skill]` levels from the level still up, each level with its own value and length; at the highest a use renews it. The level is carried into the next pass of a loop |
 | `counted: false`, or for a time with no `by` | nothing |
 | Down and air attack damage | only with the stats of "Parameters": 0% of the hits are such attacks without them |
@@ -571,7 +573,7 @@ Worked example, Tamer Awakening, 1921 Allround Spinner: 6 × 5309 = 31 854, and
 
 ### What a class builds up
 
-[Decision 0081](decisions/0081-what-a-class-builds-up.md) (`proposed`). Values: the lists `states`, `gives` and `versions` of
+[Decision 0081](decisions/0081-what-a-class-builds-up.md) (`proposed`). Values: the lists `states`, `gives`, `costs` and `versions` of
 [`class-mechanics.json`](../docs/research/damage/class-mechanics.json); the rule of each class: [class-mechanics.md](class-mechanics.md).
 
 | what | rule |
@@ -586,6 +588,8 @@ Worked example, Tamer Awakening, 1921 Allround Spinner: 6 × 5309 = 31 854, and
 | a use on cooldown | only with a version for it (`on_cooldown`). It gives none of the skill's buffs and has none of the critical hit bonus that its tooltip marks "Nullified during cooldown", and none of the hits that are always added. It does not start the cooldown again. After a written wait the skill is ready again instead, unless it does as much on cooldown |
 | the next pass of a loop | carries what is up, with the time that is left. A skill that does as much on cooldown never holds the pass up |
 | the first step | nothing is up, but what has a `start` |
+
+A skill in `costs` with `needed`: with less of the state than its amount it cannot come out, and the combo breaks there. Without `needed` it takes what there is.
 
 A state with `never_empty` ([decision 0085](decisions/0085-a-state-that-may-never-run-out.md), `proposed`):
 

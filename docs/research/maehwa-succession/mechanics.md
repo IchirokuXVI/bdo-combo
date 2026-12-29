@@ -155,6 +155,8 @@ players, not tested by us.
 
 **In the app**: since 2026-12-28 a combo is made of the skills as they are with Red Blade on: Blooming does 30 632% and its last hit lands at frame 29, not 91. The best of the generator at 10 s gives 86 583 %/s against 77 311 (`computed`). The four skills of the sheet can be used on cooldown for 30 to 47%. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
 
+**Buffs, 2026-12-29** (`computed`): the first hit of 1538 Carver: Typhoon, from its first start, gives the monster DP -20 of 4677. The best of the generator at 10 s stays as it was. [How it was found](../game-files/uncounted-buffs.md).
+
 Still missing: the times of the five skills in Red Blade as the app needs them; they are in the client's files, to be read when it is built.
 
 ## Open questions

@@ -82,6 +82,8 @@ The combos of this page scored again with the app of 2026-12-27: A 19.05 s, 60 4
 
 Missing: nothing that changes damage in a loop.
 
+**Buffs, 2026-12-29** (`computed`): the All AP +20 of each level of fog (8745) counts ([decision 0087](../../../specs/decisions/0087-ap-and-monster-dp-of-passives.md)). Combo A does 62 692 %/s, against 58 347 before. Best of the generator at 10 s: 70 757 %/s, against 66 428 before. [How it was found](../game-files/uncounted-buffs.md).
+
 ## Open questions
 
 - Whether a weave raises the level by one each time.

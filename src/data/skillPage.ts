@@ -660,7 +660,7 @@ function buffRows(skill: GameSkill, route: GameRoute | undefined): BuffRow[] {
           ? 'Players'
           : loose
             ? 'Not known'
-            : buff.gives?.monster_dp
+            : buff.gives?.monster_dp || buff.gives?.monster_magic_dp
               ? 'Monsters'
               : 'You',
       when:

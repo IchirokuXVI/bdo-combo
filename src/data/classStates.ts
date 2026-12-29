@@ -80,8 +80,8 @@ export type ClassStates = {
   begin: (started: Map<string, number>) => void
   /** Adds the states that are up at `at`. */
   addUp: (started: ReadonlyMap<string, number>, at: number, up: Set<string>) => void
-  /** What a use ends and gives, from its start. */
-  use: (started: Map<string, number>, use: StateUse) => void
+  /** What a use ends and gives, from its start. The states it used some of up. */
+  use: (started: Map<string, number>, use: StateUse) => ReadonlySet<string>
   /** What a wait ends. */
   wait: (started: Map<string, number>) => void
   /**
@@ -94,10 +94,13 @@ export type ClassStates = {
   /** The form it asks for, when it cannot come out in the one that is on. */
   refused: (skill: string, up: ReadonlySet<string>) => string | undefined
   /**
-   * The name of the state that a use of the skill runs out of, which may not happen (`never_empty`).
+   * The name of the state that a use of the skill runs out of, which may not happen (`never_empty`), or that it
+   * needs more of than there is (`needed`).
    * `spare`: also when it leaves less than the generator keeps of it.
    */
   empties: (skill: string, up: ReadonlySet<string>, spare?: boolean) => string | undefined
+  /** How much of a state the skill needs to come out. */
+  needed: (skill: string) => number | undefined
   /**
    * What a use of the skill gives, less what it takes, of the state that may never run out, with no regard to the
    * most there can be. None for a class with no such state.
@@ -205,6 +208,14 @@ function formsOf({ in_form: asked = [], to_form: leads = [] }: ClassMechanics, f
   }
 }
 
+/** What a use of which so many hits have landed gives. */
+function amountOf({ amount = 1, on }: GiveData, hits: number): number {
+  if (typeof amount === 'number') return amount * (on === 'each-hit' ? hits : 1)
+  let sum = 0
+  for (let hit = 0; hit < hits; hit++) sum += amount[Math.min(hit, amount.length - 1)]
+  return sum
+}
+
 /** The states of a class and spec; none when it builds nothing up. `classBuff`: its toggle is on. */
 export function statesOf(
   mechanics: ClassMechanics | undefined,
@@ -268,30 +279,31 @@ export function statesOf(
         started.delete(FORM + form)
         started.set(FORM + changesForm.after(skill, form), at)
       }
-      const cost = costOf.get(skill)
-      if (cost) {
-        const state = byId.get(cost.state)!
+      const taken = new Set<string>()
+      const take = (id: string, amount: number) => {
+        const state = byId.get(id)!
         const now = levelAt(started, state, at)
-        if (now) set(started, state, now.level - cost.amount, now.since)
+        if (!now) return
+        set(started, state, now.level - amount, now.since)
+        taken.add(id)
       }
+      const cost = costOf.get(skill)
+      if (cost) take(cost.state, cost.amount)
       const given = givesOf.get(skill) ?? []
-      if (given.length === 0 && !changes.has(skill)) return
+      if (given.length === 0 && !changes.has(skill)) return taken
       const holds = holdsOf(up)
       const version = versionOf(mechanics, skill, holds, start)
       // A use left before its first hit uses nothing up.
       if (landed !== false) {
         const more = conditionalOf(mechanics, skill, holds).filter((one) => start === undefined || inStart(one, start))
         for (const { takes = {} } of [...(version ? [version] : []), ...more]) {
-          for (const [id, amount] of Object.entries(takes)) {
-            const state = byId.get(id)!
-            const now = levelAt(started, state, at)
-            if (now) set(started, state, now.level - amount, now.since)
-          }
+          for (const [id, amount] of Object.entries(takes)) take(id, amount)
         }
       }
       for (const give of given) {
-        const amount = (give.amount ?? 1) * (give.on === 'each-hit' ? hits : 1)
+        const amount = amountOf(give, hits)
         if ((give.on === 'hit' && landed === false) || amount === 0 || !holds(give)) continue
+        if ((give.plain && version) || (start !== undefined && !inStart(give, start))) continue
         const state = byId.get(give.state)!
         set(started, state, (levelAt(started, state, at)?.level ?? 0) + amount, at)
         for (const { states: ids, most } of groups) {
@@ -306,6 +318,7 @@ export function statesOf(
           for (const { one } of out.slice(most)) set(started, one, 0, 0)
         }
       }
+      return taken
     },
     wait: (started) => {
       for (const state of kept) if (state.wait_ends) set(started, state, 0, 0)
@@ -320,9 +333,16 @@ export function statesOf(
       givesOf.get(skill)?.some(({ on }) => on === undefined) ?? false,
     empties: (skill, up, spare = false) => {
       const cost = costOf.get(skill)
-      if (!lasting || cost?.state !== lasting.id) return undefined
-      const left = lasting.codes.findLastIndex((code) => up.has(code)) + 1 - cost.amount
+      if (!cost) return undefined
+      const { id, name, codes } = byId.get(cost.state)!
+      const left = codes.findLastIndex((code) => up.has(code)) + 1 - cost.amount
+      if (cost.needed && left < 0) return name
+      if (id !== lasting?.id) return undefined
       return left <= 0 || (spare && left < lasting.never_empty!.spare) ? lasting.name : undefined
+    },
+    needed: (skill) => {
+      const cost = costOf.get(skill)
+      return cost?.needed ? cost.amount : undefined
     },
     balance:
       lasting &&
@@ -330,7 +350,7 @@ export function statesOf(
         const cost = costOf.get(skill)
         const given = (givesOf.get(skill) ?? []).filter((give) => give.state === lasting.id)
         return (
-          given.reduce((sum, { on, amount = 1 }) => sum + amount * (on === 'each-hit' ? hits : 1), 0) -
+          given.reduce((sum, give) => sum + amountOf(give, hits), 0) -
           (cost?.state === lasting.id ? cost.amount : 0)
         )
       }),
