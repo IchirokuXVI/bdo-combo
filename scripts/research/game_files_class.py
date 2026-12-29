@@ -8,8 +8,8 @@ The cache needs the class's action file and those of its summons (game_files_rea
 
 Skills are found, not listed by hand: the class's skill window, each skill at
 its last rank, and the enhanced skills it can choose. A skill that needs the
-succession passive belongs to Succession; one of the awakening window that
-costs skill points to Awakening; the rest to both unless a later version
+succession passive belongs to Succession; one of the awakening window to
+Awakening, free or not; the rest to both unless a later version
 replaces it. So Succession has the Prime version of a skill, else the Absolute
 one, else the skill itself, and Awakening the same without Prime. The output holds our own numbers: costs, damage
 lines, effects, the pieces of every start, hits, and for every other skill the
@@ -452,8 +452,7 @@ for n in skills:
 SOLE = "talent" if CLASS == 17 else "ascension"  # the one spec of a class without Prime skills, as our folders call it
 specs = {"succession": [], "awakening": []} if PASSIVE else {SOLE: []}
 AWAKENING = {n for n in skills if WINDOW[n] == "awakening"}
-# Skills of the awakening window that cost no skill points are given, also to Succession.
-FREE = {n for n in AWAKENING if not S[n, 1]["points"] and not name_of(n).startswith("Core: ")}
+# Succession has no skill of the awakening window: free ones, passives and those of Elvia too (owner, 2026-12-29; decision 0088).
 is_prime = lambda n: PASSIVE in needs[n] or name_of(n).startswith(("Prime:", "Succession:"))  # noqa: E731
 # Some versions do not ask for the skill they replace, such as Prime: Red Moon III. Those of the main weapon go by name.
 version = lambda n: 2 if is_prime(n) else name_of(n).startswith("Absolute:")  # noqa: E731
@@ -473,9 +472,7 @@ for n in sorted(skills):
     prime = is_prime(n)
     # An Absolute and a Prime version both replace the same skill: Prime wins.
     beaten = name_of(n).startswith("Absolute:") and any(is_prime(m) for later in replaced_by.values() if n in later for m in later)
-    if n in FREE:
-        specs["succession"].append(n)
-    elif main_weapon(n) and not beaten and not any(main_weapon(m) or not name_of(m).startswith("Absolute:") for m in newer):
+    if main_weapon(n) and not beaten and not any(main_weapon(m) or not name_of(m).startswith("Absolute:") for m in newer):
         specs["succession"].append(n)
     if not prime and not any(not is_prime(m) for m in newer):
         specs["awakening"].append(n)
@@ -1070,7 +1067,7 @@ for spec, numbers in specs.items():
     ranks = {n: ranks[-1] for part in ("combat", "awakening", "enhanced") for _, ranks in tables["windows"].get((CLASS, part), []) for n in ranks}
     of_succession = lambda n: n == PASSIVE or PASSIVE in ancestors(n)  # noqa: E731
     PLAYER["knows"] = {n for n, last in ranks.items() if spec == SOLE or (spec == "succession") == of_succession(n) or not (
-        of_succession(n) or WINDOW.get(last) == "awakening" and last not in FREE or name_of(n).startswith("Absolute:") and last not in numbers)}
+        of_succession(n) or WINDOW.get(last) == "awakening" or name_of(n).startswith("Absolute:") and last not in numbers)}
     # The skill that starts each spec is in no window: "Succession: ..." (PASSIVE) or "Awakening: ...".
     PLAYER["cores"] = {n for n in ranks if name_of(n).startswith("Core: ")}
     PLAYER["knows"] -= PLAYER["cores"]

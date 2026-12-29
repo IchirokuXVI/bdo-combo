@@ -11,13 +11,13 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 
 | | |
 |---|---|
-| active skills | 50 |
-| with damage | 33 |
-| hits explained | 33 |
+| active skills | 48 |
+| with damage | 31 |
+| hits explained | 31 |
 | hits not explained | 0 |
-| with ways into other skills | 33 |
-| starts | 77 |
-| pairs "start of A into B" with a way in | 2120 |
+| with ways into other skills | 31 |
+| starts | 75 |
+| pairs "start of A into B" with a way in | 2255 |
 | of them only with a condition that could not be judged | 142 |
 
 ## Checks
@@ -25,14 +25,14 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | check | result |
 |---|---|
 | skills and ranks in the class's windows, against [`skill-classes.json`](../skill-classes.json) | 214 the same class, 0 another class, 45 not in ours |
-| names, against [`skill-tooltips.json`](../woosa-succession/skill-tooltips.json) (S04, 2026-12-22) | 82 of 82 |
-| cooldowns | 82 of 82 |
-| tooltip lines | 583 the same; 0 only in the game, 0 only in ours |
-| key lines | 168 the same; 0 only in the game, 0 only in ours |
-| skills with damage | 28 in both; 2 only here, 31 only in ours |
-| hits against the tooltip | 16 same; 7 same, with every max used; 6 same, with a key held or pressed; 2 each tooltip line alone; 1 same, line by line, over all its pieces; 1 within the tooltip's max, over all its pieces |
+| names, against [`skill-tooltips.json`](../woosa-succession/skill-tooltips.json) (S04, 2026-12-22) | 81 of 81 |
+| cooldowns | 81 of 81 |
+| tooltip lines | 574 the same; 0 only in the game, 0 only in ours |
+| key lines | 167 the same; 0 only in the game, 0 only in ours |
+| skills with damage | 27 in both; 1 only here, 31 only in ours |
+| hits against the tooltip | 16 same; 6 same, with a key held or pressed; 6 same, with every max used; 1 each tooltip line alone; 1 same, line by line, over all its pieces; 1 within the tooltip's max, over all its pieces |
 | the time rule against the lengths stored in the class's file | 4412 of 4416 directly, 4 more when counted in steps of 1/100 s; 34 with slow motion left out |
-| ways into a skill, on foot, with a condition that has no name | 23455 of 134283: kind 21 22924, word 216 499, word 75 32 |
+| ways into a skill, on foot, with a condition that has no name | 531 of 134283: word 216 499, word 75 32 |
 
 ## Differences
 
@@ -70,7 +70,6 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 7606 | Absolute: Sagoonja: Orchid | damage only in ours | | replaced here by 7616 Prime: Sagoonja: Orchid IV |
 | 7662 | Prime: Quiet Waters | damage only in ours | | no way in the class's file starts it; no attack there has its number, so only its tooltip is known |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
-| 7722 | Souldance V | damage only here | | in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out |
 
 Conditions that could not be judged, by the pairs that need them: `not learned(7665)` 71; `IsCloudRainActive == 1 and buff(28285,0,0) and summons out(60207,4,1)` 68; `hit connected` 2; `buff(28285,0,0) and summons out(60207,4,1)` 1.
 
@@ -78,10 +77,10 @@ Conditions that could not be judged, by the pairs that need them: `not learned(7
 
 ## Left out
 
-66 skills of the class's windows are not used here. All are in `left_out` of the data file, with the reason:
+68 skills of the class's windows are not used here. All are in `left_out` of the data file, with the reason:
 
 - 32: replaced by a later version, or the form or a stronger version of a skill
-- 19: Awakening only: asks for the awakening weapon or stands in its window
+- 21: Awakening only: asks for the awakening weapon or stands in its window
 - 9: nothing starts it: a passive or not in use
 - 5: a core: one is chosen, and none is taken as chosen
 - 1: a passive that adds attacks to other skills: passives
@@ -125,5 +124,3 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 7680 | Inkstroke | 10 | 3168% x1 | same, with every max used | 164 |
 | 7681 | Cloudburst | 8 | 2960% x2 | same | 264 |
 | 7684 | Prime: Flurry | 7 | 2860% x2, 2860% x2, 4290% x2 | same | 312, 233 |
-| 7722 | Souldance V | 0 | 1454% x1, 1454% x2, 1454% x1, 1454% x2, 1454% x1, 1454% x3 | each tooltip line alone | 140 |
-| 7744 | Elvia: Purging Flame | 15 | 5376% x1, 5376% x2 | same, with every max used | 252 |

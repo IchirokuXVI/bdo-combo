@@ -496,7 +496,7 @@ An entry of `skills`:
 | `no` | yes | the skill number (`SkillNo` in the game's files); unique. Each rank of a skill has its own |
 | `name` | yes | the skill's name in the source, rank included |
 | `classes` | yes | one or more names of `classes`, in that order: every class that has the skill |
-| `spec` | no | `Succession` or `Awakening`. Left out: neither, or not known |
+| `spec` | no | `Succession` or `Awakening`: every skill of the awakening window of a class with a Succession, free ones, passives and cores too ([decision 0088](decisions/0088-succession-has-no-awakening-skills.md)). Left out: neither, or not known |
 | `top` | no | on a lower rank of a skill: the `no` of its highest rank (same name without the rank number, same classes). Left out on the highest rank, and on every skill of the game-file data: each is a last rank, also when two skills share a name (Drakania's two halberd forms). A skill that a later version with another name replaces has that one: Crush III (9543) of Wukong has Crush to Bits! (9544), and so has its empowered version (9625) |
 | `base` | no | on the highest rank of a `Prime:`, `Succession:` or `Absolute:` skill: the `no` of the highest ranks of the skills it is a version of, ascending. Left out when none is found: it is a skill of its own. How they are found: [skill-classes.md](../docs/research/skill-classes.md), "Versions of a skill" |
 

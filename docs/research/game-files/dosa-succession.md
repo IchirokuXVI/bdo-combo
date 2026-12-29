@@ -11,28 +11,28 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 
 | | |
 |---|---|
-| active skills | 48 |
-| with damage | 37 |
-| hits explained | 37 |
+| active skills | 46 |
+| with damage | 35 |
+| hits explained | 35 |
 | hits not explained | 0 |
-| with ways into other skills | 37 |
-| starts | 75 |
-| pairs "start of A into B" with a way in | 2220 |
-| of them only with a condition that could not be judged | 451 |
+| with ways into other skills | 35 |
+| starts | 73 |
+| pairs "start of A into B" with a way in | 2131 |
+| of them only with a condition that could not be judged | 71 |
 
 ## Checks
 
 | check | result |
 |---|---|
 | skills and ranks in the class's windows, against [`skill-classes.json`](../skill-classes.json) | 205 the same class, 0 another class, 46 not in ours |
-| names, against [`skill-tooltips.json`](../dosa-succession/skill-tooltips.json) (S04, 2026-12-22) | 83 of 83 |
-| cooldowns | 83 of 83 |
-| tooltip lines | 683 the same; 0 only in the game, 0 only in ours |
-| key lines | 172 the same; 0 only in the game, 0 only in ours |
-| skills with damage | 26 in both; 3 only here, 31 only in ours |
-| hits against the tooltip | 21 same; 6 same, with a key held or pressed; 6 same, with every max used; 2 same, line by line; 1 same, line by line, by its summon; 1 within the tooltip's max |
+| names, against [`skill-tooltips.json`](../dosa-succession/skill-tooltips.json) (S04, 2026-12-22) | 81 of 81 |
+| cooldowns | 81 of 81 |
+| tooltip lines | 670 the same; 0 only in the game, 0 only in ours |
+| key lines | 169 the same; 0 only in the game, 0 only in ours |
+| skills with damage | 26 in both; 1 only here, 30 only in ours |
+| hits against the tooltip | 20 same; 6 same, with every max used; 5 same, with a key held or pressed; 2 same, line by line; 1 same, line by line, by its summon; 1 within the tooltip's max |
 | the time rule against the lengths stored in the class's file | 3987 of 3991 directly, 4 more when counted in steps of 1/100 s; 27 with slow motion left out |
-| ways into a skill, on foot, with a condition that has no name | 21673 of 78214: kind 21 21294, word 216 379 |
+| ways into a skill, on foot, with a condition that has no name | 379 of 78214: word 216 379 |
 
 ## Differences
 
@@ -67,13 +67,10 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 8674 | Absolute: Spring Frost | damage only in ours | | replaced here by 8739 Prime: Spring Frost |
 | 8677 | Cloud Shield III | damage only in ours | | replaced here by 8678 Absolute: Cloud Shield |
 | 8685 | Airy Piercer II | damage only in ours | | replaced here by 8686 Absolute: Airy Piercer |
-| 8785 | Wood: Bend IV | damage only in ours | | in the awakening window and costs skill points; the files do not say whether Succession can have it |
 | 8831 | Succession: Airy Piercer | damage only in ours | | replaced here by 8686 Absolute: Airy Piercer |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
-| 8775 | Enlightened Blade Mastery V | damage only here | | in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out |
-| 8830 |  | damage only here | | in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out |
 
-Conditions that could not be judged, by the pairs that need them: `kind21?(1,0,0)` 380; `not learned(8631)` 71.
+Conditions that could not be judged, by the pairs that need them: `not learned(8631)` 71.
 
 ## Succession forms
 
@@ -87,10 +84,10 @@ A "Succession: ..." skill that nothing starts: the skill of the same name does i
 
 ## Left out
 
-68 skills of the class's windows are not used here. All are in `left_out` of the data file, with the reason:
+70 skills of the class's windows are not used here. All are in `left_out` of the data file, with the reason:
 
 - 30: replaced by a later version, or the form or a stronger version of a skill
-- 21: Awakening only: asks for the awakening weapon or stands in its window
+- 23: Awakening only: asks for the awakening weapon or stands in its window
 - 10: nothing starts it: a passive or not in use
 - 6: a core: one is chosen, and none is taken as chosen
 - 1: a passive that adds attacks to other skills: passives
@@ -138,5 +135,3 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 8762 | Fogfall | 8 | 5030% x1 | same, with every max used | 318, 306 |
 | 8764 | Reverse: Blade Waltz | 6 | 6832% x1, 6832% x2 | same | 347, 338 |
 | 8767 | Prime: Four Seasons | 14 | 2600% x1, 11289% x2 | same, with every max used | 623, 511, 494, 391 |
-| 8775 | Enlightened Blade Mastery V | 0 | 1872% x1, 1872% x1, 1872% x1, 1872% x1 | same, with a key held or pressed | 202 |
-| 8830 |  | 15 | 5376% x2, 5376% x2 | same | 353 |

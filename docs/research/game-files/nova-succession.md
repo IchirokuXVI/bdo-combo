@@ -11,13 +11,13 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 
 | | |
 |---|---|
-| active skills | 58 |
-| with damage | 36 |
-| hits explained | 36 |
+| active skills | 54 |
+| with damage | 34 |
+| hits explained | 34 |
 | hits not explained | 0 |
-| with ways into other skills | 36 |
-| starts | 87 |
-| pairs "start of A into B" with a way in | 2795 |
+| with ways into other skills | 34 |
+| starts | 85 |
+| pairs "start of A into B" with a way in | 2691 |
 | of them only with a condition that could not be judged | 82 |
 
 ## Checks
@@ -25,12 +25,12 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | check | result |
 |---|---|
 | skills and ranks in the class's windows, against [`skill-classes.json`](../skill-classes.json) | 242 the same class, 0 another class, 45 not in ours |
-| names, against [`skill-tooltips.json`](../nova-succession/skill-tooltips.json) (S04, 2026-12-21) | 89 of 90 |
-| cooldowns | 90 of 90 |
-| tooltip lines | 828 the same; 0 only in the game, 1 only in ours |
-| key lines | 211 the same; 0 only in the game, 0 only in ours |
-| skills with damage | 33 in both; 2 only here, 32 only in ours |
-| hits against the tooltip | 14 same; 13 same, with every max used; 7 same, with a key held or pressed; 1 within the tooltip's max; 1 each tooltip line alone |
+| names, against [`skill-tooltips.json`](../nova-succession/skill-tooltips.json) (S04, 2026-12-21) | 87 of 88 |
+| cooldowns | 88 of 88 |
+| tooltip lines | 813 the same; 0 only in the game, 1 only in ours |
+| key lines | 208 the same; 0 only in the game, 0 only in ours |
+| skills with damage | 32 in both; 1 only here, 32 only in ours |
+| hits against the tooltip | 13 same; 13 same, with every max used; 6 same, with a key held or pressed; 1 within the tooltip's max; 1 each tooltip line alone |
 | the time rule against the lengths stored in the class's file | 4146 of 4150 directly, 4 more when counted in steps of 1/100 s; 32 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 23594 of 239717: kind 26 20144, word 47 2680, kind 10 426, word 216 328, word 82 16 |
 
@@ -73,7 +73,6 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 5988 | Prime: Passed Pawn III | damage only in ours | | no way in the class's file starts it; no attack there has its number, so only its tooltip is known |
 | 5996 | Prime: King of the Dead | damage only in ours | | no way in the class's file starts it; no attack there has its number, so only its tooltip is known |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
-| 5886 | Royal Fencing: Attack V | damage only here | | in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out |
 
 Conditions that could not be judged, by the pairs that need them: `not learned(5859)` 82.
 
@@ -88,10 +87,10 @@ A "Succession: ..." skill that nothing starts: the skill of the same name does i
 
 ## Left out
 
-66 skills of the class's windows are not used here. All are in `left_out` of the data file, with the reason:
+70 skills of the class's windows are not used here. All are in `left_out` of the data file, with the reason:
 
 - 28: replaced by a later version, or the form or a stronger version of a skill
-- 22: Awakening only: asks for the awakening weapon or stands in its window
+- 26: Awakening only: asks for the awakening weapon or stands in its window
 - 10: nothing starts it: a passive or not in use
 - 6: a core: one is chosen, and none is taken as chosen
 
@@ -123,7 +122,6 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 5833 | Absolute: Icy Kiss | 3 | 1972% x2 | same | 106 |
 | 5859 | Queen's Gambit | 10 | 8308% x1, 8308% x2 | same, with a key held or pressed | 279, 267 |
 | 5877 | Absolute: Punishing Trap | 17 | 1572% x2 | same, with a key held or pressed | 136, 122, 129, 93 |
-| 5886 | Royal Fencing: Attack V | 0 | 2589% x1, 2589% x1, 2589% x1, 2589% x1, 2589% x1 | same, with a key held or pressed | 166 |
 | 5933 | Quoratum's Closing | 8 | 1011% x2 | same | 148 |
 | 5934 | Frozen Chain | 8 | 1935% x1, 3868% x2 | same, with every max used | 178 |
 | 5935 | Bitter Star | 6 | 3395% x2, 2830% x2, 1131% x1 | same, with every max used | 196 |
@@ -141,5 +139,4 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 5973 | Succession: Vengeful Star | 5 | 3314% x2, 3314% x2, 3314% x2, 689% x1 | same, with every max used | 153, 167, 141, 146, 203, 179, 221 |
 | 5974 | Prime: Star's Call | 10 | 2509% x1 | same, with a key held or pressed | 136 |
 | 5975 | Prime: Swooping Ring | 8 | 6787% x2 | same | 168 |
-| 5998 | Elvia: Distorted Eternity | 15 | 7860% x3 | same | 173 |
 | 5999 | Prime: Storming Star | 10 | 1877% x1, 14013% x2 | same, with every max used | 222 |

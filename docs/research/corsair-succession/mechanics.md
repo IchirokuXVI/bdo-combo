@@ -8,7 +8,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 ## Mechanics
 
 **None.** Nothing that changes a combo was found: no buff, counter or form is asked for in the ways in. Looked at: all tooltips, passives, marker buffs and ways in of the client.
-What comes nearest: 6700 No Mercy, Scallywags! and 6704 Pirate's Life For Me can be used, without the scallywags of the Awakening (6715 is an Awakening passive).
+6700 No Mercy, Scallywags! and 6704 Pirate's Life For Me are Awakening skills, which Succession does not have ([decision 0088](../../../specs/decisions/0088-succession-has-no-awakening-skills.md)); the combos below that have 6704 were made before 2026-12-29.
 
 ## Combos
 
