@@ -62,6 +62,7 @@ The skills are in the data, `by`.
 | Berserker, both specs | Monster DP -20, 10 s | Claw Scar (329) | on hits of Fierce Strike, 2895 (Awakening), 5425 (Succession) |
 | Musa, both specs | All AP +20, 10 s | Ultimate: Gale (423) | using 3172 (Awakening), 4755 (Succession) |
 | Awakening Dosa | All AP +22, 5 s | Elements: Generate (8769) | using one of 10 elemental skills |
+| Succession Maehwa | All AP +24, 30 s | Succession: Maehwa's Conviction (4170); the text is that of Prime: Blooming Stride (4176), "All AP +24 during Red Blade" | up when a fight starts, as Red Blade is; the hits of Prime: Decapitation (4687) and Prime: Dragon Bite (4177) give it again, on cooldown too |
 | Tamer, both specs | Magic AP +22, 10 s | Sharpening Claws (361) | on hits of Flash Stance Shift, 2923 |
 | Awakening Warrior | Attack speed +15%, 10 s | Burning Moxie (1763) | awakening skill attacks with 5 or more enemies near; +10% with fewer |
 
@@ -70,7 +71,6 @@ The skills are in the data, `by`.
 | Class and spec | Gives | From | Why |
 |---|---|---|---|
 | Awakening Dosa | All Special Attack +2%, 10 s | Elements: Generate (8769) | a Fire skill near an Elemental Circle; "on nearby allies", so whether Dosa gets it is not known |
-| Succession Maehwa | All AP +24, 30 s | Succession: Maehwa's Conviction (4170) | only the files have it: no tooltip says that it gives AP |
 | Succession Valkyrie | Melee AP +36, 10 s | Succession: Valkyrie's Vow (4135) | Shield Chase (1483) has it as a buff of its own |
 | Succession Nova | All Special Attack +2%, 10 s | Succession: Ancient Echo (5989) | only the files have it; nothing says when it works |
 | Witch, Wizard | Critical rate +2% | Burning Pulse (4936), Luminous Touch (4938) | two of four such passives, one for each element: which one a player has is not known |

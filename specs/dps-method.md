@@ -499,6 +499,7 @@ above: Checks and "Already up" do not show them.
 |---|---|
 | Always on | its attack speed, or casting speed, adds to the attack speed above; its critical rate adds to the critical rate in every step. With "Parameters" both are part of the stat, and a typed stat replaces them; without, they add to the 20% above and to the 63% of "Constants". All special attack damage (Unyielding Might, every class) counts only with "Parameters". Casting speed is worth the same as attack speed, and a passive that gives both counts once |
 | For a time | as a buff of the skills in its `by`. It starts with the skill once one of its attacks has landed, or with the use when the skill has none; for a skill with `hits_under` or `summons`, when the use counts its damage. It counts for the skills that start after, for its own `seconds`. Beside a skill's buff of the same value the higher counts. AP and monster DP count here too ([decision 0087](decisions/0087-ap-and-monster-dp-of-passives.md)); those of a passive that is always on are in the typed AP |
+| With `start` | also up when a combo begins, for its `seconds`: Red Blade's All AP +24 of Maehwa Succession |
 | With `spends` | only a use that uses up some of that state of the class sets it off ("What a class builds up", below) |
 | With `levels` | a use climbs `by[skill]` levels from the level still up, each level with its own value and length; at the highest a use renews it. The level is carried into the next pass of a loop |
 | `counted: false`, or for a time with no `by` | nothing |

@@ -197,6 +197,22 @@ describe('the arrows of Stub Arrow', () => {
   })
 })
 
+describe('the AP of Red Blade', () => {
+  // class-mechanics.md, "Maehwa Succession", Check: 2 x 3194 x 2.795 x (245 + 24) / 245, as Stub Arrow is always critical.
+  const maehwa = dataOf(maehwaFile, 'maehwa-succession')
+  const options = optionsOf('maehwa-succession')
+
+  it('is up from the first skill of a combo', () => {
+    const { steps } = scoreCombo({ seq: '3183', kind: 'combo', source: 'ours' }, maehwa, options)
+    expect(steps[0].damage).toBeCloseTo(19603, -1)
+  })
+
+  it('is up from the first skill in the search too', () => {
+    const grown = growerOf(maehwa, options, ['3183']).addAll(undefined, fromSeq('3183'))
+    expect(grown?.end?.damage).toBeCloseTo(19603, -1)
+  })
+})
+
 describe('states of which only two can be up', () => {
   // class-mechanics.md, "Dosa Awakening", Check: combo A of the class in a loop sets off 8 circles of 9725%.
   it('ends the oldest, and each is set off once by the skill it feeds', () => {

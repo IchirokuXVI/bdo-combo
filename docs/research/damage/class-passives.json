@@ -101,7 +101,7 @@
   ],
   "maehwa-succession": [
    {"skill": 1617, "name": "Force of the Sword", "ranks": 1, "gives": {"crit_rate": 0.05}, "always": true},
-   {"skill": 4170, "name": "Succession: Maehwa's Conviction", "ranks": 1, "gives": {"all_ap": 24}, "seconds": 30, "always": false, "counted": false, "note": "game files only: no tooltip says that it gives AP"},
+   {"skill": 4170, "name": "Succession: Maehwa's Conviction", "ranks": 1, "gives": {"all_ap": 24}, "seconds": 30, "always": false, "when": "during Red Blade, which a fight starts with and the listed skills start again", "by": {"4177": 1, "4687": 1}, "start": true},
    {"skill": 4856, "name": "Unyielding Might", "ranks": 1, "gives": {"special_damage": 0.01}, "always": true}
   ],
   "musa-awakening": [

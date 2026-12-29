@@ -1456,7 +1456,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/maehwa-succes
 
 | Arrows | 3183 Absolute: Stub Arrow loads three and fires a charged shot of its own, 2 × 3194%. Each 4244 Prime: Charged Stub Arrow uses one, for the same damage. 3183 loads again only when none is left, 14 s after the last (measured 2026-12-28) |
 
-**Simplification**: Red Blade is always on: a buff of 30 s that its skills renew (the owner, 2026-12-26). Only the second set of attacks counts. Tiger Blade (150 s) and Blade of Maehwa (180 s) are left out.
+**Simplification**: Red Blade is always on: a buff of 30 s that its skills renew (the owner, 2026-12-26). The second set of attacks counts, and All AP +24 ("during Red Blade", tooltip of 4176). The AP is up at the start, and for 30 s after each 4687 or 4177. Tiger Blade (150 s) and Blade of Maehwa (180 s) are left out.
 
 **Data**: added 2026-12-28: damage and time of the second set. The time matters as much: 4674 ends about 55 frames sooner.
 
@@ -1465,7 +1465,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/maehwa-succes
 **Needs**: N3, N4, N7, N11, N22.
 
 **Check**: 4687 once in 30 s keeps it on: no pass of a combo is longer than 14 s here. `3183 4244 4244 4244` is 4 × 6388 = 25 552%, a fourth 4244 is refused, and after a wait 3183
-comes 14 s after the last 4244.
+comes 14 s after the last 4244. `3183` alone, always critical, with the AP of Red Blade: 6388 × 2.795 × 269 / 245 = 19 603.
 
 ## Ranger Succession
 
