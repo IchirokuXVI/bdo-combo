@@ -11,28 +11,28 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 
 | | |
 |---|---|
-| active skills | 55 |
-| with damage | 39 |
-| hits explained | 39 |
+| active skills | 50 |
+| with damage | 35 |
+| hits explained | 35 |
 | hits not explained | 0 |
-| with ways into other skills | 39 |
-| starts | 60 |
-| pairs "start of A into B" with a way in | 1553 |
-| of them only with a condition that could not be judged | 54 |
+| with ways into other skills | 35 |
+| starts | 56 |
+| pairs "start of A into B" with a way in | 1406 |
+| of them only with a condition that could not be judged | 51 |
 
 ## Checks
 
 | check | result |
 |---|---|
 | skills and ranks in the class's windows, against [`skill-classes.json`](../skill-classes.json) | 223 the same class, 0 another class, 45 not in ours |
-| names, against [`skill-tooltips.json`](../sorceress-succession/skill-tooltips.json) (S04, 2026-12-22) | 95 of 95 |
-| cooldowns | 95 of 95 |
-| tooltip lines | 654 the same; 4 only in the game, 4 only in ours |
-| key lines | 232 the same; 0 only in the game, 0 only in ours |
-| skills with damage | 34 in both; 4 only here, 31 only in ours |
-| hits against the tooltip | 29 same; 4 same, with a key held or pressed; 2 same, with every max used; 1 within the tooltip's max, by its summon; 1 same, line by line, over all its pieces; 1 same, line by line; 1 each tooltip line alone |
+| names, against [`skill-tooltips.json`](../sorceress-succession/skill-tooltips.json) (S04, 2026-12-22) | 93 of 93 |
+| cooldowns | 93 of 93 |
+| tooltip lines | 638 the same; 4 only in the game, 4 only in ours |
+| key lines | 229 the same; 0 only in the game, 0 only in ours |
+| skills with damage | 33 in both; 1 only here, 31 only in ours |
+| hits against the tooltip | 26 same; 3 same, with a key held or pressed; 2 same, with every max used; 1 within the tooltip's max, by its summon; 1 same, line by line, over all its pieces; 1 same, line by line; 1 each tooltip line alone |
 | the time rule against the lengths stored in the class's file | 4419 of 4423 directly, 4 more when counted in steps of 1/100 s; 40 with slow motion left out |
-| ways into a skill, on foot, with a condition that has no name | 9548 of 141024: kind 21 4065, word 60 3661, word 82 1512, word 216 309, word 246 1 |
+| ways into a skill, on foot, with a condition that has no name | 5483 of 141024: word 60 3661, word 82 1512, word 216 309, word 246 1 |
 
 ## Differences
 
@@ -69,14 +69,11 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 2887 | Absolute: Rushing Crow | damage only in ours | | replaced here by 4595 Prime: Rushing Crow |
 | 4603 | Succession: Beak Kick | damage only in ours | | replaced here by 2883 Absolute: Beak Kick |
 | 4862 | Succession: Signs of Agony | damage only in ours | | replaced here by 2870 Absolute: Signs of Agony |
-| 1779 | Scythe Training V | damage only here | | in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out |
-| 1783 | Cartian's Protection | damage only here | | in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out |
-| 1789 | Soul Harvest | damage only here | | in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
 
 Left out of the table: 4 lines that differ by an "x" the website dropped.
 
-Conditions that could not be judged, by the pairs that need them: `not learned(379)` 51; `guard gauge(2,100,0)` 3.
+Conditions that could not be judged, by the pairs that need them: `not learned(379)` 51.
 
 ## Succession forms
 
@@ -89,10 +86,10 @@ A "Succession: ..." skill that nothing starts: the skill of the same name does i
 
 ## Left out
 
-64 skills of the class's windows are not used here. All are in `left_out` of the data file, with the reason:
+69 skills of the class's windows are not used here. All are in `left_out` of the data file, with the reason:
 
 - 29: replaced by a later version, or the form or a stronger version of a skill
-- 15: Awakening only: asks for the awakening weapon or stands in its window
+- 20: Awakening only: asks for the awakening weapon or stands in its window
 - 13: nothing starts it: a passive or not in use
 - 6: a core: one is chosen, and none is taken as chosen
 - 1: a passive that adds attacks to other skills: passives
@@ -114,9 +111,6 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 1356 | Shard Explosion | 30 | 2805% x1, 6270% x1, 10395% x1, 15180% x1 | same, with a key held or pressed | 102 |
 | 1413 | Flow of Darkness II | 0 | 1796% x1 | same | 87 |
 | 1500 | Ultimate: Shadow Eruption | 9 | 5018% x2 | same | 94, 126 |
-| 1779 | Scythe Training V | 0 | 947% x1, 947% x1, 1421% x1, 947% x1, 947% x1, 1421% x1, 603% x2, 947% x1 | same, with a key held or pressed | 190 |
-| 1783 | Cartian's Protection | 6 | 2006% x2 | same | 246 |
-| 1789 | Soul Harvest | 5 | 3602% x2, 4829% x2 | same | 150 |
 | 2735 | Shadow Ignition | 8 | 4018% x2, 3194% x2 | same | 113 |
 | 2736 | Crow Nightmare | 14 | 6725% x2 | same | 104 |
 | 2813 | Engulfing Shadow | 7 | 7419% x2 | same | 120 |
@@ -143,4 +137,3 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 4595 | Prime: Rushing Crow | 4 | 1600% x2 | same | 103 |
 | 4596 | Prime: Turn-back Slash | 5 | 1920% x2, 4510% x2 | same | 238, 201 |
 | 4597 | Prime: Violation | 6 | 4044% x2, 5040% x2 | same | 203, 191 |
-| 6136 | Elvia: Belated Awareness | 15 | 7455% x3 | same | 195 |

@@ -63,11 +63,6 @@
     {"skill": 6704, "what": "On cooldown", "on_cooldown": "only", "by": 0.3, "crit": 0, "source": "https://docs.google.com/spreadsheets/d/1Ldnomp2_T3w2Fc7d2KvqsH-9v5qWBSam3V-Qk2aHkyc/edit, by Tyd / Sieg, read 2026-12-25", "why": "Damage reduced during cooldown (tooltip). The class sheet counts 30%."}
    ]
   },
-  "corsair-succession": {
-   "versions": [
-    {"skill": 6704, "what": "On cooldown", "on_cooldown": "only", "by": 0.3, "crit": 0, "source": "https://docs.google.com/spreadsheets/d/1rRm5LJ3HAAXcNsOslLMWbkyz1njnioJDMRBq568lvE8/edit, by Tyd / Resto, read 2026-12-25", "why": "Damage reduced during cooldown (tooltip). The class sheet counts 30%."}
-   ]
-  },
   "dark-knight-succession": {
    "shown": {"about": "A mark lasts 10 s, or until a skill makes it explode."},
    "states": [

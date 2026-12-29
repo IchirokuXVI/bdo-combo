@@ -42,10 +42,10 @@ describe('the list of skills', () => {
       "Aal's Mirage",
     ])
     // The left out one had damage. Aal's Protection has none: it is after
-    // every skill with damage, the last of which is Twisted Authority.
+    // every skill with damage, the last of which is Tail Cutter.
     const at = names.indexOf('Succession: Hourglass of Death')
     expect(names[at - 1]).toBe('Absolute: Hourglass of Death')
-    expect(names[names.indexOf("Aal's Protection") - 1]).toBe('Elvia: Twisted Authority')
+    expect(names[names.indexOf("Aal's Protection") - 1]).toBe('Absolute: Tail Cutter')
   })
 })
 

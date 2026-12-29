@@ -83,7 +83,7 @@ a skill because of a state ([decision 0081](../../specs/decisions/0081-what-a-cl
 | Corsair Awakening | Helpers that attack once | yes, since 2026-12-28 | nothing | 3924 or 5264% (tooltips, S71) |
 |  | Cannoneer Duo | yes, since 2026-12-28 | nothing | 22 152% in about 25 s for one call |
 |  | Secret weapon, one kind at a time | no | N7, or an average | S267 |
-|  | Pirate's Life on cooldown, also in Succession | yes, since 2026-12-28 | nothing | 30% (S71) |
+|  | Pirate's Life on cooldown (Awakening only, decision 0088) | yes, since 2026-12-28 | nothing | 30% (S71) |
 | Tamer Awakening | The beast's resonance | yes | nothing | always the Dragon |
 |  | Heuklang attacks with her | yes, since 2026-12-28 | nothing: every hit of the tooltip counts | about 2.5% of a combo |
 |  | Echo twice | no | a test: the 32 302% are the lines of two beasts, not two uses | the files have no second use of it that is not one on cooldown |

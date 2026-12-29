@@ -679,7 +679,6 @@
    {"no": 2543, "skills": [5348], "name": "Prime: Crimson Fang IV", "tier": 1},
    {"no": 2547, "skills": [3052], "name": "Absolute: Explosive Blow", "tier": 1},
    {"no": 2556, "skills": [3094], "name": "Absolute: Stalking Wolf", "tier": 2},
-   {"no": 2562, "skills": [2565], "name": "Ultimate Crush IV", "tier": 2},
    {"no": 5361, "skills": [5361], "name": "Prime: Rampaging Predator", "tier": 2},
    {"no": 5362, "skills": [5362], "name": "Prime: Skull Crusher", "tier": 2},
    {"no": 5372, "skills": [5372], "name": "Heart and Soul", "tier": 2}
@@ -778,7 +777,6 @@
    {"no": 2972, "skills": [3318], "name": "Absolute: Catasetum", "tier": 2},
    {"no": 2973, "skills": [3319], "name": "Absolute: Wind Orchid", "tier": 2},
    {"no": 3147, "skills": [3321, 4901], "name": "Prime: Spring Breeze III", "tier": 2},
-   {"no": 3267, "skills": [3296], "name": "Bridled Despair IV", "tier": 2},
    {"no": 4919, "skills": [4919], "name": "Prime: Bleeding Hearts", "tier": 2},
    {"no": 7154, "skills": [7154], "name": "Fatal Attraction", "tier": 2}
   ],
@@ -969,8 +967,6 @@
    {"no": 5580, "skills": [5691], "name": "Prime: Descent IV", "tier": 2},
    {"no": 5599, "skills": [5703], "name": "Succession: Haladie Assault", "tier": 2},
    {"no": 5605, "skills": [5666], "name": "Prime: Aal's Dominion", "tier": 2},
-   {"no": 5625, "skills": [5628], "name": "Inquisition IV", "tier": 1},
-   {"no": 5629, "skills": [5632], "name": "Sin Splitter IV", "tier": 2},
    {"no": 5669, "skills": [5669], "name": "Prime: Dune Slash", "tier": 2},
    {"no": 5670, "skills": [5670], "name": "Prime: Binding Spirals", "tier": 2}
   ],
@@ -1118,7 +1114,6 @@
    {"no": 6587, "skills": [6646], "name": "Prime: Ocean's Pearl III", "tier": 2},
    {"no": 6592, "skills": [6668], "name": "Absolute: Overflow", "tier": 2},
    {"no": 6662, "skills": [6665], "name": "Absolute: Tide's Kiss", "tier": 2},
-   {"no": 6704, "skills": [6704], "name": "Pirate's Life For Me", "tier": 1},
    {"no": 6731, "skills": [6731], "name": "Prime: Cap'n's Orders: Open Fire!", "tier": 2},
    {"no": 6732, "skills": [6732], "name": "Prime: Ocean's Allure", "tier": 2},
    {"no": 6736, "skills": [6736], "name": "Vigor Rush", "tier": 2}
@@ -1180,8 +1175,6 @@
    {"no": 6929, "skills": [7067], "name": "Succession: Azure Onslaught", "tier": 1},
    {"no": 6980, "skills": [6980], "name": "Prime: Sundering Claw", "tier": 2},
    {"no": 6981, "skills": [6981], "name": "Prime: Ascent", "tier": 2},
-   {"no": 6989, "skills": [6992], "name": "Tip of the Scale IV", "tier": 2},
-   {"no": 7021, "skills": [7024], "name": "Tip of the Scale IV", "tier": 2},
    {"no": 7046, "skills": [7046], "name": "Brimbolt Annihilation", "tier": 2}
   ],
   "drakania-awakening": [
@@ -1293,8 +1286,6 @@
    {"no": 7239, "skills": [7283], "name": "Prime: Ghost Bomb", "tier": 1},
    {"no": 7251, "skills": [7251], "name": "Prime: Fan of Flames", "tier": 2},
    {"no": 7252, "skills": [7252], "name": "Prime: Nukduri Dance", "tier": 2},
-   {"no": 7329, "skills": [7332], "name": "Emberclaw Torrent IV", "tier": 2},
-   {"no": 7337, "skills": [7340], "name": "Twirling Foxflare IV", "tier": 2},
    {"no": 7388, "skills": [7388], "name": "Foxflare Fling", "tier": 2}
   ],
   "maegu-awakening": [
@@ -1379,8 +1370,7 @@
    {"no": 8681, "skills": [8681], "name": "Flow: Velum Slash", "tier": 1},
    {"no": 8684, "skills": [8686, 8831], "name": "Succession: Airy Piercer", "tier": 1},
    {"no": 8713, "skills": [8713], "name": "Prime: Cloud General", "tier": 2},
-   {"no": 8767, "skills": [8767], "name": "Prime: Four Seasons", "tier": 3},
-   {"no": 8782, "skills": [8785], "name": "Wood: Bend IV", "tier": 2}
+   {"no": 8767, "skills": [8767], "name": "Prime: Four Seasons", "tier": 3}
   ],
   "dosa-awakening": [
    {"no": 8612, "skills": [8615], "name": "Absolute: Cloudveil", "tier": 1},

@@ -11,28 +11,28 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 
 | | |
 |---|---|
-| active skills | 43 |
-| with damage | 30 |
-| hits explained | 30 |
+| active skills | 41 |
+| with damage | 28 |
+| hits explained | 28 |
 | hits not explained | 0 |
-| with ways into other skills | 30 |
-| starts | 52 |
-| pairs "start of A into B" with a way in | 1188 |
-| of them only with a condition that could not be judged | 151 |
+| with ways into other skills | 28 |
+| starts | 50 |
+| pairs "start of A into B" with a way in | 1129 |
+| of them only with a condition that could not be judged | 47 |
 
 ## Checks
 
 | check | result |
 |---|---|
 | skills and ranks in the class's windows, against [`skill-classes.json`](../skill-classes.json) | 204 the same class, 0 another class, 45 not in ours |
-| names, against [`skill-tooltips.json`](../maegu-succession/skill-tooltips.json) (S04, 2026-12-22) | 78 of 78 |
-| cooldowns | 78 of 78 |
-| tooltip lines | 541 the same; 0 only in the game, 0 only in ours |
-| key lines | 159 the same; 0 only in the game, 0 only in ours |
-| skills with damage | 27 in both; 2 only here, 31 only in ours |
-| hits against the tooltip | 16 same; 5 same, with a key held or pressed; 4 same, with every max used; 3 same, line by line; 1 within the tooltip's max, on one enemy; 1 each tooltip line alone |
+| names, against [`skill-tooltips.json`](../maegu-succession/skill-tooltips.json) (S04, 2026-12-22) | 72 of 72 |
+| cooldowns | 72 of 72 |
+| tooltip lines | 490 the same; 0 only in the game, 0 only in ours |
+| key lines | 149 the same; 0 only in the game, 0 only in ours |
+| skills with damage | 26 in both; 1 only here, 29 only in ours |
+| hits against the tooltip | 15 same; 5 same, with a key held or pressed; 4 same, with every max used; 3 same, line by line; 1 within the tooltip's max, on one enemy |
 | the time rule against the lengths stored in the class's file | 4542 of 4546 directly, 4 more when counted in steps of 1/100 s; 45 with slow motion left out |
-| ways into a skill, on foot, with a condition that has no name | 38405 of 136772: kind 21 37765, word 216 569, word 75 71 |
+| ways into a skill, on foot, with a condition that has no name | 640 of 136772: word 216 569, word 75 71 |
 
 ## Differences
 
@@ -67,19 +67,16 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 7237 | Soulsnare III | damage only in ours | | replaced here by 7238 Absolute: Soulsnare |
 | 7242 | Ghost Bomb IV | damage only in ours | | replaced here by 7283 Prime: Ghost Bomb |
 | 7243 | Absolute: Ghost Bomb | damage only in ours | | replaced here by 7283 Prime: Ghost Bomb |
-| 7332 | Emberclaw Torrent IV | damage only in ours | | in the awakening window and costs skill points; the files do not say whether Succession can have it |
-| 7340 | Twirling Foxflare IV | damage only in ours | | in the awakening window and costs skill points; the files do not say whether Succession can have it |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
-| 7361 | Foxtail Fans Mastery V | damage only here | | in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out |
 
-Conditions that could not be judged, by the pairs that need them: `kind21?(1,0,0)` 104; `not learned(7388)` 47.
+Conditions that could not be judged, by the pairs that need them: `not learned(7388)` 47.
 
 ## Left out
 
-64 skills of the class's windows are not used here. All are in `left_out` of the data file, with the reason:
+66 skills of the class's windows are not used here. All are in `left_out` of the data file, with the reason:
 
 - 30: replaced by a later version, or the form or a stronger version of a skill
-- 18: Awakening only: asks for the awakening weapon or stands in its window
+- 20: Awakening only: asks for the awakening weapon or stands in its window
 - 10: nothing starts it: a passive or not in use
 - 6: a core: one is chosen, and none is taken as chosen
 
@@ -122,6 +119,4 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 7300 | Prime: Soul Tear III | 5 | 7083% x2 | same | 296, 290 |
 | 7303 | Prime: Petal Play III | 7 | 11615% x2 | same | 303, 263, 289 |
 | 7306 | Prime: Spirit Swirl III | 13 | 7434% x1, 6084% x2 | same, with a key held or pressed | 155, 89 |
-| 7361 | Foxtail Fans Mastery V | 0 | 2018% x1, 2018% x1, 2018% x1, 2018% x1 | each tooltip line alone | 201 |
-| 7387 | Elvia: Twirling Bloom | 15 | 9060% x2 | same | 242 |
 | 7388 | Foxflare Fling | 7 | 4757% x1 | same, with every max used | 396, 255, 243 |

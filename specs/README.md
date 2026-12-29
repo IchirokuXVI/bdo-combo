@@ -113,5 +113,6 @@ Research findings are not specs. They live in
 | [0085](decisions/0085-a-state-that-may-never-run-out.md) | Wukong always has Fighting Buddha, and a combo may not use up its Do energy | proposed |
 | [0086](decisions/0086-magic-damage-reduction.md) | A debuff of magic damage reduction counts as one of monster DP (Sorceress, Witch, Wizard) | accepted |
 | [0087](decisions/0087-ap-and-monster-dp-of-passives.md) | AP and monster DP that a passive gives for a time count too (changes 0060, point 1) | accepted |
+| [0088](decisions/0088-succession-has-no-awakening-skills.md) | Succession has no skill of the awakening window, free ones and passives included | accepted |
 
 Template: [decisions/TEMPLATE.md](decisions/TEMPLATE.md)
