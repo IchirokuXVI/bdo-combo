@@ -87,7 +87,7 @@ A buff given with the use counts also when the skill is left before its first hi
 | Berserker Awakening | 389 | Melee AP +32 | its event names 5421, a Succession skill | unclear: test |
 | Archer | 3942 | monster DP | only in later pieces of the way with the key held | leave |
 | Maehwa | 1520 | monster DP | only for one who has not learned 1521 Cyclone | leave |
-| Maehwa Succession | 4177, 4687 | All AP +24 | an event gives it, no tooltip says so | leave |
+| Maehwa Succession | 4177, 4687 | All AP +24 | their hits give it, from 4170. The tooltip of the passive Prime: Blooming Stride (4176) says so: "All AP +24 during Red Blade" | fixed: a passive for a time, up at the start |
 | Nova Awakening | 5912 | All AP | its event gives what 5908 En Garde gives | leave |
 | Nova Succession | 5961 | monster DP -20 | its hits list it, no tooltip says so | leave |
 | Nova Succession | 5758 | monster DP -20 | the guards attack from two of its three starts; an entry by hand holds for all three | leave |

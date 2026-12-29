@@ -14,10 +14,10 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | kind | `state` |
 | built by, how much | one petal for each use of 4687 Prime: Decapitation and 4177 Prime: Dragon Bite; Chase gives up to 2 |
 | most, and how long | 3 petals start Red Blade, 30 s |
-| what it changes | with 3 petals, Prime: Carver, Divider, Decapitation, Red Moon or Blooming starts Red Blade, which counts as holding the Tiger Blade: those skills get their second set of attacks |
+| what it changes | with 3 petals, Prime: Carver, Divider, Decapitation, Red Moon or Blooming starts Red Blade, which counts as holding the Tiger Blade: those skills get their second set of attacks. All AP +24 while it is on (4176 Prime: Blooming Stride) |
 | used up or runs out | runs out; 4687 and 4177 start its time again |
 | when it does not work | Chase makes no petal with the Tiger Blade drawn |
-| what the app does | not counted one by one: with Red Blade always on, nothing asks for them |
+| what the app does | not counted one by one: with Red Blade always on, nothing asks for them. The AP +24 is up when a fight starts and for 30 s after each 4687 or 4177 |
 | source of each value | tooltips of 4687, 4177; buff 18634 in group 683; `sub resource(4,2,0)` in the ways in of 4687 |
 
 ### Tiger Blade
@@ -156,6 +156,8 @@ players, not tested by us.
 **In the app**: since 2026-12-28 a combo is made of the skills as they are with Red Blade on: Blooming does 30 632% and its last hit lands at frame 29, not 91. The best of the generator at 10 s gives 86 583 %/s against 77 311 (`computed`). The four skills of the sheet can be used on cooldown for 30 to 47%. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
 
 **Buffs, 2026-12-29** (`computed`): the first hit of 1538 Carver: Typhoon, from its first start, gives the monster DP -20 of 4677. The best of the generator at 10 s stays as it was. [How it was found](../game-files/uncounted-buffs.md).
+
+**AP of Red Blade, 2026-12-29** (`computed`): All AP +24 counts, from passive 4170 of [`class-passives.json`](../damage/class-passives.json). The best of the generator at 10 s gives 91 300 %/s against 83 696, 9% more, with the same skills. In the files the hits of 4687 and 4177 give the buff (27055, 30 s, group 2066) together with Red Blade's own (18634).
 
 Still missing: the times of the five skills in Red Blade as the app needs them; they are in the client's files, to be read when it is built.
 

@@ -210,6 +210,7 @@ monster DP are in it for a passive for a time only ([decision 0087](decisions/00
 | `levels` | when uses of its skills stack | each level, lowest first: `gives`, `seconds` |
 | `by` | when not `always`, unless `counted` is `false` | skill number → how many levels a use climbs (1 with no `levels`) |
 | `spends` | no | a state of `class-mechanics.json`: only a use that uses up some of it sets the passive off |
+| `start` | no | `true`: up when a combo begins, at its highest level |
 | `counted` | no | `false`: no figure counts it; `note` says why |
 | `when` | no | when it works, in words |
 | `note` | with `counted` | the reason |

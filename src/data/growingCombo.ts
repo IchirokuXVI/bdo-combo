@@ -440,7 +440,7 @@ export function growerOf(
   /** Before the first skill: what the user set as up already. */
   const atStart = (): After => {
     const started = new Map<string, number>()
-    rules.states?.begin(started)
+    rules.begin(started)
     for (const effect of effects) {
       const left = options.effectsUp?.[effect.code]
       if (left !== undefined && left > 0) started.set(effect.code, left - effect.seconds)

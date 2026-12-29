@@ -1112,6 +1112,13 @@ export function rulesOf(
 
   const keyOf = source.whole
   const cooldownOf = source.cooldown
+  /** What a combo begins with: the states of the class and the passives that are up at the start. */
+  const begin = (started: Map<string, number>) => {
+    states?.begin(started)
+    for (const [n, { start }] of timedPassives.entries()) {
+      if (start) started.set(passiveLevels[n].at(-1)!.code, 0)
+    }
+  }
   /** The effects up at `at`, given when each last started. */
   const upAt = (started: ReadonlyMap<string, number>, at: number) => {
     const up = new Set<string>()
@@ -1318,6 +1325,7 @@ export function rulesOf(
 
   return {
     states,
+    begin,
     critRate,
     critDamage,
     player,
@@ -1381,7 +1389,7 @@ function score(
   const sequence = parseSeq(combo.seq)
   const effects = effectsOf(source, sequence.map(({ skill }) => skill), options)
   const rules = rulesOf(data, options, effects)
-  const { states, always, speedOf, toSeconds, plainOf, damageOf, keyOf, cooldownOf, upAt, buffsAt } = rules
+  const { states, begin, always, speedOf, toSeconds, plainOf, damageOf, keyOf, cooldownOf, upAt, buffsAt } = rules
   const timingsOn = options.timings ?? timingsByDefault(combo.source)
 
   if (!timingsOn) {
@@ -1555,7 +1563,7 @@ function score(
   // What is up at the start: nothing for a loop, whose passes start with
   // what the pass before left.
   const initial = new Map<string, number>()
-  states?.begin(initial)
+  begin(initial)
   if (!loop) {
     for (const effect of effects) {
       const left = options.effectsUp?.[effect.code]
