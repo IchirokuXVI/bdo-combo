@@ -1,7 +1,7 @@
 import { useId } from 'react'
 import styles from './StatRows.module.scss'
 
-/** One stat of "Your stats" (mocks 98 and 101). */
+/** One stat of "Your stats" (mocks 183 and 184). */
 export type StatRow = {
   id: string
   /** Such as "Total AP". */
@@ -10,10 +10,10 @@ export type StatRow = {
   note?: string
   /** Shown after the field, such as "%". */
   unit?: string
-  /** What the user typed; empty shows `typical` in grey. */
+  /** What the user typed; empty shows `empty` in grey. */
   typed: string
-  /** The typical value, as the field shows it while empty, such as "2,117". */
-  typical: string
+  /** What it is with nothing typed, as the field shows it while empty, such as "51.5". */
+  empty: string
   /** "Added", such as "+103" or "0"; "0" is drawn quiet. Left out for a group with no such column. */
   added?: string
   /** "Used", such as "2,213" or "63%". */
@@ -32,9 +32,9 @@ export type StatRowsProps = {
 }
 
 /**
- * The stats of Parameters in groups of rows (mocks 98, 101 and 103): what the
+ * The stats of Parameters in groups of rows (mocks 103 and 183 to 185): what the
  * user typed under "Yours", then what the ticks and levels add and the value
- * used. An empty field shows the typical value in grey. Each group is a table
+ * used. An empty field shows what it is with nothing typed, in grey. Each group is a table
  * to a screen reader. It shows what it is given and works nothing out. Use a
  * `TextField` for one field with its label on top, and a `FactTable` for rows
  * the user cannot change.
@@ -100,7 +100,7 @@ export function StatRows({ label, groups, onChange }: StatRowsProps) {
                         inputMode="decimal"
                         autoComplete="off"
                         className={styles.box}
-                        placeholder={row.typical}
+                        placeholder={row.empty}
                         value={row.typed}
                         aria-labelledby={`${nameId} ${yoursId}`}
                         aria-describedby={row.note ? noteId : undefined}

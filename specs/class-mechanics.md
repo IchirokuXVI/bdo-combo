@@ -195,7 +195,8 @@ pass, with its time. A loop that closes with a release carries none.
 
 **Needs**: N1, N2, N4, N11, N12, N13, N14, N15, N16, N17, N18.
 
-**Check**, `computed` with the parameters of a first visit (2220 AP in Hermesia, no toggles) by
+**Check**, `computed` with 2220 AP in Hermesia, 63% critical hit rate and the class's own, critical hit damage
+279.5% and no toggles (`src/data/examplePlayer.ts`; a first visit has other stats since decision 0084) by
 [`mechanics_kunoichi_succession.mjs`](../scripts/research/mechanics_kunoichi_succession.mjs),
 and the damage by hand. 4664 has a critical chance of 100%. When it is used, All AP +20 is up:
 

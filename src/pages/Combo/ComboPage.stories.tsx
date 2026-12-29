@@ -142,7 +142,7 @@ const meta = preview.meta({
 })
 
 /**
- * Mocks 2 and 112, stopped, with the parameters of a first visit: 95,917
+ * Mocks 2 and 112, stopped, with the parameters of a first visit: 93,287
  * %/s, 10.95 s, attack speed up to 46%, and "Hermesia Castle, 2,220 AP" under
  * them. The first visit has 50%, so it says that this is too fast. No damage: the user gave neither AP nor monster. Every slot in view.
  */
@@ -165,7 +165,7 @@ export const TooFastPhone = meta.story({
 })
 
 /**
- * AP typed (2,117, so 2,220 used) and Hermesia Castle chosen: 370,708
+ * AP typed (2,117, so 2,220 used) and Hermesia Castle chosen: 400,824
  * damage a second beside the skill percent (dps-method.md, "Succession Ninja").
  * The chart and the steps stay in `%/s` (decision 0058, point 17).
  */
@@ -312,8 +312,8 @@ const loop = '~M FB SS HA EM BS FC BM GC SF M ST CT DC MD SM FB RR M EM'
 
 /**
  * A loop saved from the builder is scored: the repeating pass first, with
- * its wait back to the start (64,218 %/s over 14.84 s), then its first pass
- * (95,133 %/s), as mock 112. It works from 45% to 46% attack speed.
+ * its wait back to the start (62,413 %/s over 14.84 s), then its first pass
+ * (92,455 %/s), as mock 112. It works from 45% to 46% attack speed.
  */
 export const SavedLoop = meta.story({ name: 'Saved loop', args: built(loop, true) })
 

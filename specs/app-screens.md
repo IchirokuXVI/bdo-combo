@@ -672,9 +672,9 @@ build chose where they are silent is
 [0058](decisions/0058-parameters-typed-before-consumables.md) and
 [0059](decisions/0059-how-skill-add-ons-count.md).
 
-**Accepted on 2026-12-28 and not built yet:** gear and reforge stones as ticks, and
-typed stats as the game's window shows them (screens 183 to 185,
-[decision 0084](decisions/0084-gear-as-ticks.md)). The table below is what is built.
+Gear and reforge stones as ticks, and typed stats as the game's window shows them, are
+screens 183 to 185 and [decision 0084](decisions/0084-gear-as-ticks.md), built on
+2026-12-29. They win over 98, 101 and 103.
 
 | Part | Detail |
 |---|---|
@@ -688,14 +688,14 @@ typed stats as the game's window shows them (screens 183 to 185,
 | Monster | one field, "Select a grind zone or input a custom DP". Words search the zone's name and the type of monster; a number searches monster DP. From 100 up the first choice is "Use 1,900 as a custom DP"; from 1,000 up the six nearest zones follow, below that the zones whose DP starts with the number. A row has the zone, its type of monster, "Monster DP" and "AP Cap". Only zones with an AP Cap over 1,000 |
 | Monster, no match | "None has that name. Type a number to use it as the monster's DP." |
 | Monster, line under the field | how much AP gets through, AP over the AP Cap, "Too weak for this monster.", or "Check your AP.", as mock 102 |
-| Your stats | the warning about total AP; attack speed level and critical hit rate level, 0 to 5; then one row for each stat with "Yours", "Added" and "Used". Special attacks and the share of hits that are special attacks have their own groups. An empty field shows the typical value in grey |
-| Class passives | under the stat rows, in no mock: the heading "Class passives", "They are always counted and cannot be turned off.", and a table of the passives of the combo's class and spec that change a skill's percent ([decision 0060](decisions/0060-class-passives-in-a-combo.md), point 5): name, what it gives, and "Always" or how long and after what. One that is not counted is listed with the reason. A class with none: "This class has none." |
+| Your stats | the warning about total AP; attack speed level and critical hit rate level, 0 to 5; then one row for each stat with "Yours", "Added" and "Used". The fields are those of the game's stats window: total AP, critical hit rate, critical hit extra damage, attack speed; then back, down and air attack extra damage, and the share of hits of each, in groups of their own. All special attack damage has no field. An empty field shows in grey what the class passives and the ticked gear give; a typed one replaces both |
+| Class passives | under the stat rows, in no mock: the heading "Class passives", "They cannot be turned off. A stat you type already has them.", and a table of the passives of the combo's class and spec that change a skill's percent ([decision 0060](decisions/0060-class-passives-in-a-combo.md), point 5): name, what it gives, and "Always" or how long and after what. One that is not counted is listed with the reason. An always-on one whose stats are all typed says "In the number you typed". Every class has at least Unyielding Might |
 | Skill add-ons | six rows: the skill's icon, the skill with its tier, two add-ons with their seconds, and what they add to the damage per second. All skill fields have one width. The list has two groups, "In this combo" and "Not in this combo"; a skill picked in another row is "not available". A skill outside the combo says "Not in this combo" in place of the figure. Under the rows, "Always on" has one tick for each add-on |
-| Equipment and buffs | ticks in groups, each with what it gives and what it adds to the damage per second. Where a group says "One at a time" or "One pair at a time", a tick takes the other away |
+| Equipment and buffs | ticks in groups, each with what it gives and what it adds to the damage per second. Where a group says "One at a time" or "One pair at a time", a tick takes the other away. "Weapons and rings" and "Reforge stones" are groups of their own. A tick of gear, stones, crystals or lightstones says "In yours" in place of its figure once every stat it gives is typed; with one of them empty it still shows what that one adds. On a first visit 17 are on |
 | Black Spirit's Rage and class buff | the first group of ticks, off at the start: "Counted all the time. The class buff is up 30 s of every 180 s". The class buff has the name of its skill |
 | "Untick all" | clears Equipment and buffs only, not "Always on" |
 | Words | Back attack, Down attack, Air attack, Monster DP, AP Cap |
-| Phone | one column in the order Monster, Your stats, Skill add-ons, Equipment and buffs (mock 103) |
+| Phone | one column in the order Monster, Your stats, Skill add-ons, Equipment and buffs (mock 185) |
 
 ### Saving and opening
 

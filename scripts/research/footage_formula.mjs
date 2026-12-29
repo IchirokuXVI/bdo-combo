@@ -10,7 +10,8 @@
 // The zone is a name of docs/research/damage/parameters.json. The AP is the one shown at the top
 // left of the video. `times` multiplies the damage, for the blessing of some spots.
 //
-// Always on: every skill add-on, and the stats and consumables the app starts with. The
+// Always on: every skill add-on, the consumables the app starts with, and the fixed stats of
+// src/data/examplePlayer.ts (those of the app before gear was ticked, decision 0084). The
 // combo is the best the search finds, not the player's: a player does less than it. It uses
 // Vite, which the app already has, and writes only to a temporary folder.
 import { mkdtempSync, rmSync } from 'node:fs'
@@ -56,6 +57,7 @@ try {
   const gameSkills = await load('gameSkills.ts')
   const parameters = await load('parameters.ts')
   const research = await load('researchData.ts')
+  const { examplePlayer } = await load('examplePlayer.ts')
   const versions = await load('skillVersions.ts')
 
   if (!parameters.ZONES.some(({ name }) => name === zone)) throw new Error(`No zone "${zone}"`)
@@ -73,7 +75,7 @@ try {
   const folder = `${className}-${spec}`.toLowerCase().replaceAll(' ', '-')
 
   function best(change, up) {
-    const start = parameters.defaultParameters()
+    const start = examplePlayer(folder)
     const kept = {
       ...start,
       monster: { zone },

@@ -31,7 +31,7 @@ export const FocusABar = meta.story({
     for (let i = 0; i < 2; i++) await userEvent.keyboard('{ArrowLeft}')
     const tooltip = canvas.getByRole('tooltip')
     await expect(tooltip).toHaveTextContent('Prime: Red Rain')
-    await expect(tooltip).toHaveTextContent('96,994% damage')
+    await expect(tooltip).toHaveTextContent('95,258% damage')
     // 78.5 / 60 s at +61%, the 46% C1 works up to with Shadow Slash's buff up (dps-method.md, "Succession Ninja").
     await expect(tooltip).toHaveTextContent('Takes 1.31 s')
   },

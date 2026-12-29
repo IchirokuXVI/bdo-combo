@@ -106,8 +106,8 @@ them with the formula of decision 0053. Zones, items and add-ons were read on
 Garmoth on 2026-12-24 (NA/EU):
 [parameters.md](../research/damage/parameters.md).
 Screens 183 to 185 are Parameters with gear and reforge stones as ticks, approved by
-the owner on 2026-12-28 and not built yet
-([decision 0084](../../specs/decisions/0084-gear-as-ticks.md)). They win over 98, 101
+the owner on 2026-12-28 and built on 2026-12-29; they stay here until the owner accepts
+the build ([decision 0084](../../specs/decisions/0084-gear-as-ticks.md)). They win over 98, 101
 and 103 for "Your stats", "Class passives" and "Equipment and buffs". Screen 183 has
 nothing typed, 184 has stats typed from the game's window, 185 is 184 on a phone.
 The figures are worked out by the screens and are not those of the app.

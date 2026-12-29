@@ -4,6 +4,7 @@ Status: accepted
 Date: 2026-12-24
 Decided by: project owner (2026-12-24). Points 1 to 5 are the owner's; points 6
 to 10 were defaults the agent took, which the owner accepted the same day.
+Point 6 changed by [0084](0084-gear-as-ticks.md), 2026-12-28: a typed stat replaces the always-on passives
 
 ## Context
 
