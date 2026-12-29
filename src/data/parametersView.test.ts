@@ -1,6 +1,6 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, test } from 'vitest'
 import { defaultParameters, type Parameters } from './parameters.ts'
-import { monsterLine } from './parametersView.ts'
+import { buffGroups, monsterLine, NO_ADDS } from './parametersView.ts'
 
 /** Nothing ticked, so the AP used is the AP typed. */
 function typed(ap: string, monster?: Parameters['monster']): Parameters {
@@ -58,4 +58,16 @@ describe('monsterLine', () => {
   ])('says the state of mock 102: %s', (_state, parameters, what, detail) => {
     expect(monsterLine(parameters)).toMatchObject({ what, detail })
   })
+})
+
+// Decision 0084, point 6, and screen 184: a tick is "In yours" once every stat it gives is typed.
+test('a tick is in yours only when every stat it gives is typed', () => {
+  const start = defaultParameters()
+  const parameters = { ...start, typed: { ...start.typed, critDamage: '48.5' } }
+  const adds = { ...NO_ADDS, ticks: { 'vicious-shadows': '+2.6%', 'corrupted-magic-crystals': '+8.5%' } }
+  const ticks = buffGroups(parameters, 'ninja-succession', adds).flatMap((group) => group.ticks)
+  const end = (id: string) => ticks.find((tick) => tick.id === id)?.adds
+  // Critical hit damage alone; and with back attack damage, which is not typed.
+  expect(end('corrupted-magic-crystals')).toBe('In yours')
+  expect(end('vicious-shadows')).toBe('+2.6%')
 })

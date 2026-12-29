@@ -13,10 +13,10 @@ and for the parameters damage/parameters.json and damage/addon-skills.json.
     ... --ap 2400 --zone event-horizon --crit 0.7
     ... --table           every step, as markdown
 
-The parameters (decisions 0058 and 0059). With none of these flags the stats
+The parameters (decisions 0058, 0059 and 0084). With none of these flags the stats
 are the fixed ones above and every figure is as before:
 
-    ... --parameters      the default stats of 0058, point 7, with the add-on attack speed +10% always on
+    ... --parameters      the default stats of 0084, with the add-ons attack speed +10% and critical hit rate +30% always on
     ... --stats '{"ap": 2110, "monster": {"reduction": 1900}}'   the user's stats, as shares, with the class's passives and all special attack damage in them; a key left out has its default
     ... --addon 1662:attack_speed,crit_rate   add-ons of a skill, by its number in addon-skills.json; may be repeated
     ... --alwayson attack_speed,crit_rate     add-ons that are up for the whole combo
@@ -49,13 +49,14 @@ PARAMETERS = json.loads((RESEARCH / 'damage/parameters.json').read_text(encoding
 ADDONS = {k: a for a in PARAMETERS['addons'] for k in a['gives'] if k != 'casting_speed'}  # by kind: the value it gives
 ADDON_SKILLS = json.loads((RESEARCH / 'damage/addon-skills.json').read_text(encoding='utf-8'))['classes'][SPEC]
 EPS = 1e-9
-DEFAULT_STATS = {  # decision 0058, point 7, the column "Used"; used with alwayson=['attack_speed']: "Used" 50%
+DEFAULT_STATS = {  # decision 0084, the column "Used", without the add-ons of DEFAULT_ALWAYSON: with them 48% critical hit rate, 50% attack speed
     # The class's always-on passives are in them (attack speed: Shining Blade 10%, Shadow of Darkness 3%), and all
-    # special attack damage (19%) is in critical, back, down and air damage, as in the game's stats window (decision 0084, point 7).
-    'ap': 2220, 'crit_rate': 0.63, 'crit_damage': 2.795, 'attack_speed': 0.40,
-    'back_damage': 0.27, 'down_damage': 0.19, 'air_damage': 0.19, 'back_share': 0.75, 'down_share': 0, 'air_share': 0,
+    # special attack damage (30%) is in critical, back, down and air damage, as in the game's stats window (decision 0084, point 7).
+    'ap': 2220, 'crit_rate': 0.18, 'crit_damage': 2.745, 'attack_speed': 0.40,
+    'back_damage': 0.505, 'down_damage': 0.30, 'air_damage': 0.30, 'back_share': 0.75, 'down_share': 0, 'air_share': 0,
     'monster': next({k: z[k] for k in ('reduction', 'cap', 'over_cap')} for z in PARAMETERS['zones'] if z['name'] == 'Hermesia Castle'),
 }
+DEFAULT_ALWAYSON = ('attack_speed', 'crit_rate')
 
 
 def addon_skill(code):
@@ -390,8 +391,8 @@ if __name__ == '__main__':
     a['addons'] = a.pop('addon')
     if parameters or stats is not None:
         a['stats'] = DEFAULT_STATS | (stats or {})
-    if parameters and 'attack_speed' not in a['alwayson']:
-        a['alwayson'] += ('attack_speed',)
+    if parameters:
+        a['alwayson'] += tuple(k for k in DEFAULT_ALWAYSON if k not in a['alwayson'])
     known = {c['id']: c for c in D.combos()}
     if combo in known:
         loop, combo = loop or known[combo]['kind'] == 'loop', known[combo]['seq']

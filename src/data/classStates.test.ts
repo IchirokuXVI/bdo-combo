@@ -12,15 +12,14 @@ import wizardFile from '../../docs/research/wizard-succession/game-skills.json'
 import woosaFile from '../../docs/research/woosa-succession/game-skills.json'
 import { buildingOptions, fromSeq } from './comboBuilder.ts'
 import { scoreCombo, sourceData } from './dpsMethod.ts'
+import { examplePlayer } from './examplePlayer.ts'
 import { gameSource } from './gameMethod.ts'
 import type { GameSkillsFile } from './gameSkills.ts'
 import { growerOf } from './growingCombo.ts'
-import { defaultParameters } from './parameters.ts'
 
 const dataOf = (file: unknown, folder: string) => sourceData(gameSource(file as GameSkillsFile), folder)
-// The parameters of a first visit, as the worked examples of the spec.
 const optionsOf = (folder: string) => ({
-  ...buildingOptions(defaultParameters(), { folder, skills: {} }, {}, undefined),
+  ...buildingOptions(examplePlayer(folder), { folder, skills: {} }, {}, undefined),
   timings: true,
 })
 const kunoichi = dataOf(kunoichiFile, 'kunoichi-succession')

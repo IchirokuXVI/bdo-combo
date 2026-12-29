@@ -26,7 +26,7 @@ const ninjaCombo = (seq: string, kind: 'combo' | 'loop' = 'combo'): TabCombo => 
   data: ninjaData,
 })
 
-/** The combo of mocks 98 and 101. */
+/** The combo of mocks 183 and 184. */
 const MOCK_COMBO = ninjaCombo('SS FB RR SF FC BH BM GC SS M')
 
 /** The icon of a skill that takes add-ons: by its code where the class has codes, else by its number. */
@@ -46,28 +46,33 @@ const planner = (name: string) =>
 
 const start = defaultParameters()
 
-/** Mock 98: AP and four more stats typed, Hermesia Castle, five rows of add-ons, the ticks of the start. */
-const MOCK_98: Parameters = {
+/** The five rows of add-ons of mocks 183 and 184. */
+const FIVE_ROWS: Parameters['addOns'] = {
+  [NINJA]: [
+    { skill: planner('Shadow Slash'), addOns: ['back_damage', 'crit_damage'] },
+    { skill: planner('Fatal Blow'), addOns: ['crit_rate', 'crit_damage'] },
+    { skill: planner('Beheading the Dead'), addOns: ['monster_dp'] },
+    { skill: planner('Shuriken Malice'), addOns: ['back_damage', 'crit_damage'] },
+    { skill: planner('Blade Spin'), addOns: ['crit_rate', 'crit_damage'] },
+    { addOns: [] },
+  ],
+}
+
+/** Mock 184: every stat typed as the game's window shows it, Hermesia Castle, the ticks of the start. */
+const MOCK_184: Parameters = {
   ...start,
   typed: {
     ...start.typed,
-    ap: '2,110',
-    critDamage: '249.5',
-    backDamage: '5',
-    downDamage: '10',
-    airDamage: '10',
+    ap: '2,117',
+    critRate: '0',
+    critDamage: '48.5',
+    attackSpeed: '18',
+    backDamage: '20',
+    downDamage: '12',
+    airDamage: '12',
   },
   monster: { zone: 'Hermesia Castle' },
-  addOns: {
-    [NINJA]: [
-      { skill: planner('Shadow Slash'), addOns: ['back_damage', 'crit_damage'] },
-      { skill: planner('Fatal Blow'), addOns: ['crit_rate', 'crit_damage'] },
-      { skill: planner('Beheading the Dead'), addOns: ['monster_dp'] },
-      { skill: planner('Shuriken Malice'), addOns: ['back_damage', 'crit_damage'] },
-      { skill: planner('Blade Spin'), addOns: ['crit_rate', 'crit_damage'] },
-      { addOns: [] },
-    ],
-  },
+  addOns: FIVE_ROWS,
 }
 
 // Keeps the parameters, as the page does: never in the browser's storage.
@@ -105,7 +110,7 @@ const meta = preview.meta({
   component: ParametersTab,
   render: (args) => <Kept {...args} />,
   args: {
-    parameters: MOCK_98,
+    parameters: MOCK_184,
     onChange: fn(),
     of: ninja,
     combo: MOCK_COMBO,
@@ -122,19 +127,31 @@ const meta = preview.meta({
 })
 
 /**
- * Mock 98: Succession Ninja, stats typed, five rows of add-ons. Blade Spin
- * is not in the combo. Every figure at the end of a row is the mock's.
+ * Mock 184: Succession Ninja, stats typed, five rows of add-ons. Blade Spin
+ * is not in the combo. The typed stats have the passives and the gear already,
+ * so those rows say "In the number you typed" and "In yours".
  */
 export const StatsTyped = meta.story({
   name: 'Stats typed',
   globals: { viewport: { value: 'desktop' } },
 })
 
-/** Mock 101: nothing typed and no monster chosen. The typical values and Hermesia Castle show in grey. */
+/** Mock 183: nothing typed. What the class passives and the ticked gear give shows in grey. */
 export const NothingTyped = meta.story({
   name: 'Nothing typed',
-  args: { parameters: start },
+  args: {
+    parameters: { ...start, monster: { zone: 'Hermesia Castle' }, addOns: FIVE_ROWS },
+  },
   globals: { viewport: { value: 'desktop' } },
+})
+
+/**
+ * Only critical hit damage typed: what gives that alone is "In yours". Vicious
+ * Shadows and Unyielding Might also give a stat that is empty, so they still count.
+ */
+export const OneStatTyped = meta.story({
+  name: 'One stat typed',
+  args: { parameters: { ...start, typed: { ...start.typed, critDamage: '48.5' } } },
 })
 
 /** No combo in the builder: no row says what it adds (plan 20, default 8). */
@@ -146,7 +163,7 @@ export const EmptyBuilder = meta.story({
 /** A monster DP of the user's own: no AP Cap, and a draught against one type of monster always counts. */
 export const CustomDp = meta.story({
   name: 'Custom DP',
-  args: { parameters: { ...MOCK_98, monster: { dp: 1900 } } },
+  args: { parameters: { ...MOCK_184, monster: { dp: 1900 } } },
 })
 
 /**
@@ -157,8 +174,8 @@ export const TooWeak = meta.story({
   name: 'Too weak for the monster',
   args: {
     parameters: {
-      ...MOCK_98,
-      typed: { ...MOCK_98.typed, ap: '1,900' },
+      ...MOCK_184,
+      typed: { ...MOCK_184.typed, ap: '1,900' },
       monster: { zone: 'Magaia Temple' },
     },
   },
@@ -167,7 +184,7 @@ export const TooWeak = meta.story({
 /** A typed AP under 700 is taken for the AP shown on the character. */
 export const CheckYourAp = meta.story({
   name: 'Check your AP',
-  args: { parameters: { ...MOCK_98, typed: { ...MOCK_98.typed, ap: '405' } } },
+  args: { parameters: { ...MOCK_184, typed: { ...MOCK_184.typed, ap: '405' } } },
 })
 
 /**
@@ -196,17 +213,6 @@ export const PassivesNotCounted = meta.story({
   },
 })
 
-/** Ranger has no passive that changes a skill's percent. */
-export const NoPassives = meta.story({
-  name: 'A class with no passives',
-  args: {
-    parameters: start,
-    of: { folder: 'ranger-awakening', skills: {} },
-    combo: undefined,
-    icon: iconOf({ folder: 'ranger-awakening', skills: {} }),
-  },
-})
-
 /** Plan 20, check 8: the loop of 20 steps. Typing in a stat shows at once; the figures follow. */
 export const TwentyStepLoop = meta.story({
   name: 'A loop of 20 steps',
@@ -215,7 +221,7 @@ export const TwentyStepLoop = meta.story({
   },
 })
 
-/** Mock 103: one column in the order Monster, Your stats, Skill add-ons, Equipment and buffs. */
+/** Mock 185: one column in the order Monster, Your stats, Skill add-ons, Equipment and buffs. */
 export const OnAPhone = StatsTyped.extend({
   name: 'On a phone',
   globals: { viewport: { value: 'phone' } },
@@ -251,15 +257,15 @@ export const LongNamesOnAPhone = PassivesSetOffBySkills.extend({
 /**
  * A tick in "Equipment and buffs" reaches the page, takes the other draught
  * away, and the figures at the ends of the other rows follow: with less AP,
- * the Villa buff's 10 AP are worth more than the +3.7% of mock 98.
+ * the Villa buff's 10 AP are worth more than the +3.6% of mock 184.
  */
 export const TickChangesTheFigures = meta.story({
   name: 'A tick changes the figures',
   play: async ({ args, canvas, userEvent }) => {
     const villa = canvas.getByRole('checkbox', { name: 'Villa buff' })
-    await expect(villa).toHaveAccessibleDescription('AP +10 +3.7%')
+    await expect(villa).toHaveAccessibleDescription('AP +10 +3.6%')
     await expect(canvas.getByRole('heading', { name: /Equipment and buffs/ })).toHaveTextContent(
-      '(10 on)',
+      '(17 on)',
     )
 
     await userEvent.click(canvas.getByRole('checkbox', { name: 'Harmony Draught' }))
@@ -269,9 +275,9 @@ export const TickChangesTheFigures = meta.story({
     const { ticks } = (args.onChange as ReturnType<typeof fn>).mock.lastCall![0] as Parameters
     await expect(ticks).toContain('harmony-draught')
     await expect(ticks).not.toContain('harmony-draught-edania')
-    await expect(ticks).toHaveLength(10)
+    await expect(ticks).toHaveLength(17)
     // 17 AP less are used, so the same 10 AP add more than before.
     const adds = () => Number(/\+(\d+\.\d)%$/.exec(villa.closest('label')!.textContent)![1])
-    await waitFor(() => expect(adds()).toBeGreaterThan(3.7))
+    await waitFor(() => expect(adds()).toBeGreaterThan(3.6))
   },
 })

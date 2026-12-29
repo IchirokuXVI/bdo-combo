@@ -11,7 +11,7 @@ import { MOVE_WAIT } from './dpsMethod.ts'
 import type { GameSkillsFile } from './gameSkills.ts'
 import { MONSTERS } from './monsters.ts'
 import { OVERRIDES, sourceText, specOf, type Override, type SourceText } from './ourChanges.ts'
-import { PARAMETERS } from './parameterTicks.ts'
+import { DEFAULT_TICKS, PARAMETERS, ticksGive } from './parameterTicks.ts'
 import { TYPICAL, TYPICAL_ZONE } from './parameters.ts'
 import { cooldownText, damageLines, fieldText, mechanicTexts, nameOf } from './skillPage.ts'
 
@@ -171,6 +171,9 @@ const page = (text: string, href: string, read?: string): SourceText => ({
 /** The skills of a class and spec whose place in a combo is our rule. */
 const LINKED = stepsFile.steps.filter(({ kind }) => kind === 'needs' || kind === 'begins').length
 
+const GEAR = PARAMETERS.gear
+const STONES = GEAR.filter(({ group }) => group === 'reforge stone')
+
 /** What is taken from other sites and sheets as a whole: a line for each set (sources.md has them all). */
 export const SITE_ROWS: readonly SiteRow[] = [
   {
@@ -202,17 +205,26 @@ export const SITE_ROWS: readonly SiteRow[] = [
     sources: [page('grumpygreen.cricket', 'https://grumpygreen.cricket/ability-stats/', '2026-12-24')],
   },
   {
-    what: 'Typical critical hit rate and critical hit damage',
-    detail: `${TYPICAL.critRate}% and ${TYPICAL.critDamage}%, until you enter yours: with the first ticks they reach the totals of these sheets`,
+    what: 'Weapons and rings',
+    detail: `What ${GEAR.length - STONES.length} pieces of gear give`,
     usedIn: 'Parameters',
-    sources: [
-      page('Class sheet by Quiw', 'https://docs.google.com/spreadsheets/d/16gRpqVjWOtEVIynHLjGMCjB12iYGMuafR6AXXXThS7c/edit'),
-      page('DPS Summary by Netherax', 'https://docs.google.com/spreadsheets/d/1oP9pcp2EbS0ot48fhWJMbCI7S6pzBwl5v1j_UfnOT_I/edit'),
-    ],
+    sources: [{ text: 'Tooltips in the game', date: 'read 2026-12-28' }],
   },
   {
-    what: 'Typical AP, monster and back attacks',
-    detail: `${TYPICAL.ap.toLocaleString('en-US')} AP, ${TYPICAL_ZONE} and ${TYPICAL.backShare}% of the hits from behind, until you enter yours`,
+    what: 'Reforge stones',
+    detail: `What ${STONES.length} kinds of stone give`,
+    usedIn: 'Parameters',
+    sources: [page("Adventurer's Guide, Sovereign Weapons", 'https://www.naeu.playblackdesert.com/en-US/Wiki?wikiNo=415', '2026-12-28')],
+  },
+  {
+    what: 'Total AP, until you enter yours',
+    detail: `${TYPICAL.ap.toLocaleString('en-US')} AP: the total recommended for 405 AP, 2,220, less the ${ticksGive(DEFAULT_TICKS, 'edania').ap} AP of the consumables ticked at the start`,
+    usedIn: 'Parameters',
+    sources: [page('Patch notes', 'https://www.naeu.playblackdesert.com/en-US/News/Detail?groupContentNo=10451&countryType=en-US', '2026-12-28')],
+  },
+  {
+    what: 'Monster and back attacks, until you enter yours',
+    detail: `${TYPICAL_ZONE} and ${TYPICAL.backShare}% of the hits from behind`,
     usedIn: 'Parameters',
     sources: [{ text: 'Our own choice', date: '2026-12-24' }],
   },

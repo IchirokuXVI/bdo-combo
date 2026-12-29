@@ -12,8 +12,12 @@ import {
   type TypedStats,
 } from './parameters.ts'
 
-/** Local storage. One entry: with two tabs, the last change wins. */
-const KEY = 'bdo-combo:parameters'
+/**
+ * Local storage. One entry: with two tabs, the last change wins. The entry
+ * without the 2 has stats typed with another meaning (0084); it is not read
+ * and not removed, as a tab still open on the older app uses it.
+ */
+const KEY = 'bdo-combo:parameters-2'
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value)

@@ -3,7 +3,20 @@ import { expect, fn } from 'storybook/test'
 import preview from '../../../.storybook/preview'
 import { StatRows, type StatGroup, type StatRowsProps } from './StatRows.tsx'
 
-// Mock 98: Succession Ninja with the ticks of the start (decision 0058, point 7).
+type Row = StatGroup['rows'][number]
+const percent = (id: string, label: string, typed: string, empty: string, added: string | undefined, used: string, note?: string): Row => ({
+  id,
+  label,
+  note,
+  unit: '%',
+  typed,
+  empty,
+  added,
+  used,
+})
+const WITHOUT_LEVEL = 'Without the level above'
+
+// Mock 184: Succession Ninja with the ticks of the start (decision 0084).
 const typed: readonly StatGroup[] = [
   {
     rows: [
@@ -11,103 +24,43 @@ const typed: readonly StatGroup[] = [
         id: 'ap',
         label: 'Total AP',
         note: 'With your gear and crystals, before consumables',
-        typed: '2,110',
-        typical: '2,117',
+        typed: '2,117',
+        empty: '2,117',
         added: '+103',
-        used: '2,213',
+        used: '2,220',
       },
-      {
-        id: 'criticalRate',
-        label: 'Critical hit rate',
-        note: 'Without the level above',
-        unit: '%',
-        typed: '45',
-        typical: '45',
-        added: '+18',
-        used: '63%',
-      },
-      {
-        id: 'criticalDamage',
-        label: 'Critical hit damage',
-        unit: '%',
-        typed: '249.5',
-        typical: '233.5',
-        added: '+27',
-        used: '276.5%',
-      },
-      {
-        id: 'attackSpeed',
-        label: 'Attack speed',
-        note: 'Without the level above. Your class adds 13%',
-        unit: '%',
-        typed: '0',
-        typical: '0',
-        added: '+50',
-        used: '50%',
-      },
+      percent('criticalRate', 'Critical hit rate', '0', '0', '+48', '48%', WITHOUT_LEVEL),
+      percent('criticalDamage', 'Critical hit extra damage', '48.5', '51.5', '+23', '71.5%'),
+      percent('attackSpeed', 'Attack speed', '18', '15', '+35', '53%', WITHOUT_LEVEL),
     ],
   },
   {
     title: 'Special attacks',
     rows: [
-      {
-        id: 'backDamage',
-        label: 'Back attack damage',
-        unit: '%',
-        typed: '5',
-        typical: '0',
-        added: '+8',
-        used: '13%',
-      },
-      {
-        id: 'downDamage',
-        label: 'Down attack damage',
-        unit: '%',
-        typed: '10',
-        typical: '0',
-        added: '0',
-        used: '10%',
-      },
-      {
-        id: 'airDamage',
-        label: 'Air attack damage',
-        unit: '%',
-        typed: '10',
-        typical: '0',
-        added: '0',
-        used: '10%',
-      },
-      {
-        id: 'specialDamage',
-        label: 'All special attack damage',
-        unit: '%',
-        typed: '0',
-        typical: '0',
-        added: '+19',
-        used: '19%',
-      },
+      percent('backDamage', 'Back attack extra damage', '20', '27.5', '+23', '43%'),
+      percent('downDamage', 'Down attack extra damage', '12', '12', '+18', '30%'),
+      percent('airDamage', 'Air attack extra damage', '12', '12', '0', '12%'),
     ],
   },
   {
     title: 'Share of hits that are special attacks',
     rows: [
-      { id: 'backShare', label: 'Back attack', unit: '%', typed: '75', typical: '75', used: '75%' },
-      { id: 'downShare', label: 'Down attack', unit: '%', typed: '0', typical: '0', used: '0%' },
-      { id: 'airShare', label: 'Air attack', unit: '%', typed: '0', typical: '0', used: '0%' },
+      percent('backShare', 'Back attack', '75', '75', undefined, '75%'),
+      percent('downShare', 'Down attack', '0', '0', undefined, '0%'),
+      percent('airShare', 'Air attack', '0', '0', undefined, '0%'),
     ],
   },
 ]
 
-// Mock 101: "Used" with every field empty.
+// Mock 183: "Used" with every field empty.
 const usedWhenEmpty: Readonly<Record<string, string>> = {
   ap: '2,220',
-  criticalRate: '63%',
-  criticalDamage: '260.5%',
+  criticalRate: '48%',
+  criticalDamage: '74.5%',
   attackSpeed: '50%',
-  backDamage: '8%',
-  downDamage: '0%',
-  airDamage: '0%',
-  specialDamage: '19%',
+  backDamage: '50.5%',
+  downDamage: '30%',
+  airDamage: '12%',
   backShare: '75%',
   downShare: '0%',
   airShare: '0%',
@@ -140,7 +93,7 @@ const meta = preview.meta({
   component: StatRows,
   args: { label: 'Your stats', groups: typed, onChange: fn() },
   render: (args) => <Controlled {...args} />,
-  // The panel of "Your stats", about as wide as on mock 98, and as on mock 103 on a phone.
+  // The panel of "Your stats", about as wide as on mock 184, and as on mock 185 on a phone.
   decorators: [
     (Story) => (
       <div
@@ -158,18 +111,18 @@ const meta = preview.meta({
   ],
 })
 
-/** Mock 98: the three groups. The last one has no "Added". */
+/** Mock 184: the three groups. The last one has no "Added". Story data: nothing is added to air attacks. */
 export const Typed = meta.story({})
 
 /**
- * Mock 101: each field shows its typical value in grey. What is typed is
+ * Mock 183: each field shows in grey what the stat is with nothing typed. What is typed is
  * reported with its row, as typed.
  */
 export const NothingTyped = meta.story({
   name: 'Nothing typed',
   args: { groups: empty },
   play: async ({ args, canvas, userEvent }) => {
-    const field = canvas.getByRole('textbox', { name: 'Critical hit damage Yours' })
+    const field = canvas.getByRole('textbox', { name: 'Critical hit extra damage Yours' })
     await userEvent.type(field, '249,50 ')
     await expect(field).toHaveValue('249,50 ')
     await expect(args.onChange).toHaveBeenLastCalledWith('criticalDamage', '249,50 ')
@@ -196,7 +149,7 @@ export const LongNameAndNote = meta.story({
   },
 })
 
-/** Mock 103: the name over the field, and each value with its name over it. */
+/** Mock 185: the name over the field, and each value with its name over it. */
 export const TypedOnAPhone = meta.story({
   name: 'Typed, on a phone',
   globals: { viewport: { value: 'phone' } },

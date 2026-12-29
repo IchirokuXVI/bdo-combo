@@ -1,6 +1,6 @@
 # Passives that change a skill's percent
 
-Checked: 2026-12-24. Region: NA/EU. Patch: client 3554.
+Checked: 2026-12-29. Region: NA/EU. Patch: client 3561.
 
 Which passives of each class and spec change what a skill does in percent:
 critical hit rate and damage, back, down, air and all special attack damage,
@@ -8,7 +8,7 @@ attack speed and casting speed. AP and the monster's DP are left out: they chang
 the damage, not the percent (owner, 2026-12-24). Findings, not decisions: how they
 count is in
 [decision 0060](../../../specs/decisions/0060-class-passives-in-a-combo.md)
-(`proposed`).
+(`accepted`).
 
 Data for all 58 specs: [`class-passives.json`](class-passives.json), `computed` by
 [`game_files_passives.py`](../../../scripts/research/game_files_passives.py)
@@ -17,6 +17,9 @@ passives in the `skill-tooltips.json` files (S04, [`sources.md`](../sources.md))
 No value here was measured in the game.
 
 ## Always on
+
+**Every class and spec:** all special attack damage +1%, from Unyielding Might (4856).
+The list of a spec has it last, and the tables below leave it out.
 
 | Class | Awakening | Succession | From |
 |---|---|---|---|
@@ -66,7 +69,7 @@ The skills are in the data, `by`.
 | Awakening Striker | Critical rate +30%, 10 s | Bloody Fang (2546) | which skills use up Martial Spirits is not in our data |
 | Witch, Wizard | Critical rate +2% | Burning Pulse (4936), Luminous Touch (4938) | two of four such passives, one for each element: which one a player has is not known |
 
-## None
+## Only Unyielding Might
 
 Archer, Corsair, Dark Knight, Deadeye, Drakania, Maegu, Ranger, Scholar, Shai,
 Sorceress, Tamer, Woosa, Awakening Berserker and Awakening Nova.
@@ -86,6 +89,8 @@ Sorceress, Tamer, Woosa, Awakening Berserker and Awakening Nova.
   replacement each would give +1%.
 - The last rank can hide it: Mind Training XXI and Mountain Aura XXI have neither
   speed nor critical rate, their first 20 ranks do.
+- Unyielding Might is not found that way: the script names it (`EVERY_CLASS`) and
+  adds it to each spec.
 - Pilgrim of the Sands gives speed on 14 of its 20 ranks: +7%, not +10%.
 - The skills that set off a passive are those its tooltip names, found by name
   without rank, Prime or Absolute; for Overdrive and Unsa's Heir also those that

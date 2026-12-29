@@ -4,7 +4,8 @@ attack damage, attack speed and casting speed. AP and monster DP are left out
 (owner, 2026-12-24).
 
 Used for docs/research/damage/class-passives.md. Which skills are passives, and
-their ranks, comes from docs/research/<class-spec>/skill-tooltips.json; what
+their ranks, comes from docs/research/<class-spec>/skill-tooltips.json, but for
+those every class has (EVERY_CLASS); what
 each rank gives comes from the game's tables, since the tooltip of the last
 rank shows only what that rank adds. Ranks add up (owner, 2026-12-24). The
 skills that set off a passive are named in its tooltip (BY, below) or call it
@@ -25,7 +26,7 @@ from pathlib import Path
 
 RESEARCH = Path(__file__).resolve().parents[2] / 'docs/research'
 OUT = RESEARCH / 'damage/class-passives.json'
-HEAD = {'checked': '2026-12-24', 'region': 'NA/EU', 'patch': 'client 3554'}
+HEAD = {'checked': '2026-12-29', 'region': 'NA/EU', 'patch': 'client 3561'}
 # Kinds of buff type 93 (docs/research/game-files/effects.md, "What a buff type gives").
 SPECIAL = {0: 'special_damage', 1: 'back_damage', 2: 'down_damage', 3: 'air_damage', 4: 'crit_damage'}
 
@@ -93,6 +94,8 @@ NOT_COUNTED = {
 REPLACED = {('guardian-succession', 5053), ('mystic-succession', 2622)}
 SAME_AS = {4982, 4984}  # Wizard's older numbers of 4936 and 4938
 CORES = {6025, 6036}  # a buff of Black Spirit's Rage in the files, not in the tooltip
+# Passives of every class, which no skill-tooltips.json has: number and name. Put after the others of each spec.
+EVERY_CLASS = {4856: 'Unyielding Might'}
 # Ranks that skill-tooltips.json joins by name, but that are another, active skill.
 NOT_A_RANK = {5153}
 
@@ -173,6 +176,9 @@ def rows(tables):
                     why = {'counted': False, 'note': 'which skills set it off is not known'}
                 found.append({**row, **levels[-1], 'always': False, **({'levels': levels} if number in STACKS else {}),
                               **({'when': WHEN[number]} if number in WHEN else {}), **({'by': by} if by else {}), **why})
+        for number, name in EVERY_CLASS.items():
+            always, _ = gives([number], tables)
+            found.append({'skill': number, 'name': name, 'ranks': 1, 'gives': always, 'always': True})
     return specs
 
 

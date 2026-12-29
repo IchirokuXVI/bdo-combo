@@ -15,7 +15,8 @@ import { methodOptions } from './comboFigures.ts'
 import { buffAdds, scoreCombo, sourceData, type MethodOptions } from './dpsMethod.ts'
 import { gameSource } from './gameMethod.ts'
 import type { GameSkillsFile } from './gameSkills.ts'
-import { defaultParameters, type SkillAddOn } from './parameters.ts'
+import { examplePlayer } from './examplePlayer.ts'
+import type { SkillAddOn } from './parameters.ts'
 
 const data = (json: unknown, folder: string) =>
   sourceData(gameSource(json as GameSkillsFile), folder)
@@ -266,10 +267,10 @@ describe('what a buff counts for (decision 0070)', () => {
 
   it('counts all special attack damage of a skill in critical and back attacks', () => {
     // Dosa Awakening: Winged Kick (8777) gives +2% for 10 s. Fire: Blaze IV
-    // (8789) always hits critically (+50% and 63%). The typical stats: critical
+    // (8789) always hits critically (+50% and 63%). The example player: critical
     // damage 279.5%, 75% of the hits from behind at +27%.
     //   (2.815 / 2.795) x (1 + 0.75 x 0.79) / (1 + 0.75 x 0.77) = 1.016732
-    const options = methodOptions(defaultParameters(), { folder: 'dosa-awakening', skills: {} })
+    const options = methodOptions(examplePlayer('dosa-awakening'), { folder: 'dosa-awakening', skills: {} })
     const result = scoreCombo(own('8777 8789'), data(dosaFile, 'dosa-awakening'), options)
     expect(result.steps[1].gain).toBeCloseTo(0.016732, 6)
   })

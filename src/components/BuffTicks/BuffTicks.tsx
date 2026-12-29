@@ -10,7 +10,7 @@ export type BuffTick = {
   /** What it gives, such as "AP +30, Critical hit damage +5%". */
   gives: string
   ticked: boolean
-  /** What it adds to the damage per second, such as "+16.5%". Left out: nothing is shown. */
+  /** What it adds to the damage per second, such as "+16.5%", or "In yours". Left out: nothing is shown. */
   adds?: string
 }
 
@@ -32,7 +32,7 @@ export type BuffTicksProps = {
   /** A line under the groups, such as why a consumable's levels change nothing. */
   note?: string
   /**
-   * The page's heading, such as an `h2` "Equipment and buffs (10 on)".
+   * The page's heading, such as an `h2` "Equipment and buffs (17 on)".
    * "Untick all" is at the end of its line. With none the button is alone
    * on its line.
    */
@@ -46,7 +46,7 @@ export type BuffTickRowProps = {
   /** A second line in quiet text. */
   gives?: string
   ticked: boolean
-  /** The figure at the end of the row. "+0.0%" is in quiet text. */
+  /** The figure at the end of the row. "+0.0%" and words, such as "In yours", are in quiet text. */
   adds?: string
   onTick: (ticked: boolean) => void
 }
@@ -85,7 +85,7 @@ export function BuffTickRow({ label, gives, ticked, adds, onTick }: BuffTickRowP
       {adds !== undefined && (
         <span
           id={`${id}adds`}
-          className={Number.parseFloat(adds) === 0 ? `${styles.adds} ${styles.nothing}` : styles.adds}
+          className={Math.abs(Number.parseFloat(adds)) > 0 ? styles.adds : `${styles.adds} ${styles.nothing}`}
         >
           {adds}
         </span>
@@ -95,8 +95,8 @@ export function BuffTickRow({ label, gives, ticked, adds, onTick }: BuffTickRowP
 }
 
 /**
- * The tick groups of "Equipment and buffs" in the Parameters tab (mocks 98
- * and 103): each group with its title and rule, each tick with what it gives
+ * The tick groups of "Equipment and buffs" in the Parameters tab (mocks 183
+ * to 185): each group with its title and rule, each tick with what it gives
  * and what it adds to the damage per second, then "Untick all" and a note.
  * It only reports a tick: taking the other tick of a "One at a time" group
  * away is the page's work. Use `TickRows` for ticks with a name only.

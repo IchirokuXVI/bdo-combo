@@ -128,14 +128,14 @@ function released(steps) {
 }
 
 try {
-  const [builder, gameMethod, gameSkills, parameters, research] = await Promise.all(
-    ['comboBuilder', 'gameMethod', 'gameSkills', 'parameters', 'researchData'].map(load),
+  const [builder, gameMethod, gameSkills, player, research] = await Promise.all(
+    ['comboBuilder', 'gameMethod', 'gameSkills', 'examplePlayer', 'researchData'].map(load),
   )
   const of = { class: 'Kunoichi', spec: 'Succession' }
   await gameSkills.loadGameSkills(of)
   const source = research.sourceFor(of.class, of.spec)
   const game = gameSkills.loadedGameSkills(of)
-  const kept = parameters.defaultParameters()
+  const kept = player.examplePlayer('kunoichi-succession')
   const scored = { folder: 'kunoichi-succession', skills: source.file.skills }
   const today = gameMethod.methodDataOf({ ...source, ...of, game })
   const ruled = gameMethod.methodDataOf({ ...source, ...of, game: withReleases(game) })
