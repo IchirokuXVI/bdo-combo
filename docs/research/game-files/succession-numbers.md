@@ -4,7 +4,7 @@ Checked: 2026-12-29. Region: NA/EU. Client 3561, on `main` at `0fc1dc0`. Nothing
 
 The app lists a class's skills from [`skill-classes.json`](../skill-classes.json) and can use one only when the
 `game-skills.json` of the spec has that number. In Succession it often lists another number of the same skill, so the builder and the generator
-cannot use the skill. The rule proposed for it: [decision 0089](../../../specs/decisions/0089-one-number-for-a-succession-skill.md).
+cannot use the skill. The rule for it: [decision 0089](../../../specs/decisions/0089-one-number-for-a-succession-skill.md).
 
 Every list and table here is `computed` by [`skill_versions_check.py`](../../../scripts/research/skill_versions_check.py): the app's list
 (`classSkills`, then `withoutIgnored`) against the skills of each Succession `game-skills.json`. "Usable" means with damage and a start.

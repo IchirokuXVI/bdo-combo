@@ -1,8 +1,8 @@
 # 0089: One number for a skill that has a Succession version
 
-Status: proposed
+Status: accepted
 Date: 2026-12-29
-Decided by: nobody yet; proposed by the agent
+Decided by: project owner, in chat on 2026-12-29; written by the agent
 
 ## Context
 
