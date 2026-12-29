@@ -43,9 +43,10 @@ test('Checks says what a skill does less, and why', () => {
   expect(weak.said('Lower damage')).toEqual([
     'Step 3, Prime: Wheel of Wrath does 13,472%, not 29,020%: Spirit is not up.',
   ])
+  // 2 hits of 3 fragments, then in a row 2 of 6.
   const shards = built({ class: 'Mystic', spec: 'Succession' }, mysticFile, '5403 5384 5404')
   expect(shards.said('Lower damage')).toEqual([
-    'Step 3, Prime: Roaring Tiger does its normal damage: 2 of 3 Martial Spirit Shards.',
+    'Step 3, Prime: Roaring Tiger does its normal damage: 18 of 30 Martial Spirit fragments.',
   ])
   // class-mechanics.md, "Musa Succession": Blooming does 42% on cooldown.
   const again = built({ class: 'Musa', spec: 'Succession' }, musaFile, '4756 4758 4756 4758')

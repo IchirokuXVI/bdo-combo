@@ -282,7 +282,8 @@ describe('a counter', () => {
   })
 
   // class-mechanics.md, "Mystic Succession", Check: the loop of a player has four strong spenders.
-  it('needs three fillers from nothing and two after a skill that used it up, and a wait ends it', () => {
+  // 30 fragments make it strong. S219, a player: two skills fill them after a spender, not from nothing.
+  it('fills by the fragments of each hit, more in a row, and a wait ends the row and not the fragments', () => {
     const mystic = dataOf(mysticFile, 'mystic-succession')
     const plain = { ...mystic, source: { ...mystic.source, states: () => undefined } }
     const damageOf = (seq: string, kind: 'combo' | 'loop', data = mystic) =>
@@ -290,15 +291,17 @@ describe('a counter', () => {
         ({ damage }) => damage!,
       )
     // With nothing built up each does its lower damage.
-    const loop = '~5403 5394 5404 2787 5384 5408 5402 5394 5404 5390 5398 5406'
+    const loop = '~5403 5394:6 5404 2787 5384 5408 5402 5394 5404 5390 5398 5406'
     const [counted, lower] = [damageOf(loop, 'loop'), damageOf(loop, 'loop', plain)]
     expect([2, 5, 8, 11].map((n) => counted[n] / lower[n])).toEqual(
       [13556 / 6259, 17137 / 6552, 13556 / 6259, 14081 / 6226].map((share) => expect.closeTo(share, 6)),
     )
     const share = (seq: string) => damageOf(seq, 'combo').at(-1)! / damageOf(seq, 'combo', plain).at(-1)!
-    expect(share('5384 5387 5404')).toBeCloseTo(1, 6)
-    expect(share('5384 5387 5390 5404')).toBeCloseTo(13556 / 6259, 6)
-    expect(share('5384 5387 5390 5404 5398 5408')).toBeCloseTo(1, 6)
-    expect(share('5384 5387 5390 ~5384 5404')).toBeCloseTo(1, 6)
+    // Hurricane Kick has 4 hits of 3, in a row of 6; Tornado Kick 2 hits of the same.
+    const strong = 13556 / 6259
+    expect(share('2787 5384 5404')).toBeCloseTo(1, 6) // 12 + 12
+    expect(share('5406 2787 5384 5404')).toBeCloseTo(strong, 6) // 24 + 12
+    expect(share('5403 5384 ~5403 5404')).toBeCloseTo(1, 6) // 6 + 12, a wait, 6; in a row 12
+    expect(share('5406 2787 5384 5403 ~5384 5404')).toBeCloseTo(strong, 6) // full before the wait
   })
 })

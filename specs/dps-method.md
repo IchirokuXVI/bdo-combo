@@ -590,7 +590,7 @@ Worked example, Tamer Awakening, 1921 Allround Spinner: 6 × 5309 = 31 854, and
 | the next pass of a loop | carries what is up, with the time that is left. A skill that does as much on cooldown never holds the pass up |
 | the first step | nothing is up, but what has a `start` |
 
-A skill in `costs` with `needed`: with less of the state than its amount it cannot come out, and the combo breaks there. Without `needed` it takes what there is.
+A skill in `costs` with `needed`: with less of the state than its amount, or than `needed` when that is a number, it cannot come out, and the combo breaks there. Without `needed` it takes what there is.
 
 A state with `never_empty` ([decision 0085](decisions/0085-a-state-that-may-never-run-out.md), `proposed`):
 

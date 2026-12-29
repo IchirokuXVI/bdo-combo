@@ -409,6 +409,8 @@ export function gameSource(file: GameSkillsFile, learned: readonly string[] = []
       ...(mechanics?.added ?? []).filter(isConditional),
     ].map(({ skill }) => String(skill)),
   )
+  /** The skills of which only some starts give what the class builds up. */
+  const givesByStart = new Set((mechanics?.gives ?? []).flatMap(({ skills, starts }) => (starts ? skills.map(String) : [])))
   /**
    * A use's damage with this up. `own`: the skill's own hits as they usually are; `attacks`: which of
    * them have landed, by place, of how many; `more`: what is always added.
@@ -506,8 +508,8 @@ export function gameSource(file: GameSkillsFile, learned: readonly string[] = []
       base,
       ...(changed.has(number) && {
         under: (up) => partsWith(number, line.start, { own: strong, more, ...attacks }, up),
-        start: line.start,
       }),
+      ...((changed.has(number) || givesByStart.has(number)) && { start: line.start }),
       applies: [...new Set(applies)],
       // 0070, point 1: where the pieces do not say when the attacks land, with the use when it counts their damage.
       firstHit: byTooltip(skill)

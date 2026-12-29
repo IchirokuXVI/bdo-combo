@@ -575,8 +575,10 @@ def class_states_problems(at, kinds, skills, tooltips):
     if len(set(costing)) < len(costing):
         out.append(f'{at}: costs: a skill is there twice')
     for r in kinds.get('costs', []):
-        if set(r) - {'needed'} != {'state', 'skills', 'amount'} or r.get('needed', True) is not True or r['state'] not in states or not usable(r['skills']) or type(r['amount']) is not int or not 0 < r['amount'] <= states[r['state']].get('most', 1):
+        if set(r) - {'needed'} != {'state', 'skills', 'amount'} or r['state'] not in states or not usable(r['skills']) or type(r['amount']) is not int or not 0 <= r['amount'] <= states[r['state']].get('most', 1):
             out.append(f"{at}: costs {r.get('skills')}: needs a state of the class, skills that can be used, and amount, no more than there can be"); continue
+        if r.get('needed', True) is not True and (type(r['needed']) is not int or not r['amount'] < r['needed'] <= states[r['state']].get('most', 1)) or not r['amount'] and r.get('needed', True) is True:
+            out.append(f"{at}: costs {r['skills']}: needed is true, or more than amount and no more than there can be; amount is 0 only with such a number")
         used.add(r['state'])
     for kind in ('gives', 'versions', 'added'):
         rows = kinds.get(kind, [])
