@@ -117,10 +117,10 @@ export function useGameLayouts(
     // `loaded` changes when a class's data arrives.
     const info: ClassInfo | undefined =
       loaded >= 0
-        ? Object.assign({}, ...classes.map((name) => loadedSkillInfo(name) ?? {}))
+        ? Object.assign({}, ...classes.map((name) => loadedSkillInfo(name, character?.spec) ?? {}))
         : undefined
     return { info, table }
-  }, [classes, loaded, table])
+  }, [classes, character?.spec, loaded, table])
 
   const of: SaveClass | undefined = useMemo(
     () =>

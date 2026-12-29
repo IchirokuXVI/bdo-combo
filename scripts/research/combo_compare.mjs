@@ -9,6 +9,8 @@
 //   node scripts/research/combo_compare.mjs scan agent-awakening
 //   node scripts/research/combo_compare.mjs find agent-awakening "Wraithfire" "To the Gallows"
 //   node scripts/research/combo_compare.mjs list agent-awakening
+// `--table <file>` at the end reads the skills of a class from that file in place of skill-classes.json:
+// a trial of another list, as skill_versions_check.py writes.
 // Several specs at once: `scan all`. `~` before a number is a wait, as in combos.json.
 //
 // score: where a step breaks it tries a wait there, then leaves the step out and goes on, and
@@ -17,12 +19,15 @@
 // All with the parameters the app starts with ("Most damage", "Allow waits" off, skills with a
 // cooldown of 60 s or more left out). It uses Vite, which the app already has, and writes only
 // to a temporary folder.
-import { mkdtempSync, readdirSync, existsSync, rmSync } from 'node:fs'
+import { mkdtempSync, readdirSync, readFileSync, existsSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { createServer } from 'vite'
 
-const [mode, folderAsked, ...rest] = process.argv.slice(2)
+const asked = process.argv.slice(2)
+const tableAt = asked.indexOf('--table')
+const [, tableFile] = tableAt < 0 ? [] : asked.splice(tableAt, 2)
+const [mode, folderAsked, ...rest] = asked
 if (!['score', 'generate', 'scan', 'find', 'list'].includes(mode) || !folderAsked) {
   console.error('Usage: combo_compare.mjs score|generate|scan|find|list <class-spec>|all [...]')
   process.exit(1)
@@ -52,7 +57,7 @@ try {
       ['comboBuilder', 'comboFigures', 'comboSearch', 'gameMethod', 'gameSkills', 'parameters', 'researchData', 'skillVersions']
         .map((name) => load(`${name}.ts`)),
     )
-  const table = await versions.loadSkillTable()
+  const table = tableFile ? JSON.parse(readFileSync(tableFile, 'utf8')) : await versions.loadSkillTable()
   const kept = parameters.defaultParameters()
 
   for (const folder of folders) {

@@ -43,7 +43,7 @@ was tested with footage of Ninja and Kunoichi only. For Ranger Awakening, 29 of
 | [Sorceress Succession](sorceress-succession.md) | 55 | 39 | 39 | 39 | 1553 | 54 |
 | [Warrior Awakening](warrior-awakening.md) | 77 | 54 | 52 | 54 | 2325 | 59 |
 | [Shai Talent](shai-talent.md) | 49 | 21 | 21 | 21 | 555 | 0 |
-| [Nova Succession](nova-succession.md) | 58 | 36 | 36 | 36 | 2795 | 82 |
+| [Nova Succession](nova-succession.md) | 50 | 30 | 30 | 30 | 2020 | 70 |
 | [Deadeye Ascension](deadeye-ascension.md) | 47 | 34 | 30 | 34 | 2171 | 280 |
 | [Wizard Awakening](wizard-awakening.md) | 66 | 39 | 39 | 38 | 839 | 59 |
 | [Striker Awakening](striker-awakening.md) | 75 | 61 | 61 | 61 | 4070 | 239 |
@@ -58,8 +58,8 @@ was tested with footage of Ninja and Kunoichi only. For Ranger Awakening, 29 of
 | [Valkyrie Awakening](valkyrie-awakening.md) | 76 | 54 | 54 | 54 | 2327 | 60 |
 | [Archer Ascension](archer-ascension.md) | 64 | 50 | 50 | 49 | 3468 | 41 |
 | [Warrior Succession](warrior-succession.md) | 59 | 41 | 40 | 41 | 2063 | 66 |
-| [Striker Succession](striker-succession.md) | 62 | 47 | 47 | 47 | 2809 | 205 |
-| [Mystic Succession](mystic-succession.md) | 62 | 49 | 48 | 49 | 3420 | 118 |
+| [Striker Succession](striker-succession.md) | 59 | 45 | 45 | 45 | 2656 | 202 |
+| [Mystic Succession](mystic-succession.md) | 59 | 47 | 46 | 47 | 3254 | 118 |
 | [Maehwa Awakening](maehwa-awakening.md) | 74 | 54 | 54 | 53 | 1938 | 90 |
 | [Corsair Awakening](corsair-awakening.md) | 66 | 51 | 51 | 51 | 3106 | 71 |
 | [Sage Succession](sage-succession.md) | 42 | 29 | 29 | 29 | 1086 | 86 |

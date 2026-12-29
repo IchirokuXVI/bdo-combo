@@ -30,7 +30,9 @@ How it decides:
       1. its own number;
       2. a lower rank of it (top), lowest number first;
       3. the skills in its base, each followed by its lower ranks;
-      4. its note_no in combos.json.
+      4. its note_no in combos.json;
+      5. for a Prime that the Witch and the Wizard have under a number each,
+         his (`twins` of skill-versions.json).
     When one step finds several planner numbers of one tier, the first is
     taken. When it finds two tiers, the skill is not settled: it is left
     out and printed, never guessed, unless SETTLED names its planner
@@ -150,10 +152,13 @@ def built():
     def with_lower(no):
         return [no] + sorted(lower.get(no, []))
 
-    def steps(no, note_no):
+    # The Witch's own number of a Prime she shares with the Wizard -> his, under which the planner has it (decision 0089).
+    twins = {name: {own: int(no) for no, own in rows.items()} for name, rows in _load('skill-versions.json')['twins'].items()}
+
+    def steps(no, note_no, twin):
         ranks = with_lower(no)
         bases = [x for base in by_no.get(no, {}).get('base', []) for x in with_lower(base)]
-        return [ranks[:1], ranks[1:], bases, [note_no] if note_no else []]
+        return [ranks[:1], ranks[1:], bases, [note_no] if note_no else [], [twin] if twin else []]
 
     classes, no_tier, unsettled = {}, {}, []
     for name in file['classes']:
@@ -170,7 +175,7 @@ def built():
                         listed[s['no']] = s.get('note_no')
             found, none = {}, []
             for no, note_no in listed.items():
-                hits = next((h for h in ([x for x in step if x in tier] for step in steps(no, note_no)) if h), None)
+                hits = next((h for h in ([x for x in step if x in tier] for step in steps(no, note_no, twins.get(name, {}).get(no))) if h), None)
                 if hits is None:
                     if no in by_no and is_prime(by_no[no]):
                         none.append({'no': no, 'name': by_no[no]['name']})

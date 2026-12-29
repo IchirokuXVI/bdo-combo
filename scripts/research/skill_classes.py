@@ -53,6 +53,11 @@ skills a class and spec has"):
                 Moonlight" is the base of "Absolute: Black Moonlight").
                 Left out when none is found: the version is then a skill
                 of its own. The counts per class are printed.
+    Names say too much and too little: docs/research/skill-versions.json
+    (skill_versions_check.py, from the game's skill table) then corrects
+    the two, and the classes (decision 0089): a "Succession: ..." number
+    that the base points to gets the base as its `top`; `base` holds only
+    the skill a version asks for; the Witch has her own four Primes.
 
 Run, from any folder (standard library only):
     python scripts/research/skill_classes.py
@@ -79,6 +84,8 @@ Run, from any folder (standard library only):
                   gameVariable.xml). Only the skills in SkillCoolTimeSlot,
                   QuickSlotSkillData, SkillCommandLock and
                   BlackSpiritSkillBlock count, never SkillCoolTimeMemo.
+--by-name         leave out the corrections of skill-versions.json: what
+                  skill_versions_check.py --table reads
 --no-write        do not write the table
 """
 import argparse
@@ -92,6 +99,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CLASSES_MD = os.path.join(ROOT, 'docs', 'research', 'classes.md')
 DEFAULT_LISTS = os.path.join(ROOT, '.cache', 'codex-skill-lists')
+SKILL_VERSIONS = os.path.join(ROOT, 'docs', 'research', 'skill-versions.json')
 DEFAULT_OUT = os.path.join(ROOT, 'docs', 'research', 'skill-classes.json')
 GAME_FILES = os.path.join(ROOT, 'docs', 'research', 'game-files')
 COMMON_ICON = '/00_common/'
@@ -201,6 +209,21 @@ def versions(kept, last=frozenset(), later=()):
             for cls in kept[n]['classes']:
                 unmatched.setdefault(cls, []).append(n)
     return top, base, unmatched
+
+
+def correct(kept, top, base):
+    """The corrections of skill-versions.json, put into the skills, `top` and `base`."""
+    with open(SKILL_VERSIONS, encoding='utf-8') as fh:
+        data = json.load(fh)
+    forms = {int(n): v['of'] for n, v in data['versions'].items()}
+    top.update({n: forms[m] for n, m in top.items() if m in forms})
+    top.update(forms)
+    base.update({int(n): numbers for n, numbers in data['base'].items()})
+    for n in [n for n in base if n in forms or not base[n]]:
+        del base[n]
+    for cls, twins in data['twins'].items():
+        for n in twins:
+            kept[int(n)]['classes'].remove(cls)
 
 
 def classes_md():
@@ -378,6 +401,7 @@ def main():
     p.add_argument('--patch', default='')
     p.add_argument('--candidates', action='store_true')
     p.add_argument('--characters', default='')
+    p.add_argument('--by-name', action='store_true')
     p.add_argument('--no-write', action='store_true')
     args = p.parse_args()
 
@@ -427,6 +451,8 @@ def main():
             shown = ', '.join(f'{n} {kept[n]["name"]}' for n in numbers[:6])
             print(f'  {cls}: {prime} / {len(numbers) - prime}: {shown}{" ..." if len(numbers) > 6 else ""}')
 
+    if not args.by_name:
+        correct(kept, top, base)
     if not args.no_write:
         lines = []
         for n in sorted(kept):
@@ -451,7 +477,7 @@ def main():
         body = json.dumps(head, ensure_ascii=False, indent=1)[:-2]
         with open(args.out, 'w', encoding='utf-8', newline='\n') as fh:
             fh.write(body + ',\n "skills": [\n' + ',\n'.join(lines) + '\n ]\n}\n')
-        print('wrote ' + os.path.relpath(args.out, ROOT))
+        print('wrote ' + args.out)
 
     if args.candidates:
         per_class = candidates(skills, specs, pages)

@@ -14,6 +14,7 @@ Every file states the date, region and patch it was checked against.
 | [classes.md](classes.md) | Every class of the game, from the official site, for the app's Class field | 2026-12-18 |
 | [skill-classes.md](skill-classes.md) | Which classes each skill number belongs to and whether it is Succession or Awakening, from the BDO Codex class lists: how it was read, counts, gaps | 2026-12-20 |
 | [skill-classes.json](skill-classes.json) | Data: every skill number that is not of every class, with its classes and spec. Shape: `specs/research-data-files.md` | 2026-12-20 |
+| [skill-versions.json](skill-versions.json) | Data: which numbers are one skill, from the game's skill table, put over what the names say. Shape: `specs/research-data-files.md` | 2026-12-29 |
 | [class-data-review.md](class-data-review.md) | What the app lacks for each class and spec next to Succession Ninja, what BDO Codex gives for it, and the order the classes are built in | 2026-12-22 |
 | `<class-spec>/skill-tooltips.json` | Data: what the tooltip of each skill of one class and spec says (name, icon, cooldown, input, damage lines, effects, protections), from the BDO Codex skill pages. One file for each class and spec read so far; the list is in class-data-review.md. Shape: `specs/research-data-files.md` | 2026-12-21 |
 | [game-files/access.md](game-files/access.md) | How the game's installed files are opened, which hold skill data, and what is read right so far | 2026-12-23 |
@@ -21,6 +22,7 @@ Every file states the date, region and patch it was checked against.
 | [game-files/cancels.md](game-files/cancels.md) | How the files say which skill can cut which, with a table for Succession Ninja | 2026-12-23 |
 | [game-files/effects.md](game-files/effects.md) | Where damage, effects, buffs, costs, cooldowns and keys are stored, checked on all 98 Ninja skills | 2026-12-23 |
 | [game-files/fixed-damage.md](game-files/fixed-damage.md) | Skills that counted 0, too little or too much damage: the causes, what each fix changed in the best combos, what is still open and what to record | 2026-12-26 |
+| [game-files/succession-numbers.md](game-files/succession-numbers.md) | Skills the app lists in Succession by a number with no data, or not at all: every pair, whether it is the same skill, the effect on the generator, and the damage of Flow: Bombardment | 2026-12-29 |
 | [game-files/to-test.md](game-files/to-test.md) | Skills whose damage only a scarecrow test can settle, those left as they are with a known error, and the "Auto-activated" skills | 2026-12-26 |
 | [game-files/check-ninja.md](game-files/check-ninja.md) | Times from the files against footage of Succession Ninja: the owner's recordings pass the limit (48 of 53), two videos do not | 2026-12-23 |
 | [game-files/kunoichi.md](game-files/kunoichi.md) | Kunoichi, both specs, from the game's files: skills, times, hits, coverage, the comparison with our other research and with footage, what to record. Data: `kunoichi.json`, `ninja.json` beside it | 2026-12-23 |

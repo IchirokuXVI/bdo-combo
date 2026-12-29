@@ -1,7 +1,7 @@
 # App screens
 
 Status: accepted
-Last updated: 2026-12-26
+Last updated: 2026-12-29
 
 What each screen holds. The rules come from decisions
 [0010](decisions/0010-local-app-with-shipped-content.md) to
@@ -557,6 +557,16 @@ exists, at its highest rank
 | Succession | Prime (`Prime:` or `Succession:`), else Absolute, else base | not listed |
 | Awakening | Absolute, else base. Never Prime | the highest rank |
 | Ascension, Talent | as Awakening | none exist |
+
+Which skill a version belongs to is in the table (`top`, `base`), from the game's files
+([decision 0089](decisions/0089-one-number-for-a-succession-skill.md)):
+
+| A skill | Its row |
+|---|---|
+| with a "Succession: ..." version that starts nothing itself | the number and the name of the base, for every spec: 2490 Flow: Savage Fang, never 5368. In Succession its tooltip is that of 5368 |
+| whose name only ends like that of an Absolute or a Prime | a row of its own: Ultimate: Whirlwind Cut (1520) beside Prime: Whirlwind Cut (4185) |
+| with a passive of its name | both have a row: Wrath of Vedir (2758) and Succession: Wrath of Vedir (4780) |
+| that the Witch and the Wizard have under a number each | the class's own: Prime: Voltaic Pulse is 4964 for the Witch, 4963 for the Wizard |
 
 Skills whose name starts with `Black Spirit:` are left out. A Prime with no
 base is a skill of its own, for Succession only. A version whose base is an Awakening skill

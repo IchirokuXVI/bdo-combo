@@ -56,7 +56,7 @@ const isRecord = (value: unknown): value is Record<string, unknown> =>
 
 /** Ids of strings and skills; a skill kept by its code, as Succession Ninja's were, by its number. */
 const readIds = (value: unknown): string[] =>
-  Array.isArray(value) ? value.filter((id) => typeof id === 'string').map(skillNumber) : []
+  Array.isArray(value) ? value.filter((id) => typeof id === 'string').map((id) => skillNumber(id)) : []
 
 function readExclusions(value: Record<string, unknown>): Exclusions {
   const { byCooldown, seconds, added, removed } = value
