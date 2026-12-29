@@ -365,8 +365,9 @@ Succession Ninja is in "Succession Ninja", below. What the
 build chose where the decisions are silent is
 [decision 0061](decisions/0061-what-the-build-of-parameters-chose.md)
 (`proposed`). [Decision 0084](decisions/0084-gear-as-ticks.md) (accepted
-2026-12-28) changes the defaults and what a typed stat has in it. It is not built
-yet: this section and its examples are what the code does today.
+2026-12-28) changes the defaults and what a typed stat has in it. Only its point 7 is
+built, inside: the stats the method is given have the class's always-on passives and
+all special attack damage in them. The rest is not: this section and its examples are what the code does today.
 
 | Topic | Rule |
 |---|---|

@@ -11,6 +11,7 @@ import {
   type SourceEffect,
   type Use,
 } from './dpsMethod.ts'
+import { countedPassives } from './classPassives.ts'
 import { additionsOf, CLASS_MECHANICS, countsWhenLearned, landedOf, leftOutOf, strengthOf, withLearned, type ClassMechanics } from './classMechanics.ts'
 import { conditionalOf, holdsWith, isConditional, ON_COOLDOWN, statesOf, versionOf } from './classStates.ts'
 import { givesText } from './format.ts'
@@ -258,8 +259,7 @@ export function gameSource(file: GameSkillsFile, learned: readonly string[] = []
   const mechanics = withLearned(CLASS_MECHANICS[folder], learned)
   // 0060, point 6: the class's always-on attack and casting speed adds to
   // the 20% of the level, for every time of this source.
-  const passives = passivesOf(folder)
-  const attackSpeed = exact(GAME_ATTACK_SPEED + passives.passives)
+  const attackSpeed = exact(GAME_ATTACK_SPEED + (countedPassives(folder).always.attack_speed ?? 0))
   // Black Spirit's Rage comes from buffs.json, never from a skill's own list.
   const rage = String(BUFFS.rage.skill)
 
@@ -570,7 +570,7 @@ export function gameSource(file: GameSkillsFile, learned: readonly string[] = []
 
   return {
     attackSpeed,
-    ...passives,
+    ...passivesOf(folder),
     estimated: true,
     effects: (numbers) => {
       const found = new Map<string, SourceEffect>()

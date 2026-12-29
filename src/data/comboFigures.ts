@@ -19,8 +19,9 @@ import { wholeNumber } from './format.ts'
 import {
   addOnRows,
   alwaysOnAddOns,
+  apAndMonster,
+  gaveApAndMonster,
   skillAddOns,
-  statRows,
   statsOf,
   stepNames,
   TYPICAL_ZONE,
@@ -60,7 +61,7 @@ export function methodOptions(
 ): MethodOptions {
   return {
     ...extra,
-    stats: statsOf(parameters),
+    stats: statsOf(parameters, of.folder),
     rage: usesRage(parameters, of.folder),
     classBuff: usesClassBuff(parameters, of.folder),
     alwaysOnAddOns: alwaysOnAddOns(parameters),
@@ -174,7 +175,7 @@ export function scoreWith(
   const options = { ...typed, usedAttackSpeed: used }
   const own = scoreCombo(combo, data, options)
   const speeds = speedsOf(combo, data, options)
-  const damage = statRows(parameters, { folder: of.folder, classAttackSpeed: 0 }).gaveApAndMonster
+  const damage = gaveApAndMonster(parameters)
   let made: Omit<ScoredCombo, 'data'>
   if (!speeds) {
     made = { result: own, used, speed: used, fit: 'none', damage }
@@ -230,7 +231,7 @@ export function shortSpeedsText(speeds: ScoredCombo['speeds']): string | undefin
  * or with a custom DP "Monster with 1,900 DP, 2,213 AP".
  */
 export function monsterLine(parameters: Parameters): string {
-  const { ap, monster } = statsOf(parameters)
+  const { ap, monster } = apAndMonster(parameters)
   // A custom DP has no cap (0058, point 3); with nothing chosen the typical zone is used.
   const place =
     monster.cap === undefined

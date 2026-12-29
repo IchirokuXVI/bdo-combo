@@ -15,7 +15,7 @@ import {
   UNITS,
   type ParameterZone,
 } from './parameterTicks.ts'
-import { withOneSpeed } from './classPassives.ts'
+import { countedPassives, withOneSpeed } from './classPassives.ts'
 import { BUFFS, type Gives } from './skillData.ts'
 import type { Skills } from './skillNumbers.ts'
 
@@ -84,24 +84,24 @@ export type Monster = {
 
 /**
  * What the method uses, as shares (`0.63` is 63%): typed, or typical, plus
- * the level and the ticks. Not in it, because the method adds them itself
- * and counts them as buffs: the class's own attack speed passives, Black
- * Spirit's Rage, the class buff, and the add-ons, always-on ones too.
+ * the class's always-on passives, the level and the ticks. As in the game's
+ * stats window, all special attack damage is in the critical, back, down and
+ * air damage (0084, point 7). Not in it, because the method adds them itself
+ * and counts them as buffs: Black Spirit's Rage, the class buff, and the
+ * add-ons, always-on ones too.
  */
 export type Stats = {
   /** Total AP against monsters, consumables in it; the extra AP of a draught against the monster's type too. */
   ap: number
   critRate: number
-  /** `2.605` is 260.5%. Without `specialDamage`, which the method adds (0053, point 1). */
+  /** `2.795` is 279.5%. */
   critDamage: number
-  /** The level and the ticks: `0.27` is 27%. */
+  /** The class's passives, the level and the ticks: `0.4` is 40%. */
   attackSpeed: number
-  /** Own back, down and air attack damage, each without `specialDamage`. */
+  /** Own back, down and air attack damage. */
   backDamage: number
   downDamage: number
   airDamage: number
-  /** All special attack damage: counts in critical damage and in back, down and air damage. */
-  specialDamage: number
   /** The share of hits from behind, on a downed and on an airborne monster; together at most 1. */
   backShare: number
   downShare: number
@@ -311,25 +311,48 @@ export function monsterOf(parameters: Parameters): Monster {
   return { reduction, cap, over_cap }
 }
 
-/** What the method uses: typed, or typical, plus the level and the ticks (0058, point 2). */
-export function statsOf(parameters: Parameters): Stats {
+/** The total AP, with what is ticked, and the monster: the two stats no class changes. */
+export function apAndMonster(parameters: Parameters): Pick<Stats, 'ap' | 'monster'> {
+  const { ap } = count(parameters)
+  return { ap: ap.yours + ap.added, monster: monsterOf(parameters) }
+}
+
+/**
+ * What the method uses for a class and spec folder: typed, or typical, plus
+ * the class's always-on passives (0060, point 6), the level and the ticks
+ * (0058, point 2).
+ */
+export function statsOf(parameters: Parameters, folder: string): Stats {
   const counted = count(parameters)
-  const used = (stat: keyof TypedStats) => (counted[stat].yours + counted[stat].added) / UNITS
+  const { always } = countedPassives(folder)
+  const passive = (key: string) => toUnits(always[key] ?? 0)
+  const units = (stat: keyof TypedStats) => counted[stat].yours + counted[stat].added
+  // 0053, point 1: critical damage has all special attack damage in it too.
+  const special = units('specialDamage') + passive('special_damage')
   const hits = shares(counted)
   return {
-    ap: counted.ap.yours + counted.ap.added,
-    critRate: used('critRate'),
-    critDamage: used('critDamage'),
-    attackSpeed: used('attackSpeed'),
-    backDamage: used('backDamage'),
-    downDamage: used('downDamage'),
-    airDamage: used('airDamage'),
-    specialDamage: used('specialDamage'),
+    ...apAndMonster(parameters),
+    critRate: (units('critRate') + passive('crit_rate')) / UNITS,
+    critDamage: (units('critDamage') + passive('crit_damage') + special) / UNITS,
+    attackSpeed: (units('attackSpeed') + passive('attack_speed')) / UNITS,
+    backDamage: (units('backDamage') + passive('back_damage') + special) / UNITS,
+    downDamage: (units('downDamage') + passive('down_damage') + special) / UNITS,
+    airDamage: (units('airDamage') + passive('air_damage') + special) / UNITS,
     backShare: hits.backShare / UNITS,
     downShare: hits.downShare / UNITS,
     airShare: hits.airShare / UNITS,
-    monster: monsterOf(parameters),
   }
+}
+
+/** Whether the user gave both the AP and the monster: damage is shown only then (0058, point 11). */
+export const gaveApAndMonster = (parameters: Parameters): boolean =>
+  typedNumber(parameters.typed.ap) !== undefined &&
+  (zoneOf(parameters) !== undefined || customDp(parameters) !== undefined)
+
+/** "Check your AP.": the typed AP, when it is under 700 (0058, point 1). */
+export function lowAp(parameters: Parameters): number | undefined {
+  const ap = typedNumber(parameters.typed.ap)
+  return ap !== undefined && ap < LOW_AP ? ap : undefined
 }
 
 /** Whether Black Spirit's Rage counts: it is ticked, and the class has it (0058, point 13). */
@@ -415,10 +438,6 @@ export type StatRow = {
 export type StatRows = {
   /** In the order of screen 98; the three shares of hits last, with nothing added. */
   rows: readonly StatRow[]
-  /** Whether the user gave both the AP and the monster: damage is shown only then (0058, point 11). */
-  gaveApAndMonster: boolean
-  /** "Check your AP.": a typed AP under 700 (0058, point 1). */
-  checkAp: boolean
 }
 
 /**
@@ -452,12 +471,5 @@ export function statRows(
     const all = added + (stat === 'attackSpeed' ? buffs : 0)
     return { stat, yours: percent(yours), typical, added: percent(all), used: percent(yours + all) }
   })
-  const ap = typedNumber(parameters.typed.ap)
-  return {
-    rows,
-    gaveApAndMonster:
-      ap !== undefined &&
-      (zoneOf(parameters) !== undefined || customDp(parameters) !== undefined),
-    checkAp: ap !== undefined && ap < LOW_AP,
-  }
+  return { rows }
 }

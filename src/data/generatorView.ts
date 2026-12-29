@@ -10,7 +10,7 @@ import { listed, seconds, wholeNumber } from './format.ts'
 import type { GameChoice } from './gameSkills.ts'
 import type { EndKind, EndSetting, StartFrom } from './generatorKept.ts'
 import { damageNeeded, EXTRA, monstersOf, needsBlessing, type Monster } from './monsters.ts'
-import { statRows, typedNumber, zoneOf, type Parameters } from './parameters.ts'
+import { gaveApAndMonster, typedNumber, zoneOf, type Parameters } from './parameters.ts'
 
 /** The styles, as listed, each with what it does. */
 export const STYLES: readonly { value: Style; label: string; help: string }[] = [
@@ -74,12 +74,11 @@ export function endView(setting: EndSetting, parameters: Parameters, loop: boole
       text: usable ? `loop of at most ${shortSeconds(pass)}` : '',
     }
   }
-  const { gaveApAndMonster } = statRows(parameters, { folder: '', classAttackSpeed: 0 })
   const zone = zoneOf(parameters)
   const noAp = typedNumber(parameters.typed.ap) === undefined
   const monsters = zone ? monstersOf(zone.name) : []
   const reasons: EndView['reasons'] = {}
-  if (!gaveApAndMonster) {
+  if (!gaveApAndMonster(parameters)) {
     reasons.damage = noAp ? 'Set your AP in Parameters' : 'Set your monster in Parameters'
   }
   if (noAp) reasons.monster = 'Set your AP in Parameters'

@@ -339,6 +339,7 @@ combo is scored without the parameters: `dps_method.py` and the app's tests.
 | `zones` | `name`, `monster_type` (`edania`, `human`, `demihuman`, `kamasylvia`, `none`), `reduction`, `cap`, `over_cap`, as in `zones.json` |
 | `items` | `no` (the item's number), `name`, `group`, `gives` (as "What a buff gives", and `monster_ap`, `displayed_ap`), and when it has them `levels` (levels, not shares: `attack_speed`, `casting_speed`, `crit_rate`), `species_ap` (monster type → AP), `fixed_damage`, `pair` (what two of it give on top), `max` (how many at once), `seconds` |
 | `lightstone_sets` | `name`, `stones` (item numbers), `gives` (the set alone), `with_amplified` (the set and its amplified stones, without AP) |
+| `gear` | weapons, rings and reforge stones ([decision 0084](decisions/0084-gear-as-ticks.md)): `name`, `group` (`weapon`, `ring`, `reforge stone`), `count` (how many are worn), `gives` and `levels` of one piece, `source`. AP, accuracy and defence are left out. The app does not read it yet |
 | `addons` | `gives`, and `seconds` on a skill of tier 1, 2 and 3 |
 | `addon_tiers` | tier → skill numbers |
 | `levels` | the share that levels 0 to 5 give: `attack_speed`, `crit_rate` |

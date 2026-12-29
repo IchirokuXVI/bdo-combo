@@ -289,6 +289,7 @@ Every video, used or waiting, with its creator's channel: [`videos.md`](videos.m
 | S272 | Recording of Succession Kunoichi at Aetherion Castle, then Nymphamaré Castle, with the whole window of Marni's Combat Analyzer open | The project owner | Recorded 2026-12-27, EU | E | Not published (owner's local file, 2026-12-27 17-54-03.mp4) | HP of the monsters of both spots, and the DPS (damage/zone-monsters.md, damage/dps-from-footage.md) |
 | S273 | Screenshots of the stats windows, crystals and item tooltips of an Agent, level 62, and what the owner said of them | The project owner | 2026-12-28, EU | E | Not published (they show the chat) | Which gear gives the critical hit, special attack and level values of a character (damage/parameters.md) |
 | S274 | Adventurer's Guide, Sovereign Weapons | Pearl Abyss | Read 2026-12-28 | A | https://www.naeu.playblackdesert.com/en-US/Wiki?wikiNo=415 | Effects of the Reforge Stones and HAN Reforge Stones, and how many a weapon takes |
+| S275 | Sovereign Weapons, and Sovereign Sub-weapon (two guides) | Orbit Games | Read 2026-12-29 | D | https://orbit-games.com/en/black-desert/equipment-bdo/weapon/sovereign-weapons-bdo-guide/ and https://orbit-games.com/en/black-desert/equipment-bdo/weapon/black-desert-how-to-craft-sovereign-sub-weapon-bdo/ | The main weapon gives the same critical hit damage and speed at every enhancement level (damage/parameters.md) |
 
 ## Opened and not used
 

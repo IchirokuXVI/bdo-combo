@@ -1,15 +1,16 @@
 import { expect, test } from 'vitest'
-import { defaultParameters, statRows, statsOf, type Parameters } from './parameters.ts'
+import { apAndMonster, defaultParameters, statRows, statsOf, type Parameters } from './parameters.ts'
 
 // Decision 0058, point 7: the "Used" column with the default ticks and no stat typed.
 test('the default ticks give the stats of a first visit', () => {
   const parameters = defaultParameters()
-  expect(statsOf(parameters)).toMatchObject({
+  expect(statsOf(parameters, 'ninja-succession')).toMatchObject({
     ap: 2220,
     critRate: 0.63,
-    critDamage: 2.605,
-    specialDamage: 0.19,
-    backDamage: 0.08,
+    critDamage: 2.795,
+    backDamage: 0.27,
+    downDamage: 0.19,
+    airDamage: 0.19,
   })
   // Succession Ninja: its passives give 13%.
   const { rows } = statRows(parameters, { folder: 'ninja-succession', classAttackSpeed: 0.13 })
@@ -25,7 +26,7 @@ test('a draught against one type of monster adds its AP in zones of that type an
     ticks: ['harmony-draught-kamasylvia'],
     monster,
   })
-  expect(statsOf(draught({ zone: 'Hermesia Castle' })).ap).toBe(2013)
-  expect(statsOf(draught({ zone: 'Ash Forest' })).ap).toBe(2030)
-  expect(statsOf(draught({ dp: 1900 })).ap).toBe(2030)
+  expect(apAndMonster(draught({ zone: 'Hermesia Castle' })).ap).toBe(2013)
+  expect(apAndMonster(draught({ zone: 'Ash Forest' })).ap).toBe(2030)
+  expect(apAndMonster(draught({ dp: 1900 })).ap).toBe(2030)
 })
