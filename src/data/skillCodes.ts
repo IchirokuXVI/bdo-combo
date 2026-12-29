@@ -2,8 +2,11 @@
 // game's files know the skills by (4704), which is how the app knows every
 // skill (decision 0071). The codes stay in the research files, for people and
 // scripts to read; combos, layouts and links are turned into numbers as they
-// are read, and so is what users saved while the app still had codes.
+// are read, and so is what users saved while the app still had codes. The
+// same for the numbers the app once listed a skill by, and the game does not
+// use: 5368 Succession: Flow: Savage Fang is 2490 (decision 0089).
 import combosFile from '../../docs/research/ninja-succession/combos.json'
+import versionsFile from '../../docs/research/skill-versions.json'
 import type { ClassSpec } from './classes.ts'
 import { parseSeq, toSeq } from './seq.ts'
 import type { ClassInfo } from './skillInfo.ts'
@@ -11,26 +14,46 @@ import type { Skills } from './skillNumbers.ts'
 
 const coded = combosFile.skills as Skills
 
-/** The number of a skill code, as text; a part of a skill (`BH1`) has its skill's. Anything else as it is. */
-export function skillNumber(skill: string): string {
+const versions: Readonly<Record<string, { of: number }>> = versionsFile.versions
+/** By class: the number of another class → this class's own for the same skill (Witch: 4963 → 4964). */
+const twins: Readonly<Record<string, Readonly<Record<string, number>>>> = versionsFile.twins
+
+/**
+ * The number the app knows a skill by, as text: of a skill code, where a part of a skill (`BH1`) has its skill's, and of
+ * a number that is another one of the same skill. Anything else as it is. With no class, the numbers that depend on it stay.
+ */
+export function skillNumber(skill: string, className?: string): string {
   const entry = Object.hasOwn(coded, skill) ? coded[skill] : undefined
   const no = entry?.no ?? (entry?.of === undefined ? undefined : coded[entry.of]?.no)
-  return no === undefined ? skill : String(no)
+  const own = className === undefined ? undefined : twins[className]?.[skill]
+  return String(no ?? own ?? versions[skill]?.of ?? skill)
 }
 
 /** A `seq` with its codes as numbers: `~M EM:1` is `~4711 4723:1`. */
-export const seqInNumbers = (seq: string): string =>
-  toSeq(parseSeq(seq).map((step) => ({ ...step, skill: skillNumber(step.skill) })))
+export const seqInNumbers = (seq: string, className?: string): string =>
+  toSeq(parseSeq(seq).map((step) => ({ ...step, skill: skillNumber(step.skill, className) })))
 
-/** The keys of a map by skill, such as `inputs`, as numbers. */
-export const keysInNumbers = <T>(bySkill: Readonly<Record<string, T>>): Record<string, T> =>
-  Object.fromEntries(Object.entries(bySkill).map(([skill, value]) => [skillNumber(skill), value]))
+/** The keys of a map by skill, such as `inputs`, as numbers. A key that is one already wins. */
+export const keysInNumbers = <T>(
+  bySkill: Readonly<Record<string, T>>,
+  className?: string,
+): Record<string, T> => ({
+  ...Object.fromEntries(
+    Object.entries(bySkill).map(([skill, value]) => [skillNumber(skill, className), value]),
+  ),
+  ...Object.fromEntries(
+    Object.entries(bySkill).filter(([skill]) => skillNumber(skill, className) === skill),
+  ),
+})
 
 /** The slots of a layout, with their skills as numbers. */
 export const slotsInNumbers = <Slot extends { skill: string | null }>(
   slots: readonly Slot[],
+  className?: string,
 ): Slot[] =>
-  slots.map((slot) => (slot.skill === null ? slot : { ...slot, skill: skillNumber(slot.skill) }))
+  slots.map((slot) =>
+    slot.skill === null ? slot : { ...slot, skill: skillNumber(slot.skill, className) },
+  )
 
 const isOfCodes = (of: ClassSpec) => of.class === 'Ninja' && of.spec === 'Succession'
 

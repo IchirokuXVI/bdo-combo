@@ -38,7 +38,7 @@ import {
  * with no skill is hidden in game, so a card leaves it out.
  */
 function usedSlots(layout: Layout): MiniatureSlot[] {
-  const known = loadedSkillInfo(layout.class)
+  const known = loadedSkillInfo(layout.class, layout.spec)
   return (['cd', 'qs'] as const).flatMap((kind) =>
     layout[kind].flatMap(({ slot, skill, dx, dy }) =>
       skill === null

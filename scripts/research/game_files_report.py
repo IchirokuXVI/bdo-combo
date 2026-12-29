@@ -42,6 +42,8 @@ def reason(n, what, text=""):
     twins = [m for m in {**skills, **ours} if n and m != n and re.sub(" [IVX]+$", "", name_of(m)) == re.sub(" [IVX]+$", "", name_of(n))]
     if what == "damage only here" and any(m in ours for m in twins):
         return f"one of two skills of this name; ours has only {', '.join(m for m in twins if m in ours)}"
+    if what == "damage only here" and n in forms and forms[n] in ours:
+        return f"ours has the tooltip of its Succession version, {forms[n]}"
     if what == "damage only in ours" and n in called:
         return "no key starts it: " + ", ".join(name_of(m) for m in called[n]["called_by"]) + " " + ("does" if len(called[n]["called_by"]) == 1 else "do") + "; in the data under `called`, hits " + called[n]["hits_check"].lower()
     if what == "damage only in ours" and "damage_without_hits" in skills.get(n, {}):
@@ -63,7 +65,13 @@ def reason(n, what, text=""):
 
 # 1. Tooltips saved for this spec.
 saved_file = json.loads((repo / f"docs/research/{spec_name}/skill-tooltips.json").read_text("utf-8"))
-ours = saved_file["skills"]
+# A skill with a Succession version has that one's tooltip there, under its own number and name (decision 0089).
+forms = {str(v["of"]): n for n, v in json.loads((repo / "docs/research/skill-versions.json").read_text("utf-8"))["versions"].items() if "gone" not in v}
+named = {str(s["no"]): s["name"] for s in json.loads((repo / "docs/research/skill-classes.json").read_text("utf-8"))["skills"]}
+ours = {}
+for n, skill in saved_file["skills"].items():
+    form = forms[n] if spec == "succession" and int(forms.get(n, 0)) in skill.get("ranks", []) else n
+    ours[form] = {**skill, "name": named[form]}
 count, notes = compare(tables, ours)
 differences, spaced = [], collections.Counter()
 for n, name, what, text in notes:

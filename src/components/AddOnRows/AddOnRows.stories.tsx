@@ -30,7 +30,7 @@ const skills: AddOnSkillOption[] = (
     [4719, 'BH', 'Beheading the Dead', 2, true],
     [4704, 'BM', 'Black Moonlight', 2, true],
     [4711, 'M', 'Shuriken Malice', 1, true],
-    [5322, 'AC', 'Ankle Cutter', 2, false],
+    [3112, 'AC', 'Ankle Cutter', 2, false],
     [4707, 'BS', 'Blade Spin', 2, false],
     [3113, 'CS', 'Crescent Slash', 2, false],
     [2078, 'CT', 'Cut Throat', 2, false],

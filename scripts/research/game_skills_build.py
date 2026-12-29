@@ -138,7 +138,8 @@ def marks(folder):
     out = collections.defaultdict(set)
     for number, skill in json.loads((RESEARCH / folder / TOOLTIPS).read_text(encoding='utf-8'))['skills'].items():
         lines = skill.get('effects', [])
-        out[int(number)] = said(lines)
+        for one in (int(number), *skill.get('ranks', [])):  # the number of its Succession form is one of them
+            out[one] = said(lines)
         if skill.get('command') != ['Passive']:
             continue
         for effect, names in (found.groups() for line in lines if (found := MARK.match(line))):

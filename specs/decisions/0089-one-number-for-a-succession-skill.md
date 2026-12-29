@@ -42,7 +42,7 @@ like this in 21 Succession specs, some for a related reason: the skill table joi
   Of the 22 specs run, nine gain 0.5% or more, and Hashashin and Kunoichi lose up to 0.5%: the search has more to look through.
 - Striker's rises to 95,818 with the attacks of Discharge Energy, and to 91,677 with point 6 as well.
 - To change when it is accepted: `skill_classes.py` and `skill-classes.json`, the tooltips of these skills, `game_files_class.py` (points 5 and 6), `savedRecords.ts`
-  (point 7), and `skill-addons.json` made again, since add-ons follow the listed numbers.
+  (point 7), and `docs/research/damage/addon-skills.json` made again, since add-ons follow the listed numbers.
 - Specs to change with it: [app-screens.md](../app-screens.md) ("Which skills a class and spec has"), [research-data-files.md](../research-data-files.md)
   (`top`, `base`) and [saved-data.md](../saved-data.md) ("Old formats").
 - Three things rest on the files alone and are worth a test in the game: Nova's four, 2348 of the Dark Knight, and the damage of point 6.

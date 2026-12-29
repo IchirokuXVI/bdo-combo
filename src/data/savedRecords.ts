@@ -197,13 +197,14 @@ const DATA_CHECKS: Record<RecordKind, (data: Json) => boolean> = {
 
 /**
  * A record with the skill codes of Succession Ninja, which the app had before
- * decision 0071, as skill numbers. Its time stays: nothing the user made
+ * decision 0071, as skill numbers, and with the number the app now knows a
+ * skill by where it had another (decision 0089). Its time stays: nothing the user made
  * changed (specs/saved-data.md, "Old formats").
  */
 function inNumbers(record: SavedRecord): SavedRecord {
   if (isLive(record, 'combo')) {
     const { entry } = record.data
-    return { ...record, data: { ...record.data, entry: { ...entry, seq: seqInNumbers(entry.seq) } } }
+    return { ...record, data: { ...record.data, entry: { ...entry, seq: seqInNumbers(entry.seq, record.data.class) } } }
   }
   if (isLive(record, 'layout')) {
     const { entry } = record.data
@@ -213,9 +214,9 @@ function inNumbers(record: SavedRecord): SavedRecord {
         ...record.data,
         entry: {
           ...entry,
-          ...(entry.inputs && { inputs: keysInNumbers(entry.inputs) }),
-          cd: slotsInNumbers(entry.cd),
-          qs: slotsInNumbers(entry.qs),
+          ...(entry.inputs && { inputs: keysInNumbers(entry.inputs, record.data.class) }),
+          cd: slotsInNumbers(entry.cd, record.data.class),
+          qs: slotsInNumbers(entry.qs, record.data.class),
         },
       },
     }

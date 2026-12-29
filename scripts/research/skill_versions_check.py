@@ -4,11 +4,16 @@ What it is for: docs/research/game-files/succession-numbers.md and decision 0089
 skill-classes.json (`classSkills` of src/data/skillVersions.ts), and can use a skill only when the game-skills.json of
 the spec has its number. This prints, for every Succession spec, each skill with damage and a start that the app does not
 list, with the number listed in its place and what the game's skill table says of the two. With --trial it also writes a
-copy of skill-classes.json changed as the decision proposes, for `combo_compare.mjs --table`. It changes no file of the project.
+copy of skill-classes.json changed by the rule, for `combo_compare.mjs --table`. With --write it writes the changes themselves to
+docs/research/skill-versions.json, which skill_classes.py applies to its table and the app reads for the old numbers in saved items.
 
-    python scripts/research/skill_versions_check.py <tables.pickle> [--trial <output .json>]
+    python scripts/research/skill_classes.py --by-name --out <by-name.json>
+    python scripts/research/skill_versions_check.py <tables.pickle> --table <by-name.json> --write
+    python scripts/research/skill_classes.py
 
-tables.pickle is made by game_files_tables.py. Standard library only. Takes a few seconds.
+--table is the table joined by names alone, before the rule. Without it the table of the project is read, where the lists are empty but for
+the skills left out on purpose: that is the check that no usable skill is missing.
+tables.pickle is made by game_files_tables.py. Standard library only. Takes a few seconds; skill_classes.py takes some minutes.
 """
 
 import argparse
@@ -71,17 +76,41 @@ def listed(table, file, succession):
     return {file["ignored"][str(n)].get("use") if str(n) in file["ignored"] else n for n in rows} - {None}
 
 
+def write(table, changed, points_to, tables, checked, args):
+    """The changes as skill-versions.json."""
+    if not any("top" in changed[e["no"]] and "top" not in e for e in table):
+        sys.exit("Nothing to write: give --table the table of skill_classes.py --by-name.")
+    pointed = {points_to(n) for n, rank in tables["skills"] if rank == 1}
+    versions, base, twins = {}, {}, {}
+    for old in table:
+        new = changed[old["no"]]
+        if new.get("top") != old.get("top") and "top" not in old:
+            versions[old["no"]] = {"of": new["top"], **({} if old["no"] in pointed else {"gone": True})}
+        elif new.get("base") != old.get("base"):
+            base[old["no"]] = new.get("base", [])
+        for name in set(old["classes"]) - set(new["classes"]):
+            twins.setdefault(name, {})[old["no"]] = next(e["no"] for e in table if e["name"] == old["name"] and e["no"] != old["no"] and name in e["classes"])
+    lines = lambda rows: "{\n" + ",\n".join(f'  "{k}": {json.dumps(v)}' for k, v in rows.items()) + "\n }"  # noqa: E731
+    head = {"checked": checked, "region": "NA/EU", "patch": "client 3561", "source": "computed: scripts/research/skill_versions_check.py, from the game's skill table (client 3561) and skill-classes.json"}
+    text = "{\n" + "".join(f' "{k}": {json.dumps(v)},\n' for k, v in head.items())
+    text += f' "versions": {lines(versions)},\n "base": {lines(base)},\n "twins": {lines(twins)}\n}}\n'
+    (RESEARCH / "skill-versions.json").write_text(text, encoding="utf-8", newline="\n")
+    print("wrote skill-versions.json:", len(versions), "versions,", len(base), "bases,", sum(map(len, twins.values())), "twins")
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     p = argparse.ArgumentParser()
     p.add_argument("tables")
+    p.add_argument("--table", default=str(RESEARCH / "skill-classes.json"))
     p.add_argument("--trial")
+    p.add_argument("--write", action="store_true")
     args = p.parse_args()
     tables = pickle.loads(Path(args.tables).read_bytes())
     game = tables["skills"]
     points_to = lambda n: game[n, 1]["link_tooltip"] >> 16 if (n, 1) in game else 0  # noqa: E731
     keys = lambda n: tables["keys"].get(n, "")  # noqa: E731
-    whole = read(RESEARCH / "skill-classes.json")
+    whole = read(Path(args.table))
     table = whole["skills"]
     by_no = {e["no"]: e for e in table}
     trial = copy.deepcopy(whole)
@@ -157,6 +186,8 @@ def main():
             print("  not Succession, changed:", spec, "new", sorted(after - before), "gone", sorted(before - after))
         if not succession and left:
             print("  not Succession, still missing:", spec, left)
+    if args.write:
+        write(table, changed, points_to, tables, max(f["checked"] for f in files.values()), args)
     if args.trial:
         Path(args.trial).write_text(json.dumps(trial, ensure_ascii=False), encoding="utf-8")
 

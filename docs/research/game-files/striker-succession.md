@@ -25,11 +25,11 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | check | result |
 |---|---|
 | skills and ranks in the class's windows, against [`skill-classes.json`](../skill-classes.json) | 249 the same class, 0 another class, 45 not in ours |
-| names, against [`skill-tooltips.json`](../striker-succession/skill-tooltips.json) (S04, 2026-12-22) | 104 of 104 |
-| cooldowns | 104 of 104 |
-| tooltip lines | 798 the same; 0 only in the game, 0 only in ours |
-| key lines | 246 the same; 0 only in the game, 0 only in ours |
-| skills with damage | 33 in both; 1 only here, 36 only in ours |
+| names, against [`skill-tooltips.json`](../striker-succession/skill-tooltips.json) (S04, 2026-12-22) | 95 of 95 |
+| cooldowns | 95 of 95 |
+| tooltip lines | 733 the same; 0 only in the game, 0 only in ours |
+| key lines | 226 the same; 0 only in the game, 0 only in ours |
+| skills with damage | 31 in both; 8 only here, 36 only in ours |
 | hits against the tooltip | 29 same; 8 same, with a key held or pressed; 3 same, line by line, over all its pieces; 3 same, line by line; 1 other hits than the tooltip's; 1 same, on one enemy |
 | the time rule against the lengths stored in the class's file | 4788 of 4795 directly, 6 more when counted in steps of 1/100 s; 93 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 422 of 287131: word 216 420, word 246 2 |
@@ -74,6 +74,13 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 3051 | Absolute: Crimson Fang | damage only in ours | | replaced here by 5348 Prime: Crimson Fang IV |
 | 5365 | Succession: Ankle Hook | damage only in ours | | replaced here by 3035 Absolute: Ankle Hook |
 | 5366 | Succession: Martial Deva | damage only in ours | | replaced here by 3036 Absolute: Martial Deva |
+| 2490 | Flow: Savage Fang | damage only here | | ours has the tooltip of its Succession version, 5368 |
+| 2550 | Combo: Final Blow | damage only here | | ours has the tooltip of its Succession version, 5369 |
+| 2551 | Combo: Hurricane | damage only here | | ours has the tooltip of its Succession version, 2586 |
+| 2554 | Flow: Bombardment | damage only here | | ours has the tooltip of its Succession version, 5367 |
+| 2557 | Rising Blast Combo | damage only here | | ours has the tooltip of its Succession version, 2587 |
+| 3035 | Absolute: Ankle Hook | damage only here | | ours has the tooltip of its Succession version, 5365 |
+| 3036 | Absolute: Martial Deva | damage only here | | ours has the tooltip of its Succession version, 5366 |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
 | | 1 pieces | time rule | largest: 6.8 of 30 per second | of the party skill or a film: no skill with damage uses them |
 
@@ -117,9 +124,9 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 2542 | Flow: Nimbus Strike | 12 | 1990% x1 | same | 288, 248 |
 | 2549 | Combo: Venom Fang | 3 | 3158% x2 | same | 307, 218 |
 | 2550 | Combo: Final Blow | 3 | 3158% x2 | same | 391, 388 |
-| 2551 | Combo: Hurricane | 3 | 4888.5% x2 | other hits than the tooltip's | 53, 205, 223 |
+| 2551 | Combo: Hurricane | 3 | 3259% x2 | other hits than the tooltip's | 53, 205, 223 |
 | 2553 | Flow: Deathstrike | 3 | 3259% x2 | same | 212, 191 |
-| 2554 | Flow: Bombardment | 3 | 4888.5% x2 | same | 274, 320 |
+| 2554 | Flow: Bombardment | 3 | 3259% x2 | same | 274, 320 |
 | 2557 | Rising Blast Combo | 0 | 3907% x4 | same, on one enemy | 232, 299 |
 | 2759 | Rising Wolf Fang | 10 | 2881% x2, 2881% x2 | same | 314 |
 | 2910 | Perfect Blow | 15 | 2502% x2 | same | 185 |

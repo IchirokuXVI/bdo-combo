@@ -227,6 +227,22 @@ describe('reading a record', () => {
     expect(reads(105)).toBe(false)
   })
 
+  test('reads another number of a skill as the one the app lists, for the class it is of', () => {
+    // skill-versions.json: 5368 Succession: Flow: Savage Fang is 2490. Prime: Voltaic Pulse is 4964 for the Witch, 4963 for the Wizard.
+    const seqRead = (seq: string, className: string) => {
+      const saved = saveBuilt(
+        { seq, loop: false, class: className, spec: 'Succession' },
+        choices,
+        at(morning),
+      )
+      const result = readRecord(JSON.stringify(saved))
+      return result.ok && (result.record as LiveRecord<'combo'>).data.entry.seq
+    }
+    expect(seqRead('5368 5348', 'Striker')).toBe('2490 5348')
+    expect(seqRead('4963', 'Witch')).toBe('4964')
+    expect(seqRead('4963', 'Wizard')).toBe('4963')
+  })
+
   test('turns the skill codes the app once saved for Succession Ninja into skill numbers', () => {
     // combos.json: BH 4719, its part BH1, FC 4720. The time of the record stays.
     const at0 = { dx: 0, dy: 0 }

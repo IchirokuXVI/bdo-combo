@@ -1,7 +1,7 @@
-# Research data files: combos.json, skills.json, buffs.json, class-passives.json, class-mechanics.json, sheet-figures.json, zones.json, parameters.json, monster-hp.json, addon-skills.json, layouts.json, skill-classes.json and skill-tooltips.json
+# Research data files: combos.json, skills.json, buffs.json, class-passives.json, class-mechanics.json, sheet-figures.json, zones.json, parameters.json, monster-hp.json, addon-skills.json, layouts.json, skill-classes.json, skill-versions.json and skill-tooltips.json
 
 Status: accepted
-Last updated: 2026-12-24
+Last updated: 2026-12-29
 
 The shape of the data files that hold every string, combo, loop, layout
 and combo–layout link, as
@@ -29,6 +29,7 @@ written (marked **added**). Links are many-to-many:
 | [`../docs/research/game-files/overrides.json`](../docs/research/game-files/overrides.json) | Our own values, where the automatic reading did not work out how a skill behaves ([decision 0056](decisions/0056-our-own-values-over-the-game-files.md)) |
 | `../docs/research/<class-spec>/game-skills.json` | The skills of one class and spec from the game's files, with our own values over them: pieces, hits, ways into other skills, buffs ([decision 0048](decisions/0048-one-skill-file-per-spec-from-the-game-files.md)) |
 | [`../docs/research/skill-classes.json`](../docs/research/skill-classes.json) | The classes and spec of each skill number of the game, to tell a character's class from the skills in its file |
+| [`../docs/research/skill-versions.json`](../docs/research/skill-versions.json) | What the game's files say of the numbers of one skill: which "Succession: ..." number is which skill, what a Prime or an Absolute is a version of ([decision 0089](decisions/0089-one-number-for-a-succession-skill.md)) |
 | `../docs/research/<class-spec>/skill-tooltips.json` | What the tooltip of each skill of one class and spec says, by skill number: name, icon, cooldown, input, damage lines, effects, protections (`proposed` [decision 0044](decisions/0044-tooltip-data-for-every-class.md)) |
 
 Python reads them through
@@ -406,7 +407,8 @@ An entry of `classes`:
 
 A skill's planner number is the first of these that is in `addon_tiers`: its own
 number; a lower rank (`top`); the skills in its `base` and their lower ranks; its
-`note_no`. A step that finds two tiers settles nothing: the skill is left out, and
+`note_no`; for the Witch, the Wizard's number of a Prime they share (`twins` of
+`skill-versions.json`). A step that finds two tiers settles nothing: the skill is left out, and
 the script prints it, unless the script's `SETTLED` names its planner number from a
 reading in the game. Savage Decree III (7031) of Drakania Awakening is 6997,
 tier 1: the planner (S56) has two skills named "Savage Decree I", of tier 1 and
@@ -498,8 +500,8 @@ An entry of `skills`:
 | `name` | yes | the skill's name in the source, rank included |
 | `classes` | yes | one or more names of `classes`, in that order: every class that has the skill |
 | `spec` | no | `Succession` or `Awakening`: every skill of the awakening window of a class with a Succession, free ones, passives and cores too ([decision 0088](decisions/0088-succession-has-no-awakening-skills.md)). Left out: neither, or not known |
-| `top` | no | on a lower rank of a skill: the `no` of its highest rank (same name without the rank number, same classes). Left out on the highest rank, and on every skill of the game-file data: each is a last rank, also when two skills share a name (Drakania's two halberd forms). A skill that a later version with another name replaces has that one: Crush III (9543) of Wukong has Crush to Bits! (9544), and so has its empowered version (9625) |
-| `base` | no | on the highest rank of a `Prime:`, `Succession:` or `Absolute:` skill: the `no` of the highest ranks of the skills it is a version of, ascending. Left out when none is found: it is a skill of its own. How they are found: [skill-classes.md](../docs/research/skill-classes.md), "Versions of a skill" |
+| `top` | no | on a lower rank of a skill: the `no` of its highest rank (same name without the rank number, same classes). Left out on the highest rank, and on every skill of the game-file data: each is a last rank, also when two skills share a name (Drakania's two halberd forms). A skill that a later version with another name replaces has that one: Crush III (9543) of Wukong has Crush to Bits! (9544), and so has its empowered version (9625). A "Succession: ..." skill of `versions` in `skill-versions.json` has its base: 5368 has 2490 |
+| `base` | no | on the highest rank of a `Prime:`, `Succession:` or `Absolute:` skill: the `no` of the highest ranks of the skills it is a version of, ascending: of several with a fitting name only the one it asks for in the game, where `base` of `skill-versions.json` says so. Left out when none is found: it is a skill of its own. How they are found: [skill-classes.md](../docs/research/skill-classes.md), "Versions of a skill" |
 
 A skill of every class (evasion, the Black Spirit's Rage transfer) is not in
 the file. A skill of several classes is. A number that is not in the file
@@ -523,6 +525,23 @@ With the versions of a skill:
 | 3121 | Absolute: Black Moonlight | | [1658] |
 | 4703 | Prime: Black Moonlight II | 4704 | |
 | 4704 | Prime: Black Moonlight III | | [1658] |
+
+## skill-versions.json
+
+Where the names of `skill-classes.json` say too much or too little of which numbers are one skill
+([decision 0089](decisions/0089-one-number-for-a-succession-skill.md)). Written by
+[`../scripts/research/skill_versions_check.py`](../scripts/research/skill_versions_check.py) `--write` from the game's skill table, never by
+hand. `skill_classes.py` puts it into `top`, `base` and `classes`, `class_skill_data.py` takes the tooltips by it, and the app reads the
+old numbers of saved items with it ([saved-data.md](saved-data.md), "Old formats").
+
+| Field | Values |
+|---|---|
+| `checked`, `region`, `patch`, `source` | as in the other files |
+| `versions` | number of a "Succession: ..." skill → `of`, the number the skill is listed, saved and put into a slot by. `gone`: `true` when no skill of the game points to it any more: its tooltip is then not used |
+| `base` | number of a Prime or an Absolute → what its `base` is in `skill-classes.json`, in place of what the names give; `[]`: none |
+| `twins` | class → a number that another class has for a skill → the class's own |
+
+Example: `"5368": {"of": 2490}`; `"3176": [1518]` (not 1520 too); `"Witch": {"4963": 4964}`.
 
 ## skill-tooltips.json
 
@@ -550,7 +569,12 @@ was not kept: the numbers left out).
 with `Black Spirit:`. A
 Succession file leaves out the skills with `spec: Awakening`; an Awakening
 file leaves out the names that start with `Prime:` or `Succession:`. A
-class with one spec has them all.
+class with one spec has them all. In a Succession file, a skill with a
+"Succession: ..." version has that version's tooltip, under its own number
+and name: 2490 has the text of 5368, which is among its `ranks`. So a number
+can have one entry in the file of Succession and another in that of
+Awakening; the app takes that of the spec it shows. A version that is `gone`
+in `skill-versions.json` gives nothing.
 
 `skills`: skill number, as text → an entry. Every value is what the page
 prints; a field the page does not give is left out.

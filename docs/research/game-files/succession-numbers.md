@@ -3,11 +3,13 @@
 Checked: 2026-12-29. Region: NA/EU. Client 3561, on `main` at `0fc1dc0`. Nothing here was tested in the game for this page.
 
 The app lists a class's skills from [`skill-classes.json`](../skill-classes.json) and can use one only when the
-`game-skills.json` of the spec has that number. In Succession it often lists another number of the same skill, so the builder and the generator
-cannot use the skill. The rule for it: [decision 0089](../../../specs/decisions/0089-one-number-for-a-succession-skill.md).
+`game-skills.json` of the spec has that number. With the skills joined by their names alone, it often listed another number of the same skill in
+Succession, so the builder and the generator could not use the skill. Since 2026-12-29 [`skill-versions.json`](../skill-versions.json) corrects
+the table, and every skill of the lists below is listed by the number of the data. "Listed today" in them is what the names alone give. The rule: [decision 0089](../../../specs/decisions/0089-one-number-for-a-succession-skill.md).
 
 Every list and table here is `computed` by [`skill_versions_check.py`](../../../scripts/research/skill_versions_check.py): the app's list
-(`classSkills`, then `withoutIgnored`) against the skills of each Succession `game-skills.json`. "Usable" means with damage and a start.
+(`classSkills`, then `withoutIgnored`) against the skills of each Succession `game-skills.json`, with `--table` and the table of
+`skill_classes.py --by-name`. Run without `--table` it reads the corrected table: only 2378 is left, on purpose. "Usable" means with damage and a start.
 
 | usable skills of the data that the app does not list, 26 Succession specs | number |
 |---|---|
@@ -133,7 +135,7 @@ The files give the Wizard and the Witch a number each for four Primes; BDO Codex
 | Nova | 5796 Absolute: Command: Fianchetto | 5964 Prime: Fianchetto III | the same first keys and the same text |
 | Nova | 5802 Absolute: Command: Frozen Darkness | 5969 Prime: Frozen Darkness | the Prime asks for Command: Frozen Darkness V, and has the same keys |
 
-The four of Nova should not be in her data at all: our reading compares names, and "Command:" hid that the Prime replaces them. No text of the game says
+The four of Nova left her data on 2026-12-29 (`game_files_class.py`): our reading compares names, and "Command:" hid that the Prime replaces them. No text of the game says
 so in words, as it does for 186 other Primes. `unverified` in the game.
 
 ## The same fault where no usable skill is lost
@@ -221,10 +223,12 @@ default Parameters.
 - Corsair, Maegu, Sage and Wizard were not run: no usable skill is added.
 - Striker with the attacks of Prime: Discharge Energy (commit `47e06ef`, not merged on 2026-12-29): 95,818 %/s. With the factors of the next part as
   well: 91,677. Both with the trial table; the 87,676 written with that commit offered only five of the seven skills.
+- As built, with the factors of the next part and Nova's four skills gone, on `main` at `61b5692`: Striker 83,571, Mystic 88,237 (with the shards of
+  that `main`), Nova 91,347, Valkyrie 89,984, Dark Knight 83,181, Witch 91,678.
 
 ## Flow: Bombardment does 3259% a hit in Succession
 
-2554 counts 4888.5% a hit in our data, 1.5 x 3259%. **It is 3259%, twice.** Not measured in the game.
+2554 counted 4888.5% a hit in our data until 2026-12-29, 1.5 x 3259%. **It is 3259%, twice.** Not measured in the game.
 
 | source | says |
 |---|---|
@@ -235,15 +239,19 @@ default Parameters.
 
 By hand, a use off cooldown with Discharge Energy: 2 x 3259 + 2 x 4346 = 15 210%, not 18 469%.
 
-The cause is general: for a skill that does another's damage, our reading takes the factor from the base's tooltip. Three skills are wrong by it:
+The cause was general: for a skill that does another's damage, our reading took the factor from the base's tooltip. It now takes it from
+the Succession version's (`FACTOR_OF` of `game_files_class.py`). Three skills changed:
 
-| skill | in our data | by its Succession version | |
+| skill | before | by its Succession version | |
 |---|---|---|---|
 | Striker 2554 Flow: Bombardment | 4888.5% x2 | 3259% x2 | too much |
 | Striker 2551 Combo: Hurricane | 4888.5% x2, in each start | first attack 3259% x2; second, x1.34, 4367% x2 | too much |
 | Mystic 2684 Combo: Hurricane | 2577.5% x2 (x1.25) | 3917.8% x2 (x1.9) | too little |
 
 2551 and 2684 rest on the game's table alone.
+
+Only the factor is taken. The Succession version of some skills also names more attacks, which are not in this change: those of Prime: Discharge
+Energy (Striker), and a second attack of x2 for Valkyrie's 1483 Ultimate: Severing Light, of which we count only the first.
 
 ## Still open
 
@@ -252,4 +260,5 @@ The cause is general: for a skill that does another's damage, our reading takes 
 | Can 2348 Ultimate: Enforcement be used while 4794 is on cooldown? | a Dark Knight in Succession on a scarecrow |
 | Do the four "Absolute: Command" skills of Nova go away with the Primes? | the skill window of a Nova in Succession |
 | 2554, 2551 and 2684: the damage of a hit | a scarecrow, beside a hit of Crimson Fang or Thunder Pound |
+| Valkyrie's 1483 Ultimate: Severing Light: does its second attack always follow, or only with the key held? | its pieces in the action file; a Valkyrie in Succession on a scarecrow |
 | Rows with no data that a Prime replaces under another name, such as Absolute: Blizzard of the Witch, are still listed | not looked at here |
