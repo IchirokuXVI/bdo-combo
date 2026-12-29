@@ -42,7 +42,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 2437 | Fist of True Strength III | damage only in ours | | replaced here by 3031 Absolute: Fist of True Strength |
 | 2442 | Triple Flying Kick V | damage only in ours | | replaced here by 3032 Absolute: Triple Flying Kick |
 | 2451 | Adamantine III | damage only in ours | | replaced here by 3033 Absolute: Adamantine |
-| 2452 | Flow: Mass Destruction | damage only in ours | | no way in the class's file starts it; 45 attacks of other skills' pieces have its number |
+| 2452 | Flow: Mass Destruction | damage only in ours | | replaced by 3034 Absolute: Mass Destruction |
 | 2477 | Ankle Hook III | damage only in ours | | replaced here by 3035 Absolute: Ankle Hook |
 | 2480 | Martial Deva III | damage only in ours | | replaced here by 3036 Absolute: Martial Deva |
 | 2485 | Taebaek Kick III | damage only in ours | | replaced here by 3037 Absolute: Taebaek Kick |
@@ -53,14 +53,14 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 2507 | Massive Suppression III | damage only in ours | | replaced here by 3042 Absolute: Massive Suppression |
 | 2511 | Twisted Collision IV | damage only in ours | | replaced here by 3043 Absolute: Twisted Collision |
 | 2521 | Knee Hammer III | damage only in ours | | replaced here by 3044 Absolute: Knee Hammer |
-| 2524 | Flow: Rock Smash III | damage only in ours | | no way in the class's file starts it; 4 attacks of other skills' pieces have its number |
-| 2527 | Flow: Tornado Kick III | damage only in ours | | no way in the class's file starts it; 16 attacks of other skills' pieces have its number |
+| 2524 | Flow: Rock Smash III | damage only in ours | | replaced by 3045 Absolute: Rock Smash |
+| 2527 | Flow: Tornado Kick III | damage only in ours | | replaced by 3046 Absolute: Tornado Kick |
 | 2531 | Sweeping Kick IV | damage only in ours | | replaced here by 3047 Absolute: Sweeping Kick |
 | 2536 | Roaring Tiger V | damage only in ours | | replaced here by 3048 Absolute: Roaring Tiger |
 | 2540 | Fist Fury IV | damage only in ours | | replaced here by 3049 Absolute: Fist Fury |
 | 2541 | Wolf's Hunger | damage only in ours | | replaced here by 3050 Absolute: Wolf's Hunger |
 | 2545 | Crimson Fang III | damage only in ours | | replaced here by 3051 Absolute: Crimson Fang |
-| 2548 | Flow: Explosive Blow II | damage only in ours | | no way in the class's file starts it; 16 attacks of other skills' pieces have its number |
+| 2548 | Flow: Explosive Blow II | damage only in ours | | replaced by 3052 Absolute: Explosive Blow |
 | 2556 | Stalking Wolf | damage only in ours | | replaced here by 3094 Absolute: Stalking Wolf |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
 | | 1 pieces | time rule | largest: 6.8 of 30 per second | of the party skill or a film: no skill with damage uses them |

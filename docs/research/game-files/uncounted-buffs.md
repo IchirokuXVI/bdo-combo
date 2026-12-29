@@ -85,7 +85,7 @@ A buff given with the use counts also when the skill is left before its first hi
 | Hashashin Awakening | 5533 | All AP +20 | only for a blocked attack; no event names the place in 5650 | leave: nothing attacks a combo |
 | Hashashin Succession | 5533 | All AP +20 | the same; no list of a Succession skill has it | leave |
 | Berserker Awakening | 389 | Melee AP +32 | its event names 5421, a Succession skill | unclear: test |
-| Archer | 3942 | monster DP | only in later pieces of the way with the key held | leave |
+| Archer | 3942 | monster DP | only in later pieces of the way with the key held, which were Greatbow Training's own shots; not in our data since 2026-12-29 | leave |
 | Maehwa | 1520 | monster DP | only for one who has not learned 1521 Cyclone | leave |
 | Maehwa Succession | 4177, 4687 | All AP +24 | their hits give it, from 4170. The tooltip of the passive Prime: Blooming Stride (4176) says so: "All AP +24 during Red Blade" | fixed: a passive for a time, up at the start |
 | Nova Awakening | 5912 | All AP | its event gives what 5908 En Garde gives | leave |

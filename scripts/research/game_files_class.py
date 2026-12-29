@@ -215,16 +215,27 @@ TEXT_OF = {}
 # {skill: its form}, where both do another skill's damage: how many times is what the form's tooltip says, as the game shows that
 # one with Succession learned. Flow: Bombardment (2554) says x1.5, 5367 does not (decision 0089, point 6). Filled for each spec.
 FACTOR_OF = {}
-text_of = lambda n: tooltip(S[TEXT_OF.get(n, as_played(n)), 1]["script"], LINES)  # noqa: E731
+FORM_ATTACK = re.compile(r"All (?:(?:extra )?attack (?:\d+ )?|Discharge Energy )?damage applies (?!.*Discharge Energy damage)")
+text_of = lambda n: at_last_rank(tooltip(S[TEXT_OF.get(n, as_played(n)), 1]["script"], LINES))  # noqa: E731
+
+
+def at_last_rank(lines):
+    """Tooltip lines without those of lower ranks of the skill whose damage it does: Light's Path (3942) has x1.8 under "<I - IV>",
+    x2.25 under "<V - VIII>" and x3 under "<IX - X>", the ranks of Greatbow Training. "x3" is then written "x3.0": it is no 3 hits."""
+    ranks = [i for i, x in enumerate(lines) if re.fullmatch("<[IVX]+ - [IVX]+>", x)]
+    return lines[:ranks[0]] + [re.sub(r"(damage x\d+)$", r"\1.0", x) for x in lines[ranks[-1] + 1:]] if ranks else lines
 
 
 def lent_lines(n):
     """[(times the other skill's damage, hits, most hits)] of a tooltip that gives a skill's damage as another's."""
     if n not in FACTOR_OF:
         return lent_in(n, text_of(n))
-    # Only how many times: a line that the form has more is damage of its own, such as that of Prime: Discharge Energy.
-    form = lent_in(n, tooltip(S[FACTOR_OF[n], 1]["script"], LINES))
-    return [(form[i][0] if i < len(form) else factor, *counts) for i, (factor, *counts) in enumerate(lent_in(n, text_of(n)))]
+    # How many times, and the attacks only the form names: the second of Ultimate: Severing Light (1483), with the key held, and
+    # Rising Blast Combo's (2557) for Discharge Energy. One that does another skill's Discharge Energy damage is a passive's (`passive_hits`).
+    says = tooltip(S[FACTOR_OF[n], 1]["script"], LINES)
+    form, plain = lent_in(n, says), lent_in(n, text_of(n))
+    more = lent_in(n, [x for x in says if FORM_ATTACK.match(x)])[len(plain):]
+    return [(form[i][0] if i < len(form) else factor, *counts) for i, (factor, *counts) in enumerate(plain)] + more
 
 
 def lent_in(n, text):
@@ -1258,10 +1269,23 @@ for spec, numbers in specs.items():
                 if (h["frame"], h["line"]) in once:
                     h["extra"] = True
                 once.add((h["frame"], h["line"]))
-        if each:
-            for i, h in enumerate(h for p in out for h in p.get("hits", [])):
-                h["percent"] = [round(x * each[min(i, len(each) - 1)], 1) for x in h["percent"]]
         return out
+
+    def fill_factors():
+        """How many times the other skill's damage each attack of every start does, once all the starts are known."""
+        for n in damaging:
+            each = factors(n)
+            ways = [[h for p in way["pieces"] for h in p.get("hits", [])] for v in data[n]["starts"].values() for way in (v, v["held"]) if way]
+            # Combo: Hurricane (2551) can begin at its second attack: a way with every attack says which line does how many times the damage.
+            of_line = collections.defaultdict(set)
+            for way in ways:
+                if len(way) == len(each):
+                    for h, times in zip(way, each, strict=True):
+                        of_line[h["line"]].add(times)
+            for way in ways if each else []:
+                for i, h in enumerate(way):
+                    times = min(of_line[h["line"]]) if len(of_line[h["line"]]) == 1 else each[min(i, len(each) - 1)]
+                    h["percent"] = [round(x * times, 1) for x in h["percent"]]
 
     def fill_starts():
         while waiting := [(n, first) for n in damaging for first, v in data[n]["starts"].items() if v is None]:
@@ -1293,6 +1317,8 @@ for spec, numbers in specs.items():
                 pieces = route(chart, first)
                 counts = collections.Counter(percent_in(h, n) for p, state in zip(pieces, states(tuple(pieces), own)) for h in on_one(landing(p, own, state)) if h["frame"] <= last_frame(p))
                 v["held"], plain_worth, ends = None, worth(counts, most), []
+                if n in LENT and sum(counts.values()) == sum(most.values()):
+                    continue  # Light's Path (3942) has its one attack: with LMB held, the next ones are Greatbow Training's own
                 found = held_route(n, first, ends=ends)
                 if not found and not plain_worth and all("max" not in x for x in tooltip(S[n, 1]["script"], LINES) if re.search(r"damage [\d.]+%", x)):
                     found = held_route(n, first, by_sum=True)
@@ -1390,6 +1416,7 @@ for spec, numbers in specs.items():
             fill_starts()
     while any(v is None or "held" not in v for n in damaging for v in data[n]["starts"].values()):
         fill_held()
+    fill_factors()
     # Whose piece a skill can begin with: one it replaces, or the one it charges (Charged Stub Arrow: Stub Arrow).
     its_own = lambda n: {m for m in skills if n in replaced_by.get(m, ()) or bare_name(n) == "Charged " + bare_name(m)}  # noqa: E731
     poses = game_files_starts.poses_of(chart, damaging, first_piece, route)

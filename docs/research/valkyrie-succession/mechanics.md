@@ -62,6 +62,9 @@ Missing: nothing: still no mechanic.
 
 **Buffs, 2026-12-29** (`computed`): 1483 gives the Melee AP +36 of 7745. The best of the generator at 10 s stays as it was. [How it was found](../game-files/uncounted-buffs.md).
 
+**Second attack of 1483, 2026-12-29** (`computed`): Ultimate: Severing Light does 5439% x4 with LMB held, where the app had x2. The best of the generator
+goes from 89 984 to 90 380 %/s at 10 s, and from 91 687 to 91 569 at 7 s. [How it was found](../game-files/succession-numbers-review.md#1-attacks-that-were-not-counted).
+
 ## Open questions
 
 None.
