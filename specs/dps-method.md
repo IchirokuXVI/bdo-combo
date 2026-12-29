@@ -220,6 +220,7 @@ step, in this order; steps with no time are skipped, as above.
 | After a wait | the skill before has neither `whole` nor `frames`, so it cannot play in full | "Cannot wait after Heart Aiming" |
 | Last skill | the last skill has no time when nothing follows it: no `whole`, `end` or `frames` | "Heart Aiming cannot be the last skill" |
 | Form | the class is in a form in which the skill does not come out ("What a class builds up") | "Sundering Roar IV needs Hexeblood" |
+| Energy | the skill takes the last of a state that may never run out ("What a class builds up") | "Do energy runs out at Crush to Bits!" |
 | Cooldown | the skill, or the skill it is a part of, started less than its cooldown ago | "Shadow Slash: ready in 1.4 s" |
 
 - The first step that fails is the break. That step and every step after it
@@ -446,7 +447,7 @@ one of them.
 | An attack | Does |
 |---|---|
 | with `line` n | the percentage of line n: the n-th different percentage of `damage`. A line past them repeats them |
-| with `percent` (line 255, or a Wukong `version`) | the sum of `percent`. Line 255 with none: nothing, it only gives a buff |
+| with `percent` (line 255) | the sum of `percent`. Line 255 with none: nothing, it only gives a buff |
 | of `passive_hits` | the sum of its `percent`, on top, when it comes before the way out. One with `needs` is left out. The damage of some is from a class sheet ([decision 0076](decisions/0076-figures-only-a-class-sheet-has.md)) and counts the same |
 | marked `extra`, or the second and later ones marked `aimed`, in a skill whose `hits_check` says "on one enemy" (every skill with `extra` attacks in a start, but those whose check starts with `NO`) | nothing |
 | on a caught enemy | nothing: a grab never catches a monster, so the route is the one of a miss ([decision 0082](decisions/0082-what-counts-when-nothing-is-caught.md), `proposed`) |
@@ -574,6 +575,19 @@ Worked example, Tamer Awakening, 1921 Allround Spinner: 6 × 5309 = 31 854, and
 | a use on cooldown | only with a version for it (`on_cooldown`). It gives none of the skill's buffs and has none of the critical hit bonus that its tooltip marks "Nullified during cooldown", and none of the hits that are always added. It does not start the cooldown again. After a written wait the skill is ready again instead, unless it does as much on cooldown |
 | the next pass of a loop | carries what is up, with the time that is left. A skill that does as much on cooldown never holds the pass up |
 | the first step | nothing is up, but what has a `start` |
+
+A state with `never_empty` ([decision 0085](decisions/0085-a-state-that-may-never-run-out.md), `proposed`):
+
+| what | rule |
+|---|---|
+| what a skill in `costs` takes | from the start of its use, also when it is left before its first hit |
+| what `gives` with `each-hit` gives | its amount for every hit that has landed when the skill is left, from the start of the use as for any state. Never more than the `most` |
+| nothing would be left after a skill's cost | the combo breaks at that skill |
+| the next pass of a loop | starts with what is left. A loop whose passes take more than they give runs out in a later pass: its problem is that skill |
+| a skill the generator or the suggestions add | must leave the `spare` or more, also in the later passes of a loop |
+
+Worked example, Wukong (`src/data/classStates.test.ts`): each of 9544, 9553, 9557 and 9608 takes 2.5%. With waits between them the 40th use takes the last
+of it and breaks the combo. With the gourd after the first four (5 hits, 50%, full again) it is the 45th step. The four as a loop run out; with the gourd in it they do not.
 
 Worked example, Kunoichi Succession, `4660 4640 4643 4664 4661 4659 4662 4664` (`computed`, `src/data/classStates.test.ts`): each 4664 Wheel of
 Wrath is used with Ghost, Soul and Spirit up, so it does 2 x 4032 + 2 x 10 478 = 29 020% in place of 13 472%: 87 732 with crits and buffs. The second starts at 4.18 s,

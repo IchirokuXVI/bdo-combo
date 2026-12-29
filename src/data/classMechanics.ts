@@ -51,6 +51,11 @@ export type StateData = {
   when_up?: string
   /** What gives it, in place of the names of the skills. */
   given_by?: string
+  /**
+   * It may never run out: a combo with a skill that takes the last of it is not valid. `spare`: how much of it
+   * the generator and the suggestions always leave. One state of a class at most (decision 0085).
+   */
+  never_empty?: { spare: number }
 }
 
 /**
@@ -94,9 +99,12 @@ export type GiveData = Asks & {
   skills: readonly number[]
   /** Left out: 1. */
   amount?: number
-  /** Left out: when it is used. */
-  on?: 'hit'
+  /** Left out: when it is used. `each-hit`: `amount` for every hit that lands. */
+  on?: 'hit' | 'each-hit'
 }
+
+/** Skills that take so much of a state with every use, from its start. */
+export type CostData = { state: string; skills: readonly number[]; amount: number }
 
 /** Other damage of a skill's own hits while something is up. The first of a skill that fits counts. */
 export type Version = Sourced &
@@ -189,6 +197,7 @@ export type ClassMechanics = {
   states?: readonly StateData[]
   groups?: readonly StateGroup[]
   gives?: readonly GiveData[]
+  costs?: readonly CostData[]
   versions?: readonly Version[]
   forms?: readonly FormData[]
   in_form?: readonly InForm[]

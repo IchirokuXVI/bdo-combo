@@ -360,8 +360,17 @@ def version_of(h):
     starts nothing itself: the hit has a line more than the tooltip has, and asks for the version."""
     if h["line"] == 255 or (h["skill"], 1) not in S or not lines_of(h["skill"]) or h["line"] <= len(lines_of(h["skill"])):
         return None
+    return asks_version(h) or VERSION_OF_LINE.get((h["skill"], h["line"]))
+
+
+def asks_version(h):
     asked = {unpack(c)[1] for s in h["asks"] for c in s[1] if c[0] == 18} - {h["skill"]}
     return next((m for m in asked if (m, 1) in S and m in IN_WINDOWS and not S[m, 1]["action"] and lines_of(m)), None)
+
+
+# {(skill, line): the version}, for a file read with a buff always up: one piece of Pierce Through! does not ask for the
+# version, though its hits have the same line as those of the other pieces that do.
+VERSION_OF_LINE = {}
 
 
 def percent_of(h, n):
@@ -432,6 +441,10 @@ for n in skills:
     for old in needs[n] | {m for m in skills if m != n and needs[n] & set(RANKS[m])}:
         if n in flows and not name_of(old).startswith("Flow: "):
             continue
+        # Wukong's last versions have names of their own, not "Absolute: ...": Crush to Bits! is that of Crush III. The skill
+        # table links the two, and they have the same preview and keys. No other class has such a pair.
+        if any(k >> 16 == n for k in S[old, 1]["next"]) and S[n, 1]["preview_hash"] == S[old, 1]["preview_hash"] and key_lines(tables["keys"].get(n, "")) == key_lines(tables["keys"].get(old, "")):
+            replaced_by[old].add(n)
         if re.sub(r"^(Prime|Absolute): ", "", base(n)) == re.sub(r"^(Prime|Absolute): ", "", base(old)).replace("Ninjutsu: ", "").replace("Shuriken: ", "Shuriken "):
             replaced_by[old].add(n)
         elif base(n) == base(old):
@@ -480,6 +493,8 @@ def first_piece(n):
     # Not in general: Wukong's Stretch Further! is the version that spends one.
     rows.sort(key=lambda name: (name not in chart.by_name or chart.by_name[name][0].package != chart.main, n in TEXT_OF and spends.get((n, name), False)))
     rows = [name for name in [S[as_played(n), 1]["action"], *rows] if name in chart.by_name]
+    if VERSION_OF_LINE:  # with the buff of a stronger version always up, the piece that has it
+        rows.sort(key=lambda name: not any((n, h["line"]) in VERSION_OF_LINE and h["skill"] == n for p in route(chart, name) for h in hits(p)))
     attack = lambda h: h["skill"] in (LENT.get(n, ()) if n in TEXT_OF else {n, *LENT.get(n, ())}) and h["flags"] & 512 and (h["line"] != 255 or buff_damage(h))  # noqa: E731
     return next((name for name in rows if any(attack(h) for p in route(chart, name) for h in hits(p))), rows[0] if rows else None)
 
@@ -1044,6 +1059,9 @@ def why_not(n, spec, data):
 
 is_prime_name = lambda n: name_of(n).startswith(("Prime:", "Succession:"))  # noqa: E731
 CHOICES = json.loads((RESEARCH / "choices.json").read_text(encoding="utf-8"))["choices"]
+if game_files_lib.ALWAYS_UP:
+    VERSION_OF_LINE.update({(h["skill"], h["line"]): m for p in on_foot for h in hits(p) if is_attack(h) and (m := asks_version(h))})
+    first_piece.cache_clear()
 result = {"client": 3561, "checked": "2026-12-26", "file": file_name, "class": tables["text"][21, CLASS, 0, 0, 0], "called": {}, "specs": {}}
 for spec, numbers in specs.items():
     if ONLY and spec != ONLY:
@@ -1424,7 +1442,8 @@ for spec, numbers in specs.items():
             pieces = [collections.Counter(percent_of(h, n) for h in hits(p) if h["skill"] == n and is_attack(h) and version_of(h) == m) for p in on_foot]
             seen = {percent: sorted({c[percent] for c in pieces} - {0}) for percent in dict.fromkeys(x[0] for x in damage_lines(m))}
             stronger.add(m)
-            data[n].setdefault("versions", {})[m] = {"name": name_of(m), "cooldown": S[m, 1]["cooldown_ms"] / 1000, "damage": [[float(x[0]), x[1]] for x in damage_lines(m)], "hits_found": seen}
+            data[n].setdefault("versions", {})[m] = {"name": name_of(m), "cooldown": S[m, 1]["cooldown_ms"] / 1000, "damage": [[float(x[0]), x[1]] for x in damage_lines(m)], "hits_found": seen,
+                                                     **({"crit": critical(m), "tooltip": other_lines(m), "ranks": sorted(set(RANKS.get(m, [])) - {m} - {k for d in data for k in RANKS.get(d, [d])})} if game_files_lib.ALWAYS_UP else {})}
         tally[how] += 1
         print("  ", n, name_of(n), "| tooltip", least, "| found", {k[3:]: (found[k], full[k]) for k in list(found)[:4]}, "|", how, seen if "NO" in how or "alone" in how else "")
     result["called"][spec] = {m: d for m, d in result["called"][spec].items() if m not in stronger}

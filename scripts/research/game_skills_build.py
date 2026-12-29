@@ -191,6 +191,48 @@ def is_middle(name, starts):
         all(p.get(k) == first.get(k) for k in ('start', 'end', 'speed', 'hits')) for other, s in starts.items() if other != name for p in s['pieces'][1:])
 
 
+def as_version(skill):
+    """The skill as the stronger version of it that is always on (`always_up` in steps.json): the damage, the critical hit
+    rate and the text of that one, and its hits as the skill's own, so that they give the skill's buffs. A skill with no such version: as it is."""
+    (version, found), = skill['versions'].items() if len(skill.get('versions', {})) == 1 else ((None, {}),)
+    if 'tooltip' not in found:
+        return skill
+    lines = list(dict.fromkeys(percent for percent, _ in found['damage']))
+
+    def turned(value):
+        if isinstance(value, list):
+            return [turned(v) for v in value]
+        if not isinstance(value, dict):
+            return value
+        if 'frame' in value and 'line' in value:
+            if value.get('version') != int(version):
+                sys.exit(f"{skill['name']}: a hit is not of its stronger version, {version}")
+            return {**{k: v for k, v in value.items() if k not in ('version', 'percent')}, 'line': lines.index(value['percent'][0]) + 1}
+        return {k: turned(v) for k, v in value.items()}
+    return {**{k: v for k, v in skill.items() if k not in ('versions', 'lines')}, 'starts': turned(skill['starts']), 'damage': found['damage'], 'crit': found['crit'],
+            'tooltip': found['tooltip'], 'tooltip_hits': sum(hits for _, hits in found['damage'])}
+
+
+def lent(skill, number, skills, entry):
+    """The skill with what the state gives it (`lends` of an `always_up` entry): a buff of the state's own skill, on every hit
+    of its own, and the line of that skill's tooltip that says so."""
+    given = entry.get('lends', {})
+    if int(number) not in given.get('skills', ()):
+        return skill
+    buff, = (b for b in skills[str(entry['skill'])]['buffs'] if b['type'] == given['type'])
+    place = len(skill['buffs'])
+
+    def marked(value):
+        if isinstance(value, list):
+            return [marked(v) for v in value]
+        if not isinstance(value, dict):
+            return value
+        if 'frame' in value and 'line' in value:
+            return {**value, 'buffs': [*value.get('buffs', []), place]}
+        return {k: v if k in ('passive_hits', 'summons') else marked(v) for k, v in value.items()}
+    return {**skill, **{k: marked(skill[k]) for k in ('starts', 'continues') if k in skill}, 'buffs': [*skill['buffs'], buff], 'tooltip': [*skill['tooltip'], given['line']]}
+
+
 def skill_out(number, skill, gone, led):
     """One skill with the game's values, as game-skills.json has it."""
     out = {k: skill[k] for k in ('name', 'cooldown', 'mp', 'stamina', 'hp', 'damage', 'crit') if k in skill}
@@ -257,7 +299,10 @@ def build(folder, data, spec, skills, entries, choices, figures=(), steps=()):
     for number, skill in skills.items():
         if number in ignored:
             continue
-        skill, changed = dict(skill), []
+        skill, changed = dict(as_version(skill)), []
+        for e in steps:
+            if e['spec'] == folder and e['kind'] == 'always_up':
+                skill = lent(skill, number, skills, e)
         for e in mine:
             if e['kind'] != 'ignore' and str(e['skill']) == number:
                 game = skill[e['field']]
@@ -306,7 +351,7 @@ def steps_file():
 
 
 # What an entry of steps.json may have besides.
-OPTIONAL = {'move': {'played_as', 'repeats'}, 'holds': {'variables'}, 'goes_on': {'from', 'repeats'}}
+OPTIONAL = {'move': {'played_as', 'repeats'}, 'holds': {'variables'}, 'goes_on': {'from', 'repeats'}, 'always_up': {'lends'}}
 
 
 def step_problems():
@@ -334,6 +379,12 @@ def step_problems():
         skills = known.get(e['spec'], {})
         if missing := [n for n in (e['skill'], *e.get('of', []), *([e['repeats']] if 'repeats' in e else [])) if not skills.get(str(n), {}).get('starts')]:
             out.append(f'{w}: no skill with a start in the data file: {missing}')
+        if 'lends' in e:
+            given = e['lends']
+            if set(given) != {'type', 'line', 'skills'} or [n for n in given['skills'] if not skills.get(str(n), {}).get('starts')]:
+                out.append(f'{w}: lends needs type, line and skills with a start in the data file')
+            elif sum(b['type'] == given['type'] for b in skills[str(e['skill'])]['buffs']) != 1 or not any(given['line'] in x for x in skills[str(e['skill'])]['tooltip']):
+                out.append(f'{w}: lends names one buff of the skill, by its type, and what its tooltip says of it')
         if kind == 'begins' and e['begins'] not in ('moving', 'after') or kind == 'not_in' and not set(e['styles']) <= set(STYLES):
             out.append(f'{w}: {value} has a value that is not known')
     return out

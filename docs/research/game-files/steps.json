@@ -20,6 +20,23 @@
       "source": "the installed client 3561: the ways in that ask for 30 pieces, 10 for a shard"
     },
     {
+      "spec": "wukong-ascension",
+      "skill": 9605,
+      "kind": "always_up",
+      "buff": 12889,
+      "lends": {"type": 39, "line": "All AP +22 for 10 sec on hits", "skills": [9522, 9536, 9540, 9544, 9553, 9557, 9561, 9568, 9603, 9608, 9611, 9614, 9627]},
+      "why": "Fighting Buddha is counted as always on: a combo that uses up its Do energy is not valid. With it 11 skills come out in their stronger version.",
+      "source": "user, 2026-12-28"
+    },
+    {
+      "spec": "wukong-ascension",
+      "skill": 9605,
+      "kind": "always_full",
+      "amount": 40,
+      "why": "The stronger versions ask for Do energy, of which 40 is all: 2.5% is 1. A combo starts with all of it.",
+      "source": "the installed client 3561: the ways in that ask for 1 and for 40; user, 2026-12-28"
+    },
+    {
       "spec": "maehwa-succession",
       "skill": 4674,
       "kind": "always_up",

@@ -37,6 +37,9 @@ skills a class and spec has"):
                 Drakania's two halberd forms) stay apart. A lower rank of
                 such a name goes with the skill whose numbers it follows
                 on from, else with the highest one.
+                A skill that a later version of another name replaces (Crush
+                III of Wukong, by Crush to Bits!) has that one as its top,
+                as the game-file data says it (`later_versions`).
     base        on the highest rank of a "Prime:", "Succession:" or
                 "Absolute:" skill: the highest ranks of the skills it is a
                 version of. A base is a skill with none of those prefixes
@@ -120,9 +123,28 @@ def last_ranks():
     return out
 
 
-def versions(kept, last=frozenset()):
+def later_versions():
+    """{number: the skill that takes its place}, for the versions whose name does not say so: Crush III (9543) and
+    Crush to Bits! (9544) of Wukong. From `left_out` of the game-file data, and the `ranks` of its stronger versions."""
+    out = {}
+    for path in glob.glob(os.path.join(GAME_FILES, '*.json')):
+        with open(path, encoding='utf-8') as fh:
+            data = json.load(fh)
+        for gone in data.get('left_out', {}).values():
+            for n, row in gone.items():
+                m = re.match(r'replaced by (\d+) (.*)', row['why'])
+                if m and not m.group(2).startswith(VERSION_NAMES):
+                    out[int(n)] = int(m.group(1))
+        for skills in data.get('specs', {}).values():
+            for n, skill in skills.items():
+                for version in skill.get('versions', {}).values():
+                    out.update({rank: int(n) for rank in version.get('ranks', [])})
+    return out
+
+
+def versions(kept, last=frozenset(), later=()):
     """({lower rank: highest rank}, {version: [bases]}, {class: [versions with no base]}).
-    `last`: numbers that are never a lower rank."""
+    `last`: numbers that are never a lower rank. `later`: later_versions()."""
     groups = {}
     for n, s in kept.items():
         groups.setdefault((RANK.sub('', s['name']), tuple(s['classes'])), []).append(n)
@@ -140,6 +162,9 @@ def versions(kept, last=frozenset()):
             # Ranks of one skill mostly have numbers in a row.
             row = [m for m in own if all(k in numbers for k in range(min(n, m), max(n, m)))]
             top[n] = min(row, key=lambda m: abs(m - n)) if row else best
+    later = {n: m for n, m in dict(later).items() if n in kept and m in kept}
+    top = {**{n: later.get(m, m) for n, m in top.items()}, **later}
+    highest = [n for n in highest if n not in later]
     bases_by_name = {}
     for n in highest:
         name = RANK.sub('', kept[n]['name'])
@@ -376,7 +401,7 @@ def main():
             shown = ', '.join(f'{n} {skills[n]["name"]}' for n in notes[key][:12])
             print(f'  {len(notes[key])} {label}: {shown}{" ..." if len(notes[key]) > 12 else ""}')
 
-    top, base, unmatched = versions(kept, last_ranks())
+    top, base, unmatched = versions(kept, last_ranks(), later_versions())
     print(f'{len(top)} lower ranks; {len(base)} versions with a base; with none, per class '
           f'(Prime or Succession / Absolute):')
     for cls in order:

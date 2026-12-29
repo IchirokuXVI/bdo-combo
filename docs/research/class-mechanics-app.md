@@ -71,7 +71,7 @@ a skill because of a state ([decision 0081](../../specs/decisions/0081-what-a-cl
 |  | Fleche after Torrent or Hazy Path | no | a third of the damage for that pair | S71; a fault that may be put right |
 | Striker Succession | Roaring Tiger and Savage Fang with shards | yes, since 2026-12-28 | nothing | Roaring Tiger x1.211 on all 3 hits, measured by the owner (2026-12-28); Savage Fang x1.3 on the first attacks (S71) |
 |  | Prey Hunt | yes, since 2026-12-28 | nothing | counted for two of three skills already |
-| Wukong | Fighting Buddha | partly | N7, counted as always on | the versions are known; 12 empowered skills use what one C in a combo gives back |
+| Wukong | Fighting Buddha | yes, since 2026-12-28 | nothing | always on; a combo may not use up the Do energy; 12 empowered skills use what one C in a combo gives back |
 |  | Final version in place of rank III | yes, since 2026-12-28 | nothing | 15 skills with the same keys (tooltips) |
 |  | The gourd out of another skill | yes | nothing: it has a start of its own | 3 hits, not 5 |
 | Drakania Succession | Ions | yes, since 2026-12-28 | nothing | who gives and who takes (tooltips, S71); only on hit (S260) |

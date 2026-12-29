@@ -252,10 +252,12 @@ What a class builds up:
 | `states` | `start` | no | how much there is at the first step of a combo. Left out: none |
 | `states` | `class_buff` | no | `true`: it is up while the class buff is, and only then |
 | `states` | `wait_ends` | no | `true`: a wait ends it |
+| `states` | `never_empty` | no | it may never run out: a combo in which it does is not valid. `spare`: how much of it the generator and the suggestions leave. One state of a class at most, with a `start` and no `seconds` |
 | `groups` | `states`, `most`, `why` | yes | states of which only `most` can be up at once: one more ends the oldest |
 | `gives` | `state`, `skills` | yes | the state, and the numbers of the skills that give it |
 | `gives` | `amount` | no | how much each use gives. Left out: 1 |
-| `gives` | `on` | no | `hit`: once a hit has landed. Left out: when the skill is used |
+| `gives` | `on` | no | `hit`: once a hit has landed. `each-hit`: `amount` for every hit that lands. Left out: when the skill is used |
+| `costs` | `state`, `skills`, `amount` | yes | how much of the state each use of these skills takes. A skill is there once |
 | `versions` | `skill`, `what`, `why`, `source`, `tooltip` | as above | `tooltip` has every one of `percents` |
 | `versions` | `percents` or `by` | no | the damage of each attack in playing order (a start with fewer has the last ones), or a factor on each. Neither: the usual damage. The first version that fits counts, so one after a version that asks for something may ask for nothing: it is what the skill does without |
 | `versions` | `starts` | no | the starts of the skill that have it. Left out: every one |
@@ -490,7 +492,7 @@ An entry of `skills`:
 | `name` | yes | the skill's name in the source, rank included |
 | `classes` | yes | one or more names of `classes`, in that order: every class that has the skill |
 | `spec` | no | `Succession` or `Awakening`. Left out: neither, or not known |
-| `top` | no | on a lower rank of a skill: the `no` of its highest rank (same name without the rank number, same classes). Left out on the highest rank, and on every skill of the game-file data: each is a last rank, also when two skills share a name (Wukong's forms, Drakania's two halberd forms) |
+| `top` | no | on a lower rank of a skill: the `no` of its highest rank (same name without the rank number, same classes). Left out on the highest rank, and on every skill of the game-file data: each is a last rank, also when two skills share a name (Drakania's two halberd forms). A skill that a later version with another name replaces has that one: Crush III (9543) of Wukong has Crush to Bits! (9544), and so has its empowered version (9625) |
 | `base` | no | on the highest rank of a `Prime:`, `Succession:` or `Absolute:` skill: the `no` of the highest ranks of the skills it is a version of, ascending. Left out when none is found: it is a skill of its own. How they are found: [skill-classes.md](../docs/research/skill-classes.md), "Versions of a skill" |
 
 A skill of every class (evasion, the Black Spirit's Rage transfer) is not in
@@ -682,7 +684,7 @@ No combo or layout offers it; the Skills page shows it, with why
 | `buffs` | yes | a list of buffs, below. A hit names a buff by its place in this list, from 0 |
 | `hits_check` | no, on a skill with damage | how the attacks in the pieces compare with the tooltip, in the words of [`classes.md`](../docs/research/game-files/classes.md). One that starts with `NO` is not explained: the app counts the hits the pieces give and says "estimated" |
 | `hits_under` | no | the skill whose number, and so whose damage and buffs, every attack of this one carries. Its own number: `damage` is our value, of a skill counted "on one enemy" or one whose every start lands more attacks than our value has hits (Absolute: Last Words), and counts in full in place of the attacks |
-| `versions` | no | Wukong: skill number → `name`, `damage` of a stronger version that does the damage of the hits with `version` |
+| `versions` | no | skill number → `name`, `damage` of a stronger version that does the damage of the hits with `version`. No skill has it today: Wukong's are always the stronger one (`always_up`, below) |
 | `starts` | yes | start (`a`, `b`, …) → a route, below: the ways the skill can begin. `{}`: a skill with no damage, which has no time |
 | `continues` | no | a route: the pieces when a key is held or pressed on, for a skill that does more damage so and no start of which is `held` |
 | `form` | no | what the skill becomes in Succession: `no`, `name`, `damage`, `hits_check`, and a route (`pieces`, `cuts`) when it has attacks of its own. Its damage counts in place of the skill's |
@@ -744,7 +746,7 @@ given when the skill is used.
 | `frame` | yes | the frame it lands. After the `end` of its piece: it never lands, and no way out counts it (6 skills, such as Lunar Dash) |
 | `line` | yes | which damage line: n is the n-th different percentage of `damage`. 255: none; it does the damage of `percent`, or only gives a buff |
 | `percent` | no | a list: damage the attack carries itself, in place of a line |
-| `version` | no | Wukong: the skill number of `versions` whose damage it does |
+| `version` | no | the skill number of `versions` whose damage it does |
 | `buffs` | no | places in the list of buffs of the skill whose number the attack has, given to monsters. That is this skill's `buffs`, except for a hit with `percent` and in a skill with `hits_under`: their numbers are not in the file. A place past the end of the list names nothing here |
 | `pvp` | no | the same, given to players |
 | `extra`, `aimed` | no | `true`: marks for how many attacks reach one enemy ([`effects.md`](../docs/research/game-files/effects.md)) |
@@ -848,8 +850,8 @@ Head: `checked`, `region`, `patch`. `steps`: a list of entries with `spec`,
 |---|---|---|
 | `move` | `played_as`, if it differs; `repeats`, if it attacks | a movement skill with no damage that is a step, with its time and its ways in and out. `played_as`: the skill number its pieces use (4976 of Kunoichi Succession plays 920). `repeats`: the skill whose attacks it does once more (Blink, 9966 of Agent Awakening: 9164; the second spear of Celestial Spear, 775 of Valkyrie) |
 | `never_up` | `buff` | the class file is read as if this buff were never on: no way in and no piece that asks for it. Deadeye is read with Regular Ammo |
-| `always_up` | `buff` | the file of this spec is read as if this buff were always on: a piece that turns into another one at its first frame with it is that one, and no way in or out that the buff rules out is left. Maehwa Succession is read with Red Blade |
-| `always_full` | `amount` | the file of this spec is read as if so much of the class's counter were always there: the ways and pieces that ask for it are taken. Drakania Succession (18 ions) and Mystic Succession (30 pieces of shards); what they do without is a version in `class-mechanics.json` |
+| `always_up` | `buff` | the file of this spec is read as if this buff were always on: a piece that turns into another one at its first frame with it is that one, and no way in or out that the buff rules out is left. Maehwa Succession is read with Red Blade. Wukong is read with Fighting Buddha: a skill with a stronger version then has the damage, the critical hit bonus and the text of that one. `lends`, if the state gives its skills a buff: `type`, the one buff of `skill` that it is; `line`, what the tooltip of `skill` says of it; `skills`, those that give it on a hit |
+| `always_full` | `amount` | the file of this spec is read as if so much of the class's counter were always there: the ways and pieces that ask for it are taken. Drakania Succession (18 ions), Wukong (40 of the Do energy) and Mystic Succession (30 pieces of shards); what they do without is a version in `class-mechanics.json` |
 | `holds` | `buff`; `variables`, if its ways ask for one | this skill is read as used with the buff on, as the skill all its ways in come out of gives it: Charged Stub Arrow, with the arrows of Stub Arrow. With `variables` (name → value) the ways into it from any skill count as met: whether the player has it is then a rule of `class-mechanics.json` |
 | `own_pieces` | `pieces` | these pieces are the skill's own, though the ways into them name another skill: the shot of the last arrow |
 | `goes_on` | `from`, `to`, `repeats` | the skill begins with the piece `from`, and a tap of its key leaves that one for `to`, which has the attacks of the skill `repeats`: the first shot of Stub Arrow. The skill then has that one's damage and critical hit bonus, and `damage_of` names it |

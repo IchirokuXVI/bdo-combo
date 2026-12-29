@@ -81,8 +81,8 @@ as `top` and `base` (`research-data-files.md`).
 
 | Count | Value |
 |---|---|
-| Lower ranks (`top`) | 3,937 |
-| Highest ranks | 3,613, of which 1,077 versions |
+| Lower ranks (`top`) | 3,960 |
+| Highest ranks | 3,590, of which 1,077 versions |
 | Versions with a base | 931; 159 of them with two or more (one for each class, or a base of each spec) |
 | Versions whose base is an Awakening skill | 49: 47 `Prime:`, 2 `Absolute:` (Warrior's Prime: Solar Flare, whose base Solar Flare IV is Awakening by its page) |
 
@@ -93,6 +93,10 @@ Two skills of one name and class are not two ranks of one skill. Until
 9553, 9557, 9561, 9568, 9608, 9611, 9614) and 3301 Absolute: Pendulum Kick of
 Lahn Awakening. No other class had it on a skill with damage (`computed`: the
 skills of each `game-skills.json` against the app's list).
+
+A later version with another name has no rank in it that says so. Since 2026-12-28 the game's files
+give it: 15 skills of Wukong (Crush III, 9543) have the last version (Crush to Bits!, 9544) as their `top`,
+and with them their lower ranks and empowered versions, 48 numbers in all.
 
 Versions with no base, by class (`Prime:` or `Succession:` / `Absolute:`),
 of the versions each class has. With no base, the builder lists such a

@@ -1162,7 +1162,7 @@ works it all out.
 | After all hits, with no way out there | a dash |
 | Conditions | "Not sure: only while <skill> is not learned", "needs Black Spirit's Rage", "needs stamina"; any other: "needs something we could not read". A cancel that needs several names them all, with a comma between |
 | A source | `user, <date>` reads "Tested in-game by Ichiroku, <date>". A link is named by what it is, with who made it and its date: "Video by Kslpx, 2026-09-09", "Class sheet by Netherax, read <date>", "Patch notes, read <date>" |
-| Not shown | `form`, `summons`, and the stronger `versions` of Wukong's skills: no mock draws them |
+| Not shown | `form` and `summons`: no mock draws them |
 
 ## Open questions
 

@@ -100,7 +100,8 @@ Wukong is the exception to the second row. 25 of his skills have a stronger vers
 in the second skill window (Stretch III, 9521, has Stretch!, 9619) that starts no
 piece of its own. Those attacks have the number of the first skill, a line above its
 percentages, and ask for the version to be usable; the version's tooltip has another
-damage. So their damage is read from the version's tooltip. No other class has this.
+damage. So their damage is read from the version's tooltip. No other class has this. The app counts the
+version always (decision 0085), so the first skill's own damage is in no file it reads.
 
 A "Succession: ..." skill that nothing starts works much the same way: 11 skills hit with
 the Succession skill's damage, under its number or with a line above their own

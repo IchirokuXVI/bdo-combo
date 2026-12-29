@@ -141,7 +141,7 @@
  },
  "wukong-ascension": {
   "notes": [
-   "25 skills have a stronger version in the second skill window, which starts nothing itself: the data has it under `versions`, and its hits are marked `version`.",
+   "The file is read with Fighting Buddha always on (steps.json). 11 skills have a stronger version in the second skill window, which starts nothing itself: the data has it under `versions`, and all their hits are marked `version`.",
    "Buddha's Finger's version has 1 attack in a piece; the tooltip's 2 come in two pieces."
   ]
  },
