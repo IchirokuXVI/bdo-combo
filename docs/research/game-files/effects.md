@@ -312,6 +312,13 @@ then the tooltip lines with those words, and how many have their buff.
 table, it has a length, and a line of its own skill's tooltip says the same: 549 buffs of
 the 2,187 skill numbers. Every other buff is kept without `gives`.
 
+**A mark that a passive names** (2026-12-29, client 3561). The tooltip of 4632 Prime: Shadow Brand
+says that the hits of five other skills apply "Assassin's Mark effect", and that it is "All Damage
+Reduction -20 for 5 sec". Those skills (4640, 4650, 4654, 4659, 4662) hold the buff, and their own
+tooltips do not name it: they are 5 of the "no such line" of `monster_dp`. They get `gives` from the
+passive's line. No other passive says it so. The rest of those lines stay without a value, some
+because they need a learned skill (9993 Piercing Round, of Agent).
+
 **On a hit or on use.** Of those 549 buffs, a hit of the skill lists 164 and no hit lists
 385. Over every line read here and below (one-off count, not kept): 466 of 500 lines that
 say "on hits" are of a buff a hit lists, and 435 of 444 lines that say "when using the

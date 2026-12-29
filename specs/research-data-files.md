@@ -710,6 +710,11 @@ No combo or layout offers it; the Skills page shows it, with why
 
 A buff has `gives` only when its type is one the research names, it has a
 length, and a line of the skill's own tooltip says the same value and length.
+A mark is the one exception: a buff that a hit gives also has it when a passive
+of the spec (`command` is `Passive` in `skill-tooltips.json`) says that the hits
+of the skill, named in brackets, apply an effect, and gives that effect this
+value and length. Kunoichi's 4632 Prime: Shadow Brand is the only one. A passive
+that says it in other words, such as Agent's Piercing Round (9993), gives nothing here.
 The types, the method and the counts:
 [`effects.md`](../docs/research/game-files/effects.md), "What a buff type
 gives". A buff without `gives` counts for nothing in DPS. A skill's list also

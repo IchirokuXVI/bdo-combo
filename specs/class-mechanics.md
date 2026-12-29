@@ -15,7 +15,7 @@ What each class and spec builds up, uses or switches, and how that counts in a c
 
 | Class and spec | Mechanic | Status |
 |---|---|---|
-| [Kunoichi Succession](#kunoichi-succession) | the three jutsu and their release | accepted by the owner, 2026-12-27 |
+| [Kunoichi Succession](#kunoichi-succession) | the three jutsu and their release, Assassin's Mark | accepted by the owner, 2026-12-27 |
 | [Ninja Succession](#ninja-succession) | Shadow Blade's poison; Concealment | draft, 2026-12-27 |
 | [Musa Succession](#musa-succession) | Prime: Serene Mind; uses on cooldown | draft, 2026-12-27 |
 | [Agent Awakening](#agent-awakening) | Soul Snatch; Blink; Piercing or Explosive Round | draft, 2026-12-27 |
@@ -154,6 +154,7 @@ Status: accepted by the owner on 2026-12-27. Page: [mechanics.md](../docs/resear
 | Length | 30 s, started again by each use that gives it |
 | Release | 4664 Prime: Wheel of Wrath and 4663 Prime: Danse Macabre, used with all three up, do the damage of the release in place of the plain attack. With one or two up: the plain attack, and the marks stay |
 | Ends | a release ends all three. A use of 4664 left before its first hit ends none |
+| Assassin's Mark (4632 Prime: Shadow Brand, a passive) | a hit of 4640, 4650, 4654, 4659 or 4662 used off cooldown gives the target Monster DP -20 for 5 s, started again by each such hit. A use left before its first hit gives none. It shares its place with the -15 of 4031 Ninjutsu: Ankle Splitter: only the higher counts. The add-on of -20 is added to it (owner, 2026-12-29) |
 | 4664 on cooldown | with all three up: the full release, and the cooldown is not started again. Without them: not offered |
 | 4663 on cooldown | cannot be used |
 | 3114 Absolute: Heart Aiming | needs Concealment. Only 3123 Absolute: Shadow Slash and 2754 Ninjutsu: Sinew Cut lead into it: never first, and never after a wait |
@@ -179,6 +180,7 @@ Status: accepted by the owner on 2026-12-27. Page: [mechanics.md](../docs/resear
 | 4664 | 3368% x2, then 3368% x2 = 13 472% | 4032% x2, then 10 478% x2 = 29 020% | tooltip; the owner measured all four on a scarecrow, off and on cooldown (2026-12-26) |
 | 4663 | 5152% x2 = 10 304% | 7484% x2 = 14 968% | tooltip |
 | the marks | | buffs 18679, 18680, 18681, groups 690, 691, 692, 30 s | client; the owner (2026-12-26) |
+| Assassin's Mark | | Monster DP -20, 5 s, group 2069, level 134. 4031: -15, 10 s, group 2069, level 100 | tooltips of 4632 and 4031; client 3561 |
 
 **Data**
 
@@ -189,6 +191,7 @@ Status: accepted by the owner on 2026-12-27. Page: [mechanics.md](../docs/resear
 | | the ways out of 3123 after 1 hit: frame 23 of its second piece into 4654, 25 into the others that lack one. The data has them only after the second hit, as it keeps the held way (N18) |
 | Added 2026-12-28 | that a skill can be used on cooldown, and what can start it (N14) |
 | | the time of 920 Ghost Step and its links, both ways, under 4976 |
+| Added 2026-12-29 | the value of Assassin's Mark on the five skills, which `game_skills_build.py` takes from the tooltip of the passive ([research-data-files.md](research-data-files.md), "A buff") |
 
 **At the start.** No jutsu is up at the first step. A loop carries what is left into its next
 pass, with its time. A loop that closes with a release carries none.
@@ -198,33 +201,34 @@ pass, with its time. A loop that closes with a release carries none.
 **Check**, `computed` with 2220 AP in Hermesia, 63% critical hit rate and the class's own, critical hit damage
 279.5% and no toggles (`src/data/examplePlayer.ts`; a first visit has other stats since decision 0084) by
 [`mechanics_kunoichi_succession.mjs`](../scripts/research/mechanics_kunoichi_succession.mjs),
-and the damage by hand. 4664 has a critical chance of 100%. When it is used, All AP +20 is up:
+and the damage by hand. 4664 has a critical chance of 100%. When it is used, All AP +20 and Assassin's Mark are up:
 
-- plain: 13 472 × 2.795 × 265 / 245 = 40 728
-- release: 29 020 × 2.795 × 265 / 245 = 87 732
+- plain: 13 472 × 2.795 × 285 / 245 = 43 802
+- release: 29 020 × 2.795 × 285 / 245 = 94 353, and 87 732 (× 265 / 245) without the mark
 
 `4660 4640 4643 4664 4661 4659 4662 4664`: two rounds of Ghost, Soul, Spirit and a release.
 
-| step | today: start | damage | with the rule: start | damage |
-|---|---|---|---|---|
-| 4 4664 | 1.15 s | 40 728 | 1.15 s | 87 732 |
-| 8 4664 | 8.15 s, after a wait of 3.74 s | 40 728 | 4.18 s, on cooldown | 87 732 |
-| the whole combo | 9.75 s | 297 294, 30 498 %/s | 5.78 s | 391 302, 67 709 %/s |
+| step | start | damage without the mark | damage |
+|---|---|---|---|
+| 1 and 2, 4660 and 4640 | 0 s | 60 659 | 60 659: no hit has given the mark yet |
+| 4 4664 | 1.15 s | 87 732 | 94 353 |
+| 8 4664 | 4.18 s, on cooldown | 87 732 | 94 353 |
+| the whole combo | 5.78 s | 391 302, 67 709 %/s | 416 257, 72 027 %/s |
 
-The damage grows by 2 × (87 732 − 40 728) = 94 008.
+The hits of 4640, 4659 and 4662 come less than 5 s apart, so the mark is up for steps 3 to 8:
+60 659 + (391 302 − 60 659) × 285 / 265 = 416 256.
 
-| combo of the page | today | with the rule |
-|---|---|---|
-| A, of a player | 16.75 s, 30 359 %/s | 8.12 s, 80 011 %/s |
-| B, of a player | 18.55 s, 29 185 %/s | 8.94 s, 76 695 %/s |
-| ours, best of the generator at 16 s | 15.25 s, 79 681 %/s | 15.25 s, 83 741 %/s |
-| the best one found by changing combos step by step at 15.2 to 16 s, not by the generator, without Ghost Step | | 15.37 s, 87 525 %/s |
-| the same search with Ghost Step | | 15.24 s, 90 343 %/s, with five releases of 4664 and Ghost Step twice |
+| combo of the page | length | without the mark | %/s |
+|---|---|---|---|
+| A, of a player | 8.12 s | 80 011 | 85 486 |
+| B, of a player | 8.94 s | 76 695 | 81 504 |
+| ours, best of the generator at 16 s before the jutsu counted | 15.25 s | 83 741 | 86 952 |
+| the best one found by changing combos step by step at 15.2 to 16 s, not by the generator, with five releases of 4664 and Ghost Step twice | 15.24 s | 90 343 | 94 916 |
 
-Ghost Step: that last combo without its two Ghost Steps does the same damage in 15.78 s, 87 230 %/s, so they
+Ghost Step: that last combo without its two Ghost Steps does the same damage in 15.78 s, 91 646 %/s, so they
 are worth 3.6%. Leaving a skill before its first hit added nothing to it. It does pay in the short
 combo above: with 4662 cut short by Ghost Step before it hits, 4.74 s and
-327 544, 69 135 %/s, 2.1% more a second for less damage in all.
+347 686, 73 386 %/s, 1.9% more a second for less damage in all.
 
 Measured: a hit of 3368% did 483.9, of 4032% 579.3 and of 10 478% 1505.6. That is 0.1437 for
 each percent in all three, so the release has no other bonus.
