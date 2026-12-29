@@ -561,8 +561,20 @@
    ]
   },
   "wukong-ascension": {
+   "shown": {"about": "Fighting Buddha lasts while there is Do energy. Its skills take 2.5%, and Unleashed: Tusita's Gourd gives 10% a hit."},
+   "states": [
+    {"id": "do-energy", "name": "Do energy", "most": 40, "start": 40, "worth": 2.5, "units": "%", "never_empty": {"spare": 8},
+     "why": "Fighting Buddha ends when the Do energy runs out. A combo starts with all of it and may not use it up; the generator keeps at least 20%."}
+   ],
+   "costs": [
+    {"state": "do-energy", "skills": [9522, 9536, 9540, 9544, 9553, 9557, 9561, 9568, 9603, 9608, 9611, 9614, 9627, 9647], "amount": 1}
+   ],
+   "gives": [
+    {"state": "do-energy", "skills": [9618], "amount": 4, "on": "each-hit"}
+   ],
    "added": [
-    {"skill": 9608, "what": "Shadow", "percent": 3087, "hits": 4, "tooltip": 9638, "why": "Fighting Buddha is always on, and with it the skill has a Shadow Effect too."}
+    {"skill": 9608, "what": "Shadow", "percent": 3087, "hits": 4, "tooltip": 9638, "why": "Fighting Buddha is always on, and with it the skill has a Shadow Effect too."},
+    {"skill": 9611, "what": "Shadow", "percent": 3087, "hits": 2, "tooltip": 9641, "why": "Fighting Buddha is always on, and with it the skill has a Shadow Effect too."}
    ]
   }
  }

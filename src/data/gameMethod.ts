@@ -528,6 +528,7 @@ export function gameSource(file: GameSkillsFile, learned: readonly string[] = []
       landed: byTooltip(skill)
         ? whole || tooltipDamage(skill.form?.damage ?? skill.damage) === 0
         : landed.length > 0 || line.hits.length === 0,
+      landings: attacks.landed,
       into: cut?.[2],
       unsure: cut !== undefined && cut.length > 4,
     }

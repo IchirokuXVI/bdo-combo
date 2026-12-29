@@ -1311,20 +1311,22 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/wukong-ascens
 
 | | |
 |---|---|
-| Do energy | 0 to 100%. C (9618) gives half of it or more (the owner); 50% from standing and 30% right after another skill (S265, a player), where it also has 3 hits of its 5; an empowered skill takes 2.5% |
-| Fighting Buddha | while there is Do energy: 11 skills are empowered (9544 8334% x2 becomes 9626 9667% x2; 9608 10 551% x2 becomes 13 190% x2 and 3087% x4), AP +22 |
+| Do energy | 0 to 100%. C (9618) gives 10% a hit (its tooltip): 50% from standing and 30% right after another skill, where it has 3 hits of its 5 (S265, a player, says the same). An empowered skill takes 2.5% (the tooltips of 14 skills) |
+| Fighting Buddha | while there is Do energy: 11 skills are empowered (9544 8334% x2 becomes 9626 9667% x2; 9608 10 551% x2 becomes 13 190% x2 and 3087% x4), with a critical hit rate of +100% for +50%. Every "Fighting Buddha-empowered" skill gives All AP +22 for 10 s on hits (tooltip of 9605) |
 | Final version | picked when learned: takes the place of rank III |
 | Hair (9601) | 10 s: a shadow adds 3087% a hit on some skills |
 
-**Simplification**: Fighting Buddha is always on: with a C now and then it never ends (the owner, 2026-12-26). The empowered version is the only one that counts.
+**Rule of the combo** (the owner, 2026-12-28; [decision 0085](decisions/0085-a-state-that-may-never-run-out.md)): Fighting Buddha is always on, and only the empowered versions count. A combo starts with all the Do energy and is not valid once it reaches 0%. The generator and the suggestions keep 20% or more.
 
-**Data**: the 4 hits of 3087% of the empowered 9608 were added on 2026-12-28 (38 728%). Since then the final versions stand in the list of skills in place of rank III, 15 of them, all the ones with the same keys. The app already counts the empowered versions of 9544 and 9608.
+**Simplification**: the energy that hits of other skills give is not counted: no source says how much. The hair's shadows on skills that have no "Shadow Effect" of their own are not counted.
+
+**Data**: the shadow hits of 3087%, 4 of 9608 (38 728% in all) and 2 of 9611 (27 476%), are in `class-mechanics.json`, with no critical hit bonus: their part of the tooltip gives none. The final versions stand in the list of skills in place of rank III, 15 of them, all the ones with the same keys; rank III is gone from the app, and so is the plain Ignite! (9545).
 
 **At the start**: full Do energy.
 
 **Needs**: N7, N10, N11.
 
-**Check**: 12 empowered skills take 12 x 2.5 = 30%, what one C in the middle of a combo gives back (S265). From standing, or with the core Drain, it is 50%: 20 skills.
+**Check**: 12 empowered skills take 12 x 2.5 = 30%, what one C in the middle of a combo gives back (S265). From standing, or with the core Drain, it is 50%: 20 skills. From full, the 40th skill takes the last of it (`src/data/classStates.test.ts`).
 
 ## Mystic Succession
 

@@ -502,6 +502,13 @@ export function lowerDamage(source: MethodSource, result: ComboResult, nameOf: N
   })
 }
 
+/** "Unleashed: Tusita's Gourd gives it.", for a step at which a state runs out. */
+export function refills(source: MethodSource, name: string | undefined, nameOf: NameOf): string | undefined {
+  const state = source.mechanics?.states?.find((one) => one.name === name)
+  const text = state && giversText(source.mechanics!, state, nameOf)
+  return text ? `${text}.` : undefined
+}
+
 /** "Legacy leads into it.", for a step that needs another form. */
 export function leadsInto(source: MethodSource, form: string | undefined, nameOf: NameOf): string | undefined {
   const { forms = [], to_form: leads = [] } = source.mechanics ?? {}

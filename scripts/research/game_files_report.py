@@ -174,7 +174,7 @@ out = [f"# {title} from the game's files", "",
        f"| ways into a skill, on foot, with a condition that has no name | {unnamed['any']} of {ways}" + (": " + ", ".join(f"{k} {v}" for k, v in unnamed.most_common() if k != "any") if unnamed["any"] else "") + " |", "",
        "## Differences", ""]
 rows = [f"| {n} | {name} | {what} | {text.replace('|', '/')} | {why} |" for n, name, what, text, why in differences]
-rows += [f"| {n} | {name_of(n)} | damage only in ours | | " + (f"replaced here by {later[n]} {name_of(later[n])}" if later[n] else reason(n, "damage only in ours")) + " |" for n in missing_here]
+rows += [f"| {n} | {name_of(n)} | damage only in ours | | " + (f"replaced here by {later[n]} {name_of(later[n])}" if later[n] else (gone_why if (gone_why := data.get("left_out", {}).get(spec, {}).get(str(n), {}).get("why", "")).startswith("replaced by") else reason(n, "damage only in ours"))) + " |" for n in missing_here]
 rows += [f"| {n} | {name_of(n)} | damage only here | | " + reason(n, "damage only here") + " |" for n in missing_there]
 rows += [f"| {n} | {d['name']} | hits | tooltip " + ", ".join(f"{p:g}% x{h}" for p, h in d["damage"]) + "; found " + "; ".join(f"{p}%: {', '.join(map(str, v)) or 'none'}" for p, v in d.get("hits_found", {}).items()) + f" | {reason(n, 'hits')} |"
          for n, d in damaging.items() if d["hits_check"].startswith("NO")]

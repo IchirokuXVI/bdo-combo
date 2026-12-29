@@ -50,7 +50,7 @@ was tested with footage of Ninja and Kunoichi only. For Ranger Awakening, 29 of
 | [Drakania Succession](drakania-succession.md) | 47 | 31 | 31 | 30 | 1998 | 327 |
 | [Maegu Awakening](maegu-awakening.md) | 58 | 44 | 44 | 44 | 3050 | 340 |
 | [Berserker Awakening](berserker-awakening.md) | 64 | 52 | 52 | 50 | 2288 | 41 |
-| [Wukong Ascension](wukong-ascension.md) | 59 | 46 | 46 | 46 | 8563 | 414 |
+| [Wukong Ascension](wukong-ascension.md) | 44 | 31 | 31 | 31 | 2970 | 0 |
 | [Dosa Succession](dosa-succession.md) | 48 | 37 | 37 | 37 | 2220 | 451 |
 | [Scholar Ascension](scholar-ascension.md) | 52 | 40 | 40 | 39 | 2974 | 0 |
 | [Maehwa Succession](maehwa-succession.md) | 57 | 41 | 40 | 41 | 1598 | 67 |

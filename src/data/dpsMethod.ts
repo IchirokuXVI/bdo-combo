@@ -110,6 +110,8 @@ export type Use = {
    * or it has none.
    */
   landed?: boolean
+  /** How many of the skill's own hits have landed. Left out where the data does not say. */
+  landings?: number
   /** The link into the next skill was not seen in footage. */
   unseen?: boolean
   /** The game's files: every way into the next skill needs a condition that could not be judged. */
@@ -363,6 +365,7 @@ export type BreakKind =
   | 'last'
   | 'cooldown'
   | 'form'
+  | 'empty'
 
 export type ComboBreak = {
   /** The step, counted from 1. At a loop's restart: the first step. */
@@ -373,6 +376,8 @@ export type ComboBreak = {
   before?: string
   /** Seconds until it is ready, for `cooldown`. */
   ready?: number
+  /** The name of the state it runs out of, for `empty`. */
+  state?: string
   /** The name of the form it needs, for `form`: at a loop's restart, the one the loop must end in. */
   form?: string
 }
@@ -1135,7 +1140,7 @@ export function rulesOf(
   ) => {
     /** The codes it applies or renews. */
     const applied = new Set<string>()
-    states?.use(started, { skill, at, up, landed: use.landed, start: use.start })
+    states?.use(started, { skill, at, up, landed: use.landed, hits: use.landings, start: use.start })
     // The buffs of a skill are "nullified during cooldown".
     for (const code of up?.has(ON_COOLDOWN) ? [] : use.applies) {
       if (code === without || !lengths.has(code)) continue
@@ -1266,6 +1271,8 @@ export function rulesOf(
     }
     const form = states && upAfter && states.refused(skill, upAfter(use, start, wait > EPSILON))
     if (form) return { broken: { kind: 'form', skill, form } }
+    const state = states && upAfter && states.empties(skill, upAfter(use, start, wait > EPSILON))
+    if (state) return { broken: { kind: 'empty', skill, state } }
     const cooldown = cooldownOf(skill)
     const last = lastUse.get(keyOf(skill))
     if (last !== undefined && cooldown !== undefined) {

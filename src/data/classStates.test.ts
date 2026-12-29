@@ -10,6 +10,7 @@ import musaFile from '../../docs/research/musa-succession/game-skills.json'
 import mysticFile from '../../docs/research/mystic-succession/game-skills.json'
 import wizardFile from '../../docs/research/wizard-succession/game-skills.json'
 import woosaFile from '../../docs/research/woosa-succession/game-skills.json'
+import wukongFile from '../../docs/research/wukong-ascension/game-skills.json'
 import { buildingOptions, fromSeq } from './comboBuilder.ts'
 import { scoreCombo, sourceData } from './dpsMethod.ts'
 import { examplePlayer } from './examplePlayer.ts'
@@ -124,6 +125,29 @@ describe('a cooldown that another skill ends', () => {
       scoreCombo({ seq, kind: 'loop', source: 'ours' }, wizard, optionsOf('wizard-succession')).duration
     expect(passOf('~4999 4963 5308')).toBeCloseTo(30 - 6 - 4, 6)
     expect(passOf('~4963 4999 5308')).toBeCloseTo(30 - 6 - 4, 6)
+  })
+})
+
+describe('a state that may never run out', () => {
+  // class-mechanics.md, "Wukong", Check: each skill takes 2.5% of the Do energy, the gourd (9618) gives 10% a hit.
+  const wukong = dataOf(wukongFile, 'wukong-ascension')
+  const scoreWukong = (seq: string, kind: 'combo' | 'loop' = 'combo') =>
+    scoreCombo({ seq, kind, source: 'ours' }, wukong, optionsOf('wukong-ascension'))
+  const pass = '~9544 ~9553 ~9557 ~9608'
+
+  it('breaks the combo at the skill that takes the last of it, unless it is filled again', () => {
+    expect(scoreWukong(Array(10).fill(pass).join(' ')).break).toEqual({
+      step: 40,
+      kind: 'empty',
+      skill: '9608',
+      state: 'Do energy',
+    })
+    expect(scoreWukong(`${pass} ~9618 ${Array(10).fill(pass).join(' ')}`).break).toMatchObject({ step: 45 })
+  })
+
+  it('lets a loop start again only when each pass gives back what it takes', () => {
+    expect(scoreWukong(pass, 'loop').loopProblem).toMatchObject({ kind: 'empty', state: 'Do energy' })
+    expect(scoreWukong(`${pass} ~9618`, 'loop')).toMatchObject({ break: undefined, loopProblem: undefined })
   })
 })
 

@@ -53,6 +53,11 @@ export type Grown = {
    */
   flows: number
   saved: number
+  /**
+   * What the skills before it have given less what they and this one have taken of the state that may never run
+   * out: a loop that ends below 0 runs out of it in a later pass. 0 for a class with none.
+   */
+  balance: number
   /** The combo's duration and damage if it ends here. None: it cannot be the last skill. */
   end?: { duration: number; damage: number }
 }
@@ -104,6 +109,8 @@ export type Grower = {
    * skill can take its keys at all.
    */
   sound: (combo: Grown, comesOut: (skill: string) => boolean) => boolean
+  /** Whether the last skill leaves enough of a state that may never run out (`never_empty`). */
+  leavesSpare: (combo: Pick<Grown, 'skill' | 'up'>) => boolean
   /** The same of its first skill, when `pass` starts it again. */
   soundAgain: (combo: Grown, pass: Pass, comesOut: (skill: string) => boolean) => boolean
   /** The codes of the buffs that the last skill applies or renews. */
@@ -206,6 +213,7 @@ class Added implements Grown {
   readonly count: number
   readonly flows: number
   readonly saved: number
+  readonly balance: number
   readonly end: Grown['end']
   readonly first: Grown
   /** Its cooldown, seconds. */
@@ -259,6 +267,7 @@ class Added implements Grown {
     this.count = of.count
     this.flows = of.flows
     this.saved = of.saved
+    this.balance = of.balance
     this.end = of.end
   }
 
@@ -411,7 +420,7 @@ export function growerOf(
     if (!bySpeed) gives.set(use, (bySpeed = new Map()))
     let text = bySpeed.get(speed)
     if (text === undefined) {
-      text = `${use.landed} ${use.firstHit?.(speed)} ${use.applies.join(' ')}`
+      text = `${use.landed} ${use.landings} ${use.firstHit?.(speed)} ${use.applies.join(' ')}`
       bySpeed.set(speed, text)
     }
     return text
@@ -460,6 +469,12 @@ export function growerOf(
     return { ...then, started: after.started }
   }
 
+  /** The balance of the combo once its last skill is used like this. The cost of that skill counts already. */
+  const balanceOf = (combo: Grown | undefined, use: Use | undefined) => {
+    const of = rules.states?.balance
+    return of && combo && use ? combo.balance + of(combo.skill, use.landings ?? 0) - of(combo.skill, 0) : 0
+  }
+
   const add: Grower['add'] = (combo, skill, wait = false, left) => {
     const prev = combo && {
       skill: combo.skill,
@@ -500,6 +515,7 @@ export function growerOf(
       count: (combo?.count ?? 0) + 1,
       flows: (combo?.flows ?? 0) + (link?.flow ? 1 : 0),
       saved: (combo?.saved ?? 0) + (link?.saves ?? 0),
+      balance: balanceOf(combo, use) + (rules.states?.balance?.(skill, 0) ?? 0),
       end: last && {
         duration: start + rules.toSeconds(last, speed),
         damage: before + damageOf(skill, last, up),
@@ -513,6 +529,7 @@ export function growerOf(
     const { use, least } = rules.leading({ skill: combo.skill, from: combo.from, hits: left }, first, wait)
     if (!use) return undefined
     if (rules.states?.notClosed(afterOf(combo, use).started.keys())) return undefined
+    if (balanceOf(combo, use) < 0) return undefined
     const end = combo.start + rules.toSeconds(use, combo.speed) + least
     if (!wait && end < combo.ready - EPSILON) return undefined
     const counts = !wait && least === 0 && (source.base(first) ?? 0) > 0 && !repeats(combo, first)
@@ -570,6 +587,7 @@ export function growerOf(
     },
     states: ({ up }) => (rules.states ? upOf(up).states : ''),
     sound,
+    leavesSpare: ({ skill, up }) => rules.states?.empties(skill, up, true) === undefined,
     soundAgain,
     leaves: (combo, skill, own) => leaves(combo.skill, combo.from, skill, own),
     addAll: (combo, steps) => {
