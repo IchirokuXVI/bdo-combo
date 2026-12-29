@@ -31,13 +31,13 @@ const score = (seq: string, kind: 'combo' | 'loop' = 'combo') =>
 describe('what a class builds up', () => {
   it('gives the worked example of Kunoichi Succession', () => {
     // class-mechanics.md, "Kunoichi Succession", Check: two rounds of Ghost, Soul, Spirit and a release.
-    // Each release: 29020 x 2.795 x 265 / 245 = 87732; the second is on cooldown.
+    // Each release, with Assassin's Mark up: 29020 x 2.795 x 285 / 245 = 94353; the second is on cooldown.
     const { steps, duration, damage } = score('4660 4640 4643 4664 4661 4659 4662 4664')
-    expect(steps[3].damage).toBeCloseTo(87732, -1)
-    expect(steps[7].damage).toBeCloseTo(87732, -1)
+    expect(steps[3].damage).toBeCloseTo(94353, -1)
+    expect(steps[7].damage).toBeCloseTo(94353, -1)
     expect(steps[7].start).toBeCloseTo(4.18, 2)
     expect(duration).toBeCloseTo(5.78, 2)
-    expect(damage).toBeCloseTo(391302, -1)
+    expect(damage).toBeCloseTo(416257, -1)
   })
 
   it('is used up, so the next use has none of it and waits for its cooldown', () => {
@@ -48,9 +48,10 @@ describe('what a class builds up', () => {
   it('is given by a use off cooldown that lands no hit, and not used up by one that lands none', () => {
     // 4654 left before its first hit still gives Soul; 4664 left before its first hit leaves all three for the next.
     const given = score('4660 4654:0 4976 4643 4664').steps[4]
+    // No hit has landed, so no Assassin's Mark: 29020 x 2.795 x 265 / 245.
     expect(given.damage).toBeCloseTo(87732, -1)
     const kept = score('4660 4640 4643 4664:0 4646 4664').steps[5]
-    expect(kept.damage).toBeCloseTo(87732, -1)
+    expect(kept.damage).toBeCloseTo(94353, -1)
   })
 
   it('counts the same in the search, which works a combo out one skill at a time', () => {

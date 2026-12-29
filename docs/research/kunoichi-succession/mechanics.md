@@ -1,6 +1,6 @@
 # Kunoichi Succession: mechanics and combos
 
-Checked: 2026-12-27. Region: NA/EU. Patch: 2026-12-24 (client 3561).
+Checked: 2026-12-27, Assassin's Mark 2026-12-29. Region: NA/EU. Patch: 2026-12-24 (client 3561).
 Tooltips: S04 and the installed client, by [`game_files_tables.py`](../../../scripts/research/game_files_tables.py).
 Numbers of ours are `computed` by [`combo_compare.mjs`](../../../scripts/research/combo_compare.mjs) with the app's code.
 How to read this page: [class-mechanics.md](../class-mechanics.md). The combos are for comparing, not for the app.
@@ -36,6 +36,32 @@ What the client says (3561, read 2026-12-27 with a one-off script on [`game_file
 | when the three end | 4664: with the first hit of the release. 4663: at frame 7 of its first piece, before it hits |
 | when each is given | in the first piece of the skill, with no condition: at most 4 of a 60th of a second after it starts, at +47%. The pieces of a use on cooldown give none |
 | 4663 on cooldown | not possible (the owner agrees, 2026-12-27): `usable_in_cooldown` of the skill table is 0, and the tooltip says nothing of a cooldown. For 4664 it is 1 |
+
+### Assassin's Mark
+
+| field | value |
+|---|---|
+| kind | a debuff of the target |
+| given by | a hit of 4650 Prime: Shadow Stomp, 4654 Prime: Shadow Clone, 4662 Prime: Shadow Explosion, 4640 Prime: Fox Claw or 4659 Prime: Shackles, off cooldown. The passive 4632 Prime: Shadow Brand says so; the tooltips of the five do not |
+| what it gives | All Damage Reduction -20 for 5 s |
+| with other debuffs | group 2069, level 134. 4031 Ninjutsu: Ankle Splitter has -15 for 10 s in the same group, level 100: only the higher counts |
+| in the files | all five have the buff (type 43, params 3 and -20), and every one of their attacks gives it |
+| what the app does | counts it since 2026-12-29. Before: nothing |
+| source of each value | tooltip of 4632; client 3561 |
+
+What it adds (`computed`, 47% attack speed). "First visit" is by `combo_compare.mjs`, with the Parameters the app
+starts with; "example player" by `mechanics_kunoichi_succession.mjs`:
+
+| combo | length | first visit: before | after | example player: before | after |
+|---|---|---|---|---|---|
+| A | 8.12 s | 77 756 | 83 087 (+6.9%) | 80 011 | 85 486 (+6.8%) |
+| B | 8.94 s | 74 480 | 79 163 (+6.3%) | 76 695 | 81 504 (+6.3%) |
+| the generator's best at 10 s, made again | 9.83 s, then 9.75 s | 102 608 | 107 184 (+4.5%) | | |
+
+The generator now leaves 4031 out of its best combo of 10 s, as the mark is stronger:
+3117 4650 4654 4976 4643 952 4664 4976 4660 4640 4646 4664 2079 4663 4661 4976 4662 4659 4664 4976 4643 952 4650 3101 2810 4654 2754 4664 4976.
+
+**Every other figure in %/s on this page is from before the mark counted.**
 
 ## Skills that share LMB + RMB
 
@@ -94,7 +120,7 @@ The owner unlearned Shackle Target to do it consistently. The client also lists 
 
 Ghost Step (920) into the next skill takes 8 to 12.2 frames of 1/60 s at +47% (`computed` from the client, forward, sideways and back). It is a movement skill with no damage, a cooldown of 1 s and a cost of 200 stamina, and is a step of the app since 2026-12-28, as 4976 Ghost Step ([`steps.json`](../game-files/steps.json)). It can cut most skills short right after their last hit, sooner than the next skill could, and several before their first hit. Leaving Shadow Explosion by it before it hits, only for the Spirit, takes 0.22 to 0.29 s; the owner does this when a little damage is missing (2026-12-27).
 
-What it is worth (`computed`, `improve` of the script below, combos of 15.2 to 16 s): the best combo found with it does 90 343 %/s in 15.24 s, the same one without its two Ghost Steps 87 230 in 15.78 s, 3.6% less. They come after hits: leaving a skill before its first hit added nothing at this length. In no combo of these searches did Heart Aiming follow Sinew Cut. Stamina is not looked at.
+What it is worth (`computed` 2026-12-27, `improve` of the script below, combos of 15.2 to 16 s): the best combo found with it does 90 343 %/s in 15.24 s, the same one without its two Ghost Steps 87 230 in 15.78 s, 3.6% less. They come after hits: leaving a skill before its first hit added nothing at this length. In no combo of these searches did Heart Aiming follow Sinew Cut. Stamina is not looked at.
 
 Fatal Blow did 4 hits off cooldown in both tests, not 2: the 2 more are 952 Flow: Fatal Blow Combo ("Hold LMB or RMB after stabbing", "Applies Fatal Blow's damage"), 2 hits of 4565% with a cooldown of its own of 6 s (`BT_UP_Skill_Lunge_Double`). The owner confirmed it with one more test (2026-12-26): the 2 more hits come from the flow, and a use on cooldown has only 2. So Fatal Blow with its flow is 18 260%. `game-skills.json` has these hits since the second round of [`fixed-damage.md`](../game-files/fixed-damage.md).
 
