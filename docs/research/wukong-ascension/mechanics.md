@@ -139,11 +139,12 @@ players, not tested by us.
 
 **In the app**: since 2026-12-28 a combo has final versions only, and the gourd has 3 hits out of another skill, 5 from standing. The best of the generator at 10 s gives 93 232 %/s against 93 429 with the mix (`computed`). With Fighting Buddha always on (2026-12-28) the best of the generator at 15 s gives 98 699 %/s, and the best loop 105 610 %/s in 10.45 s, with one gourd in it (`computed`). The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
 
+**Buffs, 2026-12-29** (`computed`): 9647 Heaven's Pivot gives the All AP +22 of Fighting Buddha: in the files its hits do, as those of the other 13. The best of the generator at 10 s stays as it was. [How it was found](../game-files/uncounted-buffs.md).
+
 Still missing: nothing that keeps it from being built.
 
 ## Open questions
 
 - How much Do energy a hit of a skill other than the gourd gives.
-- Whether 9647 Heaven's Pivot gives the AP +22: its tooltip says "in Fighting Buddha", not "empowered". The app gives it none.
 - Which final versions exclude each other.
 - D is written for the plain skills; the video was not watched.

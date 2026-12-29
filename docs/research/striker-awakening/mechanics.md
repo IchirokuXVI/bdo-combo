@@ -133,6 +133,8 @@ players, not tested by us.
 
 **In the app**: the shard and Prey Hunt versions count since 2026-12-28, and 2579 can be used on cooldown for 60%. 2481 has no start in our data, so the generator has no Crouching Wolf that becomes 2482 by itself. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
 
+**Buffs, 2026-12-29** (`computed`): 2573, 2582 and 2643 set off Bloody Fang (Critical Hit Rate +30% for 10 s), 2482 gives Attack Speed +20% for 20 s, and 2514 and 2553 the monster DP of their base skills. Combo A does 40 340 %/s, against 39 317 before, and B 48 741, against 47 862. Best of the generator at 10 s: 112 495 %/s, against 94 438 before. [How it was found](../game-files/uncounted-buffs.md).
+
 How much a shard adds is measured (below).
 
 ## Measured by the owner

@@ -254,8 +254,8 @@ still be counted.
 
 ## What a buff type gives
 
-Checked: 2026-12-24. Client 3554. `computed` by
-[`game_skills_build.py`](../../../scripts/research/game_skills_build.py) `--buffs`, over the 2,187
+Checked: 2026-12-29. Client 3561. `computed` by
+[`game_skills_build.py`](../../../scripts/research/game_skills_build.py) `--buffs`, over the 2,174
 skill numbers of the 58 specs, each number once. Nothing here was tested in the game.
 
 **Method.** The files give a buff a type and four numbers, and no name. A type is read as
@@ -278,14 +278,14 @@ then the tooltip lines with those words, and how many have their buff.
 
 | `gives` | buffs | line says the same | line with other numbers | no such line | lines | lines with their buff |
 |---|---|---|---|---|---|---|
-| `all_ap` | 149 | 108 | 2 | 39 | 114 | 108 |
+| `all_ap` | 146 | 105 | 2 | 39 | 111 | 105 |
 | `melee_ap` | 19 | 19 | 0 | 0 | 19 | 19 |
 | `ranged_ap` | 2 | 2 | 0 | 0 | 2 | 2 |
 | `magic_ap` | 12 | 5 | 0 | 7 | 5 | 5 |
-| `monster_dp` | 223 | 184 | 1 | 38 | 196 | 184 |
+| `monster_dp` | 221 | 182 | 1 | 38 | 194 | 182 |
 | `accuracy` | 35 | 33 | 1 | 1 | 33 | 32 |
 | `crit_rate` | 102 | 72 | 1 | 29 | 78 | 72 |
-| `attack_speed` | 80 | 63 | 0 | 17 | 66 | 63 |
+| `attack_speed` | 79 | 63 | 0 | 16 | 66 | 63 |
 | `casting_speed` | 24 | 23 | 0 | 1 | 24 | 23 |
 | `special_damage` | 4 | 4 | 0 | 0 | 4 | 4 |
 | `back_damage` | 4 | 4 | 0 | 0 | 4 | 4 |
@@ -309,18 +309,27 @@ then the tooltip lines with those words, and how many have their buff.
   Critical Hit Rate +30% and +50%.
 
 **What `game-skills.json` gets.** A buff gets `gives` only when its type is in the first
-table, it has a length, and a line of its own skill's tooltip says the same: 549 buffs of
-the 2,187 skill numbers. Every other buff is kept without `gives`.
+table, it has a length, and a line of its own skill's tooltip says the same: 544 buffs of
+the 2,174 skill numbers, and those that another text says, below. Every other buff is kept without `gives`.
 
 **A mark that a passive names** (2026-12-29, client 3561). The tooltip of 4632 Prime: Shadow Brand
 says that the hits of five other skills apply "Assassin's Mark effect", and that it is "All Damage
 Reduction -20 for 5 sec". Those skills (4640, 4650, 4654, 4659, 4662) hold the buff, and their own
 tooltips do not name it: they are 5 of the "no such line" of `monster_dp`. They get `gives` from the
-passive's line. No other passive says it so. The rest of those lines stay without a value, some
-because they need a learned skill (9993 Piercing Round, of Agent).
+passive's line. One more passive names a mark, for a kind of skill and not a list: Deadeye's 8989 The Good,
+the Bad, the Ugly, "Shotgun skill hits apply All Damage Reduction -5/-15/-25 (per skill level) for 5 sec".
+Seven skills hold that buff, and a hit gives it: 8922, 8941, 8949, 8961, 8964, 9052 and 9053. They get the
+value of its last level.
 
-**On a hit or on use.** Of those 549 buffs, a hit of the skill lists 164 and no hit lists
-385. Over every line read here and below (one-off count, not kept): 466 of 500 lines that
+**A buff on the list of another skill** (2026-12-29, client 3561). An attack or an event has the number of a skill
+and names places of that skill's list, which need not be the skill used. A flow such as Tamer's 1937 attacks with the
+number of its base skill, 1916, and so gives that one's debuff. For 11 such skills the script copies the
+buff. Where an event on the player or a summon gives it, it is written by hand in
+[`overrides.json`](overrides.json). Every case, and every buff that still has no value, with the reason:
+[`uncounted-buffs.md`](uncounted-buffs.md).
+
+**On a hit or on use.** Of those 544 buffs, a hit of the skill lists 163 and no hit lists
+381. Over every line read here and below (one-off count, not kept): 466 of 500 lines that
 say "on hits" are of a buff a hit lists, and 435 of 444 lines that say "when using the
 skill" of a buff no hit lists. So a buff no hit lists is taken as given when the skill is
 used. The frame it is given at is not in the data.

@@ -109,6 +109,8 @@ The combos of this page scored again with the app of 2026-12-27: A 19.00 s, 44 6
 
 Missing: whether the level goes up once for each hit or once for each skill (9164 hits twice), which only moves the start by one skill; what Piercing Round is worth, see Agent Succession.
 
+**Buffs, 2026-12-29** (`computed`): 9966 Blink gives the monster DP -25 of 9164, whose attack it is. The best of the generator at 10 s stays as it was. [How it was found](../game-files/uncounted-buffs.md).
+
 ## Open questions
 
 - 9139 To the Gallows: our three combos ended with it though it counts 0, until its time was put right on 2026-12-28. Its plain 1502% x2 comes only on a caught enemy.

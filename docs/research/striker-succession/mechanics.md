@@ -125,6 +125,8 @@ players, not tested by us.
 
 **In the app**: right since 2026-12-28: Roaring Tiger has its shards, x1.211 on all 3 hits, and 4042 its version of Prey Hunt. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
 
+**Buffs, 2026-12-29** (`computed`): 5357 sets off Bloody Fang (Critical Hit Rate +30% for 10 s), 2482 gives Attack Speed +20% for 20 s, and 2514 and 2553 the monster DP of their base skills. Combo A does 37 811 %/s, against 34 778 before, and B 50 246, against 43 679. Best of the generator at 10 s: 82 142 %/s, against 71 080 before. [How it was found](../game-files/uncounted-buffs.md).
+
 Still missing: nothing that keeps it from being built. The factor 1.211 is measured (below).
 
 ## Measured by the owner

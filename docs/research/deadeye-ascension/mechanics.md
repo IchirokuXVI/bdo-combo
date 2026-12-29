@@ -139,6 +139,8 @@ players, not tested by us.
 
 **In the app**: since 2026-12-28 a combo starts with Regular Ammo, and the same strong skill can come twice with Switch 'N Load between. The best of the generator at 10 s is 76 791 %/s, against 73 688 before: Switch 'N Load is now a step with its ways in, and its pieces are those of Regular Ammo (`computed`). The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
 
+**Buffs, 2026-12-29** (`computed`): the shotgun debuff of 8989 (monster DP -25 for 5 s) counts for 8922, 8941, 8949, 8961, 8964, 9052, 9053 and the flows 9033 and 9035, on the hits that give it. Combo A does 61 696 %/s, against 56 246 before, B 68 235, against 62 135, and C 62 200, against 58 208. Best of the generator at 10 s: 80 231 %/s, against 74 891 before. [How it was found](../game-files/uncounted-buffs.md).
+
 Still missing: nothing that keeps it from being built.
 
 ## Open questions

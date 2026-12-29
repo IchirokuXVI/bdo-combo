@@ -127,6 +127,8 @@ players, not tested by us.
 
 **In the app**: right since 2026-12-28: the shard of 2802 and 2790 counts. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
 
+**Buffs, 2026-12-29** (`computed`): 2712 gives the monster DP -8 of 3068, and 2673 Flow: Prey Hunt Attack Speed +20% for 20 s. No skill does less: the steps of the old best score the same before and after, but the search no longer finds that combo, so its figure is a little lower. Best of the generator at 10 s: 77 504 %/s, against 77 852 before. [How it was found](../game-files/uncounted-buffs.md).
+
 Still missing: the shard version of four pre-awakening skills (question 45). Since no player uses them in Awakening, it matters little here.
 
 ## Open questions

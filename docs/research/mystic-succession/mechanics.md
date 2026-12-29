@@ -111,6 +111,8 @@ players, not tested by us.
 
 **In the app**: right since 2026-12-28, but for what question 48 asks. The loop of Pansy has its four strong spenders. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
 
+**Buffs, 2026-12-29** (`computed`): 2712 gives the monster DP -8 of 3068, and 2673 Flow: Prey Hunt Attack Speed +20% for 20 s. The best of the generator at 10 s stays as it was. [How it was found](../game-files/uncounted-buffs.md).
+
 Still missing: which fillers give how much (question 48).
 
 ## Open questions

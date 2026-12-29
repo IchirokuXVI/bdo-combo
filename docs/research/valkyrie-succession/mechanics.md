@@ -60,6 +60,8 @@ The combos of this page scored again with the app of 2026-12-27: A 7.17 s, 69 92
 
 Missing: nothing: still no mechanic.
 
+**Buffs, 2026-12-29** (`computed`): 1483 gives the Melee AP +36 of 7745. The best of the generator at 10 s stays as it was. [How it was found](../game-files/uncounted-buffs.md).
+
 ## Open questions
 
 None.

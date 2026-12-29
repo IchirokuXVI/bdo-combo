@@ -568,7 +568,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/dosa-awakenin
 | a circle attacks once | the second attack is a trick with strict timing, perhaps a fault of the game |
 | a flow (Flood, Alloy, Burst) counts as a skill of its element that renews the circle | it comes at once after its skill, from the same place |
 
-**Not counted**: the All AP +22 ([decision 0060](decisions/0060-class-passives-in-a-combo.md), point 1).
+**Not counted**: the All AP +22 ([decision 0060](decisions/0060-class-passives-in-a-combo.md), point 1; [0087](decisions/0087-ap-and-monster-dp-of-passives.md), `proposed`, would count it).
 
 **At the start**: no circle. A loop carries the last two.
 
@@ -943,7 +943,7 @@ A skill that gives fog raises the level by one and starts its time; at 4 it star
 
 **Simplification**: in a loop the fog is always at level 4 (the owner). A single pass without fog before it starts at 0 and climbs.
 
-**Data**: which skills give fog is in [`class-passives.json`](../docs/research/damage/class-passives.json). Its AP is not counted (decision 0060, point 1).
+**Data**: which skills give fog is in [`class-passives.json`](../docs/research/damage/class-passives.json). Its AP is not counted (decision 0060, point 1; [0087](decisions/0087-ap-and-monster-dp-of-passives.md), `proposed`, would count it).
 
 **At the start**: a loop: level 4. A single combo: none.
 
@@ -1150,7 +1150,9 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/nova-successi
 
 **Data**: added 2026-12-28. The sheet has other numbers of guard hits: 12 for 5967 and 5859, 6 for 5974 and 5964, 5 for
 5999, 3 for 5958, 2 for 5970. The tooltip comes first ([decision 0076](decisions/0076-figures-only-a-class-sheet-has.md),
-point 3); a test in the game settles it. Not counted: Damage Reduction -20 for 10 s on the hits of both.
+point 3); a test in the game settles it. The Damage Reduction -20 for 10 s on the hits of both counts since
+2026-12-29 (`overrides.json`): given with the use of 5859, 5958, 5964, 5967, 5969, 5970, 5974, 5975 and 5999. Not for 5758,
+where the guards attack from two of the three starts only.
 
 **At the start**: guards and Axian are out.
 
@@ -1370,7 +1372,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/striker-succe
 
 **Simplification**: Prey Hunt is always on. One Crouching Wolf in each pass of less than 30 s keeps it, and combo C has it. This is our answer to question 35, from the files and a player; the owner can confirm it.
 
-**Data**: added 2026-12-28: the version of 4042 under Prey Hunt (4214% a hit), 5372 charged in every start, and the shards of 5357.
+**Data**: added 2026-12-28: the version of 4042 under Prey Hunt (4214% a hit), 5372 charged in every start, and the shards of 5357. Since 2026-12-29 5357 sets off Bloody Fang (2546, Critical Hit Rate +30% for 10 s), as 2482 did, and 2482 gives Attack Speed +20% for 20 s.
 
 **At the start**: 3 shards and Prey Hunt.
 
@@ -1398,7 +1400,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/striker-awake
 | Shards are always there for the three skills that spend | a player says so of the full combo (S203) |
 | Prey Hunt and Echo Spirit are buffs of a fixed time that their skills renew | combo C has both skills in each pass |
 
-**Data**: added 2026-12-28: the shard versions of 2643, 2582 and 2573, and the Prey Hunt versions of 3040, 4042, 3039 and 5372. Prey Hunt is not up at the start: 2482 has a start, and a combo can begin with it.
+**Data**: added 2026-12-28: the shard versions of 2643, 2582 and 2573, and the Prey Hunt versions of 3040, 4042, 3039 and 5372. Prey Hunt is not up at the start: 2482 has a start, and a combo can begin with it. Since 2026-12-29 the three skills that spend set off Bloody Fang (2546, Critical Hit Rate +30% for 10 s), and 2482 gives Attack Speed +20% for 20 s.
 
 **At the start**: 3 shards.
 

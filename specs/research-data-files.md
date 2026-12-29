@@ -672,7 +672,7 @@ No combo or layout offers it; the Skills page shows it, with why
 | `cooldown` | yes | seconds |
 | `mp`, `stamina`, `hp` | yes | what a use costs |
 | `damage` | yes | `[percent, hits]` for each damage line of the tooltip, in its order, without a line that another form of the skill takes the place of (Witch and Wizard). For a skill with `summons`, and one with `hits_under` that has as many attacks, the most hits of a line with a "max". With `damage_of`, what its attacks add up to. `[]`: no damage |
-| `lines` | no | the percentage of each line number of the attacks, line 1 first, where the tooltip's order gives a line more attacks than its "max" allows and another order does not, or where the lines used on cooldown stand between the others (each percentage then twice) |
+| `lines` | no | the percentage of each line number of the attacks, line 1 first, where the tooltip's order gives a line more attacks than its "max" allows and another order does not, or where the lines used on cooldown stand between the others (each percentage then twice), or where hits taken from another skill ("A hit", below) do a percentage `damage` does not have |
 | `line_elsewhere` | no | `true`: a start has as many attacks as `tooltip_hits` but none of some damage line, and another piece of the class does that line: another key, form or ammo |
 | `part_of` | no | the skill the game plays this one with, by itself: its keys all say "Auto-activated when using ...", and its pieces hold that skill's attacks too. Never a step of a combo |
 | `damage_of` | no | skill numbers: the tooltip gives this skill's damage as theirs, and its attacks have their numbers. Each attack then has its `percent` |
@@ -710,11 +710,19 @@ No combo or layout offers it; the Skills page shows it, with why
 
 A buff has `gives` only when its type is one the research names, it has a
 length, and a line of the skill's own tooltip says the same value and length.
-A mark is the one exception: a buff that a hit gives also has it when a passive
-of the spec (`command` is `Passive` in `skill-tooltips.json`) says that the hits
-of the skill, named in brackets, apply an effect, and gives that effect this
-value and length. Kunoichi's 4632 Prime: Shadow Brand is the only one. A passive
-that says it in other words, such as Agent's Piercing Round (9993), gives nothing here.
+Another text can say it too:
+
+| whose text | when | today |
+|---|---|---|
+| a passive (`command` is `Passive` in `skill-tooltips.json`) that names the skills in brackets, and gives the effect of their hits this value and length | a hit gives the buff | Kunoichi's 4632 Prime: Shadow Brand |
+| a passive that names a kind of skill: "Shotgun skill hits apply ... -5/-15/-25 (per skill level) for 5 sec". Its last level counts | a hit gives the buff | Deadeye's 8989 The Good, the Bad, the Ugly |
+| the skill's Succession form (`form`) | always | Nova Succession's 5830 |
+| the skill whose number the hits carry (`damage_of`, `hits_under`), or a passive that names that one | the buff is copied from that skill's list: "A hit", below | Tamer's 1937 and 10 more |
+
+A passive that says it in other words, such as Agent's Piercing Round (9993), gives nothing here.
+A buff that the game gives by an event, or through a summon, from the list of another skill is written by hand in
+`overrides.json` (`field`: `buffs`): the game's list with that buff added at its end. No hit names it, so it is given with the use.
+The buffs that stay without a value, and why: [`uncounted-buffs.md`](../docs/research/game-files/uncounted-buffs.md).
 The types, the method and the counts:
 [`effects.md`](../docs/research/game-files/effects.md), "What a buff type
 gives". A buff without `gives` counts for nothing in DPS. A skill's list also
@@ -753,7 +761,7 @@ given when the skill is used.
 | `line` | yes | which damage line: n is the n-th different percentage of `damage`. 255: none; it does the damage of `percent`, or only gives a buff |
 | `percent` | no | a list: damage the attack carries itself, in place of a line |
 | `version` | no | the skill number of `versions` whose damage it does |
-| `buffs` | no | places in the list of buffs of the skill whose number the attack has, given to monsters. That is this skill's `buffs`, except for a hit with `percent` and in a skill with `hits_under`: their numbers are not in the file. A place past the end of the list names nothing here |
+| `buffs` | no | places in the list of buffs of the skill whose number the attack has, given to monsters. That is this skill's `buffs`, except for a hit with `percent` and in a skill with `hits_under`: their numbers are not in the file. When such a hit gives a buff that counts, the script copies the buff into this skill's `buffs`. The hits then are the skill's own, with a `line` and no `percent`; with `hits_under` no hit names the copy, and it is given with the use, only if the hits of every start give it. A place past the end of the list names nothing here |
 | `pvp` | no | the same, given to players |
 | `extra`, `aimed` | no | `true`: marks for how many attacks reach one enemy ([`effects.md`](../docs/research/game-files/effects.md)) |
 

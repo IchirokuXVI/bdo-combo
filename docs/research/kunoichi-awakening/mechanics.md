@@ -81,6 +81,8 @@ The combos of this page scored again with the app of 2026-12-27: A 9.51 s, 84 84
 
 Missing: nothing: still no mechanic.
 
+**Buffs, 2026-12-29** (`computed`): 2809 gives its monster DP -10 for 10 s. The best of the generator at 10 s stays as it was. [How it was found](../game-files/uncounted-buffs.md).
+
 ## Open questions
 
 None.

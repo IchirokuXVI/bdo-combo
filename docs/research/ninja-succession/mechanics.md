@@ -98,6 +98,8 @@ players, not tested by us.
 
 **In the app**: right. Fox Claw can be used again on cooldown since 2026-12-28, with 9 396%; no other skill can, as its share is not known. A free order by priority is what the generator already does. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
 
+**Buffs, 2026-12-29** (`computed`): 952 gives the Melee AP +20 of Fatal Blow. The best of the generator at 10 s stays as it was. [How it was found](../game-files/uncounted-buffs.md).
+
 Still missing: the shares on cooldown of the other eight skills. They are worth little: players use only Fox Claw that way.
 
 ## Open questions

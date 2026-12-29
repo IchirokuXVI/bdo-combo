@@ -111,5 +111,7 @@ Research findings are not specs. They live in
 | [0083](decisions/0083-elvia-skills-are-left-out.md) | Elvia skills are left out, for all classes | proposed |
 | [0084](decisions/0084-gear-as-ticks.md) | Gear and reforge stones are ticks, the crit add-on is always on, Unyielding Might is a passive, and no stat has a hidden default | accepted |
 | [0085](decisions/0085-a-state-that-may-never-run-out.md) | Wukong always has Fighting Buddha, and a combo may not use up its Do energy | proposed |
+| [0086](decisions/0086-magic-damage-reduction.md) | A debuff of magic damage reduction counts for magic skills (Sorceress, Witch, Wizard) | proposed |
+| [0087](decisions/0087-ap-and-monster-dp-of-passives.md) | AP and monster DP that a passive gives for a time count too (changes 0060, point 1) | proposed |
 
 Template: [decisions/TEMPLATE.md](decisions/TEMPLATE.md)

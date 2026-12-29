@@ -17,7 +17,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | what it changes | 13 skills give an order to the guards: each guard adds its own attack, 774% (Passed Pawn's damage), x2 for some skills, up to 3 hits for others |
 | used up or runs out | ends by itself |
 | when it does not work | no guard is out |
-| what the app does today | not counted: our figures are those of her own attacks. The sheet has a column for the guards: 1548% for most skills, up to 9288% for Entangling Icy Thorns, Frozen Darkness and Queen's Gambit |
+| what the app does today | their hits count since 2026-12-28 and their All Damage Reduction -20 for 10 s since 2026-12-29. The sheet has a column for the guards: 1548% for most skills, up to 9288% for Entangling Icy Thorns, Frozen Darkness and Queen's Gambit |
 | source of each value | tooltips of 5988, 5932, 5967, 5958, 5964, 5969, 5970, 5971, 5974, 5975, 5999 and 5859 |
 
 ### Axian
@@ -30,7 +30,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | what it changes | attacks with 9 of the same skills; each command takes 80 SP |
 | used up or runs out | ends by itself |
 | when it does not work | Nova's health is below 40%: he attacks by himself |
-| what the app does today | not counted; the sheet adds 2604% for each command |
+| what the app does today | counted, 2604% for each command as in the sheet; his All Damage Reduction -20 for 10 s is the guards', and counts once |
 | source of each value | tooltip of 5996 |
 
 ### Quoratum's Protection with guards
@@ -117,6 +117,8 @@ players, not tested by us.
 **D**, "Strega", S71, by name: Rime Ice, Icy Thorns, Face the Darkness, Entangling Icy Thorns, Stamma's Mate, Frozen Darkness, Fianchetto, Storming Star, Quoratum's Ascension, Icy Thorns, Queen's Gambit.
 
 **In the app**: right since 2026-12-28: the guards' and Axian's hits count, the guards' by the tooltip. The sheet gives other numbers of hits for some. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+
+**Buffs, 2026-12-29** (`computed`): nine skills that give an order give monster DP -20 for 10 s, and 5830 All AP +32. Combo A does 71 570 %/s, against 67 593 before. Best of the generator at 10 s: 91 347 %/s, against 86 145 before. [How it was found](../game-files/uncounted-buffs.md).
 
 Still missing: nothing that keeps it from being built.
 

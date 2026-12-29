@@ -57,7 +57,8 @@ The skills are in the data, `by`.
 | Mystic, both specs | Critical rate +10%, 5 s | Martial Spirit (2622, 5457) | using certain skills |
 | Succession Sage | Casting speed +1% a stack, up to +10%, 10 s | Prime: Overdrive (6274) | Succession skills, 1 or 2 stacks |
 | Seraph | Attack speed +10%, then +15%, 10 s | Unshakable Will (9849) | using certain skills, stacking |
-| Succession Striker | Critical rate +30%, 10 s | Bloody Fang (2546) | using Flow: Prey Hunt, or a skill that uses up Martial Spirits for more damage. `by` has only Flow: Prey Hunt: the others are not in our data |
+| Awakening Striker | Critical rate +30%, 10 s | Bloody Fang (2546) | using a skill that uses up Martial Spirits: Skull Crusher (2573), Rampaging Predator (2582), Fallout (2643), which always have them ([`class-mechanics.md`](../../../specs/class-mechanics.md)). In the files the first piece of each gives the buff. Not in `by`: 3037, 3047, 3048 and 2490, which need 3 |
+| Succession Striker | the same | the same | using Flow: Prey Hunt (2482) or Prime: Roaring Tiger (5357), which always has its Martial Spirits |
 | Awakening Warrior | Attack speed +15%, 10 s | Burning Moxie (1763) | awakening skill attacks with 5 or more enemies near; +10% with fewer |
 
 ## In the data, but not counted
@@ -66,7 +67,6 @@ The skills are in the data, `by`.
 |---|---|---|---|
 | Awakening Dosa | All Special Attack +2%, 10 s | Elements: Generate (8769) | a Fire skill near an Elemental Circle; "on nearby allies", so whether Dosa gets it is not known |
 | Succession Nova | All Special Attack +2%, 10 s | Succession: Ancient Echo (5989) | only the files have it; nothing says when it works |
-| Awakening Striker | Critical rate +30%, 10 s | Bloody Fang (2546) | which skills use up Martial Spirits is not in our data |
 | Witch, Wizard | Critical rate +2% | Burning Pulse (4936), Luminous Touch (4938) | two of four such passives, one for each element: which one a player has is not known |
 
 ## Only Unyielding Might
