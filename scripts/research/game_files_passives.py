@@ -43,7 +43,7 @@ MARTIAL_SPIRIT = """Fist of True Strength, Triple Flying Kick, Thunder Pound, Fl
 # The skills that set off a passive, from its tooltip: {steps up its levels: names}. Frost Strike is in both lists of
 # Dragon's Calling: 1 step. Prime: Frigid Wind and Prime: Infernal Nemesis are one-handed in Succession.
 BY = {
-    2546: {1: 'Flow: Prey Hunt'},
+    2546: {1: 'Flow: Prey Hunt, Roaring Tiger'},
     2622: {1: MARTIAL_SPIRIT},
     5053: {1: f'Frost Strike, {ONE_HANDED}', 2: f'{TWO_HANDED}, {JORDUN}'},
     5227: {1: f'Frost Strike, {ONE_HANDED}, Frigid Wind, Infernal Nemesis', 2: TWO_HANDED},
@@ -59,6 +59,9 @@ BY = {
         Impelling Slash"""},
     9985: {1: "Reaper's Mercy, Flow: Bullet of Truth"},
 }
+# The same where a spec has other skills. Bloody Fang: the skills that always have the Martial Spirits they use up (`stronger` of
+# class-mechanics.json; user, 2026-12-28). In the game's files the pieces that use them up give the buff; Flow: Prey Hunt's only in Succession.
+BY_SPEC = {('striker-awakening', 2546): {1: 'Skull Crusher, Rampaging Predator, Fallout'}}
 # Passives whose skills call them in game-skills.json too (`passive_hits` with `calls`): 1 step where BY names none.
 CALLED = {6274, 8745}
 # Burning Moxie: every attack of the awakening weapon but these.
@@ -144,11 +147,9 @@ def triggers(number, spec, game):
         for no, skill in skills.items():
             if f'"skill": {number},' in json.dumps(skill):
                 out[no] = 1
-    for steps, names in BY.get(number, {}).items():
+    for steps, names in BY_SPEC.get((spec, number), BY.get(number, {})).items():
         wanted = {plain(n) for n in names.split(',')}
         out.update({no: steps for no, s in skills.items() if plain(s['name']) in wanted})
-    if number == 2546 and spec != 'striker-succession':
-        return {}
     return dict(sorted(out.items(), key=lambda x: int(x[0])))
 
 

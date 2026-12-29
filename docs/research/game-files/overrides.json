@@ -563,6 +563,174 @@
       "was": [[5187, 2], [928, 12]], "value": [[5187, 2]],
       "why": "Its blades land 4 hits of 928% on one enemy, not 12. They count apart, since Flow: Cry of Darkness takes them away.",
       "source": "user, 2026-12-28", "client": 3561
+    },
+    {
+      "spec": "berserker-succession", "skill": 389, "kind": "set", "field": "buffs",
+      "was": [],
+      "value": [{"type": 39, "params": [0, 32, 0, 0], "ms": 10000, "group": 2001, "level": 109}],
+      "why": "Applies Frenzied Destroyer's effects when used: its first piece gives the player the Melee AP +32 of 5421.",
+      "source": "game files, client 3561; tooltips of 389 and 5421", "client": 3561
+    },
+    {
+      "spec": "ninja-succession", "skill": 952, "kind": "set", "field": "buffs",
+      "was": [{"type": 14, "params": [6, 1350, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}],
+      "value": [{"type": 14, "params": [6, 1350, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}, {"type": 39, "params": [0, 20, 0, 0], "ms": 10000, "group": 2001, "level": 66}],
+      "why": "Applies all effects of Fatal Blow: its attack gives the player the Melee AP +20 of 4721.",
+      "source": "game files, client 3561; tooltips of 952 and 4721", "client": 3561
+    },
+    {
+      "spec": "valkyrie-succession", "skill": 1483, "kind": "set", "field": "buffs",
+      "was": [{"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}],
+      "value": [{"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}, {"type": 39, "params": [0, 36, 0, 0], "ms": 10000, "group": 2001, "level": 130}],
+      "why": "Its attack gives the player the Melee AP +36 of its base skill, 7745.",
+      "source": "game files, client 3561; tooltip of 7745", "client": 3561
+    },
+    {
+      "spec": "dark-knight-awakening", "skill": 2341, "kind": "set", "field": "buffs",
+      "was": [{"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}],
+      "value": [{"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}, {"type": 10, "params": [100000, 0, 0, 0], "ms": 10000, "group": 2027, "level": 10}],
+      "why": "Its first piece gives the player the Attack Speed +10% of its base skill, Unveiled Dagger.",
+      "source": "game files, client 3561; tooltip of 3075", "client": 3561
+    },
+    {
+      "spec": "dark-knight-succession", "skill": 2341, "kind": "set", "field": "buffs",
+      "was": [{"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}],
+      "value": [{"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}, {"type": 10, "params": [100000, 0, 0, 0], "ms": 10000, "group": 2027, "level": 10}],
+      "why": "Its first piece gives the player the Attack Speed +10% of its base skill, Unveiled Dagger.",
+      "source": "game files, client 3561; tooltip of 3075", "client": 3561
+    },
+    {
+      "spec": "warrior-succession", "skill": 1330, "kind": "set", "field": "buffs",
+      "was": [{"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}],
+      "value": [{"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}, {"type": 30, "params": [1000000, 0, 0, 0], "ms": 3000, "group": 312, "level": 2}],
+      "why": "Applies all of Spinning Slash's effects: its attack gives the player that skill's Critical Hit Rate +100% for 3 s.",
+      "source": "game files, client 3561; tooltips of 1330 and 4084", "client": 3561
+    },
+    {
+      "spec": "warrior-awakening", "skill": 6463, "kind": "set", "field": "buffs",
+      "was": [{"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}, {"type": 14, "params": [12, 1850, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 14, "params": [13, 1000, 0, 1], "ms": 0, "group": 0, "level": 1}],
+      "value": [{"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}, {"type": 14, "params": [12, 1850, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 14, "params": [13, 1000, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 39, "params": [3, 32, 0, 0], "ms": 10000, "group": 2066, "level": 131}],
+      "why": "Its tooltip says All AP +32 for 10 s when used. The attack gives it from the list of Greatsword Training V.",
+      "source": "game files, client 3561; tooltip of 6463", "client": 3561
+    },
+    {
+      "spec": "striker-awakening", "skill": 2482, "kind": "set", "field": "buffs",
+      "was": [{"type": 14, "params": [6, 1350, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}],
+      "value": [{"type": 14, "params": [6, 1350, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}, {"type": 10, "params": [200000, 0, 0, 0], "ms": 20000, "group": 2027, "level": 34}],
+      "why": "Flow: Prey Hunt is Crouching Wolf used with 3 Martial Spirits, whose tooltip says Attack Speed +20% for 20 s. The piece gives it.",
+      "source": "game files, client 3561; tooltip of Crouching Wolf (2481)", "client": 3561
+    },
+    {
+      "spec": "striker-succession", "skill": 2482, "kind": "set", "field": "buffs",
+      "was": [{"type": 14, "params": [6, 1350, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}],
+      "value": [{"type": 14, "params": [6, 1350, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}, {"type": 10, "params": [200000, 0, 0, 0], "ms": 20000, "group": 2027, "level": 34}],
+      "why": "Flow: Prey Hunt is Crouching Wolf used with 3 Martial Spirits, whose tooltip says Attack Speed +20% for 20 s. The piece gives it.",
+      "source": "game files, client 3561; tooltip of Crouching Wolf (2481)", "client": 3561
+    },
+    {
+      "spec": "mystic-awakening", "skill": 2673, "kind": "set", "field": "buffs",
+      "was": [{"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}, {"type": 14, "params": [6, 1350, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 34, "params": [0, 0, 0, 0], "ms": 30000, "group": 561, "level": 1}],
+      "value": [{"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}, {"type": 14, "params": [6, 1350, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 34, "params": [0, 0, 0, 0], "ms": 30000, "group": 561, "level": 1}, {"type": 10, "params": [200000, 0, 0, 0], "ms": 20000, "group": 2027, "level": 34}],
+      "why": "Flow: Prey Hunt is Crouching Wolf used with 3 Martial Spirits, whose tooltip says Attack Speed +20% for 20 s. The piece gives it.",
+      "source": "game files, client 3561; tooltip of Crouching Wolf (2672)", "client": 3561
+    },
+    {
+      "spec": "mystic-succession", "skill": 2673, "kind": "set", "field": "buffs",
+      "was": [{"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}, {"type": 14, "params": [6, 1350, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 34, "params": [0, 0, 0, 0], "ms": 30000, "group": 561, "level": 1}],
+      "value": [{"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}, {"type": 14, "params": [6, 1350, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 34, "params": [0, 0, 0, 0], "ms": 30000, "group": 561, "level": 1}, {"type": 10, "params": [200000, 0, 0, 0], "ms": 20000, "group": 2027, "level": 34}],
+      "why": "Flow: Prey Hunt is Crouching Wolf used with 3 Martial Spirits, whose tooltip says Attack Speed +20% for 20 s. The piece gives it.",
+      "source": "game files, client 3561; tooltip of Crouching Wolf (2672)", "client": 3561
+    },
+    {
+      "spec": "valkyrie-awakening", "skill": 1967, "kind": "set", "field": "buffs",
+      "was": [{"type": 18, "params": [60131, 0, 1, 0], "ms": 0, "group": 0, "level": 1}, {"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}, {"type": 14, "params": [7, 1500, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 18, "params": [60131, 0, 0, 0], "ms": 0, "group": 0, "level": 1}],
+      "value": [{"type": 18, "params": [60131, 0, 1, 0], "ms": 0, "group": 0, "level": 1}, {"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}, {"type": 14, "params": [7, 1500, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 18, "params": [60131, 0, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 43, "params": [3, -20, 0, 0], "ms": 10000, "group": 2069, "level": 135}],
+      "why": "Its tooltip says All Damage Reduction -20 for 10 s on hits. The attack of what it summons gives it.",
+      "source": "game files, client 3561; tooltip of 1967", "client": 3561
+    },
+    {
+      "spec": "archer-ascension", "skill": 4851, "kind": "set", "field": "buffs",
+      "was": [{"type": 18, "params": [60155, 0, 2, 0], "ms": 0, "group": 0, "level": 1}],
+      "value": [{"type": 18, "params": [60155, 0, 2, 0], "ms": 0, "group": 0, "level": 1}, {"type": 43, "params": [3, -15, 0, 0], "ms": 10000, "group": 2069, "level": 100}],
+      "why": "Its tooltip says All Damage Reduction -15 for 10 s on hits. The attack of what it summons gives it.",
+      "source": "game files, client 3561; tooltip of 4851", "client": 3561
+    },
+    {
+      "spec": "kunoichi-awakening", "skill": 2809, "kind": "set", "field": "buffs",
+      "was": [{"type": 41, "params": [3, 12, 0, 0], "ms": 10000, "group": 2070, "level": 2}, {"type": 18, "params": [60152, 0, 0, 0], "ms": 0, "group": 0, "level": 1}],
+      "value": [{"type": 41, "params": [3, 12, 0, 0], "ms": 10000, "group": 2070, "level": 2}, {"type": 18, "params": [60152, 0, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 43, "params": [3, -10, 0, 0], "ms": 10000, "group": 2069, "level": 65}],
+      "why": "Its tooltip says All Damage Reduction -10 for 10 s on hits. The attack of what it summons gives it.",
+      "source": "game files, client 3561; tooltip of 2809", "client": 3561
+    },
+    {
+      "spec": "kunoichi-succession", "skill": 2809, "kind": "set", "field": "buffs",
+      "was": [{"type": 41, "params": [3, 12, 0, 0], "ms": 10000, "group": 2070, "level": 2}, {"type": 18, "params": [60152, 0, 0, 0], "ms": 0, "group": 0, "level": 1}],
+      "value": [{"type": 41, "params": [3, 12, 0, 0], "ms": 10000, "group": 2070, "level": 2}, {"type": 18, "params": [60152, 0, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 43, "params": [3, -10, 0, 0], "ms": 10000, "group": 2069, "level": 65}],
+      "why": "Its tooltip says All Damage Reduction -10 for 10 s on hits. The attack of what it summons gives it.",
+      "source": "game files, client 3561; tooltip of 2809", "client": 3561
+    },
+    {
+      "spec": "nova-succession", "skill": 5958, "kind": "set", "field": "buffs",
+      "was": [{"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}, {"type": 41, "params": [3, -12, 0, 0], "ms": 10000, "group": 2071, "level": 2}],
+      "value": [{"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}, {"type": 41, "params": [3, -12, 0, 0], "ms": 10000, "group": 2071, "level": 2}, {"type": 43, "params": [3, -20, 0, 0], "ms": 10000, "group": 2069, "level": 135}],
+      "why": "The Thornwood Guards attack with this skill, and every attack of theirs gives All Damage Reduction -20 for 10 s.",
+      "source": "game files, client 3561; tooltip of 5988", "client": 3561
+    },
+    {
+      "spec": "nova-succession", "skill": 5964, "kind": "set", "field": "buffs",
+      "was": [{"type": 14, "params": [12, 1850, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 14, "params": [1, 1500, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}, {"type": 16, "params": [2068, 10, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 16, "params": [671, 16, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 16, "params": [518, 0, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 39, "params": [3, -16, 0, 0], "ms": 10000, "group": 2067, "level": 51}],
+      "value": [{"type": 14, "params": [12, 1850, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 14, "params": [1, 1500, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}, {"type": 16, "params": [2068, 10, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 16, "params": [671, 16, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 16, "params": [518, 0, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 39, "params": [3, -16, 0, 0], "ms": 10000, "group": 2067, "level": 51}, {"type": 43, "params": [3, -20, 0, 0], "ms": 10000, "group": 2069, "level": 135}],
+      "why": "The Thornwood Guards attack with this skill, and every attack of theirs gives All Damage Reduction -20 for 10 s.",
+      "source": "game files, client 3561; tooltip of 5988", "client": 3561
+    },
+    {
+      "spec": "nova-succession", "skill": 5967, "kind": "set", "field": "buffs",
+      "was": [],
+      "value": [{"type": 43, "params": [3, -20, 0, 0], "ms": 10000, "group": 2069, "level": 135}],
+      "why": "The Thornwood Guards attack with this skill, and every attack of theirs gives All Damage Reduction -20 for 10 s.",
+      "source": "game files, client 3561; tooltip of 5988", "client": 3561
+    },
+    {
+      "spec": "nova-succession", "skill": 5969, "kind": "set", "field": "buffs",
+      "was": [{"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}, {"type": 39, "params": [3, 32, 0, 0], "ms": 10000, "group": 2066, "level": 131}, {"type": 14, "params": [2, 2000, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 14, "params": [14, 700, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 14, "params": [1, 1500, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 16, "params": [2068, 10, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 16, "params": [671, 16, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 16, "params": [518, 0, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 39, "params": [3, -16, 0, 0], "ms": 10000, "group": 2067, "level": 51}],
+      "value": [{"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}, {"type": 39, "params": [3, 32, 0, 0], "ms": 10000, "group": 2066, "level": 131}, {"type": 14, "params": [2, 2000, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 14, "params": [14, 700, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 14, "params": [1, 1500, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 16, "params": [2068, 10, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 16, "params": [671, 16, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 16, "params": [518, 0, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 39, "params": [3, -16, 0, 0], "ms": 10000, "group": 2067, "level": 51}, {"type": 43, "params": [3, -20, 0, 0], "ms": 10000, "group": 2069, "level": 135}],
+      "why": "The Thornwood Guards attack with this skill, and every attack of theirs gives All Damage Reduction -20 for 10 s.",
+      "source": "game files, client 3561; tooltip of 5988", "client": 3561
+    },
+    {
+      "spec": "nova-succession", "skill": 5970, "kind": "set", "field": "buffs",
+      "was": [{"type": 14, "params": [7, 1500, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}, {"type": 14, "params": [2, 2000, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 13, "params": [1, 0, 0, 0], "ms": 2000, "group": 0, "level": 1}, {"type": 10, "params": [-150000, 0, 0, 0], "ms": 5000, "group": 2028, "level": 16}, {"type": 11, "params": [-150000, 0, 0, 0], "ms": 5000, "group": 2030, "level": 16}],
+      "value": [{"type": 14, "params": [7, 1500, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}, {"type": 14, "params": [2, 2000, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 13, "params": [1, 0, 0, 0], "ms": 2000, "group": 0, "level": 1}, {"type": 10, "params": [-150000, 0, 0, 0], "ms": 5000, "group": 2028, "level": 16}, {"type": 11, "params": [-150000, 0, 0, 0], "ms": 5000, "group": 2030, "level": 16}, {"type": 43, "params": [3, -20, 0, 0], "ms": 10000, "group": 2069, "level": 135}],
+      "why": "The Thornwood Guards attack with this skill, and every attack of theirs gives All Damage Reduction -20 for 10 s.",
+      "source": "game files, client 3561; tooltip of 5988", "client": 3561
+    },
+    {
+      "spec": "nova-succession", "skill": 5974, "kind": "set", "field": "buffs",
+      "was": [{"type": 14, "params": [22, 2000, 0, 1], "ms": 0, "group": 0, "level": 1}],
+      "value": [{"type": 14, "params": [22, 2000, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 43, "params": [3, -20, 0, 0], "ms": 10000, "group": 2069, "level": 135}],
+      "why": "The Thornwood Guards attack with this skill, and every attack of theirs gives All Damage Reduction -20 for 10 s.",
+      "source": "game files, client 3561; tooltip of 5988", "client": 3561
+    },
+    {
+      "spec": "nova-succession", "skill": 5975, "kind": "set", "field": "buffs",
+      "was": [{"type": 14, "params": [7, 1500, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 16, "params": [2068, 10, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 16, "params": [671, 16, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 16, "params": [518, 0, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 39, "params": [3, -16, 0, 0], "ms": 10000, "group": 2067, "level": 51}],
+      "value": [{"type": 14, "params": [7, 1500, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 16, "params": [2068, 10, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 16, "params": [671, 16, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 16, "params": [518, 0, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 39, "params": [3, -16, 0, 0], "ms": 10000, "group": 2067, "level": 51}, {"type": 43, "params": [3, -20, 0, 0], "ms": 10000, "group": 2069, "level": 135}],
+      "why": "The Thornwood Guards attack with this skill, and every attack of theirs gives All Damage Reduction -20 for 10 s.",
+      "source": "game files, client 3561; tooltip of 5988", "client": 3561
+    },
+    {
+      "spec": "nova-succession", "skill": 5999, "kind": "set", "field": "buffs",
+      "was": [{"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}, {"type": 14, "params": [6, 1350, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 14, "params": [2, 2000, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 16, "params": [2068, 10, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 16, "params": [671, 16, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 16, "params": [518, 0, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 39, "params": [3, -16, 0, 0], "ms": 10000, "group": 2067, "level": 51}],
+      "value": [{"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}, {"type": 14, "params": [6, 1350, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 14, "params": [2, 2000, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 16, "params": [2068, 10, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 16, "params": [671, 16, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 16, "params": [518, 0, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 39, "params": [3, -16, 0, 0], "ms": 10000, "group": 2067, "level": 51}, {"type": 43, "params": [3, -20, 0, 0], "ms": 10000, "group": 2069, "level": 135}],
+      "why": "The Thornwood Guards attack with this skill, and every attack of theirs gives All Damage Reduction -20 for 10 s.",
+      "source": "game files, client 3561; tooltip of 5988", "client": 3561
+    },
+    {
+      "spec": "nova-succession", "skill": 5859, "kind": "set", "field": "buffs",
+      "was": [{"type": 14, "params": [1, 1500, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 14, "params": [2, 2000, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 16, "params": [2068, 10, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 16, "params": [671, 16, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 16, "params": [518, 0, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 39, "params": [3, -16, 0, 0], "ms": 10000, "group": 2067, "level": 51}],
+      "value": [{"type": 14, "params": [1, 1500, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 14, "params": [2, 2000, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 16, "params": [2068, 10, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 16, "params": [671, 16, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 16, "params": [518, 0, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 39, "params": [3, -16, 0, 0], "ms": 10000, "group": 2067, "level": 51}, {"type": 43, "params": [3, -20, 0, 0], "ms": 10000, "group": 2069, "level": 135}],
+      "why": "The Thornwood Guards attack with this skill, and every attack of theirs gives All Damage Reduction -20 for 10 s.",
+      "source": "game files, client 3561; tooltip of 5988", "client": 3561
     }
   ]
 }

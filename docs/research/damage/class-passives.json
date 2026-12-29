@@ -170,12 +170,12 @@
    {"skill": 4856, "name": "Unyielding Might", "ranks": 1, "gives": {"special_damage": 0.01}, "always": true}
   ],
   "striker-awakening": [
-   {"skill": 2546, "name": "Bloody Fang", "ranks": 1, "gives": {"crit_rate": 0.3}, "seconds": 10, "always": false, "when": "using Flow: Prey Hunt in Succession, or a skill that uses up Martial Spirits for more damage", "counted": false, "note": "which skills set it off is not known"},
+   {"skill": 2546, "name": "Bloody Fang", "ranks": 1, "gives": {"crit_rate": 0.3}, "seconds": 10, "always": false, "when": "using Flow: Prey Hunt in Succession, or a skill that uses up Martial Spirits for more damage", "by": {"2573": 1, "2582": 1, "2643": 1}},
    {"skill": 4849, "name": "Mountain Aura XXI", "ranks": 21, "gives": {"crit_rate": 0.2}, "always": true},
    {"skill": 4856, "name": "Unyielding Might", "ranks": 1, "gives": {"special_damage": 0.01}, "always": true}
   ],
   "striker-succession": [
-   {"skill": 2546, "name": "Bloody Fang", "ranks": 1, "gives": {"crit_rate": 0.3}, "seconds": 10, "always": false, "when": "using Flow: Prey Hunt in Succession, or a skill that uses up Martial Spirits for more damage", "by": {"2482": 1}},
+   {"skill": 2546, "name": "Bloody Fang", "ranks": 1, "gives": {"crit_rate": 0.3}, "seconds": 10, "always": false, "when": "using Flow: Prey Hunt in Succession, or a skill that uses up Martial Spirits for more damage", "by": {"2482": 1, "5357": 1}},
    {"skill": 4849, "name": "Mountain Aura XXI", "ranks": 21, "gives": {"crit_rate": 0.2}, "always": true},
    {"skill": 5335, "name": "Prime: Hidden Predator V", "ranks": 5, "gives": {"crit_rate": 0.05}, "always": true},
    {"skill": 4856, "name": "Unyielding Might", "ranks": 1, "gives": {"special_damage": 0.01}, "always": true}
