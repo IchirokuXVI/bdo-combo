@@ -156,7 +156,7 @@ An object, used by `effects` here, by `buffs.json` and by `class-passives.json`.
 | field | values |
 |---|---|
 | `all_ap`, `melee_ap`, `ranged_ap`, `magic_ap` | AP: 20 is +20 |
-| `monster_dp` | the target's damage reduction, below 0: -20 |
+| `monster_dp`, `monster_magic_dp` | the target's damage reduction, and its magic damage reduction, below 0: -20 |
 | `crit_rate`, `crit_damage` | shares: 0.3 is +30% |
 | `back_damage`, `down_damage`, `air_damage`, `special_damage` | shares; `special_damage` is All Special Attack |
 | `attack_speed`, `casting_speed` | shares: 0.15 is +15% |
@@ -197,8 +197,8 @@ counts for nothing.
 
 `specs`: every class and spec folder → a list of its passives that change a
 skill's percent. Each has at least Unyielding Might (4856), which every class has and
-the script adds last. What else a passive gives, AP among it,
-is not in it.
+the script adds last. What else a passive gives is not in it. AP and
+monster DP are in it for a passive for a time only ([decision 0087](decisions/0087-ap-and-monster-dp-of-passives.md)).
 
 | field | required | values |
 |---|---|---|
@@ -209,6 +209,7 @@ is not in it.
 | `seconds` | when not `always` | how long it lasts, at the highest level |
 | `levels` | when uses of its skills stack | each level, lowest first: `gives`, `seconds` |
 | `by` | when not `always`, unless `counted` is `false` | skill number → how many levels a use climbs (1 with no `levels`) |
+| `spends` | no | a state of `class-mechanics.json`: only a use that uses up some of it sets the passive off |
 | `counted` | no | `false`: no figure counts it; `note` says why |
 | `when` | no | when it works, in words |
 | `note` | with `counted` | the reason |
@@ -259,6 +260,7 @@ What a class builds up:
 | `gives` | `amount` | no | how much each use gives. Left out: 1 |
 | `gives` | `on` | no | `hit`: once a hit has landed. `each-hit`: `amount` for every hit that lands. Left out: when the skill is used |
 | `costs` | `state`, `skills`, `amount` | yes | how much of the state each use of these skills takes. A skill is there once |
+| `costs` | `needed` | no | `true`: with less than `amount` the skill cannot come out |
 | `versions` | `skill`, `what`, `why`, `source`, `tooltip` | as above | `tooltip` has every one of `percents` |
 | `versions` | `percents` or `by` | no | the damage of each attack in playing order (a start with fewer has the last ones), or a factor on each. Neither: the usual damage. The first version that fits counts, so one after a version that asks for something may ask for nothing: it is what the skill does without |
 | `versions` | `starts` | no | the starts of the skill that have it. Left out: every one |

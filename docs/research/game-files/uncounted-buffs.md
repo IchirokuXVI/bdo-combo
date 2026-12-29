@@ -51,7 +51,7 @@ another skill than the one used. Our reading took only the skill's own list.
 | Archer | 4851 | monster DP -15 | 10 s | 2069, 100 | the same (10097) | yes; given with the use | no | no | fix: by hand |
 | Kunoichi, both | 2809 | monster DP -10 | 10 s | 2069, 65 | the same (10095) | yes; given with the use | no | no | fix: by hand |
 | Nova Succession | 5859, 5958, 5964, 5967, 5969, 5970, 5974, 5975, 5999 | monster DP -20 | 10 s | 2069, 135 | each attack of the Thornwood Guards (10115), text of 5988; Axian's give the same (10118, text of 5996) | yes; given with the use | no | no; the hits themselves were | fix: by hand |
-| Striker Awakening | 2573, 2582, 2643 | critical rate +30% | 10 s | 2031, 144 | passive 2546 Bloody Fang: a skill that uses up Martial Spirits, which these always have ([dps-method.md](../../../specs/dps-method.md), "What a class adds") | no | no | no | fix: `by` |
+| Striker Awakening | 2573, 2582, 2643 | critical rate +30% | 10 s | 2031, 144 | passive 2546 Bloody Fang: a skill that uses up Martial Spirits ([dps-method.md](../../../specs/dps-method.md), "What a class adds") | no | no | no | fix: `by` |
 | Striker Succession | 5357 | critical rate +30% | 10 s | 2031, 144 | the same | no | no | only from 2482 | fix: `by` |
 
 Why 8937 and 8957 of Deadeye hold the buff and no hit gives it: the attacks of 8937 name
@@ -60,21 +60,21 @@ For 8957 Trailblaze no event of the client names it. Both stay without a value.
 
 A buff given with the use counts also when the skill is left before its first hit.
 
-## Needs a decision
+## Decided by the owner on 2026-12-29
 
 | spec | skill | value | length | group, level | what gives it | on a hit | verdict |
 |---|---|---|---|---|---|---|---|
-| Sorceress Awakening | 1804 -20, 2887 -15 | magic damage reduction | 10 s | 2012, 136 and 101 | its hits, own text | yes | [0086](../../../specs/decisions/0086-magic-damage-reduction.md), proposed |
-| Sorceress Succession | 4595, 4597 | the same, -20 | 10 s | 2012, 136 | its hits, own text | yes | 0086 |
-| Witch and Wizard Succession | 4957, 4958, 5314; 4962, 4966 (Witch); 4961, 4965 (Wizard) | the same, -20 | 10 s | 2012, 136 | its hits, own text | yes | 0086 |
-| Witch, Wizard Awakening | 2182; 2242 | the same, -20 | 10 s | 2012, 136 | its hits, own text | yes | 0086 |
-| Witch, Wizard Awakening | 2166; 2212 | the same, -20 | 5 s | not in its own list | own text | yes | 0086 |
-| Berserker | passive 329 Claw Scar | monster DP -20 | 10 s | not kept | hits of 2895 (Awakening), 5425 (Succession) | yes | [0087](../../../specs/decisions/0087-ap-and-monster-dp-of-passives.md), proposed: decision 0060, point 1 leaves it out |
-| Musa | passive 423 Ultimate: Gale | All AP +20 | 10 s | not kept | 3172 (Awakening), 4755 (Succession) | no | 0087 |
-| Dosa Awakening | passive 8769 | All AP +22 | 5 s | not kept | 8785, 8789, 8793, 8797, 8801, 8805, 8806, 8808, 8809, 8810 | no | 0087 |
-| Dosa Awakening | passive 8769, Elemental Circle | monster DP -20 | not kept | not kept | the circle's hits | yes | 0087: needs a buff tied to a state too |
-| Dosa Succession | passive 8745 | All AP +20 | 3, 6, 10, 20 s | not kept | each level of fog | yes | 0087 |
-| Tamer | passive 361 Sharpening Claws | Magic AP +22 | 10 s | not kept | certain skills | not read | 0087 |
+| Sorceress Awakening | 1804 -20, 2887 -15 | magic damage reduction | 10 s | 2012, 136 and 101 | its hits, own text | yes | fixed: [0086](../../../specs/decisions/0086-magic-damage-reduction.md) |
+| Sorceress Succession | 4595, 4597 | the same, -20 | 10 s | 2012, 136 | its hits, own text | yes | fixed: 0086 |
+| Witch and Wizard Succession | 4957, 4958, 5314; 4962, 4966 (Witch); 4961, 4965 (Wizard) | the same, -20 | 10 s | 2012, 136 | its hits, own text | yes | fixed: 0086 |
+| Witch, Wizard Awakening | 2182; 2242 | the same, -20 | 10 s | 2012, 136 | its hits, own text | yes | fixed: 0086 |
+| Witch, Wizard Awakening | 2166; 2212 | the same, -20 | 5 s | not in its own list | own text | yes | fixed: 0086 |
+| Berserker | passive 329 Claw Scar | monster DP -20 | 10 s | not kept | hits of 2895 (Awakening), 5425 (Succession) | yes | fixed: [0087](../../../specs/decisions/0087-ap-and-monster-dp-of-passives.md) |
+| Musa | passive 423 Ultimate: Gale | All AP +20 | 10 s | not kept | 3172 (Awakening), 4755 (Succession) | no | fixed: 0087 |
+| Dosa Awakening | passive 8769 | All AP +22 | 5 s | not kept | 8785, 8789, 8793, 8797, 8801, 8805, 8806, 8808, 8809, 8810 | no | fixed: 0087 |
+| Dosa Awakening | passive 8769, Elemental Circle | monster DP -20 | not kept | not kept | the circle's hits | yes | leave: needs a buff tied to a state (0087, point 4) |
+| Dosa Succession | passive 8745 | All AP +20 | 3, 6, 10, 20 s | not kept | each level of fog | yes | fixed: 0087 |
+| Tamer | passive 361 Sharpening Claws | Magic AP +22 | 10 s | not kept | hits of 2923 | yes | fixed: 0087 |
 
 ## Left out or unclear
 
@@ -91,7 +91,8 @@ A buff given with the use counts also when the skill is left before its first hi
 | Nova Awakening | 5912 | All AP | its event gives what 5908 En Garde gives | leave |
 | Nova Succession | 5961 | monster DP -20 | its hits list it, no tooltip says so | leave |
 | Nova Succession | 5758 | monster DP -20 | the guards attack from two of its three starts; an entry by hand holds for all three | leave |
-| Striker | 3037, 3047, 3048, 2490 | critical rate +30% (2546) | they need 3 Martial Spirits, and no rule says that a combo has 3 there | unclear: test |
+| Striker | 3045, 3047, 3048, 2490 | critical rate +30% (2546) | they need 3 Martial Spirits. The shards are counted since 2026-12-29, with a fill that is assumed ([class-mechanics.md](../../../specs/class-mechanics.md), "Striker Succession") | fixed: `by` and `spends` |
+| Striker | 3037 | the same | for its charged kick only, and no start of our data is known to be it | unclear: test |
 | Drakania Awakening | 6886 | All AP +10 | no tooltip line | leave |
 | Berserker Succession | 5411 | critical rate +30%, 10 s | a second copy; the tooltip's 30 s one counts | leave |
 | Agent Awakening | 9875, 9879, 9884, 9935 | monster DP -25 | needs Piercing Round (9993), which is counted where it is learned | leave |

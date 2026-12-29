@@ -731,6 +731,20 @@
       "value": [{"type": 14, "params": [1, 1500, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 14, "params": [2, 2000, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 16, "params": [2068, 10, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 16, "params": [671, 16, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 16, "params": [518, 0, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 39, "params": [3, -16, 0, 0], "ms": 10000, "group": 2067, "level": 51}, {"type": 43, "params": [3, -20, 0, 0], "ms": 10000, "group": 2069, "level": 135}],
       "why": "The Thornwood Guards attack with this skill, and every attack of theirs gives All Damage Reduction -20 for 10 s.",
       "source": "game files, client 3561; tooltip of 5988", "client": 3561
+    },
+    {
+      "spec": "witch-awakening", "skill": 2166, "kind": "set", "field": "buffs",
+      "was": [{"type": 45, "params": [2, 0, 0, 6350000], "ms": 0, "group": 0, "level": 1}, {"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}, {"type": 1, "params": [-100, 0, 0, 0], "ms": 36000, "group": 2061, "level": 194}, {"type": 18, "params": [60139, 0, 0, 0], "ms": 0, "group": 0, "level": 1}],
+      "value": [{"type": 45, "params": [2, 0, 0, 6350000], "ms": 0, "group": 0, "level": 1}, {"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}, {"type": 1, "params": [-100, 0, 0, 0], "ms": 36000, "group": 2061, "level": 194}, {"type": 18, "params": [60139, 0, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 43, "params": [2, -20, 0, 0], "ms": 5000, "group": 2012, "level": 135}],
+      "why": "Its tooltip says Magic Damage Reduction -20 for 5 s on hits. The files give it no such buff; the group and level are our reading, from the -20 of 10 s of other skills.",
+      "source": "game files, client 3561; tooltip of 2166", "client": 3561
+    },
+    {
+      "spec": "wizard-awakening", "skill": 2212, "kind": "set", "field": "buffs",
+      "was": [{"type": 45, "params": [2, 0, 0, 6500000], "ms": 0, "group": 0, "level": 1}, {"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}, {"type": 1, "params": [-100, 0, 0, 0], "ms": 36000, "group": 2062, "level": 194}, {"type": 18, "params": [60144, 0, 0, 0], "ms": 0, "group": 0, "level": 1}],
+      "value": [{"type": 45, "params": [2, 0, 0, 6500000], "ms": 0, "group": 0, "level": 1}, {"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}, {"type": 1, "params": [-100, 0, 0, 0], "ms": 36000, "group": 2062, "level": 194}, {"type": 18, "params": [60144, 0, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 43, "params": [2, -20, 0, 0], "ms": 5000, "group": 2012, "level": 135}],
+      "why": "Its tooltip says Magic Damage Reduction -20 for 5 s on hits. The files give it no such buff; the group and level are our reading, from the -20 of 10 s of other skills.",
+      "source": "game files, client 3561; tooltip of 2212", "client": 3561
     }
   ]
 }

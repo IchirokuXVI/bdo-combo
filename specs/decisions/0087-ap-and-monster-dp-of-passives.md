@@ -1,8 +1,8 @@
 # 0087: AP and monster DP that a passive gives for a time count too
 
-Status: proposed
+Status: accepted
 Date: 2026-12-29
-Decided by: nobody yet; written by an agent for the owner
+Decided by: project owner (2026-12-29); written by an agent
 
 ## Context
 
@@ -14,14 +14,14 @@ player types, and the same value from a skill's own buff counts.
 
 ## Decision
 
-Would change point 1 of 0060:
+Changes point 1 of 0060:
 
 1. A passive **for a time** also counts for All AP, typed AP and monster DP. It counts like a buff of the
    skills in its `by`: beside a skill's buff of the same value the higher counts.
 2. The AP of a passive that is **always on** stays out.
 3. The passives: Berserker 329 (-20, 10 s, hits of 2895 and 5425); Musa 423 (All AP +20,
    10 s, 3172 and 4755); Dosa Awakening 8769 (All AP +22, 5 s, 10 skills); Dosa Succession 8745 (All AP +20 at
-   each level of fog); Tamer 361 (Magic AP +22, 10 s), once its skills are read.
+   each level of fog); Tamer 361 (Magic AP +22, 10 s, hits of 2923).
 4. The monster DP -20 of Dosa's Elemental Circle needs a buff tied to a state and stays out.
 
 ## Alternatives considered
@@ -31,9 +31,9 @@ Would change point 1 of 0060:
 
 ## Consequences
 
-A trial with these values, not kept (`computed`, best of the generator at 10 s, %/s; Tamer not tried):
+`computed`, best of the generator at 10 s, %/s:
 
-| spec | today | with it | |
+| spec | before | with it | |
 |---|---|---|---|
 | Berserker Awakening | 103 090 | 103 090 | 0 |
 | Berserker Succession | 91 660 | 91 660 | 0 |
@@ -41,7 +41,9 @@ A trial with these values, not kept (`computed`, best of the generator at 10 s, 
 | Musa Succession | 87 746 | 93 249 | +6.3% |
 | Dosa Awakening | 58 077 | 62 770 | +8.1% |
 | Dosa Succession | 66 428 | 70 757 | +6.5% |
+| Tamer Awakening | 100 656 | 100 656 | 0 |
+| Tamer Succession | 90 098 | 90 894 | +0.9% |
 
-To change if accepted: `game_files_passives.py`, `class-passives.json`,
+Changed with it: `game_files_passives.py`, `class-passives.json`,
 [dps-method.md](../dps-method.md), "Passives", [class-mechanics.md](../class-mechanics.md) (Dosa, both) and
 [class-passives.md](../../docs/research/damage/class-passives.md).

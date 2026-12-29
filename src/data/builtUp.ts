@@ -290,7 +290,9 @@ function takesText(states: readonly StateData[], takes: Readonly<Record<string, 
   const taken = Object.entries(takes).map(([id, level]) => ({ state: states.find((one) => one.id === id)!, level }))
   if (taken.length > 1) return `It uses up ${allOf(taken.map(({ state }) => state.name))}`
   const [{ state, level }] = taken
-  return state.units ? `It takes ${amountOf(state, level)} ${state.units}` : `It uses up ${state.name}`
+  if (!state.units) return `It uses up ${state.name}`
+  const amount = amountOf(state, level)
+  return `It takes ${amount} ${amount === 1 ? state.units.replace(/s$/, '') : state.units}`
 }
 
 /** The skills that give a state, for a user who misses it. */
@@ -338,7 +340,10 @@ function factOfUse(source: MethodSource, skill: string, from: string | undefined
   const strong = use?.counts.find((one) => Object.keys(one.with ?? {}).length > 0 || !one.without)
   if (use && strong && !states.find((one) => strong.with?.[one.id])?.class_buff) {
     const uses = strong.takes ? `. ${takesText(states, strong.takes)}` : ''
-    return { label, value: strong.what, note: `Tooltip ${damagePercent(use.percent)}, not ${damagePercent(use.usual)}${uses}` }
+    // A version with the usual damage: it does more in the game, but how much is not known.
+    const more =
+      Math.abs(use.percent - use.usual) < SAME ? '. How much more it does is not known' : `, not ${damagePercent(use.usual)}`
+    return { label, value: strong.what, note: `Tooltip ${damagePercent(use.percent)}${more}${uses}` }
   }
   if (use?.best) {
     const asked = [...versions].find((one) => String(one.skill) === skill && one.what === use.best!.what)

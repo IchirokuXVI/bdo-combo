@@ -568,7 +568,9 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/dosa-awakenin
 | a circle attacks once | the second attack is a trick with strict timing, perhaps a fault of the game |
 | a flow (Flood, Alloy, Burst) counts as a skill of its element that renews the circle | it comes at once after its skill, from the same place |
 
-**Not counted**: the All AP +22 ([decision 0060](decisions/0060-class-passives-in-a-combo.md), point 1; [0087](decisions/0087-ap-and-monster-dp-of-passives.md), `proposed`, would count it).
+**Data**: the All AP +22 is Elements: Generate (8769) in [`class-passives.json`](../docs/research/damage/class-passives.json), counted since 2026-12-29 ([decision 0087](decisions/0087-ap-and-monster-dp-of-passives.md)).
+
+**Not counted**: the monster DP -20 of a circle: it needs a buff tied to a state (0087, point 4).
 
 **At the start**: no circle. A loop carries the last two.
 
@@ -943,7 +945,7 @@ A skill that gives fog raises the level by one and starts its time; at 4 it star
 
 **Simplification**: in a loop the fog is always at level 4 (the owner). A single pass without fog before it starts at 0 and climbs.
 
-**Data**: which skills give fog is in [`class-passives.json`](../docs/research/damage/class-passives.json). Its AP is not counted (decision 0060, point 1; [0087](decisions/0087-ap-and-monster-dp-of-passives.md), `proposed`, would count it).
+**Data**: which skills give fog is in [`class-passives.json`](../docs/research/damage/class-passives.json). Its AP counts since 2026-12-29 ([decision 0087](decisions/0087-ap-and-monster-dp-of-passives.md)).
 
 **At the start**: a loop: level 4. A single combo: none.
 
@@ -1368,17 +1370,24 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/striker-succe
 | Shards | as in [Mystic Awakening](#mystic-awakening): 3 at most |
 | 2481 Crouching Wolf with 3 shards | becomes Prey Hunt (2482), 30 s |
 | Prey Hunt | 5358 5898% for 4213% a hit, 5372 charged at once (6528% x3), 4042 4214% for 3571% a hit |
-| 5357 Prime: Roaring Tiger with 3 | all 3 hits at 1.211: 7647% x2 and 9175%, 24 466% (measured by the owner, 2026-12-28) |
+| 5357 Prime: Roaring Tiger with 3 | all 3 hits at 1.211: 7647% x2 and 9175%, 24 466% (measured by the owner, 2026-12-28). It takes 1 |
+| 2482 Flow: Prey Hunt | needs 3 and takes 3 |
+| Takes 1 of 3 | 2490, 3045 and 3047 do more with 3 shards. How much more is not known, so it is not counted, but they take the shard and set off Bloody Fang |
+| 3037 Absolute: Taebaek Kick | takes one for its charged kick only. Our data does not tell which start that is, so it neither fills nor takes |
+
+**Simplification**, `unverified`: each skill that hits fills one shard, but for those that take shards. The tooltip of Martial Spirit (2424) says only "Recover Martial Spirit Shards on certain skill hits": which skills, and how many, is in no source read. The owner asked on 2026-12-29 that the shards be counted as Kunoichi's jutsu is; the fill is the agent's assumption until it is measured.
 
 **Simplification**: Prey Hunt is always on. One Crouching Wolf in each pass of less than 30 s keeps it, and combo C has it. This is our answer to question 35, from the files and a player; the owner can confirm it.
 
-**Data**: added 2026-12-28: the version of 4042 under Prey Hunt (4214% a hit), 5372 charged in every start, and the shards of 5357. Since 2026-12-29 5357 sets off Bloody Fang (2546, Critical Hit Rate +30% for 10 s), as 2482 did, and 2482 gives Attack Speed +20% for 20 s.
+**Data**: added 2026-12-28: the version of 4042 under Prey Hunt (4214% a hit), 5372 charged in every start, and the shards of 5357. Since 2026-12-29 the shards are counted, and 5357 sets off Bloody Fang (2546, Critical Hit Rate +30% for 10 s), as 2482 did, and 2482 gives Attack Speed +20% for 20 s.
 
 **At the start**: 3 shards and Prey Hunt.
 
 **Needs**: N7, N11.
 
-**Check**: 4042 counts 4214% a hit and not 3571%, 1.18 times as much.
+**Check**: 4042 counts 4214% a hit and not 3571%, 1.18 times as much. 5357 straight after 2482 has no shard: 20 203% x 2.795 = 56 467%, all critical under Bloody Fang. A second 2482 with no skill between them cannot come out.
+
+**Open questions**: which skills fill the shards, and how many each. A test: from 0 shards on a scarecrow, use one skill at a time and read the gauge.
 
 ## Striker Awakening
 
@@ -1390,23 +1399,26 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/striker-awake
 |---|---|
 | Shards | the counter of [Mystic Awakening](#mystic-awakening): 10 for a shard, 3 at most |
 | With 2 | 2643 Fallout, 2582 Rampaging Predator and 2573 Skull Crusher do more; each takes 1. 2573 at 1.24, its extra attack too: 6850% x2 and 8883% x2. 2582 at 1.30: 8726% x2. 2643 at 1.20: 7949% x2 (measured by the owner, 2026-12-28). The Echo Spirit Effect gains nothing |
-| With 3 | 2482 starts Prey Hunt, 30 s: 3040 5381% x2 for 3690% x2, 4042 4214% for 3571% a hit, 3039 3672% for 3060%, 5372 charged at once |
+| With 3 | 2482 takes all 3 and starts Prey Hunt, 30 s: 3040 5381% x2 for 3690% x2, 4042 4214% for 3571% a hit, 3039 3672% for 3060%, 5372 charged at once |
+| Takes 1 of 3 | 2490, 3045, 3047 and 3048 do more with 3 shards. How much more is not known, so it is not counted, but they take the shard and set off Bloody Fang |
+| 3037 Absolute: Taebaek Kick | takes one for its charged kick only. Our data does not tell which start that is, so it neither fills nor takes |
 | Echo Spirit (2648) | more hits: 2582 1226% x5, 2573 1132% x3, 6458 943% x2 |
 
-**Simplification**
+**Simplification**, `unverified`: each skill that hits fills one shard, but for those that take shards. The tooltip of Martial Spirit (2424) says only "Recover Martial Spirit Shards on certain skill hits": which skills, and how many, is in no source read. The owner asked on 2026-12-29 that the shards be counted as Kunoichi's jutsu is; the fill is the agent's assumption until it is measured.
 
 | what | why it changes little |
 |---|---|
-| Shards are always there for the three skills that spend | a player says so of the full combo (S203) |
 | Prey Hunt and Echo Spirit are buffs of a fixed time that their skills renew | combo C has both skills in each pass |
 
-**Data**: added 2026-12-28: the shard versions of 2643, 2582 and 2573, and the Prey Hunt versions of 3040, 4042, 3039 and 5372. Prey Hunt is not up at the start: 2482 has a start, and a combo can begin with it. Since 2026-12-29 the three skills that spend set off Bloody Fang (2546, Critical Hit Rate +30% for 10 s), and 2482 gives Attack Speed +20% for 20 s.
+**Data**: added 2026-12-28: the shard versions of 2643, 2582 and 2573, and the Prey Hunt versions of 3040, 4042, 3039 and 5372. Prey Hunt is not up at the start: 2482 has a start, and a combo can begin with it. Since 2026-12-29 the shards are counted, the skills that take one set off Bloody Fang (2546, Critical Hit Rate +30% for 10 s), and 2482 gives Attack Speed +20% for 20 s.
 
 **At the start**: 3 shards.
 
 **Needs**: N7 for Prey Hunt and Echo Spirit, N11.
 
 **Check**: 3040 in Prey Hunt: 2 x 5381 = 10 762%, against 7380% without it.
+
+**Open questions**: which skills fill the shards, and how many each. A test: from 0 shards on a scarecrow, use one skill at a time and read the gauge.
 
 ## Maehwa Succession
 

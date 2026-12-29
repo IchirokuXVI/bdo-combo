@@ -4,8 +4,8 @@ Checked: 2026-12-29. Region: NA/EU. Patch: client 3561.
 
 Which passives of each class and spec change what a skill does in percent:
 critical hit rate and damage, back, down, air and all special attack damage,
-attack speed and casting speed. AP and the monster's DP are left out: they change
-the damage, not the percent (owner, 2026-12-24). Findings, not decisions: how they
+attack speed and casting speed. AP and the monster's DP are here for a passive that
+works for a time only (owner, 2026-12-29); always on, they are in the AP a player types. Findings, not decisions: how they
 count is in
 [decision 0060](../../../specs/decisions/0060-class-passives-in-a-combo.md)
 (`accepted`).
@@ -51,14 +51,18 @@ The skills are in the data, `by`.
 | Class and spec | Gives | From | When |
 |---|---|---|---|
 | Succession Agent | Down Attack +70%, 1 s | Prime: Hexround Reaper (9985) | using Prime: Reaper's Mercy or Flow: Bullet of Truth |
-| Succession Dosa | Critical rate +7%, 12%, 28%, 42% for 3, 6, 10, 20 s | Prime: Unsa's Heir (8745) | the last attack of 12 skills, each weave of fog one level higher |
+| Succession Dosa | Critical rate +7%, 12%, 28%, 42%, and All AP +20 at each level, for 3, 6, 10, 20 s | Prime: Unsa's Heir (8745) | the last attack of 12 skills, each weave of fog one level higher |
 | Guardian, both specs | Critical rate +5% a stack, up to +50%, 20 s | Dragon's Calling (5053, 5227) | on hits: 1 stack from one-handed skills, 2 from two-handed ones |
 | Hashashin, both specs | Air Attack +2.5%, 5 s | Paradise Beckons (5486) | on hits of certain skills |
 | Mystic, both specs | Critical rate +10%, 5 s | Martial Spirit (2622, 5457) | using certain skills |
 | Succession Sage | Casting speed +1% a stack, up to +10%, 10 s | Prime: Overdrive (6274) | Succession skills, 1 or 2 stacks |
 | Seraph | Attack speed +10%, then +15%, 10 s | Unshakable Will (9849) | using certain skills, stacking |
-| Awakening Striker | Critical rate +30%, 10 s | Bloody Fang (2546) | using a skill that uses up Martial Spirits: Skull Crusher (2573), Rampaging Predator (2582), Fallout (2643), which always have them ([`class-mechanics.md`](../../../specs/class-mechanics.md)). In the files the first piece of each gives the buff. Not in `by`: 3037, 3047, 3048 and 2490, which need 3 |
-| Succession Striker | the same | the same | using Flow: Prey Hunt (2482) or Prime: Roaring Tiger (5357), which always has its Martial Spirits |
+| Awakening Striker | Critical rate +30%, 10 s | Bloody Fang (2546) | using a skill while it uses up a Martial Spirit: 2573, 2582 and 2643 with 2, 2490, 3045, 3047 and 3048 with 3 ([`class-mechanics.md`](../../../specs/class-mechanics.md)). Not in `by`: 3037, whose charged kick we cannot tell apart |
+| Succession Striker | the same | the same | using Flow: Prey Hunt (2482), or 5357, 2490, 3045 or 3047 while it uses up a Martial Spirit |
+| Berserker, both specs | Monster DP -20, 10 s | Claw Scar (329) | on hits of Fierce Strike, 2895 (Awakening), 5425 (Succession) |
+| Musa, both specs | All AP +20, 10 s | Ultimate: Gale (423) | using 3172 (Awakening), 4755 (Succession) |
+| Awakening Dosa | All AP +22, 5 s | Elements: Generate (8769) | using one of 10 elemental skills |
+| Tamer, both specs | Magic AP +22, 10 s | Sharpening Claws (361) | on hits of Flash Stance Shift, 2923 |
 | Awakening Warrior | Attack speed +15%, 10 s | Burning Moxie (1763) | awakening skill attacks with 5 or more enemies near; +10% with fewer |
 
 ## In the data, but not counted
@@ -66,6 +70,8 @@ The skills are in the data, `by`.
 | Class and spec | Gives | From | Why |
 |---|---|---|---|
 | Awakening Dosa | All Special Attack +2%, 10 s | Elements: Generate (8769) | a Fire skill near an Elemental Circle; "on nearby allies", so whether Dosa gets it is not known |
+| Succession Maehwa | All AP +24, 30 s | Succession: Maehwa's Conviction (4170) | only the files have it: no tooltip says that it gives AP |
+| Succession Valkyrie | Melee AP +36, 10 s | Succession: Valkyrie's Vow (4135) | Shield Chase (1483) has it as a buff of its own |
 | Succession Nova | All Special Attack +2%, 10 s | Succession: Ancient Echo (5989) | only the files have it; nothing says when it works |
 | Witch, Wizard | Critical rate +2% | Burning Pulse (4936), Luminous Touch (4938) | two of four such passives, one for each element: which one a player has is not known |
 

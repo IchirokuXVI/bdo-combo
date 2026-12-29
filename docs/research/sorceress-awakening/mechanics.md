@@ -147,6 +147,8 @@ players, not tested by us.
 
 Still missing: the shard attack of 1806. In no combo read.
 
+**Buffs, 2026-12-29** (`computed`): the magic damage reduction of 1804 (-20) and 2887 (-15) counts ([decision 0086](../../../specs/decisions/0086-magic-damage-reduction.md)). Combo A does 61 263 %/s, against 58 071 before, B 62 130, against 59 079, C 28 740, against 27 132, and D 50 545, against 47 959. Best of the generator at 10 s: 80 225 %/s, against 75 684 before. [How it was found](../game-files/uncounted-buffs.md).
+
 ## Open questions
 
 - That 10 of the counter are one shard.

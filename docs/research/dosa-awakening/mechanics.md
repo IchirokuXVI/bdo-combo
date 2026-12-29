@@ -114,9 +114,11 @@ players, not tested by us.
 | All AP of an element skill: +20 to +22; earth into metal also gives All DP +20 | official | S231, 2026-02-12 |
 | 8719 is not in our data of this spec, and 8625's four attacks are 3004% each by the tooltip: neither is in a combo | our data | `game-skills.json` |
 
-**In the app**: the circles count since 2026-12-28: combo A in a loop sets off 8, 77 800%, as worked out by hand. Combo A gives 46 935 %/s against 38 884 before, and the best of the generator at 10 s 62 220 against 55 404 (`computed`). The All AP +22 is missing. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+**In the app**: the circles count since 2026-12-28: combo A in a loop sets off 8, 77 800%, as worked out by hand. Combo A gives 46 935 %/s against 38 884 before, and the best of the generator at 10 s 62 220 against 55 404 (`computed`). The All AP +22 was missing then. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
 
 Still missing: nothing that keeps it from being built. How often a second attack of a circle works is a matter of the player's timing.
+
+**Buffs, 2026-12-29** (`computed`): the All AP +22 of Elements: Generate (8769) counts ([decision 0087](../../../specs/decisions/0087-ap-and-monster-dp-of-passives.md)). Combo A does 47 132 %/s, against 43 464 before, B 51 430, against 47 299, C 46 833, against 43 182, D 50 907, against 46 815, and E 33 341, against 31 332. Best of the generator at 10 s: 62 770 %/s, against 58 077 before. [How it was found](../game-files/uncounted-buffs.md).
 
 ## Open questions
 

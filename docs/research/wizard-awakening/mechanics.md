@@ -74,6 +74,8 @@ The combos of this page scored again with the app of 2026-12-27: A 9.81 s, 63 97
 
 Missing: nothing.
 
+**Buffs, 2026-12-29** (`computed`): the magic damage reduction of 2212 and 2242 (-20) counts ([decision 0086](../../../specs/decisions/0086-magic-damage-reduction.md)). Combo A does 62 499 %/s, against 58 603 before, and B 57 640, against 55 348. Best of the generator at 10 s: 72 409 %/s, against 68 981 before. [How it was found](../game-files/uncounted-buffs.md).
+
 ## Open questions
 
 - No second player was found.

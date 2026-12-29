@@ -266,7 +266,7 @@ and the like count as a line for each value they name. A line "(PvP only)" is le
 | type | numbers | tooltip words | `gives` | value |
 |---|---|---|---|---|
 | 39 | kind, points | Melee AP (kind 0), Ranged AP (1), Magic AP (2), All AP (3) | `melee_ap`, `ranged_ap`, `magic_ap`, `all_ap` | the points, above 0 |
-| 43 | kind, points | All Damage Reduction (kind 3) | `monster_dp` | the points, below 0 |
+| 43 | kind, points | Magic Damage Reduction (kind 2), All Damage Reduction (3) | `monster_magic_dp`, `monster_dp` | the points, below 0 |
 | 40 | kind, points | All Accuracy (kind 3) | `accuracy` | the points, above 0 |
 | 30 | share x 1,000,000 | Critical Hit Rate | `crit_rate` | the share, above 0 |
 | 10 | share x 1,000,000 | Attack Speed | `attack_speed` | the share, above 0 |
@@ -283,6 +283,7 @@ then the tooltip lines with those words, and how many have their buff.
 | `ranged_ap` | 2 | 2 | 0 | 0 | 2 | 2 |
 | `magic_ap` | 12 | 5 | 0 | 7 | 5 | 5 |
 | `monster_dp` | 221 | 182 | 1 | 38 | 194 | 182 |
+| `monster_magic_dp` | 14 | 13 | 0 | 1 | 15 | 13 |
 | `accuracy` | 35 | 33 | 1 | 1 | 33 | 32 |
 | `crit_rate` | 102 | 72 | 1 | 29 | 78 | 72 |
 | `attack_speed` | 79 | 63 | 0 | 16 | 66 | 63 |
@@ -309,7 +310,7 @@ then the tooltip lines with those words, and how many have their buff.
   Critical Hit Rate +30% and +50%.
 
 **What `game-skills.json` gets.** A buff gets `gives` only when its type is in the first
-table, it has a length, and a line of its own skill's tooltip says the same: 544 buffs of
+table, it has a length, and a line of its own skill's tooltip says the same: 557 buffs of
 the 2,174 skill numbers, and those that another text says, below. Every other buff is kept without `gives`.
 
 **A mark that a passive names** (2026-12-29, client 3561). The tooltip of 4632 Prime: Shadow Brand
@@ -328,8 +329,8 @@ buff. Where an event on the player or a summon gives it, it is written by hand i
 [`overrides.json`](overrides.json). Every case, and every buff that still has no value, with the reason:
 [`uncounted-buffs.md`](uncounted-buffs.md).
 
-**On a hit or on use.** Of those 544 buffs, a hit of the skill lists 163 and no hit lists
-381. Over every line read here and below (one-off count, not kept): 466 of 500 lines that
+**On a hit or on use.** Of those 557 buffs, a hit of the skill lists 175 and no hit lists
+382. Over every line read here and below (one-off count, not kept): 466 of 500 lines that
 say "on hits" are of a buff a hit lists, and 435 of 444 lines that say "when using the
 skill" of a buff no hit lists. So a buff no hit lists is taken as given when the skill is
 used. The frame it is given at is not in the data.
@@ -342,7 +343,7 @@ says the same, of those with a length):
 | 9 | share x 1,000,000 | Movement Speed | +: 61 of 82; -: 99 of 147 |
 | 41 | kind, points | All Evasion (kind 3), Melee Evasion (0) | +: 60 of 70; -: 51 of 69, 2 of 2 |
 | 2 | points | Max HP | +: 14 of 17 |
-| 43 | kind, points | All Damage Reduction above 0, on the player; Magic Damage Reduction (kind 2) below 0 | 55 of 76; 13 of 14 |
+| 43 | kind, points | All Damage Reduction above 0, on the player | 55 of 76 |
 | 39 | kind, points | All AP below 0, on an enemy | 36 of 66 |
 | 40 | kind, points | All Accuracy below 0; Melee (kind 0) and Ranged (1) Accuracy | 15 of 17; 1 of 2; 2 of 2 |
 | 10, 11 | share x 1,000,000 | Attack Speed and Casting Speed below 0, on an enemy | 44 of 87 each |

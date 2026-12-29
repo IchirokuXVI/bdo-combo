@@ -90,6 +90,8 @@ players, not tested by us.
 
 Still missing: nothing that keeps it from being built.
 
+**Buffs, 2026-12-29** (`computed`): the Magic AP +22 that hits of 2923 set off (361) counts ([decision 0087](../../../specs/decisions/0087-ap-and-monster-dp-of-passives.md)). The player combos stay as they were. Best of the generator at 10 s: 90 894 %/s, against 90 098 before. [How it was found](../game-files/uncounted-buffs.md).
+
 ## Open questions
 
 - What 1219% of his is worth against her own figures: he may use another attack value.

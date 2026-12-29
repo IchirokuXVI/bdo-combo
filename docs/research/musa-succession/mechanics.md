@@ -140,6 +140,8 @@ players, not tested by us.
 
 Still missing: the share on cooldown of 4767 and of the extra attack of 4744. Both are below the average of a good combo, so neither is asked.
 
+**Buffs, 2026-12-29** (`computed`): the All AP +20 that 4755 sets off (Ultimate: Gale, 423) counts ([decision 0087](../../../specs/decisions/0087-ap-and-monster-dp-of-passives.md)). Combo A does 47 348 %/s, against 44 390 before, and C 68 252, against 64 016. Best of the generator at 10 s: 93 249 %/s, against 87 746 before. [How it was found](../game-files/uncounted-buffs.md).
+
 ## Open questions
 
 - How much Prime: Crust Crusher does on cooldown with Serene Mind. Not worth a test: even its full damage is below the average of our combo.

@@ -1,8 +1,8 @@
-# 0086: A debuff of magic damage reduction counts for magic skills
+# 0086: A debuff of magic damage reduction counts as one of monster DP
 
-Status: proposed
+Status: accepted
 Date: 2026-12-29
-Decided by: nobody yet; written by an agent for the owner
+Decided by: project owner (2026-12-29); written by an agent
 
 ## Context
 
@@ -20,7 +20,7 @@ Counting it needs a new field of `gives` and a new rule in the engine.
    two are in different stacking groups.
 3. It counts for every skill of these classes, as a typed AP buff does
    ([dps-method.md](../dps-method.md), "Buffs in a class scored from the game's
-   files"). A test should come first: AP and reduction may not follow the same rule.
+   files"). The owner (2026-12-29): it is the same as monster DP, for some classes only.
 4. For 2166 and 2212 the game's list has no such buff: they get it in `overrides.json`.
 
 ## Alternatives considered
@@ -30,9 +30,9 @@ Counting it needs a new field of `gives` and a new rule in the engine.
 
 ## Consequences
 
-A trial that read it as `monster_dp` on every skill, not kept (`computed`, best of the generator at 10 s, %/s):
+`computed`, best of the generator at 10 s, %/s):
 
-| spec | today | with it | |
+| spec | before | with it | |
 |---|---|---|---|
 | Sorceress Awakening | 75 684 | 80 225 | +6.0% |
 | Sorceress Succession | 91 165 | 96 270 | +5.6% |
@@ -41,5 +41,5 @@ A trial that read it as `monster_dp` on every skill, not kept (`computed`, best 
 | Wizard Awakening | 68 981 | 72 409 | +5.0% |
 | Wizard Succession | 84 878 | 89 003 | +4.9% |
 
-To change if accepted: `game_skills_build.py`, `dpsMethod.ts`, [dps-method.md](../dps-method.md) and
+Changed with it: `game_skills_build.py`, `dpsMethod.ts`, [dps-method.md](../dps-method.md) and
 [research-data-files.md](../research-data-files.md).

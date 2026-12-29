@@ -63,13 +63,13 @@ a skill because of a state ([decision 0081](../../specs/decisions/0081-what-a-cl
 | Nova Succession | Guards and Axian attack with her | yes, since 2026-12-28 | a test: the tooltip and S71 give other numbers of hits | always out |
 | Sorceress Awakening | Shards for one more charge or spin | partly | the stronger line in the data; N2, N3 only for an exact count | 49 861% for 1796, 38 262% for 1804 |
 |  | Ghosts of Blade of Darkness | partly | their real number of hits | a tenth of the tooltip by the sheet: about 5100% |
-| Striker Awakening | Shards make three skills stronger | yes, since 2026-12-28 | nothing | Skull Crusher x1.24, Rampaging Predator x1.30, Fallout x1.20, measured by the owner (2026-12-28) |
+| Striker Awakening | Shards make three skills stronger | yes, counted since 2026-12-29 | how many shards each skill fills: assumed, 1 | Skull Crusher x1.24, Rampaging Predator x1.30, Fallout x1.20, measured by the owner (2026-12-28) |
 |  | Prey Hunt | yes, since 2026-12-28 | nothing | the stronger version of four skills (files) |
 |  | Echo Spirit's extra hits | partly | N7 | hits known, its time not (question 34) |
 | Maegu Awakening | Spiritforging: another version after some skills | yes, since 2026-12-28 | nothing | factors of 5 skills (S71) |
 |  | Three skills on cooldown | yes, since 2026-12-28 | nothing | 50% (S71) |
 |  | Fleche after Torrent or Hazy Path | no | a third of the damage for that pair | S71; a fault that may be put right |
-| Striker Succession | Roaring Tiger and Savage Fang with shards | yes, since 2026-12-28 | nothing | Roaring Tiger x1.211 on all 3 hits, measured by the owner (2026-12-28); Savage Fang x1.3 on the first attacks (S71) |
+| Striker Succession | Roaring Tiger and Savage Fang with shards | yes, counted since 2026-12-29 | how many shards each skill fills: assumed, 1 | Roaring Tiger x1.211 on all 3 hits, measured by the owner (2026-12-28); Savage Fang x1.3 on the first attacks (S71) |
 |  | Prey Hunt | yes, since 2026-12-28 | nothing | counted for two of three skills already |
 | Wukong | Fighting Buddha | yes, since 2026-12-28 | nothing | always on; a combo may not use up the Do energy; 12 empowered skills use what one C in a combo gives back |
 |  | Final version in place of rank III | yes, since 2026-12-28 | nothing | 15 skills with the same keys (tooltips) |

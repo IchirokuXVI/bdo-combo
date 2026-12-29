@@ -52,7 +52,7 @@ NO_FILL = ('Kunoichi',)  # decision 0047, point 7
 WHO = {0: 'Melee', 1: 'Ranged', 2: 'Magic', 3: 'All'}
 TYPES = {
     39: (0, 1, {k: (f'{w} AP', f'{w.lower()}_ap') for k, w in WHO.items()}, 1, '', 1, 1),
-    43: (0, 1, {3: ('All Damage Reduction', 'monster_dp')}, 1, '', 1, -1),
+    43: (0, 1, {2: ('Magic Damage Reduction', 'monster_magic_dp'), 3: ('All Damage Reduction', 'monster_dp')}, 1, '', 1, -1),
     40: (0, 1, {3: ('All Accuracy', 'accuracy')}, 1, '', 1, 1),
     30: (None, 0, {None: ('Critical Hit Rate', 'crit_rate')}, 10000, '%', 1000000, 1),
     10: (None, 0, {None: ('Attack Speed', 'attack_speed')}, 10000, '%', 1000000, 1),
@@ -642,7 +642,7 @@ def buff_counts():
                 else:
                     row['no such line'] += 1
             for line in lines:
-                field = next((f for t in TYPES.values() for w, f in t[2].values() if w == line[0] and (line[1] < 0) == (f == 'monster_dp')), None)
+                field = next((f for t in TYPES.values() for w, f in t[2].values() if w == line[0] and (line[1] < 0) == f.endswith('_dp')), None)
                 if field:
                     rows[field]['lines'] += 1
                     rows[field]['lines with their buff'] += line in got
