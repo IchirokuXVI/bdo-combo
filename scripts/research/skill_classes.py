@@ -24,6 +24,10 @@ How it decides (docs/research/skill-classes.md has the evidence):
                 itself. The other ranks of that skill (same name without
                 the rank number, same classes) are Awakening too. Known
                 only for skills with a page kept for one of their ranks.
+                So are the skills that the game-file data leaves out of
+                Succession as Awakening only, and the cores: Succession has
+                no skill of the awakening window, free ones and passives
+                too (specs/decisions/0088).
     neither     everything else, "Absolute:" included
 Versions of a skill, for the combo builder (specs/app-screens.md, "Which
 skills a class and spec has"):
@@ -120,6 +124,16 @@ def last_ranks():
     for path in glob.glob(os.path.join(GAME_FILES, '*.json')):
         with open(path, encoding='utf-8') as fh:
             out |= {int(n) for skills in json.load(fh).get('specs', {}).values() for n in skills}
+    return out
+
+
+def awakening_only():
+    """The skills that `left_out` of the game-file data keeps out of Succession: those of the awakening window, and cores."""
+    out = set()
+    for path in glob.glob(os.path.join(GAME_FILES, '*.json')):
+        with open(path, encoding='utf-8') as fh:
+            gone = json.load(fh).get('left_out', {}).get('succession', {})
+        out |= {int(n) for n, row in gone.items() if row['why'].startswith(('Awakening only', 'a core:'))}
     return out
 
 
@@ -255,7 +269,7 @@ def read_pages(folder):
     return pages
 
 
-def build(lists, pages, order):
+def build(lists, pages, order, not_succession=frozenset()):
     """({number: skill}, notes). A skill: name, names, level, classes,
     spec, and common (True for a skill of every class)."""
     skills = {}
@@ -282,6 +296,8 @@ def build(lists, pages, order):
     ranks = {}  # the ranks of one skill: same name without the rank, same classes
     for n, s in skills.items():
         ranks.setdefault((RANK.sub('', s['name']), tuple(s['classes'])), []).append(n)
+    for n in not_succession & set(skills):
+        awakening.update(ranks[(RANK.sub('', skills[n]['name']), tuple(skills[n]['classes']))])
     while changed:  # a skill that requires an Awakening skill is one too
         changed = False
         for n, needs in pages.items():
@@ -372,7 +388,7 @@ def main():
     if not lists:
         sys.exit('No class list could be read in ' + args.lists)
     pages = read_pages(args.lists)
-    skills, notes = build(lists, pages, order)
+    skills, notes = build(lists, pages, order, awakening_only())
     kept = {n: s for n, s in skills.items() if not s['common']}
     checked = args.checked or max(dates)
 

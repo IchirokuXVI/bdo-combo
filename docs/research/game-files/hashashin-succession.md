@@ -11,28 +11,28 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 
 | | |
 |---|---|
-| active skills | 45 |
-| with damage | 31 |
-| hits explained | 31 |
+| active skills | 43 |
+| with damage | 29 |
+| hits explained | 29 |
 | hits not explained | 0 |
-| with ways into other skills | 30 |
-| starts | 54 |
-| pairs "start of A into B" with a way in | 1399 |
-| of them only with a condition that could not be judged | 53 |
+| with ways into other skills | 28 |
+| starts | 51 |
+| pairs "start of A into B" with a way in | 1319 |
+| of them only with a condition that could not be judged | 50 |
 
 ## Checks
 
 | check | result |
 |---|---|
 | skills and ranks in the class's windows, against [`skill-classes.json`](../skill-classes.json) | 220 the same class, 0 another class, 45 not in ours |
-| names, against [`skill-tooltips.json`](../hashashin-succession/skill-tooltips.json) (S04, 2026-12-22) | 82 of 82 |
-| cooldowns | 82 of 82 |
-| tooltip lines | 593 the same; 0 only in the game, 0 only in ours |
-| key lines | 157 the same; 0 only in the game, 0 only in ours |
-| skills with damage | 27 in both; 2 only here, 31 only in ours |
-| hits against the tooltip | 25 same; 3 same, with a key held or pressed; 1 same, with every max used; 1 each tooltip line alone; 1 within the tooltip's max, by its summon |
+| names, against [`skill-tooltips.json`](../hashashin-succession/skill-tooltips.json) (S04, 2026-12-22) | 77 of 77 |
+| cooldowns | 77 of 77 |
+| tooltip lines | 563 the same; 0 only in the game, 0 only in ours |
+| key lines | 149 the same; 0 only in the game, 0 only in ours |
+| skills with damage | 26 in both; 1 only here, 29 only in ours |
+| hits against the tooltip | 24 same; 3 same, with a key held or pressed; 1 same, with every max used; 1 within the tooltip's max, by its summon |
 | the time rule against the lengths stored in the class's file | 4207 of 4211 directly, 4 more when counted in steps of 1/100 s; 44 with slow motion left out |
-| ways into a skill, on foot, with a condition that has no name | 24154 of 107219: kind 21 14287, kind 71 5080, word 317 2923, word 75 1068, word 316 979, word 216 885 |
+| ways into a skill, on foot, with a condition that has no name | 9867 of 107219: kind 71 5080, word 317 2923, word 75 1068, word 316 979, word 216 885 |
 
 ## Differences
 
@@ -64,15 +64,12 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 5608 | Aal's Dominion IV | damage only in ours | | replaced here by 5666 Prime: Aal's Dominion |
 | 5609 | Absolute: Aal's Dominion | damage only in ours | | replaced here by 5666 Prime: Aal's Dominion |
 | 5614 | Rupture III | damage only in ours | | replaced here by 5615 Absolute: Rupture |
-| 5628 | Inquisition IV | damage only in ours | | in the awakening window and costs skill points; the files do not say whether Succession can have it |
-| 5632 | Sin Splitter IV | damage only in ours | | in the awakening window and costs skill points; the files do not say whether Succession can have it |
 | 5703 | Succession: Haladie Assault | damage only in ours | | replaced here by 5603 Absolute: Haladie Assault |
 | 7151 | Succession: Hourglass of Defiance | damage only in ours | | replaced here by 5611 Hourglass of Defiance III |
 | 7152 | Succession: Hourglass of Death | damage only in ours | | replaced here by 5493 Absolute: Hourglass of Death |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
-| 5624 | Dual Glaives Training V | damage only here | | in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out |
 
-Conditions that could not be judged, by the pairs that need them: `not learned(5487)` 49; `kind71?(2154,4,1)` 3; `blocked and guard gauge(4,100,0)` 1.
+Conditions that could not be judged, by the pairs that need them: `not learned(5487)` 49; `blocked and guard gauge(4,100,0)` 1.
 
 Leaps, taken to land on level ground: 5539 Absolute: Sand Divider.
 
@@ -86,10 +83,10 @@ A "Succession: ..." skill that nothing starts: the skill of the same name does i
 
 ## Left out
 
-63 skills of the class's windows are not used here. All are in `left_out` of the data file, with the reason:
+65 skills of the class's windows are not used here. All are in `left_out` of the data file, with the reason:
 
 - 27: replaced by a later version, or the form or a stronger version of a skill
-- 19: Awakening only: asks for the awakening weapon or stands in its window
+- 21: Awakening only: asks for the awakening weapon or stands in its window
 - 11: nothing starts it: a passive or not in use
 - 6: a core: one is chosen, and none is taken as chosen
 
@@ -117,7 +114,6 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 5603 | Absolute: Haladie Assault | 6 | 1828% x2, 1828% x2 | same | 207 |
 | 5604 | Arid Assault | 13 | 1233% x3 | same | 255, 255 |
 | 5615 | Absolute: Rupture | 5 | 3768% x2, 3894% x2 | same | 170, 174 |
-| 5624 | Dual Glaives Training V | 0 | 1428% x1, 1428% x3, 1428% x1, 1428% x1, 1428% x3 | each tooltip line alone | 165, 163 |
 | 5665 | Prime: Piercing Tornado | 8 | 4174% x1 | same, with a key held or pressed | 304, 300 |
 | 5666 | Prime: Aal's Dominion | 6 | 7218% x2 | same | 138 |
 | 5667 | Prime: Aal's Breath | 20 | 1840% x12 | within the tooltip's max, by its summon | 337 |
@@ -135,4 +131,3 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 5713 | Mirage Assault | 20 | 7740% x2 | same | 143 |
 | 6117 | Shadow Slicer | 16 | 2704% x1, 2704% x1 | same | 147 |
 | 6118 | Sand Tornado | 16 | 2610% x2 | same, with a key held or pressed | 38 |
-| 6137 | Elvia: Twisted Authority | 15 | 11790% x2 | same | 170 |

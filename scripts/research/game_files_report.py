@@ -31,7 +31,6 @@ tables = pickle.loads((cache / "tables.pickle").read_bytes())
 number = next(c for c, name in ((c, tables["text"].get((21, c, 0, 0, 0))) for c in CLASS_FILES) if name == data["class"])
 known = json.loads((folder / "differences.json").read_text("utf-8")) if (folder / "differences.json").exists() else {}
 name_of = lambda n: plain(tables["text"].get((10, int(n), 0, 0, 0)))  # noqa: E731
-AWAKENING = {n for _, ranks in tables["windows"].get((number, "awakening"), []) for n in ranks}
 listed = {n for part in ("combat", "awakening", "enhanced") for _, ranks in tables["windows"].get((number, part), []) for n in ranks}
 chart = Chart(cache, data["file"])
 main = [p for p in chart.pieces if p.package == chart.main]
@@ -40,10 +39,6 @@ damaging = {n: d for n, d in skills.items() if d["tooltip_hits"]}
 
 def reason(n, what, text=""):
     """Reason kept for a difference: by skill number and kind, or one that holds for every class."""
-    if what == "damage only in ours" and spec == "succession" and int(n) in AWAKENING:
-        return "in the awakening window and costs skill points; the files do not say whether Succession can have it"
-    if what == "damage only here" and spec == "succession" and int(n) in AWAKENING:
-        return "in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out"
     twins = [m for m in {**skills, **ours} if n and m != n and re.sub(" [IVX]+$", "", name_of(m)) == re.sub(" [IVX]+$", "", name_of(n))]
     if what == "damage only here" and any(m in ours for m in twins):
         return f"one of two skills of this name; ours has only {', '.join(m for m in twins if m in ours)}"

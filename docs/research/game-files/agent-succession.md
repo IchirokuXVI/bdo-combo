@@ -11,28 +11,28 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 
 | | |
 |---|---|
-| active skills | 41 |
-| with damage | 28 |
-| hits explained | 28 |
+| active skills | 38 |
+| with damage | 25 |
+| hits explained | 25 |
 | hits not explained | 0 |
-| with ways into other skills | 28 |
-| starts | 57 |
-| pairs "start of A into B" with a way in | 1143 |
-| of them only with a condition that could not be judged | 1 |
+| with ways into other skills | 25 |
+| starts | 47 |
+| pairs "start of A into B" with a way in | 1065 |
+| of them only with a condition that could not be judged | 0 |
 
 ## Checks
 
 | check | result |
 |---|---|
 | skills and ranks in the class's windows, against [`skill-classes.json`](../skill-classes.json) | 193 the same class, 0 another class, 45 not in ours |
-| names, against [`skill-tooltips.json`](../agent-succession/skill-tooltips.json) (S04, 2026-12-22) | 72 of 72 |
-| cooldowns | 72 of 72 |
-| tooltip lines | 510 the same; 0 only in the game, 0 only in ours |
-| key lines | 117 the same; 0 only in the game, 0 only in ours |
-| skills with damage | 24 in both; 2 only here, 30 only in ours |
-| hits against the tooltip | 14 same; 8 same, with every max used; 3 same, with a key held or pressed; 1 same, line by line; 1 within the tooltip's max; 1 within the tooltip's max, by its summon |
+| names, against [`skill-tooltips.json`](../agent-succession/skill-tooltips.json) (S04, 2026-12-22) | 70 of 70 |
+| cooldowns | 70 of 70 |
+| tooltip lines | 491 the same; 0 only in the game, 0 only in ours |
+| key lines | 114 the same; 0 only in the game, 0 only in ours |
+| skills with damage | 22 in both; 1 only here, 30 only in ours |
+| hits against the tooltip | 12 same; 8 same, with every max used; 2 same, with a key held or pressed; 1 same, line by line; 1 within the tooltip's max; 1 within the tooltip's max, by its summon |
 | the time rule against the lengths stored in the class's file | 3952 of 3958 directly, 6 more when counted in steps of 1/100 s; 21 with slow motion left out |
-| ways into a skill, on foot, with a condition that has no name | 13386 of 101159: kind 21 12992, word 216 394 |
+| ways into a skill, on foot, with a condition that has no name | 394 of 101159: word 216 394 |
 
 ## Differences
 
@@ -69,9 +69,6 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 9942 | Absolute: Demolition Operation | damage only in ours | | replaced here by 7981 Prime: Demolition Operation III |
 | 9985 | Prime: Hexround Reaper | damage only in ours | | no key starts it: Prime: Reaper's Barrage III, Prime: Suppressive Shot, Prime: Run 'N Gun, Prime: Mozambique Drill, Prime: Reaper's Mercy, Flow: Bullet of Truth, Flow: Dash 'N Fire, Sin, Penance do; in the data under `called`, hits not explained |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
-| 9137 | Wraith Scythe Mastery V | damage only here | | in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out |
-
-Conditions that could not be judged, by the pairs that need them: `IsArousalCheck == 1` 1.
 
 Leaps, taken to land on level ground: 7981 Prime: Demolition Operation III, 7989 Prime: Death Comes Spinnin', 9924 Absolute: Mayhem.
 
@@ -81,10 +78,10 @@ Skills that no key starts, with the skills that start them: 9985 Prime: Hexround
 
 ## Left out
 
-63 skills of the class's windows are not used here. All are in `left_out` of the data file, with the reason:
+66 skills of the class's windows are not used here. All are in `left_out` of the data file, with the reason:
 
 - 29: replaced by a later version, or the form or a stronger version of a skill
-- 19: Awakening only: asks for the awakening weapon or stands in its window
+- 22: Awakening only: asks for the awakening weapon or stands in its window
 - 10: nothing starts it: a passive or not in use
 - 5: a core: one is chosen, and none is taken as chosen
 
@@ -110,9 +107,6 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 7989 | Prime: Death Comes Spinnin' | 7 | 4020% x1 | same, with every max used | 167, 146 |
 | 7990 | Prime: Obsidian Powder | 8 | 5020% x1, 12687% x2 | same | 212, 192 |
 | 7991 | Prime: Reaper's Mercy | 15 | 6380% x2 | same | 224, 160 |
-| 9137 | Wraith Scythe Mastery V | 0 | 1872% x1, 1872% x1, 1872% x1, 1872% x1, 1872% x1, 1872% x1, 1872% x2, 1872% x1, 1872% x1, 1872% x1, 1872% x2 | same, with a key held or pressed | 145, 162 |
-| 9164 | Grim Reaper's Judgment | 8 | 16312% x2 | same | 327, 309, 250 |
-| 9171 | Death's Clutches | 7 | 5108% x1, 8808% x2 | same | 224, 247, 240, 217 |
 | 9871 | Absolute: Firearms Mastery | 0 | 3572% x1 | same | 99 |
 | 9880 | Flow: Bullet of Truth | 15 | 7628% x2 | same | 208, 200 |
 | 9891 | Absolute: Spin Kick | 3 | 4503% x1 | same, with every max used | 92 |
@@ -123,4 +117,4 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 9967 | Prime: Hexround: Engage | 10 | 1818% x15 | within the tooltip's max, by its summon | 98, 32 |
 | 9970 | Sin | 7 | 3430% x1, 5030% x2 | same, with a key held or pressed | 198, 200 |
 | 9971 | Penance | 8 | 3020% x1, 6206% x2 | same | 199 |
-| 9991 | Nantusa | 8 | 5048% x1 | same | 115, 86, 122 |
+| 9991 | Nantusa | 8 | 5048% x1 | same | 115, 86 |

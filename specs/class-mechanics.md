@@ -1060,7 +1060,7 @@ With the secret weapon (6700) each does 25 or 30% more, but for one time in four
 
 **At the start**: no helper.
 
-**On cooldown**: 6704 Pirate's Life For Me may be used for 30% of its damage, by the sheet (S71), here and in Succession.
+**On cooldown**: 6704 Pirate's Life For Me may be used for 30% of its damage, by the sheet (S71). Succession does not have it ([decision 0088](decisions/0088-succession-has-no-awakening-skills.md)).
 
 **Needs**: N1 for the time of the Duo, N5 for its shots, N7 for the secret weapon, N11.
 
