@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "region": "NA/EU",
  "patch": "live as of 2026-12-24, client 3561",
  "specs": {
@@ -327,28 +327,86 @@
    ]
   },
   "mystic-awakening": {
+   "shown": {"about": "10 fragments make a shard, 3 shards at most. A fight starts with 3."},
+   "states": [
+    {"id": "shards", "name": "Martial Spirit fragment", "most": 30, "start": 30, "units": "fragments", "why": "10 fragments make a Martial Spirit Shard. Each hit of a skill gives as many as the game's files say (scripts/research/game_files_shards.py)."}
+   ],
+   "gives": [
+    {"state": "shards", "skills": [2670, 2684, 2689, 2705, 3063], "amount": 1, "on": "each-hit"},
+    {"state": "shards", "skills": [2671, 2679, 2686, 2690, 2761, 2798, 2936, 3055, 3056, 3061, 3064, 3067, 3071, 3258, 6765], "amount": 2, "on": "each-hit"},
+    {"state": "shards", "skills": [2685, 2787, 2791, 2792, 2795, 2803, 2935, 3066], "amount": 3, "on": "each-hit"},
+    {"state": "shards", "skills": [6455, 6794], "amount": 4, "on": "each-hit"},
+    {"state": "shards", "skills": [3058], "amount": [0, 3], "on": "each-hit"},
+    {"state": "shards", "skills": [3054], "amount": [3, 0], "on": "each-hit"},
+    {"state": "shards", "skills": [4059], "amount": [0, 3, 4], "on": "each-hit"},
+    {"state": "shards", "skills": [2805], "amount": [3, 3, 3, 2], "on": "each-hit"},
+    {"state": "shards", "skills": [3062], "amount": [1, 0, 0, 0, 3], "on": "each-hit"},
+    {"state": "shards", "skills": [2732], "amount": 1, "on": "each-hit", "starts": ["b"]},
+    {"state": "shards", "skills": [2779], "amount": [5, 10], "on": "each-hit", "starts": ["e", "f"]},
+    {"state": "shards", "skills": [2779], "amount": [4, 4, 10], "on": "each-hit", "starts": ["c", "d"]},
+    {"state": "shards", "skills": [2779], "amount": [4, 4, 4, 10], "on": "each-hit", "starts": ["a", "b"]},
+    {"state": "shards", "skills": [4058], "amount": 30}
+   ],
+   "costs": [
+    {"state": "shards", "skills": [2673], "amount": 0, "needed": 30}
+   ],
+   "versions": [
+    {"skill": 2671, "what": "3 Martial Spirit Shards", "with": {"shards": 30}, "takes": {"shards": 10}, "by": 1, "tooltip": 2671, "why": "With 3 Martial Spirit Shards it takes one and does more; how much more is not known, so its usual damage counts."},
+    {"skill": 3057, "what": "3 Martial Spirit Shards", "with": {"shards": 30}, "takes": {"shards": 10}, "by": 1, "tooltip": 3057, "why": "With 3 Martial Spirit Shards it takes one and does more; how much more is not known, so its usual damage counts."},
+    {"skill": 3058, "what": "3 Martial Spirit Shards", "with": {"shards": 30}, "takes": {"shards": 10}, "by": 1, "tooltip": 3058, "why": "With 3 Martial Spirit Shards it takes one and does more; how much more is not known, so its usual damage counts."},
+    {"skill": 3069, "what": "3 Martial Spirit Shards", "with": {"shards": 30}, "takes": {"shards": 10}, "by": 1, "tooltip": 3069, "why": "With 3 Martial Spirit Shards it takes one and does more; how much more is not known, so its usual damage counts."},
+    {"skill": 2786, "what": "2 Martial Spirit Shards", "with": {"shards": 20}, "takes": {"shards": 20}, "tooltip": 2786, "why": "It takes 2 Martial Spirit Shards and comes out at once with the Sea Dragon.", "starts": ["a", "b", "c", "f"]},
+    {"skill": 2786, "what": "Without 2 shards", "percents": [9698, 0, 9698, 0], "tooltip": 2786, "why": "It needs 2 Martial Spirit Shards to bring the Sea Dragon at once.", "starts": ["a", "f"]}
+   ],
    "added": [
-    {"skill": 2790, "what": "Sea Dragon", "percent": 5038, "hits": 2, "tooltip": 2790, "why": "A normal rotation always has a Martial Spirit Shard, and with one the skill adds the Sea Dragon."},
-    {"skill": 2802, "what": "Sea Dragon", "percent": 12597, "hits": 1, "tooltip": 2802, "why": "A normal rotation always has a Martial Spirit Shard, and with one the skill adds the Sea Dragon."}
+    {"skill": 2790, "what": "Sea Dragon", "with": {"shards": 10}, "takes": {"shards": 10}, "percent": 5038, "hits": 2, "tooltip": 2790, "why": "With a Martial Spirit Shard the skill takes one and adds the Sea Dragon."},
+    {"skill": 2802, "what": "Sea Dragon", "with": {"shards": 10}, "takes": {"shards": 10}, "percent": 12597, "hits": 1, "tooltip": 2802, "why": "With a Martial Spirit Shard the skill takes one and adds the Sea Dragon."},
+    {"skill": 2786, "what": "Sea Dragon", "with": {"shards": 20}, "takes": {"shards": 20}, "percent": 7339, "hits": 2, "tooltip": 2786, "why": "With 2 Martial Spirit Shards the skill takes them and adds the Sea Dragon.", "starts": ["d", "e"]}
    ]
   },
   "mystic-succession": {
-   "shown": {"about": "Up to 3, one from each skill of the row. A wait ends the row."},
+   "shown": {"about": "10 fragments make a shard, 3 shards at most. Hits give more in a row of Succession skills, which a wait ends."},
    "states": [
-    {"id": "shards", "name": "Martial Spirit Shard", "most": 3, "wait_ends": true, "why": "Skills used one after another fill the shards. A wait starts the row again.", "units": "shards", "given_by": "The next skill of the row gives one more"}
+    {"id": "shards", "name": "Martial Spirit fragment", "most": 30, "units": "fragments", "why": "10 fragments make a Martial Spirit Shard. Each hit of a skill gives as many as the game's files say (scripts/research/game_files_shards.py), and more in a row of Succession skills."},
+    {"id": "row", "name": "Skills in a row", "wait_ends": true, "why": "A Succession skill came before with no wait since: the hits of most of them then give more fragments."}
    ],
    "gives": [
-    {"state": "shards", "skills": [2787, 5384, 5387, 5390, 5394, 5398, 5402, 5403, 5405], "on": "hit"},
-    {"state": "shards", "skills": [5404, 5406, 5408], "with": {"shards": 3}, "on": "hit"},
-    {"state": "shards", "skills": [4058], "amount": 3}
+    {"state": "shards", "skills": [2670, 2689, 2705, 3063], "amount": 1, "on": "each-hit"},
+    {"state": "shards", "skills": [2671, 2686, 2690, 2936, 3055, 3056, 3064, 3258, 5394, 5398], "amount": 2, "on": "each-hit"},
+    {"state": "shards", "skills": [2684, 2685, 2787, 2935, 5384, 5403, 5405], "amount": 3, "on": "each-hit"},
+    {"state": "shards", "skills": [2679], "amount": 4, "on": "each-hit"},
+    {"state": "shards", "skills": [5390], "amount": [0, 3], "on": "each-hit"},
+    {"state": "shards", "skills": [3054], "amount": [3, 0], "on": "each-hit"},
+    {"state": "shards", "skills": [4059], "amount": [0, 3, 4], "on": "each-hit"},
+    {"state": "shards", "skills": [5402], "amount": [1, 0, 0, 0, 0, 0, 0, 5], "on": "each-hit"},
+    {"state": "shards", "skills": [2732], "amount": 1, "on": "each-hit", "starts": ["b"]},
+    {"state": "shards", "skills": [3059, 3060, 3063], "amount": 1, "on": "each-hit", "with": {"row": 1}},
+    {"state": "shards", "skills": [3056, 3064, 3065, 3068, 5394, 5398], "amount": 2, "on": "each-hit", "with": {"row": 1}},
+    {"state": "shards", "skills": [2787, 5384, 5403, 5405], "amount": 3, "on": "each-hit", "with": {"row": 1}},
+    {"state": "shards", "skills": [3054], "amount": [3, 0], "on": "each-hit", "with": {"row": 1}},
+    {"state": "shards", "skills": [5402], "amount": [1, 1, 0, 1, 1, 0, 1, 3], "on": "each-hit", "with": {"row": 1}},
+    {"state": "shards", "skills": [3258], "amount": 2, "on": "each-hit", "with": {"row": 1}, "starts": ["a", "b"]},
+    {"state": "shards", "skills": [5387], "amount": 3, "on": "each-hit", "with": {"row": 1}, "starts": ["c", "d"]},
+    {"state": "shards", "skills": [5387], "amount": [2, 2, 3], "on": "each-hit", "with": {"row": 1}, "starts": ["a", "b"]},
+    {"state": "shards", "skills": [5390], "amount": [1, 3, 1, 3], "on": "each-hit", "with": {"row": 1}, "starts": ["b"]},
+    {"state": "shards", "skills": [5390], "amount": [1, 3, 1, 1, 3], "on": "each-hit", "with": {"row": 1}, "starts": ["a"]},
+    {"state": "shards", "skills": [4058], "amount": 30},
+    {"state": "row", "skills": [2679, 2787, 3054, 3056, 3059, 3060, 3063, 3064, 3065, 3068, 5384, 5387, 5390, 5394, 5398, 5402, 5403, 5405, 5406, 5407, 5408]},
+    {"state": "row", "skills": [3258], "starts": ["a", "b"]},
+    {"state": "row", "skills": [5404], "starts": ["a", "b", "c"]}
+   ],
+   "costs": [
+    {"state": "shards", "skills": [2673], "amount": 0, "needed": 30}
    ],
    "versions": [
-    {"skill": 5404, "what": "3 Martial Spirit Shards", "with": {"shards": 3}, "takes": {"shards": 3}, "by": 1, "tooltip": 5404, "why": "It takes all 3 Martial Spirit Shards.", "starts": ["b", "c", "d", "e"]},
+    {"skill": 2671, "what": "3 Martial Spirit Shards", "with": {"shards": 30}, "takes": {"shards": 10}, "by": 1, "tooltip": 2671, "why": "With 3 Martial Spirit Shards it takes one and does more; how much more is not known, so its usual damage counts."},
+    {"skill": 5404, "what": "3 Martial Spirit Shards", "with": {"shards": 30}, "takes": {"shards": 30}, "by": 1, "tooltip": 5404, "why": "It takes all 3 Martial Spirit Shards.", "starts": ["b", "c", "d", "e"]},
     {"skill": 5404, "what": "Without 3 shards", "percents": [6259, 6259], "tooltip": 5404, "why": "It needs 3 Martial Spirit Shards: with fewer it does its normal damage.", "starts": ["b", "c", "d", "e"]},
-    {"skill": 5406, "what": "3 Martial Spirit Shards", "with": {"shards": 3}, "takes": {"shards": 3}, "tooltip": 5406, "why": "It takes all 3 Martial Spirit Shards.", "starts": ["b", "c"], "percents": [14081, 14081]},
+    {"skill": 5406, "what": "3 Martial Spirit Shards", "with": {"shards": 30}, "takes": {"shards": 30}, "percents": [14081, 14081], "tooltip": 5406, "why": "It takes all 3 Martial Spirit Shards.", "starts": ["b", "c"]},
     {"skill": 5406, "what": "Without 3 shards", "percents": [6226, 6226], "tooltip": 5406, "why": "It needs 3 Martial Spirit Shards: with fewer it does its normal damage.", "starts": ["b", "c"]},
-    {"skill": 5408, "what": "3 Martial Spirit Shards", "with": {"shards": 3}, "takes": {"shards": 3}, "by": 1, "tooltip": 5408, "why": "It takes all 3 Martial Spirit Shards.", "starts": ["c", "d", "a", "b", "e"]},
-    {"skill": 5408, "what": "Without 3 shards", "percents": [6552, 6552], "tooltip": 5408, "why": "It needs 3 Martial Spirit Shards: with fewer it does its normal damage.", "starts": ["c", "d"]}
+    {"skill": 5408, "what": "3 Martial Spirit Shards", "with": {"shards": 30}, "takes": {"shards": 30}, "by": 1, "tooltip": 5408, "why": "It takes all 3 Martial Spirit Shards.", "starts": ["c", "d", "a", "b", "e"]},
+    {"skill": 5408, "what": "Without 3 shards", "percents": [6552, 6552], "tooltip": 5408, "why": "It needs 3 Martial Spirit Shards: with fewer it does its normal damage.", "starts": ["c", "d"]},
+    {"skill": 5408, "what": "Charged by holding", "with": {"shards": 1}, "takes": {"shards": 30}, "tooltip": 5408, "why": "Held to the full charge it is strong without 3 Martial Spirit Shards, and takes those there are.", "starts": ["a", "b", "e"]}
    ]
   },
   "ninja-succession": {

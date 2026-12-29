@@ -239,6 +239,7 @@ export function statesOf(
   for (const give of gives) {
     for (const skill of give.skills) givesOf.set(String(skill), [...(givesOf.get(String(skill)) ?? []), give])
   }
+  const neededOf = ({ needed, amount }: { needed?: true | number; amount: number }) => (needed === true ? amount : needed)
   const costOf = new Map(costs.flatMap(({ skills, ...cost }) => skills.map((skill) => [String(skill), cost] as const)))
   const lasting = kept.find(({ never_empty }) => never_empty)
   const byId = new Map(kept.map((state) => [state.id, state]))
@@ -288,7 +289,7 @@ export function statesOf(
         taken.add(id)
       }
       const cost = costOf.get(skill)
-      if (cost) take(cost.state, cost.amount)
+      if (cost && cost.amount > 0) take(cost.state, cost.amount)
       const given = givesOf.get(skill) ?? []
       if (given.length === 0 && !changes.has(skill)) return taken
       const holds = holdsOf(up)
@@ -335,14 +336,15 @@ export function statesOf(
       const cost = costOf.get(skill)
       if (!cost) return undefined
       const { id, name, codes } = byId.get(cost.state)!
-      const left = codes.findLastIndex((code) => up.has(code)) + 1 - cost.amount
-      if (cost.needed && left < 0) return name
+      const there = codes.findLastIndex((code) => up.has(code)) + 1
+      const left = there - cost.amount
+      if (there < (neededOf(cost) ?? 0)) return name
       if (id !== lasting?.id) return undefined
       return left <= 0 || (spare && left < lasting.never_empty!.spare) ? lasting.name : undefined
     },
     needed: (skill) => {
       const cost = costOf.get(skill)
-      return cost?.needed ? cost.amount : undefined
+      return cost && neededOf(cost)
     },
     balance:
       lasting &&

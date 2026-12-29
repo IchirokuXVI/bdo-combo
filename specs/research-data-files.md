@@ -262,7 +262,7 @@ What a class builds up:
 | `gives` | `starts` | no | the starts of the skills that give it. Left out: every one |
 | `gives` | `plain` | no | `true`: only while none of the skill's `versions` counts |
 | `costs` | `state`, `skills`, `amount` | yes | how much of the state each use of these skills takes. A skill is there once |
-| `costs` | `needed` | no | `true`: with less than `amount` the skill cannot come out |
+| `costs` | `needed` | no | `true`: with less than `amount` the skill cannot come out. A number, above `amount`: with less than that. `amount` may then be 0: it asks for them and takes none |
 | `versions` | `skill`, `what`, `why`, `source`, `tooltip` | as above | `tooltip` has every one of `percents` |
 | `versions` | `percents` or `by` | no | the damage of each attack in playing order (a start with fewer has the last ones), or a factor on each. Neither: the usual damage. The first version that fits counts, so one after a version that asks for something may ask for nothing: it is what the skill does without |
 | `versions` | `starts` | no | the starts of the skill that have it. Left out: every one |
