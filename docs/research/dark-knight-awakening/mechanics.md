@@ -37,7 +37,7 @@ The player wrote keys; the numbers are ours, from the keys of `game-skills.json`
 **B**: 2405 Spirit Hunt III, 2401 Spirit Legacy III, 6460 Dark Nebula, 2420 Cluster of Despair, 2402 Seed of Catastrophe IV, 2414 Flow: Root of Catastrophe, 2408 Shattering Darkness III, 2413 Flow: Bombardment, 2419 Soul Snatch, 2421 Grip of Grudge, 2394 Touch of Exploitation IV, 2398 Spirit Blaze IV.
 The player wrote the names. The last one only with Black Spirit's Rage on.
 
-**Ours**, the best of the generator at 12 s, "Most damage", default Parameters: 2401 Spirit Legacy III, 6460 Dark Nebula, 2408 Shattering Darkness III, 2405 Spirit Hunt III, 2402 Seed of Catastrophe IV, 2414 Flow: Root of Catastrophe, 2413 Flow: Bombardment, 2420 Cluster of Despair, 6128 Elvia: Scorched Faith, 2419 Soul Snatch, 2421 Grip of Grudge, 2757 Shadow Strike, 2415 Blooming Black Rose, 2418 Trap of Vedir, 2401 Spirit Legacy III, 6460 Dark Nebula, 2408 Shattering Darkness III, 2402 Seed of Catastrophe IV, 2414 Flow: Root of Catastrophe, 2413 Flow: Bombardment. 12.00 s, 933 264% damage, 77 774 %/s (the same steps scored again on 2026-12-27).
+**Ours**, the best of the generator at 12 s, "Most damage", default Parameters: 2405 Spirit Hunt III, 2401 Spirit Legacy III, 6460 Dark Nebula, 2408 Shattering Darkness III, 2413 Flow: Bombardment, 6798 Flow: Darkness Outpouring, 2402 Seed of Catastrophe IV, 2414 Flow: Root of Catastrophe, 2419 Soul Snatch, 2421 Grip of Grudge, 2418 Trap of Vedir, 6798 Flow: Darkness Outpouring, 2420 Cluster of Despair, 2908 Unveiled Fate, 2415 Blooming Black Rose, 2401 Spirit Legacy III, 6460 Dark Nebula, 2408 Shattering Darkness III, 2413 Flow: Bombardment, 6798 Flow: Darkness Outpouring, 2417 Twilight Dash, 2419 Soul Snatch, 2757 Shadow Strike, 3075 Absolute: Unveiled Dagger. 11.97 s, 950 390% damage, 79 391 %/s (made again on 2026-12-28, without Elvia skills, decision 0083).
 
 ## Differences
 
@@ -70,6 +70,8 @@ For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game
 The combos of this page scored again with the app of 2026-12-27: A 12.57 s, 56 824 %/s; B 10.64 s, 54 837 %/s; Ours 12.00 s, 77 774 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
 
 Missing: nothing that changes damage.
+
+**Buffs, 2026-12-29** (`computed`): 6768 gives the monster DP -20 of 3079, and 2341 Attack Speed +10%. The best of the generator at 10 s stays as it was. [How it was found](../game-files/uncounted-buffs.md).
 
 ## Open questions
 

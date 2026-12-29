@@ -182,7 +182,7 @@ export const SAVED_FOLDER = 'saved'
  */
 export const withFetched = (source: ComboSource): ComboSource => ({
   ...source,
-  info: withOwnInputs(source, loadedSkillInfo(source.class)),
+  info: withOwnInputs(source, loadedSkillInfo(source.class, source.spec)),
   game: loadedGameSkills(source),
 })
 

@@ -61,8 +61,8 @@ Skills whose largest use in the app is below the sum of their tooltip:
 
 | skill | tooltip, % | app at most, % | why |
 |---|---|---|---|
-| 3107 Absolute: Death's Descent | 3 724 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
-| 3118 Absolute: Ground Thrust | 4 500 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
+| 3107 Absolute: Death's Descent | 3 724 | 3 724 | `mechanic`: a grab, which never catches a monster (the owner, 2026-12-28). The attack it makes when nobody is caught counts (decision 0082) |
+| 3118 Absolute: Ground Thrust | 4 500 | 4 500 | counted in full since 2026-12-28 |
 | 2139 Sah Chakram Training V | 6 120 | 2 040 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 | 3101 Absolute: Wind Slash | 18 992 | 7 122 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 
@@ -80,6 +80,8 @@ For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game
 The combos of this page scored again with the app of 2026-12-27: A 9.51 s, 84 847 %/s; B 7.08 s, 71 085 %/s; C 9.09 s, 81 758 %/s; Ours 8.36 s, 98 031 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
 
 Missing: nothing: still no mechanic.
+
+**Buffs, 2026-12-29** (`computed`): 2809 gives its monster DP -10 for 10 s. The best of the generator at 10 s stays as it was. [How it was found](../game-files/uncounted-buffs.md).
 
 ## Open questions
 

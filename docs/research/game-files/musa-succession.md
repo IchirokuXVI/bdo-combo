@@ -11,13 +11,13 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 
 | | |
 |---|---|
-| active skills | 57 |
-| with damage | 41 |
-| hits explained | 41 |
+| active skills | 53 |
+| with damage | 38 |
+| hits explained | 38 |
 | hits not explained | 0 |
-| with ways into other skills | 41 |
-| starts | 61 |
-| pairs "start of A into B" with a way in | 1490 |
+| with ways into other skills | 38 |
+| starts | 57 |
+| pairs "start of A into B" with a way in | 1352 |
 | of them only with a condition that could not be judged | 58 |
 
 ## Checks
@@ -25,24 +25,24 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | check | result |
 |---|---|
 | skills and ranks in the class's windows, against [`skill-classes.json`](../skill-classes.json) | 223 the same class, 0 another class, 45 not in ours |
-| names, against [`skill-tooltips.json`](../musa-succession/skill-tooltips.json) (S04, 2026-12-22) | 102 of 102 |
-| cooldowns | 102 of 102 |
-| tooltip lines | 698 the same; 3 only in the game, 3 only in ours |
-| key lines | 246 the same; 0 only in the game, 0 only in ours |
-| skills with damage | 35 in both; 3 only here, 40 only in ours |
-| hits against the tooltip | 27 same; 4 same, with a key held or pressed; 3 each tooltip line alone; 3 same, line by line, over all its pieces; 1 same, line by line, over all its versions; 1 other hits than the tooltip's; 1 same, with every max used; 1 same, on one enemy |
+| names, against [`skill-tooltips.json`](../musa-succession/skill-tooltips.json) (S04, 2026-12-22) | 100 of 100 |
+| cooldowns | 100 of 100 |
+| tooltip lines | 683 the same; 3 only in the game, 3 only in ours |
+| key lines | 243 the same; 0 only in the game, 0 only in ours |
+| skills with damage | 34 in both; 1 only here, 40 only in ours |
+| hits against the tooltip | 26 same; 3 same, line by line, over all its pieces; 3 same, with a key held or pressed; 2 each tooltip line alone; 1 same, line by line, over all its versions; 1 other hits than the tooltip's; 1 same, with every max used; 1 same, on one enemy |
 | the time rule against the lengths stored in the class's file | 4122 of 4126 directly, 4 more when counted in steps of 1/100 s; 56 with slow motion left out |
-| ways into a skill, on foot, with a condition that has no name | 30565 of 197102: kind 21 30107, word 216 456, word 246 2 |
+| ways into a skill, on foot, with a condition that has no name | 458 of 197102: word 216 456, word 246 2 |
 
 ## Differences
 
 | skill | name | what | values | reason |
 |---|---|---|---|---|
 | 159 | Retaliation III | damage only in ours | | replaced here by 4757 Prime: Retaliation |
-| 392 | Ultimate: Upper Kick | damage only in ours | | no way in the class's file starts it; 8 attacks of other skills' pieces have its number |
-| 393 | Ultimate: Blunt Kick | damage only in ours | | no way in the class's file starts it; 16 attacks of other skills' pieces have its number |
-| 394 | Ultimate: Sweep Kick | damage only in ours | | no way in the class's file starts it; 4 attacks of other skills' pieces have its number |
-| 395 | Ultimate: Roundhouse Kick | damage only in ours | | no way in the class's file starts it; 8 attacks of other skills' pieces have its number |
+| 392 | Ultimate: Upper Kick | damage only in ours | | replaced by 3156 Absolute: Upper Kick |
+| 393 | Ultimate: Blunt Kick | damage only in ours | | replaced by 3157 Absolute: Blunt Kick |
+| 394 | Ultimate: Sweep Kick | damage only in ours | | replaced by 3158 Absolute: Sweep Kick |
+| 395 | Ultimate: Roundhouse Kick | damage only in ours | | replaced by 3159 Absolute: Roundhouse Kick |
 | 398 | Cyclone Slash II | damage only in ours | | replaced here by 4762 Prime: Cyclone Slash III |
 | 400 | Blind Slash II | damage only in ours | | replaced here by 4759 Prime: Blind Slash |
 | 414 | Slice X | damage only in ours | | replaced here by 3153 Absolute: Slice |
@@ -57,17 +57,17 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 1277 | Carver III | damage only in ours | | replaced here by 4756 Prime: Carver |
 | 1280 | Stub Arrow II | damage only in ours | | replaced here by 3161 Absolute: Stub Arrow |
 | 1283 | Charged Stub Arrow | damage only in ours | | replaced here by 3230 Absolute: Charged Stub Arrow |
-| 1284 | Charged Stub Arrow: Enhanced | damage only in ours | | no way in the class's file starts it; 8 attacks of other skills' pieces have its number |
+| 1284 | Charged Stub Arrow: Enhanced | damage only in ours | | replaced by 3230 Absolute: Charged Stub Arrow |
 | 1298 | Dragon Bite III | damage only in ours | | replaced here by 4748 Prime: Dragon Bite IV |
 | 1299 | Dragon Claw | damage only in ours | | replaced here by 3164 Absolute: Dragon Claw |
-| 1300 | Ultimate: Dragon Claw | damage only in ours | | no way in the class's file starts it; 14 attacks of other skills' pieces have its number |
+| 1300 | Ultimate: Dragon Claw | damage only in ours | | replaced by 3164 Absolute: Dragon Claw |
 | 1314 | Blooming | damage only in ours | | replaced here by 4758 Prime: Blooming |
 | 1321 | Blind Thrust III | damage only in ours | | replaced here by 3165 Absolute: Blind Thrust |
-| 1323 | Blooming: Phantom | damage only in ours | | no way in the class's file starts it; 17 attacks of other skills' pieces have its number |
+| 1323 | Blooming: Phantom | damage only in ours | | replaced by 4758 Prime: Blooming |
 | 1324 | Lunar Slash | damage only in ours | | replaced here by 3168 Absolute: Lunar Slash |
 | 1447 | Rising Storm III | damage only in ours | | replaced here by 4752 Prime: Rising Storm IV |
 | 1450 | Nemesis Slash II | damage only in ours | | replaced here by 3166 Absolute: Nemesis Slash |
-| 1459 | Ultimate: Blind Slash | damage only in ours | | no way in the class's file starts it; 2 attacks of other skills' pieces have its number |
+| 1459 | Ultimate: Blind Slash | damage only in ours | | replaced by 4759 Prime: Blind Slash |
 | 3155 | Absolute: Retaliation | damage only in ours | | replaced here by 4757 Prime: Retaliation |
 | 3160 | Absolute: Carver | damage only in ours | | replaced here by 4756 Prime: Carver |
 | 3162 | Absolute: Divider | damage only in ours | | replaced here by 4744 Prime: Divider IV |
@@ -78,8 +78,6 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 3171 | Absolute: Blind Slash | damage only in ours | | replaced here by 4759 Prime: Blind Slash |
 | 3172 | Absolute: Gale | damage only in ours | | replaced here by 4755 Prime: Gale III |
 | 3174 | Absolute: Backstep Slash | damage only in ours | | replaced here by 4765 Prime: Backstep Slash III |
-| 1989 | Counter Assassination | damage only here | | in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out |
-| 1999 | Crescent Blade Training V | damage only here | | in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
 
 Left out of the table: 3 lines that differ by an "x" the website dropped.
@@ -90,10 +88,10 @@ Conditions that could not be judged, by the pairs that need them: `not learned(4
 
 ## Left out
 
-76 skills of the class's windows are not used here. All are in `left_out` of the data file, with the reason:
+80 skills of the class's windows are not used here. All are in `left_out` of the data file, with the reason:
 
 - 41: replaced by a later version, or the form or a stronger version of a skill
-- 16: Awakening only: asks for the awakening weapon or stands in its window
+- 20: Awakening only: asks for the awakening weapon or stands in its window
 - 12: nothing starts it: a passive or not in use
 - 6: a core: one is chosen, and none is taken as chosen
 - 1: a passive that adds attacks to other skills: passives
@@ -114,8 +112,6 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 1454 | Arrow Grapple III | 10 | 2074% x2 | same | 123 |
 | 1462 | Stub Arrow: Evasive Shot | 8 | 1103% x2 | same | 98, 103 |
 | 1465 | Rising Storm: Blaze | 9 | 5570% x4 | other hits than the tooltip's | 174 |
-| 1989 | Counter Assassination | 7 | 722% x2, 722% x2 | same, with a key held or pressed | 246 |
-| 1999 | Crescent Blade Training V | 0 | 1514% x1, 1514% x1, 1514% x1, 1514% x1, 1514% x1 | each tooltip line alone | 212, 272 |
 | 2744 | Steel Gale | 15 | 1908% x4 | same | 108 |
 | 2817 | Pouncing Dragon | 8 | 3886% x2, 3886% x2 | same | 101 |
 | 2818 | Quick Shot | 15 | 2099% x1 | same, with every max used | 97 |
@@ -146,4 +142,3 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 4765 | Prime: Backstep Slash III | 5 | 3909% x2 | same | 137 |
 | 4767 | Prime: Crust Crusher | 14 | 7983% x2 | same | 203 |
 | 4768 | Prime: Flame Rush | 5 | 1002% x2 | same, with a key held or pressed | 187, 174 |
-| 6122 | Elvia: Immovable Path | 15 | 7830% x3 | same | 217 |

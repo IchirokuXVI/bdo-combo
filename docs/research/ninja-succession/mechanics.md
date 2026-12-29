@@ -81,7 +81,7 @@ For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game
 
 The combos of this page scored again with the app of 2026-12-27: A 10.95 s, 95 917 %/s; Ours 11.22 s, 98 152 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
 
-Missing: the shares on cooldown of the other eight skills; the tooltip damage of 3107 Death's Descent and 3118 Ground Thrust, which count 0 in the app and are in no combo.
+Missing: the shares on cooldown of the other eight skills. (3107 Death's Descent and 3118 Ground Thrust count since 2026-12-28.)
 
 ## Third look, 2026-12-27
 
@@ -97,6 +97,8 @@ players, not tested by us.
 | Heart Aiming "from Malicious Cut or Fatal Blow" (S01, S232) means that those two cut it short, not that they lead into it: the files let it start only after 4701 or from Concealment | files | [cancels.md](cancels.md) |
 
 **In the app**: right. Fox Claw can be used again on cooldown since 2026-12-28, with 9 396%; no other skill can, as its share is not known. A free order by priority is what the generator already does. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+
+**Buffs, 2026-12-29** (`computed`): 952 gives the Melee AP +20 of Fatal Blow. The best of the generator at 10 s stays as it was. [How it was found](../game-files/uncounted-buffs.md).
 
 Still missing: the shares on cooldown of the other eight skills. They are worth little: players use only Fox Claw that way.
 

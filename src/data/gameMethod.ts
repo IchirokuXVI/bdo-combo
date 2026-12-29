@@ -11,6 +11,7 @@ import {
   type SourceEffect,
   type Use,
 } from './dpsMethod.ts'
+import { countedPassives } from './classPassives.ts'
 import { additionsOf, CLASS_MECHANICS, countsWhenLearned, landedOf, leftOutOf, strengthOf, withLearned, type ClassMechanics } from './classMechanics.ts'
 import { conditionalOf, holdsWith, isConditional, ON_COOLDOWN, statesOf, versionOf } from './classStates.ts'
 import { givesText } from './format.ts'
@@ -55,6 +56,7 @@ const COUNTED = [
   'ranged_ap',
   'magic_ap',
   'monster_dp',
+  'monster_magic_dp',
   'crit_rate',
   'crit_damage',
   'back_damage',
@@ -258,8 +260,7 @@ export function gameSource(file: GameSkillsFile, learned: readonly string[] = []
   const mechanics = withLearned(CLASS_MECHANICS[folder], learned)
   // 0060, point 6: the class's always-on attack and casting speed adds to
   // the 20% of the level, for every time of this source.
-  const passives = passivesOf(folder)
-  const attackSpeed = exact(GAME_ATTACK_SPEED + passives.passives)
+  const attackSpeed = exact(GAME_ATTACK_SPEED + (countedPassives(folder).always.attack_speed ?? 0))
   // Black Spirit's Rage comes from buffs.json, never from a skill's own list.
   const rage = String(BUFFS.rage.skill)
 
@@ -388,12 +389,14 @@ export function gameSource(file: GameSkillsFile, learned: readonly string[] = []
 
   /**
    * What the class's mechanic adds to a use (decision 0080): `landed` of the skill's own `of`
-   * hits have landed, all or none of them for a skill whose pieces do not say when.
+   * hits have landed, all or none of them for a skill whose pieces do not say when. `next`: the skill
+   * straight after it, which can take some of them away.
    */
-  const addedBy = (number: string, start: string | undefined, landed: number, of: number) =>
+  const addedBy = (number: string, start: string | undefined, landed: number, of: number, next?: string) =>
     sum(
       additionsOf(mechanics, number)
         .filter(({ starts }) => !starts || start === undefined || starts.includes(start))
+        .filter(({ not_into: lost }) => next === undefined || !lost?.includes(Number(next)))
         .map(({ percent, hits, left_early: early }) =>
           early ? (landed === 0 && of > 0 ? percent * hits : 0) : percent * landedOf(hits, landed, of),
         ),
@@ -406,6 +409,8 @@ export function gameSource(file: GameSkillsFile, learned: readonly string[] = []
       ...(mechanics?.added ?? []).filter(isConditional),
     ].map(({ skill }) => String(skill)),
   )
+  /** The skills of which only some starts give what the class builds up. */
+  const givesByStart = new Set((mechanics?.gives ?? []).flatMap(({ skills, starts }) => (starts ? skills.map(String) : [])))
   /**
    * A use's damage with this up. `own`: the skill's own hits as they usually are; `attacks`: which of
    * them have landed, by place, of how many; `more`: what is always added.
@@ -452,12 +457,13 @@ export function gameSource(file: GameSkillsFile, learned: readonly string[] = []
     return waysOut(number, line.also, cuts).flatMap((way) => (way[3] === usual ? [] : [way[3]]))
   }
 
-  /** One use: its route, left by a way out of `cuts`, or played to its end with none. */
+  /** One use: its route, left by a way out of `cuts` into `next`, or played to its end with none. */
   const ending = (
     number: string,
     line: Played | undefined,
     cuts?: GameCuts,
     left?: number,
+    next?: string,
   ): Use | undefined => {
     const skill = skills[number]
     if (!skill || !line) return undefined
@@ -482,8 +488,8 @@ export function gameSource(file: GameSkillsFile, learned: readonly string[] = []
         sum(added.map(({ damage }) => damage))
     const strong = own * strengthOf(mechanics, number, line.start)
     const more = byTooltip(skill)
-      ? addedBy(number, line.start, whole ? 1 : 0, 1)
-      : addedBy(number, line.start, landed.length, line.hits.length)
+      ? addedBy(number, line.start, whole ? 1 : 0, 1, next)
+      : addedBy(number, line.start, landed.length, line.hits.length, next)
     const base = strong + more
     // One whose pieces do not say when its hits land has them all at once.
     const attacks = byTooltip(skill)
@@ -502,8 +508,8 @@ export function gameSource(file: GameSkillsFile, learned: readonly string[] = []
       base,
       ...(changed.has(number) && {
         under: (up) => partsWith(number, line.start, { own: strong, more, ...attacks }, up),
-        start: line.start,
       }),
+      ...((changed.has(number) || givesByStart.has(number)) && { start: line.start }),
       applies: [...new Set(applies)],
       // 0070, point 1: where the pieces do not say when the attacks land, with the use when it counts their damage.
       firstHit: byTooltip(skill)
@@ -525,9 +531,27 @@ export function gameSource(file: GameSkillsFile, learned: readonly string[] = []
       landed: byTooltip(skill)
         ? whole || tooltipDamage(skill.form?.damage ?? skill.damage) === 0
         : landed.length > 0 || line.hits.length === 0,
+      landings: attacks.landed,
       into: cut?.[2],
       unsure: cut !== undefined && cut.length > 4,
     }
+  }
+
+  const critsKnown = new Map<string, ReturnType<MethodSource['crits']>>()
+  const critsOf = (number: string) => {
+    const known = critsKnown.get(number)
+    if (known) return known
+    const skill = skills[number]
+    const bonus = (skill?.crit ?? 0) / 100
+    const own = (mechanics?.crits ?? []).find((one) => String(one.skill) === number)
+    const share =
+      own && skill
+        ? tooltipDamage(skill.damage?.filter(([percent]) => own.percents.includes(percent))) /
+          tooltipDamage(skill.damage)
+        : 0
+    const made = own && share > 0 ? [{ share, bonus: own.crit }, { share: 1 - share, bonus }] : [{ share: 1, bonus }]
+    critsKnown.set(number, made)
+    return made
   }
 
   const listed = new Map<string, number | undefined>()
@@ -550,7 +574,7 @@ export function gameSource(file: GameSkillsFile, learned: readonly string[] = []
 
   return {
     attackSpeed,
-    ...passives,
+    ...passivesOf(folder),
     estimated: true,
     effects: (numbers) => {
       const found = new Map<string, SourceEffect>()
@@ -573,7 +597,7 @@ export function gameSource(file: GameSkillsFile, learned: readonly string[] = []
       const own = filesDamage(skill)?.damage ?? tooltipDamage(skill.form?.damage ?? skill.damage)
       return own * strengthOf(mechanics, number) + addedBy(number, undefined, 1, 1)
     },
-    critBonus: (number) => (skills[number]?.crit ?? 0) / 100,
+    crits: critsOf,
     // A typed AP buff of a class's own skill raises every skill of the class
     // (dps-method.md, "A class from the game's files").
     apType: () => 'every',
@@ -603,7 +627,7 @@ export function gameSource(file: GameSkillsFile, learned: readonly string[] = []
     before: (number, from, next, hits) => {
       const line = routeInto(number, from, next, hits)
       const cuts = line?.route.cuts[next]
-      return cuts && wayOut(cuts) ? ending(number, line, cuts, hits) : undefined
+      return cuts && wayOut(cuts) ? ending(number, line, cuts, hits, next) : undefined
     },
     leaves: (number, from, next, own) => {
       const line = routeInto(number, from, next)

@@ -20,6 +20,23 @@
       "source": "the installed client 3561: the ways in that ask for 30 pieces, 10 for a shard"
     },
     {
+      "spec": "wukong-ascension",
+      "skill": 9605,
+      "kind": "always_up",
+      "buff": 12889,
+      "lends": {"type": 39, "line": "All AP +22 for 10 sec on hits", "skills": [9522, 9536, 9540, 9544, 9553, 9557, 9561, 9568, 9603, 9608, 9611, 9614, 9627, 9647]},
+      "why": "Fighting Buddha is counted as always on: a combo that uses up its Do energy is not valid. With it 11 skills come out in their stronger version.",
+      "source": "user, 2026-12-28"
+    },
+    {
+      "spec": "wukong-ascension",
+      "skill": 9605,
+      "kind": "always_full",
+      "amount": 40,
+      "why": "The stronger versions ask for Do energy, of which 40 is all: 2.5% is 1. A combo starts with all of it.",
+      "source": "the installed client 3561: the ways in that ask for 1 and for 40; user, 2026-12-28"
+    },
+    {
       "spec": "maehwa-succession",
       "skill": 4674,
       "kind": "always_up",
@@ -142,7 +159,7 @@
       "of": [
         1800
       ],
-      "why": "It throws the three blades that Blade of Darkness (1800) summons. They stay out for a while, how long is not known.",
+      "why": "It throws the three blades that Blade of Darkness (1800) summons. They stay out for 6 s.",
       "source": "owner, 2026-12-28"
     },
     {
@@ -171,6 +188,104 @@
       "kind": "again",
       "why": "W + F during it leads to a second animation with the attacks of a normal use. Only the use after that one is a use on cooldown.",
       "source": "the game's files, client 3561; the class sheet S71 counts 25 160% for the two, 2026-12-27"
+    },
+    {
+      "spec": "musa-awakening",
+      "skill": 3230,
+      "kind": "holds",
+      "buff": 6552,
+      "why": "Every way into Absolute: Charged Stub Arrow comes out of Stub Arrow, whose first piece puts two arrows on the bow for 150 s. It is let go of only with arrows.",
+      "source": "the installed client 3561: the ways out of its charge ask for this buff, and only the reload of Stub Arrow gives it"
+    },
+    {
+      "spec": "musa-succession",
+      "skill": 3230,
+      "kind": "holds",
+      "buff": 6552,
+      "why": "Every way into Absolute: Charged Stub Arrow comes out of Stub Arrow, whose first piece puts two arrows on the bow for 150 s. It is let go of only with arrows.",
+      "source": "the installed client 3561: the ways out of its charge ask for this buff, and only the reload of Stub Arrow gives it"
+    },
+    {
+      "spec": "maehwa-succession",
+      "skill": 4244,
+      "kind": "holds",
+      "buff": 6556,
+      "variables": {"UpperArrowCount": 3},
+      "why": "Stub Arrow puts three arrows on the bow for 150 s, and each charged shot takes one. It is let go of only with arrows.",
+      "source": "the installed client 3561: the ways out of its charge; user, 2026-12-28, a recording"
+    },
+    {
+      "spec": "maehwa-succession",
+      "skill": 4244,
+      "kind": "again",
+      "why": "Each arrow on the bow is one more use at full damage. It has no cooldown of its own: the last arrow starts that of Stub Arrow.",
+      "source": "user, 2026-12-28, a recording: four charged shots of 2 hits, then the cooldown"
+    },
+    {
+      "spec": "maehwa-succession",
+      "skill": 4244,
+      "kind": "own_pieces",
+      "pieces": ["BT_skill_SPShotBow_Fire_Last_3Lv"],
+      "why": "The shot of the last arrow. The files name Stub Arrow as the skill used, whose cooldown it starts, and the game counts it as Prime: Charged Stub Arrow.",
+      "source": "the installed client 3561; user, 2026-12-28, a recording"
+    },
+    {
+      "spec": "maehwa-succession",
+      "skill": 3183,
+      "kind": "goes_on",
+      "from": "BT_skill_ShotBow_StartShoot",
+      "to": "BT_UP_skill_SPShotBow3_FireN",
+      "repeats": 4244,
+      "why": "With Prime: Charged Stub Arrow learned, the use that puts the three arrows on the bow ends in a charged shot, which takes none of them.",
+      "source": "the installed client 3561: the first way out of BT_skill_ShotBow_StartShoot; user, 2026-12-28, a recording"
+    },
+    {
+      "spec": "maehwa-awakening",
+      "skill": 3231,
+      "kind": "holds",
+      "buff": 6556,
+      "why": "Every way into Absolute: Charged Stub Arrow comes out of Stub Arrow, whose first piece puts three arrows on the bow for 150 s. It is let go of only with arrows.",
+      "source": "the installed client 3561: the ways out of its charge ask for this buff, and only the reload of Stub Arrow gives it"
+    },
+    {
+      "spec": "musa-awakening",
+      "skill": 3230,
+      "kind": "begins",
+      "begins": "after",
+      "why": "Its only ways in come out of Stub Arrow, which puts the arrows on the bow.",
+      "source": "the installed client 3561: the ways into BT_skill_SPShotBow3"
+    },
+    {
+      "spec": "musa-succession",
+      "skill": 3230,
+      "kind": "begins",
+      "begins": "after",
+      "why": "Its only ways in come out of Stub Arrow, which puts the arrows on the bow.",
+      "source": "the installed client 3561: the ways into BT_skill_SPShotBow3"
+    },
+    {
+      "spec": "maehwa-awakening",
+      "skill": 3231,
+      "kind": "begins",
+      "begins": "after",
+      "why": "Its only ways in come out of Stub Arrow, which puts the arrows on the bow.",
+      "source": "the installed client 3561: the ways into BT_skill_SPShotBow3"
+    },
+    {
+      "spec": "valkyrie-awakening",
+      "skill": 775,
+      "kind": "move",
+      "repeats": 3218,
+      "why": "The second spear of Celestial Spear. It comes with no key when its own cooldown of 15 s is over, and does the two hits of that skill once more.",
+      "source": "the installed client 3561: BT_Skill_HeavenSpear_S, its attacks have the number of Celestial Spear"
+    },
+    {
+      "spec": "valkyrie-succession",
+      "skill": 775,
+      "kind": "move",
+      "repeats": 4217,
+      "why": "The second spear of Celestial Spear. It comes with no key when its own cooldown of 15 s is over, and does the two hits of that skill once more.",
+      "source": "the installed client 3561: BT_Skill_Up_HeavenSpear_S, its attacks have the number of Celestial Spear"
     }
   ]
 }

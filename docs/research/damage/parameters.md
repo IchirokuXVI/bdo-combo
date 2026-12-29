@@ -68,6 +68,59 @@ holds the seven that change damage. `addon_tiers` has the tier of 911 skills of
 every class, by the skill numbers of the game. A number not in it takes no
 add-ons on Garmoth's planner.
 
+## A character explained
+
+Added 2026-12-28, from S273: the owner's Agent, level 62. The gear and the reforge stones
+are the `gear` of `parameters.json`.
+With a Simple Cron Meal, no crystals; then with crystals and a draught as well.
+
+| Stat | Window, first | Made of | Window, second | More, from |
+|---|---|---|---|---|
+| Critical hit rate | 19% | level 2 (meal) 9%, Agent's passive 10% | 28% | level 5: 18% |
+| Critical hit extra damage | 30.5% | sub-weapon 10%, Unyielding Might 1%, main weapon 2%, awakening weapon 3%, two rings 6%, meal 5%, Vicious Shadows 3.5% | 71.5% | +41%: two Corrupted Magic Crystals 22%, draught 18%, Girin's Tear 1% |
+| Back attack extra damage | 22.5% | sub-weapon 10%, Unyielding Might 1%, meal 5%, Vicious Shadows 6.5% | 43% | +20.5%: draught 18%, Girin's Tear 1%, one Decimation 1.5% |
+| Down, air attack extra damage | 11% | sub-weapon 10%, Unyielding Might 1% | 30% | +19%: draught 18%, Girin's Tear 1% |
+| Attack speed level | 5 | meal 2, main weapon 3 | 5 | |
+| Main weapon AP | 1607 | not broken down | 1772 | +165: crystals 142, draught 13; 10 not known |
+
+So these values hold in the game: levels 2 and 5 of critical hit rate, the pair
+bonus of Corrupted Magic Crystals, the amplified Vicious Shadows, and the
+window's critical, back, down and air damage all have the special attack damage in them.
+
+| Gear, read on its tooltip (S273) | Gives, without AP, accuracy and defence |
+|---|---|
+| SEP: Fiery Sovereign Revolvers (main) | critical hit extra damage +2%, attack speed +3 (levels) |
+| HEX: Fiery Sovereign Hexround (sub) | all special attack extra damage +10% |
+| HEX: Fiery Sovereign Wraith Scythe (awakening) | critical hit extra damage +3%, from "Fiery" (owner) |
+| TET: Sunstarved Ekleta Ring | critical hit extra damage +3% each |
+| Unyielding Might (4856), passive, level 62, 10 points | all special attack extra damage +1% |
+
+**Reforge stones** (S274): five different effects at most on each of the main,
+awakening and sub-weapon, so three of a kind at most.
+
+| Effect | One | Three | HAN, one |
+|---|---|---|---|
+| Critical hit rate | +5% | +15% | +6% |
+| Critical hit damage | +1% | +3% | +1.5% |
+| Back attack damage | +2% | +6% | +2.5% |
+| Down, air attack damage | +2% | +6% | +2.5% |
+| All AP | +3 | +9 | +5 |
+
+What most players have, by the owner (2026-12-28, not counted): three Sovereign
+weapons, "Fiery", rings with the cup (Sunstarved), three stones of critical hit
+damage and three of back attack damage. Half or fewer have three of critical hit rate.
+
+**Other levels and classes** (S275, a written guide with no stated source, read
+2026-12-29):
+
+| Piece | What it says |
+|---|---|
+| Main weapon | critical hit extra damage +2% and speed +3 at every level from 0 to X. Its table calls the speed casting speed, so it is that of another kind of class than Agent |
+| Sub-weapon, awakening weapon | tables with no special attack or critical damage column, at any level: they neither confirm nor deny the +10% and the +3% |
+
+Not known: whether the sub-weapon gives +10% on another class or at a lower level.
+BDO Codex and Garmoth gave no item page that says it.
+
 ## Levels (S65)
 
 | Level | 0 | 1 | 2 | 3 | 4 | 5 | Certain? |

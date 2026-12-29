@@ -196,7 +196,7 @@ type OneUse = {
   /** What it does off cooldown with nothing special: its usual damage. */
   usual: number
   /** What counts now, in place of the usual damage or beside it. */
-  counts: readonly (Asks & { what: string; takes?: Readonly<Record<string, number>> })[]
+  counts: readonly (Asks & { what: string; by?: number; takes?: Readonly<Record<string, number>> })[]
   /** The best it could do in the same form, off cooldown, and what is missing for it. */
   best?: { percent: number; what: string; missing: readonly Missing[] }
   /** It does less because it is on cooldown. */
@@ -290,7 +290,9 @@ function takesText(states: readonly StateData[], takes: Readonly<Record<string, 
   const taken = Object.entries(takes).map(([id, level]) => ({ state: states.find((one) => one.id === id)!, level }))
   if (taken.length > 1) return `It uses up ${allOf(taken.map(({ state }) => state.name))}`
   const [{ state, level }] = taken
-  return state.units ? `It takes ${amountOf(state, level)} ${state.units}` : `It uses up ${state.name}`
+  if (!state.units) return `It uses up ${state.name}`
+  const amount = amountOf(state, level)
+  return `It takes ${amount} ${amount === 1 ? state.units.replace(/s$/, '') : state.units}`
 }
 
 /** The skills that give a state, for a user who misses it. */
@@ -338,7 +340,14 @@ function factOfUse(source: MethodSource, skill: string, from: string | undefined
   const strong = use?.counts.find((one) => Object.keys(one.with ?? {}).length > 0 || !one.without)
   if (use && strong && !states.find((one) => strong.with?.[one.id])?.class_buff) {
     const uses = strong.takes ? `. ${takesText(states, strong.takes)}` : ''
-    return { label, value: strong.what, note: `Tooltip ${damagePercent(use.percent)}, not ${damagePercent(use.usual)}${uses}` }
+    // A version with the usual damage. With a factor of 1 it does more in the game, but how much is not known.
+    const more =
+      Math.abs(use.percent - use.usual) >= SAME
+        ? `, not ${damagePercent(use.usual)}`
+        : strong.by === undefined
+          ? ''
+          : '. How much more it does is not known'
+    return { label, value: strong.what, note: `Tooltip ${damagePercent(use.percent)}${more}${uses}` }
   }
   if (use?.best) {
     const asked = [...versions].find((one) => String(one.skill) === skill && one.what === use.best!.what)
@@ -449,11 +458,20 @@ function whyText(mechanics: ClassMechanics, missing: readonly Missing[], nameOf:
   const [{ state, need, have, up }] = missing
   if (up) return `${state.when_up ?? `${state.name} is up`}.`
   if (state.units && state.start) {
-    // It starts full: the one that gives the most is the way back.
-    const most = [...(mechanics.gives ?? [])]
+    // It starts full: the one that gives the most, and takes none, is the way back.
+    const takers = new Set((mechanics.versions ?? []).filter(({ takes }) => takes?.[state.id]).map(({ skill }) => skill))
+    const [most] = (mechanics.gives ?? [])
       .filter((one) => one.state === state.id)
-      .sort((a, b) => (b.amount ?? 1) - (a.amount ?? 1))[0]
-    const back = most ? ` ${nameOf(String(most.skills.at(-1)))} gives ${amountOf(state, most.amount ?? 1)}.` : ''
+      .map(({ skills, amount = 1, on }) => ({
+        skill: skills.findLast((skill) => !takers.has(skill)),
+        on,
+        amount: Math.max(...[amount].flat()),
+      }))
+      .filter(({ skill }) => skill !== undefined)
+      .sort((a, b) => b.amount - a.amount)
+    const back = most
+      ? ` ${nameOf(String(most.skill))} gives ${amountOf(state, most.amount)}${most.on === 'each-hit' ? ' a hit' : ''}.`
+      : ''
     return `fewer than ${amountOf(state, need)} ${state.units} are stored.${back}`
   }
   if (state.units) return `${amountOf(state, have)} of ${amountOf(state, need)} ${state.name}s.`
@@ -500,6 +518,13 @@ export function lowerDamage(source: MethodSource, result: ComboResult, nameOf: N
       text: text.replace(ITS, one ? 'its' : 'their').replace(IT_IS, one ? 'it is' : 'they are'),
     }
   })
+}
+
+/** "Unleashed: Tusita's Gourd gives it.", for a step at which a state runs out. */
+export function refills(source: MethodSource, name: string | undefined, nameOf: NameOf): string | undefined {
+  const state = source.mechanics?.states?.find((one) => one.name === name)
+  const text = state && giversText(source.mechanics!, state, nameOf)
+  return text ? `${text}.` : undefined
 }
 
 /** "Legacy leads into it.", for a step that needs another form. */

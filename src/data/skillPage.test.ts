@@ -10,7 +10,7 @@ import musaFile from '../../docs/research/musa-succession/game-skills.json'
 import rangerFile from '../../docs/research/ranger-awakening/game-skills.json'
 import rangerSuccessionFile from '../../docs/research/ranger-succession/game-skills.json'
 import sorceressFile from '../../docs/research/sorceress-succession/game-skills.json'
-import strikerFile from '../../docs/research/striker-succession/game-skills.json'
+import seraphFile from '../../docs/research/seraph-ascension/game-skills.json'
 import tamerFile from '../../docs/research/tamer-awakening/game-skills.json'
 import warriorFile from '../../docs/research/warrior-succession/game-skills.json'
 import type { GameSkillsFile } from './gameSkills.ts'
@@ -25,7 +25,7 @@ const kunoichi = kunoichiFile as unknown as GameSkillsFile
 const musa = musaFile as unknown as GameSkillsFile
 const sorceress = sorceressFile as unknown as GameSkillsFile
 const rangerSuccession = rangerSuccessionFile as unknown as GameSkillsFile
-const striker = strikerFile as unknown as GameSkillsFile
+const seraph = seraphFile as unknown as GameSkillsFile
 const tamer = tamerFile as unknown as GameSkillsFile
 const warrior = warriorFile as unknown as GameSkillsFile
 const HOURGLASS = '5493'
@@ -42,10 +42,10 @@ describe('the list of skills', () => {
       "Aal's Mirage",
     ])
     // The left out one had damage. Aal's Protection has none: it is after
-    // every skill with damage, the last of which is Twisted Authority.
+    // every skill with damage, the last of which is Tail Cutter.
     const at = names.indexOf('Succession: Hourglass of Death')
     expect(names[at - 1]).toBe('Absolute: Hourglass of Death')
-    expect(names[names.indexOf("Aal's Protection") - 1]).toBe('Elvia: Twisted Authority')
+    expect(names[names.indexOf("Aal's Protection") - 1]).toBe('Absolute: Tail Cutter')
   })
 })
 
@@ -147,12 +147,11 @@ describe('a skill that a Succession passive adds hits to', () => {
 
 describe('a cancel that needs several conditions', () => {
   test('names them all', () => {
-    // Striker Succession, Absolute: Martial Deva (3036) into Flow: Prey Hunt
-    // (2482): "sub resource(4,30,0)", the shards the app does not count, and
-    // "not learned(5330)", which is Prime: Discharge Energy.
-    const { into } = skillDetails(striker, '3036', 0)!
-    expect(into.find(({ no }) => no === '2482')!.condition).toBe(
-      'Not sure: only while Prime: Discharge Energy is not learned, needs something we could not read',
+    // Seraph, Absolute: Impelling Surge (9731) into Purga: Bursting Rancor
+    // (9829): "buff(4558,0,0)", and three of Black Spirit's Rage.
+    const { into } = skillDetails(seraph, '9731', 0)!
+    expect(into.find(({ no }) => no === '9829')!.condition).toBe(
+      "Not sure: needs something we could not read, needs Black Spirit's Rage",
     )
   })
 })
@@ -160,9 +159,10 @@ describe('a cancel that needs several conditions', () => {
 describe('the skills a skill can be cancelled from', () => {
   test('are found from every start of the others, and from their route with the key held', () => {
     // Prime: Divider IV reaches Arrow Grapple III only with the key held. The
-    // other 10 do from a start (counted in the file).
+    // other 11 do from a start (counted in the file): Absolute: Charged Stub
+    // Arrow too, since its shot was read.
     const { from, fromSkills } = skillDetails(musa, '1454', 0)!
-    expect(fromSkills).toBe(11)
+    expect(fromSkills).toBe(12)
     expect(from.filter(({ name }) => name === 'Prime: Divider IV').map((one) => one.from)).toEqual([
       'Key held',
     ])

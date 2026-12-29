@@ -1,4 +1,4 @@
-// The parameters of the combo builder (decisions 0058 and 0059;
+// The parameters of the combo builder (decisions 0058, 0059 and 0084;
 // dps-method.md, "Parameters"): what the user set, what the method uses of
 // it, and the add-ons of skills. The values are in
 // docs/research/damage/parameters.json and addon-skills.json.
@@ -8,14 +8,18 @@ import {
   DEFAULT_ALWAYS_ON,
   DEFAULT_TICKS,
   hasRage,
+  MADE_STATS,
   PARAMETERS,
   RAGE_TICK,
+  statUnits,
+  sumUnits,
   ticksGive,
   toUnits,
   UNITS,
+  type MadeStat,
   type ParameterZone,
 } from './parameterTicks.ts'
-import { withOneSpeed } from './classPassives.ts'
+import { countedPassives } from './classPassives.ts'
 import { BUFFS, type Gives } from './skillData.ts'
 import type { Skills } from './skillNumbers.ts'
 
@@ -39,18 +43,22 @@ export type AddOnSlot = {
   addOns: readonly AddOnKind[]
 }
 
-/** The stats the user types, as text: empty uses the typical value (0058, points 1, 2 and 7). */
+/**
+ * The stats the user types, as text, as the game's stats window has them with
+ * no buff on. An empty one is worked out from the class passives and what is
+ * ticked, or has the value of `TYPICAL` (0084, point 6).
+ */
 export type TypedStats = {
   /** Total AP against monsters, with gear and crystals, before consumables. */
   ap: string
-  /** Percents, without the level and without what is ticked: `45` is 45%. */
+  /** Percents, without the level: `15` is 15%. */
   critRate: string
+  /** The extra damage, without the 200% of every critical hit: `51.5`. */
   critDamage: string
   attackSpeed: string
   backDamage: string
   downDamage: string
   airDamage: string
-  specialDamage: string
   /** The share of hits that are back, down and air attacks, percents. */
   backShare: string
   downShare: string
@@ -83,25 +91,25 @@ export type Monster = {
 }
 
 /**
- * What the method uses, as shares (`0.63` is 63%): typed, or typical, plus
- * the level and the ticks. Not in it, because the method adds them itself
- * and counts them as buffs: the class's own attack speed passives, Black
- * Spirit's Rage, the class buff, and the add-ons, always-on ones too.
+ * What the method uses, as shares (`0.63` is 63%): typed, or the class's
+ * always-on passives and the gear ticked, plus the level and the ticks that
+ * come on top. As in the game's stats window, all special attack damage is in
+ * the critical, back, down and air damage (0084, point 7). Not in it, because the method adds them itself
+ * and counts them as buffs: Black Spirit's Rage, the class buff, and the
+ * add-ons, always-on ones too.
  */
 export type Stats = {
   /** Total AP against monsters, consumables in it; the extra AP of a draught against the monster's type too. */
   ap: number
   critRate: number
-  /** `2.605` is 260.5%. Without `specialDamage`, which the method adds (0053, point 1). */
+  /** With the 200% of every critical hit: `2.745` is 274.5%. */
   critDamage: number
-  /** The level and the ticks: `0.27` is 27%. */
+  /** `0.4` is 40%. */
   attackSpeed: number
-  /** Own back, down and air attack damage, each without `specialDamage`. */
+  /** Own back, down and air attack damage. */
   backDamage: number
   downDamage: number
   airDamage: number
-  /** All special attack damage: counts in critical damage and in back, down and air damage. */
-  specialDamage: number
   /** The share of hits from behind, on a downed and on an airborne monster; together at most 1. */
   backShare: number
   downShare: number
@@ -171,29 +179,21 @@ export const ZONES: readonly ParameterZone[] = (() => {
 /** The zone used while the user has chosen no monster (0058, point 7). */
 export const TYPICAL_ZONE = 'Hermesia Castle'
 
+/** What every critical hit does before any extra damage: 200% (sources.md, S48). */
+const CRITICAL_HIT = 2 * UNITS
+
 /**
- * What an empty field uses (0058, point 7): AP in points, the others in
- * percents. The shares of hits are those the method had before: 75% from
- * behind.
+ * What an empty field uses where no passive or gear gives it (0084, point 6):
+ * AP in points, the shares of hits in percents.
  */
-export const TYPICAL: Readonly<Record<keyof TypedStats, number>> = {
-  ap: 2117,
-  critRate: 45,
-  critDamage: 233.5,
-  attackSpeed: 0,
-  backDamage: 0,
-  downDamage: 0,
-  airDamage: 0,
-  specialDamage: 0,
-  backShare: 75,
-  downShare: 0,
-  airShare: 0,
-}
+export const TYPICAL = { ap: 2117, backShare: 75, downShare: 0, airShare: 0 } as const satisfies Partial<
+  Record<keyof TypedStats, number>
+>
 
 /** A typed AP under this gives "Check your AP." (0058, point 1). */
 const LOW_AP = 700
 
-/** The parameters of a first visit (0058, points 4, 7 and 13). */
+/** The parameters of a first visit (0058, points 4 and 13; 0084). */
 export function defaultParameters(): Parameters {
   return {
     typed: {
@@ -204,7 +204,6 @@ export function defaultParameters(): Parameters {
       backDamage: '',
       downDamage: '',
       airDamage: '',
-      specialDamage: '',
       backShare: '',
       downShare: '',
       airShare: '',
@@ -221,8 +220,8 @@ export function defaultParameters(): Parameters {
 export const untickAll = (parameters: Parameters): Parameters => ({ ...parameters, ticks: [] })
 
 /**
- * The number in a field, or none when it is empty or cannot be read: the
- * typical value is then used, and the text stays as typed. Read: `2110`,
+ * The number in a field, or none when it is empty or cannot be read: it
+ * then counts as empty, and the text stays as typed. Read: `2110`,
  * `2,110`, `249.5`, `249,5`, each with spaces or a `%` at its end.
  */
 export function typedNumber(text: string): number | undefined {
@@ -254,53 +253,83 @@ function typicalZone(): ParameterZone {
   return zone
 }
 
-/** Every stat in whole units: AP in points, the others in `UNITS` of a share. */
-type Counted = Record<keyof TypedStats, { yours: number; typical: boolean; added: number }>
+/** A stat in whole units: AP in points, the others in `UNITS` of a share. */
+type Counted = {
+  /** What it is with nothing typed. */
+  empty: number
+  /** Typed, or `empty`. */
+  yours: number
+  /** What comes on top of both. */
+  added: number
+}
 
 const level = (shares: readonly number[], chosen: number) =>
   toUnits(shares[chosen] ?? shares[shares.length - 1])
 
-function count(parameters: Parameters): Counted {
-  const dp = customDp(parameters)
+/** What is typed in a field of percents, in `UNITS`. A percent is a hundredth of a share. */
+function typedUnits(parameters: Parameters, stat: keyof TypedStats): number | undefined {
+  const typed = typedNumber(parameters.typed[stat])
+  return typed === undefined ? undefined : toUnits(typed / 100)
+}
+
+function ticksOf(parameters: Parameters) {
   // With a custom DP a draught against one type of monster always counts;
   // with no monster, the typical zone is the monster (0058, points 6 and 7).
   const monsterType =
-    dp === undefined ? (zoneOf(parameters) ?? typicalZone()).monster_type : undefined
-  const ticks = ticksGive(parameters.ticks, monsterType)
-  const added: Record<keyof TypedStats, number> = {
-    ap: ticks.ap,
-    critRate: ticks.critRate + level(PARAMETERS.levels.crit_rate, parameters.critRateLevel),
-    critDamage: ticks.critDamage,
-    attackSpeed:
-      ticks.attackSpeed + level(PARAMETERS.levels.attack_speed, parameters.attackSpeedLevel),
-    backDamage: ticks.backDamage,
-    downDamage: ticks.downDamage,
-    airDamage: ticks.airDamage,
-    specialDamage: ticks.specialDamage,
-    backShare: 0,
-    downShare: 0,
-    airShare: 0,
+    customDp(parameters) === undefined
+      ? (zoneOf(parameters) ?? typicalZone()).monster_type
+      : undefined
+  return ticksGive(parameters.ticks, monsterType)
+}
+
+function countAp(parameters: Parameters): Counted {
+  const empty = TYPICAL.ap
+  return { empty, yours: typedNumber(parameters.typed.ap) ?? empty, added: ticksOf(parameters).ap }
+}
+
+/**
+ * The stats that passives, gear and buffs make up, for a class and spec
+ * folder (0084, point 6): the passives and what is ticked in the game's
+ * window count only in an empty stat.
+ */
+function count(parameters: Parameters, folder: string): Record<MadeStat, Counted> {
+  const { inWindow, onTop } = ticksOf(parameters)
+  const passives = statUnits(countedPassives(folder).always)
+  const levels: Partial<Record<MadeStat, number>> = {
+    critRate: level(PARAMETERS.levels.crit_rate, parameters.critRateLevel),
+    attackSpeed: level(PARAMETERS.levels.attack_speed, parameters.attackSpeedLevel),
   }
-  const counted = {} as Counted
-  for (const stat of Object.keys(TYPICAL) as (keyof TypedStats)[]) {
-    const typed = typedNumber(parameters.typed[stat])
-    const value = typed ?? TYPICAL[stat]
+  const counted = {} as Record<MadeStat, Counted>
+  for (const stat of MADE_STATS) {
+    const empty = passives[stat] + inWindow[stat]
     counted[stat] = {
-      // A percent is a hundredth of a share.
-      yours: stat === 'ap' ? value : toUnits(value / 100),
-      typical: typed === undefined,
-      added: added[stat],
+      empty,
+      yours: typedUnits(parameters, stat) ?? empty,
+      added: onTop[stat] + (levels[stat] ?? 0),
     }
   }
   return counted
 }
 
+const SHARES = ['backShare', 'downShare', 'airShare'] as const
+
 /** Back counts first, then down, then air, up to 100% together. */
-function shares(counted: Counted) {
-  const back = Math.min(counted.backShare.yours, UNITS)
-  const down = Math.min(counted.downShare.yours, UNITS - back)
-  const air = Math.min(counted.airShare.yours, UNITS - back - down)
+function shares(parameters: Parameters): Record<(typeof SHARES)[number], { yours: number; used: number }> {
+  let left = UNITS
+  const [back, down, air] = SHARES.map((stat) => {
+    const yours = typedUnits(parameters, stat) ?? toUnits(TYPICAL[stat] / 100)
+    const used = Math.min(yours, left)
+    left -= used
+    return { yours, used }
+  })
   return { backShare: back, downShare: down, airShare: air }
+}
+
+/** Whether every one of these stats is typed; `false` for none. A typed `0` is typed. */
+export const allTyped = (parameters: Parameters, gives: Gives): boolean => {
+  const units = statUnits(gives)
+  const stats = MADE_STATS.filter((stat) => units[stat] !== 0)
+  return stats.length > 0 && stats.every((stat) => typedUnits(parameters, stat) !== undefined)
 }
 
 /** The monster a combo is scored against: the zone, the custom DP, or the typical zone. */
@@ -311,25 +340,44 @@ export function monsterOf(parameters: Parameters): Monster {
   return { reduction, cap, over_cap }
 }
 
-/** What the method uses: typed, or typical, plus the level and the ticks (0058, point 2). */
-export function statsOf(parameters: Parameters): Stats {
-  const counted = count(parameters)
-  const used = (stat: keyof TypedStats) => (counted[stat].yours + counted[stat].added) / UNITS
-  const hits = shares(counted)
+/** The total AP, with what is ticked, and the monster: the two stats no class changes. */
+export function apAndMonster(parameters: Parameters): Pick<Stats, 'ap' | 'monster'> {
+  const ap = countAp(parameters)
+  return { ap: ap.yours + ap.added, monster: monsterOf(parameters) }
+}
+
+/**
+ * What the method uses for a class and spec folder: typed, or the class's
+ * always-on passives and the gear ticked, plus the level and the ticks that
+ * come on top (0084, point 6).
+ */
+export function statsOf(parameters: Parameters, folder: string): Stats {
+  const counted = count(parameters, folder)
+  const used = (stat: MadeStat) => counted[stat].yours + counted[stat].added
+  const hits = shares(parameters)
   return {
-    ap: counted.ap.yours + counted.ap.added,
-    critRate: used('critRate'),
-    critDamage: used('critDamage'),
-    attackSpeed: used('attackSpeed'),
-    backDamage: used('backDamage'),
-    downDamage: used('downDamage'),
-    airDamage: used('airDamage'),
-    specialDamage: used('specialDamage'),
-    backShare: hits.backShare / UNITS,
-    downShare: hits.downShare / UNITS,
-    airShare: hits.airShare / UNITS,
-    monster: monsterOf(parameters),
+    ...apAndMonster(parameters),
+    critRate: used('critRate') / UNITS,
+    critDamage: (CRITICAL_HIT + used('critDamage')) / UNITS,
+    attackSpeed: used('attackSpeed') / UNITS,
+    backDamage: used('backDamage') / UNITS,
+    downDamage: used('downDamage') / UNITS,
+    airDamage: used('airDamage') / UNITS,
+    backShare: hits.backShare.used / UNITS,
+    downShare: hits.downShare.used / UNITS,
+    airShare: hits.airShare.used / UNITS,
   }
+}
+
+/** Whether the user gave both the AP and the monster: damage is shown only then (0058, point 11). */
+export const gaveApAndMonster = (parameters: Parameters): boolean =>
+  typedNumber(parameters.typed.ap) !== undefined &&
+  (zoneOf(parameters) !== undefined || customDp(parameters) !== undefined)
+
+/** "Check your AP.": the typed AP, when it is under 700 (0058, point 1). */
+export function lowAp(parameters: Parameters): number | undefined {
+  const ap = typedNumber(parameters.typed.ap)
+  return ap !== undefined && ap < LOW_AP ? ap : undefined
 }
 
 /** Whether Black Spirit's Rage counts: it is ticked, and the class has it (0058, point 13). */
@@ -401,63 +449,54 @@ export function skillAddOns(
   })
 }
 
-/** A row of "Your stats": AP in points, the others in percents (`260.5` is 260.5%). */
+/** A row of "Your stats": AP in points, the others in percents (`74.5` is 74.5%). */
 export type StatRow = {
   stat: keyof TypedStats
-  /** What the user typed, or the typical value. */
+  /** What it is with nothing typed: the field shows it in grey. */
+  empty: number
+  /** What the user typed, or `empty`. */
   yours: number
-  /** Whether `yours` is the typical value: the field is empty or cannot be read. */
-  typical: boolean
   added: number
   used: number
 }
 
-export type StatRows = {
-  /** In the order of screen 98; the three shares of hits last, with nothing added. */
-  rows: readonly StatRow[]
-  /** Whether the user gave both the AP and the monster: damage is shown only then (0058, point 11). */
-  gaveApAndMonster: boolean
-  /** "Check your AP.": a typed AP under 700 (0058, point 1). */
-  checkAp: boolean
-}
-
 /**
- * "Yours", "Added" and "Used" of every stat. For attack speed, "Added" also
- * has what is up for the whole combo (0058, point 12): the class's own
- * passives (`classAttackSpeed`, a share: 0.13 for Succession Ninja), Black
- * Spirit's Rage, the class buff and an always-on add-on. It is the attack
- * speed to compare with the speeds a combo works at. For the other stats
- * those buffs are not in "Used": the method counts them as buffs.
+ * "Yours", "Added" and "Used" of every stat, in the order of screen 183; the
+ * three shares of hits last, with nothing added. For critical hit rate and
+ * attack speed, "Added" also has what is always on: Black Spirit's Rage, the
+ * class buff and the always-on add-ons (0084, point 8; 0058, point 12). That
+ * is in no `Stats`: the method counts it as buffs. The attack speed is the
+ * one to compare with the speeds a combo works at.
  */
-export function statRows(
-  parameters: Parameters,
-  of: { folder: string; classAttackSpeed: number },
-): StatRows {
-  const counted = count(parameters)
-  const hits = shares(counted)
-  const buffs =
-    toUnits(of.classAttackSpeed) +
-    (usesRage(parameters, of.folder) ? toUnits(withOneSpeed(BUFFS.rage.gives).attack_speed ?? 0) : 0) +
-    (usesClassBuff(parameters, of.folder)
-      ? toUnits(withOneSpeed(BUFFS.class_buffs[of.folder].gives).attack_speed ?? 0)
-      : 0) +
-    alwaysOnAddOns(parameters).reduce((sum, { gives }) => sum + toUnits(gives.attack_speed ?? 0), 0)
+export function statRows(parameters: Parameters, folder: string): readonly StatRow[] {
+  const always = sumUnits([
+    ...(usesRage(parameters, folder) ? [BUFFS.rage.gives] : []),
+    ...(usesClassBuff(parameters, folder) ? [BUFFS.class_buffs[folder].gives] : []),
+    ...alwaysOnAddOns(parameters).map(({ gives }) => gives),
+  ])
+  const counted = count(parameters, folder)
+  const hits = shares(parameters)
   const percent = (units: number) => units / (UNITS / 100)
-  const rows = (Object.keys(TYPICAL) as (keyof TypedStats)[]).map((stat): StatRow => {
-    const { yours, typical, added } = counted[stat]
-    if (stat === 'ap') return { stat, yours, typical, added, used: yours + added }
-    if (stat === 'backShare' || stat === 'downShare' || stat === 'airShare') {
-      return { stat, yours: percent(yours), typical, added: 0, used: percent(hits[stat]) }
-    }
-    const all = added + (stat === 'attackSpeed' ? buffs : 0)
-    return { stat, yours: percent(yours), typical, added: percent(all), used: percent(yours + all) }
-  })
-  const ap = typedNumber(parameters.typed.ap)
-  return {
-    rows,
-    gaveApAndMonster:
-      ap !== undefined &&
-      (zoneOf(parameters) !== undefined || customDp(parameters) !== undefined),
-    checkAp: ap !== undefined && ap < LOW_AP,
-  }
+  const ap = countAp(parameters)
+  return [
+    { stat: 'ap', ...ap, used: ap.yours + ap.added },
+    ...MADE_STATS.map((stat): StatRow => {
+      const { empty, yours, added } = counted[stat]
+      const all = added + (stat === 'critRate' || stat === 'attackSpeed' ? always[stat] : 0)
+      return {
+        stat,
+        empty: percent(empty),
+        yours: percent(yours),
+        added: percent(all),
+        used: percent(yours + all),
+      }
+    }),
+    ...SHARES.map((stat): StatRow => ({
+      stat,
+      empty: TYPICAL[stat],
+      yours: percent(hits[stat].yours),
+      added: 0,
+      used: percent(hits[stat].used),
+    })),
+  ]
 }

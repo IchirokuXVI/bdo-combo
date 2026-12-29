@@ -104,11 +104,6 @@
    "Prime: Atomagia has 10 attacks that each seek an enemy; the tooltip promises 1 hit and at most 10 targets, so one is taken for one enemy (effects.md, \"How many attacks reach one enemy\"). Not tried in the game."
   ]
  },
- "sorceress-awakening": {
-  "notes": [
-   "Flow: Cry of Darkness makes the summoned Blades of Darkness explode (1398% x2 for each). Those attacks are not found: neither in the class's file nor under a summon."
-  ]
- },
  "archer-ascension": {
   "notes": [
    "Absolute: Covering Fire has 10 attacks for the tooltip's 2 hits. The count for one enemy leaves out the attacks marked `extra` (effects.md, \"How many attacks reach one enemy\"). Not tried in the game.",
@@ -146,7 +141,7 @@
  },
  "wukong-ascension": {
   "notes": [
-   "25 skills have a stronger version in the second skill window, which starts nothing itself: the data has it under `versions`, and its hits are marked `version`.",
+   "The file is read with Fighting Buddha always on (steps.json). 11 skills have a stronger version in the second skill window, which starts nothing itself: the data has it under `versions`, and all their hits are marked `version`.",
    "Buddha's Finger's version has 1 attack in a piece; the tooltip's 2 come in two pieces."
   ]
  },

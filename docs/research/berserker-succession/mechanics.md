@@ -87,8 +87,8 @@ Skills whose largest use in the app is below the sum of their tooltip:
 |---|---|---|---|
 | 5435 Prime: Fearsome Tyrant III | 60 178 | 42 124 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 | 2739 Feral Rage | 7 825 | 5 069 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 2901 Absolute: Rock Smash | 4 062 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
-| 2891 Absolute: Smack Down | 341 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
+| 2901 Absolute: Rock Smash | 4 062 | 1 751 | `mechanic`: a grab, which never catches a monster (the owner, 2026-12-28). The attack it makes when nobody is caught counts (decision 0082) |
+| 2891 Absolute: Smack Down | 341 | 341 | `mechanic`: a grab, which never catches a monster (the owner, 2026-12-28). The attack it makes when nobody is caught counts (decision 0082) |
 
 ## Second look, 2026-12-27
 
@@ -125,6 +125,8 @@ players, not tested by us.
 | 5441 Lava Piercer is ready again when it is comboed into Shake Off or Evasion | tooltip; official | 5441; S231, 2025-07-31 |
 
 **In the app**: right: Tackling Rock can be used twice in a row since 2026-12-28. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+
+**Buffs, 2026-12-29** (`computed`): 368 Flow: Windstorm gives the monster DP -20 of 5429, and 389 the Melee AP +32 of 5421. Combo A does 51 464 %/s, against 50 713 before, and B 51 158, against 50 640. The monster DP -20 that hits of 5425 set off (329) counts too ([decision 0087](../../../specs/decisions/0087-ap-and-monster-dp-of-passives.md)) and changes no combo here. The best of the generator at 10 s stays as it was. [How it was found](../game-files/uncounted-buffs.md).
 
 Still missing: nothing. What the plain Fierce Strike does without Beast Form does not matter, since it is always on.
 

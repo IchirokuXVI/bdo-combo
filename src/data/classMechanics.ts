@@ -51,6 +51,11 @@ export type StateData = {
   when_up?: string
   /** What gives it, in place of the names of the skills. */
   given_by?: string
+  /**
+   * It may never run out: a combo with a skill that takes the last of it is not valid. `spare`: how much of it
+   * the generator and the suggestions always leave. One state of a class at most (decision 0085).
+   */
+  never_empty?: { spare: number }
 }
 
 /**
@@ -85,15 +90,28 @@ export type Shortens = {
   source?: string
 }
 
+/** A skill whose use starts other skills' cooldowns again: the last arrow of a skill that loads several. */
+export type Restarts = { skill: number; of: readonly number[]; why: string; source?: string }
+
 /** Skills that give a state, when they are used or once a hit has landed. */
 export type GiveData = Asks & {
   state: string
   skills: readonly number[]
-  /** Left out: 1. */
-  amount?: number
-  /** Left out: when it is used. */
-  on?: 'hit'
+  /** Left out: 1. A list, with `each-hit` only: that of each hit in playing order, the last one for any more. */
+  amount?: number | readonly number[]
+  /** Left out: when it is used. `each-hit`: `amount` for every hit that lands. */
+  on?: 'hit' | 'each-hit'
+  /** The starts of the skill that give it. Left out: every one. */
+  starts?: readonly string[]
+  /** Only while no version of the skill counts: the plain skill gives it, the stronger one does not. */
+  plain?: true
 }
+
+/**
+ * Skills that take so much of a state with every use, from its start. `needed`: with less they cannot come out; a
+ * number: with less than that, when they ask for more than they take.
+ */
+export type CostData = { state: string; skills: readonly number[]; amount: number; needed?: true | number }
 
 /** Other damage of a skill's own hits while something is up. The first of a skill that fits counts. */
 export type Version = Sourced &
@@ -127,7 +145,18 @@ export type Addition = Sourced & Asks & {
   starts?: readonly string[]
   /** They come when the skill is left before its first own hit, and only then: a cloud that goes on alone. */
   left_early?: true
+  /** They are lost when one of these skills comes straight after: it takes away what would land them. */
+  not_into?: readonly number[]
   /** The skill whose tooltip gives `percent`. */
+  tooltip?: number
+}
+
+/** Damage lines of a skill whose critical hit bonus is not the skill's: the tooltip gives that to its other hits only. */
+export type OwnCrit = Sourced & {
+  /** The lines, by the damage of one hit. */
+  percents: readonly number[]
+  /** Their critical hit bonus, 0 to 1. */
+  crit: number
   tooltip?: number
 }
 
@@ -171,14 +200,17 @@ export type ClassMechanics = {
   shown?: Shown
   added?: readonly Addition[]
   stronger?: readonly Stronger[]
+  crits?: readonly OwnCrit[]
   states?: readonly StateData[]
   groups?: readonly StateGroup[]
   gives?: readonly GiveData[]
+  costs?: readonly CostData[]
   versions?: readonly Version[]
   forms?: readonly FormData[]
   in_form?: readonly InForm[]
   to_form?: readonly ToForm[]
   shortens?: readonly Shortens[]
+  restarts?: readonly Restarts[]
   left_out?: readonly LeftOut[]
 }
 

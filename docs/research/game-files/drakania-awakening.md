@@ -18,7 +18,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | with ways into other skills | 51 |
 | starts | 148 |
 | pairs "start of A into B" with a way in | 3612 |
-| of them only with a condition that could not be judged | 884 |
+| of them only with a condition that could not be judged | 405 |
 
 ## Checks
 
@@ -32,7 +32,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | skills with damage | 43 in both; 8 only here, 18 only in ours |
 | hits against the tooltip | 34 same; 8 same, with a key held or pressed; 3 within the tooltip's max; 3 same, with every max used; 2 each tooltip line alone; 1 other hits than the tooltip's; 1 within the tooltip's max, by its summon |
 | the time rule against the lengths stored in the class's file | 4547 of 4551 directly, 4 more when counted in steps of 1/100 s; 87 with slow motion left out |
-| ways into a skill, on foot, with a condition that has no name | 27264 of 159808: kind 21 26888, word 216 324, word 75 52 |
+| ways into a skill, on foot, with a condition that has no name | 376 of 159808: word 216 324, word 75 52 |
 
 ## Differences
 
@@ -65,7 +65,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 7013 | Sundering Roar IV | damage only here | | one of two skills of this name; ours has only 7040 |
 | 7036 | Tectonic Slam | damage only here | | one of two skills of this name; ours has only 7009 |
 
-Conditions that could not be judged, by the pairs that need them: `kind21?(1,0,0)` 479; `WhatForm == 1` 266; `WhatForm == 0` 74; `not learned(7046)` 65.
+Conditions that could not be judged, by the pairs that need them: `WhatForm == 1` 266; `WhatForm == 0` 74; `not learned(7046)` 65.
 
 Leaps, taken to land on level ground: 6826 Flow: Brimbolt Wave, 6843 Absolute: Flow: Markthanan's Claws.
 
@@ -118,7 +118,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 6984 | Dragon's Assault | 15 | 4231% x2 | same | 330 |
 | 6985 | Eviscerating Wings | 15 | 1397% x1 | same, with every max used | 137 |
 | 6986 | Abyssal Dominion | 35 | 3060% x2 | same | 344 |
-| 6988 | Impale | 15 | 1987% x1, 7946% x1 | same, with a key held or pressed | 217, 191 |
+| 6988 | Impale | 15 | 1987% x1, 7946% x1 | same, with a key held or pressed | 205, 183 |
 | 6992 | Tip of the Scale IV | 6 | 3019% x2, 3019% x2, 3019% x2, 4529% x2, 4529% x2 | same, with a key held or pressed | 164, 235, 151, 187, 222, 167, 167 |
 | 6996 | Spiteful Soul IV | 6 | 6270% x1, 6270% x1, 5226% x2 | same, with every max used | 205, 156, 156, 205 |
 | 6999 | Savage Decree III | 5 | 3950% x2, 3950% x2, 5568% x2 | same, with a key held or pressed | 172, 160, 162, 193 |

@@ -17,7 +17,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | hits not explained | 0 |
 | with ways into other skills | 55 |
 | starts | 93 |
-| pairs "start of A into B" with a way in | 2169 |
+| pairs "start of A into B" with a way in | 2079 |
 | of them only with a condition that could not be judged | 52 |
 
 ## Checks
@@ -32,7 +32,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | skills with damage | 50 in both; 1 only here, 30 only in ours |
 | hits against the tooltip | 35 same; 8 same, with a key held or pressed; 3 within the tooltip's max; 3 same, line by line, over all its pieces; 2 each tooltip line alone; 2 same, with every max used; 1 same, line by line, over all its versions; 1 same, on one enemy |
 | the time rule against the lengths stored in the class's file | 4122 of 4126 directly, 4 more when counted in steps of 1/100 s; 56 with slow motion left out |
-| ways into a skill, on foot, with a condition that has no name | 30565 of 197102: kind 21 30107, word 216 456, word 246 2 |
+| ways into a skill, on foot, with a condition that has no name | 458 of 197102: word 216 456, word 246 2 |
 
 ## Differences
 

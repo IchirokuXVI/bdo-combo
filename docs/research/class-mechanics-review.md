@@ -5,7 +5,6 @@ A part of [class-mechanics.md](class-mechanics.md): every row of the pages whose
 
 | spec | what | what was looked at |
 |---|---|---|
-| Agent Awakening | 9906 Absolute: Last Words, row "Last Words (precancelled)": sheet 21 090%, ours 28 120% | the sheet counts every hit of the tooltip; the app counts more than that |
 | Agent Succession | 7967 Prime: Last Words IV, row "Last Words (precancelled)": sheet 32 760%, ours 43 680% | the sheet counts every hit of the tooltip; the app counts more than that |
 | Agent Succession | 9970 Sin, row "Sin (fastest)": sheet 23 186%, ours 20 350% | no whole number of the tooltip's hits gives the sheet's figure |
 | Archer Ascension | A, 3948 Righteous Smite: cannot follow Luthraghon's Call IV (exit); put a wait before it | ways into the skill in the action files; the player may press something in between |
@@ -188,14 +187,12 @@ A part of [class-mechanics.md](class-mechanics.md): every row of the pages whose
 | Striker Succession | 5352 Prime: Fist Fury IV: tooltip 13860, ours 4620 | lines of the tooltip that no attack we read does, or that come in another way of using it |
 | Striker Succession | 3047 Absolute: Sweeping Kick: tooltip 6396, ours 3198 | lines of the tooltip that no attack we read does, or that come in another way of using it |
 | Striker Succession | 3037 Absolute: Taebaek Kick: tooltip 12376, ours 6188 | lines of the tooltip that no attack we read does, or that come in another way of using it |
-| Tamer Awakening | 6123 Elvia: Dizzying Frenzy: tooltip 11845, ours 8817 | lines of the tooltip that no attack we read does, or that come in another way of using it |
 | Tamer Awakening | 2917 Absolute: Flurry of Kicks: tooltip 2391, ours 797 | lines of the tooltip that no attack we read does, or that come in another way of using it |
 | Tamer Awakening | 1926 Legendary Beast Dance IV: tooltip 52042, ours 17944 | lines of the tooltip that no attack we read does, or that come in another way of using it |
 | Tamer Awakening | 2555 Legendary Beast Dance: Echo: tooltip 32302, ours 16152 | the tooltip adds up lines that may not come in one use; not looked at further |
 | Tamer Awakening | 2932 Absolute: Lightning of Earth: tooltip 6435, ours 2957 | lines of the tooltip that no attack we read does, or that come in another way of using it |
 | Tamer Awakening | 2934 Absolute: Stretch Kick: tooltip 4077, ours 1383 | lines of the tooltip that no attack we read does, or that come in another way of using it |
 | Tamer Awakening | 2931 Absolute: Upward Claw: tooltip 5796, ours 2898 | the tooltip adds up lines that may not come in one use; not looked at further |
-| Tamer Succession | 6123 Elvia: Dizzying Frenzy: tooltip 11845, ours 8817 | lines of the tooltip that no attack we read does, or that come in another way of using it |
 | Tamer Succession | 2917 Absolute: Flurry of Kicks: tooltip 2391, ours 797 | lines of the tooltip that no attack we read does, or that come in another way of using it |
 | Tamer Succession | 2934 Absolute: Stretch Kick: tooltip 4077, ours 1383 | lines of the tooltip that no attack we read does, or that come in another way of using it |
 | Tamer Succession | 4494 Prime: Upward Claw IV: tooltip 19520, ours 13420 | the tooltip adds up lines that may not come in one use; not looked at further |

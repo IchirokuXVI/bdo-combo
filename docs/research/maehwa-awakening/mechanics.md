@@ -37,7 +37,7 @@ A and B are from the class sheet (S71); C is a second player, from a video older
 **C**: 2049 Oppression, 2064 Ice Fang, 6461 Flow: Frostflower, 2056 Frost Pillars III, 2057 Flow: Tip of an Iceberg, 2053 Petal Swirl IV, 2047 Moonrise IV, 2063 Petal Bloom III, 1545 Razorblade Corolla, 2746 Chaos: Crimson Gust, 4036 Decapitating Dragon.
 The player wrote keys; the numbers are ours, from the keys of `game-skills.json`. A held LMB (two skills) after S+F has no sure number and is left out.
 
-**Ours**, the best of the generator at 9 s, "Most damage", default Parameters: 2049 Oppression, 2064 Ice Fang, 2053 Petal Swirl IV, 6461 Flow: Frostflower, 2043 Tenacious Edge IV, 2746 Chaos: Crimson Gust, 4036 Decapitating Dragon, 1545 Razorblade Corolla, 6124 Elvia: Silent Blade's Light, 2047 Moonrise IV, 2056 Frost Pillars III, 2031 Chain: Moonrise, 2070 Flow: Cloud Stab, 2049 Oppression, 2064 Ice Fang, 2053 Petal Swirl IV, 2043 Tenacious Edge IV. 8.90 s, 857 490% damage, 96 393 %/s (the same steps scored again on 2026-12-27).
+**Ours**, the best of the generator at 9 s, "Most damage", default Parameters: 2049 Oppression, 2064 Ice Fang, 2053 Petal Swirl IV, 6461 Flow: Frostflower, 2043 Tenacious Edge IV, 2063 Petal Bloom III, 2057 Flow: Tip of an Iceberg, 2047 Moonrise IV, 2070 Flow: Cloud Stab, 2746 Chaos: Crimson Gust, 4036 Decapitating Dragon, 1545 Razorblade Corolla, 2031 Chain: Moonrise, 2070 Flow: Cloud Stab, 2049 Oppression, 2043 Tenacious Edge IV. 8.66 s, 869 413% damage, 100 409 %/s (made again on 2026-12-28, without Elvia skills, decision 0083).
 
 ## Differences
 
@@ -60,14 +60,14 @@ Skills whose largest use in the app is below the sum of their tooltip:
 | skill | tooltip, % | app at most, % | why |
 |---|---|---|---|
 | 3182 Absolute: Carver | 7 384 | 4 700 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 3231 Absolute: Charged Stub Arrow | 4 710 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
+| 3231 Absolute: Charged Stub Arrow | 4 710 | 4 710 | counted in full since 2026-12-28, only out of Stub Arrow |
 | 3184 Absolute: Divider | 6 552 | 2 502 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 3185 Absolute: Dragon Bite | 10 990 | 1 768 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 3186 Absolute: Dragon Claw | 7 152 | 3 852 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 2039 Kerispear Training V | 7 272 | 1 818 | `variant`: basic attacks |
 | 2063 Petal Bloom III | 55 632 | 36 492 | `our data`: the attacks of the charge were not read |
 | 3175 Absolute: Slice | 7 155 | 2 385 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
-| 1566 Ultimate: Nemesis Slash | 4 917 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
+| 1566 Ultimate: Nemesis Slash | 4 917 | 2 871 | counted since 2026-12-28: its 3 attacks of 957%, right after Nemesis Slash |
 | 3176 Absolute: Whirlwind Cut | 5 372 | 2 686 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 
 ## Second look, 2026-12-27

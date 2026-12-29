@@ -167,9 +167,9 @@ const comesOut =
   (skill: string) =>
     learned(skill) && !apart.get(skill)?.some((other) => combo.lastUse.has(other))
 
-/** The combo when the game lets its last skill come out there, else none. */
+/** The combo when the game lets its last skill come out there and it uses nothing up that must last, else none. */
 const sound = (search: Search, combo: Grown | undefined) =>
-  combo && (search.moves || combo.wait || combo.waited === 0) && search.grower.sound(combo, comesOut(search, combo))
+  combo && search.grower.leavesSpare(combo) && (search.moves || combo.wait || combo.waited === 0) && search.grower.sound(combo, comesOut(search, combo))
     ? combo
     : undefined
 
@@ -510,6 +510,11 @@ function loopRun(
     if (result.break || result.loopProblem || duration === undefined || dps === undefined) return undefined
     if (result.warnings.some((warning) => !own.has(warned(warning)))) return undefined
     if (Math.max(duration, firstPass?.duration ?? 0) > until + EPSILON) return undefined
+    // Its later passes start with less than the first.
+    const runsLow = result.steps.some(
+      ({ skill, built }, i) => i >= start.length && built && !by.grower.leavesSpare({ skill, up: built.up }),
+    )
+    if (runsLow) return undefined
     // The waits put in later take links away.
     const last = made.at(-1)?.hits
     const whole = by.grower.addAll(undefined, made)

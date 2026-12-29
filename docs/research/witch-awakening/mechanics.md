@@ -79,6 +79,8 @@ The combos of this page scored again with the app of 2026-12-27: A 9.77 s, 50 94
 
 Missing: how often a Keeper's own attacks come: 2206 with each Voltaic Pulse by the sheet, the others unknown.
 
+**Buffs, 2026-12-29** (`computed`): the magic damage reduction of 2166 and 2182 (-20) counts ([decision 0086](../../../specs/decisions/0086-magic-damage-reduction.md)). Combo A does 52 361 %/s, against 49 647 before, and B 54 140, against 50 224; C stays at 48 923. Best of the generator at 10 s: 62 064 %/s, against 60 299 before. [How it was found](../game-files/uncounted-buffs.md).
+
 ## Open questions
 
 - What the 6888% is that the sheet adds to Fissure Wave. (The 6408% of Voltaic Pulse is Tett's own attack, 2206.)

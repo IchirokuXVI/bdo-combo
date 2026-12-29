@@ -12,7 +12,7 @@ test('kept parameters with a zone that is gone keep the rest', () => {
   }
   const kept = { ...rest, monster: { zone: 'A zone the game removed' } }
   const storage = {
-    getItem: (key: string) => (key === 'bdo-combo:parameters' ? JSON.stringify(kept) : null),
+    getItem: (key: string) => (key === 'bdo-combo:parameters-2' ? JSON.stringify(kept) : null),
   } as Storage
   const read = parametersStore(() => storage).read()
   expect(read.monster).toBeUndefined()

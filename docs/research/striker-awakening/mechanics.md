@@ -12,12 +12,12 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | field | value |
 |---|---|
 | kind | `state` |
-| built by, how much | certain skill hits (2424 names no amount) |
+| built by, how much | each hit gives 1 to 4 fragments, by the game's files ([`game_files_shards.py`](../../../scripts/research/game_files_shards.py)); the amounts are in [class-mechanics.md](../../../specs/class-mechanics.md) |
 | most, and how long | 3 shards; the counter is 10 for a shard |
-| what it changes | with 2 or more: 2643 Fallout, 2582 Rampaging Predator, 2573 Skull Crusher do more (by 24%, 30% and 20% in the order 2573, 2582, 2643: measured, below). With 3: 3048 Roaring Tiger, 3045 Rock Smash, 2490 Savage Fang, 3047 Sweeping Kick, 3037 Taebaek Kick do more, and 2481 Crouching Wolf gives Attack Speed +20% for 20 s. Each of these also gives Critical Hit Rate +30% for 10 s (2546) |
-| used up or runs out | 1 for each use |
+| what it changes | with 2 or more: 2643 Fallout, 2582 Rampaging Predator, 2573 Skull Crusher do more (by 24%, 30% and 20% in the order 2573, 2582, 2643: measured, below). With 3: 3048 Roaring Tiger, 2490 Savage Fang, 3047 Sweeping Kick, 3037 Taebaek Kick do more, and 2481 Crouching Wolf gives Attack Speed +20% for 20 s. Each of these also gives Critical Hit Rate +30% for 10 s (2546) |
+| used up or runs out | 1 for each use, 3 by Prey Hunt. 3045 Rock Smash takes none, though its tooltip says 1 (tested by the owner in Succession, 2026-12-29) |
 | when it does not work | too few shards |
-| what the app does | counted as always there since 2026-12-28, on the own hits only: the Echo Spirit Effect gains nothing (measured by the owner) |
+| what the app does | counts them since 2026-12-29, on the own hits only: the Echo Spirit Effect gains nothing (measured by the owner) |
 | source of each value | tooltips of 2424, 2546, 2573, 2582, 2643, 2481; `sub resource(4,20,0)` and `(4,30,0)` in the ways in; the +30% from S124 |
 
 ### Prey Hunt
@@ -61,7 +61,7 @@ The player wrote the names. The first of three combos, for consoles. Battle Cry 
 **B**: 2565 Ultimate Crush IV, 6458 Autumn Blaze, 2481 Crouching Wolf, 2649 Savage Somersault, 2573 Skull Crusher IV, 2569 Infernal Destruction IV, 3040 Absolute: Wolf's Fang, 4042 Wolf's Explosive Fangs, 5372 Heart and Soul, 2582 Rampaging Predator III, 2650 Flow: Bite Off, 2648 Echo Spirit, 2579 Endless Explosion III, 2643 Fallout.
 The player wrote the names.
 
-**Ours**, the best of the generator at 16 s, "Most damage", default Parameters: 2649 Savage Somersault, 3041 Absolute: Somersault, 2569 Infernal Destruction IV, 3037 Absolute: Taebaek Kick, 2573 Skull Crusher IV, 3051 Absolute: Crimson Fang, 5372 Heart and Soul, 6126 Elvia: Predatory Instincts, 2579 Endless Explosion III, 2582 Rampaging Predator III, 2650 Flow: Bite Off, 2565 Ultimate Crush IV, 2643 Fallout, 6458 Autumn Blaze, 2576 Spiral Cannon III, 2644 Flow: Crosswind, 2649 Savage Somersault, 2573 Skull Crusher IV, 2579 Endless Explosion III, 2647 Battle Cry, 2582 Rampaging Predator III, 3041 Absolute: Somersault, 2569 Infernal Destruction IV, 3037 Absolute: Taebaek Kick, 3052 Absolute: Explosive Blow, 2549 Combo: Venom Fang, 2551 Combo: Hurricane. 15.31 s, 1 417 830% damage, 92 638 %/s (made again on 2026-12-28: the game does not allow the start or a step of the earlier one, decision 0079).
+**Ours**, the best of the generator at 16 s, "Most damage", default Parameters: 3041 Absolute: Somersault, 2569 Infernal Destruction IV, 3037 Absolute: Taebaek Kick, 2573 Skull Crusher IV, 3030 Absolute: Heavy Fist, 2576 Spiral Cannon III, 2644 Flow: Crosswind, 2649 Savage Somersault, 2579 Endless Explosion III, 2582 Rampaging Predator III, 2650 Flow: Bite Off, 2579 Endless Explosion III, 2565 Ultimate Crush IV, 2643 Fallout, 2560 Endless Fight, 2579 Endless Explosion III, 3041 Absolute: Somersault, 2569 Infernal Destruction IV, 3037 Absolute: Taebaek Kick, 2573 Skull Crusher IV, 3051 Absolute: Crimson Fang, 5372 Heart and Soul, 6458 Autumn Blaze, 2576 Spiral Cannon III, 2644 Flow: Crosswind, 2649 Savage Somersault, 2582 Rampaging Predator III, 2579 Endless Explosion III, 2645 Ferocious Assault. 15.52 s, 1 505 379% damage, 97 025 %/s (made again on 2026-12-28, without Elvia skills, decision 0083).
 
 ## Differences
 
@@ -84,7 +84,7 @@ Skills whose largest use in the app is below the sum of their tooltip:
 | 3049 Absolute: Fist Fury | 7 440 | 4 960 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 5372 Heart and Soul | 33 296 | 19 584 | `charge`: the tooltip lists the damage before and after a full charge; one use has one of them |
 | 3030 Absolute: Heavy Fist | 6 680 | 1 670 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
-| 3042 Absolute: Massive Suppression | 4 215 | 0 | `our data`: no attack was read |
+| 3042 Absolute: Massive Suppression | 4 215 | 0 | `mechanic`: a grab. Its damage comes only on a caught enemy, and a monster is never caught (the owner, 2026-12-28; decision 0082) |
 | 3039 Absolute: Rage Hammer | 13 464 | 6 120 | `mechanic`: one line is for Prey Hunt |
 | 2576 Spiral Cannon III | 15 946 | 10 146 | `not known`: the tooltip adds up lines that may not come in one use; not looked at further |
 | 3047 Absolute: Sweeping Kick | 6 396 | 3 198 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
@@ -92,7 +92,6 @@ Skills whose largest use in the app is below the sum of their tooltip:
 | 3032 Absolute: Triple Flying Kick | 3 655 | 1 783 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 | 4042 Wolf's Explosive Fangs | 31 140 | 14 284 | `mechanic`: two lines are for Prey Hunt |
 | 3040 Absolute: Wolf's Fang | 21 832 | 11 070 | `mechanic`: one line is for Prey Hunt |
-| 3050 Absolute: Wolf's Hunger | 7 860 | 0 | `our data`: no attack was read |
 
 ## Second look, 2026-12-27
 
@@ -133,6 +132,8 @@ players, not tested by us.
 **D**, YuskeCodex, S236, 2026-12-20, keys: S + LMB, Shift + LMB, Shift + F, S + F, F, S + RMB, W + F, F, Shift + RMB, SPACE, S + LMB + RMB, LMB, S + F.
 
 **In the app**: the shard and Prey Hunt versions count since 2026-12-28, and 2579 can be used on cooldown for 60%. 2481 has no start in our data, so the generator has no Crouching Wolf that becomes 2482 by itself. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+
+**Buffs, 2026-12-29** (`computed`): 2573, 2582 and 2643 set off Bloody Fang (Critical Hit Rate +30% for 10 s), 2482 gives Attack Speed +20% for 20 s, and 2514 and 2553 the monster DP of their base skills. Combo A does 40 340 %/s, against 39 317 before, and B 48 741, against 47 862. Best of the generator at 10 s: 112 495 %/s, against 94 438 before. The shards are counted since the same day, by the fragments of each hit ([class-mechanics.md](../../../specs/class-mechanics.md)): the best is then 105 776, and A, B, C and E stay as they were with the first count, when E went from 41 814 to 40 848. [How it was found](../game-files/uncounted-buffs.md).
 
 How much a shard adds is measured (below).
 

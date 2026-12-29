@@ -421,6 +421,10 @@ export function breakText(broken: ComboBreak, nameOf: (code: string) => string):
       return `${name}: ready in ${(broken.ready ?? 0).toFixed(1)} s`
     case 'form':
       return `${name} needs ${broken.form ?? ''}`
+    case 'empty':
+      return broken.needed === undefined
+        ? `${broken.state ?? ''} runs out at ${name}`
+        : `${name} needs ${broken.needed} ${broken.state ?? ''}${broken.needed > 1 ? 's' : ''}`
   }
 }
 

@@ -32,7 +32,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | skills with damage | 44 in both; 1 only here, 18 only in ours |
 | hits against the tooltip | 23 same; 12 same, with a key held or pressed; 4 same, line by line; 4 same, with every max used; 1 within the tooltip's max, on one enemy; 1 other hits than the tooltip's, on one enemy; 1 same, line by line, over all its pieces; 1 within the tooltip's max, over all its pieces, on one enemy; 1 same, line by line, on one enemy |
 | the time rule against the lengths stored in the class's file | 4266 of 4270 directly, 4 more when counted in steps of 1/100 s; 40 with slow motion left out |
-| ways into a skill, on foot, with a condition that has no name | 5534 of 141038: kind 21 4031, word 216 1501, word 246 2 |
+| ways into a skill, on foot, with a condition that has no name | 1503 of 141038: word 216 1501, word 246 2 |
 
 ## Differences
 
@@ -95,7 +95,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 1860 | Wailing Wind IV | 7 | 6100% x2 | same | 149, 130, 128, 151 |
 | 1861 | Flow: Tempest | 7 | 6824% x4 | same | 170 |
 | 1871 | Kamasylven Sword Training V | 0 | 871% x1, 871% x1, 871% x1, 871% x1, 871% x1, 871% x1 | same, with a key held or pressed | 127, 247 |
-| 1872 | Spirit's Shackles | 15 | 1024% x2 | same, with a key held or pressed | 29 |
+| 1872 | Spirit's Shackles | 15 | 1024% x2 | same, with a key held or pressed | 47 |
 | 1878 | Cold Blade IV | 5 | 3315% x2 | same, with a key held or pressed | 107, 147 |
 | 1882 | Elven Rage IV | 7 | 5382% x3 | same | 96 |
 | 1885 | Breezy Blade III | 4 | 3248% x2 | same | 172 |

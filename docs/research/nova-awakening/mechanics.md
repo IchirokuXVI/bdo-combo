@@ -76,7 +76,7 @@ Skills whose largest use in the app is below the sum of their tooltip:
 
 | skill | tooltip, % | app at most, % | why |
 |---|---|---|---|
-| 5877 Absolute: Punishing Trap | 3 144 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
+| 5877 Absolute: Punishing Trap | 3 144 | 0 | `mechanic`: a grab. Its damage comes only on a caught enemy, and a monster is never caught (the owner, 2026-12-28; decision 0082) |
 | 5886 Royal Fencing: Attack V | 12 945 | 2 589 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 | 5901 Royal Fencing: Remise III | 24 508 | 12 254 | `not known`: the tooltip adds up lines that may not come in one use; not looked at further |
 | 5764 Absolute: Vengeful Star | 13 601 | 5 292 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
@@ -115,6 +115,8 @@ players, not tested by us.
 | 5901 Remise plain has a second set of attacks: 24 508% where the app has 12 254% | files; sheet | [class-data-figures.md](../class-data-figures.md) |
 
 **In the app**: since 2026-12-28 no combo mixes Accel and plain versions. The best of the generator at 10 s is all in Accel, as those of the players: 98 858 %/s, against 98 580 for the one before, which mixed them. The search keeps only its best combos at each step, so leaving some out can also lead it to a better one (`computed`). Lunge can be used on cooldown, for 40%: the best loop of 14 s at most gives 100 779 %/s against 100 229, and no combo of 10 s gains (`computed`). The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+
+**Buffs, 2026-12-29** (`computed`): 5910 gives the monster DP -20 of 5904. The best of the generator at 10 s stays as it was. [How it was found](../game-files/uncounted-buffs.md).
 
 Still missing: nothing that keeps it from being built.
 

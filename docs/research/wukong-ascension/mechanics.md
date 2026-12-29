@@ -15,9 +15,9 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | built by, how much | Do energy, filled by hits (9604), by Drain: Tusita's Gourd (25% an attack) and by 9618 Unleashed: Tusita's Gourd on C (10% a hit, 8 hits at most). The owner: C gives 50% or more while already in the state; outside it two uses of C fill it, three if some of the hits miss. 9605 (30 s) asks for 40 of the counter. 9659 Fighting Buddha: Incomplete (300 s) enters without it |
 | most, and how long | the buff lasts until the Do energy is used up: from full, 20 skills or more (the owner's estimate). With a C now and then it is easy to keep on all the time (the owner) |
 | what it changes | 11 skills get an empowered version with its own damage (9544 Crush to Bits! 8334% x2 becomes 9626 with 9667% x2; 9608 Tormenting Spike 10 551% x2 becomes 13 190% x2 and 3087% x4), All AP +22 for 10 s on their hits |
-| used up or runs out | an empowered skill uses 2.5% of the Do energy (tooltips of 9603, 9627 and 9647; the others were not read), so about 40 skills from full (`computed`: 100 / 2.5); the way in asks for at least 1 |
+| used up or runs out | an empowered skill uses 2.5% of the Do energy (tooltips of all 14, read 2026-12-28), so about 40 skills from full (`computed`: 100 / 2.5); the way in asks for at least 1 |
 | when it does not work | no Do energy left; 9605 also waits while the buff of 9659 is on |
-| what the app does | counted since 2026-12-27: a start out of another skill has the empowered numbers. Fighting Buddha is taken as always on |
+| what the app does | since 2026-12-28 always on, for every start of every skill, with the AP +22; the Do energy is counted ([decision 0085](../../../specs/decisions/0085-a-state-that-may-never-run-out.md)). Until then only a start from standing had the empowered numbers, not one out of another skill |
 | source of each value | tooltips of 9603, 9604, 9605, 9618, 9627, 9647, 9659; the owner, from the game, 2026-12-26; buff 12889; `sub resource(4,40,0)` and `(4,1,0)` in the ways in |
 
 ### Final version of a skill
@@ -99,7 +99,7 @@ Skills whose largest use in the app is below the sum of their tooltip:
 | skill | tooltip, % | app at most, % | why |
 |---|---|---|---|
 | 9578 Gotcha II | 8 806 | 0 | `our data`: no attack was read |
-| 9579 Gotcha Now! | 12 366 | 0 | `our data`: no attack was read |
+| 9579 Gotcha Now! | 12 366 | 0 | `mechanic`: a grab. Its damage comes only on a caught enemy, and a monster is never caught (the owner, 2026-12-28; decision 0082) |
 | 9564 Tusita's Gourd III | 15 400 | 11 000 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 | 9618 Unleashed: Tusita's Gourd | 29 344 | 18 340 | `mechanic`: the last hits come only when comboed |
 
@@ -137,12 +137,14 @@ players, not tested by us.
 
 **E**, S265, 10 to 12 s: the same with RMB held after the first LMB, Shift + LMB held, and Shift + F at the end.
 
-**In the app**: since 2026-12-28 a combo has final versions only, and the gourd has 3 hits out of another skill, 5 from standing. The best of the generator at 10 s gives 93 232 %/s against 93 429 with the mix (`computed`). The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+**In the app**: since 2026-12-28 a combo has final versions only, and the gourd has 3 hits out of another skill, 5 from standing. The best of the generator at 10 s gives 93 232 %/s against 93 429 with the mix (`computed`). With Fighting Buddha always on (2026-12-28) the best of the generator at 15 s gives 98 699 %/s, and the best loop 105 610 %/s in 10.45 s, with one gourd in it (`computed`). The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+
+**Buffs, 2026-12-29** (`computed`): 9647 Heaven's Pivot gives the All AP +22 of Fighting Buddha: in the files its hits do, as those of the other 13. The best of the generator at 10 s stays as it was. [How it was found](../game-files/uncounted-buffs.md).
 
 Still missing: nothing that keeps it from being built.
 
 ## Open questions
 
-- How much Do energy a hit of a skill other than the gourd gives, and whether every empowered skill uses 2.5%.
+- How much Do energy a hit of a skill other than the gourd gives.
 - Which final versions exclude each other.
 - D is written for the plain skills; the video was not watched.

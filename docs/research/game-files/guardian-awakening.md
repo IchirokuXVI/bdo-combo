@@ -18,7 +18,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | with ways into other skills | 50 |
 | starts | 105 |
 | pairs "start of A into B" with a way in | 2624 |
-| of them only with a condition that could not be judged | 421 |
+| of them only with a condition that could not be judged | 123 |
 
 ## Checks
 
@@ -30,9 +30,9 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 682 the same; 1 only in the game, 1 only in ours |
 | key lines | 222 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 47 in both; 1 only here, 20 only in ours |
-| hits against the tooltip | 29 same; 14 same, with a key held or pressed; 3 same, with every max used; 2 each tooltip line alone; 1 same, line by line; 1 other hits than the tooltip's; 1 within the tooltip's max, by its summon |
+| hits against the tooltip | 30 same; 13 same, with a key held or pressed; 3 same, with every max used; 2 each tooltip line alone; 1 same, line by line; 1 other hits than the tooltip's; 1 within the tooltip's max, by its summon |
 | the time rule against the lengths stored in the class's file | 4105 of 4109 directly, 4 more when counted in steps of 1/100 s; 85 with slow motion left out |
-| ways into a skill, on foot, with a condition that has no name | 22307 of 154360: kind 21 21819, word 216 488 |
+| ways into a skill, on foot, with a condition that has no name | 488 of 154360: word 216 488 |
 
 ## Differences
 
@@ -62,7 +62,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 
 Left out of the table: 1 lines that differ by an "x" the website dropped.
 
-Conditions that could not be judged, by the pairs that need them: `kind21?(1,0,0)` 298; `not learned(5124)` 54; `buff(59493,0,0)` 44; `loop count(4,1,0)` 22; `kind21?(1,0,0) and loop count(4,1,0)` 2; `buff(59493,0,0) and loop count(4,1,0)` 1.
+Conditions that could not be judged, by the pairs that need them: `not learned(5124)` 54; `buff(59493,0,0)` 44; `loop count(4,1,0)` 24; `buff(59493,0,0) and loop count(4,1,0)` 1.
 
 Leaps, taken to land on level ground: 5059 Absolute: Omua's Objurgation, 6115 Sturdy Smite.
 
@@ -93,7 +93,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 5044 | Absolute: Fervor | 5 | 1464% x1, 1464% x1, 1464% x1, 1464% x2 | same, with a key held or pressed | 98 |
 | 5050 | Absolute: Avalanche Strike | 9 | 1662% x2, 1454% x4 | same, line by line | 168, 185, 153 |
 | 5059 | Absolute: Omua's Objurgation | 7 | 4524% x2 | same | 192, 274, 180, 274, 176, 156, 179 |
-| 5062 | Absolute: Chokeslam | 15 | 490% x2 | same, with a key held or pressed | 121 |
+| 5062 | Absolute: Chokeslam | 15 | 490% x2 | same, with a key held or pressed | 99 |
 | 5063 | Flow: Black Blood Eruption | 9 | 2470% x3 | same | 207 |
 | 5067 | Absolute: Claw Reveal | 4 | 942% x2 | same | 138, 262, 154, 254 |
 | 5072 | Absolute: Mountain Slam | 13 | 2178% x3 | same | 255, 240 |
@@ -122,7 +122,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 5173 | Awakening: Juggernaut | 7 | 2754% x1 | same, with a key held or pressed | 109 |
 | 5174 | Flow: Suppress | 0 | 9609% x2 | same | 249 |
 | 5177 | Dragon's Maw III | 10 | 14056% x2 | same | 203, 184, 199, 160 |
-| 5178 | Neck Impaler | 15 | 597% x2 | same, with a key held or pressed | 140, 139, 140, 140 |
+| 5178 | Neck Impaler | 15 | 597% x2 | same | 134, 133, 134, 134 |
 | 5179 | Fireborne Rupture | 4 | 6370% x2 | same | 210, 177, 189, 189 |
 | 5180 | Scalding Thorn | 5 | 4599% x2 | same | 199, 191, 191, 199 |
 | 5181 | Infernal Nemesis | 18 | 3308% x2 | same | 560, 566, 488 |

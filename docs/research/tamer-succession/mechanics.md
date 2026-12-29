@@ -49,7 +49,7 @@ Skills whose largest use in the app is below the sum of their tooltip:
 | skill | tooltip, % | app at most, % | why |
 |---|---|---|---|
 | 2914 Absolute: Leaf Slash | 11 312 | 1 616 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
-| 2920 Absolute: Soaring Kick | 2 692 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
+| 2920 Absolute: Soaring Kick | 2 692 | 0 | `mechanic`: a grab. Its damage comes only on a caught enemy, and a monster is never caught (the owner, 2026-12-28; decision 0082) |
 
 ## Second look, 2026-12-27
 
@@ -89,6 +89,8 @@ players, not tested by us.
 **In the app**: right, but for Heuklang: 4 to 5% too little. Jolt Wave can be used on cooldown, for 55%: the best loop of 14 s at most gives 92 073 %/s against 91 933, and no combo of 10 s gains (`computed`). The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
 
 Still missing: nothing that keeps it from being built.
+
+**Buffs, 2026-12-29** (`computed`): the Magic AP +22 that hits of 2923 set off (361) counts ([decision 0087](../../../specs/decisions/0087-ap-and-monster-dp-of-passives.md)). The player combos stay as they were. Best of the generator at 10 s: 90 894 %/s, against 90 098 before. [How it was found](../game-files/uncounted-buffs.md).
 
 ## Open questions
 

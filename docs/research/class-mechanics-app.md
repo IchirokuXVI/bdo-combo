@@ -51,7 +51,7 @@ a skill because of a state ([decision 0081](../../specs/decisions/0081-what-a-cl
 | Sorceress Succession | Shards that make a skill stronger | yes, since 2026-12-28, but for 4603 | N2, N3 only for an exact count | x1.4 on four skills (S71), and a normal rotation never runs out |
 |  | Second attacks of 4579, 4593, 4582 | 4582, since 2026-12-28 | the fifth hit of 4593 and the second attack of 4579 are not read | 29 516, 48 840 and 40 176% |
 |  | Entering a skill at its last hit | yes | nothing | Turn-back Slash after Shadow Ignition or Crow Flare, Claws after Midnight Stinger, as in combo D: the files give the start |
-| Mystic Awakening | Shards: 2802, 2790 and 2786 | yes, since 2026-12-28 | nothing | always there in a normal rotation |
+| Mystic Awakening | Shards: 2802, 2790 and 2786 | yes, counted since 2026-12-29 | nothing | the fragments of each hit, from the game's files |
 |  | Crouching Wolf needs 3 shards for its speed buff | no | N2, N3, or count it as always so | 30 s, once in each pass (S232, S255, S256) |
 |  | Four skills stronger with 3 shards | no | N2 | amount not known; not in any combo read |
 | Deadeye | Two ammunitions | yes, since 2026-12-28 | nothing | each skill's two lines (S71, S231) |
@@ -63,27 +63,27 @@ a skill because of a state ([decision 0081](../../specs/decisions/0081-what-a-cl
 | Nova Succession | Guards and Axian attack with her | yes, since 2026-12-28 | a test: the tooltip and S71 give other numbers of hits | always out |
 | Sorceress Awakening | Shards for one more charge or spin | partly | the stronger line in the data; N2, N3 only for an exact count | 49 861% for 1796, 38 262% for 1804 |
 |  | Ghosts of Blade of Darkness | partly | their real number of hits | a tenth of the tooltip by the sheet: about 5100% |
-| Striker Awakening | Shards make three skills stronger | yes, since 2026-12-28 | nothing | Skull Crusher x1.24, Rampaging Predator x1.30, Fallout x1.20, measured by the owner (2026-12-28) |
+| Striker Awakening | Shards make three skills stronger | yes, counted since 2026-12-29 | nothing: the fill is by the game's files | Skull Crusher x1.24, Rampaging Predator x1.30, Fallout x1.20, measured by the owner (2026-12-28) |
 |  | Prey Hunt | yes, since 2026-12-28 | nothing | the stronger version of four skills (files) |
 |  | Echo Spirit's extra hits | partly | N7 | hits known, its time not (question 34) |
 | Maegu Awakening | Spiritforging: another version after some skills | yes, since 2026-12-28 | nothing | factors of 5 skills (S71) |
 |  | Three skills on cooldown | yes, since 2026-12-28 | nothing | 50% (S71) |
 |  | Fleche after Torrent or Hazy Path | no | a third of the damage for that pair | S71; a fault that may be put right |
-| Striker Succession | Roaring Tiger and Savage Fang with shards | yes, since 2026-12-28 | nothing | Roaring Tiger x1.211 on all 3 hits, measured by the owner (2026-12-28); Savage Fang x1.3 on the first attacks (S71) |
+| Striker Succession | Roaring Tiger and Savage Fang with shards | yes, counted since 2026-12-29 | nothing: the fill is by the game's files | Roaring Tiger x1.211 on all 3 hits, measured by the owner (2026-12-28); Savage Fang x1.3 on the first attacks (S71) |
 |  | Prey Hunt | yes, since 2026-12-28 | nothing | counted for two of three skills already |
-| Wukong | Fighting Buddha | partly | N7, counted as always on | the versions are known; 12 empowered skills use what one C in a combo gives back |
+| Wukong | Fighting Buddha | yes, since 2026-12-28 | nothing | always on; a combo may not use up the Do energy; 12 empowered skills use what one C in a combo gives back |
 |  | Final version in place of rank III | yes, since 2026-12-28 | nothing | 15 skills with the same keys (tooltips) |
 |  | The gourd out of another skill | yes | nothing: it has a start of its own | 3 hits, not 5 |
 | Drakania Succession | Ions | yes, since 2026-12-28 | nothing | who gives and who takes (tooltips, S71); only on hit (S260) |
 |  | Two waves or one | no | N7, by the counter | S260 |
-| Mystic Succession | Shards: a spender is strong only when they are full | yes, since 2026-12-28 | nothing | both lines of each spender |
+| Mystic Succession | Shards: a spender is strong only when they are full | yes, since 2026-12-28; the fragments of each hit since 2026-12-29 | nothing | both lines of each spender, and what each hit gives, alone and in a row |
 |  | Entering a skill at its last hits | yes | nothing | Fist Fury after Roaring Tiger, as in combo D: the files give the start |
 | Maehwa Succession | Red Blade | yes, since 2026-12-28 | nothing | damage (S71) of the five skills; times in the files |
 |  | Four skills on cooldown | yes, since 2026-12-28 | nothing | 30 to 47% (S71) |
 | Corsair Awakening | Helpers that attack once | yes, since 2026-12-28 | nothing | 3924 or 5264% (tooltips, S71) |
 |  | Cannoneer Duo | yes, since 2026-12-28 | nothing | 22 152% in about 25 s for one call |
 |  | Secret weapon, one kind at a time | no | N7, or an average | S267 |
-|  | Pirate's Life on cooldown, also in Succession | yes, since 2026-12-28 | nothing | 30% (S71) |
+|  | Pirate's Life on cooldown (Awakening only, decision 0088) | yes, since 2026-12-28 | nothing | 30% (S71) |
 | Tamer Awakening | The beast's resonance | yes | nothing | always the Dragon |
 |  | Heuklang attacks with her | yes, since 2026-12-28 | nothing: every hit of the tooltip counts | about 2.5% of a combo |
 |  | Echo twice | no | a test: the 32 302% are the lines of two beasts, not two uses | the files have no second use of it that is not one on cooldown |
@@ -112,7 +112,7 @@ The size is our own estimate from the figures on each class's page (`computed`),
 | N7 | another version of a skill in a state | Striker A, Striker S, Wukong, Drakania S, Maehwa S, Corsair A | both versions. For Striker S, Wukong and Maehwa S the state can count as always on: then it is only data | nothing |
 | N4 | a use on cooldown | Built: Ninja S, Musa S, Agent S, Sage A, Shai, Ranger A, Maehwa S, Maegu A, Nova A, Tamer S, both Corsairs | shares of 30 to 100% from sheets, those of Musa from the owner; see [use-on-cooldown.md](damage/use-on-cooldown.md) | the client's files have no share |
 | N1, N2 | something with a time on the ground or on the enemy, that a later skill uses | Corsair A. Built: Musa S, Dosa A, and Woosa S but for its storm clouds | what gives it, how long it stays, what it does | the size of a cloud's hit (question 42), a second call of the cannoneers (question 46) |
-| N3 | a counter that skills fill and use | Drakania S, Mystic S | who gives and who takes | how much each filler gives for Mystic S (question 48) |
+| N3 | a counter that skills fill and use | Drakania S, Mystic S | who gives and who takes | nothing |
 | N8 | forms with their own skills | built: Drakania A, Nova A, Seraph, Deadeye | everything | |
 | N10 | a version picked before the fight | Agent S, Wukong | everything | |
 | N5 | extra hits by themselves | Corsair A. Built: Musa S | everything | |

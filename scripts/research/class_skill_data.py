@@ -25,6 +25,10 @@ Succession file leaves out Awakening skills; an Awakening file leaves out
 `Prime:` and `Succession:` skills; a class with one spec gets them all.
 The lower ranks are named in `ranks`, so a number a character file holds
 can be found.
+A skill with a "Succession: ..." version the game shows in its place (its
+`versions` in skill-versions.json) has, in a Succession file, the tooltip of
+that version under its own number and name (decision 0089). The version's
+number is among its `ranks` there.
 
 Run, from any folder (standard library only):
     python -B scripts/research/class_skill_data.py --only Ninja,Kunoichi
@@ -57,7 +61,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from codex_skill_lists import kept_as  # noqa: E402
-from skill_classes import DEFAULT_LISTS, DEFAULT_OUT as SKILL_CLASSES, ROOT, classes_md  # noqa: E402
+from skill_classes import DEFAULT_LISTS, DEFAULT_OUT as SKILL_CLASSES, ROOT, SKILL_VERSIONS, classes_md  # noqa: E402
 
 RESEARCH = os.path.join(ROOT, 'docs', 'research')
 ICONS = os.path.join(RESEARCH, 'ui-layout', 'icons', 'skills')
@@ -255,10 +259,20 @@ def icon_of(skill, tips, lists):
     return None, None
 
 
+def forms_of(table, cls):
+    """{skill: its Succession version} of a class, for those the game shows in its place."""
+    with open(SKILL_VERSIONS, encoding='utf-8') as fh:
+        versions = json.load(fh)['versions']
+    mine = {s['no'] for s in table['skills'] if cls in s['classes']}
+    return {v['of']: int(no) for no, v in versions.items() if int(no) in mine and 'gone' not in v}
+
+
 def build_class(cls, specs, table, tips, lists, date, partial):
     """{spec: file data}, the icons used {stem: source path}, pages not kept."""
     tops, ranks = class_rows(table, cls)
-    missing = [s['no'] for s in tops if s['no'] not in tips]
+    forms = forms_of(table, cls)
+    succession = {s['no'] for s in table['skills'] if s.get('spec') == 'Succession'}
+    missing = [no for s in tops for no in (s['no'], forms.get(s['no'])) if no and no not in tips]
     if missing and not partial:
         return None, {}, missing
     files, icons = {}, {}
@@ -267,15 +281,17 @@ def build_class(cls, specs, table, tips, lists, date, partial):
         for s in tops:
             if not in_spec(s, spec, specs):
                 continue
-            tip = tips.get(s['no'])
+            shown = forms.get(s['no'], s['no']) if spec == 'Succession' else s['no']
+            tip = tips.get(shown)
             if not tip:
                 no_page.append(s['no'])
                 continue
-            stem, source = icon_of(s, tips, lists)
+            stem, source = icon_of({'no': shown, 'base': [s['no']] + s.get('base', [])}, tips, lists)
             if stem and icons.setdefault(stem, source) != source:
                 sys.exit('two icons named %s' % stem)
-            skills[str(s['no'])] = entry_of(tip, sorted(ranks.get(s['no'], [])), stem)
-            dates.append(date(s['no']))
+            lower = [n for n in sorted(ranks.get(s['no'], [])) if spec == 'Succession' or n not in succession]
+            skills[str(s['no'])] = entry_of(dict(tip, name=tips[s['no']]['name']) if shown != s['no'] else tip, lower, stem)
+            dates.append(date(shown))
         checked = max(dates) if dates else None
         data = {'checked': checked, 'region': REGION, 'patch': 'live as of %s' % checked,
                 'source': SOURCE, 'class': cls, 'spec': spec}

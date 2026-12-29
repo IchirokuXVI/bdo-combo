@@ -55,9 +55,9 @@ Skills whose largest use in the app is below the sum of their tooltip:
 |---|---|---|---|
 | 2739 Feral Rage | 7 825 | 5 069 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 6465 Giant Leap | 7 000 | 4 200 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 2901 Absolute: Rock Smash | 4 062 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
-| 1847 Rooting | 3 686 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
-| 2891 Absolute: Smack Down | 341 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
+| 2901 Absolute: Rock Smash | 4 062 | 1 751 | `mechanic`: a grab, which never catches a monster (the owner, 2026-12-28). The attack it makes when nobody is caught counts (decision 0082) |
+| 1847 Rooting | 3 686 | 1 843 | `mechanic`: a grab, which never catches a monster (the owner, 2026-12-28). The attack it makes when nobody is caught counts (decision 0082) |
+| 2891 Absolute: Smack Down | 341 | 341 | `mechanic`: a grab, which never catches a monster (the owner, 2026-12-28). The attack it makes when nobody is caught counts (decision 0082) |
 | 1845 Titan Step | 5 996 | 3 426 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 
 ## Second look, 2026-12-27
@@ -76,6 +76,8 @@ For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game
 The combos of this page scored again with the app of 2026-12-27: A 12.83 s, 52 306 %/s (2 breaks); B 7.53 s, 70 303 %/s; Ours 11.67 s, 86 369 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
 
 Missing: nothing. Combo A has two steps that the app does not let follow (1849 after 1829, 1848 after 2739).
+
+**Buffs, 2026-12-29** (`computed`): the monster DP -20 that hits of 2895 set off (329) counts ([decision 0087](../../../specs/decisions/0087-ap-and-monster-dp-of-passives.md)). No combo of this page changes, nor the best of the generator, 103 090 %/s at 10 s. [How it was found](../game-files/uncounted-buffs.md).
 
 ## Open questions
 

@@ -53,7 +53,7 @@ Skills whose largest use in the app is below the sum of their tooltip:
 |---|---|---|---|
 | 4069 Prime: Counter | 21 372 | 10 686 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 | 2831 Absolute: Slash | 6 096 | 4 556 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 4070 Prime: Take Down | 3 676 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
+| 4070 Prime: Take Down | 3 676 | 0 | `mechanic`: a grab. Its damage comes only on a caught enemy, and a monster is never caught (the owner, 2026-12-28; decision 0082) |
 
 ## Second look, 2026-12-27
 
@@ -69,6 +69,8 @@ For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game
 The combos of this page scored again with the app of 2026-12-27: A 9.92 s, 59 002 %/s; B 4.77 s, 68 696 %/s; Ours 8.80 s, 88 022 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
 
 Missing: nothing.
+
+**Buffs, 2026-12-29** (`computed`): 1330 gives the Critical Hit Rate +100% for 3 s of 4064. The best of the generator at 10 s stays as it was. [How it was found](../game-files/uncounted-buffs.md).
 
 ## Open questions
 

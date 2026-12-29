@@ -66,7 +66,7 @@ Skills whose largest use in the app is below the sum of their tooltip:
 | 2914 Absolute: Leaf Slash | 11 312 | 1 616 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 | 1926 Legendary Beast Dance IV | 52 042 | 17 944 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 2555 Legendary Beast Dance: Echo | 32 302 | 16 152 | `not known`: the tooltip adds up lines that may not come in one use; not looked at further |
-| 2920 Absolute: Soaring Kick | 2 692 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
+| 2920 Absolute: Soaring Kick | 2 692 | 0 | `mechanic`: a grab. Its damage comes only on a caught enemy, and a monster is never caught (the owner, 2026-12-28; decision 0082) |
 | 2931 Absolute: Upward Claw | 5 796 | 2 898 | `not known`: the tooltip adds up lines that may not come in one use; not looked at further |
 
 ## Second look, 2026-12-27
@@ -101,6 +101,8 @@ players, not tested by us.
 | A Korean guide of 2026-11-15 has no speech and no written combo | nothing found | video b9Fq4N_Zo64 |
 
 **In the app**: right, but for the second attacks. Heuklang's hits count since 2026-12-28. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+
+**Buffs, 2026-12-29** (`computed`): 1937 gives the monster DP -25 of 1916. The best of the generator at 10 s stays as it was. [How it was found](../game-files/uncounted-buffs.md).
 
 Still missing: how big one of Heuklang's hits is here. In Succession players count 4 to 5% of a combo.
 

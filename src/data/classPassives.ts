@@ -25,6 +25,10 @@ export type ClassPassive = {
   levels?: readonly PassiveLevel[]
   /** Skill number → how many levels a use climbs (1 with no `levels`). */
   by?: Readonly<Record<string, number>>
+  /** Only a use that uses up some of this state sets it off (`states` of class-mechanics.json). */
+  spends?: string
+  /** It is up, at its highest level, when a combo begins. */
+  start?: boolean
   /** `false`: no figure counts it; `note` says why. */
   counted?: boolean
   when?: string
@@ -52,6 +56,10 @@ export type TimedPassive = {
   name: string
   /** Skill → how many levels a use of it climbs. */
   by: Readonly<Record<string, number>>
+  /** Only a use that uses up some of this state sets it off. */
+  spends?: string
+  /** It is up when a combo begins. */
+  start?: boolean
   /** Lowest first. One level for a passive that does not stack. */
   levels: readonly PassiveLevel[]
 }
@@ -108,6 +116,8 @@ export function countedPassives(
         code: PASSIVE + passive.skill,
         name: passive.name,
         by: passive.by,
+        ...(passive.spends !== undefined && { spends: passive.spends }),
+        ...(passive.start && { start: true }),
         levels: levels.map(({ gives, seconds }) => ({ gives: withOneSpeed(gives), seconds })),
       })
     }

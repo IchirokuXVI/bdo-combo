@@ -11,13 +11,13 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 
 | | |
 |---|---|
-| active skills | 67 |
-| with damage | 40 |
-| hits explained | 39 |
+| active skills | 59 |
+| with damage | 38 |
+| hits explained | 37 |
 | hits not explained | 1 |
-| with ways into other skills | 40 |
-| starts | 71 |
-| pairs "start of A into B" with a way in | 2322 |
+| with ways into other skills | 38 |
+| starts | 69 |
+| pairs "start of A into B" with a way in | 2192 |
 | of them only with a condition that could not be judged | 62 |
 
 ## Checks
@@ -25,14 +25,14 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | check | result |
 |---|---|
 | skills and ranks in the class's windows, against [`skill-classes.json`](../skill-classes.json) | 265 the same class, 0 another class, 45 not in ours |
-| names, against [`skill-tooltips.json`](../witch-succession/skill-tooltips.json) (S04, 2026-12-21) | 108 of 108 |
-| cooldowns | 108 of 108 |
-| tooltip lines | 670 the same; 1 only in the game, 4 only in ours |
-| key lines | 272 the same; 0 only in the game, 0 only in ours |
-| skills with damage | 38 in both; 2 only here, 36 only in ours |
-| hits against the tooltip | 22 same; 9 same, with a key held or pressed; 4 same, line by line, on one enemy; 3 same, with every max used; 1 not explained; 1 same, line by line |
+| names, against [`skill-tooltips.json`](../witch-succession/skill-tooltips.json) (S04, 2026-12-21) | 105 of 105 |
+| cooldowns | 105 of 105 |
+| tooltip lines | 650 the same; 1 only in the game, 4 only in ours |
+| key lines | 266 the same; 0 only in the game, 0 only in ours |
+| skills with damage | 37 in both; 1 only here, 36 only in ours |
+| hits against the tooltip | 20 same; 9 same, with a key held or pressed; 4 same, line by line, on one enemy; 3 same, with every max used; 1 not explained; 1 same, line by line |
 | the time rule against the lengths stored in the class's file | 4348 of 4352 directly, 4 more when counted in steps of 1/100 s; 61 with slow motion left out |
-| ways into a skill, on foot, with a condition that has no name | 34319 of 134286: kind 21 33190, kind 26 800, word 216 329 |
+| ways into a skill, on foot, with a condition that has no name | 1129 of 134286: kind 26 800, word 216 329 |
 
 ## Differences
 
@@ -41,43 +41,42 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 3680 | (Not in Use) Black Spirit: Equilibrium Break III | only in ours | UNKNOWN | the skill is not in use, and its text in the game is the word UNKNOWN |
 | 3683 | (Not in Use) Black Spirit: Detonative Flow II | only in ours | UNKNOWN | the skill is not in use, and its text in the game is the word UNKNOWN |
 | 3686 | (Not in Use) Black Spirit: Thunder Storm II | only in ours | UNKNOWN | the skill is not in use, and its text in the game is the word UNKNOWN |
-| 789 | Earthquake IV | damage only in ours | | no way in the class's file starts it; 6 attacks of other skills' pieces have its number |
-| 792 | Meteor Shower III | damage only in ours | | no way in the class's file starts it; 4 attacks of other skills' pieces have its number |
+| 789 | Earthquake IV | damage only in ours | | replaced by 5315 Prime: Earthquake: Evade |
+| 792 | Meteor Shower III | damage only in ours | | replaced by 4988 Prime: Meteor Shower: Areal |
 | 821 | Fireball IV | damage only in ours | | replaced here by 4991 Prime: Fireball III |
 | 826 | Lightning V | damage only in ours | | replaced here by 5308 Prime: Lightning III |
-| 830 | Lightning Chain IV | damage only in ours | | no way in the class's file starts it; 9 attacks of other skills' pieces have its number |
-| 833 | Lightning Storm III | damage only in ours | | no way in the class's file starts it; 2 attacks of other skills' pieces have its number |
+| 830 | Lightning Chain IV | damage only in ours | | replaced by 4998 Prime: Voltaic Discharge: Focus |
+| 833 | Lightning Storm III | damage only in ours | | replaced by 4996 Prime: Lightning Storm: High Voltage |
 | 838 | Freeze V | damage only in ours | | replaced here by 5302 Prime: Freeze III |
-| 842 | Frigid Fog IV | damage only in ours | | no way in the class's file starts it; 2 attacks of other skills' pieces have its number |
-| 845 | Blizzard III | damage only in ours | | no way in the class's file starts it; 22 attacks of other skills' pieces have its number |
-| 846 | Ultimate: Blizzard | damage only in ours | | no way in the class's file starts it; 6 attacks of other skills' pieces have its number |
-| 849 | Fireball Explosion III | damage only in ours | | no way in the class's file starts it; 2 attacks of other skills' pieces have its number |
+| 842 | Frigid Fog IV | damage only in ours | | replaced by 5304 Prime: Frigid Fog: Disrupt III |
+| 845 | Blizzard III | damage only in ours | | replaced by 4949 Prime: Blizzard: Domain |
+| 846 | Ultimate: Blizzard | damage only in ours | | replaced by 4949 Prime: Blizzard: Domain |
+| 849 | Fireball Explosion III | damage only in ours | | replaced by 4993 Prime: Fireball Explosion: Areal III |
 | 854 | Magic Arrow V | damage only in ours | | replaced here by 4940 Succession: Magic Arrow |
 | 855 | Multiple Magic Arrows | damage only in ours | | replaced here by 4978 Prime: Multiple Magic Arrows |
-| 859 | Residual Lightning IV | damage only in ours | | no way in the class's file starts it; 7 attacks of other skills' pieces have its number |
+| 859 | Residual Lightning IV | damage only in ours | | replaced by 5320 Prime: Residual Lightning: Combo III |
 | 886 | Staff Attack X | damage only in ours | | replaced here by 3232 Absolute: Staff Attack |
-| 889 | Concentrated Magic Arrow III | damage only in ours | | no way in the class's file starts it; 4 attacks of other skills' pieces have its number |
+| 889 | Concentrated Magic Arrow III | damage only in ours | | replaced by 5314 Prime: Earth Arrow III |
 | 897 | Dagger Stab V | damage only in ours | | replaced here by 3144 Absolute: Dagger Stab |
-| 914 | Earth's Response III | damage only in ours | | no way in the class's file starts it; 2 attacks of other skills' pieces have its number |
-| 3130 | Absolute: Earthquake | damage only in ours | | no way in the class's file starts it; 18 attacks of other skills' pieces have its number |
-| 3131 | Absolute: Meteor Shower | damage only in ours | | no way in the class's file starts it; 24 attacks of other skills' pieces have its number |
+| 914 | Earth's Response III | damage only in ours | | replaced by 4957 Prime: Earth's Response: Flow |
+| 3130 | Absolute: Earthquake | damage only in ours | | replaced by 5315 Prime: Earthquake: Evade |
+| 3131 | Absolute: Meteor Shower | damage only in ours | | replaced by 4988 Prime: Meteor Shower: Areal |
 | 3132 | Absolute: Fireball | damage only in ours | | replaced here by 4991 Prime: Fireball III |
 | 3133 | Absolute: Lightning | damage only in ours | | replaced here by 5308 Prime: Lightning III |
-| 3134 | Absolute: Residual Lightning | damage only in ours | | no way in the class's file starts it; 7 attacks of other skills' pieces have its number |
-| 3135 | Absolute: Lightning Chain | damage only in ours | | no way in the class's file starts it; 9 attacks of other skills' pieces have its number |
-| 3136 | Absolute: Lightning Storm | damage only in ours | | no way in the class's file starts it; 2 attacks of other skills' pieces have its number |
+| 3134 | Absolute: Residual Lightning | damage only in ours | | replaced by 5320 Prime: Residual Lightning: Combo III |
+| 3135 | Absolute: Lightning Chain | damage only in ours | | replaced by 4998 Prime: Voltaic Discharge: Focus |
+| 3136 | Absolute: Lightning Storm | damage only in ours | | replaced by 4996 Prime: Lightning Storm: High Voltage |
 | 3137 | Absolute: Freeze | damage only in ours | | replaced here by 5302 Prime: Freeze III |
-| 3138 | Absolute: Frigid Fog | damage only in ours | | no way in the class's file starts it; 2 attacks of other skills' pieces have its number |
-| 3139 | Absolute: Blizzard | damage only in ours | | no way in the class's file starts it; 6 attacks of other skills' pieces have its number |
+| 3138 | Absolute: Frigid Fog | damage only in ours | | replaced by 5304 Prime: Frigid Fog: Disrupt III |
+| 3139 | Absolute: Blizzard | damage only in ours | | replaced by 4949 Prime: Blizzard: Domain |
 | 3140 | Absolute: Multiple Magic Arrows | damage only in ours | | replaced here by 4978 Prime: Multiple Magic Arrows |
-| 3141 | Absolute: Concentrated Magic Arrow | damage only in ours | | no way in the class's file starts it; 6 attacks of other skills' pieces have its number |
-| 3143 | Absolute: Fireball Explosion | damage only in ours | | no way in the class's file starts it; 2 attacks of other skills' pieces have its number |
-| 3146 | Absolute: Earth's Response | damage only in ours | | no way in the class's file starts it; 2 attacks of other skills' pieces have its number |
+| 3141 | Absolute: Concentrated Magic Arrow | damage only in ours | | replaced by 5314 Prime: Earth Arrow III |
+| 3143 | Absolute: Fireball Explosion | damage only in ours | | replaced by 4993 Prime: Fireball Explosion: Areal III |
+| 3146 | Absolute: Earth's Response | damage only in ours | | replaced by 4957 Prime: Earth's Response: Flow |
 | 4961 | Prime: Equilibrium Break | damage only in ours | | replaced here by 4962 Prime: Equilibrium Break |
 | 4963 | Prime: Voltaic Pulse | damage only in ours | | replaced here by 4964 Prime: Voltaic Pulse |
 | 4965 | Prime: Aqua Jail Explosion | damage only in ours | | replaced here by 4966 Prime: Aqua Jail Explosion |
 | 4967 | Prime: Bolide of Destruction | damage only in ours | | replaced here by 4968 Prime: Bolide of Destruction |
-| 2178 | Aad Sphera Training V | damage only here | | in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
 | 4950 | Prime: Blizzard: Storm | hits | tooltip 4834% x1, 3223% x6; found 4834%: 3, 6, 12; 3223%: none | **unexplained** |
 
@@ -87,10 +86,10 @@ Conditions that could not be judged, by the pairs that need them: `not learned(2
 
 ## Left out
 
-65 skills of the class's windows are not used here. All are in `left_out` of the data file, with the reason:
+73 skills of the class's windows are not used here. All are in `left_out` of the data file, with the reason:
 
 - 32: replaced by a later version, or the form or a stronger version of a skill
-- 15: Awakening only: asks for the awakening weapon or stands in its window
+- 23: Awakening only: asks for the awakening weapon or stands in its window
 - 14: nothing starts it: a passive or not in use
 - 4: a core: one is chosen, and none is taken as chosen
 
@@ -109,7 +108,6 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 |---|---|---|---|---|---|
 | 867 | Mana Absorption III | 7 | 1357% x1 | same, with a key held or pressed | 194 |
 | 2169 | Earthen Eruption | 10 | 2452% x3, 3538% x4, 4046% x3 | same | 375, 347, 193 |
-| 2178 | Aad Sphera Training V | 0 | 1302% x1 | same | 163 |
 | 2752 | Sage's Thunder | 7 | 3217% x2 | same, line by line, on one enemy | 152 |
 | 2825 | Swift Earthquake | 20 | 1280% x6 | same | 305 |
 | 2826 | Trembling Thunder | 20 | 6342% x2 | same | 274 |
@@ -146,4 +144,3 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 5316 | Prime: Earthquake: Destruction | 12 | 11381% x2 | same | 345, 288 |
 | 5320 | Prime: Residual Lightning: Combo III | 7 | 2653% x2, 2835% x2, 2835% x2 | same, with a key held or pressed | 258, 212 |
 | 5461 | Prime: Residual Lightning: High Voltage III | 7 | 5401% x3 | same | 277, 214 |
-| 6140 | Elvia: Ruinous Light | 15 | 4590% x5 | same | 250 |

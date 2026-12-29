@@ -80,23 +80,38 @@ function filesOf(className: string) {
     .map(([, read]) => read)
 }
 
-/** One class's files as one list: a number in two files has the same entry in both. */
+/**
+ * One class's files as one list. A skill with a Succession version says something else in the file of Succession
+ * (decision 0089): the entry of `spec` wins, and with none given that of the last file.
+ */
 export function classInfo(
   read: readonly SkillInfoFile[],
   icons: Readonly<Record<string, string>>,
+  spec?: string,
 ): ClassInfo {
   const all: Record<string, KnownSkill> = {}
-  for (const file of read) {
+  const own = read.filter((file) => file.spec === spec)
+  for (const file of [...read.filter((one) => one.spec !== spec), ...own]) {
     for (const [number, skill] of Object.entries(file.skills)) {
       const known = { ...skill, iconUrl: skill.icon ? icons[skill.icon] : undefined }
+      for (const rank of skill.ranks ?? []) all[String(rank)] = known
       all[number] = known
-      for (const rank of skill.ranks ?? []) all[String(rank)] ??= known
     }
   }
   return all
 }
 
-const loaded = new Map<string, ClassInfo>()
+/** By class: its list for a spec, or for none, worked out once each. */
+const loaded = new Map<string, (spec: string | undefined) => ClassInfo>()
+
+function listsOf(read: readonly SkillInfoFile[], icons: Readonly<Record<string, string>>) {
+  const made = new Map<string | undefined, ClassInfo>()
+  return (spec: string | undefined) => {
+    const list = made.get(spec) ?? classInfo(read, icons, spec)
+    made.set(spec, list)
+    return list
+  }
+}
 const loading = new Map<string, Promise<void>>()
 const listeners = new Set<() => void>()
 let version = 0
@@ -117,7 +132,7 @@ export function loadSkillInfo(className: string): Promise<void> {
       import('./skillIconUrls.ts'),
     ]).then(
       ([read, { SKILL_ICON_URLS }]) => {
-        loaded.set(className, classInfo(read, SKILL_ICON_URLS))
+        loaded.set(className, listsOf(read, SKILL_ICON_URLS))
         version += 1
         for (const listener of listeners) listener()
       },
@@ -129,9 +144,12 @@ export function loadSkillInfo(className: string): Promise<void> {
   return job
 }
 
-/** The skills of a class, once its files are fetched; none before, and for a class with no file. */
-export function loadedSkillInfo(className: string): ClassInfo | undefined {
-  return loaded.get(className)
+/**
+ * The skills of a class, as their tooltips are in `spec` when it is given, once its files are fetched; none before,
+ * and for a class with no file.
+ */
+export function loadedSkillInfo(className: string, spec?: string): ClassInfo | undefined {
+  return loaded.get(className)?.(spec)
 }
 
 const subscribe = (listener: () => void) => {

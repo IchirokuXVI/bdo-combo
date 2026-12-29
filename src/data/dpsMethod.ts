@@ -110,6 +110,8 @@ export type Use = {
    * or it has none.
    */
   landed?: boolean
+  /** How many of the skill's own hits have landed. Left out where the data does not say. */
+  landings?: number
   /** The link into the next skill was not seen in footage. */
   unseen?: boolean
   /** The game's files: every way into the next skill needs a condition that could not be judged. */
@@ -136,19 +138,10 @@ export type MethodSource = {
    */
   attackSpeed: number
   /**
-   * The class's always-on passives of attack and casting speed, apart from
-   * the level and the ticks: 0.13 is 13% (decision 0060, point 6). Added to
-   * the attack speed of `stats`.
+   * The class's always-on passives of critical rate: 0.2 is +20%. Added to
+   * the critical rate when no `stats` are given: `stats` have them in.
    */
-  passives: number
-  /** The class's always-on passives of critical rate: 0.2 is +20%. Added to the critical rate, typed or not. */
   critPassives: number
-  /**
-   * Whatever else the class's always-on passives give, as the player's own:
-   * `crit_damage`, `back_damage`, `down_damage`, `air_damage`,
-   * `special_damage`. Nothing in the data today.
-   */
-  ownPassives: Gives
   /**
    * The class's passives that its skills set off for a time (decision 0060,
    * points 7 and 8). They count as buffs of those skills and are in no list
@@ -163,8 +156,11 @@ export type MethodSource = {
   hasTime: (skill: string) => boolean
   /** `base` of the skill played in full; none for a skill with no entry. */
   base: (skill: string) => number | undefined
-  /** The skill's own Critical Hit Rate bonus, 0 to 1. */
-  critBonus: (skill: string) => number
+  /**
+   * The skill's own Critical Hit Rate bonus, 0 to 1, for each share of its damage. One share of 1,
+   * but for a skill with a bonus on some of its hits only.
+   */
+  crits: (skill: string) => readonly { share: number; bonus: number }[]
   /** Which typed AP buff counts for it, besides All AP: one type, `every` for all three, or none. */
   apType: (skill: string) => SkillEntry['type'] | 'every' | undefined
   /** The skill a cooldown is kept for: the skill it is a part of, or itself. */
@@ -369,6 +365,7 @@ export type BreakKind =
   | 'last'
   | 'cooldown'
   | 'form'
+  | 'empty'
 
 export type ComboBreak = {
   /** The step, counted from 1. At a loop's restart: the first step. */
@@ -379,6 +376,10 @@ export type ComboBreak = {
   before?: string
   /** Seconds until it is ready, for `cooldown`. */
   ready?: number
+  /** The name of the state it runs out of, for `empty`. */
+  state?: string
+  /** For `empty`: how much of it the skill needs to come out. Left out: it takes the last of it. */
+  needed?: number
   /** The name of the form it needs, for `form`: at a loop's restart, the one the loop must end in. */
   form?: string
 }
@@ -551,16 +552,17 @@ export function timingsByDefault(source: string): boolean {
 }
 
 /**
- * What the method takes of the passives of a class and spec, for a source
- * (decision 0060, point 6): the always-on ones by what they add to, and
- * those for a time. None for no folder, and for one the data does not have.
+ * What the method takes of the passives of a class and spec, for a source:
+ * those for a time, and the always-on ones of critical rate (decision 0060,
+ * point 6). The other always-on ones count only in `Stats`: the constants
+ * of a score with no stats are totals already. None for no folder, and for
+ * one the data does not have.
  */
 export function passivesOf(
   folder: string | undefined,
-): Pick<MethodSource, 'passives' | 'critPassives' | 'ownPassives' | 'timedPassives'> {
+): Pick<MethodSource, 'critPassives' | 'timedPassives'> {
   const { always, timed } = countedPassives(folder)
-  const { attack_speed: passives = 0, crit_rate: critPassives = 0, ...ownPassives } = always
-  return { passives, critPassives, ownPassives, timedPassives: timed }
+  return { critPassives: always.crit_rate ?? 0, timedPassives: timed }
 }
 
 /** `base`: the sum of `tooltip percent × hit count`. */
@@ -572,6 +574,10 @@ function critical(base: number, critBonus: number, critRate: number, critDamage:
   const p = Math.max(0, Math.min(1, critBonus + critRate))
   return base * (1 + (critDamage - 1) * p)
 }
+
+/** The same for a whole skill, each share of its damage with its own bonus. */
+const criticalOf = (base: number, crits: ReturnType<MethodSource['crits']>, critRate: number, critDamage: number) =>
+  crits.reduce((sum, { share, bonus }) => sum + critical(base * share, bonus, critRate, critDamage), 0)
 
 /** `skill_damage` of one use: tooltip percentages with the expected crit. */
 export function skillDamage(
@@ -709,7 +715,7 @@ export function footageSource(
     effects: () => skillData.effects,
     hasTime: (skill) => hasTime(skillData, skill),
     base: (skill) => skills[skill] && baseOf(skills[skill].hits),
-    critBonus: (skill) => skills[skill]?.crit_bonus ?? 0,
+    crits: (skill) => [{ share: 1, bonus: skills[skill]?.crit_bonus ?? 0 }],
     apType: (skill) => skills[skill]?.type,
     whole: (skill) => parts[skill] ?? skill,
     cooldown: (skill) => skills[parts[skill] ?? skill]?.cooldown ?? undefined,
@@ -808,15 +814,13 @@ const togglesOf = (data: MethodData, options: MethodOptions): Gives[] =>
 
 /**
  * The attack speed of "Used" for these options, a whole percent: the stats'
- * (level and ticks), the class's always-on passives, Black Spirit's Rage and the class
+ * (the class's always-on passives, level and ticks), Black Spirit's Rage and the class
  * buff when on, and an always-on attack speed add-on. What the combo's
  * skills give is not in it (0058, points 12 and 14).
  */
 export function usedAttackSpeed(data: MethodData, options: MethodOptions = {}): number {
   if (options.usedAttackSpeed !== undefined) return options.usedAttackSpeed
-  const own = options.stats
-    ? options.stats.attackSpeed + data.source.passives
-    : data.source.attackSpeed
+  const own = options.stats?.attackSpeed ?? data.source.attackSpeed
   const toggles = togglesOf(data, options).reduce((sum, gives) => sum + (gives.attack_speed ?? 0), 0)
   const addOn = options.alwaysOnAddOns?.find(({ kind }) => kind === 'attack_speed')
   return Math.round((own + toggles + (addOn?.gives.attack_speed ?? 0)) * 100)
@@ -957,16 +961,10 @@ export function rulesOf(
   const stats = options.stats
   const { source } = data
   const states = source.states(options.classBuff ?? false)
-  // 0060, point 6: the class's always-on passives add to the critical rate,
-  // typed or not; what else they give counts as the player's own.
-  const own = (key: string) => source.ownPassives[key] ?? 0
-  const critRate =
-    (stats ? stats.critRate : (options.critRate ?? CRIT_RATE)) + source.critPassives
-  // 0053, point 1: all special attack damage goes into critical damage too.
-  const critDamage =
-    (stats ? stats.critDamage + stats.specialDamage : CRIT_DAMAGE) +
-    own('crit_damage') +
-    own('special_damage')
+  // 0060, point 6: the class's always-on passives are the player's own. The
+  // stats have them in, and all special attack damage in the critical damage.
+  const critRate = stats ? stats.critRate : (options.critRate ?? CRIT_RATE) + source.critPassives
+  const critDamage = stats ? stats.critDamage : CRIT_DAMAGE
 
   // With no stats: the player of decision 0053, point 4.
   const player = stats ? undefined : playerOf(data.zones, options)
@@ -1027,13 +1025,22 @@ export function rulesOf(
    */
   const given = (up: ReadonlySet<string>, key: string) =>
     toggles.reduce((sum, toggle) => sum + (toggle[key] ?? 0), ofSkills(up, key)) + ofAddOns(up, key)
-  /** How far the buffs that are up lower the monster's damage reduction: a skill's and an add-on's add up. */
-  const shredOf = (up: ReadonlySet<string>) => {
+  /** One value below 0 of the skills' buffs and the passives that are up: the one that lowers the most. */
+  const lowestOf = (up: ReadonlySet<string>, key: string) => {
     let lowest = 0
-    for (const effect of effects) {
-      if (up.has(effect.code)) lowest = Math.min(lowest, effect.gives.monster_dp ?? 0)
+    for (const one of [...effects, ...levels]) {
+      if (up.has(one.code)) lowest = Math.min(lowest, one.gives[key] ?? 0)
     }
-    return -(toggles.reduce((sum, toggle) => sum + (toggle.monster_dp ?? 0), lowest) + ofAddOns(up, 'monster_dp'))
+    return lowest
+  }
+  /**
+   * How far the buffs that are up lower the monster's damage reduction: a
+   * skill's and an add-on's add up, and so do the reduction of all damage and
+   * that of magic damage, which only classes of magic damage lower (0086).
+   */
+  const shredOf = (up: ReadonlySet<string>) => {
+    const ofBuffs = lowestOf(up, 'monster_dp') + lowestOf(up, 'monster_magic_dp')
+    return -(toggles.reduce((sum, toggle) => sum + (toggle.monster_dp ?? 0), ofBuffs) + ofAddOns(up, 'monster_dp'))
   }
   // 0072: the attack speed of the class buff and of a skill's buff do not add
   // up, the higher counts. The class buff is up for every step, so a skill's
@@ -1049,28 +1056,25 @@ export function rulesOf(
         options.usedAttackSpeed / 100 + speedOfSkills(up) + ofAddOns(up, 'attack_speed', true),
       )
     }
-    const own = stats ? stats.attackSpeed + source.passives : source.attackSpeed
+    const own = stats ? stats.attackSpeed : source.attackSpeed
     const ofToggles = toggles.reduce((sum, toggle) => sum + (toggle.attack_speed ?? 0), 0)
     return exact(own + ofToggles + speedOfSkills(up) + ofAddOns(up, 'attack_speed'))
   }
   /**
    * `special` of 0053, point 1, with the buffs that are up, or with none:
    * back and down attacks do 1.5 times, air attacks 2 times, plus the own
-   * bonus, all special attack damage and the buffs. A buff of all special
+   * bonus and the buffs. A buff of all special
    * attack damage is in each of the three (0070, point 2).
    */
   const special = (up?: ReadonlySet<string>) => {
     const every = up ? given(up, 'special_damage') : 0
     const buff = (key: string) => (up ? given(up, key) + every : 0)
-    // 0060, point 6: an always-on passive of special attack damage is the player's own.
-    const all = own('special_damage')
-    if (!stats) return 1 + BACK_SHARE * (0.5 + BACK_OWN + own('back_damage') + all + buff('back_damage'))
-    const more = stats.specialDamage + all
+    if (!stats) return 1 + BACK_SHARE * (0.5 + BACK_OWN + buff('back_damage'))
     return (
       1 +
-      stats.backShare * (0.5 + stats.backDamage + own('back_damage') + more + buff('back_damage')) +
-      stats.downShare * (0.5 + stats.downDamage + own('down_damage') + more + buff('down_damage')) +
-      stats.airShare * (1 + stats.airDamage + own('air_damage') + more + buff('air_damage'))
+      stats.backShare * (0.5 + stats.backDamage + buff('back_damage')) +
+      stats.downShare * (0.5 + stats.downDamage + buff('down_damage')) +
+      stats.airShare * (1 + stats.airDamage + buff('air_damage'))
     )
   }
   const toSeconds = (use: Use, speed: number) => use.frames(speed) / FRAME_RATE
@@ -1078,7 +1082,7 @@ export function rulesOf(
   const withCrits = (skill: string, use: Use, up: ReadonlySet<string>, rate: number, damage: number) =>
     use.under
       ? use.under(up).reduce((sum, { base, crit }) => sum + critical(base, crit, rate, damage), 0)
-      : critical(use.base, source.critBonus(skill), rate, damage)
+      : criticalOf(use.base, source.crits(skill), rate, damage)
   /** `skill_damage` of one use with no buff. */
   const plainOf = (skill: string, use: Use, up: ReadonlySet<string>) =>
     withCrits(skill, use, up, critRate, critDamage)
@@ -1108,6 +1112,13 @@ export function rulesOf(
 
   const keyOf = source.whole
   const cooldownOf = source.cooldown
+  /** What a combo begins with: the states of the class and the passives that are up at the start. */
+  const begin = (started: Map<string, number>) => {
+    states?.begin(started)
+    for (const [n, { start }] of timedPassives.entries()) {
+      if (start) started.set(passiveLevels[n].at(-1)!.code, 0)
+    }
+  }
   /** The effects up at `at`, given when each last started. */
   const upAt = (started: ReadonlyMap<string, number>, at: number) => {
     const up = new Set<string>()
@@ -1147,7 +1158,7 @@ export function rulesOf(
   ) => {
     /** The codes it applies or renews. */
     const applied = new Set<string>()
-    states?.use(started, { skill, at, up, landed: use.landed, start: use.start })
+    const taken = states?.use(started, { skill, at, up, landed: use.landed, hits: use.landings, start: use.start })
     // The buffs of a skill are "nullified during cooldown".
     for (const code of up?.has(ON_COOLDOWN) ? [] : use.applies) {
       if (code === without || !lengths.has(code)) continue
@@ -1157,6 +1168,7 @@ export function rulesOf(
     for (const [n, passive] of timedPassives.entries()) {
       const climbs = passive.by[skill] ?? passive.by[keyOf(skill)]
       if (climbs === undefined || use.landed === false) continue
+      if (passive.spends !== undefined && !taken?.has(passive.spends)) continue
       if (without?.startsWith(`${passive.code}:`)) continue
       // 0060, point 8: it climbs from the highest level still up, each level
       // with its own length; at the highest a use only renews it. `started`
@@ -1278,6 +1290,11 @@ export function rulesOf(
     }
     const form = states && upAfter && states.refused(skill, upAfter(use, start, wait > EPSILON))
     if (form) return { broken: { kind: 'form', skill, form } }
+    const state = states && upAfter && states.empties(skill, upAfter(use, start, wait > EPSILON))
+    if (state) {
+      const needed = states.needed(skill)
+      return { broken: { kind: 'empty', skill, state, ...(needed !== undefined && { needed }) } }
+    }
     const cooldown = cooldownOf(skill)
     const last = lastUse.get(keyOf(skill))
     if (last !== undefined && cooldown !== undefined) {
@@ -1308,6 +1325,7 @@ export function rulesOf(
 
   return {
     states,
+    begin,
     critRate,
     critDamage,
     player,
@@ -1371,7 +1389,7 @@ function score(
   const sequence = parseSeq(combo.seq)
   const effects = effectsOf(source, sequence.map(({ skill }) => skill), options)
   const rules = rulesOf(data, options, effects)
-  const { states, always, speedOf, toSeconds, plainOf, damageOf, keyOf, cooldownOf, upAt, buffsAt } = rules
+  const { states, begin, always, speedOf, toSeconds, plainOf, damageOf, keyOf, cooldownOf, upAt, buffsAt } = rules
   const timingsOn = options.timings ?? timingsByDefault(combo.source)
 
   if (!timingsOn) {
@@ -1380,7 +1398,7 @@ function score(
       const base = source.base(step.skill)
       return base === undefined
         ? undefined
-        : critical(base, source.critBonus(step.skill), rules.critRate, rules.critDamage)
+        : criticalOf(base, source.crits(step.skill), rules.critRate, rules.critDamage)
     })
     const damage = plain.some((value) => value !== undefined)
       ? plain.reduce<number>((sum, value) => sum + (value ?? 0), 0)
@@ -1471,7 +1489,9 @@ function score(
       const direct = wait > EPSILON || !prev ? undefined : sequence[prev.i].skill
       for (const [skill, seconds] of states?.shortens(sequence[i].skill, direct) ?? []) {
         const used = lastUse.get(keyOf(skill))
-        if (used !== undefined) lastUse.set(keyOf(skill), used - seconds)
+        if (seconds === undefined) {
+          if (used !== undefined) lastUse.set(keyOf(skill), start)
+        } else if (used !== undefined) lastUse.set(keyOf(skill), used - seconds)
         else early.set(keyOf(skill), (early.get(keyOf(skill)) ?? 0) + seconds)
       }
       // One that does as much on cooldown need not be ready again in the next pass of a loop.
@@ -1543,7 +1563,7 @@ function score(
   // What is up at the start: nothing for a loop, whose passes start with
   // what the pass before left.
   const initial = new Map<string, number>()
-  states?.begin(initial)
+  begin(initial)
   if (!loop) {
     for (const effect of effects) {
       const left = options.effectsUp?.[effect.code]

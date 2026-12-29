@@ -1,6 +1,6 @@
 # Mystic Succession: mechanics and combos
 
-Checked: 2026-12-27. Region: NA/EU. Patch: 2026-12-24 (client 3561).
+Checked: 2026-12-29. Region: NA/EU. Patch: 2026-12-24 (client 3561).
 Tooltips: S04 and the installed client, by [`game_files_tables.py`](../../../scripts/research/game_files_tables.py).
 Numbers of ours are `computed` by [`combo_compare.mjs`](../../../scripts/research/combo_compare.mjs) with the app's code.
 How to read this page: [class-mechanics.md](../class-mechanics.md). The combos are for comparing, not for the app.
@@ -12,12 +12,12 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | field | value |
 |---|---|
 | kind | `state` |
-| built by, how much | certain skill hits; 1 for a hit when several Succession skills are comboed (5457; how many: `unverified`) |
-| most, and how long | 3 shards; the counter is 10 for a shard |
+| built by, how much | each hit gives 0 to 5 fragments, and up to 8 when a Succession skill came before with no wait since, by the game's files ([`game_files_shards.py`](../../../scripts/research/game_files_shards.py)); the amounts are in [class-mechanics.md](../../../specs/class-mechanics.md#mystic-succession) |
+| most, and how long | 3 shards; the counter is 10 fragments for a shard. A wait ends the row, not the shards |
 | what it changes | with 3, 5406 Prime: Rage Hammer does 14 081% x2 for 6226% x2, 5404 Prime: Roaring Tiger 13 556% x2 for 6259% x2, 5408 Prime: Wave Orb 17 137% x2 for 6552% x2 and charges faster. 5465 Crouching Wolf gives Attack Speed +20% for 10 s in place of +10% |
-| used up or runs out | all 3 at once by the three skills, 1 by Crouching Wolf |
+| used up or runs out | all 3 at once by the three skills; 1 by 2671 Savage Fang with 3. Crouching Wolf with 3 becomes 2673 Flow: Prey Hunt, which takes none |
 | when it does not work | fewer than 3: the plain skill |
-| what the app does | counted since 2026-12-28: 9 skills give a shard each once they hit, a spender needs 3, takes them and leaves one, and a wait ends the row. A combo starts with none |
+| what the app does | counted by the fragments of each hit since 2026-12-29; a spender needs 30 and takes them. A combo starts with none |
 | source of each value | tooltips of 5457, 5404, 5406, 5408, 5465; `sub resource(4,30,0)` in the ways in |
 
 ## Combos
@@ -57,7 +57,7 @@ Skills whose largest use in the app is below the sum of their tooltip:
 
 | skill | tooltip, % | app at most, % | why |
 |---|---|---|---|
-| 3261 Absolute: Binding Knee Strike | 3 301 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
+| 3261 Absolute: Binding Knee Strike | 3 301 | 0 | `mechanic`: a grab. Its damage comes only on a caught enemy, and a monster is never caught (the owner, 2026-12-28; decision 0082) |
 | 3054 Absolute: Fist of True Strength | 3 604 | 1 802 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 | 5406 Prime: Rage Hammer | 40 614 | 12 452 | `mechanic`: the larger lines need 3 shards, and then the smaller ones do not come |
 | 5404 Prime: Roaring Tiger | 39 630 | 12 518 | `mechanic`: the larger lines need 3 shards, and then the smaller ones do not come |
@@ -65,7 +65,7 @@ Skills whose largest use in the app is below the sum of their tooltip:
 | 5387 Prime: Sweeping Kick III | 14 640 | 7 320 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 3055 Absolute: Triple Flying Kick | 3 368 | 1 774 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 | 5408 Prime: Wave Orb | 47 378 | 34 274 | `mechanic`: the larger lines need 3 shards, and then the smaller ones do not come |
-| 2732 Wolf's Frenzy | 1 653 | 0 | `our data`: no attack was read |
+| 2732 Wolf's Frenzy | 1 653 | 8 265 | right: 5 hits on one enemy (the owner, 2026-12-28); the tooltip gives one of them |
 
 ## Second look, 2026-12-27
 
@@ -91,7 +91,7 @@ For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game
 
 The combos of this page scored again with the app of 2026-12-27: A 8.76 s, 44 248 %/s; B 13.02 s, 42 384 %/s; Ours 6.28 s, 68 626 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
 
-Missing: the pieces of each skill, one by one; and whether Crouching Wolf leaves enough for the next spender (question 48).
+Missing: nothing. The pieces of each skill are read since 2026-12-29, and Crouching Wolf leaves enough for the next spender (question 48).
 
 ## Third look, 2026-12-27
 
@@ -109,14 +109,31 @@ players, not tested by us.
 
 **D**, Doll, S71, by name: Elbow Edge, Wave Orb (cut), Hurricane Kick, Death Clout, Roaring Tiger (cut), Fist Fury (last 2 hits), Thunder Pound (short), Death Clout, Rage Hammer (cut), Somersault, Tornado Kick, Hidden Claw (short), Roaring Tiger (cut).
 
-**In the app**: right since 2026-12-28, but for what question 48 asks. The loop of Pansy has its four strong spenders. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+**In the app**: right since 2026-12-29. The loop of Pansy has its four strong spenders when Hidden Claw lands all its hits before the first. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
 
-Still missing: which fillers give how much (question 48).
+**Buffs, 2026-12-29** (`computed`): 2712 gives the monster DP -8 of 3068, and 2673 Flow: Prey Hunt Attack Speed +20% for 20 s. The best of the generator at 10 s stays as it was. [How it was found](../game-files/uncounted-buffs.md).
+
+**Fragments of each hit, 2026-12-29** (`computed`). The game's files (client 3561) have two amounts for a hit: one it always gives, and one more while a counter named `PowerUPskill` is at 2 or above. Each Succession skill adds 1 to it as it begins; waiting, running and the end of a dodge set it to 0. This is the "comboing more than a certain number of times" of the tooltips: from the second skill on. It agrees with the players: Hurricane Kick alone fills two shards in a row (4 x 6 = 24, S220), and two skills fill all three after a spender but not from nothing (S219). Soul Basher and Tornado Kick, played in full, give 27 + 12 in a row (S232: together they fill three).
+
+| combo | before | with the fragments |
+|---|---|---|
+| best of the generator at 10 s | 89 192 %/s | 86 586 %/s: 5403, 5384, 5394, 5404, 2787, 3063, 2689, 2690, 3258, 5408, 5390, 5384, 5404, 3068, 5407, 5390 |
+| the same steps as the best before | 89 192 %/s | 85 896 %/s |
+| A | | 8.76 s, 53 199 %/s |
+| B | | 12.95 s, 51 930 %/s |
+
+Why less: a skill left early gave a whole shard before. Soul Basher left after 2 hits gives 7 fragments now. In A and B the first Wave Orb is weak, because a single combo starts with no shards; every other spender is strong.
 
 ## Open questions
 
-- How many pieces of a shard each Succession skill gives: two players say that 2 or 3 skills in a row fill all three (second look, 2026-12-27).
+- How much more 2671 Savage Fang does with 3 shards (question 45).
 
-For the game (a test by the owner):
+For the game (a test by the owner, on one scarecrow with every hit landing, from no shards and after standing still; look at the shards shown):
 
-- Mystic Succession: how many Succession skills in a row until every hit gives a shard?
+| what | keys | by the files | why |
+|---|---|---|---|
+| what a skill gives alone | RMB: 2787 Hurricane Kick | 12 fragments: 1 shard | the amounts are read, not seen |
+| what it gives in a row | S + Q (5403 Somersault), RMB | 6 + 24 = 30: 3 shards. If the two amounts do not add up it is 18: 1 shard | whether the row comes on top |
+| a wait keeps the shards | RMB, stand still for 3 s, S + Q, then F at once (5384 Tornado Kick) | 12, still there after the wait; + 6 = 18; + 12 in a row = 30: 3 shards | the app keeps fragments over a wait |
+| 5408 Wave Orb charged by holding | RMB, stand still, hold S + C to the full charge | strong, and the shard is gone | the app takes what there is |
+| 3055 Triple Flying Kick in a row | S + Q, then at once A + LMB; from no shards again with D + LMB | 6 + 2 = 8: no shard to the left; 6 + 4 = 10: 1 shard to the right | which one our data has |

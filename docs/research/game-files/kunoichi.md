@@ -20,7 +20,7 @@ Nothing is listed by hand. `ui_skillgroup_combat.bss`,
 every class: each skill with its ranks in order. `skillfusionslotlist.bss`
 holds the enhanced skills a class can choose. Only the last rank counts. A
 skill that needs the passive Succession: Lament of Silence is Succession; one
-of the awakening window that costs skill points is Awakening; the others belong
+of the awakening window is Awakening, free or not; the others belong
 to both unless a newer version replaces them. So Succession has the Prime version of
 a skill, else the Absolute one, else the skill itself.
 
@@ -78,13 +78,14 @@ Opened only after `ec19dd8`.
 | tooltips, Succession (`skill-tooltips.json`, S04) | 95 of 95 names and cooldowns, 210 of 210 key lines, 681 lines the same; 2 differ only by an "x" the website dropped |
 | tooltips, Awakening | 99 of 99 names and cooldowns, 219 of 219 key lines, 675 the same; 4 differ by the "x", 2 heading lines only in ours |
 | skills with damage | all of hers are in ours, except Godslayer: Force Palm, which ours lack |
-| only in ours | lower versions, the two "Succession: ..." versions of other skills, and Elvia: Melting Moon in Succession |
+| only in ours | lower versions, and the two "Succession: ..." versions of other skills |
 | Frame Atlas (S28) | 7 pieces of Tendon Cutter and Wheel of Wrath: same frames, speeds and times, so the same gaps. The rest was not compared |
 | the time rule against the lengths stored in her file | 4,464 of 4,468; 68 with slow motion left out |
 
 Elvia: Melting Moon is in the awakening window and plays an awakening piece. It
-costs no skill points, so the data gives it to both specs
-([`classes.md`](classes.md), "Awakening skills in Succession").
+is an awakening skill, which Succession does not have
+([`classes.md`](classes.md), "Awakening skills in Succession"). The app leaves it out of Awakening
+([decision 0083](../../../specs/decisions/0083-elvia-skills-are-left-out.md)).
 
 ### Footage of Succession
 
@@ -248,7 +249,6 @@ The full list:
    the runes ready and without.
 4. Both specs: Hidden Dagger Jutsu, Wheel of Wrath and Flow: Pinwheel Fury on
    one dummy with damage numbers on, to count the hits.
-5. The Elvia skill in Succession: can it be used at all?
 
 ## Succession: skills with damage
 
@@ -269,10 +269,10 @@ end, with nothing cutting it.
 | 3104 | Absolute: Shuriken Throw | 0 | 822% x1 | same | 117, 75 |
 | 3105 | Absolute: Throwing Kick | 5 | 1080% x1, 1080% x2 | same, with a key held or pressed | 79 |
 | 3106 | Absolute: Floor Sweeping | 5 | 1120% x1 | same | 67 |
-| 3107 | Absolute: Death's Descent | 15 | 3724% x1 | same, with a key held or pressed | 47 |
+| 3107 | Absolute: Death's Descent | 15 | 3724% x1 | same | 68 |
 | 3114 | Absolute: Heart Aiming | 20 | 2648% x2 | same | 76 |
 | 3117 | Absolute: Ghost Greeting | 9 | 1635% x2 | same | 112 |
-| 3118 | Absolute: Ground Thrust | 9 | 2250% x2 | same, with a key held or pressed | 28 |
+| 3118 | Absolute: Ground Thrust | 9 | 2250% x2 | same | 156 |
 | 3120 | Absolute: Tragic Blade | 10 | 893% x2, 2300% x2 | same | 158 |
 | 3121 | Absolute: Black Moonlight | 12 | 4746% x2 | same | 136 |
 | 3123 | Absolute: Shadow Slash | 0 | 1648% x1 | same | 64 |
@@ -326,7 +326,7 @@ end, with nothing cutting it.
 | 3104 | Absolute: Shuriken Throw | 0 | 822% x1 | same | 117, 75 |
 | 3105 | Absolute: Throwing Kick | 5 | 1080% x1, 1080% x2 | same, with a key held or pressed | 79 |
 | 3106 | Absolute: Floor Sweeping | 5 | 1120% x1 | same | 67 |
-| 3107 | Absolute: Death's Descent | 15 | 3724% x1 | same, with a key held or pressed | 47 |
+| 3107 | Absolute: Death's Descent | 15 | 3724% x1 | same | 68 |
 | 3108 | Absolute: Fatal Blow | 6 | 3084% x1 | same | 140, 131 |
 | 3109 | Absolute: Shadow Explosion | 12 | 2870% x1 | same, with every max used | 157 |
 | 3110 | Absolute: Fox Claw | 7 | 509% x2, 3304% x2 | same | 107, 92 |
@@ -337,7 +337,7 @@ end, with nothing cutting it.
 | 3115 | Absolute: Flash Slash | 15 | 3116% x2 | same | 361, 361 |
 | 3116 | Absolute: Shadow Clone | 10 | 3170% x2 | same | 92 |
 | 3117 | Absolute: Ghost Greeting | 9 | 1635% x2 | same | 112 |
-| 3118 | Absolute: Ground Thrust | 9 | 2250% x2 | same, with a key held or pressed | 28 |
+| 3118 | Absolute: Ground Thrust | 9 | 2250% x2 | same | 156 |
 | 3119 | Absolute: Shackles | 20 | 2224% x3 | same | 218 |
 | 3120 | Absolute: Tragic Blade | 10 | 893% x2, 2300% x2 | same | 158 |
 | 3121 | Absolute: Black Moonlight | 12 | 4746% x2 | same | 136 |

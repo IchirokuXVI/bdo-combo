@@ -17,8 +17,8 @@
    {"no": 1000, "skills": [1000], "name": "Furious Blow", "tier": 1},
    {"no": 1020, "skills": [4128], "name": "Prime: Heavy Strike III", "tier": 2},
    {"no": 1021, "skills": [4084], "name": "Prime: Spinning Slash IV", "tier": 1},
-   {"no": 1022, "skills": [4831], "name": "Succession: Charging Thrust", "tier": 2},
-   {"no": 1023, "skills": [2836, 4091], "name": "Prime: Ground Smash IV", "tier": 2},
+   {"no": 1022, "skills": [2835], "name": "Absolute: Charging Thrust", "tier": 2},
+   {"no": 1023, "skills": [4091], "name": "Prime: Ground Smash IV", "tier": 2},
    {"no": 1024, "skills": [2837], "name": "Absolute: Deep Thrust", "tier": 1},
    {"no": 1025, "skills": [2838], "name": "Absolute: Sideways Cut", "tier": 1},
    {"no": 1026, "skills": [2839], "name": "Absolute: Charging Slash", "tier": 1},
@@ -44,7 +44,7 @@
    {"no": 1020, "skills": [2833], "name": "Absolute: Heavy Strike", "tier": 2},
    {"no": 1021, "skills": [2834], "name": "Absolute: Spinning Slash", "tier": 1},
    {"no": 1022, "skills": [2835], "name": "Absolute: Charging Thrust", "tier": 2},
-   {"no": 1023, "skills": [1135, 2836], "name": "Absolute: Ground Smash", "tier": 2},
+   {"no": 1023, "skills": [2836], "name": "Absolute: Ground Smash", "tier": 2},
    {"no": 1024, "skills": [2837], "name": "Absolute: Deep Thrust", "tier": 1},
    {"no": 1025, "skills": [2838], "name": "Absolute: Sideways Cut", "tier": 1},
    {"no": 1026, "skills": [2839], "name": "Absolute: Charging Slash", "tier": 1},
@@ -91,7 +91,7 @@
    {"no": 319, "skills": [321], "name": "Evasive Landing Shot III", "tier": 1},
    {"no": 322, "skills": [2868], "name": "Absolute: Pinpoint", "tier": 1},
    {"no": 1005, "skills": [2854], "name": "Absolute: Dash Kick", "tier": 1},
-   {"no": 1006, "skills": [1093, 2855], "name": "Absolute: Charging Wind", "tier": 1},
+   {"no": 1006, "skills": [2855], "name": "Absolute: Charging Wind", "tier": 1},
    {"no": 1007, "skills": [2857], "name": "Absolute: Will of the Wind", "tier": 2},
    {"no": 1008, "skills": [2858], "name": "Absolute: Tearing Arrow", "tier": 2},
    {"no": 1009, "skills": [2859], "name": "Absolute: Penetrating Wind", "tier": 2},
@@ -120,9 +120,9 @@
    {"no": 6758, "skills": [6758], "name": "Guardian Wind", "tier": 2}
   ],
   "sorceress-succession": [
-   {"no": 163, "skills": [4605], "name": "Succession: Dark Backstep", "tier": 1},
+   {"no": 163, "skills": [163], "name": "Dark Backstep", "tier": 1},
    {"no": 164, "skills": [2882, 4585], "name": "Prime: Crow Flare III", "tier": 1},
-   {"no": 167, "skills": [4603], "name": "Succession: Beak Kick", "tier": 1},
+   {"no": 167, "skills": [2883], "name": "Absolute: Beak Kick", "tier": 1},
    {"no": 348, "skills": [4593], "name": "Prime: Bloody Calamity", "tier": 3},
    {"no": 379, "skills": [379], "name": "Dark Tendrils", "tier": 2},
    {"no": 380, "skills": [2885, 4592], "name": "Prime: Midnight Stinger", "tier": 1},
@@ -133,7 +133,7 @@
    {"no": 1054, "skills": [4579], "name": "Prime: Abyssal Flame III", "tier": 2},
    {"no": 1056, "skills": [4576], "name": "Prime: Claws of Darkness IV", "tier": 1},
    {"no": 1060, "skills": [582], "name": "Storming Crow II", "tier": 1},
-   {"no": 1204, "skills": [2877, 4594], "name": "Prime: Dark Flame", "tier": 2},
+   {"no": 1204, "skills": [4594], "name": "Prime: Dark Flame", "tier": 2},
    {"no": 1356, "skills": [1356], "name": "Shard Explosion", "tier": 3},
    {"no": 1359, "skills": [200], "name": "Prime: Darkness Released", "tier": 2},
    {"no": 1417, "skills": [4595], "name": "Prime: Rushing Crow", "tier": 1},
@@ -155,7 +155,7 @@
    {"no": 1054, "skills": [2875], "name": "Absolute: Abyssal Flame", "tier": 2},
    {"no": 1056, "skills": [2876], "name": "Absolute: Claws of Darkness", "tier": 1},
    {"no": 1060, "skills": [582], "name": "Storming Crow II", "tier": 1},
-   {"no": 1204, "skills": [1205, 2877], "name": "Absolute: Dark Flame", "tier": 2},
+   {"no": 1204, "skills": [2877], "name": "Absolute: Dark Flame", "tier": 2},
    {"no": 1356, "skills": [1356], "name": "Shard Explosion", "tier": 3},
    {"no": 1359, "skills": [2880], "name": "Absolute: Darkness Released", "tier": 2},
    {"no": 1417, "skills": [2887], "name": "Absolute: Rushing Crow", "tier": 1},
@@ -204,7 +204,7 @@
    {"no": 1039, "skills": [2894], "name": "Absolute: Tackling Rock", "tier": 2},
    {"no": 1040, "skills": [1294], "name": "Shake Off IV", "tier": 1},
    {"no": 1041, "skills": [1166, 2895], "name": "Absolute: Fierce Strike", "tier": 2},
-   {"no": 1042, "skills": [1171, 2896], "name": "Absolute: Frenzied Destroyer", "tier": 2},
+   {"no": 1042, "skills": [2896], "name": "Absolute: Frenzied Destroyer", "tier": 2},
    {"no": 1043, "skills": [2897], "name": "Absolute: Predatory Hunt", "tier": 3},
    {"no": 1044, "skills": [2898], "name": "Absolute: Raging Thunder", "tier": 3},
    {"no": 1392, "skills": [1392], "name": "Time to Rock", "tier": 2},
@@ -230,19 +230,19 @@
    {"no": 15, "skills": [4505], "name": "Prime: Jolt Wave", "tier": 2},
    {"no": 85, "skills": [87], "name": "Flash: Pole Thrust III", "tier": 1},
    {"no": 129, "skills": [2930], "name": "Absolute: Whiplash", "tier": 1},
-   {"no": 208, "skills": [2931, 4494], "name": "Prime: Upward Claw IV", "tier": 2},
-   {"no": 235, "skills": [2933, 4506], "name": "Prime: Fearful Trembling", "tier": 2},
+   {"no": 208, "skills": [4494], "name": "Prime: Upward Claw IV", "tier": 2},
+   {"no": 235, "skills": [4506], "name": "Prime: Fearful Trembling", "tier": 2},
    {"no": 240, "skills": [2934], "name": "Absolute: Stretch Kick", "tier": 1},
    {"no": 1065, "skills": [2918], "name": "Absolute: Evasive Attack", "tier": 1},
    {"no": 1067, "skills": [2921], "name": "Absolute: Flash", "tier": 2},
-   {"no": 1068, "skills": [2924, 4497], "name": "Prime: Void Lightning III", "tier": 2},
-   {"no": 1069, "skills": [2925, 4500], "name": "Prime: Trample III", "tier": 1},
-   {"no": 1070, "skills": [2926, 4842], "name": "Succession: Scratch", "tier": 2},
-   {"no": 1071, "skills": [2927, 4504], "name": "Prime: Throat-Burn", "tier": 2},
-   {"no": 1073, "skills": [2928, 4490], "name": "Prime: Roaring IV", "tier": 2},
-   {"no": 1074, "skills": [2929, 4503], "name": "Prime: Surging Tide III", "tier": 2},
+   {"no": 1068, "skills": [4497], "name": "Prime: Void Lightning III", "tier": 2},
+   {"no": 1069, "skills": [4500], "name": "Prime: Trample III", "tier": 1},
+   {"no": 1070, "skills": [2926], "name": "Absolute: Scratch", "tier": 2},
+   {"no": 1071, "skills": [4504], "name": "Prime: Throat-Burn", "tier": 2},
+   {"no": 1073, "skills": [4490], "name": "Prime: Roaring IV", "tier": 2},
+   {"no": 1074, "skills": [4503], "name": "Prime: Surging Tide III", "tier": 2},
    {"no": 1306, "skills": [1306], "name": "Dark Gaoler", "tier": 2},
-   {"no": 1308, "skills": [2932, 4507], "name": "Prime: Lightning of Earth", "tier": 2},
+   {"no": 1308, "skills": [4507], "name": "Prime: Lightning of Earth", "tier": 2},
    {"no": 4778, "skills": [4778], "name": "Prime: Moonlight Strike", "tier": 1},
    {"no": 4779, "skills": [4779], "name": "Prime: Allround Spinner", "tier": 2}
   ],
@@ -256,14 +256,14 @@
    {"no": 240, "skills": [2934], "name": "Absolute: Stretch Kick", "tier": 1},
    {"no": 1065, "skills": [2918], "name": "Absolute: Evasive Attack", "tier": 1},
    {"no": 1067, "skills": [2921], "name": "Absolute: Flash", "tier": 2},
-   {"no": 1068, "skills": [1229, 2924], "name": "Absolute: Void Lightning", "tier": 2},
+   {"no": 1068, "skills": [2924], "name": "Absolute: Void Lightning", "tier": 2},
    {"no": 1069, "skills": [2925], "name": "Absolute: Trample", "tier": 1},
-   {"no": 1070, "skills": [1234, 2926], "name": "Absolute: Scratch", "tier": 2},
+   {"no": 1070, "skills": [2926], "name": "Absolute: Scratch", "tier": 2},
    {"no": 1071, "skills": [2927], "name": "Absolute: Throat-Burn", "tier": 2},
-   {"no": 1073, "skills": [1245, 2928], "name": "Absolute: Roaring", "tier": 2},
-   {"no": 1074, "skills": [1295, 2929], "name": "Absolute: Surging Tide", "tier": 2},
+   {"no": 1073, "skills": [2928], "name": "Absolute: Roaring", "tier": 2},
+   {"no": 1074, "skills": [2929], "name": "Absolute: Surging Tide", "tier": 2},
    {"no": 1306, "skills": [1306], "name": "Dark Gaoler", "tier": 2},
-   {"no": 1308, "skills": [1311, 2932], "name": "Absolute: Lightning of Earth", "tier": 2},
+   {"no": 1308, "skills": [2932], "name": "Absolute: Lightning of Earth", "tier": 2},
    {"no": 1910, "skills": [1912], "name": "Skybound Stab III", "tier": 2},
    {"no": 1913, "skills": [1916], "name": "Beast Rampage IV", "tier": 1},
    {"no": 1918, "skills": [1921], "name": "Allround Spinner IV", "tier": 2},
@@ -335,7 +335,7 @@
    {"no": 6468, "skills": [6468], "name": "Eradicate", "tier": 2}
   ],
   "maehwa-succession": [
-   {"no": 1515, "skills": [3176, 4185], "name": "Prime: Whirlwind Cut", "tier": 1},
+   {"no": 1515, "skills": [4185], "name": "Prime: Whirlwind Cut", "tier": 1},
    {"no": 1523, "skills": [3177], "name": "Absolute: Retaliation", "tier": 3},
    {"no": 1535, "skills": [3182, 4677], "name": "Prime: Carver IV", "tier": 2},
    {"no": 1539, "skills": [3183], "name": "Absolute: Stub Arrow", "tier": 3},
@@ -373,7 +373,7 @@
    {"no": 1572, "skills": [3191], "name": "Absolute: Red Moon", "tier": 2},
    {"no": 1577, "skills": [3192], "name": "Absolute: Cyclone Slash", "tier": 2},
    {"no": 1579, "skills": [3193], "name": "Absolute: Blind Slash", "tier": 2},
-   {"no": 1582, "skills": [1586, 3194], "name": "Absolute: Decapitation", "tier": 2},
+   {"no": 1582, "skills": [3194], "name": "Absolute: Decapitation", "tier": 2},
    {"no": 1594, "skills": [3195], "name": "Absolute: Backstep Slash", "tier": 1},
    {"no": 2040, "skills": [2043], "name": "Tenacious Edge IV", "tier": 1},
    {"no": 2044, "skills": [2047], "name": "Moonrise IV", "tier": 2},
@@ -395,11 +395,11 @@
    {"no": 730, "skills": [730], "name": "Shield Push", "tier": 1},
    {"no": 731, "skills": [4144], "name": "Prime: Shining Dash", "tier": 2},
    {"no": 732, "skills": [3202, 4220], "name": "Prime: Sword of Judgment IV", "tier": 1},
-   {"no": 739, "skills": [3214, 4226], "name": "Prime: Divine Power IV", "tier": 2},
+   {"no": 739, "skills": [4226], "name": "Prime: Divine Power IV", "tier": 2},
    {"no": 750, "skills": [752], "name": "Righteous Charge III", "tier": 2},
    {"no": 754, "skills": [3206], "name": "Absolute: Skyward Strike", "tier": 1},
    {"no": 757, "skills": [4223], "name": "Prime: Glaring Slash IV", "tier": 2},
-   {"no": 765, "skills": [3218, 4217], "name": "Prime: Celestial Spear III", "tier": 2},
+   {"no": 765, "skills": [4217], "name": "Prime: Celestial Spear III", "tier": 2},
    {"no": 772, "skills": [4215], "name": "Prime: Judgment of Light III", "tier": 3},
    {"no": 1476, "skills": [3197], "name": "Absolute: Forward Slash", "tier": 1},
    {"no": 1479, "skills": [7745], "name": "Prime: Severing Light", "tier": 2},
@@ -510,8 +510,8 @@
    {"no": 949, "skills": [4721], "name": "Fatal Blow", "tier": 2},
    {"no": 958, "skills": [4720], "name": "Fox Claw", "tier": 2},
    {"no": 962, "skills": [3111], "name": "Shadow Stomp", "tier": 2},
-   {"no": 966, "skills": [3112, 5322], "name": "Ankle Cutter", "tier": 2},
-   {"no": 972, "skills": [3113, 5321], "name": "Crescent Slash", "tier": 2},
+   {"no": 966, "skills": [3112], "name": "Ankle Cutter", "tier": 2},
+   {"no": 972, "skills": [3113], "name": "Crescent Slash", "tier": 2},
    {"no": 980, "skills": [4722], "name": "Smokescreen", "tier": 2},
    {"no": 988, "skills": [3116], "name": "Shadow Clone", "tier": 2},
    {"no": 991, "skills": [3117], "name": "Ghost Greeting", "tier": 2},
@@ -626,12 +626,9 @@
    {"no": 887, "skills": [3141], "name": "Absolute: Concentrated Magic Arrow", "tier": 1},
    {"no": 912, "skills": [3146], "name": "Absolute: Earth's Response", "tier": 1},
    {"no": 2169, "skills": [2169], "name": "Earthen Eruption", "tier": 2},
-   {"no": 4961, "skills": [4961], "name": "Prime: Equilibrium Break", "tier": 2},
    {"no": 4962, "skills": [4962], "name": "Prime: Equilibrium Break", "tier": 2},
-   {"no": 4963, "skills": [4963], "name": "Prime: Voltaic Pulse", "tier": 2},
-   {"no": 4965, "skills": [4965], "name": "Prime: Aqua Jail Explosion", "tier": 2},
+   {"no": 4964, "skills": [4964], "name": "Prime: Voltaic Pulse", "tier": 2},
    {"no": 4966, "skills": [4966], "name": "Prime: Aqua Jail Explosion", "tier": 2},
-   {"no": 4967, "skills": [4967], "name": "Prime: Bolide of Destruction", "tier": 2},
    {"no": 4968, "skills": [4968], "name": "Prime: Bolide of Destruction", "tier": 2},
    {"no": 4998, "skills": [4998], "name": "Prime: Voltaic Discharge: Focus", "tier": 3},
    {"no": 4999, "skills": [4999], "name": "Prime: Voltaic Discharge: Diffuse", "tier": 3}
@@ -679,7 +676,6 @@
    {"no": 2543, "skills": [5348], "name": "Prime: Crimson Fang IV", "tier": 1},
    {"no": 2547, "skills": [3052], "name": "Absolute: Explosive Blow", "tier": 1},
    {"no": 2556, "skills": [3094], "name": "Absolute: Stalking Wolf", "tier": 2},
-   {"no": 2562, "skills": [2565], "name": "Ultimate Crush IV", "tier": 2},
    {"no": 5361, "skills": [5361], "name": "Prime: Rampaging Predator", "tier": 2},
    {"no": 5362, "skills": [5362], "name": "Prime: Skull Crusher", "tier": 2},
    {"no": 5372, "skills": [5372], "name": "Heart and Soul", "tier": 2}
@@ -778,12 +774,11 @@
    {"no": 2972, "skills": [3318], "name": "Absolute: Catasetum", "tier": 2},
    {"no": 2973, "skills": [3319], "name": "Absolute: Wind Orchid", "tier": 2},
    {"no": 3147, "skills": [3321, 4901], "name": "Prime: Spring Breeze III", "tier": 2},
-   {"no": 3267, "skills": [3296], "name": "Bridled Despair IV", "tier": 2},
    {"no": 4919, "skills": [4919], "name": "Prime: Bleeding Hearts", "tier": 2},
    {"no": 7154, "skills": [7154], "name": "Fatal Attraction", "tier": 2}
   ],
   "lahn-awakening": [
-   {"no": 2948, "skills": [3301, 3302], "name": "Absolute: Pendulum Kick", "tier": 1},
+   {"no": 2948, "skills": [3301], "name": "Absolute: Pendulum Kick", "tier": 1},
    {"no": 2950, "skills": [3303], "name": "Absolute: Crescent Barrage", "tier": 2},
    {"no": 2951, "skills": [3304], "name": "Absolute: Soul Ascent", "tier": 1},
    {"no": 2952, "skills": [3305], "name": "Absolute: Blooming Nether Flower", "tier": 2},
@@ -853,7 +848,7 @@
    {"no": 2299, "skills": [3073], "name": "Absolute: Scarring Slash", "tier": 1},
    {"no": 2330, "skills": [4810], "name": "Prime: Pervasive Darkness", "tier": 1},
    {"no": 2342, "skills": [4808], "name": "Prime: Lunacy of Vedir III", "tier": 2},
-   {"no": 2343, "skills": [3086, 4794], "name": "Prime: Enforcement III", "tier": 1},
+   {"no": 2343, "skills": [4794], "name": "Prime: Enforcement III", "tier": 1},
    {"no": 2357, "skills": [3077], "name": "Absolute: Shadow Bullet", "tier": 1},
    {"no": 2359, "skills": [4805], "name": "Prime: Obsidian Ashes IV", "tier": 3},
    {"no": 2360, "skills": [3091], "name": "Absolute: Corrupt Ground", "tier": 3},
@@ -865,7 +860,7 @@
    {"no": 2254, "skills": [3079], "name": "Absolute: Air Strike", "tier": 2},
    {"no": 2257, "skills": [3088], "name": "Absolute: Kamasylvia Slash", "tier": 2},
    {"no": 2262, "skills": [3081], "name": "Absolute: Slanted Balance", "tier": 1},
-   {"no": 2263, "skills": [2361, 3083], "name": "Absolute: Ravage Rake", "tier": 1},
+   {"no": 2263, "skills": [3083], "name": "Absolute: Ravage Rake", "tier": 1},
    {"no": 2267, "skills": [2362, 3076], "name": "Absolute: Hidden Strike", "tier": 1},
    {"no": 2268, "skills": [3075], "name": "Absolute: Unveiled Dagger", "tier": 1},
    {"no": 2269, "skills": [3089], "name": "Absolute: Wheel of Fortune", "tier": 2},
@@ -969,8 +964,6 @@
    {"no": 5580, "skills": [5691], "name": "Prime: Descent IV", "tier": 2},
    {"no": 5599, "skills": [5703], "name": "Succession: Haladie Assault", "tier": 2},
    {"no": 5605, "skills": [5666], "name": "Prime: Aal's Dominion", "tier": 2},
-   {"no": 5625, "skills": [5628], "name": "Inquisition IV", "tier": 1},
-   {"no": 5629, "skills": [5632], "name": "Sin Splitter IV", "tier": 2},
    {"no": 5669, "skills": [5669], "name": "Prime: Dune Slash", "tier": 2},
    {"no": 5670, "skills": [5670], "name": "Prime: Binding Spirals", "tier": 2}
   ],
@@ -1007,14 +1000,14 @@
    {"no": 5731, "skills": [5958], "name": "Prime: Stamma's Mate IV", "tier": 2},
    {"no": 5737, "skills": [5950], "name": "Prime: Bitter Reign IV", "tier": 2},
    {"no": 5743, "skills": [5747], "name": "Absolute: Chain Strike", "tier": 1},
-   {"no": 5748, "skills": [5932], "name": "Succession: Rime Ice", "tier": 1},
+   {"no": 5748, "skills": [5830], "name": "Absolute: Command: Rime Ice", "tier": 1},
    {"no": 5752, "skills": [5968], "name": "Succession: Face the Darkness", "tier": 1},
    {"no": 5759, "skills": [5973], "name": "Succession: Vengeful Star", "tier": 1},
    {"no": 5765, "skills": [5954], "name": "Prime: Icy Thorns IV", "tier": 1},
    {"no": 5770, "skills": [5970], "name": "Prime: Frozen Earth", "tier": 2},
    {"no": 5776, "skills": [5780], "name": "Absolute: Command: Blooming Icy Thorns", "tier": 2},
    {"no": 5781, "skills": [5961], "name": "Prime: Quoratum's Ascension III", "tier": 1},
-   {"no": 5784, "skills": [5972], "name": "Succession: Affliction", "tier": 1},
+   {"no": 5784, "skills": [5790], "name": "Absolute: Affliction", "tier": 1},
    {"no": 5791, "skills": [5964], "name": "Prime: Fianchetto III", "tier": 2},
    {"no": 5797, "skills": [5969], "name": "Prime: Frozen Darkness", "tier": 2},
    {"no": 5814, "skills": [5833], "name": "Absolute: Icy Kiss", "tier": 1},
@@ -1118,7 +1111,6 @@
    {"no": 6587, "skills": [6646], "name": "Prime: Ocean's Pearl III", "tier": 2},
    {"no": 6592, "skills": [6668], "name": "Absolute: Overflow", "tier": 2},
    {"no": 6662, "skills": [6665], "name": "Absolute: Tide's Kiss", "tier": 2},
-   {"no": 6704, "skills": [6704], "name": "Pirate's Life For Me", "tier": 1},
    {"no": 6731, "skills": [6731], "name": "Prime: Cap'n's Orders: Open Fire!", "tier": 2},
    {"no": 6732, "skills": [6732], "name": "Prime: Ocean's Allure", "tier": 2},
    {"no": 6736, "skills": [6736], "name": "Vigor Rush", "tier": 2}
@@ -1177,11 +1169,9 @@
    {"no": 6878, "skills": [6923], "name": "Prime: Abyssal Fang", "tier": 1},
    {"no": 6883, "skills": [6918], "name": "Prime: Embers", "tier": 1},
    {"no": 6887, "skills": [6891], "name": "Absolute: Dragon's Maw", "tier": 2},
-   {"no": 6929, "skills": [7067], "name": "Succession: Azure Onslaught", "tier": 1},
+   {"no": 6929, "skills": [6932], "name": "Absolute: Azure Onslaught", "tier": 1},
    {"no": 6980, "skills": [6980], "name": "Prime: Sundering Claw", "tier": 2},
    {"no": 6981, "skills": [6981], "name": "Prime: Ascent", "tier": 2},
-   {"no": 6989, "skills": [6992], "name": "Tip of the Scale IV", "tier": 2},
-   {"no": 7021, "skills": [7024], "name": "Tip of the Scale IV", "tier": 2},
    {"no": 7046, "skills": [7046], "name": "Brimbolt Annihilation", "tier": 2}
   ],
   "drakania-awakening": [
@@ -1235,7 +1225,7 @@
    {"no": 7562, "skills": [7565], "name": "Absolute: Pummel", "tier": 1},
    {"no": 7566, "skills": [7569], "name": "Absolute: Fandown", "tier": 1},
    {"no": 7570, "skills": [7620], "name": "Prime: Flutter Kick IV", "tier": 1},
-   {"no": 7574, "skills": [7577, 7624], "name": "Prime: Fan Kick IV", "tier": 1},
+   {"no": 7574, "skills": [7624], "name": "Prime: Fan Kick IV", "tier": 1},
    {"no": 7578, "skills": [7633], "name": "Prime: Cloudrise III", "tier": 2},
    {"no": 7594, "skills": [7608], "name": "Prime: Sagoonja: Chrysanth", "tier": 2},
    {"no": 7603, "skills": [7616], "name": "Prime: Sagoonja: Orchid IV", "tier": 2},
@@ -1255,7 +1245,7 @@
    {"no": 7562, "skills": [7565], "name": "Absolute: Pummel", "tier": 1},
    {"no": 7566, "skills": [7569], "name": "Absolute: Fandown", "tier": 1},
    {"no": 7570, "skills": [7573], "name": "Absolute: Flutter Kick", "tier": 1},
-   {"no": 7574, "skills": [7576, 7577], "name": "Absolute: Fan Kick", "tier": 1},
+   {"no": 7574, "skills": [7577], "name": "Absolute: Fan Kick", "tier": 1},
    {"no": 7578, "skills": [7583], "name": "Absolute: Cloudrise", "tier": 2},
    {"no": 7594, "skills": [7597], "name": "Absolute: Sagoonja: Chrysanth", "tier": 2},
    {"no": 7603, "skills": [7606], "name": "Absolute: Sagoonja: Orchid", "tier": 2},
@@ -1293,8 +1283,6 @@
    {"no": 7239, "skills": [7283], "name": "Prime: Ghost Bomb", "tier": 1},
    {"no": 7251, "skills": [7251], "name": "Prime: Fan of Flames", "tier": 2},
    {"no": 7252, "skills": [7252], "name": "Prime: Nukduri Dance", "tier": 2},
-   {"no": 7329, "skills": [7332], "name": "Emberclaw Torrent IV", "tier": 2},
-   {"no": 7337, "skills": [7340], "name": "Twirling Foxflare IV", "tier": 2},
    {"no": 7388, "skills": [7388], "name": "Foxflare Fling", "tier": 2}
   ],
   "maegu-awakening": [
@@ -1377,10 +1365,9 @@
    {"no": 8671, "skills": [8739], "name": "Prime: Spring Frost", "tier": 2},
    {"no": 8675, "skills": [8678], "name": "Absolute: Cloud Shield", "tier": 2},
    {"no": 8681, "skills": [8681], "name": "Flow: Velum Slash", "tier": 1},
-   {"no": 8684, "skills": [8686, 8831], "name": "Succession: Airy Piercer", "tier": 1},
+   {"no": 8684, "skills": [8686], "name": "Absolute: Airy Piercer", "tier": 1},
    {"no": 8713, "skills": [8713], "name": "Prime: Cloud General", "tier": 2},
-   {"no": 8767, "skills": [8767], "name": "Prime: Four Seasons", "tier": 3},
-   {"no": 8782, "skills": [8785], "name": "Wood: Bend IV", "tier": 2}
+   {"no": 8767, "skills": [8767], "name": "Prime: Four Seasons", "tier": 3}
   ],
   "dosa-awakening": [
    {"no": 8612, "skills": [8615], "name": "Absolute: Cloudveil", "tier": 1},
@@ -1440,21 +1427,21 @@
    {"no": 9056, "skills": [9056], "name": "From Canary with Love", "tier": 2}
   ],
   "wukong-ascension": [
-   {"no": 9511, "skills": [9511], "name": "Move", "tier": 1},
-   {"no": 9515, "skills": [9516], "name": "To Shreds II", "tier": 1},
+   {"no": 9511, "skills": [9512], "name": "Move Outta My Way!", "tier": 1},
+   {"no": 9515, "skills": [9517], "name": "To Shreds You Say?!", "tier": 1},
    {"no": 9518, "skills": [9603], "name": "Strike 'Em!", "tier": 2},
-   {"no": 9519, "skills": [9521], "name": "Stretch III", "tier": 2},
-   {"no": 9528, "skills": [9530], "name": "Smash III", "tier": 2},
-   {"no": 9533, "skills": [9535], "name": "Hold It III", "tier": 2},
-   {"no": 9537, "skills": [9539], "name": "Pierce III", "tier": 1},
-   {"no": 9541, "skills": [9543], "name": "Crush III", "tier": 2},
-   {"no": 9546, "skills": [9548], "name": "Explode III", "tier": 2},
-   {"no": 9550, "skills": [9552], "name": "Extend III", "tier": 2},
-   {"no": 9554, "skills": [9556], "name": "Scorch III", "tier": 2},
-   {"no": 9558, "skills": [9560], "name": "Impale III", "tier": 2},
-   {"no": 9562, "skills": [9564], "name": "Tusita's Gourd III", "tier": 1},
-   {"no": 9565, "skills": [9567], "name": "It Ain't Over III", "tier": 1},
-   {"no": 9569, "skills": [9571], "name": "Again III", "tier": 1},
+   {"no": 9519, "skills": [9522], "name": "Stretch Further!", "tier": 2},
+   {"no": 9528, "skills": [9531], "name": "Smash 'em Flat!", "tier": 2},
+   {"no": 9533, "skills": [9536], "name": "Hold It Right There!", "tier": 2},
+   {"no": 9537, "skills": [9540], "name": "Pierce Through!", "tier": 1},
+   {"no": 9541, "skills": [9544], "name": "Crush to Bits!", "tier": 2},
+   {"no": 9546, "skills": [9549], "name": "Explode 'em All!", "tier": 2},
+   {"no": 9550, "skills": [9553], "name": "Extend Longer!", "tier": 2},
+   {"no": 9554, "skills": [9557], "name": "Scorch It All!", "tier": 2},
+   {"no": 9558, "skills": [9561], "name": "Impale Through!", "tier": 2},
+   {"no": 9562, "skills": [9618], "name": "Unleashed: Tusita's Gourd", "tier": 1},
+   {"no": 9565, "skills": [9568], "name": "It Ain't Over Yet!", "tier": 1},
+   {"no": 9569, "skills": [9572], "name": "Once Again!", "tier": 1},
    {"no": 9606, "skills": [9608], "name": "Tormenting Spike III", "tier": 2},
    {"no": 9609, "skills": [9611], "name": "Upheaval III", "tier": 2},
    {"no": 9612, "skills": [9614], "name": "Buddha's Finger III", "tier": 1},
@@ -1526,9 +1513,7 @@
    {"no": 4068, "name": "Prime: Earth Tremor"},
    {"no": 4070, "name": "Prime: Take Down"},
    {"no": 4075, "name": "Prime: Fitness Training V"},
-   {"no": 4081, "name": "Prime: Evasion"},
-   {"no": 4832, "name": "Succession: Guard"},
-   {"no": 6760, "name": "Succession: War Cry"}
+   {"no": 4081, "name": "Prime: Evasion"}
   ],
   "ranger-succession": [
    {"no": 4107, "name": "Succession: Feathers of Lemoria"},
@@ -1536,23 +1521,15 @@
    {"no": 4113, "name": "Prime: Spirit's Blessing V"},
    {"no": 4114, "name": "Prime: Feathers of the Spirits"},
    {"no": 4117, "name": "Prime: Extreme Charging Wind"},
-   {"no": 4134, "name": "Prime: Ultimate: Descending Current"},
-   {"no": 4833, "name": "Succession: Call from Sky"},
-   {"no": 7153, "name": "Succession: Twisting Wind"}
+   {"no": 4134, "name": "Prime: Ultimate: Descending Current"}
   ],
   "sorceress-succession": [
    {"no": 4563, "name": "Succession: Abyssal Contract"},
    {"no": 4564, "name": "Prime: Abyssal Vanguard"},
    {"no": 4590, "name": "Prime: Dark Manipulation V"},
-   {"no": 4591, "name": "Prime: Agent of Abyss"},
-   {"no": 4604, "name": "Succession: Ultimate: Shadow Eruption"},
-   {"no": 4859, "name": "Succession: Imminent Doom"},
-   {"no": 4862, "name": "Succession: Signs of Agony"},
-   {"no": 5326, "name": "Succession: Dark Trade"}
+   {"no": 4591, "name": "Prime: Agent of Abyss"}
   ],
   "berserker-succession": [
-   {"no": 1813, "name": "Succession: Ultimate: Frenzied Destroyer"},
-   {"no": 1815, "name": "Succession: Falling Rock"},
    {"no": 5410, "name": "Succession: Feral Roar"},
    {"no": 5411, "name": "Prime: Berserk Form"},
    {"no": 5412, "name": "Prime: Fort of Giant"},
@@ -1566,53 +1543,40 @@
    {"no": 4476, "name": "Prime: Heuklang's Aura"},
    {"no": 4477, "name": "Prime: Summon Heuklang"},
    {"no": 4482, "name": "Prime: Fortune's Blessing V"},
-   {"no": 4841, "name": "Prime: Legendary Leap"},
-   {"no": 4843, "name": "Succession: Tree Climb"}
+   {"no": 4841, "name": "Prime: Legendary Leap"}
   ],
   "musa-succession": [
    {"no": 4734, "name": "Succession: Musa's Resolve"},
    {"no": 4739, "name": "Prime: Wanderer's Blade V"},
    {"no": 4740, "name": "Prime: Serene Mind"},
-   {"no": 4766, "name": "Prime: Eye of the Storm"},
-   {"no": 6121, "name": "Succession: Rising Storm: Blaze"}
+   {"no": 4766, "name": "Prime: Eye of the Storm"}
   ],
   "maehwa-succession": [
    {"no": 4170, "name": "Succession: Maehwa's Conviction"},
    {"no": 4175, "name": "Prime: Sharp Blade V"},
    {"no": 4176, "name": "Prime: Blooming Stride"},
-   {"no": 4243, "name": "Prime: Blade of Maehwa"},
-   {"no": 6793, "name": "Succession: Maehwa's Will"}
+   {"no": 4243, "name": "Prime: Blade of Maehwa"}
   ],
   "valkyrie-succession": [
    {"no": 4135, "name": "Succession: Valkyrie's Vow"},
    {"no": 4140, "name": "Prime: Holy Prayer V"},
    {"no": 4141, "name": "Prime: Noble Will"},
    {"no": 4142, "name": "Prime: Glory of Enslar"},
-   {"no": 4143, "name": "Prime: Just Counter"},
-   {"no": 4835, "name": "Succession: Flow: Sharp Counter"},
-   {"no": 4836, "name": "Succession: Flow: Spinning Shield"},
-   {"no": 4857, "name": "Succession: Ultimate Righteous Charge"},
-   {"no": 5325, "name": "Succession: Ultimate: Severing Light"},
-   {"no": 6475, "name": "Succession: Absolute: Heaven's Echo"}
+   {"no": 4143, "name": "Prime: Just Counter"}
   ],
   "kunoichi-succession": [
    {"no": 4629, "name": "Succession: Lament of Silence"},
    {"no": 4630, "name": "Prime: Ninjutsu Commence"},
    {"no": 4632, "name": "Prime: Shadow Brand"},
    {"no": 4637, "name": "Prime: Shadow Embrace V"},
-   {"no": 4860, "name": "Succession: Block Jump"},
-   {"no": 4861, "name": "Succession: Kunai Throw"},
    {"no": 4976, "name": "Prime: Ghost Step III"}
   ],
   "ninja-succession": [
-   {"no": 2080, "name": "Succession: Ninjutsu: Concealment"},
    {"no": 4690, "name": "Succession: Shadow of Darkness"},
    {"no": 4691, "name": "Prime: Malicious Cut"},
    {"no": 4693, "name": "Prime: Shadow Blade"},
    {"no": 4698, "name": "Prime: Mantle of Darkness V"},
    {"no": 4723, "name": "Prime: Evasive Shuriken Malice"},
-   {"no": 5323, "name": "Succession: Block Jump"},
-   {"no": 5324, "name": "Succession: Shuriken Throw"},
    {"no": 6796, "name": "Prime: Heart Aiming"}
   ],
   "wizard-succession": [
@@ -1629,7 +1593,6 @@
    {"no": 4958, "name": "Prime: Earth's Response: Destruction"},
    {"no": 4959, "name": "Prime: Earthquake: Evade"},
    {"no": 4960, "name": "Prime: Earthquake: Destruction"},
-   {"no": 4980, "name": "Succession: Magical Evasion"},
    {"no": 4981, "name": "Prime: Elemental Flow"},
    {"no": 4993, "name": "Prime: Fireball Explosion: Areal III"},
    {"no": 4995, "name": "Prime: Fireball Explosion: Spread III"},
@@ -1647,7 +1610,6 @@
    {"no": 4950, "name": "Prime: Blizzard: Storm"},
    {"no": 4957, "name": "Prime: Earth's Response: Flow"},
    {"no": 4958, "name": "Prime: Earth's Response: Destruction"},
-   {"no": 4980, "name": "Succession: Magical Evasion"},
    {"no": 4988, "name": "Prime: Meteor Shower: Areal"},
    {"no": 4989, "name": "Prime: Meteor Shower: Focus"},
    {"no": 4993, "name": "Prime: Fireball Explosion: Areal III"},
@@ -1663,19 +1625,10 @@
    {"no": 5461, "name": "Prime: Residual Lightning: High Voltage III"}
   ],
   "striker-succession": [
-   {"no": 2586, "name": "Succession: Combo: Hurricane"},
-   {"no": 2587, "name": "Succession: Rising Blast Combo"},
    {"no": 5328, "name": "Succession: Striker's Vigor"},
    {"no": 5329, "name": "Prime: Unleashing Potential"},
    {"no": 5330, "name": "Prime: Discharge Energy"},
-   {"no": 5335, "name": "Prime: Hidden Predator V"},
-   {"no": 5365, "name": "Succession: Ankle Hook"},
-   {"no": 5366, "name": "Succession: Martial Deva"},
-   {"no": 5367, "name": "Succession: Flow: Bombardment"},
-   {"no": 5368, "name": "Succession: Flow: Savage Fang"},
-   {"no": 5369, "name": "Succession: Combo: Final Blow"},
-   {"no": 5370, "name": "Succession: Crouching Wolf"},
-   {"no": 5371, "name": "Succession: Flash Step"}
+   {"no": 5335, "name": "Prime: Hidden Predator V"}
   ],
   "mystic-succession": [
    {"no": 5373, "name": "Succession: Mystic's Force"},
@@ -1683,12 +1636,7 @@
    {"no": 5376, "name": "Prime: Mountain Flow"},
    {"no": 5381, "name": "Prime: Mountain Aura V"},
    {"no": 5405, "name": "Prime: Scissor Kick"},
-   {"no": 5457, "name": "Succession: Martial Spirit"},
-   {"no": 5458, "name": "Succession: Flash Step"},
-   {"no": 5463, "name": "Succession: Flow: Blowdrive"},
-   {"no": 5464, "name": "Succession: Combo: Hurricane"},
-   {"no": 5465, "name": "Succession: Crouching Wolf"},
-   {"no": 6476, "name": "Succession: Silent Step"}
+   {"no": 5457, "name": "Succession: Martial Spirit"}
   ],
   "lahn-succession": [
    {"no": 4884, "name": "Succession: Heavenly Waltz"},
@@ -1697,15 +1645,9 @@
    {"no": 4892, "name": "Prime: Blooming Aroma V"},
    {"no": 4895, "name": "Prime: Pendulum Cleaver III"},
    {"no": 4915, "name": "Prime: Primrose Sprint"},
-   {"no": 4918, "name": "Prime: Phantom Dance"},
-   {"no": 4928, "name": "Succession: Flow: Pendulum Kick"},
-   {"no": 4930, "name": "Succession: Flow: Nimbus Stride"},
-   {"no": 5452, "name": "Succession: Nimbus Stride"}
+   {"no": 4918, "name": "Prime: Phantom Dance"}
   ],
   "dark-knight-succession": [
-   {"no": 2274, "name": "Succession: Flow: Ravage Rake"},
-   {"no": 2375, "name": "Succession: Absolute: Shadow Bullet"},
-   {"no": 2376, "name": "Succession: Phantasmal Snare"},
    {"no": 4780, "name": "Succession: Wrath of Vedir"},
    {"no": 4781, "name": "Prime: Spirit Absorption"},
    {"no": 4782, "name": "Prime: Wind of the Spirit"},
@@ -1718,8 +1660,7 @@
    {"no": 5213, "name": "Prime: Omua's Aura"},
    {"no": 5220, "name": "Prime: Frostbitten Axe V"},
    {"no": 5221, "name": "Prime: Black Blood Blessing"},
-   {"no": 5227, "name": "Succession: Dragon's Calling"},
-   {"no": 5240, "name": "Succession: Juggernaut"}
+   {"no": 5227, "name": "Succession: Dragon's Calling"}
   ],
   "hashashin-succession": [
    {"no": 5616, "name": "Succession: Dark Tornado"},
@@ -1727,10 +1668,7 @@
    {"no": 5659, "name": "Prime: Seer of the Sands"},
    {"no": 5664, "name": "Prime: Savior of the Sands V"},
    {"no": 5667, "name": "Prime: Aal's Breath"},
-   {"no": 5668, "name": "Prime: Sand Warp"},
-   {"no": 5702, "name": "Succession: Arid Assault"},
-   {"no": 5704, "name": "Succession: Sand Warp"},
-   {"no": 7151, "name": "Succession: Hourglass of Defiance"}
+   {"no": 5668, "name": "Prime: Sand Warp"}
   ],
   "nova-succession": [
    {"no": 5939, "name": "Succession: Ancient Pact"},
@@ -1738,11 +1676,9 @@
    {"no": 5946, "name": "Prime: Black Morning Star V"},
    {"no": 5967, "name": "Prime: Entangling Icy Thorns III"},
    {"no": 5971, "name": "Prime: Icy Prison"},
-   {"no": 5976, "name": "Succession: Quoratum's Protection"},
    {"no": 5988, "name": "Prime: Passed Pawn III"},
    {"no": 5989, "name": "Succession: Ancient Echo"},
-   {"no": 5996, "name": "Prime: King of the Dead"},
-   {"no": 5997, "name": "Succession: Quoratum's Opening"}
+   {"no": 5996, "name": "Prime: King of the Dead"}
   ],
   "sage-succession": [
    {"no": 6154, "name": "Prime: Optimization"},
@@ -1755,8 +1691,7 @@
    {"no": 6618, "name": "Succession: Song of the Waves"},
    {"no": 6623, "name": "Prime: Ocean's Embrace V"},
    {"no": 6624, "name": "Prime: Heirloom of the Crow"},
-   {"no": 6625, "name": "Prime: Hydropower"},
-   {"no": 6653, "name": "Succession: Flow: Wave Skedaddle"}
+   {"no": 6625, "name": "Prime: Hydropower"}
   ],
   "drakania-succession": [
    {"no": 6896, "name": "Succession: Markthanan's Might"},
@@ -1764,7 +1699,6 @@
    {"no": 6933, "name": "Prime: Bloodthirst"},
    {"no": 6958, "name": "Prime: Cinders V"},
    {"no": 6976, "name": "Prime: Dragon's Fury"},
-   {"no": 6978, "name": "Succession: Flow: Brimbolt Wave"},
    {"no": 7043, "name": "Succession: Markthanan's Heart"}
   ],
   "woosa-succession": [
@@ -1786,7 +1720,6 @@
    {"no": 8745, "name": "Prime: Unsa's Heir"}
   ],
   "agent-succession": [
-   {"no": 7992, "name": "Succession: Flow: Dash 'N Fire"},
    {"no": 9967, "name": "Prime: Hexround: Engage"},
    {"no": 9968, "name": "Prime: Gannicus's Gambit"},
    {"no": 9969, "name": "Succession: Codename: G"},

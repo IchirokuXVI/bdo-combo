@@ -39,7 +39,8 @@ test('the workers suggest what the page would work out itself', async () => {
   })
   expect(found.rows).toHaveLength(5)
   expect(found).toEqual(suggestNext(input))
-})
+  // About 2 to 6 s, but 8 to over 15 s on GitHub's computers.
+}, 60_000)
 
 test('the workers generate what the page would work out itself, in several rounds', async () => {
   const of = { class: 'Lahn', spec: 'Succession' }

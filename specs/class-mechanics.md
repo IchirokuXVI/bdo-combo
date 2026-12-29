@@ -15,7 +15,7 @@ What each class and spec builds up, uses or switches, and how that counts in a c
 
 | Class and spec | Mechanic | Status |
 |---|---|---|
-| [Kunoichi Succession](#kunoichi-succession) | the three jutsu and their release | accepted by the owner, 2026-12-27 |
+| [Kunoichi Succession](#kunoichi-succession) | the three jutsu and their release, Assassin's Mark | accepted by the owner, 2026-12-27 |
 | [Ninja Succession](#ninja-succession) | Shadow Blade's poison; Concealment | draft, 2026-12-27 |
 | [Musa Succession](#musa-succession) | Prime: Serene Mind; uses on cooldown | draft, 2026-12-27 |
 | [Agent Awakening](#agent-awakening) | Soul Snatch; Blink; Piercing or Explosive Round | draft, 2026-12-27 |
@@ -125,6 +125,7 @@ Dosa Succession alone.
 | N19 | a cooldown that another skill shortens by some seconds, or ends | Wizard S, Deadeye | |
 | N20 | **built**: a skill entered at a later attack. The skill before decides it, by the way the game's files give (`start` in [`dps-method.md`](dps-method.md), "Both ways of a skill") | Tamer S, Sorceress S, Mystic S | |
 | N21 | **built**: a skill used a second time in a row at its full damage, before its cooldown counts; only the use after that is one on cooldown (N4) | Berserker S (5438). Tamer A (2555) only if a test shows it | a few classes: `class_second_attacks.py` lists them as AGAIN |
+| N22 | **built** (`proposed`, 2026-12-28): a cooldown that starts with a later skill: the last arrow of a skill that loads several | Maehwa S | unknown |
 
 **What the app can count today**, and which class waits for what, is in
 [class-mechanics-app.md](../docs/research/class-mechanics-app.md). Known shares of damage on cooldown are in
@@ -153,6 +154,7 @@ Status: accepted by the owner on 2026-12-27. Page: [mechanics.md](../docs/resear
 | Length | 30 s, started again by each use that gives it |
 | Release | 4664 Prime: Wheel of Wrath and 4663 Prime: Danse Macabre, used with all three up, do the damage of the release in place of the plain attack. With one or two up: the plain attack, and the marks stay |
 | Ends | a release ends all three. A use of 4664 left before its first hit ends none |
+| Assassin's Mark (4632 Prime: Shadow Brand, a passive) | a hit of 4640, 4650, 4654, 4659 or 4662 used off cooldown gives the target Monster DP -20 for 5 s, started again by each such hit. A use left before its first hit gives none. It shares its place with the -15 of 4031 Ninjutsu: Ankle Splitter: only the higher counts. The add-on of -20 is added to it (owner, 2026-12-29) |
 | 4664 on cooldown | with all three up: the full release, and the cooldown is not started again. Without them: not offered |
 | 4663 on cooldown | cannot be used |
 | 3114 Absolute: Heart Aiming | needs Concealment. Only 3123 Absolute: Shadow Slash and 2754 Ninjutsu: Sinew Cut lead into it: never first, and never after a wait |
@@ -178,6 +180,7 @@ Status: accepted by the owner on 2026-12-27. Page: [mechanics.md](../docs/resear
 | 4664 | 3368% x2, then 3368% x2 = 13 472% | 4032% x2, then 10 478% x2 = 29 020% | tooltip; the owner measured all four on a scarecrow, off and on cooldown (2026-12-26) |
 | 4663 | 5152% x2 = 10 304% | 7484% x2 = 14 968% | tooltip |
 | the marks | | buffs 18679, 18680, 18681, groups 690, 691, 692, 30 s | client; the owner (2026-12-26) |
+| Assassin's Mark | | Monster DP -20, 5 s, group 2069, level 134. 4031: -15, 10 s, group 2069, level 100 | tooltips of 4632 and 4031; client 3561 |
 
 **Data**
 
@@ -188,41 +191,44 @@ Status: accepted by the owner on 2026-12-27. Page: [mechanics.md](../docs/resear
 | | the ways out of 3123 after 1 hit: frame 23 of its second piece into 4654, 25 into the others that lack one. The data has them only after the second hit, as it keeps the held way (N18) |
 | Added 2026-12-28 | that a skill can be used on cooldown, and what can start it (N14) |
 | | the time of 920 Ghost Step and its links, both ways, under 4976 |
+| Added 2026-12-29 | the value of Assassin's Mark on the five skills, which `game_skills_build.py` takes from the tooltip of the passive ([research-data-files.md](research-data-files.md), "A buff") |
 
 **At the start.** No jutsu is up at the first step. A loop carries what is left into its next
 pass, with its time. A loop that closes with a release carries none.
 
 **Needs**: N1, N2, N4, N11, N12, N13, N14, N15, N16, N17, N18.
 
-**Check**, `computed` with the parameters of a first visit (2220 AP in Hermesia, no toggles) by
+**Check**, `computed` with 2220 AP in Hermesia, 63% critical hit rate and the class's own, critical hit damage
+279.5% and no toggles (`src/data/examplePlayer.ts`; a first visit has other stats since decision 0084) by
 [`mechanics_kunoichi_succession.mjs`](../scripts/research/mechanics_kunoichi_succession.mjs),
-and the damage by hand. 4664 has a critical chance of 100%. When it is used, All AP +20 is up:
+and the damage by hand. 4664 has a critical chance of 100%. When it is used, All AP +20 and Assassin's Mark are up:
 
-- plain: 13 472 × 2.795 × 265 / 245 = 40 728
-- release: 29 020 × 2.795 × 265 / 245 = 87 732
+- plain: 13 472 × 2.795 × 285 / 245 = 43 802
+- release: 29 020 × 2.795 × 285 / 245 = 94 353, and 87 732 (× 265 / 245) without the mark
 
 `4660 4640 4643 4664 4661 4659 4662 4664`: two rounds of Ghost, Soul, Spirit and a release.
 
-| step | today: start | damage | with the rule: start | damage |
-|---|---|---|---|---|
-| 4 4664 | 1.15 s | 40 728 | 1.15 s | 87 732 |
-| 8 4664 | 8.15 s, after a wait of 3.74 s | 40 728 | 4.18 s, on cooldown | 87 732 |
-| the whole combo | 9.75 s | 297 294, 30 498 %/s | 5.78 s | 391 302, 67 709 %/s |
+| step | start | damage without the mark | damage |
+|---|---|---|---|
+| 1 and 2, 4660 and 4640 | 0 s | 60 659 | 60 659: no hit has given the mark yet |
+| 4 4664 | 1.15 s | 87 732 | 94 353 |
+| 8 4664 | 4.18 s, on cooldown | 87 732 | 94 353 |
+| the whole combo | 5.78 s | 391 302, 67 709 %/s | 416 257, 72 027 %/s |
 
-The damage grows by 2 × (87 732 − 40 728) = 94 008.
+The hits of 4640, 4659 and 4662 come less than 5 s apart, so the mark is up for steps 3 to 8:
+60 659 + (391 302 − 60 659) × 285 / 265 = 416 256.
 
-| combo of the page | today | with the rule |
-|---|---|---|
-| A, of a player | 16.75 s, 30 359 %/s | 8.12 s, 80 011 %/s |
-| B, of a player | 18.55 s, 29 185 %/s | 8.94 s, 76 695 %/s |
-| ours, best of the generator at 16 s | 15.25 s, 79 681 %/s | 15.25 s, 83 741 %/s |
-| the best one found by changing combos step by step at 15.2 to 16 s, not by the generator, without Ghost Step | | 15.37 s, 87 525 %/s |
-| the same search with Ghost Step | | 15.24 s, 90 343 %/s, with five releases of 4664 and Ghost Step twice |
+| combo of the page | length | without the mark | %/s |
+|---|---|---|---|
+| A, of a player | 8.12 s | 80 011 | 85 486 |
+| B, of a player | 8.94 s | 76 695 | 81 504 |
+| ours, best of the generator at 16 s before the jutsu counted | 15.25 s | 83 741 | 86 952 |
+| the best one found by changing combos step by step at 15.2 to 16 s, not by the generator, with five releases of 4664 and Ghost Step twice | 15.24 s | 90 343 | 94 916 |
 
-Ghost Step: that last combo without its two Ghost Steps does the same damage in 15.78 s, 87 230 %/s, so they
+Ghost Step: that last combo without its two Ghost Steps does the same damage in 15.78 s, 91 646 %/s, so they
 are worth 3.6%. Leaving a skill before its first hit added nothing to it. It does pay in the short
 combo above: with 4662 cut short by Ghost Step before it hits, 4.74 s and
-327 544, 69 135 %/s, 2.1% more a second for less damage in all.
+347 686, 73 386 %/s, 1.9% more a second for less damage in all.
 
 Measured: a hit of 3368% did 483.9, of 4032% 579.3 and of 10 478% 1505.6. That is 0.1437 for
 each percent in all three, so the release has no other bonus.
@@ -290,7 +296,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/agent-awakeni
 | | |
 |---|---|
 | Soul Snatch | level 1, 2 (20 s each), then awakened (30 s; buffs 7518, 7523, 7524, group 2418). Each hit of 9147, 9162, 9164, 9166 or 9169 raises it by one and starts the time again. 9138 awakens at once. When the time ends it falls to nothing |
-| Awakened changes | 9167 Wraithfire adds the Realm of the Dead: 28 180% of its 37 228%. 9144 Wraith Round fires at full charge without the charge. 9139 does 8411% x2 for 1502% x2 |
+| Awakened changes | 9167 Wraithfire adds the Realm of the Dead: 29 344% of its 37 228%, and only that has its Critical Hit Rate +100% (owner's hit log, 2026-12-28). 9144 Wraith Round fires at full charge without the charge. 9139 does 8411% x2 for 1502% x2 |
 | 9966 Blink | right after 9164 only: 16312% x2 again, 32 624%, critical hit rate as 9164. The next skill can start after 0.69 to 0.76 s (37% attack speed). Cooldown 14 s |
 
 **Simplification**
@@ -562,7 +568,9 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/dosa-awakenin
 | a circle attacks once | the second attack is a trick with strict timing, perhaps a fault of the game |
 | a flow (Flood, Alloy, Burst) counts as a skill of its element that renews the circle | it comes at once after its skill, from the same place |
 
-**Not counted**: the All AP +22 ([decision 0060](decisions/0060-class-passives-in-a-combo.md), point 1).
+**Data**: the All AP +22 is Elements: Generate (8769) in [`class-passives.json`](../docs/research/damage/class-passives.json), counted since 2026-12-29 ([decision 0087](decisions/0087-ap-and-monster-dp-of-passives.md)).
+
+**Not counted**: the monster DP -20 of a circle: it needs a buff tied to a state (0087, point 4).
 
 **At the start**: no circle. A loop carries the last two.
 
@@ -871,7 +879,8 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/sorceress-awa
 | Shards | the counter of [Sorceress Succession](#sorceress-succession): 10 for a shard, 4 at most |
 | 1796 Grim Reaper's Judgment | takes a shard for one more charge, 10 607% x3 |
 | 1804 Violation, 1806 Flow: Requiem | take one too: one more spin, a stronger attack |
-| 1801 Flow: Cry of Darkness | one hit for each of the 3 blades of 1800 |
+| 1800 Blade of Darkness | leaves 3 blades for 6 s, which hit one enemy 4 times, 928% each. None of the 4 when 1801 comes straight after (measured 2026-12-28) |
+| 1801 Flow: Cry of Darkness | makes the 3 blades explode, 2 hits of 1398% each: 8 388%. Without them it does nothing |
 | Grim Reaper (1792) | the class buff, 30 s: AP +45 |
 
 **Simplification**
@@ -881,13 +890,13 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/sorceress-awa
 | A shard is always there for 1796 and 1804 | nearly every hit gives fragments, and a pass has 2 or 3 skills that spend |
 | 1801 only comes after 1800, with its 3 blades | nothing else uses them |
 
-**Data to add**: the extra charge of 1796, the extra spin of 1804 (38 262% by the sheet, S71), the damage of 1801.
+**Data to add**: the extra charge of 1796, the extra spin of 1804 (38 262% by the sheet, S71).
 
 **At the start**: 4 shards.
 
-**Needs**: N11; N14 for 1801 and 1806.
+**Needs**: N11; N14 for 1806.
 
-**Check**: 1796 with its charge: 18 040 + 3 x 10 607 = 49 861%, its tooltip.
+**Check**: 1796 with its charge: 18 040 + 3 x 10 607 = 49 861%, its tooltip. 1800 then 1801: 2 x 5187 + 6 x 1398 = 18 762%.
 
 ## Maegu Awakening
 
@@ -936,7 +945,7 @@ A skill that gives fog raises the level by one and starts its time; at 4 it star
 
 **Simplification**: in a loop the fog is always at level 4 (the owner). A single pass without fog before it starts at 0 and climbs.
 
-**Data**: which skills give fog is in [`class-passives.json`](../docs/research/damage/class-passives.json). Its AP is not counted (decision 0060, point 1).
+**Data**: which skills give fog is in [`class-passives.json`](../docs/research/damage/class-passives.json). Its AP counts since 2026-12-29 ([decision 0087](decisions/0087-ap-and-monster-dp-of-passives.md)).
 
 **At the start**: a loop: level 4. A single combo: none.
 
@@ -1051,7 +1060,7 @@ With the secret weapon (6700) each does 25 or 30% more, but for one time in four
 
 **At the start**: no helper.
 
-**On cooldown**: 6704 Pirate's Life For Me may be used for 30% of its damage, by the sheet (S71), here and in Succession.
+**On cooldown**: 6704 Pirate's Life For Me may be used for 30% of its damage, by the sheet (S71). Succession does not have it ([decision 0088](decisions/0088-succession-has-no-awakening-skills.md)).
 
 **Needs**: N1 for the time of the Duo, N5 for its shots, N7 for the secret weapon, N11.
 
@@ -1143,7 +1152,9 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/nova-successi
 
 **Data**: added 2026-12-28. The sheet has other numbers of guard hits: 12 for 5967 and 5859, 6 for 5974 and 5964, 5 for
 5999, 3 for 5958, 2 for 5970. The tooltip comes first ([decision 0076](decisions/0076-figures-only-a-class-sheet-has.md),
-point 3); a test in the game settles it. Not counted: Damage Reduction -20 for 10 s on the hits of both.
+point 3); a test in the game settles it. The Damage Reduction -20 for 10 s on the hits of both counts since
+2026-12-29 (`overrides.json`): given with the use of 5859, 5958, 5964, 5967, 5969, 5970, 5974, 5975 and 5999. Not for 5758,
+where the guards attack from two of the three starts only.
 
 **At the start**: guards and Axian are out.
 
@@ -1181,26 +1192,40 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/mystic-awaken
 
 | | |
 |---|---|
-| Shards | a counter of 0 to 30, 10 for a shard; hits fill it by 1 to 4 each |
-| With a shard | 2802 Rising Dragon + 12 597%; 2790 Sea Burial + 5038% x2; each takes 1 |
-| With 2 | 2786 Wave Orb is charged at once |
-| With 3 | 2671, 3069, 3057, 3058 do more, by an unknown amount; each takes 1 |
-| Prey Hunt (2673) | a buff of 30 s: Thunder Pound and Rage Hammer hit harder |
+| Shards | a counter of 0 to 30 fragments, 10 for a shard |
+| With 1 | 2802 Rising Dragon + 12 597%; 2790 Sea Burial + 5038% x2; each takes 1. Without: the plain skill |
+| With 2 | 2786 Wave Orb brings the Sea Dragon (7339% x2) at once and takes 2. With fewer: 9698% x2. Charged by holding it has it without shards; let go early with 2, it takes them |
+| With 3 | 2671, 3069, 3057, 3058 do more, by an unknown amount; each takes 1. Counted plain |
+| 2673 Flow: Prey Hunt | comes out only with 3 shards and takes none. Attack Speed +20% for 20 s |
+| 2806 Tranquility | fills all 3. It has no time in our data, so it is no step |
+
+**Shards**: counted in fragments. Each hit gives its own amount, read from the game's files by [`game_files_shards.py`](../scripts/research/game_files_shards.py), which also checks our data against them. Not tested in the game yet.
+
+| fragments a hit | Awakening |
+|---|---|
+| 4 | 6455, 6794 |
+| 3 | 2685, 2787, 2791, 2792, 2795, 2803, 2935, 3066; 3054, its first hit only |
+| 2 | 2671, 2679, 2686, 2690, 2761, 2798, 2936, 3055, 3056, 3061, 3064, 3067, 3071, 3258, 6765 |
+| 1 | 2670, 2684, 2689, 2705, 3063; 2732 when it begins at its second attack (start b) |
+| hit by hit | 2779: 4, 4, 4, then 10; begun later 4, 4, 10 or 5, 10. 2805: 3, 3, 3, 2, 2. 3058: 0, 3, 3. 3062: 1, 0, 0, 0, 3, 3. 4059: 0, 3, 4, 4, 4 |
+| 30 with the use | 4058 Raging Wolf |
 
 **Simplification**
 
 | what | why it changes little |
 |---|---|
-| 2802 and 2790 always count with their shard | combo A spends 2 or 3 shards a pass and earns more than 22 pieces, with 2806 giving 30 more every 40 s |
 | the four skills that ask for 3 count plain, until question 45 is answered | they are pre-awakening skills, few in a combo |
+| the longer charge of a held Wave Orb with fewer than 2 shards is not counted | our data has its time with the shards |
 
-**Data**: the lines of 2802 and 2790 were added on 2026-12-28. 2672 does no damage and has no time, so it is no step.
+**Data**: the shards are counted since 2026-12-29. Before, 2802, 2790 and 2786 always had theirs. 2672 Crouching Wolf does no damage and has no time, so it is no step.
 
 **At the start**: 3 shards.
 
-**Needs**: N11. N2 and N3 only if the simplification is refused.
+**Needs**: N2, N3, N11.
 
-**Check**: 2802 counts 17 446 + 12 597 = 30 043%, the sum of its tooltip; 2790 counts 10 076 + 10 076 = 20 152%.
+**Check**: with a shard 2802 does 2 x 8723 + 12 597 = 30 043%, without one 17 446%; 2790 does 20 152% or 10 076% (`src/data/classMechanics.test.ts`).
+
+**Open questions**: does a second Hurricane Kick with no wait at the main weapon give 6 a hit, as in Succession? The files can be read so; 3 are counted.
 
 ## Ranger Awakening
 
@@ -1308,20 +1333,22 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/wukong-ascens
 
 | | |
 |---|---|
-| Do energy | 0 to 100%. C (9618) gives half of it or more (the owner); 50% from standing and 30% right after another skill (S265, a player), where it also has 3 hits of its 5; an empowered skill takes 2.5% |
-| Fighting Buddha | while there is Do energy: 11 skills are empowered (9544 8334% x2 becomes 9626 9667% x2; 9608 10 551% x2 becomes 13 190% x2 and 3087% x4), AP +22 |
+| Do energy | 0 to 100%. C (9618) gives 10% a hit (its tooltip): 50% from standing and 30% right after another skill, where it has 3 hits of its 5 (S265, a player, says the same). An empowered skill takes 2.5% (the tooltips of 14 skills) |
+| Fighting Buddha | while there is Do energy: 11 skills are empowered (9544 8334% x2 becomes 9626 9667% x2; 9608 10 551% x2 becomes 13 190% x2 and 3087% x4), with a critical hit rate of +100% for +50%. Every "Fighting Buddha-empowered" skill gives All AP +22 for 10 s on hits (tooltip of 9605) |
 | Final version | picked when learned: takes the place of rank III |
 | Hair (9601) | 10 s: a shadow adds 3087% a hit on some skills |
 
-**Simplification**: Fighting Buddha is always on: with a C now and then it never ends (the owner, 2026-12-26). The empowered version is the only one that counts.
+**Rule of the combo** (the owner, 2026-12-28; [decision 0085](decisions/0085-a-state-that-may-never-run-out.md)): Fighting Buddha is always on, and only the empowered versions count. A combo starts with all the Do energy and is not valid once it reaches 0%. The generator and the suggestions keep 20% or more.
 
-**Data**: the 4 hits of 3087% of the empowered 9608 were added on 2026-12-28 (38 728%). Since then the final versions stand in the list of skills in place of rank III, 15 of them, all the ones with the same keys. The app already counts the empowered versions of 9544 and 9608.
+**Simplification**: the energy that hits of other skills give is not counted: no source says how much. The hair's shadows on skills that have no "Shadow Effect" of their own are not counted.
+
+**Data**: the shadow hits of 3087%, 4 of 9608 (38 728% in all) and 2 of 9611 (27 476%), are in `class-mechanics.json`, with no critical hit bonus: their part of the tooltip gives none. The final versions stand in the list of skills in place of rank III, 15 of them, all the ones with the same keys; rank III is gone from the app, and so is the plain Ignite! (9545).
 
 **At the start**: full Do energy.
 
 **Needs**: N7, N10, N11.
 
-**Check**: 12 empowered skills take 12 x 2.5 = 30%, what one C in the middle of a combo gives back (S265). From standing, or with the core Drain, it is 50%: 20 skills.
+**Check**: 12 empowered skills take 12 x 2.5 = 30%, what one C in the middle of a combo gives back (S265). From standing, or with the core Drain, it is 50%: 20 skills. From full, the 40th skill takes the last of it (`src/data/classStates.test.ts`).
 
 ## Mystic Succession
 
@@ -1331,20 +1358,49 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/mystic-succes
 
 | | |
 |---|---|
-| Shards | 0 to 30 pieces, 10 for a shard |
-| Filled by | 3 filling skills in a row from nothing, 2 when they follow a spender at once (S219, a player) |
+| Shards | a counter of 0 to 30 fragments, 10 for a shard |
+| Skills in a row | up from the use of a Succession skill until a wait. While it is up, the hits of the next ones give more. A wait ends the row and leaves the fragments |
 | With 30 | 5404 13 556% x2, 5406 14 081% x2, 5408 17 137% x2: each takes all 30 |
-| With fewer | 6259% x2, 6226% x2, 6552% x2 |
+| With fewer | 6259% x2, 6226% x2, 6552% x2, and nothing is taken |
+| 5408 charged by holding | strong without shards too; it then takes those there are |
+| 2671 Savage Fang with 30 | does more, by an unknown amount, and takes 10. Counted plain |
+| 2673 Flow: Prey Hunt | comes out only with 30 and takes none, so a spender right after it is strong. Attack Speed +20% for 20 s |
 
-**Simplification**: a spender is strong when at least 2 filling skills stand between it and the spender before it, 3 if there is none before it. A wait or a dodge starts the count again. Which skills fill: all Succession attacks but Sea Burial and the spenders.
+**Shards**: each hit gives its own amount, read from the game's files by [`game_files_shards.py`](../scripts/research/game_files_shards.py), which also checks our data against them. "Additional" in the tooltips: what a row gives comes on top. Not tested in the game yet.
 
-**Data**: added 2026-12-28: both lines of the three spenders. 9 skills fill: the 8 whose tooltip says "Recovers Martial Spirits per attack" (5384, 5387, 5390, 5394, 5398, 5402, 5403, 5405) and 2787 Hurricane Kick, which a player's loop needs. 5408 charged by holding its key is strong with no shard. 4058 Raging Wolf gives all 3.
+| skills | fragments a hit | in a row |
+|---|---|---|
+| 2787, 5384, 5403, 5405 | 3 | 6 |
+| 3056, 3064, 5394, 5398; 3258 from the main weapon (starts a, b) | 2 | 4 |
+| 3063 | 1 | 2 |
+| 3065, 3068 | 0 | 2 |
+| 3059, 3060 | 0 | 1 |
+| 3054, its first hit only | 3 | 6 |
+| 5387 | 0 | 2, 2, 3, 3; begun later (starts c, d) 3, 3 |
+| 5390 | 0, then 3 | 1, 6, 4, 4, 6, 6; from start b 1, 6, 4, 6, 6 |
+| 5402 | 1, six of 0, then 5, 5 | 2, 1, 0, 1, 1, 0, 1, 8, 8 |
+| 2679 | 4 | 4 |
+| 2684, 2685, 2935 | 3 | 3 |
+| 2671, 2686, 2690, 2936, 3055 | 2 | 2 |
+| 2670, 2689, 2705; 2732 from start b | 1 | 1 |
+| 4059 | 0, 3, 4, 4, 4 | the same |
+| 4058 Raging Wolf | 30 with the use | the same |
 
-**At the start**: a loop: 3 shards. A single combo: none.
+What starts or keeps the row: 2679, 2787, 3054, 3056, 3059, 3060, 3063, 3064, 3065, 3068, 3258 (starts a, b), 5384, 5387, 5390, 5394, 5398, 5402, 5403, 5404 (starts a, b, c), 5405, 5406, 5407 and 5408. The other skills neither add to it nor end it.
+
+**Simplification**
+
+| what | why it changes little |
+|---|---|
+| 3055 Triple Flying Kick gives 2 a hit always | to one side the files give it no more in a row, to the other 4; which side our start is cannot be told |
+| the longer charge of a held 5408 with fewer than 30 is not counted | our data has its time with the shards |
+| a dodge does not end the row | a dodge is no step of a combo |
+
+**At the start**: a single combo: none, and no row. A loop: what its last pass leaves.
 
 **Needs**: N2, N3, N11, N12, N13.
 
-**Check**: Pansy's loop has 4 spenders with 2 or 3 skills before each: all strong, 2 x 27 112 + 34 274 + 28 162 = 116 660%. In the app since 2026-12-28 (`src/data/classStates.test.ts`).
+**Check** (`src/data/classStates.test.ts`): 2787 Hurricane Kick and 5384 Tornado Kick give 4 x 3 + 2 x 6 = 24 from nothing, so 5404 is weak; right after a spender 4 x 6 + 2 x 6 = 36, so it is strong. That is what S219 says: three skills from nothing, two after a spender. Pansy's loop has 4 strong spenders, 2 x 27 112 + 34 274 + 28 162 = 116 660%, when 5394 Hidden Claw lands all 6 hits before the first 5404: left after 4 of them there are 28.
 
 ## Striker Succession
 
@@ -1357,17 +1413,35 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/striker-succe
 | Shards | as in [Mystic Awakening](#mystic-awakening): 3 at most |
 | 2481 Crouching Wolf with 3 shards | becomes Prey Hunt (2482), 30 s |
 | Prey Hunt | 5358 5898% for 4213% a hit, 5372 charged at once (6528% x3), 4042 4214% for 3571% a hit |
-| 5357 Prime: Roaring Tiger with 3 | all 3 hits at 1.211: 7647% x2 and 9175%, 24 466% (measured by the owner, 2026-12-28) |
+| 5357 Prime: Roaring Tiger with 3 | all 3 hits at 1.211: 7647% x2 and 9175%, 24 466% (measured by the owner, 2026-12-28). It takes 1 |
+| 2482 Flow: Prey Hunt | needs 3 and takes 3 |
+| Takes 1 of 3 | 2490 and 3047 do more with 3 shards. How much more is not known, so it is not counted, but they take the shard and set off Bloody Fang |
+| 3045 Absolute: Rock Smash | takes none, though its tooltip says 1 (tested by the owner, 2026-12-29), so it does not set off Bloody Fang either |
+| 3037 Absolute: Taebaek Kick | its charged kick takes one. The starts of our data are the kick without the charge, which gives 2 fragments a hit |
+
+**Shards**: counted in fragments, 10 for a shard. Each hit gives its own amount, read from the game's files by [`game_files_shards.py`](../scripts/research/game_files_shards.py), which also checks our data against them. The owner's tests in the game agree (2026-12-29, the page's "Measured by the owner"). More targets give no more. A use on cooldown gives for the hits it has.
+
+| fragments a hit | Succession |
+|---|---|
+| 6 | 5352 Prime: Fist Fury (30 for the 5 hits of a full hold) |
+| 4 | 2911 |
+| 3 | 2553, 2557, 2910, 3046, 4042, 5341, 5348, 5372; 3031, its first hit only |
+| 2 | 2551, 3032, 3034, 3037, 5356 |
+| 1 | 2549 |
+| hit by hit | 3052: 2, 1. 4043: 2, 3, 3 |
+| the last hit with those of Prime: Discharge Energy (5330), which follows by itself | 2490: 2, 8. 2550 and 2554: 2, 6. 3035: 3, 5. 3036: 2, 4 |
 
 **Simplification**: Prey Hunt is always on. One Crouching Wolf in each pass of less than 30 s keeps it, and combo C has it. This is our answer to question 35, from the files and a player; the owner can confirm it.
 
-**Data**: added 2026-12-28: the version of 4042 under Prey Hunt (4214% a hit), 5372 charged in every start, and the shards of 5357.
+**Data**: added 2026-12-28: the version of 4042 under Prey Hunt (4214% a hit), 5372 charged in every start, and the shards of 5357. Since 2026-12-29 the shards are counted, and 5357 sets off Bloody Fang (2546, Critical Hit Rate +30% for 10 s), as 2482 did, and 2482 gives Attack Speed +20% for 20 s. Since the same day the attacks of Prime: Discharge Energy (5330) after 2490, 2550, 2554, 3035 and 3036 are in our data, as `passive_hits`. They count damage and no fragments: theirs are in the table, with the skill's last own hit.
 
 **At the start**: 3 shards and Prey Hunt.
 
 **Needs**: N7, N11.
 
-**Check**: 4042 counts 4214% a hit and not 3571%, 1.18 times as much.
+**Check**: 4042 counts 4214% a hit and not 3571%, 1.18 times as much. 5357 straight after 2482 has no shard: 20 203% x 2.795 = 56 467%, all critical under Bloody Fang. A second 2482 with no skill between them cannot come out; after 5 uses of 5356 (6 fragments each) it can, after 4 it cannot. 2490 with 3 shards takes one and gives 10 fragments back, so 3 are left. 2490 does 2 x 3647% + 3 x 3647% = 18 235%, the last three from Prime: Discharge Energy.
+
+**Open questions**: Flash Step used on cooldown takes a shard by the game's files. The app does not count it.
 
 ## Striker Awakening
 
@@ -1379,23 +1453,37 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/striker-awake
 |---|---|
 | Shards | the counter of [Mystic Awakening](#mystic-awakening): 10 for a shard, 3 at most |
 | With 2 | 2643 Fallout, 2582 Rampaging Predator and 2573 Skull Crusher do more; each takes 1. 2573 at 1.24, its extra attack too: 6850% x2 and 8883% x2. 2582 at 1.30: 8726% x2. 2643 at 1.20: 7949% x2 (measured by the owner, 2026-12-28). The Echo Spirit Effect gains nothing |
-| With 3 | 2482 starts Prey Hunt, 30 s: 3040 5381% x2 for 3690% x2, 4042 4214% for 3571% a hit, 3039 3672% for 3060%, 5372 charged at once |
+| With 3 | 2482 takes all 3 and starts Prey Hunt, 30 s: 3040 5381% x2 for 3690% x2, 4042 4214% for 3571% a hit, 3039 3672% for 3060%, 5372 charged at once |
+| Takes 1 of 3 | 2490, 3047 and 3048 do more with 3 shards. How much more is not known, so it is not counted, but they take the shard and set off Bloody Fang |
+| 3045 Absolute: Rock Smash | takes none, though its tooltip says 1 (tested by the owner, 2026-12-29), so it does not set off Bloody Fang either |
+| 3037 Absolute: Taebaek Kick | its charged kick takes one. The starts of our data are the kick without the charge, which gives 2 fragments a hit |
 | Echo Spirit (2648) | more hits: 2582 1226% x5, 2573 1132% x3, 6458 943% x2 |
+
+**Shards**: counted in fragments, 10 for a shard. Each hit gives its own amount, read from the game's files by [`game_files_shards.py`](../scripts/research/game_files_shards.py), which also checks our data against them. The owner's tests in the game agree (2026-12-29, the page's "Measured by the owner"). More targets give no more. A use on cooldown gives for the hits it has.
+
+| fragments a hit | Awakening |
+|---|---|
+| 4 | 2647, 2911 |
+| 3 | 2569, 2643 without its shards, 2910, 3046, 4042, 5372; 3031, its first hit only |
+| 2 | 2490, 2550, 2551, 2554, 2557, 2560, 2576, 2579, 3032, 3033, 3034, 3037, 3041, 3049 |
+| 1 | 2549, 2553, 3051, 3052 |
+| hit by hit | 2565: 3, 3, 3, 4, 4. 4043: 2, 3, 3 |
 
 **Simplification**
 
 | what | why it changes little |
 |---|---|
-| Shards are always there for the three skills that spend | a player says so of the full combo (S203) |
 | Prey Hunt and Echo Spirit are buffs of a fixed time that their skills renew | combo C has both skills in each pass |
 
-**Data**: added 2026-12-28: the shard versions of 2643, 2582 and 2573, and the Prey Hunt versions of 3040, 4042, 3039 and 5372. Prey Hunt is not up at the start: 2482 has a start, and a combo can begin with it.
+**Data**: added 2026-12-28: the shard versions of 2643, 2582 and 2573, and the Prey Hunt versions of 3040, 4042, 3039 and 5372. Prey Hunt is not up at the start: 2482 has a start, and a combo can begin with it. Since 2026-12-29 the shards are counted, the skills that take one set off Bloody Fang (2546, Critical Hit Rate +30% for 10 s), and 2482 gives Attack Speed +20% for 20 s.
 
 **At the start**: 3 shards.
 
 **Needs**: N7 for Prey Hunt and Echo Spirit, N11.
 
 **Check**: 3040 in Prey Hunt: 2 x 5381 = 10 762%, against 7380% without it.
+
+**Open questions**: Flash Step used on cooldown takes a shard by the game's files. The app does not count it.
 
 ## Maehwa Succession
 
@@ -1409,15 +1497,18 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/maehwa-succes
 | Red Blade | the third petal starts it, 30 s; 4687 and 4177 start its time again |
 | With it | Prime: Carver, Divider, Decapitation, Red Moon and Blooming do their second set of attacks, and Blooming is much faster |
 
-**Simplification**: Red Blade is always on: a buff of 30 s that its skills renew (the owner, 2026-12-26). Only the second set of attacks counts. Tiger Blade (150 s) and Blade of Maehwa (180 s) are left out.
+| Arrows | 3183 Absolute: Stub Arrow loads three and fires a charged shot of its own, 2 × 3194%. Each 4244 Prime: Charged Stub Arrow uses one, for the same damage. 3183 loads again only when none is left, 14 s after the last (measured 2026-12-28) |
+
+**Simplification**: Red Blade is always on: a buff of 30 s that its skills renew (the owner, 2026-12-26). The second set of attacks counts, and All AP +24 ("during Red Blade", tooltip of 4176). The AP is up at the start, and for 30 s after each 4687 or 4177. Tiger Blade (150 s) and Blade of Maehwa (180 s) are left out.
 
 **Data**: added 2026-12-28: damage and time of the second set. The time matters as much: 4674 ends about 55 frames sooner.
 
-**At the start**: Red Blade is on: two dashes and S+LMB before the fight (S142, a player).
+**At the start**: Red Blade is on: two dashes and S+LMB before the fight (S142, a player). No arrow is on the bow (`proposed`).
 
-**Needs**: N4, N7, N11.
+**Needs**: N3, N4, N7, N11, N22.
 
-**Check**: 4687 once in 30 s keeps it on: no pass of a combo is longer than 14 s here.
+**Check**: 4687 once in 30 s keeps it on: no pass of a combo is longer than 14 s here. `3183 4244 4244 4244` is 4 × 6388 = 25 552%, a fourth 4244 is refused, and after a wait 3183
+comes 14 s after the last 4244. `3183` alone, always critical, with the AP of Red Blade: 6388 × 2.795 × 269 / 245 = 19 603.
 
 ## Ranger Succession
 

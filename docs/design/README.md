@@ -105,7 +105,13 @@ a phone. The typed stats and the combo are examples; the damage is computed for
 them with the formula of decision 0053. Zones, items and add-ons were read on
 Garmoth on 2026-12-24 (NA/EU):
 [parameters.md](../research/damage/parameters.md).
-Screen 112, approved the same day, is not a page of the app: it collects the
+Screens 183 to 185 are Parameters with gear and reforge stones as ticks, approved by
+the owner on 2026-12-28 and built on 2026-12-29; they stay here until the owner accepts
+the build ([decision 0084](../../specs/decisions/0084-gear-as-ticks.md)). They win over 98, 101
+and 103 for "Your stats", "Class passives" and "Equipment and buffs". Screen 183 has
+nothing typed, 184 has stats typed from the game's window, 185 is 184 on a phone.
+The figures are worked out by the screens and are not those of the app.
+Screen 112, approved the same day as 98, is not a page of the app: it collects the
 states of a combo's figures, also on a card. Its row with "42% to 72%" is an
 example.
 
@@ -247,7 +253,7 @@ Every screen also needs [app-screens.md](../../specs/app-screens.md),
 | Importing keybinds | 28, 73, 74, 75 | 0014, 0037, 0041 |
 | Changing the combo or the layout | 9, 17 | 0013 |
 | Combo builder | 5, 20, 21, 22, 60 to 68, 76 | 0013, 0016, 0039, 0040 |
-| Combo builder, Parameters | 98 to 103, 112 | 0053, 0058, 0059 |
+| Combo builder, Parameters | 98 to 103, 112, 183 to 185 | 0053, 0058, 0059, 0060, 0084 |
 | Combo builder, timeline | 133 to 136, 160 to 162, 166 to 168, 175 to 178 | 0016, 0039, 0062, 0067, 0070, 0081 |
 | Combo builder, suggestions | 144, 145, 146, 152 | 0003, 0039, 0058, 0062 |
 | Combo builder, generator | 147 to 151, 153 to 158, 163 to 165, 169 to 174, 179 to 182 | 0003, 0039, 0058, 0062, 0063, 0064, 0066, 0067, 0074 |

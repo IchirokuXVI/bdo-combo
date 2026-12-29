@@ -12,12 +12,12 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | field | value |
 |---|---|
 | kind | `state` |
-| built by, how much | certain skill hits |
+| built by, how much | each hit gives 1 to 6 fragments, by the game's files ([`game_files_shards.py`](../../../scripts/research/game_files_shards.py)); the amounts are in [class-mechanics.md](../../../specs/class-mechanics.md) |
 | most, and how long | 3 shards; the counter is 10 for a shard |
 | what it changes | with 3, 5357 Prime: Roaring Tiger does 1.211 times as much, all 3 hits (measured, below) and 2481 Crouching Wolf turns into Prey Hunt |
-| used up or runs out | 1 by Roaring Tiger |
+| used up or runs out | 1 by Roaring Tiger, Savage Fang, Sweeping Kick and the charged Taebaek Kick; 3 by Prey Hunt |
 | when it does not work | fewer than 3 |
-| what the app does today | the plain skill is counted |
+| what the app does | counts them since 2026-12-29 |
 | source of each value | tooltips of 2424, 5357, 2482; `sub resource(4,30,0)` in the ways in |
 
 ### Prey Hunt
@@ -40,10 +40,10 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | kind | `cooldown` |
 | built by, how much | after 11 skills, such as Prime: Hidden Claw and Prime: Roaring Tiger |
 | most, and how long | at once |
-| what it changes | one more attack, and Wolf's Fang can start at once after it |
+| what it changes | 1 to 3 more attacks, and Wolf's Fang can start at once after it |
 | used up or runs out | - |
 | when it does not work | the skill before it is on cooldown |
-| what the app does today | counted where our data has the attack |
+| what the app does | counts all of them since 2026-12-29. Six skills had them in their own tooltip; five go on into them by themselves ([below](#the-attacks-of-discharge-energy)) |
 | source of each value | tooltip of 5330 |
 
 ## Combos
@@ -61,7 +61,7 @@ The order of A is **wrong as written**: after 2553 Flow: Deathstrike, LMB gives 
 
 **B**: 5356 Prime: Adamantine IV, 5348 Prime: Crimson Fang IV, 2553 Flow: Deathstrike, 5357 Prime: Roaring Tiger, 5358 Prime: Wolf's Fang, 4042 Wolf's Explosive Fangs, 5372 Heart and Soul, 5338 Prime: Knee Hammer III, 5359 Prime: Rage Hammer, 5356 Prime: Adamantine IV, 5368 Succession: Flow: Savage Fang, 5348 Prime: Crimson Fang IV, 2553 Flow: Deathstrike, 2549 Combo: Venom Fang, 5357 Prime: Roaring Tiger.
 
-**Ours**, the best of the generator at 9 s, "Most damage", default Parameters: 5344 Prime: Hidden Claw III, 5348 Prime: Crimson Fang IV, 5338 Prime: Knee Hammer III, 5359 Prime: Rage Hammer, 5356 Prime: Adamantine IV, 5358 Prime: Wolf's Fang, 4042 Wolf's Explosive Fangs, 3034 Absolute: Mass Destruction, 6126 Elvia: Predatory Instincts, 3043 Absolute: Twisted Collision, 3037 Absolute: Taebaek Kick, 3052 Absolute: Explosive Blow, 5372 Heart and Soul, 5352 Prime: Fist Fury IV, 5356 Prime: Adamantine IV, 5348 Prime: Crimson Fang IV, 5338 Prime: Knee Hammer III, 5344 Prime: Hidden Claw III, 3030 Absolute: Heavy Fist, 5357 Prime: Roaring Tiger, 3034 Absolute: Mass Destruction. 15.18 s, 685 366% damage, 45 150 %/s (the same steps scored again on 2026-12-27) (the same steps scored again on 2026-12-27).
+**Ours**, the best of the generator at 9 s, "Most damage", default Parameters: 5338 Prime: Knee Hammer III, 5344 Prime: Hidden Claw III, 5358 Prime: Wolf's Fang, 4042 Wolf's Explosive Fangs, 5372 Heart and Soul, 5356 Prime: Adamantine IV, 5348 Prime: Crimson Fang IV, 2553 Flow: Deathstrike, 3052 Absolute: Explosive Blow, 2549 Combo: Venom Fang, 5352 Prime: Fist Fury IV, 5357 Prime: Roaring Tiger, 5338 Prime: Knee Hammer III, 5359 Prime: Rage Hammer, 5356 Prime: Adamantine IV, 5348 Prime: Crimson Fang IV, 2553 Flow: Deathstrike, 2482 Flow: Prey Hunt. 8.63 s, 662 414% damage, 76 747 %/s (made again on 2026-12-28, without Elvia skills, decision 0083).
 
 ## Differences
 
@@ -89,7 +89,7 @@ Skills whose largest use in the app is below the sum of their tooltip:
 | 5352 Prime: Fist Fury IV | 13 860 | 4 620 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 5372 Heart and Soul | 33 296 | 19 584 | `charge`: the tooltip lists the damage before and after a full charge; one use has one of them |
 | 3030 Absolute: Heavy Fist | 6 680 | 1 670 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
-| 3042 Absolute: Massive Suppression | 4 215 | 0 | `our data`: no attack was read |
+| 3042 Absolute: Massive Suppression | 4 215 | 0 | `mechanic`: a grab. Its damage comes only on a caught enemy, and a monster is never caught (the owner, 2026-12-28; decision 0082) |
 | 3047 Absolute: Sweeping Kick | 6 396 | 3 198 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 3032 Absolute: Triple Flying Kick | 3 655 | 1 783 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 | 4042 Wolf's Explosive Fangs | 31 140 | 14 284 | `mechanic`: two lines are for Prey Hunt |
@@ -125,7 +125,52 @@ players, not tested by us.
 
 **In the app**: right since 2026-12-28: Roaring Tiger has its shards, x1.211 on all 3 hits, and 4042 its version of Prey Hunt. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
 
+**Buffs, 2026-12-29** (`computed`): 5357 sets off Bloody Fang (Critical Hit Rate +30% for 10 s), 2482 gives Attack Speed +20% for 20 s, and 2514 and 2553 the monster DP of their base skills. Combo A does 37 811 %/s, against 34 778 before, and B 50 246, against 43 679. Best of the generator at 10 s: 82 142 %/s, against 71 080 before. The shards are counted since the same day, by the fragments of each hit ([class-mechanics.md](../../../specs/class-mechanics.md)): the best is then 75 915, and A, B and C stay as they were. The best combo of the first count, which held one shard for each skill, does 77 992 now, but at 36% attack speed, below the 37% the generator is asked for. [How it was found](../game-files/uncounted-buffs.md).
+
 Still missing: nothing that keeps it from being built. The factor 1.211 is measured (below).
+
+## The attacks of Discharge Energy
+
+2026-12-29, client 3561. 5357, 5356, 5348, 2557, 5344 and 5359 have the attack in their own tooltip, and our data had it. In five more skills the
+piece goes on by itself into a second one, `..._Power`, and our data left its attacks out. "Files": the action file, by
+[`game_files_class.py`](../../../scripts/research/game_files_class.py) (`adds_by_itself`). The tooltip is that of the skill's "Succession: ..." version.
+
+| skill | goes on at frame | attacks at frame | whose number they carry | % each | tooltip (S04) |
+|---|---|---|---|---|---|
+| 2490 Flow: Savage Fang | 27 | 30, 31, 32 | 5344 Prime: Hidden Claw | 3647 | 5368: "Prime: Hidden Claw's Discharge Energy damage x3" |
+| 2554 Flow: Bombardment | 19 | 27, 28 | 5348 Prime: Crimson Fang | 4346 | 5367: "Crimson Fang's Discharge Energy damage x2" |
+| 2550 Combo: Final Blow | 25 | 30, 31 | 5348 Prime: Crimson Fang | 4346 | 5369: "Crimson Fang's Discharge Energy damage x2" |
+| 3035 Absolute: Ankle Hook | 33 | 35 | 5356 Prime: Adamantine | 6316.5 | 5365: "Prime: Adamantine's Discharge Energy damage x1.5 x1", of 4211% |
+| 3036 Absolute: Martial Deva | 25 | 27 | 5356 Prime: Adamantine | 6316.5 | 5366: the same |
+
+| question | answer | how sure |
+|---|---|---|
+| must a key be pressed? | no: the way asks only for 5330 to be learned | files |
+| can another skill cut the piece before? | no: the way opens before every other one, and those of the new piece open after its last attack | files |
+| does a use on cooldown have them? | each attack asks that the skill whose number it carries can be used, as the skill's own attacks do. The tooltip of 5330 says "Nullified if the skill is on cooldown". The app uses none of the five on cooldown | files, tooltip |
+| do they land in the game? | for 2490, yes: 1 shard a use is 2 + 2 + 3 x 2 = 10 fragments (measured, below) | measured |
+| for the other four | the class sheet (S71) counts 2 for 2554 and 2 for 2550, at 4346%. 3035 and 3036 are `unverified` in the game | sheet |
+
+The factor 1.5 is only in the tooltip: the files name the line, 4211%, and no factor. It is read as every "x1.5" of a borrowed damage is.
+
+**By hand**, 2490: 2 x 3647 + 3 x 3647 = 7294 + 10 941 = 18 235%, against 7294% before. The app says 18 235. The others: 2554 2 x 3259 + 2 x 4346 = 15 210;
+2550 6316 + 2 x 4346 = 15 008; 3035 5266 + 6316.5 = 11 582.5; 3036 3474 + 6316.5 = 9790.5.
+
+| `computed` | before | after |
+|---|---|---|
+| A (has none of the five) | 52 661 %/s | 52 661 |
+| C (2490, and 2554 and 2550 twice) | 56 695 %/s | 70 471 |
+| best of the generator at 10 s | 83 571 %/s | 91 677 |
+
+"Before" is `main` with decision [0089](../../../specs/decisions/0089-one-number-for-a-succession-skill.md), which made these skills usable: until then the
+app listed them by their "Succession: ..." numbers, which have no data. The best combo now has 2490, 2554 twice and 2550 twice.
+
+**Also seen, not changed**
+
+| what | how sure |
+|---|---|
+| "Discharge Energy Critical Hit Rate +100%" of 3035 and 3036: the app gives the added attack the skill's own rate, 0 and 60% | our data has no rate for one attack of `passive_hits` |
+| 2490 in two of its three starts has 2735% for its first two hits, and 3647% in the third. The tooltip of 5344 says "Flow: Savage Fang's damage 3647%" | not settled |
 
 ## Measured by the owner
 
@@ -140,7 +185,27 @@ Still missing: nothing that keeps it from being built. The factor 1.211 is measu
 
 4043 Explosive Jolt: 3 equal hits of 2606%, its tooltip is wrong ([corrections.md](../game-files/corrections.md)).
 
+### Martial Spirit Shards
+
+2026-12-29, on one scarecrow, off cooldown, from 0 shards. The game shows only whole shards.
+
+| what | shards after each use | fragments of a use, by the files |
+|---|---|---|
+| 5356 Prime: Adamantine | 0, 1, 1, 2, 3 | 6 |
+| 5348 Prime: Crimson Fang | 0, 1, 2, 3 | 9 |
+| 5352 Prime: Fist Fury, tapped | 0, 1, 1, 2, 3 | 6 |
+| the same, held | 3 | 30 |
+| 5341 Prime: Somersault | 1, 3 | 15, with the rest of 2557 |
+| 5356, 5341, 5356, 5356 | 0, 2, 2, 3 | 6, 15, 6, 6 |
+| 5372 Heart and Soul | 0, 1, 2, 3 | 9 |
+| 2490 Flow: Savage Fang | 1 each time; with 3 it takes one and gives one back | 10 |
+| 5338, 5344, 5358, 5359, 5360 | none | 0 |
+| 3045 Absolute: Rock Smash with 3 | 3: it takes none, though its tooltip says 1 | takes none on the way we read |
+
+More targets fill no faster. 5356 on cooldown gives less (2 hits, 4 by the files).
+
 ## Open questions
+
 
 For the game (a test by the owner):
 

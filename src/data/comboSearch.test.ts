@@ -5,6 +5,7 @@ import lahnFile from '../../docs/research/lahn-succession/game-skills.json'
 import witchFile from '../../docs/research/witch-awakening/game-skills.json'
 import combosFile from '../../docs/research/ninja-succession/combos.json'
 import wizardFile from '../../docs/research/wizard-succession/game-skills.json'
+import wukongFile from '../../docs/research/wukong-ascension/game-skills.json'
 import { fromSeq, scoreBuilding, skillPicks, stringPicks } from './comboBuilder.ts'
 import { methodOptions } from './comboFigures.ts'
 import {
@@ -137,6 +138,25 @@ describe('a generated loop (decision 0074)', () => {
       expect(alike(one, other) / Math.max(one.length, other.length)).toBeLessThanOrEqual(2 / 3)
     }
   })
+})
+
+test('a skill the search adds leaves a fifth of a state that may never run out (decision 0085)', () => {
+  // 32 skills of 2.5% leave 20% of the Do energy: only the gourd (9618), which fills it, can come next.
+  const wukong = sourceData(gameSource(wukongFile as unknown as GameSkillsFile), 'wukong-ascension')
+  const costly = ['9544', '9553', '9557', '9608']
+  const added = (uses: number) =>
+    suggestNext({
+      ...input,
+      steps: fromSeq(Array.from({ length: uses }, (_, i) => `~${costly[i % 4]}`).join(' ')),
+      waits: true,
+      data: wukong,
+      options: methodOptions(defaultParameters(), { folder: 'wukong-ascension', skills: {} }),
+      picks: [...costly, '9618'].map((id) => ({ id, kind: 'skill' as const, name: id, skills: [id] })),
+    })
+      .rows.map(({ pick }) => pick.id)
+      .sort()
+  expect(added(31)).toEqual([...costly, '9618'])
+  expect(added(32)).toEqual(['9618'])
 })
 
 describe('skills of which only one can be learned (decision 0066)', () => {

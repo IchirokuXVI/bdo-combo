@@ -13,7 +13,7 @@ import {
   type Pick,
 } from './comboBuilder.ts'
 import type { ComboResult, MethodData, MethodOptions } from './dpsMethod.ts'
-import { leadsInto, learnedChecks, lowerDamage } from './builtUp.ts'
+import { leadsInto, refills, learnedChecks, lowerDamage } from './builtUp.ts'
 import type { ScoredCombo } from './comboFigures.ts'
 import { givesText, listed, noTimings } from './format.ts'
 
@@ -253,7 +253,9 @@ export function builderChecks(
     const leads =
       result.break.kind === 'form' && skills.data
         ? leadsInto(skills.data.source, result.break.form, skills.nameOf)
-        : undefined
+        : result.break.kind === 'empty' && skills.data
+          ? refills(skills.data.source, result.break.state, skills.nameOf)
+          : undefined
     checks.push({
       state: 'problem',
       title: 'timing',

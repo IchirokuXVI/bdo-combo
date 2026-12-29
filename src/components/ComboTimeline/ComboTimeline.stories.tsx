@@ -172,7 +172,7 @@ export const Combo = meta.story({
     await expect(args.onSelect).toHaveBeenLastCalledWith(9)
     await expect(canvas.getByText('Step 10 of 21')).toBeVisible()
     await userEvent.click(canvas.getByRole('button', { name: /^Step 1, / }))
-    await expect(canvas.getByText('No buff is up when it starts')).toBeVisible()
+    await expect(canvas.getByText('Buffs that are always on')).toBeVisible()
     await expect(canvas.getByRole('button', { name: 'Prev. step' })).toBeDisabled()
   },
 })

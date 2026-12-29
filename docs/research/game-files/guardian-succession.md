@@ -11,28 +11,28 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 
 | | |
 |---|---|
-| active skills | 51 |
-| with damage | 37 |
-| hits explained | 37 |
+| active skills | 48 |
+| with damage | 35 |
+| hits explained | 35 |
 | hits not explained | 0 |
-| with ways into other skills | 37 |
-| starts | 68 |
-| pairs "start of A into B" with a way in | 1674 |
-| of them only with a condition that could not be judged | 255 |
+| with ways into other skills | 35 |
+| starts | 62 |
+| pairs "start of A into B" with a way in | 1591 |
+| of them only with a condition that could not be judged | 66 |
 
 ## Checks
 
 | check | result |
 |---|---|
 | skills and ranks in the class's windows, against [`skill-classes.json`](../skill-classes.json) | 222 the same class, 0 another class, 45 not in ours |
-| names, against [`skill-tooltips.json`](../guardian-succession/skill-tooltips.json) (S04, 2026-12-22) | 82 of 82 |
-| cooldowns | 82 of 82 |
-| tooltip lines | 668 the same; 0 only in the game, 0 only in ours |
-| key lines | 218 the same; 0 only in the game, 0 only in ours |
-| skills with damage | 32 in both; 2 only here, 32 only in ours |
-| hits against the tooltip | 22 same; 9 same, with a key held or pressed; 2 each tooltip line alone; 2 other hits than the tooltip's; 1 within the tooltip's max; 1 same, with every max used |
+| names, against [`skill-tooltips.json`](../guardian-succession/skill-tooltips.json) (S04, 2026-12-22) | 79 of 79 |
+| cooldowns | 79 of 79 |
+| tooltip lines | 647 the same; 0 only in the game, 0 only in ours |
+| key lines | 213 the same; 0 only in the game, 0 only in ours |
+| skills with damage | 31 in both; 1 only here, 31 only in ours |
+| hits against the tooltip | 20 same; 9 same, with a key held or pressed; 2 other hits than the tooltip's; 2 within the tooltip's max; 1 each tooltip line alone; 1 same, with every max used |
 | the time rule against the lengths stored in the class's file | 4105 of 4109 directly, 4 more when counted in steps of 1/100 s; 85 with slow motion left out |
-| ways into a skill, on foot, with a condition that has no name | 22307 of 154360: kind 21 21819, word 216 488 |
+| ways into a skill, on foot, with a condition that has no name | 488 of 154360: word 216 488 |
 
 ## Differences
 
@@ -68,12 +68,10 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 5129 | Black Blood Slaughter III | damage only in ours | | replaced here by 5210 Prime: Black Blood Slaughter |
 | 5130 | Absolute: Black Blood Slaughter | damage only in ours | | replaced here by 5210 Prime: Black Blood Slaughter |
 | 5144 | Black Blood's Descent IV | damage only in ours | | replaced here by 5145 Absolute: Black Blood's Descent |
-| 5173 | Awakening: Juggernaut | damage only in ours | | in the awakening window and costs skill points; the files do not say whether Succession can have it |
 | 5240 | Succession: Juggernaut | damage only in ours | | replaced here by 5099 Juggernaut III |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
-| 5151 | Jordun Training V | damage only here | | in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out |
 
-Conditions that could not be judged, by the pairs that need them: `kind21?(1,0,0)` 185; `not learned(5124)` 60; `loop count(4,1,0)` 6; `kind21?(1,0,0) and loop count(4,1,0)` 2; `buff(59493,0,0)` 2.
+Conditions that could not be judged, by the pairs that need them: `not learned(5124)` 58; `loop count(4,1,0)` 8.
 
 Leaps, taken to land on level ground: 5059 Absolute: Omua's Objurgation, 6115 Sturdy Smite.
 
@@ -87,10 +85,10 @@ A "Succession: ..." skill that nothing starts: the skill of the same name does i
 
 ## Left out
 
-65 skills of the class's windows are not used here. All are in `left_out` of the data file, with the reason:
+68 skills of the class's windows are not used here. All are in `left_out` of the data file, with the reason:
 
 - 32: replaced by a later version, or the form or a stronger version of a skill
-- 17: Awakening only: asks for the awakening weapon or stands in its window
+- 20: Awakening only: asks for the awakening weapon or stands in its window
 - 10: nothing starts it: a passive or not in use
 - 6: a core: one is chosen, and none is taken as chosen
 
@@ -114,18 +112,17 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 5015 | Merciless Kick | 6 | 2733% x1 | same | 115, 104 |
 | 5040 | Absolute: Frenzy | 5 | 869% x2, 869% x2 | same, with a key held or pressed | 110 |
 | 5044 | Absolute: Fervor | 5 | 1464% x1, 1464% x1, 1464% x1, 1464% x2 | same, with a key held or pressed | 98 |
-| 5059 | Absolute: Omua's Objurgation | 7 | 4524% x2 | same | 192, 274, 180, 176, 274, 156, 179 |
-| 5062 | Absolute: Chokeslam | 15 | 490% x2 | same, with a key held or pressed | 121 |
+| 5059 | Absolute: Omua's Objurgation | 7 | 4524% x2 | same | 192, 274, 180, 176, 274, 156 |
+| 5062 | Absolute: Chokeslam | 15 | 490% x2 | same, with a key held or pressed | 99 |
 | 5063 | Flow: Black Blood Eruption | 9 | 11056% x3 | other hits than the tooltip's | 196 |
 | 5077 | Absolute: Torso Ripper | 7 | 3211% x1 | same, with a key held or pressed | 323, 296, 343 |
-| 5099 | Juggernaut III | 12 | 1342% x1 | same | 83, 83, 10 |
+| 5099 | Juggernaut III | 12 | 1342% x1 | within the tooltip's max | 83, 83 |
 | 5102 | Absolute: Juggernaut: Smite | 0 | 1624% x1 | same | 187 |
 | 5108 | Absolute: Strike Down | 5 | 1116% x2, 1116% x2 | same, with a key held or pressed | 137 |
 | 5109 | Flow: Low Blow | 5 | 1116% x2 | other hits than the tooltip's | 127 |
 | 5124 | Gate Crasher | 9 | 7935% x2, 7935% x2 | same | 207, 132, 162 |
 | 5141 | Rockslide III | 0 | 1030% x2 | same | 181 |
-| 5145 | Absolute: Black Blood's Descent | 7 | 3618% x2 | same | 211, 208, 206 |
-| 5151 | Jordun Training V | 0 | 1353% x1, 1353% x1, 1353% x1, 1353% x1, 1353% x1, 1353% x1, 1353% x1, 697% x1 | each tooltip line alone | 257, 162 |
+| 5145 | Absolute: Black Blood's Descent | 7 | 3618% x2 | same | 211, 208 |
 | 5190 | Prime: Avalanche Strike III | 6 | 15427% x2 | same | 155 |
 | 5193 | Prime: Savage Hack III | 7 | 4438% x2, 4438% x2 | same, with a key held or pressed | 179, 149, 236 |
 | 5197 | Prime: Mountain Slam IV | 7 | 11069% x3 | same | 236, 215 |
@@ -144,4 +141,3 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 5239 | Omua's Circle | 50 | 3731% x1 | same | 121 |
 | 6115 | Sturdy Smite | 9 | 3481% x2 | same | 225 |
 | 6116 | Mountain's Echo | 22 | 4452% x2 | same | 164 |
-| 6131 | Elvia: Steadfast Corruption | 15 | 5016% x5 | same | 193 |

@@ -43,7 +43,7 @@ list of every class. Their correct type words were not looked for.
 | Classes | every class with a row for the number | 700, 3107 and 3117 have a Ninja row and a Kunoichi row |
 | Left out: a skill of every class | its icon is in the folder `00_common`, or it has a row in all 32 classes | 54 by icon and rows; 2 by icon only (4095, 9848 Rage Absorption); 9 by rows only (88, 207, 646, 659, 2072 to 2076) |
 | Succession | the name starts with `Prime:` or `Succession:` | 4707 Prime: Blade Spin III; its page says "Requirements: Succession: Shadow of Darkness" |
-| Awakening | the skill's page names, under "Requirements", the class's `Awakening: <weapon>` skill, or a skill found to be Awakening this way. The other ranks of that skill (same name without the rank number, same classes) are Awakening too | 2124 Sah Spree of Sonan IV requires "Awakening: Crimson Sah Chakram" |
+| Awakening | the skill's page names, under "Requirements", the class's `Awakening: <weapon>` skill, or a skill found to be Awakening this way. The other ranks of that skill (same name without the rank number, same classes) are Awakening too. Also every skill the game-file data leaves out of Succession as Awakening only, and the cores ([decision 0088](../../specs/decisions/0088-succession-has-no-awakening-skills.md)) | 2124 Sah Spree of Sonan IV requires "Awakening: Crimson Sah Chakram" |
 | Neither | everything else. `Absolute:` is neither. `Black Spirit: ...` is neither, also `Black Spirit: Prime: ...` (145 skills): it is another version of a skill, and the skill itself is in the table | owner, 2026-12-20 |
 
 The lists have no Awakening mark, so Awakening is known only for skills
@@ -64,8 +64,8 @@ limits is taken as not Awakening without a page (`unverified`).
 | Of several classes | 368 |
 | Succession | 1,006 |
 | Skill pages kept | 4,267 (942 when the counts of 2026-12-20 were made) |
-| Awakening | 1,125 (1,122 with 942 pages): 33 (Lahn, Maegu) to 54 (Drakania) in each of the 26 classes with an Awakening, none of several classes, none in the six classes without one |
-| Neither | 5,419, of which 556 `Absolute:` |
+| Awakening | 1,224, of which 99 only by the game-file data (2026-12-29); none of several classes, none in the six classes without one |
+| Neither | 5,320, of which 556 `Absolute:` |
 
 ## Versions of a skill
 
@@ -81,8 +81,8 @@ as `top` and `base` (`research-data-files.md`).
 
 | Count | Value |
 |---|---|
-| Lower ranks (`top`) | 3,937 |
-| Highest ranks | 3,613, of which 1,077 versions |
+| Lower ranks (`top`) | 3,960 |
+| Highest ranks | 3,590, of which 1,077 versions |
 | Versions with a base | 931; 159 of them with two or more (one for each class, or a base of each spec) |
 | Versions whose base is an Awakening skill | 49: 47 `Prime:`, 2 `Absolute:` (Warrior's Prime: Solar Flare, whose base Solar Flare IV is Awakening by its page) |
 
@@ -93,6 +93,15 @@ Two skills of one name and class are not two ranks of one skill. Until
 9553, 9557, 9561, 9568, 9608, 9611, 9614) and 3301 Absolute: Pendulum Kick of
 Lahn Awakening. No other class had it on a skill with damage (`computed`: the
 skills of each `game-skills.json` against the app's list).
+
+Names alone also join too much and too little. Since 2026-12-29 what the game's skill table says is put over them
+([`skill-versions.json`](skill-versions.json), decision 0089): 65 "Succession: ..." numbers get their base as `top`, 49 versions
+another `base`, and the Witch loses four numbers of the Wizard. The table then has 4,025 numbers with a `top` and 867 versions with a `base`.
+The counts of this part are those of the names. The lists: [`game-files/succession-numbers.md`](game-files/succession-numbers.md).
+
+A later version with another name has no rank in it that says so. Since 2026-12-28 the game's files
+give it: 15 skills of Wukong (Crush III, 9543) have the last version (Crush to Bits!, 9544) as their `top`,
+and with them their lower ranks and empowered versions, 48 numbers in all.
 
 Versions with no base, by class (`Prime:` or `Succession:` / `Absolute:`),
 of the versions each class has. With no base, the builder lists such a

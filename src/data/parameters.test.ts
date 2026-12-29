@@ -1,19 +1,61 @@
 import { expect, test } from 'vitest'
-import { defaultParameters, statRows, statsOf, type Parameters } from './parameters.ts'
+import { apAndMonster, defaultParameters, statRows, statsOf, type Parameters } from './parameters.ts'
 
-// Decision 0058, point 7: the "Used" column with the default ticks and no stat typed.
+const NINJA = 'ninja-succession'
+
+const typing = (typed: Partial<Parameters['typed']>, start = defaultParameters()): Parameters => ({
+  ...start,
+  typed: { ...start.typed, ...typed },
+})
+
+/** The column "Used" of the page. */
+const used = (parameters: Parameters, folder: string) =>
+  Object.fromEntries(statRows(parameters, folder).map((row) => [row.stat, row.used]))
+
+// Decision 0084: the column "Used" of its table; Succession Ninja's passives give 13% attack speed.
 test('the default ticks give the stats of a first visit', () => {
-  const parameters = defaultParameters()
-  expect(statsOf(parameters)).toMatchObject({
+  expect(used(defaultParameters(), NINJA)).toMatchObject({
     ap: 2220,
-    critRate: 0.63,
-    critDamage: 2.605,
-    specialDamage: 0.19,
-    backDamage: 0.08,
+    critRate: 48,
+    critDamage: 74.5,
+    attackSpeed: 50,
+    backDamage: 50.5,
+    downDamage: 30,
+    airDamage: 30,
   })
-  // Succession Ninja: its passives give 13%.
-  const { rows } = statRows(parameters, { folder: 'ninja-succession', classAttackSpeed: 0.13 })
-  expect(rows.find((row) => row.stat === 'attackSpeed')?.used).toBe(50)
+  // The method adds the always-on +30% itself, and has the 200% of every critical hit.
+  expect(statsOf(defaultParameters(), NINJA)).toMatchObject({ critRate: 0.18, critDamage: 2.745 })
+})
+
+// Decision 0084, point 6, and screen 184: 18 typed, 20 of the level, 5 of Vell's Heart, 10 of the add-on.
+test('a typed stat replaces passives and gear, and changes no other stat', () => {
+  const start = used(defaultParameters(), NINJA)
+  expect(used(typing({ attackSpeed: '18' }), NINJA)).toEqual({ ...start, attackSpeed: 53 })
+})
+
+// docs/research/damage/parameters.md, "A character explained": the owner's Agent, first window.
+test('gear, passives and a meal add up to a stats window of the game', () => {
+  const window: Parameters = {
+    ...defaultParameters(),
+    attackSpeedLevel: 0,
+    critRateLevel: 2,
+    alwaysOn: [],
+    ticks: [
+      'sovereign-main-weapon',
+      'sovereign-sub-weapon',
+      'fiery-awakening-weapon',
+      'ekleta-rings',
+      'simple-cron-meal',
+      'vicious-shadows',
+    ],
+  }
+  expect(used(window, 'agent-awakening')).toMatchObject({
+    critRate: 19,
+    critDamage: 30.5,
+    backDamage: 22.5,
+    downDamage: 11,
+    airDamage: 11,
+  })
 })
 
 // Decision 0058, point 6. Harmony Draught - Kamasylvia: All AP 13, and 17
@@ -25,7 +67,7 @@ test('a draught against one type of monster adds its AP in zones of that type an
     ticks: ['harmony-draught-kamasylvia'],
     monster,
   })
-  expect(statsOf(draught({ zone: 'Hermesia Castle' })).ap).toBe(2013)
-  expect(statsOf(draught({ zone: 'Ash Forest' })).ap).toBe(2030)
-  expect(statsOf(draught({ dp: 1900 })).ap).toBe(2030)
+  expect(apAndMonster(draught({ zone: 'Hermesia Castle' })).ap).toBe(2013)
+  expect(apAndMonster(draught({ zone: 'Ash Forest' })).ap).toBe(2030)
+  expect(apAndMonster(draught({ dp: 1900 })).ap).toBe(2030)
 })

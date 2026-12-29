@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest'
+import agentFile from '../../docs/research/agent-awakening/game-skills.json'
 import corsairFile from '../../docs/research/corsair-awakening/game-skills.json'
 import mysticFile from '../../docs/research/mystic-awakening/game-skills.json'
 import novaFile from '../../docs/research/nova-succession/game-skills.json'
+import sorceressAwakeningFile from '../../docs/research/sorceress-awakening/game-skills.json'
 import sorceressFile from '../../docs/research/sorceress-succession/game-skills.json'
 import tamerFile from '../../docs/research/tamer-awakening/game-skills.json'
 import { gameSource } from './gameMethod.ts'
@@ -20,10 +22,12 @@ describe('what a class\'s mechanic adds to a skill', () => {
   })
 
   it('counts the worked examples of class-mechanics.md', () => {
-    // Mystic Awakening: 2 x 8723 + 12597 and 2 x 5038 + 2 x 5038.
+    // Mystic Awakening, with a shard: 2 x 8723 + 12597 and 2 x 5038 + 2 x 5038.
     const mystic = source(mysticFile)
-    expect(mystic.atEnd('2802', undefined)?.base).toBe(30043)
-    expect(mystic.atEnd('2790', undefined)?.base).toBe(20152)
+    const withShard = (skill: string) =>
+      mystic.atEnd(skill, undefined)!.under!(new Set(['state:shards:10'])).reduce((sum, { base }) => sum + base, 0)
+    expect(withShard('2802')).toBe(30043)
+    expect(withShard('2790')).toBe(20152)
     // Corsair Awakening: 6703, a Patraca, 2 x 9023 + 2 x 1962; 6692, 2 x 8886 + 2 x 2632.
     const corsair = source(corsairFile)
     expect(corsair.atEnd('6703', undefined)?.base).toBe(21970)
@@ -43,5 +47,21 @@ describe('what a class\'s mechanic adds to a skill', () => {
     const nova = source(novaFile)
     expect(nova.atEnd('5967', 'a')?.base).toBe(30018 + 3096 + 2604)
     expect(nova.atEnd('5967', 'c')?.base).toBe(30018 + 3096)
+  })
+
+  it('is lost when the skill that takes it away comes straight after', () => {
+    // Sorceress Awakening, measured by the owner on 2026-12-28: 1800 hits 2 x 5187 and its blades 4 x 928,
+    // 14086. With 1801 straight after no blade hits: 10374.
+    const sorceress = source(sorceressAwakeningFile)
+    expect(sorceress.before('1800', 'a', '1791')?.base).toBe(14086)
+    expect(sorceress.before('1800', 'a', '1801')?.base).toBe(10374)
+  })
+
+  it('gives a critical bonus only to the hits that the tooltip gives it to', () => {
+    // dps-method.md, "What a class adds". Agent Awakening, 9167 Wraithfire: 2 x 3942 = 7884 without it, and
+    // the Realm of the Dead, 4 x 3016 + 4 x 4320 = 29344, with +100%.
+    const [own, realm] = source(agentFile).crits('9167')
+    expect([own.share * 37228, own.bonus]).toEqual([expect.closeTo(7884, 6), 0])
+    expect([realm.share * 37228, realm.bonus]).toEqual([expect.closeTo(29344, 6), 1])
   })
 })

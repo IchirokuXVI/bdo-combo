@@ -32,7 +32,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | skills with damage | 46 in both; 1 only here, 21 only in ours |
 | hits against the tooltip | 40 same; 8 same, with a key held or pressed; 2 other hits than the tooltip's; 2 not explained; 1 same, line by line; 1 same, with every max used |
 | the time rule against the lengths stored in the class's file | 4077 of 4081 directly, 4 more when counted in steps of 1/100 s; 36 with slow motion left out |
-| ways into a skill, on foot, with a condition that has no name | 13271 of 123937: kind 21 12872, word 216 398, word 75 1 |
+| ways into a skill, on foot, with a condition that has no name | 399 of 123937: word 216 398, word 75 1 |
 
 ## Differences
 
@@ -137,7 +137,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 2849 | Absolute: Ground Slash | 0 | 1578% x2 | same | 151 |
 | 2850 | Absolute: Deep Ground Slash | 0 | 3525% x2 | same | 104 |
 | 2851 | Absolute: Ground Roar | 0 | 476% x1 | not explained | 98 |
-| 2852 | Absolute: Take Down | 15 | 2931% x1 | same, with a key held or pressed | 60, 62 |
+| 2852 | Absolute: Take Down | 15 | 2931% x1 | same, with a key held or pressed | 58, 60 |
 | 3559 | Godslayer: Force Palm | 120 | 16889% x1, 16889% x2 | same | 443 |
 | 4054 | Dusk Slash | 13 | 2863% x2, 7874% x2 | same | 184, 114 |
 | 4055 | Counter Slash | 13 | 2334% x2, 5658% x2 | same | 146, 110 |

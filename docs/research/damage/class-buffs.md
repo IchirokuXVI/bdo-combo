@@ -48,57 +48,57 @@ Different from the rest: Crimson Eclipse (Awakening Kunoichi) lasts 20 s, every
 | agent-succession | Prime: Gannicus's Gambit (9968) | all_ap +30, accuracy +60, crit_rate +100% |  |
 | archer-ascension | Watcher (3915) | all_ap +20, accuracy +48, down_damage +10%, air_damage +10%, back_damage +10%, crit_damage +10%, crit_rate +100% |  |
 | berserker-awakening | Titan Syndrome (1844) | melee_ap +35 |  |
-| berserker-succession | Prime: Berserk Form (5411) | crit_rate +30% | Titan Syndrome (1844): melee_ap +35 |
+| berserker-succession | Prime: Berserk Form (5411) | crit_rate +30% |  |
 | corsair-awakening | Family's Honor (6705) | all_ap +20, attack_speed +20%, crit_rate +20% |  |
 | corsair-succession | Prime: Hydropower (6625) | all_ap +10, attack_speed +15% |  |
 | dark-knight-awakening | Overlord (2422) | attack_speed +30%, crit_rate +24%, accuracy +80 |  |
-| dark-knight-succession | Prime: Spirit Absorption (4781) | attack_speed +30%, crit_rate +24%, accuracy +80 | Overlord (2422): attack_speed +30%, crit_rate +24%, accuracy +80 |
+| dark-knight-succession | Prime: Spirit Absorption (4781) | attack_speed +30%, crit_rate +24%, accuracy +80 |  |
 | deadeye-ascension | Gunslinger's Standoff (9043) | all_ap +10, crit_rate +30% |  |
 | dosa-awakening | Elemental Invocation (8768) | all_ap +30, crit_rate +50% |  |
 | dosa-succession | Prime: Cloud Legion (8711) | accuracy +80, down_damage +15%, air_damage +15%, back_damage +15%, crit_damage +15% |  |
 | drakania-awakening | Burning Resolve (7044) | all_ap +30, crit_rate +30%, accuracy +60, attack_speed +10% |  |
-| drakania-succession | Prime: Dragon's Fury (6976) | all_ap +30, accuracy +60, attack_speed +15% | Burning Resolve (7044): all_ap +30, crit_rate +30%, accuracy +60, attack_speed +10% |
+| drakania-succession | Prime: Dragon's Fury (6976) | all_ap +30, accuracy +60, attack_speed +15% |  |
 | guardian-awakening | Omua's Glare (5103) | all_ap +20, crit_rate +50%, accuracy +60, crit_damage +20% |  |
 | guardian-succession | Prime: Omua's Aura (5213) | all_ap +20, crit_rate +50%, accuracy +60, crit_damage +20% | Omua's Glare (5103): all_ap +20, crit_rate +50%, accuracy +60, crit_damage +20% |
 | hashashin-awakening | Aal's Grace (5619) | all_ap +20, crit_rate +30%, accuracy +60, attack_speed +20%, crit_damage +15% |  |
 | hashashin-succession | Prime: Blade's Pact (5658) | all_ap +30, accuracy +60, attack_speed +15% |  |
 | kunoichi-awakening | Crimson Eclipse (2150) | all_ap +20, attack_speed +10%, accuracy +40, crit_rate +16% |  |
-| kunoichi-succession | Prime: Ninjutsu Commence (4630) | all_ap +20, attack_speed +20%, accuracy +60, crit_rate +24% | Crimson Eclipse (2150): all_ap +20, attack_speed +10%, accuracy +40, crit_rate +16% |
+| kunoichi-succession | Prime: Ninjutsu Commence (4630) | all_ap +20, attack_speed +20%, accuracy +60, crit_rate +24% |  |
 | lahn-awakening | Annihilator (3293) | all_ap +25, attack_speed +25% |  |
-| lahn-succession | Prime: Crescent Charm (4885) | all_ap +20, attack_speed +25%, crit_rate +20% | Annihilator (3293): all_ap +25, attack_speed +25% |
+| lahn-succession | Prime: Crescent Charm (4885) | all_ap +20, attack_speed +25%, crit_rate +20% |  |
 | maegu-awakening | Foxspirit Conduit (7362) | all_ap +25, crit_rate +30% |  |
 | maegu-succession | Prime: Foxspirit: Form (7279) | all_ap +25, crit_rate +30% |  |
 | maehwa-awakening | General's Might (2065) | all_ap +20, accuracy +60, crit_rate +30%, attack_speed +20% | Tiger Blade (1554): attack_speed +23% |
-| maehwa-succession | Prime: Blade of Maehwa (4243) | all_ap +35, crit_rate +30%, attack_speed +20% | Tiger Blade (1554): attack_speed +23%; General's Might (2065): all_ap +20, accuracy +60, crit_rate +30%, attack_speed +20% |
+| maehwa-succession | Prime: Blade of Maehwa (4243) | all_ap +35, crit_rate +30%, attack_speed +20% | Tiger Blade (1554): attack_speed +23% |
 | musa-awakening | Musa's Soul (1988) | all_ap +30, accuracy +60 | Tiger Blade (1289): attack_speed +23% |
-| musa-succession | Prime: Eye of the Storm (4766) | all_ap +30, crit_rate +30%, accuracy +60 | Tiger Blade (1289): attack_speed +23%; Musa's Soul (1988): all_ap +30, accuracy +60 |
+| musa-succession | Prime: Eye of the Storm (4766) | all_ap +30, crit_rate +30%, accuracy +60 | Tiger Blade (1289): attack_speed +23% |
 | mystic-awakening | Dragonize (2773) | all_ap +32, attack_speed +30% |  |
-| mystic-succession | Prime: Amplify Martial Spirit (5374) | all_ap +28, accuracy +60, attack_speed +30% | Dragonize (2773): all_ap +32, attack_speed +30% |
+| mystic-succession | Prime: Amplify Martial Spirit (5374) | all_ap +28, accuracy +60, attack_speed +30% |  |
 | ninja-awakening | Asura (2109) | all_ap +20, accuracy +80 |  |
-| ninja-succession | Prime: Malicious Cut (4691) | all_ap +20, accuracy +80, crit_rate +30%, back_damage +10%, air_damage +10%, down_damage +10% | Asura (2109): all_ap +20, accuracy +80 |
+| ninja-succession | Prime: Malicious Cut (4691) | all_ap +20, accuracy +80, crit_rate +30%, back_damage +10%, air_damage +10%, down_damage +10% |  |
 | nova-awakening | En Garde (5908) | all_ap +40, casting_speed +15% |  |
 | nova-succession | Prime: Distorted Guard (5940) | casting_speed +20% |  |
 | ranger-awakening | Guardian (1856) | attack_speed +30%, crit_rate +20% |  |
-| ranger-succession | Prime: Feathers of the Spirits (4114) | all_ap +20, attack_speed +30%, crit_rate +20%, accuracy +60 | Guardian (1856): attack_speed +30%, crit_rate +20% |
+| ranger-succession | Prime: Feathers of the Spirits (4114) | all_ap +20, attack_speed +30%, crit_rate +20%, accuracy +60 |  |
 | sage-awakening | Electrify (6273) | all_ap +30, accuracy +60, crit_rate +50% |  |
-| sage-succession | Prime: Optimization (6154) | magic_ap +30, crit_rate +50%, crit_damage +20% | Electrify (6273): all_ap +30, accuracy +60, crit_rate +50% |
+| sage-succession | Prime: Optimization (6154) | magic_ap +30, crit_rate +50%, crit_damage +20% |  |
 | scholar-ascension | Particle Acceleration (8060) | all_ap +30, accuracy +80 |  |
 | seraph-ascension | Sacra: Proclamatio (9847) | back_damage +10%, down_damage +10%, air_damage +10% |  |
 | shai-talent | Do it Better! (4097) | all_ap +40, special_damage +2% |  |
 | sorceress-awakening | Grim Reaper (1792) | all_ap +45, accuracy +48, crit_rate +100% |  |
-| sorceress-succession | Prime: Abyssal Vanguard (4564) | all_ap +45, accuracy +48, crit_rate +100%, casting_speed +20% | Grim Reaper (1792): all_ap +45, accuracy +48, crit_rate +100% |
+| sorceress-succession | Prime: Abyssal Vanguard (4564) | all_ap +45, accuracy +48, crit_rate +100%, casting_speed +20% |  |
 | striker-awakening | Descent of Fury (2559) | all_ap +35, attack_speed +30% |  |
-| striker-succession | Prime: Unleashing Potential (5329) | all_ap +32, attack_speed +30% | Descent of Fury (2559): all_ap +35, attack_speed +30% |
+| striker-succession | Prime: Unleashing Potential (5329) | all_ap +32, attack_speed +30% |  |
 | tamer-awakening | Absorb Heuklang VI (231) | all_ap +10, attack_speed +20%, crit_rate +60% |  |
 | tamer-succession | Absorb Heuklang VI (231) | all_ap +10, attack_speed +20%, crit_rate +60% |  |
 | valkyrie-awakening | Noble Spirit (1944) | casting_speed +10% | Breath of Elion III (764): crit_rate +20%; Celestial Cry (2747): accuracy +20 |
-| valkyrie-succession | Prime: Glory of Enslar (4142) | casting_speed +10% | Breath of Elion III (764): crit_rate +20%; Noble Spirit (1944): casting_speed +10%; Celestial Cry (2747): accuracy +20 |
+| valkyrie-succession | Prime: Glory of Enslar (4142) | casting_speed +10% | Breath of Elion III (764): crit_rate +20%; Celestial Cry (2747): accuracy +20 |
 | warrior-awakening | Executioner (1764) | all_ap +45, attack_speed +30% |  |
-| warrior-succession | Prime: Enhanced Spirit (4066) | accuracy +80 | Executioner (1764): all_ap +45, attack_speed +30% |
+| warrior-succession | Prime: Enhanced Spirit (4066) | accuracy +80 |  |
 | witch-awakening | Psyche of Aad Sphera (2165) | casting_speed +20%, crit_rate +20%, all_ap +20, accuracy +60 |  |
-| witch-succession | Prime: Elemental Palace (4934) | casting_speed +20%, crit_rate +30%, all_ap +20, accuracy +60 | Psyche of Aad Sphera (2165): casting_speed +20%, crit_rate +20%, all_ap +20, accuracy +60 |
+| witch-succession | Prime: Elemental Palace (4934) | casting_speed +20%, crit_rate +30%, all_ap +20, accuracy +60 |  |
 | wizard-awakening | Controlled Madness (2211) | casting_speed +20%, crit_rate +30%, accuracy +60, all_ap +20 |  |
-| wizard-succession | Prime: Elemental Palace (4934) | casting_speed +20%, crit_rate +30%, all_ap +20, accuracy +60 | Controlled Madness (2211): casting_speed +20%, crit_rate +30%, accuracy +60, all_ap +20 |
+| wizard-succession | Prime: Elemental Palace (4934) | casting_speed +20%, crit_rate +30%, all_ap +20, accuracy +60 |  |
 | woosa-awakening | Lunar Serenade (7717) | all_ap +25, crit_rate +50% |  |
 | woosa-succession | Prime: Butterfly Dream (7634) | all_ap +32, crit_rate +30% |  |
 | wukong-ascension | none found |  |  |

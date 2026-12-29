@@ -4,94 +4,10 @@
   "patch": "live as of 2026-12-24, client 3554",
   "overrides": [
     {
-      "spec": "wukong-ascension", "skill": 9511, "kind": "ignore",
-      "was": {"damage": [[1346, 1], [1346, 1]], "cooldown": 3}, "use": 9512,
-      "why": "Its last version, Move Outta My Way!, takes its place on the same keys.",
-      "source": "https://docs.google.com/spreadsheets/d/1v31Ydgz07e0MzI7GyZyQpTRiH9Pv3r4rEaqiEUU_Dtc/edit, by Menzies, read 2026-12-25; the keys of both tooltips", "client": 3561
-    },
-    {
-      "spec": "wukong-ascension", "skill": 9516, "kind": "ignore",
-      "was": {"damage": [[2776, 1], [2776, 1]], "cooldown": 5}, "use": 9517,
-      "why": "Its last version, To Shreds You Say?!, takes its place on the same keys.",
-      "source": "https://docs.google.com/spreadsheets/d/1v31Ydgz07e0MzI7GyZyQpTRiH9Pv3r4rEaqiEUU_Dtc/edit, by Menzies, read 2026-12-25; the keys of both tooltips", "client": 3561
-    },
-    {
-      "spec": "wukong-ascension", "skill": 9521, "kind": "ignore",
-      "was": {"damage": [[4055, 1], [4055, 2]], "cooldown": 8}, "use": 9522,
-      "why": "Its last version, Stretch Further!, takes its place on the same keys.",
-      "source": "https://docs.google.com/spreadsheets/d/1v31Ydgz07e0MzI7GyZyQpTRiH9Pv3r4rEaqiEUU_Dtc/edit, by Menzies, read 2026-12-25; the keys of both tooltips", "client": 3561
-    },
-    {
-      "spec": "wukong-ascension", "skill": 9530, "kind": "ignore",
-      "was": {"damage": [[2826, 2]], "cooldown": 7}, "use": 9531,
-      "why": "Its last version, Smash 'em Flat!, takes its place on the same keys.",
-      "source": "https://docs.google.com/spreadsheets/d/1v31Ydgz07e0MzI7GyZyQpTRiH9Pv3r4rEaqiEUU_Dtc/edit, by Menzies, read 2026-12-25; the keys of both tooltips", "client": 3561
-    },
-    {
-      "spec": "wukong-ascension", "skill": 9535, "kind": "ignore",
-      "was": {"damage": [[3127, 2]], "cooldown": 6}, "use": 9536,
-      "why": "Its last version, Hold It Right There!, takes its place on the same keys.",
-      "source": "https://docs.google.com/spreadsheets/d/1v31Ydgz07e0MzI7GyZyQpTRiH9Pv3r4rEaqiEUU_Dtc/edit, by Menzies, read 2026-12-25; the keys of both tooltips", "client": 3561
-    },
-    {
-      "spec": "wukong-ascension", "skill": 9539, "kind": "ignore",
-      "was": {"damage": [[4824, 2]], "cooldown": 5}, "use": 9540,
-      "why": "Its last version, Pierce Through!, takes its place on the same keys.",
-      "source": "https://docs.google.com/spreadsheets/d/1v31Ydgz07e0MzI7GyZyQpTRiH9Pv3r4rEaqiEUU_Dtc/edit, by Menzies, read 2026-12-25; the keys of both tooltips", "client": 3561
-    },
-    {
-      "spec": "wukong-ascension", "skill": 9543, "kind": "ignore",
-      "was": {"damage": [[5833, 2]], "cooldown": 9}, "use": 9544,
-      "why": "Its last version, Crush to Bits!, takes its place on the same keys.",
-      "source": "https://docs.google.com/spreadsheets/d/1v31Ydgz07e0MzI7GyZyQpTRiH9Pv3r4rEaqiEUU_Dtc/edit, by Menzies, read 2026-12-25; the keys of both tooltips", "client": 3561
-    },
-    {
-      "spec": "wukong-ascension", "skill": 9548, "kind": "ignore",
-      "was": {"damage": [[2945, 5], [3731, 2]], "cooldown": 9}, "use": 9549,
-      "why": "Its last version, Explode 'em All!, takes its place on the same keys.",
-      "source": "https://docs.google.com/spreadsheets/d/1v31Ydgz07e0MzI7GyZyQpTRiH9Pv3r4rEaqiEUU_Dtc/edit, by Menzies, read 2026-12-25; the keys of both tooltips", "client": 3561
-    },
-    {
-      "spec": "wukong-ascension", "skill": 9552, "kind": "ignore",
-      "was": {"damage": [[4802, 2]], "cooldown": 6}, "use": 9553,
-      "why": "Its last version, Extend Longer!, takes its place on the same keys.",
-      "source": "https://docs.google.com/spreadsheets/d/1v31Ydgz07e0MzI7GyZyQpTRiH9Pv3r4rEaqiEUU_Dtc/edit, by Menzies, read 2026-12-25; the keys of both tooltips", "client": 3561
-    },
-    {
-      "spec": "wukong-ascension", "skill": 9556, "kind": "ignore",
-      "was": {"damage": [[3459, 5], [4913, 1]], "cooldown": 10}, "use": 9557,
-      "why": "Its last version, Scorch It All!, takes its place on the same keys.",
-      "source": "https://docs.google.com/spreadsheets/d/1v31Ydgz07e0MzI7GyZyQpTRiH9Pv3r4rEaqiEUU_Dtc/edit, by Menzies, read 2026-12-25; the keys of both tooltips", "client": 3561
-    },
-    {
-      "spec": "wukong-ascension", "skill": 9560, "kind": "ignore",
-      "was": {"damage": [[8034, 2]], "cooldown": 9}, "use": 9561,
-      "why": "Its last version, Impale Through!, takes its place on the same keys.",
-      "source": "https://docs.google.com/spreadsheets/d/1v31Ydgz07e0MzI7GyZyQpTRiH9Pv3r4rEaqiEUU_Dtc/edit, by Menzies, read 2026-12-25; the keys of both tooltips", "client": 3561
-    },
-    {
-      "spec": "wukong-ascension", "skill": 9564, "kind": "ignore",
-      "was": {"damage": [[2200, 5], [2200, 2]], "cooldown": 5}, "use": 9618,
-      "why": "Its last version, Unleashed: Tusita's Gourd, takes its place on the same keys.",
-      "source": "https://docs.google.com/spreadsheets/d/1v31Ydgz07e0MzI7GyZyQpTRiH9Pv3r4rEaqiEUU_Dtc/edit, by Menzies, read 2026-12-25; the keys of both tooltips", "client": 3561
-    },
-    {
-      "spec": "wukong-ascension", "skill": 9567, "kind": "ignore",
-      "was": {"damage": [[4823, 2]], "cooldown": 5}, "use": 9568,
-      "why": "Its last version, It Ain't Over Yet!, takes its place on the same keys.",
-      "source": "https://docs.google.com/spreadsheets/d/1v31Ydgz07e0MzI7GyZyQpTRiH9Pv3r4rEaqiEUU_Dtc/edit, by Menzies, read 2026-12-25; the keys of both tooltips", "client": 3561
-    },
-    {
-      "spec": "wukong-ascension", "skill": 9571, "kind": "ignore",
-      "was": {"damage": [[4334, 3]], "cooldown": 3}, "use": 9572,
-      "why": "Its last version, Once Again!, takes its place on the same keys.",
-      "source": "https://docs.google.com/spreadsheets/d/1v31Ydgz07e0MzI7GyZyQpTRiH9Pv3r4rEaqiEUU_Dtc/edit, by Menzies, read 2026-12-25; the keys of both tooltips", "client": 3561
-    },
-    {
-      "spec": "wukong-ascension", "skill": 9578, "kind": "ignore",
-      "was": {"damage": [[1776, 1], [3515, 2]], "cooldown": 16}, "use": 9579,
-      "why": "Its last version, Gotcha Now!, takes its place on the same keys.",
-      "source": "https://docs.google.com/spreadsheets/d/1v31Ydgz07e0MzI7GyZyQpTRiH9Pv3r4rEaqiEUU_Dtc/edit, by Menzies, read 2026-12-25; the keys of both tooltips", "client": 3561
+      "spec": "wukong-ascension", "skill": 9545, "kind": "ignore",
+      "was": {"damage": [[8334, 3]], "cooldown": 0}, "use": 9627,
+      "why": "Fighting Buddha is counted as always on, and with it the stronger Ignite! comes out.",
+      "source": "user, 2026-12-28", "client": 3561
     },
     {
       "spec": "maehwa-succession", "skill": 4674, "kind": "set", "field": "damage",
@@ -176,6 +92,443 @@
       "was": 0.0, "value": 8.0,
       "why": "It starts the cooldown of Impelling Crush, whose key it uses, and waits for it.",
       "source": "game files, client 3561", "client": 3561
+    },
+    {
+      "spec": "archer-ascension",
+      "skill": 6129,
+      "kind": "ignore",
+      "was": { "damage": [[1498.0, 2], [1498.0, 2], [5992.0, 2]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "berserker-awakening",
+      "skill": 6130,
+      "kind": "ignore",
+      "was": { "damage": [[3742.0, 1], [3742.0, 3]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "corsair-awakening",
+      "skill": 6724,
+      "kind": "ignore",
+      "was": { "damage": [[11790.0, 1], [11790.0, 1]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "dark-knight-awakening",
+      "skill": 6128,
+      "kind": "ignore",
+      "was": { "damage": [[4698.0, 1]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "drakania-awakening",
+      "skill": 7064,
+      "kind": "ignore",
+      "was": { "damage": [[13205.0, 1], [13205.0, 1]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "guardian-awakening",
+      "skill": 6131,
+      "kind": "ignore",
+      "was": { "damage": [[5016.0, 5]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "hashashin-awakening",
+      "skill": 6137,
+      "kind": "ignore",
+      "was": { "damage": [[11790.0, 2]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "kunoichi-awakening",
+      "skill": 6132,
+      "kind": "ignore",
+      "was": { "damage": [[4699.0, 5]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "lahn-awakening",
+      "skill": 6125,
+      "kind": "ignore",
+      "was": { "damage": [[3020.0, 2], [3020.0, 2]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "maegu-awakening",
+      "skill": 7387,
+      "kind": "ignore",
+      "was": { "damage": [[9060.0, 2]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "maehwa-awakening",
+      "skill": 6124,
+      "kind": "ignore",
+      "was": { "damage": [[8050.0, 3]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "musa-awakening",
+      "skill": 6122,
+      "kind": "ignore",
+      "was": { "damage": [[7830.0, 3]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "mystic-awakening",
+      "skill": 6127,
+      "kind": "ignore",
+      "was": { "damage": [[11018.0, 2]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "ninja-awakening",
+      "skill": 6133,
+      "kind": "ignore",
+      "was": { "damage": [[3356.0, 2], [3356.0, 1]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "nova-awakening",
+      "skill": 5998,
+      "kind": "ignore",
+      "was": { "damage": [[7860.0, 3]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "ranger-awakening",
+      "skill": 6134,
+      "kind": "ignore",
+      "was": { "damage": [[3715.0, 1]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "sage-awakening",
+      "skill": 6360,
+      "kind": "ignore",
+      "was": { "damage": [[3642.0, 4], [3642.0, 2]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "scholar-ascension",
+      "skill": 8215,
+      "kind": "ignore",
+      "was": { "damage": [[8781.0, 2]], "cooldown": 12.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "shai-talent",
+      "skill": 6135,
+      "kind": "ignore",
+      "was": { "damage": [[5484.0, 5]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "sorceress-awakening",
+      "skill": 6136,
+      "kind": "ignore",
+      "was": { "damage": [[7455.0, 3]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "striker-awakening",
+      "skill": 6126,
+      "kind": "ignore",
+      "was": { "damage": [[7486.0, 3]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "tamer-awakening",
+      "skill": 6123,
+      "kind": "ignore",
+      "was": { "damage": [[827.0, 1], [5509.0, 2]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "valkyrie-awakening",
+      "skill": 6138,
+      "kind": "ignore",
+      "was": { "damage": [[5623.0, 1]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "warrior-awakening",
+      "skill": 6139,
+      "kind": "ignore",
+      "was": { "damage": [[7793.0, 3]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "witch-awakening",
+      "skill": 6140,
+      "kind": "ignore",
+      "was": { "damage": [[4590.0, 5]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "wizard-awakening",
+      "skill": 6141,
+      "kind": "ignore",
+      "was": { "damage": [[3870.0, 2], [7740.0, 2]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "woosa-awakening",
+      "skill": 7744,
+      "kind": "ignore",
+      "was": { "damage": [[5376.0, 1], [5376.0, 2]], "cooldown": 15.0 },
+      "why": "It needs a buff that only Elvia gives, and that is not always up there.",
+      "source": "user, 2026-12-28",
+      "client": 3561
+    },
+    {
+      "spec": "agent-awakening", "skill": 9906, "kind": "set", "field": "damage",
+      "was": [[7030, 1], [7030, 2]], "value": [[7030, 3]],
+      "why": "It hits one enemy 3 times, as its tooltip says. The game files have a fourth attack that does not land.",
+      "source": "user, 2026-12-28", "client": 3561
+    },
+    {
+      "spec": "sorceress-awakening", "skill": 1800, "kind": "set", "field": "damage",
+      "was": [[5187, 2], [928, 12]], "value": [[5187, 2]],
+      "why": "Its blades land 4 hits of 928% on one enemy, not 12. They count apart, since Flow: Cry of Darkness takes them away.",
+      "source": "user, 2026-12-28", "client": 3561
+    },
+    {
+      "spec": "berserker-succession", "skill": 389, "kind": "set", "field": "buffs",
+      "was": [],
+      "value": [{"type": 39, "params": [0, 32, 0, 0], "ms": 10000, "group": 2001, "level": 109}],
+      "why": "Applies Frenzied Destroyer's effects when used: its first piece gives the player the Melee AP +32 of 5421.",
+      "source": "game files, client 3561; tooltips of 389 and 5421", "client": 3561
+    },
+    {
+      "spec": "ninja-succession", "skill": 952, "kind": "set", "field": "buffs",
+      "was": [{"type": 14, "params": [6, 1350, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}],
+      "value": [{"type": 14, "params": [6, 1350, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}, {"type": 39, "params": [0, 20, 0, 0], "ms": 10000, "group": 2001, "level": 66}],
+      "why": "Applies all effects of Fatal Blow: its attack gives the player the Melee AP +20 of 4721.",
+      "source": "game files, client 3561; tooltips of 952 and 4721", "client": 3561
+    },
+    {
+      "spec": "valkyrie-succession", "skill": 1483, "kind": "set", "field": "buffs",
+      "was": [{"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}],
+      "value": [{"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}, {"type": 39, "params": [0, 36, 0, 0], "ms": 10000, "group": 2001, "level": 130}],
+      "why": "Its attack gives the player the Melee AP +36 of its base skill, 7745.",
+      "source": "game files, client 3561; tooltip of 7745", "client": 3561
+    },
+    {
+      "spec": "dark-knight-awakening", "skill": 2341, "kind": "set", "field": "buffs",
+      "was": [{"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}],
+      "value": [{"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}, {"type": 10, "params": [100000, 0, 0, 0], "ms": 10000, "group": 2027, "level": 10}],
+      "why": "Its first piece gives the player the Attack Speed +10% of its base skill, Unveiled Dagger.",
+      "source": "game files, client 3561; tooltip of 3075", "client": 3561
+    },
+    {
+      "spec": "dark-knight-succession", "skill": 2341, "kind": "set", "field": "buffs",
+      "was": [{"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}],
+      "value": [{"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}, {"type": 10, "params": [100000, 0, 0, 0], "ms": 10000, "group": 2027, "level": 10}],
+      "why": "Its first piece gives the player the Attack Speed +10% of its base skill, Unveiled Dagger.",
+      "source": "game files, client 3561; tooltip of 3075", "client": 3561
+    },
+    {
+      "spec": "warrior-succession", "skill": 1330, "kind": "set", "field": "buffs",
+      "was": [{"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}],
+      "value": [{"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}, {"type": 30, "params": [1000000, 0, 0, 0], "ms": 3000, "group": 312, "level": 2}],
+      "why": "Applies all of Spinning Slash's effects: its attack gives the player that skill's Critical Hit Rate +100% for 3 s.",
+      "source": "game files, client 3561; tooltips of 1330 and 4084", "client": 3561
+    },
+    {
+      "spec": "warrior-awakening", "skill": 6463, "kind": "set", "field": "buffs",
+      "was": [{"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}, {"type": 14, "params": [12, 1850, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 14, "params": [13, 1000, 0, 1], "ms": 0, "group": 0, "level": 1}],
+      "value": [{"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}, {"type": 14, "params": [12, 1850, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 14, "params": [13, 1000, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 39, "params": [3, 32, 0, 0], "ms": 10000, "group": 2066, "level": 131}],
+      "why": "Its tooltip says All AP +32 for 10 s when used. The attack gives it from the list of Greatsword Training V.",
+      "source": "game files, client 3561; tooltip of 6463", "client": 3561
+    },
+    {
+      "spec": "striker-awakening", "skill": 2482, "kind": "set", "field": "buffs",
+      "was": [{"type": 14, "params": [6, 1350, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}],
+      "value": [{"type": 14, "params": [6, 1350, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}, {"type": 10, "params": [200000, 0, 0, 0], "ms": 20000, "group": 2027, "level": 34}],
+      "why": "Flow: Prey Hunt is Crouching Wolf used with 3 Martial Spirits, whose tooltip says Attack Speed +20% for 20 s. The piece gives it.",
+      "source": "game files, client 3561; tooltip of Crouching Wolf (2481)", "client": 3561
+    },
+    {
+      "spec": "striker-succession", "skill": 2482, "kind": "set", "field": "buffs",
+      "was": [{"type": 14, "params": [6, 1350, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}],
+      "value": [{"type": 14, "params": [6, 1350, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}, {"type": 10, "params": [200000, 0, 0, 0], "ms": 20000, "group": 2027, "level": 34}],
+      "why": "Flow: Prey Hunt is Crouching Wolf used with 3 Martial Spirits, whose tooltip says Attack Speed +20% for 20 s. The piece gives it.",
+      "source": "game files, client 3561; tooltip of Crouching Wolf (2481)", "client": 3561
+    },
+    {
+      "spec": "mystic-awakening", "skill": 2673, "kind": "set", "field": "buffs",
+      "was": [{"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}, {"type": 14, "params": [6, 1350, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 34, "params": [0, 0, 0, 0], "ms": 30000, "group": 561, "level": 1}],
+      "value": [{"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}, {"type": 14, "params": [6, 1350, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 34, "params": [0, 0, 0, 0], "ms": 30000, "group": 561, "level": 1}, {"type": 10, "params": [200000, 0, 0, 0], "ms": 20000, "group": 2027, "level": 34}],
+      "why": "Flow: Prey Hunt is Crouching Wolf used with 3 Martial Spirits, whose tooltip says Attack Speed +20% for 20 s. The piece gives it.",
+      "source": "game files, client 3561; tooltip of Crouching Wolf (2672)", "client": 3561
+    },
+    {
+      "spec": "mystic-succession", "skill": 2673, "kind": "set", "field": "buffs",
+      "was": [{"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}, {"type": 14, "params": [6, 1350, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 34, "params": [0, 0, 0, 0], "ms": 30000, "group": 561, "level": 1}],
+      "value": [{"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}, {"type": 14, "params": [6, 1350, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 34, "params": [0, 0, 0, 0], "ms": 30000, "group": 561, "level": 1}, {"type": 10, "params": [200000, 0, 0, 0], "ms": 20000, "group": 2027, "level": 34}],
+      "why": "Flow: Prey Hunt is Crouching Wolf used with 3 Martial Spirits, whose tooltip says Attack Speed +20% for 20 s. The piece gives it.",
+      "source": "game files, client 3561; tooltip of Crouching Wolf (2672)", "client": 3561
+    },
+    {
+      "spec": "valkyrie-awakening", "skill": 1967, "kind": "set", "field": "buffs",
+      "was": [{"type": 18, "params": [60131, 0, 1, 0], "ms": 0, "group": 0, "level": 1}, {"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}, {"type": 14, "params": [7, 1500, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 18, "params": [60131, 0, 0, 0], "ms": 0, "group": 0, "level": 1}],
+      "value": [{"type": 18, "params": [60131, 0, 1, 0], "ms": 0, "group": 0, "level": 1}, {"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}, {"type": 14, "params": [7, 1500, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 18, "params": [60131, 0, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 43, "params": [3, -20, 0, 0], "ms": 10000, "group": 2069, "level": 135}],
+      "why": "Its tooltip says All Damage Reduction -20 for 10 s on hits. The attack of what it summons gives it.",
+      "source": "game files, client 3561; tooltip of 1967", "client": 3561
+    },
+    {
+      "spec": "archer-ascension", "skill": 4851, "kind": "set", "field": "buffs",
+      "was": [{"type": 18, "params": [60155, 0, 2, 0], "ms": 0, "group": 0, "level": 1}],
+      "value": [{"type": 18, "params": [60155, 0, 2, 0], "ms": 0, "group": 0, "level": 1}, {"type": 43, "params": [3, -15, 0, 0], "ms": 10000, "group": 2069, "level": 100}],
+      "why": "Its tooltip says All Damage Reduction -15 for 10 s on hits. The attack of what it summons gives it.",
+      "source": "game files, client 3561; tooltip of 4851", "client": 3561
+    },
+    {
+      "spec": "kunoichi-awakening", "skill": 2809, "kind": "set", "field": "buffs",
+      "was": [{"type": 41, "params": [3, 12, 0, 0], "ms": 10000, "group": 2070, "level": 2}, {"type": 18, "params": [60152, 0, 0, 0], "ms": 0, "group": 0, "level": 1}],
+      "value": [{"type": 41, "params": [3, 12, 0, 0], "ms": 10000, "group": 2070, "level": 2}, {"type": 18, "params": [60152, 0, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 43, "params": [3, -10, 0, 0], "ms": 10000, "group": 2069, "level": 65}],
+      "why": "Its tooltip says All Damage Reduction -10 for 10 s on hits. The attack of what it summons gives it.",
+      "source": "game files, client 3561; tooltip of 2809", "client": 3561
+    },
+    {
+      "spec": "kunoichi-succession", "skill": 2809, "kind": "set", "field": "buffs",
+      "was": [{"type": 41, "params": [3, 12, 0, 0], "ms": 10000, "group": 2070, "level": 2}, {"type": 18, "params": [60152, 0, 0, 0], "ms": 0, "group": 0, "level": 1}],
+      "value": [{"type": 41, "params": [3, 12, 0, 0], "ms": 10000, "group": 2070, "level": 2}, {"type": 18, "params": [60152, 0, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 43, "params": [3, -10, 0, 0], "ms": 10000, "group": 2069, "level": 65}],
+      "why": "Its tooltip says All Damage Reduction -10 for 10 s on hits. The attack of what it summons gives it.",
+      "source": "game files, client 3561; tooltip of 2809", "client": 3561
+    },
+    {
+      "spec": "nova-succession", "skill": 5958, "kind": "set", "field": "buffs",
+      "was": [{"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}, {"type": 41, "params": [3, -12, 0, 0], "ms": 10000, "group": 2071, "level": 2}],
+      "value": [{"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}, {"type": 41, "params": [3, -12, 0, 0], "ms": 10000, "group": 2071, "level": 2}, {"type": 43, "params": [3, -20, 0, 0], "ms": 10000, "group": 2069, "level": 135}],
+      "why": "The Thornwood Guards attack with this skill, and every attack of theirs gives All Damage Reduction -20 for 10 s.",
+      "source": "game files, client 3561; tooltip of 5988", "client": 3561
+    },
+    {
+      "spec": "nova-succession", "skill": 5964, "kind": "set", "field": "buffs",
+      "was": [{"type": 14, "params": [12, 1850, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 14, "params": [1, 1500, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}, {"type": 16, "params": [2068, 10, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 16, "params": [671, 16, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 16, "params": [518, 0, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 39, "params": [3, -16, 0, 0], "ms": 10000, "group": 2067, "level": 51}],
+      "value": [{"type": 14, "params": [12, 1850, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 14, "params": [1, 1500, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}, {"type": 16, "params": [2068, 10, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 16, "params": [671, 16, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 16, "params": [518, 0, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 39, "params": [3, -16, 0, 0], "ms": 10000, "group": 2067, "level": 51}, {"type": 43, "params": [3, -20, 0, 0], "ms": 10000, "group": 2069, "level": 135}],
+      "why": "The Thornwood Guards attack with this skill, and every attack of theirs gives All Damage Reduction -20 for 10 s.",
+      "source": "game files, client 3561; tooltip of 5988", "client": 3561
+    },
+    {
+      "spec": "nova-succession", "skill": 5967, "kind": "set", "field": "buffs",
+      "was": [],
+      "value": [{"type": 43, "params": [3, -20, 0, 0], "ms": 10000, "group": 2069, "level": 135}],
+      "why": "The Thornwood Guards attack with this skill, and every attack of theirs gives All Damage Reduction -20 for 10 s.",
+      "source": "game files, client 3561; tooltip of 5988", "client": 3561
+    },
+    {
+      "spec": "nova-succession", "skill": 5969, "kind": "set", "field": "buffs",
+      "was": [{"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}, {"type": 39, "params": [3, 32, 0, 0], "ms": 10000, "group": 2066, "level": 131}, {"type": 14, "params": [2, 2000, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 14, "params": [14, 700, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 14, "params": [1, 1500, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 16, "params": [2068, 10, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 16, "params": [671, 16, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 16, "params": [518, 0, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 39, "params": [3, -16, 0, 0], "ms": 10000, "group": 2067, "level": 51}],
+      "value": [{"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}, {"type": 39, "params": [3, 32, 0, 0], "ms": 10000, "group": 2066, "level": 131}, {"type": 14, "params": [2, 2000, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 14, "params": [14, 700, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 14, "params": [1, 1500, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 16, "params": [2068, 10, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 16, "params": [671, 16, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 16, "params": [518, 0, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 39, "params": [3, -16, 0, 0], "ms": 10000, "group": 2067, "level": 51}, {"type": 43, "params": [3, -20, 0, 0], "ms": 10000, "group": 2069, "level": 135}],
+      "why": "The Thornwood Guards attack with this skill, and every attack of theirs gives All Damage Reduction -20 for 10 s.",
+      "source": "game files, client 3561; tooltip of 5988", "client": 3561
+    },
+    {
+      "spec": "nova-succession", "skill": 5970, "kind": "set", "field": "buffs",
+      "was": [{"type": 14, "params": [7, 1500, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}, {"type": 14, "params": [2, 2000, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 13, "params": [1, 0, 0, 0], "ms": 2000, "group": 0, "level": 1}, {"type": 10, "params": [-150000, 0, 0, 0], "ms": 5000, "group": 2028, "level": 16}, {"type": 11, "params": [-150000, 0, 0, 0], "ms": 5000, "group": 2030, "level": 16}],
+      "value": [{"type": 14, "params": [7, 1500, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}, {"type": 14, "params": [2, 2000, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 13, "params": [1, 0, 0, 0], "ms": 2000, "group": 0, "level": 1}, {"type": 10, "params": [-150000, 0, 0, 0], "ms": 5000, "group": 2028, "level": 16}, {"type": 11, "params": [-150000, 0, 0, 0], "ms": 5000, "group": 2030, "level": 16}, {"type": 43, "params": [3, -20, 0, 0], "ms": 10000, "group": 2069, "level": 135}],
+      "why": "The Thornwood Guards attack with this skill, and every attack of theirs gives All Damage Reduction -20 for 10 s.",
+      "source": "game files, client 3561; tooltip of 5988", "client": 3561
+    },
+    {
+      "spec": "nova-succession", "skill": 5974, "kind": "set", "field": "buffs",
+      "was": [{"type": 14, "params": [22, 2000, 0, 1], "ms": 0, "group": 0, "level": 1}],
+      "value": [{"type": 14, "params": [22, 2000, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 43, "params": [3, -20, 0, 0], "ms": 10000, "group": 2069, "level": 135}],
+      "why": "The Thornwood Guards attack with this skill, and every attack of theirs gives All Damage Reduction -20 for 10 s.",
+      "source": "game files, client 3561; tooltip of 5988", "client": 3561
+    },
+    {
+      "spec": "nova-succession", "skill": 5975, "kind": "set", "field": "buffs",
+      "was": [{"type": 14, "params": [7, 1500, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 16, "params": [2068, 10, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 16, "params": [671, 16, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 16, "params": [518, 0, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 39, "params": [3, -16, 0, 0], "ms": 10000, "group": 2067, "level": 51}],
+      "value": [{"type": 14, "params": [7, 1500, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 16, "params": [2068, 10, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 16, "params": [671, 16, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 16, "params": [518, 0, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 39, "params": [3, -16, 0, 0], "ms": 10000, "group": 2067, "level": 51}, {"type": 43, "params": [3, -20, 0, 0], "ms": 10000, "group": 2069, "level": 135}],
+      "why": "The Thornwood Guards attack with this skill, and every attack of theirs gives All Damage Reduction -20 for 10 s.",
+      "source": "game files, client 3561; tooltip of 5988", "client": 3561
+    },
+    {
+      "spec": "nova-succession", "skill": 5999, "kind": "set", "field": "buffs",
+      "was": [{"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}, {"type": 14, "params": [6, 1350, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 14, "params": [2, 2000, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 16, "params": [2068, 10, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 16, "params": [671, 16, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 16, "params": [518, 0, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 39, "params": [3, -16, 0, 0], "ms": 10000, "group": 2067, "level": 51}],
+      "value": [{"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}, {"type": 14, "params": [6, 1350, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 14, "params": [2, 2000, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 16, "params": [2068, 10, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 16, "params": [671, 16, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 16, "params": [518, 0, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 39, "params": [3, -16, 0, 0], "ms": 10000, "group": 2067, "level": 51}, {"type": 43, "params": [3, -20, 0, 0], "ms": 10000, "group": 2069, "level": 135}],
+      "why": "The Thornwood Guards attack with this skill, and every attack of theirs gives All Damage Reduction -20 for 10 s.",
+      "source": "game files, client 3561; tooltip of 5988", "client": 3561
+    },
+    {
+      "spec": "nova-succession", "skill": 5859, "kind": "set", "field": "buffs",
+      "was": [{"type": 14, "params": [1, 1500, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 14, "params": [2, 2000, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 16, "params": [2068, 10, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 16, "params": [671, 16, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 16, "params": [518, 0, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 39, "params": [3, -16, 0, 0], "ms": 10000, "group": 2067, "level": 51}],
+      "value": [{"type": 14, "params": [1, 1500, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 14, "params": [2, 2000, 0, 1], "ms": 0, "group": 0, "level": 1}, {"type": 16, "params": [2068, 10, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 16, "params": [671, 16, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 16, "params": [518, 0, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 39, "params": [3, -16, 0, 0], "ms": 10000, "group": 2067, "level": 51}, {"type": 43, "params": [3, -20, 0, 0], "ms": 10000, "group": 2069, "level": 135}],
+      "why": "The Thornwood Guards attack with this skill, and every attack of theirs gives All Damage Reduction -20 for 10 s.",
+      "source": "game files, client 3561; tooltip of 5988", "client": 3561
+    },
+    {
+      "spec": "witch-awakening", "skill": 2166, "kind": "set", "field": "buffs",
+      "was": [{"type": 45, "params": [2, 0, 0, 6350000], "ms": 0, "group": 0, "level": 1}, {"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}, {"type": 1, "params": [-100, 0, 0, 0], "ms": 36000, "group": 2061, "level": 194}, {"type": 18, "params": [60139, 0, 0, 0], "ms": 0, "group": 0, "level": 1}],
+      "value": [{"type": 45, "params": [2, 0, 0, 6350000], "ms": 0, "group": 0, "level": 1}, {"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}, {"type": 1, "params": [-100, 0, 0, 0], "ms": 36000, "group": 2061, "level": 194}, {"type": 18, "params": [60139, 0, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 43, "params": [2, -20, 0, 0], "ms": 5000, "group": 2012, "level": 135}],
+      "why": "Its tooltip says Magic Damage Reduction -20 for 5 s on hits. The files give it no such buff; the group and level are our reading, from the -20 of 10 s of other skills.",
+      "source": "game files, client 3561; tooltip of 2166", "client": 3561
+    },
+    {
+      "spec": "wizard-awakening", "skill": 2212, "kind": "set", "field": "buffs",
+      "was": [{"type": 45, "params": [2, 0, 0, 6500000], "ms": 0, "group": 0, "level": 1}, {"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}, {"type": 1, "params": [-100, 0, 0, 0], "ms": 36000, "group": 2062, "level": 194}, {"type": 18, "params": [60144, 0, 0, 0], "ms": 0, "group": 0, "level": 1}],
+      "value": [{"type": 45, "params": [2, 0, 0, 6500000], "ms": 0, "group": 0, "level": 1}, {"type": 31, "params": [0, 0, 0, 0], "ms": 0, "group": 479, "level": 1}, {"type": 1, "params": [-100, 0, 0, 0], "ms": 36000, "group": 2062, "level": 194}, {"type": 18, "params": [60144, 0, 0, 0], "ms": 0, "group": 0, "level": 1}, {"type": 43, "params": [2, -20, 0, 0], "ms": 5000, "group": 2012, "level": 135}],
+      "why": "Its tooltip says Magic Damage Reduction -20 for 5 s on hits. The files give it no such buff; the group and level are our reading, from the -20 of 10 s of other skills.",
+      "source": "game files, client 3561; tooltip of 2212", "client": 3561
     }
   ]
 }

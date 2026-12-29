@@ -1,7 +1,7 @@
 # App screens
 
 Status: accepted
-Last updated: 2026-12-26
+Last updated: 2026-12-29
 
 What each screen holds. The rules come from decisions
 [0010](decisions/0010-local-app-with-shipped-content.md) to
@@ -558,6 +558,16 @@ exists, at its highest rank
 | Awakening | Absolute, else base. Never Prime | the highest rank |
 | Ascension, Talent | as Awakening | none exist |
 
+Which skill a version belongs to is in the table (`top`, `base`), from the game's files
+([decision 0089](decisions/0089-one-number-for-a-succession-skill.md)):
+
+| A skill | Its row |
+|---|---|
+| with a "Succession: ..." version that starts nothing itself | the number and the name of the base, for every spec: 2490 Flow: Savage Fang, never 5368. In Succession its tooltip is that of 5368 |
+| whose name only ends like that of an Absolute or a Prime | a row of its own: Ultimate: Whirlwind Cut (1520) beside Prime: Whirlwind Cut (4185) |
+| with a passive of its name | both have a row: Wrath of Vedir (2758) and Succession: Wrath of Vedir (4780) |
+| that the Witch and the Wizard have under a number each | the class's own: Prime: Voltaic Pulse is 4964 for the Witch, 4963 for the Wizard |
+
 Skills whose name starts with `Black Spirit:` are left out. A Prime with no
 base is a skill of its own, for Succession only. A version whose base is an Awakening skill
 (Warrior's Prime: Solar Flare) is listed for Succession, and its base for
@@ -672,6 +682,10 @@ build chose where they are silent is
 [0058](decisions/0058-parameters-typed-before-consumables.md) and
 [0059](decisions/0059-how-skill-add-ons-count.md).
 
+Gear and reforge stones as ticks, and typed stats as the game's window shows them, are
+screens 183 to 185 and [decision 0084](decisions/0084-gear-as-ticks.md), built on
+2026-12-29. They win over 98, 101 and 103.
+
 | Part | Detail |
 |---|---|
 | Place | a second tab of the combo builder, after Combo. The panel with the figures is above both tabs, and stays in view on a wide window while the parameters change |
@@ -684,14 +698,14 @@ build chose where they are silent is
 | Monster | one field, "Select a grind zone or input a custom DP". Words search the zone's name and the type of monster; a number searches monster DP. From 100 up the first choice is "Use 1,900 as a custom DP"; from 1,000 up the six nearest zones follow, below that the zones whose DP starts with the number. A row has the zone, its type of monster, "Monster DP" and "AP Cap". Only zones with an AP Cap over 1,000 |
 | Monster, no match | "None has that name. Type a number to use it as the monster's DP." |
 | Monster, line under the field | how much AP gets through, AP over the AP Cap, "Too weak for this monster.", or "Check your AP.", as mock 102 |
-| Your stats | the warning about total AP; attack speed level and critical hit rate level, 0 to 5; then one row for each stat with "Yours", "Added" and "Used". Special attacks and the share of hits that are special attacks have their own groups. An empty field shows the typical value in grey |
-| Class passives | under the stat rows, in no mock: the heading "Class passives", "They are always counted and cannot be turned off.", and a table of the passives of the combo's class and spec that change a skill's percent ([decision 0060](decisions/0060-class-passives-in-a-combo.md), point 5): name, what it gives, and "Always" or how long and after what. One that is not counted is listed with the reason. A class with none: "This class has none." |
+| Your stats | the warning about total AP; attack speed level and critical hit rate level, 0 to 5; then one row for each stat with "Yours", "Added" and "Used". The fields are those of the game's stats window: total AP, critical hit rate, critical hit extra damage, attack speed; then back, down and air attack extra damage, and the share of hits of each, in groups of their own. All special attack damage has no field. An empty field shows in grey what the class passives and the ticked gear give; a typed one replaces both |
+| Class passives | under the stat rows, in no mock: the heading "Class passives", "They cannot be turned off. A stat you type already has them.", and a table of the passives of the combo's class and spec that change a skill's percent ([decision 0060](decisions/0060-class-passives-in-a-combo.md), point 5): name, what it gives, and "Always" or how long and after what. One that is not counted is listed with the reason. An always-on one whose stats are all typed says "In the number you typed". Every class has at least Unyielding Might |
 | Skill add-ons | six rows: the skill's icon, the skill with its tier, two add-ons with their seconds, and what they add to the damage per second. All skill fields have one width. The list has two groups, "In this combo" and "Not in this combo"; a skill picked in another row is "not available". A skill outside the combo says "Not in this combo" in place of the figure. Under the rows, "Always on" has one tick for each add-on |
-| Equipment and buffs | ticks in groups, each with what it gives and what it adds to the damage per second. Where a group says "One at a time" or "One pair at a time", a tick takes the other away |
+| Equipment and buffs | ticks in groups, each with what it gives and what it adds to the damage per second. Where a group says "One at a time" or "One pair at a time", a tick takes the other away. "Weapons and rings" and "Reforge stones" are groups of their own. A tick of gear, stones, crystals or lightstones says "In yours" in place of its figure once every stat it gives is typed; with one of them empty it still shows what that one adds. On a first visit 17 are on |
 | Black Spirit's Rage and class buff | the first group of ticks, off at the start: "Counted all the time. The class buff is up 30 s of every 180 s". The class buff has the name of its skill |
 | "Untick all" | clears Equipment and buffs only, not "Always on" |
 | Words | Back attack, Down attack, Air attack, Monster DP, AP Cap |
-| Phone | one column in the order Monster, Your stats, Skill add-ons, Equipment and buffs (mock 103) |
+| Phone | one column in the order Monster, Your stats, Skill add-ons, Equipment and buffs (mock 185) |
 
 ### Saving and opening
 
@@ -1140,7 +1154,7 @@ works it all out.
 | Effects | the lines of `tooltip`, in its order; "->" is written "then" |
 | Icon | from `skill-tooltips.json`; without one, the skill number |
 | Table of hits | the attacks of the start shown, the damage as the DPS method gives it. No table when the attacks cannot be told apart: more of them than hits on one enemy, damage of another skill, of a stronger version, or a `hits_check` that starts with `NO` |
-| Hits that do not add up | when a start, or the route with the key held, has as many attacks as the tooltip has hits and their lines add up to another damage (Elvia: Unbalanced Eye), no line that is missing belongs to another way of using the skill (`line_elsewhere`, as for Prime: Divider IV), and the row above on more hits does not apply: the table of every start shows, with "The damage of each hit may be wrong." and "The hits of this skill as read do not add up to the damage of the tooltip." under it. The figures stay the tooltip's, as the DPS method counts them |
+| Hits that do not add up | when a start, or the route with the key held, has as many attacks as the tooltip has hits and their lines add up to another damage (Absolute: Dark Split), no line that is missing belongs to another way of using the skill (`line_elsewhere`, as for Prime: Divider IV), and the row above on more hits does not apply: the table of every start shows, with "The damage of each hit may be wrong." and "The hits of this skill as read do not add up to the damage of the tooltip." under it. The figures stay the tooltip's, as the DPS method counts them |
 | Hits landed, when the files have more attacks than hits on one enemy | "None", "Some" or "All" in place of "0 of 2" |
 | What a hit or a buff gives | `gives`; crowd control (type 14) by its kind, for the kinds named in [effects.md](../docs/research/game-files/effects.md); else "Not known: effect type 31". Kinds 2 and 22 have only a candidate there, so they show as not known. Owner, 2026-12-24 |
 | When a buff is given | by the hits that name it; "On use" when no hit does, and "Not known" for crowd control no hit names |
@@ -1158,7 +1172,7 @@ works it all out.
 | After all hits, with no way out there | a dash |
 | Conditions | "Not sure: only while <skill> is not learned", "needs Black Spirit's Rage", "needs stamina"; any other: "needs something we could not read". A cancel that needs several names them all, with a comma between |
 | A source | `user, <date>` reads "Tested in-game by Ichiroku, <date>". A link is named by what it is, with who made it and its date: "Video by Kslpx, 2026-09-09", "Class sheet by Netherax, read <date>", "Patch notes, read <date>" |
-| Not shown | `form`, `summons`, and the stronger `versions` of Wukong's skills: no mock draws them |
+| Not shown | `form` and `summons`: no mock draws them |
 
 ## Open questions
 

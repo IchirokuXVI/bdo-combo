@@ -5,7 +5,7 @@ import corsairFile from '../../../docs/research/corsair-awakening/game-skills.js
 import hashashinFile from '../../../docs/research/hashashin-succession/game-skills.json'
 import rangerFile from '../../../docs/research/ranger-awakening/game-skills.json'
 import rangerSuccessionFile from '../../../docs/research/ranger-succession/game-skills.json'
-import wizardFile from '../../../docs/research/wizard-awakening/game-skills.json'
+import sorceressFile from '../../../docs/research/sorceress-succession/game-skills.json'
 import preview from '../../../.storybook/preview'
 import type { ClassSpec } from '../../data/classes.ts'
 import type { GameChanged, GameSkill, GameSkillsFile } from '../../data/gameSkills.ts'
@@ -186,13 +186,13 @@ export const FromAClassSheet = meta.story({
   },
 })
 
-/** Elvia: Unbalanced Eye: the damage of its hits does not add up to the tooltip's. */
+/** Absolute: Dark Split: the damage of its hits does not add up to the tooltip's. */
 export const HitsInDoubt = meta.story({
   name: 'Hits in doubt',
   args: {
-    of: { class: 'Wizard', spec: 'Awakening' },
-    file: wizardFile as unknown as GameSkillsFile,
-    skill: '6141',
+    of: { class: 'Sorceress', spec: 'Succession' },
+    file: sorceressFile as unknown as GameSkillsFile,
+    skill: '2878',
   },
 })
 

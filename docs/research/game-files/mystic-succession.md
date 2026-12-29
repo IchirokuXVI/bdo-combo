@@ -11,28 +11,28 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 
 | | |
 |---|---|
-| active skills | 62 |
-| with damage | 49 |
-| hits explained | 48 |
+| active skills | 59 |
+| with damage | 47 |
+| hits explained | 46 |
 | hits not explained | 1 |
-| with ways into other skills | 49 |
-| starts | 127 |
-| pairs "start of A into B" with a way in | 3319 |
-| of them only with a condition that could not be judged | 120 |
+| with ways into other skills | 47 |
+| starts | 126 |
+| pairs "start of A into B" with a way in | 3254 |
+| of them only with a condition that could not be judged | 118 |
 
 ## Checks
 
 | check | result |
 |---|---|
 | skills and ranks in the class's windows, against [`skill-classes.json`](../skill-classes.json) | 241 the same class, 0 another class, 45 not in ours |
-| names, against [`skill-tooltips.json`](../mystic-succession/skill-tooltips.json) (S04, 2026-12-22) | 100 of 100 |
-| cooldowns | 100 of 100 |
-| tooltip lines | 756 the same; 2 only in the game, 2 only in ours |
-| key lines | 214 the same; 0 only in the game, 0 only in ours |
-| skills with damage | 38 in both; 2 only here, 31 only in ours |
-| hits against the tooltip | 32 same; 11 same, with a key held or pressed; 2 same, line by line; 1 same, with every max used; 1 each tooltip line alone; 1 not explained; 1 same, line by line, over all its pieces |
+| names, against [`skill-tooltips.json`](../mystic-succession/skill-tooltips.json) (S04, 2026-12-22) | 93 of 93 |
+| cooldowns | 93 of 93 |
+| tooltip lines | 705 the same; 2 only in the game, 2 only in ours |
+| key lines | 199 the same; 0 only in the game, 0 only in ours |
+| skills with damage | 36 in both; 3 only here, 31 only in ours |
+| hits against the tooltip | 31 same; 10 same, with a key held or pressed; 3 same, line by line; 1 same, with every max used; 1 each tooltip line alone; 1 not explained |
 | the time rule against the lengths stored in the class's file | 4698 of 4702 directly, 4 more when counted in steps of 1/100 s; 109 with slow motion left out |
-| ways into a skill, on foot, with a condition that has no name | 45136 of 294038: kind 21 44265, word 246 468, word 216 403 |
+| ways into a skill, on foot, with a condition that has no name | 871 of 294038: word 246 468, word 216 403 |
 
 ## Differences
 
@@ -42,17 +42,17 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 2625 | Fist of True Strength III | damage only in ours | | replaced here by 3054 Absolute: Fist of True Strength |
 | 2630 | Triple Flying Kick V | damage only in ours | | replaced here by 3055 Absolute: Triple Flying Kick |
 | 2639 | Adamantine III | damage only in ours | | replaced here by 3056 Absolute: Adamantine |
-| 2651 | Flow: Mass Destruction | damage only in ours | | no way in the class's file starts it; 45 attacks of other skills' pieces have its number |
+| 2651 | Flow: Mass Destruction | damage only in ours | | replaced by 3258 Absolute: Mass Destruction |
 | 2655 | Sweeping Kick IV | damage only in ours | | replaced here by 5387 Prime: Sweeping Kick III |
 | 2658 | Soul Basher III | damage only in ours | | replaced here by 5390 Prime: Soul Basher III |
 | 2661 | Ankle Hook III | damage only in ours | | replaced here by 3059 Absolute: Ankle Hook |
 | 2664 | Martial Deva III | damage only in ours | | replaced here by 3060 Absolute: Martial Deva |
 | 2669 | Hidden Claw IV | damage only in ours | | replaced here by 5394 Prime: Hidden Claw IV |
 | 2677 | Thunder Pound IV | damage only in ours | | replaced here by 5402 Prime: Thunder Pound IV |
-| 2688 | Flow: Death Clout II | damage only in ours | | no way in the class's file starts it; 20 attacks of other skills' pieces have its number |
+| 2688 | Flow: Death Clout II | damage only in ours | | replaced by 3063 Absolute: Death Clout |
 | 2693 | Elbow Edge III | damage only in ours | | replaced here by 3064 Absolute: Elbow Edge |
-| 2696 | Flow: Rib Crusher III | damage only in ours | | no way in the class's file starts it; 6 attacks of other skills' pieces have its number |
-| 2699 | Flow: Tornado Kick III | damage only in ours | | no way in the class's file starts it; 8 attacks of other skills' pieces have its number |
+| 2696 | Flow: Rib Crusher III | damage only in ours | | replaced by 3065 Absolute: Rib Crusher |
+| 2699 | Flow: Tornado Kick III | damage only in ours | | replaced by 5384 Prime: Tornado Kick III |
 | 2700 | Binding Knee Strike | damage only in ours | | replaced here by 3261 Absolute: Binding Knee Strike |
 | 2704 | Somersault IV | damage only in ours | | replaced here by 5403 Prime: Somersault |
 | 2709 | Twisted Collision IV | damage only in ours | | replaced here by 3068 Absolute: Twisted Collision |
@@ -69,13 +69,14 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 3070 | Absolute: Rage Hammer | damage only in ours | | replaced here by 5406 Prime: Rage Hammer |
 | 3071 | Absolute: Fist Fury | damage only in ours | | replaced here by 5398 Prime: Fist Fury IV |
 | 5463 | Succession: Flow: Blowdrive | damage only in ours | | replaced here by 2679 Flow: Blowdrive |
-| 2772 | Cestus Training V | damage only here | | in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out |
+| 2679 | Flow: Blowdrive | damage only here | | ours has the tooltip of its Succession version, 5463 |
+| 2684 | Combo: Hurricane | damage only here | | ours has the tooltip of its Succession version, 5464 |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
 | 3055 | Absolute: Triple Flying Kick | hits | tooltip 1774% x1, 1594% x1; found 1774%: 1; 1594%: none | **unexplained** |
 
 Left out of the table: 2 lines that differ by an "x" the website dropped.
 
-Conditions that could not be judged, by the pairs that need them: `not learned(2787)` 114; `sub resource(4,30,0)` 6.
+Conditions that could not be judged, by the pairs that need them: `not learned(2787)` 118.
 
 Leaps, taken to land on level ground: 2712 Flow: Fatal Smash III, 2713 Flow: Strikethrough, 2716 Flow: Landslide III, 3068 Absolute: Twisted Collision.
 
@@ -89,10 +90,10 @@ A "Succession: ..." skill that nothing starts: the skill of the same name does i
 
 ## Left out
 
-66 skills of the class's windows are not used here. All are in `left_out` of the data file, with the reason:
+69 skills of the class's windows are not used here. All are in `left_out` of the data file, with the reason:
 
 - 31: replaced by a later version, or the form or a stronger version of a skill
-- 17: Awakening only: asks for the awakening weapon or stands in its window
+- 20: Awakening only: asks for the awakening weapon or stands in its window
 - 12: nothing starts it: a passive or not in use
 - 6: a core: one is chosen, and none is taken as chosen
 
@@ -113,10 +114,10 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | skill | name | cooldown | damage | hits | frames of each start |
 |---|---|---|---|---|---|
 | 2670 | Flow: Deathstrike | 0 | 1015% x2 | same | 197 |
-| 2671 | Flow: Savage Fang | 7 | 1551% x2 | same | 370, 372, 202 |
+| 2671 | Flow: Savage Fang | 7 | 1551% x2 | same | 370, 200 |
 | 2673 | Flow: Prey Hunt | 0 | 967% x2 | same | 134 |
 | 2679 | Flow: Blowdrive | 5 | 796% x2 | same | 189, 206 |
-| 2684 | Combo: Hurricane | 3 | 2577.5% x2 | same | 85, 44 |
+| 2684 | Combo: Hurricane | 3 | 3917.8% x2 | same | 85, 44 |
 | 2685 | Flow: Recoil Slam | 3 | 1146% x2 | same | 157, 255, 166 |
 | 2686 | Flow: Bombardment | 3 | 1146% x2 | same | 266, 266 |
 | 2689 | Combo: Splinter Thud | 3 | 6624% x2 | same | 265, 263 |
@@ -126,8 +127,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 2713 | Flow: Strikethrough | 6 | 1990% x2 | same | 221 |
 | 2716 | Flow: Landslide III | 5 | 1990% x3 | same | 481, 399 |
 | 2717 | Flow: Sky Rammer | 7 | 1990% x2 | same | 299 |
-| 2732 | Wolf's Frenzy | 24 | 1653% x1 | same, with a key held or pressed | 191, 177 |
-| 2772 | Cestus Training V | 0 | 1018% x2, 1018% x1, 1018% x1, 1018% x1, 1018% x1, 1018% x1 | same, with a key held or pressed | 222, 323 |
+| 2732 | Wolf's Frenzy | 24 | 1653% x1 | same, with a key held or pressed | 302, 301 |
 | 2774 | Unbridled Wrath | 10 | 5402% x2 | same | 229, 241 |
 | 2775 | Nature's Wrath | 9 | 3484% x2 | same | 229, 241 |
 | 2787 | Hurricane Kick | 7 | 5906% x1, 5906% x2 | same, with every max used | 148, 144, 123, 139, 136, 128, 136, 128, 139, 119, 124, 124 |
@@ -144,7 +144,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 3065 | Absolute: Rib Crusher | 0 | 2403% x1, 2403% x2 | same, with a key held or pressed | 286, 362 |
 | 3068 | Absolute: Twisted Collision | 5 | 1990% x2 | same | 238, 235 |
 | 3258 | Absolute: Mass Destruction | 5 | 4480% x1 | same | 182, 188, 188 |
-| 3261 | Absolute: Binding Knee Strike | 15 | 3301% x1 | same, with a key held or pressed | 36, 185 |
+| 3261 | Absolute: Binding Knee Strike | 15 | 3301% x1 | same, with a key held or pressed | 169, 169 |
 | 3559 | Godslayer: Force Palm | 120 | 16889% x1, 16889% x2 | same | 483 |
 | 4058 | Raging Wolf | 60 | 3467% x1 | same | 293 |
 | 4059 | Thrashing Wolf | 15 | 4273% x1 | same, with a key held or pressed | 304 |
@@ -155,9 +155,8 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 5398 | Prime: Fist Fury IV | 5 | 3846% x1, 3846% x2 | same, with a key held or pressed | 254, 241, 266, 376, 227, 282, 343, 360, 236 |
 | 5402 | Prime: Thunder Pound IV | 5 | 2062% x7, 2062% x2 | same | 238, 303 |
 | 5403 | Prime: Somersault | 8 | 4997% x2 | same | 388, 394 |
-| 5404 | Prime: Roaring Tiger | 5 | 6259% x2, 13556% x2 | same, line by line, over all its pieces | 351, 366, 350, 329 |
+| 5404 | Prime: Roaring Tiger | 5 | 6259% x2, 13556% x2 | same, line by line | 351, 345, 363, 347, 329 |
 | 5405 | Prime: Scissor Kick | 6 | 3072% x2, 3072% x2 | same, with a key held or pressed | 244, 226, 277, 261 |
-| 5406 | Prime: Rage Hammer | 8 | 6226% x2, 14081% x2 | same, line by line | 237, 249 |
+| 5406 | Prime: Rage Hammer | 8 | 6226% x2, 14081% x2 | same, line by line | 237, 237, 249 |
 | 5407 | Prime: Sea Burial | 7 | 6649% x2 | same | 111, 96, 243, 229 |
-| 5408 | Prime: Wave Orb | 10 | 6552% x2, 17137% x2 | same, line by line | 244, 137, 244, 137 |
-| 6127 | Elvia: Severed Fate | 15 | 11018% x2 | same | 389 |
+| 5408 | Prime: Wave Orb | 10 | 6552% x2, 17137% x2 | same, line by line | 316, 316, 244, 244, 316 |

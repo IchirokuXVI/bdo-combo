@@ -11,28 +11,28 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 
 | | |
 |---|---|
-| active skills | 47 |
-| with damage | 31 |
-| hits explained | 31 |
+| active skills | 43 |
+| with damage | 28 |
+| hits explained | 28 |
 | hits not explained | 0 |
-| with ways into other skills | 30 |
-| starts | 88 |
-| pairs "start of A into B" with a way in | 1998 |
-| of them only with a condition that could not be judged | 327 |
+| with ways into other skills | 27 |
+| starts | 83 |
+| pairs "start of A into B" with a way in | 1862 |
+| of them only with a condition that could not be judged | 78 |
 
 ## Checks
 
 | check | result |
 |---|---|
 | skills and ranks in the class's windows, against [`skill-classes.json`](../skill-classes.json) | 239 the same class, 0 another class, 45 not in ours |
-| names, against [`skill-tooltips.json`](../drakania-succession/skill-tooltips.json) (S04, 2026-12-21) | 84 of 84 |
-| cooldowns | 84 of 84 |
-| tooltip lines | 686 the same; 0 only in the game, 0 only in ours |
-| key lines | 195 the same; 0 only in the game, 0 only in ours |
-| skills with damage | 27 in both; 3 only here, 32 only in ours |
-| hits against the tooltip | 19 same; 3 same, line by line; 2 same, with a key held or pressed; 2 within the tooltip's max; 2 same, with every max used; 1 other hits than the tooltip's; 1 within the tooltip's max, by its summon; 1 each tooltip line alone |
+| names, against [`skill-tooltips.json`](../drakania-succession/skill-tooltips.json) (S04, 2026-12-21) | 79 of 79 |
+| cooldowns | 79 of 79 |
+| tooltip lines | 650 the same; 0 only in the game, 0 only in ours |
+| key lines | 185 the same; 0 only in the game, 0 only in ours |
+| skills with damage | 26 in both; 1 only here, 30 only in ours |
+| hits against the tooltip | 17 same; 3 same, line by line; 2 same, with a key held or pressed; 2 within the tooltip's max; 2 same, with every max used; 1 other hits than the tooltip's; 1 within the tooltip's max, by its summon |
 | the time rule against the lengths stored in the class's file | 4547 of 4551 directly, 4 more when counted in steps of 1/100 s; 87 with slow motion left out |
-| ways into a skill, on foot, with a condition that has no name | 27264 of 159808: kind 21 26888, word 216 324, word 75 52 |
+| ways into a skill, on foot, with a condition that has no name | 376 of 159808: word 216 324, word 75 52 |
 
 ## Differences
 
@@ -67,14 +67,10 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 6890 | Dragon's Maw IV | damage only in ours | | replaced here by 6891 Absolute: Dragon's Maw |
 | 6894 | Markthanan's Breath III | damage only in ours | | replaced here by 6895 Absolute: Markthanan's Breath |
 | 6931 | Azure Onslaught III | damage only in ours | | replaced here by 6932 Absolute: Azure Onslaught |
-| 6988 | Impale | damage only in ours | | in the awakening window and costs skill points; the files do not say whether Succession can have it |
-| 7024 | Tip of the Scale IV | damage only in ours | | in the awakening window and costs skill points; the files do not say whether Succession can have it |
 | 7067 | Succession: Azure Onslaught | damage only in ours | | replaced here by 6932 Absolute: Azure Onslaught |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
-| 7007 | Trion Training V | damage only here | | in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out |
-| 7064 | Elvia: Edict Unbound | damage only here | | in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out |
 
-Conditions that could not be judged, by the pairs that need them: `kind21?(1,0,0)` 248; `not learned(7046)` 79.
+Conditions that could not be judged, by the pairs that need them: `not learned(7046)` 78.
 
 Leaps, taken to land on level ground: 6826 Flow: Brimbolt Wave, 6843 Absolute: Flow: Markthanan's Claws.
 
@@ -90,10 +86,10 @@ A "Succession: ..." skill that nothing starts: the skill of the same name does i
 
 ## Left out
 
-71 skills of the class's windows are not used here. All are in `left_out` of the data file, with the reason:
+75 skills of the class's windows are not used here. All are in `left_out` of the data file, with the reason:
 
 - 30: replaced by a later version, or the form or a stronger version of a skill
-- 24: Awakening only: asks for the awakening weapon or stands in its window
+- 28: Awakening only: asks for the awakening weapon or stands in its window
 - 10: nothing starts it: a passive or not in use
 - 6: a core: one is chosen, and none is taken as chosen
 - 1: a passive that adds attacks to other skills: passives
@@ -111,31 +107,28 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 3559 | Godslayer: Force Palm | 120 | 16889% x1, 16889% x2 | same | 484 |
 | 6811 | Absolute: Slayer Training | 0 | 1686% x1, 1686% x1, 1686% x1, 1686% x1, 1686% x1, 1686% x1 | same, with a key held or pressed | 167, 180, 229, 204, 193, 259 |
 | 6819 | Absolute: Soaring Assault | 0 | 1550% x2, 1550% x2 | same | 236 |
-| 6826 | Flow: Brimbolt Wave | 0 | 7194% x2, 3082% x2 | other hits than the tooltip's | 256, 246, 243 |
+| 6826 | Flow: Brimbolt Wave | 0 | 7194% x2, 3082% x2 | other hits than the tooltip's | 256, 246, 258 |
 | 6843 | Absolute: Flow: Markthanan's Claws | 5 | 2583% x2 | same | 259 |
 | 6871 | Absolute: Flow: Asphyxiate | 4 | 2204% x2 | same | 220, 233 |
 | 6891 | Absolute: Dragon's Maw | 8 | 2296% x2, 2296% x2 | same | 243, 229 |
 | 6895 | Absolute: Markthanan's Breath | 7 | 2430% x3 | within the tooltip's max, by its summon | 228, 199 |
 | 6900 | Prime: Brimbolt Strike IV | 10 | 7194% x2, 14975% x2, 3082% x1 | within the tooltip's max | 372, 225, 243, 222, 239 |
-| 6904 | Prime: Eviscerate IV | 8 | 3448% x1, 3448% x2, 4824% x1, 4824% x2 | within the tooltip's max | 142, 301, 189, 207, 282 |
-| 6908 | Prime: Markthanan's Flourish IV | 8 | 2289% x2, 6869% x2, 6719% x2, 9273% x2 | same, line by line | 535, 319, 326, 511 |
+| 6904 | Prime: Eviscerate IV | 8 | 3448% x1, 3448% x2, 4824% x1, 4824% x2 | within the tooltip's max | 142, 301, 130, 282 |
+| 6908 | Prime: Markthanan's Flourish IV | 8 | 2289% x2, 6869% x2, 6719% x2, 9273% x2 | same, line by line | 535, 323, 332, 511 |
 | 6911 | Prime: Brimbolt Raze III | 6 | 7087% x2 | same | 243, 207, 202, 217, 189, 201 |
 | 6914 | Prime: Omnislash III | 5 | 3090% x2, 4120% x1, 4120% x2 | same, with a key held or pressed | 214, 202, 250, 182, 224, 236, 197 |
-| 6917 | Prime: Blazing Strike III | 8 | 6844% x2, 14226% x2 | same, line by line | 387, 341, 354 |
+| 6917 | Prime: Blazing Strike III | 8 | 6844% x2, 14226% x2 | same, line by line | 392, 341, 354 |
 | 6918 | Prime: Embers | 3 | 5979% x1, 5979% x1 | same | 212, 212, 212 |
 | 6919 | Prime: Markthanan's Dominion | 9 | 7493% x3, 2099% x2 | same | 418, 390, 352 |
 | 6920 | Prime: Markthanan's Scale | 40 | 4290% x1 | same | 232, 134 |
 | 6921 | Prime: Skewer | 4 | 2894% x2 | same | 226, 208, 244, 208, 232, 232 |
 | 6923 | Prime: Abyssal Fang | 4 | 3457% x2 | same | 210, 303, 195 |
 | 6932 | Absolute: Azure Onslaught | 4 | 2132% x2 | same | 241, 225 |
-| 6980 | Prime: Sundering Claw | 8 | 7070% x2, 13359% x2 | same, line by line | 380, 237, 237 |
+| 6980 | Prime: Sundering Claw | 8 | 7070% x2, 13359% x2 | same, line by line | 380, 240, 241 |
 | 6981 | Prime: Ascent | 10 | 7491% x2, 11655% x1 | same, with every max used | 328, 277 |
 | 6982 | Markthanan's Fang | 7 | 8034% x1, 8034% x1 | same | 262 |
 | 6983 | Soaring Claw | 7 | 7746% x2 | same | 122, 194 |
 | 6984 | Dragon's Assault | 15 | 4231% x2 | same | 330 |
 | 6985 | Eviscerating Wings | 15 | 1397% x1 | same, with every max used | 137 |
 | 6986 | Abyssal Dominion | 35 | 3060% x2 | same | 344 |
-| 7007 | Trion Training V | 0 | 1472% x1, 1472% x1, 1472% x1, 1472% x1, 1472% x1, 1472% x1 | each tooltip line alone | 152 |
 | 7046 | Brimbolt Annihilation | 8 | 5024% x2, 5024% x2 | same | 267, 254, 199, 217, 242, 249 |
-| 7048 | Legacy | 2 | 5119% x1 | same | 187, 122 |
-| 7064 | Elvia: Edict Unbound | 15 | 13205% x1, 13205% x1 | same | 277 |

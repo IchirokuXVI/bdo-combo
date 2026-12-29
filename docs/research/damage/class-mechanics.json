@@ -1,9 +1,12 @@
 {
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "region": "NA/EU",
  "patch": "live as of 2026-12-24, client 3561",
  "specs": {
   "agent-awakening": {
+   "crits": [
+    {"skill": 9167, "what": "Its own two hits", "percents": [3942], "crit": 0, "tooltip": 9167, "why": "The tooltip gives Critical Hit Rate +100% to the Realm of the Dead only. In the owner's hit log of 2026-12-28 these hits are mostly not critical."}
+   ],
    "learned": [
     {"skill": 9993, "line": "Changes 4 skills: monster DP −25 for 10 s", "gives": {"skills": [9884, 9936, 9875, 9879], "seconds": 10, "gives": {"monster_dp": -25}}, "why": "Its hits lower the monster's damage reduction by 25 for 10 s, off cooldown. Only the highest such debuff counts."},
     {"skill": 9994, "line": "Changes 2 skills: damage +10%", "stronger": [{"skill": 9898, "what": "Explosive Round", "by": 1.1, "why": "+10%."}, {"skill": 9888, "what": "Explosive Round", "by": 1.1, "why": "+10%."}], "why": "The tooltip gives +10% to both. Reaper's Barrage loses the bullets of its attack 4 for a stronger explosion; how much is not said, so it counts as +10% too."}
@@ -58,11 +61,6 @@
    ],
    "versions": [
     {"skill": 6704, "what": "On cooldown", "on_cooldown": "only", "by": 0.3, "crit": 0, "source": "https://docs.google.com/spreadsheets/d/1Ldnomp2_T3w2Fc7d2KvqsH-9v5qWBSam3V-Qk2aHkyc/edit, by Tyd / Sieg, read 2026-12-25", "why": "Damage reduced during cooldown (tooltip). The class sheet counts 30%."}
-   ]
-  },
-  "corsair-succession": {
-   "versions": [
-    {"skill": 6704, "what": "On cooldown", "on_cooldown": "only", "by": 0.3, "crit": 0, "source": "https://docs.google.com/spreadsheets/d/1rRm5LJ3HAAXcNsOslLMWbkyz1njnioJDMRBq568lvE8/edit, by Tyd / Resto, read 2026-12-25", "why": "Damage reduced during cooldown (tooltip). The class sheet counts 30%."}
    ]
   },
   "dark-knight-succession": {
@@ -275,6 +273,23 @@
    ]
   },
   "maehwa-succession": {
+   "shown": {"about": "The arrows on the bow. Stub Arrow loads three, and each Prime: Charged Stub Arrow uses one.", "forms": "Arrows"},
+   "forms": [
+    {"id": "empty", "name": "no arrows", "start": true, "why": "Stub Arrow loads three arrows and fires a charged shot of its own.", "only": "It loads three arrows, so none may be left"},
+    {"id": "three", "name": "3 arrows", "why": "Each Prime: Charged Stub Arrow uses one arrow."},
+    {"id": "two", "name": "2 arrows", "why": "Each Prime: Charged Stub Arrow uses one arrow."},
+    {"id": "one", "name": "1 arrow", "why": "The last arrow starts the cooldown of Stub Arrow."}
+   ],
+   "in_form": [
+    {"forms": ["empty"], "skills": [3183]},
+    {"forms": ["three", "two", "one"], "skills": [4244]}
+   ],
+   "to_form": [
+    {"skills": [3183, 4244]}
+   ],
+   "restarts": [
+    {"skill": 4244, "of": [3183], "source": "user, 2026-12-28", "why": "The cooldown of Stub Arrow starts with the last arrow."}
+   ],
    "versions": [
     {"skill": 4677, "what": "On cooldown", "on_cooldown": "only", "by": 0.33, "source": "https://docs.google.com/spreadsheets/d/14RzMwNcl-bTS_s8tSJC6g6BolCmAtue5Pc0_SSx7jWI/edit, by Netherax, read 2026-12-25", "why": "Damage reduced during cooldown (tooltip). The class sheet counts 33%."},
     {"skill": 4680, "what": "On cooldown", "on_cooldown": "only", "by": 0.47, "crit": 1, "source": "https://docs.google.com/spreadsheets/d/14RzMwNcl-bTS_s8tSJC6g6BolCmAtue5Pc0_SSx7jWI/edit, by Netherax, read 2026-12-25", "why": "Damage reduced during cooldown (tooltip). The class sheet counts 47%."},
@@ -307,28 +322,86 @@
    ]
   },
   "mystic-awakening": {
+   "shown": {"about": "10 fragments make a shard, 3 shards at most. A fight starts with 3."},
+   "states": [
+    {"id": "shards", "name": "Martial Spirit fragment", "most": 30, "start": 30, "units": "fragments", "why": "10 fragments make a Martial Spirit Shard. Each hit of a skill gives as many as the game's files say (scripts/research/game_files_shards.py)."}
+   ],
+   "gives": [
+    {"state": "shards", "skills": [2670, 2684, 2689, 2705, 3063], "amount": 1, "on": "each-hit"},
+    {"state": "shards", "skills": [2671, 2679, 2686, 2690, 2761, 2798, 2936, 3055, 3056, 3061, 3064, 3067, 3071, 3258, 6765], "amount": 2, "on": "each-hit"},
+    {"state": "shards", "skills": [2685, 2787, 2791, 2792, 2795, 2803, 2935, 3066], "amount": 3, "on": "each-hit"},
+    {"state": "shards", "skills": [6455, 6794], "amount": 4, "on": "each-hit"},
+    {"state": "shards", "skills": [3058], "amount": [0, 3], "on": "each-hit"},
+    {"state": "shards", "skills": [3054], "amount": [3, 0], "on": "each-hit"},
+    {"state": "shards", "skills": [4059], "amount": [0, 3, 4], "on": "each-hit"},
+    {"state": "shards", "skills": [2805], "amount": [3, 3, 3, 2], "on": "each-hit"},
+    {"state": "shards", "skills": [3062], "amount": [1, 0, 0, 0, 3], "on": "each-hit"},
+    {"state": "shards", "skills": [2732], "amount": 1, "on": "each-hit", "starts": ["b"]},
+    {"state": "shards", "skills": [2779], "amount": [5, 10], "on": "each-hit", "starts": ["e", "f"]},
+    {"state": "shards", "skills": [2779], "amount": [4, 4, 10], "on": "each-hit", "starts": ["c", "d"]},
+    {"state": "shards", "skills": [2779], "amount": [4, 4, 4, 10], "on": "each-hit", "starts": ["a", "b"]},
+    {"state": "shards", "skills": [4058], "amount": 30}
+   ],
+   "costs": [
+    {"state": "shards", "skills": [2673], "amount": 0, "needed": 30}
+   ],
+   "versions": [
+    {"skill": 2671, "what": "3 Martial Spirit Shards", "with": {"shards": 30}, "takes": {"shards": 10}, "by": 1, "tooltip": 2671, "why": "With 3 Martial Spirit Shards it takes one and does more; how much more is not known, so its usual damage counts."},
+    {"skill": 3057, "what": "3 Martial Spirit Shards", "with": {"shards": 30}, "takes": {"shards": 10}, "by": 1, "tooltip": 3057, "why": "With 3 Martial Spirit Shards it takes one and does more; how much more is not known, so its usual damage counts."},
+    {"skill": 3058, "what": "3 Martial Spirit Shards", "with": {"shards": 30}, "takes": {"shards": 10}, "by": 1, "tooltip": 3058, "why": "With 3 Martial Spirit Shards it takes one and does more; how much more is not known, so its usual damage counts."},
+    {"skill": 3069, "what": "3 Martial Spirit Shards", "with": {"shards": 30}, "takes": {"shards": 10}, "by": 1, "tooltip": 3069, "why": "With 3 Martial Spirit Shards it takes one and does more; how much more is not known, so its usual damage counts."},
+    {"skill": 2786, "what": "2 Martial Spirit Shards", "with": {"shards": 20}, "takes": {"shards": 20}, "tooltip": 2786, "why": "It takes 2 Martial Spirit Shards and comes out at once with the Sea Dragon.", "starts": ["a", "b", "c", "f"]},
+    {"skill": 2786, "what": "Without 2 shards", "percents": [9698, 0, 9698, 0], "tooltip": 2786, "why": "It needs 2 Martial Spirit Shards to bring the Sea Dragon at once.", "starts": ["a", "f"]}
+   ],
    "added": [
-    {"skill": 2790, "what": "Sea Dragon", "percent": 5038, "hits": 2, "tooltip": 2790, "why": "A normal rotation always has a Martial Spirit Shard, and with one the skill adds the Sea Dragon."},
-    {"skill": 2802, "what": "Sea Dragon", "percent": 12597, "hits": 1, "tooltip": 2802, "why": "A normal rotation always has a Martial Spirit Shard, and with one the skill adds the Sea Dragon."}
+    {"skill": 2790, "what": "Sea Dragon", "with": {"shards": 10}, "takes": {"shards": 10}, "percent": 5038, "hits": 2, "tooltip": 2790, "why": "With a Martial Spirit Shard the skill takes one and adds the Sea Dragon."},
+    {"skill": 2802, "what": "Sea Dragon", "with": {"shards": 10}, "takes": {"shards": 10}, "percent": 12597, "hits": 1, "tooltip": 2802, "why": "With a Martial Spirit Shard the skill takes one and adds the Sea Dragon."},
+    {"skill": 2786, "what": "Sea Dragon", "with": {"shards": 20}, "takes": {"shards": 20}, "percent": 7339, "hits": 2, "tooltip": 2786, "why": "With 2 Martial Spirit Shards the skill takes them and adds the Sea Dragon.", "starts": ["d", "e"]}
    ]
   },
   "mystic-succession": {
-   "shown": {"about": "Up to 3, one from each skill of the row. A wait ends the row."},
+   "shown": {"about": "10 fragments make a shard, 3 shards at most. Hits give more in a row of Succession skills, which a wait ends."},
    "states": [
-    {"id": "shards", "name": "Martial Spirit Shard", "most": 3, "wait_ends": true, "why": "Skills used one after another fill the shards. A wait starts the row again.", "units": "shards", "given_by": "The next skill of the row gives one more"}
+    {"id": "shards", "name": "Martial Spirit fragment", "most": 30, "units": "fragments", "why": "10 fragments make a Martial Spirit Shard. Each hit of a skill gives as many as the game's files say (scripts/research/game_files_shards.py), and more in a row of Succession skills."},
+    {"id": "row", "name": "Skills in a row", "wait_ends": true, "why": "A Succession skill came before with no wait since: the hits of most of them then give more fragments."}
    ],
    "gives": [
-    {"state": "shards", "skills": [2787, 5384, 5387, 5390, 5394, 5398, 5402, 5403, 5405], "on": "hit"},
-    {"state": "shards", "skills": [5404, 5406, 5408], "with": {"shards": 3}, "on": "hit"},
-    {"state": "shards", "skills": [4058], "amount": 3}
+    {"state": "shards", "skills": [2670, 2689, 2705, 3063], "amount": 1, "on": "each-hit"},
+    {"state": "shards", "skills": [2671, 2686, 2690, 2936, 3055, 3056, 3064, 3258, 5394, 5398], "amount": 2, "on": "each-hit"},
+    {"state": "shards", "skills": [2684, 2685, 2787, 2935, 5384, 5403, 5405], "amount": 3, "on": "each-hit"},
+    {"state": "shards", "skills": [2679], "amount": 4, "on": "each-hit"},
+    {"state": "shards", "skills": [5390], "amount": [0, 3], "on": "each-hit"},
+    {"state": "shards", "skills": [3054], "amount": [3, 0], "on": "each-hit"},
+    {"state": "shards", "skills": [4059], "amount": [0, 3, 4], "on": "each-hit"},
+    {"state": "shards", "skills": [5402], "amount": [1, 0, 0, 0, 0, 0, 0, 5], "on": "each-hit"},
+    {"state": "shards", "skills": [2732], "amount": 1, "on": "each-hit", "starts": ["b"]},
+    {"state": "shards", "skills": [3059, 3060, 3063], "amount": 1, "on": "each-hit", "with": {"row": 1}},
+    {"state": "shards", "skills": [3056, 3064, 3065, 3068, 5394, 5398], "amount": 2, "on": "each-hit", "with": {"row": 1}},
+    {"state": "shards", "skills": [2787, 5384, 5403, 5405], "amount": 3, "on": "each-hit", "with": {"row": 1}},
+    {"state": "shards", "skills": [3054], "amount": [3, 0], "on": "each-hit", "with": {"row": 1}},
+    {"state": "shards", "skills": [5402], "amount": [1, 1, 0, 1, 1, 0, 1, 3], "on": "each-hit", "with": {"row": 1}},
+    {"state": "shards", "skills": [3258], "amount": 2, "on": "each-hit", "with": {"row": 1}, "starts": ["a", "b"]},
+    {"state": "shards", "skills": [5387], "amount": 3, "on": "each-hit", "with": {"row": 1}, "starts": ["c", "d"]},
+    {"state": "shards", "skills": [5387], "amount": [2, 2, 3], "on": "each-hit", "with": {"row": 1}, "starts": ["a", "b"]},
+    {"state": "shards", "skills": [5390], "amount": [1, 3, 1, 3], "on": "each-hit", "with": {"row": 1}, "starts": ["b"]},
+    {"state": "shards", "skills": [5390], "amount": [1, 3, 1, 1, 3], "on": "each-hit", "with": {"row": 1}, "starts": ["a"]},
+    {"state": "shards", "skills": [4058], "amount": 30},
+    {"state": "row", "skills": [2679, 2787, 3054, 3056, 3059, 3060, 3063, 3064, 3065, 3068, 5384, 5387, 5390, 5394, 5398, 5402, 5403, 5405, 5406, 5407, 5408]},
+    {"state": "row", "skills": [3258], "starts": ["a", "b"]},
+    {"state": "row", "skills": [5404], "starts": ["a", "b", "c"]}
+   ],
+   "costs": [
+    {"state": "shards", "skills": [2673], "amount": 0, "needed": 30}
    ],
    "versions": [
-    {"skill": 5404, "what": "3 Martial Spirit Shards", "with": {"shards": 3}, "takes": {"shards": 3}, "by": 1, "tooltip": 5404, "why": "It takes all 3 Martial Spirit Shards.", "starts": ["b", "c", "d", "e"]},
+    {"skill": 2671, "what": "3 Martial Spirit Shards", "with": {"shards": 30}, "takes": {"shards": 10}, "by": 1, "tooltip": 2671, "why": "With 3 Martial Spirit Shards it takes one and does more; how much more is not known, so its usual damage counts."},
+    {"skill": 5404, "what": "3 Martial Spirit Shards", "with": {"shards": 30}, "takes": {"shards": 30}, "by": 1, "tooltip": 5404, "why": "It takes all 3 Martial Spirit Shards.", "starts": ["b", "c", "d", "e"]},
     {"skill": 5404, "what": "Without 3 shards", "percents": [6259, 6259], "tooltip": 5404, "why": "It needs 3 Martial Spirit Shards: with fewer it does its normal damage.", "starts": ["b", "c", "d", "e"]},
-    {"skill": 5406, "what": "3 Martial Spirit Shards", "with": {"shards": 3}, "takes": {"shards": 3}, "tooltip": 5406, "why": "It takes all 3 Martial Spirit Shards.", "starts": ["b", "c"], "percents": [14081, 14081]},
+    {"skill": 5406, "what": "3 Martial Spirit Shards", "with": {"shards": 30}, "takes": {"shards": 30}, "percents": [14081, 14081], "tooltip": 5406, "why": "It takes all 3 Martial Spirit Shards.", "starts": ["b", "c"]},
     {"skill": 5406, "what": "Without 3 shards", "percents": [6226, 6226], "tooltip": 5406, "why": "It needs 3 Martial Spirit Shards: with fewer it does its normal damage.", "starts": ["b", "c"]},
-    {"skill": 5408, "what": "3 Martial Spirit Shards", "with": {"shards": 3}, "takes": {"shards": 3}, "by": 1, "tooltip": 5408, "why": "It takes all 3 Martial Spirit Shards.", "starts": ["c", "d", "a", "b", "e"]},
-    {"skill": 5408, "what": "Without 3 shards", "percents": [6552, 6552], "tooltip": 5408, "why": "It needs 3 Martial Spirit Shards: with fewer it does its normal damage.", "starts": ["c", "d"]}
+    {"skill": 5408, "what": "3 Martial Spirit Shards", "with": {"shards": 30}, "takes": {"shards": 30}, "by": 1, "tooltip": 5408, "why": "It takes all 3 Martial Spirit Shards.", "starts": ["c", "d", "a", "b", "e"]},
+    {"skill": 5408, "what": "Without 3 shards", "percents": [6552, 6552], "tooltip": 5408, "why": "It needs 3 Martial Spirit Shards: with fewer it does its normal damage.", "starts": ["c", "d"]},
+    {"skill": 5408, "what": "Charged by holding", "with": {"shards": 1}, "takes": {"shards": 30}, "tooltip": 5408, "why": "Held to the full charge it is strong without 3 Martial Spirit Shards, and takes those there are.", "starts": ["a", "b", "e"]}
    ]
   },
   "ninja-succession": {
@@ -410,6 +483,22 @@
     {"skill": 3866, "what": "On cooldown", "on_cooldown": "only", "starts": ["a", "b", "c", "d"], "by": 1, "source": "https://docs.google.com/spreadsheets/d/12-yER4G7AE9dXPWOweShstTw_2RB7AYeqHKxZfCaQmo/edit, by Resto, read 2026-12-25", "why": "Its first throw into Go! can be used again and again: the class sheet counts all of its damage each time."}
    ]
   },
+  "sorceress-awakening": {
+   "shown": {"about": "The blades stay 6 s, or until Flow: Cry of Darkness sets them off."},
+   "states": [
+    {"id": "blades", "name": "Blades of Darkness", "seconds": 6, "why": "Blade of Darkness leaves three blades for 6 s."}
+   ],
+   "gives": [
+    {"state": "blades", "skills": [1800], "on": "hit"}
+   ],
+   "added": [
+    {"skill": 1800, "what": "Blades", "percent": 928, "hits": 4, "not_into": [1801], "tooltip": 1800, "source": "user, 2026-12-28", "why": "The three blades fly on: 4 of their hits land on one enemy. Flow: Cry of Darkness straight after sets them off before any does."}
+   ],
+   "versions": [
+    {"skill": 1801, "what": "Blades out", "with": {"blades": 1}, "takes": {"blades": 1}, "by": 1, "source": "user, 2026-12-28", "why": "It sets off the three blades of Blade of Darkness, 2 hits each."},
+    {"skill": 1801, "what": "No blades out", "without": ["blades"], "percents": [0, 0, 0, 0, 0, 0], "tooltip": 1801, "why": "There is nothing to set off."}
+   ]
+  },
   "sorceress-succession": {
    "stronger": [
     {"skill": 94, "what": "Shard of Darkness", "by": 1.4, "why": "A normal rotation always has a Shard of Darkness. With one the skill does more damage; the game does not say how much, so this is the factor of the class sheet.", "source": "https://docs.google.com/spreadsheets/d/1O7LeCvIbPpzyrf8vIlteJwKlz_vtrYqjBHNIDGhVsrU/edit, by Doll, read 2026-12-25"},
@@ -422,40 +511,71 @@
    ]
   },
   "striker-awakening": {
-   "shown": {"about": "Prey Hunt lasts 30 s from its last use."},
+   "shown": {"about": "10 fragments make a shard, 3 shards at most. Prey Hunt takes 3 and lasts 30 s."},
    "states": [
+    {"id": "shards", "name": "Martial Spirit fragment", "most": 30, "start": 30, "units": "fragments", "why": "10 fragments make a Martial Spirit Shard. Each hit of a skill gives as many as the game's files say (scripts/research/game_files_shards.py); the owner's tests in the game agree, 2026-12-29."},
     {"id": "prey-hunt", "name": "Prey Hunt", "seconds": 30, "why": "Flow: Prey Hunt lasts 30 s."}
    ],
    "gives": [
+    {"state": "shards", "skills": [2549, 2553, 3051, 3052], "amount": 1, "on": "each-hit"},
+    {"state": "shards", "skills": [2490, 2550, 2551, 2554, 2557, 2560, 2576, 2579, 3032, 3033, 3034, 3037, 3041, 3049], "amount": 2, "on": "each-hit"},
+    {"state": "shards", "skills": [2643], "amount": 3, "on": "each-hit", "plain": true},
+    {"state": "shards", "skills": [2569, 2910, 3046, 4042, 5372], "amount": 3, "on": "each-hit"},
+    {"state": "shards", "skills": [3031], "amount": [3, 0], "on": "each-hit"},
+    {"state": "shards", "skills": [2647, 2911], "amount": 4, "on": "each-hit"},
+    {"state": "shards", "skills": [4043], "amount": [2, 3, 3], "on": "each-hit"},
+    {"state": "shards", "skills": [2565], "amount": [3, 3, 3, 4, 4], "on": "each-hit"},
+    {"state": "shards", "skills": [5372], "amount": 3, "on": "hit", "with": {"prey-hunt": 1}, "starts": ["b", "d"]},
     {"state": "prey-hunt", "skills": [2482]}
+   ],
+   "costs": [
+    {"state": "shards", "skills": [2482], "amount": 30, "needed": true}
    ],
    "versions": [
     {"skill": 3040, "what": "Prey Hunt", "with": {"prey-hunt": 1}, "percents": [3690, 5381, 5381], "tooltip": 3040, "why": "Flow: Prey Hunt lasts 30 s."},
     {"skill": 4042, "what": "Prey Hunt", "with": {"prey-hunt": 1}, "percents": [4214, 4214, 4214, 4214], "tooltip": 4042, "why": "Flow: Prey Hunt lasts 30 s."},
     {"skill": 3039, "what": "Prey Hunt", "with": {"prey-hunt": 1}, "percents": [3672, 3672], "tooltip": 3039, "why": "Flow: Prey Hunt lasts 30 s."},
     {"skill": 5372, "what": "Prey Hunt", "with": {"prey-hunt": 1}, "starts": ["b", "d"], "by": 1.428238, "tooltip": 5372, "why": "Charged at once in Prey Hunt: 3 hits of 6528%."},
-    {"skill": 2579, "what": "On cooldown", "on_cooldown": "only", "by": 0.6, "source": "user, 2026-12-28", "why": "Measured by the owner: 60% of its damage is left."}
-   ],
-   "stronger": [
-    {"skill": 2573, "what": "With a Martial Spirit Shard", "by": 1.211664, "source": "user, 2026-12-28", "why": "Its own hits do 1.24 times as much, 6850% x2 and 8883% x2. The Echo Spirit Effect stays the same. A normal rotation always has a shard."},
-    {"skill": 2582, "what": "With a Martial Spirit Shard", "by": 1.205994, "source": "user, 2026-12-28", "why": "Its own hits do 1.3 times as much, 8726% x2. The Echo Spirit Effect stays the same. A normal rotation always has a shard."},
-    {"skill": 2643, "what": "With a Martial Spirit Shard", "by": 1.2, "source": "user, 2026-12-28", "why": "7949% x2. A normal rotation always has a shard."}
+    {"skill": 2579, "what": "On cooldown", "on_cooldown": "only", "by": 0.6, "source": "user, 2026-12-28", "why": "Measured by the owner: 60% of its damage is left."},
+    {"skill": 2573, "what": "2 Martial Spirit Shards", "with": {"shards": 20}, "takes": {"shards": 10}, "by": 1.211664, "source": "user, 2026-12-28", "why": "Its own hits do 1.24 times as much, 6850% x2 and 8883% x2. The Echo Spirit Effect stays the same. It needs 2 shards and takes one."},
+    {"skill": 2582, "what": "2 Martial Spirit Shards", "with": {"shards": 20}, "takes": {"shards": 10}, "by": 1.205994, "source": "user, 2026-12-28", "why": "Its own hits do 1.3 times as much, 8726% x2. The Echo Spirit Effect stays the same. It needs 2 shards and takes one."},
+    {"skill": 2643, "what": "2 Martial Spirit Shards", "with": {"shards": 20}, "takes": {"shards": 10}, "by": 1.2, "source": "user, 2026-12-28", "why": "7949% x2. It needs 2 shards and takes one."},
+    {"skill": 2490, "what": "3 Martial Spirit Shards", "with": {"shards": 30}, "takes": {"shards": 10}, "by": 1, "tooltip": 2490, "why": "With 3 Martial Spirit Shards it takes one and does more damage. How much more is not known, so it is not counted."},
+    {"skill": 3047, "what": "3 Martial Spirit Shards", "with": {"shards": 30}, "takes": {"shards": 10}, "by": 1, "tooltip": 3047, "why": "With 3 Martial Spirit Shards it takes one and does more damage. How much more is not known, so it is not counted."},
+    {"skill": 3048, "what": "3 Martial Spirit Shards", "with": {"shards": 30}, "takes": {"shards": 10}, "by": 1, "tooltip": 3048, "why": "With 3 Martial Spirit Shards it takes one and does more damage. How much more is not known, so it is not counted."}
    ]
   },
   "striker-succession": {
-   "shown": {"about": "Prey Hunt lasts 30 s from its last use."},
+   "shown": {"about": "10 fragments make a shard, 3 shards at most. Prey Hunt takes 3 and lasts 30 s."},
    "states": [
+    {"id": "shards", "name": "Martial Spirit fragment", "most": 30, "start": 30, "units": "fragments", "why": "10 fragments make a Martial Spirit Shard. Each hit of a skill gives as many as the game's files say (scripts/research/game_files_shards.py); the owner's tests in the game agree, 2026-12-29."},
     {"id": "prey-hunt", "name": "Prey Hunt", "seconds": 30, "start": 1, "why": "Flow: Prey Hunt lasts 30 s. A fight starts with it."}
    ],
    "gives": [
+    {"state": "shards", "skills": [2549], "amount": 1, "on": "each-hit"},
+    {"state": "shards", "skills": [2551, 3032, 3034, 3037, 5356], "amount": 2, "on": "each-hit"},
+    {"state": "shards", "skills": [2553, 2557, 2910, 3046, 4042, 5341, 5348, 5372], "amount": 3, "on": "each-hit"},
+    {"state": "shards", "skills": [3031], "amount": [3, 0], "on": "each-hit"},
+    {"state": "shards", "skills": [2911], "amount": 4, "on": "each-hit"},
+    {"state": "shards", "skills": [5352], "amount": 6, "on": "each-hit"},
+    {"state": "shards", "skills": [3052], "amount": [2, 1], "on": "each-hit"},
+    {"state": "shards", "skills": [4043], "amount": [2, 3, 3], "on": "each-hit"},
+    {"state": "shards", "skills": [3036], "amount": [2, 4], "on": "each-hit"},
+    {"state": "shards", "skills": [2550, 2554], "amount": [2, 6], "on": "each-hit"},
+    {"state": "shards", "skills": [2490], "amount": [2, 8], "on": "each-hit"},
+    {"state": "shards", "skills": [3035], "amount": [3, 5], "on": "each-hit"},
+    {"state": "shards", "skills": [5372], "amount": 3, "on": "hit", "with": {"prey-hunt": 1}, "starts": ["b", "d"]},
     {"state": "prey-hunt", "skills": [2482]}
+   ],
+   "costs": [
+    {"state": "shards", "skills": [2482], "amount": 30, "needed": true}
    ],
    "versions": [
     {"skill": 4042, "what": "Prey Hunt", "with": {"prey-hunt": 1}, "percents": [4214, 4214, 4214, 4214], "tooltip": 4042, "why": "Flow: Prey Hunt lasts 30 s."},
-    {"skill": 5372, "what": "Prey Hunt", "with": {"prey-hunt": 1}, "starts": ["b", "d"], "by": 1.428238, "tooltip": 5372, "why": "Charged at once in Prey Hunt: 3 hits of 6528%."}
-   ],
-   "stronger": [
-    {"skill": 5357, "what": "With a Martial Spirit Shard", "by": 1.211, "source": "user, 2026-12-28", "why": "All 3 hits do 1.211 times as much, 24 466%. A normal rotation always has 3 shards."}
+    {"skill": 5372, "what": "Prey Hunt", "with": {"prey-hunt": 1}, "starts": ["b", "d"], "by": 1.428238, "tooltip": 5372, "why": "Charged at once in Prey Hunt: 3 hits of 6528%."},
+    {"skill": 5357, "what": "3 Martial Spirit Shards", "with": {"shards": 30}, "takes": {"shards": 10}, "by": 1.211, "source": "user, 2026-12-28", "why": "All 3 hits do 1.211 times as much, 24 466%. It needs 3 shards and takes one."},
+    {"skill": 2490, "what": "3 Martial Spirit Shards", "with": {"shards": 30}, "takes": {"shards": 10}, "by": 1, "tooltip": 2490, "why": "With 3 Martial Spirit Shards it takes one and does more damage. How much more is not known, so it is not counted."},
+    {"skill": 3047, "what": "3 Martial Spirit Shards", "with": {"shards": 30}, "takes": {"shards": 10}, "by": 1, "tooltip": 3047, "why": "With 3 Martial Spirit Shards it takes one and does more damage. How much more is not known, so it is not counted."}
    ]
   },
   "tamer-awakening": {
@@ -525,8 +645,20 @@
    ]
   },
   "wukong-ascension": {
+   "shown": {"about": "Fighting Buddha lasts while there is Do energy. Its skills take 2.5%, and Unleashed: Tusita's Gourd gives 10% a hit."},
+   "states": [
+    {"id": "do-energy", "name": "Do energy", "most": 40, "start": 40, "worth": 2.5, "units": "%", "never_empty": {"spare": 8},
+     "why": "Fighting Buddha ends when the Do energy runs out. A combo starts with all of it and may not use it up; the generator keeps at least 20%."}
+   ],
+   "costs": [
+    {"state": "do-energy", "skills": [9522, 9536, 9540, 9544, 9553, 9557, 9561, 9568, 9603, 9608, 9611, 9614, 9627, 9647], "amount": 1}
+   ],
+   "gives": [
+    {"state": "do-energy", "skills": [9618], "amount": 4, "on": "each-hit"}
+   ],
    "added": [
-    {"skill": 9608, "what": "Shadow", "percent": 3087, "hits": 4, "tooltip": 9638, "why": "Fighting Buddha is always on, and with it the skill has a Shadow Effect too."}
+    {"skill": 9608, "what": "Shadow", "percent": 3087, "hits": 4, "tooltip": 9638, "why": "Fighting Buddha is always on, and with it the skill has a Shadow Effect too."},
+    {"skill": 9611, "what": "Shadow", "percent": 3087, "hits": 2, "tooltip": 9641, "why": "Fighting Buddha is always on, and with it the skill has a Shadow Effect too."}
    ]
   }
  }

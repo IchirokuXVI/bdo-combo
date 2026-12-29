@@ -69,7 +69,7 @@ const PASSIVE_COLUMNS = [
 ]
 
 /**
- * The Parameters tab of the combo builder (mocks 98 to 103): the monster,
+ * The Parameters tab of the combo builder (mocks 98 to 103 and 183 to 185): the monster,
  * the user's stats, the class passives, skill add-ons, and equipment and
  * buffs. One set for every combo; the panel with the figures is the page's.
  *
@@ -99,7 +99,7 @@ export function ParametersTab({ parameters, onChange, of, combo, icon }: Paramet
   const adds = useMemo(() => comboAdds(later, scored, built), [later, scored, built])
   const addOnSkillOptions = useMemo(() => addOnSkills(scored, built, icon), [scored, built, icon])
 
-  const passives = passiveRows(folder)
+  const passives = passiveRows(parameters, folder)
 
   return (
     <div className={styles.tab}>
@@ -122,8 +122,9 @@ export function ParametersTab({ parameters, onChange, of, combo, icon }: Paramet
             Your stats
           </h2>
           <p className={styles.help}>
-            Type them without what you tick. Leave one empty to use a typical value, shown in
-            grey.
+            Leave a stat empty and it comes from your class passives and the gear you tick, shown
+            in grey. A number you type replaces both: copy it from the game's stats window while
+            no buffs are on.
           </p>
           <div className={styles.warning}>
             <Message kind="problem" title="Type your total AP against monsters.">
@@ -148,24 +149,20 @@ export function ParametersTab({ parameters, onChange, of, combo, icon }: Paramet
             onChange={(stat, text) => onChange(withTyped(parameters, stat, text))}
           />
           <h3 className={styles.title}>Class passives</h3>
-          {passives.length === 0 ? (
-            <p className={styles.quiet}>This class has none.</p>
-          ) : (
-            <>
-              <p className={styles.quiet}>They are always counted and cannot be turned off.</p>
-              <div className={styles.passives}>
-                <FactTable
-                  label="Class passives"
-                  phone="list"
-                  columns={PASSIVE_COLUMNS}
-                  rows={passives.map(({ id: passive, name, gives, when }) => ({
-                    id: passive,
-                    cells: { name, gives, when },
-                  }))}
-                />
-              </div>
-            </>
-          )}
+          <p className={styles.quiet}>
+            They cannot be turned off. A stat you type already has them.
+          </p>
+          <div className={styles.passives}>
+            <FactTable
+              label="Class passives"
+              phone="list"
+              columns={PASSIVE_COLUMNS}
+              rows={passives.map(({ id: passive, name, gives, when }) => ({
+                id: passive,
+                cells: { name, gives, when },
+              }))}
+            />
+          </div>
         </section>
 
         <section aria-labelledby={`${id}addons`} className={styles.panel}>
@@ -204,7 +201,8 @@ export function ParametersTab({ parameters, onChange, of, combo, icon }: Paramet
           >
             <p className={styles.help}>
               Tick what you have. The figure at the end of a row is what it adds to the damage per
-              second. Gear and crystals show no AP, because your total AP already has it.
+              second. Gear and crystals show no AP, because your total AP already has it. "In yours"
+              means a stat you typed already has it.
             </p>
           </BuffTicks>
         </section>

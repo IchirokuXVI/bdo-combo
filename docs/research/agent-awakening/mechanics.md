@@ -57,7 +57,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 
 **B**: 9936 Flow: Dash 'N Fire, 9906 Absolute: Last Words, 9928 Absolute: Death Ring, 9924 Absolute: Mayhem, 9169 Ashen Execution, 9158 Death's Wake IV, 9150 Violation III, 9966 Blink, 9164 Grim Reaper's Judgment, 9164 Grim Reaper's Judgment, 9154 Wraith Hunt IV, 9147 Wraith's Lament III, 9167 Wraithfire.
 
-**Ours**, the best of the generator at 9 s, "Most damage", default Parameters: 9168 Reaper's Due, 9147 Wraith's Lament III, 9162 The Silent Acres IV, 9158 Death's Wake IV, 9164 Grim Reaper's Judgment, 9171 Death's Clutches, 9150 Violation III, 9167 Wraithfire, 9168 Reaper's Due, 9139 To the Gallows. 8.77 s, 806 098% damage, 91 931 %/s (the same steps scored again on 2026-12-27).
+**Ours**, the best of the generator at 9 s, "Most damage", default Parameters: 9168 Reaper's Due, 9147 Wraith's Lament III, 9167 Wraithfire, 9150 Violation III, 9158 Death's Wake IV, 9164 Grim Reaper's Judgment, 9966 Blink, 9970 Sin, 9906 Absolute: Last Words, 9891 Absolute: Spin Kick. 8.67 s, 819 877% damage, 94 520 %/s (made again on 2026-12-28, without To the Gallows, whose time was put right).
 
 ## Differences
 
@@ -69,7 +69,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | 9167 Wraithfire, row "Aw: Wraithfire": sheet 37 228%, ours 37 228% | none any more | put right since the page was written (#118 to #128) |
 | A, time of a step: 5 of 7 within 10%; most apart: Violation pre- & postcancelled (fast) (sheet 0.83 s, ours 2.69 s), Violation pre- & postcancelled (fast) (sheet 0.83 s, ours 1.05 s) | `not known` | The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 2 of the 2. All are in the table of times of the overview |
 | 9936 Flow: Dash 'N Fire, row "Dash N Fire": sheet 4 576%, ours 4 576% | none any more | put right since the page was written (#118 to #128) |
-| 9906 Absolute: Last Words, row "Last Words (precancelled)": sheet 21 090%, ours 28 120% | `not known` | the sheet counts every hit of the tooltip; the app counts more than that |
+| 9906 Absolute: Last Words, row "Last Words (precancelled)": sheet 21 090%, ours 28 120% until 2026-12-28 | `our data` | solved: it hits 3 times, measured by the owner; the files have a fourth attack that does not land ([corrections.md](../game-files/corrections.md)) |
 | B, time of a step: 4 of 9 within 10%; most apart: Aw: Wraithfire (sheet 1.12 s, ours 3.20 s), Last Words (precancelled) (sheet 0.75 s, ours 1.20 s), Violation pre- & postcancelled (fast) (sheet 0.83 s, ours 1.05 s), Mayhem into Ashen Execution (sheet 0.73 s, ours 0.92 s) | `not known` | The sheet's row is for one named cancel; ours runs until the next skill may begin. The sheet is faster in 5 of the 5. All are in the table of times of the overview |
 | 9154 Wraith Hunt IV: in both combos, in none of our three | `our search` | it hits in our engine (cooldown 6 s, 24 396% a use), and our three combos leave it out: the search ranks others higher |
 | 9168 Reaper's Due: we repeat it, no player does | `our search` | cooldown 7 s, 10 192% a use: it is ready again within the combo, and the search takes it |
@@ -78,7 +78,7 @@ Skills whose largest use in the app is below the sum of their tooltip:
 
 | skill | tooltip, % | app at most, % | why |
 |---|---|---|---|
-| 9139 To the Gallows | 19 826 | 0 | `mechanic`: 8411% x2 needs the awakened scythe; that the plain 1502% x2 counts 0 too is `our data` |
+| 9139 To the Gallows | 19 826 | 0 | `mechanic`: a grab. Its 1502% x2, or 8411% x2 with the awakened scythe, comes only on a caught enemy, and a monster is never caught (the owner, 2026-12-28; decision 0082) |
 
 ## Second look, 2026-12-27
 
@@ -109,6 +109,8 @@ The combos of this page scored again with the app of 2026-12-27: A 19.00 s, 44 6
 
 Missing: whether the level goes up once for each hit or once for each skill (9164 hits twice), which only moves the start by one skill; what Piercing Round is worth, see Agent Succession.
 
+**Buffs, 2026-12-29** (`computed`): 9966 Blink gives the monster DP -25 of 9164, whose attack it is. The best of the generator at 10 s stays as it was. [How it was found](../game-files/uncounted-buffs.md).
+
 ## Open questions
 
-- 9139 To the Gallows: our three combos end with it though it counts 0. Its plain 1502% x2 is missing from the app.
+- 9139 To the Gallows: our three combos ended with it though it counts 0, until its time was put right on 2026-12-28. Its plain 1502% x2 comes only on a caught enemy.

@@ -55,7 +55,7 @@ Skills whose largest use in the app is below the sum of their tooltip:
 
 | skill | tooltip, % | app at most, % | why |
 |---|---|---|---|
-| 2210 Flame Knot | 3 298 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
+| 2210 Flame Knot | 3 298 | 0 | `mechanic`: a grab. Its damage comes only on a caught enemy, and a monster is never caught (the owner, 2026-12-28; decision 0082) |
 
 ## Second look, 2026-12-27
 
@@ -73,6 +73,8 @@ For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game
 The combos of this page scored again with the app of 2026-12-27: A 9.81 s, 63 973 %/s (1 break); B 5.23 s, 57 995 %/s; Ours 9.61 s, 79 732 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
 
 Missing: nothing.
+
+**Buffs, 2026-12-29** (`computed`): the magic damage reduction of 2212 and 2242 (-20) counts ([decision 0086](../../../specs/decisions/0086-magic-damage-reduction.md)). Combo A does 62 499 %/s, against 58 603 before, and B 57 640, against 55 348. Best of the generator at 10 s: 72 409 %/s, against 68 981 before. [How it was found](../game-files/uncounted-buffs.md).
 
 ## Open questions
 

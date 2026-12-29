@@ -11,28 +11,28 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 
 | | |
 |---|---|
-| active skills | 51 |
-| with damage | 37 |
-| hits explained | 37 |
+| active skills | 47 |
+| with damage | 34 |
+| hits explained | 34 |
 | hits not explained | 0 |
-| with ways into other skills | 37 |
-| starts | 74 |
-| pairs "start of A into B" with a way in | 2090 |
-| of them only with a condition that could not be judged | 268 |
+| with ways into other skills | 34 |
+| starts | 68 |
+| pairs "start of A into B" with a way in | 1968 |
+| of them only with a condition that could not be judged | 66 |
 
 ## Checks
 
 | check | result |
 |---|---|
 | skills and ranks in the class's windows, against [`skill-classes.json`](../skill-classes.json) | 237 the same class, 0 another class, 45 not in ours |
-| names, against [`skill-tooltips.json`](../corsair-succession/skill-tooltips.json) (S04, 2026-12-22) | 84 of 84 |
-| cooldowns | 84 of 84 |
-| tooltip lines | 642 the same; 0 only in the game, 0 only in ours |
-| key lines | 203 the same; 0 only in the game, 0 only in ours |
-| skills with damage | 31 in both; 3 only here, 33 only in ours |
-| hits against the tooltip | 27 same; 6 same, with every max used; 3 same, with a key held or pressed; 1 within the tooltip's max |
+| names, against [`skill-tooltips.json`](../corsair-succession/skill-tooltips.json) (S04, 2026-12-22) | 83 of 83 |
+| cooldowns | 83 of 83 |
+| tooltip lines | 632 the same; 0 only in the game, 0 only in ours |
+| key lines | 200 the same; 0 only in the game, 0 only in ours |
+| skills with damage | 30 in both; 1 only here, 33 only in ours |
+| hits against the tooltip | 25 same; 6 same, with every max used; 2 same, with a key held or pressed; 1 within the tooltip's max |
 | the time rule against the lengths stored in the class's file | 4319 of 4323 directly, 4 more when counted in steps of 1/100 s; 95 with slow motion left out |
-| ways into a skill, on foot, with a condition that has no name | 31394 of 137607: kind 21 31030, word 216 355, word 82 45 |
+| ways into a skill, on foot, with a condition that has no name | 400 of 137607: word 216 355, word 82 45 |
 
 ## Differences
 
@@ -48,7 +48,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 6517 | Crashing Wave V | damage only in ours | | replaced here by 6518 Absolute: Crashing Wave |
 | 6523 | Storm Surge V | damage only in ours | | replaced here by 6643 Prime: Storm Surge III |
 | 6524 | Absolute: Storm Surge | damage only in ours | | replaced here by 6643 Prime: Storm Surge III |
-| 6534 | Flow: Squall III | damage only in ours | | no way in the class's file starts it; 8 attacks of other skills' pieces have its number |
+| 6534 | Flow: Squall III | damage only in ours | | replaced by 6535 Absolute: Squall |
 | 6544 | Tidal Slash IV | damage only in ours | | replaced here by 6545 Absolute: Tidal Slash |
 | 6553 | Sea Prowler IV | damage only in ours | | replaced here by 6554 Absolute: Sea Prowler |
 | 6558 | Ocean Melancholy IV | damage only in ours | | replaced here by 6637 Prime: Ocean Melancholy IV |
@@ -69,13 +69,11 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 6591 | Absolute: Ocean's Pearl | damage only in ours | | replaced here by 6646 Prime: Ocean's Pearl III |
 | 6660 | Whirling Slash III | damage only in ours | | replaced here by 6651 Prime: Whirling Slash |
 | 6661 | Absolute: Whirling Slash | damage only in ours | | replaced here by 6651 Prime: Whirling Slash |
-| 6664 | Flow: Tide's Kiss III | damage only in ours | | no way in the class's file starts it; 10 attacks of other skills' pieces have its number |
+| 6664 | Flow: Tide's Kiss III | damage only in ours | | replaced by 6665 Absolute: Tide's Kiss |
 | 6667 | Overflow III | damage only in ours | | replaced here by 6668 Absolute: Overflow |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
-| 6674 | Close Quarters: Basic V | damage only here | | in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out |
-| 6724 | Elvia: Dark Mists | damage only here | | in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out |
 
-Conditions that could not be judged, by the pairs that need them: `kind21?(1,0,0)` 202; `not learned(6736)` 66.
+Conditions that could not be judged, by the pairs that need them: `not learned(6736)` 66.
 
 Leaps, taken to land on level ground: 6640 Prime: Wipe Out III.
 
@@ -83,10 +81,10 @@ Leaps, taken to land on level ground: 6640 Prime: Wipe Out III.
 
 ## Left out
 
-68 skills of the class's windows are not used here. All are in `left_out` of the data file, with the reason:
+72 skills of the class's windows are not used here. All are in `left_out` of the data file, with the reason:
 
 - 35: replaced by a later version, or the form or a stronger version of a skill
-- 18: Awakening only: asks for the awakening weapon or stands in its window
+- 22: Awakening only: asks for the awakening weapon or stands in its window
 - 8: nothing starts it: a passive or not in use
 - 6: a core: one is chosen, and none is taken as chosen
 - 1: a passive that adds attacks to other skills: passives
@@ -104,7 +102,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 6496 | Absolute: Wave Breaker | 0 | 3000% x1 | same | 178, 146, 186 |
 | 6502 | Absolute: Whirlpool | 7 | 2228% x1, 2228% x2 | same, with a key held or pressed | 158, 157, 144 |
 | 6518 | Absolute: Crashing Wave | 8 | 4883% x1, 3807% x2, 7614% x1 | same | 238, 195, 232 |
-| 6525 | Mareca Swing | 4 | 2133% x1 | same | 230, 202, 202, 220 |
+| 6525 | Mareca Swing | 4 | 2133% x1 | same | 230, 202, 202 |
 | 6535 | Absolute: Squall | 5 | 5866% x2 | same | 115 |
 | 6545 | Absolute: Tidal Slash | 5 | 2481% x2 | same | 163, 147 |
 | 6548 | Flow: Raging Torrent III | 6 | 2481% x4 | same | 125, 98 |
@@ -124,15 +122,12 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 6658 | Flow: After the Storm | 7 | 4058% x4 | within the tooltip's max | 187, 151 |
 | 6665 | Absolute: Tide's Kiss | 6 | 7236% x2 | same | 77 |
 | 6668 | Absolute: Overflow | 6 | 6372% x1 | same, with every max used | 155 |
-| 6674 | Close Quarters: Basic V | 0 | 2103% x1, 2103% x1, 2103% x1, 2103% x1, 2103% x1, 2103% x1, 2103% x1 | same, with a key held or pressed | 115, 138 |
-| 6704 | Pirate's Life For Me | 4 | 3881% x2, 5821% x2 | same | 161, 161 |
 | 6718 | Tidal Surge | 10 | 3554% x2 | same | 149 |
 | 6719 | Rising Whirlpool | 7 | 6899% x2 | same | 156 |
 | 6720 | Wave Blast | 7 | 8631% x2 | same | 158 |
 | 6721 | Pearl Blast | 10 | 1409% x1, 2817% x2 | same, with every max used | 145 |
 | 6722 | Mareca: Spiral of Dreams | 10 | 3598% x1, 9354% x2 | same, with every max used | 251, 142 |
 | 6723 | Mareca: Sea of Dreams | 45 | 2476% x2, 2476% x2 | same | 320 |
-| 6724 | Elvia: Dark Mists | 15 | 11790% x1, 11790% x1 | same | 181 |
 | 6731 | Prime: Cap'n's Orders: Open Fire! | 9 | 11517% x2 | same | 116, 78 |
 | 6732 | Prime: Ocean's Allure | 9 | 1582% x2, 4218% x2 | same | 179, 166 |
 | 6736 | Vigor Rush | 9 | 6283% x1, 7853% x2 | same | 225, 220, 180 |

@@ -52,8 +52,8 @@ Skills whose largest use in the app is below the sum of their tooltip:
 | 2855 Absolute: Charging Wind | 10 766 | 5 144 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
 | 2861 Absolute: Crescent Kick | 2 992 | 1 816 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
 | 2867 Absolute: Dagger of Protection | 5 208 | 3 028 | `not known`: lines of the tooltip that no attack we read does, or that come in another way of using it |
-| 1872 Spirit's Shackles | 2 048 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
-| 1448 Ultimate: Blasting Gust | 1 638 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
+| 1872 Spirit's Shackles | 2 048 | 0 | `mechanic`: a grab. Its damage comes only on a caught enemy, and a monster is never caught (the owner, 2026-12-28; decision 0082) |
+| 1448 Ultimate: Blasting Gust | 1 638 | 4 213 | counted since 2026-12-28 as its attacks come: 6 of 515% and 1123% |
 
 ## Second look, 2026-12-27
 

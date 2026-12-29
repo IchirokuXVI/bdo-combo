@@ -31,7 +31,6 @@ tables = pickle.loads((cache / "tables.pickle").read_bytes())
 number = next(c for c, name in ((c, tables["text"].get((21, c, 0, 0, 0))) for c in CLASS_FILES) if name == data["class"])
 known = json.loads((folder / "differences.json").read_text("utf-8")) if (folder / "differences.json").exists() else {}
 name_of = lambda n: plain(tables["text"].get((10, int(n), 0, 0, 0)))  # noqa: E731
-AWAKENING = {n for _, ranks in tables["windows"].get((number, "awakening"), []) for n in ranks}
 listed = {n for part in ("combat", "awakening", "enhanced") for _, ranks in tables["windows"].get((number, part), []) for n in ranks}
 chart = Chart(cache, data["file"])
 main = [p for p in chart.pieces if p.package == chart.main]
@@ -40,13 +39,11 @@ damaging = {n: d for n, d in skills.items() if d["tooltip_hits"]}
 
 def reason(n, what, text=""):
     """Reason kept for a difference: by skill number and kind, or one that holds for every class."""
-    if what == "damage only in ours" and spec == "succession" and int(n) in AWAKENING:
-        return "in the awakening window and costs skill points; the files do not say whether Succession can have it"
-    if what == "damage only here" and spec == "succession" and int(n) in AWAKENING:
-        return "in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out"
     twins = [m for m in {**skills, **ours} if n and m != n and re.sub(" [IVX]+$", "", name_of(m)) == re.sub(" [IVX]+$", "", name_of(n))]
     if what == "damage only here" and any(m in ours for m in twins):
         return f"one of two skills of this name; ours has only {', '.join(m for m in twins if m in ours)}"
+    if what == "damage only here" and n in forms and forms[n] in ours:
+        return f"ours has the tooltip of its Succession version, {forms[n]}"
     if what == "damage only in ours" and n in called:
         return "no key starts it: " + ", ".join(name_of(m) for m in called[n]["called_by"]) + " " + ("does" if len(called[n]["called_by"]) == 1 else "do") + "; in the data under `called`, hits " + called[n]["hits_check"].lower()
     if what == "damage only in ours" and "damage_without_hits" in skills.get(n, {}):
@@ -68,7 +65,13 @@ def reason(n, what, text=""):
 
 # 1. Tooltips saved for this spec.
 saved_file = json.loads((repo / f"docs/research/{spec_name}/skill-tooltips.json").read_text("utf-8"))
-ours = saved_file["skills"]
+# A skill with a Succession version has that one's tooltip there, under its own number and name (decision 0089).
+forms = {str(v["of"]): n for n, v in json.loads((repo / "docs/research/skill-versions.json").read_text("utf-8"))["versions"].items() if "gone" not in v}
+named = {str(s["no"]): s["name"] for s in json.loads((repo / "docs/research/skill-classes.json").read_text("utf-8"))["skills"]}
+ours = {}
+for n, skill in saved_file["skills"].items():
+    form = forms[n] if spec == "succession" and int(forms.get(n, 0)) in skill.get("ranks", []) else n
+    ours[form] = {**skill, "name": named[form]}
 count, notes = compare(tables, ours)
 differences, spaced = [], collections.Counter()
 for n, name, what, text in notes:
@@ -174,7 +177,7 @@ out = [f"# {title} from the game's files", "",
        f"| ways into a skill, on foot, with a condition that has no name | {unnamed['any']} of {ways}" + (": " + ", ".join(f"{k} {v}" for k, v in unnamed.most_common() if k != "any") if unnamed["any"] else "") + " |", "",
        "## Differences", ""]
 rows = [f"| {n} | {name} | {what} | {text.replace('|', '/')} | {why} |" for n, name, what, text, why in differences]
-rows += [f"| {n} | {name_of(n)} | damage only in ours | | " + (f"replaced here by {later[n]} {name_of(later[n])}" if later[n] else reason(n, "damage only in ours")) + " |" for n in missing_here]
+rows += [f"| {n} | {name_of(n)} | damage only in ours | | " + (f"replaced here by {later[n]} {name_of(later[n])}" if later[n] else (gone_why if (gone_why := data.get("left_out", {}).get(spec, {}).get(str(n), {}).get("why", "")).startswith("replaced by") else reason(n, "damage only in ours"))) + " |" for n in missing_here]
 rows += [f"| {n} | {name_of(n)} | damage only here | | " + reason(n, "damage only here") + " |" for n in missing_there]
 rows += [f"| {n} | {d['name']} | hits | tooltip " + ", ".join(f"{p:g}% x{h}" for p, h in d["damage"]) + "; found " + "; ".join(f"{p}%: {', '.join(map(str, v)) or 'none'}" for p, v in d.get("hits_found", {}).items()) + f" | {reason(n, 'hits')} |"
          for n, d in damaging.items() if d["hits_check"].startswith("NO")]

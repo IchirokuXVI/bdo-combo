@@ -36,7 +36,7 @@ A is from the class sheet (S71), B from a video description of a second player.
 **B**: 4809 Prime: Slanted Balance, 4810 Prime: Pervasive Darkness, 3075 Absolute: Unveiled Dagger, 4821 Prime: Spirit Legacy, 2415 Blooming Black Rose, 4794 Prime: Enforcement III, 2346 Flow: Termination, 4798 Prime: Wheel of Fortune IV, 4808 Prime: Lunacy of Vedir III, 4811 Prime: Nocturne, 4791 Prime: Ravage Rake IV, 2274 Succession: Flow: Ravage Rake, 4820 Prime: Twilight Dash, 4801 Prime: Kamasylvia Slash III, 4812 Prime: Air Strike, 6768 Flow: Vedir Strike.
 The player wrote the names. Fillers: Obsidian Ashes, Corrupt Ground, Wrath of Vedir or Unveiled Fate.
 
-**Ours**, the best of the generator at 9 s, "Most damage", default Parameters: 2908 Unveiled Fate, 4820 Prime: Twilight Dash, 4801 Prime: Kamasylvia Slash III, 4809 Prime: Slanted Balance, 4810 Prime: Pervasive Darkness, 4812 Prime: Air Strike, 4808 Prime: Lunacy of Vedir III, 4798 Prime: Wheel of Fortune IV, 6128 Elvia: Scorched Faith, 4821 Prime: Spirit Legacy, 2415 Blooming Black Rose, 4791 Prime: Ravage Rake IV, 4809 Prime: Slanted Balance, 4810 Prime: Pervasive Darkness, 2757 Shadow Strike, 3075 Absolute: Unveiled Dagger. 9.39 s, 714 169% damage, 76 051 %/s (the same steps scored again on 2026-12-27).
+**Ours**, the best of the generator at 9 s, "Most damage", default Parameters: 2908 Unveiled Fate, 4820 Prime: Twilight Dash, 4801 Prime: Kamasylvia Slash III, 4809 Prime: Slanted Balance, 4810 Prime: Pervasive Darkness, 4812 Prime: Air Strike, 6768 Flow: Vedir Strike, 4808 Prime: Lunacy of Vedir III, 4821 Prime: Spirit Legacy, 2415 Blooming Black Rose, 4791 Prime: Ravage Rake IV, 4798 Prime: Wheel of Fortune IV, 4809 Prime: Slanted Balance, 4810 Prime: Pervasive Darkness, 2757 Shadow Strike, 3075 Absolute: Unveiled Dagger. 8.95 s, 697 484% damage, 77 912 %/s (made again on 2026-12-28, without Elvia skills, decision 0083).
 
 ## Differences
 
@@ -79,6 +79,8 @@ For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game
 The combos of this page scored again with the app of 2026-12-27: with 3084 for 2274, A 12.12 s, 62 089 %/s; B 10.53 s, 63 333 %/s; Ours 9.39 s, 76 051 %/s. Figures elsewhere on this page that name no date are of 2026-12-26.
 
 Missing: nothing for the mechanic. The time of 2274 Succession: Flow: Ravage Rake.
+
+**Buffs, 2026-12-29** (`computed`): 6768 gives the monster DP -20 of 4812, and 2341 Attack Speed +10%. The best of the generator at 10 s stays as it was. [How it was found](../game-files/uncounted-buffs.md).
 
 ## Open questions
 

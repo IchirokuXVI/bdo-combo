@@ -16,9 +16,9 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | hits explained | 61 |
 | hits not explained | 1 |
 | with ways into other skills | 61 |
-| starts | 164 |
-| pairs "start of A into B" with a way in | 4874 |
-| of them only with a condition that could not be judged | 245 |
+| starts | 165 |
+| pairs "start of A into B" with a way in | 4900 |
+| of them only with a condition that could not be judged | 246 |
 
 ## Checks
 
@@ -32,7 +32,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | skills with damage | 50 in both; 1 only here, 21 only in ours |
 | hits against the tooltip | 41 same; 14 same, with a key held or pressed; 1 other hits than the tooltip's; 1 same, with every max used; 1 within the tooltip's max, by its summon; 1 same, line by line; 1 each tooltip line alone; 1 not explained; 1 same, line by line, over all its pieces |
 | the time rule against the lengths stored in the class's file | 4698 of 4702 directly, 4 more when counted in steps of 1/100 s; 109 with slow motion left out |
-| ways into a skill, on foot, with a condition that has no name | 45136 of 294038: kind 21 44265, word 246 468, word 216 403 |
+| ways into a skill, on foot, with a condition that has no name | 871 of 294038: word 246 468, word 216 403 |
 
 ## Differences
 
@@ -64,7 +64,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 
 Left out of the table: 2 lines that differ by an "x" the website dropped.
 
-Conditions that could not be judged, by the pairs that need them: `not learned(2787)` 101; `sub resource(4,20,0)` 91; `sub resource(4,30,0)` 53.
+Conditions that could not be judged, by the pairs that need them: `not learned(2787)` 101; `sub resource(4,20,0)` 91; `sub resource(4,30,0)` 54.
 
 Leaps, taken to land on level ground: 2712 Flow: Fatal Smash III, 2713 Flow: Strikethrough, 2716 Flow: Landslide III, 3068 Absolute: Twisted Collision.
 
@@ -105,12 +105,12 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 2713 | Flow: Strikethrough | 6 | 1990% x2 | same | 221 |
 | 2716 | Flow: Landslide III | 5 | 1990% x3 | same | 481, 399 |
 | 2717 | Flow: Sky Rammer | 7 | 1990% x2 | same | 299 |
-| 2732 | Wolf's Frenzy | 24 | 1653% x1 | same, with a key held or pressed | 191, 177 |
+| 2732 | Wolf's Frenzy | 24 | 1653% x1 | same, with a key held or pressed | 302, 301 |
 | 2761 | Scissor Kick | 6 | 1222% x2 | other hits than the tooltip's | 244, 226 |
 | 2772 | Cestus Training V | 0 | 1018% x2, 1018% x1, 1018% x1, 1018% x1, 1018% x1, 1018% x1 | same, with a key held or pressed | 222, 323 |
 | 2774 | Unbridled Wrath | 10 | 5402% x2 | same | 229, 241 |
 | 2775 | Nature's Wrath | 9 | 3484% x2 | same | 229, 241 |
-| 2779 | Tidal Burst IV | 5 | 4801% x1, 4801% x2 | same | 329, 307, 232, 219, 274 |
+| 2779 | Tidal Burst IV | 5 | 4801% x1, 4801% x2 | same | 329, 307, 232, 219, 274, 290 |
 | 2786 | Wave Orb III | 10 | 9698% x2, 7339% x2 | same | 244, 137, 137, 244, 244, 244 |
 | 2787 | Hurricane Kick | 7 | 5906% x1, 5906% x2 | same, with every max used | 148, 144, 123, 139, 136, 136, 128, 128, 139, 124, 124, 119 |
 | 2790 | Sea Burial III | 7 | 5038% x2, 5038% x2 | same, with a key held or pressed | 120, 179, 253, 181, 179, 181 |
@@ -145,7 +145,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 3070 | Absolute: Rage Hammer | 8 | 3060% x2 | same | 227, 239 |
 | 3071 | Absolute: Fist Fury | 5 | 2067% x1, 2067% x1 | same | 318, 301, 319, 226, 279, 411, 295 |
 | 3258 | Absolute: Mass Destruction | 5 | 4480% x1 | same | 182, 188, 188 |
-| 3261 | Absolute: Binding Knee Strike | 15 | 3301% x1 | same, with a key held or pressed | 36, 185 |
+| 3261 | Absolute: Binding Knee Strike | 15 | 3301% x1 | same, with a key held or pressed | 169, 169 |
 | 3559 | Godslayer: Force Palm | 120 | 16889% x1, 16889% x2 | same | 483 |
 | 4058 | Raging Wolf | 60 | 3467% x1 | same | 293 |
 | 4059 | Thrashing Wolf | 15 | 4273% x1 | same, with a key held or pressed | 304 |

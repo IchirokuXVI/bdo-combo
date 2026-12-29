@@ -24,6 +24,10 @@ How it decides (docs/research/skill-classes.md has the evidence):
                 itself. The other ranks of that skill (same name without
                 the rank number, same classes) are Awakening too. Known
                 only for skills with a page kept for one of their ranks.
+                So are the skills that the game-file data leaves out of
+                Succession as Awakening only, and the cores: Succession has
+                no skill of the awakening window, free ones and passives
+                too (specs/decisions/0088).
     neither     everything else, "Absolute:" included
 Versions of a skill, for the combo builder (specs/app-screens.md, "Which
 skills a class and spec has"):
@@ -37,6 +41,9 @@ skills a class and spec has"):
                 Drakania's two halberd forms) stay apart. A lower rank of
                 such a name goes with the skill whose numbers it follows
                 on from, else with the highest one.
+                A skill that a later version of another name replaces (Crush
+                III of Wukong, by Crush to Bits!) has that one as its top,
+                as the game-file data says it (`later_versions`).
     base        on the highest rank of a "Prime:", "Succession:" or
                 "Absolute:" skill: the highest ranks of the skills it is a
                 version of. A base is a skill with none of those prefixes
@@ -46,6 +53,11 @@ skills a class and spec has"):
                 Moonlight" is the base of "Absolute: Black Moonlight").
                 Left out when none is found: the version is then a skill
                 of its own. The counts per class are printed.
+    Names say too much and too little: docs/research/skill-versions.json
+    (skill_versions_check.py, from the game's skill table) then corrects
+    the two, and the classes (decision 0089): a "Succession: ..." number
+    that the base points to gets the base as its `top`; `base` holds only
+    the skill a version asks for; the Witch has her own four Primes.
 
 Run, from any folder (standard library only):
     python scripts/research/skill_classes.py
@@ -72,6 +84,8 @@ Run, from any folder (standard library only):
                   gameVariable.xml). Only the skills in SkillCoolTimeSlot,
                   QuickSlotSkillData, SkillCommandLock and
                   BlackSpiritSkillBlock count, never SkillCoolTimeMemo.
+--by-name         leave out the corrections of skill-versions.json: what
+                  skill_versions_check.py --table reads
 --no-write        do not write the table
 """
 import argparse
@@ -85,6 +99,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CLASSES_MD = os.path.join(ROOT, 'docs', 'research', 'classes.md')
 DEFAULT_LISTS = os.path.join(ROOT, '.cache', 'codex-skill-lists')
+SKILL_VERSIONS = os.path.join(ROOT, 'docs', 'research', 'skill-versions.json')
 DEFAULT_OUT = os.path.join(ROOT, 'docs', 'research', 'skill-classes.json')
 GAME_FILES = os.path.join(ROOT, 'docs', 'research', 'game-files')
 COMMON_ICON = '/00_common/'
@@ -120,9 +135,38 @@ def last_ranks():
     return out
 
 
-def versions(kept, last=frozenset()):
+def awakening_only():
+    """The skills that `left_out` of the game-file data keeps out of Succession: those of the awakening window, and cores."""
+    out = set()
+    for path in glob.glob(os.path.join(GAME_FILES, '*.json')):
+        with open(path, encoding='utf-8') as fh:
+            gone = json.load(fh).get('left_out', {}).get('succession', {})
+        out |= {int(n) for n, row in gone.items() if row['why'].startswith(('Awakening only', 'a core:'))}
+    return out
+
+
+def later_versions():
+    """{number: the skill that takes its place}, for the versions whose name does not say so: Crush III (9543) and
+    Crush to Bits! (9544) of Wukong. From `left_out` of the game-file data, and the `ranks` of its stronger versions."""
+    out = {}
+    for path in glob.glob(os.path.join(GAME_FILES, '*.json')):
+        with open(path, encoding='utf-8') as fh:
+            data = json.load(fh)
+        for gone in data.get('left_out', {}).values():
+            for n, row in gone.items():
+                m = re.match(r'replaced by (\d+) (.*)', row['why'])
+                if m and not m.group(2).startswith(VERSION_NAMES):
+                    out[int(n)] = int(m.group(1))
+        for skills in data.get('specs', {}).values():
+            for n, skill in skills.items():
+                for version in skill.get('versions', {}).values():
+                    out.update({rank: int(n) for rank in version.get('ranks', [])})
+    return out
+
+
+def versions(kept, last=frozenset(), later=()):
     """({lower rank: highest rank}, {version: [bases]}, {class: [versions with no base]}).
-    `last`: numbers that are never a lower rank."""
+    `last`: numbers that are never a lower rank. `later`: later_versions()."""
     groups = {}
     for n, s in kept.items():
         groups.setdefault((RANK.sub('', s['name']), tuple(s['classes'])), []).append(n)
@@ -140,6 +184,9 @@ def versions(kept, last=frozenset()):
             # Ranks of one skill mostly have numbers in a row.
             row = [m for m in own if all(k in numbers for k in range(min(n, m), max(n, m)))]
             top[n] = min(row, key=lambda m: abs(m - n)) if row else best
+    later = {n: m for n, m in dict(later).items() if n in kept and m in kept}
+    top = {**{n: later.get(m, m) for n, m in top.items()}, **later}
+    highest = [n for n in highest if n not in later]
     bases_by_name = {}
     for n in highest:
         name = RANK.sub('', kept[n]['name'])
@@ -162,6 +209,21 @@ def versions(kept, last=frozenset()):
             for cls in kept[n]['classes']:
                 unmatched.setdefault(cls, []).append(n)
     return top, base, unmatched
+
+
+def correct(kept, top, base):
+    """The corrections of skill-versions.json, put into the skills, `top` and `base`."""
+    with open(SKILL_VERSIONS, encoding='utf-8') as fh:
+        data = json.load(fh)
+    forms = {int(n): v['of'] for n, v in data['versions'].items()}
+    top.update({n: forms[m] for n, m in top.items() if m in forms})
+    top.update(forms)
+    base.update({int(n): numbers for n, numbers in data['base'].items()})
+    for n in [n for n in base if n in forms or not base[n]]:
+        del base[n]
+    for cls, twins in data['twins'].items():
+        for n in twins:
+            kept[int(n)]['classes'].remove(cls)
 
 
 def classes_md():
@@ -230,7 +292,7 @@ def read_pages(folder):
     return pages
 
 
-def build(lists, pages, order):
+def build(lists, pages, order, not_succession=frozenset()):
     """({number: skill}, notes). A skill: name, names, level, classes,
     spec, and common (True for a skill of every class)."""
     skills = {}
@@ -257,6 +319,8 @@ def build(lists, pages, order):
     ranks = {}  # the ranks of one skill: same name without the rank, same classes
     for n, s in skills.items():
         ranks.setdefault((RANK.sub('', s['name']), tuple(s['classes'])), []).append(n)
+    for n in not_succession & set(skills):
+        awakening.update(ranks[(RANK.sub('', skills[n]['name']), tuple(skills[n]['classes']))])
     while changed:  # a skill that requires an Awakening skill is one too
         changed = False
         for n, needs in pages.items():
@@ -337,6 +401,7 @@ def main():
     p.add_argument('--patch', default='')
     p.add_argument('--candidates', action='store_true')
     p.add_argument('--characters', default='')
+    p.add_argument('--by-name', action='store_true')
     p.add_argument('--no-write', action='store_true')
     args = p.parse_args()
 
@@ -347,7 +412,7 @@ def main():
     if not lists:
         sys.exit('No class list could be read in ' + args.lists)
     pages = read_pages(args.lists)
-    skills, notes = build(lists, pages, order)
+    skills, notes = build(lists, pages, order, awakening_only())
     kept = {n: s for n, s in skills.items() if not s['common']}
     checked = args.checked or max(dates)
 
@@ -376,7 +441,7 @@ def main():
             shown = ', '.join(f'{n} {skills[n]["name"]}' for n in notes[key][:12])
             print(f'  {len(notes[key])} {label}: {shown}{" ..." if len(notes[key]) > 12 else ""}')
 
-    top, base, unmatched = versions(kept, last_ranks())
+    top, base, unmatched = versions(kept, last_ranks(), later_versions())
     print(f'{len(top)} lower ranks; {len(base)} versions with a base; with none, per class '
           f'(Prime or Succession / Absolute):')
     for cls in order:
@@ -386,6 +451,8 @@ def main():
             shown = ', '.join(f'{n} {kept[n]["name"]}' for n in numbers[:6])
             print(f'  {cls}: {prime} / {len(numbers) - prime}: {shown}{" ..." if len(numbers) > 6 else ""}')
 
+    if not args.by_name:
+        correct(kept, top, base)
     if not args.no_write:
         lines = []
         for n in sorted(kept):
@@ -410,7 +477,7 @@ def main():
         body = json.dumps(head, ensure_ascii=False, indent=1)[:-2]
         with open(args.out, 'w', encoding='utf-8', newline='\n') as fh:
             fh.write(body + ',\n "skills": [\n' + ',\n'.join(lines) + '\n ]\n}\n')
-        print('wrote ' + os.path.relpath(args.out, ROOT))
+        print('wrote ' + args.out)
 
     if args.candidates:
         per_class = candidates(skills, specs, pages)

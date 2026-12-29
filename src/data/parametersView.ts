@@ -1,5 +1,5 @@
 // What the Parameters tab of the combo builder shows (app-screens.md,
-// "Parameters"; mocks 98 to 103): from what the user set, the class and the
+// "Parameters"; mocks 98 to 103 and 183 to 185): from what the user set, the class and the
 // combo, to the props of each part. The words are those of the mocks, the
 // values those of the data files. It adds no formula: the figures are
 // `scoreWith`'s. No component.
@@ -15,7 +15,7 @@ import type { MonsterFieldProps, MonsterZone } from '../components/MonsterField/
 import type { StatGroup, StatRow as ShownStat } from '../components/StatRows/StatRows.tsx'
 import { CLASS_PASSIVES, type ClassPassive } from './classPassives.ts'
 import { ADD_ON_SKILLS, scoreWith, type BuilderOptions, type ScoredClass } from './comboFigures.ts'
-import { passivesOf, type ComboInput, type MethodData } from './dpsMethod.ts'
+import type { ComboInput, MethodData } from './dpsMethod.ts'
 import { wholeNumber } from './format.ts'
 import { skillsOfSeq } from './seq.ts'
 import {
@@ -32,13 +32,12 @@ import {
 import {
   ADD_ON_ROWS,
   addOnRows,
-  monsterOf,
+  allTyped,
+  apAndMonster,
+  lowAp,
   statRows,
-  statsOf,
   stepNames,
-  TYPICAL,
   TYPICAL_ZONE,
-  typedNumber,
   zoneOf,
   ZONES,
   type AddOnKind,
@@ -108,16 +107,16 @@ export function monsterValue(parameters: Parameters): MonsterFieldProps['value']
  * | else, also with nothing chosen (the typical zone) | what gets through, and the AP left to the cap |
  */
 export function monsterLine(parameters: Parameters): NonNullable<MonsterFieldProps['line']> {
-  const typed = typedNumber(parameters.typed.ap)
-  if (typed !== undefined && statRows(parameters, { folder: '', classAttackSpeed: 0 }).checkAp) {
+  const low = lowAp(parameters)
+  if (low !== undefined) {
     return {
       what: 'Check your AP.',
-      detail: `${wholeNumber(typed)} looks like the AP shown on your character. Type your total AP against monsters.`,
+      detail: `${wholeNumber(low)} looks like the AP shown on your character. Type your total AP against monsters.`,
       problem: true,
     }
   }
-  const { ap } = statsOf(parameters)
-  const { reduction, cap, over_cap: overCap } = monsterOf(parameters)
+  const { ap, monster } = apAndMonster(parameters)
+  const { reduction, cap, over_cap: overCap } = monster
   if (ap <= reduction) {
     return {
       what: 'Too weak for this monster.',
@@ -151,23 +150,22 @@ export function levelNote(of: 'attack_speed' | 'crit_rate', level: number): stri
 const STAT_LABELS: Readonly<Record<keyof TypedStats, string>> = {
   ap: 'Total AP',
   critRate: 'Critical hit rate',
-  critDamage: 'Critical hit damage',
+  critDamage: 'Critical hit extra damage',
   attackSpeed: 'Attack speed',
-  backDamage: 'Back attack damage',
-  downDamage: 'Down attack damage',
-  airDamage: 'Air attack damage',
-  specialDamage: 'All special attack damage',
+  backDamage: 'Back attack extra damage',
+  downDamage: 'Down attack extra damage',
+  airDamage: 'Air attack extra damage',
   backShare: 'Back attack',
   downShare: 'Down attack',
   airShare: 'Air attack',
 }
 
-/** The groups of "Your stats" (mock 98): no title, "Special attacks", then the shares of hits. */
+/** The groups of "Your stats" (mock 183): no title, "Special attacks", then the shares of hits. */
 const STAT_GROUPS: readonly { title?: string; stats: readonly (keyof TypedStats)[] }[] = [
   { stats: ['ap', 'critRate', 'critDamage', 'attackSpeed'] },
   {
     title: 'Special attacks',
-    stats: ['backDamage', 'downDamage', 'airDamage', 'specialDamage'],
+    stats: ['backDamage', 'downDamage', 'airDamage'],
   },
   {
     title: 'Share of hits that are special attacks',
@@ -175,46 +173,31 @@ const STAT_GROUPS: readonly { title?: string; stats: readonly (keyof TypedStats)
   },
 ]
 
-const WITHOUT_LEVEL = 'Without the level above'
+const STAT_NOTES: Partial<Record<keyof TypedStats, string>> = {
+  ap: 'With your gear and crystals, before consumables',
+  critRate: 'Without the level above',
+  attackSpeed: 'Without the level above',
+}
 
-/** "Without the level above. Your class adds 13%"; the second sentence only when the class adds something. */
-const levelAndClass = (classAdds: number) =>
-  classAdds > 0 ? `${WITHOUT_LEVEL}. Your class adds ${plain(classAdds)}%` : WITHOUT_LEVEL
-
-/**
- * The rows of "Your stats" with "Yours", "Added" and "Used" (mock 98). The
- * class's always-on passives (decision 0060, point 6) are in "Added" and
- * "Used" of attack speed and of critical hit rate, and their note says so.
- */
+/** The rows of "Your stats" with "Yours", "Added" and "Used" (mock 183). */
 export function statGroups(parameters: Parameters, folder: string): StatGroup[] {
-  const { passives, critPassives } = passivesOf(folder)
-  const classSpeed = percentOf(passives ?? 0)
-  const classCrit = percentOf(critPassives ?? 0)
-  const { rows } = statRows(parameters, { folder, classAttackSpeed: passives ?? 0 })
-  const notes: Partial<Record<keyof TypedStats, string>> = {
-    ap: 'With your gear and crystals, before consumables',
-    critRate: levelAndClass(classCrit),
-    attackSpeed: levelAndClass(classSpeed),
-  }
+  const rows = statRows(parameters, folder)
   return STAT_GROUPS.map(({ title, stats }, group) => ({
     title,
     rows: stats.flatMap((stat): ShownStat[] => {
       const row = rows.find((one) => one.stat === stat)
       if (!row) return []
-      // `statRows` has the class's attack speed; its critical rate is added here.
-      const extra = stat === 'critRate' ? classCrit : 0
-      const added = row.added + extra
-      const used = row.used + extra
+      const { empty, added, used } = row
       const isAp = stat === 'ap'
       const number = isAp ? wholeNumber : plain
       return [
         {
           id: stat,
           label: STAT_LABELS[stat],
-          note: notes[stat],
+          note: STAT_NOTES[stat],
           unit: isAp ? undefined : '%',
           typed: parameters.typed[stat],
-          typical: number(TYPICAL[stat]),
+          empty: number(empty),
           // The shares of hits have no "Added".
           added: group === 2 ? undefined : added === 0 ? '0' : `+${number(added)}`,
           used: isAp ? number(used) : `${number(used)}%`,
@@ -232,6 +215,9 @@ const share = (value: number) => `+${plain(percentOf(value))}%`
 /** In the order of the mock's lines: AP first, then what changes a skill's percent. */
 const GIVES_WORDS: readonly (readonly [string, string, (value: number) => string])[] = [
   ['all_ap', 'AP', points],
+  ['melee_ap', 'Melee AP', points],
+  ['ranged_ap', 'Ranged AP', points],
+  ['magic_ap', 'Magic AP', points],
   ['monster_ap', 'AP', points],
   ['monster_dp', 'Monster DP', points],
   ['special_damage', 'All special attack damage', share],
@@ -254,7 +240,7 @@ function givesWords(gives: Gives, inOrderOf?: Gives): string[] {
   return sorted.map(([field, name, text]) => `${name} ${text(gives[field])}`)
 }
 
-/** The levels a consumable gives: "Critical hit level +2, Attack speed level +2". */
+/** The levels a tick gives: "Critical hit level +2, Attack speed level +2". */
 function levelWords(levels: Gives = {}): string[] {
   return [
     ...('crit_rate' in levels ? [`Critical hit level +${levels.crit_rate}`] : []),
@@ -316,6 +302,7 @@ function ruleOf(group: TickGroup, folder: string): string | undefined {
       ? all
       : `${all}. The class buff is up ${classBuff.seconds} s of every ${classBuff.cooldown} s`
   }
+  if (group.note) return group.note
   if (group.rule !== 'one') return undefined
   if (group.id === 'damage-crystals') return 'One pair at a time'
   if (group.id === 'lightstone-set') {
@@ -348,6 +335,13 @@ function addsText(withIt: Figure, without: Figure): string | undefined {
   // Never "-0.0%".
   return `${tenths < 0 ? '-' : '+'}${Math.abs(tenths).toFixed(1)}%`
 }
+
+/** At the end of the row of a tick that a typed stat already has (mock 184). */
+const IN_YOURS = 'In yours'
+
+/** Whether the stats the user typed already have all a tick gives (0084, point 6). */
+const inYours = (parameters: Parameters, tick: Tick) =>
+  tick.inWindow && allTyped(parameters, tick.gives)
 
 /** What each thing adds, as text; a thing with no text shows none. */
 export type Adds = {
@@ -388,7 +382,7 @@ const withRow = (
  *
  * The third row is how mock 98 counts: Exquisite Cron Meal shows what it
  * would add, +7.4%, beside the ticked Simple Cron Meal's +16.5%. Nothing for
- * no combo, and for a combo with no figures (plan 20, default 8).
+ * a tick that is in the stats the user typed (`buffGroups` says so), for no combo, and for a combo with no figures (plan 20, default 8).
  */
 export function comboAdds(parameters: Parameters, of: ScoredClass, combo?: ViewCombo): Adds {
   if (!combo) return NO_ADDS
@@ -405,7 +399,9 @@ export function comboAdds(parameters: Parameters, of: ScoredClass, combo?: ViewC
         : []
     // The same for every unticked tick of the group: worked out once.
     let withoutGroup: Figure | undefined
-    for (const { id } of group.ticks) {
+    for (const tick of group.ticks) {
+      if (inYours(parameters, tick)) continue
+      const { id } = tick
       if (parameters.ticks.includes(id)) {
         ticks[id] = addsText(now, withTicks(setTick(parameters.ticks, id, false)))
       } else if (others(id).length === 0) {
@@ -459,12 +455,13 @@ export function buffGroups(parameters: Parameters, folder: string, adds: Adds): 
         label: tick.name,
         gives: tickGives(tick, group, folder),
         ticked: parameters.ticks.includes(tick.id),
-        adds: adds.ticks[tick.id],
+        // From the parameters as they are: the figures follow a moment later.
+        adds: inYours(parameters, tick) ? IN_YOURS : adds.ticks[tick.id],
       })),
     }))
 }
 
-/** "(10 on)": how many ticks of the class's groups are ticked. */
+/** "(17 on)": how many ticks of the class's groups are ticked. */
 export function ticksOn(parameters: Parameters, folder: string): number {
   return tickGroups(folder)
     .flatMap((group) => group.ticks)
@@ -621,6 +618,7 @@ function passiveGives(passive: ClassPassive): string {
   return GIVES_WORDS.filter(([field]) => field in passive.gives)
     .map(([field, name, text]) => {
       const values = levels.map((level) => text(level.gives[field] ?? 0))
+      if (values.every((one) => one === values[0])) return `${name} ${values[0]}`
       return levels.length > LEVELS_LISTED
         ? `${name} ${values[0]} to ${values[values.length - 1]}, in ${levels.length} levels`
         : `${name} ${values.join(', ')}`
@@ -628,11 +626,15 @@ function passiveGives(passive: ClassPassive): string {
     .join(', ')
 }
 
-/** "Always", or "For 10 s, using certain skills"; one that is not counted says so, and why. */
-function passiveWhen(passive: ClassPassive): string {
+/**
+ * "Always", or "For 10 s, using certain skills"; one that is not counted says
+ * so, and why. An always-on one that is in the stats the user typed says that.
+ */
+function passiveWhen(passive: ClassPassive, parameters: Parameters): string {
   const parts: string[] = []
   if (passive.always) {
-    parts.push('Always')
+    const typed = passive.counted !== false && allTyped(parameters, passive.gives)
+    parts.push(typed ? 'In the number you typed' : 'Always')
   } else {
     const seconds = passive.levels?.map((level) => level.seconds) ?? []
     const lasts = seconds.some((one) => one !== seconds[0])
@@ -648,12 +650,13 @@ function passiveWhen(passive: ClassPassive): string {
   return parts.filter(Boolean).join('. ')
 }
 
-/** Every passive the data has for the class and spec, counted or not. None: an empty list. */
-export function passiveRows(folder: string): PassiveRow[] {
-  return (CLASS_PASSIVES.specs[folder] ?? []).map((passive) => ({
-    id: String(passive.skill),
+/** Every passive the data has for the class and spec, counted or not. */
+export function passiveRows(parameters: Parameters, folder: string): PassiveRow[] {
+  return (CLASS_PASSIVES.specs[folder] ?? []).map((passive, n) => ({
+    // Dosa's Elements: Generate is there twice: only one of the two counts.
+    id: `${passive.skill}:${n}`,
     name: passive.name,
     gives: passiveGives(passive),
-    when: passiveWhen(passive),
+    when: passiveWhen(passive, parameters),
   }))
 }

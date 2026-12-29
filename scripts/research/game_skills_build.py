@@ -8,6 +8,7 @@ spec, docs/research/<class-spec>/game-skills.json, and join nothing themselves
   docs/research/game-files/choices.json          skills of which only one can be learned (game_files_choices.py)
   docs/research/game-files/steps.json            when a skill can be a step, where the files do not say, written by hand
   docs/research/damage/sheet-figures.json        damage that only a class sheet gives, written by hand (decision 0076)
+  docs/research/<class-spec>/skill-tooltips.json for the marks that a passive says the hits of other skills give, and the text of a Succession form
 It keeps only what the app reads, gives the buffs it can name a `gives`, puts
 our values in place of the game's with an entry in `changed`, and leaves an
 ignored skill out of `skills` and out of everything that leads to it. A start
@@ -28,6 +29,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from types import MappingProxyType
 
 RESEARCH = Path(__file__).resolve().parents[2] / 'docs/research'
 GAME = RESEARCH / 'game-files'
@@ -36,6 +38,7 @@ CHOICES = GAME / 'choices.json'
 STEPS = GAME / 'steps.json'
 SHEET = RESEARCH / 'damage/sheet-figures.json'
 NAME = 'game-skills.json'
+TOOLTIPS = 'skill-tooltips.json'
 NOT_DATA = ('choices', 'differences', 'overrides', 'steps')  # .json files of the folder that are not skill data
 REGION = 'NA/EU'
 KINDS = ('set', 'fill', 'ignore')
@@ -49,7 +52,7 @@ NO_FILL = ('Kunoichi',)  # decision 0047, point 7
 WHO = {0: 'Melee', 1: 'Ranged', 2: 'Magic', 3: 'All'}
 TYPES = {
     39: (0, 1, {k: (f'{w} AP', f'{w.lower()}_ap') for k, w in WHO.items()}, 1, '', 1, 1),
-    43: (0, 1, {3: ('All Damage Reduction', 'monster_dp')}, 1, '', 1, -1),
+    43: (0, 1, {2: ('Magic Damage Reduction', 'monster_magic_dp'), 3: ('All Damage Reduction', 'monster_dp')}, 1, '', 1, -1),
     40: (0, 1, {3: ('All Accuracy', 'accuracy')}, 1, '', 1, 1),
     30: (None, 0, {None: ('Critical Hit Rate', 'crit_rate')}, 10000, '%', 1000000, 1),
     10: (None, 0, {None: ('Attack Speed', 'attack_speed')}, 10000, '%', 1000000, 1),
@@ -59,6 +62,13 @@ TYPES = {
                 4: ('Critical Hit Extra Damage', 'crit_damage')}, 10000, '%', 1000000, 1),
 }
 LINE = re.compile(r'^(?:- )?(.*?) ([+-])([\d.,]+)(%?) for (\d+) sec(.*)$')
+# A passive whose text says that the hits of other skills give a mark, and what the mark is (Kunoichi's 4632 Prime: Shadow Brand):
+# "Applies Assassin's Mark effect on target per [Prime: Shadow Stomp], ... hits." and "Assassin's Mark effect: All Damage Reduction ...".
+MARK = re.compile(r'^(?:- )?Applies (.+? effect) on target per (.*\]) hits\b')
+# The same for a kind of skill, with a value for each level of the passive (Deadeye's 8989 The Good, the Bad, the Ugly):
+# "Shotgun skill hits apply All Damage Reduction -5/-15/-25 (per skill level) for 5 sec". The last level counts.
+GROUP_MARK = re.compile(r'^(?:- )?\w+ skill hits apply (.+?) (?:[+-][\d.]+/)+([+-][\d.]+%?) \(per skill level\) (for \d+ sec)$')
+RANK = re.compile(r' [IVX]+$')
 # Tooltip lines that name several values at once.
 SEVERAL = {'Attack/Casting Speed': ('Attack Speed', 'Casting Speed'),
            'Movement and Attack/Casting Speeds': ('Movement Speed', 'Attack Speed', 'Casting Speed'),
@@ -74,6 +84,12 @@ def specs():
         data = json.loads(path.read_text(encoding='utf-8'))
         for spec, skills in data['specs'].items():
             yield f"{data['class'].lower().replace(' ', '-')}-{spec}", path.name, data, spec, skills
+
+
+def lands_more(skill):
+    """Whether every start of the skill lands more attacks than its damage lines have hits."""
+    landed = [sum(h['frame'] <= p['end'] for p in s['pieces'] for h in p.get('hits', [])) for s in skill.get('starts', {}).values()]
+    return bool(landed) and min(landed) > sum(hits for _, hits in skill['damage'])
 
 
 def overrides():
@@ -116,13 +132,52 @@ def said(tooltip):
     return out
 
 
-def buffs_out(buffs, tooltip):
-    """A skill's buffs as game-skills.json has them. `tooltip` None: our own value, named by its type alone."""
+def marks(folder):
+    """{skill name without its rank: the values, as said() has them, of the marks that a passive of the spec says its hits give}.
+    Under None: those of a kind of skill the passive does not list. Under a number: what the text of that skill says."""
+    out = collections.defaultdict(set)
+    for number, skill in json.loads((RESEARCH / folder / TOOLTIPS).read_text(encoding='utf-8'))['skills'].items():
+        lines = skill.get('effects', [])
+        for one in (int(number), *skill.get('ranks', [])):  # the number of its Succession form is one of them
+            out[one] = said(lines)
+        if skill.get('command') != ['Passive']:
+            continue
+        for effect, names in (found.groups() for line in lines if (found := MARK.match(line))):
+            values = said([line.split(': ', 1)[1] for line in lines if line.startswith(f'{effect}: ')])
+            for name in re.findall(r'\[(.+?)\]', names):
+                out[name] |= values
+        out[None] |= said([' '.join(found.groups()) for line in lines if (found := GROUP_MARK.match(line))])
+    return out
+
+
+def has_line(buff, lines):
+    """Whether one of these lines, as said() has them, is of the buff."""
+    named = reading(buff)
+    return bool(named and buff['ms']) and (*named[:3], buff['ms'] / 1000) in lines
+
+
+def mark_lines(skill, given):
+    """The marks that a passive says the hits of the skill give."""
+    return given.get(RANK.sub('', skill['name']), set()) | given.get(None, set())
+
+
+def of_mark(skill, given):
+    """The places of the buffs of the skill that are such a mark: a hit gives the buff, with the value the passive says.
+    And of those that only the text of its Succession form names."""
+    listed = {i for s in skill['starts'].values() for p in s['pieces'] for h in p.get('hits', []) for i in h['buffs']}
+    listed |= {i for s in skill['starts'].values() for p in s.get('held', {}).get('pieces', []) for h in p.get('hits', []) for i in h['buffs']}
+    marked, form = mark_lines(skill, given), given.get(skill['form']['no'], ()) if skill.get('form') else ()
+    return {i for i, b in enumerate(skill['buffs']) if i in listed and has_line(b, marked) or has_line(b, form)}
+
+
+def buffs_out(buffs, tooltip, marked=()):
+    """A skill's buffs as game-skills.json has them. `tooltip` None: our own value, named by its type alone.
+    `marked`: the places of those that the tooltip of a passive names instead."""
     lines, out = said(tooltip or []), []
-    for b in buffs:
+    for i, b in enumerate(buffs):
         row = {'type': b['type'], 'params': b['params'], 'seconds': b['ms'] / 1000, 'group': b['group'], 'level': b['level']}
         named = reading(b)
-        if named and b['ms'] and (tooltip is None or (named[0], named[1], named[2], b['ms'] / 1000) in lines):
+        if named and b['ms'] and (tooltip is None or i in marked or (named[0], named[1], named[2], b['ms'] / 1000) in lines):
             row['gives'] = {named[3]: named[4]}
         out.append(row)
     return out
@@ -185,7 +240,90 @@ def is_middle(name, starts):
         all(p.get(k) == first.get(k) for k in ('start', 'end', 'speed', 'hits')) for other, s in starts.items() if other != name for p in s['pieces'][1:])
 
 
-def skill_out(number, skill, gone, led):
+def as_version(skill):
+    """The skill as the stronger version of it that is always on (`always_up` in steps.json): the damage, the critical hit
+    rate and the text of that one, and its hits as the skill's own, so that they give the skill's buffs. A skill with no such version: as it is."""
+    (version, found), = skill['versions'].items() if len(skill.get('versions', {})) == 1 else ((None, {}),)
+    if 'tooltip' not in found:
+        return skill
+    lines = list(dict.fromkeys(percent for percent, _ in found['damage']))
+
+    def turned(value):
+        if isinstance(value, list):
+            return [turned(v) for v in value]
+        if not isinstance(value, dict):
+            return value
+        if 'frame' in value and 'line' in value:
+            if value.get('version') != int(version):
+                sys.exit(f"{skill['name']}: a hit is not of its stronger version, {version}")
+            return {**{k: v for k, v in value.items() if k not in ('version', 'percent')}, 'line': lines.index(value['percent'][0]) + 1}
+        return {k: turned(v) for k, v in value.items()}
+    return {**{k: v for k, v in skill.items() if k not in ('versions', 'lines')}, 'starts': turned(skill['starts']), 'damage': found['damage'], 'crit': found['crit'],
+            'tooltip': found['tooltip'], 'tooltip_hits': sum(hits for _, hits in found['damage'])}
+
+
+def lent(skill, number, skills, entry):
+    """The skill with what the state gives it (`lends` of an `always_up` entry): a buff of the state's own skill, on every hit
+    of its own, and the line of that skill's tooltip that says so."""
+    given = entry.get('lends', {})
+    if int(number) not in given.get('skills', ()):
+        return skill
+    buff, = (b for b in skills[str(entry['skill'])]['buffs'] if b['type'] == given['type'])
+    place = len(skill['buffs'])
+
+    def marked(value):
+        if isinstance(value, list):
+            return [marked(v) for v in value]
+        if not isinstance(value, dict):
+            return value
+        if 'frame' in value and 'line' in value:
+            return {**value, 'buffs': [*value.get('buffs', []), place]}
+        return {k: v if k in ('passive_hits', 'summons') else marked(v) for k, v in value.items()}
+    return {**skill, **{k: marked(skill[k]) for k in ('starts', 'continues') if k in skill}, 'buffs': [*skill['buffs'], buff], 'tooltip': [*skill['tooltip'], given['line']]}
+
+
+def of_base(skill, number, skills, given):
+    """The skill with the buffs that its hits give from the list of another skill, whose number they carry (`damage_of`,
+    `hits_under`): a flow that uses the attack of its base skill. Only buffs that count: that skill's own text, the text
+    of this one, or a passive names them. The hits then are the skill's own, with the line of the damage they do.
+    With `hits_under` no piece says when an attack lands, so the buff is given with the use: only one that every start's hits give."""
+    bases = [skill['hits_under']] if 'hits_under' in skill else skill.get('damage_of', [])
+    base = skills.get(str(bases[0])) if len(bases) == 1 and str(bases[0]) != number else None
+    if not base:
+        return skill
+    lines = said(base['tooltip']) | said(skill['tooltip']) | mark_lines(base, given)
+    has = {(reading(b), b['ms']) for b in skill['buffs'] if has_line(b, said(skill['tooltip']))}
+    counts = [i for i, b in enumerate(base['buffs']) if has_line(b, lines) and (reading(b), b['ms']) not in has]
+    routes = [r for s in skill['starts'].values() for r in (s, s.get('held')) if r]
+    if 'hits_under' in skill:
+        always = [i for i in counts if all(any(i in h['buffs'] and h['frame'] <= p['end'] for p in r['pieces'] for h in p.get('hits', [])) for r in routes)]
+        if not always:
+            return skill
+        return {**skill, 'buffs': [*skill['buffs'], *(base['buffs'][i] for i in always)], 'said': said(base['tooltip']) | mark_lines(base, given)}
+    theirs = [h for r in routes for p in r['pieces'] for h in p.get('hits', []) if h.get('percent') and h['line'] != 255]
+    used = [i for i in counts if any(i in h['buffs'] for h in theirs)]
+    if not used or any(len(h['percent']) != 1 for h in theirs):
+        return skill
+    own = list(dict.fromkeys(percent for percent, _ in skill['damage']))
+    order = list(dict.fromkeys([*own, *(h['percent'][0] for h in theirs)]))
+    place = {i: len(skill['buffs']) + n for n, i in enumerate(used)}
+
+    def turned(value):
+        if isinstance(value, list):
+            return [turned(v) for v in value]
+        if not isinstance(value, dict):
+            return value
+        if 'frame' in value and 'line' in value:
+            if not value.get('percent') or value['line'] == 255:
+                return value
+            return {**{k: v for k, v in value.items() if k != 'percent'}, 'line': order.index(value['percent'][0]) + 1,
+                    **{k: [place[i] for i in value[k] if i in place] for k in ('buffs', 'pvp') if k in value}}
+        return {k: v if k in ('passive_hits', 'summons') else turned(v) for k, v in value.items()}
+    return {**skill, **{k: turned(skill[k]) for k in ('starts', 'continues') if k in skill}, 'buffs': [*skill['buffs'], *(base['buffs'][i] for i in used)],
+            **({'lines': order} if len(order) > 1 or order != own else {}), 'said': said(base['tooltip']) | mark_lines(base, given)}
+
+
+def skill_out(number, skill, gone, led, given):
     """One skill with the game's values, as game-skills.json has it."""
     out = {k: skill[k] for k in ('name', 'cooldown', 'mp', 'stamina', 'hp', 'damage', 'crit') if k in skill}
     for k in ('part_of', 'lines', 'line_elsewhere', 'damage_without_hits', 'damage_of', 'tooltip_hits', 'quick_slot_only', 'usable_on_cooldown', 'begins'):
@@ -194,7 +332,8 @@ def skill_out(number, skill, gone, led):
     if behind := [n for n in skill.get('behind', []) if str(n) not in gone]:
         out['behind'] = behind
     out['keys'], out['tooltip'] = skill['keys'], skill['tooltip']
-    out['buffs'] = buffs_out(skill['buffs'], skill['tooltip'])
+    from_base = {i for i, b in enumerate(skill['buffs']) if has_line(b, skill.get('said', ()))}
+    out['buffs'] = buffs_out(skill['buffs'], skill['tooltip'], of_mark(skill, given) | from_base)
     for k in ('hits_check', 'hits_under'):
         if k in skill and str(skill[k]) not in gone:
             out[k] = skill[k]
@@ -237,7 +376,7 @@ def add_sheet(skill, figure):
     skill.setdefault('sheet', []).append({'game': game, 'damage': count(), **{k: figure[k] for k in ('what', 'why', 'source')}})
 
 
-def build(folder, data, spec, skills, entries, choices, figures=(), steps=()):
+def build(folder, data, spec, skills, entries, choices, figures=(), steps=(), given=MappingProxyType({})):
     """The text of one game-skills.json."""
     mine = [e for e in entries if e['spec'] == folder]
     ignored = {}
@@ -251,7 +390,10 @@ def build(folder, data, spec, skills, entries, choices, figures=(), steps=()):
     for number, skill in skills.items():
         if number in ignored:
             continue
-        skill, changed = dict(skill), []
+        skill, changed = of_base(dict(as_version(skill)), number, skills, given), []
+        for e in steps:
+            if e['spec'] == folder and e['kind'] == 'always_up':
+                skill = lent(skill, number, skills, e)
         for e in mine:
             if e['kind'] != 'ignore' and str(e['skill']) == number:
                 game = skill[e['field']]
@@ -259,9 +401,9 @@ def build(folder, data, spec, skills, entries, choices, figures=(), steps=()):
                 if e['field'] == 'buffs':
                     game = buffs_out(game, skill['tooltip'])
                 changed.append({'field': e['field'], 'game': game, 'kind': e['kind'], 'why': e['why'], 'source': e['source']})
-        out[number] = skill_out(number, skill, ignored, led)
-        if 'on one enemy' in skill.get('hits_check', '') and any(c['field'] == 'damage' for c in changed):
-            # Our damage is of a skill whose attacks were counted wrong (Descending Current): it counts in full, not by them.
+        out[number] = skill_out(number, skill, ignored, led, given)
+        if any(c['field'] == 'damage' for c in changed) and ('on one enemy' in skill.get('hits_check', '') or lands_more(skill)):
+            # Our damage is of a skill whose attacks were counted wrong (Descending Current, Last Words): it counts in full, not by them.
             out[number]['hits_under'] = int(number)
         if any(c['field'] == 'buffs' for c in changed):
             out[number]['buffs'] = buffs_out(skill['buffs'], None)
@@ -299,6 +441,10 @@ def steps_file():
     return json.loads(STEPS.read_text(encoding='utf-8'))
 
 
+# What an entry of steps.json may have besides.
+OPTIONAL = {'move': {'played_as', 'repeats'}, 'holds': {'variables'}, 'goes_on': {'from', 'repeats'}, 'always_up': {'lends'}}
+
+
 def step_problems():
     """Every problem in steps.json: its shape, and entries about skills the data files do not have."""
     where = 'game-files/steps.json'
@@ -310,12 +456,12 @@ def step_problems():
     known, seen = {folder: skills for folder, _, _, _, skills in specs()}, set()
     for i, e in enumerate(file.get('steps', [])):
         w, kind = f"{where}: entry {i + 1} ({e.get('spec')} {e.get('skill')} {e.get('kind')})", e.get('kind')
-        value = {'move': None, 'again': None, 'never_up': 'buff', 'always_up': 'buff', 'always_full': 'amount', **STEP_KINDS}.get(kind, '')
+        value = {'move': None, 'again': None, 'never_up': 'buff', 'always_up': 'buff', 'holds': 'buff', 'always_full': 'amount', 'own_pieces': 'pieces', 'goes_on': 'to', **STEP_KINDS}.get(kind, '')
         if value == '':
-            out.append(f"{w}: kind must be one of {('move', 'again', 'never_up', 'always_up', 'always_full', *STEP_KINDS)}")
+            out.append(f"{w}: kind must be one of {('move', 'again', 'never_up', 'always_up', 'holds', 'always_full', 'own_pieces', 'goes_on', *STEP_KINDS)}")
             continue
         needs = {'spec', 'skill', 'kind', 'why', 'source', *([value] if value else [])}
-        if needs - set(e) or set(e) - needs - ({'played_as', 'repeats'} if kind == 'move' else set()):
+        if needs - set(e) or set(e) - needs - OPTIONAL.get(kind, set()):
             out.append(f'{w}: a {kind} entry needs {sorted(needs)}')
             continue
         if (e['spec'], e['skill'], kind) in seen:
@@ -324,6 +470,12 @@ def step_problems():
         skills = known.get(e['spec'], {})
         if missing := [n for n in (e['skill'], *e.get('of', []), *([e['repeats']] if 'repeats' in e else [])) if not skills.get(str(n), {}).get('starts')]:
             out.append(f'{w}: no skill with a start in the data file: {missing}')
+        if 'lends' in e:
+            given = e['lends']
+            if set(given) != {'type', 'line', 'skills'} or [n for n in given['skills'] if not skills.get(str(n), {}).get('starts')]:
+                out.append(f'{w}: lends needs type, line and skills with a start in the data file')
+            elif sum(b['type'] == given['type'] for b in skills[str(e['skill'])]['buffs']) != 1 or not any(given['line'] in x for x in skills[str(e['skill'])]['tooltip']):
+                out.append(f'{w}: lends names one buff of the skill, by its type, and what its tooltip says of it')
         if kind == 'begins' and e['begins'] not in ('moving', 'after') or kind == 'not_in' and not set(e['styles']) <= set(STYLES):
             out.append(f'{w}: {value} has a value that is not known')
     return out
@@ -443,7 +595,7 @@ def texts():
     """{folder: the text its game-skills.json must have}."""
     entries, figures, steps = overrides()['overrides'], sheet_figures(), steps_file()['steps']
     choices = json.loads(CHOICES.read_text(encoding='utf-8'))['choices']
-    return {folder: build(folder, data, spec, skills, entries, choices[folder], figures, steps) for folder, _, data, spec, skills in specs()}
+    return {folder: build(folder, data, spec, skills, entries, choices[folder], figures, steps, marks(folder)) for folder, _, data, spec, skills in specs()}
 
 
 def stale():
@@ -461,9 +613,10 @@ def stale():
 def buff_counts():
     """The counts of effects.md, "What a buff type gives": each skill number once."""
     seen, rows, others, clients = set(), collections.defaultdict(collections.Counter), collections.Counter(), set()
-    used = collections.Counter()
-    for _, _, data, _, skills in specs():
+    used, by_mark = collections.Counter(), []
+    for folder, _, data, _, skills in specs():
         clients.add(data['client'])
+        given = marks(folder)
         for number, skill in skills.items():
             if number in seen:
                 continue
@@ -471,6 +624,7 @@ def buff_counts():
             lines = said(skill['tooltip'])
             got = set()
             listed = {i for s in skill['starts'].values() for p in s['pieces'] for h in p.get('hits', []) for i in h['buffs']}
+            by_mark += [number for _ in of_mark(skill, given)]
             for i, b in enumerate(skill['buffs']):
                 named = reading(b)
                 if not named:
@@ -489,7 +643,7 @@ def buff_counts():
                 else:
                     row['no such line'] += 1
             for line in lines:
-                field = next((f for t in TYPES.values() for w, f in t[2].values() if w == line[0] and (line[1] < 0) == (f == 'monster_dp')), None)
+                field = next((f for t in TYPES.values() for w, f in t[2].values() if w == line[0] and (line[1] < 0) == f.endswith('_dp')), None)
                 if field:
                     rows[field]['lines'] += 1
                     rows[field]['lines with their buff'] += line in got
@@ -498,6 +652,7 @@ def buff_counts():
     for field, row in rows.items():
         print(f"| `{field}` | " + ' | '.join(str(row[k]) for k in ('buffs', 'line says the same', 'line with other numbers', 'no such line', 'no length', 'lines', 'lines with their buff')) + ' |')
     print('buffs with gives:', dict(used))
+    print('and by the tooltip of a passive, in "no such line" above:', ', '.join(by_mark))
     print('other types:', ', '.join(f'{t} ({n})' for t, n in sorted(others.items(), key=lambda x: -x[1])))
 
 

@@ -100,7 +100,8 @@ Wukong is the exception to the second row. 25 of his skills have a stronger vers
 in the second skill window (Stretch III, 9521, has Stretch!, 9619) that starts no
 piece of its own. Those attacks have the number of the first skill, a line above its
 percentages, and ask for the version to be usable; the version's tooltip has another
-damage. So their damage is read from the version's tooltip. No other class has this.
+damage. So their damage is read from the version's tooltip. No other class has this. The app counts the
+version always (decision 0085), so the first skill's own damage is in no file it reads.
 
 A "Succession: ..." skill that nothing starts works much the same way: 11 skills hit with
 the Succession skill's damage, under its number or with a line above their own
@@ -128,6 +129,10 @@ action file in that folder; the scripts of 121 were read.
 Another skill can call it: Agent's passive Prime: Hexround Reaper gives such a
 buff during Mozambique Drill, and its summon does the "Split attack" and "Focused
 attack" of that skill's tooltip. Those percentages have no line number.
+
+A skill can also give an order to what is out: an event of type 0x14 with the name `HandleTakeTarget`. Only Flow: Cry of Darkness
+(1801) has one. Each of the 3 blades of Blade of Darkness (3 buffs of type 18 for one character) then plays its piece `ATTACK_BOMB`, 2
+hits. The attacks count at the frame of the order, so a use left before it does nothing. Fits the game (the owner, 2026-12-28).
 
 ## Attacks for one kind of target
 
@@ -249,8 +254,8 @@ still be counted.
 
 ## What a buff type gives
 
-Checked: 2026-12-24. Client 3554. `computed` by
-[`game_skills_build.py`](../../../scripts/research/game_skills_build.py) `--buffs`, over the 2,187
+Checked: 2026-12-29. Client 3561. `computed` by
+[`game_skills_build.py`](../../../scripts/research/game_skills_build.py) `--buffs`, over the 2,174
 skill numbers of the 58 specs, each number once. Nothing here was tested in the game.
 
 **Method.** The files give a buff a type and four numbers, and no name. A type is read as
@@ -261,7 +266,7 @@ and the like count as a line for each value they name. A line "(PvP only)" is le
 | type | numbers | tooltip words | `gives` | value |
 |---|---|---|---|---|
 | 39 | kind, points | Melee AP (kind 0), Ranged AP (1), Magic AP (2), All AP (3) | `melee_ap`, `ranged_ap`, `magic_ap`, `all_ap` | the points, above 0 |
-| 43 | kind, points | All Damage Reduction (kind 3) | `monster_dp` | the points, below 0 |
+| 43 | kind, points | Magic Damage Reduction (kind 2), All Damage Reduction (3) | `monster_magic_dp`, `monster_dp` | the points, below 0 |
 | 40 | kind, points | All Accuracy (kind 3) | `accuracy` | the points, above 0 |
 | 30 | share x 1,000,000 | Critical Hit Rate | `crit_rate` | the share, above 0 |
 | 10 | share x 1,000,000 | Attack Speed | `attack_speed` | the share, above 0 |
@@ -273,14 +278,15 @@ then the tooltip lines with those words, and how many have their buff.
 
 | `gives` | buffs | line says the same | line with other numbers | no such line | lines | lines with their buff |
 |---|---|---|---|---|---|---|
-| `all_ap` | 149 | 108 | 2 | 39 | 114 | 108 |
+| `all_ap` | 146 | 105 | 2 | 39 | 111 | 105 |
 | `melee_ap` | 19 | 19 | 0 | 0 | 19 | 19 |
 | `ranged_ap` | 2 | 2 | 0 | 0 | 2 | 2 |
 | `magic_ap` | 12 | 5 | 0 | 7 | 5 | 5 |
-| `monster_dp` | 223 | 184 | 1 | 38 | 196 | 184 |
+| `monster_dp` | 221 | 182 | 1 | 38 | 194 | 182 |
+| `monster_magic_dp` | 14 | 13 | 0 | 1 | 15 | 13 |
 | `accuracy` | 35 | 33 | 1 | 1 | 33 | 32 |
 | `crit_rate` | 102 | 72 | 1 | 29 | 78 | 72 |
-| `attack_speed` | 80 | 63 | 0 | 17 | 66 | 63 |
+| `attack_speed` | 79 | 63 | 0 | 16 | 66 | 63 |
 | `casting_speed` | 24 | 23 | 0 | 1 | 24 | 23 |
 | `special_damage` | 4 | 4 | 0 | 0 | 4 | 4 |
 | `back_damage` | 4 | 4 | 0 | 0 | 4 | 4 |
@@ -304,11 +310,27 @@ then the tooltip lines with those words, and how many have their buff.
   Critical Hit Rate +30% and +50%.
 
 **What `game-skills.json` gets.** A buff gets `gives` only when its type is in the first
-table, it has a length, and a line of its own skill's tooltip says the same: 549 buffs of
-the 2,187 skill numbers. Every other buff is kept without `gives`.
+table, it has a length, and a line of its own skill's tooltip says the same: 557 buffs of
+the 2,174 skill numbers, and those that another text says, below. Every other buff is kept without `gives`.
 
-**On a hit or on use.** Of those 549 buffs, a hit of the skill lists 164 and no hit lists
-385. Over every line read here and below (one-off count, not kept): 466 of 500 lines that
+**A mark that a passive names** (2026-12-29, client 3561). The tooltip of 4632 Prime: Shadow Brand
+says that the hits of five other skills apply "Assassin's Mark effect", and that it is "All Damage
+Reduction -20 for 5 sec". Those skills (4640, 4650, 4654, 4659, 4662) hold the buff, and their own
+tooltips do not name it: they are 5 of the "no such line" of `monster_dp`. They get `gives` from the
+passive's line. One more passive names a mark, for a kind of skill and not a list: Deadeye's 8989 The Good,
+the Bad, the Ugly, "Shotgun skill hits apply All Damage Reduction -5/-15/-25 (per skill level) for 5 sec".
+Seven skills hold that buff, and a hit gives it: 8922, 8941, 8949, 8961, 8964, 9052 and 9053. They get the
+value of its last level.
+
+**A buff on the list of another skill** (2026-12-29, client 3561). An attack or an event has the number of a skill
+and names places of that skill's list, which need not be the skill used. A flow such as Tamer's 1937 attacks with the
+number of its base skill, 1916, and so gives that one's debuff. For 11 such skills the script copies the
+buff. Where an event on the player or a summon gives it, it is written by hand in
+[`overrides.json`](overrides.json). Every case, and every buff that still has no value, with the reason:
+[`uncounted-buffs.md`](uncounted-buffs.md).
+
+**On a hit or on use.** Of those 557 buffs, a hit of the skill lists 175 and no hit lists
+382. Over every line read here and below (one-off count, not kept): 466 of 500 lines that
 say "on hits" are of a buff a hit lists, and 435 of 444 lines that say "when using the
 skill" of a buff no hit lists. So a buff no hit lists is taken as given when the skill is
 used. The frame it is given at is not in the data.
@@ -321,7 +343,7 @@ says the same, of those with a length):
 | 9 | share x 1,000,000 | Movement Speed | +: 61 of 82; -: 99 of 147 |
 | 41 | kind, points | All Evasion (kind 3), Melee Evasion (0) | +: 60 of 70; -: 51 of 69, 2 of 2 |
 | 2 | points | Max HP | +: 14 of 17 |
-| 43 | kind, points | All Damage Reduction above 0, on the player; Magic Damage Reduction (kind 2) below 0 | 55 of 76; 13 of 14 |
+| 43 | kind, points | All Damage Reduction above 0, on the player | 55 of 76 |
 | 39 | kind, points | All AP below 0, on an enemy | 36 of 66 |
 | 40 | kind, points | All Accuracy below 0; Melee (kind 0) and Ranged (1) Accuracy | 15 of 17; 1 of 2; 2 of 2 |
 | 10, 11 | share x 1,000,000 | Attack Speed and Casting Speed below 0, on an enemy | 44 of 87 each |

@@ -62,7 +62,7 @@ Skills whose largest use in the app is below the sum of their tooltip:
 |---|---|---|---|
 | 6352 Kibelius Training V | 4 912 | 1 228 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 | 6153 Absolute: Kyve Mastery | 16 050 | 2 675 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
-| 6334 Seize | 2 196 | 0 | `our data`: no attack of it is counted: none was read, or none lands without something before it |
+| 6334 Seize | 2 196 | 0 | `mechanic`: a grab. Its damage comes only on a caught enemy, and a monster is never caught (the owner, 2026-12-28; decision 0082) |
 | 6323 Upsurge IV | 51 945 | 31 167 | `variant`: the tooltip lists the damage of different ways to use it; one use has one of them |
 
 ## Second look, 2026-12-27
