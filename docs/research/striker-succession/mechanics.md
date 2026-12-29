@@ -40,10 +40,10 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | kind | `cooldown` |
 | built by, how much | after 11 skills, such as Prime: Hidden Claw and Prime: Roaring Tiger |
 | most, and how long | at once |
-| what it changes | one more attack, and Wolf's Fang can start at once after it |
+| what it changes | 1 to 3 more attacks, and Wolf's Fang can start at once after it |
 | used up or runs out | - |
 | when it does not work | the skill before it is on cooldown |
-| what the app does today | counted where our data has the attack |
+| what the app does | counts all of them since 2026-12-29. Six skills had them in their own tooltip; five go on into them by themselves ([below](#the-attacks-of-discharge-energy)) |
 | source of each value | tooltip of 5330 |
 
 ## Combos
@@ -128,6 +128,49 @@ players, not tested by us.
 **Buffs, 2026-12-29** (`computed`): 5357 sets off Bloody Fang (Critical Hit Rate +30% for 10 s), 2482 gives Attack Speed +20% for 20 s, and 2514 and 2553 the monster DP of their base skills. Combo A does 37 811 %/s, against 34 778 before, and B 50 246, against 43 679. Best of the generator at 10 s: 82 142 %/s, against 71 080 before. The shards are counted since the same day, by the fragments of each hit ([class-mechanics.md](../../../specs/class-mechanics.md)): the best is then 75 915, and A, B and C stay as they were. The best combo of the first count, which held one shard for each skill, does 77 992 now, but at 36% attack speed, below the 37% the generator is asked for. [How it was found](../game-files/uncounted-buffs.md).
 
 Still missing: nothing that keeps it from being built. The factor 1.211 is measured (below).
+
+## The attacks of Discharge Energy
+
+2026-12-29, client 3561. 5357, 5356, 5348, 2557, 5344 and 5359 have the attack in their own tooltip, and our data had it. In five more skills the
+piece goes on by itself into a second one, `..._Power`, and our data left its attacks out. "Files": the action file, by
+[`game_files_class.py`](../../../scripts/research/game_files_class.py) (`adds_by_itself`). The tooltip is that of the skill's "Succession: ..." version.
+
+| skill | goes on at frame | attacks at frame | whose number they carry | % each | tooltip (S04) |
+|---|---|---|---|---|---|
+| 2490 Flow: Savage Fang | 27 | 30, 31, 32 | 5344 Prime: Hidden Claw | 3647 | 5368: "Prime: Hidden Claw's Discharge Energy damage x3" |
+| 2554 Flow: Bombardment | 19 | 27, 28 | 5348 Prime: Crimson Fang | 4346 | 5367: "Crimson Fang's Discharge Energy damage x2" |
+| 2550 Combo: Final Blow | 25 | 30, 31 | 5348 Prime: Crimson Fang | 4346 | 5369: "Crimson Fang's Discharge Energy damage x2" |
+| 3035 Absolute: Ankle Hook | 33 | 35 | 5356 Prime: Adamantine | 6316.5 | 5365: "Prime: Adamantine's Discharge Energy damage x1.5 x1", of 4211% |
+| 3036 Absolute: Martial Deva | 25 | 27 | 5356 Prime: Adamantine | 6316.5 | 5366: the same |
+
+| question | answer | how sure |
+|---|---|---|
+| must a key be pressed? | no: the way asks only for 5330 to be learned | files |
+| can another skill cut the piece before? | no: the way opens before every other one, and those of the new piece open after its last attack | files |
+| does a use on cooldown have them? | each attack asks that the skill whose number it carries can be used, as the skill's own attacks do. The tooltip of 5330 says "Nullified if the skill is on cooldown". The app uses none of the five on cooldown | files, tooltip |
+| do they land in the game? | for 2490, yes: 1 shard a use is 2 + 2 + 3 x 2 = 10 fragments (measured, below) | measured |
+| for the other four | the class sheet (S71) counts 2 for 2554 and 2 for 2550, at 4346%. 3035 and 3036 are `unverified` in the game | sheet |
+
+The factor 1.5 is only in the tooltip: the files name the line, 4211%, and no factor. It is read as every "x1.5" of a borrowed damage is.
+
+**By hand**, 2490: 2 x 3647 + 3 x 3647 = 7294 + 10 941 = 18 235%, against 7294% before. The app says 18 235. The others: 2554 2 x 3259 + 2 x 4346 = 15 210;
+2550 6316 + 2 x 4346 = 15 008; 3035 5266 + 6316.5 = 11 582.5; 3036 3474 + 6316.5 = 9790.5.
+
+| `computed` | before | after |
+|---|---|---|
+| A (has none of the five) | 52 661 %/s | 52 661 |
+| C (2490, and 2554 and 2550 twice) | 56 695 %/s | 70 471 |
+| best of the generator at 10 s | 83 571 %/s | 91 677 |
+
+"Before" is `main` with decision [0089](../../../specs/decisions/0089-one-number-for-a-succession-skill.md), which made these skills usable: until then the
+app listed them by their "Succession: ..." numbers, which have no data. The best combo now has 2490, 2554 twice and 2550 twice.
+
+**Also seen, not changed**
+
+| what | how sure |
+|---|---|
+| "Discharge Energy Critical Hit Rate +100%" of 3035 and 3036: the app gives the added attack the skill's own rate, 0 and 60% | our data has no rate for one attack of `passive_hits` |
+| 2490 in two of its three starts has 2735% for its first two hits, and 3647% in the third. The tooltip of 5344 says "Flow: Savage Fang's damage 3647%" | not settled |
 
 ## Measured by the owner
 

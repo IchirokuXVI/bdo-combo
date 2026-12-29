@@ -17,7 +17,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | hits not explained | 0 |
 | with ways into other skills | 45 |
 | starts | 109 |
-| pairs "start of A into B" with a way in | 2656 |
+| pairs "start of A into B" with a way in | 2662 |
 | of them only with a condition that could not be judged | 202 |
 
 ## Checks
@@ -84,7 +84,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
 | | 1 pieces | time rule | largest: 6.8 of 30 per second | of the party skill or a film: no skill with damage uses them |
 
-Conditions that could not be judged, by the pairs that need them: `not learned(5372)` 100; `sub resource(4,30,0)` 100; `not learned(5330) and sub resource(4,30,0)` 2.
+Conditions that could not be judged, by the pairs that need them: `sub resource(4,30,0)` 102; `not learned(5372)` 100.
 
 Leaps, taken to land on level ground: 2514 Flow: Fatal Smash III, 2515 Flow: Strikethrough, 2518 Flow: Landslide III, 2542 Flow: Nimbus Strike, 2759 Rising Wolf Fang, 3045 Absolute: Rock Smash, 5362 Prime: Skull Crusher.
 
@@ -96,6 +96,8 @@ A "Succession: ..." skill that nothing starts: the skill of the same name does i
 |---|---|---|---|---|
 | 3035 | Absolute: Ankle Hook | 5365 Succession: Ankle Hook | 2633% x1, 2633% x1 | same |
 | 3036 | Absolute: Martial Deva | 5366 Succession: Martial Deva | 1737% x2 | same damage |
+
+5330 Prime: Discharge Energy (no damage line) adds attacks to: Flow: Savage Fang, Combo: Final Blow, Flow: Bombardment, Absolute: Ankle Hook, Absolute: Martial Deva.
 
 ## Left out
 
@@ -117,16 +119,16 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | skill | name | cooldown | damage | hits | frames of each start |
 |---|---|---|---|---|---|
 | 2482 | Flow: Prey Hunt | 6 | 1012% x2 | same | 190, 107 |
-| 2490 | Flow: Savage Fang | 6 | 3647% x2 | same | 384, 386, 388 |
+| 2490 | Flow: Savage Fang | 6 | 3647% x2 | same | 380, 382, 384 |
 | 2514 | Flow: Fatal Smash III | 5 | 2786% x2 | same | 299, 299 |
 | 2515 | Flow: Strikethrough | 6 | 1990% x2 | same | 240 |
 | 2518 | Flow: Landslide III | 5 | 2786% x3 | same | 377, 372 |
 | 2542 | Flow: Nimbus Strike | 12 | 1990% x1 | same | 288, 248 |
 | 2549 | Combo: Venom Fang | 3 | 3158% x2 | same | 307, 218 |
-| 2550 | Combo: Final Blow | 3 | 3158% x2 | same | 391, 388 |
+| 2550 | Combo: Final Blow | 3 | 3158% x2 | same | 382, 380 |
 | 2551 | Combo: Hurricane | 3 | 3259% x2 | other hits than the tooltip's | 53, 205, 223 |
 | 2553 | Flow: Deathstrike | 3 | 3259% x2 | same | 212, 191 |
-| 2554 | Flow: Bombardment | 3 | 3259% x2 | same | 274, 320 |
+| 2554 | Flow: Bombardment | 3 | 3259% x2 | same | 222, 260 |
 | 2557 | Rising Blast Combo | 0 | 3907% x4 | same, on one enemy | 232, 299 |
 | 2759 | Rising Wolf Fang | 10 | 2881% x2, 2881% x2 | same | 314 |
 | 2910 | Perfect Blow | 15 | 2502% x2 | same | 185 |
@@ -135,8 +137,8 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 3031 | Absolute: Fist of True Strength | 5 | 2324% x1 | same | 171 |
 | 3032 | Absolute: Triple Flying Kick | 0 | 1783% x1, 1872% x1 | same, line by line, over all its pieces | 253 |
 | 3034 | Absolute: Mass Destruction | 5 | 1104% x1 | same, with a key held or pressed | 117, 108, 8, 117 |
-| 3035 | Absolute: Ankle Hook | 5 | 2633% x1, 2633% x1, 1809% x2 | same, line by line, over all its pieces | 315, 249 |
-| 3036 | Absolute: Martial Deva | 5 | 1737% x2 | same | 392, 265 |
+| 3035 | Absolute: Ankle Hook | 5 | 2633% x1, 2633% x1, 1809% x2 | same, line by line, over all its pieces | 395, 306 |
+| 3036 | Absolute: Martial Deva | 5 | 1737% x2 | same | 390, 263 |
 | 3037 | Absolute: Taebaek Kick | 3 | 3094% x2, 3094% x2 | same, with a key held or pressed | 222, 142, 222, 269 |
 | 3042 | Absolute: Massive Suppression | 15 | 1405% x3 | same, with a key held or pressed | 142, 140, 179 |
 | 3043 | Absolute: Twisted Collision | 5 | 1990% x2 | same | 247, 8, 301, 235 |
@@ -154,7 +156,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 5348 | Prime: Crimson Fang IV | 4 | 3259% x2, 4346% x1 | same | 278, 483, 278, 483 |
 | 5352 | Prime: Fist Fury IV | 8 | 4620% x1, 4620% x2 | same, line by line, over all its pieces | 341, 343, 361 |
 | 5356 | Prime: Adamantine IV | 4 | 4211% x2, 4211% x1 | same | 360, 355, 317, 312 |
-| 5357 | Prime: Roaring Tiger | 5 | 6313% x2, 7577% x1 | same, with a key held or pressed | 324, 324, 216, 216, 324 |
+| 5357 | Prime: Roaring Tiger | 5 | 6313% x2, 7577% x1 | same, with a key held or pressed | 324, 324, 216, 324, 216 |
 | 5358 | Prime: Wolf's Fang | 8 | 4213% x2, 5898% x2 | same, line by line | 342, 342, 119, 124, 358 |
 | 5359 | Prime: Rage Hammer | 8 | 5882% x2, 7059% x2 | same | 254, 231, 317 |
 | 5360 | Prime: Wolf's Hunger | 8 | 1687% x2, 1687% x2 | same, with a key held or pressed | 361, 322 |

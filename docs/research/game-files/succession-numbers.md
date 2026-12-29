@@ -221,10 +221,11 @@ default Parameters.
   scores the same with the new list (`score`): 94,083 and 107,184.
 - The eight Awakening specs that change were run too: each best stays the same.
 - Corsair, Maegu, Sage and Wizard were not run: no usable skill is added.
-- Striker with the attacks of Prime: Discharge Energy (commit `47e06ef`, not merged on 2026-12-29): 95,818 %/s. With the factors of the next part as
+- Striker with the attacks of Prime: Discharge Energy (commit `47e06ef`, not merged then): 95,818 %/s. With the factors of the next part as
   well: 91,677. Both with the trial table; the 87,676 written with that commit offered only five of the seven skills.
 - As built, with the factors of the next part and Nova's four skills gone, on `main` at `61b5692`: Striker 83,571, Mystic 88,237 (with the shards of
   that `main`), Nova 91,347, Valkyrie 89,984, Dark Knight 83,181, Witch 91,678.
+- With the attacks of Prime: Discharge Energy, built the same day after this: Striker 91,677, as in the trial.
 
 ## Flow: Bombardment does 3259% a hit in Succession
 
@@ -250,8 +251,8 @@ the Succession version's (`FACTOR_OF` of `game_files_class.py`). Three skills ch
 
 2551 and 2684 rest on the game's table alone.
 
-Only the factor is taken. The Succession version of some skills also names more attacks, which are not in this change: those of Prime: Discharge
-Energy (Striker), and a second attack of x2 for Valkyrie's 1483 Ultimate: Severing Light, of which we count only the first.
+Only the factor is taken. The Succession version of some skills also names more attacks. Those of Prime: Discharge
+Energy (Striker) are in our data since the same day ([how](../striker-succession/mechanics.md#the-attacks-of-discharge-energy)). Not in it: a second attack of x2 for Valkyrie's 1483 Ultimate: Severing Light, of which we count only the first.
 
 ## Still open
 

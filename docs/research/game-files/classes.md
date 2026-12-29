@@ -101,7 +101,7 @@ built last that skill is the class's own Abyssal Legacy skill, such as Morning F
 | `not_with` | skills that cannot be learned beside this one: a choice between two Primes, the cores, Seraph's Sacramentum and Purgatum |
 | `form` | what a skill becomes in Succession, below: its damage, the pieces and cuts that lead to the new attacks, and the check of its hits |
 | `removed` of the file | Succession versions no longer in the game, below, with what their old record says |
-| `passive_hits` of a piece, `passives` of the file | attacks a passive of Succession adds to this skill: the frame, the passive and the percentage; `calls`: the hit starts something that attacks or gives a buff; `needs`: a condition that could not be judged. They are not in `hits` |
+| `passive_hits` of a piece, `passives` of the file | attacks a passive of Succession adds to this skill: the frame, the passive and the percentage. They are in a piece of the skill, or in one it goes on into by itself, with no key, once the passive is learned (`adds_by_itself`: Striker's Prime: Discharge Energy, after five skills); `calls`: the hit starts something that attacks or gives a buff; `needs`: a condition that could not be judged. They are not in `hits` |
 | `hits_under` | the other skill whose number, and so whose damage, all attacks of this one carry in the files |
 
 | hits check | meaning |
