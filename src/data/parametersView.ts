@@ -13,9 +13,9 @@ import type {
 import type { BuffTickGroup } from '../components/BuffTicks/BuffTicks.tsx'
 import type { MonsterFieldProps, MonsterZone } from '../components/MonsterField/MonsterField.tsx'
 import type { StatGroup, StatRow as ShownStat } from '../components/StatRows/StatRows.tsx'
-import { CLASS_PASSIVES, type ClassPassive } from './classPassives.ts'
+import { CLASS_PASSIVES, countedPassives, type ClassPassive } from './classPassives.ts'
 import { ADD_ON_SKILLS, scoreWith, type BuilderOptions, type ScoredClass } from './comboFigures.ts'
-import { passivesOf, type ComboInput, type MethodData } from './dpsMethod.ts'
+import type { ComboInput, MethodData } from './dpsMethod.ts'
 import { wholeNumber } from './format.ts'
 import { skillsOfSeq } from './seq.ts'
 import {
@@ -32,13 +32,12 @@ import {
 import {
   ADD_ON_ROWS,
   addOnRows,
-  monsterOf,
+  apAndMonster,
+  lowAp,
   statRows,
-  statsOf,
   stepNames,
   TYPICAL,
   TYPICAL_ZONE,
-  typedNumber,
   zoneOf,
   ZONES,
   type AddOnKind,
@@ -108,16 +107,16 @@ export function monsterValue(parameters: Parameters): MonsterFieldProps['value']
  * | else, also with nothing chosen (the typical zone) | what gets through, and the AP left to the cap |
  */
 export function monsterLine(parameters: Parameters): NonNullable<MonsterFieldProps['line']> {
-  const typed = typedNumber(parameters.typed.ap)
-  if (typed !== undefined && statRows(parameters, { folder: '', classAttackSpeed: 0 }).checkAp) {
+  const low = lowAp(parameters)
+  if (low !== undefined) {
     return {
       what: 'Check your AP.',
-      detail: `${wholeNumber(typed)} looks like the AP shown on your character. Type your total AP against monsters.`,
+      detail: `${wholeNumber(low)} looks like the AP shown on your character. Type your total AP against monsters.`,
       problem: true,
     }
   }
-  const { ap } = statsOf(parameters)
-  const { reduction, cap, over_cap: overCap } = monsterOf(parameters)
+  const { ap, monster } = apAndMonster(parameters)
+  const { reduction, cap, over_cap: overCap } = monster
   if (ap <= reduction) {
     return {
       what: 'Too weak for this monster.',
@@ -187,10 +186,10 @@ const levelAndClass = (classAdds: number) =>
  * "Used" of attack speed and of critical hit rate, and their note says so.
  */
 export function statGroups(parameters: Parameters, folder: string): StatGroup[] {
-  const { passives, critPassives } = passivesOf(folder)
-  const classSpeed = percentOf(passives ?? 0)
-  const classCrit = percentOf(critPassives ?? 0)
-  const { rows } = statRows(parameters, { folder, classAttackSpeed: passives ?? 0 })
+  const { attack_speed: speed = 0, crit_rate: crit = 0 } = countedPassives(folder).always
+  const classSpeed = percentOf(speed)
+  const classCrit = percentOf(crit)
+  const { rows } = statRows(parameters, { folder, classAttackSpeed: speed })
   const notes: Partial<Record<keyof TypedStats, string>> = {
     ap: 'With your gear and crystals, before consumables',
     critRate: levelAndClass(classCrit),

@@ -17,7 +17,7 @@ The parameters (decisions 0058 and 0059). With none of these flags the stats
 are the fixed ones above and every figure is as before:
 
     ... --parameters      the default stats of 0058, point 7, with the add-on attack speed +10% always on
-    ... --stats '{"ap": 2110, "monster": {"reduction": 1900}}'   the user's stats, as shares; a key left out has its default
+    ... --stats '{"ap": 2110, "monster": {"reduction": 1900}}'   the user's stats, as shares, with the class's passives and all special attack damage in them; a key left out has its default
     ... --addon 1662:attack_speed,crit_rate   add-ons of a skill, by its number in addon-skills.json; may be repeated
     ... --alwayson attack_speed,crit_rate     add-ons that are up for the whole combo
     ... --used 50         the attack speed of "Used", a whole percent, in place of level, passives, toggles and always-on
@@ -39,7 +39,6 @@ SPEC = 'ninja-succession'
 CRIT_DAMAGE, CRIT_RATE = 2.795, 0.63
 BACK_SHARE, BACK_OWN = 0.75, 0.1
 LEVEL, PASSIVES, MEASURED = 0.20, 0.20, 0.55  # attack speed: level 5; passives, Vell's Heart, crystals; the speed of our times
-CLASS_PASSIVES = 0.13  # with stats: Shining Blade 10% and Shadow of Darkness 3% (dps-method.md, "Assumptions"); level and ticks are in the stats
 DATA = D.skill_data(SPEC)
 SKILLS, EFFECTS = DATA['skills'], DATA['effects']
 PARTS = {c: s['of'] for c, s in D.skills(SPEC).items() if 'of' in s}
@@ -51,8 +50,10 @@ ADDONS = {k: a for a in PARAMETERS['addons'] for k in a['gives'] if k != 'castin
 ADDON_SKILLS = json.loads((RESEARCH / 'damage/addon-skills.json').read_text(encoding='utf-8'))['classes'][SPEC]
 EPS = 1e-9
 DEFAULT_STATS = {  # decision 0058, point 7, the column "Used"; used with alwayson=['attack_speed']: "Used" 50%
-    'ap': 2220, 'crit_rate': 0.63, 'crit_damage': 2.605, 'special_damage': 0.19, 'attack_speed': 0.27,
-    'back_damage': 0.08, 'down_damage': 0, 'air_damage': 0, 'back_share': 0.75, 'down_share': 0, 'air_share': 0,
+    # The class's always-on passives are in them (attack speed: Shining Blade 10%, Shadow of Darkness 3%), and all
+    # special attack damage (19%) is in critical, back, down and air damage, as in the game's stats window (decision 0084, point 7).
+    'ap': 2220, 'crit_rate': 0.63, 'crit_damage': 2.795, 'attack_speed': 0.40,
+    'back_damage': 0.27, 'down_damage': 0.19, 'air_damage': 0.19, 'back_share': 0.75, 'down_share': 0, 'air_share': 0,
     'monster': next({k: z[k] for k in ('reduction', 'cap', 'over_cap')} for z in PARAMETERS['zones'] if z['name'] == 'Hermesia Castle'),
 }
 
@@ -125,9 +126,9 @@ def net(total, monster, shred=0):
 
 def special(st, back=0, down=0, air=0):
     """Back, down and air attacks with these buffs (decision 0053, point 1: multipliers 1.5, 1.5, 2.0)."""
-    return (1 + st['back_share'] * (0.5 + st['back_damage'] + st['special_damage'] + back)
-            + st['down_share'] * (0.5 + st['down_damage'] + st['special_damage'] + down)
-            + st['air_share'] * (1.0 + st['air_damage'] + st['special_damage'] + air))
+    return (1 + st['back_share'] * (0.5 + st['back_damage'] + back)
+            + st['down_share'] * (0.5 + st['down_damage'] + down)
+            + st['air_share'] * (1.0 + st['air_damage'] + air))
 
 
 def too_weak(o):
@@ -146,7 +147,7 @@ def damage(code, up, o):
     base = sum(p * n for p, n in s['hits'])
     st = o.stats
     if st is not None:
-        crit_damage = st['crit_damage'] + st['special_damage']
+        crit_damage = st['crit_damage']
         if o.nobuffs:
             return base * (1 + (crit_damage - 1) * min(1, s['crit_bonus'] + st['crit_rate']))
         p = min(1, s['crit_bonus'] + st['crit_rate'] + given(up, o, 'crit_rate'))
@@ -174,7 +175,7 @@ def speed(up, o):
         return round(o.used / 100 + skill_speed(up, o) + (0 if 'attack_speed' in o.alwayson else addon(up, 'attack_speed')), 9)
     if o.stats is None:
         return LEVEL + PASSIVES + given(up, o, 'attack_speed')
-    return round(o.stats['attack_speed'] + CLASS_PASSIVES + given(up, o, 'attack_speed'), 9)
+    return round(o.stats['attack_speed'] + given(up, o, 'attack_speed'), 9)
 
 
 def used_speed(o):

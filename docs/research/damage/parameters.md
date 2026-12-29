@@ -70,7 +70,8 @@ add-ons on Garmoth's planner.
 
 ## A character explained
 
-Added 2026-12-28, from S273: the owner's Agent, level 62. **Not in `parameters.json` yet.**
+Added 2026-12-28, from S273: the owner's Agent, level 62. The gear and the reforge stones
+are the `gear` of `parameters.json`.
 With a Simple Cron Meal, no crystals; then with crystals and a draught as well.
 
 | Stat | Window, first | Made of | Window, second | More, from |
@@ -109,7 +110,16 @@ What most players have, by the owner (2026-12-28, not counted): three Sovereign
 weapons, "Fiery", rings with the cup (Sunstarved), three stones of critical hit
 damage and three of back attack damage. Half or fewer have three of critical hit rate.
 
-Not known: whether a lower enhancement level or another class's weapon gives the same.
+**Other levels and classes** (S275, a written guide with no stated source, read
+2026-12-29):
+
+| Piece | What it says |
+|---|---|
+| Main weapon | critical hit extra damage +2% and speed +3 at every level from 0 to X. Its table calls the speed casting speed, so it is that of another kind of class than Agent |
+| Sub-weapon, awakening weapon | tables with no special attack or critical damage column, at any level: they neither confirm nor deny the +10% and the +3% |
+
+Not known: whether the sub-weapon gives +10% on another class or at a lower level.
+BDO Codex and Garmoth gave no item page that says it.
 
 ## Levels (S65)
 

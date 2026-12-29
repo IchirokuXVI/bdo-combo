@@ -418,13 +418,19 @@ def parameters_problems():
         k = known.get(z['name'])
         if k and any(k[x] != z[x] for x in ('reduction', 'cap', 'over_cap')):
             out.append(f"{at}: {z['name']}: other numbers than in damage/zones.json")
-    for what, rows in (('items', f['items']), ('zones', f['zones']), ('lightstone_sets', f['lightstone_sets'])):
+    for what, rows in (('items', f['items']), ('zones', f['zones']), ('lightstone_sets', f['lightstone_sets']), ('gear', f['gear'])):
         names = [r['name'] for r in rows]
         if len(set(names)) != len(names):
             out.append(f'{at}: two {what} have one name')
     for i in f['items'] + f['lightstone_sets']:
         gives = {k: v for k, v in i['gives'].items() if k not in ('monster_ap', 'displayed_ap')}
         out += gives_problems(f"{at}: {i['name']}", gives) if gives else []
+    for g in f['gear']:
+        out += gives_problems(f"{at}: {g['name']}", g['gives'])
+        if g['group'] not in ('weapon', 'ring', 'reforge stone') or not g.get('source'):
+            out.append(f"{at}: {g['name']}: needs a source, and group weapon, ring or reforge stone")
+        if g['count'] not in (1, 2, 3) or not set(g.get('levels', {})) <= {'attack_speed', 'casting_speed', 'crit_rate'}:
+            out.append(f"{at}: {g['name']}: count is from 1 to 3, and levels are of attack speed, casting speed or critical rate")
     for a in f['addons']:
         out += gives_problems(f'{at}: add-on', a['gives'])
         if len(a['seconds']) != 3 or a['seconds'] != sorted(a['seconds']):

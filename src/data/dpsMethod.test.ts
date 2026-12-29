@@ -214,18 +214,18 @@ describe('the DPS method', () => {
 // add-ons and attack speed in place of the constants.
 describe('the DPS method with the stats of Parameters', () => {
   // Decision 0058, point 7, "Used": AP 2220, critical rate 63%, critical
-  // damage 260.5% + 19% special, back 8%, 75% back hits, Hermesia (reduction
-  // 1975, cap 2250). Attack speed: 20% level + 7% ticks here, 13% from the
-  // class and 10% from the add-on that is always on, 50% in all.
+  // damage 279.5%, back 27%, down and air 19%, each with the 19% of all
+  // special attack damage in it, 75% back hits, Hermesia (reduction 1975, cap
+  // 2250). Attack speed: 13% class, 20% level and 7% ticks here, and 10% from
+  // the add-on that is always on, 50% in all.
   const stats: Stats = {
     ap: 2220,
     critRate: 0.63,
-    critDamage: 2.605,
-    specialDamage: 0.19,
-    attackSpeed: 0.27,
-    backDamage: 0.08,
-    downDamage: 0,
-    airDamage: 0,
+    critDamage: 2.795,
+    attackSpeed: 0.4,
+    backDamage: 0.27,
+    downDamage: 0.19,
+    airDamage: 0.19,
     backShare: 0.75,
     downShare: 0,
     airShare: 0,
@@ -243,7 +243,7 @@ describe('the DPS method with the stats of Parameters', () => {
   test('C1 works up to an attack speed of 43%, and not at 44%', () => {
     // "Parameters", worked examples: C1 works up to 43%; at 44% Shuriken
     // Malice in step 20 comes 0.003 s too early. The typical user has 50%:
-    // 0.13 + 0.2 + 0.17 must count as 50, not as a little more.
+    // 0.4 + 0.1 must count as 50, not as a little more.
     expect(usedAttackSpeed(data, typical)).toBe(50)
     const highest = scoreCombo(combo('C1'), data, { ...typical, usedAttackSpeed: 43 })
     expect(highest.break).toBeUndefined()

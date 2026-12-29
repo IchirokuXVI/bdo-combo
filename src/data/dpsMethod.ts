@@ -136,19 +136,10 @@ export type MethodSource = {
    */
   attackSpeed: number
   /**
-   * The class's always-on passives of attack and casting speed, apart from
-   * the level and the ticks: 0.13 is 13% (decision 0060, point 6). Added to
-   * the attack speed of `stats`.
+   * The class's always-on passives of critical rate: 0.2 is +20%. Added to
+   * the critical rate when no `stats` are given: `stats` have them in.
    */
-  passives: number
-  /** The class's always-on passives of critical rate: 0.2 is +20%. Added to the critical rate, typed or not. */
   critPassives: number
-  /**
-   * Whatever else the class's always-on passives give, as the player's own:
-   * `crit_damage`, `back_damage`, `down_damage`, `air_damage`,
-   * `special_damage`. Nothing in the data today.
-   */
-  ownPassives: Gives
   /**
    * The class's passives that its skills set off for a time (decision 0060,
    * points 7 and 8). They count as buffs of those skills and are in no list
@@ -554,16 +545,17 @@ export function timingsByDefault(source: string): boolean {
 }
 
 /**
- * What the method takes of the passives of a class and spec, for a source
- * (decision 0060, point 6): the always-on ones by what they add to, and
- * those for a time. None for no folder, and for one the data does not have.
+ * What the method takes of the passives of a class and spec, for a source:
+ * those for a time, and the always-on ones of critical rate (decision 0060,
+ * point 6). The other always-on ones count only in `Stats`: the constants
+ * of a score with no stats are totals already. None for no folder, and for
+ * one the data does not have.
  */
 export function passivesOf(
   folder: string | undefined,
-): Pick<MethodSource, 'passives' | 'critPassives' | 'ownPassives' | 'timedPassives'> {
+): Pick<MethodSource, 'critPassives' | 'timedPassives'> {
   const { always, timed } = countedPassives(folder)
-  const { attack_speed: passives = 0, crit_rate: critPassives = 0, ...ownPassives } = always
-  return { passives, critPassives, ownPassives, timedPassives: timed }
+  return { critPassives: always.crit_rate ?? 0, timedPassives: timed }
 }
 
 /** `base`: the sum of `tooltip percent × hit count`. */
@@ -815,15 +807,13 @@ const togglesOf = (data: MethodData, options: MethodOptions): Gives[] =>
 
 /**
  * The attack speed of "Used" for these options, a whole percent: the stats'
- * (level and ticks), the class's always-on passives, Black Spirit's Rage and the class
+ * (the class's always-on passives, level and ticks), Black Spirit's Rage and the class
  * buff when on, and an always-on attack speed add-on. What the combo's
  * skills give is not in it (0058, points 12 and 14).
  */
 export function usedAttackSpeed(data: MethodData, options: MethodOptions = {}): number {
   if (options.usedAttackSpeed !== undefined) return options.usedAttackSpeed
-  const own = options.stats
-    ? options.stats.attackSpeed + data.source.passives
-    : data.source.attackSpeed
+  const own = options.stats?.attackSpeed ?? data.source.attackSpeed
   const toggles = togglesOf(data, options).reduce((sum, gives) => sum + (gives.attack_speed ?? 0), 0)
   const addOn = options.alwaysOnAddOns?.find(({ kind }) => kind === 'attack_speed')
   return Math.round((own + toggles + (addOn?.gives.attack_speed ?? 0)) * 100)
@@ -964,16 +954,10 @@ export function rulesOf(
   const stats = options.stats
   const { source } = data
   const states = source.states(options.classBuff ?? false)
-  // 0060, point 6: the class's always-on passives add to the critical rate,
-  // typed or not; what else they give counts as the player's own.
-  const own = (key: string) => source.ownPassives[key] ?? 0
-  const critRate =
-    (stats ? stats.critRate : (options.critRate ?? CRIT_RATE)) + source.critPassives
-  // 0053, point 1: all special attack damage goes into critical damage too.
-  const critDamage =
-    (stats ? stats.critDamage + stats.specialDamage : CRIT_DAMAGE) +
-    own('crit_damage') +
-    own('special_damage')
+  // 0060, point 6: the class's always-on passives are the player's own. The
+  // stats have them in, and all special attack damage in the critical damage.
+  const critRate = stats ? stats.critRate : (options.critRate ?? CRIT_RATE) + source.critPassives
+  const critDamage = stats ? stats.critDamage : CRIT_DAMAGE
 
   // With no stats: the player of decision 0053, point 4.
   const player = stats ? undefined : playerOf(data.zones, options)
@@ -1056,28 +1040,25 @@ export function rulesOf(
         options.usedAttackSpeed / 100 + speedOfSkills(up) + ofAddOns(up, 'attack_speed', true),
       )
     }
-    const own = stats ? stats.attackSpeed + source.passives : source.attackSpeed
+    const own = stats ? stats.attackSpeed : source.attackSpeed
     const ofToggles = toggles.reduce((sum, toggle) => sum + (toggle.attack_speed ?? 0), 0)
     return exact(own + ofToggles + speedOfSkills(up) + ofAddOns(up, 'attack_speed'))
   }
   /**
    * `special` of 0053, point 1, with the buffs that are up, or with none:
    * back and down attacks do 1.5 times, air attacks 2 times, plus the own
-   * bonus, all special attack damage and the buffs. A buff of all special
+   * bonus and the buffs. A buff of all special
    * attack damage is in each of the three (0070, point 2).
    */
   const special = (up?: ReadonlySet<string>) => {
     const every = up ? given(up, 'special_damage') : 0
     const buff = (key: string) => (up ? given(up, key) + every : 0)
-    // 0060, point 6: an always-on passive of special attack damage is the player's own.
-    const all = own('special_damage')
-    if (!stats) return 1 + BACK_SHARE * (0.5 + BACK_OWN + own('back_damage') + all + buff('back_damage'))
-    const more = stats.specialDamage + all
+    if (!stats) return 1 + BACK_SHARE * (0.5 + BACK_OWN + buff('back_damage'))
     return (
       1 +
-      stats.backShare * (0.5 + stats.backDamage + own('back_damage') + more + buff('back_damage')) +
-      stats.downShare * (0.5 + stats.downDamage + own('down_damage') + more + buff('down_damage')) +
-      stats.airShare * (1 + stats.airDamage + own('air_damage') + more + buff('air_damage'))
+      stats.backShare * (0.5 + stats.backDamage + buff('back_damage')) +
+      stats.downShare * (0.5 + stats.downDamage + buff('down_damage')) +
+      stats.airShare * (1 + stats.airDamage + buff('air_damage'))
     )
   }
   const toSeconds = (use: Use, speed: number) => use.frames(speed) / FRAME_RATE
