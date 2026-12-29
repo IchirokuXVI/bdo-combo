@@ -12,12 +12,12 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | field | value |
 |---|---|
 | kind | `state` |
-| built by, how much | certain skill hits |
+| built by, how much | each hit gives 1 to 6 fragments, by the game's files ([`game_files_shards.py`](../../../scripts/research/game_files_shards.py)); the amounts are in [class-mechanics.md](../../../specs/class-mechanics.md) |
 | most, and how long | 3 shards; the counter is 10 for a shard |
 | what it changes | with 3, 5357 Prime: Roaring Tiger does 1.211 times as much, all 3 hits (measured, below) and 2481 Crouching Wolf turns into Prey Hunt |
-| used up or runs out | 1 by Roaring Tiger |
+| used up or runs out | 1 by Roaring Tiger, Savage Fang, Sweeping Kick and the charged Taebaek Kick; 3 by Prey Hunt |
 | when it does not work | fewer than 3 |
-| what the app does today | the plain skill is counted |
+| what the app does | counts them since 2026-12-29 |
 | source of each value | tooltips of 2424, 5357, 2482; `sub resource(4,30,0)` in the ways in |
 
 ### Prey Hunt
@@ -125,7 +125,7 @@ players, not tested by us.
 
 **In the app**: right since 2026-12-28: Roaring Tiger has its shards, x1.211 on all 3 hits, and 4042 its version of Prey Hunt. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
 
-**Buffs, 2026-12-29** (`computed`): 5357 sets off Bloody Fang (Critical Hit Rate +30% for 10 s), 2482 gives Attack Speed +20% for 20 s, and 2514 and 2553 the monster DP of their base skills. Combo A does 37 811 %/s, against 34 778 before, and B 50 246, against 43 679. Best of the generator at 10 s: 82 142 %/s, against 71 080 before. The shards are counted since the same day, with an assumed fill of one for each skill that hits ([class-mechanics.md](../../../specs/class-mechanics.md)): the best is then 82 129, and A, B and C stay as they were. [How it was found](../game-files/uncounted-buffs.md).
+**Buffs, 2026-12-29** (`computed`): 5357 sets off Bloody Fang (Critical Hit Rate +30% for 10 s), 2482 gives Attack Speed +20% for 20 s, and 2514 and 2553 the monster DP of their base skills. Combo A does 37 811 %/s, against 34 778 before, and B 50 246, against 43 679. Best of the generator at 10 s: 82 142 %/s, against 71 080 before. The shards are counted since the same day, by the fragments of each hit ([class-mechanics.md](../../../specs/class-mechanics.md)): the best is then 75 915, and A, B and C stay as they were. The best combo of the first count, which held one shard for each skill, does 77 992 now, but at 36% attack speed, below the 37% the generator is asked for. [How it was found](../game-files/uncounted-buffs.md).
 
 Still missing: nothing that keeps it from being built. The factor 1.211 is measured (below).
 
@@ -142,9 +142,28 @@ Still missing: nothing that keeps it from being built. The factor 1.211 is measu
 
 4043 Explosive Jolt: 3 equal hits of 2606%, its tooltip is wrong ([corrections.md](../game-files/corrections.md)).
 
+### Martial Spirit Shards
+
+2026-12-29, on one scarecrow, off cooldown, from 0 shards. The game shows only whole shards.
+
+| what | shards after each use | fragments of a use, by the files |
+|---|---|---|
+| 5356 Prime: Adamantine | 0, 1, 1, 2, 3 | 6 |
+| 5348 Prime: Crimson Fang | 0, 1, 2, 3 | 9 |
+| 5352 Prime: Fist Fury, tapped | 0, 1, 1, 2, 3 | 6 |
+| the same, held | 3 | 30 |
+| 5341 Prime: Somersault | 1, 3 | 15, with the rest of 2557 |
+| 5356, 5341, 5356, 5356 | 0, 2, 2, 3 | 6, 15, 6, 6 |
+| 5372 Heart and Soul | 0, 1, 2, 3 | 9 |
+| 2490 Flow: Savage Fang | 1 each time; with 3 it takes one and gives one back | 10 |
+| 5338, 5344, 5358, 5359, 5360 | none | 0 |
+| 3045 Absolute: Rock Smash with 3 | 3: it takes none, though its tooltip says 1 | takes none on the way we read |
+
+More targets fill no faster. 5356 on cooldown gives less (2 hits, 4 by the files).
+
 ## Open questions
 
-- Which skills fill the Martial Spirit Shards, and how many each: from 0 shards on a scarecrow, use one skill at a time and read the gauge.
+
 For the game (a test by the owner):
 
 - Striker Succession: can Prey Hunt be kept on all the time in a normal rotation?

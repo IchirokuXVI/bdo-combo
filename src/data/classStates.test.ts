@@ -169,9 +169,19 @@ describe('the shards of Striker', () => {
       step: 2,
       kind: 'empty',
       skill: '2482',
-      state: 'Martial Spirit Shard',
-      needed: 3,
+      state: 'Martial Spirit fragment',
+      needed: 30,
     })
+  })
+
+  it('fill by the fragments of each hit: 5 uses of Adamantine for all 3, as the owner counted', () => {
+    const uses = (times: number) => `2482${' ~5356'.repeat(times)} ~2482`
+    expect(scoreStriker(uses(4)).break).toMatchObject({ skill: '2482', kind: 'empty' })
+    expect(scoreStriker(uses(5)).break).toBeUndefined()
+  })
+
+  it('are 3 again after Savage Fang, which takes one and gives one back', () => {
+    expect(scoreStriker('~2490 ~2482').break).toBeUndefined()
   })
 })
 

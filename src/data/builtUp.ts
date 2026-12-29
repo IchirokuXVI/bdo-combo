@@ -454,11 +454,20 @@ function whyText(mechanics: ClassMechanics, missing: readonly Missing[], nameOf:
   const [{ state, need, have, up }] = missing
   if (up) return `${state.when_up ?? `${state.name} is up`}.`
   if (state.units && state.start) {
-    // It starts full: the one that gives the most is the way back.
-    const most = [...(mechanics.gives ?? [])]
+    // It starts full: the one that gives the most, and takes none, is the way back.
+    const takers = new Set((mechanics.versions ?? []).filter(({ takes }) => takes?.[state.id]).map(({ skill }) => skill))
+    const [most] = (mechanics.gives ?? [])
       .filter((one) => one.state === state.id)
-      .sort((a, b) => (b.amount ?? 1) - (a.amount ?? 1))[0]
-    const back = most ? ` ${nameOf(String(most.skills.at(-1)))} gives ${amountOf(state, most.amount ?? 1)}.` : ''
+      .map(({ skills, amount = 1, on }) => ({
+        skill: skills.findLast((skill) => !takers.has(skill)),
+        on,
+        amount: Math.max(...[amount].flat()),
+      }))
+      .filter(({ skill }) => skill !== undefined)
+      .sort((a, b) => b.amount - a.amount)
+    const back = most
+      ? ` ${nameOf(String(most.skill))} gives ${amountOf(state, most.amount)}${most.on === 'each-hit' ? ' a hit' : ''}.`
+      : ''
     return `fewer than ${amountOf(state, need)} ${state.units} are stored.${back}`
   }
   if (state.units) return `${amountOf(state, have)} of ${amountOf(state, need)} ${state.name}s.`

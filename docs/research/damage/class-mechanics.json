@@ -458,17 +458,25 @@
    ]
   },
   "striker-awakening": {
-   "shown": {"about": "Up to 3 shards. How many each skill gives is not known: we count one for each skill that hits. Prey Hunt takes 3 and lasts 30 s."},
+   "shown": {"about": "10 fragments make a shard, 3 shards at most. Prey Hunt takes 3 and lasts 30 s."},
    "states": [
-    {"id": "shards", "name": "Martial Spirit Shard", "most": 3, "start": 3, "units": "shards", "why": "Unverified: the tooltip of Martial Spirit (2424) says only that certain skill hits recover shards, not which or how many. Until it is measured, each skill that hits counts as one shard, but for those that use shards up.", "given_by": "Our assumption, not measured: each skill that hits gives one, but for those that use them up"},
+    {"id": "shards", "name": "Martial Spirit fragment", "most": 30, "start": 30, "units": "fragments", "why": "10 fragments make a Martial Spirit Shard. Each hit of a skill gives as many as the game's files say (scripts/research/game_files_shards.py); the owner's tests in the game agree, 2026-12-29."},
     {"id": "prey-hunt", "name": "Prey Hunt", "seconds": 30, "why": "Flow: Prey Hunt lasts 30 s."}
    ],
    "gives": [
-    {"state": "shards", "skills": [2514, 2515, 2518, 2542, 2549, 2550, 2551, 2553, 2554, 2557, 2560, 2565, 2569, 2576, 2579, 2642, 2644, 2645, 2647, 2649, 2650, 2759, 2910, 2911, 3030, 3031, 3032, 3033, 3034, 3035, 3036, 3038, 3039, 3040, 3041, 3043, 3044, 3046, 3049, 3050, 3051, 3052, 3094, 4042, 4043, 5372, 6458], "on": "hit"},
+    {"state": "shards", "skills": [2549, 2553, 3051, 3052], "amount": 1, "on": "each-hit"},
+    {"state": "shards", "skills": [2490, 2550, 2551, 2554, 2557, 2560, 2576, 2579, 3032, 3033, 3034, 3037, 3041, 3049], "amount": 2, "on": "each-hit"},
+    {"state": "shards", "skills": [2643], "amount": 3, "on": "each-hit", "plain": true},
+    {"state": "shards", "skills": [2569, 2910, 3046, 4042, 5372], "amount": 3, "on": "each-hit"},
+    {"state": "shards", "skills": [3031], "amount": [3, 0], "on": "each-hit"},
+    {"state": "shards", "skills": [2647, 2911], "amount": 4, "on": "each-hit"},
+    {"state": "shards", "skills": [4043], "amount": [2, 3, 3], "on": "each-hit"},
+    {"state": "shards", "skills": [2565], "amount": [3, 3, 3, 4, 4], "on": "each-hit"},
+    {"state": "shards", "skills": [5372], "amount": 3, "on": "hit", "with": {"prey-hunt": 1}, "starts": ["b", "d"]},
     {"state": "prey-hunt", "skills": [2482]}
    ],
    "costs": [
-    {"state": "shards", "skills": [2482], "amount": 3, "needed": true}
+    {"state": "shards", "skills": [2482], "amount": 30, "needed": true}
    ],
    "versions": [
     {"skill": 3040, "what": "Prey Hunt", "with": {"prey-hunt": 1}, "percents": [3690, 5381, 5381], "tooltip": 3040, "why": "Flow: Prey Hunt lasts 30 s."},
@@ -476,35 +484,45 @@
     {"skill": 3039, "what": "Prey Hunt", "with": {"prey-hunt": 1}, "percents": [3672, 3672], "tooltip": 3039, "why": "Flow: Prey Hunt lasts 30 s."},
     {"skill": 5372, "what": "Prey Hunt", "with": {"prey-hunt": 1}, "starts": ["b", "d"], "by": 1.428238, "tooltip": 5372, "why": "Charged at once in Prey Hunt: 3 hits of 6528%."},
     {"skill": 2579, "what": "On cooldown", "on_cooldown": "only", "by": 0.6, "source": "user, 2026-12-28", "why": "Measured by the owner: 60% of its damage is left."},
-    {"skill": 2573, "what": "2 Martial Spirit Shards", "with": {"shards": 2}, "takes": {"shards": 1}, "by": 1.211664, "source": "user, 2026-12-28", "why": "Its own hits do 1.24 times as much, 6850% x2 and 8883% x2. The Echo Spirit Effect stays the same. It needs 2 shards and takes one."},
-    {"skill": 2582, "what": "2 Martial Spirit Shards", "with": {"shards": 2}, "takes": {"shards": 1}, "by": 1.205994, "source": "user, 2026-12-28", "why": "Its own hits do 1.3 times as much, 8726% x2. The Echo Spirit Effect stays the same. It needs 2 shards and takes one."},
-    {"skill": 2643, "what": "2 Martial Spirit Shards", "with": {"shards": 2}, "takes": {"shards": 1}, "by": 1.2, "source": "user, 2026-12-28", "why": "7949% x2. It needs 2 shards and takes one."},
-    {"skill": 2490, "what": "3 Martial Spirit Shards", "with": {"shards": 3}, "takes": {"shards": 1}, "by": 1, "tooltip": 2490, "why": "With 3 Martial Spirit Shards it takes one and does more damage. How much more is not known, so it is not counted."},
-    {"skill": 3045, "what": "3 Martial Spirit Shards", "with": {"shards": 3}, "takes": {"shards": 1}, "by": 1, "tooltip": 3045, "why": "With 3 Martial Spirit Shards it takes one and does more damage. How much more is not known, so it is not counted."},
-    {"skill": 3047, "what": "3 Martial Spirit Shards", "with": {"shards": 3}, "takes": {"shards": 1}, "by": 1, "tooltip": 3047, "why": "With 3 Martial Spirit Shards it takes one and does more damage. How much more is not known, so it is not counted."},
-    {"skill": 3048, "what": "3 Martial Spirit Shards", "with": {"shards": 3}, "takes": {"shards": 1}, "by": 1, "tooltip": 3048, "why": "With 3 Martial Spirit Shards it takes one and does more damage. How much more is not known, so it is not counted."}
+    {"skill": 2573, "what": "2 Martial Spirit Shards", "with": {"shards": 20}, "takes": {"shards": 10}, "by": 1.211664, "source": "user, 2026-12-28", "why": "Its own hits do 1.24 times as much, 6850% x2 and 8883% x2. The Echo Spirit Effect stays the same. It needs 2 shards and takes one."},
+    {"skill": 2582, "what": "2 Martial Spirit Shards", "with": {"shards": 20}, "takes": {"shards": 10}, "by": 1.205994, "source": "user, 2026-12-28", "why": "Its own hits do 1.3 times as much, 8726% x2. The Echo Spirit Effect stays the same. It needs 2 shards and takes one."},
+    {"skill": 2643, "what": "2 Martial Spirit Shards", "with": {"shards": 20}, "takes": {"shards": 10}, "by": 1.2, "source": "user, 2026-12-28", "why": "7949% x2. It needs 2 shards and takes one."},
+    {"skill": 2490, "what": "3 Martial Spirit Shards", "with": {"shards": 30}, "takes": {"shards": 10}, "by": 1, "tooltip": 2490, "why": "With 3 Martial Spirit Shards it takes one and does more damage. How much more is not known, so it is not counted."},
+    {"skill": 3047, "what": "3 Martial Spirit Shards", "with": {"shards": 30}, "takes": {"shards": 10}, "by": 1, "tooltip": 3047, "why": "With 3 Martial Spirit Shards it takes one and does more damage. How much more is not known, so it is not counted."},
+    {"skill": 3048, "what": "3 Martial Spirit Shards", "with": {"shards": 30}, "takes": {"shards": 10}, "by": 1, "tooltip": 3048, "why": "With 3 Martial Spirit Shards it takes one and does more damage. How much more is not known, so it is not counted."}
    ]
   },
   "striker-succession": {
-   "shown": {"about": "Up to 3 shards. How many each skill gives is not known: we count one for each skill that hits. Prey Hunt takes 3 and lasts 30 s."},
+   "shown": {"about": "10 fragments make a shard, 3 shards at most. Prey Hunt takes 3 and lasts 30 s."},
    "states": [
-    {"id": "shards", "name": "Martial Spirit Shard", "most": 3, "start": 3, "units": "shards", "why": "Unverified: the tooltip of Martial Spirit (2424) says only that certain skill hits recover shards, not which or how many. Until it is measured, each skill that hits counts as one shard, but for those that use shards up.", "given_by": "Our assumption, not measured: each skill that hits gives one, but for those that use them up"},
+    {"id": "shards", "name": "Martial Spirit fragment", "most": 30, "start": 30, "units": "fragments", "why": "10 fragments make a Martial Spirit Shard. Each hit of a skill gives as many as the game's files say (scripts/research/game_files_shards.py); the owner's tests in the game agree, 2026-12-29."},
     {"id": "prey-hunt", "name": "Prey Hunt", "seconds": 30, "start": 1, "why": "Flow: Prey Hunt lasts 30 s. A fight starts with it."}
    ],
    "gives": [
-    {"state": "shards", "skills": [2514, 2515, 2518, 2542, 2549, 2550, 2551, 2553, 2554, 2557, 2642, 2759, 2910, 2911, 3030, 3031, 3032, 3034, 3035, 3036, 3043, 3046, 3052, 3094, 4042, 4043, 5338, 5341, 5344, 5348, 5352, 5356, 5358, 5359, 5360, 5361, 5362, 5372], "on": "hit"},
+    {"state": "shards", "skills": [2549], "amount": 1, "on": "each-hit"},
+    {"state": "shards", "skills": [2551, 3032, 3034, 3037, 5356], "amount": 2, "on": "each-hit"},
+    {"state": "shards", "skills": [2553, 2557, 2910, 3046, 4042, 5341, 5348, 5372], "amount": 3, "on": "each-hit"},
+    {"state": "shards", "skills": [3031], "amount": [3, 0], "on": "each-hit"},
+    {"state": "shards", "skills": [2911], "amount": 4, "on": "each-hit"},
+    {"state": "shards", "skills": [5352], "amount": 6, "on": "each-hit"},
+    {"state": "shards", "skills": [3052], "amount": [2, 1], "on": "each-hit"},
+    {"state": "shards", "skills": [4043], "amount": [2, 3, 3], "on": "each-hit"},
+    {"state": "shards", "skills": [3036], "amount": [2, 4], "on": "each-hit"},
+    {"state": "shards", "skills": [2550, 2554], "amount": [2, 6], "on": "each-hit"},
+    {"state": "shards", "skills": [2490], "amount": [2, 8], "on": "each-hit"},
+    {"state": "shards", "skills": [3035], "amount": [3, 5], "on": "each-hit"},
+    {"state": "shards", "skills": [5372], "amount": 3, "on": "hit", "with": {"prey-hunt": 1}, "starts": ["b", "d"]},
     {"state": "prey-hunt", "skills": [2482]}
    ],
    "costs": [
-    {"state": "shards", "skills": [2482], "amount": 3, "needed": true}
+    {"state": "shards", "skills": [2482], "amount": 30, "needed": true}
    ],
    "versions": [
     {"skill": 4042, "what": "Prey Hunt", "with": {"prey-hunt": 1}, "percents": [4214, 4214, 4214, 4214], "tooltip": 4042, "why": "Flow: Prey Hunt lasts 30 s."},
     {"skill": 5372, "what": "Prey Hunt", "with": {"prey-hunt": 1}, "starts": ["b", "d"], "by": 1.428238, "tooltip": 5372, "why": "Charged at once in Prey Hunt: 3 hits of 6528%."},
-    {"skill": 5357, "what": "3 Martial Spirit Shards", "with": {"shards": 3}, "takes": {"shards": 1}, "by": 1.211, "source": "user, 2026-12-28", "why": "All 3 hits do 1.211 times as much, 24 466%. It needs 3 shards and takes one."},
-    {"skill": 2490, "what": "3 Martial Spirit Shards", "with": {"shards": 3}, "takes": {"shards": 1}, "by": 1, "tooltip": 2490, "why": "With 3 Martial Spirit Shards it takes one and does more damage. How much more is not known, so it is not counted."},
-    {"skill": 3045, "what": "3 Martial Spirit Shards", "with": {"shards": 3}, "takes": {"shards": 1}, "by": 1, "tooltip": 3045, "why": "With 3 Martial Spirit Shards it takes one and does more damage. How much more is not known, so it is not counted."},
-    {"skill": 3047, "what": "3 Martial Spirit Shards", "with": {"shards": 3}, "takes": {"shards": 1}, "by": 1, "tooltip": 3047, "why": "With 3 Martial Spirit Shards it takes one and does more damage. How much more is not known, so it is not counted."}
+    {"skill": 5357, "what": "3 Martial Spirit Shards", "with": {"shards": 30}, "takes": {"shards": 10}, "by": 1.211, "source": "user, 2026-12-28", "why": "All 3 hits do 1.211 times as much, 24 466%. It needs 3 shards and takes one."},
+    {"skill": 2490, "what": "3 Martial Spirit Shards", "with": {"shards": 30}, "takes": {"shards": 10}, "by": 1, "tooltip": 2490, "why": "With 3 Martial Spirit Shards it takes one and does more damage. How much more is not known, so it is not counted."},
+    {"skill": 3047, "what": "3 Martial Spirit Shards", "with": {"shards": 30}, "takes": {"shards": 10}, "by": 1, "tooltip": 3047, "why": "With 3 Martial Spirit Shards it takes one and does more damage. How much more is not known, so it is not counted."}
    ]
   },
   "tamer-awakening": {

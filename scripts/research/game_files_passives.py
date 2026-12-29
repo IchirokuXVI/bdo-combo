@@ -46,7 +46,7 @@ MARTIAL_SPIRIT = """Fist of True Strength, Triple Flying Kick, Thunder Pound, Fl
 # The skills that set off a passive, from its tooltip: {steps up its levels: names}. Frost Strike is in both lists of
 # Dragon's Calling: 1 step. Prime: Frigid Wind and Prime: Infernal Nemesis are one-handed in Succession.
 BY = {
-    2546: {1: 'Flow: Prey Hunt, Roaring Tiger, Savage Fang, Flow: Savage Fang, Rock Smash, Sweeping Kick'},
+    2546: {1: 'Flow: Prey Hunt, Roaring Tiger, Savage Fang, Flow: Savage Fang, Sweeping Kick'},
     2622: {1: MARTIAL_SPIRIT},
     5053: {1: f'Frost Strike, {ONE_HANDED}', 2: f'{TWO_HANDED}, {JORDUN}'},
     5227: {1: f'Frost Strike, {ONE_HANDED}, Frigid Wind, Infernal Nemesis', 2: TWO_HANDED},
@@ -68,7 +68,8 @@ BY = {
 }
 # The same where a spec has other skills. Bloody Fang: the skills that use Martial Spirits up for more damage, by their tooltips
 # (`versions` of class-mechanics.json). In the game's files the pieces that use them up give the buff; Flow: Prey Hunt's only in Succession.
-BY_SPEC = {('striker-awakening', 2546): {1: 'Skull Crusher, Rampaging Predator, Fallout, Roaring Tiger, Flow: Savage Fang, Rock Smash, Sweeping Kick'}}
+# Not Rock Smash: its tooltip says that it takes a shard, but in the game it takes none (tested by the owner, 2026-12-29).
+BY_SPEC = {('striker-awakening', 2546): {1: 'Skull Crusher, Rampaging Predator, Fallout, Roaring Tiger, Flow: Savage Fang, Sweeping Kick'}}
 # Only a use that uses up some of a state of the class (class-mechanics.json) sets it off.
 SPENDS = {2546: 'shards'}
 # Passives whose skills call them in game-skills.json too (`passive_hits` with `calls`): 1 step where BY names none.

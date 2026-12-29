@@ -208,6 +208,14 @@ function formsOf({ in_form: asked = [], to_form: leads = [] }: ClassMechanics, f
   }
 }
 
+/** What a use of which so many hits have landed gives. */
+function amountOf({ amount = 1, on }: GiveData, hits: number): number {
+  if (typeof amount === 'number') return amount * (on === 'each-hit' ? hits : 1)
+  let sum = 0
+  for (let hit = 0; hit < hits; hit++) sum += amount[Math.min(hit, amount.length - 1)]
+  return sum
+}
+
 /** The states of a class and spec; none when it builds nothing up. `classBuff`: its toggle is on. */
 export function statesOf(
   mechanics: ClassMechanics | undefined,
@@ -293,8 +301,9 @@ export function statesOf(
         }
       }
       for (const give of given) {
-        const amount = (give.amount ?? 1) * (give.on === 'each-hit' ? hits : 1)
+        const amount = amountOf(give, hits)
         if ((give.on === 'hit' && landed === false) || amount === 0 || !holds(give)) continue
+        if ((give.plain && version) || (start !== undefined && !inStart(give, start))) continue
         const state = byId.get(give.state)!
         set(started, state, (levelAt(started, state, at)?.level ?? 0) + amount, at)
         for (const { states: ids, most } of groups) {
@@ -341,7 +350,7 @@ export function statesOf(
         const cost = costOf.get(skill)
         const given = (givesOf.get(skill) ?? []).filter((give) => give.state === lasting.id)
         return (
-          given.reduce((sum, { on, amount = 1 }) => sum + amount * (on === 'each-hit' ? hits : 1), 0) -
+          given.reduce((sum, give) => sum + amountOf(give, hits), 0) -
           (cost?.state === lasting.id ? cost.amount : 0)
         )
       }),

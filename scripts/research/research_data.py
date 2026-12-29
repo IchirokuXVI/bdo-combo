@@ -594,8 +594,13 @@ def class_states_problems(at, kinds, skills, tooltips):
                 out.append(f'{w}: on_cooldown is only or either')
             if not numbers or any(not skills.get(str(n), {}).get('starts') for n in numbers):
                 out.append(f'{w}: no skill of the spec that can be used')
-            if kind == 'gives' and (set(r) - {'state', 'skills', 'amount', 'on', *ASKS} or r.get('on', 'hit') not in ('hit', 'each-hit')):
+            if kind == 'gives' and (set(r) - {'state', 'skills', 'amount', 'on', 'starts', 'plain', *ASKS} or r.get('on', 'hit') not in ('hit', 'each-hit') or r.get('plain', True) is not True):
                 out.append(f'{w}: an unknown field, or on is not hit or each-hit')
+            amounts = r.get('amount', 1)
+            if kind == 'gives' and (not amounts or isinstance(amounts, list) and r.get('on') != 'each-hit' or any(type(a) is not int or a < 0 for a in (amounts if isinstance(amounts, list) else [amounts])) or isinstance(amounts, list) and not any(amounts)):
+                out.append(f'{w}: amount is a whole number above 0, or with each-hit a list with one of them')
+            if kind == 'gives' and 'starts' in r and (not r['starts'] or any(set(r['starts']) - set(skills.get(str(n), {}).get('starts', {})) for n in numbers)):
+                out.append(f'{w}: starts are those of each skill')
             if kind != 'versions':
                 continue
             if {'skill', 'what', 'why'} - set(r) or set(r) - {'skill', 'what', 'why', 'source', 'tooltip', 'percents', 'by', 'crit', 'no_crit', 'takes', 'starts', *ASKS}:

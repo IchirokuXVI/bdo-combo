@@ -257,8 +257,10 @@ What a class builds up:
 | `states` | `never_empty` | no | it may never run out: a combo in which it does is not valid. `spare`: how much of it the generator and the suggestions leave. One state of a class at most, with a `start` and no `seconds` |
 | `groups` | `states`, `most`, `why` | yes | states of which only `most` can be up at once: one more ends the oldest |
 | `gives` | `state`, `skills` | yes | the state, and the numbers of the skills that give it |
-| `gives` | `amount` | no | how much each use gives. Left out: 1 |
+| `gives` | `amount` | no | how much each use gives. Left out: 1. With `each-hit` it may be a list: that of each hit in playing order, the last one for any more |
 | `gives` | `on` | no | `hit`: once a hit has landed. `each-hit`: `amount` for every hit that lands. Left out: when the skill is used |
+| `gives` | `starts` | no | the starts of the skills that give it. Left out: every one |
+| `gives` | `plain` | no | `true`: only while none of the skill's `versions` counts |
 | `costs` | `state`, `skills`, `amount` | yes | how much of the state each use of these skills takes. A skill is there once |
 | `costs` | `needed` | no | `true`: with less than `amount` the skill cannot come out |
 | `versions` | `skill`, `what`, `why`, `source`, `tooltip` | as above | `tooltip` has every one of `percents` |

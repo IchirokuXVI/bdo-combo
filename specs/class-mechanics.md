@@ -1372,10 +1372,21 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/striker-succe
 | Prey Hunt | 5358 5898% for 4213% a hit, 5372 charged at once (6528% x3), 4042 4214% for 3571% a hit |
 | 5357 Prime: Roaring Tiger with 3 | all 3 hits at 1.211: 7647% x2 and 9175%, 24 466% (measured by the owner, 2026-12-28). It takes 1 |
 | 2482 Flow: Prey Hunt | needs 3 and takes 3 |
-| Takes 1 of 3 | 2490, 3045 and 3047 do more with 3 shards. How much more is not known, so it is not counted, but they take the shard and set off Bloody Fang |
-| 3037 Absolute: Taebaek Kick | takes one for its charged kick only. Our data does not tell which start that is, so it neither fills nor takes |
+| Takes 1 of 3 | 2490 and 3047 do more with 3 shards. How much more is not known, so it is not counted, but they take the shard and set off Bloody Fang |
+| 3045 Absolute: Rock Smash | takes none, though its tooltip says 1 (tested by the owner, 2026-12-29), so it does not set off Bloody Fang either |
+| 3037 Absolute: Taebaek Kick | its charged kick takes one. The starts of our data are the kick without the charge, which gives 2 fragments a hit |
 
-**Simplification**, `unverified`: each skill that hits fills one shard, but for those that take shards. The tooltip of Martial Spirit (2424) says only "Recover Martial Spirit Shards on certain skill hits": which skills, and how many, is in no source read. The owner asked on 2026-12-29 that the shards be counted as Kunoichi's jutsu is; the fill is the agent's assumption until it is measured.
+**Shards**: counted in fragments, 10 for a shard. Each hit gives its own amount, read from the game's files by [`game_files_shards.py`](../scripts/research/game_files_shards.py), which also checks our data against them. The owner's tests in the game agree (2026-12-29, the page's "Measured by the owner"). More targets give no more. A use on cooldown gives for the hits it has.
+
+| fragments a hit | Succession |
+|---|---|
+| 6 | 5352 Prime: Fist Fury (30 for the 5 hits of a full hold) |
+| 4 | 2911 |
+| 3 | 2553, 2557, 2910, 3046, 4042, 5341, 5348, 5372; 3031, its first hit only |
+| 2 | 2551, 3032, 3034, 3037, 5356 |
+| 1 | 2549 |
+| hit by hit | 3052: 2, 1. 4043: 2, 3, 3 |
+| the last hit with those of Prime: Discharge Energy (5330), which follows by itself | 2490: 2, 8. 2550 and 2554: 2, 6. 3035: 3, 5. 3036: 2, 4 |
 
 **Simplification**: Prey Hunt is always on. One Crouching Wolf in each pass of less than 30 s keeps it, and combo C has it. This is our answer to question 35, from the files and a player; the owner can confirm it.
 
@@ -1385,9 +1396,9 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/striker-succe
 
 **Needs**: N7, N11.
 
-**Check**: 4042 counts 4214% a hit and not 3571%, 1.18 times as much. 5357 straight after 2482 has no shard: 20 203% x 2.795 = 56 467%, all critical under Bloody Fang. A second 2482 with no skill between them cannot come out.
+**Check**: 4042 counts 4214% a hit and not 3571%, 1.18 times as much. 5357 straight after 2482 has no shard: 20 203% x 2.795 = 56 467%, all critical under Bloody Fang. A second 2482 with no skill between them cannot come out; after 5 uses of 5356 (6 fragments each) it can, after 4 it cannot. 2490 with 3 shards takes one and gives 10 fragments back, so 3 are left.
 
-**Open questions**: which skills fill the shards, and how many each. A test: from 0 shards on a scarecrow, use one skill at a time and read the gauge.
+**Open questions**: Flash Step used on cooldown takes a shard by the game's files. The app does not count it.
 
 ## Striker Awakening
 
@@ -1400,11 +1411,22 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/striker-awake
 | Shards | the counter of [Mystic Awakening](#mystic-awakening): 10 for a shard, 3 at most |
 | With 2 | 2643 Fallout, 2582 Rampaging Predator and 2573 Skull Crusher do more; each takes 1. 2573 at 1.24, its extra attack too: 6850% x2 and 8883% x2. 2582 at 1.30: 8726% x2. 2643 at 1.20: 7949% x2 (measured by the owner, 2026-12-28). The Echo Spirit Effect gains nothing |
 | With 3 | 2482 takes all 3 and starts Prey Hunt, 30 s: 3040 5381% x2 for 3690% x2, 4042 4214% for 3571% a hit, 3039 3672% for 3060%, 5372 charged at once |
-| Takes 1 of 3 | 2490, 3045, 3047 and 3048 do more with 3 shards. How much more is not known, so it is not counted, but they take the shard and set off Bloody Fang |
-| 3037 Absolute: Taebaek Kick | takes one for its charged kick only. Our data does not tell which start that is, so it neither fills nor takes |
+| Takes 1 of 3 | 2490, 3047 and 3048 do more with 3 shards. How much more is not known, so it is not counted, but they take the shard and set off Bloody Fang |
+| 3045 Absolute: Rock Smash | takes none, though its tooltip says 1 (tested by the owner, 2026-12-29), so it does not set off Bloody Fang either |
+| 3037 Absolute: Taebaek Kick | its charged kick takes one. The starts of our data are the kick without the charge, which gives 2 fragments a hit |
 | Echo Spirit (2648) | more hits: 2582 1226% x5, 2573 1132% x3, 6458 943% x2 |
 
-**Simplification**, `unverified`: each skill that hits fills one shard, but for those that take shards. The tooltip of Martial Spirit (2424) says only "Recover Martial Spirit Shards on certain skill hits": which skills, and how many, is in no source read. The owner asked on 2026-12-29 that the shards be counted as Kunoichi's jutsu is; the fill is the agent's assumption until it is measured.
+**Shards**: counted in fragments, 10 for a shard. Each hit gives its own amount, read from the game's files by [`game_files_shards.py`](../scripts/research/game_files_shards.py), which also checks our data against them. The owner's tests in the game agree (2026-12-29, the page's "Measured by the owner"). More targets give no more. A use on cooldown gives for the hits it has.
+
+| fragments a hit | Awakening |
+|---|---|
+| 4 | 2647, 2911 |
+| 3 | 2569, 2643 without its shards, 2910, 3046, 4042, 5372; 3031, its first hit only |
+| 2 | 2490, 2550, 2551, 2554, 2557, 2560, 2576, 2579, 3032, 3033, 3034, 3037, 3041, 3049 |
+| 1 | 2549, 2553, 3051, 3052 |
+| hit by hit | 2565: 3, 3, 3, 4, 4. 4043: 2, 3, 3 |
+
+**Simplification**
 
 | what | why it changes little |
 |---|---|
@@ -1418,7 +1440,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/striker-awake
 
 **Check**: 3040 in Prey Hunt: 2 x 5381 = 10 762%, against 7380% without it.
 
-**Open questions**: which skills fill the shards, and how many each. A test: from 0 shards on a scarecrow, use one skill at a time and read the gauge.
+**Open questions**: Flash Step used on cooldown takes a shard by the game's files. The app does not count it.
 
 ## Maehwa Succession
 

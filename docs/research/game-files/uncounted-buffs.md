@@ -91,8 +91,9 @@ A buff given with the use counts also when the skill is left before its first hi
 | Nova Awakening | 5912 | All AP | its event gives what 5908 En Garde gives | leave |
 | Nova Succession | 5961 | monster DP -20 | its hits list it, no tooltip says so | leave |
 | Nova Succession | 5758 | monster DP -20 | the guards attack from two of its three starts; an entry by hand holds for all three | leave |
-| Striker | 3045, 3047, 3048, 2490 | critical rate +30% (2546) | they need 3 Martial Spirits. The shards are counted since 2026-12-29, with a fill that is assumed ([class-mechanics.md](../../../specs/class-mechanics.md), "Striker Succession") | fixed: `by` and `spends` |
-| Striker | 3037 | the same | for its charged kick only, and no start of our data is known to be it | unclear: test |
+| Striker | 3047, 3048, 2490 | critical rate +30% (2546) | they need 3 Martial Spirits. The shards are counted since 2026-12-29, by the fragments of each hit ([class-mechanics.md](../../../specs/class-mechanics.md), "Striker Succession") | fixed: `by` and `spends` |
+| Striker | 3045 | the same | its tooltip says that it takes a shard; tested by the owner on 2026-12-29, it takes none | leave |
+| Striker | 3037 | the same | for its charged kick only, which no start of our data is | leave |
 | Drakania Awakening | 6886 | All AP +10 | no tooltip line | leave |
 | Berserker Succession | 5411 | critical rate +30%, 10 s | a second copy; the tooltip's 30 s one counts | leave |
 | Agent Awakening | 9875, 9879, 9884, 9935 | monster DP -25 | needs Piercing Round (9993), which is counted where it is learned | leave |
