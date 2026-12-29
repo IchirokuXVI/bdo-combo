@@ -228,10 +228,14 @@ def lent_lines(n):
             count = sum(hit * times for _, hit, _, times in damage_lines(min(LENT[n] - {n}))) if n in LENT else 1
             out.append((1.0, count, count))
         elif m := LENDS.search(x):
-            both = m[2] is not None or "." in m[1]
-            factor, count = (float(m[1]), int(m[2] or 1)) if both else (1.0, int(m[1]))
+            factor, count = lent_times(m)
             out.append((factor, count, count * int(m[3] or 1)))
     return out
+
+
+def lent_times(m):
+    """(times the other skill's damage, hits) of a match of LENDS: "x1.5 x2", or "x2", which is 2 hits."""
+    return (float(m[1]), int(m[2] or 1)) if m[2] is not None or "." in m[1] else (1.0, int(m[1]))
 
 
 @functools.cache
@@ -711,9 +715,39 @@ def form_paths(n, firsts):
     return out or [(p,) for p in on_foot if p.package == chart.main and any(h["skill"] == m and h["line"] != 255 for h in landing(p, own))]
 
 
+def adds_by_itself(numbers):
+    """{piece: (the piece it goes on into by itself, the passive)}: a way with no key that asks only for a learned passive, into a piece
+    with the attacks of another skill than its own. Striker's Prime: Discharge Energy after five skills. Where the attacks are the
+    skill's own, as in Prime: Roaring Tiger, they are in its tooltip, and `held_route` finds them."""
+    out = {}
+    for piece in on_foot:
+        for _, t in piece.own_transitions():
+            for s in t[2]:
+                first, _, (short, wide) = window(s)
+                if short or len(wide) != 1 or wide[0][0] != 17 or first <= piece.start or t[0] not in chart.by_name:
+                    continue
+                passive, target = unpack(wide[0])[1], chart.by_name[t[0]][0]
+                attacks = {h["skill"] for h in hits(target) if is_attack(h)} & numbers
+                if passive in PLAYER["knows"] and key_lines(tables["keys"].get(passive, "")) == ["Passive"] and attacks and piece.skill not in attacks:
+                    out[piece.name] = t[0], passive
+    return out
+
+
+def added_percent(h, passive, own):
+    """What an attack of a piece in `ADDS` does after a skill with the numbers `own`: the line of the skill whose number it has, as many times
+    as the tooltip of the form says: "All Discharge Energy damage applies Prime: Adamantine's Discharge Energy damage x1.5 x1"."""
+    said = [m for n in sorted({FORMS.get(k, k) for k in own}) if (n, 1) in S for x in tooltip(S[n, 1]["script"], LINES) if x.startswith(f"All {name_of(passive).removeprefix('Prime: ')} damage applies") and (m := LENDS.search(x))]
+    factor, count = lent_times(said[0]) if said else (1.0, None)
+    print("   added after", sorted(own), "at", h["frame"], "tooltip:", factor, "x", count)
+    return round(float(percent_of(h, h["skill"])) * factor, 1)
+
+
 def passive_hits(p, own):
     """Attacks of a piece that a passive of Succession adds: (attack, passive, conditions that could not be judged)."""
     out = []
+    if passive := game_files_lib.ADDS.get(p.name):
+        # One attack for each rank of the skill whose number it has: that of the rank the player has.
+        return [(h, passive, []) for h in hits(p) if is_attack(h) and h["skill"] in PLAYER["numbers"] and open_for(h["sets"], h["skill"])]
     for h in hits(p):
         asked = {unpack(c)[1] for s in h["sets"] for c in s[1] if c[0] in (17, 18)} | {h["skill"]}
         passive = min(asked & ADDED, default=None)
@@ -749,7 +783,7 @@ def piece_data(p, own, state=None, form_of=None, lent=0.0):
     if found:
         out["hits"] = found
     if PLAYER.get("succession") and (added := passive_hits(p, own)):
-        out["passive_hits"] = [{"frame": h["frame"], "skill": m, "percent": buff_damage(h) if h["line"] == 255 else [float(x)] if (x := percent_of(h, m)) else [], **({"calls": True} if h["flags"] == 1 else {}), **({"needs": needs[0]} if needs else {})} for h, m, needs in added]
+        out["passive_hits"] = [{"frame": h["frame"], "skill": m, "percent": buff_damage(h) if h["line"] == 255 else [added_percent(h, m, own)] if p.name in game_files_lib.ADDS else [float(x)] if (x := percent_of(h, m)) else [], **({"calls": True} if h["flags"] == 1 else {}), **({"needs": needs[0]} if needs else {})} for h, m, needs in added]
     if goes_on(p) != own_next(p):
         out["lands"] = True
     more = branches(p)
@@ -1080,6 +1114,16 @@ for spec, numbers in specs.items():
     absolute = {name_of(n)[10:] for n in PLAYER["knows"] if name_of(n).startswith("Absolute: ")}
     PLAYER["has"] = {n for n in PLAYER["knows"] & set(RANKS) if re.sub(" [IVX]+$", "", name_of(n)) not in absolute}
     PLAYER["succession"] = spec == "succession"
+    PLAYER["numbers"] = set(numbers)
+    game_files_lib.TAKES.clear()
+    game_files_lib.TAKES.update({e["from"]: e["to"] for e in GOES_ON.values()})
+    on_into = adds_by_itself(PLAYER["numbers"]) if spec == "succession" else {}
+    game_files_lib.TAKES.update({name: to for name, (to, _) in on_into.items()})
+    game_files_lib.ADDS.clear()
+    game_files_lib.ADDS.update(dict(on_into.values()))
+    if on_into:
+        PLAYER["fixed"] = PLAYER["fixed"] | set(game_files_lib.ADDS.values())  # read with it learned: a way that asks for it not to be is closed
+        print("goes on by itself, for a passive", on_into)
     PLAYER["knows"] |= {*FORMS.values(), *ADDED} if spec == "succession" else set()
     # What every way into a skill of the spec asks to have learned, the player has: "Succession: Vengeful Star" asks for
     # the Absolute it replaces.
@@ -1322,7 +1366,7 @@ for spec, numbers in specs.items():
         print("   form", n, name_of(n), "->", m, name_of(m), damage_lines(m), data[n]["form"]["hits_check"], met)
         if paths:
             path = min(paths, key=lambda path: (count(path) != promised, len(path)))
-            path += tuple(p for p in route(chart, path[-1].name)[1:] if p not in path)
+            path = path[:-1] + tuple(p for p in route(chart, path[-1].name) if p not in path[:-1])
             data[n]["form"].update(pieces=[dict(name=p.name, **piece_data(p, own, state, n)) for p, state in zip(path, states(path, own)) if not is_wait(p.name)], cuts=cuts_of(n, path, own))
             fill_starts()
     while any(v is None or "held" not in v for n in damaging for v in data[n]["starts"].values()):

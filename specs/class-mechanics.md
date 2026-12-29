@@ -1390,15 +1390,15 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/striker-succe
 
 **Simplification**: Prey Hunt is always on. One Crouching Wolf in each pass of less than 30 s keeps it, and combo C has it. This is our answer to question 35, from the files and a player; the owner can confirm it.
 
-**Data**: added 2026-12-28: the version of 4042 under Prey Hunt (4214% a hit), 5372 charged in every start, and the shards of 5357. Since 2026-12-29 the shards are counted, and 5357 sets off Bloody Fang (2546, Critical Hit Rate +30% for 10 s), as 2482 did, and 2482 gives Attack Speed +20% for 20 s.
+**Data**: added 2026-12-28: the version of 4042 under Prey Hunt (4214% a hit), 5372 charged in every start, and the shards of 5357. Since 2026-12-29 the shards are counted, and 5357 sets off Bloody Fang (2546, Critical Hit Rate +30% for 10 s), as 2482 did, and 2482 gives Attack Speed +20% for 20 s. Since the same day the attacks of Prime: Discharge Energy (5330) after 2490, 2550, 2554, 3035 and 3036 are in our data, as `passive_hits`. They count damage and no fragments: theirs are in the table, with the skill's last own hit.
 
 **At the start**: 3 shards and Prey Hunt.
 
 **Needs**: N7, N11.
 
-**Check**: 4042 counts 4214% a hit and not 3571%, 1.18 times as much. 5357 straight after 2482 has no shard: 20 203% x 2.795 = 56 467%, all critical under Bloody Fang. A second 2482 with no skill between them cannot come out; after 5 uses of 5356 (6 fragments each) it can, after 4 it cannot. 2490 with 3 shards takes one and gives 10 fragments back, so 3 are left.
+**Check**: 4042 counts 4214% a hit and not 3571%, 1.18 times as much. 5357 straight after 2482 has no shard: 20 203% x 2.795 = 56 467%, all critical under Bloody Fang. A second 2482 with no skill between them cannot come out; after 5 uses of 5356 (6 fragments each) it can, after 4 it cannot. 2490 with 3 shards takes one and gives 10 fragments back, so 3 are left. 2490 does 2 x 3647% + 3 x 3647% = 18 235%, the last three from Prime: Discharge Energy.
 
-**Open questions**: Flash Step used on cooldown takes a shard by the game's files. The app does not count it.
+**Open questions**: the app lists 2490, 2550, 2554, 3035 and 3036 by their "Succession: ..." numbers (5365 to 5369), which have no data, so no combo can use them. Flash Step used on cooldown takes a shard by the game's files. The app does not count it.
 
 ## Striker Awakening
 

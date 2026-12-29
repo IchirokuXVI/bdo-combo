@@ -753,7 +753,7 @@ given when the skill is used.
 | `scales` | yes | `true`: attack speed changes it |
 | `changes` | no | in frame order: `{frame, speed, seconds}`, a speed change, 0 seconds for one that lasts; or `{frame, slow_seconds, slow_rate}`, slow motion |
 | `hits` | no | the attacks, below |
-| `passive_hits` | no | attacks a Succession passive adds, on top: `frame`, `skill` (the passive), `percent` (a list), `calls` (`true`: it starts something that attacks or gives a buff), `needs` (a condition that could not be judged) |
+| `passive_hits` | no | attacks a Succession passive adds, on top: `frame`, `skill` (the passive), `percent` (a list; the damage of another skill, times the factor its tooltip gives, where the attack carries that skill's number: Striker's Prime: Discharge Energy), `calls` (`true`: it starts something that attacks or gives a buff), `needs` (a condition that could not be judged) |
 | `cooldowns_cut` | no | `{frame, skill, seconds}`: seconds taken off that skill's cooldown at that frame. Not checked in the game |
 | `lands` | no | `true`: it leaps, and what follows is taken as on level ground |
 

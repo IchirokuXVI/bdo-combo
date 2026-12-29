@@ -7,7 +7,7 @@ What it is for: 10 fragments are a shard, and 30 the most. The tooltips name no 
     for each level of the skill, and so are its events: only one of them counts.
 What a skill takes is an attack event on the player himself with skill 2481 and its first buff (type 85, -10).
 In Succession five skills go on into Prime: Discharge Energy (5330) by themselves, before another skill can cut them: its
-fragments are counted with their last hit, as our data has no hit of its own for it.
+fragments are counted with their last hit, as its attacks are `passive_hits` in our data, which fill no shards.
 The owner's tests in the game (2026-12-29) agree: docs/research/striker-succession/mechanics.md, "Martial Spirit Shards".
 
 How to run (standard library only), with the cache folder of game_files_tables.py:

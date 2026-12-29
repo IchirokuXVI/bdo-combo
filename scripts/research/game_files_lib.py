@@ -323,6 +323,7 @@ def transitions(piece):
 
 BASIC = {}  # {piece name: skill numbers} of basic attacks, whose ways in name no skill: a script fills it first
 TAKES = {}  # {piece name: the piece a tap of the key leaves it for, before its end}: a script fills it first, by hand
+ADDS = {}  # {piece name: the passive that makes a skill go on into it by itself}: its attacks are the passive's, not the skill's. A script fills it, with TAKES
 PRESSED = {}  # {piece name: skill} of a skill that is a key pressed during another one, which its ways in name instead: the same
 
 
@@ -814,6 +815,8 @@ def landing(piece, own=None, state=None):
     with flag 0x80300080 for other targets; where a third set, with flag 512, has the same line,
     only those with flag 16 count. `state` = the game's variables before the piece.
     """
+    if piece.name in ADDS:
+        return []
     found = hits(piece)
     if own is not None and asks_variables(piece):
         kept = []
