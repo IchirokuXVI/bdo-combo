@@ -94,6 +94,11 @@ Two skills of one name and class are not two ranks of one skill. Until
 Lahn Awakening. No other class had it on a skill with damage (`computed`: the
 skills of each `game-skills.json` against the app's list).
 
+Names alone also join too much and too little. Since 2026-12-29 what the game's skill table says is put over them
+([`skill-versions.json`](skill-versions.json), decision 0089): 65 "Succession: ..." numbers get their base as `top`, 49 versions
+another `base`, and the Witch loses four numbers of the Wizard. The table then has 4,025 numbers with a `top` and 867 versions with a `base`.
+The counts of this part are those of the names. The lists: [`game-files/succession-numbers.md`](game-files/succession-numbers.md).
+
 A later version with another name has no rank in it that says so. Since 2026-12-28 the game's files
 give it: 15 skills of Wukong (Crush III, 9543) have the last version (Crush to Bits!, 9544) as their `top`,
 and with them their lower ranks and empowered versions, 48 numbers in all.

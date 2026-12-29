@@ -153,25 +153,22 @@ piece goes on by itself into a second one, `..._Power`, and our data left its at
 
 The factor 1.5 is only in the tooltip: the files name the line, 4211%, and no factor. It is read as every "x1.5" of a borrowed damage is.
 
-**By hand**, 2490: 2 x 3647 + 3 x 3647 = 7294 + 10 941 = 18 235%, against 7294% before. The app says 18 235. The others: 2554 9777 + 2 x 4346 = 18 469;
+**By hand**, 2490: 2 x 3647 + 3 x 3647 = 7294 + 10 941 = 18 235%, against 7294% before. The app says 18 235. The others: 2554 2 x 3259 + 2 x 4346 = 15 210;
 2550 6316 + 2 x 4346 = 15 008; 3035 5266 + 6316.5 = 11 582.5; 3036 3474 + 6316.5 = 9790.5.
 
 | `computed` | before | after |
 |---|---|---|
 | A (has none of the five) | 52 661 %/s | 52 661 |
-| C (2490, and 2554 and 2550 twice) | 58 354 %/s | 72 175 |
-| best of the generator at 10 s | 75 915 %/s | 75 915 |
-| the same, if it could use the five skills | - | 87 676 |
+| C (2490, and 2554 and 2550 twice) | 56 695 %/s | 70 471 |
+| best of the generator at 10 s | 83 571 %/s | 91 677 |
 
-**The app does not offer these skills yet.** Its skill list has them by their "Succession: ..." numbers, 5365 to 5369, for which the files have no
-start, so the generator and the builder cannot use them: that is why the best combo stays the same. 2551 (listed as 2586) and 2557 (as 2587) are the
-same case, and other Succession classes have some too. Not solved here.
+"Before" is `main` with decision [0089](../../../specs/decisions/0089-one-number-for-a-succession-skill.md), which made these skills usable: until then the
+app listed them by their "Succession: ..." numbers, which have no data. The best combo now has 2490, 2554 twice and 2550 twice.
 
 **Also seen, not changed**
 
 | what | how sure |
 |---|---|
-| The first two hits of 2554 count 1.5 x 3259%, from the tooltip of 2554. That of 5367 and the class sheet say 3259%: 9777% may be 6518% in Succession | not settled |
 | "Discharge Energy Critical Hit Rate +100%" of 3035 and 3036: the app gives the added attack the skill's own rate, 0 and 60% | our data has no rate for one attack of `passive_hits` |
 | 2490 in two of its three starts has 2735% for its first two hits, and 3647% in the third. The tooltip of 5344 says "Flow: Savage Fang's damage 3647%" | not settled |
 

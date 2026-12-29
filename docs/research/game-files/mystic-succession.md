@@ -25,11 +25,11 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | check | result |
 |---|---|
 | skills and ranks in the class's windows, against [`skill-classes.json`](../skill-classes.json) | 241 the same class, 0 another class, 45 not in ours |
-| names, against [`skill-tooltips.json`](../mystic-succession/skill-tooltips.json) (S04, 2026-12-22) | 98 of 98 |
-| cooldowns | 98 of 98 |
-| tooltip lines | 741 the same; 2 only in the game, 2 only in ours |
-| key lines | 211 the same; 0 only in the game, 0 only in ours |
-| skills with damage | 37 in both; 1 only here, 31 only in ours |
+| names, against [`skill-tooltips.json`](../mystic-succession/skill-tooltips.json) (S04, 2026-12-22) | 93 of 93 |
+| cooldowns | 93 of 93 |
+| tooltip lines | 705 the same; 2 only in the game, 2 only in ours |
+| key lines | 199 the same; 0 only in the game, 0 only in ours |
+| skills with damage | 36 in both; 3 only here, 31 only in ours |
 | hits against the tooltip | 31 same; 10 same, with a key held or pressed; 3 same, line by line; 1 same, with every max used; 1 each tooltip line alone; 1 not explained |
 | the time rule against the lengths stored in the class's file | 4698 of 4702 directly, 4 more when counted in steps of 1/100 s; 109 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 871 of 294038: word 246 468, word 216 403 |
@@ -69,6 +69,8 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 3070 | Absolute: Rage Hammer | damage only in ours | | replaced here by 5406 Prime: Rage Hammer |
 | 3071 | Absolute: Fist Fury | damage only in ours | | replaced here by 5398 Prime: Fist Fury IV |
 | 5463 | Succession: Flow: Blowdrive | damage only in ours | | replaced here by 2679 Flow: Blowdrive |
+| 2679 | Flow: Blowdrive | damage only here | | ours has the tooltip of its Succession version, 5463 |
+| 2684 | Combo: Hurricane | damage only here | | ours has the tooltip of its Succession version, 5464 |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
 | 3055 | Absolute: Triple Flying Kick | hits | tooltip 1774% x1, 1594% x1; found 1774%: 1; 1594%: none | **unexplained** |
 
@@ -115,7 +117,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 2671 | Flow: Savage Fang | 7 | 1551% x2 | same | 370, 200 |
 | 2673 | Flow: Prey Hunt | 0 | 967% x2 | same | 134 |
 | 2679 | Flow: Blowdrive | 5 | 796% x2 | same | 189, 206 |
-| 2684 | Combo: Hurricane | 3 | 2577.5% x2 | same | 85, 44 |
+| 2684 | Combo: Hurricane | 3 | 3917.8% x2 | same | 85, 44 |
 | 2685 | Flow: Recoil Slam | 3 | 1146% x2 | same | 157, 255, 166 |
 | 2686 | Flow: Bombardment | 3 | 1146% x2 | same | 266, 266 |
 | 2689 | Combo: Splinter Thud | 3 | 6624% x2 | same | 265, 263 |

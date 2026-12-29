@@ -101,8 +101,8 @@ export function readBuilder(): KeptBuilder {
   if (!isRecord(stored)) return emptyBuilder()
   const of = CLASS_SPECS.find((one) => one.class === stored.class && one.spec === stored.spec)
   if (!of || typeof stored.seq !== 'string') return emptyBuilder()
-  // One kept while the app still had skill codes for Succession Ninja has codes.
-  const steps = fromSeq(seqInNumbers(stored.seq))
+  // One kept while the app still had skill codes for Succession Ninja has codes, and an old one may have another number of a skill.
+  const steps = fromSeq(seqInNumbers(stored.seq, of.class))
   return {
     ...of,
     steps: typeof stored.from === 'string' || knownSteps(steps) ? steps : [],

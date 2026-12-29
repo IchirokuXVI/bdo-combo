@@ -27,7 +27,7 @@ function scrollToSkill(column: HTMLElement) {
   if (column.getBoundingClientRect().top < margin) column.scrollIntoView({ block: 'start' })
 }
 
-const iconOf = (of: ClassSpec, no: string) => loadedSkillInfo(of.class)?.[no]?.iconUrl
+const iconOf = (of: ClassSpec, no: string) => loadedSkillInfo(of.class, of.spec)?.[no]?.iconUrl
 
 /**
  * The Skills page with the real data, at

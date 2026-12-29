@@ -1441,7 +1441,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/striker-succe
 
 **Check**: 4042 counts 4214% a hit and not 3571%, 1.18 times as much. 5357 straight after 2482 has no shard: 20 203% x 2.795 = 56 467%, all critical under Bloody Fang. A second 2482 with no skill between them cannot come out; after 5 uses of 5356 (6 fragments each) it can, after 4 it cannot. 2490 with 3 shards takes one and gives 10 fragments back, so 3 are left. 2490 does 2 x 3647% + 3 x 3647% = 18 235%, the last three from Prime: Discharge Energy.
 
-**Open questions**: the app lists 2490, 2550, 2554, 3035 and 3036 by their "Succession: ..." numbers (5365 to 5369), which have no data, so no combo can use them. Flash Step used on cooldown takes a shard by the game's files. The app does not count it.
+**Open questions**: Flash Step used on cooldown takes a shard by the game's files. The app does not count it.
 
 ## Striker Awakening
 

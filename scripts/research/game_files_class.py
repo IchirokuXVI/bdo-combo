@@ -212,16 +212,28 @@ as_played = lambda n: PLAYED_AS.get(n, n)  # noqa: E731
 # {skill: its form}, where only the form's tooltip says that it does another skill's damage and nothing leads to the form: Ultimate:
 # Shadow Eruption (1500) has 1242% of its own, but as 4604 it does the damage of Prime: Shadow Eruption. Filled for each spec.
 TEXT_OF = {}
+# {skill: its form}, where both do another skill's damage: how many times is what the form's tooltip says, as the game shows that
+# one with Succession learned. Flow: Bombardment (2554) says x1.5, 5367 does not (decision 0089, point 6). Filled for each spec.
+FACTOR_OF = {}
 text_of = lambda n: tooltip(S[TEXT_OF.get(n, as_played(n)), 1]["script"], LINES)  # noqa: E731
 
 
 def lent_lines(n):
     """[(times the other skill's damage, hits, most hits)] of a tooltip that gives a skill's damage as another's."""
+    if n not in FACTOR_OF:
+        return lent_in(n, text_of(n))
+    # Only how many times: a line that the form has more is damage of its own, such as that of Prime: Discharge Energy.
+    form = lent_in(n, tooltip(S[FACTOR_OF[n], 1]["script"], LINES))
+    return [(form[i][0] if i < len(form) else factor, *counts) for i, (factor, *counts) in enumerate(lent_in(n, text_of(n)))]
+
+
+def lent_in(n, text):
+    """`lent_lines` of these lines."""
     out = []
     if n in REPEATS:  # Blink: its tooltip says nothing, and its attacks are those of the skill before it
         count = sum(hit * times for _, hit, _, times in damage_lines(REPEATS[n]))
         return [(1.0, count, count)]
-    for x in text_of(n):
+    for x in text:
         if m := LENDS_ONE.search(x):
             out.append((1.0, int(m[1]), int(m[1])))
         elif LENDS_ALL.search(x):
@@ -453,6 +465,11 @@ for n in skills:
             replaced_by[old].add(n)
         elif base(n) == base(old):
             replaced_by[old].add(n)
+# Four orders of Nova that a Prime replaces, though the names differ by "Command: " and no text says it: read by hand, from their
+# keys, texts and what the Prime asks for (decision 0089, point 5; docs/research/game-files/succession-numbers.md).
+for old, prime in {5736: 5958, 5775: 5970, 5796: 5964, 5802: 5969}.items():
+    if {old, prime} <= skills:
+        replaced_by[old].add(prime)
 SOLE = "talent" if CLASS == 17 else "ascension"  # the one spec of a class without Prime skills, as our folders call it
 specs = {"succession": [], "awakening": []} if PASSIVE else {SOLE: []}
 AWAKENING = {n for n in skills if WINDOW[n] == "awakening"}
@@ -1155,6 +1172,7 @@ for spec, numbers in specs.items():
     pieces_of.cache_clear()
     damage_lines.cache_clear()
     TEXT_OF.clear()
+    FACTOR_OF.clear()
     if spec == "succession":
         TEXT_OF.update({n: m for n, m in FORMS.items() if damage_lines(n) and not damage_lines(m) and any(lends(x) for x in tooltip(S[m, 1]["script"], LINES))})
     damage_lines.cache_clear()
@@ -1164,6 +1182,10 @@ for spec, numbers in specs.items():
             damage_lines.cache_clear()
     print("does the damage its form's tooltip says", {f"{n} {name_of(n)}": text_of(n)[0] for n in TEXT_OF})
     lines_of.cache_clear()
+    if spec == "succession":
+        says = lambda m: any(lends(x) for x in tooltip(S[m, 1]["script"], LINES))  # noqa: E731
+        FACTOR_OF.update({n: m for n, m in FORMS.items() if n not in TEXT_OF and as_played(n) == n and not damage_lines(n) and not damage_lines(m) and says(n) and says(m)})
+    print("does another skill's damage as many times as its form says", {f"{n} {name_of(n)}": m for n, m in FACTOR_OF.items()})
     LENT.update({n: found for n in numbers if (found := lenders(n, set(numbers)))})
     LENT.update({n: frozenset({n, m}) for n, m in REPEATS.items()})
     first_piece.cache_clear()

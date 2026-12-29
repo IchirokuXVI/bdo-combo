@@ -1,7 +1,7 @@
 # Saved data
 
 Status: draft
-Last updated: 2026-12-26
+Last updated: 2026-12-29
 
 The shape of everything the user saves, and the rules for reading, changing
 and comparing it. From decisions
@@ -348,3 +348,11 @@ becomes its skill, 4719. A code the app does not know stays as it is. The
 combo kept in the builder and the skills left out in the generator are
 converted the same way. A folder's file keeps the codes until its record is
 saved again.
+
+Other numbers of a skill ([decision 0089](decisions/0089-one-number-for-a-succession-skill.md)). Until
+2026-12-29 the app listed some skills of Succession by a number the game does
+not put into a slot. They are read as the number it has now, in the same places
+and the same way, by `versions` and `twins` of `skill-versions.json`: 5368
+becomes 2490, and 4963 becomes 4964 in an item of the Witch. A link names no
+class, so a key of its `inputs` changes only by `versions`; so do the
+skills left out in the generator.
