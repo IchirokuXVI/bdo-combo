@@ -22,10 +22,12 @@ describe('what a class\'s mechanic adds to a skill', () => {
   })
 
   it('counts the worked examples of class-mechanics.md', () => {
-    // Mystic Awakening: 2 x 8723 + 12597 and 2 x 5038 + 2 x 5038.
+    // Mystic Awakening, with a shard: 2 x 8723 + 12597 and 2 x 5038 + 2 x 5038.
     const mystic = source(mysticFile)
-    expect(mystic.atEnd('2802', undefined)?.base).toBe(30043)
-    expect(mystic.atEnd('2790', undefined)?.base).toBe(20152)
+    const withShard = (skill: string) =>
+      mystic.atEnd(skill, undefined)!.under!(new Set(['state:shards:10'])).reduce((sum, { base }) => sum + base, 0)
+    expect(withShard('2802')).toBe(30043)
+    expect(withShard('2790')).toBe(20152)
     // Corsair Awakening: 6703, a Patraca, 2 x 9023 + 2 x 1962; 6692, 2 x 8886 + 2 x 2632.
     const corsair = source(corsairFile)
     expect(corsair.atEnd('6703', undefined)?.base).toBe(21970)

@@ -196,7 +196,7 @@ type OneUse = {
   /** What it does off cooldown with nothing special: its usual damage. */
   usual: number
   /** What counts now, in place of the usual damage or beside it. */
-  counts: readonly (Asks & { what: string; takes?: Readonly<Record<string, number>> })[]
+  counts: readonly (Asks & { what: string; by?: number; takes?: Readonly<Record<string, number>> })[]
   /** The best it could do in the same form, off cooldown, and what is missing for it. */
   best?: { percent: number; what: string; missing: readonly Missing[] }
   /** It does less because it is on cooldown. */
@@ -340,9 +340,13 @@ function factOfUse(source: MethodSource, skill: string, from: string | undefined
   const strong = use?.counts.find((one) => Object.keys(one.with ?? {}).length > 0 || !one.without)
   if (use && strong && !states.find((one) => strong.with?.[one.id])?.class_buff) {
     const uses = strong.takes ? `. ${takesText(states, strong.takes)}` : ''
-    // A version with the usual damage: it does more in the game, but how much is not known.
+    // A version with the usual damage. With a factor of 1 it does more in the game, but how much is not known.
     const more =
-      Math.abs(use.percent - use.usual) < SAME ? '. How much more it does is not known' : `, not ${damagePercent(use.usual)}`
+      Math.abs(use.percent - use.usual) >= SAME
+        ? `, not ${damagePercent(use.usual)}`
+        : strong.by === undefined
+          ? ''
+          : '. How much more it does is not known'
     return { label, value: strong.what, note: `Tooltip ${damagePercent(use.percent)}${more}${uses}` }
   }
   if (use?.best) {

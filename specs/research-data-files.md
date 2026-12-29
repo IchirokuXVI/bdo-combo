@@ -210,6 +210,7 @@ monster DP are in it for a passive for a time only ([decision 0087](decisions/00
 | `levels` | when uses of its skills stack | each level, lowest first: `gives`, `seconds` |
 | `by` | when not `always`, unless `counted` is `false` | skill number → how many levels a use climbs (1 with no `levels`) |
 | `spends` | no | a state of `class-mechanics.json`: only a use that uses up some of it sets the passive off |
+| `start` | no | `true`: up when a combo begins, at its highest level |
 | `counted` | no | `false`: no figure counts it; `note` says why |
 | `when` | no | when it works, in words |
 | `note` | with `counted` | the reason |
@@ -262,7 +263,7 @@ What a class builds up:
 | `gives` | `starts` | no | the starts of the skills that give it. Left out: every one |
 | `gives` | `plain` | no | `true`: only while none of the skill's `versions` counts |
 | `costs` | `state`, `skills`, `amount` | yes | how much of the state each use of these skills takes. A skill is there once |
-| `costs` | `needed` | no | `true`: with less than `amount` the skill cannot come out |
+| `costs` | `needed` | no | `true`: with less than `amount` the skill cannot come out. A number, above `amount`: with less than that. `amount` may then be 0: it asks for them and takes none |
 | `versions` | `skill`, `what`, `why`, `source`, `tooltip` | as above | `tooltip` has every one of `percents` |
 | `versions` | `percents` or `by` | no | the damage of each attack in playing order (a start with fewer has the last ones), or a factor on each. Neither: the usual damage. The first version that fits counts, so one after a version that asks for something may ask for nothing: it is what the skill does without |
 | `versions` | `starts` | no | the starts of the skill that have it. Left out: every one |
@@ -496,7 +497,7 @@ An entry of `skills`:
 | `no` | yes | the skill number (`SkillNo` in the game's files); unique. Each rank of a skill has its own |
 | `name` | yes | the skill's name in the source, rank included |
 | `classes` | yes | one or more names of `classes`, in that order: every class that has the skill |
-| `spec` | no | `Succession` or `Awakening`. Left out: neither, or not known |
+| `spec` | no | `Succession` or `Awakening`: every skill of the awakening window of a class with a Succession, free ones, passives and cores too ([decision 0088](decisions/0088-succession-has-no-awakening-skills.md)). Left out: neither, or not known |
 | `top` | no | on a lower rank of a skill: the `no` of its highest rank (same name without the rank number, same classes). Left out on the highest rank, and on every skill of the game-file data: each is a last rank, also when two skills share a name (Drakania's two halberd forms). A skill that a later version with another name replaces has that one: Crush III (9543) of Wukong has Crush to Bits! (9544), and so has its empowered version (9625) |
 | `base` | no | on the highest rank of a `Prime:`, `Succession:` or `Absolute:` skill: the `no` of the highest ranks of the skills it is a version of, ascending. Left out when none is found: it is a skill of its own. How they are found: [skill-classes.md](../docs/research/skill-classes.md), "Versions of a skill" |
 

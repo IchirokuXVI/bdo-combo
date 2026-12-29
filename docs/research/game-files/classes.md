@@ -165,11 +165,13 @@ frame it lands. `game-skills.json` leaves out such a start when no skill leads t
 
 What these rules changed, and what is still open: [`fixed-damage.md`](fixed-damage.md).
 
-**Awakening skills in Succession.** The files do not say which skills of the
-awakening window Succession keeps. 52 of them cost no skill points, counted
-over the 26 classes with two specs, and 49 of those are in our saved Succession
-tooltips; of the 643 that cost points, 19 are. So the data gives the free ones
-to both specs, and leaves the 19 out of Succession, `unverified`.
+**Awakening skills in Succession.** Succession has none: no skill of the
+awakening window can be learned there, free ones and passives too (owner,
+2026-12-29, [decision 0088](../../../specs/decisions/0088-succession-has-no-awakening-skills.md)).
+The files do not say it. Until that day the data gave Succession those that cost no skill
+points, such as the basic attack of the awakening weapon and the awakening
+class buff. The skills of Elvia are awakening skills too, so Succession does not
+have them either.
 
 **Which version of a skill.** One version of each, at its last rank: Succession has
 the Prime one, else the Absolute one, else the skill itself; Awakening the same

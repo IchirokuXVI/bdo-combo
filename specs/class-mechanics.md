@@ -1060,7 +1060,7 @@ With the secret weapon (6700) each does 25 or 30% more, but for one time in four
 
 **At the start**: no helper.
 
-**On cooldown**: 6704 Pirate's Life For Me may be used for 30% of its damage, by the sheet (S71), here and in Succession.
+**On cooldown**: 6704 Pirate's Life For Me may be used for 30% of its damage, by the sheet (S71). Succession does not have it ([decision 0088](decisions/0088-succession-has-no-awakening-skills.md)).
 
 **Needs**: N1 for the time of the Duo, N5 for its shots, N7 for the secret weapon, N11.
 
@@ -1192,26 +1192,40 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/mystic-awaken
 
 | | |
 |---|---|
-| Shards | a counter of 0 to 30, 10 for a shard; hits fill it by 1 to 4 each |
-| With a shard | 2802 Rising Dragon + 12 597%; 2790 Sea Burial + 5038% x2; each takes 1 |
-| With 2 | 2786 Wave Orb is charged at once |
-| With 3 | 2671, 3069, 3057, 3058 do more, by an unknown amount; each takes 1 |
-| Prey Hunt (2673) | a buff of 30 s: Thunder Pound and Rage Hammer hit harder |
+| Shards | a counter of 0 to 30 fragments, 10 for a shard |
+| With 1 | 2802 Rising Dragon + 12 597%; 2790 Sea Burial + 5038% x2; each takes 1. Without: the plain skill |
+| With 2 | 2786 Wave Orb brings the Sea Dragon (7339% x2) at once and takes 2. With fewer: 9698% x2. Charged by holding it has it without shards; let go early with 2, it takes them |
+| With 3 | 2671, 3069, 3057, 3058 do more, by an unknown amount; each takes 1. Counted plain |
+| 2673 Flow: Prey Hunt | comes out only with 3 shards and takes none. Attack Speed +20% for 20 s |
+| 2806 Tranquility | fills all 3. It has no time in our data, so it is no step |
+
+**Shards**: counted in fragments. Each hit gives its own amount, read from the game's files by [`game_files_shards.py`](../scripts/research/game_files_shards.py), which also checks our data against them. Not tested in the game yet.
+
+| fragments a hit | Awakening |
+|---|---|
+| 4 | 6455, 6794 |
+| 3 | 2685, 2787, 2791, 2792, 2795, 2803, 2935, 3066; 3054, its first hit only |
+| 2 | 2671, 2679, 2686, 2690, 2761, 2798, 2936, 3055, 3056, 3061, 3064, 3067, 3071, 3258, 6765 |
+| 1 | 2670, 2684, 2689, 2705, 3063; 2732 when it begins at its second attack (start b) |
+| hit by hit | 2779: 4, 4, 4, then 10; begun later 4, 4, 10 or 5, 10. 2805: 3, 3, 3, 2, 2. 3058: 0, 3, 3. 3062: 1, 0, 0, 0, 3, 3. 4059: 0, 3, 4, 4, 4 |
+| 30 with the use | 4058 Raging Wolf |
 
 **Simplification**
 
 | what | why it changes little |
 |---|---|
-| 2802 and 2790 always count with their shard | combo A spends 2 or 3 shards a pass and earns more than 22 pieces, with 2806 giving 30 more every 40 s |
 | the four skills that ask for 3 count plain, until question 45 is answered | they are pre-awakening skills, few in a combo |
+| the longer charge of a held Wave Orb with fewer than 2 shards is not counted | our data has its time with the shards |
 
-**Data**: the lines of 2802 and 2790 were added on 2026-12-28. 2672 does no damage and has no time, so it is no step.
+**Data**: the shards are counted since 2026-12-29. Before, 2802, 2790 and 2786 always had theirs. 2672 Crouching Wolf does no damage and has no time, so it is no step.
 
 **At the start**: 3 shards.
 
-**Needs**: N11. N2 and N3 only if the simplification is refused.
+**Needs**: N2, N3, N11.
 
-**Check**: 2802 counts 17 446 + 12 597 = 30 043%, the sum of its tooltip; 2790 counts 10 076 + 10 076 = 20 152%.
+**Check**: with a shard 2802 does 2 x 8723 + 12 597 = 30 043%, without one 17 446%; 2790 does 20 152% or 10 076% (`src/data/classMechanics.test.ts`).
+
+**Open questions**: does a second Hurricane Kick with no wait at the main weapon give 6 a hit, as in Succession? The files can be read so; 3 are counted.
 
 ## Ranger Awakening
 
@@ -1344,20 +1358,49 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/mystic-succes
 
 | | |
 |---|---|
-| Shards | 0 to 30 pieces, 10 for a shard |
-| Filled by | 3 filling skills in a row from nothing, 2 when they follow a spender at once (S219, a player) |
+| Shards | a counter of 0 to 30 fragments, 10 for a shard |
+| Skills in a row | up from the use of a Succession skill until a wait. While it is up, the hits of the next ones give more. A wait ends the row and leaves the fragments |
 | With 30 | 5404 13 556% x2, 5406 14 081% x2, 5408 17 137% x2: each takes all 30 |
-| With fewer | 6259% x2, 6226% x2, 6552% x2 |
+| With fewer | 6259% x2, 6226% x2, 6552% x2, and nothing is taken |
+| 5408 charged by holding | strong without shards too; it then takes those there are |
+| 2671 Savage Fang with 30 | does more, by an unknown amount, and takes 10. Counted plain |
+| 2673 Flow: Prey Hunt | comes out only with 30 and takes none, so a spender right after it is strong. Attack Speed +20% for 20 s |
 
-**Simplification**: a spender is strong when at least 2 filling skills stand between it and the spender before it, 3 if there is none before it. A wait or a dodge starts the count again. Which skills fill: all Succession attacks but Sea Burial and the spenders.
+**Shards**: each hit gives its own amount, read from the game's files by [`game_files_shards.py`](../scripts/research/game_files_shards.py), which also checks our data against them. "Additional" in the tooltips: what a row gives comes on top. Not tested in the game yet.
 
-**Data**: added 2026-12-28: both lines of the three spenders. 9 skills fill: the 8 whose tooltip says "Recovers Martial Spirits per attack" (5384, 5387, 5390, 5394, 5398, 5402, 5403, 5405) and 2787 Hurricane Kick, which a player's loop needs. 5408 charged by holding its key is strong with no shard. 4058 Raging Wolf gives all 3.
+| skills | fragments a hit | in a row |
+|---|---|---|
+| 2787, 5384, 5403, 5405 | 3 | 6 |
+| 3056, 3064, 5394, 5398; 3258 from the main weapon (starts a, b) | 2 | 4 |
+| 3063 | 1 | 2 |
+| 3065, 3068 | 0 | 2 |
+| 3059, 3060 | 0 | 1 |
+| 3054, its first hit only | 3 | 6 |
+| 5387 | 0 | 2, 2, 3, 3; begun later (starts c, d) 3, 3 |
+| 5390 | 0, then 3 | 1, 6, 4, 4, 6, 6; from start b 1, 6, 4, 6, 6 |
+| 5402 | 1, six of 0, then 5, 5 | 2, 1, 0, 1, 1, 0, 1, 8, 8 |
+| 2679 | 4 | 4 |
+| 2684, 2685, 2935 | 3 | 3 |
+| 2671, 2686, 2690, 2936, 3055 | 2 | 2 |
+| 2670, 2689, 2705; 2732 from start b | 1 | 1 |
+| 4059 | 0, 3, 4, 4, 4 | the same |
+| 4058 Raging Wolf | 30 with the use | the same |
 
-**At the start**: a loop: 3 shards. A single combo: none.
+What starts or keeps the row: 2679, 2787, 3054, 3056, 3059, 3060, 3063, 3064, 3065, 3068, 3258 (starts a, b), 5384, 5387, 5390, 5394, 5398, 5402, 5403, 5404 (starts a, b, c), 5405, 5406, 5407 and 5408. The other skills neither add to it nor end it.
+
+**Simplification**
+
+| what | why it changes little |
+|---|---|
+| 3055 Triple Flying Kick gives 2 a hit always | to one side the files give it no more in a row, to the other 4; which side our start is cannot be told |
+| the longer charge of a held 5408 with fewer than 30 is not counted | our data has its time with the shards |
+| a dodge does not end the row | a dodge is no step of a combo |
+
+**At the start**: a single combo: none, and no row. A loop: what its last pass leaves.
 
 **Needs**: N2, N3, N11, N12, N13.
 
-**Check**: Pansy's loop has 4 spenders with 2 or 3 skills before each: all strong, 2 x 27 112 + 34 274 + 28 162 = 116 660%. In the app since 2026-12-28 (`src/data/classStates.test.ts`).
+**Check** (`src/data/classStates.test.ts`): 2787 Hurricane Kick and 5384 Tornado Kick give 4 x 3 + 2 x 6 = 24 from nothing, so 5404 is weak; right after a spender 4 x 6 + 2 x 6 = 36, so it is strong. That is what S219 says: three skills from nothing, two after a spender. Pansy's loop has 4 strong spenders, 2 x 27 112 + 34 274 + 28 162 = 116 660%, when 5394 Hidden Claw lands all 6 hits before the first 5404: left after 4 of them there are 28.
 
 ## Striker Succession
 
@@ -1456,7 +1499,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/maehwa-succes
 
 | Arrows | 3183 Absolute: Stub Arrow loads three and fires a charged shot of its own, 2 × 3194%. Each 4244 Prime: Charged Stub Arrow uses one, for the same damage. 3183 loads again only when none is left, 14 s after the last (measured 2026-12-28) |
 
-**Simplification**: Red Blade is always on: a buff of 30 s that its skills renew (the owner, 2026-12-26). Only the second set of attacks counts. Tiger Blade (150 s) and Blade of Maehwa (180 s) are left out.
+**Simplification**: Red Blade is always on: a buff of 30 s that its skills renew (the owner, 2026-12-26). The second set of attacks counts, and All AP +24 ("during Red Blade", tooltip of 4176). The AP is up at the start, and for 30 s after each 4687 or 4177. Tiger Blade (150 s) and Blade of Maehwa (180 s) are left out.
 
 **Data**: added 2026-12-28: damage and time of the second set. The time matters as much: 4674 ends about 55 frames sooner.
 
@@ -1465,7 +1508,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/maehwa-succes
 **Needs**: N3, N4, N7, N11, N22.
 
 **Check**: 4687 once in 30 s keeps it on: no pass of a combo is longer than 14 s here. `3183 4244 4244 4244` is 4 × 6388 = 25 552%, a fourth 4244 is refused, and after a wait 3183
-comes 14 s after the last 4244.
+comes 14 s after the last 4244. `3183` alone, always critical, with the AP of Red Blade: 6388 × 2.795 × 269 / 245 = 19 603.
 
 ## Ranger Succession
 

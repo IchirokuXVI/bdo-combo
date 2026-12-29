@@ -11,26 +11,26 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 
 | | |
 |---|---|
-| active skills | 51 |
-| with damage | 36 |
-| hits explained | 36 |
+| active skills | 46 |
+| with damage | 33 |
+| hits explained | 33 |
 | hits not explained | 0 |
-| with ways into other skills | 35 |
-| starts | 63 |
-| pairs "start of A into B" with a way in | 1217 |
-| of them only with a condition that could not be judged | 146 |
+| with ways into other skills | 32 |
+| starts | 59 |
+| pairs "start of A into B" with a way in | 1134 |
+| of them only with a condition that could not be judged | 142 |
 
 ## Checks
 
 | check | result |
 |---|---|
 | skills and ranks in the class's windows, against [`skill-classes.json`](../skill-classes.json) | 220 the same class, 0 another class, 45 not in ours |
-| names, against [`skill-tooltips.json`](../ranger-succession/skill-tooltips.json) (S04, 2026-12-22) | 79 of 79 |
-| cooldowns | 79 of 79 |
-| tooltip lines | 594 the same; 16 only in the game, 16 only in ours |
-| key lines | 215 the same; 0 only in the game, 0 only in ours |
-| skills with damage | 30 in both; 3 only here, 28 only in ours |
-| hits against the tooltip | 14 same; 14 same, with a key held or pressed; 3 same, with every max used; 2 within the tooltip's max, on one enemy; 2 same, line by line; 1 within the tooltip's max |
+| names, against [`skill-tooltips.json`](../ranger-succession/skill-tooltips.json) (S04, 2026-12-22) | 77 of 77 |
+| cooldowns | 77 of 77 |
+| tooltip lines | 578 the same; 16 only in the game, 16 only in ours |
+| key lines | 213 the same; 0 only in the game, 0 only in ours |
+| skills with damage | 29 in both; 1 only here, 28 only in ours |
+| hits against the tooltip | 14 same; 12 same, with a key held or pressed; 2 within the tooltip's max, on one enemy; 2 same, line by line; 2 same, with every max used; 1 within the tooltip's max |
 | the time rule against the lengths stored in the class's file | 4266 of 4270 directly, 4 more when counted in steps of 1/100 s; 40 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 1503 of 141038: word 216 1501, word 246 2 |
 
@@ -46,10 +46,10 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 1093 | Charging Wind IV | damage only in ours | | replaced here by 4186 Prime: Charging Wind III |
 | 1098 | Will of the Wind V | damage only in ours | | replaced here by 2857 Absolute: Will of the Wind |
 | 1100 | Tearing Arrow III | damage only in ours | | replaced here by 4196 Prime: Tearing Arrow IV |
-| 1101 | Ultimate: Tearing Arrow | damage only in ours | | no way in the class's file starts it; 8 attacks of other skills' pieces have its number |
-| 1102 | Extreme: Charging Wind | damage only in ours | | no way in the class's file starts it; 94 attacks of other skills' pieces have its number |
+| 1101 | Ultimate: Tearing Arrow | damage only in ours | | replaced by 4196 Prime: Tearing Arrow IV |
+| 1102 | Extreme: Charging Wind | damage only in ours | | replaced by 4117 Prime: Extreme Charging Wind |
 | 1105 | Penetrating Wind IV | damage only in ours | | replaced here by 4199 Prime: Penetrating Wind IV |
-| 1112 | Ultimate: Razor Wind | damage only in ours | | no way in the class's file starts it; 6 attacks of other skills' pieces have its number |
+| 1112 | Ultimate: Razor Wind | damage only in ours | | replaced by 4193 Prime: Razor Wind IV |
 | 1126 | Blasting Gust III | damage only in ours | | replaced here by 4187 Prime: Blasting Gust III |
 | 1251 | Round Kick IV | damage only in ours | | replaced here by 2864 Absolute: Round Kick |
 | 1253 | Evasive Shot III | damage only in ours | | replaced here by 2860 Absolute: Evasive Shot |
@@ -66,22 +66,20 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 2865 | Absolute: Blasting Gust | damage only in ours | | replaced here by 4187 Prime: Blasting Gust III |
 | 2866 | Absolute: Descending Current | damage only in ours | | replaced here by 4190 Prime: Descending Current III |
 | 4107 | Succession: Feathers of Lemoria | damage only in ours | | in no skill window of the game, and no key starts it; 74 attacks of other skills' pieces have its number |
-| 1871 | Kamasylven Sword Training V | damage only here | | in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out |
-| 1872 | Spirit's Shackles | damage only here | | in the awakening window and costs no skill points, so taken as given to every spec; our list leaves it out |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
 
 Left out of the table: 16 lines that differ by an "x" the website dropped.
 
-Conditions that could not be judged, by the pairs that need them: `rage points(4,10000,0)` 50; `endurance(0,2,0)` 46; `not learned(1895)` 45; `hit connected` 5.
+Conditions that could not be judged, by the pairs that need them: `endurance(0,2,0)` 46; `rage points(4,10000,0)` 46; `not learned(1895)` 45; `hit connected` 5.
 
 4107 Succession: Feathers of Lemoria (953% x2) adds attacks to: Prime: Penetrating Wind IV.
 
 ## Left out
 
-60 skills of the class's windows are not used here. All are in `left_out` of the data file, with the reason:
+65 skills of the class's windows are not used here. All are in `left_out` of the data file, with the reason:
 
 - 28: replaced by a later version, or the form or a stronger version of a skill
-- 15: Awakening only: asks for the awakening weapon or stands in its window
+- 20: Awakening only: asks for the awakening weapon or stands in its window
 - 11: nothing starts it: a passive or not in use
 - 6: a core: one is chosen, and none is taken as chosen
 
@@ -104,8 +102,6 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 382 | Flow: Air Explosion Shot | 12 | 1836% x2 | same | 88 |
 | 1390 | Moving Shot III | 0 | 1072% x1 | same | 40 |
 | 1416 | Flow: Bypassing Wind | 6 | 3076% x2 | same | 62, 85, 104, 62 |
-| 1871 | Kamasylven Sword Training V | 0 | 871% x1, 871% x1, 871% x1, 871% x1, 871% x1, 871% x1 | same, with a key held or pressed | 127, 247 |
-| 1872 | Spirit's Shackles | 15 | 1024% x2 | same, with a key held or pressed | 47 |
 | 1895 | Binding Arrow | 7 | 6413% x2, 2584% x2 | same, line by line | 201, 165 |
 | 2737 | Squall Shot | 8 | 8346% x2 | same, with every max used | 96 |
 | 2738 | Tearing Shot | 8 | 4719% x2 | same | 71 |
@@ -134,4 +130,3 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 4199 | Prime: Penetrating Wind IV | 7 | 7161% x2 | same | 77, 77, 100, 77 |
 | 4235 | Prime: Nature's Tremble | 7 | 6770% x2 | same | 206, 190 |
 | 4236 | Prime: Regeneration | 7 | 8127% x2 | same | 191 |
-| 6134 | Elvia: Distorted Commune | 15 | 3715% x1 | same, with every max used | 179 |

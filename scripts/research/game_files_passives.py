@@ -58,6 +58,7 @@ BY = {
     329: {1: 'Fierce Strike'},
     361: {1: 'Flash Stance Shift'},
     423: {1: 'Gale'},
+    4170: {1: 'Decapitation, Dragon Bite'},
     8769: {1: 'Wood: Bend, Wood: Stake, Fire: Blaze, Fire: Spread, Earth: Till, Earth: Reap, Metal: Temper, Metal: Pour, Water: Weave, Water: Current'},
     8745: {1: """Cloudspire, Fog Cleave, Cloudveil, Chain: Shade Slash, Chain: Ricochet, Chain: Final Slash, Flow: Fog Scatter,
         Blade Waltz, Cloud Shield, Cloud General, Fogbloom"""},
@@ -79,11 +80,15 @@ MOXIE = 1763
 NOT_MOXIE = 'Greatsword Training, Greatsword Defense, Head Chase'
 # Each use climbs one or more of its levels; without this, the highest buff of a timed passive is what it gives.
 STACKS = {5053, 5227, 6274, 8745, 9849}
+# Up at the start of a fight. Red Blade: the tooltip of Prime: Blooming Stride (4176) says "All AP +24 during Red Blade", and the files
+# have that buff here, given by the hits of Prime: Decapitation and Prime: Dragon Bite.
+UP_AT_START = {4170}
 # When a passive that is not always on works, in words.
 WHEN = {
     329: 'on hits of Fierce Strike',
     361: 'on hits of Flash Stance Shift',
     423: 'using Gale',
+    4170: 'during Red Blade, which a fight starts with and the listed skills start again',
     1763: 'awakening skill attacks with 5 or more enemies near; +10% with fewer',
     2546: 'using Flow: Prey Hunt in Succession, or a skill that uses up Martial Spirits for more damage',
     2622: 'using the listed skills',
@@ -103,7 +108,6 @@ BY_HAND = {2622: CRIT_10, 5457: CRIT_10, 8769: {'gives': {'special_damage': 0.02
 # Never counted for a combo, and why.
 NOT_COUNTED = {
     4135: 'Shield Chase (1483) has it as a buff of its own (overrides.json)',
-    4170: 'game files only: no tooltip says that it gives AP',
     5989: 'game files only: its tooltip does not say it, and nothing says when it works',
     8769: 'a Fire skill near an Elemental Circle; the tooltip says "on nearby allies", so whether Dosa gets it is not known',
     4936: 'one of four such passives, for one element each: which one the player has is not known',
@@ -209,7 +213,8 @@ def rows(tables):
                     why = {'counted': False, 'note': 'which skills set it off is not known'}
                 found.append({**row, **levels[-1], 'always': False, **({'levels': levels} if number in STACKS else {}),
                               **({'when': WHEN[number]} if number in WHEN and by else {}), **({'by': by} if by else {}),
-                              **({'spends': SPENDS[number]} if number in SPENDS and by else {}), **why})
+                              **({'spends': SPENDS[number]} if number in SPENDS and by else {}),
+                              **({'start': True} if number in UP_AT_START and by else {}), **why})
         for number, name in EVERY_CLASS.items():
             always, _ = gives([number], tables)
             found.append({'skill': number, 'name': name, 'ranks': 1, 'gives': always, 'always': True})

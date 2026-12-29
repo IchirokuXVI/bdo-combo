@@ -107,8 +107,11 @@ export type GiveData = Asks & {
   plain?: true
 }
 
-/** Skills that take so much of a state with every use, from its start. `needed`: with less they cannot come out. */
-export type CostData = { state: string; skills: readonly number[]; amount: number; needed?: true }
+/**
+ * Skills that take so much of a state with every use, from its start. `needed`: with less they cannot come out; a
+ * number: with less than that, when they ask for more than they take.
+ */
+export type CostData = { state: string; skills: readonly number[]; amount: number; needed?: true | number }
 
 /** Other damage of a skill's own hits while something is up. The first of a skill that fits counts. */
 export type Version = Sourced &

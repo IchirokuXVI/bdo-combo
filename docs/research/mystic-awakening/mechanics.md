@@ -1,6 +1,6 @@
 # Mystic Awakening: mechanics and combos
 
-Checked: 2026-12-27. Region: NA/EU. Patch: 2026-12-24 (client 3561).
+Checked: 2026-12-29. Region: NA/EU. Patch: 2026-12-24 (client 3561).
 Tooltips: S04 and the installed client, by [`game_files_tables.py`](../../../scripts/research/game_files_tables.py).
 Numbers of ours are `computed` by [`combo_compare.mjs`](../../../scripts/research/combo_compare.mjs) with the app's code.
 How to read this page: [class-mechanics.md](../class-mechanics.md). The combos are for comparing, not for the app.
@@ -12,12 +12,12 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | field | value |
 |---|---|
 | kind | `state` |
-| built by, how much | certain skill hits (2622 names no amount for each); 2806 Tranquility (40 s) fills them; 2786 Wave Orb charged in full needs none |
-| most, and how long | 3 shards; the counter is 10 for a shard; they stay until used, as far as the tooltips say |
+| built by, how much | each hit gives 0 to 10 fragments, by the game's files ([`game_files_shards.py`](../../../scripts/research/game_files_shards.py)); the amounts are in [class-mechanics.md](../../../specs/class-mechanics.md#mystic-awakening). 2806 Tranquility (40 s) fills them; 2786 Wave Orb charged in full needs none |
+| most, and how long | 3 shards; the counter is 10 fragments for a shard; they stay until used, as far as the tooltips say |
 | what it changes | with 1: the Sea Dragon effect on 2802 Rising Dragon (12 597% more, Damage Reduction -20) and 2790 Sea Burial (5038% x2 more). With 2: Wave Orb's Sea Dragon (7339% x2) without the charge. With 3: 3069 Roaring Tiger, 2671 Savage Fang, 3058 Soul Basher, 3057 Sweeping Kick do more (how much: `unverified`), and 2672 Crouching Wolf gives Attack Speed +20% for 20 s in place of +10% for 10 s |
 | used up or runs out | 1 for each use, 2 for Wave Orb without a charge |
 | when it does not work | too few shards: the plain skill comes |
-| what the app does today | the plain skill is counted: 17 446 of 30 043% for 2802, 10 076 of 20 152% for 2790 |
+| what the app does today | counted by the fragments of each hit since 2026-12-29, from 3 shards at the start. 2802, 2790 and 2786 take theirs, and do their plain damage without |
 | source of each value | tooltips of 2622, 2802, 2790, 2786, 2672; `sub resource(4,10 to 30,0)` in the ways in |
 
 ### Prey Hunt
@@ -125,17 +125,37 @@ players, not tested by us.
 
 **E**, S256, keys: Shift + LMB (1 hit), Shift + RMB, SPACE with 3 shards, Shift + Q, (W + F), LMB, S + RMB, LMB + RMB, S + C, LMB, LMB, W + RMB, RMB, RMB, Hurricane Kick from a quick slot, LMB, LMB, LMB.
 
-**In the app**: right since 2026-12-28: the shard of 2802 and 2790 counts. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
+**In the app**: right since 2026-12-29: the shards of 2802, 2790 and 2786 are counted. The table of every spec is in [class-mechanics-app.md](../class-mechanics-app.md).
 
 **Buffs, 2026-12-29** (`computed`): 2712 gives the monster DP -8 of 3068, and 2673 Flow: Prey Hunt Attack Speed +20% for 20 s. No skill does less: the steps of the old best score the same before and after, but the search no longer finds that combo, so its figure is a little lower. Best of the generator at 10 s: 77 504 %/s, against 77 852 before. [How it was found](../game-files/uncounted-buffs.md).
+
+**Fragments of each hit, 2026-12-29** (`computed`). Before, 2802, 2790 and 2786 always had their shards. Now each hit fills them and each use takes them.
+
+| combo | before | with the fragments |
+|---|---|---|
+| best of the generator at 10 s | 77 504 %/s | 84 700 %/s: 2802, 2795, 6455, 2786, 6794, 2798, 2936, 2787, 3063, 2689, 2690, 3068, 2790, 2792, 2802, 6794 |
+| the same steps as the best before | 77 504 %/s | 77 504 %/s: it never runs out |
+| the steps of the best now | 79 183 %/s | 84 700 %/s |
+
+Why more: straight after Gushing Waters, Wave Orb came out with 9698% x2 only. The files give it the Sea Dragon there too, with 2 shards: 7339% x2 more. The rest is the search, which now finds steps it did not reach.
+
+A row of skills, which gives more in Succession, counts nothing here: the files ask for Mystic's Force (5373).
 
 Still missing: the shard version of four pre-awakening skills (question 45). Since no player uses them in Awakening, it matters little here.
 
 ## Open questions
 
-- How many shards each skill gives: the tooltips name the skills that spend, not how much the others give.
+- Hurricane Kick (2787) is the one skill whose row does not ask for Mystic's Force in the files, and waiting with the gauntlets does not end it. So a second one may give 6 a hit. 3 are counted.
 
 For the game (a test by the owner):
 
-- Mystic: from no shards, how many skills does it take to have 3?
+From no shards, on one scarecrow with every hit landing; look at the shards shown:
+
+| what | keys | by the files | why |
+|---|---|---|---|
+| 2805 Infinite Fortitude | its quick slot, once | 3 + 3 + 3 + 2 + 2 = 13: 1 shard | the tooltip says 1 a hit: 5, no shard |
+| 2779 Tidal Burst, begun at its third attack | Shift + RMB, RMB held, out of a skill that leads into it there | 5, then 10 for each last hit | the tooltip says 4 |
+| Hurricane Kick twice | 2787 from its quick slot, wait out its cooldown with the gauntlets in hand, 2787 again | 12 + 12 = 24: 2 shards. With the row 12 + 24: 3 shards | see the first open question |
+| 2786 Wave Orb | with 2 shards LMB + RMB, let go at once; again with 0 or 1, held to the full charge | first: the Sea Dragon, 2 shards less. Held: the Sea Dragon, no shard less, and a longer charge | how much longer the charge is without shards |
+
 - Mystic Awakening: do shards fade when you stop fighting?

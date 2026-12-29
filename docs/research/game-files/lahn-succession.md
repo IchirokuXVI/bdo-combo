@@ -11,28 +11,28 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 
 | | |
 |---|---|
-| active skills | 55 |
-| with damage | 37 |
-| hits explained | 37 |
+| active skills | 52 |
+| with damage | 36 |
+| hits explained | 36 |
 | hits not explained | 0 |
-| with ways into other skills | 37 |
-| starts | 57 |
-| pairs "start of A into B" with a way in | 1445 |
-| of them only with a condition that could not be judged | 107 |
+| with ways into other skills | 36 |
+| starts | 56 |
+| pairs "start of A into B" with a way in | 1383 |
+| of them only with a condition that could not be judged | 53 |
 
 ## Checks
 
 | check | result |
 |---|---|
 | skills and ranks in the class's windows, against [`skill-classes.json`](../skill-classes.json) | 241 the same class, 0 another class, 45 not in ours |
-| names, against [`skill-tooltips.json`](../lahn-succession/skill-tooltips.json) (S04, 2026-12-22) | 94 of 94 |
-| cooldowns | 94 of 94 |
-| tooltip lines | 679 the same; 1 only in the game, 1 only in ours |
-| key lines | 227 the same; 0 only in the game, 0 only in ours |
-| skills with damage | 35 in both; 1 only here, 35 only in ours |
-| hits against the tooltip | 22 same; 8 same, with a key held or pressed; 3 each tooltip line alone; 3 same, with every max used; 1 within the tooltip's max |
+| names, against [`skill-tooltips.json`](../lahn-succession/skill-tooltips.json) (S04, 2026-12-22) | 89 of 89 |
+| cooldowns | 89 of 89 |
+| tooltip lines | 645 the same; 0 only in the game, 0 only in ours |
+| key lines | 217 the same; 0 only in the game, 0 only in ours |
+| skills with damage | 34 in both; 1 only here, 33 only in ours |
+| hits against the tooltip | 22 same; 8 same, with a key held or pressed; 3 each tooltip line alone; 2 same, with every max used; 1 within the tooltip's max |
 | the time rule against the lengths stored in the class's file | 4371 of 4376 directly, 4 more when counted in steps of 1/100 s; 63 with slow motion left out |
-| ways into a skill, on foot, with a condition that has no name | 43008 of 170944: kind 21 42681, word 216 314, word 75 13 |
+| ways into a skill, on foot, with a condition that has no name | 327 of 170944: word 216 314, word 75 13 |
 
 ## Differences
 
@@ -42,7 +42,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 2958 | Coax | damage only in ours | | replaced here by 3310 Absolute: Coax |
 | 2959 | Salp'uri Purge | damage only in ours | | replaced here by 4914 Prime: Salp'uri Purge |
 | 2976 | Pendulum Kick III | damage only in ours | | replaced here by 3302 Absolute: Pendulum Kick II |
-| 2977 | Flow: Pendulum Kick II | damage only in ours | | no way in the class's file starts it; 4 attacks of other skills' pieces have its number |
+| 2977 | Flow: Pendulum Kick II | damage only in ours | | replaced by 3302 Absolute: Pendulum Kick II |
 | 2981 | Crescent Barrage V | damage only in ours | | replaced here by 4898 Prime: Crescent Barrage III |
 | 2986 | Blooming Nether Flower VI | damage only in ours | | replaced here by 4909 Prime: Blooming Nether Flower IV |
 | 2989 | Berated Ghost IV | damage only in ours | | replaced here by 3306 Absolute: Berated Ghost |
@@ -58,12 +58,10 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 3019 | Dismemberment IV | damage only in ours | | replaced here by 3317 Absolute: Dismemberment |
 | 3021 | Catasetum III | damage only in ours | | replaced here by 3318 Absolute: Catasetum |
 | 3024 | Wind Orchid IV | damage only in ours | | replaced here by 3319 Absolute: Wind Orchid |
-| 3026 | Flow: Sacred Dance III | damage only in ours | | no way in the class's file starts it; 16 attacks of other skills' pieces have its number |
+| 3026 | Flow: Sacred Dance III | damage only in ours | | replaced by 3320 Absolute: Sacred Dance |
 | 3149 | Spring Breeze III | damage only in ours | | replaced here by 4901 Prime: Spring Breeze III |
 | 3152 | Ethereal Dance | damage only in ours | | replaced here by 3322 Absolute: Ethereal Dance |
 | 3224 | Moon Slash IV | damage only in ours | | replaced here by 3300 Absolute: Moon Slash |
-| 3266 | Crimson Glaives Training V | damage only in ours | | in the awakening window and costs skill points; the files do not say whether Succession can have it |
-| 3296 | Bridled Despair IV | damage only in ours | | in the awakening window and costs skill points; the files do not say whether Succession can have it |
 | 3303 | Absolute: Crescent Barrage | damage only in ours | | replaced here by 4898 Prime: Crescent Barrage III |
 | 3305 | Absolute: Blooming Nether Flower | damage only in ours | | replaced here by 4909 Prime: Blooming Nether Flower IV |
 | 3307 | Absolute: Cymbidium | damage only in ours | | replaced here by 4905 Prime: Cymbidium IV |
@@ -76,9 +74,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
 | | 1 pieces | time rule | largest: 0.8 of 30 per second | of the party skill or a film: no skill with damage uses them |
 
-Left out of the table: 1 lines that differ by an "x" the website dropped.
-
-Conditions that could not be judged, by the pairs that need them: `kind21?(1,0,0)` 54; `not learned(7154)` 53.
+Conditions that could not be judged, by the pairs that need them: `not learned(7154)` 53.
 
 Leaps, taken to land on level ground: 3004 Morning Dew III, 3312 Absolute: Fragrant Stigma, 3322 Absolute: Ethereal Dance, 3326 Cymbidium Trail, 4901 Prime: Spring Breeze III.
 
@@ -92,10 +88,10 @@ A "Succession: ..." skill that nothing starts: the skill of the same name does i
 
 ## Left out
 
-68 skills of the class's windows are not used here. All are in `left_out` of the data file, with the reason:
+71 skills of the class's windows are not used here. All are in `left_out` of the data file, with the reason:
 
 - 34: replaced by a later version, or the form or a stronger version of a skill
-- 17: Awakening only: asks for the awakening weapon or stands in its window
+- 20: Awakening only: asks for the awakening weapon or stands in its window
 - 11: nothing starts it: a passive or not in use
 - 6: a core: one is chosen, and none is taken as chosen
 
@@ -146,5 +142,4 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 4916 | Prime: Furious Chase | 7 | 1002% x2, 2505% x2 | same, with a key held or pressed | 268 |
 | 4917 | Prime: Blade Dance | 5 | 3840% x2, 4480% x3 | same, with every max used | 225 |
 | 4919 | Prime: Bleeding Hearts | 7 | 3664% x3, 2290% x3 | same | 188 |
-| 6125 | Elvia: Hastened Expiration | 15 | 3020% x2, 3020% x2 | same, with every max used | 319 |
 | 7154 | Fatal Attraction | 10 | 2756% x1, 4479% x1 | same, with a key held or pressed | 245, 173, 233 |
