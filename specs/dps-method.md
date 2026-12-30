@@ -686,7 +686,7 @@ Absolute: Sudden Attack ("LMB after sprinting"), which no skill leads into:
 
 ### The weapon in hand
 
-[Decision 0090](decisions/0090-the-weapon-in-hand.md) (`proposed`). Only in a
+[Decision 0090](decisions/0090-the-weapon-in-hand.md). Only in a
 spec whose data has two weapons, main and awakening
 ([research-data-files.md](research-data-files.md), "The weapon in hand").
 `from` of a skill takes the place of `begins` and of its `behind`.

@@ -1,8 +1,8 @@
 # 0090: The weapon in hand is followed through a combo
 
-Status: proposed
+Status: accepted
 Date: 2026-12-30
-Decided by: the owner said the goal and tested the Quick Slot rule on 2026-12-29; the record waits for them
+Decided by: the owner, 2026-12-30; they said the goal and tested the Quick Slot rule on 2026-12-29
 
 ## Context
 
