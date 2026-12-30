@@ -29,7 +29,7 @@ was tested with footage of Ninja and Kunoichi only. For Ranger Awakening, 29 of
 | [Guardian Succession](guardian-succession.md) | 51 | 37 | 37 | 37 | 1674 | 70 |
 | [Lahn Succession](lahn-succession.md) | 55 | 37 | 37 | 37 | 1445 | 107 |
 | [Witch Succession](witch-succession.md) | 67 | 40 | 39 | 40 | 2322 | 62 |
-| [Dark Knight Succession](dark-knight-succession.md) | 56 | 40 | 40 | 39 | 1584 | 56 |
+| [Dark Knight Succession](dark-knight-succession.md) | 52 | 37 | 37 | 36 | 1389 | 54 |
 | [Woosa Awakening](woosa-awakening.md) | 65 | 48 | 48 | 48 | 3274 | 133 |
 | [Musa Awakening](musa-awakening.md) | 70 | 55 | 55 | 55 | 2079 | 52 |
 | [Lahn Awakening](lahn-awakening.md) | 69 | 51 | 51 | 51 | 2169 | 52 |
@@ -39,7 +39,7 @@ was tested with footage of Ninja and Kunoichi only. For Ranger Awakening, 29 of
 | [Mystic Awakening](mystic-awakening.md) | 76 | 62 | 61 | 61 | 4900 | 246 |
 | [Ranger Awakening](ranger-awakening.md) | 68 | 48 | 48 | 46 | 1661 | 166 |
 | [Sorceress Awakening](sorceress-awakening.md) | 71 | 49 | 49 | 48 | 1655 | 85 |
-| [Dark Knight Awakening](dark-knight-awakening.md) | 74 | 53 | 53 | 52 | 1928 | 42 |
+| [Dark Knight Awakening](dark-knight-awakening.md) | 73 | 54 | 54 | 53 | 1979 | 45 |
 | [Sorceress Succession](sorceress-succession.md) | 55 | 39 | 39 | 39 | 1553 | 54 |
 | [Warrior Awakening](warrior-awakening.md) | 77 | 54 | 52 | 54 | 2325 | 59 |
 | [Shai Talent](shai-talent.md) | 49 | 21 | 21 | 21 | 555 | 0 |
@@ -56,7 +56,7 @@ was tested with footage of Ninja and Kunoichi only. For Ranger Awakening, 29 of
 | [Maehwa Succession](maehwa-succession.md) | 57 | 41 | 40 | 41 | 1598 | 67 |
 | [Hashashin Awakening](hashashin-awakening.md) | 63 | 45 | 45 | 44 | 2612 | 146 |
 | [Valkyrie Awakening](valkyrie-awakening.md) | 76 | 54 | 54 | 54 | 2327 | 60 |
-| [Archer Ascension](archer-ascension.md) | 64 | 50 | 50 | 49 | 3400 | 41 |
+| [Archer Ascension](archer-ascension.md) | 64 | 50 | 50 | 49 | 3586 | 41 |
 | [Warrior Succession](warrior-succession.md) | 59 | 41 | 40 | 41 | 2063 | 66 |
 | [Striker Succession](striker-succession.md) | 59 | 45 | 45 | 45 | 2662 | 202 |
 | [Mystic Succession](mystic-succession.md) | 59 | 47 | 46 | 47 | 3254 | 118 |

@@ -99,6 +99,9 @@ Names alone also join too much and too little. Since 2026-12-29 what the game's 
 another `base`, and the Witch loses four numbers of the Wizard. The table then has 4,025 numbers with a `top` and 867 versions with a `base`.
 The counts of this part are those of the names. The lists: [`game-files/succession-numbers.md`](game-files/succession-numbers.md).
 
+`replaced` (2026-12-30, decision 0092) says for each class and spec which skill takes the place of this one, from `left_out` of the game-file data. It hides
+105 rows that names, `top` and `base` left in the app's lists: 69 in Succession and 36 in Awakening.
+
 A later version with another name has no rank in it that says so. Since 2026-12-28 the game's files
 give it: 15 skills of Wukong (Crush III, 9543) have the last version (Crush to Bits!, 9544) as their `top`,
 and with them their lower ranks and empowered versions, 48 numbers in all.

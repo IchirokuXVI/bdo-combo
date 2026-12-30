@@ -53,6 +53,9 @@ skills a class and spec has"):
                 Moonlight" is the base of "Absolute: Black Moonlight").
                 Left out when none is found: the version is then a skill
                 of its own. The counts per class are printed.
+    replaced    where another skill takes its place in a spec, as `left_out`
+                of the game-file data says ("replaced by N"): {spec: {class: N}}.
+                The app does not list it there (decision 0092).
     Names say too much and too little: docs/research/skill-versions.json
     (skill_versions_check.py, from the game's skill table) then corrects
     the two, and the classes (decision 0089): a "Succession: ..." number
@@ -161,6 +164,19 @@ def later_versions():
             for n, skill in skills.items():
                 for version in skill.get('versions', {}).values():
                     out.update({rank: int(n) for rank in version.get('ranks', [])})
+    return out
+
+
+def replaced():
+    """{number: {spec: {class: the skill that replaces it there}}}, from `left_out` of the game-file data."""
+    out = {}
+    for path in sorted(glob.glob(os.path.join(GAME_FILES, '*.json'))):
+        with open(path, encoding='utf-8') as fh:
+            data = json.load(fh)
+        for spec, gone in data.get('left_out', {}).items():
+            for n, row in gone.items():
+                if m := re.match(r'replaced by (\d+) ', row['why']):
+                    out.setdefault(int(n), {}).setdefault(spec.capitalize(), {})[data['class']] = int(m.group(1))
     return out
 
 
@@ -454,6 +470,7 @@ def main():
     if not args.by_name:
         correct(kept, top, base)
     if not args.no_write:
+        gone = {} if args.by_name else replaced()
         lines = []
         for n in sorted(kept):
             s = kept[n]
@@ -464,6 +481,8 @@ def main():
                 entry['top'] = top[n]
             if n in base:
                 entry['base'] = base[n]
+            if n in gone and n not in top:
+                entry['replaced'] = gone[n]
             lines.append('  ' + json.dumps(entry, ensure_ascii=False))
         head = {
             'checked': checked,

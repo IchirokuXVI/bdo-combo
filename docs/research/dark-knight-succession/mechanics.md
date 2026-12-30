@@ -72,7 +72,7 @@ For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game
 | It costs nothing to keep: every combo read has a marking skill before each of the three that explode it | computed | combos A to C |
 | Start with Pervasive Darkness (AP and attack speed), then Spirit Legacy or Unveiled Fate for monster DP; after that whatever is ready | player | S183, 2026-10-28; S184 says the same |
 | 4801 Kamasylvia Slash is held to full charge | player | S185, 2025-09-24 |
-| Never first: 2341, 2346, 2348, 2378, 3074, 3084, 3087, 4810 Prime: Pervasive Darkness, 6768, 6769 | files | `class_mechanics_facts.py`, FIRST |
+| Never first: 2341, 2346, 2378, 3074, 3084, 3087, 4810 Prime: Pervasive Darkness, 6768, 6769 | files | `class_mechanics_facts.py`, FIRST |
 
 **C**, Borsty, S185, keys matched by us: 3075 Absolute: Unveiled Dagger, 4812 Prime: Air Strike, 6768 Flow: Vedir Strike, 4809 Prime: Slanted Balance, 4810 Prime: Pervasive Darkness, 4821 Prime: Spirit Legacy, 2415 Blooming Black Rose, 4794 Prime: Enforcement, 4808 Prime: Lunacy of Vedir, 4798 Prime: Wheel of Fortune, 4801 Prime: Kamasylvia Slash charged, 4791 Prime: Ravage Rake (2).
 

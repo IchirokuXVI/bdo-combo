@@ -75,4 +75,16 @@ describe('the skills of a class with no research', () => {
     expect(named('Awakening', 'Black Moonlight')).toEqual([3121])
     expect(named('Succession', 'Ninja Step')).toEqual([1684])
   })
+
+  test('a skill that another one replaces is not listed in that spec', async () => {
+    // Decision 0092. The Witch's 4949 Prime: Blizzard: Domain replaces 3139 Absolute: Blizzard, which replaces 846
+    // Ultimate: Blizzard: the names do not say it.
+    const table = await loadSkillTable()
+    const blizzards = (spec: string) =>
+      classSkills(table, 'Witch', spec)
+        .map((entry) => entry.no)
+        .filter((no) => [846, 3139, 4949].includes(no))
+    expect(blizzards('Succession')).toEqual([4949])
+    expect(blizzards('Awakening')).toEqual([3139])
+  })
 })

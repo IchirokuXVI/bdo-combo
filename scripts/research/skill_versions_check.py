@@ -63,7 +63,8 @@ def class_skills(table, name, succession):
     for e in alone:
         if absolute(e) or succession:
             rows.setdefault(e["no"], e)
-    return rows
+    # Archer, Scholar, Shai and Wukong have one spec, and nothing listed there is replaced.
+    return {n: e for n, e in rows.items() if name not in e.get("replaced", {}).get("Succession" if succession else "Awakening", {})}
 
 
 def read(path):

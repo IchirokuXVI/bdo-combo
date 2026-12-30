@@ -1,6 +1,6 @@
 # Skills the files cannot settle
 
-Checked: 2026-12-28. Client 3561, EU install. Region: NA/EU.
+Checked: 2026-12-30. Client 3561, EU install. Region: NA/EU.
 Figures are the damage of one use, `computed` by the app's code from
 `game-skills.json`. The rules named here are in
 [`dps-method.md`](../../../specs/dps-method.md), "A class from the game's files".
@@ -17,6 +17,7 @@ Ultimate: Nemesis Slash of Musa, 3 hits of 3120% as the files have it, the blade
 | class and spec | skill | keys | in the files | counted now | if the test shows | then |
 |---|---|---|---|---|---|---|
 | Witch, both | 2169 Earthen Eruption, "2452% x3, 3538% x4, 4046% x3" | F, played to its end | the last three attacks have lines 3, 2 and 2; another start of the skill has line 3 three times | 33646 | hits 9 and 10 weaker than hit 8 | 32630 |
+| Archer | 3942 Light's Path, x3 of Greatbow Training X | RMB, beside one LMB arrow that is not the last | every arrow has line 3, which has no percentage | 2652 an arrow, 3 times the LMB one | 3.9 times the LMB arrow | 3447 an arrow |
 
 ## Left unchanged
 

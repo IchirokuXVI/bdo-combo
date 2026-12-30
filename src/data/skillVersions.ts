@@ -19,6 +19,8 @@ export type SkillTableEntry = {
   top?: number
   /** On the highest rank of a Prime or Absolute: its bases. */
   base?: readonly number[]
+  /** By spec and class: the skill that takes its place there. */
+  replaced?: Readonly<Record<string, Readonly<Record<string, number>>>>
 }
 
 export type SkillTable = { skills: readonly SkillTableEntry[] }
@@ -113,7 +115,8 @@ function plainName(entry: SkillTableEntry): string {
  * Prime, else the Absolute, else the base; for any other spec the
  * Absolute, else the base, never a Prime. Awakening skills only for a spec
  * other than Succession. A version with no base of this class is a skill
- * of its own (a Prime for Succession only).
+ * of its own (a Prime for Succession only). A skill that another one
+ * replaces is not there, whatever the names say (decision 0092).
  */
 export function classSkills(
   table: SkillTable,
@@ -173,5 +176,7 @@ function workOut(table: SkillTable, className: string, spec: string): SkillTable
   for (const version of alone) {
     if (isAbsolute(version) || succession) add(version)
   }
-  return rows.sort((a, b) => plainName(a).localeCompare(plainName(b)) || a.no - b.no)
+  return rows
+    .filter((entry) => entry.replaced?.[spec]?.[className] === undefined)
+    .sort((a, b) => plainName(a).localeCompare(plainName(b)) || a.no - b.no)
 }

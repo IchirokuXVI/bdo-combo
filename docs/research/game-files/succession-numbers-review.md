@@ -3,7 +3,7 @@
 Checked: 2026-12-29. Region: NA/EU. Client 3561, on `main` at `eacf827`. Pull requests 170 and 172 are merged.
 
 It answers "Still open" of [succession-numbers.md](succession-numbers.md). It decides nothing. Part 1 is built since
-2026-12-29, after the owner's go-ahead; the rest is not. "Today" and "the app has" are of before that. Effects on the generator are `computed` in a copy of the repository, with [`combo_compare.mjs`](../../../scripts/research/combo_compare.mjs)
+2026-12-29, and parts 2 and 4 since 2026-12-30, after the owner's go-ahead; the rest is not. "Today" and "the app has" are of before that. Effects on the generator are `computed` in a copy of the repository, with [`combo_compare.mjs`](../../../scripts/research/combo_compare.mjs)
 (`generate <spec> 10` unless another length is given). "Files" means the action file and tables of the client, read with
 [`game_files_lib.py`](../../../scripts/research/game_files_lib.py).
 
@@ -12,8 +12,8 @@ It answers "Still open" of [succession-numbers.md](succession-numbers.md). It de
 | order | change | why | size | state |
 |---|---|---|---|---|
 | 1 | Count the attacks we miss: Valkyrie 1483, Striker 2557, and one factor of Striker 2551 | wrong damage today: 1483 counts half, 2557 four fifths | small: two or three places in `game_files_class.py`, then the data of three specs made again | **built** 2026-12-29 |
-| 2 | Dark Knight 2348 is no skill of its own | the app counts Enforcement twice | small: one rule in the script or one line in `overrides.json`, two specs made again | needs a new decision, as 0089 (point 3) says the opposite |
-| 3 | Do not list a row that another skill replaces: 69 in Succession, 36 elsewhere | the lists show skills the player does not have and the app cannot use | medium: one rule where the app lists skills, a field in the data, the spec of the data files, saved combos | needs a new decision |
+| 2 | Dark Knight 2348 is no skill of its own | the app counts Enforcement twice | small: one rule in the script or one line in `overrides.json`, two specs made again | **built** 2026-12-30, [decision 0091](../../../specs/decisions/0091-enforcement-is-one-skill.md) |
+| 3 | Do not list a row that another skill replaces: 69 in Succession, 36 elsewhere | the lists show skills the player does not have and the app cannot use | medium: one rule where the app lists skills, a field in the data, the spec of the data files | **built** 2026-12-30, [decision 0092](../../../specs/decisions/0092-replaced-skills-are-not-listed.md) |
 | 4 | Two tooltip files: Drakania Awakening and Guardian Awakening | seven usable skills have no tooltip | small: two files made again | needs a go-ahead |
 | 5 | `twins` for Witch and Wizard, and the ranks of Lahn's 3253 | the next run of the script would write wrong files | small: the table, then their tooltip files | needs a go-ahead |
 | 6 | Wukong, Valkyrie and Lahn tooltip files | 15 pages were missing | small | pages downloaded 2026-12-29; the files are not made again yet; Lahn after its ranks |
@@ -82,13 +82,25 @@ gains: 5356, 5341, 2557, 5344 goes from 19 589 to 21 502 %/s.
 |---|---|---|---|
 | damage of an arrow | 1591.2% (x1.8, rank I) | 2652% (884% x3, rank X) | the tooltip's `ELFMAN_SHOOT_ADDDAM(1.8,20,2.25,50,3,100,30,45,60)`; the arrows carry the number of 3914 Greatbow Training X |
 | Critical Hit Rate | +170% (20 + 50 + 100) | +100% | the same |
-| the way with a key held | LMB: shots of Greatbow Training, counted as this skill's | none | files: that way asks for LMB, and its pieces are Greatbow Training's |
+| the way with a key held | LMB: shots of Greatbow Training, counted as this skill's | RMB: four arrows, 10608% | files: with LMB the pieces are Greatbow Training's own, with RMB they are this skill's |
 
-The fourth shot in a row fires two arrows with no key held (files), so it does 5304%. Only 3942 and 3914 change of all 58 specs: 3914 loses two starts that only the
-wrong way led to. The generator's best stays as it was: 115 001 %/s at 10 s and 114 093 at 7 s.
+**How many arrows.** A tap fires one, the fourth shot in a row two. With RMB held every shot goes on to four, in three pieces (files):
 
-Not counted: with RMB held, the files let the first three shots go on to four arrows each. The tooltip gives no number of arrows, and what each does then is
-`unverified`. That the arrow's line stands for 884%, and not the last attack's 1149%, is our reading of the line numbers.
+| piece of the first shot | arrows | the same piece of Greatbow Training, in its tooltip |
+|---|---|---|
+| `..._F_SHOOT_00` | 1 | attack 1, "x1, max 1 hits" |
+| `..._F_SHOOT_01` | 2 | attack 2, "x1, max 2 hits" |
+| `..._F_SHOOT_END` | 1 | last attack, "x1" |
+
+So the tooltip does give the number: that of Greatbow Training, whose damage it applies. The held way is the usual one and the tap stays beside it
+("Both ways of a skill", [`dps-method.md`](../../../specs/dps-method.md)).
+
+**What an arrow does.** Greatbow Training's arrows have line 1 (884%), and those of its last attack line 2 (1149%). Light's Path has line 3 for every
+arrow, the last one too, and no other piece on foot has that line. So its four arrows do the same damage. `unverified`: that this is 3 x 884% = 2652%, and not 3 x 1149% = 3447%;
+the files hold no percentage for a line. The test is in [`to-test.md`](to-test.md#to-test-on-a-scarecrow).
+
+Only 3942, 3914 and 3923 change of all 58 specs: the last two get other starts, as a held shot can go on into them. The generator's best stays as it was: 115 001 %/s at
+10 s and 114 093 at 7 s.
 
 ## 2. Dark Knight 2348 Ultimate: Enforcement
 
@@ -108,6 +120,10 @@ The best gets higher because the search is not exhaustive: 2348 only took room i
 
 **Recommendation**: leave 2348 out in both specs, with 4794 or 3086 in its place. 4794 already has nearly all its ways in: one pair is missing in
 Succession (4811) and four in Awakening; add them. This goes against point 3 of decision 0089, so it needs a new record.
+
+**Built** 2026-12-30 ([decision 0091](../../../specs/decisions/0091-enforcement-is-one-skill.md)). No pair had to be added: each way into 2348 is one into 4794 or 3086 at the same frame or sooner.
+Only Enforcement into itself goes, which its cooldown forbids. Six more "Ultimate: ..." skills are always used with a version of their name, but have no damage and no start:
+95, 378, 201, 376, 780 and 5480. They are left as they are.
 
 The same check finds other skills always used together with one more: Berserker 5459 with 2902, eight Primes of Sage with the passive 6263,
 Seraph 9856 to 9859 with 9850 to 9853, Scholar 8031 and 8065 with 8028. Not looked into: `unverified`.
@@ -138,6 +154,8 @@ kind, not looked into: Maehwa lists 1258 (Musa's Forward Roll) beside 1501, and 
 **Finding**: 69 rows of 13 Succession specs have no data because another skill of the list replaces them. Our own files already say so:
 `left_out` of `docs/research/game-files/<class>.json` has "replaced by N" for each. In all 69, N is listed and has data. 36 more are in the other specs, where an
 Absolute replaces the skill.
+
+**Built** 2026-12-30 ([decision 0092](../../../specs/decisions/0092-replaced-skills-are-not-listed.md)): none of the 105 is listed now. All 105 were checked again first: the other skill is listed and has data.
 
 Two causes: the Prime has another name, so the table does not join them; or it stands for two older skills and the table joins only one.
 
