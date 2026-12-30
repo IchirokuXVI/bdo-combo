@@ -164,6 +164,16 @@ def numbered_skills(class_name):
     return out
 
 
+def class_name(cls):
+    """'guardian-succession' -> 'Guardian', as its skill-tooltips.json names it."""
+    return _load(os.path.join(RESEARCH, cls, TOOLTIPS))['class']
+
+
+def step_skill(step):
+    """The skill of a step of a seq: '~5193:8' -> '5193'."""
+    return step.lstrip('~').split(':')[0]
+
+
 def problems():
     """Every problem found in the files, as text lines."""
     out = []
@@ -176,8 +186,9 @@ def problems():
                 out.append(f'{os.path.relpath(f, ROOT)}: no {k!r}')
     for cls in classes:
         f = combos_file(cls)
-        known = f['skills']
-        for code, s in known.items():
+        # With no codes of its own, a file holds skill numbers.
+        known = f['skills'] or numbered_skills(class_name(cls))
+        for code, s in f['skills'].items():
             if 'of' in s:
                 if 'quickslot' in s:
                     out.append(f'{cls}: {code} is a part of a skill and must not have quickslot')
@@ -208,7 +219,7 @@ def problems():
                 out.append(f"{where}: kind {c.get('kind')!r}")
             codes = c.get('seq', '').split()
             for x in codes:
-                if x.lstrip('~') not in known:
+                if step_skill(x) not in known:
                     out.append(f'{where}: unknown skill code {x}')
             if c.get('kind') != 'loop' and codes and codes[0].startswith('~'):
                 out.append(f'{where}: a wait on the first skill is only for loops')
@@ -236,8 +247,8 @@ def problems():
         out.append(f'layouts: id {x} used twice')
     for lay in lf['layouts']:
         cls = layout_class(lay['id'])
-        # A class with no combos.json has no codes: its layouts hold skill numbers.
-        known = skills(cls) if cls in classes else numbered_skills(lay['class'])
+        # A class with no codes in a combos.json: its layouts hold skill numbers.
+        known = (skills(cls) if cls in classes else {}) or numbered_skills(lay['class'])
         if cls != f"{lay['class']}-{lay['spec']}".lower().replace(' ', '-'):
             out.append(f"layout {lay['id']}: is of {lay['class']}, {lay['spec']}")
         for kind, lo, hi in (('cd', 0, 19), ('qs', 1, 20)):
@@ -272,7 +283,7 @@ def problems():
             out.append(f'{where}: layout does not exist'); continue
         lay = layout(k['layout'])
         cls = split_ref(k['combo'])[0]
-        codes = [x.lstrip('~') for x in c['seq'].split()]
+        codes = [step_skill(x) for x in c['seq'].split()]
         slots = {f"{kind}{s['slot']}": s['skill'] for kind in ('cd', 'qs') for s in lay[kind]}
         for x in k.get('inputs', {}):
             if x not in codes:
