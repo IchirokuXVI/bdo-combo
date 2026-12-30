@@ -46,6 +46,8 @@ them could be built and generated though the game does not allow them
   leave steps out, and decision 0079 warns for every other step of this kind.
 - Adding the swap by itself where it is needed. Its time is not known for every
   class, and the user would not see that a key must be pressed.
+- Opening with the weapon that makes the first skill faster, where it can begin
+  with both. The owner chose its own weapon (2026-12-30).
 
 ## Consequences
 
